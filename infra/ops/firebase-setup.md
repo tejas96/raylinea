@@ -1,5 +1,15 @@
 # Firebase — project state & remaining wiring
 
+> **OUTDATED (2026-12-19):** The `raylinea-app` project named below does **not** exist, and the
+> `.ops/google-cloud.md` record referenced below is absent (`.ops/` is empty). Two new projects —
+> **`raylinea-dev`** (`11787597767`) and **`raylinea-prod`** (`279336350555`) — now exist on Blaze
+> under billing account `Raylinea` (`011B26-211F0C-157090`) with basic Firebase Auth (Email/Password
+> and Google only). See [auth-and-infra-plan.md](./auth-and-infra-plan.md) for the verified state
+> and remaining work. This file will be rewritten once `raylinea-prod` Android fingerprints,
+> custom domains, and the new Firebase sign-in door are in place.
+
+---
+
 **Created 2026-07-26** (visible-browser session, owner's Google account).
 
 | Item | Value |

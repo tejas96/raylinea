@@ -1,7 +1,8 @@
 # Auth and infra plan — decisions, fact-checks, order of work
 
-**Status:** plan only, written 2026-12-19 on branch `infra-setup`. No code, database or cloud
-resource has changed. Every step below waits for the owner's yes.
+**Status:** written 2026-12-19 on branch `infra-setup`. Step 1 (docs) is done and step 2 (cloud
+projects) is mostly done (§6). No code or database has changed yet. Every step below waits for
+the owner's yes.
 
 ## 1. Owner's decisions
 
@@ -126,33 +127,36 @@ With a copied link, **the link itself is the invite**. Anyone who holds it can j
 - Optional: the inviter types the invitee's **email**. Then accepting checks the verified email,
   and a forwarded link cannot be used by someone else. My pick: keep the email optional for now.
 
-### Google Cloud and domain findings (checked 2026-12-19, read-only)
+### Google Cloud and domain findings (verified in CLI & consoles, 2026-12-19)
 
-Checked with `gcloud`, the `firebase` tool, the Resource Manager API and WHOIS.
+Checked with `gcloud`, the `firebase` tool, Firebase Console, and Google Cloud Console (read-only).
 
-- **No Raylinea project exists yet.**
-- **Both billing accounts are closed.** "My Billing Account" and "ocr" show `OPEN = False`.
-  A billing account must be reopened (or a new one made) **before** any project can use Maps
-  or have a budget alert. Step 2 of the order of work starts with this.
-- **The old projects are deleted.** `heliogrid-app` and `heliogrid-prod` were deleted on
-  2026-12-18, and "HelioGrid QA Agent" is deleted too. They are already shut down. Google removes
-  them for good about 30 days later, around **2027-01-17**. Their project ids can **never be
-  reused**, even after that.
-- **These values in `.env.local` no longer work**, because they came from the deleted projects:
-  - `GOOGLE_MAPS_API_KEY` (Maps server key)
-  - `GOOGLE_MAPS_BROWSER_KEY` (Maps browser key)
-  - `FCM_SERVICE_ACCOUNT_JSON_BASE64` (push key)
-  - `GOOGLE_CLIENT_IDS`
-
-  New Maps keys come from the new project. The push key is only needed when push is turned on.
-  `GOOGLE_CLIENT_IDS` goes away with the raw Google door.
-- **Two different Google accounts are signed in on this Mac.** `gcloud` uses
-  `tejas96patil@gmail.com`. The `firebase` tool is signed in as `app.oneohm@gmail.com`. Before
-  any Firebase command, switch with `firebase login:use tejas96patil@gmail.com`, or pick the
-  owner account on purpose.
-- **Domains:** `raylinea.in` and `raylinea.com` are both unregistered today. A domain is needed
-  for: Firebase authorised domains in production, the email sender domain, Maps key limits and
-  the api and web addresses. It is not needed for the dev project.
+- **Two Raylinea projects now exist and both have Firebase added:**
+  - `raylinea-dev` (project number `11787597767`) — Auth is **basic** (not Identity Platform), only Email/Password and Google enabled, Phone off, one account per email enabled, email enumeration protection enabled. Authorized domains: `localhost`, `raylinea-dev.firebaseapp.com`, `raylinea-dev.web.app`. Registered apps: 1 Android (`com.raylinea.app`, 2 SHA-1/256), 1 iOS (`com.raylinea.app`), 1 Web. Service accounts include `firebase-adminsdk-fbsvc` and `push-sender`.
+  - `raylinea-prod` (project number `279336350555`) — Auth is **basic** (not Identity Platform), only Email/Password and Google enabled, Phone off, one account per email enabled, email enumeration protection enabled. Authorized domains: `raylinea-prod.firebaseapp.com`, `raylinea-prod.web.app` (`localhost` excluded). Registered apps: 1 Android (`com.raylinea.app`), 1 iOS (`com.raylinea.app`), 1 Web. Service accounts include `firebase-adminsdk-fbsvc` and `push-sender`.
+- **Billing & budget alert are set up:** New open billing account `Raylinea` (`011B26-211F0C-157090`) is linked to both `raylinea-dev` and `raylinea-prod` (both show Blaze). Shared monthly budget `Raylinea monthly` is set to **INR 1,000/month** (alerts at 50%, 90%, 100%, emailed to billing admins; alerts only, no hard cap). Older accounts "My Billing Account" and "ocr" remain closed.
+- **Both CLIs use the same account:** `gcloud` and `firebase` are both signed in as `tejas96patil@gmail.com`.
+- **Maps APIs & keys are created on both projects:**
+  - Browser key (`Raylinea Maps browser key`): restricted to `Maps JavaScript API`, `Maps Static API`, `Map Tiles API`.
+  - Server key (`Raylinea Maps server key`): restricted to `Places API (New)`, `Geocoding API`, `Maps Static API`, `Map Tiles API`, `Solar API` (no IP restriction yet).
+- **Local `.env.local` & `apps/web/.env.local` status (checked 2026-12-19, values not printed):**
+  - Already pointing to `raylinea-dev`: `GOOGLE_MAPS_API_KEY`, `GOOGLE_MAPS_BROWSER_KEY`, `FCM_SERVICE_ACCOUNT_JSON_BASE64` (updated 2026-12-19 to `push-sender@raylinea-dev.iam.gserviceaccount.com`, key `b0baef204208c63298c0ab2496e26d7032c4c278`), `NEXT_PUBLIC_FIREBASE_API_KEY`, `NEXT_PUBLIC_GOOGLE_MAPS_KEY`, `NEXT_PUBLIC_FIREBASE_PROJECT_ID=raylinea-dev`, `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=raylinea-dev.firebaseapp.com`.
+  - **Still stale or missing in root `.env.local`:**
+    - `GOOGLE_CLIENT_IDS` still points to old project number `349637662348` (goes away with the raw Google door in step 8).
+    - `FIREBASE_PROJECT_ID` is not set yet (add alongside step 3).
+  - *Cleanup note:* an earlier key (`8a2161063039d568ffdbb0f10ba653851c20e57b`, created 2026-12-19T05:32Z) still exists on `push-sender@raylinea-dev`; delete it in IAM if unused elsewhere.
+- **Remaining console gaps to close:**
+  - **`raylinea-prod` Android:** `Raylinea Android` (`com.raylinea.app`) has **0 SHA-1/SHA-256 fingerprints**, **no Android OAuth 2.0 Client ID**, and its auto-created `Android key (auto created by Firebase)` has **no application restrictions** (`None`). Add release / Play App Signing SHA fingerprints in Firebase and restrict that key to `com.raylinea.app`.
+  - **`raylinea-dev` Maps browser key:** referrers only allow `localhost` / `10.0.2.2:3002`; add `https://raylinea-dev.web.app/*` and `https://raylinea-dev.firebaseapp.com/*` before deploying dev web to Firebase Hosting.
+  - **Server Maps keys (both projects):** consider static egress IP restrictions once hosting is chosen.
+  - **iOS Team ID / App Store ID & custom domain:** unset on both projects (expected pre-launch).
+- **The old projects remain deleted.** `heliogrid-app` and `heliogrid-prod` were deleted on 2026-12-18, and "HelioGrid QA Agent" is deleted too. Google removes them for good about 30 days later, around **2027-01-17**. Their project ids can **never be reused**.
+- **`.ops/` directory:** exists in the repo root (gitignored) but is empty; no `google-cloud.md` is present there.
+- **Domains & business email (completed 2026-12-19 on Hostinger):**
+  - **`raylinea.com`** registered and **Active** (expires `2027-12-19`, auto-renew ON at ₹1,499/yr excl. tax, WHOIS Privacy & Domain Lock ON, nameservers `cosmos.dns-parking.com` / `nova.dns-parking.com`).
+  - **`hello@raylinea.com`** Active (`Starter Business Email`, 5 GB, 1/1 mailbox, 0/5 free aliases used, expires `2027-12-19`, auto-renew ON at ₹1,188/yr excl. tax). `support@raylinea.com` was replaced/deleted on 2026-12-19. MX, SPF, DKIM (3 CNAMEs), DMARC, and autoconfig/autodiscover are all live and verified.
+  - Firebase & GCP domains updated (2026-12-19): `raylinea-prod` Authorized Domains (`raylinea.com`, `app.raylinea.com`) and both `raylinea-prod` browser keys (`raylinea.com`, `www.raylinea.com`, `app.raylinea.com`) are saved and verified; `raylinea-dev` Authorized Domains includes `dev.raylinea.com` (the 2 `raylinea-dev` browser keys are waiting on approval to drop pre-existing invalid referrer `http://localhost:*/*`).
+  - Subdomain plan: `raylinea.com` / `www.raylinea.com` (public site), `app.raylinea.com` (prod web app + invite/customer links), `api.raylinea.com` (prod API), `dev.raylinea.com` (dev/QA web), `api-dev.raylinea.com` (dev/QA API). DNS `A`/`CNAME` records wait on hosting target selection.
 
 ## 3. Decided architecture
 
@@ -224,15 +228,13 @@ key that is gone.
 
 Each step is its own small PR. Every commit waits for the owner's yes.
 
-1. **Docs.** Add this plan. Delete `msg91-setup.md`. Drop the DLT and MSG91 rows from
-   `company-registration-blockers.md`. Mark `firebase-setup.md` as outdated.
-2. **Google Cloud and Firebase dev project** (consoles, owner's yes), in this order:
-   1. Switch the `firebase` tool to the owner account.
-   2. Reopen a billing account, or make a new one.
-   3. Set a budget alert on it.
-   4. Create the dev project and link the billing account.
-   5. Add Firebase. Turn on Email/Password and Google. Register the web app.
-   6. Turn on the Maps APIs and make new server and browser keys. Put them in `.env.local`.
+1. **Docs.** **Done 2026-12-19:** updated this plan with verified GCP/Firebase state, deleted
+   `msg91-setup.md`, dropped the DLT and MSG91 rows from `company-registration-blockers.md`, and
+   marked `firebase-setup.md` as outdated.
+2. **Google Cloud and Firebase projects** — **mostly done 2026-12-19** (`raylinea-dev` and `raylinea-prod` created under `tejas96patil@gmail.com`, billing account `Raylinea` linked, INR 1,000/month budget alert set, basic Firebase Auth with Email/Password + Google enabled, Maps APIs and dev/prod keys created, dev Maps and Firebase web keys placed in `.env.local` / `apps/web/.env.local`). Remaining:
+   - Add release / Play App Signing SHA-1 & SHA-256 fingerprints to `raylinea-prod` Android and restrict its auto-created Android API key to `com.raylinea.app`.
+   - ~~Replace stale `FCM_SERVICE_ACCOUNT_JSON_BASE64`~~ — **done 2026-12-19** for `raylinea-dev` (`push-sender@raylinea-dev.iam.gserviceaccount.com`, role `roles/firebasecloudmessaging.admin`).
+   - Add dev Hosting referrers (`raylinea-dev.web.app`, `raylinea-dev.firebaseapp.com`) to `raylinea-dev`'s Maps browser key if deployed there.
 3. **api: the Firebase door.** Add the `jose` checker, `FIREBASE_PROJECT_ID`, a test double and
    the route. Migration: `user_account.email`, nullable phone, `firebase` provider value. Add the
    new env keys (§4).
@@ -261,11 +263,12 @@ Each step is its own small PR. Every commit waits for the owner's yes.
 
 ## 7. Open decisions for the owner
 
-- The owner Google account: `tejas96patil@gmail.com` or `app.oneohm@gmail.com`.
-- Billing: reopen "My Billing Account", or make a new one.
-- The domain: `raylinea.com` or `raylinea.in`.
+- ~~The owner Google account~~ — settled as `tejas96patil@gmail.com` (both CLIs + both projects).
+- ~~Billing~~ — new open billing account `Raylinea` (`011B26-211F0C-157090`) linked to both projects with INR 1,000/month alert.
+- `raylinea-prod` Android release / Play App Signing SHA-1 & SHA-256 fingerprints — **deferred (2026-12-19):** Android development has not started yet, so no release key exists. Add fingerprints and restrict the prod `Android key (auto created by Firebase)` once Android builds begin.
+- ~~Dev `FCM_SERVICE_ACCOUNT_JSON_BASE64`~~ — updated 2026-12-19 to `push-sender@raylinea-dev.iam.gserviceaccount.com` (new key `b0baef204208c63298c0ab2496e26d7032c4c278`). Confirm whether the earlier key `8a2161063039d568ffdbb0f10ba653851c20e57b` can be deleted.
+- ~~The domain~~ — **`raylinea.com`** purchased & active (`2027-12-19`) with **`hello@raylinea.com`** on Hostinger. Next infra choice: DNS manager (Hostinger vs Cloudflare) and hosting targets for `raylinea.com`, `app.`, `api.`, `dev.`, `api-dev.`.
 - The invite link: email match optional (my pick) or required.
 - The old invite phone column: make it nullable, or drop it.
 - Dev data in `raylinea_dev`: reset it, or link the existing accounts to emails.
-- The infra choices listed in the earlier setup review: domain, project ids, billing account,
-  storage vendor, Oracle region and account type, Postgres hosting.
+- The infra choices listed in the earlier setup review: domain, storage vendor, Oracle region and account type, Postgres hosting.
