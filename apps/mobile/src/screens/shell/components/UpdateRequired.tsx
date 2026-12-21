@@ -9,7 +9,7 @@ import { styles } from '../styles';
 /**
  * Frame 10 (`F4-36`): the api turned this build away, so this replaces every surface, the door
  * included. No top bar and no company: the refused call is the one that would have said whose
- * HelioGrid this is. A store link that fails to open leaves the screen as it is, to tap again.
+ * Raylinea this is. A store link that fails to open leaves the screen as it is, to tap again.
  */
 export function UpdateRequired({ refusal }: { refusal: Refusal }) {
   const t = useTranslate();

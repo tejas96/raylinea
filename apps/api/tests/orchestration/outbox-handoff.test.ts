@@ -49,7 +49,7 @@ const aMinuteAgo = () => new Date(Date.now() - A_MINUTE_MS);
 /** A workflow whose input names its tenant, as every product workflow's does (a durable run has no session). */
 const aTenantWorkflow = defineWorkflow({
   name: 'tenantProbe',
-  taskQueue: 'heliogrid-outbox',
+  taskQueue: 'raylinea-outbox',
   input: z.object({ eventId: z.string(), tenantId: z.string() }),
   result: z.object({}),
   signals: {},

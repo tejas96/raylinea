@@ -89,7 +89,7 @@ describe('sharing — a tap, answered with the words and the follow-up', () => {
     await waitFor(() => expect(view.result.current.share.shared).not.toBeNull());
 
     expect(view.result.current.share.shared).toMatchObject({
-      message: { link: 'https://app.heliogrid.in/p/abc' },
+      message: { link: 'https://app.raylinea.com/p/abc' },
       followUpOn: '2026-11-15',
     });
     expect(sell.sent.at(-1)?.body).toMatchObject({ channel: 'whatsapp' });
@@ -108,7 +108,7 @@ describe('a version’s PDF — made on first ask', () => {
     await waitFor(() => expect(view.result.current.pdf.file).toEqual({ kind: 'making' }));
 
     sell.pdf = {
-      url: 'https://files.heliogrid.in/prp-0042.pdf',
+      url: 'https://files.raylinea.com/prp-0042.pdf',
       expiresAt: '2099-01-01T00:00:00.000Z',
     };
     act(() => view.result.current.pdf.lookAgain());

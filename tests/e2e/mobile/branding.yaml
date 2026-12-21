@@ -1,5 +1,5 @@
 # Branding: the owner's logo, colour and letterhead, opened from settings and closed back to it.
-appId: com.heliogrid.app
+appId: com.raylinea.app
 ---
 - runFlow:
     file: steps/open-setting.yaml

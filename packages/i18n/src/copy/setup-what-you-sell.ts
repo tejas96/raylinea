@@ -21,7 +21,7 @@ export const SETUP_WHAT_YOU_SELL = {
   askLabel: /*i18n*/ { id: 'About these questions' },
   askTitle: /*i18n*/ { id: 'Why we ask' },
   askStartingPoint: /*i18n*/ {
-    id: 'Your answers set the starting point for every proposal HelioGrid builds.',
+    id: 'Your answers set the starting point for every proposal Raylinea builds.',
   },
   askChangeLater: /*i18n*/ {
     id: 'You can change both later in your company profile, the next step. Proposals you have already sent never change.',

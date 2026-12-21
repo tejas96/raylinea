@@ -1,6 +1,6 @@
 # Settings: the list names the rows an owner may open. It ends at its top, since the pages' flows
 # open the rows from top to bottom; Catalog, further down, is `catalog-settings.yaml`'s.
-appId: com.heliogrid.app
+appId: com.raylinea.app
 ---
 - extendedWaitUntil:
     visible: ${SETTINGS_TITLE}

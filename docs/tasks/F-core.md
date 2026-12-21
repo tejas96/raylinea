@@ -133,7 +133,7 @@ Context, positioning and persona-home rows this bucket dispositions but does not
 
 ### From `docs/prd/01-product-overview.md` — vision, goals and moat
 
-- **OV-01** (P0) — HelioGrid is a multi-tenant SaaS that runs the **selling engine** of a solar EPC company — from a lead captured in under thirty seconds to a signed project with money collected. Every module in the suite exists to serve that spine or to keep it honest.
+- **OV-01** (P0) — Raylinea is a multi-tenant SaaS that runs the **selling engine** of a solar EPC company — from a lead captured in under thirty seconds to a signed project with money collected. Every module in the suite exists to serve that spine or to keep it honest.
   *Realized by:* all modules M01–M13 (the selling-engine spine) — `docs/tasks/M01-onboarding.md` through `docs/tasks/M13-dashboards.md`
 - **OV-02** (P0) — V2's framing is global: the world's best **mobile-first SaaS platform for solar EPC companies**, mobile-first without compromising web, global from the outset, with the 3D Design Studio as the flagship. The source's product definition is India-worded — "the selling engine of an *Indian* solar EPC company" — and OV-01 states it with that wording globalized; both readings are on the record.
   *Realized by:* informative; the global framing is carried by `docs/prd/foundations/F1-global-market-framework.md` (T-FCORE-001)

@@ -12,7 +12,7 @@ import { defineWorkflow, type WorkflowResult } from './registry';
  */
 export const billingTimersWorkflow = defineWorkflow({
   name: 'billingTimers',
-  taskQueue: 'heliogrid-billing',
+  taskQueue: 'raylinea-billing',
   input: z.object({}),
   result: z.object({
     moved: z.number().int().nonnegative(),

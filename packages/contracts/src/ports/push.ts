@@ -41,7 +41,7 @@ export interface PushDelivery {
 }
 
 /** A `symbol` on purpose: a string DI token collides silently across modules. */
-export const PUSH_DELIVERY = Symbol.for('heliogrid.PushDelivery');
+export const PUSH_DELIVERY = Symbol.for('raylinea.PushDelivery');
 
 /** What a handset tells the server about itself. */
 export interface RegisteredDevice {

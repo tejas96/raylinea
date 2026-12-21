@@ -1,9 +1,9 @@
 # Design (`SCR-M05-02`, T-M05-001a): the design the api made on this company's lead opens at its
 # address; the title names it, the page says the studio opens here and asks for the site first —
 # no location is set yet — and its one button opens Site details.
-appId: com.heliogrid.app
+appId: com.raylinea.app
 ---
-- openLink: heliogrid://designs/${DESIGN_ID}
+- openLink: raylinea://designs/${DESIGN_ID}
 - extendedWaitUntil:
     visible: ${DESIGN_TITLE}
     timeout: 15000

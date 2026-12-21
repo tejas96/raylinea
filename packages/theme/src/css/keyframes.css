@@ -1,4 +1,4 @@
-/* HelioGrid — shared component keyframes (V2 composite layer).
+/* Raylinea — shared component keyframes (V2 composite layer).
    Additive: no tokens, no rules on elements — only the named animations the composite
    components reference. Overlays fade toward white and never darken; loops are dropped
    under prefers-reduced-motion. */

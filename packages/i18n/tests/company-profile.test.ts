@@ -98,7 +98,7 @@ const WORDS = {
     act: {
       ...ACT_AT_REST,
       primary: 'Save and continue',
-      primarySpoken: 'Save your company profile and continue setting up HelioGrid',
+      primarySpoken: 'Save your company profile and continue setting up Raylinea',
     },
   },
   hi: {

@@ -16,7 +16,7 @@ const WORDS = {
     group: 'Language',
     devicePill: 'Your device’s language',
     chosenPill: 'Chosen for you',
-    notice: 'Your device’s language isn’t in HelioGrid yet, so the app started in English.',
+    notice: 'Your device’s language isn’t in Raylinea yet, so the app started in English.',
     continue: 'Continue',
     failure: {
       title: 'Your language was not saved',
@@ -40,7 +40,7 @@ const WORDS = {
     group: 'भाषा',
     devicePill: 'आपके डिवाइस की भाषा',
     chosenPill: 'आपके लिए चुनी गई',
-    notice: 'आपके डिवाइस की भाषा अभी HelioGrid में नहीं है, इसलिए ऐप अंग्रेज़ी में शुरू हुआ।',
+    notice: 'आपके डिवाइस की भाषा अभी Raylinea में नहीं है, इसलिए ऐप अंग्रेज़ी में शुरू हुआ।',
     continue: 'आगे बढ़ें',
     failure: {
       title: 'आपकी भाषा सहेजी नहीं गई',
@@ -64,7 +64,7 @@ const WORDS = {
     group: 'भाषा',
     devicePill: 'तुमच्या डिव्हाइसची भाषा',
     chosenPill: 'तुमच्यासाठी निवडलेली',
-    notice: 'तुमच्या डिव्हाइसची भाषा अजून HelioGrid मध्ये नाही, म्हणून ॲप इंग्रजीत सुरू झाले.',
+    notice: 'तुमच्या डिव्हाइसची भाषा अजून Raylinea मध्ये नाही, म्हणून ॲप इंग्रजीत सुरू झाले.',
     continue: 'पुढे चला',
     failure: {
       title: 'तुमची भाषा जतन झाली नाही',

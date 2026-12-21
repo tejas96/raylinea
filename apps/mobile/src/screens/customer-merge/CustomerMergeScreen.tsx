@@ -22,7 +22,7 @@ import {
 import { styles } from './styles';
 
 /**
- * Lead Detail opens it at `heliogrid://customers/merge?survivorId=<this lead's customer>`; a
+ * Lead Detail opens it at `raylinea://customers/merge?survivorId=<this lead's customer>`; a
  * kept-both link adds `loserId`.
  */
 type Props = StaticScreenProps<{ survivorId: string; loserId?: string }>;

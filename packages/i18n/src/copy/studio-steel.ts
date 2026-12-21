@@ -71,9 +71,9 @@ const CARD = {
     id: 'Sizes: {code}, which names no wind speed. Code wind here: {wind}. Your engineer checks.',
   },
   sizesOwn: /*i18n*/ {
-    id: "Start sizes: HelioGrid's own, not a code. Your engineer checks it and signs before you build.",
+    id: "Start sizes: Raylinea's own, not a code. Your engineer checks it and signs before you build.",
   },
-  sizesOwnShort: /*i18n*/ { id: "Sizes: HelioGrid's own, not a code. Your engineer checks." },
+  sizesOwnShort: /*i18n*/ { id: "Sizes: Raylinea's own, not a code. Your engineer checks." },
   use: /*i18n*/ { id: 'Use this steel' },
   pick: /*i18n*/ { id: 'Use {frame}: {kg}, {legs}' },
   pickKg: /*i18n*/ { id: 'Use {frame}: {kg}' },

@@ -66,9 +66,9 @@ export const SHELL = {
   goToSignIn: /*i18n*/ { id: 'Go to sign in' },
   goToHome: /*i18n*/ { id: 'Go to home' },
   today: /*i18n*/ { id: 'Today · {date}' },
-  updateRequired: /*i18n*/ { id: 'Update HelioGrid' },
+  updateRequired: /*i18n*/ { id: 'Update Raylinea' },
   updateVersions: /*i18n*/ {
-    id: 'This is version {current}. HelioGrid now needs version {required} or later.',
+    id: 'This is version {current}. Raylinea now needs version {required} or later.',
   },
 } as const;
 

@@ -29,8 +29,8 @@ const ENV = loadNativeEnv({
   }),
   // The development Google project's clients (`.ops/google-cloud.md`). Public ids, not secrets; the
   // production ones arrive with the native config module that a deployed build needs anyway.
-  GOOGLE_WEB_CLIENT_ID: '349637662348-qtmdotp2qt6r9pc4qvks9b7u7705o844.apps.googleusercontent.com',
-  GOOGLE_IOS_CLIENT_ID: '349637662348-f1s0ddfkbtokf0018rlbep83vsnl6bk7.apps.googleusercontent.com',
+  GOOGLE_WEB_CLIENT_ID: '11787597767-rubqhgskplerebpt0jug75c0akjlanpv.apps.googleusercontent.com',
+  GOOGLE_IOS_CLIENT_ID: '11787597767-tt3oeals9qc1b07heabrrd03bv9igsvk.apps.googleusercontent.com',
 });
 
 /** Validated origin of apps/api. Never a bare localhost fallback at a call site. */

@@ -13,7 +13,7 @@ import { defineWorkflow, type WorkflowResult } from './registry';
  */
 export const paymentReceiptWorkflow = defineWorkflow({
   name: 'paymentReceipt',
-  taskQueue: 'heliogrid-projects',
+  taskQueue: 'raylinea-projects',
   input: z.object({
     tenantId: z.string().uuid(),
     entryId: z.string().uuid(),

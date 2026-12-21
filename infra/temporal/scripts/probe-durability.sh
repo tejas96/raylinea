@@ -9,12 +9,12 @@ set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
 
 COMPOSE="docker compose -f ../compose.yaml"
-PG="docker exec heliogrid-pg-local"
+PG="docker exec raylinea-pg-local"
 # `-i` is NOT optional for the restore: without it `docker exec` attaches no stdin, pg_restore
 # reads an empty archive, exits 0, and you get an empty database that looks restored. The
 # server then starts, finds no tables and dies — which reads as a Temporal problem rather than
 # a shell one. Check `\dt`, not the exit code.
-PGI="docker exec -i heliogrid-pg-local"
+PGI="docker exec -i raylinea-pg-local"
 fails=0
 wf () { (cd spike && node wf.mjs "$@" 2>/dev/null); }
 
@@ -54,7 +54,7 @@ echo
 echo "════ 2. database outage ════"
 ID="outage-$$"
 wf start "$ID" >/dev/null
-# Shared container: this stops heliogrid_dev too, not just Temporal's databases.
+# Shared container: this stops raylinea_dev too, not just Temporal's databases.
 $COMPOSE stop postgres >/dev/null 2>&1
 sleep 6
 # The server must NOT claim health while its persistence is gone. A cluster that reports
@@ -96,8 +96,8 @@ for db in temporal temporal_visibility; do
   # needs the superuser, and `OWNER temporal` restores ownership after. stderr stays unswallowed
   # on purpose: hiding it let CREATE fail with permission denied after DROP had succeeded,
   # destroying both databases with no recreate path.
-  $PG psql -U heliogrid -d postgres -c "DROP DATABASE $db WITH (FORCE);"
-  $PG psql -U heliogrid -d postgres -c "CREATE DATABASE $db OWNER temporal;"
+  $PG psql -U raylinea -d postgres -c "DROP DATABASE $db WITH (FORCE);"
+  $PG psql -U raylinea -d postgres -c "CREATE DATABASE $db OWNER temporal;"
   $PGI pg_restore -U temporal -d "$db" --no-owner < "backup/$db.dump" >/dev/null 2>&1
   # Count the tables, because pg_restore exits 0 on an empty archive. This is the check that
   # would have caught the missing `-i` immediately instead of three failures later.

@@ -1,6 +1,6 @@
 # Proposal defaults: what every new proposal starts with — a focus screen opened from settings
 # and closed back to it by its own back button.
-appId: com.heliogrid.app
+appId: com.raylinea.app
 ---
 - runFlow:
     file: steps/open-setting.yaml

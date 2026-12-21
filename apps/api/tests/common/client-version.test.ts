@@ -17,7 +17,7 @@ vi.hoisted(() => {
   vi.stubEnv('MOBILE_STORE_URL_IOS', 'https://apps.apple.com/app/id1111111111');
   vi.stubEnv(
     'MOBILE_STORE_URL_ANDROID',
-    'https://play.google.com/store/apps/details?id=com.heliogrid.app',
+    'https://play.google.com/store/apps/details?id=com.raylinea.app',
   );
 });
 
@@ -51,7 +51,7 @@ describe.skipIf(skip)('the api with a minimum phone version of 1.10', () => {
       requiredVersion: '1.10',
       storeUrls: {
         ios: 'https://apps.apple.com/app/id1111111111',
-        android: 'https://play.google.com/store/apps/details?id=com.heliogrid.app',
+        android: 'https://play.google.com/store/apps/details?id=com.raylinea.app',
       },
     });
     expect(refusal.error.requestId).toBe(reply.headers.get(REQUEST_ID_HEADER));

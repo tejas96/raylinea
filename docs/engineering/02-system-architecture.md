@@ -16,7 +16,7 @@ placement are `architecture.md`, not this document; where the two disagree, the 
 
 ## 1. Architecture overview
 
-HelioGrid is a **modular monolith** with two already-separate
+Raylinea is a **modular monolith** with two already-separate
 compute processes (worker, voice), an object store (any S3 API — `ObjectStore` port),
 and a thin set of external providers. One Postgres is
 the system of record. Orchestration is Temporal on its OWN PostgreSQL (ADR-0025); Redis exists for rate limiting and SSE fan-out, and is read by `apps/api` alone.
@@ -244,7 +244,7 @@ becomes a task queue when its module lands, not before (Law 9).
 | Planned task queue | Work | Notes |
 |---|---|---|
 | `shading` | Server-side solar-access sims via the same pure kernels as the browser | worker_threads; big-array jobs chunked |
-| `pdf` | Built as `heliogrid-documents` — every document render, Playwright/Chromium (only correct Devanagari shaping) | a proposal's PDF is PUT to the object store by a signed address; a small document returns to the api step that stores it |
+| `pdf` | Built as `raylinea-documents` — every document render, Playwright/Chromium (only correct Devanagari shaping) | a proposal's PDF is PUT to the object store by a signed address; a small document returns to the api step that stores it |
 | `imports` | Catalog/price-book imports, DEM tile ingestion | validates then versions, never in-place |
 | `agent-triggers` | Voice-agent journeys + compliance housekeeping | queued calls use queue-time agent-config version (D36) |
 | `webhooks` | Razorpay/Exotel/MSG91 event processing + reconciliation | idempotent by provider event id |
@@ -269,7 +269,7 @@ all IST, so the times below read as IST. Platform-internal sweeps stay fixed-clo
 | `trial-expiry-sweep` | webhooks | daily 00:30 | expire trials, flip entitlements to soft-block (read+export always work) |
 | `storage-gauge` | usage | daily | weigh each company's stored files into `storage_gauge_snapshot` (usage rollups are derived queries over `usage_event`, never a job) |
 
-Infra-level cron (pgBackRest WAL archiving, nightly `pg_dump` to the `heliogrid-backups` bucket, `pg/` prefix) is NOT
+Infra-level cron (pgBackRest WAL archiving, nightly `pg_dump` to the `raylinea-backups` bucket, `pg/` prefix) is NOT
 orchestrated — it runs beside Postgres, and the hosting task (`docs/tasks/deferred.md` D50) specifies it.
 Temporal's own persistence is backed up separately (`infra/temporal/deploy/scripts/backup.sh`),
 and BOTH its stores must be restored together.
@@ -303,9 +303,9 @@ is the hosting task's (`docs/tasks/deferred.md` D50).
 | Bucket | Contents | Access pattern |
 |---|---|---|
 | files (one per environment) | every tenant file: logos, survey photos, roof captures, project documents, KYC uploads, sign-off records | api-issued presigned PUT (15 min) and GET (5 min) |
-| `heliogrid-pdfs` | rendered proposals/quotes | worker writes; customer-link reads via object-scoped presigned GET — its slice decides |
-| `heliogrid-dem-tiles` | Copernicus GLO-30 DEM tiles (platform-wide, not tenant data) | worker ingest; api/browser presigned GET — its slice decides |
-| `heliogrid-backups` | pgBackRest WAL archive + nightly logical dumps | infra credentials only — api/worker have no access |
+| `raylinea-pdfs` | rendered proposals/quotes | worker writes; customer-link reads via object-scoped presigned GET — its slice decides |
+| `raylinea-dem-tiles` | Copernicus GLO-30 DEM tiles (platform-wide, not tenant data) | worker ingest; api/browser presigned GET — its slice decides |
+| `raylinea-backups` | pgBackRest WAL archive + nightly logical dumps | infra credentials only — api/worker have no access |
 
 Rules (`T-FPLAT-035`): every stored object has one row in `file`, written when the file is
 DECLARED and readable only once `complete` read the object back and found the declared size,

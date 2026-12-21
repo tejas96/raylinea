@@ -102,6 +102,6 @@ export interface InviteLandingProps {
   code: string;
   onCode: (code: string) => void;
   onPress: (control: InviteLandingPress) => void;
-  /** *Sign in to HelioGrid* from a state that names no live invite. */
+  /** *Sign in to Raylinea* from a state that names no live invite. */
   onSignIn: () => void;
 }

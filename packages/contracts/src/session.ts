@@ -4,10 +4,10 @@ import { uiLanguageResponseSchema } from './locale';
 import { numberEntryReadSchema, studioHelperReadSchema } from './studio/vocabulary';
 
 /**
- * The HelioGrid session PROJECTION — the shape every guard, repository, screen and contract
+ * The Raylinea session PROJECTION — the shape every guard, repository, screen and contract
  * sees, and the reason replacing or upgrading the identity provider changes none of them.
  *
- * It is deliberately NOT the provider's session. HelioGrid owns user_account, sessions,
+ * It is deliberately NOT the provider's session. Raylinea owns user_account, sessions,
  * tenants, memberships and roles; a wrapped identity library owns only its own tables. This
  * type is where the two are joined, once, at the boundary — so a provider upgrade is a
  * mapping change in one adapter rather than a sweep through every handler.
@@ -18,7 +18,7 @@ import { numberEntryReadSchema, studioHelperReadSchema } from './studio/vocabula
  */
 
 /**
- * Who is acting. `userId` is HelioGrid's identifier for the person, not the provider's — the
+ * Who is acting. `userId` is Raylinea's identifier for the person, not the provider's — the
  * provider's id is FROZEN at the boundary (a stable representation chosen once) so provider
  * storage shapes never reach product packages.
  */

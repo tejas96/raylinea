@@ -59,7 +59,7 @@
       "runtimeExecutable": "bash",
       "runtimeArgs": [
         "-c",
-        "root=$(git rev-parse --show-toplevel); for port in 3002 8084 8081; do pids=$(lsof -ti tcp:$port -sTCP:LISTEN); [ -z \"$pids\" ] && { echo \"port $port: free\"; continue; }; for pid in $pids; do cwd=$(lsof -a -p $pid -d cwd -Fn | sed -n 's/^n//p'); case \"$cwd/\" in \"$root\"/*) echo \"port $port: HelioGrid's own server (pid $pid) — reuse it, or stop it through its preview or ask the owner\";; *) echo \"port $port: stopping foreign pid $pid ($cwd)\"; kill $pid;; esac; done; done"
+        "root=$(git rev-parse --show-toplevel); for port in 3002 8084 8081; do pids=$(lsof -ti tcp:$port -sTCP:LISTEN); [ -z \"$pids\" ] && { echo \"port $port: free\"; continue; }; for pid in $pids; do cwd=$(lsof -a -p $pid -d cwd -Fn | sed -n 's/^n//p'); case \"$cwd/\" in \"$root\"/*) echo \"port $port: Raylinea's own server (pid $pid) — reuse it, or stop it through its preview or ask the owner\";; *) echo \"port $port: stopping foreign pid $pid ($cwd)\"; kill $pid;; esac; done; done"
       ]
     },
     {

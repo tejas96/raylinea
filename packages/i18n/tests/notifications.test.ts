@@ -176,7 +176,7 @@ describe('centreListWords — the words each row of the list shows, for both app
     const [day] = wordsOf([item('n', { type: 'system' })]);
     expect(day?.rows[0]).toMatchObject({
       kind: 'announcement',
-      overline: 'From HelioGrid · product news',
+      overline: 'From Raylinea · product news',
       name: 'Title n. Body n. 10:00.',
     });
   });

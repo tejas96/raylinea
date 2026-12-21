@@ -1,4 +1,4 @@
-package com.heliogridmobile
+package com.raylineamobile
 
 import android.app.Application
 import androidx.appcompat.app.AppCompatDelegate

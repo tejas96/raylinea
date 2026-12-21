@@ -2,7 +2,7 @@
  * Sun behind a slowly drifting cloud. Circles and pills only — no drawn artwork.
  *
  * It is the one piece of charm in the system and the only screen that earns it: everything else in
- * HelioGrid is a precision instrument, and this is the screen a surveyor is staring at on a roof.
+ * Raylinea is a precision instrument, and this is the screen a surveyor is staring at on a roof.
  * It holds still under `prefers-reduced-motion` (NoConnection.css).
  */
 export function SunCloudMark({ animate = true }: { animate?: boolean }) {

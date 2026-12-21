@@ -32,4 +32,4 @@ export type IdentityProviders = Record<
 >;
 
 /** A `symbol` on purpose: a string DI token collides silently across modules. */
-export const IDENTITY_PROVIDERS = Symbol.for('heliogrid.IdentityProviders');
+export const IDENTITY_PROVIDERS = Symbol.for('raylinea.IdentityProviders');

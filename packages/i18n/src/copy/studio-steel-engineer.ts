@@ -27,7 +27,7 @@ const LIST = {
   weight: /*i18n*/ { id: 'Weight on the roof' },
   frame: /*i18n*/ { id: '{count, plural, one {{name}, on # row} other {{name}, on # rows}}' },
   frameFrom: /*i18n*/ { id: 'Sizes from {source}' },
-  frameOwn: /*i18n*/ { id: 'HelioGrid’s own start sizes, not a code' },
+  frameOwn: /*i18n*/ { id: 'Raylinea’s own start sizes, not a code' },
   company: /*i18n*/ { id: 'Your company’s frame' },
   limits: /*i18n*/ { id: 'Up to: {limits}' },
   limitsNone: /*i18n*/ { id: 'Its source names no limits' },
@@ -35,7 +35,7 @@ const LIST = {
   startsCount: /*i18n*/ {
     id: '{count, plural, one {# start value nobody changed} other {# start values nobody changed}}',
   },
-  startsFrom: /*i18n*/ { id: 'HelioGrid’s own and the market’s start values: check each' },
+  startsFrom: /*i18n*/ { id: 'Raylinea’s own and the market’s start values: check each' },
   torque: /*i18n*/ { id: '{nm} Nm' },
   noneUnknown: /*i18n*/ { id: 'Not known' },
   factFrom: /*i18n*/ { id: '{source}, read {day}' },
@@ -90,7 +90,7 @@ const NOTE = {
     id: '{count, plural, one {Each leg meets its rafter through a cleat plate {plates}, with # bolt {bolt}. The leg’s height rests on the clamp of the bolts in its slots alone, each under a plate washer and tightened to the table’s value} other {Each leg meets its rafter through a cleat plate {plates}, with # bolts {bolt}. The leg’s height rests on the clamp of the bolts in its slots alone, each under a plate washer and tightened to the table’s value}}',
   },
   cleatsFrom: /*i18n*/ {
-    id: 'HelioGrid’s own joint: the plate, its holes and its bolts, to confirm',
+    id: 'Raylinea’s own joint: the plate, its holes and its bolts, to confirm',
   },
   walks: /*i18n*/ {
     id: '{count, plural, one {# walkway: its load and anchors} other {# walkways: their loads and anchors}}',

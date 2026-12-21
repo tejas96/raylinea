@@ -7,7 +7,7 @@
 that has not landed, not a fact about the tree. Check the manifest before citing a row; a row
 found wrong is corrected in place.
 
-Every technology in HelioGrid, one decision per layer. Each table row records the choice, the
+Every technology in Raylinea, one decision per layer. Each table row records the choice, the
 version pin, why it won, and what lost. Where a user directive overrode a research
 recommendation, the row says so — the directive wins, the research stays cited.
 

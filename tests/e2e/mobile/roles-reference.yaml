@@ -1,5 +1,5 @@
 # Roles reference: what each preset may do, opened from settings and closed back to it.
-appId: com.heliogrid.app
+appId: com.raylinea.app
 ---
 - runFlow:
     file: steps/open-setting.yaml

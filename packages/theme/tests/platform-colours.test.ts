@@ -4,7 +4,7 @@ import { DARK, LIGHT } from '../src/tokens/colors';
 
 /** The iOS launch screen cannot read the theme, so its colour set is held equal to `--canvas`. */
 const SPLASH = new URL(
-  '../../../apps/mobile/ios/HelioGridMobile/Images.xcassets/SplashCanvas.colorset/Contents.json',
+  '../../../apps/mobile/ios/RaylineaMobile/Images.xcassets/SplashCanvas.colorset/Contents.json',
   import.meta.url,
 );
 

@@ -114,7 +114,7 @@ describe.skipIf(skip)('the handover pack, made as its workflow step makes it', (
     for (const row of pending) {
       await acted(owner(), projectId, 'documents/not-needed', {
         row: row.row,
-        reason: 'Handled outside HelioGrid',
+        reason: 'Handled outside Raylinea',
       });
     }
     await acted(owner(), projectId, 'handover');
@@ -165,7 +165,7 @@ describe.skipIf(skip)('the handover pack, made as its workflow step makes it', (
     for (const row of pending) {
       await acted(owner(), projectId, 'documents/not-needed', {
         row: row.row,
-        reason: 'Handled outside HelioGrid',
+        reason: 'Handled outside Raylinea',
       });
     }
     await acted(owner(), projectId, 'handover');

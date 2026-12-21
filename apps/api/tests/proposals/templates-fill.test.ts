@@ -30,7 +30,7 @@ import {
 
 /**
  * The company's templates in the builder (`T-M06-027`, `M06-49`, `M06-12`, `M06-13`, `M06-15`): a
- * new proposal opens on the company's saved template, or on HelioGrid's where none is saved; a
+ * new proposal opens on the company's saved template, or on Raylinea's where none is saved; a
  * rep's edit stays on its proposal; and a template the owner changes reaches an open draft only
  * through that step's Reset.
  */
@@ -81,7 +81,7 @@ describe.skipIf(skip)('The company’s templates in a proposal, over HTTP', () =
     await world.close();
   });
 
-  it('a company that never opened Settings gets every templated step on HelioGrid’s defaults', async () => {
+  it('a company that never opened Settings gets every templated step on Raylinea’s defaults', async () => {
     const lone = world.as(untouched.members.owner);
     const fields = fieldsOf(await aDraft(lone, await aLead(lone)));
     expect(fields.timeline.length).toBeGreaterThan(0);
@@ -96,7 +96,7 @@ describe.skipIf(skip)('The company’s templates in a proposal, over HTTP', () =
     );
   });
 
-  it('HelioGrid’s terms state the validity in days from the proposal’s date; a company’s own terms are kept as written (M06-15)', async () => {
+  it('Raylinea’s terms state the validity in days from the proposal’s date; a company’s own terms are kept as written (M06-15)', async () => {
     const lone = world.as(untouched.members.owner);
     const onDefaults = await aDraft(lone, await aLead(lone));
     const platform = fieldsOf(onDefaults).terms;
@@ -125,7 +125,7 @@ describe.skipIf(skip)('The company’s templates in a proposal, over HTTP', () =
     expect(onOwn.document.validityDays).toBeNull();
   });
 
-  it('HelioGrid’s terms edited by the rep state no validity the page can print (M06-15)', async () => {
+  it('Raylinea’s terms edited by the rep state no validity the page can print (M06-15)', async () => {
     const lone = world.as(untouched.members.owner);
     const draft = await aDraft(lone, await aLead(lone));
     const terms = fieldsOf(draft).terms;

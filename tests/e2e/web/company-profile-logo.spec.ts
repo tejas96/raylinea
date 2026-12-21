@@ -26,7 +26,7 @@ const NARROW = COMPANY_LOGO_LIMITS.minWidthPx - 80;
 const REFUSED = pngOf(NARROW, Math.ceil(COMPANY_LOGO_LIMITS.maxBytes / (NARROW * 3)) + 1);
 
 const FILE_ID = '5c1e3f0a-8b2d-4e6f-9a70-1d2c3b4a5e6f';
-const THE_STORE = 'http://localhost:9000/heliogrid-files-local/e2e-logo';
+const THE_STORE = 'http://localhost:9000/raylinea-files-local/e2e-logo';
 const SIGNED = { 'content-type': 'image/png', 'x-amz-checksum-sha256': checksumSha256Of(TAKEN) };
 
 const identity = (page: Page) =>

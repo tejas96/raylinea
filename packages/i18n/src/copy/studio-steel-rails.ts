@@ -33,7 +33,7 @@ const SUPPORTS = {
   stripFrom: /*i18n*/ { id: 'Where the edge strip lies: {source}' },
   spacingFrom: /*i18n*/ { id: 'The spacings: {source}' },
   spacingOwn: /*i18n*/ {
-    id: 'The spacings: HelioGrid’s own start, not a maker’s table. Your engineer checks them.',
+    id: 'The spacings: Raylinea’s own start, not a maker’s table. Your engineer checks them.',
   },
   noStrip: /*i18n*/ { id: 'No edge strip is named for this roof: one spacing everywhere.' },
 } as const;

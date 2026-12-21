@@ -1,6 +1,6 @@
 > **Fate:** each entity's rows move into the task that authors it, when that task is split to PR size; then this file is deleted. **A BUILT table is answered by `packages/db/src/schema/`, never here** — the identity, tenancy and settings sections already moved, so one of today's tables has a row below, and the naming here (`<entity>_id`, `_flag`) is design-time, which the schema does not follow.
 
-# HelioGrid — logical data model & ERD
+# Raylinea — logical data model & ERD
 
 Status: design-time deliverable · derived from `docs/prd/` · **not product truth** — where this
 document and the code disagree, the code wins (`CLAUDE.md` Law 8).
@@ -40,7 +40,7 @@ Fifteen domains, four ownership boundaries. The entity list groups them into twe
 | 15 | Platform services | §2.12 | Notifications, message templates, audit log, dashboards targets, global search (derived) | platform + tenant |
 
 **Tenant boundary law.** Every entity marked `tenant` is scoped to exactly one tenant; one tenant
-= one market = one currency (OV-23). `platform` rows are HelioGrid-global; `market-pack`
+= one market = one currency (OV-23). `platform` rows are Raylinea-global; `market-pack`
 rows are versioned platform-supplied market data every tenant of that market resolves against —
 never copied into tenant rows, always referenced with a version pin where outputs depend on them.
 `customer` rows are created or read by the no-login customer surface through a bearer link token —
@@ -48,7 +48,7 @@ the customer is never a user (OV-32).
 
 ## 2. Entity List
 
-Owner column = data boundary: platform (HelioGrid-global) · tenant (one tenant) · market-pack (versioned market data) · customer (created/read through the no-login link). Every tenant-owned entity is additionally scoped by its tenant; that scoping is implicit and not repeated per row.
+Owner column = data boundary: platform (Raylinea-global) · tenant (one tenant) · market-pack (versioned market data) · customer (created/read through the no-login link). Every tenant-owned entity is additionally scoped by its tenant; that scoping is implicit and not repeated per row.
 
 **V and Block columns.** `V` is the V1/V2 scope lock carried from `docs/prd/registers/screens.md`. `Block` is the build block from `docs/build-order.md`: 0 Foundations · 1 Shell + entry & tenant · 2 Billing & plans · 3 CRM & leads · 4 Projects · 5 Payments & collections · 6 Sales exec + calling core + owner home · 7 3D Design Studio · 8 Proposals + customer link. **114 entities are V1; 33 are V2** (M03 marketing, M04 survey, M09 field workforce, M10 HR-lite and the four M01 V2 settings screens — the M07 voice-admin console leaves no V2 entity behind it: its tables are V1 block 6 carrying platform-seeded defaults, and only their editors wait, per the seeded-default law in §5.0). Per **Law 9** a table is authored only when its owning module's slice begins — the Block cell is what says when that is. A V2 entity's shape is owed to its own module's `docs/tasks/` file, and is never a blocker on V1 work.
 

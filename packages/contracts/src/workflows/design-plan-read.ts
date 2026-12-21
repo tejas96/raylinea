@@ -17,7 +17,7 @@ import { defineWorkflow, type TaskQueue, type WorkflowResult } from './registry'
  */
 export const designPlanReadWorkflow = defineWorkflow({
   name: 'designPlanRead',
-  taskQueue: 'heliogrid-studio',
+  taskQueue: 'raylinea-studio',
   input: z.object({
     eventId: z.string().uuid(),
     tenantId: z.string().uuid(),
@@ -30,7 +30,7 @@ export const designPlanReadWorkflow = defineWorkflow({
 });
 
 /** The CAD reader's queue: only the worker polls it, since only its image carries the reader. */
-export const CAD_PLAN_READ_QUEUE = 'heliogrid-cad' satisfies TaskQueue;
+export const CAD_PLAN_READ_QUEUE = 'raylinea-cad' satisfies TaskQueue;
 
 /** Which picture, by id. */
 export interface DesignPlanStepInput {

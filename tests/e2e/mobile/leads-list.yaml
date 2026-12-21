@@ -3,9 +3,9 @@
 # chips — over the owner's leads. The summary's dormant figure narrows the list to the quiet ones,
 # none in a new company, so the page says nothing matches while the top stays; Clear filters
 # brings every lead back, and a card opens its lead.
-appId: com.heliogrid.app
+appId: com.raylinea.app
 ---
-- openLink: heliogrid://leads
+- openLink: raylinea://leads
 - extendedWaitUntil:
     visible: ${LEADS_OPEN}
     timeout: 15000
@@ -64,7 +64,7 @@ appId: com.heliogrid.app
       - back
       - assertNotVisible: ${CALL}
       - stopApp
-      - openLink: heliogrid://leads
+      - openLink: raylinea://leads
       - extendedWaitUntil:
           visible: ${LEADS_OPEN}
           timeout: 30000

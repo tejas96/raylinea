@@ -3,7 +3,7 @@
 # change (`pnpm precommit` in package.json), so a false positive is answered HERE, once, never by
 # a rename or a skip.
 
-title = "HelioGrid"
+title = "Raylinea"
 
 [extend]
 useDefault = true
@@ -16,4 +16,7 @@ regexes = [
   # A CocoaPods SPEC CHECKSUMS line in Podfile.lock: a pod's name and the SHA-1 of its podspec, public on
   # the CocoaPods trunk. A pod named for auth (AppAuth, GTMAppAuth) reads as a key to generic-api-key.
   '''(?m)^\s*[A-Z][A-Za-z0-9_+-]*: [0-9a-f]{40}\s*$''',
+  # Firebase's Android key for `com.raylinea.app` in google-services.json: it ships inside every copy of
+  # the app, and Google Cloud limits it to that app. This one key only; any other Google key still stops.
+  '''"current_key": "AIzaSyDrtFX8b7y0PSaOeaOqj92AUYjkQ32jY0U"''',
 ]

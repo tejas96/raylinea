@@ -11,9 +11,9 @@ const configured = {
   OBJECT_STORE_PROVIDER: 'local',
   OBJECT_STORE_ENDPOINT: 'http://127.0.0.1:9000',
   OBJECT_STORE_REGION: 'us-east-1',
-  OBJECT_STORE_BUCKET: 'heliogrid-files-local',
-  OBJECT_STORE_ACCESS_KEY_ID: 'heliogrid',
-  OBJECT_STORE_SECRET_ACCESS_KEY: 'heliogrid-local-secret',
+  OBJECT_STORE_BUCKET: 'raylinea-files-local',
+  OBJECT_STORE_ACCESS_KEY_ID: 'raylinea',
+  OBJECT_STORE_SECRET_ACCESS_KEY: 'raylinea-local-secret',
   OBJECT_STORE_FORCE_PATH_STYLE: true,
 } as const;
 const none = {

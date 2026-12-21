@@ -17,7 +17,7 @@ const WORDS = {
       label: 'About these questions',
       title: 'Why we ask',
       pages: [
-        'Your answers set the starting point for every proposal HelioGrid builds.',
+        'Your answers set the starting point for every proposal Raylinea builds.',
         'You can change both later in your company profile, the next step. Proposals you have already sent never change.',
       ],
       nextLabel: 'Next',
@@ -69,7 +69,7 @@ const WORDS = {
       label: 'इन सवालों के बारे में',
       title: 'हम क्यों पूछते हैं',
       pages: [
-        'आपके जवाब HelioGrid के बनाए हर प्रस्ताव का शुरुआती बिंदु तय करते हैं।',
+        'आपके जवाब Raylinea के बनाए हर प्रस्ताव का शुरुआती बिंदु तय करते हैं।',
         'दोनों को आप बाद में अगले चरण, कंपनी प्रोफ़ाइल में बदल सकते हैं। जो प्रस्ताव आप भेज चुके हैं, वे कभी नहीं बदलते।',
       ],
       nextLabel: 'आगे',
@@ -121,7 +121,7 @@ const WORDS = {
       label: 'या प्रश्नांबद्दल',
       title: 'आम्ही का विचारतो',
       pages: [
-        'तुमची उत्तरे HelioGrid तयार करत असलेल्या प्रत्येक प्रस्तावाचा सुरुवातीचा बिंदू ठरवतात.',
+        'तुमची उत्तरे Raylinea तयार करत असलेल्या प्रत्येक प्रस्तावाचा सुरुवातीचा बिंदू ठरवतात.',
         'दोन्ही तुम्ही नंतर पुढच्या पायरीत, कंपनी प्रोफाइलमध्ये बदलू शकता. तुम्ही आधीच पाठवलेले प्रस्ताव कधीही बदलत नाहीत.',
       ],
       nextLabel: 'पुढे',

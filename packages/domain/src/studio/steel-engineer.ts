@@ -10,7 +10,7 @@ import type { EngineerLeg, EngineerNote } from './steel-engineer-notes';
 import { floorIsSlab } from './steel-floor-asks';
 import type { SteelCardNote } from './steel-notes';
 import { frameMaterialOf, rowsOnFrames } from './steel-own-frames';
-import { type CardFrame, frameNamedBy, frameRaftersNamed } from './steel-ready';
+import { type CardFrame, frameNamedBy, frameRaftersNamed, isOwnSizesSource } from './steel-ready';
 
 /**
  * The list an engineer checks (`T-M05-005`): each line one fact and where it comes from — the
@@ -61,6 +61,8 @@ export interface EngineerFrame extends Pick<SteelFrameNamed, 'rafters' | 'materi
   readonly own: string | null;
   /** What its source names: where *Keep this frame* starts. */
   readonly limits: SteelLimits;
+  /** The rule its sizes are named by; `null` where they are the product's own. */
+  readonly rule: string | null;
   /** The rows of the design on it. */
   readonly rows: number;
 }
@@ -80,6 +82,7 @@ export const engineerFrameOf = (
   material: frameMaterialOf(document, steel, [frame]),
   own: frame.own ?? null,
   limits: frame.limits,
+  rule: isOwnSizesSource(frame.limits.source) ? null : frame.limits.source,
   rows: counts.get(frame.id) ?? 0,
 });
 

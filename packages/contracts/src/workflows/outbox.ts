@@ -22,7 +22,7 @@ import { usageRecordWorkflow } from './usage-ledger';
  */
 export const outboxSweepWorkflow = defineWorkflow({
   name: 'outboxSweep',
-  taskQueue: 'heliogrid-outbox',
+  taskQueue: 'raylinea-outbox',
   input: z.object({}),
   result: z.object({ dispatched: z.number().int().nonnegative() }),
   signals: {},

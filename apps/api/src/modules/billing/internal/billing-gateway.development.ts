@@ -20,7 +20,7 @@ import { z } from 'zod';
  * never bound in production (`billing.module.ts`), and a test or a person driving the app signs a
  * message with it to stand in for the gateway.
  */
-export const DEVELOPMENT_WEBHOOK_SECRET = 'heliogrid-development-billing-gateway';
+export const DEVELOPMENT_WEBHOOK_SECRET = 'raylinea-development-billing-gateway';
 
 /** The header a development message carries its signature in. */
 export const DEVELOPMENT_SIGNATURE_HEADER = 'x-billing-signature';

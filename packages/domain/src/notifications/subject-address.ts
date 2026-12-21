@@ -4,7 +4,7 @@ import type { SubjectKind } from '../subject/kinds';
 
 /**
  * Where a notification's subject opens (`F6-02`: a notification points at a real record), as an
- * address both apps read — the web's `/more/billing` and the phone's `heliogrid://more/billing`
+ * address both apps read — the web's `/more/billing` and the phone's `raylinea://more/billing`
  * (`M01-61`). A kind with no screen of its own yet answers `null`, and its tap only marks it read.
  * A record's own screen needs its id: without one it answers `null` too.
  *

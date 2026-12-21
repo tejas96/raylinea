@@ -15,7 +15,7 @@ export type ComingPage = ComingDoor | ComingRow;
 
 const ON_ITS_WAY = {
   badge: /*i18n*/ { id: 'On its way' },
-  meanwhile: /*i18n*/ { id: 'Until it arrives, the rest of HelioGrid works as it does today.' },
+  meanwhile: /*i18n*/ { id: 'Until it arrives, the rest of Raylinea works as it does today.' },
   goToHome: /*i18n*/ { id: 'Back to Home' },
 } as const;
 

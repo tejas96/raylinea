@@ -32,7 +32,7 @@ const PAGE = {
   managerLabel: /*i18n*/ { id: 'Manager' },
   started: /*i18n*/ { id: 'Project started · {stage}' },
   moved: /*i18n*/ { id: 'Stage moved · {stage}' },
-  movedAuto: /*i18n*/ { id: 'Moved by HelioGrid · {stage}' },
+  movedAuto: /*i18n*/ { id: 'Moved by Raylinea · {stage}' },
   movedBack: /*i18n*/ { id: 'Moved back · {stage}' },
   undone: /*i18n*/ { id: 'Move undone · {stage}' },
   waitStarted: /*i18n*/ { id: 'Wait started · {party}' },

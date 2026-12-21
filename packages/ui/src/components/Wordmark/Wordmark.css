@@ -1,6 +1,6 @@
-/* Wordmark — the identity. HelioGrid has no logo mark, so the wordmark IS the mark: Geist
+/* Wordmark — the identity. Raylinea has no logo mark, so the wordmark IS the mark: Geist
    Bold, tightly tracked (--tr-display is the system's own −0.03em), with the iridescence
-   carried by "Grid" only. The gradient fills type here and nowhere else; everywhere else it
+   carried by "linea" only. The gradient fills type here and nowhere else; everywhere else it
    is atmosphere (bloom, glow, icon wash) and never a button, row, chip or field.
    `--hg-wordmark-size` / `--hg-logo-tile-*` are per-instance numbers set by the component. */
 
@@ -20,7 +20,7 @@
 }
 
 /* The one gradient in the system — never re-mixed, always the token. */
-.hg-wordmark-grid {
+.hg-wordmark-tail {
   background: var(--gradient-brand);
   -webkit-background-clip: text;
   background-clip: text;

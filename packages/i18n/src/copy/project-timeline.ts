@@ -28,7 +28,7 @@ const PROJECT_ENTRY = {
   movedTo: /*i18n*/ { id: 'Project moved to {stage}' },
   movedBack: /*i18n*/ { id: 'Project moved back to {stage}' },
   undone: /*i18n*/ { id: 'Move undone · back at {stage}' },
-  byProof: /*i18n*/ { id: 'Moved by HelioGrid · {proof}' },
+  byProof: /*i18n*/ { id: 'Moved by Raylinea · {proof}' },
   firstStep: /*i18n*/ { id: 'the first install step was ticked' },
   lastStep: /*i18n*/ { id: 'the last install step was ticked' },
   cancelled: /*i18n*/ { id: 'Project cancelled' },

@@ -57,7 +57,7 @@ export const TEMPLATE = {
   bankFrom: /*i18n*/ { id: '{bank} · from Business profile' },
   bankNone: /*i18n*/ { id: 'not added yet · from Business profile' },
   pageEnd: /*i18n*/ { id: 'Proposals already sent keep the template they were built with.' },
-  teachTitle: /*i18n*/ { id: "You're on HelioGrid's standard template" },
+  teachTitle: /*i18n*/ { id: "You're on Raylinea's standard template" },
   teachBody: /*i18n*/ { id: 'Replace any part with your own wording.' },
   writeOwn: /*i18n*/ { id: 'Write our own' },
   loadingPreview: /*i18n*/ { id: 'Loading the proposal preview' },
@@ -118,25 +118,25 @@ const SECTION_ABOUT: Record<Exclude<ProposalSection, 'timeline'>, MessageRef> = 
 
 const PHASE_COUNT = /*i18n*/ { id: '{count, plural, one {# phase} other {# phases}}' };
 
-/** Each part's *HelioGrid's* line (`ValueSource`): whose it is, what it holds, and the field it names. */
+/** Each part's *Raylinea's* line (`ValueSource`): whose it is, what it holds, and the field it names. */
 const PLATFORM_PART = {
   cover: {
-    layer: /*i18n*/ { id: "HelioGrid's cover" },
+    layer: /*i18n*/ { id: "Raylinea's cover" },
     source: /*i18n*/ { id: 'name and logo only' },
     field: /*i18n*/ { id: 'Cover' },
   },
   sections: {
-    layer: /*i18n*/ { id: "HelioGrid's standard" },
+    layer: /*i18n*/ { id: "Raylinea's standard" },
     source: /*i18n*/ { id: 'every section prints' },
     field: /*i18n*/ { id: 'Sections that print' },
   },
   terms: {
-    layer: /*i18n*/ { id: "HelioGrid's standard terms" },
+    layer: /*i18n*/ { id: "Raylinea's standard terms" },
     source: /*i18n*/ { id: 'validity, payment, changes and warranties' },
     field: /*i18n*/ { id: 'Terms and conditions' },
   },
   timeline: {
-    layer: /*i18n*/ { id: "HelioGrid's standard phases" },
+    layer: /*i18n*/ { id: "Raylinea's standard phases" },
     source: /*i18n*/ { id: 'from order to handover' },
     field: /*i18n*/ { id: 'Project timeline' },
   },

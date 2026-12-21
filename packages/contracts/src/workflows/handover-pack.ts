@@ -12,7 +12,7 @@ import { defineWorkflow, type WorkflowResult } from './registry';
  */
 export const handoverPackWorkflow = defineWorkflow({
   name: 'handoverPack',
-  taskQueue: 'heliogrid-projects',
+  taskQueue: 'raylinea-projects',
   input: z.object({
     eventId: z.string().uuid(),
     tenantId: z.string().uuid(),

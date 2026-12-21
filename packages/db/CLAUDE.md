@@ -1,7 +1,7 @@
 # @raylinea/db — append-only, tenant-scoped, fail-closed
 
 > Migration numbers go in LANDING order: a branch whose merge of `origin/main` brings a migration
-> renumbers its own after it, fixes the docs that name it, and rebuilds `heliogrid_test`
+> renumbers its own after it, fixes the docs that name it, and rebuilds `raylinea_test`
 > (`infra/README.md`).
 
 ## What lives here / what must never live here
@@ -31,15 +31,15 @@ A draft takes drizzle's own number and a random name (`0011_pink_yellowjacket.sq
 then move it to `migrations/` as the next free `NNNN_<what>.sql`.
 
 `pnpm db:migrate` migrates the database `$DATABASE_ADMIN_URL` (else `$DATABASE_URL`) names in the
-shell. A session migrates only `heliogrid_test`, with the test-database prefix (`CLAUDE.md` §5);
-`heliogrid_dev` is the owner's — tell them when it lags. It prints the database before it applies
+shell. A session migrates only `raylinea_test`, with the test-database prefix (`CLAUDE.md` §5);
+`raylinea_dev` is the owner's — tell them when it lags. It prints the database before it applies
 anything, and refuses a URL typed after it.
 
 ## Rules
 
 - Migrations are append-only: add a new file; the runner refuses an edited applied one.
 - A migration runs in one transaction. One that cannot (`CREATE INDEX CONCURRENTLY`) starts with
-  `-- heliogrid:no-transaction`, separates its statements with `--> statement-breakpoint` (the
+  `-- raylinea:no-transaction`, separates its statements with `--> statement-breakpoint` (the
   runner sends each on its own), and makes every one idempotent (`IF NOT EXISTS`): a crash mid-apply
   runs it again.
 - `lock_timeout` is 3 s: a migration stuck behind a long query aborts. Run it again; never raise
@@ -68,7 +68,7 @@ anything, and refuses a URL typed after it.
 
 ## Done means
 
-`pnpm db:migrate` run twice on `heliogrid_test` (the second applies nothing), then the invariants.
+`pnpm db:migrate` run twice on `raylinea_test` (the second applies nothing), then the invariants.
 
 ## Traps
 

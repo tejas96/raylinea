@@ -14,7 +14,7 @@ import { trackMovesOf, useShareOnArrival } from './hooks/use-track-moves';
 import { styles } from './styles';
 
 /**
- * A proposal opens at `heliogrid://proposals/<id>` — from the list, a lead, a search result or a
+ * A proposal opens at `raylinea://proposals/<id>` — from the list, a lead, a search result or a
  * notice; `?share=1` opens its share sheet on arrival (the document's and the versions' *Share*).
  */
 type Props = StaticScreenProps<{ proposalId: string; share?: string }>;

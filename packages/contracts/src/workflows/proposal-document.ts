@@ -19,7 +19,7 @@ import { defineWorkflow, type WorkflowResult } from './registry';
  */
 export const proposalDocumentWorkflow = defineWorkflow({
   name: 'proposalDocument',
-  taskQueue: 'heliogrid-projects',
+  taskQueue: 'raylinea-projects',
   input: z.object({
     tenantId: z.string().uuid(),
     versionId: z.string().uuid(),

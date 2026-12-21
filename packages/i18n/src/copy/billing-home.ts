@@ -32,7 +32,7 @@ export const BILLING_HOME = {
   aboutMethod: /*i18n*/ { id: 'About your payment method' },
   aboutMethodTitle: /*i18n*/ { id: 'Where your payment details live' },
   aboutMethodBody: /*i18n*/ {
-    id: 'Your payment provider keeps your UPI and bank details. HelioGrid never sees or stores them.',
+    id: 'Your payment provider keeps your UPI and bank details. Raylinea never sees or stores them.',
   },
   methodLater: /*i18n*/ { id: 'Set up when you choose a plan' },
   autoPay: /*i18n*/ { id: 'AutoPay' },

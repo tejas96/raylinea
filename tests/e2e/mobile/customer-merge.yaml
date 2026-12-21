@@ -2,9 +2,9 @@
 # their address; the review sleeps until each differing field is picked from the record that stays;
 # the confirm names what moves, that no money changes and that it cannot be undone; the merge runs
 # only on its press and lands calm on Open customer, which opens the lead that stayed.
-appId: com.heliogrid.app
+appId: com.raylinea.app
 ---
-- openLink: heliogrid://customers/merge?survivorId=${SURVIVOR_ID}&loserId=${LOSER_ID}
+- openLink: raylinea://customers/merge?survivorId=${SURVIVOR_ID}&loserId=${LOSER_ID}
 - extendedWaitUntil:
     visible: ${MERGE_TITLE}
     timeout: 15000

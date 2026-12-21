@@ -16,7 +16,7 @@ import { useProposalMoves } from '../shared/use-proposal-moves';
 import { ShellPage } from '../shell/components/ShellPage';
 import { styles } from './styles';
 
-/** A proposal's versions open at `heliogrid://proposals/<id>/versions`. */
+/** A proposal's versions open at `raylinea://proposals/<id>/versions`. */
 type Props = StaticScreenProps<{ proposalId: string }>;
 
 /**

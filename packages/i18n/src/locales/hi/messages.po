@@ -7310,8 +7310,8 @@ msgstr "पहले से लगा है"
 
 #. js-lingui-explicit-id
 #: src/copy/company-signup.ts:24
-msgid "Already on HelioGrid?"
-msgstr "पहले से HelioGrid पर हैं?"
+msgid "Already on Raylinea?"
+msgstr "पहले से Raylinea पर हैं?"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-after-in-force.ts:18
@@ -7854,11 +7854,6 @@ msgid "Ask for this lead"
 msgstr "यह लीड माँगें"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-builder-findings.ts:49
-msgid "Ask HelioGrid support to update them"
-msgstr "इन्हें अपडेट करने के लिए HelioGrid सपोर्ट से कहें"
-
-#. js-lingui-explicit-id
 #: src/copy/lead-inbox.ts:39
 msgid "Ask on the first call"
 msgstr "पहली कॉल पर पूछें"
@@ -7872,6 +7867,11 @@ msgstr "उनमें से किसी से स्प्रेडशी�
 #: src/copy/customer-page-proposal.ts:35
 msgid "Ask or change"
 msgstr "पूछें या बदलें"
+
+#. js-lingui-explicit-id
+#: src/copy/proposal-builder-findings.ts:49
+msgid "Ask Raylinea support to update them"
+msgstr "इन्हें अपडेट करने के लिए Raylinea सपोर्ट से कहें"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-frames.ts:49
@@ -10692,13 +10692,13 @@ msgstr "फिर भी आगे बढ़ें"
 
 #. js-lingui-explicit-id
 #: src/copy/company-profile.ts:60
-msgid "Continue setting up HelioGrid without saving your company profile"
-msgstr "अपनी कंपनी प्रोफ़ाइल सहेजे बिना HelioGrid का सेटअप जारी रखें"
+msgid "Continue setting up Raylinea without saving your company profile"
+msgstr "अपनी कंपनी प्रोफ़ाइल सहेजे बिना Raylinea का सेटअप जारी रखें"
 
 #. js-lingui-explicit-id
 #: src/copy/company-profile.ts:55
-msgid "Continue setting up HelioGrid without your company profile"
-msgstr "अपनी कंपनी प्रोफ़ाइल के बिना HelioGrid का सेटअप जारी रखें"
+msgid "Continue setting up Raylinea without your company profile"
+msgstr "अपनी कंपनी प्रोफ़ाइल के बिना Raylinea का सेटअप जारी रखें"
 
 #. js-lingui-explicit-id
 #: src/copy/invite.ts:50
@@ -14211,11 +14211,6 @@ msgid "From Business profile"
 msgstr "व्यवसाय प्रोफ़ाइल से"
 
 #. js-lingui-explicit-id
-#: src/copy/notifications.ts:38
-msgid "From HelioGrid · product news"
-msgstr "HelioGrid की ओर से · प्रोडक्ट समाचार"
-
-#. js-lingui-explicit-id
 #: src/copy/proposal-template.ts:140
 msgid "from order to handover"
 msgstr "ऑर्डर से हैंडओवर तक"
@@ -14224,6 +14219,11 @@ msgstr "ऑर्डर से हैंडओवर तक"
 #: src/copy/proposal-template.ts:113
 msgid "From Payment terms"
 msgstr "भुगतान की शर्तों से"
+
+#. js-lingui-explicit-id
+#: src/copy/notifications.ts:38
+msgid "From Raylinea · product news"
+msgstr "Raylinea की ओर से · प्रोडक्ट समाचार"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-after-won.ts:59
@@ -15165,101 +15165,6 @@ msgstr "किससे टिका"
 #: src/copy/studio-steel-checked.ts:32
 msgid "held in a way this roof does not allow"
 msgstr "इस तरह थामा गया है जिसकी यह छत अनुमति नहीं देती"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:91
-msgid "HelioGrid accounts are mobile numbers. Google never makes a second account."
-msgstr "HelioGrid खाते मोबाइल नंबर होते हैं। Google से कभी दूसरा खाता नहीं बनता।"
-
-#. js-lingui-explicit-id
-#: src/copy/actor-class.ts:19
-msgid "HelioGrid agent"
-msgstr "HelioGrid एजेंट"
-
-#. js-lingui-explicit-id
-#: src/copy/connection.ts:11
-msgid "HelioGrid could not be reached"
-msgstr "HelioGrid से संपर्क नहीं हो सका"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:57
-msgid "HelioGrid could not be reached, from your side or ours."
-msgstr "HelioGrid से संपर्क नहीं हो सका, आपकी ओर से या हमारी ओर से।"
-
-#. js-lingui-explicit-id
-#: src/copy/api-error.ts:89
-msgid "HelioGrid could not be reached, from your side or ours. If you were saving, check whether it saved before trying again."
-msgstr "HelioGrid तक पहुँचा नहीं जा सका — आपकी ओर से या हमारी ओर से। अगर आप कुछ सेव कर रहे थे, तो दोबारा कोशिश करने से पहले देख लें कि वह सेव हुआ या नहीं।"
-
-#. js-lingui-explicit-id
-#: src/copy/api-error.ts:92
-msgid "HelioGrid did not answer in time. If you were saving, check whether it saved before trying again."
-msgstr "HelioGrid ने समय पर जवाब नहीं दिया। अगर आप कुछ सेव कर रहे थे, तो दोबारा कोशिश करने से पहले देख लें कि वह सेव हुआ या नहीं।"
-
-#. js-lingui-explicit-id
-#: src/copy/invite.ts:57
-msgid "HelioGrid messages their phone"
-msgstr "HelioGrid उनके फ़ोन पर संदेश भेजता है"
-
-#. js-lingui-explicit-id
-#: src/copy/project-handover.ts:43
-msgid "HelioGrid never claims it was delivered."
-msgstr "HelioGrid कभी दावा नहीं करता कि संदेश पहुँच गया।"
-
-#. js-lingui-explicit-id
-#: src/copy/invite.ts:33
-msgid "HelioGrid sends the message to this number — it does not come from your phone."
-msgstr "HelioGrid इस नंबर पर संदेश भेजता है — यह आपके फ़ोन से नहीं जाता।"
-
-#. js-lingui-explicit-id
-#: src/copy/proposal-after-track.ts:24
-msgid "HelioGrid shows when the link is opened. It never claims that a message was delivered."
-msgstr "लिंक खुलने पर HelioGrid बताता है। यह कभी दावा नहीं करता कि संदेश पहुँच गया।"
-
-#. js-lingui-explicit-id
-#: src/copy/api-error.ts:95
-msgid "HelioGrid's answer could not be read. If you were saving, check whether it saved before trying again."
-msgstr "HelioGrid का जवाब पढ़ा नहीं जा सका। अगर आप कुछ सेव कर रहे थे, तो दोबारा कोशिश करने से पहले देख लें कि वह सेव हुआ या नहीं।"
-
-#. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:124
-msgid "HelioGrid's cover"
-msgstr "HelioGrid का कवर"
-
-#. js-lingui-explicit-id
-#: src/copy/studio-steel-engineer.ts:38
-msgid "HelioGrid’s own and the market’s start values: check each"
-msgstr "HelioGrid के अपने और बाज़ार के शुरुआती मान: हर एक जाँचें"
-
-#. js-lingui-explicit-id
-#: src/copy/studio-steel-engineer.ts:92
-msgid "HelioGrid’s own joint: the plate, its holes and its bolts, to confirm"
-msgstr "HelioGrid का अपना जोड़: प्लेट, उसके छेद और उसके बोल्ट, पुष्टि करनी है"
-
-#. js-lingui-explicit-id
-#: src/copy/studio-steel-engineer.ts:30
-msgid "HelioGrid’s own start sizes, not a code"
-msgstr "HelioGrid के अपने शुरुआती साइज़, कोई कोड नहीं"
-
-#. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:129
-msgid "HelioGrid's standard"
-msgstr "HelioGrid का मानक"
-
-#. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:58
-msgid "HelioGrid’s standard · used by every new proposal"
-msgstr "HelioGrid का मानक · हर नया प्रस्ताव इसी से"
-
-#. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:139
-msgid "HelioGrid's standard phases"
-msgstr "HelioGrid के मानक चरण"
-
-#. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:134
-msgid "HelioGrid's standard terms"
-msgstr "HelioGrid की मानक शर्तें"
 
 #. js-lingui-explicit-id
 #: src/copy/payment-messages.ts:22
@@ -19090,8 +18995,8 @@ msgstr "देय पैसा लोड नहीं हुआ"
 
 #. js-lingui-explicit-id
 #: src/copy/payments-screen.ts:129
-msgid "Money goes straight to your bank. HelioGrid never holds it."
-msgstr "पैसा सीधे आपके बैंक में जाता है। HelioGrid इसे कभी नहीं रखता।"
+msgid "Money goes straight to your bank. Raylinea never holds it."
+msgstr "पैसा सीधे आपके बैंक में जाता है। Raylinea इसे कभी नहीं रखता।"
 
 #. js-lingui-explicit-id
 #: src/copy/money-summary.ts:10
@@ -19590,13 +19495,13 @@ msgstr "हाथ से खिसकाया गया"
 #. js-lingui-explicit-id
 #: src/copy/project-detail.ts:38
 #: src/copy/project-timeline.ts:31
-msgid "Moved by HelioGrid · {proof}"
-msgstr "HelioGrid ने आगे बढ़ाया · {proof}"
+msgid "Moved by Raylinea · {proof}"
+msgstr "Raylinea ने आगे बढ़ाया · {proof}"
 
 #. js-lingui-explicit-id
 #: src/copy/project-page.ts:35
-msgid "Moved by HelioGrid · {stage}"
-msgstr "HelioGrid ने आगे बढ़ाया · {stage}"
+msgid "Moved by Raylinea · {stage}"
+msgstr "Raylinea ने आगे बढ़ाया · {stage}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-change.ts:19
@@ -20068,8 +19973,8 @@ msgstr "नई केबल"
 
 #. js-lingui-explicit-id
 #: src/copy/sign-in.ts:15
-msgid "New company on HelioGrid?"
-msgstr "HelioGrid पर नई कंपनी?"
+msgid "New company on Raylinea?"
+msgstr "Raylinea पर नई कंपनी?"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-roof-tags.ts:45
@@ -23073,8 +22978,8 @@ msgstr "एक लिंक जिसे ग्राहक खोलता, प
 
 #. js-lingui-explicit-id
 #: src/copy/company-signup.ts:64
-msgid "One mobile number is one HelioGrid account, whichever way you come in."
-msgstr "एक मोबाइल नंबर एक HelioGrid खाता है, आप किसी भी रास्ते से आएँ।"
+msgid "One mobile number is one Raylinea account, whichever way you come in."
+msgstr "एक मोबाइल नंबर एक Raylinea खाता है, आप किसी भी रास्ते से आएँ।"
 
 #. js-lingui-explicit-id
 #: src/copy/company-signup.ts:63
@@ -23474,8 +23379,8 @@ msgstr "Google साइन इन खुल रहा है"
 
 #. js-lingui-explicit-id
 #: src/copy/boot.ts:6
-msgid "Opening HelioGrid"
-msgstr "HelioGrid खुल रहा है"
+msgid "Opening Raylinea"
+msgstr "Raylinea खुल रहा है"
 
 #. js-lingui-explicit-id
 #: src/copy/lead-designs.ts:38
@@ -26277,6 +26182,101 @@ msgid "Rates in force"
 msgstr "लागू दरें"
 
 #. js-lingui-explicit-id
+#: src/copy/sign-in.ts:91
+msgid "Raylinea accounts are mobile numbers. Google never makes a second account."
+msgstr "Raylinea खाते मोबाइल नंबर होते हैं। Google से कभी दूसरा खाता नहीं बनता।"
+
+#. js-lingui-explicit-id
+#: src/copy/actor-class.ts:19
+msgid "Raylinea agent"
+msgstr "Raylinea एजेंट"
+
+#. js-lingui-explicit-id
+#: src/copy/connection.ts:11
+msgid "Raylinea could not be reached"
+msgstr "Raylinea से संपर्क नहीं हो सका"
+
+#. js-lingui-explicit-id
+#: src/copy/sign-in.ts:57
+msgid "Raylinea could not be reached, from your side or ours."
+msgstr "Raylinea से संपर्क नहीं हो सका, आपकी ओर से या हमारी ओर से।"
+
+#. js-lingui-explicit-id
+#: src/copy/api-error.ts:89
+msgid "Raylinea could not be reached, from your side or ours. If you were saving, check whether it saved before trying again."
+msgstr "Raylinea तक पहुँचा नहीं जा सका — आपकी ओर से या हमारी ओर से। अगर आप कुछ सेव कर रहे थे, तो दोबारा कोशिश करने से पहले देख लें कि वह सेव हुआ या नहीं।"
+
+#. js-lingui-explicit-id
+#: src/copy/api-error.ts:92
+msgid "Raylinea did not answer in time. If you were saving, check whether it saved before trying again."
+msgstr "Raylinea ने समय पर जवाब नहीं दिया। अगर आप कुछ सेव कर रहे थे, तो दोबारा कोशिश करने से पहले देख लें कि वह सेव हुआ या नहीं।"
+
+#. js-lingui-explicit-id
+#: src/copy/invite.ts:57
+msgid "Raylinea messages their phone"
+msgstr "Raylinea उनके फ़ोन पर संदेश भेजता है"
+
+#. js-lingui-explicit-id
+#: src/copy/project-handover.ts:43
+msgid "Raylinea never claims it was delivered."
+msgstr "Raylinea कभी दावा नहीं करता कि संदेश पहुँच गया।"
+
+#. js-lingui-explicit-id
+#: src/copy/invite.ts:33
+msgid "Raylinea sends the message to this number — it does not come from your phone."
+msgstr "Raylinea इस नंबर पर संदेश भेजता है — यह आपके फ़ोन से नहीं जाता।"
+
+#. js-lingui-explicit-id
+#: src/copy/proposal-after-track.ts:24
+msgid "Raylinea shows when the link is opened. It never claims that a message was delivered."
+msgstr "लिंक खुलने पर Raylinea बताता है। यह कभी दावा नहीं करता कि संदेश पहुँच गया।"
+
+#. js-lingui-explicit-id
+#: src/copy/api-error.ts:95
+msgid "Raylinea's answer could not be read. If you were saving, check whether it saved before trying again."
+msgstr "Raylinea का जवाब पढ़ा नहीं जा सका। अगर आप कुछ सेव कर रहे थे, तो दोबारा कोशिश करने से पहले देख लें कि वह सेव हुआ या नहीं।"
+
+#. js-lingui-explicit-id
+#: src/copy/proposal-template.ts:124
+msgid "Raylinea's cover"
+msgstr "Raylinea का कवर"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-engineer.ts:38
+msgid "Raylinea’s own and the market’s start values: check each"
+msgstr "Raylinea के अपने और बाज़ार के शुरुआती मान: हर एक जाँचें"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-engineer.ts:92
+msgid "Raylinea’s own joint: the plate, its holes and its bolts, to confirm"
+msgstr "Raylinea का अपना जोड़: प्लेट, उसके छेद और उसके बोल्ट, पुष्टि करनी है"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-engineer.ts:30
+msgid "Raylinea’s own start sizes, not a code"
+msgstr "Raylinea के अपने शुरुआती साइज़, कोई कोड नहीं"
+
+#. js-lingui-explicit-id
+#: src/copy/proposal-template.ts:129
+msgid "Raylinea's standard"
+msgstr "Raylinea का मानक"
+
+#. js-lingui-explicit-id
+#: src/copy/proposal-defaults-words.ts:58
+msgid "Raylinea’s standard · used by every new proposal"
+msgstr "Raylinea का मानक · हर नया प्रस्ताव इसी से"
+
+#. js-lingui-explicit-id
+#: src/copy/proposal-template.ts:139
+msgid "Raylinea's standard phases"
+msgstr "Raylinea के मानक चरण"
+
+#. js-lingui-explicit-id
+#: src/copy/proposal-template.ts:134
+msgid "Raylinea's standard terms"
+msgstr "Raylinea की मानक शर्तें"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-roof-list.ts:67
 msgid "RCC"
 msgstr "RCC"
@@ -27071,8 +27071,8 @@ msgstr "कंपनी की टाइमलाइन पर रीसेट �
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-defaults-words.ts:69
-msgid "Reset to HelioGrid’s timeline"
-msgstr "HelioGrid की टाइमलाइन पर रीसेट करें"
+msgid "Reset to Raylinea’s timeline"
+msgstr "Raylinea की टाइमलाइन पर रीसेट करें"
 
 #. js-lingui-explicit-id
 #: src/copy/usage-page.ts:87
@@ -27817,7 +27817,7 @@ msgstr "इंतज़ार सहेजें"
 
 #. js-lingui-explicit-id
 #: src/copy/company-profile.ts:45
-msgid "Save your company profile and continue setting up HelioGrid"
+msgid "Save your company profile and continue setting up Raylinea"
 msgstr "अपनी कंपनी प्रोफ़ाइल सहेजें और आगे बढ़ें"
 
 #. js-lingui-explicit-id
@@ -29117,8 +29117,8 @@ msgstr "इसके बजाय साइन इन करें"
 
 #. js-lingui-explicit-id
 #: src/copy/invite-landing.ts:61
-msgid "Sign in to HelioGrid"
-msgstr "HelioGrid में साइन इन करें"
+msgid "Sign in to Raylinea"
+msgstr "Raylinea में साइन इन करें"
 
 #. js-lingui-explicit-id
 #: src/copy/company-signup.ts:61
@@ -29350,8 +29350,8 @@ msgstr "साइज़: {code}, जो हवा की कोई गति न
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel.ts:76
-msgid "Sizes: HelioGrid's own, not a code. Your engineer checks."
-msgstr "साइज़: HelioGrid के अपने, कोई कोड नहीं। आपके इंजीनियर जाँचते हैं।"
+msgid "Sizes: Raylinea's own, not a code. Your engineer checks."
+msgstr "साइज़: Raylinea के अपने, कोई कोड नहीं। आपके इंजीनियर जाँचते हैं।"
 
 #. js-lingui-explicit-id
 #: src/copy/billing-records.ts:49
@@ -29981,8 +29981,8 @@ msgstr "शुरुआती साइज़: {code}, जो हवा की �
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel.ts:73
-msgid "Start sizes: HelioGrid's own, not a code. Your engineer checks it and signs before you build."
-msgstr "शुरुआती साइज़: HelioGrid के अपने, कोई कोड नहीं। बनाने से पहले आपके इंजीनियर इसे जाँचकर साइन करते हैं।"
+msgid "Start sizes: Raylinea's own, not a code. Your engineer checks it and signs before you build."
+msgstr "शुरुआती साइज़: Raylinea के अपने, कोई कोड नहीं। बनाने से पहले आपके इंजीनियर इसे जाँचकर साइन करते हैं।"
 
 #. js-lingui-explicit-id
 #: src/copy/shell.ts:112
@@ -30214,8 +30214,8 @@ msgstr "अभी जाँच रहे हैं कि आपने इसक
 
 #. js-lingui-explicit-id
 #: src/copy/connection.ts:13
-msgid "Still no answer from HelioGrid."
-msgstr "HelioGrid से अभी भी कोई जवाब नहीं।"
+msgid "Still no answer from Raylinea."
+msgstr "Raylinea से अभी भी कोई जवाब नहीं।"
 
 #. js-lingui-explicit-id
 #: src/copy/dropzone.ts:24
@@ -33174,8 +33174,8 @@ msgstr "दूरियाँ: {source}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-rails.ts:35
-msgid "The spacings: HelioGrid’s own start, not a maker’s table. Your engineer checks them."
-msgstr "दूरियाँ: HelioGrid की अपनी शुरुआती, किसी निर्माता की तालिका नहीं। आपका इंजीनियर इन्हें जाँचता है।"
+msgid "The spacings: Raylinea’s own start, not a maker’s table. Your engineer checks them."
+msgstr "दूरियाँ: Raylinea की अपनी शुरुआती, किसी निर्माता की तालिका नहीं। आपका इंजीनियर इन्हें जाँचता है।"
 
 #. js-lingui-explicit-id
 #: src/copy/project-next.ts:44
@@ -33990,8 +33990,8 @@ msgstr "यह सीढ़ियों का रास्ता है।"
 
 #. js-lingui-explicit-id
 #: src/copy/shell.ts:70
-msgid "This is version {current}. HelioGrid now needs version {required} or later."
-msgstr "यह वर्शन {current} है। HelioGrid को अब वर्शन {required} या उसके बाद का चाहिए।"
+msgid "This is version {current}. Raylinea now needs version {required} or later."
+msgstr "यह वर्शन {current} है। Raylinea को अब वर्शन {required} या उसके बाद का चाहिए।"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-rows.ts:40
@@ -34448,8 +34448,8 @@ msgstr "यह चरण लोड नहीं हुआ"
 
 #. js-lingui-explicit-id
 #: src/copy/api-error.ts:98
-msgid "This stopped before HelioGrid answered. If you were saving, check whether it saved before trying again."
-msgstr "HelioGrid के जवाब देने से पहले यह रुक गया। अगर आप कुछ सेव कर रहे थे, तो दोबारा कोशिश करने से पहले देख लें कि वह सेव हुआ या नहीं।"
+msgid "This stopped before Raylinea answered. If you were saving, check whether it saved before trying again."
+msgstr "Raylinea के जवाब देने से पहले यह रुक गया। अगर आप कुछ सेव कर रहे थे, तो दोबारा कोशिश करने से पहले देख लें कि वह सेव हुआ या नहीं।"
 
 #. js-lingui-explicit-id
 #: src/copy/payments-screen.ts:162
@@ -35182,8 +35182,8 @@ msgstr "90° घुमाएँ"
 
 #. js-lingui-explicit-id
 #: src/copy/profile-preferences.ts:41
-msgid "Turn a group off to stop its push. Every notification still arrives in HelioGrid — Notifications keeps the record either way."
-msgstr "किसी समूह का पुश रोकने के लिए उसे बंद करें। हर सूचना फिर भी HelioGrid में आती है — सूचनाएँ में उसका रिकॉर्ड हर हाल में रहता है।"
+msgid "Turn a group off to stop its push. Every notification still arrives in Raylinea — Notifications keeps the record either way."
+msgstr "किसी समूह का पुश रोकने के लिए उसे बंद करें। हर सूचना फिर भी Raylinea में आती है — सूचनाएँ में उसका रिकॉर्ड हर हाल में रहता है।"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-roof-lines.ts:23
@@ -35488,8 +35488,8 @@ msgstr "तक"
 
 #. js-lingui-explicit-id
 #: src/copy/on-its-way.ts:18
-msgid "Until it arrives, the rest of HelioGrid works as it does today."
-msgstr "इसके आने तक, HelioGrid का बाकी सब आज की तरह चलता है।"
+msgid "Until it arrives, the rest of Raylinea works as it does today."
+msgstr "इसके आने तक, Raylinea का बाकी सब आज की तरह चलता है।"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-said-why.ts:18
@@ -35572,11 +35572,6 @@ msgid "Update"
 msgstr "अपडेट करें"
 
 #. js-lingui-explicit-id
-#: src/copy/shell.ts:69
-msgid "Update HelioGrid"
-msgstr "HelioGrid अपडेट करें"
-
-#. js-lingui-explicit-id
 #: src/copy/shell.ts:105
 msgid "Update on Google Play"
 msgstr "Google Play पर अपडेट करें"
@@ -35591,6 +35586,11 @@ msgstr "App Store पर अपडेट करें"
 #: src/copy/role-matrix.ts:55
 msgid "Update project stages"
 msgstr "प्रोजेक्ट के चरण अपडेट करें"
+
+#. js-lingui-explicit-id
+#: src/copy/shell.ts:69
+msgid "Update Raylinea"
+msgstr "Raylinea अपडेट करें"
 
 #. js-lingui-explicit-id
 #: src/copy/billing-strip.ts:48
@@ -35968,8 +35968,8 @@ msgstr "इस्तेमाल हुआ"
 
 #. js-lingui-explicit-id
 #: src/copy/brand-colour-field.ts:15
-msgid "Used on the proposal PDF and the customer link page. The HelioGrid app itself is never restyled."
-msgstr "प्रस्ताव की PDF और ग्राहक के लिंक पेज पर इस्तेमाल होता है। HelioGrid ऐप का रूप कभी नहीं बदलता।"
+msgid "Used on the proposal PDF and the customer link page. The Raylinea app itself is never restyled."
+msgstr "प्रस्ताव की PDF और ग्राहक के लिंक पेज पर इस्तेमाल होता है। Raylinea ऐप का रूप कभी नहीं बदलता।"
 
 #. js-lingui-explicit-id
 #: src/copy/pricing.ts:75
@@ -38401,8 +38401,8 @@ msgstr "आप ऑफ़लाइन हैं। LiDAR के लिए इं�
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-template.ts:60
-msgid "You're on HelioGrid's standard template"
-msgstr "आप HelioGrid के मानक टेम्पलेट पर हैं"
+msgid "You're on Raylinea's standard template"
+msgstr "आप Raylinea के मानक टेम्पलेट पर हैं"
 
 #. js-lingui-explicit-id
 #: src/copy/setup-ready.ts:11
@@ -38458,8 +38458,8 @@ msgstr "आपके जवाब सहेजे नहीं गए"
 
 #. js-lingui-explicit-id
 #: src/copy/setup-what-you-sell.ts:23
-msgid "Your answers set the starting point for every proposal HelioGrid builds."
-msgstr "आपके जवाब HelioGrid के बनाए हर प्रस्ताव का शुरुआती बिंदु तय करते हैं।"
+msgid "Your answers set the starting point for every proposal Raylinea builds."
+msgstr "आपके जवाब Raylinea के बनाए हर प्रस्ताव का शुरुआती बिंदु तय करते हैं।"
 
 #. js-lingui-explicit-id
 #: src/copy/branding.ts:57
@@ -38688,8 +38688,8 @@ msgstr "आपके डिवाइस की भाषा"
 
 #. js-lingui-explicit-id
 #: src/copy/setup-language.ts:24
-msgid "Your device’s language isn’t in HelioGrid yet, so the app started in English."
-msgstr "आपके डिवाइस की भाषा अभी HelioGrid में नहीं है, इसलिए ऐप अंग्रेज़ी में शुरू हुआ।"
+msgid "Your device’s language isn’t in Raylinea yet, so the app started in English."
+msgstr "आपके डिवाइस की भाषा अभी Raylinea में नहीं है, इसलिए ऐप अंग्रेज़ी में शुरू हुआ।"
 
 #. js-lingui-explicit-id
 #: src/copy/customer-page-phases.ts:80
@@ -38893,13 +38893,13 @@ msgstr "आपके निर्माता पढ़े नहीं जा �
 
 #. js-lingui-explicit-id
 #: src/copy/company-signup.ts:20
-msgid "Your mobile number becomes your HelioGrid account."
-msgstr "आपका मोबाइल नंबर आपका HelioGrid खाता बन जाता है।"
+msgid "Your mobile number becomes your Raylinea account."
+msgstr "आपका मोबाइल नंबर आपका Raylinea खाता बन जाता है।"
 
 #. js-lingui-explicit-id
 #: src/copy/sign-in.ts:10
-msgid "Your mobile number is your HelioGrid account."
-msgstr "आपका मोबाइल नंबर ही आपका HelioGrid खाता है।"
+msgid "Your mobile number is your Raylinea account."
+msgstr "आपका मोबाइल नंबर ही आपका Raylinea खाता है।"
 
 #. js-lingui-explicit-id
 #: src/copy/role-card.ts:94
@@ -39024,8 +39024,8 @@ msgstr "आपका भुगतान नहीं हो सका"
 
 #. js-lingui-explicit-id
 #: src/copy/billing-home.ts:34
-msgid "Your payment provider keeps your UPI and bank details. HelioGrid never sees or stores them."
-msgstr "आपके UPI और बैंक विवरण आपका भुगतान प्रदाता रखता है। HelioGrid उन्हें कभी नहीं देखता या रखता।"
+msgid "Your payment provider keeps your UPI and bank details. Raylinea never sees or stores them."
+msgstr "आपके UPI और बैंक विवरण आपका भुगतान प्रदाता रखता है। Raylinea उन्हें कभी नहीं देखता या रखता।"
 
 #. js-lingui-explicit-id
 #: src/copy/payment-terms.ts:25

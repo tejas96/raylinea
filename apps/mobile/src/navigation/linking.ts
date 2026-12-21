@@ -18,7 +18,7 @@ import { onPushOpened, type PushSubject, pushThatOpenedTheApp } from '../push/me
  * `subscribe` turn its subject into the address its screen has (`subjectAddressOf`), so a push
  * reuses this same route table (`F6-02`).
  */
-const PREFIX = 'heliogrid://';
+const PREFIX = 'raylinea://';
 
 function linkOf(subject: PushSubject | null): string | null {
   const address = subjectAddressOf(subject?.subjectKind, subject?.subjectRef);

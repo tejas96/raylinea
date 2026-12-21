@@ -1,7 +1,7 @@
 /**
  * @raylinea/forms — headless form layer (foundation-dx spec §2). Apps import ONLY this
  * package for form state: react-hook-form directly is fenced (dep-cruiser
- * `forms-through-heliogrid-forms` + Biome noRestrictedImports).
+ * `forms-through-raylinea-forms` + Biome noRestrictedImports).
  */
 
 export type { Control, FieldErrors, SubmitHandler, UseFormReturn } from 'react-hook-form';

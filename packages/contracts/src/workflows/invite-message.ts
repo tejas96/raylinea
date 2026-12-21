@@ -12,7 +12,7 @@ import { defineWorkflow, type WorkflowResult } from './registry';
  */
 export const inviteMessageWorkflow = defineWorkflow({
   name: 'inviteMessage',
-  taskQueue: 'heliogrid-team',
+  taskQueue: 'raylinea-team',
   input: z.object({
     eventId: z.string().uuid(),
     tenantId: z.string().uuid(),

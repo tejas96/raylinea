@@ -10,7 +10,7 @@ import { defineWorkflow, type WorkflowResult } from './registry';
  */
 export const monthlySummaryWorkflow = defineWorkflow({
   name: 'monthlySummary',
-  taskQueue: 'heliogrid-reporting',
+  taskQueue: 'raylinea-reporting',
   input: z.object({}),
   result: z.object({ summarised: z.number().int().nonnegative() }),
   signals: {},

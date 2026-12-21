@@ -12,7 +12,7 @@ const TOKEN = 'the-invite-link-token-in-this-test';
 const minimum = readMinimumClientVersion({
   MOBILE_MIN_VERSION: '1.10',
   MOBILE_STORE_URL_IOS: 'https://apps.apple.com/app/id1111111111',
-  MOBILE_STORE_URL_ANDROID: 'https://play.google.com/store/apps/details?id=com.heliogrid.app',
+  MOBILE_STORE_URL_ANDROID: 'https://play.google.com/store/apps/details?id=com.raylinea.app',
 });
 
 describe('the too-old refusal’s log line', () => {

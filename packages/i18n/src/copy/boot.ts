@@ -3,7 +3,7 @@ import type { Translator } from '../runtime';
 
 /** The session's wait before any screen (`BootSplash`): what a screen reader says while it waits. */
 export const BOOT = {
-  opening: /*i18n*/ { id: 'Opening HelioGrid' },
+  opening: /*i18n*/ { id: 'Opening Raylinea' },
 } as const;
 
 export function bootLabel(translate: Translator['t']): TranslatedText {

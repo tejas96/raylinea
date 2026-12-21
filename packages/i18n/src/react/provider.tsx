@@ -38,7 +38,7 @@ export interface LocaleChange {
 
 const I18nControlsContext = createContext<I18nControls | null>(null);
 
-export interface HelioI18nProviderProps {
+export interface RaylineaI18nProviderProps {
   /**
    * The mount's runtime, built in a `useState` initialiser. Passed IN rather than created
    * here so the app can also hand it to `installFormsErrorMap` — zod's error map is a
@@ -77,13 +77,13 @@ export interface HelioI18nProviderProps {
  * the catalog swaps on the same instance and Lingui re-renders what reads it — which is what
  * keeps a half-typed form intact across the change (`F3-04`).
  */
-export function HelioI18nProvider({
+export function RaylineaI18nProvider({
   runtime,
   follow,
   device,
   onLocaleChange,
   children,
-}: HelioI18nProviderProps) {
+}: RaylineaI18nProviderProps) {
   const [locale, setLocaleState] = useState<UiLanguage>(runtime.locale);
 
   const announce = useCallback(
@@ -158,7 +158,7 @@ export function HelioI18nProvider({
 
 export function useI18n(): I18nControls {
   const controls = useContext(I18nControlsContext);
-  if (!controls) throw new Error('useI18n must be used inside <HelioI18nProvider>.');
+  if (!controls) throw new Error('useI18n must be used inside <RaylineaI18nProvider>.');
   return controls;
 }
 

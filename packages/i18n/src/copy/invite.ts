@@ -31,7 +31,7 @@ const INVITE = {
   namePlaceholder: /*i18n*/ { id: 'Anjali Kulkarni' },
   phone: /*i18n*/ { id: 'Their phone number' },
   phoneHelper: /*i18n*/ {
-    id: 'HelioGrid sends the message to this number — it does not come from your phone.',
+    id: 'Raylinea sends the message to this number — it does not come from your phone.',
   },
   rolesHeading: /*i18n*/ { id: 'What can they do?' },
   rolesGroup: /*i18n*/ { id: 'Roles for this invite' },
@@ -54,7 +54,7 @@ const INVITE = {
     id: 'Invite lasts {days, plural, one {# day} other {# days}} · cancel it from Team',
   },
   afterYouSend: /*i18n*/ { id: 'After you send' },
-  stepMessage: /*i18n*/ { id: 'HelioGrid messages their phone' },
+  stepMessage: /*i18n*/ { id: 'Raylinea messages their phone' },
   stepMessageLine: /*i18n*/ { id: 'Not from your number' },
   stepLasts: /*i18n*/ {
     id: 'The invite works for {days, plural, one {# day} other {# days}}',

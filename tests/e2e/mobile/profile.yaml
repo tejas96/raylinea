@@ -1,5 +1,5 @@
 # Profile & preferences: the member's own name, photo and language, opened from settings and closed back to it.
-appId: com.heliogrid.app
+appId: com.raylinea.app
 ---
 - runFlow:
     file: steps/open-setting.yaml

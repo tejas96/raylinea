@@ -29,7 +29,7 @@ import {
 
 /**
  * The platform's terms and phases in the reader's words (`packages/i18n` `documentDefaults`): a part
- * holding them is HelioGrid's.
+ * holding them is Raylinea's.
  */
 export type TemplateDefaults = Pick<DocumentDefaults, 'terms' | 'phases'>;
 
@@ -38,7 +38,7 @@ export interface PhaseRefusals {
   readonly description: TemplateRefusal | null;
 }
 
-/** Whether a part still reads HelioGrid's (`ValueSource`, *Write our own*). */
+/** Whether a part still reads Raylinea's (`ValueSource`, *Write our own*). */
 export function templatePartOrigin(
   draft: TemplateDraft,
   part: TemplatePart,
@@ -54,7 +54,7 @@ export function templatePartOrigin(
   return held[part] ? 'platform' : 'own';
 }
 
-/** The teaching banner shows while every part is HelioGrid's. */
+/** The teaching banner shows while every part is Raylinea's. */
 export function onPlatformTemplate(draft: TemplateDraft, defaults: TemplateDefaults): boolean {
   return TEMPLATE_PARTS.every((part) => templatePartOrigin(draft, part, defaults) === 'platform');
 }

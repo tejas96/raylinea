@@ -31,7 +31,7 @@ import {
 import { styles } from './styles';
 
 /**
- * A lead opens at `heliogrid://leads/<id>` — from a list, a search result or a notice (`F6-02`);
+ * A lead opens at `raylinea://leads/<id>` — from a list, a search result or a notice (`F6-02`);
  * `?won=1` opens its *Mark won* sheet on arrival, a proposal's *Confirm won* (`M07-62`).
  */
 type Props = StaticScreenProps<{ leadId: string; won?: string }>;

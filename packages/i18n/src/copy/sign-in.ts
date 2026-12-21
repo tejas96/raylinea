@@ -7,12 +7,12 @@
  */
 export const SIGN_IN = {
   signIn: /*i18n*/ { id: 'Sign in' },
-  intro: /*i18n*/ { id: 'Your mobile number is your HelioGrid account.' },
+  intro: /*i18n*/ { id: 'Your mobile number is your Raylinea account.' },
   mobileNumber: /*i18n*/ { id: 'Mobile number' },
   digitsMismatch: /*i18n*/ { id: 'That is {typed} digits. A mobile number here has {needed}.' },
   sendCode: /*i18n*/ { id: 'Send code' },
   sendingTheCode: /*i18n*/ { id: 'Sending the code' },
-  newCompany: /*i18n*/ { id: 'New company on HelioGrid?' },
+  newCompany: /*i18n*/ { id: 'New company on Raylinea?' },
   createCompany: /*i18n*/ { id: 'Create a company account' },
   changeLanguage: /*i18n*/ { id: 'Change language' },
   changeNumber: /*i18n*/ { id: 'Change number' },
@@ -54,7 +54,7 @@ export const SIGN_IN = {
   requestFailedTitle: /*i18n*/ { id: 'We could not send the code' },
   couldNotCallTitle: /*i18n*/ { id: 'We could not place the call' },
   ourSideFailed: /*i18n*/ { id: 'Something on our side failed' },
-  notReached: /*i18n*/ { id: 'HelioGrid could not be reached, from your side or ours.' },
+  notReached: /*i18n*/ { id: 'Raylinea could not be reached, from your side or ours.' },
   capTitle: /*i18n*/ { id: 'No more codes for {windowMinutes} minutes' },
   codeLimitsExplainerLabel: /*i18n*/ { id: 'About code limits' },
   codeLimitsExplainerTitle: /*i18n*/ { id: 'Code limits' },
@@ -89,7 +89,7 @@ export const SIGN_IN = {
   linkingExplainerLabel: /*i18n*/ { id: 'About linking your number' },
   linkingExplainerTitle: /*i18n*/ { id: 'How linking works' },
   linkingExplainerIntro: /*i18n*/ {
-    id: 'HelioGrid accounts are mobile numbers. Google never makes a second account.',
+    id: 'Raylinea accounts are mobile numbers. Google never makes a second account.',
   },
   linkingExplainerPage: /*i18n*/ {
     id: 'If this number already has an account, the Google login joins it. If it does not, the code takes you into company signup with the number carried in — the same rule as the front door.',

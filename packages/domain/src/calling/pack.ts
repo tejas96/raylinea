@@ -227,15 +227,15 @@ export const IN_CALLING_RULES: CallingRulesPack = {
     templates: {
       /** `M01-06` — the product name, the code, the never-call line; nothing else, in every language. */
       sign_in_code: {
-        en: 'HelioGrid: your sign-in code is {code}. We never call to ask for this code.',
-        hi: 'HelioGrid: आपका साइन-इन कोड {code} है। हम यह कोड पूछने के लिए कभी कॉल नहीं करते।',
-        mr: 'HelioGrid: तुमचा साइन-इन कोड {code} आहे. हा कोड विचारण्यासाठी आम्ही कधीही कॉल करत नाही.',
+        en: 'Raylinea: your sign-in code is {code}. We never call to ask for this code.',
+        hi: 'Raylinea: आपका साइन-इन कोड {code} है। हम यह कोड पूछने के लिए कभी कॉल नहीं करते।',
+        mr: 'Raylinea: तुमचा साइन-इन कोड {code} आहे. हा कोड विचारण्यासाठी आम्ही कधीही कॉल करत नाही.',
       },
       /** `M01-13` — who invited, to which company, and the one link; the product name untranslated. */
       team_invite: {
-        en: 'HelioGrid: {inviter} invited you to join {company}. Tap to accept: {link}',
-        hi: 'HelioGrid: {inviter} ने आपको {company} में शामिल होने के लिए आमंत्रित किया है। स्वीकार करने के लिए खोलें: {link}',
-        mr: 'HelioGrid: {inviter} यांनी तुम्हाला {company} मध्ये सामील होण्यासाठी आमंत्रित केले आहे. स्वीकारण्यासाठी उघडा: {link}',
+        en: 'Raylinea: {inviter} invited you to join {company}. Tap to accept: {link}',
+        hi: 'Raylinea: {inviter} ने आपको {company} में शामिल होने के लिए आमंत्रित किया है। स्वीकार करने के लिए खोलें: {link}',
+        mr: 'Raylinea: {inviter} यांनी तुम्हाला {company} मध्ये सामील होण्यासाठी आमंत्रित केले आहे. स्वीकारण्यासाठी उघडा: {link}',
       },
     },
     billingNotices: IN_BILLING_NOTICE_TEXTS,

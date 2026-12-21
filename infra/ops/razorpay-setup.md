@@ -4,7 +4,7 @@
 test-mode checks below pass on the real gateway. Live keys wait on KYC. **Account steps are the
 owner's** (an agent must not create accounts or handle passwords). Architecture is NOT blocked: the
 billing module builds against test keys + the webhook contract, and the entitlement
-machinery is in-house (docs/16, ADR-0013).
+machinery is in-house.
 
 ## 1. Owner: create the account (≈15 min)
 

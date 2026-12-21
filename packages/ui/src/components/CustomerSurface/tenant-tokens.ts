@@ -109,7 +109,7 @@ export function tenantTokens(brandColor: string | undefined): TenantTokens | nul
     '--link': ink,
     '--link-hover': darken(ink, 12),
     '--focus-ring': ink,
-    /* HelioGrid's iridescence is OUR identity, not the tenant's. On a tenant's page it would be
+    /* Raylinea's iridescence is OUR identity, not the tenant's. On a tenant's page it would be
        a second brand competing with theirs, so it resolves to their colour instead. */
     '--gradient-brand': `linear-gradient(135deg, ${brand} 0%, ${mixWhite(brand, 28)} 100%)`,
     '--glow-brand': `radial-gradient(circle, ${mixWhite(brand, 70)} 0%, rgba(255,255,255,0) 72%)`,

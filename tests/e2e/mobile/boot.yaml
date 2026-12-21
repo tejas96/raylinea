@@ -1,5 +1,5 @@
 # Boot: a fresh install opens, hands off from the boot screen, and a signed-out person meets the door.
-appId: com.heliogrid.app
+appId: com.raylinea.app
 ---
 - launchApp:
     clearState: true

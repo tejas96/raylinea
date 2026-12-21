@@ -76,4 +76,4 @@ export interface RoofDataPort {
 }
 
 /** A `symbol` on purpose: a string DI token collides silently across modules. */
-export const ROOF_DATA_PORT = Symbol.for('heliogrid.RoofDataPort');
+export const ROOF_DATA_PORT = Symbol.for('raylinea.RoofDataPort');

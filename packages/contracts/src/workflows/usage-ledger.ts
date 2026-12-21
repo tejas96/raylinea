@@ -18,7 +18,7 @@ import { defineWorkflow, type WorkflowResult } from './registry';
  */
 export const usageRecordWorkflow = defineWorkflow({
   name: 'usageRecord',
-  taskQueue: 'heliogrid-usage',
+  taskQueue: 'raylinea-usage',
   input: z.object({
     eventId: z.string().uuid(),
     tenantId: z.string().uuid(),
@@ -54,7 +54,7 @@ export interface UsageRecordActivities {
  */
 export const storageGaugeWorkflow = defineWorkflow({
   name: 'storageGauge',
-  taskQueue: 'heliogrid-usage',
+  taskQueue: 'raylinea-usage',
   input: z.object({}),
   result: z.object({ weighed: z.number().int().nonnegative() }),
   signals: {},

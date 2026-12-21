@@ -6,7 +6,7 @@
 #
 # When an operator does need it, it is a TEMPORARY, PRIVATE session, never a deployed service:
 #
-#   fly proxy 8080:8233 -a heliogrid-temporal      # 6PN only; nothing is published
+#   fly proxy 8080:8233 -a raylinea-temporal      # 6PN only; nothing is published
 #
 # ...against a UI container started by hand on the machine with this config. Two properties
 # must hold every time, and neither is default:
@@ -17,7 +17,7 @@
 # There is no read-only mode: the UI can terminate workflows and send signals. Whoever holds
 # this holds production.
 
-temporalGrpcAddress: heliogrid-temporal.internal:7233
+temporalGrpcAddress: raylinea-temporal.internal:7233
 enableUi: true
 
 # Bind to loopback INSIDE the machine. The only way in is `fly proxy`, which is authenticated
@@ -30,7 +30,7 @@ tls:
   caFile: /secrets/tls/ca-bundle.pem
   certFile: /secrets/tls/operator.pem
   keyFile: /secrets/tls/operator.key
-  serverName: heliogrid-temporal.internal
+  serverName: raylinea-temporal.internal
 
 # The operator's own token. `default` here is a placeholder for the identity provider's
 # issuance — never a long-lived token baked into an image.

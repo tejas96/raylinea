@@ -64,9 +64,9 @@ async function main() {
     return;
   }
   // The database checks write seed rows, so the owner's development data is never their target.
-  if ([env.DATABASE_ADMIN_URL, env.DATABASE_URL].some((each) => each?.includes('/heliogrid_dev'))) {
+  if ([env.DATABASE_ADMIN_URL, env.DATABASE_URL].some((each) => each?.includes('/raylinea_dev'))) {
     throw new Error(
-      'INVARIANTS NOT RUN: a database URL names heliogrid_dev. Put the test-database prefix (CLAUDE.md §5) in front.',
+      'INVARIANTS NOT RUN: a database URL names raylinea_dev. Put the test-database prefix (CLAUDE.md §5) in front.',
     );
   }
   const { tables, tenantTables, hasRlsSubjectRole } = await inspectDatabase(url);

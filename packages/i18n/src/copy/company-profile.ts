@@ -42,7 +42,7 @@ export const COMPANY_PROFILE = {
   reseedScope: /*i18n*/ { id: 'Only new proposals reprice · sent ones keep theirs' },
   marketDefaults: /*i18n*/ { id: 'Market defaults until you set these' },
   save: /*i18n*/ { id: 'Save and continue' },
-  saveSpoken: /*i18n*/ { id: 'Save your company profile and continue setting up HelioGrid' },
+  saveSpoken: /*i18n*/ { id: 'Save your company profile and continue setting up Raylinea' },
   saveChanges: /*i18n*/ { id: 'Save changes' },
   saveChangesSpoken: /*i18n*/ { id: 'Save changes to your business profile' },
   /** The toast a save that lands in settings raises (`SCR-M01-05` ruling 59). */
@@ -53,12 +53,12 @@ export const COMPANY_PROFILE = {
   unreadLine: /*i18n*/ { id: 'Our end, not yours · nothing is lost' },
   onward: /*i18n*/ { id: 'Continue without it' },
   onwardUnreadSpoken: /*i18n*/ {
-    id: 'Continue setting up HelioGrid without your company profile',
+    id: 'Continue setting up Raylinea without your company profile',
   },
   notSaved: /*i18n*/ { id: 'Not saved · our end · nothing typed is lost' },
   retrySaveSpoken: /*i18n*/ { id: 'Try saving your company profile again' },
   onwardUnsavedSpoken: /*i18n*/ {
-    id: 'Continue setting up HelioGrid without saving your company profile',
+    id: 'Continue setting up Raylinea without saving your company profile',
   },
   letterhead: /*i18n*/ { id: 'Your letterhead' },
   letterheadLogo: /*i18n*/ { id: 'Logo' },
