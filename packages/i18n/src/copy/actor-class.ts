@@ -16,7 +16,7 @@ const ACTOR_CLASS_LABEL = {
 /** What happened and who by, with no name. */
 const ACTOR_UNNAMED = {
   person: /*i18n*/ { id: 'A team member' },
-  agent: /*i18n*/ { id: 'HelioGrid agent' },
+  agent: /*i18n*/ { id: 'Raylinea agent' },
   system: /*i18n*/ { id: 'Automatic' },
   customer: /*i18n*/ { id: 'The customer' },
 } as const;

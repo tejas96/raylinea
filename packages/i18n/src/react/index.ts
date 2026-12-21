@@ -11,9 +11,9 @@ export { LanguageFollowsUser } from './follows-user';
 export type { LanguageChoice } from './language-choice';
 export { useLanguageChoice } from './language-choice';
 export type {
-  HelioI18nProviderProps,
   I18nControls,
   LocaleChange,
   LocaleChangeSource,
+  RaylineaI18nProviderProps,
 } from './provider';
-export { HelioI18nProvider, useI18n, useTranslate } from './provider';
+export { RaylineaI18nProvider, useI18n, useTranslate } from './provider';

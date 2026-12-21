@@ -142,13 +142,13 @@ describe('inviteLandingWords', () => {
     expect(wordsOf(asked).place).toEqual({
       title: 'Rajesh has been asked for a new invite',
       line: 'When Rajesh sends it, a new link reaches this phone.',
-      act: 'Sign in to HelioGrid',
+      act: 'Sign in to Raylinea',
       note: 'For an account you already have with another company.',
     });
     expect(wordsOf(at({ type: 'read-ended', read: { kind: 'gone' } })).place).toEqual({
       title: 'This invite is not there any more',
       line: 'It may already have been used, or taken back by the person who sent it.',
-      act: 'Sign in to HelioGrid',
+      act: 'Sign in to Raylinea',
       note: 'Not joined yet? Ask whoever invited you for a new invite.',
     });
   });
@@ -166,7 +166,7 @@ describe('inviteLandingWords', () => {
   });
 
   it.each([
-    ['unreached', 'HelioGrid could not be reached, from your side or ours.'],
+    ['unreached', 'Raylinea could not be reached, from your side or ours.'],
     ['failed', 'Something on our side failed'],
   ] as const)(
     'a decline that did not go through (%s) says why in the door’s words',
@@ -181,7 +181,7 @@ describe('inviteLandingWords', () => {
     expect(words.place).toEqual({
       title: 'This invite is closed',
       line: 'We have told Rajesh Kulkarni it was not for you. If it was meant for you after all, Rajesh can invite you again.',
-      act: 'Sign in to HelioGrid',
+      act: 'Sign in to Raylinea',
       note: 'For an account you already have with another company.',
     });
     expect(words.decline).toBeNull();

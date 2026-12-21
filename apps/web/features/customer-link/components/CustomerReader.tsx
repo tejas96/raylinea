@@ -6,7 +6,7 @@ import {
   type I18nRuntime,
   provenanceWords,
 } from '@raylinea/i18n';
-import { HelioI18nProvider, type LocaleChange, useI18n } from '@raylinea/i18n/react';
+import { type LocaleChange, RaylineaI18nProvider, useI18n } from '@raylinea/i18n/react';
 import {
   DisclosureWordsProvider,
   LoadingBars,
@@ -44,7 +44,7 @@ export function CustomerReader({
     if (source === 'user') chosen.current = true;
   }, []);
   return (
-    <HelioI18nProvider
+    <RaylineaI18nProvider
       runtime={mount.current}
       follow={chosen.current ? undefined : (language ?? undefined)}
       onLocaleChange={onLocaleChange}
@@ -52,7 +52,7 @@ export function CustomerReader({
       <ReaderWords awaiting={language} chosen={chosen}>
         {children}
       </ReaderWords>
-    </HelioI18nProvider>
+    </RaylineaI18nProvider>
   );
 }
 

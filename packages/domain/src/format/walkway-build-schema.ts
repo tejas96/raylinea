@@ -32,7 +32,8 @@ const walkwayBuildSchema = z.object({
   tallLowM: metres,
   guard: z.enum(['cage', 'line']),
   stairsFromDays: z.number().min(STEEL_USE_DAYS.min).max(STEEL_USE_DAYS.max),
-  source: z.string().min(1).max(400),
+  // Names a source for each of the build's numbers, so it is longer than one fact's.
+  source: z.string().min(1).max(800),
 });
 
 const anchor = z.object({ kn: z.number().positive().max(200), source: z.string().min(1).max(400) });

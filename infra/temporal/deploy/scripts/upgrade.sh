@@ -23,7 +23,7 @@ Upgrade to ${TARGET}
   0  Take a backup FIRST — scripts/backup.sh. An upgrade is the moment you most want one,
      and the moment you are least able to take one calmly.
   1  Update the schema with ${TARGET}'s temporal-sql-tool while the CURRENT server runs:
-       fly ssh console -a heliogrid-temporal -C "sh /etc/temporal/deploy-scripts/bootstrap-schema.sh"
+       fly ssh console -a raylinea-temporal -C "sh /etc/temporal/deploy-scripts/bootstrap-schema.sh"
      ...from an image already built at ${TARGET}, or by running the ${TARGET} admin-tools
      image against the same database.
   2  Confirm the OLD server still serves the updated schema:

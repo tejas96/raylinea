@@ -25,7 +25,7 @@ import {
  */
 const doc = generateOpenApi(apiContract, {
   info: {
-    title: 'HelioGrid API',
+    title: 'Raylinea API',
     version: '0.0.1',
     description: `Contract-first surface. Errors follow the canonical envelope { error: { code, message, details?, requestId } }. A request whose ${CLIENT_VERSION_HEADER} is below the server's minimum is answered ${CLIENT_UPGRADE_REQUIRED_STATUS} on every operation, before the operation runs.`,
   },

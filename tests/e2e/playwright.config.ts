@@ -23,11 +23,11 @@ registerHooks({
 });
 
 /* The flows sign companies up through the api and remove none, so off CI they run only against
-   the test database: both URLs name `heliogrid_test` (the test-database prefix, `CLAUDE.md` §5), and the
+   the test database: both URLs name `raylinea_test` (the test-database prefix, `CLAUDE.md` §5), and the
    api this config starts reads them, since a shell variable wins over `.env.local`. Off CI a
-   server already listening is never reused either: it may be one serving `heliogrid_dev`. */
+   server already listening is never reused either: it may be one serving `raylinea_dev`. */
 const ON_CI = process.env.CI !== undefined;
-const TEST_DATABASE = 'heliogrid_test';
+const TEST_DATABASE = 'raylinea_test';
 /* `.env.local` fills only what the shell left unset, so the prefix's test URLs stand; it gives the
    seed its `DEV_OTP_CODE`. CI sets its variables itself. */
 if (!ON_CI) {
@@ -43,9 +43,9 @@ if (!ON_CI) {
    by a run of the flows: the seed needs the worker and Temporal, which a flow run does not. */
 const SEEDING =
   !ON_CI &&
-  (process.env.HELIOGRID_QA_SEED === 'on' || process.argv.some((arg) => arg.includes('qa-seed')));
+  (process.env.RAYLINEA_QA_SEED === 'on' || process.argv.some((arg) => arg.includes('qa-seed')));
 /* Each Playwright worker reads this config again without the command line: it inherits the choice. */
-if (SEEDING) process.env.HELIOGRID_QA_SEED = 'on';
+if (SEEDING) process.env.RAYLINEA_QA_SEED = 'on';
 const databaseNameOf = (url: string | undefined) => {
   if (!url) return undefined;
   try {

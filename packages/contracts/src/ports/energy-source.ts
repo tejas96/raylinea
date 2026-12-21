@@ -45,4 +45,4 @@ export interface EnergySourceOfRecord {
 }
 
 /** A `symbol` on purpose: a string DI token collides silently across modules. */
-export const ENERGY_SOURCE_OF_RECORD = Symbol.for('heliogrid.EnergySourceOfRecord');
+export const ENERGY_SOURCE_OF_RECORD = Symbol.for('raylinea.EnergySourceOfRecord');

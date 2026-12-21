@@ -15,7 +15,7 @@ const HDG = 'hdg88';
 
 /**
  * What another market starts from: the same numbers, with no code behind the sizes ("Start sizes:
- * HelioGrid's own, not a code"), no wind shield and no walkway rule ("Check your country's rule").
+ * Raylinea's own, not a code"), no wind shield and no walkway rule ("Check your country's rule").
  */
 export const STEEL_FACTS_DEFAULT: SteelMarketFacts = {
   sections: STEEL_SECTIONS,

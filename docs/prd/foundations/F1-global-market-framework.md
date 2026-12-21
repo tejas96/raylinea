@@ -9,7 +9,7 @@ Status: draft · Origin mix: SRC/BRIEF (this document carries no `REC` items) ·
 This document is the market truth of the suite. It fixes, once and finally:
 
 1. **What a market pack is** — the versioned unit of market configuration that makes
-   HelioGrid global-ready: every market-specific fact in the product is pack data, never a
+   Raylinea global-ready: every market-specific fact in the product is pack data, never a
    module-level constant (§F1.1).
 2. **The pack surface** — the eight pack keys every market must author (`pack.tax`,
    `pack.subsidy`, `pack.calling-rules`, `pack.payment-rails`, `pack.certification-schemes`,

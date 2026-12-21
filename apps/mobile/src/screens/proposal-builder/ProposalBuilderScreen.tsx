@@ -30,7 +30,7 @@ import { useSheetsCloseOnLeave } from './hooks/use-sheets-close-on-leave';
 import { styles } from './styles';
 
 /**
- * The builder opens at `heliogrid://proposals/<id>/build`; `?step=<key>` names the step, else the
+ * The builder opens at `raylinea://proposals/<id>/build`; `?step=<key>` names the step, else the
  * first one presented opens.
  */
 type Props = StaticScreenProps<{ proposalId: string; step?: string }>;

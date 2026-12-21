@@ -32,7 +32,7 @@ export interface NotificationCardProps {
  * the glyph's place, an overline naming who speaks, and no unread mark.
  */
 export interface NotificationAnnouncementProps {
-  /** "From HelioGrid · product news". */
+  /** "From Raylinea · product news". */
   overline: TranslatedText;
   // biome-ignore lint/plugin/copy-prop-type: the record's words, fixed in its reader's language when the api wrote it (F6-08)
   title: string;

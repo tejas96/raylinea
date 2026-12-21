@@ -31,7 +31,7 @@ describe('leadActFailureWords — an act that came back undone says why where th
     [
       'no readable answer, never claimed as failed (F8-36)',
       { kind: 'failed', failure: 'no_answer', code: undefined, message: '' },
-      'HelioGrid did not answer in time. If you were saving, check whether it saved before trying again.',
+      'Raylinea did not answer in time. If you were saving, check whether it saved before trying again.',
     ],
     ['a code with words of its own', failed('FORBIDDEN'), "You don't have access to do that."],
     ['a code with none, shown as sent', failed('A_NEWER_CODE'), 'The server’s own sentence.'],

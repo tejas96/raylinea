@@ -10,8 +10,8 @@ import { redactCredentials } from '../../src/scripts/redact-credentials';
 describe('redactCredentials', () => {
   it.each([
     [
-      'connect ECONNREFUSED postgres://app_admin:hunter2@db.flycast:5432/heliogrid',
-      'connect ECONNREFUSED postgres://app_admin:***@db.flycast:5432/heliogrid',
+      'connect ECONNREFUSED postgres://app_admin:hunter2@db.flycast:5432/raylinea',
+      'connect ECONNREFUSED postgres://app_admin:***@db.flycast:5432/raylinea',
     ],
     [
       'rediss://default:s3cr%3Et@fly-x.upstash.io:6379 unreachable',
@@ -35,9 +35,9 @@ describe('redactCredentials', () => {
   });
 
   it('takes the WHOLE password when it holds an @, not the part before it', () => {
-    const line = 'FATAL postgres://app_runtime:p@ss@db:5432/heliogrid — role has no CONNECT';
+    const line = 'FATAL postgres://app_runtime:p@ss@db:5432/raylinea — role has no CONNECT';
     expect(redactCredentials(line)).toBe(
-      'FATAL postgres://app_runtime:***@db:5432/heliogrid — role has no CONNECT',
+      'FATAL postgres://app_runtime:***@db:5432/raylinea — role has no CONNECT',
     );
   });
 });

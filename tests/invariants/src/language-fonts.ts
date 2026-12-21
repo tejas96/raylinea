@@ -27,11 +27,11 @@ const MOBILE = 'apps/mobile';
 const LINE_BREAK = '\n';
 const PHONE_FONT_FOLDER = 'assets/fonts';
 const ANDROID_FONTS = 'android/app/src/main/res/font';
-const ANDROID_REGISTRY = 'android/app/src/main/java/com/heliogridmobile/MainApplication.kt';
+const ANDROID_REGISTRY = 'android/app/src/main/java/com/raylineamobile/MainApplication.kt';
 const ANDROID_LINKED = 'android/app/src/main/assets/fonts';
 const PHONE_FONT_LISTS = [
-  'ios/HelioGridMobile/Info.plist',
-  'ios/HelioGridMobile.xcodeproj/project.pbxproj',
+  'ios/RaylineaMobile/Info.plist',
+  'ios/RaylineaMobile.xcodeproj/project.pbxproj',
 ];
 /** The OpenType names a static instance is filed under, by `usWeightClass`. */
 const STATIC_WEIGHT_NAME: ReadonlyMap<number, string> = new Map([

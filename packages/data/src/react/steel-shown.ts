@@ -3,7 +3,7 @@ import {
   frameMaterialOf,
   frameNamedBy,
   frameRaftersNamed,
-  OWN_SIZES_SOURCE,
+  isOwnSizesSource,
   type SteelCardNote,
   type SteelFrame,
   type SteelTiedWhy,
@@ -184,7 +184,7 @@ export function shownOf(frame: SteelFrame | undefined): SteelShown | null {
 /** The code a steel's start sizes come from; `null` for the app's own. */
 export function codeOf(steel: StudioSteel | null): string | null {
   const source = steel?.frames[0]?.limits.source ?? null;
-  return source === null || source === OWN_SIZES_SOURCE ? null : source;
+  return source === null || isOwnSizesSource(source) ? null : source;
 }
 
 /**

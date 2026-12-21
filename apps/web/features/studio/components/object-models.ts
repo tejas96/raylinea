@@ -30,7 +30,7 @@ const kept = new Map<string, Promise<readonly ModelPart[]>>();
 const MOVE_ATTRIBUTE = '_move';
 
 const isShade = (node: Object3D) =>
-  node.userData.heliogrid_role === 'shade_proxy' || node.name.startsWith('Shade_Proxy');
+  node.userData.raylinea_role === 'shade_proxy' || node.name.startsWith('Shade_Proxy');
 
 /**
  * A model's drawn parts, its hidden shade shapes left out, each at the pose its clips start from.

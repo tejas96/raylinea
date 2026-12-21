@@ -19,9 +19,9 @@ const settingsFor = (endpoint: string, requestMs = 5_000): S3StoreSettings => ({
   provider: 'local',
   endpoint,
   region: 'us-east-1',
-  bucket: 'heliogrid-files-local',
-  accessKeyId: 'heliogrid',
-  secretAccessKey: 'heliogrid-local-secret',
+  bucket: 'raylinea-files-local',
+  accessKeyId: 'raylinea',
+  secretAccessKey: 'raylinea-local-secret',
   forcePathStyle: true,
   timeouts: { connectMs: requestMs, requestMs },
   maxAttempts: 1,
@@ -44,7 +44,7 @@ describe('S3ObjectStore links', () => {
     );
     expect(url.searchParams.has('x-amz-checksum-sha256')).toBe(false);
     expect(url.searchParams.get('X-Amz-Expires')).toBe('900');
-    expect(url.pathname).toBe('/heliogrid-files-local/tenant/file');
+    expect(url.pathname).toBe('/raylinea-files-local/tenant/file');
     expect(signed.headers['x-amz-checksum-sha256']).toBe(CHECKSUM);
   });
 

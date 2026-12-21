@@ -9,7 +9,7 @@ import type { ReactNode } from 'react';
  *   can go and do. The reason expires.
  * - `ScopeNote` — the **permission**: the act is absent and the screen names *whose* it is.
  * - `ComplianceFloor` — **neither.** There is nothing to go and do, and nobody holds the act: not
- *   the owner, not HelioGrid. Rendering either of the other two would tell the owner *"not yet"* or
+ *   the owner, not Raylinea. Rendering either of the other two would tell the owner *"not yet"* or
  *   *"not yours"* where the truth is *"not ever, and here is the floor"*.
  *
  * The two rows it exists for: `M07-11` (P0) / `SCR-M07-05` — *"none forced — except 'asks to stop',

@@ -44,7 +44,7 @@ import { siteWeatherSchema } from './weather';
 const c = initContract();
 
 /*
- * The design studio as HelioGrid hosts it: a design hangs on a lead, is read by whoever may read
+ * The design studio as Raylinea hosts it: a design hangs on a lead, is read by whoever may read
  * that lead, and is made and changed by whoever holds `studio.create_edit_designs`. This file is
  * the one place the studio's wire spells the host's record; every shape it carries is the studio's
  * own (`docs/tasks/M05-design-studio.md`, *The wall*).

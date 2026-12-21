@@ -167,7 +167,7 @@ const buildingOutlineProvider: Provider = {
 };
 
 /**
- * The design studio as HelioGrid hosts it (`T-M05-001`): a lead's designs, the site details that
+ * The design studio as Raylinea hosts it (`T-M05-001`): a lead's designs, the site details that
  * start one, the pictures of its own (`T-M05-002d`), the site's height data (`T-M05-002g`), and the
  * place search, and the company's own steel frames (`T-M05-005`). It reaches the lead only through
  * the CRM module's public surface, and the price book only through the catalog's.

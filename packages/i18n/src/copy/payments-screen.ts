@@ -126,7 +126,7 @@ export const PAYMENTS = {
   moneyDueFailed: /*i18n*/ { id: 'Money due did not load' },
   openRow: /*i18n*/ { id: 'Open payments for {name}' },
   howPayTitle: /*i18n*/ { id: 'How customers pay you' },
-  howPayLead: /*i18n*/ { id: 'Money goes straight to your bank. HelioGrid never holds it.' },
+  howPayLead: /*i18n*/ { id: 'Money goes straight to your bank. Raylinea never holds it.' },
   upi: /*i18n*/ { id: 'UPI' },
   upiId: /*i18n*/ { id: 'UPI ID' },
   upiIdHint: /*i18n*/ { id: 'name@bank — the one your bank or UPI app shows' },

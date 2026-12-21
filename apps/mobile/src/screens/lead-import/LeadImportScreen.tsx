@@ -11,7 +11,7 @@ import { useOpenTab } from '../shell/use-open-tab';
 import { usePickSpreadsheet } from './hooks/use-pick-spreadsheet';
 import { styles } from './styles';
 
-/** An import opens at `heliogrid://leads/import?job=<id>` — its notice, or where it was left. */
+/** An import opens at `raylinea://leads/import?job=<id>` — its notice, or where it was left. */
 type Props = StaticScreenProps<{ job?: string } | undefined>;
 
 /**

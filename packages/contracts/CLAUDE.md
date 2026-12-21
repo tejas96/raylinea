@@ -4,7 +4,7 @@
 
 - Role and language enums are DERIVED from `@raylinea/domain`, never authored here. The session
   projection is `session.ts`; its port is `ports/session.ts`.
-- `session.ts` is the one place HelioGrid's identity tables meet the identity library's. A guard,
+- `session.ts` is the one place Raylinea's identity tables meet the identity library's. A guard,
   repository or screen reads the session projection and never imports a provider type.
 - NEVER: an implementation, a NestJS import, a fetch client, or a role list (`ROLE_PRESETS` and
   the capability matrix are `@raylinea/domain`).

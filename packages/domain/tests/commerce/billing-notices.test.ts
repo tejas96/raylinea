@@ -154,7 +154,7 @@ describe('the pack’s SMS texts (M12-40, M12-41)', () => {
   it('fills the company and the link, and sends nothing a pack has not registered', () => {
     const variables = { company: 'Surya Solar', link: 'https://app.example/more/billing' };
     expect(billingNoticeMessage(IN_CALLING_RULES, 'halted', 'en', variables)).toMatchInlineSnapshot(
-      `"HelioGrid: Surya Solar's plan is halted because it is unpaid. Reading, exports, customer links and billing still work. Reactivate with one payment: https://app.example/more/billing"`,
+      `"Raylinea: Surya Solar's plan is halted because it is unpaid. Reading, exports, customer links and billing still work. Reactivate with one payment: https://app.example/more/billing"`,
     );
     const unregistered = {
       ...IN_CALLING_RULES,

@@ -3,9 +3,9 @@
 # asks for it with Collect and Record. The company has no UPI ID and no bank yet, so Collect opens on
 # UPI saying where to add the ID, with Send on WhatsApp under it, and its bank way says where to add
 # the bank; the sheet closes.
-appId: com.heliogrid.app
+appId: com.raylinea.app
 ---
-- openLink: heliogrid://projects/${PROJECT_ID}/payments
+- openLink: raylinea://projects/${PROJECT_ID}/payments
 - extendedWaitUntil:
     visible: ${TO_COLLECT_NOW}
     timeout: 15000

@@ -153,4 +153,4 @@ export interface BillingGateway {
 }
 
 /** A `symbol` on purpose: a string DI token collides silently across modules. */
-export const BILLING_GATEWAY = Symbol.for('heliogrid.BillingGateway');
+export const BILLING_GATEWAY = Symbol.for('raylinea.BillingGateway');

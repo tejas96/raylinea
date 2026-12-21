@@ -50,14 +50,14 @@ describe('the Temporal SDK’s log lines', () => {
     (level) => {
       const { sdkLogger, lines } = theSdkLogger();
 
-      sdkLogger[level]('Worker state changed', { state: 'RUNNING', taskQueue: 'heliogrid-usage' });
+      sdkLogger[level]('Worker state changed', { state: 'RUNNING', taskQueue: 'raylinea-usage' });
 
       expect(lines).toEqual([
         expect.objectContaining({
           level: levels.values[level],
           msg: 'Worker state changed',
           state: 'RUNNING',
-          taskQueue: 'heliogrid-usage',
+          taskQueue: 'raylinea-usage',
         }),
       ]);
     },

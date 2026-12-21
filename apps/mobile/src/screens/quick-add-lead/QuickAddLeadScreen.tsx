@@ -24,7 +24,7 @@ import { underPill } from '../shell/styles';
 import { QuickAddDuplicateSheet } from './components/QuickAddDuplicateSheet';
 import { useQuickAddMoves } from './hooks/use-quick-add-moves';
 
-/** A referral opens quick add naming the referring lead (`M02-16`): `heliogrid://add-lead?referredBy=…`. */
+/** A referral opens quick add naming the referring lead (`M02-16`): `raylinea://add-lead?referredBy=…`. */
 type Props = StaticScreenProps<{ referredBy?: string } | undefined>;
 
 /**

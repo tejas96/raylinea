@@ -15,22 +15,22 @@ const MR_CHECK = 'तुम्ही काही सेव्ह करत अ�
 /** Pinned only where the ruling wrote the words; a language added later is held by the catalog gate. */
 const RULED: PerLanguage<Record<TransportFailure, string>> = {
   en: {
-    no_connection: `HelioGrid could not be reached, from your side or ours. ${EN_CHECK}`,
-    no_answer: `HelioGrid did not answer in time. ${EN_CHECK}`,
-    unreadable_answer: `HelioGrid's answer could not be read. ${EN_CHECK}`,
-    cancelled: `This stopped before HelioGrid answered. ${EN_CHECK}`,
+    no_connection: `Raylinea could not be reached, from your side or ours. ${EN_CHECK}`,
+    no_answer: `Raylinea did not answer in time. ${EN_CHECK}`,
+    unreadable_answer: `Raylinea's answer could not be read. ${EN_CHECK}`,
+    cancelled: `This stopped before Raylinea answered. ${EN_CHECK}`,
   },
   hi: {
-    no_connection: `HelioGrid तक पहुँचा नहीं जा सका — आपकी ओर से या हमारी ओर से। ${HI_CHECK}`,
-    no_answer: `HelioGrid ने समय पर जवाब नहीं दिया। ${HI_CHECK}`,
-    unreadable_answer: `HelioGrid का जवाब पढ़ा नहीं जा सका। ${HI_CHECK}`,
-    cancelled: `HelioGrid के जवाब देने से पहले यह रुक गया। ${HI_CHECK}`,
+    no_connection: `Raylinea तक पहुँचा नहीं जा सका — आपकी ओर से या हमारी ओर से। ${HI_CHECK}`,
+    no_answer: `Raylinea ने समय पर जवाब नहीं दिया। ${HI_CHECK}`,
+    unreadable_answer: `Raylinea का जवाब पढ़ा नहीं जा सका। ${HI_CHECK}`,
+    cancelled: `Raylinea के जवाब देने से पहले यह रुक गया। ${HI_CHECK}`,
   },
   mr: {
-    no_connection: `HelioGrid पर्यंत पोहोचता आले नाही — तुमच्या बाजूने किंवा आमच्या. ${MR_CHECK}`,
-    no_answer: `HelioGrid ने वेळेत उत्तर दिले नाही. ${MR_CHECK}`,
-    unreadable_answer: `HelioGrid चे उत्तर वाचता आले नाही. ${MR_CHECK}`,
-    cancelled: `HelioGrid ने उत्तर देण्यापूर्वी हे थांबले. ${MR_CHECK}`,
+    no_connection: `Raylinea पर्यंत पोहोचता आले नाही — तुमच्या बाजूने किंवा आमच्या. ${MR_CHECK}`,
+    no_answer: `Raylinea ने वेळेत उत्तर दिले नाही. ${MR_CHECK}`,
+    unreadable_answer: `Raylinea चे उत्तर वाचता आले नाही. ${MR_CHECK}`,
+    cancelled: `Raylinea ने उत्तर देण्यापूर्वी हे थांबले. ${MR_CHECK}`,
   },
 };
 

@@ -13,7 +13,7 @@ type Ink = 'white' | 'near-black';
 const FIELD = {
   label: /*i18n*/ { id: 'Primary brand colour' },
   helper: /*i18n*/ {
-    id: 'Used on the proposal PDF and the customer link page. The HelioGrid app itself is never restyled.',
+    id: 'Used on the proposal PDF and the customer link page. The Raylinea app itself is never restyled.',
   },
   hexLabel: /*i18n*/ { id: 'Hex' },
   hexHelper: /*i18n*/ { id: 'Enter a 6-digit hex colour, like #1F5FA9' },

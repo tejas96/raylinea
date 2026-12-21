@@ -212,7 +212,7 @@ export interface SteelMarketFacts {
   readonly sections: readonly SteelSectionFact[];
   /** In height order; only the last one is open above (`upToM: null`). */
   readonly bands: readonly SteelHeightBand[];
-  /** Where the bands come from; `null`: HelioGrid's own start, not a code. */
+  /** Where the bands come from; `null`: Raylinea's own start, not a code. */
   readonly bandsSource: string | null;
   /** Legs apart at most: a frame on the roof, and one people walk under. */
   readonly spanM: { readonly low: number; readonly walkUnder: number };

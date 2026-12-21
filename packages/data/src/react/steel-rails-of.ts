@@ -1,6 +1,6 @@
 import {
   type EdgeStripRule,
-  OWN_SIZES_SOURCE,
+  isOwnSizesSource,
   roofNameOf,
   STEEL_RAIL_EVERY_M,
   type SteelPick,
@@ -49,7 +49,7 @@ export function steelRailsOf(
         : lengthOf(rail.edgeM.metres, rail.edgeM.setBy === 'person'),
     same: rail.edgeM === null,
     strip: rule === null ? null : { source: rule.source },
-    source: source === OWN_SIZES_SOURCE ? null : source,
+    source: isOwnSizesSource(source) ? null : source,
   };
 }
 

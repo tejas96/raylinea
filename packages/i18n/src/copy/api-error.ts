@@ -87,16 +87,16 @@ const ROUTE_COPY: Record<
  */
 const TRANSPORT_COPY: Record<TransportFailure, { id: string }> = {
   no_connection: /*i18n*/ {
-    id: 'HelioGrid could not be reached, from your side or ours. If you were saving, check whether it saved before trying again.',
+    id: 'Raylinea could not be reached, from your side or ours. If you were saving, check whether it saved before trying again.',
   },
   no_answer: /*i18n*/ {
-    id: 'HelioGrid did not answer in time. If you were saving, check whether it saved before trying again.',
+    id: 'Raylinea did not answer in time. If you were saving, check whether it saved before trying again.',
   },
   unreadable_answer: /*i18n*/ {
-    id: "HelioGrid's answer could not be read. If you were saving, check whether it saved before trying again.",
+    id: "Raylinea's answer could not be read. If you were saving, check whether it saved before trying again.",
   },
   cancelled: /*i18n*/ {
-    id: 'This stopped before HelioGrid answered. If you were saving, check whether it saved before trying again.',
+    id: 'This stopped before Raylinea answered. If you were saving, check whether it saved before trying again.',
   },
 };
 

@@ -26,7 +26,7 @@ import { usePaymentMoves } from './hooks/use-payment-moves';
 import { styles } from './styles';
 
 /**
- * A project's payments at `heliogrid://projects/<id>/payments`; `collect` opens that part's
+ * A project's payments at `raylinea://projects/<id>/payments`; `collect` opens that part's
  * collect sheet on arrival.
  */
 type Props = StaticScreenProps<{ projectId: string; collect?: string }>;

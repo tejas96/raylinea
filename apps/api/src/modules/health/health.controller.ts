@@ -6,7 +6,7 @@ import { ContractException } from '../../common/errors/contract-exception';
 import { ENV } from '../../config/env';
 import { HealthRepository } from './health.repository';
 
-const SERVICE = 'heliogrid-api';
+const SERVICE = 'raylinea-api';
 const VERSION = ENV.APP_VERSION;
 
 /**

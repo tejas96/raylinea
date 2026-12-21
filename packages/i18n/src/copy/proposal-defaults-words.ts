@@ -55,7 +55,7 @@ const DEFAULTS = {
   unreadLine: /*i18n*/ { id: 'Nothing changed. Check the connection and try again.' },
   tryAgain: /*i18n*/ { id: 'Try again' },
   notSaved: /*i18n*/ { id: 'Not saved yet' },
-  neverSet: /*i18n*/ { id: 'HelioGrid’s standard · used by every new proposal' },
+  neverSet: /*i18n*/ { id: 'Raylinea’s standard · used by every new proposal' },
   save: /*i18n*/ { id: 'Save defaults' },
   discard: /*i18n*/ { id: 'Discard changes' },
   consequence: /*i18n*/ {
@@ -66,7 +66,7 @@ const DEFAULTS = {
   close: /*i18n*/ { id: 'Close' },
   planFailedTitle: /*i18n*/ { id: 'The payment plan was not saved' },
   planFailedLine: /*i18n*/ { id: 'Your changes are still here. Press Save again.' },
-  resetTimeline: /*i18n*/ { id: 'Reset to HelioGrid’s timeline' },
+  resetTimeline: /*i18n*/ { id: 'Reset to Raylinea’s timeline' },
   leaveBody: /*i18n*/ { id: 'Your changes are lost, and the saved defaults stay in force.' },
   termsHint: /*i18n*/ { id: 'Every new proposal starts with these terms.' },
   trail: /*i18n*/ { id: 'Breadcrumb' },
@@ -211,7 +211,7 @@ export function proposalDefaultsCovers(t: T) {
 
 /**
  * The line under the part's title: what is in force, or that a change waits to be saved. A company
- * that never saved reads HelioGrid's standard — never nothing.
+ * that never saved reads Raylinea's standard — never nothing.
  */
 export function proposalDefaultsStanding(
   t: T,
@@ -226,7 +226,7 @@ export function proposalDefaultsStanding(
 /**
  * The timeline rows' words for the company's own timeline: a phase's second line is its sentence as
  * the company wrote it — the company's timeline states no durations (`M01-52`) — and Reset goes back
- * to HelioGrid's phases.
+ * to Raylinea's phases.
  */
 export function proposalDefaultsTimelineWords(t: T) {
   return {

@@ -1,6 +1,6 @@
 # The shell: a member with a company is inside, a fresh trial's day count under the bar
 # (`SCR-SHELL-06`), and the pill's More opens the settings list (`SCR-SHELL-01`).
-appId: com.heliogrid.app
+appId: com.raylinea.app
 ---
 - extendedWaitUntil:
     visible: ${MORE}

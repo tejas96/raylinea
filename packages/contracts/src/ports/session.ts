@@ -31,4 +31,4 @@ export interface SessionResolver {
  * A DI token, and a `symbol` on purpose: a string token collides silently across modules,
  * and the collision surfaces as the wrong provider being injected rather than as an error.
  */
-export const SESSION_RESOLVER = Symbol.for('heliogrid.SessionResolver');
+export const SESSION_RESOLVER = Symbol.for('raylinea.SessionResolver');

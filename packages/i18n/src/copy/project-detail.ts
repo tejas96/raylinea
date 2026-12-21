@@ -35,7 +35,7 @@ export const PROJECT_DETAIL = {
   journey: /*i18n*/ { id: 'Journey' },
   journeyNote: /*i18n*/ { id: 'dates, never a % bar' },
   movedBy: /*i18n*/ { id: 'by {name}' },
-  movedByProof: /*i18n*/ { id: 'Moved by HelioGrid · {proof}' },
+  movedByProof: /*i18n*/ { id: 'Moved by Raylinea · {proof}' },
   firstStep: /*i18n*/ { id: 'the first install step was ticked' },
   lastStep: /*i18n*/ { id: 'the last install step was ticked' },
   passedOver: /*i18n*/ { id: 'passed over' },

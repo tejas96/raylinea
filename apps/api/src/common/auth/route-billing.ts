@@ -12,7 +12,7 @@ import { routeKey } from './access';
  */
 export type BillingRow = BillingCapability | 'ungated';
 
-export const ROUTE_BILLING = Symbol('heliogrid.RouteBilling');
+export const ROUTE_BILLING = Symbol('raylinea.RouteBilling');
 
 type RouteName<R extends AppRouter> = Extract<keyof R, string>;
 

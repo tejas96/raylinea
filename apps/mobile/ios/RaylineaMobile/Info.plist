@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>HelioGridMobile</string>
+	<string>Raylinea</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -29,7 +29,7 @@
 			<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>heliogrid</string>
+				<string>raylinea</string>
 			</array>
 		</dict>
 		<dict>
@@ -37,7 +37,7 @@
 			<string>google-sign-in</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>com.googleusercontent.apps.349637662348-f1s0ddfkbtokf0018rlbep83vsnl6bk7</string>
+				<string>com.googleusercontent.apps.11787597767-tt3oeals9qc1b07heabrrd03bv9igsvk</string>
 			</array>
 		</dict>
 	</array>
@@ -53,7 +53,7 @@
 		<true/>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>HelioGrid uses the camera to photograph installation work and project documents.</string>
+	<string>Raylinea uses the camera to photograph installation work and project documents.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string></string>
 	<key>RCTNewArchEnabled</key>

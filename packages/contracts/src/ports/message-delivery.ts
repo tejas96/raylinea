@@ -20,4 +20,4 @@ export interface MessageDelivery {
 }
 
 /** A `symbol` on purpose: a string DI token collides silently across modules. */
-export const MESSAGE_DELIVERY = Symbol.for('heliogrid.MessageDelivery');
+export const MESSAGE_DELIVERY = Symbol.for('raylinea.MessageDelivery');

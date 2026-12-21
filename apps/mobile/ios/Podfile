@@ -14,7 +14,7 @@ if linkage != nil
   use_frameworks! :linkage => linkage.to_sym
 end
 
-target 'HelioGridMobile' do
+target 'RaylineaMobile' do
   config = use_native_modules!
 
   # react-native-firebase with static libraries: Firebase's Swift pods need module maps

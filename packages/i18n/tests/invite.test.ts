@@ -51,7 +51,7 @@ describe('setupInviteWords', () => {
       openTeam: 'Open Team',
       afterYouSend: {
         heading: 'After you send',
-        message: { title: 'HelioGrid messages their phone', line: 'Not from your number' },
+        message: { title: 'Raylinea messages their phone', line: 'Not from your number' },
         lasts: { title: 'The invite works for 7 days', line: 'Cancel it on Team' },
         join: { title: 'They join with the roles you pick', line: null },
       },

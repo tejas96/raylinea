@@ -7,7 +7,7 @@ import { CatalogImportRunService } from './catalog.import-run.service';
 
 /**
  * The import's steps, registered with the step host: they run here, beside the catalog's tables
- * and the stored file, and the worker's `catalogImport` workflow calls them on `heliogrid-catalog`.
+ * and the stored file, and the worker's `catalogImport` workflow calls them on `raylinea-catalog`.
  */
 @Injectable()
 export class CatalogImportActivityRegistration implements OnModuleInit {

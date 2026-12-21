@@ -13,7 +13,7 @@ import { Linking, Share, View } from 'react-native';
 import { ShellPage } from '../shell/components/ShellPage';
 import { styles } from './styles';
 
-/** A project's handover at `heliogrid://projects/<id>/handover`. */
+/** A project's handover at `raylinea://projects/<id>/handover`. */
 type Props = StaticScreenProps<{ projectId: string }>;
 
 /**

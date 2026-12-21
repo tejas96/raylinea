@@ -4,9 +4,9 @@
 # are spoken with their row: its Not needed asks why in a sheet; once sent, the whole checklist keeps
 # the row with its reason and its way back, down to the row handover itself makes. The install
 # steps' own page shows no crew yet, no way in written, and the first step to tick.
-appId: com.heliogrid.app
+appId: com.raylinea.app
 ---
-- openLink: heliogrid://projects/${PROJECT_ID}
+- openLink: raylinea://projects/${PROJECT_ID}
 - extendedWaitUntil:
     visible: ${PROJECT_NAME}
     timeout: 15000
@@ -65,7 +65,7 @@ appId: com.heliogrid.app
 - assertVisible: ${MADE_AT_HANDOVER}
 # The install steps have their own page, which the hero opens once the material has left; at Won it
 # is reached at its address, and read only — a tick here would move the project early.
-- openLink: heliogrid://projects/${PROJECT_ID}/steps
+- openLink: raylinea://projects/${PROJECT_ID}/steps
 - extendedWaitUntil:
     visible: ${NO_CREW}
     timeout: 15000

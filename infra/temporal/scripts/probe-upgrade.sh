@@ -42,7 +42,7 @@ echo
 echo "════ step 1 · schema, with the NEW tool, OLD server still running ════"
 for pair in "temporal:temporal" "temporal_visibility:visibility"; do
   db="${pair%%:*}"; dir="${pair##*:}"
-  docker run --rm --network heliogrid_default "$TO_ADMIN" \
+  docker run --rm --network raylinea_default "$TO_ADMIN" \
     temporal-sql-tool --plugin postgres12 --ep postgres -p 5432 -u temporal --pw temporal \
     --db "$db" update-schema -d "$SCHEMA_ROOT/$dir/versioned" >/dev/null 2>&1
   check "schema updated: $db" $? ""

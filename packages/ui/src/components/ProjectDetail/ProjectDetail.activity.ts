@@ -28,7 +28,7 @@ function detailOf(move: Move, words: ProjectDetailWords): ActivityEntry['detail'
 
 /**
  * The project's latest activity as entries of the product's one timeline (`M08-17`, `M02-35`): its
- * moves — started, moved, moved by HelioGrid, moved back, undone — and the wait it opened, newest
+ * moves — started, moved, moved by Raylinea, moved back, undone — and the wait it opened, newest
  * first, each with its actor, drawn by the same entry the lead's timeline draws.
  */
 export function projectEventsOf(

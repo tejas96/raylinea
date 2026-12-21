@@ -93,12 +93,12 @@ jobs:
         # machine run one database rather than whatever the tag points at today.
         image: postgres:16@sha256:33f923b05f64ca54ac4401c01126a6b92afe839a0aa0a52bc5aeb5cc958e5f20
         env:
-          POSTGRES_USER: heliogrid
-          POSTGRES_PASSWORD: heliogrid
-          POSTGRES_DB: heliogrid_ci
+          POSTGRES_USER: raylinea
+          POSTGRES_PASSWORD: raylinea
+          POSTGRES_DB: raylinea_ci
         ports: ['5432:5432']
         options: >-
-          --health-cmd "pg_isready -U heliogrid"
+          --health-cmd "pg_isready -U raylinea"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
@@ -107,12 +107,12 @@ jobs:
       # app_runtime is neither superuser nor BYPASSRLS, so row-level security is REAL here and the
       # api's boot-time precondition passes rather than being skipped; app_admin migrates and seeds.
       # The container's own superuser is used ONCE, by the step that creates those roles.
-      DATABASE_URL: postgres://app_runtime:app_runtime@localhost:5432/heliogrid_ci
-      DATABASE_ADMIN_URL: postgres://app_admin:app_admin@localhost:5432/heliogrid_ci
+      DATABASE_URL: postgres://app_runtime:app_runtime@localhost:5432/raylinea_ci
+      DATABASE_ADMIN_URL: postgres://app_admin:app_admin@localhost:5432/raylinea_ci
       # The api's boot validates every key; none of these reaches a socket or a file unless a
       # workflow is started, which no test in this lane does (the channel opens on first use).
       TEMPORAL_ADDRESS: 127.0.0.1:1
-      TEMPORAL_NAMESPACE: heliogrid
+      TEMPORAL_NAMESPACE: raylinea
       TEMPORAL_TLS_CA_FILE: /dev/null
       TEMPORAL_TLS_CERT_FILE: /dev/null
       TEMPORAL_TLS_KEY_FILE: /dev/null
@@ -122,9 +122,9 @@ jobs:
       DEV_OTP_CODE: "000000"
       # A CI-only signing secret for the api's token; nothing outside this workflow ever
       # verifies a token signed with it. Declared in turbo.json's `env` list where a task reads it.
-      AUTH_TOKEN_SECRET: ci-only-token-signing-secret-heliogrid-quality-lane-0001
+      AUTH_TOKEN_SECRET: ci-only-token-signing-secret-raylinea-quality-lane-0001
       # A CI-only invite-link key; no link made with it leaves this workflow.
-      INVITE_LINK_SECRET: ci-only-invite-link-secret-heliogrid-quality-lane-0001
+      INVITE_LINK_SECRET: ci-only-invite-link-secret-raylinea-quality-lane-0001
     steps:
       - uses: actions/checkout@v4
         with:
@@ -172,7 +172,7 @@ jobs:
         # 0001's GRANT names app_user, 02 gives app_admin CREATE on public, and the invariants
         # query every role by name.
         env: &cluster-roles-env
-          SUPERUSER_URL: postgres://heliogrid:heliogrid@localhost:5432/heliogrid_ci
+          SUPERUSER_URL: postgres://raylinea:raylinea@localhost:5432/raylinea_ci
         run: &cluster-roles |
           psql "$SUPERUSER_URL" -v ON_ERROR_STOP=1 -f infra/postgres/init/01-roles.sql
           psql "$SUPERUSER_URL" -v ON_ERROR_STOP=1 -f infra/postgres/init/02-databases.sql
@@ -365,8 +365,8 @@ jobs:
         # (Law 7) could never fail.
         shell: bash
         run: |
-          xcodebuild -workspace HelioGridMobile.xcworkspace \
-            -scheme HelioGridMobile \
+          xcodebuild -workspace RaylineaMobile.xcworkspace \
+            -scheme RaylineaMobile \
             -configuration Debug \
             -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' \

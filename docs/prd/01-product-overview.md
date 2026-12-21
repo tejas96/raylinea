@@ -6,7 +6,7 @@ Status: draft · Origin mix: SRC + BRIEF (this document carries no `REC` items) 
 ## 1. Purpose & scope
 
 This document is the frame every other document in `docs/prd/` is written inside. It states what
-HelioGrid is, what it is for, the convictions it will not trade away, the principles that bind
+Raylinea is, what it is for, the convictions it will not trade away, the principles that bind
 every module, the three audiences it serves, and the vocabulary the whole suite uses.
 
 It is normative. Where a section below carries a requirement table, those rows are laws that
@@ -28,7 +28,7 @@ the N-day build" is read here as **"in v1 scope"**).
 
 ## 2. Audiences & surfaces
 
-HelioGrid serves exactly three audiences. Every screen in the product belongs to one of them,
+Raylinea serves exactly three audiences. Every screen in the product belongs to one of them,
 and the boundary between them is a product law, not a convenience.
 
 | Audience | Who they are | How they reach the product | What they get | Tag + source pointer |
@@ -54,7 +54,7 @@ document and is recorded as a conflict in its own row rather than written.
 
 | ID | Requirement | Tag + source pointer | Tier |
 |---|---|---|---|
-| OV-01 | HelioGrid is a multi-tenant SaaS that runs the **selling engine** of a solar EPC company — from a lead captured in under thirty seconds to a signed project with money collected. Every module in the suite exists to serve that spine or to keep it honest. | `SRC` — `DOC00.product-definition` (docs/00 §Vision) | P0 |
+| OV-01 | Raylinea is a multi-tenant SaaS that runs the **selling engine** of a solar EPC company — from a lead captured in under thirty seconds to a signed project with money collected. Every module in the suite exists to serve that spine or to keep it honest. | `SRC` — `DOC00.product-definition` (docs/00 §Vision) | P0 |
 | OV-02 | V2's framing is global: the world's best **mobile-first SaaS platform for solar EPC companies**, mobile-first without compromising web, global from the outset, with the 3D Design Studio as the flagship. The source's product definition is India-worded — "the selling engine of an *Indian* solar EPC company" — and OV-01 states it with that wording globalized; both readings are on the record. | `BRIEF` | P0 |
 | OV-03 | The flagship asset is a full **3D Design Studio** producing engineering-grade layouts, shading analysis, electrical sizing and a priced bill of materials, across a box that runs from 1 kW rooftops to 100 MW plants. | `SRC` — `DOC00.product-definition` | P0 |
 | OV-04 | The product replaces the spreadsheet-and-rekeying pipeline with **one record that travels**: CRM → survey → 3D design → proposal → no-login customer link → voice-agent follow-up → light project tracking → payments. No stage re-enters data an earlier stage already holds. | `SRC` — `DOC00.one-record` | P0 |
@@ -65,7 +65,7 @@ document and is recorded as a conflict in its own row rather than written.
 | OV-09 | Every screen is designed mobile-first at 375 px with **full web parity** — the small screen is the design constraint, not a reduced edition. | `BRIEF`; design spec §7 | P0 |
 
 **Behaviour detail.** OV-01 and OV-02 are deliberately two rows rather than one blended sentence:
-the corpus defines HelioGrid as the selling engine of an *Indian* solar EPC, and the V2 brief
+the corpus defines Raylinea as the selling engine of an *Indian* solar EPC, and the V2 brief
 widens that to a global product. The widening changes the market framing, not the spine — the
 selling engine, the one travelling record and the flagship studio are unchanged by it. A reader
 who wants to know which half of the framing carries source authority can tell from the tags.

@@ -74,7 +74,7 @@ export function registerPageSize(id: string, spec: PageSizeSpec): () => void {
     (held.paper !== next.paper || held.orientation !== next.orientation)
   ) {
     console.warn(
-      `[HelioGrid] Two sheet sets on this page declare different paper: ${held.paper} ${held.orientation} is already set, ` +
+      `[Raylinea] Two sheet sets on this page declare different paper: ${held.paper} ${held.orientation} is already set, ` +
         `and ${next.paper} ${next.orientation} was requested. \`@page\` is document-level, so the first one holds and this set ` +
         'will print on the wrong paper. Print them from separate pages.',
     );

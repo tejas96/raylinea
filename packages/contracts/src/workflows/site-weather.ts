@@ -21,7 +21,7 @@ const loaded = z.object({ rows: z.number().int().nonnegative() });
 /** The storms' whole history, started by the api while the table does not hold it. */
 export const stormsLoadedWorkflow = defineWorkflow({
   name: 'stormsLoaded',
-  taskQueue: 'heliogrid-studio',
+  taskQueue: 'raylinea-studio',
   input: z.object({}),
   result: loaded,
   signals: {},
@@ -37,7 +37,7 @@ export const stormsLoadedWorkflow = defineWorkflow({
  */
 export const stormsRefreshedWorkflow = defineWorkflow({
   name: 'stormsRefreshed',
-  taskQueue: 'heliogrid-studio',
+  taskQueue: 'raylinea-studio',
   input: z.object({}),
   result: loaded,
   signals: {},
@@ -51,7 +51,7 @@ export const STORMS_REFRESHED_SCHEDULE_ID = 'storms-refreshed';
 /** The load of the coastline at its two levels, started by the api while the table is empty. */
 export const coastlineLoadedWorkflow = defineWorkflow({
   name: 'coastlineLoaded',
-  taskQueue: 'heliogrid-studio',
+  taskQueue: 'raylinea-studio',
   input: z.object({}),
   result: loaded,
   signals: {},

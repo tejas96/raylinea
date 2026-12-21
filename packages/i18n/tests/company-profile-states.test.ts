@@ -63,7 +63,7 @@ describe('companyProfileWords, by state', () => {
       line: 'Our end, not yours · nothing is lost',
       retry: 'Try again',
       onward: 'Continue without it',
-      onwardSpoken: 'Continue setting up HelioGrid without your company profile',
+      onwardSpoken: 'Continue setting up Raylinea without your company profile',
     });
   });
 
@@ -75,7 +75,7 @@ describe('companyProfileWords, by state', () => {
       primarySpoken: 'Try saving your company profile again',
       waiting: null,
       secondary: 'Continue without it',
-      secondarySpoken: 'Continue setting up HelioGrid without saving your company profile',
+      secondarySpoken: 'Continue setting up Raylinea without saving your company profile',
       alert: 'Not saved · our end · nothing typed is lost',
       line: null,
     });

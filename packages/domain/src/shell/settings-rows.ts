@@ -49,7 +49,7 @@ const SETTINGS_ROW_RULE: Record<SettingsRow, { group: SettingsGroup; opens: Capa
 
 /**
  * Each row's address segment under `More`, one fact on both apps: the web's `/more/team` and the
- * phone's `heliogrid://more/team` are the same link (`M01-61`). A segment changed here changes a
+ * phone's `raylinea://more/team` are the same link (`M01-61`). A segment changed here changes a
  * public address.
  */
 export const SETTINGS_SEGMENT: Record<SettingsRow, string> = {

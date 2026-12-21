@@ -2,7 +2,7 @@
 # plan with its state, the usage, the payment method set up later, no invoice yet and no cancel —
 # then `Change plan` to the plans (`SCR-M12-03`): a plan picked opens its review as a sheet, which
 # closes; then back to Billing and to settings.
-appId: com.heliogrid.app
+appId: com.raylinea.app
 ---
 - runFlow:
     file: steps/open-setting.yaml

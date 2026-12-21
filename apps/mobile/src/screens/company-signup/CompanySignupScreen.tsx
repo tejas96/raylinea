@@ -207,7 +207,7 @@ function SignupNumberStep({ signIn, onSignIn }: { signIn: SignIn; onSignIn: () =
         onPress={signIn.press}
         helper={t(COMPANY_SIGNUP.numberHelper)}
         road={{
-          question: t(COMPANY_SIGNUP.alreadyOnHelioGrid),
+          question: t(COMPANY_SIGNUP.alreadyOnRaylinea),
           label: t(COMPANY_SIGNUP.signInInstead),
           onPress: onSignIn,
         }}

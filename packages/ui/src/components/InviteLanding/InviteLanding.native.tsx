@@ -198,7 +198,7 @@ function PrimaryAct({ words, frame, onPress, actRef }: InviteLandingProps & ActR
   );
 }
 
-/** A state that names no live invite: its glyph, its words, *Sign in to HelioGrid* and the line under it. */
+/** A state that names no live invite: its glyph, its words, *Sign in to Raylinea* and the line under it. */
 function LandingPlace({ words, frame, onSignIn, actRef }: InviteLandingProps & ActRef) {
   const { place } = words;
   if (place === null) return null;

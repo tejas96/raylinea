@@ -25,7 +25,7 @@ export interface LoginFrame {
   readonly code: CodeField;
   readonly primary: FrameControl | null;
   readonly resend: ResendSlot | null;
-  /** The "Get the code by call" block — the person's own choice, never HelioGrid's (`M01-03`). */
+  /** The "Get the code by call" block — the person's own choice, never Raylinea's (`M01-03`). */
   readonly callOffered: boolean;
   readonly foot: FootLine | null;
   /** The rule behind the frame, behind an Explainer beside its title; `null` when none. */

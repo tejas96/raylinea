@@ -30,4 +30,4 @@ export interface TemporalWorkerRegistration {
   readonly maxConcurrentActivities?: number;
 }
 
-export const TEMPORAL_WORKER_REGISTRATIONS = Symbol.for('heliogrid.TemporalWorkerRegistrations');
+export const TEMPORAL_WORKER_REGISTRATIONS = Symbol.for('raylinea.TemporalWorkerRegistrations');

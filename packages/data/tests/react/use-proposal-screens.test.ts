@@ -69,7 +69,7 @@ describe('the track screen — a share is the act itself, and hands off on its a
     expect(performed.chats).toEqual([]);
     await waitFor(() => expect(performed.chats).toHaveLength(1));
 
-    expect(performed.chats[0]?.link).toBe('https://app.heliogrid.in/p/abc');
+    expect(performed.chats[0]?.link).toBe('https://app.raylinea.com/p/abc');
     expect(sell.sent.at(-1)?.body).toMatchObject({ channel: 'whatsapp' });
     expect(view.result.current.said).toEqual({ kind: 'shared', followUpOn: '2026-11-15' });
     expect(view.result.current.sheet).toBeNull();
@@ -87,7 +87,7 @@ describe('the track screen — a share is the act itself, and hands off on its a
     if (words.kind !== 'ready') throw new Error('the share words are not in');
 
     act(() => view.result.current.copy(words.value));
-    await waitFor(() => expect(performed.copied).toEqual(['https://app.heliogrid.in/p/abc']));
+    await waitFor(() => expect(performed.copied).toEqual(['https://app.raylinea.com/p/abc']));
 
     expect(sell.sent.at(-1)?.body).toMatchObject({ channel: 'copy_link' });
     expect(view.result.current.said).toEqual({ kind: 'link_copied', followUpOn: '2026-11-15' });

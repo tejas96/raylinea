@@ -19,7 +19,7 @@ const VARIABLES = {
   team_invite: {
     inviter: 'Rajesh Sharma',
     company: 'Suryodaya Solar',
-    link: 'https://app.heliogrid.in/invite/t0k3n',
+    link: 'https://app.raylinea.com/invite/t0k3n',
   },
 } as const;
 
@@ -30,7 +30,7 @@ describe('platformMessage — every registered template, every language (M01-06,
     '$kind in $language names the product and fills every slot exactly once',
     ({ kind, language }) => {
       const message = platformMessage(IN_CALLING_RULES, kind, language, VARIABLES[kind]);
-      expect(message).toContain('HelioGrid');
+      expect(message).toContain('Raylinea');
       for (const value of Object.values(VARIABLES[kind]))
         expect(message.split(value)).toHaveLength(2);
       expect(message).not.toMatch(/\{\w+\}/);

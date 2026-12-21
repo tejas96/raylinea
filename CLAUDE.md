@@ -1,4 +1,4 @@
-# HelioGrid — constitution
+# Raylinea — constitution
 
 Multi-tenant SaaS for solar EPC companies — India-first, global-capable: CRM → survey →
 3D design → proposal → customer link → projects → payments; voice follow-up later. The 3D Design
@@ -86,7 +86,7 @@ delete the git-ignored `dist/` or `apps/web/.next`, then `pnpm turbo build --for
 - **The look:** the owner picks one of the three samples (§3).
 - **Anything billable or external-account-shaped** (cloud, store accounts, paid APIs): stop and ask.
 - **Their data and machines:** never write the database directly (only the disposable
-  `heliogrid_test` is rebuilt, §5), never touch a product volume, and leave what they left as found
+  `raylinea_test` is rebuilt, §5), never touch a product volume, and leave what they left as found
   — their dev servers, devices, browser tabs, and a dirty tree on another branch (never switch it)
   — except an `api`, `web` or `worker` started from `.claude/launch.json`, stopped as
   `tests/e2e/CLAUDE.md` *Running the app for QA* says.
@@ -100,25 +100,25 @@ a later module owns (Law 9) is written into that module's task in `docs/tasks/`,
 - `pnpm check` — the fast check on what differs from `origin/main`; never the proof.
 - `pnpm check:all` — the full gate. CI's `quality` job runs it; run
   it here only to reproduce a red `quality` job, on the test database, with 3002 and 8084 free and
-  no worker on `heliogrid_dev`.
+  no worker on `raylinea_dev`.
 - `pnpm lint:fix` — format and auto-fix.
 - `pnpm db:migration:new` · `pnpm db:migrate` — every migration starts here; never hand-author one.
 
-The invariants and QA run on `heliogrid_test`, never the owner's `heliogrid_dev`: put **the
+The invariants and QA run on `raylinea_test`, never the owner's `raylinea_dev`: put **the
 test-database prefix** in front of the command — it stops when it cannot point both URLs there:
 
 ```bash
-export DATABASE_URL="$(sed -n 's/^DATABASE_URL=//p' .env.local | sed 's/heliogrid_dev/heliogrid_test/')" DATABASE_ADMIN_URL="$(sed -n 's/^DATABASE_ADMIN_URL=//p' .env.local | sed 's/heliogrid_dev/heliogrid_test/')" && [[ "$DATABASE_URL $DATABASE_ADMIN_URL" == *heliogrid_test*heliogrid_test* ]] &&
+export DATABASE_URL="$(sed -n 's/^DATABASE_URL=//p' .env.local | sed 's/raylinea_dev/raylinea_test/')" DATABASE_ADMIN_URL="$(sed -n 's/^DATABASE_ADMIN_URL=//p' .env.local | sed 's/raylinea_dev/raylinea_test/')" && [[ "$DATABASE_URL $DATABASE_ADMIN_URL" == *raylinea_test*raylinea_test* ]] &&
 ```
 
 Rebuild it as `infra/README.md` says.
 
-The invariants and the QA seed refuse `heliogrid_dev`. An invariant that SKIPs (no
+The invariants and the QA seed refuse `raylinea_dev`. An invariant that SKIPs (no
 database) or reports VACUOUS (empty schema) has not passed. Never weaken a check to make a change
 pass. One session at a time uses the test database, the ports, `.qa/` and `.env.local`.
 
 **Ports are dedicated:** web 3002 · api 8084 · Metro 8081 · Postgres 5544 · object store 9000 ·
-Temporal 7233. Reuse a healthy HelioGrid service; free a foreign listener
+Temporal 7233. Reuse a healthy Raylinea service; free a foreign listener
 only through the `clean-dev-ports` launch configuration, never by port or process name.
 
 ## 6. Where everything lives

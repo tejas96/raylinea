@@ -12,7 +12,7 @@ import { defineWorkflow, type WorkflowResult } from './registry';
  */
 export const notificationPushDrainWorkflow = defineWorkflow({
   name: 'notificationPushDrain',
-  taskQueue: 'heliogrid-notifications',
+  taskQueue: 'raylinea-notifications',
   input: z.object({}),
   result: z.object({ pushed: z.number().int().nonnegative() }),
   signals: {},

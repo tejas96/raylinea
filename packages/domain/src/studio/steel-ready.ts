@@ -89,7 +89,14 @@ const WEIGHTS_RAIL = 'rail36x48';
 /** Over this free height a tube frame's legs take the larger tube. */
 const TUBE_TALL_M = 2;
 /** The name a frame's source carries when the market's pack names no rule for its sizes. */
-export const OWN_SIZES_SOURCE = 'HelioGrid';
+export const OWN_SIZES_SOURCE = 'Raylinea';
+/** What frames saved before the product's rename carry; read, never written. */
+const OWN_SIZES_SOURCE_BEFORE_RENAME = 'HelioGrid';
+
+/** Whether a saved frame's sizes are the product's own, so no rule is named for them. */
+export function isOwnSizesSource(source: string): boolean {
+  return source === OWN_SIZES_SOURCE || source === OWN_SIZES_SOURCE_BEFORE_RENAME;
+}
 
 const SYSTEM: ValueSource = { setBy: 'system' };
 

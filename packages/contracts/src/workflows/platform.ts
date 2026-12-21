@@ -15,7 +15,7 @@ export const platformHealthcheckWorkflow = defineWorkflow({
   // resolves a workflow by exported name. Grouping lives in the TASK QUEUE, not in a dotted
   // type name; a dotted name simply cannot be exported and fails at the first task.
   name: 'platformHealthcheck',
-  taskQueue: 'heliogrid-platform',
+  taskQueue: 'raylinea-platform',
 
   input: z.object({
     /**

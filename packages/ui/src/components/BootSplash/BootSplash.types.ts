@@ -6,6 +6,6 @@ import type { TranslatedText } from '@raylinea/contracts';
  * skeleton delay, so a quick answer never flashes it.
  */
 export interface BootSplashProps {
-  /** What a screen reader says while it waits — *Opening HelioGrid*. */
+  /** What a screen reader says while it waits — *Opening Raylinea*. */
   label: TranslatedText;
 }

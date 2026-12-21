@@ -9,7 +9,7 @@ import { StudioPictureService } from './studio.picture.service';
 /**
  * A CAD plan's read, the api's steps (`T-M05-002d`): registered with the step host, they run here
  * beside the picture and its stored file; the worker's `designPlanRead` workflow calls them on
- * `heliogrid-studio`, and reads the plan itself on the CAD reader's queue.
+ * `raylinea-studio`, and reads the plan itself on the CAD reader's queue.
  */
 @Injectable()
 export class StudioPictureActivityRegistration implements OnModuleInit {

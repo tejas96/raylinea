@@ -6,7 +6,7 @@ import { DesignHolding } from './components/DesignHolding';
 import { StudioPage } from './components/StudioPage';
 import { useStudioLeave } from './hooks/use-studio-leave';
 
-/** A design opens at `heliogrid://designs/<id>` — from its lead's Designs section and from Site details. */
+/** A design opens at `raylinea://designs/<id>` — from its lead's Designs section and from Site details. */
 type Props = StaticScreenProps<{
   designId: string;
   /** Site details saved a change: the studio opens again on the saved site. */

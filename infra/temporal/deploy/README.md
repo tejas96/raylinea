@@ -1,4 +1,4 @@
-# heliogrid-temporal — deployment candidate
+# raylinea-temporal — deployment candidate
 
 **Nothing here is deployed.** No host, no database, no certificate authority, no DNS
 record, no machine, no billable resource exists. Creating any of them is a separate
@@ -18,7 +18,7 @@ Decisions, and every measured trap behind them: [`../README.md`](../README.md).
 
 | | |
 |---|---|
-| `Dockerfile` | the `heliogrid-temporal` image — server + `temporal-sql-tool` + CLI + `pg_dump`, all pinned by digest |
+| `Dockerfile` | the `raylinea-temporal` image — server + `temporal-sql-tool` + CLI + `pg_dump`, all pinned by digest |
 | `config/server.template.yaml` | the server config, **rendered at container start** |
 | `config/dynamicconfig/production.yaml` | the few knobs that change without a restart |
 | `config/ui.template.yaml` | the UI — **disabled by default**, operator-private, never a deployed service |
@@ -66,11 +66,11 @@ credentials on a live system and completing a workflow with no restart
 ## 3. Private only
 
 There is deliberately **no `[http_service]` and no public `[[services]]`** block. Port 7233 is
-reachable over Fly's 6PN network as `heliogrid-temporal.internal`, and nothing about Temporal's
+reachable over Fly's 6PN network as `raylinea-temporal.internal`, and nothing about Temporal's
 API should ever face the internet — publishing it is not a configuration choice, it is an
 incident.
 
-`heliogrid-temporal.internal` is therefore also the name the server certificate must carry as a
+`raylinea-temporal.internal` is therefore also the name the server certificate must carry as a
 SAN, and the name every client verifies. Validated: a certificate carrying that SAN, presented
 by the candidate image, accepted by a client that verifies it.
 
@@ -169,7 +169,7 @@ permission — a valid, trusted certificate with no token is refused
 (`../scripts/probe-identity.sh`).
 
 **The built-in authorizer cannot separate "may start a workflow" from "may poll a task
-queue"** — both are `namespace:write`. So `heliogrid-api` and `heliogrid-worker` hold different
+queue"** — both are `namespace:write`. So `raylinea-api` and `raylinea-worker` hold different
 certificates and different token subjects, but the **same Temporal role**. Operator is properly
 separated (`temporal-system:admin`).
 
@@ -191,7 +191,7 @@ Against the running local stack, the pinned images, and `apps/{api,worker}/dist`
 - `render-config.sh` **refuses** a missing variable, **refuses** a bad `PG_TLS`, and defaults
   `PG_TLS` to `true`;
 - the image **boots** from the rendered config against a real database and reports **SERVING**
-  through `heliogrid-temporal.internal`, with the client verifying that SAN;
+  through `raylinea-temporal.internal`, with the client verifying that SAN;
 - the metrics port returns **200** on `/metrics`;
 - `bootstrap-schema.sh` runs **idempotently** against the live database from inside the image;
 - `backup.sh` dumps **both** stores from inside the image;

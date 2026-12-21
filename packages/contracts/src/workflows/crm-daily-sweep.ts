@@ -11,7 +11,7 @@ import { defineWorkflow, type WorkflowResult } from './registry';
  */
 export const crmDailySweepWorkflow = defineWorkflow({
   name: 'crmDailySweep',
-  taskQueue: 'heliogrid-crm',
+  taskQueue: 'raylinea-crm',
   input: z.object({}),
   result: z.object({ swept: z.number().int().nonnegative() }),
   signals: {},

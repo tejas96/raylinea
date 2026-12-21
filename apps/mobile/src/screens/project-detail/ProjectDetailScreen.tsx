@@ -3,7 +3,7 @@ import { ProjectPage } from './components/ProjectPage';
 import { ProjectStepsPage } from './components/ProjectStepsPage';
 
 /**
- * A project opens at `heliogrid://projects/<id>` — from the board, a notice or *Mark won*; the
+ * A project opens at `raylinea://projects/<id>` — from the board, a notice or *Mark won*; the
  * board's *To do* opens it asking about its early proof (`ask`).
  */
 type Props = StaticScreenProps<{ projectId: string; ask?: 'earlyProof' }>;

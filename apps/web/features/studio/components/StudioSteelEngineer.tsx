@@ -4,7 +4,6 @@ import {
   type EngineerFrame,
   type MeasurementSystem,
   OWN_LIMIT_KEYS,
-  OWN_SIZES_SOURCE,
   type OwnLimitKey,
 } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
@@ -133,9 +132,7 @@ export function StudioSteelEngineer({
                 glyph="frame-side"
                 fact={said.frame(frameNameOf(frame, words), frame.rows)}
                 more={said.limits(limitsOf(frame))}
-                from={said.frameFrom(
-                  frame.limits.source === OWN_SIZES_SOURCE ? null : frame.limits.source,
-                )}
+                from={said.frameFrom(frame.rule)}
                 tag={frame.own === null ? null : said.company}
                 onLook={lookOf(engineer, { kind: 'frame', id: frame.id })}
               />

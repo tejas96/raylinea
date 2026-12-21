@@ -211,12 +211,12 @@ describe('assignRolesRefusalWords — why a save did not land', () => {
     [
       { kind: 'unconfirmed', failure: 'no_connection' },
       null,
-      'HelioGrid could not be reached, from your side or ours. If you were saving, check whether it saved before trying again.',
+      'Raylinea could not be reached, from your side or ours. If you were saving, check whether it saved before trying again.',
     ],
     [
       { kind: 'unconfirmed', failure: 'no_answer' },
       null,
-      'HelioGrid did not answer in time. If you were saving, check whether it saved before trying again.',
+      'Raylinea did not answer in time. If you were saving, check whether it saved before trying again.',
     ],
   ])('%o', async (refusal, title, body) => {
     const { t } = await createTranslator('en');

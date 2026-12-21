@@ -22,7 +22,7 @@ const TRACK = {
   openDocument: /*i18n*/ { id: 'Open the document' },
   trackName: /*i18n*/ { id: 'What happened' },
   neverDelivered: /*i18n*/ {
-    id: 'HelioGrid shows when the link is opened. It never claims that a message was delivered.',
+    id: 'Raylinea shows when the link is opened. It never claims that a message was delivered.',
   },
   blockedTitle: /*i18n*/ { id: 'This proposal cannot be shared yet' },
   blockedStale: /*i18n*/ { id: 'Something it was priced on has changed since it was made.' },

@@ -1,6 +1,6 @@
 # Opens one settings row from the settings list and waits for its page. Not a screen: a step every
 # settings page's flow shares. A row's name may follow its avatar's words (*Profile & preferences*).
-appId: com.heliogrid.app
+appId: com.raylinea.app
 ---
 # The row is brought to the middle: one at the list's foot sits behind the floating pill, where a
 # tap opens the pill's item instead.

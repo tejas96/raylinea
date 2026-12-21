@@ -42,7 +42,7 @@ export const links: { held: CustomerLink[]; sent: LinkWrite[]; reads: number } =
 
 afterEach(() => Object.assign(links, { held: [linkOf()], sent: [], reads: 0 }));
 
-const urlOf = (id: string) => `https://app.heliogrid.in/p/${id.slice(-4).repeat(11)}`;
+const urlOf = (id: string) => `https://app.raylinea.com/p/${id.slice(-4).repeat(11)}`;
 
 /** The link `id` after the act on `path`; a new one for a mint. */
 function actedOn(path: string, id: string, body: { label?: string }): CustomerLink {

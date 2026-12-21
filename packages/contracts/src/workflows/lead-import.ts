@@ -17,7 +17,7 @@ export const LEAD_IMPORT_PHASES = CATALOG_IMPORT_PHASES;
 
 export const leadImportWorkflow = defineWorkflow({
   name: 'leadImport',
-  taskQueue: 'heliogrid-crm',
+  taskQueue: 'raylinea-crm',
   input: z.object({
     eventId: z.string().uuid(),
     tenantId: z.string().uuid(),

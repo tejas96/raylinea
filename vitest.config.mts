@@ -41,13 +41,13 @@ try {
 }
 
 /* The api tests sign companies up through the api and remove none, so they run only against a
-   database that is theirs: `heliogrid_test` locally (infra/postgres/init/03-test-database.sql),
-   `heliogrid_ci` in CI. Off CI they are collected only when BOTH database URLs name the test
-   database; whenever they are collected and either URL names `heliogrid_dev`, the run refuses
+   database that is theirs: `raylinea_test` locally (infra/postgres/init/03-test-database.sql),
+   `raylinea_ci` in CI. Off CI they are collected only when BOTH database URLs name the test
+   database; whenever they are collected and either URL names `raylinea_dev`, the run refuses
    here, before collection — a loud stop, never a test run against the owner's development data.
    Off CI with any other pair of names they are skipped, and the warning below says so. */
-const TEST_DATABASE = 'heliogrid_test';
-const DEVELOPMENT_DATABASE = 'heliogrid_dev';
+const TEST_DATABASE = 'raylinea_test';
+const DEVELOPMENT_DATABASE = 'raylinea_dev';
 /* A missing or malformed URL reads as "no name": the api tests are then skipped with the warning,
    and the api's own env loader reports the bad value with its variable name. */
 const databaseNameOf = (url: string | undefined) => {

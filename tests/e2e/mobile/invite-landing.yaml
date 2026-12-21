@@ -1,8 +1,8 @@
 # Invite landing: a link with no invite behind it opens the landing's empty state (`SCR-M01-08`
 # m-empty), and its one act leads to the door. CI runs no worker, so no flow can mint a live link.
-appId: com.heliogrid.app
+appId: com.raylinea.app
 ---
-- openLink: heliogrid://invite/${UNKNOWN_INVITE_TOKEN}
+- openLink: raylinea://invite/${UNKNOWN_INVITE_TOKEN}
 - extendedWaitUntil:
     visible: ${INVITE_GONE}
     timeout: 30000

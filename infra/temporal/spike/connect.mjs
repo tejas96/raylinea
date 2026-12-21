@@ -1,5 +1,5 @@
 /**
- * How a HelioGrid process reaches Temporal: mutual TLS for WHO, a signed token for WHAT-MAY.
+ * How a Raylinea process reaches Temporal: mutual TLS for WHO, a signed token for WHAT-MAY.
  *
  * Both are required. Track 7 lifts this shape into `apps/api/src/common/temporal/` and the
  * worker's bootstrap — it lives here first so the connection is proven before any product
@@ -14,8 +14,8 @@ import { Connection } from '@temporalio/client';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PKI = join(HERE, '..', 'pki');
 
-export const NAMESPACE = 'heliogrid';
-export const TASK_QUEUE = 'heliogrid-platform';
+export const NAMESPACE = 'raylinea';
+export const TASK_QUEUE = 'raylinea-platform';
 export const ADDRESS = process.env.TEMPORAL_ADDRESS ?? 'localhost:7233';
 
 /** Mints an identity token. In production this is the identity provider, not a local script. */

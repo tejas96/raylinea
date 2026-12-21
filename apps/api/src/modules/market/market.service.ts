@@ -121,10 +121,15 @@ export class MarketPackService {
    * The decision is domain's `nextEnvelope`; the ordering is the repository's, which holds the
    * read and the write under one per-market lock. Reading here and writing there would leave two
    * publishers computing the same revision — the race this shape exists to close.
+   *
+   * The next revision is read as the stored row will be before it is written: a malformed one
+   * throws here, so it never becomes the market's current pack.
    */
   async publish(candidate: MarketPack, publishedAt: string): Promise<PublishOutcome> {
-    return this.publisher.publishNext(candidate.market, (current) =>
-      nextEnvelope(candidate, current, publishedAt),
-    );
+    return this.publisher.publishNext(candidate.market, (current) => {
+      const next = nextEnvelope(candidate, current, publishedAt);
+      if (next !== null) readStoredPack(next);
+      return next;
+    });
   }
 }

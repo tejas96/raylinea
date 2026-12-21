@@ -32,7 +32,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     window = AppWindow(frame: UIScreen.main.bounds)
 
     factory.startReactNative(
-      withModuleName: "HelioGridMobile",
+      withModuleName: "RaylineaMobile",
       in: window,
       launchOptions: launchOptions
     )
@@ -54,7 +54,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     return true
   }
 
-  // A link opened while the app runs (`heliogrid://…`) arrives here. Without this hand-over React
+  // A link opened while the app runs (`raylinea://…`) arrives here. Without this hand-over React
   // Native never hears of it: only a link that STARTS the app is followed.
   func application(
     _ app: UIApplication,

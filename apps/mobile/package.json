@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "android": "react-native run-android",
-    "bundle": "react-native bundle --platform android --dev false --entry-file index.js --bundle-output /tmp/heliogrid-rn.bundle",
+    "bundle": "react-native bundle --platform android --dev false --entry-file index.js --bundle-output /tmp/raylinea-rn.bundle",
     "ios": "react-native run-ios",
     "start": "react-native start",
     "typecheck": "tsc -p tsconfig.json"

@@ -200,7 +200,7 @@ export async function readyForHandover(
       !kept.includes(document.row),
   );
   for (const { row } of waiting) {
-    await markNotNeededThroughApi(page, projectId, row, 'Handled outside HelioGrid');
+    await markNotNeededThroughApi(page, projectId, row, 'Handled outside Raylinea');
   }
   return readProject(page, projectId);
 }

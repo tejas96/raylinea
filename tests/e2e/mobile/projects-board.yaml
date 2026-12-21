@@ -2,9 +2,9 @@
 # project the company step marked won has its first part due at Won, so the board holds its To do
 # group; below it every live project by stage. The project stands in the Won group with its days
 # figure, today, and a tap on it opens its page at its next step.
-appId: com.heliogrid.app
+appId: com.raylinea.app
 ---
-- openLink: heliogrid://projects
+- openLink: raylinea://projects
 - extendedWaitUntil:
     visible: ${PROJECTS_TO_DO}
     timeout: 15000

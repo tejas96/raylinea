@@ -3,9 +3,9 @@
 # Generate from there opens the check, which on an empty draft lists what stops it and never a dead
 # Generate; the sheet shuts on Close, and Close on the frame leads back to the lead, the draft kept.
 # Step 1 peeks the cover before any price is typed, and the peek opens the page.
-appId: com.heliogrid.app
+appId: com.raylinea.app
 ---
-- openLink: heliogrid://proposals/${PROPOSAL_ID}/build?step=company
+- openLink: raylinea://proposals/${PROPOSAL_ID}/build?step=company
 - extendedWaitUntil:
     visible: ${BUILD_OPEN_PEEK}
     timeout: 15000
@@ -15,7 +15,7 @@ appId: com.heliogrid.app
     timeout: 15000
 - swipe:
     direction: DOWN
-- openLink: heliogrid://proposals/${PROPOSAL_ID}/build?step=client
+- openLink: raylinea://proposals/${PROPOSAL_ID}/build?step=client
 - extendedWaitUntil:
     visible: ${BUILD_CLIENT_HEADING}
     timeout: 15000

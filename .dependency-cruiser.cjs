@@ -156,7 +156,7 @@ module.exports = {
       },
     },
     {
-      name: 'forms-through-heliogrid-forms',
+      name: 'forms-through-raylinea-forms',
       severity: 'error',
       comment:
         'Screens build form state through @raylinea/forms and nothing else (foundation-dx spec §2.2). A screen importing react-hook-form directly re-opens per-screen form wiring — the drift the package exists to end. Both match forms for the same reason as apps-never-touch-the-wire.',
