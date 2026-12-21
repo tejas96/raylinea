@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import { classNames } from '../../primitives/class-names';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { nearestGlyphSize } from '../AppShell/ShellGlyph.logic';
-import { GRID, HELIO, PRODUCT_NAME, SUN_SHARE } from './Wordmark.name';
+import { LINEA, PRODUCT_NAME, RAY, SUN_SHARE } from './Wordmark.name';
 import type { LogoTileProps, ProductMarkProps, WordmarkProps } from './Wordmark.types';
 
 /**
@@ -22,7 +22,7 @@ interface WebLogoTileProps extends LogoTileProps {
 }
 
 /**
- * The HelioGrid wordmark: Geist, tightly tracked, the logo gradient on "Grid" only — the one place
+ * The Raylinea wordmark: Geist, tightly tracked, the logo gradient on "linea" only — the one place
  * the gradient fills type.
  */
 export function Wordmark({ size = 22, tone = 'default', className, style }: WebWordmarkProps) {
@@ -36,8 +36,8 @@ export function Wordmark({ size = 22, tone = 'default', className, style }: WebW
   }
   return (
     <span className={classNames('hg-wordmark', className)} data-tone={tone} style={vars}>
-      {HELIO}
-      <span className="hg-wordmark-grid">{GRID}</span>
+      {RAY}
+      <span className="hg-wordmark-tail">{LINEA}</span>
     </span>
   );
 }

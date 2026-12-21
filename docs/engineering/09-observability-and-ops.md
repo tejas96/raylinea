@@ -51,7 +51,7 @@ observability infrastructure to babysit. Sources:
 ## 2. Tracing — OpenTelemetry
 
 - `@opentelemetry/sdk-node` with auto-instrumentations (http/undici, pg, ioredis) in api,
-  worker and voice; `service.name` = `heliogrid-api` / `-worker` / `-voice`.
+  worker and voice; `service.name` = `raylinea-api` / `-worker` / `-voice`.
 - **W3C traceparent propagation end-to-end**: web → api (ts-rest client injects headers),
   api → worker (traceparent carried in the orchestration payload — a Temporal workflow
   argument since ADR-0025 — worker resumes the trace),
@@ -75,7 +75,7 @@ Every app exposes `/metrics` (prom-client), scraped into Grafana Cloud. Postgres
 | **DB replication** | standby lag >60 s or >100 MB, or a standby down >5 min | HA is only real if standbys are current |
 | **WAL archiving broken** | `pgbackrest check` failure, or archive queue growing 15 min | silently destroys RPO |
 | **Backup missing** | last successful pgBackRest backup >25 h, or nightly pg_dump absent | second layer must exist |
-| **Restore-drill staleness** | `heliogrid_ops_restore_drill_age_days` >35 | an untested backup is a rumour |
+| **Restore-drill staleness** | `raylinea_ops_restore_drill_age_days` >35 | an untested backup is a rumour |
 | Queue depth | `waiting` >500 for 10 min on any queue; `failed` >25/h; pdf queue >50 | jobs are user-visible (PDFs, shading, agent calls) |
 | Webhook failures | Razorpay/Exotel webhook processing failures >5/15 min | money + calls |
 | Billing alert | any api log line with `alert` = `billing_repair`, `billing_dead_charge`, `billing_charge_refused`, `billing_cancelled_mandate`, `billing_pause_event`, `billing_invoice_mismatch`, `billing_overage_over_cap`, `billing_overage_unsure`, `billing_overage_refused`, `billing_renewal_link_open`, `billing_renewal_not_raised`, `billing_stray_cancel_schedule`, `billing_old_mandate_open` or `billing_plan_mandate_open` (`apps/api/src/modules/billing/internal/billing-alerts.ts`) | money the reconcile repaired or no subscription could take, or an invoice whose total the gateway did not collect, or an overage add-on no mandate debit can carry, the gateway did not answer or keeps refusing, or a renewal link open with no invoice or never raised, or a mandate left set to end or left open by a cancel, a reactivation or an upgrade; reconciliation is supposed to be boring |
@@ -88,13 +88,13 @@ Every app exposes `/metrics` (prom-client), scraped into Grafana Cloud. Postgres
 
 ### Custom metrics (prom-client, names are the contract)
 
-`heliogrid_queue_jobs{queue,state}` · `heliogrid_sync_slot_lag_bytes` ·
-`heliogrid_webhook_events_total{provider,outcome}` ·
-`heliogrid_voice_calls_total{outcome}` / `heliogrid_voice_concurrent_calls` ·
-`heliogrid_port_calls_total{port,status}` (every adapter, via the metering wrapper) ·
-`heliogrid_port_breaker_open{port}` · `heliogrid_otp_sends_total{channel,outcome}` ·
-`heliogrid_ops_restore_drill_age_days` · `heliogrid_document_render_seconds` (histogram) ·
-`heliogrid_sse_connections`.
+`raylinea_queue_jobs{queue,state}` · `raylinea_sync_slot_lag_bytes` ·
+`raylinea_webhook_events_total{provider,outcome}` ·
+`raylinea_voice_calls_total{outcome}` / `raylinea_voice_concurrent_calls` ·
+`raylinea_port_calls_total{port,status}` (every adapter, via the metering wrapper) ·
+`raylinea_port_breaker_open{port}` · `raylinea_otp_sends_total{channel,outcome}` ·
+`raylinea_ops_restore_drill_age_days` · `raylinea_document_render_seconds` (histogram) ·
+`raylinea_sse_connections`.
 
 ### Dashboards (Grafana, provisioned as JSON in `ops/dashboards/`)
 

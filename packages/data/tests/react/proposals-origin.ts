@@ -199,7 +199,7 @@ async function answerProposal(req: IncomingMessage, res: ServerResponse, path: s
     });
     return send(res, req, 200, {
       proposal: sell.proposal,
-      message: { ...MESSAGE, link: 'https://app.heliogrid.in/p/abc', chatUri: sell.chatUri },
+      message: { ...MESSAGE, link: 'https://app.raylinea.com/p/abc', chatUri: sell.chatUri },
       followUpOn: originActs.followUpOn,
     });
   }

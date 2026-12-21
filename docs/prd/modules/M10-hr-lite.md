@@ -150,7 +150,7 @@ list filtered.
 | M10-16 | **A joiner with nothing assigned is a queue item, not a mystery.** Where a joined person's role home would be empty (`S1.wrong.3`'s teaching empty state, M01's law), the people-today queue shows "joined, nothing assigned yet — who to ask", so the gap is closed by a person instead of discovered by the joiner. | `BRIEF` — grounded in `S1.wrong.3` (consumed via M01); `PS-30` ("joiners part-way through onboarding") | P2 |
 | M10-17 | **The record fills in when facts are needed, never as a joining form.** The joiner's own path stays M01's two-minute flow (name, photo — that is all, `M01-14`); employment facts, documents and the manager mapping are added by HR/Admin afterwards, at their own pace. No M10 field ever blocks a joiner from landing on their work. | `BRIEF` — the minimum-first posture applied to people (`S0.rule.minimum-first` consumed via M01); `PS-29` | P1 |
 
-**Behavior detail.** This area deliberately contains no flow of its own: HelioGrid onboarding
+**Behavior detail.** This area deliberately contains no flow of its own: Raylinea onboarding
 is M01's under-two-minutes path, and duplicating any of it here would create the second
 source of truth M10-08 forbids. What HR-lite adds is *accountability for the funnel* — who
 was invited and never landed, which invites died, who joined and is stuck — surfaced where

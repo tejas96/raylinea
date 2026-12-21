@@ -2,9 +2,9 @@
 # its address, as a notice opens it; the large title names it, Call and the four acts sit under the
 # hero, the qualify card opens from its folded head, and a roof answer saves the moment it is
 # tapped — no form, no submit — then the Timeline tab is there.
-appId: com.heliogrid.app
+appId: com.raylinea.app
 ---
-- openLink: heliogrid://leads/${LEAD_ID}
+- openLink: raylinea://leads/${LEAD_ID}
 - extendedWaitUntil:
     visible: ${LEAD_NAME}
     timeout: 15000

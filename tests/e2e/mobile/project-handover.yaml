@@ -2,9 +2,9 @@
 # waits. The row the project flow marked not needed waits no more; the next row still does; the
 # pack's tile says there is nothing to put in one yet — no row has a file — and Hand over stays on
 # the page, off, with its reason, while any row waits.
-appId: com.heliogrid.app
+appId: com.raylinea.app
 ---
-- openLink: heliogrid://projects/${PROJECT_ID}/handover
+- openLink: raylinea://projects/${PROJECT_ID}/handover
 - extendedWaitUntil:
     visible: ${HANDOVER_WAITING_TITLE}
     timeout: 15000

@@ -1,7 +1,7 @@
 > **Status:** canonical. Sections 1–4 remain the one cross-package architecture and placement
 > authority. A later approved consolidation may replace it; no deletion is currently planned.
 
-# HelioGrid architecture — the spine
+# Raylinea architecture — the spine
 
 The single canonical home for inter-package facts: what each package owns, what it may
 depend on, its platform scope, and where new code goes. Other documents POINT here; none
@@ -91,7 +91,7 @@ Temporal workflow messages (`workflows/`, published as the `./workflows` subpath
 process-to-process contract that must never reach the OpenAPI artifact or a frontend
 bundle). Emits the committed
 openapi/openapi.json, kept fresh and judged for breaking changes (oasdiff) by
-`pnpm check:openapi`. Also owns the HelioGrid
+`pnpm check:openapi`. Also owns the Raylinea
 SESSION PROJECTION (session.ts — actor, membership with its held roles and authorization
 version, expiry) so replacing the identity provider changes no guard, repository, screen or
 contract. Allowed deps: domain (LIVE since 2026-08-25 — rolePresetSchema is

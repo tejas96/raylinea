@@ -39,7 +39,7 @@ export const PROFILE_PREFERENCES = {
   push: /*i18n*/ { id: 'Push notifications' },
   aboutPush: /*i18n*/ { id: 'About push' },
   aboutPushLine: /*i18n*/ {
-    id: 'Turn a group off to stop its push. Every notification still arrives in HelioGrid — Notifications keeps the record either way.',
+    id: 'Turn a group off to stop its push. Every notification still arrives in Raylinea — Notifications keeps the record either way.',
   },
   whyBilling: /*i18n*/ { id: 'Why Billing stays on' },
   whyBillingLine: /*i18n*/ {

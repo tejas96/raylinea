@@ -1,5 +1,5 @@
 /* biome-ignore-all lint/complexity/noImportantStyles: print — a sheet's rules must beat every screen rule the same DOM carries */
-/* HelioGrid — THE PRINT SURFACE.
+/* Raylinea — THE PRINT SURFACE.
 
    tokens/ had no print file and base.css carried no @media print rule of any kind, so nothing in
    this system knew what paper was. Two halves live here: the page GEOMETRY every sheet reads, and

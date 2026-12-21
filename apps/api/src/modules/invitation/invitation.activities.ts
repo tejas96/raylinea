@@ -5,7 +5,7 @@ import { InvitationMessageService } from './invitation.message.service';
 
 /**
  * The invite text's step, registered with the step host: it runs here, beside the invitation's
- * tables, and the worker's `inviteMessage` workflow calls it on `heliogrid-team`.
+ * tables, and the worker's `inviteMessage` workflow calls it on `raylinea-team`.
  */
 @Injectable()
 export class InvitationActivityRegistration implements OnModuleInit {

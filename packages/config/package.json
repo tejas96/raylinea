@@ -2,7 +2,7 @@
   "name": "@raylinea/config",
   "version": "0.0.1",
   "private": true,
-  "description": "Shared build configuration for the HelioGrid workspace — tsconfig presets and the unit-test corpus",
+  "description": "Shared build configuration for the Raylinea workspace — tsconfig presets and the unit-test corpus",
   "files": [
     "tsconfig",
     "unit-test-packages.json"

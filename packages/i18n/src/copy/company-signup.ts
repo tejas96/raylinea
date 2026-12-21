@@ -17,11 +17,11 @@ export const COMPANY_SIGNUP = {
   numberHelper: /*i18n*/ { id: "We'll send a code by SMS." },
   asksLabel: /*i18n*/ { id: 'About what signup asks for' },
   asksTitle: /*i18n*/ { id: 'What signup asks for' },
-  asksAccount: /*i18n*/ { id: 'Your mobile number becomes your HelioGrid account.' },
+  asksAccount: /*i18n*/ { id: 'Your mobile number becomes your Raylinea account.' },
   asksNothingElse: /*i18n*/ {
     id: 'Nothing else is asked for here — no tax registration, logo, price book, team or card. Those come later, inside the product.',
   },
-  alreadyOnHelioGrid: /*i18n*/ { id: 'Already on HelioGrid?' },
+  alreadyOnRaylinea: /*i18n*/ { id: 'Already on Raylinea?' },
   signInInstead: /*i18n*/ { id: 'Sign in instead' },
   flowLabel: /*i18n*/ { id: 'Create a company' },
   stepYourNumber: /*i18n*/ { id: 'Your number' },
@@ -62,7 +62,7 @@ export const COMPANY_SIGNUP = {
   oneAccountLabel: /*i18n*/ { id: 'About one account per number' },
   oneAccountTitle: /*i18n*/ { id: 'One number, one account' },
   oneAccountPage: /*i18n*/ {
-    id: 'One mobile number is one HelioGrid account, whichever way you come in.',
+    id: 'One mobile number is one Raylinea account, whichever way you come in.',
   },
   knownBlockTitle: /*i18n*/ { id: 'Signing up again would not make a second company' },
   knownBlockBody: /*i18n*/ { id: 'To join another company, ask its owner to invite you.' },

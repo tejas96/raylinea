@@ -83,7 +83,7 @@ export interface BrandFullVerdictWords {
 export interface BrandColorFieldWords {
   /** *Primary brand colour* — the swatches' heading and the radiogroup's name. */
   label: TranslatedText;
-  /** The `F7-07` statement — *Used on the proposal PDF and the customer link page. The HelioGrid app itself is never restyled.* */
+  /** The `F7-07` statement — *Used on the proposal PDF and the customer link page. The Raylinea app itself is never restyled.* */
   helper: TranslatedText;
   /** *Hex* — the precise field's label. */
   hexLabel: TranslatedText;

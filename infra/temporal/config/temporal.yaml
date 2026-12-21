@@ -112,8 +112,8 @@ global:
   # The default claim mapper reads a signed JWT from the `authorization` header and the
   # default authorizer enforces its `permissions` claim against the namespace being touched.
   # Identities and their least-privilege claims are minted by scripts/mint-token.mjs:
-  #   api      heliogrid:write        start/signal — may NOT poll a task queue
-  #   worker   heliogrid:worker       poll/complete — may NOT administer the namespace
+  #   api      raylinea:write        start/signal — may NOT poll a task queue
+  #   worker   raylinea:worker       poll/complete — may NOT administer the namespace
   #   operator temporal-system:admin  cluster administration, a human, never a service
   authorization:
     jwtKeyProvider:

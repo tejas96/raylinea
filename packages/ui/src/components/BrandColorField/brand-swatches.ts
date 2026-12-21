@@ -2,7 +2,7 @@ import { theme } from '@raylinea/theme';
 
 /**
  * TENANT-BRAND SWATCH DATA — the starting points an operator picks their OWN company's colour
- * from. They are not HelioGrid's visual values, so `@raylinea/theme` does not hold them: a
+ * from. They are not Raylinea's visual values, so `@raylinea/theme` does not hold them: a
  * tenant's blue is not something the design language has an opinion about.
  *
  * This file therefore holds raw colour, and is the ONE path the raw-colour plugin exempts — its

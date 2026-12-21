@@ -6,7 +6,7 @@ import * as Keychain from 'react-native-keychain';
  * takes none (no AsyncStorage), so the keychain holds it under its own service, apart from the
  * session. A read that fails answers `device`, so the app always opens.
  */
-const SERVICE = 'heliogrid.appearance';
+const SERVICE = 'raylinea.appearance';
 
 export async function readAppearance(): Promise<Appearance> {
   try {

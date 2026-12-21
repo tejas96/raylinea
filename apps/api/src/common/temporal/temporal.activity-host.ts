@@ -58,7 +58,7 @@ const RECONNECT_AFTER_MS = 15_000;
  * One activities-only Temporal worker per registered queue — no workflow bundle, so it never polls
  * a workflow task. A module registers its queue at init; `main.ts` calls `start()` once the server
  * listens. A test or a `src/scripts/` command never calls it, so it never polls: a process on
- * `heliogrid_test` taking the dev api's steps would run them against the wrong database.
+ * `raylinea_test` taking the dev api's steps would run them against the wrong database.
  *
  * Started in the background and reconnected while Temporal is unreachable, so an outage never
  * stops the api booting or serving reads (`T-FPLAT-064`). The reconnect is per process by design;
@@ -130,7 +130,7 @@ export class TemporalActivityHost implements OnApplicationShutdown {
         namespace: ENV.TEMPORAL_NAMESPACE,
         taskQueue,
         activities,
-        identity: `heliogrid-api@${ENV.NODE_ENV}`,
+        identity: `raylinea-api@${ENV.NODE_ENV}`,
       });
       this.workers.push(worker);
       // Not awaited: `run()` resolves only at shutdown. It REJECTS when the worker fails for good,

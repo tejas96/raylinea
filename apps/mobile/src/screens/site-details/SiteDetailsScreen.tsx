@@ -24,7 +24,7 @@ import { sitePinTilesOf } from './components/SitePinTiles';
 import { useSiteWays } from './hooks/use-site-ways';
 import { styles } from './styles';
 
-/** Site details open at `heliogrid://designs/<id>/site` — from *Create design* and from a design's own page. */
+/** Site details open at `raylinea://designs/<id>/site` — from *Create design* and from a design's own page. */
 type Props = StaticScreenProps<{ designId: string }>;
 
 /** What each control of the form reports, as the screen's hook answers it. */

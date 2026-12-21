@@ -3,9 +3,9 @@
 # started on the owner's lead is there under its customer's name and stays under the Draft chip;
 # the 3D chip holds that lead's design, which has no panels yet; *New proposal* asks who it is for
 # first, and closing that capture creates nothing.
-appId: com.heliogrid.app
+appId: com.raylinea.app
 ---
-- openLink: heliogrid://proposals
+- openLink: raylinea://proposals
 - extendedWaitUntil:
     visible: ${PROPOSALS_TITLE}
     timeout: 15000
@@ -61,7 +61,7 @@ appId: com.heliogrid.app
 - assertVisible: ${NEW_PROPOSAL}
 # The owner's pill action opens this list from any screen (`F7-48`): on the Leads list only the
 # pill names it, and the list's own *New proposal* shows it has opened.
-- openLink: heliogrid://leads
+- openLink: raylinea://leads
 - extendedWaitUntil:
     visible: ${LEADS_OPEN}
     timeout: 15000

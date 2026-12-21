@@ -40,7 +40,7 @@ const HANDOVER = {
   share: /*i18n*/ { id: 'Share the message' },
   copy: /*i18n*/ { id: 'Copy' },
   copied: /*i18n*/ { id: 'Copied — paste it where you talk to the customer.' },
-  noDelivery: /*i18n*/ { id: 'HelioGrid never claims it was delivered.' },
+  noDelivery: /*i18n*/ { id: 'Raylinea never claims it was delivered.' },
   send: /*i18n*/ { id: 'Hand over' },
   done: /*i18n*/ { id: 'Handed over' },
   doneLine: /*i18n*/ { id: '{name} · the pack stays on the project.' },
@@ -121,7 +121,7 @@ export function handoverWords(t: T, word: PackWord) {
 export type HandoverCopy = ReturnType<typeof handoverWords>;
 
 /**
- * The words HelioGrid hands a person to send the customer themselves (owner ruling 2026-11-10):
+ * The words Raylinea hands a person to send the customer themselves (owner ruling 2026-11-10):
  * the phone's share sheet or a copy carries them, so no delivery is ever claimed (`M08-46`).
  * Rendered by the api in the CUSTOMER's language (`F3-06`), once, for that send.
  */

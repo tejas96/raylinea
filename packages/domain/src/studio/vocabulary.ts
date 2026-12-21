@@ -17,7 +17,7 @@ export type DesignStatus = (typeof DESIGN_STATUSES)[number];
 
 /**
  * Why the studio refuses an act. `host_closed`: the record the host hangs the design on takes no
- * new work — in HelioGrid, a closed lead. `roofs_off_site`: the pin moved to another site, which
+ * new work — in Raylinea, a closed lead. `roofs_off_site`: the pin moved to another site, which
  * leaves the roofs drawn behind; the save waits until the person agrees they go (`site-moved.ts`).
  * `site_changed`: someone saved the site after the form that sends this save opened (`SiteSeen`).
  */

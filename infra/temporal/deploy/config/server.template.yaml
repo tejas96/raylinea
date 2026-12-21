@@ -1,4 +1,4 @@
-# heliogrid-temporal — PRODUCTION server configuration TEMPLATE.
+# raylinea-temporal — PRODUCTION server configuration TEMPLATE.
 #
 # It is a TEMPLATE because Temporal does not expand `${VAR}` in a config file: on the
 # explicit-path branch the placeholder reaches the connection string verbatim and Postgres
@@ -72,7 +72,7 @@ global:
   # `requireClientAuth: true` is the half that matters: without it the server presents a
   # certificate and accepts anyone, which looks identical in a connection log.
   #
-  # `serverName` is `heliogrid-temporal.internal` — the Fly private DNS name clients dial, and
+  # `serverName` is `raylinea-temporal.internal` — the Fly private DNS name clients dial, and
   # therefore the name that must appear in the server certificate's SANs. A mismatch must fail;
   # dropping the check makes the client accept a certificate for a different host, which is the
   # attack mTLS exists to stop.
@@ -87,7 +87,7 @@ global:
         clientCaFiles:
           - /secrets/tls/ca-bundle.pem
       client:
-        serverName: heliogrid-temporal.internal
+        serverName: raylinea-temporal.internal
         rootCaFiles:
           - /secrets/tls/ca-bundle.pem
     internode:
@@ -98,7 +98,7 @@ global:
         clientCaFiles:
           - /secrets/tls/ca-bundle.pem
       client:
-        serverName: heliogrid-temporal.internal
+        serverName: raylinea-temporal.internal
         rootCaFiles:
           - /secrets/tls/ca-bundle.pem
 
@@ -170,7 +170,7 @@ clusterMetadata:
       enabled: true
       initialFailoverVersion: 1
       rpcName: "frontend"
-      rpcAddress: "heliogrid-temporal.internal:7233"
+      rpcAddress: "raylinea-temporal.internal:7233"
 
 dcRedirectionPolicy:
   policy: "noop"

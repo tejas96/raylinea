@@ -11,7 +11,7 @@ import { defineWorkflow, type WorkflowResult } from './registry';
  */
 export const billingNoticesWorkflow = defineWorkflow({
   name: 'billingNotices',
-  taskQueue: 'heliogrid-billing-notices',
+  taskQueue: 'raylinea-billing-notices',
   input: z.object({}),
   result: z.object({ told: z.number().int().nonnegative() }),
   signals: {},

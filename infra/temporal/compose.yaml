@@ -6,7 +6,7 @@
 # serves one static file to this stack, is not the thing being proven, and nothing about the
 # proof changes if its nginx moves.
 #
-# Its Postgres is the shared `heliogrid-pg-local` container from ../compose.yaml, merged into
+# Its Postgres is the shared `raylinea-pg-local` container from ../compose.yaml, merged into
 # this project by that file's `include:`.
 #
 # Temporal's schema is owned by `temporal-sql-tool` at the server's exact version, product
@@ -16,7 +16,7 @@
 #   pnpm infra:up      mints dev PKI if missing, starts everything, bootstraps Temporal
 #   pnpm infra:reset   destroys the volume — a genuinely clean boot
 
-# No `name:` here. ../compose.yaml's `include:` merges these services into the `heliogrid`
+# No `name:` here. ../compose.yaml's `include:` merges these services into the `raylinea`
 # project and ignores any name this file declares — one that said otherwise would be a
 # lie, and the project name is exactly what the probe scripts resolve against.
 
@@ -26,7 +26,7 @@ services:
   # path that is simplified — the claim mapper, the authorizer and the claims are real.
   jwks:
     image: nginx:1.27-alpine
-    container_name: heliogrid-temporal-jwks
+    container_name: raylinea-temporal-jwks
     volumes: ['./pki/jwt/jwks.json:/usr/share/nginx/html/jwks.json:ro']
     healthcheck:
       test: ['CMD-SHELL', 'wget -q -O /dev/null http://127.0.0.1/jwks.json || exit 1']
@@ -38,7 +38,7 @@ services:
     # Overridable ONLY so scripts/probe-upgrade.sh can rehearse a one-minor move without
     # editing this file. The default is the pinned digest; nothing else sets it.
     image: ${TEMPORAL_SERVER_IMAGE:-temporalio/server:1.30.6@sha256:c8ade0075f9d9da43c206de2b255c80be49db384045bd1ff76bd58d0f408a314}
-    container_name: heliogrid-temporal
+    container_name: raylinea-temporal
     depends_on:
       postgres: { condition: service_healthy }
       jwks: { condition: service_healthy }
@@ -78,7 +78,7 @@ services:
   # rather than starting a new container per command and re-mounting the PKI each time.
   admin:
     image: temporalio/admin-tools:1.30.6@sha256:d6218349ac4468ea97877dedaa5351b16364983946dbde49811d93011da649c6
-    container_name: heliogrid-temporal-admin
+    container_name: raylinea-temporal-admin
     depends_on:
       postgres: { condition: service_healthy }
     environment:

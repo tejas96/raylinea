@@ -35,7 +35,7 @@ const { endDesignPlanRead } = proxyActivities<DesignPlanReadActivities>({
 });
 
 /** The literal the contract names; a renamed queue fails to compile here. */
-const CAD_QUEUE: typeof CAD_PLAN_READ_QUEUE = 'heliogrid-cad';
+const CAD_QUEUE: typeof CAD_PLAN_READ_QUEUE = 'raylinea-cad';
 
 /**
  * The read's tries: each asks the api for fresh addresses first, since the link to the plan lives

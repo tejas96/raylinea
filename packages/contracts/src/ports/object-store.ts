@@ -87,4 +87,4 @@ export interface PutObjectRequest {
 }
 
 /** A `symbol` on purpose: a string DI token collides silently across modules. */
-export const OBJECT_STORE = Symbol.for('heliogrid.ObjectStore');
+export const OBJECT_STORE = Symbol.for('raylinea.ObjectStore');

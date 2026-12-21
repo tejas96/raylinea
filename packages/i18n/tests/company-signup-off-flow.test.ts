@@ -25,7 +25,7 @@ describe('knownNumberWords', () => {
       {
         label: 'About one account per number',
         title: 'One number, one account',
-        pages: ['One mobile number is one HelioGrid account, whichever way you come in.'],
+        pages: ['One mobile number is one Raylinea account, whichever way you come in.'],
         nextLabel: 'Next',
         backLabel: 'Back',
       },
@@ -47,7 +47,7 @@ describe('knownNumberWords', () => {
       {
         label: 'एक नंबर, एक खाते के बारे में',
         title: 'एक नंबर, एक खाता',
-        pages: ['एक मोबाइल नंबर एक HelioGrid खाता है, आप किसी भी रास्ते से आएँ।'],
+        pages: ['एक मोबाइल नंबर एक Raylinea खाता है, आप किसी भी रास्ते से आएँ।'],
         nextLabel: 'आगे',
         backLabel: 'पीछे',
       },
@@ -69,7 +69,7 @@ describe('knownNumberWords', () => {
       {
         label: 'एक नंबर, एक खाते याबद्दल',
         title: 'एक नंबर, एक खाते',
-        pages: ['एक मोबाइल नंबर म्हणजे एक HelioGrid खाते, तुम्ही कोणत्याही मार्गाने आलात तरी.'],
+        pages: ['एक मोबाइल नंबर म्हणजे एक Raylinea खाते, तुम्ही कोणत्याही मार्गाने आलात तरी.'],
         nextLabel: 'पुढे',
         backLabel: 'मागे',
       },

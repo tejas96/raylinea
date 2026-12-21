@@ -17,7 +17,7 @@ import { useProposalMoves } from '../shared/use-proposal-moves';
 import { ShellPage } from '../shell/components/ShellPage';
 import { styles } from './styles';
 
-/** A deal's named links open at `heliogrid://proposals/<id>/links`. */
+/** A deal's named links open at `raylinea://proposals/<id>/links`. */
 type Props = StaticScreenProps<{ proposalId: string }>;
 
 /**

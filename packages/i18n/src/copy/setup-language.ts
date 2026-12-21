@@ -22,7 +22,7 @@ export const SETUP_LANGUAGE = {
   devicePill: /*i18n*/ { id: 'Your device’s language' },
   chosenPill: /*i18n*/ { id: 'Chosen for you' },
   notInSet: /*i18n*/ {
-    id: 'Your device’s language isn’t in HelioGrid yet, so the app started in English.',
+    id: 'Your device’s language isn’t in Raylinea yet, so the app started in English.',
   },
   continue: /*i18n*/ { id: 'Continue' },
   notSavedTitle: /*i18n*/ { id: 'Your language was not saved' },

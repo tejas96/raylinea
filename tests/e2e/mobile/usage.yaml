@@ -2,7 +2,7 @@
 # two cards, the voice and OTP meters with OTP's `Not billed` chip — then the voice meter's events
 # as a sheet, which on a fresh company holds no call, and closes; then back to Billing and to
 # settings.
-appId: com.heliogrid.app
+appId: com.raylinea.app
 ---
 - runFlow:
     file: steps/open-setting.yaml

@@ -58,41 +58,41 @@ const PICK_A_PLAN: PackLabel = {
 export const IN_BILLING_NOTICE_TEXTS: BillingNoticeTexts = {
   payment_failed: told(
     {
-      en: "HelioGrid: the payment for {company}'s plan failed.",
-      hi: 'HelioGrid: {company} के प्लान का भुगतान विफल हो गया।',
-      mr: 'HelioGrid: {company} च्या प्लॅनचे पेमेंट अयशस्वी झाले.',
+      en: "Raylinea: the payment for {company}'s plan failed.",
+      hi: 'Raylinea: {company} के प्लान का भुगतान विफल हो गया।',
+      mr: 'Raylinea: {company} च्या प्लॅनचे पेमेंट अयशस्वी झाले.',
     },
     PAY_OR_UPDATE,
   ),
   payment_reminder: told(
     {
-      en: "HelioGrid: {company}'s plan payment is still due. Everything works for now.",
-      hi: 'HelioGrid: {company} के प्लान का भुगतान अभी बाकी है। अभी सब कुछ चल रहा है।',
-      mr: 'HelioGrid: {company} च्या प्लॅनचे पेमेंट अजून बाकी आहे. सध्या सर्व काही चालू आहे.',
+      en: "Raylinea: {company}'s plan payment is still due. Everything works for now.",
+      hi: 'Raylinea: {company} के प्लान का भुगतान अभी बाकी है। अभी सब कुछ चल रहा है।',
+      mr: 'Raylinea: {company} च्या प्लॅनचे पेमेंट अजून बाकी आहे. सध्या सर्व काही चालू आहे.',
     },
     PAY_OR_UPDATE,
   ),
   metered_paused: told(
     {
-      en: "HelioGrid: {company}'s plan is unpaid, so the voice agent and team invites are paused. Everything else still works.",
-      hi: 'HelioGrid: {company} के प्लान का भुगतान नहीं हुआ है, इसलिए वॉइस एजेंट और टीम आमंत्रण रुके हुए हैं। बाकी सब कुछ चल रहा है।',
-      mr: 'HelioGrid: {company} च्या प्लॅनचे पेमेंट झालेले नाही, म्हणून व्हॉइस एजंट आणि टीम आमंत्रणे थांबवली आहेत. बाकी सर्व काही चालू आहे.',
+      en: "Raylinea: {company}'s plan is unpaid, so the voice agent and team invites are paused. Everything else still works.",
+      hi: 'Raylinea: {company} के प्लान का भुगतान नहीं हुआ है, इसलिए वॉइस एजेंट और टीम आमंत्रण रुके हुए हैं। बाकी सब कुछ चल रहा है।',
+      mr: 'Raylinea: {company} च्या प्लॅनचे पेमेंट झालेले नाही, म्हणून व्हॉइस एजंट आणि टीम आमंत्रणे थांबवली आहेत. बाकी सर्व काही चालू आहे.',
     },
     PAY_OR_UPDATE,
   ),
   final_warning: told(
     {
-      en: "HelioGrid: {company}'s plan halts within a day if it stays unpaid. Your data stays safe and readable.",
-      hi: 'HelioGrid: भुगतान न होने पर {company} का प्लान एक दिन के भीतर रुक जाएगा। आपका डेटा सुरक्षित रहेगा और पढ़ा जा सकेगा।',
-      mr: 'HelioGrid: पेमेंट न झाल्यास {company} चा प्लॅन एका दिवसात थांबेल. तुमचा डेटा सुरक्षित राहील आणि वाचता येईल.',
+      en: "Raylinea: {company}'s plan halts within a day if it stays unpaid. Your data stays safe and readable.",
+      hi: 'Raylinea: भुगतान न होने पर {company} का प्लान एक दिन के भीतर रुक जाएगा। आपका डेटा सुरक्षित रहेगा और पढ़ा जा सकेगा।',
+      mr: 'Raylinea: पेमेंट न झाल्यास {company} चा प्लॅन एका दिवसात थांबेल. तुमचा डेटा सुरक्षित राहील आणि वाचता येईल.',
     },
     { en: 'Pay now: {link}', hi: 'अभी भुगतान करें: {link}', mr: 'आता पेमेंट करा: {link}' },
   ),
   halted: told(
     {
-      en: "HelioGrid: {company}'s plan is halted because it is unpaid. Reading, exports, customer links and billing still work.",
-      hi: 'HelioGrid: भुगतान न होने से {company} का प्लान रुक गया है। पढ़ना, एक्सपोर्ट, ग्राहक लिंक और बिलिंग अब भी चलते हैं।',
-      mr: 'HelioGrid: पेमेंट न झाल्याने {company} चा प्लॅन थांबला आहे. वाचणे, एक्सपोर्ट, ग्राहक लिंक आणि बिलिंग अजूनही चालू आहेत.',
+      en: "Raylinea: {company}'s plan is halted because it is unpaid. Reading, exports, customer links and billing still work.",
+      hi: 'Raylinea: भुगतान न होने से {company} का प्लान रुक गया है। पढ़ना, एक्सपोर्ट, ग्राहक लिंक और बिलिंग अब भी चलते हैं।',
+      mr: 'Raylinea: पेमेंट न झाल्याने {company} चा प्लॅन थांबला आहे. वाचणे, एक्सपोर्ट, ग्राहक लिंक आणि बिलिंग अजूनही चालू आहेत.',
     },
     {
       en: 'Reactivate with one payment: {link}',
@@ -102,9 +102,9 @@ export const IN_BILLING_NOTICE_TEXTS: BillingNoticeTexts = {
   ),
   win_back: told(
     {
-      en: "HelioGrid: {company}'s data is safe and readable.",
-      hi: 'HelioGrid: {company} का डेटा सुरक्षित है और पढ़ा जा सकता है।',
-      mr: 'HelioGrid: {company} चा डेटा सुरक्षित आहे आणि वाचता येतो.',
+      en: "Raylinea: {company}'s data is safe and readable.",
+      hi: 'Raylinea: {company} का डेटा सुरक्षित है और पढ़ा जा सकता है।',
+      mr: 'Raylinea: {company} चा डेटा सुरक्षित आहे आणि वाचता येतो.',
     },
     {
       en: "Reactivate any time with one payment, at today's prices: {link}",
@@ -114,25 +114,25 @@ export const IN_BILLING_NOTICE_TEXTS: BillingNoticeTexts = {
   ),
   trial_half_way: told(
     {
-      en: "HelioGrid: {company}'s free trial has 7 days left.",
-      hi: 'HelioGrid: {company} के फ्री ट्रायल में 7 दिन बाकी हैं।',
-      mr: 'HelioGrid: {company} च्या फ्री ट्रायलचे 7 दिवस बाकी आहेत.',
+      en: "Raylinea: {company}'s free trial has 7 days left.",
+      hi: 'Raylinea: {company} के फ्री ट्रायल में 7 दिन बाकी हैं।',
+      mr: 'Raylinea: {company} च्या फ्री ट्रायलचे 7 दिवस बाकी आहेत.',
     },
     PICK_A_PLAN,
   ),
   trial_ending: told(
     {
-      en: "HelioGrid: {company}'s free trial ends in 2 days.",
-      hi: 'HelioGrid: {company} का फ्री ट्रायल 2 दिन में खत्म होगा।',
-      mr: 'HelioGrid: {company} ची फ्री ट्रायल 2 दिवसांत संपेल.',
+      en: "Raylinea: {company}'s free trial ends in 2 days.",
+      hi: 'Raylinea: {company} का फ्री ट्रायल 2 दिन में खत्म होगा।',
+      mr: 'Raylinea: {company} ची फ्री ट्रायल 2 दिवसांत संपेल.',
     },
     PICK_A_PLAN,
   ),
   trial_ended: told(
     {
-      en: "HelioGrid: {company}'s free trial has ended. Your data stays safe and readable.",
-      hi: 'HelioGrid: {company} का फ्री ट्रायल खत्म हो गया है। आपका डेटा सुरक्षित है और पढ़ा जा सकता है।',
-      mr: 'HelioGrid: {company} ची फ्री ट्रायल संपली आहे. तुमचा डेटा सुरक्षित आहे आणि वाचता येतो.',
+      en: "Raylinea: {company}'s free trial has ended. Your data stays safe and readable.",
+      hi: 'Raylinea: {company} का फ्री ट्रायल खत्म हो गया है। आपका डेटा सुरक्षित है और पढ़ा जा सकता है।',
+      mr: 'Raylinea: {company} ची फ्री ट्रायल संपली आहे. तुमचा डेटा सुरक्षित आहे आणि वाचता येतो.',
     },
     PICK_A_PLAN,
   ),

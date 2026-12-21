@@ -29,7 +29,7 @@
             <category android:name="android.intent.category.LAUNCHER" />
         </intent-filter>
         <!--
-          Deep links: heliogrid://<path>. Paths are declared per route in
+          Deep links: raylinea://<path>. Paths are declared per route in
           src/navigation/routes/*.ts; this filter only claims the scheme.
           The activity is already launchMode="singleTask", which is what lets an incoming
           link reach the RUNNING app via onNewIntent instead of starting a second copy.
@@ -38,7 +38,7 @@
             <action android:name="android.intent.action.VIEW" />
             <category android:name="android.intent.category.DEFAULT" />
             <category android:name="android.intent.category.BROWSABLE" />
-            <data android:scheme="heliogrid" />
+            <data android:scheme="raylinea" />
         </intent-filter>
       </activity>
     </application>

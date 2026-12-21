@@ -35,7 +35,7 @@ export const NOTIFICATION_CENTRE = {
   groupUnread: /*i18n*/ { id: '{count} unread' },
   showGroup: /*i18n*/ { id: 'Show these {count}' },
   hideGroup: /*i18n*/ { id: 'Hide these {count}' },
-  announcement: /*i18n*/ { id: 'From HelioGrid · product news' },
+  announcement: /*i18n*/ { id: 'From Raylinea · product news' },
   showOlder: /*i18n*/ { id: 'Show older' },
   showOlderMatches: /*i18n*/ { id: 'Show older matches' },
   horizon: /*i18n*/ {

@@ -140,10 +140,10 @@ for (const width of [335, 456]) {
       const card = await mount(
         <NotificationAnnouncement
           overline={en.t(NOTIFICATION_CENTRE.announcement)}
-          title="HelioGrid 2.4"
+          title="Raylinea 2.4"
           body="—"
           time="08:30"
-          name="HelioGrid 2.4"
+          name="Raylinea 2.4"
         />,
       );
       const logo = await settledBox(card.locator('.hg-notification-logo > *').first());
@@ -155,10 +155,10 @@ for (const width of [335, 456]) {
       const card = await mount(
         <NotificationAnnouncement
           overline={overline}
-          title="HelioGrid 2.4"
+          title="Raylinea 2.4"
           body="Your saved designs are untouched."
           time="08:30"
-          name="HelioGrid 2.4"
+          name="Raylinea 2.4"
         />,
       );
       await expect(card.getByText(overline)).toBeVisible();

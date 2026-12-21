@@ -70,7 +70,7 @@ export interface DefaultsBinding {
     onChoose(): void;
   };
   onOpenBranding(): void;
-  /** HelioGrid's phases in the reader's words: what *Reset* goes back to. */
+  /** Raylinea's phases in the reader's words: what *Reset* goes back to. */
   readonly platformPhases: readonly TimelinePhase[];
   onEditPhase(key: number, phase: TimelinePhase): void;
   onDeletePhase(key: number, title: string): void;

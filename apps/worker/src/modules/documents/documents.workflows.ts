@@ -41,7 +41,7 @@ const { creditNotePage, attachCreditNotePdf } = proxyActivities<CreditNoteDocume
 });
 
 /** The literal the contract names; a renamed queue fails to compile here. */
-const RENDER_QUEUE: typeof DOCUMENT_RENDER_QUEUE = 'heliogrid-documents';
+const RENDER_QUEUE: typeof DOCUMENT_RENDER_QUEUE = 'raylinea-documents';
 
 const { renderPdf } = proxyActivities<DocumentRenderActivities>({
   taskQueue: RENDER_QUEUE,

@@ -8,7 +8,7 @@
 import { createPublicKey } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
-const KEY_ID = 'heliogrid-dev';
+const KEY_ID = 'raylinea-dev';
 
 const pem = readFileSync(process.argv[2], 'utf8');
 const jwk = createPublicKey(pem).export({ format: 'jwk' });

@@ -12,7 +12,7 @@ import { Text } from '../../primitives/Text/Text.native';
 import { BrandGradientDefs } from '../../utils/brand-gradient.native';
 import { nearestGlyphSize } from '../AppShell/ShellGlyph.logic';
 import { ShellGlyph } from '../AppShell/ShellGlyph.native';
-import { GRID, HELIO, PRODUCT_NAME, SUN_SHARE } from './Wordmark.name';
+import { LINEA, PRODUCT_NAME, RAY, SUN_SHARE } from './Wordmark.name';
 import type { LogoTileProps, ProductMarkProps, WordmarkProps } from './Wordmark.types';
 
 /** −0.03em, the system's own display tracking, expressed against the caller's size. */
@@ -20,8 +20,8 @@ const TRACKING = -0.03;
 /** Where Geist Bold's baseline sits in a line box as tall as the size — measured on the web half. */
 const BASELINE = 0.78;
 /** Geist Bold's runs are about this many em wide; the measuring twins correct them on first layout. */
-const HELIO_WIDTH_EM = 2.6;
-const GRID_WIDTH_EM = 2.2;
+const RAY_WIDTH_EM = 1.7;
+const LINEA_WIDTH_EM = 2.3;
 
 interface NativeWordmarkProps extends WordmarkProps {
   style?: StyleProp<ViewStyle>;
@@ -68,17 +68,17 @@ function MeasuringTwin({
 }
 
 /**
- * The identity. "Helio" is type in ink; "Grid" is the same type filled with `--gradient-brand`
+ * The identity. "Ray" is type in ink; "linea" is the same type filled with `--gradient-brand`
  * — real gradient TYPE, as the web half clips it, never a colour per letter. RN cannot clip a
  * gradient to text, so BOTH runs are SVG text at one `y`: a native `Text` beside SVG text sits on
- * a different baseline on each platform, which lifted "Grid" on Android and dropped it on iOS.
+ * a different baseline on each platform, which lifted "linea" on Android and dropped it on iOS.
  * Invisible measuring twins make each run exactly as wide as the type it stands for.
  */
 export function Wordmark({ size = 22, tone = 'default', style }: NativeWordmarkProps) {
   const base = baseType(size, tone);
   const gradientId = `hg-wordmark-${useId()}`;
-  const [helioWidth, setHelioWidth] = useState(size * HELIO_WIDTH_EM);
-  const [gridWidth, setGridWidth] = useState(size * GRID_WIDTH_EM);
+  const [rayWidth, setRayWidth] = useState(size * RAY_WIDTH_EM);
+  const [lineaWidth, setLineaWidth] = useState(size * LINEA_WIDTH_EM);
   if (tone === 'mono') {
     return <Text style={[base, style]}>{PRODUCT_NAME}</Text>;
   }
@@ -94,17 +94,17 @@ export function Wordmark({ size = 22, tone = 'default', style }: NativeWordmarkP
       accessible
       accessibilityRole="text"
       accessibilityLabel={PRODUCT_NAME}
-      style={[{ width: helioWidth + gridWidth, height: size }, style]}
+      style={[{ width: rayWidth + lineaWidth, height: size }, style]}
     >
-      <MeasuringTwin run={HELIO} type={base} onWidth={setHelioWidth} />
-      <MeasuringTwin run={GRID} type={base} onWidth={setGridWidth} />
-      <Svg width={helioWidth + gridWidth} height={size}>
+      <MeasuringTwin run={RAY} type={base} onWidth={setRayWidth} />
+      <MeasuringTwin run={LINEA} type={base} onWidth={setLineaWidth} />
+      <Svg width={rayWidth + lineaWidth} height={size}>
         <BrandGradientDefs id={gradientId} />
         <SvgText {...run} x={0} fill={inkOf(tone)}>
-          {HELIO}
+          {RAY}
         </SvgText>
-        <SvgText {...run} x={helioWidth} fill={`url(#${gradientId})`}>
-          {GRID}
+        <SvgText {...run} x={rayWidth} fill={`url(#${gradientId})`}>
+          {LINEA}
         </SvgText>
       </Svg>
     </View>

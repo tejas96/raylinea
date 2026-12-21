@@ -39,7 +39,7 @@ const BUILT_ROW: Partial<Record<SettingsRow, ComponentType<{ from: string | null
 /**
  * A settings row's screen — inside the same shell with `More` still in view, so no row is dead,
  * as the shell's doors are (`PlaceholderScreen`). A row whose screen has landed opens it, at the
- * same link (`heliogrid://more/<segment>`, `M01-61`); any other shows the placeholder under the
+ * same link (`raylinea://more/<segment>`, `M01-61`); any other shows the placeholder under the
  * settings page's own bar — its round way back, its title and the search — as every page opened
  * from the list draws it. A link reaches every row, so one this person's presets do not open says
  * the page does not exist (`F7-48`), as the web's does.

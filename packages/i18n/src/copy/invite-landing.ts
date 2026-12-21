@@ -58,7 +58,7 @@ export const INVITE_LANDING = {
   askedTitle: /*i18n*/ { id: '{first} has been asked for a new invite' },
   askedLine: /*i18n*/ { id: 'When {first} sends it, a new link reaches this phone.' },
   otherAccountNote: /*i18n*/ { id: 'For an account you already have with another company.' },
-  signIn: /*i18n*/ { id: 'Sign in to HelioGrid' },
+  signIn: /*i18n*/ { id: 'Sign in to Raylinea' },
   loadFailed: /*i18n*/ { id: 'Your invite did not load' },
   loadFailedLine: /*i18n*/ { id: 'Something on our side failed; try again in a moment.' },
 };

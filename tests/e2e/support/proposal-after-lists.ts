@@ -213,7 +213,7 @@ export const WON_BASIS: Record<WonCase, WonBasisWire> = {
 
 export const SHARE_MESSAGE = {
   language: 'en',
-  text: 'Namaste Anil ji, your 3 kW solar proposal from Suryodaya Solar is ready.\nPrice ₹1,90,575 with GST. You can read it and answer here:\nhttps://app.heliogrid.test/p/7Kq2mXa9Zt4LwB3nP8sR1v\n— Rahul Patil, +91 98220 41817',
-  link: 'https://app.heliogrid.test/p/7Kq2mXa9Zt4LwB3nP8sR1v',
+  text: 'Namaste Anil ji, your 3 kW solar proposal from Suryodaya Solar is ready.\nPrice ₹1,90,575 with GST. You can read it and answer here:\nhttps://app.raylinea.test/p/7Kq2mXa9Zt4LwB3nP8sR1v\n— Rahul Patil, +91 98220 41817',
+  link: 'https://app.raylinea.test/p/7Kq2mXa9Zt4LwB3nP8sR1v',
   chatUri: null,
 };

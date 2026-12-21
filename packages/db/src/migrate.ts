@@ -33,10 +33,12 @@ const MIGRATION_LOCK_KEY = 8_270_125_001;
  * Every statement in a no-transaction file must therefore be individually idempotent
  * (IF NOT EXISTS / IF EXISTS). Default to a normal transactional migration.
  */
-const NO_TRANSACTION_DIRECTIVE = '-- heliogrid:no-transaction';
+const NO_TRANSACTION_DIRECTIVE = '-- raylinea:no-transaction';
+/* 0059 was applied under the old name; its bytes are hashed in schema_migrations and never change. */
+const NO_TRANSACTION_DIRECTIVES = [NO_TRANSACTION_DIRECTIVE, '-- heliogrid:no-transaction'];
 
 function isNoTransaction(body: string): boolean {
-  return body.split('\n', 1)[0]?.trim() === NO_TRANSACTION_DIRECTIVE;
+  return NO_TRANSACTION_DIRECTIVES.includes(body.split('\n', 1)[0]?.trim() ?? '');
 }
 
 /**

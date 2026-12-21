@@ -1,11 +1,11 @@
-# 02 · Personas — the twelve people HelioGrid is built for
+# 02 · Personas — the twelve people Raylinea is built for
 
 Status: draft · Origin mix: SRC + BRIEF (this document carries no `REC` items) · Depends on:
 `00-README.md`, `01-product-overview.md`
 
 ## 1. Purpose & scope
 
-This document names and documents the twelve personas HelioGrid is built for, each one
+This document names and documents the twelve personas Raylinea is built for, each one
 independently, and fixes the persona vocabulary every other document in the suite uses. When a
 module PRD writes its *§2 Personas & surfaces* section, it names personas from this list and
 nothing else.
@@ -122,7 +122,7 @@ split.
 
 The owner is usually the founder, often still the best salesperson in the company, and in a small
 EPC is also the person who signs off designs, chases the utility, and answers the phone at night.
-They bought HelioGrid, they pay for it, and they are the only persona the tenant cannot exist
+They bought Raylinea, they pay for it, and they are the only persona the tenant cannot exist
 without. In firms of five people they hold most of the other eleven personas as well; in firms of
 fifty they hold none of them and read the product entirely through its attention lists.
 

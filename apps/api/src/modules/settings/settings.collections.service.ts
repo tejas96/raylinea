@@ -66,7 +66,7 @@ export class SettingsCollectionsService {
               amount: minorUnits(10 ** minorUnitDigits),
               fractionDigits: minorUnitDigits,
               currency,
-              note: 'HelioGrid test',
+              note: 'Raylinea test',
             }),
       canEdit: true,
       modes: availablePaymentModes(pack.paymentRails, false).map((mode) => mode.mode),

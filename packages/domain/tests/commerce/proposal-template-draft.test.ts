@@ -25,7 +25,7 @@ import { TIMELINE_PHASE_LIMIT } from '../../src/commerce/timeline-template-defau
 import { DEFAULTS, edited, OWN, PLATFORM, phase } from './proposal-template-fixtures';
 
 describe('whose each part is', () => {
-  it("a part is HelioGrid's while it equals the platform's", () => {
+  it("a part is Raylinea's while it equals the platform's", () => {
     const draft = templateDraftOf(PLATFORM);
 
     for (const part of ['cover', 'sections', 'terms', 'timeline'] as const) {

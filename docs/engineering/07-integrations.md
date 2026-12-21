@@ -382,7 +382,7 @@ work regardless of billing state** (product law).
 ## 10. DocumentRenderPort — Playwright now, Typst swap
 
 ```ts
-// packages/contracts/src/workflows/invoice-document.ts — steps on the `heliogrid-documents` queue
+// packages/contracts/src/workflows/invoice-document.ts — steps on the `raylinea-documents` queue
 interface DocumentRenderActivities {
   renderPdf(input: { html: string }): Promise<RenderedDocument>;      // a small document, base64
   renderPagePdf(input: PageToPrint): Promise<PrintedDocument>;       // a web page, PUT to the store

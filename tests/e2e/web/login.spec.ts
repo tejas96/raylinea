@@ -89,7 +89,7 @@ for (const [drop, cut] of [
     (page: Page) => page.route('**/auth/otp/request', (route) => route.abort()),
   ],
 ] as const) {
-  test(`${drop}, Send code says HelioGrid could not be reached and keeps the number`, async ({
+  test(`${drop}, Send code says Raylinea could not be reached and keeps the number`, async ({
     page,
   }) => {
     await page.goto('/login');
@@ -170,7 +170,7 @@ test('an English account reloading on a hi-IN browser keeps its English when the
 });
 
 /*
- * `M01-07`: a boot check with no answer never opens the door by itself — the app says HelioGrid
+ * `M01-07`: a boot check with no answer never opens the door by itself — the app says Raylinea
  * could not be reached and asks again, and the answer it then gets decides where the person lands.
  */
 test('a boot check with no answer shows the no-connection screen, and Try again asks again', async ({

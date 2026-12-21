@@ -29,7 +29,7 @@ const WORD_DIRS = [
 ];
 const WORD_FILES = [
   'apps/mobile/app.json',
-  'apps/mobile/ios/HelioGridMobile/Info.plist',
+  'apps/mobile/ios/RaylineaMobile/Info.plist',
   'apps/mobile/android/app/src/main/res/values/strings.xml',
   'apps/web/next.config.ts',
 ];

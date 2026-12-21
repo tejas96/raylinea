@@ -4,7 +4,7 @@
 test-mode checks below pass on the real gateway. Live keys wait on KYC. **Account steps are the
 owner's** (an agent must not create accounts or handle passwords). Architecture is NOT blocked: the
 billing module builds against test keys + the webhook contract, and the entitlement
-machinery is in-house (docs/16, ADR-0013).
+machinery is in-house.
 
 ## 1. Owner: create the account (≈15 min)
 
@@ -51,5 +51,5 @@ deployed api) · GST invoice fields (GSTIN from KYC). None of these block Track 
 
 Platform billing (above) is OUR Razorpay account. Tenant customer-collections are
 **BYO-Razorpay per tenant** (`PaymentLinkPort`, `tenant_integration_credentials` —
-encrypted at rest with a per-tenant DEK envelope, see `docs/engineering/08-security-and-tenancy.md`); tenants connect their own keys in Settings. Nothing to
+encrypted at rest with a per-tenant DEK envelope); tenants connect their own keys in Settings. Nothing to
 prepare on our account for that.

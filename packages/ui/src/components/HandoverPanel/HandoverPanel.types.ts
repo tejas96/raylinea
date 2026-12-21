@@ -94,7 +94,7 @@ export interface HandoverReferralDraft {
  * pack it will make, the message in the customer's own language, and the act, off with its reason
  * while a row waits. After: the moment it is handed over; the pack the server makes a few seconds
  * later, to download; the message, which the person shares themselves (the phone's share sheet,
- * the desktop's Copy) — HelioGrid never claims it was delivered; and the referral ask as the hero.
+ * the desktop's Copy) — Raylinea never claims it was delivered; and the referral ask as the hero.
  * Nothing is offered for a referral: no credit, no points. *Not now* skips it.
  */
 export interface HandoverPanelProps {

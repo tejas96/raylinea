@@ -97,7 +97,7 @@ export function withoutMotionAsk(): () => void {
 }
 
 const SCRIPT = 'https://maps.googleapis.com/maps/api/js';
-const READY = '__heliogridMapsReady';
+const READY = '__raylineaMapsReady';
 
 let loading: Promise<MapsApi> | null = null;
 const refusedHeard = new Set<() => void>();

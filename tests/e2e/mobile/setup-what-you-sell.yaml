@@ -1,6 +1,6 @@
 # What do you sell: the owner picks who they sell to and their typical size, then continues
 # (`SCR-M01-04`). The size field is the second element its label's words name, as on the door.
-appId: com.heliogrid.app
+appId: com.raylinea.app
 ---
 - extendedWaitUntil:
     visible: ${WHAT_YOU_SELL_TITLE}

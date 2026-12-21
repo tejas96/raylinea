@@ -136,7 +136,7 @@ describe('rolesUndoFailedToast — an undo that did not land says why', () => {
     expect(rolesUndoFailedToast(t, { kind: 'unconfirmed', failure: 'no_answer' }, facts)).toEqual({
       tone: 'danger',
       title:
-        'HelioGrid did not answer in time. If you were saving, check whether it saved before trying again.',
+        'Raylinea did not answer in time. If you were saving, check whether it saved before trying again.',
     });
   });
 });

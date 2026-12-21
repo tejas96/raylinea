@@ -46,7 +46,7 @@ const BLOCK = {
   payable: /*i18n*/ { id: 'The price is {amount}' },
   abovePayable: /*i18n*/ { id: 'It must be above zero' },
   taxRatesUndeclared: /*i18n*/ { id: 'The tax rates for this market are not set yet' },
-  askSupport: /*i18n*/ { id: 'Ask HelioGrid support to update them' },
+  askSupport: /*i18n*/ { id: 'Ask Raylinea support to update them' },
   tranchesUnder: /*i18n*/ { id: 'Payment parts add up to {allocated}%' },
   tranchesUnallocated: /*i18n*/ { id: '{remainder}% is not allocated' },
   tranchesOver: /*i18n*/ { id: '{remainder}% too much' },

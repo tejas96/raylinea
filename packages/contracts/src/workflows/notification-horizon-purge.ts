@@ -11,7 +11,7 @@ import { defineWorkflow, type WorkflowResult } from './registry';
  */
 export const notificationHorizonPurgeWorkflow = defineWorkflow({
   name: 'notificationHorizonPurge',
-  taskQueue: 'heliogrid-notifications',
+  taskQueue: 'raylinea-notifications',
   input: z.object({}),
   result: z.object({ purged: z.number().int().nonnegative() }),
   signals: {},

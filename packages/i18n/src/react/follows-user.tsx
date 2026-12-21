@@ -2,7 +2,7 @@ import type { UiLanguage } from '@raylinea/contracts';
 import type { ReactNode } from 'react';
 import { useCallback } from 'react';
 import type { I18nRuntime } from '../runtime';
-import { HelioI18nProvider, type LocaleChange } from './provider';
+import { type LocaleChange, RaylineaI18nProvider } from './provider';
 
 /**
  * The mount follows the signed-in person's language (`F3-02`), and a language the person chooses
@@ -51,13 +51,13 @@ export function LanguageFollowsUser({
     [onChosen, onDocumentLanguage],
   );
   return (
-    <HelioI18nProvider
+    <RaylineaI18nProvider
       runtime={runtime}
       follow={follow}
       device={device}
       onLocaleChange={onLocaleChange}
     >
       {children}
-    </HelioI18nProvider>
+    </RaylineaI18nProvider>
   );
 }

@@ -43,7 +43,7 @@ export interface ProposalTrackWords {
   /** The four steps' spoken name — "What happened". */
   readonly trackName: TranslatedText;
   readonly nodes: (tracking: ProposalTracking) => readonly TrackNodeWords[];
-  /** "HelioGrid shows when the link is opened. It never claims that a message was delivered." */
+  /** "Raylinea shows when the link is opened. It never claims that a message was delivered." */
   readonly neverDelivered: TranslatedText;
   readonly row: (
     kind: TrackRowKind,

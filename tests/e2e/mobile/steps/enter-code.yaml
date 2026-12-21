@@ -4,7 +4,7 @@
 # on both platforms. The screen settles after each digit as well as after each tap: on a loaded
 # emulator the sixth digit was still in flight when Verify was pressed five milliseconds later, and
 # the form refused with five digits.
-appId: com.heliogrid.app
+appId: com.raylinea.app
 ---
 - evalScript: ${output.box = 0}
 - repeat:
@@ -18,7 +18,7 @@ appId: com.heliogrid.app
 - tapOn: ${VERIFY_AND_SIGN_IN}
 # Signing in asks the system for notification permission, and the system's own prompt covers the
 # next screen until it is answered; it is refused, as a person keeping their privacy would. The
-# words are the operating system's, not HelioGrid's.
+# words are the operating system's, not Raylinea's.
 - extendedWaitUntil:
     visible: "Don.t [Aa]llow"
     timeout: 10000

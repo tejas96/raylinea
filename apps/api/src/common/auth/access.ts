@@ -18,7 +18,7 @@ export type RouteAccess =
   | 'member'
   | { readonly capability: Capability };
 
-export const ROUTE_ACCESS = Symbol('heliogrid.RouteAccess');
+export const ROUTE_ACCESS = Symbol('raylinea.RouteAccess');
 
 type RouteName<R extends AppRouter> = Extract<keyof R, string>;
 

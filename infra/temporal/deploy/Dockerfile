@@ -1,4 +1,4 @@
-# heliogrid-temporal — the deployment CANDIDATE image.
+# raylinea-temporal — the deployment CANDIDATE image.
 #
 # Pinned BY DIGEST, not by tag: `1.30.6` was rebuilt inside the window this stack was authored,
 # and an image nobody can fetch again proves nothing durable. The digest set moves together —

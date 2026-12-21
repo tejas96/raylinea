@@ -141,7 +141,7 @@ describe('googleLinkWords', () => {
     expect(words.title).toBe('Confirm your mobile number');
     expect(words.explainer?.title).toBe('How linking works');
     expect(words.explainer?.pages[0]).toBe(
-      'HelioGrid accounts are mobile numbers. Google never makes a second account.',
+      'Raylinea accounts are mobile numbers. Google never makes a second account.',
     );
     expect(words.body).toBe("We'll link this Google login to your number.");
     expect(words.tileOverline).toBe('Signing in with Google');

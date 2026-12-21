@@ -27,7 +27,7 @@ import { useProposalPages } from '../shared/use-proposal-pages';
 import { styles } from './styles';
 
 /**
- * A proposal's document opens at `heliogrid://proposals/<id>/document`; `?v=<n>` names a version,
+ * A proposal's document opens at `raylinea://proposals/<id>/document`; `?v=<n>` names a version,
  * else the newest is read.
  */
 type Props = StaticScreenProps<{ proposalId: string; v?: string }>;

@@ -1,14 +1,24 @@
 # Firebase — project state & remaining wiring
 
+> **OUTDATED (2026-12-19):** The `raylinea-app` project named below does **not** exist, and the
+> `.ops/google-cloud.md` record referenced below is absent (`.ops/` is empty). Two new projects —
+> **`raylinea-dev`** (`11787597767`) and **`raylinea-prod`** (`279336350555`) — now exist on Blaze
+> under billing account `Raylinea` (`011B26-211F0C-157090`) with basic Firebase Auth (Email/Password
+> and Google only). See [auth-and-infra-plan.md](./auth-and-infra-plan.md) for the verified state
+> and remaining work. This file will be rewritten once `raylinea-prod` Android fingerprints,
+> custom domains, and the new Firebase sign-in door are in place.
+
+---
+
 **Created 2026-07-26** (visible-browser session, owner's Google account).
 
 | Item | Value |
 |---|---|
-| Project | **HelioGrid** · id `heliogrid-app` · Spark (no-cost) plan |
+| Project | **Raylinea** · id `raylinea-app` · Spark (no-cost) plan |
 | Analytics | Enabled (Default Account for Firebase) — Crashlytics breadcrumbs ready |
-| Android app | `com.heliogrid.app` (nickname "HelioGrid Android") — `google-services.json` in `apps/mobile/android/app/`, google-services plugin 4.5.0 applied |
-| iOS app | `com.heliogrid.app` (nickname "HelioGrid iOS") — `GoogleService-Info.plist` in `apps/mobile/ios/`, added to the Xcode Resources phase |
-| Bundle/application id | Both platforms moved OFF the RN template default to **`com.heliogrid.app`** (store identity — never change post-publish) |
+| Android app | `com.raylinea.app` (nickname "Raylinea Android") — `google-services.json` in the phone app (not in this repo), google-services plugin 4.5.0 applied |
+| iOS app | `com.raylinea.app` (nickname "Raylinea iOS") — `GoogleService-Info.plist` in the phone app (not in this repo), added to the Xcode Resources phase |
+| Bundle/application id | Both platforms moved OFF the RN template default to **`com.raylinea.app`** (store identity — never change post-publish) |
 
 RNFB (`@react-native-firebase/app` + `messaging` 25.1.0) auto-initialises from these
 files — no code required for init.
@@ -22,8 +32,8 @@ files — no code required for init.
    Service accounts → Generate private key) → `FCM_SERVICE_ACCOUNT_JSON_BASE64` in env.
    Do this when Track A wires PushPort; key generation is one click.
 3. **Crashlytics SDK** (`@react-native-firebase/crashlytics`) — add with the first real
-   release build (docs/engineering/03 §18); Analytics is already collecting.
-4. Production hardening later: separate `heliogrid-app-stg` project if/when a staging
+   release build; Analytics is already collecting.
+4. Production hardening later: separate `raylinea-app-stg` project if/when a staging
    environment exists (config files are per-project — the RN build flavors decide).
 
 ## Google sign-in clients (`M01-02`)
@@ -33,9 +43,9 @@ the full record are in the owner's private `.ops/google-cloud.md`. Where each id
 
 | Client | Used by | Set in |
 |---|---|---|
-| HelioGrid Web | the web door (Google's sign-in page, redirect `/login/google`) and the Android app's token audience | `apps/web/.env.local` `NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID`; `apps/mobile/src/env.ts` `GOOGLE_WEB_CLIENT_ID` |
-| HelioGrid iOS | the iOS app's sheet and token audience | `apps/mobile/src/env.ts` `GOOGLE_IOS_CLIENT_ID`; its reversed id as a URL scheme in `apps/mobile/ios/HelioGridMobile/Info.plist` |
-| HelioGrid Android debug | Google's check of the Android package and debug signing key; never in a token | the Google Cloud console only |
+| Raylinea Web | the Android app's token audience; the web has no Google sign-in until the new sign-in draws one | the api's `GOOGLE_CLIENT_IDS` only, since the phone app and the web's old sign-in were removed |
+| Raylinea iOS | the iOS app's sheet and token audience | nowhere in the repo since the phone app was removed; the api still accepts its id (`GOOGLE_CLIENT_IDS`) |
+| Raylinea Android debug | Google's check of the Android package and debug signing key; never in a token | the Google Cloud console only |
 
 The api accepts a token only when its audience is in `GOOGLE_CLIENT_IDS` — the web and iOS ids
 of that environment.

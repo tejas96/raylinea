@@ -1,5 +1,5 @@
 # Payment terms: the owner's terms, opened from settings and closed back to it (`SCR-M01-20`).
-appId: com.heliogrid.app
+appId: com.raylinea.app
 ---
 - runFlow:
     file: steps/open-setting.yaml

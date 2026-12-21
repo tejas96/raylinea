@@ -478,7 +478,7 @@ An invite can also be revoked or sent again.
 **Flow:** Open More → Collections → Type UPI ID → Save → Test the QR with ₹1.
 
 ### Billing, plans and usage
-**Goal:** Let the owner see and pay for the HelioGrid plan.
+**Goal:** Let the owner see and pay for the Raylinea plan.
 
 **Forms**
 - **Change plan:** Billing cycle (Monthly, Yearly), Plan.

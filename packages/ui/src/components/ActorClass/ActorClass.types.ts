@@ -17,7 +17,7 @@ export interface ActorClassProps {
   /** The name, where there is one — a fact. A person is a name; every other class still states its class. */
   actor?: string;
   /**
-   * `stream` — what happened and who by ("HelioGrid agent", "Automatic"): the `ActivityStream` form.
+   * `stream` — what happened and who by ("Raylinea agent", "Automatic"): the `ActivityStream` form.
    * `origin` — why a task exists ("Created by a rule · no contact in 3 days"): the task form.
    */
   form?: 'stream' | 'origin';
@@ -50,7 +50,7 @@ export type NamedActorClass = Exclude<ActorClassName, 'person'>;
 export interface ActorClassWords {
   /** Each class as a filter offers it — "A person", "The agent", "The system", "The customer". */
   label: Record<ActorClassName, TranslatedText>;
-  /** `stream` form with no name — "A team member", "HelioGrid agent", "Automatic", "The customer". */
+  /** `stream` form with no name — "A team member", "Raylinea agent", "Automatic", "The customer". */
   unnamed: Record<ActorClassName, TranslatedText>;
   /** `stream` form with a name — "Ravi · agent", "Automatic · <name>", "Asha · customer". */
   named: Record<NamedActorClass, (name: string) => TranslatedText>;

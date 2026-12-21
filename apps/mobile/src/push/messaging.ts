@@ -31,7 +31,7 @@ import { Platform } from 'react-native';
  * Notifee needs a channel on Android before anything can be displayed. One channel, named for
  * what it carries; per-type channels would be a second grouping vocabulary beside `F6-15`'s.
  */
-const ANDROID_CHANNEL = 'heliogrid-work';
+const ANDROID_CHANNEL = 'raylinea-work';
 
 /** Asks once. Returns false when the person declined, or when the platform declined for them. */
 export async function askToPush(): Promise<boolean> {

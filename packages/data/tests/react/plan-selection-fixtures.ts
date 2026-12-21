@@ -55,7 +55,7 @@ export const BOOK: PublicPricingRead = {
   benchmarkSources: [],
   taxScheme: 'GST',
   taxExcluded: true,
-  salesContact: 'sales@heliogrid.example',
+  salesContact: 'sales@raylinea.example',
 };
 
 export const TENANT_READ = {

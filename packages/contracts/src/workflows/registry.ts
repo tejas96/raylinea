@@ -17,26 +17,26 @@ import type { z } from 'zod';
  * same queue as lead assignment starves it. One per business area as modules land.
  */
 export const TASK_QUEUES = [
-  'heliogrid-platform',
-  'heliogrid-outbox',
-  'heliogrid-catalog',
-  'heliogrid-team',
-  'heliogrid-billing',
-  'heliogrid-billing-reconcile',
-  'heliogrid-billing-notices',
-  'heliogrid-billing-overage',
-  'heliogrid-billing-documents',
-  'heliogrid-documents',
-  'heliogrid-usage',
-  'heliogrid-crm',
-  'heliogrid-notifications',
-  'heliogrid-projects',
+  'raylinea-platform',
+  'raylinea-outbox',
+  'raylinea-catalog',
+  'raylinea-team',
+  'raylinea-billing',
+  'raylinea-billing-reconcile',
+  'raylinea-billing-notices',
+  'raylinea-billing-overage',
+  'raylinea-billing-documents',
+  'raylinea-documents',
+  'raylinea-usage',
+  'raylinea-crm',
+  'raylinea-notifications',
+  'raylinea-projects',
   /** The owner's reports — the monthly summary (`M13-21`). */
-  'heliogrid-reporting',
+  'raylinea-reporting',
   /** The studio's work off the request: a design's CAD plan read into lines (`T-M05-002d`). */
-  'heliogrid-studio',
+  'raylinea-studio',
   /** The CAD reader: only the worker polls it, one plan at a time (`designPlanReadWorkflow`). */
-  'heliogrid-cad',
+  'raylinea-cad',
 ] as const;
 export type TaskQueue = (typeof TASK_QUEUES)[number];
 

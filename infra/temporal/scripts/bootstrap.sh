@@ -13,7 +13,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.." || exit 1
 
 COMPOSE="docker compose -f ../compose.yaml"
-NAMESPACE="${TEMPORAL_NAMESPACE:-heliogrid}"
+NAMESPACE="${TEMPORAL_NAMESPACE:-raylinea}"
 RETENTION="${TEMPORAL_RETENTION:-30d}"
 
 # The schema ships INSIDE the admin image, so it is always the set that matches the server
@@ -37,7 +37,7 @@ for pair in "temporal:temporal" "temporal_visibility:visibility"; do
   # infra/postgres/init/02-databases.sql owns these databases; `temporal` holds no
   # CREATEDB, so asking the tool to create one can only ever fail. Assert instead —
   # swallowing that failure hid a missing database behind a confusing schema error.
-  $COMPOSE exec -T postgres psql -U heliogrid -d postgres -tAc \
+  $COMPOSE exec -T postgres psql -U raylinea -d postgres -tAc \
     "select 1 from pg_database where datname = '$db'" | grep -q 1 || {
     echo "FATAL: database $db is missing. The init SQL runs only on an EMPTY volume."
     echo "       Reprovision with: pnpm infra:reset && pnpm infra:up"; exit 1; }
@@ -48,7 +48,7 @@ done
 say "starting the server (schema first — it refuses to boot without one)"
 $COMPOSE up -d temporal >/dev/null 2>&1
 for _ in $(seq 1 40); do
-  docker logs heliogrid-temporal 2>&1 | grep -q "Temporal server started" && break
+  docker logs raylinea-temporal 2>&1 | grep -q "Temporal server started" && break
   sleep 2
 done
 

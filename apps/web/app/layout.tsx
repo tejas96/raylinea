@@ -9,7 +9,7 @@ import { APPEARANCE_BOOT } from '../lib/appearance';
 import { Providers } from './providers';
 
 export const metadata: Metadata = {
-  title: 'HelioGrid',
+  title: 'Raylinea',
   description: 'CRM, surveys, 3D design and proposals for solar EPCs.',
 };
 

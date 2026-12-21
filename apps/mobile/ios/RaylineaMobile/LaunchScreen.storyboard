@@ -5,7 +5,7 @@
   No text. Rendering Geist in a storyboard and in an Android drawable are two different
   problems with two different failure modes, and skipping both makes the native → JS handoff
   invisible: this canvas gives way to BootScreen's identical canvas with nothing to flash.
-  The React Native default labels ("HelioGridMobile" / "Powered by React Native") are gone.
+  The React Native default labels ("RaylineaMobile" / "Powered by React Native") are gone.
 
   The colour is the NAMED asset `SplashCanvas`, generated into Images.xcassets by
   packages/tokens/build.ts from design/ds-source. There is deliberately no <resources>

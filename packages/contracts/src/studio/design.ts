@@ -33,7 +33,7 @@ export const designSchema = z.object({
 export type DesignWire = z.infer<typeof designSchema>;
 
 /**
- * Who a design is for and where the host keeps it. This block is the HOST's: HelioGrid hangs a
+ * Who a design is for and where the host keeps it. This block is the HOST's: Raylinea hangs a
  * design on a lead, and another host of the studio sends its own.
  */
 export const designSubjectSchema = z.object({
@@ -86,7 +86,7 @@ export const designSetSchema = z.object({
 export type DesignSet = z.infer<typeof designSetSchema>;
 
 export const designParamsSchema = z.object({ id: uuidSchema });
-/** The record a design hangs on, by its id — in HelioGrid, the lead. */
+/** The record a design hangs on, by its id — in Raylinea, the lead. */
 export const designHostParamsSchema = z.object({ id: uuidSchema });
 
 /** A new design: an empty one, or a copy of another design of the same record. */

@@ -12,7 +12,7 @@ export type ShellDoor = Exclude<StandingDestination, 'home'> | CentreVerb | 'sea
 
 /**
  * Each door's address segment, one fact on both apps: the web's `/add-lead` and the phone's
- * `heliogrid://add-lead` are the same link. A segment changed here changes a public address.
+ * `raylinea://add-lead` are the same link. A segment changed here changes a public address.
  */
 export const DOOR_SEGMENT: Record<ShellDoor, string> = {
   leads: 'leads',

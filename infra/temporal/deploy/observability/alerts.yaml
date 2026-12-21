@@ -1,4 +1,4 @@
-# Alert definitions for heliogrid-temporal.
+# Alert definitions for raylinea-temporal.
 #
 # Each one names the FAILURE a human would otherwise find out about from a customer. An alert
 # that fires on a metric nobody would act on is noise that teaches people to ignore the page.
@@ -6,7 +6,7 @@ groups:
   - name: temporal-availability
     rules:
       - alert: TemporalDown
-        expr: up{job="heliogrid-temporal"} == 0
+        expr: up{job="raylinea-temporal"} == 0
         for: 2m
         labels: { severity: page }
         annotations:
@@ -18,7 +18,7 @@ groups:
             Runbook: check the machine, then the database, then the certificates.
 
       - alert: TemporalPersistenceErrors
-        expr: sum(rate(persistence_error_with_type{job="heliogrid-temporal"}[5m])) > 0
+        expr: sum(rate(persistence_error_with_type{job="raylinea-temporal"}[5m])) > 0
         for: 5m
         labels: { severity: page }
         annotations:
@@ -34,7 +34,7 @@ groups:
       - alert: TemporalTaskQueueBacklog
         expr: >-
           max by (task_queue) (
-            temporal_task_schedule_to_start_latency_seconds{job="heliogrid-temporal", quantile="0.99"}
+            temporal_task_schedule_to_start_latency_seconds{job="raylinea-temporal", quantile="0.99"}
           ) > 60
         for: 10m
         labels: { severity: warn }
@@ -47,7 +47,7 @@ groups:
             exactly like this.
 
       - alert: TemporalWorkflowTaskFailures
-        expr: sum(rate(workflow_task_execution_failed{job="heliogrid-temporal"}[5m])) > 0
+        expr: sum(rate(workflow_task_execution_failed{job="raylinea-temporal"}[5m])) > 0
         for: 5m
         labels: { severity: page }
         annotations:
@@ -60,7 +60,7 @@ groups:
 
       - alert: TemporalHistorySizeGrowing
         expr: >-
-          max(temporal_history_size_bytes{job="heliogrid-temporal", quantile="0.99"}) > 10485760
+          max(temporal_history_size_bytes{job="raylinea-temporal", quantile="0.99"}) > 10485760
         for: 30m
         labels: { severity: warn }
         annotations:

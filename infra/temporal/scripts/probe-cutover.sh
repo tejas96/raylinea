@@ -9,7 +9,7 @@ cd "$(dirname "$0")/../../.." || exit 1
 SPIKE=infra/temporal/spike
 WORKER_ENV="${WORKER_ENV:?set WORKER_ENV to the worker identity's env file}"
 API_ENV="${API_ENV:?set API_ENV to the api identity's env file}"
-LOG="${WORKER_LOG:-/tmp/heliogrid-real-worker.log}"
+LOG="${WORKER_LOG:-/tmp/raylinea-real-worker.log}"
 fails=0
 check () { if [ "$2" = 0 ]; then printf 'PASS  %-52s %s\n' "$1" "$3"
            else printf 'FAIL  %-52s %s\n' "$1" "$3"; fails=$((fails+1)); fi }

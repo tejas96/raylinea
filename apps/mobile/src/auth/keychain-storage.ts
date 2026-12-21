@@ -8,7 +8,7 @@ import * as Keychain from 'react-native-keychain';
  * credential-shaped: keychain also tolerates colon-separated keys, which is why the custom
  * adapter beat expo-secure-store when this was first written.
  */
-const SERVICE = 'heliogrid.auth.session';
+const SERVICE = 'raylinea.auth.session';
 
 export const keychainStorage: TokenStorage = {
   async get() {
@@ -16,7 +16,7 @@ export const keychainStorage: TokenStorage = {
     return creds === false ? null : creds.password;
   },
   async set(value) {
-    await Keychain.setGenericPassword('heliogrid', value, {
+    await Keychain.setGenericPassword('raylinea', value, {
       service: SERVICE,
       accessible: Keychain.ACCESSIBLE.AFTER_FIRST_UNLOCK,
     });

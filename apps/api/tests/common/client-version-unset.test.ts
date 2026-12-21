@@ -16,7 +16,7 @@ vi.hoisted(() => {
 
 const STORE_URLS = {
   MOBILE_STORE_URL_IOS: 'https://apps.apple.com/app/id1111111111',
-  MOBILE_STORE_URL_ANDROID: 'https://play.google.com/store/apps/details?id=com.heliogrid.app',
+  MOBILE_STORE_URL_ANDROID: 'https://play.google.com/store/apps/details?id=com.raylinea.app',
 };
 
 describe('readMinimumClientVersion — what the boot makes of the configured minimum', () => {

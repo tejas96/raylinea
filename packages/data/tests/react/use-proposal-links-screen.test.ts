@@ -95,7 +95,7 @@ describe('a new link and a new address', () => {
       expect(view.result.current.said).toEqual({ act: 'remint', label: 'Anil Deshmukh' }),
     );
 
-    expect(copied).toEqual([expect.stringMatching(/^https:\/\/app\.heliogrid\.in\/p\//)]);
+    expect(copied).toEqual([expect.stringMatching(/^https:\/\/app\.raylinea\.in\/p\//)]);
     expect(links.sent[0]?.body).toMatchObject({ revokeEarlier: false });
   });
 });

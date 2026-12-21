@@ -1,5 +1,5 @@
 # Company signup's last step: a verified number with no company is asked for three details, and fills them.
-appId: com.heliogrid.app
+appId: com.raylinea.app
 ---
 - extendedWaitUntil:
     visible: ${YOUR_COMPANY}

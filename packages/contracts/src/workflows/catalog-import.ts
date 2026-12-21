@@ -16,7 +16,7 @@ export const CATALOG_IMPORT_PHASES = ['read', 'match', 'run'] as const;
 
 export const catalogImportWorkflow = defineWorkflow({
   name: 'catalogImport',
-  taskQueue: 'heliogrid-catalog',
+  taskQueue: 'raylinea-catalog',
   input: z.object({
     eventId: z.string().uuid(),
     tenantId: z.string().uuid(),

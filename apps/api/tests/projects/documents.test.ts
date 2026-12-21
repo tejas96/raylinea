@@ -154,7 +154,7 @@ describe.skipIf(skip)(
         .map((one) => one.row)
         .filter((row) => row !== 'handover_pack');
       for (const row of rows) {
-        expect((await notNeeded(projectId, row, 'Handled outside HelioGrid')).status).toBe(
+        expect((await notNeeded(projectId, row, 'Handled outside Raylinea')).status).toBe(
           HttpStatus.OK,
         );
       }

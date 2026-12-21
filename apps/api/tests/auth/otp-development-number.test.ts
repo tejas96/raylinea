@@ -115,11 +115,11 @@ describe('the development numbers (DEV_OTP_PHONES) — a fixed code, no delivery
 
 /** The keys the api refuses to boot without, so each case below varies only the pair. */
 const BOOTABLE = {
-  DATABASE_URL: 'postgres://app_runtime:app_runtime@localhost:5544/heliogrid',
+  DATABASE_URL: 'postgres://app_runtime:app_runtime@localhost:5544/raylinea',
   AUTH_TOKEN_SECRET: 'a-test-only-signing-secret-of-thirty-two-plus',
   INVITE_LINK_SECRET: 'a-test-only-invite-link-secret-of-thirty-two-plus',
   TEMPORAL_ADDRESS: '127.0.0.1:7233',
-  TEMPORAL_NAMESPACE: 'heliogrid',
+  TEMPORAL_NAMESPACE: 'raylinea',
   TEMPORAL_TLS_CA_FILE: '/dev/null',
   TEMPORAL_TLS_CERT_FILE: '/dev/null',
   TEMPORAL_TLS_KEY_FILE: '/dev/null',

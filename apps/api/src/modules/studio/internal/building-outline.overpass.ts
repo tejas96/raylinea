@@ -10,7 +10,7 @@ const RING_MAX = 400;
 /** Six decimals of a degree: a tenth of a metre. */
 const DEGREE_DIGITS = 6;
 /** The public server answers 406 to a client that names no one, as Node's own fetch does. */
-const CLIENT_NAME = 'HelioGrid-studio/1.0';
+const CLIENT_NAME = 'Raylinea-studio/1.0';
 
 const answerSchema = z.object({
   elements: z.array(

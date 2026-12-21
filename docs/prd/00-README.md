@@ -11,7 +11,7 @@ covers), the shared per-module template, the origin-tag vocabulary (`SRC`/`BRIEF
 priority tiers (P0/P1/P2), the requirement ID scheme, the traceability row format, and the
 provenance/reading rules that govern how source material may be used.
 
-`docs/prd/` is the single canonical product specification for HelioGrid V2. It supersedes nothing in
+`docs/prd/` is the single canonical product specification for Raylinea V2. It supersedes nothing in
 `docs/` or `design/` by editing it — those trees are source material only, read-only forever
 (design spec §1). Everything product-facing that this suite says is said here, fresh, grounded
 in that source where the source applies and marked `BRIEF`/`REC` where it does not.

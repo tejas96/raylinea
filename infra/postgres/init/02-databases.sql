@@ -1,5 +1,5 @@
 -- Databases and connect-level privileges. Runs after 01-roles.sql, as the superuser, against the
--- application database — heliogrid_dev from the container's entrypoint, heliogrid_ci from the CI
+-- application database — raylinea_dev from the container's entrypoint, raylinea_ci from the CI
 -- lane — which is why the CONNECT grant names :DBNAME, psql's own variable for the database it
 -- is connected to, rather than a literal. The entrypoint uses `psql -v ON_ERROR_STOP=1` with no
 -- wrapping transaction, so CREATE DATABASE is legal here.
@@ -10,7 +10,7 @@
 -- `visibilityStore: visibility` and the server refuses to start without one.
 --
 -- Separate DATABASES, same container. That is what keeps the tenancy invariant meaningful: it
--- queries pg_class, which is per-database, so it scans heliogrid_dev and never sees Temporal's
+-- queries pg_class, which is per-database, so it scans raylinea_dev and never sees Temporal's
 -- tenant-less tables.
 CREATE DATABASE temporal            OWNER temporal;
 CREATE DATABASE temporal_visibility OWNER temporal;
@@ -23,7 +23,7 @@ GRANT CONNECT ON DATABASE :"DBNAME" TO app_runtime, app_admin, qa_readonly;
 GRANT USAGE   ON SCHEMA   public        TO app_runtime, app_admin, qa_readonly;
 
 -- LOAD-BEARING. Postgres 15+ revokes CREATE on `public` from PUBLIC and the schema is owned by
--- `heliogrid`, so without this `pnpm db:migrate` dies creating schema_migrations. This grants
+-- `raylinea`, so without this `pnpm db:migrate` dies creating schema_migrations. This grants
 -- the migration role the ability to migrate at all; TABLE-level grants remain migration 0001's.
 GRANT CREATE ON SCHEMA public TO app_admin;
 

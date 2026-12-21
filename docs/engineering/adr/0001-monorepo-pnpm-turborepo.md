@@ -4,7 +4,7 @@ Date: 2026-07-24 · Updated: 2026-08-25 (removed cross-package TS project refere
 
 ## Context
 
-HelioGrid is ~4 apps (web, api, worker, mobile) + packages (domain, contracts, db, ui, theme, i18n, env, data) built primarily by AI agents. The repo tooling must be legible and deterministic for agents: every layer readable as plain config, no generated project graph to reverse-engineer. Layer boundaries (domain never imports db/api; no cycles) are load-bearing for the pure-TS domain port.
+Raylinea is ~4 apps (web, api, worker, mobile) + packages (domain, contracts, db, ui, theme, i18n, env, data) built primarily by AI agents. The repo tooling must be legible and deterministic for agents: every layer readable as plain config, no generated project graph to reverse-engineer. Layer boundaries (domain never imports db/api; no cycles) are load-bearing for the pure-TS domain port.
 
 ## Decision
 
