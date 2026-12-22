@@ -138,7 +138,7 @@ export function useStudioSteel(input: {
   return { screen, drawn };
 }
 
-const NO_MARKED: SteelMarkedDrawn = { bars: [], spots: [] };
+const NO_MARKED: SteelMarkedDrawn = { bars: [], spots: [], feet: [] };
 
 /** What the card says of a storm fact not in; `null` once every one is in. */
 function stormOf(

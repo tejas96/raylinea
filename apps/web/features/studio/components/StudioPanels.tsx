@@ -1,7 +1,7 @@
 'use client';
 import type { PanelRowShown, PanelsDrawn, SteelDrawn, SteelViewDrawn } from '@raylinea/data/react';
 import type { ThemePalette } from '@raylinea/theme';
-import { memo, useMemo } from 'react';
+import { memo, useMemo, useRef } from 'react';
 import type { ChromeRoom } from '../hooks/use-chrome-room';
 import { usePanelMaterials, usePanelShapes } from './panel-materials';
 import type { PanelsInScene } from './panels-in-scene';
@@ -10,14 +10,16 @@ import { PanelRows } from './StudioPanelRows';
 import { StudioPanelSun } from './StudioPanelSun';
 import { StudioPanelsFloor } from './StudioPanelsFloor';
 import { StudioRowMarks } from './StudioRowMarks';
+import { StudioRowsInSight } from './StudioRowsInSight';
 import { StudioRowsPicked } from './StudioRowsPicked';
 import { StudioSafety } from './StudioSafety';
-import { StudioSteel } from './StudioSteel';
+import { type SteelRisen, StudioSteel } from './StudioSteel';
 import { StudioSteelFall } from './StudioSteelFall';
+import { StudioSteelFeetMarks } from './StudioSteelFeetMarks';
 import { StudioSteelPartPull } from './StudioSteelPartPull';
 import { StudioSteelPicked } from './StudioSteelPicked';
 import { StudioSteelRods } from './StudioSteelRods';
-import { StudioSteelTapMarks, StudioSteelThingMark } from './StudioSteelTapMarks';
+import { StudioSteelTapMarks } from './StudioSteelTapMarks';
 import { StudioSteelViewMarks } from './StudioSteelViewMarks';
 import { StudioSteelWalkways } from './StudioSteelWalkways';
 import { StudioSteelByEngineer, StudioSteelZones } from './StudioSteelZones';
@@ -77,7 +79,7 @@ export const StudioPanels = memo(function StudioPanels({
     materials,
     shapes,
     // Glass only over steel drawn: with none chosen the panels stand solid, as the Panels step left them.
-    glass: steel.here && steel.made !== null && panelsAs === 'glass',
+    glass: steel.here && (steel.made ?? steel.near) !== null && panelsAs === 'glass',
     bare,
     legs: !steel.here,
   };
@@ -88,6 +90,7 @@ export const StudioPanels = memo(function StudioPanels({
   return (
     <group name="panels">
       <StudioPanelsFloor {...{ drawn, flat, still, palette }} layer={marks.layer} />
+      {flat ? null : <StudioRowsInSight rows={rows} free={free} />}
       <StudioSafety drawn={drawn.safety} {...{ flat, palette }} />
       {panelsAs === 'none' ? null : (
         <>
@@ -114,7 +117,11 @@ export const StudioPanels = memo(function StudioPanels({
             words={views.taps}
             units={views.units}
           />
-          <StudioSteelThingMark thing={views.thing} layer={marks.layer} />
+          <StudioSteelFeetMarks
+            feet={steel.marked.feet}
+            things={views.things}
+            layer={marks.layer}
+          />
           <StudioSteelRods
             rods={steel.rods}
             palette={palette}
@@ -191,6 +198,12 @@ function SteelDrawnAs({
   still: boolean;
 }) {
   const build = view?.build ?? null;
+  const risen = useRef<SteelRisen>({ key: null, from: 0 });
+  // The rows in sight of a big site's steel, before the rest of it is made: over the steel they change.
+  const near = useMemo(
+    () => (steel.near === null ? null : { ...steel, made: steel.near.made }),
+    [steel],
+  );
   const done = useMemo(
     () => (build === null ? null : { ...steel, made: build.done }),
     [steel, build],
@@ -206,22 +219,22 @@ function SteelDrawnAs({
       steel.lit === null ? null : { ...steel, made: steel.lit, look: 'offer' as const, rise: null },
     [steel],
   );
-  // Two layers drawn at once share the steel's one cap of triangles.
+  // The step's two layers share the steel's one cap of triangles. The rows in sight have their own: they
+  // stand for a part of a second, and a new share would draw the whole site again twice in it.
   if (done === null || lit === null) {
-    const share = shown === null ? 1 : HALF;
+    const all = { risen, palette, still, share: shown === null ? 1 : HALF };
     return (
       <>
-        <StudioSteel drawn={steel} palette={palette} still={still} share={share} />
-        {shown === null ? null : (
-          <StudioSteel drawn={shown} palette={palette} still={still} share={share} />
-        )}
+        <StudioSteel drawn={steel} over={steel.near?.over} {...all} />
+        {near === null ? null : <StudioSteel drawn={near} {...all} />}
+        {shown === null ? null : <StudioSteel drawn={shown} {...all} />}
       </>
     );
   }
   return (
     <>
-      <StudioSteel drawn={done} palette={palette} still={still} share={HALF} />
-      <StudioSteel drawn={lit} palette={palette} still={still} share={HALF} />
+      <StudioSteel drawn={done} {...{ risen, palette, still }} share={HALF} />
+      <StudioSteel drawn={lit} {...{ risen, palette, still }} share={HALF} />
     </>
   );
 }

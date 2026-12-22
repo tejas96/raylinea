@@ -4,6 +4,7 @@ import {
   type CardLinePick,
   cardSpanOf,
   frameOnLegs,
+  type RoofLineKey,
   type SteelStepEvent,
   type StudioDocument,
   type StudioSteel,
@@ -69,7 +70,7 @@ export interface ActedLine {
  */
 export function actedLineOf(
   lines: readonly CardLine[],
-  open: string | null,
+  open: RoofLineKey | null,
   picks: Readonly<Record<string, CardLinePick>>,
   leads: CardLeads | null,
 ): ActedLine | null {

@@ -11,12 +11,13 @@ import {
   type SteelHand,
   type SteelJoint,
   type SteelOnLine,
-  type SteelSize,
+  type TentSide,
 } from './steel';
 import { steelRelaid, toMm } from './steel-edit';
 import { handWithLines, idsFrom } from './steel-edit-lines';
 import { handWithPurlins } from './steel-edit-purlins';
 import { frameOfRow, type LineAt, steelFramesChanged, steelHandsChanged } from './steel-edit-rows';
+import { legSideOf } from './steel-hand-side';
 
 /**
  * A part of a row's steel changed by hand (`T-M05-005`): a joint's
@@ -27,6 +28,9 @@ import { frameOfRow, type LineAt, steelFramesChanged, steelHandsChanged } from '
 
 /** Where a change of a part goes: the part tapped, these rows, or every frame. */
 export type PartTo = { readonly at: LineAt } | { readonly rows: readonly string[] } | 'all';
+
+/** Where a bolt goes: as a part, or to one side of a tent for a joint its whole side shares. */
+export type BoltTo = PartTo | { readonly rows: readonly string[]; readonly side: TentSide };
 
 /** A place on a line as a hand names it. */
 const placeOf = (id: PartId, end: LegEnd | null, mid: number): SteelOnLine => ({
@@ -48,16 +52,21 @@ function atPlace(
   change: (hand: SteelHand, place: SteelOnLine) => SteelHand,
 ): StudioDocument | null {
   let refused = false;
-  const next = steelHandsChanged(document, [at.row], (hand) => {
-    const written = handWithLines(hand, hand.was, at.lines);
-    if (written === null) {
-      refused = at.lines.length > 0;
-      return null;
-    }
-    const id = written.lines?.[at.line]?.id;
-    if (id === undefined) return null;
-    return change(written, placeOf(id, at.end, at.mid));
-  });
+  const next = steelHandsChanged(
+    document,
+    [at.row],
+    (hand) => {
+      const written = handWithLines(hand, hand.was, at.lines);
+      if (written === null) {
+        refused = at.lines.length > 0;
+        return null;
+      }
+      const id = written.lines?.[at.line]?.id;
+      if (id === undefined) return null;
+      return change(written, placeOf(id, at.end, at.mid));
+    },
+    legSideOf(at),
+  );
   return refused ? null : next;
 }
 
@@ -75,7 +84,7 @@ const sameBolt = (a: SteelBolt, b: SteelBolt) =>
  */
 export function steelBoltSet(
   document: StudioDocument,
-  to: PartTo,
+  to: BoltTo,
   joint: SteelJoint,
   bolt: SteelBolt,
 ): StudioDocument | null {
@@ -86,10 +95,15 @@ export function steelBoltSet(
         : { ...frame, bolts: { ...frame.bolts, [joint]: bolt } },
     );
   if ('rows' in to)
-    return steelHandsChanged(document, to.rows, (hand) => {
-      const others = (hand.bolts ?? []).filter((one) => one.joint !== joint);
-      return { ...hand, bolts: [...others, { joint, bolt }] };
-    });
+    return steelHandsChanged(
+      document,
+      to.rows,
+      (hand) => {
+        const others = (hand.bolts ?? []).filter((one) => one.joint !== joint);
+        return { ...hand, bolts: [...others, { joint, bolt }] };
+      },
+      'side' in to ? to.side : null,
+    );
   return atPlace(document, to.at, (hand, place) => {
     const others = (hand.bolts ?? []).filter(
       (one) => one.joint !== joint || !samePlace(one, place),
@@ -140,7 +154,12 @@ export function steelFootSet(
   }
   if ('rows' in to) {
     // The row's feet, every one: a foot of its own there gives way.
-    const footed = steelHandsChanged(document, to.rows, (hand) => ({ ...hand, feet: [{ foot }] }));
+    const footed = steelHandsChanged(
+      document,
+      to.rows,
+      (hand) => ({ ...hand, feet: [{ foot }] }),
+      null,
+    );
     return rowsHeld(footed, to.rows, hold);
   }
   return atPlace(document, to.at, (hand, place) => {
@@ -153,6 +172,8 @@ export function steelFootSet(
 export interface PurlinsAt {
   readonly row: string;
   readonly places: readonly number[];
+  /** The side of a tent they lie on; a plain row reads none. */
+  readonly side: TentSide;
 }
 
 /** The design with a row's purlins as `change` leaves them, written down first; `null` past the ids. */
@@ -165,18 +186,23 @@ function purlinsChanged(
   ) => SteelHand | 'full' | null,
 ): StudioDocument | null {
   let refused = false;
-  const next = steelHandsChanged(document, [at.row], (hand) => {
-    const written = handWithPurlins(hand, at.places);
-    if (written === null) {
-      refused = true;
-      return null;
-    }
-    const sorted = [...(written.purlins ?? [])].sort((p, q) => p.at - q.at);
-    const changed = change(sorted, written);
-    // Past the ids a row holds: refused, so the person hears the design is full.
-    if (changed === 'full') refused = true;
-    return changed === 'full' ? null : changed;
-  });
+  const next = steelHandsChanged(
+    document,
+    [at.row],
+    (hand) => {
+      const written = handWithPurlins(hand, at.places);
+      if (written === null) {
+        refused = true;
+        return null;
+      }
+      const sorted = [...(written.purlins ?? [])].sort((p, q) => p.at - q.at);
+      const changed = change(sorted, written);
+      // Past the ids a row holds: refused, so the person hears the design is full.
+      if (changed === 'full') refused = true;
+      return changed === 'full' ? null : changed;
+    },
+    at.side,
+  );
   return refused ? null : next;
 }
 
@@ -239,58 +265,4 @@ export const steelJoinsSet = (
     const others = (hand.joins ?? []).filter((join) => join.purlin !== one.id);
     const own = [...new Set(joins.map(toMm))].map((x) => ({ purlin: one.id, at: x }));
     return { ...hand, joins: [...others, ...own] };
-  });
-
-/** A hand's beam, by its two lines and the leg end it carries. */
-export type BeamOf = Pick<NonNullable<SteelHand['beams']>[number], 'from' | 'to' | 'end'>;
-
-const sameBeam = (a: BeamOf, b: BeamOf) => a.from === b.from && a.to === b.to && a.end === b.end;
-
-/** The design with a row's beam changed: `null` takes it away; the same document where it is gone. */
-function beamChanged(
-  document: StudioDocument,
-  row: string,
-  beam: BeamOf,
-  change: (one: NonNullable<SteelHand['beams']>[number], hand: SteelHand) => SteelHand['beams'],
-) {
-  return steelHandsChanged(document, [row], (hand) => {
-    const one = hand.beams?.find((each) => sameBeam(each, beam));
-    if (one === undefined) return null;
-    const beams = change(one, hand) ?? [];
-    const { beams: _old, ...rest } = hand;
-    return beams.length === 0 ? rest : { ...rest, beams };
-  });
-}
-
-/** *Delete* on a beam: the leg it stood for comes back, and the thing under it is marked again. */
-export const steelBeamDropped = (document: StudioDocument, row: string, beam: BeamOf) =>
-  beamChanged(document, row, beam, (one, hand) => hand.beams?.filter((each) => each !== one));
-
-/** *Shape* on a beam: its section, a person's. */
-export const steelBeamSized = (
-  document: StudioDocument,
-  row: string,
-  beam: BeamOf,
-  size: SteelSize,
-) =>
-  beamChanged(document, row, beam, (one, hand) =>
-    hand.beams?.map((each) => (each === one ? { ...each, size } : each)),
-  );
-
-/** *Shape* on a beam, *This row*: every beam of the row takes the section, a person's. */
-export const steelBeamsSized = (document: StudioDocument, row: string, size: SteelSize) =>
-  steelHandsChanged(document, [row], (hand) =>
-    hand.beams === undefined || hand.beams.length === 0
-      ? null
-      : { ...hand, beams: hand.beams.map((each) => ({ ...each, size })) },
-  );
-
-/** *Move* on a beam: one line along the row each way, as long as both its lines are there. */
-export const steelBeamMoved = (document: StudioDocument, row: string, beam: BeamOf, by: 1 | -1) =>
-  beamChanged(document, row, beam, (one, hand) => {
-    const ids = hand.lines?.map((line) => line.id) ?? [];
-    const [from, to] = [ids.indexOf(one.from) + by, ids.indexOf(one.to) + by];
-    const [a, b] = [ids[from], ids[to]];
-    if (a === undefined || b === undefined || ids.indexOf(one.from) < 0) return hand.beams;
-    return hand.beams?.map((each) => (each === one ? { ...each, from: a, to: b } : each));
   });

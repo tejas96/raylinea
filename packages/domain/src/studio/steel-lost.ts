@@ -2,6 +2,7 @@ import type { StudioDocument } from './document';
 import type { PanelRow } from './panels';
 import { panelsOf } from './panels-edit';
 import { laidOf, type SteelHand, type SteelRow, type StudioSteel } from './steel';
+import { handSidesOf } from './steel-hand-side';
 import { steelRowNumberOf, steelTablesOf } from './steel-tables';
 
 /**
@@ -39,9 +40,12 @@ export interface SteelLost {
   readonly into: readonly string[];
 }
 
-/** The things a hand placed on a row: its own lines, and what it named on a line. */
-function placedOf(hand: SteelHand | undefined): number {
-  if (hand === undefined) return 0;
+/** The things a hand placed on a row, on each side of it that differs. */
+const placedOf = (hand: SteelHand | undefined): number =>
+  hand === undefined ? 0 : handSidesOf(hand).reduce((sum, side) => sum + placedOn(side), 0);
+
+/** The things a hand placed on a side: the row's own lines, and what it named on a line. */
+function placedOn(hand: SteelHand): number {
   const named = (items: readonly { readonly line?: string }[] | undefined) =>
     (items ?? []).filter((item) => item.line !== undefined).length;
   const braced = typeof hand.braces === 'string' ? 0 : (hand.braces?.length ?? 0);

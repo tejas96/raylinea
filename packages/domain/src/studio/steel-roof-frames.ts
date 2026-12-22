@@ -18,7 +18,7 @@ const PERGOLA_OVERHANG_M = 0.8;
 /** A pergola stands this much over the free height it keeps, where its height is not given. */
 const PERGOLA_OVER_M = 0.5;
 /** A rail-less bracket's start: S-5!'s Protea Bracket brochure; its height ours, confirm. */
-const RAILLESS_START: SteelRailless = {
+export const RAILLESS_START: SteelRailless = {
   heightMm: { value: 70, ...SYSTEM },
   screws: { rib: 4, crown: 4, seam: 0 },
   ribMostMm: { value: 76, ...SYSTEM },

@@ -8,6 +8,7 @@ import { steelRowsStanding } from './steel-away';
 import { floorOn } from './steel-card';
 import type { EngineerLeg, EngineerNote } from './steel-engineer-notes';
 import { floorIsSlab } from './steel-floor-asks';
+import { handSidesOf } from './steel-hand-side';
 import type { SteelCardNote } from './steel-notes';
 import { frameMaterialOf, rowsOnFrames } from './steel-own-frames';
 import { type CardFrame, frameNamedBy, frameRaftersNamed, isOwnSizesSource } from './steel-ready';
@@ -132,7 +133,7 @@ function startsOf(frames: readonly SteelFrame[], document: StudioDocument): Engi
   const rows = steelRowsStanding(document);
   const system = (set: { readonly setBy: string } | null) => set !== null && set.setBy === 'system';
   const handed = (key: 'sizes' | 'feet' | 'bolts' | 'braces') =>
-    rows.some((row) => row.hand?.[key] !== undefined);
+    rows.some((row) => row.hand && handSidesOf(row.hand).some((side) => side[key] !== undefined));
   // A level floor and bare concrete are a slab's own starts: a sheet or tiled roof has neither.
   const onSteel = new Set(rows.map((row) => row.row));
   const steelRoofs = new Set(
@@ -191,8 +192,10 @@ function rowNotes(
 /** Whether a frame, or a row's own feet, stand on raised blocks: on a roof garden. */
 const raisedFeet = (frames: readonly SteelFrame[], document: StudioDocument): boolean =>
   frames.some((frame) => frame.foot.kind === 'raised') ||
-  steelRowsStanding(document).some((row) =>
-    row.hand?.feet?.some((one) => one.foot.kind === 'raised'),
+  steelRowsStanding(document).some(
+    ({ hand }) =>
+      hand !== undefined &&
+      handSidesOf(hand).some((side) => side.feet?.some((one) => one.foot.kind === 'raised')),
   );
 
 /** The notes a frame's own kind raises: weights, rail-less, a cable's pull, an in-roof kit, a pergola. */

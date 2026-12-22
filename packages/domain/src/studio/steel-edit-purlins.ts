@@ -78,7 +78,7 @@ export function steelPurlinsSet(
   const panels = panelsOf(document);
   const frameOf = frameOfRow(document);
   let refused = false;
-  const next = steelHandsChanged(document, to, (hand, row) => {
+  const spaced = (hand: SteelHand, row: PanelRow) => {
     const frame = frameOf(row.id);
     const spec = panels.kinds.find((kind) => kind.id === row.kind)?.spec;
     const places = frame === undefined ? null : purlinPlacesOf(frame, row, spec, n);
@@ -88,7 +88,8 @@ export function steelPurlinsSet(
     // Past the ids a row holds: refused, so the person hears the design is full.
     if (written === null) refused = true;
     return written;
-  });
+  };
+  const next = steelHandsChanged(document, to, spaced, null);
   return refused ? null : next;
 }
 

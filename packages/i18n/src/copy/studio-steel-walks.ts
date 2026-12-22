@@ -67,7 +67,7 @@ const OFFER = {
     id: '{count, plural, one {# of them is left out} other {# of them are left out}}: a design keeps at most {most} walkways.',
   },
   brings: /*i18n*/ {
-    id: '{count, plural, one {Brings # more panel in reach} other {Brings the other # panels in reach}}',
+    id: '{count, plural, one {Raised grating: brings # more panel in reach} other {Raised grating: brings the other # panels in reach}}',
   },
   rails: /*i18n*/ { id: 'Rails on both sides, ends closed' },
   railsWhat: /*i18n*/ { id: 'Toe boards, a gate at the way up' },

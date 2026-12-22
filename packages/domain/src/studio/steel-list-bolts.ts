@@ -1,14 +1,17 @@
 import type { SteelJointFacts } from '../format/steel-joint-facts';
 import type { SteelBolt, SteelFrame, SteelJoint } from './steel';
 import { crushSleeveOf, type SteelBoltMade } from './steel-bolt-fit';
+import type { CleatSide } from './steel-foot';
 import { boltKey, type Tally } from './steel-list-feet';
 import {
   type SteelMade,
   type SteelRowMade,
   type SteelSpotKind,
   spotBoltKey,
+  spotCodeOf,
   spotKindOf,
 } from './steel-maker';
+import { BOLT_IN_LEG } from './steel-maker-legs';
 
 /**
  * The bolts of the parts list (`T-M05-005`): each small part's own bolt as the maker fastened it — a
@@ -34,10 +37,12 @@ const SPOT_JOINTS: Readonly<
 };
 /** More than there are kinds of small part: a part's kind and its bolt make one number. */
 const KINDS = 64;
+const LEG_BOLT = spotCodeOf('bolt');
+const LEG_CLEAT = spotCodeOf('leg_cleat');
 
 /** What the joints take: bolts by joint and size, crush sleeves by bolt and length, plate washers by size. */
 export interface JointTallies {
-  readonly bolts: Tally<{ bolt: SteelBolt; joint: SteelJoint; sleeved: boolean }>;
+  readonly bolts: Tally<{ bolt: SteelBolt; joint: SteelJoint; side?: CleatSide; sleeved: boolean }>;
   readonly sleeves: Tally<{ joint: SteelJoint; d: number; mm: number }>;
   readonly washers: Tally<{ joint: SteelJoint; d: number; mm: readonly [number, number] }>;
 }
@@ -47,10 +52,13 @@ interface Table {
   readonly frame: SteelFrame;
 }
 
-/** `parts` parts' bolts of one joint, each part's as made: the bolts, their sleeves and washers. */
+/**
+ * `parts` parts' bolts of one joint, each part's as made: the bolts — leg to rafter by its side of the
+ * cleat plate — their sleeves and washers.
+ */
 function addMade(
   tallies: JointTallies,
-  joint: SteelJoint,
+  { joint, side }: { readonly joint: SteelJoint; readonly side: CleatSide | undefined },
   made: SteelBolt & Partial<SteelBoltMade>,
   parts: number,
   each: number,
@@ -58,8 +66,8 @@ function addMade(
   const sleevesMm = made.sleevesMm ?? [];
   const sleeved = sleevesMm.length > 0;
   tallies.bolts.add(
-    `${boltKey(made, joint)}|${sleeved}`,
-    { bolt: made, joint, sleeved },
+    `${boltKey(made, joint)}|${side}|${sleeved}`,
+    { bolt: made, joint, ...(side !== undefined && { side }), sleeved },
     parts * each,
   );
   for (const mm of sleevesMm)
@@ -80,30 +88,49 @@ function addWashers(
   tallies.washers.add(key, { joint, d: made.d, mm: washer.mm }, parts * washer.n);
 }
 
-/**
- * The bolts one table's joints take, their crush sleeves and their plate washers: each small part's,
- * counted by its kind and its own bolt first.
- */
+/** The bolts of one kind of small part made one way: how many, and a leg's by its side of the plate. */
+interface Alike {
+  readonly kind: SteelSpotKind;
+  readonly own: SteelMade['bolts'][number] | undefined;
+  readonly side: CleatSide | undefined;
+  readonly n: number;
+}
+
+/** A table's small parts, counted by their kind, their own bolt and, on a cleat plate, a leg bolt's side. */
+function alikeOf(made: SteelMade, row: SteelRowMade): Alike[] {
+  const counts = new Map<number, number>();
+  let cleats = false;
+  for (let i = row.spots[0]; i < row.spots[1]; i++) {
+    const kind = made.spots.kind[i] as number;
+    if (kind === LEG_CLEAT) cleats = true;
+    const inLeg = kind === LEG_BOLT && made.spots.side[i] === BOLT_IN_LEG;
+    const key = (spotBoltKey(made.spots, i) * KINDS + kind) * 2 + Number(inLeg);
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  return [...counts].flatMap(([key, n]): Alike[] => {
+    const part = Math.floor(key / 2);
+    const kind = spotKindOf(part % KINDS);
+    if (kind === null) return [];
+    const inLeg = key % 2 === 1 ? 'leg' : 'rafter';
+    const own = made.bolts[Math.floor(part / KINDS)];
+    return [{ kind, own, side: cleats && kind === 'bolt' ? inLeg : undefined, n }];
+  });
+}
+
+/** The bolts one table's joints take, their crush sleeves and their plate washers. */
 export function jointBolts(
   made: SteelMade,
   row: SteelRowMade,
   { frame }: Table,
   tallies: JointTallies,
 ) {
-  const spots = new Map<number, number>();
-  for (let i = row.spots[0]; i < row.spots[1]; i++) {
-    const key = spotBoltKey(made.spots, i) * KINDS + (made.spots.kind[i] as number);
-    spots.set(key, (spots.get(key) ?? 0) + 1);
-  }
-  for (const [key, n] of spots) {
-    const kind = spotKindOf(key % KINDS);
-    const own = made.bolts[Math.floor(key / KINDS)];
+  for (const { kind, own, side, n } of alikeOf(made, row)) {
     // An anchor is counted with its foot (`feetOf`); a cast J-bolt's square washer, here.
     if (kind === 'anchor' && own?.washer) addWashers(tallies, 'anchor', own, n);
-    const joint = kind === null ? undefined : SPOT_JOINTS[kind];
-    if (joint === undefined) continue;
-    const bolt = own ?? frame.bolts[joint.joint];
-    addMade(tallies, joint.joint, bolt, n, joint.each(bolt));
+    const held = SPOT_JOINTS[kind];
+    if (held === undefined) continue;
+    const bolt = own ?? frame.bolts[held.joint];
+    addMade(tallies, { joint: held.joint, side }, bolt, n, held.each(bolt));
   }
 }
 

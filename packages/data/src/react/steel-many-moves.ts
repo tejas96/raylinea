@@ -1,4 +1,5 @@
 import {
+  type RoofLineKey,
   type SteelStepEvent,
   type SteelStepState,
   steelHandsTakenBack,
@@ -21,7 +22,7 @@ export function steelManyMoves(context: {
   readonly editable: boolean;
   readonly light: (table: number | null) => void;
   /** The key of the line the card that changes the steel acts on; `null` with several and none open. */
-  readonly cardLine: string | null;
+  readonly cardLine: RoofLineKey | null;
   /** The design now and the steel its list was read off: a row on the roof's rails has no legs. */
   readonly source: () => RowsSource;
 }): Pick<

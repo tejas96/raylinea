@@ -1,4 +1,4 @@
-import type { SteelRange } from '../format/steel-ranges';
+import { STEEL_LIMIT_WIND_MS, type SteelRange } from '../format/steel-ranges';
 import { GROUND_REACH_M } from './ground';
 import {
   PANEL_GAP_MAX_M,
@@ -182,3 +182,15 @@ export const STEEL_WAY_DEG: SteelRange = { min: 0, max: 360 };
 /** What a frame's source names past its wind: a height or a length, and a tilt. */
 export const STEEL_LIMIT_M: SteelRange = { min: 0, max: 200 };
 export const STEEL_LIMIT_TILT_DEG: SteelRange = { min: 0, max: PANEL_TILT_MAX_DEG };
+/**
+ * What a company frame's form takes for each limit, inside what the design keeps (the ranges above): a
+ * panel's length, a row's low edge and its legs apart as such a frame has them, a house as high as kept.
+ */
+export const STEEL_LIMIT_TYPED = {
+  panelLongM: { min: 0.5, max: 3 },
+  lowM: { min: 0.05, max: 8 },
+  spanM: { min: 0.5, max: 8 },
+  houseM: { min: 1, max: STEEL_LIMIT_M.max },
+  tiltDeg: STEEL_LIMIT_TILT_DEG,
+  windMs: STEEL_LIMIT_WIND_MS,
+} as const satisfies Readonly<Record<string, SteelRange>>;

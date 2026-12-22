@@ -1,3 +1,5 @@
+import type { TentSide } from './steel';
+import { handOnSide, tentSideOf } from './steel-hand-side';
 import {
   barKindOf,
   type SteelMade,
@@ -5,6 +7,9 @@ import {
   type SteelSpotKind,
   spotKindOf,
 } from './steel-maker';
+import { handBeams } from './steel-maker-hand';
+import type { SteelRowAsk } from './steel-maker-input';
+import type { SteelBarKind } from './steel-parts';
 
 /**
  * What a table stands on, as the weight on its feet reads it (`T-M05-005`): its lines of supports —
@@ -80,7 +85,7 @@ function runsOf<Foot>(feet: readonly Foot[], key: (foot: Foot) => number): Foot[
  * lines along the rails they hold. Rails along the row make lines up the table, so the places are read
  * with their ways turned: the lines' `x` is up the table, their feet's `t` along it.
  */
-export function roofStand(made: SteelMade, row: SteelRowMade, place: Place): Stand | null {
+function roofStand(made: SteelMade, row: SteelRowMade, place: Place): Stand | null {
   const found: { at: SteelFootAt; x: number; t: number }[] = [];
   for (let i = row.spots[0]; i < row.spots[1]; i++) {
     const kind = spotKindOf(made.spots.kind[i] as number);
@@ -115,4 +120,84 @@ export function roofStand(made: SteelMade, row: SteelRowMade, place: Place): Sta
       }
     : place;
   return { place: read, lines: lines.sort((p, q) => p.x - q.x), feet };
+}
+
+/** The bars a table stands on. */
+const LEGS: readonly SteelBarKind[] = ['leg', 'post'];
+
+/** A leg on its line: its bar, its end, its side of a tent. */
+interface LegOn {
+  readonly bar: number;
+  readonly end: number;
+  readonly side: TentSide;
+  readonly x: number;
+  readonly leg: Support;
+}
+
+/** The hand's beams of a table, each with the side of it it lies on. */
+const beamsOf = (ask: SteelRowAsk, row: SteelRowMade) =>
+  ask.sides.flatMap((_, k) => {
+    const side = tentSideOf(k);
+    const hand = ask.hand && handOnSide(ask.hand, side);
+    return handBeams(hand, row.ids).map((beam) => ({ ...beam, side }));
+  });
+
+/** The legs of a table, by their line. */
+function legsOf(made: SteelMade, row: SteelRowMade, place: Place) {
+  const legs = new Map<number, LegOn[]>();
+  for (let i = row.bars[0]; i < row.bars[1]; i++) {
+    const kind = barKindOf(made.bars.kind[i] as number);
+    if (kind === null || !LEGS.includes(kind)) continue;
+    const { x, t } = placeOf(made.bars.from, i, place);
+    const line = made.bars.line[i] as number;
+    const side = tentSideOf(made.bars.tentSide[i]);
+    const own = { bar: i, end: made.bars.end[i] as number, side, x, leg: { t, kg: 0 } };
+    legs.set(line, [...(legs.get(line) ?? []), own]);
+  }
+  return legs;
+}
+
+/** The lines of a table: its legs, and the supports a hand's beams stand in for. */
+function linesOf(made: SteelMade, ask: SteelRowAsk, row: SteelRowMade, place: Place) {
+  const legs = legsOf(made, row, place);
+  const lines = new Map<number, Line>();
+  for (const [line, list] of legs) {
+    const x = list.reduce((sum, one) => sum + one.x, 0) / list.length;
+    lines.set(line, { x, supports: list.map((one) => one.leg) });
+  }
+  // A beam from line `from` to line `to` carries the end of each line between: its share goes to the
+  // leg at each of the beam's ends on its own side of the table, by how near each stands.
+  for (const beam of beamsOf(ask, row)) {
+    const end = (line: number) =>
+      legs.get(line)?.find((one) => one.end === beam.end && one.side === beam.side);
+    const [a, b] = [end(beam.from), end(beam.to)];
+    const [xFrom, xTo] = [row.lines[beam.from], row.lines[beam.to]];
+    if (xFrom === undefined || xTo === undefined || a === undefined || b === undefined) continue;
+    for (let i = beam.from + 1; i < beam.to; i++) {
+      const x = row.lines[i] ?? xFrom;
+      const own = lines.get(i) ?? { x, supports: [] };
+      const onB = xTo > xFrom ? (x - xFrom) / (xTo - xFrom) : 0.5;
+      own.supports.push({ t: (a.leg.t + b.leg.t) / 2, kg: 0, onto: [a.leg, b.leg, onB] });
+      lines.set(i, own);
+    }
+  }
+  const ordered = [...lines.values()].filter((line) => line.supports.length > 0);
+  for (const line of ordered) line.supports.sort((p, q) => p.t - q.t);
+  return {
+    lines: ordered.sort((p, q) => p.x - q.x),
+    legs: [...legs.values()].flat(),
+  };
+}
+
+/** What a table stands on: its legs, else its roof's own feet; `null` for a table on neither. */
+export function standOf(
+  made: SteelMade,
+  ask: SteelRowAsk,
+  row: SteelRowMade,
+  place: Place,
+): Stand | null {
+  const { lines, legs } = linesOf(made, ask, row, place);
+  if (legs.length === 0) return roofStand(made, row, place);
+  const feet = legs.map((one) => ({ at: { bar: one.bar, spot: null }, leg: one.leg }) as const);
+  return { place, lines, feet };
 }

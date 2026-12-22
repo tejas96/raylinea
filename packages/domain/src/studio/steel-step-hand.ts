@@ -1,4 +1,5 @@
 import type { SteelJoint } from './steel';
+import type { RoofLineKey } from './steel-card';
 import {
   type CleatSide,
   type PartScope,
@@ -23,7 +24,7 @@ export interface SteelHandState {
    * The lines of the card *Keep the rows I changed* is off on, by the line's key: the yes takes back the
    * own changes of those roofs' rows with the new steel; every other roof keeps its rows' own changes.
    */
-  readonly takeBack: Readonly<Record<string, true>>;
+  readonly takeBack: Readonly<Record<RoofLineKey, true>>;
 }
 
 export type SteelHandEvent =
@@ -51,7 +52,7 @@ export type SteelHandEvent =
    */
   | { readonly type: 'open_rails'; readonly pick: SteelPick; readonly from: 'rows' | null }
   /** *Keep the rows I changed* on the card that changes the steel, on the line it acts on alone. */
-  | { readonly type: 'keep_own'; readonly keep: boolean; readonly line: string }
+  | { readonly type: 'keep_own'; readonly keep: boolean; readonly line: RoofLineKey }
   /** *The joint is not here*: that slab joint's split is offered no more this time. */
   | { readonly type: 'not_here'; readonly key: string };
 

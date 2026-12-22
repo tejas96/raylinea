@@ -1,4 +1,7 @@
-import type { LegEnd, PartId, SteelSize } from './steel';
+import type { LegEnd, LineSlides, PartId, SteelHand, SteelSize } from './steel';
+import { toMm } from './steel-edit';
+import { footSlideOf } from './steel-edit-legs';
+import { handOnSide } from './steel-hand-side';
 import { cross3, flat3, placeOn, plus3, sizeB, times3, unit3, type V3 } from './steel-maker';
 import type { FrameRun } from './steel-maker-run';
 
@@ -18,11 +21,49 @@ export interface RunLine {
   readonly mid: readonly number[];
 }
 
+/** What the maker slid a line's feet onto a column stub (`onStubAt`), as a hand writes it; `null`: none. */
+export function stubbedOf(line: RunLine): LineSlides | null {
+  if (line.hand) return null;
+  const [front, back, mid] = [toMm(line.front), toMm(line.back), line.mid.map(toMm)];
+  const slides = {
+    ...(front !== 0 && { front }),
+    ...(back !== 0 && { back }),
+    ...(mid.some((one) => one !== 0) && { mid }),
+  };
+  return Object.keys(slides).length === 0 ? null : slides;
+}
+
 /** A line's slide of the foot at one place up the tilt. */
 export function slideOf(line: RunLine, end: LegEnd, mid: number): number {
   if (end === 'front') return line.front;
   if (end === 'middle') return line.mid[mid] ?? 0;
   return end === 'back' ? line.back : 0;
+}
+
+/**
+ * A tent's second side stands on the first side's lines, seen from its own end of the row; its feet
+ * slide as the first side's do, but for what a hand slid on one side alone.
+ */
+export function mirrored(
+  lines: readonly RunLine[],
+  wide: number,
+  hand: SteelHand | null,
+): RunLine[] {
+  const seen = lines.map((line) => ({ ...line, x: wide - line.x })).reverse();
+  if (hand?.far === undefined) return seen;
+  const [near, far] = [handOnSide(hand, 0).lines, handOnSide(hand, 1).lines];
+  return seen.map((line) => {
+    const [first, second] = [near, far].map((side) => side?.find((one) => one.id === line.id));
+    const by = (end: LegEnd, mid = 0) =>
+      footSlideOf(second, end, mid) - footSlideOf(first, end, mid);
+    const mids = Math.max(line.mid.length, second?.mid?.length ?? 0);
+    return {
+      ...line,
+      front: line.front + by('front'),
+      back: line.back + by('back'),
+      mid: Array.from({ length: mids }, (_, k) => (line.mid[k] ?? 0) + by('middle', k)),
+    };
+  });
 }
 
 /** The feet of a line that stand on this side: a tent's second side stands on the first's top legs. */

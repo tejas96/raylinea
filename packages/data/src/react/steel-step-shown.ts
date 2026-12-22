@@ -8,20 +8,17 @@ import {
   steelCardStands,
   steelNoteKeyOf,
   steelNoteSetOf,
-  tableByEngineer,
 } from '@raylinea/domain';
-import { STEEL_SPOT_KINDS, type SteelSpotKind } from '@raylinea/domain/studio-kernel';
 import { PICKED, STANDING, type SteelKey } from './steel-card-keys';
 import { type CardGiven, steelCardOf } from './steel-card-of';
 import { cardSizedOf } from './steel-card-tiles';
-import { NO_STEEL_DRAWN, type SpotFamily, type SteelDrawn } from './steel-drawn';
 import type { SteelFootHeld, SteelNotesShown, SteelSaid, SteelScreen } from './steel-screen-view';
 import { panelsIn, steelBarOf } from './steel-shown';
 import { type StepSteels, steelChosen } from './use-steel-made';
 
 /**
  * What stands in the Structure step now (`T-M05-005`): the card or the bar, the one line said while
- * there is no steel to show, and what the 3D draws. Pure: the hook gives it the state and the answers.
+ * there is no steel to show. Pure: the hook gives it the state and the answers.
  */
 
 /** Whether the card shows: chosen again over the steel, or by itself while there is none. */
@@ -266,64 +263,8 @@ export function notesShownOf(
   return { notes: figures?.notes ?? [], coming: steels.coming.has(key) };
 }
 
-/** How the page draws each kind of small part; a kind a later maker brings is a small piece. */
-const FAMILY: Partial<Record<SteelSpotKind, SpotFamily>> = {
-  block: 'block',
-  cap: 'block',
-  mat: 'block',
-  plate: 'plate',
-  roof_foot: 'plate',
-  leg_cleat: 'flat',
-  cleat: 'angle',
-  bolt: 'bolt',
-  brace_bolt: 'bolt',
-  anchor: 'bolt',
-  panel_bolt: 'bolt',
-  screw: 'bolt',
-  purlin_screw: 'bolt',
-  j_hook: 'bolt',
-  coach_screw: 'bolt',
-  mid: 'clamp',
-  end: 'clamp',
-  seam_clamp: 'clamp',
-};
-const FAMILIES: readonly SpotFamily[] = STEEL_SPOT_KINDS.map((kind) => FAMILY[kind] ?? 'small');
-const NO_ROWS: ReadonlySet<string> = new Set();
-const NO_IDS: readonly string[] = [];
-
 /** The card's frame a design's steel was chosen as: the frame most of its first rows stand on. */
 export function cardFrameOf(steel: StudioSteel): CardFrame | null {
   const ready = steel.frames[0]?.ready;
   return CARD_FRAMES.find((kind) => kind === ready) ?? null;
-}
-
-/**
- * What the 3D draws: the card's picks in blue glass, else the design's own steel — and just after the
- * yes, until it is made, the picks it was chosen as, so nothing blinks. The offer rises again when
- * `frame`, the frame looked at, changes.
- */
-export function steelDrawnOf(
-  here: boolean,
-  answers: StepSteels['drawn'],
-  frame: CardFrame | null,
-  cardShown: boolean,
-  /** The rows a person marked *An engineer draws it* (`steelRowsByEngineer`). */
-  marked: ReadonlySet<string> = NO_ROWS,
-): Omit<SteelDrawn, 'weather' | 'walks' | 'zones' | 'lit' | 'marked' | 'taps' | 'rods' | 'fall'> {
-  if (!here) return NO_STEEL_DRAWN;
-  const own = cardShown ? undefined : answers.get(STANDING);
-  const got = own ?? answers.get(PICKED);
-  const made = got === undefined || got === 'failed' ? null : got.made;
-  return {
-    here,
-    made,
-    families: FAMILIES,
-    look: cardShown ? 'offer' : 'steel',
-    rise: cardShown ? frame : null,
-    rows: made === null ? NO_ROWS : new Set(made.rows.flatMap((row) => row.rows)),
-    byEngineer:
-      made === null || marked.size === 0
-        ? NO_IDS
-        : made.rows.flatMap((table) => (tableByEngineer(table, marked) ? table.rows : [])),
-  };
 }

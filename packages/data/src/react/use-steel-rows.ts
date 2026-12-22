@@ -13,7 +13,7 @@ import { useMemo, useState } from 'react';
 import type { PanelsCommit } from './panels-commit';
 import { useSameData } from './same-data';
 import { useStableMoves } from './stable-moves';
-import type { HeatC } from './steel-acts-of';
+import type { HeatC } from './steel-acts-shown';
 import { partActsOf } from './steel-acts-shown';
 import { STANDING } from './steel-card-keys';
 import type { ActedLine } from './steel-change-span';

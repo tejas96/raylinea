@@ -14,6 +14,7 @@ import { STANDING, type SteelKey } from './steel-card-keys';
 import { type SteelFigures, steelFiguresOf } from './steel-shown';
 import {
   type SteelGot,
+  type SteelNear,
   type SteelRead,
   type SteelReads,
   type SteelStandIn,
@@ -36,6 +37,8 @@ export interface StepSteels {
    * one is made, so the picture never blinks while the numbers wait.
    */
   readonly drawn: ReadonlyMap<SteelKey, SteelGot>;
+  /** The rows in sight of the steel asked first, made before the rest, for the 3D alone (`SteelNear`). */
+  readonly near: SteelNear<SteelKey> | null;
   /** The keys asked now whose own answer is not in yet: a figure of theirs is still worked out. */
   readonly coming: ReadonlySet<SteelKey>;
   /** The answers are of the steels asked now; else still of the ones before. */
@@ -100,7 +103,10 @@ function standingOf(
  * from before. `under` names, for every key, the key its steel is asked under: a steel two keys share
  * is one ask, so both read its one answer.
  */
-function answeredOf(under: ReadonlyMap<SteelKey, SteelKey>, reads: SteelReads<SteelKey>): Answered {
+function answeredOf(
+  under: ReadonlyMap<SteelKey, SteelKey>,
+  reads: Omit<SteelReads<SteelKey>, 'near'>,
+): Answered {
   const answers = new Map<SteelKey, SteelGot>();
   const drawn = new Map<SteelKey, SteelGot>();
   const coming = new Set<SteelKey>();
@@ -240,7 +246,8 @@ export function useSteelMade(input: {
     };
     return asksOf(offers, steel, askOf);
   }, [here, document, offers, steel, facts, latitude, formats, lines]);
-  const { answers: made, fresh, older, named } = useSteelReads(asked.reads, input.tries);
+  const { near, ...reads } = useSteelReads(asked.reads, input.tries, true);
+  const { answers: made, fresh, older, named } = reads;
   const { answers, drawn, coming, showed } = useMemo(
     () => answeredOf(asked.under, { answers: made, fresh, older, named }),
     [asked.under, made, fresh, older, named],
@@ -250,7 +257,7 @@ export function useSteelMade(input: {
     [answers, showed, document, steel, offers, tied],
   );
   return {
-    ...{ offers, answers, drawn, coming, fresh },
+    ...{ offers, answers, drawn, near, coming, fresh },
     asking: asked.reads !== null,
     ...figures,
   };

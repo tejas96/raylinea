@@ -13,6 +13,7 @@ import {
   walkUnderFreeOf,
 } from './steel-maker-hand';
 import {
+  askOnSide,
   bandDeepOf,
   isSideways,
   pitchOf,
@@ -263,10 +264,12 @@ export const anchorRuleOf = (site: Pick<SteelMakerSite, 'slabDepthShare' | 'fixi
 /** One run of a side, or `null` where the frame names no section for a part it needs. */
 export function frameRunOf(
   site: SteelMakerSite,
-  ask: SteelRowAsk,
+  table: SteelRowAsk,
   side: number,
   run: SideRun,
 ): FrameRun | null {
+  // Everything a run reads of the hand, it reads as its own side has it.
+  const ask = askOnSide(table, side);
   const sizes = frameSizesOf(ask);
   const own = ask.sides[side];
   if ('missing' in sizes || own === undefined) return null;

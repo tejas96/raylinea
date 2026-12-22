@@ -14,6 +14,7 @@ import type {
   SteelHand,
   SteelReady,
 } from './steel';
+import { handOnSide, tentSideOf } from './steel-hand-side';
 import type { SteelClash, SteelNote, SteelTable, V3 } from './steel-maker';
 
 /**
@@ -296,3 +297,7 @@ export function askFor<Ask extends { readonly index: number }>(
   const at = asks[row.index];
   return at?.index === row.index ? at : asks.find((ask) => ask.index === row.index);
 }
+
+/** A table's ask as one of its sides reads it: a tent's second side may have changes of its own. */
+export const askOnSide = (ask: SteelRowAsk, side: number): SteelRowAsk =>
+  ask.hand?.far === undefined ? ask : { ...ask, hand: handOnSide(ask.hand, tentSideOf(side)) };

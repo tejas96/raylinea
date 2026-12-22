@@ -1,3 +1,4 @@
+import type { RoofLineKey } from './steel-card';
 import {
   type SteelFrameSheet,
   type SteelMakerFrame,
@@ -20,27 +21,31 @@ import type { SteelTap } from './steel-taps';
  */
 export type CardLinePick = { readonly ready: CardFrame } | { readonly own: string };
 
+/** The lines a person picked on, each with its pick. */
+export const linesPickedOf = (picks: SteelRoofsState['picks']) =>
+  Object.entries(picks) as [RoofLineKey, CardLinePick][];
+
 export interface SteelRoofsState {
   readonly foot: StructureFoot | null;
   /**
    * The pick on each line of the card, by the line's key; a line with none, or with a company frame
    * that no longer suits it, takes its first.
    */
-  readonly picks: Readonly<Record<string, CardLinePick>>;
+  readonly picks: Readonly<Record<RoofLineKey, CardLinePick>>;
   /** The line of the card whose frames stand open; `null`: the lines, or the one line's frames. */
-  readonly line: string | null;
+  readonly line: RoofLineKey | null;
   /** The legs moved off a thing or with no free place were looked at, until the next yes. */
   readonly feetSeen: boolean;
 }
 
 export type SteelRoofsEvent =
-  | { readonly type: 'pick'; readonly line: string; readonly ready: CardFrame }
+  | { readonly type: 'pick'; readonly line: RoofLineKey; readonly ready: CardFrame }
   /** A company frame's tile picked on a line (`A1`, `E20`): the company frame's row id. */
-  | { readonly type: 'pick_own'; readonly line: string; readonly own: string }
+  | { readonly type: 'pick_own'; readonly line: RoofLineKey; readonly own: string }
   /** A line of the card opened, or back to the lines with `null`. */
-  | { readonly type: 'open_line'; readonly line: string | null }
+  | { readonly type: 'open_line'; readonly line: RoofLineKey | null }
   /** A question of a line: on its card, or from the notes once the steel stands. */
-  | { readonly type: 'open_ask'; readonly line: string; readonly ask: ReadyAsk }
+  | { readonly type: 'open_ask'; readonly line: RoofLineKey; readonly ask: ReadyAsk }
   | { readonly type: 'open_maker'; readonly ready: SteelMakerFrame }
   /** More, or a note's *Set it*: the floor; a pergola, the clamp points with no rib. */
   | { readonly type: 'open_floor' }

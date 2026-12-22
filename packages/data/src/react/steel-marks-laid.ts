@@ -25,6 +25,8 @@ export type { SizeScreenOf } from './steel-marks-seen';
 export interface SizesScreen {
   readonly w: number;
   readonly h: number;
+  /** How wide the lens draws a metre one metre straight ahead, px. */
+  readonly focalPx: number;
   /** The buttons and bars over the map: no mark stands under one. */
   readonly keep: readonly ScreenBox[];
   readonly phone: boolean;
@@ -118,12 +120,7 @@ function jointOf(seen: readonly Seen[], screen: SizesScreen): Seen | null {
 /** The sizes that stand now, before they are laid. */
 function standingOf(view: SteelSizesView, screenOf: SizeScreenOf, screen: SizesScreen): Seen[] {
   const picked = new Set(view.picked);
-  if (!view.on)
-    return seenOf(
-      view.marks.filter((mark) => picked.has(mark.id)),
-      screenOf,
-      screen,
-    );
+  if (!view.on) return seenOf(view.marks, screenOf, screen);
   const seen = seenByTable(view.marks, screenOf, screen, SHUT_PX);
   const shown = new Set(seen.map((one) => one.mark.id));
   // A picked part's own stand whatever its table: its sizes are read one by one.

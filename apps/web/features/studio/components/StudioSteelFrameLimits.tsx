@@ -1,9 +1,9 @@
 'use client';
-import type { OwnFrameShown } from '@raylinea/data/react';
+import { type OwnFrameShown, steelWindTyping } from '@raylinea/data/react';
 import type { LimitLine, MeasurementSystem } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { type MarketFormat, useFormat } from '@raylinea/ui';
-import { kmhShown, speed } from './weather-units';
+import { speed } from './weather-units';
 
 /**
  * A company frame's signed limits beside this roof's own facts (`T-M05-005`, `E20`): two numbers side by
@@ -25,7 +25,7 @@ function figureOf(
     case 'tiltDeg':
       return format.roofSlope(value, units);
     case 'windMs':
-      return speed({ format }, kmhShown(value));
+      return speed({ format }, steelWindTyping.shown(value));
     case 'houseM':
       return units === 'metric'
         ? format.withUnit(value, 'm', { maximumFractionDigits: 1 })

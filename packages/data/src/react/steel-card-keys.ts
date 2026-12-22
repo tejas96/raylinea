@@ -1,4 +1,10 @@
-import { type CardFrame, type CardLine, lineBlocked, lineStartOf } from '@raylinea/domain';
+import {
+  type CardFrame,
+  type CardLine,
+  lineBlocked,
+  lineStartOf,
+  type RoofLineKey,
+} from '@raylinea/domain';
 import type { SteelLead } from './steel-change-view';
 
 /**
@@ -28,8 +34,8 @@ export type SteelKey =
   | typeof PICKED
   | typeof FEWER
   | typeof NOW
-  | `${string}#${CardFrame}`
-  | `${string}#own:${string}`;
+  | `${RoofLineKey}#${CardFrame}`
+  | `${RoofLineKey}#own:${string}`;
 
 /**
  * The steel the yes writes, by its key: over steel that stands with *As now* the card's lead, the steel as
@@ -40,11 +46,11 @@ export const yesKeyOf = (lead: SteelLead | null | undefined): typeof NOW | typeo
   lead === 'now' ? NOW : PICKED;
 
 /** The steel of one frame on one line: its tile's numbers. */
-export const tileKey = (line: string, ready: CardFrame): SteelKey => `${line}#${ready}`;
+export const tileKey = (line: RoofLineKey, ready: CardFrame): SteelKey => `${line}#${ready}`;
 
 /** A lead of the card (*As now*, *Fewer legs*) as weighed on one line: never the steel key `fewer`. */
-export type SteelLeadKey = `${string}@${SteelLead}`;
-export const leadKeyOf = (line: string, lead: SteelLead): SteelLeadKey => `${line}@${lead}`;
+export type SteelLeadKey = `${RoofLineKey}@${SteelLead}`;
+export const leadKeyOf = (line: RoofLineKey, lead: SteelLead): SteelLeadKey => `${line}@${lead}`;
 
 /** What the Lightest tag stands on: a frame's tile or a lead, each of the line it was weighed on. */
 export type SteelLightest = SteelKey | SteelLeadKey;
@@ -52,7 +58,7 @@ export type SteelLightest = SteelKey | SteelLeadKey;
 /** A line's frame now: the person's pick where the line still offers it, else its start. */
 export function linePickOf(
   line: CardLine,
-  picks: Readonly<Record<string, CardFrame>>,
+  picks: Readonly<Record<RoofLineKey, CardFrame>>,
 ): CardFrame | null {
   const pick = picks[line.key];
   const open = line.offers.some((offer) => offer.ready === pick && offer.off === null);
@@ -64,5 +70,7 @@ export const linesTaking = (lines: readonly CardLine[]): readonly CardLine[] =>
   lines.filter((line) => line.none === null && !lineBlocked(line) && line.offers.length > 0);
 
 /** The line a person opened among several: its tiles weigh its own rows; `null` with one line or none. */
-export const openAmongOf = (lines: readonly CardLine[], open: string | null): CardLine | null =>
-  lines.length > 1 ? (lines.find((line) => line.key === open) ?? null) : null;
+export const openAmongOf = (
+  lines: readonly CardLine[],
+  open: RoofLineKey | null,
+): CardLine | null => (lines.length > 1 ? (lines.find((line) => line.key === open) ?? null) : null);

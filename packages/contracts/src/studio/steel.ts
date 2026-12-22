@@ -71,12 +71,16 @@ import {
 
 const slid = within(STEEL_SLID_M);
 
-const lineShape = {
-  id: partId,
-  at: within(STEEL_ALONG_M),
+/** How far a line's feet slid. */
+const slideShape = {
   front: slid.optional(),
   back: slid.optional(),
   mid: z.array(slid).max(STEEL_MIDDLES_MAX).optional(),
+};
+const lineShape = {
+  id: partId,
+  at: within(STEEL_ALONG_M),
+  ...slideShape,
   hand: z.literal(true).optional(),
 };
 const lineSchema = z.object(lineShape).passthrough();
@@ -95,12 +99,7 @@ const onLine = {
 const handItems = <Item extends z.ZodTypeAny>(item: Item) =>
   z.array(item).max(STEEL_HAND_ITEMS_MAX).optional();
 
-const handShape = {
-  spanM: setRange(STEEL_SPAN_M).optional(),
-  endM: setRange(STEEL_END_M).optional(),
-  lines: listed(lineSchema, STEEL_LINES_MAX)
-    .refine((lines) => lines.length > 0, { message: 'A row writes all its lines, or none.' })
-    .optional(),
+const handLists = {
   purlins: listed(
     z.object({ id: partId, at: within(STEEL_UP_M) }).passthrough(),
     STEEL_PURLINS_MAX,
@@ -132,9 +131,27 @@ const handShape = {
       })
       .passthrough(),
   ),
+};
+/** A tent's second side with changes of its own: the same lists, and each of its feet's slide by line. */
+const farShape = {
+  ...handLists,
+  slides: z
+    .array(z.object({ line: partId, ...slideShape }).passthrough())
+    .max(STEEL_LINES_MAX)
+    .optional(),
+};
+
+const handShape = {
+  spanM: setRange(STEEL_SPAN_M).optional(),
+  endM: setRange(STEEL_END_M).optional(),
+  lines: listed(lineSchema, STEEL_LINES_MAX)
+    .refine((lines) => lines.length > 0, { message: 'A row writes all its lines, or none.' })
+    .optional(),
+  ...handLists,
   shield: z.boolean().optional(),
   last: partId.optional(),
   rods: z.array(partId).max(STEEL_LINES_MAX).optional(),
+  far: z.object(farShape).passthrough().optional(),
   was: z
     .object({
       across: wholeWithin({ min: 1, max: PANELS_ACROSS_MAX }),
@@ -226,7 +243,8 @@ const EVERY_STEEL_KEY_NAMED: [
   KeysNamed<StudioSteel, typeof steelShape>,
   KeysNamed<SteelRow, typeof rowShape>,
   KeysNamed<SteelHand, typeof handShape>,
+  KeysNamed<NonNullable<SteelHand['far']>, typeof farShape>,
   KeysNamed<SteelLine, typeof lineShape>,
   KeysNamed<SteelByEngineer, typeof byEngineerShape>,
-] = [true, true, true, true, true];
+] = [true, true, true, true, true, true];
 void EVERY_STEEL_KEY_NAMED;

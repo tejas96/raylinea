@@ -3,6 +3,7 @@ import type {
   CardFrame,
   EdgeStripRule,
   RoofFacts,
+  RoofLineKey,
   RoofScene,
   StudioDocument,
   StudioSteel,
@@ -14,7 +15,7 @@ import type { SteelCardOffered } from './use-steel-card';
 
 /** What the card's view reads of the company frames: the picks as made, each tile, each line's pick. */
 export interface CardOwnsShown {
-  readonly picks: Readonly<Record<string, CardFrame>>;
+  readonly picks: Readonly<Record<RoofLineKey, CardFrame>>;
   readonly owns: readonly CardOwnShown[];
   readonly ownPicked: Readonly<Record<string, string>>;
 }
@@ -27,7 +28,7 @@ export interface CardOwnsShown {
 export function useCardOwns(input: {
   readonly document: StudioDocument | null;
   readonly offered: SteelCardOffered;
-  readonly picks: Readonly<Record<string, CardFrame>>;
+  readonly picks: Readonly<Record<RoofLineKey, CardFrame>>;
   readonly scene: RoofScene;
   readonly facts: RoofFacts;
   /** The market's edge strip; absent or `null`: its code names none. */

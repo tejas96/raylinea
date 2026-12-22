@@ -1,7 +1,7 @@
 import type { SpotFamily, SteelPartsDrawn } from '@raylinea/data/react';
-import { MM_PER_M } from '@raylinea/domain';
+import { MM_PER_M, STEEL_LYING_BARS } from '@raylinea/domain';
 import { type BufferGeometry, type InstancedMesh, Matrix4 } from 'three';
-import { type RowCost, type RowLooks, showsAny, showsTrue } from './steel-detail';
+import { type RowCost, type RowLooks, showsLying, showsTrue, showsWhole } from './steel-detail';
 import {
   angleCleatOf,
   barMatrixOf,
@@ -49,7 +49,7 @@ export interface Shapes {
   readonly sections: readonly BufferGeometry[];
   readonly plain: BufferGeometry;
   readonly spots: Readonly<Record<SpotFamily, BufferGeometry>>;
-  /** Each table's triangles: true with its small parts, and as plain boxes with its feet. */
+  /** Each table's triangles (`RowCost`). */
   readonly rowCost: RowCost;
 }
 
@@ -62,18 +62,23 @@ export function shapesOf(parts: SteelPartsDrawn, families: readonly SpotFamily[]
   const spot = Object.fromEntries(
     FAMILIES.map((family) => [family, trianglesOf(spots[family])]),
   ) as Record<SpotFamily, number>;
-  const cost = { true: parts.rows.map(() => 0), box: parts.rows.map(() => 0) };
+  const none = () => parts.rows.map(() => 0);
+  const cost = { true: none(), box: none(), lying: none() };
+  const add = (to: number[], row: number, triangles: number) => {
+    to[row] = (to[row] ?? 0) + triangles;
+  };
   for (let i = 0; i < parts.bars.count; i++) {
     const row = parts.bars.row[i] as number;
-    cost.true[row] = (cost.true[row] ?? 0) + (each[parts.bars.size[i] as number] ?? BOX_TRIANGLES);
-    cost.box[row] = (cost.box[row] ?? 0) + box;
+    add(cost.true, row, each[parts.bars.size[i] as number] ?? BOX_TRIANGLES);
+    add(cost.box, row, box);
+    if (STEEL_LYING_BARS.has(parts.bars.kind[i] as number)) add(cost.lying, row, box);
   }
   for (let i = 0; i < parts.spots.count; i++) {
     const row = parts.spots.row[i] as number;
     const family = families[parts.spots.kind[i] as number] ?? 'small';
     const angle = angleCleatOf(parts, families, i);
-    cost.true[row] = (cost.true[row] ?? 0) + (angle === null ? spot[family] : (each[angle] ?? 0));
-    if (FAR_FAMILIES.has(family)) cost.box[row] = (cost.box[row] ?? 0) + spot[family];
+    add(cost.true, row, angle === null ? spot[family] : (each[angle] ?? 0));
+    if (FAR_FAMILIES.has(family)) add(cost.box, row, spot[family]);
   }
   return { sections, plain, spots, rowCost: cost };
 }
@@ -129,6 +134,11 @@ function drawnSections(
   return new Set(most.map(({ size }) => size));
 }
 
+/** Bar `i` shows as a plain box: its table whole, or its panels lie on it. */
+const barShows = ({ bars }: SteelPartsDrawn, i: number, looks: RowLooks): boolean =>
+  showsWhole(looks, bars.row[i] as number) ||
+  (showsLying(looks, bars.row[i] as number) && STEEL_LYING_BARS.has(bars.kind[i] as number));
+
 /**
  * Each section's true bars and the plain boxes; how many went to each. A plain box takes its bar's
  * size, widened to its table's least, so a bar far off thins to no less than a line on the screen.
@@ -151,7 +161,7 @@ function fillBars(
     if (showsTrue(looks, row) && drawn.has(size) && own != null && section !== undefined) {
       own.setMatrixAt(counts[size] ?? 0, barMatrixOf(parts, i, 1, 1, matrix));
       counts[size] = (counts[size] ?? 0) + 1;
-    } else if (showsAny(looks, row) && meshes.plain !== null) {
+    } else if (barShows(parts, i, looks) && meshes.plain !== null) {
       const [b, h] =
         section === undefined
           ? [STRIP_WIDE_M, STRIP_THIN_M]
@@ -204,7 +214,7 @@ function fillSpots(
   for (let i = 0; i < spots.count; i++) {
     const family = families[spots.kind[i] as number] ?? 'small';
     const row = spots.row[i] as number;
-    const shown = showsTrue(looks, row) || (showsAny(looks, row) && FAR_FAMILIES.has(family));
+    const shown = showsTrue(looks, row) || (showsWhole(looks, row) && FAR_FAMILIES.has(family));
     const angle = shown ? angleCleatOf(parts, families, i) : null;
     if (!shown || fillAngle(parts, i, angle, { meshes, sections }, matrix)) continue;
     const mesh = meshes.spots[family];

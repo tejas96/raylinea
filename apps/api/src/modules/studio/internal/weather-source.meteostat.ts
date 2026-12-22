@@ -3,6 +3,7 @@ import { pipeline } from 'node:stream/promises';
 import { createGunzip, gunzipSync } from 'node:zlib';
 import {
   distanceKm,
+  msOfKmh,
   WEATHER_MOST_GUST_MS,
   WEATHER_MOST_SNOW_CM,
   WEATHER_STATION_REACH_KM,
@@ -32,9 +33,8 @@ const LIST_KEPT_MS = 86_400_000;
 const STATIONS_READ = 2;
 /** A station's hours since the 1930s are up to 6 MB packed. */
 const READ_TIMEOUT_MS = 120_000;
-const KMH_A_MS = 3.6;
-const kmhToMs = (kmh: number) => kmh / KMH_A_MS;
-const MOST_GUST_KMH = WEATHER_MOST_GUST_MS * KMH_A_MS;
+/** The strongest gust in the file's own km/h. */
+const MOST_GUST_KMH = WEATHER_MOST_GUST_MS / msOfKmh(1);
 const MOST_SNOW_MM = cmToMm(WEATHER_MOST_SNOW_CM);
 
 const listSchema = z.array(
@@ -140,7 +140,7 @@ export class MeteostatWeather implements WeatherSource {
       latitude: station.location.latitude,
       longitude: station.location.longitude,
       airDays: 0,
-      gust: backedRecordOf(of('gust', kmhToMs), 'most', backedHigh),
+      gust: backedRecordOf(of('gust', msOfKmh), 'most', backedHigh),
       // Hours alone hold no day's total: the wettest day is read from NOAA's daily records.
       rainDay: null,
       low: null,

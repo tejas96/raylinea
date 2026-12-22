@@ -1,3 +1,4 @@
+import type { RoofLineKey } from './steel-card';
 import {
   type LegOutSaid,
   type LegSheet,
@@ -44,6 +45,7 @@ export * from './steel-card';
 export type * from './steel-checked';
 export * from './steel-code-sizes';
 export * from './steel-draw';
+export * from './steel-edit-beams';
 export * from './steel-edit-leg-sizes';
 export * from './steel-edit-legs';
 export * from './steel-edit-parts';
@@ -55,6 +57,7 @@ export * from './steel-engineer';
 export * from './steel-engineer-notes';
 export * from './steel-floor-asks';
 export * from './steel-foot';
+export { handOnSide, handSidesOf, tentSideOf } from './steel-hand-side';
 export * from './steel-lost';
 export * from './steel-notes';
 export * from './steel-notes-said';
@@ -63,7 +66,7 @@ export * from './steel-parts';
 export * from './steel-picked';
 export type * from './steel-said';
 export * from './steel-section-name';
-export type { CardLinePick } from './steel-step-roofs';
+export { type CardLinePick, linesPickedOf } from './steel-step-roofs';
 export * from './steel-tape';
 export * from './steel-taps';
 export * from './steel-walk';
@@ -91,7 +94,7 @@ export interface SteelStepState extends SteelHandState, SteelRoofsState {
    * set on: that roof's steels are made with it, and every other roof stands as it is; a line with none,
    * each frame's own start. Never remembered past the card.
    */
-  readonly spans: Readonly<Record<string, number>>;
+  readonly spans: Readonly<Record<RoofLineKey, number>>;
 }
 
 export const STEEL_STEP_START: SteelStepState = {
@@ -112,13 +115,13 @@ export type SteelStepEvent =
   /** The card: *Choose steel*, or the steel's name on the bar. */
   | { readonly type: 'open_card' }
   /** The legs apart at most of the line the card acts on (`line`), or back to its frames' own with `null`. */
-  | { readonly type: 'card_span'; readonly metres: number | null; readonly line: string }
+  | { readonly type: 'card_span'; readonly metres: number | null; readonly line: RoofLineKey }
   /**
    * The card over steel that stands, on the line it acts on (`line`: the only one, or the one open among
    * several): that roof's steel as it is, its pick let go — *As now* with `null`, *Fewer legs* with the
    * legs apart at most it stands at. Every other line keeps its own pick and spacing.
    */
-  | { readonly type: 'card_now'; readonly metres: number | null; readonly line: string }
+  | { readonly type: 'card_now'; readonly metres: number | null; readonly line: RoofLineKey }
   /** × on the card: with no steel, the design goes on without it. */
   | { readonly type: 'card_closed'; readonly hasSteel: boolean }
   /** The yes was saved. */
@@ -183,15 +186,15 @@ const partPicked = (state: SteelStepState, pick: SteelPick): SteelStepState =>
 
 /** One line's entry of the card let go; every other line's stays. */
 const lineLetGo = <Value>(
-  of: Readonly<Record<string, Value>>,
-  line: string,
-): Readonly<Record<string, Value>> =>
+  of: Readonly<Record<RoofLineKey, Value>>,
+  line: RoofLineKey,
+): Readonly<Record<RoofLineKey, Value>> =>
   line in of ? Object.fromEntries(Object.entries(of).filter(([key]) => key !== line)) : of;
 
 /** One line's spacing set, or let go with `null`; every other line's stays. */
 const spanSet = (
   spans: SteelStepState['spans'],
-  line: string,
+  line: RoofLineKey,
   metres: number | null,
 ): SteelStepState['spans'] => {
   if (metres === null) return lineLetGo(spans, line);

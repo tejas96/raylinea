@@ -1,5 +1,5 @@
 import type { Plane } from './roof-cuts';
-import type { LegEnd, PartId, SteelBolt, SteelFoot, SteelFrameId, SteelSize } from './steel';
+import type { LineSlides, PartId, SteelBolt, SteelFoot, SteelFrameId, SteelSize } from './steel';
 import type { BoltFit, SteelBoltMade, SteelPlateMm } from './steel-bolt-fit';
 import {
   type BoltSpot,
@@ -53,6 +53,8 @@ export {
   barCodeOf,
   barKindOf,
   FOOT_SPOT_KINDS,
+  legEndCode,
+  legEndOf,
   OPENING_BARS,
   OVERHEAD_BARS,
   PLATE_SPOT_KINDS,
@@ -123,22 +125,6 @@ export const boltAt = (made: Pick<SteelMade, 'bolts'>, key: BoltKey | null) =>
 export const plateAt = (made: Pick<SteelMade, 'plates'>, key: PlateKey | null) =>
   key === null ? undefined : made.plates[key];
 
-const END_CODES: Readonly<Record<Exclude<LegEnd, 'middle'>, number>> = {
-  front: 1,
-  back: 2,
-  top: 3,
-};
-const FIRST_MIDDLE = 4;
-/** A leg's end as one small number: none, front, back, top, then each middle from the front. */
-export const legEndCode = (end: LegEnd | null, mid = 0): number =>
-  end === null ? 0 : end === 'middle' ? FIRST_MIDDLE + mid : END_CODES[end];
-/** The end a code names; `null` for none. */
-export function legEndOf(code: number): { readonly end: LegEnd; readonly mid: number } | null {
-  if (code >= FIRST_MIDDLE) return { end: 'middle', mid: code - FIRST_MIDDLE };
-  const end = (['front', 'back', 'top'] as const)[code - 1];
-  return end === undefined ? null : { end, mid: 0 };
-}
-
 /** One table's lines and what a screen reads of it. */
 export interface SteelRowMade {
   /** The panel rows of this table, the one that leads first (a table of two ways holds two). */
@@ -153,6 +139,11 @@ export interface SteelRowMade {
   readonly lines: readonly number[];
   /** The hand's id of each line, where a hand wrote them down. */
   readonly ids: readonly (PartId | null)[];
+  /**
+   * What the maker slid each line's feet onto a column stub, on both sides of a tent; `null` where it
+   * slid none. A hand that places the line writes it down, so its feet stay where they stand.
+   */
+  readonly stubbed: readonly (LineSlides | null)[];
   /** Distances between neighbouring lines of one run. */
   readonly spans: readonly number[];
   readonly legs: number;
@@ -291,6 +282,12 @@ export interface SteelPieces {
   boltKey(bolt: SteelBolt & Partial<BoltFit>): BoltKey;
   plateKey(plate: SteelPlateMade): PlateKey;
   sizeKey(size: SteelSize): SizeKey;
+  /**
+   * What `make` gives, worked out the first time and kept for the maker's run: a site's thousands of
+   * legs have a few joints. `reads` is the sum's name and everything it reads — sizes and bolts by the
+   * object, which a frame or a hand gives again and again, numbers by value.
+   */
+  once<Made>(reads: readonly [string, ...unknown[]], make: () => Made): Made;
   /** How many bars and spots stand so far: a table's range starts here. */
   counts(): { readonly bars: number; readonly spots: number };
   /** Drops every part made since `counts` gave `to`: a table its maker failed on leaves none behind. */

@@ -1,12 +1,13 @@
-import type { SteelFault } from '@raylinea/domain';
+import type { ModelPoint, SteelFault } from '@raylinea/domain';
 import { barCodeOf, type SteelAnswer, spotCodeOf } from '@raylinea/domain/studio-kernel';
 import type { SteelMarkedDrawn } from './steel-drawn';
+import { legsOf } from './steel-legs-of';
 
 /**
  * The parts drawn orange on the 3D (`T-M05-005`, `E02`, `E25`): what the checker marked, while the
  * engineer's list names it; and the legs with no free place and their feet, while their note shows.
- * A foot is its leg and every small part at that leg's place; a row's fault is its long bars, the
- * steel that runs the row's length.
+ * A foot is its leg and every small part at that leg's place, with a ring where it stands; a row's fault
+ * is its long bars, the steel that runs the row's length.
  */
 
 type Made = SteelAnswer['made'];
@@ -15,7 +16,6 @@ type Made = SteelAnswer['made'];
 const LONG: ReadonlySet<number> = new Set(
   (['purlin', 'long', 'rail', 'roof_rail', 'under_rail', 'base', 'cable'] as const).map(barCodeOf),
 );
-const LEG = barCodeOf('leg');
 
 /** A leg's place in a table: its line, its end, and its side of a tent (absent: both sides). */
 interface LegPlace {
@@ -33,8 +33,12 @@ function legPlace(made: Made, table: number, at: LegPlace, out: Marked) {
     list.line[i] === at.line &&
     list.end[i] === at.end &&
     (at.side === undefined || list.tentSide[i] === at.side);
-  for (let i = row.bars[0]; i < row.bars[1]; i++)
-    if (bars.kind[i] === LEG && here(bars, i)) out.bars.add(i);
+  for (const { bar, floor } of legsOf(made, row)) {
+    if (!here(bars, bar) || out.bars.has(bar)) continue;
+    out.bars.add(bar);
+    const [east, north, up] = floor;
+    out.feet.push({ east, north, up });
+  }
   for (let i = row.spots[0]; i < row.spots[1]; i++) if (here(spots, i)) out.spots.add(i);
 }
 
@@ -61,7 +65,9 @@ function rowPlace(made: Made, table: number, out: Marked) {
 interface Marked {
   readonly bars: Set<number>;
   readonly spots: Set<number>;
+  readonly feet: ModelPoint[];
 }
+const noneMarked = (): Marked => ({ bars: new Set(), spots: new Set(), feet: [] });
 
 const FEET: ReadonlySet<number> = new Set((['plate', 'anchor'] as const).map(spotCodeOf));
 
@@ -100,18 +106,19 @@ function faultPlace(made: Made, fault: SteelFault, out: Marked) {
 const listed = (out: Marked): SteelMarkedDrawn => ({
   bars: [...out.bars].sort((a, b) => a - b),
   spots: [...out.spots].sort((a, b) => a - b),
+  feet: out.feet,
 });
 
 /** Every part the checker marked. */
 export function steelFaultsMarked(answer: SteelAnswer): SteelMarkedDrawn {
-  const out: Marked = { bars: new Set(), spots: new Set() };
+  const out = noneMarked();
   for (const fault of answer.faults) faultPlace(answer.made, fault, out);
   return listed(out);
 }
 
 /** The legs with no free place, and their feet. */
 export function steelStuckMarked(answer: SteelAnswer): SteelMarkedDrawn {
-  const out: Marked = { bars: new Set(), spots: new Set() };
+  const out = noneMarked();
   answer.made.rows.forEach((row, table) => {
     for (const note of row.notes)
       if (note.kind === 'stuck')

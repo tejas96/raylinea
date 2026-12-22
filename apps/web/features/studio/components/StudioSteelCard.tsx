@@ -14,7 +14,7 @@ import { type FootUndo, StudioFootUndo } from './StudioFootUndo';
 import { AskRow } from './StudioSteelAskRow';
 import { CardSaid, ChangeSpan, useChangeLeads, useChangeYes } from './StudioSteelCardChange';
 import { StudioSteelKit } from './StudioSteelKit';
-import { StudioSteelLines, StudioSteelNone } from './StudioSteelLines';
+import { roofsWord, StudioSteelLines, StudioSteelNone } from './StudioSteelLines';
 import { Working } from './StudioSteelTile';
 import { StudioSteelTiles } from './StudioSteelTiles';
 import { StudioSteelTurn } from './StudioSteelTurn';
@@ -268,8 +268,9 @@ export function StudioSteelCard({
     );
   }
   if (card.kit !== null) return <StudioSteelKit {...facts} kit={card.kit} footRef={footRef} />;
-  const title =
-    changing === null ? words.steel.cardTitle(card.panels) : words.steel.card.change.title;
+  const said = words.steel.card.change;
+  const changeTitle = many && open !== null ? said.titleOn(roofsWord(open, words)) : said.title;
+  const title = changing === null ? words.steel.cardTitle(card.panels) : changeTitle;
   return (
     <section
       ref={footRef}

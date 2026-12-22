@@ -7,6 +7,7 @@ import type {
   PartScope,
   SizedPart,
   SteelSize,
+  TentSide,
 } from '@raylinea/domain';
 import type { SteelLengthView, WorldPoint } from './steel-sizes-view';
 
@@ -32,6 +33,8 @@ export interface SteelLegPull {
   readonly line: number;
   readonly end: LegEnd;
   readonly mid: number;
+  /** The side of a tent it stands on. */
+  readonly side: TentSide;
   /** Along the row, level; up the tilt; how far a metre up the tilt goes over the floor. */
   readonly along: WorldPoint;
   readonly up: WorldPoint;

@@ -2,6 +2,7 @@ import { MM_PER_M } from '../format/measurement';
 import type { SteelJointFacts } from '../format/steel-joint-facts';
 import type { SteelFrame } from './steel';
 import { holeMmOf } from './steel-bolt-fit';
+import { handOnSide, tentSideOf } from './steel-hand-side';
 import { along, holeList, type Piece, type Put, type SteelHole, throughOf } from './steel-holes-on';
 import { plateHolesOf } from './steel-holes-plates';
 import { REACH_M, spotHoles } from './steel-holes-spots';
@@ -50,7 +51,8 @@ const BRACES: readonly SteelBarKind[] = ['brace', 'cross', 'knee'];
 interface Table {
   readonly row: SteelRowMade;
   readonly frame: SteelFrame;
-  readonly braceMm: (line: number) => number;
+  /** A brace's bolt hole, by the brace's place in the list. */
+  readonly braceMm: (bar: number) => number;
   readonly joints: SteelJointFacts;
 }
 
@@ -64,7 +66,7 @@ function braceHoles(made: SteelMade, piece: Piece, table: Table, j: number, put:
   const a = pointOf(made.bars.from, j);
   const b = pointOf(made.bars.to, j);
   const w = unit3(minus3(b, a));
-  const mm = table.braceMm(made.bars.line[j] as number);
+  const mm = table.braceMm(j);
   const height = Math.abs(dot3(flat3(w), flat3(piece.up)));
   const side = height >= Math.SQRT1_2 ? 'web' : 'flange';
   for (const hole of [plus3(a, times3(w, BRACE_IN_M)), minus3(b, times3(w, BRACE_IN_M))]) {
@@ -117,7 +119,7 @@ function pieceHoles(made: SteelMade, table: Table, i: number): SteelHole[] {
   const piece: Piece = { kind, a, w, up: pointOf(made.bars.up, i), long, size };
   const { put, holes } = holeList(piece);
   if (BRACES.includes(kind)) {
-    const mm = table.braceMm(made.bars.line[i] as number);
+    const mm = table.braceMm(i);
     put(BRACE_IN_M, { mm, side: 'face' });
     put(long - BRACE_IN_M, { mm, side: 'face' });
     return holes();
@@ -152,8 +154,11 @@ export function steelHolesOf(
     const frame = frames.find((one) => one.id === row.frame);
     if (frame === undefined) continue;
     const hand = askFor(asks, row)?.hand ?? null;
-    const braceMm = (line: number) =>
-      holeMmOf(boltFor(frame, hand, 'brace', placeOf(row.ids[line] ?? null)));
+    const braceMm = (bar: number) => {
+      const side = hand && handOnSide(hand, tentSideOf(made.bars.tentSide[bar]));
+      const id = row.ids[made.bars.line[bar] as number] ?? null;
+      return holeMmOf(boltFor(frame, side, 'brace', placeOf(id)));
+    };
     const table = { row, frame, braceMm, joints };
     for (let i = row.bars[0]; i < row.bars[1]; i++) bars[i] = pieceHoles(made, table, i);
   }

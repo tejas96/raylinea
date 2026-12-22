@@ -63,6 +63,26 @@
   line-height: 1;
 }
 
+/* A leg marked by itself (`E02`, `E25`): an orange ring where it stands, and how many it stands for. */
+.hg-steel-foot-ring {
+  display: grid;
+  place-items: center;
+  min-inline-size: var(--sp-6);
+  block-size: var(--sp-6);
+  box-sizing: border-box;
+  border: var(--sp-0-5) solid var(--warning);
+  border-radius: var(--r-pill);
+  box-shadow: 0 0 0 var(--sp-0-5) color-mix(in srgb, var(--scene-shade) 62%, transparent);
+  color: var(--scene-mark);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.hg-steel-foot-ring:not(:empty) {
+  padding-inline: var(--sp-1);
+  background: color-mix(in srgb, var(--scene-shade) 82%, transparent);
+}
+
 /* A word laid each frame by the placing rule (the picked rod's) waits unseen until it has its place. */
 .hg-steel-tap-name[data-hidden="true"] {
   visibility: hidden;

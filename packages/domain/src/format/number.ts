@@ -21,6 +21,22 @@ export interface NumberOptions {
   readonly maximumFractionDigits?: number;
 }
 
+const formatters = new Map<string, Intl.NumberFormat>();
+
+/**
+ * The one formatter of a locale and its options, made once: making one costs far more than a figure
+ * printed with it, and a screen of parts prints hundreds.
+ */
+export function numberFormatOf(
+  locale: string,
+  options: Intl.NumberFormatOptions,
+): Intl.NumberFormat {
+  const key = JSON.stringify([locale, options]);
+  const made = formatters.get(key) ?? new Intl.NumberFormat(locale, options);
+  formatters.set(key, made);
+  return made;
+}
+
 /** The default ceiling on decimals. A caller that asks for more, or for a floor, overrides it. */
 const DEFAULT_MAX_FRACTION_DIGITS = 1;
 
@@ -37,10 +53,9 @@ export function formatNumber(pack: FormatPack, value: Numberish, options?: Numbe
   const maximumFractionDigits =
     options?.maximumFractionDigits ??
     Math.max(DEFAULT_MAX_FRACTION_DIGITS, minimumFractionDigits ?? 0);
-  return new Intl.NumberFormat(pack.locale, {
-    minimumFractionDigits,
-    maximumFractionDigits,
-  }).format(Number(value));
+  return numberFormatOf(pack.locale, { minimumFractionDigits, maximumFractionDigits }).format(
+    Number(value),
+  );
 }
 
 /** Trims a compact figure to at most one decimal without printing a bare `.0`. */

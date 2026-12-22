@@ -9,6 +9,7 @@ import {
   type SteelHand,
   type SteelRow,
 } from './steel';
+import { handChangedOn } from './steel-hand-side';
 
 /**
  * The steel follows the panels' own acts (`T-M05-005`): a row split, cut by *Take out*, pulled at an
@@ -147,7 +148,9 @@ export function steelSplit(
   const steelOf = (cut: Cut): SteelRow => ({
     ...plain,
     row: cut.row.id,
-    ...(hand === undefined ? {} : { hand: handOn(hand, cut) }),
+    ...(hand === undefined
+      ? {}
+      : { hand: handChangedOn(hand, null, (side) => handOn(side, cut)) ?? hand }),
   });
   const ids = pieces.map(({ row }) => row.id);
   const rows = steel.rows.flatMap((row) => (row === before ? cuts.map(steelOf) : [row]));

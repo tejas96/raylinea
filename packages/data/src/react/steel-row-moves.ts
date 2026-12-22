@@ -1,11 +1,10 @@
 import {
+  type BoltTo,
   isSteelPurlinCount,
-  type PartTo,
   type RowsTo,
   rodMovedBy,
   rowsWithLines,
   STEEL_FALL_IN,
-  type SteelBolt,
   type SteelFrame,
   type SteelJoint,
   type SteelStepEvent,
@@ -15,7 +14,6 @@ import {
   safetyRemoved,
   steelBeamDropped,
   steelBeamMoved,
-  steelBoltOf,
   steelBoltSet,
   steelBraceSet,
   steelBracesSet,
@@ -33,8 +31,10 @@ import {
 } from '@raylinea/domain';
 import type { PanelsCommit } from './panels-commit';
 import { joinDropFor, type PartTarget, partTargetOf } from './steel-acts-of';
+import { boltChosen } from './steel-joint-bolts';
 import { footChosen, footUnder } from './steel-joints-of';
 import { steelRowAt } from './steel-number-of';
+import { pickSideOf } from './steel-pick';
 import { rowOpened } from './steel-rails-of';
 import { firstRodOf } from './steel-rod-of';
 import type { SteelRowsMoves } from './steel-rows-moves-view';
@@ -91,15 +91,18 @@ export function steelRowMoves(context: {
     return lead === undefined ? null : [lead];
   };
   /** Where the joint's or the feet's change goes, by the switch. */
-  const partTo = (source: RowsSource): PartTo | null => {
+  const partTo = (source: RowsSource): BoltTo | null => {
     if (foot?.kind !== 'joint' && foot?.kind !== 'feet') return null;
     const lead = leadOf(source, foot.pick.row);
-    const lines = source.made?.rows[foot.pick.row]?.lines;
-    if (lead === undefined || lines === undefined) return null;
+    const { made } = source;
+    const table = made?.rows[foot.pick.row];
+    if (lead === undefined || made === null || table === undefined) return null;
     if (foot.scope === 'all') return 'all';
-    if (foot.scope === 'row' || foot.pick.line === null) return { rows: [lead] };
     const { line, end, mid } = foot.pick;
-    return { at: { row: lead, lines, line, end, mid } };
+    if (foot.scope === 'row' || !table.handLines) return { rows: [lead] };
+    const side = pickSideOf(made, foot.pick);
+    if (line === null) return { rows: [lead], side };
+    return { at: { row: lead, lines: table.lines, line, end, mid, side } };
   };
   /** A frame's spacing as its pack starts it: legs people walk under stand wider apart. */
   const spanStart = (document: StudioDocument, source: RowsSource) => (frame: SteelFrame) => {
@@ -137,7 +140,7 @@ export function steelRowMoves(context: {
       commit((now, source) => {
         const to = rowsTo(source);
         const sheet = rowSheetOf(source, foot, foot?.kind === 'row' ? state.picked : null);
-        const n = (sheet?.purlins?.n ?? 0) + by;
+        const n = Math.max(0, ...(sheet?.purlins?.each ?? [])) + by;
         return to === null || !isSteelPurlinCount(n) ? now : steelPurlinsSet(now, to, n);
       }),
     braces: (way) =>
@@ -269,37 +272,15 @@ export function steelRowMoves(context: {
   };
 }
 
-/** The joints whose bolt a leg's end names; a cleat's and a bar's by their line; the rest by the row. */
+/** The joints whose bolt a leg's end names; a cleat's, a bar's and a brace's by their line; the rest by the side. */
 const AT_END: ReadonlySet<SteelJoint> = new Set(['leg_rafter', 'anchor']);
-const ON_LINE: ReadonlySet<SteelJoint> = new Set(['rafter_purlin', 'bar_join']);
+const ON_LINE: ReadonlySet<SteelJoint> = new Set(['rafter_purlin', 'bar_join', 'brace']);
 
-/** *This joint* as the maker reads a joint's bolt: at a leg's end, on a line, or for its whole row. */
-function boltTo(to: PartTo | null, joint: SteelJoint): PartTo | null {
+/** *This joint* as the maker reads a joint's bolt: at a leg's end, on a line, or for its whole side. */
+function boltTo(to: BoltTo | null, joint: SteelJoint): BoltTo | null {
   if (to === null || to === 'all' || !('at' in to) || AT_END.has(joint)) return to;
-  return ON_LINE.has(joint) ? { at: { ...to.at, end: null, mid: 0 } } : { rows: [to.at.row] };
-}
-
-/**
- * The bolt a person chose for a joint, in the frame's finish: a count is whole (a typed 2.5 is kept
- * as the nearest whole count); leg to rafter keeps its length through the rafter. Its torque is the
- * table's — a clamp's the value the panel makers share, an anchor's its maker's, never the table's.
- */
-function boltChosen(
-  facts: RowsSource['facts'],
-  joint: SteelJoint,
-  frame: SteelFrame,
-  size: Pick<SteelBolt, 'd' | 'long' | 'n' | 'rafterLong'>,
-): SteelBolt {
-  const { rafterLong, ...start } = size;
-  const bolt = steelBoltOf(facts, joint, {
-    ...start,
-    n: Math.round(size.n),
-    finish: frame.bolts[joint].finish,
-    ...(joint === 'leg_rafter' && rafterLong !== undefined ? { rafterLong } : {}),
-  });
-  const torqueNm =
-    joint === 'clamp' ? facts.clamp.torqueNm : joint === 'anchor' ? null : bolt.torqueNm;
-  return { ...bolt, torqueNm };
+  if (ON_LINE.has(joint)) return { at: { ...to.at, end: null, mid: 0 } };
+  return { rows: [to.at.row], side: to.at.side };
 }
 
 /** The roof a row stands on, by its id. */

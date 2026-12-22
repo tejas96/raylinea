@@ -150,7 +150,11 @@ export type {
 } from './steel-frames-view';
 export type { SteelBayAsk, SteelHeldAsk, SteelLostAsk, SteelWalkAsk } from './steel-held';
 export type * from './steel-legs-view';
-export { type SteelLengthTyping, steelLengthTypingOf } from './steel-length-typing';
+export {
+  type SteelLengthTyping,
+  steelLengthTypingOf,
+  steelWindTyping,
+} from './steel-length-typing';
 export {
   type SizeLaid,
   type SizeScreenOf,

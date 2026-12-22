@@ -2,14 +2,12 @@ import {
   type Line,
   type Place,
   placeOf,
-  roofStand,
-  type Stand,
   type SteelFootAt,
   type Support,
+  standOf,
 } from './steel-feet-stand';
 import { barKg, spotKg } from './steel-list';
-import { barKindOf, flat3, placeOn, type SteelMade, type SteelRowMade } from './steel-maker';
-import { handBeams } from './steel-maker-hand';
+import { flat3, placeOn, type SteelMade, type SteelRowMade } from './steel-maker';
 import {
   askFor,
   isSideways,
@@ -18,7 +16,6 @@ import {
   type SteelRowAsk,
   tierLowOf,
 } from './steel-maker-input';
-import type { SteelBarKind } from './steel-parts';
 
 /**
  * What rests on each foot when nothing blows (`T-M05-005`): the panels from their datasheet, every bar
@@ -51,8 +48,6 @@ export interface SteelTableLoad {
   readonly panelKgKnown: boolean;
 }
 
-/** The bars a table stands on. */
-const LEGS: readonly SteelBarKind[] = ['leg', 'post'];
 /**
  * A bar's weight is cut where it passes a line, each piece's on its middle — what a weight spread
  * evenly gives the lines either side — and laid up the table at points this far apart.
@@ -83,60 +78,6 @@ function waysOf(ask: SteelRowAsk): Place | null {
     x: (e - ce) * ae + (n - cn) * an + (z - cz) * az,
     t: (e - ce) * ue + (n - cn) * un,
   });
-}
-
-/** The legs of a table, by their line, and the supports a hand's beams stand in for. */
-function linesOf(made: SteelMade, ask: SteelRowAsk, row: SteelRowMade, place: Place) {
-  const legs = new Map<number, { bar: number; end: number; x: number; leg: Support }[]>();
-  for (let i = row.bars[0]; i < row.bars[1]; i++) {
-    const kind = barKindOf(made.bars.kind[i] as number);
-    if (kind === null || !LEGS.includes(kind)) continue;
-    const { x, t } = placeOf(made.bars.from, i, place);
-    const line = made.bars.line[i] as number;
-    const own = { bar: i, end: made.bars.end[i] as number, x, leg: { t, kg: 0 } };
-    legs.set(line, [...(legs.get(line) ?? []), own]);
-  }
-  const lines = new Map<number, Line>();
-  for (const [line, list] of legs) {
-    const x = list.reduce((sum, one) => sum + one.x, 0) / list.length;
-    lines.set(line, { x, supports: list.map((one) => one.leg) });
-  }
-  // A beam from line `from` to line `to` carries the end of each line between: its share goes to the
-  // legs at the beam's two ends, by how near each stands. Each pair of those legs, up the table in turn.
-  for (const beam of handBeams(ask.hand, row.ids)) {
-    const ends = (line: number) =>
-      (legs.get(line) ?? [])
-        .filter((one) => one.end === beam.end)
-        .sort((p, q) => p.leg.t - q.leg.t);
-    const [from, to] = [ends(beam.from), ends(beam.to)];
-    const [xFrom, xTo] = [row.lines[beam.from], row.lines[beam.to]];
-    if (xFrom === undefined || xTo === undefined) continue;
-    for (let i = beam.from + 1; i < beam.to; i++) {
-      const x = row.lines[i] ?? xFrom;
-      const own = lines.get(i) ?? { x, supports: [] };
-      from.forEach((a, k) => {
-        const b = to[k];
-        if (b === undefined) return;
-        const onB = xTo > xFrom ? (x - xFrom) / (xTo - xFrom) : 0.5;
-        own.supports.push({ t: (a.leg.t + b.leg.t) / 2, kg: 0, onto: [a.leg, b.leg, onB] });
-      });
-      lines.set(i, own);
-    }
-  }
-  const ordered = [...lines.values()].filter((line) => line.supports.length > 0);
-  for (const line of ordered) line.supports.sort((p, q) => p.t - q.t);
-  return {
-    lines: ordered.sort((p, q) => p.x - q.x),
-    legs: [...legs.values()].flat(),
-  };
-}
-
-/** What a table stands on: its legs, else its roof's own feet; `null` for a table on neither. */
-function standOf(made: SteelMade, ask: SteelRowAsk, row: SteelRowMade, place: Place): Stand | null {
-  const { lines, legs } = linesOf(made, ask, row, place);
-  if (legs.length === 0) return roofStand(made, row, place);
-  const feet = legs.map((one) => ({ at: { bar: one.bar, spot: null }, leg: one.leg }) as const);
-  return { place, lines, feet };
 }
 
 /** A load at a place of the table, shared by the lines either side of it and the legs on each. */

@@ -264695,6 +264695,508 @@
                                         },
                                         "maxItems": 400
                                       },
+                                      "far": {
+                                        "type": "object",
+                                        "properties": {
+                                          "purlins": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "id": {
+                                                  "type": "string"
+                                                },
+                                                "at": {
+                                                  "type": "number",
+                                                  "minimum": 0,
+                                                  "maximum": 36
+                                                }
+                                              },
+                                              "required": [
+                                                "id",
+                                                "at"
+                                              ],
+                                              "additionalProperties": true
+                                            },
+                                            "maxItems": 24
+                                          },
+                                          "sizes": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "line": {
+                                                  "type": "string"
+                                                },
+                                                "end": {
+                                                  "type": "string",
+                                                  "enum": [
+                                                    "front",
+                                                    "middle",
+                                                    "back",
+                                                    "top"
+                                                  ]
+                                                },
+                                                "mid": {
+                                                  "type": "integer",
+                                                  "minimum": 0,
+                                                  "maximum": 9
+                                                },
+                                                "part": {
+                                                  "type": "string",
+                                                  "enum": [
+                                                    "leg",
+                                                    "rafter",
+                                                    "purlin",
+                                                    "brace",
+                                                    "rail",
+                                                    "beam"
+                                                  ]
+                                                },
+                                                "size": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "shape": {
+                                                      "type": "string",
+                                                      "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                                    },
+                                                    "h": {
+                                                      "type": "number",
+                                                      "minimum": 10,
+                                                      "maximum": 400
+                                                    },
+                                                    "b": {
+                                                      "type": "number",
+                                                      "minimum": 10,
+                                                      "maximum": 400
+                                                    },
+                                                    "t": {
+                                                      "type": "number",
+                                                      "minimum": 0.5,
+                                                      "maximum": 20
+                                                    },
+                                                    "lip": {
+                                                      "type": "number",
+                                                      "minimum": 0,
+                                                      "maximum": 60
+                                                    },
+                                                    "kgM": {
+                                                      "type": "number",
+                                                      "minimum": 0.1,
+                                                      "maximum": 80
+                                                    },
+                                                    "mat": {
+                                                      "type": "string",
+                                                      "enum": [
+                                                        "steel",
+                                                        "aluminium"
+                                                      ]
+                                                    },
+                                                    "grade": {
+                                                      "type": "string",
+                                                      "minLength": 1,
+                                                      "maxLength": 40
+                                                    },
+                                                    "setBy": {
+                                                      "type": "string",
+                                                      "enum": [
+                                                        "system",
+                                                        "person"
+                                                      ]
+                                                    }
+                                                  },
+                                                  "required": [
+                                                    "shape",
+                                                    "h",
+                                                    "b",
+                                                    "t",
+                                                    "kgM",
+                                                    "mat",
+                                                    "grade",
+                                                    "setBy"
+                                                  ],
+                                                  "additionalProperties": true
+                                                }
+                                              },
+                                              "required": [
+                                                "part",
+                                                "size"
+                                              ],
+                                              "additionalProperties": true
+                                            },
+                                            "maxItems": 1600
+                                          },
+                                          "feet": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "line": {
+                                                  "type": "string"
+                                                },
+                                                "end": {
+                                                  "type": "string",
+                                                  "enum": [
+                                                    "front",
+                                                    "middle",
+                                                    "back",
+                                                    "top"
+                                                  ]
+                                                },
+                                                "mid": {
+                                                  "type": "integer",
+                                                  "minimum": 0,
+                                                  "maximum": 9
+                                                },
+                                                "foot": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "kind": {
+                                                      "type": "string",
+                                                      "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                                    },
+                                                    "sizeMm": {},
+                                                    "anchorMm": {
+                                                      "type": "number",
+                                                      "minimum": 0,
+                                                      "maximum": 600
+                                                    },
+                                                    "plateMm": {},
+                                                    "bars": {
+                                                      "type": "object",
+                                                      "properties": {
+                                                        "n": {
+                                                          "type": "integer",
+                                                          "minimum": 1,
+                                                          "maximum": 12
+                                                        },
+                                                        "dMm": {
+                                                          "type": "number",
+                                                          "minimum": 8,
+                                                          "maximum": 25
+                                                        },
+                                                        "deepMm": {
+                                                          "type": "number",
+                                                          "minimum": 50,
+                                                          "maximum": 400
+                                                        }
+                                                      },
+                                                      "required": [
+                                                        "n",
+                                                        "dMm",
+                                                        "deepMm"
+                                                      ],
+                                                      "additionalProperties": true
+                                                    },
+                                                    "aboveSoilMm": {
+                                                      "type": "number",
+                                                      "minimum": 0,
+                                                      "maximum": 500
+                                                    }
+                                                  },
+                                                  "required": [
+                                                    "kind",
+                                                    "sizeMm",
+                                                    "anchorMm",
+                                                    "plateMm"
+                                                  ],
+                                                  "additionalProperties": true
+                                                }
+                                              },
+                                              "required": [
+                                                "foot"
+                                              ],
+                                              "additionalProperties": true
+                                            },
+                                            "maxItems": 1600
+                                          },
+                                          "bolts": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "line": {
+                                                  "type": "string"
+                                                },
+                                                "end": {
+                                                  "type": "string",
+                                                  "enum": [
+                                                    "front",
+                                                    "middle",
+                                                    "back",
+                                                    "top"
+                                                  ]
+                                                },
+                                                "mid": {
+                                                  "type": "integer",
+                                                  "minimum": 0,
+                                                  "maximum": 9
+                                                },
+                                                "joint": {
+                                                  "type": "string",
+                                                  "enum": [
+                                                    "leg_rafter",
+                                                    "rafter_purlin",
+                                                    "brace",
+                                                    "clamp",
+                                                    "panel_bolt",
+                                                    "bar_join",
+                                                    "anchor",
+                                                    "leg_plate"
+                                                  ]
+                                                },
+                                                "bolt": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "d": {
+                                                      "type": "number"
+                                                    },
+                                                    "long": {
+                                                      "type": "number",
+                                                      "minimum": 10,
+                                                      "maximum": 400
+                                                    },
+                                                    "n": {
+                                                      "type": "integer",
+                                                      "minimum": 1,
+                                                      "maximum": 8
+                                                    },
+                                                    "finish": {
+                                                      "type": "string",
+                                                      "enum": [
+                                                        "ss304",
+                                                        "hdg88"
+                                                      ]
+                                                    },
+                                                    "torqueNm": {
+                                                      "type": "number",
+                                                      "minimum": 1,
+                                                      "maximum": 400,
+                                                      "nullable": true
+                                                    },
+                                                    "rafterLong": {
+                                                      "type": "number",
+                                                      "minimum": 10,
+                                                      "maximum": 400
+                                                    }
+                                                  },
+                                                  "required": [
+                                                    "d",
+                                                    "long",
+                                                    "n",
+                                                    "finish",
+                                                    "torqueNm"
+                                                  ],
+                                                  "additionalProperties": true
+                                                }
+                                              },
+                                              "required": [
+                                                "joint",
+                                                "bolt"
+                                              ],
+                                              "additionalProperties": true
+                                            },
+                                            "maxItems": 1600
+                                          },
+                                          "braces": {
+                                            "oneOf": [
+                                              {
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "at": {
+                                                      "type": "string"
+                                                    },
+                                                    "way": {
+                                                      "type": "string",
+                                                      "enum": [
+                                                        "along",
+                                                        "across"
+                                                      ]
+                                                    },
+                                                    "on": {
+                                                      "type": "boolean"
+                                                    }
+                                                  },
+                                                  "required": [
+                                                    "at",
+                                                    "way",
+                                                    "on"
+                                                  ],
+                                                  "additionalProperties": true
+                                                },
+                                                "maxItems": 1600
+                                              },
+                                              {
+                                                "type": "string",
+                                                "enum": [
+                                                  "none",
+                                                  "every"
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          "joins": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "purlin": {
+                                                  "type": "string"
+                                                },
+                                                "at": {
+                                                  "type": "number",
+                                                  "minimum": 0,
+                                                  "maximum": 600
+                                                }
+                                              },
+                                              "required": [
+                                                "purlin",
+                                                "at"
+                                              ],
+                                              "additionalProperties": true
+                                            },
+                                            "maxItems": 1600
+                                          },
+                                          "beams": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "from": {
+                                                  "type": "string"
+                                                },
+                                                "to": {
+                                                  "type": "string"
+                                                },
+                                                "end": {
+                                                  "type": "string",
+                                                  "enum": [
+                                                    "front",
+                                                    "middle",
+                                                    "back",
+                                                    "top"
+                                                  ]
+                                                },
+                                                "mid": {
+                                                  "type": "integer",
+                                                  "minimum": 0,
+                                                  "maximum": 9
+                                                },
+                                                "size": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "shape": {
+                                                      "type": "string",
+                                                      "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                                    },
+                                                    "h": {
+                                                      "type": "number",
+                                                      "minimum": 10,
+                                                      "maximum": 400
+                                                    },
+                                                    "b": {
+                                                      "type": "number",
+                                                      "minimum": 10,
+                                                      "maximum": 400
+                                                    },
+                                                    "t": {
+                                                      "type": "number",
+                                                      "minimum": 0.5,
+                                                      "maximum": 20
+                                                    },
+                                                    "lip": {
+                                                      "type": "number",
+                                                      "minimum": 0,
+                                                      "maximum": 60
+                                                    },
+                                                    "kgM": {
+                                                      "type": "number",
+                                                      "minimum": 0.1,
+                                                      "maximum": 80
+                                                    },
+                                                    "mat": {
+                                                      "type": "string",
+                                                      "enum": [
+                                                        "steel",
+                                                        "aluminium"
+                                                      ]
+                                                    },
+                                                    "grade": {
+                                                      "type": "string",
+                                                      "minLength": 1,
+                                                      "maxLength": 40
+                                                    },
+                                                    "setBy": {
+                                                      "type": "string",
+                                                      "enum": [
+                                                        "system",
+                                                        "person"
+                                                      ]
+                                                    }
+                                                  },
+                                                  "required": [
+                                                    "shape",
+                                                    "h",
+                                                    "b",
+                                                    "t",
+                                                    "kgM",
+                                                    "mat",
+                                                    "grade",
+                                                    "setBy"
+                                                  ],
+                                                  "additionalProperties": true
+                                                }
+                                              },
+                                              "required": [
+                                                "from",
+                                                "to",
+                                                "end",
+                                                "size"
+                                              ],
+                                              "additionalProperties": true
+                                            },
+                                            "maxItems": 1600
+                                          },
+                                          "slides": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "line": {
+                                                  "type": "string"
+                                                },
+                                                "front": {
+                                                  "type": "number",
+                                                  "minimum": -36,
+                                                  "maximum": 36
+                                                },
+                                                "back": {
+                                                  "type": "number",
+                                                  "minimum": -36,
+                                                  "maximum": 36
+                                                },
+                                                "mid": {
+                                                  "type": "array",
+                                                  "items": {
+                                                    "type": "number",
+                                                    "minimum": -36,
+                                                    "maximum": 36
+                                                  },
+                                                  "maxItems": 10
+                                                }
+                                              },
+                                              "required": [
+                                                "line"
+                                              ],
+                                              "additionalProperties": true
+                                            },
+                                            "maxItems": 400
+                                          }
+                                        },
+                                        "additionalProperties": true
+                                      },
                                       "was": {
                                         "type": "object",
                                         "properties": {
@@ -271490,6 +271992,508 @@
                                         "type": "string"
                                       },
                                       "maxItems": 400
+                                    },
+                                    "far": {
+                                      "type": "object",
+                                      "properties": {
+                                        "purlins": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "id": {
+                                                "type": "string"
+                                              },
+                                              "at": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 36
+                                              }
+                                            },
+                                            "required": [
+                                              "id",
+                                              "at"
+                                            ],
+                                            "additionalProperties": true
+                                          },
+                                          "maxItems": 24
+                                        },
+                                        "sizes": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "line": {
+                                                "type": "string"
+                                              },
+                                              "end": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "front",
+                                                  "middle",
+                                                  "back",
+                                                  "top"
+                                                ]
+                                              },
+                                              "mid": {
+                                                "type": "integer",
+                                                "minimum": 0,
+                                                "maximum": 9
+                                              },
+                                              "part": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "leg",
+                                                  "rafter",
+                                                  "purlin",
+                                                  "brace",
+                                                  "rail",
+                                                  "beam"
+                                                ]
+                                              },
+                                              "size": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "shape": {
+                                                    "type": "string",
+                                                    "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                                  },
+                                                  "h": {
+                                                    "type": "number",
+                                                    "minimum": 10,
+                                                    "maximum": 400
+                                                  },
+                                                  "b": {
+                                                    "type": "number",
+                                                    "minimum": 10,
+                                                    "maximum": 400
+                                                  },
+                                                  "t": {
+                                                    "type": "number",
+                                                    "minimum": 0.5,
+                                                    "maximum": 20
+                                                  },
+                                                  "lip": {
+                                                    "type": "number",
+                                                    "minimum": 0,
+                                                    "maximum": 60
+                                                  },
+                                                  "kgM": {
+                                                    "type": "number",
+                                                    "minimum": 0.1,
+                                                    "maximum": 80
+                                                  },
+                                                  "mat": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                      "steel",
+                                                      "aluminium"
+                                                    ]
+                                                  },
+                                                  "grade": {
+                                                    "type": "string",
+                                                    "minLength": 1,
+                                                    "maxLength": 40
+                                                  },
+                                                  "setBy": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                      "system",
+                                                      "person"
+                                                    ]
+                                                  }
+                                                },
+                                                "required": [
+                                                  "shape",
+                                                  "h",
+                                                  "b",
+                                                  "t",
+                                                  "kgM",
+                                                  "mat",
+                                                  "grade",
+                                                  "setBy"
+                                                ],
+                                                "additionalProperties": true
+                                              }
+                                            },
+                                            "required": [
+                                              "part",
+                                              "size"
+                                            ],
+                                            "additionalProperties": true
+                                          },
+                                          "maxItems": 1600
+                                        },
+                                        "feet": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "line": {
+                                                "type": "string"
+                                              },
+                                              "end": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "front",
+                                                  "middle",
+                                                  "back",
+                                                  "top"
+                                                ]
+                                              },
+                                              "mid": {
+                                                "type": "integer",
+                                                "minimum": 0,
+                                                "maximum": 9
+                                              },
+                                              "foot": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "kind": {
+                                                    "type": "string",
+                                                    "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                                  },
+                                                  "sizeMm": {},
+                                                  "anchorMm": {
+                                                    "type": "number",
+                                                    "minimum": 0,
+                                                    "maximum": 600
+                                                  },
+                                                  "plateMm": {},
+                                                  "bars": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                      "n": {
+                                                        "type": "integer",
+                                                        "minimum": 1,
+                                                        "maximum": 12
+                                                      },
+                                                      "dMm": {
+                                                        "type": "number",
+                                                        "minimum": 8,
+                                                        "maximum": 25
+                                                      },
+                                                      "deepMm": {
+                                                        "type": "number",
+                                                        "minimum": 50,
+                                                        "maximum": 400
+                                                      }
+                                                    },
+                                                    "required": [
+                                                      "n",
+                                                      "dMm",
+                                                      "deepMm"
+                                                    ],
+                                                    "additionalProperties": true
+                                                  },
+                                                  "aboveSoilMm": {
+                                                    "type": "number",
+                                                    "minimum": 0,
+                                                    "maximum": 500
+                                                  }
+                                                },
+                                                "required": [
+                                                  "kind",
+                                                  "sizeMm",
+                                                  "anchorMm",
+                                                  "plateMm"
+                                                ],
+                                                "additionalProperties": true
+                                              }
+                                            },
+                                            "required": [
+                                              "foot"
+                                            ],
+                                            "additionalProperties": true
+                                          },
+                                          "maxItems": 1600
+                                        },
+                                        "bolts": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "line": {
+                                                "type": "string"
+                                              },
+                                              "end": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "front",
+                                                  "middle",
+                                                  "back",
+                                                  "top"
+                                                ]
+                                              },
+                                              "mid": {
+                                                "type": "integer",
+                                                "minimum": 0,
+                                                "maximum": 9
+                                              },
+                                              "joint": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "leg_rafter",
+                                                  "rafter_purlin",
+                                                  "brace",
+                                                  "clamp",
+                                                  "panel_bolt",
+                                                  "bar_join",
+                                                  "anchor",
+                                                  "leg_plate"
+                                                ]
+                                              },
+                                              "bolt": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "d": {
+                                                    "type": "number"
+                                                  },
+                                                  "long": {
+                                                    "type": "number",
+                                                    "minimum": 10,
+                                                    "maximum": 400
+                                                  },
+                                                  "n": {
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 8
+                                                  },
+                                                  "finish": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                      "ss304",
+                                                      "hdg88"
+                                                    ]
+                                                  },
+                                                  "torqueNm": {
+                                                    "type": "number",
+                                                    "minimum": 1,
+                                                    "maximum": 400,
+                                                    "nullable": true
+                                                  },
+                                                  "rafterLong": {
+                                                    "type": "number",
+                                                    "minimum": 10,
+                                                    "maximum": 400
+                                                  }
+                                                },
+                                                "required": [
+                                                  "d",
+                                                  "long",
+                                                  "n",
+                                                  "finish",
+                                                  "torqueNm"
+                                                ],
+                                                "additionalProperties": true
+                                              }
+                                            },
+                                            "required": [
+                                              "joint",
+                                              "bolt"
+                                            ],
+                                            "additionalProperties": true
+                                          },
+                                          "maxItems": 1600
+                                        },
+                                        "braces": {
+                                          "oneOf": [
+                                            {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "at": {
+                                                    "type": "string"
+                                                  },
+                                                  "way": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                      "along",
+                                                      "across"
+                                                    ]
+                                                  },
+                                                  "on": {
+                                                    "type": "boolean"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "at",
+                                                  "way",
+                                                  "on"
+                                                ],
+                                                "additionalProperties": true
+                                              },
+                                              "maxItems": 1600
+                                            },
+                                            {
+                                              "type": "string",
+                                              "enum": [
+                                                "none",
+                                                "every"
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        "joins": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "purlin": {
+                                                "type": "string"
+                                              },
+                                              "at": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 600
+                                              }
+                                            },
+                                            "required": [
+                                              "purlin",
+                                              "at"
+                                            ],
+                                            "additionalProperties": true
+                                          },
+                                          "maxItems": 1600
+                                        },
+                                        "beams": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "from": {
+                                                "type": "string"
+                                              },
+                                              "to": {
+                                                "type": "string"
+                                              },
+                                              "end": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "front",
+                                                  "middle",
+                                                  "back",
+                                                  "top"
+                                                ]
+                                              },
+                                              "mid": {
+                                                "type": "integer",
+                                                "minimum": 0,
+                                                "maximum": 9
+                                              },
+                                              "size": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "shape": {
+                                                    "type": "string",
+                                                    "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                                  },
+                                                  "h": {
+                                                    "type": "number",
+                                                    "minimum": 10,
+                                                    "maximum": 400
+                                                  },
+                                                  "b": {
+                                                    "type": "number",
+                                                    "minimum": 10,
+                                                    "maximum": 400
+                                                  },
+                                                  "t": {
+                                                    "type": "number",
+                                                    "minimum": 0.5,
+                                                    "maximum": 20
+                                                  },
+                                                  "lip": {
+                                                    "type": "number",
+                                                    "minimum": 0,
+                                                    "maximum": 60
+                                                  },
+                                                  "kgM": {
+                                                    "type": "number",
+                                                    "minimum": 0.1,
+                                                    "maximum": 80
+                                                  },
+                                                  "mat": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                      "steel",
+                                                      "aluminium"
+                                                    ]
+                                                  },
+                                                  "grade": {
+                                                    "type": "string",
+                                                    "minLength": 1,
+                                                    "maxLength": 40
+                                                  },
+                                                  "setBy": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                      "system",
+                                                      "person"
+                                                    ]
+                                                  }
+                                                },
+                                                "required": [
+                                                  "shape",
+                                                  "h",
+                                                  "b",
+                                                  "t",
+                                                  "kgM",
+                                                  "mat",
+                                                  "grade",
+                                                  "setBy"
+                                                ],
+                                                "additionalProperties": true
+                                              }
+                                            },
+                                            "required": [
+                                              "from",
+                                              "to",
+                                              "end",
+                                              "size"
+                                            ],
+                                            "additionalProperties": true
+                                          },
+                                          "maxItems": 1600
+                                        },
+                                        "slides": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "line": {
+                                                "type": "string"
+                                              },
+                                              "front": {
+                                                "type": "number",
+                                                "minimum": -36,
+                                                "maximum": 36
+                                              },
+                                              "back": {
+                                                "type": "number",
+                                                "minimum": -36,
+                                                "maximum": 36
+                                              },
+                                              "mid": {
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "number",
+                                                  "minimum": -36,
+                                                  "maximum": 36
+                                                },
+                                                "maxItems": 10
+                                              }
+                                            },
+                                            "required": [
+                                              "line"
+                                            ],
+                                            "additionalProperties": true
+                                          },
+                                          "maxItems": 400
+                                        }
+                                      },
+                                      "additionalProperties": true
                                     },
                                     "was": {
                                       "type": "object",

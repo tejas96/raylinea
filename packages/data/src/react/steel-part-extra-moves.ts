@@ -31,14 +31,14 @@ export function steelPartExtraMoves(context: {
     context.commit((now) => make(now, source));
   };
   return {
-    braceAt: (table, line) =>
+    braceAt: ({ table, line, side }) =>
       change((now, { made }) => {
         const row = made?.rows[table];
         const lead = row?.rows[0];
         if (row === undefined || lead === undefined || line + 1 >= row.lines.length) return now;
         return steelBraceSet(
           now,
-          { row: lead, lines: row.lines, line, end: null, mid: 0 },
+          { row: lead, lines: row.lines, line, end: null, mid: 0, side },
           'along',
           true,
         );

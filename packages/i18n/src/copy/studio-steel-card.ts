@@ -1,3 +1,4 @@
+import type { TranslatedText } from '@raylinea/contracts';
 import type { SteelFramesPast, SteelLegsAre, SteelStormUnknown } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 
@@ -36,8 +37,11 @@ const OWN = {
 
 const CHANGE = {
   title: /*i18n*/ { id: 'Change the steel?' },
+  titleOn: /*i18n*/ { id: '{roof} · Change the steel?' },
   asNow: /*i18n*/ { id: 'As now' },
   asNowSaid: /*i18n*/ { id: 'Keep the steel as now: {kg}, {legs}' },
+  noneYet: /*i18n*/ { id: 'No steel yet' },
+  noneYetSaid: /*i18n*/ { id: 'As now: no steel yet' },
   legs: /*i18n*/ {
     id: '{count, plural, one {Change {from} to # leg} other {Change {from} to # legs}}',
   },
@@ -80,9 +84,14 @@ export function studioSteelCardWords(t: T) {
     ownsFailed: t(OWN.failed),
     change: {
       title: t(CHANGE.title),
+      /** One roof of several stands open: its name first. */
+      titleOn: (roof: TranslatedText) => t(CHANGE.titleOn, { roof }),
       asNow: t(CHANGE.asNow),
       /** A screen reader's *As now*: `kg` and `legs` already in the reader's words. */
       asNowSaid: (kg: string, legs: string) => t(CHANGE.asNowSaid, { kg, legs }),
+      /** *As now* on a roof that has no steel. */
+      noneYet: t(CHANGE.noneYet),
+      noneYetSaid: t(CHANGE.noneYetSaid),
       /** "Change 64 to 56 legs": `from` already in the reader's format. */
       legs: (from: string, count: number) => t(CHANGE.legs, { from, count }),
       now: t(CHANGE.now),

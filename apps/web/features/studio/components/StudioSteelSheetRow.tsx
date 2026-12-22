@@ -115,7 +115,7 @@ export function StudioSteelSheetRow({
               >
                 <ShellGlyph name="minus" size="md" />
               </IconButton>
-              <b>{purlins.n}</b>
+              <b>{own.purlinsEach(purlins.each)}</b>
               <IconButton
                 label={own.more}
                 variant="ghost"
@@ -126,7 +126,7 @@ export function StudioSteelSheetRow({
               </IconButton>
             </span>
           ) : (
-            <b className="hg-steel-hand-count">{purlins.n}</b>
+            <b className="hg-steel-hand-count">{own.purlinsEach(purlins.each)}</b>
           )}
         </div>
       )}

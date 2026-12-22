@@ -1,5 +1,5 @@
 import type { MinorUnits } from '../money/minor-units';
-import { formatCompact, isRenderableNumber, type Numberish } from './number';
+import { formatCompact, isRenderableNumber, type Numberish, numberFormatOf } from './number';
 import type { FormatPack } from './pack';
 
 /**
@@ -36,7 +36,7 @@ export function moneySymbol(
 ): string {
   if (pack.currencySymbol !== null) return pack.currencySymbol.trim();
   try {
-    const parts = new Intl.NumberFormat(pack.locale, {
+    const parts = numberFormatOf(pack.locale, {
       style: 'currency',
       currency: pack.currency,
     }).formatToParts(0);
@@ -62,7 +62,7 @@ export function formatMoney(pack: FormatPack, amount: Numberish, options?: Money
   const digits = options?.digits ?? pack.currencyFractionDigits;
   const fractionDigits = { minimumFractionDigits: digits, maximumFractionDigits: digits };
   if (pack.currencySymbol !== null) {
-    const number = new Intl.NumberFormat(pack.locale, fractionDigits);
+    const number = numberFormatOf(pack.locale, fractionDigits);
     const value = Number(amount);
     const body = number.format(Math.abs(value));
     // The sign leads the whole figure — `-₹45,000`, never `₹-45,000` — in the locale's own minus.
@@ -70,7 +70,7 @@ export function formatMoney(pack: FormatPack, amount: Numberish, options?: Money
     const sign = value < 0 ? signed.slice(0, signed.length - body.length) : '';
     return sign + attachSymbol(pack.currencySymbol, body, pack.symbolPosition);
   }
-  return new Intl.NumberFormat(pack.locale, {
+  return numberFormatOf(pack.locale, {
     style: 'currency',
     currency: pack.currency,
     ...fractionDigits,

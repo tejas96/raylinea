@@ -46,6 +46,9 @@ export interface SteelLine {
   readonly hand?: true;
 }
 
+/** How far each foot of a line slid along its rafter. */
+export type LineSlides = Pick<SteelLine, 'front' | 'back' | 'mid'>;
+
 /** Which part of a row a hand change names: a line and its end, or with no line the whole row. */
 export interface SteelOnLine {
   readonly line?: PartId;
@@ -56,19 +59,8 @@ export interface SteelOnLine {
 export const BRACE_WAYS = ['along', 'across'] as const;
 export type BraceWay = (typeof BRACE_WAYS)[number];
 
-/**
- * What a hand changed on a row. A row nobody changed has none: the maker works out its lines each
- * time. The first change of a part that stands on a line (a leg, its foot, a bolt, a brace) writes
- * ALL lines of that row down, each with an id that never changes; every other change names the id.
- * So a wider bay, a longer row or a split can never make a change jump to another leg, and a page
- * with no maker can still follow the row (`steel-follow.ts`).
- */
-export interface SteelHand {
-  /** This row's own "at most" and how far its bars pass the last leg; only while `lines` is absent. */
-  readonly spanM?: SetMetres;
-  readonly endM?: SetMetres;
-  /** In order along the row. */
-  readonly lines?: readonly SteelLine[];
+/** What a hand changed of a row's parts. A tent's second side may hold lists of its own (`SteelHand.far`). */
+export interface SteelHandLists {
   /** Each purlin's place up the panels, metres from the low edge. */
   readonly purlins?: readonly { readonly id: PartId; readonly at: number }[];
   readonly sizes?: readonly (SteelOnLine & {
@@ -95,12 +87,40 @@ export interface SteelHand {
     readonly mid?: number;
     readonly size: SteelSize;
   }[];
+}
+
+/** A side of a tent: the first, or the one that looks back. A plain row has only the first. */
+export type TentSide = 0 | 1;
+
+/**
+ * What a hand changed on a row. A row nobody changed has none: the maker works out its lines each
+ * time. The first change of a part that stands on a line (a leg, its foot, a bolt, a brace) writes
+ * ALL lines of that row down, each with an id that never changes; every other change names the id.
+ * So a wider bay, a longer row or a split can never make a change jump to another leg, and a page
+ * with no maker can still follow the row (`steel-follow.ts`).
+ */
+export interface SteelHand extends SteelHandLists {
+  /** This row's own "at most" and how far its bars pass the last leg; only while `lines` is absent. */
+  readonly spanM?: SetMetres;
+  readonly endM?: SetMetres;
+  /** In order along the row. */
+  readonly lines?: readonly SteelLine[];
   /** This row's own wind shield choice, when it differs from its frame's. */
   readonly shield?: boolean;
   /** The last id this row gave out: so one is never given twice. */
   readonly last?: PartId;
   /** Sag rods, in the bay that starts at this line. */
   readonly rods?: readonly PartId[];
+  /**
+   * A tent's second side, once a person changed one side alone: its own lists, and how far each of its
+   * feet slid. It reads these and none of the hand's, so an empty one says that side has no change.
+   * Absent: both sides read the hand. Read and written through `steel-hand-side.ts` alone.
+   */
+  readonly far?: SteelHandLists & {
+    readonly slides?: readonly (Pick<SteelLine, 'front' | 'back' | 'mid'> & {
+      readonly line: PartId;
+    })[];
+  };
   /** The row as it was when the hand changed it. */
   readonly was: { readonly across: number; readonly way: PanelRow['way']; readonly up: number };
 }

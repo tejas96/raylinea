@@ -1,7 +1,8 @@
 'use client';
+import { steelWindTyping } from '@raylinea/data/react';
 import {
-  KMH_PER_MS,
   type MeasurementSystem,
+  STEEL_LIMIT_TYPED,
   STEEL_NAME_MAX,
   STEEL_SIGNER_NUMBER_MAX,
   type SteelLimits,
@@ -11,7 +12,6 @@ import { useTranslate } from '@raylinea/i18n/react';
 import { type CalendarValue, DatePicker, Input, NumberField, Select } from '@raylinea/ui';
 import { FrameField, NUMBER_LIMITS, type NumberLimit, type Typing } from './StudioSteelFrameField';
 import { FrameLengthInput } from './StudioSteelFrameLength';
-import { kmhShown } from './weather-units';
 
 /**
  * The fields of a company frame's form (`T-M05-005`, `E21`, `E37`): who signed, and every limit its
@@ -21,29 +21,24 @@ import { kmhShown } from './weather-units';
 /** The limits that are lengths: typed in the reader's m or ft, as the steel's own lengths are. */
 type LengthLimit = Exclude<NumberLimit, 'tiltDeg' | 'windMs'>;
 const isLength = (key: NumberLimit): key is LengthLimit => key !== 'tiltDeg' && key !== 'windMs';
-/** What a length's field takes, in metres: a panel, a row's low edge, its legs apart, the house. */
-const LENGTH_RANGE: Readonly<
-  Record<LengthLimit, { readonly least: number; readonly most: number }>
-> = {
-  panelLongM: { least: 0.5, most: 3 },
-  lowM: { least: 0.05, most: 8 },
-  spanM: { least: 0.5, most: 8 },
-  houseM: { least: 1, most: 300 },
-};
 /** Degrees and km/h: whole numbers, each with its unit. */
 const UNIT = { tiltDeg: '°', windMs: 'km/h' } as const;
-const MOST = { tiltDeg: 60, windMs: 400 } as const;
+const MOST = {
+  tiltDeg: STEEL_LIMIT_TYPED.tiltDeg.max,
+  windMs: steelWindTyping.shown(STEEL_LIMIT_TYPED.windMs.max),
+} as const;
 
 /** A limit as its field shows it: wind in km/h, the rest as named. */
 function shownOf(limits: SteelLimits, key: NumberLimit): number | undefined {
   const value = key === 'windMs' ? limits.windMs : limits[key];
   if (value === null || value === undefined) return undefined;
-  return key === 'windMs' ? kmhShown(value) : value;
+  return key === 'windMs' ? steelWindTyping.shown(value) : value;
 }
 
 /** The limits with one changed; `null` clears it, as its source names none. */
 function limitSet(limits: SteelLimits, key: NumberLimit, value: number | null): SteelLimits {
-  if (key === 'windMs') return { ...limits, windMs: value === null ? null : value / KMH_PER_MS };
+  if (key === 'windMs')
+    return { ...limits, windMs: value === null ? null : steelWindTyping.read(value) };
   const { [key]: _was, ...rest } = limits;
   return value === null ? rest : { ...rest, [key]: value };
 }
@@ -84,7 +79,7 @@ export function LimitFields({
               <FrameLengthInput
                 label={said.field(key)}
                 metres={value}
-                {...LENGTH_RANGE[key]}
+                range={STEEL_LIMIT_TYPED[key]}
                 units={units}
                 words={words}
                 onSet={set}

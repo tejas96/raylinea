@@ -3,8 +3,8 @@ import type { SteelBuildView, SteelViewMoves } from '@raylinea/data/react';
 import type { MeasurementSystem } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { IconButton, ShellGlyph, useFormat } from '@raylinea/ui';
-import type { Ref } from 'react';
-import { countOf } from './StudioSteelParts';
+import { type Ref, useEffect, useRef } from 'react';
+import { PartLine, PartRow } from './StudioSteelParts';
 
 type BuildWords = StudioCanvasWords['steel']['views']['build'];
 type Format = ReturnType<typeof useFormat>;
@@ -42,60 +42,6 @@ function useBuildLines(build: SteelBuildView, words: StudioCanvasWords): string[
 }
 
 /**
- * The counts of a step: each part it puts up, as Parts counts it — the part the step is named by with
- * its count and size alone, any other by its name too — the panels, and each bolt as it is bought.
- */
-function BuildCounts({
-  build,
-  words,
-  units,
-}: {
-  build: SteelBuildView;
-  words: StudioCanvasWords;
-  units: MeasurementSystem;
-}) {
-  const format = useFormat();
-  const { parts } = words.steel;
-  const own = words.steel.views.build;
-  return (
-    <span className="hg-steel-build-counts">
-      {build.parts.map((line) => (
-        <span key={`${line.part}|${line.size ?? ''}`} className="hg-steel-build-count">
-          <ShellGlyph name="steps" size="sm" tone="current" />
-          <b>{countOf(line, format, parts, units)}</b>
-          {line.own ? null : <span>{parts.part(line.part)}</span>}
-          {line.size === null ? null : <span className="hg-steel-part-size">{line.size}</span>}
-        </span>
-      ))}
-      {build.panels === null ? null : (
-        <span className="hg-steel-build-count">
-          <ShellGlyph name="steps" size="sm" tone="current" />
-          {own.panels(build.panels)}
-        </span>
-      )}
-      {build.bolts.map((one) => (
-        <span key={one.bolt} className="hg-steel-build-count">
-          <ShellGlyph name="wrench" size="sm" tone="current" />
-          {own.bolts(one.n, one.bolt)}
-        </span>
-      ))}
-      {build.washers.map((one) => (
-        <span key={`washer|${one.size}`} className="hg-steel-build-count">
-          <ShellGlyph name="nut" size="sm" tone="current" />
-          {own.washers(one.n, one.size)}
-        </span>
-      ))}
-      {build.sleeves.map((one) => (
-        <span key={`sleeve|${one.size}`} className="hg-steel-build-count">
-          <ShellGlyph name="nut" size="sm" tone="current" />
-          {own.sleeves(one.n, one.size)}
-        </span>
-      ))}
-    </span>
-  );
-}
-
-/**
  * How it is built (`T-M05-005`, `P06`): the order of work as steps on the 3D, each lighting its own
  * parts in the studio blue over the steps done, the camera on every table whole. It counts each part as
  * Parts does, says what a person does, the days the blocks cure, and the torque of each bolt it
@@ -116,10 +62,17 @@ export function StudioSteelBuild({
   onBack: () => void;
   footRef: Ref<HTMLElement> | null;
 }) {
+  const format = useFormat();
   const own = words.steel.views.build;
   const lines = useBuildLines(build, words);
   const { playing } = build;
   const last = build.at >= build.of - 1;
+  // Each step reads from its first line, however far the one before was scrolled.
+  const page = useRef<HTMLDivElement>(null);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a new step is what asks
+  useEffect(() => {
+    page.current?.scrollTo(0, 0);
+  }, [build.step]);
   return (
     <section
       ref={footRef}
@@ -127,7 +80,7 @@ export function StudioSteelBuild({
       data-part="steel-build"
       aria-label={own.title}
     >
-      <div className="hg-panels-page">
+      <div ref={page} className="hg-panels-page">
         <div className="hg-panels-head">
           <span className="hg-steel-build-head" aria-live="polite">
             <span className="hg-steel-build-of">{own.of(build.at + 1, build.of)}</span>
@@ -143,7 +96,17 @@ export function StudioSteelBuild({
             <span key={at} className="hg-steel-build-step" data-done={at <= build.at} />
           ))}
         </span>
-        <BuildCounts build={build} words={words} units={units} />
+        <ul className="hg-steel-parts">
+          {build.parts.map((line) => (
+            <PartRow
+              key={`${line.part}|${line.size ?? ''}`}
+              {...{ line, units, words: words.steel.parts }}
+            />
+          ))}
+          {build.panels === null ? null : (
+            <PartLine name={own.step('panels')} size={null} count={format.number(build.panels)} />
+          )}
+        </ul>
         {lines.map((line) => (
           <p key={line} className="hg-panels-line">
             {line}

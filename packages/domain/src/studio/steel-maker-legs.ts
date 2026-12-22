@@ -101,14 +101,11 @@ function legTop(
   head: V3,
   at: { readonly line: number; readonly end: number; readonly notes: SteelNote[] },
 ) {
-  const way = barWayOf(run);
+  const { bolt, leg, rafter, thickMm } = given;
   const slot = run.ask.frame.slots.legMm;
-  const cleat = legCleatOf(
-    given.bolt,
-    slot,
-    { rafterMm: given.rafter.h, legDeepMm: given.leg.h, thickMm: given.thickMm },
-    way[2],
-    run.joints,
+  const [, , rise] = barWayOf(run);
+  const cleat = pieces.once(['leg_cleat', bolt, leg, rafter, thickMm, slot, rise], () =>
+    legCleatOf(bolt, slot, { rafterMm: rafter.h, legDeepMm: leg.h, thickMm }, rise, run.joints),
   );
   const lowest = cleat.legDrops.at(-1) ?? cleat.topDrop;
   const clear = head[2] - lowest - (CLEAR_BOLTS * given.bolt.d) / MM_PER_M;
@@ -138,11 +135,19 @@ function cleatPlate(
   const place = { line: at.line, end: at.end };
   // The bolts stand where the plate lies: on the leg's back, in the rafter web's plane.
   const face = plus3(at.head, times3(open, -sizeB(given.leg) / 2));
-  const paths = cleatPathsOf({ ...given, plateMm: given.thickMm, slots: run.ask.frame.slots });
-  const inLeg = pieces.boltKey(boltMadeOf(given.bolt, [paths.leg], 1, joints));
-  // A length a person chose before the two sides were apart is both sides' least, as it was then.
-  const inRafter = pieces.boltKey(
-    boltMadeOf(given.bolt, [paths.rafter], 1, joints, rafterLongOf(given.bolt)),
+  const { bolt, leg, rafter, thickMm } = given;
+  const { slots } = run.ask.frame;
+  const { inLeg, inRafter, plate } = pieces.once(
+    ['leg_plate', cleat, bolt, leg, rafter, thickMm, slots],
+    () => {
+      const paths = cleatPathsOf({ leg, rafter, plateMm: thickMm, slots });
+      return {
+        inLeg: pieces.boltKey(boltMadeOf(bolt, [paths.leg], 1, joints)),
+        // A length a person chose before the two sides were apart is both sides' least, as it was then.
+        inRafter: pieces.boltKey(boltMadeOf(bolt, [paths.rafter], 1, joints, rafterLongOf(bolt))),
+        plate: pieces.plateKey({ mm: cleat.mm, holes: cleat.holes }),
+      };
+    },
   );
   for (const drop of cleat.legDrops)
     pieces.spot('bolt', raised3(face, -drop), open, way, {
@@ -160,7 +165,7 @@ function cleatPlate(
   const middle = raised3(plus3(face, times3(flat3(way), cleat.middle.along)), -cleat.middle.drop);
   pieces.spot('leg_cleat', plus3(middle, times3(open, -thick / 2)), open, UP, {
     ...place,
-    key: pieces.plateKey({ mm: cleat.mm, holes: cleat.holes }),
+    key: plate,
     long: cleat.mm[1] / MM_PER_M,
   });
 }

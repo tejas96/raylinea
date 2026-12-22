@@ -85,6 +85,9 @@ export interface TileShown {
   readonly waits: boolean;
 }
 
+/** The roof stands with no steel: *As now* there names no frame and weighs nothing. */
+const noSteelOf = ({ frame, figures }: TileShown): boolean => frame === null && figures.kg === 0;
+
 /**
  * A tile's body, one for every tile: its picture, its name, then why it stands grey, that it could not
  * be made, or its kilos and what holds it; `more` after them (its honest word, its tags).
@@ -114,6 +117,8 @@ export function TileBody({
       </span>
     );
   } else if (shown.off !== null) line = <span className="hg-steel-tile-says">{shown.off}</span>;
+  else if (noSteelOf(shown))
+    line = <TileLine kg={false} holds={words.card.change.noneYet} coming={coming} before={false} />;
   else if (shown.waits)
     line = holds === null ? null : <span className="hg-steel-tile-line">{holds}</span>;
   return (
@@ -140,7 +145,9 @@ type Spoken = (kg: string, holds: string | null) => string;
  */
 export function useTileSaid(words: Words) {
   const kgSaid = useKgSaid();
-  return ({ name, figures, frame, spoken }: TileShown & { spoken?: Spoken }): string => {
+  return (shown: TileShown & { spoken?: Spoken }): string => {
+    const { name, figures, frame, spoken } = shown;
+    if (noSteelOf(shown)) return words.card.change.noneYetSaid;
     const kg = kgSaid(figures.kg);
     if (kg === null || kg === false || figures.made === 'coming') return name;
     const holds = holdsWord(figures, frame, words);

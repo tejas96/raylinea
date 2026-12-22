@@ -1,6 +1,7 @@
 import {
   type BeamOf,
   type BraceWay,
+  handOnSide,
   type LineAt,
   type PanelRow,
   type PurlinsAt,
@@ -8,6 +9,8 @@ import {
   type SteelFrame,
   type SteelHand,
   type SteelPick,
+  type TentSide,
+  tentSideOf,
 } from '@raylinea/domain';
 import {
   barCodeOf,
@@ -35,12 +38,6 @@ import type { RowsSource } from './steel-rows-of';
  * What a picked part that is no leg offers, and what its acts change (`T-M05-005`): a purlin's place up the panels, a brace's bay or line, a long bar's join along the
  * row, a beam's two lines. Each is read off the steel the maker made, so it names the part on screen.
  */
-
-/** The coldest night and the hottest air of the place, °C, where its weather says them. */
-export interface HeatC {
-  readonly lowC: number;
-  readonly highC: number;
-}
 
 const RAFTER = barCodeOf('rafter');
 const PURLIN = barCodeOf('purlin');
@@ -150,6 +147,8 @@ interface Picked {
   readonly at: number;
   readonly row: PanelRow;
   readonly frame: SteelFrame;
+  /** The side of a tent it stands on, and the row's hand as that side reads it. */
+  readonly side: TentSide;
   readonly hand: SteelHand | undefined;
   readonly lines: readonly number[];
 }
@@ -159,12 +158,10 @@ const upOf = (up: { readonly from: V3; readonly u: V3 } | null, point: V3) =>
   up === null ? 0 : dot3(minus3(point, up.from), up.u);
 
 /**
- * A purlin, or a long bar's join on one: the purlin's place among its side's, and its joins. A tent's
- * two sides lay their purlins at the same places up their own slopes.
+ * A purlin, or a long bar's join on one: the purlin's place among its side's, and its joins.
  */
 function purlinTarget(picked: Picked, join: boolean): PartTarget | null {
-  const { made, pick, at, row, frame, hand } = picked;
-  const side = (join ? made.spots.tentSide[at] : made.bars.tentSide[at]) ?? 0;
+  const { made, pick, at, row, frame, side, hand } = picked;
   const found = purlinGroupsOf(made, pick.row, side);
   const places = purlinsOfRow(picked.source, row, frame, hand?.purlins);
   if (found === null || places === null || places.length !== found.groups.length) return null;
@@ -177,7 +174,7 @@ function purlinTarget(picked: Picked, join: boolean): PartTarget | null {
     0,
   );
   const bars = groups[index]?.bars ?? [];
-  const purlins = { row: row.id, places };
+  const purlins = { row: row.id, places, side };
   if (!join) {
     const lengths = bars.map((bar) => made.bars.long[bar] as number);
     const up = ways.up?.u ?? ([0, 0, 1] as V3);
@@ -202,11 +199,10 @@ function joinTarget(
     readonly point: V3;
   },
 ): PartTarget | null {
-  const { made, pick, at, frame, lines } = picked;
+  const { made, pick, at, frame, side, lines } = picked;
   const { ways, bars } = on;
   const table = made.rows[pick.row];
   const joins: number[] = [];
-  const side = made.spots.tentSide[at];
   for (let i = table?.spots[0] ?? 0; i < (table?.spots[1] ?? 0); i++) {
     if (made.spots.kind[i] !== SPLICE || made.spots.tentSide[i] !== side) continue;
     const spot = pointOf(made.spots.at, i);
@@ -226,24 +222,19 @@ function joinTarget(
   };
 }
 
-/** A brace: along the bay it stands in, or front to back on its line. */
+/** A brace: along its bay, or front to back on its line; `null` where the frame's own plan places it. */
 function braceTarget(picked: Picked, kind: 'cross' | 'brace' | 'knee'): PartTarget | null {
   const { made, pick, at, lines } = picked;
+  if (made.rows[pick.row]?.handLines !== true) return null;
   const ways = waysOf(made, pick.row);
   const dir = flat3(minus3(pointOf(made.bars.to, at), pointOf(made.bars.from, at)));
   const runsAlong = ways !== null && Math.abs(dot3(dir, ways.way)) > Math.SQRT1_2;
   const way: BraceWay = kind === 'brace' || (kind === 'knee' && runsAlong) ? 'along' : 'across';
   const x = ways === null ? null : ways.alongOf(middleOf(made, at));
-  const line =
-    pick.line ??
-    (x === null
-      ? null
-      : Math.max(
-          0,
-          lines.findLastIndex((each) => each <= x),
-        ));
+  const before = lines.findLastIndex((each) => x !== null && each <= x);
+  const line = pick.line ?? (x === null ? null : Math.max(0, before));
   if (line === null) return null;
-  const place = { row: picked.row.id, lines, line, end: null, mid: 0 };
+  const place = { row: picked.row.id, lines, line, end: null, mid: 0, side: picked.side };
   return { kind: 'brace', at: place, way, bays: Math.max(0, lines.length - 1) };
 }
 
@@ -255,8 +246,7 @@ const lineNear = (lines: readonly number[], x: number): number =>
   );
 
 /**
- * A beam: the hand's beam it is, by the two lines its ends stand at and the leg end it hangs from, on
- * its own side — a tent's two sides each carry a hand's beam, so a count of the row's beams names none.
+ * A beam: the hand's beam it is, by the two lines its ends stand at and the leg end it hangs from.
  */
 function beamTarget(picked: Picked): PartTarget | null {
   const { made, pick, at } = picked;
@@ -269,7 +259,7 @@ function beamTarget(picked: Picked): PartTarget | null {
   );
   const far = (p: V3) => Math.hypot(p[0] - from[0], p[1] - from[1]);
   const leg = legsOf(made, table)
-    .filter((one) => one.line === a && one.side === made.bars.tentSide[at])
+    .filter((one) => one.line === a && one.side === picked.side)
     .sort((p, q) => far(p.top) - far(q.top))[0];
   const end = leg === undefined ? null : legEndOf(leg.end);
   const pair = [a, b].map((line) => (line === undefined ? null : table.ids[line]));
@@ -282,7 +272,8 @@ function beamTarget(picked: Picked): PartTarget | null {
       (one.end !== 'middle' || (one.mid ?? 0) === end.mid),
   );
   const ids = table.ids.filter((id) => id !== null);
-  return beam === undefined ? null : { kind: 'beam', row: picked.row.id, beam, ids };
+  if (beam === undefined) return null;
+  return { kind: 'beam', row: picked.row.id, beam: { ...beam, side: picked.side }, ids };
 }
 
 /** What a picked part's acts change; `null` for a part with no act of these. */
@@ -294,7 +285,9 @@ export function partTargetOf(source: RowsSource, pick: SteelPick): PartTarget | 
   const row = document.panels?.rows.find((one) => one.id === own?.own.row);
   const lines = made.rows[pick.row]?.lines;
   if (at === null || own === null || row === undefined || lines === undefined) return null;
-  const picked = { source, made, pick, at, row, frame: own.frame, hand: own.own.hand, lines };
+  const side = tentSideOf((pick.part === 'bar' ? made.bars : made.spots).tentSide[at]);
+  const hand = own.own.hand && handOnSide(own.own.hand, side);
+  const picked = { source, made, pick, at, row, frame: own.frame, side, hand, lines };
   if (pick.part === 'spot')
     return made.spots.kind[at] === SPLICE ? purlinTarget(picked, true) : null;
   const kind = barKindOf(made.bars.kind[at] as number);

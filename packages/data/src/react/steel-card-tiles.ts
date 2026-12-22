@@ -7,6 +7,7 @@ import {
   lineBlocked,
   offerAgainstRules,
   offerWaits,
+  type RoofLineKey,
   type SteelMarketFacts,
   type StudioDocument,
   type StudioSteel,
@@ -43,7 +44,7 @@ import { type SteelFigures, shownOf } from './steel-shown';
 
 /** What the card's tiles are worked out from. */
 export interface CardTilesInput {
-  readonly picks: Readonly<Record<string, CardFrame>>;
+  readonly picks: Readonly<Record<RoofLineKey, CardFrame>>;
   readonly offers: ReadonlyMap<SteelKey, StudioSteel>;
   readonly figures: ReadonlyMap<SteelKey, SteelFigures | null>;
   /** The steels the maker could not make, by key: said as such, never as still coming. */
@@ -238,7 +239,7 @@ export function lightestKeyOf(
 /** Over steel that stands, the change with the lead that weighs least among the open line's tiles. */
 export function changeWeighed(
   change: SteelChangeMade | null,
-  line: string | undefined,
+  line: RoofLineKey | undefined,
   lightest: SteelLightest | null,
 ): SteelChangeView | null {
   if (change === null) return null;

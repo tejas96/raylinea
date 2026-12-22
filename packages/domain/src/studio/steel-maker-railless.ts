@@ -292,7 +292,7 @@ export function raillessSteel(
   if (off !== null) {
     // A point with no rib: the row stands on rails until a slide lands every point.
     const railed = rails(pieces, site, ask, roof);
-    return { ...railed, notes: [...notes, off, { kind: 'rails_instead' }, ...railed.notes] };
+    return { ...railed, notes: [...notes, off, ...railed.notes] };
   }
   const how = {
     spot: bracket.spot,

@@ -33,6 +33,24 @@ export const STEEL_BAR_KINDS = [
 ] as const;
 export type SteelBarKind = (typeof STEEL_BAR_KINDS)[number];
 
+/**
+ * The bars the panels or the whole table lie along, by their code: every frame has some, and from far they
+ * alone say there is steel, so a site too big to draw whole shows these on every table (`STEEL_DRAW`).
+ */
+const LYING: readonly SteelBarKind[] = [
+  'purlin',
+  'long',
+  'rail',
+  'base',
+  'roof_rail',
+  'short_rail',
+  'under_rail',
+  'cable',
+];
+export const STEEL_LYING_BARS: ReadonlySet<number> = new Set(
+  LYING.map((kind) => STEEL_BAR_KINDS.indexOf(kind)),
+);
+
 export const STEEL_PART_GROUPS = ['steel', 'buy', 'feet', 'fixings', 'more', 'civil'] as const;
 export type SteelPartGroup = (typeof STEEL_PART_GROUPS)[number];
 

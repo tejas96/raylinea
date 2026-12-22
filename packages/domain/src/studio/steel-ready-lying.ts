@@ -9,6 +9,7 @@ import {
   type RoofFrame,
   type Seen,
 } from './steel-ready-words';
+import { RAILLESS_START } from './steel-roof-frames';
 
 /**
  * The frames a row lying on its roof is offered (`T-M05-005`), by the roof's material: rails on
@@ -18,13 +19,13 @@ import {
  * and the roof itself bring.
  */
 
-/** A rail-less bracket takes ribs up to this wide, a sheet this thick (S-5!'s Protea Bracket). */
-const RIB_MOST_MM = 76;
-const SHEET_LEAST_MM = 0.5;
+/** A rail-less bracket takes ribs up to this wide, a sheet this thick: its frame's own start. */
+const RIB_MOST_MM = RAILLESS_START.ribMostMm.value;
+const SHEET_LEAST_MM = RAILLESS_START.sheetLeastMm.value;
 /** A membrane takes rails on posts past this slope. */
-const MEMBRANE_RAILS_DEG = 5;
+export const MEMBRANE_RAILS_DEG = 5;
 /** A side steeper than this asks the rail maker. */
-const ASK_MAKER_DEG = 60;
+export const ASK_MAKER_DEG = 60;
 
 const lie = (ready: RoofFrame, more: Parameters<typeof offer>[2] = {}) =>
   offer(ready, 'flat_on', more);

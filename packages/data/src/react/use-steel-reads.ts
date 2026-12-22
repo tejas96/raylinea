@@ -2,7 +2,7 @@
 import { type StudioSteel, steelSame } from '@raylinea/domain';
 import type { SteelAnswer, SteelAsk } from '@raylinea/domain/studio-kernel';
 import { useContext, useEffect, useInsertionEffect, useMemo, useRef, useState } from 'react';
-import { SiteReaderContext, type SiteSteelReader } from './site-readers';
+import { SiteReaderContext, type SiteReaders, type SiteSteelReader } from './site-readers';
 
 /** One steel to make, by the name its answer is read under. */
 export interface SteelRead<Key extends string> {
@@ -35,6 +35,17 @@ export interface SteelReads<Key extends string> {
    * name that shares another's ask is not: only what a name showed before may stand on it again.
    */
   readonly named: ReadonlyMap<Key, SteelAnswer>;
+  /** The rows in sight of the first steel asked, made before the rest; `null` once every row is in. */
+  readonly near: SteelNear<Key> | null;
+}
+
+/**
+ * The rows in sight of one steel, made ahead of the rest: for the 3D's eye alone. It is half a site, so
+ * it stands apart from every answer: no number, no pick and no list ever reads it.
+ */
+export interface SteelNear<Key extends string> {
+  readonly key: Key;
+  readonly made: SteelAnswer['made'];
 }
 
 /** An ask sent and not answered yet. */
@@ -57,7 +68,11 @@ interface Got<Key extends string> {
   readonly answers: ReadonlyMap<Key, SteelGot>;
   /** The answers of the lists before `of`, newest first. */
   readonly kept: readonly Kept<Key>[];
+  readonly near: SteelNear<Key> | null;
 }
+
+/** A design of more rows than this has the ones in sight made first, this many at most. */
+const NEAR_ROWS = 40;
 
 /** Two steels compared once: the card asks the same pairs again on every answer that comes. */
 const compared = new WeakMap<StudioSteel, WeakMap<StudioSteel, boolean>>();
@@ -155,6 +170,18 @@ function namedOf<Key extends string>(
 }
 
 /**
+ * The rows in sight of a big design's steel, sent ahead of its every row. `null` on a small design, with
+ * no row in sight, passed by a newer one, or failed: the ask of every row says how it went.
+ */
+async function nearMadeOf(readers: SiteReaders, ask: SteelAsk) {
+  if ((ask.document.panels?.rows.length ?? 0) <= NEAR_ROWS) return null;
+  const rows = readers.rowsInSight?.(NEAR_ROWS) ?? [];
+  if (rows.length === 0) return null;
+  const answer = await readers.steel({ ...ask, rows });
+  return answer === null || 'failed' in answer ? null : answer.made;
+}
+
+/**
  * The steels asked, made in the worker one after the other (`T-M05-005`): the first first — the
  * picked frame, or the design's own steel — so its numbers stand while the others still come. The
  * lane passes by an ask that waits behind a newer one of its kind, so each goes once the one before
@@ -164,9 +191,13 @@ export function useSteelReads<Key extends string>(
   reads: readonly SteelRead<Key>[] | null,
   /** A new number asks the same steels again (*Try again*). */
   tries: number,
+  /** Whether a picture waits for the first steel: a big design's rows in sight are then made first. */
+  drawn: boolean,
 ): SteelReads<Key> {
   const readers = useContext(SiteReaderContext);
-  const [stored, setGot] = useState<Got<Key>>({ of: null, tries, answers: new Map(), kept: [] });
+  const [stored, setGot] = useState<Got<Key>>({
+    ...{ of: null, tries, answers: new Map(), kept: [], near: null },
+  });
   const out = useRef<Out[]>([]);
   // The answers in so far, for an ask made before: a steel made ahead (the first card's, on the Panels
   // step) or by an earlier list is never made twice.
@@ -176,6 +207,9 @@ export function useSteelReads<Key extends string>(
   });
   // A new try asks the same steels again.
   useEffect(() => {
+    // The rows in sight of a steel no longer asked first stand no more.
+    const lead = reads?.[0]?.key;
+    setGot((was) => (was.near === null || was.near.key === lead ? was : { ...was, near: null }));
     if (reads === null || reads.length === 0) return;
     let current = true;
     const answers = new Map<Key, SteelGot>();
@@ -190,17 +224,27 @@ export function useSteelReads<Key extends string>(
     };
     // The same steel already being made for an older list answers this one too: a list made anew with
     // equal steels never waits for its first answer twice.
+    const madeBefore = (one: SteelAsk) =>
+      done.current.tries !== tries
+        ? undefined
+        : [...keptOf(done.current), ...done.current.kept].find((each) => sameAsk(each.ask, one));
     const answerFor = async (one: SteelAsk) => {
-      const made = [...keptOf(done.current), ...done.current.kept].find((each) =>
-        sameAsk(each.ask, one),
-      );
-      if (made !== undefined && done.current.tries === tries) return made.got;
+      const made = madeBefore(one);
+      if (made !== undefined) return made.got;
       const same = out.current.find((each) => sameAsk(each.ask, one));
       if (same === undefined) return ask(one);
       const answer = await same.answer;
       // That ask was passed by a newer one of another asker: this list asks it for itself.
       return answer === null && current ? ask(one) : answer;
     };
+    const [first] = reads;
+    if (drawn && first !== undefined && madeBefore(first.ask) === undefined) {
+      const { key } = first;
+      void nearMadeOf(readers, first.ask).then((made) => {
+        if (made !== null && current && !answers.has(key))
+          setGot((was) => ({ ...was, near: { key, made } }));
+      });
+    }
     void (async () => {
       for (const read of reads) {
         const answer = await answerFor(read.ask);
@@ -216,18 +260,20 @@ export function useSteelReads<Key extends string>(
           tries,
           answers: now,
           kept: was.of === reads && was.tries === tries ? was.kept : keptFor(was, reads),
+          // Every row of a steel is in: the ones in sight of an ask of it before stand no more.
+          near: was.near?.key === read.key ? null : was.near,
         }));
       }
     })();
     return () => {
       current = false;
     };
-  }, [reads, readers, tries]);
+  }, [reads, readers, tries, drawn]);
   // A new try asks the failed steels again: from the press on they are coming, never failed.
   const got = useMemo(() => (stored.tries === tries ? stored : retried(stored)), [stored, tries]);
   const older = useMemo(() => olderOf(reads, got), [reads, got]);
   const named = useMemo(() => namedOf(reads, got), [reads, got]);
   // The answers of an older list stand, marked so, while the newer one's are made; `older` says, for
   // each name asked now, what earlier asks gave it and whether that was the same steel.
-  return { answers: got.answers, fresh: got.of === reads, older, named };
+  return { answers: got.answers, fresh: got.of === reads, older, named, near: got.near };
 }

@@ -149,27 +149,19 @@ export interface SteelPlanView {
   readonly tapped: GroundPoint | null;
 }
 
-/** A part a step of how it is built puts up, as Parts lists it. */
-export interface SteelBuildPart extends SteelPartLine {
-  /** The part the step is named by: its name is the step's title, so its line says only count and size. */
-  readonly own: boolean;
-}
-
 /** One step of how the steel is built. */
 export interface SteelBuildView {
   readonly step: SteelBuildStep;
   /** Its place among the steps this roof has, from 0. */
   readonly at: number;
   readonly of: number;
-  /** Each part it puts up, one line for each size, counted as Parts counts it; the step's own part first. */
-  readonly parts: readonly SteelBuildPart[];
+  /**
+   * Each part it puts up, one line for each size, counted as Parts counts it: the step's own part first,
+   * then the bolts it puts in, their square plate washers and their crush sleeves, as they are bought.
+   */
+  readonly parts: readonly SteelPartLine[];
   /** The panels' step: how many panels; `null` for every other step. */
   readonly panels: number | null;
-  /** The bolts it puts in, one line for each bolt as it is bought, however many joints take it. */
-  readonly bolts: readonly { readonly bolt: string; readonly n: number }[];
-  /** The square plate washers and the crush sleeves its bolts take, one line for each as it is bought. */
-  readonly washers: readonly { readonly size: string; readonly n: number }[];
-  readonly sleeves: readonly { readonly size: string; readonly n: number }[];
   /** The rafters' step, with legs on slots: their height rests on the clamp of their bolts alone. */
   readonly slotted: boolean;
   /** The legs' step: each welded tube leg's vent and drain hole before the zinc, mm, and how many legs. */

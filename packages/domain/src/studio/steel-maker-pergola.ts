@@ -298,13 +298,13 @@ export function pergolaSteel(
   pergolaRods(join, run.beamsAt, purlinsAt, -sizeH(purlin) / 2);
   if (plan.lead !== leadOf(ask)) return { ...NOTHING, notes };
   leadSteel(pieces, site, ask, { plan, stations, purlin, leg, notes, purlinsAt, join });
+  // Its posts stand where the pergola's plan puts them: a hand's leg lines move none of them.
   return {
+    ...NOTHING,
     lines: stations,
     ids: stations.map(() => null),
     spans: stations.slice(1).map((x, i) => x - (stations[i] as number)),
     legs: 2 * stations.length,
-    // Its posts stand where the pergola's plan puts them: a hand's leg lines move none of them.
-    handLines: false,
     notes,
   };
 }

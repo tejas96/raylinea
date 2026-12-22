@@ -1,4 +1,4 @@
-import type { ScreenPoint, SteelPick } from '@raylinea/domain';
+import { type ScreenPoint, type SteelPick, type TentSide, tentSideOf } from '@raylinea/domain';
 import { legEndCode, legEndOf, NO_LINE, spotCodeOf } from '@raylinea/domain/studio-kernel';
 import type { SteelPartsDrawn, WholeList } from './steel-drawn';
 import type { SteelScreenOf } from './studio-pointing';
@@ -67,6 +67,12 @@ export function steelPartAt(made: SteelPartsDrawn, pick: SteelPick): number | nu
     left -= 1;
   }
   return null;
+}
+
+/** The side of a tent a picked part stands on. */
+export function pickSideOf(made: SteelPartsDrawn, pick: SteelPick): TentSide {
+  const at = steelPartAt(made, pick);
+  return tentSideOf(at === null ? 0 : (pick.part === 'bar' ? made.bars : made.spots).tentSide[at]);
 }
 
 /**

@@ -7,6 +7,7 @@ import {
   type SteelHand,
   type SteelLine,
   type SteelOnLine,
+  type TentSide,
 } from './steel';
 import { toMm } from './steel-edit';
 import {
@@ -35,6 +36,40 @@ export const LEG_NUDGE_M = 0.05;
 export const LEG_NUDGE_FINE_M = 0.01;
 
 /**
+ * A line changed by the hand that places it, on one side of a tent or on both (`null`). The maker lets a
+ * line a hand placed stand, so what it slid the line onto a column stub is written down first, on both
+ * sides: no foot moves but the one asked. The same design where the change gives `null`.
+ */
+function linePlaced(
+  document: StudioDocument,
+  laid: SteelRowLines,
+  index: number,
+  side: TentSide | null,
+  change: (line: SteelLine, hand: Written) => SteelLine | null,
+): StudioDocument {
+  const own = laid.stubbed[index] ?? null;
+  const onLine = (now: StudioDocument, on: TentSide | null, make: typeof change) =>
+    linesChanged(
+      now,
+      laid,
+      (hand) => {
+        const line = lineIn(hand, laid, index);
+        const next = line === undefined ? null : make(line, hand);
+        return next === null
+          ? null
+          : { ...hand, lines: hand.lines.map((one) => (one === line ? next : one)) };
+      },
+      on,
+    );
+  const held =
+    own === null
+      ? document
+      : onLine(document, null, (line) => (line.hand === true ? null : { ...line, ...own }));
+  const next = onLine(held, side, change);
+  return next === held ? document : next;
+}
+
+/**
  * A line pulled along the row: both its legs and its rafter go. It stops short of its
  * neighbours, so lines keep their order.
  */
@@ -44,16 +79,12 @@ export function steelLineMoved(
   index: number,
   byM: number,
 ): StudioDocument {
-  return linesChanged(document, laid, (hand) => {
-    const line = lineIn(hand, laid, index);
-    if (line === undefined) return null;
+  return linePlaced(document, laid, index, null, (line, hand) => {
     const at = hand.lines.indexOf(line);
     const low = (hand.lines[at - 1]?.at ?? -Infinity) + LINE_GAP_LEAST_M;
     const high = (hand.lines[at + 1]?.at ?? Infinity) - LINE_GAP_LEAST_M;
     const to = toMm(Math.min(high, Math.max(low, Math.max(0, line.at + byM))));
-    if (to === line.at) return null;
-    const moved: SteelLine = { ...line, at: to, hand: true };
-    return { ...hand, lines: hand.lines.map((one) => (one === line ? moved : one)) };
+    return to === line.at ? null : { ...line, at: to, hand: true };
   });
 }
 
@@ -93,13 +124,11 @@ export function steelFootSlid(
   byM: number,
 ): StudioDocument {
   if (leg.end === 'top') return document;
-  return linesChanged(document, laid, (hand) => {
-    const line = lineIn(hand, laid, leg.line);
-    if (line === undefined) return null;
+  return linePlaced(document, laid, leg.line, leg.side, (line) => {
     const slide = toMm(footSlideOf(line, leg.end, leg.mid) + byM);
-    if (slide === footSlideOf(line, leg.end, leg.mid)) return null;
-    const moved = slid(line, leg.end, leg.mid, slide);
-    return { ...hand, lines: hand.lines.map((one) => (one === line ? moved : one)) };
+    return slide === footSlideOf(line, leg.end, leg.mid)
+      ? null
+      : slid(line, leg.end, leg.mid, slide);
   });
 }
 
@@ -167,6 +196,7 @@ export function steelLineAdded(
       const kept = from === undefined ? hand : withCopies(hand, from.id, id);
       return { ...kept, lines: linesSorted([...hand.lines, line]), last: id };
     },
+    null,
     refused,
   );
   return full ? null : next;
@@ -197,14 +227,14 @@ export function steelLineTakenOut(
   laid: SteelRowLines,
   index: number,
 ): StudioDocument {
-  return linesChanged(document, laid, (hand) => {
+  const outOf = (hand: Written): SteelHand | null => {
     const line = lineIn(hand, laid, index);
     if (line === undefined) return null;
     const { id } = line;
     const braces = Array.isArray(hand.braces)
       ? hand.braces.filter((one) => one.at !== id)
       : hand.braces;
-    const next: SteelHand = {
+    return {
       ...hand,
       lines: hand.lines.filter((one) => one !== line),
       ...(hand.sizes && { sizes: hand.sizes.filter((one) => one.line !== id) }),
@@ -214,6 +244,6 @@ export function steelLineTakenOut(
       ...(hand.beams && { beams: hand.beams.filter((one) => one.from !== id && one.to !== id) }),
       ...(hand.rods && { rods: hand.rods.filter((one) => one !== id) }),
     };
-    return next;
-  });
+  };
+  return linesChanged(document, laid, outOf, null);
 }

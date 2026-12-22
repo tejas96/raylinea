@@ -1,8 +1,10 @@
 import {
   feetAndInches,
+  kmhOf,
   LENGTH_STEP,
   lengthTypedOf,
   type MeasurementSystem,
+  msOfKmh,
   type SteelRange,
 } from '@raylinea/domain';
 import type { SteelLengthView } from './steel-sizes-view';
@@ -55,3 +57,6 @@ export function steelLengthIn(
     max: Math.min(reader.max, Math.max(usual.max, metres)),
   };
 }
+
+/** A frame's wind as its line and its field say it, in whole km/h, and as typed back into m/s. */
+export const steelWindTyping = { shown: kmhOf, read: msOfKmh } as const;

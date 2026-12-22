@@ -54,9 +54,12 @@ export interface SteelRowSheetView {
   /** What the spacing makes: how many pairs of legs, and how far apart; `null` while it is made. */
   readonly apart: { readonly pairs: number; readonly apartM: number } | null;
   readonly end: SteelLengthView;
-  /** Purlins under each panel, and whether one fewer or one more may stand; `null` for a row with none. */
+  /**
+   * Purlins under each panel, both counts where a tent's sides differ, and whether one fewer or one more
+   * may stand; `null` for a row with none.
+   */
   readonly purlins: {
-    readonly n: SteelPurlinCount;
+    readonly each: readonly SteelPurlinCount[];
     readonly fewer: boolean;
     readonly more: boolean;
   } | null;

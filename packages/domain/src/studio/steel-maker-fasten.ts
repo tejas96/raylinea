@@ -119,15 +119,17 @@ export function cleatOf(
   on: { readonly under: SteelSize; readonly held: SteelSize; readonly slot: boolean },
 ): { readonly key: SizeKey; readonly bolt: BoltKey; readonly angle: SteelSize } | null {
   const slot = on.slot ? run.ask.frame.slots.cleatMm : null;
-  const angle = cleatAngleOf(on.held, { d: given.d, slot }, run.sections, run.joints);
-  if (angle === null) return null;
-  const cleat = flatPly(angle.t);
-  const seat: BoltPath = { plies: [cleat, plyOf(on.under, on.under.h)] };
-  const holds: BoltPath = { plies: [cleat, plyOf(on.held, on.held.b)] };
-  const held = slot === null ? holds : { ...holds, slot };
-  // One path a bolt: the first half through the bar it stands on, the rest through the held bar.
-  const seated = Math.ceil(given.n / 2);
-  const paths = Array.from({ length: given.n }, (_, i) => (i < seated ? seat : held));
-  const bolt = pieces.boltKey(boltMadeOf(given, paths, given.n, run.joints));
-  return { key: pieces.sizeKey(angle), bolt, angle };
+  return pieces.once(['bar_cleat', given, on.under, on.held, slot], () => {
+    const angle = cleatAngleOf(on.held, { d: given.d, slot }, run.sections, run.joints);
+    if (angle === null) return null;
+    const cleat = flatPly(angle.t);
+    const seat: BoltPath = { plies: [cleat, plyOf(on.under, on.under.h)] };
+    const holds: BoltPath = { plies: [cleat, plyOf(on.held, on.held.b)] };
+    const held = slot === null ? holds : { ...holds, slot };
+    // One path a bolt: the first half through the bar it stands on, the rest through the held bar.
+    const seated = Math.ceil(given.n / 2);
+    const paths = Array.from({ length: given.n }, (_, i) => (i < seated ? seat : held));
+    const bolt = pieces.boltKey(boltMadeOf(given, paths, given.n, run.joints));
+    return { key: pieces.sizeKey(angle), bolt, angle };
+  });
 }

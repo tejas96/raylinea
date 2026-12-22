@@ -6,6 +6,7 @@ import {
   cardLinesOf,
   type FormatPack,
   type RoofFacts,
+  type RoofLineKey,
   type SteelTiedWhy,
   type StudioDocument,
   type StudioSteel,
@@ -59,7 +60,7 @@ export interface SteelCardOffered {
   /** The company frames picked, among those that suit their line. */
   readonly owned: readonly CardOwn[];
   /** Each line's frame as the steel is made: over steel that stands, its frame now until one is picked. */
-  readonly picks: Readonly<Record<string, CardFrame>>;
+  readonly picks: Readonly<Record<RoofLineKey, CardFrame>>;
   /** Over steel that stands, *As now* and *Fewer legs*; `null` on the first card. */
   readonly leads: CardLeads | null;
   /** `CardLeads.repeats`; none on the first card. */
