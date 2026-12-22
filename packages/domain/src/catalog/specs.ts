@@ -1,107 +1,55 @@
 import { z } from 'zod';
+import type {
+  BatteryPort,
+  BatterySpec,
+  Clearance,
+  InverterSpec,
+  MicroInverterSpec,
+  MpptWindow,
+  OptimiserSpec,
+  SmallInputs,
+} from '../studio/device-sheets';
 import {
+  BACKUP_SWITCHES,
   BATTERY_CHEMISTRIES,
-  type BatteryChemistry,
-  type ComponentKind,
-  PANEL_TECHNOLOGIES,
-  type PanelTechnology,
-} from './vocabulary';
+  BATTERY_SIDES,
+  INVERTER_SORTS,
+  OPTIMISER_JOBS,
+  SURGE_TYPES,
+  YES_NO,
+} from '../studio/device-sheets';
+import { fieldOrders } from './spec-orders';
+import type { CatalogSpec, PanelSpec, SpecPath } from './spec-shapes';
+import { type ComponentKind, PANEL_TECHNOLOGIES } from './vocabulary';
 
 /**
- * The spec envelope each kind of catalog item carries, and the gates that refuse a physically
- * impossible one at the write, so it never reaches a picker (MS4-13, MS4-23). Ported from the POC's
- * `panels.ts`, `inverters.ts`, `batteries.ts` and `catalog.test.ts`.
- *
- * An envelope holds specs only. A price is the tenant's dated rate entry, never a spec (MS4-13,
- * MS4-23); a certification is its own row (M01-34); stock state is the item's, not the datasheet's.
- * The envelope carries its own `kind`, so a stored spec is read whole without its row.
+ * The gates that refuse a physically impossible spec at the write, so it never reaches a picker
+ * (MS4-13, MS4-23). Ported from the POC's `panels.ts`, `inverters.ts`, `batteries.ts` and
+ * `catalog.test.ts`. The shapes themselves are `spec-shapes.ts`'s.
  */
-
-export interface PanelSpec {
-  readonly kind: 'panel';
-  /** Nameplate power at standard test conditions. */
-  readonly watt: number;
-  readonly technology: PanelTechnology;
-  readonly lengthMm: number;
-  readonly widthMm: number;
-  readonly vocV: number;
-  readonly vmpV: number;
-  readonly iscA: number;
-  readonly impA: number;
-  /** %/°C, negative for every real module; string sizing's cold-morning Voc depends on it. */
-  readonly tempCoeffVocPct: number;
-  /** %/°C. Optional: without it string sizing labels its window estimated, never borrows Voc's. */
-  readonly tempCoeffPmaxPct?: number;
-  /** Rear output as a share of the front. Absent means the module makes no power from its back. */
-  readonly bifacialityPct?: number;
-  readonly warrantyYears?: number;
-  readonly weightKg?: number;
-}
-
-export interface MpptWindow {
-  readonly count: number;
-  readonly minV: number;
-  readonly maxV: number;
-  readonly maxCurrentA: number;
-  readonly stringsPerMppt: number;
-}
-
-export interface InverterSpec {
-  readonly kind: 'inverter';
-  readonly acKw: number;
-  readonly phases: 1 | 3;
-  readonly mppt: MpptWindow;
-  readonly maxDcV: number;
-  readonly efficiencyPct: number;
-  readonly warrantyYears?: number;
-}
-
-export interface BatterySpec {
-  readonly kind: 'battery';
-  /** The energy a customer can cycle — never the nameplate, which lead-acid sells at twice this. */
-  readonly usableKwh: number;
-  readonly nominalV: number;
-  readonly chemistry: BatteryChemistry;
-  /** Continuous charge and discharge power. */
-  readonly powerKw: number;
-  readonly cycleLife: number;
-  readonly warrantyYears?: number;
-  readonly widthMm: number;
-  readonly depthMm: number;
-  readonly heightMm: number;
-  readonly weightKg: number;
-}
-
-/**
- * Nameplate power and warranty only: v1 has no MLPE electrical model (M05's recorded non-goal),
- * so nothing reads more. A field added later is optional, or every stored row stops parsing.
- */
-export interface MicroInverterSpec {
-  readonly kind: 'micro_inverter';
-  readonly ratedAcW: number;
-  readonly warrantyYears?: number;
-}
-
-export interface OptimiserSpec {
-  readonly kind: 'optimiser';
-  readonly ratedInputW: number;
-  readonly warrantyYears?: number;
-}
-
-/** One envelope per kind: a kind added to `COMPONENT_KINDS` fails to compile here until it has one. */
-interface CatalogSpecs {
-  readonly panel: PanelSpec;
-  readonly inverter: InverterSpec;
-  readonly battery: BatterySpec;
-  readonly micro_inverter: MicroInverterSpec;
-  readonly optimiser: OptimiserSpec;
-}
-export type CatalogSpec = CatalogSpecs[ComponentKind];
 
 const positive = z.number().finite().positive();
 const negative = z.number().finite().negative();
 const count = z.number().int().positive();
 const warrantyYears = positive.optional();
+const some = positive.optional();
+const someCount = count.optional();
+const phases = z.union([z.literal(1), z.literal(3)]);
+const yesNo = z.enum(YES_NO).optional();
+/** As long as a brand or a model may be. */
+const NAMES_MAX = 120;
+const worksWith = z.string().trim().min(1).max(NAMES_MAX).optional();
+const clearance = z
+  .object({
+    aboveMm: some,
+    belowMm: some,
+    sideMm: some,
+    frontMm: some,
+  } satisfies Gates<Clearance>)
+  .optional();
+
+/** Every fact of a shape has its gate: one the shape gained and nobody read would be dropped here. */
+type Gates<Shape> = Readonly<Record<keyof Shape, z.ZodTypeAny>>;
 
 // Unknown keys are dropped, never refused: a spec newer code wrote must still read on a machine
 // the release has not reached yet.
@@ -120,23 +68,61 @@ const PANEL_ENVELOPE = z.object({
   bifacialityPct: positive.max(100).optional(),
   warrantyYears,
   weightKg: positive.optional(),
-});
+  maxSystemV: some,
+  maxFuseA: some,
+} satisfies Gates<PanelSpec>);
 
 const INVERTER_ENVELOPE = z.object({
   kind: z.literal('inverter'),
   acKw: positive,
-  phases: z.union([z.literal(1), z.literal(3)]),
+  phases,
   mppt: z.object({
     count,
     minV: positive,
     maxV: positive,
     maxCurrentA: positive,
     stringsPerMppt: count,
-  }),
+    maxShortCircuitA: some,
+  } satisfies Gates<MpptWindow>),
   maxDcV: positive,
   efficiencyPct: positive.lt(100),
   warrantyYears,
-});
+  sort: z.enum(INVERTER_SORTS).optional(),
+  smallInputs: z
+    .object({
+      count,
+      stringsPerMppt: count,
+      maxCurrentA: positive,
+      maxShortCircuitA: some,
+    } satisfies Gates<SmallInputs>)
+    .optional(),
+  startV: some,
+  fullPowerMinV: some,
+  fullPowerMaxV: some,
+  maxPanelKw: some,
+  maxAcA: some,
+  acV: some,
+  dcSwitch: yesNo,
+  surgeDc: z.enum(SURGE_TYPES).optional(),
+  surgeAc: z.enum(SURGE_TYPES).optional(),
+  battery: z
+    .object({
+      minV: positive,
+      maxV: positive,
+      maxA: some,
+      maxKw: some,
+    } satisfies Gates<BatteryPort>)
+    .optional(),
+  backupKw: some,
+  sideBySideBackup: yesNo,
+  clearance,
+  widthMm: some,
+  heightMm: some,
+  depthMm: some,
+  weightKg: some,
+  ip: someCount,
+  outdoor: yesNo,
+} satisfies Gates<InverterSpec>);
 
 const BATTERY_ENVELOPE = z.object({
   kind: z.literal('battery'),
@@ -150,65 +136,55 @@ const BATTERY_ENVELOPE = z.object({
   depthMm: positive,
   heightMm: positive,
   weightKg: positive,
-});
+  minV: some,
+  maxV: some,
+  maxModules: someCount,
+  side: z.enum(BATTERY_SIDES).optional(),
+  phases: phases.optional(),
+  worksWith,
+  backupSwitch: z.enum(BACKUP_SWITCHES).optional(),
+  maxSolarKw: some,
+  maxA: some,
+  dcBreaker: yesNo,
+  ip: someCount,
+  outdoor: yesNo,
+  clearance,
+} satisfies Gates<BatterySpec>);
 
 const MICRO_INVERTER_ENVELOPE = z.object({
   kind: z.literal('micro_inverter'),
   ratedAcW: positive,
   warrantyYears,
-});
+  phases: phases.optional(),
+  panels: someCount,
+  minPanelW: some,
+  maxPanelW: some,
+  minV: some,
+  maxV: some,
+  maxDcV: some,
+  maxDcA: some,
+  maxShortCircuitA: some,
+  maxAcA: some,
+  acV: some,
+  maxOnLine: someCount,
+} satisfies Gates<MicroInverterSpec>);
 
 const OPTIMISER_ENVELOPE = z.object({
   kind: z.literal('optimiser'),
   ratedInputW: positive,
   warrantyYears,
-});
-
-/**
- * A gate between two fields, filed on the one that must be the larger: it `exceeds` the other, or
- * is `atLeast` it, where an equal value passes.
- */
-interface FieldOrder {
-  readonly field: readonly string[];
-  readonly rule: 'exceeds' | 'atLeast';
-  readonly than: readonly string[];
-  readonly holds: boolean;
-}
-
-function fieldOrders(spec: CatalogSpec): readonly FieldOrder[] {
-  switch (spec.kind) {
-    case 'panel':
-      return [
-        {
-          field: ['lengthMm'],
-          rule: 'exceeds',
-          than: ['widthMm'],
-          holds: spec.lengthMm > spec.widthMm,
-        },
-        { field: ['vocV'], rule: 'exceeds', than: ['vmpV'], holds: spec.vocV > spec.vmpV },
-        { field: ['iscA'], rule: 'exceeds', than: ['impA'], holds: spec.iscA > spec.impA },
-      ];
-    case 'inverter':
-      return [
-        {
-          field: ['mppt', 'maxV'],
-          rule: 'exceeds',
-          than: ['mppt', 'minV'],
-          holds: spec.mppt.maxV > spec.mppt.minV,
-        },
-        {
-          field: ['maxDcV'],
-          rule: 'atLeast',
-          than: ['mppt', 'maxV'],
-          holds: spec.maxDcV >= spec.mppt.maxV,
-        },
-      ];
-    case 'battery':
-    case 'micro_inverter':
-    case 'optimiser':
-      return [];
-  }
-}
+  does: z.enum(OPTIMISER_JOBS).optional(),
+  panels: someCount,
+  minV: some,
+  maxV: some,
+  maxA: some,
+  worksWith,
+  everyPanel: yesNo,
+  fixedV: some,
+  minInString: someCount,
+  maxInString: someCount,
+  maxStringKw: some,
+} satisfies Gates<OptimiserSpec>);
 
 /**
  * Every kind's envelope as one schema, discriminated by `kind`, so a form, a route and a stored read
@@ -225,12 +201,12 @@ export const catalogSpecSchema: z.ZodType<CatalogSpec, z.ZodTypeDef, unknown> = 
     OPTIMISER_ENVELOPE,
   ])
   .superRefine((spec, ctx) => {
-    for (const order of fieldOrders(spec)) {
-      if (order.holds) continue;
+    for (const gate of fieldOrders(spec)) {
+      if (gate.holds) continue;
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        path: [...order.field],
-        params: { [order.rule]: order.than.join('.') },
+        path: gate.field.split('.'),
+        params: { [gate.rule]: gate.than },
       });
     }
   });
@@ -241,9 +217,13 @@ export const catalogSpecSchema: z.ZodType<CatalogSpec, z.ZodTypeDef, unknown> = 
  * from the envelopes above, so a field added to one is importable the day it lands.
  */
 export interface SpecField {
-  readonly path: string;
+  readonly path: SpecPath;
   readonly required: boolean;
   readonly values: readonly (string | number)[] | null;
+  /** One line of words, as printed; every other open field is a number. */
+  readonly text: boolean;
+  /** A count: no part of one. */
+  readonly whole: boolean;
 }
 
 function fieldsOf(shape: z.ZodRawShape, prefix: string, required: boolean): SpecField[] {
@@ -251,15 +231,18 @@ function fieldsOf(shape: z.ZodRawShape, prefix: string, required: boolean): Spec
     if (key === 'kind') return [];
     const optional = schema instanceof z.ZodOptional;
     const inner: z.ZodTypeAny = optional ? schema.unwrap() : schema;
-    const path = `${prefix}${key}`;
-    if (inner instanceof z.ZodObject) return fieldsOf(inner.shape, `${path}.`, !optional);
+    if (inner instanceof z.ZodObject) return fieldsOf(inner.shape, `${key}.`, !optional);
+    // The envelopes are held to the shapes (`Gates`), so their keys are the shapes' own.
+    const path = `${prefix}${key}` as SpecPath;
     const values =
       inner instanceof z.ZodEnum
         ? (inner.options as readonly string[])
         : inner instanceof z.ZodUnion
           ? (inner.options as readonly z.ZodLiteral<number>[]).map((option) => option.value)
           : null;
-    return [{ path, required: required && !optional, values }];
+    const text = inner instanceof z.ZodString;
+    const whole = inner instanceof z.ZodNumber && inner.isInt;
+    return [{ path, required: required && !optional, values, text, whole }];
   });
 }
 
@@ -270,6 +253,12 @@ export const SPEC_FIELDS: Readonly<Record<ComponentKind, readonly SpecField[]>> 
   micro_inverter: fieldsOf(MICRO_INVERTER_ENVELOPE.shape, '', true),
   optimiser: fieldsOf(OPTIMISER_ENVELOPE.shape, '', true),
 };
+
+/** The field a path from outside names — a failure's, a file's — or `null` where no fact has it. */
+export function specFieldNamed(path: string): SpecField | null {
+  const fields = Object.values(SPEC_FIELDS).flat();
+  return fields.find((field) => field.path === path) ?? null;
+}
 
 export type SpecParse =
   | { readonly ok: true; readonly spec: CatalogSpec }
@@ -282,4 +271,23 @@ export function parseCatalogSpec(raw: unknown): SpecParse {
   if (parsed.success) return { ok: true, spec: parsed.data };
   const fields = parsed.error.issues.map((issue) => issue.path.join('.'));
   return { ok: false, failedFields: [...new Set(fields)] };
+}
+
+const isGroup = (value: unknown): value is Readonly<Record<string, unknown>> =>
+  typeof value === 'object' && value !== null;
+
+/**
+ * A spec sent again over the stored one: a fact it does not name keeps its stored value, inside a
+ * group too. An app drops each fact it does not know as it reads, so an older one that sends an item
+ * back would otherwise wipe the newer facts (`T-M05-006`). Refused where the two together break a gate.
+ */
+export function specKeeping(stored: CatalogSpec, sent: CatalogSpec): SpecParse {
+  const both: Record<string, unknown> = { ...stored, ...sent };
+  for (const [key, was] of Object.entries(stored)) {
+    const now = both[key];
+    if (isGroup(was) && isGroup(now)) both[key] = { ...was, ...now };
+  }
+  const parsed = parseCatalogSpec(both);
+  // As merged, never as parsed: a fact newer than this machine stays too.
+  return parsed.ok ? { ok: true, spec: both as unknown as CatalogSpec } : parsed;
 }

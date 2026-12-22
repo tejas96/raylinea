@@ -22,6 +22,7 @@ import {
   type ShownPicture,
   type StudioDocument,
   straightDownShown,
+  wiringRulesOf,
   withRiders,
 } from '@raylinea/domain';
 import { onlineManager, useQuery } from '@tanstack/react-query';
@@ -305,6 +306,7 @@ export function useStudioDocument(designId: string, ready: boolean, formats: For
   // The roof facts the studio reads its roofs' heights with, and a read is placed with: read when it
   // lands, never a reason to read it again.
   const facts = useMemo(() => roofFactsOf(formats), [formats]);
+  const wiringRules = useMemo(() => wiringRulesOf(formats), [formats]);
   const factsNow = useRef(facts);
   useInsertionEffect(() => {
     factsNow.current = facts;
@@ -318,5 +320,5 @@ export function useStudioDocument(designId: string, ready: boolean, formats: For
     setHistory(historyOf(objectPlacesAfter(read, aligned, factsNow.current)));
     queue.start(stored.version);
   }, [stored, queue, setHistory]);
-  return { documentQuery, ...sky, history, latest, setHistory, saving, queue, facts };
+  return { documentQuery, ...sky, history, latest, setHistory, saving, queue, facts, wiringRules };
 }

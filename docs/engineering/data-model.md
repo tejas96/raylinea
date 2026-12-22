@@ -346,7 +346,7 @@ A relationship appears once, in the domain of its child (reference-holding) enti
 | market_pack_version | supplies pinned rules to | design | 1:N | yes | Packs versioned, never removed (F1-11); PRD silent otherwise | F8-14 |
 | design | pins | design_picture | 1:N | no | Immutable once pinned, kept with the design. A design drawn on Google's picture or a blank grid has none | M04-10, M04-53, DOC07.map-tile-pinned |
 | design_picture | is imagery reference of (V2 — when M04 lands) | survey_version | 1:N | no | Optional forward reference: a survey version REFERENCES the design's picture instead of owning it. Required? = no, so it never gates V1 — a picture with no survey behind it is the normal V1 case, and a survey version with no picture is legal | M04-10 |
-| catalog_item | is selected component of (panel / one inverter model + count 1–10 / battery / MLPE role fields) | design | 1:N | no | One inverter model per design; discontinued/out-of-stock flags in design; nothing silently swaps; archived refs never break | — |
+| catalog_item | is selected component of (panels / inverters / batteries / small inverters and optimisers) | design | 1:N | no | Any number of inverters, and more than one model, in one design (owner, 2026-12-22, `T-M05-006`); each model's facts are copied in; discontinued/out-of-stock flags in design; nothing silently swaps; archived refs never break | — |
 | design | derives (re-emitted, not stored) | bom_line | 1:N | yes | Re-derived on every emit; excluded lines kept visible priced zero, never deleted | — |
 | design | receives (append-only) | design_signoff | 1:N | yes | Append-only — never deleted or rewritten (F8-26/27) | — |
 | design_signoff | return carries | signoff_comment | 1:N | yes | PRD silent; ≥1 comment required per return, zero-comment returns refused | — |
@@ -1016,6 +1016,14 @@ the frame as `jsonb` (its limits inside it, once), its name, a `version` a chang
 signed it, their number, the day and the member who typed them (all or none, never blank, `0079`), and
 `archived_at` — never deleted. A design copies a frame whole, so nothing done to the row moves a design
 that took it. The steel's price is the price book's one `per_kg_steel` rate of a version.
+The wiring is the document's optional `wiring` key (`T-M05-006`): the models of its inverters, batteries,
+small inverters and optimisers with the facts the maker used copied in, each box with its place, and each
+string as runs of panels by the row's id and the panels' numbers in it. An id is given once (`lastBox`,
+`lastString`), so a deleted string's id never comes back (a person reads its place in the list, 1 to n). The
+cable's way, the fuses, the breakers and the earth are worked out each time and never stored; only what a
+person changed is: a bent cable or its size (`bends`), a moved board (`boards`), a moved earth pit (`pits`).
+What stands on the ground keeps its own place on each picture (`shiftBy`). Every act on a row brings the strings along in the same change (`packages/domain/src/studio/wiring-follow.ts`), whichever step
+it comes from. The rules it is checked by are market facts (`pack.formats.wiring`).
 
 ### 4.8 Proposals, sales execution & voice
 

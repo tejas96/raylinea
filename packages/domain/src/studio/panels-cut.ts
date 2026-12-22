@@ -6,8 +6,11 @@ import { type PanelSize, panelSizeOf, panelsIn, type RowGround, rowLayOf } from 
 import { rowsWithout } from './panel-rows-cut';
 import type { PanelRow, StudioPanels } from './panels';
 import { PANEL_ROWS_MAX, panelsOf } from './panels-edit';
+import { type RowChange, rowPiecesOf } from './row-pieces';
 import { objectKindOf, type SiteObject } from './site-objects';
-import { type RowPiece, rowPiecesOf, steelSplit } from './steel-follow';
+import { steelSplit } from './steel-follow';
+import { wiringSplit } from './wiring-follow';
+import type { WiringRules } from './wiring-lengths';
 
 /**
  * Panels that no longer fit (`T-M05-004`, S28, G12): the roof or a thing changed after they were
@@ -113,23 +116,17 @@ export type GroundUnderRow = (row: PanelRow) => RowGround;
 
 const NO_SIZE: PanelSize = { alongM: 1, upM: 1 };
 
-/** A row *Take out* cut, and the pieces it left. */
-interface RowCut {
-  readonly parent: PanelRow;
-  readonly pieces: readonly RowPiece[];
-}
-
 /** The rows with the panels that no longer fit taken out; a row cut in two becomes two. */
 function rowsAfterCut(
   panels: StudioPanels,
   faults: readonly PanelFault[],
   groundUnder: GroundUnderRow,
   newId: () => string,
-): { readonly rows: readonly PanelRow[]; readonly cuts: readonly RowCut[] } {
+): { readonly rows: readonly PanelRow[]; readonly cuts: readonly RowChange[] } {
   const gone = new Map<string, Set<number>>();
   for (const { row, cell } of faults) gone.set(row, (gone.get(row) ?? new Set()).add(cell));
   const kinds = new Map(panels.kinds.map((kind) => [kind.id, kind]));
-  const cuts: RowCut[] = [];
+  const cuts: RowChange[] = [];
   const rows = panels.rows.flatMap((row): readonly PanelRow[] => {
     const cells = gone.get(row.id);
     if (cells === undefined) return [row];
@@ -149,25 +146,35 @@ function rowsAfterCut(
 /**
  * *Take out 2*: the design without the panels that no longer fit, and with `more` in their place
  * (*Place 2 elsewhere*); `null` past the most rows a design holds, or a pergola over them. Each piece
- * of a row keeps the steel that stands on it (`steel-follow.ts`).
+ * of a row keeps the steel that stands on it (`steel-follow.ts`) and its panels' strings
+ * (`wiring-follow.ts`).
  */
 export function panelsTakenOut(
   document: StudioDocument,
   faults: readonly PanelFault[],
   groundUnder: GroundUnderRow,
   newId: () => string,
+  rules: WiringRules,
   more: readonly PanelRow[] = [],
 ): StudioDocument | null {
   const panels = panelsOf(document);
   const cut = rowsAfterCut(panels, faults, groundUnder, newId);
   const rows = [...cut.rows, ...more];
   if (rows.length > PANEL_ROWS_MAX) return null;
-  const taken: StudioDocument = { ...document, panels: { ...panels, rows } };
+  const taken = wiringSplit({ ...document, panels: { ...panels, rows } }, cut.cuts, rules);
   return cut.cuts.reduce<StudioDocument | null>(
     (at, { parent, pieces }) => (at === null ? null : steelSplit(at, parent, pieces)),
     taken,
   );
 }
+
+/** The rows that stay once *Take out* took its panels, before anyone said yes to it. */
+export const rowsTakenOut = (
+  document: StudioDocument,
+  faults: readonly PanelFault[],
+  groundUnder: GroundUnderRow,
+  newId: () => string,
+): readonly PanelRow[] => rowsAfterCut(panelsOf(document), faults, groundUnder, newId).rows;
 
 /** How many panels *Take out* takes: both sides of a tent go together. */
 export function takenOutCount(

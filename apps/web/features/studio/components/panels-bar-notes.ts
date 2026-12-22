@@ -1,0 +1,61 @@
+import { type BarFacts, type BarView, message } from './bar-view';
+import { panelName } from './panel-name';
+
+/** What the Panels step says over the canvas (`T-M05-004`), here or in another step. */
+export function panelNotes({ studio, words }: BarFacts): BarView[] {
+  const notes: BarView[] = [];
+  // A change here left placed panels with no place: said here, and answered in their own step.
+  const { cutNote, cutCount, moves: panels } = studio.panels;
+  if (cutNote) {
+    notes.push(
+      message('panels-cut', {
+        tone: 'warning',
+        line: words.panel.cutTitle(cutCount),
+        act: { label: words.panel.cutLook, onPress: panels.comeBack },
+        onClose: panels.cutSeen,
+        fades: false,
+      }),
+    );
+  }
+  // Why the row in hand went no further, and the one way to have it there all the same.
+  const { row, rowMoves } = studio.panels;
+  const stop = row?.stop ?? null;
+  const many = (row?.rows ?? 0) > 1;
+  if (stop !== null) {
+    notes.push(
+      message('row-stop', {
+        tone: 'warning',
+        line: words.panel.rowStop(stop.why, stop.kind, stop.opens, many),
+        ...(stop.raises
+          ? { act: { label: words.panel.rowRaise, onPress: rowMoves.raiseOver } }
+          : {}),
+        onClose: rowMoves.stopSeen,
+      }),
+    );
+  }
+  // It stays where it was put: what it does to the customer's hot water is said once.
+  if (row?.shadesHeater === true) {
+    notes.push(message('row-heater', { tone: 'warning', line: words.panel.rowShadesHeater(many) }));
+  }
+  return notes;
+}
+
+/**
+ * The catalog moved on since this design took its copy: said once, and taken over on a yes alone. It
+ * stands until it is answered.
+ */
+export function panelNews({ studio, words, format }: BarFacts): BarView[] {
+  const { news, moves } = studio.panels;
+  if (news === null || studio.step !== 'panels') return [];
+  return [
+    message('panels-news', {
+      tone: 'warning',
+      line: words.panel.news(news.what, panelName(format, news.brand, news.watt)),
+      ...(news.what === 'numbers'
+        ? { act: { label: words.panel.newsUse, onPress: moves.useNews } }
+        : {}),
+      onClose: moves.newsSeen,
+      fades: false,
+    }),
+  ];
+}

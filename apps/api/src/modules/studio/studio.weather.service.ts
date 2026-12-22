@@ -13,7 +13,6 @@ import { codeFacts } from './internal/weather-code-facts';
 import {
   type Answered,
   gustFact,
-  heatFact,
   quakesFact,
   rainDayFact,
   type StationKept,
@@ -21,6 +20,8 @@ import {
   stationsNear,
   windRoseFact,
 } from './internal/weather-facts';
+import { type HeatRead, heatFact, heatReadOf, stationsNamed } from './internal/weather-heat';
+import { type KeptHeights, stationHeightOf } from './internal/weather-heights';
 import { cyclonesNear, cyclonesSince, seaFrom, stormCellsRound } from './internal/weather-near';
 import {
   dayOf,
@@ -94,8 +95,6 @@ export class StudioWeatherService {
     const tables = codeFactTablesOf((await this.settings.packOf(reader.tenantId)).market);
     const place = pin === null ? null : placeOf(pin);
     const kept = place === null ? [] : await this.keptAt(place);
-    const askingOutside = place !== null && this.asks(reader.actorId, place, kept, now);
-
     const rose = kept.find((row) => row.answer.fact === 'wind_rose');
     const quakes = kept.find((row) => row.answer.fact === 'quakes');
     const stations: StationKept[] = kept.flatMap(({ answer, at }) =>
@@ -104,6 +103,9 @@ export class StudioWeatherService {
     const unread = kept.flatMap(({ answer }) =>
       answer.fact === 'stations' ? answer.value.unread : [],
     );
+    const farKept = kept.flatMap(({ answer }) => (answer.fact === 'far_air' ? answer.value : []));
+    const heightsRow = kept.find((row) => row.answer.fact === 'heights');
+    const heights = heightsRow?.answer.fact === 'heights' ? heightsRow.answer.value : null;
     const answered: Answered = new Map(kept.map((row) => [row.source, row.at]));
     const site = {
       pin,
@@ -114,7 +116,11 @@ export class StudioWeatherService {
       answered,
       today,
     };
-    const heat = heatFact(site);
+    const heatRead = heatReadOf(site, farKept);
+    const heat = heatFact(site, heatRead, heights);
+    const askingOutside =
+      place !== null &&
+      this.asks(reader.actorId, place, kept, heatWantsOf(answered, heatRead, heights), now);
     const own = pin === null ? null : await this.ownFacts(pin, now, today);
     return {
       asking: askingOutside || own?.loading === true,
@@ -233,23 +239,22 @@ export class StudioWeatherService {
   /**
    * Whether outside sources are being asked for the place: by this call, or one before it. A source
    * is asked when it holds nothing for the place or what it held is a year old, unless it failed a
-   * short while ago. Past the person's cap the asks wait for their next view, which this answer
-   * asks for.
+   * short while ago; two wait for what the others said (`HeatWants`). Past the person's cap the asks
+   * wait for their next view, which this answer asks for.
    */
   private asks(
     userId: string,
     place: Place,
     kept: readonly { source: WeatherSourceName; askedAt: Date }[],
+    wants: HeatWants,
     now: Date,
   ): boolean {
     const keyOf = (source: WeatherSource) => `${place.latitude},${place.longitude},${source.name}`;
     const due = this.sources.filter((source) => {
       const row = kept.find((each) => each.source === source.name);
       const failed = this.failedAt.get(keyOf(source)) ?? 0;
-      return (
-        (row === undefined || now.getTime() - row.askedAt.getTime() > KEPT_FOR_MS) &&
-        now.getTime() - failed > AFTER_FAILURE_MS
-      );
+      const old = row === undefined || now.getTime() - row.askedAt.getTime() > KEPT_FOR_MS;
+      return isWanted(source.name, old, wants) && now.getTime() - failed > AFTER_FAILURE_MS;
     });
     if (due.length === 0) return false;
     const fresh = due.filter((source) => !this.running.has(keyOf(source)));
@@ -260,7 +265,7 @@ export class StudioWeatherService {
       // Nothing waits for it, so it must never reject: a failure is logged and remembered.
       void this.turns
         .run(async () => {
-          const answer = await source.ask(place, now);
+          const answer = await source.ask(place, now, wants.stations);
           await this.keeper.keep(place, source.name, answer, new Date());
         })
         .catch((error: unknown) => {
@@ -274,6 +279,35 @@ export class StudioWeatherService {
     }
     return true;
   }
+}
+
+/** What the site's air still needs of the two sources asked after the others (`T-M05-006`). */
+interface HeatWants {
+  /** NOAA answered, and no station near kept the air. */
+  readonly farAir: boolean;
+  /** The stations whose heights are read: those the air is from now, and those kept before. */
+  readonly stations: readonly Coordinate[];
+  /** One of them has no kept height yet. */
+  readonly unmeasured: boolean;
+}
+
+function heatWantsOf(answered: Answered, heat: HeatRead, heights: KeptHeights | null): HeatWants {
+  const named = stationsNamed(heat);
+  const fresh = named.filter(
+    (station) => heights === null || stationHeightOf(heights, station) === undefined,
+  );
+  return {
+    farAir: heat.near === null && answered.has('noaa'),
+    stations: named.length === 0 ? [] : [...(heights?.stations ?? []), ...fresh],
+    unmeasured: fresh.length > 0,
+  };
+}
+
+/** Whether a source is asked now; `old`: it holds nothing for the place, or a year-old answer. */
+function isWanted(source: WeatherSourceName, old: boolean, wants: HeatWants): boolean {
+  if (source === 'noaa_far') return wants.farAir && old;
+  if (source === 'copernicus') return wants.stations.length > 0 && (old || wants.unmeasured);
+  return old;
 }
 
 const CYCLONES_SOURCE = 'IBTrACS';

@@ -1,13 +1,15 @@
 import type { TranslatedText } from '@raylinea/contracts';
-import type { CatalogImportField } from '@raylinea/domain';
+import { CATALOG_IMPORT_FIELDS, type CatalogImportField } from '@raylinea/domain';
 import type { Translator } from '../runtime';
+import { assembled } from './assembled';
+import { addItemFieldWords } from './catalog-spec-words';
 
 /**
  * The fields a price list's column can fill (`SCR-M01-17` step 2): the product's vocabulary, which
- * translates, beside the file's own headers, which never do (brief decision 4). Keyed by domain's
- * field list, so a field added there does not compile here until it has its words.
+ * translates, beside the file's own headers, which never do (brief decision 4). A fact with no words
+ * of its own here takes the add sheet's, its unit behind it.
  */
-const FIELD: Record<CatalogImportField, { id: string }> = {
+const OWN = {
   kind: /*i18n*/ { id: 'Kind' },
   brand: /*i18n*/ { id: 'Brand' },
   model: /*i18n*/ { id: 'Model / SKU' },
@@ -43,14 +45,20 @@ const FIELD: Record<CatalogImportField, { id: string }> = {
   heightMm: /*i18n*/ { id: 'Height (mm)' },
   ratedAcW: /*i18n*/ { id: 'Rated AC output (W)' },
   ratedInputW: /*i18n*/ { id: 'Rated input (W)' },
-};
+} as const;
+
+const hasOwn = (field: CatalogImportField): field is keyof typeof OWN => field in OWN;
+
+function fieldWord(t: Translator['t'], field: CatalogImportField): TranslatedText {
+  if (hasOwn(field)) return t(OWN[field]);
+  const { label, unit } = addItemFieldWords(t, field);
+  return unit === null ? label : assembled(`${label} (${unit})`);
+}
 
 export function catalogImportFields(
   t: Translator['t'],
 ): Record<CatalogImportField, TranslatedText> {
-  const entries = Object.entries(FIELD) as [CatalogImportField, { id: string }][];
-  return Object.fromEntries(entries.map(([field, word]) => [field, t(word)])) as Record<
-    CatalogImportField,
-    TranslatedText
-  >;
+  return Object.fromEntries(
+    CATALOG_IMPORT_FIELDS.map((field) => [field, fieldWord(t, field)]),
+  ) as Record<CatalogImportField, TranslatedText>;
 }

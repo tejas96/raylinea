@@ -1,0 +1,65 @@
+import type { StudioDocument } from './document';
+import { endsOnBox, type WiredString } from './wiring';
+import type { StringId } from './wiring-ids';
+import type { WiringRules } from './wiring-lengths';
+import { inputFitOf, panelsOn, stringsAt, type WiringWork, wiringWorkOf } from './wiring-work';
+
+/** A string a person made that a change of the panels would break. */
+export interface WiringLost {
+  readonly string: StringId;
+  /** What a person reads it as: its place in the list before the change, from 1. */
+  readonly nth: number;
+  readonly panels: number;
+  /** How many panels stay on it; 0 where it goes. */
+  readonly now: number;
+}
+
+/**
+ * A string that is right by its panels: long enough and not too long, of one model, like its twins, and
+ * with no more of them than its input carries.
+ */
+function stands(work: WiringWork, string: WiredString): boolean {
+  const panels = panelsOn(work, string);
+  const [first] = panels;
+  if (first === undefined) return false;
+  if (!endsOnBox(string.to)) return true;
+  const { kind } = work.site;
+  if (panels.some((panel) => kind(panel)?.id !== kind(first)?.id)) return false;
+  const twins = stringsAt(work, string.to);
+  const fit = inputFitOf(work, string.to, first);
+  if (fit !== null) {
+    const { least, never } = fit.span;
+    if (panels.length < least || panels.length > never || twins.length > fit.room) return false;
+  }
+  return twins.every((twin) => panelsOn(work, twin).length === panels.length);
+}
+
+/**
+ * The strings a person made that a change of the panels would break (`T-M05-006`, `E41`): one that goes
+ * with its panels, gets a length that does not fit, or is no longer like its twin. One that was wrong
+ * before is not named, and an act of the Wiring step never is: it changes no panel.
+ */
+export function wiringLostOf(
+  before: StudioDocument,
+  after: StudioDocument,
+  rules: WiringRules,
+): readonly WiringLost[] {
+  if (before.wiring === undefined || before.panels === after.panels) return [];
+  const byHand = before.wiring.strings.some(({ setBy }) => setBy === 'person');
+  if (!byHand) return [];
+  const was = wiringWorkOf(before, before.wiring, rules);
+  const now = after.wiring === undefined ? null : wiringWorkOf(after, after.wiring, rules);
+  return before.wiring.strings.flatMap((string, i): readonly WiringLost[] => {
+    if (string.setBy !== 'person' || !stands(was, string)) return [];
+    const left = now?.strings.get(string.id);
+    if (now !== null && left !== undefined && stands(now, left)) return [];
+    return [
+      {
+        string: string.id,
+        nth: i + 1,
+        panels: panelsOn(was, string).length,
+        now: now === null || left === undefined ? 0 : panelsOn(now, left).length,
+      },
+    ];
+  });
+}

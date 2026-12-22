@@ -1,7 +1,8 @@
-import type { PictureChoice, PictureStamp, StudioDocument } from './document';
+import type { PictureStamp, StudioDocument } from './document';
 import type { GroundPoint } from './ground';
 import type { LaidPlan } from './own-picture';
 import { groundOnLaid, laidOnGround, turnInRange } from './own-picture-acts';
+import type { PictureChoice } from './pictures';
 import { type DraftRefusal, draftClose } from './roof-draw';
 import {
   CORNER_GAP_M,

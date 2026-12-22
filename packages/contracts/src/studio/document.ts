@@ -26,6 +26,7 @@ import { studioPanelsSchema } from './panels';
 import { cornersIn, groundPointSchema, roofLinkFaults, roofSchema } from './roof';
 import { siteDataKeptSchema } from './site-data';
 import { studioSteelSchema } from './steel';
+import { studioWiringSchema } from './wiring';
 
 /**
  * The design document on the wire: one per design, saved whole on each change. Its shape is
@@ -129,6 +130,9 @@ export const studioDocumentSchema = z
     // The steel under the panels (`T-M05-005`): read one release before a studio writes it
     // (`CLAUDE.md` §8). Absent: no steel yet.
     steel: studioSteelSchema.optional(),
+    // The strings, the inverters and the cables (`T-M05-006`): read one release before a studio writes
+    // them (`CLAUDE.md` §8). Absent: no wiring yet.
+    wiring: studioWiringSchema.optional(),
   })
   .strict()
   .refine((document) => cornersIn(document.roofs) <= CORNERS_READ_MAX, {

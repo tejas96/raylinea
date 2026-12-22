@@ -27,22 +27,12 @@ import {
 
 /** Quakes shown, strongest first. */
 const QUAKES_SHOWN = 5;
-const DAYS_A_YEAR = 365;
-/** A record this long has the place's own extremes. */
-const LONG_AIR_YEARS = 30;
-/**
- * The shortest record whose lowest and highest are shown as the place's, and so whose lowest can
- * say "no snow". A shorter one says nothing.
- */
-const LEAST_AIR_YEARS = 10;
-const LONG_AIR_DAYS = LONG_AIR_YEARS * DAYS_A_YEAR;
-const LEAST_AIR_DAYS = LEAST_AIR_YEARS * DAYS_A_YEAR;
 /** Two records of one day agree when the smaller is within this share of the larger. */
 const AGREE_SHARE = 0.9;
 
 const heldBy = (...sources: StationSource[]) => sources.join(', ');
 /** Who would hold each station fact, named when it is not known or none is near. */
-const HELD_BY = {
+export const heldBySources = {
   gust: heldBy('NOAA GSOD', 'NOAA GHCN-Daily', 'Meteostat'),
   rainDay: heldBy('NOAA GHCN-Daily'),
   heat: heldBy('NOAA GSOD', 'NOAA GHCN-Daily'),
@@ -54,7 +44,7 @@ export interface StationKept extends KeptStation {
   readonly at: string;
 }
 
-interface Near extends StationKept {
+export interface Near extends StationKept {
   readonly km: number;
 }
 
@@ -76,14 +66,17 @@ export const unknownBy = (source: string, today: string): Said => ({
 });
 
 /** No station, read or only found, lies within reach, so none there has measured it. */
-const NONE_NEAR = { none: true, withinKm: WEATHER_STATION_REACH_KM } as const;
+export const noneNear = { none: true, withinKm: WEATHER_STATION_REACH_KM } as const;
 
 /**
  * The day a station fact with no record says "none near": once all of `sources` answered, and no
  * station lies within reach of the exact pin, read or only found. Else `null`, not known: one not
  * read may hold the record, and one read may have measured it with no record kept (short, unbacked).
  */
-function noneNearOn({ near, unread, answered }: SiteKept, sources: readonly WeatherSourceName[]) {
+export function noneNearOn(
+  { near, unread, answered }: SiteKept,
+  sources: readonly WeatherSourceName[],
+) {
   const days = sources.map((source) => answered.get(source));
   if (near.length > 0 || unread.length > 0 || days.some((on) => on === undefined)) return null;
   return days.reduce<string>((latest, on) => (on !== undefined && on > latest ? on : latest), '');
@@ -131,8 +124,8 @@ export function gustFact(site: SiteKept): WeatherFact {
   if (most === null) {
     const asked = noneNearOn(site, ['noaa', 'meteostat']);
     return asked === null
-      ? { key: 'gust', value: null, ...unknownBy(HELD_BY.gust, site.today) }
-      : { key: 'gust', value: NONE_NEAR, source: HELD_BY.gust, at: asked, oneSource: false };
+      ? { key: 'gust', value: null, ...unknownBy(heldBySources.gust, site.today) }
+      : { key: 'gust', value: noneNear, source: heldBySources.gust, at: asked, oneSource: false };
   }
   const { station, record, said } = most;
   return {
@@ -148,7 +141,7 @@ export function gustFact(site: SiteKept): WeatherFact {
 }
 
 /** The weather office's own records for the district's station, where it lies within reach. */
-function officeRecords(
+export function officeRecords(
   pin: Coordinate | null,
   tables: CodeFactTables | null,
   area: AreaRef | null,
@@ -180,8 +173,14 @@ export function rainDayFact(site: SiteKept): WeatherFact {
   if (most === null) {
     const asked = noneNearOn(site, ['noaa']);
     return asked === null
-      ? { key: 'rain_day', value: null, ...unknownBy(HELD_BY.rainDay, site.today) }
-      : { key: 'rain_day', value: NONE_NEAR, source: HELD_BY.rainDay, at: asked, oneSource: false };
+      ? { key: 'rain_day', value: null, ...unknownBy(heldBySources.rainDay, site.today) }
+      : {
+          key: 'rain_day',
+          value: noneNear,
+          source: heldBySources.rainDay,
+          at: asked,
+          oneSource: false,
+        };
   }
   const { station, record, said } = most;
   return {
@@ -193,57 +192,6 @@ export function rainDayFact(site: SiteKept): WeatherFact {
       km: toTenth(station.km),
     },
     ...said,
-  };
-}
-
-/**
- * The lowest and highest air: the weather office's list — whose highest leaves May out at most of
- * its stations (`station-records-in.ts`) — else the nearest station with a long record, else the one
- * that has kept the air longest, if it has kept ten years.
- */
-export function heatFact(site: SiteKept): WeatherFact {
-  const { pin, area, tables, near, today } = site;
-  const withAir = near.filter((station) => station.low !== null && station.high !== null);
-  const office = officeRecords(pin, tables, area);
-  if (office !== null) {
-    const { records, km, table } = office;
-    return {
-      key: 'heat',
-      value: {
-        lowC: records.low.c,
-        highC: records.high.c,
-        station: records.station,
-        km: toTenth(km),
-      },
-      source: table.source,
-      at: table.readOn,
-      oneSource: withAir.length === 0,
-    };
-  }
-  const long = withAir.filter((each) => each.airDays >= LONG_AIR_DAYS);
-  const [station] =
-    long.length > 0
-      ? long
-      : withAir
-          .filter((each) => each.airDays >= LEAST_AIR_DAYS)
-          .sort((a, b) => b.airDays - a.airDays);
-  if (station?.low == null || station.high === null) {
-    const asked = noneNearOn(site, ['noaa']);
-    return asked === null
-      ? { key: 'heat', value: null, ...unknownBy(HELD_BY.heat, today) }
-      : { key: 'heat', value: NONE_NEAR, source: HELD_BY.heat, at: asked, oneSource: false };
-  }
-  return {
-    key: 'heat',
-    value: {
-      lowC: toTenth(station.low.value),
-      highC: toTenth(station.high.value),
-      station: station.name,
-      km: toTenth(station.km),
-    },
-    source: station.source,
-    at: station.at,
-    oneSource: withAir.length === 1,
   };
 }
 
@@ -271,7 +219,7 @@ export function snowFact(near: readonly Near[], heat: WeatherFact, today: string
       oneSource: heat.oneSource,
     };
   }
-  return { key: 'snow', value: null, ...unknownBy(HELD_BY.snow, today) };
+  return { key: 'snow', value: null, ...unknownBy(heldBySources.snow, today) };
 }
 
 const ROSE_SOURCE = 'NASA POWER';

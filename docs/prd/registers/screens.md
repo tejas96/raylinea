@@ -124,6 +124,7 @@ only, and git holds what shipped.
 | SCR-M05-03 | **Design Studio — Objects step** | P0 | 0 | V1 | — |
 | SCR-M05-04 | **Design Studio — Panels step** | P0 | 0 | V1 | — |
 | SCR-M05-05 | **Design Studio — Structure step** | P0 | 0 | V1 | — |
+| SCR-M05-06 | **Design Studio — Wiring step** | P0 | 0 | V1 | — |
 
 ### M06 · Proposals
 

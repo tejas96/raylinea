@@ -2,9 +2,19 @@ import { moneySymbol } from '../format/money';
 import type { FormatPack } from '../format/pack';
 import { asciiDigits, importTextKey, isBlank } from '../import/text';
 import { minorUnitsOfDecimal, minorUnitsToDecimal } from '../money/minor-units';
+import type {
+  BackupSwitch,
+  BatteryChemistry,
+  BatterySide,
+  InverterSort,
+  OptimiserJob,
+  SurgeType,
+  YesNo,
+} from '../studio/device-sheets';
 import type { CatalogImportAttentionReason } from './import';
-import { type CatalogSpec, parseCatalogSpec, SPEC_FIELDS, type SpecField } from './specs';
-import type { BatteryChemistry, ComponentKind, PanelTechnology } from './vocabulary';
+import type { CatalogSpec } from './spec-shapes';
+import { parseCatalogSpec, SPEC_FIELDS, type SpecField } from './specs';
+import type { ComponentKind, PanelTechnology } from './vocabulary';
 
 /**
  * How the import reads one cell of a supplier's spreadsheet (`M01-41`): loose text in, a typed
@@ -13,10 +23,33 @@ import type { BatteryChemistry, ComponentKind, PanelTechnology } from './vocabul
  */
 
 /** A number as a sheet writes it: grouped with commas, Devanagari digits, a unit after it. */
-export function readImportNumber(cell: string): number | null {
+function readMeasure(cell: string): { readonly number: number; readonly unit: string } | null {
   const compact = asciiDigits(cell).toLowerCase().replace(/[,\s]/g, '');
-  const number = /^(-?\d+(?:\.\d+)?)[a-z%]*$/.exec(compact)?.[1];
-  return number === undefined ? null : Number(number);
+  const [, number, unit = ''] = /^(-?\d+(?:\.\d+)?)([a-z%]*)$/.exec(compact) ?? [];
+  return number === undefined ? null : { number: Number(number), unit };
+}
+
+/**
+ * How many of a field's own unit one of another size is, by the unit its path ends with: a sheet that
+ * writes 1.5 kV or 5000 W says exactly what it means. Any other unit is read as the field's own.
+ */
+const OTHER_UNITS: readonly (readonly [RegExp, Readonly<Record<string, number>>])[] = [
+  [/Kwh$/, { wh: 0.001, mwh: 1000 }],
+  [/Kw$/, { w: 0.001, wp: 0.001, mw: 1000 }],
+  [/(?:W|watt)$/, { kw: 1000, kwp: 1000 }],
+  [/V$/, { kv: 1000, kvdc: 1000, mv: 0.001 }],
+  [/A$/, { ka: 1000, ma: 0.001 }],
+  [/Mm$/, { cm: 10, m: 1000 }],
+  [/Kg$/, { g: 0.001 }],
+];
+const UNIT_DECIMALS = 6;
+
+/** A cell's number in the unit of its field. */
+function readInUnit({ path }: SpecField, cell: string): number | null {
+  const read = readMeasure(cell);
+  if (read === null) return null;
+  const times = OTHER_UNITS.find(([ends]) => ends.test(path))?.[1][read.unit];
+  return times === undefined ? read.number : Number((read.number * times).toFixed(UNIT_DECIMALS));
 }
 
 /** `catalog_rate_entry.rate_amount` is `numeric(14,3)`: eleven whole digits. */
@@ -84,13 +117,24 @@ export function readImportPrice(cell: string | undefined, currency: ImportCurren
   }
 }
 
+type ListedValue =
+  | ComponentKind
+  | PanelTechnology
+  | BatteryChemistry
+  | InverterSort
+  | SurgeType
+  | BatterySide
+  | BackupSwitch
+  | OptimiserJob
+  | YesNo
+  | '1'
+  | '3';
+
 /**
  * The words a sheet uses for a closed-set value, keyed by the value. Typed by the sets themselves,
  * so a member added to a set fails to compile here until it has its words.
  */
-const VALUE_WORDS: Readonly<
-  Record<ComponentKind | PanelTechnology | BatteryChemistry | '1' | '3', readonly string[]>
-> = {
+const VALUE_WORDS: Readonly<Record<ListedValue, readonly string[]>> = {
   panel: [
     'panel',
     'solar panel',
@@ -118,6 +162,22 @@ const VALUE_WORDS: Readonly<
   nmc: ['nmc'],
   lead_acid: ['lead acid', 'vrla', 'tubular'],
   custom: ['other'],
+  string: ['string inverter', 'grid tied', 'on grid'],
+  hybrid: ['hybrid inverter'],
+  central: ['central inverter'],
+  off_grid: ['off grid', 'off grid inverter', 'standalone', 'stand alone'],
+  type_1_2: ['type 1+2', 'type i+ii', 'type 1 2', 'type i ii'],
+  type_2: ['type 2', 'type ii'],
+  type_3: ['type 3', 'type iii'],
+  none: ['no', 'not included', 'nil'],
+  dc: ['dc coupled', 'dc side'],
+  ac: ['ac coupled', 'ac side'],
+  inside: ['built in', 'integrated', 'internal'],
+  separate: ['external', 'separate box'],
+  optimise: ['optimiser', 'optimizer'],
+  shut_off: ['rapid shutdown', 'shutdown'],
+  yes: ['y', 'true', 'हाँ', 'हां', 'होय'],
+  no: ['n', 'false', 'नहीं', 'नाही'],
   '1': ['1', 'single', 'single phase', '1 phase', '1ph'],
   '3': ['3', 'three', 'three phase', '3 phase', '3ph'],
 };
@@ -142,7 +202,9 @@ export function readComponentKind(
 /** A spec cell as its field's type, or the text itself so the envelope's gate refuses it. */
 export function readSpecValue(field: SpecField, cell: string): unknown {
   if (field.values !== null) return readClosedSet(cell, field.values) ?? cell;
-  return readImportNumber(cell) ?? cell;
+  if (field.text) return cell.trim();
+  // A datasheet writes the case's rating as IP65.
+  return readInUnit(field, cell.replace(/^\s*ip/i, '')) ?? cell;
 }
 
 export function specValueAt(spec: CatalogSpec, path: string): unknown {

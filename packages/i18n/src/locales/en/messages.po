@@ -493,12 +493,12 @@ msgid "{count, plural, one {{stage}, # lead} other {{stage}, # leads}}"
 msgstr "{count, plural, one {{stage}, # lead} other {{stage}, # leads}}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:67
+#: src/copy/catalog-settings.ts:69
 msgid "{count, plural, one {# archived item} other {# archived items}} · absent from every picker until restored"
 msgstr "{count, plural, one {# archived item} other {# archived items}} · absent from every picker until restored"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:74
+#: src/copy/catalog-settings.ts:76
 msgid "{count, plural, one {# archived item} other {# archived items}} · in the Archived filter"
 msgstr "{count, plural, one {# archived item} other {# archived items}} · in the Archived filter"
 
@@ -683,12 +683,12 @@ msgid "{count, plural, one {# invite declined} other {# invites declined}}"
 msgstr "{count, plural, one {# invite declined} other {# invites declined}}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:62
+#: src/copy/catalog-settings.ts:64
 msgid "{count, plural, one {# item} other {# items}} · every kind"
 msgstr "{count, plural, one {# item} other {# items}} · every kind"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:58
+#: src/copy/catalog-settings.ts:60
 msgid "{count, plural, one {# item} other {# items}} · every kind · preferred first"
 msgstr "{count, plural, one {# item} other {# items}} · every kind · preferred first"
 
@@ -934,6 +934,7 @@ msgid "{count, plural, one {# panel, {kwp} kWp} other {# panels, {kwp} kWp}}"
 msgstr "{count, plural, one {# panel, {kwp} kWp} other {# panels, {kwp} kWp}}"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-settings.ts:172
 #: src/copy/proposal-parts.ts:28
 #: src/copy/studio-panels-many.ts:12
 #: src/copy/studio-panels.ts:94
@@ -1004,7 +1005,7 @@ msgid "{count, plural, one {# person} other {# people}}"
 msgstr "{count, plural, one {# person} other {# people}}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:180
+#: src/copy/catalog-settings.ts:171
 #: src/copy/proposal-template.ts:119
 msgid "{count, plural, one {# phase} other {# phases}}"
 msgstr "{count, plural, one {# phase} other {# phases}}"
@@ -1015,7 +1016,7 @@ msgid "{count, plural, one {# photo waiting} other {# photos waiting}}"
 msgstr "{count, plural, one {# photo waiting} other {# photos waiting}}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:64
+#: src/copy/catalog-settings.ts:66
 msgid "{count, plural, one {# platform item} other {# platform items}} · nothing of your own yet"
 msgstr "{count, plural, one {# platform item} other {# platform items}} · nothing of your own yet"
 
@@ -1774,7 +1775,7 @@ msgid "{count} min"
 msgstr "{count} min"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:179
+#: src/copy/catalog-settings.ts:170
 msgid "{count} MPPT"
 msgstr "{count} MPPT"
 
@@ -2146,12 +2147,12 @@ msgid "{field} is missing"
 msgstr "{field} is missing"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:62
+#: src/copy/catalog-add-item-fields.ts:17
 msgid "{field} must be at least {other}."
 msgstr "{field} must be at least {other}."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:61
+#: src/copy/catalog-add-item-fields.ts:16
 msgid "{field} must be more than {other}."
 msgstr "{field} must be more than {other}."
 
@@ -2238,7 +2239,7 @@ msgid "{first} {second}"
 msgstr "{first} {second}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:59
+#: src/copy/catalog-add-item.ts:55
 #: src/copy/list-join.ts:12
 #: src/copy/list-of.ts:8
 #: src/copy/studio-steel-rows.ts:26
@@ -2267,7 +2268,7 @@ msgid "{first} loses access to {company}. Everything {first} did stays in {first
 msgstr "{first} loses access to {company}. Everything {first} did stays in {first}’s name."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:54
+#: src/copy/catalog-settings.ts:56
 msgid "{first} or {second}"
 msgstr "{first} or {second}"
 
@@ -2493,7 +2494,7 @@ msgid "{from} to {to} · {cycle}"
 msgstr "{from} to {to} · {cycle}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:77
+#: src/copy/catalog-settings.ts:79
 msgid "{from}–{to} of {count}"
 msgstr "{from}–{to} of {count}"
 
@@ -3711,7 +3712,7 @@ msgid "{name} would hold no presets."
 msgstr "{name} would hold no presets."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:57
+#: src/copy/catalog-settings.ts:59
 msgid "{name}, {price}"
 msgstr "{name}, {price}"
 
@@ -3736,7 +3737,7 @@ msgid "{name}, live"
 msgstr "{name}, live"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:56
+#: src/copy/catalog-settings.ts:58
 msgid "{name}, no price set"
 msgstr "{name}, no price set"
 
@@ -4490,17 +4491,17 @@ msgid "{rows}: from your engineer"
 msgstr "{rows}: from your engineer"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:61
+#: src/copy/catalog-add-item.ts:57
 msgid "{scheme} compliant"
 msgstr "{scheme} compliant"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:62
+#: src/copy/catalog-add-item.ts:58
 msgid "{scheme} list reference"
 msgstr "{scheme} list reference"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:60
+#: src/copy/catalog-add-item.ts:56
 msgid "{scheme} listed"
 msgstr "{scheme} listed"
 
@@ -4510,7 +4511,7 @@ msgid "{scheme} panel"
 msgstr "{scheme} panel"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:56
+#: src/copy/catalog-add-item.ts:52
 msgid "{schemes} are not copied: your variant isn't the listed model."
 msgstr "{schemes} are not copied: your variant isn't the listed model."
 
@@ -4580,12 +4581,12 @@ msgid "{sheet, select, other {Feet}}"
 msgstr "{sheet, select, other {Feet}}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:63
+#: src/copy/catalog-settings.ts:65
 msgid "{shown} of {count} items match"
 msgstr "{shown} of {count} items match"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:61
+#: src/copy/catalog-settings.ts:63
 msgid "{shown} of {count} items match · preferred first"
 msgstr "{shown} of {count} items match · preferred first"
 
@@ -5284,11 +5285,6 @@ msgid "1 month"
 msgstr "1 month"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:181
-msgid "1 panel"
-msgstr "1 panel"
-
-#. js-lingui-explicit-id
 #: src/copy/lead-detail-sheets.ts:74
 msgid "1 week"
 msgstr "1 week"
@@ -5904,7 +5900,7 @@ msgid "a place kept free of panels"
 msgstr "a place kept free of panels"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:64
+#: src/copy/catalog-add-item.ts:60
 msgid "A platform item carries no price to copy."
 msgstr "A platform item carries no price to copy."
 
@@ -6098,6 +6094,11 @@ msgstr "A second walkway, behind row {row}"
 #: src/copy/studio-steel-walks-one.ts:125
 msgid "A self-closing gate at the top"
 msgstr "A self-closing gate at the top"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-choice-words.ts:64
+msgid "A separate box"
+msgstr "A separate box"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-defaults-words.ts:133
@@ -6336,7 +6337,7 @@ msgid "About roles"
 msgstr "About roles"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:47
+#: src/copy/catalog-add-item.ts:43
 msgid "About the optional values"
 msgstr "About the optional values"
 
@@ -6402,12 +6403,12 @@ msgid "Above {roof} · to check"
 msgstr "Above {roof} · to check"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:28
+#: src/copy/catalog-import-fields.ts:30
 msgid "AC output (kW)"
 msgstr "AC output (kW)"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:24
+#: src/copy/catalog-spec-words.ts:24
 msgid "AC power"
 msgstr "AC power"
 
@@ -6417,9 +6418,19 @@ msgid "AC sheet"
 msgstr "AC sheet"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:56
+msgid "AC surge protection"
+msgstr "AC surge protection"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-objects.ts:110
 msgid "AC unit"
 msgstr "AC unit"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:53
+msgid "AC voltage"
+msgstr "AC voltage"
 
 #. js-lingui-explicit-id
 #: src/copy/customer-page-proposal.ts:33
@@ -6521,7 +6532,7 @@ msgid "Across"
 msgstr "Across"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:96
+#: src/copy/catalog-settings.ts:98
 #: src/copy/team-acts.ts:20
 msgid "Actions"
 msgstr "Actions"
@@ -6571,7 +6582,7 @@ msgid "Add {facts} first, then send it."
 msgstr "Add {facts} first, then send it."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:93
+#: src/copy/catalog-add-item.ts:89
 #: src/copy/proposal-builder-findings.ts:45
 #: src/copy/proposal-builder-notices.ts:16
 msgid "Add a battery"
@@ -6637,7 +6648,7 @@ msgid "Add a maker"
 msgstr "Add a maker"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:94
+#: src/copy/catalog-add-item.ts:90
 msgid "Add a micro-inverter"
 msgstr "Add a micro-inverter"
 
@@ -6672,7 +6683,7 @@ msgid "Add a new structure"
 msgstr "Add a new structure"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:91
+#: src/copy/catalog-add-item.ts:87
 msgid "Add a panel"
 msgstr "Add a panel"
 
@@ -6744,12 +6755,12 @@ msgid "Add all"
 msgstr "Add all"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:92
+#: src/copy/catalog-add-item.ts:88
 msgid "Add an inverter"
 msgstr "Add an inverter"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:27
+#: src/copy/catalog-settings.ts:29
 msgid "Add an item"
 msgstr "Add an item"
 
@@ -6759,7 +6770,7 @@ msgid "Add an object"
 msgstr "Add an object"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:95
+#: src/copy/catalog-add-item.ts:91
 msgid "Add an optimiser"
 msgstr "Add an optimiser"
 
@@ -6770,7 +6781,7 @@ msgid "Add and edit leads"
 msgstr "Add and edit leads"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:67
+#: src/copy/catalog-add-item.ts:63
 msgid "Add and select"
 msgstr "Add and select"
 
@@ -6837,7 +6848,7 @@ msgid "Add logo"
 msgstr "Add logo"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:29
+#: src/copy/catalog-add-item.ts:24
 msgid "Add many at once from a spreadsheet"
 msgstr "Add many at once from a spreadsheet"
 
@@ -6857,7 +6868,7 @@ msgid "Add one panel"
 msgstr "Add one panel"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:45
+#: src/copy/catalog-add-item.ts:41
 msgid "Add optional values"
 msgstr "Add optional values"
 
@@ -6932,7 +6943,7 @@ msgid "Add this building · {height}"
 msgstr "Add this building · {height}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:66
+#: src/copy/catalog-add-item.ts:62
 msgid "Add to catalog"
 msgstr "Add to catalog"
 
@@ -7013,7 +7024,7 @@ msgid "Added by you"
 msgstr "Added by you"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:86
+#: src/copy/catalog-add-item.ts:82
 msgid "Added to your catalog"
 msgstr "Added to your catalog"
 
@@ -7050,17 +7061,17 @@ msgid "Address, tax number and bank"
 msgstr "Address, tax number and bank"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:70
+#: src/copy/catalog-add-item.ts:66
 msgid "Adds it to your catalog and selects it in the picker."
 msgstr "Adds it to your catalog and selects it in the picker."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:69
+#: src/copy/catalog-add-item.ts:65
 msgid "Adds it to your catalog, then shows its row in Items."
 msgstr "Adds it to your catalog, then shows its row in Items."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:68
+#: src/copy/catalog-add-item.ts:64
 msgid "Adds it to your catalog, then shows its row in this list."
 msgstr "Adds it to your catalog, then shows its row in this list."
 
@@ -7121,7 +7132,7 @@ msgstr "Agent turn"
 
 #. js-lingui-explicit-id
 #: src/copy/billing-records.ts:32
-#: src/copy/catalog-settings.ts:32
+#: src/copy/catalog-settings.ts:34
 #: src/copy/leads-list.ts:40
 #: src/copy/list-top.ts:29
 #: src/copy/price-book.ts:31
@@ -7644,7 +7655,7 @@ msgid "Approve spend-adjacent campaign settings"
 msgstr "Approve spend-adjacent campaign settings"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:45
+#: src/copy/catalog-settings.ts:47
 #: src/copy/catalog-views.ts:143
 #: src/copy/payment-terms.ts:58
 #: src/copy/studio-steel-frames.ts:55
@@ -7652,7 +7663,7 @@ msgid "Archive"
 msgstr "Archive"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:51
+#: src/copy/catalog-settings.ts:53
 msgid "Archive {name}"
 msgstr "Archive {name}"
 
@@ -7759,8 +7770,8 @@ msgid "As of {day}"
 msgstr "As of {day}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:40
-#: src/copy/catalog-add-item.ts:41
+#: src/copy/catalog-add-item.ts:35
+#: src/copy/catalog-add-item.ts:36
 msgid "As printed"
 msgstr "As printed"
 
@@ -8208,7 +8219,7 @@ msgid "Back to proposals"
 msgstr "Back to proposals"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:18
+#: src/copy/catalog-settings.ts:20
 #: src/copy/settings.ts:24
 msgid "Back to settings"
 msgstr "Back to settings"
@@ -8267,6 +8278,16 @@ msgstr "Back to versions"
 #: src/copy/job-tray.ts:9
 msgid "Background work"
 msgstr "Background work"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:61
+msgid "Backup power"
+msgstr "Backup power"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:75
+msgid "Backup switch"
+msgstr "Backup switch"
 
 #. js-lingui-explicit-id
 #: src/copy/company-profile.ts:65
@@ -8338,12 +8359,13 @@ msgid "Base rails"
 msgstr "Base rails"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:140
+#: src/copy/catalog-settings.ts:142
 msgid "Batteries"
 msgstr "Batteries"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:132
+#: src/copy/catalog-settings.ts:134
+#: src/copy/catalog-spec-words.ts:186
 #: src/copy/customer-messages.ts:104
 #: src/copy/proposal-after-versions.ts:68
 #: src/copy/proposal-builder-sheets.ts:19
@@ -8353,9 +8375,29 @@ msgid "Battery"
 msgstr "Battery"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:39
+#: src/copy/catalog-import-fields.ts:41
 msgid "Battery chemistry"
 msgstr "Battery chemistry"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:58
+msgid "Battery high voltage"
+msgstr "Battery high voltage"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:57
+msgid "Battery low voltage"
+msgstr "Battery low voltage"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:59
+msgid "Battery max current"
+msgstr "Battery max current"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:60
+msgid "Battery max power"
+msgstr "Battery max power"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-findings.ts:67
@@ -8485,18 +8527,18 @@ msgid "Beyond {bundle}, {rate} a minute — no pause, it bills."
 msgstr "Beyond {bundle}, {rate} a minute — no pause, it bills."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:148
+#: src/copy/catalog-choice-words.ts:27
 #: src/copy/proposal-builder-sheets.ts:128
 msgid "Bifacial"
 msgstr "Bifacial"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:21
+#: src/copy/catalog-spec-words.ts:21
 msgid "Bifaciality"
 msgstr "Bifaciality"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:25
+#: src/copy/catalog-import-fields.ts:27
 msgid "Bifaciality (%)"
 msgstr "Bifaciality (%)"
 
@@ -8863,8 +8905,8 @@ msgid "Brackets to the rafters"
 msgstr "Brackets to the rafters"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:37
-#: src/copy/catalog-import-fields.ts:12
+#: src/copy/catalog-add-item.ts:32
+#: src/copy/catalog-import-fields.ts:14
 #: src/copy/proposal-builder-sheets.ts:189
 msgid "Brand"
 msgstr "Brand"
@@ -9282,7 +9324,7 @@ msgid "Canal"
 msgstr "Canal"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:65
+#: src/copy/catalog-add-item.ts:61
 #: src/copy/catalog-editor.ts:31
 #: src/copy/customer-merge.ts:18
 #: src/copy/invite.ts:48
@@ -9404,34 +9446,34 @@ msgid "catalog"
 msgstr "catalog"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:16
+#: src/copy/catalog-settings.ts:18
 #: src/copy/search.ts:68
 #: src/copy/settings.ts:48
 msgid "Catalog"
 msgstr "Catalog"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:70
+#: src/copy/catalog-settings.ts:72
 msgid "Catalog — archived hidden"
 msgstr "Catalog — archived hidden"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:72
+#: src/copy/catalog-settings.ts:74
 msgid "Catalog — archived only"
 msgstr "Catalog — archived only"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:73
+#: src/copy/catalog-settings.ts:75
 msgid "Catalog — filtered"
 msgstr "Catalog — filtered"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:71
+#: src/copy/catalog-settings.ts:73
 msgid "Catalog — the platform market slice"
 msgstr "Catalog — the platform market slice"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:28
+#: src/copy/catalog-add-item.ts:23
 msgid "Catalog settings · items"
 msgstr "Catalog settings · items"
 
@@ -9441,8 +9483,8 @@ msgid "Cell chemistry"
 msgstr "Cell chemistry"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:10
-#: src/copy/catalog-import-fields.ts:16
+#: src/copy/catalog-import-fields.ts:18
+#: src/copy/catalog-spec-words.ts:10
 msgid "Cell technology"
 msgstr "Cell technology"
 
@@ -9457,7 +9499,17 @@ msgid "Cement sheets"
 msgstr "Cement sheets"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:33
+#: src/copy/catalog-settings.ts:165
+msgid "central"
+msgstr "central"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-choice-words.ts:49
+msgid "Central"
+msgstr "Central"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-add-item.ts:28
 msgid "Certification"
 msgstr "Certification"
 
@@ -9852,7 +9904,7 @@ msgid "Checklist"
 msgstr "Checklist"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:35
+#: src/copy/catalog-spec-words.ts:35
 #: src/copy/proposal-builder-sheets.ts:120
 msgid "Chemistry"
 msgstr "Chemistry"
@@ -10169,7 +10221,7 @@ msgid "close"
 msgstr "close"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:87
+#: src/copy/catalog-add-item.ts:83
 #: src/copy/catalog-editor.ts:34
 #: src/copy/catalog-import.ts:13
 #: src/copy/customer-page-sheets.ts:81
@@ -10217,7 +10269,7 @@ msgid "Close Compare and Scan height"
 msgstr "Close Compare and Scan height"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:95
+#: src/copy/catalog-settings.ts:97
 msgid "Close filters"
 msgstr "Close filters"
 
@@ -10544,12 +10596,12 @@ msgid "Compared with"
 msgstr "Compared with"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:37
+#: src/copy/catalog-settings.ts:39
 msgid "Compliance"
 msgstr "Compliance"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:31
+#: src/copy/catalog-settings.ts:33
 msgid "Component kind"
 msgstr "Component kind"
 
@@ -10655,6 +10707,11 @@ msgid "Connection"
 msgstr "Connection"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:73
+msgid "Connects on"
+msgstr "Connects on"
+
+#. js-lingui-explicit-id
 #: src/copy/crm-vocabulary.ts:30
 msgid "Contacted"
 msgstr "Contacted"
@@ -10725,12 +10782,12 @@ msgid "Continue without it"
 msgstr "Continue without it"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:36
+#: src/copy/catalog-spec-words.ts:36
 msgid "Continuous power"
 msgstr "Continuous power"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:40
+#: src/copy/catalog-import-fields.ts:42
 msgid "Continuous power (kW)"
 msgstr "Continuous power (kW)"
 
@@ -10755,7 +10812,7 @@ msgid "Copied — paste it where you talk to the customer."
 msgstr "Copied — paste it where you talk to the customer."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:43
+#: src/copy/catalog-add-item.ts:38
 msgid "Copied — rename it if your variant differs."
 msgstr "Copied — rename it if your variant differs."
 
@@ -10765,7 +10822,7 @@ msgid "Copied for {name}. Every step is filled."
 msgstr "Copied for {name}. Every step is filled."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:42
+#: src/copy/catalog-add-item.ts:37
 msgid "Copied from the selected item."
 msgstr "Copied from the selected item."
 
@@ -11322,7 +11379,7 @@ msgid "Created by"
 msgstr "Created by"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:71
+#: src/copy/catalog-add-item.ts:67
 msgid "Creates your own SKU; the platform item stays unchanged."
 msgstr "Creates your own SKU; the platform item stays unchanged."
 
@@ -11404,7 +11461,7 @@ msgid "Crush sleeves, inside the tubes"
 msgstr "Crush sleeves, inside the tubes"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:30
+#: src/copy/catalog-add-item.ts:25
 msgid "CSV or Excel file"
 msgstr "CSV or Excel file"
 
@@ -11419,7 +11476,7 @@ msgid "Current"
 msgstr "Current"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:22
+#: src/copy/catalog-import-fields.ts:24
 msgid "Current at max power (A)"
 msgstr "Current at max power (A)"
 
@@ -11434,12 +11491,12 @@ msgid "Curved"
 msgstr "Curved"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:159
+#: src/copy/catalog-settings.ts:151
 msgid "custom"
 msgstr "custom"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:167
+#: src/copy/catalog-choice-words.ts:39
 #: src/copy/crm-vocabulary.ts:140
 #: src/copy/pricing.ts:81
 #: src/copy/proposal-builder-sheets.ts:144
@@ -11584,8 +11641,8 @@ msgid "Cycle"
 msgstr "Cycle"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:37
-#: src/copy/catalog-import-fields.ts:41
+#: src/copy/catalog-import-fields.ts:43
+#: src/copy/catalog-spec-words.ts:37
 msgid "Cycle life"
 msgstr "Cycle life"
 
@@ -11595,7 +11652,7 @@ msgid "Cycle resets"
 msgstr "Cycle resets"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:45
+#: src/copy/catalog-spec-words.ts:95
 msgid "cycles"
 msgstr "cycles"
 
@@ -11694,6 +11751,21 @@ msgstr "Days on site"
 #: src/copy/project-timeline.ts:50
 msgid "Days on site changed"
 msgstr "Days on site changed"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:77
+msgid "DC breaker inside"
+msgstr "DC breaker inside"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:55
+msgid "DC surge protection"
+msgstr "DC surge protection"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:54
+msgid "DC switch inside"
+msgstr "DC switch inside"
 
 #. js-lingui-explicit-id
 #: src/copy/team-acts.ts:14
@@ -11895,13 +11967,13 @@ msgid "Demo"
 msgstr "Demo"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:13
+#: src/copy/catalog-spec-words.ts:13
 #: src/copy/studio-objects.ts:76
 msgid "Depth"
 msgstr "Depth"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:42
+#: src/copy/catalog-import-fields.ts:44
 msgid "Depth (mm)"
 msgstr "Depth (mm)"
 
@@ -12007,7 +12079,7 @@ msgid "Directions"
 msgstr "Directions"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:85
+#: src/copy/catalog-add-item.ts:81
 #: src/copy/lead-detail-sheets.ts:29
 msgid "Discard"
 msgstr "Discard"
@@ -12030,27 +12102,27 @@ msgid "Discard changes"
 msgstr "Discard changes"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:101
+#: src/copy/catalog-add-item.ts:97
 msgid "Discard this battery?"
 msgstr "Discard this battery?"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:100
+#: src/copy/catalog-add-item.ts:96
 msgid "Discard this inverter?"
 msgstr "Discard this inverter?"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:102
+#: src/copy/catalog-add-item.ts:98
 msgid "Discard this micro-inverter?"
 msgstr "Discard this micro-inverter?"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:103
+#: src/copy/catalog-add-item.ts:99
 msgid "Discard this optimiser?"
 msgstr "Discard this optimiser?"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:99
+#: src/copy/catalog-add-item.ts:95
 msgid "Discard this panel?"
 msgstr "Discard this panel?"
 
@@ -12087,8 +12159,8 @@ msgid "Dish"
 msgstr "Dish"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:78
-#: src/copy/catalog-settings.ts:94
+#: src/copy/catalog-add-item.ts:74
+#: src/copy/catalog-settings.ts:96
 #: src/copy/coach-mark.ts:10
 #: src/copy/lead-inbox-acts.ts:19
 msgid "Dismiss"
@@ -12885,17 +12957,17 @@ msgid "editing, duplicating and sharing existing proposals"
 msgstr "editing, duplicating and sharing existing proposals"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:38
+#: src/copy/catalog-settings.ts:40
 msgid "Effective price"
 msgstr "Effective price"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:27
+#: src/copy/catalog-spec-words.ts:27
 msgid "Efficiency"
 msgstr "Efficiency"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:36
+#: src/copy/catalog-import-fields.ts:38
 msgid "Efficiency (%)"
 msgstr "Efficiency (%)"
 
@@ -13127,7 +13199,7 @@ msgid "Enter all {n} digits."
 msgstr "Enter all {n} digits."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:63
+#: src/copy/catalog-add-item-fields.ts:18
 msgid "Enter the {scheme} list reference, or switch it off."
 msgstr "Enter the {scheme} list reference, or switch it off."
 
@@ -13222,7 +13294,7 @@ msgid "Every feature is in every plan — others hold features back for higher p
 msgstr "Every feature is in every plan — others hold features back for higher plans."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:17
+#: src/copy/catalog-settings.ts:19
 msgid "Every item and price your proposals start from."
 msgstr "Every item and price your proposals start from."
 
@@ -13649,6 +13721,11 @@ msgid "Fewer shapes"
 msgstr "Fewer shapes"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:87
+msgid "Fewest in a string"
+msgstr "Fewest in a string"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-roof-list.ts:82
 msgid "Fibre cement sheet"
 msgstr "Fibre cement sheet"
@@ -13721,7 +13798,7 @@ msgid "Filled from the SMS — check it, or type over it."
 msgstr "Filled from the SMS — check it, or type over it."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:44
+#: src/copy/catalog-add-item.ts:39
 msgid "Filled in from {name}"
 msgstr "Filled in from {name}"
 
@@ -13747,7 +13824,7 @@ msgid "Filter notifications"
 msgstr "Filter notifications"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:30
+#: src/copy/catalog-settings.ts:32
 #: src/copy/filter-panel.ts:9
 msgid "Filters"
 msgstr "Filters"
@@ -13916,6 +13993,11 @@ msgid "Fix the {count, plural, one {# row} other {# rows}}"
 msgstr "Fix the {count, plural, one {# row} other {# rows}}"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:86
+msgid "Fixed string voltage"
+msgstr "Fixed string voltage"
+
+#. js-lingui-explicit-id
 #: src/copy/data-table.ts:28
 msgid "Fixed."
 msgstr "Fixed."
@@ -14040,6 +14122,11 @@ msgid "for one unit"
 msgstr "for one unit"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:68
+msgid "For outdoors"
+msgstr "For outdoors"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-engineer.ts:19
 #: src/copy/studio-steel-engineer.ts:21
 msgid "For the engineer"
@@ -14124,6 +14211,26 @@ msgstr "Free maintenance plan"
 #: src/copy/studio-steel-walks-one.ts:29
 msgid "Free path"
 msgstr "Free path"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:63
+msgid "Free space above"
+msgstr "Free space above"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:65
+msgid "Free space at the sides"
+msgstr "Free space at the sides"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:64
+msgid "Free space below"
+msgstr "Free space below"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:66
+msgid "Free space in front"
+msgstr "Free space in front"
 
 #. js-lingui-explicit-id
 #: src/copy/filter-panel.ts:20
@@ -14359,6 +14466,16 @@ msgid "Full · 11 steps"
 msgstr "Full · 11 steps"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:49
+msgid "Full power from"
+msgstr "Full power from"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:50
+msgid "Full power up to"
+msgstr "Full power up to"
+
+#. js-lingui-explicit-id
 #: src/copy/allocation.ts:11
 msgid "Fully allocated."
 msgstr "Fully allocated."
@@ -14427,6 +14544,11 @@ msgstr "Gates"
 #: src/copy/billing-home.ts:124
 msgid "GB"
 msgstr "GB"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:183
+msgid "General"
+msgstr "General"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-frame.ts:59
@@ -14807,6 +14929,11 @@ msgid "Green is where people can walk."
 msgstr "Green is where people can walk."
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:185
+msgid "Grid side"
+msgstr "Grid side"
+
+#. js-lingui-explicit-id
 #: src/copy/shell.ts:30
 msgid "Grievance officer"
 msgstr "Grievance officer"
@@ -15047,7 +15174,7 @@ msgid "Heavy"
 msgstr "Heavy"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:14
+#: src/copy/catalog-spec-words.ts:14
 #: src/copy/studio-objects.ts:77
 #: src/copy/studio-panels-safety.ts:18
 #: src/copy/studio-steel-legs.ts:15
@@ -15055,7 +15182,7 @@ msgid "Height"
 msgstr "Height"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:43
+#: src/copy/catalog-import-fields.ts:45
 msgid "Height (mm)"
 msgstr "Height (mm)"
 
@@ -15261,23 +15388,23 @@ msgstr "HH:MM"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-editor.ts:75
-#: src/copy/catalog-settings.ts:43
+#: src/copy/catalog-settings.ts:45
 msgid "Hidden"
 msgstr "Hidden"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:52
+#: src/copy/catalog-settings.ts:54
 msgid "Hidden from pickers"
 msgstr "Hidden from pickers"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:44
+#: src/copy/catalog-settings.ts:46
 #: src/copy/studio-lidar.ts:69
 msgid "Hide"
 msgstr "Hide"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:49
+#: src/copy/catalog-settings.ts:51
 msgid "Hide {name} from pickers"
 msgstr "Hide {name} from pickers"
 
@@ -15302,14 +15429,19 @@ msgid "Hide these {count}"
 msgstr "Hide these {count}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:54
+#: src/copy/catalog-add-item.ts:50
 msgid "High"
 msgstr "High"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:35
+#: src/copy/catalog-import-fields.ts:37
 msgid "Highest DC voltage (V)"
 msgstr "Highest DC voltage (V)"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:70
+msgid "Highest voltage"
+msgstr "Highest voltage"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-sheet.ts:87
@@ -15318,7 +15450,7 @@ msgid "Hip"
 msgstr "Hip"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:150
+#: src/copy/catalog-choice-words.ts:29
 #: src/copy/proposal-builder-sheets.ts:131
 msgid "HJT"
 msgstr "HJT"
@@ -15613,11 +15745,13 @@ msgid "HVAC unit"
 msgstr "HVAC unit"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-settings.ts:164
 #: src/copy/proposal-document-cover.ts:30
 msgid "hybrid"
 msgstr "hybrid"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-choice-words.ts:48
 #: src/copy/proposal-builder-sheets.ts:137
 #: src/copy/proposal-builder-system.ts:101
 #: src/copy/proposal-document-pages.ts:58
@@ -15685,7 +15819,7 @@ msgid "Imagery {date}"
 msgstr "Imagery {date}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:18
+#: src/copy/catalog-spec-words.ts:18
 #: src/copy/studio-panels.ts:85
 msgid "Imp"
 msgstr "Imp"
@@ -15708,7 +15842,7 @@ msgid "Import {count, plural, one {# row} other {# rows}}"
 msgstr "Import {count, plural, one {# row} other {# rows}}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:26
+#: src/copy/catalog-settings.ts:28
 #: src/copy/lead-inbox.ts:75
 #: src/copy/leads-list.ts:74
 msgid "Import a file"
@@ -15969,6 +16103,11 @@ msgid "Inner sleeves, tube to tube"
 msgstr "Inner sleeves, tube to tube"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-choice-words.ts:63
+msgid "Inside"
+msgstr "Inside"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-roof-tags.ts:30
 msgid "Inside {roof}’s parapet"
 msgstr "Inside {roof}’s parapet"
@@ -16110,7 +16249,7 @@ msgid "Into {name}"
 msgstr "Into {name}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:131
+#: src/copy/catalog-settings.ts:133
 #: src/copy/proposal-after-versions.ts:70
 #: src/copy/proposal-builder-sheets.ts:15
 #: src/copy/proposal-parts.ts:16
@@ -16133,12 +16272,13 @@ msgid "Inverter size check skipped"
 msgstr "Inverter size check skipped"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:47
 #: src/copy/proposal-builder-sheets.ts:112
 msgid "Inverter type"
 msgstr "Inverter type"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:139
+#: src/copy/catalog-settings.ts:141
 msgid "Inverters"
 msgstr "Inverters"
 
@@ -16228,6 +16368,11 @@ msgid "Invoices"
 msgstr "Invoices"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:67
+msgid "IP rating"
+msgstr "IP rating"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-weather.ts:156
 msgid "Is the house on a hill or a ridge?"
 msgstr "Is the house on a hill or a ridge?"
@@ -16253,7 +16398,7 @@ msgid "Is there paint or a waterproof coat?"
 msgstr "Is there paint or a waterproof coat?"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:17
+#: src/copy/catalog-spec-words.ts:17
 #: src/copy/studio-panels.ts:84
 msgid "Isc"
 msgstr "Isc"
@@ -16303,6 +16448,11 @@ msgstr "It has left every picker."
 #: src/copy/studio-steel-roofs.ts:135
 msgid "It has no flat place for a panel, so there is nothing to hold."
 msgstr "It has no flat place for a panel, so there is nothing to hold."
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-choice-words.ts:65
+msgid "It has none"
+msgstr "It has none"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-said-why.ts:55
@@ -16431,7 +16581,7 @@ msgid "Italic"
 msgstr "Italic"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:35
+#: src/copy/catalog-settings.ts:37
 msgid "Item"
 msgstr "Item"
 
@@ -16441,7 +16591,7 @@ msgid "items"
 msgstr "items"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:19
+#: src/copy/catalog-settings.ts:21
 msgid "Items"
 msgstr "Items"
 
@@ -16567,7 +16717,7 @@ msgid "Its own roof type · same building"
 msgstr "Its own roof type · same building"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:107
+#: src/copy/catalog-settings.ts:109
 msgid "Its price is unchanged."
 msgstr "Its price is unchanged."
 
@@ -16726,7 +16876,7 @@ msgid "Keep editing"
 msgstr "Keep editing"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:84
+#: src/copy/catalog-add-item.ts:80
 msgid "Keep filling it in"
 msgstr "Keep filling it in"
 
@@ -16894,7 +17044,7 @@ msgstr "Kilos a square metre"
 
 #. js-lingui-explicit-id
 #: src/copy/activity-stream.ts:29
-#: src/copy/catalog-import-fields.ts:11
+#: src/copy/catalog-import-fields.ts:13
 #: src/copy/catalog-import.ts:93
 #: src/copy/studio-steel-walks-one.ts:93
 msgid "Kind"
@@ -16995,6 +17145,11 @@ msgstr "Language not recorded"
 #: src/copy/studio-steel-sheets.ts:80
 msgid "Laps not marked: the installer’s paper says to move a bracket off a lap rib."
 msgstr "Laps not marked: the installer’s paper says to move a bracket off a lap rib."
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:80
+msgid "Largest panel"
+msgstr "Largest panel"
 
 #. js-lingui-explicit-id
 #: src/copy/owner-dashboard.ts:109
@@ -17109,7 +17264,7 @@ msgid "Lay the purlins on the rafters: each C, Z or angle purlin with its open s
 msgstr "Lay the purlins on the rafters: each C, Z or angle purlin with its open side up the slope."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:55
+#: src/copy/catalog-settings.ts:57
 msgid "Layer, spec data and compliance"
 msgstr "Layer, spec data and compliance"
 
@@ -17174,12 +17329,12 @@ msgid "Lead visibility scope"
 msgstr "Lead visibility scope"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:158
+#: src/copy/catalog-settings.ts:150
 msgid "lead-acid"
 msgstr "lead-acid"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:166
+#: src/copy/catalog-choice-words.ts:38
 #: src/copy/proposal-builder-sheets.ts:143
 #: src/copy/proposal-builder-system.ts:108
 msgid "Lead-acid"
@@ -17215,7 +17370,7 @@ msgid "Least slope, °"
 msgstr "Least slope, °"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:55
+#: src/copy/catalog-add-item.ts:51
 msgid "Leave {schemes} off and the item shows no badges."
 msgstr "Leave {schemes} off and the item shows no badges."
 
@@ -17352,7 +17507,7 @@ msgid "Legs under the walkway: size not from {code}. An engineer sizes them."
 msgstr "Legs under the walkway: size not from {code}. An engineer sizes them."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:11
+#: src/copy/catalog-spec-words.ts:11
 #: src/copy/studio-panels.ts:80
 #: src/copy/studio-size.ts:12
 #: src/copy/studio-steel-parts.ts:105
@@ -17361,7 +17516,7 @@ msgid "Length"
 msgstr "Length"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:17
+#: src/copy/catalog-import-fields.ts:19
 msgid "Length (mm)"
 msgstr "Length (mm)"
 
@@ -17422,7 +17577,8 @@ msgid "level, until you set it"
 msgstr "level, until you set it"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:156
+#: src/copy/catalog-choice-words.ts:36
+#: src/copy/catalog-settings.ts:148
 msgid "LFP"
 msgstr "LFP"
 
@@ -17717,7 +17873,7 @@ msgid "live projects"
 msgstr "live projects"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:22
+#: src/copy/catalog-settings.ts:24
 msgid "Live since {date}"
 msgstr "Live since {date}"
 
@@ -17815,7 +17971,7 @@ msgid "Loading records"
 msgstr "Loading records"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:81
+#: src/copy/catalog-add-item.ts:77
 msgid "Loading the {kind} specification"
 msgstr "Loading the {kind} specification"
 
@@ -17830,12 +17986,12 @@ msgid "Loading the brands"
 msgstr "Loading the brands"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:88
+#: src/copy/catalog-settings.ts:90
 msgid "Loading the catalog"
 msgstr "Loading the catalog"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:86
+#: src/copy/catalog-settings.ts:88
 msgid "Loading the catalog release"
 msgstr "Loading the catalog release"
 
@@ -17845,7 +18001,7 @@ msgid "Loading the comparison"
 msgstr "Loading the comparison"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:87
+#: src/copy/catalog-settings.ts:89
 msgid "Loading the component kinds"
 msgstr "Loading the component kinds"
 
@@ -18260,7 +18416,7 @@ msgid "Lost to another company"
 msgstr "Lost to another company"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:53
+#: src/copy/catalog-add-item.ts:49
 msgid "Low"
 msgstr "Low"
 
@@ -18318,6 +18474,11 @@ msgstr "Lower the design"
 #: src/copy/studio-site.ts:31
 msgid "Lower the map"
 msgstr "Lower the map"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:69
+msgid "Lowest voltage"
+msgstr "Lowest voltage"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-weather.ts:147
@@ -18416,7 +18577,7 @@ msgid "Make it new"
 msgstr "Make it new"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:80
+#: src/copy/catalog-settings.ts:82
 msgid "Make it yours"
 msgstr "Make it yours"
 
@@ -18730,9 +18891,64 @@ msgid "Materials leave the warehouse for your site."
 msgstr "Materials leave the warehouse for your site."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:26
+#: src/copy/catalog-spec-words.ts:52
+msgid "Max AC current"
+msgstr "Max AC current"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:72
+msgid "Max batteries together"
+msgstr "Max batteries together"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:71
+msgid "Max current"
+msgstr "Max current"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:81
+msgid "Max DC current"
+msgstr "Max DC current"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:26
 msgid "Max DC voltage"
 msgstr "Max DC voltage"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:51
+msgid "Max panel power"
+msgstr "Max panel power"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:41
+msgid "Max series fuse"
+msgstr "Max series fuse"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:82
+msgid "Max short circuit"
+msgstr "Max short circuit"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:76
+msgid "Max solar in a power cut"
+msgstr "Max solar in a power cut"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:89
+msgid "Max string power"
+msgstr "Max string power"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:40
+msgid "Max system voltage"
+msgstr "Max system voltage"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:83
+msgid "Max units on one AC line"
+msgstr "Max units on one AC line"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-measure.ts:12
@@ -18889,12 +19105,12 @@ msgid "Metres"
 msgstr "Metres"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:133
+#: src/copy/catalog-settings.ts:135
 msgid "Micro-inverter"
 msgstr "Micro-inverter"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:141
+#: src/copy/catalog-settings.ts:143
 msgid "Micro-inverters"
 msgstr "Micro-inverters"
 
@@ -18961,12 +19177,12 @@ msgid "Mobile tower"
 msgstr "Mobile tower"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:39
+#: src/copy/catalog-add-item.ts:34
 msgid "Model"
 msgstr "Model"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:13
+#: src/copy/catalog-import-fields.ts:15
 msgid "Model / SKU"
 msgstr "Model / SKU"
 
@@ -19003,13 +19219,13 @@ msgid "Monitor"
 msgstr "Monitor"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:151
+#: src/copy/catalog-choice-words.ts:30
 #: src/copy/proposal-builder-sheets.ts:129
 msgid "Mono"
 msgstr "Mono"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:146
+#: src/copy/catalog-choice-words.ts:25
 #: src/copy/proposal-builder-sheets.ts:126
 msgid "Mono PERC"
 msgstr "Mono PERC"
@@ -19146,6 +19362,11 @@ msgstr "More than what is left — the extra shows on this part"
 #: src/copy/studio-panels-card.ts:29
 msgid "Most energy"
 msgstr "Most energy"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:88
+msgid "Most in a string"
+msgstr "Most in a string"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-kits.ts:30
@@ -19583,72 +19804,77 @@ msgid "Moving to yearly"
 msgstr "Moving to yearly"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:30
+#: src/copy/catalog-import-fields.ts:32
 msgid "MPPT count"
 msgstr "MPPT count"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:32
+#: src/copy/catalog-spec-words.ts:32
 msgid "MPPT high voltage"
 msgstr "MPPT high voltage"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:33
+#: src/copy/catalog-import-fields.ts:35
 msgid "MPPT highest current (A)"
 msgstr "MPPT highest current (A)"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:32
+#: src/copy/catalog-import-fields.ts:34
 msgid "MPPT highest voltage (V)"
 msgstr "MPPT highest voltage (V)"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:31
+#: src/copy/catalog-spec-words.ts:31
 msgid "MPPT low voltage"
 msgstr "MPPT low voltage"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:31
+#: src/copy/catalog-import-fields.ts:33
 msgid "MPPT lowest voltage (V)"
 msgstr "MPPT lowest voltage (V)"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:30
+#: src/copy/catalog-spec-words.ts:30
 msgid "MPPT max current"
 msgstr "MPPT max current"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:28
+#: src/copy/catalog-spec-words.ts:42
+msgid "MPPT max short circuit"
+msgstr "MPPT max short circuit"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:28
 msgid "MPPT trackers"
 msgstr "MPPT trackers"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:52
+#: src/copy/catalog-add-item.ts:48
 msgid "MPPT voltage window"
 msgstr "MPPT voltage window"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:60
+#: src/copy/catalog-add-item-fields.ts:15
 msgid "Must be a whole number above 0."
 msgstr "Must be a whole number above 0."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:57
+#: src/copy/catalog-add-item-fields.ts:12
 msgid "Must be below 0."
 msgstr "Must be below 0."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:58
+#: src/copy/catalog-add-item-fields.ts:13
 msgid "Must be below 100."
 msgstr "Must be below 100."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:59
+#: src/copy/catalog-add-item-fields.ts:14
 msgid "Must be more than 0 and at most 100."
 msgstr "Must be more than 0 and at most 100."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:56
+#: src/copy/catalog-add-item-fields.ts:11
 msgid "Must be more than 0."
 msgstr "Must be more than 0."
 
@@ -19676,7 +19902,7 @@ msgid "N"
 msgstr "N"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:172
+#: src/copy/catalog-settings.ts:156
 #: src/copy/customer-merge.ts:106
 #: src/copy/lead-detail-sheets.ts:106
 #: src/copy/lead-import.ts:120
@@ -19800,7 +20026,7 @@ msgid "Need you"
 msgstr "Need you"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:80
+#: src/copy/catalog-add-item.ts:76
 msgid "Needed"
 msgstr "Needed"
 
@@ -19815,7 +20041,12 @@ msgid "Needed after all: {row}"
 msgstr "Needed after all: {row}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:54
+#: src/copy/catalog-spec-words.ts:85
+msgid "Needed under every panel"
+msgstr "Needed under every panel"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-add-item-fields.ts:9
 msgid "Needed."
 msgstr "Needed."
 
@@ -20272,7 +20503,7 @@ msgid "Next option"
 msgstr "Next option"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:79
+#: src/copy/catalog-settings.ts:81
 msgid "Next page"
 msgstr "Next page"
 
@@ -20328,7 +20559,8 @@ msgid "Next: you draw the roof."
 msgstr "Next: you draw the roof."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:157
+#: src/copy/catalog-choice-words.ts:37
+#: src/copy/catalog-settings.ts:149
 msgid "NMC"
 msgstr "NMC"
 
@@ -20338,6 +20570,7 @@ msgid "no"
 msgstr "no"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-choice-words.ts:44
 #: src/copy/catalog-editor.ts:73
 #: src/copy/proposal-builder-sheets.ts:197
 #: src/copy/studio-steel-sheets.ts:40
@@ -20371,7 +20604,7 @@ msgid "No {mark} mark. The subsidy asks for one."
 msgstr "No {mark} mark. The subsidy asks for one."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:53
+#: src/copy/catalog-settings.ts:55
 msgid "No {schemes} flag recorded"
 msgstr "No {schemes} flag recorded"
 
@@ -21037,12 +21270,12 @@ msgid "No price in your market"
 msgstr "No price in your market"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:40
+#: src/copy/catalog-settings.ts:42
 msgid "No price set"
 msgstr "No price set"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:72
+#: src/copy/catalog-add-item.ts:68
 msgid "No price yet; a catalog manager adds it later."
 msgstr "No price yet; a catalog manager adds it later."
 
@@ -21149,7 +21382,7 @@ msgid "No refund is made mid-cycle."
 msgstr "No refund is made mid-cycle."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:24
+#: src/copy/catalog-settings.ts:26
 msgid "No release published yet"
 msgstr "No release published yet"
 
@@ -21420,12 +21653,12 @@ msgid "Nobody knows where people come up on {roof}."
 msgstr "Nobody knows where people come up on {roof}."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:34
+#: src/copy/catalog-spec-words.ts:34
 msgid "Nominal voltage"
 msgstr "Nominal voltage"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:38
+#: src/copy/catalog-import-fields.ts:40
 msgid "Nominal voltage (V)"
 msgstr "Nominal voltage (V)"
 
@@ -21443,6 +21676,11 @@ msgstr "Nominal voltage (V)"
 #: src/copy/studio-weather.ts:48
 msgid "None"
 msgstr "None"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-choice-words.ts:56
+msgid "None inside"
+msgstr "None inside"
 
 #. js-lingui-explicit-id
 #: src/copy/project-detail.ts:76
@@ -21505,12 +21743,12 @@ msgid "Not added"
 msgstr "Not added"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:75
+#: src/copy/catalog-add-item.ts:71
 msgid "Not added — everything you typed is still here."
 msgstr "Not added — everything you typed is still here."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:76
+#: src/copy/catalog-add-item.ts:72
 msgid "Not added or selected — everything you typed is still here."
 msgstr "Not added or selected — everything you typed is still here."
 
@@ -21812,6 +22050,7 @@ msgid "not known"
 msgstr "not known"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-add-item.ts:40
 #: src/copy/studio-steel-engineer.ts:40
 #: src/copy/studio-steel-sheets.ts:35
 #: src/copy/studio-steel-sheets.ts:41
@@ -22282,7 +22521,7 @@ msgid "Nothing found that shades your roof."
 msgstr "Nothing found that shades your roof."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:82
+#: src/copy/catalog-add-item.ts:78
 msgid "Nothing has been created."
 msgstr "Nothing has been created."
 
@@ -22292,7 +22531,7 @@ msgid "Nothing has been used this cycle. Your caps and what’s included are bel
 msgstr "Nothing has been used this cycle. Your caps and what’s included are below, ready when you start."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:90
+#: src/copy/catalog-settings.ts:92
 msgid "Nothing has changed — your items, your overrides and the price book are exactly as you left them, and nothing has been published or archived."
 msgstr "Nothing has changed — your items, your overrides and the price book are exactly as you left them, and nothing has been published or archived."
 
@@ -22708,11 +22947,13 @@ msgid "Off the scan: {height} high"
 msgstr "Off the scan: {height} high"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-settings.ts:166
 #: src/copy/proposal-document-cover.ts:31
 msgid "off-grid"
 msgstr "off-grid"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-choice-words.ts:50
 #: src/copy/proposal-builder-sheets.ts:136
 #: src/copy/proposal-builder-system.ts:102
 #: src/copy/proposal-document-pages.ts:59
@@ -23121,6 +23362,11 @@ msgid "Only records you can open"
 msgstr "Only records you can open"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-choice-words.ts:69
+msgid "Only shuts off"
+msgstr "Only shuts off"
+
+#. js-lingui-explicit-id
 #: src/copy/payments-screen.ts:143
 msgid "Only the owner changes where money goes."
 msgstr "Only the owner changes where money goes."
@@ -23341,7 +23587,7 @@ msgid "Open this proposal"
 msgstr "Open this proposal"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:19
+#: src/copy/catalog-import-fields.ts:21
 msgid "Open-circuit voltage (V)"
 msgstr "Open-circuit voltage (V)"
 
@@ -23422,17 +23668,17 @@ msgid "Operations Home"
 msgstr "Operations Home"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:134
+#: src/copy/catalog-settings.ts:136
 msgid "Optimiser"
 msgstr "Optimiser"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:142
+#: src/copy/catalog-settings.ts:144
 msgid "Optimisers"
 msgstr "Optimisers"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:46
+#: src/copy/catalog-add-item.ts:42
 #: src/copy/stepper.ts:18
 msgid "Optional"
 msgstr "Optional"
@@ -23448,7 +23694,7 @@ msgid "Optional — your initials show once you type a name."
 msgstr "Optional — your initials show once you type a name."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:48
+#: src/copy/catalog-add-item.ts:44
 msgid "Optional values"
 msgstr "Optional values"
 
@@ -23632,7 +23878,7 @@ msgid "Overhang"
 msgstr "Overhang"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:113
+#: src/copy/catalog-settings.ts:115
 msgid "Overridden"
 msgstr "Overridden"
 
@@ -23839,7 +24085,7 @@ msgid "Palm"
 msgstr "Palm"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:130
+#: src/copy/catalog-settings.ts:132
 msgid "Panel"
 msgstr "Panel"
 
@@ -23857,6 +24103,11 @@ msgstr "Panel long side, mm"
 #: src/copy/studio-steel-kits.ts:38
 msgid "Panel short side, mm"
 msgstr "Panel short side, mm"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:184
+msgid "Panel side"
+msgstr "Panel side"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-findings.ts:98
@@ -23884,7 +24135,7 @@ msgid "panels"
 msgstr "panels"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:138
+#: src/copy/catalog-settings.ts:140
 #: src/copy/proposal-after-versions.ts:69
 #: src/copy/proposal-builder-sheets.ts:105
 #: src/copy/studio-steel-views.ts:34
@@ -23921,6 +24172,11 @@ msgstr "Panels keep {gap} from the edge."
 #: src/copy/studio-panels-place.ts:40
 msgid "Panels keep {gap} from where two sides meet."
 msgstr "Panels keep {gap} from where two sides meet."
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:78
+msgid "Panels per unit"
+msgstr "Panels per unit"
 
 #. js-lingui-explicit-id
 #: src/copy/document-defaults.ts:38
@@ -24116,7 +24372,7 @@ msgid "Past due"
 msgstr "Past due"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:23
+#: src/copy/catalog-settings.ts:25
 msgid "past releases"
 msgstr "past releases"
 
@@ -24448,7 +24704,7 @@ msgid "PDF · {files, plural, one {# file} other {# files}} · made when you han
 msgstr "PDF · {files, plural, one {# file} other {# files}} · made when you hand over"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:15
+#: src/copy/catalog-import-fields.ts:17
 msgid "Peak power (Wp)"
 msgstr "Peak power (Wp)"
 
@@ -24564,8 +24820,8 @@ msgid "phases"
 msgstr "phases"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:25
-#: src/copy/catalog-import-fields.ts:29
+#: src/copy/catalog-import-fields.ts:31
+#: src/copy/catalog-spec-words.ts:25
 #: src/copy/proposal-builder-sheets.ts:113
 msgid "Phases"
 msgstr "Phases"
@@ -25090,8 +25346,8 @@ msgid "Plans and prices"
 msgstr "Plans and prices"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:111
-#: src/copy/catalog-settings.ts:118
+#: src/copy/catalog-settings.ts:113
+#: src/copy/catalog-settings.ts:120
 #: src/copy/catalog-words.ts:45
 msgid "Platform"
 msgstr "Platform"
@@ -25137,7 +25393,7 @@ msgid "Pmax per °C"
 msgstr "Pmax per °C"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:20
+#: src/copy/catalog-spec-words.ts:20
 msgid "Pmax temp. coefficient"
 msgstr "Pmax temp. coefficient"
 
@@ -25167,7 +25423,7 @@ msgid "Points with no rib"
 msgstr "Points with no rib"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:149
+#: src/copy/catalog-choice-words.ts:28
 #: src/copy/proposal-builder-sheets.ts:130
 msgid "Poly"
 msgstr "Poly"
@@ -25223,29 +25479,29 @@ msgid "Power line tower"
 msgstr "Power line tower"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:24
+#: src/copy/catalog-import-fields.ts:26
 msgid "Power temperature coefficient (%/°C)"
 msgstr "Power temperature coefficient (%/°C)"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:42
+#: src/copy/catalog-settings.ts:44
 msgid "Prefer"
 msgstr "Prefer"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:47
+#: src/copy/catalog-settings.ts:49
 msgid "Prefer {name}"
 msgstr "Prefer {name}"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-editor.ts:77
-#: src/copy/catalog-settings.ts:41
+#: src/copy/catalog-settings.ts:43
 #: src/copy/studio-panels.ts:44
 msgid "Preferred"
 msgstr "Preferred"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:171
+#: src/copy/catalog-settings.ts:155
 msgid "Preferred first"
 msgstr "Preferred first"
 
@@ -25303,7 +25559,7 @@ msgid "Previous option"
 msgstr "Previous option"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:78
+#: src/copy/catalog-settings.ts:80
 msgid "Previous page"
 msgstr "Previous page"
 
@@ -25314,9 +25570,9 @@ msgstr "Previous step"
 
 #. js-lingui-explicit-id
 #: src/copy/billing-home.ts:62
-#: src/copy/catalog-add-item.ts:34
+#: src/copy/catalog-add-item.ts:29
 #: src/copy/catalog-editor.ts:19
-#: src/copy/catalog-settings.ts:173
+#: src/copy/catalog-settings.ts:157
 #: src/copy/crm-vocabulary.ts:113
 #: src/copy/customer-page-sheets.ts:17
 #: src/copy/proposal-after-list.ts:29
@@ -25341,7 +25597,7 @@ msgid "Price book"
 msgstr "Price book"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:39
+#: src/copy/catalog-settings.ts:41
 msgid "Price comes from"
 msgstr "Price comes from"
 
@@ -25356,7 +25612,7 @@ msgid "Price overrides"
 msgstr "Price overrides"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:14
+#: src/copy/catalog-import-fields.ts:16
 msgid "Price per unit"
 msgstr "Price per unit"
 
@@ -25811,7 +26067,7 @@ msgid "Provisional"
 msgstr "Provisional"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:25
+#: src/copy/catalog-settings.ts:27
 msgid "Publish"
 msgstr "Publish"
 
@@ -26124,6 +26380,11 @@ msgid "Raised middle’s width"
 msgstr "Raised middle’s width"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-choice-words.ts:68
+msgid "Raises each panel"
+msgstr "Raises each panel"
+
+#. js-lingui-explicit-id
 #: src/copy/company-signup.ts:44
 msgid "Rajesh Kulkarni"
 msgstr "Rajesh Kulkarni"
@@ -26144,32 +26405,32 @@ msgid "Rate name"
 msgstr "Rate name"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:44
+#: src/copy/catalog-import-fields.ts:46
 msgid "Rated AC output (W)"
 msgstr "Rated AC output (W)"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:38
+#: src/copy/catalog-spec-words.ts:38
 msgid "Rated AC power"
 msgstr "Rated AC power"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:45
+#: src/copy/catalog-import-fields.ts:47
 msgid "Rated input (W)"
 msgstr "Rated input (W)"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:39
+#: src/copy/catalog-spec-words.ts:39
 msgid "Rated input power"
 msgstr "Rated input power"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:9
+#: src/copy/catalog-spec-words.ts:9
 msgid "Rated power"
 msgstr "Rated power"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:20
+#: src/copy/catalog-settings.ts:22
 #: src/copy/plan-selection.ts:72
 #: src/copy/price-book.ts:53
 msgid "Rates"
@@ -26535,7 +26796,7 @@ msgid "Received on"
 msgstr "Received on"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:174
+#: src/copy/catalog-settings.ts:158
 msgid "Recently changed"
 msgstr "Recently changed"
 
@@ -26678,7 +26939,7 @@ msgid "Refunded. Credit note {number} is in your invoices."
 msgstr "Refunded. Credit note {number} is in your invoices."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:21
+#: src/copy/catalog-settings.ts:23
 msgid "Release"
 msgstr "Release"
 
@@ -26938,7 +27199,7 @@ msgid "Reported"
 msgstr "Reported"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:126
+#: src/copy/catalog-settings.ts:128
 msgid "Representative data"
 msgstr "Representative data"
 
@@ -27100,7 +27361,7 @@ msgid "Resolve or waive a remote-survey gap"
 msgstr "Resolve or waive a remote-survey gap"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:46
+#: src/copy/catalog-settings.ts:48
 #: src/copy/catalog-views.ts:144
 #: src/copy/payment-terms.ts:34
 msgid "Restore"
@@ -28098,7 +28359,7 @@ msgid "Search"
 msgstr "Search"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:28
+#: src/copy/catalog-settings.ts:30
 msgid "Search brand, model or SKU"
 msgstr "Search brand, model or SKU"
 
@@ -28148,7 +28409,7 @@ msgid "Search rates"
 msgstr "Search rates"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:29
+#: src/copy/catalog-settings.ts:31
 msgid "Search the catalog"
 msgstr "Search the catalog"
 
@@ -28554,12 +28815,12 @@ msgid "Set a target"
 msgstr "Set a target"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:73
+#: src/copy/catalog-add-item.ts:69
 msgid "Set by Catalog settings."
 msgstr "Set by Catalog settings."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:74
+#: src/copy/catalog-add-item.ts:70
 msgid "Set by the component picker."
 msgstr "Set by the component picker."
 
@@ -28877,7 +29138,7 @@ msgid "Short rails on the crests"
 msgstr "Short rails on the crests"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:21
+#: src/copy/catalog-import-fields.ts:23
 msgid "Short-circuit current (A)"
 msgstr "Short-circuit current (A)"
 
@@ -28918,7 +29179,7 @@ msgid "Show {hidden} more {noun} ({total} in total)"
 msgstr "Show {hidden} more {noun} ({total} in total)"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:50
+#: src/copy/catalog-settings.ts:52
 msgid "Show {name} in pickers"
 msgstr "Show {name} in pickers"
 
@@ -28979,7 +29240,7 @@ msgid "Show more changes"
 msgstr "Show more changes"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:97
+#: src/copy/catalog-settings.ts:99
 msgid "Show more items"
 msgstr "Show more items"
 
@@ -29233,7 +29494,7 @@ msgid "single phase"
 msgstr "single phase"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:49
+#: src/copy/catalog-choice-words.ts:20
 msgid "Single phase"
 msgstr "Single phase"
 
@@ -29466,6 +29727,26 @@ msgid "Smaller"
 msgstr "Smaller"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:45
+msgid "Smaller MPPT max current"
+msgstr "Smaller MPPT max current"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:46
+msgid "Smaller MPPT max short circuit"
+msgstr "Smaller MPPT max short circuit"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:43
+msgid "Smaller MPPT trackers"
+msgstr "Smaller MPPT trackers"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:79
+msgid "Smallest panel"
+msgstr "Smallest panel"
+
+#. js-lingui-explicit-id
 #: src/copy/sign-in.ts:112
 msgid "SMS codes are paused for {lockMinutes} minutes, so linking waits."
 msgstr "SMS codes are paused for {lockMinutes} minutes, so linking waits."
@@ -29679,7 +29960,7 @@ msgid "Soon"
 msgstr "Soon"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:33
+#: src/copy/catalog-settings.ts:35
 #: src/copy/filter-bar.ts:10
 msgid "Sort"
 msgstr "Sort"
@@ -29695,7 +29976,7 @@ msgid "Sort projects"
 msgstr "Sort projects"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:34
+#: src/copy/catalog-settings.ts:36
 #: src/copy/list-top.ts:27
 msgid "Sort: {order}"
 msgstr "Sort: {order}"
@@ -29763,7 +30044,7 @@ msgid "spacing"
 msgstr "spacing"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:32
+#: src/copy/catalog-add-item.ts:27
 #: src/copy/proposal-builder-sheets.ts:115
 #: src/copy/proposal-builder-sheets.ts:191
 msgid "Specification"
@@ -29997,6 +30278,11 @@ msgstr "Start values"
 #: src/copy/price-book.ts:28
 msgid "Start version {number}"
 msgstr "Start version {number}"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:48
+msgid "Start voltage"
+msgstr "Start voltage"
 
 #. js-lingui-explicit-id
 #: src/copy/setup-ready.ts:13
@@ -30258,7 +30544,7 @@ msgid "Stop matching"
 msgstr "Stop matching"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:48
+#: src/copy/catalog-settings.ts:50
 msgid "Stop preferring {name}"
 msgstr "Stop preferring {name}"
 
@@ -30315,9 +30601,14 @@ msgid "Street light"
 msgstr "Street light"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:178
+#: src/copy/catalog-settings.ts:163
 msgid "string"
 msgstr "string"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-choice-words.ts:47
+msgid "String"
+msgstr "String"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-parts.ts:107
@@ -30325,10 +30616,15 @@ msgid "Stringer bars"
 msgstr "Stringer bars"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:29
-#: src/copy/catalog-import-fields.ts:34
+#: src/copy/catalog-import-fields.ts:36
+#: src/copy/catalog-spec-words.ts:29
 msgid "Strings per MPPT"
 msgstr "Strings per MPPT"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:44
+msgid "Strings per smaller MPPT"
+msgstr "Strings per smaller MPPT"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-weather.ts:103
@@ -31403,7 +31699,7 @@ msgid "That did not save. Try again."
 msgstr "That did not save. Try again."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:98
+#: src/copy/catalog-settings.ts:100
 msgid "That didn't save — the catalog service didn't answer. {still}"
 msgstr "That didn't save — the catalog service didn't answer. {still}"
 
@@ -31713,6 +32009,11 @@ msgid "The bolt goes {depth} deep here, {share} of the slab. Your engineer decid
 msgstr "The bolt goes {depth} deep here, {share} of the slab. Your engineer decides."
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:187
+msgid "The box and its place"
+msgstr "The box and its place"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-said.ts:67
 msgid "the cable lines cannot keep both the anchors’ spacing and the clamp range"
 msgstr "the cable lines cannot keep both the anchors’ spacing and the clamp range"
@@ -31738,7 +32039,7 @@ msgid "The call is on your tasks. They asked for it themselves."
 msgstr "The call is on your tasks. They asked for it themselves."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:89
+#: src/copy/catalog-settings.ts:91
 msgid "The catalog didn't load"
 msgstr "The catalog didn't load"
 
@@ -32174,6 +32475,11 @@ msgid "The height map reads {map} here: level with this roof."
 msgstr "The height map reads {map} here: level with this roof."
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-choice-words.ts:60
+msgid "The house (AC)"
+msgstr "The house (AC)"
+
+#. js-lingui-explicit-id
 #: src/copy/lead-import-rows.ts:80
 msgid "The import could not write this row."
 msgstr "The import could not write this row."
@@ -32230,6 +32536,11 @@ msgid "The installers did not load."
 msgstr "The installers did not load."
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-choice-words.ts:59
+msgid "The inverter (DC)"
+msgstr "The inverter (DC)"
+
+#. js-lingui-explicit-id
 #: src/copy/document-defaults.ts:50
 msgid "The inverter is connected and the meter application is filed."
 msgstr "The inverter is connected and the meter application is filed."
@@ -32250,37 +32561,37 @@ msgid "The invite works for {days, plural, one {# day} other {# days}}"
 msgstr "The invite works for {days, plural, one {# day} other {# days}}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:31
+#: src/copy/catalog-add-item.ts:26
 msgid "The item"
 msgstr "The item"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:106
+#: src/copy/catalog-settings.ts:108
 msgid "The item is still archived."
 msgstr "The item is still archived."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:102
+#: src/copy/catalog-settings.ts:104
 msgid "The item is still hidden from pickers."
 msgstr "The item is still hidden from pickers."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:101
+#: src/copy/catalog-settings.ts:103
 msgid "The item is still in every picker."
 msgstr "The item is still in every picker."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:105
+#: src/copy/catalog-settings.ts:107
 msgid "The item is still in the list."
 msgstr "The item is still in the list."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:104
+#: src/copy/catalog-settings.ts:106
 msgid "The item is still not preferred."
 msgstr "The item is still not preferred."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:103
+#: src/copy/catalog-settings.ts:105
 msgid "The item is still preferred."
 msgstr "The item is still preferred."
 
@@ -32542,7 +32853,7 @@ msgid "the panel names no hole spacing"
 msgstr "the panel names no hole spacing"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:49
+#: src/copy/catalog-add-item.ts:45
 msgid "The panel saves without them. Without the Pmax temp. coefficient, string sizing marks its window estimated. Without bifaciality, the panel's back counts as producing nothing."
 msgstr "The panel saves without them. Without the Pmax temp. coefficient, string sizing marks its window estimated. Without bifaciality, the panel's back counts as producing nothing."
 
@@ -33745,7 +34056,7 @@ msgid "Thickness, mm"
 msgstr "Thickness, mm"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:152
+#: src/copy/catalog-choice-words.ts:31
 #: src/copy/proposal-builder-sheets.ts:132
 msgid "Thin-film"
 msgstr "Thin-film"
@@ -33809,8 +34120,8 @@ msgstr "This deal claims no subsidy"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-objects.ts:53
-msgid "This design is full, so that change was not kept. Remove some panels, a roof or a thing to make room."
-msgstr "This design is full, so that change was not kept. Remove some panels, a roof or a thing to make room."
+msgid "This design is full. Put the rest in a second design on this lead."
+msgstr "This design is full. Put the rest in a second design on this lead."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-objects.ts:52
@@ -34523,7 +34834,7 @@ msgid "three phase"
 msgstr "three phase"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:50
+#: src/copy/catalog-choice-words.ts:21
 msgid "Three phase"
 msgstr "Three phase"
 
@@ -34952,7 +35263,7 @@ msgid "Top view"
 msgstr "Top view"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:147
+#: src/copy/catalog-choice-words.ts:26
 #: src/copy/proposal-builder-sheets.ts:127
 msgid "TOPCon"
 msgstr "TOPCon"
@@ -35088,10 +35399,10 @@ msgstr "Try a part of the invoice number."
 #: src/copy/billing-home.ts:56
 #: src/copy/billing-strip.ts:37
 #: src/copy/branding.ts:58
-#: src/copy/catalog-add-item.ts:77
+#: src/copy/catalog-add-item.ts:73
 #: src/copy/catalog-editor.ts:79
 #: src/copy/catalog-import.ts:50
-#: src/copy/catalog-settings.ts:93
+#: src/copy/catalog-settings.ts:95
 #: src/copy/customer-page-phases.ts:25
 #: src/copy/customer-page-proposal.ts:56
 #: src/copy/lead-designs.ts:41
@@ -35285,6 +35596,11 @@ msgid "Twice a month"
 msgstr "Twice a month"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:62
+msgid "Two can share the backup"
+msgstr "Two can share the backup"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-panels-change.ts:20
 msgid "Two panels in one design."
 msgstr "Two panels in one design."
@@ -35315,6 +35631,21 @@ msgstr "Type"
 #: src/copy/studio-sheet.ts:66
 msgid "Type {name}"
 msgstr "Type {name}"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-choice-words.ts:53
+msgid "Type 1+2"
+msgstr "Type 1+2"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-choice-words.ts:54
+msgid "Type 2"
+msgstr "Type 2"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-choice-words.ts:55
+msgid "Type 3"
+msgstr "Type 3"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-sizes.ts:68
@@ -35571,7 +35902,7 @@ msgid "Up to {mm} in one day"
 msgstr "Up to {mm} in one day"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:55
+#: src/copy/catalog-add-item-fields.ts:10
 msgid "Up to 120 characters."
 msgstr "Up to 120 characters."
 
@@ -35744,12 +36075,12 @@ msgid "Upright"
 msgstr "Upright"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:33
+#: src/copy/catalog-spec-words.ts:33
 msgid "Usable energy"
 msgstr "Usable energy"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:37
+#: src/copy/catalog-import-fields.ts:39
 msgid "Usable energy (kWh)"
 msgstr "Usable energy (kWh)"
 
@@ -36067,7 +36398,7 @@ msgid "Verified"
 msgstr "Verified"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:124
+#: src/copy/catalog-settings.ts:126
 msgid "Verified datasheet"
 msgstr "Verified datasheet"
 
@@ -36210,12 +36541,12 @@ msgid "View only"
 msgstr "View only"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:84
+#: src/copy/catalog-settings.ts:86
 msgid "View only — {owners} or Operations edit."
 msgstr "View only — {owners} or Operations edit."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:85
+#: src/copy/catalog-settings.ts:87
 msgid "View only — an owner or Operations edits."
 msgstr "View only — an owner or Operations edits."
 
@@ -36272,13 +36603,13 @@ msgid "Visit rescheduled · {date}, {time}"
 msgstr "Visit rescheduled · {date}, {time}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:16
+#: src/copy/catalog-spec-words.ts:16
 #: src/copy/studio-panels.ts:83
 msgid "Vmp"
 msgstr "Vmp"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:15
+#: src/copy/catalog-spec-words.ts:15
 #: src/copy/studio-panels.ts:82
 msgid "Voc"
 msgstr "Voc"
@@ -36289,7 +36620,7 @@ msgid "Voc per °C"
 msgstr "Voc per °C"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:19
+#: src/copy/catalog-spec-words.ts:19
 msgid "Voc temp. coefficient"
 msgstr "Voc temp. coefficient"
 
@@ -36322,12 +36653,12 @@ msgid "Voice minutes a month"
 msgstr "Voice minutes a month"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:20
+#: src/copy/catalog-import-fields.ts:22
 msgid "Voltage at max power (V)"
 msgstr "Voltage at max power (V)"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:23
+#: src/copy/catalog-import-fields.ts:25
 msgid "Voltage temperature coefficient (%/°C)"
 msgstr "Voltage temperature coefficient (%/°C)"
 
@@ -36543,7 +36874,7 @@ msgid "Wants changes"
 msgstr "Wants changes"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:22
+#: src/copy/catalog-spec-words.ts:22
 #: src/copy/proposal-builder-sheets.ts:110
 #: src/copy/proposal-builder-sheets.ts:193
 #: src/copy/studio-panels.ts:89
@@ -36551,7 +36882,7 @@ msgid "Warranty"
 msgstr "Warranty"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:26
+#: src/copy/catalog-import-fields.ts:28
 msgid "Warranty (years)"
 msgstr "Warranty (years)"
 
@@ -36822,14 +37153,14 @@ msgid "Weekly"
 msgstr "Weekly"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:23
+#: src/copy/catalog-spec-words.ts:23
 #: src/copy/studio-panels.ts:88
 #: src/copy/studio-steel-parts.ts:124
 msgid "Weight"
 msgstr "Weight"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:27
+#: src/copy/catalog-import-fields.ts:29
 msgid "Weight (kg)"
 msgstr "Weight (kg)"
 
@@ -37081,8 +37412,13 @@ msgid "What it changes"
 msgstr "What it changes"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:36
-#: src/copy/catalog-settings.ts:36
+#: src/copy/catalog-spec-words.ts:84
+msgid "What it does"
+msgstr "What it does"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-add-item.ts:31
+#: src/copy/catalog-settings.ts:38
 #: src/copy/studio-roof-kinds.ts:32
 #: src/copy/studio-sheet.ts:28
 msgid "What it is"
@@ -37119,27 +37455,27 @@ msgid "What my plan includes"
 msgstr "What my plan includes"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:109
+#: src/copy/catalog-add-item.ts:105
 msgid "What one battery costs you, before tax."
 msgstr "What one battery costs you, before tax."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:108
+#: src/copy/catalog-add-item.ts:104
 msgid "What one inverter costs you, before tax."
 msgstr "What one inverter costs you, before tax."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:110
+#: src/copy/catalog-add-item.ts:106
 msgid "What one micro-inverter costs you, before tax."
 msgstr "What one micro-inverter costs you, before tax."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:111
+#: src/copy/catalog-add-item.ts:107
 msgid "What one optimiser costs you, before tax."
 msgstr "What one optimiser costs you, before tax."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:107
+#: src/copy/catalog-add-item.ts:103
 msgid "What one panel costs you, before tax."
 msgstr "What one panel costs you, before tax."
 
@@ -37190,7 +37526,7 @@ msgid "What this cycle has used"
 msgstr "What this cycle has used"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:79
+#: src/copy/catalog-add-item.ts:75
 msgid "What this form needs"
 msgstr "What this form needs"
 
@@ -37307,7 +37643,7 @@ msgid "What you typed goes on its timeline. Your company’s owner is told."
 msgstr "What you typed goes on its timeline. Your company’s owner is told."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:83
+#: src/copy/catalog-add-item.ts:79
 msgid "What you typed has no undo."
 msgstr "What you typed has no undo."
 
@@ -37612,7 +37948,7 @@ msgid "Who it is for"
 msgstr "Who it is for"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:38
+#: src/copy/catalog-add-item.ts:33
 msgid "Who makes it"
 msgstr "Who makes it"
 
@@ -37724,7 +38060,7 @@ msgid "Why? You do not have to say."
 msgstr "Why? You do not have to say."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:12
+#: src/copy/catalog-spec-words.ts:12
 #: src/copy/studio-objects.ts:75
 #: src/copy/studio-panels.ts:81
 #: src/copy/studio-size.ts:13
@@ -37733,7 +38069,7 @@ msgid "Width"
 msgstr "Width"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:18
+#: src/copy/catalog-import-fields.ts:20
 msgid "Width (mm)"
 msgstr "Width (mm)"
 
@@ -37993,6 +38329,11 @@ msgid "Working out what this change costs"
 msgstr "Working out what this change costs"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-spec-words.ts:74
+msgid "Works with these brands"
+msgstr "Works with these brands"
+
+#. js-lingui-explicit-id
 #: src/copy/stat-card.ts:19
 msgid "worse"
 msgstr "worse"
@@ -38084,7 +38425,7 @@ msgid "Yearly’s {toRate} a day against monthly’s {fromRate} a day."
 msgstr "Yearly’s {toRate} a day against monthly’s {fromRate} a day."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:44
+#: src/copy/catalog-spec-words.ts:94
 #: src/copy/proposal-builder-system.ts:81
 msgid "years"
 msgstr "years"
@@ -38106,6 +38447,7 @@ msgid "yes"
 msgstr "yes"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-choice-words.ts:43
 #: src/copy/catalog-editor.ts:72
 #: src/copy/proposal-builder-sheets.ts:196
 #: src/copy/studio-steel-sheets.ts:39
@@ -38506,7 +38848,7 @@ msgid "Your catalog has newer numbers for {panel}."
 msgstr "Your catalog has newer numbers for {panel}."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:81
+#: src/copy/catalog-settings.ts:83
 msgid "Your catalog starts with {count} platform items and no prices. Add your own SKUs, or set a platform item's price from the item."
 msgstr "Your catalog starts with {count} platform items and no prices. Add your own SKUs, or set a platform item's price from the item."
 
@@ -38998,13 +39340,13 @@ msgstr "Your other jobs"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-editor.ts:26
-#: src/copy/catalog-settings.ts:120
+#: src/copy/catalog-settings.ts:122
 msgid "Your override"
 msgstr "Your override"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:35
-#: src/copy/catalog-settings.ts:125
+#: src/copy/catalog-add-item.ts:30
+#: src/copy/catalog-settings.ts:127
 #: src/copy/studio-steel-walks-one.ts:96
 msgid "Your own"
 msgstr "Your own"
@@ -39149,7 +39491,7 @@ msgid "Your price"
 msgstr "Your price"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:63
+#: src/copy/catalog-add-item.ts:59
 msgid "Your price (optional)"
 msgstr "Your price (optional)"
 
@@ -39275,8 +39617,8 @@ msgstr "your saving a month"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-editor.ts:10
-#: src/copy/catalog-settings.ts:112
-#: src/copy/catalog-settings.ts:119
+#: src/copy/catalog-settings.ts:114
+#: src/copy/catalog-settings.ts:121
 msgid "Your SKU"
 msgstr "Your SKU"
 

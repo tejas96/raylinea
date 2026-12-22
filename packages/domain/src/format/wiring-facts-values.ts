@@ -1,0 +1,179 @@
+import type { CableTable, WiringMarketFacts } from './wiring-facts';
+
+/**
+ * The values of the wiring's market facts (`wiring-facts.ts`): the code's own, which a pack stored
+ * before them and any market with none of its own read, and India's. A number no paper is named for is
+ * the product's own, and waits for an engineer's yes.
+ */
+
+const OURS = 'Our own working value. An engineer confirms it.';
+
+/**
+ * Solar cable H1Z2Z2-K, plus and minus side by side on a surface. Its ohms are the 20 °C ones of the same
+ * sheet, taken to 70 °C (copper: 1.196 times).
+ */
+const DC_CABLE: CableTable = {
+  sizes: [
+    { mm2: 4, amps: 44, ohmKm: 6.09 },
+    { mm2: 6, amps: 57, ohmKm: 4.06 },
+    { mm2: 10, amps: 79, ohmKm: 2.33 },
+    { mm2: 16, amps: 107, ohmKm: 1.48 },
+  ],
+  heat: [
+    { upToC: 60, share: 1 },
+    { upToC: 70, share: 0.92 },
+    { upToC: 80, share: 0.84 },
+    { upToC: 90, share: 0.75 },
+  ],
+  source: 'EN 50618, as a cable maker lists it (AEI Cables, H1Z2Z2-K, December 2020).',
+};
+
+/** Copper cable with PVC, three wires that carry, fixed on a wall. Ohms at 70 °C (IEC 60228, 1.196 times). */
+const AC_CABLE: CableTable = {
+  sizes: [
+    { mm2: 4, amps: 32, ohmKm: 5.52 },
+    { mm2: 6, amps: 41, ohmKm: 3.69 },
+    { mm2: 10, amps: 57, ohmKm: 2.19 },
+    { mm2: 16, amps: 76, ohmKm: 1.38 },
+    { mm2: 25, amps: 96, ohmKm: 0.87 },
+    { mm2: 35, amps: 119, ohmKm: 0.627 },
+    { mm2: 50, amps: 144, ohmKm: 0.463 },
+    { mm2: 70, amps: 184, ohmKm: 0.321 },
+    { mm2: 95, amps: 223, ohmKm: 0.231 },
+    { mm2: 120, amps: 259, ohmKm: 0.183 },
+    { mm2: 150, amps: 299, ohmKm: 0.148 },
+    { mm2: 185, amps: 341, ohmKm: 0.119 },
+    { mm2: 240, amps: 403, ohmKm: 0.09 },
+    { mm2: 300, amps: 464, ohmKm: 0.072 },
+  ],
+  heat: [
+    { upToC: 30, share: 1 },
+    { upToC: 35, share: 0.94 },
+    { upToC: 40, share: 0.87 },
+    { upToC: 45, share: 0.79 },
+    { upToC: 50, share: 0.71 },
+    { upToC: 55, share: 0.61 },
+    { upToC: 60, share: 0.5 },
+  ],
+  source:
+    'IEC 60364-5-52, tables B.52.4 and B.52.14, on a wall. The paper is paid: an engineer confirms.',
+};
+
+/** What a pack stored before these facts reads, and any market with none of its own. */
+export const WIRING_FACTS_DEFAULT: WiringMarketFacts = {
+  dcLimitV: { building: null, fencedGround: null, source: 'No rule is known for this country.' },
+  shutOff: { eachPanel: false, source: 'No rule is known for this country.' },
+  strings: {
+    riseFrameC: 25,
+    riseFlatC: 35,
+    tempCoeffPmaxPct: -0.35,
+    panelMaxSystemV: 1000,
+    panelMaxFuseA: 25,
+    shortCircuitTimes: 1.25,
+    rearShare: 0.135,
+    lateStartV: 1500,
+    source: OURS,
+  },
+  height: {
+    per100M: 0.65,
+    farWarmestC: 0,
+    source: 'The standard air of ISO 2533, and our own care.',
+  },
+  loss: { dcPercent: 2, acPercent: 2, batteryPercent: 1, source: OURS },
+  dcCable: DC_CABLE,
+  acCable: AC_CABLE,
+  fuse: {
+    leastTimes: 1.5,
+    mostTimes: 2.4,
+    sizesA: [10, 12, 15, 16, 20, 25, 30, 32, 35, 40, 50, 63],
+    source: 'IEC 62548, as others read it. The paper is paid: an engineer confirms.',
+  },
+  breaker: {
+    times: 1.25,
+    sizesA: [
+      6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 320, 400, 500, 630, 800, 1000,
+      1250, 1600, 2000, 2500, 3200, 4000, 5000, 6300,
+    ],
+    smallToA: 63,
+    switchPastM: 3,
+    source: OURS,
+  },
+  surge: { bothEndsPastM: 10, source: OURS },
+  leakSwitch: null,
+  earth: {
+    pits: 1,
+    mostOhm: 5,
+    wireMm2: 6,
+    wireWithRodMm2: 16,
+    boxWireMostMm2: 16,
+    source: OURS,
+  },
+  supply: {
+    shapes: [
+      { phases: 1, volts: 230 },
+      { phases: 3, volts: 400 },
+    ],
+    onePhaseUnderKw: null,
+    onePhaseBoxesUnderKw: null,
+    phaseGapMostKw: 3,
+    lowVoltageMostKw: null,
+    transformerMostKva: 2500,
+    source: OURS,
+  },
+  powerCompany: {
+    name: { en: 'power company', hi: 'बिजली कंपनी', mr: 'वीज कंपनी' },
+    counts: 'inverter',
+    lastPanelMayPass: false,
+    solarMeter: false,
+    lockSwitch: false,
+    relayAboveKva: null,
+    source: 'No rule is known for this country.',
+  },
+};
+
+/** The ministry's draft quality manual for small roofs (20 September 2022). */
+const MNRE_DRAFT = 'MNRE Quality Control Manual, draft of 20 September 2022.';
+
+/**
+ * India. A string stands at 1,000 V at most on a building, and at 1,500 V on fenced ground. The loss, the
+ * breaker, the earth pits and wires are the ministry's draft manual's. MSEDCL's letter of 7 January 2025
+ * counts the panels' kW against the allowed load and lets the last panel just pass it, and takes a
+ * 1-phase inverter on a 3-phase meter only for a load under 5 kW; its net metering paper takes under
+ * 8 kW on one phase and 150 kW on the low-voltage line of a city.
+ */
+export const IN_WIRING_FACTS: WiringMarketFacts = {
+  ...WIRING_FACTS_DEFAULT,
+  dcLimitV: {
+    building: 1000,
+    fencedGround: 1500,
+    source: 'Common practice in India for a building and for fenced ground. An engineer confirms.',
+  },
+  shutOff: { eachPanel: false, source: 'India asks for none.' },
+  loss: { dcPercent: 2, acPercent: 2, batteryPercent: 1, source: MNRE_DRAFT },
+  breaker: { ...WIRING_FACTS_DEFAULT.breaker, source: MNRE_DRAFT },
+  leakSwitch: { mA: 100, source: OURS },
+  earth: {
+    pits: 3,
+    mostOhm: 5,
+    wireMm2: 6,
+    wireWithRodMm2: 16,
+    boxWireMostMm2: 16,
+    source: MNRE_DRAFT,
+  },
+  supply: {
+    ...WIRING_FACTS_DEFAULT.supply,
+    onePhaseUnderKw: 8,
+    onePhaseBoxesUnderKw: 5,
+    lowVoltageMostKw: 150,
+    source:
+      'MSEDCL net metering procedure (Annexure 1): under 8 kW on one phase, 150 kW on a city’s low-voltage line. MSEDCL letter 00786 of 7 January 2025: 1-phase inverters under 5 kW.',
+  },
+  powerCompany: {
+    ...WIRING_FACTS_DEFAULT.powerCompany,
+    counts: 'panels',
+    lastPanelMayPass: true,
+    solarMeter: true,
+    lockSwitch: true,
+    source: 'MSEDCL letter 00786 of 7 January 2025, and its rooftop solar procedure.',
+  },
+};

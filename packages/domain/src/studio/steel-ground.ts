@@ -1,3 +1,4 @@
+import type { YesNo } from './device-sheets';
 import type { GroundPoint } from './ground';
 import type { RoofMaterial } from './roof-material';
 import type { SetMetres, Stored } from './roof-parts';
@@ -20,7 +21,6 @@ export const CABLE_ANCHORS = ['edge_beam', 'parapet_rcc', 'purlins', 'brick', 'u
 /** A person's answer where "not known" is an answer too. */
 export const YES_NO_UNKNOWN = ['yes', 'no', 'unknown'] as const;
 export const TAKES_WEIGHTS = YES_NO_UNKNOWN;
-export const YES_NO = ['yes', 'no'] as const;
 
 /**
  * Bars under a sheet roof's cover, each kind from its own starting edge: their spacing, where the
@@ -86,7 +86,7 @@ export interface SteelFloor {
   /** A country tile: "A solid board below?" — a hanger bolt holds only in one; absent: not asked yet. */
   readonly solidBoard?: (typeof YES_NO_UNKNOWN)[number];
   readonly sheetMm?: SetNumber;
-  readonly asbestos?: (typeof YES_NO)[number];
+  readonly asbestos?: YesNo;
   readonly labNumber?: string;
   /** The beams below a slab: their spacing, one of them, and their compass way. */
   readonly beams?: { readonly every: SetMetres; readonly from: GroundPoint; readonly deg: number };

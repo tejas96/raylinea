@@ -1,6 +1,7 @@
 import type { DesignSubjectWire } from '@raylinea/contracts';
 import type {
   Coordinate,
+  FormatPack,
   History,
   PanelFault,
   PanelMarketFacts,
@@ -28,6 +29,8 @@ export interface PanelsInput {
   readonly subject: DesignSubjectWire | null;
   readonly loadKw: number | null;
   readonly facts: PanelMarketFacts;
+  /** What the strings on the panels are cut by (`T-M05-006`). */
+  readonly formats: Pick<FormatPack, 'wiring' | 'proposal'>;
   readonly roofFacts: RoofFacts;
   readonly scene: RoofScene;
   /** The design and its rows as the screen draws them, and whether from above. */

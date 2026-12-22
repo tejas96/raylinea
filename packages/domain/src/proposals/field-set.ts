@@ -1,4 +1,4 @@
-import type { BatteryChemistry, PanelTechnology } from '../catalog/vocabulary';
+import type { PanelTechnology } from '../catalog/vocabulary';
 import type { Certification } from '../certification/pack';
 import type { TrancheLine } from '../commerce/effective-settings';
 import type { ProposalCover } from '../commerce/proposal-template-defaults';
@@ -9,6 +9,7 @@ import type { ProvenanceTier } from '../format/qualified';
 import type { SupplyPhase } from '../format/supply-phase';
 import type { BasisPoints } from '../money/basis-points';
 import type { MinorUnits } from '../money/minor-units';
+import type { BatteryChemistry } from '../studio/device-sheets';
 import type { DealSegment } from '../tenancy/segment';
 import type { ComponentCategory } from './component-category';
 import type { SystemType } from './system-type';

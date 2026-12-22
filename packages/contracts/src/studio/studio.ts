@@ -1,6 +1,6 @@
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
-import { createHeadersSchema } from '../common';
+import { createHeadersSchema, GROWING_BODY } from '../common';
 import { baseError, errorEnvelope, keyReusedEnvelope, unauthenticatedEnvelope } from '../error';
 import {
   createDesignSchema,
@@ -110,6 +110,7 @@ export const studioContract = c.router({
     path: '/designs/:id/document',
     pathParams: designParamsSchema,
     summary: 'The design document as it stands, who saved it last, and who holds its turn to edit',
+    metadata: GROWING_BODY,
     responses: { 200: designDocumentSchema, 401: unauthenticatedEnvelope, 404: notFound },
   },
   saveDocument: {
@@ -119,6 +120,7 @@ export const studioContract = c.router({
     body: saveDocumentSchema,
     summary:
       'Save the whole document over the version it was changed from — refused when someone saved since or holds the turn',
+    metadata: GROWING_BODY,
     responses: {
       200: savedDocumentSchema,
       401: unauthenticatedEnvelope,

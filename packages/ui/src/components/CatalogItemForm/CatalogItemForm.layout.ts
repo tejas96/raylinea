@@ -1,11 +1,11 @@
-import type { ComponentKind } from '@raylinea/domain';
+import type { ComponentKind, SpecField, SpecPath } from '@raylinea/domain';
 
-/** One field of the spec block: a figure, one of the three lists, or the inverter's MPPT window. */
+/** One field of the spec block: a figure, a choice, a line of words, or the inverter's MPPT window. */
 export type SpecCell =
-  | { readonly path: string; readonly as: 'number'; readonly precision?: number }
-  | { readonly path: 'technology'; readonly as: 'technology' }
-  | { readonly path: 'phases'; readonly as: 'phases' }
-  | { readonly path: 'chemistry'; readonly as: 'chemistry' }
+  | { readonly path: SpecPath; readonly as: 'number'; readonly precision?: number }
+  /** `optional`: it can go back to *Not known*. */
+  | { readonly path: SpecPath; readonly as: 'choice'; readonly optional: boolean }
+  | { readonly path: SpecPath; readonly as: 'text' }
   /** `mppt.minV` and `mppt.maxV` as one `RangeField`. */
   | { readonly path: 'mppt.window'; readonly as: 'window' };
 
@@ -20,28 +20,29 @@ export interface SpecLayout {
   readonly wide: readonly SpecRow[];
   /** The 375 rows: pairs, a lone field full width. */
   readonly narrow: readonly SpecRow[];
-  /** The optional fields, after *Optional*: their columns at each width. */
-  readonly optional: {
-    readonly wide: number;
-    readonly narrow: number;
-    readonly cells: readonly SpecCell[];
-  };
 }
 
-const n = (path: string, precision?: number): SpecCell =>
+/** The optional fields stand three across at 1536 and two at 375 (`optionalGroupsOf` orders them). */
+export const OPTIONAL_COLUMNS = { wide: 3, narrow: 2 } as const;
+
+/** The field an optional fact takes. */
+export function optionalCellOf({ path, values, text }: SpecField): SpecCell {
+  if (values !== null) return { path, as: 'choice', optional: true };
+  return text ? { path, as: 'text' } : { path, as: 'number' };
+}
+
+const n = (path: SpecPath, precision?: number): SpecCell =>
   precision === undefined ? { path, as: 'number' } : { path, as: 'number', precision };
 const row = (columns: number, ...cells: SpecCell[]): SpecRow => ({ columns, cells });
-const TECHNOLOGY: SpecCell = { path: 'technology', as: 'technology' };
-const PHASES: SpecCell = { path: 'phases', as: 'phases' };
-const CHEMISTRY: SpecCell = { path: 'chemistry', as: 'chemistry' };
+const TECHNOLOGY: SpecCell = { path: 'technology', as: 'choice', optional: false };
+const PHASES: SpecCell = { path: 'phases', as: 'choice', optional: false };
+const CHEMISTRY: SpecCell = { path: 'chemistry', as: 'choice', optional: false };
 const WINDOW: SpecCell = { path: 'mppt.window', as: 'window' };
-const WARRANTY = { wide: 2, narrow: 1, cells: [n('warrantyYears')] } as const;
 
 /**
  * Each kind's spec block as the Add catalog item screen (`SCR-M01-16`) lays it out: the panel,
  * inverter and battery each their own; the micro-inverter and the optimiser, which have no layout of
- * their own, composed from the inverter's parts — one rated figure, then the warranty under
- * *Optional*.
+ * their own, one rated figure.
  */
 export const SPEC_LAYOUT: Readonly<Record<ComponentKind, SpecLayout>> = {
   panel: {
@@ -58,11 +59,6 @@ export const SPEC_LAYOUT: Readonly<Record<ComponentKind, SpecLayout>> = {
       row(2, n('iscA', 2), n('impA', 2)),
       row(1, n('tempCoeffVocPct', 2)),
     ],
-    optional: {
-      wide: 4,
-      narrow: 2,
-      cells: [n('tempCoeffPmaxPct', 2), n('bifacialityPct'), n('warrantyYears'), n('weightKg', 1)],
-    },
   },
   inverter: {
     wide: [
@@ -78,7 +74,6 @@ export const SPEC_LAYOUT: Readonly<Record<ComponentKind, SpecLayout>> = {
       row(1, n('mppt.maxCurrentA')),
       row(1, WINDOW),
     ],
-    optional: WARRANTY,
   },
   battery: {
     wide: [
@@ -94,16 +89,13 @@ export const SPEC_LAYOUT: Readonly<Record<ComponentKind, SpecLayout>> = {
       row(2, n('widthMm'), n('depthMm')),
       row(1, n('heightMm')),
     ],
-    optional: WARRANTY,
   },
   micro_inverter: {
     wide: [row(2, n('ratedAcW'))],
     narrow: [row(1, n('ratedAcW'))],
-    optional: WARRANTY,
   },
   optimiser: {
     wide: [row(2, n('ratedInputW'))],
     narrow: [row(1, n('ratedInputW'))],
-    optional: WARRANTY,
   },
 };

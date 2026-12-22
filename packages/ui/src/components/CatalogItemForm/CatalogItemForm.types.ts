@@ -1,5 +1,11 @@
 import type { TranslatedText } from '@raylinea/contracts';
-import type { CertificationScheme, ItemDraft, ItemDraftEvent, Read } from '@raylinea/domain';
+import type {
+  CertificationScheme,
+  ItemDraft,
+  ItemDraftEvent,
+  Read,
+  SpecGroup,
+} from '@raylinea/domain';
 import type { NumberFieldWords } from '../NumberField/NumberField.types';
 
 /**
@@ -82,10 +88,12 @@ export interface CatalogItemFormWords {
   /** Each spec field of the draft's kind, by its dotted path. */
   readonly fields: Readonly<Record<string, CatalogItemFormField>>;
   readonly technologyPlaceholder: TranslatedText;
-  readonly technologies: readonly CatalogItemFormOption[];
-  readonly chemistries: readonly CatalogItemFormOption[];
-  /** `'1'` and `'3'`: the inverter's phase count as a choice. */
-  readonly phases: readonly CatalogItemFormOption[];
+  /** Every choice of each fact that is one, by its dotted path; none for a figure. */
+  readonly choices: Readonly<Record<string, readonly CatalogItemFormOption[]>>;
+  /** An optional choice nobody made, and the way back to it. */
+  readonly notKnown: TranslatedText;
+  /** The heads the optional facts stand under, where a kind has more than one. */
+  readonly groups: Readonly<Record<SpecGroup, TranslatedText>>;
   readonly mpptWindow: TranslatedText;
   readonly low: TranslatedText;
   readonly high: TranslatedText;

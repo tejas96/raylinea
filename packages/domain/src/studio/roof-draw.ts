@@ -1,5 +1,6 @@
-import { cornerRoom, type PictureChoice, ROOFS_MAX, type Roof } from './document';
+import { cornerRoom, ROOFS_MAX, type Roof } from './document';
 import { GROUND_REACH_M, type GroundPoint } from './ground';
+import type { PictureChoice } from './pictures';
 import type { HandFaceRefusal } from './roof-hand-faces';
 import {
   angleAt,

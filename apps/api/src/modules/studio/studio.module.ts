@@ -29,9 +29,11 @@ import { AbsentSkyPictureSource } from './internal/sky-picture-source.absent';
 import { GoogleSkyPictureSource } from './internal/sky-picture-source.google';
 import { MemorySkyPictureSource } from './internal/sky-picture-source.memory';
 import { type StationSkipped, WEATHER_SOURCES } from './internal/weather-source';
+import { CopernicusHeights } from './internal/weather-source.copernicus';
 import { MeteostatWeather } from './internal/weather-source.meteostat';
 import { NasaPowerWeather } from './internal/weather-source.nasa-power';
 import { NoaaWeather } from './internal/weather-source.noaa';
+import { NoaaFarWeather } from './internal/weather-source.noaa-far';
 import { UsgsWeather } from './internal/weather-source.usgs';
 import { PlacesController, StudioController } from './studio.controller';
 import { StudioDocumentRepository } from './studio.document.repository';
@@ -142,6 +144,8 @@ const weatherSourcesProvider: Provider = {
       new NoaaWeather(skipped),
       new MeteostatWeather(skipped),
       new UsgsWeather(),
+      new NoaaFarWeather(skipped),
+      new CopernicusHeights(),
     ];
   },
   inject: [PinoLogger],

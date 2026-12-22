@@ -82,7 +82,7 @@ into pure domain functions.
 | RoofModelPort | Claude (Anthropic API) | another model, after the 10-roof test | **ai_roof_detections** |
 | DemPort | Copernicus GLO-30 | SRTM, drone DTM import | no |
 | PlaceSource | Google Places (New) + Geocoding, called by the api | — | no |
-| WeatherSource | NASA POWER (wind rose only), NOAA GSOD + GHCN-Daily, Meteostat, USGS, called by the api | — | no |
+| WeatherSource | NASA POWER (wind rose only), NOAA GSOD + GHCN-Daily, Meteostat, USGS, Copernicus GLO-30 (heights), called by the api | — | no |
 
 ---
 
@@ -570,20 +570,29 @@ versioned messages of `packages/contracts/src/studio/site-map-bridge.ts`.
 ```ts
 // apps/api/src/modules/studio/internal/weather-source.ts
 interface WeatherSource {
-  ask(place: Place, now: Date): Promise<KeptAnswer>; // Place: the pin rounded to 0.1°, made by placeOf alone
+  // Place: the pin rounded to 0.1°, made by placeOf alone. `stations`: whose heights are wanted.
+  ask(place: Place, now: Date, stations: readonly Coordinate[]): Promise<KeptAnswer>;
 }
 ```
 
-`GET /designs/:id/weather` (`T-M05-005`) follows §1's keyless, no-durable-job pattern for four
+`GET /designs/:id/weather` (`T-M05-005`) follows §1's keyless, no-durable-job pattern for five
 outside services, each a `WeatherSource` adapter in `modules/studio/internal/weather-source.*.ts`:
 NASA POWER (`power.larc.nasa.gov`), asked for its wind rose alone, never for sunlight — §1's scope
 binding stands, PVGIS is the only energy source; NOAA's GSOD and GHCN-Daily station records
 (`ncei.noaa.gov/access/services`, the station search read page by page); Meteostat's measured hours
-(`bulk.meteostat.net`, CC BY, unpacked as they arrive); and USGS's past quakes
-(`earthquake.usgs.gov/fdsnws`). Each is asked for the pin rounded to 0.1°, the only point that leaves
-us, at most five asks at a time for the process, and each answer is checked and kept a year by place
+(`bulk.meteostat.net`, CC BY, unpacked as they arrive); USGS's past quakes
+(`earthquake.usgs.gov/fdsnws`); and the Copernicus height map GLO-30 (AWS open data,
+`copernicus-dem-30m.s3.amazonaws.com`). The first four are asked for the pin rounded to 0.1°,
+the finest point that leaves us, and the height map for whole degrees; at most five asks run at a time for the
+process, and each answer is checked and kept a year by place
 and source in the global `site_weather`. A station a source lists but holds no file for is left out and
 logged; a timeout or any other failure keeps nothing, and the source is asked again ten minutes later.
+
+Two are asked after the others, for the coldest dawn a string is cut for (`T-M05-006`). NOAA's far stations
+(`noaa_far`) only where NOAA answered and none within 60 km kept the air: the 3 nearest within 600 km. The
+heights (`copernicus`) last, once the stations are known: a grid over the place, a point each 100 m, from
+which the exact pin's height is read here, and one height for each of those stations. The map is asked for one
+whole degree of the earth at a time, through its smaller copy, so it is never told where in it the site is.
 
 The cyclones (IBTrACS, NOAA) and the coast (OpenStreetMap's coast file, ODbL 1.0) are loaded into
 `storm_point` and `coastline` by Temporal steps in the api (`studio.weather.activities.ts`), so those

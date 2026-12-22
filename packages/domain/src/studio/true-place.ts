@@ -1,4 +1,4 @@
-import type { PicturePlace, Roof, StudioDocument } from './document';
+import type { Roof, StudioDocument } from './document';
 import type { GroundPoint } from './ground';
 import type { History } from './history';
 import {
@@ -12,6 +12,7 @@ import {
   stepOf,
   stepsBy,
 } from './picture-places';
+import type { PicturePlace } from './pictures';
 import type { ValueSetter } from './roof-parts';
 import { withRiders } from './roof-riders';
 import { sameCorners } from './roof-scene-motion';

@@ -1,14 +1,22 @@
 import { type Coordinate, WEATHER_ROSE_SIDES } from '@raylinea/domain';
 import { Agent } from 'undici';
 import { z } from 'zod';
+import { heightsSchema } from './weather-heights';
 
 /**
  * The outside sources of a site's weather (`T-M05-005`), all free and keyless. Each is asked for a
- * PLACE — the pin rounded to a tenth of a degree, the only point that leaves us — answers one fact,
+ * PLACE — the pin rounded to a tenth of a degree, the finest point that leaves us — answers one fact,
  * and REJECTS when it does not answer: the api keeps nothing new then, and the fact stays as it
  * stood — not known, or an answer kept before, shown with its day.
  */
-export const WEATHER_SOURCE_NAMES = ['nasa_power', 'noaa', 'meteostat', 'usgs'] as const;
+export const WEATHER_SOURCE_NAMES = [
+  'nasa_power',
+  'noaa',
+  'meteostat',
+  'usgs',
+  'noaa_far',
+  'copernicus',
+] as const;
 export type WeatherSourceName = (typeof WEATHER_SOURCE_NAMES)[number];
 export const isWeatherSourceName = (name: string): name is WeatherSourceName =>
   WEATHER_SOURCE_NAMES.some((known) => known === name);
@@ -93,6 +101,9 @@ export const keptAnswerSchema = z.discriminatedUnion('fact', [
   z.object({ fact: z.literal('wind_rose'), value: roseSchema }),
   z.object({ fact: z.literal('stations'), value: stationsSchema }),
   z.object({ fact: z.literal('quakes'), value: z.array(quakeSchema) }),
+  /** The nearest stations that kept the air, where none stands within `WEATHER_STATION_REACH_KM`. */
+  z.object({ fact: z.literal('far_air'), value: z.array(stationSchema) }),
+  z.object({ fact: z.literal('heights'), value: heightsSchema }),
 ]);
 export type KeptAnswer = z.infer<typeof keptAnswerSchema>;
 export type KeptRose = z.infer<typeof roseSchema>;
@@ -102,8 +113,8 @@ export type KeptQuake = z.infer<typeof quakeSchema>;
 
 export interface WeatherSource {
   readonly name: WeatherSourceName;
-  /** What the source holds for a place. */
-  ask(place: Place, now: Date): Promise<KeptAnswer>;
+  /** What the source holds for a place; `stations`, whose heights are wanted, are the height map's. */
+  ask(place: Place, now: Date, stations: readonly Coordinate[]): Promise<KeptAnswer>;
 }
 
 /** The sources a place is asked of; none under TEST, where no suite may reach a third party. */
@@ -133,6 +144,9 @@ export class SourceRefused extends Error {
 }
 
 const NOT_FOUND = 404;
+/** The source holds no such file: an answer, not a failure. */
+export const isNotFound = (error: unknown): boolean =>
+  error instanceof SourceRefused && error.status === NOT_FOUND;
 
 /**
  * How long each of a source's addresses is tried before the next. Node's own 250 ms is shorter
@@ -198,7 +212,7 @@ export async function stationsRead<S extends FoundStation>(
     try {
       kept.read.push(await read(station));
     } catch (error) {
-      if (!(error instanceof SourceRefused) || error.status !== NOT_FOUND) throw error;
+      if (!(error instanceof SourceRefused) || !isNotFound(error)) throw error;
       skipped({ source, station: station.name, reason: error.message });
       kept.unread.push(unreadOf(station));
     }

@@ -49,12 +49,11 @@ export function Select({
   const autoId = useId();
   const listId = `${autoId}-list`;
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: the selected index is read ONCE, as the list opens — re-reading it on every value change would fight the arrow keys.
-  useEffect(() => {
-    if (open) {
-      setActive(openingIndex(opts, value));
-    }
-  }, [open]);
+  /** The walk starts at the picked option, read as the list opens: a later change never moves it. */
+  const openTo = (next: boolean) => {
+    if (next) setActive(openingIndex(opts, value));
+    setOpen(next);
+  };
 
   useEffect(() => {
     if (!open) {
@@ -92,10 +91,16 @@ export function Select({
         id={autoId}
         name={name}
         disabled={disabled}
-        onClick={() => setOpen((isOpen) => !isOpen)}
+        onClick={() => openTo(!open)}
         onKeyDown={(event) => {
           if (!disabled) {
-            handleSelectKey(event, open, { active, commit, options: opts, setActive, setOpen });
+            handleSelectKey(event, open, {
+              active,
+              commit,
+              options: opts,
+              setActive,
+              setOpen: openTo,
+            });
           }
         }}
         role="combobox"

@@ -18,19 +18,29 @@ import {
  * type, so the two cannot drift: the spec through its kind's gates (`MS4-13`, `MS4-23`) — its
  * `kind` is the item's, spelled once — the label never a tenant's, at least one market, and a
  * claim's reference as text or null; whether it is the evidence the scheme demands is the
- * market's rule, checked below against the pack.
+ * market's rule, checked below against the pack. `source` is the datasheet its numbers were read from
+ * and the day: whoever writes the list marks an item `verified_datasheet` only when every number of it
+ * stands there; here only the datasheet's name is checked.
  */
-const platformItemSchema: z.ZodType<PlatformItemToPublish, z.ZodTypeDef, unknown> = z.object({
-  brand: z.string().min(1),
-  model: z.string().min(1),
-  spec: catalogSpecSchema,
-  provenance: catalogProvenanceSchema.exclude(['tenant_provided']),
-  availability: catalogAvailabilitySchema,
-  markets: z.array(marketCodeSchema).min(1),
-  certifications: z.array(
-    z.object({ scheme: z.string().min(1), reference: z.string().min(1).nullable() }),
-  ),
-});
+const platformItemSchema: z.ZodType<PlatformItemToPublish, z.ZodTypeDef, unknown> = z
+  .object({
+    brand: z.string().min(1),
+    model: z.string().min(1),
+    spec: catalogSpecSchema,
+    source: z
+      .object({ url: z.string().url(), sheet: z.string().min(1), readOn: z.string().date() })
+      .optional(),
+    provenance: catalogProvenanceSchema.exclude(['tenant_provided']),
+    availability: catalogAvailabilitySchema,
+    markets: z.array(marketCodeSchema).min(1),
+    certifications: z.array(
+      z.object({ scheme: z.string().min(1), reference: z.string().min(1).nullable() }),
+    ),
+  })
+  .refine((item) => item.provenance !== 'verified_datasheet' || item.source !== undefined, {
+    path: ['source'],
+    message: 'a verified item names its datasheet',
+  });
 
 /**
  * The platform book's publish (`M01-46`): a typed list, parsed at the door like any input, each

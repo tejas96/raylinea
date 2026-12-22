@@ -10,7 +10,6 @@ import {
   type PanelsCut,
   pairedCount,
   panelsCutOf,
-  panelsTakenOut,
   type RoofFacts,
   type RoofScene,
   type RowDraft,
@@ -18,6 +17,7 @@ import {
   roofNameOf,
   rowsOffered,
   rowsRaised,
+  rowsTakenOut,
   type StudioDocument,
   takenOutCount,
 } from '@raylinea/domain';
@@ -56,7 +56,7 @@ function staysOn(input: CutInput, groundUnder: GroundUnderRow): readonly PanelRo
     made += 1;
     return `stays:${made}`;
   };
-  return panelsTakenOut(document, faults, groundUnder, newId)?.panels?.rows ?? [];
+  return rowsTakenOut(document, faults, groundUnder, newId);
 }
 
 /** The height that clears the thing, where every panel of those rows fits there. */

@@ -128,13 +128,13 @@ export function placeGroundMoves(context: {
       const found = ways.now ?? [];
       const { opens } = now.way ?? { opens: null };
       if (opens === null) return;
-      commit((at) =>
+      commit((at, rules) =>
         opens.kind === 'apart'
           ? rowsMoved(
               at,
               shutOn(found).flatMap((way) => way.apart ?? []),
             )
-          : panelsTakenOut(at, takesOf(found), LEVEL, aKey),
+          : panelsTakenOut(at, takesOf(found), LEVEL, aKey, rules),
       );
     },
   };

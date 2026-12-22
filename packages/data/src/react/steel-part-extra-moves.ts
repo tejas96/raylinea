@@ -6,6 +6,7 @@ import {
   type StudioDocument,
   steelBraceSet,
   steelSplitAtJoint,
+  type WiringRules,
 } from '@raylinea/domain';
 import { aKey } from '../client/creation-key';
 import type { PanelsCommit } from './panels-commit';
@@ -25,10 +26,12 @@ export function steelPartExtraMoves(context: {
   readonly editable: boolean;
   readonly source: () => RowsSource;
 }): Pick<SteelRowsMoves, 'braceAt' | 'heatGap'> {
-  const change = (make: (now: StudioDocument, source: RowsSource) => StudioDocument | null) => {
+  const change = (
+    make: (now: StudioDocument, source: RowsSource, rules: WiringRules) => StudioDocument | null,
+  ) => {
     if (!context.editable) return;
     const source = context.source();
-    context.commit((now) => make(now, source));
+    context.commit((now, rules) => make(now, source, rules));
   };
   return {
     braceAt: ({ table, line, side }) =>
@@ -44,7 +47,7 @@ export function steelPartExtraMoves(context: {
         );
       }),
     heatGap: () =>
-      change((now, source) => {
+      change((now, source, rules) => {
         const foot = context.state.foot;
         const target = foot?.kind === 'part' ? partTargetOf(source, foot.pick) : null;
         if (target?.kind !== 'join') return now;
@@ -56,7 +59,7 @@ export function steelPartExtraMoves(context: {
         // The cut falls in the gap between two panels nearest the join, never at the row's end.
         const cut = rowCutNear(row, lay, target.joins[target.index] ?? 0);
         const gapM = source.facts.heatGap.gapMm / 1_000;
-        return steelSplitAtJoint(now, row, lay, aKey(), cut, gapM);
+        return steelSplitAtJoint(now, row, lay, aKey(), cut, gapM, rules);
       }),
   };
 }

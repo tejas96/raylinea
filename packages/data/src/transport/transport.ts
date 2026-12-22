@@ -7,14 +7,9 @@ import {
 import type { SessionLoss, UiLanguage } from '@raylinea/domain';
 import { type ApiFetcher, type ApiFetcherArgs, tsRestFetchApi } from '@ts-rest/core';
 import { ZodError } from 'zod';
-import type { DataError } from '../errors/errors';
-import {
-  InvalidResponseError,
-  NetworkError,
-  RequestCancelledError,
-  RequestTimeoutError,
-} from '../errors/errors';
+import { InvalidResponseError, RequestCancelledError } from '../errors/errors';
 import { type BorrowedToken, renewedBorrowed } from './borrowed';
+import { openRequestDeadline } from './deadline';
 import {
   type BlockedSignals,
   reportEntitlementBlocked,
@@ -99,8 +94,6 @@ const OK = 200;
    refresh call itself, and it recognises that call by this path. */
 const AUTH_PREFIX = `${AUTH_PATH_PREFIX}/`;
 
-const DEFAULT_TIMEOUT_MS = 10_000;
-
 /**
  * The ONLY headers a server render forwards. An allowlist, never a spread of the incoming
  * request: `host`, `content-length` and `accept-encoding` describe the BROWSER's request and
@@ -160,50 +153,6 @@ function forwardedHeaders(input: RequestHeaders): Record<string, string> {
     if (typeof value === 'string' && value.length > 0) result[name] = value;
   }
   return result;
-}
-
-interface RequestDeadline {
-  /** The signal handed to fetch — aborts on caller cancellation OR on timeout. */
-  signal: AbortSignal;
-  /** Why the fetch failed, decided by WHO aborted rather than by the fetch error text. */
-  classify(error: unknown): DataError;
-  release(): void;
-}
-
-/**
- * Binds one request to a timeout and to the caller's signal, and remembers which of the two
- * fired. A rejected fetch says only "aborted" — asking the DOM afterwards cannot tell a user
- * navigating away from a server that never answered, and the two must not retry alike.
- * `release()` is unconditional: an un-cleared timer keeps a mobile app awake, and a listener
- * left on a long-lived caller signal accumulates one entry per request.
- */
-function openRequestDeadline(callerSignal: AbortSignal | null | undefined): RequestDeadline {
-  const controller = new AbortController();
-  let abortedBy: 'caller' | 'timeout' | undefined;
-  const cancelFromCaller = () => {
-    abortedBy = 'caller';
-    controller.abort();
-  };
-  callerSignal?.addEventListener('abort', cancelFromCaller, { once: true });
-  const timer = setTimeout(() => {
-    abortedBy = 'timeout';
-    controller.abort();
-  }, DEFAULT_TIMEOUT_MS);
-
-  return {
-    signal: controller.signal,
-    classify(error) {
-      if (abortedBy === 'caller') return new RequestCancelledError();
-      if (abortedBy === 'timeout') return new RequestTimeoutError();
-      // A JSON body the server said was JSON and was not — a proxy error page, typically.
-      if (error instanceof SyntaxError) return new InvalidResponseError();
-      return new NetworkError();
-    },
-    release() {
-      clearTimeout(timer);
-      callerSignal?.removeEventListener('abort', cancelFromCaller);
-    },
-  };
 }
 
 /**
@@ -346,7 +295,7 @@ export function createTransport(config: TransportConfig): ApiFetcher {
     // failure, which is what a retry policy would act on.
     if (callerSignal?.aborted) throw new RequestCancelledError();
 
-    const deadline = openRequestDeadline(callerSignal);
+    const deadline = openRequestDeadline(callerSignal, args.route);
     try {
       const first = await sendRequest(config, args, deadline.signal);
       const answer = await refreshedOnce(config, args, deadline.signal, first);

@@ -10,13 +10,22 @@
       "widthMm": 1133,
       "vocV": 48.7,
       "vmpV": 40.5,
-      "iscA": 15.7,
+      "iscA": 15.93,
       "impA": 14.94,
-      "tempCoeffVocPct": -0.25,
+      "tempCoeffVocPct": -0.24,
+      "tempCoeffPmaxPct": -0.29,
+      "bifacialityPct": 80,
       "warrantyYears": 30,
-      "weightKg": 28.0
+      "weightKg": 33.7,
+      "maxSystemV": 1500,
+      "maxFuseA": 30
     },
-    "provenance": "representative",
+    "source": {
+      "url": "https://api.ae-solar.com/uploads/AE_CMER_132_BDS_600_W_620_W_ES_Ver24_11_1_d7b0736ac4.pdf",
+      "sheet": "AE CMER-132BDS 600W-620W, Ver24.11.1 (Spanish edition, file dated 2024-11-12)",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
     "availability": "available",
     "markets": ["IN"],
     "certifications": []
@@ -28,17 +37,26 @@
       "kind": "panel",
       "watt": 610,
       "technology": "topcon",
-      "lengthMm": 2382,
+      "lengthMm": 2383,
       "widthMm": 1133,
-      "vocV": 48.9,
-      "vmpV": 40.7,
-      "iscA": 15.75,
-      "impA": 15.0,
-      "tempCoeffVocPct": -0.25,
+      "vocV": 49.0,
+      "vmpV": 40.8,
+      "iscA": 15.96,
+      "impA": 14.95,
+      "tempCoeffVocPct": -0.24,
+      "tempCoeffPmaxPct": -0.29,
+      "bifacialityPct": 80,
       "warrantyYears": 30,
-      "weightKg": 28.0
+      "weightKg": 33.7,
+      "maxSystemV": 1500,
+      "maxFuseA": 30
     },
-    "provenance": "representative",
+    "source": {
+      "url": "https://api.ae-solar.com/uploads/AE_CMER_132_BDS_610_W_630_W_DE_Ver26_8_1_b4e682ddb8.pdf",
+      "sheet": "AE CMER-132BDS 610W-630W, Ver. 26.8.1 (German edition, file dated 2026-08-26)",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
     "availability": "available",
     "markets": ["IN"],
     "certifications": []
@@ -50,17 +68,26 @@
       "kind": "panel",
       "watt": 615,
       "technology": "topcon",
-      "lengthMm": 2382,
+      "lengthMm": 2383,
       "widthMm": 1133,
-      "vocV": 49.1,
-      "vmpV": 40.9,
-      "iscA": 15.8,
-      "impA": 15.04,
-      "tempCoeffVocPct": -0.25,
+      "vocV": 49.3,
+      "vmpV": 41.1,
+      "iscA": 15.99,
+      "impA": 14.96,
+      "tempCoeffVocPct": -0.24,
+      "tempCoeffPmaxPct": -0.29,
+      "bifacialityPct": 80,
       "warrantyYears": 30,
-      "weightKg": 28.0
+      "weightKg": 33.7,
+      "maxSystemV": 1500,
+      "maxFuseA": 30
     },
-    "provenance": "representative",
+    "source": {
+      "url": "https://api.ae-solar.com/uploads/AE_CMER_132_BDS_610_W_630_W_DE_Ver26_8_1_b4e682ddb8.pdf",
+      "sheet": "AE CMER-132BDS 610W-630W, Ver. 26.8.1 (German edition, file dated 2026-08-26)",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
     "availability": "available",
     "markets": ["IN"],
     "certifications": []
@@ -72,17 +99,26 @@
       "kind": "panel",
       "watt": 540,
       "technology": "mono_perc",
-      "lengthMm": 2279,
-      "widthMm": 1134,
-      "vocV": 49.5,
-      "vmpV": 41.6,
-      "iscA": 13.9,
-      "impA": 13.0,
-      "tempCoeffVocPct": -0.27,
-      "warrantyYears": 25,
-      "weightKg": 27.0
+      "lengthMm": 2278,
+      "widthMm": 1133,
+      "vocV": 49.32,
+      "vmpV": 41.8,
+      "iscA": 13.71,
+      "impA": 12.93,
+      "tempCoeffVocPct": -0.26,
+      "tempCoeffPmaxPct": -0.34,
+      "bifacialityPct": 70,
+      "warrantyYears": 30,
+      "weightKg": 28,
+      "maxSystemV": 1500,
+      "maxFuseA": 30
     },
-    "provenance": "representative",
+    "source": {
+      "url": "https://www.adanisolar.com/-/media/project/adanisolar/downloads/pdf/newdatasheet1/shine-g2tb-modules-gen-ii.pdf",
+      "sheet": "ELAN SHINE Series ASB-M10-144-AAA 520-550 Wp, MSEL/MDL/PM/Gen-II/Rev11 (no date printed)",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
     "availability": "available",
     "markets": ["IN"],
     "certifications": [
@@ -99,17 +135,26 @@
       "kind": "panel",
       "watt": 545,
       "technology": "mono_perc",
-      "lengthMm": 2279,
-      "widthMm": 1134,
-      "vocV": 49.7,
-      "vmpV": 41.8,
-      "iscA": 13.95,
-      "impA": 13.04,
-      "tempCoeffVocPct": -0.27,
-      "warrantyYears": 25,
-      "weightKg": 27.0
+      "lengthMm": 2278,
+      "widthMm": 1133,
+      "vocV": 49.48,
+      "vmpV": 41.94,
+      "iscA": 13.79,
+      "impA": 13.01,
+      "tempCoeffVocPct": -0.26,
+      "tempCoeffPmaxPct": -0.34,
+      "bifacialityPct": 70,
+      "warrantyYears": 30,
+      "weightKg": 28,
+      "maxSystemV": 1500,
+      "maxFuseA": 30
     },
-    "provenance": "representative",
+    "source": {
+      "url": "https://www.adanisolar.com/-/media/project/adanisolar/downloads/pdf/newdatasheet1/shine-g2tb-modules-gen-ii.pdf",
+      "sheet": "ELAN SHINE Series ASB-M10-144-AAA 520-550 Wp, MSEL/MDL/PM/Gen-II/Rev11 (no date printed)",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
     "availability": "available",
     "markets": ["IN"],
     "certifications": [
@@ -126,18 +171,26 @@
       "kind": "panel",
       "watt": 550,
       "technology": "bifacial",
-      "lengthMm": 2278,
-      "widthMm": 1134,
-      "vocV": 49.9,
-      "vmpV": 41.9,
-      "iscA": 14.0,
-      "impA": 13.13,
-      "tempCoeffVocPct": -0.26,
+      "lengthMm": 2272,
+      "widthMm": 1133,
+      "vocV": 49.91,
+      "vmpV": 42.03,
+      "iscA": 13.96,
+      "impA": 13.08,
+      "tempCoeffVocPct": -0.25,
+      "tempCoeffPmaxPct": -0.34,
       "bifacialityPct": 70,
       "warrantyYears": 30,
-      "weightKg": 31.5
+      "weightKg": 32.5,
+      "maxSystemV": 1500,
+      "maxFuseA": 25
     },
-    "provenance": "representative",
+    "source": {
+      "url": "https://www.waaree.com/upload/media/datasheet_bi_55_520_550_12_03012025_1768193543.pdf",
+      "sheet": "AHNAY Series Bi-55-520 to Bi-55-550, WEL/E&PD/520-550/144/MPB/HC/12/03.01.2025",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
     "availability": "available",
     "markets": ["IN"],
     "certifications": [
@@ -165,6 +218,37 @@
       "weightKg": 27.5
     },
     "provenance": "representative",
+    "availability": "discontinued",
+    "markets": ["IN"],
+    "certifications": []
+  },
+  {
+    "brand": "Waaree",
+    "model": "BiN-08-585",
+    "spec": {
+      "kind": "panel",
+      "watt": 585,
+      "technology": "topcon",
+      "lengthMm": 2278,
+      "widthMm": 1134,
+      "vocV": 52.7,
+      "vmpV": 44.15,
+      "iscA": 13.99,
+      "impA": 13.25,
+      "tempCoeffVocPct": -0.26,
+      "tempCoeffPmaxPct": -0.3,
+      "bifacialityPct": 80,
+      "warrantyYears": 30,
+      "weightKg": 32.5,
+      "maxSystemV": 1500,
+      "maxFuseA": 30
+    },
+    "source": {
+      "url": "https://www.waaree.com/upload/media/elite_series_wel_epd_bin_08_560_600_144_bin_hc_10_24062025_1768199135.pdf",
+      "sheet": "ELITE Series BiN-08-560 to BiN-08-600, WEL/E&PD/560-600/144/BiN-08/HC/10/24.06.2025",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
     "availability": "available",
     "markets": ["IN"],
     "certifications": []
@@ -176,18 +260,26 @@
       "kind": "panel",
       "watt": 555,
       "technology": "bifacial",
-      "lengthMm": 2279,
+      "lengthMm": 2278,
       "widthMm": 1134,
-      "vocV": 50.1,
-      "vmpV": 42.0,
-      "iscA": 14.05,
-      "impA": 13.21,
+      "vocV": 49.8,
+      "vmpV": 42,
+      "iscA": 13.88,
+      "impA": 13.23,
       "tempCoeffVocPct": -0.26,
-      "bifacialityPct": 70,
+      "tempCoeffPmaxPct": -0.3,
+      "bifacialityPct": 80,
       "warrantyYears": 30,
-      "weightKg": 31.0
+      "weightKg": 33.4,
+      "maxSystemV": 1500,
+      "maxFuseA": 30
     },
-    "provenance": "representative",
+    "source": {
+      "url": "https://cdn.enfsolar.com/z/pp/2024/5/53k7mydf25sq2j/hypersol-10-144-2023-gg.pdf",
+      "sheet": "HYPERSOL VSMDH.72.AAA.05 555-580W, VSL/ENG/SC/302-R01 (file dated 2023-08-22; the maker's sheet on the ENF directory)",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
     "availability": "available",
     "markets": ["IN"],
     "certifications": []
@@ -210,6 +302,37 @@
       "weightKg": 32.0
     },
     "provenance": "representative",
+    "availability": "discontinued",
+    "markets": ["IN"],
+    "certifications": []
+  },
+  {
+    "brand": "RenewSys",
+    "model": "DESERV Extreme 144X M10R 590",
+    "spec": {
+      "kind": "panel",
+      "watt": 590,
+      "technology": "topcon",
+      "lengthMm": 2277,
+      "widthMm": 1133,
+      "vocV": 52.51,
+      "vmpV": 43.93,
+      "iscA": 14.34,
+      "impA": 13.45,
+      "tempCoeffVocPct": -0.2764,
+      "tempCoeffPmaxPct": -0.2915,
+      "bifacialityPct": 80,
+      "warrantyYears": 30,
+      "weightKg": 31.5,
+      "maxSystemV": 1500,
+      "maxFuseA": 30
+    },
+    "source": {
+      "url": "https://www.renewsysworld.com/_files/ugd/981636_e8397d04e19b4925a87ab9d775c298eb.pdf",
+      "sheet": "DESERV Extreme 144X M10R 565-600 Wp, [EX-144 | JULY 2025 | 4]",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
     "availability": "out_of_stock",
     "markets": ["IN"],
     "certifications": []
@@ -232,7 +355,7 @@
       "weightKg": 27.0
     },
     "provenance": "representative",
-    "availability": "available",
+    "availability": "discontinued",
     "markets": ["IN"],
     "certifications": [
       {
@@ -240,6 +363,37 @@
         "reference": null
       }
     ]
+  },
+  {
+    "brand": "Tata Power Solar",
+    "model": "TP535HG10TB",
+    "spec": {
+      "kind": "panel",
+      "watt": 535,
+      "technology": "mono_perc",
+      "lengthMm": 2278,
+      "widthMm": 1134,
+      "vocV": 49.4,
+      "vmpV": 42.35,
+      "iscA": 13.2,
+      "impA": 12.63,
+      "tempCoeffVocPct": -0.28,
+      "tempCoeffPmaxPct": -0.36,
+      "bifacialityPct": 70,
+      "warrantyYears": 25,
+      "weightKg": 29,
+      "maxSystemV": 1500,
+      "maxFuseA": 25
+    },
+    "source": {
+      "url": "https://www.tatapowersolar.com/wp-content/themes/tpsolar/assets/pdf/TP540HG10TB(Glass-Transparent-Backsheet).pdf",
+      "sheet": "TP540HG10TB, 530-550 W (no version printed; file dated 2023-09-08)",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
+    "availability": "available",
+    "markets": ["IN"],
+    "certifications": []
   },
   {
     "brand": "Gautam Solar",
@@ -259,6 +413,36 @@
       "weightKg": 23.0
     },
     "provenance": "representative",
+    "availability": "discontinued",
+    "markets": ["IN"],
+    "certifications": []
+  },
+  {
+    "brand": "Gautam Solar",
+    "model": "G2X1620-UHAD 540",
+    "spec": {
+      "kind": "panel",
+      "watt": 540,
+      "technology": "mono_perc",
+      "lengthMm": 2278,
+      "widthMm": 1134,
+      "vocV": 49.23,
+      "vmpV": 41.8,
+      "iscA": 13.79,
+      "impA": 12.92,
+      "tempCoeffVocPct": -0.3,
+      "tempCoeffPmaxPct": -0.39,
+      "warrantyYears": 25,
+      "weightKg": 27.1,
+      "maxSystemV": 1500,
+      "maxFuseA": 30
+    },
+    "source": {
+      "url": "https://gautamsolar.com/540%20Wp%20-%20560%20Wp%20Monofacial.pdf",
+      "sheet": "G2X Mono PERC 144 Cells 540-560 Wp Monofacial (no version printed; file dated 2023-11-27)",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
     "availability": "available",
     "markets": ["IN"],
     "certifications": []
@@ -272,15 +456,24 @@
       "technology": "topcon",
       "lengthMm": 2382,
       "widthMm": 1134,
-      "vocV": 49.8,
-      "vmpV": 41.5,
-      "iscA": 15.9,
-      "impA": 15.06,
-      "tempCoeffVocPct": -0.24,
+      "vocV": 52.88,
+      "vmpV": 44.44,
+      "iscA": 14.93,
+      "impA": 14.07,
+      "tempCoeffVocPct": -0.23,
+      "tempCoeffPmaxPct": -0.28,
+      "bifacialityPct": 80,
       "warrantyYears": 30,
-      "weightKg": 28.5
+      "weightKg": 33.5,
+      "maxSystemV": 1500,
+      "maxFuseA": 30
     },
-    "provenance": "representative",
+    "source": {
+      "url": "https://cdn.enfsolar.com/z/pp/2024/8/82qwlr3b4l/l-gi-le-pm-t-pmd-059-f151-lr-7-72-hgd-595-625-m-v2-30-30-and.pdf",
+      "sheet": "LR7-72HGD 595~625M, 20240725 V8.0 (the maker's sheet on the ENF directory)",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
     "availability": "out_of_stock",
     "markets": ["IN"],
     "certifications": []
@@ -294,15 +487,23 @@
       "technology": "topcon",
       "lengthMm": 2382,
       "widthMm": 1134,
-      "vocV": 49.2,
-      "vmpV": 41.0,
-      "iscA": 15.85,
-      "impA": 15.0,
+      "vocV": 48.79,
+      "vmpV": 40.73,
+      "iscA": 16.08,
+      "impA": 15.1,
       "tempCoeffVocPct": -0.25,
+      "tempCoeffPmaxPct": -0.29,
       "warrantyYears": 30,
-      "weightKg": 28.5
+      "weightKg": 28.2,
+      "maxSystemV": 1500,
+      "maxFuseA": 30
     },
-    "provenance": "representative",
+    "source": {
+      "url": "https://www.jinkosolar.com/uploads/JKM610-635N-66HL4M-(V)-F2-EN.pdf",
+      "sheet": "JKM610-635N-66HL4M-(V)-F2-EN (© 2024)",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
     "availability": "out_of_stock",
     "markets": ["IN"],
     "certifications": []
@@ -314,17 +515,26 @@
       "kind": "panel",
       "watt": 575,
       "technology": "topcon",
-      "lengthMm": 2333,
+      "lengthMm": 2279,
       "widthMm": 1134,
-      "vocV": 50.9,
-      "vmpV": 42.5,
-      "iscA": 14.4,
-      "impA": 13.53,
+      "vocV": 52.79,
+      "vmpV": 44.01,
+      "iscA": 13.73,
+      "impA": 13.064,
       "tempCoeffVocPct": -0.25,
+      "tempCoeffPmaxPct": -0.3,
+      "bifacialityPct": 80,
       "warrantyYears": 30,
-      "weightKg": 27.5
+      "weightKg": 32,
+      "maxSystemV": 1500,
+      "maxFuseA": 30
     },
-    "provenance": "representative",
+    "source": {
+      "url": "https://cdn.prod.website-files.com/6aaa400bc102f8027b82c84a/6af30f9d40dffe97797d5905_M10R_PE-144%20HC%20TOPCon_Bifacial%20Dual%20Glass%20560-590W_India-35-33%20Frame_Rev05%20(1).pdf",
+      "sheet": "M10R PE-144 HC TOPCon Bifacial Dual Glass 560-590W India, PD/PE/M10+ THGB Rev05 (file dated 2026-07-31)",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
     "availability": "available",
     "markets": ["IN"],
     "certifications": [
@@ -352,6 +562,37 @@
       "weightKg": 27.0
     },
     "provenance": "representative",
+    "availability": "discontinued",
+    "markets": ["IN"],
+    "certifications": []
+  },
+  {
+    "brand": "Goldi Solar",
+    "model": "GS10-T144-GF 565",
+    "spec": {
+      "kind": "panel",
+      "watt": 565,
+      "technology": "topcon",
+      "lengthMm": 2278,
+      "widthMm": 1134,
+      "vocV": 50.88,
+      "vmpV": 42.6,
+      "iscA": 14.18,
+      "impA": 13.27,
+      "tempCoeffVocPct": -0.25,
+      "tempCoeffPmaxPct": -0.3,
+      "bifacialityPct": 80,
+      "warrantyYears": 30,
+      "weightKg": 31.5,
+      "maxSystemV": 1500,
+      "maxFuseA": 30
+    },
+    "source": {
+      "url": "https://www.havells.com/media/wysiwyg/solar/Solar-PV-Module_TOPCon.pdf",
+      "sheet": "Havells TOPCon module sheet for GS10-T144-GF 565-595 WP, \"Manufactured by Goldi Solar Pvt Ltd.\" (file dated 2025-09-26)",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
     "availability": "available",
     "markets": ["IN"],
     "certifications": []
@@ -364,17 +605,82 @@
       "acKw": 3,
       "phases": 1,
       "mppt": {
-        "count": 2,
+        "count": 1,
         "minV": 80,
-        "maxV": 550,
-        "maxCurrentA": 16,
+        "maxV": 450,
+        "maxCurrentA": 18,
         "stringsPerMppt": 1
       },
-      "maxDcV": 600,
-      "efficiencyPct": 97.6,
-      "warrantyYears": 5
+      "maxDcV": 500,
+      "sort": "string",
+      "efficiencyPct": 97.5,
+      "warrantyYears": 5,
+      "startV": 80,
+      "maxPanelKw": 3.9,
+      "maxAcA": 13.5,
+      "acV": 230,
+      "widthMm": 344,
+      "heightMm": 274.5,
+      "depthMm": 128,
+      "weightKg": 8.5,
+      "ip": 65
     },
-    "provenance": "representative",
+    "source": {
+      "url": "https://cdn.shopify.com/s/files/1/0347/8876/9932/files/GoodWe_GW2000-NS_datasheet.pdf",
+      "sheet": "GoodWe NS Series datasheet, undated, copy on a dealer's host",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
+    "availability": "available",
+    "markets": ["IN"],
+    "certifications": []
+  },
+  {
+    "brand": "GoodWe",
+    "model": "GW3K-DNS-G40",
+    "spec": {
+      "kind": "inverter",
+      "acKw": 3,
+      "phases": 1,
+      "mppt": {
+        "count": 2,
+        "minV": 40,
+        "maxV": 560,
+        "maxCurrentA": 20,
+        "stringsPerMppt": 1,
+        "maxShortCircuitA": 26
+      },
+      "maxDcV": 600,
+      "sort": "string",
+      "efficiencyPct": 98.1,
+      "warrantyYears": 5,
+      "startV": 50,
+      "fullPowerMinV": 100,
+      "fullPowerMaxV": 500,
+      "maxAcA": 13.7,
+      "acV": 230,
+      "dcSwitch": "yes",
+      "surgeDc": "type_2",
+      "surgeAc": "type_2",
+      "clearance": {
+        "aboveMm": 300,
+        "belowMm": 500,
+        "sideMm": 200,
+        "frontMm": 300
+      },
+      "widthMm": 358,
+      "heightMm": 323,
+      "depthMm": 165,
+      "weightKg": 9.2,
+      "ip": 66,
+      "outdoor": "yes"
+    },
+    "source": {
+      "url": "https://en.goodwe.com/Public/Uploads/uploadfile/files/20250822/GW_DNSG43-6kW_India_EN_20250814.pdf",
+      "sheet": "GoodWe DNS G4 Series 3-6 kW, India sheet, file date 2025-08-14",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
     "availability": "available",
     "markets": ["IN"],
     "certifications": []
@@ -387,17 +693,82 @@
       "acKw": 5,
       "phases": 1,
       "mppt": {
-        "count": 2,
+        "count": 1,
         "minV": 80,
         "maxV": 550,
-        "maxCurrentA": 16,
-        "stringsPerMppt": 1
+        "maxCurrentA": 22,
+        "stringsPerMppt": 2
+      },
+      "maxDcV": 580,
+      "sort": "string",
+      "efficiencyPct": 97.8,
+      "warrantyYears": 5,
+      "startV": 120,
+      "maxPanelKw": 6.5,
+      "maxAcA": 22.8,
+      "acV": 230,
+      "widthMm": 347,
+      "heightMm": 432,
+      "depthMm": 145,
+      "weightKg": 14,
+      "ip": 65
+    },
+    "source": {
+      "url": "https://www.solartraders.com/uploads/production/data_sheet/file/1797/ns_1.03.0kw_technical_data_it__1_.pdf?locale=de",
+      "sheet": "GoodWe NS Series technical data, Italian, undated, copy on a dealer's host",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
+    "availability": "available",
+    "markets": ["IN"],
+    "certifications": []
+  },
+  {
+    "brand": "GoodWe",
+    "model": "GW5K-DNS-G40",
+    "spec": {
+      "kind": "inverter",
+      "acKw": 5,
+      "phases": 1,
+      "mppt": {
+        "count": 2,
+        "minV": 40,
+        "maxV": 560,
+        "maxCurrentA": 20,
+        "stringsPerMppt": 1,
+        "maxShortCircuitA": 26
       },
       "maxDcV": 600,
-      "efficiencyPct": 97.8,
-      "warrantyYears": 5
+      "sort": "string",
+      "efficiencyPct": 98.1,
+      "warrantyYears": 5,
+      "startV": 50,
+      "fullPowerMinV": 165,
+      "fullPowerMaxV": 500,
+      "maxAcA": 22.8,
+      "acV": 230,
+      "dcSwitch": "yes",
+      "surgeDc": "type_2",
+      "surgeAc": "type_2",
+      "clearance": {
+        "aboveMm": 300,
+        "belowMm": 500,
+        "sideMm": 200,
+        "frontMm": 300
+      },
+      "widthMm": 358,
+      "heightMm": 323,
+      "depthMm": 165,
+      "weightKg": 9.2,
+      "ip": 66,
+      "outdoor": "yes"
     },
-    "provenance": "representative",
+    "source": {
+      "url": "https://en.goodwe.com/Public/Uploads/uploadfile/files/20250822/GW_DNSG43-6kW_India_EN_20250814.pdf",
+      "sheet": "GoodWe DNS G4 Series 3-6 kW, India sheet, file date 2025-08-14",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
     "availability": "available",
     "markets": ["IN"],
     "certifications": []
@@ -413,14 +784,88 @@
         "count": 2,
         "minV": 80,
         "maxV": 550,
-        "maxCurrentA": 16,
-        "stringsPerMppt": 1
+        "maxCurrentA": 12.5,
+        "stringsPerMppt": 1,
+        "maxShortCircuitA": 16
       },
-      "maxDcV": 600,
-      "efficiencyPct": 98.0,
-      "warrantyYears": 5
+      "maxDcV": 550,
+      "sort": "string",
+      "efficiencyPct": 98.4,
+      "warrantyYears": 5,
+      "startV": 100,
+      "fullPowerMinV": 200,
+      "fullPowerMaxV": 500,
+      "maxPanelKw": 7,
+      "maxAcA": 22.7,
+      "acV": 230,
+      "surgeDc": "type_2",
+      "surgeAc": "type_3",
+      "clearance": {
+        "aboveMm": 300,
+        "belowMm": 500,
+        "sideMm": 300,
+        "frontMm": 300
+      },
+      "widthMm": 375,
+      "heightMm": 350,
+      "depthMm": 160,
+      "weightKg": 10.8,
+      "ip": 65,
+      "outdoor": "yes"
     },
-    "provenance": "representative",
+    "source": {
+      "url": "https://krannichindia.odoo.com/shop/020000442-growatt-mic-3300tl-x-3675/document/5",
+      "sheet": "Growatt MIN 2500~6000 TL-X datasheet, undated, copy at Growatt's India distributor (Krannich)",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
+    "availability": "available",
+    "markets": ["IN"],
+    "certifications": []
+  },
+  {
+    "brand": "Growatt",
+    "model": "MIN 5000TL-X2 (Pro)",
+    "spec": {
+      "kind": "inverter",
+      "acKw": 5,
+      "phases": 1,
+      "mppt": {
+        "count": 2,
+        "minV": 40,
+        "maxV": 550,
+        "maxCurrentA": 18,
+        "stringsPerMppt": 1,
+        "maxShortCircuitA": 24
+      },
+      "maxDcV": 550,
+      "sort": "string",
+      "efficiencyPct": 98.4,
+      "warrantyYears": 8,
+      "startV": 50,
+      "maxPanelKw": 7.5,
+      "maxAcA": 22.7,
+      "acV": 230,
+      "surgeDc": "type_2",
+      "surgeAc": "type_3",
+      "clearance": {
+        "aboveMm": 300,
+        "belowMm": 500,
+        "sideMm": 300,
+        "frontMm": 300
+      },
+      "widthMm": 375,
+      "heightMm": 350,
+      "depthMm": 158,
+      "weightKg": 10.8,
+      "ip": 66
+    },
+    "source": {
+      "url": "https://en.growatt.com/upload/file/MIN%204200~6000%20TL-X2%20(Pro)%202026.5%20Update.pdf",
+      "sheet": "Growatt MIN 4200~6000 TL-X2 (Pro), \"2026.5 Update\", marked BIS",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
     "availability": "available",
     "markets": ["IN"],
     "certifications": []
@@ -437,13 +882,90 @@
         "minV": 40,
         "maxV": 560,
         "maxCurrentA": 16,
-        "stringsPerMppt": 1
+        "stringsPerMppt": 1,
+        "maxShortCircuitA": 20
       },
       "maxDcV": 600,
-      "efficiencyPct": 98.1,
-      "warrantyYears": 5
+      "sort": "string",
+      "efficiencyPct": 97.9,
+      "startV": 50,
+      "fullPowerMinV": 285,
+      "fullPowerMaxV": 480,
+      "maxPanelKw": 9,
+      "maxAcA": 27.3,
+      "acV": 230,
+      "dcSwitch": "yes",
+      "surgeDc": "type_2",
+      "surgeAc": "type_2",
+      "clearance": {
+        "aboveMm": 500,
+        "belowMm": 400,
+        "sideMm": 300,
+        "frontMm": 1000
+      },
+      "widthMm": 410,
+      "heightMm": 270,
+      "depthMm": 150,
+      "weightKg": 10,
+      "ip": 65,
+      "outdoor": "yes"
     },
-    "provenance": "representative",
+    "source": {
+      "url": "https://info-support.sungrowpower.com/application/pdf/2022/04/15/DS_20210726_SG3.0%203.6%204.0%205.0%206.0RS_V1.2.4_EN.pdf",
+      "sheet": "Sungrow SG3.0/3.6/4.0/5.0/6.0RS datasheet V1.2.4 (2021)",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
+    "availability": "available",
+    "markets": ["IN"],
+    "certifications": []
+  },
+  {
+    "brand": "Sungrow",
+    "model": "SG6.0RS-L2",
+    "spec": {
+      "kind": "inverter",
+      "acKw": 6,
+      "phases": 1,
+      "mppt": {
+        "count": 2,
+        "minV": 40,
+        "maxV": 560,
+        "maxCurrentA": 20,
+        "stringsPerMppt": 1,
+        "maxShortCircuitA": 25
+      },
+      "maxDcV": 600,
+      "sort": "string",
+      "efficiencyPct": 97.2,
+      "startV": 50,
+      "fullPowerMinV": 250,
+      "fullPowerMaxV": 480,
+      "maxPanelKw": 9,
+      "maxAcA": 28.7,
+      "acV": 230,
+      "dcSwitch": "yes",
+      "surgeDc": "type_2",
+      "surgeAc": "type_2",
+      "clearance": {
+        "aboveMm": 500,
+        "belowMm": 400,
+        "sideMm": 300,
+        "frontMm": 1000
+      },
+      "widthMm": 476,
+      "heightMm": 315,
+      "depthMm": 159,
+      "weightKg": 8.6,
+      "ip": 65,
+      "outdoor": "yes"
+    },
+    "source": {
+      "url": "https://info-support.sungrowpower.com/cms/af994f1d-bb0d-408a-b310-6ad732402c99/GUID-8BA11DF2-9222-4FC2-8517-2F0F52A5A3D8_1_en-US_PDF%20%28%E4%BA%A7%E5%93%81%E4%BF%A1%E6%81%AF%E8%AE%BE%E8%AE%A1%E9%83%A8_%E5%9F%BA%E7%A1%80%E7%89%88%29_1784543697765_compressed.pdf",
+      "sheet": "Sungrow SG3.0-6.0RS-L2 User Manual Ver13, 202606 (linked from the India page)",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
     "availability": "available",
     "markets": ["IN"],
     "certifications": []
@@ -457,16 +979,105 @@
       "phases": 3,
       "mppt": {
         "count": 2,
-        "minV": 140,
+        "minV": 160,
         "maxV": 1000,
-        "maxCurrentA": 26,
-        "stringsPerMppt": 2
+        "maxCurrentA": 25,
+        "stringsPerMppt": 2,
+        "maxShortCircuitA": 32
+      },
+      "smallInputs": {
+        "count": 1,
+        "stringsPerMppt": 1,
+        "maxCurrentA": 12.5,
+        "maxShortCircuitA": 16
       },
       "maxDcV": 1100,
-      "efficiencyPct": 98.3,
-      "warrantyYears": 10
+      "sort": "string",
+      "efficiencyPct": 98.5,
+      "startV": 180,
+      "fullPowerMinV": 310,
+      "fullPowerMaxV": 850,
+      "maxPanelKw": 12,
+      "maxAcA": 13.3,
+      "acV": 400,
+      "dcSwitch": "yes",
+      "surgeDc": "type_2",
+      "surgeAc": "type_2",
+      "clearance": {
+        "aboveMm": 500,
+        "belowMm": 400,
+        "sideMm": 300,
+        "frontMm": 1000
+      },
+      "widthMm": 370,
+      "heightMm": 480,
+      "depthMm": 195,
+      "weightKg": 18,
+      "ip": 65,
+      "outdoor": "yes"
     },
-    "provenance": "representative",
+    "source": {
+      "url": "https://info-support.sungrowpower.com/cms/af994f1d-bb0d-408a-b310-6ad732402c99/GUID-6569C825-A19E-496C-B2E0-67A3422BEACF_1_en-US_PDF%20%28%E4%BA%A7%E5%93%81%E4%BF%A1%E6%81%AF%E8%AE%BE%E8%AE%A1%E9%83%A8_%E5%9F%BA%E7%A1%80%E7%89%88%29_1782713320715_compressed.pdf",
+      "sheet": "Sungrow SG3.0-20RT / RT-P2 User Manual Ver16, 202510 (linked from the India page)",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
+    "availability": "available",
+    "markets": ["IN"],
+    "certifications": []
+  },
+  {
+    "brand": "Sungrow",
+    "model": "SG8.0RT-P2",
+    "spec": {
+      "kind": "inverter",
+      "acKw": 8,
+      "phases": 3,
+      "mppt": {
+        "count": 2,
+        "minV": 160,
+        "maxV": 1000,
+        "maxCurrentA": 32,
+        "stringsPerMppt": 2,
+        "maxShortCircuitA": 40
+      },
+      "smallInputs": {
+        "count": 1,
+        "stringsPerMppt": 1,
+        "maxCurrentA": 16,
+        "maxShortCircuitA": 20
+      },
+      "maxDcV": 1100,
+      "sort": "string",
+      "efficiencyPct": 98.3,
+      "startV": 180,
+      "fullPowerMinV": 310,
+      "fullPowerMaxV": 850,
+      "maxPanelKw": 12,
+      "maxAcA": 13.3,
+      "acV": 415,
+      "dcSwitch": "yes",
+      "surgeDc": "type_2",
+      "surgeAc": "type_2",
+      "clearance": {
+        "aboveMm": 500,
+        "belowMm": 400,
+        "sideMm": 300,
+        "frontMm": 1000
+      },
+      "widthMm": 370,
+      "heightMm": 480,
+      "depthMm": 195,
+      "weightKg": 18,
+      "ip": 65,
+      "outdoor": "yes"
+    },
+    "source": {
+      "url": "https://info-support.sungrowpower.com/application/pdf/2023/11/24/DS_20231113_SG5.0_6.0_7.0_8.0_10_12RT-P2_Datasheet_V2_EN.pdf",
+      "sheet": "Sungrow DS_20231113 SG5.0-12RT-P2 Datasheet Version 2 (2023), linked from the India page",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
     "availability": "available",
     "markets": ["IN"],
     "certifications": []
@@ -490,6 +1101,56 @@
       "warrantyYears": 5
     },
     "provenance": "representative",
+    "availability": "discontinued",
+    "markets": ["IN"],
+    "certifications": []
+  },
+  {
+    "brand": "Growatt",
+    "model": "MOD 10KTL3-X2(Pro)",
+    "spec": {
+      "kind": "inverter",
+      "acKw": 10,
+      "phases": 3,
+      "mppt": {
+        "count": 2,
+        "minV": 140,
+        "maxV": 1000,
+        "maxCurrentA": 20,
+        "stringsPerMppt": 1,
+        "maxShortCircuitA": 25
+      },
+      "maxDcV": 1100,
+      "sort": "string",
+      "efficiencyPct": 98.6,
+      "warrantyYears": 8,
+      "startV": 160,
+      "fullPowerMinV": 350,
+      "fullPowerMaxV": 850,
+      "maxPanelKw": 15,
+      "maxAcA": 16,
+      "acV": 400,
+      "surgeDc": "type_2",
+      "surgeAc": "type_2",
+      "clearance": {
+        "aboveMm": 500,
+        "belowMm": 500,
+        "sideMm": 300,
+        "frontMm": 300
+      },
+      "widthMm": 425,
+      "heightMm": 387,
+      "depthMm": 178,
+      "weightKg": 14.6,
+      "ip": 66,
+      "outdoor": "yes"
+    },
+    "source": {
+      "url": "https://en.growatt.com/upload/file/MOD_7-15KTL3-X2_Pro_Datasheet_EN_202610.pdf",
+      "sheet": "Growatt MOD 7~15KTL3-X2(Pro) Datasheet EN 202610, marked BIS",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
     "availability": "available",
     "markets": ["IN"],
     "certifications": []
@@ -513,6 +1174,52 @@
       "warrantyYears": 5
     },
     "provenance": "representative",
+    "availability": "discontinued",
+    "markets": ["IN"],
+    "certifications": []
+  },
+  {
+    "brand": "Solis",
+    "model": "S5-GR3P10K",
+    "spec": {
+      "kind": "inverter",
+      "acKw": 10,
+      "phases": 3,
+      "mppt": {
+        "count": 2,
+        "minV": 160,
+        "maxV": 1000,
+        "maxCurrentA": 16,
+        "stringsPerMppt": 1,
+        "maxShortCircuitA": 20
+      },
+      "maxDcV": 1100,
+      "sort": "string",
+      "efficiencyPct": 98.5,
+      "warrantyYears": 8,
+      "startV": 180,
+      "maxPanelKw": 15,
+      "maxAcA": 15.9,
+      "acV": 400,
+      "dcSwitch": "yes",
+      "clearance": {
+        "aboveMm": 500,
+        "belowMm": 500,
+        "sideMm": 500,
+        "frontMm": 1000
+      },
+      "widthMm": 310,
+      "heightMm": 563,
+      "depthMm": 219,
+      "weightKg": 17.8,
+      "ip": 66
+    },
+    "source": {
+      "url": "https://www.solisinverters.com/uploads/file/Solis_datasheet_S5-GR3P(5-20)K_IND_V2,0_2022_08.pdf",
+      "sheet": "Solis S5-GR3P(5-20)K India datasheet V2.0, 2022-08",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
     "availability": "available",
     "markets": ["IN"],
     "certifications": []
@@ -526,16 +1233,44 @@
       "phases": 3,
       "mppt": {
         "count": 2,
-        "minV": 140,
-        "maxV": 980,
-        "maxCurrentA": 27,
-        "stringsPerMppt": 2
+        "minV": 200,
+        "maxV": 1000,
+        "maxCurrentA": 30,
+        "stringsPerMppt": 2,
+        "maxShortCircuitA": 40
       },
       "maxDcV": 1100,
+      "sort": "string",
       "efficiencyPct": 98.4,
-      "warrantyYears": 10
+      "warrantyYears": 5,
+      "startV": 200,
+      "fullPowerMinV": 370,
+      "fullPowerMaxV": 800,
+      "maxPanelKw": 18,
+      "maxAcA": 19.1,
+      "acV": 400,
+      "dcSwitch": "yes",
+      "surgeDc": "type_2",
+      "surgeAc": "type_2",
+      "clearance": {
+        "aboveMm": 300,
+        "belowMm": 1000,
+        "sideMm": 350,
+        "frontMm": 1000
+      },
+      "widthMm": 546,
+      "heightMm": 460,
+      "depthMm": 228,
+      "weightKg": 21,
+      "ip": 66,
+      "outdoor": "yes"
     },
-    "provenance": "representative",
+    "source": {
+      "url": "https://solar.huawei.com/admin/asset/v1/pro/view/8ee278be829c439f9caddab96fe34c7a.pdf",
+      "sheet": "Huawei SUN2000-12/15/17/20/25KTL-M5 datasheet, undated",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
     "availability": "available",
     "markets": ["IN"],
     "certifications": []
@@ -551,14 +1286,91 @@
         "count": 2,
         "minV": 160,
         "maxV": 1000,
-        "maxCurrentA": 30,
-        "stringsPerMppt": 2
+        "maxCurrentA": 25,
+        "stringsPerMppt": 2,
+        "maxShortCircuitA": 32
       },
       "maxDcV": 1100,
+      "sort": "string",
       "efficiencyPct": 98.5,
-      "warrantyYears": 10
+      "startV": 180,
+      "fullPowerMinV": 380,
+      "fullPowerMaxV": 850,
+      "maxPanelKw": 22.5,
+      "maxAcA": 25,
+      "acV": 400,
+      "dcSwitch": "yes",
+      "surgeDc": "type_2",
+      "surgeAc": "type_2",
+      "clearance": {
+        "aboveMm": 500,
+        "belowMm": 400,
+        "sideMm": 300,
+        "frontMm": 1000
+      },
+      "widthMm": 370,
+      "heightMm": 480,
+      "depthMm": 195,
+      "weightKg": 21,
+      "ip": 65,
+      "outdoor": "yes"
     },
-    "provenance": "representative",
+    "source": {
+      "url": "https://info-support.sungrowpower.com/datasheet-material/2792d97c-91c9-4a2d-a43a-d0818114659f.pdf",
+      "sheet": "Sungrow SG15/17/20RT datasheet V14 (2026)",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
+    "availability": "available",
+    "markets": ["IN"],
+    "certifications": []
+  },
+  {
+    "brand": "Sungrow",
+    "model": "SG15RT-P2",
+    "spec": {
+      "kind": "inverter",
+      "acKw": 15,
+      "phases": 3,
+      "mppt": {
+        "count": 2,
+        "minV": 160,
+        "maxV": 1000,
+        "maxCurrentA": 32,
+        "stringsPerMppt": 2,
+        "maxShortCircuitA": 40
+      },
+      "maxDcV": 1100,
+      "sort": "string",
+      "efficiencyPct": 98.3,
+      "startV": 180,
+      "fullPowerMinV": 380,
+      "fullPowerMaxV": 850,
+      "maxPanelKw": 22.5,
+      "maxAcA": 25,
+      "acV": 415,
+      "dcSwitch": "yes",
+      "surgeDc": "type_2",
+      "surgeAc": "type_2",
+      "clearance": {
+        "aboveMm": 500,
+        "belowMm": 400,
+        "sideMm": 300,
+        "frontMm": 1000
+      },
+      "widthMm": 370,
+      "heightMm": 480,
+      "depthMm": 195,
+      "weightKg": 22,
+      "ip": 65,
+      "outdoor": "yes"
+    },
+    "source": {
+      "url": "https://info-support.sungrowpower.com/application/pdf/2023/11/24/DS_20231113_SG15_17_20RT-P2_Datasheet_V2_EN.pdf",
+      "sheet": "Sungrow DS_20231113 SG15/17/20RT-P2 Datasheet Version 2 (2023), linked from the India page",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
     "availability": "available",
     "markets": ["IN"],
     "certifications": []
@@ -572,16 +1384,86 @@
       "phases": 3,
       "mppt": {
         "count": 2,
-        "minV": 160,
+        "minV": 200,
         "maxV": 1000,
-        "maxCurrentA": 30,
-        "stringsPerMppt": 3
+        "maxCurrentA": 27,
+        "stringsPerMppt": 2,
+        "maxShortCircuitA": 33.8
       },
       "maxDcV": 1100,
-      "efficiencyPct": 98.6,
-      "warrantyYears": 5
+      "sort": "string",
+      "efficiencyPct": 98.75,
+      "warrantyYears": 5,
+      "startV": 250,
+      "fullPowerMinV": 480,
+      "fullPowerMaxV": 850,
+      "maxPanelKw": 30,
+      "maxAcA": 31.9,
+      "acV": 400,
+      "dcSwitch": "yes",
+      "surgeDc": "type_2",
+      "surgeAc": "type_2",
+      "widthMm": 525,
+      "heightMm": 395,
+      "depthMm": 222,
+      "weightKg": 23,
+      "ip": 65
     },
-    "provenance": "representative",
+    "source": {
+      "url": "https://growatt.tech/shared-files/9984/",
+      "sheet": "Growatt MID 15~25KTL3-X datasheet, undated",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
+    "availability": "available",
+    "markets": ["IN"],
+    "certifications": []
+  },
+  {
+    "brand": "Growatt",
+    "model": "MID 20KTL3-X2",
+    "spec": {
+      "kind": "inverter",
+      "acKw": 20,
+      "phases": 3,
+      "mppt": {
+        "count": 2,
+        "minV": 200,
+        "maxV": 1000,
+        "maxCurrentA": 32,
+        "stringsPerMppt": 2,
+        "maxShortCircuitA": 40
+      },
+      "maxDcV": 1100,
+      "sort": "string",
+      "efficiencyPct": 98.75,
+      "warrantyYears": 5,
+      "startV": 200,
+      "maxPanelKw": 30,
+      "maxAcA": 33.6,
+      "acV": 400,
+      "dcSwitch": "yes",
+      "surgeDc": "type_2",
+      "surgeAc": "type_2",
+      "clearance": {
+        "aboveMm": 300,
+        "belowMm": 500,
+        "sideMm": 500,
+        "frontMm": 300
+      },
+      "widthMm": 528,
+      "heightMm": 415,
+      "depthMm": 225,
+      "weightKg": 22,
+      "ip": 66,
+      "outdoor": "yes"
+    },
+    "source": {
+      "url": "https://en.growatt.com/upload/file/MID%2017~30KTL3-X2%202026.5%20Update.pdf",
+      "sheet": "Growatt MID 17~30KTL3-X2, \"2026.5 Update\", marked BIS",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
     "availability": "available",
     "markets": ["IN"],
     "certifications": []
@@ -605,6 +1487,44 @@
       "warrantyYears": 3
     },
     "provenance": "representative",
+    "availability": "discontinued",
+    "markets": ["IN"],
+    "certifications": []
+  },
+  {
+    "brand": "Amaze Solar",
+    "model": "AMi 330-S5",
+    "spec": {
+      "kind": "inverter",
+      "acKw": 30,
+      "phases": 3,
+      "mppt": {
+        "count": 3,
+        "minV": 200,
+        "maxV": 1000,
+        "maxCurrentA": 32,
+        "stringsPerMppt": 2,
+        "maxShortCircuitA": 40
+      },
+      "maxDcV": 1100,
+      "sort": "string",
+      "efficiencyPct": 98.5,
+      "warrantyYears": 8,
+      "startV": 180,
+      "maxAcA": 50.2,
+      "acV": 400,
+      "widthMm": 647,
+      "heightMm": 629,
+      "depthMm": 252,
+      "weightKg": 38.2,
+      "ip": 66
+    },
+    "source": {
+      "url": "https://www.amaze-india.com/manual/amaze-solar-product-catalogue.pdf",
+      "sheet": "Amaze Solar product catalogue, file dated 2026-04-21, page 21 (Three Phase)",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
     "availability": "available",
     "markets": ["IN"],
     "certifications": []
@@ -618,16 +1538,461 @@
       "phases": 3,
       "mppt": {
         "count": 3,
-        "minV": 180,
+        "minV": 200,
         "maxV": 1000,
         "maxCurrentA": 32,
-        "stringsPerMppt": 2
+        "stringsPerMppt": 2,
+        "maxShortCircuitA": 40
       },
       "maxDcV": 1100,
-      "efficiencyPct": 98.3,
-      "warrantyYears": 5
+      "sort": "string",
+      "efficiencyPct": 98.5,
+      "warrantyYears": 5,
+      "startV": 180,
+      "maxPanelKw": 37.5,
+      "maxAcA": 41.8,
+      "acV": 400,
+      "dcSwitch": "yes",
+      "surgeDc": "type_2",
+      "surgeAc": "type_2",
+      "clearance": {
+        "aboveMm": 500,
+        "belowMm": 500,
+        "sideMm": 500
+      },
+      "widthMm": 647,
+      "heightMm": 629,
+      "depthMm": 252,
+      "weightKg": 38.2,
+      "ip": 66
     },
-    "provenance": "representative",
+    "source": {
+      "url": "https://solisinverters.com/uploads/file/Solis_datasheet_S5-GC(25-50)K_IND_V2,4_202411.pdf",
+      "sheet": "Solis S5-GC(25-50)K India datasheet V2.4, 2024-11",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
+    "availability": "available",
+    "markets": ["IN"],
+    "certifications": []
+  },
+  {
+    "brand": "Sungrow",
+    "model": "SG3.0RS-L2-IN",
+    "spec": {
+      "kind": "inverter",
+      "acKw": 3,
+      "phases": 1,
+      "mppt": {
+        "count": 1,
+        "minV": 40,
+        "maxV": 560,
+        "maxCurrentA": 20,
+        "stringsPerMppt": 1,
+        "maxShortCircuitA": 25
+      },
+      "maxDcV": 600,
+      "sort": "string",
+      "efficiencyPct": 97.1,
+      "startV": 50,
+      "fullPowerMinV": 190,
+      "fullPowerMaxV": 480,
+      "maxPanelKw": 4.5,
+      "maxAcA": 15,
+      "acV": 230,
+      "dcSwitch": "no",
+      "surgeDc": "type_2",
+      "surgeAc": "type_2",
+      "clearance": {
+        "aboveMm": 500,
+        "belowMm": 400,
+        "sideMm": 300,
+        "frontMm": 1000
+      },
+      "widthMm": 476,
+      "heightMm": 315,
+      "depthMm": 159,
+      "weightKg": 8.6,
+      "ip": 65,
+      "outdoor": "yes"
+    },
+    "source": {
+      "url": "https://info-support.sungrowpower.com/cms/af994f1d-bb0d-408a-b310-6ad732402c99/GUID-8BA11DF2-9222-4FC2-8517-2F0F52A5A3D8_1_en-US_PDF%20%28%E4%BA%A7%E5%93%81%E4%BF%A1%E6%81%AF%E8%AE%BE%E8%AE%A1%E9%83%A8_%E5%9F%BA%E7%A1%80%E7%89%88%29_1784543697765_compressed.pdf",
+      "sheet": "Sungrow SG3.0-6.0RS-L2 User Manual Ver13, 202606 (linked from the India page)",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
+    "availability": "available",
+    "markets": ["IN"],
+    "certifications": []
+  },
+  {
+    "brand": "Growatt",
+    "model": "MIC 3000TL-X2 (Pro)",
+    "spec": {
+      "kind": "inverter",
+      "acKw": 3,
+      "phases": 1,
+      "mppt": {
+        "count": 1,
+        "minV": 50,
+        "maxV": 550,
+        "maxCurrentA": 18,
+        "stringsPerMppt": 1,
+        "maxShortCircuitA": 24
+      },
+      "maxDcV": 550,
+      "sort": "string",
+      "efficiencyPct": 97.6,
+      "warrantyYears": 8,
+      "startV": 50,
+      "maxPanelKw": 4.5,
+      "maxAcA": 14.3,
+      "acV": 230,
+      "surgeDc": "type_3",
+      "surgeAc": "type_3",
+      "clearance": {
+        "aboveMm": 500,
+        "belowMm": 500,
+        "sideMm": 300,
+        "frontMm": 300
+      },
+      "widthMm": 274,
+      "heightMm": 254,
+      "depthMm": 138,
+      "weightKg": 6.2,
+      "ip": 66,
+      "outdoor": "yes"
+    },
+    "source": {
+      "url": "https://en.growatt.com/upload/file/MIC1000~3300TL-X2%20%20(Pro)%202026.5%20Update.pdf",
+      "sheet": "Growatt MIC 1000~3300TL-X2 (Pro), \"2026.5 Update\", marked BIS",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
+    "availability": "available",
+    "markets": ["IN"],
+    "certifications": []
+  },
+  {
+    "brand": "Sungrow",
+    "model": "SG10RS",
+    "spec": {
+      "kind": "inverter",
+      "acKw": 10,
+      "phases": 1,
+      "mppt": {
+        "count": 3,
+        "minV": 40,
+        "maxV": 560,
+        "maxCurrentA": 16,
+        "stringsPerMppt": 1,
+        "maxShortCircuitA": 20
+      },
+      "maxDcV": 600,
+      "sort": "string",
+      "efficiencyPct": 97.8,
+      "startV": 50,
+      "fullPowerMinV": 310,
+      "fullPowerMaxV": 480,
+      "maxPanelKw": 15,
+      "maxAcA": 45.5,
+      "acV": 230,
+      "dcSwitch": "yes",
+      "surgeDc": "type_2",
+      "surgeAc": "type_2",
+      "clearance": {
+        "aboveMm": 500,
+        "belowMm": 400,
+        "sideMm": 300,
+        "frontMm": 1000
+      },
+      "widthMm": 490,
+      "heightMm": 340,
+      "depthMm": 170,
+      "weightKg": 19,
+      "ip": 65,
+      "outdoor": "yes"
+    },
+    "source": {
+      "url": "https://info-support.sungrowpower.com/product-materials/5fe9ccc0-0890-4cc6-aef1-8c5f1b2dc1f5.pdf",
+      "sheet": "Sungrow SG5.0-10RS User Manual Ver22, 202506",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
+    "availability": "available",
+    "markets": ["IN"],
+    "certifications": []
+  },
+  {
+    "brand": "Sungrow",
+    "model": "SG5.0RT-P2",
+    "spec": {
+      "kind": "inverter",
+      "acKw": 5,
+      "phases": 3,
+      "mppt": {
+        "count": 2,
+        "minV": 160,
+        "maxV": 1000,
+        "maxCurrentA": 16,
+        "stringsPerMppt": 1,
+        "maxShortCircuitA": 20
+      },
+      "maxDcV": 1100,
+      "sort": "string",
+      "efficiencyPct": 98.3,
+      "startV": 180,
+      "fullPowerMinV": 260,
+      "fullPowerMaxV": 850,
+      "maxPanelKw": 7.5,
+      "maxAcA": 8.3,
+      "acV": 415,
+      "dcSwitch": "yes",
+      "surgeDc": "type_2",
+      "surgeAc": "type_2",
+      "clearance": {
+        "aboveMm": 500,
+        "belowMm": 400,
+        "sideMm": 300,
+        "frontMm": 1000
+      },
+      "widthMm": 370,
+      "heightMm": 480,
+      "depthMm": 195,
+      "weightKg": 18,
+      "ip": 65,
+      "outdoor": "yes"
+    },
+    "source": {
+      "url": "https://info-support.sungrowpower.com/application/pdf/2023/11/24/DS_20231113_SG5.0_6.0_7.0_8.0_10_12RT-P2_Datasheet_V2_EN.pdf",
+      "sheet": "Sungrow DS_20231113 SG5.0-12RT-P2 Datasheet Version 2 (2023), linked from the India page",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
+    "availability": "available",
+    "markets": ["IN"],
+    "certifications": []
+  },
+  {
+    "brand": "Sungrow",
+    "model": "SG7.0RT-P2",
+    "spec": {
+      "kind": "inverter",
+      "acKw": 7,
+      "phases": 3,
+      "mppt": {
+        "count": 2,
+        "minV": 160,
+        "maxV": 1000,
+        "maxCurrentA": 32,
+        "stringsPerMppt": 2,
+        "maxShortCircuitA": 40
+      },
+      "smallInputs": {
+        "count": 1,
+        "stringsPerMppt": 1,
+        "maxCurrentA": 16,
+        "maxShortCircuitA": 20
+      },
+      "maxDcV": 1100,
+      "sort": "string",
+      "efficiencyPct": 98.3,
+      "startV": 180,
+      "fullPowerMinV": 260,
+      "fullPowerMaxV": 850,
+      "maxPanelKw": 10.5,
+      "maxAcA": 11.7,
+      "acV": 415,
+      "dcSwitch": "yes",
+      "surgeDc": "type_2",
+      "surgeAc": "type_2",
+      "clearance": {
+        "aboveMm": 500,
+        "belowMm": 400,
+        "sideMm": 300,
+        "frontMm": 1000
+      },
+      "widthMm": 370,
+      "heightMm": 480,
+      "depthMm": 195,
+      "weightKg": 18,
+      "ip": 65,
+      "outdoor": "yes"
+    },
+    "source": {
+      "url": "https://info-support.sungrowpower.com/application/pdf/2023/11/24/DS_20231113_SG5.0_6.0_7.0_8.0_10_12RT-P2_Datasheet_V2_EN.pdf",
+      "sheet": "Sungrow DS_20231113 SG5.0-12RT-P2 Datasheet Version 2 (2023), linked from the India page",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
+    "availability": "available",
+    "markets": ["IN"],
+    "certifications": []
+  },
+  {
+    "brand": "Sungrow",
+    "model": "SG125CX-P2",
+    "spec": {
+      "kind": "inverter",
+      "acKw": 125,
+      "phases": 3,
+      "mppt": {
+        "count": 12,
+        "minV": 180,
+        "maxV": 1000,
+        "maxCurrentA": 30,
+        "stringsPerMppt": 2,
+        "maxShortCircuitA": 40
+      },
+      "maxDcV": 1100,
+      "sort": "string",
+      "efficiencyPct": 98.5,
+      "startV": 200,
+      "fullPowerMinV": 550,
+      "fullPowerMaxV": 850,
+      "maxPanelKw": 175,
+      "maxAcA": 181.1,
+      "acV": 400,
+      "dcSwitch": "yes",
+      "surgeDc": "type_1_2",
+      "surgeAc": "type_2",
+      "clearance": {
+        "aboveMm": 400,
+        "belowMm": 450,
+        "sideMm": 600,
+        "frontMm": 1000
+      },
+      "widthMm": 1020,
+      "heightMm": 795,
+      "depthMm": 360,
+      "weightKg": 93,
+      "ip": 66,
+      "outdoor": "yes"
+    },
+    "source": {
+      "url": "https://info-support.sungrowpower.com/application/pdf/2024/09/13/DS_20240709_SG125CX-P2_Datasheet_V6_EN.pdf",
+      "sheet": "Sungrow DS_20240709 SG125CX-P2 Datasheet V6 (2024)",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
+    "availability": "available",
+    "markets": ["IN"],
+    "certifications": []
+  },
+  {
+    "brand": "Sungrow",
+    "model": "MG5RL",
+    "spec": {
+      "kind": "inverter",
+      "acKw": 5,
+      "phases": 1,
+      "mppt": {
+        "count": 2,
+        "minV": 40,
+        "maxV": 425,
+        "maxCurrentA": 20,
+        "stringsPerMppt": 1,
+        "maxShortCircuitA": 25
+      },
+      "maxDcV": 500,
+      "efficiencyPct": 97.6,
+      "sort": "hybrid",
+      "startV": 50,
+      "fullPowerMinV": 230,
+      "fullPowerMaxV": 425,
+      "maxPanelKw": 10,
+      "maxAcA": 22.7,
+      "acV": 230,
+      "dcSwitch": "yes",
+      "surgeDc": "type_2",
+      "surgeAc": "type_2",
+      "backupKw": 5,
+      "sideBySideBackup": "yes",
+      "battery": {
+        "minV": 40,
+        "maxV": 60,
+        "maxA": 120,
+        "maxKw": 5
+      },
+      "clearance": {
+        "aboveMm": 400,
+        "belowMm": 400,
+        "sideMm": 400,
+        "frontMm": 1000
+      },
+      "widthMm": 532,
+      "heightMm": 386,
+      "depthMm": 210,
+      "weightKg": 19,
+      "ip": 65,
+      "outdoor": "yes"
+    },
+    "source": {
+      "url": "https://info-support.sungrowpower.com/datasheet-material/0f44fb6b-46d0-4de3-8794-ca77c3eeb515.pdf",
+      "sheet": "Sungrow MG5RL / MG6RL datasheet, Version 9 APAC/MEA, 2026 (PDF made 2026-10-22)",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
+    "availability": "available",
+    "markets": ["IN"],
+    "certifications": []
+  },
+  {
+    "brand": "GoodWe",
+    "model": "GW10K-ET-L-G10",
+    "spec": {
+      "kind": "inverter",
+      "acKw": 10,
+      "phases": 3,
+      "mppt": {
+        "count": 3,
+        "minV": 150,
+        "maxV": 850,
+        "maxCurrentA": 20,
+        "stringsPerMppt": 1,
+        "maxShortCircuitA": 26
+      },
+      "maxDcV": 1000,
+      "efficiencyPct": 97.8,
+      "warrantyYears": 5,
+      "sort": "hybrid",
+      "startV": 180,
+      "fullPowerMinV": 300,
+      "fullPowerMaxV": 850,
+      "maxPanelKw": 20,
+      "maxAcA": 15.9,
+      "acV": 400,
+      "dcSwitch": "yes",
+      "surgeDc": "type_2",
+      "surgeAc": "type_2",
+      "backupKw": 10,
+      "sideBySideBackup": "yes",
+      "battery": {
+        "minV": 40,
+        "maxV": 60,
+        "maxA": 220,
+        "maxKw": 10
+      },
+      "clearance": {
+        "aboveMm": 500,
+        "belowMm": 600,
+        "sideMm": 600,
+        "frontMm": 1000
+      },
+      "widthMm": 551,
+      "heightMm": 756,
+      "depthMm": 258,
+      "weightKg": 45.3,
+      "ip": 66,
+      "outdoor": "yes"
+    },
+    "source": {
+      "url": "https://en.goodwe.com/Skippower/downloadFileF?id=3452&mid=60",
+      "sheet": "GoodWe ET LV Series 5-20kW datasheet, 20261103-EN-V2.1",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
     "availability": "available",
     "markets": ["IN"],
     "certifications": []
@@ -691,7 +2056,7 @@
       "warrantyYears": 10
     },
     "provenance": "representative",
-    "availability": "available",
+    "availability": "discontinued",
     "markets": ["IN"],
     "certifications": []
   },
@@ -700,16 +2065,33 @@
     "model": "LUNA2000-5-S0 · HV",
     "spec": {
       "kind": "battery",
-      "usableKwh": 5.0,
+      "usableKwh": 5,
       "nominalV": 450,
       "chemistry": "lfp",
       "powerKw": 2.5,
-      "cycleLife": 6000,
       "widthMm": 670,
       "depthMm": 150,
       "heightMm": 600,
-      "weightKg": 63,
+      "weightKg": 63.8,
+      "minV": 350,
+      "maxV": 560,
+      "maxModules": 3,
+      "side": "dc",
+      "worksWith": "Huawei",
+      "dcBreaker": "yes",
+      "ip": 66,
+      "outdoor": "yes",
+      "clearance": {
+        "aboveMm": 300,
+        "sideMm": 300
+      },
+      "cycleLife": 6000,
       "warrantyYears": 10
+    },
+    "source": {
+      "url": "https://www.mg-solar-shop.de/_datasheets/113990-datasheet-luna2000-5-10-15-s0.pdf",
+      "sheet": "Huawei LUNA2000-5/10/15-S0 datasheet (EU), PDF made 2022-01-25, copy on a dealer's host",
+      "readOn": "2026-12-22"
     },
     "provenance": "representative",
     "availability": "available",
@@ -734,6 +2116,122 @@
     },
     "provenance": "representative",
     "availability": "available",
+    "markets": ["IN"],
+    "certifications": []
+  },
+  {
+    "brand": "Enphase",
+    "model": "IQ Battery 5P",
+    "spec": {
+      "kind": "battery",
+      "usableKwh": 5,
+      "nominalV": 76.8,
+      "chemistry": "lfp",
+      "powerKw": 3.84,
+      "cycleLife": 6000,
+      "warrantyYears": 15,
+      "widthMm": 550,
+      "depthMm": 188,
+      "heightMm": 980,
+      "weightKg": 82,
+      "side": "ac",
+      "phases": 1,
+      "worksWith": "Enphase",
+      "backupSwitch": "separate",
+      "maxSolarKw": 5.76,
+      "maxA": 16.7,
+      "ip": 55,
+      "outdoor": "yes"
+    },
+    "source": {
+      "url": "https://enphase.com/en-in/download/iq-battery-5p-data-sheet",
+      "sheet": "Enphase IQ Battery 5P data sheet (India), DSH-00537-4.0-EN-2024-11-22",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
+    "availability": "available",
+    "markets": ["IN"],
+    "certifications": []
+  },
+  {
+    "brand": "Enphase",
+    "model": "IQ8P-72-2-INT",
+    "spec": {
+      "kind": "micro_inverter",
+      "ratedAcW": 475,
+      "warrantyYears": 15,
+      "phases": 1,
+      "panels": 1,
+      "maxPanelW": 670,
+      "minV": 36,
+      "maxV": 55,
+      "maxDcV": 65,
+      "maxDcA": 14,
+      "maxShortCircuitA": 25,
+      "maxAcA": 2.09,
+      "acV": 230,
+      "maxOnLine": 7
+    },
+    "source": {
+      "url": "https://enphase.com/en-in/download/iq8p-microinverter-data-sheet",
+      "sheet": "Enphase IQ8P Microinverter data sheet (India), DSH-00055-6.0-EN-2026-05-08",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
+    "availability": "available",
+    "markets": ["IN"],
+    "certifications": []
+  },
+  {
+    "brand": "Hoymiles",
+    "model": "HMS-2000D-4T",
+    "spec": {
+      "kind": "micro_inverter",
+      "ratedAcW": 2000,
+      "warrantyYears": 12,
+      "phases": 1,
+      "panels": 4,
+      "minPanelW": 400,
+      "maxPanelW": 670,
+      "minV": 16,
+      "maxV": 60,
+      "maxDcV": 65,
+      "maxDcA": 16,
+      "maxShortCircuitA": 25,
+      "maxAcA": 8.7,
+      "acV": 230,
+      "maxOnLine": 4
+    },
+    "source": {
+      "url": "https://w3oss.hoymiles.com/uploadfile/1/202506/03c953adaf.pdf",
+      "sheet": "Hoymiles HMS-1600D/1800D/2000D-4T datasheet, Region: India V202504",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
+    "availability": "available",
+    "markets": ["IN"],
+    "certifications": []
+  },
+  {
+    "brand": "Tigo",
+    "model": "TS4-A-O",
+    "spec": {
+      "kind": "optimiser",
+      "ratedInputW": 725,
+      "warrantyYears": 5,
+      "does": "optimise",
+      "panels": 1,
+      "minV": 12,
+      "maxV": 80,
+      "maxA": 22
+    },
+    "source": {
+      "url": "https://cdn.prod.website-files.com/5fad551d7419c7a0e9e4aba4/6b29fcd5c550942d67612708_002-00216-00%201.3%20Datasheet%20TS4-A-O%20(725W)%2020261201%20-%20EN.pdf",
+      "sheet": "Tigo TS4-A-O (725 W) datasheet, 002-00216-00 Rev 1.3, 2026-12-01",
+      "readOn": "2026-12-22"
+    },
+    "provenance": "verified_datasheet",
+    "availability": "out_of_stock",
     "markets": ["IN"],
     "certifications": []
   }

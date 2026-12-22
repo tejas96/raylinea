@@ -102,6 +102,16 @@ export function refused(refusal: Refusal): Error {
         HttpStatus.BAD_REQUEST,
         [{ path: 'spec.kind', issue: 'the kind of an item does not change' }],
       );
+    case 'facts-clash':
+      return new ContractException(
+        'DOMAIN_RULE_VIOLATION',
+        'These specs do not go with facts the item keeps.',
+        HttpStatus.UNPROCESSABLE_ENTITY,
+        refusal.fields.map((field) => ({
+          path: `spec.${field}`,
+          issue: 'does not go with a fact the item keeps',
+        })),
+      );
   }
 }
 

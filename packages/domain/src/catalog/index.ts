@@ -5,6 +5,32 @@
  */
 
 export type {
+  BackupSwitch,
+  BatteryChemistry,
+  BatteryPort,
+  BatterySide,
+  BatterySpec,
+  Clearance,
+  InverterSort,
+  InverterSpec,
+  MicroInverterSpec,
+  MpptWindow,
+  OptimiserJob,
+  OptimiserSpec,
+  SmallInputs,
+  SurgeType,
+  YesNo,
+} from '../studio/device-sheets';
+export {
+  BACKUP_SWITCHES,
+  BATTERY_CHEMISTRIES,
+  BATTERY_SIDES,
+  INVERTER_SORTS,
+  OPTIMISER_JOBS,
+  SURGE_TYPES,
+  YES_NO,
+} from '../studio/device-sheets';
+export type {
   CatalogImportAttentionReason,
   CatalogImportConflictAnswer,
   CatalogImportCounts,
@@ -199,20 +225,24 @@ export {
   tierRowsOf,
   withKinds,
 } from './settings-view';
+export type { SpecFieldGroup, SpecGroup } from './spec-groups';
+export { optionalGroupsOf, SPEC_GROUPS } from './spec-groups';
 export type {
-  BatterySpec,
   CatalogSpec,
-  InverterSpec,
-  MicroInverterSpec,
-  MpptWindow,
-  OptimiserSpec,
+  ChoiceSpecPath,
+  OptionalSpecPath,
   PanelSpec,
-  SpecField,
-  SpecParse,
+  SpecPath,
+} from './spec-shapes';
+export type { SpecField, SpecParse } from './specs';
+export {
+  catalogSpecSchema,
+  parseCatalogSpec,
+  SPEC_FIELDS,
+  specFieldNamed,
+  specKeeping,
 } from './specs';
-export { catalogSpecSchema, parseCatalogSpec, SPEC_FIELDS } from './specs';
 export type {
-  BatteryChemistry,
   CatalogAvailability,
   CatalogProvenanceLabel,
   CatalogSource,
@@ -220,7 +250,6 @@ export type {
   PanelTechnology,
 } from './vocabulary';
 export {
-  BATTERY_CHEMISTRIES,
   CATALOG_AVAILABILITY,
   CATALOG_PROVENANCE_LABELS,
   CATALOG_SOURCES,

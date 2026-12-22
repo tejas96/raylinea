@@ -6,7 +6,7 @@ import {
   type PanelsStepState,
   panelsInRows,
   type RowStop,
-  rowsMoved,
+  rowsRemade,
   wantKept,
 } from '@raylinea/domain';
 import { type HandDesign, handReadyOf, rowsWithKind } from '@raylinea/domain/studio-kernel';
@@ -99,14 +99,14 @@ function givePanel(
 ): void {
   const fresh = panelKindFrom(panel, aKey());
   let stop: RowStop | null = null;
-  commit((now) => {
+  commit((now, rules) => {
     const kind = kindHeld(now, fresh) ?? fresh;
     const named = kindNamed(now, kind);
     const ready =
       named === null ? null : handReadyOf({ ...design, document: named }, id, state.hand?.others);
     if (named === null) return null;
     if (ready === null) return now;
-    const { rows } = rowsWithKind(ready, kind.id);
+    const { rows, changes } = rowsWithKind(ready, kind.id);
     const before = panelsInRows([ready.row, ...ready.others]);
     const kept = [ready.row, ...ready.others].filter((row) =>
       rows.every((each) => each.id !== row.id),
@@ -116,7 +116,7 @@ function givePanel(
       return now;
     }
     if (panelsInRows([...rows, ...kept]) < before) stop = { why: 'fewer', with: null };
-    return rowsMoved(named, rows);
+    return rowsRemade(named, changes, rules);
   });
   dispatch({ type: 'row_stop', stop });
 }

@@ -399,7 +399,7 @@ DONE WHEN — chunk 9, every state, everywhere: each picture of the page beside 
 
 #### Notes this step leaves for later work
 - **The Structure step** (its own step, owner ruling 2026-12-13): `T-M05-005`.
-- **The Wiring step:** strings, inverter, battery and cable; two panel models stay on separate strings.
+- **The Wiring step** (`T-M05-006`): strings, inverter, battery and cable; two panel models stay on separate strings.
 - **The Result step:** the parts list; the 3D view shared and exported; the energy report; kWp on the lead's design card; the catalog release and the pack version stamped on an output (`F8-14`, `M01-43`); and for the sign-off: the switches a person turned off (`objectsTurnedOff`), what a person chose against the rule (shady places, closer rows, panels on a stair room), an edge used as a way because of a wall nobody confirmed, and the panels that need an engineer's sign (Walk under, rows over a thing, rows lifted to the upper roof's level). The app never says a frame is strong enough (`F8-25`).
 - **The AI roof setup** (`T-M05-002h`): a panel's datasheet PDF read by AI.
 - **Carport, water and wall** (`T-M05-002i`): their panels use this step's rows. **Ground mount** comes after every rooftop step, with parts.
@@ -451,3 +451,44 @@ DONE WHEN — chunk 9, every state, everywhere: each picture of the page beside 
 - **The sun-yield** (`GET /designs/:id/sun-yield`, `T-M05-004`): an in-roof panel has no air behind it and runs hotter; its next change reads the panel's in-roof temperature.
 
 **Not in this task:** printing or exporting anything (the Result step); the structure section of a proposal (`T-M06-021`, parked); ground mount, carport, wall and water frames (their own tasks).
+
+---
+
+### T-M05-006 · The Wiring step — strings, inverters and cable for the panels as they stand, offered in one card and changed by a finger
+**Type:** screen · **Tier:** P0
+**Status:** planned
+**PRD rows:** F8-25 (P0), F8-26 (P0) (an estimate and a picture; an engineer signs), M01-34 (P0) and M01-45 (P0) (inverters, batteries, small inverters and optimisers in the catalog), M06-27 (P0) and M06-30 (P0) (the inverter and the battery in a proposal), M04-07 (P0) (the ten-minute path) — no row of its own in `docs/prd`
+**DESIGN:** SCR-M05-06
+**Why:** a sales person at the customer's table, or a design engineer at a desk, gets a wiring that works, with the right inverter, in two taps, and keeps it when a panel moves later.
+**Sample:** the Wiring step board page, <https://claude.ai/artifact/HDYcSym5j9VvvEXSnovrYr>, sample A — approved by the owner on 2026-12-22, with C's drag inside a string.
+**Depends on:** `T-M05-004` (the rows the strings stand on) and `T-M05-005` (the weather and the steel the cable runs along).
+
+#### Owner rulings (2026-12-22)
+- **Any number of inverters**, and a second model by hand, from one house up to gigawatts.
+- **The coldest air ever measured** counts for the longest string, never the average of yearly lows: the careful side.
+- **An inverter may stand anywhere a box can be**; the app says no only where it knows one cannot.
+- Price never sorts a list. Red means it cannot or must not be, and holds *Next* for everyone; amber only warns.
+
+#### Parts
+
+| Part | Holds | DONE when | Status |
+|---|---|---|---|
+| 1 | ready, with no new screen in the studio: the `wiring` key, strings that follow every act on a row, the length of a string, the catalog's electrical facts and its items checked against their datasheets, the pack's wiring facts, the far weather stations and the heights, bodies of 2 MB | a `wiring` block sent through the api on `raylinea_test` reads back as it was sent, an unknown key inside it too, and each rule of its shape is refused with 400; a row moved, split, split at a slab joint, given another panel model, turned a quarter, made longer and shorter at its first end, copied and deleted, and one middle panel tapped off and on, each on a plain row, a tent, a sideways row, a row with panels out and a turned row, keeps every string on its own panels, with equal strings on one input, in one Undo; a pin moved 20 m carries the box; the weather of Leh, Shimla, Sangli, Nairobi and a place with no station within 60 km shows its station, both heights and the step, and a page from before it still reads it; an item with small inputs typed by hand, imported and copied keeps them, and a page from before them that stars it takes none away; a body of 1.8 MB is taken and one of 2.1 MB is refused with 413 | built |
+| 2a | the maker | on the 7 saved roofs each inverter stands at 80 to 130 % of its size and no panel is left out; every count from 1 to 60 panels, on 1 phase and 3 phases, gives an offer or a reason; 10,000 panels answer in the worker's time; the volts of 3 panels on 3 inverters match a sum by hand | planned |
+| 2b | open, offer, yes and no | a first-time person wires a house with 2 taps, on a phone; Undo works right after the yes; red holds *Done*; a design of 2,000 rows saves and opens again on a line of 1 Mbit/s | planned |
+| 2c | the cable's way | no point of it is more than 5 cm from a surface on 7 roofs, to a box on the wall, the roof, the ground and inside; its length matches the Measure tool within 2 % | planned |
+| 2d | strings by hand | every act is one Undo; the camera never moves while a finger paints, on a real phone | planned |
+| 2e | the box, its inputs, the list of inverters, the wall | a box moved to each side of the house, the roof, the ground and inside takes its cable along; from one inverter to eight and back with − and +, one Undo a press | planned |
+| 2f | what follows the other steps | every act of the Roof, Panels and Structure steps on the running app, with the one question where a string a hand made would break | planned |
+| 2g | checks and earth | each number opens its source; the main breaker and the meter cable for 1, 5 and 8 inverters match a sum by hand | planned |
+| 2h | every state | each board beside its running screen at 375 and 1280: dark, field, Hindi, Marathi, keyboard alone, less motion, no internet, view only | planned |
+| 3a | battery and hybrid | the battery moves as a box does; its cable and fuse match a sum by hand; a battery that does not fit is never shown | planned |
+| 3b | small inverters and optimisers | 40 small inverters make 6 lines; a brand of one fixed voltage uses its own rule | planned |
+| 3c | big sites | 40 roofs with 114 inverters; central boxes, combiners, one main board a transformer group; 10,000 panels open in 3 s | planned |
+
+#### Notes this step leaves for later work
+- **The Result step** counts what this step works out and never works it out again: each string with its panels, metres, size and loss; inverters, batteries, boards and switches; AC, battery and earth cable in metres, with the metres inside a room that a person typed; connectors; warning labels; bridges over a walkway; the lightning rod's wire; pipe, tray, clips and trench; every breaker, fuse, surge part and earth pit with its rule; stands, covers and footings; the export controller; and the values an engineer confirms, each with a `source` in `packages/domain/src/format/wiring-facts-values.ts` that says so.
+- **Ground mount:** ground counts as fenced, with the higher DC limit, only when a person says so; until its task asks that, every place counts as a building.
+- **The datasheet of an item** (its link and the day it was read) stands beside it in `apps/api/src/modules/catalog/internal/in-platform-items.json`. A screen that opens it (part 2g) sends it with the item.
+
+**Not in this task:** printing or exporting anything (the Result step); a proposal's inverter section (`T-M06-021`, parked).

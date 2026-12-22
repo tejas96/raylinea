@@ -4,7 +4,7 @@ import type { Resolved } from '../commerce/effective-settings';
 import { type CalendarDate, isCalendarDate } from '../format/holidays';
 import type { BasisPoints } from '../money/basis-points';
 import type { MinorUnits } from '../money/minor-units';
-import type { CatalogSpec } from './specs';
+import type { CatalogSpec } from './spec-shapes';
 import type { CatalogAvailability, CatalogProvenanceLabel, CatalogSource } from './vocabulary';
 
 /**

@@ -6,10 +6,12 @@ import type {
   CatalogSort,
   CatalogSpec,
   ComponentKind,
+  InverterSort,
   PanelTechnology,
 } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import { assembled } from './assembled';
+import { CHEMISTRY_OPTION, TECHNOLOGY } from './catalog-choice-words';
 
 /** Catalog settings' Items panel (`SCR-M01-15`), chosen once for both apps (Law 11). */
 export const CATALOG_SETTINGS = {
@@ -142,29 +144,11 @@ const KINDS: Record<ComponentKind, { id: string }> = {
   optimiser: /*i18n*/ { id: 'Optimisers' },
 };
 
-const TECHNOLOGY: Record<PanelTechnology, { id: string }> = {
-  mono_perc: /*i18n*/ { id: 'Mono PERC' },
-  topcon: /*i18n*/ { id: 'TOPCon' },
-  bifacial: /*i18n*/ { id: 'Bifacial' },
-  poly: /*i18n*/ { id: 'Poly' },
-  hjt: /*i18n*/ { id: 'HJT' },
-  mono: /*i18n*/ { id: 'Mono' },
-  thin_film: /*i18n*/ { id: 'Thin-film' },
-};
-
 const CHEMISTRY: Record<BatteryChemistry, { id: string }> = {
   lfp: /*i18n*/ { id: 'LFP' },
   nmc: /*i18n*/ { id: 'NMC' },
   lead_acid: /*i18n*/ { id: 'lead-acid' },
   custom: /*i18n*/ { id: 'custom' },
-};
-
-/** A chemistry as a choice in a list, in sentence case; `CHEMISTRY` reads inside a spec line. */
-const CHEMISTRY_OPTION: Record<BatteryChemistry, { id: string }> = {
-  lfp: CHEMISTRY.lfp,
-  nmc: CHEMISTRY.nmc,
-  lead_acid: /*i18n*/ { id: 'Lead-acid' },
-  custom: /*i18n*/ { id: 'Custom' },
 };
 
 const SORT: Record<CatalogSort, { id: string }> = {
@@ -174,11 +158,18 @@ const SORT: Record<CatalogSort, { id: string }> = {
   recent: /*i18n*/ { id: 'Recently changed' },
 };
 
-const SPEC = {
+/** The inverter's type after its size, mid-line: *5 kW hybrid*. */
+const INVERTER_SORT: Record<InverterSort, { id: string }> = {
   string: /*i18n*/ { id: 'string' },
+  hybrid: /*i18n*/ { id: 'hybrid' },
+  central: /*i18n*/ { id: 'central' },
+  off_grid: /*i18n*/ { id: 'off-grid' },
+};
+
+const SPEC = {
   mppt: /*i18n*/ { id: '{count} MPPT' },
   phase: /*i18n*/ { id: '{count, plural, one {# phase} other {# phases}}' },
-  perPanel: /*i18n*/ { id: '1 panel' },
+  panels: /*i18n*/ { id: '{count, plural, one {# panel} other {# panels}}' },
 } as const;
 
 /** What a row act was, as its failed line says what is still true. */
@@ -239,16 +230,17 @@ function specFacts(
       return [`${number(spec.watt)} Wp`, t(TECHNOLOGY[spec.technology])];
     case 'inverter':
       return [
-        `${number(spec.acKw)} kW ${t(SPEC.string)}`,
+        // An item saved before the type was asked was entered as a string inverter.
+        `${number(spec.acKw)} kW ${t(INVERTER_SORT[spec.sort ?? 'string'])}`,
         t(SPEC.mppt, { count: spec.mppt.count }),
         t(SPEC.phase, { count: spec.phases }),
       ];
     case 'battery':
       return [`${number(spec.usableKwh)} kWh`, t(CHEMISTRY[spec.chemistry])];
     case 'micro_inverter':
-      return [`${number(spec.ratedAcW)} W`, t(SPEC.perPanel)];
+      return [`${number(spec.ratedAcW)} W`, t(SPEC.panels, { count: spec.panels ?? 1 })];
     case 'optimiser':
-      return [`${number(spec.ratedInputW)} W`, t(SPEC.perPanel)];
+      return [`${number(spec.ratedInputW)} W`, t(SPEC.panels, { count: spec.panels ?? 1 })];
   }
 }
 

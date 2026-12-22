@@ -146,12 +146,13 @@ export function steelSplitMoves(context: {
     split: () => {
       if (!context.editable) return;
       const offer = splitOf(context.source(), state.notHere);
-      context.commit((now) => {
+      context.commit((now, rules) => {
         const row = now.panels?.rows.find((one) => one.id === offer?.row);
         const spec = now.panels?.kinds.find((kind) => kind.id === row?.kind)?.spec;
         const size = spec === undefined || row === undefined ? null : panelSizeOf(spec, row.way);
         if (offer === null || row === undefined || size === null) return now;
-        return steelSplitAtJoint(now, row, rowLayOf(row, size), aKey(), offer.cut, offer.apartM);
+        const lay = rowLayOf(row, size);
+        return steelSplitAtJoint(now, row, lay, aKey(), offer.cut, offer.apartM, rules);
       });
     },
     notHere: () => {

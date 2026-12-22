@@ -1,6 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { OwnCatalogItemWrite } from '@raylinea/contracts';
 import { type TenantPool, type TenantScopedDb, tenantCatalogItem } from '@raylinea/db';
+import { specKeeping } from '@raylinea/domain';
 import { and, eq } from 'drizzle-orm';
 import type { Act } from '../../common/auth/session-context';
 import { type CreationKey, type Keyed, replayOf } from '../../common/creation-key';
@@ -55,7 +56,10 @@ export class CatalogRepository {
     });
   }
 
-  /** The whole form replaced; the kind is the SKU's for life, so a spec of another kind is refused. */
+  /**
+   * The form replaced, but for a spec fact it does not name, which keeps its value (`specKeeping`);
+   * the kind is the SKU's for life, so a spec of another kind is refused.
+   */
   async saveOwnItem(
     tenantId: string,
     marketCode: string,
@@ -68,10 +72,18 @@ export class CatalogRepository {
       const standing = await standingOf(tx, tenantId, marketCode, id);
       if (standing?.is !== 'own_item') return refusalFor(standing);
       if (standing.kind !== item.spec.kind) return { outcome: 'kind-changed' };
+      const own = and(eq(tenantCatalogItem.tenantId, tenantId), eq(tenantCatalogItem.id, id));
+      const [stored] = await tx
+        .select({ spec: tenantCatalogItem.spec })
+        .from(tenantCatalogItem)
+        .where(own);
+      if (stored === undefined) return { outcome: 'not-found' };
+      const kept = specKeeping(stored.spec, item.spec);
+      if (!kept.ok) return { outcome: 'facts-clash', fields: kept.failedFields };
       await tx
         .update(tenantCatalogItem)
-        .set({ ...item, updatedAt: new Date(act.now) })
-        .where(and(eq(tenantCatalogItem.tenantId, tenantId), eq(tenantCatalogItem.id, id)));
+        .set({ ...item, spec: kept.spec, updatedAt: new Date(act.now) })
+        .where(own);
       await recordAuditEntry(tx, catalogAct('catalog.item_changed', tenantId, ownItem(id), act));
       return null;
     });

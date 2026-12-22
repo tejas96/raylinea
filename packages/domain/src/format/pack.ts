@@ -12,6 +12,8 @@ import type { SteelMarketFacts } from './steel-facts';
 import { IN_STEEL_FACTS } from './steel-facts-values';
 import { IN_UTILITIES, type UtilityDirectory } from './utility';
 import { type DisplayVocabulary, IN_VOCABULARY } from './vocabulary';
+import type { WiringMarketFacts } from './wiring-facts';
+import { IN_WIRING_FACTS } from './wiring-facts-values';
 
 /**
  * `pack.formats` — the market's format values (`F1-21`). F1 owns these VALUES; F3 owns the
@@ -153,6 +155,8 @@ export interface FormatPack {
   readonly panels: PanelMarketFacts;
   /** `T-M05-005` — the steel the market's frames start from: sizes, feet, bolts and their rules. */
   readonly steel: SteelMarketFacts;
+  /** `T-M05-006` — what the market asks of the wiring: volts, cables, fuses, earth and the supply. */
+  readonly wiring: WiringMarketFacts;
 }
 
 /**
@@ -215,4 +219,5 @@ export const IN_FORMATS: FormatPack = {
   roof: IN_ROOF_FACTS,
   panels: IN_PANEL_FACTS,
   steel: IN_STEEL_FACTS,
+  wiring: IN_WIRING_FACTS,
 };

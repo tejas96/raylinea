@@ -102,6 +102,10 @@ const panelFactsSchema = z
       .max(STEEL_PANEL_FRAME_MM.max)
       .nullable()
       .optional(),
+    // The most volts it stands in a string and its largest fuse (`T-M05-006`): absent, as an older
+    // design has them, is not known, as `null` is; an older reader keeps them (`passthrough`).
+    maxSystemV: panelFact.optional(),
+    maxFuseA: panelFact.optional(),
   })
   .passthrough()
   .refine(
@@ -124,7 +128,7 @@ const panelKindSchema = z
   .passthrough();
 
 /** Every place a row can have: its panels along, its tiers, and a tent's two sides. */
-const PLACES_IN_ROW_MAX = PANELS_ACROSS_MAX * PANELS_UP_MAX * 2;
+export const PLACES_IN_ROW_MAX = PANELS_ACROSS_MAX * PANELS_UP_MAX * 2;
 
 const panelRowSchema = z
   .object({

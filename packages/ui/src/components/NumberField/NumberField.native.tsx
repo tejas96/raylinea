@@ -15,7 +15,7 @@ interface NativeNumberFieldProps extends NumberFieldProps {
 }
 
 const styles = StyleSheet.create({
-  label: { marginBottom: 6 },
+  label: { marginBottom: theme.spacing['sp-2'] },
   slot: { marginTop: theme.spacing['sp-2'], marginHorizontal: 2 },
   provenance: { marginTop: 6, marginHorizontal: 2 },
 });

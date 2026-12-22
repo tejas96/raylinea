@@ -18,7 +18,10 @@ import { type AuditEntryToWrite, memberAct } from '../audit/audit.public';
  */
 
 /** Why a write on an item id did not happen: not this tenant's to see, or the wrong tier for it. */
-export type Refusal = { readonly outcome: 'not-found' | 'read-only' | 'own-item' | 'kind-changed' };
+export type Refusal =
+  | { readonly outcome: 'not-found' | 'read-only' | 'own-item' | 'kind-changed' }
+  /** The spec sent and the stored facts it does not name break a gate together. */
+  | { readonly outcome: 'facts-clash'; readonly fields: readonly string[] };
 
 export type Standing =
   | { readonly is: 'own_item'; readonly kind: ComponentKind; readonly archived: boolean }

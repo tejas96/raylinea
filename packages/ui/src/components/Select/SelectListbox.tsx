@@ -1,7 +1,8 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect, useLayoutEffect, useRef } from 'react';
 import { renderActionReason } from '../ActionReason';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import type { SelectOption } from './Select.types';
+import { middleOf, openingIndex } from './select-options';
 
 interface SelectListboxProps {
   /** Index the trigger's `aria-activedescendant` points at. */
@@ -38,8 +39,25 @@ export function SelectListbox({
   up,
   value,
 }: SelectListboxProps) {
+  const list = useRef<HTMLUListElement>(null);
+  const pointed = useRef<number | null>(null);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the picked option stands in the middle as the list opens and as its room is measured — never as its options change.
+  useLayoutEffect(() => {
+    const box = list.current;
+    const picked = box?.children[openingIndex(options, value)];
+    if (box === null || !(picked instanceof HTMLElement)) return;
+    box.scrollTop = middleOf(picked.offsetTop, picked.offsetHeight, box.clientHeight);
+  }, [maxHeight]);
+  // A key walks past the edge of a long list; the pointer is on an option that is in view already.
+  useEffect(() => {
+    const byHand = pointed.current === activeIndex;
+    // For this move alone: a key may come back to the option the pointer rests on.
+    pointed.current = null;
+    if (!byHand) list.current?.children[activeIndex]?.scrollIntoView({ block: 'nearest' });
+  }, [activeIndex]);
   return (
     <ul
+      ref={list}
       className="hg-select-list"
       id={listId}
       // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: the reference markup is a <ul role="listbox"> — the combobox's popup, whose keys are handled on the trigger.
@@ -68,7 +86,12 @@ export function SelectListbox({
             data-active={index === activeIndex && !disabled}
             data-reason={hasReason}
             data-selected={selected}
-            onMouseEnter={() => onActivate(index)}
+            // A list that scrolls under a still pointer brings it over another option: only a hand moves it.
+            onMouseMove={({ movementX, movementY }) => {
+              if (movementX === 0 && movementY === 0) return;
+              pointed.current = index;
+              onActivate(index);
+            }}
             onClick={() => onCommit(index)}
           >
             <span className="hg-select-option-line">

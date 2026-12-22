@@ -15,10 +15,10 @@ import type { SpecCell } from './CatalogItemForm.layout';
 import type { FieldFocus } from './CatalogItemForm.parts.types';
 import type { CatalogItemFormProps, CatalogItemFormWords } from './CatalogItemForm.types';
 
-type ListCell = Extract<SpecCell, { as: 'technology' | 'phases' | 'chemistry' }>;
+type ListCell = Extract<SpecCell, { as: 'choice' }>;
 
-/** The MPPT window's track as the board draws it: 0 to 1000 V in steps of 10. */
-export const MPPT_WINDOW = { min: 0, max: 1000, step: 10 } as const;
+/** The MPPT window's track: 0 to 1,500 V, where a ground plant's inverter ends, in steps of 10. */
+export const MPPT_WINDOW = { min: 0, max: 1500, step: 10 } as const;
 
 /** What the body shows above the item card: the pre-fill's banner, else the spreadsheet tile. */
 export function bodyHeadOf(props: CatalogItemFormProps) {
@@ -36,22 +36,25 @@ export function figureAt(draft: ItemDraft, path: string): number | undefined {
   return typeof value === 'number' ? value : undefined;
 }
 
+/** An optional choice's way back: picked, it unsets the fact. */
+const UNSET = 'unset';
+
 /** A list cell's choice as `Select` holds it: the phase count as its string. */
 export function choiceAt(draft: ItemDraft, cell: ListCell): string | undefined {
   const value = draft.spec[cell.path];
   return value === null || value === undefined ? undefined : String(value);
 }
 
-/** A list cell's choices, in the words' order. */
+/** A list cell's choices, in the words' order; an optional one ends with *Not known*. */
 export function choicesOf(words: CatalogItemFormWords, cell: ListCell) {
-  if (cell.as === 'technology') return words.technologies;
-  if (cell.as === 'phases') return words.phases;
-  return words.chemistries;
+  const choices = words.choices[cell.path] ?? [];
+  return cell.optional ? [...choices, { value: UNSET, label: words.notKnown }] : choices;
 }
 
 /** A picked choice as the draft's event: the phase count is a number, the others as chosen. */
 export function choiceEvent(cell: ListCell, value: string): ItemDraftEvent {
-  return { type: 'spec', path: cell.path, value: cell.as === 'phases' ? Number(value) : value };
+  const picked = cell.path === 'phases' ? Number(value) : value;
+  return { type: 'spec', path: cell.path, value: value === UNSET ? null : picked };
 }
 
 /** The window's two ends as `RangeField` takes them: none while both are unset, an unset end at its track's end. */
@@ -79,18 +82,15 @@ export function windowEvents(draft: ItemDraft, [low, high]: RangeValue): ItemDra
   );
 }
 
-/** Fields a person types into: the lists and the window take no keyboard focus from outside. */
-const NOT_TYPED = new Set([
-  'spec.technology',
-  'spec.phases',
-  'spec.chemistry',
-  'spec.mppt.minV',
-  'spec.mppt.maxV',
-]);
+const WINDOW_ENDS = new Set(['spec.mppt.minV', 'spec.mppt.maxV']);
+
+/** A field a person types into: a list and the window take no keyboard focus from outside. */
+const isTyped = (words: CatalogItemFormWords, path: string) =>
+  !WINDOW_ENDS.has(path) && !words.choices[path.replace(/^spec\./, '')]?.length;
 
 /** Where a refused send lands focus: the first typed field `failures` names, in their order. */
 export function fieldFocusOf(props: CatalogItemFormProps): FieldFocus {
-  const path = Object.keys(props.failures).find((at) => !NOT_TYPED.has(at)) ?? null;
+  const path = Object.keys(props.failures).find((at) => isTyped(props.words, at)) ?? null;
   return { path, request: props.refusal };
 }
 
@@ -142,7 +142,33 @@ export function figureFieldOf(
   };
 }
 
-/** A list's field: its choices, the datasheet's own prompt while unset. */
+/** A line of words as printed; emptying it unsets it. */
+export function textFieldOf(
+  { draft, words, failures, focus, disabled, onChange }: SpecCellFacts,
+  cell: Extract<SpecCell, { as: 'text' }>,
+): InputProps {
+  const value = draft.spec[cell.path];
+  return {
+    label: words.fields[cell.path]?.label,
+    value: typeof value === 'string' ? value : '',
+    helper: words.copied ?? undefined,
+    error: specFailureOf(failures, cell),
+    focusRequest: focusFor(focus, `spec.${cell.path}`),
+    density: 'functional',
+    disabled,
+    onChange: (text) =>
+      onChange({ type: 'spec', path: cell.path, value: text === '' ? null : text }),
+  };
+}
+
+/** What a list says while unset: the datasheet's own prompt, or that the fact is not known. */
+function promptOf(words: CatalogItemFormWords, cell: ListCell) {
+  if (cell.optional) return words.notKnown;
+  if (cell.path === 'technology') return words.technologyPlaceholder;
+  return words.fields[cell.path]?.label ?? words.selectPlaceholder;
+}
+
+/** A list's field: its choices, and its prompt while unset. */
 export function choiceFieldOf(
   { draft, words, failures, disabled, onChange }: SpecCellFacts,
   cell: ListCell,
@@ -151,10 +177,7 @@ export function choiceFieldOf(
     label: words.fields[cell.path]?.label,
     value: choiceAt(draft, cell),
     options: [...choicesOf(words, cell)],
-    placeholder:
-      cell.as === 'technology'
-        ? words.technologyPlaceholder
-        : (words.fields[cell.path]?.label ?? words.selectPlaceholder),
+    placeholder: promptOf(words, cell),
     closeLabel: words.closeList,
     density: 'functional',
     helper: words.copied ?? undefined,
