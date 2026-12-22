@@ -38,7 +38,7 @@ import type {
   SteelSizeOffer,
 } from './steel-legs-view';
 import { steelPartAt } from './steel-pick';
-import { rowNameOf } from './steel-rows-of';
+import { rowNameOf, scopesOn } from './steel-rows-of';
 
 /**
  * The picked leg's two sheets as the step shows them (`T-M05-005`): the sections the
@@ -112,7 +112,11 @@ export function shapeSheetOf(input: {
   const size = made.sizes[barSizeKey(made.bars, bar)] ?? null;
   const { rows, keep } = partRowsOf(input.document?.steel, lead, part);
   const { kgFrom, kgNow } = input;
-  const shown = partScopesShown(SIZED_SCOPES[part], sizedScopeOf(part, input.scope), rows);
+  const shown = partScopesShown(
+    scopesOn(made, pick.row, SIZED_SCOPES[part]),
+    sizedScopeOf(part, input.scope),
+    rows,
+  );
   return {
     part,
     size,

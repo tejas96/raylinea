@@ -1,7 +1,7 @@
 import {
   type EdgeStripRule,
-  KMH_PER_MS,
   MM_PER_M,
+  msOfKmh,
   type RoofFacts,
   type RoofHere,
   type RoofScene,
@@ -60,7 +60,7 @@ export function roofHereOf(input: {
     lowM: most(rows.map((row) => row.low.metres)),
     spanM: most(spans),
     tiltDeg: most(rows.map((row) => row.tilt.degrees)),
-    windMs: wind === null ? null : wind / KMH_PER_MS,
+    windMs: wind === null ? null : msOfKmh(wind),
     houseM: most(tops),
     ground: steel?.land?.terrain ?? null,
   };

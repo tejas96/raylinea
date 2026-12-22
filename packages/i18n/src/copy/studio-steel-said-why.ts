@@ -115,7 +115,6 @@ const SAY_WHY: Readonly<Record<SteelMakerSaid['kind'], { id: string }>> = {
   no_rib: WHY.fitRibs,
   cable_crosses: WHY.splits,
   block_margin: WHY.moveRow,
-  rails_instead: WHY.fitRibs,
 };
 
 /** What a fact asked means meanwhile: no steel until it is said, or what stands on a start. */

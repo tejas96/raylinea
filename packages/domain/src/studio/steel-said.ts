@@ -194,8 +194,9 @@ export type SteelRoofNote =
   /** Rail-less: the clamped edge must cross the ribs, so the panels are turned first. */
   | { readonly kind: 'turn' }
   /**
-   * Rail-less: clamp points with no rib in their range, the slide under one rib pitch that
-   * lands the most (*Fit to the ribs*), and how many would still have none after it.
+   * Rail-less: clamp points with no rib in their range, so the row takes rails on the roof's own feet;
+   * the slide under one rib pitch that lands the most (*Fit to the ribs*), and how many would still have
+   * none after it.
    */
   | {
       readonly kind: 'no_rib';
@@ -222,7 +223,5 @@ export type SteelRoofNote =
   | { readonly kind: 'head_room_open' }
   /** A pergola over a stair room or a tank keeps the free height over it, or steps up there. */
   | { readonly kind: 'over_thing'; readonly m: number; readonly thing?: string }
-  /** Rail-less: a clamp point still off any rib, so the row takes rails on the roof's own feet. */
-  | { readonly kind: 'rails_instead' }
   /** A side of a table this frame lays nothing on (a pergola's back side): an engineer draws it. */
   | { readonly kind: 'side_off'; readonly side: number };

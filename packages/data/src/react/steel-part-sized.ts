@@ -15,6 +15,7 @@ import type { SteelMade } from '@raylinea/domain/studio-kernel';
 import { partTargetOf } from './steel-acts-of';
 import { tableAxisOf } from './steel-leg-of';
 import { sizedPartOf, sizedScopeOf } from './steel-leg-sheets-of';
+import { pickSideOf } from './steel-pick';
 
 /**
  * A section for the picked part, as far as the sheet's switch reaches (`T-M05-005`, `M08`): a leg, a
@@ -45,10 +46,12 @@ export function steelPartSized(
       : document;
   }
   if (scope === 'all') return steelPartSizedAll(document, row, part, size);
-  if (scope === 'row' || part === 'purlin') return steelPartSizedRow(document, row, part, size);
+  if (scope === 'row' || part === 'purlin' || made.rows[pick.row]?.handLines !== true)
+    return steelPartSizedRow(document, row, part, size);
   const line = lineOfPick(document, made, pick, input.facts);
   if (line === null) return document;
-  const at: LegAt = { line, end: pick.end ?? 'front', mid: pick.mid };
+  const side = pickSideOf(made, pick);
+  const at: LegAt = { line, end: pick.end ?? 'front', mid: pick.mid, side };
   return steelPartSizedHere(document, axis.laid, part, at, size);
 }
 

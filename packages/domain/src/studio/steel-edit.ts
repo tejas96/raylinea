@@ -85,7 +85,9 @@ export function steelRelaid(document: StudioDocument, rows: Iterable<string>): S
 
 /** A hand that names nothing of its own but the row it was made on: the row reads as one nobody changed. */
 export const handEmpty = (hand: SteelHand): boolean =>
-  Object.keys(hand).every((key) => key === 'was');
+  Object.keys(hand).every(
+    (key) => key === 'was' || (key === 'far' && Object.keys(hand.far ?? {}).length === 0),
+  );
 
 /** The row with another hand; `undefined`: none, the row reads as one nobody changed. */
 export const withHand = (row: SteelRow, hand: SteelHand | undefined): SteelRow => {

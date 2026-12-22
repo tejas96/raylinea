@@ -9,6 +9,7 @@ import {
   offerWaits,
   type PickKits,
   type RoofFacts,
+  type RoofLineKey,
   type SteelCable,
   type SteelInRoof,
   type StudioDocument,
@@ -91,7 +92,7 @@ export function pickKitsOf(source: CardSource, lines: readonly CardLine[]): Pick
 /** Each line that takes steel with the yes, on its frame now. */
 export function cardPicksOf(
   lines: readonly CardLine[],
-  picks: Readonly<Record<string, CardFrame>>,
+  picks: Readonly<Record<RoofLineKey, CardFrame>>,
 ): readonly CardPick[] {
   return linesTaking(lines).flatMap((line) => {
     const ready = linePickOf(line, picks);
@@ -155,7 +156,7 @@ export function cardSteelOf(
   document: StudioDocument,
   source: CardSource,
   lines: readonly CardLine[],
-  linePicks: Readonly<Record<string, CardLinePick>>,
+  linePicks: Readonly<Record<RoofLineKey, CardLinePick>>,
   keep: boolean,
 ): StudioSteel | null {
   const base = cardBaseOf(document, source, lines);
@@ -173,7 +174,7 @@ function togetherOf(
   document: StudioDocument,
   source: CardSource,
   lines: readonly CardLine[],
-  picks: Readonly<Record<string, CardFrame>>,
+  picks: Readonly<Record<RoofLineKey, CardFrame>>,
   owned: readonly CardOwn[],
 ): { readonly steel: StudioSteel | null; readonly kept: ReadonlySet<string> } {
   const chosen = cardPicksOf(lines, picksWithOwns(picksOver(document, lines, picks), owned));
@@ -196,7 +197,7 @@ function tilesMade(
   document: StudioDocument,
   source: CardSource,
   lines: readonly CardLine[],
-  picks: Readonly<Record<string, CardFrame>>,
+  picks: Readonly<Record<RoofLineKey, CardFrame>>,
   owned: readonly CardOwn[],
   together: { readonly steel: StudioSteel | null; readonly kept: ReadonlySet<string> },
 ): ReadonlyMap<SteelKey, StudioSteel> {
@@ -229,7 +230,7 @@ export function cardOffersOf(
   document: StudioDocument,
   source: CardSource,
   lines: readonly CardLine[],
-  picks: Readonly<Record<string, CardFrame>>,
+  picks: Readonly<Record<RoofLineKey, CardFrame>>,
   owned: readonly CardOwn[],
   ownSteels: ReadonlyMap<SteelKey, StudioSteel>,
 ): { readonly offers: ReadonlyMap<SteelKey, StudioSteel>; readonly leads: CardLeads | null } {

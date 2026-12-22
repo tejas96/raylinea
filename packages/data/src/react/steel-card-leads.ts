@@ -3,6 +3,7 @@ import {
   type CardFrame,
   type CardLine,
   frameOnLegs,
+  type RoofLineKey,
   type SteelFrameNamed,
   type StudioDocument,
   type StudioSteel,
@@ -27,8 +28,8 @@ import { steelChosen } from './use-steel-made';
 export function picksOver(
   document: StudioDocument,
   lines: readonly CardLine[],
-  picks: Readonly<Record<string, CardFrame>>,
-): Readonly<Record<string, CardFrame>> {
+  picks: Readonly<Record<RoofLineKey, CardFrame>>,
+): Readonly<Record<RoofLineKey, CardFrame>> {
   const steel = document.steel;
   if (steel === undefined || !steelChosen(document)) return picks;
   const kindOf = new Map(steel.frames.map((frame) => [frame.id, frame.ready]));
@@ -51,7 +52,7 @@ export function keptRowsOf(
   document: StudioDocument,
   lines: readonly CardLine[],
   touched: {
-    readonly picks: Readonly<Record<string, CardFrame>>;
+    readonly picks: Readonly<Record<RoofLineKey, CardFrame>>;
     readonly owned: readonly CardOwn[];
   },
 ): ReadonlySet<string> {
@@ -83,7 +84,7 @@ export const rowsOnLines = (
 export const asNowOf = (
   document: StudioDocument,
   spans: Readonly<Record<string, number>>,
-  picks: Readonly<Record<string, CardFrame>>,
+  picks: Readonly<Record<RoofLineKey, CardFrame>>,
   owned: readonly CardOwn[],
 ): boolean =>
   steelChosen(document) &&

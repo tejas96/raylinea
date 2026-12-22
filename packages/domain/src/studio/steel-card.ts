@@ -37,10 +37,14 @@ export interface CardOffer {
   readonly off: ReadyOff | null;
 }
 
+/** A line of the card by name: its first roof's id, made here alone, so no other id passes for a line. */
+export type RoofLineKey = string & { readonly [ROOF_LINE]: true };
+declare const ROOF_LINE: unique symbol;
+
 /** One kind of roof on the card. */
 export interface CardLine {
-  /** Its first roof's id: the line keeps it whatever is answered of it. */
-  readonly key: string;
+  /** It keeps it whatever is answered of it. */
+  readonly key: RoofLineKey;
   readonly material: RoofMaterial;
   /** Its roofs, by their place in the design; the first names the line. */
   readonly roofs: readonly number[];
@@ -179,7 +183,7 @@ export function cardLinesOf(document: StudioDocument, facts: CardFacts): readonl
   // A line is named by its first roof, never by what was said of it: an answer that changes what the
   // line asks keeps it open, and keeps its pick.
   return [...drafts].map(([group, draft]) => ({
-    key: draft.roofIds[0] ?? group,
+    key: (draft.roofIds[0] ?? group) as RoofLineKey,
     material: draft.material,
     roofs: draft.roofs,
     roofIds: draft.roofIds,

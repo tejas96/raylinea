@@ -1,6 +1,7 @@
 import {
   type CardFrame,
   type CardLine,
+  type RoofLineKey,
   type SteelCardNote,
   type SteelMakerSaid,
   type StudioDocument,
@@ -14,7 +15,7 @@ import type { SteelMakers } from './use-steel-makers';
 /** What the kit's card reads of the card's own input. */
 interface KitInput {
   readonly document: StudioDocument;
-  readonly picks: Readonly<Record<string, CardFrame>>;
+  readonly picks: Readonly<Record<RoofLineKey, CardFrame>>;
   readonly makers: Pick<SteelMakers, 'cable' | 'inRoof' | 'read'>;
   readonly figures: ReadonlyMap<string, SteelFigures | null>;
 }

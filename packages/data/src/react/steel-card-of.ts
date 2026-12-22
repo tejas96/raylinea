@@ -6,6 +6,7 @@ import {
   lineKwpOf,
   offerWaits,
   type ReadyAsk,
+  type RoofLineKey,
   roofNameOf,
   type SteelAskStarts,
   type SteelMarketFacts,
@@ -71,7 +72,7 @@ function startOf(ask: ReadyAsk, starts: SteelAskStarts): number | null {
 /** The first question of the card: a line's own, else each line's picked frame's, the most serious first. */
 function firstAsk(
   lines: readonly CardLine[],
-  picks: Readonly<Record<string, CardFrame>>,
+  picks: Readonly<Record<RoofLineKey, CardFrame>>,
   starts: SteelAskStarts,
 ): SteelCardAsk | null {
   type Asked = { line: CardLine; ask: ReadyAsk; ready: CardFrame | null };
@@ -100,7 +101,7 @@ export interface CardInput extends CardTilesInput {
   readonly document: StudioDocument;
   readonly lines: readonly CardLine[];
   /** The line a person opened; one line stands open by itself. */
-  readonly open: string | null;
+  readonly open: RoofLineKey | null;
   readonly windKmh: readonly number[] | null;
   readonly tied: SteelTiedWhy | null;
   readonly storm: SteelStormSaid | null;
@@ -291,7 +292,7 @@ export function steelCardOf(input: CardInput): SteelCardView | null {
   const written = yesKeyOf(input.change?.lead);
   const writes = input.offers.get(written) ?? null;
   const notes = (input.figures.get(written)?.notes ?? []).filter(
-    (note) => !(note.kind === 'asked' && note.fact === first?.ask),
+    (note) => (note.kind === 'asked' ? note.fact : note.kind) !== first?.ask,
   );
   return {
     panels: lines.reduce((sum, line) => sum + line.panels, 0),

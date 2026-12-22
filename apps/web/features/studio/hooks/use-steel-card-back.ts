@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { FrameKept } from '../components/camera-reveal';
 import { useCardKept } from './use-card-kept';
 import { type OwnView, useMovedSince } from './use-own-view';
+import { steelRowListed } from './use-steel-part-reveal';
 
 /**
  * Whether the card that changes the steel (`M18`) stood and the card has held the step's foot since:
@@ -53,14 +54,28 @@ export function useSteelCardBack(
 }
 
 /**
+ * The part that takes the camera close to its own place (`useSteelFrames`): a row opened from All steel,
+ * a lightning rod, taps on the roof, a slab joint's split, the places of the engineer's list.
+ */
+function closeUpOf(studio: StudioScreen) {
+  if (studio.step !== 'structure') return null;
+  const { foot, hand, engineer } = studio.steel;
+  if (steelRowListed(studio) !== null) return 'row';
+  if (foot?.kind === 'tap' || foot?.kind === 'rod') return foot.kind;
+  if (hand.split !== null) return 'split';
+  return engineer === null ? null : 'engineer';
+}
+
+/**
  * The parts of the step that frame the house for themselves and give the view back as they are left.
  * The card that changes the steel that stands (`M18`) frames the house over itself as it opens; left by
  * ×, Esc or the yes, it gives the camera back where it stood, so the person's zoom stays, as a sheet
  * keeps it. The first card *No steel* leaves in its place keeps that view to give back
  * (`useSteelChangeStood`), framed over itself meanwhile (`useSteelCardBack`). The weather (`W01`–`W10`)
- * frames the house with what it draws round it; closed, the view from before it opened comes back. A
- * person who moved the view while one stood keeps their own view; a frame the step asks as it goes flies
- * on from there.
+ * frames the house with what it draws round it, and a part that goes close to its own place
+ * (`closeUpOf`) that place; closed, the view from before it opened comes back. A person who moved the
+ * view while one stood keeps their own view, and one who picked a part on the steel keeps it in sight; a
+ * frame the step asks as it goes flies on from there.
  */
 export function useSteelViewKept(
   studio: StudioScreen,
@@ -69,9 +84,9 @@ export function useSteelViewKept(
 ): FrameKept {
   const here = studio.step === 'structure';
   const weather = here && studio.steel.weather !== null;
-  const which = changeStood ? 'change' : weather ? 'weather' : null;
+  const which = changeStood ? 'change' : weather ? 'weather' : closeUpOf(studio);
   const part = useMemo(() => (which === null ? null : { which }), [which]);
   const moved = useMovedSince(ownView, which);
   // Read as the part goes, before the move is forgotten: another step takes the camera on to its own view.
-  return useCardKept(part, !here || moved());
+  return useCardKept(part, !here || moved() || studio.steel.hand.inHand.near !== null);
 }

@@ -2,7 +2,6 @@ import {
   groundWayOf,
   LEG_NUDGE_FINE_M,
   LEG_NUDGE_M,
-  type LegAt,
   legBayRuleOf,
   legOutRefusedOf,
   MM_PER_M,
@@ -76,7 +75,6 @@ export function steelPartMoves(context: PartMovesContext): SteelLegMoves {
   const { state, dispatch, made } = context;
   const pick = legPickOf(state.foot);
   const laidOf = (table: number) => (made === null ? null : tableAxisOf(made, table));
-  const leg = (pull: SteelLegPull): LegAt => ({ line: pull.line, end: pull.end, mid: pull.mid });
   const pulled = (way: 'along' | 'slide', byM: number) => {
     const { pull } = context;
     const axis = pull === null ? null : laidOf(pull.table);
@@ -89,7 +87,7 @@ export function steelPartMoves(context: PartMovesContext): SteelLegMoves {
     context.commit((now) =>
       way === 'along'
         ? steelLineMoved(now, axis.laid, pull.line, by)
-        : steelFootSlid(now, axis.laid, leg(pull), by),
+        : steelFootSlid(now, axis.laid, pull, by),
     );
   };
   /** A section for the picked part, as far as the sheet's switch reaches. */

@@ -3,6 +3,7 @@ import type { SteelNote } from './steel-maker';
 import type { SteelMakerSite, SteelRoofSite, SteelRowAsk } from './steel-maker-input';
 import type { RoofFoot } from './steel-maker-roof-run';
 import type { RoofSide } from './steel-maker-roof-site';
+import { ASK_MAKER_DEG, MEMBRANE_RAILS_DEG } from './steel-ready-lying';
 import type { RoofNone } from './steel-said';
 
 /**
@@ -41,10 +42,6 @@ export const FEET: Partial<Record<RoofMaterial, RoofFoot>> = {
 export const SHEETS: ReadonlySet<RoofMaterial> = new Set(['trapezoidal_sheet', 'corrugated_gi']);
 /** Hanger bolts set in a slab: its thickness is asked first, and a bolt reaches at most its share. */
 const IN_SLAB: ReadonlySet<RoofMaterial> = new Set(['rcc', 'tiles_on_rcc']);
-/** A membrane takes rails on posts only past this slope. */
-const MEMBRANE_LEAST_DEG = 5;
-/** A side of an "any shape" roof steeper than this asks the rail maker. */
-const ASK_MAKER_DEG = 60;
 
 /** Why a material holds no rail. */
 function noneOf(material: RoofMaterial): RoofNone {
@@ -77,7 +74,7 @@ function railNo(ask: SteelRowAsk, roof: SteelRoofSite, shortOnly: boolean): Stee
   if (roof.shape === 'curved' && !SHEETS.has(material))
     return { kind: 'engineer', why: material === 'rcc' ? 'vault' : 'curved' };
   if (shortOnly && !shortRailsOn(roof)) return no('not_here');
-  if (material === 'membrane' && slopeOf(ask) <= MEMBRANE_LEAST_DEG) return no('too_flat');
+  if (material === 'membrane' && slopeOf(ask) <= MEMBRANE_RAILS_DEG) return no('too_flat');
   return null;
 }
 

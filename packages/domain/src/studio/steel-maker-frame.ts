@@ -1,4 +1,4 @@
-import type { PartId } from './steel';
+import type { LineSlides, PartId } from './steel';
 import {
   legEndCode,
   placeOn,
@@ -12,6 +12,7 @@ import { runBars } from './steel-maker-bars';
 import { bayBraces, lineBraces } from './steel-maker-braces';
 import { bareOf, carryOf, handBeams, pieceLeastOf, shieldOn } from './steel-maker-hand';
 import {
+  askOnSide,
   bandDeepOf,
   type SteelBand,
   type SteelMakerSite,
@@ -19,9 +20,9 @@ import {
   type SteelSite,
   sideWideOf,
 } from './steel-maker-input';
-import type { RunLine } from './steel-maker-leg-place';
+import { mirrored, type RunLine, stubbedOf } from './steel-maker-leg-place';
 import { type LineMade, lineSteel } from './steel-maker-legs';
-import { linesOf, mirrored, sideClashes } from './steel-maker-lines';
+import { linesOf, sideClashes } from './steel-maker-lines';
 import {
   type FrameRun,
   frameRunOf,
@@ -41,6 +42,8 @@ import {
 export interface TableMade {
   readonly lines: readonly number[];
   readonly ids: readonly (PartId | null)[];
+  /** What each line slid onto a column stub (`SteelRowMade.stubbed`). */
+  readonly stubbed: readonly (LineSlides | null)[];
   readonly spans: readonly number[];
   readonly legs: number;
   /** Whether a hand's leg lines place its legs (`SteelRowMade.handLines`). */
@@ -52,6 +55,7 @@ export interface TableMade {
 export const NOTHING: TableMade = {
   lines: [],
   ids: [],
+  stubbed: [],
   spans: [],
   legs: 0,
   handLines: false,
@@ -179,6 +183,7 @@ function sidesSteel(
   const out = {
     lines: [] as number[],
     ids: [] as (PartId | null)[],
+    stubbed: [] as (LineSlides | null)[],
     spans: [] as number[],
     legs: 0,
   };
@@ -192,7 +197,8 @@ function sidesSteel(
       // A tent's sides run over the same stretches, the second's from its own end of the row.
       const mate = k === 1 ? firstSide[runs.length - 1 - r] : undefined;
       const first = mate?.first ?? out.lines.length;
-      const lines = mate === undefined ? linesOf(run, notes, first) : mirrored(mate.lines, wide);
+      const lines =
+        mate === undefined ? linesOf(run, notes, first) : mirrored(mate.lines, wide, ask.hand);
       const numbers = lines.map((_, i) =>
         mate === undefined ? first + i : first + lines.length - 1 - i,
       );
@@ -204,6 +210,7 @@ function sidesSteel(
       lines.forEach((line, i) => {
         out.lines.push(line.x);
         out.ids.push(line.id);
+        out.stubbed.push(stubbedOf(line));
         const next = lines[i + 1];
         if (next !== undefined) out.spans.push(next.x - line.x);
       });
@@ -220,8 +227,11 @@ export function frameSteel(pieces: SteelPieces, site: SteelMakerSite, ask: Steel
   // A stone slab with its beams not known: no steel is drawn until a person marks them.
   if (roof?.onBeams === true && roof.beams === null)
     return { ...NOTHING, notes: [{ kind: 'beams_unknown' }] };
-  const sizes = frameSizesOf(ask);
-  if ('missing' in sizes) return { ...NOTHING, notes: [{ kind: 'no_size', part: sizes.missing }] };
+  for (const [side] of ask.sides.entries()) {
+    const sizes = frameSizesOf(askOnSide(ask, side));
+    if ('missing' in sizes)
+      return { ...NOTHING, notes: [{ kind: 'no_size', part: sizes.missing }] };
+  }
   const notes: SteelNote[] = [...frameNotes(site, ask), ...purlinNotes(ask)];
   const out = sidesSteel(pieces, site, ask, notes);
   // Held by bolts with no hole spacing in the panel's datasheet: the purlins stand at the clamp share.

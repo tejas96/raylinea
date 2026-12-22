@@ -84,6 +84,21 @@ function keysOf<T, Key extends number>(bought: (one: T) => string) {
   };
 }
 
+/** A sum of each kind kept by all it reads, one level of the map for each thing read. */
+function sumsKept(): SteelPieces['once'] {
+  const root = new Map<unknown, unknown>();
+  return <Made>(reads: readonly unknown[], make: () => Made): Made => {
+    let at = root;
+    for (const read of reads) {
+      const next = (at.get(read) as Map<unknown, unknown> | undefined) ?? new Map();
+      at.set(read, next);
+      at = next;
+    }
+    if (!at.has(root)) at.set(root, make());
+    return at.get(root) as Made;
+  };
+}
+
 const push3 = (list: number[], a: V3) => list.push(a[0], a[1], a[2]);
 
 const listsOf = <Name extends string>(names: readonly Name[]): Record<Name, number[]> =>
@@ -175,6 +190,7 @@ export function steelPiecesOf(): SteelPieces {
     },
     plateKey: (plate) => plates.key(plate),
     sizeKey: (size) => sizes.key(size),
+    once: sumsKept(),
     counts: () => ({ bars: bar.kind.length, spots: spot.kind.length }),
     backTo(to) {
       for (const [name, list] of Object.entries(bar)) list.length = to.bars * (WIDE[name] ?? 1);

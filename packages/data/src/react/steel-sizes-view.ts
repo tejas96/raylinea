@@ -83,7 +83,7 @@ export interface SteelPartView {
 }
 
 export interface SteelSizesView {
-  /** *Sizes* is on: every size of the steel stands ready; else only the picked part's own. */
+  /** *Sizes* is on: every size of the steel stands ready; else only those of what is open: all stand. */
   readonly on: boolean;
   readonly marks: readonly SteelSizeMark[];
   /** The marks of each group, every one of them, so a joined mark counts the whole row. */

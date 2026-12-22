@@ -4,11 +4,9 @@ import type { MeasurementSystem, ModelPoint } from '@raylinea/domain';
 import type { ThemePalette } from '@raylinea/theme';
 import { useFormat } from '@raylinea/ui';
 import { Html, Line } from '@react-three/drei';
-import { memo, type ReactNode, type RefObject, useMemo } from 'react';
-import { inLayer } from './row-marks-layer';
+import { memo, type ReactNode, useMemo } from 'react';
 import { lengthLook } from './StudioObjectMarks';
 import { sceneAt } from './scene-point';
-import type { SteelInScene } from './steel-in-scene';
 
 /**
  * What the floor keeps of the kind being tapped (`T-M05-005`, `R02`, `R09`, `R13`, `R15`, `E32`), drawn
@@ -80,26 +78,6 @@ function Spot({ at, children }: { at: ModelPoint; children: ReactNode }) {
       className="hg-steel-tap-mark"
     >
       {children}
-    </Html>
-  );
-}
-
-/**
- * The name of the thing legs with no free place stand on (`E02`), over it as a slab joint's is: drawn
- * into the page's own layer, which stands from the start, so the mark is never made twice as the view
- * starts up.
- */
-export function StudioSteelThingMark({
-  thing,
-  layer,
-}: {
-  thing: SteelInScene['thing'];
-  layer: RefObject<HTMLDivElement | null>;
-}) {
-  if (thing === null) return null;
-  return (
-    <Html position={[...placed(thing.at)]} center className="hg-steel-tap-mark" {...inLayer(layer)}>
-      <span className="hg-steel-tap-name">{thing.name}</span>
     </Html>
   );
 }

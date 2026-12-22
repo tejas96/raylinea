@@ -1,6 +1,7 @@
 import {
   bracesWordOf,
   filledCells,
+  handSidesOf,
   type PartScope,
   partScopesShown,
   roofNameOf,
@@ -64,28 +65,50 @@ export function scopeOf(
   own: (hand: SteelHand) => boolean,
 ): SteelScopeView {
   const rows = document?.steel?.rows ?? [];
-  const keep = rows.filter((row) => row.hand !== undefined && own(row.hand)).length;
+  const keep = rows.filter((row) => row.hand && handSidesOf(row.hand).some(own)).length;
   return { ...partScopesShown(scopes, on, rows.length), rows: rows.length, keep };
 }
 
+/**
+ * What a sheet of a picked part may reach: *this part* only on a table whose legs a hand's lines place.
+ * A pergola's posts and a weights frame's are the row's, so there it would change nothing.
+ */
+export const scopesOn = (
+  made: SteelMade,
+  table: number,
+  scopes: readonly PartScope[],
+): readonly PartScope[] =>
+  made.rows[table]?.handLines === true ? scopes : scopes.filter((one) => one !== 'part');
+
 /** The braces a sheet shows: the word the steel reads (`bracesWordOf`), else the maker's rule. */
-const bracesOf = (frame: SteelFrame, hand: SteelHand | undefined): SteelBracesWay =>
-  bracesWordOf(hand, frame) ?? 'rule';
+function bracesOf(frame: SteelFrame, hand: SteelHand | undefined): SteelBracesWay {
+  const [near, far = near] = (hand === undefined ? [hand] : handSidesOf(hand)).map((side) =>
+    bracesWordOf(side, frame),
+  );
+  return (near === far ? near : null) ?? 'rule';
+}
 
 /** How many tiers of panels a row stands in. */
 const tiersOf = (document: StudioDocument | null, row: string): number =>
   document?.panels?.rows.find((one) => one.id === row)?.up ?? 1;
 
-/** Purlins under each panel: a hand's, counted under its tiers, else the frame's; and the counts beside it. */
-function purlinsOf(frame: SteelFrame, hand: SteelHand | undefined, tiers: number) {
-  if (frame.parts.purlin === null) return null;
+/** Purlins under each panel, on one side of a row: its hand's, counted under its tiers, else the frame's. */
+function purlinsOn(frame: SteelFrame, hand: SteelHand | undefined, tiers: number) {
   const each =
     hand?.purlins === undefined ? frame.purlins : hand.purlins.length / Math.max(1, tiers);
-  const n = STEEL_PURLIN_COUNTS.reduce((best, count) =>
+  return STEEL_PURLIN_COUNTS.reduce((best, count) =>
     Math.abs(count - each) < Math.abs(best - each) ? count : best,
   );
-  const [fewest, most] = [STEEL_PURLIN_COUNTS[0], STEEL_PURLIN_COUNTS.at(-1)];
-  return { n, fewer: n !== fewest, more: n !== most };
+}
+
+/** Purlins under each panel, both of a tent's counts where its sides differ; and the counts beside. */
+function purlinsOf(frame: SteelFrame, hand: SteelHand | undefined, tiers: number) {
+  if (frame.parts.purlin === null) return null;
+  const sides = hand === undefined ? [hand] : handSidesOf(hand);
+  const each = [...new Set(sides.map((side) => purlinsOn(frame, side, tiers)))];
+  const most = Math.max(...each);
+  const [first, last] = [STEEL_PURLIN_COUNTS[0], STEEL_PURLIN_COUNTS.at(-1)];
+  return { each, fewer: most !== first, more: most !== last };
 }
 
 /** A row's spacing and ends as its sheet shows them: every frame's for all, else its own hand's. */

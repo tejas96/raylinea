@@ -60,10 +60,11 @@ export interface SteelPartsDrawn {
   readonly plates: readonly { readonly mm: readonly [number, number, number] }[];
   readonly bars: SteelBarsDrawn;
   readonly spots: SteelSpotsDrawn;
-  /** Each table's range of bars and of small parts. */
+  /** Each table's range of bars and of small parts, and whether a hand's lines place its legs. */
   readonly rows: readonly {
     readonly bars: readonly [number, number];
     readonly spots: readonly [number, number];
+    readonly handLines: boolean;
   }[];
 }
 
@@ -71,6 +72,8 @@ export interface SteelPartsDrawn {
 export interface SteelMarkedDrawn {
   readonly bars: readonly number[];
   readonly spots: readonly number[];
+  /** Where each leg marked by itself stands on the floor: a ring round it. */
+  readonly feet: readonly ModelPoint[];
 }
 
 /**
@@ -85,6 +88,12 @@ export interface SteelDrawn {
   readonly here: boolean;
   /** The steel to draw; `null` with none. */
   readonly made: SteelPartsDrawn | null;
+  /**
+   * On a big site, the rows in sight of the steel being made, until its every row is in: drawn in the
+   * place of their tables in `made` (`over`, by place in its rows). For the eye alone: nothing is
+   * picked, marked or counted on it.
+   */
+  readonly near: { readonly made: SteelPartsDrawn; readonly over: ReadonlySet<number> } | null;
   /** How each kind of small part is drawn, by the maker's code. */
   readonly families: readonly SpotFamily[];
   /** An offer before its yes, in blue glass; or the design's own steel, in zinc. */
@@ -183,6 +192,7 @@ export interface SteelTapsDrawn {
 export const NO_STEEL_DRAWN: SteelDrawn = {
   here: false,
   made: null,
+  near: null,
   families: [],
   look: 'steel',
   rise: null,
@@ -192,7 +202,7 @@ export const NO_STEEL_DRAWN: SteelDrawn = {
   zones: null,
   lit: null,
   byEngineer: [],
-  marked: { bars: [], spots: [] },
+  marked: { bars: [], spots: [], feet: [] },
   taps: null,
   rods: [],
   fall: [],

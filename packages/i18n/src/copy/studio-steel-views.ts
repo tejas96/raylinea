@@ -83,6 +83,10 @@ const LEGS = {
 
 const TIGHTEN: Readonly<Record<SteelBuildTight, { id: string }>> = {
   leg_rafter: /*i18n*/ { id: 'Tighten the cleat plate bolts, leg and rafter, {bolt}: {nm}' },
+  cleat_leg: /*i18n*/ { id: 'Tighten the bolts through the cleat plate and the leg, {bolt}: {nm}' },
+  cleat_rafter: /*i18n*/ {
+    id: 'Tighten the bolts through the cleat plate and the rafter, {bolt}: {nm}',
+  },
   rafter_purlin: /*i18n*/ { id: 'Tighten the rafter to purlin bolts, {bolt}: {nm}' },
   brace: /*i18n*/ { id: 'Tighten the brace bolts, {bolt}: {nm}' },
   clamp: /*i18n*/ { id: 'Tighten the clamp bolts, {bolt}: {nm}' },
@@ -99,6 +103,12 @@ const TIGHTEN: Readonly<Record<SteelBuildTight, { id: string }>> = {
 const TIGHTEN_MAKER: Readonly<Record<SteelBuildTight, { id: string }>> = {
   leg_rafter: /*i18n*/ {
     id: "Tighten the cleat plate bolts, leg and rafter, {bolt}, to the bolt maker's value",
+  },
+  cleat_leg: /*i18n*/ {
+    id: "Tighten the bolts through the cleat plate and the leg, {bolt}, to the bolt maker's value",
+  },
+  cleat_rafter: /*i18n*/ {
+    id: "Tighten the bolts through the cleat plate and the rafter, {bolt}, to the bolt maker's value",
   },
   rafter_purlin: /*i18n*/ {
     id: "Tighten the rafter to purlin bolts, {bolt}, to the bolt maker's value",
@@ -124,13 +134,6 @@ const BUILD = {
   coat: /*i18n*/ {
     id: 'The blocks cut the waterproof coat in {count, plural, one {# place} other {# places}}. Restoring it is by others.',
   },
-  bolts: /*i18n*/ { id: '{count, plural, one {# bolt {bolt}} other {# bolts {bolt}}}' },
-  washers: /*i18n*/ {
-    id: '{count, plural, one {# square plate washer {size}} other {# square plate washers {size}}}',
-  },
-  sleeves: /*i18n*/ {
-    id: '{count, plural, one {# crush sleeve {size}} other {# crush sleeves {size}}}',
-  },
   sleeved: /*i18n*/ { id: '{bolt}, each over its crush sleeve' },
   slotted: /*i18n*/ {
     id: 'Each leg’s height rests on the clamp of the bolts in its slots alone: a plate washer under each nut, each bolt tightened to the table’s value.',
@@ -138,7 +141,6 @@ const BUILD = {
   vents: /*i18n*/ {
     id: '{count, plural, one {Before the zinc: # tube leg takes a {mm} vent and drain hole through both walls, near its plate.} other {Before the zinc: # tube legs each take a {mm} vent and drain hole through both walls, near the plate.}}',
   },
-  panels: /*i18n*/ { id: '{count, plural, one {# panel} other {# panels}}' },
   before: /*i18n*/ { id: 'Step before' },
   next: /*i18n*/ { id: 'Next step' },
   play: /*i18n*/ { id: 'Play every step' },
@@ -203,15 +205,11 @@ export function studioSteelViewsWords(t: T) {
       /** One joint's torque, `nm` already says its unit; `null`: the maker's value. */
       tighten: (joint: SteelBuildTight, bolt: string, nm: string | null): TranslatedText =>
         nm === null ? t(TIGHTEN_MAKER[joint], { bolt }) : t(TIGHTEN[joint], { bolt, nm }),
-      bolts: (count: number, bolt: string) => t(BUILD.bolts, { count, bolt }),
-      washers: (count: number, size: string) => t(BUILD.washers, { count, size }),
-      sleeves: (count: number, size: string) => t(BUILD.sleeves, { count, size }),
       /** A bolt through a closed tube, as a torque line names it: "M12 × 90, each over its crush sleeve". */
       sleeved: (bolt: string) => t(BUILD.sleeved, { bolt }),
       slotted: t(BUILD.slotted),
       /** "Before the zinc: 60 tube legs each take a 16 mm vent…": `mm` already with its unit. */
       vents: (count: number, mm: string) => t(BUILD.vents, { count, mm }),
-      panels: (count: number) => t(BUILD.panels, { count }),
       before: t(BUILD.before),
       next: t(BUILD.next),
       play: t(BUILD.play),

@@ -59,6 +59,6 @@ export function steelTapped(
   const part = steelPartTapped(steelPartsNear(made, screenOf, at), steel.sizes?.part?.pick ?? null);
   const loose = part === null && steel.editable && steel.sizes?.part == null;
   const bay = loose ? steelBayTapped(made, screenOf, at) : null;
-  if (bay !== null) steel.hand.moves.braceAt(bay.table, bay.line);
+  if (bay !== null) steel.hand.moves.braceAt(bay);
   else steel.moves.pickPart(part);
 }

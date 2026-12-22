@@ -16,12 +16,20 @@ import { steelMarksOf } from './steel-marks-of';
 import { steelNumberOf } from './steel-number-of';
 import { samePick } from './steel-pick';
 import { steelSizesMoves } from './steel-sizes-moves';
-import type { SteelPartView, SteelSizeMark, SteelSizesView } from './steel-sizes-view';
+import type {
+  SteelPartView,
+  SteelSizeKind,
+  SteelSizeMark,
+  SteelSizesView,
+} from './steel-sizes-view';
 import type { StepSteels } from './use-steel-made';
 
 const NO_MARKS: readonly SteelSizeMark[] = [];
 /** A picked bar no size stands for (a rafter, a purlin, a brace): its own length. */
 const PICKED_ID = 'picked';
+
+/** The sizes a row's sheet and its number set. */
+const ROW_KINDS: ReadonlySet<SteelSizeKind> = new Set(['span', 'end']);
 
 /** The picked part's own marks: the size that measures it, else its own length. */
 function pickedOf(all: readonly SteelSizeMark[], part: SteelPartView | null) {
@@ -40,30 +48,35 @@ function pickedOf(all: readonly SteelSizeMark[], part: SteelPartView | null) {
 
 /**
  * The sizes on the design's own steel (`T-M05-005`): with *Sizes* on, every size of every row; with
- * it off, only the picked part's own. `null` with neither, or while the steel is not made.
+ * it off, only the picked part's own, or the spacing and ends of the row whose numbers stand open.
+ * `null` with none of these, or while the steel is not made.
  */
 export function useSteelSizes(input: {
   readonly answer: SteelAnswer | null;
   readonly document: StudioDocument | null;
   readonly on: boolean;
   readonly pick: SteelPick | null;
+  /** The table whose numbers stand open at the foot; its sheet holds the numbers, so its marks open none. */
+  readonly row: number | null;
   readonly loads: ReadonlyMap<number, number>;
 }): SteelSizesView | null {
-  const { answer, on, pick, loads } = input;
+  const { answer, on, pick, row, loads } = input;
   const rows = input.document?.panels?.rows;
   const part = useMemo(
     () => (answer === null || pick === null ? null : steelPartOf(answer.made, pick)),
     [answer, pick],
   );
-  // Every row's sizes only while *Sizes* is on; with it off, the picked part's table alone, so a change
+  // Every row's sizes only while *Sizes* is on; with it off, the one table spoken of alone, so a change
   // of the steel never works out ten thousand sizes no one sees. The tilts come from the panel rows;
   // the rest from the maker's answer.
   // biome-ignore lint/correctness/useExhaustiveDependencies: the marks read only the rows of the design
   const all = useMemo(() => {
     if (answer === null) return NO_MARKS;
     if (on) return steelMarksOf(answer, input.document, loads);
-    return part === null ? NO_MARKS : steelMarksOf(answer, input.document, loads, part.pick.row);
-  }, [answer, rows, loads, on, part]);
+    const table = part?.pick.row ?? row;
+    if (table === null || answer.made.rows[table] === undefined) return NO_MARKS;
+    return steelMarksOf(answer, input.document, loads, table);
+  }, [answer, rows, loads, on, part, row]);
   const groups = useMemo(() => {
     const by = new Map<string, SteelSizeMark[]>();
     for (const mark of all)
@@ -75,7 +88,13 @@ export function useSteelSizes(input: {
     [answer],
   );
   return useMemo(() => {
-    if (answer === null || (!on && part === null)) return null;
+    if (answer === null || (!on && part === null && row === null)) return null;
+    if (!on && part === null) {
+      const marks = all.flatMap((mark) =>
+        ROW_KINDS.has(mark.kind) ? [{ ...mark, opens: null }] : [],
+      );
+      return { on, marks, groups, jointOf, picked: [], part };
+    }
     const picked = pickedOf(all, part);
     const own = picked.own;
     const lengthM = own?.lengthM ?? null;
@@ -98,7 +117,7 @@ export function useSteelSizes(input: {
       ? [...all, ...extra]
       : [...all.filter((mark) => picked.ids.includes(mark.id)), ...extra];
     return { on, marks, groups, jointOf, picked: picked.ids, part };
-  }, [answer, on, part, all, groups, jointOf]);
+  }, [answer, on, part, row, all, groups, jointOf]);
 }
 
 /**
@@ -128,6 +147,7 @@ export function useStepSizes(input: {
     document,
     on,
     pick: foot?.kind === 'part' ? foot.pick : null,
+    row: foot?.kind === 'row' || foot?.kind === 'number' ? foot.row : null,
     loads: input.loads,
   });
   const number = useSameData(steelNumberOf(document, answer?.made ?? null, foot));

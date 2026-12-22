@@ -1,7 +1,7 @@
 'use client';
 import type { TranslatedText } from '@raylinea/contracts';
 import { steelLengthTypingOf } from '@raylinea/data/react';
-import type { MeasurementSystem } from '@raylinea/domain';
+import type { MeasurementSystem, SteelRange } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Input, useFormat } from '@raylinea/ui';
 import { useState } from 'react';
@@ -15,8 +15,7 @@ import { useState } from 'react';
 export function FrameLengthInput({
   label,
   metres,
-  least,
-  most,
+  range,
   units,
   words,
   onSet,
@@ -24,8 +23,8 @@ export function FrameLengthInput({
   label: TranslatedText;
   /** The length as signed; `undefined`: none named. */
   metres: number | undefined;
-  least: number;
-  most: number;
+  /** What the field takes, m. */
+  range: SteelRange;
   units: MeasurementSystem;
   words: StudioCanvasWords;
   /** `null` clears it: its source names none. */
@@ -35,7 +34,7 @@ export function FrameLengthInput({
   const typing = steelLengthTypingOf(units);
   const [draft, setDraft] = useState<string | null>(null);
   const inRange = (value: number | null): value is number =>
-    value !== null && value >= least && value <= most;
+    value !== null && value >= range.min && value <= range.max;
   const typed = draft === null || draft.trim() === '' ? null : typing.read(draft);
   const wrong = draft !== null && draft.trim() !== '' && !inRange(typed);
   return (
@@ -68,8 +67,8 @@ export function FrameLengthInput({
         {...(typing.feet ? {} : { trailing: <span className="hg-steel-number-unit">m</span> })}
         {...(wrong && {
           error: words.steel.marks.notLength(
-            format.steelLength(least, units),
-            format.steelLength(most, units),
+            format.steelLength(range.min, units),
+            format.steelLength(range.max, units),
           ),
         })}
       />

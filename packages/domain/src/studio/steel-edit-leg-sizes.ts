@@ -18,6 +18,7 @@ import {
   type SteelRowLines,
 } from './steel-edit-lines';
 import type { PartScope } from './steel-foot';
+import { handSidesOf, legSideOf } from './steel-hand-side';
 
 /**
  * Another section for a row's part (`T-M05-005`): a leg, a rafter, a purlin, a brace or a beam — the
@@ -59,21 +60,26 @@ export function steelPartSizedHere(
   size: SteelSize,
 ): StudioDocument {
   const leg = part === 'leg';
-  return linesChanged(document, laid, (hand) => {
-    const line = lineIn(hand, laid, at.line);
-    if (line === undefined) return null;
-    const place = {
-      line: line.id,
-      ...(leg && { end: at.end }),
-      ...(leg && at.end === 'middle' && { mid: at.mid }),
-    };
-    const same = (one: SteelOnLine & { readonly part: string }) =>
-      one.part === part &&
-      one.line === place.line &&
-      (!leg || (one.end === at.end && (at.end !== 'middle' || one.mid === at.mid)));
-    const sizes = [...(hand.sizes ?? []).filter((one) => !same(one)), { ...place, part, size }];
-    return { ...hand, sizes };
-  });
+  return linesChanged(
+    document,
+    laid,
+    (hand) => {
+      const line = lineIn(hand, laid, at.line);
+      if (line === undefined) return null;
+      const place = {
+        line: line.id,
+        ...(leg && { end: at.end }),
+        ...(leg && at.end === 'middle' && { mid: at.mid }),
+      };
+      const same = (one: SteelOnLine & { readonly part: string }) =>
+        one.part === part &&
+        one.line === place.line &&
+        (!leg || (one.end === at.end && (at.end !== 'middle' || one.mid === at.mid)));
+      const sizes = [...(hand.sizes ?? []).filter((one) => !same(one)), { ...place, part, size }];
+      return { ...hand, sizes };
+    },
+    leg ? legSideOf(at) : at.side,
+  );
 }
 
 /** Every part of its kind on one row (*This row*): one section for the row, so a part's own gives way. */
@@ -83,15 +89,22 @@ export function steelPartSizedRow(
   part: Exclude<SizedPart, 'beam'>,
   size: SteelSize,
 ): StudioDocument {
-  return rowHandChanged(document, row, (hand, was) => {
-    const others = (hand?.sizes ?? []).filter((one) => one.part !== part);
-    return { ...hand, was, sizes: [...others, { part, size }] };
-  });
+  return rowHandChanged(
+    document,
+    row,
+    (hand, was) => {
+      const others = (hand.sizes ?? []).filter((one) => one.part !== part);
+      return { ...hand, was, sizes: [...others, { part, size }] };
+    },
+    null,
+  );
 }
 
 /** Whether a row's hand gave a part a section of its own. */
 const ownSized = (row: SteelRow, part: SizedPart): boolean =>
-  part === 'beam' ? false : row.hand?.sizes?.some((one) => one.part === part) === true;
+  part !== 'beam' &&
+  row.hand !== undefined &&
+  handSidesOf(row.hand).some((side) => side.sizes?.some((one) => one.part === part) === true);
 
 /** The rows on a row's frame, and how many of them keep a part of their own (*1 keeps yours*). */
 export function partRowsOf(steel: StudioSteel | undefined, row: string, part: SizedPart) {

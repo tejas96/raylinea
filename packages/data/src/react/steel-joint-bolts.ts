@@ -3,14 +3,17 @@ import {
   boltLongsFor,
   type CleatSide,
   cleatPathsOf,
+  handOnSide,
   jointPathOf,
   PART_SCOPES,
   rafterLongOf,
   STEEL_BOLT_COUNT,
+  type SteelBolt,
   type SteelFrame,
   type SteelJoint,
   type SteelPick,
   type StructureFoot,
+  steelBoltOf,
 } from '@raylinea/domain';
 import {
   BOLT_IN_LEG,
@@ -30,8 +33,8 @@ import {
 } from '@raylinea/domain/studio-kernel';
 import { CLAMP_NEAR_M } from './steel-joint-of';
 import { steelRowAt } from './steel-number-of';
-import { steelPartAt } from './steel-pick';
-import { type RowsSource, scopeOf } from './steel-rows-of';
+import { pickSideOf, steelPartAt } from './steel-pick';
+import { type RowsSource, scopeOf, scopesOn } from './steel-rows-of';
 import type { SteelBoltLine, SteelJointView } from './steel-rows-view';
 
 /**
@@ -151,10 +154,11 @@ function storedAt(document: RowsSource['document'], made: SteelMade, foot: Joint
   const at = steelRowAt(document, made, foot.pick.row);
   const joint = foot.bolt;
   if (at === null || joint === null) return null;
-  const id = foot.pick.line === null ? null : (at.own.hand?.lines?.[foot.pick.line]?.id ?? null);
+  const hand = at.own.hand ? handOnSide(at.own.hand, pickSideOf(made, foot.pick)) : null;
+  const id = foot.pick.line === null ? null : (hand?.lines?.[foot.pick.line]?.id ?? null);
   const end = foot.pick.end ?? undefined;
   const place = placeOf(id, end, end === 'middle' ? foot.pick.mid : undefined);
-  return { frame: at.frame, bolt: boltFor(at.frame, at.own.hand ?? null, joint, place) };
+  return { frame: at.frame, bolt: boltFor(at.frame, hand, joint, place) };
 }
 
 type JointFoot = Extract<StructureFoot, { kind: 'joint' }>;
@@ -186,8 +190,31 @@ export function jointOf(
     bolts,
     clampNm: clamp?.bolt.torqueNm ?? null,
     open,
-    scope: scopeOf(document, PART_SCOPES, foot.scope, (hand) =>
+    scope: scopeOf(document, scopesOn(made, foot.pick.row, PART_SCOPES), foot.scope, (hand) =>
       (hand.bolts ?? []).some((one) => one.joint === (foot.bolt ?? one.joint)),
     ),
   };
+}
+
+/**
+ * The bolt a person chose for a joint, in the frame's finish: a count is whole (a typed 2.5 is kept
+ * as the nearest whole count); leg to rafter keeps its length through the rafter. Its torque is the
+ * table's — a clamp's the value the panel makers share, an anchor's its maker's, never the table's.
+ */
+export function boltChosen(
+  facts: RowsSource['facts'],
+  joint: SteelJoint,
+  frame: SteelFrame,
+  size: Pick<SteelBolt, 'd' | 'long' | 'n' | 'rafterLong'>,
+): SteelBolt {
+  const { rafterLong, ...start } = size;
+  const bolt = steelBoltOf(facts, joint, {
+    ...start,
+    n: Math.round(size.n),
+    finish: frame.bolts[joint].finish,
+    ...(joint === 'leg_rafter' && rafterLong !== undefined ? { rafterLong } : {}),
+  });
+  const torqueNm =
+    joint === 'clamp' ? facts.clamp.torqueNm : joint === 'anchor' ? null : bolt.torqueNm;
+  return { ...bolt, torqueNm };
 }

@@ -5,7 +5,7 @@ import {
   engineerListOf,
   engineerNoteKeyOf,
   type FormatPack,
-  KMH_PER_MS,
+  kmhOf,
   type RoofFacts,
   type RoofScene,
   type SteelCardNote,
@@ -59,7 +59,7 @@ function placeOf(wire: SiteWeatherWire | null, said: PlaceSaid): EngineerPlace {
     wind.kind === 'known' && 'bands' in wind.value ? codeWindKmhOf(wind.value.bands) : [];
   const storms =
     (cyclones.kind === 'known' && cyclones.value.length > 0) ||
-    windKmh.some((kmh) => kmh >= said.stormWindMs * KMH_PER_MS);
+    windKmh.some((kmh) => kmh >= kmhOf(said.stormWindMs));
   return {
     land: said.land,
     storms,

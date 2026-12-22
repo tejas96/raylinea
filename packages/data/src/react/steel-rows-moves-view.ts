@@ -8,7 +8,17 @@ import {
   type SteelJoint,
   type SteelPick,
   type SteelRowNumber,
+  type TentSide,
 } from '@raylinea/domain';
+
+/** An empty bay of a table: the space between two lines of legs along the row, with no brace in it. */
+export interface SteelBay {
+  readonly table: number;
+  /** The bay's first line of legs, by its place along the row. */
+  readonly line: number;
+  /** The side of a tent it is on. */
+  readonly side: TentSide;
+}
 
 /** How a row's braces stand: none, by the rule (the first bay and every third), or in every bay. */
 export type SteelBracesWay = SteelBracesWord | 'rule';
@@ -74,7 +84,7 @@ export interface SteelRowsMoves {
   readonly braceDrop: () => void;
   readonly braceCopy: () => void;
   /** A tap on an empty bay of a table: a brace in the bay that starts at this line. */
-  readonly braceAt: (table: number, line: number) => void;
+  readonly braceAt: (bay: SteelBay) => void;
   /** A long bar's join moved by so many metres, or taken out. */
   readonly joinBy: (metres: number) => void;
   readonly joinDrop: () => void;

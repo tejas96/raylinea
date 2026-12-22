@@ -5,8 +5,10 @@ import {
   type CardLinePick,
   type CardPick,
   limitLinesOf,
+  linesPickedOf,
   type OwnFrameTaken,
   type RoofHere,
+  type RoofLineKey,
   type StudioDocument,
   type StudioSteel,
   steelOwnUsed,
@@ -33,7 +35,7 @@ export interface CardOwn {
 
 /** A company frame's tile as the card lists it: on which line, its name, and the limits it goes past. */
 export interface CardOwnShown {
-  readonly line: string;
+  readonly line: RoofLineKey;
   readonly id: string;
   readonly name: string;
   readonly ready: CardFrame;
@@ -42,7 +44,7 @@ export interface CardOwnShown {
 }
 
 /** The steel of a company frame's tile on a line, by the line's key and the frame's id. */
-export const ownKey = (line: string, own: string): SteelKey => `${line}#own:${own}`;
+export const ownKey = (line: RoofLineKey, own: string): SteelKey => `${line}#own:${own}`;
 
 /** The ready kind a company frame is, where the card knows it. */
 export const ownReadyOf = (own: OwnFrameTaken): CardFrame | null =>
@@ -71,13 +73,13 @@ export function steelOwnedOf(
  * The card's picks apart, by line: the ready frames picked, and the company frames picked by their row
  * ids. A line holds one or the other.
  */
-export function picksApart(picks: Readonly<Record<string, CardLinePick>>): {
-  readonly ready: Readonly<Record<string, CardFrame>>;
-  readonly own: Readonly<Record<string, string>>;
+export function picksApart(picks: Readonly<Record<RoofLineKey, CardLinePick>>): {
+  readonly ready: Readonly<Record<RoofLineKey, CardFrame>>;
+  readonly own: Readonly<Record<RoofLineKey, string>>;
 } {
-  const ready: Record<string, CardFrame> = {};
-  const own: Record<string, string> = {};
-  for (const [line, pick] of Object.entries(picks)) {
+  const ready: Record<RoofLineKey, CardFrame> = {};
+  const own: Record<RoofLineKey, string> = {};
+  for (const [line, pick] of linesPickedOf(picks)) {
     if ('own' in pick) own[line] = pick.own;
     else ready[line] = pick.ready;
   }
@@ -87,14 +89,14 @@ export function picksApart(picks: Readonly<Record<string, CardLinePick>>): {
 /** The company frames picked on the card, among those that suit their line. */
 export const ownedPicks = (
   owns: readonly CardOwn[],
-  ownPicks: Readonly<Record<string, string>>,
+  ownPicks: Readonly<Record<RoofLineKey, string>>,
 ): readonly CardOwn[] => owns.filter((each) => ownPicks[each.line.key] === each.own.id);
 
 /** The picks as the steel is made from them: a line with a company frame takes that frame's kind. */
 export function picksWithOwns(
-  picks: Readonly<Record<string, CardFrame>>,
+  picks: Readonly<Record<RoofLineKey, CardFrame>>,
   owned: readonly CardOwn[],
-): Readonly<Record<string, CardFrame>> {
+): Readonly<Record<RoofLineKey, CardFrame>> {
   if (owned.length === 0) return picks;
   return { ...picks, ...Object.fromEntries(owned.map((each) => [each.line.key, each.ready])) };
 }

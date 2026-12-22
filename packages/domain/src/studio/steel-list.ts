@@ -1,6 +1,7 @@
 import { MM_PER_M } from '../format/measurement';
 import type { SteelBolt, SteelFrame, SteelJoint } from './steel';
 import { cutMmOf, type SteelCutPlan } from './steel-cuts';
+import type { CleatSide } from './steel-foot';
 import { steelVentsOf } from './steel-holes';
 import { type JointTallies, jointBolts, jointsListed } from './steel-list-bolts';
 import { feetOf, type SteelCivil, tally } from './steel-list-feet';
@@ -57,12 +58,22 @@ export interface SteelList {
     readonly n: number;
   }[];
   readonly sections: readonly SteelListSection[];
+  /** Each small part by its kind and its key in the maker's lists. */
+  readonly spots: readonly {
+    readonly kind: SteelSpotKind;
+    readonly key: number;
+    readonly n: number;
+  }[];
   /** Pieces longer than a stock bar gives: each bought on its own, at its length (the checker names them). */
   readonly over: readonly { readonly size: SizeKey; readonly mm: number; readonly n: number }[];
-  /** Each bolt by its joint, size, length and finish; `sleeved`: through a closed tube, a crush sleeve on it. */
+  /**
+   * Each bolt by its joint, size, length and finish, and a leg's by its side of the cleat plate;
+   * `sleeved`: through a closed tube, a crush sleeve on it.
+   */
   readonly bolts: readonly {
     readonly bolt: SteelBolt;
     readonly joint: SteelJoint;
+    readonly side?: CleatSide;
     readonly sleeved: boolean;
     readonly n: number;
   }[];
@@ -137,6 +148,8 @@ export interface SteelList {
 /** More than there are kinds of bar, and longer than any piece with a section, mm: a piece's key is one number. */
 const KINDS = 64;
 const PIECE_MM_MOST = 100_000;
+/** A small part's key is under this: the maker's lists keep it in two bytes. */
+const SPOT_KEYS = 2 ** 16;
 
 /** Whether a kind of part is bought by the metre. */
 const byMetre = (kind: SteelBarKind | SteelSpotKind): kind is SteelSpotKind =>
@@ -253,10 +266,18 @@ export function steelListOf(
   }));
   const of = (mat: string) => sections.filter((one) => sizeAt(made, one.size)?.mat === mat);
   let small = 0;
-  for (let i = 0; i < made.spots.count; i++) small += spotKg(made, i);
+  const spots = tally<{ kind: SteelSpotKind; key: number }>();
+  for (let i = 0; i < made.spots.count; i++) {
+    small += spotKg(made, i);
+    const code = made.spots.kind[i] as number;
+    const kind = spotKindOf(code);
+    const key = made.spots.key[i] as number;
+    if (kind !== null) spots.add(code * SPOT_KEYS + key, { kind, key });
+  }
   return {
     pieces: bars.pieces,
     sections,
+    spots: spots.list(),
     over,
     ...jointLines,
     vents: steelVentsOf(made, site.joints),

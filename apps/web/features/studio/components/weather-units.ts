@@ -1,4 +1,4 @@
-import { KMH_PER_MS, type MeasurementSystem } from '@raylinea/domain';
+import type { MeasurementSystem } from '@raylinea/domain';
 import type { StudioWeatherWords } from '@raylinea/i18n';
 import type { MarketFormat } from '@raylinea/ui';
 
@@ -21,11 +21,6 @@ export const length = ({ format, units }: Say, metres: number): string =>
 export const speed = ({ format }: Pick<Say, 'format'>, value: number): string =>
   format.withUnit(value, 'km/h');
 
-/**
- * A wind a company frame holds in metres a second, in the whole km/h its field and its line show. A
- * screen calls no domain function, so this rounds as the domain's `kmhOf` does, by its `KMH_PER_MS`.
- */
-export const kmhShown = (ms: number): number => Math.round(ms * KMH_PER_MS);
 export const km = ({ format }: Say, value: number): string => format.withUnit(value, 'km');
 export const mm = ({ format }: Say, value: number): string => format.withUnit(value, 'mm');
 export const celsius = ({ format }: Say, value: number): string => format.withUnit(value, '°C');

@@ -11,10 +11,12 @@ import {
   type SteelBracesWord,
   type SteelFrame,
   type SteelHand,
+  type TentSide,
 } from './steel';
 import { handEmpty, handWasOf, steelRowNumberSet, toMm, withHand } from './steel-edit';
 import { handWithLines } from './steel-edit-lines';
 import type { SteelRowNumber } from './steel-foot';
+import { handChangedOn } from './steel-hand-side';
 
 /**
  * A row's steel changed by hand (`T-M05-005`): its spacing and
@@ -35,6 +37,8 @@ export interface LineAt {
   readonly line: number;
   readonly end: LegEnd | null;
   readonly mid: number;
+  /** The side of a tent it stands on; a plain row reads none. */
+  readonly side: TentSide;
 }
 
 const byPerson = (metres: number) => ({ metres, setBy: 'person' as const });
@@ -43,12 +47,14 @@ const inside = (range: { min: number; max: number }, value: number) =>
 
 /**
  * The design with each named row's hand as `change` makes it, from the hand it has (or a new one on the
- * row as it stands); `null` leaves a row as it is, and a hand left with nothing of its own goes.
+ * row as it stands); `null` leaves a row as it is, and a hand left with nothing of its own goes. A
+ * `side` keeps the change to that side of a tent; `null`, both.
  */
 export function steelHandsChanged(
   document: StudioDocument,
   rows: readonly string[],
   change: (hand: SteelHand, row: PanelRow) => SteelHand | null,
+  side: TentSide | null,
 ): StudioDocument {
   const steel = document.steel;
   if (steel === undefined) return document;
@@ -58,7 +64,11 @@ export function steelHandsChanged(
   const next = steel.rows.map((own) => {
     const row = panels.get(own.row);
     if (!wanted.has(own.row) || row === undefined) return own;
-    const made = change(own.hand ?? { was: handWasOf(row) }, row);
+    const made = handChangedOn(
+      own.hand ?? { was: handWasOf(row) },
+      row.form === 'tent' ? side : null,
+      (hand) => change(hand, row),
+    );
     if (made === null || made === own.hand) return own;
     changed = true;
     return withHand(own, handEmpty(made) ? undefined : made);
@@ -134,11 +144,16 @@ function frameEndSet(frame: SteelFrame, metres: number | null): SteelFrame {
  * spacing; what named a gone line is left to `steelTidied`.
  */
 export const steelSpacedAgain = (document: StudioDocument, rows: readonly string[]) =>
-  steelHandsChanged(document, rows, (hand) => {
-    if (hand.lines === undefined) return null;
-    const { lines: _gone, ...rest } = hand;
-    return rest;
-  });
+  steelHandsChanged(
+    document,
+    rows,
+    (hand) => {
+      if (hand.lines === undefined) return null;
+      const { lines: _gone, ...rest } = hand;
+      return rest;
+    },
+    null,
+  );
 
 /** Of the rows, those whose leg lines are written down: a new spacing asks them first. */
 export const rowsWithLines = (document: StudioDocument, rows: RowsTo): readonly string[] =>
@@ -161,11 +176,16 @@ export function steelBracesSet(
       const { braces: _old, ...rest } = frame;
       return braces === null ? rest : { ...rest, braces };
     });
-  return steelHandsChanged(document, to, (hand) => {
-    if (hand.braces === braces || (braces === null && hand.braces === undefined)) return null;
-    const { braces: _old, ...rest } = hand;
-    return braces === null ? rest : { ...rest, braces };
-  });
+  return steelHandsChanged(
+    document,
+    to,
+    (hand) => {
+      if (hand.braces === braces || (braces === null && hand.braces === undefined)) return null;
+      const { braces: _old, ...rest } = hand;
+      return braces === null ? rest : { ...rest, braces };
+    },
+    null,
+  );
 }
 
 /**
@@ -181,27 +201,32 @@ export function steelBraceSet(
 ): StudioDocument | null {
   const frame = frameOfRow(document)(at.row);
   let refused = false;
-  const next = steelHandsChanged(document, [at.row], (hand) => {
-    const written = handWithLines(hand, hand.was, at.lines);
-    if (written === null) {
-      refused = at.lines.length > 0;
-      return null;
-    }
-    const ids = written.lines?.map((line) => line.id) ?? [];
-    const id = ids[at.line];
-    if (id === undefined) return null;
-    const word = bracesWordOf(written, frame ?? {});
-    const listed =
-      typeof written.braces === 'object'
-        ? written.braces
-        : word === null
-          ? []
-          : ids.flatMap((line) =>
-              BRACE_WAYS.map((each) => ({ at: line, way: each, on: word === 'every' })),
-            );
-    const others = listed.filter((brace) => brace.at !== id || brace.way !== way);
-    return { ...written, braces: [...others, { at: id, way, on }] };
-  });
+  const next = steelHandsChanged(
+    document,
+    [at.row],
+    (hand) => {
+      const written = handWithLines(hand, hand.was, at.lines);
+      if (written === null) {
+        refused = at.lines.length > 0;
+        return null;
+      }
+      const ids = written.lines?.map((line) => line.id) ?? [];
+      const id = ids[at.line];
+      if (id === undefined) return null;
+      const word = bracesWordOf(written, frame ?? {});
+      const listed =
+        typeof written.braces === 'object'
+          ? written.braces
+          : word === null
+            ? []
+            : ids.flatMap((line) =>
+                BRACE_WAYS.map((each) => ({ at: line, way: each, on: word === 'every' })),
+              );
+      const others = listed.filter((brace) => brace.at !== id || brace.way !== way);
+      return { ...written, braces: [...others, { at: id, way, on }] };
+    },
+    at.side,
+  );
   return refused ? null : next;
 }
 
@@ -212,15 +237,12 @@ export function steelShieldSet(document: StudioDocument, to: RowsTo, on: boolean
       frame.shield === on ? frame : { ...frame, shield: on },
     );
   const frameOf = frameOfRow(document);
-  return steelHandsChanged(document, to, (hand, row) => {
-    const frame = frameOf(row.id);
+  const shielded = (hand: SteelHand, row: PanelRow) => {
     const { shield: _old, ...rest } = hand;
-    return frame?.shield === on
-      ? hand.shield === undefined
-        ? null
-        : rest
-      : { ...rest, shield: on };
-  });
+    if (frameOf(row.id)?.shield !== on) return { ...rest, shield: on };
+    return hand.shield === undefined ? null : rest;
+  };
+  return steelHandsChanged(document, to, shielded, null);
 }
 
 /**

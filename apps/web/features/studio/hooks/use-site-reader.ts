@@ -264,6 +264,9 @@ export const warmSteelReader = (): void => {
   walksLane.warm();
 };
 
+/** The panel rows in sight, read from the camera as it stands when it is asked; the scene sets it. */
+export const rowsInSight: { current: SiteReaders['rowsInSight'] } = { current: undefined };
+
 export const workerSiteReaders: SiteReaders = {
   roofs: (input) => roofLane('roofs', input),
   sunlight: (input) => sunlightLane('sunlight', input),
@@ -281,6 +284,7 @@ export const workerSiteReaders: SiteReaders = {
     check: (input) => checkLane('check', input),
   },
   steel: (input) => steelLane('steel', input),
+  rowsInSight: (most) => rowsInSight.current?.(most) ?? [],
   walks: (input) => walksLane('walks', input),
   // A small device works Sunlight on the roofs alone (S2.6).
   device: deviceHintsNow(),

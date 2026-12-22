@@ -20,6 +20,12 @@
   padding-inline: var(--sp-2);
   border-radius: var(--r-pill);
   font-weight: var(--fw-semibold);
+  text-align: start;
+}
+
+/* A long name wraps; its glyph and its arrow keep their size. */
+.hg-steel-bar-steel > svg {
+  flex: none;
 }
 
 @media (hover: hover) {
@@ -76,7 +82,7 @@
 
 /* On a phone, Undo keeps its place at the foot, dim when there is nothing to take back. */
 .hg-steel-place:disabled {
-  color: var(--text-tertiary);
+  color: var(--text-disabled);
   cursor: default;
 }
 

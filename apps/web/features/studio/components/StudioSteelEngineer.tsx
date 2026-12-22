@@ -1,5 +1,5 @@
 'use client';
-import type { EngineerScreen } from '@raylinea/data/react';
+import { type EngineerScreen, steelWindTyping } from '@raylinea/data/react';
 import {
   type EngineerFrame,
   type MeasurementSystem,
@@ -14,7 +14,7 @@ import { EngineerGroup, EngineerLine, EngineerNotes, lookOf } from './StudioStee
 import { EngineerPlace } from './StudioSteelEngineerPlace';
 import { EngineerWalks } from './StudioSteelEngineerWalks';
 import { frameNameOf } from './steel-frame-name';
-import { kmhShown, speed } from './weather-units';
+import { speed } from './weather-units';
 
 /**
  * More → *For the engineer* (`T-M05-005`, `E25`): the list to check, in groups — the checker's marks
@@ -39,7 +39,9 @@ function limitFigure(
     case 'ground':
       return limits.ground ?? null;
     case 'windMs':
-      return limits.windMs === null ? null : speed({ format }, kmhShown(limits.windMs));
+      return limits.windMs === null
+        ? null
+        : speed({ format }, steelWindTyping.shown(limits.windMs));
     case 'tiltDeg':
       return limits.tiltDeg === undefined ? null : format.roofSlope(limits.tiltDeg, units);
     default: {

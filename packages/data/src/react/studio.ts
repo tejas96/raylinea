@@ -22,7 +22,7 @@ export {
   type SteelFailed,
 } from './site-readers';
 // A finger on the steel works out the bars on the screen with the maker's own codes.
-export { type SteelBay, steelBayTapped } from './steel-bay';
+export { steelBayTapped } from './steel-bay';
 export {
   STEEL_FINGER_PX,
   steelBarsNear,

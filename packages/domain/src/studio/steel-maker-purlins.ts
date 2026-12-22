@@ -2,6 +2,7 @@ import type { PartId } from './steel';
 import { purlinsUnderTier } from './steel-edit-purlins';
 import type { SteelNote } from './steel-maker';
 import {
+  askOnSide,
   bandWideOf,
   isSideways,
   type SteelBand,
@@ -81,16 +82,19 @@ export function purlinsOf(ask: SteelRowAsk, bands: readonly SteelBand[], run: St
 export function purlinNotes(ask: SteelRowAsk): SteelNote[] {
   const notes: SteelNote[] = [];
   const bands = ask.sides[0]?.bands ?? [];
+  // A tent's two sides hold the same panels: a tier short on either is said once, at its fewest.
+  const sides = ask.sides.map((_, k) => askOnSide(ask, k));
   bands.forEach((band, k) => {
     if (bands.length === 1 && isSideways(band)) return;
     for (let tier = 0; tier < band.tiers; tier++) {
-      const n = tierUnder(ask, band, tier).length;
+      const n = Math.min(...sides.map((side) => tierUnder(side, band, tier).length));
       if (n < 2) notes.push({ kind: 'purlins_short', band: k, tier, n });
     }
   });
   const was = ask.hand?.was.up;
   const tiers = bands[0]?.tiers;
-  if (ask.hand?.purlins !== undefined && was !== undefined && tiers !== undefined && was !== tiers)
+  const byHand = sides.some(({ hand }) => hand?.purlins !== undefined);
+  if (byHand && was !== undefined && tiers !== undefined && was !== tiers)
     notes.push({ kind: 'purlins_old', was, tiers });
   return notes;
 }

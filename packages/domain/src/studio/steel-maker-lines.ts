@@ -18,10 +18,11 @@ const SHORT_RUN_M = 0.9;
 const SHORT_IN = 0.15;
 /** A line moved off a thing may make a span this much longer than the rule. */
 export const SPAN_SLACK_M = 0.25;
-/** A line moves in steps this long, at most this share of a span, and stays this far inside its run. */
+/** A line moves in steps this long, at most this share of a span. */
 const MOVE_STEP_M = 0.05;
 const MOVE_REACH = 0.6;
-const KEEP_IN_M = 0.08;
+/** A line stays this far inside its run's bars, and a foot this far inside its rafter. */
+export const KEEP_IN_M = 0.08;
 /** Beams that cross the row more slanting than this run along it: a spreader beam, an engineer's. */
 const ALONG_COS = 0.5;
 
@@ -311,7 +312,3 @@ export function sideClashes(
       notes.push({ ...stuckNote(run, line, clash, numbers[i] ?? i), side: run.side });
   });
 }
-
-/** A tent's second side stands on the first side's lines, seen from its own end of the row. */
-export const mirrored = (lines: readonly RunLine[], wide: number): RunLine[] =>
-  lines.map((line) => ({ ...line, x: wide - line.x })).reverse();

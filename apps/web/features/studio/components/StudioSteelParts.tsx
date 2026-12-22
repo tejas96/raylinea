@@ -21,11 +21,11 @@ const TENTHS = 1;
 const PERCENT = 100;
 
 /**
- * A line's count in the reader's format, its unit beside it where it has one; How it is built's too. A
+ * A line's count in the reader's format, its unit beside it where it has one. A
  * length, an area and a volume follow the m/ft switch — one family of units on the screen — the grout
  * in litres either way.
  */
-export function countOf(
+function countOf(
   line: SteelPartLine,
   format: Format,
   words: PartsWords,
@@ -44,6 +44,53 @@ export function countOf(
     case 'L':
       return format.withUnit(line.count, line.unit, { maximumFractionDigits: TENTHS });
   }
+}
+
+/** One line of a list of parts: its name, its size after it, its count at the end. */
+export function PartLine({
+  name,
+  size,
+  count,
+  said = false,
+}: {
+  name: string;
+  size: string | null;
+  count: string;
+  /** The count is words: who gives it. */
+  said?: boolean;
+}) {
+  return (
+    <li className="hg-steel-part">
+      <span className="hg-steel-part-name">
+        {name}
+        {size === null ? null : <span className="hg-steel-part-size">{size}</span>}
+      </span>
+      <span className="hg-steel-part-count" data-said={said}>
+        {count}
+      </span>
+    </li>
+  );
+}
+
+/** A part of the steel as its line: How it is built's too. */
+export function PartRow({
+  line,
+  words,
+  units,
+}: {
+  line: SteelPartLine;
+  words: PartsWords;
+  units: MeasurementSystem;
+}) {
+  const count = countOf(line, useFormat(), words, units);
+  return (
+    <PartLine
+      name={words.part(line.part)}
+      size={line.size}
+      count={count}
+      said={line.count === null}
+    />
+  );
 }
 
 /** A walkway's part in the reader's format: kilos whole, a length as the steel's, the rest counted. */
@@ -74,15 +121,12 @@ function PartsWalks({
             <b className="hg-steel-part-name">{words.walk(number)}</b>
           </li>
           {lines.map((line) => (
-            <li key={line.part} className="hg-steel-part">
-              <span className="hg-steel-part-name">
-                {words.walkPart(line.part)}
-                {line.size === null ? null : (
-                  <span className="hg-steel-part-size">{line.size}</span>
-                )}
-              </span>
-              <span className="hg-steel-part-count">{walkFigure(line, format, units)}</span>
-            </li>
+            <PartLine
+              key={line.part}
+              name={words.walkPart(line.part)}
+              size={line.size}
+              count={walkFigure(line, format, units)}
+            />
           ))}
         </ul>
       ))}
@@ -212,7 +256,6 @@ export function StudioSteelParts({
   onClose: () => void;
   footRef: Ref<HTMLElement> | null;
 }) {
-  const format = useFormat();
   const own = words.steel.parts;
   return (
     <section
@@ -252,17 +295,10 @@ export function StudioSteelParts({
               <h3 className="hg-steel-more-head">{own.group(group)}</h3>
               <ul className="hg-steel-parts">
                 {lines.map((line) => (
-                  <li key={`${line.part}|${line.size ?? ''}`} className="hg-steel-part">
-                    <span className="hg-steel-part-name">
-                      {own.part(line.part)}
-                      {line.size === null ? null : (
-                        <span className="hg-steel-part-size">{line.size}</span>
-                      )}
-                    </span>
-                    <span className="hg-steel-part-count" data-said={line.count === null}>
-                      {countOf(line, format, own, units)}
-                    </span>
-                  </li>
+                  <PartRow
+                    key={`${line.part}|${line.size ?? ''}`}
+                    {...{ line, units, words: own }}
+                  />
                 ))}
               </ul>
             </section>

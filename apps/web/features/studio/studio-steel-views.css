@@ -163,21 +163,6 @@
   background: var(--accent);
 }
 
-.hg-steel-build-counts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-1) var(--sp-4);
-  font-size: var(--fs-body-sm);
-  font-variant-numeric: tabular-nums;
-  color: var(--text-primary);
-}
-
-.hg-steel-build-count {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-1);
-}
-
 /* The step's ‹ ▷ › stay at the sheet's foot while its words scroll, at every width (`P06`). */
 .hg-steel-build-acts {
   position: sticky;

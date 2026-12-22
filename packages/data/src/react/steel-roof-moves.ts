@@ -22,6 +22,7 @@ import {
   steelPergolaSaid,
   steelRelaid,
   steelSizeOf,
+  tentSideOf,
 } from '@raylinea/domain';
 import { barCodeOf, legEndOf, type SteelAnswer } from '@raylinea/domain/studio-kernel';
 import type { PanelsCommit } from './panels-commit';
@@ -263,9 +264,8 @@ export function steelRoofMoves(context: RoofMovesContext): SteelRoofMoves {
       );
       if (stuck === null || row === undefined || end === null || size === null) return;
       const { table, note } = stuck;
-      void context.commitSteel((now) =>
-        steelBeamPut(now, row, table.lines, note.line, end.end, size),
-      );
+      const at = { row, lines: table.lines, line: note.line, ...end, side: tentSideOf(note.side) };
+      void context.commitSteel((now) => steelBeamPut(now, at, size));
     },
     openTap: (tap) => {
       const [first, ...rest] = tapRoofsOf(context, asked());

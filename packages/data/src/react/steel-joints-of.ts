@@ -25,7 +25,7 @@ import { SPOT_JOINT } from './steel-joint-bolts';
 import { steelRowAt } from './steel-number-of';
 import { steelPartAt } from './steel-pick';
 import { STEEL_FEET_CHOICES, type SteelFeetChoice } from './steel-rows-moves-view';
-import { type RowsSource, scopeOf } from './steel-rows-of';
+import { type RowsSource, scopeOf, scopesOn } from './steel-rows-of';
 import type { SteelFeetView } from './steel-rows-view';
 
 /**
@@ -144,7 +144,12 @@ export function feetOf(
       longerM: now.kind === 'bolt' ? (facts.foot.block.sizeMm[2] ?? 0) / MM_PER_M : 0,
     },
     ...start,
-    scope: scopeOf(document, PART_SCOPES, foot.scope, (hand) => hand.feet !== undefined),
+    scope: scopeOf(
+      document,
+      scopesOn(made, foot.pick.row, PART_SCOPES),
+      foot.scope,
+      (hand) => hand.feet !== undefined,
+    ),
   };
 }
 

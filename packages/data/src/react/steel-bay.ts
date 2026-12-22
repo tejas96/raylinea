@@ -1,7 +1,8 @@
-import type { ScreenPoint } from '@raylinea/domain';
+import { type ScreenPoint, tentSideOf } from '@raylinea/domain';
 import { barCodeOf, dot3, flat3, minus3, pointOf, type V3 } from '@raylinea/domain/studio-kernel';
 import type { SteelPartsDrawn } from './steel-drawn';
 import { legsOf, type MarkedLeg } from './steel-legs-of';
+import type { SteelBay } from './steel-rows-moves-view';
 import type { SteelScreenOf } from './studio-pointing';
 
 /**
@@ -9,11 +10,6 @@ import type { SteelScreenOf } from './studio-pointing';
  * a row with no brace in it, seen on the screen between the two legs from foot to top. A tap there puts
  * a brace in that bay.
  */
-export interface SteelBay {
-  readonly table: number;
-  /** The bay's first line of legs, by its place along the row. */
-  readonly line: number;
-}
 
 const BRACES = new Set([barCodeOf('brace'), barCodeOf('cross'), barCodeOf('knee')]);
 /** A brace this near a line of legs is that line's, front to back: not in the bay beside it. */
@@ -30,7 +26,7 @@ function inside(at: ScreenPoint, corners: readonly ScreenPoint[]): boolean {
   return hit;
 }
 
-/** Whether a brace already stands between two legs of a table, along the row. */
+/** Whether a brace already stands between two legs of a table, along the row, on their own side. */
 function braced(
   made: SteelPartsDrawn,
   range: readonly [number, number],
@@ -40,7 +36,7 @@ function braced(
   const way = flat3(minus3(b.base, a.base));
   const long = dot3(minus3(b.base, a.base), way);
   for (let i = range[0]; i < range[1]; i++) {
-    if (!BRACES.has(made.bars.kind[i] as number)) continue;
+    if (!BRACES.has(made.bars.kind[i] as number) || made.bars.tentSide[i] !== a.side) continue;
     const from = pointOf(made.bars.from, i);
     const to = pointOf(made.bars.to, i);
     const middle: V3 = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, (from[2] + to[2]) / 2];
@@ -75,11 +71,13 @@ export function steelBayTapped(
   const seen = (p: V3) => screenOf(p[0], p[1], p[2]);
   for (let table = 0; table < made.rows.length; table++) {
     const row = made.rows[table];
-    if (row === undefined) continue;
+    // Where the frame's own plan places the braces, a hand's brace changes nothing.
+    if (row === undefined || !row.handLines) continue;
     for (const [a, b] of baysOf(made, row)) {
       const corners = [seen(a.base), seen(a.top), seen(b.top), seen(b.base)];
       if (corners.some((one) => one === null) || !inside(at, corners as ScreenPoint[])) continue;
-      return braced(made, row.bars, a, b) ? null : { table, line: a.line };
+      if (braced(made, row.bars, a, b)) return null;
+      return { table, line: a.line, side: tentSideOf(a.side) };
     }
   }
   return null;

@@ -21,7 +21,7 @@ import { useEffect, useMemo, useReducer, useState } from 'react';
 import { type DesignChange, panelsCommitOf } from './panels-commit';
 import { useSameData, useSameFields } from './same-data';
 import { useStableMoves } from './stable-moves';
-import type { HeatC } from './steel-acts-of';
+import type { HeatC } from './steel-acts-shown';
 import { openAmongOf, STANDING } from './steel-card-keys';
 import { rowsOnLines } from './steel-card-leads';
 import { changeOf, leadLinesOf } from './steel-change-of';
@@ -298,7 +298,7 @@ export function useSteelStep(input: SteelInput): {
     flash,
   });
   const drawn = useSteelStepDrawn({
-    ...{ here, answers: steels.drawn, cardShown, walks: walks.drawn, acts: hand.acts },
+    ...{ here, steels, cardShown, walks: walks.drawn, acts: hand.acts },
     ...{ taps: roofs.taps, split: hand.split, document, scene: input.scene, floor: floorDrawn },
     frame: cardShown ? lookedOf(card) : chosenOf(document, steel),
   });

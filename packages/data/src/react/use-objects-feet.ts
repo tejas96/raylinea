@@ -109,7 +109,7 @@ export function useObjectsFeet(input: {
     if (!steelChosen(base) || base.steel === undefined) return [now];
     return [{ key: 'was', ask: steelAskOf(base, base.steel, facts, latitude, formats) }, now];
   }, [here, thing, document, base, facts, latitude, formats]);
-  const { answers, fresh } = useSteelReads(reads, tries);
+  const { answers, fresh } = useSteelReads(reads, tries, false);
   const failed = (reads ?? []).some((read) => answers.get(read.key) === 'failed');
   const now = onThings(answers.get('now'));
   const was = reads?.length === 2 ? onThings(answers.get('was')) : { all: 0, hand: 0 };

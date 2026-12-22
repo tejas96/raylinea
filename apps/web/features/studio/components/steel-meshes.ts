@@ -2,6 +2,7 @@ import type { FloatList, SpotFamily, SteelPartsDrawn } from '@raylinea/data/reac
 import { MM_PER_M } from '@raylinea/domain';
 import { CLEAT_M } from '@raylinea/domain/studio-kernel';
 import {
+  Box3,
   BoxGeometry,
   type BufferGeometry,
   CylinderGeometry,
@@ -185,5 +186,17 @@ export function rowMiddlesOf(parts: SteelPartsDrawn): Vector3[] {
     const count = bars[1] - bars[0];
     for (let i = bars[0]; i < bars[1]; i++) middle.add(scene(parts.bars.from, i, from));
     return count > 0 ? middle.divideScalar(count) : middle;
+  });
+}
+
+/** The room each table's bars take in the scene, for whether the view holds any of it. */
+export function rowBoxesOf(parts: SteelPartsDrawn): Box3[] {
+  return parts.rows.map(({ bars }) => {
+    const box = new Box3();
+    for (let i = bars[0]; i < bars[1]; i++)
+      box
+        .expandByPoint(scene(parts.bars.from, i, from))
+        .expandByPoint(scene(parts.bars.to, i, from));
+    return box;
   });
 }

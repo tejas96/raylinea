@@ -23,6 +23,7 @@ const ROW = {
   /** The same number its mark opens, by the same name. */
   end: STEEL_ROW_NUMBER.end,
   purlins: /*i18n*/ { id: 'Purlins under each panel' },
+  bothSides: /*i18n*/ { id: '{first} and {second}' },
   braces: /*i18n*/ { id: 'Braces' },
   bracesNone: /*i18n*/ { id: 'None' },
   bracesRule: /*i18n*/ { id: 'Every third bay' },
@@ -170,6 +171,9 @@ export function studioSteelRowsWords(t: T) {
       apart: (count: number, apart: string) => t(ROW.apart, { count, apart }),
       end: t(ROW.end),
       purlins: t(ROW.purlins),
+      /** "2", or "2 and 3" where a tent's two sides differ. */
+      purlinsEach: (each: readonly number[]) =>
+        each.map(String).reduce((first, second) => t(ROW.bothSides, { first, second })),
       braces: t(ROW.braces),
       bracesWay: { none: t(ROW.bracesNone), rule: t(ROW.bracesRule), every: t(ROW.bracesEvery) },
       shield: t(ROW.shield),

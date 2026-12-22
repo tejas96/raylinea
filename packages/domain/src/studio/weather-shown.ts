@@ -1,5 +1,3 @@
-import { MM_PER_M } from '../format/measurement';
-
 /*
  * What the weather view of the Structure step works out from the facts of a place (`T-M05-005`): the
  * wind in km/h and the side it mostly comes from, the code's wind bands, the litres a wet day brings to
@@ -8,8 +6,10 @@ import { MM_PER_M } from '../format/measurement';
  */
 
 /** A metre a second, in km/h: the view says every wind in km/h, one unit on the screen. */
-export const KMH_PER_MS = 3.6;
+const KMH_PER_MS = 3.6;
 export const kmhOf = (ms: number): number => Math.round(ms * KMH_PER_MS);
+/** A wind typed or said in km/h, as a frame's limits keep it. */
+export const msOfKmh = (kmh: number): number => kmh / KMH_PER_MS;
 
 /** Two sources that agree on fewer of 100 hours than this: the wind's sides are not drawn. */
 export const WIND_AGREE_LEAST = 60;
@@ -98,8 +98,8 @@ export function codeWindBandsOf(
 export const codeWindKmhOf = (bands: readonly { readonly ms: readonly number[] }[]): number[] =>
   [...new Set(bands.flatMap((band) => band.ms).map(kmhOf))].sort((a, b) => a - b);
 
-/** Steel grows this share of its length for each degree it warms (IS 800: 12 millionths, 0.012 mm a metre). */
-export const STEEL_GROWS_PER_C = 12e-6;
+/** A metre of steel grows this many mm for each degree it warms (IS 800: 12 millionths of its length). */
+export const STEEL_GROWS_MM_A_METRE = 0.012;
 /** Metal in the summer sun stands this far over the air, °C (EN 1991-1-5). */
 export const SUN_ON_METAL_C = 30;
 
@@ -108,7 +108,7 @@ export const steelInSunC = (highC: number): number => highC + SUN_ON_METAL_C;
 
 /** How much a bar grows, mm, from the coldest night to steel in the summer sun. */
 export const barGrowthMm = (lengthM: number, lowC: number, highC: number): number =>
-  lengthM * MM_PER_M * STEEL_GROWS_PER_C * (steelInSunC(highC) - lowC);
+  lengthM * STEEL_GROWS_MM_A_METRE * (steelInSunC(highC) - lowC);
 
 /** A litre a millimetre on each square metre; the sum is said with two figures, as a person says it. */
 export function rainLitresOf(areaM2: number, mm: number): number {

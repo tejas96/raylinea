@@ -4,11 +4,13 @@ import {
   LINE_GAP_LEAST_M,
   type SteelPick,
   type SteelRowLines,
+  tentSideOf,
 } from '@raylinea/domain';
 import {
   barCodeOf,
   dot3,
   flat3,
+  KEEP_IN_M,
   legEndCode,
   legEndOf,
   length3,
@@ -39,8 +41,6 @@ const FRONT = legEndCode('front');
 const BACK = legEndCode('back');
 /** Two bars of one run overlap or stand this near; farther apart, a hole parts two runs. */
 const RUN_GAP_M = 0.05;
-/** A line keeps this far inside its run's bars, and a foot this far inside its rafter. */
-const KEEP_IN_M = 0.08;
 /** With no rafter to read, a foot slides at most this far either way. */
 const SLIDE_FREE_M = 0.3;
 
@@ -137,7 +137,7 @@ export function tableAxisOf(made: SteelMade, table: number): TableAxis | null {
   const deep = Math.max(0, ...legs.map((leg) => dot3(minus3(leg.base, origin), across)));
   const axis = {
     table,
-    laid: { row: lead, lines: row.lines, ids: row.ids },
+    laid: { row: lead, lines: row.lines, ids: row.ids, stubbed: row.stubbed },
     origin,
     along,
     up,
@@ -166,7 +166,7 @@ export function pickedLeg(made: SteelMade, pick: SteelPick) {
     return null;
   const bar = steelPartAt(made, pick);
   if (bar === null) return null;
-  const side = made.bars.tentSide[bar] ?? 0;
+  const side = tentSideOf(made.bars.tentSide[bar]);
   return { bar, line: pick.line, end: pick.end, mid: pick.mid, side };
 }
 
@@ -251,7 +251,7 @@ export function legPullOf(
   const low = Math.max(run[0] + KEEP_IN_M, (prev ?? -Infinity) + LINE_GAP_LEAST_M);
   const high = Math.min(run[1] - KEEP_IN_M, (next ?? Infinity) - LINE_GAP_LEAST_M);
   return {
-    ...{ table: axis.table, line: leg.line, end: leg.end, mid: leg.mid },
+    ...{ table: axis.table, line: leg.line, end: leg.end, mid: leg.mid, side: leg.side },
     along: axis.along,
     up,
     flat: flatOf(up),

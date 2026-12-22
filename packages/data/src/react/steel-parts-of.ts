@@ -18,7 +18,6 @@ import {
   type SteelAnswer,
   type SteelMade,
   type SteelSpotKind,
-  spotKindOf,
 } from '@raylinea/domain/studio-kernel';
 import { sleeveSize, washerSize } from './steel-joint-sizes';
 import type { SteelPartLine, SteelPartsGroup, SteelPartsView } from './steel-views-view';
@@ -164,22 +163,11 @@ function madeLines({ made, list }: Answered, lines: Lines) {
   lines.add('beam_joint', null, null);
 }
 
-/** The small parts by their size, counted by their kind and size key first: each size is written once. */
-function spotLines(made: SteelMade, concrete: string, lines: Lines) {
-  const counted = new Map<number, Map<number, number>>();
-  for (let i = 0; i < made.spots.count; i++) {
-    const code = made.spots.kind[i] as number;
-    const byKey = counted.get(code) ?? new Map<number, number>();
-    counted.set(code, byKey);
-    const key = made.spots.key[i] as number;
-    byKey.set(key, (byKey.get(key) ?? 0) + 1);
-  }
-  for (const [code, byKey] of counted) {
-    const kind = spotKindOf(code);
-    const part = kind === null || SPOT_LENGTHS.has(kind) ? null : SPOT_PART[kind];
-    if (kind === null || part === null) continue;
-    for (const [key, n] of byKey)
-      lines.add(partOf(kind, key, part), spotSize(made, key, kind, concrete), n);
+/** The small parts by their size, as the list counts them by kind and key. */
+function spotLines({ made, list }: Answered, concrete: string, lines: Lines) {
+  for (const { kind, key, n } of list.spots) {
+    const part = SPOT_LENGTHS.has(kind) ? null : SPOT_PART[kind];
+    if (part !== null) lines.add(partOf(kind, key, part), spotSize(made, key, kind, concrete), n);
   }
 }
 
@@ -263,7 +251,7 @@ function partLines(answer: Answered, said: PartsSaid) {
   const { concrete } = said;
   const lines = linesOf();
   madeLines(answer, lines);
-  spotLines(answer.made, concrete, lines);
+  spotLines(answer, concrete, lines);
   makerLines(answer, lines);
   listedLines(answer, said, lines);
   buyLines(answer, lines);

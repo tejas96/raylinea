@@ -6,26 +6,21 @@ import { panelsOf, rowsMoved } from './panels-edit';
 import type { RoofMaterial } from './roof-material';
 import { roofMaterialPicked } from './roof-material-set';
 import {
-  type LegEnd,
-  type PartId,
   type PergolaRain,
   STEEL_FLOORS_MAX,
   STEEL_MAKER,
   STEEL_PERGOLA_SPAN_M,
   type SteelFloor,
-  type SteelHand,
   type SteelLand,
-  type SteelSize,
   type StudioSteel,
 } from './steel';
-import { handWasOf, steelRelaid } from './steel-edit';
-import { handWithLines } from './steel-edit-lines';
+import { steelRelaid } from './steel-edit';
 
 /**
  * What a person answers in the Structure step before and after its yes (`T-M05-005`): the facts of a
- * roof's floor and of the ground round the house, a panel's clamp range from its manual, and a beam
- * over a thing a leg cannot stand on. Each is one change of the design, one Undo step. An answer given before any steel is chosen
- * is kept in a steel with no frame and no row yet, so the yes later finds it.
+ * roof's floor and of the ground round the house, and a panel's clamp range from its
+ * manual. Each is one change of the design, one Undo step. An answer given before any steel is chosen is
+ * kept in a steel with no frame and no row yet, so the yes later finds it.
  */
 
 /** What a person says of a floor: each fact, or `null` to take it back. */
@@ -147,43 +142,6 @@ export function panelFrameSaid(
       : kind,
   );
   return { ...document, panels: { ...panels, kinds } };
-}
-
-/**
- * *Put a beam over it*: the two legs beside a leg that has no free place carry a beam
- * from one to the other over the thing. The row's lines are written down first, so the beam stays on
- * its legs whatever the row does later. The same design where there is nothing to do (the row gone, no
- * line on a side, that beam there already); `null` only past the row's lines or ids.
- */
-export function steelBeamPut(
-  document: StudioDocument,
-  row: string,
-  lines: readonly number[],
-  line: number,
-  end: LegEnd,
-  size: SteelSize,
-): StudioDocument | null {
-  const steel = document.steel;
-  const own = steel?.rows.find((one) => one.row === row);
-  const panels = document.panels?.rows.find((one) => one.id === row);
-  if (steel === undefined || own === undefined || panels === undefined) return document;
-  const hand = handWithLines(own.hand, handWasOf(panels), lines);
-  if (hand === null) return lines.length === 0 ? document : null;
-  const ids = hand.lines?.map((one) => one.id) ?? [];
-  const from: PartId | undefined = ids[line - 1];
-  const to: PartId | undefined = ids[line + 1];
-  if (from === undefined || to === undefined) return document;
-  const beams = hand.beams ?? [];
-  if (beams.some((beam) => beam.from === from && beam.to === to && beam.end === end))
-    return document;
-  const next: SteelHand = { ...hand, beams: [...beams, { from, to, end, size }] };
-  return {
-    ...document,
-    steel: {
-      ...steel,
-      rows: steel.rows.map((one) => (one === own ? { ...one, hand: next } : one)),
-    },
-  };
 }
 
 /** What a person sets of a pergola: its posts apart at most, and how rain goes. */

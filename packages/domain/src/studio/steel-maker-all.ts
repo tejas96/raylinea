@@ -196,6 +196,7 @@ export function steelMadeOf(
       spots: [start.spots, end.spots],
       lines: table.lines,
       ids: table.ids,
+      stubbed: table.stubbed,
       spans: table.spans,
       legs: table.legs,
       handLines: table.handLines,

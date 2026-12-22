@@ -7,6 +7,7 @@ import type {
   ObjectKind,
   PergolaRain,
   ReadyAsk,
+  RoofLineKey,
   RoofMaterial,
   RoofName,
   SightAt,
@@ -47,7 +48,7 @@ export type { SteelShown } from './steel-sizes-view';
 /** A question's sheet. */
 export interface SteelAskView {
   readonly ask: ReadyAsk;
-  readonly line: string;
+  readonly line: RoofLineKey;
   readonly material: RoofMaterial;
   readonly roof: RoofName | null;
   /** What was said of the roof's floor so far. */
@@ -113,12 +114,10 @@ export interface SteelThingsStuck {
   /** The other things the legs stand on, each once, in the order the rows meet them. */
   readonly also: readonly FeetThingNamed[];
   readonly beam: boolean;
-  /**
-   * Where its name stands on the 3D, the ground the camera frames round it and the floor it stands
-   * on; `null`: not found.
-   */
+  /** The first three things the legs stand on, each once, and where its name stands on the 3D. */
+  readonly names: readonly (FeetThingNamed & { readonly at: ModelPoint })[];
+  /** The first thing: the ground the camera frames round it and the floor it stands on; `null`: not found. */
   readonly look: {
-    readonly at: ModelPoint;
     readonly box: GroundBox;
     readonly upM: number;
   } | null;
@@ -148,13 +147,13 @@ export interface SteelRibsView {
 }
 
 export interface SteelRoofMoves {
-  readonly pickOn: (line: string, ready: CardFrame) => void;
-  readonly openLine: (line: string | null) => void;
-  readonly openAsk: (line: string, ask: ReadyAsk) => void;
+  readonly pickOn: (line: RoofLineKey, ready: CardFrame) => void;
+  readonly openLine: (line: RoofLineKey | null) => void;
+  readonly openAsk: (line: RoofLineKey, ask: ReadyAsk) => void;
   /** An answer of the open question, said of every roof of its line: one Undo step. */
   readonly answer: (said: FloorSaid) => void;
   /** An answer given on the card itself (a cable frame's pull, the weights), for a line by its key. */
-  readonly sayOn: (line: string, said: FloorSaid) => void;
+  readonly sayOn: (line: RoofLineKey, said: FloorSaid) => void;
   readonly like: (material: RoofMaterial) => void;
   /**
    * The beams' spacing, one Undo step: the first beam and their run stay as tapped, else they run along
@@ -167,7 +166,7 @@ export interface SteelRoofMoves {
   /** *I have a lab paper*: its number, and the roof read as fibre cement. */
   readonly labPaper: (number: string) => void;
   /** *Plan a new metal sheet*: the roof becomes one in this design. */
-  readonly newSheet: (line: string) => void;
+  readonly newSheet: (line: RoofLineKey) => void;
   readonly openMaker: (ready: SteelMakerFrame) => void;
   readonly addMaker: (typed: MakerTyped) => void;
   /** The company's frames read again, after they could not be read. */

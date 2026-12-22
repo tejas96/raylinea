@@ -7,7 +7,7 @@ import type {
   WeatherScreen,
 } from '@raylinea/data/react';
 import {
-  STEEL_GROWS_PER_C,
+  STEEL_GROWS_MM_A_METRE,
   SUN_ON_METAL_C,
   WEATHER_CYCLONE_REACH_KM,
   WEATHER_CYCLONES_SINCE_YEAR,
@@ -25,10 +25,6 @@ import {
   speed,
   windSpeeds,
 } from './weather-units';
-
-const MM_A_METRE = 1_000;
-/** What a metre of steel grows for each degree, mm: the domain's share of its length, per metre. */
-const GROWS_MM_A_METRE = STEEL_GROWS_PER_C * MM_A_METRE;
 
 /**
  * What the caption over the chips says for each chip (`W01`–`W07`): one title, a short line or two,
@@ -259,7 +255,7 @@ function heatSaid(say: Say, screen: WeatherScreen): WeatherCaption {
       said.source,
       value.station,
       km(say, value.km),
-      say.format.withUnit(GROWS_MM_A_METRE, 'mm', { maximumFractionDigits: 3 }),
+      say.format.withUnit(STEEL_GROWS_MM_A_METRE, 'mm', { maximumFractionDigits: 3 }),
     ),
     said,
   });

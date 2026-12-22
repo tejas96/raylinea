@@ -5,6 +5,7 @@ import type {
   ReadyNone,
   ReadyOff,
   ReadyWord,
+  RoofLineKey,
   RoofMaterial,
   RoofName,
   SteelCardNote,
@@ -92,7 +93,7 @@ export interface SteelLineRoofs {
 
 /** One kind of roof on the card: its picked frame and that frame's numbers. */
 export interface SteelCardLine extends SteelLineRoofs, SteelTileFigures {
-  readonly key: string;
+  readonly key: RoofLineKey;
   readonly panels: number;
   readonly picked: CardFrame | null;
   /**
@@ -113,7 +114,7 @@ export interface SteelCardLine extends SteelLineRoofs, SteelTileFigures {
 
 /** The question the card puts first, the most serious one of every line. */
 export interface SteelCardAsk {
-  readonly line: string;
+  readonly line: RoofLineKey;
   readonly ask: ReadyAsk;
   /** The yes waits for it; else the steel stands on a start value until it is answered. */
   readonly waits: boolean;
@@ -143,7 +144,7 @@ export interface SteelKitView {
    */
   readonly read: ReadKind;
   readonly floor: SteelFloor | null;
-  readonly line: string;
+  readonly line: RoofLineKey;
   /**
    * What the maker's table counts on this line's rows alone (`R16`, `R17`, `kitCountedOf`); `null` until
    * its steel is in.

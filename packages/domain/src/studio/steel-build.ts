@@ -85,9 +85,10 @@ export const STEEL_BUILD_JOINTS: Readonly<Record<SteelBuildStep, readonly SteelJ
 
 /**
  * What a step tightens, as its words name it: a joint's bolts — `anchor` is the nut on a J-bolt cast
- * in its block — or an anchor set in the slab under a plate, tightened to its own maker's torque.
+ * in its block — or an anchor set in the slab under a plate, tightened to its own maker's torque; and
+ * the two sides of a leg's cleat plate, where each takes a bolt of its own.
  */
-export type SteelBuildTight = SteelJoint | 'slab_anchor';
+export type SteelBuildTight = SteelJoint | 'slab_anchor' | 'cleat_leg' | 'cleat_rafter';
 
 /** The open sections a purlin lies with its open side up the slope: channels, Z and angle. */
 const OPEN_UP_SLOPE: readonly SteelShape[] = ['c', 'u', 'z', 'angle'];

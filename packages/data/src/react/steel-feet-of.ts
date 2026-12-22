@@ -34,13 +34,34 @@ function boxAround(at: ModelPoint, reachM: number): GroundBox {
   return { west: at.east - r, east: at.east + r, south: at.north - r, north: at.north + r };
 }
 
-/** Where the first stuck leg looks: over the thing it stands on, by its top; else at the leg's foot. */
+/** At most this many things are named on the 3D: more names would hide the roof. */
+const NAMED_MOST = 3;
+
+/** The first things the legs stand on, each once, by its own id; a joint or an edge by what it is. */
+function namesOf(
+  answer: SteelAnswer,
+  stuck: readonly { readonly table: Table; readonly note: Stuck }[],
+  document: StudioDocument | null,
+): SteelThingsStuck['names'] {
+  const names = new Map<string, SteelThingsStuck['names'][number]>();
+  for (const { table, note } of stuck) {
+    if (names.size === NAMED_MOST) break;
+    const thing = STEEL_CLASH_SAID[note.why];
+    const key = note.thing ?? thing;
+    if (names.has(key)) continue;
+    const { at, named } = lookOf(answer, table, note, document);
+    if (at !== null) names.set(key, { thing, named, at });
+  }
+  return [...names.values()];
+}
+
+/** Where a stuck leg looks: over the thing it stands on, by its top; else at the leg's foot. */
 function lookOf(
   answer: SteelAnswer,
   table: Table,
   note: Stuck,
   document: StudioDocument | null,
-): { look: SteelThingsStuck['look']; named: ObjectKind | null } {
+): { look: SteelThingsStuck['look']; named: ObjectKind | null; at: ModelPoint | null } {
   const leg = legsOf(answer.made, table).find(
     (one) => one.line === note.line && one.end === note.end && one.side === (note.side ?? 0),
   );
@@ -49,11 +70,11 @@ function lookOf(
       ? undefined
       : objectsOf(document).find((one) => one.id === note.thing);
   const named = thing === undefined ? null : objectKindOf(thing.kind);
-  if (leg === undefined) return { look: null, named };
+  if (leg === undefined) return { look: null, named, at: null };
   const [east, north, up] = leg.floor;
   if (thing === undefined) {
     const at = { east, north, up };
-    return { look: { at, box: boxAround(at, 0), upM: up }, named };
+    return { look: { box: boxAround(at, 0), upM: up }, named, at };
   }
   const at = { ...thing.at, up: up + thing.height.metres };
   const reach = Math.max(thing.width.metres, thing.depth.metres);
@@ -65,7 +86,7 @@ function lookOf(
     south: Math.min(box.south, north - 1),
     north: Math.max(box.north, north + 1),
   };
-  return { look: { at, box: held, upM: up }, named };
+  return { look: { box: held, upM: up }, named, at };
 }
 
 /** Each thing the legs stand on, once, in their order: by its kind, and an object by its own kind. */
@@ -100,6 +121,8 @@ export function steelFeetOf(
   const [firstMoved] = moved;
   const [firstStuck] = stuck;
   if (answer === null) return null;
+  const first =
+    firstStuck === undefined ? null : lookOf(answer, firstStuck.table, firstStuck.note, document);
   const movedOff: SteelThingsMoved | null =
     firstMoved === undefined
       ? null
@@ -109,7 +132,7 @@ export function steelFeetOf(
           byM: Math.abs(firstMoved.by),
         };
   const stuckOn: SteelThingsStuck | null =
-    firstStuck === undefined
+    firstStuck === undefined || first === null
       ? null
       : {
           legs: stuck.reduce((sum, { note }) => sum + note.legs, 0),
@@ -119,7 +142,9 @@ export function steelFeetOf(
             document,
           ).slice(1),
           beam: firstStuck.beam,
-          ...lookOf(answer, firstStuck.table, firstStuck.note, document),
+          look: first.look,
+          named: first.named,
+          names: namesOf(answer, stuck, document),
         };
   if (movedOff !== null) return { moved: movedOff, stuck: stuckOn };
   return stuckOn === null ? null : { moved: null, stuck: stuckOn };

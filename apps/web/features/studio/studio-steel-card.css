@@ -36,9 +36,9 @@
   box-shadow: inset 0 0 0 var(--hg-studio-line) var(--line-soft);
   color: var(--text-primary);
   text-align: start;
-  transition: box-shadow var(--dur-fast) var(--ease-standard);
 }
 
+/* The pick's ring moves at once: a ring that fades while the steel is worked out shows two picks. */
 .hg-steel-tile[aria-checked="true"] {
   box-shadow: inset 0 0 0 var(--sp-0-5) var(--accent);
 }

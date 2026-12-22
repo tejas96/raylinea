@@ -190,6 +190,11 @@ export interface SiteReaders {
   readonly street: SiteStreetReader;
   readonly panels: SitePanelsReader;
   readonly steel: SiteSteelReader;
+  /**
+   * The panel rows a person sees now, by id, the nearest first, at most `most` of them: on a big site
+   * their steel is made before the rest. A host with no 3D has none to give.
+   */
+  readonly rowsInSight?: (most: number) => readonly string[];
   readonly walks: SiteWalksReader;
   /** The device the readers run on: a small one works Sunlight on the roofs alone (S2.6). */
   readonly device: DeviceHints;

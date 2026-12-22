@@ -1,5 +1,6 @@
 import type {
   CardFrame,
+  RoofLineKey,
   SteelCardNote,
   SteelFrameNamed,
   SteelNoteAnswer,
@@ -132,9 +133,9 @@ export interface SteelMoves {
   /** The card: *Choose steel*, or the steel's name on the bar. */
   readonly openCard: () => void;
   /** A frame picked on a line of the card, by the line's key. */
-  readonly pick: (line: string, ready: CardFrame) => void;
+  readonly pick: (line: RoofLineKey, ready: CardFrame) => void;
   /** A company frame's tile picked on a line of the card: the frame's row id (`A1`, `E20`). */
-  readonly pickOwn: (line: string, own: string) => void;
+  readonly pickOwn: (line: RoofLineKey, own: string) => void;
   /** *Use this steel*: one Undo step. */
   readonly use: () => void;
   /** × on the card: with no steel, the design goes on without it, and nothing is saved. */

@@ -104,12 +104,11 @@ export const SAID_LINE = {
   gridWide: /*i18n*/ { id: 'supports stand {m} apart, more than the rail maker’s spacing' },
   hangLong: /*i18n*/ { id: 'a rail’s end hangs {m} past its last support' },
   noRib: /*i18n*/ {
-    id: '{points, plural, one {# clamp point has no rib in the panel’s range} other {# clamp points have no rib in the panel’s range}}',
+    id: '{points, plural, one {# clamp point has no rib in the panel’s range: these rows take rails} other {# clamp points have no rib in the panel’s range: these rows take rails}}',
   },
   crossOpening: /*i18n*/ { id: 'a cable line would cross a hatch or a skylight' },
   crossDrain: /*i18n*/ { id: 'a cable line would cross a drain' },
   blockMargin: /*i18n*/ { id: 'the block stands {m} from an edge, nearer than the kit’s margin' },
-  railsInstead: /*i18n*/ { id: 'a clamp point found no rib: these rows take rails' },
 } as const;
 
 /** Row numbers joined as the reader lists them: "3, 5 and 8". */
@@ -235,10 +234,8 @@ function plainLine(t: T, say: SteelMakerSaid, m: string): TranslatedText {
       return t(say.why === 'drain' ? SAID_LINE.crossDrain : SAID_LINE.crossOpening);
     case 'block_margin':
       return t(SAID_LINE.blockMargin, { m });
-    case 'stub_off':
-      return t(SAID_LINE.stubOff);
     default:
-      return t(SAID_LINE.railsInstead);
+      return t(SAID_LINE.stubOff);
   }
 }
 

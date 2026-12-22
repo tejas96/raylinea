@@ -186,7 +186,7 @@ msgstr "{at} · {name}"
 #. js-lingui-explicit-id
 #: src/copy/my-day.ts:16
 #: src/copy/owner-dashboard.ts:15
-#: src/copy/studio-steel-views.ts:120
+#: src/copy/studio-steel-views.ts:130
 msgid "{at} of {of}"
 msgstr "{at} of {of}"
 
@@ -221,17 +221,17 @@ msgid "{before} and {after} between legs"
 msgstr "{before} and {after} between legs"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:134
+#: src/copy/studio-steel-views.ts:137
 msgid "{bolt}, each over its crush sleeve"
 msgstr "{bolt}, each over its crush sleeve"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:73
+#: src/copy/studio-steel-rows.ts:74
 msgid "{bolt}, through the plate and the leg"
 msgstr "{bolt}, through the plate and the leg"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:74
+#: src/copy/studio-steel-rows.ts:75
 msgid "{bolt}, through the plate and the rafter"
 msgstr "{bolt}, through the plate and the rafter"
 
@@ -518,13 +518,12 @@ msgid "{count, plural, one {# block puts {kg} on the roof} other {# blocks put {
 msgstr "{count, plural, one {# block puts {kg} on the roof} other {# blocks put {kg} on the roof}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:96
+#: src/copy/studio-steel-rows.ts:97
 msgid "{count, plural, one {# block, {kg} on the roof} other {# blocks, {kg} on the roof}}"
 msgstr "{count, plural, one {# block, {kg} on the roof} other {# blocks, {kg} on the roof}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-sizes.ts:27
-#: src/copy/studio-steel-views.ts:127
 msgid "{count, plural, one {# bolt {bolt}} other {# bolts {bolt}}}"
 msgstr "{count, plural, one {# bolt {bolt}} other {# bolts {bolt}}}"
 
@@ -562,11 +561,6 @@ msgstr "{count, plural, one {# clamp point has no rib in the panel’s range. It
 #: src/copy/lead-inbox-acts.ts:37
 msgid "{count, plural, one {# couldn't be given — it stays, with the reason} other {# couldn't be given — they stay, with the reason}}"
 msgstr "{count, plural, one {# couldn't be given — it stays, with the reason} other {# couldn't be given — they stay, with the reason}}"
-
-#. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:131
-msgid "{count, plural, one {# crush sleeve {size}} other {# crush sleeves {size}}}"
-msgstr "{count, plural, one {# crush sleeve {size}} other {# crush sleeves {size}}}"
 
 #. js-lingui-explicit-id
 #: src/copy/notifications.ts:141
@@ -654,7 +648,7 @@ msgid "{count, plural, one {# follow-up due} other {# follow-ups due}}"
 msgstr "{count, plural, one {# follow-up due} other {# follow-ups due}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:99
+#: src/copy/studio-steel-rows.ts:100
 msgid "{count, plural, one {# foot on bolts, legs {longer} longer} other {# feet on bolts, legs {longer} longer}}"
 msgstr "{count, plural, one {# foot on bolts, legs {longer} longer} other {# feet on bolts, legs {longer} longer}}"
 
@@ -946,7 +940,6 @@ msgstr "{count, plural, one {# panel, {kwp} kWp} other {# panels, {kwp} kWp}}"
 #: src/copy/studio-steel-frames.ts:42
 #: src/copy/studio-steel-roofs.ts:156
 #: src/copy/studio-steel-rows.ts:19
-#: src/copy/studio-steel-views.ts:141
 msgid "{count, plural, one {# panel} other {# panels}}"
 msgstr "{count, plural, one {# panel} other {# panels}}"
 
@@ -1113,7 +1106,7 @@ msgid "{count, plural, one {# roof} other {# roofs}} · {area} of roof"
 msgstr "{count, plural, one {# roof} other {# roofs}} · {area} of roof"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:116
+#: src/copy/studio-steel-rows.ts:117
 msgid "{count, plural, one {# row and its numbers} other {# rows and their numbers}}"
 msgstr "{count, plural, one {# row and its numbers} other {# rows and their numbers}}"
 
@@ -1187,11 +1180,6 @@ msgstr "{count, plural, one {# sign-off requested} other {# sign-offs requested}
 #: src/copy/proposal-document-pages.ts:75
 msgid "{count, plural, one {# solar panel} other {# solar panels}} and the inverter"
 msgstr "{count, plural, one {# solar panel} other {# solar panels}} and the inverter"
-
-#. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:128
-msgid "{count, plural, one {# square plate washer {size}} other {# square plate washers {size}}}"
-msgstr "{count, plural, one {# square plate washer {size}} other {# square plate washers {size}}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-engineer.ts:35
@@ -1320,17 +1308,12 @@ msgid "{count, plural, one {bar of {bar}} other {bars of {bar}}}"
 msgstr "{count, plural, one {bar of {bar}} other {bars of {bar}}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:138
+#: src/copy/studio-steel-views.ts:141
 msgid "{count, plural, one {Before the zinc: # tube leg takes a {mm} vent and drain hole through both walls, near its plate.} other {Before the zinc: # tube legs each take a {mm} vent and drain hole through both walls, near the plate.}}"
 msgstr "{count, plural, one {Before the zinc: # tube leg takes a {mm} vent and drain hole through both walls, near its plate.} other {Before the zinc: # tube legs each take a {mm} vent and drain hole through both walls, near the plate.}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walks.ts:69
-msgid "{count, plural, one {Brings # more panel in reach} other {Brings the other # panels in reach}}"
-msgstr "{count, plural, one {Brings # more panel in reach} other {Brings the other # panels in reach}}"
-
-#. js-lingui-explicit-id
-#: src/copy/studio-steel-card.ts:41
+#: src/copy/studio-steel-card.ts:45
 msgid "{count, plural, one {Change {from} to # leg} other {Change {from} to # legs}}"
 msgstr "{count, plural, one {Change {from} to # leg} other {Change {from} to # legs}}"
 
@@ -1410,7 +1393,7 @@ msgid "{count, plural, one {item} other {items}}"
 msgstr "{count, plural, one {item} other {items}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:133
+#: src/copy/studio-steel-rows.ts:134
 msgid "{count, plural, one {Keep the # row I changed} other {Keep the # rows I changed}}"
 msgstr "{count, plural, one {Keep the # row I changed} other {Keep the # rows I changed}}"
 
@@ -1556,6 +1539,11 @@ msgid "{count, plural, one {Price book · # version} other {Price book · # vers
 msgstr "{count, plural, one {Price book · # version} other {Price book · # versions}}"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-steel-walks.ts:69
+msgid "{count, plural, one {Raised grating: brings # more panel in reach} other {Raised grating: brings the other # panels in reach}}"
+msgstr "{count, plural, one {Raised grating: brings # more panel in reach} other {Raised grating: brings the other # panels in reach}}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-follow.ts:47
 msgid "{count, plural, one {Row {row} now has # panel} other {Row {row} now has # panels}}"
 msgstr "{count, plural, one {Row {row} now has # panel} other {Row {row} now has # panels}}"
@@ -1628,12 +1616,12 @@ msgid "{count, plural, one {Steel for # panel} other {Steel for # panels}}"
 msgstr "{count, plural, one {Steel for # panel} other {Steel for # panels}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:122
+#: src/copy/studio-steel-rows.ts:123
 msgid "{count, plural, one {Take back # row you changed?} other {Take back # rows you changed?}}"
 msgstr "{count, plural, one {Take back # row you changed?} other {Take back # rows you changed?}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-card.ts:50
+#: src/copy/studio-steel-card.ts:54
 msgid "{count, plural, one {Take back # row} other {Take back # rows}}"
 msgstr "{count, plural, one {Take back # row} other {Take back # rows}}"
 
@@ -1678,7 +1666,7 @@ msgid "{count, plural, one {This roof has room for # more panel.} other {This ro
 msgstr "{count, plural, one {This roof has room for # more panel.} other {This roof has room for # more panels.}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:84
+#: src/copy/studio-steel-rows.ts:85
 msgid "{count, plural, one {Tied blocks also take # bar glued into the slab; the engineer sets it.} other {Tied blocks also take # bars glued into the slab; the engineer sets them.}}"
 msgstr "{count, plural, one {Tied blocks also take # bar glued into the slab; the engineer sets it.} other {Tied blocks also take # bars glued into the slab; the engineer sets them.}}"
 
@@ -2138,7 +2126,7 @@ msgid "{energy} kWh a year · payback {years} years"
 msgstr "{energy} kWh a year · payback {years} years"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-card.ts:16
+#: src/copy/studio-steel-card.ts:17
 msgid "{fact, select, district {The site has no district, so its code wind is not known} wind {The code wind here is not known} other {Cyclones near here are not known}}. Block feet start plain."
 msgstr "{fact, select, district {The site has no district, so its code wind is not known} wind {The code wind here is not known} other {Cyclones near here are not known}}. Block feet start plain."
 
@@ -2253,6 +2241,7 @@ msgstr "{first} {second}"
 #: src/copy/catalog-add-item.ts:59
 #: src/copy/list-join.ts:12
 #: src/copy/list-of.ts:8
+#: src/copy/studio-steel-rows.ts:26
 #: src/copy/studio-sun.ts:52
 msgid "{first} and {second}"
 msgstr "{first} and {second}"
@@ -2458,17 +2447,17 @@ msgid "{found} of {rows} rows match “{query}”"
 msgstr "{found} of {rows} rows match “{query}”"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:158
+#: src/copy/studio-steel-views.ts:160
 msgid "{free} free"
 msgstr "{free} free"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:153
+#: src/copy/studio-steel-views.ts:155
 msgid "{free} free to the lowest steel. Tap the floor to walk, pull to look round."
 msgstr "{free} free to the lowest steel. Tap the floor to walk, pull to look round."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:156
+#: src/copy/studio-steel-views.ts:158
 msgid "{free} free. Tap the floor to walk."
 msgstr "{free} free. Tap the floor to walk."
 
@@ -2591,7 +2580,7 @@ msgid "{job} · {name}’s crew"
 msgstr "{job} · {name}’s crew"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:57
+#: src/copy/studio-steel-rows.ts:58
 msgid "{joint}, {count, plural, one {# bolt} other {# bolts}}"
 msgstr "{joint}, {count, plural, one {# bolt} other {# bolts}}"
 
@@ -2927,7 +2916,7 @@ msgid "{line} · valid for {days, plural, one {# day} other {# days}}"
 msgstr "{line} · valid for {days, plural, one {# day} other {# days}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:120
+#: src/copy/studio-steel-rows.ts:121
 msgid "{line}, changed by you"
 msgstr "{line}, changed by you"
 
@@ -3993,7 +3982,7 @@ msgid "{panels, plural, one {{inStrip} of # panel in an edge strip} other {{inSt
 msgstr "{panels, plural, one {{inStrip} of # panel in an edge strip} other {{inStrip} of # panels in an edge strip}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:119
+#: src/copy/studio-steel-rows.ts:120
 msgid "{panels, plural, one {# panel} other {# panels}}, {holds}"
 msgstr "{panels, plural, one {# panel} other {# panels}}, {holds}"
 
@@ -4235,8 +4224,8 @@ msgstr "{plans}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-said.ts:106
-msgid "{points, plural, one {# clamp point has no rib in the panel’s range} other {# clamp points have no rib in the panel’s range}}"
-msgstr "{points, plural, one {# clamp point has no rib in the panel’s range} other {# clamp points have no rib in the panel’s range}}"
+msgid "{points, plural, one {# clamp point has no rib in the panel’s range: these rows take rails} other {# clamp points have no rib in the panel’s range: these rows take rails}}"
+msgstr "{points, plural, one {# clamp point has no rib in the panel’s range: these rows take rails} other {# clamp points have no rib in the panel’s range: these rows take rails}}"
 
 #. js-lingui-explicit-id
 #: src/copy/shell.ts:40
@@ -4374,6 +4363,11 @@ msgstr "{roof} · {shade}"
 #: src/copy/studio-panels-card.ts:79
 msgid "{roof} · {side}"
 msgstr "{roof} · {side}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-card.ts:40
+msgid "{roof} · Change the steel?"
+msgstr "{roof} · Change the steel?"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-sheet.ts:72
@@ -4581,7 +4575,7 @@ msgid "{sharpness} · place not read"
 msgstr "{sharpness} · place not read"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:79
+#: src/copy/studio-steel-rows.ts:80
 msgid "{sheet, select, other {Feet}}"
 msgstr "{sheet, select, other {Feet}}"
 
@@ -5279,7 +5273,7 @@ msgid "−{kg} of steel"
 msgstr "−{kg} of steel"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:145
+#: src/copy/studio-steel-rows.ts:146
 #: src/copy/studio-steel-sheets.ts:115
 msgid "1 in {n}"
 msgstr "1 in {n}"
@@ -5464,7 +5458,7 @@ msgid "A call task for the lead’s owner, due when you say."
 msgstr "A call task for the lead’s owner, due when you say."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:107
+#: src/copy/studio-steel-rows.ts:108
 msgid "A cap cast on the column stub, its J-bolts in it. An engineer checks the stub’s bars."
 msgstr "A cap cast on the column stub, its J-bolts in it. An engineer checks the stub’s bars."
 
@@ -5497,11 +5491,6 @@ msgstr "A charge failed"
 #: src/copy/company-signup.ts:155
 msgid "A city is needed — it is where your company is based."
 msgstr "A city is needed — it is where your company is based."
-
-#. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:112
-msgid "a clamp point found no rib: these rows take rails"
-msgstr "a clamp point found no rib: these rows take rails"
 
 #. js-lingui-explicit-id
 #: src/copy/project-sheets.ts:36
@@ -5575,7 +5564,7 @@ msgid "A draft for {name}"
 msgstr "A draft for {name}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:164
+#: src/copy/studio-steel-views.ts:166
 msgid "A draft. An engineer signs first."
 msgstr "A draft. An engineer signs first."
 
@@ -5995,7 +5984,7 @@ msgid "a rail’s end hangs {m} past its last support"
 msgstr "a rail’s end hangs {m} past its last support"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:104
+#: src/copy/studio-steel-rows.ts:105
 msgid "A raised block on the slab, {above} over the soil, the plate in the dry. No bolt goes through the garden’s waterproofing."
 msgstr "A raised block on the slab, {above} over the soil, the plate in the dry. No bolt goes through the garden’s waterproofing."
 
@@ -7158,7 +7147,7 @@ msgid "All {count} invoices"
 msgstr "All {count} invoices"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:121
+#: src/copy/studio-steel-rows.ts:122
 msgid "All automatic…"
 msgstr "All automatic…"
 
@@ -7249,7 +7238,7 @@ msgid "All rows: {count, number}"
 msgstr "All rows: {count, number}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:115
+#: src/copy/studio-steel-rows.ts:116
 msgid "All steel"
 msgstr "All steel"
 
@@ -7319,7 +7308,7 @@ msgid "Already paid — stays as it is"
 msgstr "Already paid — stays as it is"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-card.ts:48
+#: src/copy/studio-steel-card.ts:52
 msgid "Already the fewest legs"
 msgstr "Already the fewest legs"
 
@@ -7489,7 +7478,7 @@ msgid "An off-grid system needs a battery"
 msgstr "An off-grid system needs a battery"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:52
+#: src/copy/studio-steel-rows.ts:53
 msgid "Anchor into the floor"
 msgstr "Anchor into the floor"
 
@@ -7505,7 +7494,7 @@ msgid "Angle"
 msgstr "Angle"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:47
+#: src/copy/studio-steel-rows.ts:48
 msgid "Angle cleat, rafter to purlin"
 msgstr "Angle cleat, rafter to purlin"
 
@@ -7745,9 +7734,14 @@ msgid "As it was"
 msgstr "As it was"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-card.ts:39
+#: src/copy/studio-steel-card.ts:41
 msgid "As now"
 msgstr "As now"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-card.ts:44
+msgid "As now: no steel yet"
+msgstr "As now: no steel yet"
 
 #. js-lingui-explicit-id
 #: src/copy/image.ts:17
@@ -8038,7 +8032,7 @@ msgid "At a limit"
 msgstr "At a limit"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:173
+#: src/copy/studio-steel-views.ts:175
 msgid "at eye height"
 msgstr "at eye height"
 
@@ -8235,7 +8229,7 @@ msgid "Back to the first types"
 msgstr "Back to the first types"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:67
+#: src/copy/studio-steel-rows.ts:68
 msgid "Back to the joint’s bolts"
 msgstr "Back to the joint’s bolts"
 
@@ -8650,7 +8644,7 @@ msgstr "blocks"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-card.ts:106
-#: src/copy/studio-steel-rows.ts:80
+#: src/copy/studio-steel-rows.ts:81
 #: src/copy/studio-steel-views.ts:25
 msgid "Blocks"
 msgstr "Blocks"
@@ -8716,7 +8710,7 @@ msgid "bolts"
 msgstr "bolts"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:82
+#: src/copy/studio-steel-rows.ts:83
 msgid "Bolts"
 msgstr "Bolts"
 
@@ -8741,7 +8735,7 @@ msgid "Bolts in a slab whose thickness is not given"
 msgstr "Bolts in a slab whose thickness is not given"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:56
+#: src/copy/studio-steel-rows.ts:57
 msgid "Bolts of this joint"
 msgstr "Bolts of this joint"
 
@@ -8826,7 +8820,7 @@ msgid "Box"
 msgstr "Box"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:48
+#: src/copy/studio-steel-rows.ts:49
 msgid "Brace to leg"
 msgstr "Brace to leg"
 
@@ -8837,7 +8831,7 @@ msgstr "braces"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-legs.ts:74
-#: src/copy/studio-steel-rows.ts:26
+#: src/copy/studio-steel-rows.ts:27
 #: src/copy/studio-steel-views.ts:32
 msgid "Braces"
 msgstr "Braces"
@@ -9110,7 +9104,7 @@ msgid "Cables or hollows in it"
 msgstr "Cables or hollows in it"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:93
+#: src/copy/studio-steel-rows.ts:94
 msgid "Cables or hollows in it?"
 msgstr "Cables or hollows in it?"
 
@@ -9390,7 +9384,7 @@ msgid "Capture site surveys"
 msgstr "Capture site surveys"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:121
+#: src/copy/studio-steel-views.ts:131
 msgid "Cast the blocks. Wait {days, plural, one {# day} other {# days}} before any steel stands on them."
 msgstr "Cast the blocks. Wait {days, plural, one {# day} other {# days}} before any steel stands on them."
 
@@ -9488,7 +9482,7 @@ msgid "Change"
 msgstr "Change"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:68
+#: src/copy/studio-steel-rows.ts:69
 msgid "Change {bolt}"
 msgstr "Change {bolt}"
 
@@ -9631,7 +9625,7 @@ msgid "Change the steel"
 msgstr "Change the steel"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-card.ts:38
+#: src/copy/studio-steel-card.ts:39
 msgid "Change the steel?"
 msgstr "Change the steel?"
 
@@ -9641,7 +9635,7 @@ msgid "Change the way"
 msgstr "Change the way"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:130
+#: src/copy/studio-steel-rows.ts:131
 msgid "Change them"
 msgstr "Change them"
 
@@ -10030,7 +10024,7 @@ msgid "clamp place"
 msgstr "clamp place"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:49
+#: src/copy/studio-steel-rows.ts:50
 msgid "Clamp to purlin"
 msgstr "Clamp to purlin"
 
@@ -10149,7 +10143,7 @@ msgid "Clear them to see every lead again."
 msgstr "Clear them to see every lead again."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:46
+#: src/copy/studio-steel-rows.ts:47
 msgid "Cleat plate, leg to rafter"
 msgstr "Cleat plate, leg to rafter"
 
@@ -10938,7 +10932,7 @@ msgid "Could not make the steel"
 msgstr "Could not make the steel"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-card.ts:22
+#: src/copy/studio-steel-card.ts:23
 msgid "Could not make this one"
 msgstr "Could not make this one"
 
@@ -12626,7 +12620,7 @@ msgid "Each leg comes with its base plate welded on: {weld}."
 msgstr "Each leg comes with its base plate welded on: {weld}."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:135
+#: src/copy/studio-steel-views.ts:138
 msgid "Each leg’s height rests on the clamp of the bolts in its slots alone: a plate washer under each nut, each bolt tightened to the table’s value."
 msgstr "Each leg’s height rests on the clamp of the bolts in its slots alone: a plate washer under each nut, each bolt tightened to the table’s value."
 
@@ -13183,7 +13177,7 @@ msgid "Events this cycle"
 msgstr "Events this cycle"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:29
+#: src/copy/studio-steel-rows.ts:30
 msgid "Every bay"
 msgstr "Every bay"
 
@@ -13364,7 +13358,7 @@ msgid "Every step is done."
 msgstr "Every step is done."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:28
+#: src/copy/studio-steel-rows.ts:29
 msgid "Every third bay"
 msgstr "Every third bay"
 
@@ -13635,7 +13629,7 @@ msgid "Fence"
 msgstr "Fence"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-card.ts:45
+#: src/copy/studio-steel-card.ts:49
 msgid "Fewer legs"
 msgstr "Fewer legs"
 
@@ -13645,7 +13639,7 @@ msgid "Fewer of these panels fit in this place."
 msgstr "Fewer of these panels fit in this place."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:35
+#: src/copy/studio-steel-rows.ts:36
 msgid "Fewer purlins"
 msgstr "Fewer purlins"
 
@@ -14345,7 +14339,7 @@ msgid "Front leg"
 msgstr "Front leg"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:147
+#: src/copy/studio-steel-rows.ts:148
 msgid "Front legs here: {from} to {to}."
 msgstr "Front legs here: {from} to {to}."
 
@@ -14688,7 +14682,7 @@ msgid "Go to your leads"
 msgstr "Go to your leads"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-card.ts:33
+#: src/copy/studio-steel-card.ts:34
 msgid "Goes past a signed limit"
 msgstr "Goes past a signed limit"
 
@@ -15391,7 +15385,7 @@ msgid "Hooks under the tiles"
 msgstr "Hooks under the tiles"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:59
+#: src/copy/studio-steel-rows.ts:60
 msgid "hot-dip zinc, grade 8.8"
 msgstr "hot-dip zinc, grade 8.8"
 
@@ -15457,8 +15451,8 @@ msgid "How far apart are the seams?"
 msgstr "How far apart are the seams?"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:119
-#: src/copy/studio-steel-views.ts:170
+#: src/copy/studio-steel-views.ts:129
+#: src/copy/studio-steel-views.ts:172
 msgid "How it is built"
 msgstr "How it is built"
 
@@ -15492,7 +15486,7 @@ msgstr "How long"
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-card.ts:37
 #: src/copy/studio-steel-kits.ts:42
-#: src/copy/studio-steel-rows.ts:66
+#: src/copy/studio-steel-rows.ts:67
 msgid "How many"
 msgstr "How many"
 
@@ -16291,7 +16285,7 @@ msgid "It comes back at 09:00 that day, with a follow-up task."
 msgstr "It comes back at 09:00 that day, with a follow-up task."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:144
+#: src/copy/studio-steel-rows.ts:145
 msgid "It falls to the drain by"
 msgstr "It falls to the drain by"
 
@@ -16548,7 +16542,7 @@ msgid "Its name"
 msgstr "Its name"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:131
+#: src/copy/studio-steel-rows.ts:132
 msgid "Its numbers"
 msgstr "Its numbers"
 
@@ -16639,7 +16633,7 @@ msgstr "Joint"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-row-acts.ts:33
-#: src/copy/studio-steel-rows.ts:51
+#: src/copy/studio-steel-rows.ts:52
 msgid "Joint of two bars"
 msgstr "Joint of two bars"
 
@@ -16758,7 +16752,7 @@ msgstr "Keep mine — {field} stays {value}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-follow.ts:69
-#: src/copy/studio-steel-rows.ts:34
+#: src/copy/studio-steel-rows.ts:35
 msgid "Keep my legs"
 msgstr "Keep my legs"
 
@@ -16813,12 +16807,12 @@ msgid "Keep the rows I changed"
 msgstr "Keep the rows I changed"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-card.ts:40
+#: src/copy/studio-steel-card.ts:42
 msgid "Keep the steel as now: {kg}, {legs}"
 msgstr "Keep the steel as now: {kg}, {legs}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:127
+#: src/copy/studio-steel-rows.ts:128
 msgid "Keep them"
 msgstr "Keep them"
 
@@ -17333,7 +17327,7 @@ msgid "Legs"
 msgstr "Legs"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-card.ts:47
+#: src/copy/studio-steel-card.ts:51
 msgid "Legs {spacing} apart"
 msgstr "Legs {spacing} apart"
 
@@ -17362,7 +17356,7 @@ msgstr "Legs under the walkway: size not from {code}. An engineer sizes them."
 #: src/copy/studio-panels.ts:80
 #: src/copy/studio-size.ts:12
 #: src/copy/studio-steel-parts.ts:105
-#: src/copy/studio-steel-rows.ts:65
+#: src/copy/studio-steel-rows.ts:66
 msgid "Length"
 msgstr "Length"
 
@@ -17413,7 +17407,7 @@ msgid "Letterhead"
 msgstr "Letterhead"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:149
+#: src/copy/studio-steel-rows.ts:150
 msgid "Level"
 msgstr "Level"
 
@@ -18946,7 +18940,7 @@ msgid "Missing something I need"
 msgstr "Missing something I need"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:31
+#: src/copy/studio-steel-rows.ts:32
 msgid "MNRE 3.7, a small gap for air"
 msgstr "MNRE 3.7, a small gap for air"
 
@@ -19104,12 +19098,12 @@ msgid "More for Design {number}"
 msgstr "More for Design {number}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-card.ts:46
+#: src/copy/studio-steel-card.ts:50
 msgid "More legs"
 msgstr "More legs"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:36
+#: src/copy/studio-steel-rows.ts:37
 msgid "More purlins"
 msgstr "More purlins"
 
@@ -20289,7 +20283,7 @@ msgstr "Next row"
 
 #. js-lingui-explicit-id
 #: src/copy/stepper.ts:23
-#: src/copy/studio-steel-views.ts:143
+#: src/copy/studio-steel-views.ts:145
 msgid "Next step"
 msgstr "Next step"
 
@@ -20744,7 +20738,7 @@ msgid "No jobs in this pipeline"
 msgstr "No jobs in this pipeline"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:169
+#: src/copy/studio-steel-views.ts:171
 msgid "no kilos, no price, no buttons"
 msgstr "no kilos, no price, no buttons"
 
@@ -21300,7 +21294,7 @@ msgid "No station within {km} has measured the air."
 msgstr "No station within {km} has measured the air."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:136
+#: src/copy/studio-steel-rows.ts:137
 msgid "No steel"
 msgstr "No steel"
 
@@ -21318,6 +21312,11 @@ msgstr "No steel stands here until the frame names one, in Your own frames."
 #: src/copy/studio-steel-roofs.ts:118
 msgid "No steel until you answer."
 msgstr "No steel until you answer."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-card.ts:43
+msgid "No steel yet"
+msgstr "No steel yet"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-roofs.ts:157
@@ -21439,7 +21438,7 @@ msgstr "Nominal voltage (V)"
 #: src/copy/proposal-builder-system.ts:36
 #: src/copy/proposal-builder-system.ts:65
 #: src/copy/studio-sheet.ts:43
-#: src/copy/studio-steel-rows.ts:27
+#: src/copy/studio-steel-rows.ts:28
 #: src/copy/studio-steel-walks-one.ts:120
 #: src/copy/studio-weather.ts:48
 msgid "None"
@@ -21976,7 +21975,7 @@ msgid "not said"
 msgstr "not said"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:92
+#: src/copy/studio-steel-rows.ts:93
 msgid "Not said yet: {start} to start"
 msgstr "Not said yet: {start} to start"
 
@@ -22434,7 +22433,7 @@ msgid "Nothing to build. Only {free} free at the narrowest."
 msgstr "Nothing to build. Only {free} free at the narrowest."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-card.ts:49
+#: src/copy/studio-steel-card.ts:53
 msgid "Nothing to change"
 msgstr "Nothing to change"
 
@@ -22550,7 +22549,7 @@ msgstr "now"
 
 #. js-lingui-explicit-id
 #: src/copy/project-detail.ts:28
-#: src/copy/studio-steel-card.ts:44
+#: src/copy/studio-steel-card.ts:48
 msgid "Now"
 msgstr "Now"
 
@@ -22726,7 +22725,7 @@ msgid "Off: {percent} % of the best side’s sun."
 msgstr "Off: {percent} % of the best side’s sun."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:139
+#: src/copy/studio-steel-rows.ts:140
 msgid "Offer them"
 msgstr "Offer them"
 
@@ -22880,7 +22879,7 @@ msgid "On the roof · base {base} · top {top}"
 msgstr "On the roof · base {base} · top {top}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:148
+#: src/copy/studio-steel-rows.ts:149
 msgid "On the roof, level the tops with a string line."
 msgstr "On the roof, level the tops with a string line."
 
@@ -22947,7 +22946,7 @@ msgid "One family, two records. Nothing changes until you merge."
 msgstr "One family, two records. Nothing changes until you merge."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-card.ts:23
+#: src/copy/studio-steel-card.ts:24
 msgid "One frame could not be made, so the yes waits for it."
 msgstr "One frame could not be made, so the yes waits for it."
 
@@ -23870,7 +23869,7 @@ msgid "Panel specs"
 msgstr "Panel specs"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:50
+#: src/copy/studio-steel-rows.ts:51
 msgid "Panel to purlin"
 msgstr "Panel to purlin"
 
@@ -24147,7 +24146,7 @@ msgid "paths, rails and the way up"
 msgstr "paths, rails and the way up"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:145
+#: src/copy/studio-steel-views.ts:147
 #: src/copy/studio-sun.ts:28
 msgid "Pause"
 msgstr "Pause"
@@ -24749,7 +24748,7 @@ msgstr "Pick a time that suits you"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-many.ts:18
-#: src/copy/studio-steel-rows.ts:129
+#: src/copy/studio-steel-rows.ts:130
 msgid "Pick all"
 msgstr "Pick all"
 
@@ -24794,7 +24793,7 @@ msgid "Pick it again"
 msgstr "Pick it again"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:128
+#: src/copy/studio-steel-rows.ts:129
 msgid "Pick many"
 msgstr "Pick many"
 
@@ -24820,7 +24819,7 @@ msgid "Pick people from the installation team."
 msgstr "Pick people from the installation team."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:132
+#: src/copy/studio-steel-rows.ts:133
 msgid "Pick row {number}"
 msgstr "Pick row {number}"
 
@@ -25108,7 +25107,7 @@ msgid "Platform standard"
 msgstr "Platform standard"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:144
+#: src/copy/studio-steel-views.ts:146
 msgid "Play every step"
 msgstr "Play every step"
 
@@ -26100,7 +26099,7 @@ msgid "Raise the row over it"
 msgstr "Raise the row over it"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:159
+#: src/copy/studio-steel-views.ts:161
 msgid "Raise this row {by}"
 msgstr "Raise this row {by}"
 
@@ -26387,7 +26386,7 @@ msgid "Reading is paused"
 msgstr "Reading is paused"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-card.ts:14
+#: src/copy/studio-steel-card.ts:15
 msgid "Reading the storms here. Block feet start plain until then."
 msgstr "Reading the storms here. Block feet start plain until then."
 
@@ -26402,7 +26401,7 @@ msgid "Reading your frames…"
 msgstr "Reading your frames…"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-card.ts:56
+#: src/copy/studio-steel-card.ts:60
 msgid "Reading your makers…"
 msgstr "Reading your makers…"
 
@@ -27540,7 +27539,7 @@ msgstr "Row of {count, number}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-objects.ts:71
-#: src/copy/studio-steel-rows.ts:137
+#: src/copy/studio-steel-rows.ts:138
 msgid "Rows"
 msgstr "Rows"
 
@@ -29010,7 +29009,7 @@ msgid "Show older matches"
 msgstr "Show older matches"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:168
+#: src/copy/studio-steel-views.ts:170
 msgid "Show the customer"
 msgstr "Show the customer"
 
@@ -29754,7 +29753,7 @@ msgid "South-west side"
 msgstr "South-west side"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:33
+#: src/copy/studio-steel-rows.ts:34
 msgid "Space them again"
 msgstr "Space them again"
 
@@ -29786,12 +29785,12 @@ msgid "Split it in the row’s sheet: two rows, a gap between them."
 msgstr "Split it in the row’s sheet: two rows, a gap between them."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:159
+#: src/copy/studio-steel-rows.ts:160
 msgid "Split it: {first} + {second}"
 msgstr "Split it: {first} + {second}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:154
+#: src/copy/studio-steel-rows.ts:155
 msgid "Split row {number} at the slab joint?"
 msgstr "Split row {number} at the slab joint?"
 
@@ -29876,7 +29875,7 @@ msgid "Staging"
 msgstr "Staging"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:58
+#: src/copy/studio-steel-rows.ts:59
 msgid "stainless SS-304"
 msgstr "stainless SS-304"
 
@@ -30166,12 +30165,12 @@ msgid "Step 2 of 2 · read it once, then merge"
 msgstr "Step 2 of 2 · read it once, then merge"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:142
+#: src/copy/studio-steel-views.ts:144
 msgid "Step before"
 msgstr "Step before"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:171
+#: src/copy/studio-steel-views.ts:173
 msgid "step by step, for the installer"
 msgstr "step by step, for the installer"
 
@@ -30364,17 +30363,17 @@ msgid "Strut"
 msgstr "Strut"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:110
+#: src/copy/studio-steel-rows.ts:111
 msgid "Stub length"
 msgstr "Stub length"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:111
+#: src/copy/studio-steel-rows.ts:112
 msgid "Stub width"
 msgstr "Stub width"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:83
+#: src/copy/studio-steel-rows.ts:84
 msgid "Stuck with bonding grout on bare concrete. No hole in the slab."
 msgstr "Stuck with bonding grout on bare concrete. No hole in the slab."
 
@@ -30662,7 +30661,7 @@ msgid "Take a photo"
 msgstr "Take a photo"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:126
+#: src/copy/studio-steel-rows.ts:127
 msgid "Take back"
 msgstr "Take back"
 
@@ -30712,7 +30711,7 @@ msgid "Taken as {value}. Set it."
 msgstr "Taken as {value}. Set it."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:150
+#: src/copy/studio-steel-rows.ts:151
 msgid "Taken as level until you set a fall."
 msgstr "Taken as level until you set a fall."
 
@@ -30959,7 +30958,7 @@ msgid "Tap the floor to set another."
 msgstr "Tap the floor to set another."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:157
+#: src/copy/studio-steel-views.ts:159
 msgid "Tap the floor to walk, pull to look round."
 msgstr "Tap the floor to walk, pull to look round."
 
@@ -31454,7 +31453,7 @@ msgid "That file is too narrow."
 msgstr "That file is too narrow."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:146
+#: src/copy/studio-steel-rows.ts:147
 msgid "That is {cm} in each metre."
 msgstr "That is {cm} in each metre."
 
@@ -31649,7 +31648,7 @@ msgid "The app never judges what a roof can carry."
 msgstr "The app never judges what a roof can carry."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:125
+#: src/copy/studio-steel-rows.ts:126
 msgid "The app works their legs, bolts and feet out again."
 msgstr "The app works their legs, bolts and feet out again."
 
@@ -31699,7 +31698,7 @@ msgid "the block stands {m} from an edge, nearer than the kit’s margin"
 msgstr "the block stands {m} from an edge, nearer than the kit’s margin"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:124
+#: src/copy/studio-steel-views.ts:134
 msgid "The blocks cut the waterproof coat in {count, plural, one {# place} other {# places}}. Restoring it is by others."
 msgstr "The blocks cut the waterproof coat in {count, plural, one {# place} other {# places}}. Restoring it is by others."
 
@@ -31709,7 +31708,7 @@ msgid "The blocks under the legs"
 msgstr "The blocks under the legs"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:87
+#: src/copy/studio-steel-rows.ts:88
 msgid "The bolt goes {depth} deep here, {share} of the slab. Your engineer decides."
 msgstr "The bolt goes {depth} deep here, {share} of the slab. Your engineer decides."
 
@@ -32080,7 +32079,7 @@ msgid "The floor is taken as level"
 msgstr "The floor is taken as level"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:143
+#: src/copy/studio-steel-rows.ts:144
 msgid "The floor slopes"
 msgstr "The floor slopes"
 
@@ -32286,7 +32285,7 @@ msgid "The item is still preferred."
 msgstr "The item is still preferred."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:158
+#: src/copy/studio-steel-rows.ts:159
 msgid "The joint is not here"
 msgstr "The joint is not here"
 
@@ -33138,12 +33137,12 @@ msgid "The sky picture did not load. Type the size, or draw on the grid."
 msgstr "The sky picture did not load. Type the size, or draw on the grid."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:102
+#: src/copy/studio-steel-rows.ts:103
 msgid "The slab {slab} thick, the bolt {depth} into it"
 msgstr "The slab {slab} thick, the bolt {depth} into it"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:90
+#: src/copy/studio-steel-rows.ts:91
 msgid "The slab of this roof"
 msgstr "The slab of this roof"
 
@@ -33233,7 +33232,7 @@ msgid "the steep part, {m}, is too short for a panel on its side"
 msgstr "the steep part, {m}, is too short for a panel on its side"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-card.ts:15
+#: src/copy/studio-steel-card.ts:16
 msgid "The storms here could not be read. Block feet start plain."
 msgstr "The storms here could not be read. Block feet start plain."
 
@@ -33278,12 +33277,12 @@ msgid "The studio opens here"
 msgstr "The studio opens here"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:149
+#: src/copy/studio-steel-views.ts:151
 msgid "The subsidy asks {asked} free at the lowest steel. Tap the floor to walk, pull to look round."
 msgstr "The subsidy asks {asked} free at the lowest steel. Tap the floor to walk, pull to look round."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:152
+#: src/copy/studio-steel-views.ts:154
 msgid "The subsidy asks {asked} free. Tap the floor to walk."
 msgstr "The subsidy asks {asked} free. Tap the floor to walk."
 
@@ -33393,7 +33392,7 @@ msgid "The trial ended"
 msgstr "The trial ended"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:155
+#: src/copy/studio-steel-rows.ts:156
 msgid "The two halves of the house move apart and back. No bar may cross. The two rows stand {apart} apart there."
 msgstr "The two halves of the house move apart and back. No bar may cross. The two rows stand {apart} apart there."
 
@@ -33438,7 +33437,7 @@ msgid "The walkways could not be worked out again: the list below is from before
 msgstr "The walkways could not be worked out again: the list below is from before."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:138
+#: src/copy/studio-steel-rows.ts:139
 msgid "The walkways wait: you said Not now"
 msgstr "The walkways wait: you said Not now"
 
@@ -33583,7 +33582,7 @@ msgid "Theme"
 msgstr "Theme"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:94
+#: src/copy/studio-steel-rows.ts:95
 msgid "then blocks, never bolts"
 msgstr "then blocks, never bolts"
 
@@ -33734,8 +33733,8 @@ msgstr "They stand where the frame puts them: place them again in the row’s sh
 
 #. js-lingui-explicit-id
 #: src/copy/studio-sheet.ts:45
-#: src/copy/studio-steel-rows.ts:64
-#: src/copy/studio-steel-rows.ts:91
+#: src/copy/studio-steel-rows.ts:65
+#: src/copy/studio-steel-rows.ts:92
 #: src/copy/studio-steel-sheets.ts:73
 msgid "Thickness"
 msgstr "Thickness"
@@ -33879,7 +33878,7 @@ msgid "This file is over {size} MB. Choose a smaller one."
 msgstr "This file is over {size} MB. Choose a smaller one."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:41
+#: src/copy/studio-steel-rows.ts:42
 msgid "This foot"
 msgstr "This foot"
 
@@ -33994,7 +33993,7 @@ msgid "This is version {current}. Raylinea now needs version {required} or later
 msgstr "This is version {current}. Raylinea now needs version {required} or later."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:40
+#: src/copy/studio-steel-rows.ts:41
 msgid "This joint"
 msgstr "This joint"
 
@@ -34060,7 +34059,7 @@ msgid "This leg"
 msgstr "This leg"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:103
+#: src/copy/studio-steel-rows.ts:104
 msgid "This leg stands on its roof’s own foot."
 msgstr "This leg stands on its roof’s own foot."
 
@@ -34115,7 +34114,7 @@ msgid "This map is {distance} km from the pin."
 msgstr "This map is {distance} km from the pin."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-card.ts:58
+#: src/copy/studio-steel-card.ts:62
 msgid "This market has no rail for a maker’s frame yet, so none can be kept."
 msgstr "This market has no rail for a maker’s frame yet, so none can be kept."
 
@@ -34135,12 +34134,12 @@ msgid "This must open to the sky: {thing}."
 msgstr "This must open to the sky: {thing}."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-card.ts:24
+#: src/copy/studio-steel-card.ts:25
 msgid "This needs {needs} frames. A design keeps {most} at most: pick a frame another roof already uses."
 msgstr "This needs {needs} frames. A design keeps {most} at most: pick a frame another roof already uses."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-card.ts:27
+#: src/copy/studio-steel-card.ts:28
 msgid "This needs {needs} frames. A design keeps {most} at most: put a roof you changed back on “As now”."
 msgstr "This needs {needs} frames. A design keeps {most} at most: put a roof you changed back on “As now”."
 
@@ -34211,7 +34210,7 @@ msgid "This panel’s clamp range: {value}"
 msgstr "This panel’s clamp range: {value}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:61
+#: src/copy/studio-steel-rows.ts:62
 msgid "this panel’s manual decides"
 msgstr "this panel’s manual decides"
 
@@ -34559,57 +34558,77 @@ msgid "Tick them again on {first}'s row whenever you like."
 msgstr "Tick them again on {first}'s row whenever you like."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:81
+#: src/copy/studio-steel-rows.ts:82
 msgid "Tied blocks"
 msgstr "Tied blocks"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:115
+#: src/copy/studio-steel-views.ts:125
 msgid "Tighten each anchor, {bolt}, to the anchor maker's setting torque"
 msgstr "Tighten each anchor, {bolt}, to the anchor maker's setting torque"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:92
+#: src/copy/studio-steel-views.ts:96
 msgid "Tighten each anchor, {bolt}: {nm}"
 msgstr "Tighten each anchor, {bolt}: {nm}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:108
+#: src/copy/studio-steel-views.ts:107
+msgid "Tighten the bolts through the cleat plate and the leg, {bolt}, to the bolt maker's value"
+msgstr "Tighten the bolts through the cleat plate and the leg, {bolt}, to the bolt maker's value"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-views.ts:86
+msgid "Tighten the bolts through the cleat plate and the leg, {bolt}: {nm}"
+msgstr "Tighten the bolts through the cleat plate and the leg, {bolt}: {nm}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-views.ts:110
+msgid "Tighten the bolts through the cleat plate and the rafter, {bolt}, to the bolt maker's value"
+msgstr "Tighten the bolts through the cleat plate and the rafter, {bolt}, to the bolt maker's value"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-views.ts:87
+msgid "Tighten the bolts through the cleat plate and the rafter, {bolt}: {nm}"
+msgstr "Tighten the bolts through the cleat plate and the rafter, {bolt}: {nm}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-views.ts:118
 msgid "Tighten the bolts through the panels, {bolt}, to the panel maker's value"
 msgstr "Tighten the bolts through the panels, {bolt}, to the panel maker's value"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:89
+#: src/copy/studio-steel-views.ts:93
 msgid "Tighten the bolts through the panels, {bolt}: {nm}"
 msgstr "Tighten the bolts through the panels, {bolt}: {nm}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:106
+#: src/copy/studio-steel-views.ts:116
 msgid "Tighten the brace bolts, {bolt}, to the bolt maker's value"
 msgstr "Tighten the brace bolts, {bolt}, to the bolt maker's value"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:87
+#: src/copy/studio-steel-views.ts:91
 msgid "Tighten the brace bolts, {bolt}: {nm}"
 msgstr "Tighten the brace bolts, {bolt}: {nm}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:107
+#: src/copy/studio-steel-views.ts:117
 msgid "Tighten the clamp bolts, {bolt}, to the clamp maker's value"
 msgstr "Tighten the clamp bolts, {bolt}, to the clamp maker's value"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:88
+#: src/copy/studio-steel-views.ts:92
 msgid "Tighten the clamp bolts, {bolt}: {nm}"
 msgstr "Tighten the clamp bolts, {bolt}: {nm}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:60
+#: src/copy/studio-steel-rows.ts:61
 msgid "Tighten the clamp to"
 msgstr "Tighten the clamp to"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:100
+#: src/copy/studio-steel-views.ts:104
 msgid "Tighten the cleat plate bolts, leg and rafter, {bolt}, to the bolt maker's value"
 msgstr "Tighten the cleat plate bolts, leg and rafter, {bolt}, to the bolt maker's value"
 
@@ -34619,42 +34638,42 @@ msgid "Tighten the cleat plate bolts, leg and rafter, {bolt}: {nm}"
 msgstr "Tighten the cleat plate bolts, leg and rafter, {bolt}: {nm}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:112
+#: src/copy/studio-steel-views.ts:122
 msgid "Tighten the J-bolt nuts, {bolt}, to the block maker's or your engineer's value"
 msgstr "Tighten the J-bolt nuts, {bolt}, to the block maker's or your engineer's value"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:91
+#: src/copy/studio-steel-views.ts:95
 msgid "Tighten the J-bolt nuts, {bolt}: {nm}"
 msgstr "Tighten the J-bolt nuts, {bolt}: {nm}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:111
+#: src/copy/studio-steel-views.ts:121
 msgid "Tighten the joint plate bolts, {bolt}, to the bolt maker's value"
 msgstr "Tighten the joint plate bolts, {bolt}, to the bolt maker's value"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:90
+#: src/copy/studio-steel-views.ts:94
 msgid "Tighten the joint plate bolts, {bolt}: {nm}"
 msgstr "Tighten the joint plate bolts, {bolt}: {nm}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:103
+#: src/copy/studio-steel-views.ts:113
 msgid "Tighten the rafter to purlin bolts, {bolt}, to the bolt maker's value"
 msgstr "Tighten the rafter to purlin bolts, {bolt}, to the bolt maker's value"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:86
+#: src/copy/studio-steel-views.ts:90
 msgid "Tighten the rafter to purlin bolts, {bolt}: {nm}"
 msgstr "Tighten the rafter to purlin bolts, {bolt}: {nm}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:62
+#: src/copy/studio-steel-rows.ts:63
 msgid "Tighten to {nm}"
 msgstr "Tighten to {nm}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:63
+#: src/copy/studio-steel-rows.ts:64
 msgid "Tighten to the maker’s value"
 msgstr "Tighten to the maker’s value"
 
@@ -35802,7 +35821,7 @@ msgid "Use another panel"
 msgstr "Use another panel"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:95
+#: src/copy/studio-steel-rows.ts:96
 msgid "Use blocks"
 msgstr "Use blocks"
 
@@ -36445,7 +36464,7 @@ msgid "Walk under {length}"
 msgstr "Walk under {length}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:172
+#: src/copy/studio-steel-views.ts:174
 msgid "Walk under the panels"
 msgstr "Walk under the panels"
 
@@ -37750,7 +37769,7 @@ msgid "Wind shield"
 msgstr "Wind shield"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:30
+#: src/copy/studio-steel-rows.ts:31
 msgid "Wind shield at the top edge"
 msgstr "Wind shield at the top edge"
 
@@ -38350,7 +38369,7 @@ msgid "You pick the chat and send. The customer’s page shows the same four fac
 msgstr "You pick the chat and send. The customer’s page shows the same four facts."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:32
+#: src/copy/studio-steel-rows.ts:33
 msgid "You placed these legs by hand. A new spacing places them all again."
 msgstr "You placed these legs by hand. A new spacing places them all again."
 
@@ -38595,7 +38614,7 @@ msgid "Your company’s frame"
 msgstr "Your company’s frame"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-card.ts:34
+#: src/copy/studio-steel-card.ts:35
 msgid "Your company’s frames could not be read. Only ready frames show."
 msgstr "Your company’s frames could not be read. Only ready frames show."
 
@@ -38887,7 +38906,7 @@ msgid "Your logo didn't load"
 msgstr "Your logo didn't load"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-card.ts:57
+#: src/copy/studio-steel-card.ts:61
 msgid "Your makers could not be read."
 msgstr "Your makers could not be read."
 
@@ -39297,7 +39316,7 @@ msgid "Your solar proposal"
 msgstr "Your solar proposal"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:163
+#: src/copy/studio-steel-views.ts:165
 msgid "Your solar roof"
 msgstr "Your solar roof"
 

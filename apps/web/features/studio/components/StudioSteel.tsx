@@ -3,7 +3,7 @@ import type { SteelDrawn, SteelPartsDrawn } from '@raylinea/data/react';
 import { STEEL_DRAW } from '@raylinea/domain';
 import type { ThemePalette } from '@raylinea/theme';
 import { type RootState, useFrame, useThree } from '@react-three/fiber';
-import { memo, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, type RefObject, useEffect, useMemo, useRef, useState } from 'react';
 import {
   type BufferGeometry,
   type Group,
@@ -12,9 +12,9 @@ import {
   MeshStandardMaterial,
   type PerspectiveCamera,
 } from 'three';
-import { framePaceOf, type RowLooks, rowLooksOf, sameLooks, steelEyeOf } from './steel-detail';
+import { framePaceOf, type RowLooks, rowLooksOf, sameLooks } from './steel-detail';
 import { FAMILIES, fill, roomsOf, type SteelMeshes, shapesOf } from './steel-fill';
-import { rowMiddlesOf } from './steel-meshes';
+import { rowBoxesOf, rowMiddlesOf } from './steel-meshes';
 import { castDepthOf } from './sun-shadow-filter';
 
 /**
@@ -103,13 +103,24 @@ function Holder({
   );
 }
 
+/** When the offer last rose, by its key: layers that draw one offer rise as one. */
+export interface SteelRisen {
+  key: string | null;
+  from: number;
+}
+
 export const StudioSteel = memo(function StudioSteel({
   drawn,
+  over,
+  risen,
   palette,
   still,
   share = 1,
 }: {
-  drawn: SteelDrawn;
+  drawn: Pick<SteelDrawn, 'made' | 'families' | 'look' | 'rise'>;
+  /** The tables of `made` another layer draws in this one's place. */
+  over?: ReadonlySet<number>;
+  risen: RefObject<SteelRisen>;
   palette: ThemePalette;
   /** The device asks for less motion: the offer fades in where it stands. */
   still: boolean;
@@ -129,7 +140,10 @@ export const StudioSteel = memo(function StudioSteel({
   );
   const materials = useSteelMaterials(palette, offer);
   const rooms = useMemo(() => (made === null ? null : roomsOf(made, families)), [made, families]);
-  const middles = useMemo(() => (made === null ? [] : rowMiddlesOf(made)), [made]);
+  const places = useMemo(
+    () => (made === null ? null : { middles: rowMiddlesOf(made), boxes: rowBoxesOf(made) }),
+    [made],
+  );
   const meshes = useRef<SteelMeshes>({ sections: [], plain: null, spots: {} });
   const shown = useRef<{ looks: RowLooks | null; at: number; of: SteelPartsDrawn | null }>({
     looks: null,
@@ -139,7 +153,6 @@ export const StudioSteel = memo(function StudioSteel({
   const group = useRef<Group>(null);
   // How fast the moving view keeps its frames: too slow, and the true shapes give way first.
   const [pace] = useState(framePaceOf);
-  const risen = useRef<{ key: string | null; from: number }>({ key: null, from: 0 });
   const invalidate = useThree((state) => state.invalidate);
   const height = useThree((state) => state.size.height);
   const later = useRef<number | null>(null);
@@ -153,14 +166,14 @@ export const StudioSteel = memo(function StudioSteel({
   useEffect(() => {
     shown.current = { looks: null, at: 0, of: null };
     invalidate();
-  }, [made, height, share, invalidate]);
+  }, [made, over, height, share, invalidate]);
 
   /**
    * Choose each table's look again, at most four times a second; fill the meshes where it changed. A
    * choice skipped for that pace asks for a frame when the pace allows it: the camera may have stopped.
    */
   const chooseLooks = (state: RootState, now: number) => {
-    if (made === null || shapes === null) return;
+    if (made === null || shapes === null || places === null) return;
     const since = now - shown.current.at;
     if (shown.current.of === made && since < LOOK_EVERY_MS) {
       later.current ??= window.setTimeout(() => {
@@ -169,8 +182,9 @@ export const StudioSteel = memo(function StudioSteel({
       }, LOOK_EVERY_MS - since);
       return;
     }
-    const eye = steelEyeOf(state.camera as PerspectiveCamera, state.size.height);
-    const looks = rowLooksOf(middles, shapes.rowCost, eye, share, pace.slow);
+    const camera = state.camera as PerspectiveCamera;
+    const drawnAs = { share, slow: pace.slow, over };
+    const looks = rowLooksOf(places, shapes.rowCost, camera, state.size.height, drawnAs);
     if (shown.current.of !== made || !sameLooks(shown.current.looks, looks)) {
       fill(made, families, looks, meshes.current);
       state.invalidate();

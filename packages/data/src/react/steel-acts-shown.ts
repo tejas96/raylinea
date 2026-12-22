@@ -16,7 +16,7 @@ import {
   type SteelMade,
   spotCodeOf,
 } from '@raylinea/domain/studio-kernel';
-import { type HeatC, joinDropFor, partTargetOf } from './steel-acts-of';
+import { joinDropFor, partTargetOf } from './steel-acts-of';
 import { nearestOn } from './steel-joint-of';
 import { steelRowAt } from './steel-number-of';
 import { steelPartAt, steelPickOfSpot } from './steel-pick';
@@ -28,6 +28,12 @@ import type { SteelBarActs, SteelHeatView } from './steel-rows-view';
  * clamp zones it may stand in, a brace's way, a long bar's join with the row's growth in the heat, a
  * beam's bolts and the lines it may move to, a rafter's *Shape* (its section) and a rail's *Supports*.
  */
+
+/** The coldest night and the hottest air of the place, °C, where its weather says them. */
+export interface HeatC {
+  readonly lowC: number;
+  readonly highC: number;
+}
 
 const CLEAT = spotCodeOf('cleat');
 /** A cleat this near a purlin holds it. */

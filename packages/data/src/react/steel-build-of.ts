@@ -17,7 +17,7 @@ import {
   sizeAt,
   spotKindOf,
 } from '@raylinea/domain/studio-kernel';
-import { buildJointsOf } from './steel-build-joints';
+import { buildJointsOf, jointPartsOf } from './steel-build-joints';
 import type { FloatList, SteelPartsDrawn, WholeList } from './steel-drawn';
 import { BAR_PART, SPOT_PART } from './steel-parts-of';
 import type { SteelBuildView, SteelPartLine } from './steel-views-view';
@@ -175,9 +175,10 @@ export function partsKept(made: SteelPartsDrawn, bar: Kept, spot: Kept): SteelPa
       end: cut(s.end, spots.at),
       tentSide: cut(s.tentSide, spots.at),
     },
-    rows: made.rows.map((_, k) => ({
+    rows: made.rows.map(({ handLines }, k) => ({
       bars: bars.rows[k] ?? [0, 0],
       spots: spots.rows[k] ?? [0, 0],
+      handLines,
     })),
   };
 }
@@ -255,9 +256,10 @@ export function steelBuildOf(
     step,
     at,
     of: steps.length,
-    parts: STEEL_BUILD_PARTS[step].flatMap((part, k) =>
-      lines.filter((line) => line.part === part).map((line) => ({ ...line, own: k === 0 })),
-    ),
+    parts: [
+      ...STEEL_BUILD_PARTS[step].flatMap((part) => lines.filter((line) => line.part === part)),
+      ...jointPartsOf(list, step),
+    ],
     panels: null,
     ...buildJointsOf(list, step),
     weld: step === 'legs' && list.plates.length > 0 ? facts.weld : null,

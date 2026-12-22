@@ -59,6 +59,9 @@ function standOf(pose: CameraPose, size: { readonly width: number; readonly heig
 
 type SteelMarksStudio = Pick<StudioScreen, 'steel' | 'steelDrawn' | 'units' | 'view'>;
 
+/** Where the lens's own scale up the screen stands in its projection's sixteen numbers. */
+const LENS_UP = 5;
+
 /** Where a mark stands, as one word: a mark at a new place fades in. */
 const placeOf = (one: SizeLaid): string => `${one.box.x},${one.box.y}`;
 
@@ -159,13 +162,21 @@ export function StudioSteelMarks({
     screen: ScreenProjector | null;
     size: { readonly width: number; readonly height: number };
     eye: { readonly x: number; readonly y: number; readonly z: number };
+    /** The lens's own scale up the screen: 1 where the view's half height is as far as it is deep. */
+    lens: number;
     stand: string;
-  }>({ screen: null, size: { width: 0, height: 0 }, eye: { x: 0, y: 0, z: 0 }, stand: '' });
+  }>({
+    screen: null,
+    size: { width: 0, height: 0 },
+    eye: { x: 0, y: 0, z: 0 },
+    lens: 1,
+    stand: '',
+  });
   const measure = useRef<MarkMeasure | null>(null);
 
   /** Lay the marks again for the view as it stands now. */
   const lay = () => {
-    const { screen, size, eye } = seen.current;
+    const { screen, size, eye, lens } = seen.current;
     const marks = (() => {
       if (view === null || screen === null) return NONE;
       measure.current = markMeasureOf(layer.current, measure.current);
@@ -178,6 +189,7 @@ export function StudioSteelMarks({
       };
       const room = {
         ...{ w: size.width, h: size.height, keep: kept, phone },
+        focalPx: (lens * size.height) / 2,
         ...(tall === null ? {} : { markH: tall }),
       };
       return steelSizesLaid(view, screenOf, room, say, widthOf);
@@ -211,7 +223,8 @@ export function StudioSteelMarks({
       frame(screen, size, pose) {
         const stand = standOf(pose, size);
         const moved = stand !== seen.current.stand;
-        seen.current = { screen, size, eye: pose.position, stand };
+        const lens = pose.projection[LENS_UP] ?? 1;
+        seen.current = { screen, size, eye: pose.position, lens, stand };
         if (!moved) return;
         latest.current.follow();
         latest.current.moved();

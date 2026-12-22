@@ -1,3 +1,4 @@
+import type { LegEnd } from './steel';
 import { STEEL_BAR_KINDS, type SteelBarKind } from './steel-parts';
 
 /**
@@ -167,3 +168,19 @@ interface PlaceLists {
  */
 export const placeKeyOf = (list: PlaceLists, i: number): string =>
   `${list.row[i]}|${list.line[i]}|${list.end[i]}|${list.tentSide[i]}`;
+
+const END_CODES: Readonly<Record<Exclude<LegEnd, 'middle'>, number>> = {
+  front: 1,
+  back: 2,
+  top: 3,
+};
+const FIRST_MIDDLE = 4;
+/** A leg's end as one small number: none, front, back, top, then each middle from the front. */
+export const legEndCode = (end: LegEnd | null, mid = 0): number =>
+  end === null ? 0 : end === 'middle' ? FIRST_MIDDLE + mid : END_CODES[end];
+/** The end a code names; `null` for none. */
+export function legEndOf(code: number): { readonly end: LegEnd; readonly mid: number } | null {
+  if (code >= FIRST_MIDDLE) return { end: 'middle', mid: code - FIRST_MIDDLE };
+  const end = (['front', 'back', 'top'] as const)[code - 1];
+  return end === undefined ? null : { end, mid: 0 };
+}
