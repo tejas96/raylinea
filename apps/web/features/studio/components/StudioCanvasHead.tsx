@@ -236,6 +236,7 @@ function HeadLengthBox({ studio, words }: { studio: SteadyStudio; words: StudioC
     objects: () => <StudioObjectLength studio={studio} words={words} />,
     panels: () => <StudioRowDistance studio={studio} words={words} />,
     structure: () => null,
+    wiring: () => null,
   };
   return box[studio.step]();
 }

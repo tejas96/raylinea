@@ -27,6 +27,7 @@ import { heatCOf, seaKmOf } from './use-steel-rows';
 import { useSteelStep } from './use-steel-step';
 import type { StepsInHand } from './use-step-in-hand';
 import { useStudioWeather } from './use-studio-weather';
+import { type WiringLegs, wiringLegsOf } from './wiring-legs';
 
 /**
  * The Structure step as the studio holds it (`T-M05-005`): true steel under the panels, offered on one
@@ -55,12 +56,19 @@ export function useStudioSteel(input: {
   readonly toStep: (step: StepInHand) => boolean;
   /** What the Panels step's layout stands on, for the card's turned count (`R19`). */
   readonly ground: PanelGround | null;
-}): { readonly screen: SteelScreen; readonly drawn: SteelDrawn } {
+}): {
+  readonly screen: SteelScreen;
+  readonly drawn: SteelDrawn;
+  /** The legs of the design's own steel, by row, for the Wiring step's cables; `null` while it is made. */
+  readonly legs: WiringLegs | null;
+} {
   const here = input.steps.step === 'structure';
   // On the Panels step the steel the first card offers is made ahead (`useSteelStep`): the weather its
   // feet start from is read there too, so the card's steel and the one made ahead are one.
   const ahead = input.steps.step === 'panels';
-  const site = useSiteWeather(input.designId, here || ahead, input.pin);
+  // The Wiring step draws the steel that stands, and its cables go down a leg.
+  const shown = input.steps.step === 'wiring';
+  const site = useSiteWeather(input.designId, here || ahead || shown, input.pin);
   const editable = input.editable && !input.lidarOn;
   const weatherNow = site.read.kind === 'ready' ? site.read.value : null;
   const tieFrom = input.formats.steel.tieFromWindMs;
@@ -80,6 +88,7 @@ export function useStudioSteel(input: {
     ...input,
     here,
     ahead,
+    shown,
     editable,
     latitude: input.pin?.latitude ?? 0,
     windKmh: site.codeWindKmh,
@@ -135,7 +144,10 @@ export function useStudioSteel(input: {
     () => ({ ...steel.drawn, weather: weather.drawn, lit: around.lit, marked }),
     [steel.drawn, weather.drawn, around.lit, marked],
   );
-  return { screen, drawn };
+  const own = steel.own.answer?.made ?? null;
+  const { coming } = steel.own;
+  const legs = useMemo(() => (coming ? null : wiringLegsOf(own)), [coming, own]);
+  return { screen, drawn, legs };
 }
 
 const NO_MARKED: SteelMarkedDrawn = { bars: [], spots: [], feet: [] };

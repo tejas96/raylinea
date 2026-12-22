@@ -131,6 +131,8 @@ export const SHELL_GLYPHS = {
   arc: ArcIcon,
   archive: Lucide.ArchiveIcon,
   'arrow-down': Lucide.ArrowDownIcon,
+  /** Two arrows past each other: the two ends of a string change places. */
+  'arrow-left-right': Lucide.ArrowLeftRightIcon,
   'arrow-right': Lucide.ArrowRightIcon,
   'arrow-up-right': Lucide.ArrowUpRightIcon,
   /** A pulse line: the ground shaking, on the weather's list. */
@@ -142,6 +144,8 @@ export const SHELL_GLYPHS = {
   board: Lucide.SquareKanbanIcon,
   bold: Lucide.BoldIcon,
   bolt: Lucide.ZapIcon,
+  /** A cable between two plugs: the wiring's cable. */
+  cable: Lucide.CableIcon,
   box: Lucide.BoxIcon,
   /** A box drawn over several things to pick them. */
   'box-select': Lucide.SquareDashedMousePointerIcon,
@@ -211,6 +215,8 @@ export const SHELL_GLYPHS = {
   lock: Lucide.LockIcon,
   map: Lucide.MapIcon,
   megaphone: Lucide.MegaphoneIcon,
+  /** A dial: the electricity meter. */
+  meter: Lucide.CircleGaugeIcon,
   minus: Lucide.MinusIcon,
   'minus-circle': Lucide.CircleMinusIcon,
   monitor: Lucide.MonitorIcon,
@@ -280,6 +286,8 @@ export const SHELL_GLYPHS = {
   flip: Lucide.FlipHorizontal2Icon,
   truck: Lucide.TruckIcon,
   undo: Lucide.Undo2Icon,
+  /** A plug out of its socket: panels on no string. */
+  unplug: Lucide.UnplugIcon,
   upload: Lucide.UploadIcon,
   /** A pole with its wires: a pole's, a light's or a tower's mark on the studio's plan. */
   'utility-pole': Lucide.UtilityPoleIcon,

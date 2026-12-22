@@ -4,6 +4,7 @@ import type { FocusParts, StudioView, ZoomEnds } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { IconButton, ShellGlyph } from '@raylinea/ui';
 import { memo, type ReactNode, useCallback, useEffect, useRef } from 'react';
+import { livesIn3d } from '../constants';
 import { useObjectsKeys } from '../hooks/objects-hover';
 import { useFocusBack } from '../hooks/use-focus-back';
 import { MagnetSwitch } from './StudioBarPills';
@@ -13,7 +14,7 @@ import { StudioPanelsColumn, StudioPanelsTools } from './StudioPanelsTools';
 import { StudioPencil } from './StudioPencil';
 import { StudioRoofsButton } from './StudioRoofsButton';
 import { Shown } from './StudioShown';
-import { StudioSteelTools } from './StudioSteelTools';
+import { StudioStepTools } from './StudioStepTools';
 import { StudioZoomPill } from './StudioZoomPill';
 
 /** What the tools read of the studio: none of it moves while a height or a number slides. */
@@ -235,22 +236,12 @@ export const StudioToolRail = memo(function StudioToolRail({
       </>
     );
   }
-  if (studio.step === 'structure') {
-    // The Structure step's own left bar, its tools with their words (`M02`); a phone has none: its Add leg,
-    // All steel, Measure and Redo stand under More, so nothing covers the foot.
+  if (livesIn3d(studio.step)) {
     return (
       <>
-        <div className="hg-studio-tools" data-side="left">
-          <StudioSteelTools
-            {...{ parts, editable, canUndo, canRedo, words, onUndo, onRedo, phone }}
-            measuring={studio.measure.on}
-            onMeasure={studio.measure.moves.toggle}
-            onAddLeg={studio.addLeg}
-            steelRows={studio.steelRows}
-            onAllSteel={studio.allSteel}
-            allSteelOpen={studio.allSteelOpen}
-          />
-        </div>
+        <StudioStepTools
+          {...{ studio, parts, editable, canUndo, canRedo, words, onUndo, onRedo, phone }}
+        />
         {zoomTools}
       </>
     );

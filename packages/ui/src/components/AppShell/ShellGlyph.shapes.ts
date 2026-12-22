@@ -2,7 +2,7 @@ import * as Lucide from './ShellGlyph.lucide';
 
 /*
  * The icon module's second half (`ShellGlyph.icons.ts` grew past one file): the shapes Lucide lacks for
- * the steel under the panels, drawn in its style for the Structure step's tools, rows and notes, one
+ * the steel under the panels and the wiring, drawn in its style for those steps' tools, rows and notes, one
  * shape for each thing. `SHELL_GLYPHS` holds them with the rest; nothing draws them but by name.
  */
 
@@ -108,6 +108,18 @@ const SignatureIcon = Lucide.createLucideIcon({
 });
 
 /** The steel's own shapes, each named for what it draws; `SHELL_GLYPHS` holds them with the rest. */
+/** Four panels joined by one line: panels on a string (the Wiring step). */
+const StringIcon = Lucide.createLucideIcon({
+  name: 'string',
+  node: [
+    ['rect', { x: '2', y: '4', width: '8', height: '6', rx: '1', key: 'first' }],
+    ['rect', { x: '14', y: '4', width: '8', height: '6', rx: '1', key: 'second' }],
+    ['rect', { x: '2', y: '14', width: '8', height: '6', rx: '1', key: 'third' }],
+    ['rect', { x: '14', y: '14', width: '8', height: '6', rx: '1', key: 'last' }],
+    ['path', { d: 'M6 7h12v5H6v5h12', key: 'line' }],
+  ],
+});
+
 export const STEEL_GLYPHS = {
   /** A square with a dot at each corner: legs seen from straight above (the leg plan). */
   'dots-square': DotsSquareIcon,
@@ -129,4 +141,6 @@ export const STEEL_GLYPHS = {
   signature: SignatureIcon,
   /** A slab with its joints and a drain: a roof's floor. */
   slab: SlabIcon,
+  /** Panels joined one after the other: a string. */
+  string: StringIcon,
 } as const;

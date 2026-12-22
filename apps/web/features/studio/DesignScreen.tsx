@@ -38,7 +38,7 @@ import './studio-material.css';
 import './studio-length.css';
 import './studio-measure.css';
 import './studio-height.css';
-import { warmSteelReader, workerSiteReaders } from './hooks/use-site-reader';
+import { warmSteelReader, warmWiringReader, workerSiteReaders } from './hooks/use-site-reader';
 import './studio-sheet.css';
 import './studio-motion.css';
 import './studio-tools.css';
@@ -72,6 +72,13 @@ import './studio-steel-walk-bars.css';
 import './studio-steel-follow.css';
 import './studio-steel-views.css';
 import './studio-steel-figures.css';
+import './studio-wiring.css';
+import './studio-wiring-marks.css';
+import './studio-wiring-bar.css';
+import './studio-wiring-card.css';
+import './studio-wiring-choice.css';
+import './studio-wiring-string.css';
+import './studio-wiring-box.css';
 import './studio-weather.css';
 import './studio-weather-facts.css';
 import './studio-rows.css';
@@ -128,11 +135,13 @@ function DesignStudio({
   const moves = useStudioMoves();
   const format = useFormat();
   const studio = useStudioScreen(designId, format.pack);
-  // The steel's worker loads while the panels are laid, so the first steel waits only for its maths.
+  // Each maker's worker loads in the step before its own, so its first answer waits only for its maths.
   const steelNext = studio.step === 'panels' || studio.step === 'structure';
+  const wiringNext = studio.step === 'structure' || studio.step === 'wiring';
   useEffect(() => {
     if (steelNext) warmSteelReader();
-  }, [steelNext]);
+    if (wiringNext) warmWiringReader();
+  }, [steelNext, wiringNext]);
   const frame = useRef<HTMLDivElement>(null);
   const { read } = studio;
   const page = siteDetailsPageWords(t);

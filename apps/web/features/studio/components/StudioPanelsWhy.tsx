@@ -20,6 +20,7 @@ const GLYPH: Readonly<Record<EmptyReason['kind'], ShellGlyphName>> = {
   shed: 'canopy',
   free: 'minus-circle',
   rod: 'bolt',
+  box: 'inverter',
   walk: 'person-standing',
   winter: 'sun',
   shade: 'sun',
@@ -48,6 +49,8 @@ function actWord(
       return thing === null ? words.changeInObjects : words.cutMove(thing);
     case 'change_thing':
       return words.changeInObjects;
+    case 'move_box':
+      return words.moveBox;
     default:
       return words.whyAct(act.kind, 'count' in act ? act.count : 1);
   }

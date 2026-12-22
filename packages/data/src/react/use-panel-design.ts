@@ -8,7 +8,7 @@ import type {
   SiteLineUp,
   StudioDocument,
 } from '@raylinea/domain';
-import { roofKindOf, roofsOn } from '@raylinea/domain';
+import { roofKindOf, roofsOn, sameBesideWiring } from '@raylinea/domain';
 import type { PanelDesign, SiteGrids } from '@raylinea/domain/studio-kernel';
 import { useMemo, useState } from 'react';
 import { useSameData } from './same-data';
@@ -33,12 +33,12 @@ function stairSetups(document: StudioDocument): readonly string[] {
   return (document.panels?.setups ?? NONE).filter(({ on }) => rooms.has(on)).map(({ on }) => on);
 }
 
-/** Everything the rooms read of two states is the same. The rooms read nothing of the steel. */
+/**
+ * Everything the rooms read of two states is the same. The rooms read nothing of the steel, and of the
+ * wiring only the inverters that stand on a roof or on the ground.
+ */
 function sameGround(a: StudioDocument, b: StudioDocument): boolean {
-  const keys = new Set([...Object.keys(a), ...Object.keys(b)]) as Set<keyof StudioDocument>;
-  keys.delete('panels');
-  keys.delete('steel');
-  if ([...keys].some((key) => a[key] !== b[key])) return false;
+  if (!sameBesideWiring(a, b, ['panels', 'steel'])) return false;
   const free = (one: StudioDocument) => one.panels?.keepFree ?? NONE;
   const safe = (one: StudioDocument) => {
     const { wayM, waysUp, lines, rods } = one.panels?.safety ?? {};

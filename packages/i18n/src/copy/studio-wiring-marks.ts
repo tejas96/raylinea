@@ -1,0 +1,48 @@
+import type { TranslatedText } from '@raylinea/contracts';
+import type { Translator } from '../runtime';
+import { assembled } from './assembled';
+
+type T = Translator['t'];
+
+/** The marks over the house in the Wiring step (`T-M05-006`, `A2`): a word or a figure each. */
+const MARK = {
+  panels: /*i18n*/ { id: '{count, plural, one {# panel} other {# panels}}' },
+  string: /*i18n*/ {
+    id: '{count, plural, one {Open string {nth}, # panel} other {Open string {nth}, # panels}}',
+  },
+  free: /*i18n*/ {
+    id: '{count, plural, one {# panel is on no string. Open it} other {# panels are on no string. Open them}}',
+  },
+  meter: /*i18n*/ { id: 'Meter' },
+  guess: /*i18n*/ { id: 'Meter? Tap to move' },
+  board: /*i18n*/ { id: 'Breaker box' },
+  main: /*i18n*/ { id: 'Main breaker box' },
+  joins: /*i18n*/ { id: 'Main electrical panel' },
+  inside: /*i18n*/ { id: '{inverter} goes inside' },
+  inverters: /*i18n*/ { id: '{count, plural, one {# inverter} other {# inverters}}' },
+  sun: /*i18n*/ { id: '{count, number} h' },
+  open: /*i18n*/ { id: 'Open {inverter}' },
+  move: /*i18n*/ { id: 'Move {what}' },
+} as const;
+
+const THING = { meter: MARK.meter, ac: MARK.board, main: MARK.main, joins: MARK.joins } as const;
+
+export function studioWiringMarksWords(t: T) {
+  return {
+    panels: (count: number) => t(MARK.panels, { count }),
+    openString: (nth: number, count: number) => t(MARK.string, { nth, count }),
+    openFree: (count: number) => t(MARK.free, { count }),
+    thing: (what: keyof typeof THING, guess: boolean) => t(guess ? MARK.guess : THING[what]),
+    inside: (inverter: string) => t(MARK.inside, { inverter }),
+    inverters: (count: number) => t(MARK.inverters, { count }),
+    /** "2 × 10 kW": inverters of one size whose tags would touch. */
+    many: (count: number, kw: string): TranslatedText => assembled(`${count} × ${kw}`),
+    /** "1 · 10 kW": one of two or three; from four on its number alone. */
+    one: (nth: number, kw: string | null): TranslatedText =>
+      assembled(kw === null ? `${nth}` : `${nth} · ${kw}`),
+    /** Hours of sun a day on a wall. */
+    sun: (count: number) => t(MARK.sun, { count }),
+    open: (inverter: string) => t(MARK.open, { inverter }),
+    move: (what: string) => t(MARK.move, { what }),
+  };
+}

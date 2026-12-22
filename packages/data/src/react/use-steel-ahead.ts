@@ -24,6 +24,8 @@ export function useSteelAhead(
     /** The step before the Structure step is in hand. */
     readonly ahead: boolean;
     readonly here: boolean;
+    /** Another step draws the design's own steel under the panels: Wiring. */
+    readonly shown: boolean;
     readonly document: StudioDocument | null;
     readonly editable: boolean;
   },
@@ -35,7 +37,11 @@ export function useSteelAhead(
   const ahead = input.ahead && still && input.editable && rows > 0 && !steelChosen(document);
   return {
     ahead,
-    wants: { source: here || input.ahead, card: cardShown || ahead, made: here || ahead },
+    wants: {
+      source: here || input.ahead,
+      card: cardShown || ahead,
+      made: here || ahead || input.shown,
+    },
   };
 }
 

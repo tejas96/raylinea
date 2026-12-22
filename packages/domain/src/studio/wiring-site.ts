@@ -10,7 +10,7 @@ import { type PanelAt, type RowsRead, rowsRead } from './wiring-runs';
  */
 
 /** Panels on one string look the same way, and tilt the same, within this. */
-const SAME_WAY_DEG = 5;
+export const SAME_WAY_DEG = 5;
 const FULL_TURN = 360;
 const HALF_TURN = 180;
 
@@ -23,13 +23,13 @@ export interface WiringSite extends RowsRead {
 }
 
 /** How far apart two compass ways are: 358° and 2° are 4° apart. */
-const between = (a: number, b: number): number => {
+export const turnBetween = (a: number, b: number): number => {
   const by = Math.abs(a - b) % FULL_TURN;
   return Math.min(by, FULL_TURN - by);
 };
 
-/** The way a panel looks: a tent's second side looks back. */
-const wayOf = (row: PanelRow, cell: number): number =>
+/** The compass way a panel looks: a tent's second side looks back. */
+export const wayOfPanel = (row: PanelRow, cell: number): number =>
   row.turnDeg + (cell < row.across * row.up ? 0 : HALF_TURN);
 
 /** Metres as near as this are the same: the first one stays, so a design is cut the same way each time. */
@@ -69,12 +69,13 @@ export function wiringSiteOf({ panels }: Pick<StudioDocument, 'panels'>): Wiring
     alike: (a, b) => {
       const [one, other] = [read.row(a.row), read.row(b.row)];
       if (one === undefined || other === undefined) return false;
-      if (one === other) return between(wayOf(one, a.cell), wayOf(one, b.cell)) <= SAME_WAY_DEG;
+      if (one === other)
+        return turnBetween(wayOfPanel(one, a.cell), wayOfPanel(one, b.cell)) <= SAME_WAY_DEG;
       return (
         one.on === other.on &&
         one.kind === other.kind &&
         Math.abs(one.tilt.degrees - other.tilt.degrees) <= SAME_WAY_DEG &&
-        between(wayOf(one, a.cell), wayOf(other, b.cell)) <= SAME_WAY_DEG
+        turnBetween(wayOfPanel(one, a.cell), wayOfPanel(other, b.cell)) <= SAME_WAY_DEG
       );
     },
   };

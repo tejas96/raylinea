@@ -202,6 +202,8 @@ const STEP_MOMENT: Readonly<
   panels: () => null,
   // The Structure step's foot says its own lines (`StudioSteelBar`).
   structure: () => null,
+  // So does the Wiring step's (`StudioWiringBar`).
+  wiring: () => null,
 };
 
 /**

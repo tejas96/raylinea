@@ -30,6 +30,7 @@ import {
   fitSpread,
   fitSpreadLeast,
   poseOf,
+  poseTaken,
   type SunFrame,
   sunViewIn,
 } from './camera-poses';
@@ -205,8 +206,8 @@ export const StudioCameraRig = memo(function StudioCameraRig({
     // The roofs framed with room round them; before a roof, the picture at its own sharpness.
     const framed = roofsFrame(of);
     const pose = poseOf(to, { size, free }, of);
-    const tilt = turn ? pose.tilt : framing.tiltOf(rig);
-    const turned = turn ? pose.turn : rig.azimuthAngle;
+    const { tilt, turn: turns } = poseTaken(to, pose, of, turn, framing.tiltOf(rig));
+    const turned = turns ?? framing.turnOf(rig);
     const distance =
       of === null
         ? firstViewDistance(sharpness, size, free, pose.tilt, fitDistance(size, free))
@@ -222,7 +223,7 @@ export const StudioCameraRig = memo(function StudioCameraRig({
       going: distance,
       at: new Vector3(middle.east, aimOf(of), -middle.north),
       tilt,
-      turn: turn ? pose.turn : null,
+      turn: turns,
       move,
       fade,
     });

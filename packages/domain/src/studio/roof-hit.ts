@@ -9,9 +9,9 @@ import { farFrom, onFace, onWall, SAME_M, type Sight, sightAt, sightEnds } from 
 import type { RoofsWorked } from './roof-worked';
 
 /** How far above the model the line of sight is first read, in metres. */
-const ABOVE_M = 50;
+export const ABOVE_M = 50;
 
-interface Met {
+export interface Met {
   readonly up: number;
   readonly hit: RoofHit;
   /** Where it was met on the plan: a side within reach of it is met instead. */
@@ -22,7 +22,7 @@ interface Met {
 }
 
 /** The roof's side nearest a plan point, and how far it lies. */
-function nearestSide(document: StudioDocument, roof: number, point: GroundPoint) {
+export function nearestSide(document: StudioDocument, roof: number, point: GroundPoint) {
   const corners = document.roofs[roof]?.corners ?? [];
   let best = { side: 0, far: Number.POSITIVE_INFINITY };
   corners.forEach((from, side) => {
@@ -139,7 +139,7 @@ function openingsMet(document: StudioDocument, scene: RoofScene, sight: Sight, a
  * Every top, face and wall of the model the line of sight meets between its two ends: from the
  * camera on, never behind it.
  */
-function metAll(document: StudioDocument, scene: RoofScene, sight: Sight): Met[] {
+export function metAll(document: StudioDocument, scene: RoofScene, sight: Sight): Met[] {
   const met: Met[] = [];
   const low = Math.min(sight.from.up, sight.to.up) - SAME_M;
   const high = Math.max(sight.from.up, sight.to.up) + SAME_M;

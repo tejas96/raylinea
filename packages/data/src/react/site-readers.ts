@@ -44,7 +44,13 @@ import {
   siteGridsOf,
   steelAnswerOf,
   streetSunlightOf,
+  type WiringAskOf,
+  type WiringGround,
+  type WiringWant,
+  type WiringWants,
   walkOffersOf,
+  wiringAnswerOf,
+  wiringGroundOf,
   yearSunSamples,
 } from '@raylinea/domain/studio-kernel';
 import { createContext } from 'react';
@@ -155,31 +161,47 @@ export interface SitePanelsReader {
   check(input: PanelCheck): Promise<readonly PanelFault[] | null>;
 }
 
-/** The steel, or its walkways, could not be worked out: the screen says so, and a new ask tries again. */
-export interface SteelFailed {
+/** The steel, its walkways or the wiring could not be worked out: the screen says so, and a new ask tries again. */
+export interface MakerFailed {
   readonly failed: true;
 }
-export const STEEL_FAILED: SteelFailed = { failed: true };
+export const MAKER_FAILED: MakerFailed = { failed: true };
 
 /**
  * The steel of the rows (`T-M05-005`), off the page's thread: every bar and small part as typed
  * arrays handed over, never copied; the weight on each foot, the checker's marks and, when every row
  * is asked, the cut plan and the parts list. An ask of the rows in sight goes ahead of an ask of every
- * row that still waits. `null` where a newer ask of its scope passed it by; `STEEL_FAILED` where the
+ * row that still waits. `null` where a newer ask of its scope passed it by; `MAKER_FAILED` where the
  * maker failed. It never rejects.
  */
-export type SiteSteelReader = (input: SteelAsk) => Promise<SteelAnswer | SteelFailed | null>;
+export type SiteSteelReader = (input: SteelAsk) => Promise<SteelAnswer | MakerFailed | null>;
 
 /**
  * The walkways worth offering on the design's roofs (`T-M05-005`), with what each brings in reach,
  * off the page's thread: on a site of thousands of panels their lanes and reach take long. `null` where
- * a newer ask passed it by; `STEEL_FAILED` where its maths failed. It never rejects.
+ * a newer ask passed it by; `MAKER_FAILED` where its maths failed. It never rejects.
  */
-export type SiteWalksReader = (input: WalkAsk) => Promise<WalkOffers | SteelFailed | null>;
+export type SiteWalksReader = (input: WalkAsk) => Promise<WalkOffers | MakerFailed | null>;
+
+/** An ask of the wiring's maths, on the ground its panels stand on. */
+export interface WiringRead<Want extends WiringWant> extends Omit<PanelAsk, 'wish'> {
+  readonly ask: WiringAskOf<Want>;
+}
+
+/**
+ * The wiring (`T-M05-006`), off the page's thread: the offer, a new share over other inverters, the ways
+ * of the cables, the sun on the walls. One ground is made ready once for all of a design's asks. `null`
+ * where a newer ask of its kind, or one of another design, passed it by; `MAKER_FAILED` where its maths
+ * failed. It never rejects.
+ */
+export type SiteWiringReader = <Want extends WiringWant>(
+  want: Want,
+  input: WiringRead<Want>,
+) => Promise<WiringWants[Want]['answer'] | MakerFailed | null>;
 
 /**
  * The site's readers: each drawn roof on the height map, the roofs' sunlight, the scan's fits,
- * the studio's own line-up, the scan's mesh, the panel maths, the steel and its walkways.
+ * the studio's own line-up, the scan's mesh, the panel maths, the steel, its walkways and the wiring.
  */
 export interface SiteReaders {
   readonly roofs: SiteRoofReader;
@@ -196,6 +218,7 @@ export interface SiteReaders {
    */
   readonly rowsInSight?: (most: number) => readonly string[];
   readonly walks: SiteWalksReader;
+  readonly wiring: SiteWiringReader;
   /** The device the readers run on: a small one works Sunlight on the roofs alone (S2.6). */
   readonly device: DeviceHints;
 }
@@ -206,11 +229,19 @@ let streetModel: { readonly drawn: number; readonly blockers: SunBlockers } | nu
 /** The design the last panel ask made ready: the asks after it read it again. */
 let panelWork: { readonly design: PanelDesign; readonly work: OfferWork } | null = null;
 
-function panelWorkFor({ areas, buildings, design }: PanelAsk): OfferWork {
+function panelWorkFor({ areas, buildings, design }: Omit<PanelAsk, 'wish'>): OfferWork {
   if (panelWork?.design !== design) {
     panelWork = { design, work: panelWorkOf(design, siteGridsOf(areas, buildings).areas) };
   }
   return panelWork.work;
+}
+
+/** The ground of the last wiring ask, with the panel work it was made from. */
+let wiringGround: { readonly work: OfferWork; readonly ground: WiringGround } | null = null;
+
+function wiringGroundFor(work: OfferWork): WiringGround {
+  if (wiringGround?.work !== work) wiringGround = { work, ground: wiringGroundOf(work) };
+  return wiringGround.ground;
 }
 
 /** The kernel in place, for a host with no worker. */
@@ -261,7 +292,7 @@ export const readSiteInPlace: SiteReaders = {
     } catch (error) {
       // The screen says the steel could not be made; the error's words and stack stay for whoever reads.
       console.error('The steel could not be made', error);
-      return STEEL_FAILED;
+      return MAKER_FAILED;
     }
   },
   walks: async (input) => {
@@ -269,7 +300,15 @@ export const readSiteInPlace: SiteReaders = {
       return walkOffersOf(input);
     } catch (error) {
       console.error('The walkways could not be offered', error);
-      return STEEL_FAILED;
+      return MAKER_FAILED;
+    }
+  },
+  wiring: async (want, input) => {
+    try {
+      return wiringAnswerOf(wiringGroundFor(panelWorkFor(input)), want, input.ask);
+    } catch (error) {
+      console.error(`The wiring's ${want} could not be made`, error);
+      return MAKER_FAILED;
     }
   },
   device: { cores: null, memoryGb: null },

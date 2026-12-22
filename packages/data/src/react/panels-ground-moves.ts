@@ -1,4 +1,5 @@
 import {
+  type EmptyReason,
   type PanelRow,
   type PanelsStepEvent,
   panelsLaidOn,
@@ -16,6 +17,12 @@ import type { ChangeAt } from './panels-screen-view';
 import type { PlaceAsked } from './use-empty-place';
 import type { PanelWays } from './use-panel-ways';
 import { LEVEL, type PanelsPlace, shutOn, takesOf } from './use-panels-place';
+
+/** The step where what stands in the way is changed: a thing's, or the inverter's. */
+function inTheWay(reason: EmptyReason): readonly ChangeAt[] {
+  if (reason.kind === 'box') return [{ box: reason.box }];
+  return 'thing' in reason ? [{ thing: reason.thing }] : [];
+}
 
 /** What a person does with the line at the foot. */
 export function placeGroundMoves(context: {
@@ -94,7 +101,8 @@ export function placeGroundMoves(context: {
         return changeAt({ roof: on, ...(reason.kind === 'photo' ? { side: reason.side } : {}) });
       case 'move_thing':
       case 'change_thing':
-        return 'thing' in reason ? changeAt({ thing: reason.thing }) : undefined;
+      case 'move_box':
+        return inTheWay(reason).forEach(changeAt);
       case 'turn_on':
         return reason.kind === 'side_off' ? openLaying(on, { sidesOff: reason.others }) : undefined;
       case 'place_more':

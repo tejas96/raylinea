@@ -1,0 +1,99 @@
+import type { CableName } from './wiring-ids';
+import type { NoPlace } from './wiring-place-read';
+import { type StringFault, stringHolds } from './wiring-reads';
+
+/**
+ * What can be wrong with a wiring (`T-M05-006`), the worst first. A red one holds *Next*: it breaks
+ * something, or it cannot be. An amber one only warns.
+ */
+
+export type FaultTone = 'red' | 'amber';
+
+/** A fault with the numbers its line says; a string or an inverter is named by its place in the list, from 1. */
+export type WiringFault =
+  | {
+      readonly kind: 'string';
+      readonly string: number;
+      readonly fault: StringFault;
+      readonly panels: number;
+      readonly volts: { readonly coldV: number; readonly hotV: number } | null;
+    }
+  /** Its wall or its roof is gone. */
+  | { readonly kind: 'gone'; readonly box: number; readonly from: 'wall' | 'roof' }
+  /** Something stands over it, or it cannot stand there any more. */
+  | { readonly kind: 'blocked'; readonly box: number; readonly why: NoPlace | 'walkway' }
+  /** Made for inside, and it stands in the rain. */
+  | { readonly kind: 'indoors'; readonly box: number }
+  /** More panel kW than its datasheet allows. */
+  | {
+      readonly kind: 'over_panels';
+      readonly box: number;
+      readonly panelKw: number;
+      readonly mostKw: number;
+    }
+  /** Three phases on a meter that has one; or one phase where the site is too big for it. */
+  | { readonly kind: 'three_phase'; readonly box: number }
+  | { readonly kind: 'one_phase'; readonly box: number; readonly underKw: number }
+  | { readonly kind: 'other_volts'; readonly box: number; readonly volts: number }
+  /** A cable that cannot carry its fuse or its breaker, or that loses too much. */
+  | { readonly kind: 'thin_cable'; readonly cable: CableName; readonly string: number | null }
+  | {
+      readonly kind: 'loses';
+      readonly cable: CableName;
+      readonly string: number | null;
+      readonly lossPercent: number;
+    }
+  /** No way leads from a string to its inverter. */
+  | { readonly kind: 'no_way'; readonly string: number }
+  | { readonly kind: 'free'; readonly panels: number }
+  | { readonly kind: 'cold_guess'; readonly coldC: number; readonly km: number | null }
+  | { readonly kind: 'in_sun'; readonly box: number; readonly hours: number }
+  | { readonly kind: 'way_out' | 'walk' | 'empty'; readonly box: number }
+  | { readonly kind: 'full' | 'big'; readonly box: number; readonly percent: number }
+  /** A number of its datasheet is missing, and one is guessed. */
+  | { readonly kind: 'guessed'; readonly box: number; readonly amps: number }
+  | { readonly kind: 'phase_gap'; readonly kw: number }
+  /** More than a 1-phase meter takes. */
+  | { readonly kind: 'one_phase_meter'; readonly kw: number; readonly underKw: number }
+  | { readonly kind: 'over_load'; readonly kw: number; readonly loadKw: number }
+  /** Each panel needs a part here that shuts it off. */
+  | { readonly kind: 'shut_off' }
+  /** Past what the street's line takes: an engineer groups them by transformer. */
+  | { readonly kind: 'transformer'; readonly mostKw: number };
+
+export type FaultKind = WiringFault['kind'];
+
+/** Every kind, the worst first: the list and the bar go by it. */
+export const FAULT_KINDS: readonly FaultKind[] = [
+  'gone',
+  'string',
+  'blocked',
+  'indoors',
+  'three_phase',
+  'one_phase',
+  'other_volts',
+  'over_panels',
+  'thin_cable',
+  'no_way',
+  'free',
+  'one_phase_meter',
+  'over_load',
+  'empty',
+  'full',
+  'cold_guess',
+  'guessed',
+  'loses',
+  'way_out',
+  'in_sun',
+  'walk',
+  'big',
+  'phase_gap',
+  'shut_off',
+  'transformer',
+];
+const REDS: ReadonlySet<FaultKind> = new Set(FAULT_KINDS.slice(0, FAULT_KINDS.indexOf('free')));
+
+export const faultTone = (fault: WiringFault): FaultTone => {
+  if (fault.kind === 'string') return stringHolds(fault.fault) ? 'red' : 'amber';
+  return REDS.has(fault.kind) ? 'red' : 'amber';
+};

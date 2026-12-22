@@ -3,16 +3,13 @@ import type { Roof, StudioDocument } from './document';
 import type { GroundPoint } from './ground';
 import { objectsOf } from './objects-edit';
 import {
-  farFromRing,
-  insideRings,
   liesIn,
   meetsShape,
   NearIndex,
   type Quad,
-  quadMiddle,
   ringsMeet,
   ringUnder,
-  TOUCHING_M,
+  roundMeets,
 } from './panel-quads';
 import { rodKeeps } from './panel-rods';
 import {
@@ -34,6 +31,7 @@ import { materialTakesPanels } from './roof-material';
 import type { RoofScene } from './roof-scene';
 import { setbackLines } from './roof-setback';
 import { objectKeepClearOf, objectShapeOf, objectSwitchOf, type SiteObject } from './site-objects';
+import { type BoxThing, boxThingsOn } from './wiring-things';
 
 /**
  * The checker (`T-M05-004`): which placed panels no longer fit, and why. It is written apart from
@@ -84,6 +82,7 @@ interface RoofRead {
     readonly ground: RowGround;
   }[];
   readonly things: readonly Kept[];
+  readonly boxes: readonly BoxThing[];
   readonly free: readonly { readonly id: string; readonly corners: readonly GroundPoint[] }[];
   readonly rods: readonly { readonly id: string; readonly ring: Quad }[];
 }
@@ -93,25 +92,6 @@ interface Kept {
   readonly object: SiteObject;
   readonly ring: Quad;
   readonly round: boolean;
-}
-
-/** Whether a panel reaches into the round a box holds: read on the round's own axes, its edge at 1. */
-function roundMeets(quad: Quad, box: Quad): boolean {
-  const [a, b, , d] = box as readonly [GroundPoint, GroundPoint, GroundPoint, GroundPoint];
-  const middle = quadMiddle(box);
-  const wide = { e: (b.east - a.east) / 2, n: (b.north - a.north) / 2 };
-  const deep = { e: (d.east - a.east) / 2, n: (d.north - a.north) / 2 };
-  const [w, h] = [Math.hypot(wide.e, wide.n), Math.hypot(deep.e, deep.n)];
-  const on = quad.map((at): GroundPoint => {
-    const [e, n] = [at.east - middle.east, at.north - middle.north];
-    return {
-      east: (e * wide.e + n * wide.n) / (w * w),
-      north: (e * deep.e + n * deep.n) / (h * h),
-    };
-  });
-  const centre = { east: 0, north: 0 };
-  const edge = 1 - TOUCHING_M / Math.min(w, h);
-  return insideRings(centre, [on]) || farFromRing(centre, on) < edge;
 }
 
 /** A thing's ground with its gap round it: a box on the thing's own turn. */
@@ -143,6 +123,7 @@ function roofRead(input: FaultInput, index: number, roof: Roof): RoofRead {
         ring: gapBox(object),
         round: objectShapeOf(object) === 'round',
       })),
+    boxes: boxThingsOn(document, roof.id),
     free: (document.panels?.keepFree ?? []).filter((area) => area.on === roof.id),
     rods: (document.panels?.safety.rods ?? [])
       .filter((rod) => rod.on === roof.id)
@@ -215,6 +196,9 @@ function faultOf(
   if (why !== null) return { why };
   const thing = thingUnder(input, read, placed, quad);
   if (thing !== null) return { why: 'thing', with: thing };
+  const lowM = placed.row.low.metres + OVERLAP_M;
+  const box = read.boxes.find(({ kept, overM }) => lowM < overM && ringsMeet(quad, kept));
+  if (box !== undefined) return { why: 'box', with: box.id };
   const rod = read.rods.find(({ ring }) => ringsMeet(quad, ring));
   if (rod !== undefined) return { why: 'rod', with: rod.id };
   const area = read.free.find((each) => meetsShape(quad, each.corners));

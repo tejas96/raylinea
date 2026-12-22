@@ -1,0 +1,244 @@
+/* The small parts the Wiring step's cards share (`T-M05-006`): a string's dot, an inverter's picture, a note
+   and a row. */
+
+/* A string's number on its own colour. */
+.hg-string-dot {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: calc(var(--sp-5) + var(--sp-0-5));
+  block-size: calc(var(--sp-5) + var(--sp-0-5));
+  border-radius: var(--r-pill);
+  background: var(--hg-string);
+  color: var(--scene-string-ink);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.hg-string-dot[data-size="sm"] {
+  inline-size: calc(var(--sp-4) + var(--sp-0-5));
+  block-size: calc(var(--sp-4) + var(--sp-0-5));
+}
+
+.hg-string-dot[data-size="lg"] {
+  inline-size: calc(var(--sp-6) + var(--sp-1));
+  block-size: calc(var(--sp-6) + var(--sp-1));
+  font-size: var(--fs-body-sm);
+}
+
+.hg-string-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.hg-string-pill > b {
+  font-weight: var(--fw-semibold);
+}
+
+/* One with something wrong wears a ring, so it is found among the others. */
+.hg-string-pill[data-fault="true"] > .hg-string-dot {
+  outline: var(--sp-0-5) solid var(--danger);
+  outline-offset: var(--hg-studio-line);
+}
+
+/* The inverter as it hangs on a wall. */
+.hg-inverter-arts {
+  display: inline-flex;
+  flex: none;
+  gap: var(--sp-1);
+}
+
+.hg-inverter-art {
+  display: block;
+  block-size: calc(var(--sp-16) + var(--sp-2));
+  inline-size: auto;
+}
+
+.hg-inverter-case {
+  fill: var(--scene-box-case);
+  stroke: var(--line-strong);
+}
+
+.hg-inverter-front {
+  fill: var(--scene-box-front);
+}
+
+.hg-inverter-screen {
+  fill: var(--scene-box-screen);
+}
+
+.hg-inverter-light {
+  fill: var(--success);
+}
+
+.hg-inverter-cables {
+  fill: none;
+  stroke: var(--scene-box-front);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* Two lines: what it is, and under it what follows. */
+.hg-wiring-said {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+  line-height: 1.35;
+}
+
+.hg-wiring-said > b {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  color: var(--text-primary);
+  text-wrap: pretty;
+}
+
+.hg-wiring-said > small {
+  font-size: var(--fs-body-sm);
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.hg-wiring-note {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--touch-min);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-tile);
+  background: var(--fill);
+  color: var(--text-primary);
+  text-align: start;
+}
+
+.hg-wiring-note > svg {
+  flex: none;
+}
+
+.hg-wiring-note.hg-wiring-tone-info > svg {
+  color: var(--text-secondary);
+}
+
+.hg-wiring-note.hg-wiring-tone-amber {
+  background: var(--warning-bg);
+}
+
+.hg-wiring-note.hg-wiring-tone-red {
+  background: var(--danger-bg);
+}
+
+/* A list in a card: it scrolls by itself, its card's title and acts stay. */
+.hg-wiring-list {
+  display: grid;
+  max-block-size: 42vh;
+  margin: 0;
+  margin-inline: calc(-1 * var(--sp-1));
+  padding: 0;
+  overflow: hidden auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.hg-wiring-list > li + li {
+  border-block-start: var(--hg-studio-line) solid var(--line-soft);
+}
+
+.hg-wiring-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: calc(var(--sp-12) + var(--sp-2));
+  padding: var(--sp-2) var(--sp-1);
+  border-radius: var(--r-sm);
+  color: var(--text-primary);
+  text-align: start;
+}
+
+.hg-wiring-row > svg {
+  flex: none;
+}
+
+.hg-wiring-row .hg-inverter-art {
+  block-size: var(--sp-10);
+}
+
+.hg-wiring-row-off .hg-inverter-arts {
+  opacity: 0.45;
+}
+
+.hg-wiring-row-off .hg-wiring-said > b {
+  color: var(--text-secondary);
+}
+
+.hg-wiring-row-glyph {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--sp-8);
+  color: var(--text-secondary);
+}
+
+.hg-wiring-tone-amber > :is(svg, .hg-wiring-row-glyph) {
+  color: var(--warning-text);
+}
+
+.hg-wiring-tone-red > :is(svg, .hg-wiring-row-glyph) {
+  color: var(--danger-text);
+}
+
+:is(.hg-wiring-note, .hg-wiring-row, .hg-wiring-link, .hg-wiring-back):focus-visible {
+  outline: var(--sp-0-5) solid var(--accent);
+  outline-offset: calc(-1 * var(--sp-0-5));
+}
+
+@media (hover: hover) {
+  button.hg-wiring-row:hover {
+    background: var(--fill);
+  }
+
+  button.hg-wiring-note.hg-wiring-tone-info:hover {
+    background: var(--fill-hover);
+  }
+}
+
+/* A word on a pill: what is in use, what there is in stock, an earth pit. */
+.hg-wiring-tag {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: var(--sp-0-5) var(--sp-3);
+  border-radius: var(--r-pill);
+  background: var(--accent-subtle);
+  color: var(--accent-text);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  line-height: 1.5;
+}
+
+.hg-wiring-tag-quiet {
+  background: var(--fill);
+  color: var(--text-secondary);
+}
+
+@media (width >= 968px) {
+  /* Two columns where the card is wide: a long list of checks is read at once. */
+  .hg-wiring-list[data-columns="true"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--sp-6);
+  }
+
+  .hg-wiring-list[data-columns="true"] > li:nth-child(2) {
+    border-block-start: 0;
+  }
+}

@@ -1,6 +1,5 @@
 import { REQUEST_BODY_MAX_BYTES } from '@raylinea/contracts';
 import {
-  type History,
   objectToCentimetre,
   panelsToCentimetre,
   roofToCentimetre,
@@ -61,29 +60,12 @@ function wireShape({ faces, ...shape }: NonNullable<StudioDocument['roofs'][numb
 /** The room a save takes beside its document: the version it started from and its opening. */
 const SAVE_ROOM_BYTES = 256;
 
-/**
- * The most a change may bring a design to; one already past it may still be saved smaller, or put back as
- * it was (`fitsSave`). Smaller than what the api takes (`REQUEST_BODY_MAX_BYTES`): while a release rolls,
- * an api from before it may answer, and it takes 1 MB (`CLAUDE.md` §8).
- */
-const STUDIO_SAVE_MAX_BYTES = 1_048_576;
-
 const saveBytesOf = (document: StudioDocument): number =>
   new TextEncoder().encode(JSON.stringify(wireDocument(document))).length + SAVE_ROOM_BYTES;
 
 /**
- * The document's save stays under the size limit (`T-M05-003`): roofs and things each fit at their
- * caps, but not both at once, so a change past it is refused before it is sent. A change that makes a
- * design past it smaller is kept: it is the way back under it. So is an Undo or a Redo: the design was
- * that big before.
+ * The document's save stays under what the api takes (`T-M05-003`): roofs, things, rows and wiring each fit
+ * at their caps, but not all at once, so a change past it is refused before it is sent.
  */
-export function fitsSave(
-  document: StudioDocument,
-  before: History<StudioDocument> | null,
-): boolean {
-  const bytes = saveBytesOf(document);
-  if (bytes <= STUDIO_SAVE_MAX_BYTES) return true;
-  if (before === null || bytes > REQUEST_BODY_MAX_BYTES) return false;
-  const back = document === before.past.at(-1) || document === before.future[0];
-  return back || bytes < saveBytesOf(before.present);
-}
+export const fitsSave = (document: StudioDocument): boolean =>
+  saveBytesOf(document) <= REQUEST_BODY_MAX_BYTES;

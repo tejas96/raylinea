@@ -6,8 +6,10 @@ import type { GroundBox, SceneFit } from '../components/camera-poses';
 import type { CameraAsked, CameraFrame, FrameKept } from '../components/camera-reveal';
 import { panelFrames } from '../components/canvas-foot';
 import type { StudioDrive } from '../components/StudioCameraRig';
+import { livesIn3d } from '../constants';
 import { useCardKept } from './use-card-kept';
 import { REST, useCardRoom } from './use-card-room';
+import { useCheckFrame } from './use-check-frame';
 import type { ChromeRoom } from './use-chrome-room';
 import { useFacesFrame } from './use-faces-frame';
 import { useNewestFrame, useSheetFraming } from './use-newest-frame';
@@ -22,6 +24,13 @@ import type { SteelTapFrame } from './use-steel-tap-frame';
 import { useFrameFit } from './use-studio-slices';
 import { useThingReveal } from './use-thing-reveal';
 import { useWayUpReveal } from './use-way-up-reveal';
+import {
+  useWiringFrames,
+  useWiringViewKept,
+  wiredFitOf,
+  wiredFrameOf,
+  wiringKeepsOne,
+} from './use-wiring-frames';
 
 /**
  * What the canvas asks the camera to frame (`StudioCanvas`): a roof that closes is framed in the
@@ -69,14 +78,16 @@ export function useCanvasFrame(
   const changeStood = useSteelChangeStood(studio);
   const cardBack = useSteelCardBack(studio, ownView, changeStood);
   const steelKept = useSteelViewKept(studio, ownView, changeStood);
-  const { inPanels, inSteel, inRows } = rowsStepOf(studio.step);
+  const wiring = useWiringFrames(studio);
+  const wiringKept = useWiringViewKept(studio, wiring, ownView);
+  const { inPanels, whole, inRows } = rowsStepOf(studio.step);
   const panelsOpen = footHolder === 'panels';
   const onOne = keepsOne(studio);
   const aimM = aimHeightOf(studio, later, inRows);
   const wayUp = useWayUpReveal(studio.panels, aimM, free.bottom);
   const pages = card === REST ? null : card;
   const panels = usePanelsFrame(inRows, panelsOpen, pages, onOne, free, ownView, {
-    givesBack: steelKept.keep !== null,
+    givesBack: steelKept.keep !== null || wiringKept.keep !== null,
   });
   const asks = [
     askOf('room', sheetFraming),
@@ -91,6 +102,8 @@ export function useCanvasFrame(
     ...steelFrames.goes.map((one) => askOf('goes', one?.ask)),
     ...steelFrames.rooms.map((one) => askOf('room', one?.ask)),
     askOf('room', cardBack),
+    askOf('goes', wiring.goes?.ask),
+    askOf('room', wiring.room?.ask),
   ];
   const frameOn = useNewestFrame(asks.map((ask) => ask?.on ?? null));
   // A later frame ends the landing, so the camera never flies back to it when that frame clears.
@@ -116,19 +129,25 @@ export function useCanvasFrame(
   const own = [sightBox, check, rowClose, steelBox, ...steelBoxes].find(
     (each) => each !== null && frameOn === each.ask,
   );
-  const box = own?.box ?? null;
+  const wired = wiredFrameOf(wiring, frameOn);
+  const box = own?.box ?? wired.box;
   // A thing checked is looked at its middle height; every other frame at the roofs' top.
-  const upM = own?.upM ?? aimM;
+  const upM = own?.upM ?? wired.upM ?? aimM;
   const dropM = dropOf(studio);
   const tops = useRoofTops(studio, inRows);
   const how = useMemo(
-    () => ({ dropM, tops, near: later, close: inRows, steel: inSteel }),
-    [dropM, tops, later, inRows, inSteel],
+    () => ({ dropM, tops, near: later, close: inRows, steel: whole }),
+    [dropM, tops, later, inRows, whole],
   );
-  const rigFit = useMemo(() => rigFitOf(box, fit, { upM, ...how }), [box, fit, upM, how]);
+  const rigFit = useMemo(
+    () => wiredFitOf(rigFitOf(box, fit, { upM, ...how }), wired),
+    [box, fit, upM, how, wired],
+  );
   const house = useMemo(() => rigFitOf(null, fit, { upM: aimM, ...how }), [fit, aimM, how]);
   const heldView = heldViewOf(studio, inPanels && onOne, steelFrames.tap);
-  const kept = keptIn(studio.step, { steel: steelKept, row: rowKept, size: sizeKept });
+  const kept = keptIn(studio.step, {
+    ...{ steel: steelKept, wiring: wiringKept, row: rowKept, size: sizeKept },
+  });
   const kind = kindOfAsk(asks, frameOn);
   const asked = useMemo(
     (): CameraFrame => ({
@@ -152,21 +171,25 @@ const kindOfAsk = (asks: readonly (CameraAsked | null)[], on: object | null): Ca
 /** The part that gives the view back in this step: the steel's card, a row come close to, the size card. */
 const keptIn = (
   step: StudioScreen['step'],
-  { steel, row, size }: Readonly<Record<'steel' | 'row' | 'size', FrameKept>>,
-): FrameKept => (step === 'structure' ? steel : step === 'panels' ? row : size);
+  { steel, wiring, row, size }: Readonly<Record<'steel' | 'wiring' | 'row' | 'size', FrameKept>>,
+): FrameKept => {
+  if (step === 'structure') return steel;
+  if (step === 'wiring') return wiring;
+  return step === 'panels' ? row : size;
+};
 
 /** A row too thin for a finger, or one whose panels are changed, is gone to; any other only comes into the room. */
 const rowKindOf = (row: RowFrame | null): CameraAsk =>
   row !== null && row.reveal === null ? 'goes' : 'room';
 
 /**
- * The steps that frame the panels: the Panels step, and the Structure step, which frames its steel as
- * the panels are framed — every panel as large as the room over the foot lets it.
+ * The steps that frame the panels: the Panels step, and the Structure and the Wiring step, which frame
+ * the whole building down to its foot, for its steel and the cables on its walls.
  */
 function rowsStepOf(step: StudioScreen['step']) {
   const inPanels = step === 'panels';
-  const inSteel = step === 'structure';
-  return { inPanels, inSteel, inRows: inPanels || inSteel };
+  const whole = livesIn3d(step);
+  return { inPanels, whole, inRows: inPanels || whole };
 }
 
 /** One row is in hand; several are picked on the whole roofs. */
@@ -185,7 +208,8 @@ const keepsOne = (studio: StudioScreen): boolean =>
   rowInHand(studio) ||
   (studio.panels.wayUp?.places.length ?? 0) > 0 ||
   steelInHand(studio) ||
-  steelKeepsOne(studio);
+  steelKeepsOne(studio) ||
+  wiringKeepsOne(studio);
 
 const FIRM: NonNullable<StudioScreen['heldView']> = { clear: null };
 
@@ -204,8 +228,12 @@ const heldViewOf = (
  * its own; or the foot at rest, its pill, a row's bar or one line about the roof. A phone's street photo
  * stands in the bar's place and is neither.
  */
-function cardAt({ step, panels, steel, road }: StudioScreen, holder: FootHolder): string | null {
+function cardAt(
+  { step, panels, steel, wiring, road }: StudioScreen,
+  holder: FootHolder,
+): string | null {
   if (step === 'structure') return steelCardAt(steel, holder);
+  if (step === 'wiring') return holder === 'panels' ? (wiring.foot?.kind ?? REST) : REST;
   if (step !== 'panels') return null;
   if (holder === 'bar') return road.view.open === 'closed' ? REST : null;
   if (holder !== 'panels') return null;
@@ -240,12 +268,13 @@ function aimHeightOf(studio: StudioScreen, later: boolean, close: boolean): numb
 
 /**
  * How far the lowest roof's top lies under the tallest one's; from straight above nothing shows of it.
- * The Structure step frames the whole building, down to its foot: the camera looks half way up it.
+ * The Structure and the Wiring step frame the whole building, down to its foot: the camera looks half
+ * way up it.
  */
 function dropOf({ view, scene, step }: StudioScreen): number {
   const tops = scene.levels.map((level) => level.topM);
   if (view === 'top' || tops.length === 0) return 0;
-  const lows = step === 'structure' ? scene.levels.map((level) => level.footM) : tops;
+  const lows = livesIn3d(step) ? scene.levels.map((level) => level.footM) : tops;
   return Math.max(...tops) - Math.min(...lows);
 }
 
@@ -266,30 +295,4 @@ function rigFitOf(
   if (own !== null) return near ? { ...own, upM, near, close, steel } : { ...own, upM };
   if (roofs === null || !near) return roofs;
   return { ...roofs, upM, near, close, steel, dropM: close ? dropM : 0, ...(tops && { tops }) };
-}
-
-/** The least ground round a checked thing the camera frames, each way from its middle. */
-const CHECK_ROOM_M = 6;
-
-/**
- * Check one by one goes to each thing (`T-M05-003`, frame 3): a new ask for each thing in hand,
- * its box with room round it, looked at its middle height, so a tree on the ground stands in the
- * middle of the view; `null` while nothing is checked. Once checking ends, the look glides back
- * to the roofs' top, unless the view is the person's own.
- */
-function useCheckFrame(studio: StudioScreen): { ask: object; box: GroundBox; upM: number } | null {
-  const { note, picked } = studio.objects;
-  const id = note?.kind === 'checking' ? (picked?.id ?? null) : null;
-  const thing = id === null ? undefined : studio.objectsDrawn.shown.find((each) => each.id === id);
-  const ask = useMemo(() => (id === null ? null : {}), [id]);
-  const east = thing?.at.east ?? 0;
-  const north = thing?.at.north ?? 0;
-  const half = Math.max(CHECK_ROOM_M, (thing?.width ?? 0) / 2, (thing?.depth ?? 0) / 2);
-  const upM = (thing?.footM ?? 0) + (thing?.height ?? 0) / 2;
-  const box = useMemo(
-    () => ({ west: east - half, east: east + half, south: north - half, north: north + half }),
-    [east, north, half],
-  );
-  const found = thing !== undefined;
-  return useMemo(() => (ask === null || !found ? null : { ask, box, upM }), [ask, found, box, upM]);
 }

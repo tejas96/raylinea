@@ -6,7 +6,11 @@ import {
   type StudioDocument,
   tableByEngineer,
 } from '@raylinea/domain';
-import { STEEL_SPOT_KINDS, type SteelSpotKind } from '@raylinea/domain/studio-kernel';
+import {
+  STEEL_SPOT_KINDS,
+  type SteelAnswer,
+  type SteelSpotKind,
+} from '@raylinea/domain/studio-kernel';
 import { useMemo } from 'react';
 import { PICKED, STANDING } from './steel-card-keys';
 import {
@@ -47,20 +51,29 @@ const FAMILIES: readonly SpotFamily[] = STEEL_SPOT_KINDS.map((kind) => FAMILY[ki
 const NO_ROWS: ReadonlySet<string> = new Set();
 const NO_IDS: readonly string[] = [];
 
+/** The rows whose steel an engineer draws, every row of their table. */
+const byEngineerOf = (
+  made: SteelAnswer['made'] | null,
+  marked: ReadonlySet<string>,
+): readonly string[] =>
+  made === null || marked.size === 0
+    ? NO_IDS
+    : made.rows.flatMap((table) => (tableByEngineer(table, marked) ? table.rows : []));
+
 /**
  * What the 3D draws: the card's picks in blue glass, else the design's own steel — and just after the
  * yes, until it is made, the picks it was chosen as, so nothing blinks. The offer rises again when
  * `frame`, the frame looked at, changes.
  */
 function steelDrawnOf(
-  here: boolean,
+  { here, shown }: { readonly here: boolean; readonly shown: boolean },
   { drawn: answers, near }: Pick<StepSteels, 'drawn' | 'near'>,
   frame: CardFrame | null,
   cardShown: boolean,
   /** The rows a person marked *An engineer draws it* (`steelRowsByEngineer`). */
   marked: ReadonlySet<string> = NO_ROWS,
 ): Omit<SteelDrawn, 'weather' | 'walks' | 'zones' | 'lit' | 'marked' | 'taps' | 'rods' | 'fall'> {
-  if (!here) return NO_STEEL_DRAWN;
+  if (!here && !shown) return NO_STEEL_DRAWN;
   const own = cardShown ? undefined : answers.get(STANDING);
   const got = own ?? answers.get(PICKED);
   const made = got === undefined || got === 'failed' ? null : got.made;
@@ -75,10 +88,7 @@ function steelDrawnOf(
     look: cardShown ? 'offer' : 'steel',
     rise: cardShown ? frame : null,
     rows: new Set([...nearIds, ...(made?.rows ?? []).flatMap((row) => row.rows)]),
-    byEngineer:
-      made === null || marked.size === 0
-        ? NO_IDS
-        : made.rows.flatMap((table) => (tableByEngineer(table, marked) ? table.rows : [])),
+    byEngineer: byEngineerOf(made, marked),
   };
 }
 
@@ -90,6 +100,8 @@ function steelDrawnOf(
  */
 export function useSteelStepDrawn(input: {
   readonly here: boolean;
+  /** Another step draws the design's own steel under the panels: Wiring. */
+  readonly shown: boolean;
   readonly steels: Pick<StepSteels, 'drawn' | 'near'>;
   readonly frame: CardFrame | null;
   readonly cardShown: boolean;
@@ -104,7 +116,7 @@ export function useSteelStepDrawn(input: {
     readonly fall: readonly SteelFallDrawn[];
   };
 }): Omit<SteelDrawn, 'weather' | 'lit' | 'marked'> {
-  const { here, frame, cardShown, walks, acts, split, document, scene, floor } = input;
+  const { here, shown, frame, cardShown, walks, acts, split, document, scene, floor } = input;
   const { drawn, near } = input.steels;
   const zones = useMemo(
     () => (acts?.kind === 'purlin' ? { row: acts.row, zones: acts.zones } : null),
@@ -121,12 +133,12 @@ export function useSteelStepDrawn(input: {
   const marked = useMemo(() => byEngineerStanding(byEngineer, panels), [byEngineer, panels]);
   return useMemo(
     () => ({
-      ...steelDrawnOf(here, { drawn, near }, frame, cardShown, marked),
+      ...steelDrawnOf({ here, shown }, { drawn, near }, frame, cardShown, marked),
       walks,
       zones,
       taps,
       ...floor,
     }),
-    [here, drawn, near, frame, cardShown, marked, walks, zones, taps, floor],
+    [here, shown, drawn, near, frame, cardShown, marked, walks, zones, taps, floor],
   );
 }

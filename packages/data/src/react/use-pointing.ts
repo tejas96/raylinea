@@ -5,6 +5,7 @@ import {
   type SiteLineUp,
   type StepInHand,
   type StudioView,
+  showsSteel,
 } from '@raylinea/domain';
 import type { SiteGrids } from '@raylinea/domain/studio-kernel';
 import type { PanelsDrawn } from './panels-drawn';
@@ -38,7 +39,7 @@ export function usePointing({
         {
           ...stands,
           rows: panels.hand === null ? panels.rows : [...panels.rows, panels.hand.row],
-          steel: step === 'structure' ? steel : null,
+          steel: showsSteel(step) ? steel : null,
           scan:
             scan.on && view !== 'top' && scan.grids !== null
               ? { grids: scan.grids, lineUp: scan.lineUp }

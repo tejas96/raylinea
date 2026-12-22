@@ -7,7 +7,7 @@ import type { StudioScreen } from './studio-screen-view';
  * What each kind of move changes, named once beside the model: a value held in the hand (a height
  * on its slider, a number on its row) moves its roof, the marks and rows that show it, and the
  * camera that frames its top; the pencil over the map moves the draft and its guides; a dragged
- * corner moves its roof and what is drawn of it; the sun's time moves the sun; the roof's edge
+ * corner moves its roof and what is drawn of it, a dragged inverter the wiring; the sun's time moves the sun; the roof's edge
  * dragged on the street photo moves the road view. Every other field
  * keeps its very object through the move (`tests/react/studio-each-move`, `studio-held-values`).
  */
@@ -48,6 +48,7 @@ export const STUDIO_MOVE_FIELDS = {
     'linesOf',
     'objectsDrawn',
     'panelsDrawn',
+    'wiringDrawn',
   ],
   sun: ['light', 'sunBar'],
   roadLine: ['road'],

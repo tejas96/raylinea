@@ -30,7 +30,9 @@ export type PanelFaultWhy =
   /** On an area a person keeps free. */
   | 'free'
   /** On a lightning rod. */
-  | 'rod';
+  | 'rod'
+  /** On an inverter, or on the place before it. */
+  | 'box';
 
 export interface PanelFault {
   readonly row: string;
@@ -65,6 +67,8 @@ export interface PanelsCut {
   readonly why: PanelFaultWhy;
   /** The one thing that is, by id; `null` for any other reason. */
   readonly thing: string | null;
+  /** The inverter that is, by id. */
+  readonly box: string | null;
   /** Not all of them have that one reason. */
   readonly mixed: boolean;
 }
@@ -75,6 +79,7 @@ const WHY_ORDER: readonly PanelFaultWhy[] = [
   'off',
   'edge',
   'thing',
+  'box',
   'rod',
   'free',
   'row',
@@ -100,13 +105,15 @@ export function panelsCutOf(
   const place = ({ fault }: { readonly fault: PanelFault }) => WHY_ORDER.indexOf(fault.why);
   const [most] = [...counted.values()].sort((a, b) => b.count - a.count || place(a) - place(b));
   if (most === undefined) return null;
+  const { why, with: by = null } = most.fault;
   const cut = new Set(faults.map((fault) => fault.row));
   return {
     count: faults.length,
     rows: cut,
     roofs: [...new Set(rows.filter((row) => cut.has(row.id)).map((row) => row.on))],
-    why: most.fault.why,
-    thing: most.fault.why === 'thing' ? (most.fault.with ?? null) : null,
+    why,
+    thing: why === 'thing' ? by : null,
+    box: why === 'box' ? by : null,
     mixed: counted.size > 1,
   };
 }

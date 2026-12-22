@@ -16,6 +16,19 @@ export interface PanelAt {
 /** One panel as a key: a panel is on one string at most. */
 export const panelKey = ({ row, cell }: PanelAt): string => `${row}|${cell}`;
 
+/** A panel that keeps less of its sun than this stands in shade for much of the day. */
+const DARK_BELOW = 0.75;
+
+/** The panels that stand in shade for much of the day, by key, from the sun each place of a row keeps. */
+export const darkPanelsOf = (
+  suns: readonly { readonly row: string; readonly shares: ArrayLike<number> }[],
+): readonly string[] =>
+  suns.flatMap(({ row, shares }) =>
+    Array.from(shares).flatMap((share, cell) =>
+      share > 0 && share < DARK_BELOW ? [panelKey({ row, cell })] : [],
+    ),
+  );
+
 /** The panels of some runs, in the order the current walks them. */
 export const panelsOfRuns = (runs: readonly PanelRun[]): readonly PanelAt[] =>
   runs.flatMap(({ row, from, to }) => {

@@ -7,6 +7,7 @@ import { ROD_OPACITY, rodRing } from './panel-rods';
 import type { RoofScene, ScenePrism } from './roof-scene';
 import type { RoofCut } from './site-map-cut';
 import { castsFromModel, objectFactsOf, objectSwitchOf, type SiteObject } from './site-objects';
+import { boxThingsOf } from './wiring-things';
 
 /**
  * What the things add to the one shade model (`T-M05-003`, review fix): a thing added by hand casts
@@ -130,6 +131,17 @@ const rodCasters = (
     };
   });
 
+/** An inverter that stands on a roof or on the ground casts as its case on its stand does. */
+const boxCasters = (
+  document: StudioDocument,
+  scene: Pick<RoofScene, 'prisms' | 'faces' | 'levels'>,
+  roofIndex: ReadonlyMap<string, number>,
+): readonly ScenePrism[] =>
+  boxThingsOf(document).flatMap(({ on, body }) => {
+    const roof = on === null ? null : (roofIndex.get(on) ?? null);
+    return castersOf(body, objectFootAt({ ...scene, walls: [], skins: [] }, roof, body.at));
+  });
+
 /** The things' part of the one shade model, at the places `scene` was built from. */
 export function objectShadeOf(
   document: StudioDocument,
@@ -153,6 +165,7 @@ export function objectShadeOf(
       });
     }
   }
+  prisms.push(...boxCasters(document, scene, roofIndex));
   prisms.push(...rodCasters(document, scene, roofIndex));
   return { prisms, cuts };
 }

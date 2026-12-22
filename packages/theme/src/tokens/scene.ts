@@ -122,6 +122,40 @@ export const DAYLIGHT = {
   'scene-walk-frp': '#9A9C96',
   'scene-walk-aluminium': '#C9CED2',
   'scene-walk-rubber': '#3D4247',
+  // The strings of panels (`T-M05-006`), each its own colour on the panels and on its cable: art, never
+  // words; a dark number stands on it. None is an offer's blue, a warning's amber, a refusal's red, or
+  // the earth wire's green, so a colour never says more than which string it is.
+  'scene-string-1': '#1FC0AE',
+  'scene-string-2': '#B07CFF',
+  'scene-string-3': '#FF86C3',
+  'scene-string-4': '#B9D23C',
+  'scene-string-5': '#D3AB7A',
+  'scene-string-6': '#8FE6D2',
+  'scene-string-7': '#C56FD8',
+  'scene-string-8': '#A9AD4C',
+  'scene-string-9': '#CDC2FF',
+  'scene-string-ink': '#10182A',
+  // The grid's side of the wiring, the earth's wire, and what a person should look at.
+  'scene-wire-grid': '#F0B429',
+  'scene-wire-earth': '#37B24D',
+  'scene-look': '#E39A1C',
+  // A cable cut across, on the card that picks its size: copper in its red sheath.
+  'scene-wire-copper': '#E08A45',
+  'scene-wire-sheath': '#CF3B2C',
+  // The dark line under each cable, so it reads on a light wall and on a dark panel.
+  'scene-wire-under': '#0B1626',
+  // A wall by its hours of sun, while an inverter is in hand: cool, warm, hot. Never red: it may stand there.
+  'scene-wall-cool': '#2C6FD6',
+  'scene-wall-warm': '#F08A24',
+  'scene-wall-hot': '#A85414',
+  // An inverter, a breaker box and a meter: their case, their front, a display and its light.
+  'scene-box-case': '#F3F4F4',
+  'scene-box-front': '#2C333A',
+  'scene-box-screen': '#8FD3FF',
+  'scene-board-case': '#D8DDE1',
+  'scene-board-window': '#8FA3B0',
+  'scene-meter-case': '#E8E6DF',
+  'scene-meter-screen': '#9FB49A',
 } as const;
 
 /** The roofs' glows, in the order roofs take them. */
@@ -132,6 +166,19 @@ export const ROOF_TINTS = [
   'scene-tint-4',
   'scene-tint-5',
   'scene-tint-6',
+] as const satisfies readonly (keyof typeof DAYLIGHT)[];
+
+/** The strings' colours, in the order strings take them. */
+export const STRING_COLOURS = [
+  'scene-string-1',
+  'scene-string-2',
+  'scene-string-3',
+  'scene-string-4',
+  'scene-string-5',
+  'scene-string-6',
+  'scene-string-7',
+  'scene-string-8',
+  'scene-string-9',
 ] as const satisfies readonly (keyof typeof DAYLIGHT)[];
 
 /** The sky's colours, each a horizon and a zenith for one light of the day. */

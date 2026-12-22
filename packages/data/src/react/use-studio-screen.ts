@@ -56,6 +56,7 @@ import { useStudioSheet } from './use-studio-sheet';
 import { useStudioStairs } from './use-studio-stairs';
 import { useSunBar, viewSetterOf } from './use-sun-bar';
 import { useSunShade } from './use-sun-shade';
+import { useWiringLost } from './use-wiring-lost';
 
 /**
  * The studio's canvas (`T-M05-002a`): the design, its document and the sky picture under it; each
@@ -178,9 +179,9 @@ export function useStudioScreen(designId: string, formats: FormatPack): StudioSc
   const here = roadViewHasPlace(view, lidarView.on);
   const road = useRoadView({ document, latest, change, editable, here, picture, pin, site, model });
   const draw = drawOf(sheet, toView, lidarAct, roof.moves);
-  const { objects, panels, steel, measure, toStep, rail, ...later } = useLaterSteps({
+  const { objects, panels, steel, wiring, measure, toStep, rail, ...later } = useLaterSteps({
     ...{ designId, formats, opened, document, latest, change, editable, site, pin, shown, facts },
-    ...{ designFull: full, setFull, closeFull, scene: model.scene, steps, lidarAct, view },
+    ...{ units, designFull: full, setFull, closeFull, scene: model.scene, steps, lidarAct, view },
     ...{ system, toRoof: draw },
     ...{ sunOpen: sun.view.sunBar.view !== null, lidarOn: lidarView.on, scan: lidar.screen.scan },
     ...{ see: (to) => see(to), roofsWaiting: model.roofList.waiting },
@@ -241,12 +242,12 @@ export function useStudioScreen(designId: string, formats: FormatPack): StudioSc
     lidarFoot: lidarHoldsFoot(lidarView, lidarScanWaits(lidar.screen.scan)),
     ...{ step: steps.step, objectsLengths: objects.screen.state.lengths },
     panelsFoot: later.footOpen || steelAsk !== null,
-    panelsBeside: panels.screen.besideOpen,
-    measuring: measure.screen.on,
+    ...{ panelsBeside: panels.screen.besideOpen, measuring: measure.screen.on },
   });
   // A roof half drawn, or its size card, waits for the Roof step: no other step frames it.
   const job = jobIn(steps.step, roofStep);
   const roofView = roofViewIn(roof.view, steps.step);
+  const asked = useWiringLost(steelAsk, panels.drawn, wiring.drawn, model.scene);
   const heldView = useHeldView(fit, job, panel.view.panel, sheetOpen, later.objectsInHand);
   return {
     read,
@@ -263,10 +264,9 @@ export function useStudioScreen(designId: string, formats: FormatPack): StudioSc
     road,
     step: steps.step,
     ...{ objects: objects.screen, objectsDrawn: objects.drawn },
-    ...{ panels: panels.screen, panelsDrawn: panels.drawn },
+    ...{ panels: panels.screen, wiring: wiring.screen, ...asked },
     ...{ steel: steel.screen, steelDrawn: steel.drawn },
-    ...{ measure: measure.screen, measureDrawn: measure.drawn },
-    lidar: lidar.screen,
+    ...{ measure: measure.screen, measureDrawn: measure.drawn, lidar: lidar.screen },
     lidarCuts: useLidarCuts(shown, model.scene, site, objects.drawn, lidar.screen),
     ...shade,
     editing,

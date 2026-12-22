@@ -1,8 +1,8 @@
 import {
   type DrawnOnPiece,
+  MAKER_FAILED,
   type PanelAsk,
   type SiteReaders,
-  STEEL_FAILED,
 } from '@raylinea/data/react/studio';
 import { imageOf } from '../components/ground-picture-build';
 import { deviceHintsNow } from './use-device-hints';
@@ -12,8 +12,8 @@ export type DecodedPiece = DrawnOnPiece & { readonly bitmap?: ImageBitmap };
 
 /**
  * The web's readers of the site (`T-M05-002`, part g; `T-M05-002g`), each lane on its own Web
- * Worker, started at its first ask (the steel's and the walkways', on the step before:
- * `warmSteelReader`) and kept, each answer matched to its ask by number. Roof reads and the line-up
+ * Worker, started at its first ask (the steel's, the walkways' and the wiring's, on the step before:
+ * `warmSteelReader`, `warmWiringReader`) and kept, each answer matched to its ask by number. Roof reads and the line-up
  * are light and each one answers. Sunlight, the scan's fits and its mesh are heavy,
  * so they never queue: while one is worked out only the newest ask waits, and every ask it passes
  * is answered empty at once (its asker has moved on). The panel maths is asked for several layouts
@@ -38,7 +38,8 @@ type Kind =
   | 'roof_suns'
   | 'check'
   | 'steel'
-  | 'walks';
+  | 'walks'
+  | 'wiring';
 
 interface Ask {
   readonly id: number;
@@ -209,7 +210,9 @@ function panelPassed(newer: Ask, waits: Ask): boolean {
 
 /** A panel ask with its design numbered: the worker makes a design ready once for all its asks. */
 type NumberedPanels = PanelAsk & { readonly numbered: number };
-const numberedDesign = <Input extends PanelAsk>(input: Input): Input & NumberedPanels => ({
+const numberedDesign = <Input extends Pick<PanelAsk, 'design'>>(
+  input: Input,
+): Input & Pick<NumberedPanels, 'numbered'> => ({
   ...input,
   numbered: numberOf(input.design),
 });
@@ -226,20 +229,29 @@ const checkLane = lane(NEWEST, () => null);
 /**
  * The steel (`T-M05-005`): a newer ask passes by an older one of its own scope that still waits, and an
  * ask of the rows in sight goes ahead of a waiting ask of every row, so the first answer of a drag
- * never waits for a whole site. A failed ask is answered `STEEL_FAILED`, never the `null` of one passed by.
+ * never waits for a whole site. A failed ask is answered `MAKER_FAILED`, never the `null` of one passed by.
  */
 const inSight = (ask: Ask) => (ask.input as { rows?: readonly string[] }).rows !== undefined;
 const steelLane = lane(
   (newer, waits) => inSight(newer) === inSight(waits),
   () => null,
-  { failed: () => STEEL_FAILED, ahead: inSight },
+  { failed: () => MAKER_FAILED, ahead: inSight },
 );
 
 /**
  * The walkways offered: heavy on a big site, so only the newest ask waits. A failed ask is answered
- * `STEEL_FAILED`, never the `null` of one passed by.
+ * `MAKER_FAILED`, never the `null` of one passed by.
  */
-const walksLane = lane(NEWEST, () => null, { failed: () => STEEL_FAILED });
+const walksLane = lane(NEWEST, () => null, { failed: () => MAKER_FAILED });
+
+/** A wiring ask passes by every one of another design, and the older ones of its own kind. */
+type NumberedWiring = Pick<NumberedPanels, 'numbered'> & { readonly want: string };
+const wiringPassed = (newer: Ask, waits: Ask): boolean => {
+  const [now, then] = [newer.input as NumberedWiring, waits.input as NumberedWiring];
+  return now.numbered !== then.numbered || now.want === then.want;
+};
+/** The wiring (`T-M05-006`), on a worker of its own: a string changed by hand never waits for the steel. */
+const wiringLane = lane(wiringPassed, () => null, { failed: () => MAKER_FAILED });
 
 /**
  * A piece the worker can read: a `data:` picture as sent, else the page decodes it — Google's
@@ -264,6 +276,9 @@ export const warmSteelReader = (): void => {
   walksLane.warm();
 };
 
+/** The wiring's worker, started on the step before it. */
+export const warmWiringReader = (): void => wiringLane.warm();
+
 /** The panel rows in sight, read from the camera as it stands when it is asked; the scene sets it. */
 export const rowsInSight: { current: SiteReaders['rowsInSight'] } = { current: undefined };
 
@@ -286,6 +301,7 @@ export const workerSiteReaders: SiteReaders = {
   steel: (input) => steelLane('steel', input),
   rowsInSight: (most) => rowsInSight.current?.(most) ?? [],
   walks: (input) => walksLane('walks', input),
+  wiring: (want, input) => wiringLane('wiring', { ...numberedDesign(input), want }),
   // A small device works Sunlight on the roofs alone (S2.6).
   device: deviceHintsNow(),
 };

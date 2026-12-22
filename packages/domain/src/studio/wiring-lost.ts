@@ -1,4 +1,5 @@
 import type { StudioDocument } from './document';
+import { filledCells } from './panel-rows';
 import { endsOnBox, type WiredString } from './wiring';
 import type { StringId } from './wiring-ids';
 import type { WiringRules } from './wiring-lengths';
@@ -62,4 +63,12 @@ export function wiringLostOf(
       },
     ];
   });
+}
+
+/** How many rows a change takes away, where it does nothing else to the panels; 0 where it does. */
+export function rowsTakenOf(before: StudioDocument, after: StudioDocument): number {
+  const was = new Map(before.panels?.rows.map((row) => [row.id, filledCells(row).length]));
+  const now = after.panels?.rows ?? [];
+  const same = now.every((row) => was.get(row.id) === filledCells(row).length);
+  return same ? was.size - now.length : 0;
 }

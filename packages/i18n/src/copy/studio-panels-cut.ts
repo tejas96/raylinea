@@ -23,6 +23,7 @@ const CUT = {
   raise: /*i18n*/ { id: 'Raise the row over it' },
   raiseShort: /*i18n*/ { id: 'Raise the row' },
   move: /*i18n*/ { id: 'Move the {thing}' },
+  moveBox: /*i18n*/ { id: 'Move the inverter' },
   look: /*i18n*/ { id: 'Show' },
   edgeGap: /*i18n*/ { id: 'Change the edge gap' },
   toCheck: /*i18n*/ { id: '{count, number} to check' },
@@ -36,6 +37,7 @@ const WHY: Readonly<Record<Exclude<PanelFaultWhy, 'thing'>, { id: string }>> = {
   row: /*i18n*/ { id: 'They stand on another row, or too near it.' },
   free: /*i18n*/ { id: 'You keep their place free.' },
   rod: /*i18n*/ { id: 'A lightning rod stands in their place.' },
+  box: /*i18n*/ { id: 'The inverter stands in their place.' },
 };
 const ON_ROOF = /*i18n*/ { id: '{roof}: {why}' };
 
@@ -63,6 +65,8 @@ export function studioPanelsCutWords(t: T, kindName: (kind: ObjectKind) => Trans
       rest === 0 ? t(CUT.elsewhere, { count }) : t(CUT.elsewhereSome, { count, rest }),
     cutRaise: (short: boolean) => t(short ? CUT.raiseShort : CUT.raise),
     cutMove: (thing: ObjectKind) => t(CUT.move, { thing: nameInLine(kindName(thing)) }),
+    /** An inverter in the way: moved in the Wiring step. */
+    moveBox: t(CUT.moveBox),
     cutLook: t(CUT.look),
     /** The way to what is wrong, where the edge gap alone is. */
     changeEdgeGap: t(CUT.edgeGap),

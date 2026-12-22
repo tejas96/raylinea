@@ -7,6 +7,8 @@
 export type { GroundOutline } from './site-layer';
 export {
   type DrawnOnPiece,
+  MAKER_FAILED,
+  type MakerFailed,
   type PanelAsk,
   type SiteFitReader,
   type SiteLineUpReader,
@@ -18,8 +20,8 @@ export {
   type SiteSteelReader,
   type SiteStreetReader,
   type SiteWalksReader,
-  STEEL_FAILED,
-  type SteelFailed,
+  type SiteWiringReader,
+  type WiringRead,
 } from './site-readers';
 // A finger on the steel works out the bars on the screen with the maker's own codes.
 export { steelBayTapped } from './steel-bay';
@@ -34,3 +36,5 @@ export type { PointingLine, SteelScreenOf, StudioPointing } from './studio-point
 export { useRoofDresses } from './use-roof-dresses';
 export type { SiteSunlightReader } from './use-site-sunlight';
 export { useStudioScreen } from './use-studio-screen';
+// A finger on a cable's dot, and where a pull of it leads.
+export { pointOf, pointsWith } from './wiring-dots';

@@ -2,13 +2,14 @@
 import type { SteadyStudio, SteelBarView, SteelPlace } from '@raylinea/data/react';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, Pressable, ShellGlyph, type ShellGlyphName, useFormat } from '@raylinea/ui';
-import { type ReactNode, useRef } from 'react';
+import { useRef } from 'react';
 import { useFlashOn } from '../hooks/use-flash-on';
+import { BarPlace, BarSaid } from './StudioBarPlace';
 import { footUndoOf, StudioFootUndo } from './StudioFootUndo';
 import { SteelSectionGlyph } from './StudioSteelArt';
 import { MORE_OPENER, type MoreStudio, StudioSteelMorePop, useMorePop } from './StudioSteelMore';
 import { StudioSteelPart } from './StudioSteelPart';
-import { WaitingCount, Working } from './StudioSteelTile';
+import { Working } from './StudioSteelTile';
 import { stockLength } from './steel-bar-length';
 import { frameKindNamed } from './steel-frame-name';
 import { holdsWord } from './steel-holds-word';
@@ -18,8 +19,6 @@ interface BarFacts {
     MoreStudio;
   readonly words: StudioCanvasWords;
   readonly phone: boolean;
-  /** *Done*: back to the lead's designs, saved. */
-  readonly onLeave: () => void;
 }
 
 const PLACE_GLYPH: Readonly<Record<SteelPlace, ShellGlyphName>> = {
@@ -28,56 +27,6 @@ const PLACE_GLYPH: Readonly<Record<SteelPlace, ShellGlyphName>> = {
   plan: 'dots-square',
   weather: 'wind',
 };
-
-/** A place on the bar: its glyph over its word, and a count where something waits there. */
-function Place({
-  glyph,
-  label,
-  count = 0,
-  coming = false,
-  said,
-  on,
-  open,
-  disabled = false,
-  className = '',
-  onPress,
-}: {
-  glyph: ShellGlyphName;
-  label: string;
-  count?: number;
-  /** The steel the count is of is made again: the ring beside the count. */
-  coming?: boolean;
-  /** What the count says to a screen reader. */
-  said?: string;
-  /** A place that is a switch (*Sizes*): whether it is on; absent for a place that opens. */
-  on?: boolean;
-  /** A place whose part opens over it (More on a laptop): whether that part stands open. */
-  open?: boolean;
-  /** Off for now, still in its place (Undo with nothing to take back). */
-  disabled?: boolean;
-  className?: string;
-  onPress: () => void;
-}) {
-  const state = {
-    ...(on === undefined ? {} : { selected: on }),
-    ...(open === undefined ? {} : { expanded: open }),
-  };
-  return (
-    <Pressable
-      className={`hg-steel-place ${className}`.trim()}
-      accessibilityLabel={count > 0 && said !== undefined ? `${label}, ${said}` : label}
-      accessibilityState={state}
-      disabled={disabled}
-      onPress={onPress}
-    >
-      <span className="hg-steel-place-glyph">
-        <ShellGlyph name={glyph} size="md" tone="current" />
-        {count > 0 ? <WaitingCount count={count} coming={coming} /> : null}
-      </span>
-      <span>{label}</span>
-    </Pressable>
-  );
-}
 
 /**
  * The steel's name: the frame most rows stand on — its legs and its rafters where a hand made them two
@@ -156,7 +105,7 @@ function SteelSaid({ bar, facts }: { bar: SteelBarView; facts: BarFacts }) {
  * More then holds no orange count, since its notes wait on an editor to set them.
  */
 function SteelBar({ bar, facts }: { bar: SteelBarView; facts: BarFacts }) {
-  const { studio, words, phone, onLeave } = facts;
+  const { studio, words, phone } = facts;
   const { steel } = studio;
   const editable = studio.editing.kind === 'editor';
   const moreOpen = steel.held?.kind === 'more';
@@ -167,7 +116,7 @@ function SteelBar({ bar, facts }: { bar: SteelBarView; facts: BarFacts }) {
       <SteelSaid bar={bar} facts={facts} />
       <span className="hg-steel-places">
         {phone && editable ? (
-          <Place
+          <BarPlace
             glyph="undo"
             label={words.undo}
             disabled={!studio.canUndo}
@@ -175,7 +124,7 @@ function SteelBar({ bar, facts }: { bar: SteelBarView; facts: BarFacts }) {
           />
         ) : null}
         {steel.places.map((place) => (
-          <Place
+          <BarPlace
             key={place}
             glyph={PLACE_GLYPH[place]}
             label={words.steel.place[place]}
@@ -184,7 +133,7 @@ function SteelBar({ bar, facts }: { bar: SteelBarView; facts: BarFacts }) {
           />
         ))}
         <span ref={opener} className="hg-steel-more-at">
-          <Place
+          <BarPlace
             glyph="dots"
             label={words.steel.place.more}
             count={editable ? bar.notes : 0}
@@ -198,23 +147,12 @@ function SteelBar({ bar, facts }: { bar: SteelBarView; facts: BarFacts }) {
       </span>
       {editable ? (
         <span className="hg-steel-next">
-          <Button variant="primary" size="md" onClick={onLeave}>
-            {words.steel.done}
+          <Button variant="primary" size="md" onClick={() => studio.moves.toStep('wiring')}>
+            {words.wiring.next(words.step('wiring'))}
           </Button>
         </span>
       ) : null}
       {moreOpen && !phone ? <StudioSteelMorePop studio={studio} words={words} panel={pop} /> : null}
-    </span>
-  );
-}
-
-/** One line and its acts, while there is no steel to show. */
-function SaidLine({ glyph, line, acts }: { glyph: ReactNode; line: string; acts: ReactNode }) {
-  return (
-    <span className="hg-panels-pill hg-steel-said">
-      {glyph}
-      <span className="hg-steel-said-line">{line}</span>
-      {acts === null ? null : <span className="hg-steel-said-acts">{acts}</span>}
     </span>
   );
 }
@@ -225,7 +163,7 @@ function SaidLine({ glyph, line, acts }: { glyph: ReactNode; line: string; acts:
  * card or another part holds the foot.
  */
 export function StudioSteelBar(facts: BarFacts) {
-  const { studio, words, onLeave } = facts;
+  const { studio, words } = facts;
   const { bar, said, moves, editable, sizes, held } = studio.steel;
   // On a phone More is a sheet that holds the foot by itself (`StudioSteelFoot`).
   if (facts.phone && held?.kind === 'more') return null;
@@ -237,7 +175,7 @@ export function StudioSteelBar(facts: BarFacts) {
   if (said === null || said.kind === 'failed') return null;
   if (said.kind === 'making') {
     return (
-      <SaidLine
+      <BarSaid
         glyph={<span className="hg-steel-spin" aria-hidden="true" />}
         line={words.steel.making}
         acts={null}
@@ -246,7 +184,7 @@ export function StudioSteelBar(facts: BarFacts) {
   }
   if (said.kind === 'no_panels') {
     return (
-      <SaidLine
+      <BarSaid
         glyph={<ShellGlyph name="solar-panel" size="md" tone="current" />}
         line={words.steel.noPanels}
         acts={
@@ -260,14 +198,14 @@ export function StudioSteelBar(facts: BarFacts) {
   // On a phone Undo stands first: one Undo brings back the steel *No steel* took off.
   const undo = footUndoOf(studio, words.undo, facts.phone && editable);
   return (
-    <SaidLine
+    <BarSaid
       glyph={<ShellGlyph name="canopy" size="md" tone="accent" />}
       line={words.steel.none(said.panels)}
       acts={
         editable ? (
           <>
             {undo === null ? null : <StudioFootUndo undo={undo} />}
-            <Button variant="ghost" size="md" onClick={onLeave}>
+            <Button variant="ghost" size="md" onClick={() => studio.moves.toStep('wiring')}>
               {words.steel.without}
             </Button>
             <Button variant="primary" size="md" onClick={moves.openCard}>

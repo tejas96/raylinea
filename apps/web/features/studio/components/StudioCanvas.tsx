@@ -49,6 +49,7 @@ import type { RoofMarksHandle } from './StudioRoofs';
 import { StudioSteelMarks } from './StudioSteelMarks';
 import { StudioSteelWalkHandles, walkTaps } from './StudioSteelWalkHandles';
 import { StudioToolRail } from './StudioToolRail';
+import { StudioWiringMarks } from './StudioWiringMarks';
 import { StudioScene } from './studio-scene-loading';
 
 /** The sun the scene is lit by before the site's own is known: high, so nothing waits on it. */
@@ -122,6 +123,7 @@ export function StudioCanvas({
     studio,
     drive,
     walkTaps(studio, drive, panelsScene.sizes, useMapTap(studio, drive, besideAt, roofMarks)),
+    panelsScene.wiring.handle,
   );
   const ownView = useOwnView();
   const framed = useCanvasFrame(studio, footHolder, room, frame, drive, ownView);
@@ -210,6 +212,10 @@ export function StudioCanvas({
         {/* The marks round a row of panels, over the roof's lines: a press on one is the map's. */}
         <div ref={marks} className="hg-studio-marks" {...press} />
         <StudioSteelMarks sizes={panelsScene.sizes} {...{ studio, words, free, desktop }} />
+        <StudioWiringMarks
+          handle={panelsScene.wiring.handle}
+          {...{ studio, words, free, desktop }}
+        />
         <StudioSteelWalkHandles studio={studio} feed={panelsScene.walks} {...{ drive, words }} />
         {aim !== null ? (
           <StudioLoupe at={aim} studio={studio} units={studio.units} drive={drive} />

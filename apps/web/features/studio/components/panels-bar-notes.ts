@@ -42,11 +42,11 @@ export function panelNotes({ studio, words }: BarFacts): BarView[] {
 
 /**
  * The catalog moved on since this design took its copy: said once, and taken over on a yes alone. It
- * stands until it is answered.
+ * stands until it is answered, and waits while a change asks its own question at the foot.
  */
 export function panelNews({ studio, words, format }: BarFacts): BarView[] {
   const { news, moves } = studio.panels;
-  if (news === null || studio.step !== 'panels') return [];
+  if (news === null || studio.step !== 'panels' || studio.steelAsk !== null) return [];
   return [
     message('panels-news', {
       tone: 'warning',

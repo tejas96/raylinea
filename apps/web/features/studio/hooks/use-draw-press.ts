@@ -10,6 +10,7 @@ import {
   useState,
 } from 'react';
 import type { StudioDrive } from '../components/StudioCameraRig';
+import type { WiringMarksHandle } from '../components/wiring-marks-handle';
 import { pointerScaleAt, pressMoved } from '../snap-reach';
 import { type Finger, replayDown } from './finger-replay';
 import { keyFieldOf, keysOwnedAt } from './key-field';
@@ -102,6 +103,7 @@ export function useDrawPress(
   drive: RefObject<StudioDrive | null>,
   /** A tap on the map, at its point on the page, whatever else it does. */
   onTapAt: (x: number, y: number) => void,
+  wiringMarks: RefObject<WiringMarksHandle | null>,
 ) {
   const { moves, roofStep } = studio;
   const drawing = roofStep.kind === 'drawing';
@@ -110,7 +112,7 @@ export function useDrawPress(
   const fingers = useRef(new Map<number, Finger>());
   const pinched = useRef(false);
   const [aim, setAim] = useState<{ x: number; y: number } | null>(null);
-  const drags = useModelDrags(studio, drive);
+  const drags = useModelDrags(studio, drive, wiringMarks, setAim);
   // Measure, in every step and view, takes the presses first while it runs (owner 2026-12-11).
   const measure = useMeasurePress(studio, drive);
   useObjectsMiddleAim(studio, drive);
@@ -187,11 +189,14 @@ export function useDrawPress(
       );
     }
   };
+  /** Measure takes every tap while it runs, and the Wiring step every tap on the house. */
+  const tapTaken = (event: PointerEvent<HTMLDivElement>) =>
+    measure.tap(event) || drags.wiringTap(event);
   /** A tap that was no drag: Measure's first, then a thing's, then the map's. */
   const onTap = (event: PointerEvent<HTMLDivElement>) => {
     const { clientX: x, clientY: y } = event;
     const touch = event.pointerType !== 'mouse';
-    if (measure.tap(event)) return;
+    if (tapTaken(event)) return;
     if (!drawing && objectsTookTap(studio, drive, x, y, touch)) return;
     // The Panels step takes every tap on the model too: a roof's sheet is the Roof step's.
     const near = () => sightsNear(drive, x, y, touch);

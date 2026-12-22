@@ -24,7 +24,7 @@ import { rowOutline } from './row-hand-drawn';
  * place on screen, on the roof model drawn now. A row whose roof or whose panel is gone is not drawn.
  */
 
-const NO_PANELS_DRAWN: Omit<PanelsDrawn, 'hand'> = {
+export const NO_PANELS_DRAWN: Omit<PanelsDrawn, 'hand'> = {
   ...{ rows: [], placing: [], walked: [], waysUp: [], lit: [], safety: NOTHING_DRAWN },
   ...{ picked: [], area: null, sun: null, stays: null },
 };

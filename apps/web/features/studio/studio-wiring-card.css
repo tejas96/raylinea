@@ -1,0 +1,195 @@
+/* The Wiring step's cards at the foot (`T-M05-006`): the offer, a string, an inverter, a cable, a number. */
+.hg-wiring-card {
+  inline-size: min(100%, calc(var(--sp-24) * 5.4));
+}
+
+.hg-wiring-card[data-wide="true"] {
+  inline-size: min(100%, calc(var(--sp-24) * 9));
+}
+
+/* The title at the start, what is said beside it at the end; with no room it goes under the title. */
+.hg-wiring-card .hg-wiring-names {
+  flex-flow: row wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--sp-3);
+  padding-inline-start: var(--sp-1);
+}
+
+.hg-wiring-card .hg-panels-line {
+  font-size: var(--fs-body-sm);
+}
+
+.hg-wiring-link,
+.hg-wiring-back {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-0-5);
+  min-block-size: var(--touch-min);
+  padding-inline: var(--sp-2);
+  border-radius: var(--r-sm);
+  color: var(--accent-text);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-medium);
+}
+
+.hg-wiring-back {
+  align-self: flex-start;
+  gap: var(--sp-1);
+  margin-block: calc(-1 * var(--sp-2));
+}
+
+.hg-wiring-foot {
+  padding-inline-start: var(--sp-1);
+}
+
+.hg-wiring-foot > .hg-panels-acts {
+  gap: var(--sp-2);
+}
+
+.hg-wiring-tools {
+  display: flex;
+  align-items: center;
+  margin-inline-start: calc(-1 * var(--sp-2));
+}
+
+/* The inverters to pick from (`A1`), and the ways out of a question. */
+.hg-wiring-tiles,
+.hg-wiring-choices,
+.hg-wiring-sizes {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--sp-2);
+}
+
+:is(.hg-wiring-tile, .hg-wiring-choice, .hg-wiring-size) {
+  min-inline-size: 0;
+  padding: var(--sp-3);
+  border-radius: var(--r-tile);
+  /* biome-ignore lint/plugin/raw-white-css: a choice is a tile on the glass, as a panel's card is */
+  background: var(--surface);
+  box-shadow: inset 0 0 0 var(--hg-studio-line) var(--line-soft);
+  color: var(--text-primary);
+  text-align: start;
+  transition: box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+:is(.hg-wiring-tile, .hg-wiring-choice, .hg-wiring-size)[aria-checked="true"] {
+  box-shadow: inset 0 0 0 var(--sp-0-5) var(--accent);
+}
+
+:is(
+  .hg-wiring-tile,
+  .hg-wiring-choice,
+  .hg-wiring-size,
+  .hg-wiring-flow,
+  .hg-wiring-hole,
+  .hg-wiring-chip,
+  .hg-wiring-box-tile
+):focus-visible {
+  outline: var(--sp-0-5) solid var(--accent);
+  outline-offset: var(--sp-0-5);
+}
+
+@media (hover: hover) {
+  button:is(.hg-wiring-tile, .hg-wiring-choice, .hg-wiring-size):not(
+    [aria-checked="true"],
+    :disabled
+  ):hover {
+    box-shadow: inset 0 0 0 var(--hg-studio-line) var(--line-strong);
+  }
+}
+
+.hg-wiring-tile {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-3);
+}
+
+.hg-wiring-tile > .hg-inverter-arts {
+  grid-row: span 2;
+}
+
+.hg-wiring-tile > .hg-wiring-said {
+  align-self: end;
+}
+
+:is(.hg-wiring-tile, .hg-wiring-size) .hg-wiring-said > b {
+  font-weight: var(--fw-semibold);
+}
+
+.hg-wiring-why {
+  align-self: start;
+  justify-self: start;
+  font-size: var(--fs-body-sm);
+  line-height: 1.25;
+  color: var(--text-secondary);
+}
+
+.hg-wiring-why[data-tag="true"] {
+  padding: var(--sp-0-5) var(--sp-3);
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  color: var(--text-inverse);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+}
+
+.hg-wiring-tile-all > svg {
+  grid-row: span 2;
+  margin-inline: var(--sp-2);
+  color: var(--text-secondary);
+}
+
+.hg-wiring-tile-all > .hg-wiring-said {
+  grid-row: span 2;
+  align-self: center;
+}
+
+.hg-panel-bone.hg-wiring-art-bone {
+  grid-row: span 2;
+  inline-size: var(--sp-10);
+  block-size: calc(var(--sp-16) + var(--sp-2));
+  margin: 0;
+  border-radius: var(--r-sm);
+}
+
+@media (width < 968px) {
+  .hg-wiring-card,
+  .hg-wiring-card[data-wide="true"] {
+    inline-size: 100%;
+  }
+
+  .hg-wiring-foot {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .hg-wiring-foot > .hg-panels-line {
+    flex: 1;
+    min-inline-size: calc(var(--sp-24) * 1.2);
+  }
+
+  /* The offer: two inverters side by side, each a column; its foot's words give way to its two acts. */
+  .hg-wiring-card[data-part="wiring-offer"] .hg-wiring-foot > .hg-panels-line {
+    display: none;
+  }
+
+  .hg-wiring-card[data-part="wiring-offer"] .hg-wiring-foot > .hg-panels-acts {
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  .hg-wiring-tiles:not([data-count="1"]) > .hg-wiring-tile {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+
+  .hg-wiring-tile .hg-inverter-art {
+    block-size: var(--sp-12);
+  }
+}

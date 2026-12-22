@@ -1,0 +1,117 @@
+'use client';
+import type { SteadyStudio } from '@raylinea/data/react';
+import type { StudioCanvasWords } from '@raylinea/i18n';
+import { type Ref, useState } from 'react';
+import { AddItemPanel, ImportPanel } from '../../catalog-settings';
+import { useSteelFootFocus } from '../hooks/use-steel-foot-focus';
+import { useWiringFigures } from '../hooks/use-wiring-figures';
+import { StudioWiringBox } from './StudioWiringBox';
+import { StudioWiringBoxes, StudioWiringRemove } from './StudioWiringBoxes';
+import { StudioWiringCable } from './StudioWiringCable';
+import type { WiringFacts } from './StudioWiringCard';
+import {
+  StudioWiringChecks,
+  StudioWiringDiesel,
+  StudioWiringEarth,
+  StudioWiringFaults,
+} from './StudioWiringChecks';
+import { StudioWiringLoad, StudioWiringMeter, StudioWiringPhases } from './StudioWiringMeter';
+import { StudioWiringModels } from './StudioWiringModels';
+import { StudioWiringMove } from './StudioWiringMove';
+import { StudioWiringNumber } from './StudioWiringNumber';
+import { StudioWiringOffer } from './StudioWiringOffer';
+import { StudioWiringString } from './StudioWiringString';
+import {
+  StudioWiringFree,
+  StudioWiringPlace,
+  StudioWiringRenew,
+  StudioWiringStrings,
+} from './StudioWiringStrings';
+
+/** The part that stands, by its kind. */
+function Part({ facts, onAdd }: { facts: WiringFacts; onAdd: (() => void) | null }) {
+  const { foot, panels } = facts.studio.wiring;
+  switch (foot?.kind) {
+    case undefined:
+      return null;
+    case 'meter':
+      return <StudioWiringMeter {...{ facts, ...foot }} />;
+    case 'offer':
+      return <StudioWiringOffer {...{ facts, onAdd }} offer={foot.offer} />;
+    case 'models':
+      return <StudioWiringModels {...{ facts, onAdd, panels, ...foot }} />;
+    case 'string':
+      return <StudioWiringString key={foot.string.id} facts={facts} view={foot.string} />;
+    case 'strings':
+      return <StudioWiringStrings {...{ facts, ...foot }} />;
+    case 'box':
+      return <StudioWiringBox facts={facts} view={foot.box} />;
+    case 'boxes':
+      return <StudioWiringBoxes facts={facts} view={foot.boxes} />;
+    case 'remove':
+      return <StudioWiringRemove facts={facts} view={foot.remove} />;
+    case 'place':
+      return <StudioWiringPlace facts={facts} place={foot.place} />;
+    case 'cable':
+      return <StudioWiringCable facts={facts} view={foot.cable} />;
+    case 'move':
+      return <StudioWiringMove facts={facts} view={foot.move} />;
+    case 'number':
+      return <StudioWiringNumber key={foot.number.number.of} facts={facts} view={foot.number} />;
+    case 'free':
+      return <StudioWiringFree facts={facts} free={foot.free} />;
+    case 'faults':
+      return <StudioWiringFaults {...{ facts, ...foot }} />;
+    case 'checks':
+      return <StudioWiringChecks {...{ facts, ...foot }} />;
+    case 'diesel':
+      return <StudioWiringDiesel facts={facts} has={foot.has} />;
+    case 'earth':
+      return <StudioWiringEarth facts={facts} pits={foot.pits} />;
+    case 'phases':
+      return <StudioWiringPhases {...{ facts, ...foot }} />;
+    case 'load':
+      return <StudioWiringLoad {...{ facts, ...foot }} />;
+    case 'renew':
+      return <StudioWiringRenew {...{ facts, ...foot }} />;
+  }
+}
+
+/**
+ * What stands open at the foot of the Wiring step (`T-M05-006`), one part at a time. An inverter the catalog
+ * lacks is added in the catalog's own form, over the part that asked for it.
+ */
+export function StudioWiringFoot({
+  studio,
+  words,
+  phone,
+  footRef: given,
+}: {
+  studio: SteadyStudio;
+  words: StudioCanvasWords;
+  phone: boolean;
+  footRef: Ref<HTMLElement> | null;
+}) {
+  // The part that opens here takes the keyboard's focus, and gives it back to its opener as it closes.
+  const footRef = useSteelFootFocus(given);
+  const say = useWiringFigures(studio.units);
+  const [adding, setAdding] = useState<'one' | 'many' | null>(null);
+  const { rights } = studio.panels;
+  const facts: WiringFacts = { studio, words, phone, footRef, say };
+  return (
+    <>
+      <Part facts={facts} onAdd={rights.adds ? () => setAdding('one') : null} />
+      {adding === 'one' ? (
+        <AddItemPanel
+          kind="inverter"
+          caller="picker"
+          priced={rights.prices}
+          onClose={() => setAdding(null)}
+          onAdded={() => setAdding(null)}
+          onSpreadsheet={() => setAdding('many')}
+        />
+      ) : null}
+      {adding === 'many' ? <ImportPanel onClose={() => setAdding(null)} /> : null}
+    </>
+  );
+}

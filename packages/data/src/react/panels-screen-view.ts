@@ -106,6 +106,7 @@ export interface WayUpShown {
 export type ChangeAt =
   | { readonly roof: string; readonly side?: number; readonly number?: RoofNumber }
   | { readonly thing: string }
+  | { readonly box: string }
   | { readonly step: 'objects' };
 
 export interface PanelsMoves {

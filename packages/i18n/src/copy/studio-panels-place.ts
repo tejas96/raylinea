@@ -83,6 +83,10 @@ const WHY = {
     /*i18n*/ { id: 'Empty, because a lightning rod stands here.' },
     /*i18n*/ { id: 'A lightning rod stands here.' },
   ],
+  box: [
+    /*i18n*/ { id: 'Empty, because the inverter stands here.' },
+    /*i18n*/ { id: 'The inverter stands here.' },
+  ],
   walk: [
     /*i18n*/ { id: 'Empty, because a person walks here.' },
     /*i18n*/ { id: 'A person walks here.' },

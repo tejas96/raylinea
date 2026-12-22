@@ -6,7 +6,7 @@ import { NO_SHIFT, placesShownOf, roofShiftOn } from './picture-places';
 import { PICTURE_PLACES, type PicturePlace } from './pictures';
 import { type RoofFacts, roofTopsM } from './roof-levels';
 import type { SiteObject } from './site-objects';
-import { wiringSwitched } from './wiring-ride';
+import { wiringAtPlaces, wiringSwitched } from './wiring-ride';
 
 /**
  * Each thing a person put on the ground keeps its own place on each picture, as a roof does
@@ -274,7 +274,8 @@ export function historyWithObjectPlaces(
 /**
  * The design's things where the shade model reads them, with each roof moved to `moved`'s place of
  * it (its straight-down place): a thing on a roof moves with its roof; a thing a person put on the
- * ground stands at its straight-down place (`groundShiftsOn`); a found thing stays at the scan's.
+ * ground stands at its straight-down place (`groundShiftsOn`); a found thing stays at the scan's. The
+ * inverters go the same way.
  */
 export function objectsAtPlaces(
   document: StudioDocument,
@@ -282,10 +283,9 @@ export function objectsAtPlaces(
   facts: RoofFacts,
 ): StudioDocument {
   const roofShifts = new Map(
-    document.roofs.flatMap((roof) => {
-      const from = roof.corners[0];
-      const to = moved.roofs.find((each) => each.id === roof.id)?.corners[0];
-      return from === undefined || to === undefined ? [] : [[roof.id, minus(to, from)] as const];
+    document.roofs.flatMap(({ id, corners: [from] }) => {
+      const to = moved.roofs.find((each) => each.id === id)?.corners[0];
+      return from === undefined || to === undefined ? [] : [[id, minus(to, from)] as const];
     }),
   );
   const ground = groundShiftsOn(document, 'straight_down', facts);
@@ -295,7 +295,8 @@ export function objectsAtPlaces(
     // Read, never stored: the thing at its place, not kept to the centimetre.
     return shift === undefined ? object : thingStepped(object, shift, false);
   });
-  return { ...moved, objects };
+  const guess = () => groundGuessOn(document, 'straight_down', facts)(0);
+  return { ...moved, objects, ...wiringAtPlaces(document, 'straight_down', roofShifts, guess) };
 }
 
 /**

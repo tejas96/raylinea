@@ -1,3 +1,4 @@
+import type { GroundPoint } from './ground';
 import { type CableHand, endsOnBox, type StudioWiring } from './wiring';
 import { boardNow } from './wiring-boards';
 import { type BoxId, type CableNamed, cableNamed, cableNameOf, type StringId } from './wiring-ids';
@@ -67,4 +68,41 @@ export function bendKept(
   return points.length === bend.points.length && name === bend.cable
     ? bend
     : { ...bend, cable: name, points };
+}
+
+/** A bend that is this much farther from the thing than before is no longer on the cable's way to it. */
+const LEFT_BEHIND_M = 3;
+
+/**
+ * The wiring after one of its things went from a place to another: a cable is not led back to a bend that
+ * the thing went away from. The other bends and the size a person picked stay.
+ */
+export function bendsFollowed(
+  wiring: StudioWiring,
+  thing: { readonly of: 'box'; readonly box: BoxId } | { readonly of: 'meter' },
+  from: GroundPoint,
+  to: GroundPoint,
+): StudioWiring {
+  const { bends, ...rest } = wiring;
+  if (bends === undefined) return wiring;
+  const ownStrings = new Set(
+    wiring.strings
+      .filter((each) => thing.of === 'box' && endsOnBox(each.to) && each.to.box === thing.box)
+      .map(({ id }) => id),
+  );
+  const leadsTo = (cable: CableNamed | null): boolean => {
+    if (cable === null || thing.of === 'meter') return cable?.of === 'meter';
+    if (cable.of === 'string') return ownStrings.has(cable.string);
+    return 'box' in cable && cable.box === thing.box;
+  };
+  const farther = ({ at }: CableHand['points'][number]) =>
+    Math.hypot(at.east - to.east, at.north - to.north) -
+    Math.hypot(at.east - from.east, at.north - from.north);
+  const left = bends.flatMap((bend): readonly CableHand[] => {
+    if (!leadsTo(cableNamed(bend.cable))) return [bend];
+    const points = bend.points.filter((point) => farther(point) <= LEFT_BEHIND_M);
+    if (points.length === bend.points.length) return [bend];
+    return points.length === 0 && bend.mm2 === undefined ? [] : [{ ...bend, points }];
+  });
+  return left.length === 0 ? rest : { ...rest, bends: left };
 }

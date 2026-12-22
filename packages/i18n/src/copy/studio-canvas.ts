@@ -25,9 +25,12 @@ import { studioSteelWords } from './studio-steel';
 import { STEP_NAME } from './studio-step-names';
 import { studioSunWords } from './studio-sun';
 import { studioWeatherWords } from './studio-weather';
+import { studioWiringWords } from './studio-wiring';
 
 export type { NoteFigures } from './studio-steel-said';
 export { type StudioWeatherWords, studioWeatherWords } from './studio-weather';
+export type { StudioWiringWords } from './studio-wiring';
+export type { WiringFigures } from './studio-wiring-figures';
 
 type T = Translator['t'];
 
@@ -225,6 +228,8 @@ export function studioCanvasWords(t: T) {
     steel: studioSteelWords(t),
     /** The Structure step's weather view. */
     weather: studioWeatherWords(t),
+    /** The Wiring step's own words. */
+    wiring: studioWiringWords(t),
     noScene: t(CANVAS.noScene),
   };
 }

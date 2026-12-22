@@ -1,5 +1,5 @@
 'use client';
-import { type StudioSteel, steelSame } from '@raylinea/domain';
+import { type StudioSteel, sameBesideWiring, steelSame } from '@raylinea/domain';
 import type { SteelAnswer, SteelAsk } from '@raylinea/domain/studio-kernel';
 import { useContext, useEffect, useInsertionEffect, useMemo, useRef, useState } from 'react';
 import { SiteReaderContext, type SiteReaders, type SiteSteelReader } from './site-readers';
@@ -89,7 +89,7 @@ function sameSteel(a: StudioSteel, b: StudioSteel): boolean {
 
 /** The same ask: the maker, which reads nothing else, answers it the same. */
 const sameAsk = (a: SteelAsk, b: SteelAsk): boolean =>
-  a.document === b.document &&
+  sameBesideWiring(a.document, b.document) &&
   a.facts === b.facts &&
   a.latitude === b.latitude &&
   a.pack === b.pack &&

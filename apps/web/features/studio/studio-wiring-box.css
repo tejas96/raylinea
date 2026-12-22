@@ -1,0 +1,202 @@
+/* An inverter and all of them, and what may come to a free place (`T-M05-006`, `A4`, `E46`, `E48`). */
+
+/* An inverter's inputs as they are on its case (`A4`). */
+.hg-wiring-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  max-block-size: 42vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden auto;
+  list-style: none;
+}
+
+.hg-wiring-input {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3) var(--sp-3);
+  border-radius: var(--r-tile);
+  /* biome-ignore lint/plugin/raw-white-css: an input is a tile on the glass, as a choice is */
+  background: var(--surface);
+  box-shadow: inset 0 0 0 var(--hg-studio-line) var(--line-soft);
+}
+
+.hg-wiring-input-name {
+  font-size: var(--fs-body-sm);
+  color: var(--text-secondary);
+}
+
+.hg-wiring-holes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.hg-wiring-hole {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--sp-16);
+  min-block-size: var(--touch-min);
+  padding-inline: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-pill);
+  background: var(--fill);
+  color: var(--text-primary);
+}
+
+.hg-wiring-hole-open {
+  padding-inline: var(--sp-3);
+  background: none;
+  box-shadow: inset 0 0 0 var(--hg-studio-line) var(--line-strong);
+  color: var(--text-secondary);
+}
+
+.hg-wiring-hole-none {
+  display: grid;
+  place-items: center;
+  min-inline-size: var(--sp-16);
+  min-block-size: var(--touch-min);
+  color: var(--text-tertiary);
+}
+
+.hg-wiring-hole .hg-string-dot {
+  inline-size: calc(var(--sp-6) + var(--sp-1));
+  block-size: calc(var(--sp-6) + var(--sp-1));
+}
+
+/* What may come to a free place (`E48`). */
+.hg-wiring-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.hg-wiring-chip {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--sp-1);
+  min-inline-size: calc(var(--sp-20) + var(--sp-2));
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-tile);
+  background: var(--fill);
+  color: var(--text-primary);
+}
+
+.hg-wiring-chip:disabled > .hg-string-pill {
+  opacity: 0.45;
+}
+
+.hg-wiring-chip > small {
+  max-inline-size: 16ch;
+  text-align: center;
+}
+
+.hg-wiring-chip-free {
+  background: var(--warning-bg);
+}
+
+/* All inverters with − and + (`E46`). */
+/* − and + stay beside the last row: one more row, or a line that comes over it, never moves them. */
+.hg-wiring-count {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--sp-2);
+}
+
+.hg-wiring-count > .hg-icon-button {
+  margin-block-end: var(--sp-8);
+}
+
+.hg-wiring-boxes {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-2);
+}
+
+.hg-wiring-box-tile {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-1);
+  min-inline-size: var(--sp-16);
+  padding: var(--sp-1);
+  border-radius: var(--r-md);
+  color: var(--text-primary);
+  font-size: var(--fs-body-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.hg-wiring-box-tile .hg-inverter-art {
+  block-size: var(--sp-12);
+}
+
+.hg-wiring-box-tile > b {
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+}
+
+.hg-wiring-box-tile > small {
+  color: var(--text-secondary);
+}
+
+.hg-wiring-box-tile.hg-wiring-tone-red > b {
+  color: var(--danger-text);
+}
+
+.hg-wiring-box-tile.hg-wiring-tone-amber > b {
+  color: var(--warning-text);
+}
+
+.hg-wiring-box-nth {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: var(--sp-1);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  color: var(--text-secondary);
+}
+
+.hg-wiring-box-dots {
+  display: flex;
+  gap: var(--sp-0-5);
+  min-block-size: calc(var(--sp-4) + var(--sp-0-5));
+}
+
+@media (hover: hover) {
+  .hg-wiring-box-tile:hover {
+    background: var(--fill);
+  }
+
+  .hg-wiring-hole:not(.hg-wiring-hole-open):hover,
+  button.hg-wiring-flow:hover {
+    background: var(--fill-hover);
+  }
+}
+
+@media (width < 968px) {
+  /* An input is a row: its name, and its strings under the thumb. */
+  .hg-wiring-input {
+    grid-template-columns: auto minmax(0, 1fr);
+    flex: 1 1 100%;
+    align-items: center;
+    padding: var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-3);
+  }
+
+  /* Two inputs with no string stand side by side, so the house keeps its room over the card. */
+  .hg-wiring-input[data-free="true"] {
+    flex: 1 1 40%;
+  }
+
+  .hg-wiring-holes {
+    justify-content: flex-end;
+  }
+
+  .hg-wiring-chip {
+    flex: 1 1 40%;
+  }
+}

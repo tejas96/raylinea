@@ -8,6 +8,7 @@ import { panelsOf } from './panels-edit';
 import { GUIDE_REACH_M } from './roof-guide-spans';
 import type { RoofFacts } from './roof-levels';
 import { setbackLines } from './roof-setback';
+import { boxThingsOn } from './wiring-things';
 
 /**
  * A row in hand (`T-M05-004`, S25): what is round it, read once as it is taken up, and what pulls it
@@ -145,6 +146,7 @@ export function handRoundOf(input: HandInput, row: PanelRow): HandRound | null {
   const things = objectsOf(document).filter(
     (object) => object.on === row.on && object.height.metres > row.low.metres,
   );
+  const boxes = boxThingsOn(document, row.on).filter(({ overM }) => overM > row.low.metres);
   return {
     axes,
     halfU: (box.u1 - box.u0) * HALF,
@@ -156,6 +158,7 @@ export function handRoundOf(input: HandInput, row: PanelRow): HandRound | null {
       ...sidesOf(roof.corners),
       ...placed.flatMap(({ corners }) => sidesOf(corners)),
       ...things.flatMap((object) => sidesOf(thingBox(object, 0))),
+      ...boxes.flatMap(({ kept }) => sidesOf(kept)),
     ],
     gaps: [
       ...new Set([...gapsBetween(rows), ...(row.hold === 'flat_on' ? [row.gap.metres] : [wayM])]),
