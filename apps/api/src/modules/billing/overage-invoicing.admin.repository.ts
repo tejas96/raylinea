@@ -3,7 +3,7 @@ import { type MinorUnits, minorUnits } from '@raylinea/domain';
 import { and, asc, eq, inArray, lte, ne } from 'drizzle-orm';
 
 /**
- * The overage add-ons' half of the charge and renewal transactions (`M12-35`): which add-ons a debit
+ * The overage add-ons' half of the charge and renewal transactions: which add-ons a debit
  * collected or a renewal link takes, and marking them on its invoice. Free functions on the caller's transaction, so a payment, its
  * invoice and its add-ons commit together.
  */
@@ -74,7 +74,7 @@ export async function markInvoiced(
 }
 
 /**
- * Marks the add-ons a renewal invoice lists as on its link (`M12-11`): the link collects them, so
+ * Marks the add-ons a renewal invoice lists as on its link: the link collects them, so
  * each records it and what the link collects for it. Only rows still `pending` move; one that moved
  * since it was read throws, so the invoice and its link are never issued for an add-on billed
  * elsewhere.
@@ -102,7 +102,7 @@ export async function markOnLink(
 }
 
 /**
- * The add-ons a subscription's renewal link takes (`M12-11`): every `pending` one, by period, then
+ * The add-ons a subscription's renewal link takes: every `pending` one, by period, then
  * in the ledger's meter order. One still `added` to a mandate a re-pick cancelled goes back to
  * `pending` first: a row collected by link holds no live mandate.
  */

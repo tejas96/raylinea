@@ -15,7 +15,7 @@ import type { LeadMoney } from './internal/lead-wire';
 import type { LeadReader } from './internal/reader';
 
 /*
- * The lead an act works on (`M02-41`…`M02-56`): LOCKED for the rest of the caller's transaction,
+ * The lead an act works on: LOCKED for the rest of the caller's transaction,
  * then read in the reader's scope, so two acts on one lead apply one after the other and each
  * decides on what the other left.
  *
@@ -27,9 +27,9 @@ import type { LeadReader } from './internal/reader';
 /** A lead locked for an act: its machines' columns, who it belongs to and its company's clock. */
 export interface LockedLead extends MovedLead {
   readonly lifecycle: LeadLifecycle;
-  /** The IANA zone every 09:00 and calling window of this company reads (`F1-10`). */
+  /** The IANA zone every 09:00 and calling window of this company reads. */
   readonly timeZone: string;
-  /** Whether a person may dial the customer's number — no do-not-call, no wrong number (`M02-44`). */
+  /** Whether a person may dial the customer's number — no do-not-call, no wrong number. */
   readonly canDial: boolean;
   readonly lastActivityAt: Date;
 }
@@ -74,7 +74,7 @@ export function lockLeadInScope(
 
 /**
  * The lead of this company, locked, whoever may see it: for an act no member makes — the
- * customer's own, on their link (`F5-21`), whose authority is the link and never a person's scope.
+ * customer's own, on their link, whose authority is the link and never a person's scope.
  */
 export function lockLeadOfCompany(
   tx: DbTransaction,

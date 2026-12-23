@@ -19,7 +19,7 @@ import { CHECK_TONE, segmentOf, segmentOptionsOf } from './QuickAddForm.logic';
 import type { QuickAddFormProps, QuickAddKnownLead } from './QuickAddForm.types';
 
 /**
- * Quick add's four fields and Save on the phone (`SCR-M02-01`, the 375 frames): the referral's
+ * Quick add's four fields and Save on the phone (the 375 frames): the referral's
  * chip, the phone with the live check's line under it, name, city, the type, and Save with its
  * rail. The sheet holding it lifts itself over the keyboard, so Save stays in reach while typing.
  * The phone takes the keyboard as the capture opens — the number is the one task.

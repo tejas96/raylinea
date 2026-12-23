@@ -5,7 +5,7 @@
    variant="line"     PERSISTENT, on the row or the date it is about. NEUTRAL — a floor is not a
                       fault, and it is true before anyone touches anything. This is where the fact
                       lives, and it is why the delete control is not rendered at all.
-   variant="refusal"  THE SAVE THAT WAS REFUSED (SCR-M07-05's floor-blocked-save). Warning tint,
+   variant="refusal"  THE SAVE THAT WAS REFUSED. Warning tint,
                       because an act was just attempted and did not happen. WORDS TAKE
                       --warning-text, never the mark token: plain --warning measures 2.17:1 on white
                       and carries no word in this system.

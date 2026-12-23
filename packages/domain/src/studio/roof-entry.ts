@@ -7,7 +7,7 @@ import { LENGTH_MIN_M, lengthSet } from './roof-length';
 import { edgeLengths } from './roof-shape';
 
 /**
- * The length box of the roof step (`T-M05-002`, part b): a length as a person types it — metres in
+ * The length box of the roof step: a length as a person types it — metres in
  * one box, or feet and inches in two — what it would make of the design, and the small steps of −
  * and +: five centimetres, or an inch.
  */
@@ -41,7 +41,7 @@ export interface LengthSlide {
 }
 
 /**
- * The length slider (`T-M05-002`, *Values*): the picture's length ± 30 %, never under the shortest
+ * The length slider (*Values*): the picture's length ± 30 %, never under the shortest
  * edge, in steps of 5 cm or an inch; the picture's own length is the mark on the track.
  */
 export function lengthSlide(traced: number, system: MeasurementSystem): LengthSlide {
@@ -152,7 +152,7 @@ const FEET_SPACE_INCHES = /^(\d+)\s+(\d+(?:\.\d+)?)\s*(?:"|″|in)?$/i;
 const METRES_TYPED = /^(.*?)\s*m$/i;
 
 /**
- * A length typed in one box (`T-M05-005`): metres; or in feet `6 9`, `6'9`, `6′ 9″` and
+ * A length typed in one box: metres; or in feet `6 9`, `6'9`, `6′ 9″` and
  * `6.75` alike. A decimal comma is a point. `null` while it holds no length.
  */
 export function lengthTypedOf(text: string, system: MeasurementSystem): number | null {

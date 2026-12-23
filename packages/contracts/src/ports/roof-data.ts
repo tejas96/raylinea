@@ -1,8 +1,8 @@
 import type { Coordinate, HeightDataQuality } from '@raylinea/domain';
 
 /**
- * The port a site's heights and roof faces come through (`docs/engineering/07-integrations.md` §2,
- * `T-M05-002` part g). The v1 adapter is Google's Solar API on the server key; under test a memory
+ * The port a site's heights and roof faces come through.
+ * The v1 adapter is Google's Solar API on the server key; under test a memory
  * binding stands in, and where no key is set an absent one says so.
  *
  * Each call REJECTS when the service does not answer in time or answers what cannot be read, and

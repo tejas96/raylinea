@@ -9,7 +9,7 @@ import { roofKindOf, standsOn } from './roof-kind';
 import { shapeOf, shared, without } from './roof-polygons';
 import type { SceneFace } from './roof-scene';
 
-/** An empty place past the ground panels may use (`T-M05-004`, S6, S7): a wall, the photo's spare, the edge gap. */
+/** An empty place past the ground panels may use: a wall, the photo's spare, the edge gap. */
 
 /** A roof that stands on this one, whose wall the place lies beside; on a sloped side its own block says it. */
 function wallBeside({ work, asked, room }: Read, farM: number): Found | null {

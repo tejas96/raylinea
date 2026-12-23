@@ -11,7 +11,7 @@ type NativeFormActionBarProps = FormActionBarProps & {
   style?: StyleProp<ViewStyle>;
   /**
    * The device's bottom inset the app measured, which the sticky band paints under so its acts
-   * stand clear of the home indicator (`F7-50`). The web band reads the browser's own. Default 0.
+   * stand clear of the home indicator. The web band reads the browser's own. Default 0.
    */
   bottomInset?: number;
 };

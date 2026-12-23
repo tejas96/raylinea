@@ -20,7 +20,7 @@ import { frameOfRow, type LineAt, steelFramesChanged, steelHandsChanged } from '
 import { legSideOf } from './steel-hand-side';
 
 /**
- * A part of a row's steel changed by hand (`T-M05-005`): a joint's
+ * A part of a row's steel changed by hand: a joint's
  * bolt, a leg's foot, a purlin's place, where a long bar joins, a beam over a thing. The first change
  * of a part on a line writes all the row's lines down, each with an id it keeps; *This row* names no
  * line; *All rows* changes every frame and leaves each row's own change as it is. One Undo step each.

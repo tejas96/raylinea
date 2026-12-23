@@ -6,7 +6,7 @@ import { coverAt, type Outline, outlinesOf, samplesOf } from './site-outline-cov
 import { roofDataReadsOf, roofScanRangeOf, type SiteGrids } from './site-roof-reads';
 
 /**
- * Where the scan sees each drawn building (`T-M05-002g`): the one shift, within 5 m of where it
+ * Where the scan sees each drawn building: the one shift, within 5 m of where it
  * stands, that puts the most of its roofs on the scan's building outlines, with the map where the
  * line-up laid it — so a roof traced on the leaning sky picture finds its true spot. A building the
  * scan sees past 5 m is said to stand beyond the reach and is not moved: a move to the edge would
@@ -110,7 +110,7 @@ const NO_FIT = { shift: null, beyondReach: false, cover: 0 } as const;
 const SURE_COVER = 0.9;
 
 /**
- * Where the system may move a building (`T-M05-002`, M4): its fit's shift when the fit is sure — a
+ * Where the system may move a building: its fit's shift when the fit is sure — a
  * clear read in every roof on its ground, within the reach, and 90 % or more of it on a scan
  * building there; else `null`, and the building stays where it is drawn.
  */

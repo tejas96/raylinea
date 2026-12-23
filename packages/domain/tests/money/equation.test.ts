@@ -24,7 +24,7 @@ describe('resolvePayable — cost + battery − incentive − discount = payable
     expect(money.lines.map((line) => line.kind)).toEqual(['add', 'add', 'deduct', 'deduct']);
   });
 
-  it('reports a negative payable instead of flooring it, and warns (M06-35)', () => {
+  it('reports a negative payable instead of flooring it, and warns', () => {
     const money = resolvePayable({
       lines: [
         { key: 'cost', label: 'System cost', amount: paise(10_000_000) },

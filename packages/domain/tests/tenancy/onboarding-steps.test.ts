@@ -7,7 +7,7 @@ import {
   resumeStep,
 } from '../../src/tenancy/onboarding-steps';
 
-describe('resumeStep — a returning owner resumes exactly where they stopped (M01-10)', () => {
+describe('resumeStep — a returning owner resumes exactly where they stopped', () => {
   it('starts at the first step with nothing recorded', () => {
     expect(resumeStep({})).toBe(ONBOARDING_STEPS[0]);
   });
@@ -70,7 +70,7 @@ describe('recordStep — an answer replaces the last one, so a skipped step may 
   });
 });
 
-describe('promptPointTransition — exactly one prompt-point per skipped fact (M01-29)', () => {
+describe('promptPointTransition — exactly one prompt-point per skipped fact', () => {
   it.each([
     { states: {}, next: 'fired', outcome: 'done' },
     { states: { bank_details: 'fired' }, next: 'fired', outcome: 'already-fired' },

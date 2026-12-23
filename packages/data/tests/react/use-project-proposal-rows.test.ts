@@ -10,7 +10,7 @@ import { aProject, PROJECT_ID, READER } from './projects-fixtures';
 import { mountedOver, origin, readsOf, settle } from './projects-origin';
 
 /**
- * What a project says of its proposal (`T-M06-025`, `T-F5-002`) through the real client: the version
+ * What a project says of its proposal through the real client: the version
  * in force and where it leads, and the evening-before crew message — read only once its sheet
  * opens, never sent by the product, handed to the chat or the clipboard by a person.
  */

@@ -12,7 +12,7 @@ import { DATE_TEXT, NUMBER, SNAPSHOT } from '../support/proposal-document-sample
 import { pageWordsOf } from '../support/proposal-document-words';
 import { Frame, READERS, type Reader } from './ProposalAfter.story';
 
-/** The document read in the app (`SCR-M06-17`): its pages, the page pill and the acts. */
+/** The document read in the app: its pages, the page pill and the acts. */
 export function ReaderAsDrawn({
   room,
   frame = 'ready',
@@ -59,7 +59,7 @@ export function ReaderAsDrawn({
   );
 }
 
-/** *Who is it for?* (`T-M06-001`): the capture, with the lead a typed number already belongs to. */
+/** *Who is it for?*: the capture, with the lead a typed number already belongs to. */
 export function QuickAddAsDrawn({
   known = false,
   reader = 'en',
@@ -138,7 +138,7 @@ const FOUND: SearchRead<never> = {
   },
 };
 
-/** Search's Proposals group (`F6-20`): a numbered proposal and a draft with no customer name. */
+/** Search's Proposals group: a numbered proposal and a draft with no customer name. */
 export function SearchProposalsAsDrawn({ reader = 'en' }: { reader?: Reader }) {
   const { t } = READERS[reader];
   const [act, setAct] = useState('');

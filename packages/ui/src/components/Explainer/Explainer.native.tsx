@@ -19,7 +19,7 @@ type NativeExplainerProps = ExplainerProps & {
 };
 
 /**
- * The ask (`F7-46`), the same object as the web half — a bubble anchored to its "i", never a sheet.
+ * The ask, the same object as the web half — a bubble anchored to its "i", never a sheet.
  *
  * WEB BEHAVIOURS MAPPED FOR TOUCH:
  * · Hover has no touch equivalent; the `hover` prop is not read here, and tap is the way in.

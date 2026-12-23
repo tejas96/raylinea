@@ -7,7 +7,7 @@ import { fact, figure, figured, plain } from './BillingHome.values';
 import type { BillingInput, BillingViewWords } from './BillingHome.words';
 
 /**
- * `Your plan` — `SCR-M12-03`'s block (inherited): three pairs and the state as its one chip. On a
+ * `Your plan` — the block (inherited): three pairs and the state as its one chip. On a
  * trial or after a lapse the chip changes and the end date takes the price row's place.
  */
 export function planOf(input: BillingInput, home: BillingHome): BillingPlanView {

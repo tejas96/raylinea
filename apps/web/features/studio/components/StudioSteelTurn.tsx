@@ -4,7 +4,7 @@ import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, useFormat } from '@raylinea/ui';
 
 /**
- * Rail-less on upright panels (`T-M05-005`, `R19`): the panels now and, once the Panels step's own layout
+ * Rail-less on upright panels: the panels now and, once the Panels step's own layout
  * has worked it out, the same rows turned — "now 56 panels, 32.8 kWp; turned 52 panels, 30.4 kWp" — before the
  * one yes turns them. A layout that could not be worked out says so, with *Try again*.
  */

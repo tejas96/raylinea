@@ -27,8 +27,8 @@ export interface PageRead {
 }
 
 /**
- * The customer's page, read (`F5-19`, `F5-52`): one transaction of the link's company. It reads
- * this link's questions and call request and no other link's label, contact or history (`F5-30`).
+ * The customer's page, read: one transaction of the link's company. It reads
+ * this link's questions and call request and no other link's label, contact or history.
  */
 @Injectable()
 export class CustomerLinkPageRepository {
@@ -82,7 +82,7 @@ export class CustomerLinkPageRepository {
 
   /**
    * The words written with the answer on the served version — on THIS link only: another
-   * contact's words are their own history, never shown on someone else's page (`F5-30`).
+   * contact's words are their own history, never shown on someone else's page.
    */
   private async answerWords(tx: DbTransaction, visit: LinkVisit): Promise<string | null> {
     const { served } = visit;

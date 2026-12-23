@@ -17,7 +17,7 @@ import { createCreationKeys } from '../client/creation-key';
 import { ApiError, bodyAt, bodyOrRefusalAt } from '../errors/errors';
 
 /**
- * An act the project's standing does not allow (`F4-16`): an `ApiError` with code
+ * An act the project's standing does not allow: an `ApiError` with code
  * `PROJECT_ACT_REFUSED` that keeps domain's reason, so the screen says why in place — the second
  * of two people moving one project is told it already moved.
  */
@@ -32,7 +32,7 @@ export class ProjectActRefusedError extends ApiError {
   }
 }
 
-/** *Mark won* refused by the lead's own machine (`F4-16`): already won, or closed. */
+/** *Mark won* refused by the lead's own machine: already won, or closed. */
 export class MarkWonRefusedError extends ApiError {
   constructor(
     readonly refusal: string,
@@ -52,7 +52,7 @@ export type MarkWonBody = ClientInferRequest<typeof projectActsContract.markWon>
 export type ClosedAsk = NonNullable<Parameters<ApiClient['projects']['closed']>[0]>['query'];
 
 /**
- * The projects (`SCR-M08-01`…`06`): the reads within the reader's scope — a project outside it
+ * The projects: the reads within the reader's scope — a project outside it
  * answers 404 — and every act, each answering the project as it now stands.
  */
 export interface ProjectsRepository {
@@ -69,17 +69,17 @@ export interface ProjectsRepository {
   ): Promise<{ userId: string; name: string; liveProjects: number }[]>;
   jobs(signal?: AbortSignal): Promise<ProjectJob[]>;
   /**
-   * What *Mark won* takes from the lead's proposal (`M07-62`): the accepted version's value and
+   * What *Mark won* takes from the lead's proposal: the accepted version's value and
    * plan, or why the value is typed. The server finds the version; a device never names one.
    */
   wonBasis(leadId: string, signal?: AbortSignal): Promise<WonBasisWire>;
-  /** What putting a version in force would do (`M08-50`), before the person confirms. */
+  /** What putting a version in force would do, before the person confirms. */
   versionInForcePreview(
     id: string,
     version: number,
     signal?: AbortSignal,
   ): Promise<VersionInForcePreview>;
-  /** The evening-before installation message a person sends (`F5-68`). */
+  /** The evening-before installation message a person sends. */
   crewMessage(id: string, signal?: AbortSignal): Promise<ComposedMessage>;
   /**
    * *Mark won*: the project is created in the same act. The same body sent again — a second tap

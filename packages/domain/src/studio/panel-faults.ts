@@ -34,7 +34,7 @@ import { objectKeepClearOf, objectShapeOf, objectSwitchOf, type SiteObject } fro
 import { type BoxThing, boxThingsOn } from './wiring-things';
 
 /**
- * The checker (`T-M05-004`): which placed panels no longer fit, and why. It is written apart from
+ * The checker: which placed panels no longer fit, and why. It is written apart from
  * the fill and shares only where a row's panels stand, so a fault of one is not a fault of both. It
  * reads the roof's edge gap itself, never the spare a photo's side keeps: that is the fill's care,
  * and a person may use it.

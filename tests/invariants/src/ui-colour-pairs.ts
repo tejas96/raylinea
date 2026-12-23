@@ -4,7 +4,7 @@ import { gitFiles, lineAt, newlinesOf } from './repo-files';
 
 /**
  * Every colour `packages/ui` sets on a background is a pair `packages/theme/src/contrast.ts`
- * declares (`F7-11`, `N4`). The theme build holds each declared pair over its floor; this holds
+ * declares. The theme build holds each declared pair over its floor; this holds
  * the drawn pairs to the declared set, so a pair is measured only once it is declared.
  *
  * A pair is a CSS rule, or a native style object, that sets a background and a colour together:
@@ -26,7 +26,7 @@ const TOKENS = 'packages/theme/dist/tokens.json';
  * outlive its reason.
  */
 const NOT_ONE_COLOUR = new Map([
-  ['hg-doc-brand', "the tenant's colour — T-FPLAT-022's engine checks it when it is saved"],
+  ['hg-doc-brand', "the tenant's colour — the engine checks it when it is saved"],
   ['hg-doc-band-text', "the ink chosen for the tenant's colour by the same engine"],
   ['tenant-mark', "the tenant's colour on its monogram — the same engine"],
   ['tenant-mark-on', "the ink chosen for the tenant's colour — the same engine"],

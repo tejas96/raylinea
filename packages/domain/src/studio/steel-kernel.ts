@@ -1,5 +1,5 @@
 /**
- * The Structure step's part of the studio kernel (`T-M05-005`): the steel maker, its cut plan, the
+ * The Structure step's part of the studio kernel: the steel maker, its cut plan, the
  * weight on each foot, the checker, the parts list, the holes and the tape corners. The kernel's
  * entry hands it on whole; nothing on the index reaches it.
  */

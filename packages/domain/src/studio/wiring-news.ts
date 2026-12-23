@@ -5,7 +5,7 @@ import type { WiringRules } from './wiring-lengths';
 import { wiringRecut } from './wiring-rejoin';
 
 /**
- * A wiring beside what the weather station and the catalog say now (`T-M05-006`): it never changes by itself
+ * A wiring beside what the weather station and the catalog say now: it never changes by itself
  * when they do, so the difference is told, and one yes takes the newer numbers over.
  */
 

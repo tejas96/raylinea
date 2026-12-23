@@ -6,7 +6,7 @@ import type { PartId, PergolaId, WalkId } from './steel-ids';
 import type { SetNumber } from './steel-values';
 
 /**
- * What a design's steel keeps of the ground (`T-M05-005`): what a person said of each roof's floor
+ * What a design's steel keeps of the ground: what a person said of each roof's floor
  * and of the land round the house, how often people come, the walkways and the pergolas. Only
  * floors, walkways and pergolas hold places: they ride with their roof (`steel-places.ts`).
  */

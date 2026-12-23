@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { type StudioMoments, studioHapticOf } from '../../src/react/studio-haptics';
 
-/** The phone's taps (`T-M05-002`, part b): each a change of what the studio shows, never a repeat. */
+/** The phone's taps: each a change of what the studio shows, never a repeat. */
 const REST: StudioMoments = {
   snap: null,
   refused: null,

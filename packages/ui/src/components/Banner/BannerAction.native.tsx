@@ -20,7 +20,7 @@ interface NativeBannerActionProps extends BannerActionProps {
  * negative margin is the 6px per side the target borrows back.
  */
 export function BannerAction({ children, onClick, focusAfter, style }: NativeBannerActionProps) {
-  /* The opposite of what holds it (`F7-15`): the banner's tint is a tile ground, so white. */
+  /* The opposite of what holds it: the banner's tint is a tile ground, so white. */
   const { controlFill } = useGround();
   const leaving = useFocusAfter(focusAfter);
   return (

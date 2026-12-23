@@ -8,10 +8,10 @@ import { SegmentedControl } from '../SegmentedControl/SegmentedControl.native';
 import { type RecordProps, useRecordForm } from './use-record-form';
 
 /**
- * Record money that arrived, on the phone (`M11-33`…`M11-39`): the amount starts as what the part
+ * Record money that arrived, on the phone: the amount starts as what the part
  * still owes, the mode is one the market declares, the UTR or cheque number is kept to stop one
  * payment being recorded twice, and a photo may ride with it. The server says how the part stands
- * after the save (`M11-10`).
+ * after the save.
  */
 export function RecordForm(props: RecordProps) {
   const { form, words, sending } = props;

@@ -14,7 +14,7 @@ import { numberEntryReadSchema, studioHelperReadSchema } from './studio/vocabula
  *
  * Authored before its first consumer on purpose: the roadmap sequences requirements → contract
  * → schema → implementation, and a projection invented alongside its first handler is a
- * projection shaped by that handler. `T-M01-025` lands the guard, the resolver and the tables.
+ * projection shaped by that handler.
  */
 
 /**
@@ -31,19 +31,19 @@ export const actorSchema = z.object({
   phoneE164: z.string(),
   displayName: z.string(),
   /**
-   * The person's own interface language (`F3-02`) — what every mount follows from its first
+   * The person's own interface language — what every mount follows from its first
    * paint after sign-in, so the app never boots in a language the person did not choose. Per
    * USER, never per tenant; written by `PATCH /users/me`.
    */
   interfaceLanguage: uiLanguageResponseSchema,
-  /** The person's own measurement preference (`F3-23`); written by `PATCH /users/me`. */
+  /** The person's own measurement preference; written by `PATCH /users/me`. */
   unitPreference: measurementSystemSchema,
   /**
-   * The studio helpers the person turned off (`T-M05-002`, part b); written by `PATCH /users/me`.
+   * The studio helpers the person turned off; written by `PATCH /users/me`.
    * Absent from an api older than it: none off. An unknown helper is kept, and helps nothing.
    */
   studioHelpersOff: z.array(studioHelperReadSchema).default([]),
-  /** How the person sets a number: the slider first, or a box (`T-M05-002`, *Values*). */
+  /** How the person sets a number: the slider first, or a box (*Values*). */
   numberEntry: numberEntryReadSchema.default('slider'),
 });
 export type Actor = z.infer<typeof actorSchema>;
@@ -55,7 +55,7 @@ export type Actor = z.infer<typeof actorSchema>;
  */
 export const membershipSchema = z.object({
   tenantId: uuidSchema,
-  /** Every preset held in THIS tenant. Stacking is the design (F2-10); OR is the check (F2-11). */
+  /** Every preset held in THIS tenant. Stacking is the design; OR is the check. */
   roles: roleSetSchema,
   /**
    * Bumped whenever anything that changes what this person may do changes — a role granted or
@@ -85,7 +85,7 @@ export const sessionProjectionSchema = z.object({
   actor: actorSchema,
   /**
    * `null` for a verified account with no company yet — the abandoned signup that resumes at
-   * the company step (`M01-10`). Every tenant-scoped route refuses such a session; the signup
+   * the company step. Every tenant-scoped route refuses such a session; the signup
    * and profile routes are exactly the ones that accept it.
    */
   membership: membershipSchema.nullable(),
@@ -94,7 +94,7 @@ export const sessionProjectionSchema = z.object({
 export type SessionProjection = z.infer<typeof sessionProjectionSchema>;
 
 /**
- * What the API token carries, and NOTHING more (`M01-07`): who, which session, and the
+ * What the API token carries, and NOTHING more: who, which session, and the
  * membership acted under. The guard compares `membership.authorizationVersion` to the row on
  * every call, so a token is never trusted for its remaining life. `exp` is the JWT's own claim
  * and is not restated here.

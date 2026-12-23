@@ -104,7 +104,7 @@ export function NumberField(props: NativeNumberFieldProps) {
 
 /**
  * Same two owners and the same slot rule as the web half. `FieldOverride` draws "a person replaced
- * the derived default" (M05-72), `ValueSource` draws "which layer supplied this" (SCR-M01-15), and
+ * the derived default", `ValueSource` draws "which layer supplied this", and
  * resolving the override first enforces ONE OF THE TWO, NEVER BOTH. Provenance is a different axis
  * and keeps its own slot below, directly under the value it qualifies and above the hint.
  */

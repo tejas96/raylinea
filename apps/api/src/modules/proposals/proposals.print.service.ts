@@ -10,7 +10,7 @@ import { ProposalsPrintAdminRepository } from './proposals.print.admin.repositor
 import { ProposalsVersionsRepository } from './proposals.versions.repository';
 
 /**
- * A frozen version as the customer's side reads it (`F5-38`, `M06-50`): the print page behind its
+ * A frozen version as the customer's side reads it: the print page behind its
  * grant, and the customer's link — the same mapping the operator's document goes through, with our
  * cost and the margin never in it and no user id on it.
  */

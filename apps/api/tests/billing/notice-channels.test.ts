@@ -20,12 +20,12 @@ import {
 } from './notice-bench';
 
 /**
- * How a billing notice travels, against a migrated database (`M12-40`, `M12-42`, `F6-14`): the
+ * How a billing notice travels, against a migrated database: the
  * trial's nudges through the dunning pipeline, each owner reached in the app, by push and by the
  * market's text, and nothing told inside the company's quiet window.
  */
 
-/** `M12-42` — day 12 of 14. */
+/** Day 12 of 14. */
 const TRIAL_ENDING_DAYS_LEFT = 2;
 
 const skip = skipWithoutDatabase(
@@ -33,7 +33,7 @@ const skip = skipWithoutDatabase(
   'The trial nudges and the notice channels are UNPROVEN in this run.',
 );
 
-describe.skipIf(skip)('the billing notices’ channels and the trial nudges (M12-40, M12-42)', () => {
+describe.skipIf(skip)('the billing notices’ channels and the trial nudges', () => {
   let pools: ReturnType<typeof openPools>;
   let carrier: RecordedCarrier;
   let notices: BillingNoticeService;

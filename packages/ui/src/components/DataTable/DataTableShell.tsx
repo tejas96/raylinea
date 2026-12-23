@@ -10,7 +10,7 @@ import { QuietSkeleton } from './DataTableQuiet';
 /**
  * **The caption is not inside the `<table>`.** As a `<caption>` element it vanished on every phone
  * and in every narrow panel, so it sits in the shell — above both forms and every state message —
- * and both forms take their accessible name from it (`F7-27`).
+ * and both forms take their accessible name from it.
  */
 export function TableCaption({
   caption,
@@ -22,7 +22,7 @@ export function TableCaption({
   caption: TranslatedText | undefined;
   continued: boolean;
   id: string;
-  /** A quiet table's caption names it for a screen reader only (`F7-27` still holds). */
+  /** A quiet table's caption names it for a screen reader only (the rule still holds). */
   spokenOnly?: boolean;
   words: DataTableWords;
 }) {

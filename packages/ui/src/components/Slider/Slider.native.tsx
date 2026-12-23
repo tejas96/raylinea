@@ -36,7 +36,7 @@ interface StepButtonProps {
 
 /** A 44dp minus/plus either side of the track — the Pressable primitive owns that floor. */
 function StepButton({ disabled, glyph, label, onPress }: StepButtonProps) {
-  /* The opposite of what holds it (`F7-15`); sunk below the fill at its limit — see the web half. */
+  /* The opposite of what holds it; sunk below the fill at its limit — see the web half. */
   const { controlFill, controlFillDisabled } = useGround();
   const fill = disabled ? controlFillDisabled : controlFill;
   return (
@@ -56,7 +56,7 @@ function StepButton({ disabled, glyph, label, onPress }: StepButtonProps) {
 }
 
 /**
- * Slider with stepper buttons. The step-wide law (MS3-27): a drag reports live via `onInput`,
+ * Slider with stepper buttons. The step-wide law: a drag reports live via `onInput`,
  * commits exactly once via `onCommit` and ends via `onEnd` (`useSlide`, as the web half), so one
  * drag is one undo entry and a tap that moves nothing commits nothing. Stepper buttons flank the
  * track because a gloved thumb cannot land a 1 degree change on a roof.

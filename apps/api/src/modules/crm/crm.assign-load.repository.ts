@@ -5,9 +5,9 @@ import { and, count, eq, inArray, lt } from 'drizzle-orm';
 import { activeMembersHolding, memberName } from './crm.member-roles.repository';
 
 /*
- * Who a lead can go to, and the load beside each face (`M02-28`): read on the
+ * Who a lead can go to, and the load beside each face: read on the
  * caller's transaction, so an assignment's open-count snapshot and the write it records see the
- * same rows (`M02-30`).
+ * same rows.
  */
 
 /**
@@ -55,7 +55,7 @@ export async function openLeadCountsOf(
   return counts;
 }
 
-/** One member's open leads at this moment — the snapshot an assignment records (`M02-30`). */
+/** One member's open leads at this moment — the snapshot an assignment records. */
 export async function openLeadCountOf(
   tx: DbTransaction,
   tenantId: string,

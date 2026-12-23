@@ -21,7 +21,7 @@ const READER = {
   retry: /*i18n*/ { id: 'Try again' },
 } as const;
 
-/** `ProposalReader`'s words (`SCR-M06-17`); `customerName` is the document's, shortened here. */
+/** `ProposalReader`'s words; `customerName` is the document's, shortened here. */
 export function proposalReaderWords(
   t: T,
   customerName: string | null,
@@ -99,7 +99,7 @@ function proofOf(
   return { title: t(WON.noneTitle), line: t(WON.noneLine) };
 }
 
-/** Mark won's proposal basis in words (`M07-62`, `T-M06-025`), over the server's own answer. */
+/** Mark won's proposal basis in words, over the server's own answer. */
 export function markWonBasisWords(
   t: T,
   formats: {

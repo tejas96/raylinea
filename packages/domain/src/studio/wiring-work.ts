@@ -21,7 +21,7 @@ import { type PanelAt, panelKey, panelsOfRuns, runsOfPanels, stringWith } from '
 import { type WiringSite, wiringSiteOf } from './wiring-site';
 
 /**
- * The strings of a design while one change of them is worked out (`T-M05-006`): what each holds, and
+ * The strings of a design while one change of them is worked out: what each holds, and
  * what an input takes. It is made anew for each change and is never kept: `wiringOfWork` writes it back.
  */
 

@@ -3,7 +3,7 @@ import type { ApiClient } from '../client/client';
 import { bodyAt } from '../errors/errors';
 
 /**
- * A lead's fields (`M02-36`, `M02-37`, `M02-39`): each sent alone as it is answered, `null`
+ * A lead's fields: each sent alone as it is answered, `null`
  * emptying it back to its named gap. The server's apply order decides which of two edits stands.
  */
 export interface LeadEditsRepository {

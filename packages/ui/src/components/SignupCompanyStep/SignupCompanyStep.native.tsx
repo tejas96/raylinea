@@ -117,8 +117,8 @@ const styles = StyleSheet.create({
   block: { marginTop: theme.spacing['sp-5'] },
   resumeLine: { marginTop: theme.spacing['sp-4'] },
   caption: { marginTop: theme.spacing['sp-5'] },
-  /** The steer under the scrolling fields: the finding, then both roads (`SCR-M01-02` decision 9). */
+  /** The steer under the scrolling fields: the finding, then both roads. */
   steer: { gap: theme.spacing['sp-5'] },
-  /** The steer's two roads, 12 apart on the board (`SCR-M01-02`, 375 vertical layout). */
+  /** The steer's two roads, 12 apart on the board (375 vertical layout). */
   roads: { gap: theme.spacing['sp-3'] },
 });

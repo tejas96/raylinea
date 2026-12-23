@@ -7,8 +7,8 @@ export * from './payments-sheet';
 export * from './receipt-document';
 
 /**
- * Payments' server-written words (`M11`): the notices the api writes in each RECIPIENT's language
- * (`F6-08`), and the pay request and the receipt it writes in the CUSTOMER's language (`F3-06`)
+ * Payments' server-written words: the notices the api writes in each RECIPIENT's language,
+ * and the pay request and the receipt it writes in the CUSTOMER's language
  * for a person to share. Every figure arrives already formatted; nothing here works one out.
  */
 
@@ -42,7 +42,7 @@ interface NoticeText {
   body: TranslatedText;
 }
 
-/** A part fell due (`F6` `payment_due`): who it is, which part, and what to collect. */
+/** A part fell due (notifications `payment_due`): who it is, which part, and what to collect. */
 export function paymentDueNotice(
   t: Translator['t'],
   due: { readonly name: string; readonly part: string; readonly amount: string },
@@ -69,7 +69,7 @@ export function paymentRecordedNotice(
   };
 }
 
-/** A payment was taken back (`M11-46`), with its reason. */
+/** A payment was taken back, with its reason. */
 export function paymentReversedNotice(
   t: Translator['t'],
   reversed: {
@@ -127,7 +127,7 @@ export function payRequestMessage(t: Translator['t'], request: PayRequestWords):
   return lines.join('\n');
 }
 
-/** What a receipt says (`M11-41`): who paid what for which part, how, and who recorded it. */
+/** What a receipt says: who paid what for which part, how, and who recorded it. */
 export interface ReceiptWords {
   readonly number: string;
   readonly company: string;

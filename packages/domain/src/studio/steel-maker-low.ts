@@ -38,7 +38,7 @@ import { BOLT_IN_RAFTER } from './steel-maker-legs';
 import { runsOf, tableRunsOf } from './steel-maker-run';
 
 /**
- * A low frame held by weight (`T-M05-005`): a base rail under each joint between panels and at the
+ * A low frame held by weight: a base rail under each joint between panels and at the
  * row's two ends, on rubber mats, a short front post, a back post, a rail up the tilt, each post bolted
  * at its foot to the base rail and at its top to the rail up the tilt. On a frame held
  * only by weight the number of blocks is the wind check, so the maker never counts or places them: they

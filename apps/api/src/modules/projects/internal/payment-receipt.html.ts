@@ -23,7 +23,7 @@ export interface ReceiptIssuer {
 }
 
 /**
- * A payment's receipt (`M11-41`, `M11-42`, design A's receipt board): one whole HTML document the
+ * A payment's receipt (design A's receipt board): one whole HTML document the
  * renderer prints as it is, in the customer's language. The figures are the ledger's as it stood
  * when the payment was recorded. Plain black on white, as every document this app prints: it
  * imports no `theme`, and the worker carries the Noto faces that shape Devanagari.

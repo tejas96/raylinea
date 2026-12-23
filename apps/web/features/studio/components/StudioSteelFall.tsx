@@ -7,7 +7,7 @@ import { useFallHeld } from '../hooks/steel-fall-held';
 import { type ScenePoint, sceneAt } from './scene-point';
 
 /**
- * The floor's fall in the Structure step (`T-M05-005`, `E03`): arrows on the floor toward the
+ * The floor's fall in the Structure step: arrows on the floor toward the
  * drains, or the way a person turned; never over the panels' glass. While the fall sheet's arrow
  * slider moves, its roof's arrows turn with it.
  */

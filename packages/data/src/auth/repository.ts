@@ -10,14 +10,14 @@ import type { ApiClient } from '../client/client';
 import { normalizeClientError, toApiError } from '../errors/errors';
 
 /**
- * The front door as the data layer drives it (`M01-05`, `M01-07`). Every credential the API
+ * The front door as the data layer drives it. Every credential the API
  * sets is a cookie the transport carries, so nothing here holds a token; the session store
  * holds the one thing the flow needs between two calls — the challenge id.
  */
 export interface AuthRepository {
   requestOtp(phoneE164: string, channel: OtpChannel): Promise<OtpChallenge>;
   verifyOtp(challengeId: string, code: string, platform: PlatformKind): Promise<SessionProjection>;
-  /** The provider door (`M01-02`): a linked login's session, or a refusal naming the phone step. */
+  /** The provider door: a linked login's session, or a refusal naming the phone step. */
   signInWithProvider(provider: LoginProvider, input: ProviderSignIn): Promise<SessionProjection>;
   /** The session the cookies hold, or `null` for a visitor carrying none. */
   session(signal?: AbortSignal): Promise<SessionProjection | null>;

@@ -13,7 +13,7 @@ import { useFormat } from '../MarketProvider';
 import type { LeadsListProps, LeadsListRows } from './LeadsList.types';
 
 /**
- * The Leads list's read on the phone (`SCR-M02-03`): its wait, its failure, the first run that
+ * The Leads list's read on the phone: its wait, its failure, the first run that
  * teaches with its two ways in stacked in thumb reach, no match, or the card of rows and
  * *Show more*.
  */

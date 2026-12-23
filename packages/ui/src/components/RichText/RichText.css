@@ -1,4 +1,4 @@
-/* RichText — M06-15 step 9. An editor and its renderer, shipped as a pair: the closed mark set is
+/* RichText — the rule step 9. An editor and its renderer, shipped as a pair: the closed mark set is
    bold · italic · heading · bulleted list · numbered list · link · inline logo, and every one of
    them has a defined read-only rendering in RichTextView. No colours, no fonts, no sizes, no
    alignment, no tables — a tenant editing their terms may not break the document's type system. */

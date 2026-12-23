@@ -4,7 +4,7 @@ import type { StudioCanvasWords } from '@raylinea/i18n';
 import type { MarketFormat } from '@raylinea/ui';
 
 /**
- * How a size on the steel reads (`T-M05-005`): in the reader's units and words, joined over the
+ * How a size on the steel reads: in the reader's units and words, joined over the
  * equal sizes of its row — and a free height over the equal ones of its roof. Steel lengths follow m
  * or ft; a section's size and a bolt stay as named.
  */

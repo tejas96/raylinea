@@ -1,4 +1,4 @@
-/* The sizes on the steel, a picked part and a row's number (`T-M05-005`, `M03`–`M06`, `M24`, `E19`). */
+/* The sizes on the steel, a picked part and a row's number. */
 
 /* The marks' layer over the 3D, under the tools: only a mark with an act takes a press. Its type is the
    marks' own; the page measures each mark's words in it. Its line is `normal`, never one it inherits: a

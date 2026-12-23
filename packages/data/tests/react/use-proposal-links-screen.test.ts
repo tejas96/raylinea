@@ -7,7 +7,7 @@ import { PROPOSAL } from './proposals-fixtures';
 import { provided, refusalWith, sell } from './proposals-origin';
 
 /**
- * A deal's named links through the real client (`SCR-M06-20`, `F5-30`, `F5-76`): Turn off is said
+ * A deal's named links through the real client: Turn off is said
  * only once the server turned the link off; a new link keeps its retry key across a retry and takes
  * a fresh one for a new ask; a new address goes to the clipboard.
  */

@@ -18,7 +18,7 @@ import { rowBoxesOf, rowMiddlesOf } from './steel-meshes';
 import { castDepthOf } from './sun-shadow-filter';
 
 /**
- * The steel under the panels in the scene (`T-M05-005`): one instanced mesh for each section, its
+ * The steel under the panels in the scene: one instanced mesh for each section, its
  * true shape stretched to each bar; a plain box for the bars too small to show their shape; one mesh
  * for each kind of small part. Which tables show their true shape is chosen four times a second from
  * how wide a bar stands on the screen, the nearest first under a cap. The offer stands in blue glass

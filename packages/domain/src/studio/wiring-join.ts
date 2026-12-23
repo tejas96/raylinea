@@ -19,7 +19,7 @@ import {
 } from './wiring-work';
 
 /**
- * A new panel finds its string (`T-M05-006`): in a row whose panels the app strung, a panel put in joins
+ * A new panel finds its string: in a row whose panels the app strung, a panel put in joins
  * the nearest string with room, its own row's first; else it starts one on a free input, or beside the
  * strings of an input that takes one more, while the inverter stays under its band's top; else it stays on
  * no string, and the step says so. It never joins a string a person made.

@@ -18,7 +18,7 @@ import { OBJECT_KIND_GLYPH } from './object-kind-glyph';
 import { StudioPanelHead } from './StudioPanelHead';
 
 /**
- * The Objects list by kind (`T-M05-003`, owner pick 2026-12-07, sample A): a row a kind — its
+ * The Objects list by kind (owner pick 2026-12-07, sample A): a row a kind — its
  * picture, its name, where its things stand, how many — the kind with most first; a tap opens it to
  * its things, each by its kind's number, its place and its height, and a tap on one picks it, as
  * the model does. The picked thing's kind opens with the list, scrolled to it. Past

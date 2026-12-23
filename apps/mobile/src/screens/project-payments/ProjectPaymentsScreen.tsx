@@ -32,7 +32,7 @@ import { styles } from './styles';
 type Props = StaticScreenProps<{ projectId: string; collect?: string }>;
 
 /**
- * A project's payments on the phone (`SCR-M11-02`, design A): the owner or project manager at the
+ * A project's payments on the phone (design A): the owner or project manager at the
  * customer's door — they came to show the QR, share the pay message from their own apps, and record
  * the money that came in with one hand. What is read and sent is `useProjectPayments`'s, the web's
  * too; the phone's own parts are the share sheet and the camera.

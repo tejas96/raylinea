@@ -1,7 +1,7 @@
 import type { PackLabel } from './languages';
 
 /**
- * `T-M05-006` — what a market asks of the wiring: the most volts a string may stand at, what a cable
+ * What a market asks of the wiring: the most volts a string may stand at, what a cable
  * carries and may lose, the fuses, breakers and surge parts, the earth, the supply a site meets and
  * what its power company asks for. Every value has a default in the code (`wiring-facts-values.ts`), so
  * a pack stored before it still opens. `source` says where a number was read, or that it is the

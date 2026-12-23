@@ -51,14 +51,14 @@ export interface LeadDetailsDraft {
   readonly city: string | null;
 }
 
-/** A contact as the sheet sends it (`M02-34`). */
+/** A contact as the sheet sends it. */
 export interface LeadContactDraft {
   readonly name: string;
   readonly phoneE164: string;
   readonly roleLabelId: string | null;
 }
 
-/** The record a contact's number already belongs to — its three facts, pointing to Merge (`M02-02`). */
+/** The record a contact's number already belongs to — its three facts, pointing to Merge. */
 export interface LeadPhoneTaken {
   /** The other customer by name — a fact; null when it is outside the person's scope. */
   readonly name: string | null;
@@ -79,7 +79,7 @@ export type LeadActForm =
     }
   | {
       readonly kind: 'visit';
-      /** A first booking, or the no-show reschedule of the visit booked (`M02-48`). */
+      /** A first booking, or the no-show reschedule of the visit booked. */
       readonly mode: 'book' | 'reschedule';
       /** What the fields start with — the booked visit's surveyor and address on a reschedule. */
       readonly start: Partial<LeadVisitDraft>;
@@ -92,7 +92,7 @@ export type LeadActForm =
     }
   | {
       readonly kind: 'snooze';
-      /** The first day it can wake — tomorrow on the tenant's clock (`M02-51`). */
+      /** The first day it can wake — tomorrow on the tenant's clock. */
       readonly firstDay: ISODate;
       readonly words: LeadSnoozeWords;
       readonly onSend: (wakeOn: ISODate) => void;
@@ -112,11 +112,11 @@ export type LeadActForm =
         /** The monthly bill as the wire carries it, in the tenant's currency, with its tier (§9). */
         readonly bill: { readonly amount: string; readonly tier: ProvenanceTierName } | null;
       };
-      /** The days a postponed loss can come back on, from the tenant's today (`M02-54`). */
+      /** The days a postponed loss can come back on, from the tenant's today. */
       readonly postpone: LeadPostponeDays;
       /** The first day a picked date may take — tomorrow on the tenant's clock. */
       readonly firstDay: ISODate;
-      /** `HH:MM` on the tenant's clock that a postponed lead comes back at (`M02-49`). */
+      /** `HH:MM` on the tenant's clock that a postponed lead comes back at. */
       readonly comesBackAt: string;
       readonly words: LeadLostWords;
       /** The day it comes back travels only with *Postponed*. */
@@ -135,7 +135,7 @@ export type LeadActForm =
       readonly kind: 'message';
       /** The text being composed, then ready to paste. */
       readonly read: SurfaceRead;
-      /** The tenant's own template filled for this lead, shown as written (`F3-10`). */
+      /** The tenant's own template filled for this lead, shown as written. */
       readonly text: string | null;
       /** The messages on offer — the visit confirmation only once a visit is booked. */
       readonly templates: readonly { readonly key: string; readonly label: TranslatedText }[];
@@ -171,7 +171,7 @@ export type LeadActForm =
     };
 
 /**
- * The lead's acts, each in one sheet (`SCR-M02-04`'s states table): Log activity, Book visit,
+ * The lead's acts, each in one sheet: Log activity, Book visit,
  * Snooze (a wake date required), Disqualify (one of the six reasons required — its send sleeps until
  * one is picked), Mark lost (one of the seven, and a day for *Postponed*), Junk, a call-back, Message (text to copy, never a sent claim) and a contact. While
  * its send is out its fields are inert and every way out waits; a failure is said inside the sheet.

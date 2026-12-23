@@ -7,8 +7,8 @@ import { EntitlementService } from '../modules/billing/billing.public';
 import { redactCredentials } from './redact-credentials';
 
 /**
- * `pnpm --filter @raylinea/api billing:override` — support's audited override on one company
- * (`M12-19`, `M12-52`). No staff console exists, so this is support's one door; the service writes
+ * `pnpm --filter @raylinea/api billing:override` — support's audited override on one company.
+ * No staff console exists, so this is support's one door; the service writes
  * the override, its audit entry and the recomputed limits in one transaction.
  *
  *   --tenant <company id> --staff <staff account id> --reason "<why>" --credit voice_minutes=120

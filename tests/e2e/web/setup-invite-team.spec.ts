@@ -12,7 +12,7 @@ import { expectNoSidewaysScroll } from '../support/layout';
 import { freshMobile } from '../support/phone';
 
 /**
- * The invite step of setup, straight after the company profile (`SCR-M01-07`, `M01-12`). Like the
+ * The invite step of setup, straight after the company profile. Like the
  * steps before it, it has no address of its own: the inside group's gate draws it where the shell
  * would be, so this file is named for the screen and holds no look — the step's measures are
  * `components/SetupInviteTeam.spec.tsx`'s. Each way out records the step, so it never comes back:

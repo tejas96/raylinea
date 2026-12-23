@@ -43,7 +43,7 @@ import { useStreetSunlight } from './use-street-sunlight';
 
 /**
  * The site data, and each drawn roof at the height map's height, laid into every state of the
- * history. An opening that changed nothing never saves a read alone (`F4-15`: a second copy open is
+ * history. An opening that changed nothing never saves a read alone (a second copy open is
  * never refused); one that did saves the heights its change moved, read at the line-up in force.
  */
 export function useSiteHeights(input: {

@@ -51,7 +51,7 @@ export async function withRoles(
           .where(
             and(eq(membershipRole.tenantId, tenantId), inArray(membershipRole.membershipId, ids)),
           )
-          // The enum's declaration order IS the matrix order (`F2-25`), so chips render as F2 lists them.
+          // The enum's declaration order IS the matrix order, so chips render in that order.
           .orderBy(membershipRole.rolePreset);
   return rows.map((row) => ({
     ...row,

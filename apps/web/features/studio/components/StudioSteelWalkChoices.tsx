@@ -8,7 +8,7 @@ import { StudioSteelNumber } from './StudioSteelNumber';
 import type { WalksFacts } from './walks-facts';
 
 /**
- * The parts of one walkway's sheet (`T-M05-005`, `K02`): a length in the shared length box, the kinds
+ * The parts of one walkway's sheet: a length in the shared length box, the kinds
  * that fit with the rest behind *Other kinds*, what it is made of with a person's own, and one fault
  * with the act that answers it.
  */

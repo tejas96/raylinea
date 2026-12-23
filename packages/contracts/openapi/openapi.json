@@ -131279,7 +131279,7 @@
     },
     "/projects/{id}/payments": {
       "get": {
-        "summary": "A project’s schedule, ledger and pay requests (`SCR-M11-02`)",
+        "summary": "A project’s schedule, ledger and pay requests",
         "tags": [
           "payments"
         ],
@@ -132279,7 +132279,7 @@
         }
       },
       "post": {
-        "summary": "Record money that arrived against a part (`M11-33`); a retry returns the first entry",
+        "summary": "Record money that arrived against a part; a retry returns the first entry",
         "tags": [
           "payments"
         ],
@@ -133476,7 +133476,7 @@
     },
     "/projects/{id}/payments/{entryId}/reverse": {
       "post": {
-        "summary": "Take a payment back with its reason — the original stays (`M11-46`)",
+        "summary": "Take a payment back with its reason — the original stays",
         "tags": [
           "payments"
         ],
@@ -134596,7 +134596,7 @@
     },
     "/projects/{id}/parts/{partId}/waive": {
       "post": {
-        "summary": "Waive a part with its reason — terminal, never counted as collected (`M11-49`)",
+        "summary": "Waive a part with its reason — terminal, never counted as collected",
         "tags": [
           "payments"
         ],
@@ -136830,7 +136830,7 @@
     },
     "/projects/{id}/payments/{entryId}/receipt-pdf": {
       "get": {
-        "summary": "A payment’s receipt PDF in the customer’s language (`M11-41`): made on first ask, then kept; null while it is made",
+        "summary": "A payment’s receipt PDF in the customer’s language: made on first ask, then kept; null while it is made",
         "tags": [
           "payments"
         ],
@@ -137332,7 +137332,7 @@
     },
     "/payments/references": {
       "get": {
-        "summary": "Whether a UTR or cheque number is already on a receipt that stands (`M11-38`)",
+        "summary": "Whether a UTR or cheque number is already on a receipt that stands",
         "tags": [
           "payments"
         ],
@@ -137757,7 +137757,7 @@
     },
     "/projects/{id}/payments/{entryId}/receipt": {
       "get": {
-        "summary": "A payment’s receipt as text, in the customer’s language (`M11-41`)",
+        "summary": "A payment’s receipt as text, in the customer’s language",
         "tags": [
           "payments"
         ],
@@ -167284,7 +167284,7 @@
     },
     "/projects/closed": {
       "get": {
-        "summary": "Handed-over or cancelled projects, newest first — never deleted (`M08-49`, `M08-53`)",
+        "summary": "Handed-over or cancelled projects, newest first — never deleted",
         "tags": [
           "projects"
         ],
@@ -168957,7 +168957,7 @@
     },
     "/projects/{id}": {
       "get": {
-        "summary": "One project — every block on one screen (`M08-16`)",
+        "summary": "One project — every block on one screen",
         "tags": [
           "projects"
         ],
@@ -170999,7 +170999,7 @@
     },
     "/projects/{id}/crew-message": {
       "get": {
-        "summary": "The evening-before installation message a person sends, in the customer’s language (`F5-68`)",
+        "summary": "The evening-before installation message a person sends, in the customer’s language",
         "tags": [
           "projects"
         ],
@@ -175594,7 +175594,7 @@
     },
     "/customer-link/{token}/opened": {
       "post": {
-        "summary": "The page drew for a person: one open, with the device class and nothing else (`F5-29`) — never sent by a link preview",
+        "summary": "The page drew for a person: one open, with the device class and nothing else — never sent by a link preview",
         "tags": [
           "customerLinkPublic"
         ],
@@ -176578,7 +176578,7 @@
     },
     "/customer-link/{token}/accept": {
       "post": {
-        "summary": "Accept the version on the page — the only way an acceptance is ever recorded (`F5-43`); a person still confirms the win",
+        "summary": "Accept the version on the page — the only way an acceptance is ever recorded; a person still confirms the win",
         "tags": [
           "customerLinkPublic"
         ],
@@ -190948,7 +190948,7 @@
     },
     "/customer-link/{token}/call-requests": {
       "post": {
-        "summary": "Ask for a call — the customer’s own timestamped consent to be called (`F5-54`)",
+        "summary": "Ask for a call — the customer’s own timestamped consent to be called",
         "tags": [
           "customerLinkPublic"
         ],
@@ -200967,7 +200967,7 @@
     },
     "/links/{id}/remint": {
       "post": {
-        "summary": "Give the link a new address — the earlier one keeps working unless it is turned off in the same act (`F5-22`)",
+        "summary": "Give the link a new address — the earlier one keeps working unless it is turned off in the same act",
         "tags": [
           "customerLinks"
         ],

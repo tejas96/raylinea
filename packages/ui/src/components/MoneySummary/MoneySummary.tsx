@@ -11,13 +11,13 @@ interface WebMoneySummaryProps extends MoneySummaryProps {
 }
 
 /**
- * **What the forty lines add up to.** `M06-35` (P0) / `SCR-M06-05`: cost + battery − incentive −
+ * **What the forty lines add up to.** Cost + battery − incentive −
  * discount = payable, recomputed BY THE SERVER on every change — an ITEMISED EQUATION, not a single stat.
  *
- * **A payable at or below zero is shown, with a warning** (`M06-35`: the negative figure, never
- * hidden; the block is Generate's). **A failed reconciliation prints no price** (`SCR-M06-14`: a
+ * **A payable at or below zero is shown, with a warning** (the negative figure, never
+ * hidden; the block is Generate's). **A failed reconciliation prints no price** (a
  * disagreement is a defect, not a display difference), and neither does an unresolved line — no
- * figure without a resolved value. The arithmetic is the server's (`F4-04`); this block prints it.
+ * figure without a resolved value. The arithmetic is the server's; this block prints it.
  *
  * It survives a page break: `data-keep-together` pairs with `tokens/print.css`.
  *

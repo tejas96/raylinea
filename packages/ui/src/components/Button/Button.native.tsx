@@ -68,7 +68,7 @@ const LABEL_SIZE: Record<ButtonSize, TextStyle> = {
 };
 
 const styles = StyleSheet.create({
-  /* `F7-09`: a figure in the label changes only its face; size and colour stay the label's. */
+  /* A figure in the label changes only its face; size and colour stay the label's. */
   figure: { fontFamily: theme.type.families.mono, fontVariant: ['tabular-nums'] },
   pill: {
     flexDirection: 'row',
@@ -129,7 +129,7 @@ export function Button({
   /* A stated disabled label is information, not chrome — see the web half. */
   const labelColor = disabled ? colors[stated ? 'text-secondary' : 'text-disabled'] : restColor;
   /* Named by its words even while the spinner stands in for them, so a button that is working
-     keeps its name (`F7-26`). */
+     keeps its name. */
   const name = spokenName ?? figures?.spoken ?? children;
   const content = loading ? (
     <ActivityIndicator color={labelColor} size="small" />

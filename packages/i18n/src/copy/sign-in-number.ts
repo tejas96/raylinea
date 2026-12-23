@@ -1,6 +1,6 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
- * The number step's words (`SCR-M01-01` `m-normal` and its answers; frame 1 of `SCR-M01-02`), chosen
+ * The number step's words, chosen
  * by the facts both doors hold: what the field refuses, what the primary is doing, whether the door
  * offers Google, and which block stands above the number — and the switch decision that stands in
  * the step's place while another person's work is held (`m-switch-discards`).
@@ -57,7 +57,7 @@ export function numberStepWords(
   };
 }
 
-/** The block above the number step's field (`SCR-M01-01` `m-not-reached`): what failed, then why. */
+/** The block above the number step's field: what failed, then why. */
 export function doorNoticeWords(translate: Translator['t'], notice: DoorNotice): DoorBlockWords {
   switch (notice) {
     case 'access-removed':
@@ -91,7 +91,7 @@ export interface DoorSwitchWords {
   readonly close: TranslatedText;
 }
 
-/** The switch decision's words (`F4-37`): the loss is named before the roads, upload first. */
+/** The switch decision's words: the loss is named before the roads, upload first. */
 export function doorSwitchWords(
   translate: Translator['t'],
   { name, count, date }: DoorSwitchFacts,

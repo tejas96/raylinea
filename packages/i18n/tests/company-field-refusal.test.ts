@@ -3,7 +3,7 @@ import { companyFieldRefusal } from '../src/copy/company-signup';
 import { createTranslator } from '../src/runtime';
 
 /**
- * The one rule both platforms' company fields draw (`SCR-M01-02`, the fields-invalid state): an
+ * The one rule both platforms' company fields draw (the fields-invalid state): an
  * empty detail is answered with why it is needed, in the reader's language; a refusal that
  * carries the wire's words keeps them; a field with no refusal says nothing.
  */

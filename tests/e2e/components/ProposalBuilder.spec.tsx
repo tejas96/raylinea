@@ -17,7 +17,7 @@ import { expectTouchFloor } from '../support/touch-target';
 import { BuilderStory } from './ProposalBuilder.story';
 
 /**
- * The proposal builder's frame and steps (`M06-21`–`M06-25`, `T-M06-002`, `T-M06-005`): any step
+ * The proposal builder's frame and steps: any step
  * is reachable in any order, nothing is ever disabled but Back on the first step, a long title is
  * cut in the capsule and read whole in the list, and a figure only the cost's holder may see is
  * not drawn for anyone else.

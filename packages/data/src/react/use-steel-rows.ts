@@ -75,7 +75,7 @@ function changedOn(document: StudioDocument | null, line: CardLine | null): numb
 }
 
 /**
- * The changes by hand to rows, joints and feet as the Structure step holds them (`T-M05-005`):
+ * The changes by hand to rows, joints and feet as the Structure step holds them:
  * each sheet read off the design's
  * own steel, the row lit in All steel, the rows picked there, and their acts.
  */

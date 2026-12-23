@@ -9,7 +9,7 @@ import { routesOf } from './support/routes';
 const ROUTES = routesOf(apiContract);
 const PUBLIC_LINK_ROUTES = ROUTES.filter(({ name }) => name.startsWith('customerLinkPublic.'));
 
-describe('the customer’s side of the link is public and carries no person in its address (F5-21, F5-77)', () => {
+describe('the customer’s side of the link is public and carries no person in its address', () => {
   it('finds the public link routes', () => {
     expect(PUBLIC_LINK_ROUTES.length).toBeGreaterThan(0);
   });
@@ -32,11 +32,11 @@ describe('the customer’s side of the link is public and carries no person in i
   );
 });
 
-describe('a commit carries whole steps on the revision it was typed on (M06-25)', () => {
+describe('a commit carries whole steps on the revision it was typed on', () => {
   const AT = '2026-11-13T10:00:00.000Z';
 
   it('the field set holds one key per step that has fields of its own', () => {
-    // Step 10 holds none: the client's facts are the lead's (`T-M06-012`).
+    // Step 10 holds none: the client's facts are the lead's.
     const own = PROPOSAL_STEPS.filter((step) => step !== 'client').length;
     expect(Object.keys(proposalFieldSetSchema.shape)).toHaveLength(own);
   });
@@ -58,13 +58,13 @@ describe('a commit carries whole steps on the revision it was typed on (M06-25)'
     expect(editProposalSchema.safeParse(body).success).toBe(taken);
   });
 
-  it('an edit never carries the customer’s phone: it is the customer’s identity (T-M06-032)', () => {
+  it('an edit never carries the customer’s phone: it is the customer’s identity', () => {
     const body = { revision: 0, capturedAt: AT, deal: { clientPhone: '+919876543210' } };
     expect(editProposalSchema.safeParse(body).success).toBe(false);
   });
 });
 
-describe('a discount past the price is stated on the wire, never taxed below zero (M06-36)', () => {
+describe('a discount past the price is stated on the wire, never taxed below zero', () => {
   const figure = (amount: string) => ({ amount, tier: 'assumed', standing: null, freshness: null });
   const pastThePrice = (taxAmount: string) => ({
     currencyCode: 'INR',

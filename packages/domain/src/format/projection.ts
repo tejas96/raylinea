@@ -1,7 +1,7 @@
 import type { BasisPoints } from '../money/basis-points';
 import type { MinorUnits } from '../money/minor-units';
 
-/** What a projection may rest on (`F8-23`, `M06-40`), in the order a label lists them. */
+/** What a projection may rest on, in the order a label lists them. */
 export const PROJECTION_ASSUMPTIONS = [
   'horizonYears',
   'escalationRate',
@@ -13,7 +13,7 @@ export type ProjectionAssumption = (typeof PROJECTION_ASSUMPTIONS)[number];
 
 /**
  * The fixed assumptions a projection travels with. The horizon is required: every projection
- * `F8-23` names runs over one, and one resting on nothing stated is not labelled honestly. Rates
+ * the rule names runs over one, and one resting on nothing stated is not labelled honestly. Rates
  * are `BasisPoints` and the incentive `MinorUnits`, the brands the money path already reads, so a
  * bare `6` cannot stand where `600` is due.
  */
@@ -36,7 +36,7 @@ export type StatedAssumption = {
 
 /**
  * The assumptions a projection states, each once, in `PROJECTION_ASSUMPTIONS` order — the one order
- * every label prints them, so one projection reads one way wherever it is read (`F8-24`).
+ * every label prints them, so one projection reads one way wherever it is read.
  */
 export function statedAssumptions(assumptions: ProjectionAssumptions): StatedAssumption[] {
   return PROJECTION_ASSUMPTIONS.flatMap((kind) => {

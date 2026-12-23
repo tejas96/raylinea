@@ -4,7 +4,7 @@ import { createCreationKeys } from '../client/creation-key';
 import { bodyAt } from '../errors/errors';
 
 /**
- * Customer messages as copy-paste text (`M02-33`, `M02-47`, `M02-48`): the tenant's template filled
+ * Customer messages as copy-paste text: the tenant's template filled
  * for this lead, to send from the person's own phone. Nothing is sent.
  */
 export interface LeadMessagesRepository {

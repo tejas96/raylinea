@@ -17,7 +17,7 @@ import { blockersAt, roofShadeFor, roofSkylinesFor, sunChartFor, sunRoofsAt } fr
 import type { SunRoofs } from './use-site-sunlight';
 
 /**
- * What the sun's views read of the site's shade model (`T-M05-002`, part g): the drawn roofs as
+ * What the sun's views read of the site's shade model: the drawn roofs as
  * the model reads them, each roof's sun chart, and each roof's shade on a day — every one worked
  * only once it is asked, then kept while the design, the line-up and the data stay.
  */

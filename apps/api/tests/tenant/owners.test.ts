@@ -18,7 +18,7 @@ import {
 import { bearerFor, bootHttp, type Http } from '../support/http';
 
 /**
- * The company's EPC Owners by name, for the role card's owner note (`SCR-M01-10` ruling 15), on
+ * The company's EPC Owners by name, for the role card's owner note, on
  * the WIRE: any member reads them, the first two by name and a count of the rest; an owner who
  * was deactivated is no owner; another company's owners never appear.
  */

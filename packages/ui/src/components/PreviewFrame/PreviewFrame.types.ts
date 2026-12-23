@@ -48,7 +48,7 @@ interface PreviewFrameBase {
 }
 
 /**
- * Either the subject is drawn, or its values are still loading (`SCR-M01-18`'s *Loading*): the
+ * Either the subject is drawn, or its values are still loading: the
  * frame keeps its footprint at its own scale — the subject lays out hidden, out of the reader's
  * reach — and draws a `--canvas-sunken` placeholder with the theme's shimmer there, a busy region
  * named by `loadingLabel`. **Never a white rectangle**: on paper that reads as an empty

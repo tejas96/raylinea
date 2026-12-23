@@ -29,7 +29,7 @@ import {
 } from './support';
 
 /**
- * Duplicate detection and the dedupe sheet (`M02-07`…`M02-12`, `M02-66`): a number someone holds
+ * Duplicate detection and the dedupe sheet: a number someone holds
  * — typed any way, a customer's or a contact's — saves nothing and answers the sheet's facts, only
  * the three outside the actor's scope; the sheet's enquiry answers change no stage or owner; keep
  * both needs a reason and is audited; and of two same-moment saves the second meets the sheet.

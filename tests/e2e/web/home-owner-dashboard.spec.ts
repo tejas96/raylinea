@@ -12,9 +12,9 @@ const en = await createTranslator('en');
 const dashboard = ownerDashboardWords(en.t);
 
 /**
- * The owner dashboard on a new company's home (`SCR-M13-01`): every section reads, honestly empty;
- * the company target is set inline and kept (`M13-17`); the export saves the CSV with each figure's
- * label beside it (`M13-52`, `M13-53`).
+ * The owner dashboard on a new company's home: every section reads, honestly empty;
+ * the company target is set inline and kept; the export saves the CSV with each figure's
+ * label beside it.
  */
 test('a new company reads every section, sets its target inline and keeps it', async ({ page }) => {
   await createCompany(page, en, freshMobile());

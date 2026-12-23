@@ -30,7 +30,7 @@ import { useStudioWeather } from './use-studio-weather';
 import { type WiringLegs, wiringLegsOf } from './wiring-legs';
 
 /**
- * The Structure step as the studio holds it (`T-M05-005`): true steel under the panels, offered on one
+ * The Structure step as the studio holds it: true steel under the panels, offered on one
  * card and taken with one yes, its bar at rest, and what the 3D draws of it; the code's wind of the
  * place on the card once the site's weather says it, block feet tied where cyclones passed or that wind
  * is high, and the weather view opened from the bar. LiDAR

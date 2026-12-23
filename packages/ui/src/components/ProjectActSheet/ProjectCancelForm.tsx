@@ -9,7 +9,7 @@ import { ProjectSheetSend } from './ProjectSheetSend';
 import { useTypedDraft } from './use-typed-draft';
 
 /**
- * Cancel (`M08-51`, the picked design): why, from the closed reasons, and a note — needed only for
+ * Cancel (the picked design): why, from the closed reasons, and a note — needed only for
  * *Something else*. The send is the danger one; *Keep it* is the way out.
  */
 export function CancelForm({ form, words, ...frame }: ProjectFormOf<'cancel'>) {

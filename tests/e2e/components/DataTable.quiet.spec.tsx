@@ -44,7 +44,7 @@ test('a quiet table — sentence-case labels over a line, a line under every row
   await expect(words).toHaveCSS('letter-spacing', 'normal');
   await expect(words).toHaveCSS('color', await resolvedColour(page, '--text-secondary'));
   await expect(head).toHaveCSS('border-bottom-color', line);
-  // The caption still names the table, for a screen reader only (F7-27).
+  // The caption still names the table, for a screen reader only.
   await expect(table.getByRole('table', { name: value })).toBeVisible();
   await expect(table.getByText(value, { exact: true }).first()).toHaveClass(/hg-spoken-only/);
   await expect(rowsShown).toHaveCount(3);

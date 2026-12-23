@@ -36,7 +36,7 @@ type SteelStudio = Pick<
 >;
 
 /**
- * What stands open at the foot of the Structure step (`T-M05-005`), one part at a time, by what holds
+ * What stands open at the foot of the Structure step, one part at a time, by what holds
  * it (`SteelScreen.held`): the card, More, the notes, a view, the weather, a row's number, the
  * company's frames, the engineer's list, a part's sheet, a question of the card, the walkways, or the
  * line that says the steel could not be made (`E07`). `null` with none, where the step's bar stands.

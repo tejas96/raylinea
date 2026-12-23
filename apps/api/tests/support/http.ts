@@ -45,7 +45,7 @@ export interface Http {
   readonly baseUrl: string;
   /**
    * With the jar. `body` is JSON-encoded; a reply body is parsed when it is JSON, else null.
-   * `headers` are sent as given — the retry key a create carries (`F4-07`).
+   * `headers` are sent as given — the retry key a create carries.
    */
   call<T = unknown>(
     method: string,
@@ -197,7 +197,7 @@ export async function bootHttp(): Promise<Http> {
 /**
  * A bearer minted for a seeded membership's own device — never the shared development number,
  * whose sign-in binds to whichever company another suite left it holding. `none` mints the same
- * session with no company (`M01-10`).
+ * session with no company.
  */
 export async function bearerFor(
   http: Http,

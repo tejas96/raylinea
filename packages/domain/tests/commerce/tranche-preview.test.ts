@@ -6,7 +6,7 @@ import { minorUnits } from '../../src/money/minor-units';
 const rupees = minorUnits(PREVIEW_CONTRACT_VALUE * 100);
 const split = (...percents: string[]) => percents.map(percentToBasisPoints);
 
-describe('previewTrancheAmounts — the schedule on the sample contract (F4-04, SCR-M01-20)', () => {
+describe('previewTrancheAmounts — the schedule on the sample contract', () => {
   it('is the board’s sample, ₹4,20,000', () => {
     expect(PREVIEW_CONTRACT_VALUE).toBe(420_000);
   });

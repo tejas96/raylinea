@@ -9,8 +9,8 @@ import { answeredCompanyFacts } from './branding-origin';
 import { listeningOrigin } from './origin-wire';
 
 /**
- * *You're ready*'s demo door through the real client (`SCR-M01-06`, `D376`): until the demo can be
- * read (`T-M01-029`) its *Try again* reads the company again — once per press, and never twice
+ * *You're ready*'s demo door through the real client: until the demo can be
+ * read its *Try again* reads the company again — once per press, and never twice
  * while one read is still out.
  */
 const reads = { company: 0, holdMs: 0 };

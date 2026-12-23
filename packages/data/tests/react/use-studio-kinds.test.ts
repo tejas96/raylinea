@@ -9,7 +9,7 @@ import { stored } from './studio-document-origin';
 import { aDesign, designId, mountedOver, origin } from './studio-origin';
 
 /**
- * A new roof among the others, through the real client (`T-M05-002`, part e): the studio's kernel
+ * A new roof among the others, through the real client: the studio's kernel
  * places it when it closes, the line offers its likely kinds, and each chip is one save.
  */
 const TERRACE: StudioDocumentWire['roofs'][number] = {

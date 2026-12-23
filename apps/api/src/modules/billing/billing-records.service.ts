@@ -19,7 +19,7 @@ const pageOf = (query: PaginationQuery): PageWindow => ({
   offset: (query.page - 1) * query.limit,
 });
 
-/** Every invoice and credit note, the reminders told and the plan history (`M12-46`, D3). */
+/** Every invoice and credit note, the reminders told and the plan history. */
 @Injectable()
 export class BillingRecordsService {
   // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).

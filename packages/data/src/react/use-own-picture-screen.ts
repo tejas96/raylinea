@@ -43,7 +43,7 @@ import { useOwnPictureFlow } from './use-own-picture';
 export type { OwnPictureMoves, OwnPictureView } from './own-picture-screen-view';
 
 /**
- * Your picture and the plan, as the studio draws them and acts on them (`T-M05-002d`): the reading
+ * Your picture and the plan, as the studio draws them and acts on them: the reading
  * pill, the North card, the plan with its card and handles, the unit card, and every act — each one
  * change of the document, so one Undo takes it back.
  */

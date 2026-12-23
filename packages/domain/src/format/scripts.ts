@@ -1,5 +1,5 @@
 /**
- * Which bundled face draws which run of a line (`F3-09`, `F3-13`).
+ * Which bundled face draws which run of a line.
  *
  * A browser resolves a font stack per character and needs none of this. React Native gives one
  * `fontFamily` to a whole `Text`, so the runs are resolved explicitly there — and this is the
@@ -8,7 +8,7 @@
  * The coverage and its order are FACTS OF THE BUNDLED FILES, read in `packages/theme`'s build
  * from each face's own character map and the design system's stack order; nothing here knows a
  * family name or a codepoint range. Adding a face is then a design-system change and no code
- * change (`F3-26`, `F3-28`).
+ * change.
  */
 
 /** One bundled family and the codepoints it draws. Both ends of a range are inclusive. */
@@ -38,7 +38,7 @@ function covers(coverage: FamilyCoverage, codePoint: number): boolean {
  * The line, split into the fewest runs that give every character a face that draws it.
  *
  * The runs put the line back exactly as it came — never a character dropped, reordered or
- * substituted, which is what `F3-09` forbids working around. A character NO bundled face covers
+ * substituted, which is what the rule forbids working around. A character NO bundled face covers
  * stays in the run beside it: a joiner decides whether two consonants draw as one conjunct, and
  * a run cut at it breaks the conjunct.
  */

@@ -7,8 +7,8 @@ import { HOME_ROUTE } from '../auth';
 import { EmptyShellPage } from './components/EmptyShellPage';
 
 /**
- * A door this person's shell does not offer (`SCR-M01-01` `m-not-found`), inside the shell — the
- * shell is the frame, so only the heading and the way home (owner ruling, `T-M01-039` finding 9).
+ * A door this person's shell does not offer, inside the shell — the
+ * shell is the frame, so only the heading and the way home.
  */
 export function ShellNotFoundScreen() {
   const t = useTranslate();

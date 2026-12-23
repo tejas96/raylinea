@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
 /**
- * Whether the open form holds something a close would lose (`M02-32`: typing is never dropped
+ * Whether the open form holds something a close would lose (typing is never dropped
  * without an ask): each form reports it through `report`, and the sheet reads `holding` before a
  * way out. A form that closes reports nothing more, so the sheet forgets it with the form.
  */

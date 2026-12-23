@@ -15,7 +15,7 @@ import type {
   SunFigure,
 } from '@raylinea/domain';
 
-/** LiDAR's view model (`T-M05-002g`): what its hook assembles for the studio's screen. */
+/** LiDAR's view model: what its hook assembles for the studio's screen. */
 
 /**
  * Where the scan stands: in, on its way, unreached on the first open, its maths broken (a retry

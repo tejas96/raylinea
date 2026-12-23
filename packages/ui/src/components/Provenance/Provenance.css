@@ -1,4 +1,4 @@
-/* Provenance — the line beside a number that says how much to trust it (F8-01 / F8-07).
+/* Provenance — the line beside a number that says how much to trust it.
    The WORD is the carrier; the dot is the second, non-colour channel (N6). Every colour here is
    a semantic token, and the mark tokens are addressed by name through data-token so a caller's
    tier object can borrow one without ever naming a raw colour. */
@@ -125,7 +125,7 @@
 }
 
 /* A load-bearing line: the tier is the surface's honesty contract, so its words take the secondary
-   role (F7-11). A standing keeps its own semantic colour below. */
+   role. A standing keeps its own semantic colour below. */
 .hg-provenance[data-emphasis="load-bearing"],
 .hg-provenance-tier[data-emphasis="load-bearing"] {
   color: var(--text-secondary);

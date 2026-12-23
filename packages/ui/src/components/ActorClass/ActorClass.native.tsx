@@ -61,7 +61,7 @@ export function ActorGlyph({
 
 /**
  * Who or what did this, in words, with a glyph as the second channel. `form="origin"` plus `verb`
- * is how a human reopen stays distinguishable from an automatic resurface (SCR-M07-04).
+ * is how a human reopen stays distinguishable from an automatic resurface.
  */
 export function ActorClass({
   actorClass = 'system',

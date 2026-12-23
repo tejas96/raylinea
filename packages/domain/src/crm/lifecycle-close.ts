@@ -19,12 +19,12 @@ import {
 } from './vocabulary';
 
 /**
- * The terminal states (`M02-53`…`M02-56`): disqualified, lost and junk close a lead without moving
+ * The terminal states: disqualified, lost and junk close a lead without moving
  * its stage and without deleting it, and a reopen returns it to that stage with the close kept on
  * the record. A lead is closed once at a time: closing a closed lead is refused.
  */
 
-/** A won deal is a project (`M07-62`): no close reaches it; a cancellation is the project's. */
+/** A won deal is a project: no close reaches it; a cancellation is the project's. */
 function closeRefusal(lead: LeadLifecycle): LeadActResult | null {
   if (isClosed(lead)) return refused('lead_closed');
   if (lead.stage === 'won') return refused('not_open');
@@ -38,7 +38,7 @@ function isListed<Reason extends string>(
   return reasons.some((listed) => listed === reason);
 }
 
-/** Disqualify with one of the six reasons (`M02-42`, `M02-53`); no timer follows. */
+/** Disqualify with one of the six reasons; no timer follows. */
 export function disqualify(
   lead: LeadLifecycle,
   reason: string | null,
@@ -54,7 +54,7 @@ export function disqualify(
   );
 }
 
-/** Junk (`M02-55`): it leaves every queue, is found by search alone, and is never deleted. */
+/** Junk: it leaves every queue, is found by search alone, and is never deleted. */
 export function junk(lead: LeadLifecycle, context: LeadActContext): LeadActResult {
   const refusal = closeRefusal(lead);
   if (refusal !== null) return refusal;
@@ -63,7 +63,7 @@ export function junk(lead: LeadLifecycle, context: LeadActContext): LeadActResul
 }
 
 /**
- * Lost with one of the seven reasons (`M02-54`). *Postponed* needs the day it resurfaces, after
+ * Lost with one of the seven reasons. *Postponed* needs the day it resurfaces, after
  * today; *not interested* holds every call task back for six months from today.
  */
 export function markLost(
@@ -93,11 +93,11 @@ export function markLost(
   );
 }
 
-/** The states a person reopens from (`M02-56`); a snoozed lead is woken instead. */
+/** The states a person reopens from; a snoozed lead is woken instead. */
 const REOPENABLE: readonly LeadLifecycleState[] = ['lost', 'disqualified', 'dormant', 'junk'];
 
 /**
- * Reopen (`M02-56`): the lead re-enters its stage at once, reopens are counted, and the close —
+ * Reopen: the lead re-enters its stage at once, reopens are counted, and the close —
  * reason, moment, who — stays on the record. The close's own timers end with it: a person reopening
  * a lead is working it again, so no resurface date or no-call spell outlives the close.
  */
@@ -116,7 +116,7 @@ export function reopen(lead: LeadLifecycle): LeadActResult {
 }
 
 /**
- * The 09:00 sweep resurfaces a loss postponed to today or earlier (`M02-54`): it returns to its
+ * The 09:00 sweep resurfaces a loss postponed to today or earlier: it returns to its
  * stage with a follow-up task. A timer's return, not a person's reopen, so it is not counted as one;
  * the close stays on the record.
  */

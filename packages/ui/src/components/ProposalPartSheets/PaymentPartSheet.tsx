@@ -33,7 +33,7 @@ function PartFields({
 }
 
 /**
- * One payment part (`M06-13`, `T-M06-009`): its name, and the stage it falls due on. *Done*
+ * One payment part: its name, and the stage it falls due on. *Done*
  * stands in the sheet's own foot.
  */
 export function ProposalPaymentPartSheet({

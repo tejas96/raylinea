@@ -101,7 +101,7 @@ function focusSettled(
 }
 
 /**
- * The keyboard's way through the Structure step's foot (`T-M05-005`, `F7-28`), the web's platform
+ * The keyboard's way through the Structure step's foot, the web's platform
  * adapter: a part that opens there — the card, a sheet, a view — takes the focus on its first slider or
  * choice, else its first control, so the arrows then move that control, never the map; closed, the focus
  * goes back to the control that opened it, found again where its part was drawn anew (All steel's row

@@ -25,7 +25,7 @@ import {
 } from './support';
 
 /**
- * A version's PDF (`T-M06-017`, `F5-38`): made the way its workflow's two api steps make it —
+ * A version's PDF: made the way its workflow's two api steps make it —
  * through the service, no Temporal — from the web's own print page behind a short-lived grant,
  * kept once against the version, and handed out by link to who may see the lead.
  */

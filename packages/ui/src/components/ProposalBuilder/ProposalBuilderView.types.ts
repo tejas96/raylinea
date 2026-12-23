@@ -173,13 +173,13 @@ export interface ProposalBuilderViewSaid<Step extends ProposalStepModel = Propos
     readonly payment: PaymentPartSheetWords;
   };
   readonly check: CheckSaid & { readonly words: ProposalCheckWords };
-  /** The fields the step in view marks once Generate was asked for (`T-M06-022`). */
+  /** The fields the step in view marks once Generate was asked for. */
   readonly marks: FieldMarks;
   readonly ready: ProposalReadyWords | null;
 }
 
 /**
- * **The proposal builder once its draft is read** (`SCR-M06-02`…`SCR-M06-13`), both platforms: the
+ * **The proposal builder once its draft is read**, both platforms: the
  * frame with the step in view, every sheet it opens, and the screen after Generate. It composes
  * parts that carry their own web and phone halves; what differs by platform arrives as a fact.
  */

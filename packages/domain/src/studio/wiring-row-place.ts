@@ -10,7 +10,7 @@ import { wallOfPlace } from './wiring-wall-spots';
 const RADIANS = Math.PI / 180;
 
 /**
- * Where all inverters come to stand under one finger (`T-M05-006`, `E59`): side by side in one row, the
+ * Where all inverters come to stand under one finger: side by side in one row, the
  * first to the left as a person who stands before them sees it, with the room of each board between them.
  * On a wall the row slides so that it ends on it.
  */

@@ -3,7 +3,7 @@ import { FOUNDER_ROLE, type RolePreset } from '../authz/roles';
 import type { TeamRow } from './team-roster';
 
 /**
- * What the Team screen's row acts decide (`M01-19`, `SCR-M01-12`), once for both platforms
+ * What the Team screen's row acts decide, once for both platforms
  * (Law 11): which act a row offers and whether it is off, what an answer to it means, and the
  * words a confirm needs from the rows. The server decides every write; these only read.
  */
@@ -13,7 +13,7 @@ export type TeamAct = 'deactivate' | 'revoke' | 'invite-again';
 
 export interface TeamRowAct {
   readonly act: TeamAct;
-  /** The act shows but cannot run — the only EPC Owner's own *Deactivate* (F2-19). */
+  /** The act shows but cannot run — the only EPC Owner's own *Deactivate*. */
   readonly off: boolean;
 }
 
@@ -133,7 +133,7 @@ export function teamActNote(
 
 /**
  * Whether the act's row moved or left with the note, so focus goes to the search field; a turned-down
- * or failed act leaves its button where it was (AC-21).
+ * or failed act leaves its button where it was.
  */
 export function noteLeavesRow(note: TeamActNote): boolean {
   return note.kind !== 'turned-down' && note.kind !== 'failed';

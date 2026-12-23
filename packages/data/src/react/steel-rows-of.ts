@@ -34,8 +34,8 @@ import type {
 import { shownOf } from './steel-shown';
 
 /**
- * What the sheets of a row, of All steel and of the floor's fall show
- * (`T-M05-005`), from the design and the steel its maker made.
+ * What the sheets of a row, of All steel and of the floor's fall show,
+ * from the design and the steel its maker made.
  */
 
 /** What the sheets read: the design, its made steel, and the market's facts. */

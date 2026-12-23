@@ -40,7 +40,7 @@ function PhaseFields({ fields }: { fields: ReturnType<typeof phaseFields> }) {
 }
 
 /**
- * One timeline step (`M06-12`, `T-M06-008`): its name, its one sentence and how long it takes.
+ * One timeline step: its name, its one sentence and how long it takes.
  * *Done* stands in the sheet's own foot, as every shipped sheet with a main act.
  */
 export function ProposalPhaseSheet({

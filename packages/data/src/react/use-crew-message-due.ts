@@ -4,7 +4,7 @@ import { queryKeys } from '../cache/keys';
 import { useRepositories } from './context';
 import { useTenantId } from './use-tenant-id';
 
-/** Whether the project's evening-before message is due (`F5-68`); false until a project exists. */
+/** Whether the project's evening-before message is due; false until a project exists. */
 export function useCrewMessageDue(projectId: string): boolean {
   const repositories = useRepositories();
   const tenantId = useTenantId();

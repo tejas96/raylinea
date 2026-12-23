@@ -9,7 +9,7 @@ interface WebStageTrackProps extends StageTrackProps {
 }
 
 /**
- * The eight-step funnel as segments (`M02-41`). One image to a screen reader, named by its step —
+ * The eight-step funnel as segments. One image to a screen reader, named by its step —
  * "Step 3 of 8: Qualified" — so eight bare segments are never read one by one.
  */
 export function StageTrack({ stage, size = 'sm', words, className, style }: WebStageTrackProps) {

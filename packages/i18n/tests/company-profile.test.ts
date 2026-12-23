@@ -4,7 +4,7 @@ import { createTranslator } from '../src/runtime';
 import { AT_SIGNUP } from './company-profile-facts';
 
 /**
- * The words of the company profile's setup life (`SCR-M01-05`). Both platforms draw what this
+ * The words of the company profile's setup life. Both platforms draw what this
  * returns and write none themselves. The board renders in Hindi and Marathi: the title, the lede,
  * the five part titles, `Name only`, `Not added`, the group, the three card lines, the size's
  * hint, the act, its spoken name and the re-seed line — copied from it. Every other Hindi and

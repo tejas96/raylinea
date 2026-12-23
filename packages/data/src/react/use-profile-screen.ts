@@ -24,7 +24,7 @@ export interface ProfileRoleCard extends RoleCardRead {
 }
 
 /**
- * Profile & preferences (`SCR-M01-11`) as both screens draw it, assembled once (Law 11, `F7-30`):
+ * Profile & preferences as both screens draw it, assembled once:
  * the person, the preferences and where each came from, the push switches, the photo, the name and
  * photo editor and the role card.
  */

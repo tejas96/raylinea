@@ -26,7 +26,7 @@ interface EditorMoves {
 }
 
 /**
- * Assign Roles' unsaved ticks kept while the screen leaves for the Roles reference (`SCR-M01-14`),
+ * Assign Roles' unsaved ticks kept while the screen leaves for the Roles reference,
  * a page of its own: the web unmounts Team, the phone keeps it under a pushed page. The draft lives
  * in the query cache, which both outlive.
  */

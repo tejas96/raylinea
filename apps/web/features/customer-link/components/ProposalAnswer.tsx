@@ -9,7 +9,7 @@ import { PageCard, PageNote } from './CustomerFrame';
 type Proposal = NonNullable<CustomerPage['proposal']>;
 
 /**
- * What the customer answered, on the page at once (`F5-48`): an Accept says when, what was accepted
+ * What the customer answered, on the page at once: an Accept says when, what was accepted
  * and the three next steps, and that nothing is paid now; a Decline says so and names the person; a
  * change request shows its words and that a new version will appear at this same address.
  */
@@ -66,7 +66,7 @@ export function AnswerNote({
   );
 }
 
-/** The call the customer asked for, and when it will come (`F5-54`). */
+/** The call the customer asked for, and when it will come. */
 export function CallNote({
   proposal,
   words,
@@ -86,7 +86,7 @@ export function CallNote({
 }
 
 /**
- * Every question this link received (`F5-52`, `F5-53`), in every phase: acknowledged, never
+ * Every question this link received, in every phase: acknowledged, never
  * answered here — the reply is a call, and the page promises no time for it.
  */
 export function QuestionsCard({

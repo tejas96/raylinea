@@ -11,7 +11,7 @@ import type { StudioStep } from './steps';
 import type { StudioChange } from './studio-change';
 
 /**
- * What the roof step's bar says after an act (`T-M05-002`, parts b and e), and what it knows of a
+ * What the roof step's bar says after an act, and what it knows of a
  * roof just placed among the others: the facts its words are chosen from.
  */
 

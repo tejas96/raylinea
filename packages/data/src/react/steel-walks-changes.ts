@@ -25,7 +25,7 @@ import { aKey } from '../client/creation-key';
 import type { WalkEdgeChoice } from './steel-walks-view';
 
 /**
- * One walkway's choices as changes of the design (`T-M05-005`): each takes the walkway as it
+ * One walkway's choices as changes of the design: each takes the walkway as it
  * stands and gives it changed, so *This walkway* and *All walkways* make the same change. A lifeline is
  * the Panels step's own part: choosing it runs one along the walkway, in the same Undo step.
  */

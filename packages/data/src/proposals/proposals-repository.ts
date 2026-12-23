@@ -44,13 +44,13 @@ export interface StartedProposal {
 }
 
 /**
- * Proposals (`M06`): the reads within the reader's lead scope — a proposal outside it answers 404
- * — and every act. A commit answers the proposal as it now stands, with the server's fresh figures
- * (`F4-04`); a refusal a screen answers in place leaves as its own error (`proposal-refusals.ts`).
+ * Proposals: the reads within the reader's lead scope — a proposal outside it answers 404
+ * — and every act. A commit answers the proposal as it now stands, with the server's fresh figures;
+ * a refusal a screen answers in place leaves as its own error (`proposal-refusals.ts`).
  */
 export interface ProposalsRepository {
   list(query: ProposalListAsk, signal?: AbortSignal): Promise<ProposalList>;
-  /** The Proposals page: the proposals and each design with no proposal yet (`T-M05-001b`). */
+  /** The Proposals page: the proposals and each design with no proposal yet. */
   entries(query: ProposalEntriesAsk, signal?: AbortSignal): Promise<ProposalEntries>;
   detail(id: string, signal?: AbortSignal): Promise<ProposalDetail>;
   /**
@@ -82,7 +82,7 @@ export interface ProposalsRepository {
 function actRefusal(error: {
   code: string;
   message: string;
-  /** The fields the server names — the builder says the refusal at that field (`F8-36`). */
+  /** The fields the server names — the builder says the refusal at that field. */
   details?: readonly ApiErrorDetail[] | undefined;
   facts?: { refusal?: string } | undefined;
 }): ApiError {

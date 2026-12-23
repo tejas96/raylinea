@@ -17,7 +17,7 @@ interface NumberFieldMessageProps {
  * - **refusal** — what the field REFUSED to do with your input. Nothing was written and it just
  *   happened, so it is announced: `role="alert"`.
  * - **error** — the caller's gate saying this field is why the send refused. DESCRIBED rather than
- *   announced (it was already true when M06-22's jump landed here) and cleared only by the caller.
+ *   announced (it was already true when the jump landed here) and cleared only by the caller.
  * - **correction** — what the field DID with your input. `role="status"`, cleared on focus.
  * - **hint** — standing guidance.
  */

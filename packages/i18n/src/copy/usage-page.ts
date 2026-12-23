@@ -7,9 +7,9 @@ import { ownersHolder } from './role-card';
 import { usageMeterWords } from './usage-meter';
 
 /**
- * The usage screen's words (`SCR-M12-04`). Plan names, the limits' labels and the price list's
+ * The usage screen's words. Plan names, the limits' labels and the price list's
  * line are Billing's (`BILLING_HOME`, `PRICING`); a rate inside a sentence is `FIGURE_SLOT`, so the
- * reader's language places it and the screen draws it in mono (`F7-09`).
+ * reader's language places it and the screen draws it in mono.
  */
 
 type T = Translator['t'];

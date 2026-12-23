@@ -2,12 +2,12 @@ import type { UsageScreenAdapter } from '@raylinea/data/react';
 import { SETTINGS_SEGMENT } from '@raylinea/domain';
 import { StackActions, useNavigation } from '@react-navigation/native';
 
-/** The settings page every way back from Usage returns to: Billing (`SCR-M12-02`). */
+/** The settings page every way back from Usage returns to: Billing. */
 const BILLING = { segment: SETTINGS_SEGMENT.billing };
 
 /**
- * The usage screen's phone ways out: `Bigger plans` opens the plans on their own route
- * (`SCR-M12-03`), as Billing's `Change plan` does, and `Back to billing` returns to Billing — by
+ * The usage screen's phone ways out: `Bigger plans` opens the plans on their own route,
+ * as Billing's `Change plan` does, and `Back to billing` returns to Billing — by
  * popping it when Billing opened this page (`All usage`), else by putting Billing in this page's
  * place, since a page opened from the settings list or a link has no Billing under it.
  */

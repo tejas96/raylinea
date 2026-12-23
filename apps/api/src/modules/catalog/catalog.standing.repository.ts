@@ -14,7 +14,7 @@ import { type AuditEntryToWrite, memberAct } from '../audit/audit.public';
  * What every catalog write does first, on the caller's transaction: take the catalog lock
  * (decision 10) — the publish snapshots the catalog under it — and resolve the item id inside
  * this tenant and market, since a foreign key ignores RLS. Nothing here deletes: a product is
- * archived (`M01-42`), a price is appended (`M01-44`).
+ * archived, a price is appended.
  */
 
 /** Why a write on an item id did not happen: not this tenant's to see, or the wrong tier for it. */

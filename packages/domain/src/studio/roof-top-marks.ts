@@ -3,7 +3,7 @@ import type { RoofName } from './roof-names';
 import type { RoofKind } from './roof-parts';
 
 /**
- * What the top view marks on each roof (`T-M05-002`, part e): which stretches of its sides have a
+ * What the top view marks on each roof: which stretches of its sides have a
  * wall, how high it stands on the roof under it, how far it sticks out
  * past that roof, and which way each sloped face runs down. The kernel fills it
  * (`roof-top-marks-build.ts`); a screen only draws it.

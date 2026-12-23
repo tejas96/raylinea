@@ -6,7 +6,7 @@ import { BillingDenial, shellBillingOf, useFormat } from '@raylinea/ui';
 import { useBillingStripAdapter } from '../hooks/use-billing-strip-adapter';
 
 /**
- * The one denial (`SCR-SHELL-06`, `M12-21`): any save the billing gate refuses, on any page, opens
+ * The one denial: any save the billing gate refuses, on any page, opens
  * it — a centred modal at 1536, a sheet at 375. Mounted once beside the portal host, so a refusal
  * outside the shell is shown too. Its act is the strip's; closing it returns focus to the control.
  */

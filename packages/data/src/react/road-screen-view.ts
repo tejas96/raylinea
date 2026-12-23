@@ -85,7 +85,7 @@ export interface RoadDraw {
 }
 
 /**
- * The road view (`T-M05-002`, part i): the map provider's street photo of the house with the design
+ * The road view: the map provider's street photo of the house with the design
  * drawn on it. The screen holds the provider's viewer and tells its answers here; every rule — which
  * photo stands for a side, where the camera stands, what is saved — is this hook's.
  */

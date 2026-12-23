@@ -20,9 +20,9 @@ import { memberAct, recordAuditEntry } from '../audit/audit.public';
 import { type LastSave, lastSaveOf } from './internal/wire';
 
 /**
- * The proposal and timeline templates on the runtime pool (`M01-51`, `M01-52`): one row each,
+ * The proposal and timeline templates on the runtime pool: one row each,
  * absent until first saved, replaced whole on save — a save equal to what is stored writes and
- * records nothing (`F4-07`). The payment-term templates are `settings.tranches.repository.ts`'s.
+ * records nothing. The payment-term templates are `settings.tranches.repository.ts`'s.
  */
 @Injectable()
 export class SettingsTemplatesRepository {
@@ -40,7 +40,7 @@ export class SettingsTemplatesRepository {
   ): Promise<StoredProposalTemplate> {
     return this.db.withTenantTransaction(tenantId, async (tx) => {
       const stored = await storedProposalTemplate(tx, tenantId);
-      // A save that names no picture keeps the one stored (`T-M01-030`).
+      // A save that names no picture keeps the one stored.
       const coverPicture = settings.coverPicture ?? stored?.coverPicture;
       const toStore = { ...settings, ...(coverPicture !== undefined && { coverPicture }) };
       if (stored !== null && isDeepStrictEqual(stored, toStore)) return stored;
@@ -170,7 +170,7 @@ function asTemplate({
   return coverPicture === null ? template : { ...template, coverPicture };
 }
 
-/** The picture new proposals' covers start with (`T-M01-030`); `null` until the company picks one. */
+/** The picture new proposals' covers start with; `null` until the company picks one. */
 export async function storedCoverPicture(
   tx: TenantScopedDb,
   tenantId: string,

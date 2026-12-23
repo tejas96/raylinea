@@ -11,7 +11,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { type InviteLandingWords, inviteLandingWords } from '../src/copy/invite-landing';
 import { createTranslator } from '../src/runtime';
 
-/** The invite landing's words (`SCR-M01-08`): the board's, word for word, the pronoun ruled out (brief ruling 15). */
+/** The invite landing's words: the board's, word for word, the pronoun ruled out (brief ruling 15). */
 const INVITE: InviteFacts = {
   inviterName: 'Rajesh Kulkarni',
   companyName: 'Suryodaya Solar',

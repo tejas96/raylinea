@@ -3,7 +3,7 @@ import type { StudioDocument } from '../../src/studio/document';
 import { dragBeforeOf, handlesRoofOf, heldCircleOf } from '../../src/studio/roof-step-view';
 import { CLOSE, drawn, p, RECTANGLE, run } from './roof-step-run';
 
-describe('a corner drag that keeps a set length shows its circle (T-M05-002)', () => {
+describe('a corner drag that keeps a set length shows its circle', () => {
   it('runs round the far end of the set edge, at its length', () => {
     const sized = run([
       ...RECTANGLE,
@@ -46,7 +46,7 @@ describe('a corner drag that keeps a set length shows its circle (T-M05-002)', (
   });
 });
 
-describe('the picked roof: its + dots and handles show, the others keep their corners (T-M05-002)', () => {
+describe('the picked roof: its + dots and handles show, the others keep their corners', () => {
   const two = run(
     [
       { kind: 'draw', magnet: true },
@@ -122,7 +122,7 @@ describe('the picked roof: its + dots and handles show, the others keep their co
   });
 });
 
-describe('Undo and Redo: the bar names them, the roof stays picked (T-M05-002)', () => {
+describe('Undo and Redo: the bar names them, the roof stays picked', () => {
   it.each([
     [true, 'undone'],
     [false, 'redone'],
@@ -155,7 +155,7 @@ describe('Undo and Redo: the bar names them, the roof stays picked (T-M05-002)',
   });
 });
 
-describe('Undo and Redo keep the picked roof by its id, never by its number (T-M05-002)', () => {
+describe('Undo and Redo keep the picked roof by its id, never by its number', () => {
   const two = run(
     [
       { kind: 'draw', magnet: true },
@@ -189,7 +189,7 @@ describe('Undo and Redo keep the picked roof by its id, never by its number (T-M
   });
 });
 
-describe('a removed corner says where it stood, to shrink away there (T-M05-002)', () => {
+describe('a removed corner says where it stood, to shrink away there', () => {
   it('the × on a picked corner', () => {
     const { state } = run(
       [{ kind: 'pick_corner', corner: { roof: 0, corner: 2 } }, { kind: 'remove_corner' }],

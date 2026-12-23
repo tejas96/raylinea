@@ -9,7 +9,7 @@ const KEPT_KEY = 'hg.return-to';
 let someoneWasInside = false;
 
 /**
- * Keeps the address this tab is on for the sign-in that follows (`M01-61`). A browser that refuses
+ * Keeps the address this tab is on for the sign-in that follows. A browser that refuses
  * storage keeps nothing, and sign-in opens the home.
  */
 export function keepReturnPath(): void {

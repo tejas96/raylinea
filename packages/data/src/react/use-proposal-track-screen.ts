@@ -41,7 +41,7 @@ export interface ProposalTrackMoves {
   copy(text: string, copied: () => void, notCopied: () => void): void;
   /** Opens a stored file — the PDF — where the device opens one. */
   openFile(url: string): void;
-  /** The company profile's tax part, for the first send's *Add it* (`M01-24`). */
+  /** The company profile's tax part, for the first send's *Add it*. */
   toTaxNumber(): void;
 }
 
@@ -61,14 +61,14 @@ export interface ProposalTrackScreen {
   /**
    * The document the cover and the summary show: what the customer's link serves — the latest
    * shared version — else the latest generated, so a later draft edit never moves them; a draft
-   * never generated shows its own (`M06-45`).
+   * never generated shows its own.
    */
   readonly shown: Exclude<Read<ProposalDocument>, { readonly kind: 'empty' }>;
   /** A newer version generated and not yet shared, offered with its own act; `null` when none waits. */
   readonly awaitingShare: number | null;
-  /** The evening-before installation message is due on the project (`F5-68`). */
+  /** The evening-before installation message is due on the project. */
   readonly crewMessageDue: boolean;
-  /** The first send goes out with no tax number (`M01-24`): the share sheet says so. */
+  /** The first send goes out with no tax number: the share sheet says so. */
   readonly withoutTaxNumber: boolean;
   /** The hero's acts, by name: each does the one thing its standing offers. */
   readonly acts: {
@@ -103,7 +103,7 @@ export interface ProposalTrackScreen {
   openLinks(): void;
   openFollowUp(): void;
   addTaxNumber(): void;
-  /** *Withdraw* (`M06-58`): asked once in its sheet; its link then says it is no longer active. */
+  /** *Withdraw*: asked once in its sheet; its link then says it is no longer active. */
   readonly withdraw: {
     readonly asking: boolean;
     ask(): void;
@@ -119,10 +119,9 @@ export interface ProposalTrackScreen {
 const NO_VERSION = null;
 
 /**
- * A proposal after it is built (`SCR-M06-18`, `T-M06-018`): the one read, the share sheet with its
+ * A proposal after it is built: the one read, the share sheet with its
  * hand-off, the thank-you after an Accept and the evening-before crew message. A share is recorded
- * by the act itself — the first Share on WhatsApp or Copy link — and nothing claims a delivery
- * (`M06-53`, `F5-28`).
+ * by the act itself — the first Share on WhatsApp or Copy link — and nothing claims a delivery.
  */
 export function useProposalTrackScreen(
   proposalId: string,
@@ -207,7 +206,7 @@ export function useProposalTrackScreen(
       share_ready: () => openSheet('share'),
       call: () => {
         const phone = detail?.lead.customerPhoneE164 ?? null;
-        // A do-not-call or wrong-number customer gets no dial offer anywhere (`M02-44`).
+        // A do-not-call or wrong-number customer gets no dial offer anywhere.
         if (phone !== null && detail?.lead.canDial === true) moves.dial(phone);
         else moves.callLead(leadId);
       },

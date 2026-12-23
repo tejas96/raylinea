@@ -13,13 +13,13 @@ export interface PlatformInvoiceLine {
 }
 
 /**
- * The money and the parties of one platform invoice (`M12-44`, `M12-45`), worked out once at
+ * The money and the parties of one platform invoice, worked out once at
  * issue and stored as it stands, so a later pack never changes a document already issued.
  */
 export interface PlatformInvoice {
   readonly currency: string;
   readonly lines: readonly PlatformInvoiceLine[];
-  /** The platform's registration; `null` on a plain invoice (`F1-29`). */
+  /** The platform's registration; `null` on a plain invoice. */
   readonly supplierRegistration: TaxRegistration | null;
   /** The company's registration, captured at conversion; `null` for a company that gave none. */
   readonly recipientRegistration: TaxRegistration | null;
@@ -32,10 +32,10 @@ export interface PlatformInvoice {
 }
 
 /**
- * The platform invoice for these ex-tax lines sold to this company (`M12-44`). With no registration
+ * The platform invoice for these ex-tax lines sold to this company. With no registration
  * of its own the platform charges no tax and names no registration: a plain invoice. With one, the
  * scheme's components split by place — the company's place read off its registration, and the
- * supplier's for a company that gave none, since its address names no place (`F1-29`): the split
+ * supplier's for a company that gave none, since its address names no place: the split
  * moves, the total never does.
  */
 export function platformInvoice(

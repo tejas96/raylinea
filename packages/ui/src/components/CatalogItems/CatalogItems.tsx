@@ -129,7 +129,7 @@ export function CatalogItems(props: CatalogItemsProps) {
 /**
  * *Add an item* and *Import a file*: at 1536 they head the list's controls, right-aligned, the
  * import raised and the add the act; at 375 they close the list, centred, the add raised and the
- * import quiet — where an owner concludes an item is missing (`SCR-M01-15`, `SCR-M01-16`).
+ * import quiet — where an owner concludes an item is missing.
  */
 function ListEntries({ props, wide }: { props: CatalogItemsProps; wide: boolean }) {
   const { onAdd, onImport, words } = props;

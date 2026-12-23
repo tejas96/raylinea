@@ -4,7 +4,7 @@ import { distanceToSegment, pointInside } from './roof-shape';
 import type { SiteObject } from './site-objects';
 
 /**
- * Many of one thing (`T-M05-003`, frames 12 and 13): rows of copies of a picked thing — 12 roof
+ * Many of one thing (frames 12 and 13): rows of copies of a picked thing — 12 roof
  * vents on a factory, a line of AC units — and its mirror across a roof's middle line. Copies are
  * new things of their own, never found ones: a copy keeps no finder's key.
  */

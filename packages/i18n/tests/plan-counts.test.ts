@@ -11,7 +11,7 @@ const capped = (used?: number, limit?: number) => ({
   },
 });
 
-describe('planCountsOf — "40 of 40" at the plan’s limit (T-M06-028)', () => {
+describe('planCountsOf — "40 of 40" at the plan’s limit', () => {
   it.each([
     [
       'the refusal’s own count, for any reader',

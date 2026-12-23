@@ -1,7 +1,7 @@
 import type { Tier } from '../commerce/tiers';
 
 /**
- * The two plans a phone compares (`SCR-M12-01`, decision 11): `Against` never offers the plan
+ * The two plans a phone compares (decision 11): `Against` never offers the plan
  * chosen in `Plan`. Choosing in `Plan` the plan `Against` holds moves `Against` to the next sold
  * plan, wrapping, so the pair is always two different plans. `null` when fewer than two are sold.
  */

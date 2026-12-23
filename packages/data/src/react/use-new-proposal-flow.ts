@@ -25,9 +25,9 @@ export type NewProposalStage = 'capture' | 'pick' | 'start';
 
 export interface NewProposalFlow {
   readonly stage: NewProposalStage | null;
-  /** The proposal being copied for another lead (`M06-48`); `null` on a plain New proposal. */
+  /** The proposal being copied for another lead; `null` on a plain New proposal. */
   readonly copyOf: ProposalRow | null;
-  /** *New proposal*: quick add opens first, so every proposal hangs on a lead (`M06-05`). */
+  /** *New proposal*: quick add opens first, so every proposal hangs on a lead. */
   openNew(): void;
   /** *Copy for another lead*: the picker opens first. */
   openCopy(row: ProposalRow): void;
@@ -64,7 +64,7 @@ export interface NewProposalFlow {
 const PICKER_PAGE = 20;
 
 /**
- * *New proposal* and *Copy for another lead* on the proposals list (`T-M06-001`, `T-M06-019`): a
+ * *New proposal* and *Copy for another lead* on the proposals list: a
  * lead first — captured, or picked — then start-or-resume on it, and the builder opens on what the
  * server answered. Closing the capture creates neither a lead nor a proposal.
  */

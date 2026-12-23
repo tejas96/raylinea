@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { sceneLightOf, sceneSkyOf } from '../../src/studio/sun-light';
 
 /**
- * The sky and the light by the sun's height (`T-M05-002`, S2.3, R13, R17, H9): warm and long when
+ * The sky and the light by the sun's height (S2.3, R13, R17, H9): warm and long when
  * low, white and short when high, a dusk after sunset — and never a black scene.
  */
 describe('the sky by the sun’s height', () => {

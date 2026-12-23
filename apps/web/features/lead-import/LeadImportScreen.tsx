@@ -17,7 +17,7 @@ import { DOOR_PATH } from '../shell';
 import { useImportAddress } from './hooks/use-import-address';
 
 /**
- * The Lead Import Wizard on the web (`SCR-M02-05`): the owner at a desk bringing an old spreadsheet
+ * The Lead Import Wizard on the web: the owner at a desk bringing an old spreadsheet
  * in once, without making duplicates. What it draws is `useLeadImportScreen`'s, the phone's too;
  * the web's own parts are the file picker, the address that names the import and the router. A
  * person who may not import is told why, and never meets the wizard.

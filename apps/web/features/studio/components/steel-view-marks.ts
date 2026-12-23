@@ -5,7 +5,7 @@ import type { ChromeRoom } from '../hooks/use-chrome-room';
 import { sceneAt } from './scene-point';
 
 /**
- * What the views of the steel write on the roof share (`T-M05-005`, `P04`, `P07`): where a point stands
+ * What the views of the steel write on the roof share: where a point stands
  * in the scene and on the screen, a length's ticks, and a figure moved to the box the placing rule laid
  * it in.
  */

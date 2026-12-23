@@ -16,7 +16,7 @@ const TINT: Readonly<Record<string, string>> = {
 };
 
 /**
- * A panel drawn to its true shape (`T-M05-004`, S19), its cells the colour its technology has: a long
+ * A panel drawn to its true shape, its cells the colour its technology has: a long
  * panel stands taller on the shelf than a short one. `tall`: the height the longest panel takes, in
  * CSS pixels, with `longestMm` its length. It says nothing a word beside it does not, so it is silent.
  */

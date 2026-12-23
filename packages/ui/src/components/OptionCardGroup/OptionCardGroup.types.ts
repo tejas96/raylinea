@@ -8,7 +8,7 @@ export interface OptionCardItem {
   /**
    * BCP-47 tag for this option's own text, when it differs from the page's. A screen reader
    * running in English speaks मराठी under English pronunciation rules, which fails the accessible
-   * name at the one point `F3-03` cares about — on the picker whose whole job is naming languages
+   * name at the one point the rule cares about — on the picker whose whole job is naming languages
    * in their own words. Omitted, the option inherits the document's language, which is correct
    * everywhere else.
    */
@@ -19,7 +19,7 @@ export interface OptionCardItem {
   /** Uppercase micro-label under the description. */
   meta?: TranslatedText;
   /**
-   * More than a sentence — a feature list, a note, a small table (`M12`'s pricing page). **Static by
+   * More than a sentence — a feature list, a note, a small table (billing's pricing page). **Static by
    * contract:** the card *is* the radio, so a focusable child would be a button inside a button.
    */
   content?: ReactNode;
@@ -35,8 +35,8 @@ export interface OptionCardItem {
   icon?: ReactNode;
   disabled?: boolean;
   /**
-   * **Why this option cannot be chosen** — `M05-53` (*"options taller than clearance unavailable with a
-   * reason"*), `MS4-20` (phase-incompatible units), `MS2-21` (*"disabled options explain why inline"*).
+   * **Why this option cannot be chosen** *"options taller than clearance unavailable with a
+   * reason"*, phase-incompatible units, *"disabled options explain why inline"*.
    * Rendered by `ActionReason` **under `description`, never inside it**: a description is the option's
    * *standing* explanation, true whether or not the option is available, and overloading it would
    * change what a description means on every other option in the group. An option with a stated reason
@@ -47,7 +47,7 @@ export interface OptionCardItem {
 
 /**
  * `single` (the default) picks one: a radiogroup, one tab stop, arrow keys move the pick. `multiple`
- * picks any number (`SCR-M01-07`'s presets, owner ruling D216): a group of checkboxes, each its own
+ * picks any number (owner ruling D216): a group of checkboxes, each its own
  * tab stop, Space toggles one, and the mark is a square with a tick instead of a dot.
  */
 export type OptionCardGroupMode = 'single' | 'multiple';
@@ -97,7 +97,7 @@ interface OptionCardGroupShared {
    * two; the *choice* is missing. So the ring goes round the whole radiogroup (on a wrapper carrying
    * 6px of padding taken straight back as −6px of margin, so an errored group occupies the same box),
    * the sentence sits under it, and `aria-invalid` is on the group. Described rather than announced:
-   * the verdict was already true when `M06-22`'s jump landed here.
+   * the verdict was already true when the jump landed here.
    *
    * **Not `option.disabledReason`**, which says why one option cannot be chosen and stays true when
    * the group is perfectly valid.

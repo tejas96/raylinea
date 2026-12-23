@@ -39,7 +39,7 @@ function tapped(
 const ROOF: SheetPart = { kind: 'roof' };
 
 /**
- * A roof's sheet as the studio holds it (`T-M05-002`, part e): its height, and its other rows and
+ * A roof's sheet as the studio holds it: its height, and its other rows and
  * a side's sheet, each with what is in hand while a slider moves. Done keeps both; × drops both.
  */
 export function useStudioSheet(args: {

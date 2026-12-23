@@ -30,10 +30,10 @@ export type UpgradePaid =
 const LIVE: ReadonlySet<string> = new Set(LIVE_BILLING_STATES);
 
 /**
- * An upgrade's part-cycle page paid (`M12-48`), in one transaction under the row's lock: the
+ * An upgrade's part-cycle page paid, in one transaction under the row's lock: the
  * payment, the row moved wholly onto the plan it paid toward — its paid period's end kept — its
- * limits rewritten at once (`M12-16`), the one-time `proration` invoice whose one line is the
- * charge (`M12-44`), the page closed, and audit `billing.plan_changed`. The gateway's messages
+ * limits rewritten at once, the one-time `proration` invoice whose one line is the
+ * charge, the page closed, and audit `billing.plan_changed`. The gateway's messages
  * cross every company, so this rides the admin pool.
  */
 @Injectable()

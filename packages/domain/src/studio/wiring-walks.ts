@@ -3,7 +3,7 @@ import type { StudioDocument } from './document';
 import type { GroundPoint } from './ground';
 import type { SteelWalk } from './steel-ground';
 
-/** The cables that go over a walkway (`T-M05-006`): a person walks there, so each needs a small bridge. */
+/** The cables that go over a walkway: a person walks there, so each needs a small bridge. */
 
 const sideOf = (a: GroundPoint, b: GroundPoint, at: GroundPoint): number =>
   (b.east - a.east) * (at.north - a.north) - (b.north - a.north) * (at.east - a.east);

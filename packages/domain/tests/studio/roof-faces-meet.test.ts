@@ -5,7 +5,7 @@ import { handFaceLowSideOf } from '../../src/studio/roof-hand-face-set';
 import { type RoofLine, roofCut } from '../../src/studio/roof-lines';
 import { p, RECT } from './roof-kernel-support';
 
-/** Faces traced or drawn on one roof meet at one height (`T-M05-002`, the pencil plan's 4.2). */
+/** Faces traced or drawn on one roof meet at one height (the pencil plan's 4.2). */
 
 const line = (...points: [number, number][]): RoofLine => points.map(([e, n]) => p(e, n));
 const LATITUDE = 17;

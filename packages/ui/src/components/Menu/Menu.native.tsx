@@ -40,7 +40,7 @@ const MIN_BELOW = 160;
 
 /**
  * Actions / overflow menu. A destructive item never relies on colour alone — it carries its own
- * trash glyph. `selection="single"` turns the list into a SWITCHER (`M13-10`) with a tick as the
+ * trash glyph. `selection="single"` turns the list into a SWITCHER with a tick as the
  * non-colour channel and a reserved tick column, so labels stay put whichever entry is current.
  *
  * THREE WEB BEHAVIOURS MAPPED FOR TOUCH:
@@ -182,7 +182,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     zIndex: 60,
     padding: 6,
-    // biome-ignore lint/plugin/raw-white: float — a menu, a list, a calendar, a toast, a bubble: white with its shadow (F7-15)
+    // biome-ignore lint/plugin/raw-white: float — a menu, a list, a calendar, a toast, a bubble: white with its shadow
     backgroundColor: colors.surface,
     borderRadius: theme.radius['r-md'],
     /* A shadow is lost on a dark ground, so the hairline keeps the menu's edge in every mode. */

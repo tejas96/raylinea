@@ -24,8 +24,7 @@ import { expectTouchFloor, MIN_TOUCH_TARGET } from '../support/touch-target';
 import { CompanyProfileAsHeld } from './CompanyProfile.story';
 
 /**
- * The company profile's what-you-sell part at the board's phone width (`SCR-M01-05`,
- * `m-declarations-open`, `m-failed-save` and the two language frames; `M01-23`): the kind of
+ * The company profile's what-you-sell part at the board's phone width (`m-declarations-open`, `m-failed-save` and the two language frames): the kind of
  * business as three cards in one column, the typical size with its steppers and its tier, and one
  * line at the act. A size nobody declared shows no tier.
  */

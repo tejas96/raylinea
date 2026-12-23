@@ -7,7 +7,7 @@ import { Button } from '../Button/Button.native';
 import type { LeadSelectionBarProps } from './LeadTile.types';
 
 /**
- * The bar a selection raises on the phone (`M02-29`): how many are ticked, *Assign* — one target
+ * The bar a selection raises on the phone: how many are ticked, *Assign* — one target
  * for them all, through the picker — and the way to clear. The count is said as it changes.
  */
 export function LeadSelectionBar({ count, onAssign, onClear, words }: LeadSelectionBarProps) {

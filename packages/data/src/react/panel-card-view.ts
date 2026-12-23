@@ -17,7 +17,7 @@ import type { PanelOffered } from './panel-kind-of';
 import type { MoreRoomView } from './panel-place-view';
 
 /**
- * The card that offers a layout, as the screen draws it (`T-M05-004`, S1, S9 to S18): every number it
+ * The card that offers a layout, as the screen draws it: every number it
  * shows is worked out here, from a layout the panel maths made.
  */
 

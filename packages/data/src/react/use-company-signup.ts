@@ -10,11 +10,11 @@ import { useDataLayer } from './context';
  * Where the company step's one write stands: `creating` while the three values are being
  * written — facts, not fields, for the moment — then, the values still in the fields, `failed`
  * when the server answered no and nothing was created, or `unreached` when no answer came and the
- * company may exist (`SCR-M01-02` `m-error`, `m-not-reached`).
+ * company may exist.
  */
 export type CompanyCreation = 'idle' | 'creating' | WriteFailure;
 
-/** Where a request to join stands: on its way, refused with nothing sent, or unanswered (`M01-09`). */
+/** Where a request to join stands: on its way, refused with nothing sent, or unanswered. */
 export type JoinRequesting = 'idle' | 'sending' | WriteFailure;
 
 /** How a write ended without landing, or `null` while it has not. */
@@ -38,7 +38,7 @@ export interface CompanySignup {
   readonly typedName: string | null;
   /**
    * *Create company*: a company with this name and city steers to joining it; otherwise the
-   * company is created. The steer is advice, so a check that fails creates as before (`M01-09`).
+   * company is created. The steer is advice, so a check that fails creates as before.
    */
   submit(input: CreateTenant): Promise<void>;
   /** *Create a new company anyway* and *Create your own company instead*: the details last submitted. */
@@ -149,7 +149,7 @@ export function useCompanySignup(): CompanySignup {
 }
 
 /**
- * A detail changed under the steer drops it (`M01-09`): the steer was about what was typed. Both
+ * A detail changed under the steer drops it: the steer was about what was typed. Both
  * company steps call this with their form's change subscription, so the rule is written once.
  */
 export function useSteerDroppedOnEdit(

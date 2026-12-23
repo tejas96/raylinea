@@ -6,7 +6,7 @@ import type {
   UsageState,
 } from './UsageMeter.types';
 
-/** The FILL only. Words never rely on it (F7-12). */
+/** The FILL only. Words never rely on it. */
 export type UsageFill = 'accent' | 'info' | 'warning' | 'neutral';
 
 /** The status sentence's colour role. The sentence itself always carries the meaning. */
@@ -59,7 +59,7 @@ export interface UsageScale {
   scaleMax: number;
 }
 
-/** M12-35 — overage accrues VISIBLY, so 100% is not the end of the scale; the track re-scales. */
+/** Overage accrues VISIBLY, so 100% is not the end of the scale; the track re-scales. */
 export function usageScale(
   value: number,
   limit: number,
@@ -84,7 +84,7 @@ export function usageScale(
 }
 
 /**
- * One sentence, stated plainly, carrying the whole billing situation in words. M12-36 — the meter
+ * One sentence, stated plainly, carrying the whole billing situation in words. The rule — the meter
  * REPORTS, it never alarms: overage is info because it is expected, billable behaviour rather than
  * a fault, and a paused meter puts the severity in the words rather than in a shout.
  */

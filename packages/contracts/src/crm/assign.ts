@@ -14,12 +14,12 @@ import { crmReasonSchema, memberRefSchema } from './schemas';
 const c = initContract();
 
 /*
- * Assignment (`M02-27`…`M02-31`): manual, one tap, with each person's load in view. Every
+ * Assignment: manual, one tap, with each person's load in view. Every
  * assignment appends who, to whom, when and the assignee's open count, and tells the new owner.
  */
 
 /**
- * One person a lead can go to (`M02-28`): an active member holding `crm.add_edit_leads`, with
+ * One person a lead can go to: an active member holding `crm.add_edit_leads`, with
  * their open leads (assigned, neither parked nor closed) and their open tasks past due. A
  * deactivated member is never listed.
  */
@@ -33,9 +33,9 @@ export const assigneesSchema = z.object({ items: z.array(assigneeSchema) });
 export type Assignees = z.infer<typeof assigneesSchema>;
 
 /**
- * Assign one lead, compare-and-set on its owner (`M02-67`): `expectedOwnerId` is the owner the
+ * Assign one lead, compare-and-set on its owner: `expectedOwnerId` is the owner the
  * screen showed — `null` for an unassigned lead — so the second of two people assigning at once
- * is refused naming who holds it. A reassignment may say why (`M02-30`).
+ * is refused naming who holds it. A reassignment may say why.
  */
 export const assignLeadSchema = z
   .object({
@@ -47,8 +47,8 @@ export const assignLeadSchema = z
 export type AssignLead = z.infer<typeof assignLeadSchema>;
 
 /**
- * Assign a selection to one person (`M02-29`), each lead on its own. `reason` is the intent to
- * reassign (`M02-30`): with it, a lead someone else owns moves too and the reason is recorded;
+ * Assign a selection to one person, each lead on its own. `reason` is the intent to
+ * reassign: with it, a lead someone else owns moves too and the reason is recorded;
  * without it — the inbox's send — such a lead stays and answers who holds it.
  */
 /** The most leads one bulk assign gives away. */

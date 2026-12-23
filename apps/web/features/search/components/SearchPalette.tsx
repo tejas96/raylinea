@@ -26,7 +26,7 @@ interface SearchPaletteProps {
 }
 
 /**
- * The desktop's search (`SCR-SHELL-02`): a palette over the page, which blurs and fades behind it.
+ * The desktop's search: a palette over the page, which blurs and fades behind it.
  * The field holds the keyboard — ↓ and ↑ walk the rows from the first, Enter opens the one the
  * cursor is on, Esc closes — while every row stays a link Tab reaches on its own. What is read,
  * drawn and reopened is `useSearchScreen`'s, the phone's too.

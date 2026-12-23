@@ -5,7 +5,7 @@ import type { OwnerDashboardWords } from './OwnerDashboard.types';
 /** How many stages take a hue of their own before the hues repeat: the chart's first three. */
 export const FORECAST_HUES = 3;
 
-/** One stage of the forecast as both halves draw it (`T-M13-007`). */
+/** One stage of the forecast as both halves draw it. */
 export interface ForecastRow {
   readonly key: string;
   readonly name: TranslatedText;
@@ -20,7 +20,7 @@ export interface ForecastRow {
 }
 
 /**
- * The forecast's rows, read from the server's answer (`F4-04`): every figure is the server's, only
+ * The forecast's rows, read from the server's answer: every figure is the server's, only
  * printed here — the weighted pipeline is never worked out on a device.
  */
 export function forecastRowsOf(

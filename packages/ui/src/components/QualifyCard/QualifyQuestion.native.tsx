@@ -22,7 +22,7 @@ interface QualifyQuestionProps
 }
 
 /**
- * One qualifying question (`M02-39`): its label with the gap, the *Saved* mark or the saving word;
+ * One qualifying question: its label with the gap, the *Saved* mark or the saving word;
  * the bill as a money field with its `assumed` tier, or the answers as chips — and, when its answer
  * came back unsaved, the alert on that chip and *Not saved · Try again* under it alone.
  */
@@ -85,7 +85,7 @@ function SavedMark({ word }: { word: TranslatedText }) {
   );
 }
 
-/** The monthly bill, typed in the tenant's currency and tiered `assumed` (`F8-01`). */
+/** The monthly bill, typed in the tenant's currency and tiered `assumed`. */
 function BillField({ view, onAnswer, words, locked }: Omit<QualifyQuestionProps, 'onRetry'>) {
   const format = useFormat();
   const shown = view.shown === null ? undefined : Number(view.shown);
@@ -113,7 +113,7 @@ interface ChoicesProps extends Omit<QualifyQuestionProps, 'onRetry'> {
 }
 
 /**
- * The answers as the shared chips, one chosen: a tap saves it at once (`M02-39`, no submit). Each
+ * The answers as the shared chips, one chosen: a tap saves it at once (no submit). Each
  * pill sits in its 44 target as the web's does, and says its question after its answer — a phone
  * reads no group's name, where the web's radiogroup carries it.
  */

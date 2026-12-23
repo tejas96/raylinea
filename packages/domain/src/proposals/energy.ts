@@ -1,7 +1,7 @@
 import type { MonthlyFigures, PerformanceFields } from './field-set';
 
 /**
- * A system's generation from what the energy source answered (`M06-10`, `T-M06-033`). The source
+ * A system's generation from what the energy source answered. The source
  * is asked once per point for 1 kWp at ZERO system loss; the size and step 4's efficiency are
  * applied here, once, so losses are never taken twice. Energy, never money — a screen may read it.
  */
@@ -30,7 +30,7 @@ export function bestMonth(months: MonthlyFigures): number {
 }
 
 /**
- * The size changed after the person typed their own month figures (`T-M06-033`): the figures stay,
+ * The size changed after the person typed their own month figures: the figures stay,
  * and the step says "Capacity changed — Reset to AI values".
  */
 export function capacityChangedSinceEdit(

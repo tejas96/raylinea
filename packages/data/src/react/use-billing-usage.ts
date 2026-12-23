@@ -28,15 +28,15 @@ export type UsageFacts =
       readonly owners: TenantOwners | null;
     };
 
-/** Where the usage screen leads: the plan screen (`SCR-M12-03`), the one way to a bigger plan. */
+/** Where the usage screen leads: the plan screen, the one way to a bigger plan. */
 export interface UsageScreenAdapter {
   readonly toPlans: () => void;
 }
 
 /**
- * The usage screen (`SCR-M12-04`) as both screens draw it, assembled once (Law 11): the page's
+ * The usage screen as both screens draw it, assembled once (Law 11): the page's
  * one read — the Owner's figures, or anyone else's signals and the owners' names — and one
- * meter's events panel at a time (`M12-36`).
+ * meter's events panel at a time.
  */
 export interface UsageScreen {
   readonly owner: boolean;

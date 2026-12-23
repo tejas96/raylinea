@@ -6,7 +6,7 @@ import { PROPOSAL, proposalDetail } from './proposals-fixtures';
 import { refusal, sell } from './proposals-origin';
 
 /**
- * The builder's one view model through the real client (`SCR-M06-02`…`SCR-M06-13`): a step's commit
+ * The builder's one view model through the real client: a step's commit
  * reaches the server in order and its answer's money shows; a refused commit keeps what was typed;
  * Quick mode presents exactly its four steps; a blocked Generate lists every failure and each jump
  * lands on its step; the plan's limit is its own state; and step 4 fills itself once.
@@ -58,7 +58,7 @@ describe('a step’s commit — in order, and the server’s figures show', () =
   });
 });
 
-describe('step 1’s cover — the company’s own photo is always offered (M06-07)', () => {
+describe('step 1’s cover — the company’s own photo is always offered', () => {
   it('offers the photo Proposal defaults keep, and picking it sends the company’s own file', async () => {
     const fileId = '01a30000-0000-7000-8000-00000000f001';
     sell.proposal = {
@@ -80,7 +80,7 @@ describe('step 1’s cover — the company’s own photo is always offered (M06-
   });
 });
 
-describe('step 5’s monthly bill — the lead’s own, carried both ways (T-M06-007)', () => {
+describe('step 5’s monthly bill — the lead’s own, carried both ways', () => {
   it('a bill typed on step 5 is sent as the lead’s own fact, not as a step', async () => {
     const { view } = await mounted('financials');
 
@@ -92,7 +92,7 @@ describe('step 5’s monthly bill — the lead’s own, carried both ways (T-M06
   });
 });
 
-describe('step 3’s Category — the lead’s own segment, written back (M06-09)', () => {
+describe('step 3’s Category — the lead’s own segment, written back', () => {
   it('shows the lead’s segment and sends a pick as the lead’s own fact, not as a step', async () => {
     const { view } = await mounted('system');
     expect(stepOf(view.result.current, 'system').segment).toBe(
@@ -107,7 +107,7 @@ describe('step 3’s Category — the lead’s own segment, written back (M06-09
   });
 });
 
-describe('step 3’s incentive switch — named by the pack before any price (M06-38)', () => {
+describe('step 3’s incentive switch — named by the pack before any price', () => {
   it('carries the scheme, what it binds and who it pays, whatever the money says', async () => {
     const { view } = await mounted('system');
     await waitFor(() => expect(stepOf(view.result.current, 'system').incentive).toBeDefined());
@@ -120,7 +120,7 @@ describe('step 3’s incentive switch — named by the pack before any price (M0
   });
 });
 
-describe('Quick mode — four steps presented, none lost (M06-18, M06-19)', () => {
+describe('Quick mode — four steps presented, none lost', () => {
   it('presents exactly steps 1, 3, 8 and 10, and still lists all eleven', async () => {
     sell.proposal = proposalDetail({ quickMode: true });
     const { view } = await mounted(null);
@@ -159,7 +159,7 @@ describe('Quick mode — four steps presented, none lost (M06-18, M06-19)', () =
   });
 });
 
-describe('the check before Generate (M06-22, M06-23, T-M06-028)', () => {
+describe('the check before Generate', () => {
   it('lists every failure, and each jump lands on its own step and shuts the sheet', async () => {
     sell.proposal = {
       ...proposalDetail({}),
@@ -236,7 +236,7 @@ describe('the check before Generate (M06-22, M06-23, T-M06-028)', () => {
   });
 });
 
-describe('step 10 marks its own missing State once Generate is asked (M06-22)', () => {
+describe('step 10 marks its own missing State once Generate is asked', () => {
   it.each([
     ['no state on the lead, check asked', null, true, true],
     ['no state on the lead, check not asked', null, false, false],
@@ -255,7 +255,7 @@ describe('step 10 marks its own missing State once Generate is asked (M06-22)', 
   });
 });
 
-describe('step 4 fills itself — once (T-M06-006)', () => {
+describe('step 4 fills itself — once', () => {
   it('asks for the generation the first time the step opens with a place and a size, and not again', async () => {
     const { view } = await mounted('performance');
 
@@ -281,7 +281,7 @@ describe('step 4 fills itself — once (T-M06-006)', () => {
     expect(sell.sent).toHaveLength(0);
   });
 
-  it('Quick mode fills steps 4 and 5 by itself on any step, since it never shows them (M06-18)', async () => {
+  it('Quick mode fills steps 4 and 5 by itself on any step, since it never shows them', async () => {
     sell.proposal = proposalDetail({ quickMode: true });
     await mounted('system');
 

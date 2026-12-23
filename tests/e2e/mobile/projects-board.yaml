@@ -1,4 +1,4 @@
-# Projects board (`SCR-M08-01`): the board opens at its address under the shared list top. The one
+# Projects board: the board opens at its address under the shared list top. The one
 # project the company step marked won has its first part due at Won, so the board holds its To do
 # group; below it every live project by stage. The project stands in the Won group with its days
 # figure, today, and a tap on it opens its page at its next step.

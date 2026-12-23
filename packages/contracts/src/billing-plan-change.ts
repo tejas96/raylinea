@@ -10,14 +10,14 @@ import { limitSchema } from './pricing';
 const c = initContract();
 const instant = z.string().datetime();
 
-/** What a pick on the plan screen is: a live paid row's change, or a conversion (`M12-54`). */
+/** What a pick on the plan screen is: a live paid row's change, or a conversion. */
 export const planChangeKindSchema = z.enum(PLAN_CHANGE_KINDS);
 
 /**
  * Why a plan change did not happen. `PLAN_CHANGE_NOT_POSSIBLE`: the pick is the plan already held,
  * or the row is not `active` — a trial or a dead row converts through checkout, and a `past_due`
  * row pays what it owes first.
- * `PLAN_CHANGE_PREVIEW_CHANGED`: the usage under the preview moved since it was read (`M12-49`);
+ * `PLAN_CHANGE_PREVIEW_CHANGED`: the usage under the preview moved since it was read;
  * nothing was scheduled, and the screen reads the preview again. `TIER_NOT_SOLD`: no price on that
  * cycle (Enterprise is sold, never bought). `GATEWAY_UNAVAILABLE`: the gateway did not answer;
  * nothing was opened, and the same call may be sent again.
@@ -47,9 +47,9 @@ const planBlockSchema = z
   .strict();
 
 /**
- * One review of one pick (`SCR-M12-03`), every amount worked out by the server (`F4-04`). `from`
- * is null on a trial, which holds no plan (`M12-52`). `today` is what is paid now — null on a
- * downgrade alone, which pays nothing today; its `partCycle` is the working of a mid-cycle charge (`M12-48`), null on a
+ * One review of one pick, every amount worked out by the server. `from`
+ * is null on a trial, which holds no plan. `today` is what is paid now — null on a
+ * downgrade alone, which pays nothing today; its `partCycle` is the working of a mid-cycle charge, null on a
  * conversion, whose first cycle is a whole one. `startsAt` is when the pick takes the money path:
  * the paid period's end for a change, now for a conversion. `blocks` is set on a downgrade alone —
  * empty when nothing is over the lower plan's limits. `digest` names the usage the preview read.
@@ -99,7 +99,7 @@ export const planChangeRequestSchema = planPickSchema.extend({
 export type PlanChangeRequest = z.infer<typeof planChangeRequestSchema>;
 
 /**
- * `page`: the provider's own page collects the part-cycle charge (`M12-48`). `applied`: nothing
+ * `page`: the provider's own page collects the part-cycle charge. `applied`: nothing
  * was owed today and the plan moved at once. `scheduled`: the change waits for `effectiveAt`.
  */
 export const planChangeOutcomeSchema = z.discriminatedUnion('outcome', [
@@ -110,8 +110,8 @@ export const planChangeOutcomeSchema = z.discriminatedUnion('outcome', [
 export type PlanChangeOutcome = z.infer<typeof planChangeOutcomeSchema>;
 
 /**
- * The plan screen's acts (`SCR-M12-03`), the Owner's alone (`M12-56`). `preview` reads one pick's
- * review; `change` acts on it and refuses a digest the usage has moved past (`M12-49`); `withdraw`
+ * The plan screen's acts, the Owner's alone. `preview` reads one pick's
+ * review; `change` acts on it and refuses a digest the usage has moved past; `withdraw`
  * keeps the plan a scheduled change was moving from — answering 200 when nothing is scheduled, so
  * a second press moves nothing. A trial or a dead row converts through `billing.checkout`.
  */

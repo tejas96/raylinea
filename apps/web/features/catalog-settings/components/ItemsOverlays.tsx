@@ -58,7 +58,7 @@ export function Foot({
 }
 
 /**
- * The Items panel's overlays on the web (`SCR-M01-15`): the price editor beside the list — a side
+ * The Items panel's overlays on the web: the price editor beside the list — a side
  * panel that leaves the row reachable at 1536, a sheet below —, the archive warning, the publish
  * dialog and the releases. The bodies are the shared ones; this holds them and draws their feet.
  */

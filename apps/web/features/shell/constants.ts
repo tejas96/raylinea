@@ -17,16 +17,16 @@ export const DOOR_PATH: Record<ShellDoor, string> = {
   search: `/${DOOR_SEGMENT.search}`,
 };
 
-/** A settings row's address: under the door that opens the list (`M01-61`, `SETTINGS_SEGMENT`). */
-/** The inbox's address (`SCR-M02-02`): under the Leads door, as the phone's link is. */
+/** A settings row's address: under the door that opens the list (`SETTINGS_SEGMENT`). */
+/** The inbox's address: under the Leads door, as the phone's link is. */
 export const LEAD_INBOX_PATH = `/${DOOR_SEGMENT.leads}/inbox`;
 
-/** One lead's page, which a queued lead's name, My Day and the dashboard open (`SCR-M02-04`). */
+/** One lead's page, which a queued lead's name, My Day and the dashboard open. */
 export const leadPath = (leadId: string): string => `/${DOOR_SEGMENT.leads}/${leadId}`;
 
 export const settingsRowPath = (segment: string): string => `${DOOR_PATH.more}/${segment}`;
 
-/** One project's page (`SCR-M08-02`): the board, a project notice and *Mark won* open it. */
+/** One project's page: the board, a project notice and *Mark won* open it. */
 export const projectPath = (projectId: string): string => `${DOOR_PATH.projects}/${projectId}`;
 
 /** The query a project's address carries to open asking about its early proof (the board's *To do*). */
@@ -36,60 +36,60 @@ export const EARLY_PROOF_ASK = 'early-proof';
 export const projectEarlyProofPath = (projectId: string): string =>
   `${projectPath(projectId)}?ask=${EARLY_PROOF_ASK}`;
 
-/** A project's whole checklist (`SCR-M08-03`). */
+/** A project's whole checklist. */
 export const projectDocumentsPath = (projectId: string): string =>
   `${projectPath(projectId)}/documents`;
 
-/** A project's install steps, its crew and how the crew gets in (`SCR-M08-04`). */
+/** A project's install steps, its crew and how the crew gets in. */
 export const projectStepsPath = (projectId: string): string => `${projectPath(projectId)}/steps`;
 
-/** A project's payments (`SCR-M11-02`); `collect` opens a part's collect sheet on arrival. */
+/** A project's payments; `collect` opens a part's collect sheet on arrival. */
 export const projectPaymentsPath = (projectId: string, collect?: string): string =>
   `${projectPath(projectId)}/payments${collect === undefined ? '' : `?collect=${collect}`}`;
 
-/** A project's handover (`SCR-M08-06`). */
+/** A project's handover. */
 export const projectHandoverPath = (projectId: string): string =>
   `${projectPath(projectId)}/handover`;
 
-/** One proposal's page after it is built (`SCR-M06-18`); `share` opens its share sheet on arrival. */
+/** One proposal's page after it is built; `share` opens its share sheet on arrival. */
 export const proposalPath = (proposalId: string, share = false): string =>
   `${DOOR_PATH.proposals}/${proposalId}${share ? '?share=1' : ''}`;
 
 /**
- * The builder a draft, or a proposal's next version, is worked in (`SCR-M06-02`); a step rides
+ * The builder a draft, or a proposal's next version, is worked in; a step rides
  * `?step=`, so Back and forward walk the steps.
  */
 export const proposalBuilderPath = (proposalId: string, step?: string): string =>
   `${proposalPath(proposalId)}/build${step === undefined ? '' : `?step=${encodeURIComponent(step)}`}`;
 
-/** A proposal's document (`SCR-M06-17`): its newest version, or the one named. */
+/** A proposal's document: its newest version, or the one named. */
 export const proposalDocumentPath = (proposalId: string, version?: number): string =>
   `${proposalPath(proposalId)}/document${version === undefined ? '' : `?v=${version}`}`;
 
-/** A proposal's versions (`SCR-M06-16`). */
+/** A proposal's versions. */
 export const proposalVersionsPath = (proposalId: string): string =>
   `${proposalPath(proposalId)}/versions`;
 
-/** A deal's named links (`SCR-M06-20`). */
+/** A deal's named links. */
 export const proposalLinksPath = (proposalId: string): string =>
   `${proposalPath(proposalId)}/links`;
 
-/** Where a studio page was opened from, when not the lead: its way back goes there (`T-M05-001b`). */
+/** Where a studio page was opened from, when not the lead: its way back goes there. */
 export const SITE_DETAILS_FROM_PROPOSALS = 'proposals';
 
 const fromQuery = (fromProposals: boolean) =>
   fromProposals ? `?from=${SITE_DETAILS_FROM_PROPOSALS}` : '';
 
-/** A design's own page — where the studio opens (`SCR-M05-02`); `fromProposals` when Proposals opened it. */
+/** A design's own page — where the studio opens; `fromProposals` when Proposals opened it. */
 export const designPath = (designId: string, fromProposals = false): string =>
   `/designs/${designId}${fromQuery(fromProposals)}`;
 
 /**
- * The Site details a design starts with (`SCR-M05-01`); `fromProposals` when *With 3D design* on
+ * The Site details a design starts with; `fromProposals` when *With 3D design* on
  * the Proposals page made it, so its Cancel returns there.
  */
 export const designSitePath = (designId: string, fromProposals = false): string =>
   `/designs/${designId}/site${fromQuery(fromProposals)}`;
 
-/** One lead's page, opened on its *Mark won* sheet — a proposal's *Confirm won* (`M07-62`). */
+/** One lead's page, opened on its *Mark won* sheet — a proposal's *Confirm won*. */
 export const leadWonPath = (leadId: string): string => `${leadPath(leadId)}?won=1`;

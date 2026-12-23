@@ -13,7 +13,7 @@ import { steelEyeOf } from './steel-detail';
 import { plainBarOf, rowMiddlesOf } from './steel-meshes';
 
 /**
- * A leg on the move, in the scene (`T-M05-005`, `M07`, `M16`, `M25`): while a finger pulls it, its line
+ * A leg on the move, in the scene: while a finger pulls it, its line
  * (or its one leg) in the studio blue where it would stand, with a thin guide along the way it goes —
  * a purlin or a join dragged the same way;
  * while legs are placed, a faint copy of a line where they would go. Each frame it also hands the page

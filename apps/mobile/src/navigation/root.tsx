@@ -60,13 +60,13 @@ function namesAnAppScreen(action: NavigationAction): boolean {
  * screens at all, and React Navigation throws. Boot is what guarantees a non-empty tree while
  * the session is still resolving.
  *
- * The Open group holds what a link opens in either phase — the invite (`SCR-M01-08`).
+ * The Open group holds what a link opens in either phase — the invite.
  *
  * Swapping GROUPS rather than navigating means a signed-out user has no authenticated screen
  * left in the history to go back to. A false `if` returns null, so the screen never enters
  * navigation state.
  *
- * `lastUnhandled` is what returns a person to a link they opened signed out (`M01-61`): the link
+ * `lastUnhandled` is what returns a person to a link they opened signed out: the link
  * names a screen the Auth group does not hold, and the navigator opens it once the App group mounts.
  * Without it the link is dropped and sign-in lands on the home.
  */

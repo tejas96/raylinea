@@ -34,7 +34,7 @@ import { useSession } from './use-session';
 import { useCompanyFrames } from './use-steel-makers';
 
 /**
- * A company's own frames, from the Structure step (`T-M05-005`): read while the sheet is open; *Keep this frame* sends the design's frame with what was typed and links the design's copy to
+ * A company's own frames, from the Structure step: read while the sheet is open; *Keep this frame* sends the design's frame with what was typed and links the design's copy to
  * the company's row, one Undo step; a signature is the approver's, sent on the version last read; *Use
  * it* puts the company's frame under the design's rows. The company's later changes move nothing in a
  * design: it keeps the copy it took, and says when the company signed again.

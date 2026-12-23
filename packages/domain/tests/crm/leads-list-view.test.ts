@@ -41,7 +41,7 @@ const filtered = (change: Partial<LeadsListFilters>): LeadsListFilters => ({
   ...change,
 });
 
-describe('whose leads the list offers (F2-12…F2-14)', () => {
+describe('whose leads the list offers', () => {
   it.each<[readonly RolePreset[], readonly LeadsWhose[], boolean]>([
     [['epc_owner'], ['mine', 'all'], true],
     [['sales_manager'], ['mine', 'team'], true],
@@ -130,7 +130,7 @@ describe('the read the filters ask for', () => {
   });
 });
 
-describe('a row’s monthly bill in the tenant’s money (M02-40, F3-20)', () => {
+describe('a row’s monthly bill in the tenant’s money', () => {
   it.each<[string, string]>([
     ['4200.00', '₹4,200'],
     ['123456.00', '₹1,23,456'],

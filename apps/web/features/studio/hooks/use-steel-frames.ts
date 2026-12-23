@@ -17,7 +17,7 @@ import { type SteelTapFrame, useSteelTapFrame } from './use-steel-tap-frame';
 import { useWalkLineFrame } from './use-walk-line-frame';
 
 /**
- * The Structure step's own boxes for the camera (`T-M05-005`): the roofs being tapped, a slab joint a
+ * The Structure step's own boxes for the camera: the roofs being tapped, a slab joint a
  * split asks about, the walkways a rail line names and the thing legs with no free place stand on once
  * their note names another place, a lightning rod picked, a row opened from All steel, the table How
  * it is built lights, the roofs'

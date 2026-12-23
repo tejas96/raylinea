@@ -2,7 +2,7 @@
 
    NON-INTERACTIVE, AND READABLE. `pointer-events: none` here is half the guarantee; the other
    half is tabindex="-1" on every focusable inside, applied by the component. `inert` is
-   deliberately NOT used: it removes the subtree from the accessibility tree, and on SCR-M01-18
+   deliberately NOT used: it removes the subtree from the accessibility tree, and on the design
    the preview IS the thing being judged.
 
    The subject draws at its natural design width and is scaled from the top left, so a crop cuts

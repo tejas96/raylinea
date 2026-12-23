@@ -6,7 +6,7 @@ import { shownAsSent } from './assembled';
 type T = Translator['t'];
 
 /**
- * The time strip's words (`T-M05-002`, part g): the day chips, the date chip, the day line, play,
+ * The time strip's words: the day chips, the date chip, the day line, play,
  * the shade line, where the sun stands, and the sun chart's. Clock times and dates come formatted by the market.
  */
 const SUN = {

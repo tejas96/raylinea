@@ -11,7 +11,7 @@ import { readerOf } from './internal/reader';
 const MERGE = { capability: 'crm.merge_customers' } as const;
 
 /**
- * Customer merge (`M02-59`…`M02-63`): the Owner's and the Sales Manager's grant, both the compare
+ * Customer merge: the Owner's and the Sales Manager's grant, both the compare
  * read and the merge; the merge is a record edit in the billing matrix.
  */
 @Controller()

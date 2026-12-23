@@ -19,7 +19,7 @@ import { tenant, uiLanguage } from './tenant';
 /** pgEnum hand-mirrors domain's tuple (invariant `enum-parity` proves the pair equal). */
 export const notificationType = pgEnum('notification_type', NOTIFICATION_TYPES);
 
-/** The five groups a person mutes push for (`F6-15`), mirrored the same way (invariant `enum-parity`). */
+/** The five groups a person mutes push for, mirrored the same way (invariant `enum-parity`). */
 export const notificationTypeGroup = pgEnum('notification_type_group', NOTIFICATION_TYPE_GROUPS);
 
 /** What a handset runs, so the transport can shape its payload (invariant `enum-parity`). */
@@ -28,7 +28,7 @@ export const pushPlatform = pgEnum('push_platform', PUSH_PLATFORMS);
 const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
 
 /**
- * What the product told one person (`F6-06`). The RECORD is the truth: the inbox and the badge
+ * What the product told one person. The RECORD is the truth: the inbox and the badge
  * are both derived from it, so a push that never arrives loses nothing and a push that does is
  * only a tap on the shoulder.
  *
@@ -37,15 +37,15 @@ const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'd
  * the pair with this row's own `tenant_id` IS the membership, with no key to that: a membership
  * can be deactivated, and a delivered record must keep resolving to whoever received it.
  *
- * `subject_kind` + `subject_ref` are NOT NULL, both: `F6-02` says a notification points at a real
+ * `subject_kind` + `subject_ref` are NOT NULL, both: the rule says a notification points at a real
  * record and is never a dead announcement, so that is made unwritable rather than discouraged.
  * The one type with no record of its own is `system`, whose subject is the tenant it addresses.
  *
  * `title` and `body` are the words as RENDERED at emit and `language` is the language they were
- * rendered in (`F6-08`), so nothing re-translates when a reader switches language later.
+ * rendered in, so nothing re-translates when a reader switches language later.
  *
  * The grants are SELECT, INSERT and UPDATE on `read_at` ALONE. No role may change any other
- * column, and the writer sets `read_at` only where it is still null — so `F6-07`'s up-only and
+ * column, and the writer sets `read_at` only where it is still null — so the up-only and
  * set-once is a privilege plus a predicate rather than a discipline the code keeps. The push
  * marker and the horizon purge cross companies and are the admin path's alone.
  */
@@ -58,7 +58,7 @@ export const notification = pgTable(
     tenantId: uuid('tenant_id')
       .notNull()
       .references(() => tenant.id),
-    /** The person this was delivered to — a `user_account`, the one home of a human (`F6-04`). */
+    /** The person this was delivered to — a `user_account`, the one home of a human. */
     recipientUserRef: uuid('recipient_user_ref')
       .notNull()
       .references(() => userAccount.id),
@@ -69,12 +69,12 @@ export const notification = pgTable(
     body: text('body').notNull(),
     language: uiLanguage('language').notNull(),
     emittedAt: instant('emitted_at').notNull(),
-    /** Set once, from null, and never back (`F6-07`) — the column grant is what makes that true. */
+    /** Set once, from null, and never back — the column grant is what makes that true. */
     readAt: instant('read_at'),
-    /** Best-effort: null means no push was sent, never that the record is missing (`F6-06`). */
+    /** Best-effort: null means no push was sent, never that the record is missing. */
     pushSentAt: instant('push_sent_at'),
     /**
-     * When the push becomes owed (`F6-14`) — the emit instant, or the end of the tenant's quiet
+     * When the push becomes owed — the emit instant, or the end of the tenant's quiet
      * window where that held it. Set once at emit and never moved: with `push_sent_at` beside it
      * a sender asks one question, due and not yet sent, and no row can be in a state the pair
      * does not describe.
@@ -94,20 +94,20 @@ export const notification = pgTable(
       table.recipientUserRef,
       table.emittedAt.desc(),
     ),
-    /** The push drain: pushes owed and not yet sent, by when they fell due (`F6-14`). */
+    /** The push drain: pushes owed and not yet sent, by when they fell due. */
     index('notification_push_unsent_due_idx')
       .on(table.pushDueAt)
       .where(sql`${table.pushSentAt} is null`),
-    /** The horizon purge: every company's notices past the centre's horizon (`F6-19`). */
+    /** The horizon purge: every company's notices past the centre's horizon. */
     index('notification_emitted_idx').on(table.emittedAt),
   ],
 );
 
 /**
- * One person's push mute for one group (`F6-15`), and nothing else.
+ * One person's push mute for one group, and nothing else.
  *
  * Minimal and honest: there is no per-event snooze and no in-app column, because the record
- * always lands and is the truth (`F6-06`). A row's ABSENCE is the default — push on — so a
+ * always lands and is the truth. A row's ABSENCE is the default — push on — so a
  * person who has never opened the preferences screen needs no rows at all.
  *
  * Tenant-scoped, all four always. `user_ref` keys `user_account` and the pair with this row's
@@ -116,7 +116,7 @@ export const notification = pgTable(
  * companies keeps two sets of preferences, which is what a per-tenant setting means.
  *
  * The rule that some groups may not be muted is POLICY and lives in `packages/domain`; this
- * table stores what was written, and the read applies the rule again (`F6-15`).
+ * table stores what was written, and the read applies the rule again.
  */
 export const notificationPreference = pgTable(
   'notification_preference',
@@ -145,7 +145,7 @@ export const notificationPreference = pgTable(
 );
 
 /**
- * One company's own quiet window (`F6-14`), on its own clock (`F1-10`).
+ * One company's own quiet window, on its own clock.
  *
  * Its OWN table rather than two columns on `tenant`, because `tenant` is SELECT-only to
  * `app_user` by design — every tenant-editable setting in this schema lives beside its peers for
@@ -172,7 +172,7 @@ export const notificationSettings = pgTable(
 );
 
 /**
- * A handset a person is pushed on (`F6-06`, `F6-13`).
+ * A handset a person is pushed on.
  *
  * GLOBAL, and deliberately: a phone belongs to a PERSON, not a company. Someone holding
  * memberships in two companies carries one handset, and tenant-scoping this would give them two
@@ -183,7 +183,7 @@ export const notificationSettings = pgTable(
  * because a row keyed to a person carries no tenant pin to be filtered by.
  *
  * `token` is unique product-wide, so a handset signing in again REPLACES its row rather than
- * adding one. A token the provider calls dead is deleted and never retried (`F6` §F6.2).
+ * adding one. A token the provider calls dead is deleted and never retried.
  */
 export const pushDevice = pgTable(
   'push_device',

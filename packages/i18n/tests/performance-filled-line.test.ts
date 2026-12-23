@@ -4,7 +4,7 @@ import { createTranslator } from '../src/runtime';
 
 /**
  * Step 4's filled card names the place and size the fill was asked for — the draft's own facts,
- * never a preview that may not exist yet (`M06-10`) — and leaves out a part the draft does not hold
+ * never a preview that may not exist yet — and leaves out a part the draft does not hold
  * rather than print a blank or a zero.
  */
 describe('step 4’s filled line', () => {

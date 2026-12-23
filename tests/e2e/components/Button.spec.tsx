@@ -79,7 +79,7 @@ test('a secondary darkens its edge under the pointer and never moves (OneOhm has
 
 const sendCode = en.t(SIGN_IN.sendCode);
 
-test('a loading button keeps its words for a screen reader and says it is busy (F7-26)', async ({
+test('a loading button keeps its words for a screen reader and says it is busy', async ({
   mount,
   page,
 }) => {

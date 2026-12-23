@@ -1,4 +1,4 @@
-# Invite your team, as setup's fourth step: the owner skips it for now (`SCR-M01-07`).
+# Invite your team, as setup's fourth step: the owner skips it for now.
 appId: com.raylinea.app
 ---
 - extendedWaitUntil:

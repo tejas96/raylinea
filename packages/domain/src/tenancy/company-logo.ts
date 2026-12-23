@@ -1,7 +1,7 @@
 import { FILE_SUBJECT_RULES, type FileSubjectRule, judgeFileDeclaration } from '../files/rules';
 import { FILE_CONTENT_TYPES } from '../files/vocabulary';
 
-/** What a company's logo may be (`SCR-M01-05`, `logo-invalid-limits-stated`). */
+/** What a company's logo may be (`logo-invalid-limits-stated`). */
 export interface CompanyLogoLimits extends Pick<FileSubjectRule, 'contentTypes' | 'maxBytes'> {
   readonly minWidthPx: number;
 }

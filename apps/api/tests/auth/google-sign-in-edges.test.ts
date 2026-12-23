@@ -34,7 +34,7 @@ vi.mock('../../src/config/env', async (original) => {
 });
 
 /**
- * The Google door's edges (`M01-02`). Two links racing: two logins onto one phone keep the first,
+ * The Google door's edges. Two links racing: two logins onto one phone keep the first,
  * never overwrite it; one login onto two phones lands on one — each race FORCED, both requests
  * waiting on a held row lock until both are seen waiting, and the loser's code left unspent. And
  * the refusals before any account is read: a nonce, Google unreachable, an unknown challenge.

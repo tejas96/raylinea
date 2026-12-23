@@ -6,7 +6,7 @@ import { openPools, unseed } from '../support/fixture';
 import { bootHttp, type Http, skipWithoutHarness } from '../support/http';
 
 /**
- * The api boots and serves reads with NO Temporal reachable (owner ruling, `T-FPLAT-064`): the
+ * The api boots and serves reads with NO Temporal reachable (owner ruling): the
  * channel opens on the first workflow start, never at boot. The address is set in a hoisted
  * block, which runs BEFORE the imports above are evaluated — the environment is read once and
  * frozen at import, so a plain assignment at the top of the file would come too late. A closed

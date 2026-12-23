@@ -17,7 +17,7 @@ import {
   settingsRowPath,
 } from '../../shell';
 
-/** A project's install steps on their own page (`SCR-M08-04`). */
+/** A project's install steps on their own page. */
 
 /**
  * The project's web moves — the platform adapter: the router, the browser's own file chooser (a

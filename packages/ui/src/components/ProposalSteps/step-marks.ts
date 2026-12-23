@@ -9,7 +9,7 @@ const FIELD_AT: Readonly<Record<string, string>> = {
   'financials.tariffPerKwh': 'bill/tariff/field',
 };
 
-/** Fields a step's own part marks at the field itself: step 10's address and State (`M06-09`). */
+/** Fields a step's own part marks at the field itself: step 10's address and State. */
 const MARKED_BY_THE_STEP: readonly string[] = ['deal.siteAddress', 'deal.area'];
 
 function marked(control: StepControl, trail: string, at: ReadonlyMap<string, FieldMark>) {

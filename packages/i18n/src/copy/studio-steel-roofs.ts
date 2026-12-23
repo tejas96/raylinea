@@ -18,7 +18,7 @@ import { studioSteelSheetsWords } from './studio-steel-sheets';
 type T = Translator['t'];
 
 /**
- * The Structure step's card on every roof (`T-M05-005`): each roof frame's name, the honest words on
+ * The Structure step's card on every roof: each roof frame's name, the honest words on
  * its tile, why one stands grey, the questions that come first, a roof that takes no steel, and the
  * yes. Never strong, safe, enough or passed; MNRE, mm and kg are never translated.
  */

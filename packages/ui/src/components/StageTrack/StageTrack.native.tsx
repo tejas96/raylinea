@@ -10,7 +10,7 @@ interface NativeStageTrackProps extends StageTrackProps {
 }
 
 /**
- * The eight-step funnel as segments (`M02-41`). One image to a screen reader, named by its step —
+ * The eight-step funnel as segments. One image to a screen reader, named by its step —
  * the segments inside are hidden, so eight bare views are never read one by one.
  */
 export function StageTrack({ stage, size = 'sm', words, style }: NativeStageTrackProps) {

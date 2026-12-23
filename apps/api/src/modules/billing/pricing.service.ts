@@ -10,7 +10,7 @@ import { minorUnitsToDecimal } from '@raylinea/domain/server';
 import { MarketPackService } from '../market/market.public';
 
 /**
- * The public price list (`SCR-M12-01`): domain's `publicPricing` of the market's current pack,
+ * The public price list: domain's `publicPricing` of the market's current pack,
  * with money as decimal strings in the market's minor unit. `null` when no pack is published or
  * its book sells no plan — the page's "no prices for this market yet".
  */

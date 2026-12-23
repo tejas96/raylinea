@@ -11,7 +11,7 @@ import { minorUnitsToDecimal } from '@raylinea/domain/server';
 import { richTextWire, trancheLineFromWire, trancheLineWire } from '../../settings/settings.public';
 
 /*
- * The eleven-step field set in its two spellings (`M06-42`): domain holds an amount as whole minor
+ * The eleven-step field set in its two spellings: domain holds an amount as whole minor
  * units and a rate as whole basis points; the wire holds a decimal string and a two-decimal
  * percent. They meet here and nowhere else in this module.
  */
@@ -19,7 +19,7 @@ import { richTextWire, trancheLineFromWire, trancheLineWire } from '../../settin
 type SystemWire = ProposalFieldSetWire['system'];
 type SystemEdit = NonNullable<ProposalFieldsEdit['system']>;
 
-/** How this company's currency is scaled, and whether the reader may see our cost (`M06-37`). */
+/** How this company's currency is scaled, and whether the reader may see our cost. */
 export interface FieldSetReader {
   readonly minorUnitDigits: number;
   readonly seesCost: boolean;
@@ -55,7 +55,7 @@ function systemWire(system: ProposalFieldSet['system'], reader: FieldSetReader):
           ? { mode: 'percent', percent: percent(discount.percent) }
           : { mode: 'amount', amount: minorUnitsToDecimal(discount.amount, digits) },
     emi: emi === null ? null : { ratePercent: percent(emi.rate), tenureYears: emi.tenureYears },
-    // Our cost is absent, never null, for a reader who may not see it (`M06-09`).
+    // Our cost is absent, never null, for a reader who may not see it.
     ...(reader.seesCost ? { ourCost: amount(ourCost, digits) } : {}),
   };
 }
@@ -133,13 +133,13 @@ function systemFromWire(
       emi === null
         ? null
         : { rate: percentToBasisPoints(emi.ratePercent), tenureYears: emi.tenureYears },
-    // An edit from a person who may not see cost leaves what is stored as it stands (`M06-37`).
+    // An edit from a person who may not see cost leaves what is stored as it stands.
     ourCost: reader.seesCost && ourCost !== undefined ? minor(ourCost, digits) : stored.ourCost,
   };
 }
 
 /**
- * The stored field set with the steps one commit sent laid over it (`M06-25`): a step sent is
+ * The stored field set with the steps one commit sent laid over it: a step sent is
  * taken whole, a step left out stays as stored.
  */
 export function fieldSetWithEdit(
@@ -161,7 +161,7 @@ export function fieldSetWithEdit(
         ? stored.performance
         : {
             ...edit.performance,
-            // What the source answered is set by the fill alone, never typed (`T-M06-033`).
+            // What the source answered is set by the fill alone, never typed.
             yieldPerKwp: stored.performance.yieldPerKwp,
             source: stored.performance.source,
             grain: stored.performance.grain,

@@ -6,7 +6,7 @@ import { AT_SIGNUP, standing } from './company-profile-facts';
 
 const LEDE = 'On every proposal, invoice and customer link · asked for once';
 
-/** What the company profile's words say as its state changes (`SCR-M01-05`), read in English. */
+/** What the company profile's words say as its state changes, read in English. */
 describe('companyProfileWords, by state', () => {
   it('the tax label, the bank code’s label and the format line are the pack’s, never this module’s', async () => {
     const { t } = await createTranslator('en');

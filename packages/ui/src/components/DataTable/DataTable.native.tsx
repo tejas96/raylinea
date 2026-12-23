@@ -20,7 +20,7 @@ import { DataTableStacked } from './DataTableStacked.native';
 import { useStackedForm } from './use-stacked-form';
 import { useTableSelection, useTableSort } from './use-table-state';
 
-/* The table is a heading on the page (`F7-49`): no fill, no shadow, no radius — its rows hold
+/* The table is a heading on the page: no fill, no shadow, no radius — its rows hold
    fields, so none of it is a tile, and it reads whatever ground holds it. */
 const styles = StyleSheet.create({
   shell: { overflow: 'hidden' },
@@ -95,7 +95,7 @@ export function DataTable<Row = Record<string, unknown>>(props: NativeDataTableP
   /* The table-wide statement, resolved: a caller may write a bare tier or a whole spec, and
      neither is a React child until `renderProvenance` has made one. */
   const tableProvenance = renderProvenance(provenance, { size: 12 });
-  /* F7-27's link, in the shape RN has one: there is no `aria-labelledby`, so both forms carry the
+  /* The link, in the shape RN has one: there is no `aria-labelledby`, so both forms carry the
      caption's WORDS as their own accessible name rather than pointing at the node that holds them. */
   const labelledBy = captionTextOf(caption, continued, words);
   /* A quiet table's caption names it for a screen reader only: the grid already carries its words. */
@@ -128,7 +128,7 @@ export function DataTable<Row = Record<string, unknown>>(props: NativeDataTableP
 
       {tableProvenance === null ? null : <View style={styles.band}>{tableProvenance}</View>}
 
-      {/* M01-41's summary line. The words are the caller's: only they know what the rows are. */}
+      {/* The summary line. The words are the caller's: only they know what the rows are. */}
       {summary === undefined ? null : (
         <View style={styles.summary}>
           <Text variant="body-sm" color="secondary">

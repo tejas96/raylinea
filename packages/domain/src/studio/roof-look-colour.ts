@@ -4,7 +4,7 @@ import type { RoofSwatch } from './roof-look-kinds';
 import { pointInside } from './roof-shape';
 
 /**
- * The colour a roof's material takes from the sky photo (`T-M05-002`, part e, roof looks): read at
+ * The colour a roof's material takes from the sky photo (part e, roof looks): read at
  * points inside the roof, clear of the shade along its sides, and landed on the nearest colour the
  * material is sold in, as the eye sees colour.
  */

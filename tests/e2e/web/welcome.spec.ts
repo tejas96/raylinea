@@ -6,9 +6,9 @@ import { freshMobile } from '../support/phone';
 const en = await createTranslator('en');
 
 /*
- * `SCR-M01-09`: First-Run Profile is owed only right after a join that named the account (ruling
+ * First-Run Profile is owed only right after a join that named the account (ruling
  * 17), so a typed address — signed out or signed in — goes home. CI runs no worker, so no flow here
- * can mint a live invite link; the step itself is proven on the stack (`T-M01-009` QA rows).
+ * can mint a live invite link; the step itself is proven on the stack (the change QA rows).
  */
 test('signed out, /welcome goes home, whose gate opens the door', async ({ page }) => {
   await page.goto('/welcome');

@@ -24,7 +24,7 @@ export function EmptyState({
     <div className={classNames('hg-empty-state', className)} style={style}>
       <div className="hg-empty-state-art">
         {glow && scene === undefined ? <BrandBloom size={EMPTY_STATE_BLOOM} /> : null}
-        {/* No glyph, no circle. `F7-19` forbids inventing imagery, so a caller with no honest icon
+        {/* No glyph, no circle. The rule forbids inventing imagery, so a caller with no honest icon
             must be able to omit it — an unguarded container renders a blank 72px disc. */}
         {scene === undefined ? null : <EmptyScene name={scene} />}
         {icon && scene === undefined ? <span className="hg-empty-state-icon">{icon}</span> : null}

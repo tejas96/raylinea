@@ -17,7 +17,7 @@ import {
 } from './support';
 
 /**
- * Who sees and asks for a project's money (`M11-53`, `M11-54`, `M11-56`): the request shared,
+ * Who sees and asks for a project's money: the request shared,
  * Money due across projects, the UPI request for exactly what is owed — and nothing for the crew.
  */
 
@@ -60,7 +60,7 @@ describe.skipIf(skip)('who sees and asks for a project’s money, over HTTP', ()
     expect(after.parts[0]?.lastShared).toMatchObject({ by: { userId: ownerId() } });
   });
 
-  it('Money due lists every unpaid due part: late, then due today, then part paid, each longest waiting first (M11-54)', async () => {
+  it('Money due lists every unpaid due part: late, then due today, then part paid, each longest waiting first', async () => {
     const projectId = await aProject();
     const partPaid = await aProject();
     const [first] = (await paymentsOf(owner(), partPaid)).parts;
@@ -87,7 +87,7 @@ describe.skipIf(skip)('who sees and asks for a project’s money, over HTTP', ()
     expect(parts.groups).toEqual(due.groups);
   });
 
-  it('shows the crew no money at all (M11-56)', async () => {
+  it('shows the crew no money at all', async () => {
     const projectId = await aProject();
     await walk(owner(), projectId, ['material_ordered']);
     await acted(owner(), projectId, 'dispatch', {
@@ -115,7 +115,7 @@ describe.skipIf(skip)('who sees and asks for a project’s money, over HTTP', ()
     expect(small.payTo.upiLimit).toBe('100000.00');
     expect(small.requests[0]?.upiUri).toContain(`am=${small.requests[0]?.amount}`);
     expect(small.requests[0]?.message.text).toContain('payments.epc@okaxis');
-    // The market's chat opens on the customer's number with the same message typed in (M11-26).
+    // The market's chat opens on the customer's number with the same message typed in.
     const [number, text] = (small.requests[0]?.chatUri ?? '').split('?text=');
     expect(number).toMatch(/^https:\/\/wa\.me\/91\d{10}$/);
     expect(decodeURIComponent(text ?? '')).toBe(small.requests[0]?.message.text);

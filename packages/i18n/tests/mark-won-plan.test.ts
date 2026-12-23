@@ -8,7 +8,7 @@ const formats = {
   due: (s: string) => s,
 };
 
-describe('Mark won prints each part of the accepted plan as a share a person reads (M07-62)', () => {
+describe('Mark won prints each part of the accepted plan as a share a person reads', () => {
   it.each<[string, string]>([
     ['10.00', '10%'],
     ['12.50', '12.5%'],

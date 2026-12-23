@@ -22,9 +22,9 @@ import {
 const c = initContract();
 
 /*
- * Projects (`M08`) and the act that starts one, *Mark won* (`M07-62`).
- * Every act carries when the person did it (`F4-19`) and answers with the project as it now
- * stands; a move the machine does not allow is refused with domain's reason (`F4-16`).
+ * Projects and the act that starts one, *Mark won*.
+ * Every act carries when the person did it and answers with the project as it now
+ * stands; a move the machine does not allow is refused with domain's reason.
  */
 
 export const PROJECT_ACT_REFUSED = 'PROJECT_ACT_REFUSED' as const;
@@ -44,7 +44,7 @@ const answers = {
   422: projectActRefusedEnvelope,
 } as const;
 
-/** A person's forward tap — to the next stage only (`M08-14`). */
+/** A person's forward tap — to the next stage only. */
 export const moveProjectSchema = actSchema.extend({ to: projectStageSchema }).strict();
 /**
  * *Dispatched* names its crew; the last crew is the default the screen offers (ruling 2026-11-10).
@@ -61,7 +61,7 @@ export const dispatchProjectSchema = actSchema
 export const moveBackSchema = actSchema.extend({ from: projectStageSchema }).strict();
 /** The one tap *Proof came early* asks for: move to what the proof shows. */
 export const confirmProofSchema = actSchema.extend({ to: projectStageSchema }).strict();
-/** A wait: who, why, since when (`M08-21`), and the team's own note. */
+/** A wait: who, why, since when, and the team's own note. */
 export const startWaitSchema = actSchema
   .extend({
     party: blockerPartySchema,
@@ -92,7 +92,7 @@ export const attachProjectFileSchema = actSchema
 export const showFileSchema = actSchema
   .extend({ projectFileId: uuidSchema, shown: z.boolean() })
   .strict();
-/** A step ticked by the person, with who did the work where that is someone else (`M08-42`). */
+/** A step ticked by the person, with who did the work where that is someone else. */
 export const tickStepSchema = actSchema
   .extend({ step: z.string().min(1).max(80), doneBy: projectTextSchema.nullable() })
   .strict();
@@ -103,7 +103,7 @@ export const changeProjectSchema = actSchema
     managerId: uuidSchema.optional(),
     expectedInstallOn: calendarDateSchema.nullable().optional(),
     accessNote: projectTextSchema.nullable().optional(),
-    /** The installation day's facts the customer is told (`F5-68`); each `null` clears it. */
+    /** The installation day's facts the customer is told; each `null` clears it. */
     installStartTime: clockTimeSchema.nullable().optional(),
     installDurationDays: z.number().positive().max(60).multipleOf(0.5).nullable().optional(),
     installDisturbance: projectTextSchema.nullable().optional(),
@@ -111,11 +111,11 @@ export const changeProjectSchema = actSchema
     crewLeadId: uuidSchema.nullable().optional(),
   })
   .strict();
-/** *Put version N in force* (`M08-50`): the person confirms the customer agreed. */
+/** *Put version N in force*: the person confirms the customer agreed. */
 export const putVersionInForceSchema = actSchema
   .extend({ version: z.number().int().positive() })
   .strict();
-/** Cancel (`M08-51`): the reason is mandatory, the state terminal. */
+/** Cancel: the reason is mandatory, the state terminal. */
 export const cancelProjectSchema = actSchema
   .extend({
     reason: cancelReasonSchema,
@@ -125,8 +125,8 @@ export const cancelProjectSchema = actSchema
   .strict();
 
 /**
- * *Mark won* (`M07-62`): the final value and the expected install date the PRD names, and the
- * project manager (ruling 2026-11-10). The project is created in the same act (`M08-02`).
+ * *Mark won*: the final value and the expected install date, and the
+ * project manager (ruling 2026-11-10). The project is created in the same act.
  */
 export const markWonSchema = actSchema
   .extend({

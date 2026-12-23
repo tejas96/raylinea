@@ -22,7 +22,7 @@ import {
 } from './vocabulary';
 
 /**
- * Lead Detail (`SCR-M02-04`, `M02-32`) as both screens draw it: the header, which of the five
+ * Lead Detail as both screens draw it: the header, which of the five
  * actions and the state acts the lead's standing offers, the qualify card, the contacts, the open
  * tasks and the six sections. Pure — the lead read comes in as facts, the clock as an epoch.
  */
@@ -90,14 +90,14 @@ export interface LeadTaskFacts {
   readonly id: string;
   readonly kind: string;
   readonly title: string | null;
-  /** What raised it — a customer's answer words its task (`M06-55`); absent on an older read. */
+  /** What raised it — a customer's answer words its task; absent on an older read. */
   readonly provenance?: string;
   readonly status: TaskStatus;
   readonly dueAt: string;
   readonly assignee: LeadMember;
 }
 
-/** The header's chips beside the name: the parked state and the failed tries (`M02-43`, `M02-51`). */
+/** The header's chips beside the name: the parked state and the failed tries. */
 export interface LeadHeaderMarks {
   readonly state: LeadLifecycleState | null;
   /** The day a snoozed lead wakes — "Snoozed till …"; null for any other state. */
@@ -109,9 +109,9 @@ export interface LeadHeaderMarks {
 /** Which acts the lead's standing offers now — the same rules the server holds (`lifecycle*.ts`). */
 export interface LeadActsView {
   readonly stateActs: readonly LeadStateAct[];
-  /** From `new` or `contacted`, on a lead not closed (`M02-45`). */
+  /** From `new` or `contacted`, on a lead not closed. */
   readonly markQualified: boolean;
-  /** From any stage before Won, on a lead not closed — the deal becomes a project (`M07-62`). */
+  /** From any stage before Won, on a lead not closed — the deal becomes a project. */
   readonly markWon: boolean;
   /** A first booking, the no-show reschedule of the one booked, or none while the lead is closed. */
   readonly visit: 'book' | 'reschedule' | 'closed';
@@ -125,14 +125,14 @@ export interface LeadContactView {
   readonly name: string | null;
   readonly phoneE164: string;
   readonly role: { readonly seed: ContactRoleSeed | null; readonly text: string | null } | null;
-  /** Exactly one of the customer and their contacts is primary (`M02-34`). */
+  /** Exactly one of the customer and their contacts is primary. */
   readonly primary: boolean;
-  /** Whether a call to this number is offered (`M02-37`, `M02-44`). */
+  /** Whether a call to this number is offered. */
   readonly dial: boolean;
 }
 
 export interface LeadTaskView extends LeadTaskFacts {
-  /** Derived from the due moment, never stored (`M07-05`). */
+  /** Derived from the due moment, never stored. */
   readonly overdue: boolean;
 }
 
@@ -158,7 +158,7 @@ export interface LeadDetailMoment {
   readonly doneHere: readonly LeadTaskFacts[];
 }
 
-/** The lead's value as the hero shows it (`M02-38`): its tier kept, provisional as the server says. */
+/** The lead's value as the hero shows it: its tier kept, provisional as the server says. */
 export interface LeadValueShown {
   readonly text: string;
   readonly tier: ProvenanceTier;
@@ -189,7 +189,7 @@ export function dialOfferOf(facts: LeadDetailFacts): DialOffer {
 
 /**
  * The state acts by where the lead stands: a closed lead only reopens; a parked one also wakes or
- * reopens. A won lead is a project (`M07-62`): no close reaches it, so it offers neither disqualify
+ * reopens. A won lead is a project: no close reaches it, so it offers neither disqualify
  * nor junk (`lifecycle-close.ts` refuses both with `not_open`).
  */
 export function leadStateActsOf(

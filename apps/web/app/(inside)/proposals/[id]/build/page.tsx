@@ -1,7 +1,7 @@
 import { ProposalBuilderScreen } from '../../../../../features/proposal-builder';
 
 /**
- * Route entry for /proposals/<id>/build — routing only (`SCR-M06-02`…`SCR-M06-13`). A focus screen:
+ * Route entry for /proposals/<id>/build — routing only. A focus screen:
  * the inside layout draws it with no shell. The step in view rides `?step=`, read by the screen.
  */
 export default async function ProposalBuildPage({ params }: { params: Promise<{ id: string }> }) {

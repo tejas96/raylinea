@@ -15,7 +15,7 @@ const PLANES = [
 ];
 
 /**
- * The point a pin's planes are asked and kept at (`T-M05-004`): a hundredth of a degree, about a
+ * The point a pin's planes are asked and kept at: a hundredth of a degree, about a
  * kilometre. The exact pin is never sent for them.
  */
 export function planePlaceOf(pin: Coordinate): Coordinate {

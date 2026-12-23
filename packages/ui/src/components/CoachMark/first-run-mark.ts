@@ -13,7 +13,7 @@ export interface FirstRunMarkWords {
 }
 
 /**
- * One first-run mark's props, the same on both platforms (`M01-16`): ONE mark at a time, never a
+ * One first-run mark's props, the same on both platforms: ONE mark at a time, never a
  * carousel; a run of one shows no counter — "1 of 1" says nothing; Next passes this mark and the
  * last one has none, so its forward button closes the run; Got it passes every mark. Each app adds
  * only where the mark points and where it sits.

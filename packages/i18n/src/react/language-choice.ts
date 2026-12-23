@@ -18,7 +18,7 @@ const NAMES = Object.fromEntries(
 
 /**
  * The language control's facts for the mount: a signed-out person switches language before anyone
- * signs in (`SCR-M01-01` decision 5), and the choice moves the mount at once (`F3-04`).
+ * signs in, and the choice moves the mount at once.
  */
 export function useLanguageChoice(): LanguageChoice {
   const { locale, setLocale, t } = useI18n();

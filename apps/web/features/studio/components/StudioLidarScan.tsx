@@ -25,7 +25,7 @@ import {
   scanUniformsOf,
 } from './lidar-scan-look';
 
-/** What LiDAR's scan shows (`T-M05-002g`). */
+/** What LiDAR's scan shows. */
 export interface LidarScanShown {
   readonly mesh: LidarMesh;
   /** The straight-down photo it wears; `null` until it is in. */
@@ -101,7 +101,7 @@ function usePhoto(photo: SkyPicturePiece | null): Texture | null {
 }
 
 /**
- * LiDAR's scan in the studio's 3D view (`T-M05-002`, the LiDAR board): Google's height map as one
+ * LiDAR's scan in the studio's 3D view (the LiDAR board): Google's height map as one
  * lit mesh wearing the straight-down photo, a little see-through over the photo laid dim on the
  * ground, Heights in the key's colours, real shadows from the studio's own sun, on the dark stage,
  * and left out under the drawn roofs so the studio's own model stands clean among the scanned
@@ -117,7 +117,7 @@ export function StudioLidarScan({
   palette: ThemePalette;
   /** A little see-through over the dim photo; solid on a device that cannot keep up (L9). */
   seeThrough: boolean;
-  /** Where the scan casts no shadow: each found thing a person turned to cast none (`T-M05-003`). */
+  /** Where the scan casts no shadow: each found thing a person turned to cast none. */
   shadeCuts: readonly LidarCut[];
 }) {
   const invalidate = useThree((three) => three.invalidate);

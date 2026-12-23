@@ -3,7 +3,7 @@ import { Button } from '../Button/Button';
 import { MEMBER_ACT_LOOK } from './MemberCard.logic';
 import type { MemberActProps } from './MemberCard.types';
 
-/** A row's one act (`SCR-M01-12`), at `sm`: a row's end and the table's last cell. */
+/** A row's one act, at `sm`: a row's end and the table's last cell. */
 export function MemberAct({
   act,
   label,

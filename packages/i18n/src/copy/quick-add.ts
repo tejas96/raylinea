@@ -1,5 +1,5 @@
 /**
- * Quick add's words (`SCR-M02-01`, `M02-01`…`M02-16`): the four fields and Save, the line the live
+ * Quick add's words: the four fields and Save, the line the live
  * number check says under the phone, the refusal a number that cannot be one meets, a save that
  * came back undone, the referral's chip, and the toast a finished capture leaves — each chosen by
  * the facts `packages/domain`'s quick-add view decides.

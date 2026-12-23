@@ -2,7 +2,7 @@ import type { StudioScreen } from '@raylinea/data/react';
 import { arrowKeys } from './use-map-keys';
 
 /**
- * An arrow key in the Wiring step wherever the focus is (`T-M05-006`, case 66): the thing in hand steps as
+ * An arrow key in the Wiring step wherever the focus is (case 66): the thing in hand steps as
  * soon as *Move* opens, and with a string's card open the next string, or the one before, comes in hand.
  * With the focus on the map itself the arrows are the map's (`useMapKeys`), which moves a thing in hand too.
  */

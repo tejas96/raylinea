@@ -4,8 +4,8 @@ import { HEADER_ROW_SCAN, type ImportSheet } from './sheet';
 import { importTextKey } from './text';
 
 /**
- * The guess that places a sheet's headers on an import's fields in any launch language (§M01.4
- * localisation notes, `M02-18`). The header words are matching data no surface renders, so each
+ * The guess that places a sheet's headers on an import's fields in any launch language.
+ * The header words are matching data no surface renders, so each
  * import keeps its own list beside its fields and never in `packages/i18n`; the file's own header
  * text is data and is handed back untouched.
  */

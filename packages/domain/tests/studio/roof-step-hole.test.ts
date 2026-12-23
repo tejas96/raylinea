@@ -5,7 +5,7 @@ import { box, designOf, p, SHED, TERRACE } from './roof-meet-support';
 import { draw, KERNEL, run, saidOf } from './roof-step-support';
 
 /**
- * A roof made a hole fits the roof it is cut in (`T-M05-002`, part e, E015): along that roof's
+ * A roof made a hole fits the roof it is cut in: along that roof's
  * edge it is a notch in its outline, said once; at a corner alone it moves clear; inside it stays.
  */
 const HOUSE = designOf(TERRACE, SHED);

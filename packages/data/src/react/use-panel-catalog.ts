@@ -18,7 +18,7 @@ import { useSettled } from './use-settled';
 import { useTenantId } from './use-tenant-id';
 
 /**
- * The company's panels as the Panels step picks from them (`T-M05-004`): those the customer's
+ * The company's panels as the Panels step picks from them: those the customer's
  * incentive asks for first, then the preferred ones, then the rest, narrowed by the picker's filter;
  * read a page at a time, so a catalog of hundreds opens as one of ten.
  */

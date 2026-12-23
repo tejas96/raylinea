@@ -6,7 +6,7 @@ import { type PanelAt, panelKey } from './wiring-runs';
 import { HAIR_M, SAME_WAY_DEG, turnBetween, type WiringSite, wayOfPanel } from './wiring-site';
 
 /**
- * The panels of a roof as the wiring maker reads them (`T-M05-006`): which of them may share a string,
+ * The panels of a roof as the wiring maker reads them: which of them may share a string,
  * and in what order a string walks them, so no cable makes a long jump.
  */
 

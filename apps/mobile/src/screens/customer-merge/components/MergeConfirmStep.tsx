@@ -12,7 +12,7 @@ import { View } from 'react-native';
 import { styles } from '../styles';
 
 /**
- * The confirm step on the phone (`M02-63`): read once before the merge — who stays and who merges
+ * The confirm step on the phone: read once before the merge — who stays and who merges
  * in, what moves, what the other record becomes, no money, and the choices made.
  */
 export function MergeConfirmStep({ view }: { view: MergeView }) {

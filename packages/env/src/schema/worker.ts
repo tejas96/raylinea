@@ -19,15 +19,15 @@ export const workerEnvSchema = z.object({
   DATABASE_ADMIN_URL: adminDatabaseUrlSchema,
 
   /*
-   * REDIS_URL is GONE from the worker (ADR-0025, Track 7). It existed for BullMQ; orchestration
+   * REDIS_URL is GONE from the worker (Track 7). It existed for BullMQ; orchestration
    * is Temporal now, which has its own PostgreSQL. `redisUrlSchema` stays in fragments.ts and
-   * Redis stays in the product — docs/engineering/08 §7 needs it for rate limiting and SSE
+   * Redis stays in the product — it is needed for rate limiting and SSE
    * fan-out — but those are API concerns, and a variable this process never reads is a
    * required setting nobody can explain.
    */
 
   /*
-   * Temporal (ADR-0025). REQUIRED, unlike REDIS_URL: a worker with no orchestrator is not
+   * Temporal. REQUIRED, unlike REDIS_URL: a worker with no orchestrator is not
    * "idle", it is a machine that will never do the work it was started for — and it would say
    * nothing about it. Failing at boot with the key named is the whole point of this file.
    */

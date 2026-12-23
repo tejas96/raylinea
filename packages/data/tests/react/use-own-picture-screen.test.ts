@@ -10,7 +10,7 @@ import { aDesign, designId, mountedOver, origin } from './studio-origin';
 import { aPlan } from './studio-picture-origin';
 
 /**
- * A plan laid under the design, through the real client (`T-M05-002d`): picked, put down, hidden,
+ * A plan laid under the design, through the real client: picked, put down, hidden,
  * paged and re-sized, each act one save of the whole document.
  */
 const PLAN_ID = '01a50000-0000-7000-8000-0000000000b1';

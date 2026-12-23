@@ -6,7 +6,7 @@ import { compassWord } from './studio-sheet';
 type T = Translator['t'];
 
 /**
- * The stairs (`T-M05-002`, part e, E119–E122, board 7): the bar's lines and its Place, the mark's
+ * The stairs: the bar's lines and its Place, the mark's
  * name, the tag a drag shows, and the stair room's Stairs row.
  */
 const STAIRS = {

@@ -17,7 +17,7 @@ import { useState } from 'react';
 import type { RoofsPanelMoves, RoofsPanelView } from './roofs-panel-view';
 
 /**
- * The pencil, Roofs and the material picker (`T-M05-002`, part e): what is open is domain's small
+ * The pencil, Roofs and the material picker: what is open is domain's small
  * state machine; this holds it and joins it to the roof step and the roof's sheet. The pencil only
  * draws; Roofs has its own button.
  */

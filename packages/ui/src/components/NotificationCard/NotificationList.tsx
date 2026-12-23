@@ -5,7 +5,7 @@ import { notificationRowKey, useOpenGroups } from './NotificationCard.logic';
 import type { NotificationListProps, NotificationListRow } from './NotificationCard.types';
 import { NotificationGroup } from './NotificationGroup';
 
-/** The centre's list: each day and its rows, then Show older or the horizon (`F6-19`). */
+/** The centre's list: each day and its rows, then Show older or the horizon. */
 export function NotificationList<T extends { id: string }>({
   days,
   onOpen,

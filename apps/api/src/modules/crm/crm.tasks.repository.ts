@@ -39,7 +39,7 @@ export type TaskActOutcome =
   | { readonly outcome: 'day-past' };
 
 /**
- * Follow-up tasks on a lead (`M07-05`) on the runtime pool. A task goes to the
+ * Follow-up tasks on a lead on the runtime pool. A task goes to the
  * lead's owner unless a person is named, and only to an active member; a task is closed by
  * whoever holds it or may work its lead, and a cancelled one is history, never reopened.
  */
@@ -83,7 +83,7 @@ export class CrmTasksRepository {
     });
   }
 
-  /** Done (`M07-05`): the lead's timeline records it; a task already done answers as it stands. */
+  /** Done: the lead's timeline records it; a task already done answers as it stands. */
   async done(
     reader: LeadReader,
     taskId: string,
@@ -120,7 +120,7 @@ export class CrmTasksRepository {
   }
 
   /**
-   * Move (`M07-05`): an open task takes its new due moment, and overdue follows it at once; the
+   * Move: an open task takes its new due moment, and overdue follows it at once; the
    * same moment again writes nothing, and no timeline entry is written — it is the person's plan.
    */
   async move(
@@ -136,7 +136,7 @@ export class CrmTasksRepository {
         .set({ dueAt })
         .where(and(eq(task.tenantId, reader.tenantId), eq(task.id, taskId)));
     };
-    // Due today or later on the company's clock, as a new task is (`F1-10`).
+    // Due today or later on the company's clock, as a new task is.
     const dayPast = (held: HeldTask) =>
       localDate(dueAt.getTime(), held.timeZone) < localDate(now, held.timeZone);
     return this.closeOrOpen(reader, taskId, moveOpen, 'open', dayPast);
@@ -290,7 +290,7 @@ function taskRefusalOf(
   act: Act,
 ): TaskCreateOutcome | null {
   if (isClosed(target.lifecycle)) return { outcome: 'lead-closed' };
-  // Due today or later on the company's clock, as the sheet offers (`F1-10`).
+  // Due today or later on the company's clock, as the sheet offers.
   if (localDate(input.dueAt.getTime(), target.timeZone) < todayOf(target, act)) {
     return { outcome: 'day-past' };
   }

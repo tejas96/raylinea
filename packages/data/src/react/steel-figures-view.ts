@@ -1,7 +1,7 @@
 import type { SteelShown } from './steel-sizes-view';
 
 /**
- * A steel's figures on the Structure step's card (`T-M05-005`), its tiles and the card that changes it: its section, kilos, legs and — for a frame lying on its roof, which has
+ * A steel's figures on the Structure step's card, its tiles and the card that changes it: its section, kilos, legs and — for a frame lying on its roof, which has
  * no legs — its rails; whether they are still worked out, and whether the maker could not make it.
  */
 export interface SteelTileFigures {

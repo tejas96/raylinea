@@ -129,7 +129,7 @@ export interface Held {
   readonly reveal: RefObject<FocusHandle | null>;
 }
 
-/** How long a project's due part has waited (`M11-54`); only the money reason counts days. */
+/** How long a project's due part has waited; only the money reason counts days. */
 function dueDaysOf(row: TodoRow, today: string, words: ProjectBoardWords): TranslatedText | null {
   const due = row.card.money?.duePart ?? null;
   return row.kind === 'money_due' && due !== null ? words.days(daysFrom(due.dueOn, today)) : null;

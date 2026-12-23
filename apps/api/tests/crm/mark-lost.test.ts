@@ -27,8 +27,8 @@ import {
 } from './support';
 
 /**
- * Mark lost on the wire (`M07-63`, `M02-54`): one of the seven reasons closes the lead, its open
- * tasks are cancelled and the close is audited (`F2-22`); a postponed loss needs a day ahead and
+ * Mark lost on the wire: one of the seven reasons closes the lead, its open
+ * tasks are cancelled and the close is audited; a postponed loss needs a day ahead and
  * comes back on it; a won deal, a preset without the close grant, another company's lead and a
  * halted company are refused.
  */

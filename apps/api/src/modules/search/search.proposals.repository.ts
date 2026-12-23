@@ -20,7 +20,7 @@ function numbersAsked(asked: AskedQuery): readonly number[] {
 }
 
 /**
- * Proposals (`F6-20`, `F6-22`), on the leads the reader's scope reaches — a proposal follows its
+ * Proposals, on the leads the reader's scope reaches — a proposal follows its
  * lead's visibility. Found by its customer's name, number or city, by its own number, and by the
  * words people still type for a priced offer, which domain's `asksForProposals` reads as a query
  * alias and nothing shows: alone they find every one the reader reaches; beside other words,

@@ -34,7 +34,7 @@ interface OptionCardProps {
 
 /**
  * The title's line box: the web half sets it at the face's own `normal` line (19 at 15 px), not the
- * body role's 23.3, so a one-line card is the board's 70 tall (`SCR-M01-13` m-default, D214). The
+ * body role's 23.3, so a one-line card is the board's 70 tall. The
  * nearest token line is the small body's; a script that needs more takes its floor.
  */
 const TITLE_LINE = theme.type.roles['body-sm'].lineHeight;
@@ -301,7 +301,7 @@ export function OptionCard({
       disabled={inert}
       /* WHICH PLAN THE CUSTOMER CHOSE, SAID RATHER THAN RINGED. The web half is `role="radio"`
          plus `aria-checked`; the ink outline and the filled dot are the sighted channel and this
-         is the spoken one (F7-12).
+         is the spoken one.
          NO `accessibilityLabel`: the web `<button>` carries no `aria-label`, so it announces the
          title, the current pill, the price, the description and the reason. An explicit label
          here would REPLACE all of that with the title — which is how the sentence below came to

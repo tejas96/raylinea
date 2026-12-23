@@ -24,7 +24,7 @@ export interface ChecklistModel {
 
 /**
  * **Grouping, not change-detection.** Each phase heading exists exactly once because it is drawn
- * from a group — a phase cannot appear twice ten rows apart, which is what makes `MS11-30`
+ * from a group — a phase cannot appear twice ten rows apart, which is what makes the rule
  * structurally impossible rather than merely discouraged. Order is the `phases` order when given,
  * first appearance otherwise.
  *

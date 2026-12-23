@@ -2,7 +2,7 @@ import type { ScreenPoint } from '@raylinea/domain';
 import type { SteelSizeMark, WorldPoint } from './steel-sizes-view';
 
 /**
- * Which sizes the eye sees (`T-M05-005`): mark by mark, or a table at a time — how far off it stands
+ * Which sizes the eye sees: mark by mark, or a table at a time — how far off it stands
  * and its longest size first, so of a big site only the tables near enough to open are read size by size.
  */
 

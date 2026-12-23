@@ -190,7 +190,7 @@ export function ReorderRow({
     </View>
   );
   return (
-    /* A row is one tile (`F7-49`): `tileSurface` draws its flat rest, and the flash animates its
+    /* A row is one tile: `tileSurface` draws its flat rest, and the flash animates its
        fill from the tile's grey — the web half's `.hg-reorder-row` on `Ground.css`'s tiles list. */
     <Animated.View
       style={[

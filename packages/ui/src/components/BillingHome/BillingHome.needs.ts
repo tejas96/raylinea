@@ -119,8 +119,8 @@ export function needsOf(input: BillingInput, home: BillingHome): BillingNeedsVie
 }
 
 /**
- * Frame 16: the plan a downgrade or a cycle switch moves to and when, and `Keep <plan> instead`
- * (`M12-49`, `M12-12`). Nothing changes until then, so nothing here is an amount.
+ * Frame 16: the plan a downgrade or a cycle switch moves to and when, and `Keep <plan> instead`.
+ * Nothing changes until then, so nothing here is an amount.
  */
 function scheduledOf(input: BillingInput, home: BillingHome): BillingNeedsView | null {
   const change = home.scheduledChange;
@@ -149,7 +149,7 @@ function scheduledOf(input: BillingInput, home: BillingHome): BillingNeedsView |
   };
 }
 
-/** The amount's working: what it is for, then the price with its tax once registered (`F1-29`). */
+/** The amount's working: what it is for, then the price with its tax once registered. */
 export function workingOf(
   input: BillingInput,
   home: BillingHome,
@@ -204,7 +204,7 @@ function amountRow(
   return { key, title, chip, figure: figure(amount), line: null };
 }
 
-/** The window's last calendar day: the moment it closes is the next day's start (`M12-47`). */
+/** The window's last calendar day: the moment it closes is the next day's start. */
 function lastDayOf(closesAt: string): string {
   return new Date(Date.parse(closesAt) - 1).toISOString();
 }

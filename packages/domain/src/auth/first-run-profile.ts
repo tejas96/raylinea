@@ -1,8 +1,8 @@
 /**
- * First-Run Profile's flow (`SCR-M01-09`, `M01-14`), decided once for both platforms (Law 11): the
+ * First-Run Profile's flow, decided once for both platforms (Law 11): the
  * name the inviter typed, an optional photo, and one act that saves the name, then the photo. The
  * photo is judged by the file rule the api stores it under, so the screen refuses only what the
- * api would. Profile & preferences' *Edit name* editor (`SCR-M01-11`) runs the same flow from the
+ * api would. Profile & preferences' *Edit name* editor runs the same flow from the
  * person's saved name and photo (`profileEditorStart`).
  */
 import { FILE_SUBJECT_RULES, judgeFileDeclaration } from '../files/rules';

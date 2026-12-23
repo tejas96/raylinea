@@ -1,7 +1,7 @@
 import { colors } from '@raylinea/ui';
 import { StyleSheet } from 'react-native';
 
-/* Proposal defaults is a focus screen (`T-M01-030`): it fills the window on the page's ground. */
+/* Proposal defaults is a focus screen: it fills the window on the page's ground. */
 export const styles = StyleSheet.create({
   screen: {
     flex: 1,

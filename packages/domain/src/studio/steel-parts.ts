@@ -1,5 +1,5 @@
 /**
- * What Parts names (`T-M05-005`): every part of the steel a yard, a workshop or a site buys, each in
+ * What Parts names: every part of the steel a yard, a workshop or a site buys, each in
  * the group it is read under. A part stands as one line for each size it comes in. The civil group's
  * quantities are priced in the Result step, never here.
  */

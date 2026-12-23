@@ -5,7 +5,7 @@ import { type PanelsMove, panelsPlaced } from './panel-places';
 import type { StudioPanels } from './panels';
 
 /**
- * Panels follow their roof (`T-M05-004`). A roof moved or turned whole takes its rows, its areas and
+ * Panels follow their roof. A roof moved or turned whole takes its rows, its areas and
  * its safety items with it; a roof that grows with its picture stretches where they stand and leaves
  * each panel its size. A roof reshaped, joined with one just drawn, or given a new height leaves them
  * where they are. What names a roof or a panel model that is gone is dropped by the next change

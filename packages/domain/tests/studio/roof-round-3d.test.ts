@@ -7,7 +7,7 @@ import { roofSceneOf } from '../../src/studio/roof-scene-build';
 import { roofArea } from '../../src/studio/roof-shape';
 import { designOf, FACTS, p, roofOf } from './roof-meet-support';
 
-/** Round roofs in 3D (`T-M05-002`, the pencil plan's part 5): a cone reads as one, and a dome. */
+/** Round roofs in 3D (the pencil plan's part 5): a cone reads as one, and a dome. */
 
 const circle = (taps: number, radius = 5) =>
   Array.from({ length: taps }, (_, i) => {

@@ -9,7 +9,7 @@ import { TokenService } from './token.service';
 
 /**
  * The `SessionResolver` port, implemented: the token is verified, its session must still be
- * live, and its membership claim is compared to the row (`M01-07`, `F2-17`) — a token is never
+ * live, and its membership claim is compared to the row — a token is never
  * trusted for its remaining life. Three primary-key reads per request, on the admin pool because
  * the session and the account are platform tables no tenant role reaches.
  */

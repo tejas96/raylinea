@@ -1,5 +1,5 @@
 /**
- * The invite landing's flow (`SCR-M01-08`, `M01-13`), decided once for both platforms (Law 11):
+ * The invite landing's flow, decided once for both platforms (Law 11):
  * the read of the link, the code sent on arrival, the one act that joins, the decline a wrong
  * person confirms, and the ask an expired invite offers. Every code event is the door's own
  * (`loginReducer`), so the gap, the caps, the lock and the wrong tries are the front door's, never

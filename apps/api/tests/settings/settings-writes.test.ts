@@ -17,7 +17,7 @@ import {
 import { entriesOf, publishIndiaPack, settingsServicesOf } from './support';
 
 /**
- * The settings writes against REAL state (`M01-25`, `M01-31`, `M01-50`, `M01-59`, `F2-22`): a
+ * The settings writes against REAL state: a
  * malformed registration is refused with the market's format sentence in the reader's language
  * and nothing lands; a brand colour is never refused and comes back with its shades; the
  * calendar and the registrations are replaced whole; the profile lands on both its rows in one

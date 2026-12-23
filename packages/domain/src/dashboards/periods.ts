@@ -3,7 +3,7 @@ import { type Month, monthOf, monthShifted } from '../format/month';
 import { calendarDayAfter, localDate, localInstant, localMinutes } from '../format/zone';
 import { WIN_RATE_WINDOW_DAYS } from './win-rate';
 
-/** The win-rate window's start (`M13-23`): the company's midnight, `WIN_RATE_WINDOW_DAYS` days back. */
+/** The win-rate window's start: the company's midnight, `WIN_RATE_WINDOW_DAYS` days back. */
 export function winRateWindowStart(now: number, timeZone: string): number {
   return localInstant(
     calendarDayAfter(localDate(now, timeZone), -WIN_RATE_WINDOW_DAYS),
@@ -12,7 +12,7 @@ export function winRateWindowStart(now: number, timeZone: string): number {
   );
 }
 
-/** When, on the first of a month, the summary of the month just ended is written (`M13-21`). */
+/** When, on the first of a month, the summary of the month just ended is written. */
 export const SUMMARY_TIME: ClockTime = clockTime('09:00');
 
 /**

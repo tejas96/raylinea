@@ -77,7 +77,7 @@ export interface ProjectDetailWords {
   readonly docsCaption: TranslatedText;
   readonly otherFiles: TranslatedText;
   readonly addFile: TranslatedText;
-  /** The activity card's entries, in the words the lead's timeline uses (`M08-17`: one timeline). */
+  /** The activity card's entries, in the words the lead's timeline uses (one timeline). */
   readonly stream: ActivityStreamWords;
   /** The activity's day headings and its count noun, as the stream groups its entries. */
   readonly streamFrame: {
@@ -131,17 +131,17 @@ export interface ProjectFilePlace {
 export type ProjectMenuAct = 'date' | 'manager' | 'access' | 'moveBack' | 'cancel';
 
 /**
- * One project (`SCR-M08-02`, `03`, the picked design): the hero — the stage, its days figure and the
+ * One project (`03`, the picked design): the hero — the stage, its days figure and the
  * one next step with its act — the wait, the journey with dates (never a % bar), the documents, the
  * other files and the latest activity; wide, the deal's facts beside them. Or the checklist's own
  * screen: the row that moves the stage, every row, and the other files. An act the reader may not do
- * is not drawn (`M08-18`); everything drawn says what it reads.
+ * is not drawn; everything drawn says what it reads.
  */
 export interface ProjectDetailProps {
   readonly project: ProjectDetailFacts;
   readonly view: ProjectDetailView;
   readonly words: ProjectDetailWords & ProjectWaitWords;
-  /** The project page with the rows still waiting, or the checklist's own screen (`SCR-M08-03`). */
+  /** The project page with the rows still waiting, or the checklist's own screen. */
   readonly documents: 'waiting' | 'all';
   /** The Money card (`MoneyCard`) under the wait, or null where the reader sees no money. */
   readonly money: ReactNode;

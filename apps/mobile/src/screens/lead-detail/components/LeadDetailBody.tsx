@@ -12,7 +12,7 @@ import {
 import type { LeadDetailMoves } from '../hooks/use-lead-detail-moves';
 
 /**
- * The lead as the rep works it on a call (`M02-32`): the hero with its stage, owner and value, the
+ * The lead as the rep works it on a call: the hero with its stage, owner and value, the
  * five actions in thumb reach with Call biggest, the state acts, the six questions inline, then
  * the contacts and the six sections — Proposals among them, where a proposal is started, continued
  * or withdrawn. The large title names the lead, so the hero does not.
@@ -28,9 +28,9 @@ export function LeadDetailBody({
   screen: LeadDetailScreen;
   shown: LeadDetailShown;
   moves: LeadDetailMoves;
-  /** The Proposals section's five states (`T-M06-001`); `null` on an api built before proposals. */
+  /** The Proposals section's five states; `null` on an api built before proposals. */
   proposals: LeadProposalsPanel | null;
-  /** The Designs section: the lead's design cards (`T-M05-001`). */
+  /** The Designs section: the lead's design cards. */
   designs: LeadDesignsPanel;
   /** *Create design*; `null` for a reader without the design grant. */
   dockDesign: LeadDesignsPanel | null;

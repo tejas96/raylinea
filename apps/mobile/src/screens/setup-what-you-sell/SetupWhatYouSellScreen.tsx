@@ -5,7 +5,7 @@ import { SetupWhatYouSell } from '@raylinea/ui';
 import { InsetDoor } from '../shared/InsetDoor';
 
 /**
- * The second setup step on the phone (`SCR-M01-04`, `M01-23`), mounted for an owner whose company
+ * The second setup step on the phone, mounted for an owner whose company
  * still owes it. The answers, the refusal and the way on are `useSetupWhatYouSell`'s, and every
  * word is `setupWhatYouSellWords`'. This composes.
  */

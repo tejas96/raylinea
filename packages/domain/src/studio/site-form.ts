@@ -12,7 +12,7 @@ import { operatorAfterArea, type StudioSite } from './site';
 import { type DesignMount, SITE_NAME_MAX } from './vocabulary';
 
 /**
- * Site details as a person fills them (`T-M05-001`): one form, decided here once for the web and
+ * Site details as a person fills them: one form, decided here once for the web and
  * the phone. The reducer owns every decision — what a found place fills, what a moved pin keeps,
  * what a changed state does to the operator; the hook that runs it owns the searches and the save.
  */

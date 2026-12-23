@@ -27,7 +27,7 @@ import { teamWorkerRegistration } from './modules/team/team.public';
 import { usageWorkerRegistration } from './modules/usage/usage.public';
 
 /**
- * Orchestration wiring — TEMPORAL (ADR-0025).
+ * Orchestration wiring — TEMPORAL.
  *
  * This module used to register a BullMQ root connection. It was replaced, not extended: a
  * queue delivers one independent unit of work, and every multi-step property this product
@@ -36,7 +36,7 @@ import { usageWorkerRegistration } from './modules/usage/usage.public';
  * hand in thirteen modules.
  *
  * `REDIS_URL` IS gone from THIS app — it existed only for BullMQ. Redis itself stays in the
- * product (docs/engineering/08 §7: rate limiting and SSE fan-out), but those are API
+ * product (rate limiting and SSE fan-out), but those are API
  * concerns, and a required variable this process never reads is a setting nobody can explain.
  *
  * Workflows and activities land per business area under `src/modules/<area>/`. A module never

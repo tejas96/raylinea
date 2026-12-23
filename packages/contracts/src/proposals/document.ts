@@ -13,17 +13,17 @@ import {
 import { basisLineSchema, proposalPageSchema, supplyPhaseSchema } from './vocabulary';
 
 /*
- * The proposal document's one value set (`M06-50`, `F5-38`, `T-M06-015`): what the builder's stage,
+ * The proposal document's one value set: what the builder's stage,
  * the preview, the document screen, the PDF's print page and the customer's link all draw their
  * pages from — so they cannot differ. A draft's is assembled live; a version's is its frozen
  * snapshot. Our cost and the margin are never in it for a reader who may not see cost, and never
- * in a version's (`M06-09`).
+ * in a version's.
  */
 
-/** The site's region and district (`M06-09`) — shared with the studio's site, so its home is `common.ts`. */
+/** The site's region and district — shared with the studio's site, so its home is `common.ts`. */
 export { type AreaRefWire, areaRefSchema } from '../common';
 
-/** What the proposal reads of its lead and customer (`T-M06-032`) — the lead's own facts, never a copy. */
+/** What the proposal reads of its lead and customer — the lead's own facts, never a copy. */
 export const proposalDealSchema = z.object({
   segment: dealSegmentSchema.nullable(),
   area: areaRefSchema.nullable(),
@@ -32,7 +32,7 @@ export const proposalDealSchema = z.object({
   supplyPhase: supplyPhaseSchema.nullable(),
   monthlyBill: nonNegativeAmountSchema.nullable(),
   clientName: z.string().nullable(),
-  /** Whether the customer's number passes the market pack's phone format (`M06-57`). */
+  /** Whether the customer's number passes the market pack's phone format. */
   clientPhoneValid: z.boolean(),
 });
 export type ProposalDealWire = z.infer<typeof proposalDealSchema>;
@@ -45,7 +45,7 @@ const bankDetailsSchema = z.object({
 });
 
 /**
- * The company's facts as the document prints them (`M06-07`, `M06-17`): read live until Generate,
+ * The company's facts as the document prints them: read live until Generate,
  * frozen with the version. A fact the company has not given is `null` and its block is left out —
  * no placeholder ever prints. A picture travels as a short-lived address.
  */
@@ -62,13 +62,13 @@ export const proposalCompanySchema = z.object({
   /** `null` where the company has none, or this proposal does not print them. */
   bankDetails: bankDetailsSchema.nullable(),
   brandColour: hexColourSchema.nullable(),
-  /** The shades derived from the colour on this read (`F7-07`) — never a raw colour that fails contrast. */
+  /** The shades derived from the colour on this read — never a raw colour that fails contrast. */
   shades: compliantShadesSchema.nullable(),
 });
 export type ProposalCompanyWire = z.infer<typeof proposalCompanySchema>;
 
 const documentShape = {
-  /** `PRP-0042`; `null` until the first Generate assigns it (`M06-44`). */
+  /** `PRP-0042`; `null` until the first Generate assigns it. */
   number: z.string().nullable(),
   /** `null` for a draft's live assembly. */
   version: z.number().int().positive().nullable(),
@@ -84,14 +84,14 @@ const documentShape = {
   emi: proposalEmiSchema.nullable(),
   /** The pages this document prints, in order (`pagesPrinted`). */
   pages: z.array(proposalPageSchema),
-  /** The line that names the document's basis (`F8-20`, `F8-22`); the words are the catalog's. */
+  /** The line that names the document's basis; the words are the catalog's. */
   basisLine: basisLineSchema.nullable(),
   /**
-   * The days the terms state (`M06-15`), decided by the server where the terms were filled; `null`
+   * The days the terms state, decided by the server where the terms were filled; `null`
    * for a company's own words, which state their own validity. Frozen in a version at Generate.
    */
   validityDays: z.number().int().positive().nullable(),
-  /** The customer's language, else the company's default (`T-M06-017`). */
+  /** The customer's language, else the company's default. */
   language: uiLanguageResponseSchema,
   /** The cover's "Prepared by"; `userId` is absent on the customer's side. */
   preparedBy: z.object({

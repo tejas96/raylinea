@@ -33,7 +33,7 @@ interface NotificationSheetProps {
 }
 
 /**
- * The notification centre on the phone (`SCR-SHELL-03`): a sheet at 92% over the shell, its filter
+ * The notification centre on the phone: a sheet at 92% over the shell, its filter
  * bar pinned under the title while the list scrolls (brief decision 10). It is mounted only while
  * open, so the list is read only when someone looks; the bell's count is read apart.
  */
@@ -93,7 +93,7 @@ export function NotificationSheet({ onClose, onGoToLeads }: NotificationSheetPro
             days={centreListWords(t, centre.view.days, format)}
             onOpen={async (item) => {
               if (!(await centre.markRead(item))) say(centreActToast(t, { kind: 'read-failed' }));
-              // A notification points at its record (`F6-02`): open it where it has a screen.
+              // A notification points at its record: open it where it has a screen.
               const address = centre.addressOf(item);
               if (address === null) return;
               onClose();

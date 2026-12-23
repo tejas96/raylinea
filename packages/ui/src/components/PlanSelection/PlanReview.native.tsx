@@ -19,8 +19,8 @@ import type { PlanReviewProps, PlanReviewRow, PlanReviewSection } from './PlanSe
 import type { PlanSelectionWords } from './PlanSelection.words';
 
 /**
- * The review on the phone (decision 6): the sheet that rises from the act, the consent surface
- * (`M12-49`). While the act's answer is out its button shows `loading` and nothing else acts.
+ * The review on the phone (decision 6): the sheet that rises from the act, the consent surface.
+ * While the act's answer is out its button shows `loading` and nothing else acts.
  */
 export function PlanReview({ open, view, words, acting, onClose, onConfirm }: PlanReviewProps) {
   const act = view?.act ?? null;

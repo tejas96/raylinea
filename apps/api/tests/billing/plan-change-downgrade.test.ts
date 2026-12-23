@@ -7,10 +7,10 @@ import { ConversionHarness } from './conversion-harness';
 import { midCycle, PlanScreen, planChangeBoundaryOf } from './plan-change-bench';
 
 /**
- * A downgrade over HTTP (`M12-49`): the review shows what the lower plan blocks from real usage,
+ * A downgrade over HTTP: the review shows what the lower plan blocks from real usage,
  * the confirm schedules it for the paid period's end and stops the mandate debiting the old
  * amount, Billing shows it, and the billing timers move the plan at the boundary — reading and
- * exporting never stop (`BM-32`).
+ * exporting never stop.
  */
 
 const skip = skipWithoutDatabase(
@@ -24,7 +24,7 @@ const OVER_STARTER_GB = 12;
 const TODAY = new Date().toISOString().slice(0, 10);
 const A_MINUTE = 60_000;
 
-describe.skipIf(skip)('a downgrade waits for the paid period’s end (M12-49)', () => {
+describe.skipIf(skip)('a downgrade waits for the paid period’s end', () => {
   let harness: ConversionHarness;
   let screen: PlanScreen;
 

@@ -3,19 +3,19 @@ import type { FormatPack } from './pack';
 import { localDate, localMinutes } from './zone';
 
 /**
- * The ONE date and time implementation (`F3-19`, `F3-22`). No surface composes a date string,
+ * The ONE date and time implementation. No surface composes a date string,
  * and no surface renders a user-facing time in any zone but the tenant's.
  *
  * **Two facts a reader usually gets wrong here.**
  *
  * `03/04` is two different days in two markets and looks correct in both, so the FIELD ORDER is
- * pack data. The month and weekday NAMES are the reader's words (`F3-22`): `12 Mar 2026` reads
+ * pack data. The month and weekday NAMES are the reader's words: `12 Mar 2026` reads
  * `12 मार्च 2026` in Marathi. Only the names move — the order, the punctuation and the digits stay
  * the pack's, which is why a date is never formatted in the reader's locale whole: Marathi's own
  * pattern would print `12 मार्च, २०२६`.
  *
  * `timeZone` is passed to every Intl call on purpose. Omit it and the value renders in the
- * DEVICE's zone, which is the bug `F3-22` names: an 09:00 slot read as 03:30 by a rep whose
+ * DEVICE's zone, which is the bug the rule names: an 09:00 slot read as 03:30 by a rep whose
  * phone is abroad.
  */
 
@@ -62,7 +62,7 @@ function withReaderMonth(
     .join('');
 }
 
-/** `2026-03-12` → `12 Mar 2026` under the IN pack (`F1-48`), on the tenant's zone. */
+/** `2026-03-12` → `12 Mar 2026` under the IN pack, on the tenant's zone. */
 export function formatDate(
   pack: FormatPack,
   value: string | Date | number,
@@ -77,7 +77,7 @@ export function formatDate(
   });
 }
 
-/** `2026-08-30` → `30 Aug`: a date close enough that its year goes without saying (`SCR-M01-12`). */
+/** `2026-08-30` → `30 Aug`: a date close enough that its year goes without saying. */
 export function formatDayMonth(
   pack: FormatPack,
   value: string | number,
@@ -139,7 +139,7 @@ export function formatMonthYear(
  * `17:00` → `17:00` or `5:00 PM`, by the pack's clock. Storage stays 24-hour either way.
  *
  * Takes wall-clock digits rather than an instant: a calling window or a send hour IS a wall
- * clock on the tenant's zone (`F1-10`), and converting it through an instant would move it.
+ * clock on the tenant's zone, and converting it through an instant would move it.
  */
 export function formatTime(pack: FormatPack, hhmm: string): string {
   const match = HHMM.exec(hhmm.trim());

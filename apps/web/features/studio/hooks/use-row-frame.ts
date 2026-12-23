@@ -154,7 +154,7 @@ function letGo(was: RowFrame | null): RowFrame | null {
 }
 
 /**
- * The camera keeps the row in hand in view (`T-M05-004`, S23, S24), whole, with its arrows and its degrees,
+ * The camera keeps the row in hand in view, whole, with its arrows and its degrees,
  * whatever stood open before: it comes close to a row thinner than a finger and to one whose panels are
  * taken out and put in, and moves as little as it must for any other. It asks as the row is picked, as its
  * numbers open and as the foot under it changes, never once a hand has dragged it or moved the map. Let

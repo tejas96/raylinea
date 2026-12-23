@@ -13,7 +13,7 @@ import { LidarKey } from './StudioLidarKey';
 import { StudioLidarRows } from './StudioLidarRows';
 
 /**
- * LiDAR's own parts in the studio's 3D view (`T-M05-002`, LiDAR made simple): its round button in
+ * LiDAR's own parts in the studio's 3D view (LiDAR made simple): its round button in
  * the right column, the head's × · Photo | Heights, the one instruction under the head, and the
  * foot — one note, the card on a phone, and the scan's waiting, unreached and absent states. Every
  * part is the studio's own: its round tools, its hint, its bar, its glass.

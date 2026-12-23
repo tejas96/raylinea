@@ -2,7 +2,7 @@ import type { ForecastStage } from './forecast-stage';
 import type { ProposalStatus } from './vocabulary';
 
 /**
- * Where a proposal stands as a person reads it (`M06-54`, `T-M06-018`, `T-M06-019`): one word a
+ * Where a proposal stands as a person reads it: one word a
  * list row, the detail's hero and a search result all show — a mark, a word and a tint, never a
  * colour alone. Derived from the status and the link's own evidence, never stored.
  */
@@ -24,7 +24,7 @@ export interface StandingEvidence {
   readonly status: ProposalStatus;
   /** A version exists: the proposal was generated at least once. */
   readonly generated: boolean;
-  /** The customer opened the link since the version it serves was shared (`F5-27`). */
+  /** The customer opened the link since the version it serves was shared. */
   readonly opened: boolean;
   /** The customer asked for a change on the version the link serves, and no newer one is shared. */
   readonly changeAsked: boolean;
@@ -32,7 +32,7 @@ export interface StandingEvidence {
   readonly won: boolean;
 }
 
-/** The one standing a proposal shows. Opens are the product's own evidence; nothing reads "delivered" (`F5-28`). */
+/** The one standing a proposal shows. Opens are the product's own evidence; nothing reads "delivered". */
 export function proposalStandingOf(evidence: StandingEvidence): ProposalStanding {
   switch (evidence.status) {
     case 'draft':
@@ -53,12 +53,12 @@ export function proposalStandingOf(evidence: StandingEvidence): ProposalStanding
   }
 }
 
-/** The proposals list's quick filters (`T-M06-019`), in the order its chips are drawn. */
+/** The proposals list's quick filters, in the order its chips are drawn. */
 export const PROPOSAL_LIST_FILTERS = ['all', 'waiting', 'draft', 'accepted', 'closed'] as const;
 export type ProposalListFilter = (typeof PROPOSAL_LIST_FILTERS)[number];
 
 /**
- * The Proposals page's chips (`T-M05-001b`), in the order they are drawn: `3d` first, then the
+ * The Proposals page's chips, in the order they are drawn: `3d` first, then the
  * list's own. One chip is on at a time. A design that has no proposal yet sits under `all` and
  * `3d` alone: it has no proposal status.
  */
@@ -104,7 +104,7 @@ const FORECAST_OF: Partial<Record<ProposalStanding, ForecastStage>> = {
 };
 
 /**
- * Where an open proposal sits in the forecast (`M13-03`), or `null` for one that prices nothing
+ * Where an open proposal sits in the forecast, or `null` for one that prices nothing
  * yet or is closed — a draft, a won deal (it is revenue, never forecast), a declined one.
  */
 export function forecastStageOf(standing: ProposalStanding): ForecastStage | null {

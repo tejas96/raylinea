@@ -21,7 +21,7 @@ import { type SunPick, type SunPicked, sunPickedOf } from './site-sun-pick';
 import { type SunPosition, sunAt } from './sun';
 
 /**
- * The time strip (`T-M05-002`, part g, board G8–G13): the day picked from its chips and the moment
+ * The time strip: the day picked from its chips and the moment
  * on its day line, sunrise to sunset on the site's own clock; the sun there, its bearing, and the
  * day's path with its hours. The pick is the moment's, never stored.
  */

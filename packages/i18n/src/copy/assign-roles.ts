@@ -1,6 +1,6 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
- * The words of Assign Roles (`SCR-M01-13`, `M01-20`) — authored once for both platforms (Law 11).
+ * The words of Assign Roles — authored once for both platforms (Law 11).
  * The grant line is one whole sentence per language with a `{name}` and a `{list}` slot, so a
  * translator places the verb: Hindi and Marathi put it after the list. Each preset supplies one
  * clause; the respectful plural of the verb marks no gender.
@@ -118,7 +118,7 @@ export interface AssignRolesPresetWords {
 export interface AssignRolesWords {
   readonly overline: TranslatedText;
   readonly presets: TranslatedText;
-  /** The round button beside *Presets* that opens the Roles reference (`SCR-M01-14`). */
+  /** The round button beside *Presets* that opens the Roles reference. */
   readonly reference: TranslatedText;
   readonly recorded: TranslatedText;
   readonly gives: TranslatedText;
@@ -174,7 +174,7 @@ const REFUSAL_BODY: Record<Exclude<AssignRolesRefusal['kind'], 'unconfirmed'>, {
 
 /** The banner over the grant card (`m-error`). */
 export interface AssignRolesRefusalWords {
-  /** Null when no one can say the save failed — it may have landed (F8-36). */
+  /** Null when no one can say the save failed — it may have landed. */
   readonly title: TranslatedText | null;
   readonly body: TranslatedText;
 }

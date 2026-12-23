@@ -16,7 +16,7 @@ interface Registration {
 }
 
 /**
- * PrintScope — a region that saves but does not print (SCR-M06-13), or one that only prints.
+ * PrintScope — a region that saves but does not print, or one that only prints.
  *
  * AND THE GUARD THAT MAKES THE SECOND DIRECTION UNDEFEATABLE. A `Disclosure` inside a screen-only
  * region registers itself here, and the scope renders it again in a print-only copy beside the

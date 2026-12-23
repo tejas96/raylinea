@@ -1,8 +1,8 @@
 /* UnavailableNote — the fourth state, and the one renderer of it.
 
    Neutral BY CONSTRUCTION: a --neutral-bg mark, --text-secondary words, no warning tint, and a
-   slashed circle rather than error's exclamation, so the absence is STATED, NOT STYLED AS A FAULT
-   (M05-18). It is not `empty` either — empty invites, and this never invites. No retry ever lives
+   slashed circle rather than error's exclamation, so the absence is STATED, NOT STYLED AS A FAULT.
+   It is not `empty` either — empty invites, and this never invites. No retry ever lives
    here; the one action it may carry goes somewhere else.
 
    The literal px below are the note's own dimensions, and each sits between two scale steps with

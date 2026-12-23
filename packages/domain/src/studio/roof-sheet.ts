@@ -11,7 +11,7 @@ import { roofKindOf } from './roof-kind';
 import { roofArea, roofsBox } from './roof-shape';
 
 /**
- * A roof's sheet in 3D (`T-M05-002`, part b): a tap on a roof opens it with the roof's area and
+ * A roof's sheet in 3D: a tap on a roof opens it with the roof's area and
  * height; the height is changed by the slider or a typed box, and reset to the system's. A reader's sheet shows the same values with no control.
  */
 

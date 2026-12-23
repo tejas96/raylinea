@@ -11,7 +11,7 @@ import { WeatherChips, WeatherSay, WindLine } from './StudioWeatherParts';
 import { weatherCaptionOf } from './weather-said';
 
 /**
- * The weather here (`T-M05-005`, `W01`–`W10`), at the foot of the Structure step: a dark caption over
+ * The weather here, at the foot of the Structure step: a dark caption over
  * the roof and one chip a fact, × first; All facts as one list. While the first answer is out, grey
  * lines and grey chips wait in their shape (`W10`); with the api out of reach, one line and *Try
  * again* (`W09`). The steel never waits for it.

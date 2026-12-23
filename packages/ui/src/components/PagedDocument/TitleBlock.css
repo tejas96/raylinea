@@ -1,4 +1,4 @@
-/* TitleBlock (MS9-01) and PageEstimate — the two named surfaces the PagedDocument folder also
+/* TitleBlock and PageEstimate — the two named surfaces the PagedDocument folder also
    exports. Split from PagedDocument.css for size; PagedDocument.css @imports this, so the one
    `<Name>.css` the stylesheet references still carries the whole folder. */
 

@@ -18,7 +18,7 @@ import {
 import { Foot } from './ItemsOverlays';
 
 /**
- * The desktop's price editor, docked beside the list (`SCR-M01-15`, list plus side panel): the
+ * The desktop's price editor, docked beside the list (list plus side panel): the
  * picked row's specs and price, saved here, while the list stays whole and reachable. Before a row
  * is picked it says where the detail opens. The phone and narrow windows keep the sheet.
  */

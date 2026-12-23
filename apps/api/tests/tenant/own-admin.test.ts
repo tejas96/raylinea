@@ -19,9 +19,9 @@ import {
 import { bearerFor, bootHttp, type Http } from '../support/http';
 
 /**
- * F2-19 on the wire: an owner removing their own admin rights is blocked with an explanation, and
- * the attempt is recorded (`F2-22`); another owner can do it. The sole owner's own removal answers
- * the last-owner guard first, as the sheet's lock says (`SCR-M01-13`, Decision 3A).
+ * The rule on the wire: an owner removing their own admin rights is blocked with an explanation, and
+ * the attempt is recorded; another owner can do it. The sole owner's own removal answers
+ * the last-owner guard first, as the sheet's lock says (Decision 3A).
  */
 
 const [WORKING_PRESET] = ROLE_PRESETS.filter((preset) => preset !== FOUNDER_ROLE);
@@ -47,7 +47,7 @@ const fixture: Fixture = {
 
 const skip = skipWithoutDatabase(
   'OWN-ADMIN WIRE PROOF',
-  'F2-19’s own-admin guard is UNPROVEN on the wire in this run.',
+  'the own-admin guard is UNPROVEN on the wire in this run.',
 );
 
 describe.skipIf(skip)('removing your own EPC Owner, over HTTP against a migrated database', () => {

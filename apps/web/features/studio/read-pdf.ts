@@ -14,7 +14,7 @@ import {
 import { laidAsPhoto } from './read-photo';
 
 /**
- * A PDF read on the device (`T-M05-002d`): pdf.js gives each page's paths, words and pictures;
+ * A PDF read on the device: pdf.js gives each page's paths, words and pictures;
  * `pdfPlan` picks the page with no question (ruling 6). A page drawn in lines is laid as a plan; a
  * picture page is drawn here and laid as a photo at 1:100. Runs in the reader's worker.
  */

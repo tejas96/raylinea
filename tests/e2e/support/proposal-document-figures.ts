@@ -26,7 +26,7 @@ export const figure = (amount: MinorUnits, tier: ProvenanceTier): QualifiedAmoun
   });
 
 /**
- * An amount as the document prints it (`F3-21`): never rounded, and with no zero fraction — beside
+ * An amount as the document prints it: never rounded, and with no zero fraction — beside
  * the amounts of its own column, which share one form.
  */
 export const printed = (amount: MinorUnits, beside: readonly MinorUnits[] = []): string =>

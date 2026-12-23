@@ -3,7 +3,7 @@ import { localDate, localOffsetMinutes } from '../format/zone';
 import { type SunPosition, sunAt } from './sun';
 
 /**
- * The time strip's days and hours (`T-M05-002`, part g): Winter, Summer, Equinox and Today for the
+ * The time strip's days and hours: Winter, Summer, Equinox and Today for the
  * site's half of the globe, the day from sunrise to sunset on the site's own clock — its IANA time
  * zone read through the format slice's clock (`format/zone.ts`), so summer time is right — and the sun's path across it.
  */

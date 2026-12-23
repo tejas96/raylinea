@@ -42,7 +42,7 @@ export interface SetupWhatYouSellWords {
 }
 
 /**
- * The second setup step (`SCR-M01-04`, `M01-23`): who the company sells to, and its typical system
+ * The second setup step: who the company sells to, and its typical system
  * size, both on one screen with one way on. Nothing is saved before the primary; an undeclared size
  * is an empty field under its tier line, which belongs to the field and not to the figure.
  */

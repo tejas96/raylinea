@@ -19,7 +19,7 @@ import { LeadVisitForm } from './LeadVisitForm';
 import { useSheetHolds } from './use-form-holds';
 
 /**
- * The lead's acts, each in one sheet (`SCR-M02-04`): below the editor breakpoint a sheet, above it
+ * The lead's acts, each in one sheet: below the editor breakpoint a sheet, above it
  * a decision centred over the page. While a send is out its fields are inert and every way out
  * waits; a failure is said inside the sheet, above its send. Each form starts afresh when opened.
  */

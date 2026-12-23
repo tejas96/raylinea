@@ -1,9 +1,9 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
- * The notices a customer's link raises (`F6-10`, `F5-49`, `F5-53`, `F5-54`, `M06-54`): the first
+ * The notices a customer's link raises: the first
  * open of a shared proposal, an answer on it, a question, a call asked for. The api renders each in
- * the RECIPIENT's language when it emits and stores it as written (`F6-08`). What the customer
- * wrote is shown as sent, never translated (`F5-53`).
+ * the RECIPIENT's language when it emits and stores it as written. What the customer
+ * wrote is shown as sent, never translated.
  */
 import type { MessageRef, Translator } from '../runtime';
 import { shownAsSent } from './assembled';

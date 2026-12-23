@@ -2,7 +2,7 @@ import { OBJECT_KIND_FACTS, type ObjectKind, objectKindOf } from './site-objects
 
 /**
  * How each thing on or round the roof is drawn, kept inside the studio's frame budget
- * (`T-M05-003`, PR 1): under 150 draw calls and 300,000 triangles for the things together, however
+ * (PR 1): under 150 draw calls and 300,000 triangles for the things together, however
  * many a design holds (up to `OBJECTS_MAX`). A model costs one draw call per material for each
  * detail level in use, since one kind at one level is one instanced mesh; its triangles count once
  * per thing. Trees: the 6 that matter most are drawn in full, the rest by their shade only.
@@ -14,7 +14,7 @@ export const OBJECT_TRIANGLES_MAX = 300_000;
 /** What a design's panels may take of that, however many they are (`StudioPanelRows`). */
 export const PANELS_DRAW_COST: ObjectDrawCost = { calls: 10, triangles: 100_000 };
 /**
- * What the steel under them may take (`T-M05-005`): a draw for each of at most 10 sections and 5
+ * What the steel under them may take: a draw for each of at most 10 sections and 5
  * kinds of small part, and the plain boxes; its triangles stop at `STEEL_DRAW.trueTriangles`.
  */
 export const STEEL_DRAW_COST: ObjectDrawCost = { calls: 17, triangles: 115_000 };

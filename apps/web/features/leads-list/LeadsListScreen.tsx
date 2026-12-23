@@ -16,11 +16,11 @@ import { LEADS_TABLE_FROM } from './constants';
 import './leads-list.css';
 
 /**
- * The Leads list on the web (`SCR-M02-03`): a rep between calls finds one lead fast, the owner
+ * The Leads list on the web: a rep between calls finds one lead fast, the owner
  * reads where each deal stands. The shared list top heads it — the summary hero, whose leads, the
  * search with the order and the filters, the stage chips — over the phone's cards below the table's
  * width, and over the table at it, the stages as a band in the hero and the bill column sortable in
- * the tenant's currency (`M02-40`). What is read, filtered and counted is `useLeadsListScreen`'s,
+ * the tenant's currency. What is read, filtered and counted is `useLeadsListScreen`'s,
  * the phone's too; the web's own parts are the width and the router. *Add lead* opens quick add
  * over this page; *Import* the file import; the Inbox segment the morning triage.
  */

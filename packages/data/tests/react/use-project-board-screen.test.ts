@@ -15,7 +15,7 @@ import {
 } from './projects-origin';
 
 /**
- * The board (`SCR-M08-01`) through the real client: the one read becomes domain's view — the acts
+ * The board through the real client: the one read becomes domain's view — the acts
  * only a person can do, the waits by party with the company's own first, the stages oldest first —
  * and an early proof is confirmed from its row in one tap.
  */
@@ -174,7 +174,7 @@ describe('Project board — a to-do row’s act', () => {
     expect(origin.writes).toHaveLength(0);
   });
 
-  it('a reader who may move nothing has nothing to do here: no To do, the rest the same (M08-18)', async () => {
+  it('a reader who may move nothing has nothing to do here: no To do, the rest the same', async () => {
     origin.roles = [READS_PROJECTS_ROLE];
     origin.board = aBoard(LIVE);
     const view = await mountedBoard();
@@ -183,7 +183,7 @@ describe('Project board — a to-do row’s act', () => {
   });
 });
 
-describe('Project board — the door (F7-48)', () => {
+describe('Project board — the door', () => {
   it('a person whose presets do not open it is not allowed, and nothing is read', async () => {
     origin.roles = [NO_PROJECTS_ROLE];
     const view = mountedOver(() => ({ screen: useProjectBoardScreen(), tenantId: useTenantId() }));

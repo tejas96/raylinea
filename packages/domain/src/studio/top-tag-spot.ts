@@ -2,7 +2,7 @@ import type { GroundPoint } from './ground';
 import { innerPoint, pointInside, roofArea, roofMiddle } from './roof-shape';
 
 /**
- * Where a tag on a roof's top stands (`T-M05-002g`, the LiDAR heights view): on that roof's own
+ * Where a tag on a roof's top stands (the LiDAR heights view): on that roof's own
  * open top, never on a roof that stands on it — a stair room in its middle hides the middle, and
  * the two tags would read as one roof's.
  */

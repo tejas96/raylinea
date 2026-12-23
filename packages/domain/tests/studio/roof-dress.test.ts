@@ -8,7 +8,7 @@ import { roofSceneOf } from '../../src/studio/roof-scene-build';
 import { designOf, FACTS, SHED, TERRACE } from './roof-meet-support';
 
 /**
- * What each roof wears (`T-M05-002`, part e, roof looks): the photo where it is true and covers
+ * What each roof wears (part e, roof looks): the photo where it is true and covers
  * the roof whole, else the material in a person's colour, the photo's own, or the material's first.
  * The terrace lies 0–10 m east, the shed 10–14 m.
  */

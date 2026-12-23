@@ -38,13 +38,13 @@ const apiEnvObject = z.object({
 
   /**
    * Where a browser reaches this api — the same address the web's `NEXT_PUBLIC_API_URL` names. The
-   * proposal PDF's renderer may load from the web and from here alone (`F5-38`), so the api must
+   * proposal PDF's renderer may load from the web and from here alone, so the api must
    * be able to say where "here" is. Not a secret, so it defaults for a machine running both locally.
    */
   API_PUBLIC_ORIGIN: originSchema.default(`http://localhost:${API_PORT_DEFAULT}`),
 
   /**
-   * Signs the ten-minute API token (`M01-07`). A secret: no default, and an absent value stops
+   * Signs the ten-minute API token. A secret: no default, and an absent value stops
    * the boot. Rotating it signs every live token out within one token life, which is the
    * revocation bound by design. The SMS provider's own variables arrive with its adapter.
    */
@@ -52,14 +52,14 @@ const apiEnvObject = z.object({
 
   /**
    * Makes an invite link's secret again from the invitation's id, so the text can leave after the
-   * commit without the secret ever being stored or carried (`T-FPLAT-085`). No default. Rotating
+   * commit without the secret ever being stored or carried. No default. Rotating
    * it voids every live invite link; a fresh invite sends a working one. Never the value of
    * `AUTH_TOKEN_SECRET` (refused below): that rotation must not void invites.
    */
   INVITE_LINK_SECRET: secretSchema,
 
   /*
-   * Temporal (ADR-0025) — the API STARTS and SIGNALS workflows; the worker executes them.
+   * Temporal — the API STARTS and SIGNALS workflows; the worker executes them.
    * Same variables, a DIFFERENT certificate and a different token: two identities, so a
    * compromise of one is not a compromise of both. (They currently hold the same Temporal
    * ROLE — the built-in authorizer cannot separate start-workflow from poll-task-queue;
@@ -78,13 +78,13 @@ const apiEnvObject = z.object({
   TEMPORAL_TLS_SERVER_NAME: z.string().min(1).default('temporal'),
 
   /**
-   * The FCM credential a push leaves through (`F6-13`). Optional on purpose: absent binds the
+   * The FCM credential a push leaves through. Optional on purpose: absent binds the
    * development adapter, which writes the push to the log — so a machine with no Firebase
    * project still runs the whole path, and CI does too.
    */
   FCM_SERVICE_ACCOUNT_JSON_BASE64: serviceAccountJsonBase64Schema.optional(),
   /**
-   * The object store every file's bytes live in (`T-FPLAT-035`), reached through the S3 API that
+   * The object store every file's bytes live in, reached through the S3 API that
    * every vendor the suite uses speaks — so a vendor move is these values, never code. All or
    * none: absent in development binds the in-memory store — declares succeed, and no client can
    * reach the link to upload — and production refuses to boot without one (the file module owns that refusal, since `PROVIDER` is domain's vocabulary).
@@ -102,7 +102,7 @@ const apiEnvObject = z.object({
     .default('true')
     .transform((value) => value === 'true'),
   /**
-   * The platform's billing gateway (`M12-03`): the key pair the api calls it with and the secret
+   * The platform's billing gateway: the key pair the api calls it with and the secret
    * its signed messages carry. Named for the capability, never the vendor, so a second market's
    * gateway is these values and an adapter. All three or none: absent binds the development
    * adapter, so a machine and CI with no gateway account still run the whole path; production
@@ -113,14 +113,14 @@ const apiEnvObject = z.object({
   BILLING_GATEWAY_WEBHOOK_SECRET: z.string().min(1).optional(),
   /**
    * The development numbers whose sign-in code is the one fixed code, so a local sign-in and a QA
-   * run never read a log or wait out a cap (`M01-04`'s caps and `M01-05`'s single use still hold
+   * run never read a log or wait out a cap (the caps and the single use still hold
    * for every other number). Both or neither, and refused outright in production: the boot stops,
    * the door never carries a known code. Each number must be one the market packs resolve.
    */
   DEV_OTP_PHONES: developmentPhonesSchema.optional(),
   DEV_OTP_CODE: developmentCodeSchema.optional(),
   /**
-   * The Google OAuth client ids a Google ID token may be issued for (`M01-02`): each
+   * The Google OAuth client ids a Google ID token may be issued for: each
    * environment's web id (which the web and Android sign-ins name) and its iOS id. Client ids, not
    * secrets. Optional: unset, POST /auth/sign-in/google refuses every token and nothing else changes.
    */
@@ -151,13 +151,13 @@ const apiEnvObject = z.object({
   GOOGLE_MAPS_BROWSER_KEY: z.string().min(1).optional(),
   /**
    * The Overpass server OpenStreetMap's building outlines are asked of where Google has no height
-   * map (`T-M05-002`, part g). The public server is not for commercial use: production names a paid
+   * map. The public server is not for commercial use: production names a paid
    * host, and unset it has none; development unset asks the public one.
    */
   OVERPASS_URL: z.string().url().optional(),
   /**
-   * The oldest phone build the api still serves, and where each store sells the new one
-   * (`F4-36`). Unset: no minimum, nothing refused. Raising it is a config change and a restart,
+   * The oldest phone build the api still serves, and where each store sells the new one.
+   * Unset: no minimum, nothing refused. Raising it is a config change and a restart,
    * never an app release. Its grammar is domain's (`parseClientVersion`), which this package may
    * not import — so `createApp` owns both boot refusals, a minimum it cannot read and a minimum
    * without both store links, in one place with one test.

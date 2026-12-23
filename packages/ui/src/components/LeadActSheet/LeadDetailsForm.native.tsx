@@ -10,7 +10,7 @@ import { useReportHolds } from './use-form-holds';
 type DetailsForm = Extract<LeadActForm, { kind: 'details' }>;
 
 /**
- * The lead's own details (`M02-03`) on the phone: its name and city, the gaps a capture left,
+ * The lead's own details on the phone: its name and city, the gaps a capture left,
  * filled as the customer gives them. An emptied field goes back to its named gap.
  */
 export function LeadDetailsForm({ form, frame }: { form: DetailsForm; frame: LeadFormFrame }) {

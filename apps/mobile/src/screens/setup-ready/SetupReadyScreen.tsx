@@ -7,14 +7,14 @@ import { Linking } from 'react-native';
 import { linkingOptions } from '../../navigation/linking';
 import { InsetDoor } from '../shared/InsetDoor';
 
-/* Leads, by its public address (`M01-61`): closing setup takes this screen away and brings the
+/* Leads, by its public address: closing setup takes this screen away and brings the
    shell's routes in on the next render, so Leads is opened as its link, once they are. */
 const LEADS_LINK = `${linkingOptions.prefixes[0]}${DOOR_SEGMENT.leads}`;
 
 /**
- * *You're ready* on the phone (`SCR-M01-06`, `M01-26`), mounted for an owner whose company has not
- * closed setup. Door one records the step, then opens Leads. The demo door opens nothing until
- * `T-M01-029`.
+ * *You're ready* on the phone, mounted for an owner whose company has not
+ * closed setup. Door one records the step, then opens Leads. The demo door opens nothing
+ * until the demo lead exists.
  */
 export function SetupReadyScreen() {
   const { t } = useI18n();

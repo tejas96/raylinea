@@ -3,7 +3,7 @@ import { type Quad, ringsMeet } from './panel-quads';
 import { onSurface, type RowGround, type RowLay, rowCorners } from './panel-rows';
 
 /**
- * Rows put where a design keeps them (`T-M05-004`). A place is saved to the centimetre, so each of two
+ * Rows put where a design keeps them. A place is saved to the centimetre, so each of two
  * rows a panel's gap apart may come up to 7 mm nearer the other: one that comes too near takes the next
  * centimetre instead.
  */

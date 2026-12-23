@@ -10,7 +10,7 @@ import type {
 } from '@raylinea/domain';
 
 /**
- * A company's own frames in the Structure step (`T-M05-005`): More → *Your own frames* lists the
+ * A company's own frames in the Structure step: More → *Your own frames* lists the
  * design's frames and the company's; a company frame opens with this roof's facts beside its signed
  * limits; *Keep this frame* keeps a design's frame as the company's with who signed it; *Use it* puts
  * the company's frame under the design's rows, one Undo step.

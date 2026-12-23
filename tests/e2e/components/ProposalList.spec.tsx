@@ -7,7 +7,7 @@ import { DESIGN_ROW, LIST_ROWS } from '../support/proposal-after-lists';
 import { ListAsDrawn } from './ProposalAfter.story';
 
 /**
- * The Proposals page's list (`SCR-M06-19`, `T-M05-001b`): chips with their counts, the 3D chip
+ * The Proposals page's list: chips with their counts, the 3D chip
  * first; a card per row on a phone and a table at width, each proposal with its customer, number,
  * system, price, standing and latest line, each design with its 3D mark, "No panels yet", its
  * status and its last change; a row's copy act opens the lead picker.

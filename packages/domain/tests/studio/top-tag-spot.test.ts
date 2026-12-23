@@ -3,7 +3,7 @@ import { pointInside } from '../../src/studio/roof-shape';
 import { topTagSpot, topTagSpotsOf } from '../../src/studio/top-tag-spot';
 
 /**
- * A tag on a roof's top stands on that roof's own open top (`T-M05-002g`): a stair room in its
+ * A tag on a roof's top stands on that roof's own open top: a stair room in its
  * middle never carries the roof's tag.
  */
 
@@ -16,7 +16,7 @@ const square = (west: number, south: number, side: number) => [
 const ROOF = square(0, 0, 12);
 const STAIR_ROOM = square(4, 4, 4);
 
-describe('where a roof’s top tag stands (T-M05-002g)', () => {
+describe('where a roof’s top tag stands', () => {
   it.each([
     // why, roofs over it → the spot is its middle
     ['nothing stands on it: its middle', [], true],
@@ -34,7 +34,7 @@ describe('where a roof’s top tag stands (T-M05-002g)', () => {
   });
 });
 
-describe('which roofs of a building cover another’s top (T-M05-002g)', () => {
+describe('which roofs of a building cover another’s top', () => {
   const NEXT_DOOR = square(12, 0, 8);
   it.each([
     // why, the building's roofs → which spots are their middles

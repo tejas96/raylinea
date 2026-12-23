@@ -1,6 +1,6 @@
 /* Transcript (web) — WHAT THE AGENT AND THE CUSTOMER ACTUALLY SAID, turn by turn.
 
-   IT IS THE ARTEFACT THAT OUTLIVES THE RECORDING (M07-38): past the pack's retention window this
+   IT IS THE ARTEFACT THAT OUTLIVES THE RECORDING: past the pack's retention window this
    is the only record of what an unsupervised agent said to a customer, so it renders in full with
    no audio present.
 

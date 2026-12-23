@@ -1,7 +1,7 @@
 import type { GroundPoint } from './ground';
 
 /**
- * A picture of the company's own (`T-M05-002d`): a photo or a drone map the roof is drawn on, or a
+ * A picture of the company's own: a photo or a drone map the roof is drawn on, or a
  * plan — a DWG, DXF or PDF — laid over the ground as lines. The file decides which; the person never
  * says. A PDF whose plan page is itself a picture is laid as a photo.
  */

@@ -1,7 +1,7 @@
 import type { GroundPoint } from './ground';
 import { squareRound } from './panel-quads';
 
-/** The ground a lightning rod takes (`T-M05-004`, S35): its foot. */
+/** The ground a lightning rod takes: its foot. */
 const ROD_HALF_M = 0.15;
 /** How wide the rod itself is. */
 const ROD_WIDE_M = 0.06;

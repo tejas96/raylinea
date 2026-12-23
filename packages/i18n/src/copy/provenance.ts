@@ -5,8 +5,8 @@ import { energySourceLabel } from './energy-source';
 import { freshnessLabel } from './freshness';
 
 /**
- * The four tiers' words (`F8-02`). The identity stays the English token; only the display is
- * translated, and no translation may give two tiers one word (`F3-12`) — held by the registry in
+ * The four tiers' words. The identity stays the English token; only the display is
+ * translated, and no translation may give two tiers one word — held by the registry in
  * `closed-vocabularies.ts`.
  */
 export const PROVENANCE_TIER_WORD: Record<ProvenanceTier, MessageRef> = {
@@ -40,10 +40,10 @@ export function standingLabel(
   return translate(PROVENANCE_STANDING_WORD[standing]);
 }
 
-/** The word that calls a figure a projection (`F8-23`): the drawn proposal document's own. */
+/** The word that calls a figure a projection: the drawn proposal document's own. */
 const PROJECTION_WORD = /*i18n*/ { id: 'A projection' };
 
-/** Each assumption a projection states, its value in it (`F8-23`): the drawn document's words. */
+/** Each assumption a projection states, its value in it: the drawn document's words. */
 const PROJECTION_ASSUMPTION_WORD: Record<ProjectionAssumption, MessageRef> = {
   horizonYears: /*i18n*/ {
     id: '{years, plural, one {over # year} other {over # years}}',
@@ -56,7 +56,7 @@ const PROJECTION_ASSUMPTION_WORD: Record<ProjectionAssumption, MessageRef> = {
 
 /**
  * Every word a provenance label prints, bound to one mount's `t` — what a root mounts
- * `ProvenanceWordsProvider` with, once, so no label falls back to English (`F3-12`).
+ * `ProvenanceWordsProvider` with, once, so no label falls back to English.
  */
 export function provenanceWords(translate: Translator['t']) {
   return {

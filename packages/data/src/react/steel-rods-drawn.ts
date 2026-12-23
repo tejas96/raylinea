@@ -11,7 +11,7 @@ import { floorUpAt } from './steel-walks-site-of';
 import type { SteelScreenOf } from './studio-pointing';
 
 /**
- * The lightning rods as the Structure step draws them (`T-M05-005`, `E24`): each on its own foot on the
+ * The lightning rods as the Structure step draws them: each on its own foot on the
  * roof's floor, with its earth strip, and the one open at the foot picked in the studio blue.
  */
 

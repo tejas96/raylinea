@@ -90,7 +90,7 @@ const skyPictureSourceProvider: Provider = {
 };
 
 /**
- * Where the studio's ground plan comes from (`T-M05-002`, the owner's plan of 11 Dec 2026). Under
+ * Where the studio's ground plan comes from (the owner's plan of 11 Dec 2026). Under
  * TEST the memory source stands in. Elsewhere it is Google, which needs both keys: the server key
  * makes the tile session, and the browser key — locked to our sites in Google's console — goes
  * into every address the browser loads. Without either it is absent and the studio falls back to
@@ -109,7 +109,7 @@ const skyGroundSourceProvider: Provider = {
 };
 
 /**
- * Where a site's heights and roof faces come from (`T-M05-002`, part g). Under TEST the memory
+ * Where a site's heights and roof faces come from. Under TEST the memory
  * source stands in. Elsewhere it is Google's Solar API on the server key, and absent where there
  * is no key: the studio then says so and asks how many floors.
  */
@@ -129,7 +129,7 @@ const farHorizonProvider: Provider = {
 };
 
 /**
- * The weather's outside sources (`T-M05-005`): all free and keyless, so every environment asks them;
+ * The weather's outside sources: all free and keyless, so every environment asks them;
  * none under TEST, where every outside fact is then unknown. A station a source lists but holds no
  * file for is left out of its answer and logged here.
  */
@@ -171,9 +171,9 @@ const buildingOutlineProvider: Provider = {
 };
 
 /**
- * The design studio as Raylinea hosts it (`T-M05-001`): a lead's designs, the site details that
- * start one, the pictures of its own (`T-M05-002d`), the site's height data (`T-M05-002g`), and the
- * place search, and the company's own steel frames (`T-M05-005`). It reaches the lead only through
+ * The design studio as Raylinea hosts it: a lead's designs, the site details that
+ * start one, the pictures of its own, the site's height data, and the
+ * place search, and the company's own steel frames. It reaches the lead only through
  * the CRM module's public surface, and the price book only through the catalog's.
  */
 @Module({

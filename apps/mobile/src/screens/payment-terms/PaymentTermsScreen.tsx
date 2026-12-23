@@ -23,7 +23,7 @@ import { TermsActToast } from './components/TermsActToast';
 import { TermsEditing } from './components/TermsEditing';
 
 /**
- * Payment terms behind `More` on the phone (`SCR-M01-20`, the 375 frames): the settings page's bar
+ * Payment terms behind `More` on the phone (the 375 frames): the settings page's bar
  * holds the title and the way back, the cards stand in one column, and a template opens in a full
  * sheet with the stage picker chained above it (`TermsEditing`). What is read, edited, saved and
  * acted on, the cards in view, the stage picker and the two asks are `usePaymentTermsScreen`'s,

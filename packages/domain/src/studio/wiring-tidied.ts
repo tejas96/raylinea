@@ -251,7 +251,7 @@ function wiringKept(
 }
 
 /**
- * The design without what its wiring keeps for a thing that is gone (`T-M05-006`), so no save is refused
+ * The design without what its wiring keeps for a thing that is gone, so no save is refused
  * for a loose end: runs of rows and panels that went, strings with none left, a battery, a board, an
  * earth pit or a bent cable of an inverter that went, the phase of one on all three wires, an optimiser
  * under a panel on no string, and a model nothing uses.

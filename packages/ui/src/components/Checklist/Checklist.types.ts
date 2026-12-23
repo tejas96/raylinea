@@ -11,19 +11,19 @@ export interface ChecklistItem {
   title: ReactNode;
   /** What the step actually involves. */
   detail?: ReactNode;
-  /** Materials needed (`M05-76`) — rendered as one quiet line, never a nested list. */
+  /** Materials needed — rendered as one quiet line, never a nested list. */
   materials?: string[];
   /** Which phase it belongs to. Grouped, so a heading can never appear twice. */
   phase?: string;
   /** **The confirmed truth from the server, never an optimistic flip.** */
   done?: boolean;
   /**
-   * **Who ticked it** (`MS11-35`) — an `ActorClass` spec, so a person, the agent, the system and
+   * **Who ticked it** — an `ActorClass` spec, so a person, the agent, the system and
    * the customer read as they do everywhere else. Not a second person-glyph.
    */
   doneBy?: ActorClassSpec;
   doneAt?: ReactNode;
-  /** `MS10-10` — where the design can prove the item, the proof is a real link. */
+  /** Where the design can prove the item, the proof is a real link. */
   evidence?: { label?: ReactNode; href?: string; onOpen?: () => void };
   /**
    * **The write in flight.** A tick persists per project, so it is a server write: the box keeps
@@ -48,7 +48,7 @@ export interface ChecklistProps {
   phases?: ChecklistPhase[];
   onToggle?: (item: ChecklistItem, next: boolean) => void;
   label?: ReactNode;
-  /** **The meaning of the count, stated** (`MS11-35`). A percentage says how far, never what. */
+  /** **The meaning of the count, stated**. A percentage says how far, never what. */
   progressNote?: ReactNode;
   /** Replaces the composed "12 of 47 steps done". The numbers still come from the items. */
   countWords?: ReactNode;
@@ -57,7 +57,7 @@ export interface ChecklistProps {
   /** The list's own words — its loading and region names, its counts, its row names. */
   words: ChecklistWords;
   /**
-   * `screen` (default) · `document` — `SCR-MS-17`'s Print: pen tick boxes, no toggle affordance,
+   * `screen` (default) · `document` — the Print: pen tick boxes, no toggle affordance,
    * the progress line and the attribution of what is already done still printed as content.
    */
   surface?: 'screen' | 'document';

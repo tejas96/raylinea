@@ -3,7 +3,7 @@ import type { ImportSheet } from './sheet';
 import { isBlank } from './text';
 
 /**
- * The columns step as every import draws it (`M01-41`, `M02-18`): each column by the file's own
+ * The columns step as every import draws it: each column by the file's own
  * header, the first values under it, and the field it fills now.
  */
 

@@ -9,7 +9,7 @@ import { stored } from './studio-document-origin';
 import { aDesign, designId, mountedOver, origin } from './studio-origin';
 
 /**
- * The stairs through the real client (`T-M05-002`, part e, E119–E122): the mark dragged onto a
+ * The stairs through the real client: the mark dragged onto a
  * roof's edge, Place and a tap, Skip, and the stair room's Stairs row — each one save.
  */
 type WireRoof = StudioDocumentWire['roofs'][number];

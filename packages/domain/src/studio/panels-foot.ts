@@ -3,7 +3,7 @@ import type { AddPanels } from './panels-add';
 import type { PanelPickerState } from './panels-picker';
 import type { SafetyItem, SafetyKind } from './panels-safety';
 
-/** What stands open in the Panels step (`T-M05-004`): one part at its foot or beside its tool. */
+/** What stands open in the Panels step: one part at its foot or beside its tool. */
 
 /** The place whose sun is said: a panel of a row, or a place of a roof. */
 export type SunSpot =

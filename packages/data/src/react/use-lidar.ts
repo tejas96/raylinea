@@ -35,7 +35,7 @@ import { useLidarScan } from './use-lidar-scan';
 import { useRoofGrounds, useSystemPlaces, useTimeBarHeld } from './use-lidar-system';
 
 /**
- * LiDAR in the studio's 3D view (`T-M05-002`, LiDAR made simple): the view's state
+ * LiDAR in the studio's 3D view (LiDAR made simple): the view's state
  * (`lidarViewAfter`), the scan, and a roof's building moved — each one change of the design's
  * history. A tap on a roof opens the studio's own roof sheet, so its height row is the studio's.
  * While a building is dragged, `preview` is the design with it where the drag holds it, for the

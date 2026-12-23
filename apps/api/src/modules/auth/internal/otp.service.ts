@@ -21,7 +21,7 @@ import { type ChallengeRow, OtpAdminRepository } from './otp.admin.repository';
 const DECIMAL_DIGITS = 10;
 
 /**
- * The code half of the front door (`M01-03`, `M01-04`, `M01-05`): a code is sent through the
+ * The code half of the front door: a code is sent through the
  * market's template and the delivery port, verified once, and every refusal is the named state
  * the screen renders. The caps, the lock and the outcome of an attempt are domain decisions.
  */
@@ -105,7 +105,7 @@ export class OtpService {
   /**
    * Every refusal a verify can meet — the lock, the wrong try counted, the fifth that invalidates,
    * the expiry — but the code is NOT spent: the caller spends it with the act it proves, so a
-   * refused act leaves the code usable (the Google bind, `M01-02`).
+   * refused act leaves the code usable (the Google bind).
    */
   async check(challengeId: string, code: string, now: number): Promise<CheckedCode> {
     const challenge = await this.codes.challengeById(challengeId);

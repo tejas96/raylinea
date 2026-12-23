@@ -131,7 +131,7 @@ describe('the decline — sent once, and every answer drawn', () => {
   });
 });
 
-describe('the control waits while a join is out or done (AC-20)', () => {
+describe('the control waits while a join is out or done', () => {
   const joining = played(typed, { type: 'verify' });
   const joined = played(joining, {
     type: 'join-ended',

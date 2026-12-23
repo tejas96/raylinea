@@ -3,7 +3,7 @@ import type { Read } from '@raylinea/domain';
 import type { FocusAfter } from '../../primitives/FocusAfter';
 
 /**
- * How customers pay the company (`SCR-M11-04`, owner ruling 2026-11-11): its own UPI ID and the
+ * How customers pay the company (owner ruling 2026-11-11): its own UPI ID and the
  * name a UPI app shows, a one-rupee request to test them from a phone, the bank account its
  * business profile holds, and the ways a payment is recorded. Only the owner changes where money
  * goes; the save is one act and its refusal is said at the field.

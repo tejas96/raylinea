@@ -9,7 +9,7 @@ import { stored } from './studio-document-origin';
 import { aDesign, DESIGNS_ROLE, designId, mountedOver, origin } from './studio-origin';
 
 /**
- * The size guard (`T-M05-003`) through the studio's own hook: in the Objects step, on a design
+ * The size guard through the studio's own hook: in the Objects step, on a design
  * filled to within a few things of the api's size limit, a change past it is refused and the step
  * says the design is full. The Roof step's changes take the same path (`studio-change-full.test.ts`).
  */

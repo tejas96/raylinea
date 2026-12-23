@@ -28,7 +28,7 @@ import {
 import './customer-merge.css';
 
 /**
- * Customer Merge on the web (`SCR-M02-06`): for an owner or a sales manager who found one family
+ * Customer Merge on the web: for an owner or a sales manager who found one family
  * twice. Find the other record, pick the one that stays and a value for each field the two disagree
  * on, then read what moves — and merge, from the one hero beside the compare. What is read, picked
  * and sent is `useCustomerMergeScreen`'s, the phone's too; the web's own parts are the router and

@@ -16,7 +16,7 @@ import { type PlacedThing, standSizeOf } from './wiring-stand-size';
 import { wallFootAt } from './wiring-wall-spots';
 import type { WiringAskOf, WiringRouted, WiringWant, WiringWants } from './wiring-wants';
 
-/** What the wiring's worker answers (`T-M05-006`), over a design made ready once (`wiringGroundOf`). */
+/** What the wiring's worker answers, over a design made ready once (`wiringGroundOf`). */
 
 function cablesOf(ground: WiringGround, ask: WiringAskOf<'cables'>): WiringRouted {
   const { wiring, legs, rules } = ask;

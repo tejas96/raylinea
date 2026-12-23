@@ -1,4 +1,4 @@
-/* The studio's two tool columns and its one bottom bar (`T-M05-002a`). */
+/* The studio's two tool columns and its one bottom bar. */
 /* The round tools stand on the foot on every screen, so a thumb or a mouse finds each in the same
    place on a phone and a laptop: Roofs over the pencil in the left column, Zoom in the right, and
    every other tool in one row along the foot beside the pencil. The pencil and Zoom never move. The
@@ -41,7 +41,7 @@
   pointer-events: auto;
 }
 
-/* LiDAR's × and Move stand in the head as the same round tools (`T-M05-002g`). */
+/* LiDAR's × and Move stand in the head as the same round tools. */
 .hg-studio-tools .hg-icon-button,
 .hg-studio-canvas-head .hg-lidar-round .hg-icon-button {
   background: var(--glass-strong);

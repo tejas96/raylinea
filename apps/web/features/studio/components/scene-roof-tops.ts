@@ -13,7 +13,7 @@ import {
 } from './scene-pictures';
 
 /**
- * The picture the roof tops wear, and whether the stage waits for one (`T-M05-002`): the ground's
+ * The picture the roof tops wear, and whether the stage waits for one: the ground's
  * sharp picture, or the surround for roofs off it — or, in 3D on the ground plan, its sharp roof
  * patch once built (the wide picture until then, one change in all), so roof colours never change
  * as the view zooms. The stage waits for the picture alone, never for tiles.

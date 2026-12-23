@@ -164,7 +164,7 @@ function clamp(value: number, low: number, high: number): number {
   return Math.min(Math.max(low, value), Math.max(low, high));
 }
 
-/* What may never be opened behind a tap (`F8-07`, `F7-35`, `MS10-19`), each with its real home. */
+/* What may never be opened behind a tap, each with its real home. */
 const REFUSED_CHILDREN: Record<string, string> = {
   Provenance: 'Provenance, on the line beside the number',
   ValueSource: "the field's own `attribution` slot",

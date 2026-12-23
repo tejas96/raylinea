@@ -16,7 +16,7 @@ import type { PanelsNews } from './panels-screen-view';
 import { useTenantId } from './use-tenant-id';
 
 /**
- * What the catalog says now of the design's own panels (`T-M05-004`, G16), read once as the step is taken
+ * What the catalog says now of the design's own panels, read once as the step is taken
  * in hand: other numbers than the copy in the design, or a panel nobody sells any more. It is told once;
  * the design keeps its panel and its numbers until a person says yes.
  */

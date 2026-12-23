@@ -16,7 +16,7 @@ import {
 } from './steel-walks-site';
 
 /**
- * What a walkway is built of, counted (`T-M05-005`): metres, grating panels in their stock length,
+ * What a walkway is built of, counted: metres, grating panels in their stock length,
  * stringers, brackets, posts, short rails and their screws, seam clamps, hook bolts, clips, roof steps,
  * rails and toe boards, gates, the ladder or stairs and the pieces that join its stretches; and its kilos,
  * shared by the legs that carry it on brackets.

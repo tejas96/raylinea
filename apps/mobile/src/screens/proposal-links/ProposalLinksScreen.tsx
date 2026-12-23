@@ -21,7 +21,7 @@ import { styles } from './styles';
 type Props = StaticScreenProps<{ proposalId: string }>;
 
 /**
- * A deal's named links on the phone (`SCR-M06-20`, `F5-30`): the rep came to see who opened which
+ * A deal's named links on the phone: the rep came to see who opened which
  * link, to give another person their own, or to turn one off — which stops at once, so it asks
  * first. The customer's page shows none of this. What is read and sent is
  * `useProposalLinksScreen`'s, the web's too; the phone's own part is the share sheet an address is

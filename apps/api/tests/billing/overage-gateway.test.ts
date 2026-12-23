@@ -20,7 +20,7 @@ import {
 import { RecordedAlerts, silentLogger } from './support';
 
 /**
- * The overage sweep at the gateway's edge (`M12-35`): an add-on the gateway refused waits for the
+ * The overage sweep at the gateway's edge: an add-on the gateway refused waits for the
  * next run, one it did not answer is never sent blind again, two runs never both fit one mandate's
  * cap, and a subscription now collected by payment link is left to that link.
  */
@@ -61,7 +61,7 @@ class ScriptedGateway extends DevelopmentBillingGateway {
   }
 }
 
-describe.skipIf(skip)('overage add-ons at the gateway (M12-35)', () => {
+describe.skipIf(skip)('overage add-ons at the gateway', () => {
   let pools: ReturnType<typeof openPools>;
   let companies: Company[] = [];
 

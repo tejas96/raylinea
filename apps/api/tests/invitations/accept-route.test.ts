@@ -16,7 +16,7 @@ import {
 import { bootHttp, DEV_PHONE, type Http, skipWithoutHarness } from '../support/http';
 
 /**
- * The join repeated, on the wire (`M01-13`, `F4-07`): the person an invite let in, tapping Join
+ * The join repeated, on the wire: the person an invite let in, tapping Join
  * again on a lost answer, is answered as the join was — `200` and the same company — while anyone
  * else on that answered link, a teammate in that company included, finds it landing nowhere. The
  * join's own writes are `accept.test.ts`'s; this proves the route lets the repeat reach them.

@@ -13,7 +13,7 @@ export interface LeadSurveyor {
 }
 
 /**
- * Who can survey the site (`M02-46`, `D15`): every active member whose roles capture surveys —
+ * Who can survey the site: every active member whose roles capture surveys —
  * survey capability is not a gatekeeper — as the booking route itself judges them, so a person
  * who may book but not manage the team reads it too. Read once Book visit opens.
  */

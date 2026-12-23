@@ -27,7 +27,7 @@ import {
 const ROWS_PER_STEP = 100;
 
 /**
- * The lead import's run (`M02-20`, `M02-21`): a previewed job handed to the `leadImport` workflow,
+ * The lead import's run: a previewed job handed to the `leadImport` workflow,
  * whose step lands its rows batch by batch — each row in its own small transaction, so a row that
  * fails rolls back alone, is rejected as not written, and no landed row is ever undone. Its
  * progress is read off the rows, so leaving the screen and returning shows it.
@@ -49,7 +49,7 @@ export class CrmLeadImportRunService {
 
   /**
    * Runs a previewed import with the one choice every duplicate follows — skip unless said, never
-   * keep both (`M02-20`). One already run is answered as it stands, with no second handoff.
+   * keep both. One already run is answered as it stands, with no second handoff.
    */
   async run(tenantId: string, id: string, body: LeadImportRun, act: Act): Promise<LeadImport> {
     const started = await this.runs.start(tenantId, id, body.duplicateChoice, act);

@@ -3,7 +3,7 @@ import { can } from '../authz/policy';
 import type { RolePreset } from '../authz/roles';
 
 /**
- * The groups of the settings list behind `More` (`SCR-SHELL-01`, *More: the settings list*), in
+ * The groups of the settings list behind `More` (*More: the settings list*), in
  * the order the page draws them. The words are `packages/i18n`'s.
  */
 export const SETTINGS_GROUPS = ['you', 'team', 'company', 'catalog', 'agent', 'money'] as const;
@@ -27,7 +27,7 @@ export const SETTINGS_ROWS = [
 export type SettingsRow = (typeof SETTINGS_ROWS)[number];
 
 /**
- * Where each row sits and what opens it: the F2 matrix's own capability (`F7-48` — the list
+ * Where each row sits and what opens it: the matrix's own capability (the list
  * never offers a screen the role cannot open), or none for a screen every signed-in person has.
  * A limited grant opens the row (`can`), as it opens the screen.
  */
@@ -42,14 +42,14 @@ const SETTINGS_ROW_RULE: Record<SettingsRow, { group: SettingsGroup; opens: Capa
   catalog: { group: 'catalog', opens: 'onboarding.manage_catalog' },
   agent: { group: 'agent', opens: 'onboarding.configure_agent' },
   collections: { group: 'money', opens: 'payments.connect_gateway' },
-  // Seeing the billing state is everyone's; its money and acts are the Owner's (`M12-56`).
+  // Seeing the billing state is everyone's; its money and acts are the Owner's.
   billing: { group: 'money', opens: null },
   usage: { group: 'money', opens: 'billing.view_usage_and_invoices' },
 };
 
 /**
  * Each row's address segment under `More`, one fact on both apps: the web's `/more/team` and the
- * phone's `raylinea://more/team` are the same link (`M01-61`). A segment changed here changes a
+ * phone's `raylinea://more/team` are the same link. A segment changed here changes a
  * public address.
  */
 export const SETTINGS_SEGMENT: Record<SettingsRow, string> = {
@@ -68,7 +68,7 @@ export const SETTINGS_SEGMENT: Record<SettingsRow, string> = {
 };
 
 /**
- * The Roles reference opened from Assign Roles (`SCR-M01-14`, `d-from-assign`): one word on both apps
+ * The Roles reference opened from Assign Roles (`d-from-assign`): one word on both apps
  * — the web's `?from=` and the phone's route param — so its way back names Assign Roles.
  */
 export const OPENED_FROM_ASSIGN_ROLES = 'assign-roles';
@@ -128,7 +128,7 @@ export function settingsRowOfSegment(segment: string): SettingsRow | null {
 /**
  * The settings page a person's list opens first when it stands beside settings pages at the shell's
  * desktop width — its first row — or null when it has nothing to move between (one row), and so
- * stays a list page with no side list (`SCR-SHELL-01`, *More: the settings list*).
+ * stays a list page with no side list (*More: the settings list*).
  */
 export function firstSettingsPageBeside(roles: readonly RolePreset[]): SettingsRow | null {
   const rows = settingsRowsFor(roles).flatMap((group) => group.rows);

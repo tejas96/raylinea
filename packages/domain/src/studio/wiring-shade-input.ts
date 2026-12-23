@@ -6,7 +6,7 @@ import type { StringId } from './wiring-ids';
 import type { WiringRules } from './wiring-lengths';
 import { boxOf, panelsOn, stringsAt, type WiringWork, wiringWorkOf } from './wiring-work';
 
-/** A string in shade on an input of its own (`T-M05-006`, `E04`): it no longer pulls down the one beside it. */
+/** A string in shade on an input of its own: it no longer pulls down the one beside it. */
 
 /** A free input of its own inverter for a string that shares its input now; `null` with none that suits it. */
 function ownInputIn(work: WiringWork, string: WiredString): StringOnBox | null {

@@ -4,7 +4,7 @@ import type { InHand } from './wiring-hand-things';
 import type { BoxId, CableName, ModelId, StringId } from './wiring-ids';
 
 /**
- * The Wiring step's own state (`T-M05-006`): what stands at its foot and what is picked there. The
+ * The Wiring step's own state: what stands at its foot and what is picked there. The
  * design's changes are the `wiring-hand-*` files'; this holds only what the screen shows. With no wiring
  * yet the offer stands there by itself, until × puts it aside: one Undo of the yes brings it back.
  */

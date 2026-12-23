@@ -19,7 +19,7 @@ import { MIN_TOUCH_TARGET } from '../support/touch-target';
 import { WhatYouSellStepAsHeld } from './SetupWhatYouSell.story';
 
 /**
- * The what-you-sell step at the board's two widths (`SCR-M01-04`): two questions in one column
+ * The what-you-sell step at the board's two widths: two questions in one column
  * with the way on held on screen; at 1536 the cards stay a stacked list under the question, at the
  * frame's `list` measure. The size is an empty box under its tier line until it is declared. A
  * refused `Continue` rings what is owed and moves focus there; a failed save takes the heading and

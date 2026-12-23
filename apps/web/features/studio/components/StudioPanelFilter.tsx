@@ -11,7 +11,7 @@ const WATTS = { min: 300, max: 750, step: 5 } as const;
 const USUAL: readonly PanelTechnology[] = ['topcon', 'mono_perc', 'bifacial', 'hjt', 'poly'];
 
 /**
- * The filter (`T-M05-004`, S20): the least watts, the technologies, and the marks a panel must carry.
+ * The filter: the least watts, the technologies, and the marks a panel must carry.
  * A mark no panel of the catalog carries rests, with its reason.
  */
 export function StudioPanelFilter({ picker, moves, words }: PickerFacts) {

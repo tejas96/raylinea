@@ -17,7 +17,7 @@ import {
 } from './support';
 
 /**
- * Referral (`M02-16`): a lead referred by an existing customer links the two — the referred lead
+ * Referral: a lead referred by an existing customer links the two — the referred lead
  * carries "came from" naming the referrer, the referrer's record lists whom they referred, and both
  * streams say so; a referrer who is not a customer is the name typed. Attribution only.
  */

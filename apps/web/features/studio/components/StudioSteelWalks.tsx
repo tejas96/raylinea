@@ -7,7 +7,7 @@ import { GroupRow, ListedRows, OfferRow, UseAsk } from './StudioSteelWalkRows';
 import type { WalksFacts } from './walks-facts';
 
 /**
- * The walkways at the foot of the Structure step (`T-M05-005`): the paths offered (`K01`, `K03`,
+ * The walkways at the foot of the Structure step: the paths offered (`K01`, `K03`,
  * `K04`, `E26`), from More with the walkways already laid listed first, each opening its own sheet; one
  * walkway's choices (`K02`), drawing one, and its ends and corners (`K07`). An offer has ×, which means
  * *not now*; a sheet that changes the steel has *Undo* and *Done*.

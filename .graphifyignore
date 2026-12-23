@@ -21,19 +21,6 @@ pnpm-lock.yaml
 apps/mobile/ios/
 apps/mobile/android/
 
-# Working documents, not knowledge. Task files are read ONE AT A TIME while
-# building a slice, so they deliberately inline the requirement rows
-# verbatim — 1,125 of them byte-identical to the PRD cell they quote. That self-containment
-# is the point for a human; for a graph it is 1,600+ requirement rows instantiated twice and
-# 102 three times, diluting every real requirement node. docs/prd/ is canonical for
-# requirement text. The index file below is NOT excluded — it carries process
-# knowledge that duplicates nothing.
-# Patterns target the FILES, not the directories: a gitignore-style negation cannot
-# re-include a file whose parent directory is excluded, so `docs/tasks/` would have
-# swallowed its own README.
-docs/tasks/*.md
-!docs/tasks/README.md
-
 # Render harness. Its fixtures carry fabricated product data — invented tariffs, vendors and
 # rupee amounts — which a graph would learn as real market facts, and it describes an
 # apps/web route that does not exist.
@@ -46,12 +33,11 @@ infra/README.md
 
 # Operational state — external-account setup, what is blocked on company registration.
 # Real and current, but it is account bookkeeping rather than product or code knowledge,
-# and it churns independently of both. Product truth is docs/prd/; the graph should reach
-# for that instead.
+# and it churns independently of both.
 infra/ops/
 
 # Planning-plugin working state — specs, plans and subagent scratch. Not repo knowledge;
-# CLAUDE.md §8 puts it here rather than in the documentation tree.
+# it stays git-ignored.
 .superpowers/
 
 # Binary assets — no text to graph. Explicit rather than relying on graphify's own
@@ -78,7 +64,7 @@ packages/i18n/src/locales/**/messages.ts
 # island. The nodes are JSON keys, not entities — "$schema", "bracketSpacing",
 # "dom.iterable", "noEmit", "!**/dist". apps/mobile/package.json alone was the
 # single largest file in the graph (96 nodes); biome.json (88) outweighed
-# a large PRD module (42). They also created ~12 of the top-30 "communities"
+# a large product module (42). They also created ~12 of the top-30 "communities"
 # (Worker Package Manifest, Knip Dead-Code Config, ...), displacing real subsystems.
 # Note the workspace dep graph is NOT lost by this: it was never captured — the
 # @raylinea/* deps became isolated nodes inside each manifest's own community,

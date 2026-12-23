@@ -136,7 +136,7 @@ function SideOfRoof({ side, facts }: { side: SideTile; facts: TileFacts }) {
 }
 
 /**
- * The card's choice as pictures of the person's own roof (`T-M05-004`, S9 to S13): the four ways a
+ * The card's choice as pictures of the person's own roof: the four ways a
  * flat roof's rows may lie, or the sides of a sloped one. One side alone needs no picture.
  */
 export function StudioPanelsTiles(facts: TileFacts) {

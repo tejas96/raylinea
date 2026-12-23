@@ -3,7 +3,7 @@ import type { LoadingBarSize } from '../LoadingBars/LoadingBars.types';
 /** The cluster shows four discs, then its own *+N* (`AvatarGroup`). */
 export const GRANT_DISCS_SHOWN = 4;
 
-/** The grant cluster's disc size, in px (`SCR-M01-13`, `size: 36`). */
+/** The grant cluster's disc size, in px (`size: 36`). */
 export const GRANT_DISC_SIZE = 36;
 
 /** At or above this layer width the editor is the side panel, whose width the board gives (560). */

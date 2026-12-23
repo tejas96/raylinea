@@ -5,6 +5,6 @@ import { InviteLandingScreen } from '../../screens/invite-landing';
  * group in root.tsx — never per screen here.
  */
 export const openScreens = {
-  /** The invite text's link (`SCR-M01-08`, brief ruling 16): `raylinea://invite/<token>`. */
+  /** The invite text's link (brief ruling 16): `raylinea://invite/<token>`. */
   InviteLanding: { screen: InviteLandingScreen, linking: 'invite/:token' },
 };

@@ -16,7 +16,7 @@ import { leadFilesOf, memberNameOf } from '../crm/crm.public';
 const person = alias(userAccount, 'project_person');
 
 /**
- * A project's blocks under its hero (`M08-16`), each from the record it names: the journey, the open
+ * A project's blocks under its hero, each from the record it names: the journey, the open
  * wait, the checklist, the install steps, the crew, the project's files and the lead's — read side
  * by side on the caller's transaction, each bounded by the one project.
  */

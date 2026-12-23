@@ -35,7 +35,7 @@ import { frameLowM, roofFrameOf } from './steel-ready-roofs';
 import { tableLeadsOf } from './steel-tables';
 
 /**
- * The steel a yes on the card writes (`T-M05-005`): each line's rows on its picked frame,
+ * The steel a yes on the card writes: each line's rows on its picked frame,
  * one frame for each kind, hold and height band, every number copied in from the market's facts. A
  * cable frame and an in-roof kit come with the maker the company typed; block feet start tied into the
  * slab where a cyclone passed near or the code's wind is high.

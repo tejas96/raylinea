@@ -6,7 +6,7 @@ import { shownAsSent } from './assembled';
 type T = Translator['t'];
 
 /**
- * Your picture's words (`T-M05-002d`): the reading pill, the refusals, the North, plan and unit
+ * Your picture's words: the reading pill, the refusals, the North, plan and unit
  * cards, the plan's row in the picture menu, and what the bar says about a picture of your own.
  * Units (mm, cm, m, in, ft) are never translated.
  */

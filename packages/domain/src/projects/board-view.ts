@@ -13,11 +13,10 @@ import { BLOCKER_PARTIES, type BlockerParty, type BlockerReason } from './vocabu
 import { daysFrom } from './waits';
 
 /**
- * The board as both platforms draw it (`SCR-M08-01`, ruling 2026-11-10): what needs the person —
+ * The board as both platforms draw it (ruling 2026-11-10): what needs the person —
  * the acts only they can do, then the waits by party with the company's own first — and every live
  * project by stage, oldest first, each with its days. The stage rail on the desktop and the stage
- * sheet on the phone read the same stops. Nothing here is on a clock and nothing is a % (`M08-12`,
- * `M08-13`).
+ * sheet on the phone read the same stops. Nothing here is on a clock and nothing is a %.
  */
 
 /** One project as the board reads it — the wire's card, by shape. */
@@ -64,7 +63,7 @@ export interface BoardFacts {
   readonly live: readonly BoardCard[];
 }
 
-/** A card with its days in stage, counted on the company's day (`M08-11`). */
+/** A card with its days in stage, counted on the company's day. */
 export interface BoardRow {
   readonly card: BoardCard;
   readonly days: number;
@@ -111,7 +110,7 @@ export interface BoardChoice {
   readonly stage: ProjectChainStage | null;
   /** Typed into the board's search: a name, a place or a project number. Blank shows all. */
   readonly searched: string;
-  /** The reader may move projects on; a reader who only reads (`M08-18`) has nothing to do here. */
+  /** The reader may move projects on; a reader who only reads has nothing to do here. */
   readonly canAct: boolean;
   /** The handed-over projects, read only while that stop is chosen; null otherwise. */
   readonly handedOver: readonly BoardCard[] | null;

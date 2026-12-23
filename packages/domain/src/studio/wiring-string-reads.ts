@@ -6,7 +6,7 @@ import { SAME_WAY_DEG, turnBetween, type WiringSite, wayOfPanel } from './wiring
 import { boxOf, inputFitOf, panelsOn, type WiringWork } from './wiring-work';
 
 /**
- * One string of a wiring as a person reads it (`T-M05-006`), or one line of small inverters: how long it
+ * One string of a wiring as a person reads it, or one line of small inverters: how long it
  * may be, and what is wrong with it.
  */
 

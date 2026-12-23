@@ -76,7 +76,7 @@ export const styles = StyleSheet.create({
     height: 5,
     borderRadius: theme.radius['r-pill'],
   },
-  // biome-ignore lint/plugin/raw-white: float — a menu, a list, a calendar, a toast, a bubble: white with its shadow (F7-15)
+  // biome-ignore lint/plugin/raw-white: float — a menu, a list, a calendar, a toast, a bubble: white with its shadow
   onSelected: { backgroundColor: colors['text-inverse'] },
 });
 
@@ -165,7 +165,7 @@ export function CalendarCell({
       <Pressable
         /* The whole fact in the accessible name — a marker's label is read out with its date. */
         accessibilityLabel={spokenDayOf(words, spokenDate, marker, locked)}
-        /* WHICH DATE IS CHOSEN, said rather than tinted (F7-12) — the web's `aria-pressed`. And a
+        /* WHICH DATE IS CHOSEN, said rather than tinted — the web's `aria-pressed`. And a
            LOCKED date announces off while staying pressable, so the refusal it hands to `onBlocked`
            is reachable: the web's `aria-disabled={locked}`, which is deliberately not the `disabled`
            prop. An omitted member falls back to that prop inside the primitive. */

@@ -1,8 +1,7 @@
 /**
  * The settings module's export surface (apps/api/CLAUDE.md §Local conventions): the module, the
- * seed the tenant-creation transaction runs so a company is never observed without its defaults
- * (`M01-28`, `M01-54`), those defaults in one reader's words, and the service whose `quietHoursOf` holds a notification's push
- * (`F6-14`).
+ * seed the tenant-creation transaction runs so a company is never observed without its defaults,
+ * those defaults in one reader's words, and the service whose `quietHoursOf` holds a notification's push.
  */
 export { documentDefaultsIn } from './internal/document-defaults';
 export {

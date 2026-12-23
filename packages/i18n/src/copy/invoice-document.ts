@@ -2,15 +2,15 @@ import type { BilledLedgerMeter, BillingCycle, Tier } from '@raylinea/domain';
 import type { MessageRef } from '../runtime';
 
 /**
- * Every word an invoice's PDF prints (`M12-44`, `M12-45`), in the company's document language. The
+ * Every word an invoice's PDF prints, in the company's document language. The
  * figures, the number, the registrations and the parties arrive as they were stored; the tax codes
  * (`CGST`) and the scheme's registration name (`GSTIN`) are the pack's and print as they are.
  */
 export const INVOICE_DOCUMENT = {
-  /** A registered supplier's invoice carries the scheme's tax; an unregistered one's is plain (`F1-29`). */
+  /** A registered supplier's invoice carries the scheme's tax; an unregistered one's is plain. */
   taxInvoice: /*i18n*/ { id: 'Tax invoice' },
   plainInvoice: /*i18n*/ { id: 'Invoice' },
-  /** A refund's credit note (`M12-47`): taxed or plain as its invoice was. */
+  /** A refund's credit note: taxed or plain as its invoice was. */
   taxCreditNote: /*i18n*/ { id: 'Tax credit note' },
   plainCreditNote: /*i18n*/ { id: 'Credit note' },
   /** The invoice a credit note pays back. */
@@ -44,7 +44,7 @@ export const INVOICE_CYCLE: Record<BillingCycle, MessageRef> = {
   yearly: /*i18n*/ { id: 'billed yearly' },
 };
 
-/** What an overage line bills, by its meter (`BM-16`). */
+/** What an overage line bills, by its meter. */
 export const INVOICE_METER: Record<BilledLedgerMeter, MessageRef> = {
   voice_minutes: /*i18n*/ { id: 'Voice minutes' },
   marketing_sends: /*i18n*/ { id: 'Marketing sends' },
@@ -52,7 +52,7 @@ export const INVOICE_METER: Record<BilledLedgerMeter, MessageRef> = {
 };
 
 /**
- * A tier's name, the same in every language (`BM-11`, `§04.2`: a tier label renders as-is). Plain
+ * A tier's name, the same in every language (`§04.2`: a tier label renders as-is). Plain
  * strings, never catalog messages, so no translation can rename a tier.
  */
 export const TIER_LABEL: Record<Tier, string> = {

@@ -20,11 +20,11 @@ const moneyWith = (amount: number, battery: typeof BATTERY | null = null) => {
 };
 
 /*
- * `M06-36` and the step-3 ruling on the discount's base: tax is worked out on the price the
+ * The rule and the step-3 ruling on the discount's base: tax is worked out on the price the
  * customer pays, so a discount past the price leaves nothing to tax — the tax is zero, never a
  * refund — and the payable states the negative so Generate can block on it.
  */
-describe('proposalMoney — a discount past the price taxes nothing (M06-36)', () => {
+describe('proposalMoney — a discount past the price taxes nothing', () => {
   it.each([
     ['one paisa short of the price', 17_499_999, 1, 0, 1, false],
     ['exactly the price', 17_500_000, 0, 0, 0, true],

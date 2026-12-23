@@ -29,7 +29,7 @@ export function useFilePick(): (target: FilePickTarget, photoOnly?: boolean) => 
       target.retryUpload();
       return;
     }
-    // An install step's evidence is a photo (`M08-45`): no PDF is offered for it.
+    // An install step's evidence is a photo: no PDF is offered for it.
     const offered = photoOnly ? choices.slice(0, 2) : choices;
     const title = photoOnly ? words.photoTitle : words.title;
     const pickFrom = (index: number) => {

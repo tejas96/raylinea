@@ -6,7 +6,7 @@ import { type MarketFormat, useFormat } from '@raylinea/ui';
 import { speed } from './weather-units';
 
 /**
- * A company frame's signed limits beside this roof's own facts (`T-M05-005`, `E20`): two numbers side by
+ * A company frame's signed limits beside this roof's own facts: two numbers side by
  * side on each line, and only the one that goes past stands orange. A limit its source names not is
  * said so; a fact not known here is said so too, never guessed.
  */

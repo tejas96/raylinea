@@ -53,8 +53,8 @@ export interface ToldNotice {
 }
 
 /**
- * One look at a billing notice's ladder, and the clear a charge makes (`M12-09`, `M12-39`,
- * `M12-42`). They cross every company, so they ride the admin pool.
+ * One look at a billing notice's ladder, and the clear a charge makes.
+ * They cross every company, so they ride the admin pool.
  */
 @Injectable()
 export class BillingNoticeAdminRepository {
@@ -126,7 +126,7 @@ export class BillingNoticeAdminRepository {
 }
 
 /**
- * `M12-09` — a charge that ends a company's unpaid spell clears every open notice of the company
+ * A charge that ends a company's unpaid spell clears every open notice of the company
  * it paid for, on the charge's own transaction, and ends their ladders: a reactivation pays on a
  * new row, and the old row's win-backs must stop with it.
  */

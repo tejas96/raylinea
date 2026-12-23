@@ -1,5 +1,5 @@
 /**
- * The page of a PDF we lay (`T-M05-002d`, ruling 6): no question first. A page drawn in lines is a
+ * The page of a PDF we lay (ruling 6): no question first. A page drawn in lines is a
  * plan when its lines outnumber its words, so a page of specifications in a table loses to a floor
  * plan; a page whose plan is a picture — a builder's brochure — is laid as a photo. A page that
  * names the roof or the terrace wins over a floor's, since the roof is what the studio draws.

@@ -33,7 +33,7 @@ function Chosen({ on }: { on: boolean }) {
 }
 
 /**
- * *Look* (`T-M01-030`): the cover picture every new proposal starts with — one of the platform's
+ * *Look*: the cover picture every new proposal starts with — one of the platform's
  * four, or the company's own photo — and the brand, which is Branding's and only linked here.
  */
 export function DefaultsLook({
@@ -122,7 +122,7 @@ export function DefaultsLook({
 }
 
 /**
- * *Pages* (`T-M01-030`): one row per page with its thumbnail and a switch. The cover, the price
+ * *Pages*: one row per page with its thumbnail and a switch. The cover, the price
  * page and the terms carry a lock and *Always*, never a switch.
  */
 export function DefaultsPages({

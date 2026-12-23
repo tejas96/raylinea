@@ -16,7 +16,7 @@ import {
 import { baseHolesOf } from './steel-maker-joint-parts';
 
 /**
- * The flat plates' own holes for the workshop (`T-M05-005`): a leg's cleat plate's, as its maker drew
+ * The flat plates' own holes for the workshop: a leg's cleat plate's, as its maker drew
  * them (`legCleatOf`), and a base plate's round its middle (`baseHolesOf`) — a cast J-bolt's in the
  * pack's wider hole, an anchor's in its own. Each hole from the plate's first edge along its length
  * and across from its middle line, mm; with the plate's sides, its distance from every edge.

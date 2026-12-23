@@ -32,7 +32,7 @@ export const entitlementOverrideKind = pgEnum(
 const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
 
 /**
- * A company's current limit per key (`M12-16`): the one runtime gate, read on the hot path by its
+ * A company's current limit per key: the one runtime gate, read on the hot path by its
  * primary key. Rewritten in place by the act that changes it — the trial's start, a charge, an
  * override — on that act's transaction; it keeps no history (the causing rows are the record).
  * `entitlement_key` is open text, never an enum: domain's `ENTITLEMENT_KEYS` is what writes it.
@@ -63,7 +63,7 @@ export const entitlement = pgTable(
 );
 
 /**
- * Support's audited acts on a company's limits and trial (`M12-19`, `M12-52`): who, what, why and
+ * Support's audited acts on a company's limits and trial: who, what, why and
  * when, never a manual edit. A `goodwill_credit` raises one key for the life of its subscription;
  * a `trial_extension` moved the trial's end, once per company. Append-only: no role under
  * `app_user` holds UPDATE, DELETE or TRUNCATE (`append-only-ledgers.ts`).
@@ -87,7 +87,7 @@ export const entitlementOverride = pgTable(
     entitlementKey: text('entitlement_key'),
     credit: bigint('credit', { mode: 'number' }),
     reason: text('reason').notNull(),
-    /** The staff member's own account (`F2-24`). */
+    /** The staff member's own account. */
     issuedBy: uuid('issued_by')
       .notNull()
       .references(() => userAccount.id),
@@ -100,7 +100,7 @@ export const entitlementOverride = pgTable(
       table.subscriptionId,
       table.issuedAt,
     ),
-    /** `M12-52` — one trial extension per company. */
+    /** One trial extension per company. */
     uniqueIndex('entitlement_override_one_trial_extension')
       .on(table.tenantId)
       .where(sql`${table.kind} = 'trial_extension'`),

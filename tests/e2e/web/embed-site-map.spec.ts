@@ -10,7 +10,7 @@ import { expectNoSeriousViolations } from '../support/axe';
 import { SITE_POINT, withoutMapService } from '../support/studio';
 
 /**
- * `/embed/site-map` (`SCR-M05-01`, T-M05-001a): the map under the pin, as a phone's web view shows
+ * `/embed/site-map`: the map under the pin, as a phone's web view shows
  * it. The page opens with no session and speaks only the bridge's messages. It speaks first —
  * ready for a point, or unavailable where no map key is set — and with the map service down it
  * says `failed`, so the app can offer the retry; it never reports a move it did not see. Which

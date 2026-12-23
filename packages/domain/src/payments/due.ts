@@ -4,11 +4,11 @@ import type { ProjectChainStage, ProjectStage } from '../projects/stages';
 import type { TrancheState } from './vocabulary';
 
 /**
- * When a part fell due (`M11-11`, `M11-12`): the moment the project first REACHED its stage
+ * When a part fell due: the moment the project first REACHED its stage
  * (owner ruling 2026-11-10) — a later stage counts, so a skipped stage is passed. A move back
  * below it takes the due-ness away again only while nobody has asked for that money or been paid
  * any of it (ruling 2026-11-10): once a customer was asked, the part stays due. A cancel moves
- * nothing either way — what was owed at the cancel is still owed (`M11-50`).
+ * nothing either way — what was owed at the cancel is still owed.
  */
 
 /** One row of the project's stage history: where it went, and when. */
@@ -38,7 +38,7 @@ export function dueSinceOf(
 }
 
 /**
- * Where a waiting part sits on Money due (`M11-54`): part paid, wherever it stands; else due on the
+ * Where a waiting part sits on Money due: part paid, wherever it stands; else due on the
  * day it fell due and late from the day after — no grace and no threshold.
  */
 export const MONEY_DUE_GROUPS = ['late', 'due', 'part'] as const;

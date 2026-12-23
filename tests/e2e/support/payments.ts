@@ -12,7 +12,7 @@ import { API } from './api-log.ts';
 import { PACK } from './project-facts.ts';
 
 /*
- * What the payments flows share (`M11`, no gateway: the company's own UPI QR, its bank, money
+ * What the payments flows share (no gateway: the company's own UPI QR, its bank, money
  * recorded by hand), web and phone. A fresh company starts with the standard splits, the first its
  * default, so a project won through the api has its parts and its first part due at Won
  * (`apps/api/src/modules/projects/projects.schedule.repository.ts`). Kept free of Playwright at
@@ -71,8 +71,7 @@ export function dueNow(payments: ProjectPayments) {
 }
 
 /**
- * The payments' words for their phone flows (`SCR-M11-02`, `SCR-M11-04`;
- * `mobile/project-payments.yaml`, `collections-settings.yaml`), handed to Maestro by
+ * The payments' words for their phone flows (`mobile/project-payments.yaml`, `collections-settings.yaml`), handed to Maestro by
  * `mobile-cli.ts`. The company has no UPI ID and no bank yet, so the collect sheet opens on UPI
  * naming what to add, and the bank way says the same of the bank.
  */

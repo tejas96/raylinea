@@ -14,7 +14,7 @@ interface BrandVerdictLineProps {
   children: string;
 }
 
-/** One full verdict: a GLYPH plus the words and the ratio's tier — never a coloured dot alone (F7-12). */
+/** One full verdict: a GLYPH plus the words and the ratio's tier — never a coloured dot alone. */
 export function BrandVerdictLine({ kind, children }: BrandVerdictLineProps) {
   return (
     <View style={styles.row}>

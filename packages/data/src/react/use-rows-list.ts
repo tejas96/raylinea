@@ -63,7 +63,7 @@ function rowsListedOf(document: StudioDocument, suns: PanelSuns): RowsListed {
   };
 }
 
-/** The list of every row (`T-M05-004`, S30), made only while it stands open. */
+/** The list of every row, made only while it stands open. */
 export function useRowsList(
   foot: PanelsFoot | null,
   document: StudioDocument | null,

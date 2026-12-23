@@ -1,6 +1,6 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
- * The words of *You're ready*, setup's last screen (`SCR-M01-06`, `M01-26`): the heading, the
+ * The words of *You're ready*, setup's last screen: the heading, the
  * company read back, the two doors, and the wall when the company cannot be read — authored once for both platforms (Law 11).
  */
 import type { Translator } from '../runtime';

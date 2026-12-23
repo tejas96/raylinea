@@ -166,7 +166,7 @@ function Body(props: ProposalTemplateSettingsProps) {
 }
 
 /**
- * Proposal defaults on the phone (`SCR-M01-19`, `T-M01-030`): the builder's own frame over seven
+ * Proposal defaults on the phone: the builder's own frame over seven
  * parts — back, the page's name, the eye; the parts as one row; the part's title with what is in
  * force; a peek of the page it feeds; the builder step's own controls; and the dock.
  */

@@ -19,7 +19,7 @@ import { steelPickOfBar, steelPickOfSpot } from './steel-pick';
 import type { SteelSizeMark } from './steel-sizes-view';
 
 /**
- * Every size a person may read off the steel (`T-M05-005`), at its points in the world: from far
+ * Every size a person may read off the steel, at its points in the world: from far
  * one mark a row; closer its spacing, its ends, its free height, its tilt, each leg and the weight on
  * each foot. Made once for each steel the maker answers; the page shows what its screen has room for.
  */

@@ -51,7 +51,7 @@ export function stackedSlotsOf<Row>(
 }
 
 /**
- * **Whether a card holds an editor**, so whether it is a tile. A tile never holds a field (`F7-49`):
+ * **Whether a card holds an editor**, so whether it is a tile. A tile never holds a field:
  * a record with a cell to edit lies on the page as the grid's rows do, and every other record is a
  * tile. Only the columns the card shows count — a `hideStacked` editor is not on the card.
  */

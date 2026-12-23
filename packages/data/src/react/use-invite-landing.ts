@@ -80,7 +80,7 @@ const LANDING_PRESSES: ReadonlySet<InviteLandingPress> = new Set<LandingPress>([
 ]);
 
 /**
- * `SCR-M01-08`'s flow for the link's `token`. The reducer decides; this hook only does what it asked
+ * The flow for the link's `token`. The reducer decides; this hook only does what it asked
  * for — the read, the code sent on arrival through the session store (so the challenge is the
  * store's, as the door's is), the join, the retry, the ask and the decline — and the
  * once-a-second clock while the resend gap runs. The join admits the session last: the app's

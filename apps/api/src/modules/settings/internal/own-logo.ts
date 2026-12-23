@@ -33,7 +33,7 @@ export async function refuseUnlessOwnLogo(
 }
 
 /**
- * The company's own cover photo (`T-M01-030`): stored through the same door as its logo — the
+ * The company's own cover photo: stored through the same door as its logo — the
  * company's own confirmed image, or refused at its field.
  */
 export async function refuseUnlessOwnCoverPhoto(

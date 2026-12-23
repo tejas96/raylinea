@@ -30,7 +30,7 @@ export type PackParts =
     };
 
 /**
- * The handover pack's rows (`M08-46`, `M08-48`): every done checklist row's files in the pack's
+ * The handover pack's rows: every done checklist row's files in the pack's
  * row order, then each other file switched on for the customer — and, once made, the pack itself
  * on the `handover_pack` row.
  */

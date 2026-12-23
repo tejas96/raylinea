@@ -42,7 +42,7 @@ import { type RowsSource, rowSheetOf } from './steel-rows-of';
 
 /**
  * The acts of the changes by hand to a row, a joint, a leg's feet, the floor's fall and a picked part
- * that is no leg (`T-M05-005`). Made each render and kept stable by the caller (`useStableMoves`), so
+ * that is no leg. Made each render and kept stable by the caller (`useStableMoves`), so
  * each reads the newest state; each change is one Undo step through the step's one commit.
  */
 

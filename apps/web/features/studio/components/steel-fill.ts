@@ -15,7 +15,7 @@ import {
 } from './steel-meshes';
 
 /**
- * The steel's meshes, filled by the looks (`T-M05-005`): each section's true bars, the plain boxes,
+ * The steel's meshes, filled by the looks: each section's true bars, the plain boxes,
  * and the small parts — the feet stay on a plain box's table, a bolt or a clamp only on a true one. A
  * cleat cut from an angle is a short piece of that section, so it joins its section's own mesh.
  */

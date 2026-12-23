@@ -14,7 +14,7 @@ const groundBoxShape = {
 const providerAddressSchema = z.string().url().startsWith('https://');
 
 /**
- * A picture of the ground the browser loads from Google itself (`T-M05-002`, the owner's plan of
+ * A picture of the ground the browser loads from Google itself (the owner's plan of
  * 11 Dec 2026): its address — signed with the api's secret where one is set — its zoom, the ground
  * one of its pixels covers, and the ground it covers. Google lets the browser keep it 24 hours.
  */

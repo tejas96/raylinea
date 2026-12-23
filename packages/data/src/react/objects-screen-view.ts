@@ -23,7 +23,7 @@ import type { PointerScale } from './roof-step-view';
 import type { ObjectShadeCut } from './site-layer';
 
 /**
- * The Objects step's view model (`T-M05-003`): what the screen draws and what each act does. The
+ * The Objects step's view model: what the screen draws and what each act does. The
  * screen renders it; every decision is made in `use-objects-step.ts` over domain's builders.
  */
 

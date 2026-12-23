@@ -9,7 +9,7 @@ import { packWord } from '../support/project-facts';
 import { passTheOwnersMark } from '../support/shell';
 
 /**
- * `/more/collections` (`SCR-M11-04`): the owner sets the company's own UPI ID once and tests it
+ * `/more/collections`: the owner sets the company's own UPI ID once and tests it
  * with a one-rupee QR from their own phone; the bank is the business profile's, shown here, and
  * the market's ways to record sit below. A saved UPI ID draws the test QR and stays across a
  * reload; one that does not read as name@bank is refused at its field and draws none. A person

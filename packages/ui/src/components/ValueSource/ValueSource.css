@@ -1,6 +1,6 @@
 /* ValueSource — attribution, not a marker. No pill, no tint: the treatment must not look like
    FieldOverride's, because the two say opposite things about whether anything happened to the
-   value. Both levels read in secondary text: the line is load-bearing (`F7-11`), and the glyph and
+   value. Both levels read in secondary text: the line is load-bearing, and the glyph and
    the word, not a quieter ink, say which level it is. */
 
 .hg-value-source {

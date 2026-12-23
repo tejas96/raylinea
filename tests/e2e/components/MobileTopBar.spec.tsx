@@ -7,8 +7,8 @@ import { MIN_TOUCH_TARGET } from '../support/touch-target';
 import { ScrollingTopBar } from './MobileTopBar.story';
 
 /**
- * The phone header (`MS12-19`, the design system's open-page `MobileTopBar`): the wordmark over
- * the company's name as words — no chip, it opens nothing (`F7-15`) — then the round search and
+ * The phone header (the design system's open-page `MobileTopBar`): the wordmark over
+ * the company's name as words — no chip, it opens nothing — then the round search and
  * bell in the card colour a control takes on the page (`primitives/Ground`), and the avatar. A page opened from a list shows its way back and its title instead.
  */
 const en = await createTranslator('en');

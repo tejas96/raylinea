@@ -8,8 +8,8 @@ import type { BillingValue, BillingWorkingPart } from './BillingStrip.types';
 
 /**
  * A value's runs as a line's children: a figure's run changes the face to mono with tabular
- * figures (`F7-09`) and nothing else, so it keeps the line's size, weight and colour. Words stay
- * bare strings, so the holding `Text` resolves their script's face (`F3-13`).
+ * figures and nothing else, so it keeps the line's size, weight and colour. Words stay
+ * bare strings, so the holding `Text` resolves their script's face.
  */
 export function valueRuns(value: BillingValue): ReactNode[] {
   return value.map((run, index) =>

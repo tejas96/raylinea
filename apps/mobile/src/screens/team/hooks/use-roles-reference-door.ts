@@ -4,7 +4,7 @@ import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/n
 import { useCallback } from 'react';
 
 /**
- * Assign Roles' way to the Roles reference and back (`SCR-M01-14`): the editor steps aside keeping
+ * Assign Roles' way to the Roles reference and back: the editor steps aside keeping
  * its ticks, the reference is pushed over Team — pushed, not navigated: Team is this same route,
  * and `navigate` would only change its params — and Team opens the editor again when it is back in
  * view.

@@ -43,7 +43,7 @@ export interface CompanyLogo {
 }
 
 /**
- * The company's logo on its profile (`SCR-M01-05`, `logo-invalid-limits-stated`). An image is
+ * The company's logo on its profile (`logo-invalid-limits-stated`). An image is
  * checked on the device the moment it is chosen and held there: nothing is stored before the act,
  * so an image chosen and then abandoned leaves no file behind.
  */

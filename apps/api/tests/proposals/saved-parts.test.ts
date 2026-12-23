@@ -13,7 +13,7 @@ import {
 } from './support';
 
 /**
- * The company's saved parts on the wire (`T-M06-034`, `M06-28`): a cable, electrical or structure
+ * The company's saved parts on the wire: a cable, electrical or structure
  * part added once and offered on every later proposal — with no price and no count — kept clean of
  * the same part typed twice, and written only by who holds the catalog grant.
  */
@@ -155,7 +155,7 @@ describe.skipIf(skip)('Saved parts, over HTTP against a migrated database', () =
     );
   });
 
-  it('each change to a part is on the company’s record under who made it; a save that changes nothing is not (F2-22)', async () => {
+  it('each change to a part is on the company’s record under who made it; a save that changes nothing is not', async () => {
     const made = await add(owner(), { ...polycab, kind: 'structure', brand: 'Apollo' });
     const id = made.body.id;
     const edit = { brand: 'Apollo', specification: 'GI', warranty: null, description: null };

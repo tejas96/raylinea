@@ -7,7 +7,7 @@ import { raisedCard } from '../Import/Import.surfaces.native';
 import type { ItemCardProps } from './CatalogItemForm.parts.types';
 
 /**
- * One raised card of the add sheet (`SCR-M01-16`, the 375 frames): its glyph on its iris, its title
+ * One raised card of the add sheet (the 375 frames): its glyph on its iris, its title
  * as the section's heading, then its fields. A page ground, so a field in it takes the well.
  */
 export function ItemCard({ glyph, hue, title, trailing, children }: ItemCardProps) {

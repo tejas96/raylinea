@@ -5,7 +5,7 @@ import { readMinimumClientVersion } from '../../src/common/client-version';
 import { bootHttp, type Http, skipWithoutHarness } from '../support/http';
 
 /**
- * The api with NO minimum phone version — the default (`F4-36`). Cleared in a hoisted block,
+ * The api with NO minimum phone version — the default. Cleared in a hoisted block,
  * because `.env.local` may set one and `ENV` is frozen at import.
  */
 vi.hoisted(() => {

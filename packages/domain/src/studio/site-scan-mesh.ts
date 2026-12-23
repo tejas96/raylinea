@@ -2,7 +2,7 @@ import type { GroundBox } from './ground';
 import type { HeightGrid } from './site-data';
 
 /**
- * LiDAR's scan as one lit surface (`T-M05-002g`, step 5): each of the site data's grids as an
+ * LiDAR's scan as one lit surface: each of the site data's grids as an
  * indexed mesh of its cells — the sharp grid round the roofs at its own 0.25 m, the metre grid
  * round it out to the data's edge — with the normals the light needs. Worked in the studio's Web
  * Worker; within a budget of triangles a phone draws smoothly, a grid too fine for it is thinned.

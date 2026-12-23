@@ -4,7 +4,7 @@ import type { ShellGlyphName } from '../AppShell/ShellGlyph.icons';
 import type { StatusTone } from '../StatusMark';
 
 /**
- * Each standing's tone (`M06-48`): waiting on a person is info or neutral, the customer's yes
+ * Each standing's tone: waiting on a person is info or neutral, the customer's yes
  * success, a change asked warning, their no danger. The word beside it carries the fact.
  */
 export const PROPOSAL_STANDING_TONE: Record<ProposalStanding, StatusTone> = {

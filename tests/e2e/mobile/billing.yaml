@@ -1,6 +1,6 @@
-# Billing: the owner's page on a fresh trial (`SCR-M12-02` frame 7), opened from settings — the
+# Billing: the owner's page on a fresh trial, opened from settings — the
 # plan with its state, the usage, the payment method set up later, no invoice yet and no cancel —
-# then `Change plan` to the plans (`SCR-M12-03`): a plan picked opens its review as a sheet, which
+# then `Change plan` to the plans: a plan picked opens its review as a sheet, which
 # closes; then back to Billing and to settings.
 appId: com.raylinea.app
 ---
@@ -22,7 +22,7 @@ appId: com.raylinea.app
 - scrollUntilVisible:
     element:
       text: "${NO_INVOICES_YET}.*"
-# A trial is not cancelled from here: it simply ends (`M12-50`, cancel is an active plan's).
+# A trial is not cancelled from here: it simply ends (cancel is an active plan's).
 - assertNotVisible: ${CANCEL_SUBSCRIPTION}
 - scrollUntilVisible:
     element: ${CHANGE_PLAN}

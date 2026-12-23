@@ -20,7 +20,7 @@ import { quadsOf } from './panel-card-plan';
 import type { LiePicture, Quad, SideTile } from './panel-card-view';
 import type { LayoutRead } from './use-panel-layouts';
 
-/** The card's choices as pictures (`T-M05-004`, S9 to S13): a flat roof's four layouts, a sloped roof's sides. */
+/** The card's choices as pictures: a flat roof's four layouts, a sloped roof's sides. */
 
 /** A layout's rows with the surface each stands on: a row cut short keeps its own row's. */
 export function groundsOf(layout: PanelLayout): (row: RowDraft) => RowGround {

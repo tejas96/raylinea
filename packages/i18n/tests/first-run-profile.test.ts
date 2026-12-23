@@ -8,7 +8,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { type FirstRunProfileWords, firstRunProfileWords } from '../src/copy/first-run-profile';
 import { createTranslator } from '../src/runtime';
 
-/** First-Run Profile's words (`SCR-M01-09`): the board's, word for word, the pronoun ruled out (ruling 15). */
+/** First-Run Profile's words: the board's, word for word, the pronoun ruled out (ruling 15). */
 const FACTS = {
   inviterName: 'Rajesh Kulkarni',
   invitedName: 'Anjali Kulkarni',

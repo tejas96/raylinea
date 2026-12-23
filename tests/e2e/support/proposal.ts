@@ -6,7 +6,7 @@ import { CUSTOMER, captureLead, ownerWithCompany } from './project';
 import { startProposalBody } from './proposal-flow';
 
 /*
- * The proposals specs' way to a proposal (`M06`). A new company holds none, so each spec captures
+ * The proposals specs' way to a proposal. A new company holds none, so each spec captures
  * its lead and starts the lead's draft through the api under the owner's own session, as the start
  * sheet sends it. A generated proposal needs the builder's steps; the builder's own flow drives
  * those (`proposals-[id]-build.spec.ts`).
@@ -49,7 +49,7 @@ export async function ownerWithDraft(
 
 /**
  * A ready draft generated and shared through the api: answers the customer's link. `language` is
- * the lead's own, which the page reads in (`F5-08`); none leaves the company's.
+ * the lead's own, which the page reads in; none leaves the company's.
  */
 export async function sharedLinkOf(
   page: Page,
@@ -119,7 +119,7 @@ const FIVE_PARTS = [
     wattPeak: 500,
     technology: 'topcon',
     warranty: '25 years',
-    // The subsidy scheme's panel gate (`M06-23`): a home system's panels are domestic cells.
+    // The subsidy scheme's panel gate: a home system's panels are domestic cells.
     certifications: [{ scheme: 'DCR', reference: null }],
   },
   {

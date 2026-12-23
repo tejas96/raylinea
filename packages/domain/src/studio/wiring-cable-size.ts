@@ -1,7 +1,7 @@
 import type { BreakerRule, CableSize, CableTable, WiringMarketFacts } from '../format/wiring-facts';
 
 /**
- * How thick a cable of the wiring is (`T-M05-006`): the smallest size of the market's list that carries
+ * How thick a cable of the wiring is: the smallest size of the market's list that carries
  * its fuse or its breaker in the heat there, and loses little enough.
  */
 

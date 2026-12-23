@@ -22,7 +22,7 @@ import {
 } from './support';
 
 /**
- * The proposal record on the wire (`T-M06-032`, `T-M06-023`, `T-M06-001`): who may start and edit
+ * The proposal record on the wire: who may start and edit
  * one, that it is visible exactly where its lead is, that a lead holds one open draft, and that a
  * commit is taken on the revision it was typed on — never merged.
  */
@@ -150,7 +150,7 @@ describe.skipIf(skip)('The proposal record, over HTTP against a migrated databas
   });
 
   it.each([true, false])(
-    'a copy for a lead keeps its source’s Quick flag (%s), whatever the client sends (T-M06-001)',
+    'a copy for a lead keeps its source’s Quick flag (%s), whatever the client sends',
     async (quick) => {
       const source = await aDraft(owner(), await aLead(owner()), quick);
       const copy = await start(owner(), await aLead(owner()), {

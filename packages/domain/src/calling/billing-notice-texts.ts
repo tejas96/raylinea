@@ -2,13 +2,13 @@ import type { BillingNotice } from '../commerce/billing-notices';
 import { type PackLabel, UI_LANGUAGES, type UiLanguage } from '../format/languages';
 
 /**
- * One billing notice as the platform texts it to an owner's phone (`M12-40`, `F1-38`): a
+ * One billing notice as the platform texts it to an owner's phone: a
  * registered template, per language, with `{company}` and `{link}` slots.
  */
 export interface BillingNoticeText {
   readonly text: PackLabel;
   /**
-   * Read by nothing: no company keeps a launch price (`BM-42`). The India literal still carries
+   * Read by nothing: no company keeps a launch price. The India literal still carries
    * it, as `null`, because an api of the release before requires the key in every pack it parses
    * (`D396`).
    */
@@ -16,9 +16,9 @@ export interface BillingNoticeText {
 }
 
 /**
- * The market's out-of-app stack for billing notices, SMS leg (`M12-40`). PARTIAL on purpose: a
+ * The market's out-of-app stack for billing notices, SMS leg. PARTIAL on purpose: a
  * notice whose template is not yet registered is absent, and its SMS does not go — in-app and push
- * carry the ladder meanwhile (`F1-38`, activation not scope).
+ * carry the ladder meanwhile (activation not scope).
  */
 export type BillingNoticeTexts = Readonly<Partial<Record<BillingNotice, BillingNoticeText>>>;
 

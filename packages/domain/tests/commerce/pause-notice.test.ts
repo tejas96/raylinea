@@ -18,7 +18,7 @@ const HALTED_PAUSES: BillingCapability[] = [
   'team_invites',
 ];
 
-describe('pauseNoticeOf — what paused, what still works, and the one act (M12-31, F8-34)', () => {
+describe('pauseNoticeOf — what paused, what still works, and the one act', () => {
   it.each<{ phase: BillingPhase; paused: BillingCapability[]; act: string | null }>([
     { phase: 'trialing', paused: [], act: null },
     { phase: 'active', paused: [], act: null },

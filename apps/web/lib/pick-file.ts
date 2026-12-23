@@ -8,11 +8,11 @@ import type {
 } from '@raylinea/data/react';
 import { FILE_SUBJECT_RULES } from '@raylinea/domain';
 
-/** A photo's longest side once shrunk (`F8-36`): readable, and light on a slow network. */
+/** A photo's longest side once shrunk: readable, and light on a slow network. */
 const PHOTO_SIDE_PX = 2048;
 const PHOTO_QUALITY = 0.8;
 
-/** A lead's file — the bill, a roof photo, an ID (`M02-32`). */
+/** A lead's file — the bill, a roof photo, an ID. */
 export function pickLeadFile(files: LeadFiles): void {
   pickFile(files, FILE_SUBJECT_RULES.lead.contentTypes);
 }
@@ -32,7 +32,7 @@ export function pickProjectFile(screen: ProjectScreen, place: FilePlace): void {
   );
 }
 
-/** A receipt photo (`M11-37`): the browser's chooser for images, shrunk, with a local preview. */
+/** A receipt photo: the browser's chooser for images, shrunk, with a local preview. */
 export function pickReceiptPhoto(
   onPicked: (photo: { readonly file: PickedFile; readonly preview: string }) => void,
   onRefused: () => void,

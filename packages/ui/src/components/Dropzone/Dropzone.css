@@ -133,7 +133,7 @@
   color: var(--danger-text);
 }
 
-/* THE WAITING COUNT AND THE RETRY (M11-37 P0 / SCR-M11-03, F4-21). The count is its OWN element
+/* THE WAITING COUNT AND THE RETRY. The count is its OWN element
    above the sentence, so `heldMessage` replaces the wording and never the number. Warning, not
    danger: nothing has failed — the photos exist and are waiting. Only what a flush REPORTED is
    danger.
@@ -188,7 +188,7 @@
   padding: 0 var(--sp-4);
   border: none;
   border-radius: var(--r-pill);
-  /* The opposite of what holds it (F7-15), flat. */
+  /* The opposite of what holds it, flat. */
   background: var(--hg-control-fill);
   display: inline-flex;
   align-items: center;

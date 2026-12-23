@@ -26,10 +26,10 @@ import {
 } from './support';
 
 /**
- * A tenant sees exactly its market's platform slice plus its own SKUs (`M01-33`, AC-1), against
+ * A tenant sees exactly its market's platform slice plus its own SKUs, against
  * REAL state: an item listed only in another market never reaches its list or its item route,
  * another tenant's SKU never appears, its own does; a hidden item leaves the list and still
- * resolves by id (`M01-37`, AC-8). Every row is this run's, found by the run's own word.
+ * resolves by id. Every row is this run's, found by the run's own word.
  */
 
 const run = aRunTag();

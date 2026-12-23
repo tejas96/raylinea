@@ -25,7 +25,7 @@ function leavingField(press: () => void): () => void {
   };
 }
 
-/** A settings page's parts as one scrolling row (`T-M01-030`): the one in view is ink words in an ink outline. */
+/** A settings page's parts as one scrolling row: the one in view is ink words in an ink outline. */
 function PartTabs({ props, at }: { props: ProposalBuilderProps; at: number }) {
   const { strip, placed } = useChosenInView(at);
   return (
@@ -61,7 +61,7 @@ function PartTabs({ props, at }: { props: ProposalBuilderProps; at: number }) {
 }
 
 /**
- * The builder's frame on the phone (`T-M06-002`): icon bar, track, the large title with the save
+ * The builder's frame on the phone: icon bar, track, the large title with the save
  * state, the step, and the dock — which stays whole above the keyboard while a field is in use.
  * The phone app has one form: `wide` and the stage are the web's, and are not drawn here.
  */

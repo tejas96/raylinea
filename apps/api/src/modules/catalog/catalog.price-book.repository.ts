@@ -16,7 +16,7 @@ import { memberAct, recordAuditEntry } from '../audit/audit.public';
 
 /** A rate as stored: the amount is the column's numeric text, in its version's currency. */
 export interface StoredRate {
-  /** The tenant's name for the rate — one value, shown as written (`F3-10`). */
+  /** The tenant's name for the rate — one value, shown as written. */
   readonly name: string;
   readonly basis: PriceBookRateBasis;
   readonly amount: string;
@@ -43,9 +43,9 @@ export interface VersionToPublish {
 }
 
 /**
- * The price book on the runtime pool (`M01-48`): versions and their rates are append-only, so
+ * The price book on the runtime pool: versions and their rates are append-only, so
  * nothing here updates or deletes. A publish holds the tenant's price-book lock, so two publishes
- * at once land one after the other with the next two numbers (§M01.5 edge cases).
+ * at once land one after the other with the next two numbers.
  */
 @Injectable()
 export class CatalogPriceBookRepository {

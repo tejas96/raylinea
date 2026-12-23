@@ -3,7 +3,7 @@ import type { CustomerPageScreen } from '@raylinea/data/react';
 import type { CustomerProposalWords } from '@raylinea/i18n';
 import { Button, ShellGlyph } from '@raylinea/ui';
 
-/** Which answers the page still takes (`F5-21`: scopes ∩ phase, one answer per version). */
+/** Which answers the page still takes (scopes ∩ phase, one answer per version). */
 export interface Answering {
   /** Accept, a change or a decline is still open on this version. */
   readonly mayRespond: boolean;
@@ -12,7 +12,7 @@ export interface Answering {
 }
 
 /**
- * The page's two acts (`F5-43`, `F5-52`): Accept, and the one door to everything else. On a phone
+ * The page's two acts: Accept, and the one door to everything else. On a phone
  * they sit in the bar that stays in thumb reach; at the desktop's room, in the card beside the
  * content. After an answer only the question and the call are left.
  */

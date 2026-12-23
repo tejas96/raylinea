@@ -7,7 +7,7 @@ import { leadScopeWhere } from './crm.scope.repository';
 import type { LeadReader } from './internal/reader';
 
 /*
- * Who a number belongs to and the dedupe sheet's facts about them (`M02-07`, `M02-08`, `M02-10`),
+ * Who a number belongs to and the dedupe sheet's facts about them,
  * read once for every place a number meets an existing customer — quick add's match and the import
  * preview's duplicates.
  */
@@ -88,7 +88,7 @@ interface SheetFactRow {
   readonly inScope: boolean;
 }
 
-/** One lead's facts as this reader may see them: only the three outside their scope (`M02-08`). */
+/** One lead's facts as this reader may see them: only the three outside their scope. */
 export function sheetFactsOf(top: SheetFactRow, reader: LeadReader): DedupeMatchWire {
   const { record } = dedupeSheetOf(
     { ...top, lastContactAt: top.lastContactAt.getTime() },
@@ -113,7 +113,7 @@ export function sheetFactsOf(top: SheetFactRow, reader: LeadReader): DedupeMatch
 
 /**
  * The sheet's facts of each customer's current lead, in one read — a page of the import preview's
- * duplicates (`M02-20`). A customer without a lead names none.
+ * duplicates. A customer without a lead names none.
  */
 export async function sheetFactsOfCustomers(
   tx: DbTransaction,

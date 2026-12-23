@@ -24,14 +24,14 @@ import { OpenRow } from './OpenRow';
 interface PlanCardProps {
   plan: PricingPlan;
   cycle: BillingCycle;
-  /** `All limits` stands open on this card — 2 rows grow to 8 in one group (`SCR-M12-01` 10). */
+  /** `All limits` stands open on this card — 2 rows grow to 8 in one group. */
   open: boolean;
   onToggle: () => void;
   /** Enterprise's act; `null` when the book names no sales address. */
   onTalkToSales: (() => void) | null;
 }
 
-/** The plan as content, never a choice: nothing on this page is picked (`SCR-M12-01` 2, 15). */
+/** The plan as content, never a choice: nothing on this page is picked. */
 export function PlanCard({ plan, cycle, open, onToggle, onTalkToSales }: PlanCardProps) {
   const t = useTranslate();
   const words = planWords(t, useFormat());

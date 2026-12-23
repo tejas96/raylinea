@@ -18,7 +18,7 @@ import {
 } from './steel-walks-site';
 
 /**
- * A panel laid over a walkway (`T-M05-005`): the change that does it is held in the
+ * A panel laid over a walkway: the change that does it is held in the
  * step where it was made for one question — *Move the walkway* off the new glass, or *Keep the panel*
  * and take out the walkway's stretch under it. Nothing is saved before the answer. An inspection
  * walkway hangs under the frame on purpose, so it never asks; a walkway the glass stood over already

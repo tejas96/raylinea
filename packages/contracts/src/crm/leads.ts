@@ -43,13 +43,13 @@ import {
 const c = initContract();
 
 /*
- * The leads reads (`SCR-M02-02` … `04`): the list, the inbox and one lead. Every read applies the
- * reader's visibility scope (`F2-12`…`F2-14`); a lead outside it answers 404.
+ * The leads reads: the list, the inbox and one lead. Every read applies the
+ * reader's visibility scope; a lead outside it answers 404.
  */
 
 /**
  * The list's state filter: the active leads, or one parked or closed state. Junk is never listed —
- * it lives in search alone (`M02-55`, `M02-58`).
+ * it lives in search alone.
  */
 export const leadListStateSchema = z.enum([
   'active',
@@ -57,12 +57,12 @@ export const leadListStateSchema = z.enum([
 ]);
 export type LeadListState = z.infer<typeof leadListStateSchema>;
 
-/** What the list orders by (`M02-40`: the bill is sortable); each runs newest or largest first by default. */
+/** What the list orders by (the bill is sortable); each runs newest or largest first by default. */
 export const leadListSortSchema = z.enum(LEAD_LIST_SORTS);
 export type LeadListSort = z.infer<typeof leadListSortSchema>;
 
 /**
- * The Leads list (`SCR-M02-03`). With no `state` it lists the open work — active and snoozed
+ * The Leads list. With no `state` it lists the open work — active and snoozed
  * leads; `unassigned` keeps leads with no owner and wins over an `ownerId`. The bill bounds
  * are in the tenant's currency and keep only leads whose bill is known; `q` keeps a name, city or
  * number match.
@@ -83,7 +83,7 @@ export type LeadListQuery = z.infer<typeof leadListQuerySchema>;
 
 /**
  * One lead as the Leads list shows it: its summary, the day a snoozed lead wakes, the failed tries
- * since its last answered call (`M02-43`) and its next step — the soonest-due open task, with a
+ * since its last answered call and its next step — the soonest-due open task, with a
  * custom task's own words; `null` when none is open.
  */
 export const leadListRowSchema = leadSummarySchema.extend({
@@ -102,7 +102,7 @@ export type LeadListRow = z.infer<typeof leadListRowSchema>;
 /**
  * The pipeline the list sits in, counted under the reader's scope and the owner filter alone —
  * whatever else is filtered, so the meter keeps its shape while a filter narrows the rows: each
- * stage's active and snoozed leads (a stage with none is absent) and the dormant leads (`M02-52`).
+ * stage's active and snoozed leads (a stage with none is absent) and the dormant leads.
  */
 export const leadPipelineSchema = z.object({
   byStage: z.array(z.object({ stage: leadStageSchema, count: z.number().int().nonnegative() })),
@@ -118,9 +118,9 @@ export const leadListSchema = paginated(leadListRowSchema).extend({
 export type LeadList = z.infer<typeof leadListSchema>;
 
 /**
- * The Lead Inbox (`SCR-M02-02`, `M02-23`): unassigned active leads from every channel, newest
+ * The Lead Inbox: unassigned active leads from every channel, newest
  * first, with how many came by each source, how many have waited MORE than 24 hours (the
- * escalation's rule, `M02-50`), and when the oldest waiting one arrived — `null` when none waits.
+ * escalation's rule), and when the oldest waiting one arrived — `null` when none waits.
  */
 export const leadInboxSchema = paginated(leadSummarySchema).extend({
   currencyCode: currencyCodeSchema,
@@ -132,7 +132,7 @@ export const leadInboxSchema = paginated(leadSummarySchema).extend({
 });
 export type LeadInbox = z.infer<typeof leadInboxSchema>;
 
-/** The six qualifying answers beside the bill (`M02-39`), each a gap while null. */
+/** The six qualifying answers beside the bill, each a gap while null. */
 export const qualifyAnswersSchema = z.object({
   roofOwnership: roofOwnershipSchema.nullable(),
   roofType: roofTypeSchema.nullable(),
@@ -143,7 +143,7 @@ export const qualifyAnswersSchema = z.object({
 export type QualifyAnswers = z.infer<typeof qualifyAnswersSchema>;
 
 /**
- * The R9 facts beside the lead's state (`M02-49`…`M02-56`). `wakeOn` is set while snoozed,
+ * The R9 facts beside the lead's state. `wakeOn` is set while snoozed,
  * `resurfaceOn` while a loss is postponed, `noCallUntil` while "not interested" holds calls off.
  * `lastClose` keeps the latest disqualify, loss or junk — reason, when and who — after a reopen too.
  */
@@ -190,7 +190,7 @@ export const leadProposalSchema = z.object({
   /** When the proposal was started — the withdraw sheet's "Made by … · 11 Nov". */
   madeAt: z.string().datetime(),
   updatedAt: z.string().datetime(),
-  /** Live on the lead — a draft, shared, accepted or declined one — so two of them is the collision (`M06-58`). */
+  /** Live on the lead — a draft, shared, accepted or declined one — so two of them is the collision. */
   live: z.boolean(),
 });
 
@@ -202,7 +202,7 @@ export const leadProposalsSchema = z.object({
   items: z.array(leadProposalSchema),
   canStart: z.boolean(),
   canWithdraw: z.boolean(),
-  /** Another lead of the same customer holds a live proposal (`M06-58`). */
+  /** Another lead of the same customer holds a live proposal. */
   sibling: z
     .object({ leadId: uuidSchema, proposalId: uuidSchema, number: z.string().nullable() })
     .nullable(),
@@ -210,7 +210,7 @@ export const leadProposalsSchema = z.object({
 export type LeadProposals = z.infer<typeof leadProposalsSchema>;
 
 /**
- * One lead, as Lead Detail shows it (`M02-32`): the header facts, its customer with contacts, the
+ * One lead, as Lead Detail shows it: the header facts, its customer with contacts, the
  * qualifying answers, the R9 standing, the call facts, where it came from, the booked visit, open
  * tasks and each section's count. Designs and proposals count 0 until their modules land.
  */
@@ -221,11 +221,11 @@ const leadDetailShape = {
   qualify: qualifyAnswersSchema,
   qualifiedAt: z.string().datetime().nullable(),
   lifecycle: leadLifecycleSchema,
-  /** Failed manual attempts since the last answered call (`M02-43`). */
+  /** Failed manual attempts since the last answered call. */
   unansweredCalls: z.number().int().nonnegative(),
-  /** False when the customer is do-not-call or a wrong number: no dial offer anywhere (`M02-44`). */
+  /** False when the customer is do-not-call or a wrong number: no dial offer anywhere. */
   canDial: z.boolean(),
-  /** The referrer — a customer's record, or the name the person typed (`M02-16`). */
+  /** The referrer — a customer's record, or the name the person typed. */
   cameFrom: z.object({ customerId: uuidSchema.nullable(), name: z.string().nullable() }).nullable(),
   visit: visitSchema.nullable(),
   openTasks: z.array(taskSchema),
@@ -234,11 +234,11 @@ const leadDetailShape = {
     proposals: z.number().int().nonnegative(),
     files: z.number().int().nonnegative(),
   }),
-  /** The project a won lead became (`M07-62`, `M08-02`); null before the win. */
+  /** The project a won lead became; null before the win. */
   project: z.object({ id: uuidSchema, number: z.string() }).nullable().optional(),
-  /** Where the system goes and its supply (`M06-09`, `M06-16`): the lead's own facts, each a gap while null. */
+  /** Where the system goes and its supply: the lead's own facts, each a gap while null. */
   site: leadSiteSchema.optional(),
-  /** The lead's proposals as its section shows them (`M06-02`, `M06-25`, `M06-58`); absent on an older api. */
+  /** The lead's proposals as its section shows them; absent on an older api. */
   proposals: leadProposalsSchema.optional(),
 };
 

@@ -7,7 +7,7 @@ const SERVER_ERROR = status.serverError;
 const SANGLI = sangli;
 
 /**
- * Google's Solar API on answers made in the test (`T-M05-002`, part g; no Google data is kept in
+ * Google's Solar API on answers made in the test (part g; no Google data is kept in
  * the repo): asked at BASE and once more with the wider coverage after a not-found, its GeoTIFF
  * links fetched with the key and asked afresh once when they ran out, and the key never in an error.
  */

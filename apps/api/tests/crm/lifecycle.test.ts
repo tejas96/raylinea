@@ -20,7 +20,7 @@ import {
 } from './support';
 
 /**
- * The lead's R9 acts on the wire (`M02-45`, `M02-49`…`M02-56`, T-M02-015): each move is domain's
+ * The lead's R9 acts on the wire: each move is domain's
  * decision on the locked lead, written once to the lead, its funnel history and its timeline; a
  * move the lead's standing does not allow is refused with domain's reason and changes nothing.
  */
@@ -72,7 +72,7 @@ describe.skipIf(skip)('the lead lifecycle acts, over HTTP against a migrated dat
     expect(reopened.status).toBe(HttpStatus.OK);
     expect(reopened.body.lead).toMatchObject({ state: null, stage: 'new' });
     expect(reopened.body.lifecycle.reopenCount).toBe(1);
-    // The close stays on the record through the reopen (`M02-56`).
+    // The close stays on the record through the reopen.
     expect(reopened.body.lifecycle.lastClose).toMatchObject({ state: 'junk' });
     const moves = await movesOf(made.lead.id);
     expect(moves.map((move) => [move.fromState, move.toState, move.cause])).toEqual([
@@ -196,7 +196,7 @@ describe.skipIf(skip)('the lead lifecycle acts, over HTTP against a migrated dat
       });
       expect(edit.status).toBe(HttpStatus.UNPROCESSABLE_ENTITY);
       expect(edit.body).toMatchObject({ error: { code: 'DOMAIN_RULE_VIOLATION' } });
-      // A person must always be able to stop the calls, closed or not (`M02-44`).
+      // A person must always be able to stop the calls, closed or not.
       const stop = await owner().call('PATCH', `/leads/${made.lead.id}`, {
         doNotCall: true,
         capturedAt: now(),

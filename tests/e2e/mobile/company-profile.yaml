@@ -1,5 +1,5 @@
 # The company profile, as setup asks for it once: the owner saves what signup already holds and
-# goes on (`SCR-M01-05`). Settings opens the same page; its fields are the web suite's.
+# goes on. Settings opens the same page; its fields are the web suite's.
 appId: com.raylinea.app
 ---
 - extendedWaitUntil:

@@ -91,7 +91,7 @@ export function missingProofOf(
 }
 
 /**
- * The promise missed (`M07-62`, ruling 2026-11-10): the expected install date is behind the
+ * The promise missed (ruling 2026-11-10): the expected install date is behind the
  * company's today and the crew has not started.
  */
 export function isInstallDatePassed(

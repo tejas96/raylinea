@@ -29,7 +29,7 @@ import { StatCardDelta } from './StatCardDelta.native';
 import { StatCardStates } from './StatCardStates.native';
 
 const styles = StyleSheet.create({
-  /* The tile's look is `glassTileSurface` (`F7-49`), spread first in every frame. */
+  /* The tile's look is `glassTileSurface`, spread first in every frame. */
   card: {
     borderRadius: theme.radius['r-card-expressive'],
     padding: theme.spacing['sp-6'],

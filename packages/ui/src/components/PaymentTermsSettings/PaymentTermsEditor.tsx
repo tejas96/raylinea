@@ -22,7 +22,7 @@ function loadingOf(loading: boolean, label: TranslatedText): PreviewFrameLoading
 }
 
 /**
- * The editor's body (`SCR-M01-20` m20-c, m20-g): the schedule the customer gets on top, the
+ * The editor's body: the schedule the customer gets on top, the
  * template's name, a line per tranche, *Add a tranche*, then *Use for new proposals* and
  * *Archive*. The foot (`PaymentTermsFoot`) and the surface around them are the caller's.
  */

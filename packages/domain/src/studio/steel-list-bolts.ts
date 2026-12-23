@@ -14,7 +14,7 @@ import {
 import { BOLT_IN_LEG } from './steel-maker-legs';
 
 /**
- * The bolts of the parts list (`T-M05-005`): each small part's own bolt as the maker fastened it — a
+ * The bolts of the parts list: each small part's own bolt as the maker fastened it — a
  * person's, where they set one for its place, as long as what it goes through — else its frame's for
  * the joint; and what goes on them: a crush sleeve in each closed tube a bolt crosses, a square plate
  * washer under each nut on a slot and over each cast J-bolt's wider hole.

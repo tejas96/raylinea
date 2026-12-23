@@ -19,7 +19,7 @@ import type { HeightGrid, SiteBuilding } from './site-data';
 import { type FoundObject, foundKeyOf, type ObjectKind, objectTypeByHeight } from './site-objects';
 
 /**
- * The finder (`T-M05-003`, chunk 4): the things that can shade the roof, read from the site data
+ * The finder (chunk 4): the things that can shade the roof, read from the site data
  * the design already has — no new call. Trees and bushes stand off every building above the
  * ground; neighbours are the scan's buildings that are not the house; bumps stand on a roof above
  * its deck. Each keeps its true size from the scan and a ring: sure, or check. A thing is offered
@@ -93,7 +93,7 @@ function neighboursOf(input: FinderInput, suns: Suns): FoundObject[] {
 }
 
 /**
- * A neighbour by hand (`T-M05-003`, frame 9): the scan building a line of sight meets — the
+ * A neighbour by hand (frame 9): the scan building a line of sight meets — the
  * highest whose outline it crosses at its top — as a block with the scan's outline and height;
  * `null` on the house itself, between buildings, or with no scan.
  */
@@ -281,7 +281,7 @@ function seedNear(mask: Uint8Array, grid: HeightGrid, tapped: number): number | 
 }
 
 /**
- * Tap a bump (`T-M05-003`, frame 8): what the scan shows raised on a roof where a tap lands — its
+ * Tap a bump (frame 8): what the scan shows raised on a roof where a tap lands — its
  * kind by its size and its true size, read as the finder reads a bump, from a lower rise; `null` off
  * every roof, on the flat deck, or with no height data there.
  */

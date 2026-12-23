@@ -21,7 +21,7 @@ import {
 } from './support';
 
 /**
- * Lines traced on a roof and a round side's mark, on the wire (`T-M05-002`, the pencil plan's 4.1
+ * Lines traced on a roof and a round side's mark, on the wire (the pencil plan's 4.1
  * and 4.4, release 1): the faces a line cuts save in the record a roof keeps, so the saved design
  * is as before; the round mark is read one release before any studio writes it — it saves, reads
  * back whole and moves with a fixed pin; one that no longer fits its corners is kept as sent; a
@@ -61,7 +61,7 @@ describe.skipIf(skip)(
     const PICTURE_SCALE = 1;
 
     /**
-     * A roof cut by traced lines (`T-M05-002`, the pencil plan's 4.1), with a round side's mark that
+     * A roof cut by traced lines (the pencil plan's 4.1), with a round side's mark that
      * this release reads and the next writes (4.4): eight corners on a half-round end.
      */
     const ROUND_END = [

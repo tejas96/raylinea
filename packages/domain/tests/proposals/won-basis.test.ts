@@ -11,7 +11,7 @@ const proposal = (over: Partial<ProposalStatusFacts> = {}): ProposalStatusFacts 
 
 const SHARED = proposal({ status: 'shared', sharedVersion: 1 });
 
-describe('wonBasisOf — what Mark won may take (M07-62)', () => {
+describe('wonBasisOf — what Mark won may take', () => {
   it.each([
     [
       'the latest shared version was accepted',

@@ -3,7 +3,7 @@ import { Pressable, useFormat } from '@raylinea/ui';
 import type { ReactNode } from 'react';
 
 /**
- * A choice of the Panels step as a small drawing with its name (`T-M05-004`, S32, S35), in the Objects
+ * A choice of the Panels step as a small drawing with its name, in the Objects
  * step's own tile: what is put on a roof, and how panels are added.
  */
 export function StudioArtTile({

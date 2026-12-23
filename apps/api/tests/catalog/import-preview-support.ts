@@ -21,8 +21,8 @@ import {
 } from './support';
 
 /*
- * A panel price list matched into a preview — the state a preview read and a row fix start from
- * (`T-M01-030d`, `T-M01-030e`). Its lines begin on sheet row 3, below a title row and the header.
+ * A panel price list matched into a preview — the state a preview read and a row fix start from.
+ * Its lines begin on sheet row 3, below a title row and the header.
  */
 /** The three fields every mapping places: what names a product and what it costs. */
 export const PRICE_COLUMNS: readonly CatalogImportField[] = ['brand', 'model', 'rate'];

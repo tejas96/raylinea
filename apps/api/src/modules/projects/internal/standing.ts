@@ -35,7 +35,7 @@ export interface StandingFacts {
     readonly reason: BlockerReason;
     readonly startedOn: CalendarDate;
   } | null;
-  /** A part of the price is due and not fully paid — for a reader who may see money (`M11-53`). */
+  /** A part of the price is due and not fully paid — for a reader who may see money. */
   readonly moneyDue?: boolean;
 }
 

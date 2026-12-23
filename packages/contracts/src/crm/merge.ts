@@ -13,12 +13,12 @@ import { capturedAtSchema, customerSchema } from './schemas';
 const c = initContract();
 
 /*
- * Customer merge (`M02-59`…`M02-63`, `crm/merge-plan.ts`): pick the survivor, choose a side for
+ * Customer merge (`crm/merge-plan.ts`): pick the survivor, choose a side for
  * every field the two disagree on, and confirm. Everything re-points to the survivor, the loser
  * becomes a tombstone — never deleted — and no money moves. Both must be in the person's scope.
  */
 
-/** A field the compare step asks a side for (`M02-60`). Grows with the record; a read is extensible. */
+/** A field the compare step asks a side for. Grows with the record; a read is extensible. */
 export const mergeFieldSchema = z.enum(MERGE_FIELDS);
 export const mergeSideSchema = z.enum(['survivor', 'loser']) satisfies z.ZodType<MergeSide>;
 
@@ -38,7 +38,7 @@ const mergeCustomerSchema = z.object({
   city: z.string().nullable(),
 });
 
-/** What re-points from the loser to the survivor, counted (`M02-63`: the confirm says what moves). */
+/** What re-points from the loser to the survivor, counted (the confirm says what moves). */
 export const mergeMovesSchema = z.object({
   contacts: z.number().int().nonnegative(),
   leads: z.number().int().nonnegative(),
@@ -58,7 +58,7 @@ export const mergePreviewSchema = z.object({
   blocked: mergeBlockSchema.nullable(),
   /**
    * Blocked `out_of_scope`: who holds the record the reader cannot see, by name — never the record
-   * itself (`M02-08`'s rule) — so the reader knows whom to ask; `null` while that record waits
+   * itself — so the reader knows whom to ask; `null` while that record waits
    * unassigned, and for every other answer.
    */
   heldBy: z.string().nullable(),

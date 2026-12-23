@@ -15,7 +15,7 @@ export interface KeptPlane {
 }
 
 /**
- * The planes of a point, read back (`T-M05-004`). No tenant predicate, and that is correct: a point
+ * The planes of a point, read back. No tenant predicate, and that is correct: a point
  * on the map belongs to no company and holds nothing of one.
  */
 @Injectable()

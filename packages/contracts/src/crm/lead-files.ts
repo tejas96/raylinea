@@ -8,7 +8,7 @@ import { capturedAtSchema, memberRefSchema } from './schemas';
 const c = initContract();
 
 /*
- * A lead's files (`M02-32`, ruling 2026-11-10): the customer's bill, a roof photo, an ID — each a
+ * A lead's files (ruling 2026-11-10): the customer's bill, a roof photo, an ID — each a
  * file stored against the lead through the files routes, then put on the lead under its name. The
  * project won from the lead lists the same rows.
  */

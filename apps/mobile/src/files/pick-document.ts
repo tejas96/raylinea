@@ -12,7 +12,7 @@ import { bytesOfLocalFile } from './local-file';
 const CSV_ALIASES: readonly string[] = ['text/comma-separated-values'];
 
 /**
- * One spreadsheet from the system's document picker (`SCR-M01-17`), which asks for no permission:
+ * One spreadsheet from the system's document picker, which asks for no permission:
  * its name, its type and its bytes, read from a copy kept in the app's cache — a picked `content://`
  * address may stop reading once the picker closes. `null` when the person closed the picker. The
  * picker gives no saved date, so `savedAt` is `null`.

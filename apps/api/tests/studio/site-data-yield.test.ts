@@ -18,7 +18,7 @@ import {
 } from './support';
 
 /**
- * The year's yield of 1 kWp on the site data (`T-M05-002`, S2.6, R20): Sunlight's kWh per kWp,
+ * The year's yield of 1 kWp on the site data (S2.6, R20): Sunlight's kWh per kWp,
  * before system losses — the same figure the proposal's step 4 fills for the site's area, from the
  * source of record and kept per point, or the market's built-in estimate where it does not answer.
  */

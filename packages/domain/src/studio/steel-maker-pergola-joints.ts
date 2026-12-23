@@ -20,7 +20,7 @@ import { boltFor, braceStands, sizeFor } from './steel-maker-hand';
 import type { SteelMakerSite, SteelRowAsk } from './steel-maker-input';
 
 /**
- * What joins a pergola's steel beside its posts and beams (`T-M05-005`): a sag rod in each bay of a
+ * What joins a pergola's steel beside its posts and beams: a sag rod in each bay of a
  * row's purlins past the rule's span (MNRE: past 3 m), and the walk-under frames' brace rule along the
  * row — a short knee from each post to the purlin over it in the first bay and every few bays after it,
  * ending on a cleat, its bolts through the post and the cleat, each knee hanging no lower than the free

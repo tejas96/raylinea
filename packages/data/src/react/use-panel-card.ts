@@ -37,7 +37,7 @@ import { type MoreAsk, moreGainsOf, moreRoomOf } from './use-more-room';
 import type { LayoutRead, LayoutWanted } from './use-panel-layouts';
 
 /**
- * The card that offers a layout (`T-M05-004`): which layouts it needs, how many panels it shows, and
+ * The card that offers a layout: which layouts it needs, how many panels it shows, and
  * everything it says of them. It changes nothing of the design; its yes does (`use-panels-step.ts`).
  */
 

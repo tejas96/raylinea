@@ -28,7 +28,7 @@ export interface WiringCardFoot {
 }
 
 /**
- * A card at the foot of the Wiring step (`T-M05-006`), one at a time: its title, what it says beside it, ×,
+ * A card at the foot of the Wiring step, one at a time: its title, what it says beside it, ×,
  * and on a phone Undo beside the ×, since a laptop has its own among the tools. A tall one scrolls inside.
  */
 export function WiringCard({

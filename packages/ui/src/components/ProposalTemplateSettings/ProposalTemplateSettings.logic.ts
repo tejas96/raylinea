@@ -20,7 +20,7 @@ import type {
 } from './ProposalTemplateSettings.types';
 
 /**
- * Proposal defaults' own measures and pure answers (`SCR-M01-19`, `T-M01-030`), which both halves
+ * Proposal defaults' own measures and pure answers, which both halves
  * read: the parts as the builder's frame takes them, the page each feeds, and where a page stands
  * among the pages that print.
  */

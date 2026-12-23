@@ -16,8 +16,8 @@ const MARK = {
 } as const;
 
 /**
- * `SCR-SHELL-06`'s denial: a sheet at 375, a centred modal at 1536, rising as the overlay's own
- * motion (`F7-51`). Its ONE act is the strip's; a person who is not the Owner reads whose it is.
+ * The denial: a sheet at 375, a centred modal at 1536, rising as the overlay's own
+ * motion. Its ONE act is the strip's; a person who is not the Owner reads whose it is.
  */
 export function BillingDenial({
   denial,

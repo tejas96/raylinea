@@ -2,7 +2,7 @@ import type { RoofMaterial } from '@raylinea/domain';
 import type { ReactNode } from 'react';
 
 /*
- * Small line pictures of what a roof is made of (`T-M05-002`, part e), as the approved board draws
+ * Small line pictures of what a roof is made of, as the approved board draws
  * them: each shows the thing as a person sees it on site — a sheet's profile, a tile's rows, a
  * slab with its parapet — so a rep knows a trapezoidal sheet from an AC sheet in any language. No
  * words sit in a picture. One stroke in the current colour, so light and dark follow.

@@ -1,4 +1,4 @@
-/* Profile & preferences (`SCR-M01-11`), from the M01 board: the phone's page below the desktop
+/* Profile & preferences, from the M01 board: the phone's page below the desktop
    room, a column of `SettingsSection` cards at most 760 wide from it. */
 .hg-profile-preferences {
   display: flex;

@@ -26,10 +26,10 @@ const BILL: LeadFile = {
 };
 
 /**
- * Lead Detail's answers through the real client (`SCR-M02-04`): each qualify answer saves alone,
+ * Lead Detail's answers through the real client: each qualify answer saves alone,
  * a refused move says why where the person acted, and an act out keeps its sheet waiting.
  */
-describe('Lead Detail — qualify answers save alone (M02-39)', () => {
+describe('Lead Detail — qualify answers save alone', () => {
   it('an answer that fails keeps the others saved, and Try again saves it', async () => {
     const view = await mountedLead();
     answerNext('shading', { status: 500, body: refusal('INTERNAL') });
@@ -102,7 +102,7 @@ describe('Lead Detail — acts and their answers', () => {
     expect(view.result.current.acts.sheet).toEqual({ kind: 'snooze' });
   });
 
-  it('a call-back to a number no one may call says so in its sheet and sets nothing (M02-44)', async () => {
+  it('a call-back to a number no one may call says so in its sheet and sets nothing', async () => {
     const view = await mountedLead();
     answerNext('tasks', { status: 422, body: refusal('NUMBER_NOT_DIALLABLE') });
     act(() => view.result.current.acts.open({ kind: 'callBack' }));
@@ -139,7 +139,7 @@ describe('Lead Detail — acts and their answers', () => {
   });
 });
 
-describe('Lead Detail — the details a capture left out (M02-03)', () => {
+describe('Lead Detail — the details a capture left out', () => {
   it('the details sheet fills the name, empties the city back to its gap, and closes on the lead', async () => {
     const view = await mountedLead();
     act(() => view.result.current.acts.open({ kind: 'details' }));
@@ -179,7 +179,7 @@ describe('Lead Detail — the details a capture left out (M02-03)', () => {
   });
 });
 
-describe('Lead Detail — Book visit (M02-46)', () => {
+describe('Lead Detail — Book visit', () => {
   it('Book visit offers whom the booking read names, read only once the sheet opens', async () => {
     const view = await mountedLead();
     expect(view.result.current.surveyors.kind).not.toBe('ready');
@@ -190,7 +190,7 @@ describe('Lead Detail — Book visit (M02-46)', () => {
   });
 });
 
-describe('Lead Detail — Files (M02-32)', () => {
+describe('Lead Detail — Files', () => {
   it('the Files count is the lead’s own until its list is read, then the list’s', async () => {
     origin.files = [BILL, { ...BILL, id: `${BILL.id.slice(0, -1)}2`, name: 'Roof.jpg' }];
     const view = await mountedLead();

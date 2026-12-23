@@ -22,5 +22,5 @@ export function dockColumnsOf(shown: number, overflows: boolean): number {
   return Math.max(1, Math.min(shown + (overflows ? 1 : 0), ROOM.tiles / 2));
 }
 
-/** The digits give to the first nine faces on the stage (`SCR-M02-02`'s keys). */
+/** The digits give to the first nine faces on the stage. */
 export const KEYED_FACES = 9;

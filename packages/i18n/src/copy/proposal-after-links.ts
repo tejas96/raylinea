@@ -61,7 +61,7 @@ function lineOf(t: T, when: (instant: string) => string, link: CustomerLink) {
     : t(LINKS.openedOn, { ...facts, device: t(device) });
 }
 
-/** `ProposalLinks`' words (`SCR-M06-20`, `F5-30`), with how a moment reads on the tenant's clock. */
+/** `ProposalLinks`' words, with how a moment reads on the tenant's clock. */
 export function proposalLinksWords(t: T, formats: { readonly when: (instant: string) => string }) {
   const actWord = { copy: LINKS.copy, remint: LINKS.remint, revoke: LINKS.revoke };
   return {
@@ -118,7 +118,7 @@ const NEW_LINK = {
   make: /*i18n*/ { id: 'Make link and copy' },
 } as const;
 
-/** `NewLinkSheet`'s words (`F5-26`). */
+/** `NewLinkSheet`'s words. */
 export function newLinkWords(t: T) {
   return {
     title: t(NEW_LINK.title),

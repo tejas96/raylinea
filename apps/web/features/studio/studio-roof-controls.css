@@ -1,4 +1,4 @@
-/* The controls on a roof (`T-M05-002`, part b): its corners, its lengths, the + that adds a corner,
+/* The controls on a roof: its corners, its lengths, the + that adds a corner,
    the × of a picked corner, and the move and turn handles. */
 /* Each mark is a `Pressable`: its 44px target round the small mark a finger finds without covering
    the corner. The target is clear; the mark inside it is what shows. */

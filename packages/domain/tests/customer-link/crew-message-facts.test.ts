@@ -11,7 +11,7 @@ const DAY = {
 /* What to expect is the message's own words, beside the facts this reads: absent, nothing is missing. */
 const QUIET = { ...DAY, disturbance: null };
 
-describe('crewMessageMissing — the crew message states who, when and how long, or is not offered (F5-68)', () => {
+describe('crewMessageMissing — the crew message states who, when and how long, or is not offered', () => {
   it.each<[string, Parameters<typeof crewMessageMissing>[0], number, readonly string[]]>([
     ['every fact set', DAY, 2, []],
     ['no disturbance is fine: nothing to expect', QUIET, 2, []],

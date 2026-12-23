@@ -11,7 +11,7 @@ import type {
 import type { Translator } from '../runtime';
 
 /**
- * A finding of the check before Generate, in words (`M06-23`, `T-M06-022`). Each names what is
+ * A finding of the check before Generate, in words. Each names what is
  * wrong and what to do; a warning states both figures of its check; a check that could not run
  * says so and why, never passing silently. Every money figure is the server's own text.
  */
@@ -167,7 +167,7 @@ export function proposalCheckBlockWords(
   return { title, line: t(BLOCK.line, { fix, step: facts.step(block.step) }) };
 }
 
-/** A warning: both figures of its check. It never stops Generate (`M06-37`). */
+/** A warning: both figures of its check. It never stops Generate. */
 export function proposalCheckWarningWords(
   t: T,
   facts: ProposalFindingFacts,
@@ -222,7 +222,7 @@ export function proposalCheckWarningWords(
   }
 }
 
-/** A check that could not run: which, and why — never a silent pass (`M06-23`). */
+/** A check that could not run: which, and why — never a silent pass. */
 export function proposalCheckSkippedWords(t: T, skipped: SkippedCheck): FindingWords {
   return {
     title: t(SKIPPED_CHECK[skipped.check]),

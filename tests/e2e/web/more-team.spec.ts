@@ -20,17 +20,17 @@ import { freshMobile } from '../support/phone';
 import { passTheOwnersMark } from '../support/shell';
 
 /**
- * `/more/team` (`SCR-M01-12`, `T-M01-012b`, `T-M01-012c`): the team behind `More`, inside the
+ * `/more/team`: the team behind `More`, inside the
  * shell. A new company's owner is alone on it, so the page teaches — the owner's own card with
  * *You*, its *Deactivate* off because they are the only EPC Owner, and the empty state, with no
  * list head, under the head count every width's large title carries; at the desktop width the quiet
  * table shows the owner's row. CI's company has no team, so a search, the chips, the other rows and
  * their acts are the live-QA rows of
  * the task. The teaching state's *Invite your first teammate*, and at the desktop width the page
- * head's *Invite teammate*, open Invite Teammate over the page (`SCR-M01-07`, `T-M01-007`); a send
- * is the task's live-QA rows. The owner's own row opens Assign Roles (`SCR-M01-13`, `T-M01-013`): as
+ * head's *Invite teammate*, open Invite Teammate over the page; a send
+ * is the task's live-QA rows. The owner's own row opens Assign Roles: as
  * the only EPC Owner they cannot clear it, and the grant line says what the one preset gives. A
- * save whose request is cut off is read back before anything is said (`F8-36`), keeps the ticks
+ * save whose request is cut off is read back before anything is said, keeps the ticks
  * and says nothing changed; *Save roles* then retries. A save that takes a preset away asks first,
  * holds the editor under its confirm, and its toast's *Undo* writes the old set back once.
  */
@@ -54,20 +54,20 @@ test('the Team row opens the team; a new owner is alone, and the page teaches', 
   await expect(
     page.getByText(teamStatusWord(en.t, 'active'), { exact: false }).first(),
   ).toBeVisible();
-  // The only EPC Owner can never deactivate themself: the act is off and says why (F2-19, AC-1).
+  // The only EPC Owner can never deactivate themself: the act is off and says why.
   const acts = teamActWords(en.t, company);
   const own = page.getByRole('button', { name: acts.act('deactivate') });
   await expect(own).toHaveAttribute('aria-disabled', 'true');
   await expect(own).toHaveAccessibleDescription(acts.onlyOwner);
   // The teaching state has no list head: there is nothing to find yet.
   await expect(page.getByRole('searchbox', { name: en.t(TEAM.find) })).toHaveCount(0);
-  // The teaching state's own act opens Invite Teammate (`SCR-M01-12` m-teaching, `T-M01-007`).
+  // The teaching state's own act opens Invite Teammate.
   const invite = inviteWords(en.t);
   await page.getByRole('button', { name: invite.inviteFirst }).click();
   await expect(page.getByRole('dialog', { name: invite.title })).toBeVisible();
   await page.getByRole('button', { name: invite.cancel }).click();
   await expect(page.getByRole('dialog', { name: invite.title })).toHaveCount(0);
-  // The owner's own row opens Assign Roles; the only EPC Owner's preset is held and off (F2-19).
+  // The owner's own row opens Assign Roles; the only EPC Owner's preset is held and off.
   const [OWNER] = ROLE_PRESETS;
   const roles = assignRolesWords(en.t, {
     firstName: firstNameOf(OWNER_NAME),

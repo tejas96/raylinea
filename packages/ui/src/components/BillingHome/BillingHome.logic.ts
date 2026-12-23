@@ -53,7 +53,7 @@ const NOTHING_READ: BillingHomeView = {
 };
 
 /**
- * The billing home's view (`SCR-M12-02`): every figure the server worked out, formatted in the
+ * The billing home's view: every figure the server worked out, formatted in the
  * market's grouping; which need is in force is domain's `billingNeedOf`, handed in.
  */
 export function billingHomeViewOf(
@@ -79,7 +79,7 @@ export function billingHomeViewOf(
   };
 }
 
-/** `M12-56`: the state, its dates and whose act it is — no amount and no act (frame 18). */
+/** The state, its dates and whose act it is — no amount and no act (frame 18). */
 function memberViewOf(
   input: BillingInput,
   standing: BillingStanding,
@@ -137,7 +137,7 @@ function memberViewOf(
   };
 }
 
-/** `SCR-M12-04`'s meter rows, nearest their limits first (the server's order). */
+/** The meter rows, nearest their limits first (the server's order). */
 function usageOf(input: BillingInput, home: BillingHome): BillingUsageView {
   const { words } = input;
   const enterprise = home.standing.tier === 'enterprise';
@@ -168,7 +168,7 @@ function usageOf(input: BillingInput, home: BillingHome): BillingUsageView {
   };
 }
 
-/** The method as the gateway names it, never an instrument detail (`M12-10`; decision 6a). */
+/** The method as the gateway names it, never an instrument detail (decision 6a). */
 function methodOf(input: BillingInput, home: BillingHome): BillingMethodView {
   const { words } = input;
   const { method } = home;

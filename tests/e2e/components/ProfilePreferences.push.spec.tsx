@@ -7,7 +7,7 @@ import { expectTouchFloor } from '../support/touch-target';
 import { ProfilePreferencesAsHeld } from './ProfilePreferences.story';
 
 /**
- * Profile & preferences' push section and the push read's frames (`SCR-M01-11`, `F6-15`): a switch
+ * Profile & preferences' push section and the push read's frames: a switch
  * per group the person is shown, on while push is on; the Owner's Billing on, locked, its reason
  * one tap away; the page's loading bars and error banner while the read is out or failed; a
  * refused write on its own switch (D219). Each frame's picture is saved for the board comparison.

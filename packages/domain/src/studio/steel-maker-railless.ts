@@ -27,7 +27,7 @@ import {
 } from './steel-maker-roof-site';
 
 /**
- * Rail-less: the ribs are the rails (`T-M05-005`). One bracket under each clamp point, on the nearest
+ * Rail-less: the ribs are the rails. One bracket under each clamp point, on the nearest
  * rib inside the panel's clamp range, never on a lap rib; the bracket follows the roof's material — a
  * rib bracket on a trapezoidal sheet, a crown bracket on corrugated sheet, a seam clamp on a standing
  * seam. The clamped edge must cross the ribs, which run up the slope: the panels lie sideways, unless

@@ -9,7 +9,7 @@
    last figure it happened to hold.
 
    DIRECTION AND SENTIMENT ARE TWO FACTS. `deltaDir` is the arrow; `deltaSentiment` is the tint AND
-   a word, because F7-12 forbids a good/bad reading resting on colour alone. Sentiment defaults to
+   a word, because the rule forbids a good/bad reading resting on colour alone. Sentiment defaults to
    `neutral` — a caller that states only a direction makes no good/bad claim at all. Both live in
    `StatCardDelta`; how the figure itself is written is `StatCard.format`, shared with the native
    half so the two print the same number. */
@@ -125,7 +125,7 @@ export function StatCard({
     </>
   );
 
-  /* Tappable preview counts (SCR-M02-05 / SCR-M01-17): the whole card is the target, so it clears
+  /* Tappable preview counts: the whole card is the target, so it clears
      44×44 many times over, and it is a real button rather than a div with a click handler. The
      web half's hover ring is a CSS :hover rule rather than the source's two JS handlers.
 

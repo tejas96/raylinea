@@ -17,7 +17,7 @@ import type {
 /**
  * The new price-book version on the phone, as s-version-new draws it: its margin, what changed,
  * *Add a rate*, then the rates under how each is charged — a name that opens the rate sheet and one
- * small money box. The rows sit on the sheet: a tile never holds a field (`F7-49`).
+ * small money box. The rows sit on the sheet: a tile never holds a field.
  */
 export function VersionEdit(props: CatalogVersionEdit) {
   const { words } = props;

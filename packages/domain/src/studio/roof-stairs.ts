@@ -4,7 +4,7 @@ import { roofKindOf, roofSidesOf, standsOn } from './roof-kind';
 import { cornerAfter, pointInside } from './roof-shape';
 
 /**
- * The stairs and their clear path (`T-M05-002`, part e, E119–E122, board 7): where the stairs
+ * The stairs and their clear path: where the stairs
  * reach the roof — a mark on a side of the stair room, or on a roof's edge for outside stairs or
  * a ladder — and the green strip of the market's clear path in front of them. A stair room's
  * stairs start on its side that faces the most open roof, `assumed`; a person moves them by a

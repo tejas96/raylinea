@@ -144,7 +144,7 @@ function ChangeGroup({
 }
 
 /**
- * More's list (`T-M05-005`, `M21`): the notes first, then two short groups with headings, *Change* and
+ * More's list: the notes first, then two short groups with headings, *Change* and
  * *See and share*. A phone holds Redo, Add a leg, Measure and All steel here; a laptop has them in its
  * left bar. An act whose screen is not there yet is left out, never shown grey.
  */

@@ -1,6 +1,6 @@
 /**
  * What an inbox act says while the server has it, and the sentence it comes back with when it is
- * undone (`M02-67`, `F8-36`): each names the act that did not happen and why — someone else has
+ * undone: each names the act that did not happen and why — someone else has
  * the lead, it is no longer one to act on, the person can no longer hold a lead, no answer came
  * (unconfirmed, never "failed"), or the catalog's words for the server's refusal — never the
  * server's own English. A bulk assign reports in one line.
@@ -116,7 +116,7 @@ export type InboxNoteFacts =
     };
 
 /**
- * A confirmed give or junk, said once (`M02-24`): a junk carries its *Undo*, the way back from a
+ * A confirmed give or junk, said once: a junk carries its *Undo*, the way back from a
  * mistaken tap. The id names the act and its lead, so the same note keeps its toast's clock.
  */
 export function inboxNoteToast<Focus>(

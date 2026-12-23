@@ -2,9 +2,9 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { MessageRef, Translator } from '../runtime';
 
 /**
- * The operator's notice that a proposal version's PDF could not be made (`F5-39`): written in-app
+ * The operator's notice that a proposal version's PDF could not be made: written in-app
  * after its render failed both tries. The api renders it in the RECIPIENT's language when it emits
- * and stores it as written (`F6-08`).
+ * and stores it as written.
  */
 const PROPOSAL_DOCUMENT_NOTICE = {
   title: /*i18n*/ { id: 'The PDF of proposal {number} could not be made' },

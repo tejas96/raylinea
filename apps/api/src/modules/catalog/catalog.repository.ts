@@ -19,7 +19,7 @@ import {
 } from './catalog.standing.repository';
 
 /**
- * A tenant's own SKUs on the runtime pool (`M01-36`, `M01-39`, `M01-42`): created from the single
+ * A tenant's own SKUs on the runtime pool: created from the single
  * form, edited whole, archived and brought back — never deleted. Each write holds the catalog lock
  * and records its one audit entry in its own transaction (b7).
  */

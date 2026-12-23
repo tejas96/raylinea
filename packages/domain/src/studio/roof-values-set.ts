@@ -15,7 +15,7 @@ import type { RoofParapet, RoofShapeSet, RoofSide } from './roof-parts';
 import { sidesWith } from './roof-round';
 
 /**
- * A person sets one of a roof's numbers, or resets it (`T-M05-002`, part e). A roof stores only
+ * A person sets one of a roof's numbers, or resets it. A roof stores only
  * what a person set: a reset takes the value away, and a record left holding nothing of a
  * person's goes with it.
  */

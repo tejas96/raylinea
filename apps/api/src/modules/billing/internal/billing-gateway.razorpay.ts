@@ -19,11 +19,11 @@ import { GatewayRefusal, type RazorpayKeys, RazorpayRest } from './rest-client.r
 export type { RazorpayKeys } from './rest-client.razorpay';
 
 /**
- * Razorpay — the IN reference implementation of the billing port (`M12-03`, `F1-43`). It and its
+ * Razorpay — the IN reference implementation of the billing port. It and its
  * message reader (`gateway-message.razorpay.ts`) and REST client (`rest-client.razorpay.ts`) are the
  * only billing files that name a vendor. A monthly tier is a Razorpay subscription on its
- * plan object, whose hosted link establishes the mandate; a yearly one is a payment link
- * (`F1-40`). Every call is the REST API with the key pair; every message is verified against the
+ * plan object, whose hosted link establishes the mandate; a yearly one is a payment link.
+ * Every call is the REST API with the key pair; every message is verified against the
  * webhook secret before a byte of it is read.
  *
  * Razorpay's moments are unix SECONDS; the port's are milliseconds.

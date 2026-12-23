@@ -1,6 +1,6 @@
 import { ProposalDocumentScreen } from '../../../../../features/proposals/document';
 
-/** Route entry for /proposals/<id>/document — routing only (`SCR-M06-17`). `?v=2` names a version. */
+/** Route entry for /proposals/<id>/document — routing only. `?v=2` names a version. */
 export default async function ProposalDocumentPage({
   params,
   searchParams,

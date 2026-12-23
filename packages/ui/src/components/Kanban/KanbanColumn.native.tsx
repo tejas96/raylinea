@@ -75,7 +75,7 @@ export function KanbanColumnBlock({
 }
 
 const styles = StyleSheet.create({
-  /* No fill: a card is a grey tile, so the column is a heading and its cards on the page (`F7-49`). */
+  /* No fill: a card is a grey tile, so the column is a heading and its cards on the page. */
   column: {
     flexShrink: 0,
     borderRadius: theme.radius['r-card-functional'],

@@ -88,7 +88,7 @@ function TimelineStep({
 }
 
 /**
- * From today to switch-on (`M06-12`): the company's own steps in order, numbered and joined by a
+ * From today to switch-on: the company's own steps in order, numbered and joined by a
  * line, each with its sentence and how long it takes.
  */
 export function ProposalTimelineBlock({
@@ -117,7 +117,7 @@ export function ProposalTimelineBlock({
   );
 }
 
-/** The company's track record (`M06-08`): its counts, each over its own words. */
+/** The company's track record: its counts, each over its own words. */
 export function ProposalTrackRecordBlock({ mode, record, words }: ProposalTrackRecordBlockProps) {
   const ink = useBlockInk(mode);
   const paper = mode === 'paper';
@@ -148,9 +148,9 @@ export function ProposalTrackRecordBlock({ mode, record, words }: ProposalTrackR
 }
 
 /**
- * Who the proposal is from and who it is for (`M06-07`, `M06-16`): the company's mark, name,
+ * Who the proposal is from and who it is for: the company's mark, name,
  * address and tax registration, then the customer, the site, the number and how they take the
- * system. A fact the company has not given is left out; nothing stands in for it (`M06-17`).
+ * system. A fact the company has not given is left out; nothing stands in for it.
  */
 export function ProposalCompanyBlock({ mode, company, words }: ProposalCompanyBlockProps) {
   const ink = useBlockInk(mode);
@@ -201,7 +201,7 @@ export function ProposalCompanyBlock({ mode, company, words }: ProposalCompanyBl
   );
 }
 
-/** The version's terms, as the company wrote them (`M06-15`) — read, never edited, here. */
+/** The version's terms, as the company wrote them — read, never edited, here. */
 export function ProposalTermsBlock({ mode, terms, logoSrc, words }: ProposalTermsBlockProps) {
   const ink = useBlockInk(mode);
   const paper = mode === 'paper';
@@ -220,7 +220,7 @@ export function ProposalTermsBlock({ mode, terms, logoSrc, words }: ProposalTerm
 }
 
 /**
- * Where the customer pays (`M06-17`): the company's own account, as the business profile holds it.
+ * Where the customer pays: the company's own account, as the business profile holds it.
  * A proposal that does not print it shows the block dimmed, with its line, to the person building.
  */
 export function ProposalBankBlock({

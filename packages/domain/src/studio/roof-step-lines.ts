@@ -11,7 +11,7 @@ import {
 } from './roof-step-state';
 
 /**
- * Lines traced with the pencil in the roof step (`T-M05-002`, M04-22, the pencil plan's 4.1 and
+ * Lines traced with the pencil in the roof step (the pencil plan's 4.1 and
  * 4.3). The pencil is the one it was: a drawing on a roof is a line or a roof on top, and the
  * person says which — Finish line, or Close shape as before. A line that closes an area cuts the
  * roof as one change, with Undo; one that meets nothing waits loose while the pencil is on. A

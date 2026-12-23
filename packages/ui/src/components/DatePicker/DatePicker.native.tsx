@@ -84,7 +84,7 @@ export function DatePicker({
       <Pressable
         accessibilityLabel={label}
         /* THE CALENDAR IS OPEN OR IT IS NOT, and the trigger says which — the web half's
-           `aria-expanded={open}`. Without it the only channel is the accent border (F7-12). */
+           `aria-expanded={open}`. Without it the only channel is the accent border. */
         accessibilityState={{ expanded: open }}
         disabled={disabled}
         onPress={() => setOpen((o) => !o)}

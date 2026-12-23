@@ -15,7 +15,7 @@ export interface ProjectPersonChoice {
   readonly liveProjects: number;
 }
 
-/** A wait as the sheet sends it (`M08-21`): who, why, since when, and the team's own note. */
+/** A wait as the sheet sends it: who, why, since when, and the team's own note. */
 export interface ProjectWaitDraft {
   readonly party: BlockerParty;
   readonly reason: BlockerReason;
@@ -92,7 +92,7 @@ export interface ProjectActSheetWords {
     readonly title: TranslatedText;
     readonly line: TranslatedText;
     readonly send: TranslatedText;
-    /** The installation day's facts, each a field's label (`F5-68`). */
+    /** The installation day's facts, each a field's label. */
     readonly day: TranslatedText;
     readonly time: TranslatedText;
     readonly duration: TranslatedText;
@@ -131,7 +131,7 @@ export interface ProjectActSheetWords {
 }
 
 /**
- * The installation day's facts beside its date (`F5-68`): when the crew starts, how many working
+ * The installation day's facts beside its date: when the crew starts, how many working
  * days (halves allowed), what the customer should expect and who leads. Each `null` is not set.
  */
 export interface InstallDayFacts {
@@ -199,7 +199,7 @@ export type ProjectActForm =
       readonly start: ISODate | null;
       /** The first day the install can be promised for — today on the company's clock. */
       readonly firstDay: ISODate;
-      /** The day's other facts as they stand — what the customer is told (`F5-68`). */
+      /** The day's other facts as they stand — what the customer is told. */
       readonly install: InstallDayFacts;
       /** Who may lead: the project's crew, by their names. */
       readonly crew: readonly { readonly userId: string; readonly name: string }[];

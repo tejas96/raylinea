@@ -4,7 +4,7 @@ import { sentencesOf } from './list-of';
 
 type T = Translator['t'];
 
-/** A thing in hand, a cable, a number and the earth (`T-M05-006`): where each stands, and what that does. */
+/** A thing in hand, a cable, a number and the earth: where each stands, and what that does. */
 const WHAT = {
   box: /*i18n*/ { id: 'The inverter' },
   nth: /*i18n*/ { id: 'Inverter {nth}' },

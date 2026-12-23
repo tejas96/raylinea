@@ -4,12 +4,12 @@ import { memberRefSchema } from '../crm/schemas';
 import { calendarDateSchema } from '../tenant-settings';
 
 /*
- * A project's money at a glance (`M11-43`, `M11-53`): what the project's Money card, the board's
+ * A project's money at a glance: what the project's Money card, the board's
  * money reason and the payments screen all read, one figure each. Its own file, so the project
  * shapes and the payments routes both import it and neither imports the other.
  */
 
-/** One figure each, the same wherever it shows (`M11-43`). */
+/** One figure each, the same wherever it shows. */
 export const projectMoneySchema = z.object({
   currencyCode: currencyCodeSchema,
   total: nonNegativeAmountSchema,
@@ -26,7 +26,7 @@ export const duePartSchema = z.object({
   id: uuidSchema,
   label: z.string(),
   outstanding: nonNegativeAmountSchema,
-  /** The company day it fell due; the days figure is counted on the device (`M11-54`). */
+  /** The company day it fell due; the days figure is counted on the device. */
   dueOn: calendarDateSchema,
   /** Who last shared its request, and when — so nobody asks twice (ruling 2026-11-10). */
   lastShared: z.object({ by: memberRefSchema, at: z.string().datetime() }).nullable(),

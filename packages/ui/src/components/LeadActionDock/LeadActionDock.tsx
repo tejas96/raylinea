@@ -12,7 +12,7 @@ import type {
 } from './LeadActionDock.types';
 
 /**
- * The lead's five actions (`M02-32`). The `dock` draws them as one row of equal circles, Call the
+ * The lead's five actions. The `dock` draws them as one row of equal circles, Call the
  * one ocean circle — a `tel:` link, or off with why;
  * the `grid` stands Call across the column and the four as pills under it, the state acts below.
  * Junk and the record's other acts are the record menu's. A closed lead draws neither layout:

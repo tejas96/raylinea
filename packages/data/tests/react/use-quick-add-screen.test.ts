@@ -51,7 +51,7 @@ async function typeNumber({ screen }: Mounted, kind: string) {
   await waitFor(() => expect(screen().check.kind).toBe(kind));
 }
 
-describe('the live number check (M02-07)', () => {
+describe('the live number check', () => {
   it('asks once the number is whole and the typing has settled', async () => {
     const quick = await mounted();
     act(() => quick.screen().setPhone('+9198220'));
@@ -90,7 +90,7 @@ describe('the live number check (M02-07)', () => {
   });
 });
 
-describe('saving a capture (M02-01, M02-03, M02-66)', () => {
+describe('saving a capture', () => {
   it('a phone alone saves, invents nothing, and the capture closes with the lead saved', async () => {
     const quick = await mounted();
     await typeNumber(quick, 'new');
@@ -163,7 +163,7 @@ describe('saving a capture (M02-01, M02-03, M02-66)', () => {
     expect(writesSent()).toEqual([]);
   });
 
-  it('closing over typing asks first: Keep editing keeps it, Discard leaves (M02-01)', async () => {
+  it('closing over typing asks first: Keep editing keeps it, Discard leaves', async () => {
     const quick = await mounted();
     act(() => quick.screen().setPhone(TYPED));
     act(() => quick.screen().close());
@@ -181,7 +181,7 @@ describe('saving a capture (M02-01, M02-03, M02-66)', () => {
   });
 });
 
-describe('the duplicate sheet’s three answers (M02-08, M02-09, M02-11, M02-12)', () => {
+describe('the duplicate sheet’s three answers', () => {
   it('open existing on a record in scope opens it and sends nothing', async () => {
     origin.match = PRIYA;
     const quick = await mounted();
@@ -264,7 +264,7 @@ describe('the duplicate sheet’s three answers (M02-08, M02-09, M02-11, M02-12)
   });
 });
 
-describe('a referral (M02-16)', () => {
+describe('a referral', () => {
   it('names its referrer and saves the lead as theirs', async () => {
     const quick = await mounted(REFERRER_LEAD_ID);
     await waitFor(() => expect(quick.screen().referrer?.name).toBe('Meera Joshi'));

@@ -1,7 +1,7 @@
 /* AllocationMeter — parts of a whole that must reach EXACTLY a target, with the shortfall or the
-   excess stated IN WORDS (M06-13 P0 / SCR-M06-09).
+   excess stated IN WORDS.
 
-   THE REMAINDER IS IN WORDS, NOT A GAP IN A BAR. "12% unallocated" is content — M06-13 quotes it —
+   THE REMAINDER IS IN WORDS, NOT A GAP IN A BAR. "12% unallocated" is content — the rule quotes it —
    and inferring it from an unfilled tail asks the reader to measure a picture.
 
    THE OVER MARK AND THE OVER BAR TAKE --warning-text. Plain --warning measures 2.17:1 on white and

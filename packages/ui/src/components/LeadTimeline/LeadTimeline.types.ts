@@ -57,7 +57,7 @@ export interface LeadTimelineWords<Entry> {
 }
 
 /**
- * **The lead's Timeline section** (`M02-35`), both platforms: the lead's one stream, newest first
+ * **The lead's Timeline section**, both platforms: the lead's one stream, newest first
  * by the server's apply order, a page at a time, every entry with its actor — a kind a newer server
  * learned as a plain system entry. Its wait, its failure with *Try again* and its empty line are
  * the stream's.

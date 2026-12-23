@@ -55,7 +55,7 @@ export function usePaginatedList<TItem extends { id: string }>({
     [query.data],
   );
   /* A next page is a new read, not a re-read of what is shown: when it fails the list says so and
-   *Try again* reads the list again (`F7-23` N10). */
+   *Try again* reads the list again. */
   const read: Read<readonly TItem[]> = query.isFetchNextPageError
     ? { kind: 'failed', failure: readFailureOf(query.error), retry: () => void query.refetch() }
     : mapRead(readOf(query), () => items);

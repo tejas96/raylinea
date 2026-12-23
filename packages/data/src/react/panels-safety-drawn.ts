@@ -11,7 +11,7 @@ import { insideRings, type RoofStretch, rowSurfaceOf } from '@raylinea/domain/st
 import { areaRing } from './panels-safety-near';
 import type { SafetyDrawn, SafetyHeld } from './panels-safety-view';
 
-/** What the scene draws of Safety and free space (`T-M05-004`, S35). */
+/** What the scene draws of Safety and free space. */
 
 /** A rail, and the mark of an edge with none, stands this far inside the roof's edge, so it shows beside the edge's own line. */
 const RAIL_IN_M = 0.2;

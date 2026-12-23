@@ -20,7 +20,7 @@ export type LeadWorkCardsSheet =
 
 /** What the cards read and press on the lead's screen; `useLeadDetailScreen` satisfies it. */
 export interface LeadWorkCardsScreen {
-  /** Opens the assign picker from the owner chip (`M02-29`). */
+  /** Opens the assign picker from the owner chip. */
   readonly assign: { show(): void };
   readonly acts: {
     open(sheet: LeadWorkCardsSheet): void;
@@ -55,9 +55,9 @@ export interface LeadWorkCardsWords {
 }
 
 /**
- * **The lead as a rep works it on a call** (`SCR-M02-04`, `M02-32`), both platforms: the hero with
+ * **The lead as a rep works it on a call**, both platforms: the hero with
  * its stage, owner and value in the tenant's money, the five actions with the state acts, and the
- * six questions inline (`M02-39`). What they read and press is `useLeadDetailScreen`'s; the screen
+ * six questions inline. What they read and press is `useLeadDetailScreen`'s; the screen
  * supplies its own ways out.
  */
 export interface LeadWorkCardsProps {
@@ -67,11 +67,11 @@ export interface LeadWorkCardsProps {
   /** The desktop's hero names the lead itself; on the phone the large title already does. */
   readonly identity: boolean;
   readonly layout: LeadActionDockLayout;
-  /** Quick add with this lead as the referrer (`M02-16`). */
+  /** Quick add with this lead as the referrer. */
   readonly onAddReferral: (leadId: string) => void;
-  /** Customer merge with this customer as the survivor (`M02-63`), offered to who may merge. */
+  /** Customer merge with this customer as the survivor, offered to who may merge. */
   readonly onMerge: (survivorId: string) => void;
-  /** Opens *Mark won* — the deal becomes a project (`M07-62`), offered where the lead may be won. */
+  /** Opens *Mark won* — the deal becomes a project, offered where the lead may be won. */
   readonly onMarkWon: () => void;
   /** Opens the project a won lead became. */
   readonly onOpenProject: (projectId: string) => void;
@@ -84,7 +84,7 @@ export interface LeadWorkCardsProps {
 }
 
 /**
- * The narrow page's ⋯ in its top bar (`M02-32`): snooze and disqualify where the standing offers
+ * The narrow page's ⋯ in its top bar: snooze and disqualify where the standing offers
  * them, Mark won, a referral, merge, and junk last — the acts the wide hero keeps in its corner.
  */
 export type LeadRecordMenuProps = Pick<

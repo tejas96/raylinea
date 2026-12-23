@@ -30,21 +30,21 @@ const c = initContract();
 const instant = z.string().datetime();
 
 /**
- * Where a company's subscription stands, with no amount (`M12-56`: seeing state is everyone's,
+ * Where a company's subscription stands, with no amount (seeing state is everyone's,
  * money is the Owner's). The phase is `billingPhaseAt`'s; each date is set only in the phase that
- * has it. The shell's strip and chip read this route too (`T-SHELL-006`).
+ * has it. The shell's strip and chip read this route too.
  */
 export const billingStandingSchema = z
   .object({
     state: billingStateSchema,
     phase: z.enum(BILLING_PHASES),
-    /** Null on a trial: it has every plan's capability and no plan (`M12-52`). */
+    /** Null on a trial: it has every plan's capability and no plan. */
     tier: tierSchema.nullable(),
     cycle: billingCycleSchema.nullable(),
     collection: collectionKindSchema.nullable(),
     stateEnteredAt: instant,
     trialEndsAt: instant.nullable(),
-    /** `past_due`: the moment the per-use features pause (`M12-06`). */
+    /** `past_due`: the moment the per-use features pause. */
     pausesAt: instant.nullable(),
     /** `past_due`: the moment the row halts unpaid. */
     graceEndsAt: instant.nullable(),
@@ -56,7 +56,7 @@ export type BillingStanding = z.infer<typeof billingStandingSchema>;
 
 /**
  * What a list price bills: the price alone while the platform is not registered for the scheme's
- * tax (`F1-29`), else its tax and the total beside it — the working `How it is worked out` shows.
+ * tax, else its tax and the total beside it — the working `How it is worked out` shows.
  */
 export const saleSchema = z
   .object({
@@ -67,7 +67,7 @@ export const saleSchema = z
   })
   .strict();
 
-/** A plan's published limits, or the trial's caps, as the pricing page prints them (`M12-55`). */
+/** A plan's published limits, or the trial's caps, as the pricing page prints them. */
 export const includesSchema = z
   .object({
     designCeilingKw: limitSchema,
@@ -88,7 +88,7 @@ const meterSchema = z
   })
   .strict();
 
-/** An invoice or a credit note, as a row of the invoices list (`M12-46`). */
+/** An invoice or a credit note, as a row of the invoices list. */
 const documentRowSchema = z
   .object({
     id: uuidSchema,
@@ -100,19 +100,19 @@ const documentRowSchema = z
     tier: tierSchema,
     cycle: billingCycleSchema,
     total: amountSchema,
-    /** False until the document's PDF is made (`T-M12-012d`): no PDF act is offered before. */
+    /** False until the document's PDF is made: no PDF act is offered before. */
     hasPdf: z.boolean(),
   })
   .strict();
 
-/** The Owner's billing home (`SCR-M12-02`). Every amount is worked out by the server (`F4-04`). */
+/** The Owner's billing home. Every amount is worked out by the server. */
 export const billingHomeSchema = z
   .object({
     standing: billingStandingSchema,
     currencyCode: currencyCodeSchema,
-    /** The scheme's tax name once the platform is registered for it, else null (`F1-29`). */
+    /** The scheme's tax name once the platform is registered for it, else null. */
     taxScheme: z.string().nullable(),
-    /** The price list's date: the pack revision that published it (`F1-25`). */
+    /** The price list's date: the pack revision that published it. */
     priceListPublishedAt: instant,
     plan: z
       .object({
@@ -127,7 +127,7 @@ export const billingHomeSchema = z
         standing: z.enum(['live', 'ended', 'none']),
         /** The rail's name as the pack gives it; null on a link, or a pack revision without it. */
         label: packLabelSchema.nullable(),
-        /** The gateway's own page for the live mandate (`M12-10`). */
+        /** The gateway's own page for the live mandate. */
         manageUrl: z.string().url().nullable(),
       })
       .strict(),
@@ -141,7 +141,7 @@ export const billingHomeSchema = z
       })
       .strict()
       .nullable(),
-    /** A yearly renewal's open invoice and its payment link (`T-M12-012c`). */
+    /** A yearly renewal's open invoice and its payment link. */
     renewal: z
       .object({
         invoiceId: uuidSchema,
@@ -152,9 +152,9 @@ export const billingHomeSchema = z
       })
       .strict()
       .nullable(),
-    /** Open only in the first paid cycle's window (`M12-47`). */
+    /** Open only in the first paid cycle's window. */
     refund: z.object({ closesAt: instant, amount: amountSchema }).strict().nullable(),
-    /** A dead row's way back: its own plan again (`M12-08`). Null on an expired trial. */
+    /** A dead row's way back: its own plan again. Null on an expired trial. */
     reactivation: z
       .object({
         tier: tierSchema,
@@ -170,7 +170,7 @@ export const billingHomeSchema = z
     cancellable: z.boolean(),
     salesContact: z.string().email().nullable(),
     /**
-     * A downgrade or a cycle switch waiting for the paid period's end (`M12-49`, `M12-12`): the
+     * A downgrade or a cycle switch waiting for the paid period's end: the
      * plan it moves to, when, and what it bills from then. Old clients never read it.
      */
     scheduledChange: z
@@ -196,13 +196,13 @@ export type BillingDocumentsQuery = z.infer<typeof billingDocumentsQuerySchema>;
 
 export const billingDocumentsSchema = paginated(documentRowSchema).extend({
   currencyCode: currencyCodeSchema,
-  /** Each chip's count under the same search (`SCR-M12-02` decision 12). */
+  /** Each chip's count under the same search. */
   counts: z.object({ all: z.number().int(), paid: z.number().int(), failed: z.number().int() }),
 });
 export type BillingDocuments = z.infer<typeof billingDocumentsSchema>;
 export type BillingDocumentRow = z.infer<typeof documentRowSchema>;
 
-/** One told notice of the dunning ladder or a trial nudge (`M12-39`), and what cleared it. */
+/** One told notice of the dunning ladder or a trial nudge, and what cleared it. */
 const reminderSchema = z
   .object({
     id: uuidSchema,
@@ -222,7 +222,7 @@ export const billingRemindersSchema = paginated(reminderSchema).extend({
 });
 export type BillingReminders = z.infer<typeof billingRemindersSchema>;
 
-/** Every state the company's subscriptions entered, in the order they happened (§M12.2). */
+/** Every state the company's subscriptions entered, in the order they happened. */
 const historyEntrySchema = z
   .object({
     id: uuidSchema,
@@ -237,8 +237,8 @@ export type BillingHistory = z.infer<typeof billingHistorySchema>;
 const notFound = errorEnvelope(baseError('NOT_FOUND'));
 
 /**
- * What Billing reads (`SCR-M12-02`). Every route is a read, so no billing state ever refuses one
- * (`BM-32`, `M12-46`). `standing` answers any member; the rest are the Owner's (`M12-56`).
+ * What Billing reads. Every route is a read, so no billing state ever refuses one.
+ * `standing` answers any member; the rest are the Owner's.
  */
 export const billingHomeContract = c.router({
   standing: {
@@ -277,7 +277,7 @@ export const billingHomeContract = c.router({
 });
 
 /**
- * An invoice's or a credit note's PDF, signed for a moment (`M12-46`): its own router, since the
+ * An invoice's or a credit note's PDF, signed for a moment: its own router, since the
  * PDFs are kept by the file module, which the billing module cannot import. 404 while the PDF is
  * not made, or for another company's document.
  */

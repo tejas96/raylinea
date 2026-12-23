@@ -35,7 +35,7 @@ export function whenOf(
 
 /**
  * The one act a task leads with: *Directions* for a booked visit with a place, else *Call* — off,
- * with its reason, when the number is do-not-call or wrong (`M02-44`).
+ * with its reason, when the number is do-not-call or wrong.
  */
 export interface MyDayLeadAct {
   readonly kind: 'call' | 'directions';

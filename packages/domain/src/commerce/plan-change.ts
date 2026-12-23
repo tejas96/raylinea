@@ -2,7 +2,7 @@ import type { BillingCycle } from '../rails/pack';
 import { TIERS, type Tier, type TierLimit } from './tiers';
 
 /**
- * What a pick on the plan screen is (`M12-48`, `M12-49`, `M12-12`, `M12-54`): a live paid row's
+ * What a pick on the plan screen is: a live paid row's
  * upgrade, downgrade or cycle switch, or a trial's or a dead row's conversion, which checkout
  * runs. Values append in the order the enum grew.
  */
@@ -22,7 +22,7 @@ export const PLAN_CHANGE_STATUSES = ['scheduled', 'applied', 'withdrawn', 'repla
 export type PlanChangeStatus = (typeof PLAN_CHANGE_STATUSES)[number];
 
 /**
- * What a downgrade's preview counts against the lower plan (`M12-49`). It grows with the module
+ * What a downgrade's preview counts against the lower plan. It grows with the module
  * that lands each table (Law 9): designs over the kW ceiling with the studio, proposals this cycle
  * with proposals, active projects with projects. Values append in the order the enum grew.
  */
@@ -30,7 +30,7 @@ export const PLAN_CHANGE_BLOCKS = ['storage', 'active_projects'] as const;
 export type PlanChangeBlock = (typeof PLAN_CHANGE_BLOCKS)[number];
 
 /**
- * The lower plan's block on live projects (`M08-07`): more live than it lets a company hold. The
+ * The lower plan's block on live projects: more live than it lets a company hold. The
  * projects already live keep working whatever the plan; the block only says the downgrade would
  * stop a new one. `null` when the plan holds them all.
  */
@@ -51,8 +51,8 @@ export interface HeldPlan {
 }
 
 /**
- * Where one tier stands against another on the ladder (`BM-11`): the four tiers are one ascending
- * ladder in every market's book, each rung holding at least the one below (`BM-12`), so the order
+ * Where one tier stands against another on the ladder: the four tiers are one ascending
+ * ladder in every market's book, each rung holding at least the one below, so the order
  * of `TIERS` is the order of capacity.
  */
 export function tierStepOf(from: Tier, to: Tier): 'higher' | 'lower' | 'same' {

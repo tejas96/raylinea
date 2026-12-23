@@ -96,7 +96,7 @@ export function phaseViews(
 export interface RecordCell {
   readonly figure: BlockFigure;
   readonly name: TranslatedText;
-  /** A power figure carried onto the proposal states its tier (`F8-01`); a count carries none. */
+  /** A power figure carried onto the proposal states its tier; a count carries none. */
   readonly tier?: ProvenanceTier;
 }
 
@@ -133,7 +133,7 @@ export function bankRouting(bank: BankDetails, format: MarketFormat): string {
 const ACCOUNT_DIGITS_SHOWN = 4;
 
 /**
- * The account number as this surface shows it (`M06-17`): the customer's document prints it whole
+ * The account number as this surface shows it: the customer's document prints it whole
  * — they pay into it — while the person building sees its last digits alone, on a phone others may
  * look at. Presentation only: the number itself is never changed.
  */
@@ -143,7 +143,7 @@ export function accountShown(accountNumber: string, mode: 'app' | 'paper' | 'lin
 }
 
 /**
- * The terms as they print (`M06-17`): a company with no logo prints no logo slot — a block whose
+ * The terms as they print: a company with no logo prints no logo slot — a block whose
  * fact is absent is left out, never drawn as a placeholder.
  */
 export function termsShown<T extends { readonly blocks: readonly { readonly type: string }[] }>(

@@ -23,7 +23,7 @@ import type { SteelSplitView } from './steel-rows-view';
 import { floorUpAt } from './steel-walks-site-of';
 
 /**
- * A row a marked slab joint crosses, offered as two (`T-M05-005`, `E04`): named by its number, with the
+ * A row a marked slab joint crosses, offered as two: named by its number, with the
  * camera close on the joint there, the joint drawn and named on the floor and the gap the halves will
  * stand apart marked across it. Each row the joint crosses is asked once: the split leaves the joint in
  * the gap between the halves, so neither is crossed again.

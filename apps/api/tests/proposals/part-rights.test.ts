@@ -4,7 +4,7 @@ import { rightsOf } from '../../src/modules/proposals/proposals.assembler.servic
 import { preset } from '../crm/support';
 
 /**
- * Step 8's two ways to a new part (`T-M06-010`, `M06-28`): a part is added inline only by a holder
+ * Step 8's two ways to a new part: a part is added inline only by a holder
  * of `F2.M01.add-own-catalog-items` or the catalog grant, and the spreadsheet import is offered only
  * to a holder of `F2.M01.manage-catalog` outright — Finance's limited grant reads prices and adds
  * nothing.

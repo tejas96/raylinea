@@ -34,7 +34,7 @@ interface NativeTimeFieldProps extends TimeFieldProps {
  * ringed half in a `TimeRangeField` relies on the pair's own sentence being read in order.
  * There is no Escape key on a phone, so the draft reverts when focus leaves without a legal time.
  *
- * THE VALUE IS 24-HOUR; THE DISPLAY IS THE MARKET'S (F1 / F3-20), read from `useFormat()` exactly
+ * THE VALUE IS 24-HOUR; THE DISPLAY IS THE MARKET'S, read from `useFormat()` exactly
  * as the web half reads it — same clock, same placeholder shape, same refusal wording.
  */
 export function TimeField({
@@ -56,7 +56,7 @@ export function TimeField({
   style,
 }: NativeTimeFieldProps) {
   const format = useFormat();
-  /* A preset is the opposite of what holds it (`F7-15`); sunk below the fill when disabled. */
+  /* A preset is the opposite of what holds it; sunk below the fill when disabled. */
   const { controlFill, controlFillDisabled } = useGround();
   const presetFill = disabled ? controlFillDisabled : controlFill;
   const shape = timeShape(placeholder, words, format);

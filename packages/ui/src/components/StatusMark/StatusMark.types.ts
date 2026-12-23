@@ -7,7 +7,7 @@ import type { ShellGlyphName } from '../AppShell/ShellGlyph.icons';
 export type StatusTone = Tone;
 
 /**
- * The non-colour channel (F7-12): each tone carries its own GLYPH — a Lucide mark drawn by `ShellGlyph`, so two states never
+ * The non-colour channel: each tone carries its own GLYPH — a Lucide mark drawn by `ShellGlyph`, so two states never
  * differ by hue alone — not for colourblind users, not in sunlight, not in grayscale print.
  * One declaration for both platforms.
  */
@@ -23,7 +23,7 @@ export const STATUS_GLYPH: Record<StatusTone, ShellGlyphName> = {
 export interface StatusMarkProps {
   /** The MEANING — picks the token pair and the glyph. */
   tone: StatusTone;
-  /** Required words. Status is never carried by colour alone (F7-12). */
+  /** Required words. Status is never carried by colour alone. */
   label: TranslatedText;
   /**
    * Hide the glyph ONLY when a neighbouring mark already carries the state (e.g. a table
@@ -37,7 +37,7 @@ export interface StatusMarkProps {
   bare?: boolean;
   /**
    * The state's own mark, drawn in place of the tone's glyph — a proposal's eye for *Opened*, its
-   * star for *Won*. The tone still picks the wash and the words still say the state (F7-12): this
+   * star for *Won*. The tone still picks the wash and the words still say the state: this
    * only makes the mark say more, never less.
    */
   glyph?: ReactNode;

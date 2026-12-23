@@ -17,7 +17,7 @@ import { SUN_CHART_DAYS, type SunChart, type SunChartDay, type SunShade } from '
 import { seenFrom } from './site-sunlight';
 
 /**
- * The sun chart (`T-M05-002`, part g, board G10): the skyline a roof sees from its eye on the one
+ * The sun chart: the skyline a roof sees from its eye on the one
  * shade model — the neighbours, the trees, the drawn roofs and the roof's own parts, with the far
  * hills from PVGIS laid under it — and three days' sun over it, all round the compass, with the
  * times the sun is behind the skyline: the roof's shade, in the site's clock.

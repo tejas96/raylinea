@@ -9,7 +9,7 @@ import {
 import { proposalDetail } from './proposals-fixtures';
 
 /**
- * The one way a snapshot becomes pages (`F5-38`): every reader — the document, the track, the
+ * The one way a snapshot becomes pages: every reader — the document, the track, the
  * customer's link, the printer's page and the defaults' sample — reads it here, so the words are
  * built over the same snapshot, version and tax name everywhere.
  */

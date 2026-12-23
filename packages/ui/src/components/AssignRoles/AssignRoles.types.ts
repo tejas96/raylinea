@@ -4,7 +4,7 @@ import type { TeamConfirmWords } from '../MemberCard/MemberCard.types';
 import type { OverlayStatus } from '../Sheet/Sheet.types';
 
 /**
- * **Assign Roles** (`SCR-M01-13`, `M01-20`): the twelve presets one person may hold, ticked and
+ * **Assign Roles**: the twelve presets one person may hold, ticked and
  * cleared, with one live sentence above *Save roles* saying what the ticks give them. It opens in
  * `EditorSurface` — the sheet at 375, the side panel at 1536 — over the Team page. The decisions
  * are `@raylinea/domain`'s and every word is the caller's (`@raylinea/i18n`'s).
@@ -38,7 +38,7 @@ export interface AssignRolesProps {
   saving: boolean;
   onSave: () => void;
   /**
-   * The round *Roles reference* button at the right of *Presets* (`SCR-M01-14`): the screen steps
+   * The round *Roles reference* button at the right of *Presets*: the screen steps
    * the editor aside, keeping the ticks, and opens the reference.
    */
   onReference: () => void;
@@ -47,7 +47,7 @@ export interface AssignRolesProps {
 }
 
 export interface AssignRolesRefusalProp {
-  /** Null when no one can say the save failed — it may have landed (F8-36). */
+  /** Null when no one can say the save failed — it may have landed. */
   readonly title: TranslatedText | null;
   readonly body: TranslatedText;
 }

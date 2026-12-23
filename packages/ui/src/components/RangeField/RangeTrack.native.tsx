@@ -70,7 +70,7 @@ export function RangeTrack({
   format,
   onDrag,
 }: RangeTrackProps) {
-  /* The thumb's centre is the ground it sits over (`F7-15`). */
+  /* The thumb's centre is the ground it sits over. */
   const { ground } = useGround();
   const [width, setWidth] = useState(0);
   const geo = useRef({ lo, hi, width: 0 });

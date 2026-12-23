@@ -14,7 +14,7 @@ import {
 } from './support';
 
 /**
- * What part e stores on a roof, on the wire (`T-M05-002`, part e), one release before any studio
+ * What part e stores on a roof, on the wire, one release before any studio
  * writes it: a design with roofs standing on roofs and sides with their own settings saves and
  * reads back whole; a link in a ring is never stored, while one to a roof that is gone is kept and
  * forgiven; a design may hold up to 200 roofs;

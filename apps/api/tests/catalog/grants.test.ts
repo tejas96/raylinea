@@ -3,8 +3,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { openPools, skipWithoutDatabase } from '../support/fixture';
 
 /**
- * The one catalog grant no invariant holds (`T-M01-027` AC-2): no catalog table grants DELETE or
- * TRUNCATE to any role under `app_user` — a product is archived, never deleted (`M01-42`). The
+ * The one catalog grant no invariant holds: no catalog table grants DELETE or
+ * TRUNCATE to any role under `app_user` — a product is archived, never deleted. The
  * ledgers' append-only grants are `tenancy-rls`'s (`append-only-ledgers.ts`) and the platform
  * tables' SELECT-alone is `table-tenancy-scan`'s, so neither is asked twice here. Asked the way
  * those ask: every RLS-subject role, table-level for the two privileges that delete rows.

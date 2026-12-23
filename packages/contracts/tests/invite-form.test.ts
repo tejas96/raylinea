@@ -2,7 +2,7 @@ import { IN_FORMATS } from '@raylinea/domain';
 import { describe, expect, it } from 'vitest';
 import { inviteFormSchema } from '../src/invitation';
 
-/** Invite Teammate's form (`SCR-M01-07`): the invite, with the number held to the market's length. */
+/** Invite Teammate's form: the invite, with the number held to the market's length. */
 describe('inviteFormSchema', () => {
   const invite = (phoneE164: string) => ({
     inviteeName: 'Anjali Kulkarni',

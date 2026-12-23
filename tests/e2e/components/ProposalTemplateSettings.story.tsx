@@ -61,7 +61,7 @@ function held(was: Held, edit: TemplateEdit): Held {
 }
 
 /**
- * Proposal defaults as its screen mounts it (`SCR-M01-19`, `T-M01-030`): the seven parts over the
+ * Proposal defaults as its screen mounts it: the seven parts over the
  * sample document, a section switched in the page's draft, and the act bar a held change raises.
  */
 export function ProposalDefaultsStory({

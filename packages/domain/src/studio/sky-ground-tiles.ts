@@ -17,7 +17,7 @@ import {
 } from './sky-ground';
 
 /**
- * Which of Google's sharp tiles the studio's ground loads (`T-M05-002`, the owner's plan of 11 Dec
+ * Which of Google's sharp tiles the studio's ground loads (the owner's plan of 11 Dec
  * 2026): only those on screen, only where the view stretches the picture under them, sharper as
  * the canvas draws more pixels, at most 16 a view; and in 3D one patch of at most 16 round the
  * roofs (Reslink's own rule). Nothing is asked ahead of being seen (Google's terms).

@@ -13,7 +13,7 @@ import {
 } from '../../src/crm/lead-import-view';
 import { importColumnViews, placedHeadersOf } from '../../src/import/columns-view';
 
-describe('the lead import wizard’s view (SCR-M02-05)', () => {
+describe('the lead import wizard’s view', () => {
   it('counts 400 rows and 90 duplicates by phone before anything runs, and 310 to create', () => {
     expect(leadImportFiguresOf({ rows: 400, duplicates: 90, rejected: 0 })).toEqual({
       rows: 400,

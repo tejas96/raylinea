@@ -7,7 +7,7 @@ import { ATTRIBUTION_STACK_BELOW, attributionColumns } from './CatalogRates.attr
 import type { CatalogAttributionProps, CatalogAttributionRow } from './CatalogRates.types';
 
 /**
- * *Why a price is what it is* (`SCR-M01-15` m15-d): every item the company changed, as cards, each
+ * *Why a price is what it is*: every item the company changed, as cards, each
  * field beside the layer that supplied it. The web draws it in its 375 layout only.
  */
 export function CatalogAttribution(props: CatalogAttributionProps) {

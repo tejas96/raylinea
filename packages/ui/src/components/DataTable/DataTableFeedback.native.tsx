@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
 /**
  * **The table loads in the shape it will take.** The wide form draws a header bar over `rowH`-tall
  * zebra rows; the stacked form draws the 76px cards it becomes. A single card skeleton under a
- * table that resolves wide is a reflow the reader has to re-read — `F7-31`'s rule reaching the
+ * table that resolves wide is a reflow the reader has to re-read — the rule reaching the
  * loading state, and the same branch the web half takes.
  */
 export function TableSkeleton({

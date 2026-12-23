@@ -18,7 +18,7 @@ import { useProposalMoves } from '../shared/use-proposal-moves';
 import '../shared/proposals.css';
 
 /**
- * A proposal's versions on the web (`SCR-M06-16`, `M06-42`): the rep or the owner came to see what
+ * A proposal's versions on the web: the rep or the owner came to see what
  * moved between versions and why, and — after Won — to put a newer accepted version in force. What
  * is read and sent is `useProposalVersionsScreen`'s, the phone's too; the web's part is the router.
  */

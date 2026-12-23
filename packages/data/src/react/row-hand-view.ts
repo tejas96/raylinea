@@ -12,7 +12,7 @@ import type { PanelRowShown } from './panel-row-shown';
 import type { PointerScale } from './roof-step-view';
 import type { RowNumberMoves, RowNumbersView } from './row-numbers-view';
 
-/** The row in hand, as its bar and the scene draw it (`T-M05-004`, S23 to S27). */
+/** The row in hand, as its bar and the scene draw it. */
 
 /** What a press holds: the row itself, its turn knob, or one of its ends. */
 export type RowGrip = 'move' | 'turn' | RowEnd;

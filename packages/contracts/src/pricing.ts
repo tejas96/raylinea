@@ -7,7 +7,7 @@ import { marketCodeSchema } from './market';
 
 const c = initContract();
 
-/** A ceiling, count or bundle: a number, no ceiling, or negotiated (`BM-12`, `BM-15`). */
+/** A ceiling, count or bundle: a number, no ceiling, or negotiated. */
 export const limitSchema = z.union([
   z.number().int().nonnegative(),
   z.literal('unlimited'),
@@ -22,7 +22,7 @@ const priceSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('anchored'), from: amountSchema, per: billingCycleSchema }),
 ]);
 
-/** A draft rate travels as `unpublished`, never as its figure (`BM-26`). */
+/** A draft rate travels as `unpublished`, never as its figure. */
 const rateSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('published'), rate: amountSchema }),
   z.object({ kind: z.literal('unpublished') }),
@@ -43,14 +43,14 @@ const planSchema = z
   .strict();
 
 /**
- * What the public pricing page prints of a market's book (`SCR-M12-01`): `publicPricing` in
+ * What the public pricing page prints of a market's book: `publicPricing` in
  * `@raylinea/domain`, with money as decimal strings in the market's currency. `.strict()` turns a
  * leaked book field — a worst-case cost, a draft figure — into a response failure.
  */
 export const publicPricingSchema = z
   .object({
     market: marketCodeSchema,
-    /** The pack revision's publish instant: the price list's date on the page (`F1-25`). */
+    /** The pack revision's publish instant: the price list's date on the page. */
     publishedAt: z.string().datetime(),
     currencyCode: currencyCodeSchema,
     plans: z.array(planSchema).min(1),

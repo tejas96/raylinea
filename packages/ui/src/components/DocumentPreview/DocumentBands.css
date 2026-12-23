@@ -182,7 +182,7 @@
 
 /* ── the authored terms body ───────────────────────────────────────────────────
    The body itself is RichTextView's — one read-only renderer for the document and the customer
-   link page (M06-51) — so its type, lists and logo are styled by RichText.css. What is left here
+   link page — so its type, lists and logo are styled by RichText.css. What is left here
    is what belongs to the SHEET: where the band sits, and the fact that a link on a document takes
    the tenant's gated ink rather than the operator app's link colour. */
 .hg-doc-terms {

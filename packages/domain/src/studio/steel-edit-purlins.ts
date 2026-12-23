@@ -9,7 +9,7 @@ import { idsFrom } from './steel-edit-lines';
 import { frameOfRow, type RowsTo, steelFramesChanged, steelHandsChanged } from './steel-edit-rows';
 
 /**
- * A row's purlins by hand (`T-M05-005`): how many under each panel, for every frame
+ * A row's purlins by hand: how many under each panel, for every frame
  * or for these rows, and the places a hand writes them down at, each with an id it keeps, so a join on
  * a purlin and a purlin pulled by hand stay on it.
  */

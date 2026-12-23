@@ -16,7 +16,7 @@ export interface RailItem {
    */
   activeIcon?: ReactNode;
   /**
-   * Unread count, read **from the record** (`F6-17`) so it always matches the list it opens.
+   * Unread count, read **from the record** so it always matches the list it opens.
    * Renders the numeral via `CountBadge` — "99+" above 99, nothing at zero. `true` still draws a
    * bare dot for the rare case where a count isn't known; prefer a number.
    */
@@ -36,7 +36,7 @@ export interface RailItem {
   tag?: TranslatedText;
   onClick?: () => void;
   /**
-   * What a coach mark points at to name this item (`M01-16`): a ref the item binds to its
+   * What a coach mark points at to name this item: a ref the item binds to its
    * pressable — on the phone a ref to a View, on the web a ref to an element. A mark cannot find
    * an item it was not handed, so a marked item must carry one.
    */
@@ -133,7 +133,7 @@ export interface BottomNavProps {
    */
   floating?: boolean;
   /**
-   * Above the device's own bottom inset, read at run time (`F7-50`). Default true. The web reads
+   * Above the device's own bottom inset, read at run time. Default true. The web reads
    * it; on the phone the inset is the app's, so the frame the
    * pill floats in ends at it and the native half does not read this.
    */
@@ -150,7 +150,7 @@ export interface FabProps {
 
 /**
  * The pill's slot, ONE declaration for both halves: the touch floor wide and 48 tall — wider flex
- * slots fall under 44 once a long label is in view (`SCR-SHELL-01`).
+ * slots fall under 44 once a long label is in view.
  */
 export const PILL_NAV_SLOT_WIDTH = MIN_TOUCH_TARGET;
 export const PILL_NAV_SLOT_HEIGHT = theme.spacing['sp-12'];

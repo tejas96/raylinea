@@ -24,7 +24,7 @@ import { needsBattery } from './system-type';
 import { PROPOSAL_LIMITS } from './vocabulary';
 
 /**
- * The Generate gate (`M06-20`, `M06-22`, `M06-23`): ONE checklist, run in one pass, the same from
+ * The Generate gate: ONE checklist, run in one pass, the same from
  * Quick mode, from a duplicate and from the full rail — it reads the field set and nothing about
  * how the person got there. Server-only: it reads the money block and states a loss.
  */
@@ -38,11 +38,11 @@ export interface GenerateCheckInput {
   readonly certification: CertificationSchemesPack;
   /** `formats.proposal`; `null` on a pack that declares none, and the size checks then say so. */
   readonly market: ProposalMarketFacts | null;
-  /** What stands behind the document: no design in V1, so only the heuristic tiers fit (`F8-21`). */
+  /** What stands behind the document: no design in V1, so only the heuristic tiers fit. */
   readonly basis: DocumentBasis;
   /** The reader holds the cost grant (`F2.M01.manage-catalog`): the loss is stated, else withheld. */
   readonly viewerSeesCost: boolean;
-  /** The company holds a tax registration (`T-M06-024`). */
+  /** The company holds a tax registration. */
   readonly taxRegistered: boolean;
   /** `tax.systemSupplyRates`; `null` on a pack stored before it declared them. */
   readonly supplyRates: SystemSupplyRates | null;
@@ -76,7 +76,7 @@ function blank(text: string | null): boolean {
   return text === null || text.trim() === '';
 }
 
-/** `M06-23`(e): every required field that is empty or out of its range, in step order. */
+/** Every required field that is empty or out of its range, in step order. */
 function missingFields(input: GenerateCheckInput): readonly RequiredField[] {
   const { fields, deal, formats } = input;
   const { system, performance, financials } = fields;
@@ -122,7 +122,7 @@ function missingFields(input: GenerateCheckInput): readonly RequiredField[] {
   return missing.flatMap(([field, isMissing]) => (isMissing ? [field] : []));
 }
 
-/** `M06-23`(a), `M06-27`: a required category with no brand, and a counted line with no count. */
+/** A required category with no brand, and a counted line with no count. */
 function componentBlocks(fields: ProposalFieldSet): readonly GenerateBlock[] {
   const located = { step: 'components', fields: ['components'] } as const;
   const missing = emptyCategories(fields).map(
@@ -142,9 +142,9 @@ function componentBlocks(fields: ProposalFieldSet): readonly GenerateBlock[] {
 }
 
 /**
- * `M06-23`(f), `F1-34`: on the incentive path every line of a category a required scheme binds
+ * On the incentive path every line of a category a required scheme binds
  * must hold that scheme — each brand by name. Off the path, nothing is checked. And no line may
- * carry a tier the document's basis cannot bear (`F8-21`).
+ * carry a tier the document's basis cannot bear.
  */
 function lineBlocks(input: GenerateCheckInput): readonly GenerateBlock[] {
   const located = { step: 'components', fields: ['components'] } as const;
@@ -220,7 +220,7 @@ function moneyBlocks(input: GenerateCheckInput): readonly GenerateBlock[] {
   return blocks;
 }
 
-/** `M06-37`: priced below our cost while the payable is still above zero — a warning, with the loss. */
+/** Priced below our cost while the payable is still above zero — a warning, with the loss. */
 function belowCost(input: GenerateCheckInput): readonly GenerateWarning[] {
   const { money } = input;
   if (money === null || money.margin === null || !money.margin.belowCost) return [];

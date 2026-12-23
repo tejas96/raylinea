@@ -11,7 +11,7 @@ import { useSession } from './use-session';
 
 type Terms = ProposalFieldSetWire['terms'];
 
-/** Step 9's *Save as default* (`M06-15`): the terms a proposal holds, made the company's template. */
+/** Step 9's *Save as default*: the terms a proposal holds, made the company's template. */
 export interface TermsDefault {
   save(terms: Terms): void;
   readonly saving: boolean;

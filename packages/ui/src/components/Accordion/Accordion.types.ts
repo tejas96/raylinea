@@ -3,18 +3,18 @@ import type { ReactNode } from 'react';
 import type { ProvenanceProps, ProvenanceTierSpec } from '../Provenance';
 
 /**
- * The same vocabulary `Stepper` uses one component over (`M05-03`): the state is a word, not a colour.
+ * The same vocabulary `Stepper` uses one component over: the state is a word, not a colour.
  * `errors` sets `aria-invalid` on the header, marks the state word — the caller's *3 to fix* — and its
  * dot in the danger tone, and **opens the section** — a system that refuses a save must
- * not then hide which of eight sections to fix (`M07-19`). The section takes no tint: it is a heading
- * on the page, and its body may hold a field (`F7-49`). Every other word reads beside the title
+ * not then hide which of eight sections to fix. The section takes no tint: it is a heading
+ * on the page, and its body may hold a field. Every other word reads beside the title
  * (`standingPlace`), a marked state's with a dot before it.
  */
 export type AccordionItemState = 'default' | 'done' | 'empty' | 'errors';
 
 /**
  * A section, and where it stands. `stateLabel` is the state's word — *Done*, *Empty*, *3 to fix*, or a
- * screen's own vocabulary (`M06-27`'s Selected) — in the reader's language. The standing (the word
+ * screen's own vocabulary — in the reader's language. The standing (the word
  * and its dot) is drawn only when the word is given.
  */
 export interface AccordionItem {
@@ -23,25 +23,25 @@ export interface AccordionItem {
   /** Right-aligned micro text — a count, a status ("12 items"). **Not a tier**, and not a total. */
   meta?: TranslatedText;
   /**
-   * The sum this section's own lines come to (`M05-71`'s *own total*) — mono, tabular, right of the
+   * The sum this section's own lines come to — mono, tabular, right of the
    * meta. Law 16's rule holds here: `total` is a **sum of the parts shown**, never a denominator, a
    * target or a record count.
    */
   total?: ReactNode;
   /**
-   * Marks the header carries — `Badge`, `StatusChip`, a compliance `ChipGroup`. `F7-12` needs a label
+   * Marks the header carries — `Badge`, `StatusChip`, a compliance `ChipGroup`. The rule needs a label
    * **plus** a mark, and a string slot cannot hold one. Rendered through `MarkRow`, so several marks
    * stay separately readable.
    */
   marks?: ReactNode | ReactNode[];
-  /** A header action — `M05-71`'s "Refresh from design". A **sibling** of the toggle, never inside it. */
+  /** A header action — the "Refresh from design". A **sibling** of the toggle, never inside it. */
   action?: ReactNode;
   state?: AccordionItemState;
   /** How many things in an `errors` section need fixing — the count the caller's `stateLabel` says. */
   errorCount?: number;
   stateLabel?: TranslatedText;
   /**
-   * The tier for a figure this section header summarises (`F8-01` / `F8-07`) — beside the meta, which
+   * The tier for a figure this section header summarises — beside the meta, which
    * is where the figure already is. Keeps tiers out of `meta` as free text.
    */
   provenance?: ProvenanceProps | ProvenanceTierSpec;

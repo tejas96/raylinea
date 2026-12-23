@@ -47,29 +47,29 @@ import { tenantContract } from './tenant';
 import { tenantSettingsContract } from './tenant-settings';
 import { userContract } from './user';
 
-// The tenant's own append-only record of what the product performed (`T-FPLAT-004`).
+// The tenant's own append-only record of what the product performed.
 export * from './audit';
-// The front door (`T-M01-025`): a phone and a code, the session, the token life.
+// The front door: a phone and a code, the session, the token life.
 export * from './auth';
 export * from './billing';
 export * from './billing-home';
 export * from './billing-plan-change';
 export * from './billing-usage';
-// The company's identity facts (`T-M01-026`): the profile and its tax registrations.
+// The company's identity facts: the profile and its tax registrations.
 export * from './business-profile';
-// The catalog (`T-M01-027`): its closed sets, the resolved read and the tenant's writes.
+// The catalog: its closed sets, the resolved read and the tenant's writes.
 export * from './catalog';
-// The spreadsheet import (`T-M01-030`): a stored price list becomes a job the wizard maps and runs.
+// The spreadsheet import: a stored price list becomes a job the wizard maps and runs.
 export * from './catalog-import';
 export * from './catalog-import-rows';
-// The catalog's labelled releases (`T-M01-027` part c).
+// The catalog's labelled releases.
 export * from './catalog-releases';
-// The too-old phone (`T-FPLAT-033`): the version header and the 426 every route may answer.
+// The too-old phone: the version header and the 426 every route may answer.
 export * from './client-version';
-// How customers pay the company (`SCR-M11-04`): spread into the tenant settings router.
+// How customers pay the company: spread into the tenant settings router.
 export * from './collections-settings';
 export * from './common';
-// The CRM (`T-M02-001` … `016`): capture and dedupe, the inbox and list, assignment, lead detail and
+// The CRM: capture and dedupe, the inbox and list, assignment, lead detail and
 // its acts, the timeline, contacts, visits, messages, tasks, the lead import and customer merge.
 export * from './crm/activities';
 export * from './crm/assign';
@@ -89,7 +89,7 @@ export * from './crm/schemas';
 export * from './crm/tasks';
 export * from './crm/visits';
 export * from './crm/vocabulary';
-// The customer's link (`F5`): the named links a company keeps, and the page a customer opens.
+// The customer's link: the named links a company keeps, and the page a customer opens.
 export * from './customer-link/links';
 export * from './customer-link/pages';
 export * from './customer-link/public';
@@ -100,19 +100,19 @@ export * from './document-content';
 // The tenant's document defaults: branding, proposal, timeline and payment-term templates.
 export * from './document-templates';
 export * from './error';
-// The one files table (`T-FPLAT-035`): declare, confirm, and a short-lived download link.
+// The one files table: declare, confirm, and a short-lived download link.
 export * from './file';
 export * from './health';
-// The team invite (`T-M01-028`): the send, the Team list, the landing and the one-step accept.
+// The team invite: the send, the Team list, the landing and the one-step accept.
 export * from './invitation';
 // UI language identity: its own file because non-contract consumers (packages/i18n, the
 // Lingui CLI config) read it. Re-exported here so no import path changes.
 export * from './locale';
-// The market pack read (`T-FCORE-016`): the envelope and the tenant-readable keys, never the book.
+// The market pack read: the envelope and the tenant-readable keys, never the book.
 export * from './market';
-// The notification type registry and the record that is the truth (`T-FPLAT-017`).
+// The notification type registry and the record that is the truth.
 export * from './notification';
-// The setup corridor (`T-M01-026`): resume, and the one prompt-point per skipped fact.
+// The setup corridor: resume, and the one prompt-point per skipped fact.
 export * from './onboarding';
 // The platform message rail (the code and the invite), the session projection and its port.
 export * from './ports/billing-gateway';
@@ -123,7 +123,7 @@ export * from './ports/object-store';
 export * from './ports/push';
 export * from './ports/roof-data';
 export * from './ports/session';
-// The price book: versioned non-catalog rates (`T-M01-031`).
+// The price book: versioned non-catalog rates.
 export * from './price-book';
 export * from './pricing';
 export * from './projects/money';
@@ -133,7 +133,7 @@ export * from './projects/project-acts';
 export * from './projects/projects';
 export * from './projects/proposal-handoff';
 export * from './projects/schemas';
-// Proposals (`M06`): the one commercial document on a lead, its versions and its share.
+// Proposals: the one commercial document on a lead, its versions and its share.
 export * from './proposals/acts';
 export * from './proposals/checklist';
 export * from './proposals/detail';
@@ -144,7 +144,7 @@ export * from './proposals/money';
 export * from './proposals/proposals';
 export * from './proposals/saved-parts';
 export * from './proposals/vocabulary';
-// Global search (`T-FPLAT-020`): leads, customers, people and catalog items in one read.
+// Global search: leads, customers, people and catalog items in one read.
 export * from './search';
 export * from './session';
 export * from './studio/design';
@@ -163,15 +163,15 @@ export * from './studio/sun-yield';
 export * from './studio/vocabulary';
 export * from './studio/weather';
 export * from './studio/web-view-bridge';
-// The tenant (`T-M01-025`): signup, the tenant facts, the roster, the request-to-join steer.
+// The tenant: signup, the tenant facts, the roster, the request-to-join steer.
 export * from './tenant';
-// Tenant settings (`T-M01-026`): every setting's one home, and the resolved read.
+// Tenant settings: every setting's one home, and the resolved read.
 export * from './tenant-settings';
-// The payment-term templates (`T-M01-020`): spread into the tenant settings router.
+// The payment-term templates: spread into the tenant settings router.
 export * from './tranche-templates';
-// Words the product says, minted only by packages/i18n (`T-SHELL-016`).
+// Words the product says, minted only by packages/i18n.
 export type { TranslatedText } from './translated-text';
-// The account's own profile write (`T-M01-025`).
+// The account's own profile write.
 export * from './user';
 
 const c = initContract();
@@ -233,7 +233,7 @@ const crmRouters = c.router(
   ROOT_OPTIONS,
 );
 
-/** The delivery after Won (`M08`): the projects' reads and acts, and *Mark won* that starts one. */
+/** The delivery after Won: the projects' reads and acts, and *Mark won* that starts one. */
 const deliveryRouters = c.router(
   {
     dashboards: dashboardsContract,
@@ -244,7 +244,7 @@ const deliveryRouters = c.router(
   ROOT_OPTIONS,
 );
 
-/** The sell loop (`M06`, `F5`): proposals, the company's saved parts, and both sides of the customer's link. */
+/** The sell loop: proposals, the company's saved parts, and both sides of the customer's link. */
 const proposalRouters = c.router(
   {
     customerLinkPublic: customerLinkPublicContract,
@@ -256,7 +256,7 @@ const proposalRouters = c.router(
 );
 
 /**
- * The design studio (`M05`): a lead's designs and their site, the search that finds a site's place,
+ * The design studio: a lead's designs and their site, the search that finds a site's place,
  * and the company's own steel frames.
  */
 const studioRouters = c.router(

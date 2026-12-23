@@ -17,7 +17,7 @@ import {
 import { useGroundTinted } from './ground-tint';
 
 /**
- * Google's sharp tiles on the ground (`T-M05-002`, the owner's plan of 11 Dec 2026): loaded from
+ * Google's sharp tiles on the ground (the owner's plan of 11 Dec 2026): loaded from
  * Google as the view asks for them, faded in over the picture under them, kept while they are
  * among the newest in memory, and let go oldest first. A tile that fails leaves the picture under
  * it showing; the first four failing with none loaded (Google refused them, or its daily limit)

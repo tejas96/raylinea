@@ -19,7 +19,7 @@ import {
 import { aStaffedCompany, type CrmWorld, openCrmWorld } from './support';
 
 /**
- * A row the run cannot write fails alone (`M02-21`): it is rejected as not written, and every
+ * A row the run cannot write fails alone: it is rejected as not written, and every
  * other row of its batch lands — one bad row never fails the batch, nor the rows after it.
  */
 

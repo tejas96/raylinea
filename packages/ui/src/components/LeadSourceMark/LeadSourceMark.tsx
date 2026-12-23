@@ -10,7 +10,7 @@ interface WebLeadSourceMarkProps extends LeadSourceMarkProps {
 }
 
 /**
- * Where an enquiry came from (`M02-13`): the source's glyph and its word, or the glyph alone with
+ * Where an enquiry came from: the source's glyph and its word, or the glyph alone with
  * the word as its name — never a glyph a screen reader cannot name.
  */
 export function LeadSourceMark({

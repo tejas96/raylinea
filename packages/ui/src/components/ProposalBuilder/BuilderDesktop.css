@@ -1,4 +1,4 @@
-/* The builder's desktop form (`T-M06-002`): top bar, the labelled rail, the stage and the step's card. */
+/* The builder's desktop form: top bar, the labelled rail, the stage and the step's card. */
 .hg-pbf-bar {
   flex: none;
   height: 72px;
@@ -206,7 +206,7 @@
   white-space: nowrap;
 }
 
-/* A settings page's own head in the bar (`T-M01-030`): the note beside its act. */
+/* A settings page's own head in the bar: the note beside its act. */
 .hg-pbf-bar-note {
   font-size: var(--fs-body-sm);
   line-height: var(--lh-body-sm);

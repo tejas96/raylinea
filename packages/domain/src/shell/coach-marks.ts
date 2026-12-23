@@ -1,7 +1,7 @@
 import type { CentreVerb } from './centre-verb';
 
 /**
- * `M01-16` — at most three first-run coach marks. A membership records how many it has passed,
+ * At most three first-run coach marks. A membership records how many it has passed,
  * so the wire's bound, the database's check and the sequence's cap all read this one number:
  * raise it here and a count the wire admits can no longer be one the row refuses. It is the
  * row's cap, never the length of the mark list below — derive it from the list and a dismissal
@@ -10,9 +10,9 @@ import type { CentreVerb } from './centre-verb';
 export const FIRST_RUN_COACH_MARKS = 3;
 
 /**
- * The marks in the order `SCR-SHELL-01` Frame 7 runs them, each named for the control it points at —
+ * The marks in the order the design runs them, each named for the control it points at —
  * the switcher on the title, then the centre verb; the availability pill's mark goes between the two
- * when it lands (`T-M07-027`).
+ * when it lands.
  */
 const FIRST_RUN_MARKS = ['switch-home', 'centre-action'] as const;
 export type FirstRunMark = (typeof FIRST_RUN_MARKS)[number];
@@ -58,7 +58,7 @@ export interface MarkInView {
 
 /**
  * The first mark still to show, numbered within the whole run, or none — one at a time, never a
- * carousel (`M01-16`). Both shells count it here, so the phone's "2 of 2" is the web's.
+ * carousel. Both shells count it here, so the phone's "2 of 2" is the web's.
  */
 export function markInView(
   marks: readonly FirstRunMark[],

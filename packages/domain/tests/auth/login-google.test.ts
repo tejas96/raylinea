@@ -5,7 +5,7 @@ import { loginReducer } from '../../src/auth/login-reducer';
 import { INITIAL_LOGIN_STATE, type LoginState } from '../../src/auth/login-state';
 import { IN_FORMATS } from '../../src/format/pack';
 
-/** The Google door's moves through the one sign-in flow (`M01-02`, `SCR-M01-01` Google frames). */
+/** The Google door's moves through the one sign-in flow (the design Google frames). */
 const NOW = Date.UTC(2026, 8, 10, 9, 0, 0);
 const PHONE = '+919845027746';
 const CODE = '123456';
@@ -16,7 +16,7 @@ function state(overrides: Partial<LoginState>): LoginState {
 /** The code step after a code went out and the gap has opened. */
 const cooled = state({ step: 'otp', request: 'sent', placed: true, sends: 1 });
 
-describe('the Google door (M01-02)', () => {
+describe('the Google door', () => {
   const TOKEN: GoogleToken = { idToken: 'id-token', nonce: 'n-1', email: 'priya.sharma@gmail.com' };
   const OTHER: GoogleToken = { ...TOKEN, idToken: 'other-token', email: 'ravi@gmail.com' };
   const checking = state({ pending: { kind: 'google', token: TOKEN, code: null } });
@@ -237,10 +237,10 @@ describe('the Google door (M01-02)', () => {
   });
 });
 
-/** Google pressed while the number step's code is sending takes the door (`SCR-M01-01` `m-loading`). */
+/** Google pressed while the number step's code is sending takes the door. */
 describe('Google over a send', () => {
   const TOKEN: GoogleToken = { idToken: 'id-token', nonce: 'n-1', email: 'priya.sharma@gmail.com' };
-  it("Google pressed while a code is sending takes the round trip, and the send's late answer is dropped (SCR-M01-01 m-loading)", () => {
+  it("Google pressed while a code is sending takes the round trip, and the send's late answer is dropped", () => {
     const sending = state({ pending: { kind: 'request', phone: PHONE, channel: 'sms' } });
     const google = loginReducer(sending, { type: 'google' });
     expect(google.pending).toEqual({ kind: 'google-sheet' });

@@ -39,8 +39,8 @@ import { TenantOwnersRepository } from './tenant.owners.repository';
 import { TenantRepository, type TransitionOutcome } from './tenant.repository';
 
 /**
- * Company signup, the tenant reads and role administration (`M01-01`, `M01-19`, `M01-20`). The
- * server assigns market and currency from the owner's phone and the market's pack (`F1-07`);
+ * Company signup, the tenant reads and role administration. The
+ * server assigns market and currency from the owner's phone and the market's pack;
  * nothing about the company beyond the three signup fields is stored here.
  */
 @Injectable()
@@ -98,7 +98,7 @@ export class TenantService {
     return row === null ? null : toTenant(row);
   }
 
-  /** My own membership's first-run count (`M01-16`) and who last set my roles (`SCR-M01-10`). */
+  /** My own membership's first-run count and who last set my roles. */
   async myMembership(tenantId: string, userId: string): Promise<MyMembership> {
     const row = await this.mine.read(tenantId, userId);
     if (row === null) throw new NotFoundException('You are not on this team.');
@@ -108,7 +108,7 @@ export class TenantService {
     };
   }
 
-  /** The company's EPC Owners by name, the first two and a count (`SCR-M01-10` ruling 15). */
+  /** The company's EPC Owners by name, the first two and a count. */
   async owners(tenantId: string): Promise<TenantOwners> {
     const { names, total } = await this.ownersRead.owners(tenantId, ROLE_CARD_OWNERS_SHOWN);
     return { owners: names.map((name) => ({ name })), more: total - names.length };
@@ -148,7 +148,7 @@ export class TenantService {
     return rows.map((row) => ({ tenantId: row.id, companyName: row.companyName, city: row.city }));
   }
 
-  /** The presets a person holds, replaced as a whole and guarded (`M01-20`, `F2-19`). */
+  /** The presets a person holds, replaced as a whole and guarded. */
   async assignRoles(
     tenantId: string,
     membershipId: string,
@@ -160,11 +160,11 @@ export class TenantService {
     );
   }
 
-  /** Deactivated, never deleted (`F2-20`): the row flips, then every session under this company ends. */
+  /** Deactivated, never deleted: the row flips, then every session under this company ends. */
   async deactivateMember(tenantId: string, membershipId: string, act: Act): Promise<Member> {
     const member = admitted(await this.scoped.deactivate(tenantId, membershipId, act));
     // The revocation is this act's consequence, not an act of its own: `team.member_deactivated`
-    // already records it, so the sweep writes no second entry (`F2-20`, `F2-22`).
+    // already records it, so the sweep writes no second entry.
     await this.auth.revokeSessionsUnder(tenantId, member.userId, act.now);
     return toMember(member);
   }

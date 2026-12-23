@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { deletesPickedRoof, enterSetsLength, typesText } from '../../src/react/studio-keys';
 
-/** Which keys a focused control keeps, and which the studio takes (`T-M05-002`). */
+/** Which keys a focused control keeps, and which the studio takes. */
 describe('typesText: only a field that takes text keeps Undo, Redo and Backspace', () => {
   it.each([
     // the focused control → it keeps the keys

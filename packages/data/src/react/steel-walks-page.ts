@@ -17,7 +17,7 @@ import { floorUpAt } from './steel-walks-site-of';
 import type { WalksSheet } from './steel-walks-view';
 
 /**
- * What the walkways keep on the page (`T-M05-005`): the sheet open, the ticks, a walkway being drawn,
+ * What the walkways keep on the page: the sheet open, the ticks, a walkway being drawn,
  * the point in hand; and what their acts read of the studio. Nothing here is saved.
  */
 

@@ -38,8 +38,8 @@ export function leadRecordActsOf({
   'screen' | 'lead' | 'view' | 'onAddReferral' | 'onMerge' | 'onMarkWon'
 >): LeadRecordActPress[] {
   const offered = view.acts.stateActs;
-  /* Won and lost are the deal's two ends: the same open stages before Won offer both (`M07-62`,
-     `M07-63`), to a reader who may close a deal. */
+  /* Won and lost are the deal's two ends: the same open stages before Won offer both,
+     to a reader who may close a deal. */
   const mayClose = screen.canWin && view.acts.markWon;
   const states: LeadRecordActPress[] = MENU_STATE_ACTS.filter((act) => offered.includes(act)).map(
     (act) => ({ act, onPress: () => screen.acts.open({ kind: act }) }),
@@ -149,7 +149,7 @@ export function leadWorkDockOf({
   };
 }
 
-/** The six questions inline (`M02-39`), and Mark qualified where the stage offers it. */
+/** The six questions inline, and Mark qualified where the stage offers it. */
 export function leadQualifyOf({
   screen,
   view,

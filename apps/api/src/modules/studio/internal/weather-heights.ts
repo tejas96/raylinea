@@ -2,7 +2,7 @@ import type { Coordinate } from '@raylinea/domain';
 import { z } from 'zod';
 
 /*
- * The heights kept for a place (`T-M05-006`): a grid over its tenth of a degree, a point each 100 m, so
+ * The heights kept for a place: a grid over its tenth of a degree, a point each 100 m, so
  * the exact pin's height is read here at each view and the pin itself never leaves us; and the height of
  * each weather station whose air is carried to the place.
  */

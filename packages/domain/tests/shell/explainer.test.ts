@@ -12,7 +12,7 @@ const words = {
   positionLabel: (page: number, total: number) => `${page} of ${total}`,
 };
 
-describe('the ask holds at most three pages (F7-46)', () => {
+describe('the ask holds at most three pages', () => {
   it('keeps three pages and reports the ones it dropped', () => {
     expect(capExplainerPages(['a', 'b', 'c', 'd', 'e'])).toEqual({
       kept: ['a', 'b', 'c'],

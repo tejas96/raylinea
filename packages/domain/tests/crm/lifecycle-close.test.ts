@@ -3,7 +3,7 @@ import { disqualify, junk, markLost, reopen, resurface } from '../../src/crm/lif
 import { DISQUALIFY_REASONS, LOST_REASONS } from '../../src/crm/vocabulary';
 import { CLOSED_BY_PRIYA, CONTEXT, leadAt, nextOf, refusalOf } from './lead-fixture';
 
-describe('disqualify — one of the six reasons, no timer (M02-42, M02-53)', () => {
+describe('disqualify — one of the six reasons, no timer', () => {
   it.each(DISQUALIFY_REASONS)('%s closes the lead at its stage and records the close', (reason) => {
     expect(disqualify(leadAt({ stage: 'contacted' }), reason, CONTEXT)).toMatchObject({
       next: {
@@ -34,7 +34,7 @@ describe('disqualify — one of the six reasons, no timer (M02-42, M02-53)', () 
   });
 });
 
-describe('reopen — the prior stage, counted, the close kept (M02-56)', () => {
+describe('reopen — the prior stage, counted, the close kept', () => {
   it.each([
     ['lost', null],
     ['disqualified', null],
@@ -65,7 +65,7 @@ describe('reopen — the prior stage, counted, the close kept (M02-56)', () => {
   });
 });
 
-describe('junk — out of every queue, never deleted (M02-55)', () => {
+describe('junk — out of every queue, never deleted', () => {
   it('closes with who and when, and no reason', () => {
     expect(nextOf(junk(leadAt({ ownerId: null }), CONTEXT))).toMatchObject({
       stage: 'new',
@@ -79,7 +79,7 @@ describe('junk — out of every queue, never deleted (M02-55)', () => {
   });
 });
 
-describe('markLost — one of the seven, with its rule (M02-54)', () => {
+describe('markLost — one of the seven, with its rule', () => {
   it.each(LOST_REASONS.filter((reason) => reason !== 'postponed'))(
     '%s closes the lead with no resurface date',
     (reason) => {
@@ -123,7 +123,7 @@ describe('markLost — one of the seven, with its rule (M02-54)', () => {
   });
 });
 
-describe('a won lead is a project — no close act reaches it (M07-62)', () => {
+describe('a won lead is a project — no close act reaches it', () => {
   const won = leadAt({ stage: 'won' });
   it.each([
     ['markLost', () => markLost(won, { reason: 'price' }, CONTEXT)],
@@ -141,7 +141,7 @@ describe('a won lead is a project — no close act reaches it (M07-62)', () => {
   });
 });
 
-describe('resurface — the 09:00 sweep returns a postponed loss with a task (M02-54)', () => {
+describe('resurface — the 09:00 sweep returns a postponed loss with a task', () => {
   const postponed = leadAt({
     stage: 'proposal',
     state: 'lost',

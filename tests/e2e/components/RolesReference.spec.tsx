@@ -10,9 +10,9 @@ import { RolesReferenceAsRead } from './RolesReference.story';
 import { BOARD_ROSTER } from './roles-reference-roster';
 
 /**
- * The Roles reference (`SCR-M01-14`): twelve roles in F2's order with each role's count — one card
+ * The Roles reference: twelve roles in F2's order with each role's count — one card
  * of rows at 375, tiles four across at 1536, three while the side panel is open; a role's details in the sheet or
- * the panel — its holders, then *Can do* and *Can't*. Read-only: no act changes a role (`M01-21`).
+ * the panel — its holders, then *Can do* and *Can't*. Read-only: no act changes a role.
  */
 const READERS = {
   en: await createTranslator('en'),
@@ -80,7 +80,7 @@ for (const [width, height, form, columns] of [
         'true',
       );
       if (form === 'panel') expect(await columnsOf(page)).toBe(3);
-      /* The open details' scrolling part is reachable by keyboard and named (`F7-26`). */
+      /* The open details' scrolling part is reachable by keyboard and named. */
       await expectNoSeriousViolations(page);
     });
 

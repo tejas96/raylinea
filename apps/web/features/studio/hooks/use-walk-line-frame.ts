@@ -4,7 +4,7 @@ import { useNotePlaceFrame } from './use-note-place-frame';
 import type { SteelSplitFrame } from './use-steel-split-frame';
 
 /**
- * The walkways' rail line (`T-M05-005`, `K06`) at rest: the camera goes to the walkways it names only
+ * The walkways' rail line at rest: the camera goes to the walkways it names only
  * when, standing, it names others of its kind — never as it first comes, so the opening view stays on
  * the whole building and × on a note before it flies nowhere (`useNotePlaceFrame`). A view of the person's own
  * only slides.

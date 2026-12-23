@@ -31,9 +31,9 @@ import {
 import { notify } from './projects.payment-notices.repository';
 
 /*
- * The four money acts (`M11-33`…`M11-49`), each in one transaction with its audit entry and its
- * notice (`M11-07`, `F6-06`): record a payment, reverse one, waive a part, note a shared request.
- * The ledger only grows (`M11-40`); a part's state changes only because its facts did.
+ * The four money acts, each in one transaction with its audit entry and its
+ * notice: record a payment, reverse one, waive a part, note a shared request.
+ * The ledger only grows; a part's state changes only because its facts did.
  */
 
 @Injectable()
@@ -47,7 +47,7 @@ export class ProjectsPaymentsRepository {
     body: RecordPayment,
     modes: readonly string[],
     key: CreationKey | null,
-    /** The checklist rows a recorded receipt proves (`M08-46`): the pack's `payments` rows. */
+    /** The checklist rows a recorded receipt proves: the pack's `payments` rows. */
     receiptRows: readonly string[],
     recordedWords: (
       project: string,
@@ -119,7 +119,7 @@ export class ProjectsPaymentsRepository {
             ),
           );
       }
-      // Its PDF is made after the commit, so the customer's link never waits on a render (`M11-45`).
+      // Its PDF is made after the commit, so the customer's link never waits on a render.
       const eventId = uuidv7();
       await recordOutboxEvent(tx, reader.tenantId, paymentReceiptWorkflow, {
         eventId,

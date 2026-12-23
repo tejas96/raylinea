@@ -1,5 +1,5 @@
 /**
- * The project hero's next step (`SCR-M08-02`): its title, its line and its act, for each step domain
+ * The project hero's next step: its title, its line and its act, for each step domain
  * names. A stage in them is the pack's word, as the journey and the board say it.
  */
 import type { TranslatedText } from '@raylinea/contracts';

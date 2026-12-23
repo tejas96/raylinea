@@ -16,14 +16,14 @@ export const DOCUMENT_DESIGN_WIDTH = 480;
 // biome-ignore lint/suspicious/noApproximativeNumericConstant: ISO 216's ratio IS √2, and the design system states it as 1.414. Math.SQRT2 would silently change the sheet height the design was drawn against.
 export const A4_RATIO = 1.414;
 
-/** The letterhead: the band's extra lines and the note along the foot of every page (`M01-50`). */
+/** The letterhead: the band's extra lines and the note along the foot of every page. */
 export interface DocumentLetterhead {
   /** One line under the company name — "Rooftop solar since 2011". */
   tagline?: string;
   /**
    * What the company writes under its address — phone, email, website — printed as written, after
    * the tax number, as one dot-separated line in the band. **Not the tax number:** the band prints
-   * `taxId` itself, its number in the mono face (`F7-09`); a tax line passed here would print twice.
+   * `taxId` itself, its number in the mono face; a tax line passed here would print twice.
    */
   lines?: string[];
   /** The line that runs along the bottom of every page. */
@@ -31,7 +31,7 @@ export interface DocumentLetterhead {
   footerNote?: string;
 }
 
-/** One entry of `SCR-M01-20`'s tranche schedule, as the customer will see it. */
+/** One entry of the tranche schedule, as the customer will see it. */
 export interface DocumentTranche {
   // biome-ignore lint/plugin/copy-prop-type: the tranche's name, as the company named it
   label: string;
@@ -43,7 +43,7 @@ export interface DocumentTranche {
   amount: MinorUnits | string;
 }
 
-/** One entry of `SCR-M01-19`'s included-sections list. A bare word is a label with no meta. */
+/** One entry of the included-sections list. A bare word is a label with no meta. */
 export interface DocumentSection {
   label: TranslatedText;
   /** `false` leaves the section out, as the print would. Defaults to included. */
@@ -63,7 +63,7 @@ export type DocumentLineItem = [string, MinorUnits | string];
  * The authored T&C body is `RichText`'s value — the SAME block list the editor writes and
  * `RichTextView` reads, not a document-local shape. It was re-declared here while `RichText` was
  * unported; the document-local names survive as aliases so a caller's import still resolves, but
- * there is only ONE declaration, and it is the editor's (`M06-51`).
+ * there is only ONE declaration, and it is the editor's.
  */
 export type DocumentRichTextSpan = RichTextSpan;
 /** A paragraph or a heading — one run list. */
@@ -72,7 +72,7 @@ export type DocumentRichTextRunBlock = RichTextTextBlock;
 export type DocumentRichTextListBlock = RichTextListBlock;
 /** `p` paragraph · `h` heading · `ul`/`ol` lists · `logo` the inline logo placement. */
 export type DocumentRichTextBlock = RichTextBlock;
-/** A block list, not HTML — the same content type `SCR-M01-19`'s authored T&C body uses. */
+/** A block list, not HTML — the same content type the authored T&C body uses. */
 export type DocumentRichTextValue = RichTextValue;
 
 /** `a4` keeps the sheet's proportion. `content` hugs the bands drawn — a one-band preview. */
@@ -80,8 +80,7 @@ export type DocumentFit = 'a4' | 'content';
 
 export interface DocumentPreviewBase {
   /**
-   * **`false` prints only what the caller passes** — the preview of a REAL tenant (`SCR-M01-18`'s
-   * cover; `T-M01-029`: no sample value can print on a real document). Every sample default drops
+   * **`false` prints only what the caller passes** — the preview of a REAL tenant (no sample value can print on a real document). Every sample default drops
    * at once: no sample company, tax number, address or phone, no sample customer (the *Prepared
    * for* block is drawn only for a customer the caller names), no sample number or date, no sample
    * lines or subsidy (the money band is drawn only for `lineItems` the caller passes). Default
@@ -104,18 +103,17 @@ export interface DocumentPreviewBase {
   logoLabel: TranslatedText;
   /**
    * The tenant's tax number. Printed in the band under the address and along the foot of every
-   * page, its label in the document's face and its number in the mono face with tabular figures
-   * (`F7-09`).
+   * page, its label in the document's face and its number in the mono face with tabular figures.
    */
   taxId?: string;
   /** What that number is called — defaults to the market pack ("GSTIN" here, "VAT number" elsewhere). */
   // biome-ignore lint/plugin/copy-prop-type: the market pack's name for the tax number
   taxIdLabel?: string;
   address?: string;
-  /** Printed along the foot of every page in the mono face with tabular figures (`F7-09`). */
+  /** Printed along the foot of every page in the mono face with tabular figures. */
   phone?: string;
   /**
-   * **The letterhead** (`M01-50`) — a spec object, or a node for a caller that owns the markup.
+   * **The letterhead** — a spec object, or a node for a caller that owns the markup.
    * The band and the foot are its authorable parts, so these are the props.
    */
   letterhead?: DocumentLetterhead | ReactNode;
@@ -128,9 +126,9 @@ export interface DocumentPreviewBase {
    * **Which bands to draw, always in document order.** Three settings screens each preview a
    * different piece of this one document, and each band drawn is the real one:
    *
-   * - `SCR-M01-18` Branding → `["cover","items"]`
-   * - `SCR-M01-19` Proposal template → `["cover","sections","terms"]`
-   * - `SCR-M01-20` Payment terms → `["tranches"]` (with `fit="content"`)
+   * - Branding → `["cover","items"]`
+   * - Proposal template → `["cover","sections","terms"]`
+   * - Payment terms → `["tranches"]` (with `fit="content"`)
    *
    * Without this, two of the three would have faked their preview with `[description, amount]`
    * line items — a schedule pretending to be a price list.
@@ -143,14 +141,14 @@ export interface DocumentPreviewBase {
   subsidyLabel?: TranslatedText;
   /** The subsidy line under the total — the whole sentence, payable included, in the caller's words. */
   subsidyNote?: TranslatedText;
-  /** `SCR-M01-19`'s included-sections list. `included: false` entries are left out. */
+  /** The included-sections list. `included: false` entries are left out. */
   sections?: DocumentSectionInput[];
   sectionsTitle?: TranslatedText;
-  /** `SCR-M01-19`'s default T&C body, rendered read-only so the document and the link page
-   *  cannot render the same marks differently (`M06-51`). */
+  /** The default T&C body, rendered read-only so the document and the link page
+   *  cannot render the same marks differently. */
   terms?: DocumentRichTextValue;
   termsTitle?: TranslatedText;
-  /** `SCR-M01-20`'s tranche schedule. */
+  /** The tranche schedule. */
   tranches?: DocumentTranche[];
   tranchesTitle?: TranslatedText;
   /** `a4` keeps the sheet's proportion (default). `content` hugs the bands drawn. */
@@ -174,13 +172,13 @@ export interface DocumentPreviewBase {
 }
 
 /**
- * **The figures a document prints — every one the server's** (`F4-04`, `M06-41`: no device
+ * **The figures a document prints — every one the server's** (no device
  * computes a price it prints). Nothing here is summed: the total and the payable are stated.
  */
 export interface DocumentFigures {
   /**
    * `[description, amount]` pairs. An amount is **whole minor units** (`MinorUnits`), printed to
-   * the minor unit by the active market pack (`F1-07` / `F3-20`); a string passes through
+   * the minor unit by the active market pack; a string passes through
    * untouched for a caller that owns the text.
    */
   lineItems: DocumentLineItem[];

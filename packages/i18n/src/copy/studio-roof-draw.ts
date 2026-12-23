@@ -12,7 +12,7 @@ import { roofNameWord } from './studio-roof-kinds';
 
 type T = Translator['t'];
 
-/** The roof step's words while a roof is drawn (`T-M05-002`, parts b and e): the tools, the pill, why a corner is refused. */
+/** The roof step's words while a roof is drawn: the tools, the pill, why a corner is refused. */
 const DRAW = {
   drawHint: /*i18n*/ { id: 'Tap each corner of the roof' },
   startHint: /*i18n*/ { id: 'Tap the pencil, then each corner of the roof.' },

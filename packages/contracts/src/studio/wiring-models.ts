@@ -19,8 +19,8 @@ import { storedName } from './roof';
 import type { KeysNamed } from './steel-shared';
 
 /**
- * The inverter, battery and optimiser models a design copied in from the catalog, on the wire
- * (`T-M05-006`). A fact may be `null` or missing: both read as "not known". A fact this release does not
+ * The inverter, battery and optimiser models a design copied in from the catalog, on the wire.
+ * A fact may be `null` or missing: both read as "not known". A fact this release does not
  * know is kept and sent back (`.passthrough()`), and a choice is read open, so a catalog that grows never
  * stops a design's saves.
  */

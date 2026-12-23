@@ -26,7 +26,7 @@ import { InsetDoor } from '../shared/InsetDoor';
 import { useHardwareBack } from '../shared/use-hardware-back';
 
 /**
- * The front door (`SCR-M01-01`): phone, then code, then the success beat — which stays mounted
+ * The front door: phone, then code, then the success beat — which stays mounted
  * for `DONE_DWELL_MS` because the navigator swaps groups only after the dwell (`phase.tsx`).
  * The flow and its panel are `useSignInScreen`'s, the web's too; this composes.
  */

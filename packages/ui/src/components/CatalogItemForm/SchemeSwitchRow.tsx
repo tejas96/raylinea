@@ -4,7 +4,7 @@ import './SchemeSwitchRow.css';
 import type { SchemeSwitchRowProps } from './CatalogItemForm.parts.types';
 
 /**
- * One declared scheme (`SCR-M01-16`): its switch across the row, the words at the start and the
+ * One declared scheme: its switch across the row, the words at the start and the
  * switch at the end; switched on, a list scheme asks for its reference under it. On, the row
  * takes the success wash; off, it lies white on the card inside its own thin edge.
  */

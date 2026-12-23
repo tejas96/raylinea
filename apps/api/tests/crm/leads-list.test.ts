@@ -18,7 +18,7 @@ import {
 } from './support';
 
 /**
- * The Leads list (`M02-40`, `SCR-M02-03`): the monthly bill sorts and bounds the list in the
+ * The Leads list: the monthly bill sorts and bounds the list in the
  * tenant's currency; a lead whose bill is unknown sorts last and falls outside every bound.
  */
 

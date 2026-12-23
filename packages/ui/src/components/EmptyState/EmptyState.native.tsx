@@ -22,7 +22,7 @@ export function EmptyState({
   glow = true,
   style,
 }: NativeEmptyStateProps) {
-  /* The icon well is the opposite of what holds it (`F7-15`) — see the web half. */
+  /* The icon well is the opposite of what holds it — see the web half. */
   const { controlFill } = useGround();
   return (
     <View style={[styles.root, style]}>

@@ -1,7 +1,7 @@
 /**
- * `pack.tax` (`F1-08`, `F1-13`) and the rules that read it: the statutory-extra threshold rule and
+ * `pack.tax` and the rules that read it: the statutory-extra threshold rule and
  * the registration check. The one tax computation is the server's (`taxBreakdown`, on
- * `@raylinea/domain/server` — `F4-04`). The India instance is `IN_TAX` (`F1-28`–`F1-31`).
+ * `@raylinea/domain/server`). The India instance is `IN_TAX`.
  */
 export type {
   InclusiveLine,

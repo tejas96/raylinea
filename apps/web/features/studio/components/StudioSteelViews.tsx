@@ -24,7 +24,7 @@ export const steelViewOpen = (foot: StructureFoot | null): boolean =>
   foot !== null && VIEWS.has(foot.kind);
 
 /**
- * The foot of the view of the steel that stands open (`T-M05-005`): Parts, the leg plan, how it is built,
+ * The foot of the view of the steel that stands open: Parts, the leg plan, how it is built,
  * the walk, or what the customer sees. A view the maker has not answered yet says it is making the
  * steel and leaves by *Back* all the same.
  */

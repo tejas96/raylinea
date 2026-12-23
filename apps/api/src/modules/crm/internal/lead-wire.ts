@@ -2,7 +2,7 @@ import type { LeadSummary, MemberRef, MonthlyBill } from '@raylinea/contracts';
 import { minorUnits } from '@raylinea/domain';
 import { minorUnitsToDecimal } from '@raylinea/domain/server';
 
-/** The tenant's currency as a lead read states its bill (`M02-40`): the code and its minor unit. */
+/** The tenant's currency as a lead read states its bill: the code and its minor unit. */
 export interface LeadMoney {
   readonly currencyCode: string;
   readonly minorUnitDigits: number;
@@ -31,7 +31,7 @@ export function memberRefOf(userId: string | null, name: string | null): MemberR
   return userId === null ? null : { userId, name: name ?? '' };
 }
 
-/** The bill typed from a call is `assumed` (`F8-01`); the document carries the currency. */
+/** The bill typed from a call is `assumed`; the document carries the currency. */
 export function monthlyBillOf(minor: number | null, money: LeadMoney): MonthlyBill | null {
   if (minor === null) return null;
   return { amount: minorUnitsToDecimal(minorUnits(minor), money.minorUnitDigits), tier: 'assumed' };
@@ -57,7 +57,7 @@ export function leadSummaryOf(row: LeadSummaryRow, money: LeadMoney): LeadSummar
   };
 }
 
-/** The tenant market's currency, as the pack's formats state it (`F1-07`). */
+/** The tenant market's currency, as the pack's formats state it. */
 export function moneyOf(formats: { currency: string; minorUnitDigits: number }): LeadMoney {
   return { currencyCode: formats.currency, minorUnitDigits: formats.minorUnitDigits };
 }

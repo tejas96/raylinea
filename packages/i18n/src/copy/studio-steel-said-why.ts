@@ -6,7 +6,7 @@ import { ASK_SAID, READY_SAYS } from './studio-steel-roofs';
 type T = Translator['t'];
 
 /**
- * What to do about each line the steel maker says (`T-M05-005`, `E25`): one plain sentence beside its
+ * What to do about each line the steel maker says: one plain sentence beside its
  * line on the notes and in the engineer's list. Never strong, safe, enough or passed.
  */
 

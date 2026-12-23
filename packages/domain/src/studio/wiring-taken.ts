@@ -26,7 +26,7 @@ import { isOnePhase, lineKw, onMeter, phasesShared, sunOn } from './wiring-phase
 import { type PanelAt, type RowsRead, rowsRead, runsOfPanels } from './wiring-runs';
 
 /**
- * A laid wiring as the design keeps it once a person says yes (`T-M05-006`). What they told before stays:
+ * A laid wiring as the design keeps it once a person says yes. What they told before stays:
  * the meter, the limit on what goes out, a diesel set. What names an inverter that
  * is gone goes in the same change (`wiringTidied`).
  */

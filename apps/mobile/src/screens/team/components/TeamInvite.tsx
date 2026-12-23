@@ -43,7 +43,7 @@ export function useInviteActs(): InviteActs {
 /**
  * Invite Teammate in Team's life: `useTeamScreen`'s open fact and send under the shared form
  * (`useInviteForm`). A sent invite closes the sheet and reads the list again; a 403 shuts it and
- * reads the team again (AC-19).
+ * reads the team again.
  */
 export function useTeamInvite(
   invite: TeamInviteEditor,
@@ -78,7 +78,7 @@ export function useTeamInvite(
 }
 
 /**
- * *Invite teammate*, full width above the list head (`SCR-M01-12` m-default), or, `first`, the
+ * *Invite teammate*, full width above the list head, or, `first`, the
  * teaching state's *Invite your first teammate* under its words (m-teaching).
  */
 export function InviteTeammate({

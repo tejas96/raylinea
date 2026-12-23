@@ -16,7 +16,7 @@ import {
 } from '../../src/studio/objects-edit';
 import { OBJECT_KIND_FACTS, OBJECTS_MAX, OBJECTS_SETTLED_MAX } from '../../src/studio/site-objects';
 
-/** The Objects step's changes to the document (`T-M05-003`): each one change, one Undo step. */
+/** The Objects step's changes to the document: each one change, one Undo step. */
 const tank = objectOfKind('t1', 'water_tank', { at: { east: 1, north: 2 }, on: 'roof-a' });
 const withTank = objectsAdded(EMPTY_STUDIO_DOCUMENT, [tank]);
 if (withTank === null) throw new Error('a tank fits');

@@ -20,7 +20,7 @@ import { actOn } from './support';
 
 /* What the hand-off proofs share: a deal whose shared version the customer accepted, won or not. */
 
-/** What the shared sample proposal asks: ₹1,90,575 with tax (`M06-35`'s worked case). */
+/** What the shared sample proposal asks: ₹1,90,575 with tax. */
 export const ACCEPTED_PAYABLE = '190575.00';
 
 const PAISE_PER_RUPEE = 100;

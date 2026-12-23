@@ -12,7 +12,7 @@ import { Navigation, reportUnhandledAction } from './root';
  *
  * Push registration is mounted HERE, once, for the same reason the phase provider is: a screen
  * that did it would bind and unbind as it came and went, and two screens doing it would race for
- * one token (`F6-13`).
+ * one token.
  *
  * Composing the provider here rather than in App.tsx means a caller cannot forget it — and
  * forgetting it would leave every guard reading the context default ('booting') forever,
@@ -30,7 +30,7 @@ export function AppNavigation() {
   usePushRegistration();
   const refusal = useUpdateRequired();
   /* In place of the navigator, not a route in it: the api answers this build nothing, so no door
-     and no shell can work, and none may show behind it (`F4-36`). */
+     and no shell can work, and none may show behind it. */
   if (refusal !== null) return <UpdateRequired refusal={refusal} />;
   return (
     <NavigationPhaseProvider>

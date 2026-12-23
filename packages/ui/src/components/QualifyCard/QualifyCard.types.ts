@@ -21,7 +21,7 @@ export interface QualifyCardWords {
   readonly notSaved: TranslatedText;
   readonly retry: TranslatedText;
   readonly billField: NumberFieldWords;
-  /** Mark qualified (`M02-45`), and the line saying the person decides, not the answers. */
+  /** Mark qualified, and the line saying the person decides, not the answers. */
   readonly markQualified: TranslatedText;
   readonly markQualifiedLine: TranslatedText;
 }
@@ -35,7 +35,7 @@ export interface QualifyMarkAct {
 }
 
 /**
- * The six qualifying questions inline on the lead (`M02-39`): the monthly bill typed in the
+ * The six qualifying questions inline on the lead: the monthly bill typed in the
  * tenant's currency with its `assumed` tier, and the five chip questions — no form and no submit.
  * Each answer saves alone the moment it is given; the chip shows as chosen while it saves, the
  * *Saved* mark follows it, and one that fails says *Not saved · Try again* at its own question

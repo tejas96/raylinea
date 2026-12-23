@@ -1,6 +1,6 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
- * The words of each code-step frame (`SCR-M01-01`, the `m-*` code family), keyed by the
+ * The words of each code-step frame (the `m-*` code family), keyed by the
  * vocabularies `packages/domain`'s `loginFrame` decides. Nothing here chooses: a frame's
  * structure is domain's, a sentence is looked up by its key, and the policy numbers a sentence
  * names arrive under one placeholder each.
@@ -49,14 +49,14 @@ const POLICY_VALUES = {
   gap: RESEND_SECONDS,
 };
 
-/** A frame's title and its tinted block: the block names what happened; the controls are the fix (`F7-46`). */
+/** A frame's title and its tinted block: the block names what happened; the controls are the fix. */
 interface FrameCopy {
   readonly title: MessageRef;
   readonly block: { readonly tone: FrameTone; readonly title: MessageRef } | null;
 }
 
 const OUR_SIDE = { tone: 'danger', title: SIGN_IN.ourSideFailed } as const;
-/** No answer is never told as our failure: it names both sides (`F8-36`, `SCR-M01-01` decision 17). */
+/** No answer is never told as our failure: it names both sides. */
 const NOT_REACHED = { tone: 'danger', title: SIGN_IN.notReached } as const;
 
 const FRAME: Record<FrameKind, FrameCopy> = {
@@ -149,7 +149,7 @@ const EXPLAINER: Record<
 };
 
 /**
- * The Google control a code frame carries: the locked frame says why it still works (`M01-04`);
+ * The Google control a code frame carries: the locked frame says why it still works;
  * a taken phone offers another login and needs no sentence.
  */
 interface GoogleCopy {
@@ -177,7 +177,7 @@ export interface SignInFacts {
   readonly triesLeft: number;
 }
 
-/** The words the two doors say differently: what a verified code leads to, and the ask beside the title (`SCR-M01-02`). */
+/** The words the two doors say differently: what a verified code leads to, and the ask beside the title. */
 export interface SignInLabels {
   readonly verify?: MessageRef;
   /** The door's ask beside the title, where the frame carries no rule of its own. */

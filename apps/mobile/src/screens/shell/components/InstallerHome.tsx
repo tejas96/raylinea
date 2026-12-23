@@ -9,7 +9,7 @@ import { ProjectToast } from '../../shared/ProjectToast';
 import { useProjectFilePick } from '../../shared/use-file-pick';
 
 /**
- * The installer's job on their home (`SCR-M08-05`, `M08-45`): an installer on a roof, one hand,
+ * The installer's job on their home: an installer on a roof, one hand,
  * the sun on the screen — today's job, how to get in, the steps with a photo each (the next one's
  * *Photo and tick*), and nothing else, never a price. Drawn only when the home in force, or one composed into it, is theirs.
  */

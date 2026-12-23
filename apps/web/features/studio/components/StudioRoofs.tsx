@@ -79,7 +79,7 @@ function standAt(
 }
 
 /**
- * Every roof of the design (`T-M05-002`, part e, roof looks): the walls, parapets and posts in
+ * Every roof of the design (part e, roof looks): the walls, parapets and posts in
  * plaster, the tops the photo shows true wearing it, and every other top and face its material's
  * look. Each height is counted from the ground, so one stretch of the group raises the whole model
  * and nothing on a roof is stretched.
@@ -165,7 +165,7 @@ function usePlayed(
 }
 
 /**
- * The design's roofs in the scene (`T-M05-002`, part b): in the top view they lie flat, so the
+ * The design's roofs in the scene: in the top view they lie flat, so the
  * picture shows and the page's marks draw them; in 3D they rise to their heights, with walls and
  * the picture on their tops — their shadow on the ground is the sun view's (`StudioShadeCatcher`).
  * Each drawn frame tells the marks where the model lands. Nothing draws unless something changes.

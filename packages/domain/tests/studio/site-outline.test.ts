@@ -18,7 +18,7 @@ import {
 import { gridOf, inBox, maskOf } from './site-support';
 
 /**
- * What the site data is made of (`T-M05-002`, part g): building outlines traced and squared, the
+ * What the site data is made of: building outlines traced and squared, the
  * grids as they travel, the picture lined up by its edges, and one call per group of roofs.
  */
 

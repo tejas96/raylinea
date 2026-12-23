@@ -1,6 +1,6 @@
 import type { BuilderFrame, BuilderSaveState } from './proposal-builder-frame';
 
-/** The save states in which the screen shows what the server does not hold (`T-M06-023`). */
+/** The save states in which the screen shows what the server does not hold. */
 const HOLDING: ReadonlySet<BuilderSaveState['kind']> = new Set(['unsaved', 'offline', 'conflict']);
 
 /**

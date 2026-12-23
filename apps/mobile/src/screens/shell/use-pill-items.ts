@@ -15,9 +15,9 @@ const glyph = (destination: StandingDestination, inView: boolean) =>
   });
 
 /**
- * The pill's items, in `SCR-SHELL-01`'s order: Home, the first list, the action, the second
- * list, More — no action slot for a preset with no verb (`F7-48`). The slots follow the person and
- * the verb the home in force (`T-SHELL-011`); this only names, draws and wires them. A destination
+ * The pill's items, in the order: Home, the first list, the action, the second
+ * list, More — no action slot for a preset with no verb. The slots follow the person and
+ * the verb the home in force; this only names, draws and wires them. A destination
  * opens its tab, so a second tap on the tab already open does nothing; the action runs the page's
  * own `act` where that page asked for it (quick add's page after a save), else opens its door.
  */

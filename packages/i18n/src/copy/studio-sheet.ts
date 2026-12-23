@@ -20,7 +20,7 @@ import { roofKindWord, roofNameWord } from './studio-roof-kinds';
 type T = Translator['t'];
 
 /**
- * A roof's sheet and a side's sheet (`T-M05-002`, part e, board section 6): one row per value,
+ * A roof's sheet and a side's sheet: one row per value,
  * the way a roof slopes in words, its floors, the shapes, the parapet's details, and the resets.
  * Each value sits inside its message, as Hindi and Marathi put their words after a figure.
  */

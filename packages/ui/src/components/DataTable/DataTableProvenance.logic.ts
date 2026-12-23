@@ -3,7 +3,7 @@ import type { ProvenanceProps } from '../Provenance/Provenance.types';
 import type { DataTableProvenanceSpec } from './DataTable.types';
 import type { DataTableColumn } from './DataTableColumn.types';
 
-/* THE TIER IS A WORD IN THE HEADER, not a dot with a tooltip (F8-07). A column repeats it only
+/* THE TIER IS A WORD IN THE HEADER, not a dot with a tooltip. A column repeats it only
    when it differs from the table-wide statement — the one compression that is legitimate, because
    nothing is hidden: the fact is still on screen, just stated once instead of eight times.
 
@@ -30,8 +30,7 @@ export function asProvenanceSpec(
  *   repeat it.
  * - `inline` — it says more than a tier (a standing, a freshness warning, an energy source, a
  *   source, a projection), so the whole statement renders inline. A column that differs always
- *   states its own — so the table's one statement never stands in for a column of another source
- *   (`F8-09`).
+ *   states its own — so the table's one statement never stands in for a column of another source.
  * - `tier` — the tier alone, as a visible word.
  */
 export type ColumnTierMode = 'none' | 'inline' | 'tier';
@@ -53,7 +52,7 @@ export function columnTierMode(
       spec.projection,
   );
   /* The tier's identity, never its word: two tiers must not merge because a language gave them
-     one word (`F3-12`). */
+     one word. */
   const tier = tierOf(spec.tier);
   const sameAsTable = !detailed && tier !== null && tier === tierOf(tableSpec?.tier);
   if (sameAsTable) {

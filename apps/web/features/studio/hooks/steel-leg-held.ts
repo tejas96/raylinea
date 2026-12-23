@@ -4,7 +4,7 @@ import type { ScreenProjector } from '@raylinea/domain';
 import { useSyncExternalStore } from 'react';
 
 /**
- * What a finger holds on the steel while it moves (`T-M05-005`, `M07`, `M16`, `M25`): a leg pulled and
+ * What a finger holds on the steel while it moves: a leg pulled and
  * how far, a purlin, a join or a rod dragged, or the place legs would go. It lives on the page alone, 60 times a second, and reaches the
  * design only once the finger lets go: the scene draws it, the foot says it, and nothing re-makes the
  * steel while it moves.

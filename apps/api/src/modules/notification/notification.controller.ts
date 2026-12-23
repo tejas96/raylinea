@@ -21,7 +21,7 @@ export class NotificationController {
   ) {}
 
   @TsRestHandler(notificationContract)
-  // `member`, not a capability: these are the reader's OWN records, and `F6-09` puts the inbox,
+  // `member`, not a capability: these are the reader's OWN records, and the rule puts the inbox,
   // the badge and the history in the always-on set — no matrix cell gates a person's own post.
   @RouteBillingMap(notificationContract, {
     registerDevice: 'ungated',
@@ -36,7 +36,7 @@ export class NotificationController {
     markRead: 'member',
     markAllRead: 'member',
     // Also `member`: these are the reader's OWN mutes. Which groups they may mute is a rule
-    // about their presets (`F6-15`), answered inside the route, not a capability that reaches it.
+    // about their presets, answered inside the route, not a capability that reaches it.
     preferences: 'member',
     setPreference: 'member',
     // Also `member`: a handset is registered against the person the session names, never one the
@@ -78,7 +78,7 @@ export class NotificationController {
           params.group,
           body.pushMuted,
         );
-        // `F6-15` — the billing group is the Owner's alone, and not the Owner's to mute. Saying so
+        // The billing group is the Owner's alone, and not the Owner's to mute. Saying so
         // is not a leak: the five groups are the product's own, the same for every company.
         if (written === null) {
           throw new ContractException(

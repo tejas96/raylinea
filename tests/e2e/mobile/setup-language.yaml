@@ -1,5 +1,5 @@
 # The first setup step: an owner whose company was just made chooses the app's language, here
-# keeping the one offered (`SCR-M01-03`).
+# keeping the one offered.
 appId: com.raylinea.app
 ---
 - extendedWaitUntil:

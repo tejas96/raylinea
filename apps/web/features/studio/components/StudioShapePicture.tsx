@@ -2,7 +2,7 @@ import type { RoofShape } from '@raylinea/domain';
 import type { ReactNode } from 'react';
 
 /*
- * Small line pictures of a roof's shape (`T-M05-002`, part e, board 5.1), drawn as the material
+ * Small line pictures of a roof's shape, drawn as the material
  * pictures are: a house seen from the front with its roof on top, so a rep knows a gable from a
  * hip in any language. No words sit in a picture. One stroke in the current colour.
  */

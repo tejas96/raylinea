@@ -36,7 +36,7 @@ import type { StepSteels } from './use-steel-made';
 const PLAY_STEP_MS = 3_000;
 
 /**
- * The views of the Structure step's steel (`T-M05-005`): Parts with its price for a reader who may see
+ * The views of the Structure step's steel: Parts with its price for a reader who may see
  * it, the leg plan, how it is built, the walk under the panels and what the customer sees — each read
  * from the design's own steel as the maker answered it for every row. Only the view open is worked out.
  */

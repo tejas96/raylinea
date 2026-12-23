@@ -12,7 +12,7 @@ import { roofBarOf } from '../../src/studio/roof-step-view';
 import { box, designOf, FACTS, p, roofOf } from './roof-meet-support';
 
 /**
- * Lines traced with the pencil in the roof step (`T-M05-002`, the pencil plan's 4.1 and 4.3): the
+ * Lines traced with the pencil in the roof step (the pencil plan's 4.1 and 4.3): the
  * pill offers what the drawing can be, a line cuts the roof as one Undo, a loose line waits.
  */
 

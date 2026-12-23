@@ -25,7 +25,7 @@ import { BAR_PAST_M, type ClampLine, type FrameRun, placeOf } from './steel-make
 import type { SteelBarKind } from './steel-parts';
 
 /**
- * The long bars of a run (`T-M05-005`): purlins along the row, or a sideways row's long bars and its
+ * The long bars of a run: purlins along the row, or a sideways row's long bars and its
  * short rails up the tilt, each cut and joined as `steel-maker-joins.ts` says, clear of a cleat or a
  * rail; the clamps or the panel bolts on them.
  */

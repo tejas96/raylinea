@@ -8,7 +8,7 @@ import { rowsInSight } from '../hooks/use-site-reader';
 import { sceneAt } from './scene-point';
 
 /**
- * Tells the steel's reader which panel rows a person sees now (`T-M05-005`): a row with a panel in the
+ * Tells the steel's reader which panel rows a person sees now: a row with a panel in the
  * free part of the screen, between the bars and over the sheet at the foot, the nearest to the eye
  * first. Read as the steel is asked, never kept: the camera may have moved.
  */

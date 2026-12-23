@@ -23,7 +23,7 @@ import type {
 } from './weather-view';
 
 /**
- * What each chip of the weather view shows (`T-M05-005`), read from the server's answer.
+ * What each chip of the weather view shows, read from the server's answer.
  * A fact still being asked stands as coming, so its place waits in grey and fills as it arrives.
  */
 

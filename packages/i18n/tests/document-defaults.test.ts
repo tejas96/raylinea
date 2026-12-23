@@ -1,7 +1,7 @@
 /**
- * The platform's document defaults (`M01-28`, `M01-51`, `M01-52`, `M01-54`) in each reader's words,
- * against the real catalogs: a whole body of terms whose one number is the validity `M06-15` rules
- * (days from the proposal's date, from `packages/domain`), and the eight phases of `M08-08`'s
+ * The platform's document defaults in each reader's words,
+ * against the real catalogs: a whole body of terms whose one number is the validity the rule sets
+ * (days from the proposal's date, from `packages/domain`), and the eight phases of the
  * chain, each named and explained.
  */
 import { PROPOSAL_VALIDITY_DAYS, UI_LANGUAGES } from '@raylinea/domain';

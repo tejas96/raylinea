@@ -1,4 +1,4 @@
-/* The Wiring step's cards at the foot (`T-M05-006`): the offer, a string, an inverter, a cable, a number. */
+/* The Wiring step's cards at the foot: the offer, a string, an inverter, a cable, a number. */
 .hg-wiring-card {
   inline-size: min(100%, calc(var(--sp-24) * 5.4));
 }

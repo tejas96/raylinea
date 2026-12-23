@@ -4,7 +4,7 @@ import type { Coordinate } from '@raylinea/domain';
 import { askOf } from './weather-source';
 
 /*
- * OpenStreetMap's coast file read straight off its server (`T-M05-005`): the zip's own directory by
+ * OpenStreetMap's coast file read straight off its server: the zip's own directory by
  * a ranged ask of its tail, then the shapefile's bytes alone, inflated as they arrive. Nothing is
  * written to disk, and only the one entry is fetched.
  */

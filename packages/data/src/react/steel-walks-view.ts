@@ -25,7 +25,7 @@ import type { WalkBuilt, WalkSaidAs, WalksOffersView } from './steel-walks-list-
 export type * from './steel-walks-list-view';
 
 /**
- * What the Structure step shows of its walkways (`T-M05-005`): the paths it
+ * What the Structure step shows of its walkways: the paths it
  * offers, one walkway's choices, drawing one by hand, pulling its ends and corners, and the one line at
  * the top that names a rail the rule asks or the legs an engineer sizes. Every change is one Undo step.
  */

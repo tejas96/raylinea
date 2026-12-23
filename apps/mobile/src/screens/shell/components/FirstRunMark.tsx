@@ -11,7 +11,7 @@ interface FirstRunMarkProps {
 }
 
 /**
- * ONE mark at a time, never a carousel (`M01-16`): the first not yet passed, pointing at its own
+ * ONE mark at a time, never a carousel: the first not yet passed, pointing at its own
  * control. Next passes it; Got it passes them all. A single mark shows no counter — "1 of 1"
  * says nothing. Nothing shows while the count is unknown.
  */

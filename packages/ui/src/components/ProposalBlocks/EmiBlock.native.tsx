@@ -11,8 +11,8 @@ import { TrioCell } from './SavingsBlock.native';
 // web-only part: Provenance — the tier is BlockTier in BlockParts.native, in the paper ink.
 
 /**
- * The EMI example (`M06-40`): the monthly payment beside the monthly saving, and the projection's
- * line — its assumptions, and that it is an example and no loan offer (`F5-42`).
+ * The EMI example: the monthly payment beside the monthly saving, and the projection's
+ * line — its assumptions, and that it is an example and no loan offer.
  */
 export function ProposalEmiBlock({ mode, emi, savings, words }: ProposalEmiBlockProps) {
   const ink = useBlockInk(mode);

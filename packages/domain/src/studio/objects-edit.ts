@@ -23,7 +23,7 @@ import {
 } from './site-objects';
 
 /**
- * The Objects step's changes to the design document (`T-M05-003`): each takes the document and
+ * The Objects step's changes to the design document: each takes the document and
  * gives the next, so one change is one Undo step. A thing a person places takes its kind's usual
  * size (`assumed`); a found thing takes the scan's (`derived`); a size a person sets is theirs
  * (`estimated`).
@@ -258,7 +258,7 @@ const SLIDE_LEAST: Readonly<Record<ObjectNumber, readonly [number, number]>> = {
   keepClear: [0, 2],
 };
 
-/** A number's slider ends round its value (`T-M05-002` *Values*), inside what the wire takes. */
+/** A number's slider ends round its value, inside what the wire takes. */
 export function objectSlideEnds(number: ObjectNumber, metres: number): readonly [number, number] {
   const [low, high] = ENDS[number];
   const [leastLow, leastHigh] = SLIDE_LEAST[number];
@@ -269,7 +269,7 @@ export function objectSlideEnds(number: ObjectNumber, metres: number): readonly 
 }
 
 /**
- * A copy seated where it lands (`T-M05-003`): on the roof whose outline holds it — its first roof
+ * A copy seated where it lands: on the roof whose outline holds it — its first roof
  * when that still does — else on the ground, so it never floats past a roof's edge.
  */
 export function objectReseated(document: StudioDocument, object: SiteObject): SiteObject {

@@ -18,7 +18,7 @@ interface Named {
 }
 
 /**
- * A note at rest that names a place (`T-M05-005`: legs with no free place, `E02`; a rail the rule
+ * A note at rest that names a place (legs with no free place, `E02`; a rail the rule
  * asks, `K06`). The opening view frames the whole building, so the camera stays as the note first
  * comes — the step taken in hand, another note put away with ×, a part over it closed — and goes to
  * its place only when it names another place of the kind it named before in this visit: the design

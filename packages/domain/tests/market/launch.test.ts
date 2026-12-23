@@ -22,7 +22,7 @@ function packWithout(dropped: readonly PackKey[]): MarketPack {
   return pack as unknown as MarketPack;
 }
 
-describe('unauthoredKeys — which of the eight keys a pack has not authored (F1-02, F1-05)', () => {
+describe('unauthoredKeys — which of the eight keys a pack has not authored', () => {
   it('reports nothing once every key is present', () => {
     expect(unauthoredKeys(packWith(PENDING))).toEqual([]);
   });
@@ -31,7 +31,7 @@ describe('unauthoredKeys — which of the eight keys a pack has not authored (F1
     expect(unauthoredKeys(IN_PACK)).toEqual(['dataRights']);
   });
 
-  it('lists the missing keys in PRD order, whatever order they went missing in', () => {
+  it('lists the missing keys in key order, whatever order they went missing in', () => {
     expect(unauthoredKeys(packWithout(['formats', 'tax']))).toEqual(['tax', 'formats']);
     expect(unauthoredKeys(packWithout(['tax', 'formats']))).toEqual(['tax', 'formats']);
   });
@@ -41,7 +41,7 @@ describe('unauthoredKeys — which of the eight keys a pack has not authored (F1
   });
 });
 
-describe('isLaunchable — the new-market gate (F1-05)', () => {
+describe('isLaunchable — the new-market gate', () => {
   it('opens only when no key is unauthored', () => {
     expect(isLaunchable(packWith(PENDING))).toBe(true);
     expect(isLaunchable(packWithout(['subsidy']))).toBe(false);

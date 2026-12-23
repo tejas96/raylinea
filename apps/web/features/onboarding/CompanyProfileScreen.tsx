@@ -9,9 +9,9 @@ import { useRef } from 'react';
 import { useImageFile } from '../../lib/use-image-file';
 
 /**
- * The company profile on the web (`SCR-M01-05`): the third setup step, drawn by the inside
- * group's gate for an owner whose company still owes it (`M01-24`), or the settings page behind
- * `More` (`M01-29`), which only a person whose presets open its row reaches (`F7-48`). What is
+ * The company profile on the web: the third setup step, drawn by the inside
+ * group's gate for an owner whose company still owes it, or the settings page behind
+ * `More`, which only a person whose presets open its row reaches. What is
  * read, typed and saved, and who may open it, is `useCompanyProfile`'s, the phone's too, and every
  * word is `companyProfileStepWords`'. A chosen logo is read from its file by `useImageFile`. This
  * composes.
@@ -46,7 +46,7 @@ export function CompanyProfileScreen({ life }: { life: CompanyProfileLife }) {
     />
   );
   // Inside the shell the page takes the shell's region, as every page behind `More` does; a save
-  // that lands there says so (`SCR-M01-05` ruling 59).
+  // that lands there says so.
   if (life !== 'settings') return profile;
   return (
     <div ref={page} tabIndex={-1} className="hg-shell-page hg-focus-target">

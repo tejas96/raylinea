@@ -19,7 +19,7 @@ export function skyDistance(): number {
 const SKY_ORDER = -10;
 
 /**
- * The calm sky over every view but the top (`T-M05-002a`): the scene's sky at the horizon, deeper
+ * The calm sky over every view but the top: the scene's sky at the horizon, deeper
  * toward the zenith, both leaning to the page's colour so it sits in light and in dark. The far
  * ground fades into its horizon colour (the haze's), so ground and sky meet with no edge.
  */
@@ -140,7 +140,7 @@ export const StudioCalmSky = memo(function StudioCalmSky({ palette }: { palette:
 });
 
 /**
- * The sky by the hour (`T-M05-002`, S2.3, R17): between two of the day's skies — dawn's warm one,
+ * The sky by the hour (S2.3, R17): between two of the day's skies — dawn's warm one,
  * the day's, dusk's, night's (`scene-sky-*`) — by domain's share for the true sun's height.
  */
 export function daySkyOf(

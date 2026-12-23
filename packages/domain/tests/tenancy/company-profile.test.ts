@@ -47,7 +47,7 @@ const noBankFact = {
   bankRoutingIdentifier: null,
 };
 
-describe('companyProfileStanding — where each part stands when shut (SCR-M01-05)', () => {
+describe('companyProfileStanding — where each part stands when shut', () => {
   it('a new company stands as signup left it', () => {
     expect(
       COMPANY_PROFILE_PARTS.map((part) => companyProfileStanding(part, atSignup, IN_TAX)),
@@ -118,7 +118,7 @@ describe('companyProfileStanding — where each part stands when shut (SCR-M01-0
   });
 });
 
-describe('companyProfileSave — what the act writes (M01-24, M01-25)', () => {
+describe('companyProfileSave — what the act writes', () => {
   it('with nothing added it writes the profile as signup left it, no registration, and the step skipped', () => {
     expect(companyProfileSave(atSignup, IN_TAX)).toEqual({
       profile: {
@@ -277,7 +277,7 @@ describe('companyProfileSave — what the act writes (M01-24, M01-25)', () => {
   });
 });
 
-describe('isBankDetailsTyped — a half holds one to three facts (M06-17)', () => {
+describe('isBankDetailsTyped — a half holds one to three facts', () => {
   it.each([
     [noBankFact, false],
     [{ ...noBankFact, bankName: 'HDFC Bank' }, true],

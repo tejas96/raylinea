@@ -2,7 +2,7 @@ import type { MyPhoto, UpdateUserProfile, UserProfile } from '@raylinea/contract
 import type { ApiClient } from '../client/client';
 import { normalizeClientError, toApiError } from '../errors/errors';
 
-/** The account's profile write, and my photo in the company I act under (`M01-14`). */
+/** The account's profile write, and my photo in the company I act under. */
 export interface UserRepository {
   updateMe(patch: UpdateUserProfile): Promise<UserProfile>;
   /** My photo in this company: its file, or `null` for my initials. */

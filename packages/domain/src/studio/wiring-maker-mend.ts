@@ -2,7 +2,7 @@ import type { MakerBox } from './wiring-maker-box';
 import { leastOn, type MakerRoof, type Piece, type Share, weighed } from './wiring-maker-pieces';
 
 /**
- * A share of a roof made better, panel by panel (`T-M05-006`): some go from one inverter to another, or
+ * A share of a roof made better, panel by panel: some go from one inverter to another, or
  * two inverters change a piece. It stops when no change helps. What it wants, the most first: no panel
  * left out, no inverter above its largest panel kW, each inside its band, no very short string, few pieces.
  *

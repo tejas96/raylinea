@@ -23,7 +23,7 @@ import {
 } from './support';
 
 /**
- * The CRM's one timer (`M02-49`…`M02-54`, T-M02-015), driven for one company on an injected
+ * The CRM's one timer, driven for one company on an injected
  * clock: every wake lands at 09:00 on the company's clock, the day is swept once, and no state
  * deletes a lead. Each case keeps its own company, so each sweeps a day nothing else claimed.
  */

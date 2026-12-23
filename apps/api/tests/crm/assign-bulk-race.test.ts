@@ -9,7 +9,7 @@ import { aLeadBy, assignOne, ownerOf, trailOf } from './assign-support';
 import { aStaffedCompany, type CrmWorld, openCrmWorld, preset } from './support';
 
 /**
- * A selection sent from the inbox while someone takes one of its leads (`M02-29`, `M02-67`), as a
+ * A selection sent from the inbox while someone takes one of its leads, as a
  * Sales Manager sends it: the taking moves the lead out of their scope, and their selection still
  * names who took it — never unavailable, never assigned over the winner — and assigns the rest.
  */

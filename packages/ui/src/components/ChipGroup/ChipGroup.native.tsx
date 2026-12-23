@@ -111,7 +111,7 @@ export function ChipGroup({
 }
 
 /**
- * **Two facts are two chips, never one merged badge** (`SCR-M06-19`). No collapse — a mark a row
+ * **Two facts are two chips, never one merged badge**. No collapse — a mark a row
  * needs is never hidden behind a "+N" — and no list semantics, because half its hosts are
  * controls and their marks must stay non-interactive.
  */

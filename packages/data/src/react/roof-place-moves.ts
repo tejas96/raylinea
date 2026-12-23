@@ -27,7 +27,7 @@ import { aKey } from '../client/creation-key';
 import type { ClosingWith, LineActs, RoofPlaceMoves } from './roof-step-view';
 
 /**
- * A roof's place among the others (`T-M05-002`, part e), asked of the studio's kernel: how a
+ * A roof's place among the others, asked of the studio's kernel: how a
  * closed roof meets the roofs already standing, and the chips that fix a wrong guess. The roof
  * step decides; this only hands it what the kernel worked out.
  */

@@ -9,11 +9,11 @@ import { centreHorizonStart, type NotificationTypeGroup, typesInGroups } from '@
 import { type CentreView, NotificationRepository } from './notification.repository';
 
 /**
- * A person's own notifications, read back (`F6-06`). Their records: the inbox and the badge both
+ * A person's own notifications, read back. Their records: the inbox and the badge both
  * derive from the same rows, so a push that never arrived changes nothing about what they see,
- * and both answer in every billing state (`F6-09`).
+ * and both answer in every billing state.
  *
- * Every read is bounded by the centre's horizon (`F6-19`), taken at the moment of the request, so
+ * Every read is bounded by the centre's horizon, taken at the moment of the request, so
  * the list, its count and the badge always agree on what the centre holds.
  */
 @Injectable()
@@ -38,7 +38,7 @@ export class NotificationService {
   }
 
   /**
-   * Up only, and set once (`F6-07`): reading on one device reads everywhere, and reading again
+   * Up only, and set once: reading on one device reads everywhere, and reading again
    * changes nothing. Null is a record this person does not have — someone else's, or another
    * company's — and the route answers 404 rather than revealing that it exists.
    */
@@ -50,7 +50,7 @@ export class NotificationService {
     return this.records.markRead(tenantId, recipientUserRef, id, new Date());
   }
 
-  /** Marks read what the reader's list showed, and nothing that landed after it (`F6-07`). */
+  /** Marks read what the reader's list showed, and nothing that landed after it. */
   async markAllRead(
     tenantId: string,
     recipientUserRef: string,

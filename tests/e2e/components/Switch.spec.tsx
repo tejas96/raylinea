@@ -7,7 +7,7 @@ import { expectTouchFloor } from '../support/touch-target';
 import { HeldSwitch } from './Switch.story';
 
 /**
- * `SCR-M01-19`'s section rows (owner ruling D1 A): a switch whose words are a TITLE over a
+ * The section rows (owner ruling D1 A): a switch whose words are a TITLE over a
  * DESCRIPTION, the toggle at the row's end and the words taking the rest of the width — at the
  * phone's 343 column and the desktop's card. The words are any title and sentence the catalog
  * holds; the description is a long one, so it has to wrap.

@@ -115,9 +115,9 @@ export interface ImageMetaPart {
 /**
  * The caption's second line, in order, with the absent facts dropped.
  *
- * SHORTFALL REPORTS BEFORE AGE (MS11-11): while the image is missing, `staleAt` is suppressed —
+ * SHORTFALL REPORTS BEFORE AGE: while the image is missing, `staleAt` is suppressed —
  * "there is no photo" outranks "the photo you're looking at is old", so the line states one fact
- * rather than two competing ones. `referenceOnly` (M05-29) is NOT suppressed in any state.
+ * rather than two competing ones. `referenceOnly` is NOT suppressed in any state.
  */
 export function imageMetaParts(facts: ImageMetaFacts): ImageMetaPart[] {
   return [

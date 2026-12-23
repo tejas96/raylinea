@@ -8,7 +8,7 @@ import type { ProvenanceProps, ProvenanceTierSpec } from '../Provenance';
 import type { ValueSourceSpec } from '../ValueSource';
 
 /**
- * **The record's kind, as a tile before its name** (`SCR-M01-15`'s catalogue rows, `D268`): the
+ * **The record's kind, as a tile before its name** (`D268`): the
  * glyph on the hue's iris wash, the rule `Avatar` and `Badge` already draw a kind with. The table
  * draws the tile — its size, radius and tint — so a caller names the kind and never a colour.
  */
@@ -45,7 +45,7 @@ export interface DataTableColumn<Row = Record<string, unknown>> {
    * **A tile before the value** — the record's kind (`D268`). The row stays one line: the tile
    * sits beside the value and its `sub` line, never above them. Return null for a record with no
    * kind, and no empty box is drawn. It travels with the cell, so the card shows it beside the
-   * title as the row shows it beside the name (`F7-31`).
+   * title as the row shows it beside the name.
    */
   leading?: (row: Row) => DataTableLeading | null;
   /**
@@ -56,13 +56,13 @@ export interface DataTableColumn<Row = Record<string, unknown>> {
   sub?: (row: Row) => ReactNode;
   /**
    * Provenance for this column's numbers — rendered as a **visible word** in the header and in the
-   * stacked card (`F8-07`), with the dot as a second channel only. Takes a bare tier or a full
+   * stacked card, with the dot as a second channel only. Takes a bare tier or a full
    * spec. **A column whose tier matches the table-wide `provenance` does not repeat it** — the one
-   * legitimate compression of `F8-07`, because the fact is still on screen, stated once.
+   * legitimate compression of the rule, because the fact is still on screen, stated once.
    */
   provenance?: ProvenanceProps | ProvenanceTierSpec;
   /**
-   * **This row's figure, in this column, has its own standing** — the per-record resolver `M11-42`
+   * **This row's figure, in this column, has its own standing** — the per-record resolver the rule
    * needs: money the tenant's account confirmed and money a person says arrived are visibly
    * different things, **on every surface**. `provenance` above is column-**wide** and lands in the
    * header; a column-wide `standing` would brand all forty rows.
@@ -72,7 +72,7 @@ export interface DataTableColumn<Row = Record<string, unknown>> {
    */
   provenanceFor?: (row: Row) => ProvenanceProps | ProvenanceTierSpec | null;
   /**
-   * Makes this column's cells editable **in place** (`M01-41`). Requires the table's
+   * Makes this column's cells editable **in place**. Requires the table's
    * `onCellCommit` — two hands on the switch, so no column becomes editable by accident.
    */
   editable?: boolean;
@@ -88,23 +88,23 @@ export interface DataTableColumn<Row = Record<string, unknown>> {
   /** The raw value the editor edits, when `render` produces something richer than the value. */
   editValue?: (row: Row) => string | number | undefined;
   /**
-   * The one override treatment for this cell (`MS10-18`'s eleven editable BOM columns). Return a
+   * The one override treatment for this cell. Return a
    * `FieldOverrideSpec` or null; `FieldOverride` renders marker → superseded value → reset under
    * the cell's value.
    */
   override?: (row: Row) => FieldOverrideSpec | null;
   /**
-   * **Which layer supplied this cell's value** (`SCR-M01-15`), rendered by `ValueSource`. Mutually
+   * **Which layer supplied this cell's value**, rendered by `ValueSource`. Mutually
    * exclusive with `override` — the cell renders the override line for an overridden value and
    * this for an un-overridden one, never both.
    *
    * It returns the **spec**: the cell binds the column's header to it as `fieldName`, which is
-   * what `SCR-M01-15` needs — "Platform catalogue" beside a bare number says which layer but not
+   * what the design needs — "Platform catalogue" beside a bare number says which layer but not
    * which *field*, and only the table knows the column's name.
    */
   attribution?: (row: Row) => ValueSourceSpec | null;
   /**
-   * **This row has no value for this column, and the cell says what is missing** — `M02-03`'s
+   * **This row has no value for this column, and the cell says what is missing** — the
    * named gaps. Return the sentence ("No city yet") or `null` where the value is present. Never an
    * em-dash: "—" says *nothing here*, and these rows require the product to say **what**.
    *
@@ -113,7 +113,7 @@ export interface DataTableColumn<Row = Record<string, unknown>> {
    * is how the gap gets filled.
    *
    * Return the sentence or a whole `NamedGapSpec`: `NamedGap` renders it at the `cell` scale with
-   * the column's alignment, and a spec carries the act that fills it (`M02-03` forbids inventing
+   * the column's alignment, and a spec carries the act that fills it (the rule forbids inventing
    * the value, not asking for it). Tertiary-grey words in the cell were the colour of a gap and
    * none of its behaviour.
    */

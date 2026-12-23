@@ -32,7 +32,7 @@ export type ProjectActSend =
   | {
       readonly kind: 'date';
       readonly expectedInstallOn: string;
-      /** The installation day's facts the customer is told (`F5-68`); each `null` clears it. */
+      /** The installation day's facts the customer is told; each `null` clears it. */
       readonly startTime: string | null;
       readonly durationDays: number | null;
       readonly disturbance: string | null;

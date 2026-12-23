@@ -7,7 +7,7 @@ import type { Ref } from 'react';
 import { SteelViewPill } from './StudioSteelViewPill';
 
 /**
- * The walk under the panels (`T-M05-005`, `P07`): one line at the top says the free height to the
+ * The walk under the panels: one line at the top says the free height to the
  * lowest steel, or what the subsidy asks, and how to walk; the foot holds *× Back* and, on a walk-under
  * row under that height, *Raise this row* by the gap — one Undo step, through the Panels step's own act.
  */

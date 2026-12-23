@@ -15,7 +15,7 @@ import { capturedAtSchema, memberRefSchema, visitAddressSchema } from './schemas
 const c = initContract();
 
 /*
- * The site-visit booking (`M02-46`…`M02-48`): the lead's half of the visit M04 owns. A booking moves
+ * The site-visit booking: the lead's half of the visit M04 owns. A booking moves
  * the lead to `survey` and lands on the timeline; a no-show reschedules into a successor visit.
  * The confirmation and the one reminder are composed as text (`messages.ts`).
  */
@@ -32,14 +32,14 @@ export const bookVisitSchema = z
   .strict();
 export type BookVisit = z.infer<typeof bookVisitSchema>;
 
-/** A no-show's new slot (`M02-48`); the surveyor and address carry over unless sent. */
+/** A no-show's new slot; the surveyor and address carry over unless sent. */
 export const rescheduleVisitSchema = bookVisitSchema
   .partial({ surveyorId: true, address: true })
   .strict();
 export type RescheduleVisit = z.infer<typeof rescheduleVisitSchema>;
 
 /**
- * Who can take the visit (`M02-46`, D15): every active member holding survey, by name — the same
+ * Who can take the visit: every active member holding survey, by name — the same
  * rule a booking's `surveyorId` is held to, so whoever this lists a booking accepts.
  */
 export const visitSurveyorsSchema = z.object({ items: z.array(memberRefSchema) });

@@ -1,10 +1,10 @@
 import { type BasisPoints, basisPoints } from '../money/basis-points';
 
-/** The whole contract value: a template's lines total exactly this (`M01-54`). */
+/** The whole contract value: a template's lines total exactly this. */
 export const WHOLE_ALLOCATION: BasisPoints = basisPoints(10_000);
 
 /**
- * The ONE allocation verdict (`M01-54`): the `AllocationMeter` shows it and the save reads it,
+ * The ONE allocation verdict: the `AllocationMeter` shows it and the save reads it,
  * never computed twice. Exact — whole basis points, no tolerance: 33.33 × 3 leaves 0.01 unplaced
  * and stays unsaveable. `remainder` is what is still unallocated, in basis points; negative when
  * the lines overshoot.

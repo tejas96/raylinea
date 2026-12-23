@@ -1,4 +1,4 @@
-/* The layout, or the panel, changed later (`T-M05-004`, S22, S29). */
+/* The layout, or the panel, changed later. */
 .hg-panels-card[data-part="change"] {
   --hg-change-plan: calc(var(--sp-24) * 1.7);
 

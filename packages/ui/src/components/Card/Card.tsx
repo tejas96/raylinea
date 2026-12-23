@@ -19,7 +19,7 @@ interface WebIconCircleProps extends IconCircleProps {
 }
 
 /**
- * The tile (`F7-49`): one record, the card colour inside a hairline — a summary card is glass
+ * The tile: one record, the card colour inside a hairline — a summary card is glass
  * (`tile="glass"`); a control inside it takes the fill. A stronger edge under the pointer, the inset
  * accent ring when selected. `surface="raised"`
  * is the white card set on the page instead. Ships loading / empty / error / unavailable, like

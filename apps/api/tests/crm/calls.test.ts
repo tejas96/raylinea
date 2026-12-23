@@ -21,7 +21,7 @@ import {
 } from './support';
 
 /**
- * The attempt log and the dial block (`M02-15`, `M02-43`, `M02-44`, T-M02-010): an unanswered call
+ * The attempt log and the dial block: an unanswered call
  * is an attempt with one retry inside the calling window, and a wrong number stops every dial to
  * that number — in this company only.
  */

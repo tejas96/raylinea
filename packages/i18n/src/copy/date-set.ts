@@ -1,5 +1,5 @@
 /**
- * The words `DateSet` (`packages/ui`) says on its own — the holiday calendar of `SCR-M07-06`: its
+ * The words `DateSet` (`packages/ui`) says on its own — the holiday calendar: its
  * name, its list's overline, its add and empty lines (the `label`, `listLabel`, `addLabel` and
  * `emptyMessage` it takes), and in `dateSetWords` its announcements, its rows' origin words and the
  * floor a pack date carries.

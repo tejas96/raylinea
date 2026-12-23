@@ -11,9 +11,8 @@ import {
 } from './cells';
 
 /**
- * F2 §F2.5-M09 — Field workforce. Every cell is the PRD's, and
- * `tests/authz/matrix-mirrors-f2.test.ts` holds them equal; a placeholder row of this module is
- * appended HERE by its first slice (Law 9), never typed into a screen or a handler.
+ * Field workforce. Every cell is a fixed ruling; a
+ * placeholder row of this module is appended HERE by its first slice (Law 9), never typed into a screen or a handler.
  */
 export const FIELD_ROWS = {
   // Check in and out of a site, and log a visit and its outcome
@@ -127,7 +126,7 @@ export const FIELD_ROWS = {
 } as const satisfies Record<string, CapabilityRow>;
 
 export const FIELD_VISIBILITY = {
-  // Field-work visibility scope (the `F2-14` **field work** domain as cells)
+  // Field-work visibility scope (the **field work** domain as cells)
   field_work: {
     rowKey: 'F2.M09.field-visibility',
     cells: {

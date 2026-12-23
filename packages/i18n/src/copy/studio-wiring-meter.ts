@@ -5,7 +5,7 @@ import { assembled } from './assembled';
 
 type T = Translator['t'];
 
-/** What the wiring asks of the site's own connection (`T-M05-006`): its meter, and the load on the bill. */
+/** What the wiring asks of the site's own connection: its meter, and the load on the bill. */
 const METER = {
   which: /*i18n*/ { id: 'Which meter is at the house?' },
   one: /*i18n*/ { id: '1-phase' },

@@ -10,10 +10,10 @@ import { tabRoute } from '../doors';
 import { useOpenTab } from '../use-open-tab';
 
 /**
- * The owner dashboard on the EPC Owner's and the Sales Manager's home (`SCR-M13-01`): the phone's
+ * The owner dashboard on the EPC Owner's and the Sales Manager's home: the phone's
  * adapters around the one component — each attention item opens its record, a forecast stage the
- * proposals list (`T-M13-007`), and the export hands the CSV built from the read already on screen
- * to the share sheet (`M13-52`…`M13-54`).
+ * proposals list, and the export hands the CSV built from the read already on screen
+ * to the share sheet.
  */
 export function OwnerHome() {
   const t = useTranslate();

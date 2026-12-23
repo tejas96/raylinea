@@ -18,7 +18,7 @@ export interface CollectionsDraft {
 }
 
 export interface CollectionsSettingsScreen {
-  /** Only a person whose presets open the row reaches it (`F7-48`). */
+  /** Only a person whose presets open the row reaches it. */
   readonly allowed: boolean;
   readonly read: Exclude<Read<CollectionsSettings>, { readonly kind: 'empty' }>;
   /** Who saved where the money goes last, and when — the line under the page's lead. */
@@ -36,7 +36,7 @@ export interface CollectionsSettingsScreen {
 }
 
 /**
- * How customers pay the company (`SCR-M11-04`): its UPI ID and the name a UPI app shows, saved by
+ * How customers pay the company: its UPI ID and the name a UPI app shows, saved by
  * its owner; every project's pay request reads them, so a save refreshes the projects too.
  */
 export function useCollectionsSettings(): CollectionsSettingsScreen {

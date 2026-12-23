@@ -120,7 +120,7 @@ export function insertAfter(value: RichTextValue, at: RichTextAt): RichTextValue
   return withBlocks(blocks);
 }
 
-/** `M06-15`'s add-logo toggle, as a block at the top of the value. */
+/** The add-logo toggle, as a block at the top of the value. */
 export function toggleLogoBlock(value: RichTextValue): RichTextValue {
   const hasLogo = value.blocks.some((b) => b.type === 'logo');
   if (hasLogo) return withBlocks(value.blocks.filter((b) => b.type !== 'logo'));

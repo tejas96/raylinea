@@ -114,7 +114,7 @@ function RecordSlots({
  * both.
  *
  * `inline` indents every slot beside the face; `stacked` makes the face and the name a head row
- * and gives every slot the full width under it (`SCR-M01-12`).
+ * and gives every slot the full width under it.
  */
 export function RecordCard({
   name,

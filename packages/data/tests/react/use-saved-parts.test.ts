@@ -11,7 +11,7 @@ import { answeredCompanyFacts } from './branding-origin';
 import { listeningOrigin, refusal, send } from './origin-wire';
 
 /**
- * A picker's saved parts (`M06-28`, `T-M06-034`) through the real client: the first page is read,
+ * A picker's saved parts through the real client: the first page is read,
  * *Show more* stands while the company holds parts beyond it and reads the next page on, and goes
  * once every part is in.
  */

@@ -1,19 +1,19 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
- * The CRM notices (`F6-10`): a lead given to someone (`M02-31`), an enquiry on a lead someone owns
- * (`M02-11`) or an ask for it from a colleague who cannot see it (`M02-08`), and a lead left
- * unassigned for more than a day, told to the EPC Owner (`M02-50`). The api
- * renders each in the RECIPIENT's language when it emits and stores it as written (`F6-08`), so
+ * The CRM notices: a lead given to someone, an enquiry on a lead someone owns
+ * or an ask for it from a colleague who cannot see it, and a lead left
+ * unassigned for more than a day, told to the EPC Owner. The api
+ * renders each in the RECIPIENT's language when it emits and stores it as written, so
  * these words are the record's, never re-translated on read.
  */
 import type { MessageRef, Translator } from '../runtime';
 
-/** A bulk assign tells each person once (`F6-12`); the centre groups single ones by the same words. */
+/** A bulk assign tells each person once; the centre groups single ones by the same words. */
 export const LEADS_ASSIGNED_COUNT: MessageRef = /*i18n*/ {
   id: '{count, plural, one {# lead assigned to you} other {# leads assigned to you}}',
 };
 
-/** An import's enquiries tell each owner once for the batch (`F6-12`): the leads they landed on, counted. */
+/** An import's enquiries tell each owner once for the batch: the leads they landed on, counted. */
 export const LEAD_ENQUIRIES_COUNT: MessageRef = /*i18n*/ {
   id: '{count, plural, one {# new enquiry on your leads} other {# new enquiries on your leads}}',
 };
@@ -39,7 +39,7 @@ interface NoticeText {
 
 /**
  * The new owner's notice. `name` is how the lead reads in a list — its name, or its number while it
- * has none (`M02-03`); more than one lead is one notice that counts them.
+ * has none; more than one lead is one notice that counts them.
  */
 export function leadAssignedNotice(
   translate: Translator['t'],
@@ -80,7 +80,7 @@ export function leadEnquiryNotice(
 }
 
 /**
- * The EPC Owner's notice of a lead unassigned for more than a day (`M02-50`). `name` reads as the
+ * The EPC Owner's notice of a lead unassigned for more than a day. `name` reads as the
  * lead does in a list; the lead itself stays as it is.
  */
 export function leadUnassignedNotice(

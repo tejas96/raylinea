@@ -14,7 +14,7 @@ import { TENANT_DB } from '../../common/db/tenant.token';
 /** Any transaction, on either pool: an entry rides the one that carries its change. */
 
 /**
- * One act, as the log will record it (`F2-22`). The caller states the tenant whose log it is —
+ * One act, as the log will record it. The caller states the tenant whose log it is —
  * for an auth act, the company the session acts under — because both pools write here and only
  * the caller knows it.
  */
@@ -24,7 +24,7 @@ export interface AuditEntryToWrite {
   readonly actorKind: AuditActorKind;
   readonly actorRef: string;
   readonly occurredAt: Date;
-  /** The act was REFUSED and nothing changed (`F2-19`). */
+  /** The act was REFUSED and nothing changed. */
   readonly blocked: boolean;
   readonly subjectKind: SubjectKind;
   readonly subjectRef: string;
@@ -32,7 +32,7 @@ export interface AuditEntryToWrite {
 }
 
 /**
- * A member's change as the log records it (`F2-22`): settings, branding, tranche and catalog acts
+ * A member's change as the log records it: settings, branding, tranche and catalog acts
  * are covered events. The event name says the whole change, so no payload rides with it; the row
  * itself holds what was saved.
  */
@@ -56,7 +56,7 @@ export function memberAct(
 }
 
 /**
- * Writes one entry ON THE CALLER'S TRANSACTION (`F2-22`: written with the change that caused
+ * Writes one entry ON THE CALLER'S TRANSACTION (written with the change that caused
  * them, never reconstructed after the fact). It opens no connection of its own, so the entry and
  * its change commit together or neither does — and a blocked attempt, which changed nothing,
  * still commits its own record.
@@ -66,7 +66,7 @@ export async function recordAuditEntry(tx: DbTransaction, entry: AuditEntryToWri
 }
 
 /**
- * The tenant's own log, read back (`F2-23`). One tenant's entries and no other's: the runtime
+ * The tenant's own log, read back. One tenant's entries and no other's: the runtime
  * pool under the table's policy, with the tenant predicate in the query as well — tenancy is
  * defence in depth, all three always.
  */

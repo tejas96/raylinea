@@ -8,12 +8,12 @@ import type {
 } from './pack';
 
 /**
- * `F1-18`a — the platform-billing side of `pack.payment-rails`: which rail collects a
+ * The platform-billing side of `pack.payment-rails`: which rail collects a
  * subscription, and whether one debit fits the rail carrying it.
  *
  * These are the only reads of the ladder, which is what keeps the market out of every caller:
- * `M12` runs the collection and this answers what to run, so no billing code branches on a
- * market or a vendor (`F1-04`, `M11-05`).
+ * billing runs the collection and this answers what to run, so no billing code branches on a
+ * market or a vendor.
  */
 
 /** How this band, on this cycle, is collected. Every combination is authored, so there is no miss. */
@@ -27,7 +27,7 @@ export function collectionRoute(
 
 /**
  * The market's declaration for a mandate type, or `null` where the market declares none — which
- * IS the open-set validation `F1-09` asks for: a type the pack does not declare is not a valid
+ * IS the open-set validation the rule asks for: a type the pack does not declare is not a valid
  * type in that market, and no closed enumeration decides it.
  */
 export function mandateType(rails: PaymentRailsPack, type: string): MandateType | null {

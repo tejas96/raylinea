@@ -11,7 +11,7 @@ import { draftSpot } from '../../src/studio/roof-snap-spot';
 import { box, designOf, FACTS, roofOf, stairOn } from './roof-meet-support';
 
 /**
- * The whole site worked out together at the roof cap (`T-M05-002`, part e): 100 houses, each with
+ * The whole site worked out together at the roof cap: 100 houses, each with
  * a stair room — every roof's parapets, setback line and area, and the site's area. A phone four
  * times slower than this machine must stay smooth while a corner is dragged, so the whole site is
  * held to a quarter of the time a person feels as a wait, and one roof's share of it to a frame.

@@ -41,7 +41,7 @@ import { type BankDraft, bankWriteOf, useBankTyped } from './use-bank-typed';
 import { useBranding } from './use-branding';
 import { useSession } from './use-session';
 
-/** The Proposal template page as both screens consume it (Law 11, `SCR-M01-19`). */
+/** The Proposal template page as both screens consume it. */
 export interface ProposalTemplatePage {
   /**
    * The template and the timeline as saved, ready once Branding's cover has answered or failed;
@@ -68,7 +68,7 @@ export interface ProposalTemplatePage {
   /** The cover's company facts and colour, as Branding draws them: the same cover on both pages. */
   readonly cover: BrandingCover | null;
   readonly brandColour: string | null;
-  /** The bank the documents print, from the profile's one write-point (`M01-31`); null when none is set. */
+  /** The bank the documents print, from the profile's one write-point; null when none is set. */
   readonly bankName: string | null;
   /** The company's own cover photo as a short-lived address, while the saved picture is its own. */
   readonly coverPhotoUrl: string | null;
@@ -117,7 +117,7 @@ interface Sent {
 }
 
 /**
- * `SCR-M01-19`'s reads and its one *Save template*. Each record is sent only while it differs from
+ * The reads and its one *Save template*. Each record is sent only while it differs from
  * what is held as saved, and its answer replaces what is held at once — so when the template lands
  * and the timeline does not, the next save sends the timeline alone. `defaults` are the platform's
  * terms and phases in the reader's words (`documentDefaults`): a part holding them is Raylinea's.

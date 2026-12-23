@@ -14,9 +14,9 @@ import {
 } from './assign-roles-origin';
 
 /**
- * A save that takes presets away, end to end through the real client (`T-M01-013` part c): it asks
+ * A save that takes presets away, end to end through the real client: it asks
  * first, writes once on the confirm, hands the screen its undo, and the undo writes the old set back
- * once — AC-20 … AC-22, AC-27.
+ * once — the rule … the rule.
  */
 function openAndClearDesign(view: View) {
   act(() => view.result.current.editor.openerOf(rowOf(view, VIKRAM.membershipId))?.());
@@ -93,7 +93,7 @@ describe('Assign Roles — a removal, through the real client', () => {
   });
 
   it(
-    'an undo that gets no answer, with the list unread too, says so by its failure (AC-27)',
+    'an undo that gets no answer, with the list unread too, says so by its failure',
     async () => {
       const view = await mounted();
       openAndClearDesign(view);

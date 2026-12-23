@@ -1,6 +1,6 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
- * The words the company profile's setup life draws (`SCR-M01-05`), picked by state from
+ * The words the company profile's setup life draws, picked by state from
  * `COMPANY_PROFILE`. The component picks no word by state; it draws what this returns. The tax
  * label, the bank-routing label and the format line arrive as facts, in the reader's language.
  */
@@ -70,7 +70,7 @@ export interface CompanyProfileWords {
     /** The market's format in one line: the field's help, and its error when `error` repeats it. */
     readonly format: TranslatedText | null;
     readonly error: TranslatedText | null;
-    /** What was checked and what was not (`F8-03`) — printed whole. */
+    /** What was checked and what was not — printed whole. */
     readonly checked: TranslatedText;
   };
   readonly bank: {

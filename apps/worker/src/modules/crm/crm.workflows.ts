@@ -33,7 +33,7 @@ const { endLeadImportRead, endLeadImportMatch, endLeadImportRun } =
   });
 
 /**
- * The lead import (`T-M02-005`): the shared spreadsheet sequence over the CRM's steps. The exported
+ * The lead import: the shared spreadsheet sequence over the CRM's steps. The exported
  * name IS the workflow type; `crm.public.ts` asserts it equals the contract's.
  */
 export async function leadImport(
@@ -58,7 +58,7 @@ const { sweepDueTenants } = proxyActivities<CrmDailySweepActivities>({
 });
 
 /**
- * The CRM's one timer (`M02-49`): each company whose day has passed 09:00 on its own clock, swept
+ * The CRM's one timer: each company whose day has passed 09:00 on its own clock, swept
  * once that day. The exported name IS the workflow type; `crm.public.ts` asserts it.
  */
 export async function crmDailySweep(): Promise<{ swept: number }> {

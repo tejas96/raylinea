@@ -3,8 +3,8 @@ import type { RolePreset } from '../authz/roles';
 import type { DedupeChoice, LeadStage } from './vocabulary';
 
 /**
- * The duplicate sheet (`M02-08`, `M02-09`), authored once for every capture that meets an existing
- * number — quick add, the import preview and, with voice, an inbound call (`M02-10`).
+ * The duplicate sheet, authored once for every capture that meets an existing
+ * number — quick add, the import preview and, with voice, an inbound call.
  */
 
 /**
@@ -14,7 +14,7 @@ import type { DedupeChoice, LeadStage } from './vocabulary';
 export interface DedupeMatch {
   readonly customerId: string;
   readonly leadId: string;
-  /** `null` while the customer has no name — a capture needs only the number (`M02-03`). */
+  /** `null` while the customer has no name — a capture needs only the number. */
   readonly name: string | null;
   readonly city: string | null;
   /** The owner's display name; `null` while the lead waits unassigned. */
@@ -27,7 +27,7 @@ export interface DedupeMatch {
 
 /**
  * What the sheet shows. A record in scope shows who it is — name and city — beside the three facts.
- * A record outside it shows the three facts ONLY, never its contents or its address (`M02-08`): the
+ * A record outside it shows the three facts ONLY, never its contents or its address: the
  * sheet exists to stop a second rep chasing one customer, not to open a side door around a scope.
  */
 export type DedupeSheetRecord =
@@ -49,9 +49,9 @@ export type DedupeSheetRecord =
     };
 
 /**
- * The three choices, in order, and no fourth (`M02-09`). *Open existing* opens the record in scope,
- * and outside it becomes *Ask the owner* — an enquiry naming the asker, sent to the owner
- * (`M02-08`). *Keep both* asks for a reason and needs `crm.dedupe_override`.
+ * The three choices, in order, and no fourth. *Open existing* opens the record in scope,
+ * and outside it becomes *Ask the owner* — an enquiry naming the asker, sent to the owner.
+ * *Keep both* asks for a reason and needs `crm.dedupe_override`.
  */
 export type DedupeSheetChoice =
   | {

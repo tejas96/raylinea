@@ -16,7 +16,7 @@ import {
 import { boxOnDigit } from './slider-digit';
 
 /**
- * One length of the steel (`T-M05-005`, `M24`): the slider first, with − and +; the small keyboard
+ * One length of the steel: the slider first, with − and +; the small keyboard
  * to type it, in metres or in feet and inches (`6 9`, `6'9`, `6.75`; a comma is a point; ′ and ″ beside
  * the box when feet are on); and the arrow back to automatic where a person set it. Each release, each
  * Enter, each *Done*, is one Undo step. The slider runs the usual stretch; the box takes all a reader

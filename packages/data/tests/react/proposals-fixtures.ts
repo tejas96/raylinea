@@ -75,7 +75,7 @@ export function proposalDetail(over: {
   readonly siteAddress?: string | null;
   readonly status?: string;
   readonly standing?: string;
-  /** The customer may be dialled; false for do-not-call or a wrong number (`M02-44`). */
+  /** The customer may be dialled; false for do-not-call or a wrong number. */
   readonly canDial?: boolean;
 }): ProposalDetail {
   const price = over.priceInclusive === undefined ? '190575.00' : over.priceInclusive;

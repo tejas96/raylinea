@@ -12,7 +12,7 @@ import { StudioLengthLabel } from './StudioLengthLabel';
 import { RowHandles } from './StudioRowHandles';
 
 /**
- * What stands round the row in hand (`T-M05-004`, S23 to S27), in the top view and in 3D: its outline,
+ * What stands round the row in hand, in the top view and in 3D: its outline,
  * the ends to pull, the knob to turn, its four distances, the lines that pull it, the − and + of its
  * panels, and the ground round what stopped it.
  */

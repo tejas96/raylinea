@@ -4,7 +4,7 @@ import { can } from '../../src/authz/policy';
 import { ROLE_PRESETS, type RolePreset } from '../../src/authz/roles';
 import type { MembershipStatus } from '../../src/tenancy/membership';
 
-describe('F2-19 — keepsControl: the company always keeps an EPC Owner and someone who can manage the team', () => {
+describe('the rule — keepsControl: the company always keeps an EPC Owner and someone who can manage the team', () => {
   it.each<{ held: readonly RolePreset[]; keeps: boolean; why: string }>([
     { held: [], keeps: false, why: 'nobody left holds anything' },
     {
@@ -35,7 +35,7 @@ describe('F2-19 — keepsControl: the company always keeps an EPC Owner and some
   });
 });
 
-describe('F2-20 — acceptsAdministration: roles change and access ends on an active membership only', () => {
+describe('the rule — acceptsAdministration: roles change and access ends on an active membership only', () => {
   it.each<{ status: MembershipStatus; accepts: boolean; why: string }>([
     { status: 'invited', accepts: false, why: 'an invited person has not joined yet' },
     { status: 'active', accepts: true, why: 'an active person can be changed' },
@@ -49,7 +49,7 @@ describe('F2-20 — acceptsAdministration: roles change and access ends on an ac
   });
 });
 
-describe('F2-19 — keepsOwnAdmin: an owner cannot take away their own admin rights; another owner can', () => {
+describe('the rule — keepsOwnAdmin: an owner cannot take away their own admin rights; another owner can', () => {
   it('your own set without Manage team is refused', () => {
     expect(keepsOwnAdmin(true, ['sales_manager'])).toBe(false);
   });

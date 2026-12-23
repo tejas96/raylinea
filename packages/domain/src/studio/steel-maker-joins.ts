@@ -5,7 +5,7 @@ export const CLEAT_M = 0.08;
 export const JOIN_PLATE_M = 0.25;
 
 /**
- * Where a long bar is cut and joined (`T-M05-005`): each piece as long as a stock bar gives, joined a
+ * Where a long bar is cut and joined: each piece as long as a stock bar gives, joined a
  * fifth of a bay from a leg where it can be — off the end that hangs, off the middle of a span, clear
  * of what is bolted on the bar — and two bars' joins kept out of one bay where that costs at most one
  * piece more. Where no such place is in reach (a short piece people carry up, over long bays) the bar

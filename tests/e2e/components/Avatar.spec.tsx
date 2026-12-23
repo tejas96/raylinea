@@ -3,7 +3,7 @@ import { resolvedColour } from '../support/token';
 import { GlyphGroupOnTint } from './Avatar.story';
 
 /**
- * Design-system change 18 (`SCR-M01-13`'s grant card): a thing drawn as a glyph disc — white, the
+ * Design-system change 18: a thing drawn as a glyph disc — white, the
  * glyph in the accent, no initials and no tint — and a group whose 2px ring takes the ground it
  * sits on, so the overlap reads on a tinted card.
  */

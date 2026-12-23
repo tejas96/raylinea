@@ -9,10 +9,10 @@ import { steelToCentimetre } from './steel-places';
 import { wiringToCentimetre } from './wiring-places';
 
 /**
- * The drawing a copy of a design starts with (`T-M05-004`): its roofs, what stands on them, its
+ * The drawing a copy of a design starts with: its roofs, what stands on them, its
  * panels, its steel, its wiring and the site's answers. The company's own photo and plan stay with the design they
  * were added to, so a design shown on its own photo is copied as it lies on the sky picture. An
- * engineer's sign is never copied: it is not kept in the document (`T-M05-005`).
+ * engineer's sign is never copied: it is not kept in the document.
  */
 export function drawingCopied(document: StudioDocument, facts: RoofFacts): StudioDocument {
   const off = withRiders(document, ownPictureRemoved(document));

@@ -10,7 +10,7 @@ import {
 import { roofsWithPanels, weatherEdgesOf } from './weather-roofs';
 
 /**
- * This roof's own facts beside a company frame's signed limits (`T-M05-005`): the longest panel,
+ * This roof's own facts beside a company frame's signed limits: the longest panel,
  * the highest low edge, the widest spacing a row takes, the steepest tilt, the code's wind, the house's
  * height, the panels in the code's edge strip and the land a person named. Each the worst of the rows
  * with steel, so a line goes orange where any row goes past.

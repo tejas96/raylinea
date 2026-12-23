@@ -11,7 +11,7 @@ import type { BrandShortVerdictProps, BrandVerdictKind } from './BrandColorField
 import { VERDICT_GLYPH } from './BrandVerdictLine.logic';
 
 /**
- * `verdict="short"` — one line beside a glyph disc, never the tint alone (F7-12); a failing colour
+ * `verdict="short"` — one line beside a glyph disc, never the tint alone; a failing colour
  * gets its derived ink as a quiet tile row with a secondary act. Same contract as the web half.
  */
 export function BrandShortVerdict({

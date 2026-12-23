@@ -42,7 +42,7 @@ function useBuildLines(build: SteelBuildView, words: StudioCanvasWords): string[
 }
 
 /**
- * How it is built (`T-M05-005`, `P06`): the order of work as steps on the 3D, each lighting its own
+ * How it is built: the order of work as steps on the 3D, each lighting its own
  * parts in the studio blue over the steps done, the camera on every table whole. It counts each part as
  * Parts does, says what a person does, the days the blocks cure, and the torque of each bolt it
  * tightens from the pack's table. Play steps through by itself; × leaves.

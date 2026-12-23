@@ -28,7 +28,7 @@ interface HeroRefs {
 
 /**
  * The one hero on the phone: the stage and the day it entered, the days figure — never a %
- * (`M08-12`) — then the one next step and its act, drawn only where the reader may take it. A closed
+ * — then the one next step and its act, drawn only where the reader may take it. A closed
  * project says how it closed instead, and a handed-over one offers its pack.
  */
 export function ProjectHero(props: ProjectDetailProps) {

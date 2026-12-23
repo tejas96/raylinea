@@ -14,7 +14,7 @@ import { EARTHED, type Earthed, type EarthPitStands } from './wiring-shapes';
 import { SMALL_CASE, standSizeOf } from './wiring-stand-size';
 
 /**
- * The earth pits of a design (`T-M05-006`, `E27`): one for the panels and their frames, one for the inverters
+ * The earth pits of a design: one for the panels and their frames, one for the inverters
  * and one for the lightning rod, each in the ground beside the building, near what it earths, with its green
  * wire. A person may drag each to any other place on the ground.
  */

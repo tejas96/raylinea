@@ -4,7 +4,7 @@ import { minorUnits } from '../../src/money/minor-units';
 import { subsidyAmount } from '../../src/subsidy/amount';
 import { IN_SUBSIDY, type SubsidyModel, type SubsidyPack } from '../../src/subsidy/pack';
 
-/** ₹30,000 · ₹18,000 · the ₹78,000 headline, in paise — the IN ladder's own arithmetic (F1-33). */
+/** ₹30,000 · ₹18,000 · the ₹78,000 headline, in paise — the IN ladder's own arithmetic. */
 const THIRTY_THOUSAND = 3_000_000;
 const FORTY_EIGHT_THOUSAND = 4_800_000;
 const SIXTY_THOUSAND = 6_000_000;
@@ -16,7 +16,7 @@ function residential(capacityKwp: number, region: string | null = null) {
   return { segment: 'residential', capacityKwp, region } as const;
 }
 
-describe('subsidyAmount — PM Surya Ghar over capacity (F1-33)', () => {
+describe('subsidyAmount — PM Surya Ghar over capacity', () => {
   it.each([
     [0.5, THIRTY_THOUSAND / 2],
     [1, THIRTY_THOUSAND],
@@ -44,12 +44,12 @@ describe('subsidyAmount — PM Surya Ghar over capacity (F1-33)', () => {
     ).toBe(0);
   });
 
-  it('earns nothing where the pack declares no subsidy (F1-14)', () => {
+  it('earns nothing where the pack declares no subsidy', () => {
     expect(subsidyAmount(NO_SUBSIDY, residential(3))).toBe(0);
   });
 });
 
-describe('subsidyAmount — the geography axis (F1-14, F1-33)', () => {
+describe('subsidyAmount — the geography axis', () => {
   /** IN authors no state top-up, so the axis is exercised on a pack that does. */
   const WITH_TOP_UP: SubsidyModel = {
     ...IN_SUBSIDY,
@@ -76,7 +76,7 @@ describe('subsidyAmount — the geography axis (F1-14, F1-33)', () => {
 });
 
 describe('subsidyAmount — a component that fails the scheme is the gate’s, not the maths’', () => {
-  it('still computes the amount, so M06’s Generate gate has an output to fail (F1-34)', () => {
+  it('still computes the amount, so M06’s Generate gate has an output to fail', () => {
     expect(subsidyAmount(IN_PACK.subsidy, residential(1.6))).toBe(FORTY_EIGHT_THOUSAND);
   });
 });

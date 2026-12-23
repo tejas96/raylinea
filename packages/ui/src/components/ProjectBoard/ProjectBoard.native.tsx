@@ -16,7 +16,7 @@ import { ProjectBoardNoMatch } from './ProjectBoardNoMatch.native';
 import { ProjectBoardStages } from './ProjectBoardStages.native';
 
 /**
- * The board on the phone (`SCR-M08-01`): the large title, the list top every list page shares —
+ * The board on the phone: the large title, the list top every list page shares —
  * the summary, the search with the order and the manager filter, the stage chips — then *To do*,
  * *Waiting* and every project by stage, each its own card.
  */

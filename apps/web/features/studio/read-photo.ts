@@ -2,7 +2,7 @@ import { type DevicePart, type DeviceRead, NO_FACTS, photoPlan } from '@raylinea
 import exifr from 'exifr';
 
 /**
- * A photo from above read on the device (`T-M05-002d`): turned as the camera held it, cut into JPEG
+ * A photo from above read on the device: turned as the camera held it, cut into JPEG
  * pieces where `photoPlan` cuts it, and laid on the pin at an assumed size. Runs in the reader's
  * worker; the browser draws the pixels.
  */

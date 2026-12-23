@@ -5,7 +5,7 @@ import type { HandFaceSet } from './roof-parts';
 import { cornerAfter } from './roof-shape';
 
 /**
- * Lines follow the outline (`T-M05-002`, the pencil plan's 4.3): when a corner of the outline
+ * Lines follow the outline (the pencil plan's 4.3): when a corner of the outline
  * moves, the lines on it move with it, and the faces they make stay the roof's.
  */
 

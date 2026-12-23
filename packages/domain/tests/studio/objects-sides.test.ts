@@ -7,7 +7,7 @@ import {
   objectSideLengths,
 } from '../../src/studio/objects-sides';
 
-/** A thing's lengths to the two nearest sides, and a length typed (`T-M05-003`, frames 7, 10). */
+/** A thing's lengths to the two nearest sides, and a length typed (frames 7, 10). */
 const ring = (corners: readonly GroundPoint[]): ObjectSide[] =>
   corners.map((from, i) => ({ from, to: corners[(i + 1) % corners.length] as GroundPoint }));
 /** A roof 10 m east by 8 m north. */

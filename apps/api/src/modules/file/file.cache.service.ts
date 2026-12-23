@@ -4,8 +4,8 @@ import { OBJECT_STORE, type ObjectStore } from '@raylinea/contracts';
 
 /**
  * Where the store keeps what a third party answered for a PLACE, shared by every company that
- * works there and holding no company's data — Google's height data for a site (`T-M05-002`, part
- * g). Every key is under `KEPT_FOR_A_PLACE_PREFIX`, whose store rule deletes an object 30 days
+ * works there and holding no company's data — Google's height data for a site.
+ * Every key is under `KEPT_FOR_A_PLACE_PREFIX`, whose store rule deletes an object 30 days
  * after it was written (Solar terms §21.2; `infra/compose.yaml` locally, the vendor's settings in
  * production); a reader checks the age itself as well, so a rule that ran late is never relied on.
  */

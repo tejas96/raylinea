@@ -15,7 +15,7 @@ import {
 } from './roof-shape';
 
 /**
- * A plan laid at our guess — a PDF at 1:100 (`T-M05-002d`, DONE WHEN part d): the first length typed
+ * A plan laid at our guess — a PDF at 1:100 (DONE WHEN part d): the first length typed
  * on a roof made from it sizes the plan and every roof made from it, so their lengths are the plan's,
  * and the picture under them never moves.
  */

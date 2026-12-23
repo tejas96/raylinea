@@ -35,10 +35,8 @@ Law ids are stable — never reuse or renumber one.
 7. **One prop contract per shared component.** Both platform files implement the one
    `<Name>.types.ts`; a prop belongs to that contract, never to a single platform.
 8. **Fix the harness your change made wrong** — same commit: `CLAUDE.md`, `.claude/**`, a package
-   `CLAUDE.md`, the configs and `.env.example`. Product docs (`docs/prd/`, `docs/tasks/`) are
-   reference: where one disagrees with the code, the code wins and the doc is not rewritten to
-   match. Cleaning up is always allowed — a change that DELETES or MOVES files removes every
-   pointer to them anywhere, `docs/` included, and a dead doc is deleted.
+   `CLAUDE.md`, the configs and `.env.example`. Cleaning up is always allowed — a change that
+   DELETES or MOVES files removes every pointer to them anywhere.
 9. **Incremental schema & API growth.** Tables, enums, contracts and endpoints are authored only
    when their owning module's slice begins.
 11. **Flows are authored once.** Shared state vocabulary and view-model types live in a shared
@@ -46,8 +44,7 @@ Law ids are stable — never reuse or renumber one.
 
 ## 3. Workflow
 
-Product work follows ONE order, `docs/build-order.md`: one block — a module and the tasks its row
-names — or one fix series per PR.
+The owner names the next piece of work. One piece, or one fix series, per PR.
 
 A change that adds or reshapes a screen that no approved design draws starts with three strong
 samples, at phone and desktop width. The owner picks one, the plan names the pick, and the build
@@ -63,8 +60,7 @@ also names its other-company 404. Each is checked against the running api before
 the route.
 
 **No tests are written or run.** No unit test, api test, web spec, component test or phone flow is
-added, and no check runs the ones in the repo; a task line that asks for one is skipped, and the
-PR's *Notes* says so. Test files are not type-checked either, so a change never edits one to keep
+added, and no check runs the ones in the repo. Test files are not type-checked either, so a change never edits one to keep
 it working. Proof is the running app.
 
 **A PR is complete:** every point of the approved plan is met and proven on the running app
@@ -92,7 +88,7 @@ delete the git-ignored `dist/` or `apps/web/.next`, then `pnpm turbo build --for
   `tests/e2e/CLAUDE.md` *Running the app for QA* says.
 
 Everything else is decided in the session, with one reason written in the plan. Schema or API work
-a later module owns (Law 9) is written into that module's task in `docs/tasks/`, never built here.
+a later module owns (Law 9) is named in the PR's *Notes*, never built here.
 
 ## 5. Commands
 
@@ -123,10 +119,9 @@ only through the `clean-dev-ports` launch configuration, never by port or proces
 
 ## 6. Where everything lives
 
-`docs/engineering/architecture.md` is the authority: §2 says what each package owns and may import,
-§4 where a new file goes — run §4 before creating one. Import a package only through its
+`README.md` maps the repo, each package's `CLAUDE.md` says what lives in it, and
+`.dependency-cruiser.cjs` holds what it may import. Import a package only through its
 `package.json` `exports`. Never invent a folder; a new category is a plan-time decision.
-`docs/README.md` maps every document.
 
 - `.qa/` (git-ignored) — the session's logs and the PR draft, deleted once the PR is ready. A
   `.qa/env.local.dev` left behind is the owner's `.env.local`: move it back before anything else.
@@ -135,8 +130,7 @@ only through the `clean-dev-ports` launch configuration, never by port or proces
 
 ## 7. When rules conflict
 
-Higher wins: **the owner's word → `docs/engineering/architecture.md` → this file → a package
-`CLAUDE.md` → the code.** The PRD and the tasks are reference only (Law 8).
+Higher wins: **the owner's word → this file → a package `CLAUDE.md` → the code.**
 
 ## 8. Coding standards
 

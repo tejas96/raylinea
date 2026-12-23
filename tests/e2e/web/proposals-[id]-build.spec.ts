@@ -15,7 +15,7 @@ import { expectNoSidewaysScroll } from '../support/layout';
 import { ownerWithDraft } from '../support/proposal';
 
 /**
- * `/proposals/<id>/build` (`SCR-M06-02`…`SCR-M06-13`): the rep, on a phone and in a hurry, come to
+ * `/proposals/<id>/build`: the rep, on a phone and in a hurry, come to
  * set a size and a price and generate. A focus screen — no sidebar, no bottom bar. Any step opens
  * at any time; a field saves when it is left and says so; Generate never dead-ends: it lists what
  * to fix, and each row opens its step.
@@ -140,7 +140,7 @@ test('with no connection the step keeps what was typed and says it is not saved'
 });
 
 /*
- * `T-M06-023`: Close asks first while a value is not stored — kept unsaved here, the save refused by
+ * Close asks first while a value is not stored — kept unsaved here, the save refused by
  * the server — and *Keep editing* stays with the value; *Discard and leave* lets it go and opens the
  * lead. A draft with nothing held closes at once.
  */

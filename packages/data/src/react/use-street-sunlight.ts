@@ -15,7 +15,7 @@ const EMPTY_BOX = { west: 0, south: 0, cellM: 1, cols: 0, rows: 0 } as const;
 let asked = 0;
 
 /**
- * Sunlight on the street's roofs (`T-M05-002`, S2.6; the LiDAR board, L3, L29): only the cells a
+ * Sunlight on the street's roofs (S2.6; the LiDAR board, L3, L29): only the cells a
  * building's outline of the site data or a drawn roof touches are worked, band by band. A small
  * device works the drawn roofs alone and says so; a place with no outlines colours the drawn roofs.
  */

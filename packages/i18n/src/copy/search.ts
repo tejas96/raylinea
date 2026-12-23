@@ -1,5 +1,5 @@
 /**
- * Global Search's words (`SCR-SHELL-02`, `F6-20`, `F6-23`): what it covers before anything is
+ * Global Search's words: what it covers before anything is
  * typed and when nothing is found, its wait and its failure, each group's name and See all, a
  * row's marks and spoken name, a junk lead's Reopen, the desktop palette's keys and the phone's
  * Cancel. The box's own name and placeholder are the shell's (`SHELL.search`,

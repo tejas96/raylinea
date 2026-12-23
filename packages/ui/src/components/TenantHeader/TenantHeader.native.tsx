@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
   mark: { flexDirection: 'row', alignItems: 'center', gap: theme.spacing['sp-3'], minWidth: 0 },
   monogram: { alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
   text: { flexDirection: 'column', minWidth: 0, flexShrink: 1 },
-  /* A heading on the page (`F7-49`): no fill, no shadow, no radius, and no ground of its own — its
+  /* A heading on the page: no fill, no shadow, no radius, and no ground of its own — its
      actions read the page's. */
   header: {
     flexDirection: 'row',

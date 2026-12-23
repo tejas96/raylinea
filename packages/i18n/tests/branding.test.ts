@@ -1,5 +1,5 @@
 /**
- * The Branding page's chosen words (`SCR-M01-18`), against the real catalogs: the standing line by
+ * The Branding page's chosen words, against the real catalogs: the standing line by
  * what is known of the last save, the logo's refusal by its file, and the letterhead's bounds. Every
  * Hindi and Marathi line is a draft for the native review.
  */

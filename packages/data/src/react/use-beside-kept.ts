@@ -3,7 +3,7 @@ import { type KeptRow, layoutBeside, type PanelLayout } from '@raylinea/domain';
 import { useMemo } from 'react';
 import type { LayoutRead, LayoutWanted } from './use-panel-layouts';
 
-/** The card's layouts with the rows that stay before their own (`T-M05-004`, S29): each made once. */
+/** The card's layouts with the rows that stay before their own: each made once. */
 export function useBesideKept(
   layoutOf: (wanted: LayoutWanted) => LayoutRead,
   kept: readonly KeptRow[],

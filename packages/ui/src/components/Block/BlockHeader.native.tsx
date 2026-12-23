@@ -129,7 +129,7 @@ export function BlockHeader({
             {badge}
           </View>
         ) : null}
-        {/* M08-16: the object this block reads, and the version in force. */}
+        {/* The object this block reads, and the version in force. */}
         {meta !== undefined ? <Text style={styles.meta}>{meta}</Text> : null}
       </View>
       {action !== undefined ? <View style={styles.action}>{action}</View> : null}

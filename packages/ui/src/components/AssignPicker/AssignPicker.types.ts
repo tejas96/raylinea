@@ -3,7 +3,7 @@ import type { PendingActionSpec } from '../PendingAction/PendingAction.types';
 import type { SurfaceRead } from '../UnavailableNote/UnavailableNote.types';
 
 /**
- * One person a lead can go to (`M02-28`): an active member who may hold a lead, with their open
+ * One person a lead can go to: an active member who may hold a lead, with their open
  * leads and their open tasks past due at this moment — the wire's assignee as it stands.
  */
 export interface AssignPickerPerson {
@@ -48,7 +48,7 @@ export interface AssignPickerWords {
 }
 
 /**
- * THE assign picker (`M02-28`, `M02-29`): the one list of people the inbox and lead detail both
+ * THE assign picker: the one list of people the inbox and lead detail both
  * open, for one lead or a selection. Each row is a face, a name, the open and overdue counts and a
  * load bar against the busiest person; one tap picks — no confirm. Who may be listed is the
  * server's; whether an assign is out, and how it came back, is the caller's (`pending`).

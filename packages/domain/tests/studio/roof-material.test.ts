@@ -20,7 +20,7 @@ import {
 } from '../../src/studio/roof-material';
 
 /**
- * What a roof is made of (`T-M05-002`, part e): the list lives in the code, a market pack only
+ * What a roof is made of: the list lives in the code, a market pack only
  * orders it, and each type knows its group, whether it breaks under a foot, how panels are fixed
  * on it and what it gives a new roof.
  */

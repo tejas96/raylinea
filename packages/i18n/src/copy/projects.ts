@@ -1,5 +1,5 @@
 /**
- * The Projects board (`SCR-M08-01`): every word it says, for both platforms. A stage, a party, a reason, a
+ * The Projects board: every word it says, for both platforms. A stage, a party, a reason, a
  * checklist row and an install step are the market pack's words (`format.word`), never these.
  */
 

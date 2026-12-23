@@ -7,7 +7,7 @@ import { resolvedLength } from '../support/token';
 import { InviteLandingAt } from './InviteLanding.story';
 
 /**
- * The invite landing (`SCR-M01-08`): every part-b frame at 375 and 1536 — who invited, the invite's
+ * The invite landing: every part-b frame at 375 and 1536 — who invited, the invite's
  * facts, the code and its one act; the frames that name no live invite; the expired invite's ask.
  */
 const en = await createTranslator('en');

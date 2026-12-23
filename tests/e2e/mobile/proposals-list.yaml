@@ -1,4 +1,4 @@
-# Proposals list (`SCR-M06-19`, `M06-48`, `T-M05-001b`): the pill's Proposals door opens the list —
+# Proposals list: the pill's Proposals door opens the list —
 # its large title, *New proposal* under it, the chips and one card per row. The draft the api
 # started on the owner's lead is there under its customer's name and stays under the Draft chip;
 # the 3D chip holds that lead's design, which has no panels yet; *New proposal* asks who it is for
@@ -59,7 +59,7 @@ appId: com.raylinea.app
     notVisible: ${WHO_IS_IT_FOR}
     timeout: 15000
 - assertVisible: ${NEW_PROPOSAL}
-# The owner's pill action opens this list from any screen (`F7-48`): on the Leads list only the
+# The owner's pill action opens this list from any screen: on the Leads list only the
 # pill names it, and the list's own *New proposal* shows it has opened.
 - openLink: raylinea://leads
 - extendedWaitUntil:

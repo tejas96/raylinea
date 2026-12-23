@@ -13,7 +13,7 @@ export type SolarStatus =
   | 'installing'
   | 'commissioned'
   | 'on-hold'
-  /* The sales funnel: domain's lead stages (`M02-41`), keyed by the stored value. */
+  /* The sales funnel: domain's lead stages, keyed by the stored value. */
   | LeadStage
   | 'lost'
   | 'snoozed';

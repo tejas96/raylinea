@@ -14,8 +14,8 @@ import { wallWaitsOn } from './roof-wall-check';
 import type { RoofsWorked } from './roof-worked';
 
 /**
- * A side's sheet from the design and what the kernel worked out of it (`T-M05-002`, part e, board
- * 6.3): which way it looks, its parapet, its setback and overhang, and its role in the shape.
+ * A side's sheet from the design and what the kernel worked out of it:
+ * which way it looks, its parapet, its setback and overhang, and its role in the shape.
  */
 
 /** The shapes whose ends are a gable end or a hip. */

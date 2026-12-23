@@ -6,7 +6,7 @@ const en = await createTranslator('en');
 const word = en.t(COMPANY_SIGNUP.city);
 
 /**
- * Every icon in `@raylinea/ui` is a named Lucide shape drawn by `ShellGlyph` (`F7-19`): the size
+ * Every icon in `@raylinea/ui` is a named Lucide shape drawn by `ShellGlyph`: the size
  * is a step of the ladder, the stroke is Lucide's 2 at every size, and the two shapes Lucide lacks
  * are drawn in its style.
  */

@@ -138,7 +138,7 @@ function BoxHead({
 }
 
 /**
- * The street photo's box (`T-M05-002`, part i): the provider's viewer with the design drawn on it,
+ * The street photo's box: the provider's viewer with the design drawn on it,
  * or what stands there before a photo does. The same box in every view — a desktop's panel, a
  * phone's foot, the whole screen — so the ONE viewer in it lives through them all.
  */

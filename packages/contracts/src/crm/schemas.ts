@@ -25,7 +25,7 @@ import {
 } from './vocabulary';
 
 /*
- * The CRM's shared shapes (`M02`): the parts every lead read, act and search row is made of. The
+ * The CRM's shared shapes: the parts every lead read, act and search row is made of. The
  * routes live beside them, one router per area.
  */
 
@@ -35,24 +35,24 @@ export { capturedAtSchema, type MemberRef, memberRefSchema } from '../common';
 /** A sentence a person types onto the record: a note, a reason, a custom task's title. */
 export const crmTextSchema = z.string().trim().min(1).max(2000);
 
-/** Why a duplicate was kept or a lead reassigned — mandatory where asked, audited (`M02-12`). */
+/** Why a duplicate was kept or a lead reassigned — mandatory where asked, audited. */
 export const crmReasonSchema = z.string().trim().min(1).max(500);
 
-/** The address a surveyor is sent to, as the customer confirmed it on the call (`M02-46`). */
+/** The address a surveyor is sent to, as the customer confirmed it on the call. */
 export const visitAddressSchema = z.string().trim().min(1).max(COMPANY_PROFILE_FIELD_CAP.address);
 
-/** The monthly bill as written: never below zero, in the tenant's currency (`M02-40`). */
+/** The monthly bill as written: never below zero, in the tenant's currency. */
 export const monthlyBillWriteSchema = nonNegativeAmountSchema;
 
 /**
- * The monthly bill as read, with its provenance tier — a bill typed from a call is `assumed`
- * (`F8-01`); the document carries the currency.
+ * The monthly bill as read, with its provenance tier — a bill typed from a call is `assumed`;
+ * the document carries the currency.
  */
 export const monthlyBillSchema = z.object({ amount: amountSchema, tier: provenanceTierSchema });
 export type MonthlyBill = z.infer<typeof monthlyBillSchema>;
 
 /**
- * A lead's estimated value (`M02-38`): a forecast input, never revenue, provisional until a
+ * A lead's estimated value: a forecast input, never revenue, provisional until a
  * proposal is computed. Always `null` until the proposal module supplies it — "No value yet".
  */
 export const estimatedValueSchema = z.object({
@@ -62,8 +62,8 @@ export const estimatedValueSchema = z.object({
 });
 
 /**
- * One contact role label (`M02-34`): a seeded label carries its key and is worded by the catalog;
- * a company's own carries its text as typed (`F3-10`). Exactly one of the two is set.
+ * One contact role label: a seeded label carries its key and is worded by the catalog;
+ * a company's own carries its text as typed. Exactly one of the two is set.
  */
 export const contactRoleLabelSchema = z.object({
   id: uuidSchema,
@@ -72,7 +72,7 @@ export const contactRoleLabelSchema = z.object({
 });
 export type ContactRoleLabel = z.infer<typeof contactRoleLabelSchema>;
 
-/** A person beside the customer (`M02-34`); their number joins dedupe (`M02-02`). */
+/** A person beside the customer; their number joins dedupe. */
 export const contactSchema = z.object({
   id: uuidSchema,
   customerId: uuidSchema,
@@ -83,9 +83,9 @@ export const contactSchema = z.object({
 export type Contact = z.infer<typeof contactSchema>;
 
 /**
- * The customer behind a lead (`M02-02`, `M02-37`). `name` and `city` are named gaps while null
- * (`M02-03`). `primaryContactId` null means the customer is their own primary contact, so exactly
- * one primary holds by shape. `wrongNumber` set removes every dial offer for the number (`M02-44`).
+ * The customer behind a lead. `name` and `city` are named gaps while null.
+ * `primaryContactId` null means the customer is their own primary contact, so exactly
+ * one primary holds by shape. `wrongNumber` set removes every dial offer for the number.
  */
 export const customerSchema = z.object({
   id: uuidSchema,
@@ -97,18 +97,18 @@ export const customerSchema = z.object({
   wrongNumber: z.boolean(),
   primaryContactId: uuidSchema.nullable(),
   contacts: z.array(contactSchema),
-  /** Customers kept beside this one on purpose (`M02-12`): each shows the other until merged. */
+  /** Customers kept beside this one on purpose: each shows the other until merged. */
   keptDuplicates: z.array(
     z.object({ customerId: uuidSchema, name: z.string().nullable(), reason: z.string() }),
   ),
-  /** The leads this customer referred (`M02-16`) — attribution only, never a credit. */
+  /** The leads this customer referred — attribution only, never a credit. */
   referred: z.array(z.object({ leadId: uuidSchema, name: z.string().nullable() })),
 });
 export type Customer = z.infer<typeof customerSchema>;
 
 /**
  * One lead as the list and the inbox show it. `state` null is an active lead; no
- * owner is the unassigned queue (`M02-50`). The document carries the currency.
+ * owner is the unassigned queue. The document carries the currency.
  */
 export const leadSummarySchema = z.object({
   id: uuidSchema,
@@ -129,7 +129,7 @@ export const leadSummarySchema = z.object({
 export type LeadSummary = z.infer<typeof leadSummarySchema>;
 
 /**
- * One follow-up task (`M07-05`). Overdue is derived on the screen
+ * One follow-up task. Overdue is derived on the screen
  * from `dueAt` (`tasks/overdue.ts`), never stored; `title` is a custom task's words.
  */
 export const taskSchema = z.object({
@@ -146,8 +146,8 @@ export const taskSchema = z.object({
 export type Task = z.infer<typeof taskSchema>;
 
 /**
- * A booked site visit (`M02-46`): the lead's record of the booking M04 takes over. A no-show's
- * reschedule books a successor and names the visit it replaces (`M02-48`).
+ * A booked site visit: the lead's record of the booking M04 takes over. A no-show's
+ * reschedule books a successor and names the visit it replaces.
  */
 export const visitSchema = z.object({
   id: uuidSchema,
@@ -161,7 +161,7 @@ export const visitSchema = z.object({
 export type Visit = z.infer<typeof visitSchema>;
 
 /**
- * What a number already belongs to (`M02-08`), as the dedupe sheet shows it (`crm/dedupe-facts.ts`).
+ * What a number already belongs to, as the dedupe sheet shows it (`crm/dedupe-facts.ts`).
  * A record the person may open carries its name and city beside the three facts — owner, stage,
  * last contact; one outside their scope carries the three facts only, never its contents, and the
  * lead id an ask to its owner is sent against.

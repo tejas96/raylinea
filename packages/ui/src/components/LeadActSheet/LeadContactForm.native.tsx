@@ -21,9 +21,9 @@ type ContactForm = Extract<LeadActForm, { kind: 'contact' }>;
 const NO_ROLE = '';
 
 /**
- * A contact (`M02-34`): name, number and role label — the company's own added in place — saved
+ * A contact: name, number and role label — the company's own added in place — saved
  * onto this customer. A number another customer holds comes back with that record's three facts,
- * pointing to Merge (`M02-02`); nothing was saved.
+ * pointing to Merge; nothing was saved.
  */
 export function LeadContactForm({ form, frame }: { form: ContactForm; frame: LeadFormFrame }) {
   const { words, start, labels } = form;

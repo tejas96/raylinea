@@ -23,7 +23,7 @@ export class ContractException extends HttpException {
     readonly code: string,
     message: string,
     status: HttpStatus | number,
-    /** Field-addressable, the schema field path — what a refusal explains per field (`M01-25`). */
+    /** Field-addressable, the schema field path — what a refusal explains per field. */
     readonly details?: ErrorDetail[],
     /** What it was refused over, for a code declared with `errorEnvelopeWithFacts`; else absent. */
     readonly facts?: unknown,

@@ -13,7 +13,7 @@ interface LeadTaskListProps {
 }
 
 /**
- * The open tasks (`M07-05`), soonest first: what each asks, when it is due and an overdue mark —
+ * The open tasks, soonest first: what each asks, when it is due and an overdue mark —
  * glyph, word and tint — each done or reopened in place; and a call-back to add.
  */
 export function LeadTaskList({ tasks, acts, words }: LeadTaskListProps) {

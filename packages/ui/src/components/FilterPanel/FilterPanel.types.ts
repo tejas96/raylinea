@@ -44,7 +44,7 @@ export type FilterValue = Record<string, FilterDimensionValue>;
 
 /**
  * **A dimension that belongs to one value of another** — Wattage and Technology belong to *Panels*
- * (`SCR-M01-15`, design-system change 8). It folds under that value as one `Accordion` line titled
+ * (design-system change 8). It folds under that value as one `Accordion` line titled
  * `group`, shows only while `value` is chosen in dimension `key`, and is cleared when it is not:
  * a hidden filter that still narrowed the list would hide rows for a reason nobody can see. One
  * level deep — a dimension under a folded one never shows.
@@ -65,7 +65,7 @@ interface DimensionBase {
   under?: FilterDimensionUnder;
 }
 
-/** Several values at once — `M01-38`'s certification schemes, `M07-57`'s ten outcomes. */
+/** Several values at once — the certification schemes, the ten outcomes. */
 export interface FacetDimension extends DimensionBase {
   kind: 'facet';
   options: FilterOption[];

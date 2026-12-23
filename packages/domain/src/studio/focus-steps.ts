@@ -5,7 +5,7 @@ import type { StepInHand } from './steps';
 /** What the step in hand keeps of the studio's parts (`focus.ts`). */
 
 /**
- * The Objects step keeps only its own tools (`T-M05-003`): +, the Objects list, Undo, Redo, Sun,
+ * The Objects step keeps only its own tools: +, the Objects list, Undo, Redo, Sun,
  * LiDAR and zoom. The roof's tools — the pencil, Roofs, the magnet and Road view — and the roof's
  * own handles and lengths are the Roof step's; the picture is too. LiDAR looks at the things on the
  * scan, and only the Objects step's own acts work inside it (owner ruling 2026-12-11).
@@ -24,7 +24,7 @@ const OBJECTS_STEP: Partial<FocusParts> = {
 };
 
 /**
- * The Panels step keeps the roof's own tools aside as the Objects step does (`T-M05-004`). Its own
+ * The Panels step keeps the roof's own tools aside as the Objects step does. Its own
  * stand in their place, and the ways to look at the design — Sun, LiDAR, 3D and Road view — stay.
  */
 const PANELS_STEP: Partial<FocusParts> = {
@@ -49,7 +49,7 @@ const PANELS_FOOT: Partial<FocusParts> = {
 };
 
 /**
- * The Structure step lives in 3D (`T-M05-005`): the step names stay at the top there, as the step
+ * The Structure step lives in 3D: the step names stay at the top there, as the step
  * has no other view, and the ways to another view — the 2D switch, LiDAR, Road view — step aside. Its own
  * tools stand in a left bar with words on a wide screen; a phone holds Undo in the step's bar and the
  * rest under More, and zooms with a pinch.
@@ -99,7 +99,7 @@ function structureStepParts(shown: FocusParts, facts: FocusFacts): FocusParts {
 }
 
 /**
- * The Wiring step's parts (`T-M05-006`): the Structure step's, whose 3D view it keeps. On a phone Redo and
+ * The Wiring step's parts: the Structure step's, whose 3D view it keeps. On a phone Redo and
  * Measure stay, as the step has no More to hold them; they step aside while a card stands at the foot.
  */
 function wiringStepParts(shown: FocusParts, facts: FocusFacts): FocusParts {

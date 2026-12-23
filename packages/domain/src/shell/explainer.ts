@@ -1,5 +1,5 @@
 /**
- * The ask (`F7-46`): the one information control whose popover holds a screen's teaching. What it
+ * The ask: the one information control whose popover holds a screen's teaching. What it
  * may hold and how a reader pages through it are decided here, once, so the web half and the
  * native half page the same way. The words are `packages/i18n`'s; the drawing is `packages/ui`'s.
  */

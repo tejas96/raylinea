@@ -79,7 +79,7 @@ export interface TranscriptProps {
   turns: TranscriptTurn[];
   language?: TranscriptLanguage;
   /**
-   * A mid-call language change, stated outright (no row permits one; §M07.7's "labelled" forbids
+   * A mid-call language change, stated outright (no row permits one; "labelled" forbids
    * asserting one language about a call that changed). Derived from the turns' `language` when
    * absent.
    */

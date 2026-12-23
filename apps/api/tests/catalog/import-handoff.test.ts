@@ -1,5 +1,5 @@
 /*
- * The import's start (`T-M01-030c` AC-3, AC-8), against REAL state: a job and its handoff to
+ * The import's start, against REAL state: a job and its handoff to
  * `catalogImport` commit together or not at all, a retried start makes one job and one workflow,
  * Finance is refused, another company reads 404, and only a confirmed price list starts one. Only
  * Temporal's own client is replaced, by a recorder under the real gateway.

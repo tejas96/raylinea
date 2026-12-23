@@ -9,7 +9,7 @@ import type {
 import type { NumberFieldWords } from '../NumberField/NumberField.types';
 
 /**
- * **The add sheet** (`SCR-M01-16`, `M01-36`, `M01-39`): one own item typed into the catalog — what
+ * **The add sheet**: one own item typed into the catalog — what
  * it is, its brand and model, its typed specification, the market's certification schemes and,
  * for a person who may write one, its price. A sheet at 375 and a 900px non-modal side panel at
  * 1536, as `EditorSurface` lays it out. The draft and its judge are domain's, the write is

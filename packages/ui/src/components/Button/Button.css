@@ -89,7 +89,7 @@
 }
 
 .hg-button[data-variant="secondary"] {
-  /* RAISED, AS THE DESIGN SYSTEM'S BUTTON IS (F7-15, owner ruling D14 B): white at --e2 on every
+  /* RAISED, AS THE DESIGN SYSTEM'S BUTTON IS (owner ruling D14 B): white at --e2 on every
      ground — the page, a sheet, a tile — so it reads by its lift, never by a ground it must be
      told. It is told from a field by its lift and its centred words, never the field's well. */
   /* biome-ignore lint/plugin/raw-white-css: control — the secondary is white on every ground (D14 B) */
@@ -185,7 +185,7 @@
 
 /* A STATED DISABLED LABEL IS INFORMATION, NOT CHROME. `--text-disabled` is exempt from the contrast
    floor as a control's chrome and measures 1.53:1 on the disabled fill. A button carrying a
-   `disabledReason` is meant to be READ (`MS4-15`), so its label takes --text-secondary and only the
+   `disabledReason` is meant to be READ, so its label takes --text-secondary and only the
    fill says unavailable; an unstated disabled button is chrome and keeps the grey. */
 .hg-button[data-stated="true"] {
   color: var(--text-secondary);
@@ -206,7 +206,7 @@
   animation: hg-spin var(--amb-spin) linear infinite;
 }
 
-/* `F7-09`: a figure inside the words keeps the label's size and colour, in the mono face. */
+/* A figure inside the words keeps the label's size and colour, in the mono face. */
 .hg-button-figure {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;

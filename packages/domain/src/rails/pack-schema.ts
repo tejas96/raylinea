@@ -17,7 +17,7 @@ const cycles = z.object({ monthly: route, yearly: route } satisfies Record<
 >);
 const adapters = z.array(z.string());
 
-/** `pack.payment-rails` as a row stores it, validated whole and re-minted (`T-FCORE-017`). */
+/** `pack.payment-rails` as a row stores it, validated whole and re-minted. */
 export const PAYMENT_RAILS_PACK_SCHEMA: z.ZodType<PaymentRailsPack, z.ZodTypeDef, unknown> =
   z.object({
     mandateTypes: z.array(

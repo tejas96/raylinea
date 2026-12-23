@@ -35,7 +35,7 @@ async function addressSeen(hops: number, forwardedFor: string): Promise<string> 
 }
 
 /**
- * The public ceiling counts each customer by `req.ip` (`F5-78`): behind one proxy that is the
+ * The public ceiling counts each customer by `req.ip`: behind one proxy that is the
  * client the proxy forwarded, and with none trusted a forged header from a direct caller is ignored.
  */
 describe('the address a request is counted under', () => {

@@ -1,5 +1,5 @@
 /**
- * Words the product says, already in the reader's language (`F3-07`). Every copy prop on a
+ * Words the product says, already in the reader's language. Every copy prop on a
  * `packages/ui` `.types.ts` takes this instead of `string`, so English typed into a component — a
  * literal, a template literal or a default — fails to compile.
  *

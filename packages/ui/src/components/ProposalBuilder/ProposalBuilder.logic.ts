@@ -3,7 +3,7 @@ import type { ProposalStep, StepStanding } from '@raylinea/domain';
 import type { ShellGlyphName } from '../AppShell/ShellGlyph.icons';
 import type { BuilderStep } from './ProposalBuilder.types';
 
-/** The glyph each of the eleven steps wears on the list of every step (`T-M06-002`). */
+/** The glyph each of the eleven steps wears on the list of every step. */
 export const PROPOSAL_STEP_GLYPH: Readonly<Record<ProposalStep, ShellGlyphName>> = {
   company: 'building',
   achievements: 'star',
@@ -92,7 +92,7 @@ export const BUILDER_PAGE_WIDTH = {
 /**
  * The room, px, the desktop form needs: one labelled rail of all eleven steps without cutting a
  * label, and a stage beside the step's 560 card. Below it the frame takes its phone form — the
- * rail's labels would be cut to `Comp…` and the page clipped (`T-M06-002`). Measured on the
+ * rail's labels would be cut to `Comp…` and the page clipped. Measured on the
  * frame's own room, never the window's.
  */
 export const BUILDER_DESKTOP_ROOM = 1200;

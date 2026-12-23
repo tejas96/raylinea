@@ -1,6 +1,6 @@
 import { modelKind, plainKind } from './object-kind-facts';
 
-/** The kinds offered Near the roof and on the Ground, in the + list's order (`T-M05-003`). */
+/** The kinds offered Near the roof and on the Ground, in the + list's order. */
 export const ROUND_KINDS = {
   tree: modelKind(
     'near',

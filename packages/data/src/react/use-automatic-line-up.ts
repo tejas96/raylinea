@@ -8,7 +8,7 @@ const PENDING: AutomaticLineUp = { kind: 'pending' };
 const NONE: AutomaticLineUp = { kind: 'none' };
 
 /**
- * The studio's own line-up (`T-M05-002g`, step 1): asked once the straight-down picture and the
+ * The studio's own line-up: asked once the straight-down picture and the
  * sky picture the roofs were drawn on are both in, again when the first true length stretches the
  * picture. The sky picture is read for the whole opening, whichever picture shows, so the answer
  * never waits on a switch back. None for a design drawn on the straight-down picture (it lies on

@@ -1,4 +1,4 @@
-/* Proposal defaults is a focus screen (`T-M01-030`): its ground is `hg-focus-ground`; it scrolls
+/* Proposal defaults is a focus screen: its ground is `hg-focus-ground`; it scrolls
    only its part. */
 .hg-defaults-screen {
   min-height: 0;

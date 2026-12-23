@@ -107,7 +107,7 @@ export interface ProjectBoardTopWords {
 }
 
 /**
- * The board under its large title (`SCR-M08-01`, the picked design): the day's hero, *To do* with
+ * The board under its large title (the picked design): the day's hero, *To do* with
  * each row's one act, *Waiting* by who is waited on, and every live project by stage, oldest first.
  * Narrow — the phone, and the web under its wide room — it is one column with a stage pill that
  * opens the stages as a sheet, and the search behind a glyph. Wide, the stages are a rail of stops

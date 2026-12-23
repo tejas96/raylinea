@@ -24,8 +24,8 @@ import {
 } from './support';
 
 /**
- * What the customer does on their link (`T-F5-001`, `T-F5-008`, `T-M06-025`, `T-M06-030`; `F5-43`…
- * `F5-49`, `F5-52`…`F5-54`, `M06-45`, `M06-55`): an answer is recorded once per version, with its
+ * What the customer does on their link:
+ * an answer is recorded once per version, with its
  * acceptance evidence, the tasks it moves and the people it tells — and a person still confirms
  * the win.
  */
@@ -87,7 +87,7 @@ describe.skipIf(skip)(
       await world.close();
     });
 
-    it('an Accept records the acceptance with its evidence, tells the rep and the owner, and wins nothing (F5-43, F5-46, F5-49)', async () => {
+    it('an Accept records the acceptance with its evidence, tells the rep and the owner, and wins nothing', async () => {
       const deal = await aSharedDeal();
       const before = await pageOf(world, deal.token);
       expect(before.body.proposal).toMatchObject({ mayRespond: true, answer: null });
@@ -112,7 +112,7 @@ describe.skipIf(skip)(
       expect(record?.tokenId).toBeTruthy();
 
       expect(await statusOf(deal.proposalId)).toBe('accepted');
-      // The customer's tap never wins the deal: a person confirms it (`F5-49`, `M06-45`).
+      // The customer's tap never wins the deal: a person confirms it.
       expect(await leadRow(deal.leadId)).toEqual({ stage: 'proposal', state: null });
       expect(await db().select().from(project).where(eq(project.leadId, deal.leadId))).toEqual([]);
 
@@ -141,7 +141,7 @@ describe.skipIf(skip)(
       expect(read).toMatchObject({ actor: { kind: 'customer' } });
     });
 
-    it('two answers sent at once record exactly one (F5-43)', async () => {
+    it('two answers sent at once record exactly one', async () => {
       const deal = await aSharedDeal();
       const on = await answerOn(world, deal.token);
       const held = await holdLock(sql`select 1 from lead where id = ${deal.leadId} for update`);
@@ -159,7 +159,7 @@ describe.skipIf(skip)(
       expect(answers).toHaveLength(1);
     });
 
-    it('a change request keeps the customer’s words, moves the lead to negotiating and tells the rep (F5-50, M06-45)', async () => {
+    it('a change request keeps the customer’s words, moves the lead to negotiating and tells the rep', async () => {
       const deal = await aSharedDeal();
       const words = 'कृपया 5 kW का दाम बताइए';
       const on = await answerOn(world, deal.token);
@@ -174,7 +174,7 @@ describe.skipIf(skip)(
       ]);
     });
 
-    it('a Decline closes the chase, raises the call, tells the owner too, and never marks the lead lost (F5-51, M06-55)', async () => {
+    it('a Decline closes the chase, raises the call, tells the owner too, and never marks the lead lost', async () => {
       const deal = await aSharedDeal();
       const reply = await linkAct(world, deal.token, 'decline', {
         ...(await answerOn(world, deal.token)),

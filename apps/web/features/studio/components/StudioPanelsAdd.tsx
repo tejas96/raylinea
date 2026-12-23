@@ -116,7 +116,7 @@ function lineOf(
 }
 
 /**
- * Panels added by hand (`T-M05-004`, S32): one, or a block of a size one slide gives, goes where the roof
+ * Panels added by hand: one, or a block of a size one slide gives, goes where the roof
  * is tapped; a drawn area shows the panels it holds in glass, and one yes places them.
  */
 export function StudioPanelsAdd({

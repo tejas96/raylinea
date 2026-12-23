@@ -4,7 +4,7 @@ import { type BoardGroups, boardNow, boardsOf } from './wiring-boards';
 import { type BoxId, type CableNamed, cableNamed, cableNameOf, type StringId } from './wiring-ids';
 import { linesOf } from './wiring-lines';
 
-/** The cables a person bent (`T-M05-006`), each kept while what it serves is there. */
+/** The cables a person bent, each kept while what it serves is there. */
 
 /** What a cable may serve in a design, read once for all of them. */
 export interface CableEnds {

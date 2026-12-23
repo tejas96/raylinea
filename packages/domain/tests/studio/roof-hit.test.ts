@@ -8,7 +8,7 @@ import { box, designOf, FACTS, kindOf, roofOf, stairOn, TERRACE } from './roof-m
 import { shaped } from './roof-sheet-support';
 
 /**
- * A tap on the 3D model (`T-M05-002`, part e): the nearest thing the line of sight meets — a
+ * A tap on the 3D model: the nearest thing the line of sight meets — a
  * roof's top, a sloped face, a side (its wall, or its edge within reach) or a ridge.
  */
 const REACH_M = 0.3;

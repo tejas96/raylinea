@@ -159,7 +159,7 @@ function Pages(props: Ready) {
   );
 }
 
-/** The proposal document, read on the web (`SCR-M06-17`). */
+/** The proposal document, read on the web. */
 export function ProposalReader(props: ProposalReaderProps) {
   const { read, words } = props;
   if (read.kind === 'loading') {

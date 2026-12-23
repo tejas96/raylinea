@@ -19,7 +19,7 @@ import {
 import { bootHttp, type Http } from '../support/http';
 
 /**
- * Which push groups a person is offered, on the WIRE (`F6-15`; `SCR-M01-11` ruling 3): every
+ * Which push groups a person is offered, on the WIRE: every
  * billing type addresses only the EPC Owner, so a person without the preset is never shown the
  * group and the api refuses their write to it. The Owner's side is `preferences.test.ts`.
  */
@@ -40,7 +40,7 @@ const repFixture: Fixture = {
   devices: [repDevice],
 };
 
-describe.skipIf(skip)('the groups a person without the Owner preset is offered (F6-15)', () => {
+describe.skipIf(skip)('the groups a person without the Owner preset is offered', () => {
   let pools: ReturnType<typeof openPools>;
   let http: Http;
 

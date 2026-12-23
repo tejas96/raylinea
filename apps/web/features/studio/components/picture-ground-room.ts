@@ -4,7 +4,7 @@ import type { GroundBox } from '@raylinea/domain';
 import type { ClearGround } from './StudioCameraRig';
 
 /**
- * Where the sky picture lies whole (`T-M05-002a`): the ground the camera keeps to, and whether the
+ * Where the sky picture lies whole: the ground the camera keeps to, and whether the
  * roofs lie on the sharp centre's solid part.
  */
 

@@ -3,8 +3,7 @@ import type { ReactNode } from 'react';
 
 /**
  * `overridden` — a person replaced the derived default. `stale` — the derived default has moved on
- * since they did (`M05-72`'s *"changes appearance when the design has moved on"*, `MS10-13`'s
- * stale-field pair). `none` renders nothing.
+ * since they did (the *"changes appearance when the design has moved on"*). `none` renders nothing.
  */
 export type FieldOverrideState = 'none' | 'overridden' | 'stale';
 
@@ -14,7 +13,7 @@ export interface FieldOverrideSpec {
    * The figure the reset restores, as a display string — `"4.2 kWp"`, `"₹68,400"`.
    *
    * Under `overridden` that is the **superseded** derived default (rendered *"was 4.2 kWp"*).
-   * Under `stale` it is the **user's own** figure — the *"yours"* side of `MS10-13`'s pair, and
+   * Under `stale` it is the **user's own** figure — the *"yours"* side of the pair, and
    * what "Keep mine" keeps; the design's current figure is `newValue` in that state, never this.
    */
   autoValue?: ReactNode;
@@ -29,7 +28,7 @@ export interface FieldOverrideSpec {
   /** Named in the buttons' accessible labels, so a screen reader hears which field it restores. */
   fieldName?: TranslatedText;
   onReset?: () => void;
-  /** `MS10-13`'s one-tap "take the new value". Only rendered by `stale`. */
+  /** The one-tap "take the new value". Only rendered by `stale`. */
   onTake?: () => void;
   /** The word before the superseded value — replaces `words.was` for a screen's own word. */
   autoLabel?: TranslatedText;

@@ -19,7 +19,7 @@ import { RenewalService } from './renewal.service';
 /** How often the timers run: the longest a due state waits to be recorded. */
 const TIMERS_EVERY = '1 minute';
 
-/** `M12-43` — the reconcile's fixed product cadence. */
+/** The reconcile's fixed product cadence. */
 const RECONCILE_EVERY = '6 hours';
 
 /** How often the overage sweep runs: a period is reckoned within an hour of settling. */

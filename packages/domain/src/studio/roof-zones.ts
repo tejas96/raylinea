@@ -4,7 +4,7 @@ import { segmentsCross } from './roof-shape';
 import { inRing, type P2, toSegment } from './steel-maker-input';
 
 /**
- * Where the wind pulls hardest on a roof (`T-M05-005`): the strip of the market's own code along every edge of the roof's outline, and along the ridge of a
+ * Where the wind pulls hardest on a roof: the strip of the market's own code along every edge of the roof's outline, and along the ridge of a
  * two-sided roof, worked out from the roof's true size. Rail supports stand closer inside it, and the
  * screen says how many panels stand in it. India: IS 875 Part 3, Tables 6 and 7 — as wide as the wall
  * is high or 0.15 of the short side, the smaller.

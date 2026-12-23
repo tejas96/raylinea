@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { BILLING_STATES } from '../../src/commerce/states';
 import { isNonPaying } from '../../src/commerce/trial';
 
-describe('isNonPaying — the only two states a tenant reaches without paying (BM-03, BM-29)', () => {
+describe('isNonPaying — the only two states a tenant reaches without paying', () => {
   it.each([
     { state: 'trialing', nonPaying: true, why: 'the trial itself — no instrument at signup' },
     { state: 'expired', nonPaying: true, why: 'a trial that ran out, still never having paid' },
@@ -14,7 +14,7 @@ describe('isNonPaying — the only two states a tenant reaches without paying (B
     expect(isNonPaying(state)).toBe(nonPaying);
   });
 
-  it('leaves exactly two ways to hold the product without paying — no free tier (BM-03)', () => {
+  it('leaves exactly two ways to hold the product without paying — no free tier', () => {
     expect(BILLING_STATES.filter(isNonPaying)).toEqual(['trialing', 'expired']);
   });
 });

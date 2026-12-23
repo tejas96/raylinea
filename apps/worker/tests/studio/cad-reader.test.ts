@@ -8,7 +8,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { cadPlanActivities } from '../../src/modules/studio/studio.activities';
 
 /**
- * The CAD reader on our server (`T-M05-002d`): a DWG or a binary DXF read into the plan's lines and
+ * The CAD reader on our server: a DWG or a binary DXF read into the plan's lines and
  * PUT to the store. The store here is a plain HTTP server holding the plan and taking the PUT — it
  * stands for the object store, which signs both addresses.
  *

@@ -97,10 +97,10 @@ function SteelSaid({ bar, facts }: { bar: SteelBarView; facts: BarFacts }) {
 }
 
 /**
- * The Structure step at rest (`T-M05-005`, `M02`, `E13`): the steel in one line, its places, and one
+ * The Structure step at rest: the steel in one line, its places, and one
  * blue button. A phone puts the places in a second row with Undo first, under the thumb — always there,
  * off while there is nothing to take back; a laptop holds it all in one line, More opening over
- * its own button. A place shows once its screen is there: no control is dead (`F7-48`). A reader who
+ * its own button. A place shows once its screen is there: no control is dead. A reader who
  * may only look has no Undo and no blue button: nothing of theirs is changed or saved (`E09`, `E10`);
  * More then holds no orange count, since its notes wait on an editor to set them.
  */

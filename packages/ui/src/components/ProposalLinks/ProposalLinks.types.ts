@@ -15,7 +15,7 @@ export interface ProposalLinksWords {
   readonly line: (link: CustomerLink) => TranslatedText;
   /** Each act's spoken name, with the link's label — "Copy the link for Sunita". */
   readonly act: (act: ProposalLinkAct, label: string) => TranslatedText;
-  /** "The customer's page shows none of this…" (`F5-30`). */
+  /** "The customer's page shows none of this…". */
   readonly hint: TranslatedText;
   readonly noneTitle: TranslatedText;
   readonly noneLine: TranslatedText;
@@ -32,7 +32,7 @@ export interface ProposalLinksWords {
 }
 
 /**
- * **The deal's named links** (`SCR-M06-20`, `F5-30`): one card per link with its label, who it is
+ * **The deal's named links**: one card per link with its label, who it is
  * for, its state and its last open; a live link offers Copy, a new address and Turn off — which
  * asks once and then stops the link at once, with no way back — and a line says the customer's page
  * shows none of this.
@@ -79,7 +79,7 @@ export interface NewLinkDraft {
 }
 
 /**
- * **A named link for another person on the deal** (`F5-26`): who it is for, and the name of the
+ * **A named link for another person on the deal**: who it is for, and the name of the
  * link, which only the company sees; its address is copied once it is made.
  */
 export interface NewLinkSheetProps {

@@ -21,7 +21,7 @@ import type { PanelGround } from './use-panel-design';
 import { type LayoutWanted, layoutWanted, usePanelLayouts } from './use-panel-layouts';
 
 /**
- * Rail-less on upright panels (`T-M05-005`, `R19`): before its one yes, what turning the panels does,
+ * Rail-less on upright panels: before its one yes, what turning the panels does,
  * worked out by the Panels step's own layout in its worker — the rows of the line laid again the other
  * way, as many panels as stand now where they fit. The yes lays that layout with the Panels step's own
  * edit, one Undo; nothing turns before it.

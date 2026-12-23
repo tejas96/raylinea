@@ -2,7 +2,7 @@ import { type DxfPair, dxfPairsOfBinary, dxfPairsOfText } from './dxf-pairs';
 import type { CadBlock, CadDrawing, CadEntity, CadPoint, CadVertex } from './plan-lines';
 
 /**
- * A DXF read into domain's CAD shapes (`T-M05-002d`), text or binary. It reads what a plan's lines
+ * A DXF read into domain's CAD shapes, text or binary. It reads what a plan's lines
  * need — lines, polylines, arcs, circles, ellipses and placed blocks — and the drawing's
  * `$INSUNITS`; text, hatches and dimensions draw no plan line and are passed over. The device reads
  * a text DXF with it, our server a binary one.

@@ -17,7 +17,7 @@ import { frameNameOf } from './steel-frame-name';
 import { speed } from './weather-units';
 
 /**
- * More → *For the engineer* (`T-M05-005`, `E25`): the list to check, in groups — the checker's marks
+ * More → *For the engineer*: the list to check, in groups — the checker's marks
  * first, orange on the steel while it is open — each line a fact and
  * where it comes from, and a tap on it flies to its place. It says nothing is safe or enough; who signs,
  * and printing or sending the papers, are the Result step's (every print and export lives there), so

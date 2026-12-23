@@ -16,7 +16,7 @@ function fieldsOf(headers: readonly string[]) {
   return guessColumns(headers).map((guess) => guess.field);
 }
 
-describe('guessColumns — headers in any launch language (§M01.4 localisation notes)', () => {
+describe('guessColumns — headers in any launch language', () => {
   const english = ['Brand', 'Model No.', 'Rate (₹)', 'Wattage (Wp)', 'Warranty Years', 'Category'];
   const hindi = ['ब्रांड', 'मॉडल नंबर', 'कीमत', 'वॉट', 'वारंटी', 'प्रकार'];
   const marathi = ['ब्रँड', 'मॉडेल क्रमांक', 'किंमत', 'वॅट', 'हमी', 'प्रकार'];

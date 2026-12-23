@@ -22,7 +22,7 @@ const documentOf = (roofs: Roof[], pictureScale = 1): StudioDocument => ({
   pictureScale,
 });
 
-describe('how far a length can be trusted (F8-01)', () => {
+describe('how far a length can be trusted', () => {
   it.each([
     // trust, traced on, the scale's tier → the edge's tier
     ['traced', 'sky', null, 'derived'],

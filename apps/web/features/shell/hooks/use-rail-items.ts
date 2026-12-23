@@ -33,8 +33,8 @@ interface RailItems {
 }
 
 /**
- * The shell's navigation, named, drawn and routed from `useShell()`'s slots: on the phone the pill
- * (`SCR-SHELL-01`'s order); on the desktop the sidebar: the work only, and More as *Settings* at its
+ * The shell's navigation, named, drawn and routed from `useShell()`'s slots: on the phone the pill;
+ * on the desktop the sidebar: the work only, and More as *Settings* at its
  * foot, whose pages carry their own side list. A list whose module has not landed carries *Soon*.
  */
 export function useRailItems(
@@ -47,7 +47,7 @@ export function useRailItems(
   // A press lights its item at once; the page it opens is loaded before the press.
   const pathname = useShownPath();
   const destinations = shell.destinations ?? [];
-  // The sidebar has room for every list a slot's grant reads; the pill keeps `F7-48`'s two.
+  // The sidebar has room for every list a slot's grant reads; the pill keeps the two.
   const sidebarLists: readonly StandingDestination[] = [
     ...destinations.filter((d) => d === 'home'),
     ...sidebar.lists(destinations),

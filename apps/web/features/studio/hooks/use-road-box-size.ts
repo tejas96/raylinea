@@ -19,7 +19,7 @@ const KEY = 'hg.studio.road-box';
 let held: Record<string, Asked> = {};
 
 /**
- * The road view's small boxes a person sizes (`T-M05-002`, part i) — the street photo beside the
+ * The road view's small boxes a person sizes — the street photo beside the
  * design (a desktop's panel, a phone's foot box) and the design small on the big photo — and which
  * way a drag of the grip grows each: the grip stands on the corner away from where the box is held.
  * A phone's foot box is as wide as the screen: only its height changes.

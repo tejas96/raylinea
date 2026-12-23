@@ -22,15 +22,15 @@ import { LEADS_PATH, mergePath, referralPath } from '../constants';
 /** The web's own moves off Lead Detail: the router, the dialler, the clipboard and the file chooser. */
 export interface LeadDetailMoves {
   toLeads(): void;
-  /** Quick add with this customer as the referrer (`M02-16`). */
+  /** Quick add with this customer as the referrer. */
   addReferral(leadId: string): void;
-  /** Customer merge with this customer as the survivor, and the other record when known (`M02-63`). */
+  /** Customer merge with this customer as the survivor, and the other record when known. */
   merge(survivorId: string, loserId?: string): void;
   /** Hands the number to the device's dialler — a `tel:` link opened. */
   dial(phoneE164: string): void;
-  /** Copies the text, then says so: the person pastes it in their own app (`M02-33`). */
+  /** Copies the text, then says so: the person pastes it in their own app. */
   copy(text: string, copied: () => void): void;
-  /** The project *Mark won* started (`M07-62`). */
+  /** The project *Mark won* started. */
   openProject(projectId: string | null): void;
   /** The browser's own chooser for a file to add — or the pick that came back undone, sent again. */
   addFile(): void;

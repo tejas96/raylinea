@@ -5,7 +5,7 @@ import { resolvedColour } from '../support/token';
 import { type PickStage, StagePicker } from './Timeline.story';
 
 /**
- * Design-system change 17 (`SCR-M01-20`'s stage picker): with `onChange` the timeline is a radio
+ * Design-system change 17: with `onChange` the timeline is a radio
  * group over its steps, named by `label`, one step in the tab order, the arrow keys moving AND
  * choosing; a stage a project may skip takes the warning node. Without `onChange` it is the
  * sequence it always was, and draws no radio.

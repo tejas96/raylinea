@@ -22,7 +22,7 @@ import { ImportSheet } from './ImportSheet';
 import { ItemsSheets } from './ItemsSheets';
 
 /**
- * The Items panel on the phone (`SCR-M01-15`): the resolved catalog as cards that load as the
+ * The Items panel on the phone: the resolved catalog as cards that load as the
  * person scrolls, its search and filters, and every row act. The phone's list grows where the
  * web's pages; everything else — the reads, the acts, the words — is `useCatalogItemsPanel`'s and
  * `catalogItemsViewOf`'s, the web's too.

@@ -12,7 +12,7 @@ const AREAS: readonly AdministrativeArea[] = [
   },
 ];
 
-describe('locateArea — the district’s point, else its region’s, else none (T-M06-033)', () => {
+describe('locateArea — the district’s point, else its region’s, else none', () => {
   it.each([
     ['a district the pack holds', { area: 'IN-MH', district: 'Pune' }, PUNE, 'district'],
     [

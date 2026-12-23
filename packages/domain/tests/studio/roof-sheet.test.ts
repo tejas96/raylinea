@@ -21,7 +21,7 @@ const design: StudioDocument = { ...EMPTY_STUDIO_DOCUMENT, roofs: [LOW, TALL, BL
 const FLOORS = { plinthHeightM: 0.45, storeyHeightM: 3 };
 const HOUSE = { min: 2, max: 20, step: 0.1 };
 
-describe('a roof sheet shows its area and height (T-M05-002)', () => {
+describe('a roof sheet shows its area and height', () => {
   it.each([
     // roof, in hand → metres, tier
     [0, null, 3, 'assumed'],
@@ -88,7 +88,7 @@ describe('a hole’s sheet has no height, and the camera looks at the top of wha
   });
 });
 
-describe('Edit outline in 2D picks the roof and says its height (T-M05-002)', () => {
+describe('Edit outline in 2D picks the roof and says its height', () => {
   it('idle picks it; any other state ignores it', () => {
     const { state } = run([{ kind: 'pick_roof', roof: 1, metres: 9 }], design);
     expect(state).toEqual({
@@ -101,7 +101,7 @@ describe('Edit outline in 2D picks the roof and says its height (T-M05-002)', ()
   });
 });
 
-describe('a height kept: nothing, a change, or why not (T-M05-002)', () => {
+describe('a height kept: nothing, a change, or why not', () => {
   it.each([
     // in hand, typed → kept as
     [null, false, null],
@@ -131,7 +131,7 @@ describe('sameRoofHeight: one rule for "the same height", to the centimetre', ()
   });
 });
 
-describe('a step of the height stays on the slider’s track (T-M05-002)', () => {
+describe('a step of the height stays on the slider’s track', () => {
   it.each([
     // from, by → to
     [3, 1, 3.1],
@@ -146,7 +146,7 @@ describe('a step of the height stays on the slider’s track (T-M05-002)', () =>
   });
 });
 
-describe('a 30 m roof gets a slider that reaches it (T-M05-002)', () => {
+describe('a 30 m roof gets a slider that reaches it', () => {
   it('its slider runs to the floor two above it, and its height is on the track', () => {
     const sheet = roofSheetOf(design, 2, 3, null, FLOORS);
     expect(sheet?.slide.max).toBe(36.5);
@@ -158,7 +158,7 @@ describe('a 30 m roof gets a slider that reaches it (T-M05-002)', () => {
   });
 });
 
-describe('a height past the slider’s ends is typed, and the switch says so (T-M05-002)', () => {
+describe('a height past the slider’s ends is typed, and the switch says so', () => {
   it.each([
     // in hand → outside the slider
     [9, false],

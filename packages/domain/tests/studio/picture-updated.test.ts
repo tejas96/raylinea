@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { type PictureStamp, pictureUpdatedOver } from '../../src/studio/document';
 
 /**
- * "Picture updated · check the outline" (`T-M05-002d`, board 5.1): the picture the roofs were drawn
+ * "Picture updated · check the outline": the picture the roofs were drawn
  * on is newer now — the sky picture for roofs drawn on it, your own for roofs drawn on yours.
  */
 const sky = (takenOn: string | null): PictureStamp => ({ source: 'google', takenOn });

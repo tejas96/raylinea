@@ -32,10 +32,10 @@ const skip = skipWithoutHarness(
 );
 
 const MINUTE = 60;
-/** The trial's voice cap (`BM-41`) and the minute that reaches 80% of it. */
+/** The trial's voice cap and the minute that reaches 80% of it. */
 const TRIAL_VOICE_CAP = 15;
 const TRIAL_EIGHTY = 12;
-/** Pro's bundle, then ₹6 a minute (`BM-41`), and the minute that reaches 80% of it. */
+/** Pro's bundle, then ₹6 a minute, and the minute that reaches 80% of it. */
 const PRO_BUNDLE = 400;
 const PRO_EIGHTY = 320;
 /** Ten minutes and a half past Pro's bundle: ten billed minutes at ₹6. */
@@ -61,7 +61,7 @@ const SECOND_PART = 5;
 const PAST_TRIAL_CAP = 20;
 const A_FEW_MINUTES = 3;
 
-describe.skipIf(skip)('GET /billing/usage and /billing/usage/signals (SCR-M12-04, M12-34)', () => {
+describe.skipIf(skip)('GET /billing/usage and /billing/usage/signals', () => {
   let bench: Bench;
   let usage: UsageBench;
 

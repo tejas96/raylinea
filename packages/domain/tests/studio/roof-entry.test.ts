@@ -10,7 +10,7 @@ import {
 import { edgeLengths } from '../../src/studio/roof-shape';
 import { CLOSE, drawn, p, run } from './roof-step-run';
 
-describe('the length slider: the picture’s length ± 30 %, in 5 cm or 1 inch steps (T-M05-002)', () => {
+describe('the length slider: the picture’s length ± 30 %, in 5 cm or 1 inch steps', () => {
   it.each([
     // traced metres, system → min, max, step
     [7.8, 'metric', 5.45, 10.15, 0.05],
@@ -28,7 +28,7 @@ describe('the length slider: the picture’s length ± 30 %, in 5 cm or 1 inch s
   });
 });
 
-describe('a length opened and left as it was changes nothing (T-M05-002)', () => {
+describe('a length opened and left as it was changes nothing', () => {
   // 8 m reads 26 ft 3 in, which is 8.001 m: the rounding alone must not move the roof — a roof
   // flush against another would be refused before the person did anything.
   it.each(['imperial', 'metric'] as const)('%s: the edge keeps its exact length', (system) => {
@@ -42,7 +42,7 @@ describe('a length opened and left as it was changes nothing (T-M05-002)', () =>
   });
 });
 
-describe('m or ft alone moves nothing (T-M05-002)', () => {
+describe('m or ft alone moves nothing', () => {
   // 13.3812 m reads 43 ft 11 in, which is 13.386 m, which reads 13.39 m: switching units must not
   // carry the rounding of one unit into the other.
   const odd = run([
@@ -64,7 +64,7 @@ describe('m or ft alone moves nothing (T-M05-002)', () => {
 
 const box = (main: string, inches = '') => ({ main, inches, measured: false });
 
-describe('a box reads what a person in the market types (T-M05-002)', () => {
+describe('a box reads what a person in the market types', () => {
   it.each([
     // typed, system → metres, or null when refused
     ['13,2', 'metric', 13.2],

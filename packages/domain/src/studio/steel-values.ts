@@ -11,7 +11,7 @@ import {
 import type { ValueSource } from './roof-parts';
 
 /**
- * What a reader takes of a design's steel (`T-M05-005`): how many of each list, and the lowest and
+ * What a reader takes of a design's steel: how many of each list, and the lowest and
  * highest of each number. A studio that writes steel may stop earlier; none may go past them, because
  * the save would be refused. A range a market's pack bounds too lives with the pack's facts
  * (`format/steel-ranges.ts`), so the two never part; it is read from here like the rest.

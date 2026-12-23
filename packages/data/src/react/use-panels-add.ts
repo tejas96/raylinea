@@ -29,7 +29,7 @@ import { areaRing } from './panels-safety-near';
 import { type LayoutRead, type LayoutWanted, layoutWanted } from './use-panel-layouts';
 
 /**
- * Panels added by hand (`T-M05-004`, S32): one or a block goes where a tap asks, beside the rows that
+ * Panels added by hand: one or a block goes where a tap asks, beside the rows that
  * stand; a drawn area shows the panels it holds in glass, and one yes places them.
  */
 

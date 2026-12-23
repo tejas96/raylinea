@@ -9,7 +9,7 @@ import type { RoofStepState } from '../../src/studio/roof-step-state';
 import { box, roofOf } from './roof-meet-support';
 
 /**
- * Guides as drawn (`T-M05-002`, part e): each a straight line right across the map; only the
+ * Guides as drawn: each a straight line right across the map; only the
  * nearest faint line shows; and the pen's cross drops an arm a held guide already draws.
  */
 

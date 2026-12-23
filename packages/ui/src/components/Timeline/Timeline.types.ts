@@ -24,7 +24,7 @@ export interface TimelineItem {
   /**
    * Who did it — renders with a small person glyph. **A free string, and that is the limit of what
    * this component claims:** it cannot distinguish a person from the agent, the system or the
-   * customer, which `M07-03` requires of an activity log. An entry whose actor is not a person
+   * customer, which the rule requires of an activity log. An entry whose actor is not a person
    * belongs in `ActivityStream`, where the actor **class** is structural.
    */
   actor?: string;
@@ -68,8 +68,8 @@ export interface TimelineFrameProps {
   unavailableTitle?: TranslatedText;
   unavailableMessage?: TranslatedText;
   /**
-   * **Pick mode** — with `onChange` the timeline is a radio group over its steps (`SCR-M01-20`'s
-   * stage picker): `value` is the chosen item's `id`, `label` names the group. Each step shows its
+   * **Pick mode** — with `onChange` the timeline is a radio group over its steps:
+   * `value` is the chosen item's `id`, `label` names the group. Each step shows its
    * `icon`, name, `description`, `marks` and `content`; the chosen one is tinted with a filled node
    * and a check at the row's end. The rail stays neutral. Arrow keys move and choose; one step is
    * tabbable. An item without an `id` cannot be chosen.

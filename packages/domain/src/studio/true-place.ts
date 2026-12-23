@@ -18,8 +18,8 @@ import { withRiders } from './roof-riders';
 import { sameCorners } from './roof-scene-motion';
 
 /**
- * Whose a roof's straight-down place is, and the system's place on the scan (`T-M05-002`, M2, R1,
- * B2): on a sure fit the system sets the straight-down place as a system value, never a person's;
+ * Whose a roof's straight-down place is, and the system's place on the scan:
+ * on a sure fit the system sets the straight-down place as a system value, never a person's;
  * a person's whole move of it makes it theirs. Every person's change keeps each roof's place on the
  * other pictures (`historyWithPlacesKept`).
  */
@@ -70,8 +70,8 @@ export function historyWithPlacesKept(
 }
 
 /**
- * A person's edit that moved a roof's straight-down place whole makes that place the person's
- * (`T-M05-002`, R1): the system never moves it again. A reshape, or a move on another picture that
+ * A person's edit that moved a roof's straight-down place whole makes that place the person's:
+ * the system never moves it again. A reshape, or a move on another picture that
  * leaves the straight-down place, changes nothing of whose it is.
  */
 function truePlacesTaken(before: StudioDocument, after: StudioDocument): StudioDocument {
@@ -110,7 +110,7 @@ export function truePlaceStepsOf(
 
 /**
  * The design with each sure fit's roofs moved to their place on the scan, on the straight-down
- * picture alone (`T-M05-002`, M2): a roof whose straight-down place is a person's is left, the
+ * picture alone: a roof whose straight-down place is a person's is left, the
  * picture shown stays, and the place on every other picture is kept. Each roof moved is recorded as
  * the system's.
  */
@@ -122,7 +122,7 @@ function withTruePlaces(document: StudioDocument, moves: readonly TruePlaceMove[
 }
 
 /**
- * The system's places through the history (`T-M05-002`, B2): set as the system sets heights
+ * The system's places through the history: set as the system sets heights
  * (`historyWithSiteHeights`) — not a person's edit, not an Undo step. Each state whose roof stands
  * at the straight-down place the fits were worked at takes the move, so Undo never takes it back;
  * a state with the roof elsewhere keeps its own. The history comes back as it was when nothing
@@ -160,7 +160,7 @@ export function historyWithTruePlaces(
 }
 
 /**
- * Whose a roof's straight-down place is (`T-M05-002`, M2): as the design records it; on a design
+ * Whose a roof's straight-down place is: as the design records it; on a design
  * from before the record, a roof with no shift of its own on any picture is the system's, and one
  * a person moved on a picture is the person's.
  */
@@ -177,7 +177,7 @@ export function truePlaceByOf(document: StudioDocument, roofId: string): ValueSe
 
 /**
  * The design with roofs moved whole at their straight-down places to where `there` holds them, by
- * id, every other picture's place kept (`T-M05-002`, M3): LiDAR moves the straight-down place alone,
+ * id, every other picture's place kept: LiDAR moves the straight-down place alone,
  * whichever picture shows, and a place a person moves is theirs.
  */
 export function truePlacesMoved(document: StudioDocument, there: readonly Roof[]): StudioDocument {
@@ -218,7 +218,7 @@ function movedOn(
 }
 
 /**
- * Back to automatic (`T-M05-002`, M9): the roofs' straight-down places are the system's again; the
+ * Back to automatic: the roofs' straight-down places are the system's again; the
  * next fits put them on the scan, as a system value.
  */
 export function truePlacesGivenBack(

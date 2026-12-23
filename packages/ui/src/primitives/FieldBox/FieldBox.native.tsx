@@ -62,8 +62,7 @@ export function fieldBoxText(disabled: boolean): TextStyle | undefined {
   return disabled ? DISABLED_TEXT : undefined;
 }
 
-/* One edge, so one colour, as on the web: focus wins while the caret is in, even in error (F7-24:
-   focus is never removed); the error's words stay under the field and the red edge returns on blur. */
+/* One edge, so one colour, as on the web: focus wins while the caret is in, even in error (focus is never removed); the error's words stay under the field and the red edge returns on blur. */
 function edgeColor(focused: boolean, tone: FieldBoxTone, disabled: boolean): ThemeColor {
   if (focused) {
     return colors.accent;

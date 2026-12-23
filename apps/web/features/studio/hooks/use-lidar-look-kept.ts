@@ -16,7 +16,7 @@ const kept = (): LidarLook | null => {
 };
 
 /**
- * The device remembers LiDAR's last look (`T-M05-002`, R2): Photo is the first look; once a person
+ * The device remembers LiDAR's last look: Photo is the first look; once a person
  * picks Heights or Sunlight, the next opening on this device starts there. The platform's own
  * storage, so the phone's studio, which is this web studio in a web view, keeps it too. A page from
  * before Sunlight was a look reads a kept "sunlight" as nothing, and opens on Photo.

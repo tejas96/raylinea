@@ -3,7 +3,7 @@ import type { ApiClient } from '../client/client';
 import { bodyAt } from '../errors/errors';
 
 /**
- * Customer merge (`M02-59`…`M02-63`): what a merge of two would ask and move — or why it cannot
+ * Customer merge: what a merge of two would ask and move — or why it cannot
  * run — and the merge itself, one transaction that cannot be undone.
  */
 export interface CustomerMergeRepository {

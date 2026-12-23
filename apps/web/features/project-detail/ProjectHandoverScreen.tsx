@@ -16,7 +16,7 @@ import { useProjectMoves } from './hooks/use-project-moves';
 import './project-detail.css';
 
 /**
- * The handover on the web (`SCR-M08-06`): the project manager at a desk finishing a job — they came
+ * The handover on the web: the project manager at a desk finishing a job — they came
  * to see that nothing waits, hand over, download the pack, copy the ready message into their own
  * app, and ask for a referral while the customer is happy. Its ✕ leaves for the project. What is
  * read and sent is `useHandover`'s and `useProjectScreen`'s, the phone's too; the web's own parts

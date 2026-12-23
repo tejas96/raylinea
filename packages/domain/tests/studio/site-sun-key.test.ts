@@ -7,7 +7,7 @@ import {
 } from '../../src/studio/site-sun-shown';
 
 /**
- * The Sunlight key (`T-M05-002`, the LiDAR board, L5, L21): its high end is the place's full sun;
+ * The Sunlight key (the LiDAR board, L5, L21): its high end is the place's full sun;
  * its low end leaves out the lowest twentieth of the roof cells, rounded down to the whole per cent,
  * as the Heights key leaves out a pit. It shows only once every roof cell is in, so it never moves
  * while the cells come.

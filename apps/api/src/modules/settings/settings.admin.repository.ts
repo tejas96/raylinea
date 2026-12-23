@@ -27,11 +27,10 @@ import { withKwp } from './settings.repository';
 /** Any transaction, on either pool: the seed rides the one that creates the tenant. */
 
 /**
- * What a company has before its owner has touched a setting (`M01-28`, `M01-54`): the setup
+ * What a company has before its owner has touched a setting: the setup
  * corridor at its first step, an empty profile, the three contact role labels every company starts
- * with (`M02-34`, stored by key — their words are catalog copy), and the two standard splits with
- * the first as the default — in the words of the person creating the company, whose they now are
- * (`F3-10`).
+ * with (stored by key — their words are catalog copy), and the two standard splits with
+ * the first as the default — in the words of the person creating the company, whose they now are.
  * Written INSIDE the tenant-creation transaction on the admin path, so a company is never observed
  * without them; every row lands once — the unique keys refuse a second seed, and the splits are
  * skipped where a template already exists.
@@ -95,7 +94,7 @@ export async function seedTenantSettings(
   }
 }
 
-/** The profile as stored (`M01-31`): the company facts on `tenant`, the rest on its own row. */
+/** The profile as stored: the company facts on `tenant`, the rest on its own row. */
 export interface StoredProfile {
   readonly companyName: string;
   readonly city: string;
@@ -128,10 +127,10 @@ function kept<Fact>(sent: Fact | null | undefined, stored: Fact | null | undefin
 
 /**
  * The one settings write that touches the tenant registry: `tenant` is ARMED, readable to its
- * own session and written on the admin path alone (`T-M01-025`), so the whole profile save —
+ * own session and written on the admin path alone, so the whole profile save —
  * the company facts by id, the profile row, the entry — is one transaction here, never split
  * across the two pools where half could land. The profile as stored, sent again, writes and
- * records nothing (`F4-07`).
+ * records nothing.
  */
 @Injectable()
 export class SettingsAdminRepository {

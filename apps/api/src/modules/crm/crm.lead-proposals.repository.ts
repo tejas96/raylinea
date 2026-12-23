@@ -31,7 +31,7 @@ export interface ProposalsLead {
 }
 
 /**
- * The lead's proposals section (`M06-02`, `M06-25`, `M06-58`): its proposals newest first, each
+ * The lead's proposals section: its proposals newest first, each
  * with where it stands and — for a draft — how many of the eleven steps are complete; whether the
  * reader may start or withdraw one; and the live proposal another lead of the same customer holds.
  */
@@ -78,7 +78,7 @@ export async function leadProposalsOf(
       .map((row) => ({
         id: row.id,
         number: row.number === null ? null : proposalNumberOf(row.number),
-        // The version whose price the row shows: the one on the customer's link (`M06-45`).
+        // The version whose price the row shows: the one on the customer's link.
         version: row.versionOnLink,
         standing: proposalStandingOf({
           status: row.status,
@@ -105,7 +105,7 @@ export async function leadProposalsOf(
   };
 }
 
-/** Whether the lead's deal was won: its project exists (`M07-62`). */
+/** Whether the lead's deal was won: its project exists. */
 async function isWon(tx: DbTransaction, tenantId: string, leadId: string): Promise<boolean> {
   const [made] = await tx
     .select({ id: project.id })
@@ -115,7 +115,7 @@ async function isWon(tx: DbTransaction, tenantId: string, leadId: string): Promi
   return made !== undefined;
 }
 
-/** A proposal on a link that ANOTHER lead of this customer holds (`M06-58`, `T-M06-025`). */
+/** A proposal on a link that ANOTHER lead of this customer holds. */
 export async function siblingOf(
   tx: DbTransaction,
   tenantId: string,
@@ -144,7 +144,7 @@ export async function siblingOf(
 }
 
 /**
- * A lead marked lost, disqualified or junk takes its proposals off the customer's link (`M06-45`):
+ * A lead marked lost, disqualified or junk takes its proposals off the customer's link:
  * each one a link served reads withdrawn — its link then shows the no-longer-active page with a
  * person to call — and says so on the timeline. A draft stays a draft: no link was minted for it.
  */

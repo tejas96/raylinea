@@ -61,9 +61,9 @@ export interface Company {
 export interface Person {
   readonly userId: string;
   readonly name: string;
-  /** The login identity, unique globally (`M01-18`); an invite is keyed to one of these. */
+  /** The login identity, unique globally; an invite is keyed to one of these. */
   readonly phoneE164: string;
-  /** The Google login linked to the account (`M01-02`), when the proof needs one. */
+  /** The Google login linked to the account, when the proof needs one. */
   readonly googleSubject?: string;
 }
 

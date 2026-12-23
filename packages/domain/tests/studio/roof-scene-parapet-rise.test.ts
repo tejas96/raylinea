@@ -5,7 +5,7 @@ import { designOf, FACTS, TERRACE } from './roof-meet-support';
 import { shaped } from './roof-sheet-support';
 
 /**
- * A parapet on a sloped roof stands on the face at its edge (`T-M05-002`, part e, E101): along a
+ * A parapet on a sloped roof stands on the face at its edge: along a
  * gable end it climbs to the ridge, along a shed's high side it sits at the high edge; on a flat
  * roof it stands level.
  */

@@ -19,9 +19,9 @@ export interface TeamDockWords {
 export type TeamDockLayout = 'faces' | 'tiles';
 
 /**
- * **The team, docked under the lead** (`SCR-M02-02`, `M02-28`): each person who may hold a lead as
+ * **The team, docked under the lead**: each person who may hold a lead as
  * a face with a ring of their load against the busiest, their open and overdue counts — one tap
- * gives the lead, no confirm. Who is listed is the server's (a deactivated member never is, `M02-28`);
+ * gives the lead, no confirm. Who is listed is the server's (a deactivated member never is);
  * when not every face fits, the last face opens the whole team in `AssignPicker`.
  */
 export interface TeamDockProps {

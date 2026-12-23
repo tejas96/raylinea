@@ -6,7 +6,7 @@ import { PROPOSAL } from './proposals-fixtures';
 import { provided, sell } from './proposals-origin';
 
 /**
- * A version's PDF opens because a tap asked for it, once per tap (`M06-51`), through the real client:
+ * A version's PDF opens because a tap asked for it, once per tap, through the real client:
  * the read is asked again when the screen comes back to the front and answers a newly signed
  * address, and that new address alone opens nothing — the builder's Ready opened the PDF over and
  * over each time the person came back from it.

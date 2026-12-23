@@ -79,7 +79,7 @@ interface CardRow {
 }
 
 /**
- * The board and the closed list (`SCR-M08-01`). The board reads every live project the reader
+ * The board and the closed list. The board reads every live project the reader
  * reaches with four bounded queries — the projects, then their open waits, checklist states and
  * tick counts by id — so it never reads one project at a time.
  */

@@ -17,7 +17,7 @@ import { anyRoof, faceOf, NORTH, NORTH_HALF, ROOF, SOUTH_HALF } from './roof-han
 import { box, designOf, FACTS, p } from './roof-meet-support';
 
 /**
- * Any shape's faces drawn by hand (`T-M05-002`, part e, E082, board 5.10): a face drawn with the
+ * Any shape's faces drawn by hand: a face drawn with the
  * roof's own drawing tool closes onto its roof with the roof's slope and a low side the studio
  * picks; the next face starts at once; once the faces cover the roof it stands in them. The magnet
  * pulls a face's corners to the outline and the faces drawn before; a face may not leave its roof

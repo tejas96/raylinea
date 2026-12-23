@@ -66,7 +66,7 @@ describe('frameKindOf — the order a fact wins', () => {
   });
 });
 
-describe('loginFrame — no answer is told from a refusal, and offers the same ways (F8-36)', () => {
+describe('loginFrame — no answer is told from a refusal, and offers the same ways', () => {
   it.each<[FrameKind, Partial<LoginState>, Partial<LoginState>]>([
     ['auth-unreached', { verify: 'unreached' }, { verify: 'failed' }],
     ['request-unreached', { request: 'unreached' }, { request: 'failed' }],
@@ -109,7 +109,7 @@ describe('loginFrame — what each frame offers', () => {
     });
   });
 
-  it('the locked frame carries the Google control (M01-04: the lock is SMS only; its sentence is sign-in-google.test.ts)', () => {
+  it('the locked frame carries the Google control (the lock is SMS only; its sentence is sign-in-google.test.ts)', () => {
     expect(signInFrame(otp({ request: 'locked' })).google).toBe('continue');
   });
 

@@ -12,7 +12,7 @@ import { LoadingBars } from '../LoadingBars/LoadingBars';
 import { PhotoField } from '../PhotoField/PhotoField';
 import type { FirstRunProfileProps, FirstRunProfileWords } from './FirstRunProfile.types';
 
-/* The board's `iconCircle`: each reason's mark in a 40 circle (`SCR-M01-09` d-normal). */
+/* The board's `iconCircle`: each reason's mark in a 40 circle. */
 const REASON_CIRCLE = 40;
 const REASON_GLYPHS = ['user', 'camera', 'pencil'] as const;
 

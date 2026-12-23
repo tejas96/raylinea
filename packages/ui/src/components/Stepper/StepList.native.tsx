@@ -11,7 +11,7 @@ interface NativeStepListProps extends StepListProps {
 
 /**
  * The step list itself — put it in a `Sheet` opened by `variant="indicator"`, which is the mobile
- * half of M05-03. Same reachability rule as `Stepper`; rows are 52dp.
+ * half. Same reachability rule as `Stepper`; rows are 52dp.
  */
 export function StepList({
   words,

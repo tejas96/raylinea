@@ -3,7 +3,7 @@ import type { PaymentTermsWords } from '@raylinea/i18n';
 import { Button, Modal, SheetActions } from '@raylinea/ui';
 
 /**
- * *Archive {name}?* (`SCR-M01-20` m20-n9): asks before the template leaves new proposals. Keeping
+ * *Archive {name}?*: asks before the template leaves new proposals. Keeping
  * it is the safe answer, so ✕ keeps it too; nothing is deleted either way.
  */
 export function TermsArchiveConfirm({

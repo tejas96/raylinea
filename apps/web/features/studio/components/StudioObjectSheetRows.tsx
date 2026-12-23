@@ -71,9 +71,9 @@ export function ShapeLine({
 }
 
 /**
- * The picked thing's Turn row in its sheet (`T-M05-003`; owner 2026-12-05: a thing can be turned,
+ * The picked thing's Turn row in its sheet (owner 2026-12-05: a thing can be turned,
  * as Reslink's Size sheet turns it): its turn from north, the slider shown with − and +, and the
- * switch to type it, as each number of the sheet is (`T-M05-002` *Values*). A slide is held and
+ * switch to type it, as each number of the sheet is. A slide is held and
  * kept once, one Undo step.
  */
 

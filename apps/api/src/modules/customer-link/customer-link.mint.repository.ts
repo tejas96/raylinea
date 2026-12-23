@@ -8,10 +8,10 @@ import { recordActivity } from '../crm/crm.public';
 import { linkTokenHash, linkTokenSecret } from './internal/link-secret';
 
 /*
- * How a link and its addresses come to exist (`F5-20`, `F5-22`, `F5-26`), each on the CALLER's
+ * How a link and its addresses come to exist, each on the CALLER's
  * transaction: a share mints the customer's own link where none is live, a person names another for a second
- * contact, and a re-mint adds an address. Every mint is audited and joins the lead's timeline
- * (`F5-31`); the store holds a token's hash, never its secret (`F5-75`).
+ * contact, and a re-mint adds an address. Every mint is audited and joins the lead's timeline;
+ * the store holds a token's hash, never its secret.
  */
 
 /** Who acted, and when the server applied it. */
@@ -67,7 +67,7 @@ export async function liveTokenOf(
   return token?.id ?? null;
 }
 
-/** What a link act writes beside its own row: the audit entry and the timeline entry (`F5-31`). */
+/** What a link act writes beside its own row: the audit entry and the timeline entry. */
 export async function recordLinkChange(
   tx: DbTransaction,
   lead: LinkedLead,
@@ -99,7 +99,7 @@ export async function recordLinkChange(
   });
 }
 
-/** One named link with its first address (`F5-26`). Answers the link's and the token's ids. */
+/** One named link with its first address. Answers the link's and the token's ids. */
 export async function mintLink(
   tx: DbTransaction,
   lead: LinkedLead,
@@ -156,7 +156,7 @@ export async function customersLinkOf(
 }
 
 /**
- * A share's mint (`F5-20`): the customer's own link, named for them — a lead that holds a live one
+ * A share's mint: the customer's own link, named for them — a lead that holds a live one
  * keeps it, so a later share mints nothing until that one is revoked.
  */
 export async function mintForCustomer(

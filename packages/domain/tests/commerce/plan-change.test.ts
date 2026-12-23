@@ -22,7 +22,7 @@ describe('planChangeKindOf — what a live paid plan becomes', () => {
   });
 });
 
-describe('tierStepOf — the ladder is the order of capacity (BM-11, BM-12)', () => {
+describe('tierStepOf — the ladder is the order of capacity', () => {
   it.each([
     ['starter', 'growth', 'higher'],
     ['pro', 'growth', 'lower'],
@@ -43,7 +43,7 @@ describe('tierStepOf — the ladder is the order of capacity (BM-11, BM-12)', ()
   });
 });
 
-describe('activeProjectsBlock — a downgrade below the projects already live (M08-07, M12-49)', () => {
+describe('activeProjectsBlock — a downgrade below the projects already live', () => {
   it.each([
     { live: 10, limit: 10, block: null },
     { live: 11, limit: 10, block: { used: 11, limit: 10 } },

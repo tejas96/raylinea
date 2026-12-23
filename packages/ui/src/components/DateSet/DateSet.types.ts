@@ -6,7 +6,7 @@ import type {
 } from '../ComplianceFloor/ComplianceFloor.types';
 import type { CalendarWords, ISODate, MarketFormat } from '../DatePicker/DatePicker.types';
 
-/** Where the date came from. **Data, not a display choice** — `F1-48` supplies the pack half. */
+/** Where the date came from. **Data, not a display choice** — the rule supplies the pack half. */
 export type DateOrigin = 'pack' | 'tenant';
 
 export interface DateSetEntry {
@@ -56,7 +56,7 @@ export interface DateSetForm {
 
 export interface DateSetProps {
   entries: DateSetEntry[];
-  /** A date was added. Only ever a tenant addition — `M07-12` permits extra holidays, not fewer. */
+  /** A date was added. Only ever a tenant addition — the rule permits extra holidays, not fewer. */
   onAdd?: (date: ISODate) => void;
   /** A **tenant** date was removed. A pack date never reaches this. */
   onRemove?: (date: ISODate) => void;

@@ -1,4 +1,4 @@
-/* The Objects step (`T-M05-003`): its + list, the picked thing's bar at the foot, its sheet, Rows. */
+/* The Objects step: its + list, the picked thing's bar at the foot, its sheet, Rows. */
 
 /* From the left column a panel opens to the right of its button, growing up from its foot. */
 .hg-studio-tools[data-side="left"] .hg-studio-view-panel[data-at="beside"] {

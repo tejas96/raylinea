@@ -3,13 +3,13 @@ import { PACK_KEYS, type PackKey, TENANT_READABLE_KEYS, type TenantReadableKey }
 import type { MarketPack } from './pack';
 
 /**
- * The ONE stored column of a pack version (`F1-01`): every property a `PACK_KEYS` name, an
- * unauthored key absent rather than null (`F1-05`). The interiors are opaque here — typed code
- * is the only writer until `T-FCORE-017`, so a read doubts the envelope and not the values.
+ * The ONE stored column of a pack version: every property a `PACK_KEYS` name, an
+ * unauthored key absent rather than null. The interiors are opaque here — typed code
+ * is the only writer today, so a read doubts the envelope and not the values.
  */
 export type PackPayload = Partial<Record<PackKey, unknown>>;
 
-/** A pack's authored keys, in PRD order, as the payload the store keeps. */
+/** A pack's authored keys, in `PACK_KEYS` order, as the payload the store keeps. */
 export function payloadOf(pack: MarketPack): PackPayload {
   const authored = new Map<string, unknown>(Object.entries(pack));
   const payload: PackPayload = {};
@@ -20,7 +20,7 @@ export function payloadOf(pack: MarketPack): PackPayload {
   return payload;
 }
 
-/** The part of a payload a tenant-facing read may serve (`F1-25`): never the book. */
+/** The part of a payload a tenant-facing read may serve: never the book. */
 export function tenantReadablePayload(
   payload: PackPayload,
 ): Partial<Record<TenantReadableKey, unknown>> {

@@ -4,7 +4,7 @@ import { and, eq } from 'drizzle-orm';
 import { TENANT_DB } from '../../common/db/tenant.token';
 
 /**
- * Which file holds an invoice's or a credit note's PDF (`M12-46`), on the tenant pool: the policy
+ * Which file holds an invoice's or a credit note's PDF, on the tenant pool: the policy
  * and the predicate both, so a company finds only its own documents.
  */
 @Injectable()

@@ -15,7 +15,7 @@ import type { RefObject } from 'react';
 import { facesStillDrawn, historyStep } from './studio-undo-back';
 
 /**
- * An Any-shape roof's faces drawn by hand in the studio (`T-M05-002`, part e, E082, board 5.10):
+ * An Any-shape roof's faces drawn by hand in the studio:
  * Any shape picked, or the Faces row, starts drawing in the top view; Undo and Redo between faces
  * walk the history, and drawing goes on while the roof still has ground to cover.
  */

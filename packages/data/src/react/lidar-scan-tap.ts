@@ -9,7 +9,7 @@ import { useMemo, useState } from 'react';
 import type { LidarScanCard } from './lidar-view';
 
 /**
- * A tap in LiDAR on a scan building no roof is drawn on (`T-M05-002`): a small card with the
+ * A tap in LiDAR on a scan building no roof is drawn on: a small card with the
  * scan's height there, read only, read again where the line-up puts the map now; one a drawn roof
  * stands on opens that roof's sheet instead. The card shows only where LiDAR shows the scan in 3D in
  * the Roof step, where a tap reaches it, and goes when a roof's sheet opens or the card is closed.

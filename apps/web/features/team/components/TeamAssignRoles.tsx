@@ -5,7 +5,7 @@ import { useTranslate } from '@raylinea/i18n/react';
 import { AssignRoles, TEAM_STATUS_TONE, useFormat } from '@raylinea/ui';
 
 /**
- * Assign Roles over the Team page (`SCR-M01-13`): the person the row opened, their ticks, the grant
+ * Assign Roles over the Team page: the person the row opened, their ticks, the grant
  * line and the removal's confirm, in the reader's words. `useTeamScreen` holds the state and the
  * save; this composes.
  */

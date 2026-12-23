@@ -14,7 +14,7 @@ import {
 import { ringAreaM2 } from '../../src/studio/roof-polygons';
 import { p, RECT, T_ROOF } from './roof-kernel-support';
 
-/** Lines traced on a roof cut it into faces (`T-M05-002`, M04-22, the pencil plan's 4.1). */
+/** Lines traced on a roof cut it into faces (the pencil plan's 4.1). */
 
 const line = (...points: [number, number][]): RoofLine => points.map(([e, n]) => p(e, n));
 const area = (faces: readonly (readonly GroundPoint[])[]) =>

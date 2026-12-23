@@ -79,8 +79,8 @@ export function ProjectDeal({ project, words }: ProjectDetailProps) {
 }
 
 /**
- * The latest of what happened on the project, newest first — the product's one timeline
- * (`M08-17`), each entry drawn as the lead's timeline draws it.
+ * The latest of what happened on the project, newest first — the product's one timeline,
+ * each entry drawn as the lead's timeline draws it.
  */
 export function ProjectActivity({ project, words }: ProjectDetailProps) {
   return (

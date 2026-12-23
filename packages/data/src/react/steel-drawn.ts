@@ -3,7 +3,7 @@ import { NO_WALKS_DRAWN, type WalksDrawn } from './steel-walks-view';
 import { NO_WEATHER_DRAWN, type WeatherDrawn } from './weather-view';
 
 /**
- * What the scene draws of the steel (`T-M05-005`): every bar and small part the maker made, as
+ * What the scene draws of the steel: every bar and small part the maker made, as
  * its typed lists, each part keeping its table, line, end and kind, so a pick and a size mark read the
  * same part the eye sees. Only the lists the page reads are named here: the maker's own answer is one
  * of these, and the page never reaches the kernel that makes it.

@@ -21,7 +21,7 @@ import type { StepsInHand } from './use-step-in-hand';
 import { useSunYield } from './use-sun-yield';
 
 /**
- * The Panels step as the studio holds it (`T-M05-004`): the sun of the place, the design as the panel
+ * The Panels step as the studio holds it: the sun of the place, the design as the panel
  * maths reads it, the step's view and acts, and the rows drawn on the roofs as they are shown.
  */
 export function useStudioPanels(input: {

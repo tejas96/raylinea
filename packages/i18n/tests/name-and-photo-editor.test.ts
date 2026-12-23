@@ -11,7 +11,7 @@ import {
 } from '../src/copy/name-and-photo-editor';
 import { createTranslator } from '../src/runtime';
 
-/** The *Edit name* editor's words (`SCR-M01-11`): the board's, word for word, and ruling 4's. */
+/** The *Edit name* editor's words: the board's, word for word, and ruling 4's. */
 const SAVED = 'https://store.example/photo';
 const PNG = { contentType: 'image/png', byteSize: 1_000, picture: 'blob:a' };
 

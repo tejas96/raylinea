@@ -45,7 +45,7 @@ export const keyOf = (item: LineItem): string =>
     : `platform:${item.catalogItemId}`;
 
 /**
- * The tenant's releases on the runtime pool (`M01-43`). A publish holds the catalog lock every
+ * The tenant's releases on the runtime pool. A publish holds the catalog lock every
  * write takes (decision 10), snapshots every own SKU and override as it stands on the publish day,
  * and compares each with its last line (c1) — so a rate dated ahead is named on its day, with no
  * write to find it by. Lines and releases are append-only; nothing here updates or deletes.

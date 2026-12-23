@@ -14,7 +14,7 @@ import { StudioSteelSheetRows } from './StudioSteelSheetRows';
 import { StudioSteelSheetSlope, StudioSteelSheetSplit } from './StudioSteelSheetSlope';
 
 /**
- * What the changes by hand to rows, joints and feet open at the foot (`T-M05-005`): a row's sheet, a
+ * What the changes by hand to rows, joints and feet open at the foot: a row's sheet, a
  * joint's bolts, a leg's feet, All steel, the floor's fall, a rod, and with nothing else open the offer
  * to split a row a slab joint crosses. `null` with none of them.
  */

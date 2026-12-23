@@ -1,5 +1,5 @@
 /**
- * The Wiring step on the index (`T-M05-006`): what a screen and the api read of a design's strings,
+ * The Wiring step on the index: what a screen and the api read of a design's strings,
  * inverters and cables, how they follow the panels, and what a hand does to them.
  */
 

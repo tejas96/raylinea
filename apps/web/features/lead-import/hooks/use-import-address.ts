@@ -3,7 +3,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 
 /**
- * The page's address follows the import on it (`M02-21`): once a file is started, `?job=` names it,
+ * The page's address follows the import on it: once a file is started, `?job=` names it,
  * so a reload or a reopened tab finds its progress or its report; *Import another file* clears it.
  * The address is replaced, never pushed, so Back still leaves the wizard.
  */

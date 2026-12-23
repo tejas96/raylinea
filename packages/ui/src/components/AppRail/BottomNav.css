@@ -1,6 +1,6 @@
-/* ── BottomNav — the phone shell's footer (F7-22) ────────────────────────────────────────
-   A float: separated by its shadow, never a line (F7-15). Floating, it sits over the screen at the
-   design system's inset and gap, above the device's own bottom inset (F7-50). */
+/* ── BottomNav — the phone shell's footer ────────────────────────────────────────
+   A float: separated by its shadow, never a line. Floating, it sits over the screen at the
+   design system's inset and gap, above the device's own bottom inset. */
 
 .hg-bottom-nav {
   display: flex;

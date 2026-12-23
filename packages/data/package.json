@@ -2,7 +2,7 @@
   "name": "@raylinea/data",
   "version": "0.0.1",
   "private": true,
-  "description": "The frontend SDK — the ONLY data path for apps/web and apps/mobile (ADR-0023)",
+  "description": "The frontend SDK — the ONLY data path for apps/web and apps/mobile",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {

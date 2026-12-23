@@ -49,7 +49,7 @@ export interface StepActs {
     readonly requiredScheme: string | null;
     readonly paidTo: 'customer' | 'company';
   } | null;
-  /** Generate was asked for: a step marks its own missing field, never before (`M06-22`). */
+  /** Generate was asked for: a step marks its own missing field, never before. */
   readonly checkAsked: boolean;
   readonly resetStep: (step: 'timeline' | 'payment') => void;
   readonly refill: () => void;
@@ -59,7 +59,7 @@ export interface StepActs {
   readonly chooseDiscountMode: (mode: 'percent' | 'amount') => void;
   readonly termsTyped: ProposalFieldSetWire['terms'] | null;
   readonly typeTerms: (terms: ProposalFieldSetWire['terms']) => void;
-  /** Step 9's *Save as default*, for a holder of the settings right alone (`M06-15`). */
+  /** Step 9's *Save as default*, for a holder of the settings right alone. */
   readonly termsDefault: TermsDefault | null;
   /** Step 11's fields, for who may write the company's account; `null` for anyone else. */
   readonly bank: BuilderBank | null;

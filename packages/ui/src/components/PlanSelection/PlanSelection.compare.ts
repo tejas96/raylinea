@@ -8,7 +8,7 @@ import type { BookPlan } from './PlanSelection.words';
 
 /**
  * The comparison's rows for one set (decision 6): `Limits` · `Included` · `Extra charges`. The
- * table carries the period with the value; the money column ends on one right edge (`F7-09`).
+ * table carries the period with the value; the money column ends on one right edge.
  */
 function attributesOf(input: PlanSelectionInput, set: PlanSet): CompareAttribute[] {
   const { limits } = input.words.view;

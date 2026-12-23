@@ -5,7 +5,7 @@ import { actLineOf, isActWaiting, keepBothConfirmOf } from './DedupeSheet.logic'
 import type { DedupeKeepBothProps } from './DedupeSheet.types';
 
 /**
- * *Keep both*'s reason box (`M02-12`): the reason commits as it is typed, and the confirm sleeps
+ * *Keep both*'s reason box: the reason commits as it is typed, and the confirm sleeps
  * until there is one. Its wait and its failure show under the confirm, where the person acted.
  */
 export function DedupeKeepBoth(props: DedupeKeepBothProps) {

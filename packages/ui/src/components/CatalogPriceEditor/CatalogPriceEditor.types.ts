@@ -3,7 +3,7 @@ import type { CatalogProvenanceLabel, ComponentKind, ExplainerPagerWords } from 
 import type { NumberFieldWords } from '../NumberField/NumberField.types';
 
 /**
- * **The price editor's body** (`SCR-M01-15`, `M01-37`): one item's price, a platform item's tax
+ * **The price editor's body**: one item's price, a platform item's tax
  * and its two picker toggles — the sparse override; the tax names the market's gap.
  * The app holds it in a sheet at 375 and a side panel at 1536 that leaves the list reachable, and
  * draws the *Cancel* / *Save* foot there. Words are the caller's.

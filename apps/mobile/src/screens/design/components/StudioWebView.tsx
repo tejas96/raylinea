@@ -33,7 +33,7 @@ const styles = StyleSheet.create({
 const ownPage = (url: string): boolean => url === WEB_URL || url.startsWith(`${WEB_URL}/`);
 
 /**
- * The studio on the phone (`T-M05-002a`): the web's own studio page in a web view, so the web, iOS
+ * The studio on the phone: the web's own studio page in a web view, so the web, iOS
  * and Android show one studio. The page is signed in as this phone's person: when it asks, the
  * phone lends it its short-lived API token in a message — never its session, and never in the
  * page's address. The view loads the web app's pages alone; the page's way back hands the person

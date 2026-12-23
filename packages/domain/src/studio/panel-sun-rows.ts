@@ -4,7 +4,7 @@ import { cellPoint, type RowLay, type RowSide, type Way } from './panel-rows';
 import { dotOf } from './view-pin';
 
 /**
- * What one row takes of the sun of the panels behind it (`T-M05-004`): for each place of a panel's
+ * What one row takes of the sun of the panels behind it: for each place of a panel's
  * glass and each height of the sun, whether the line between them runs through a panel of a row near
  * it. It is read from the rows' own planes, over the whole glass.
  */

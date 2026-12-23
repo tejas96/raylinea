@@ -1,4 +1,4 @@
-/* Many rows at once (`T-M05-004`, S30 to S32): the list of them all, the box that picks several. */
+/* Many rows at once: the list of them all, the box that picks several. */
 
 /* The step's own tools stand in the row side by side with the others. */
 .hg-studio-tools[data-side="row"] > .hg-studio-focus {

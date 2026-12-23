@@ -41,7 +41,7 @@ const edits = (draft: TrancheDraft, ...all: TrancheEdit[]) => all.reduce(tranche
 const opened = () => trancheDraftOf(template());
 const percents = (draft: TrancheDraft) => trancheWriteOf(draft).lines.map((line) => line.percent);
 
-describe('the cards (SCR-M01-20, decision 7)', () => {
+describe('the cards (decision 7)', () => {
   it('parts the terms in use from the archived ones, in the api’s order', () => {
     const cards = trancheCardsOf([
       template({ id: 'a' }),
@@ -85,7 +85,7 @@ describe('the saved line', () => {
   });
 });
 
-describe('the meter and the save read one verdict (M01-54)', () => {
+describe('the meter and the save read one verdict', () => {
   it('the meter and the save read one verdict', () => {
     const draft = opened();
     const shares = trancheWriteOf(draft).lines.map((line) => percentToBasisPoints(line.percent));
@@ -110,7 +110,7 @@ describe('the meter and the save read one verdict (M01-54)', () => {
   });
 });
 
-describe('the refusals (AC-13)', () => {
+describe('the refusals', () => {
   it.each([
     { share: 0, refused: 'range' },
     { share: 1, refused: null },
@@ -197,7 +197,7 @@ describe('the lines (brief: no reorder control)', () => {
   });
 });
 
-describe('a name is one value, shown as written to every reader (F3-10)', () => {
+describe('a name is one value, shown as written to every reader', () => {
   it('opens as stored, whatever language the company wrote it in', () => {
     const hindi = template({
       name: 'मानक शर्तें',
@@ -225,7 +225,7 @@ describe('a name is one value, shown as written to every reader (F3-10)', () => 
   });
 });
 
-describe('what Save sends and whether anything changed (AC-6)', () => {
+describe('what Save sends and whether anything changed', () => {
   it('sends the shares as the wire’s two-decimal percent', () => {
     expect(percents(opened())).toEqual(['10.00', '60.00', '20.00', '10.00']);
   });
@@ -270,7 +270,7 @@ describe('what Save sends and whether anything changed (AC-6)', () => {
   });
 });
 
-describe('the preview’s schedule (AC-16)', () => {
+describe('the preview’s schedule', () => {
   it('shows the saved lines until the edit is whole, then the edit', () => {
     const short = trancheEdit(opened(), { kind: 'line-share', key: 3, share: 500 });
     expect(tranchePreviewLines(template(), short)).toEqual({

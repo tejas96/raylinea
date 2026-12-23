@@ -123,7 +123,7 @@ function useInverterAdded({ wiring: { foot, moves } }: SteadyStudio) {
 }
 
 /**
- * What stands open at the foot of the Wiring step (`T-M05-006`), one part at a time. An inverter the catalog
+ * What stands open at the foot of the Wiring step, one part at a time. An inverter the catalog
  * lacks is added in the catalog's own form, over the part that asked for it.
  */
 export function StudioWiringFoot({

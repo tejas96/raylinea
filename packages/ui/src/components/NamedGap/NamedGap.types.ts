@@ -13,7 +13,7 @@ export interface NamedGapSpec {
    */
   scale?: 'headline' | 'field' | 'cell';
   align?: 'left' | 'center' | 'right';
-  /** Optional act that fills it. `M02-03` forbids inventing the value, not asking for it. */
+  /** Optional act that fills it. The rule forbids inventing the value, not asking for it. */
   onFill?: () => void;
   /** The act's word — "Add". The act is drawn only with `onFill` and this. */
   fillLabel?: TranslatedText;

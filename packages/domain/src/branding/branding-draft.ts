@@ -4,9 +4,9 @@ import { sameContent } from '../format/same-content';
 import { type SettingsLastSave, type SettingsStanding, standingOf } from '../tenancy/settings-page';
 
 /**
- * The Branding page's one draft (`M01-50`, `SCR-M01-18`), which both screens render: the saved set
+ * The Branding page's one draft, which both screens render: the saved set
  * opens as text the fields hold, every edit changes the draft alone, and *Save branding* sends the
- * write this module builds. The letterhead is tenant content in `F3-10`'s per-language class; the
+ * write this module builds. The letterhead is tenant content in the per-language class; the
  * page edits the English slot every language falls back to, and keeps any other language stored.
  */
 

@@ -21,7 +21,7 @@ function input(over: Partial<SavingsInput> = {}): SavingsInput {
   };
 }
 
-describe('proposalSavings — units used on site at the tariff, never more than the bill (T-M06-033)', () => {
+describe('proposalSavings — units used on site at the tariff, never more than the bill', () => {
   it.each([
     ['no bill known: every unit is saved at the tariff', null, 0, 3_600_000, 300_000],
     ['a bill above what the system makes: all of it saved', 400_000, 0, 3_600_000, 300_000],
@@ -121,7 +121,7 @@ describe('proposalSavings — an estimate is stated to the whole major unit of t
   });
 });
 
-describe('proposalSavings — the lifetime and the payback (M06-11)', () => {
+describe('proposalSavings — the lifetime and the payback', () => {
   it('with no rise, the lifetime is the year times the horizon and the payback a plain division', () => {
     const savings = proposalSavings(input());
     expect(savings.lifetime).toBe(3_600_000 * 25);
@@ -177,7 +177,7 @@ describe('proposalSavings — the lifetime and the payback (M06-11)', () => {
   });
 });
 
-describe('proposalSavings — every figure is a labelled projection (F8-23, M06-11)', () => {
+describe('proposalSavings — every figure is a labelled projection', () => {
   it('reads estimated, carries its source and states its assumptions', () => {
     const savings = proposalSavings(input({ incentive: minorUnits(7_800_000) }));
     expect(savings.assumptions).toEqual({
@@ -199,13 +199,13 @@ describe('proposalSavings — every figure is a labelled projection (F8-23, M06-
     expect(proposalSavings(input()).assumptions).toEqual({ horizonYears: 25, escalationRate: 0 });
   });
 
-  it('a saving computed from the built-in estimate never reads final (F8-10)', () => {
+  it('a saving computed from the built-in estimate never reads final', () => {
     const savings = proposalSavings(input({ source: { kind: 'estimate' } }));
     expect(savings.figures.yearly.standing).toBe('provisional');
   });
 });
 
-describe('proposalEmi — the example, never a loan offer (M06-40)', () => {
+describe('proposalEmi — the example, never a loan offer', () => {
   it('₹1,90,575 at 9.5% a year over 60 months', () => {
     const emi = proposalEmi(
       IN_FORMATS,

@@ -131,7 +131,7 @@ const BODY = {
 /**
  * One page of the proposal document at its design size (794 × 1123), drawn from the blocks in their
  * `paper` reading over the version's own facts — the same parts the builder, the customer's page and
- * the PDF draw (`M06-50`, `F5-38`). The caller scales it (`ScaledProposalPage`).
+ * the PDF draw. The caller scales it (`ScaledProposalPage`).
  */
 export function ProposalPage(props: AnyProposalPageProps) {
   if (props.page === 'cover') return <CoverPage {...props} />;

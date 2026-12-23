@@ -1,4 +1,4 @@
-# Global Search (`SCR-SHELL-02`, `F6-20`): the search rises as a full sheet with its hint, the field
+# Global Search: the search rises as a full sheet with its hint, the field
 # taking the keyboard at once; the number of the customer quick add captured finds its lead; a
 # number no one has says nothing was found and what search covers; Cancel goes back.
 appId: com.raylinea.app

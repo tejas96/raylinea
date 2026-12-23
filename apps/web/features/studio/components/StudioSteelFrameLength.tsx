@@ -7,7 +7,7 @@ import { Input, useFormat } from '@raylinea/ui';
 import { useState } from 'react';
 
 /**
- * A signed length of a company frame (`T-M05-005`, `E21`), typed as every length of the steel is: in
+ * A signed length of a company frame, typed as every length of the steel is: in
  * metres, or in feet and inches (`6 9`, `6'9`, `6′ 9″`) when feet are on. It is set as it is typed, so a
  * tap on *Keep it* never meets a length still waiting for the field to be left; leaving the field writes
  * it back in the steel's own form. One past the range says the range, and stands unsaved.

@@ -3,7 +3,7 @@ import { roofNameOf, roofNumber } from '../../src/studio/roof-names';
 import { box, designOf, kindOf, SHED, stairOn, TERRACE } from './roof-meet-support';
 
 /**
- * What a roof is called (`T-M05-002`, part e): "Roof n" names only a roof on the ground; a roof
+ * What a roof is called: "Roof n" names only a roof on the ground; a roof
  * that stands on another, or is part of one, is named by its kind.
  */
 describe('what a roof is called', () => {

@@ -52,7 +52,7 @@ import { codeOf } from './steel-shown';
 import type { SteelMakers } from './use-steel-makers';
 
 /**
- * The card as its screen says it (`T-M05-005`): each kind of roof a line with its picked
+ * The card as its screen says it: each kind of roof a line with its picked
  * frame's numbers, the open line's frames, the question that comes first, and one yes for every roof
  * that can take steel. Pure: the hook hands it the lines, the picks and the maker's figures.
  */

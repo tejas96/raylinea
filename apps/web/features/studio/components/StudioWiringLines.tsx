@@ -9,7 +9,7 @@ import { dotMetres } from './camera-limits';
 import type { LineSet } from './wiring-lines';
 
 /**
- * Every line of one kind as one mesh (`T-M05-006`): as wide on the screen from far as from near, until they
+ * Every line of one kind as one mesh: as wide on the screen from far as from near, until they
  * would fill a big roof.
  */
 

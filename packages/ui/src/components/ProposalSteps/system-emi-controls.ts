@@ -3,7 +3,7 @@ import type { SystemStepView } from './ProposalSteps.types';
 import type { ProposalStepWords } from './ProposalSteps.words.types';
 import { present, type StepControl, savedNumber } from './step-controls';
 
-/** The EMI example (`M06-40`): off, or on with the rate and the term the projection prints. */
+/** The EMI example: off, or on with the rate and the term the projection prints. */
 export function emiControls(view: SystemStepView, shared: ProposalStepWords): StepControl[] {
   const { words, emi } = view;
   const rate = PROPOSAL_LIMITS.emiRatePercent;
@@ -40,7 +40,7 @@ export function emiControls(view: SystemStepView, shared: ProposalStepWords): St
               },
               view.saves?.emiRate,
             ),
-            /* A tenure that is zero, negative or no number is refused where it is typed (`F8-23`). */
+            /* A tenure that is zero, negative or no number is refused where it is typed. */
             savedNumber(
               'tenure',
               {

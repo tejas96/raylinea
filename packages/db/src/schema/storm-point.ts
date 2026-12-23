@@ -12,7 +12,7 @@ import {
 } from 'drizzle-orm/pg-core';
 
 /**
- * One point of a cyclone's track, as IBTrACS gives it (`T-M05-005`): every basin since 1980, loaded
+ * One point of a cyclone's track, as IBTrACS gives it: every basin since 1980, loaded
  * by the `stormsLoaded` workflow and refreshed weekly. The studio reads the points round a pin by
  * their one-degree cells, out to twice the cyclones' reach so a stretch of track that passes near has
  * both its ends, so no map database is needed.

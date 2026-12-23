@@ -4,7 +4,7 @@ import type { SteelMarkedDrawn } from './steel-drawn';
 import { legsOf } from './steel-legs-of';
 
 /**
- * The parts drawn orange on the 3D (`T-M05-005`, `E02`, `E25`): what the checker marked, while the
+ * The parts drawn orange on the 3D: what the checker marked, while the
  * engineer's list names it; and the legs with no free place and their feet, while their note shows.
  * A foot is its leg and every small part at that leg's place, with a ring where it stands; a row's fault
  * is its long bars, the steel that runs the row's length.

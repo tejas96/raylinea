@@ -13,7 +13,7 @@ import { dockColumnsOf, dockedOf } from './TeamDock.logic';
 import type { TeamDockLayout, TeamDockProps, TeamDockWords } from './TeamDock.types';
 
 /**
- * The team under the lead on the phone (`M02-28`): a row of faces that scrolls when it overflows,
+ * The team under the lead on the phone: a row of faces that scrolls when it overflows,
  * each ringed by its load against the busiest; a tap gives the lead, no confirm. While the lead's
  * act is out every face waits.
  */

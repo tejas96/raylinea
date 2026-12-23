@@ -33,14 +33,14 @@ export function useFirstRunOwed(): () => boolean {
   return useCallback(() => session.firstRunOwed() !== null, [session]);
 }
 
-/** The role card's act at first run (`SCR-M01-10`): the steps after the join are over. */
+/** The role card's act at first run: the steps after the join are over. */
 export function useEndFirstRun(): () => void {
   const { session } = useDataLayer();
   return session.endFirstRun;
 }
 
 /**
- * `SCR-M01-09`'s flow, `null` when nothing is owed (a reload, a typed address, an account that had
+ * The flow, `null` when nothing is owed (a reload, a typed address, an account that had
  * its own name): the screen then goes home. The reducer decides; `useProfileSend` sends the name,
  * then the photo, and this hook hands the person on with `onDone` once the step ends.
  */

@@ -34,7 +34,7 @@ import type { ObjectShown } from './objects-screen-view';
 const QUARTER_TURN_DEG = 90;
 
 /**
- * The picked thing's own acts (`T-M05-003`, frames 10 and 11): Copy, Delete, and the sheet's numbers
+ * The picked thing's own acts (frames 10 and 11): Copy, Delete, and the sheet's numbers
  * and switches — a number held on its slider is kept once, one Undo step each.
  */
 export interface ThingContext {

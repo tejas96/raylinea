@@ -9,9 +9,8 @@ import {
 } from './cells';
 
 /**
- * F2 §F2.5-M03 — Marketing. Every cell is the PRD's, and
- * `tests/authz/matrix-mirrors-f2.test.ts` holds them equal; a placeholder row of this module is
- * appended HERE by its first slice (Law 9), never typed into a screen or a handler.
+ * Marketing. Every cell is a fixed ruling; a
+ * placeholder row of this module is appended HERE by its first slice (Law 9), never typed into a screen or a handler.
  */
 export const MARKETING_ROWS = {
   // Create, schedule, run, pause and cancel campaigns
@@ -107,7 +106,7 @@ export const MARKETING_ROWS = {
 } as const satisfies Record<string, CapabilityRow>;
 
 export const MARKETING_VISIBILITY = {
-  // Campaign visibility scope (the `F2-14` **campaigns** domain as cells)
+  // Campaign visibility scope (the **campaigns** domain as cells)
   campaigns: {
     rowKey: 'F2.M03.campaign-visibility',
     cells: {

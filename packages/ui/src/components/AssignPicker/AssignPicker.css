@@ -1,4 +1,4 @@
-/* AssignPicker — the one list of people a lead can go to (`M02-28`). Rows are ListRows; this
+/* AssignPicker — the one list of people a lead can go to. Rows are ListRows; this
    file draws only the load each row carries: the two counts and the bar of the person's share. */
 
 .hg-assign-picker {

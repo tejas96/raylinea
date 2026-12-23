@@ -1,5 +1,5 @@
 /**
- * The centre's two acts, decided once for both apps (`SCR-SHELL-03`): which type group the filter
+ * The centre's two acts, decided once for both apps: which type group the filter
  * bar has open, and how a Mark all read ended.
  */
 
@@ -9,7 +9,7 @@ export function nextOpenGroup<G extends string>(open: G | null, tapped: G): G | 
 }
 
 /**
- * How Mark all read ended (`F6-07`, `F4-27`): how many it marked, refused with a reason the
+ * How Mark all read ended: how many it marked, refused with a reason the
  * screen says at the attempt, or not sent because one was already on its way.
  */
 export type MarkAllOutcome =

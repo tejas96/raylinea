@@ -15,7 +15,7 @@ import {
 
 /**
  * A platform item as the publish command states it, parsed whole into the repository's own input
- * type, so the two cannot drift: the spec through its kind's gates (`MS4-13`, `MS4-23`) — its
+ * type, so the two cannot drift: the spec through its kind's gates — its
  * `kind` is the item's, spelled once — the label never a tenant's, at least one market, and a
  * claim's reference as text or null; whether it is the evidence the scheme demands is the
  * market's rule, checked below against the pack. `source` is the datasheet its numbers were read from
@@ -43,8 +43,8 @@ const platformItemSchema: z.ZodType<PlatformItemToPublish, z.ZodTypeDef, unknown
   });
 
 /**
- * The platform book's publish (`M01-46`): a typed list, parsed at the door like any input, each
- * claim held to its market's evidence rule (`F1-19`, `F1-44`), then written on the admin path.
+ * The platform book's publish: a typed list, parsed at the door like any input, each
+ * claim held to its market's evidence rule, then written on the admin path.
  * An authoring error throws before anything is written — a command's input is the operator's to
  * fix, never a row to store half-right.
  */

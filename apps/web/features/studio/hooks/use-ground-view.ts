@@ -43,7 +43,7 @@ function groundViewOf(
  * The ground the view shows, read when the camera comes to rest — camera-controls' `rest`, and
  * `sleep`, which a move made in one frame (Reduce Motion) sends without a `rest` — and when the
  * window or its bars change size. Nothing is read while the hand moves: tiles are asked only for a
- * view that stays (`T-M05-002`, the owner's plan of 11 Dec 2026). Off (`null`) outside the top view.
+ * view that stays (the owner's plan of 11 Dec 2026). Off (`null`) outside the top view.
  */
 export function useGroundView(on: boolean, scale: number): TileView | null {
   const controls = useThree((three) => three.controls) as CameraControlsImpl | null;

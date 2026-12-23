@@ -9,7 +9,7 @@ export const queryKeys = {
     liveness: ['health', 'liveness'] as const,
   },
   /**
-   * The projects (`M08`), keyed by the company. An act answers the project and lets the board, the
+   * The projects, keyed by the company. An act answers the project and lets the board, the
    * jobs and the handover read again — they derive from the same rows.
    */
   projects: {
@@ -23,7 +23,7 @@ export const queryKeys = {
     people: (tenantId: string, role: 'manager' | 'crew') =>
       ['projects', tenantId, 'people', role] as const,
     jobs: (tenantId: string) => ['projects', tenantId, 'jobs'] as const,
-    /** A project's money (`SCR-M11-02`): under the projects, so a project's change refreshes it. */
+    /** A project's money: under the projects, so a project's change refreshes it. */
     payments: (tenantId: string, projectId: string) =>
       ['projects', tenantId, 'payments', projectId] as const,
     /** Money due's page, or one group's rows alone. */
@@ -32,19 +32,19 @@ export const queryKeys = {
     /** Under the projects, so a payment recorded or reversed asks again. */
     referenceCheck: (tenantId: string, referenceKey: string) =>
       ['projects', tenantId, 'reference', referenceKey] as const,
-    /** What putting a version in force would do (`M08-50`): under the projects, so a payment asks again. */
+    /** What putting a version in force would do: under the projects, so a payment asks again. */
     versionInForce: (tenantId: string, projectId: string, version: number) =>
       ['projects', tenantId, 'version-in-force', projectId, version] as const,
-    /** The evening-before installation message (`F5-68`): a project's change composes it again. */
+    /** The evening-before installation message: a project's change composes it again. */
     crewMessage: (tenantId: string, projectId: string) =>
       ['projects', tenantId, 'crew-message', projectId] as const,
   },
   /**
-   * A company's proposals (`M06`). One prefix: a commit moves the proposal, its row in the list,
+   * A company's proposals. One prefix: a commit moves the proposal, its row in the list,
    * every chip's count and the forecast at once, so every act refreshes the lists under it. The
    * one detail read is written from each act's own answer, so the builder never waits to redraw.
    */
-  /** The design studio (`T-M05-001`): a lead's designs, one design, and the place search. */
+  /** The design studio: a lead's designs, one design, and the place search. */
   studio: {
     all: (tenantId: string) => ['studio', tenantId] as const,
     leadDesigns: (tenantId: string, leadId: string) =>
@@ -74,20 +74,20 @@ export const queryKeys = {
       ['proposals', tenantId, 'about', proposalId, 'share-message'] as const,
     acceptanceMessage: (tenantId: string, proposalId: string) =>
       ['proposals', tenantId, 'about', proposalId, 'acceptance-message'] as const,
-    /** A deal's named links (`SCR-M06-20`), by its lead: a share mints one, so a share refreshes them. */
+    /** A deal's named links, by its lead: a share mints one, so a share refreshes them. */
     links: (tenantId: string, leadId: string) => ['proposals', tenantId, 'links', leadId] as const,
-    /** What *Mark won* takes from the lead's proposal (`M07-62`): an answer or a share moves it. */
+    /** What *Mark won* takes from the lead's proposal: an answer or a share moves it. */
     wonBasis: (tenantId: string, leadId: string) =>
       ['proposals', tenantId, 'won-basis', leadId] as const,
   },
-  /** The company's saved parts (`M06-28`): a write's answer refreshes every picker's list. */
+  /** The company's saved parts: a write's answer refreshes every picker's list. */
   savedParts: {
     all: (tenantId: string) => ['saved-parts', tenantId] as const,
     list: (tenantId: string, kind: string | null, archived: boolean) =>
       ['saved-parts', tenantId, kind, archived] as const,
   },
   /**
-   * The customer's own page (`F5-19`), keyed by the link's token and nothing else: no company and
+   * The customer's own page, keyed by the link's token and nothing else: no company and
    * no person is known there. An act's answer replaces the page.
    */
   customerLink: {
@@ -98,7 +98,7 @@ export const queryKeys = {
     /** A frozen version for the renderer, by the version and its grant. */
     print: (versionId: string, grant: string) => ['proposal-print', versionId, grant] as const,
   },
-  /** The owner dashboard (`SCR-M13-01`): its own prefix — a periodic read, asked again on its target. */
+  /** The owner dashboard: its own prefix — a periodic read, asked again on its target. */
   dashboards: {
     owner: (tenantId: string) => ['dashboards', tenantId, 'owner'] as const,
   },
@@ -118,7 +118,7 @@ export const queryKeys = {
     branding: (tenantId: string) => ['settings', tenantId, 'branding'] as const,
     /**
      * Keyed by the reader's language too: a template the company never saved is the platform's,
-     * answered in the reader's words, so a language switch must ask again (`F3-10`).
+     * answered in the reader's words, so a language switch must ask again.
      */
     proposalTemplate: (tenantId: string, reader: UiLanguage) =>
       [...queryKeys.settings.proposalTemplates(tenantId), reader] as const,
@@ -180,36 +180,36 @@ export const queryKeys = {
         : (['catalog', tenantId, 'import', id, 'rows', ask] as const),
   },
   /**
-   * A company's CRM (`M02`). One prefix, because one act moves many reads at once: an assign moves
+   * A company's CRM. One prefix, because one act moves many reads at once: an assign moves
    * the lead, the inbox, the lists, the timeline and every assignee's load; a merge moves both
    * customers and every lead under them; an import run lands leads into every list. Every write
    * refreshes the whole prefix.
    */
   crm: {
     all: (tenantId: string) => ['crm', tenantId] as const,
-    /** The live number check (`M02-07`): under the prefix, so a capture asks again. */
+    /** The live number check: under the prefix, so a capture asks again. */
     match: (tenantId: string, phoneE164: string) => ['crm', tenantId, 'match', phoneE164] as const,
     leads: (tenantId: string, ask: unknown) => ['crm', tenantId, 'leads', ask] as const,
-    /** My Day (`SCR-M07-01`): under the prefix, so every CRM write asks again. */
+    /** My Day: under the prefix, so every CRM write asks again. */
     myDay: (tenantId: string) => ['crm', tenantId, 'my-day'] as const,
     inbox: (tenantId: string, ask: unknown) => ['crm', tenantId, 'inbox', ask] as const,
     lead: (tenantId: string, leadId: string) => ['crm', tenantId, 'lead', leadId] as const,
     leadTimeline: (tenantId: string, leadId: string, ask: unknown) =>
       ['crm', tenantId, 'lead', leadId, 'activities', ask] as const,
-    /** The lead's files (`M02-32`), oldest first. */
+    /** The lead's files, oldest first. */
     leadFiles: (tenantId: string, leadId: string) =>
       ['crm', tenantId, 'lead', leadId, 'files'] as const,
     customerTimeline: (tenantId: string, customerId: string, ask: unknown) =>
       ['crm', tenantId, 'customer', customerId, 'activities', ask] as const,
-    /** Each person's open and overdue counts at this moment (`M02-28`). */
+    /** Each person's open and overdue counts at this moment. */
     assignees: (tenantId: string) => ['crm', tenantId, 'assignees'] as const,
-    /** Who a site visit can go to (`M02-46`). */
+    /** Who a site visit can go to. */
     visitSurveyors: (tenantId: string) => ['crm', tenantId, 'visit-surveyors'] as const,
     contactRoleLabels: (tenantId: string) => ['crm', tenantId, 'contact-role-labels'] as const,
     mergePreview: (tenantId: string, survivorId: string, loserId: string) =>
       ['crm', tenantId, 'merge-preview', survivorId, loserId] as const,
     leadImport: (tenantId: string, id: string) => ['crm', tenantId, 'lead-import', id] as const,
-    /** The import this device follows, so leaving and coming back finds it (`M02-21`). Never read from the api. */
+    /** The import this device follows, so leaving and coming back finds it. Never read from the api. */
     leadImportFollowed: (tenantId: string) => ['crm', tenantId, 'lead-import-followed'] as const,
     leadImportRows: (tenantId: string, id: string, ask?: unknown) =>
       ask === undefined
@@ -217,7 +217,7 @@ export const queryKeys = {
         : (['crm', tenantId, 'lead-import', id, 'rows', ask] as const),
   },
   /**
-   * The global search (`F6-24`), keyed by what was typed. Outside the CRM prefix: it reads catalog
+   * The global search, keyed by what was typed. Outside the CRM prefix: it reads catalog
    * and people too, so an act taken from a result — a junk lead's Reopen — refreshes both prefixes.
    */
   search: (tenantId: string, ask?: unknown) =>
@@ -234,7 +234,7 @@ export const queryKeys = {
     pack: (marketCode: string) => ['market', marketCode, 'pack'] as const,
   },
   /**
-   * A company's billing (`SCR-M12-02`). One prefix, so an act that moves the subscription
+   * A company's billing. One prefix, so an act that moves the subscription
    * invalidates the standing, the home and every record at once.
    */
   billing: {
@@ -246,18 +246,18 @@ export const queryKeys = {
     reminders: (tenantId: string, page: number) =>
       ['billing', tenantId, 'reminders', page] as const,
     history: (tenantId: string, page: number) => ['billing', tenantId, 'history', page] as const,
-    /** This cycle's usage (`SCR-M12-04`), the member's signals, and one meter's events. */
+    /** This cycle's usage, the member's signals, and one meter's events. */
     usage: (tenantId: string) => ['billing', tenantId, 'usage'] as const,
     usageSignals: (tenantId: string) => ['billing', tenantId, 'usage-signals'] as const,
     usageEvents: (tenantId: string, meter: string) =>
       ['billing', tenantId, 'usage-events', meter] as const,
-    /** One pick's review (`SCR-M12-03`): under the prefix, so a landed act reads it again. */
+    /** One pick's review: under the prefix, so a landed act reads it again. */
     planChangePreview: (tenantId: string, tier: string, cycle: string) =>
       ['billing', tenantId, 'plan-change-preview', tier, cycle] as const,
   },
   /**
    * Where Billing lands focus when another screen hands the person to it — `needs` after a
-   * scheduled downgrade (`SCR-M12-03`). Outside the billing prefix: no read refetches it.
+   * scheduled downgrade. Outside the billing prefix: no read refetches it.
    */
   billingArrival: (tenantId: string) => ['billing-arrival', tenantId] as const,
   /** A market's public price list: no company's fact in it, so keyed by market alone. */
@@ -266,7 +266,7 @@ export const queryKeys = {
   },
   /**
    * The reader's notifications in one company. The list and the bell's count share the prefix, so
-   * a read invalidates both at once and the badge never disagrees with the list (`F6-17`).
+   * a read invalidates both at once and the badge never disagrees with the list.
    */
   notifications: {
     all: (tenantId: string) => ['notifications', tenantId] as const,

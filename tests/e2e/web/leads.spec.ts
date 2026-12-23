@@ -18,10 +18,10 @@ import { passTheOwnersMark } from '../support/shell';
 import { expectTouchFloor } from '../support/touch-target';
 
 /**
- * `/leads` (`SCR-M02-03`, T-M02-003): the monthly bill sorts as data in the tenant's currency and
- * reads in its grouping (`M02-40`) — by the table's column wide, by the filter sheet's order narrow; the
+ * `/leads`: the monthly bill sorts as data in the tenant's currency and
+ * reads in its grouping — by the table's column wide, by the filter sheet's order narrow; the
  * summary's dormant figure narrows the list while the list top stays, and *Clear filters* brings
- * every lead back (`M02-52`). A new company is empty, so the leads are
+ * every lead back. A new company is empty, so the leads are
  * captured and billed through the api inside the flow, under the owner's own session.
  */
 const en = await createTranslator('en');

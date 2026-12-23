@@ -16,17 +16,17 @@ export interface NextActionProps {
   tone?: NextActionTone;
   muted?: boolean;
   /**
-   * **Why this task exists** — `M07-06` (P0): a rep always sees WHY A TASK EXISTS, and `M07-03`:
+   * **Why this task exists** — a rep always sees WHY A TASK EXISTS, and
    * agent activity is a separate block, NEVER MIXED with the rep's own tasks. Rendered by
    * `ActorClass` in its `origin` form, under the task.
    *
-   * `verb` is how `SCR-M07-04` distinguishes a human reopen from an automatic resurface — in
+   * `verb` is how the design distinguishes a human reopen from an automatic resurface — in
    * words, never as a shade of one glyph. The marker is half the law: the agent's tasks are also
    * their OWN block, and this slot does not license mixing them into the rep's list.
    */
   origin?: ActorClassSpec;
   /**
-   * **The rep corrected the agent, and both readings stay visible** — `SCR-M07-13`'s
+   * **The rep corrected the agent, and both readings stay visible** — the
    * `rep-corrected`. That is a superseded value, so it takes the system's one superseded-value
    * treatment: a `FieldOverride` spec, rendered under `origin`.
    */
@@ -37,7 +37,7 @@ export interface NextActionProps {
 
 /**
  * `inline`: every slot indented beside the face. `stacked`: the face and the name are the head, and
- * the slots take the full width under it, 12px apart — a person's card on a phone (`SCR-M01-12`).
+ * the slots take the full width under it, 12px apart — a person's card on a phone.
  */
 export type RecordCardLayout = 'inline' | 'stacked';
 
@@ -47,13 +47,13 @@ export interface RecordCardProps {
   initials?: string;
   /** Colour of the initials circle tint — a DS colour token reference, never a raw colour. */
   avatarTone?: ThemeColor;
-  /** A face in place of the initials circle — usually an `Avatar`, with its `mark` (`SCR-M01-12`). */
+  /** A face in place of the initials circle — usually an `Avatar`, with its `mark`. */
   avatar?: ReactNode;
   /** Beside the name, wrapping with it — usually a `Badge` ("You"). Never a control. */
   badge?: ReactNode;
   /**
    * One sentence under the name, in the body face — the person's standing ("Active · last seen
-   * today"). Money, an ID or a phone goes in the mono `meta` (F7-09).
+   * today"). Money, an ID or a phone goes in the mono `meta`.
    */
   line?: ReactNode;
   /**
@@ -62,7 +62,7 @@ export interface RecordCardProps {
    */
   chip?: ReactNode;
   /**
-   * Marks that can be true at the same time — `SCR-M06-19`: both conditions can be true on the
+   * Marks that can be true at the same time: both conditions can be true on the
    * same row at once and MUST STAY SEPARATELY READABLE, two different facts, never merged into
    * one badge. Rendered through `MarkRow`: no collapse, no merge, wraps.
    */
@@ -84,7 +84,7 @@ export interface RecordCardProps {
   /** The row target's accessible name. Defaults to `name`. */
   ariaLabel?: TranslatedText;
   /**
-   * **This record's own standing and tier** — `M11-42` (P0): money the tenant's account confirmed
+   * **This record's own standing and tier** — money the tenant's account confirmed
    * and money a person says arrived are visibly different things, ON EVERY SURFACE, and the ledger
    * is read on a phone. Rendered under the mono `meta` line, above `action`.
    *
@@ -92,7 +92,7 @@ export interface RecordCardProps {
    */
   provenance?: ProvenanceProps | ProvenanceTierSpec;
   /**
-   * **An act on this card is in flight** — `M02-67` (P0) / `SCR-M02-02`: until it confirms, the
+   * **An act on this card is in flight** — until it confirms, the
    * row shows the action IN PROGRESS, NEVER AS DONE, light and in-row, never a blocking overlay.
    * Rendered by `PendingAction` **directly above `action`**.
    *

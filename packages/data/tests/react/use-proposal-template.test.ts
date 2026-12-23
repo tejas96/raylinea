@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { DEFAULTS, mounted, refusal, templateOrigin } from './proposal-template-origin';
 
 /**
- * The Proposal template page's one save, end to end through the real client (`SCR-M01-19`): only
+ * The Proposal template page's one save, end to end through the real client: only
  * the record that changed is sent, a failure keeps the draft, a second press sends nothing, and a
  * save that landed half sends only the rest next time.
  */

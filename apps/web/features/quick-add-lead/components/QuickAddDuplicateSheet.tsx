@@ -5,7 +5,7 @@ import { useTranslate } from '@raylinea/i18n/react';
 import { DedupeSheet, useFormat } from '@raylinea/ui';
 
 /**
- * The duplicate sheet over the capture (`M02-08`, `M02-09`, `M02-66`), whether the live check or
+ * The duplicate sheet over the capture, whether the live check or
  * the save met the number: the record, its three facts and the three choices. Closing it creates
  * nothing and hands focus back to the capture, whose typing is kept.
  */

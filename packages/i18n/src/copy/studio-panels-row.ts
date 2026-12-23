@@ -7,7 +7,7 @@ import { panelHoldWord } from './studio-panels-card';
 
 type T = Translator['t'];
 
-/** A row in hand (`T-M05-004`, S23 to S27): its bar, its − and +, its distances and why it stopped. */
+/** A row in hand: its bar, its − and +, its distances and why it stopped. */
 const ROW = {
   of: /*i18n*/ { id: 'Row of {count, number}' },
   figures: /*i18n*/ { id: '{kwp}\u00a0kWp, {tilt}°' },

@@ -33,7 +33,7 @@ import {
 } from './steel-maker-run';
 
 /**
- * A tilted frame on legs (`T-M05-005`): the order of work for each run of each side of a table — its
+ * A tilted frame on legs: the order of work for each run of each side of a table — its
  * lines, each line's rafter and legs, the braces, the long bars and what they hold, a hand's beams over
  * a thing, sag rods, the wind shield. What a screen reads of the table comes back.
  */

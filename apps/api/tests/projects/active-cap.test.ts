@@ -17,7 +17,7 @@ import {
 } from './support';
 
 /**
- * The plan's active-project cap at *Mark won* (`M08-07`, `T-M12-009`'s gate): creating a project
+ * The plan's active-project cap at *Mark won*: creating a project
  * past it is refused with the upgrade path; a live project keeps working whatever the plan; and two
  * wins at once take turns on the company's counter, so the cap counts each once.
  */
@@ -31,7 +31,7 @@ const skip = skipWithoutDatabase(
   'The active-project cap at Mark won is UNPROVEN on the wire in this run.',
 );
 
-describe.skipIf(skip)('the active-project cap at Mark won, over HTTP (M08-07)', () => {
+describe.skipIf(skip)('the active-project cap at Mark won, over HTTP', () => {
   let world: ProjectsWorld;
   const owner = () => world.as(here.members.owner);
   const ownerId = () => here.people.owner.userId;

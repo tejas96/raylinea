@@ -28,7 +28,7 @@ export interface FileToStore
   readonly bytes: Uint8Array;
 }
 
-/** A company's stored files (`T-FPLAT-035`): the api holds the row, the store holds the bytes. */
+/** A company's stored files: the api holds the row, the store holds the bytes. */
 export interface FileRepository {
   /**
    * Declares the file, sends its bytes straight to the store and confirms them. The same file sent

@@ -2,7 +2,7 @@ import type { RowLay } from './panel-rows';
 import type { PanelRow } from './panels';
 
 /**
- * What became of a row (`T-M05-005`, `T-M05-006`): the rows that stand in its place, each with the first
+ * What became of a row: the rows that stand in its place, each with the first
  * of the row's columns it holds. What is measured along a row or numbers its panels — the steel's leg
  * lines, the wiring's strings — goes to the piece that holds it by these alone, never by a guess after.
  */

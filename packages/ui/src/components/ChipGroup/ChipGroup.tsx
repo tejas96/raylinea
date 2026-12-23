@@ -28,7 +28,7 @@ function gapVar(gap: number, style?: CSSProperties): CSSProperties {
  * 2. "+N" is a **real control** — a 44px target around a chip-height pill, `aria-expanded`,
  *    revealing the rest **in place**. Never a tooltip: a touch user never sees one.
  * 3. Expanded, the chips **wrap**. No horizontal scroller; the row grows.
- * 4. An empty set renders `empty` and **is not an error** (`M01-34`).
+ * 4. An empty set renders `empty` and **is not an error**.
  */
 export function ChipGroup({
   children,
@@ -88,7 +88,7 @@ export function ChipGroup({
 }
 
 /**
- * **Two facts are two chips, never one merged badge** (`SCR-M06-19`). No collapse — a mark a row
+ * **Two facts are two chips, never one merged badge**. No collapse — a mark a row
  * needs is never hidden behind a "+N".
  *
  * **Plain spans, not a list**, because half its hosts are controls (an `AccordionItem` header, a

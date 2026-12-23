@@ -13,7 +13,7 @@ import type { BandSpec, BandToneStyle } from './BandedFigure.types';
 const type = theme.type.roles;
 
 const styles = StyleSheet.create({
-  /* Both variants are tiles: their look is `glassTileSurface` (`F7-49`), spread first in the frame. */
+  /* Both variants are tiles: their look is `glassTileSurface`, spread first in the frame. */
   card: {
     borderRadius: theme.radius['r-card-expressive'],
     overflow: 'hidden',
@@ -78,7 +78,7 @@ export interface BandedCardProps {
    *  package's cross-platform way (`Pressable.types.ts`), so the web half's `aria-label` and the
    *  native half's `accessibilityLabel` are visibly the same declaration and not two dialects. */
   accessibilityLabel: string;
-  /** `box` is `M05-64`'s compliance box — the figure an electrical inspector checks. */
+  /** `box` is the compliance box — the figure an electrical inspector checks. */
   big: boolean;
   children?: ReactNode;
   style?: StyleProp<ViewStyle>;

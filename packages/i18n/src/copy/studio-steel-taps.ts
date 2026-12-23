@@ -4,7 +4,7 @@ import type { Translator } from '../runtime';
 type T = Translator['t'];
 
 /**
- * Taps on the 3D that mark a thing of a roof's floor (`T-M05-005`): the button on a sheet that starts
+ * Taps on the 3D that mark a thing of a roof's floor: the button on a sheet that starts
  * them, the line at the top that says where to tap, and what the foot says is marked. Never strong,
  * safe, enough or passed.
  */

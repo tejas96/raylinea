@@ -22,9 +22,9 @@ import { type AcceptanceProof, acceptanceProofOf } from '../customer-link/custom
 import { type AcceptedVersion, versionById, wonBasisOfLead } from '../proposals/proposals.public';
 
 /*
- * What Mark won takes from a lead's proposal (`M07-62`, `T-M06-025`): the accepted version's value
+ * What Mark won takes from a lead's proposal: the accepted version's value
  * and plan, or why the value is typed. The server finds the version from the lead itself — no
- * device names one (`F4-04`).
+ * device names one.
  */
 
 /** The company's default payment terms, in order — what a deal won with no accepted proposal is split by. */
@@ -93,8 +93,8 @@ async function numbered(
 }
 
 /**
- * The version this Won stands on (`T-M06-025`): the one the customer accepted, where it is the
- * latest shared — and then the typed value must be its payable, to the minor unit (`F4-04`).
+ * The version this Won stands on: the one the customer accepted, where it is the
+ * latest shared — and then the typed value must be its payable, to the minor unit.
  */
 export async function acceptedFor(
   tx: DbTransaction,
@@ -107,7 +107,7 @@ export async function acceptedFor(
   return typed === accepted.payableMinor ? accepted : 'value-differs';
 }
 
-/** The signed-proposal row stands done at Won on an accepted version: the acceptance is its proof (`F5-46`). */
+/** The signed-proposal row stands done at Won on an accepted version: the acceptance is its proof. */
 export async function markSignedProposalDone(
   tx: DbTransaction,
   tenantId: string,
@@ -131,7 +131,7 @@ export async function markSignedProposalDone(
 const SIGNED_PROPOSAL_ROW = 'signed_proposal';
 
 /**
- * A newer version put in force (`M08-50`): the person's record that the customer agreed is the
+ * A newer version put in force: the person's record that the customer agreed is the
  * signed-proposal row's proof from now on, with who recorded it and when.
  */
 export async function markSignedProposalPutInForce(
@@ -171,7 +171,7 @@ export async function signedProposalBasisOf(
 }
 
 /**
- * The signed-proposal row's proof (`F5-46`, `T-M06-025`): the customer's Accept on its link, or —
+ * The signed-proposal row's proof: the customer's Accept on its link, or —
  * where the version in force was never accepted on a link — the act that put it in force, when the
  * row says it was recorded. Every other row, and a row a deal won with nothing accepted, has none.
  */

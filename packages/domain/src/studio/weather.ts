@@ -1,5 +1,5 @@
 /*
- * The reach of each weather fact round a site's pin (`T-M05-005`, the Structure step's weather):
+ * The reach of each weather fact round a site's pin (the Structure step's weather):
  * what counts as "near here". One home for the server that picks the facts and the view that names
  * the distance.
  */
@@ -8,7 +8,7 @@
 export const WEATHER_STATION_REACH_KM = 60;
 /**
  * With no air measured within that, the nearest stations are named up to this far: a string is cut for
- * the coldest dawn, so a careful guess is worth more there than no number (`T-M05-006`).
+ * the coldest dawn, so a careful guess is worth more there than no number.
  */
 export const WEATHER_FAR_STATION_REACH_KM = 600;
 /**

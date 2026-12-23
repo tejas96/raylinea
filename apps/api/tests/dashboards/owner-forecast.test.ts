@@ -21,8 +21,8 @@ import { skipWithoutDatabase } from '../support/fixture';
 import { dashboardOf } from './support';
 
 /**
- * The owner home's pipeline value, forecast and "proposals not opened" on the wire (`T-M13-007`;
- * `M13-03`, `M13-14`, `M13-15`): each open proposal counts at its latest SHARED version's payable,
+ * The owner home's pipeline value, forecast and "proposals not opened" on the wire:
+ * each open proposal counts at its latest SHARED version's payable,
  * the forecast weighs it by the market's likelihood for where it stands — a projection, never in a
  * total with Won — and a shared proposal leaves "what needs you" at its link's first open.
  */
@@ -39,7 +39,7 @@ const skip = skipWithoutDatabase(
   'The owner home’s forecast and pipeline value are UNPROVEN on the wire in this run.',
 );
 
-/** Every sample proposal asks ₹1,90,575 (`M06-35`'s worked case), in paise. */
+/** Every sample proposal asks ₹1,90,575, in paise. */
 const PAYABLE_PAISE = 19_057_500;
 const PAISE_PER_RUPEE = 100;
 const WHOLE_PERCENT = 100;
@@ -92,7 +92,7 @@ describe.skipIf(skip)('the owner home’s forecast, over HTTP against a migrated
     await world.close();
   });
 
-  it('weighs each open proposal by where it stands, at the market’s likelihood (M13-03)', async () => {
+  it('weighs each open proposal by where it stands, at the market’s likelihood', async () => {
     const { forecast } = await dashboardOf(owner());
     expect(forecast).toMatchObject({ tier: 'assumed', count: OPEN_PROPOSALS });
     expect(forecast?.stages).toEqual([
@@ -125,7 +125,7 @@ describe.skipIf(skip)('the owner home’s forecast, over HTTP against a migrated
     expect(forecast?.expected).toBe(rupees(expected));
   });
 
-  it('each funnel stage carries the value of its open proposals; a stage none prices carries none (M13-14)', async () => {
+  it('each funnel stage carries the value of its open proposals; a stage none prices carries none', async () => {
     const { pipeline } = await dashboardOf(owner());
     const worthOf = (stage: string) => pipeline.find((row) => row.stage === stage)?.value;
     // Two shared and the accepted one stand at `proposal`; a Negotiate moved its lead on.
@@ -135,7 +135,7 @@ describe.skipIf(skip)('the owner home’s forecast, over HTTP against a migrated
     expect(worthOf('qualified')).toBeNull();
   });
 
-  it('a shared proposal nobody opened needs the owner, and leaves at its first open (M13-15)', async () => {
+  it('a shared proposal nobody opened needs the owner, and leaves at its first open', async () => {
     const before = (await dashboardOf(owner())).needsYou.proposalsUnopened;
     expect(before).toMatchObject({
       count: 1,
@@ -147,7 +147,7 @@ describe.skipIf(skip)('the owner home’s forecast, over HTTP against a migrated
     expect(after).toEqual({ count: 0, oldest: null });
   });
 
-  it('a won deal leaves the forecast and is never summed into it (M13-03)', async () => {
+  it('a won deal leaves the forecast and is never summed into it', async () => {
     const before = await dashboardOf(owner());
     const won = await markWon(
       owner(),
@@ -185,7 +185,7 @@ describe.skipIf(skip)('the owner home’s forecast, over HTTP against a migrated
     expect(rep.status).toBe(HttpStatus.FORBIDDEN);
   });
 
-  it('a Sales Manager’s home leaves out a proposal outside their team, in all three figures (M13-30)', async () => {
+  it('a Sales Manager’s home leaves out a proposal outside their team, in all three figures', async () => {
     const leadId = await aLead(owner());
     await ownLead(world, leadId, here.people.rep.userId);
     const outside = await aShared(owner(), leadId);

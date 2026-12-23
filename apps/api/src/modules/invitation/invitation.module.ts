@@ -13,7 +13,7 @@ import { InvitationRepository } from './invitation.repository';
 import { InvitationService } from './invitation.service';
 
 /**
- * The team invite (`M01-12`, `M01-13`). Its text leaves through the auth module's message rail
+ * The team invite. Its text leaves through the auth module's message rail
  * from a step the worker's `inviteMessage` run calls after the send commits, and it hands an
  * accepted person to the auth module's session, so the front door stays the one place a session
  * is opened or moved.

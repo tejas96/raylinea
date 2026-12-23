@@ -24,7 +24,7 @@ function history(overrides: Partial<OtpHistory>): OtpHistory {
   return { ...quiet, ...overrides };
 }
 
-describe('otpRequestDecision — may this phone ask for a code now? (M01-03, M01-04)', () => {
+describe('otpRequestDecision — may this phone ask for a code now?', () => {
   it('allows a quiet phone and names when resend unlocks', () => {
     expect(otpRequestDecision(quiet, NOW)).toEqual({
       kind: 'allowed',
@@ -96,7 +96,7 @@ describe('otpRequestDecision — may this phone ask for a code now? (M01-03, M01
   });
 });
 
-describe('otpVerifyDecision — what one attempt does to a code (M01-04, M01-05)', () => {
+describe('otpVerifyDecision — what one attempt does to a code', () => {
   const fresh = {
     issuedAt: NOW - MINUTE,
     failedVerifies: 0,

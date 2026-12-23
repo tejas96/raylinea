@@ -13,8 +13,8 @@ export class PlanChangeController {
   constructor(@Inject(PlanChangeService) private readonly changes: PlanChangeService) {}
 
   @TsRestHandler(billingPlanChangeContract)
-  // Every plan act is the EPC Owner's (`M12-56`), and the billing screens stay open in every
-  // billing state (`BM-32`).
+  // Every plan act is the EPC Owner's, and the billing screens stay open in every
+  // billing state.
   @RouteBillingMap(billingPlanChangeContract, {
     change: 'billing_screens',
     withdraw: 'billing_screens',

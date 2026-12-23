@@ -7,7 +7,7 @@ import { laidFollowed, laidOf, laidRead, type StudioSteel } from './steel';
 import { steelPlaced } from './steel-places';
 
 /**
- * The steel follows its roof (`T-M05-005`), as the panels do (`panels-ride.ts`): a roof moved or
+ * The steel follows its roof, as the panels do (`panels-ride.ts`): a roof moved or
  * turned whole takes the places of its floors, walkways and pergolas with it, and turns the way its
  * beams run and its floor falls; a roof that grows with its picture stretches them, and the lengths
  * measured on it with them. What names a row, a roof or a frame that is gone is dropped by the next

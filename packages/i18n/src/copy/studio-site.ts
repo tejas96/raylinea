@@ -7,7 +7,7 @@ import { PERCENT } from './proposal-builder-facts';
 type T = Translator['t'];
 
 /**
- * The bar's words on the site's data (`T-M05-002`, part g, board group 6): where the heights came
+ * The bar's words on the site's data (part g, board group 6): where the heights came
  * from, a roof with no building under it, the floors, a source that did not answer.
  */
 const SITE = {

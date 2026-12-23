@@ -100,7 +100,7 @@ function previewOf(value: string): BrandingPreview {
 }
 
 const styles = StyleSheet.create({
-  /** The stage: the window, then the switch row, `sp-3` apart inside `sp-3` (`SCR-M01-18` at 375). */
+  /** The stage: the window, then the switch row, `sp-3` apart inside `sp-3`. */
   stage: { padding: theme.spacing['sp-3'], gap: theme.spacing['sp-3'] },
   /** The surface switch, a spacer, and *Open full size*, `sp-3` apart. */
   switchRow: { flexDirection: 'row', alignItems: 'center', gap: theme.spacing['sp-3'] },

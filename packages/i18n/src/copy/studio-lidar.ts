@@ -13,7 +13,7 @@ import { compassWord } from './studio-sheet';
 type T = Translator['t'];
 
 /**
- * LiDAR's words (`T-M05-002`, LiDAR made simple): its button, head, card and a roof's sheet, the
+ * LiDAR's words (LiDAR made simple): its button, head, card and a roof's sheet, the
  * one instruction under the head and the one note at the foot — each short, so it fits one line on
  * a phone.
  */

@@ -16,9 +16,9 @@ import {
 import { bootHttp, type Http } from '../support/http';
 
 /**
- * A new account's language on the WIRE (`F3-03`): the account a verified code makes is stored in
- * the language its request names — the door's — and an account that exists keeps its own
- * (`F3-02`). Each phone is seeded with its own code request: the development numbers already
+ * A new account's language on the WIRE: the account a verified code makes is stored in
+ * the language its request names — the door's — and an account that exists keeps its own.
+ * Each phone is seeded with its own code request: the development numbers already
  * hold accounts.
  */
 

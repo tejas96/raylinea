@@ -2,7 +2,7 @@ import type { AuditLogEntry, Paginated, PaginationQuery } from '@raylinea/contra
 import type { ApiClient } from '../client/client';
 import { normalizeClientError, toApiError } from '../errors/errors';
 
-/** The tenant's own append-only record, read back and exported by its administrator (`F2-23`). */
+/** The tenant's own append-only record, read back and exported by its administrator. */
 export interface AuditRepository {
   entries(query: PaginationQuery, signal?: AbortSignal): Promise<Paginated<AuditLogEntry>>;
 }

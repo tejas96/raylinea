@@ -1,7 +1,7 @@
 import type { ThemePalette } from '@raylinea/theme';
 
 /**
- * Round each row in hand (`T-M05-004`, S23, S31): a blue line, and over its middle a white one as wide as a
+ * Round each row in hand: a blue line, and over its middle a white one as wide as a
  * panel's own frame, so the row keeps its frame and the blue stands outside it.
  */
 export const pickedLines = (palette: ThemePalette) => [

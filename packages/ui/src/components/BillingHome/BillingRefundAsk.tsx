@@ -6,7 +6,7 @@ import { plain } from './BillingHome.values';
 import { BillingPairs } from './BillingPairs';
 
 /**
- * The refund's one ask (D9, `F8-34`): it ends the plan today, so what stops is shown before the
+ * The refund's one ask: it ends the plan today, so what stops is shown before the
  * act — composed exactly as the cancel ask: the rows on the 120px track and a `destructive` act.
  */
 export function BillingRefundAsk({

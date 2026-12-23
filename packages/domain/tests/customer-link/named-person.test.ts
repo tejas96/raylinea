@@ -17,7 +17,7 @@ function candidates(over: Partial<NamedPersonCandidates> = {}): NamedPersonCandi
 
 const without = (...ids: string[]) => new Set([...everyone].filter((id) => !ids.includes(id)));
 
-describe('namedPersonOf — a person and a number in every phase (F5-55, F5-73)', () => {
+describe('namedPersonOf — a person and a number in every phase', () => {
   it.each([
     ['the lead’s owner, before Won', {}, 'rep'],
     ['an unassigned lead: whoever minted the link', { leadOwnerId: null }, 'minter'],

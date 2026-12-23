@@ -58,7 +58,7 @@ function Dock({ words, pending, ...props }: Ready) {
   );
 }
 
-/** The proposal document, read on the phone (`SCR-M06-17`): the pages, the page pill, the dock. */
+/** The proposal document, read on the phone: the pages, the page pill, the dock. */
 export function ProposalReader(props: ProposalReaderProps) {
   const { read, words } = props;
   const [at, setAt] = useState(0);

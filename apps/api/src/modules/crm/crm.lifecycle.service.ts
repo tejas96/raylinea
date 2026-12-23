@@ -32,9 +32,9 @@ import { moneyOf } from './internal/lead-wire';
 import type { LeadReader } from './internal/reader';
 
 /**
- * The lead's life after capture (`M02-45`, `M02-49`…`M02-56`, T-M02-015): each act is domain's
+ * The lead's life after capture: each act is domain's
  * decision on the locked lead, and a move the machine does not allow from where the lead stands is
- * refused with domain's reason (`F4-16`) — stage and state stay two fields throughout.
+ * refused with domain's reason — stage and state stay two fields throughout.
  */
 @Injectable()
 export class CrmLifecycleService {
@@ -44,12 +44,12 @@ export class CrmLifecycleService {
     @Inject(SettingsService) private readonly settings: SettingsService,
   ) {}
 
-  /** *Mark qualified* (`M02-45`): the six answers inform, a person decides. */
+  /** *Mark qualified*: the six answers inform, a person decides. */
   markQualified(reader: LeadReader, leadId: string, body: LeadAct, act: Act) {
     return this.run(reader, leadId, body, act, { decide: (lead) => markQualified(lead) });
   }
 
-  /** Snooze to a date after today (`M02-51`); the lead wakes at 09:00 tenant time that day. */
+  /** Snooze to a date after today; the lead wakes at 09:00 tenant time that day. */
   snooze(reader: LeadReader, leadId: string, body: SnoozeLead, act: Act) {
     return this.run(reader, leadId, body, act, {
       decide: (lead, context) => snooze(lead, body.wakeOn, context.today),
@@ -57,12 +57,12 @@ export class CrmLifecycleService {
     });
   }
 
-  /** *Wake up now* (`M02-51`): back to its stage at once, with no task raised for the waker. */
+  /** *Wake up now*: back to its stage at once, with no task raised for the waker. */
   wake(reader: LeadReader, leadId: string, body: LeadAct, act: Act) {
     return this.run(reader, leadId, body, act, { decide: (lead) => wakeNow(lead) });
   }
 
-  /** Disqualify with one of the six (`M02-42`, `M02-53`); a wrong number blocks every dial (`M02-44`). */
+  /** Disqualify with one of the six; a wrong number blocks every dial. */
   disqualify(reader: LeadReader, leadId: string, body: DisqualifyLead, act: Act) {
     return this.run(reader, leadId, body, act, {
       decide: (lead, context) => disqualify(lead, body.reason, context),
@@ -71,8 +71,8 @@ export class CrmLifecycleService {
   }
 
   /**
-   * Mark lost with one of the seven reasons (`M07-63`, `M02-54`): the lead's open tasks are
-   * cancelled, so a reopen months later brings back none of them, and the loss is audited (`F2-22`).
+   * Mark lost with one of the seven reasons: the lead's open tasks are
+   * cancelled, so a reopen months later brings back none of them, and the loss is audited.
    */
   lost(reader: LeadReader, leadId: string, body: MarkLost, act: Act) {
     return this.run(reader, leadId, body, act, {
@@ -82,12 +82,12 @@ export class CrmLifecycleService {
     });
   }
 
-  /** Junk (`M02-55`): out of every queue, found by search alone, never deleted. */
+  /** Junk: out of every queue, found by search alone, never deleted. */
   junk(reader: LeadReader, leadId: string, body: LeadAct, act: Act) {
     return this.run(reader, leadId, body, act, { decide: (lead, context) => junk(lead, context) });
   }
 
-  /** Reopen (`M02-56`): back at its stage, the close kept, the reopen counted. */
+  /** Reopen: back at its stage, the close kept, the reopen counted. */
   reopen(reader: LeadReader, leadId: string, body: LeadAct, act: Act) {
     return this.run(reader, leadId, body, act, {
       decide: (lead) => reopen(lead),

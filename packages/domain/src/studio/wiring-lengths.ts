@@ -4,7 +4,7 @@ import type { PanelFacts, PanelRow } from './panels';
 import type { InverterFacts, WiringAir } from './wiring';
 
 /**
- * How many panels a string may have, and how many strings an input takes (`T-M05-006`). A panel gives the most volts at the coldest dawn and the least on the hottest day: too many
+ * How many panels a string may have, and how many strings an input takes. A panel gives the most volts at the coldest dawn and the least on the hottest day: too many
  * panels break the inverter, too few never start it.
  */
 
@@ -15,7 +15,7 @@ export interface WiringRules {
   readonly bandPercent: { readonly from: number; readonly to: number } | null;
 }
 
-/** The band is the proposal's own (`M06-23`): one owner, so a design and its proposal agree. */
+/** The band is the proposal's own: one owner, so a design and its proposal agree. */
 export const wiringRulesOf = (formats: Pick<FormatPack, 'wiring' | 'proposal'>): WiringRules => ({
   facts: formats.wiring,
   bandPercent: formats.proposal?.inverterBandPercent ?? null,

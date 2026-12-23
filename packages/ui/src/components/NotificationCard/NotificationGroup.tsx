@@ -7,7 +7,7 @@ import { notificationGlyph } from './NotificationCard.logic';
 import type { NotificationGroupProps, NotificationMemberProps } from './NotificationCard.types';
 
 /**
- * Two or more of one type on one day (`F6-12`). The group card is not a link: grouping is
+ * Two or more of one type on one day. The group card is not a link: grouping is
  * presentation only, so it has no subject of its own. Opened, its members stack under it at full
  * width, each its own record and its own link — nesting reads from position, never an indent.
  */

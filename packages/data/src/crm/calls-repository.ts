@@ -4,7 +4,7 @@ import { createCreationKeys } from '../client/creation-key';
 import { bodyAt } from '../errors/errors';
 
 /**
- * Logging what happened on a lead (`M02-35`, `M02-43`): a call and its outcome, or a note. Each
+ * Logging what happened on a lead: a call and its outcome, or a note. Each
  * answers the lead as it now stands, since a call can move its stage and raise its tasks.
  */
 export interface LeadCallsRepository {

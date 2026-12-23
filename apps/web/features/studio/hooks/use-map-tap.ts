@@ -36,7 +36,7 @@ export function useMapTap(
     // Placing the stairs: the tap on an edge is theirs.
     const beside = besideAt(x, y, 0);
     if (spot !== null && moves.tapStairs(spot, beside)) return;
-    // The plan takes the tap next: an outline makes its roof (`T-M05-002d`, board 4.3).
+    // The plan takes the tap next: an outline makes its roof.
     if (spot !== null && studio.ownMoves.tapPlan(spot)) return;
     roofMarks.current?.revealAt(x, y);
   };

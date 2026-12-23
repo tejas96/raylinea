@@ -6,7 +6,7 @@ import { ListRow } from '../ListRow';
 import type { BillingInvoiceRow, BillingTableWords } from './BillingHome.types';
 import { BillingChipMark } from './BillingNeeds';
 
-/** The PDF act; absent while the PDF is not made (`T-M12-012d`). */
+/** The PDF act; absent while the PDF is not made. */
 function PdfAct({
   row,
   pending,

@@ -21,7 +21,7 @@ import {
 } from './steel-walks-site';
 
 /**
- * The checker's walkway faults (`T-M05-005`): a raised walkway under the glass or with less head room
+ * The checker's walkway faults: a raised walkway under the glass or with less head room
  * than the market's, a stringer past its span, an edge with no rail where the rule asks one, a walkway over
  * a fragile sheet that is not a staging, one with no way up, loose pads in the windy strip. Each stands
  * beside the walkway; none stops a person. It never judges strength.

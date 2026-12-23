@@ -1,12 +1,12 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { MarketFormat } from '../../utils/format';
 /**
- * NumberField's commit rules, once, for both platforms — MS12-26 / MS3-26.
+ * NumberField's commit rules, once, for both platforms.
  *
  * Empty or invalid NEVER commits: the field restores the last good value rather than writing a
  * broken one into a 3D model. Out of range has two answers and the caller picks one:
  * `clamp` announces the nearest legal value ("Rounded up to the 0.3 m minimum"), `refuse` writes
- * nothing and states the constraint (SCR-M11-03) — because an amount is a record of something
+ * nothing and states the constraint — because an amount is a record of something
  * that happened, and a clamp puts a figure into a ledger that nobody typed.
  *
  * **Money display is not implemented here.** The design system reads the symbol, the grouping and

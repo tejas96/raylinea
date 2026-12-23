@@ -3,7 +3,7 @@ import { IconButton, ShellGlyph, type ShellGlyphName } from '@raylinea/ui';
 import type { ReactNode, Ref } from 'react';
 
 /**
- * One line about the roof at the foot of the Panels step (`T-M05-004`, S5 to S8): a sign, what it
+ * One line about the roof at the foot of the Panels step: a sign, what it
  * says, one act and ×. Slim, so the whole roof is there to look at and to tap.
  */
 export function StudioPanelsNote({

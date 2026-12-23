@@ -4,9 +4,9 @@ import { disclosureLead, disclosureLine } from '../src/copy/disclosure';
 import { createTranslator } from '../src/runtime';
 
 /**
- * `F8-20`, `F8-22`, `F8-28` — the lines a `Disclosure` prints. The English below is copied from the
- * PRD rows and the rulings, NOT from the catalog, so a line that drifts fails here. The staleness
- * line and the four leads are the design system's drawn words, ruled at `T-FPLAT-073`'s `/start`.
+ * The lines a `Disclosure` prints. The English below is copied from the
+ * rulings, NOT from the catalog, so a line that drifts fails here. The staleness
+ * line and the four leads are the design system's drawn words, ruled at the `/start`.
  */
 const LINE = {
   'indicative-basis':

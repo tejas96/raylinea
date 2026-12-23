@@ -15,7 +15,7 @@ import { componentKindSchema } from './catalog-query';
 import { amountSchema, extensibleEnum, paginationQuerySchema, uuidSchema } from './common';
 
 /*
- * The import's rows (`T-M01-030d` … `f`): one per filled sheet row, as the preview grid pages them,
+ * The import's rows: one per filled sheet row, as the preview grid pages them,
  * a fix changes them and the run's report reads them. The routes are `catalogImportContract`'s.
  */
 
@@ -29,7 +29,7 @@ export const catalogImportRowResultSchema = z.enum(CATALOG_IMPORT_ROW_RESULTS);
 /** Held by the pgEnum `catalog_import_row_failure` (invariant `enum-parity`). */
 export const catalogImportRowFailureSchema = z.enum(CATALOG_IMPORT_ROW_FAILURES);
 
-/** The preview's figures (`SCR-M01-17` decision 3), counted off the rows: derived, never stored. */
+/** The preview's figures, counted off the rows: derived, never stored. */
 export const catalogImportCountsSchema = z.object({
   rows: z.number().int().nonnegative(),
   matched: z.number().int().nonnegative(),
@@ -43,10 +43,10 @@ const importCellsSchema = z.record(z.string(), z.string());
 
 /**
  * One row of the preview grid: the cells as the file wrote them, the person's fix over them, the
- * pass's verdict, the price the file asks and the price the catalog holds now (`SCR-M01-17`
- * decision 7) — null when the cell holds no readable price, or the item no rate. Once the import
- * has run, what the run did with the row, and why when it failed (`T-M01-030f`); and the report's
- * two prices (`T-M01-030g`): on a row the run wrote, the rate in force just before its write and
+ * pass's verdict, the price the file asks and the price the catalog holds now
+ * — null when the cell holds no readable price, or the item no rate. Once the import
+ * has run, what the run did with the row, and why when it failed; and the report's
+ * two prices: on a row the run wrote, the rate in force just before its write and
  * the rate it wrote; on any other row, the rate its item holds now and none applied — the item it
  * matched, else the one item its name named (a row left out at its question still names its
  * product). Both are null on a row not yet run; `priceBefore` is null where the item had no price,
@@ -121,7 +121,7 @@ export type CatalogImportRowsQuery = z.infer<typeof catalogImportRowsQuerySchema
 const ROW_FIX_ACTS = ['cells', 'leaveOut', 'answer'] as const;
 
 /**
- * One fix to one row (`T-M01-030e` decision 1): typed cells laid over the file's, the row left
+ * One fix to one row: typed cells laid over the file's, the row left
  * out or brought back, or the answer to its spec conflict — exactly one of the three. One strict
  * object rather than a union, so a refusal names the key at fault (`details[].path`).
  */
@@ -148,7 +148,7 @@ export type CatalogImportRowFixWrite = z.infer<typeof catalogImportRowFixSchema>
 
 /**
  * What a fix changed: every row whose verdict or fix moved — the fixed row and the rows naming its
- * product — by row number, and the job's counts after it (`T-M01-030e` decision 4).
+ * product — by row number, and the job's counts after it.
  */
 export const catalogImportFixedSchema = z.object({
   rows: z.array(catalogImportRowSchema),

@@ -4,7 +4,7 @@ import { localDate, localInstant, localMinutes } from '../../src/format/zone';
 const HOUR_MINUTES = 60;
 
 /**
- * A day and a time on a tenant's clock as the instant they name (`F1-10`, `M02-46`): a booked
+ * A day and a time on a tenant's clock as the instant they name: a booked
  * visit's moment. Every time of day lands on its own date, at the zone's offset that day.
  */
 describe('localInstant — a wall-clock moment on a named zone', () => {

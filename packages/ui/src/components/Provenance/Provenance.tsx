@@ -1,5 +1,5 @@
 /* Provenance — the persistent, legible content that sits beside a number and says how much to
-   trust it. F8-01 puts a tier on every user-visible number; F8-07 says exactly how it may appear:
+   trust it. The rule puts a tier on every user-visible number; the rule says exactly how it may appear:
 
      "…renders as persistent, legible content beside the number it qualifies — not as a tooltip,
       not as a hover state, not as a colour difference alone, not as a footnote."
@@ -146,7 +146,7 @@ Provenance.isEmpty = isProvenanceEmpty;
 
 /**
  * Accepts a spec object or a bare tier, so every host can offer ONE `provenance` prop. Never a
- * ready node: a caller's element could print a fifth tier past the closed set (`F8-03`).
+ * ready node: a caller's element could print a fifth tier past the closed set.
  */
 export function renderProvenance(
   spec?: ProvenanceProps | ProvenanceTierSpec | null,

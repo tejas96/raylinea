@@ -2,7 +2,7 @@ import type { SupplyRules } from '../format/wiring-facts';
 import type { BoxFacts } from './wiring-lengths';
 
 /**
- * Whether an inverter may join the site's supply (`T-M05-006`): its phases, its volts, and how big a
+ * Whether an inverter may join the site's supply: its phases, its volts, and how big a
  * 1-phase one may be on a 3-phase meter.
  */
 

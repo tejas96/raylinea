@@ -9,9 +9,9 @@ const en = await createTranslator('en');
 const UNKNOWN_TOKEN = 'A'.repeat(43);
 
 /*
- * `SCR-M01-08` `m-empty`: a link with no invite behind it says so, names nobody, sends no code and
+ * The design `m-empty`: a link with no invite behind it says so, names nobody, sends no code and
  * leads to sign in. CI runs no worker, so no flow here can mint a live link; the live landing is
- * proven on the stack (`T-M01-008` QA rows).
+ * proven on the stack (the change QA rows).
  */
 test('an invite link with nothing behind it says so, sends no code, and leads to sign in', async ({
   page,

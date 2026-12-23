@@ -1,8 +1,8 @@
 /* Transcript — what the agent and the customer actually said, turn by turn. It outlives the
-   recording (M07-38), so nothing here depends on the audio being present: with the recording purged
+   recording, so nothing here depends on the audio being present: with the recording purged
    the offsets stay as legible text and the document is complete.
 
-   Every turn is a tile (F7-49), drawn by Ground.css's tiles list, whichever party spoke it: the
+   Every turn is a tile, drawn by Ground.css's tiles list, whichever party spoke it: the
    speaker line tells the two apart, in words and a glyph, never a fill. The turn being played takes
    --accent-subtle, which is the one place the accent carries state here — and the offset beside it
    turns accent and bold, so "playing" is never colour alone. */
@@ -121,7 +121,7 @@
   font-weight: var(--fw-bold);
 }
 
-/* The offset is a real 44px seek target while the recording is playable — M07-38's "aim at a
+/* The offset is a real 44px seek target while the recording is playable — the "aim at a
    moment in a call", reached from the words rather than a 4px scrubber. */
 .hg-pressable.hg-transcript-seek {
   width: 44px;

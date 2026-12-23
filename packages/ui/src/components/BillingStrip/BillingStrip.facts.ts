@@ -25,7 +25,7 @@ export interface BillingStripFacts {
   readonly home: BillingHome | null;
   /** The Owner's counts this cycle, read only while a meter stands at its cap. */
   readonly usage: BillingUsage | null;
-  /** The mandate's rail in the reader's words — the day-6 act names it (`M12-10`). */
+  /** The mandate's rail in the reader's words — the day-6 act names it. */
   readonly methodName: TranslatedText | null;
   /** Whose act it is, for a person who is not the Owner. */
   readonly scope: TranslatedText | null;

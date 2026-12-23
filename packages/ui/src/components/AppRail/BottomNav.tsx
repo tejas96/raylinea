@@ -15,8 +15,8 @@ interface WebBottomNavProps extends BottomNavProps {
 }
 
 /**
- * The phone shell's footer (`F7-22`): one white pill that floats, so it separates by its shadow
- * and never a line (`F7-15`).
+ * The phone shell's footer: one white pill that floats, so it separates by its shadow
+ * and never a line.
  *
  * Slots sit space-between at a fixed width, so More stays at the right end whatever the count and
  * no slot narrows under 44 when a long label is in view.

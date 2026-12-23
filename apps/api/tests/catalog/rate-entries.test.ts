@@ -28,10 +28,10 @@ import {
 } from './support';
 
 /**
- * A price change is a new dated entry, never an edit (`M01-44`, AC-3), against REAL state: one
+ * A price change is a new dated entry, never an edit, against REAL state: one
  * append adds one row and leaves the earlier one byte-identical; the rate on the earlier day is
  * still the earlier amount; a day before today is refused (b4); a fraction of a paisa is refused;
- * each append records one `catalog.rate_recorded` (AC-10).
+ * each append records one `catalog.rate_recorded`.
  */
 
 const DAY_MS = 86_400_000;

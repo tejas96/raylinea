@@ -29,8 +29,8 @@ import { onRoof } from './steel-maker-roof-site';
 import { slopeOf } from './steel-maker-roof-waits';
 
 /**
- * An in-roof kit: standard panels set into the roof, its trays and flashing in place of the cover
- * (`T-M05-005`). No steel frame: the panels are the roof. Only on tiles, slate and shingle, at or above
+ * An in-roof kit: standard panels set into the roof, its trays and flashing in place of the cover.
+ * No steel frame: the panels are the roof. Only on tiles, slate and shingle, at or above
  * the kit's least slope; one closed block a side, the panels touching at the kit's joint, kept the
  * kit's margin from hips, verges, the ridge and any change of slope; a panel of the kit's sizes. The
  * block's edge strips run once round its outer edges; the kit's own parts are counted from its typed

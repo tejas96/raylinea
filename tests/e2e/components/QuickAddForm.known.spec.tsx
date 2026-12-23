@@ -6,7 +6,7 @@ import { expectTouchFloor } from '../support/touch-target';
 import { QuickAddAsDrawn } from './ProposalAfterShipped.story';
 
 /**
- * *Who is it for?* (`T-M06-001`): the capture says its save also makes a lead; a number that is
+ * *Who is it for?*: the capture says its save also makes a lead; a number that is
  * already a lead shows that lead and one act that uses it, so no second lead is made.
  */
 const en = await createTranslator('en');

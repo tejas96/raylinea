@@ -23,7 +23,7 @@ import { PersonCard } from './PersonCard';
 import { QuestionsCard } from './ProposalAnswer';
 
 /**
- * The customer's solar file (`SCR-F5-03`, `F5-70`…`F5-73`): the same address, for the life of the
+ * The customer's solar file: the same address, for the life of the
  * system — its documents as the checklist completed them, none invented; a referral ask that names
  * a number and no money; and a named person still on it after the project closed.
  */

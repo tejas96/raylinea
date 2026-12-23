@@ -6,7 +6,7 @@ import { tenant } from './tenant';
 const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
 
 /**
- * The company's monthly target (`M13-17`): the goal only, one per company and month, set inline on
+ * The company's monthly target: the goal only, one per company and month, set inline on
  * the owner dashboard; actuals derive at read time. Clearing the target deletes the row.
  *
  * Tenant-scoped, all four always. SELECT, INSERT, UPDATE and DELETE for `app_user`.
@@ -33,7 +33,7 @@ export const monthlyTarget = pgTable(
 );
 
 /**
- * The month one company's summary was written (`M13-21`). The row is the claim: the step inserts
+ * The month one company's summary was written. The row is the claim: the step inserts
  * it in the transaction that writes the summary, so a second run finds it and does nothing.
  *
  * Tenant-scoped, all four always. SELECT and INSERT alone for `app_user`: a claim never changes.

@@ -4,7 +4,7 @@ import { amountSchema, extensibleEnum, uuidSchema } from '../common';
 import { entryOf } from './activity-entry';
 
 /*
- * A proposal's and its link's entries on the lead's timeline (`M06-45`, `F5-31`, `M02-35`). A
+ * A proposal's and its link's entries on the lead's timeline. A
  * customer's act is attributed to the link and its contact, never to a user; the entry's actor is
  * then `customer`.
  */
@@ -18,9 +18,9 @@ const WITHDRAW_CAUSES = ['person', 'lead_closed'] as const;
 const LINK_CHANGES = ['minted', 'reminted', 'relabelled', 'revoked'] as const;
 
 export const proposalActivityEntries = [
-  /** Generate froze a version; the payable is the amount the audit names (`F2-22`). */
+  /** Generate froze a version; the payable is the amount the audit names. */
   entryOf('proposal_generated', { ...version, payable: amountSchema }),
-  /** A person's tap — never a delivery (`M06-53`). */
+  /** A person's tap — never a delivery. */
   entryOf('proposal_shared', { ...version, channel: extensibleEnum(SHARE_CHANNELS) }),
   entryOf('proposal_withdrawn', { ...proposal, cause: extensibleEnum(WITHDRAW_CAUSES) }),
   entryOf('proposal_opened', {
@@ -31,9 +31,9 @@ export const proposalActivityEntries = [
   entryOf('proposal_accepted', { ...version, ...via }),
   entryOf('proposal_negotiation_requested', { ...version, ...via, words: z.string() }),
   entryOf('proposal_declined', { ...version, ...via, reason: z.string().nullable() }),
-  /** The customer's words, never translated or altered (`F5-53`). */
+  /** The customer's words, never translated or altered. */
   entryOf('customer_question', { ...via, text: z.string() }),
-  /** The time the customer named, and when the call falls due (`F5-54`). */
+  /** The time the customer named, and when the call falls due. */
   entryOf('customer_call_requested', {
     ...via,
     namedAt: z.string().datetime().nullable(),

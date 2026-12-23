@@ -124,7 +124,7 @@ function optionsOf(
   ];
 }
 
-/** Google's straight-down picture as the panel offers it (`T-M05-002`, part g). */
+/** Google's straight-down picture as the panel offers it. */
 export interface StraightDown {
   /** Its line: who gave it, its sharpness and date, what it is for. */
   readonly line: TranslatedText;
@@ -152,7 +152,7 @@ function lineOf(
  * shows, who gave it and how sharp it is, and the arrow; its thumb alone while a job is in hand. A
  * tap opens the picture panel (at the foot on a phone), its × in the title, the credit last: the sky
  * picture; your own — a tap opens the file picker, a newer file replaces the one laid, Remove takes
- * it off (`T-M05-002d`); none; and the plan's row, when a plan is laid.
+ * it off; none; and the plan's row, when a plan is laid.
  */
 export function StudioPictureChip({
   picture,
@@ -182,7 +182,7 @@ export function StudioPictureChip({
   lineUp?: ChipLineUp | null;
   /** A job is in hand: the thumb alone, which cannot be pressed. */
   thumbOnly: boolean;
-  /** The 3D view: the picture is the top view's, and steps aside (`T-M05-002g`). */
+  /** The 3D view: the picture is the top view's, and steps aside. */
   hidden: boolean;
   picture: StudioPicture;
   /** The picture the ground shows, by the person's pick or by itself. */
@@ -193,7 +193,7 @@ export function StudioPictureChip({
   /** The shown picture's own sharpness, for the chip's line: the straight-down one's while it shows. */
   shownSharpness: string | null;
   /**
-   * The date of the picture the first roof was drawn on, in the market's dates (M04-10): the chip
+   * The date of the picture the first roof was drawn on, in the market's dates: the chip
    * names it once a roof stands. `null` before a roof, or when the provider gave no date.
    */
   drawnOn: string | null;

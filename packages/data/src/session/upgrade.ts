@@ -1,7 +1,7 @@
 import type { StorePlatform } from '@raylinea/domain';
 import type { UpgradeSignals } from '../transport/transport';
 
-/** What the phone shows once the api has turned this build away (`F4-36`). */
+/** What the phone shows once the api has turned this build away. */
 export interface UpdateRequired {
   /** This build's own store version, as it sent it. */
   readonly currentVersion: string;

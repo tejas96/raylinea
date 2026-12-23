@@ -15,7 +15,7 @@ import { dateRowReading } from './DateSet.logic';
 import type { DateSetRowProps } from './DateSet.types';
 import { floorFor } from './date-set-floor';
 
-/* A row is one tile (`F7-49`): `tileSurface` draws its grey and its flat rest — the web half's
+/* A row is one tile: `tileSurface` draws its grey and its flat rest — the web half's
    `.hg-date-set-row` on `Ground.css`'s tiles list — and the refusal's tint replaces the grey. */
 const styles = StyleSheet.create({
   row: {
@@ -83,7 +83,7 @@ export function DateSetRow({
           </View>
           {entry.name === undefined ? null : <RNText style={styles.name}>{entry.name}</RNText>}
           {/* Origin as persistent content — the same which-layer-supplied-this the rates panel
-              renders, so it is the same component. Never a tone and never a tooltip (`F8-07`). */}
+              renders, so it is the same component. Never a tone and never a tooltip. */}
           <ValueSource {...row.origin} />
           {/* Deletability follows origin: the floor takes the delete's place. */}
           {row.pack ? (

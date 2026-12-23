@@ -5,7 +5,7 @@ const CLAUSE =
 
 /**
  * Terms long enough that the page plan prints them on more than one sheet and short enough to stay
- * within their three (`M06-15`): `count` numbered clauses — 18 print on two sheets, 40 run past three.
+ * within their three: `count` numbered clauses — 18 print on two sheets, 40 run past three.
  */
 export function numberedTerms(count: number): RichTextValue {
   return {

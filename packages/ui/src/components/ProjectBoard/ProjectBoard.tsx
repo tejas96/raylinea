@@ -20,7 +20,7 @@ import './ProjectBoard.css';
 const BOARD_WIDE_FROM = 960;
 
 /**
- * The board on the web (`SCR-M08-01`), sized from its own room (its wrapper, never the window):
+ * The board on the web, sized from its own room (its wrapper, never the window):
  * the large title, the list top every list page shares — the summary, the search with the order
  * and the manager filter, the stage chips — then *To do*, *Waiting* and every project by stage.
  * Narrow, one column as the phone draws it; wide, the day's work in a column beside OneOhm's table.

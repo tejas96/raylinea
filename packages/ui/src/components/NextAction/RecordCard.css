@@ -4,7 +4,7 @@
    actions) and on a control inside marks — never on the marks row itself, which is words. As a role="button" wrapper a real "Call" button there was invalid nesting,
    unreachable as a separate control, and one tap fired both.
 
-   A record card is a tile (F7-49): its fill, no shadow and its ground are drawn by the tiles' list
+   A record card is a tile: its fill, no shadow and its ground are drawn by the tiles' list
    (primitives/Ground/Ground.css), so a control inside it turns white. Flat at rest, so the pointer
    shows by `Card`'s ring alone.
 

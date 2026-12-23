@@ -1,5 +1,5 @@
 /**
- * Where an open proposal stands for the forecast (`M13-03`, `T-M13-007`): shared or opened and not
+ * Where an open proposal stands for the forecast: shared or opened and not
  * yet answered, the customer asked for changes, or the customer accepted and the win is not yet
  * confirmed. A leaf file: the market pack gives each its likelihood (`format/proposal-facts.ts`).
  */

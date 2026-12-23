@@ -21,9 +21,9 @@ import {
 } from './support';
 
 /**
- * Quick add over the wire (`M02-01`, `M02-03`, `M02-05`, `M02-13`): a number alone saves a lead
+ * Quick add over the wire: a number alone saves a lead
  * whose missing facts read as gaps, the type typed at capture is the segment every read carries,
- * and every read carries a source from the closed set. A retried send makes one lead (`F4-07`).
+ * and every read carries a source from the closed set. A retried send makes one lead.
  */
 
 const here = aStaffedCompany('Quick Add EPC', { owner: [FOUNDER_ROLE] });

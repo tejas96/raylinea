@@ -19,7 +19,7 @@ import {
   useCustomerLinkPage,
 } from './use-customer-link-page';
 
-/** The sheets the customer answers on (`SCR-F5-01`): Accept, the four ways to ask, and each of them. */
+/** The sheets the customer answers on: Accept, the four ways to ask, and each of them. */
 export type CustomerSheet = 'accept' | 'more' | 'ask' | 'call' | 'change' | 'decline';
 
 /** A two-hour window the customer may ask to be called in, on their own device's clock. */
@@ -40,7 +40,7 @@ const HOUR_MS = 3_600_000;
 const DAY_MS = 24 * HOUR_MS;
 
 /**
- * The windows offered from `now` (`F5-54`): this evening while it has not begun, tomorrow morning
+ * The windows offered from `now`: this evening while it has not begun, tomorrow morning
  * and tomorrow evening. Whether the hour is lawful is the server's to judge (`callRequestDueAt`);
  * a window it cannot use becomes the next lawful moment, and the page then says when.
  */
@@ -69,10 +69,10 @@ export interface CustomerPageScreenOptions {
 }
 
 /**
- * The customer's page as its screen draws it (`SCR-F5-01`…`04`): the link's read and acts
+ * The customer's page as its screen draws it: the link's read and acts
  * (`useCustomerLinkPage`), the proposal's value set as the document's parts take it, and the one
  * answer sheet that is open with what the customer has typed in it. A sheet closes when its act
- * lands; a refusal keeps it open with its reason where the person acted (`F5-47`).
+ * lands; a refusal keeps it open with its reason where the person acted.
  */
 export interface CustomerPageScreen extends CustomerLinkPage {
   /** The proposal the page shows, in the shape `ProposalBlocks` take; `null` on any other page. */
@@ -80,8 +80,8 @@ export interface CustomerPageScreen extends CustomerLinkPage {
   /** The part categories the proposal fills (`requiredCategories`); empty on any other page. */
   readonly categories: readonly ComponentCategory[];
   /**
-   * The reader's language (`F5-08`), once the page has answered: the contact's, else the customer's,
-   * else the company's. `null` before, and for a language this build does not hold (`F3-05`).
+   * The reader's language, once the page has answered: the contact's, else the customer's,
+   * else the company's. `null` before, and for a language this build does not hold.
    */
   readonly language: UiLanguage | null;
   /**

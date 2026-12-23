@@ -8,7 +8,7 @@ import type {
   TrackRecordStepModel,
 } from './proposal-builder-model';
 
-/** Steps 1, 2, 10 and 11: the company, its track record, the client and the bank (`M06-07`, `M06-08`, `M06-16`, `M06-17`). */
+/** Steps 1, 2, 10 and 11: the company, its track record, the client and the bank. */
 
 type Wire = ProposalFieldSetWire;
 const OWN_COVER = 'own';

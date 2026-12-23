@@ -24,7 +24,7 @@ function sheetsOfPage(page: ProposalPage, fields: SheetFields): number {
 }
 
 /**
- * One sheet of the document: a page, and which of its sheets this is. The terms (`M06-15`), the
+ * One sheet of the document: a page, and which of its sheets this is. The terms, the
  * timeline and the price page run over more than one when their lists are long; every other page
  * is one sheet.
  */

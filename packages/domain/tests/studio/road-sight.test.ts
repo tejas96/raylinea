@@ -45,7 +45,7 @@ const EDGE = roofEdgePoints(HOUSE, HOUSE_M);
 /** A photo on the street 25 m north of the house, its lens 2.5 m up. */
 const NORTH_STREET = { east: 0, north: 25, height: 2.5 };
 
-describe('the roof’s edge a photo is asked to see (T-M05-002, part i)', () => {
+describe('the roof’s edge a photo is asked to see', () => {
   it('is a point a metre along every side, at the roof’s height', () => {
     expect(EDGE).toHaveLength(40);
     expect(EDGE.every((point) => point.up === HOUSE_M)).toBe(true);

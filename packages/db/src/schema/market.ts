@@ -12,25 +12,25 @@ import {
 } from 'drizzle-orm/pg-core';
 
 /**
- * The market pack, stored (`T-FCORE-016`). Both tables are READABLE GLOBAL reference data: no
+ * The market pack, stored. Both tables are READABLE GLOBAL reference data: no
  * `tenant_id`, no RLS, SELECT for every member of `app_user` and no write privilege — the publish
- * command on the admin path is the only writer (`F1-12`). `GLOBAL_READABLE_TABLES` in the
+ * command on the admin path is the only writer. `GLOBAL_READABLE_TABLES` in the
  * tenancy scan holds that; this file mirrors the migration and is what the application
  * queries through.
  */
 
-/** One market's configuration as a versioned unit (`F1-01`). The code is the whole identity. */
+/** One market's configuration as a versioned unit. The code is the whole identity. */
 export const marketPack = pgTable(
   'market_pack',
   {
-    /** ISO 3166-1 alpha-2, the `MarketCode` brand re-minted on read — never a label (`F1-09`). */
+    /** ISO 3166-1 alpha-2, the `MarketCode` brand re-minted on read — never a label. */
     marketCode: text('market_code').primaryKey(),
   },
   (table) => [check('market_pack_market_code_alpha2', sql`${table.marketCode} ~ '^[A-Z]{2}$'`)],
 );
 
 /**
- * One published, dated revision of a pack (`F1-11`). The pair `(market_code, revision)` IS the
+ * One published, dated revision of a pack. The pair `(market_code, revision)` IS the
  * identity an output pins, so no surrogate id doubles it. Everything else the pack says lives
  * in ONE payload column: the currency and the launch-gate facts derive from it, and a column
  * beside it would be a second home for one fact. A ninth key is therefore a data change, not a

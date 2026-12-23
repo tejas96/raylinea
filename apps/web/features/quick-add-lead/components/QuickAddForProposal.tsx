@@ -15,7 +15,7 @@ import {
 import { QuickAddDuplicateSheet } from './QuickAddDuplicateSheet';
 
 /**
- * *New proposal*'s "Who is it for?" (`T-M06-001`, `M06-05`): the same capture as quick add, so every
+ * *New proposal*'s "Who is it for?": the same capture as quick add, so every
  * proposal hangs on a lead. The number is asked first; one that is already a lead the person
  * reaches shows that lead and *Use {name}*, so no second lead is made. Closing it creates neither
  * a lead nor a proposal. A number on a lead out of the person's reach offers only the duplicate

@@ -3,7 +3,7 @@ import { createTranslator, LEAD_DETAIL } from '@raylinea/i18n';
 import { LeadActionDock } from '@raylinea/ui';
 
 /**
- * A closed lead (`M02-32`, disqualified or junk) offers Reopen alone in both layouts — the phone's
+ * A closed lead (disqualified or junk) offers Reopen alone in both layouts — the phone's
  * dock and the wide web's grid — so nobody calls or books a closed lead by mistake.
  */
 const { t } = await createTranslator('en');

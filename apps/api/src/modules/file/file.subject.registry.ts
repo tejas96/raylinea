@@ -20,7 +20,7 @@ export type SubjectJudge = (
 ) => Promise<boolean>;
 
 /**
- * Who answers for a `subject` kind's files (`M02-32`, `M08-30`, ruling 2026-11-10): the module that
+ * Who answers for a `subject` kind's files (ruling 2026-11-10): the module that
  * owns the record registers its judge when it starts, so this module asks without importing it —
  * the CRM for a lead, projects for a project and for a lead read through the project won from it.
  * Any judge saying yes is a yes; a kind no module judges answers no.

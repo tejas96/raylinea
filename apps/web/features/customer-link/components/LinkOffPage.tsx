@@ -7,7 +7,7 @@ import { CustomerFrame } from './CustomerFrame';
 import { PersonCard } from './PersonCard';
 
 /**
- * The page of a link that cannot serve (`SCR-F5-04`, `F5-25`): what happened, what to do, and a
+ * The page of a link that cannot serve: what happened, what to do, and a
  * person with a number — never a blank page, and nothing about the proposal or the customer.
  */
 export function LinkOffPage({ page, onRetry }: { page: CustomerPage; onRetry: () => void }) {
@@ -51,7 +51,7 @@ export function LinkOffPage({ page, onRetry }: { page: CustomerPage; onRetry: ()
   );
 }
 
-/** Too many visits across every link (`F5-78`): the page never learned whose address this is. */
+/** Too many visits across every link: the page never learned whose address this is. */
 export function LinkBusyPage({ onRetry }: { onRetry: () => void }) {
   const words = customerBusyWords(useTranslate());
   return (

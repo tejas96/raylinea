@@ -4,7 +4,7 @@ import { roofSceneOf } from '../../src/studio/roof-scene-build';
 import { box, designOf, FACTS, roofOf, SHED, TERRACE } from './roof-meet-support';
 
 /**
- * A sloped roof's walls stand inside its drip edge (`T-M05-002`, part e): the outline drawn is the
+ * A sloped roof's walls stand inside its drip edge: the outline drawn is the
  * drip edge, the overhang is the market's until a person sets it, and a side another roof meets
  * has none.
  */

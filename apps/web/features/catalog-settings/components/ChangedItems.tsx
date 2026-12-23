@@ -5,7 +5,7 @@ import { useI18n } from '@raylinea/i18n/react';
 import { CatalogAttribution, useCatalogFormats } from '@raylinea/ui';
 
 /**
- * *Why a price is what it is* under the rates in the 375 layout (`SCR-M01-15` m15-d); the 1536
+ * *Why a price is what it is* under the rates in the 375 layout; the 1536
  * Rates tab draws none, its items table carries the same attribution. Nothing changed: no table;
  * a failed read says so, with *Try again*.
  */

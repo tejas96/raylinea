@@ -23,7 +23,7 @@ import {
 import { aRecordingTemporal } from '../support/temporal';
 
 /**
- * The durable handoff (AC-3, `infra/temporal/README.md` §5), against REAL state: an event commits
+ * The durable handoff (`infra/temporal/README.md` §5), against REAL state: an event commits
  * with the change that writes it or not at all, and a dispatcher that dies between the start and
  * its mark starts the SAME workflow id when it retries — never a second one. Only Temporal's own
  * client is replaced, by a recorder under the real gateway: the api tests run with no Temporal
@@ -142,7 +142,7 @@ describe.skipIf(skip)('the orchestration outbox, against a migrated database', (
     expect((await rowOf(event.eventId))?.dispatchedAt).toBeInstanceOf(Date);
   });
 
-  it('a payment’s receipt event starts its receipt workflow, by the fast path and by the sweep (M11-45)', async () => {
+  it('a payment’s receipt event starts its receipt workflow, by the fast path and by the sweep', async () => {
     // Written as recording a payment writes it (`projects.payments.repository.ts`).
     const receipt = { eventId: uuidv7(), tenantId: company.tenantId, entryId: uuidv7() };
     const missed = { eventId: uuidv7(), tenantId: company.tenantId, entryId: uuidv7() };

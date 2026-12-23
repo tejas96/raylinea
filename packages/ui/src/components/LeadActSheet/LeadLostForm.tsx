@@ -20,7 +20,7 @@ import { useReportHolds } from './use-form-holds';
 type LostForm = Extract<LeadActForm, { kind: 'lost' }>;
 
 /**
- * Mark lost (`M07-63`, `M02-54`): who is being lost, the seven reasons as tiles, and for
+ * Mark lost: who is being lost, the seven reasons as tiles, and for
  * *Postponed* the day it comes back — a week, a month, three months or a day picked — said as the
  * moment it returns to Today. The send names the reason and sleeps until the form is complete.
  */

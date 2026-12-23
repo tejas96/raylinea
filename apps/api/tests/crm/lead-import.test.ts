@@ -35,7 +35,7 @@ import {
 } from './support';
 
 /**
- * The lead import (`M02-18`…`M02-21`, `T-M02-005`): a stored spreadsheet read, its columns guessed
+ * The lead import: a stored spreadsheet read, its columns guessed
  * from English, Hindi or Marathi headers, a preview that counts rows and duplicates by phone before
  * anything lands, a run that skips duplicates unless told to log them as enquiries — never a second
  * customer — and a report naming every rejected row and the count that landed. Owner and Sales
@@ -127,7 +127,7 @@ describe.skipIf(skip)('the lead import, over HTTP against a migrated database', 
       const first = await imported(file());
       const previewed = await mappedAndPreviewed(world, manager(), first, COLUMNS);
       expect(previewed.counts).toEqual({ rows: 4, duplicates: 3, rejected: 0 });
-      // Rajesh's leads lie outside the manager's scope: the sheet's three facts only (`M02-08`).
+      // Rajesh's leads lie outside the manager's scope: the sheet's three facts only.
       const duplicates = await rowsOf(manager(), first.id, '&verdict=duplicate');
       const [firstOfNew] = await rowsOf(manager(), first.id, '&verdict=new');
       expect(duplicates.map((row) => [row.duplicateOf?.kind ?? null, row.repeatsRow])).toEqual([

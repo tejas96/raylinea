@@ -53,7 +53,7 @@ export interface BillingPageWords {
   readonly strip: BillingPageStripWords;
   /** A pack's own label in the reader's language — the market's name, the mandate's rail. */
   packText(label: PackLabel): TranslatedText;
-  /** Whose act billing is, for a person who is not the Owner (`M12-56`). */
+  /** Whose act billing is, for a person who is not the Owner. */
   scope(owners: TenantOwners | null): TranslatedText | null;
   /** Why an act did not land. */
   failure(why: string): TranslatedText;

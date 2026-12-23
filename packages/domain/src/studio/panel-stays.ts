@@ -6,7 +6,7 @@ import { panelSizeOf, type RowGround, type RowLay, rowLayOf } from './panel-rows
 import type { Settling } from './panel-settle';
 import type { PanelKind, PanelRow } from './panels';
 
-/** The rows a new layout goes round (`T-M05-004`): those a person changed or locked. */
+/** The rows a new layout goes round: those a person changed or locked. */
 
 const RADIANS = Math.PI / 180;
 /** Two rows of one side touch: a place saved to the centimetre never shuts out the row it stood in. */

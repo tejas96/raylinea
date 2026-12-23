@@ -16,18 +16,18 @@ import { dealSegmentSchema } from './vocabulary';
 const c = initContract();
 
 /*
- * Capture (`SCR-M02-01`, `M02-01`…`M02-16`, `M02-66`): the live number check, the quick add, and the
+ * Capture: the live number check, the quick add, and the
  * dedupe sheet's three answers — log an enquiry, ask the owner, or keep both with a reason.
  */
 
-/** The live check on the phone field (`M02-07`): what the number already belongs to, if anything. */
+/** The live check on the phone field: what the number already belongs to, if anything. */
 export const customerMatchQuerySchema = z.object({ phone: phoneE164Schema });
 export type CustomerMatchQuery = z.infer<typeof customerMatchQuerySchema>;
 
 export const customerMatchSchema = z.object({ match: dedupeMatchSchema.nullable() });
 export type CustomerMatch = z.infer<typeof customerMatchSchema>;
 
-/** What a capture typed — the four fields, of which only the number is required (`M02-01`, `M02-03`). */
+/** What a capture typed — the four fields, of which only the number is required. */
 const typedCaptureShape = {
   phoneE164: phoneE164Schema,
   name: personNameSchema.optional(),
@@ -37,7 +37,7 @@ const typedCaptureShape = {
 };
 
 /**
- * Who referred the lead (`M02-16`): an existing customer, or a name typed for someone who is not
+ * Who referred the lead: an existing customer, or a name typed for someone who is not
  * one — exactly one of the two.
  */
 export const referredBySchema = z
@@ -48,7 +48,7 @@ export const referredBySchema = z
   });
 
 /**
- * Create anyway (`M02-12`): the customer the number met, and the mandatory reason. Both records
+ * Create anyway: the customer the number met, and the mandatory reason. Both records
  * then exist and are linked; the reason joins both timelines and the audit log.
  */
 export const keepBothSchema = z.object({
@@ -57,9 +57,9 @@ export const keepBothSchema = z.object({
 });
 
 /**
- * Quick add (`M02-01`). A number that already belongs to a customer or a contact is refused with
+ * Quick add. A number that already belongs to a customer or a contact is refused with
  * the sheet's facts unless `keepBoth` names that same customer; the server checks again under a
- * lock, so the second of two same-moment saves meets the sheet with its typing kept (`M02-66`).
+ * lock, so the second of two same-moment saves meets the sheet with its typing kept.
  */
 export const createLeadSchema = z
   .object({
@@ -67,8 +67,8 @@ export const createLeadSchema = z
     referredBy: referredBySchema.optional(),
     keepBoth: keepBothSchema.optional(),
     /**
-     * *New proposal*'s capture (`T-M06-001`): the lead is the maker's own from its first moment,
-     * so a Sales Executive opens the builder on it at once. Absent: it waits unassigned (`M02-50`).
+     * *New proposal*'s capture: the lead is the maker's own from its first moment,
+     * so a Sales Executive opens the builder on it at once. Absent: it waits unassigned.
      */
     ownedByCapturer: z.literal(true).optional(),
   })
@@ -76,14 +76,14 @@ export const createLeadSchema = z
 export type CreateLead = z.infer<typeof createLeadSchema>;
 
 /**
- * Log enquiry on existing (`M02-11`): what was typed lands on the existing lead's timeline and its
+ * Log enquiry on existing: what was typed lands on the existing lead's timeline and its
  * owner is told; nothing about its stage, owner or assignment changes.
  */
 export const logEnquirySchema = z.object(typedCaptureShape).strict();
 export type LogEnquiry = z.infer<typeof logEnquirySchema>;
 
 /**
- * An enquiry logged on a lead outside the reader's scope (`M02-08`): which lead, and when — no more
+ * An enquiry logged on a lead outside the reader's scope: which lead, and when — no more
  * than the dedupe sheet already showed of it.
  */
 export const enquiryLoggedSchema = z.object({
@@ -93,7 +93,7 @@ export const enquiryLoggedSchema = z.object({
 export type EnquiryLogged = z.infer<typeof enquiryLoggedSchema>;
 
 /**
- * Open existing on a lead outside the person's scope (`M02-08`, `M02-66`): the enquiry is logged
+ * Open existing on a lead outside the person's scope: the enquiry is logged
  * naming the asker, and the lead's owner — or the EPC Owner when it has none — is told.
  */
 export const ownerRequestSchema = logEnquirySchema;
@@ -107,7 +107,7 @@ export const ownerRequestSentSchema = z.object({
 });
 export type OwnerRequestSent = z.infer<typeof ownerRequestSentSchema>;
 
-/** The capture's own refusal: the number belongs to a customer or a contact already (`M02-07`). */
+/** The capture's own refusal: the number belongs to a customer or a contact already. */
 export const captureErrorCodes = ['DUPLICATE_PHONE'] as const;
 export const captureErrorCodeSchema = z.enum(captureErrorCodes);
 

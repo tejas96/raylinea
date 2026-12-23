@@ -5,7 +5,7 @@ import type { StepState } from './onboarding-steps';
 import type { TenantSegment } from './segment';
 import { isTypicalSystemSize, whatYouSellUnanswered } from './what-you-sell';
 
-/** The profile's five parts, in the order the screen lists them (`SCR-M01-05`). */
+/** The profile's five parts, in the order the screen lists them. */
 export const COMPANY_PROFILE_PARTS = [
   'identity',
   'address',
@@ -15,7 +15,7 @@ export const COMPANY_PROFILE_PARTS = [
 ] as const;
 export type CompanyProfilePart = (typeof COMPANY_PROFILE_PARTS)[number];
 
-/** Where a part can stand when shut: what it holds, said in one word beside its title (`F7-12`). */
+/** Where a part can stand when shut: what it holds, said in one word beside its title. */
 export const COMPANY_PROFILE_STANDINGS = [
   'name_only',
   'city_only',
@@ -45,7 +45,7 @@ export function standingMark(standing: CompanyProfileStanding): StandingMark {
 }
 
 /**
- * Bank details typed half way (`M06-17`): one to three of the four facts, kept so the owner is not
+ * Bank details typed half way: one to three of the four facts, kept so the owner is not
  * asked for them again. Never bank details: a document reads the whole or nothing.
  */
 export type BankDetailsTyped = { readonly [Fact in keyof BankDetails]: BankDetails[Fact] | null };
@@ -84,8 +84,7 @@ export interface CompanyProfileFacts {
 
 /**
  * Where a part stands. The street address alone makes the address `added`; bank details are all
- * four facts or none (`M06-17`); a registration is judged by the market's format and nothing else
- * (`M01-25`).
+ * four facts or none; a registration is judged by the market's format and nothing else.
  */
 export function companyProfileStanding(
   part: CompanyProfilePart,
@@ -129,10 +128,10 @@ export interface CompanyProfileSave {
 /**
  * What a save writes. Bank details are written whole, or as the half that is typed, never both. A
  * malformed registration is left out and stops nothing — the api would refuse the whole list for
- * it, and `M01-25` keeps the way on open. A size that is no declaration is written as none, so what
+ * it, and the rule keeps the way on open. A size that is no declaration is written as none, so what
  * is stored stands as the screen says it. The step is `completed` once a part of this screen's own
- * holds a fact — a logo, or a bank fact typed half way, is one — and `skipped` while none does
- * (`M01-24`). The logo is not sent here: `companyProfileSaveOf` names one a save stored.
+ * holds a fact — a logo, or a bank fact typed half way, is one — and `skipped` while none does.
+ * The logo is not sent here: `companyProfileSaveOf` names one a save stored.
  */
 export function companyProfileSave(facts: CompanyProfileFacts, tax: TaxPack): CompanyProfileSave {
   const address = typed(facts.address);
@@ -164,7 +163,7 @@ export function companyProfileSave(facts: CompanyProfileFacts, tax: TaxPack): Co
 }
 
 /**
- * The letterhead the profile builds, as the wide screen previews it (`SCR-M01-05`, `d-default`):
+ * The letterhead the profile builds, as the wide screen previews it (`d-default`):
  * only what the fields hold. A fact that is `null` or empty is drawn as nothing.
  */
 export interface CompanyLetterhead {

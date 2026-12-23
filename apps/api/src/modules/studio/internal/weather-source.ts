@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { heightsSchema } from './weather-heights';
 
 /**
- * The outside sources of a site's weather (`T-M05-005`), all free and keyless. Each is asked for a
+ * The outside sources of a site's weather, all free and keyless. Each is asked for a
  * PLACE — the pin rounded to a tenth of a degree, the finest point that leaves us — answers one fact,
  * and REJECTS when it does not answer: the api keeps nothing new then, and the fact stays as it
  * stood — not known, or an answer kept before, shown with its day.

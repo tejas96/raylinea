@@ -8,7 +8,7 @@ import { readyBlockChecked, steelFrameSchema, steelLimitsSchema, steelName } fro
 const c = initContract();
 
 /*
- * A company's own frames (`T-M05-005`): a frame of the steel kept once, for any of its designs
+ * A company's own frames: a frame of the steel kept once, for any of its designs
  * to take. A design copies the frame whole, with its own id, `own` set to this row's id and `name` to
  * this row's name, so a later change, a new signature or the archive here moves nothing in a design
  * that took it. Every member who draws designs reads and writes them; marking one as signed is the

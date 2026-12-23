@@ -21,7 +21,7 @@ import type { RoofSunlight } from './site-sun-shown';
 import { roofSunlightOf, yearSunSamples } from './site-sunlight';
 
 /**
- * What the height map reads inside each drawn roof (`T-M05-002`, part g), worked in the studio's
+ * What the height map reads inside each drawn roof, worked in the studio's
  * Web Worker: the sharp grid that holds the roof (else the metre one), its building's ground, and
  * the person's line-up — the map moved under the roof and lifted, never the roof.
  */
@@ -101,7 +101,7 @@ function groundAt(
 }
 
 /**
- * The ground each roof stands on (`T-M05-002`, G1), in the map's own metres, never lifted: its
+ * The ground each roof stands on, in the map's own metres, never lifted: its
  * building's, read under the roof on the ground it stands on — a roof on a roof, or a part of one,
  * stands on its root's. The map moved by the line-up is read where it lies now; a roof off the map
  * stands on the datum. LiDAR's model and the shade model stand each roof there.
@@ -136,7 +136,7 @@ export function roofGroundsOf(
 }
 
 /**
- * The scan's low and high inside a roof (`T-M05-002g`, board frame 14): the 10th and 90th of its
+ * The scan's low and high inside a roof (board frame 14): the 10th and 90th of its
  * cells above the ground it stands on, for a sloped roof, whose height is a slope; `null` where the
  * map does not reach it.
  */
@@ -224,7 +224,7 @@ export interface OwnBuilding {
 }
 
 /**
- * The scan's buildings the drawn roofs stand on, each once (`T-M05-002`, I4): the building under
+ * The scan's buildings the drawn roofs stand on, each once: the building under
  * each roof's middle, by the rule its ground is read by, where the line-up puts the map now and
  * lifted with it. A roof on open ground has none.
  */

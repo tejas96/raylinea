@@ -9,7 +9,7 @@ import {
 import { projectNumberOf, receiptNumberOf } from '@raylinea/domain/server';
 import { receiptMessage, type Translator } from '@raylinea/i18n';
 
-/** What a receipt's text states (`M11-41`): the payment, its part and who recorded it. */
+/** What a receipt's text states: the payment, its part and who recorded it. */
 export interface ReceiptTextFacts {
   readonly receiptNumber: number;
   readonly company: string;
@@ -31,8 +31,8 @@ export function paymentModeIn(pack: MarketPack, mode: string | null, language: U
 }
 
 /**
- * The receipt as text, in the reader's language (`F3-06`): one wording for the payments screen and
- * the customer's link, which both say a person recorded the money, never a bank (`M11-42`, `F5-59`).
+ * The receipt as text, in the reader's language: one wording for the payments screen and
+ * the customer's link, which both say a person recorded the money, never a bank.
  */
 export function receiptTextOf(
   t: Translator['t'],
@@ -46,7 +46,7 @@ export function receiptTextOf(
     customer: facts.customer,
     project: projectNumberOf(facts.projectNumber),
     part: facts.part,
-    /* A receipt states what was received to the minor unit: ₹19,057.50, never ₹19,058 (`F1-07`). */
+    /* A receipt states what was received to the minor unit: ₹19,057.50, never ₹19,058. */
     amount: formatMinorUnits(pack.formats, minorUnits(facts.amountMinor)),
     mode: paymentModeIn(pack, facts.mode, language),
     date: facts.receivedOn ?? '',

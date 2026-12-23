@@ -17,7 +17,7 @@ import type { PictureGrid } from './site-shift';
 import { type UtmZone, utmOf } from './site-utm';
 
 /**
- * The server's read of a height map (`T-M05-002`, part g): Google's rasters, laid on its UTM grid,
+ * The server's read of a height map: Google's rasters, laid on its UTM grid,
  * read onto the site's own ground — metres east and north of the pin — and turned into the small
  * site data the studio needs: the heights round the roofs, the heights to the data's edge, each
  * building's outline, its ground and its eaves, and a grey picture to line the height map up with

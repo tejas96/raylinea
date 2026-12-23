@@ -10,7 +10,7 @@ import { setbackLines } from './roof-setback';
 import { formPicksOf } from './roof-slope-way';
 
 /**
- * What the kernel works out once for a design (`T-M05-002`, part e) and every picture of it then
+ * What the kernel works out once for a design and every picture of it then
  * reads — the 3D model, the top view's marks: each roof's sides split where another roof takes
  * them, and each sloped roof's faces.
  */

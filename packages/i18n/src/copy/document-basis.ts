@@ -2,9 +2,9 @@ import type { BasisLine } from '@raylinea/domain';
 import type { MessageRef } from '../runtime';
 
 /**
- * The two basis lines (`F8-20`, `F8-22`), fixed copy. The English is the canonical identity of each
- * line, verbatim from the PRD: an edit here is a change to the product's promise, never a tidy-up.
- * A translation keeps every clause — the confirming step included (§F8.4 Localization notes).
+ * The two basis lines, fixed copy. The English is the canonical identity of each
+ * line, a fixed text: an edit here is a change to the product's promise, never a tidy-up.
+ * A translation keeps every clause — the confirming step included.
  * Which line a document carries is `basisLineOf`'s, in `@raylinea/domain`.
  */
 export const BASIS_LINE_WORD: Record<BasisLine, MessageRef> = {

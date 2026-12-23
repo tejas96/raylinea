@@ -9,7 +9,7 @@ import { footMatricesOf, frameMatricesOf, panelMatricesOf } from './panel-meshes
 import { slabGeometryOf } from './panel-slabs';
 
 /**
- * Some rows of panels in the scene (`T-M05-004`, plan §10): each panel with its frame and its legs, the
+ * Some rows of panels in the scene (plan §10): each panel with its frame and its legs, the
  * legs left out where no eye sees them, and on a very big site each run of panels as one slab.
  */
 

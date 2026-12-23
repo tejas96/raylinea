@@ -5,7 +5,7 @@ import { useContext, useEffect, useState } from 'react';
 import { SiteReaderContext } from './site-readers';
 import type { PanelGround } from './use-panel-design';
 
-/** Why the place a person pressed is empty (`T-M05-004`, S7): read off the page's thread, once a press. */
+/** Why the place a person pressed is empty: read off the page's thread, once a press. */
 
 /** What the place is read against: the rows as they stand, and how that roof is laid. */
 export interface PlaceAsked {

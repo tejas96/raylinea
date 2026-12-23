@@ -36,7 +36,7 @@ const BATCH = 100;
 const ADD_BATCH = 25;
 
 /**
- * The overage sweep (`M12-35`): each closed, settled period's use past the company's allowance,
+ * The overage sweep: each closed, settled period's use past the company's allowance,
  * reckoned once at the book's published rates, then added to the mandate's next debit so the
  * gateway collects it — or, on a payment link, carried by the renewal link (`renewal.service.ts`). Which meters bill and how is domain's (`commerce/overage.ts`).
  */
@@ -77,7 +77,7 @@ export class OverageService {
 
   /**
    * One period's add-ons, against the company's allowance as it stands now (support credit
-   * included). The book's bundles are per month (`BM-41`), so a yearly period is reckoned in its
+   * included). The book's bundles are per month, so a yearly period is reckoned in its
    * calendar months, each against the monthly allowance. A pack the book cannot bill by is logged and passed over, so it never holds back
    * the rest of the batch; the period stays unreckoned until it falls out of reach.
    */

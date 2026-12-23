@@ -11,7 +11,7 @@ import type { BillingRefundAskProps } from './BillingHome.parts.types';
 import { plain } from './BillingHome.values';
 
 /**
- * The refund's one ask on the phone (D9, `F8-34`): composed as the cancel sheet is — what goes
+ * The refund's one ask on the phone: composed as the cancel sheet is — what goes
  * back, that the plan ends today and that the data is kept, shown before the `destructive` act.
  */
 export function BillingRefundAsk(props: BillingRefundAskProps) {

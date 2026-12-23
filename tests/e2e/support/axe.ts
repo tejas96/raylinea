@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page } from '@playwright/test';
 
 /**
- * `F7-26`: a missing accessible label fails the build. Only `serious` and `critical` fail —
+ * A missing accessible label fails the build. Only `serious` and `critical` fail —
  * `moderate` findings such as a page with no level-one heading stay with review — so raising
  * the bar is one line here, never a spec's own filter. Run it once the landing's words are
  * visible; it waits out any animation still running. It waits for the page's title first: a client

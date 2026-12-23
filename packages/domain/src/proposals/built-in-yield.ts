@@ -2,7 +2,7 @@ import type { AreaGrain, AreaRef } from '../format/areas';
 import type { MonthlyFigures } from './field-set';
 
 /**
- * The built-in estimate (`F8-08`, `F8-10`, `T-M06-033`): what fills a proposal's generation when
+ * The built-in estimate: what fills a proposal's generation when
  * the source of record does not answer in time. Not a formula — a lookup of the source's own
  * recorded answers, kWh a month for 1 kWp at zero loss, one row per district and one per region for
  * a region-only pick — so it earns the label "Built-in estimate ±10%" by measurement.

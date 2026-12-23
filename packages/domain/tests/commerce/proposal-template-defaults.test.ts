@@ -6,7 +6,7 @@ import {
   sectionsIncluded,
 } from '../../src/commerce/proposal-template-defaults';
 
-describe('sectionsIncluded — the tenant’s choice made whole (M01-51, SCR-M01-19)', () => {
+describe('sectionsIncluded — the tenant’s choice made whole', () => {
   it('keeps the terms in when the tenant left them out: whether they print is not a setting', () => {
     expect(sectionsIncluded(['system'])).toEqual(['system', 'terms']);
     expect(isSectionFloor('terms')).toBe(true);

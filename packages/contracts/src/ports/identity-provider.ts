@@ -1,7 +1,7 @@
 import type { LoginProvider } from '../common';
 
 /**
- * The port a provider's ID token is checked through (`M01-02`): signed by the provider, for one
+ * The port a provider's ID token is checked through: signed by the provider, for one
  * of this product's clients, not expired, and carrying the nonce the device sent when it sent one.
  * The adapter holds the provider's key set; the caller holds the binding rule. Only the subject
  * leaves — the provider's stable account id the link is keyed on, never the email, which can

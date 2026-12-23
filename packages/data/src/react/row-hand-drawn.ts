@@ -13,7 +13,7 @@ import { type HandReady, rowDistancesOf, rowEndFits } from '@raylinea/domain/stu
 import type { PanelRowShown } from './panel-row-shown';
 import type { ModelLine, RowGrip, RowInScene, RowSpot } from './row-hand-view';
 
-/** What the scene draws round the row in hand (`T-M05-004`, S23 to S26), from the row as it stands now. */
+/** What the scene draws round the row in hand, from the row as it stands now. */
 
 /** A handle stands this far past the row, in metres: clear of the panels it changes. */
 const HANDLE_OUT_M = 0.55;

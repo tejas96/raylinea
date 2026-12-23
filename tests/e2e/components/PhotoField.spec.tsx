@@ -7,7 +7,7 @@ const add = en.t(FIRST_RUN_PROFILE.photoAdd);
 const refused = en.t(FIRST_RUN_PROFILE.photoFailedWide);
 
 /**
- * `PhotoField` as `SCR-M01-09` extends it: the medium act with its glyph, the refusal as a banner
+ * `PhotoField` as the design extends it: the medium act with its glyph, the refusal as a banner
  * inside the group, and the drop onto the circle at 1536 — which rings the circle while a file is over it.
  */
 for (const actIcon of ['camera', 'upload', 'retry'] as const) {

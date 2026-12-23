@@ -17,7 +17,7 @@ import {
 } from './studio-origin';
 
 /**
- * The Objects step through the studio's own hook (`T-M05-003`): it opens once a roof stands, a
+ * The Objects step through the studio's own hook: it opens once a roof stands, a
  * tank is three taps and one save, one Undo takes it back, a roof deleted takes its things with
  * it in the same step, and a person who may only view places nothing.
  */

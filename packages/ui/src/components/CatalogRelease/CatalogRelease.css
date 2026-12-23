@@ -1,5 +1,4 @@
-/* CatalogRelease — the publish summary and a release's before-and-after (`SCR-M01-15`,
-   `s-publish`, `d-publish`, `s-contents`). Tiles take their fill from `Ground`, through `Card`. */
+/* CatalogRelease — the publish summary and a release's before-and-after (`s-publish`, `d-publish`, `s-contents`). Tiles take their fill from `Ground`, through `Card`. */
 
 .hg-cat-release {
   display: flex;

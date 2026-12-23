@@ -59,7 +59,7 @@ export function resolveSteps(
 }
 
 /**
- * State is never carried by colour alone (F7-12) — each state has a glyph AND a word: "3 to fix" on
+ * State is never carried by colour alone — each state has a glyph AND a word: "3 to fix" on
  * an errored step that counts them, otherwise the state's own word.
  */
 export function stateWord(step: ResolvedStep, words: StepperWords): TranslatedText {

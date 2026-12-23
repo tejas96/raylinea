@@ -9,7 +9,7 @@ import { freshMobile } from '../support/phone';
 import { passTheOwnersMark } from '../support/shell';
 
 /**
- * `/leads/import` (`SCR-M02-05`, T-M02-005): the owner brings an old spreadsheet in once. Each column
+ * `/leads/import`: the owner brings an old spreadsheet in once. Each column
  * carries the field its header guesses, and nothing is imported yet; the preview states the rows and
  * the duplicates by phone before anything runs, with *Skip* the default; the run goes on when the
  * owner leaves and comes back, and its report lists every row turned away with its reason and the

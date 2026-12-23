@@ -6,7 +6,7 @@ import { useFormat } from '@raylinea/ui';
 import { EngineerGroup, EngineerLine, lookOf } from './StudioSteelEngineerLines';
 
 /**
- * The walkways in the engineer's list (`T-M05-005`, plan §7.6): once for them all, the loads the codes
+ * The walkways in the engineer's list (plan §7.6): once for them all, the loads the codes
  * give and what a rail takes, the rule, how often people come, what a lifeline anchor holds and whether
  * a metal walkway is bonded to earth; then each walkway's kilos and the legs that carry it, the fall at
  * each edge with the roof's edge and its wall, and its grating. A person stands there: the app does not

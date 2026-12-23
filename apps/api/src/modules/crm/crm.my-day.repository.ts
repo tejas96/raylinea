@@ -45,9 +45,9 @@ const countWhere = (condition: SQL) =>
 export type MyDayRead = Omit<MyDay, 'currencyCode'>;
 
 /**
- * My Day (`M07-01`…`M07-04`) on the runtime pool: the reader's own open tasks on leads their scope
- * reaches and that are active — a snoozed, dormant or closed lead's tasks wait for it to return
- * (`M02-58`). One transaction reads the company's clock, the items and the whole counts, each
+ * My Day on the runtime pool: the reader's own open tasks on leads their scope
+ * reaches and that are active — a snoozed, dormant or closed lead's tasks wait for it to return.
+ * One transaction reads the company's clock, the items and the whole counts, each
  * under the SAME predicate, which leads with the `(tenant, assignee, status, due)` index's columns.
  */
 @Injectable()

@@ -9,7 +9,7 @@ import {
 } from './panel-fill-tables';
 
 /**
- * The rows of a roof, one behind the other (`T-M05-004`): every place a row's front may stand is
+ * The rows of a roof, one behind the other: every place a row's front may stand is
  * tried, every centimetre, and the best stack of them is found at once, not one row after another.
  * A roof with corners and notches may be parted, so each part gets its own row lines.
  */

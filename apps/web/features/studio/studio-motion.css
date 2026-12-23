@@ -1,4 +1,4 @@
-/* Every moment moves (`T-M05-002`, part b, *Look and motion*): what the roof step's marks do as
+/* Every moment moves (part b, *Look and motion*): what the roof step's marks do as
    they come, answer the pointer and refuse — by transform and opacity, from the motion tokens.
    Reduced motion lands each at once; the two loops stop. */
 
@@ -129,7 +129,7 @@
   }
 }
 
-/* Many roofs (`T-M05-002`, part e). The line's chips rise in under it when a roof closes; a roof's
+/* Many roofs. The line's chips rise in under it when a roof closes; a roof's
    height on it, the picked roof's glow and the line down a sloped face draw in. Each plays once;
    under Reduce Motion the duration tokens leave the end state at once. */
 .hg-studio-kind-chips {

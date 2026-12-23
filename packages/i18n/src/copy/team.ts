@@ -4,7 +4,7 @@ import type { Translator } from '../runtime';
 import { NO_WORDS } from './assembled';
 
 /**
- * The Team screen's words (`SCR-M01-12`), chosen once for both apps (Law 11). A row's words come
+ * The Team screen's words, chosen once for both apps (Law 11). A row's words come
  * from its facts; the screens add only where each one sits.
  */
 export const TEAM = {
@@ -31,7 +31,7 @@ export const TEAM = {
   lastActive: /*i18n*/ { id: 'Last active' },
 } as const;
 
-/** A row's status in words — the Status chips and each row show them side by side (`F3-12`). */
+/** A row's status in words — the Status chips and each row show them side by side. */
 export const TEAM_STATUS_WORD: Record<TeamRowStatus, { id: string }> = {
   invited: /*i18n*/ { id: 'Invited' },
   expired: /*i18n*/ { id: 'Expired' },
@@ -39,7 +39,7 @@ export const TEAM_STATUS_WORD: Record<TeamRowStatus, { id: string }> = {
   deactivated: /*i18n*/ { id: 'Deactivated' },
 };
 
-/** What a Status chip with nobody under it says, under that chip (owner ruling, `SCR-M01-12`). */
+/** What a Status chip with nobody under it says, under that chip (owner ruling). */
 export const TEAM_EMPTY_CHIP: Record<TeamRowStatus, { id: string }> = {
   invited: /*i18n*/ { id: 'No open invites' },
   expired: /*i18n*/ { id: 'No expired invites' },
@@ -99,7 +99,7 @@ function memberLastActive(translate: Translator['t'], at: string | null, clock: 
     : translate(ROW.dated, { date: clock.dayMonth(at), time });
 }
 
-/** One row's words: the phone's line and invite bar, the table's last cell (`SCR-M01-12`). */
+/** One row's words: the phone's line and invite bar, the table's last cell. */
 export function teamRowWords(
   translate: Translator['t'],
   row: TeamRow,

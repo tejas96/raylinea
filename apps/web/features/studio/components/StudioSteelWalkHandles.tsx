@@ -17,7 +17,7 @@ import type { WalkHandlesFeed } from './StudioSteelWalkways';
 import { steelTapFirst } from './steel-marks-tap';
 
 /**
- * The ends and corners of the walkway being shaped, over the 3D (`T-M05-005`, `K07`): each a round
+ * The ends and corners of the walkway being shaped, over the 3D: each a round
  * handle a finger reaches (44 px), pulled across the roof at the walkway's own height; a *T* where it joins
  * another; the point a split cuts at; the points tapped while one is drawn. They keep to the walkway as the view moves, placed each
  * frame without a render. The arrow keys move a handle 5 cm, with Shift 1 cm; each release is one Undo,

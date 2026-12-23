@@ -15,7 +15,7 @@ import { studioSteelKitsWords } from './studio-steel-kits';
 type T = Translator['t'];
 
 /**
- * The sheets the Structure step's card opens (`T-M05-005`): each question's own numbers and choices,
+ * The sheets the Structure step's card opens: each question's own numbers and choices,
  * the floor, *Add a maker*, the legs that met a thing, a pergola's posts and rain, and the rail-less
  * points with no rib. mm, kg, m², ° and MNRE are never translated.
  */

@@ -18,7 +18,7 @@ import type { ReactNode } from 'react';
 import { noteFiguresOf } from './steel-note-line';
 
 /**
- * The lines of the engineer's list (`T-M05-005`, `E25`): each a fact, what it means, and where it comes
+ * The lines of the engineer's list: each a fact, what it means, and where it comes
  * from; the notes the design raised, and the facts of the place from the weather route. A line with a
  * place is one tap that flies the camera there, the list kept open.
  */

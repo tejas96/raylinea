@@ -1,6 +1,6 @@
 import type { AddPanels, PanelRow, SightAt } from '@raylinea/domain';
 
-/** Panels added by hand, as the card shows them (`T-M05-004`, S32). */
+/** Panels added by hand, as the card shows them. */
 
 export interface AddView extends Pick<AddPanels, 'what' | 'way' | 'across' | 'up' | 'missed'> {
   /**

@@ -12,7 +12,7 @@ import {
 import { WordedRichText } from './RichText.story';
 
 /**
- * The terms editor's frame is a field's box, as every field is (`F7-15`, `primitives/FieldBox`): the
+ * The terms editor's frame is a field's box, as every field is (`primitives/FieldBox`): the
  * form colour inside a strong hairline, the expressive field radius, and focus the accent ring. The
  * frame holds its own controls, so the link address inside it takes the fill a control takes in a
  * white box (`primitives/Ground`).

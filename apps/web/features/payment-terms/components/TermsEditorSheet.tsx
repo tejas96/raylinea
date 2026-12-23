@@ -13,14 +13,14 @@ import { useState } from 'react';
 
 type TermsPickerView = NonNullable<TermsEditorView['picker']>;
 
-/** The sheet's room from which it stands as a side panel instead (`SCR-M01-20`). */
+/** The sheet's room from which it stands as a side panel instead. */
 const PANEL_ABOVE = 720;
 
 /** The picker's sheet stands above the editor's, which stays open under it. */
 const PICKER_LAYER = 50;
 
 /**
- * The editor below width (`SCR-M01-20` m20-c … m20-d): a full sheet whose foot is the meter and
+ * The editor below width: a full sheet whose foot is the meter and
  * *Save terms*, and the stage picker chained above it — ✕ and *Done* go back to the editor.
  * A closing sheet keeps what it last drew, so nothing empties while it slides away.
  */

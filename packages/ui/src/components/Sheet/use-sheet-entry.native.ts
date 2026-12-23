@@ -15,8 +15,7 @@ export function springHome(offset: Animated.Value): Animated.CompositeAnimation 
 /**
  * The phone sheet's rise as it opens, once per opening, and whether reduced motion is on — read
  * when a sheet opens or is let go, never as a trigger, so a setting changed while a sheet is open
- * does not send it out and back. Under reduced motion the sheet is in place on its first frame
- * (`F7-51` floor 3).
+ * does not send it out and back. Under reduced motion the sheet is in place on its first frame.
  */
 export function useSheetEntry(
   open: boolean,

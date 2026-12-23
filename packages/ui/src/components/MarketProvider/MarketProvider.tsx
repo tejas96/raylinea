@@ -4,8 +4,8 @@ import type { MarketProviderProps } from './MarketProvider.types';
 import { FormatContext, useFormat } from './market-context';
 
 /**
- * The one place a market's number, currency, clock, compact AND DATE rules are supplied
- * (F1 / F3-20 / F3-22). Wrap the app once; every component that renders a figure or a date reads
+ * The one place a market's number, currency, clock, compact AND DATE rules are supplied.
+ * Wrap the app once; every component that renders a figure or a date reads
  * from it. A market overrides by supplying a pack here, never by editing a component.
  *
  * It renders no markup of its own on either platform, so the two halves are the same provider.

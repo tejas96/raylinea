@@ -6,7 +6,7 @@ import { fitsFor, scanOf } from './scan-fit-support';
 import { boxOf } from './site-support';
 
 /**
- * LiDAR's Move (`T-M05-002g`, board frames 11–14): roofs that touch are one building, moved as one
+ * LiDAR's Move (board frames 11–14): roofs that touch are one building, moved as one
  * piece; Match the scan finds where the scan sees each building and hands its flat roofs' heights
  * to the data; Back to as drawn puts them back as the design opened.
  */

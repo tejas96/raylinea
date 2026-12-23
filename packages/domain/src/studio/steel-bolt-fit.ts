@@ -3,7 +3,7 @@ import type { SteelJointFacts } from '../format/steel-joint-facts';
 import type { SteelBolt } from './steel';
 
 /**
- * How long a bolt is and what goes on it (`T-M05-005`): its length from what it really goes through
+ * How long a bolt is and what goes on it: its length from what it really goes through
  * — every ply, a closed tube wall to wall, a plate washer, its nut — the crush sleeve in each closed
  * tube it crosses, the square plate washer over a slot, the inner sleeve that joins two tubes, a
  * base plate's holes and a welded tube's vent. The maker, the parts list, the holes and the joint's

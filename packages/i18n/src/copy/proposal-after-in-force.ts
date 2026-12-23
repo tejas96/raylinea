@@ -55,7 +55,7 @@ function inForcePartLine(
   return share === null ? t(IN_FORCE.dueRest, { stage }) : t(IN_FORCE.dueShare, { stage, share });
 }
 
-/** `PutInForceSheet`'s words (`M08-50`, `M11-14`). */
+/** `PutInForceSheet`'s words. */
 export function putInForceWords(
   t: T,
   formats: Pick<ProposalVersionsFormats, 'money'> & {

@@ -1,11 +1,11 @@
 /**
- * `M08-08` — the one canonical stage chain every project runs, market-neutral by ruling, and the
+ * The one canonical stage chain every project runs, market-neutral by ruling, and the
  * terminal it can leave by. A readonly tuple, so contracts derives its `z.enum` and M08's
  * migration mirrors the pgEnum from this one list when its slice lands (Law 9).
  *
- * Authored ahead of the machine because a payment tranche falls due on a stage (`M01-54`) and a
+ * Authored ahead of the machine because a payment tranche falls due on a stage and a
  * settings row validates against the CHAIN, never against one market's labels: the pack labels
- * only the stages a market names differently (`F1-22`, `format/vocabulary.ts`), and `F1-51`
+ * only the stages a market names differently (`format/vocabulary.ts`), and the rule
  * fixes two of these nine for India.
  */
 export const PROJECT_STAGE_CHAIN = [
@@ -21,7 +21,7 @@ export const PROJECT_STAGE_CHAIN = [
 ] as const;
 export type ProjectChainStage = (typeof PROJECT_STAGE_CHAIN)[number];
 
-/** Reachable from any stage, reason mandatory, terminal (`M08-08`). */
+/** Reachable from any stage, reason mandatory, terminal. */
 export const CANCELLED_STAGE = 'cancelled' as const;
 
 export const PROJECT_STAGES = [...PROJECT_STAGE_CHAIN, CANCELLED_STAGE] as const;
@@ -38,7 +38,7 @@ export function isTrancheDueStage(value: string): value is ProjectChainStage {
 }
 
 /**
- * `M08-07` — an ACTIVE project is neither handed over nor cancelled. The plan limit counts these
+ * An ACTIVE project is neither handed over nor cancelled. The plan limit counts these
  * and gates only creating one; a live project stays fully workable whatever the plan does.
  */
 export function isActiveStage(stage: ProjectStage): boolean {

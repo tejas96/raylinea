@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import type { ProvenanceProps, ProvenanceTierSpec } from '../Provenance';
 
 /**
- * The arithmetic is the SERVER's (`F4-04`: no device computes a money figure): it runs
+ * The arithmetic is the SERVER's (no device computes a money figure): it runs
  * `resolvePayable` and this block prints the result. The rows and the payable arrive as ONE value,
  * so the rows shown can never be from another draft than the payable under them. This file adds
  * only what a RENDERED line carries beyond the arithmetic.
@@ -43,11 +43,11 @@ export interface MoneySummaryWords {
   overline: TranslatedText;
   /** An unresolved line's amount — *not resolved yet*, never a zero. */
   unresolvedLine: TranslatedText;
-  /** No price: the two figures disagree, named with the distance between them (`SCR-M06-14`). */
+  /** No price: the two figures disagree, named with the distance between them. */
   disagrees: (figures: MoneyDisagreement) => TranslatedText;
   /** No price: this many lines have no resolved amount yet. */
   unresolved: (count: number) => TranslatedText;
-  /** A payable at or below zero, shown with its warning (`M06-35`). */
+  /** A payable at or below zero, shown with its warning. */
   belowZero: (payable: string) => TranslatedText;
   /** The reconciliation that agreed — *Bill of materials reconciles · ₹4,52,000*. */
   reconciles: (label: string, amount: string) => TranslatedText;
@@ -56,7 +56,7 @@ export interface MoneySummaryWords {
 export interface MoneySummaryProps {
   /**
    * The server's equation: its lines in reading order (cost · battery · tax · incentive ·
-   * discount), the payable, and its reconciliation against `SCR-M06-14`'s other figure.
+   * discount), the payable, and its reconciliation against the other figure.
    */
   equation: ResolvedMoney;
   /** The summary's own words — `moneySummaryWords(t)`. */

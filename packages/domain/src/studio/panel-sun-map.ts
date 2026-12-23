@@ -7,7 +7,7 @@ import type { SunBlockers } from './site-sun-blockers';
 import { type SunSample, sunSharesOf } from './site-sunlight';
 
 /**
- * The sun a roof keeps, place by place, before any panel stands on it (`T-M05-004`): the share of
+ * The sun a roof keeps, place by place, before any panel stands on it: the share of
  * the year's sun at the height a panel will stand, on the studio's one shade model. Read every
  * metre where a wall or a thing is near, or where two spots differ, and every fourth metre where
  * nothing is: a wide roof's middle is all one sun.

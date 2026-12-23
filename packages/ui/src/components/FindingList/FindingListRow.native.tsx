@@ -53,7 +53,7 @@ interface FindingListRowProps {
 
 /**
  * One finding: the mark, the check, its meaning in plain language, and the act that fixes it. A
- * finding is one tile (`F7-49`) — the web half's `.hg-finding-row` on `Ground.css`'s tiles list —
+ * finding is one tile — the web half's `.hg-finding-row` on `Ground.css`'s tiles list —
  * so its controls turn white.
  */
 export function FindingListRow({ finding, words, onJump, jumpLabel }: FindingListRowProps) {
@@ -76,7 +76,7 @@ export function FindingListRow({ finding, words, onJump, jumpLabel }: FindingLis
               mark={false}
             />
           </View>
-          {/* M05-58: the meaning in plain language, always — a check name is not a sentence. */}
+          {/* The meaning in plain language, always — a check name is not a sentence. */}
           {finding.meaning === undefined ? null : (
             <Text variant="body-sm" color="secondary">
               {finding.meaning}
@@ -102,7 +102,7 @@ export function FindingListRow({ finding, words, onJump, jumpLabel }: FindingLis
                   {jumpName}
                 </Button>
               )}
-              {/* MS6-27's "Auto-string now". Optional by design: most findings have no such act. */}
+              {/* The "Auto-string now". Optional by design: most findings have no such act. */}
               {finding.fix === undefined ? null : (
                 <Pressable onPress={finding.fix.onFix} style={styles.fix}>
                   <Text variant="body" style={styles.fixWords}>

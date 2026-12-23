@@ -6,7 +6,7 @@ import type { PanelSize } from './panel-rows';
 import type { RoofFacts } from './roof-levels';
 
 /**
- * Why not one panel fits on a roof that could hold them (`T-M05-004`): the strip its edge gap leaves
+ * Why not one panel fits on a roof that could hold them: the strip its edge gap leaves
  * is narrower than a panel, or what stands on it takes the room. Said with its numbers, so a person
  * knows what to change.
  */

@@ -9,7 +9,7 @@ import { StudioLengthLabel } from './StudioLengthLabel';
 const SIZE_SHAPE = 'size';
 
 /**
- * The typed rectangle before it is placed (`T-M05-002`, part c), in the top view: dashed, in the
+ * The typed rectangle before it is placed, in the top view: dashed, in the
  * error colour where it cannot stand, its lengths along its edges and its area on it. The marks
  * layer places each point on the map.
  */

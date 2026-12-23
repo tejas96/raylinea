@@ -2,7 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { ReactNode } from 'react';
 
 /**
- * **A design's cover** (`T-M05-001`): the picture of the model across a card, with one mark laid on
+ * **A design's cover**: the picture of the model across a card, with one mark laid on
  * its corner. Until the studio draws a model it is a sunken field with one word — "3D preview coming
  * soon".
  * The lead's design card and the Proposals page's 3D card draw the same one.

@@ -17,7 +17,7 @@ import {
 } from './support';
 
 /**
- * The dedupe sheet's two enquiry answers outside the reader's scope (`M02-08`, `M02-11`): they
+ * The dedupe sheet's two enquiry answers outside the reader's scope: they
  * land only on the lead the typed number belongs to — the lead the sheet showed — so a number
  * that is not its customer's or a contact's answers as an id that does not exist, writes nothing
  * and tells no owner.

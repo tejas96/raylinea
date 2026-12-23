@@ -23,7 +23,7 @@ type WebDetailPanelProps = DetailPanelProps & {
  * Right-edge master-detail drawer (480px default). Same backdrop law as `Sheet` — blurs the layer
  * behind and fades it toward white, never a dark scrim. Slides from the edge, e5.
  *
- * **An editor mounts `EditorSurface`, not this.** That component performs `F7-21`'s
+ * **An editor mounts `EditorSurface`, not this.** That component performs the
  * sheet-on-mobile / panel-on-desktop switch off the layer's own width and renders this as the
  * desktop half. Mount `DetailPanel` directly for a drawer that is a drawer at every width.
  *

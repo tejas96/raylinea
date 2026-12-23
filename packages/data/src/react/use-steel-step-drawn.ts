@@ -93,7 +93,7 @@ function steelDrawnOf(
 }
 
 /**
- * What the 3D draws of the Structure step (`T-M05-005`): the steel there is — the offer in blue glass, or
+ * What the 3D draws of the Structure step: the steel there is — the offer in blue glass, or
  * the design's own — the walkways, a picked purlin's clamp zones, the floor's own marks, and what the
  * roofs being tapped show; while a slab joint's split is asked, the joint on the floor, drawn as a tap
  * on it is (`E04`).

@@ -10,7 +10,7 @@ export interface StoredQuietHours {
 }
 
 /**
- * The company's own quiet window (`F6-14`).
+ * The company's own quiet window.
  *
  * No row is the MARKET's default, resolved by the service from the pack — so a company that has
  * never set a window stores nothing, and no number is written here.

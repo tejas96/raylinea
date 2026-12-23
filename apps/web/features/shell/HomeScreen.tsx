@@ -41,7 +41,7 @@ import { OwnerHome } from './components/OwnerHome';
 import { DOOR_PATH, settingsRowPath } from './constants';
 
 /**
- * The person's home inside the web shell (`M13-10`, `M01-17`, redesign direction A): the greeting
+ * The person's home inside the web shell (redesign direction A): the greeting
  * for the hour over the home's switcher, the role's verb as THE action, the first-proposal hero
  * with the next step, the day at a glance, then one block per held preset. The page's one heading
  * names the home; the greeting is its welcome. Every fact is `useShell()`'s and `useHomeToday()`'s,

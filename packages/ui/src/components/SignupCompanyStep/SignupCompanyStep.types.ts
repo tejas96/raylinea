@@ -5,7 +5,7 @@ import type { SignupStepsWords } from '../SignupSteps/SignupSteps.types';
 import type { TintedBlockProps } from '../TintedBlock/TintedBlock.types';
 
 /**
- * The verified number as a fact, not a field (`SCR-M01-02` decision 1): after verification it is
+ * The verified number as a fact, not a field: after verification it is
  * the account, so there is nothing to edit and no Change control — the system's value and the
  * system's chip for its standing. At 1536 it is the identity half's (decision 11).
  */
@@ -16,7 +16,7 @@ export interface SignupAccountProps {
 }
 
 /**
- * The three values while they are being written (`SCR-M01-02`, the loading state): facts rather
+ * The three values while they are being written (the loading state): facts rather
  * than fields for the moment, never greyed-out inputs — disabled grey is the one colour that may
  * not carry a word a person is checking.
  */
@@ -52,8 +52,8 @@ export type SignupFieldBinder = (
 ) => ReactElement;
 
 /**
- * The three fields and no fourth (`M01-01`): the company name across the measure, your name and
- * the city sharing the row beneath it from the door's breakpoint (`SCR-M01-02` decision 12). Each
+ * The three fields and no fourth: the company name across the measure, your name and
+ * the city sharing the row beneath it from the door's breakpoint. Each
  * answers for itself when Create company is pressed, all messages at once (the fields-invalid
  * state); the primary is never gated on them.
  */
@@ -93,10 +93,10 @@ export interface SignupCompanyStepWords {
 }
 
 /**
- * Company signup's step 3 (`SCR-M01-02`): the three fields over the verified number, and the one
- * write this screen owns (`M01-01`). When the details match a company that exists the same fields
+ * Company signup's step 3: the three fields over the verified number, and the one
+ * write this screen owns. When the details match a company that exists the same fields
  * stay and the steer — the finding and both roads, full-size — takes the primary's place
- * (`M01-09`, decisions 17 and 18). The primary is the frame's held action, under the scrolling
+ * (decisions 17 and 18). The primary is the frame's held action, under the scrolling
  * fields (decision 9); at 1536 every finding about the person is the identity half's (decision
  * 21). The form, the write and the steer are the screen's; this draws them and raises the presses.
  */

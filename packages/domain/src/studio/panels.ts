@@ -2,7 +2,7 @@ import type { GroundPoint } from './ground';
 import type { SetDegrees, SetMetres, Stored, ValueSetter } from './roof-parts';
 
 /**
- * The panels of a design (`T-M05-004`): rows of panels on its roofs, the panel models they use, the
+ * The panels of a design: rows of panels on its roofs, the panel models they use, the
  * areas a person keeps free and the safety items. One optional key of the design document; a design
  * without it has no panels. Every point is a place of its roof on the picture on screen, as the
  * roof's own corners are, so a row rides with its roof (`panels-ride.ts`).
@@ -73,7 +73,7 @@ export interface PanelFacts {
   readonly warrantyYears: number | null;
   /**
    * Where a clamp may hold the panel on its clamped edge, from its corner, in mm, and whether its maker
-   * allows clamps on its short side (`T-M05-005`: rail-less and cable frames read them); the spacing of
+   * allows clamps on its short side (rail-less and cable frames read them); the spacing of
    * its mounting holes, for bolts through the panel. The catalog does not carry them yet, so a design
    * from before them has none: a person types a missing one once, and it joins `filledIn`.
    */
@@ -82,12 +82,12 @@ export interface PanelFacts {
   readonly clampShortSide?: boolean | null;
   readonly holeSpacingMm?: number | null;
   /**
-   * How tall the panel's frame stands, mm, from its datasheet (`T-M05-005`): its end clamps and their
+   * How tall the panel's frame stands, mm, from its datasheet: its end clamps and their
    * bolts are sized by it. A design from before it has none: a person types it once on the card.
    */
   readonly frameMm?: number | null;
   /**
-   * The most volts it may stand in a string, and the largest fuse its string may have (`T-M05-006`). A
+   * The most volts it may stand in a string, and the largest fuse its string may have. A
    * design from before the wiring has neither: not known, and a careful guess stands in.
    */
   readonly maxSystemV?: number | null;

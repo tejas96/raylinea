@@ -82,7 +82,7 @@
   gap: var(--sp-2);
 }
 
-/* A tile is a status wash with its words (`F7-12`): late on the danger pair, due on the accent's,
+/* A tile is a status wash with its words: late on the danger pair, due on the accent's,
    part received on the success pair. Two sit side by side on a phone; a third takes the next row. */
 .hg-money-due-tile {
   flex: 1 1 calc(var(--sp-8) * 4);

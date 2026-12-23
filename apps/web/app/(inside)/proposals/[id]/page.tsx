@@ -1,7 +1,7 @@
 import { ProposalTrackScreen } from '../../../../features/proposals/track';
 
 /**
- * Route entry for /proposals/<id> — routing only (`SCR-M06-18`). `?share=1` opens its share sheet
+ * Route entry for /proposals/<id> — routing only. `?share=1` opens its share sheet
  * on arrival: the document's and the versions' *Share* lead here.
  */
 export default async function ProposalPage({

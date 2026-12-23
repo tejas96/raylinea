@@ -11,7 +11,7 @@ import {
 import type { TowardSun } from './sun-sky-view';
 
 /**
- * Where the 3D's shadows fall (`T-M05-002`, S2.5, H14): domain's box over the roofs as the scene
+ * Where the 3D's shadows fall (S2.5, H14): domain's box over the roofs as the scene
  * draws them — their points times the picture's scale — and over the scan's ground while the
  * scan shows, in LiDAR, with the time strip open or not.
  */

@@ -2,7 +2,7 @@ import type { SkyGround } from '@raylinea/contracts';
 import type { Coordinate, DesignMount } from '@raylinea/domain';
 
 /**
- * Where a site's ground plan comes from (`T-M05-002`, the owner's plan of 11 Dec 2026): addresses
+ * Where a site's ground plan comes from (the owner's plan of 11 Dec 2026): addresses
  * the browser loads from the provider itself. `setUp` is false where no provider is configured;
  * `groundAt` REJECTS when the provider does not answer, and answers `null` when it holds no
  * picture of the place. We store none of it: only the browser keeps the pictures, for the 24 hours

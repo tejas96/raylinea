@@ -6,7 +6,7 @@ import { edgeLengths } from '../../src/studio/roof-shape';
 import { designOf, roofOf } from './roof-meet-support';
 
 /**
- * A typed length reads as typed after a save and a load (`T-M05-002`, C6): the wire keeps each
+ * A typed length reads as typed after a save and a load: the wire keeps each
  * corner to the centimetre, so the edit itself keeps them so, with the set edge true to the
  * centimetre at any turn.
  */

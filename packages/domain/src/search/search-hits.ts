@@ -3,7 +3,7 @@ import type { LeadLifecycleState, LeadStage } from '../crm/vocabulary';
 import type { ProposalStanding } from '../proposals/tracked-standing';
 
 /*
- * What the one search read answers (`F6-20`), group by group — the shapes the wire's
+ * What the one search read answers, group by group — the shapes the wire's
  * `SearchResults` satisfies and `searchViewOf` draws from.
  */
 
@@ -39,10 +39,10 @@ export interface SearchCustomerHit {
   readonly city: string | null;
 }
 
-/** A proposal found by its number, its customer's name or city, or the alias (`F6-22`). */
+/** A proposal found by its number, its customer's name or city, or the alias. */
 export interface SearchProposalHit {
   readonly id: string;
-  /** `null` while it is a draft: the number comes at the first Generate (`M06-44`). */
+  /** `null` while it is a draft: the number comes at the first Generate. */
   readonly number: string | null;
   readonly customerName: string | null;
   readonly city: string | null;

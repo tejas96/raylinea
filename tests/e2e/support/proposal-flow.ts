@@ -25,7 +25,7 @@ export function startProposalBody(quickMode: boolean): StartProposal {
 }
 
 /**
- * The words the phone's proposal flows read (`SCR-M06-16`…`SCR-M06-20`), each from the catalog the
+ * The words the phone's proposal flows read, each from the catalog the
  * screens read. The flows run on a draft the api started, so no amount and no moment is asserted:
  * the formats here only fill the builders' slots.
  */
@@ -61,7 +61,7 @@ const PLACE = 7777;
 const TOTAL = 8888;
 
 /**
- * The builder's words (`SCR-M06-02`): the draft's mode and its place among the steps are the api's,
+ * The builder's words: the draft's mode and its place among the steps are the api's,
  * so the capsule is matched with its count left open.
  */
 function builderFlowWords(t: Awaited<ReturnType<typeof createTranslator>>): Record<string, string> {
@@ -82,7 +82,7 @@ function builderFlowWords(t: Awaited<ReturnType<typeof createTranslator>>): Reco
     BUILD_CHECK_BLOCKED: check.note,
     BUILD_CHECK_CLOSE: check.closeLabel,
     BUILD_CLOSE: frame.close,
-    /* Step 1's cover peek and the page it opens, there before any price is typed (`M06-51`). */
+    /* Step 1's cover peek and the page it opens, there before any price is typed. */
     BUILD_OPEN_PEEK: proposalCompanyStepWords(t.t, { name: '' }).openPeek,
     BUILD_PREVIEW_TITLE: proposalBuilderWords(t.t, { name: 'NAME', fullName: '' }).whatSees.replace(
       'NAME',

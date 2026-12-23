@@ -19,7 +19,7 @@ interface FirstRunMarkProps {
 }
 
 /**
- * The one first-run mark in view (`M01-16`), on the control it names: the title that switches
+ * The one first-run mark in view, on the control it names: the title that switches
  * homes, then the head's verb button. Both sit under their control — the web has no footer for the
  * second to rise from. The run's rules are `firstRunMarkProps`, shared with the phone.
  */

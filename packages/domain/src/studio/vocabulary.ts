@@ -1,6 +1,6 @@
 /**
- * The design studio's own words. The studio is a box other products can use (`docs/tasks/
- * M05-design-studio.md`, *The wall*): nothing in this folder names a lead, a customer, a proposal
+ * The design studio's own words. The studio is a box other products can use:
+ * nothing in this folder names a lead, a customer, a proposal
  * or a project, and dependency-cruiser refuses the import.
  */
 
@@ -28,7 +28,7 @@ export type DesignActRefusal = (typeof DESIGN_ACT_REFUSALS)[number];
 export const SITE_NAME_MAX = 40;
 
 /**
- * The helpers that guide a corner while a roof is drawn or changed (`T-M05-002`, part b): Square
+ * The helpers that guide a corner while a roof is drawn or changed: Square
  * (square corners and parallel edges), Line up (guides to earlier corners) and Buildings (snaps to
  * building edges and the design's other roofs). Each is on at first; a person turns one off, and
  * the pick follows them to every device.
@@ -42,7 +42,7 @@ export function isStudioHelper(name: string): name is StudioHelper {
 }
 
 /**
- * How a person sets a number (`T-M05-002`, *Values*): by the slider first, or in a box to type.
+ * How a person sets a number (*Values*): by the slider first, or in a box to type.
  * The pick is the person's and follows them to every device.
  */
 export const NUMBER_ENTRIES = ['slider', 'box'] as const;

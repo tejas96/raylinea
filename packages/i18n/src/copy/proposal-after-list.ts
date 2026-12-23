@@ -132,7 +132,7 @@ const nameOrNumber = (row: Named, phone: (e164: string) => string): string | nul
   row.customerName ?? (row.customerPhone === null ? null : phone(row.customerPhone));
 
 /**
- * `ProposalList`'s words (`SCR-M06-19`, `T-M05-001b`); `readerId` is who reads, so their own
+ * `ProposalList`'s words; `readerId` is who reads, so their own
  * designs say "You".
  */
 export function proposalListWords(
@@ -177,7 +177,7 @@ export function proposalListWords(
     },
     copyNamed: (row: ProposalRow) =>
       row.number === null ? t(LIST.copyDraft) : t(LIST.copyNamed, { number: row.number }),
-    /** A design with no proposal yet (`T-M05-001b`): its spoken name, size, status and last change. */
+    /** A design with no proposal yet: its spoken name, size, status and last change. */
     design: {
       open: (row: ProposalEntryDesign) => {
         const name = named(row);
@@ -238,7 +238,7 @@ const PICK = {
   copied: /*i18n*/ { id: 'Copied for {name}. Every step is filled.' },
 } as const;
 
-/** `PickLeadSheet`'s words (`M06-48`). */
+/** `PickLeadSheet`'s words. */
 export function pickLeadWords(t: T) {
   return {
     title: t(PICK.title),
@@ -268,7 +268,7 @@ const WHO = {
   usePlain: /*i18n*/ { id: 'Use this lead' },
 } as const;
 
-/** What *New proposal*'s quick add says beyond the capture's own words (`T-M06-001`). */
+/** What *New proposal*'s quick add says beyond the capture's own words. */
 export function proposalQuickAddWords(t: T, knownName: string | null) {
   return {
     title: t(WHO.title),

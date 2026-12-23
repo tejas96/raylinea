@@ -34,7 +34,7 @@ const BATTERY_LINE: ComponentLine = {
   warranty: null,
 };
 
-describe('includedInPrice — a line exists only when its fact exists (M06-52)', () => {
+describe('includedInPrice — a line exists only when its fact exists', () => {
   it('a complete on-grid proposal with commissioning and no maintenance plan', () => {
     expect(includedInPrice(aFieldSet())).toEqual([
       { kind: 'panels_and_inverter', panelCount: 6 },

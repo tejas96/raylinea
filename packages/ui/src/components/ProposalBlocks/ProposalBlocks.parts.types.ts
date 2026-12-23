@@ -24,7 +24,7 @@ export interface ProposalPriceWords {
   readonly loss: (amount: string, percent: string) => TranslatedText;
   readonly onlyYou: TranslatedText;
   /**
-   * The basis line the document carries, verbatim (`F8-20`, `F8-22`) — printed in the reading flow
+   * The basis line the document carries, verbatim — printed in the reading flow
    * for the customer. Absent where the document carries none.
    */
   readonly basis?: TranslatedText;
@@ -35,7 +35,7 @@ export interface ProposalGenerationWords {
   /** The annual figure's unit — `kWh a year`. */
   readonly perYear: TranslatedText;
   /**
-   * The energy source label (`F8-08`), with its place where the caller adds one. Absent where no
+   * The energy source label, with its place where the caller adds one. Absent where no
    * source fed the figures — a person typed them, and their tier says so.
    */
   readonly source?: TranslatedText;
@@ -65,7 +65,7 @@ export interface ProposalSavingsWords {
   /** The horizon's whole saving, as the market compacts it, over `saved in {years} years`. */
   readonly lifetimeLabel: (years: number) => TranslatedText;
   readonly yearlyLabel: TranslatedText;
-  /** The projection's word and its assumptions (`F8-23`), as the caller states them. */
+  /** The projection's word and its assumptions, as the caller states them. */
   readonly projection: TranslatedText;
 }
 
@@ -73,7 +73,7 @@ export interface ProposalEmiWords {
   /** Under the instalment — `a month for {years} years`. */
   readonly monthlyLabel: (months: number) => TranslatedText;
   readonly savingLabel: TranslatedText;
-  /** The projection's word and its assumptions, and that it is no offer (`M06-40`, `F5-42`). */
+  /** The projection's word and its assumptions, and that it is no offer. */
   readonly projection: TranslatedText;
 }
 

@@ -9,7 +9,7 @@ import {
 } from '../../src/studio/site-objects';
 
 /**
- * A thing's shape in plan as a person sets it (`T-M05-003`; owner 2026-12-05, the POC's Shape:
+ * A thing's shape in plan as a person sets it (owner 2026-12-05, the POC's Shape:
  * Rectangle or Circle): absent, its kind's own; a shape other than its kind's draws a plain block
  * of that shape, its model left aside (owner pick, the plan of 2026-12-05).
  */

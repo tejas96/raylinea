@@ -11,7 +11,7 @@ import { createCreationKeys } from '../client/creation-key';
 import { normalizeClientError, toApiError } from '../errors/errors';
 
 /**
- * The team invite as the data layer drives it (`M01-12`, `M01-13`): the tenant side for the Team
+ * The team invite as the data layer drives it: the tenant side for the Team
  * and Invite screens, the landing side for the invited person, who holds the link's token and,
  * for the accept alone, the session the invite's own phone opened.
  */

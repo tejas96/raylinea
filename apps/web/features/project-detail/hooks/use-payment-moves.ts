@@ -85,7 +85,7 @@ function useCollectOnArrival(screen: PaymentsScreen) {
   const pathname = usePathname();
   const partId = useSearchParams().get('collect');
   const opened = useRef(false);
-  // Only a reader who may share the request has its sheet opened for them (`M11-53`).
+  // Only a reader who may share the request has its sheet opened for them.
   const ready = screen.read.kind === 'ready' && screen.read.value.acts.share;
   useEffect(() => {
     if (partId === null || !ready || opened.current) return;

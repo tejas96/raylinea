@@ -1,7 +1,7 @@
 import { type Camera, type Object3D, Vector3 } from 'three';
 import type { ChromeRoom } from '../hooks/use-chrome-room';
 
-/** Where a handle of the row in hand stands on the screen (`T-M05-004`, S23). */
+/** Where a handle of the row in hand stands on the screen. */
 
 const projected = new Vector3();
 

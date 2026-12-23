@@ -6,7 +6,7 @@ import type { WiringRules } from './wiring-lengths';
 import { wiringRecut } from './wiring-rejoin';
 
 /**
- * A panel of the design beside what the catalog says of it now (`T-M05-004`, G16): a design never changes
+ * A panel of the design beside what the catalog says of it now: a design never changes
  * by itself when the catalog does, so the difference is told, and one yes takes the newer numbers over.
  */
 

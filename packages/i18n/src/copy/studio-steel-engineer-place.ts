@@ -3,7 +3,7 @@ import type { Translator } from '../runtime';
 type T = Translator['t'];
 
 /**
- * The facts of the place in the engineer's list (`T-M05-005`, `E25`, plan §10): the code's wind, the
+ * The facts of the place in the engineer's list (`E25`, plan §10): the code's wind, the
  * edge strip, cyclones, the sea beside the zinc, a factory, the land round the house, the quake zone,
  * each where it comes from. A fact still asked reads as not read yet, never as not known.
  */

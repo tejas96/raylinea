@@ -29,7 +29,7 @@ import { ProposalsShareRepository } from './proposals.share.repository';
 import { latestFreshness } from './proposals.track-wire';
 
 /**
- * Sharing a proposal (`M06-53`, `M06-55`, `M06-57`, `F5-48`): the words are composed here, in the
+ * Sharing a proposal: the words are composed here, in the
  * customer's language, and SENT BY THE PERSON — a share is their tap, and nothing in it or after it
  * claims a delivery. A share mints the customer's link where none is live; a later one reuses it.
  */
@@ -55,8 +55,8 @@ export class ProposalsShareService {
   }
 
   /**
-   * Marks the latest version shared (`M06-45`, `M06-53`): refused while its figures are not current
-   * (`F8-17`), on a closed lead, and where nothing newer exists to revive a dead proposal.
+   * Marks the latest version shared: refused while its figures are not current,
+   * on a closed lead, and where nothing newer exists to revive a dead proposal.
    */
   async share(
     reader: LeadReader,
@@ -99,7 +99,7 @@ export class ProposalsShareService {
     };
   }
 
-  /** A person withdraws their proposal (`M06-58`): its link then says it is no longer active. */
+  /** A person withdraws their proposal: its link then says it is no longer active. */
   async withdraw(
     reader: LeadReader,
     proposalId: string,
@@ -113,7 +113,7 @@ export class ProposalsShareService {
   }
 
   /**
-   * The thank-you a person sends after an Accept (`F5-48`): the advance is "requested once
+   * The thank-you a person sends after an Accept: the advance is "requested once
    * {person} confirms" only when the version has a part due at signing; otherwise the person calls.
    */
   async acceptanceMessage(
@@ -197,7 +197,7 @@ export class ProposalsShareService {
       capacity: power === null ? undefined : `${formatNumber(formats, power.amount)} ${power.unit}`,
       // A headline amount leaves a zero fraction unsaid and is never rounded.
       price: formatMinorUnitsPlainly(formats, snapshot.money.payable),
-      // Before the first share no link exists: its place is held for the client to fill (`F5-20`).
+      // Before the first share no link exists: its place is held for the client to fill.
       link: link ?? SHARE_LINK_SLOT,
       person: sender,
       sender,

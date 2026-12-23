@@ -8,7 +8,7 @@ import type { ProjectDetailProps } from './ProjectDetail.types';
 import { DetailCard } from './ProjectDetailParts';
 
 /**
- * The checklist (`SCR-M08-03`): done of all, then each row with its state — done, not needed with
+ * The checklist: done of all, then each row with its state — done, not needed with
  * its reason, made at handover — or, waiting, *Upload* and *Not needed*. Three rows still waiting
  * with the way to every row, or every row.
  */

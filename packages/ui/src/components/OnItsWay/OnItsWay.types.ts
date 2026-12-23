@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 /**
  * A page whose module has not landed yet — a door the shell already offers, a settings row still to
- * come (`F7-48`: no control is dead). It says, honestly, what the page will do: its name, a badge,
+ * come (no control is dead). It says, honestly, what the page will do: its name, a badge,
  * one line and up to three things it will hold, a sunrise moment as its art, and one way on. It
  * shows no figure and no record, since none exists yet.
  */

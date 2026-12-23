@@ -20,7 +20,7 @@ interface Row {
 }
 
 /**
- * An authored order at its foot placement, as `SCR-M01-19`'s timeline draws it: the caller's pencil
+ * An authored order at its foot placement, as the timeline draws it: the caller's pencil
  * opens each row's foot line, and the order and the deletes really land, so the focus that follows a
  * move and the live region's sentence run as they do on the page.
  */

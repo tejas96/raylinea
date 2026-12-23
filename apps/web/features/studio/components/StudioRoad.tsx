@@ -102,7 +102,7 @@ function BigFoot({
 }
 
 /**
- * The road view (`T-M05-002`, part i; board frames 1 to 19): the map provider's street photo of
+ * The road view (part i; board frames 1 to 19): the map provider's street photo of
  * the house with the design drawn on it. Beside the design it is a panel in a desktop's top corner
  * and a box across a phone's foot, which it holds alone; big, it fills the screen with its own
  * head — ×, the sides, Line up, the Sun tool — and the design stands small in the corner. The time

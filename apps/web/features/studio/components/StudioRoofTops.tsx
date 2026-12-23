@@ -13,7 +13,7 @@ function OpenSideMarks({ studio, index }: { studio: SunlessStudio; index: number
 }
 
 /**
- * The marks on the roofs in 3D (`T-M05-002`, part b): none on a roof at rest — a tap on the roof
+ * The marks on the roofs in 3D: none on a roof at rest — a tap on the roof
  * itself opens its sheet, and the Roofs list opens it from the keyboard; the open roof wears a
  * blue ring and a soft fill. No arrow (the owner's word): its height, slope and walls are set in
  * its sheet. No outline, no length, no corner, no handle.

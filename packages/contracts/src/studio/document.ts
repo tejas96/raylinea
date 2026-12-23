@@ -31,7 +31,7 @@ import { studioWiringSchema } from './wiring';
 /**
  * The design document on the wire: one per design, saved whole on each change. Its shape is
  * domain's `StudioDocument`; `schemaVersion` names the shape, and `version` counts the saves, so a
- * save that started from an older count is refused rather than laid over a newer one (`F4-15`).
+ * save that started from an older count is refused rather than laid over a newer one.
  */
 
 const calendarDaySchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -60,8 +60,8 @@ const roofShiftsSchema = z
   });
 
 /**
- * Each ground thing's shift from its place in `objects` on one picture not on screen, by object id
- * (`T-M05-003`): a thing on the ground keeps its own place per picture, as a roof does. A reader
+ * Each ground thing's shift from its place in `objects` on one picture not on screen, by object id:
+ * a thing on the ground keeps its own place per picture, as a roof does. A reader
  * ignores a shift for a thing that is gone; the next change drops it.
  */
 const objectShiftsSchema = z
@@ -117,20 +117,20 @@ export const studioDocumentSchema = z
         message: 'The design names whose place it is for more roofs than it keeps.',
       })
       .optional(),
-    // What stands on and round the roof (`T-M05-003`): read one release before a studio writes it
+    // What stands on and round the roof: read one release before a studio writes it
     // (`CLAUDE.md` §8). Absent: none, and no found thing answered.
     objects: siteObjectsSchema.optional(),
     objectsSettled: objectsSettledSchema.optional(),
     // Each ground thing's place per picture: read one release before a studio writes it
     // (`CLAUDE.md` §8). Absent for a thing: it stands where the roofs say that picture lies.
     objectShiftBy: z.record(z.enum(PICTURE_PLACES), objectShiftsSchema).optional(),
-    // The panels on its roofs (`T-M05-004`): read one release before a studio writes them
+    // The panels on its roofs: read one release before a studio writes them
     // (`CLAUDE.md` §8). Absent: none.
     panels: studioPanelsSchema.optional(),
-    // The steel under the panels (`T-M05-005`): read one release before a studio writes it
+    // The steel under the panels: read one release before a studio writes it
     // (`CLAUDE.md` §8). Absent: no steel yet.
     steel: studioSteelSchema.optional(),
-    // The strings, the inverters and the cables (`T-M05-006`): read one release before a studio writes
+    // The strings, the inverters and the cables: read one release before a studio writes
     // them (`CLAUDE.md` §8). Absent: no wiring yet.
     wiring: studioWiringSchema.optional(),
   })
@@ -218,7 +218,7 @@ export const skyPicturePieceSchema = z.object({
 export type SkyPicturePiece = z.infer<typeof skyPicturePieceSchema>;
 
 /**
- * Which picture the sky picture route answers (`T-M05-002`, part g): the sky picture, or with
+ * Which picture the sky picture route answers: the sky picture, or with
  * `straight_down` Google's straight-down picture from the site's height data (domain's
  * `SKY_PICTURE_VIEWS`).
  */

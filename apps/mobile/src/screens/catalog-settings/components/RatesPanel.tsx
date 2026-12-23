@@ -21,7 +21,7 @@ import { SheetFoot } from './SheetFoot';
 import { VersionsSheet } from './VersionsSheet';
 
 /**
- * The Rates panel on the phone (`SCR-M01-15` m15-d, s-versions, s-version-new): the version in
+ * The Rates panel on the phone (s-versions, s-version-new): the version in
  * force grouped by how each rate is charged, the versions in a sheet, and a new version written
  * whole in a full sheet. What it draws is `useCatalogRates`'s, the web's too.
  */

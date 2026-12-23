@@ -6,7 +6,7 @@ import { useFormat } from '@raylinea/ui';
 import { useMemo } from 'react';
 
 /**
- * A view of the Structure step's steel as the scene takes it (`T-M05-005`): what it draws differently,
+ * A view of the Structure step's steel as the scene takes it: what it draws differently,
  * the camera it takes over, the words its marks say, and where a tap on the roof goes in the leg plan;
  * the words of the marks taps on the roof leave; the names of the things legs with no free place stand
  * on, as their note names them (`E02`); and the words on a picked lightning rod (`E24`).

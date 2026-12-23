@@ -102,7 +102,7 @@ export function CoachMark({
   return (
     <>
       {ring && rect !== null ? <CoachMarkRing rect={rect} padding={padding} /> : null}
-      {/* biome-ignore lint/a11y/useSemanticElements: a fieldset is a form group; this is guidance over a live screen — it groups no controls of its own and traps nothing (M01-16, MS1-08). */}
+      {/* biome-ignore lint/a11y/useSemanticElements: a fieldset is a form group; this is guidance over a live screen — it groups no controls of its own and traps nothing. */}
       <div
         ref={card}
         role="group"

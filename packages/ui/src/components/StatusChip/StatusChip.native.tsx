@@ -1,5 +1,5 @@
 /* StatusChip (native) — same registry, same open contract, same law. Rendered through the
-   StatusMark primitive so F7-12 (label plus mark, never colour alone) has exactly one implementation
+   StatusMark primitive so the rule (label plus mark, never colour alone) has exactly one implementation
    on this platform too. Density sets the chip's height; the primitive owns everything else. */
 
 import { theme } from '@raylinea/theme';

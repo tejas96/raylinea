@@ -29,7 +29,7 @@ describe('generateVerdict — a complete proposal passes', () => {
   });
 });
 
-describe('generateVerdict — (a) every category picked, and counted where it counts (M06-27)', () => {
+describe('generateVerdict — (a) every category picked, and counted where it counts', () => {
   it('no components: all five are named, on step 8', () => {
     const verdict = generateVerdict(check(withComponents([])));
     expect(verdict.canGenerate).toBe(false);
@@ -84,7 +84,7 @@ describe('generateVerdict — (a) every category picked, and counted where it co
   });
 });
 
-describe('generateVerdict — (b) a system that cannot work without storage (M06-30)', () => {
+describe('generateVerdict — (b) a system that cannot work without storage', () => {
   it.each(['off_grid', 'hybrid'] as const)('%s with no battery blocks at step 3', (systemType) => {
     const verdict = generateVerdict(check(withSystem({ systemType, incentiveClaimed: false })));
     expect(verdict.blocks).toContainEqual({
@@ -96,7 +96,7 @@ describe('generateVerdict — (b) a system that cannot work without storage (M06
   });
 });
 
-describe('generateVerdict — (c) the payable floor (M06-36)', () => {
+describe('generateVerdict — (c) the payable floor', () => {
   it.each([
     ['a ₹0 price and no discount', { priceInclusive: minorUnits(0) }, 0],
     [
@@ -121,7 +121,7 @@ describe('generateVerdict — (c) the payable floor (M06-36)', () => {
   });
 });
 
-describe('generateVerdict — (d) the payment parts add up (M06-13)', () => {
+describe('generateVerdict — (d) the payment parts add up', () => {
   it.each([
     ['12% unallocated', [1000, 6000, 1800], 8800, 1200],
     ['over by 5%', [1000, 6000, 2000, 1500], 10_500, -500],

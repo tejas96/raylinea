@@ -51,7 +51,7 @@ function stateWordsOf(props: MapSurfaceProps) {
 
 /**
  * **Every default the surface has, stated once.** The six state words fall back to the surface's
- * own `words`; a level range and *zoom 20 on first pin* (`MS1-15`) hold unless the caller says.
+ * own `words`; a level range and *zoom 20 on first pin* hold unless the caller says.
  */
 export function resolveMapSurfaceProps(props: MapSurfaceProps): ResolvedMapSurfaceProps {
   return {

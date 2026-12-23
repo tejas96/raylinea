@@ -1,7 +1,7 @@
 /* What the lines add up to (native) — or the reason they do not add up to a price. Same rules and
    the same words as the web half; `role="alert"` maps to an assertive live region.
 
-   NO PRICE. A failed reconciliation is a defect (SCR-M06-14) and an unresolved line is not a zero,
+   NO PRICE. A failed reconciliation is a defect and an unresolved line is not a zero,
    so on either the payable is not printed at all and `noPriceSentence` names the gap instead. */
 
 import { theme } from '@raylinea/theme';
@@ -54,7 +54,7 @@ export function MoneySummaryTotal({
   variant,
   smallVariant,
 }: {
-  /** The server's resolved equation — the one money path (`F4-04`). */
+  /** The server's resolved equation — the one money path. */
   money: ResolvedMoney;
   words: MoneySummaryWords;
   payableLabel: string;

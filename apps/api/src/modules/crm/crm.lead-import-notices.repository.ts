@@ -34,11 +34,11 @@ interface EnquiredLead {
 }
 
 /**
- * One `lead_enquiry` notice per person for the whole import (`F6-12`'s storm rule): each lead the
+ * One `lead_enquiry` notice per person for the whole import: each lead the
  * run logged an enquiry on goes to whoever its recipient rules name — its owner, the EPC Owner
  * when it has none — and each person's leads are told in one notice, naming the lead when it is
  * one and counting them when they are more. Its subject is the first of them in the file, so the
- * notice opens a lead its recipient may read (`F6-02`) — never the import, which a person without
+ * notice opens a lead its recipient may read — never the import, which a person without
  * `crm.import_leads` may not open. Answers the notices written, for the push after the commit.
  */
 export async function noticeEnquiryOwners(

@@ -8,7 +8,7 @@ import {
 import { describe, expect, it } from 'vitest';
 import { sizeCardIn } from '../../src/react/size-card';
 
-/** The size card as the screen draws it (`T-M05-002c`): its preview, its switch and its marks. */
+/** The size card as the screen draws it: its preview, its switch and its marks. */
 
 const START = { length: 10, width: 8 };
 const OPEN: RoofStepEvent = { kind: 'type_size', start: START, system: 'metric' };

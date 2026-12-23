@@ -12,7 +12,7 @@ import {
 } from './support';
 
 /**
- * Track's *Call* (`T-M06-018`, `M02-44`): the proposal's read says whether its customer may be
+ * Track's *Call*: the proposal's read says whether its customer may be
  * dialled, so a do-not-call or wrong-number customer is never offered the dialler from the proposal.
  */
 

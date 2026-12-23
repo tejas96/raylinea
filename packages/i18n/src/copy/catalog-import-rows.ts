@@ -24,7 +24,7 @@ import { stepperWords } from './stepper';
 
 type T = Translator['t'];
 
-/** What a row's question or reason names (`SCR-M01-17`). */
+/** What a row's question or reason names. */
 export interface ImportRowWordsFacts {
   readonly product: string;
   readonly named: string | null;
@@ -284,7 +284,7 @@ export function catalogImportRowWords(t: T) {
 /** The steps' own words, by a name the wizard's words can carry out of this package. */
 export interface ImportStepperWords extends ReturnType<typeof stepperWords> {}
 
-/** Every word of the import wizard (`SCR-M01-17`), fixed and built from facts. */
+/** Every word of the import wizard, fixed and built from facts. */
 export function catalogImportWords(t: T) {
   const stepper: ImportStepperWords = stepperWords(t);
   return {

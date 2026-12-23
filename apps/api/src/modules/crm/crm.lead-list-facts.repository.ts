@@ -5,7 +5,7 @@ import { count, inArray, isNull, or, type SQL, sql } from 'drizzle-orm';
 import { type LeadMoney, type LeadSummaryRow, leadSummaryOf } from './internal/lead-wire';
 
 /*
- * What the Leads list (`SCR-M02-03`) reads beyond a lead summary: each row's wake day, failed tries
+ * What the Leads list reads beyond a lead summary: each row's wake day, failed tries
  * and next step, and the pipeline the list sits in — counted in the list's own transaction.
  */
 

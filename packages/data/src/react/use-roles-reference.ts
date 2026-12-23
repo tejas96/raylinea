@@ -14,9 +14,9 @@ import { useTeam } from './use-team';
 
 type Holdings = Readonly<Record<RolePreset, RoleHolding>>;
 
-/** The Roles reference's one read (`SCR-M01-14`): the Team roster, folded into each preset's holders. */
+/** The Roles reference's one read: the Team roster, folded into each preset's holders. */
 export interface RolesReference {
-  /** This person's presets open the row (`F7-48`); a screen reached by a link answers false as not found. */
+  /** This person's presets open the row; a screen reached by a link answers false as not found. */
   readonly allowed: boolean;
   /** The roster's read, as each preset's holders; its failed retry is the banner's *Try again*. */
   readonly read: Read<Holdings>;

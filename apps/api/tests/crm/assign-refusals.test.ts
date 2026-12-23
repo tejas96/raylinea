@@ -9,7 +9,7 @@ import { aLeadBy, assignOne, binnedBy, ownerOf, refusalOf, shapeLead } from './a
 import { aStaffedCompany, type CrmWorld, openCrmWorld, preset } from './support';
 
 /**
- * Who may assign, and to whom (`M02-28`, `F2.M02.assign-leads`): a Sales Executive is refused
+ * Who may assign, and to whom (`F2.M02.assign-leads`): a Sales Executive is refused
  * every assign route; a deactivated member or one who cannot hold leads is never offered and never
  * given one; a closed lead takes no owner until it is reopened; an owner the screen never showed
  * opens no lead outside the scope. Each refusal moves nothing.

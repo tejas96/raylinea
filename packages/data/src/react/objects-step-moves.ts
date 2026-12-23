@@ -15,7 +15,7 @@ import type { PointerScale } from './roof-step-view';
 import type { BumpReader } from './use-found-objects';
 
 /**
- * The Objects step's own moves (`T-M05-003`): out of the step, its panels, a tap on the
+ * The Objects step's own moves: out of the step, its panels, a tap on the
  * model routed to the job in hand, a pick, Go to Roof and the note's close.
  */
 export interface StepContext {

@@ -12,7 +12,7 @@ import { freshMobile } from '../support/phone';
 import { pngOf } from '../support/png';
 
 /**
- * The company's logo on its profile (`SCR-M01-05`, `logo-invalid-limits-stated`; `M01-24`): chosen,
+ * The company's logo on its profile (`logo-invalid-limits-stated`): chosen,
  * checked in the browser, and stored by the act. The profile has no address of its own, so this
  * file is named for the screen. CI runs no object store, so the three file calls and the store are
  * answered here; the real bytes are the live rows' proof. The area's look is

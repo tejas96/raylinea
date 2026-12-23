@@ -54,10 +54,10 @@ const linkId = () =>
     .references(() => customerLink.id);
 
 /**
- * One named link to a deal (`F5-19`, `F5-26`): the customer's own, minted by the first share
- * (`F5-20`), or one a person named for another contact. It holds a lead and nothing else of the
+ * One named link to a deal: the customer's own, minted by the first share,
+ * or one a person named for another contact. It holds a lead and nothing else of the
  * deal — the phase is read from the deal's state on every open, never stored — and no expiry: a
- * view scope is permanent until revoked (`F5-22`). Its address is a `link_token`'s; a link may
+ * view scope is permanent until revoked. Its address is a `link_token`'s; a link may
  * have several, each individually revocable.
  *
  * A live link is one per named contact per deal, and one for the customer. Tenant-scoped, all four always: SELECT, INSERT and UPDATE
@@ -105,9 +105,9 @@ export const customerLink = pgTable(
 );
 
 /**
- * One address of a link (`F5-21`, `F5-75`): the hash of its secret, never the secret. A re-mint
- * adds a token and both serve until one is revoked (`F5-22`); a revoked one is dead at once
- * (`F5-76`). The public route finds the token by its hash before it knows a company, on the admin
+ * One address of a link: the hash of its secret, never the secret. A re-mint
+ * adds a token and both serve until one is revoked; a revoked one is dead at once.
+ * The public route finds the token by its hash before it knows a company, on the admin
  * path, so the hash is unique across the whole table.
  *
  * Tenant-scoped, all four always: SELECT, INSERT and UPDATE (the revoke) for `app_user`.
@@ -135,10 +135,10 @@ export const linkToken = pgTable(
 );
 
 /**
- * What happened on a link (`F5-27`, `F5-29`): opened, a section viewed, accepted, a change asked,
+ * What happened on a link: opened, a section viewed, accepted, a change asked,
  * declined — the link, the moment and a device class, and never a network address. An answer names
  * the version it was given on and carries the customer's own words where they wrote some. The
- * trailing-hour view and respond ceilings are counts over these rows (`F5-78`).
+ * trailing-hour view and respond ceilings are counts over these rows.
  *
  * Tenant-scoped, all four always, and APPEND-ONLY: SELECT and INSERT alone for `app_user`.
  */
@@ -179,10 +179,10 @@ export const linkEvent = pgTable(
 );
 
 /**
- * The acceptance (`F5-43`, `F5-46`): written once, when the customer taps Accept — the link, its
+ * The acceptance: written once, when the customer taps Accept — the link, its
  * contact, the version the server checked as current, whether a challenge ran (off in V1), the
  * network address and the user agent of that one moment. One per version; nothing here is ever
- * collected while the customer only reads (`F5-29`).
+ * collected while the customer only reads.
  *
  * Tenant-scoped, all four always, and APPEND-ONLY: SELECT and INSERT alone for `app_user`.
  */
@@ -218,7 +218,7 @@ export const acceptanceRecord = pgTable(
 );
 
 /**
- * A question the customer asked on their link (`F5-52`, `F5-53`): their words, untouched, and the
+ * A question the customer asked on their link: their words, untouched, and the
  * phase they asked in. Stored is received — the page shows it so for the life of the link; the
  * reply is a call, so no answer is ever stored. `task_id` is the call task it raised.
  *
@@ -245,7 +245,7 @@ export const customerQuestion = pgTable(
 );
 
 /**
- * A call the customer asked for (`F5-54`): the request is their timestamped consent to be called —
+ * A call the customer asked for: the request is their timestamped consent to be called —
  * the time they named, where they named one, and the lawful moment the call falls due.
  *
  * Tenant-scoped, all four always, and APPEND-ONLY: SELECT and INSERT alone for `app_user`.

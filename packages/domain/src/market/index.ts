@@ -1,7 +1,7 @@
 /**
- * The market pack framework: the versioned unit (`F1-01`), its eight keys (`F1-02`), the
- * launch gate (`F1-05`), the envelope a row holds (`F1-11`) and the pin an output keeps
- * (`F8-14`). Each key's content lives in its own slice, as `format/` does; this folder holds
+ * The market pack framework: the versioned unit, its eight keys, the
+ * launch gate, the envelope a row holds and the pin an output keeps.
+ * Each key's content lives in its own slice, as `format/` does; this folder holds
  * what is true of every key and of the pack as a whole.
  *
  * `packVersion`, `marketCode` and `revisionOf` are not exported on purpose. A consumer obtains

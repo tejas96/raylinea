@@ -136,7 +136,7 @@ function RatesFound({ words, rates }: Pick<CatalogRatesProps, 'words' | 'rates'>
 
 /**
  * Rates grouped by how each is charged, in the market's order of bases: an overline with the
- * group's count, then one row per rate — its name and its amount in the mono face (`F7-09`).
+ * group's count, then one row per rate — its name and its amount in the mono face.
  * A basis with no rate draws no group.
  */
 export function RateGroups({

@@ -20,7 +20,7 @@ function MetaField({ label, value }: { label: TranslatedText; value: string }) {
 }
 
 /**
- * MS9-01's title block: "proposal number, issue date, version/revision, validity period,
+ * The title block: "proposal number, issue date, version/revision, validity period,
  * prepared-by with company identity, and the CUSTOMER-FACING PROJECT NAME — never the internal
  * design or variant name."
  *
@@ -65,7 +65,7 @@ export function TitleBlock({
               {customer.meta ? ` · ${customer.meta}` : ''}
             </p>
           )}
-          {/* Only ever on the internal variant. MS9-04 keeps this off a customer artefact. */}
+          {/* Only ever on the internal variant. The rule keeps this off a customer artefact. */}
           {audience === 'internal' && internalName && (
             <p className="hg-title-block-internal">{words.internalName(internalName)}</p>
           )}

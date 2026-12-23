@@ -2,7 +2,7 @@ import type { SkyPictureSource } from './document';
 import type { GroundBox } from './ground';
 
 /**
- * The credit a provider burns into its picture (`T-M05-002`): Google's Static Maps picture carries
+ * The credit a provider burns into its picture: Google's Static Maps picture carries
  * Google's logo and its imagery line along its foot. Laid on the 3D ground, tilted and enlarged,
  * they read as a sign on the site, so the studio lays the picture without that strip; the credit
  * stays in the page's own words beside the map.

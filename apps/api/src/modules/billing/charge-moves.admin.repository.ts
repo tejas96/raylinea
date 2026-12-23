@@ -12,7 +12,7 @@ import { planBilledBy } from './invoice.admin.repository';
 import { adoptRenewalPage } from './plan-move.admin.repository';
 
 /**
- * How a charge moves its held row, inside charge truth's one transaction (`M12-09`): the
+ * How a charge moves its held row, inside charge truth's one transaction: the
  * success's window, state and plan, a failure's state, and the history each move writes.
  */
 
@@ -35,7 +35,7 @@ export async function moveOnFailure(
 
 /**
  * The plan row a live charge puts the row on: the converted plan, or the row a paid renewal's
- * invoice billed — today's book (`M12-57`). `null` leaves the row's plan as it is.
+ * invoice billed — today's book. `null` leaves the row's plan as it is.
  */
 export async function planPaidFor(
   tx: DbTransaction,

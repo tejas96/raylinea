@@ -12,7 +12,7 @@ import { standingOf } from './panel-work-room';
 import type { PanelKind, PanelRow } from './panels';
 import { shapeOf } from './roof-polygons';
 
-/** The strip between two rows (`T-M05-004`, S8): its winter shade or a person's way keeps it free. */
+/** The strip between two rows: its winter shade or a person's way keeps it free. */
 
 interface Beside {
   readonly row: PanelRow;

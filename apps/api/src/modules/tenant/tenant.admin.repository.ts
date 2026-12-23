@@ -28,8 +28,8 @@ export interface TenantRow {
 /**
  * The two writes that cross tenancy by nature, so they ride the admin pool: company signup —
  * the tenant, the owner membership and the owner role in ONE transaction, so the signer is EPC
- * Owner from the first moment (`M01-01`, `F2-19`) — and the likely-existing-workspace read a
- * signup steers on before it has a tenant to be scoped by (`M01-09`).
+ * Owner from the first moment — and the likely-existing-workspace read a
+ * signup steers on before it has a tenant to be scoped by.
  */
 /** What the steer can meaningfully show; a match beyond this changes no decision. */
 const SIMILAR_TENANT_CEILING = 25;
@@ -46,9 +46,9 @@ export class TenantAdminRepository {
     currencyCode: string;
     defaultLanguage: UiLanguage;
     timezone: string;
-    /** The book's trial limits in the company's market (`M12-16`). */
+    /** The book's trial limits in the company's market. */
     trialLimits: readonly Entitlement[];
-    /** The standard payment splits, in the creator's words (`M01-54`, `F3-10`). */
+    /** The standard payment splits, in the creator's words. */
     standardSplits: readonly TrancheTemplateDefault[];
     ownerUserId: string;
     ownerName: string;
@@ -58,7 +58,7 @@ export class TenantAdminRepository {
     const now = new Date(input.now);
     const { key } = input;
     return this.db.transaction(async (tx) => {
-      // A signup retried with its key answers with the company the first send made (`F4-07`);
+      // A signup retried with its key answers with the company the first send made;
       // the fingerprint binds the signer, so another person's key never reaches this company.
       if (key !== null) {
         await lockCreationKey(tx, key);
@@ -103,7 +103,7 @@ export class TenantAdminRepository {
       await tx
         .insert(membershipRole)
         .values({ tenantId: created.id, membershipId: membership.id, rolePreset: FOUNDER_ROLE });
-      // The signer's name is a signup fact (`M01-01`); it lands on the account with the company.
+      // The signer's name is a signup fact; it lands on the account with the company.
       // Only when it differs: an unchanged name taking the row lock would hold it for the rest
       // of this transaction, and every signup by the same person would queue behind it.
       await tx
@@ -115,21 +115,21 @@ export class TenantAdminRepository {
             sql`${userAccount.name} is distinct from ${input.ownerName}`,
           ),
         );
-      // What a company has before its owner touches a setting (`M01-28`): the corridor, the
+      // What a company has before its owner touches a setting: the corridor, the
       // empty profile, the two standard splits — in this transaction, so none is ever missing.
       await seedTenantSettings(tx, {
         tenantId: created.id,
         now: input.now,
         standardSplits: input.standardSplits,
       });
-      // The trial starts with the company, no card and no billing step (`M12-14`, `M12-52`).
+      // The trial starts with the company, no card and no billing step.
       await startTrial(tx, { tenantId: created.id, now: input.now, limits: input.trialLimits });
       return { outcome: 'created', row: created };
     });
   }
 
   /**
-   * Workspaces with this exact company name and city — the request-to-join steer (`M01-09`).
+   * Workspaces with this exact company name and city — the request-to-join steer.
    * Oldest first, so the steer and the request it leads to name the same company. Bounded: the
    * steer shows a handful and a common name in a large city could match many, so the query stops
    * rather than reading every match to render three.

@@ -34,7 +34,7 @@ import { makeOwnItem } from './catalog.repository';
 import { type NamedItem, namedIn } from './catalog.slice.repository';
 import { lockCatalog } from './catalog.standing.repository';
 
-/** What the run writes for one row, as judged again at the write (`T-M01-030f` decisions 3, 4). */
+/** What the run writes for one row, as judged again at the write. */
 export type RowWrite =
   | {
       readonly rowNumber: number;
@@ -76,7 +76,7 @@ interface RowResult {
   readonly verdict: RowVerdict | null;
 }
 
-/** The import's run on the runtime pool, inside the tenant transaction (`T-M01-030f`). */
+/** The import's run on the runtime pool, inside the tenant transaction. */
 @Injectable()
 export class CatalogImportRunRepository {
   // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
@@ -85,7 +85,7 @@ export class CatalogImportRunRepository {
   /**
    * The job `running`, who ran it and when, every row the run will not write left out, and the
    * handoff to the run step — committed together or not at all. A completed job runs again only
-   * its open rows a fix made a write (`T-M01-030g` decision 5); with none, like a job not
+   * its open rows a fix made a write; with none, like a job not
    * previewed, it is answered where it is and nothing is written. Null when not this company's.
    */
   async start(tenantId: string, jobId: string, act: Act): Promise<StartedRun | null> {

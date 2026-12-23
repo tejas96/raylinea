@@ -7,7 +7,7 @@ interface Asked<T> {
 }
 
 /**
- * One ask of Google for a kept key at a time (`T-M05-002`, part g): an opening that needs what
+ * One ask of Google for a kept key at a time: an opening that needs what
  * another is still asking — a retry after a timeout, a second tab — waits for that answer and
  * pays nothing. A big map takes Google longer than the studio's 10 s wait, and the retry used to
  * pay for it again.

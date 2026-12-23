@@ -5,7 +5,7 @@ import { send, writeBodyOf } from './origin-wire';
 import { LEAD } from './proposals-fixtures';
 
 /**
- * A deal's named links on the sell origin (`SCR-M06-20`, `F5-30`): the lead's list, a mint, an
+ * A deal's named links on the sell origin: the lead's list, a mint, an
  * address, a re-mint and Turn off, in the contract's shapes. Each write is recorded and answered
  * by the sell origin's own answer list, handed in.
  */

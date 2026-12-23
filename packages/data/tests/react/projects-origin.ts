@@ -42,7 +42,7 @@ import {
  */
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
-/* By the shell's own rule, never by spelling: which presets open the projects door is F7-48's. */
+/* By the shell's own rule, never by spelling: which presets open the projects door is the rule's. */
 const opensProjects = (role: RolePreset) => offersDoor(shellViewFor([role], null), 'projects');
 function presetWhere(test: (role: RolePreset) => boolean): RolePreset {
   const found = ROLE_PRESETS.find(test);
@@ -51,7 +51,7 @@ function presetWhere(test: (role: RolePreset) => boolean): RolePreset {
 }
 export const PROJECTS_ROLE = presetWhere(opensProjects);
 export const NO_PROJECTS_ROLE = presetWhere((role) => !opensProjects(role));
-/* One who reads the board but may move nothing on it (`M08-18`) — the matrix's rule, not a name. */
+/* One who reads the board but may move nothing on it — the matrix's rule, not a name. */
 export const READS_PROJECTS_ROLE = presetWhere(
   (role) => opensProjects(role) && !can([role], 'projects.update_stages'),
 );

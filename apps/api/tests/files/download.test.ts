@@ -14,7 +14,7 @@ import {
 } from '../support/fixture';
 import { declarationOf, fileServiceOf, NON_UPLOADER, pngOf, UPLOADER } from './support';
 
-/** Reading a stored file (`T-FPLAT-035` C11, C14): only a confirmed file gets a link. */
+/** Reading a stored file: only a confirmed file gets a link. */
 /** A small logo's size in bytes; its exact value matters to no case here. */
 const A_LOGO = 20;
 const SECOND_MS = 1_000;

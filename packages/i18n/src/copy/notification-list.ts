@@ -8,7 +8,7 @@ import {
   notificationCardName,
 } from './notifications';
 
-/** A notification as the list words it: its record's own title and body (`F6-08`). */
+/** A notification as the list words it: its record's own title and body. */
 type Worded = CentreNotification & { readonly title: string; readonly body: string };
 
 /** The market's formatters the words need — `useFormat()`'s, on the tenant's clock. */
@@ -19,7 +19,7 @@ export interface CentreClock {
 }
 
 /**
- * The list's words, chosen once for both apps (`SCR-SHELL-03`): each day's overline and each
+ * The list's words, chosen once for both apps: each day's overline and each
  * row's card, group or announcement. The screens add only what a tap does.
  */
 export function centreListWords<T extends Worded>(

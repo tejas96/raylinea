@@ -4,7 +4,7 @@ import type { ModelPoint, RoofScene, ScenePrism } from './roof-scene';
 import { roofMiddle } from './roof-shape';
 
 /**
- * How the 3D model moves into a change (`T-M05-002`, part e, plan step S18): a new roof rises from
+ * How the 3D model moves into a change (part e, plan step S18): a new roof rises from
  * the roof it stands on, or grows from the ground; a deleted roof shrinks away, and Undo grows it
  * back; a kind changed fades one into the other; faces fold up from a flat roof; a parapet taken
  * off sinks, and one put on rises. A roof whose outline moved — a drag, a length — moves with the

@@ -29,15 +29,15 @@ export const catalogAvailability = pgEnum('catalog_availability', CATALOG_AVAILA
 const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
 
 /**
- * The platform master catalog (`T-M01-027`, `M01-33`…`M01-35`, `M01-42`, `M01-45`): READABLE
+ * The platform master catalog: READABLE
  * GLOBAL reference data, as the market pack is — no `tenant_id`, no RLS, SELECT for every member
- * of `app_user` and no write privilege; the publish command on the admin path is the only writer
- * (`M01-46`). `GLOBAL_READABLE_TABLES` in the tenancy scan holds that.
+ * of `app_user` and no write privilege; the publish command on the admin path is the only writer.
+ * `GLOBAL_READABLE_TABLES` in the tenancy scan holds that.
  *
- * A platform item carries NO price (`M01-37`): a component's rate is the tenant's dated entry.
+ * A platform item carries NO price: a component's rate is the tenant's dated entry.
  * `spec` is the per-kind envelope, which carries its own `kind` — held equal to the column by a
  * CHECK, so every writer is held to it — and parsed whole in domain, never here. Brand and model
- * are printed as stored in every language (`F3-08`). Archived, never deleted (`M01-42`).
+ * are printed as stored in every language. Archived, never deleted.
  */
 export const catalogItem = pgTable(
   'catalog_item',
@@ -60,7 +60,7 @@ export const catalogItem = pgTable(
       'catalog_item_spec_kind_matches',
       sql`(${table.spec}->>'kind') = ${table.componentKind}::text`,
     ),
-    /** `tenant_provided` is every own SKU's label and never a platform item's (`M01-35`). */
+    /** `tenant_provided` is every own SKU's label and never a platform item's. */
     check(
       'catalog_item_provenance_is_platform',
       sql`${table.provenanceLabel} <> 'tenant_provided'`,
@@ -68,12 +68,12 @@ export const catalogItem = pgTable(
     /** The publish's upsert key: one platform row per listed model. */
     uniqueIndex('catalog_item_natural_key').on(table.componentKind, table.brand, table.model),
     index('catalog_item_kind_archived_idx').on(table.componentKind, table.archived),
-    /** The search over brand and model, as per-word prefix terms (`M01-38`). */
+    /** The search over brand and model, as per-word prefix terms. */
     index('catalog_item_text_idx').using(
       'gin',
       sql`to_tsvector('simple', ${table.brand} || ' ' || ${table.model})`,
     ),
-    /** The picker's two spec filters (`MS4-10`): a panel's watt window and its technology. */
+    /** The picker's two spec filters: a panel's watt window and its technology. */
     index('catalog_item_panel_watt_idx')
       .on(sql`((${table.spec}->>'watt')::numeric)`)
       .where(sql`${table.componentKind} = 'panel'`),
@@ -83,7 +83,7 @@ export const catalogItem = pgTable(
   ],
 );
 
-/** One platform item's availability in one market (`M01-33`): every market-scoped list joins here. */
+/** One platform item's availability in one market: every market-scoped list joins here. */
 export const catalogItemMarketAvailability = pgTable(
   'catalog_item_market_availability',
   {
@@ -104,7 +104,7 @@ export const catalogItemMarketAvailability = pgTable(
 );
 
 /**
- * One scheme-keyed certification held by one platform item (`M01-34`, `F1-44`): the row IS the
+ * One scheme-keyed certification held by one platform item: the row IS the
  * claim. `scheme_key` is the market's own value, validated against its pack, never an enum; a
  * `list_reference` scheme carries its reference, a `flag` scheme carries null.
  */

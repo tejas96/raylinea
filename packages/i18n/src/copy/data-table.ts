@@ -1,7 +1,7 @@
 /**
  * `DataTable`'s own words (`packages/ui`'s `DataTableWords`): its loading name, the selection band,
  * the ticks' names, a fixed row's line, a continued caption, the total's scope and verdict, the
- * phone's spoken sort and the pager — authored once for every table, in three languages (`F3-07`).
+ * phone's spoken sort and the pager — authored once for every table, in three languages.
  * `DATA_TABLE` holds the words a table's blocked states said before a caller named its own.
  */
 import type { Translator } from '../runtime';

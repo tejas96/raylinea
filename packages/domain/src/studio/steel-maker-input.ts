@@ -18,7 +18,7 @@ import { handOnSide, tentSideOf } from './steel-hand-side';
 import type { SteelClash, SteelNote, SteelTable, V3 } from './steel-maker';
 
 /**
- * What the steel maker reads (`T-M05-005`): each roof as the feet meet it — its outline and walls,
+ * What the steel maker reads: each roof as the feet meet it — its outline and walls,
  * what stands on it, its floor — and each table of panels in its own ways. `steel-maker-site.ts`
  * builds the roofs and `steel-maker-asks.ts` the tables from a design; the maker reads nothing else.
  */

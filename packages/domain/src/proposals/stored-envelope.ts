@@ -3,7 +3,7 @@ import type { ProposalVersionSnapshot } from './snapshot';
 import { NO_COVER } from './template-fill';
 
 /**
- * The field set and the version snapshot as their jsonb rows hold them (`M06-25`, `M06-42`): an
+ * The field set and the version snapshot as their jsonb rows hold them: an
  * envelope carrying its schema version, read back through ONE door each. A `proposal_version` row
  * lives forever, so a reader written today must read every row any earlier build wrote: a key a
  * later build added reads with its default, and a version newer than this build is refused loudly

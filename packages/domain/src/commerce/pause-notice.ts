@@ -10,7 +10,7 @@ export const RESOLVING_ACTS = ['pay', 'reactivate', 'pick_plan'] as const;
 export type ResolvingAct = (typeof RESOLVING_ACTS)[number];
 
 /**
- * `M12-31`, `F8-34` — what a billing phase has paused, what still works, and the act that ends
+ * What a billing phase has paused, what still works, and the act that ends
  * it. Both lists are read off the matrix, never written a second time, so the words a person reads
  * cannot claim a block the gate does not make, or miss one it does.
  */

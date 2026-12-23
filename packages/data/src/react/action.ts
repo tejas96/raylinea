@@ -38,7 +38,7 @@ export interface Action<Input, Output = unknown> {
 }
 
 /**
- * **The one in-flight guard for an action** (`F7-23` N10). The lock is a ref taken before the
+ * **The one in-flight guard for an action**. The lock is a ref taken before the
  * request leaves, so a second press in the same frame — before any redraw — finds it held.
  */
 export function useAction<Input, Output>(
@@ -65,7 +65,7 @@ export function useAction<Input, Output>(
       await now.onDone?.(output, input);
       return { kind: 'done', output };
     } catch (error) {
-      // The billing gate's refusal is told once, by the app's denial (`M12-21`): no second line.
+      // The billing gate's refusal is told once, by the app's denial: no second line.
       if (!billingRefused(error)) setFailure(error);
       now.onFailed?.(error, input);
       return { kind: 'failed', error };

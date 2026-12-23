@@ -5,7 +5,7 @@ import { SheetActions } from '../Sheet/SheetActions';
 import type { PaymentTermsFootProps } from './PaymentTermsSettings.types';
 
 /**
- * The editor's foot (`SCR-M01-20` m20-c2): the save-failed banner over the meter, then the acts.
+ * The editor's foot: the save-failed banner over the meter, then the acts.
  * The meter and *Save terms* read one verdict: while it is not met, Save stays focusable and says
  * why in its bubble (`disabledReason`), over a full-width *Cancel*; met, the two sit side by side.
  */

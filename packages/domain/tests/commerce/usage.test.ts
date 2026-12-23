@@ -11,12 +11,12 @@ import {
   usagePeriodKey,
 } from '../../src/commerce/usage';
 
-describe('the usage ledger vocabulary (M12-32, M12-33, M12-37)', () => {
+describe('the usage ledger vocabulary', () => {
   it('each meter keeps its rule, and a cost line is ledgered but never billed', () => {
-    // Storage is a nightly gauge, never a ledger row (M12-33).
+    // Storage is a nightly gauge, never a ledger row.
     expect(BILLED_LEDGER_METERS).not.toContain('storage');
     expect([...BILLED_LEDGER_METERS, 'storage'].sort()).toEqual([...METERS].sort());
-    // OTP and every proxied service are on the ledger as cost lines (BM-24, M12-37) …
+    // OTP and every proxied service are on the ledger as cost lines …
     expect(COST_LINES).toEqual([...ABSORBED_COSTS, ...PROXIED_UPSTREAMS]);
     for (const line of COST_LINES) {
       expect(LEDGER_METERS).toContain(line);
@@ -42,7 +42,7 @@ describe('the usage ledger vocabulary (M12-32, M12-33, M12-37)', () => {
   });
 });
 
-describe('storageRefuses — the ceiling plus a tenth (M12-23, BM-20)', () => {
+describe('storageRefuses — the ceiling plus a tenth', () => {
   const GB = 1_000_000_000;
   it.each([
     { gauge: 11 * GB, limit: 10, refused: false, why: 'exactly a tenth over still uploads' },

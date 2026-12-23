@@ -1,4 +1,4 @@
-/** A block's words as the checklist hands them to a step (`T-M06-022`). */
+/** A block's words as the checklist hands them to a step. */
 export const MARK = { title: 'Add the price', line: 'The price is what the customer pays.' };
 
 /** Why a *Save as company default* did not land, as the step's view hands it over. */

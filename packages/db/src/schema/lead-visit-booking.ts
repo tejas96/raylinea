@@ -18,9 +18,9 @@ import { tenant } from './tenant';
 const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
 
 /**
- * The lead-side record of booking a site visit (`M02-46`): when, which surveyor, the confirmed
+ * The lead-side record of booking a site visit: when, which surveyor, the confirmed
  * address. A reschedule books a new row naming the booking it replaces, set at the insert, and a
- * booking is replaced at most once. The one reminder a visit may have (`M02-48`) is the moment it was
+ * booking is replaced at most once. The one reminder a visit may have is the moment it was
  * composed, set once where still null. The visit object itself is M04's.
  *
  * Tenant-scoped, all four always. SELECT, INSERT and UPDATE for `app_user` (the reminder, the

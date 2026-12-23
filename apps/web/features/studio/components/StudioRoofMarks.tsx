@@ -150,7 +150,7 @@ function editsShown(studio: SunlessStudio, handles: 'picked' | 'hidden') {
 }
 
 /**
- * The marks on the roofs (`T-M05-002`, part b), page elements the camera keeps on the model, in the
+ * The marks on the roofs, page elements the camera keeps on the model, in the
  * top view only: each roof's line, the draft while drawing, the tag beside the spot in hand, and
  * the one small celebration when a roof closes. The 3D view shows the roofs themselves.
  */

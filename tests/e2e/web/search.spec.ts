@@ -8,10 +8,10 @@ import { freshMobile } from '../support/phone';
 import { passTheOwnersMark } from '../support/shell';
 
 /**
- * Global Search (`SCR-SHELL-02`, T-SHELL-002): one box in the shell. At the desktop width the
+ * Global Search: one box in the shell. At the desktop width the
  * sidebar's field opens the palette over the page; below it, the top bar's search opens `/search`.
  * Either way a number or a city finds its records, grouped, each row a link to its record, and a
- * junk lead — out of every queue — is found with its mark and Reopen (`F6-20`, `F6-23`). A new
+ * junk lead — out of every queue — is found with its mark and Reopen. A new
  * company is empty, so its leads are captured through the api inside the flow, under the owner's
  * own session.
  */

@@ -13,7 +13,7 @@ import {
 import { OBJECT_SIZE_MAX_M, OBJECT_SIZE_MIN_M } from '../../src/studio/site-objects';
 
 /**
- * A thing resized by a handle on the map (`T-M05-003`; owner 2026-12-05, the POC's corner
+ * A thing resized by a handle on the map (owner 2026-12-05, the POC's corner
  * handles): the corner across stays where it was, the thing's middle follows, and its turn holds.
  */
 const box = { at: { east: 10, north: 20 }, width: 2, depth: 1, turnDeg: 0 };

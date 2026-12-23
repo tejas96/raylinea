@@ -108,7 +108,7 @@ export interface BillingCancelWords {
 }
 
 /**
- * The cancel ask (`M12-50`, decision 15): the reasons as a list, `Skip` always offered — a reason
+ * The cancel ask (decision 15): the reasons as a list, `Skip` always offered — a reason
  * is never a gate — and `Runs until` with `Your data · Kept`. Its act is `destructive`.
  */
 export interface BillingCancelAskProps {
@@ -142,7 +142,7 @@ export interface BillingRefundWords {
 }
 
 /**
- * The refund's one ask (D9, `F8-34`): it ends the plan today, so what stops is shown before the
+ * The refund's one ask: it ends the plan today, so what stops is shown before the
  * act — composed as the cancel ask is, rows and a `destructive` act.
  */
 export interface BillingRefundAskProps {

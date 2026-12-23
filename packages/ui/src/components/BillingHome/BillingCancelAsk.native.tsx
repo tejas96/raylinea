@@ -13,7 +13,7 @@ import type { BillingCancelAskProps } from './BillingHome.parts.types';
 import { plain } from './BillingHome.values';
 
 /**
- * The cancel ask on the phone (`M12-50`, frame 14): a sheet with what runs on and what is kept,
+ * The cancel ask on the phone (frame 14): a sheet with what runs on and what is kept,
  * then the reasons — never a gate: `Skip` cancels with none. While the send is out every control
  * waits; a refusal is said here, above the acts.
  */

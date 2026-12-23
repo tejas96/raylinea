@@ -45,7 +45,7 @@ const LINE_UP_HALF_M = 110;
 export type SkyGroundChoice = 'waiting' | 'ground' | 'fallback';
 
 /**
- * The ground plan or the fallback (`T-M05-002`): the plan while it is asked, the fallback when the
+ * The ground plan or the fallback: the plan while it is asked, the fallback when the
  * route failed (an api older than it answers 404), answered none, or its wide picture did not load
  * in the browser (`refused`) — then today's sky picture route draws the ground.
  */
@@ -63,7 +63,7 @@ export function renewalOf(plan: SkyGroundWire | undefined, now: number): number 
 }
 
 /**
- * The site's ground plan (`T-M05-002`, the owner's plan of 11 Dec 2026), asked once per opening
+ * The site's ground plan (the owner's plan of 11 Dec 2026), asked once per opening
  * and again before its tile session ends. The browser loads its pictures and tiles from Google.
  */
 export function useSkyGround(
@@ -131,7 +131,7 @@ export function lineUpPiecesOfGround(plan: SkyGround): readonly SkyPicturePiece[
 }
 
 /**
- * The ground plan as the ground lays it (`T-M05-002`): the wide and wider pictures as pieces whose
+ * The ground plan as the ground lays it: the wide and wider pictures as pieces whose
  * boxes leave out the credit strip Google burns into a Static picture's foot. The strip is cut by
  * layer: the Static pictures carry it, the tiles none.
  */

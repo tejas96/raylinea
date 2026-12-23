@@ -17,10 +17,9 @@ import {
 } from '../constants';
 
 /**
- * The owner dashboard on the EPC Owner's and the Sales Manager's home (`SCR-M13-01`): the web's
+ * The owner dashboard on the EPC Owner's and the Sales Manager's home: the web's
  * adapters around the one component — each attention item opens its record, a forecast stage the
- * proposals list (`T-M13-007`), the export saves the CSV built from the read already on screen
- * (`M13-52`…`M13-54`).
+ * proposals list, the export saves the CSV built from the read already on screen.
  */
 export function OwnerHome() {
   const t = useTranslate();

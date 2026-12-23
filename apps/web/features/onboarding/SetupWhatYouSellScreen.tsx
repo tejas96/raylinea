@@ -5,7 +5,7 @@ import { useI18n } from '@raylinea/i18n/react';
 import { SetupWhatYouSell } from '@raylinea/ui';
 
 /**
- * The second setup step on the web (`SCR-M01-04`, `M01-23`), drawn by the inside group's gate for
+ * The second setup step on the web, drawn by the inside group's gate for
  * an owner whose company still owes it. The answers, the refusal and the way on are
  * `useSetupWhatYouSell`'s, and every word is `setupWhatYouSellWords`'. This composes.
  */

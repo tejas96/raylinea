@@ -26,7 +26,7 @@ import {
 } from './roof-snap-lines';
 
 /**
- * Where a spot lands while a roof (or a face) is drawn (`T-M05-002`, parts b and e): the magnet's
+ * Where a spot lands while a roof (or a face) is drawn: the magnet's
  * own holds — square or parallel to the long side, or for the first side to the roof beside it,
  * level with an earlier corner — with the other roofs' points and lines, crossed where two meet.
  */

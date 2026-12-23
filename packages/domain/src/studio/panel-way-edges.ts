@@ -11,7 +11,7 @@ import { stairsOf } from './roof-stairs';
 import { objectKindOf } from './site-objects';
 
 /**
- * The edge of a roof as a person on it meets it (`T-M05-004`): where nothing stops a fall, and where
+ * The edge of a roof as a person on it meets it: where nothing stops a fall, and where
  * people come up. An edge is safe along another roof's wall, along a wall high enough to stop a fall,
  * and along a rail a person drew.
  */

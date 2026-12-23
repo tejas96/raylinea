@@ -10,7 +10,7 @@ import {
 } from './site-plane';
 
 /**
- * What the height map says a drawn roof is (`T-M05-002`, part g): its height above its building's
+ * What the height map says a drawn roof is: its height above its building's
  * ground, its slope and the way it faces, and whether the map is clear enough to trust plainly.
  */
 export type RoofFit =
@@ -28,7 +28,7 @@ export type RoofFit =
   /** The map holds no building inside the roof: the changed-roof question is asked at once. */
   | { readonly kind: 'no_building' };
 
-/** A plane that lies further off its cells than this is "unclear here" (`T-M05-002`, part g). */
+/** A plane that lies further off its cells than this is "unclear here". */
 export const FIT_CLEAR_RMSE_M = 0.35;
 /** A slope under this is a flat deck: concrete drains at 1 to 3°, and edge cells add a degree. */
 const FLAT_SLOPE_MAX_DEG = 5;

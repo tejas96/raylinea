@@ -49,7 +49,7 @@ const BACKGROUND: Record<SurfaceBackground, ThemeColor> = {
   'canvas-sunken': colors['canvas-sunken'],
 };
 
-/** The ground each background IS, so a control inside takes the opposite (`F7-15`). */
+/** The ground each background IS, so a control inside takes the opposite. */
 const GROUND: Record<SurfaceBackground, Ground> = {
   surface: 'page',
   'surface-alt': 'page',

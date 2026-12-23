@@ -71,7 +71,7 @@ export function batteriesTaken(
 }
 
 /**
- * The roof shared anew over the inverters a person asked for (`T-M05-006`): one more or one less, another
+ * The roof shared anew over the inverters a person asked for: one more or one less, another
  * size, one that goes, or the same ones once more. The strings in `stays` are left as they are. `null`
  * where the size asked is not in the catalog any more, and for an offer with fewer panels, which is made anew.
  */

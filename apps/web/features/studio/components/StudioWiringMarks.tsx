@@ -30,7 +30,7 @@ import type { WiringMarksHandle } from './wiring-marks-handle';
 import { wiringMarkAct, wiringMarkGlyph, wiringMarkSay } from './wiring-marks-say';
 
 /**
- * The marks over the wiring (`T-M05-006`, boards `A2` to `A6`): each string's number, the numbers of the
+ * The marks over the wiring: each string's number, the numbers of the
  * string in hand, the inverters, the meter, the white dots of a cable and the sun on the walls. They go
  * with the house while the view moves, and settle again once it stands.
  */

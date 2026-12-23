@@ -1,7 +1,7 @@
 /**
  * `ActivityStream`'s own words (`packages/ui`'s `ActivityStreamWords`): its loading name, the
  * count line, *Show more*, *Clear filters*, the default kinds' names and the actor filter's hint —
- * authored once, in three languages (`F3-07`). `ACTIVITY_STREAM` holds the words
+ * authored once, in three languages. `ACTIVITY_STREAM` holds the words
  * the stream said before a caller named its own.
  */
 import type { TranslatedText } from '@raylinea/contracts';
@@ -43,7 +43,7 @@ const STREAM = {
   },
 } as const;
 
-/** The default registry's kinds (`SCR-M02-04`'s thirteen, with dunning and reversal). */
+/** The default registry's kinds (with dunning and reversal). */
 const KIND: Readonly<Record<string, { id: string }>> = {
   note: /*i18n*/ { id: 'Note' },
   call: /*i18n*/ { id: 'Call' },
@@ -65,7 +65,7 @@ const KIND: Readonly<Record<string, { id: string }>> = {
 
 /**
  * A kind no registry names: its code with the dashes as spaces and a capital, shown as sent
- * (`F3-05`) until the screen that owns the kind names it.
+ * until the screen that owns the kind names it.
  */
 function unnamedKind(kind: string): TranslatedText {
   const words = kind.replace(/[-_]/g, ' ');

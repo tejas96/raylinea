@@ -8,7 +8,7 @@ import { StudioPanelsNote } from './StudioPanelsNote';
 import { StudioPanelsNotice } from './StudioPanelsNotice';
 
 /**
- * The legs that met a thing on the floor (`T-M05-005`, `E01`, `E02`), once the steel stands: legs with
+ * The legs that met a thing on the floor, once the steel stands: legs with
  * no free place first — each thing they stand on named, the first as the 3D names it, those legs and
  * their feet orange on the 3D while the note shows, the camera there, and
  * its two ways on, a beam over it from the legs beside it, or the row moved in Panels — else one line

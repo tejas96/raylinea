@@ -12,8 +12,7 @@ const EASE_POWER = 3;
 const easeOut = (t: number) => 1 - (1 - t) ** EASE_POWER;
 
 /**
- * The first true length grows or shrinks the picture and every roof about the pin (`T-M05-002`,
- * part b, *Look and motion*): the model is drawn at its new size at once, and this group carries
+ * The first true length grows or shrinks the picture and every roof about the pin (part b, *Look and motion*): the model is drawn at its new size at once, and this group carries
  * it from the old size there. `factor` is that share now — 1 at rest — which the page's marks
  * read so they ride along. Reduced motion lands at once.
  */

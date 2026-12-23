@@ -11,7 +11,7 @@
   min-width: 0;
 }
 
-/* Parts rise once, one after another (`F7-51`): transform and opacity, the stagger from the motion
+/* Parts rise once, one after another: transform and opacity, the stagger from the motion
    tokens. Content is there at once; the motion runs over it. */
 .hg-owner-rise {
   display: flex;

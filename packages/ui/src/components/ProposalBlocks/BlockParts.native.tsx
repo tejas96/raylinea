@@ -45,7 +45,7 @@ function paperTierMark(ink: BlockInk, tier: Tier) {
 }
 
 /**
- * A figure's tier (`F8-01`) in its quietest form. On paper it is the same word in the page's fixed
+ * A figure's tier in its quietest form. On paper it is the same word in the page's fixed
  * ink, since the label's own colours follow the phone's scheme and a page does not; its mark
  * keeps the tier's own colour, as the web's paper does.
  */

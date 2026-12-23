@@ -12,7 +12,7 @@ import {
 } from './vocabulary';
 
 /**
- * Qualification on the lead (`M02-39`): the six things a call can know, answered inline with no
+ * Qualification on the lead: the six things a call can know, answered inline with no
  * form and no submit. Each answer saves alone, so one that fails to save never takes the others
  * with it, and the card says where it stands per question.
  */

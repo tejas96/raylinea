@@ -31,7 +31,7 @@ const JUSTIFY: Record<NonNullable<NamedGapSpec['align']>, ViewStyle['justifyCont
 };
 
 /**
- * **An absent value, rendered honestly, at the scale of the value it replaces.** `M02-03`: the
+ * **An absent value, rendered honestly, at the scale of the value it replaces.** The
  * missing fields are shown as NAMED GAPS — "no city yet" — and NOTHING IS INVENTED TO FILL A GAP.
  *
  * THE WORDS ARE READ, so they take `text-secondary` and never `text-disabled`. The hollow ring is

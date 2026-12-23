@@ -11,7 +11,7 @@ import {
 import type { PanelOffered } from './panel-kind-of';
 
 /**
- * An inverter of the company's catalog as the studio keeps it (`T-M05-006`), as `panel-kind-of.ts` reads a
+ * An inverter of the company's catalog as the studio keeps it, as `panel-kind-of.ts` reads a
  * panel: its numbers are copied, so a design never changes when the catalog does.
  */
 export interface InverterOffered

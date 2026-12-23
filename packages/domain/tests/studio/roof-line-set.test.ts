@@ -10,7 +10,7 @@ import { ROOF_HAND_FACES_MAX } from '../../src/studio/roof-parts';
 import { roofNumberOf } from '../../src/studio/roof-values';
 import { box, designOf, FACTS, p, roofOf } from './roof-meet-support';
 
-/** A line finished, taken off, dragged; a face turned (`T-M05-002`, the pencil plan's 4.1–4.3). */
+/** A line finished, taken off, dragged; a face turned (the pencil plan's 4.1–4.3). */
 
 import { finished, flat, LATITUDE, line } from './roof-line-support';
 

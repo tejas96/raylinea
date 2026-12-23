@@ -10,7 +10,7 @@ import {
 import { typedInUnits, typedPair, typedResult, typedRoof, typedStart } from './roof-type';
 
 /**
- * The roof step's Type the size (`T-M05-002`, part c): the card opens from looking, or from a
+ * The roof step's Type the size: the card opens from looking, or from a
  * drawing with no corner yet; its numbers change; Place roof stands the rectangle as one change.
  * The reducer (`roof-step.ts`) routes each event here.
  */
@@ -64,7 +64,7 @@ export function typingPlaced(
 ): RoofStepOutcome {
   const result = typedResult(state, document, event.system);
   if (result.kind !== 'ready') return stay(state);
-  // The first roof keeps the picture it stands on (M04-10), as a drawn one does.
+  // The first roof keeps the picture it stands on, as a drawn one does.
   const first = document.roofs.length === 0 && document.drawnOn === null;
   return {
     state: idle(

@@ -24,7 +24,7 @@ const READS_MOST = 8;
 
 /**
  * The nearest stations that kept the air, for a place where NOAA holds none within
- * `WEATHER_STATION_REACH_KM` (`T-M05-006`): asked only then. GHCN-Daily alone: its search gives one
+ * `WEATHER_STATION_REACH_KM`: asked only then. GHCN-Daily alone: its search gives one
  * result a station, where GSOD's gives one a station-year, tens of thousands in a box this wide.
  */
 export class NoaaFarWeather implements WeatherSource {

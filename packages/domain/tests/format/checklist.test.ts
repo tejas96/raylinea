@@ -6,8 +6,8 @@ import { IN_SUBSIDY, type SubsidyPack } from '../../src/subsidy/pack';
 
 const ROWS = IN_FORMATS.documentChecklist;
 
-describe('the IN project document checklist (F1-52, F1-35)', () => {
-  it('seeds all ten rows for a residential deal, in the order the work meets them (F1-52, owner ruling 2026-11-10)', () => {
+describe('the IN project document checklist', () => {
+  it('seeds all ten rows for a residential deal, in the order the work meets them (owner ruling 2026-11-10)', () => {
     const rows = checklistForDeal(ROWS, IN_SUBSIDY, 'residential');
     expect(rows.map((r) => r.row)).toEqual([
       'signed_proposal',
@@ -34,15 +34,12 @@ describe('the IN project document checklist (F1-52, F1-35)', () => {
     ['utility_feasibility', 'mr'],
     ['utility_approval', 'hi'],
     ['utility_approval', 'mr'],
-  ] as const)(
-    'reads the %s row in %s, keeping the name DISCOM as written (F3-08, F3-09)',
-    (key, language) => {
-      const row = ROWS.find((r) => r.row === key);
-      const label = row ? packLabel(row.label, language) : '';
-      expect(label).toMatch(/^DISCOM /);
-      expect(label).not.toBe(row && packLabel(row.label, 'en'));
-    },
-  );
+  ] as const)('reads the %s row in %s, keeping the name DISCOM as written', (key, language) => {
+    const row = ROWS.find((r) => r.row === key);
+    const label = row ? packLabel(row.label, language) : '';
+    expect(label).toMatch(/^DISCOM /);
+    expect(label).not.toBe(row && packLabel(row.label, 'en'));
+  });
 
   it.each(['hi', 'mr'] as const)(
     'labels every row in %s, never falling back to English',
@@ -52,7 +49,7 @@ describe('the IN project document checklist (F1-52, F1-35)', () => {
     },
   );
 
-  it('drops the subsidy row everywhere in a market that offers no incentive (F1-14)', () => {
+  it('drops the subsidy row everywhere in a market that offers no incentive', () => {
     const noSubsidy: SubsidyPack = { offered: false };
     expect(checklistForDeal(ROWS, noSubsidy, 'residential')).toHaveLength(9);
   });

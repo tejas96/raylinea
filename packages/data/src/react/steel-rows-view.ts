@@ -23,7 +23,7 @@ import type { SteelBracesWay, SteelFeetChoice, SteelRowsMoves } from './steel-ro
 import type { SteelLengthView, SteelShown } from './steel-sizes-view';
 
 /**
- * What the Structure step shows of the changes by hand to rows, joints and feet (`T-M05-005`):
+ * What the Structure step shows of the changes by hand to rows, joints and feet:
  * each sheet's numbers, its scope
  * switch, and the acts on a picked part that is no leg. Lengths are metres and sizes mm; the page
  * writes them in the reader's units.

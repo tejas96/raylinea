@@ -15,7 +15,7 @@ import {
 import { CLEAT_M, JOIN_PLATE_M } from './steel-maker-joins';
 
 /**
- * The kilos of each part of the steel (`T-M05-005`), one owner for the parts list, the rows' sums and
+ * The kilos of each part of the steel, one owner for the parts list, the rows' sums and
  * the weight on the feet, so the three are one sum.
  */
 

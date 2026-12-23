@@ -49,10 +49,10 @@ export type CustomerPageFirstRead =
 const GONE_CODES: ReadonlySet<string> = new Set(['NOT_FOUND', 'VALIDATION_FAILED']);
 
 /**
- * The customer's page, read ONCE on the server for its first paint (`F5-07`: the decisive content
- * before any heavy asset). Signed-out by design — the token is the whole authority (`F5-21`) — so
+ * The customer's page, read ONCE on the server for its first paint (the decisive content
+ * before any heavy asset). Signed-out by design — the token is the whole authority — so
  * NO header of the visitor's request is forwarded: a company person's cookie plays no part in what
- * a link serves. It records no open: an open is sent by the drawn page alone (`T-F5-007`), which is
+ * a link serves. It records no open: an open is sent by the drawn page alone, which is
  * what keeps a messenger's link preview from counting as one. Never throws: a read that fails
  * leaves the page to read for itself.
  */

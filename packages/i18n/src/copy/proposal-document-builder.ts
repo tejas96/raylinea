@@ -8,11 +8,11 @@ import type { Translator } from '../runtime';
 import { proposalBlockWords } from './proposal-document';
 import { blockFacts, type ProposalPageInput } from './proposal-document-pages';
 
-/** The document's blocks as the BUILDER words them (`T-M06-002`): the same facts, said to the person building. */
+/** The document's blocks as the BUILDER words them: the same facts, said to the person building. */
 type T = Translator['t'];
 
 /**
- * The blocks' words in the builder's voice (`T-M06-002`): the same facts the document's pages read,
+ * The blocks' words in the builder's voice: the same facts the document's pages read,
  * said to the person building — *Anil pays you*.
  */
 export function proposalBuilderBlockWords(t: T, input: ProposalPageInput) {

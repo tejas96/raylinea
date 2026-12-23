@@ -38,9 +38,9 @@ import { proposalEntriesQuerySchema, proposalEntriesSchema } from './entries';
 const c = initContract();
 
 /*
- * Proposals (`M06`): the one commercial document on a lead. A draft is edited step by step and
+ * Proposals: the one commercial document on a lead. A draft is edited step by step and
  * saved as it is typed; Generate checks everything once and freezes a version; sharing is a
- * person's tap that mints the customer's link. Every figure is the server's (`F4-04`).
+ * person's tap that mints the customer's link. Every figure is the server's.
  */
 
 const notFound = errorEnvelope(baseError('NOT_FOUND'));

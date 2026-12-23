@@ -3,7 +3,7 @@ import { belongsTo, roofKindOf } from './roof-kind';
 import type { RoofKind } from './roof-parts';
 
 /**
- * What a roof is called (`T-M05-002`, part e): "Roof n" names only a roof on the ground, counted
+ * What a roof is called: "Roof n" names only a roof on the ground, counted
  * in the order they were drawn; a roof that stands on another, or is part of one, is named by its
  * kind — the stair room, the upper floor, the open shed — and says which roof it goes with.
  */

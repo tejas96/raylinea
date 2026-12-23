@@ -6,7 +6,7 @@ import { Pressable, ShellGlyph, type ShellGlyphName } from '@raylinea/ui';
 import type { ReactNode } from 'react';
 import { stringTintStyle } from '../constants';
 
-/** The small parts the Wiring step's cards share (`T-M05-006`): a string's dot, an inverter's picture, a note, a row. */
+/** The small parts the Wiring step's cards share: a string's dot, an inverter's picture, a note, a row. */
 
 /** A string's number on its own colour, as its panels and its tag on the roof have it. */
 export const StringDot = ({ nth, size = 'md' }: { nth: number; size?: 'sm' | 'md' | 'lg' }) => (

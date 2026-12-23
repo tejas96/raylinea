@@ -23,7 +23,7 @@ function pendingOf(
   return { userId: returned.userId, line: { state: 'returned', reason } };
 }
 
-/** The one assign picker, opened from the lead's owner chip (`M02-29`). */
+/** The one assign picker, opened from the lead's owner chip. */
 export function leadAssignPickerPropsOf(props: LeadAssignPickerProps): AssignPickerProps {
   const { assign, ownerId, words } = props;
   const people = assign.people.kind === 'ready' ? assign.people.value : [];

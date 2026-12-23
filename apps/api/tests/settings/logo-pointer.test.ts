@@ -17,7 +17,7 @@ import {
 import { entriesOf, publishIndiaPack, settingsServicesOf } from './support';
 
 /**
- * The company's logo on its profile, against REAL state (`M01-31`): the profile points at one
+ * The company's logo on its profile, against REAL state: the profile points at one
  * stored file, every document reads that pointer, a save that never names it keeps it — and a
  * pointer is taken only when it is this company's own confirmed image.
  */

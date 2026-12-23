@@ -5,7 +5,7 @@ import { fillFrame, groundAt } from './panel-fill-ground';
 import { sunAt } from './sun';
 
 /**
- * How far one row's shade reaches behind it at its longest (`T-M05-004`): the winter solstice of the
+ * How far one row's shade reaches behind it at its longest: the winter solstice of the
  * site's half of the world, through the hours the market counts, in the sun's own time.
  */
 

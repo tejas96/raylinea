@@ -62,7 +62,7 @@ interface Booked {
 const replacement = alias(leadVisitBooking, 'replacement');
 
 /**
- * The site-visit booking (`M02-46`…`M02-48`, T-M02-014) on the runtime pool: the lead's record of
+ * The site-visit booking on the runtime pool: the lead's record of
  * the visit M04 takes over. A booking moves the lead to `survey`, lands on the timeline and hands
  * the surveyor a site-visit task; a lead holds one visit in force, and a no-show is replaced by a
  * successor once.
@@ -95,7 +95,7 @@ export class CrmVisitsRepository {
     });
   }
 
-  /** A no-show's successor (`M02-48`): the slot's surveyor and address carry over unless sent. */
+  /** A no-show's successor: the slot's surveyor and address carry over unless sent. */
   async reschedule(
     reader: LeadReader,
     visitId: string,
@@ -170,7 +170,7 @@ async function writeVisit(
   key: CreationKey | null,
 ): Promise<VisitWrite> {
   const { tenantId, leadId } = locked;
-  // A visit is booked for today or later on the company's clock, as the sheet offers (`F1-10`).
+  // A visit is booked for today or later on the company's clock, as the sheet offers.
   if (slot.date < todayOf(locked, act)) return { outcome: 'day-past' };
   const surveyor = await surveyorOf(tx, tenantId, slot.surveyorId ?? previous?.surveyorUserId);
   if (surveyor === null) return { outcome: 'surveyor-unavailable' };
@@ -234,7 +234,7 @@ async function writeVisit(
   return { outcome: 'written', leadId };
 }
 
-/** Who may take a visit: an active member holding survey — anyone who does may go (`M02-46`, D15). */
+/** Who may take a visit: an active member holding survey — anyone who does may go. */
 const SURVEYING = 'survey.capture_surveys';
 
 /** The surveyor named, when they may take the visit; `null` otherwise. */
@@ -285,7 +285,7 @@ async function wasReplaced(tx: DbTransaction, tenantId: string, visitId: string)
   return successor !== undefined;
 }
 
-/** The replaced visit's customer did not show (`M02-48`), stamped once. */
+/** The replaced visit's customer did not show, stamped once. */
 async function markNoShow(
   tx: DbTransaction,
   tenantId: string,

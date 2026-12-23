@@ -19,7 +19,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 /**
- * What LiDAR does by itself (`T-M05-002`, B2, R3, G1): the system's place on the scan, said once
+ * What LiDAR does by itself: the system's place on the scan, said once
  * per opening, the time bar held open while LiDAR is on, and each roof on its building's ground.
  */
 
@@ -38,7 +38,7 @@ function sureMovesOf(
 }
 
 /**
- * The system's place (`T-M05-002`, B2): when the fits come, each roof whose straight-down place is
+ * The system's place: when the fits come, each roof whose straight-down place is
  * the system's goes onto the scan on a sure fit, as a system value. Said once per opening, for an
  * editor, with how many roofs on the ground it placed; the note goes after a while.
  */
@@ -116,7 +116,7 @@ export function useTimeBarHeld(
 }
 
 /**
- * The ground each roof stands on in LiDAR (`T-M05-002`, G1): its building's on the scan, read
+ * The ground each roof stands on in LiDAR: its building's on the scan, read
  * where the map is lined up, so a roof on raised ground stands on it; `undefined` with LiDAR off.
  */
 export function useRoofGrounds(

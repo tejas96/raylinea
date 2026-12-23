@@ -11,13 +11,13 @@ type WebAppHeaderProps = AppHeaderProps & {
 };
 
 /**
- * The desktop top bar — the header half of `F7-22`'s sidebar-and-header shell. Height is
+ * The desktop top bar — the header half of the sidebar-and-header shell. Height is
  * `--header-h`.
  *
- * MS12-19 — BOTH marks are placeable, and they are two different jobs: the PRODUCT mark goes
+ * BOTH marks are placeable, and they are two different jobs: the PRODUCT mark goes
  * top-left in the rail (`AppRail` draws it), so `brand` here is for the no-rail contexts and the
  * mark is never drawn twice. The TENANT's identity goes in `tenant`, and it is the only
- * tenant-supplied thing in the operator chrome — identity, never theme (`F7-07`).
+ * tenant-supplied thing in the operator chrome — identity, never theme.
  */
 export function AppHeader({
   title,
@@ -66,7 +66,7 @@ export function AppHeader({
           ) : null}
         </div>
       ) : null}
-      {/* The global search box (F6-20) — one box, in the shell, never in the page. */}
+      {/* The global search box — one box, in the shell, never in the page. */}
       {search !== undefined ? <div className="hg-app-shell-header-search">{search}</div> : null}
       <div
         className="hg-app-shell-header-spacer"
@@ -74,7 +74,7 @@ export function AppHeader({
       />
       <div className="hg-app-shell-header-actions">
         {actions}
-        {/* WORK THE PERSON WALKED AWAY FROM (M02-21) sits here, before the bell: the bell says
+        {/* WORK THE PERSON WALKED AWAY FROM sits here, before the bell: the bell says
             something happened while you were elsewhere, the tray says something is still
             happening. The shell is the only layer that outlives the screen that started it. */}
         {jobs}

@@ -8,7 +8,7 @@ import { resolvedColour } from '../support/token';
 import { RoleCardAsHeld, RoleCardOpenedFromARow } from './RoleCard.story';
 
 /**
- * The role card's reopened life (`SCR-M01-10`, `m-reopened` and `d-reopened`): a sheet titled
+ * The role card's reopened life (`m-reopened` and `d-reopened`): a sheet titled
  * *Your role* at 375, the 480 right panel at 1536; the presets and who set them, what the person
  * can and cannot do, and who adds a teammate. While the owners read is out the head draws and the
  * rows wait as lines; a failed read is the error card. Each frame's picture is saved beside the

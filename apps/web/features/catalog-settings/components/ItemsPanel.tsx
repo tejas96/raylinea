@@ -24,7 +24,7 @@ import { ItemsOverlays } from './ItemsOverlays';
 import { PriceEditorDock } from './PriceEditorDock';
 
 /**
- * The Items panel on the web (`SCR-M01-15`): one numbered page of the resolved catalog, its search,
+ * The Items panel on the web: one numbered page of the resolved catalog, its search,
  * filters and order, and every row act. What it draws is `useCatalogItemsPanel`'s, the phone's
  * too; `catalogItemsViewOf` words it.
  */
@@ -82,7 +82,7 @@ export function ItemsPanel({
             strip={{
               ...shown.strip,
               figures,
-              /* *Publish* is hidden while the add panel lies over the list (`SCR-M01-16`). */
+              /* *Publish* is hidden while the add panel lies over the list. */
               action: panel.adding ? null : shown.strip.action,
               onLink: overlays.openReleases,
               onAction: overlays.openPublish,

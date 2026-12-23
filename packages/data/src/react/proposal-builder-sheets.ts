@@ -8,13 +8,13 @@ import {
 import { editStep, percentWire, type StepContext } from './proposal-builder-context';
 
 /**
- * The two small sheets a builder step opens on one row of its own list (`T-M06-008`,
- * `T-M06-009`): a timeline step, and a payment part. Each edits the row whole and closes.
+ * The two small sheets a builder step opens on one row of its own list:
+ * a timeline step, and a payment part. Each edits the row whole and closes.
  */
 
 type Phase = ProposalFieldSetWire['timeline'][number];
 
-/** The phase the one sheet edits (`T-M06-008`): an existing step of the timeline, or a new one. */
+/** The phase the one sheet edits: an existing step of the timeline, or a new one. */
 export interface PhaseEditing {
   /** One-based, as the sheet's title counts it. */
   readonly number: number;
@@ -23,7 +23,7 @@ export interface PhaseEditing {
   close(): void;
 }
 
-/** One payment part as its sheet edits it (`M06-13`, `T-M06-009`): its name and its due stage. */
+/** One payment part as its sheet edits it: its name and its due stage. */
 export interface PaymentPartDraft {
   readonly label: string;
   readonly dueOnStage: ProjectChainStage;

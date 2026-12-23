@@ -18,7 +18,7 @@ import { partyOf, reasonFor, reasonsOf, typedOf } from './ProjectActSheet.logic'
 import type { ProjectFormOf } from './ProjectActSheet.types';
 
 /**
- * A wait on the phone (`M08-20`…`25`): who — the four parties with what each covers — then why,
+ * A wait on the phone: who — the four parties with what each covers — then why,
  * from that party's reasons, since when (today by default, never after it), the team's own note,
  * and what the customer will read of it. The note never reaches the customer.
  */

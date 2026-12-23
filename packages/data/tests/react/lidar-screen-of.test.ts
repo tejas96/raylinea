@@ -5,7 +5,7 @@ import { lidarPicksOf } from '../../src/react/lidar-picks';
 import { type LidarScreenFacts, lidarScreenOf } from '../../src/react/lidar-screen-of';
 
 /**
- * A roof's sun on its sheet in LiDAR (`T-M05-002`, S2.6, R19): the screen is handed what to say —
+ * A roof's sun on its sheet in LiDAR (S2.6, R19): the screen is handed what to say —
  * Sunlight's one figure while Sunlight shows, nothing else — and holds no rule of its own.
  */
 const FACTS = { ...IN_FORMATS.roof, storeyHeightM: IN_FORMATS.storeyHeightM };

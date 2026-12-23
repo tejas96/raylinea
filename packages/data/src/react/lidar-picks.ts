@@ -20,7 +20,7 @@ import {
 import type { LidarSheet } from './lidar-view';
 
 /**
- * The roof whose sheet is open in LiDAR (`T-M05-002`, LiDAR made simple) and where it stands
+ * The roof whose sheet is open in LiDAR (LiDAR made simple) and where it stands
  * against the scan: its building, which Move and a drag take whole, and the facts its sheet says.
  */
 
@@ -48,7 +48,7 @@ export interface LidarPicks {
 }
 
 /**
- * The roofs on the ground that ask a look (`T-M05-002`, M4, D3): one the system could not place —
+ * The roofs on the ground that ask a look: one the system could not place —
  * an unclear read, no scan roof under it, its building past the reach — or one standing far above
  * or below the scan's height, whose shade and sunlight are in doubt.
  */

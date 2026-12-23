@@ -19,7 +19,7 @@ import {
 } from './support';
 
 /**
- * The proposal's money on the wire (`T-M06-024`, `M06-34`, `M06-35`, `M06-37`, `M06-38`, `M06-09`):
+ * The proposal's money on the wire:
  * one value set, worked out on the server from the market pack, that every surface prints — the
  * payable the customer pays the company, the incentive beside it and never off it, and our cost
  * only for who may see cost.

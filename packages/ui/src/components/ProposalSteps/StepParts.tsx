@@ -10,7 +10,7 @@ import type { FieldSave, StepFact, StepNotice } from './ProposalSteps.types';
 import type { ProposalStepWords } from './ProposalSteps.words.types';
 import { saveActOf, saveFaultOf } from './step-controls';
 
-/** A notice a step raises (`M06-30`, `T-M06-023`): what is so, what to do, and the act that does it. */
+/** A notice a step raises: what is so, what to do, and the act that does it. */
 export function StepNote({
   notice,
   tone,
@@ -100,7 +100,7 @@ export function LinkAct({
   );
 }
 
-/** What a field's last commit came to, under the field it belongs to (`T-M06-023`). */
+/** What a field's last commit came to, under the field it belongs to. */
 export function FieldSaveLine({
   save,
   words,

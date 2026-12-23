@@ -9,8 +9,8 @@ import { stored } from './studio-document-origin';
 import { aDesign, designId, mountedOver, origin } from './studio-origin';
 
 /**
- * A roof's sheet beyond its height, and a side's sheet, through the real client (`T-M05-002`, part
- * e): a number slid shows on the model and is one save when let go; a reset takes the person's
+ * A roof's sheet beyond its height, and a side's sheet, through the real client:
+ * a number slid shows on the model and is one save when let go; a reset takes the person's
  * value away; a side's own values; a shape picked; Undo puts back what is in hand first; × drops
  * it and Done keeps it.
  */

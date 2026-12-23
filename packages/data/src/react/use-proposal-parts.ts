@@ -41,7 +41,7 @@ const PICKER_PAGE = 50;
 const MAX = PROPOSAL_LIMITS.brandsPerCategory;
 
 /**
- * Step 8's picker (`M06-27`, `M06-28`, `T-M06-010`): one kind's brands — the resolved catalog for
+ * Step 8's picker: one kind's brands — the resolved catalog for
  * panels, inverters and batteries, the company's saved parts for cable, electrical and structure —
  * with the ones this proposal holds ticked, up to three a kind. Every change is one commit of the
  * whole components step.
@@ -58,13 +58,13 @@ export interface ProposalParts {
   readonly hasMore: boolean;
   readonly loadingMore: boolean;
   loadMore(): void;
-  /** The kind holds three brands: a fourth is refused, in words (`M06-27`). */
+  /** The kind holds three brands: a fourth is refused, in words. */
   readonly full: boolean;
   toggle(key: string): void;
   /** The line the edit sheet shows; `null` while it is shut. */
   readonly editing: Line | null;
   edit(key: string): void;
-  /** *Done*: what prints for this brand, on this proposal alone (`M06-29`). */
+  /** *Done*: what prints for this brand, on this proposal alone. */
   saveEdit(line: ComponentLine): void;
   closeEdit(): void;
   readonly adding: boolean;
@@ -80,15 +80,15 @@ export interface ProposalParts {
     readonly failure: SavedPartFailure;
   } | null;
   /**
-   * The kind whose new part is a catalog ITEM — a panel, an inverter, a battery (`M06-28`): the app
+   * The kind whose new part is a catalog ITEM — a panel, an inverter, a battery: the app
    * then opens the catalog's own add form in place of the small sheet. `null` for a kind kept on
    * the company's saved parts list, and while no picker is open.
    */
   readonly catalogKind: 'panel' | 'inverter' | 'battery' | null;
-  /** The catalog item just added there is picked in place, once the picker has read it (`M06-28`). */
+  /** The catalog item just added there is picked in place, once the picker has read it. */
   pickAdded(itemId: string): void;
   /**
-   * The catalog's spreadsheet import, opened over step 8 from the add form (`M06-28`): the person
+   * The catalog's spreadsheet import, opened over step 8 from the add form: the person
    * never leaves the builder, and once it closes the picker reads the catalog again, so what the
    * import made is offered at once. Only a holder of the catalog grant outright is offered it.
    */
@@ -165,7 +165,7 @@ export function useProposalParts({ fields, commit, labels }: PartsDeps): Proposa
     });
   };
 
-  /* A saved part just added is picked in place, once (`M06-28`). */
+  /* A saved part just added is picked in place, once. */
   const pickedAdd = useRef<string | null>(null);
   const added = saved.added;
   useEffect(() => {
@@ -178,7 +178,7 @@ export function useProposalParts({ fields, commit, labels }: PartsDeps): Proposa
     setAdding(false);
   }, [added, savedKind, commit]);
 
-  /* A catalog item just added is picked in place once the picker's read holds it (`M06-28`). */
+  /* A catalog item just added is picked in place once the picker's read holds it. */
   const [wanted, setWanted] = useState<string | null>(null);
   const arrived = wanted === null ? undefined : offered.find((offer) => offer.key === wanted);
   useEffect(() => {

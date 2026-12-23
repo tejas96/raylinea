@@ -26,7 +26,7 @@ import { freeStands, type StandsOn } from './wiring-stands-free';
 import { wallOfPlace } from './wiring-wall-spots';
 
 /**
- * Where the boards of the grid's side stand (`T-M05-006`). One AC board alone stands beside the meter.
+ * Where the boards of the grid's side stand. One AC board alone stands beside the meter.
  * With more, each stands beside the middle one of its boxes, and a main board beside the meter; on a site
  * past one transformer each main board stands beside its own inverters. The power company's own meter and
  * switch stand on the meter's other side. What a person moved stays where they put it.

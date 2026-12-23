@@ -1,7 +1,7 @@
 import { MERGE_FIELDS, type MergeField } from './vocabulary';
 
 /**
- * Customer merge (`M02-59`…`M02-63`): which fields differ, the picks a person must make before the
+ * Customer merge: which fields differ, the picks a person must make before the
  * merge is ready — every differing field explicitly, never guessed — and what the survivor holds
  * afterwards. The loser becomes a tombstone pointing at the survivor and is never deleted.
  */
@@ -21,7 +21,7 @@ export interface MergeCustomer {
 export type MergeSide = 'survivor' | 'loser';
 export type MergePicks = Readonly<Partial<Record<MergeField, MergeSide>>>;
 
-/** Who the survivor's primary contact is after the merge (`M02-34`: exactly one). */
+/** Who the survivor's primary contact is after the merge (exactly one). */
 export type MergedPrimary =
   | { readonly kind: 'survivor_self' }
   | { readonly kind: 'contact'; readonly contactId: string }
@@ -39,7 +39,7 @@ export interface MergePlan {
    * `null` when the survivor already holds that number or a moving contact carries it.
    */
   readonly loserPhoneContact: { readonly phoneE164: string; readonly name: string } | null;
-  /** Each field that differed and the side kept — what the timeline and the audit record (`M02-61`). */
+  /** Each field that differed and the side kept — what the timeline and the audit record. */
   readonly choices: readonly { readonly field: MergeField; readonly kept: MergeSide }[];
 }
 
@@ -146,7 +146,7 @@ export function planMerge(
  * the loser's tombstone — the rows naming the loser, re-pointed to the survivor, and the two ledgers
  * it appends one entry to. Bookings, tasks, files and notices name a lead, whose id survives, so they
  * move with it unwritten — and so do its proposals and customer links, which name the lead and the
- * contact, both of which keep their ids (`M02-60`). The timeline is append-only, so no activity is re-pointed: the survivor's
+ * contact, both of which keep their ids. The timeline is append-only, so no activity is re-pointed: the survivor's
  * stream is read through the tombstone. The api's merge test holds the transaction to this list.
  */
 export const MERGE_REPOINTED_TABLES = ['contact', 'lead', 'referral', 'duplicate_link'] as const;
@@ -160,10 +160,10 @@ export type MergeWriteTable = (typeof MERGE_WRITE_SET)[number];
 
 /**
  * The tables holding a money figure, or a rate or share a figure is computed from, that a merge
- * must never write (`M02-62`). A lead's monthly bill rides `lead`, which the merge writes, so the
+ * must never write. A lead's monthly bill rides `lead`, which the merge writes, so the
  * merge sets only a lead's customer and the api's test reads the bill back unchanged. The proposal's
  * two tables — the draft with its price, discount and payment shares, and its versions' frozen
- * money — joined with `T-M06-032`.
+ * money — are in it too.
  */
 export const MONEY_TABLES = [
   'billing_checkout',

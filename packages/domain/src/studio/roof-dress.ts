@@ -6,7 +6,7 @@ import type { LookCap, LookFamily, RoofSkin, RoofSwatch } from './roof-look-kind
 import type { ModelPoint, RoofScene } from './roof-scene';
 
 /**
- * What each roof of the 3D model wears (`T-M05-002`, part e, roof looks): the photo where its
+ * What each roof of the 3D model wears (part e, roof looks): the photo where its
  * material is one the photo shows true and the picture covers it whole; else its material's look,
  * in its colour — a person's pick, else the photo's own colour inside the roof landed on the
  * nearest colour the material is sold in, else the material's first colour. The platform reads

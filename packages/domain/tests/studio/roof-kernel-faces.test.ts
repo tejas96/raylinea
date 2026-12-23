@@ -21,7 +21,7 @@ import {
 } from './roof-kernel-support';
 
 /**
- * The geometry kernel's faces (`T-M05-002`, part e), proven on real outlines before any screen
+ * The geometry kernel's faces, proven on real outlines before any screen
  * uses it: the faces cover the outline with no gap, each is flat and slopes square to its eave,
  * neighbours meet at one height, every edge knows what it is, and known answers hold.
  */

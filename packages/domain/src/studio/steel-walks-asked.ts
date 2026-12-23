@@ -6,7 +6,7 @@ import type { WalkWhy } from './steel-walks-lanes';
 import type { WalkLookSite, WalkSite } from './steel-walks-site';
 
 /**
- * What the walkways offered are asked with, and what comes back (`T-M05-005`): the index reads these;
+ * What the walkways offered are asked with, and what comes back: the index reads these;
  * the offers themselves are worked out in the studio's Web Worker (`walkOffersOf`, on the kernel).
  */
 

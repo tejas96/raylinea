@@ -3,7 +3,7 @@ import { BufferGeometry, Float32BufferAttribute, ShapeUtils, Vector2, Vector3 } 
 import { sceneVectorAt } from './scene-point';
 
 /**
- * The roofs' triangles (`T-M05-002`, part e): the shapes the kernel's model is drawn in — a cap
+ * The roofs' triangles: the shapes the kernel's model is drawn in — a cap
  * over an outline, a wall under an edge, a sloped face — each laid on its texture by a place
  * function: the ground picture's east and north, or a material look's own pattern. Which part goes
  * in which mesh is `roof-dressed-mesh.ts`. East is x, up is y, north is −z.

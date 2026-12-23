@@ -14,7 +14,7 @@ import { ShellNotFoundState } from '../shell/components/ShellNotFoundState';
 import { ShellPage } from '../shell/components/ShellPage';
 
 /**
- * The Projects board on the phone (`SCR-M08-01`, the picked phone frames): the project manager or
+ * The Projects board on the phone (the picked phone frames): the project manager or
  * the owner on site or between calls, one hand on the phone, often on a slow network — they came to
  * see what needs them and do it in one tap. What is read, searched, filtered and counted is
  * `useProjectBoardScreen`'s, the web's too; the phone's own parts are the ways to a project.

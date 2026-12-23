@@ -3,7 +3,7 @@ import type { MeasurementSystem } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import type { Ref } from 'react';
 
-/** What every walkway sheet and bar at the foot reads (`T-M05-005`). */
+/** What every walkway sheet and bar at the foot reads. */
 export interface WalksFacts {
   readonly walks: WalksScreen;
   readonly words: StudioCanvasWords;

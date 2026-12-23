@@ -51,7 +51,7 @@ const SETTLED_BY: Readonly<
 };
 
 /**
- * The record, as the SENDER reads and marks it (`F6-06`, `F6-13`).
+ * The record, as the SENDER reads and marks it.
  *
  * The ADMIN pool, for one reason worth stating: `notification`'s grant to `app_user` is SELECT,
  * INSERT and `UPDATE (read_at)` alone — `push_sent_at` carries no grant at all, deliberately, so
@@ -74,7 +74,7 @@ export class NotificationPushAdminRepository {
   }
 
   /**
-   * The push drain (`F6-14`): every company's pushes that fell due between `from` and `to`, of a
+   * The push drain: every company's pushes that fell due between `from` and `to`, of a
    * type that pushes, not yet sent — the ones no drain has failed first, then those failed longest
    * ago — each sent in a short transaction of its own (`pushOnce`), so a drain that dies part way keeps
    * every push it already sent marked, and one the provider keeps refusing never holds back the

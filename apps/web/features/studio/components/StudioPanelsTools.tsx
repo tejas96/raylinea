@@ -7,7 +7,7 @@ import { StudioPanelsAdd } from './StudioPanelsAdd';
 import { StudioPanelsRows } from './StudioPanelsRows';
 
 /**
- * The Panels step's own tools, first in the row at the foot (`T-M05-004`, S31, S34, S36): several rows
+ * The Panels step's own tools, first in the row at the foot: several rows
  * picked with a box, the sun on each panel, and Safety and free space. A reader has the sun alone. In 3D
  * the Sun tool is the time strip's, as in every step, in the same place: no tool moves as the view turns.
  */

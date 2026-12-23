@@ -15,7 +15,7 @@ import {
 } from './quick-add-origin';
 
 /**
- * *New proposal*'s "Who is it for?" (`M06-05`, `T-M06-001`): a number already a lead the person
+ * *New proposal*'s "Who is it for?": a number already a lead the person
  * reaches is that lead — *Use {name}* at once, no sheet over it and no second lead offered; a number
  * on a lead out of reach still opens the sheet with its own two answers.
  */
@@ -40,7 +40,7 @@ async function mounted(ownedByCapturer: boolean) {
   return screen;
 }
 
-describe('a known number in the New proposal flow (M06-05)', () => {
+describe('a known number in the New proposal flow', () => {
   it.each([
     ['a lead the person reaches, New proposal', PRIYA, true, null],
     ['a lead the person reaches, plain quick add', PRIYA, false, 'record'],

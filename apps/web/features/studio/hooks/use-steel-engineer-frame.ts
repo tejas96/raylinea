@@ -51,7 +51,7 @@ function frameOf(studio: StudioScreen, looked: EngineerLooked): SteelSplitFrame 
 }
 
 /**
- * A line of the engineer's list tapped (`T-M05-005`, `E25`) flies the camera to its place: a frame's
+ * A line of the engineer's list tapped flies the camera to its place: a frame's
  * rows, a walkway, or the roofs' tops for a fact of the whole place — each tap once, the list kept
  * open. The frame stands after the list closes, so an older frame never flies the view back; it goes
  * with the step.

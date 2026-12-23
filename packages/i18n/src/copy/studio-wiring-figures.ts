@@ -1,5 +1,5 @@
 /**
- * How the Wiring step's lines get their figures (`T-M05-006`): the page hands one of these, made from the
+ * How the Wiring step's lines get their figures: the page hands one of these, made from the
  * reader's own format, and the words only place what it gives. A unit (kW, A, mm², °C) is never translated.
  */
 export interface WiringFigures {

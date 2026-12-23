@@ -9,7 +9,7 @@ import type { PanelKind, PanelRow } from './panels';
 import { panelsOf } from './panels-edit';
 import { type RoofFacts, roofSloped } from './roof-levels';
 
-/** Rows of one roof one behind the other (`T-M05-004`): how far each stands from the next, and moved to a gap. */
+/** Rows of one roof one behind the other: how far each stands from the next, and moved to a gap. */
 
 export interface RowInLine {
   readonly row: PanelRow;

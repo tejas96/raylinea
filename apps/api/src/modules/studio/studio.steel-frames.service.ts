@@ -33,7 +33,7 @@ import {
 const mayApprove = (roles: RoleSet) => holdsOutright(roles, 'studio.approve_designs');
 
 /**
- * A company's own steel frames (`T-M05-005`): kept once, for any of its designs to take. Every
+ * A company's own steel frames: kept once, for any of its designs to take. Every
  * member who draws designs reads and writes them. Who signed a frame, their number and the day are
  * typed by a member who may approve designs; the others keep the frame with no signer. A signed
  * frame's steel never changes — a change makes a new frame — its limits change only with a new

@@ -3,7 +3,7 @@ import type { ColumnTierProps } from './DataTable.parts.types';
 import { columnTierOf } from './DataTableProvenance.logic';
 
 /**
- * **A column's tier, as a visible word** (`F8-07`) — in the header, and again on the stacked
+ * **A column's tier, as a visible word** — in the header, and again on the stacked
  * card's label. The suppression rule is `DataTableProvenance.logic`'s, shared with the web half,
  * so the two platforms cannot disagree about which columns repeat the table-wide statement.
  */

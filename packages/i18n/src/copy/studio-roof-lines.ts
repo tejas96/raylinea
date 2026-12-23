@@ -6,7 +6,7 @@ import { roofNameWord } from './studio-roof-kinds';
 type T = Translator['t'];
 
 /**
- * Lines traced on a roof with the pencil, and round sides (`T-M05-002`, M04-22, the pencil plan's
+ * Lines traced on a roof with the pencil, and round sides (the pencil plan's
  * 4.1–4.4): the pill's Finish line and what it names, the hint that a line can be traced, a picked
  * line's words, and a round side's.
  */

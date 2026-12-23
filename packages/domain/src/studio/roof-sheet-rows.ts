@@ -7,7 +7,7 @@ import type { RoofNumberShown } from './roof-numbers';
 import type { LengthsMeasured, ParapetBuild, RoofKind } from './roof-parts';
 
 /**
- * A roof's sheet and a side's sheet, row by row (`T-M05-002`, part e, board section 6): one row
+ * A roof's sheet and a side's sheet, row by row: one row
  * per value, each with its value and, where it waits for a person, its amber dot. The kernel fills
  * them (`roof-sheet-build.ts`); a screen only draws them.
  */

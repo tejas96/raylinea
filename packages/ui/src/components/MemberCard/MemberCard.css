@@ -216,14 +216,14 @@
   min-width: 0;
 }
 
-/* A confirm's body and its way back (`SCR-M01-13` m-confirm): --sp-3 apart. */
+/* A confirm's body and its way back: --sp-3 apart. */
 .hg-team-confirm-lines {
   display: flex;
   flex-direction: column;
   gap: var(--sp-3);
 }
 
-/* A deactivation's open leads (`SCR-M01-12`): the count, then the one row that chooses who takes them. */
+/* A deactivation's open leads: the count, then the one row that chooses who takes them. */
 .hg-team-reassign {
   display: flex;
   flex-direction: column;

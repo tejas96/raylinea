@@ -3,7 +3,7 @@ import { type ScreenBox, screenRoomOf } from './screen-room';
 import { inside, overRoof, type ScreenPoint, standsWithin } from './screen-shapes';
 
 /**
- * Where each length label sits on the screen (`T-M05-002`, part b). A label lies along its edge,
+ * Where each length label sits on the screen. A label lies along its edge,
  * outside the roof, never upside down, at one size at every zoom. An edge too short for its label
  * sends the label farther out, and a label steps out past every corner's touch target, so a tap on
  * it always opens it. Where labels still touch, lengths from the

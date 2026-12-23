@@ -4,7 +4,7 @@ import { MemoryObjectStore } from '../../src/modules/file/internal/object-store.
 import { S3ObjectStore } from '../../src/modules/file/internal/object-store.s3';
 
 /**
- * Which store a boot binds, from its settings alone (`T-FPLAT-035` C16, D7). Production never runs
+ * Which store a boot binds, from its settings alone. Production never runs
  * on a store that forgets its files, and never on the development container.
  */
 const configured = {

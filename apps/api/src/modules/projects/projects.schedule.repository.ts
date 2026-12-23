@@ -7,7 +7,7 @@ import { defaultTermsOf } from './projects.won-basis.repository';
  * A project's schedule, made ONCE at Mark won (ruling 2026-11-10): the final value split by the
  * company's default payment terms, inside the transaction that creates the project, so a project
  * never stands without the parts its terms promised. A company with no default terms gets no
- * parts, and the payments screen says so (`M11-15`). A deal won on an accepted proposal takes that
+ * parts, and the payments screen says so. A deal won on an accepted proposal takes that
  * version's parts instead (`startScheduleFrom`).
  */
 export async function startSchedule(
@@ -23,7 +23,7 @@ export async function startSchedule(
 }
 
 /**
- * The schedule of a deal won on an accepted proposal (`M11-09`, `M07-62`): that version's own parts,
+ * The schedule of a deal won on an accepted proposal: that version's own parts,
  * row for row and paisa for paisa — never split again, so the project asks exactly what the
  * customer agreed to.
  */

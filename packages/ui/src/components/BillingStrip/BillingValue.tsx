@@ -1,7 +1,7 @@
 import type { BillingValue } from './BillingStrip.types';
 
 /**
- * A `BillingValue` as text: each figure run in the mono face with tabular figures (`F7-09`), the
+ * A `BillingValue` as text: each figure run in the mono face with tabular figures, the
  * words around it in the face it sits in; size and colour are the holder's.
  */
 export function BillingValueText({ value }: { value: BillingValue }) {

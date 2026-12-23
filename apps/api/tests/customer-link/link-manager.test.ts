@@ -31,7 +31,7 @@ import {
 } from './support';
 
 /**
- * The deal's link manager (`T-M06-020`, `T-F5-007`; `F5-26`, `F5-27`, `F5-30`, `F5-31`): named
+ * The deal's link manager: named
  * links per contact, who opened which, a rename, a new address and the kill switch — for the
  * sellers and the project's manager alone, and none of it on the customer's page.
  */
@@ -145,7 +145,7 @@ describe.skipIf(skip)('The deal’s link manager, over HTTP against a migrated d
     );
   });
 
-  it('no link can be named before the proposal is shared (F5-20)', async () => {
+  it('no link can be named before the proposal is shared', async () => {
     const leadId = await aLead(owner());
     await aGenerated(owner(), leadId);
     const early = await mint(owner(), leadId, null, 'Too early');
@@ -153,7 +153,7 @@ describe.skipIf(skip)('The deal’s link manager, over HTTP against a migrated d
     expect(refusalOf(early)).toBe('not_shared');
   });
 
-  it('a named link is its contact’s own: opened and revoked without touching the customer’s (F5-26, F5-27)', async () => {
+  it('a named link is its contact’s own: opened and revoked without touching the customer’s', async () => {
     const { leadId, spouseId } = await aDealWithASpouse();
     const key = retryKey();
     const minted = await mint(owner(), leadId, spouseId, 'Sunita’s link', key);
@@ -163,7 +163,7 @@ describe.skipIf(skip)('The deal’s link manager, over HTTP against a migrated d
       contact: { id: spouseId, name: 'Sunita Sharma' },
       status: 'active',
     });
-    // The same send again answers the same link and address (`F4-07`).
+    // The same send again answers the same link and address.
     const again = await mint(owner(), leadId, spouseId, 'Sunita’s link', key);
     expect(again.body).toEqual(minted.body);
 
@@ -192,7 +192,7 @@ describe.skipIf(skip)('The deal’s link manager, over HTTP against a migrated d
     expect(refusalOf(twice)).toBe('already_revoked');
   });
 
-  it('after the customer’s link is revoked a share mints them a new one, the message carries it, and a named link can still be made (F5-20, F5-76)', async () => {
+  it('after the customer’s link is revoked a share mints them a new one, the message carries it, and a named link can still be made', async () => {
     const { leadId, proposalId, spouseId } = await aDealWithASpouse();
     const before = await customersLink(owner(), leadId);
     await owner().call('POST', `/links/${before.link.id}/revoke`, { capturedAt: at() });
@@ -210,7 +210,7 @@ describe.skipIf(skip)('The deal’s link manager, over HTTP against a migrated d
     expect(tokenOf(words.body.link ?? '')).toBe(after.token);
   });
 
-  it('two names for one contact sent at once answer the same link (F5-26)', async () => {
+  it('two names for one contact sent at once answer the same link', async () => {
     const { leadId, spouseId } = await aDealWithASpouse();
     const held = await holdLock(sql`select 1 from lead where id = ${leadId} for update`);
     const both = [mint(owner(), leadId, spouseId), mint(owner(), leadId, spouseId)];
@@ -221,7 +221,7 @@ describe.skipIf(skip)('The deal’s link manager, over HTTP against a migrated d
     expect(replies[0]?.body.link.id).toBe(replies[1]?.body.link.id);
   });
 
-  it('the customer’s page shows no other link’s name, contact or history (F5-30)', async () => {
+  it('the customer’s page shows no other link’s name, contact or history', async () => {
     const { leadId, spouseId } = await aDealWithASpouse();
     const minted = await mint(owner(), leadId, spouseId, 'Landlord-check-7Q');
     await linkAct<null>(world, tokenOf(minted.body.url), 'opened', { deviceClass: 'phone' });
@@ -250,7 +250,7 @@ describe.skipIf(skip)('The deal’s link manager, over HTTP against a migrated d
     expect(await renames()).toBe(1);
   });
 
-  it('every mint, new address and revoke is audited with the member who did it (F5-31, F5-79)', async () => {
+  it('every mint, new address and revoke is audited with the member who did it', async () => {
     const { leadId } = await aDealWithASpouse();
     const { link } = await customersLink(owner(), leadId);
     await owner().call('POST', `/links/${link.id}/remint`, {
@@ -266,7 +266,7 @@ describe.skipIf(skip)('The deal’s link manager, over HTTP against a migrated d
     }
   });
 
-  it('once the deal is won its project manager works the links; any other project manager finds none (T-M06-020)', async () => {
+  it('once the deal is won its project manager works the links; any other project manager finds none', async () => {
     const { leadId } = await aDealWithASpouse();
     const pm = world.as(here.members.pm);
     expect((await linksOf(pm, leadId)).status).toBe(HttpStatus.NOT_FOUND);

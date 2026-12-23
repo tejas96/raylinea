@@ -18,7 +18,7 @@ const { recordUsageEvent } = proxyActivities<UsageRecordActivities>({
   // One insert; a step still running after this is stuck.
   startToCloseTimeout: '30 seconds',
   // Unbounded on purpose: a used unit that never reaches the ledger is a unit never billed, and
-  // the insert is a no-op once it has landed (`M12-18`, `M12-32`). The backoff caps at an hour.
+  // the insert is a no-op once it has landed. The backoff caps at an hour.
   retry: { initialInterval: '10 seconds', maximumInterval: '1 hour' },
 });
 

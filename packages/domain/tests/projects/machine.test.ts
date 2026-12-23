@@ -26,7 +26,7 @@ function refusalOf(result: ProjectMoveResult): string | null {
   return result.kind === 'refused' ? result.refusal : null;
 }
 
-describe('nextStageOf / previousStageOf — the deal’s own chain (M08-08, M08-09)', () => {
+describe('nextStageOf / previousStageOf — the deal’s own chain', () => {
   it.each([
     ['won', true, 'material_ordered'],
     ['commissioned', true, 'incentive_claimed'],
@@ -51,7 +51,7 @@ describe('nextStageOf / previousStageOf — the deal’s own chain (M08-08, M08-
   });
 });
 
-describe('decidePersonMove — a tap moves to the next stage only (M08-14)', () => {
+describe('decidePersonMove — a tap moves to the next stage only', () => {
   it.each([
     ['handed_over', true, 'commissioned', 'project_closed'],
     ['cancelled', true, 'material_ordered', 'project_closed'],
@@ -87,7 +87,7 @@ describe('decidePersonMove — a tap moves to the next stage only (M08-14)', () 
   });
 });
 
-describe('decideMoveBack — one stage back, never past Won (M08-14)', () => {
+describe('decideMoveBack — one stage back, never past Won', () => {
   it.each([
     ['won', true, 'nothing_behind'],
     ['incentive_claimed', false, 'nothing_behind'],
@@ -110,7 +110,7 @@ describe('decideMoveBack — one stage back, never past Won (M08-14)', () => {
   });
 });
 
-describe('decideProof — proof moves the next stage, asks one tap further on (M08-15)', () => {
+describe('decideProof — proof moves the next stage, asks one tap further on', () => {
   it.each([
     ['material_ordered', true, 'installation', 'early'],
     ['won', true, 'electrical_metering', 'early'],
@@ -165,7 +165,7 @@ describe('decideEarlyMove — the one tap an early proof asks (ruling 2026-11-10
   });
 });
 
-describe('decideHandover — from the stage before it, with no row waiting (M08-32, M08-46)', () => {
+describe('decideHandover — from the stage before it, with no row waiting', () => {
   it.each([
     ['handed_over', true, [], 'project_closed'],
     ['cancelled', true, [], 'project_closed'],

@@ -28,7 +28,7 @@ export function dueFiguresOf(due: MoneyDue, format: Amounts) {
   };
 }
 
-/** A row's mark — glyph, word and tint (`F7-12`): how late, due today, or part in. */
+/** A row's mark — glyph, word and tint: how late, due today, or part in. */
 export function rowMarkOf(
   row: MoneyDueRow,
   today: string,

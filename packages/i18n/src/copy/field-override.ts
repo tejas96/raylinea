@@ -1,7 +1,7 @@
 /**
  * The `FieldOverride` line's own words (`packages/ui`'s `FieldOverrideWords`): the marker, the
  * superseded value's words and the two buttons with their whole spoken names — so an overridden
- * field reads in the language around it (`F3-07`). A figure arrives already formatted; a field's
+ * field reads in the language around it. A figure arrives already formatted; a field's
  * name is its label.
  */
 import type { Translator } from '../runtime';

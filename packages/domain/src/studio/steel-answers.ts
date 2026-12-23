@@ -17,7 +17,7 @@ import {
 import { steelRelaid } from './steel-edit';
 
 /**
- * What a person answers in the Structure step before and after its yes (`T-M05-005`): the facts of a
+ * What a person answers in the Structure step before and after its yes: the facts of a
  * roof's floor and of the ground round the house, and a panel's clamp range from its
  * manual. Each is one change of the design, one Undo step. An answer given before any steel is chosen is
  * kept in a steel with no frame and no row yet, so the yes later finds it.

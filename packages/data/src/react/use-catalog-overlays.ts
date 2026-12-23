@@ -11,8 +11,8 @@ import { useSession } from './use-session';
 type Item = ResolvedCatalogItemWire;
 
 /**
- * The Items panel's overlays and what opens them (`SCR-M01-15`): the price editor's draft, the
- * archive warning — asked only when drafts still name the item (`§M01.4`) —, the publish dialog's
+ * The Items panel's overlays and what opens them: the price editor's draft, the
+ * archive warning — asked only when drafts still name the item —, the publish dialog's
  * name and the releases view. Both apps hold the same overlays; each draws them its own way.
  */
 export function useCatalogOverlays(acts: CatalogActs) {
@@ -33,7 +33,7 @@ export function useCatalogOverlays(acts: CatalogActs) {
     label,
     releases,
     openEditor: draft.open,
-    /** Archive asks first only when drafts still name the item (`§M01.4`); else it goes at once. */
+    /** Archive asks first only when drafts still name the item; else it goes at once. */
     async askArchive(item: Item) {
       const drafts = await acts.draftsNaming(item).catch(() => 0);
       if (drafts > 0) setArchiving({ item, drafts });

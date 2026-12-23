@@ -28,7 +28,7 @@ const jobOf = (foot: WiringFoot | null): PartJob | null => {
   return foot?.kind === 'shut_off' ? 'shut_off' : null;
 };
 
-/** What a part under the panels would do here (`T-M05-006`, `E04`): read only while a card asks for it. */
+/** What a part under the panels would do here: read only while a card asks for it. */
 export function useWiringPart(input: {
   readonly foot: WiringFoot | null;
   readonly works: WiringWorks | null;

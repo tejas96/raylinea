@@ -8,7 +8,7 @@ import { StudioSteelPartFoot } from './StudioSteelPartFoot';
 type NumberStudio = Pick<StudioScreen, 'steel' | 'units' | 'moves' | 'canUndo' | 'editing'>;
 
 /**
- * A row's own number, opened by a tap on its mark (`T-M05-005`, `M24`): its legs apart at most, or
+ * A row's own number, opened by a tap on its mark: its legs apart at most, or
  * how far its bars pass the last leg. A sheet that changes the steel has no ×: each change stands at
  * once, *Undo* takes it back, *Done* closes. With the phone's keyboard up it shrinks to the box alone.
  */

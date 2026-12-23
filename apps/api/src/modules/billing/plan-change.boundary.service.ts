@@ -19,10 +19,10 @@ import { PlanPriceAdminRepository } from './plan-price.admin.repository';
 const CHANGE_BATCH = 100;
 
 /**
- * The paid period's end of a scheduled downgrade or cycle switch (`M12-49`, `M12-12`): the
+ * The paid period's end of a scheduled downgrade or cycle switch: the
  * billing timers apply it before the renewal is raised, so the next period bills the new plan.
  * The review is read again first; when what it blocks moved since the Owner confirmed, the Owners
- * are told, and the plan moves all the same — reading and exporting never stop (`BM-32`).
+ * are told, and the plan moves all the same — reading and exporting never stop.
  */
 @Injectable()
 export class PlanChangeBoundaryService {

@@ -17,8 +17,7 @@ import { resolvedColour, resolvedLength } from '../support/token';
 import { CompanyProfileAsHeld } from './CompanyProfile.story';
 
 /**
- * The company profile's tax part at the board's phone width (`SCR-M01-05`, `m-tax-invalid`;
- * `M01-25`): one field, the market's format said once — as help, or as the field's error when the
+ * The company profile's tax part at the board's phone width (`m-tax-invalid`): one field, the market's format said once — as help, or as the field's error when the
  * value does not read as a registration — and the act live whatever is typed.
  */
 const en = await createTranslator('en');

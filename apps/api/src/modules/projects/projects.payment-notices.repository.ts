@@ -12,7 +12,7 @@ import { partFactsOf } from './projects.money.repository';
 import { projectReadableBy } from './projects.scope.repository';
 
 /*
- * The money notices (`F6` payments rows), written inside the change that earned them (`F6-06`):
+ * The money notices (notifications payments rows), written inside the change that earned them:
  * a part fell due — its manager and the people who record money hear it, with a one-tap ask
  * (ruling 2026-11-10); money came in — the manager hears who recorded it; a payment was taken
  * back — the people who answer for the money hear it.

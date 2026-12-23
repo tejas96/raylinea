@@ -9,7 +9,7 @@ import { OneToast } from '../../shared/OneToast';
 import { dial, openDirections } from '../../shared/open-outside';
 
 /**
- * The sales executive's My Day on their home (`SCR-M07-01`): the phone's adapters around the one
+ * The sales executive's My Day on their home: the phone's adapters around the one
  * component — the dialler, the maps, the lead's page — and the act's toast above the pill, with
  * *Undo* after a tick or a move. Drawn only when the home holds My Day.
  */

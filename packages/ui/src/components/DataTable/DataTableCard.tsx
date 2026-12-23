@@ -30,7 +30,7 @@ function cardStateAttrs(state: RowState) {
 
 /**
  * **What the card says after its figures** — the act in flight, what is wrong in words, and the
- * actions the phone must not lose (`F7-31`). Each is a tappable island in an otherwise inert body.
+ * actions the phone must not lose. Each is a tappable island in an otherwise inert body.
  */
 function CardNotes<Row>({
   row,
@@ -82,7 +82,7 @@ export interface CardProps<Row> {
 }
 
 /**
- * **One record, as a card.** Every per-row capability reaches it (`F7-31` forbids a capability
+ * **One record, as a card.** Every per-row capability reaches it (the rule forbids a capability
  * present at one viewport and absent at the other).
  *
  * **The row target is a sibling, not an ancestor.** The whole-card target is an absolutely

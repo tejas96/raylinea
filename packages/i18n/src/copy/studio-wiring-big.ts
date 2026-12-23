@@ -2,7 +2,7 @@ import type { Translator } from '../runtime';
 
 type T = Translator['t'];
 
-/** A big site (`T-M05-006`, `E14`, `E52`, `E53`): its boards, and the inverters of one. */
+/** A big site: its boards, and the inverters of one. */
 const BIG = {
   board: /*i18n*/ { id: 'Board {nth}' },
   tag: /*i18n*/ {

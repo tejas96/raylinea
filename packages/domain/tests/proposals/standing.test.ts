@@ -34,7 +34,7 @@ const BATTERY = {
   chemistryCustom: null,
 };
 
-describe('stepStandings — done, default or to do, never a block (T-M06-002)', () => {
+describe('stepStandings — done, default or to do, never a block', () => {
   it('a filled draft on the company’s templates', () => {
     expect(stepStandings(facts())).toEqual({
       company: 'done',
@@ -158,7 +158,7 @@ describe('stepStandings — done, default or to do, never a block (T-M06-002)', 
   });
 });
 
-describe('draftProgress — "Proposal draft — n/11" (M06-25)', () => {
+describe('draftProgress — "Proposal draft — n/11"', () => {
   it('a default in place counts as complete, hidden steps included', () => {
     expect(draftProgress(facts())).toEqual({ complete: 11, of: 11 });
   });
@@ -177,7 +177,7 @@ describe('draftProgress — "Proposal draft — n/11" (M06-25)', () => {
   });
 });
 
-describe('the categories a proposal must fill (M06-27)', () => {
+describe('the categories a proposal must fill', () => {
   it('five, and six once the system holds a battery', () => {
     expect(requiredCategories(FILLED)).toEqual([
       'panel',

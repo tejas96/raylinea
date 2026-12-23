@@ -2,7 +2,7 @@ import type { ProposalFieldSet, ProposalPhase } from './field-set';
 import type { SystemType } from './system-type';
 
 /**
- * The document's narrative, as slots over the version's own facts (`M06-52`, `T-M06-029`). The
+ * The document's narrative, as slots over the version's own facts. The
  * words are `packages/i18n`'s templates; this decides which lines exist and what fills them — a
  * line whose fact is absent is left out, so no sentence states what the version does not hold.
  */
@@ -49,7 +49,7 @@ export function includedInPrice(
 export interface CoverLineFacts {
   readonly capacityKw: number;
   readonly systemType: SystemType;
-  /** The customer pays for the power, not the system (`M06-06`). */
+  /** The customer pays for the power, not the system. */
   readonly paysForPower: boolean;
 }
 
@@ -65,7 +65,7 @@ export function coverLineFacts(
   };
 }
 
-/** Whether any section names two or three brands: the document then says the customer gets one of them (`M06-27`). */
+/** Whether any section names two or three brands: the document then says the customer gets one of them. */
 export function namesAlternatives(fields: Pick<ProposalFieldSet, 'components'>): boolean {
   const seen = new Set<string>();
   for (const line of fields.components) {

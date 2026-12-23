@@ -1,5 +1,5 @@
 /*
- * The import run's handoff and refusals (`T-M01-030f` AC-3, AC-8), against REAL state: the job's
+ * The import run's handoff and refusals, against REAL state: the job's
  * move to `running`, its left-out rows and its outbox event commit together or not at all, a run
  * sent twice hands off once, and a role without the outright manage grant, another company, or a
  * job not yet previewed is refused with nothing written.

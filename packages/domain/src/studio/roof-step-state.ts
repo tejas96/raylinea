@@ -23,7 +23,7 @@ export type { LineEndMover, LineRef, LinesInHand } from './roof-line-hand';
 export type { RoofApart, RoofBecame, RoofPlacing, RoofSaid } from './roof-said';
 
 /**
- * The roof step's vocabulary (`T-M05-002`, part b): its states, the events that move it, and what
+ * The roof step's vocabulary: its states, the events that move it, and what
  * the bar says after an act. The reducer is `roof-step.ts`; what it draws, `roof-step-view.ts`.
  */
 
@@ -128,7 +128,7 @@ export type RoofStepEvent =
       readonly grid?: boolean;
       /**
        * A drawing that starts with these corners, ready for Close shape: a stair or lift room the
-       * Objects step found, its outline from the scan (`T-M05-003`, owner ruling).
+       * Objects step found, its outline from the scan (owner ruling).
        */
       readonly corners?: readonly GroundPoint[];
     }
@@ -154,7 +154,7 @@ export type RoofStepEvent =
   | {
       readonly kind: 'place';
       readonly id: string;
-      /** The sky picture shown, kept with the first roof (M04-10); `null` with none. */
+      /** The sky picture shown, kept with the first roof; `null` with none. */
       readonly stamp: PictureStamp | null;
       readonly system: MeasurementSystem;
     }
@@ -183,7 +183,7 @@ export type RoofStepEvent =
       readonly kind: 'close';
       readonly id: string;
       readonly tracedOn: PictureChoice;
-      /** The sky picture shown, kept with the first roof (M04-10); `null` with none. */
+      /** The sky picture shown, kept with the first roof; `null` with none. */
       readonly stamp: PictureStamp | null;
       /** Close shape takes the ghost corner; a tap on the first corner closes the shape as drawn. */
       readonly ghost: boolean;

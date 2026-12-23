@@ -23,7 +23,7 @@ import {
 } from './support';
 
 /**
- * Confirming an upload (`T-FPLAT-035` C7, C9, C10, C12, C13): a file becomes readable only when
+ * Confirming an upload: a file becomes readable only when
  * the store holds exactly the declared bytes, of the declared type, confirmed by its uploader.
  */
 /** A small logo's size in bytes; its exact value matters to no case here. */

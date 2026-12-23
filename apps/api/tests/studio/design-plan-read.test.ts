@@ -28,7 +28,7 @@ import {
 } from './support';
 
 /**
- * A design's CAD plan read on our server, and where its pictures lie (`T-M05-002d`): a DWG is kept
+ * A design's CAD plan read on our server, and where its pictures lie: a DWG is kept
  * reading and its read starts with it; the read ends ready with its lines or refused with the
  * reason, once; our server takes a DWG or a binary DXF alone, up to 20 MB; and the document keeps
  * where the picture and the plan lie, while a save from before reads with neither.

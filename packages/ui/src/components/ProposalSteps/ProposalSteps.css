@@ -1,4 +1,4 @@
-/* The builder's step bodies (`T-M06-003`–`T-M06-013`). A step is a column of parts; a part that is
+/* The builder's step bodies. A step is a column of parts; a part that is
    one record — the facts, the rows, the folded rows — is a tile, drawn by `Ground.css`. Tokens
    only; motion is transform and opacity. */
 .hg-pst-step,

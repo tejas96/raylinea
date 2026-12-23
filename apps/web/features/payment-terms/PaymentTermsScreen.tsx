@@ -31,7 +31,7 @@ import { TermsArchiveConfirm } from './components/TermsArchiveConfirm';
 import { TermsEditorSheet } from './components/TermsEditorSheet';
 import { useTermsEditor } from './hooks/use-terms-editor';
 
-/** The editor card at width (`SCR-M01-20` m20-g): 440 wide, beside the cards. */
+/** The editor card at width: 440 wide, beside the cards. */
 const EDITOR_CARD_WIDTH = 440;
 
 /**
@@ -42,12 +42,12 @@ const EDITOR_CARD_WIDTH = 440;
 const TERMS_WIDE_FROM = EDITOR_CARD_WIDTH * 2 + theme.spacing['sp-8'];
 
 /**
- * Payment terms behind `More` on the web (`SCR-M01-20`, `M01-54`): each template as a card that
+ * Payment terms behind `More` on the web: each template as a card that
  * shows its split, and the one being edited — a sheet below width, a card beside the cards at it.
  * What is read, edited and saved, the cards in view, the stage picker and the two asks are
  * `usePaymentTermsScreen`'s, the phone's too; this holds the web's own parts — where the editor and
  * its stage picker stand, the in-app moves the leave ask holds, and the act's toast. Only a person
- * whose presets open the row reaches it (`F7-48`).
+ * whose presets open the row reaches it.
  */
 export function PaymentTermsScreen() {
   const { t } = useI18n();

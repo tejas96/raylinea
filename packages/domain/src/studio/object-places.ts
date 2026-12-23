@@ -9,8 +9,8 @@ import type { SiteObject } from './site-objects';
 import { wiringAtPlaces, wiringSwitched } from './wiring-ride';
 
 /**
- * Each thing a person put on the ground keeps its own place on each picture, as a roof does
- * (`T-M05-003`): `objects` hold its place on the picture on screen; `objectShiftBy` holds, for each
+ * Each thing a person put on the ground keeps its own place on each picture, as a roof does:
+ * `objects` hold its place on the picture on screen; `objectShiftBy` holds, for each
  * other picture the person opened, its shift from there. A switch moves it to its place on the
  * picture picked — the one it had, else where the roofs say that picture lies — and the picture left
  * keeps where it stood. A thing on a roof rides with its roof, and a found thing stands at the scan's

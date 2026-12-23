@@ -5,7 +5,7 @@ import { settledBox } from '../support/layout';
 import { resolvedColour } from '../support/token';
 import { MIN_TOUCH_TARGET } from '../support/touch-target';
 
-/** A group of notifications (`SCR-SHELL-03`, `F6-12`), at the phone's 335 and the web panel's 456. */
+/** A group of notifications, at the phone's 335 and the web panel's 456. */
 const en = await createTranslator('en');
 const showThree = en.t(NOTIFICATION_CENTRE.showGroup, { count: 3 });
 const hideThree = en.t(NOTIFICATION_CENTRE.hideGroup, { count: 3 });

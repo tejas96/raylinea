@@ -9,7 +9,7 @@ interface StepperMarkerProps {
 
 /**
  * The step's glyph. Each state has its own — a tick, an exclamation, a number in an accent ring,
- * a hollow number — so a step's state is never carried by colour alone (F7-12).
+ * a hollow number — so a step's state is never carried by colour alone.
  */
 export function StepperMarker({ index, size = 28, step }: StepperMarkerProps) {
   return (

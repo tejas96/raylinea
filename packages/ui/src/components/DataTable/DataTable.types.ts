@@ -40,11 +40,11 @@ export interface DataTableTotalRow {
   /** By column key. A number is formatted by the market pack; a node is rendered as given. */
   values?: Record<string, ReactNode | number>;
   /**
-   * The SERVER's verdict on the other figure this must equal (`SCR-M06-14`). A disagreement
+   * The SERVER's verdict on the other figure this must equal. A disagreement
    * renders as a defect.
    *
    * **It is `@raylinea/domain`'s `PayableReconciliation`** plus the column it judged, the same one `MoneySummary`'s
-   * equation carries: the server ran `reconcileMinorUnits` (`F4-04` — no device computes a money
+   * equation carries: the server ran `reconcileMinorUnits` (no device computes a money
    * figure, the gap included), so a gap this table calls a defect is a gap that block calls a
    * defect too.
    */
@@ -88,14 +88,14 @@ interface DataTableBaseProps<Row> {
    */
   isRowMuted?: (row: Row) => boolean;
   /**
-   * **The row just added** (`SCR-M01-16` decision 1): its ground takes the violet iris wash so the
+   * **The row just added**: its ground takes the violet iris wash so the
    * reader finds what they made, until the caller clears it. Not a selection — no tick, no
    * `aria-selected` — and selection and the issue tint still win over it. Reaches the card too.
    */
   isRowHighlighted?: (row: Row) => boolean;
   /**
    * **This row's act has left the device and the server has not confirmed it** — the third thing a
-   * row can say, after "done" and "not done" (`F8-36`). The `PendingAction` line renders on **the
+   * row can say, after "done" and "not done". The `PendingAction` line renders on **the
    * row's own line under the cells**, in both forms.
    *
    * **It is not one of the three row states, and it changes nothing else about the row.** No tint
@@ -111,7 +111,7 @@ interface DataTableBaseProps<Row> {
    */
   rowPending?: (row: Row) => PendingActionSpec | null;
   /**
-   * **The needs-attention row state** (`M01-41`). Return the sentence that says what is wrong with
+   * **The needs-attention row state**. Return the sentence that says what is wrong with
    * this row, or null — so a 400-row import with twelve broken rows says which twelve, in words,
    * where they are. The row takes the warning tint and grows a line under its cells.
    */
@@ -133,7 +133,7 @@ interface DataTableBaseProps<Row> {
   onCellCommit?: (row: Row, columnKey: string, value: string | number) => void;
   /** Trailing node on a flagged row's line — "Skip this row", "Use platform product". */
   rowIssueAction?: (row: Row) => ReactNode;
-  /** The line above the rows — `M01-41`'s "N rows · M match · K new · E need attention". */
+  /** The line above the rows — the "N rows · M match · K new · E need attention". */
   summary?: ReactNode;
   /**
    * **Required:** what this draws always comes from a read. `failed` draws the error with its
@@ -155,7 +155,7 @@ interface DataTableBaseProps<Row> {
   /** `@raylinea/i18n`'s `dataTableWords`: what the table draws and speaks of its own. */
   words: DataTableWords;
   /**
-   * Overline caption above the records (`F7-27`). **It renders in both forms and in every state**
+   * Overline caption above the records. **It renders in both forms and in every state**
    * — it sits in the table's shell, not inside the `<table>`, and both forms take their accessible
    * name from it. As a `<caption>` element it disappeared along with the `<table>` on every phone.
    */
@@ -166,7 +166,7 @@ interface DataTableBaseProps<Row> {
    */
   continued?: boolean;
   /**
-   * **What the lines add up to** (`SCR-M06-14`). It lives in `<tfoot>`, which is what makes the
+   * **What the lines add up to**. It lives in `<tfoot>`, which is what makes the
    * three prohibitions structural rather than remembered: **it cannot sort**, **it cannot
    * paginate away** and **it cannot stack away**. On a paged table it states what it covers —
    * "all 40 lines" — because a total under ten visible rows that sums forty is a lie by adjacency.
@@ -175,7 +175,7 @@ interface DataTableBaseProps<Row> {
   /**
    * One provenance statement for the whole table — "all figures: derived · PVGIS". **Columns that
    * agree with it stop repeating it**; a column that differs always states its own. This is the
-   * only legitimate compression of `F8-07`, because the fact is still on screen, stated once.
+   * only legitimate compression of the rule, because the fact is still on screen, stated once.
    */
   provenance?: DataTableProvenanceSpec;
   /**
@@ -208,7 +208,7 @@ interface DataTableBaseProps<Row> {
    * `overline` (default): the uppercase micro-label head. `quiet`: sentence-case labels in the
    * caption face over a line, the rows on the page with a line under each and no zebra, at least
    * 56px — a short list read row by row, a team roster, drawn as OneOhm draws a table
-   * (`SCR-M01-12`, design-system change 20). The
+   * (design-system change 20). The
    * caption then names the table for a screen reader only. The stacked form is the same in both.
    */
   head?: 'overline' | 'quiet';
@@ -243,7 +243,7 @@ export interface PageRange {
 
 /**
  * **The pager, on its own** (`D268`): the readout and the two steps `DataTable` draws under its
- * records, for a list of records that is not a `DataTable` (`SCR-M01-16`'s caller list). Each step
+ * records, for a list of records that is not a `DataTable`. Each step
  * is a 44px target and is disabled at its end.
  */
 export interface PaginationProps {

@@ -5,7 +5,7 @@ import { useAction } from './action';
 import { useRepositories } from './context';
 import type { ChosenPicture } from './use-company-logo';
 
-/** The company's own cover photo on Proposal defaults (`T-M01-030`), as both screens consume it. */
+/** The company's own cover photo on Proposal defaults, as both screens consume it. */
 export interface CoverPhoto {
   /** A picture to draw: the one just chosen, else the saved one's address; `null` while none is held. */
   readonly picture: string | null;

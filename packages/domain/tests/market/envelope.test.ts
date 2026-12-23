@@ -28,7 +28,7 @@ function stored(envelope: PackEnvelope): PackEnvelope {
   };
 }
 
-describe('envelopeOf — a pack as a row holds it (F1-11, F1-05)', () => {
+describe('envelopeOf — a pack as a row holds it', () => {
   const envelope = envelopeOf(IN_PACK, PUBLISHED_AT);
 
   it('carries the market, the revision the pack names, and the instant it was given', () => {
@@ -50,7 +50,7 @@ describe('envelopeOf — a pack as a row holds it (F1-11, F1-05)', () => {
   });
 });
 
-describe('nextEnvelope — what a publish writes (F1-11)', () => {
+describe('nextEnvelope — what a publish writes', () => {
   const seed = envelopeOf(IN_PACK, '2026-09-01T00:00:00.000Z');
 
   it('seeds revision 1 for a market with no version', () => {
@@ -84,7 +84,7 @@ describe('nextEnvelope — what a publish writes (F1-11)', () => {
   });
 });
 
-describe('tenantReadablePayload — what a tenant read serves (F1-25, BM-17)', () => {
+describe('tenantReadablePayload — what a tenant read serves', () => {
   const payload = envelopeOf(IN_PACK, PUBLISHED_AT).pack;
 
   it('serves every authored key but the book', () => {

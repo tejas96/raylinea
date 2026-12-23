@@ -24,7 +24,7 @@ import type { KeptHeightMap } from './site-data-kept';
 import type { MappedBuilding } from './site-surrounds';
 
 /**
- * The site data's heights as the studio reads them (`T-M05-002`, part g): each kept height map,
+ * The site data's heights as the studio reads them: each kept height map,
  * read round its own call's middle and datum, laid on the design's pin and the site's datum — the
  * ground of the pin's building — the sharp heights cut to its roofs, a metre a cell to its edge,
  * with its buildings, eaves and Google's faces; or, where Google has none, OpenStreetMap's buildings.

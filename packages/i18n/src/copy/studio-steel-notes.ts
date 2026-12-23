@@ -8,7 +8,7 @@ import { saidWhy } from './studio-steel-said-why';
 type T = Translator['t'];
 
 /**
- * The Structure step's notes and its More (`T-M05-005`): what the app took as true, each
+ * The Structure step's notes and its More: what the app took as true, each
  * with one plain line on what it means. None says strong, safe or enough.
  */
 const NOTE = {

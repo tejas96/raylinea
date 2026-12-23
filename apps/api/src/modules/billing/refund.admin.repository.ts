@@ -70,7 +70,7 @@ export interface Refunded {
 }
 
 /**
- * The refund's reads and its one transaction (`M12-47`), on the admin path as every billing move
+ * The refund's reads and its one transaction, on the admin path as every billing move
  * is. The first payment is the company's earliest by when it happened: only that cycle refunds.
  */
 @Injectable()
@@ -118,8 +118,8 @@ export class RefundAdminRepository {
   }
 
   /**
-   * The upgrades' part-cycle charges paid inside the first cycle (`M12-48`): the first cycle's
-   * refund pays them back too (`M12-47`). Each pays through the cycle's own end.
+   * The upgrades' part-cycle charges paid inside the first cycle: the first cycle's
+   * refund pays them back too. Each pays through the cycle's own end.
    */
   async prorationsOf(tenantId: string, paid: FirstPayment): Promise<RefundedCharge[]> {
     const rows = await this.db
@@ -260,7 +260,7 @@ async function creditNoteOf(
 }
 
 /**
- * The scheme's credit note against the invoice, for its whole total (`M12-47`), numbered in the
+ * The scheme's credit note against the invoice, for its whole total, numbered in the
  * market's credit-note series. The counter row is taken last and in this transaction, so a
  * rollback hands the number back and the series runs without a gap.
  */

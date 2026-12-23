@@ -12,9 +12,9 @@ import type { ReactNode } from 'react';
  *   the owner, not Raylinea. Rendering either of the other two would tell the owner *"not yet"* or
  *   *"not yours"* where the truth is *"not ever, and here is the floor"*.
  *
- * The two rows it exists for: `M07-11` (P0) / `SCR-M07-05` — *"none forced — except 'asks to stop',
+ * The two rows it exists for: the design — *"none forced — except 'asks to stop',
  * which is the statutory opt-out and cannot be removed"*, with `floor-blocked-save`: *"deleting
- * 'asks to stop' refuses the save with the floor named"* — and `M07-12`, *"narrower windows and
+ * 'asks to stop' refuses the save with the floor named"* — and *"narrower windows and
  * extra holidays only, never wider"*.
  *
  * **The wording, always in this order:** what cannot happen, flatly (*"Required by law — cannot be
@@ -45,7 +45,7 @@ export interface ComplianceFloorWords {
 export interface ComplianceFloorSpec {
   /** The floor's own name — "Statutory opt-out", "Market calling window". Named, never "policy". */
   floor?: string;
-  /** Where it comes from — "India · DoT commercial-communications rules", "IN market pack · `F1-48`". */
+  /** Where it comes from — "India · DoT commercial-communications rules", "IN market pack". */
   authority?: string;
   /** What the row or date is, for the refusal's first sentence — "Asks to stop", "Diwali". */
   subject?: string;

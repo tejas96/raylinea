@@ -8,12 +8,12 @@ import { useSession } from './use-session';
 export type CatalogPanel = 'items' | 'rates';
 
 /**
- * Catalog settings (`SCR-M01-15`) as both screens draw it, assembled once (Law 11, `F7-30`): the
+ * Catalog settings as both screens draw it, assembled once: the
  * page's facts and which panel is shown. Each panel assembles its own part, so it starts afresh
  * each time it is shown.
  */
 export interface CatalogSettingsScreen {
-  /** The person's presets open the Catalog row (`F7-48`); the web answers not found without. */
+  /** The person's presets open the Catalog row; the web answers not found without. */
   readonly allowed: boolean;
   readonly facts: CatalogFacts;
   readonly panel: CatalogPanel;

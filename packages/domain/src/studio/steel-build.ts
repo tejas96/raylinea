@@ -2,7 +2,7 @@ import type { SteelJoint, SteelShape } from './steel-frame';
 import type { SteelPartName } from './steel-parts';
 
 /**
- * How the steel is built (`T-M05-005`): the order of work on the roof, one step at a time, each with
+ * How the steel is built: the order of work on the roof, one step at a time, each with
  * the parts it puts up and the joints it tightens. The blocks are cast with their J-bolts in them and
  * wait for their concrete to cure (the pack's `foot.cureDays`) before any steel stands on them. Each leg
  * comes with its base plate welded on in the workshop, before the zinc: it stands over its J-bolts, or

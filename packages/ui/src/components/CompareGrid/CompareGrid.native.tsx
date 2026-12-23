@@ -11,7 +11,7 @@ import { CompareGridFooter } from './CompareGridFooter.native';
 import { CompareGridStatePanel } from './CompareGridStatePanel.native';
 import { CompareGridTable } from './CompareGridTable.native';
 
-/* The grid is a heading on the page (`F7-49`): no fill, no shadow, no radius, and it reads
+/* The grid is a heading on the page: no fill, no shadow, no radius, and it reads
    whatever ground holds it. */
 const styles = StyleSheet.create({
   shell: { overflow: 'hidden' },

@@ -29,7 +29,7 @@ import {
 } from './support';
 
 /**
- * The company's templates in the builder (`T-M06-027`, `M06-49`, `M06-12`, `M06-13`, `M06-15`): a
+ * The company's templates in the builder: a
  * new proposal opens on the company's saved template, or on Raylinea's where none is saved; a
  * rep's edit stays on its proposal; and a template the owner changes reaches an open draft only
  * through that step's Reset.
@@ -96,7 +96,7 @@ describe.skipIf(skip)('The company’s templates in a proposal, over HTTP', () =
     );
   });
 
-  it('Raylinea’s terms state the validity in days from the proposal’s date; a company’s own terms are kept as written (M06-15)', async () => {
+  it('Raylinea’s terms state the validity in days from the proposal’s date; a company’s own terms are kept as written', async () => {
     const lone = world.as(untouched.members.owner);
     const onDefaults = await aDraft(lone, await aLead(lone));
     const platform = fieldsOf(onDefaults).terms;
@@ -125,7 +125,7 @@ describe.skipIf(skip)('The company’s templates in a proposal, over HTTP', () =
     expect(onOwn.document.validityDays).toBeNull();
   });
 
-  it('Raylinea’s terms edited by the rep state no validity the page can print (M06-15)', async () => {
+  it('Raylinea’s terms edited by the rep state no validity the page can print', async () => {
     const lone = world.as(untouched.members.owner);
     const draft = await aDraft(lone, await aLead(lone));
     const terms = fieldsOf(draft).terms;
@@ -137,7 +137,7 @@ describe.skipIf(skip)('The company’s templates in a proposal, over HTTP', () =
     expect(saved.document.validityDays).toBeNull();
   });
 
-  it('a new proposal opens in the customer’s language: unsaved terms read in Marathi for a Marathi customer (T-M06-017)', async () => {
+  it('a new proposal opens in the customer’s language: unsaved terms read in Marathi for a Marathi customer', async () => {
     const lone = world.as(untouched.members.owner);
     const leadId = await aLead(lone);
     const marathi = await lone.call('PATCH', `/leads/${leadId}`, {
@@ -171,7 +171,7 @@ describe.skipIf(skip)('The company’s templates in a proposal, over HTTP', () =
     expect(phasesOf((await detailOf(seller(), other.id)).body)).toEqual(OWN_PHASES);
   });
 
-  it('terms that print on three pages save; terms past three pages are refused and the draft keeps its own (M06-15)', async () => {
+  it('terms that print on three pages save; terms past three pages are refused and the draft keeps its own', async () => {
     const draft = await aDraft(seller(), await ownedLead());
     const clause =
       'Each clause reads in full, with the time, the approval and the plan it rests on. ';

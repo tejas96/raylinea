@@ -95,7 +95,7 @@ function Options({ props }: { props: ProposalPartPickerProps }) {
 }
 
 /**
- * *Pick a part* (`M06-27`, `M06-28`): search, a tick per brand, the certification mark, and the
+ * *Pick a part*: search, a tick per brand, the certification mark, and the
  * three-brand limit said in words — the one picker, which the design studio reuses.
  */
 export function ProposalPartPicker(props: ProposalPartPickerProps) {

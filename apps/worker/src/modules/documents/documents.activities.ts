@@ -9,7 +9,7 @@ import {
 import { type APIRequestContext, type Browser, type BrowserContext, chromium } from 'playwright';
 
 /**
- * The renderer (`03-tech-stack.md` §16, `F3-15`): Chromium prints the page as it is — its HarfBuzz
+ * The renderer: Chromium prints the page as it is — its HarfBuzz
  * is what shapes Devanagari conjuncts correctly. One browser per process, started on the first
  * render and started again if it dies; each render gets a fresh context, so no page sees
  * another's state.

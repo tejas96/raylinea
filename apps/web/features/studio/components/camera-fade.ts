@@ -7,7 +7,7 @@ const running = new WeakMap<HTMLElement, Animation>();
 
 /**
  * With Reduce Motion the studio's camera never travels, and a move never jumps either
- * (`T-M05-002`, *Look and motion*): the map and its marks fade in where the camera now is, over
+ * (*Look and motion*): the map and its marks fade in where the camera now is, over
  * the one duration reduced motion keeps. A held key or quick presses keep the one fade running.
  */
 export function fadeInPlace(canvas: HTMLElement) {

@@ -5,7 +5,7 @@ import { opensSettingsRow, type SettingsRow } from './settings-rows';
  * What a company sets up before its first proposal goes out, in the order a proposal needs it:
  * who it is from, how it looks, what it sells at a published price, how it is paid, the document
  * itself, and the people who will send it. Each is a settings row, so a person sees only the steps
- * their presets open (`F7-48`).
+ * their presets open.
  */
 export const SETUP_STEPS = [
   'company_profile',

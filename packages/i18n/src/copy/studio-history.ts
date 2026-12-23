@@ -5,7 +5,7 @@ import { STEP_NAME } from './studio-step-names';
 
 type T = Translator['t'];
 
-/** What the studio's Undo and Redo say: the change they took back or made again (`T-M05-002`). */
+/** What the studio's Undo and Redo say: the change they took back or made again. */
 const HISTORY = {
   undone: /*i18n*/ { id: 'Undone. Redo puts it back.' },
   redone: /*i18n*/ { id: 'Redone. Undo takes it back.' },

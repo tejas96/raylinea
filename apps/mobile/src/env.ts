@@ -35,9 +35,9 @@ const ENV = loadNativeEnv({
 
 /** Validated origin of apps/api. Never a bare localhost fallback at a call site. */
 export const API_URL = ENV.API_URL;
-/** The site map page a web view shows under the pin (`SCR-M05-01`), and the one origin that view may load. */
+/** The site map page a web view shows under the pin, and the one origin that view may load. */
 export const WEB_URL = ENV.WEB_URL;
 export const SITE_MAP_URL = `${ENV.WEB_URL}/embed/site-map`;
-/** Google sign-in's clients (`M01-02`): the id token's audience, and the iOS sheet's client. */
+/** Google sign-in's clients: the id token's audience, and the iOS sheet's client. */
 export const GOOGLE_WEB_CLIENT_ID = ENV.GOOGLE_WEB_CLIENT_ID;
 export const GOOGLE_IOS_CLIENT_ID = ENV.GOOGLE_IOS_CLIENT_ID;

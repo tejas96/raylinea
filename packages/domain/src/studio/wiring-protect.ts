@@ -24,7 +24,7 @@ import type { BoxLoad, WiringRead } from './wiring-reads';
 import type { StringRead } from './wiring-string-reads';
 
 /**
- * What keeps a wiring safe (`T-M05-006`): the size of each cable and what it loses, the fuses, the
+ * What keeps a wiring safe: the size of each cable and what it loses, the fuses, the
  * breakers, the surge parts, the switches and the earth, each by the market's own rule.
  */
 

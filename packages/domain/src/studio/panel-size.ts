@@ -1,5 +1,5 @@
 /**
- * A design's size in panels and in kWp (`T-M05-004`), each read from the other. A size is shown to one
+ * A design's size in panels and in kWp, each read from the other. A size is shown to one
  * decimal, and a typed one is compared as it is shown: typing back the size on the screen keeps every
  * panel, where a plain division would drop one in about a third of sizes.
  */

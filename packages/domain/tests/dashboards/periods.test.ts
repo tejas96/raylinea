@@ -5,7 +5,7 @@ import { summaryMonthDue, winRateWindowStart } from '../../src/dashboards/period
 const IST = 'Asia/Kolkata';
 const at = (iso: string) => Date.parse(iso);
 
-describe('summaryMonthDue — the first of a month, from 09:00 company time (M13-21)', () => {
+describe('summaryMonthDue — the first of a month, from 09:00 company time', () => {
   it.each([
     ['08:59 on the 1st', '2026-12-01T03:29:00Z', null],
     ['09:00 on the 1st', '2026-12-01T03:30:00Z', '2026-11'],
@@ -18,7 +18,7 @@ describe('summaryMonthDue — the first of a month, from 09:00 company time (M13
   });
 });
 
-describe('winRateWindowStart — company midnight, 90 days back (M13-23)', () => {
+describe('winRateWindowStart — company midnight, 90 days back', () => {
   it('starts at local midnight', () => {
     expect(new Date(winRateWindowStart(at('2026-11-12T06:00:00Z'), IST)).toISOString()).toBe(
       '2026-08-13T18:30:00.000Z',
@@ -26,7 +26,7 @@ describe('winRateWindowStart — company midnight, 90 days back (M13-23)', () =>
   });
 });
 
-describe('readsCompanyWide — the company target and summary are company-wide readers only (M13-07)', () => {
+describe('readsCompanyWide — the company target and summary are company-wide readers only', () => {
   it.each([
     [['epc_owner'], true],
     [['sales_manager'], false],

@@ -22,7 +22,7 @@ const window = minted(
   ({ opens, closes }) => callingWindow(clockTimeHhmm(opens), clockTimeHhmm(closes)),
 );
 
-/** One notice's SMS text (`M12-40`); `whileProtected` stays an unread `null` until `D396` drops it. */
+/** One notice's SMS text; `whileProtected` stays an unread `null` until `D396` drops it. */
 const billingNoticeText = z.object({
   text: packLabel,
   whileProtected: packLabel.nullable().optional(),
@@ -51,7 +51,7 @@ const voice = z.discriminatedUnion('declared', [
   }),
 ]);
 
-/** `pack.calling-rules` as a row stores it, validated whole and re-minted (`T-FCORE-017`). */
+/** `pack.calling-rules` as a row stores it, validated whole and re-minted. */
 export const CALLING_RULES_PACK_SCHEMA: z.ZodType<CallingRulesPack, z.ZodTypeDef, unknown> =
   z.object({
     voice,

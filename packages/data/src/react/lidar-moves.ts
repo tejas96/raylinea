@@ -26,7 +26,7 @@ import {
 import type { LidarMoves } from './lidar-view';
 
 /**
- * LiDAR's moves (`T-M05-002`, LiDAR made simple): the view's events, and a roof's building moved
+ * LiDAR's moves (LiDAR made simple): the view's events, and a roof's building moved
  * — each one change of its history, so Undo takes it back, and none at all for a person who may
  * not edit. A tap on a roof opens the studio's own roof sheet, whose rows set its height.
  */

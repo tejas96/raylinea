@@ -19,7 +19,7 @@ import { uiLanguageResponseSchema } from './locale';
 const c = initContract();
 
 /**
- * What the product is telling someone (`F6-05`). Built from `NOTIFICATION_TYPES` in
+ * What the product is telling someone. Built from `NOTIFICATION_TYPES` in
  * `@raylinea/domain`, never restated: the migration mirrors the same tuple as a pgEnum (invariant
  * `enum-parity`), so a value on one side alone is a row the API can never return or a value the
  * database rejects. This closed form is the WRITE side and the mirror; the read below carries the
@@ -29,44 +29,44 @@ export const notificationTypeSchema = z.enum(NOTIFICATION_TYPES);
 export type NotificationType = z.infer<typeof notificationTypeSchema>;
 
 /**
- * One notification, as its recipient reads it (`F6-06`) — the record IS the truth, so a dropped
+ * One notification, as its recipient reads it — the record IS the truth, so a dropped
  * push loses nothing and this shape is what the inbox and the badge are both derived from.
  *
  * `title` and `body` are the words as they were RENDERED at emit, and `language` is the language
- * they were rendered in (`F6-08`): a reader who later switches language keeps the words their old
+ * they were rendered in: a reader who later switches language keeps the words their old
  * items were written in, because nothing re-renders them.
  */
 export const notificationSchema = z.object({
   id: uuidSchema,
   /** Grows with every module's slice; a reader keeps a fallback for a value it does not know. */
   type: extensibleEnum(NOTIFICATION_TYPES),
-  /** Where it points — the suite's one polymorphic pointer, never absent (`F6-02`). */
+  /** Where it points — the suite's one polymorphic pointer, never absent. */
   subjectKind: extensibleEnum(subjectKindSchema.options),
   subjectRef: uuidSchema,
   title: z.string(),
   body: z.string(),
   language: uiLanguageResponseSchema,
   emittedAt: z.string().datetime(),
-  /** Null until it is read. It only ever moves from null, and only once (`F6-07`). */
+  /** Null until it is read. It only ever moves from null, and only once. */
   readAt: z.string().datetime().nullable(),
-  /** Whether a push was sent — best-effort, and never what the inbox depends on (`F6-06`). */
+  /** Whether a push was sent — best-effort, and never what the inbox depends on. */
   pushSentAt: z.string().datetime().nullable(),
   /**
-   * Items with equal keys are drawn as one group; null never groups (`F6-12`). Opaque: the server
+   * Items with equal keys are drawn as one group; null never groups. Opaque: the server
    * decides what groups, and the screen only collects equal keys.
    */
   groupKey: z.string().nullable(),
 });
 export type Notification = z.infer<typeof notificationSchema>;
 
-/** What the bell shows: the reader's own unread count, derived from the records (`F6-06`). */
+/** What the bell shows: the reader's own unread count, derived from the records. */
 export const unreadCountSchema = z.object({
   unreadCount: z.number().int().nonnegative(),
 });
 export type UnreadCount = z.infer<typeof unreadCountSchema>;
 
 /**
- * The five groups a person may switch push off for (`F6-15`). Derived from the domain tuple like
+ * The five groups a person may switch push off for. Derived from the domain tuple like
  * every other vocabulary; the migration mirrors the same list as a pgEnum. Closed on the
  * WRITE side so an unknown group is refused before any query runs, and growing on the read, which
  * is the same pair `notificationTypeSchema` and `notificationSchema` already use above.
@@ -76,12 +76,12 @@ export type NotificationTypeGroup = z.infer<typeof notificationTypeGroupSchema>;
 
 /**
  * One group as its owner sees it. `mutable` is the server's answer, not the screen's to work out:
- * `F6-15` withholds the billing group from a holder of the EPC Owner preset, and a client that
+ * the rule withholds the billing group from a holder of the EPC Owner preset, and a client that
  * re-derived that rule would be a second copy of it.
  */
 export const notificationPreferenceSchema = z.object({
   group: extensibleEnum(NOTIFICATION_TYPE_GROUPS),
-  /** True when this person has switched push off for the group. The record still lands (`F6-06`). */
+  /** True when this person has switched push off for the group. The record still lands. */
   pushMuted: z.boolean(),
   /** False where the rule refuses the mute however it is asked for. */
   mutable: z.boolean(),
@@ -92,7 +92,7 @@ export const notificationPreferencesSchema = z.object({
   preferences: z.array(notificationPreferenceSchema),
 });
 
-/** Everything, or only the unread (`F6-17`). Derived from the domain tuple, never restated. */
+/** Everything, or only the unread. Derived from the domain tuple, never restated. */
 export const notificationReadFilterSchema = z.enum(NOTIFICATION_READ_FILTERS);
 export type NotificationReadFilter = z.infer<typeof notificationReadFilterSchema>;
 
@@ -110,7 +110,7 @@ const typeGroupListSchema = z
   ]);
 
 /**
- * The centre's list (`F6-17`, `F6-19`): newest first, inside the horizon, and filtered.
+ * The centre's list: newest first, inside the horizon, and filtered.
  * `totalCount` counts the SAME filters, so "3 of 46 match" is one query's answer.
  */
 export const notificationInboxQuerySchema = paginationQuerySchema.extend({
@@ -120,7 +120,7 @@ export const notificationInboxQuerySchema = paginationQuerySchema.extend({
 export type NotificationInboxQuery = z.infer<typeof notificationInboxQuerySchema>;
 
 /**
- * Mark all read (`F6-07`). `seenThrough` is the newest `emittedAt` the reader's list showed, so a
+ * Mark all read. `seenThrough` is the newest `emittedAt` the reader's list showed, so a
  * notification that lands between the render and the tap stays unread. `typeGroups` is the list's
  * own filter, so the act reaches exactly the list the reader is looking at.
  */
@@ -133,7 +133,7 @@ export const markAllReadSchema = z
 export type MarkAllRead = z.infer<typeof markAllReadSchema>;
 
 /**
- * A handset registering itself for push (`F6-13`).
+ * A handset registering itself for push.
  *
  * The token travels in the BODY and never in a path or query: it is long, it identifies a
  * device, and `common/logging.ts` redacts structured fields while a raw URL keeps whatever was
@@ -157,7 +157,7 @@ export const forgetDeviceSchema = z.object({ token: z.string().min(1).max(4096) 
 
 /**
  * The reader's own notifications. Every route is `member` access and none is billing-gated:
- * the inbox, the badge and the history are reads, and reads always work (`F6-09`).
+ * the inbox, the badge and the history are reads, and reads always work.
  */
 export const notificationContract = c.router({
   inbox: {
@@ -220,7 +220,7 @@ export const notificationContract = c.router({
     responses: {
       200: notificationPreferenceSchema,
       401: unauthenticatedEnvelope,
-      // The shared 403 (`F6-15`): a group the reader is not shown — billing, to anyone but the
+      // The shared 403: a group the reader is not shown — billing, to anyone but the
       // EPC Owner — or the Owner's own billing mute.
     },
   },
@@ -244,7 +244,7 @@ export const notificationContract = c.router({
      * request. It leaks nothing either way: a string that is not a uuid can never be a real id.
      */
     pathParams: z.object({ id: uuidSchema }),
-    /** Read state is set, never toggled, so the request carries nothing to set it TO (`F6-07`). */
+    /** Read state is set, never toggled, so the request carries nothing to set it TO. */
     body: z.object({}).strict(),
     summary: 'Mark one as read — up only, and only once; reading again changes nothing',
     responses: {

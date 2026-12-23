@@ -93,7 +93,7 @@ export interface ProjectScreen {
 const now = () => new Date().toISOString();
 
 /**
- * One project (`SCR-M08-02`…`04`) as both screens draw it, assembled once (Law 11): the read and
+ * One project as both screens draw it, assembled once (Law 11): the read and
  * `projectDetailViewOf`'s view, every act in its sheet or its row, the toast each act leaves with its
  * *Undo* where a person's own move can be taken back, and a picked file stored then put in place.
  */

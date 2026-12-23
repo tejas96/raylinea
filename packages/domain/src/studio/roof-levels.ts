@@ -12,7 +12,7 @@ import {
 } from './roof-material';
 
 /**
- * How high each roof stands, and what it is like where nothing is stored (`T-M05-002`, part e).
+ * How high each roof stands, and what it is like where nothing is stored.
  * A roof on the ground stands a plinth and a storey up; a stair room and an open shed stand the
  * market's stair-room height above their roof, an upper floor a storey above it; a hole is open
  * down to the floor below. Every such value is the system's, `assumed`, until a person sets it.

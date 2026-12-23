@@ -29,7 +29,7 @@ type NativeCoachMarkProps = CoachMarkProps & {
 
 /**
  * One persistent mark anchored to a live control. The screen underneath stays fully usable — no
- * backdrop, no scrim, no focus trap (M01-16, MS1-08).
+ * backdrop, no scrim, no focus trap.
  *
  * Touch mapping: the web half dismisses on Escape and moves DOM focus to the card. RN has neither,
  * so dismissal is the Dismiss control (44px, always present when `onDismiss` is given) and
@@ -90,7 +90,7 @@ export function CoachMark({
         {ring && rect !== null ? <CoachMarkRing rect={rect} padding={padding} /> : null}
         {/* `role="group"`, which is exactly what the web half carries — and deliberately NOT a
           dialog: this is guidance over a live screen, it traps nothing and the screen underneath
-          stays usable (M01-16, MS1-08). A role, never `accessible`: Dismiss and Next are 44dp
+          stays usable. A role, never `accessible`: Dismiss and Next are 44dp
           controls inside this card and folding would put both out of reach. */}
         <View
           role="group"
@@ -146,7 +146,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     padding: theme.spacing['sp-4'],
     borderRadius: theme.radius['r-lg'],
-    // biome-ignore lint/plugin/raw-white: float — a menu, a list, a calendar, a toast, a bubble: white with its shadow (F7-15)
+    // biome-ignore lint/plugin/raw-white: float — a menu, a list, a calendar, a toast, a bubble: white with its shadow
     backgroundColor: colors.surface,
     ...theme.elevation.e4,
   },

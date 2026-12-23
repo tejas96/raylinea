@@ -10,9 +10,9 @@ import { type PlaceholderRoute, placeholderDoorOf } from './doors';
 
 /**
  * A door the shell opens before its module's screen exists — inside the same shell, so no control
- * is dead and the pill still leads home. It says what the module will do (`OnItsWay`). Its module replaces it (`T-SHELL-001`'s Used by). A link
- * reaches every door, so one this person's shell does not offer says the page does not exist
- * (`F7-48`), as the web's does.
+ * is dead and the pill still leads home. It says what the module will do (`OnItsWay`). Its module replaces it. A link
+ * reaches every door, so one this person's shell does not offer says the page does not exist,
+ * as the web's does.
  */
 export function PlaceholderScreen(): ReactNode {
   const t = useTranslate();

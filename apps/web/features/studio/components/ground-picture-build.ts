@@ -6,7 +6,7 @@ import { fadeShare } from './picture-ground-room';
 import type { GroundPicture } from './StudioGroundLayer';
 
 /**
- * A layer of the ground's picture built in the browser (`T-M05-002a`): its pieces decoded and drawn
+ * A layer of the ground's picture built in the browser: its pieces decoded and drawn
  * onto one canvas, its edge faded into what lies under it, as one texture.
  */
 

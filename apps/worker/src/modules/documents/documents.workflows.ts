@@ -54,7 +54,7 @@ const { renderPagePdf } = proxyActivities<DocumentRenderActivities>({
   taskQueue: RENDER_QUEUE,
   // The page waits up to 45 seconds to load and 45 more to draw, then prints and PUTs.
   startToCloseTimeout: '2 minutes',
-  // Tried once more, then the run fails and the operator is told (`F5-39`). The store address
+  // Tried once more, then the run fails and the operator is told. The store address
   // `DOCUMENT_PUT_SECONDS` signs outlives both tries.
   retry: { initialInterval: '10 seconds', maximumAttempts: 2 },
 });
@@ -70,7 +70,7 @@ export async function invoiceDocument(
   return attachInvoicePdf({ ...invoice, pdfBase64 });
 }
 
-/** A credit note's PDF (`M12-47`): its page, the render, the attach — as an invoice's. */
+/** A credit note's PDF: its page, the render, the attach — as an invoice's. */
 export async function creditNoteDocument(
   input: WorkflowInput<typeof creditNoteDocumentWorkflow>,
 ): Promise<CreditNoteDocumentStepResult> {
@@ -88,7 +88,7 @@ const { makeHandoverPack } = proxyActivities<HandoverPackActivities>({
   retry: { initialInterval: '10 seconds', maximumInterval: '10 minutes' },
 });
 
-/** A project's handover pack (`M08-46`): one step in the api, beside the project's files. */
+/** A project's handover pack: one step in the api, beside the project's files. */
 export async function handoverPack(
   input: WorkflowInput<typeof handoverPackWorkflow>,
 ): Promise<HandoverPackStepResult> {
@@ -103,7 +103,7 @@ const { paymentReceiptPage, keepPaymentReceipt } = proxyActivities<PaymentReceip
   retry: { initialInterval: '5 seconds', maximumInterval: '5 minutes' },
 });
 
-/** A payment's receipt PDF (`M11-41`): its page, the render, the keep — as an invoice's. */
+/** A payment's receipt PDF: its page, the render, the keep — as an invoice's. */
 export async function paymentReceipt(
   input: WorkflowInput<typeof paymentReceiptWorkflow>,
 ): Promise<PaymentReceiptStepResult> {
@@ -125,10 +125,10 @@ const { proposalDocumentPage, keepProposalDocument, proposalDocumentFailed } =
   });
 
 /**
- * A proposal version's PDF (`M06-51`, `F5-38`): the web's own print page, printed as it stands and
+ * A proposal version's PDF: the web's own print page, printed as it stands and
  * PUT to the store, then kept against the version — so the PDF is drawn by the parts the preview
  * and the customer's link are drawn by, and cannot differ from them. A print that fails its two
- * tries fails the run and tells the operator (`F5-39`); the next ask starts a new run.
+ * tries fails the run and tells the operator; the next ask starts a new run.
  */
 export async function proposalDocument(
   input: WorkflowInput<typeof proposalDocumentWorkflow>,

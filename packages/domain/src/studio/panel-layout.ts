@@ -12,7 +12,7 @@ import { rowsSettled, type Settling } from './panel-settle';
 import type { PanelFacts, PanelRow } from './panels';
 
 /**
- * A layout offered, as plain values the page holds (`T-M05-004`): every panel that fits, the order
+ * A layout offered, as plain values the page holds: every panel that fits, the order
  * they come in, what the first so many make together, and what was found on each roof. The kernel
  * works it out (`panelLayoutOf`); the page reads it for any number of panels without asking again.
  */

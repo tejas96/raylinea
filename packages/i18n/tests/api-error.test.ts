@@ -5,8 +5,8 @@ import { attemptFailureMessageId } from '../src/copy/api-error';
 import { createTranslator } from '../src/runtime';
 
 /**
- * `F8-36` — the words for an attempt the server gave no readable answer to, as ruled at
- * `T-FPLAT-032`'s `/start`, in each language. Copied from the ticket and NOT from the catalog, so a
+ * The words for an attempt the server gave no readable answer to, as ruled at
+ * the `/start`, in each language. Copied from the ticket and NOT from the catalog, so a
  * catalog entry that drifts from the ruling — a translation that says the save failed — fails here.
  */
 const EN_CHECK = 'If you were saving, check whether it saved before trying again.';
@@ -44,7 +44,7 @@ function rulings(): [UiLanguage, Record<TransportFailure, string>][] {
 
 describe('the words for a failed attempt', () => {
   it.each(TRANSPORT_FAILURES)(
-    'names the reason for each failed attempt the server did not answer, in every language (F8-36) — %s',
+    'names the reason for each failed attempt the server did not answer, in every language — %s',
     async (failure) => {
       /* No `code`: a client failure carries none, and the lookup must take one as it is. */
       const id = attemptFailureMessageId({ failure });
@@ -68,7 +68,7 @@ describe('the words for a failed attempt', () => {
     /* A failure the client saw is worded as that failure, whatever code rode along. */
     ['ENTITLEMENT_BLOCKED', 'no_answer', RULED.en.no_answer],
   ] as const)(
-    "a server's refusal keeps its own words, whatever its code (F8-36) — code %s, failure %s",
+    "a server's refusal keeps its own words, whatever its code — code %s, failure %s",
     async (code, failure, expected) => {
       const { t } = await createTranslator('en');
       const id = attemptFailureMessageId({ failure, code });

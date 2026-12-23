@@ -21,7 +21,7 @@ import {
 } from './support';
 
 /**
- * My Day on the wire (`M07-01`…`M07-04`): the reader's own open tasks on active leads their scope
+ * My Day on the wire: the reader's own open tasks on active leads their scope
  * reaches — overdue, today, then the seven days after today, oldest first — with the one to do now
  * and whole counts. A parked lead's task, another person's task and a lead out of scope are absent.
  */
@@ -156,7 +156,7 @@ describe.skipIf(skip)('My Day, over HTTP against a migrated database', () => {
       .where(eq(lead.id, dormant.lead.id));
     const caras = await aLeadOf('cara');
     await aTask(caras.lead.id, 'ben', Date.now() - HOUR_MS);
-    // A won deal is a project (M07-62): its lead's follow-ups are not the rep's day any more.
+    // A won deal is a project: its lead's follow-ups are not the rep's day any more.
     const won = await aLeadOf('ben');
     await aTask(won.lead.id, 'ben', Date.now() - HOUR_MS);
     await world.pools.admin.db.update(lead).set({ stage: 'won' }).where(eq(lead.id, won.lead.id));

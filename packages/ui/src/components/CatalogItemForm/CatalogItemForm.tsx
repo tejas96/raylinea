@@ -12,7 +12,7 @@ const PANEL_WIDTH = 900;
 const PANEL_ABOVE = 720;
 
 /**
- * The add sheet on the web (`SCR-M01-16`): a 900px non-modal side panel over the page that opened
+ * The add sheet on the web: a 900px non-modal side panel over the page that opened
  * it, drawing the 1536 frames, and below the panel's width a full-height modal sheet drawing the
  * 375 frames. Which width is drawn is `EditorSurface`'s answer, never the window's. The discard
  * confirm rises over either.

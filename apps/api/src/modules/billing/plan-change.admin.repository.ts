@@ -39,7 +39,7 @@ export interface PlanStanding {
   readonly currencyCode: string;
 }
 
-/** A change waiting for the paid period's end (`M12-49`, `M12-12`). */
+/** A change waiting for the paid period's end. */
 export interface ScheduledChange {
   readonly id: string;
   readonly kind: ScheduledPlanChange;
@@ -62,7 +62,7 @@ interface Confirmed {
 }
 
 /**
- * The plan screen's acts (`SCR-M12-03`). `app_user` holds SELECT alone on the change table and
+ * The plan screen's acts. `app_user` holds SELECT alone on the change table and
  * the timers write it across companies, so every write is on the admin path, and every read here
  * carries the company's own predicate. Each act holds the subscription row `FOR UPDATE`, so two
  * presses, a charge and the timers find it where the one before left it. A row that moved since
@@ -73,7 +73,7 @@ export class PlanChangeAdminRepository {
   // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
   constructor(@Inject(ADMIN_DB) private readonly db: Db) {}
 
-  /** The company's latest subscription — its one live row, else its newest dead one (`M12-04`). */
+  /** The company's latest subscription — its one live row, else its newest dead one. */
   async standingOf(tenantId: string): Promise<PlanStanding | null> {
     const [row] = await this.db
       .select({
@@ -123,10 +123,10 @@ export class PlanChangeAdminRepository {
   }
 
   /**
-   * A downgrade or a cycle switch, scheduled for the paid period's end (`M12-49`, `M12-12`). The
+   * A downgrade or a cycle switch, scheduled for the paid period's end. The
    * same pick on the same preview again writes nothing; another replaces the one scheduled. A
    * mandate is told to end at its cycle inside the transaction, so a gateway that did not answer
-   * schedules nothing, and the mark keeps it from being told twice (`M12-57`).
+   * schedules nothing, and the mark keeps it from being told twice.
    */
   async schedule(
     confirmed: Confirmed,
@@ -166,7 +166,7 @@ export class PlanChangeAdminRepository {
     });
   }
 
-  /** An upgrade that owes nothing today moves the row at once (`M12-48`). */
+  /** An upgrade that owes nothing today moves the row at once. */
   async applyNow(
     confirmed: Confirmed,
     to: PlanMove,
@@ -185,7 +185,7 @@ export class PlanChangeAdminRepository {
     });
   }
 
-  /** `Keep <plan> instead` (`M12-49`): `false` when nothing was scheduled. */
+  /** `Keep <plan> instead`: `false` when nothing was scheduled. */
   async withdraw(
     tenantId: string,
     subscriptionId: string,

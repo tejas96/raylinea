@@ -87,7 +87,7 @@ function qualityOf(word: string): HeightDataQuality {
 }
 
 /**
- * Google's Solar API on the api's server key (`07-integrations.md` §2): Building Insights for a
+ * Google's Solar API on the api's server key: Building Insights for a
  * building's faces, Data Layers for its height map, building mask and straight-down picture
  * (`view=IMAGERY_LAYERS`, never the flux layers, §1). Asked at quality BASE, which brings HIGH or
  * MEDIUM where Google holds them; only after a not-found, once more with `EXPANDED_COVERAGE`, as

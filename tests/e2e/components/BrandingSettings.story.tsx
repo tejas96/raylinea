@@ -21,7 +21,7 @@ import {
 import { useState } from 'react';
 import { REFUSED_IMAGE } from '../support/company-logo';
 
-/** The board's tenant (`SCR-M01-18`): what its cover prints, and its letterhead at three lengths. */
+/** The board's tenant: what its cover prints, and its letterhead at three lengths. */
 const SAMPLE = {
   colour: '#0D7A4F',
   taxId: '27AABCS1429P1ZQ',
@@ -57,7 +57,7 @@ const READERS = {
 };
 
 /**
- * The Branding page as a screen holds it (`SCR-M01-18`): the part, the preview, the colour and the
+ * The Branding page as a screen holds it: the part, the preview, the colour and the
  * letterhead live here, in the browser; every word is the real catalog's in the reader's language,
  * built while the page renders — the words hold functions the colour field calls, so they cannot
  * come through `mount`.

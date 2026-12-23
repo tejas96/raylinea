@@ -6,7 +6,7 @@ import type { CoachMarksOptions, CoachMarksState } from './CoachMark.types';
  *
  * PERSISTENCE IS THE CALLER'S ON NATIVE. The web half writes `hg.coachmark.<id>` to localStorage;
  * RN has no synchronous key-value store in the platform, and `@raylinea/ui` takes no storage
- * dependency and holds no app state (docs/engineering/17 §8). So this half is SESSION-SCOPED: dismissal holds
+ * dependency and holds no app state. So this half is SESSION-SCOPED: dismissal holds
  * for as long as the app is running, and a screen that needs "shown once, ever" drives `open`
  * itself from whatever store the app already has. `replay()` is unchanged — Help still brings the
  * sequence back.

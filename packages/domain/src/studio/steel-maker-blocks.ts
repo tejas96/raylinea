@@ -9,7 +9,7 @@ import {
 import type { P2 } from './steel-maker-input';
 
 /**
- * Blocks that would touch become one longer block (`T-M05-005`): on a level floor any two, a row's own
+ * Blocks that would touch become one longer block: on a level floor any two, a row's own
  * or its neighbour's; on a floor that falls one way, only along the fall, never across it, so a long
  * block never dams the water; on a floor that falls to drains, never.
  */

@@ -15,7 +15,7 @@ import {
 export type TowardSun = readonly [number, number, number];
 
 /**
- * The sun's scene as the 3D draws it (`T-M05-002`, S2.2), in two parts so a play draws each as
+ * The sun's scene as the 3D draws it (S2.2), in two parts so a play draws each as
  * often as it changes (B2). Every point is a step toward the sun, worked once here, so the disc,
  * the paths and the light agree.
  *

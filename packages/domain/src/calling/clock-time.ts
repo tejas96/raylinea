@@ -1,6 +1,6 @@
 /**
  * A time of day on a 24-hour clock, as minutes past midnight — `09:00` is `540`. A market's
- * statutory calling window and its scheduled-send hour are policy numbers (`F1-36`, `F1-62`),
+ * statutory calling window and its scheduled-send hour are policy numbers,
  * so `clockTime()` and, for a stored row, `clockTimeOfMinutes()` are the only doors in, and a
  * consuming gate can neither compose one nor guess one.
  *
@@ -9,7 +9,7 @@
  * its own lenient parser — that one reads what a person TYPES (`5pm`, `0900`, `9.00`), a
  * different job from a value the platform authors.
  *
- * No date and no zone. `F1-10` fixes the clock this is read on — the TENANT's, one clock for the
+ * No date and no zone. The rule fixes the clock this is read on — the TENANT's, one clock for the
  * hour and for the window it sits inside — and the caller holding the tenant applies it.
  */
 declare const CLOCK_TIME: unique symbol;

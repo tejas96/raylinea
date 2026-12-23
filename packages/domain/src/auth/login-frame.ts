@@ -25,12 +25,12 @@ export interface LoginFrame {
   readonly code: CodeField;
   readonly primary: FrameControl | null;
   readonly resend: ResendSlot | null;
-  /** The "Get the code by call" block — the person's own choice, never Raylinea's (`M01-03`). */
+  /** The "Get the code by call" block — the person's own choice, never Raylinea's. */
   readonly callOffered: boolean;
   readonly foot: FootLine | null;
   /** The rule behind the frame, behind an Explainer beside its title; `null` when none. */
   readonly explainer: FrameExplainer | null;
-  /** The Google control under the frame — the SMS lock does not close Google (`M01-04`). */
+  /** The Google control under the frame — the SMS lock does not close Google. */
   readonly google: GoogleLabel | null;
   /** The Google login this code links, named under the number; `null` when it links none. */
   readonly linkedEmail: string | null;
@@ -86,14 +86,14 @@ function newCodeWays(state: LoginState): Pick<LoginFrame, 'primary' | 'resend' |
 const NO_CODE = { codeError: null, code: 'closed' } as const;
 const NO_WAYS = { primary: null, callOffered: false } as const;
 
-/** A request or a check that got no answer offers what its refusal twin offers; only the words differ (`F8-36`). */
+/** A request or a check that got no answer offers what its refusal twin offers; only the words differ. */
 function unreachedTwin(kind: FrameKind, twin: FrameKind): (state: LoginState) => FrameBody {
   return (state) => ({ ...FRAMES[twin](state), kind });
 }
 
 const FRAMES: Record<FrameKind, (state: LoginState) => FrameBody> = {
   // The code matched, so it is shown spent and fine; the number signs in by it, and the Google
-  // login waits for another account (`M01-02`: nothing is relinked behind the person).
+  // login waits for another account (nothing is relinked behind the person).
   'google-phone-taken': () => ({
     kind: 'google-phone-taken',
     sub: 'correct-for',
@@ -125,7 +125,7 @@ const FRAMES: Record<FrameKind, (state: LoginState) => FrameBody> = {
     foot: null,
     google: 'continue',
   }),
-  // The cap counts every request on the number, a call included (`M01-04`), so no primary
+  // The cap counts every request on the number, a call included, so no primary
   // pretends a call is a way in, and no resend waits on a gap: the title says how long.
   capped: (state) => ({
     kind: 'capped',

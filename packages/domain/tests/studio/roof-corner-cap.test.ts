@@ -12,7 +12,7 @@ import { cornerAdded } from '../../src/studio/roof-edit';
 import { typedResult, typedStart } from '../../src/studio/roof-type';
 
 /**
- * A studio lets a design's roofs hold 2,000 corners in all (`T-M05-002`, part e): with the roof cap
+ * A studio lets a design's roofs hold 2,000 corners in all: with the roof cap
  * that keeps a design that holds all it can under the save's size limit. A stored design may hold
  * more — every design from before the cap still reads — but no studio adds to one that is full.
  */

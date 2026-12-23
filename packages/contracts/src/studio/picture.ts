@@ -13,7 +13,7 @@ import { extensibleEnum, geoPointSchema, memberRefSchema, uuidSchema } from '../
 import { errorEnvelope } from '../error';
 
 /**
- * A picture of the company's own (`T-M05-002d`): a photo, a drone map or a plan, stored with the
+ * A picture of the company's own: a photo, a drone map or a plan, stored with the
  * design (`design_picture`) and never changed. A photo, a drone map, a PDF and a text DXF are read
  * on the device, which stores the cut-out pieces and the plan's lines; a DWG or a binary DXF is
  * stored whole and read on our server into the same lines.

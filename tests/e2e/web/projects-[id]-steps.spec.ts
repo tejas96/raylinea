@@ -22,7 +22,7 @@ import {
 import { packDay, packWord } from '../support/project-facts';
 
 /**
- * `/projects/<id>/steps` (`SCR-M08-04`): the project manager checking the crew's progress, or a crew
+ * `/projects/<id>/steps`: the project manager checking the crew's progress, or a crew
  * member at a laptop — they came to tick a step, add its photo or read how to get in. Opened from the
  * hero's act once the material left; the way back names the project. Who is on the crew, how to get
  * in with its edit, then each install step as a large tick with its photo act on the next one. The

@@ -22,7 +22,7 @@ import {
 } from './timeline-template-defaults';
 
 /**
- * What the Proposal template page reads off its draft (`SCR-M01-19`): whose each part is, which
+ * What the Proposal template page reads off its draft: whose each part is, which
  * record changed and what *Save template* sends, what each field refuses, the sections count and
  * the standing line. The draft and its edits are `proposal-template-draft.ts`'s.
  */
@@ -90,8 +90,8 @@ export function templateWritesOf(
 }
 
 /**
- * The terms always print, so they must hold words (`SCR-M01-19`, decision 4) — and no more than
- * their pages hold (`M06-15`): a longer default would seed drafts whose next terms edit is refused.
+ * The terms always print, so they must hold words (decision 4) — and no more than
+ * their pages hold: a longer default would seed drafts whose next terms edit is refused.
  */
 export function termsRefusal(draft: TemplateDraft): TemplateRefusal | null {
   const terms = draft.template.defaultTerms;

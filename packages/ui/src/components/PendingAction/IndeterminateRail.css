@@ -1,6 +1,6 @@
 /* IndeterminateRail — an operation whose end is not known: a segment travelling the track. The
    22×3px default is the 6px operation rail at one sixth scale, because "in progress" in this
-   system is a rail and a spinner is what F4-27 forbids a wall of.
+   system is a rail and a spinner is what the rule forbids a wall of.
 
    REDUCED MOTION IS READ, NOT IGNORED. A segment frozen at 34% would read as a determinate third,
    so under the query the rail becomes a STATIC, DIMMED, FULL-WIDTH fill instead. */

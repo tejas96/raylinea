@@ -1,5 +1,5 @@
 /**
- * The cables of one inverter share the studio's path (`T-M05-006`, board `A4`) and hang side by side on it,
+ * The cables of one inverter share the studio's path and hang side by side on it,
  * each in its own lane: the router keeps the room for them beside the case, and the scene draws them there.
  */
 

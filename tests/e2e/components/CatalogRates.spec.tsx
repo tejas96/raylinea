@@ -18,7 +18,7 @@ import {
 } from './CatalogRates.story';
 
 /**
- * Catalog settings' Rates panel (`SCR-M01-15`, `M01-48`): the price book in force, grouped by how
+ * Catalog settings' Rates panel: the price book in force, grouped by how
  * each rate is charged at 375 and one searchable table at 1536; the versions by year, a past one
  * read-only, and the new one with each rate's one name.
  */

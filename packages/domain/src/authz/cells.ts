@@ -1,9 +1,8 @@
 import type { RolePreset } from './roles';
 
 /**
- * The cell vocabulary of `docs/prd/foundations/F2-roles-and-permissions.md` §F2.5 — what ONE
- * preset holds in ONE row. The PRD writes four forms: `✓` held · `—` not held · `✓ (phrase)`
- * or a bare phrase, a scoped grant whose phrase is carried verbatim. This is the leaf every
+ * The cell vocabulary — what ONE preset holds in ONE row: held, not held, or a scoped
+ * grant whose phrase is carried verbatim. This is the leaf every
  * module file imports; it knows no row.
  */
 export type CapabilityGrant =
@@ -22,9 +21,8 @@ export const GRANTED: CapabilityGrant = { held: true };
 export const limited = (limitedTo: string): CapabilityGrant => ({ held: true, limitedTo });
 
 /**
- * The row-key convention F2-25 fixes: `F2.M<nn>.<slug>`, and `F2.F5.<slug>` for the customer-link
- * surfaces. Every row carries its key so a reader finds the binding cell in the PRD rather than
- * trusting this code. Where the two could ever be read differently, the CELL wins.
+ * The row-key convention: `F2.M<nn>.<slug>`, and `F2.F5.<slug>` for the customer-link surfaces.
+ * Every row carries its key, a stable name for the row.
  */
 export type CapabilityRowKey = `F2.${'M' | 'F'}${string}.${string}`;
 
@@ -38,7 +36,7 @@ export interface CapabilityRow {
   readonly grants: Readonly<Record<RolePreset, CapabilityGrant>>;
 }
 
-/** The scope domains F2-14 names. Visibility resolves inside each and never leaks across. */
+/** The scope domains the rule names. Visibility resolves inside each and never leaks across. */
 export const VISIBILITY_DOMAINS = [
   'leads',
   'projects',

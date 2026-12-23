@@ -13,7 +13,7 @@ const reachOf = (scale?: PointerScale): { reach?: number } =>
   scale === undefined ? {} : { reach: snapReachM(scale.metresPerPixel, scale.touch) };
 
 /**
- * The roof step's pointer moves (`T-M05-002`, parts b and e): the pointer over the ground, a tap,
+ * The roof step's pointer moves: the pointer over the ground, a tap,
  * a drag, each with the magnet's reach at the view's zoom, and Follow, which closes the roof along
  * the wall it shares.
  */

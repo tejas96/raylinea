@@ -12,7 +12,7 @@ import { StudioSteelTapFoot } from './StudioSteelTaps';
 type RoofsStudio = Pick<StudioScreen, 'steel' | 'moves' | 'canUndo' | 'units'>;
 
 /**
- * The sheet a question of the card or More opened (`T-M05-005`, `R02`–`R24`, `E32`), or the legs that
+ * The sheet a question of the card or More opened, or the legs that
  * met a thing (`E01`, `E02`) while the steel rests, or the foot of taps on the 3D; `null` with none,
  * and the foot goes on to the card or the bar. Undo here is the studio's own: each answer was one
  * change.

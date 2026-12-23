@@ -14,7 +14,7 @@ import { leadScopeWhere } from './crm.scope.repository';
 import type { LeadReader } from './internal/reader';
 
 /*
- * A customer as their record shows it (`M02-34`, `M02-37`) and the contacts it lists — each other
+ * A customer as their record shows it and the contacts it lists — each other
  * customer it names named only to a reader whose scope reaches them. Each read takes the caller's
  * transaction and names its tenant in every query.
  */
@@ -78,7 +78,7 @@ const otherCustomer = alias(customer, 'other_customer');
 const referredCustomer = alias(customer, 'referred_customer');
 
 /**
- * A customer as their record shows it (`M02-34`, `M02-37`): contacts with their labels, the
+ * A customer as their record shows it: contacts with their labels, the
  * duplicates kept beside them until a merge, and the leads they referred — each other customer
  * named only where the reader's scope reaches it. `null` when the company holds no such customer;
  * the caller has judged the reader's scope over this one.

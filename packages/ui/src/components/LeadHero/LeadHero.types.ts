@@ -4,36 +4,36 @@ import type { StageTrackWords } from '../StageTrack/StageTrack.types';
 
 /** Every word the hero says, built in `@raylinea/i18n` (`leadHeroWords`) over this lead's facts. */
 export interface LeadHeroWords {
-  /** The named gaps of a capture that carried the number alone (`M02-03`). */
+  /** The named gaps of a capture that carried the number alone. */
   readonly noName: TranslatedText;
   readonly noCity: TranslatedText;
-  /** The stage's word (`M02-41`). */
+  /** The stage's word. */
   readonly stage: TranslatedText;
   /** What the deal is — "Residential" — or null while the capture left it out. */
   readonly segment: TranslatedText | null;
-  /** The source's word (`M02-13`), drawn when no referrer is named. */
+  /** The source's word, drawn when no referrer is named. */
   readonly source: TranslatedText;
-  /** "Came from Anil Patil" (`M02-16`); null when the lead was not referred. */
+  /** "Came from Anil Patil"; null when the lead was not referred. */
   readonly cameFrom: TranslatedText | null;
-  /** The parked or closed state's words — "Snoozed till 2 Dec" (`M02-51`); null on an active lead. */
+  /** The parked or closed state's words — "Snoozed till 2 Dec"; null on an active lead. */
   readonly state: TranslatedText | null;
-  /** "3 tries, no answer" (`M02-43`); null under two. */
+  /** "3 tries, no answer"; null under two. */
   readonly tries: TranslatedText | null;
   /** The owner's chip: their name, or "No owner yet". */
   readonly owner: TranslatedText;
-  /** The corner pencil's spoken name — "Edit details": the lead's name and city (`M02-03`). */
+  /** The corner pencil's spoken name — "Edit details": the lead's name and city. */
   readonly editDetails: TranslatedText;
   /** The narrow hero's owner row act: "Assign" while no one has the lead, "Change" once someone does. */
   readonly ownerAct: TranslatedText;
   /** What the owner chip says to a screen reader — "Owner: Rajesh Jadhav. Give the lead to someone". */
   readonly ownerSpoken: TranslatedText;
-  /** The value's overline, and its named gap while no proposal supplies one (`M02-38`). */
+  /** The value's overline, and its named gap while no proposal supplies one. */
   readonly valueLabel: TranslatedText;
   readonly noValue: TranslatedText;
   /** A won lead's overline, and its link's spoken name — "Open project PRJ-0007". */
   readonly projectLabel: TranslatedText;
   readonly openProject: (number: string) => TranslatedText;
-  /** A value whose design changed since its proposal was computed reads provisional (`F8-12`). */
+  /** A value whose design changed since its proposal was computed reads provisional. */
   readonly provisional: TranslatedText;
   /** "Step 3 of 8: Qualified", and "Next, Survey" — null at the last stage. */
   readonly stepLine: TranslatedText;
@@ -82,7 +82,7 @@ export interface LeadRecordActPress {
 export interface LeadHeroIdentity {
   /** As typed — a fact; null draws its named gap. */
   readonly name: string | null;
-  /** The number as the market writes it, set in mono (`F7-09`). */
+  /** The number as the market writes it, set in mono. */
   readonly phone: string;
   readonly city: string | null;
 }
@@ -95,7 +95,7 @@ export interface LeadHeroValue {
 }
 
 /**
- * The lead's one hero (`SCR-M02-04`, `M02-32`): solar glass holding the stage, the deal, where it
+ * The lead's one hero: solar glass holding the stage, the deal, where it
  * came from and who has it, any parked state and failed tries, the value — a named gap until a
  * proposal supplies one — and the eight-step track with where it goes next. The owner chip opens
  * the assign picker; the pencil in its corner edits the name and city. The phone draws the name,
@@ -113,23 +113,23 @@ export interface LeadHeroProps {
   /** The wide hero's name, number and city; the narrow page's large title holds them instead. */
   readonly identity: LeadHeroIdentity | null;
   readonly stage: LeadStage;
-  /** Where the enquiry came from (`M02-13`); a source a newer server learned draws the plain dot. */
+  /** Where the enquiry came from; a source a newer server learned draws the plain dot. */
   readonly source: string;
-  /** The lead's R9 state (`M02-49`) — parked, closed, or null while it is active. */
+  /** The lead's R9 state — parked, closed, or null while it is active. */
   readonly lifecycleState: LeadLifecycleState | null;
   /**
-   * The corner pencil: opens the lead's name and city to fill or change (`M02-03`: a capture's gaps
+   * The corner pencil: opens the lead's name and city to fill or change (a capture's gaps
    * are filled on first contact). Always offered — a gap shows as its named gap in the title.
    */
   /** Opens the details sheet; `null` on a closed lead, whose details wait for a reopen. */
   readonly onEditDetails: (() => void) | null;
-  /** Opens the assign picker (`M02-29`). */
+  /** Opens the assign picker. */
   readonly onOwner: () => void;
   /** The owner by name — a fact — for the chip's face; null while the lead waits unassigned. */
   readonly ownerName: string | null;
   readonly value: LeadHeroValue | null;
   /**
-   * The project a won lead became (`M08-02`): the hero names it and opens it in place of the
+   * The project a won lead became: the hero names it and opens it in place of the
    * estimate, which stops mattering once the deal is won. Null before the win.
    */
   readonly project: LeadHeroProject | null;

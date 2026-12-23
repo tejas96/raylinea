@@ -8,7 +8,7 @@ import type {
 import type { StudioPicture } from './studio-document-state';
 
 /**
- * Line up the picture (`T-M05-002`, RFC "Line up the true-position picture in 2D", board v7): the
+ * Line up the picture (RFC "Line up the true-position picture in 2D", board v7): the
  * straight-down picture moved by the line-up in force under the roofs as drawn, the chip's word,
  * the one note, and the short sheet that fixes it.
  */

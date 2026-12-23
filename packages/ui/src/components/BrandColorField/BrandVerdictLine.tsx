@@ -9,8 +9,7 @@ interface BrandVerdictLineProps {
 }
 
 /**
- * One full verdict: a GLYPH plus the words, and the tier of the ratio it states (`F8-01` —
- * *Derived*; the floors it quotes are rules and carry none). F7-12 — this is the one control in the
+ * One full verdict: a GLYPH plus the words, and the tier of the ratio it states (*Derived*; the floors it quotes are rules and carry none). The rule — this is the one control in the
  * product whose subject matter *is* colour, so it must not model a verdict as a coloured dot.
  */
 export function BrandVerdictLine({ kind, children }: BrandVerdictLineProps) {

@@ -8,7 +8,7 @@ export interface TaskDue {
 }
 
 /**
- * Overdue is derived, never stored (`M07-05`): an open task whose due moment has passed. Moving the
+ * Overdue is derived, never stored: an open task whose due moment has passed. Moving the
  * due date later makes it not overdue at once, with no flag to clear; a done or cancelled task is
  * never overdue.
  */

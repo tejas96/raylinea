@@ -19,7 +19,7 @@ import { generationView } from './ProposalBlocks.views';
 // web-only part: AppShell — its glyphs come through InkGlyph in BlockParts.native.
 
 /**
- * A year of generation (`M06-10`): the annual figure with its tier and its source label (`F8-08`),
+ * A year of generation: the annual figure with its tier and its source label,
  * twelve bars with the best month marked and named, and the average month in words. The bars are a
  * picture of the figures beside them; the chart is named whole for a screen reader.
  *

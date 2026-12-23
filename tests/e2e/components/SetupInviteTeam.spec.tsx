@@ -5,7 +5,7 @@ import { resolvedLength } from '../support/token';
 import { SetupInviteTeamAsHeld } from './SetupInviteTeam.story';
 
 /**
- * The invite step of setup (`SCR-M01-07` m-default, d-default, m-already-member, m-cap-reached):
+ * The invite step of setup:
  * the form in the onboarding frame, the acts that follow the api's answer, and at 1536 *After you
  * send* under the heading in the place of the expiry line.
  */

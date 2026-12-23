@@ -18,7 +18,7 @@ import type { ProposalSplitWords } from './ProposalBlocks.parts.types';
 import type { ProposalBlockMode, ProposalGenerationFacts } from './ProposalBlocks.types';
 
 /**
- * What each block draws, read out of the server's own answers (`F4-04`, `F8-24`): a figure's text
+ * What each block draws, read out of the server's own answers: a figure's text
  * is the server's where it sent one, and the market format's print of the server's amount where it
  * sent the amount alone. Nothing here works a figure out — both platform halves read the same view,
  * so the two cannot draw different numbers.
@@ -49,7 +49,7 @@ const tierBeside = (own: ProvenanceTier, head: ProvenanceTier): ProvenanceTier |
 export interface PriceView {
   readonly tier: ProvenanceTier;
   readonly payable: BlockFigure;
-  /** At or below zero (`M06-36`): shown as it is, with its line. */
+  /** At or below zero: shown as it is, with its line. */
   readonly bad: boolean;
   /** `null` where the company is registered for no tax, which prints the no-tax line. */
   readonly tax: BlockFigure | null;
@@ -57,7 +57,7 @@ export interface PriceView {
   readonly perKw: BlockFigure | null;
   /**
    * The incentive and the net cost after it. Each names its own tier only where it differs from the
-   * payable's, which the block's head already states (`F8-01`).
+   * payable's, which the block's head already states.
    */
   readonly incentive: {
     readonly amount: BlockFigure;
@@ -176,7 +176,7 @@ export function savingsView(
       paybackYears === null
         ? null
         : { value: paybackYears, text: format.number(paybackYears, { maximumFractionDigits: 1 }) },
-    /* The horizon's whole saving reads compact, as the market compacts money (`F3-24`). */
+    /* The horizon's whole saving reads compact, as the market compacts money. */
     lifetime: { value: lifetime.value, text: format.compactMoney(lifetime.value) },
     yearly: figureOf(savings.figures.yearly, format),
     horizonYears: savings.cumulative.length,

@@ -30,10 +30,10 @@ import {
 export type FilledYield = Pick<PerformanceFields, 'yieldPerKwp' | 'source' | 'grain'>;
 
 /**
- * Step 4's fill (`M06-10`, `F8-08`, `F8-10`, `T-M06-033`): the source of record for the site's
+ * Step 4's fill: the source of record for the site's
  * point — asked once per point, at 1 kWp, then kept — and, when it does not answer in time, the
  * built-in estimate with its own label, so the step always completes. The studio reads the same
- * figures (`T-M05-004`): the year a new proposal would show, and what one plane of panels makes.
+ * figures: the year a new proposal would show, and what one plane of panels makes.
  */
 @Injectable()
 export class ProposalsEnergyService {

@@ -1,6 +1,6 @@
-/* BillingHome — the billing page's body (`SCR-M12-02`) and its record lists and asks. Every
+/* BillingHome — the billing page's body and its record lists and asks. Every
    amount and meter figure ends on the region's right edge (brief decision 3); every figure is mono
-   with tabular digits (`F7-09`). The 120px label track the plan, the includes, the method and the
+   with tabular digits. The 120px label track the plan, the includes, the method and the
    asks share is the board's (`pair` form, decision 3): 96 + 24 on the spacing scale. */
 
 .hg-billing {
@@ -87,7 +87,7 @@
 
 /* ── Needs you ──────────────────────────────────────────────────────────── */
 
-/* `SCR-M12-04`'s row sits on the region's own edges, the figure on its right edge. */
+/* The row sits on the region's own edges, the figure on its right edge. */
 .hg-list-row.hg-billing-need-row {
   align-items: flex-start;
   min-height: 0;

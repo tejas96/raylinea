@@ -54,7 +54,7 @@ const sample = (sections: readonly ProposalSection[], incentiveScheme: string | 
     language: 'en',
   });
 
-describe('Proposal defaults — its seven parts (T-M01-030)', () => {
+describe('Proposal defaults — its seven parts', () => {
   it('every part but Pages feeds one page; Pages feeds the wall', () => {
     const walls = DEFAULTS_PARTS.filter((part) => DEFAULTS_PART_PAGE[part] === null);
     expect(walls).toEqual(['pages']);
@@ -71,7 +71,7 @@ describe('Proposal defaults — its seven parts (T-M01-030)', () => {
   });
 });
 
-describe('templateEdit — the cover picture and the whole timeline (T-M01-030)', () => {
+describe('templateEdit — the cover picture and the whole timeline', () => {
   it('a picture chosen is held on the template, and the phases stay', () => {
     const draft = templateEdit(templateDraftOf(SAVED), {
       kind: 'coverPicture',
@@ -88,7 +88,7 @@ describe('templateEdit — the cover picture and the whole timeline (T-M01-030)'
   });
 });
 
-describe('templateSampleSnapshot — the company’s defaults over the sample deal (T-M01-030)', () => {
+describe('templateSampleSnapshot — the company’s defaults over the sample deal', () => {
   it.each([
     ['every section', DEFAULT_SECTIONS_INCLUDED, PROPOSAL_PAGES],
     ['only the floor', ['terms'] as const, PAGES_ALWAYS_PRINTED],
@@ -96,7 +96,7 @@ describe('templateSampleSnapshot — the company’s defaults over the sample de
     expect(sample(sections, 'PM Surya Ghar').pages).toEqual(pages);
   });
 
-  it('states no part amounts: a device works out no money (F4-04)', () => {
+  it('states no part amounts: a device works out no money', () => {
     expect(sample(DEFAULT_SECTIONS_INCLUDED, 'PM Surya Ghar').money.tranches).toBeNull();
   });
 

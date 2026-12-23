@@ -5,7 +5,7 @@ import { ROOF_STEP_START } from '../../src/studio/roof-step-state';
 import { box, designOf, kindOf, p, roofOf, SHED, stairOn, TERRACE } from './roof-meet-support';
 
 /**
- * The roof a tap picks where roofs lie on roofs (`T-M05-002`, part e): the top one first, the one
+ * The roof a tap picks where roofs lie on roofs: the top one first, the one
  * under it at the next tap, and round again.
  */
 const STAIR = stairOn(box(0, 0, 3, 3));

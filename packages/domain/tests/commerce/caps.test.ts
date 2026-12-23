@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { capStepOf, capWarningReached } from '../../src/commerce/caps';
 
-describe('capWarningReached — the first notice is never the block (BM-27, BM-34)', () => {
+describe('capWarningReached — the first notice is never the block', () => {
   it.each([
     { used: 79, limit: 100, warned: false, why: 'one below the threshold is still quiet' },
     { used: 80, limit: 100, warned: true, why: 'the threshold itself warns — 80%, not past it' },
@@ -32,12 +32,12 @@ describe('capWarningReached — the first notice is never the block (BM-27, BM-3
   it.each([
     { used: 0, warned: false, why: 'nothing used yet, so there is nothing to disclose' },
     { used: 1, warned: true, why: 'no headroom to spend — the first unit is already overage' },
-  ])('a pay-as-you-go bundle of zero at $used used — $why (BM-41)', ({ used, warned }) => {
+  ])('a pay-as-you-go bundle of zero at $used used — $why', ({ used, warned }) => {
     expect(capWarningReached(used, 0)).toBe(warned);
   });
 });
 
-describe('capStepOf — the ladder from warning to grace to pause (M12-30, BM-34)', () => {
+describe('capStepOf — the ladder from warning to grace to pause', () => {
   const DAY = 86_400_000;
   const fullSince = 1_000 * DAY;
   const cycleEndsAt = fullSince + 20 * DAY;
@@ -87,7 +87,7 @@ describe('capStepOf — the ladder from warning to grace to pause (M12-30, BM-34
   it.each([
     { used: 0, step: 'clear' },
     { used: 1, step: 'grace' },
-  ])('a bundle of zero with $used used is $step (BM-41)', ({ used, step }) => {
+  ])('a bundle of zero with $used used is $step', ({ used, step }) => {
     expect(capStepOf({ used, limit: 0, fullSince, cycleEndsAt, now: fullSince }).step).toBe(step);
   });
 });

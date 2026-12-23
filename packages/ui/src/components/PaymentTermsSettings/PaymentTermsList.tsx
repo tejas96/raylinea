@@ -12,7 +12,7 @@ import { LoadingBars } from '../LoadingBars/LoadingBars';
 import type { PaymentTermsCardView, PaymentTermsListProps } from './PaymentTermsSettings.types';
 
 /**
- * The Payment terms page (`SCR-M01-20` m20-a, m20-f): the saved line, the head with the archive
+ * The Payment terms page: the saved line, the head with the archive
  * button and *Add payment terms*, a card per template that shows its split, and the closing line.
  * The archived view swaps the cards for the archived ones, each with *Restore* (m20-n8).
  */

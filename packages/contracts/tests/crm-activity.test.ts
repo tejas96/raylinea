@@ -10,7 +10,7 @@ const ENTRY = {
   appliedAt: '2026-11-09T09:05:02.000Z',
 };
 
-describe('the timeline reads every kind, the known ones by their own body (M02-35)', () => {
+describe('the timeline reads every kind, the known ones by their own body', () => {
   it.each(ACTIVITY_KINDS)('the kind %s has its body', (kind) => {
     expect(knownActivitySchema.optionsMap.has(kind)).toBe(true);
   });

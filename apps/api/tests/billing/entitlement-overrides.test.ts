@@ -6,7 +6,7 @@ import { aMembership, aPerson, seed, skipWithoutDatabase } from '../support/fixt
 import { OverrideBench } from './override-bench';
 
 /**
- * Support's goodwill credits against a migrated database (`M12-19`): each names who, what, why and
+ * Support's goodwill credits against a migrated database: each names who, what, why and
  * when, writes its audit entry with it, and is recomputed into the company's limits.
  */
 
@@ -26,7 +26,7 @@ function bookMinutes(tier: 'growth' | null): number {
   return limit;
 }
 
-describe.skipIf(skip)('goodwill credits, audited (M12-19)', () => {
+describe.skipIf(skip)('goodwill credits, audited', () => {
   let bench: OverrideBench;
 
   beforeAll(async () => {

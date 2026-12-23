@@ -42,14 +42,14 @@ interface WebCustomerSurfaceProps extends CustomerSurfaceProps {
 }
 
 /**
- * The scope a tenant's brand colour reaches — the other half of `F7-07`.
+ * The scope a tenant's brand colour reaches.
  *
  * The scope is this element and its subtree: bigger than one frame, smaller than the app.
  * Mounting it is a deliberate act on a customer-facing route; there is no global switch that
  * could turn tenant branding on by accident, and no component anywhere reads a tenant colour by
  * itself.
  *
- * The contrast obligation travels with the scope (`N4` / `F7-11`) — see `tenant-tokens.ts`: the
+ * The contrast obligation travels with the scope — see `tenant-tokens.ts`: the
  * raw colour is never given to anything that carries words.
  */
 export function CustomerSurface({

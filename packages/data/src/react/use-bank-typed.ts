@@ -4,8 +4,8 @@ import { BANK_FACTS, type BankDetails } from '@raylinea/domain';
 import { useState } from 'react';
 
 /**
- * The company's account as Proposal defaults types it (`T-M01-030`, `M06-17`): held apart from the
- * business profile — its one write-point (`M01-31`) — until the page's *Save* sends it there.
+ * The company's account as Proposal defaults types it: held apart from the
+ * business profile — its one write-point — until the page's *Save* sends it there.
  */
 
 /** The four bank facts as their fields hold them: an empty field is an empty string. */
@@ -23,7 +23,7 @@ const NO_BANK: BankDetails = {
   bankRoutingIdentifier: '',
 };
 
-/** The typed facts as the profile takes them: whole, half typed, or none (`M01-31`). */
+/** The typed facts as the profile takes them: whole, half typed, or none. */
 export function bankWriteOf(
   typed: BankDetails,
 ): Pick<BusinessProfileWrite, 'bankDetails' | 'bankDetailsTyped'> {

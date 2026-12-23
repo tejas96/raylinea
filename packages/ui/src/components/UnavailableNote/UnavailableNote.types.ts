@@ -12,8 +12,8 @@ import type { ReactNode } from 'react';
  * - `error` — something went wrong. Warning tint, and a **retry**, because trying again may work.
  * - `unavailable` — **this was never going to be here, and that is fine.** Neutral, no alarm, and
  *   **no retry, ever**: no coverage for this pin, no provider in this market, a market that
- *   declares no schemes, a result that cannot be produced (`M05-18`, `SCR-MS-04`, `SCR-MS-09`,
- *   `SCR-MS-05`, `MS4-09`). Rendered by `UnavailableNote`.
+ *   declares no schemes, a result that cannot be produced.
+ *   Rendered by `UnavailableNote`.
  *
  * Every surface in the system takes this union, so nobody spells the fourth state privately again.
  */

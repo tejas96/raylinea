@@ -77,7 +77,7 @@
   min-width: 0;
 }
 
-/* The act that fills the gap. Never required — M02-03 forbids inventing the value, not asking
+/* The act that fills the gap. Never required — the rule forbids inventing the value, not asking
    for it. The negative margin pulls the 44px target back flush with the sentence. */
 .hg-named-gap-fill {
   min-width: 0;

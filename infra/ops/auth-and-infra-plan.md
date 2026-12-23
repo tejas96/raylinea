@@ -64,7 +64,7 @@ The phone number is the account's main key today. These must change before OTP c
 - **51 api test files use the test helper that holds the OTP sign-in** (`apps/api/tests/support/http.ts`,
   using `DEV_OTP_PHONES` / `DEV_OTP_CODE`). Not all of them sign in, but any that do go through
   OTP. CI sets those two variables (`.github/workflows/ci.yml:66`).
-- Sign-in codes are a billing meter: `OtpUsageService` writes `otp_delivery` usage (`M12-33`).
+- Sign-in codes are a billing meter: `OtpUsageService` writes `otp_delivery` usage.
   The Postgres enum `usage_meter` holds `otp_delivery`.
 - Database: table `otp_challenge` and enum `otp_channel` (`sms`, `voice`).
 - Domain and client code: `packages/domain/src/auth/otp*.ts`, `login-state.ts`,

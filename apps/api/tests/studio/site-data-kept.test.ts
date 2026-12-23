@@ -22,7 +22,7 @@ import {
 } from './support';
 
 /**
- * What a site's data keeps and what it costs (`T-M05-002`, part g): a place asked once in 30 days,
+ * What a site's data keeps and what it costs: a place asked once in 30 days,
  * a roof drawn near the house served from the map kept for it, an answer kept by another release's
  * shape asked again; each billed call one unbilled cost line; a person's openings capped a minute,
  * a campus counted once.

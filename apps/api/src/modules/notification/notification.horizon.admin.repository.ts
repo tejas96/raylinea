@@ -4,7 +4,7 @@ import { inArray, lt } from 'drizzle-orm';
 import { ADMIN_DB } from '../../common/db/admin.token';
 
 /**
- * The centre's horizon, enforced on the rows themselves (`F6-19`): every company's notices
+ * The centre's horizon, enforced on the rows themselves: every company's notices
  * emitted before it are deleted, on the ADMIN pool — the path that crosses companies and owns the
  * table, since no grant lets `app_user` delete a notice. Nothing is lost: the inbox is an inbox, and
  * every fact lives on its record's timeline.

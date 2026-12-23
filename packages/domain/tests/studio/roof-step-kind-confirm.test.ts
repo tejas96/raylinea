@@ -5,7 +5,7 @@ import { draw, KERNEL, run, saidOf } from './roof-step-support';
 
 const HOUSE = designOf(TERRACE, SHED);
 
-/** A new roof's kind question (`T-M05-002`, L7): its ticked answer, tapped, ends it. */
+/** A new roof's kind question: its ticked answer, tapped, ends it. */
 describe('the kind question', () => {
   it('“Building?” with Building ticked: a tap on it ends the question, and changes nothing (L7)', () => {
     const closed = run(draw(box(20, 0, 4, 4), HOUSE), HOUSE);

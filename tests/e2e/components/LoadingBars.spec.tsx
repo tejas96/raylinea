@@ -11,7 +11,7 @@ function shimmerOf(part: Locator): Promise<string> {
 }
 
 /**
- * The bars a list shows while its record loads (`SCR-M01-05`'s `m-loading`): one bar per part, an
+ * The bars a list shows while its record loads: one bar per part, an
  * open part's height or a closed one's, in a region that says it is busy and what it is loading.
  * The name is borrowed: the bars have no word of their own.
  */

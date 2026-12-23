@@ -18,7 +18,7 @@ import {
 import { skipWithoutDatabase } from '../support/fixture';
 
 /**
- * The recipient rules resolved once (T-FPLAT-066, `F6-05`): a notice goes to each person a rule
+ * The recipient rules resolved once: a notice goes to each person a rule
  * names who may read its subject, once, and to the EPC Owner when no one remains — so its words
  * never hand a lead to someone whose scope withholds it. A notice whose lead later left the
  * reader's scope still lists, and opening it lands on the lead's 404: the honest landing.

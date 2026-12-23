@@ -117,7 +117,7 @@ function StepRow({
 }
 
 /**
- * The photos the job expects — one per step (`M08-45`): the steps with a photo of all, each step's
+ * The photos the job expects — one per step: the steps with a photo of all, each step's
  * word in a mark that says whether its photo is in. Until the project's read lands they are not
  * known, and the block waits.
  */

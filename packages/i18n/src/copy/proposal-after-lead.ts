@@ -57,7 +57,7 @@ function lineOf(t: T, formats: LeadProposalsFormats, proposal: LeadProposal): Tr
   return shownAsSent(parts.filter((part): part is string => part !== null).join(' · '));
 }
 
-/** The lead's Proposals section in words (`T-M06-001`, `T-M06-031`). */
+/** The lead's Proposals section in words. */
 export function leadProposalsWords(
   t: T,
   formats: LeadProposalsFormats,
@@ -123,7 +123,7 @@ const WITHDRAW = {
   note: /*i18n*/ { id: 'Nothing is deleted. It stays in the lead’s history.' },
 } as const;
 
-/** The Withdraw sheet's words for one proposal (`M06-58`); `close` is the sheet's own. */
+/** The Withdraw sheet's words for one proposal; `close` is the sheet's own. */
 export function proposalWithdrawWords(
   t: T,
   formats: Pick<LeadProposalsFormats, 'money' | 'number'> & {

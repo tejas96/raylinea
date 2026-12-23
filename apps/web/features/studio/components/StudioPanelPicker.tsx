@@ -86,7 +86,7 @@ function PickerHead(facts: PickerFacts & { readonly close: TranslatedText }) {
 }
 
 /**
- * Which panel? (`T-M05-004`, S19 to S21): one shelf of the company's panels, each in its true shape
+ * Which panel?: one shelf of the company's panels, each in its true shape
  * with how many fit on these roofs; its filter; and one panel's numbers, to read or to fill in. The
  * picker is the foot's one part while it is open: nothing changes until *Use this panel*.
  */

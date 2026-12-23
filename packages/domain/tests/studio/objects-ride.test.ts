@@ -6,7 +6,7 @@ import { historyWithObjectsRiding, objectsRiding } from '../../src/studio/object
 import { box, designOf, roofOf } from './roof-meet-support';
 
 /**
- * A thing rides with its roof (`T-M05-003`, review fix): a roof moved or turned whole takes its
+ * A thing rides with its roof (review fix): a roof moved or turned whole takes its
  * things the same way; a roof deleted takes them with it; a reshaped roof leaves them; a thing on
  * the ground or another roof stays; one Undo brings roof and things back together.
  */

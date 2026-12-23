@@ -1,9 +1,9 @@
 /* Kanban — columns on the page, each a heading and its cards: a card is a grey tile, so a column
-   is no surface of its own (F7-49 — a surface never holds another). StatusChip column headers,
+   is no surface of its own (a surface never holds another). StatusChip column headers,
    count (or n/limit) on the right. Functional density only.
 
    THE PHONE FORM IS ONE COLUMN WITH A STAGE FILTER, AND IT USED TO BE NINE COLUMNS STACKED.
-   M08-10 (P0) / SCR-M08-01. Below `stackBelow` of its OWN width the board renders a FilterChips
+   Below `stackBelow` of its OWN width the board renders a FilterChips
    stage strip with a count per stage, and the one selected column beneath it.
 
    Moving a card is MoveControls, not drag: HTML5 drag fires on neither a keyboard nor a touch
@@ -151,7 +151,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* The tier under the figure it qualifies (F8-01 / F8-07) — persistent words, not a hover. */
+/* The tier under the figure it qualifies — persistent words, not a hover. */
 .hg-kanban-card-provenance {
   margin-top: 6px;
 }
@@ -187,7 +187,7 @@
 
 /* ── board-level states ───────────────────────────────────────────────────── */
 
-/* The board's message is a tile (F7-49): its fill, no shadow and its ground are drawn by the
+/* The board's message is a tile: its fill, no shadow and its ground are drawn by the
    tiles' list (primitives/Ground/Ground.css). */
 .hg-kanban-message {
   border-radius: var(--r-card-functional);

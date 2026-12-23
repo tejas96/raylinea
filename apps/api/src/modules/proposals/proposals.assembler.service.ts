@@ -76,7 +76,7 @@ export function rightsOf(roles: readonly RolePreset[]): ProposalDetail['rights']
 }
 
 /**
- * A proposal as its screens read it (`M06-41`, `M06-50`): ONE assembly feeds the builder, the
+ * A proposal as its screens read it: ONE assembly feeds the builder, the
  * check, the track screen and the document, so no two of them can show different facts. Every
  * figure is domain's; this orders the reads around it.
  */
@@ -88,7 +88,7 @@ export class ProposalsAssembler {
     @Inject(FileDocumentService) private readonly documents: FileDocumentService,
   ) {}
 
-  /** The company's settings and words, in the document's language: the customer's, else the company's (`T-M06-017`). */
+  /** The company's settings and words, in the document's language: the customer's, else the company's. */
   async contextFor(
     tenantId: string,
     preferredLanguage: UiLanguage | null,
@@ -145,7 +145,7 @@ export class ProposalsAssembler {
     });
   }
 
-  /** The checklist over a document — the one Generate runs (`M06-23`). */
+  /** The checklist over a document — the one Generate runs. */
   verdict(context: AssemblyContext, live: LiveDocument, viewerSeesCost: boolean) {
     const { pack } = context;
     return generateVerdict({

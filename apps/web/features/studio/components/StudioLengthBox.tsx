@@ -23,7 +23,7 @@ type Sizing = Extract<RoofStepState, { kind: 'sizing' }>;
 const FOCUS_PER_ROOF = 1_000;
 
 /**
- * The length field (`T-M05-002`, part b): opened by a tap on a length, at the top. A slider first —
+ * The length field: opened by a tap on a length, at the top. A slider first —
  * no keyboard comes up — with − and + either side and the picture's length marked on its track;
  * a small switch beside the value turns it into a box to type, and the pick follows the person to
  * every device. On a desktop a digit typed while the slider has focus switches to the box by

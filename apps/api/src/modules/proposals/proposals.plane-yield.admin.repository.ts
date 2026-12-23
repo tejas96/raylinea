@@ -5,7 +5,7 @@ import { ADMIN_DB } from '../../common/db/admin.token';
 import type { KeptPlane } from './proposals.plane-yield.reference.repository';
 
 /**
- * Keeps what the energy source answered for one plane of a point (`T-M05-004`): global reference
+ * Keeps what the energy source answered for one plane of a point: global reference
  * data the runtime role may only read, so the server's own fill writes it on the admin path. A plane
  * answered twice at once keeps the first answer.
  */

@@ -12,13 +12,13 @@ import { CoverBeforePrice } from './ProposalCover.story';
 import { PageAsPrinted } from './ProposalPages.story';
 
 /**
- * The proposal document's pages (`M06-51`): each drawn at its A4 design size from the blocks' paper
+ * The proposal document's pages: each drawn at its A4 design size from the blocks' paper
  * reading and scaled whole to the width it is given. Paper is light in every scheme; a page counts
  * itself among the pages that print; a fact that is absent leaves its part out.
  */
 const en = await createTranslator('en');
 const words = pageWordsOf(en.t, SNAPSHOT);
-/** The platform's default terms, whose validity the server states as a fact (`M06-15`). */
+/** The platform's default terms, whose validity the server states as a fact. */
 const DEFAULT_TERMS = documentDefaults(en.t).terms;
 const withDefaultTerms = pageWordsOf(en.t, {
   ...SNAPSHOT,

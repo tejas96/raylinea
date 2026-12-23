@@ -28,7 +28,7 @@ import { useProposalMoves } from '../shared/use-proposal-moves';
 import '../shared/proposals.css';
 
 /**
- * The proposals list on the web (`SCR-M06-19`, `M06-48`): a rep or the owner came to find one
+ * The proposals list on the web: a rep or the owner came to find one
  * proposal and see where each stands, or to start one — *New proposal* asks who it is for first,
  * and a row's copy starts the same proposal for another lead. Long names and long Hindi could
  * crowd a row: below the table's room each proposal is a card. What is read, filtered and started
@@ -45,7 +45,7 @@ export function ProposalListScreen() {
     toSiteDetails: (designId) => router.push(designSitePath(designId, true)),
   });
   const [room, width] = useOwnWidth<HTMLDivElement>();
-  /* A person offered neither Leads nor Proposals meets the page that does not exist (`F7-48`). */
+  /* A person offered neither Leads nor Proposals meets the page that does not exist. */
   if (!screen.allowed) notFound();
   const wide = width !== null && width >= PROPOSALS_TABLE_FROM;
   const page = proposalListPageWords(t, formats, {

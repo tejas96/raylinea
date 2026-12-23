@@ -3,7 +3,7 @@ import type { GroundPoint } from './ground';
 import { cornerAfter, cornerBefore } from './roof-shape';
 
 /**
- * What a corner snaps to while drawn or dragged (`T-M05-002`, parts b and e): the design's other
+ * What a corner snaps to while drawn or dragged: the design's other
  * roofs — their corners, the middles of their walls and their walls' lines right across the map —
  * and the magnet's holds — square or parallel to the roof's long side (or, for a roof's first side,
  * to the roof beside it), level with an earlier corner — each with the guide line it is held on.
@@ -45,7 +45,7 @@ export function snapReachM(metresPerPixel: number, touch: boolean): number {
 }
 
 /**
- * Whether the magnet is on (`T-M05-002`, part b): one switch, on until a person turns it off, and
+ * Whether the magnet is on: one switch, on until a person turns it off, and
  * off for a moment while Alt is held on a desktop. The account still holds the helpers a person
  * turned off (`studioHelpersOff`, the shape older studios wrote): any one off is the magnet off.
  */

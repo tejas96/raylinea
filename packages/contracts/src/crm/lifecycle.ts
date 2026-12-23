@@ -16,28 +16,28 @@ import { disqualifyReasonSchema, lostReasonSchema } from './vocabulary';
 const c = initContract();
 
 /*
- * The R9 acts (`M02-49`…`M02-56`) and Mark qualified (`M02-45`): each its own route, so each body
+ * The R9 acts and Mark qualified: each its own route, so each body
  * is one plain object. A move the machine does not allow from where the lead stands is refused
- * with domain's reason (`F4-16`); stage and state stay two fields, and no parking state moves the
- * stage. Mark lost (`M07-63`) is one of them, with its seven reasons and a postponed loss's date.
+ * with domain's reason; stage and state stay two fields, and no parking state moves the
+ * stage. Mark lost is one of them, with its seven reasons and a postponed loss's date.
  */
 
-/** Every act carries when the person did it (`F4-19`). */
+/** Every act carries when the person did it. */
 export const leadActSchema = z.object({ capturedAt: capturedAtSchema }).strict();
 export type LeadAct = z.infer<typeof leadActSchema>;
 
-/** Snooze (`M02-51`): the wake date is mandatory; the lead wakes at 09:00 tenant time that day. */
+/** Snooze: the wake date is mandatory; the lead wakes at 09:00 tenant time that day. */
 export const snoozeLeadSchema = leadActSchema.extend({ wakeOn: calendarDateSchema }).strict();
 export type SnoozeLead = z.infer<typeof snoozeLeadSchema>;
 
-/** Disqualify (`M02-42`, `M02-53`): one of the six reasons, mandatory. `wrong_number` stops every dial. */
+/** Disqualify: one of the six reasons, mandatory. `wrong_number` stops every dial. */
 export const disqualifyLeadSchema = leadActSchema
   .extend({ reason: disqualifyReasonSchema })
   .strict();
 export type DisqualifyLead = z.infer<typeof disqualifyLeadSchema>;
 
 /**
- * Mark lost (`M07-63`, `M02-54`): one of the seven reasons, mandatory. *Postponed* carries the day
+ * Mark lost: one of the seven reasons, mandatory. *Postponed* carries the day
  * the lead comes back at 09:00 tenant time; *not interested* holds calls back for six months.
  */
 export const markLostSchema = leadActSchema

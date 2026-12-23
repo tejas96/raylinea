@@ -6,7 +6,7 @@ import { errorEnvelope, unauthenticatedEnvelope } from './error';
 
 const c = initContract();
 
-/** How the customer pays the company (`SCR-M11-04`): its UPI ID and bank, or what is missing. */
+/** How the customer pays the company: its UPI ID and bank, or what is missing. */
 export const payToSchema = z.object({
   upiId: z.string().nullable(),
   payee: z.string(),
@@ -24,7 +24,7 @@ export const payToSchema = z.object({
 export type PayTo = z.infer<typeof payToSchema>;
 
 /**
- * How customers pay the company (`SCR-M11-04`): its own UPI ID and the name a UPI app shows. The
+ * How customers pay the company: its own UPI ID and the name a UPI app shows. The
  * bank account is the business profile's and is only shown here. Spread into
  * `tenantSettingsContract`, so each route keeps its key, path and operation id there.
  */
@@ -36,7 +36,7 @@ export const collectionsSettingsSchema = z.object({
   testUri: z.string().nullable(),
   /** Only the owner changes where the money goes. */
   canEdit: z.boolean(),
-  /** The market pack's modes a payment may be recorded as (`M11-35`). */
+  /** The market pack's modes a payment may be recorded as. */
   modes: z.array(z.string()),
   lastSaved: settingsChangedSchema.nullable(),
 });

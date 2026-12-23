@@ -67,7 +67,7 @@ export interface TextProps {
   live?: boolean;
   /**
    * Keep the words on ONE line, cut with an ellipsis at the end — for a NAME a bar has one line
-   * for, like the company's in the phone's top bar (`SCR-SHELL-01`). Never translated copy: a
+   * for, like the company's in the phone's top bar. Never translated copy: a
    * translation that fits in English clips in Hindi and Marathi.
    * Web: `white-space: nowrap` with `text-overflow: ellipsis`. Native: `numberOfLines={1}`.
    */

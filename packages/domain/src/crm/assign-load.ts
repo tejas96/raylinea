@@ -2,8 +2,8 @@ import { isOverdue, type TaskDue } from '../tasks/overdue';
 import type { LeadLifecycleState, LeadStage } from './vocabulary';
 
 /**
- * The load the assign picker shows beside each face (`M02-28`), and the open count each assignment
- * records (`M02-30`): what "open" and "overdue" mean, once, for the picker, the trail and the counts
+ * The load the assign picker shows beside each face, and the open count each assignment
+ * records: what "open" and "overdue" mean, once, for the picker, the trail and the counts
  * the api reads in SQL.
  */
 
@@ -21,7 +21,7 @@ export interface LoadTask extends TaskDue {
 
 /**
  * An open lead is owned and being worked: no R9 state — not parked, not closed — and not `won`, the
- * one stage that has left the funnel for a project (`M02-57`).
+ * one stage that has left the funnel for a project.
  */
 export function isOpenLead(lead: LoadLead): boolean {
   return lead.ownerId !== null && lead.state === null && lead.stage !== 'won';

@@ -8,7 +8,7 @@ import { ItemFormFoot } from './ItemFormFoot.native';
 const PANEL_ABOVE = 720;
 
 /**
- * The add sheet on the phone (`SCR-M01-16`, the 375 frames): a full-height modal sheet over the
+ * The add sheet on the phone (the 375 frames): a full-height modal sheet over the
  * page that opened it, its handle and no close button; the body scrolls under the head and over
  * the foot. The discard confirm rises over it.
  */

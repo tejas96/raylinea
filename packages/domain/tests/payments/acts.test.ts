@@ -28,7 +28,7 @@ describe('refusalToRecord — when money that arrived is not recorded', () => {
   });
 });
 
-describe('refusalToReverse — a payment, once, with its reason (M11-46)', () => {
+describe('refusalToReverse — a payment, once, with its reason', () => {
   it.each([
     ['a payment with a reason', 'payment', false, 'Wrong project', null],
     ['a reversal', 'reversal', false, 'again', 'not_a_payment'],
@@ -40,7 +40,7 @@ describe('refusalToReverse — a payment, once, with its reason (M11-46)', () =>
   });
 });
 
-describe('refusalToWaive — terminal, with a reason, while money is owed (M11-49)', () => {
+describe('refusalToWaive — terminal, with a reason, while money is owed', () => {
   it.each([
     ['a due part', 'due', 'Customer discount', null],
     ['a part paid in part', 'part_received', 'Settled', null],
@@ -53,7 +53,7 @@ describe('refusalToWaive — terminal, with a reason, while money is owed (M11-4
   });
 });
 
-describe('amountAgainstLeft — what the record sheet says while the amount is typed (M11-36)', () => {
+describe('amountAgainstLeft — what the record sheet says while the amount is typed', () => {
   it.each([
     ['exactly what is left', 50_000, '50000.00', 'matches'],
     ['a paisa under', 49_999.99, '50000.00', 'less'],

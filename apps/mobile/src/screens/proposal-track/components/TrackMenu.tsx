@@ -9,7 +9,7 @@ import { type FocusAfter, Menu, ProposalWithdrawSheet } from '@raylinea/ui';
 import { useProposalFormats } from '../../shared/use-proposal-formats';
 
 /**
- * The track screen's ⋯ in its bar (`M06-58`, `T-M06-031`): withdrawing the proposal, for who may
+ * The track screen's ⋯ in its bar: withdrawing the proposal, for who may
  * share it, while it is live and its deal is not won. The sheet says what the customer's link will
  * then show; nothing is deleted.
  */

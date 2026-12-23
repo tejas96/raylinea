@@ -9,7 +9,7 @@ import {
 } from './steel-maker-input';
 
 /**
- * What stands under a pergola (`T-M05-005`): a stair room or a tank keeps the pergola's free height
+ * What stands under a pergola: a stair room or a tank keeps the pergola's free height
  * over it (`walkUnderFreeOf`), or the pergola steps up there; and the rain, led by a gutter along its
  * low edge to a down-pipe on its first front post, where the frame says so.
  */

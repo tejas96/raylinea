@@ -1,7 +1,7 @@
 /* The change under a StatCard's figure (web) — TWO FACTS, never conflated.
 
    `dir` is WHICH WAY the figure moved, carried by the arrow glyph. `sentiment` is WHETHER THAT IS
-   GOOD NEWS, carried by the tint AND by a word, because F7-12 forbids a good/bad reading resting on
+   GOOD NEWS, carried by the tint AND by a word, because the rule forbids a good/bad reading resting on
    colour alone. Neutral makes no claim, which is why it is the default.
 
    A named gap suppresses the whole chip: a delta of an absent value is arithmetic on nothing. */

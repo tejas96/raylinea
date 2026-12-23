@@ -9,8 +9,8 @@ import {
 import { type PriceBookDraft, usePriceBookDraft } from './use-price-book-draft';
 
 /**
- * The Rates panel (`SCR-M01-15`, `M01-48`) as both screens draw it, assembled once (Law 11,
- * `F7-30`): the price book's version in force, the versions read-only, and a new version written
+ * The Rates panel as both screens draw it, assembled once:
+ * the price book's version in force, the versions read-only, and a new version written
  * whole.
  */
 export interface CatalogRates {

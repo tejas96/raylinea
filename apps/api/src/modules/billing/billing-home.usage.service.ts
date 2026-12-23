@@ -7,7 +7,7 @@ import { UsageService } from './usage.service';
 
 type Meter = BillingHome['usage'][number];
 
-/** At most this many meters show on the home: the two nearest a limit (`SCR-M12-02`, D10). */
+/** At most this many meters show on the home: the two nearest a limit. */
 const METERS_SHOWN = 2;
 
 /**

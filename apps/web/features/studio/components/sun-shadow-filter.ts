@@ -2,7 +2,7 @@ import { SCENE_DETAIL_LOOK } from '@raylinea/domain';
 import { MeshDepthMaterial, type MeshDepthMaterialParameters, ShaderChunk } from 'three';
 
 /**
- * The sun's soft shadow edge, read by hand (`T-M05-002`, S2.3). three.js's own soft shadows (PCF)
+ * The sun's soft shadow edge, read by hand (S2.3). three.js's own soft shadows (PCF)
  * test depth in the GPU's comparison sampler, which reads every point as shaded in the iOS web
  * view; its variance shadows blur depth, so a tree's leaves cast specks and a wider blur loses
  * the crown. The plain depth map reads right everywhere: this reads every map pixel this near the

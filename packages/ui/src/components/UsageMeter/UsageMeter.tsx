@@ -20,8 +20,8 @@ interface WebUsageMeterProps extends UsageMeterProps {
 }
 
 /**
- * A billing meter for `SCR-M12-04` Usage — the same numbers the product enforces and bills from,
- * with no smoothing (`BM-27`). Deliberately NOT a richer `ProgressBar`.
+ * A billing meter for the Usage screen — the same numbers the product enforces and bills from,
+ * with no smoothing. Deliberately NOT a richer `ProgressBar`.
  *
  * THREE RULES RUN BEFORE ANY BILLING LOGIC: no figure without a resolved value, no denominator
  * without a rate, and an error shows no numbers. `error` and `unavailable` are tested BEFORE the
@@ -29,7 +29,7 @@ interface WebUsageMeterProps extends UsageMeterProps {
  * it they were unreachable without a dummy `value={0}`, the exact figure this component refuses to
  * print.
  *
- * NO SCARY METERS (`M12-36`). It reports and never alarms: 80% is amber, overage is info-blue
+ * NO SCARY METERS. It reports and never alarms: 80% is amber, overage is info-blue
  * because it is expected billable behaviour rather than a fault, and a paused meter goes grey with
  * the severity in words.
  */
@@ -112,7 +112,7 @@ export function UsageMeter({
     );
   }
 
-  /* Period, tier and bundle are the three things BM-27 requires beside the number, and they render
+  /* Period, tier and bundle are the three things the rule requires beside the number, and they render
      as one persistent line rather than three loose spans. */
   const prov = (
     <Provenance tier={provenance} standing={standing} source={period} note={bundleName} size={12} />

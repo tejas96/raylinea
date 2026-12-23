@@ -10,7 +10,7 @@ import { drawnKeyOf, edgeSegments, flatFootprintOf, mergedFills } from './object
 import { ThingMarks } from './StudioObjectMarks';
 
 /**
- * The things in the top view (`T-M05-003`; owner 2026-12-05: "a 2D view like Reslink's, no 3D
+ * The things in the top view (owner 2026-12-05: "a 2D view like Reslink's, no 3D
  * thing in it"; owner 2026-12-09: one shape per thing, its edge in its family's colour): each lies
  * flat on the picture as its footprint, as every roof does there — a round thing and a tree a
  * circle, every other thing a rectangle at its turn, a neighbour its own outline — on the same see-

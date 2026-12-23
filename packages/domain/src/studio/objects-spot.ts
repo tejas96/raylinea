@@ -4,7 +4,7 @@ import { pointInside } from './roof-shape';
 import { facePlane, onFace, overFace, type Sight, sightAt } from './roof-sight';
 
 /**
- * Where a thing stands (`T-M05-003`, frame 7): on what is under it — a flat roof's top, a sloped
+ * Where a thing stands (frame 7): on what is under it — a flat roof's top, a sloped
  * face or the ground. A tap's line of sight meets the nearest of them; a thing's foot is read at
  * its place on the roof it stands on, so a roof raised raises it.
  */

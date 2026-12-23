@@ -12,7 +12,7 @@ export const ROUND_FLAT_M = 0.05;
 import { between, distanceToSegment, ROOF_CORNERS_MIN } from './roof-shape';
 
 /**
- * A round side (`T-M05-002`, the pencil plan's 4.4): the person taps along a curve and closes the
+ * A round side (the pencil plan's 4.4): the person taps along a curve and closes the
  * roof as before; where five taps in a row or more lie on one circle the line after the close
  * offers Round, and nothing is made round by itself. A round side is one thing: one length, one
  * handle at its middle (more round, less round; pulled flat it is a straight side), one wall and

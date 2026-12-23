@@ -68,7 +68,7 @@ const BATTERY = {
 const MICRO_INVERTER = { kind: 'micro_inverter', ratedAcW: 400, warrantyYears: 25 } as const;
 const OPTIMISER = { kind: 'optimiser', ratedInputW: 440 } as const;
 
-describe('parseCatalogSpec — the envelope every catalog item carries (MS4-13, MS4-23, M01-45)', () => {
+describe('parseCatalogSpec — the envelope every catalog item carries', () => {
   it.each([PANEL, INVERTER, BATTERY, MICRO_INVERTER, OPTIMISER])(
     'a datasheet-true $kind parses to itself',
     (spec) => {
@@ -136,7 +136,7 @@ describe('parseCatalogSpec — the envelope every catalog item carries (MS4-13, 
   });
 });
 
-describe('the panel gates hold at their edges (MS4-13)', () => {
+describe('the panel gates hold at their edges', () => {
   it.each([
     [{ lengthMm: 1135 }, []],
     [{ lengthMm: 1133 }, ['lengthMm']],
@@ -156,7 +156,7 @@ describe('the panel gates hold at their edges (MS4-13)', () => {
   });
 });
 
-describe('the inverter gates hold at their edges (MS4-23)', () => {
+describe('the inverter gates hold at their edges', () => {
   it.each([
     [{ phases: 1 }, []],
     [{ phases: 2 }, ['phases']],

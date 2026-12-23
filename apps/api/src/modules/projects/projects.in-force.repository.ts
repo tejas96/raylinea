@@ -21,7 +21,7 @@ import { projectScopeWhere } from './projects.scope.repository';
 import { markSignedProposalPutInForce } from './projects.won-basis.repository';
 
 /**
- * *Put version N in force* (`M08-50`, `M11-14`): the lead's owner or the project's manager records
+ * *Put version N in force*: the lead's owner or the project's manager records
  * that the customer agreed. The project then runs on that version — its value and its plan — every
  * receipt stays where it is, and the earlier schedule's unpaid parts keep their rows, marked.
  */
@@ -78,7 +78,7 @@ export function putVersionInForce(context: ActContext, version: number) {
 }
 
 /**
- * The schedule as the version in force leaves it (`M11-14`): the unpaid parts replaced — marked with
+ * The schedule as the version in force leaves it: the unpaid parts replaced — marked with
  * who put the version in force and the version they belonged to — kept parts re-amounted, and the
  * new parts after every position any part holds.
  */

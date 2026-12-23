@@ -25,7 +25,7 @@ import {
 import { type LockedProject, standingOfLocked } from './projects.lock.repository';
 
 /*
- * The papers and the ticks (`M08-30`…`M08-45`, rulings 2026-11-10): checklist rows, files on the
+ * The papers and the ticks (rulings 2026-11-10): checklist rows, files on the
  * project and install steps. A document or a tick that proves a stage moves it in the same write.
  */
 
@@ -259,7 +259,7 @@ function stepOf(locked: LockedProject, step: string) {
   );
 }
 
-/** A tick, named for the ticker (`M08-42`); the first and the last move the project. */
+/** A tick, named for the ticker; the first and the last move the project. */
 export function tickStep(context: ActContext, step: string, doneBy: string | null) {
   return async (tx: DbTransaction, locked: LockedProject): Promise<StepOutcome> => {
     if (isClosedStage(locked.stage)) return refusedWith('project_closed');

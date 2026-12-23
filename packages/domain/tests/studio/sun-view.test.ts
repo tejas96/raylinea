@@ -3,7 +3,7 @@ import { type SunViewAsk, sunViewOf } from '../../src/studio/sun-view';
 import { VIEW_TILT_MAX } from '../../src/studio/view-moves';
 
 /**
- * The sun's view (`T-M05-002`, the audit's A7 and B6): the house is the subject — the camera
+ * The sun's view (the audit's A7 and B6): the house is the subject — the camera
  * stands no farther than the roofs' own frame needs, the picture reaches the foot of the view,
  * and the day's path arches over the roofs in the sky, its noon inside the top of the view and
  * its ends out past the roofs.

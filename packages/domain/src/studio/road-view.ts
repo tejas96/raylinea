@@ -2,7 +2,7 @@ import { type GroundBox, type GroundPoint, ringBox } from './ground';
 import type { RoadPhoto, RoadSide } from './road-sides';
 
 /**
- * The road view (`T-M05-002`, part i): the map provider's street photo of the house, with the
+ * The road view: the map provider's street photo of the house, with the
  * design drawn on it. This file holds what the view is — closed, beside the design, or big. Which
  * photo stands for each side of the house is `road-sides.ts`'s. It asks nothing of the provider:
  * the screen does, and tells the answers here.

@@ -25,7 +25,7 @@ import { ProjectsDetailReadRepository } from './projects.detail-read.repository'
 import { ProjectsPeopleRepository } from './projects.people.repository';
 
 /**
- * The projects' reads (`SCR-M08-01`…`SCR-M08-06`): the board, the closed list, one project, what
+ * The projects' reads: the board, the closed list, one project, what
  * handover checks, the pickers' people and the installer's jobs. Every read is the reader's scope
  * of their company; a project outside it answers 404.
  */
@@ -65,8 +65,8 @@ export class ProjectsService {
   }
 
   /**
-   * What handover checks (`M08-32`) and the message it hands over, in the customer's own language
-   * (`F3-06`) — the documents named by the pack's labels in that language.
+   * What handover checks and the message it hands over, in the customer's own language
+   * — the documents named by the pack's labels in that language.
    */
   async handoverPreview(reader: ProjectReader, projectId: string): Promise<HandoverPreview> {
     const formats = await this.formatsOf(reader);
@@ -119,14 +119,14 @@ export class ProjectsService {
 }
 
 /**
- * When the evening-before crew message goes (`F5-68`): the market's hour inside its window. No
- * company narrows either yet — no setting exists — so the pack's own stand (`F1-17`).
+ * When the evening-before crew message goes: the market's hour inside its window. No
+ * company narrows either yet — no setting exists — so the pack's own stand.
  */
 export function crewRulesOf(pack: Pick<MarketPack, 'callingRules'>): CrewMessageRules {
   return { rules: pack.callingRules, tenantWindow: null, tenantSendHour: null };
 }
 
-/** The customer's own language where the platform speaks it, else the source language (`F3-06`). */
+/** The customer's own language where the platform speaks it, else the source language. */
 function languageOf(preferred: string | null): UiLanguage {
   return UI_LANGUAGES.find((language) => language === preferred) ?? 'en';
 }

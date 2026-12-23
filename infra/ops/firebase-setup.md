@@ -20,9 +20,9 @@ required for init. The sign-in that will use Firebase is planned in
 2. **Server-side sends in production**: the service-account key goes into
    `FCM_SERVICE_ACCOUNT_JSON_BASE64` in the host's secret store.
 3. **Crashlytics SDK** (`@react-native-firebase/crashlytics`) — add with the first real
-   release build (docs/engineering/03 §18).
+   release build.
 
-## Google sign-in clients (`M01-02`)
+## Google sign-in clients
 
 The OAuth clients live in the Google Auth Platform of each Google Cloud project. Where each id is set:
 

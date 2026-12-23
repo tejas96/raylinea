@@ -4,7 +4,7 @@ import { useEffect, useInsertionEffect, useRef } from 'react';
 export const ROW_OPENS = 'data-row-opens';
 
 /**
- * All steel by keys alone (`F7-28`): one Enter on a row opens its numbers. A press of a pointer on the
+ * All steel by keys alone: one Enter on a row opens its numbers. A press of a pointer on the
  * row lights it on the roof, and its arrow opens the numbers; a key's press goes straight on to them,
  * the keyboard path All steel → a row → its numbers.
  */

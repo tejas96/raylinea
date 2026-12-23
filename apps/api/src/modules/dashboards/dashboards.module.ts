@@ -12,7 +12,7 @@ import { DashboardsSummaryService } from './dashboards.summary.service';
 import { DashboardsTargetRepository } from './dashboards.target.repository';
 
 /**
- * Dashboards (`M13`): the owner dashboard and its company target, and the monthly summary written
+ * Dashboards: the owner dashboard and its company target, and the monthly summary written
  * on the first of each month. Read-only over every other module's tables; the target and the
  * summary's claim are its own.
  */

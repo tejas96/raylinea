@@ -24,11 +24,11 @@ import { underPill } from '../shell/styles';
 import { QuickAddDuplicateSheet } from './components/QuickAddDuplicateSheet';
 import { useQuickAddMoves } from './hooks/use-quick-add-moves';
 
-/** A referral opens quick add naming the referring lead (`M02-16`): `raylinea://add-lead?referredBy=…`. */
+/** A referral opens quick add naming the referring lead: `raylinea://add-lead?referredBy=…`. */
 type Props = StaticScreenProps<{ referredBy?: string } | undefined>;
 
 /**
- * Quick add on the phone (`SCR-M02-01`, `M02-06`): the pill's add action opens the four fields as a
+ * Quick add on the phone: the pill's add action opens the four fields as a
  * sheet over the leads page, lifted over the keyboard so Save stays in reach, with the duplicate
  * sheet above it. Closing it goes back to where the action was pressed; a saved capture closes the
  * sheet and leaves its toast over the leads page, where the add action opens a fresh one in place.

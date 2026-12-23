@@ -11,7 +11,7 @@ import { DoorFrame } from '../DoorFrame/DoorFrame';
 import { InviteForm } from '../InviteForm/InviteForm';
 import type { SetupInviteAfterStep, SetupInviteTeamProps } from './SetupInviteTeam.types';
 
-/* The board's `stepCircle`: each step's mark in a 44 circle (`SCR-M01-07` d-default). */
+/* The board's `stepCircle`: each step's mark in a 44 circle. */
 const STEP_CIRCLE = 44;
 
 /**

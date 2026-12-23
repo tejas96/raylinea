@@ -2,7 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { ReactNode } from 'react';
 
 /**
- * One section of a settings page at desktop width (`SCR-SHELL-01`, *More: the settings list*): a
+ * One section of a settings page at desktop width (*More: the settings list*): a
  * card holding a title row and rows of label and control, split by hairlines, the page one column
  * of these at most 760 px wide. The phone lays a settings page out on the open page instead.
  */
@@ -16,7 +16,7 @@ export interface SettingsSectionProps {
 }
 
 /**
- * The settings page's raised white card (`SCR-SHELL-01`): a page ground over the page, its look
+ * The settings page's raised white card: a page ground over the page, its look
  * drawn here once — `SettingsSection` stands on it, and so does the phone's account card.
  */
 export interface SettingsCardProps {

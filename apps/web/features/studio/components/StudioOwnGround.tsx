@@ -6,7 +6,7 @@ import { useGroundTinted } from './ground-tint';
 import type { RoofTopPicture } from './photo-reader';
 
 /**
- * Your photo or drone map on the ground (`T-M05-002d`, board 2.1, 3.1, 5.2): its pieces drawn on one
+ * Your photo or drone map on the ground: its pieces drawn on one
  * canvas at their own pixels, each where its box says, and laid where the document lays it — its
  * origin at `at`, turned clockwise from north, a unit `metresPerUnit` metres. It lies under the model
  * in 3D, as the sky picture does, and holds its own light.

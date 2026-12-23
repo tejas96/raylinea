@@ -56,7 +56,7 @@ export function DataTableStacked<Row>({
           />
         ))}
       </View>
-      {/* THE TOTAL ON THE PHONE — it must not stack away (F7-31). */}
+      {/* THE TOTAL ON THE PHONE — it must not stack away. */}
       {table.totalRow === undefined ? null : (
         <View style={styles.totalFoot}>
           <TotalBlock

@@ -19,7 +19,7 @@ import {
 } from './projects-origin';
 
 /**
- * The installer's job home (`SCR-M08-05`) through the real client: the jobs their crew is on, and
+ * The installer's job home through the real client: the jobs their crew is on, and
  * the one on screen — the one chosen while it is still theirs, else the first.
  */
 

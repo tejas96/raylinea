@@ -72,7 +72,7 @@ const NO_SHIFT: MiddleShift = { across: 0, down: 0 };
 
 /**
  * How far to move the camera's target so the new roof shows whole in the free part of the screen,
- * by the smallest move (`T-M05-002`, A10): nothing where it shows already; `null` where it cannot fit
+ * by the smallest move: nothing where it shows already; `null` where it cannot fit
  * at this zoom, and the view must go out to frame it, and where a part of it lies behind the camera. `ahead`: the view's middle still gliding as a
  * sheet slides in — the box is judged where it will stand, so the camera never moves for room the
  * glide gives anyway.

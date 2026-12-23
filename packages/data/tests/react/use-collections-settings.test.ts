@@ -7,7 +7,7 @@ import { refusal } from './origin-wire';
 import { answerNext, mountedOver, NO_MONEY_DUE, origin, readsOf, settle } from './payments-origin';
 
 /**
- * How customers pay you (`SCR-M11-04`) through the real client: only a person whose presets open
+ * How customers pay you through the real client: only a person whose presets open
  * the row reads it, and a UPI ID the api refuses is said at the field.
  */
 

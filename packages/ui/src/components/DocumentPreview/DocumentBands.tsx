@@ -39,7 +39,7 @@ export function DocumentItemsBand({ doc }: { doc: ResolvedDocument }) {
   );
 }
 
-/** `SCR-M01-19`'s included-sections list: what the template prints, in order. */
+/** The included-sections list: what the template prints, in order. */
 export function DocumentSectionsBand({ doc }: { doc: ResolvedDocument }) {
   return (
     <div>
@@ -60,7 +60,7 @@ export function DocumentSectionsBand({ doc }: { doc: ResolvedDocument }) {
   );
 }
 
-/** `SCR-M01-20`'s tranche schedule, as the customer will see it. */
+/** The tranche schedule, as the customer will see it. */
 export function DocumentTranchesBand({ doc }: { doc: ResolvedDocument }) {
   return (
     <div>

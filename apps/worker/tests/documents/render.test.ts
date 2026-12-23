@@ -5,7 +5,7 @@ import { PRINT_READY_ATTRIBUTE, PRINT_REFUSED_ATTRIBUTE } from '@raylinea/contra
 import { describe, expect, it } from 'vitest';
 import { createDocumentRenderActivities } from '../../src/modules/documents/documents.activities';
 
-/** `F3-15`: a Hindi document is printed in a Devanagari face, never as empty boxes. */
+/** A Hindi document is printed in a Devanagari face, never as empty boxes. */
 const HINDI_PAGE = `<!doctype html><html lang="hi"><head><meta charset="utf-8">
 <style>body { font-family: 'Noto Sans', 'Noto Sans Devanagari', sans-serif; }</style></head>
 <body><h1>कर इनवॉइस</h1><p>क्षेत्र · श्री · द्वितीय</p></body></html>`;
@@ -114,7 +114,7 @@ describe('the document renderer', () => {
 /** Far inside the renderer's own 45-second wait: a refused page must not be waited out. */
 const FAILS_AT_ONCE_MS = 10_000;
 
-describe('a print page that cannot print fails the render at once (F5-39)', () => {
+describe('a print page that cannot print fails the render at once', () => {
   it.each([
     [
       'a page that marks its read refused',

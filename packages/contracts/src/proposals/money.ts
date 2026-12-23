@@ -14,12 +14,12 @@ import { energySourceSchema } from './field-set';
 import { areaGrainSchema, incentiveReceiverSchema } from './vocabulary';
 
 /*
- * The proposal's computed value set on the wire (`M06-34`, `M06-35`, `M06-41`, `F5-38`): what the
+ * The proposal's computed value set on the wire: what the
  * server worked out once, as the builder, the document, the customer's link and Mark won all print
- * it. A device renders these figures; it never recomputes one (`F4-04`).
+ * it. A device renders these figures; it never recomputes one.
  */
 
-/** Whether a computed figure is still current (`F8-13`), as domain's `Freshness` names its states. */
+/** Whether a computed figure is still current, as domain's `Freshness` names its states. */
 const FRESHNESS_KINDS = [
   'current',
   'stale',
@@ -28,7 +28,7 @@ const FRESHNESS_KINDS = [
 ] as const satisfies readonly Freshness['kind'][];
 
 /**
- * A money figure with everything that renders beside it (`F8-01`, `F8-12`): its tier, its standing
+ * A money figure with everything that renders beside it: its tier, its standing
  * and whether it is still current. `freshness` is `null` for a version's frozen record.
  */
 export const moneyFigureSchema = z.object({
@@ -39,7 +39,7 @@ export const moneyFigureSchema = z.object({
 });
 export type MoneyFigure = z.infer<typeof moneyFigureSchema>;
 
-/** What a projection rests on (`F8-23`): only what was assumed is present. */
+/** What a projection rests on: only what was assumed is present. */
 export const projectionAssumptionsSchema = z.object({
   horizonYears: z.number().positive(),
   escalationPercent: percentSchema.optional(),
@@ -49,7 +49,7 @@ export const projectionAssumptionsSchema = z.object({
 });
 export type ProjectionAssumptionsWire = z.infer<typeof projectionAssumptionsSchema>;
 
-/** One line of the payable equation as the card prints it (`M06-35`); the words are the server's. */
+/** One line of the payable equation as the card prints it; the words are the server's. */
 const equationLineSchema = z.object({
   key: z.string(),
   label: z.string(),
@@ -75,9 +75,9 @@ const moneyShape = {
   /** What the customer pays before tax, after the discount — below zero while the discount is past the price. */
   preTax: amountSchema,
   discount: nonNegativeAmountSchema,
-  /** Worked out on what the customer pays: zero, never below, once a discount is past the price (`M06-36`). */
+  /** Worked out on what the customer pays: zero, never below, once a discount is past the price. */
   taxAmount: nonNegativeAmountSchema,
-  /** What the customer pays the company — negative is stated, never hidden (`M06-35`). */
+  /** What the customer pays the company — negative is stated, never hidden. */
   payable: moneyFigureSchema,
   payableAtOrBelowZero: z.boolean(),
   /** Whether the market offers this deal an incentive at all — where step 3 shows its switch. */
@@ -87,12 +87,12 @@ const moneyShape = {
     .nullable(),
   /** What the system costs the customer once the incentive reaches them. */
   netCost: moneyFigureSchema,
-  /** The payable for each kW — a check on a typed price, never printed (`T-M06-005`). */
+  /** The payable for each kW — a check on a typed price, never printed. */
   perKw: moneyFigureSchema.nullable(),
   /** The payment plan's amounts; `null` until its shares add up and the payable is above zero. */
   tranches: z.array(proposalTrancheSchema).nullable(),
   /**
-   * The margin on the pre-tax amount (`M06-37`): present only for a reader who may see cost and
+   * The margin on the pre-tax amount: present only for a reader who may see cost and
    * only once our cost is typed. `belowCost` says the price loses money.
    */
   margin: z
@@ -109,7 +109,7 @@ export interface ProposalMoneySchema extends z.ZodObject<typeof moneyShape> {}
 export const proposalMoneySchema: ProposalMoneySchema = z.object(moneyShape);
 export type ProposalMoneyWire = z.infer<typeof proposalMoneySchema>;
 
-/** The system's generation as a document states it, with the source that fed it (`F8-08`). */
+/** The system's generation as a document states it, with the source that fed it. */
 export const proposalGenerationSchema = z.object({
   monthlyKwh: z.array(z.number().nonnegative()).length(MONTHS_PER_YEAR),
   yearlyKwh: z.number().nonnegative(),
@@ -122,12 +122,12 @@ export const proposalGenerationSchema = z.object({
   source: energySourceSchema.nullable(),
   grain: areaGrainSchema.nullable(),
   tier: provenanceTierSchema,
-  /** The person's figures were typed at another size (`T-M06-033`): the step offers Reset. */
+  /** The person's figures were typed at another size: the step offers Reset. */
   capacityChangedSinceEdit: z.boolean(),
 });
 export type ProposalGeneration = z.infer<typeof proposalGenerationSchema>;
 
-/** What the system saves (`M06-11`): a projection, travelling with what it assumes (`F8-23`). */
+/** What the system saves: a projection, travelling with what it assumes. */
 export const proposalSavingsSchema = z.object({
   yearly: moneyFigureSchema,
   monthly: moneyFigureSchema,
@@ -141,7 +141,7 @@ export const proposalSavingsSchema = z.object({
 });
 export type ProposalSavingsWire = z.infer<typeof proposalSavingsSchema>;
 
-/** The EMI example (`M06-40`): a projection of a typed price, never a loan offer. */
+/** The EMI example: a projection of a typed price, never a loan offer. */
 export const proposalEmiSchema = z.object({
   monthly: moneyFigureSchema,
   months: z.number().int().positive(),

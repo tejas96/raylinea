@@ -12,7 +12,7 @@ import { TeamConfirmLines } from './TeamConfirmLines.native';
 import { TeamConfirmReassign } from './TeamConfirmReassign.native';
 
 /**
- * The confirm a Team act opens (`SCR-M01-12`): a decision, so a sheet at 375 and a centred modal at
+ * The confirm a Team act opens: a decision, so a sheet at 375 and a centred modal at
  * 1536, neither dismissible nor closable but by its own two buttons. On the phone the caller sends
  * the screen reader back to the act that opened it. Its last words stay while it closes.
  */

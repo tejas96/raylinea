@@ -45,8 +45,8 @@ export function heightsOfTags(tags: Readonly<Record<string, string>>): {
 }
 
 /**
- * OpenStreetMap's building outlines round a point, from an Overpass server (`07-integrations.md`
- * §2): the public one in development, a paid host before launch — its address is the setting
+ * OpenStreetMap's building outlines round a point, from an Overpass server:
+ * the public one in development, a paid host before launch — its address is the setting
  * `OVERPASS_URL`. The public server is not for commercial use; production without a host has
  * none. "© OpenStreetMap contributors" shows wherever its outlines do.
  */

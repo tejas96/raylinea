@@ -3,7 +3,7 @@ import { setupLanguageWords } from '../src/copy/setup-language';
 import { createTranslator } from '../src/runtime';
 
 /**
- * The words of the first setup step (`SCR-M01-03`, `F3-03`). Both platforms draw what this returns
+ * The words of the first setup step. Both platforms draw what this returns
  * and write none themselves. The Hindi and Marathi are the board's working words, and five
  * strings it does not draw are drafted the same way: `Continue` in Hindi, both pills' `Chosen for
  * you`, and both not-in-set lines.

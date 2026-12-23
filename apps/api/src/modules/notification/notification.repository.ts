@@ -22,7 +22,7 @@ const wireColumns = {
 type StoredRow = Pick<typeof notification.$inferSelect, keyof typeof wireColumns>;
 
 /**
- * Which of a person's rows the centre reads (`F6-17`, `F6-19`). `since` is the horizon, so every
+ * Which of a person's rows the centre reads. `since` is the horizon, so every
  * centre read stays a bounded range on the `(tenant, recipient, emitted_at)` index; `types` is a
  * type-group filter already resolved to types, and an empty list matches nothing.
  */
@@ -42,7 +42,7 @@ function centreRows(tenantId: string, recipientUserRef: string, view: CentreView
   );
 }
 
-/** The tenant's own clock, which decides the calendar day an item groups on (`F1-10`). */
+/** The tenant's own clock, which decides the calendar day an item groups on. */
 async function tenantZone(tx: DbTransaction, tenantId: string): Promise<string> {
   const [row] = await tx
     .select({ timezone: tenant.timezone })
@@ -53,7 +53,7 @@ async function tenantZone(tx: DbTransaction, tenantId: string): Promise<string> 
 }
 
 /**
- * A person's own notifications, inside their own company (`F6-06`, `F6-09`). The runtime pool
+ * A person's own notifications, inside their own company. The runtime pool
  * under the table's policy, with BOTH predicates in the query as well — tenancy is defence in
  * depth, and the recipient predicate is what makes "own" mean own rather than the company's.
  */
@@ -85,7 +85,7 @@ export class NotificationRepository {
     });
   }
 
-  /** The bell's count — unread inside the horizon, over the same rows the list reads (`F6-17`). */
+  /** The bell's count — unread inside the horizon, over the same rows the list reads. */
   async unreadCount(tenantId: string, recipientUserRef: string, since: Date): Promise<number> {
     return this.db.withTenantTransaction(tenantId, async (tx) => {
       const [total] = await tx
@@ -97,7 +97,7 @@ export class NotificationRepository {
   }
 
   /**
-   * Marks read every unread row in the view emitted no later than `seenThrough` (`F6-07`), and
+   * Marks read every unread row in the view emitted no later than `seenThrough`, and
    * answers how many. The bound is what keeps an item that landed after the reader's list
    * rendered unread; `isNull(readAt)` inside the view is what keeps it up only and set once.
    */
@@ -124,7 +124,7 @@ export class NotificationRepository {
   }
 
   /**
-   * Marks one read, up only and once (`F6-07`). `isNull(readAt)` is what makes it set-once: a
+   * Marks one read, up only and once. `isNull(readAt)` is what makes it set-once: a
    * second call matches no row, so the first moment stands and nothing un-reads. A record that
    * was already read is not an error — the caller reads it back and returns it unchanged.
    */
@@ -153,7 +153,7 @@ export class NotificationRepository {
 
 /**
  * Instants cross the wire as ISO strings; the columns hold them as instants. The group key is the
- * domain's decision in the tenant's zone (`F6-12`), never the screen's.
+ * domain's decision in the tenant's zone, never the screen's.
  */
 function onTheWire(row: StoredRow, timeZone: string): Notification {
   return {

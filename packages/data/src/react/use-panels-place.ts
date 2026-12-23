@@ -34,7 +34,7 @@ import { type PanelWays, usePanelWays } from './use-panel-ways';
 import type { SunYieldRead } from './use-sun-yield';
 
 /**
- * One place of a roof, pressed (`T-M05-004`, S5 to S8): why it is empty with the one button that changes
+ * One place of a roof, pressed: why it is empty with the one button that changes
  * it, and the way a person walks to every panel. Each yes is one Undo step.
  */
 

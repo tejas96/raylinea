@@ -11,11 +11,11 @@ export interface TrackActs {
 }
 
 /**
- * The one next act for each standing (`T-M06-018`): Share, Share again, Call, Make version 2,
+ * The one next act for each standing: Share, Share again, Call, Make version 2,
  * Confirm won, Open the project. A reader who may not share is offered no share; a proposal that
- * was replaced or withdrawn offers nothing. While sharing is refused (`shareBlockedBy`, `F8-17`)
+ * was replaced or withdrawn offers nothing. While sharing is refused (`shareBlockedBy`)
  * no share is offered: a reader who may edit is offered the new version that corrects it instead.
- * A newer version generated while the link serves an older one is offered to share first (`M06-45`).
+ * A newer version generated while the link serves an older one is offered to share first.
  */
 export function trackActsOf(
   detail: Pick<ProposalDetail, 'standing' | 'rights' | 'shareBlockedBy' | 'versions'>,

@@ -10,7 +10,7 @@ export interface SteelPullWay {
 }
 
 /**
- * What a drag of the picked purlin, join or lightning rod reads (`T-M05-005`): what moves with it
+ * What a drag of the picked purlin, join or lightning rod reads: what moves with it
  * — a purlin's bars in the maker's lists, a join's small part, a rod's top (a finger anywhere on it,
  * from its foot up, takes it) —, a point on it whose height the floor under the finger is read at, and
  * the ways it goes — a purlin up its panel, a join along the row, a rod along the row or across it,

@@ -16,7 +16,7 @@ const NO_SUBSIDY: SubsidyPack = { offered: false };
 const SOME_INCENTIVE = minorUnits(7_800_000);
 const NO_INCENTIVE = minorUnits(0);
 
-describe('isSubsidyAvailable — which segments the incentive reaches (F1-14, F1-52)', () => {
+describe('isSubsidyAvailable — which segments the incentive reaches', () => {
   it('reaches an IN residential deal', () => {
     expect(isSubsidyAvailable(IN_PACK.subsidy, 'residential')).toBe(true);
   });
@@ -30,7 +30,7 @@ describe('isSubsidyAvailable — which segments the incentive reaches (F1-14, F1
   });
 });
 
-describe('requiredSubsidySchemes — the rule M06’s gate enforces (F1-19, F1-34)', () => {
+describe('requiredSubsidySchemes — the rule M06’s gate enforces', () => {
   it('IN requires DCR on every component of a subsidy-path output', () => {
     expect(requiredSubsidySchemes(IN_PACK.subsidy)).toEqual(['DCR']);
   });
@@ -43,7 +43,7 @@ describe('requiredSubsidySchemes — the rule M06’s gate enforces (F1-19, F1-3
 const DCR_COMPLIANT: Certification = { scheme: 'DCR', reference: null };
 const ALMM_ONLY: Certification = { scheme: 'ALMM', reference: 'MNRE/ALMM/I/2026/0412' };
 
-describe('unmetSubsidySchemes — what M06’s gate fails an output for (F1-19, F1-34)', () => {
+describe('unmetSubsidySchemes — what M06’s gate fails an output for', () => {
   it('passes an IN component certified under DCR', () => {
     expect(unmetSubsidySchemes(IN_PACK.subsidy, [ALMM_ONLY, DCR_COMPLIANT])).toEqual([]);
   });
@@ -61,7 +61,7 @@ describe('unmetSubsidySchemes — what M06’s gate fails an output for (F1-19, 
   });
 });
 
-describe('isIncentiveStageSkippable — the claim stage (F1-14, F1-35)', () => {
+describe('isIncentiveStageSkippable — the claim stage', () => {
   it('an IN residential project carrying an incentive must visit the stage', () => {
     expect(
       isIncentiveStageSkippable(IN_PACK.subsidy, {
@@ -96,7 +96,7 @@ describe('isIncentiveStageSkippable — the claim stage (F1-14, F1-35)', () => {
   });
 });
 
-describe('unmetSubsidySchemesOf — one line, against the schemes that bind its category (M06-23)', () => {
+describe('unmetSubsidySchemesOf — one line, against the schemes that bind its category', () => {
   const certification = IN_PACK.certificationSchemes;
 
   it.each([
@@ -121,7 +121,7 @@ describe('unmetSubsidySchemesOf — one line, against the schemes that bind its 
   });
 });
 
-describe('isIncentiveOffered — the segment and the system type the scheme reaches (M06-38)', () => {
+describe('isIncentiveOffered — the segment and the system type the scheme reaches', () => {
   it.each([
     ['residential', 'on_grid', true],
     ['residential', 'hybrid', true],

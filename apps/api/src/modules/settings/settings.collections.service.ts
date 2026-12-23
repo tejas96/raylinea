@@ -8,7 +8,7 @@ import { SettingsCollectionsRepository } from './settings.collections.repository
 import { SettingsService } from './settings.service';
 
 /**
- * How customers pay the company (`SCR-M11-04`): the UPI ID and shown name it keeps here, beside
+ * How customers pay the company: the UPI ID and shown name it keeps here, beside
  * the bank account its business profile already holds — read once, never copied.
  */
 @Injectable()

@@ -5,7 +5,7 @@ import { SiteReaderContext } from './site-readers';
 import type { PanelGround } from './use-panel-design';
 
 /**
- * The way a person walks on each flat roof with these rows on it (`T-M05-004`), worked out only while
+ * The way a person walks on each flat roof with these rows on it, worked out only while
  * something reads it.
  */
 export interface PanelWays {

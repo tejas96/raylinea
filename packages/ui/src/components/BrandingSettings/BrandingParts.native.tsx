@@ -176,7 +176,7 @@ function LetterheadPart({ words, letterheadFields: fields }: PartProps) {
 }
 
 const styles = StyleSheet.create({
-  /** A refusal, the mark and its foot, `sp-3` apart (`SCR-M01-18`, *Logo* at 375). */
+  /** A refusal, the mark and its foot, `sp-3` apart (*Logo* at 375). */
   logo: { gap: theme.spacing['sp-3'] },
   /** One row on the white, `sp-3` apart inside its soft edge; the acts wrap to their own line. */
   paper: {

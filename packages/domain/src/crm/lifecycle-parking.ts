@@ -10,12 +10,12 @@ import {
 } from './lifecycle-model';
 
 /**
- * The parking states (`M02-51`, `M02-52`): snoozed and dormant hold a lead out of the day's work and
- * never move its stage, and every timer here fires at 09:00 tenant-local (`M02-49`, `crm-clock.ts`).
+ * The parking states: snoozed and dormant hold a lead out of the day's work and
+ * never move its stage, and every timer here fires at 09:00 tenant-local (`crm-clock.ts`).
  */
 
 /**
- * Snooze with its mandatory wake date, a day after today (`M02-51`). Snoozing a snoozed lead moves
+ * Snooze with its mandatory wake date, a day after today. Snoozing a snoozed lead moves
  * its date; a dormant lead parks as snoozed; a closed lead takes no snooze until a reopen.
  */
 export function snooze(
@@ -30,7 +30,7 @@ export function snooze(
 
 /**
  * The 09:00 sweep wakes a snoozed lead on its date or after (a missed sweep catches up): it returns
- * to its stage with a follow-up task (`M02-51`).
+ * to its stage with a follow-up task.
  */
 export function wake(lead: LeadLifecycle, today: CalendarDate): LeadActResult {
   if (lead.state !== 'snoozed') return refused('not_snoozed');
@@ -49,7 +49,7 @@ export function wakeNow(lead: LeadLifecycle): LeadActResult {
 }
 
 /**
- * A customer's act on their link wakes a snoozed lead before its date (`M02-51`, `T-F5-008`): it is
+ * A customer's act on their link wakes a snoozed lead before its date: it is
  * activity, neither a person's act nor the sweep's timer, so it reads `automation`, as an answer's
  * wake and a dormant lead's return do. The act raises its own task, so none is raised here.
  */
@@ -59,8 +59,7 @@ export function wokenByCustomer(lead: LeadLifecycle): LeadActResult {
 }
 
 /**
- * The sweep flags an active lead dormant after thirty quiet days on an open stage (`M02-52`,
- * `isDormantDue`). Never a person's act, never a lead already parked or closed, never a won one —
+ * The sweep flags an active lead dormant after thirty quiet days on an open stage (`isDormantDue`). Never a person's act, never a lead already parked or closed, never a won one —
  * `won` is the one stage no longer open.
  */
 export function flagDormant(lead: LeadLifecycle): LeadActResult {

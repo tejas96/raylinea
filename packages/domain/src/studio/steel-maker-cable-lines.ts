@@ -8,7 +8,7 @@ import {
 } from './steel-maker-input';
 
 /**
- * Where a cable frame's lines stand (`T-M05-005`): two a tier, evenly about its middle, at the panel's
+ * Where a cable frame's lines stand: two a tier, evenly about its middle, at the panel's
  * own clamp points inside its clamp range; the lines of rows near in line spread apart, one in and one
  * out, so no two lines of one way stand nearer on the ground than the anchor maker's least spacing.
  * A row that cannot keep both, or a sideways row whose panel may not be clamped on its short side,

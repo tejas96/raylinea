@@ -149,7 +149,7 @@ const TERMS = {
   },
 } as const;
 
-/** Terms that would print past their pages (`M06-15`): the builder's step and Proposal defaults alike. */
+/** Terms that would print past their pages: the builder's step and Proposal defaults alike. */
 export function proposalTermsOverPages(t: T): TranslatedText {
   return t(TERMS.overPages, { max: PROPOSAL_LIMITS.termsPages });
 }

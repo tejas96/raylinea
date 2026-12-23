@@ -98,7 +98,7 @@ function LengthLine({
 }
 
 /**
- * Safety and free space (`T-M05-004`, S35, R35): the walkway with its width, its green floor on the roof,
+ * Safety and free space: the walkway with its width, its green floor on the roof,
  * and a picture for each thing a person puts on. The edge gap is the Roof step's: its picture leads there.
  */
 export function StudioPanelsSafety({ safety, ...facts }: SafetyFacts & { safety: SafetyView }) {

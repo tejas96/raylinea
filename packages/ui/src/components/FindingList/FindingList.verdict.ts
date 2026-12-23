@@ -72,7 +72,7 @@ export interface FindingArrangement {
 
 /**
  * `given` NEVER SPLITS. Severity order renders open-then-ready, which IS the ordering. But a set
- * handed over in the caller's order (MS11-07) interleaves ready items by definition, so splitting
+ * handed over in the caller's order interleaves ready items by definition, so splitting
  * it into two lists would reorder the very thing `given` promises to keep: 1 ready / 2 attention /
  * 3 blocking / 4 ready would render 2,3,1,4. In `given` the visible findings are ONE list in the
  * caller's order; folding ready items removes them in place and never moves the rest.

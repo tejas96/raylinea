@@ -6,7 +6,7 @@ import type { SteelCable, SteelFloor, SteelInRoof } from './steel';
 import type { CardFrame } from './steel-ready';
 
 /**
- * The words of a roof's offer before its steel (`T-M05-005`): which frames, the one question each
+ * The words of a roof's offer before its steel: which frames, the one question each
  * waits on, the honest words on its tile, the reason one stands grey, and the roof's own word where it
  * takes none. Keys only: the screen's copy names them in each language.
  */

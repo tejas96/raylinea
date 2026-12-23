@@ -11,14 +11,14 @@ import { rateAmountInForce } from './catalog.rates.repository';
 // The predicates the market slice's union narrows by (`catalog.slice.repository.ts`), one table at
 // a time: `ci` is the platform's item table, `t` the tenant's own.
 
-/** What narrows the list (`M01-38`, `MS4-10`); `terms` is already a `to_tsquery` text. */
+/** What narrows the list; `terms` is already a `to_tsquery` text. */
 export interface SliceFilter {
   readonly terms: string | null;
   readonly source?: ResolvedCatalogItem['source'];
   readonly kind?: ComponentKind;
   /** Any of these kinds; wins over `kind`. */
   readonly kinds?: readonly ComponentKind[];
-  /** Keep what the tenant hid from its pickers — Catalog settings lists it (`M01-37`). */
+  /** Keep what the tenant hid from its pickers — Catalog settings lists it. */
   readonly includeHidden?: boolean;
   /** Only what this tenant changed: its own SKUs, and platform items its override sets something on. */
   readonly changed?: boolean;

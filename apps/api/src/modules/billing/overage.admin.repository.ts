@@ -32,7 +32,7 @@ export interface PeriodDue {
   readonly tenantId: string;
   readonly subscriptionId: string;
   readonly marketCode: string;
-  /** The cycle it was paid on: a yearly period is reckoned month by month (`BM-41`). */
+  /** The cycle it was paid on: a yearly period is reckoned month by month. */
   readonly cycle: BillingCycle | null;
   readonly from: Date;
   readonly to: Date;
@@ -63,10 +63,10 @@ export interface AddOnWaiting {
 }
 
 /**
- * The overage sweep's reads and writes (`M12-35`), across every company, so on the admin pool. A
+ * The overage sweep's reads and writes, across every company, so on the admin pool. A
  * period is the stretch between two distinct `pays_through` ends of one subscription; a mandate
  * period is one whose subscription's checkout opened a mandate, and a link period one a payment
- * link collects (`M12-11`), whose add-ons ride the renewal link.
+ * link collects, whose add-ons ride the renewal link.
  */
 @Injectable()
 export class OverageAdminRepository {

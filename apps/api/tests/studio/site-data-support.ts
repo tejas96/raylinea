@@ -7,7 +7,7 @@ import { eq } from 'drizzle-orm';
 import { expect } from 'vitest';
 import type { Caller, StudioWorld } from './support';
 
-/** The site data proofs' places, roofs and cost lines (`T-M05-002`, part g). */
+/** The site data proofs' places, roofs and cost lines. */
 
 const FIRST_LATITUDE = 16.7;
 const APART_DEG = 0.01;

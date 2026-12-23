@@ -22,7 +22,7 @@ import { STAND_M } from './wiring-things';
 import { floorOfHung } from './wiring-wall-spots';
 
 /**
- * Where a cable meets an inverter, a board or the meter (`T-M05-006`): under its case, from the side it
+ * Where a cable meets an inverter, a board or the meter: under its case, from the side it
  * comes down on, so no cable lies over its front.
  */
 

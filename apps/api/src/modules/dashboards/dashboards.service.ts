@@ -26,14 +26,14 @@ import type { DashboardReader } from './internal/reader';
 const HOUR_MS = MS_PER_DAY / 24;
 
 /**
- * The tier the forecast carries (`F8-01`, `F8-04`): a sum is as weak as its weakest member, and
- * every payable of a proposal built with no design behind it is a typed figure — `assumed`
- * (`F8-21`). It rises only when a designed proposal's derived payable can stand behind it.
+ * The tier the forecast carries: a sum is as weak as its weakest member, and
+ * every payable of a proposal built with no design behind it is a typed figure — `assumed`.
+ * It rises only when a designed proposal's derived payable can stand behind it.
  */
 const FORECAST_TIER: ProvenanceTier = 'assumed';
 
 /**
- * The weighted pipeline (`M13-03`): domain's `pipelineForecast` at the market's own likelihoods —
+ * The weighted pipeline: domain's `pipelineForecast` at the market's own likelihoods —
  * a projection, expected and not promised, built from open proposals alone, so it can never be in
  * a total with Won. `null` where the market gives no likelihood at all.
  */
@@ -59,10 +59,10 @@ function forecastOf(
 }
 
 /**
- * The owner dashboard (`SCR-M13-01`, `M13-14`): what needs you, cash, won, the target, the
- * pipeline and win/loss — the company's for the EPC Owner, the team's for a Sales Manager
- * (`M13-07`). Cash is Money due's own figures for the same reader (`M13-16`), so the two screens
- * never disagree; every money figure is worked out here, on the server (`F4-04`).
+ * The owner dashboard: what needs you, cash, won, the target, the
+ * pipeline and win/loss — the company's for the EPC Owner, the team's for a Sales Manager.
+ * Cash is Money due's own figures for the same reader, so the two screens
+ * never disagree; every money figure is worked out here, on the server.
  */
 @Injectable()
 export class DashboardsService {
@@ -97,7 +97,7 @@ export class DashboardsService {
       amount: decimal(period.amountMinor),
     });
     const { medianMinor: median, count: wonInWindow } = facts.wonInWindow;
-    /** What a stage's open proposals are worth; `null` for a stage no proposal prices (`M13-14`). */
+    /** What a stage's open proposals are worth; `null` for a stage no proposal prices. */
     const stageValue = (stage: LeadStage) => {
       const priced = facts.openByStage.filter((one) => one.stage === stage);
       return priced.length === 0
@@ -183,7 +183,7 @@ export class DashboardsService {
   }
 
   /**
-   * Sets or clears the company target for the current month (`M13-17`) — the EPC Owner's alone:
+   * Sets or clears the company target for the current month — the EPC Owner's alone:
    * a team-scoped reader sees the company target and never moves it.
    */
   async setTarget(

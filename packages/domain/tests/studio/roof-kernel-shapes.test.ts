@@ -14,7 +14,7 @@ import {
 import { C_ROOF, expectCovers, L_ROOF, p, RECT } from './roof-kernel-support';
 
 /**
- * The rest of the geometry kernel (`T-M05-002`, part e): strip roofs, roofs joined and cut out of
+ * The rest of the geometry kernel: strip roofs, roofs joined and cut out of
  * each other, and edges that meet within 0.3 m.
  */
 const SLOPE = 30;

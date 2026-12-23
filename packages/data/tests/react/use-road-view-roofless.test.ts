@@ -6,7 +6,7 @@ import { onSky, photoAt, road } from './road-view-origin';
 import { stored } from './studio-document-origin';
 
 /**
- * The road view before a roof is drawn (`T-M05-002`, part i): a person may look at the house first,
+ * The road view before a roof is drawn: a person may look at the house first,
  * so the photos are found round the site's pin until a roof stands.
  */
 

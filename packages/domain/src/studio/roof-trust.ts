@@ -4,7 +4,7 @@ import type { PictureChoice } from './pictures';
 import { onPicture } from './roof-length';
 
 /**
- * How far each roof figure can be trusted (`F8-01`, `F8-02`): a length traced on a picture is
+ * How far each roof figure can be trusted: a length traced on a picture is
  * derived, one traced on the bare grid or typed by a person is estimated, one measured on site is
  * measured, and one read from a CAD plan is derived. Trust shows on the model by the line itself (`ROOF_EDGE_TRUSTS`) and on the area's pill.
  */
@@ -19,9 +19,9 @@ const SET_TIER: Record<Exclude<RoofEdgeTrust, 'traced'>, ProvenanceTier> = {
 /**
  * The tier of the length that sized a picture, for the roofs traced on it: `null` while the picture
  * keeps a scale of its own that holds. The design keeps no record of which length came first, so
- * the honest tier is the weakest of the lengths a person set on those roofs (`F8-04`); a picture
+ * the honest tier is the weakest of the lengths a person set on those roofs; a picture
  * sized and then split from its set length is estimated. A picture of the company's own at our
- * guessed size is `assumed` until a length is set (`T-M05-002d`); a drone map's own scale holds.
+ * guessed size is `assumed` until a length is set; a drone map's own scale holds.
  */
 export function scaleTierOf(
   document: StudioDocument,

@@ -4,7 +4,7 @@ import { afterEach } from 'vitest';
 import { send } from './origin-wire';
 
 /**
- * A design's own pictures through the real client (`T-M05-002d`): the origin keeps each picture
+ * A design's own pictures through the real client: the origin keeps each picture
  * the test lays, and serves its plan's lines at the link the picture names.
  */
 

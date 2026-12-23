@@ -27,7 +27,7 @@ function alive(download: FileDownload, now: number): boolean {
   return Date.parse(download.expiresAt) - DOWNLOAD_EXPIRY_MARGIN_MS > now;
 }
 
-/** A file the server makes on first ask (`M06-51`, `F5-39`): a proposal version's PDF. */
+/** A file the server makes on first ask: a proposal version's PDF. */
 export type MadeFile =
   /** Nobody asked for it yet. */
   | { readonly kind: 'idle' }

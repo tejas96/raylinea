@@ -1,8 +1,7 @@
 /**
- * Proposals (`M06`): the one commercial document on a lead — its eleven-step field set, how each
+ * Proposals: the one commercial document on a lead — its eleven-step field set, how each
  * step stands, the status machine and what a screen reads of it. The money block, the Generate
- * checklist, the projections, the built-in yield and the number are the server's (`./server`,
- * `F4-04`); their TYPES are here, because a screen renders what the server sent.
+ * checklist, the projections, the built-in yield and the number are the server's (`./server`); their TYPES are here, because a screen renders what the server sent.
  */
 
 export type { BuiltInYield, BuiltInYieldTable } from './built-in-yield';

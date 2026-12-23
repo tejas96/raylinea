@@ -11,7 +11,7 @@ import type { BillingChip, BillingValue } from '../BillingHome/BillingHome.types
 import type { BillingViewWords } from '../BillingHome/BillingHome.words';
 import type { UsageMeterWords, UsageState } from '../UsageMeter/UsageMeter.types';
 
-/** The rows the usage screen draws (`SCR-M12-04`); the V2 meters join with their modules. */
+/** The rows the usage screen draws; the V2 meters join with their modules. */
 export type UsageRowKey = 'proposals' | 'projects' | 'design' | 'voice' | 'storage' | 'otp';
 
 /** A `Needs you` row (decision 3): the name, its own chip, used of included, and ONE line. */
@@ -19,7 +19,7 @@ export interface UsageNeedRow {
   readonly key: UsageRowKey;
   readonly title: TranslatedText;
   readonly chip: BillingChip;
-  /** Used of included; `null` for a person who is not the Owner, who sees no figure (`M12-56`). */
+  /** Used of included; `null` for a person who is not the Owner, who sees no figure. */
   readonly figure: string | null;
   /** What happens next and when, wrapped whole and toned; `null` for a person who is not the Owner. */
   readonly line: BillingValue | null;
@@ -45,7 +45,7 @@ export interface UsageMeterView {
 export interface UsageFactView {
   readonly key: string;
   readonly label: TranslatedText;
-  /** The figure, mono where it is money or energy (`F7-09`); `null` where a chip stands. */
+  /** The figure, mono where it is money or energy; `null` where a chip stands. */
   readonly value: BillingValue | null;
   readonly chip: BillingChip | null;
 }
@@ -89,7 +89,7 @@ export interface UsagePageView {
     readonly title: TranslatedText;
     readonly subtitle: TranslatedText | null;
   } | null;
-  /** Whose screen this is, for a person who is not the Owner (`M12-56`). */
+  /** Whose screen this is, for a person who is not the Owner. */
   readonly scope: TranslatedText | null;
 }
 
@@ -104,7 +104,7 @@ export interface UsageEventRow {
   readonly figure: string | null;
 }
 
-/** The events panel of one meter (`M12-36`): a sheet at 375, a side panel at 1536 (`F7-21`). */
+/** The events panel of one meter: a sheet at 375, a side panel at 1536. */
 export interface UsageLedgerView {
   readonly title: TranslatedText;
   readonly subtitle: TranslatedText;
@@ -207,7 +207,7 @@ export interface UsagePageWords {
 }
 
 export interface UsagePageActs {
-  /** `Bigger plans` / `Pick a plan` — the one way to a bigger plan, `SCR-M12-03` (decision 8). */
+  /** `Bigger plans` / `Pick a plan` — the one way to a bigger plan, the design (decision 8). */
   onPlans(): void;
   onLedger(meter: UsageEventMeter): void;
   onCloseLedger(): void;
@@ -216,7 +216,7 @@ export interface UsagePageActs {
 
 export interface UsagePageProps {
   readonly words: UsagePageWords;
-  /** The page's one read; failed carries its own retry (`T-SHELL-013`). */
+  /** The page's one read; failed carries its own retry. */
   readonly read: Read<UsagePageView>;
   /**
    * The view as far as it is known while the read is out or failed: the list's own facts and,

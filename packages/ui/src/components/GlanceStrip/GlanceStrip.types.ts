@@ -5,7 +5,7 @@ import type { ShellGlyphName } from '../AppShell/AppShell.types';
 /**
  * One small fact in a glance strip: a label, its figure and the words after it. The figure is a
  * count, days, a fraction — a fact the caller has already formatted. A money or energy figure
- * brings its provenance pill in `aside` (`F8-01`).
+ * brings its provenance pill in `aside`.
  */
 export interface GlanceFact {
   /** Stable key among the strip's facts. */

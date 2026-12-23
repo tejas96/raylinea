@@ -7,7 +7,7 @@ import { duplicateChoiceOf, partsFilterOf } from './LeadImport.props';
 import type { LeadImportProps } from './LeadImport.types';
 
 /**
- * The preview's one hero (`M02-19`, `M02-20`): before anything runs, the rows and the duplicates by
+ * The preview's one hero: before anything runs, the rows and the duplicates by
  * phone in the file's own count, the parts each a filter onto the rows below, and the one choice
  * every duplicate follows — *Skip* by default, or *Log as enquiry*; never *Keep both*. The choice
  * waits while the run is out, and once run is the job's own.

@@ -5,7 +5,7 @@ import type { ChipControl, RowControl, RowItem, StepControl } from './step-contr
 /** What step 7's controls read: its view, wherever it is drawn — a proposal, or Proposal defaults. */
 type PaymentControlsView = Omit<PaymentStepView, 'step' | 'split'>;
 
-/** A part moves by five with its two buttons (`T-M06-009`); any whole percent can be typed. */
+/** A part moves by five with its two buttons; any whole percent can be typed. */
 const SHARE_STEP = 5;
 const PERCENT = '%';
 
@@ -92,9 +92,9 @@ function planChips(view: PaymentControlsView): ChipControl[] {
 }
 
 /**
- * Step 7 (`M06-13`, `T-M06-009`): the company's named plans as chips, each part a row with − and +
+ * Step 7: the company's named plans as chips, each part a row with − and +
  * in steps of five and a typed share, then *Add a part* and *Reset*. The split bar above follows at
- * once; the hundred is checked at Generate, never here (`M06-22`).
+ * once; the hundred is checked at Generate, never here.
  */
 export function paymentControls(
   view: PaymentControlsView,

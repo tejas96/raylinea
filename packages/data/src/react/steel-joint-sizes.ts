@@ -1,7 +1,7 @@
 import type { SteelList } from '@raylinea/domain/studio-kernel';
 
 /**
- * What goes on the joints' bolts as it is bought (`T-M05-005`), written once for Parts and How it is
+ * What goes on the joints' bolts as it is bought, written once for Parts and How it is
  * built: a square plate washer by its sides and the bolt it takes, a crush sleeve by its tube and length.
  * Sizes in mm and a bolt's name are never translated.
  */

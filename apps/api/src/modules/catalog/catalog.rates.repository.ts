@@ -10,7 +10,7 @@ import type { Act } from '../../common/auth/session-context';
 import type { CreationKey } from '../../common/creation-key';
 import { TENANT_DB } from '../../common/db/tenant.token';
 
-/** What a rate is recorded on (`M01-44`): an own SKU, or the tenant's override on a platform item. */
+/** What a rate is recorded on: an own SKU, or the tenant's override on a platform item. */
 export type RateParent =
   | { readonly on: 'own_item'; readonly id: string }
   | { readonly on: 'override'; readonly id: string };
@@ -30,8 +30,8 @@ export interface RecordedRate extends Omit<StoredRate, 'sequence'> {
 export type RateToAppend = Omit<StoredRate, 'sequence'>;
 
 /**
- * Appends one dated entry ON THE CALLER'S TRANSACTION — the one write behind every price change
- * (`M01-44`): never an UPDATE, so every earlier entry stays byte-identical. The caller holds the
+ * Appends one dated entry ON THE CALLER'S TRANSACTION — the one write behind every price change:
+ * never an UPDATE, so every earlier entry stays byte-identical. The caller holds the
  * catalog lock and has resolved the parent inside this tenant first: a foreign key ignores RLS.
  * Answers the entry's id, which an import's row keeps as the price it applied.
  */
@@ -62,7 +62,7 @@ export async function appendRate(
   return appended.id;
 }
 
-/** The entry an earlier send with this key appended, and the request it answered (`F4-07`). */
+/** The entry an earlier send with this key appended, and the request it answered. */
 export async function rateMadeWith(
   tx: TenantScopedDb,
   tenantId: string,
@@ -149,7 +149,7 @@ export interface ItemRate extends StoredRate {
 
 /**
  * Each item's rate in force on `pricedOn`, by item id: an own SKU's own ledger, a platform item's
- * override's (`M01-44`) — the one rule every reader picks the ledger by. At most three statements
+ * override's — the one rule every reader picks the ledger by. At most three statements
  * whatever the count; an item with no rate is absent.
  */
 export async function itemRatesInForce(

@@ -7,7 +7,7 @@ import { NumberField } from '../NumberField/NumberField.native';
 import { figureOfDraft, type TargetEditorProps, useTargetDraft } from './target-draft';
 
 /**
- * The month's target, edited in place on the phone (`M13-17`): the amount in the tenant's currency,
+ * The month's target, edited in place on the phone: the amount in the tenant's currency,
  * committed as typed — a tap on *Save* never leaves the field first — then *Save* and *Cancel* in
  * one row, and *Clear* for a target already set as a quiet act below. An amount the wire would
  * refuse is said on the field before anything is sent; while it saves every part is inert, and a

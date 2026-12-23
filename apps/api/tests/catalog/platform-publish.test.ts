@@ -8,7 +8,7 @@ import { publishIndiaPack } from '../support/market';
 import { catalogPlatformServiceOf } from './support';
 
 /**
- * The first India list and the publish that lands it (`T-M01-027` AC-5): every POC panel, inverter
+ * The first India list and the publish that lands it: every POC panel, inverter
  * and battery parses through its kind's gates, carries `representative`, is available in `IN`
  * alone, holds its DCR row and never a price; the publish writes it once and then nothing, writes
  * a changed spec once, and refuses a claim the market does not hold.

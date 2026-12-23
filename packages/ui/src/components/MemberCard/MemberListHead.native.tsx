@@ -5,7 +5,7 @@ import { SearchField } from '../SearchField/SearchField.native';
 import type { MemberListHeadProps } from './MemberCard.types';
 
 /**
- * A team list's held head on the phone (`SCR-M01-12`): the search, then the chips in one sideways row.
+ * A team list's held head on the phone: the search, then the chips in one sideways row.
  * Its spacing is the held head's own (`ShellFrame`'s inner view), so it draws none.
  */
 export function MemberListHead({

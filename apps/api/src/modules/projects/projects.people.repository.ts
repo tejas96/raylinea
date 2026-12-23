@@ -131,8 +131,8 @@ export class ProjectsPeopleRepository {
   }
 
   /**
-   * The installer's assigned jobs (`SCR-M08-05`): live projects whose crew names them, from
-   * Dispatched on, with their steps — the job's words and nothing commercial (`M08-43`).
+   * The installer's assigned jobs: live projects whose crew names them, from
+   * Dispatched on, with their steps — the job's words and nothing commercial.
    */
   jobs(reader: ProjectReader): Promise<ProjectJob[]> {
     return this.db.withTenantTransaction(reader.tenantId, async (tx) => {

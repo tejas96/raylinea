@@ -15,7 +15,7 @@ import {
 import { roofBarOf } from '../../src/studio/roof-step-view';
 import { box, designOf, FACTS, p, roofOf } from './roof-meet-support';
 
-/** A line on a roof changed later in the roof step (`T-M05-002`, the pencil plan's 4.3). */
+/** A line on a roof changed later in the roof step (the pencil plan's 4.3). */
 
 const LATITUDE = 17;
 type Step = RoofStepEvent | ((now: StudioDocument) => RoofStepEvent);

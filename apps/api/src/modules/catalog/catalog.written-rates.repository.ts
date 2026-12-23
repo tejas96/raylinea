@@ -24,7 +24,7 @@ interface WrittenRateRow extends Record<string, unknown> {
 /**
  * Each entry by id with the entry in force on its item just before it: the newest on the same
  * item ordered before it by date, then sequence — the order `ratesInForce` reads the ledger in.
- * Exact because the ledger is append-only and a run never backdates (`T-M01-030f` D3). One
+ * Exact because the ledger is append-only and a run never backdates. One
  * statement; an entry first on its item has nothing before it.
  */
 export async function writtenRates(

@@ -8,7 +8,7 @@ import { tabRoute } from '../../shell/doors';
 const SETTINGS_LIST = tabRoute.more;
 
 /**
- * The bar every settings page opened from `More` draws (`SCR-SHELL-01`, *More: the settings list*):
+ * The bar every settings page opened from `More` draws (*More: the settings list*):
  * the row's own word as its title and a way back named `Back to settings`. The way back POPS to the
  * tabs under the page and shows More, so the system Back never returns to the page just left; a
  * page opened by a link, with only the home under it, lands on the list too.

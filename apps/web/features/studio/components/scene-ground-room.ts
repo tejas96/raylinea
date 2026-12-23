@@ -6,7 +6,7 @@ import { cameraRoomOf, sharpnessOf } from './scene-pictures';
 import { sceneRoomOf } from './scene-room';
 
 /**
- * The camera's ground for the picture it shows (`T-M05-002`): its sharpness (how close it comes
+ * The camera's ground for the picture it shows: its sharpness (how close it comes
  * and what the first view opens on), the ground it keeps to, and how big the scene is — the ground
  * plan's reach sizes it, so a ground design's far land is never cut off. The same objects while
  * the picture, its stretch and the scan's ground stay.

@@ -7,7 +7,7 @@ import { expectTouchFloor } from '../support/touch-target';
 import { OwnerDashboardAsRead } from './OwnerDashboard.story';
 
 /**
- * The owner's home once proposals price the pipeline (`T-M13-007`, `M13-03`): the forecast as the
+ * The owner's home once proposals price the pipeline: the forecast as the
  * server worked it out — its figure, its tier, the count behind it and a row per stage — the line
  * that it is expected and never added to won, a stage's value beside its count, and the shared
  * proposal nobody opened among what needs the owner.

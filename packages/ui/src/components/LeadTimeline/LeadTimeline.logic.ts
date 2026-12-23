@@ -9,7 +9,7 @@ import type {
 import type { LeadTimelineProps } from './LeadTimeline.types';
 
 /**
- * How each CRM timeline kind looks in `ActivityStream` (`M02-35`): a tone and one of the stream's
+ * How each CRM timeline kind looks in `ActivityStream`: a tone and one of the stream's
  * own glyphs. A kind a newer server learned is drawn as the stream's plain `system` entry.
  */
 export const LEAD_ACTIVITY_LOOK: Record<ActivityKind, ActivityKindLook> = {

@@ -12,7 +12,7 @@ import { createCreationKeys } from '../client/creation-key';
 import { bodyAt } from '../errors/errors';
 
 /**
- * The price book (`M01-48`): immutable versions, exactly one in force. A new version is the whole
+ * The price book: immutable versions, exactly one in force. A new version is the whole
  * rate set again, never an edit of the one before.
  */
 export interface PriceBookRepository {

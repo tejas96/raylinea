@@ -20,7 +20,7 @@ import {
 } from '../support/studio';
 
 /**
- * `/designs/<id>/site` (`SCR-M05-01`, T-M05-001a): a rep at the customer's house taps *Create
+ * `/designs/<id>/site`: a rep at the customer's house taps *Create
  * design* on the lead and lands on Site details with the lead's facts filled. *Start design* is
  * off until a location is set. With the map service down, typed coordinates still set the pin and
  * start the design; wrong coordinates are refused with the reason; a save that fails says so and

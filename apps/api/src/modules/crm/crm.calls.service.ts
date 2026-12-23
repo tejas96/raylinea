@@ -15,8 +15,8 @@ import { moneyOf } from './internal/lead-wire';
 import type { LeadReader } from './internal/reader';
 
 /**
- * Calls and notes on a lead (`M02-35`, `M02-43`, T-M02-010): the attempt log and its one retry,
- * held to the market's calling window on the tenant's clock (`M02-15`). Nothing is handed to the
+ * Calls and notes on a lead: the attempt log and its one retry,
+ * held to the market's calling window on the tenant's clock. Nothing is handed to the
  * voice agent: the lead shows its failed tries until voice returns (owner ruling 2026-11-09).
  */
 @Injectable()

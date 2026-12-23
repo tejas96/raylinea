@@ -3,7 +3,7 @@ import { setupWhatYouSellWords } from '../src/copy/setup-what-you-sell';
 import { createTranslator } from '../src/runtime';
 
 /**
- * The words of the second setup step (`SCR-M01-04`, `M01-23`). Both platforms draw what this
+ * The words of the second setup step. Both platforms draw what this
  * returns and write none themselves. The Hindi and Marathi of the failed save, the cards, the
  * group, the helper line, the field's label and the size's source are the board's working words.
  * The board draws the other lines in English alone, so these are drafted the same way for the

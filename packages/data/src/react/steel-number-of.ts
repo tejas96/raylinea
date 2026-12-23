@@ -13,7 +13,7 @@ import { rowEndsOf } from './steel-marks-of';
 import type { SteelLengthView, SteelNumberView } from './steel-sizes-view';
 
 /**
- * A row's number open at the foot (`T-M05-005`): what it stands at — a person's, else its
+ * A row's number open at the foot: what it stands at — a person's, else its
  * frame's — the stretch of its slider and what may be typed. Only while the row's leg lines are not
  * written down: a hand that put its lines decides the spacing leg by leg.
  */

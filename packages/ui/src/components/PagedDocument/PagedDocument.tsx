@@ -1,6 +1,6 @@
 /* PagedDocument — THE PAGE MODEL, AND IT IS ONE CUT CONSUMED BY TWO RENDERINGS.
 
-   M06-50 makes the preview "exactly what the customer will see" and SCR-M06-15 asks for
+   the rule makes the preview "exactly what the customer will see" and the design asks for
    "multi-page pagination — PIXEL-FOR-CONTENT IDENTICAL to what the customer's rendering will
    show". Letting the browser fragment a long flow cannot promise that: the app never learns the
    page COUNT, so numbering can only be a CSS counter nothing can read, and a conditional page
@@ -66,12 +66,12 @@ function PagedDocumentRoot<Row>({
   );
 
   /* THE PRESENCE GUARD. `disclosures` has no off switch, but omitting the prop would otherwise
-     render a customer document with no mandatory line at all — M06-04 (P0) satisfied by a caller
+     render a customer document with no mandatory line at all — the rule satisfied by a caller
      remembering, which is what this system does not accept. Internal artefacts are exempt. */
   useEffect(() => {
     if (audience === 'customer' && !disclosures?.length) {
       console.warn(
-        'PagedDocument: a customer document with no `disclosures`. M06-04 (P0) requires the mandatory lines on every Path B document, verbatim and in the reading flow — pass the kinds that are true (`indicative-basis`, `remote-survey`, `structure`, `staleness`). Use audience="internal" for an artefact the customer never sees.',
+        'PagedDocument: a customer document with no `disclosures`. The rule requires the mandatory lines on every Path B document, verbatim and in the reading flow — pass the kinds that are true (`indicative-basis`, `remote-survey`, `structure`, `staleness`). Use audience="internal" for an artefact the customer never sees.',
       );
     }
   }, [audience, disclosures]);
@@ -266,7 +266,7 @@ function PagedDocumentRoot<Row>({
 /**
  * **The paged document and print surface — one cut, consumed by two renderings.**
  *
- * - **Counted numbering** (`MS9-02`): `sheets.length` *is* the count, so there is no second number
+ * - **Counted numbering**: `sheets.length` *is* the count, so there is no second number
  *   to disagree with, and an empty trailing sheet cannot exist because a sheet is only created
  *   when something is placed on it.
  * - **Print scoping both ways**: `screenOnly` sections render beside the sheets; `disclosures` are

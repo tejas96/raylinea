@@ -1,9 +1,9 @@
-/* Stepper — four states per step, five arrangements. State is never carried by colour alone
-   (F7-12): each has its own GLYPH and WORD. Reachability is the flow's decision; the default is
+/* Stepper — four states per step, five arrangements. State is never carried by colour alone:
+   each has its own GLYPH and WORD. Reachability is the flow's decision; the default is
    free — a component that gates by inheritance makes a policy call no row asked for.
 
    Every body a step draws — a marker not yet done, the indicator pill, the track, the dots and the
-   lines — takes the control fill, the opposite of what holds it (F7-15): the well on the page,
+   lines — takes the control fill, the opposite of what holds it: the well on the page,
    white inside a tile. Never an outline ring. */
 .hg-stepper-marker {
   border-radius: var(--r-pill);
@@ -29,7 +29,7 @@
   box-shadow: 0 0 0 5px var(--accent-subtle);
 }
 .hg-stepper-marker[data-state="not-started"] {
-  /* Text inside a well is --text-secondary or stronger (F7-15). */
+  /* Text inside a well is --text-secondary or stronger. */
   color: var(--text-secondary);
 }
 .hg-stepper-list,

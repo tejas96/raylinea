@@ -14,9 +14,9 @@ import { CustomerReader } from '../components/CustomerReader';
 import { usePrintReady, usePrintRefused, usePrintTitle } from './hooks/use-print-ready';
 
 /**
- * The printer's page (`T-M06-017`): one frozen version, drawn by the same parts as the preview, the
- * document screen and the customer's link — the proposal has ONE renderer, so its PDF cannot differ
- * (`F5-38`). Only the document renderer opens it, with a short-lived grant; a grant that does not
+ * The printer's page: one frozen version, drawn by the same parts as the preview, the
+ * document screen and the customer's link — the proposal has ONE renderer, so its PDF cannot differ.
+ * Only the document renderer opens it, with a short-lived grant; a grant that does not
  * hold draws nothing, never says it is ready, and says at once that it was refused.
  */
 export function PrintProposalScreen({ versionId, grant }: { versionId: string; grant: string }) {

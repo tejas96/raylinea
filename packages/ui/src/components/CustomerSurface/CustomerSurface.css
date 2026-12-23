@@ -1,4 +1,4 @@
-/* CustomerSurface — the scope a tenant's brand colour reaches (F7-07's second half).
+/* CustomerSurface — the scope a tenant's brand colour reaches.
 
    The class carries only the page ground: the tenant tokens themselves are written as INLINE
    custom properties on the element, because that is the whole mechanism. A custom property set
@@ -15,7 +15,7 @@
   min-height: 100%;
 }
 
-/* The tokens that differ by scheme (`F5-81`, `T-F5-001`). The tenant's light and dark values ride
+/* The tokens that differ by scheme. The tenant's light and dark values ride
    the element inline under their own `--tenant-light-*` / `--tenant-dark-*` names, and these rules
    pick one: a rule on the element outranks the theme's dark tokens inherited from `:root`, which an
    inline `--accent-subtle` would not let a later rule override. A fill under white words keeps

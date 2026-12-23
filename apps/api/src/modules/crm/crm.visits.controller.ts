@@ -11,7 +11,7 @@ import { readerOf } from './internal/reader';
 const BOOK_VISIT = { capability: 'crm.book_site_visit' } as const;
 
 /**
- * Book visit (`SCR-M02-04`): the book-site-visit grant's — the surveyor list included, since only a
+ * Book visit: the book-site-visit grant's — the surveyor list included, since only a
  * booker opens it. A booking is a record in the billing matrix; the list is a read, never paused.
  */
 @Controller()

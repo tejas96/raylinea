@@ -45,7 +45,7 @@ export function DataTableStacked<Row>({
           />
         ))}
       </ul>
-      {/* THE TOTAL ON THE PHONE — it must not stack away (F7-31). */}
+      {/* THE TOTAL ON THE PHONE — it must not stack away. */}
       {table.totalRow === undefined ? null : (
         <div className="hg-dt-total-foot" data-flow-foot="" data-keep-together="">
           <TotalBlock

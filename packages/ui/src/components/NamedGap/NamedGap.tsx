@@ -10,7 +10,7 @@ interface WebNamedGapProps extends NamedGapSpec {
 }
 
 /**
- * **An absent value, rendered honestly, at the scale of the value it replaces.** `M02-03`: the
+ * **An absent value, rendered honestly, at the scale of the value it replaces.** The
  * missing fields are shown as NAMED GAPS — "no city yet" — and NOTHING IS INVENTED TO FILL A GAP.
  *
  * An em-dash says "nothing here"; these rows require the product to say WHAT is missing, so there

@@ -42,7 +42,7 @@ function ChangeIt({ cut, moves, words }: CutFacts) {
 }
 
 /**
- * 2 panels no longer fit (`T-M05-004`, S28, G12): the roof or a thing changed after they were placed.
+ * 2 panels no longer fit: the roof or a thing changed after they were placed.
  * The panels stand marked until a person says what to do; the main way out is the one that keeps them.
  */
 export function StudioPanelsCut({

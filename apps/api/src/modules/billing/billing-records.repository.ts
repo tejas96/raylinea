@@ -44,7 +44,7 @@ export interface StoredInvoice {
 }
 
 /**
- * Billing's records (`M12-46`, `SCR-M12-02`), on the tenant pool: the policy and the predicate both,
+ * Billing's records, on the tenant pool: the policy and the predicate both,
  * so a company reads only its own. Each list is ordered by its key then id, and counted over the
  * SAME where (apps/api/CLAUDE.md, List endpoints).
  */

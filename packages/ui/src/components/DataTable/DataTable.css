@@ -11,7 +11,7 @@
    grid, and is only for genuinely dense admin surfaces.
 
    IT NEVER SCROLLS SIDEWAYS. Below `stackBelow` px of its OWN width it becomes one card per
-   record, and the two forms have the same capabilities (F7-31).
+   record, and the two forms have the same capabilities.
 
    The density numbers are the design system's own grid and are not on the 4px scale, so they are
    named here and switched by [data-density]. */

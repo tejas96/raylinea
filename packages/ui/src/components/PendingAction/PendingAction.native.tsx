@@ -78,7 +78,7 @@ export function PendingAction(props: NativePendingActionProps) {
       )}
       <View style={styles.words}>
         {renderWords(words, line)}
-        {/* M02-24's budget, said in words rather than by the rail getting slower. */}
+        {/* The budget, said in words rather than by the rail getting slower. */}
         {shown.showsSlowNote
           ? renderWords(slowNote, { ...line, color: colors['text-tertiary'] })
           : null}

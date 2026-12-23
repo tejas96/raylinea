@@ -4,7 +4,7 @@ import { floorsSet, siteSayOf } from '../../src/studio/site-say';
 import { box, designOf, FACTS, roofOf, stairOn, TERRACE } from './roof-meet-support';
 
 /**
- * What the bar says of the site's data (`T-M05-002`, part g): the data's date once, however old;
+ * What the bar says of the site's data: the data's date once, however old;
  * that a roof has no building under it, to set by hand; the floors where there is no data; nothing
  * before a roof. Nothing is asked: the data's heights stand, and a person changes any of them.
  */

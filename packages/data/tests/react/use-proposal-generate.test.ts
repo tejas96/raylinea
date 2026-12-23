@@ -9,7 +9,7 @@ import { PROPOSAL } from './proposals-fixtures';
 import { provided, refusal, refusalWith, sell } from './proposals-origin';
 
 /**
- * Generate through the real client (`M06-23`, `M06-44`, `T-M06-022`): it waits for every field
+ * Generate through the real client: it waits for every field
  * still saving, one submission keeps its retry key, and each way it can be stopped is its own state.
  */
 

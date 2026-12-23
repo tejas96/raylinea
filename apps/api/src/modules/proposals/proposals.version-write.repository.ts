@@ -18,9 +18,9 @@ export interface FrozenVersion {
   readonly customerId: string;
   readonly version: number;
   readonly number: number;
-  /** The proposal's first Generate: the one that took its number (`M06-44`). */
+  /** The proposal's first Generate: the one that took its number. */
   readonly first: boolean;
-  /** When the proposal began to count against the plan; `null` until this Generate (`T-M06-028`). */
+  /** When the proposal began to count against the plan; `null` until this Generate. */
   readonly countedAt: Date | null;
   readonly snapshot: ProposalVersionSnapshot;
   readonly pins: InputPins;
@@ -30,8 +30,8 @@ export interface FrozenVersion {
 }
 
 /**
- * Writes one frozen version (`M06-42`): its row, the proposal's number and latest version, the
- * audit entries with who and the amount (`M06-56`), and the lead's timeline entry — inside the
+ * Writes one frozen version: its row, the proposal's number and latest version, the
+ * audit entries with who and the amount, and the lead's timeline entry — inside the
  * transaction that holds the lead, the proposal and the company's counter.
  */
 export async function writeVersion(

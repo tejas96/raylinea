@@ -15,7 +15,7 @@ import type { SurfaceRead } from '../UnavailableNote/UnavailableNote.types';
  * The **desktop** form. `"panel"` (default) is an edge `DetailPanel` — the editor case, where the
  * record or canvas beside it stays in view. `"modal"` is a centred `Modal` — the decision case
  * (cancel confirm, waive, reversal, typed denial), where nothing is being browsed alongside. The
- * mobile half is the same `Sheet` either way: `F7-21`'s phone answer does not change.
+ * mobile half is the same `Sheet` either way: the phone answer does not change.
  *
  * `modal={false}` is not honoured under `desktop="modal"` — a decision that must be answered cannot
  * have a live page behind it.
@@ -38,7 +38,7 @@ export interface UseEditorFormOptions {
 }
 
 /**
- * `F7-21`'s **one sheet grammar**, performed rather than described: *"a sheet on mobile, a side
+ * The **one sheet grammar**, performed rather than described: *"a sheet on mobile, a side
  * panel on desktop — sheets, not pages."*
  *
  * Every editor in the product mounts this instead of picking a form. `Sheet` and `DetailPanel`
@@ -70,8 +70,7 @@ interface EditorSurfaceOwnProps extends OverlayCloseWords {
   children?: ReactNode | ((context: EditorFormContext) => ReactNode);
   footer?: ReactNode;
   /**
-   * **The non-modal variant** (`modal={false}`) — required by `MS2-31`, `MS3-27`, `MS3-30` and
-   * `MS6-19`, where `Slider`'s live `onInput` repaints geometry *behind* the editor. It moves three
+   * **The non-modal variant** (`modal={false}`) — required where `Slider`'s live `onInput` repaints geometry *behind* the editor. It moves three
    * things together, because they are one decision:
    *
    * - **No backdrop at all** — not a lighter one. The layer behind stays sharp, un-faded and
@@ -105,7 +104,7 @@ interface EditorSurfaceOwnProps extends OverlayCloseWords {
   unavailableAction?: ReactNode;
   showClose?: boolean;
   dismissible?: boolean;
-  /** The title's own mark, before the heading block — both forms (`SCR-M01-14`'s role disc). */
+  /** The title's own mark, before the heading block — both forms. */
   leading?: ReactNode;
   /**
    * A row under the head that stays in view while the body scrolls — sheet and panel. A function

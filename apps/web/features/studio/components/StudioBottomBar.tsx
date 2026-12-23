@@ -23,7 +23,7 @@ const OBJECTS_NOTE = 'objects:';
 const closeGone = (message: BarView) => message.onClose?.();
 
 /**
- * The one bottom bar of the studio (`T-M05-002`). It is there only when there is something to
+ * The one bottom bar of the studio. It is there only when there is something to
  * say: one message — information, a warning or an error — with its one act when it has its own,
  * and ×. With nothing to say it is not there, and the roof keeps the screen. While a job is in
  * hand (drawing, typing the size, your picture's card) the foot is that job's slim pill instead.

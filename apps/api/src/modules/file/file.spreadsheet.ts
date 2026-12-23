@@ -10,7 +10,7 @@ import {
 import ExcelJS, { type CellValue, type Worksheet } from 'exceljs';
 
 /**
- * A stored spreadsheet read into what an import's wizard maps (`T-M01-030c`, `M02-18`) — a price
+ * A stored spreadsheet read into what an import's wizard maps — a price
  * list or an old file of leads: each sheet's name, how many rows and columns it fills, and its
  * first rows as the file wrote them. A cell is text, never a value this reader made up — each
  * import's own pass judges it later. Every spreadsheet import reads through here.
@@ -40,8 +40,8 @@ export type SheetRowsRead =
   | { readonly readable: false };
 
 /**
- * Every row of one sheet as text, `rows[i]` being sheet row `i + 1` — what an import's pass maps
- * (`T-M01-030d` decision 2). The file is the one the read step already opened, so a file that no
+ * Every row of one sheet as text, `rows[i]` being sheet row `i + 1` — what an import's pass maps.
+ * The file is the one the read step already opened, so a file that no
  * longer opens, or a sheet no longer there, is not the person's to fix: the caller fails the step.
  */
 export async function readSheetRows(

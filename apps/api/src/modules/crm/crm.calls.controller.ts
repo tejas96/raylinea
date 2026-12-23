@@ -10,7 +10,7 @@ import { readerOf } from './internal/reader';
 
 const ADD_EDIT = { capability: 'crm.add_edit_leads' } as const;
 
-/** Log activity on a lead (`SCR-M02-04`): the add-and-edit grant's, each a record in the matrix. */
+/** Log activity on a lead: the add-and-edit grant's, each a record in the matrix. */
 @Controller()
 export class CrmCallsController {
   // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).

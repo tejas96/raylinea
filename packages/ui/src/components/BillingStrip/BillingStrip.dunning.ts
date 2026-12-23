@@ -12,7 +12,7 @@ import {
 import type { BillingStripRow, BillingStripView } from './BillingStrip.types';
 import { figure, plain } from './BillingStrip.values';
 
-/** Days 0–6 of a failed charge (`M12-39`, decisions 7 and 8). */
+/** Days 0–6 of a failed charge (decisions 7 and 8). */
 export function dunningView(
   fact: Extract<BillingStripFact, { kind: 'dunning' }>,
   facts: StripFacts,

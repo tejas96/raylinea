@@ -12,8 +12,8 @@ export class BillingUsageController {
   constructor(@Inject(BillingUsageService) private readonly usage: BillingUsageService) {}
 
   @TsRestHandler(billingUsageContract)
-  // Which meter is at its cap is everyone's; the figures and the events are the Owner's
-  // (`M12-36`, `M12-56`). Every route is a read, so no billing state refuses one (`BM-32`).
+  // Which meter is at its cap is everyone's; the figures and the events are the Owner's.
+  // Every route is a read, so no billing state refuses one.
   @RouteAccessMap(billingUsageContract, {
     usage: { capability: 'billing.view_usage_and_invoices' },
     signals: 'member',

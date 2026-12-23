@@ -4,7 +4,7 @@ import type { Skyline } from '../../src/studio/site-skyline';
 import { type SunBlockers, sunBlockersOf } from '../../src/studio/site-sun-blockers';
 
 /**
- * Synthetic height maps for part g's proofs (`T-M05-002`): no Google data is kept in the repo
+ * Synthetic height maps for part g's proofs: no Google data is kept in the repo
  * (Solar terms §21.2, 30 days), so each test builds the ground it reads.
  */
 

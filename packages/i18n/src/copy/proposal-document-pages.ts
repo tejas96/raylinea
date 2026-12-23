@@ -24,7 +24,7 @@ import type { ProposalPartsFacts } from './proposal-parts';
 /**
  * The words of the proposal document's pages (`packages/ui`'s `ProposalPages`): titles, the cover,
  * each page's lead and the closing card. Every sentence that states a fact is a slot template over
- * the version's own facts (`M06-52`): the slots are the only way a fact gets in, so a sentence
+ * the version's own facts: the slots are the only way a fact gets in, so a sentence
  * cannot assert what the version does not hold, and a line whose fact is absent is not built.
  */
 

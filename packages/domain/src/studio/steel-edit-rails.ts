@@ -7,7 +7,7 @@ import { railStartM } from './steel-roof-frames';
 import { STEEL_RAIL_EVERY_M } from './steel-values';
 
 /**
- * A rail frame's supports (`T-M05-005`, `R14`): how far apart they stand in the middle of a row and
+ * A rail frame's supports: how far apart they stand in the middle of a row and
  * near the roof's edges, where the wind pulls hardest — the frame's rail table, which every row on it
  * reads. The steel maker lays them in the worker; this only writes the table. Each act is one Undo
  * step through the step's one commit; the same document where nothing changes.

@@ -8,7 +8,7 @@ import { sceneAt } from './scene-point';
 import { caseShapeOf, roomShapeOf, standShapeOf, turnOf } from './wiring-cases';
 
 /**
- * The inverters, the boards and the meter where they stand (`T-M05-006`): true to their size, on their
+ * The inverters, the boards and the meter where they stand: true to their size, on their
  * wall, on a stand, or as the hole a cable goes in by. An offer's are blue glass: nothing is there yet.
  */
 

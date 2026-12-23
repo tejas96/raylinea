@@ -1,7 +1,7 @@
 import type { GroundBox } from './ground';
 
 /**
- * How much ground the studio's camera shows once it tilts (`T-M05-002a`): the frame's corners cast
+ * How much ground the studio's camera shows once it tilts: the frame's corners cast
  * onto the ground, so the camera stops before the picture's edge comes into view, and the haze
  * that takes the ground before that edge.
  */

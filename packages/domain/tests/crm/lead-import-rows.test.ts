@@ -4,7 +4,7 @@ import { IN_FORMATS } from '../../src/format/pack';
 
 const PHONE = '+919845027746';
 
-describe('reading one row of an old spreadsheet of leads (M02-19, M02-21)', () => {
+describe('reading one row of an old spreadsheet of leads', () => {
   it.each([
     ['as stored', PHONE, PHONE],
     ['national, spaced', '98450 27746', PHONE],

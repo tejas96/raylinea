@@ -19,7 +19,7 @@ const SUMMARY_BATCH = 200;
 const BASIS_POINTS_PER_PERCENT = 100;
 
 /**
- * The owner's monthly summary (`M13-21`): every run writes, for each company whose clock has
+ * The owner's monthly summary: every run writes, for each company whose clock has
  * passed 09:00 on the first of a month, one in-app summary of the month just ended — once per
  * company and month. One company's failure is logged by its id and leaves its month unclaimed, so
  * the next run tries it again and every other company is summarised meanwhile.

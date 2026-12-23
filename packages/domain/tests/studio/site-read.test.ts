@@ -6,7 +6,7 @@ import { utmOf, utmZoneOfEpsg } from '../../src/studio/site-utm';
 import { gridOf, inBox } from './site-support';
 
 /**
- * The server's read of a height map (`T-M05-002`, part g): UTM rasters laid on the site's own
+ * The server's read of a height map: UTM rasters laid on the site's own
  * ground, and the datum at the pin's building's ground.
  */
 

@@ -23,7 +23,7 @@ async function answered(page: Page, status: number, body: unknown): Promise<void
 const refusal = (code: string) => ({ error: { code, message: code, requestId: 'e2e' } });
 
 /*
- * `SCR-M12-01` — the public pricing page: the claim, the four plans with the India book's prices,
+ * The public pricing page: the claim, the four plans with the India book's prices,
  * the cycle, the comparison, `Compared with` and the one trial act; and, where there are no prices
  * to read, the loading, the market with no book and the failed read, each without the trial act.
  */

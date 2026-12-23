@@ -19,7 +19,7 @@ import type { LeadInboxProps } from './LeadInbox.types';
 import { useTeachingFocus } from './use-teaching-focus';
 
 /**
- * The Lead Inbox's body on the phone (`SCR-M02-02`): the queue's wait, failure or teaching state,
+ * The Lead Inbox's body on the phone: the queue's wait, failure or teaching state,
  * else the deck with the team's faces in it, Up next as one card of rows under it, and the picker
  * as a sheet.
  */

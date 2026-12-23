@@ -6,7 +6,7 @@ import { SiteReaderContext } from './site-readers';
 import type { PanelGround } from './use-panel-design';
 
 /**
- * The layouts a screen asks for (`T-M05-004`), worked out one at a time off the page's thread, the
+ * The layouts a screen asks for, worked out one at a time off the page's thread, the
  * most wanted first, and kept while the design stays: a panel looked at again, or a layout picked
  * again, answers at once. A panel's layout depends on its size alone, so two of one size share one.
  */

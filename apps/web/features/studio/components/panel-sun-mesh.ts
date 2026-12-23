@@ -21,7 +21,7 @@ import { rampOf, SUN_KEY } from './lidar-scan-look';
 import { panelMatricesOf } from './panel-meshes';
 import { numbersPicture } from './panel-sun-look';
 
-/** The meshes of the sun on the panels and on the roofs (`T-M05-004`, S34); `StudioPanelSun` draws them. */
+/** The meshes of the sun on the panels and on the roofs; `StudioPanelSun` draws them. */
 
 const FLAT_M = 0.045;
 /** Over the panel's own glass, and over the floor of a roof. */

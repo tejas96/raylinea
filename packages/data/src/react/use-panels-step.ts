@@ -55,7 +55,7 @@ const NO_ROWS: readonly PanelRow[] = [];
 const NO_KINDS: readonly PanelKind[] = [];
 const NO_MARKS: readonly string[] = [];
 
-/** The Panels step: its view and its acts (`T-M05-004`). Each change is one Undo step. */
+/** The Panels step: its view and its acts. Each change is one Undo step. */
 export function usePanelsStep(input: PanelsInput): {
   readonly screen: PanelsScreen;
   readonly offer: PanelsOnOffer;

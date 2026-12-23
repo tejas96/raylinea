@@ -2,9 +2,9 @@ import { sql } from 'drizzle-orm';
 import { check, jsonb, numeric, pgTable, primaryKey, text, timestamp } from 'drizzle-orm/pg-core';
 
 /**
- * What an outside weather source answered for a place (`T-M05-005`): NASA POWER's wind rose, the
+ * What an outside weather source answered for a place: NASA POWER's wind rose, the
  * stations of NOAA and Meteostat near it, USGS's past quakes, NOAA's far stations and the Copernicus
- * heights (`T-M05-006`). A place is the pin rounded to a tenth
+ * heights. A place is the pin rounded to a tenth
  * of a degree (about 11 km), the only point that leaves us, so the exact pin is never kept here: each
  * distance is measured from it at the view. Kept a year, then asked again.
  *

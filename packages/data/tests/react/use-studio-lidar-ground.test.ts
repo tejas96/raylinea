@@ -8,7 +8,7 @@ import { stored } from './studio-document-origin';
 import { settle } from './studio-origin';
 
 /**
- * Roofs on their building's ground in LiDAR (`T-M05-002`, G1) and a system roof following Scan
+ * Roofs on their building's ground in LiDAR and a system roof following Scan
  * height while it is held (R6): on a site 2 m up, the scan's block tops at 11 m; a roof read 9 m
  * above its ground stands there with it.
  */
@@ -106,7 +106,7 @@ describe('LiDAR stands each roof on its building’s ground', () => {
 });
 
 /**
- * The scan lives in LiDAR alone (`T-M05-002`, the owner's audit, C1): the plain 3D view shows the
+ * The scan lives in LiDAR alone (the owner's audit, C1): the plain 3D view shows the
  * drawn roofs on the picture, at the picture's places, and builds no scan — one thing in one
  * place, and a phone pays for the scan only where a person opens it.
  */

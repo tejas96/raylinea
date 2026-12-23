@@ -1,5 +1,5 @@
 /**
- * The compass a roof's slope and a side are named by (`T-M05-002`, part e): eight ways. A side or
+ * The compass a roof's slope and a side are named by: eight ways. A side or
  * a face is said to face one of them; its exact bearing is stored and shown beside the word.
  */
 

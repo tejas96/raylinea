@@ -2,7 +2,7 @@ import type { TransportFailure } from '../format/transport-failure';
 import { type BasisPoints, basisPoints } from '../money/basis-points';
 
 /**
- * The price book (`M01-48`): a tenant's rates for everything that is not a catalog item, kept as
+ * The price book: a tenant's rates for everything that is not a catalog item, kept as
  * immutable versions. Contracts derives its `z.enum` from the tuple and the database mirrors it as
  * a pgEnum, so a basis added here is added to both in the same change.
  */
@@ -10,8 +10,8 @@ import { type BasisPoints, basisPoints } from '../money/basis-points';
 /**
  * How a rate applies to a job — what Quick mode and the money block multiply it by. A rate's name
  * is the tenant's own words; its basis is this closed set, because ₹1,450 per kW and ₹1,450 per
- * job are different businesses (`SCR-M01-15`). `per_kg_steel` is a kg of the studio's steel
- * (`T-M05-005`): the basis, not the name, is how the steel price is found, so a version holds at
+ * job are different businesses. `per_kg_steel` is a kg of the studio's steel:
+ * the basis, not the name, is how the steel price is found, so a version holds at
  * most one rate with it.
  *
  * Every basis a stored rate may have, and so every basis a reader knows.
@@ -58,7 +58,7 @@ export const PRICE_BOOK_RATE_BASES_OFFERED: readonly OfferedRateBasis[] =
 /** The basis a new rate starts on. */
 export const RATE_BASIS_START = 'per_job' satisfies OfferedRateBasis;
 
-/** The basis of the company's price for a kg of steel (`T-M05-005`). */
+/** The basis of the company's price for a kg of steel. */
 export const STEEL_RATE_BASIS = 'per_kg_steel' satisfies PriceBookRateBasis;
 
 /**
@@ -66,7 +66,7 @@ export const STEEL_RATE_BASIS = 'per_kg_steel' satisfies PriceBookRateBasis;
  * names), a rate this app cannot show refused, another refusal that would come back the same, or no
  * clear answer (`failed`) — the one a person may try again. `failed` carries why no readable answer
  * came (`failure`) or the server's own code, so the words never claim the version was not saved
- * when nobody knows (`F8-36`).
+ * when nobody knows.
  */
 export type PriceBookPublishProblem =
   | { readonly kind: 'steel_twice'; readonly names: readonly string[] }
@@ -91,13 +91,13 @@ export function rateBasesOfferedBeside(
 }
 
 /**
- * The builder's starting margin for a company that has published no price-book version
- * (§M01.5, `M01-28`): with no version, nothing else supplies one.
+ * The builder's starting margin for a company that has published no price-book version:
+ * with no version, nothing else supplies one.
  */
 export const PLATFORM_DEFAULT_MARGIN: BasisPoints = basisPoints(1800);
 
 /**
- * The highest margin the builder accepts (`M05-69`: editable 0–60). A version's default margin
+ * The highest margin the builder accepts (editable 0–60). A version's default margin
  * above it would start every proposal at a margin the builder cannot hold.
  */
 export const MAX_MARGIN: BasisPoints = basisPoints(6000);

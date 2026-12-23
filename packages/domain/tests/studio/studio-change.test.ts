@@ -3,7 +3,7 @@ import { EMPTY_STUDIO_DOCUMENT, type Roof, type StudioDocument } from '../../src
 import { studioChangeOf } from '../../src/studio/studio-change';
 import { drawn, p } from './roof-step-run';
 
-/** What one change did, so Undo and Redo can name it (`T-M05-002`, part b). */
+/** What one change did, so Undo and Redo can name it. */
 
 const roof = drawn.roofs[0] as Roof;
 const shed: Roof = {

@@ -24,7 +24,7 @@ import { ImportStepList } from './ImportStepList.native';
 const PANEL_ABOVE = 720;
 
 /**
- * The catalog import wizard on the phone (`SCR-M01-17`, the 375 frames): a sheet over the page
+ * The catalog import wizard on the phone (the 375 frames): a sheet over the page
  * that opened it — full height with no handle for the four steps, sized to its content for the
  * matching wait and the run. The head stays in view; the step under it scrolls in one
  * `ScrollView`, so the empty step's picker can grow into the room the sheet leaves.

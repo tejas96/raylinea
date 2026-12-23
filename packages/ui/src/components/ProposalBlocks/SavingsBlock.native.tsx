@@ -94,9 +94,9 @@ function BillRow({
 }
 
 /**
- * What the system saves (`M06-11`): the month as the one large figure, today's bill beside the bill
+ * What the system saves: the month as the one large figure, today's bill beside the bill
  * with solar, the savings adding up until they pass the net cost, and three figures under them.
- * Every figure here is a projection, so its assumptions are printed with it (`F8-23`, `F8-07`). A
+ * Every figure here is a projection, so its assumptions are printed with it. A
  * bill nobody gave draws no bars, and a saving that never pays the cost back draws no payback.
  */
 export function ProposalSavingsBlock({

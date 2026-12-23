@@ -22,7 +22,7 @@ import type {
   BillingNeedsView,
 } from './BillingHome.types';
 
-/** A state's word as a chip: the word and its tone's mark (`F7-12`). */
+/** A state's word as a chip: the word and its tone's mark. */
 export function BillingStatusChip({ chip }: { chip: BillingChip }) {
   return <StatusChip label={chip.word} tone={chip.tone} density="expressive" />;
 }
@@ -33,7 +33,7 @@ const LINE_INK: Partial<Record<BillingChip['tone'], TextColor>> = {
   info: 'info',
 };
 
-/** SCR-M12-04's row: the name, its chip as marks, the figure in mono on the right edge, its line. */
+/** The row: the name, its chip as marks, the figure in mono on the right edge, its line. */
 function NeedRow({ row }: { row: BillingNeedRow }) {
   const ink = row.chip === null ? 'warning' : (LINE_INK[row.chip.tone] ?? 'warning');
   return (

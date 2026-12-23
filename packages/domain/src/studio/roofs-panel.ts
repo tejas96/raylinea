@@ -17,7 +17,7 @@ import { type RoofName, roofNameOf } from './roof-names';
 import { MATERIAL_NAME_MAX } from './roof-parts';
 
 /**
- * Roofs and the material picker (`T-M05-002`, part e): one of them open at a time. Roofs has its
+ * Roofs and the material picker: one of them open at a time. Roofs has its
  * own button beside the pencil, which only draws. The picker opens from a roof's sheet, never from
  * a row of Roofs: a row's whole face opens the roof's sheet, so a tap on its name never lands on a
  * type.

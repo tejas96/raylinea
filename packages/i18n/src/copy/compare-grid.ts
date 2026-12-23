@@ -1,7 +1,7 @@
 /**
  * `CompareGrid`'s own words (`packages/ui`'s `CompareGridWords`): a row's *Best*, the spoken
  * headings, a gap no row named, the loading name, the scroller's name, where the reader is on the
- * option axis and the steps along it — authored once, in three languages (`F3-07`).
+ * option axis and the steps along it — authored once, in three languages.
  * `COMPARE_GRID` holds the words the grid said before a caller named its own.
  */
 import type { Translator } from '../runtime';

@@ -25,7 +25,7 @@ import { readOf } from './read';
 import { ownersRead } from './use-owners';
 import { useSession } from './use-session';
 
-/** The cap steps that draw a strip, so the Owner's counts are read only then (`M12-30`). */
+/** The cap steps that draw a strip, so the Owner's counts are read only then. */
 const AT_CAP: ReadonlySet<string> = new Set(CAP_HELD_STEPS);
 
 /** What the strip and the denial are built from, as both shells read it. */
@@ -49,7 +49,7 @@ export interface BillingStripAdapter {
 }
 
 /**
- * `SCR-SHELL-06` as both shells draw it, assembled once (Law 11): the strip's read, its one act,
+ * The design as both shells draw it, assembled once (Law 11): the strip's read, its one act,
  * and the latest save the billing gate refused. Everyone reads the standing and the cap signals;
  * the Owner reads the home in the standing's place, and the counts only while a cap holds.
  */

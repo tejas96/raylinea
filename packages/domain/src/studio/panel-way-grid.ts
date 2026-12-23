@@ -2,7 +2,7 @@ import type { GroundBox, GroundPoint } from './ground';
 import { farFromLine, insideRings, type Quad } from './panel-quads';
 
 /**
- * The floor of one flat roof in small squares (`T-M05-004`): where the middle of a person may stand,
+ * The floor of one flat roof in small squares: where the middle of a person may stand,
  * which panels are in the way, and how far a person gets from where they come up.
  */
 

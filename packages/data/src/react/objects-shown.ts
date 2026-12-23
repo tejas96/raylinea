@@ -26,7 +26,7 @@ import type { ObjectShown } from './objects-screen-view';
 import { type GroundShift, shiftsOf } from './objects-shifts';
 
 /**
- * What the 3D view draws in the Objects step (`T-M05-003`): each thing at its place on screen, on
+ * What the 3D view draws in the Objects step: each thing at its place on screen, on
  * its roof's top there; each found thing still glass with its ring; the copy that waits for a tap.
  * The draw plan keeps them all inside the frame budget.
  */

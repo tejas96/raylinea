@@ -27,10 +27,10 @@ export interface BrandingSaveRow extends BrandingSettings {
 }
 
 /**
- * The Branding page's rows on the runtime pool (`SCR-M01-18`): the branding row and the
+ * The Branding page's rows on the runtime pool: the branding row and the
  * profile's logo pointer, written in ONE tenant transaction so a save never lands half (`D237`:
  * the logo is the profile's one value, which its own page writes too). A save equal to what is
- * stored writes and records nothing (`F4-07`).
+ * stored writes and records nothing.
  */
 @Injectable()
 export class SettingsBrandingRepository {

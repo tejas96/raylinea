@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { offeredDoors, offersDoor } from '../../src/shell/doors';
 import { shellViewFor } from '../../src/shell/shell-view';
 
-describe('offeredDoors — the doors a person’s shell may open (F7-48)', () => {
+describe('offeredDoors — the doors a person’s shell may open', () => {
   it.each([
     {
       who: 'an EPC Owner',

@@ -31,7 +31,7 @@ import {
   ProposalsRepository,
 } from './proposals.repository';
 
-/** A refusal the status machine or the lead's state gave (`M06-45`), as the route declares it. */
+/** A refusal the status machine or the lead's state gave, as the route declares it. */
 export function refusedAct(refusal: ProposalActRefusal): ContractException {
   return refusalWithFacts(proposalActRefusedEnvelope, HttpStatus.UNPROCESSABLE_ENTITY, {
     code: PROPOSAL_ACT_REFUSED,
@@ -40,7 +40,7 @@ export function refusedAct(refusal: ProposalActRefusal): ContractException {
   });
 }
 
-/** A commit the draft could not take (`M06-25`): the typed value stays, nothing was overwritten. */
+/** A commit the draft could not take: the typed value stays, nothing was overwritten. */
 export function conflictOf(
   outcome: Extract<CommitOutcome, { outcome: 'stale' | 'lead-moved' }>,
 ): ContractException {
@@ -58,9 +58,9 @@ export function conflictOf(
 }
 
 /**
- * A proposal's draft (`M06-02`, `M06-25`, `T-M06-032`): started on a lead, read whole, and saved
+ * A proposal's draft: started on a lead, read whole, and saved
  * step by step on the revision each step was typed on. Every figure it answers is domain's, worked
- * out on the server (`F4-04`).
+ * out on the server.
  */
 @Injectable()
 export class ProposalsService {
@@ -82,7 +82,7 @@ export class ProposalsService {
     return this.assembler.detail(reader, facts);
   }
 
-  /** Starts a proposal on the lead, or opens its one draft again (`T-M06-001`). */
+  /** Starts a proposal on the lead, or opens its one draft again. */
   async start(
     reader: LeadReader,
     leadId: string,
@@ -121,7 +121,7 @@ export class ProposalsService {
     }
   }
 
-  /** One commit: the steps and lead facts sent, on the revision they were typed on (`M06-25`). */
+  /** One commit: the steps and lead facts sent, on the revision they were typed on. */
   async edit(
     reader: LeadReader,
     proposalId: string,
@@ -154,7 +154,7 @@ export class ProposalsService {
   }
 
   /**
-   * Step 4's fill (`M06-10`, `T-M06-033`): the yield for the site's point from the source of record,
+   * Step 4's fill: the yield for the site's point from the source of record,
    * or the built-in estimate when it does not answer; `reset` also drops the person's own figures.
    */
   async fillEnergy(
@@ -196,7 +196,7 @@ export class ProposalsService {
     return this.committed(reader, proposalId, body.revision, change, body.capturedAt, act, figures);
   }
 
-  /** *Reset*: the timeline or the payment plan takes the company's template in force again (`M06-12`, `M06-13`). */
+  /** *Reset*: the timeline or the payment plan takes the company's template in force again. */
   async resetStep(
     reader: LeadReader,
     proposalId: string,

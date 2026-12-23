@@ -6,7 +6,7 @@ import { mounted, opened, shown, sitesSent } from './site-details-support';
 import { answerNext, designId, holdWrites, origin, READS_ONLY_ROLE, SANGLI } from './studio-origin';
 
 /**
- * Site details (`SCR-M05-01`) through the real client: the form opens from the design's read, a
+ * Site details through the real client: the form opens from the design's read, a
  * typed address is searched once it rests, a picked place and a typed point set the pin, a map
  * service that is down leaves coordinates working, and the save starts the design.
  */

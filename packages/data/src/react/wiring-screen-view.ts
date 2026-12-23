@@ -49,7 +49,7 @@ import type {
 import type { WiringPressing } from './wiring-pressing';
 
 /**
- * What the Wiring step shows (`T-M05-006`), as values: the offer, the bar at rest, and the one part that
+ * What the Wiring step shows, as values: the offer, the bar at rest, and the one part that
  * stands at the foot over it. The page says the words.
  */
 

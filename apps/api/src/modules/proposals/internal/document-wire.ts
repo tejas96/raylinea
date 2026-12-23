@@ -28,10 +28,10 @@ import { minorUnitsToDecimal } from '@raylinea/domain/server';
 import { type FieldSetReader, fieldSetWire } from './field-set-wire';
 
 /*
- * The proposal's one value set as the wire carries it (`M06-50`, `F5-38`): a draft's live assembly
+ * The proposal's one value set as the wire carries it: a draft's live assembly
  * and a version's frozen snapshot go through the SAME mapping, so the builder, the document, the
  * print page and the customer's link read one shape. Our cost and the margin leave here only for a
- * reader who may see cost, and never from a version (`M06-09`).
+ * reader who may see cost, and never from a version.
  */
 
 /** What the wire names of a document that its snapshot does not hold. */
@@ -78,7 +78,7 @@ function signedPercent(share: number): string {
   return share < 0 ? `-${basisPointsToPercent(-share)}` : basisPointsToPercent(share);
 }
 
-/** The money block on the wire; the margin only for a reader who may see cost (`M06-37`). */
+/** The money block on the wire; the margin only for a reader who may see cost. */
 export function moneyWire(money: ProposalMoney, reader: FieldSetReader): ProposalMoneyWire {
   const digits = reader.minorUnitDigits;
   const { figures } = money;
@@ -170,7 +170,7 @@ function generationWire(snapshot: LiveDocument): ProposalGeneration | null {
           ? { kind: 'estimate' }
           : { kind: 'record', databases: [...source.databases] },
     grain: made.grain,
-    /* `M06-10`: a figure filled from the size and the location is `estimated`, never stronger. */
+    /* A figure filled from the size and the location is `estimated`, never stronger. */
     tier: 'estimated',
     capacityChangedSinceEdit: capacityChangedSinceEdit(
       snapshot.fields.performance,
@@ -274,7 +274,7 @@ function factValueWire(value: VersionFactValue, digits: number) {
     : { ...value };
 }
 
-/** What moved between two versions, on the wire (`M06-42`). */
+/** What moved between two versions, on the wire. */
 export function diffWire(diff: VersionDiff, digits: number): NonNullable<ProposalVersion['diff']> {
   return {
     changes: diff.changes.map((change) => ({

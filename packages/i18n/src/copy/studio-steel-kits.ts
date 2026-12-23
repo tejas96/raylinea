@@ -9,7 +9,7 @@ type T = Translator['t'];
 
 /**
  * The Structure step's sheets for a maker's table, the legs that met a thing, a pergola and the
- * rail-less points with no rib (`T-M05-005`), and More's items for them. mm, kg, m², ° and MNRE are
+ * rail-less points with no rib, and More's items for them. mm, kg, m², ° and MNRE are
  * never translated.
  */
 

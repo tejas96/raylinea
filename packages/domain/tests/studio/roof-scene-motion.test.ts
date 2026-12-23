@@ -17,7 +17,7 @@ import {
 import { shaped } from './roof-sheet-support';
 
 /**
- * How the 3D model moves into a change (`T-M05-002`, part e, S18): each change of state moves —
+ * How the 3D model moves into a change: each change of state moves —
  * a roof rises, grows, shrinks, fades, folds, turns; a parapet sinks or rises — and a roof whose
  * outline moved follows the hand with no motion of its own.
  */

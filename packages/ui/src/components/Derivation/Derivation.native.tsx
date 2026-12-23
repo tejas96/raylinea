@@ -48,7 +48,7 @@ interface NativeDerivationProps extends DerivationProps {
  *
  * `Provenance` is the always-visible **label**; this is the openable **argument**. They are not
  * alternatives, which is why there is no `tier` prop here — passing one would let a caller retire
- * a persistent label behind a disclosure (`F8-07`).
+ * a persistent label behind a disclosure.
  *
  * The trigger is a real 44px control announcing its expanded state, and the panel renders **in the
  * flow beneath its own row** — never a floating layer, which is the tooltip failure mode this

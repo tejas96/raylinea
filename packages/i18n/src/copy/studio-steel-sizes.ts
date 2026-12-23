@@ -6,7 +6,7 @@ import { type PartForm, steelPartWord } from './studio-steel-parts';
 type T = Translator['t'];
 
 /**
- * The sizes on the steel and a picked part (`T-M05-005`): each mark one short line with its number in
+ * The sizes on the steel and a picked part: each mark one short line with its number in
  * it. A part is called by its one name from Parts (`steelPartWord`). A section's name
  * (C 70 × 40 × 15 × 2.0), a bolt's (M12), mm and kg are never translated; never a word that says
  * strong, safe, enough or passed.

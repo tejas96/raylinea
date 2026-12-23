@@ -1,4 +1,4 @@
-/* The card that offers a layout (`T-M05-004`, S1, S9 to S18): its pictures, how the roof holds the
+/* The card that offers a layout: its pictures, how the roof holds the
    panels, how many, what they make and the yes. */
 .hg-panels-card[data-part="card"] {
   inline-size: min(100%, calc(var(--sp-24) * 8.9));

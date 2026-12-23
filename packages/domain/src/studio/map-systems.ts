@@ -1,5 +1,5 @@
 /**
- * The place systems a drone map is drawn in (`T-M05-002d`), as far as the studio reads them: UTM
+ * The place systems a drone map is drawn in, as far as the studio reads them: UTM
  * zones on WGS 84, WGS 84 itself in degrees, and Web Mercator — what drone tools write. A map in
  * another system has its scale read when its unit is the metre, and its place is not.
  */

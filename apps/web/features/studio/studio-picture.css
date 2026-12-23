@@ -1,4 +1,4 @@
-/* The studio's picture chip, its three pictures, and the pin on the ground (`T-M05-002a`). */
+/* The studio's picture chip, its three pictures, and the pin on the ground. */
 /* The picture button and its three pictures. */
 .hg-studio-picture {
   position: relative;
@@ -220,7 +220,7 @@
   visibility: hidden;
 }
 
-/* Your picture (`T-M05-002d`): the plan's row under the pictures — its name and page, its eye and
+/* Your picture: the plan's row under the pictures — its name and page, its eye and
    its lock. */
 .hg-studio-plan-row {
   display: flex;

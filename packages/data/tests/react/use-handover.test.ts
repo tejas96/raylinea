@@ -19,8 +19,8 @@ import { answerNext, mountedOver, origin, readsOf, settle } from './projects-ori
 import { leadDetail, PRIYA } from './quick-add-origin';
 
 /**
- * The handover (`SCR-M08-06`) through the real client: what it checks, read only while the flow
- * is open, and the referral asked in it — a new lead referred by this customer (`M08-47`), or the
+ * The handover through the real client: what it checks, read only while the flow
+ * is open, and the referral asked in it — a new lead referred by this customer, or the
  * record the number already belongs to.
  */
 

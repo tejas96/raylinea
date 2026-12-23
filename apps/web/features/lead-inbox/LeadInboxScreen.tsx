@@ -20,7 +20,7 @@ import { INBOX_STAGE_FROM, LEAD_IMPORT_PATH, leadPath } from './constants';
 import { useInboxKeys } from './hooks/use-inbox-keys';
 
 /**
- * The Lead Inbox on the web (`SCR-M02-02`): the owner's morning triage. Below the stage's room the
+ * The Lead Inbox on the web: the owner's morning triage. Below the stage's room the
  * phone's deck — the newest lead with the faces under it and Up next below; from it, one wide stage
  * with the team docked inside and the rest of the queue as tiles. What is read, acted on, selected
  * and given is `useLeadInboxScreen`'s and what it draws `LeadInbox`'s, the phone's too; the web's

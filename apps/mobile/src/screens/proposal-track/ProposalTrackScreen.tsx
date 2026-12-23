@@ -20,7 +20,7 @@ import { styles } from './styles';
 type Props = StaticScreenProps<{ proposalId: string; share?: string }>;
 
 /**
- * A proposal after it is built, on the phone (`SCR-M06-18`): the rep, one hand, between visits,
+ * A proposal after it is built, on the phone: the rep, one hand, between visits,
  * came to see what happened and do the one next thing — share, call, make a version, confirm the
  * win — and would be let down by a screen that claims a delivery it never saw, or an act to hunt
  * for. What is read and sent is `useProposalTrackScreen`'s, the web's too; the phone's own parts

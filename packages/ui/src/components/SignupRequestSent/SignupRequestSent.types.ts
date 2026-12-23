@@ -14,8 +14,8 @@ export interface SignupRequestSentWords {
 }
 
 /**
- * Where *Request to join* lands (`M01-09`; `SCR-M01-02` `m-request-sent`, `d-request-sent`,
- * decisions 19 and 24): what was sent and to whom, who it was sent as, and the one route back to
+ * Where *Request to join* lands:
+ * what was sent and to whom, who it was sent as, and the one route back to
  * creating, held at the column's foot. Off the flow, so it carries no step header.
  */
 export interface SignupRequestSentProps {

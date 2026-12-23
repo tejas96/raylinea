@@ -20,7 +20,7 @@ import type { PanelGround } from './use-panel-design';
 import { useWiringAsk } from './use-wiring-ask';
 import { useWiringBatteries } from './use-wiring-catalog';
 
-/** The wirings the studio offers (`T-M05-006`), and the one a person looks at. */
+/** The wirings the studio offers, and the one a person looks at. */
 export interface WiringOfferRead {
   readonly offered: WiringOffered | null;
   /** The one picked, as a yes would save it; `null` while it is worked out, or where none can be. */

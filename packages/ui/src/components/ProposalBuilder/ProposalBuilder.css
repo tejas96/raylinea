@@ -1,4 +1,4 @@
-/* The proposal builder's frame (`T-M06-002`): a focus screen. It fills the room its caller gives
+/* The proposal builder's frame: a focus screen. It fills the room its caller gives
    it — the page's whole height — and scrolls only its step. Tokens only; motion is transform and
    opacity from the motion tokens, and falls to the end state under reduced motion. */
 .hg-pbf {
@@ -206,7 +206,7 @@
   transform: translateX(3px);
 }
 
-/* ── a settings page's parts on the phone (`T-M01-030`) ─────────────────── */
+/* ── a settings page's parts on the phone ─────────────────── */
 .hg-pbf-capsule-still {
   padding: 0 var(--sp-5);
   cursor: default;

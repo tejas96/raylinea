@@ -26,17 +26,16 @@ import type {
 import type { PresentedToken } from './customer-link.token.admin.repository';
 
 /*
- * What the server knows when a token is presented (`F5-19`, `F5-21`, `F5-25`), read on the
+ * What the server knows when a token is presented, read on the
  * company's own transaction: the link, its deal as it stands now — the phase is the deal's state,
- * never stored — the version it serves, the trailing-hour counts of the link's own rows (`F5-78`),
- * and the person the page names. Billing state and money owed are not read here at all (`F5-23`,
- * `F5-24`).
+ * never stored — the version it serves, the trailing-hour counts of the link's own rows,
+ * and the person the page names. Billing state and money owed are not read here at all.
  */
 
 const MS_PER_MINUTE = 60_000;
 const ANSWERS = ['accepted', 'negotiate_requested', 'declined'] as const;
 
-/** The person a page names, and the work a customer's act goes to (`F5-55`). */
+/** The person a page names, and the work a customer's act goes to. */
 export interface NamedMember {
   readonly userId: string;
   readonly name: string;
@@ -116,7 +115,7 @@ async function windowCounts(tx: DbTransaction, tenantId: string, linkId: string,
 }
 
 /**
- * The person the page names and a customer's act goes to (`F5-55`, `T-F5-001`): the lead's owner —
+ * The person the page names and a customer's act goes to: the lead's owner —
  * the project's manager once the deal is won — then whoever minted the link, then an EPC Owner,
  * active members only. `null` only where the company has no active member left to name.
  */

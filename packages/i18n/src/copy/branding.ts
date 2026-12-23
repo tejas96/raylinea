@@ -1,7 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
- * The Branding page's words (`SCR-M01-18`, `M01-50`), authored once for both platforms (Law 11) in
- * three languages (`F3-07`). The standing line, the logo's refusal and the switch names are chosen
+ * The Branding page's words, authored once for both platforms (Law 11) in
+ * three languages. The standing line, the logo's refusal and the switch names are chosen
  * here from the facts the page holds; the colour field's own words are `brand-colour-field.ts`'s.
  * The tax number's name is the market pack's (`taxIdLabel`), never typed here.
  */
@@ -75,7 +75,7 @@ const BRANDING = {
 } as const;
 
 /**
- * The customer's link page as the preview draws it, before the page itself is built (`T-F5-001`):
+ * The customer's link page as the preview draws it, before the page itself is built:
  * its words are the customer's, so that task reuses these as they stand.
  */
 const LINK_PAGE = {

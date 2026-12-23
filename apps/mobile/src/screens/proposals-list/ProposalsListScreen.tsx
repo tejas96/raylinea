@@ -6,7 +6,7 @@ import { ProposalsListBody } from './components/ProposalsListBody';
 import { useProposalsListMoves } from './hooks/use-proposals-list-moves';
 
 /**
- * The proposals list on the phone (`SCR-M06-19`, `M06-48`), the pill's Proposals door: a rep
+ * The proposals list on the phone, the pill's Proposals door: a rep
  * between visits finds one proposal and sees where each stands, or starts one — in one hand, on a
  * slow network, with long names in Hindi or Marathi, so each proposal is its own card. What is
  * read, filtered and started is `useProposalListScreen`'s, the web's too; the phone's own parts are

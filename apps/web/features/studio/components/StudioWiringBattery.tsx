@@ -112,7 +112,7 @@ function staysOf({ box, inverterKw }: BatteryCardView, { say }: WiringFacts) {
   return inverterKw === null ? null : { kw: say.kw(inverterKw) };
 }
 
-/** What still runs when the power goes (`T-M05-006`, `E11`): no battery, or one of two sizes. */
+/** What still runs when the power goes: no battery, or one of two sizes. */
 export function StudioWiringBattery({ facts, battery }: Facts & { battery: BatteryCardView }) {
   const { studio, words } = facts;
   const { moves } = studio.wiring;

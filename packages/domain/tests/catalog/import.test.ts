@@ -44,7 +44,7 @@ describe("importRunProgress and countImportResults — the run's figures", () =>
     ['nothing run yet', {}, { done: 0, total: 0 }],
     ['every row still to write', { pending: 405, left_out: 7 }, { done: 0, total: 405 }],
     [
-      'the board’s run, part way (`SCR-M01-17` pass 3)',
+      'the board’s run, part way',
       { price_applied: 150, product_created: 60, failed: 8, pending: 187, left_out: 7 },
       { done: 218, total: 405 },
     ],
@@ -74,7 +74,7 @@ describe("countImportMatches — the preview's figures", () => {
       { rows: 5, matched: 2, newItems: 1, needsAttention: 1, leftOut: 1 },
     ],
     [
-      'the brief’s file of 412 (`SCR-M01-17` decision 3)',
+      'the brief’s file of 412',
       { price_override: 300, own_item_price: 18, new_item: 87, needs_attention: 7 },
       { rows: 412, matched: 318, newItems: 87, needsAttention: 7, leftOut: 0 },
     ],

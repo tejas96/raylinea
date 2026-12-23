@@ -19,7 +19,7 @@ import { SIGN_IN } from './sign-in';
 import { REQUIRED_FIELD } from './validation';
 
 /**
- * Invite Teammate's words (`SCR-M01-07`), in both lives — Team's editor and the setup step. Every
+ * Invite Teammate's words, in both lives — Team's editor and the setup step. Every
  * word of the screen is here, so the parts that draw the refusals and the setup
  * step add no catalog entries.
  */
@@ -179,7 +179,7 @@ export interface AfterSendStep {
   readonly line: TranslatedText | null;
 }
 
-/** The setup step's own words, over the form's (`SCR-M01-07` m-default, d-default, m-cap-reached). */
+/** The setup step's own words, over the form's. */
 export interface SetupInviteWords {
   readonly skip: TranslatedText;
   /** The way on at the cap, where nothing can be sent. */
@@ -237,7 +237,7 @@ function refusalWords(
 /**
  * One field's answer to a press (`InviteForm`'s binder): the name's in the form's translated words,
  * the number's in the door's (`phoneDigitsMismatch`, `SIGN_IN.digitsMismatch`) — an empty one as
- * the name's empty field, one whose count is right as a number nothing can be sent to — and the roles' as the refusal over the list (F2-21).
+ * the name's empty field, one whose count is right as a number nothing can be sent to — and the roles' as the refusal over the list.
  */
 export function inviteFieldWords(
   words: InviteWords,

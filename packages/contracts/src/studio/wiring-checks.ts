@@ -15,7 +15,7 @@ import type { z } from 'zod';
 import { issueAt } from './steel-shared';
 
 /**
- * What the wiring of a design must hold together (`T-M05-006`): one answer for each panel, and no name of
+ * What the wiring of a design must hold together: one answer for each panel, and no name of
  * a model, an inverter, a string or a battery that is not there. A panel is read by the stretch it lies in,
  * never one by one, so a body full of long runs costs what a short one does.
  */

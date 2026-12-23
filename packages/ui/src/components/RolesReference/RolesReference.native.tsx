@@ -16,7 +16,7 @@ import { RoleTile } from './RoleTile.native';
 /**
  * The Roles reference on the phone: the lede with its ask (the bar holds the title), the counts'
  * banner when they did not load, the twelve roles as one card of rows, and the opened role's sheet.
- * Read-only: no act here changes a role (`M01-21`).
+ * Read-only: no act here changes a role.
  */
 export function RolesReference({ words, read, title, back = null }: RolesReferenceProps) {
   const [open, setOpen] = useState<RolePreset | null>(null);

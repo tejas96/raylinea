@@ -1,4 +1,4 @@
-/* Global Search on the web (`SCR-SHELL-02`): the desktop's palette is `Modal`'s frame placed under
+/* Global Search on the web: the desktop's palette is `Modal`'s frame placed under
    the top of the page; this lays out only what it holds — the field staying in view over the
    results, and the keys at its foot — and the page `/search` draws below the desktop width. The
    results themselves are `SearchResults`'. */

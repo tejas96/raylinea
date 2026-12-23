@@ -28,7 +28,7 @@ import type { PostMade } from './steel-maker-pergola-joints';
 import { placeOf } from './steel-maker-run';
 
 /**
- * A pergola's posts (`T-M05-005`): each on its front or back line, its foot moved in from past the
+ * A pergola's posts: each on its front or back line, its foot moved in from past the
  * roof's edge until it stands clear of the parapet's inner face and of what stands on the roof, its
  * plate and its anchors round it (`footAnchors`), its size, foot and bolts a person's where they set them.
  */

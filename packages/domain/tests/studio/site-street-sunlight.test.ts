@@ -6,7 +6,7 @@ import { SUN_EYE_M, sunBlockersOf } from '../../src/studio/site-sun-blockers';
 import { sunSharesOf, yearSunSamples } from '../../src/studio/site-sunlight';
 
 /**
- * Sunlight on the whole street (`T-M05-002`, S2.6, H8): each metre of the scan worked out by the one
+ * Sunlight on the whole street (S2.6, H8): each metre of the scan worked out by the one
  * shade model the roofs and the chart read — an eye just over the model's own height there — so the
  * street, a roof's number and the chart cannot disagree.
  */
@@ -103,7 +103,7 @@ describe('sunlight on the street', () => {
 });
 
 /**
- * Sunlight on roofs only (`T-M05-002`, the LiDAR board, I1, L3): only the cells a building's outline
+ * Sunlight on roofs only (the LiDAR board, I1, L3): only the cells a building's outline
  * or a drawn roof touches are worked; the ground keeps the dim photo.
  */
 describe('the roof cells of the street', () => {

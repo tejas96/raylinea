@@ -50,10 +50,10 @@ import './shell.css';
  * The web shell around every inside page. From the desktop width up: the frosted sidebar — the
  * wordmark, the bell and the fold, the company, the search, the person's work, the settings list
  * and the account with the theme switch at its foot; folded, its icons alone. Below it, the phone's layout: a top bar with the
- * search, the bell and the account as icons, and the floating bottom pill with the destinations. The bell opens the notification centre beside the page (`SCR-SHELL-03`). Every fact is `useShellScreen()`'s, the phone's too, and every part is
+ * search, the bell and the account as icons, and the floating bottom pill with the destinations. The bell opens the notification centre beside the page. Every fact is `useShellScreen()`'s, the phone's too, and every part is
  * `packages/ui`'s; this composes and routes. A removal (`S1.wrong.4`) replaces the rail and the
  * page with Frame 8, on whichever route is open — every read is refused there. A device gone
- * offline sees the one no-connection screen instead of blocks that would wait forever (`F8-36`).
+ * offline sees the one no-connection screen instead of blocks that would wait forever.
  */
 export function ShellScreen({ children, strip }: { children: ReactNode; strip?: ReactNode }) {
   return (
@@ -65,7 +65,7 @@ export function ShellScreen({ children, strip }: { children: ReactNode; strip?: 
   );
 }
 
-/** `strip`: the billing strip (`SCR-SHELL-06`), pinned between the header and the page. */
+/** `strip`: the billing strip, pinned between the header and the page. */
 function ShellIn({ children, strip }: { children: ReactNode; strip?: ReactNode }) {
   const t = useTranslate();
   const screen = useShellScreen();

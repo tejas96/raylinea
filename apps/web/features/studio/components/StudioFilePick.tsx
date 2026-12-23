@@ -6,7 +6,7 @@ import { createContext, type ReactNode, useCallback, useContext, useRef } from '
 import { pickedFileOf } from '../hooks/use-own-picture-file';
 
 /**
- * The system's own file picker for Your picture (`T-M05-002d`, board 1.2), one for the chip's menu
+ * The system's own file picker for Your picture, one for the chip's menu
  * and for Pick another. It offers the files the studio reads; the others stay grey.
  */
 

@@ -7,7 +7,7 @@ import { NO_VISIBILITY, resolveVisibility, VISIBILITY_MATRIX } from '../../src/a
 
 const fixedDomains = Object.keys(VISIBILITY_MATRIX) as VisibilityDomain[];
 
-describe('F2-10, F2-11, F2-13 — a rep who also surveys: OR on grants, widest on scope', () => {
+describe('the rule — a rep who also surveys: OR on grants, widest on scope', () => {
   const pair: readonly RolePreset[] = ['sales_executive', 'survey_engineer'];
 
   it('sees own leads, with the assigned ones beside, and the rep is the role doing the work', () => {
@@ -45,7 +45,7 @@ describe('F2-10, F2-11, F2-13 — a rep who also surveys: OR on grants, widest o
   });
 });
 
-describe('F2-14 — a manager who also does field work: one domain never widens another', () => {
+describe('the rule — a manager who also does field work: one domain never widens another', () => {
   const pair: readonly RolePreset[] = ['sales_manager', 'field_technician'];
 
   it.each([
@@ -75,7 +75,7 @@ describe('F2-14 — a manager who also does field work: one domain never widens 
   });
 });
 
-describe('F2-12 — the same surface, scoped by role', () => {
+describe('the rule — the same surface, scoped by role', () => {
   it.each([
     ['sales_executive', 'own'],
     ['sales_manager', 'team'],
@@ -89,7 +89,7 @@ describe('F2-12 — the same surface, scoped by role', () => {
   });
 });
 
-describe('F2-15 — the answer is a function of the preset SET and nothing else', () => {
+describe('the rule — the answer is a function of the preset SET and nothing else', () => {
   const stack: readonly RolePreset[] = ['sales_manager', 'field_technician', 'finance'];
   const shuffled: readonly RolePreset[] = ['finance', 'field_technician', 'sales_manager'];
   const doubled: readonly RolePreset[] = [...stack, 'sales_manager', 'finance'];

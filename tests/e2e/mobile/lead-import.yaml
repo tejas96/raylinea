@@ -1,4 +1,4 @@
-# Lead import (`SCR-M02-05`, `M02-18`): the wizard opens on its first step — the four steps named,
+# Lead import: the wizard opens on its first step — the four steps named,
 # each under its own bar, none drawn over another — the picker for the old spreadsheet and the
 # promise that nothing is imported until Import — and its
 # way back returns to the Leads list. Maestro cannot hand the system's document picker a file, so

@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 import { askToPush, onPushArrived, pushToken, thisPlatform } from './messaging';
 
 /**
- * Binds this handset to the signed-in person for as long as they are signed in (`F6-13`).
+ * Binds this handset to the signed-in person for as long as they are signed in.
  *
  * Mounted ONCE, by the navigator. The wire is `packages/data`'s and the native calls are
  * `messaging.ts`'s; this only says when — which is the whole of the flow, and why it is a hook
@@ -11,7 +11,7 @@ import { askToPush, onPushArrived, pushToken, thisPlatform } from './messaging';
  *
  * Every step may legitimately answer no. A person who declines the permission, a simulator that
  * has no APNs token, a network that is down — each ends with no registration and a full inbox,
- * because the record is the truth and push is best effort (`F6-06`).
+ * because the record is the truth and push is best effort.
  */
 export function usePushRegistration(): void {
   const { notification } = useRepositories();
@@ -24,7 +24,7 @@ export function usePushRegistration(): void {
     let cancelled = false;
 
     /* Every step may answer no, and a network that refuses is not a reason to break a screen:
-       the record is the truth and the inbox already has it (`F6-06`). */
+       the record is the truth and the inbox already has it. */
     async function bind() {
       try {
         if (!(await askToPush())) return;
@@ -60,7 +60,7 @@ export function usePushRegistration(): void {
     () =>
       onPushArrived(() => {
         /* Arrivals are displayed by `messaging.ts`; a TAP routes to its subject through the
-           navigator's linking (`navigation/linking.ts`, `F6-02`). */
+           navigator's linking (`navigation/linking.ts`). */
       }),
     [],
   );

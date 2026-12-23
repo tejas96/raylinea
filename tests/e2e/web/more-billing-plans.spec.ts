@@ -19,7 +19,7 @@ import { conversionOf, previewOf } from '../support/plan-previews';
 import { passTheOwnersMark } from '../support/shell';
 
 /**
- * `/more/billing/plans` (`SCR-M12-03`): the plans, one review before anything moves, and the
+ * `/more/billing/plans`: the plans, one review before anything moves, and the
  * handoff. A fresh company is a real trial; no flow in CI drives a gateway, so a paid state is the
  * company's own home read back in it, and each pick's preview and act answer as the contract
  * shapes them — the api's own answers are `apps/api/tests/billing/plan-change-*.test.ts`'s.
@@ -115,7 +115,7 @@ test("a downgrade's review shows what it blocks before its confirm", async ({ pa
     en.t(P.usedOf, { used: '32', limit: en.t(PRICING.storageGb, { amount: '10' }) }),
   );
   await expect(sheet).toContainText(en.t(P.noRefund));
-  /* The block is the consent surface: it stands above the act that confirms it (`M12-49`). */
+  /* The block is the consent surface: it stands above the act that confirms it. */
   expect((await settledBox(blocks)).y).toBeLessThan((await settledBox(confirm)).y);
   expect(scheduled).toBe(0);
   await confirm.click();
@@ -197,7 +197,7 @@ test('a handoff the gateway refused leaves the trial as it was and says so', asy
 /**
  * As in `more-billing.spec.ts`, the reader is the owner's own session read back as a Sales
  * Manager's: the page reads the standing alone, draws the plans with no price and no act, and
- * names whose act it is (`M12-56`).
+ * names whose act it is.
  */
 test('a member sees the plans and whose act it is, with no price', async ({ page }) => {
   await start(page);

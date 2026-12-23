@@ -79,9 +79,9 @@ export function Providers({ children }: { children: ReactNode }) {
 }
 
 /**
- * The browser's first language where the set holds it (`F3-03`), else null — never the source
+ * The browser's first language where the set holds it, else null — never the source
  * language in its place: the language step tells a person whose device is outside the set that
- * English was chosen for them (`SCR-M01-03`), and it cannot tell that from an English device. The
+ * English was chosen for them, and it cannot tell that from an English device. The
  * server has no browser to ask, so the first paint is the server's English either way; the mount
  * moves to the device's language once it is mounted.
  */
@@ -92,9 +92,9 @@ function deviceLanguage(): UiLanguage | null {
 
 /**
  * The market's formats in the reader's words: the language the mount follows names a date's month
- * and weekday (`F3-22`). Inside the language provider, because only it knows the active language.
+ * and weekday. Inside the language provider, because only it knows the active language.
  * Every provenance label's words and every disclosure line's are mounted here too, once: neither
- * has English of its own, and each throws without them (`F3-12`, `F8-20`). Built on each render of this mount, which a language change
+ * has English of its own, and each throws without them. Built on each render of this mount, which a language change
  * causes, so every label redraws in the new language.
  */
 function ReaderMarket({ children }: { children: ReactNode }) {
@@ -110,7 +110,7 @@ function ReaderMarket({ children }: { children: ReactNode }) {
 
 /**
  * Inside `DataProvider`, because the language the mount follows is the signed-in person's
- * (`F3-02`) and only the session knows who that is. The FOLLOW is `@raylinea/i18n/react`'s and
+ * and only the session knows who that is. The FOLLOW is `@raylinea/i18n/react`'s and
  * shared with the phone; what stays here is web's alone — `<html lang>` and `dir`, which the
  * server wrote for the source locale and which assistive technology reads on every switch.
  */

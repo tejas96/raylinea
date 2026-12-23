@@ -29,7 +29,7 @@ export interface Invite {
 }
 
 /**
- * Invite Teammate's send (`M01-12`): one invite per press, the repository's creation key making a
+ * Invite Teammate's send: one invite per press, the repository's creation key making a
  * retried press the same invite, and what the answer means read from domain's `inviteOutcome`.
  * `onSent` runs once the invite exists — Team reads its list again, the setup step moves on.
  */

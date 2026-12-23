@@ -12,10 +12,10 @@ import { labelSchema, paragraphSchema, richTextValueSchema } from './document-co
 import { coverPictureKeySchema } from './proposals/vocabulary';
 
 /**
- * The tenant's document defaults (`M01-50`–`M01-54`): branding, the proposal template, the
+ * The tenant's document defaults: branding, the proposal template, the
  * timeline template and the payment-term templates — what every proposal is made of before a
  * tenant says otherwise. Each mirrors a domain view-model (`commerce/effective-settings.ts`). Every
- * word the tenant types here is one value, shown as written in every language (`F3-10`).
+ * word the tenant types here is one value, shown as written in every language.
  */
 
 /** `#RRGGBB` or `#RGB` — the same pattern the derivation accepts. */
@@ -35,21 +35,21 @@ export const brandingWriteSchema = z.object({
 });
 export type BrandingWrite = z.infer<typeof brandingWriteSchema>;
 
-/** The two answers `SCR-M01-18` draws: the colour that may be a word, and whether white may sit on the raw one. */
+/** The two answers the design draws: the colour that may be a word, and whether white may sit on the raw one. */
 export const compliantShadesSchema = z.object({
   brand: hexColourSchema,
   ink: hexColourSchema,
   whiteOnBrand: z.boolean(),
 });
 
-/** Branding as read: what was set, and the shades derived from it on this read — never stored (`F7-07`). */
+/** Branding as read: what was set, and the shades derived from it on this read — never stored. */
 export const brandingSchema = brandingWriteSchema.extend({
   shades: compliantShadesSchema.nullable(),
 });
 export type Branding = z.infer<typeof brandingSchema>;
 
 /**
- * The Branding page's save (`SCR-M01-18`): the colour, the letterhead and the logo commit as one.
+ * The Branding page's save: the colour, the letterhead and the logo commit as one.
  * The logo is the business profile's one stored value (`D237`) — absent keeps it, `null` clears
  * it — so the profile's own page and this one never disagree.
  */
@@ -78,7 +78,7 @@ export type BrandingRead = z.infer<typeof brandingReadSchema>;
 export const proposalSectionSchema = z.enum(PROPOSAL_SECTIONS);
 export type ProposalSection = z.infer<typeof proposalSectionSchema>;
 
-/** The cover's achievements block (`M06-08`): the tenant's own declarations. Only the kW figure carries a tier, `estimated · declared by you`; the two counts carry none (`F8-01`). */
+/** The cover's achievements block: the tenant's own declarations. Only the kW figure carries a tier, `estimated · declared by you`; the two counts carry none. */
 export const proposalCoverSchema = z.object({
   aboutCompany: paragraphSchema.nullable(),
   totalCapacityInstalledKw: z.number().nonnegative().nullable(),
@@ -86,20 +86,20 @@ export const proposalCoverSchema = z.object({
   citiesServed: z.number().int().nonnegative().nullable(),
 });
 
-/** A cover picture (`M06-07`): one of the platform's, or the company's own stored photo. */
+/** A cover picture: one of the platform's, or the company's own stored photo. */
 export const coverPictureSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('platform'), key: coverPictureKeySchema }),
   z.object({ kind: z.literal('own'), fileId: uuidSchema }),
 ]);
 export type CoverPictureWire = z.infer<typeof coverPictureSchema>;
 
-/** The document defaults (`M01-51`): the save keeps the terms in whatever the list says (`SCR-M01-19`). */
+/** The document defaults: the save keeps the terms in whatever the list says. */
 export const proposalTemplateSchema = z.object({
   cover: proposalCoverSchema.nullable(),
   sectionsIncluded: z.array(proposalSectionSchema),
   defaultTerms: richTextValueSchema,
   /**
-   * The picture every new proposal's cover starts with (`T-M01-030`). Optional: a save without it
+   * The picture every new proposal's cover starts with. Optional: a save without it
    * keeps what is stored, and an api built before the field answers without it — the platform's
    * first picture then stands.
    */
@@ -124,7 +124,7 @@ export const timelinePhaseSchema = z.object({
   description: paragraphSchema,
 });
 
-/** The project-timeline template (`M01-52`): ordered phases, the order as sent. */
+/** The project-timeline template: ordered phases, the order as sent. */
 export const timelineTemplateSchema = z.object({
   phases: z.array(timelinePhaseSchema).min(1).max(TIMELINE_PHASE_LIMIT),
 });
@@ -136,7 +136,7 @@ export const timelineTemplateReadSchema = timelineTemplateSchema.extend({
 });
 export type TimelineTemplateRead = z.infer<typeof timelineTemplateReadSchema>;
 
-/** The stage a tranche falls due on (`M01-54`): `M08-08`'s chain, never the terminal. */
+/** The stage a tranche falls due on: the chain, never the terminal. */
 export const projectChainStageSchema = z.enum(PROJECT_STAGE_CHAIN);
 export type ProjectChainStage = z.infer<typeof projectChainStageSchema>;
 
@@ -148,7 +148,7 @@ export const trancheLineSchema = z.object({
 });
 export type TrancheLine = z.infer<typeof trancheLineSchema>;
 
-/** What a save carries: the name and the lines; the sum rule is the server's verdict (`M01-54`). */
+/** What a save carries: the name and the lines; the sum rule is the server's verdict. */
 export const trancheTemplateWriteSchema = z.object({
   name: labelSchema,
   lines: z.array(trancheLineSchema).min(1).max(TRANCHE_LINE_LIMIT),

@@ -3,7 +3,7 @@ import { rowsUnderBox } from './panel-hit';
 import type { RowHandInput } from './row-hand-held';
 import type { RowMoves } from './row-hand-view';
 
-/** Which rows are in hand (`T-M05-004`, S31): one by a tap, several by a box, or all of them. */
+/** Which rows are in hand: one by a tap, several by a box, or all of them. */
 export function rowPicks(
   input: Pick<RowHandInput, 'document' | 'dispatch' | 'stands'>,
   hand: RowHand | null,

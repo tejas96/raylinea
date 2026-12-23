@@ -13,7 +13,7 @@ import type { SteelTapsDrawn } from './steel-drawn';
 import { floorUpAt } from './steel-walks-site-of';
 
 /**
- * What the 3D shows of the roofs being tapped (`T-M05-005`, `R02`, `R13`, `R15`, `E32`): each drain,
+ * What the 3D shows of the roofs being tapped: each drain,
  * beam, rib or lap tapped as a point, each slab joint or house end as a line, the first tap of a line
  * until its second; the purlins a line of screws gives and the ribs or laps beside one tapped, with
  * "You tapped here" on the line or point the finger gave and the spacing to the next. All of it is read

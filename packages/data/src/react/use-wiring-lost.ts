@@ -38,7 +38,7 @@ const stringsBefore = ({ before }: SteelStringsAsk): readonly StringDrawn[] =>
   }));
 
 /**
- * What the scene draws while a change asks about strings made by hand (`T-M05-006`, board `E41`), in the step
+ * What the scene draws while a change asks about strings made by hand, in the step
  * where it was made: the panels as they stand before it, each string in its colour, and the panels it would
  * take off in red. A row that an inverter or a battery stops, and what stands over one, mark it.
  */

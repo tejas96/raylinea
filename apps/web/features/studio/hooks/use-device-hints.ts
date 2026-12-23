@@ -4,7 +4,7 @@ import type { DeviceHints } from '@raylinea/domain';
 type NavigatorHints = Navigator & { readonly deviceMemory?: number };
 
 /**
- * What this device says of itself (`T-M05-002`, G034; the platform adapter): its processor cores
+ * What this device says of itself (G034; the platform adapter): its processor cores
  * and its memory in gigabytes, each `null` where the browser keeps it to itself.
  */
 export function deviceHintsNow(): DeviceHints {

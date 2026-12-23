@@ -18,7 +18,7 @@ import type {
 } from './CatalogImport.types';
 
 /**
- * What the wizard's lists and columns draw, beyond a single row (`SCR-M01-17`): the act's count, a
+ * What the wizard's lists and columns draw, beyond a single row: the act's count, a
  * group line's sample, the columns step's two sections. Pure: no markup, no data access.
  */
 

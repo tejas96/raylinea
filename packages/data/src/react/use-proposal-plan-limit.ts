@@ -5,7 +5,7 @@ import { queryKeys } from '../cache/keys';
 import { useRepositories } from './context';
 import { useSession } from './use-session';
 
-/** This cycle's proposal count against the plan, and when the count starts again (`M06-26`). */
+/** This cycle's proposal count against the plan, and when the count starts again. */
 export interface ProposalPlanLimit {
   readonly used: number;
   /** `null` where the plan sets no count — unlimited, or agreed by hand. */
@@ -14,7 +14,7 @@ export interface ProposalPlanLimit {
 }
 
 /**
- * What the Check sheet says when the plan's proposals are used (`T-M06-028`): the shipped usage
+ * What the Check sheet says when the plan's proposals are used: the shipped usage
  * read, which only a reader with the billing right holds. Anyone else reads `null`, and the sheet
  * names who can change the plan without a count. Read only while `open`.
  */

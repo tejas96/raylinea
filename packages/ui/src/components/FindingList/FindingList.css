@@ -1,7 +1,7 @@
 /* FindingList — THE GATE THAT MUST LIST EVERY FAILURE, which is why it is not a BannerStack.
 
-   M06-23 (P0) / SCR-M06-02's generate-failure-list, MS6-27's tap-to-locate issue cards, M05-58's
-   status + plain meaning + jump, MS11-07's ordered items with a worst-of verdict.
+   The generate-failure-list, the tap-to-locate issue cards, the
+   status + plain meaning + jump, the ordered items with a worst-of verdict.
 
    THE COUNT IS THE WHOLE AND IS NOT A PROP — it is derived from `findings` every render, so
    "Fix 5 issues to share" cannot disagree with the list beneath it. The only fold is `readyMode`,
@@ -10,7 +10,7 @@
    The status word beside each check is StatusMark with `mark={false}`: the row's own
    circle already carries the non-colour channel, so the pill keeps the words and drops the glyph.
 
-   The list is a heading on the page and each finding one tile (F7-49): the frame has no fill, no
+   The list is a heading on the page and each finding one tile: the frame has no fill, no
    shadow and no radius, the findings stand apart by space, and a finding's grey and flat rest are
    drawn by Ground.css's tiles list, so its controls turn white.
 

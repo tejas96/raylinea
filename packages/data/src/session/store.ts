@@ -37,7 +37,7 @@ import {
  * The real session store, authored ONCE for both platforms. It starts `checking` and asks the
  * server who the cookies belong to; the credentials themselves never pass through here — the
  * transport carries them. `verifyOtp`, `signInWithGoogle` and the invite's join are where a shared
- * device changes hands (`F4-37`).
+ * device changes hands.
  */
 export function createSessionStore(config: {
   auth: AuthRepository;
@@ -116,8 +116,8 @@ export function createSessionStore(config: {
 
   /**
    * Where a verified account goes: behind the switch on a shared device still holding another
-   * user's work (`F4-37`); held back at the signup door when it already has a company, so the
-   * person chooses (`M01-08`); otherwise straight in.
+   * user's work; held back at the signup door when it already has a company, so the
+   * person chooses; otherwise straight in.
    */
   const admit = async (next: SessionUser, door: SignInDoor): Promise<void> => {
     const previous = snapshot.user;
@@ -265,9 +265,9 @@ export function createSessionStore(config: {
       signedOut();
     },
     /**
-     * Optimistic on purpose (`F3-04`): the snapshot moves first and the server catches up. A
+     * Optimistic on purpose: the snapshot moves first and the server catches up. A
      * failed persist leaves the choice standing — the server's value wins at the next sign-in —
-     * because a switch that waits on a round trip, or undoes itself, is the failure F3-04 names.
+     * because a switch that waits on a round trip, or undoes itself, is the failure the rule names.
      */
     async setInterfaceLanguage(next) {
       const user = snapshot.user;

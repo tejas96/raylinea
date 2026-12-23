@@ -6,7 +6,7 @@ import { PROPOSAL_PAGES, type ProposalPage } from './steps';
 import { VERSION_FACTS, type VersionFact } from './version-facts';
 
 /**
- * What moved between two versions (`M06-42`, `T-M06-016`): only the facts that changed, each as
+ * What moved between two versions: only the facts that changed, each as
  * its old value and its new one, and how many pages did not change. On `./server` — it hands out
  * money figures, read from the two snapshots as they were frozen and never worked out again.
  */

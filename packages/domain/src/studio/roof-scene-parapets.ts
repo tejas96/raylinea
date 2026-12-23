@@ -7,7 +7,7 @@ import { type EdgeStretch, parapetNow, RAIL_M } from './roof-open-edges';
 import type { ScenePrism } from './roof-scene';
 
 /**
- * A roof's parapets as solids (`T-M05-002`, part e): one along each stretch of a side that has a
+ * A roof's parapets as solids: one along each stretch of a side that has a
  * wall, with its own height and the parapet's thickness, on the roof's side of the outline — or
  * outside it where the lengths were measured inside the walls. A railing is posts and a rail.
  */

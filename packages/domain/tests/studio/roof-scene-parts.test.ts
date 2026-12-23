@@ -5,7 +5,7 @@ import { roofSceneOf } from '../../src/studio/roof-scene-build';
 import { box, designOf, FACTS, kindOf, roofOf, TERRACE } from './roof-meet-support';
 
 /**
- * A separate part in 3D (`T-M05-002`, part e, E022): it stands on its own, carved out of the roof
+ * A separate part in 3D: it stands on its own, carved out of the roof
  * round it, so that roof's top never covers it — flat or sloped.
  */
 const partsOf = (prisms: readonly ScenePrism[], roof: number, part: ScenePrism['part']) =>

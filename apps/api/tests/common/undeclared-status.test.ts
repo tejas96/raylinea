@@ -11,7 +11,7 @@ import { ContractException } from '../../src/common/errors/contract-exception';
 import { EnvelopeExceptionFilter } from '../../src/common/filters/envelope-exception.filter';
 
 /**
- * A thrown status is held to the route that threw it (`T-FPLAT-083`): ts-rest checks only what a
+ * A thrown status is held to the route that threw it: ts-rest checks only what a
  * handler RETURNS, so the filter is the one place a thrown status meets the contract. A status the
  * matched route declares — its own, or a shared 400, 403 or 500 — answers as thrown; one it
  * does not declare answers the opaque 500, and the log names the route and the status.
@@ -49,7 +49,7 @@ function answerOf(exception: unknown, method: string, routePath: string | undefi
   return { answer, logged: logged.mock.calls.map(([fields]) => fields) };
 }
 
-describe('a thrown status is one its route declares (T-FPLAT-083)', () => {
+describe('a thrown status is one its route declares', () => {
   it.each([
     {
       why: 'a 404 the route declares answers as thrown',

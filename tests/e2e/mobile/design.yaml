@@ -1,4 +1,4 @@
-# Design (`SCR-M05-02`, T-M05-001a): the design the api made on this company's lead opens at its
+# Design: the design the api made on this company's lead opens at its
 # address; the title names it, the page says the studio opens here and asks for the site first —
 # no location is set yet — and its one button opens Site details.
 appId: com.raylinea.app

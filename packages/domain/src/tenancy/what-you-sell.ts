@@ -2,10 +2,9 @@ import type { StepStates } from './onboarding-steps';
 import type { TenantSegment } from './segment';
 
 /**
- * The typical system size an EPC declares (`M01-23`), in kWp. The precision and the ceiling are the
+ * The typical system size an EPC declares, in kWp. The precision and the ceiling are the
  * stored column's — two decimals under one million — so a figure outside them cannot be stored and
- * no screen may send one. The step is what one press of a size field's stepper adds or takes
- * (`SCR-M01-05`).
+ * no screen may send one. The step is what one press of a size field's stepper adds or takes.
  */
 export const TYPICAL_SYSTEM_KWP = { precision: 2, ceiling: 999_999.99, step: 0.5 } as const;
 
@@ -59,7 +58,7 @@ export function whatYouSellUnanswered(answers: WhatYouSellAnswers): readonly Wha
 
 /**
  * The answers once the company's stored declaration lands. It fills only a question the person has
- * not touched, so nothing changes under a finger (`SCR-M01-04` decision 9); a stored size that is
+ * not touched, so nothing changes under a finger; a stored size that is
  * not one fills nothing, and the question stays owed.
  */
 export function whatYouSellAfterRead(
@@ -75,7 +74,7 @@ export function whatYouSellAfterRead(
 }
 
 /**
- * The step as a device holds it until `Continue` (`SCR-M01-04`): what the person answered here,
+ * The step as a device holds it until `Continue`: what the person answered here,
  * which questions they answered themselves, and where `Continue` was last refused.
  */
 export interface WhatYouSellStep {

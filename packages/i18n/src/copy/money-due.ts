@@ -1,5 +1,5 @@
 /**
- * Money due's words (`MoneyDueWords`, `SCR-M11-01`, `M11-54`): the hero, its tiles, the groups —
+ * Money due's words (`MoneyDueWords`): the hero, its tiles, the groups —
  * late, due today, part paid — and each row's mark and *Remind*.
  */
 import type { MoneyDueGroup } from '@raylinea/domain';
@@ -28,7 +28,7 @@ const MONEY_DUE_GROUP_WORDS: Record<MoneyDueGroup, MessageRef> = {
   part: MONEY_DUE.groupPart,
 };
 
-/** Money due's words (`MoneyDueWords`, `SCR-M11-01`). */
+/** Money due's words (`MoneyDueWords`). */
 export function moneyDueWords(t: T) {
   const p = PAYMENTS;
   return {

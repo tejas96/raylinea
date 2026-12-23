@@ -11,7 +11,7 @@ import { simpleShares } from './wiring-maker-shares';
 import type { NoPlan } from './wiring-shapes';
 
 /**
- * The wiring maker (`T-M05-006`): the panels of a roof on some inverters. First each inverter gets its
+ * The wiring maker: the panels of a roof on some inverters. First each inverter gets its
  * part of the roof, then the part is cut into strings. It never says no for a number of inverters that
  * can stand: where not every one can be inside its band, the most even way wins.
  */

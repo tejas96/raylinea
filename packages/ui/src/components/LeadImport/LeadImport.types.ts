@@ -31,7 +31,7 @@ import type { StageTrackWords } from '../StageTrack/StageTrack.types';
 import type { StepperWords } from '../Stepper/Stepper.types';
 
 /**
- * **The Lead Import Wizard** (`SCR-M02-05`, `M02-18`…`M02-21`): Upload → Map columns → Preview →
+ * **The Lead Import Wizard**: Upload → Map columns → Preview →
  * Import, then the report — on its own page, one column on the phone and two where the desktop has
  * the room. It draws the shared import family (`../Import`) for the file, the columns and the
  * waits, and its own preview, rows and report. What it draws is `useLeadImportScreen`'s; every

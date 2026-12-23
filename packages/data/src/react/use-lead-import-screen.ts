@@ -39,7 +39,7 @@ import { type LeadImportRowList, useLeadImportRows } from './use-lead-import-row
 import { useSession } from './use-session';
 
 /**
- * The Lead Import Wizard (`SCR-M02-05`, `M02-18`…`M02-21`) as both screens draw it, assembled once
+ * The Lead Import Wizard as both screens draw it, assembled once
  * (Law 11): Upload → Map columns → Preview → Import, then the report. The shared import job reads
  * and maps the file; the preview counts the rows and the duplicates by phone before anything runs;
  * one choice settles every duplicate; the run goes on on the server, and leaving and coming back —
@@ -63,23 +63,23 @@ export interface LeadImportScreen {
   readonly canRetry: boolean;
   /** The sheet and header row the person reads, before and after they confirm. */
   readonly sheetPick: { readonly sheet: number; readonly headerRow: number } | null;
-  /** Each column with its header, two first values and the field it fills now (`M02-18`). */
+  /** Each column with its header, two first values and the field it fills now. */
   readonly columns: ImportColumnViews<LeadImportField>;
   /** The columns the import reads, in the file's order: the report names cells under them. */
   readonly headers: readonly ImportPlacedHeader<LeadImportField>[];
   readonly gate: ImportContinueGate | null;
   /** What last did not go through: mapping or running. */
   readonly failure: ImportActFailure | null;
-  /** "400 rows · 90 duplicates by phone", once the preview pass has judged them (`M02-19`). */
+  /** "400 rows · 90 duplicates by phone", once the preview pass has judged them. */
   readonly figures: LeadImportFigures | null;
-  /** The one choice every duplicate follows (`M02-20`); skip unless changed. */
+  /** The one choice every duplicate follows; skip unless changed. */
   readonly choice: ImportDuplicateChoice;
   readonly plan: LeadImportRunPlan | null;
   readonly runGate: LeadImportRunGate | null;
   /** The run is out: its act is inert, a second press sends nothing. */
   readonly runOut: boolean;
   readonly progress: LeadImportProgress | null;
-  /** The report's figures, once the run completes (`M02-21`). */
+  /** The report's figures, once the run completes. */
   readonly outcome: LeadImportOutcome | null;
   /** The preview's part the rows are narrowed to, or every row. */
   readonly scope: LeadImportRowScope | null;

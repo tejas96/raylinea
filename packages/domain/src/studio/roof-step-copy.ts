@@ -15,7 +15,7 @@ import {
 import { roofSetFree } from './roof-sticks-out';
 
 /**
- * Copy and Delete (`T-M05-002`, part e): a roof goes, or is copied beside itself, with what stands
+ * Copy and Delete: a roof goes, or is copied beside itself, with what stands
  * on it. Each is one change, with Undo, and the line names the roof.
  */
 

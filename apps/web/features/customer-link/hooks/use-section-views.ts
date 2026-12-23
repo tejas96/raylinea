@@ -12,7 +12,7 @@ const MS_PER_SECOND = 1000;
 export const SECTION_ATTRIBUTE = 'data-link-section';
 
 /**
- * How long each section of the customer's page was on screen (`F5-28`, `M06-54`): the product's own
+ * How long each section of the customer's page was on screen: the product's own
  * evidence of a read, sent when a section leaves the screen or the tab is hidden, and timed afresh
  * when the tab comes back. The DOM half only — what is sent, and to whom it is never sent, is the
  * data hook's (`viewed`). A callback ref, so the cards are watched whenever the page that holds them

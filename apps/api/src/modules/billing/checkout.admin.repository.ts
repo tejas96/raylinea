@@ -55,7 +55,7 @@ export class CheckoutAdminRepository {
 
   /**
    * The company's latest subscription — its one live row, else the dead row reactivation starts
-   * from (`M12-04`, `M12-08`) — or `null` when it holds none.
+   * from — or `null` when it holds none.
    */
   async standingOf(tenantId: string): Promise<CheckoutStanding | null> {
     const [row] = await this.db

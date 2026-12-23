@@ -27,7 +27,7 @@ import { activityMadeWith, recordActivity } from './crm.timeline.repository';
 import type { LeadMoney } from './internal/lead-wire';
 import type { LeadReader } from './internal/reader';
 
-/** What the capture typed, logged on the existing lead (`M02-11`). */
+/** What the capture typed, logged on the existing lead. */
 export interface EnquiryInput {
   readonly phoneE164: string;
   readonly name: string | null;
@@ -54,7 +54,7 @@ export type OwnerRequestOutcome = Keyed<OwnerRequestSent> | { readonly outcome: 
 const NOT_FOUND = { outcome: 'not-found' } as const;
 
 /**
- * The dedupe sheet's two enquiry answers (`M02-11`, `M02-08`): one `enquiry` entry on the existing
+ * The dedupe sheet's two enquiry answers: one `enquiry` entry on the existing
  * lead with what was typed, and a `lead_enquiry` notice to whoever its recipient rules name — the
  * owner, the EPC Owner when it has none. Neither moves the lead's stage, owner or assignment.
  */
@@ -83,7 +83,7 @@ export class CrmEnquiriesRepository {
   }
 
   /**
-   * Log enquiry on existing, on the lead the sheet showed — outside the scope too (`M02-08`). A
+   * Log enquiry on existing, on the lead the sheet showed — outside the scope too. A
    * lead in the reader's scope answers as it stands; one outside it answers which lead and when,
    * and nothing the sheet did not already show.
    */
@@ -123,7 +123,7 @@ export class CrmEnquiriesRepository {
   }
 
   /**
-   * Open existing outside the reader's scope (`M02-08`): the enquiry names the
+   * Open existing outside the reader's scope: the enquiry names the
    * asker and the owner is told. The asker learns only the owner's name — one of the sheet's three
    * facts — and when the request was made.
    */

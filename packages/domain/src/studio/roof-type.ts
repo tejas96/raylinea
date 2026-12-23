@@ -10,7 +10,7 @@ import { LENGTH_MAX_M, LENGTH_MIN_M } from './roof-length';
 import { roofsOverlap } from './roof-shape';
 
 /**
- * Type the size (`T-M05-002`, part c): a rectangle from two numbers, with no picture to trace. The
+ * Type the size: a rectangle from two numbers, with no picture to trace. The
  * place is fixed when the card opens — on the pin, or beside the roof there — and the rectangle
  * grows from it as the numbers change, never jumping sides. Its length runs east–west as typed.
  * Any other shape is this rectangle reshaped with part b's tools.
@@ -284,7 +284,7 @@ export interface SizeCardArrival {
 }
 
 /**
- * Whether the size card opens by itself as the design opens (`T-M05-002c`): `wait` while the
+ * Whether the size card opens by itself as the design opens: `wait` while the
  * document, the picture or the edit turn is still on its way; then, once, `open` — no picture, no
  * roof, an editor, the top view — or `never`. A later pick of No picture, or a last roof deleted,
  * never opens it.

@@ -3,7 +3,7 @@ import type { ProjectFileSlot, Read } from '@raylinea/domain';
 
 /**
  * The installer's job words — `@raylinea/i18n`'s `installerJobWords`, by shape. Nothing here is
- * commercial, and nothing may become so (`M08-43`).
+ * commercial, and nothing may become so.
  */
 export interface InstallerJobWords {
   readonly title: TranslatedText;
@@ -41,7 +41,7 @@ export interface InstallerJobWords {
   readonly photoAndTickStep: (step: TranslatedText) => TranslatedText;
   readonly photoStep: (step: TranslatedText) => TranslatedText;
   readonly retryPhotoStep: (step: TranslatedText) => TranslatedText;
-  /** The photos the job expects — one per step (`M08-45`). */
+  /** The photos the job expects — one per step. */
   readonly photosTitle: TranslatedText;
   readonly photosNeed: TranslatedText;
   readonly doneBy: TranslatedText;
@@ -74,12 +74,12 @@ export interface InstallerPhotoPlace {
 }
 
 /**
- * The installer's job home (`SCR-M08-05`, `M08-45`): today's assigned job under its title — the
+ * The installer's job home: today's assigned job under its title — the
  * customer's name or the site as the job gives it, and the crew — the one hero, how to get in and
  * the way there; its steps with progress ("3 of 6", never a % bar), each a tile that says done, a
  * photo not sent, or to do, with who ticked it and when, and the next step's *Photo and tick*;
  * the photos the job still expects; the other assigned jobs to switch to. Nothing else — and never a price, discount, tranche, margin or
- * customer value, whoever is looking (`M08-43`). Built for one hand in the sun: every act is a
+ * customer value, whoever is looking. Built for one hand in the sun: every act is a
  * 44 px target and every state is a glyph and a word.
  */
 export interface InstallerJobProps {
@@ -107,7 +107,7 @@ export interface InstallerJobProps {
   readonly onPhotoAndTick?: (step: string, doneBy: string | null) => void;
   /** Sends again the photo that did not reach the project. */
   readonly onRetryPhoto: (step: string) => void;
-  /** Opens a step's photo — the evidence the manager and the crew look back at (`M08-45`). */
+  /** Opens a step's photo — the evidence the manager and the crew look back at. */
   readonly onOpenFile: (file: ProjectFile) => void;
   /** A tick is out: every tick waits for its answer. */
   readonly sending: boolean;

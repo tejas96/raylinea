@@ -31,9 +31,9 @@ type NoticeKind = CustomerLinkNoticeFacts extends infer Facts
   : never;
 
 /**
- * The customer's acts on their link (`F5-43`, `F5-52`…`F5-54`): each renders the notice it will
+ * The customer's acts on their link: each renders the notice it will
  * send before it takes its locks, writes in one transaction, sends the pushes after the commit,
- * and answers the page as it then stands — the acknowledgement is the page itself (`F5-48`).
+ * and answers the page as it then stands — the acknowledgement is the page itself.
  */
 @Injectable()
 export class CustomerLinkActsService {
@@ -92,8 +92,8 @@ export class CustomerLinkActsService {
   }
 
   /**
-   * One open — never recorded for a member of the link's own company looking at the page
-   * (`T-F5-007`), whichever company they are signed in under; a person who belongs to none of it
+   * One open — never recorded for a member of the link's own company looking at the page,
+   * whichever company they are signed in under; a person who belongs to none of it
    * is a customer like any other.
    */
   async opened(

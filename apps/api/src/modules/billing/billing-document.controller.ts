@@ -16,7 +16,7 @@ export class BillingDocumentController {
   ) {}
 
   @TsRestHandler(billingDocumentContract)
-  // Invoices are the Owner's (`M12-56`) and exportable in every billing state (`M12-46`): a read,
+  // Invoices are the Owner's and exportable in every billing state: a read,
   // which the billing gate never refuses.
   @RouteAccessMap(billingDocumentContract, {
     documentDownload: { capability: 'billing.view_usage_and_invoices' },

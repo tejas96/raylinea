@@ -23,7 +23,7 @@ const READERS = {
   mr: await createTranslator('mr'),
 };
 
-/** The IN pack's two schemes (`F1-44`); a pack with none draws no compliance at all. */
+/** The IN pack's two schemes; a pack with none draws no compliance at all. */
 const IN_SCHEMES = ['ALMM', 'DCR'] as const;
 
 /** The story's panel: its headline facts, the ones its detail grid draws. */

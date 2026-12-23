@@ -7,9 +7,9 @@ import { PROJECTS_MOVED_COUNT } from './project-notices';
 import { SHELL } from './shell';
 
 /**
- * Every word the notification centre shows (`SCR-SHELL-03`), authored once for both platforms in
+ * Every word the notification centre shows, authored once for both platforms in
  * three languages. The board's frames are the source. A notification's own title and body are
- * NOT here: they were rendered at emit, in the reader's language then (`F6-08`), and are shown as
+ * NOT here: they were rendered at emit, in the reader's language then, and are shown as
  * they were stored.
  */
 export const NOTIFICATION_CENTRE = {
@@ -65,7 +65,7 @@ export const NOTIFICATION_CENTRE = {
   unreadCardName: /*i18n*/ { id: 'Unread. {title}. {body}. {time}.' },
 } as const;
 
-/** The five type groups' names (`F6-15`, `F6-17`) — the filter's chips and its "in force" line. */
+/** The five type groups' names — the filter's chips and its "in force" line. */
 export const TYPE_GROUP_NAME: Record<NotificationTypeGroup, MessageRef> = {
   sales: /*i18n*/ { id: 'Sales' },
   delivery: /*i18n*/ { id: 'Delivery' },
@@ -75,7 +75,7 @@ export const TYPE_GROUP_NAME: Record<NotificationTypeGroup, MessageRef> = {
 };
 
 /**
- * What a group says it holds (`F6-12`: "3 proposals opened"). The day it happened is the section
+ * What a group says it holds ("3 proposals opened"). The day it happened is the section
  * above it, so the sentence carries no day. An immediate type never groups; its line exists
  * because every type is written out.
  */
@@ -164,7 +164,7 @@ export function groupSentence(
 }
 
 /**
- * The head's count line (`F6-17`, `F6-19`). Under a filter it names the matches and every unread
+ * The head's count line. Under a filter it names the matches and every unread
  * the bell counts; otherwise the unread and everything inside the horizon.
  */
 export function centreHeadLine(
@@ -172,7 +172,7 @@ export function centreHeadLine(
   facts: { filtered: boolean; match: number; unread: number | null; total: number },
 ): TranslatedText {
   const days = NOTIFICATION_CENTRE_HORIZON_DAYS;
-  /* An unread count not yet known is left out, never shown as 0 (`F8-01`). */
+  /* An unread count not yet known is left out, never shown as 0. */
   if (facts.unread === null) {
     return facts.filtered
       ? translate(NOTIFICATION_CENTRE.headMatchOnly, { match: facts.match })

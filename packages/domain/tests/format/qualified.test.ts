@@ -13,10 +13,10 @@ import { IN_PACK } from '../../src/market/pack';
 import { minorUnits } from '../../src/money/minor-units';
 
 /**
- * `F3-24` — the format layer carries every honesty obligation WITH the value and never drops one
- * to fit. The three laws it joins: exactly one tier on every figure (`F8-01`), a figure that is
- * not reconciled reads provisional (`F8-12`), and one figure renders one way everywhere with the
- * same tier and the same disclosure (`F8-24`).
+ * The format layer carries every honesty obligation WITH the value and never drops one
+ * to fit. The three laws it joins: exactly one tier on every figure, a figure that is
+ * not reconciled reads provisional, and one figure renders one way everywhere with the
+ * same tier and the same disclosure.
  *
  * The defect these cases exist to catch is a narrow one and a real one: the amount renders, the
  * label does not, and the screen looks finished.
@@ -29,7 +29,7 @@ const MEASURED = {
   projection: null,
 } as const;
 
-describe('a figure cannot be rendered without its tier (F8-01)', () => {
+describe('a figure cannot be rendered without its tier', () => {
   it('carries the tier it was built with', () => {
     const qualified = qualifyMoney(IN_FORMATS, 452471, MEASURED);
     expect(qualified.text).toBe('₹4,52,471');
@@ -37,7 +37,7 @@ describe('a figure cannot be rendered without its tier (F8-01)', () => {
   });
 });
 
-describe('compacting keeps every qualifier the full rendering carried (F3-24)', () => {
+describe('compacting keeps every qualifier the full rendering carried', () => {
   const qualified = qualifyMoney(IN_FORMATS, 9_200_000, {
     tier: 'estimated',
     standing: 'provisional',
@@ -74,7 +74,7 @@ describe('compacting keeps every qualifier the full rendering carried (F3-24)', 
   });
 });
 
-describe('one figure renders one way for every reader (F8-24)', () => {
+describe('one figure renders one way for every reader', () => {
   it('is the same object, so two surfaces cannot disagree', () => {
     const once = qualifyMoney(IN_FORMATS, 452471.5, {
       tier: 'derived',
@@ -97,7 +97,7 @@ describe('one figure renders one way for every reader (F8-24)', () => {
   });
 });
 
-describe('a figure that is not reconciled reads provisional (F8-12)', () => {
+describe('a figure that is not reconciled reads provisional', () => {
   it('keeps the standing beside the amount rather than beside the screen', () => {
     const qualified = qualifyMoney(IN_FORMATS, 452471, {
       tier: 'derived',
@@ -119,11 +119,11 @@ describe('a figure that is not reconciled reads provisional (F8-12)', () => {
 });
 
 /**
- * `F8-10` — the fallback does not stop at the energy figure: money computed from it carries the
+ * The fallback does not stop at the energy figure: money computed from it carries the
  * fallback and never reads final. The tier is not the fallback's to change — a simulated figure is
  * `derived` whichever data fed it, and the source label is what says the data was the estimate.
  */
-describe('money computed from energy (F8-10)', () => {
+describe('money computed from energy', () => {
   const FALLBACK = { kind: 'estimate' } as const;
   const SARAH3 = { kind: 'record', databases: ['SARAH3'] } as const;
 
@@ -133,7 +133,7 @@ describe('money computed from energy (F8-10)', () => {
     { tier: 'assumed', standing: 'provisional', reads: 'provisional' },
     { tier: 'derived', standing: 'pending', reads: 'pending' },
     { tier: 'derived', standing: 'reported', reads: 'reported' },
-  ] as const)('money from the fallback reads provisional (F8-10)', ({ tier, standing, reads }) => {
+  ] as const)('money from the fallback reads provisional', ({ tier, standing, reads }) => {
     const payback = qualifyMoney(IN_FORMATS, 452471, {
       tier,
       standing,
@@ -187,10 +187,10 @@ describe('an unrenderable amount carries no figure and still carries its tier', 
 });
 
 /**
- * `F8-12` — money that is not established as current never reads final. `F8-13` — only the
+ * Money that is not established as current never reads final. The rule — only the
  * comparison establishes it: stale, mid-recompute and never compared all read provisional.
  */
-describe('money and its freshness (F8-12)', () => {
+describe('money and its freshness', () => {
   const PACK = envelopeOf(IN_PACK, '2026-09-01T00:00:00.000Z');
   const PINS = { tenantPriceBook: 3 };
   const NOW = { tenantPriceBook: 3, pinnedPack: PACK, currentPack: PACK, recomputeInFlight: false };
@@ -210,31 +210,28 @@ describe('money and its freshness (F8-12)', () => {
     { freshness: CURRENT, standing: 'confirmed', reads: 'confirmed' },
     { freshness: CURRENT, standing: undefined, reads: null },
     { freshness: null, standing: 'confirmed', reads: 'confirmed' },
-  ] as const)(
-    'money that is not current reads provisional (F8-12)',
-    ({ freshness, standing, reads }) => {
-      const total = qualifyMoney(IN_FORMATS, 452471, {
-        tier: 'derived',
-        standing,
-        energySource: null,
-        freshness,
-        projection: null,
-      });
-      expect(total.standing).toBe(reads);
-      expect(total.tier).toBe('derived');
-      expect(total.freshness).toBe(freshness);
-      const inPaise = qualifyMinorUnits(IN_FORMATS, minorUnits(45_247_100), {
-        tier: 'derived',
-        standing,
-        energySource: null,
-        freshness,
-        projection: null,
-      });
-      expect(inPaise.standing).toBe(reads);
-    },
-  );
+  ] as const)('money that is not current reads provisional', ({ freshness, standing, reads }) => {
+    const total = qualifyMoney(IN_FORMATS, 452471, {
+      tier: 'derived',
+      standing,
+      energySource: null,
+      freshness,
+      projection: null,
+    });
+    expect(total.standing).toBe(reads);
+    expect(total.tier).toBe('derived');
+    expect(total.freshness).toBe(freshness);
+    const inPaise = qualifyMinorUnits(IN_FORMATS, minorUnits(45_247_100), {
+      tier: 'derived',
+      standing,
+      energySource: null,
+      freshness,
+      projection: null,
+    });
+    expect(inPaise.standing).toBe(reads);
+  });
 
-  it('a current figure from the fallback still reads provisional (F8-10, F8-12)', () => {
+  it('a current figure from the fallback still reads provisional', () => {
     const payback = qualifyMoney(IN_FORMATS, 452471, {
       tier: 'derived',
       standing: 'confirmed',
@@ -272,7 +269,7 @@ describe('money and its freshness (F8-12)', () => {
 });
 
 /**
- * `F8-04` — an aggregate is only as strong as its weakest member. The neighbouring pairs carry
+ * An aggregate is only as strong as its weakest member. The neighbouring pairs carry
  * LITERAL answers, so a reorder of the tier tuple turns this table red rather than moving with it.
  */
 describe('weakestTier', () => {
@@ -283,7 +280,7 @@ describe('weakestTier', () => {
     { members: ['assumed', 'measured'], weakest: 'assumed' },
     { members: ['derived', 'derived'], weakest: 'derived' },
     { members: ['measured'], weakest: 'measured' },
-  ] as const)("an aggregate carries its weakest member's tier (F8-04)", ({ members, weakest }) => {
+  ] as const)("an aggregate carries its weakest member's tier", ({ members, weakest }) => {
     expect(weakestTier(members)).toBe(weakest);
   });
 
@@ -291,10 +288,7 @@ describe('weakestTier', () => {
     { members: [] },
     { members: ['measured', null] },
     { members: [null, 'assumed'] },
-  ] as const)(
-    'an aggregate with no members, or an unknown one, has no tier (F8-01)',
-    ({ members }) => {
-      expect(weakestTier(members)).toBeNull();
-    },
-  );
+  ] as const)('an aggregate with no members, or an unknown one, has no tier', ({ members }) => {
+    expect(weakestTier(members)).toBeNull();
+  });
 });

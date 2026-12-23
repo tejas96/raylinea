@@ -1,10 +1,10 @@
 import type { LeadProposals } from '@raylinea/contracts';
 import type { LeadProposal } from './LeadSections.types';
 
-/** Which of its five states the Proposals section draws (`T-M06-001`). */
+/** Which of its five states the Proposals section draws. */
 export type LeadProposalsState = 'closed' | 'none' | 'collision' | 'list';
 
-/** The proposals still live on the lead: two of them is the collision a person must end (`M06-58`). */
+/** The proposals still live on the lead: two of them is the collision a person must end. */
 export function liveProposals(section: LeadProposals): readonly LeadProposal[] {
   return section.items.filter((proposal) => proposal.live);
 }

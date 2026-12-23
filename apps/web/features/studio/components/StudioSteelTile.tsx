@@ -8,7 +8,7 @@ import { SteelSectionGlyph, SteelTileArt, sectionShown } from './StudioSteelArt'
 import { holdsWord } from './steel-holds-word';
 
 /**
- * One tile of the Structure step's card (`T-M05-005`, `A1`, `M18`): its picture, name, kilos and what
+ * One tile of the Structure step's card: its picture, name, kilos and what
  * holds it, its honest words and tags, and the radio a press picks it with.
  */
 

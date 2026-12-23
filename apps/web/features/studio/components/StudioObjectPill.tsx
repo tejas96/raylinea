@@ -9,7 +9,7 @@ import { lidarShown } from './StudioLidar';
 import { StudioObjectBar } from './StudioObjectBar';
 
 /**
- * The Objects step's foot (`T-M05-003`): the picked thing's small bar, or the slim pill of the job
+ * The Objects step's foot: the picked thing's small bar, or the slim pill of the job
  * in hand — a kind to place, Mirror's tap, Best spot's glass copy, or Rows' numbers — each with its
  * one act and ×.
  */

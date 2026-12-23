@@ -9,9 +9,9 @@ import { RenewalService } from './renewal.service';
 const TIMER_BATCH = 100;
 
 /**
- * The billing timers (`M12-04`, `M12-06`, `M12-52`): every run moves each subscription the clock
- * has made due — a renewal link unpaid at its due moment included (`M12-05`) — starts the trial of a new company an older api signed up without one, and writes
- * the limits of a live company that lacks them (`M12-16`). Which move is due, and to where, is
+ * The billing timers: every run moves each subscription the clock
+ * has made due — a renewal link unpaid at its due moment included — starts the trial of a new company an older api signed up without one, and writes
+ * the limits of a live company that lacks them. Which move is due, and to where, is
  * domain's; this only reads, asks and writes.
  */
 @Injectable()
@@ -31,13 +31,13 @@ export class BillingService {
       ...(await this.billing.pastDueSince(now - PAST_DUE_GRACE_DAYS * MS_PER_DAY, TIMER_BATCH)),
     ];
     // A scheduled change moves its row's plan at the paid period's end, before its renewal is
-    // raised, so the next period bills the new plan (`M12-49`).
+    // raised, so the next period bills the new plan.
     await this.planChanges.applyDue(now);
     let moved = 0;
     for (const row of due) {
       if (await this.moveIfDue(row, now)) moved += 1;
     }
-    // A renewal link unpaid at its due moment is a failed charge (`M12-05`).
+    // A renewal link unpaid at its due moment is a failed charge.
     moved += await this.renewals.failUnpaid(now);
     let trialsStarted = 0;
     // A release rolls in minutes; a day back covers it with room to spare.

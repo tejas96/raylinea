@@ -34,7 +34,7 @@ export function StepperRow({
   const clickable = isStepClickable(step, onStepClick !== undefined);
   const word = rowStateWord(step, words);
   const active = index === current;
-  /* The connector is the control fill, the opposite of what holds it (`F7-15`). */
+  /* The connector is the control fill, the opposite of what holds it. */
   const { controlFill } = useGround();
   return (
     <View style={styles.item}>

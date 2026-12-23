@@ -36,7 +36,7 @@ const BRACE_IN_M = BRACE_PAST_M;
 const BRACES: readonly SteelBarKind[] = ['brace', 'cross', 'knee'];
 
 /**
- * The holes of each piece for the workshop (`T-M05-005`): each hole's distance from the piece's first
+ * The holes of each piece for the workshop: each hole's distance from the piece's first
  * end and its place across the side it goes through, in whole millimetres, its size, that side, and a
  * slot where the site never lines up to the millimetre (the leg at its rafter, the purlin at its
  * cleats). Each hole is as wide as the bolt that goes through it, a person's where they set one, and

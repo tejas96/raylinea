@@ -12,7 +12,7 @@ import {
 import { FILE_CONTENT_TYPES } from '../../src/files/vocabulary';
 
 /**
- * Who may store a file against a subject, how large and of which type (`T-FPLAT-035`). The rule
+ * Who may store a file against a subject, how large and of which type. The rule
  * is passed in, so each branch is proven with a rule shaped for it rather than hoping today's
  * table happens to reach it.
  */

@@ -40,7 +40,7 @@ export function proposalStepWords(t: T) {
     failedTitle: t(SHARED.failedTitle),
     failedMessage: t(SHARED.failedMessage),
     retry: t(SHARED.retry),
-    /** The note a step shows when its lead moved away mid-draft (`T-M06-023`). */
+    /** The note a step shows when its lead moved away mid-draft. */
     moved: (person: string) => ({
       title: t(SHARED.movedTitle, { person }),
       line: t(SHARED.movedLine, { person }),

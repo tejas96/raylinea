@@ -9,7 +9,7 @@ import { type ProposalPartsFacts, proposalPartsWords } from './proposal-parts';
  * builder, the document, the customer's page and Proposal defaults. One voice at a time: the
  * person building is told what the customer does, and the customer is spoken to directly. Every
  * figure arrives as the text the server sent; a tax's, a season's and a scheme's name are the
- * market pack's, never a word of this catalog (`F1-13`, `F1-22`). kW and kWh are never translated.
+ * market pack's, never a word of this catalog. kW and kWh are never translated.
  */
 
 type T = Translator['t'];

@@ -3,7 +3,7 @@ import { theme } from '@raylinea/theme';
 import type { ReactNode, Ref } from 'react';
 import type { FocusHandle } from '../../primitives/FocusAfter';
 
-/* THE TOUCH TARGET AND THE VISIBLE PILL ARE TWO DIFFERENT RECTANGLES (N2 / F7-29 / F7-32).
+/* THE TOUCH TARGET AND THE VISIBLE PILL ARE TWO DIFFERENT RECTANGLES.
 
    All four parts appear unchanged on a 375px phone, so every one clears 44×44. Each control's
    target is 44px and the pill drawn inside it keeps its own height: scope 40 (the segmented

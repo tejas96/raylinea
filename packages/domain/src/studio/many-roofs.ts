@@ -1,5 +1,5 @@
 /**
- * What part e adds to the studio's vocabulary (`T-M05-002`, many roofs), for every device: what a
+ * What part e adds to the studio's vocabulary (many roofs), for every device: what a
  * roof is and what it is made of, how it meets the others, what it is called, where it stands, and
  * the 3D model's shape. The geometry behind them is the kernel's (`../studio-kernel.ts`).
  */

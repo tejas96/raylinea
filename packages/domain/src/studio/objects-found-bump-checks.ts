@@ -4,7 +4,7 @@ import type { HeightGrid } from './site-data';
 import type { FoundObject } from './site-objects';
 
 /**
- * The finder's checks on what stands on a roof (`T-M05-003`): a raised
+ * The finder's checks on what stands on a roof: a raised
  * part that runs on past the roof is a neighbour's wall it meets, and two finds over the same
  * ground are one.
  */

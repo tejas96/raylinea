@@ -144,7 +144,7 @@ msgid "{anchors, plural, one {the maker’s table holds # anchor for {ends} line
 msgstr "{anchors, plural, one {मेकर की तालिका में {ends} लाइन सिरों के लिए # एंकर है} other {मेकर की तालिका में {ends} लाइन सिरों के लिए # एंकर हैं}}"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:58
+#: src/copy/lead-detail-parts.ts:57
 msgid "{answered} of {total}"
 msgstr "{total} में से {answered}"
 
@@ -211,7 +211,7 @@ msgid "{bank} · {account} · {routing}"
 msgstr "{bank} · {account} · {routing}"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:57
+#: src/copy/proposal-template.ts:56
 msgid "{bank} · from Business profile"
 msgstr "{bank} · व्यवसाय प्रोफ़ाइल से"
 
@@ -368,7 +368,7 @@ msgstr "{company} तैयार है।"
 #. js-lingui-explicit-id
 #: src/copy/branding.ts:43
 #: src/copy/payment-terms.ts:100
-#: src/copy/proposal-template.ts:82
+#: src/copy/proposal-template.ts:81
 msgid "{company} logo"
 msgstr "{company} का लोगो"
 
@@ -1292,7 +1292,7 @@ msgstr "{count, plural, one {# व्यक्ति} other {# लोग}}"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:171
-#: src/copy/proposal-template.ts:119
+#: src/copy/proposal-template.ts:118
 msgid "{count, plural, one {# phase} other {# phases}}"
 msgstr "{count, plural, one {# फ़ेज़} other {# फ़ेज़}}"
 
@@ -1348,7 +1348,7 @@ msgid "{count, plural, one {# proposal opened} other {# proposals opened}}"
 msgstr "{count, plural, one {# प्रस्ताव खोला गया} other {# प्रस्ताव खोले गए}}"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:82
+#: src/copy/lead-detail-parts.ts:81
 msgid "{count, plural, one {# proposal} other {# proposals}}"
 msgstr "{count, plural, one {# प्रस्ताव} other {# प्रस्ताव}}"
 
@@ -1617,7 +1617,7 @@ msgid "{count, plural, one {+# panel} other {+# panels}}"
 msgstr "{count, plural, one {+# पैनल} other {+# पैनल}}"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:42
+#: src/copy/proposal-template.ts:41
 msgid "{count, plural, one {≈ # page} other {≈ # pages}}"
 msgstr "{count, plural, one {≈ # पेज} other {≈ # पेज}}"
 
@@ -2529,7 +2529,7 @@ msgid "{day}, {time}"
 msgstr "{day}, {time}"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:104
+#: src/copy/lead-detail-parts.ts:103
 msgid "{day}, {time} · {surveyor}"
 msgstr "{day}, {time} · {surveyor}"
 
@@ -4172,7 +4172,7 @@ msgid "{name} can change the plan."
 msgstr "{name} प्लान बदल सकते हैं।"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:93
+#: src/copy/lead-detail-parts.ts:92
 msgid "{name} can’t be added. A lead takes {types} files."
 msgstr "{name} नहीं जुड़ सकती। लीड में {types} फ़ाइलें जुड़ती हैं।"
 
@@ -4292,7 +4292,7 @@ msgid "{name} is no longer active on this team, so nothing changed."
 msgstr "{name} अब इस टीम में सक्रिय नहीं हैं, इसलिए कुछ नहीं बदला।"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:92
+#: src/copy/lead-detail-parts.ts:91
 msgid "{name} is too large. A lead takes files up to {size} MB."
 msgstr "{name} बहुत बड़ी है। लीड में {size} MB तक की फ़ाइलें जुड़ती हैं।"
 
@@ -4414,7 +4414,7 @@ msgid "{name} was handed over"
 msgstr "{name} — प्रोजेक्ट सौंप दिया"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:91
+#: src/copy/lead-detail-parts.ts:90
 msgid "{name} was not added to the lead."
 msgstr "{name} लीड में नहीं जुड़ी।"
 
@@ -4439,12 +4439,12 @@ msgid "{name}, default"
 msgstr "{name}, डिफ़ॉल्ट"
 
 #. js-lingui-explicit-id
-#: src/copy/map-surface.ts:36
+#: src/copy/map-surface.ts:35
 msgid "{name}, last seen {time}"
 msgstr "{name}, आखिरी बार {time} पर दिखे"
 
 #. js-lingui-explicit-id
-#: src/copy/map-surface.ts:35
+#: src/copy/map-surface.ts:34
 msgid "{name}, live"
 msgstr "{name}, लाइव"
 
@@ -5096,7 +5096,7 @@ msgid "{picked} of {total} picked"
 msgstr "{total} में से {picked} चुने"
 
 #. js-lingui-explicit-id
-#: src/copy/map-surface.ts:33
+#: src/copy/map-surface.ts:32
 msgid "{pin}, draggable"
 msgstr "{pin}, खींचा जा सकता है"
 
@@ -5201,7 +5201,7 @@ msgid "{price} / yr + {tax}"
 msgstr "{price} / वर्ष + {tax}"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:40
+#: src/copy/proposal-template.ts:39
 msgid "{printing} of {of} optional sections print"
 msgstr "{of} में से {printing} वैकल्पिक भाग छपते हैं"
 
@@ -6528,7 +6528,7 @@ msgid "A charge failed"
 msgstr "एक भुगतान विफल हुआ"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:155
+#: src/copy/company-signup.ts:154
 msgid "A city is needed — it is where your company is based."
 msgstr "शहर ज़रूरी है — यही बताता है कि आपकी कंपनी कहाँ है।"
 
@@ -6548,7 +6548,7 @@ msgid "A company cannot collect a tax it is not registered for. Add the number i
 msgstr "कंपनी वह टैक्स नहीं ले सकती जिसके लिए वह पंजीकृत नहीं है। नंबर मिलने पर व्यवसाय प्रोफ़ाइल में जोड़ें।"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:151
+#: src/copy/company-signup.ts:150
 msgid "A company name is needed — it goes on every proposal you send."
 msgstr "कंपनी का नाम ज़रूरी है — यह आपके हर प्रस्ताव पर जाता है।"
 
@@ -6994,7 +6994,7 @@ msgid "A person walks here."
 msgstr "यहाँ से लोग चलते हैं।"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:51
+#: src/copy/proposal-template.ts:50
 msgid "A phase name holds up to {count} characters"
 msgstr "चरण का नाम ज़्यादा से ज़्यादा {count} अक्षर का होता है"
 
@@ -7054,7 +7054,7 @@ msgid "A proposal for a factory can use another picture. The rep picks it in ste
 msgstr "फ़ैक्टरी के प्रस्ताव में दूसरी फ़ोटो लग सकती है। सेल्स प्रतिनिधि इसे चरण 1 में चुनता है।"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:84
+#: src/copy/lead-detail-parts.ts:83
 msgid "A proposal is made from a design."
 msgstr "प्रस्ताव डिज़ाइन से बनता है।"
 
@@ -7069,7 +7069,7 @@ msgid "A purlin is the bar below the screws."
 msgstr "पर्लिन वह छड़ है जो पेंचों के नीचे होती है।"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:25
+#: src/copy/proposal-template.ts:24
 msgid "A Quick proposal goes out exactly as this template stands."
 msgstr "Quick प्रस्ताव ठीक इसी टेम्पलेट के अनुसार जाता है।"
 
@@ -7375,7 +7375,7 @@ msgid "a tier of panels lies on fewer than two purlins"
 msgstr "पैनलों की एक तह दो से कम पर्लिन पर टिकी है"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:47
+#: src/copy/proposal-template.ts:46
 msgid "A timeline holds up to {count} phases."
 msgstr "एक टाइमलाइन में ज़्यादा से ज़्यादा {count} चरण होते हैं।"
 
@@ -7440,7 +7440,7 @@ msgid "A worked rooftop project — survey, design and proposal, all done."
 msgstr "एक तैयार रूफ़टॉप प्रोजेक्ट — सर्वे, डिज़ाइन और प्रस्ताव, सब पूरा।"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:74
+#: src/copy/company-signup.ts:73
 msgid "A workspace already exists for {company} in {city}"
 msgstr "{city} में {company} का वर्कस्पेस पहले से है"
 
@@ -7490,7 +7490,7 @@ msgid "About linking your number"
 msgstr "नंबर जोड़ने के बारे में"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:62
+#: src/copy/company-signup.ts:61
 msgid "About one account per number"
 msgstr "एक नंबर, एक खाते के बारे में"
 
@@ -7531,23 +7531,23 @@ msgid "About us"
 msgstr "हमारे बारे में"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:18
+#: src/copy/company-signup.ts:17
 msgid "About what signup asks for"
 msgstr "साइन अप में क्या पूछा जाता है, इसके बारे में"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:32
+#: src/copy/company-signup.ts:31
 msgid "About what the code does"
 msgstr "कोड क्या करता है, इसके बारे में"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-steps.ts:123
-#: src/copy/proposal-template.ts:38
+#: src/copy/proposal-template.ts:37
 msgid "About your company"
 msgstr "आपकी कंपनी के बारे में"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:109
+#: src/copy/proposal-template.ts:108
 msgid "About your company and your counts."
 msgstr "आपकी कंपनी और आपके आँकड़े।"
 
@@ -7726,7 +7726,7 @@ msgstr "खाता संख्या"
 #. js-lingui-explicit-id
 #: src/copy/proposal-after-versions.ts:82
 #: src/copy/proposal-builder-frame.ts:15
-#: src/copy/proposal-template.ts:96
+#: src/copy/proposal-template.ts:95
 msgid "Achievements"
 msgstr "उपलब्धियाँ"
 
@@ -7803,13 +7803,13 @@ msgid "Add a battery, or say that there is a meter"
 msgstr "बैटरी जोड़ें, या बताएँ कि मीटर है"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:98
+#: src/copy/lead-detail-parts.ts:97
 #: src/copy/lead-detail-sheets.ts:88
 msgid "Add a call-back"
 msgstr "कॉल-बैक जोड़ें"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:66
+#: src/copy/lead-detail-parts.ts:65
 #: src/copy/lead-detail-sheets.ts:102
 msgid "Add a contact"
 msgstr "संपर्क जोड़ें"
@@ -7912,7 +7912,7 @@ msgid "Add a part"
 msgstr "किस्त जोड़ें"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:45
+#: src/copy/proposal-template.ts:44
 msgid "Add a phase"
 msgstr "चरण जोड़ें"
 
@@ -8256,7 +8256,7 @@ msgid "Added by {name}"
 msgstr "{name} ने जोड़ी"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:89
+#: src/copy/lead-detail-parts.ts:88
 msgid "Added by {name} · {day}"
 msgstr "{name} ने जोड़ी · {day}"
 
@@ -8276,7 +8276,7 @@ msgid "Added when your account was created · not changed since"
 msgstr "आपका खाता बनते समय जोड़ी गईं · तब से नहीं बदलीं"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:90
+#: src/copy/lead-detail-parts.ts:89
 msgid "Adding {name}"
 msgstr "{name} जोड़ी जा रही है"
 
@@ -8586,7 +8586,7 @@ msgid "Already installed"
 msgstr "पहले से लगा है"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:24
+#: src/copy/company-signup.ts:23
 msgid "Already on Raylinea?"
 msgstr "पहले से Raylinea पर हैं?"
 
@@ -8611,7 +8611,7 @@ msgid "Always"
 msgstr "हमेशा"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:41
+#: src/copy/proposal-template.ts:40
 msgid "Always prints"
 msgstr "हमेशा छपता है"
 
@@ -8912,7 +8912,7 @@ msgid "Appearance"
 msgstr "दिखावट"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:68
+#: src/copy/proposal-template.ts:67
 msgid "Applies to every new proposal, Quick ones included."
 msgstr "हर नए प्रस्ताव पर लागू होता है, Quick प्रस्तावों पर भी।"
 
@@ -9276,7 +9276,7 @@ msgid "Asking {source} for {place}"
 msgstr "{place} के लिए {source} से पूछ रहे हैं"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:75
+#: src/copy/company-signup.ts:74
 msgid "Asking to join sends its owner a request to add {phone}."
 msgstr "जुड़ने का अनुरोध करने पर उसके मालिक को {phone} जोड़ने का अनुरोध जाता है।"
 
@@ -9298,7 +9298,7 @@ msgid "Assign {name}"
 msgstr "{name} की लीड सौंपें"
 
 #. js-lingui-explicit-id
-#: src/copy/map-surface.ts:14
+#: src/copy/map-surface.ts:13
 msgid "Assign a job to a technician and their route appears here."
 msgstr "किसी तकनीशियन को काम सौंपें और उसका रास्ता यहाँ दिखेगा।"
 
@@ -9641,8 +9641,8 @@ msgstr "बैंक विवरण"
 #: src/copy/company-profile.ts:77
 #: src/copy/proposal-after-versions.ts:84
 #: src/copy/proposal-defaults-words.ts:107
-#: src/copy/proposal-template.ts:56
-#: src/copy/proposal-template.ts:104
+#: src/copy/proposal-template.ts:55
+#: src/copy/proposal-template.ts:103
 msgid "Bank details"
 msgstr "बैंक विवरण"
 
@@ -10614,7 +10614,7 @@ msgid "Call {name} on {phone} first. A person confirms a win, not a tap."
 msgstr "पहले {name} को {phone} पर कॉल करें। जीत कोई व्यक्ति पक्की करता है, टैप नहीं।"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:68
+#: src/copy/lead-detail-parts.ts:67
 msgid "Call {who}"
 msgstr "{who} को कॉल करें"
 
@@ -10753,7 +10753,7 @@ msgstr "नहर"
 #: src/copy/payment-terms.ts:61
 #: src/copy/price-book.ts:76
 #: src/copy/project-sheets.ts:139
-#: src/copy/proposal-template.ts:49
+#: src/copy/proposal-template.ts:48
 #: src/copy/search.ts:54
 #: src/copy/site-details.ts:67
 #: src/copy/team-acts.ts:22
@@ -11177,7 +11177,7 @@ msgid "Changed to {name}. Undo puts it back."
 msgstr "{name} में बदला। पहले जैसा करें से वापस होगा।"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:88
+#: src/copy/company-signup.ts:87
 msgid "Changed your mind, or it is not the same company?"
 msgstr "मन बदल गया, या यह वही कंपनी नहीं है?"
 
@@ -11436,7 +11436,7 @@ msgid "Choose an option"
 msgstr "एक विकल्प चुनें"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:94
+#: src/copy/lead-detail-parts.ts:93
 msgid "Choose another file"
 msgstr "दूसरी फ़ाइल चुनें"
 
@@ -11507,12 +11507,12 @@ msgid "cities served"
 msgstr "शहरों में सेवा"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:92
+#: src/copy/proposal-template.ts:91
 msgid "Cities served"
 msgstr "सेवा वाले शहर"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:46
+#: src/copy/company-signup.ts:45
 #: src/copy/customer-merge.ts:107
 #: src/copy/lead-detail-sheets.ts:35
 #: src/copy/lead-import.ts:122
@@ -11869,7 +11869,7 @@ msgid "Coba"
 msgstr "कोबा"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:28
+#: src/copy/company-signup.ts:27
 msgid "Code"
 msgstr "कोड"
 
@@ -12031,7 +12031,7 @@ msgid "Company logo"
 msgstr "कंपनी का लोगो"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:41
+#: src/copy/company-signup.ts:40
 msgid "Company name"
 msgstr "कंपनी का नाम"
 
@@ -12083,7 +12083,7 @@ msgstr "कंपोनेंट का प्रकार"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-frame.ts:21
-#: src/copy/proposal-template.ts:102
+#: src/copy/proposal-template.ts:101
 msgid "Components"
 msgstr "पुर्ज़े"
 
@@ -12152,7 +12152,7 @@ msgid "Confirm your mobile number"
 msgstr "अपना मोबाइल नंबर पक्का करें"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:79
+#: src/copy/lead-detail-parts.ts:78
 #: src/copy/provenance.ts:24
 msgid "Confirmed"
 msgstr "पुष्टि हुई"
@@ -12163,7 +12163,7 @@ msgid "Confirmed address"
 msgstr "पक्का पता"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:78
+#: src/copy/lead-detail-parts.ts:77
 msgid "Confirmed when a visit is booked"
 msgstr "विज़िट बुक होने पर पक्का होता है"
 
@@ -12198,7 +12198,7 @@ msgid "Contacts"
 msgstr "संपर्क"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:65
+#: src/copy/lead-detail-parts.ts:64
 msgid "Contacts · {count}"
 msgstr "संपर्क · {count}"
 
@@ -12360,7 +12360,7 @@ msgid "Copy or share"
 msgstr "कॉपी या शेयर करें"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:81
+#: src/copy/lead-detail-parts.ts:80
 msgid "Copy the confirmation"
 msgstr "पुष्टि संदेश कॉपी करें"
 
@@ -12517,12 +12517,12 @@ msgid "Couldn't load the comparison"
 msgstr "तुलना लोड नहीं हो सकी"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:96
+#: src/copy/lead-detail-parts.ts:95
 msgid "Couldn’t load the files"
 msgstr "फ़ाइलें लोड नहीं हो सकीं"
 
 #. js-lingui-explicit-id
-#: src/copy/map-surface.ts:19
+#: src/copy/map-surface.ts:18
 msgid "Couldn't load the map"
 msgstr "नक्शा लोड नहीं हो सका"
 
@@ -12741,8 +12741,8 @@ msgstr "आस-पास की इमारतें और पेड़ भी
 #: src/copy/proposal-after-versions.ts:80
 #: src/copy/proposal-defaults-words.ts:99
 #: src/copy/proposal-document-cover.ts:25
-#: src/copy/proposal-template.ts:31
-#: src/copy/proposal-template.ts:126
+#: src/copy/proposal-template.ts:30
+#: src/copy/proposal-template.ts:125
 #: src/copy/studio-roof-list.ts:109
 msgid "Cover"
 msgstr "कवर"
@@ -12774,7 +12774,7 @@ msgid "Crawling boards and a lifeline for work off the staging, never the sheet.
 msgstr "स्टेजिंग से बाहर के काम के लिए क्रॉलिंग बोर्ड और लाइफ़लाइन, शीट पर कभी नहीं।"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:26
+#: src/copy/company-signup.ts:25
 msgid "Create a company"
 msgstr "कंपनी बनाएँ"
 
@@ -12789,7 +12789,7 @@ msgid "Create a lead despite a detected duplicate"
 msgstr "डुप्लिकेट मिलने पर भी लीड बनाएँ"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:78
+#: src/copy/company-signup.ts:77
 msgid "Create a new company anyway"
 msgstr "फिर भी नई कंपनी बनाएँ"
 
@@ -12815,7 +12815,7 @@ msgid "Create and run campaigns, see what they captured, and pass enquiries into
 msgstr "कैंपेन बनाएँ और चलाएँ, देखें कि उनसे क्या मिला, और पूछताछ को लीड की कतार में भेजें"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:49
+#: src/copy/company-signup.ts:48
 msgid "Create company"
 msgstr "कंपनी बनाएँ"
 
@@ -12831,7 +12831,7 @@ msgid "Create proposal"
 msgstr "प्रस्ताव बनाएँ"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:15
+#: src/copy/company-signup.ts:14
 msgid "Create your company"
 msgstr "अपनी कंपनी बनाएँ"
 
@@ -12841,7 +12841,7 @@ msgid "Create your first lead"
 msgstr "अपनी पहली लीड बनाएँ"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:89
+#: src/copy/company-signup.ts:88
 msgid "Create your own company instead"
 msgstr "इसके बजाय अपनी कंपनी बनाएँ"
 
@@ -12876,7 +12876,7 @@ msgid "Creating the design"
 msgstr "डिज़ाइन बन रहा है"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:50
+#: src/copy/company-signup.ts:49
 msgid "Creating your company"
 msgstr "आपकी कंपनी बन रही है"
 
@@ -13296,7 +13296,7 @@ msgid "Decision maker"
 msgstr "निर्णय लेने वाले"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:39
+#: src/copy/proposal-template.ts:38
 msgid "declared by you"
 msgstr "आपके बताए अनुसार"
 
@@ -13401,7 +13401,7 @@ msgid "Delete {name}, position {position} of {total}"
 msgstr "{name} हटाएँ, स्थान {total} में से {position}"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:73
+#: src/copy/proposal-template.ts:72
 msgid "Delete {phase}?"
 msgstr "{phase} हटाएँ?"
 
@@ -13412,7 +13412,7 @@ msgid "Delete leads"
 msgstr "लीड हटाएँ"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:75
+#: src/copy/proposal-template.ts:74
 msgid "Delete phase"
 msgstr "चरण हटाएँ"
 
@@ -13509,7 +13509,7 @@ msgid "Design Queue"
 msgstr "डिज़ाइन क्यू"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:110
+#: src/copy/lead-detail-parts.ts:109
 msgid "Designs"
 msgstr "डिज़ाइन"
 
@@ -13569,7 +13569,7 @@ msgstr "छोड़ दें"
 #: src/copy/branding.ts:73
 #: src/copy/payment-terms.ts:80
 #: src/copy/proposal-builder-leave.ts:9
-#: src/copy/proposal-template.ts:79
+#: src/copy/proposal-template.ts:78
 #: src/copy/site-details.ts:85
 msgid "Discard and leave"
 msgstr "हटाएँ और जाएँ"
@@ -13578,7 +13578,7 @@ msgstr "हटाएँ और जाएँ"
 #: src/copy/branding.ts:61
 #: src/copy/payments-sheet.ts:32
 #: src/copy/proposal-defaults-words.ts:60
-#: src/copy/proposal-template.ts:70
+#: src/copy/proposal-template.ts:69
 msgid "Discard changes"
 msgstr "बदलाव हटाएँ"
 
@@ -13684,7 +13684,7 @@ msgid "District"
 msgstr "ज़िला"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:72
+#: src/copy/lead-detail-parts.ts:71
 #: src/copy/lead-timeline.ts:70
 msgid "Do not call"
 msgstr "कॉल न करें"
@@ -13706,7 +13706,7 @@ msgstr "क्या वे किसी ऐसे को जानते है
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-screens-words.ts:33
-#: src/copy/proposal-template.ts:35
+#: src/copy/proposal-template.ts:34
 msgid "Document"
 msgstr "दस्तावेज़"
 
@@ -13716,7 +13716,7 @@ msgid "Document language"
 msgstr "दस्तावेज़ की भाषा"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:36
+#: src/copy/proposal-template.ts:35
 msgid "Document name"
 msgstr "दस्तावेज़ का नाम"
 
@@ -13760,7 +13760,7 @@ msgstr "हो गया"
 #. js-lingui-explicit-id
 #: src/copy/filter-panel.ts:16
 #: src/copy/home-today.ts:21
-#: src/copy/lead-detail-parts.ts:100
+#: src/copy/lead-detail-parts.ts:99
 #: src/copy/lead-inbox.ts:30
 #: src/copy/my-day.ts:32
 #: src/copy/name-and-photo-editor.ts:16
@@ -13918,7 +13918,7 @@ msgid "Drag it, or tap a place"
 msgstr "इसे खींचें, या जगह पर टैप करें"
 
 #. js-lingui-explicit-id
-#: src/copy/map-surface.ts:29
+#: src/copy/map-surface.ts:28
 msgid "Drag map to adjust"
 msgstr "ठीक करने के लिए नक्शा खींचें"
 
@@ -14081,7 +14081,7 @@ msgid "Due {day}"
 msgstr "{day} तक"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:103
+#: src/copy/lead-detail-parts.ts:102
 msgid "Due {day}, {time}"
 msgstr "{day}, {time} तक"
 
@@ -14375,7 +14375,7 @@ msgstr "किनारे"
 
 #. js-lingui-explicit-id
 #: src/copy/branding.ts:34
-#: src/copy/proposal-template.ts:30
+#: src/copy/proposal-template.ts:29
 msgid "Edit"
 msgstr "बदलें"
 
@@ -14391,12 +14391,12 @@ msgid "Edit {name}"
 msgstr "{name} बदलें"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:46
+#: src/copy/proposal-template.ts:45
 msgid "Edit {phase}"
 msgstr "{phase} बदलें"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:69
+#: src/copy/lead-detail-parts.ts:68
 msgid "Edit {who}"
 msgstr "{who} बदलें"
 
@@ -14447,7 +14447,7 @@ msgid "Edit your branding"
 msgstr "अपनी ब्रांडिंग बदलें"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:29
+#: src/copy/proposal-template.ts:28
 msgid "Edit your proposal template"
 msgstr "अपना प्रस्ताव टेम्पलेट बदलें"
 
@@ -14891,7 +14891,7 @@ msgid "Every panel stands over a line of legs"
 msgstr "हर पैनल पायों की एक लाइन के ऊपर होता है"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:114
+#: src/copy/proposal-template.ts:113
 msgid "Every panel, inverter and part, by make."
 msgstr "हर पैनल, इन्वर्टर और पुर्ज़ा, ब्रांड के साथ।"
 
@@ -14951,7 +14951,7 @@ msgid "Every row could be read. None was turned away."
 msgstr "हर पंक्ति पढ़ी जा सकी। कोई नहीं लौटाई गई।"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:130
+#: src/copy/proposal-template.ts:129
 msgid "every section prints"
 msgstr "हर भाग छपता है"
 
@@ -15032,7 +15032,7 @@ msgid "Expand the sidebar"
 msgstr "साइडबार बड़ा करें"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:111
+#: src/copy/proposal-template.ts:110
 msgid "Expected generation through the year."
 msgstr "साल भर में अनुमानित उत्पादन।"
 
@@ -15298,7 +15298,7 @@ msgstr "फ़ाइल का नाम"
 
 #. js-lingui-explicit-id
 #: src/copy/customer-merge.ts:119
-#: src/copy/lead-detail-parts.ts:113
+#: src/copy/lead-detail-parts.ts:112
 msgid "Files"
 msgstr "फ़ाइलें"
 
@@ -15387,7 +15387,7 @@ msgid "Finance Home"
 msgstr "फ़ाइनेंस होम"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:99
+#: src/copy/proposal-template.ts:98
 msgid "Financials"
 msgstr "वित्तीय विवरण"
 
@@ -15853,22 +15853,22 @@ msgstr "आपकी कंपनी द्वारा दर्ज निर�
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-defaults-words.ts:52
-#: src/copy/proposal-template.ts:55
+#: src/copy/proposal-template.ts:54
 msgid "From Branding"
 msgstr "ब्रांडिंग से"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:116
+#: src/copy/proposal-template.ts:115
 msgid "From Business profile"
 msgstr "व्यवसाय प्रोफ़ाइल से"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:140
+#: src/copy/proposal-template.ts:139
 msgid "from order to handover"
 msgstr "ऑर्डर से हैंडओवर तक"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:113
+#: src/copy/proposal-template.ts:112
 msgid "From Payment terms"
 msgstr "भुगतान की शर्तों से"
 
@@ -16237,7 +16237,7 @@ msgid "Give this lead to someone so it gets its first call."
 msgstr "यह लीड किसी को सौंपें ताकि इसे पहला कॉल मिले।"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:50
+#: src/copy/proposal-template.ts:49
 msgid "Give this phase a name"
 msgstr "इस चरण को नाम दें"
 
@@ -16681,7 +16681,7 @@ msgid "happy customers"
 msgstr "खुश ग्राहक"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:91
+#: src/copy/proposal-template.ts:90
 msgid "Happy customers"
 msgstr "संतुष्ट ग्राहक"
 
@@ -17407,7 +17407,7 @@ msgid "If a project skips this stage, the tranche falls due at the next stage th
 msgstr "अगर कोई प्रोजेक्ट यह चरण छोड़ता है, तो किस्त अगले होने वाले चरण पर देय होती है।"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:59
+#: src/copy/company-signup.ts:58
 msgid "If it keeps failing, sign in later to carry on."
 msgstr "बार-बार ऐसा हो, तो बाद में साइन इन करके आगे बढ़ें।"
 
@@ -17468,7 +17468,7 @@ msgid "Image unavailable"
 msgstr "इमेज उपलब्ध नहीं"
 
 #. js-lingui-explicit-id
-#: src/copy/map-surface.ts:38
+#: src/copy/map-surface.ts:37
 msgid "Imagery {date}"
 msgstr "इमेजरी {date}"
 
@@ -18855,7 +18855,7 @@ msgstr "खाली जगह"
 #: src/copy/lead-detail-sheets.ts:30
 #: src/copy/payment-terms.ts:81
 #: src/copy/proposal-builder-leave.ts:10
-#: src/copy/proposal-template.ts:80
+#: src/copy/proposal-template.ts:79
 #: src/copy/site-details.ts:86
 msgid "Keep editing"
 msgstr "बदलते रहें"
@@ -18871,7 +18871,7 @@ msgstr "भरना जारी रखें"
 #: src/copy/payment-terms.ts:74
 #: src/copy/project-sheets.ts:101
 #: src/copy/proposal-after-links.ts:33
-#: src/copy/proposal-template.ts:76
+#: src/copy/proposal-template.ts:75
 msgid "Keep it"
 msgstr "रहने दें"
 
@@ -18918,7 +18918,7 @@ msgid "Keep my rows"
 msgstr "मेरी कतारें रखें"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:86
+#: src/copy/lead-detail-parts.ts:85
 msgid "Keep the bill, roof photos and ID here. The project won from this lead shows them too."
 msgstr "बिल, छत की फ़ोटो और पहचान पत्र यहाँ रखें। इस लीड से बना प्रोजेक्ट भी इन्हें दिखाता है।"
 
@@ -19068,7 +19068,7 @@ msgid "kinds"
 msgstr "प्रकार"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:84
+#: src/copy/proposal-template.ts:83
 msgid "Kothrud, Pune"
 msgstr "कोथरूड, पुणे"
 
@@ -19131,7 +19131,7 @@ msgstr "मकान मालिक"
 
 #. js-lingui-explicit-id
 #: src/copy/customer-page-proposal.ts:57
-#: src/copy/lead-detail-parts.ts:74
+#: src/copy/lead-detail-parts.ts:73
 #: src/copy/lead-timeline.ts:69
 #: src/copy/profile-preferences.ts:31
 #: src/copy/setup-language.ts:21
@@ -19200,7 +19200,7 @@ msgid "Last month {amount}"
 msgstr "पिछला महीना {amount}"
 
 #. js-lingui-explicit-id
-#: src/copy/map-surface.ts:37
+#: src/copy/map-surface.ts:36
 msgid "last seen {time}"
 msgstr "आखिरी बार {time} पर दिखे"
 
@@ -19321,7 +19321,7 @@ msgid "Lead saved"
 msgstr "लीड सहेज ली गई"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:76
+#: src/copy/lead-detail-parts.ts:75
 msgid "Lead sections"
 msgstr "लीड के हिस्से"
 
@@ -19416,7 +19416,7 @@ msgstr "यह कॉलम छोड़ दें"
 #: src/copy/lead-detail-sheets.ts:27
 #: src/copy/payment-terms.ts:78
 #: src/copy/proposal-builder-leave.ts:7
-#: src/copy/proposal-template.ts:77
+#: src/copy/proposal-template.ts:76
 #: src/copy/site-details.ts:83
 msgid "Leave without saving?"
 msgstr "बिना सहेजे जाएँ?"
@@ -19994,7 +19994,7 @@ msgid "Loading how many people hold {role}"
 msgstr "{role} कितने लोगों के पास है, लोड हो रहा है"
 
 #. js-lingui-explicit-id
-#: src/copy/map-surface.ts:12
+#: src/copy/map-surface.ts:11
 msgid "Loading map"
 msgstr "नक्शा लोड हो रहा है"
 
@@ -20069,7 +20069,7 @@ msgid "Loading the design"
 msgstr "डिज़ाइन लोड हो रहा है"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:95
+#: src/copy/lead-detail-parts.ts:94
 msgid "Loading the files"
 msgstr "फ़ाइलें लोड हो रही हैं"
 
@@ -20119,7 +20119,7 @@ msgid "Loading the proposal cover"
 msgstr "प्रस्ताव का कवर लोड हो रहा है"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:63
+#: src/copy/proposal-template.ts:62
 msgid "Loading the proposal preview"
 msgstr "प्रस्ताव का पूर्वावलोकन लोड हो रहा है"
 
@@ -20250,7 +20250,7 @@ msgid "Loading your proposal defaults"
 msgstr "आपके प्रस्ताव के डिफ़ॉल्ट लोड हो रहे हैं"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:64
+#: src/copy/proposal-template.ts:63
 msgid "Loading your proposal template"
 msgstr "आपका प्रस्ताव टेम्पलेट लोड हो रहा है"
 
@@ -20286,7 +20286,7 @@ msgid "Location"
 msgstr "स्थान"
 
 #. js-lingui-explicit-id
-#: src/copy/map-surface.ts:32
+#: src/copy/map-surface.ts:31
 msgid "Location confirmed"
 msgstr "स्थान की पुष्टि हुई"
 
@@ -20373,7 +20373,7 @@ msgid "Logo prints here"
 msgstr "लोगो यहाँ छपेगा"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:54
+#: src/copy/proposal-template.ts:53
 msgid "Logo, colour and letterhead"
 msgstr "लोगो, रंग और लेटरहेड"
 
@@ -20640,7 +20640,7 @@ msgid "Make {lengths}"
 msgstr "{lengths} की बनाएँ"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:70
+#: src/copy/lead-detail-parts.ts:69
 msgid "Make {who} the primary contact"
 msgstr "{who} को मुख्य संपर्क बनाएँ"
 
@@ -20735,7 +20735,7 @@ msgid "Maker and system"
 msgstr "निर्माता और सिस्टम"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:71
+#: src/copy/lead-detail-parts.ts:70
 msgid "Making primary…"
 msgstr "मुख्य बनाया जा रहा है…"
 
@@ -20837,7 +20837,7 @@ msgid "Mark"
 msgstr "चिह्नित करें"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:101
+#: src/copy/lead-detail-parts.ts:100
 msgid "Mark “{task}” done"
 msgstr "“{task}” पूरा करें"
 
@@ -20888,7 +20888,7 @@ msgid "Mark one’s own day start and day end"
 msgstr "अपने दिन की शुरुआत और अंत दर्ज करें"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:63
+#: src/copy/lead-detail-parts.ts:62
 msgid "Mark qualified"
 msgstr "योग्य चिह्नित करें"
 
@@ -21110,7 +21110,7 @@ msgid "Measurements"
 msgstr "माप"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:83
+#: src/copy/proposal-template.ts:82
 msgid "Meena Deshpande"
 msgstr "मीना देशपांडे"
 
@@ -22117,7 +22117,7 @@ msgid "Name"
 msgstr "नाम"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:125
+#: src/copy/proposal-template.ts:124
 msgid "name and logo only"
 msgstr "केवल नाम और लोगो"
 
@@ -23006,7 +23006,7 @@ msgid "No codes this cycle"
 msgstr "इस चक्र में कोई कोड नहीं"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:72
+#: src/copy/company-signup.ts:71
 msgid "No company was made yet — carry on from here."
 msgstr "अभी कोई कंपनी नहीं बनी — यहीं से आगे बढ़ें।"
 
@@ -23131,7 +23131,7 @@ msgid "No files to put in a pack"
 msgstr "पैक में डालने के लिए कोई फ़ाइल नहीं"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:85
+#: src/copy/lead-detail-parts.ts:84
 msgid "No files yet"
 msgstr "अभी फ़ाइलें नहीं"
 
@@ -23289,7 +23289,7 @@ msgid "No longer made"
 msgstr "अब नहीं बनता"
 
 #. js-lingui-explicit-id
-#: src/copy/map-surface.ts:15
+#: src/copy/map-surface.ts:14
 msgid "No map imagery for this area"
 msgstr "इस क्षेत्र के लिए नक्शे की इमेजरी नहीं"
 
@@ -23371,7 +23371,7 @@ msgid "No one deactivated"
 msgstr "कोई निष्क्रिय नहीं"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:73
+#: src/copy/lead-detail-parts.ts:72
 msgid "No one is offered a call to this customer."
 msgstr "इस ग्राहक को कॉल करने का विकल्प किसी को नहीं मिलता।"
 
@@ -23411,7 +23411,7 @@ msgid "No open leads to move."
 msgstr "हटाने के लिए कोई खुली लीड नहीं।"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:97
+#: src/copy/lead-detail-parts.ts:96
 msgid "No open tasks"
 msgstr "कोई खुला काम नहीं"
 
@@ -23597,7 +23597,7 @@ msgid "No proposal here yet"
 msgstr "यहाँ अभी कोई प्रस्ताव नहीं है"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:83
+#: src/copy/lead-detail-parts.ts:82
 #: src/copy/proposal-after-lead.ts:19
 msgid "No proposal yet"
 msgstr "अभी प्रस्ताव नहीं"
@@ -23774,7 +23774,7 @@ msgid "No shade"
 msgstr "कोई छाया नहीं"
 
 #. js-lingui-explicit-id
-#: src/copy/map-surface.ts:13
+#: src/copy/map-surface.ts:12
 msgid "No sites to show"
 msgstr "दिखाने के लिए कोई साइट नहीं"
 
@@ -24080,12 +24080,12 @@ msgid "Not added or selected — everything you typed is still here."
 msgstr "न जोड़ा गया, न चुना गया — आपने जो लिखा वह सब यहीं है।"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:58
+#: src/copy/proposal-template.ts:57
 msgid "not added yet · from Business profile"
 msgstr "अभी जोड़ा नहीं गया · व्यवसाय प्रोफ़ाइल से"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:59
+#: src/copy/lead-detail-parts.ts:58
 msgid "Not asked yet"
 msgstr "अभी पूछा नहीं"
 
@@ -24620,7 +24620,7 @@ msgstr "{step} में सहेजा नहीं गया: {reason}"
 #: src/copy/branding.ts:59
 #: src/copy/payment-terms.ts:42
 #: src/copy/proposal-defaults-words.ts:57
-#: src/copy/proposal-template.ts:67
+#: src/copy/proposal-template.ts:66
 msgid "Not saved yet"
 msgstr "अभी सहेजा नहीं गया"
 
@@ -24640,7 +24640,7 @@ msgid "Not saved. Try again."
 msgstr "सेव नहीं हुआ। फिर से कोशिश करें।"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:62
+#: src/copy/lead-detail-parts.ts:61
 msgid "Not saved. Your other answers are kept."
 msgstr "सहेजा नहीं गया। आपके बाकी जवाब सुरक्षित हैं।"
 
@@ -24651,7 +24651,7 @@ msgid "Not sent · Retry"
 msgstr "नहीं भेजा गया · फिर से कोशिश करें"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:75
+#: src/copy/lead-detail-parts.ts:74
 #: src/copy/lead-timeline.ts:52
 msgid "Not set"
 msgstr "तय नहीं"
@@ -24854,7 +24854,7 @@ msgid "nothing edits after the fact"
 msgstr "बाद में कुछ भी बदला नहीं जाता"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:21
+#: src/copy/company-signup.ts:20
 msgid "Nothing else is asked for here — no tax registration, logo, price book, team or card. Those come later, inside the product."
 msgstr "यहाँ और कुछ नहीं पूछा जाता — न टैक्स रजिस्ट्रेशन, न लोगो, न प्राइस बुक, न टीम, न कार्ड। ये सब बाद में, प्रोडक्ट के अंदर आते हैं।"
 
@@ -25095,7 +25095,7 @@ msgid "Nothing waiting yet"
 msgstr "अभी कुछ इंतज़ार में नहीं"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:53
+#: src/copy/company-signup.ts:52
 msgid "Nothing was created, so trying again is safe."
 msgstr "कुछ नहीं बना, इसलिए फिर से कोशिश करना सुरक्षित है।"
 
@@ -25626,7 +25626,7 @@ msgid "One link the customer opens, reads and accepts"
 msgstr "एक लिंक जिसे ग्राहक खोलता, पढ़ता और स्वीकार करता है"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:64
+#: src/copy/company-signup.ts:63
 msgid "One mobile number is one Raylinea account, whichever way you come in."
 msgstr "एक मोबाइल नंबर एक Raylinea खाता है, आप किसी भी रास्ते से आएँ।"
 
@@ -25651,7 +25651,7 @@ msgid "One number of {count, number} inverters is missing"
 msgstr "{count, number} इन्वर्टर का एक आँकड़ा नहीं है"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:63
+#: src/copy/company-signup.ts:62
 msgid "One number, one account"
 msgstr "एक नंबर, एक खाता"
 
@@ -25938,7 +25938,7 @@ msgstr "मौजूदा खोलें"
 
 #. js-lingui-explicit-id
 #: src/copy/branding.ts:38
-#: src/copy/proposal-template.ts:28
+#: src/copy/proposal-template.ts:27
 msgid "Open full size"
 msgstr "पूरे आकार में खोलें"
 
@@ -26374,7 +26374,7 @@ msgid "Over what stands there"
 msgstr "वहाँ की चीज़ों के ऊपर"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:99
+#: src/copy/lead-detail-parts.ts:98
 #: src/copy/my-day.ts:23
 msgid "Overdue"
 msgstr "समय निकल गया"
@@ -27177,7 +27177,7 @@ msgstr "भुगतान अभी बाकी है"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-steps-rest.ts:71
-#: src/copy/proposal-template.ts:101
+#: src/copy/proposal-template.ts:100
 #: src/copy/settings.ts:47
 msgid "Payment terms"
 msgstr "भुगतान की शर्तें"
@@ -27318,7 +27318,7 @@ msgid "Percent"
 msgstr "प्रतिशत"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:98
+#: src/copy/proposal-template.ts:97
 msgid "Performance"
 msgstr "प्रदर्शन"
 
@@ -27333,12 +27333,12 @@ msgid "Person"
 msgstr "व्यक्ति"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:48
+#: src/copy/proposal-template.ts:47
 msgid "Phase {position} of {count}"
 msgstr "{count} में से चरण {position}"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:44
+#: src/copy/proposal-template.ts:43
 msgid "phases"
 msgstr "चरण"
 
@@ -27704,7 +27704,7 @@ msgid "PIN code"
 msgstr "पिन कोड"
 
 #. js-lingui-explicit-id
-#: src/copy/map-surface.ts:31
+#: src/copy/map-surface.ts:30
 msgid "Pin pending"
 msgstr "पिन लंबित"
 
@@ -27724,7 +27724,7 @@ msgid "Pin: {pin}"
 msgstr "पिन: {pin}"
 
 #. js-lingui-explicit-id
-#: src/copy/map-surface.ts:39
+#: src/copy/map-surface.ts:38
 msgid "pinned at capture"
 msgstr "कैप्चर के समय तय"
 
@@ -27812,7 +27812,7 @@ msgid "Place the {kind}"
 msgstr "{kind} रखें"
 
 #. js-lingui-explicit-id
-#: src/copy/map-surface.ts:26
+#: src/copy/map-surface.ts:25
 msgid "Place the pin — tap the map, or press Enter to place it at the centre"
 msgstr "पिन लगाएँ — नक्शे पर टैप करें, या बीच में लगाने के लिए Enter दबाएँ"
 
@@ -27987,7 +27987,7 @@ msgid "Portfolio deals (read)"
 msgstr "पोर्टफ़ोलियो की डील (पढ़ना)"
 
 #. js-lingui-explicit-id
-#: src/copy/map-surface.ts:34
+#: src/copy/map-surface.ts:33
 msgid "Position"
 msgstr "स्थिति"
 
@@ -28205,7 +28205,7 @@ msgid "Prices need the internet"
 msgstr "भाव के लिए इंटरनेट चाहिए"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:67
+#: src/copy/lead-detail-parts.ts:66
 msgid "Primary"
 msgstr "मुख्य"
 
@@ -28339,7 +28339,7 @@ msgid "Project moved to {stage}"
 msgstr "प्रोजेक्ट {stage} में गया"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:43
+#: src/copy/proposal-template.ts:42
 msgid "Project phases"
 msgstr "प्रोजेक्ट के चरण"
 
@@ -28364,8 +28364,8 @@ msgid "Project started at {stage}"
 msgstr "प्रोजेक्ट {stage} से शुरू हुआ"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:100
-#: src/copy/proposal-template.ts:141
+#: src/copy/proposal-template.ts:99
+#: src/copy/proposal-template.ts:140
 msgid "Project timeline"
 msgstr "प्रोजेक्ट टाइमलाइन"
 
@@ -28413,7 +28413,7 @@ msgstr "सबूत बाकी"
 #: src/copy/branding.ts:32
 #: src/copy/crm-vocabulary.ts:34
 #: src/copy/project-detail.ts:75
-#: src/copy/proposal-template.ts:37
+#: src/copy/proposal-template.ts:36
 msgid "Proposal"
 msgstr "प्रस्ताव"
 
@@ -28548,7 +28548,7 @@ msgstr "प्रस्ताव वापस लिया गया। इस�
 
 #. js-lingui-explicit-id
 #: src/copy/billing-strip.ts:97
-#: src/copy/lead-detail-parts.ts:111
+#: src/copy/lead-detail-parts.ts:110
 #: src/copy/pricing.ts:73
 #: src/copy/proposal-after-list.ts:20
 #: src/copy/search.ts:66
@@ -28564,7 +28564,7 @@ msgid "Proposals a month"
 msgstr "हर महीने प्रस्ताव"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:59
+#: src/copy/proposal-template.ts:58
 msgid "Proposals already sent keep the template they were built with."
 msgstr "भेजे जा चुके प्रस्ताव वही टेम्पलेट रखते हैं जिससे वे बने थे।"
 
@@ -28625,7 +28625,7 @@ msgid "Pull a white dot to bend the cable."
 msgstr "केबल मोड़ने के लिए सफ़ेद बिंदु खींचें।"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:47
+#: src/copy/company-signup.ts:46
 #: src/copy/proposal-defaults-words.ts:75
 msgid "Pune"
 msgstr "पुणे"
@@ -28749,7 +28749,7 @@ msgid "Qualified"
 msgstr "योग्य"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:57
+#: src/copy/lead-detail-parts.ts:56
 msgid "Qualify"
 msgstr "योग्यता जाँचें"
 
@@ -28955,7 +28955,7 @@ msgid "Raises each panel"
 msgstr "हर पैनल की पावर बढ़ाता है"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:44
+#: src/copy/company-signup.ts:43
 msgid "Rajesh Kulkarni"
 msgstr "राजेश कुलकर्णी"
 
@@ -29057,7 +29057,7 @@ msgid "Raylinea's answer could not be read. If you were saving, check whether it
 msgstr "Raylinea का जवाब पढ़ा नहीं जा सका। अगर आप कुछ सेव कर रहे थे, तो दोबारा कोशिश करने से पहले देख लें कि वह सेव हुआ या नहीं।"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:124
+#: src/copy/proposal-template.ts:123
 msgid "Raylinea's cover"
 msgstr "Raylinea का कवर"
 
@@ -29077,7 +29077,7 @@ msgid "Raylinea’s own start sizes, not a code"
 msgstr "Raylinea के अपने शुरुआती साइज़, कोई कोड नहीं"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:129
+#: src/copy/proposal-template.ts:128
 msgid "Raylinea's standard"
 msgstr "Raylinea का मानक"
 
@@ -29087,12 +29087,12 @@ msgid "Raylinea’s standard · used by every new proposal"
 msgstr "Raylinea का मानक · हर नया प्रस्ताव इसी से"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:139
+#: src/copy/proposal-template.ts:138
 msgid "Raylinea's standard phases"
 msgstr "Raylinea के मानक चरण"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:134
+#: src/copy/proposal-template.ts:133
 msgid "Raylinea's standard terms"
 msgstr "Raylinea की मानक शर्तें"
 
@@ -29361,7 +29361,7 @@ msgid "Recently changed"
 msgstr "हाल में बदले गए"
 
 #. js-lingui-explicit-id
-#: src/copy/map-surface.ts:25
+#: src/copy/map-surface.ts:24
 msgid "Recentre — keeps this zoom"
 msgstr "फिर से बीच में लाएँ — यह ज़ूम बना रहता है"
 
@@ -29680,7 +29680,7 @@ msgid "Reopen"
 msgstr "फिर से खोलें"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:102
+#: src/copy/lead-detail-parts.ts:101
 msgid "Reopen “{task}”"
 msgstr "“{task}” फिर से खोलें"
 
@@ -29744,7 +29744,7 @@ msgid "Replace"
 msgstr "बदलें"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:61
+#: src/copy/proposal-template.ts:60
 msgid "Replace any part with your own wording."
 msgstr "किसी भी भाग को अपने शब्दों से बदलें।"
 
@@ -29805,12 +29805,12 @@ msgid "Request the call"
 msgstr "कॉल का अनुरोध भेजें"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:76
+#: src/copy/company-signup.ts:75
 msgid "Request to join"
 msgstr "जुड़ने का अनुरोध करें"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:77
+#: src/copy/company-signup.ts:76
 msgid "Request to join the existing {company} workspace"
 msgstr "मौजूदा {company} वर्कस्पेस से जुड़ने का अनुरोध करें"
 
@@ -29840,7 +29840,7 @@ msgid "Reschedule"
 msgstr "समय बदलें"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:80
+#: src/copy/lead-detail-parts.ts:79
 msgid "Reschedule a no-show"
 msgstr "ग्राहक न मिले तो समय बदलें"
 
@@ -30535,7 +30535,7 @@ msgid "Sample contract"
 msgstr "नमूना अनुबंध"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:81
+#: src/copy/proposal-template.ts:80
 msgid "Sample customer and proposal number"
 msgstr "नमूना ग्राहक और प्रस्ताव संख्या"
 
@@ -30648,7 +30648,7 @@ msgid "Save target"
 msgstr "लक्ष्य सेव करें"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:69
+#: src/copy/proposal-template.ts:68
 msgid "Save template"
 msgstr "टेम्पलेट सहेजें"
 
@@ -30668,7 +30668,7 @@ msgid "Save your company profile and continue setting up Raylinea"
 msgstr "अपनी कंपनी प्रोफ़ाइल सहेजें और आगे बढ़ें"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:60
+#: src/copy/lead-detail-parts.ts:59
 #: src/copy/project-toast.ts:23
 #: src/copy/proposal-builder-frame.ts:61
 #: src/copy/proposal-builder-steps.ts:17
@@ -30807,7 +30807,7 @@ msgid "Saving the lead…"
 msgstr "लीड सहेजी जा रही है…"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:61
+#: src/copy/lead-detail-parts.ts:60
 msgid "Saving…"
 msgstr "सहेजा जा रहा है…"
 
@@ -30848,7 +30848,7 @@ msgid "Say what happened."
 msgstr "बताएँ कि क्या हुआ।"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:52
+#: src/copy/proposal-template.ts:51
 msgid "Say what happens in this phase"
 msgstr "बताएँ कि इस चरण में क्या होता है"
 
@@ -31022,12 +31022,12 @@ msgid "Section"
 msgstr "भाग"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:32
+#: src/copy/proposal-template.ts:31
 msgid "Sections"
 msgstr "भाग"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:131
+#: src/copy/proposal-template.ts:130
 msgid "Sections that print"
 msgstr "छपने वाले भाग"
 
@@ -31322,7 +31322,7 @@ msgid "Send the plain payment-request message"
 msgstr "सादा भुगतान-अनुरोध संदेश भेजें"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:82
+#: src/copy/company-signup.ts:81
 msgid "Send the request again"
 msgstr "अनुरोध फिर से भेजें"
 
@@ -31352,7 +31352,7 @@ msgid "Sent"
 msgstr "भेजा गया"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:87
+#: src/copy/company-signup.ts:86
 msgid "Sent as"
 msgstr "इस नाम से भेजा"
 
@@ -31983,7 +31983,7 @@ msgid "Sign in and discard"
 msgstr "साइन इन करें और हटा दें"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:25
+#: src/copy/company-signup.ts:24
 msgid "Sign in instead"
 msgstr "इसके बजाय साइन इन करें"
 
@@ -31993,7 +31993,7 @@ msgid "Sign in to Raylinea"
 msgstr "Raylinea में साइन इन करें"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:61
+#: src/copy/company-signup.ts:60
 msgid "Sign in to reach the company it belongs to."
 msgstr "जिस कंपनी का यह नंबर है, वहाँ पहुँचने के लिए साइन इन करें।"
 
@@ -32003,7 +32003,7 @@ msgid "Sign in with another account"
 msgstr "दूसरे खाते से साइन इन करें"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:69
+#: src/copy/company-signup.ts:68
 msgid "Sign in with this number"
 msgstr "इस नंबर से साइन इन करें"
 
@@ -32073,7 +32073,7 @@ msgid "Signing in with Google"
 msgstr "Google से साइन इन हो रहा है"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:67
+#: src/copy/company-signup.ts:66
 msgid "Signing up again would not make a second company"
 msgstr "दोबारा साइन अप करने से दूसरी कंपनी नहीं बनेगी"
 
@@ -32111,7 +32111,7 @@ msgid "Single phase"
 msgstr "सिंगल फ़ेज़"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:77
+#: src/copy/lead-detail-parts.ts:76
 #: src/copy/studio-step-names.ts:5
 msgid "Site"
 msgstr "साइट"
@@ -32181,7 +32181,7 @@ msgid "Size, price, parts and client. The rest uses your company defaults. Best 
 msgstr "आकार, कीमत, पार्ट्स और ग्राहक। बाकी आपकी कंपनी की डिफ़ॉल्ट सेटिंग से। घर के लिए सबसे अच्छा।"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:110
+#: src/copy/proposal-template.ts:109
 msgid "Size, type and price of your system."
 msgstr "आपके सिस्टम का आकार, प्रकार और कीमत।"
 
@@ -32465,7 +32465,7 @@ msgid "Solar proposal"
 msgstr "सोलर प्रस्ताव"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:97
+#: src/copy/proposal-template.ts:96
 msgid "Solar system"
 msgstr "सोलर सिस्टम"
 
@@ -32577,7 +32577,7 @@ msgid "Something on our side failed"
 msgstr "हमारी ओर से कुछ विफल हुआ"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:80
+#: src/copy/company-signup.ts:79
 msgid "Something on our side failed, so nothing was sent."
 msgstr "हमारी ओर से कुछ गड़बड़ हुई, इसलिए कुछ नहीं भेजा गया।"
 
@@ -33598,7 +33598,7 @@ msgid "Surveys for the leads assigned to them"
 msgstr "उन्हें सौंपी गई लीड के सर्वे"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:42
+#: src/copy/company-signup.ts:41
 msgid "Suryodaya Solar Solutions"
 msgstr "सूर्योदय सोलर सॉल्यूशंस"
 
@@ -34126,7 +34126,7 @@ msgid "Tap to edit"
 msgstr "बदलने के लिए टैप करें"
 
 #. js-lingui-explicit-id
-#: src/copy/map-surface.ts:30
+#: src/copy/map-surface.ts:29
 msgid "Tap to place, or drag the map"
 msgstr "लगाने के लिए टैप करें, या नक्शा खींचें"
 
@@ -34228,7 +34228,7 @@ msgstr "काम पूरा · {task}"
 
 #. js-lingui-explicit-id
 #: src/copy/customer-merge.ts:118
-#: src/copy/lead-detail-parts.ts:112
+#: src/copy/lead-detail-parts.ts:111
 msgid "Tasks"
 msgstr "काम"
 
@@ -34351,7 +34351,7 @@ msgstr "अवधि"
 #: src/copy/proposal-builder-steps-rest.ts:139
 #: src/copy/proposal-defaults-words.ts:84
 #: src/copy/proposal-defaults-words.ts:106
-#: src/copy/proposal-template.ts:33
+#: src/copy/proposal-template.ts:32
 msgid "Terms"
 msgstr "शर्तें"
 
@@ -34359,9 +34359,9 @@ msgstr "शर्तें"
 #: src/copy/proposal-builder-frame.ts:36
 #: src/copy/proposal-defaults-words.ts:94
 #: src/copy/proposal-document-pages.ts:52
-#: src/copy/proposal-template.ts:86
-#: src/copy/proposal-template.ts:103
-#: src/copy/proposal-template.ts:136
+#: src/copy/proposal-template.ts:85
+#: src/copy/proposal-template.ts:102
+#: src/copy/proposal-template.ts:135
 #: src/copy/rich-text.ts:26
 msgid "Terms and conditions"
 msgstr "नियम और शर्तें"
@@ -34602,7 +34602,7 @@ msgid "That move can no longer be undone. Use Move back."
 msgstr "यह बदलाव अब पहले जैसा नहीं हो सकता। ‘एक चरण पीछे ले जाएँ’ इस्तेमाल करें।"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:60
+#: src/copy/company-signup.ts:59
 msgid "That number already has an account"
 msgstr "इस नंबर का खाता पहले से है"
 
@@ -34762,7 +34762,7 @@ msgid "The amount"
 msgstr "राशि"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:64
+#: src/copy/lead-detail-parts.ts:63
 msgid "The answers inform. You decide."
 msgstr "जवाब जानकारी देते हैं। फ़ैसला आपका है।"
 
@@ -36039,12 +36039,12 @@ msgid "The PDF of proposal {number} could not be made"
 msgstr "प्रस्ताव {number} का PDF नहीं बन सका"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:26
+#: src/copy/proposal-template.ts:25
 msgid "The PDF your customer opens"
 msgstr "वह PDF जो आपका ग्राहक खोलता है"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:27
+#: src/copy/proposal-template.ts:26
 msgid "The PDF your customer opens · sample customer and number"
 msgstr "वह PDF जो आपका ग्राहक खोलता है · नमूना ग्राहक और संख्या"
 
@@ -36834,12 +36834,12 @@ msgid "the terms"
 msgstr "शर्तें"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:53
+#: src/copy/proposal-template.ts:52
 msgid "The terms always print, so write at least one line."
 msgstr "शर्तें हमेशा छपती हैं, इसलिए कम से कम एक पंक्ति लिखें।"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:115
+#: src/copy/proposal-template.ts:114
 msgid "The terms you write."
 msgstr "आपकी लिखी शर्तें।"
 
@@ -37418,7 +37418,7 @@ msgid "This checklist is built from the design. Generate one and the steps appea
 msgstr "यह चेकलिस्ट डिज़ाइन से बनती है। एक बनाएँ, और चरण यहाँ दिखेंगे।"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:73
+#: src/copy/company-signup.ts:72
 msgid "This company may already be here"
 msgstr "यह कंपनी शायद पहले से यहाँ है"
 
@@ -37741,7 +37741,7 @@ msgid "This link was turned off."
 msgstr "यह लिंक बंद कर दिया गया है।"
 
 #. js-lingui-explicit-id
-#: src/copy/map-surface.ts:16
+#: src/copy/map-surface.ts:15
 msgid "This location has no tiles from our provider. The address and the recorded coordinates are still exact."
 msgstr "इस जगह के लिए हमारे प्रदाता से कोई टाइल नहीं है। पता और दर्ज निर्देशांक फिर भी सटीक हैं।"
 
@@ -38158,7 +38158,7 @@ msgid "Those panels get fewer clamps: add a purlin in the row’s sheet."
 msgstr "उन पैनलों को कम क्लैंप मिलते हैं: पंक्ति की शीट में एक पर्लिन जोड़ें।"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:38
+#: src/copy/company-signup.ts:37
 msgid "Three details, and you're in."
 msgstr "तीन जानकारियाँ, और आप अंदर हैं।"
 
@@ -38373,13 +38373,13 @@ msgid "Time of day"
 msgstr "दिन का समय"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-detail-parts.ts:108
+#: src/copy/lead-detail-parts.ts:107
 #: src/copy/proposal-after-versions.ts:76
 #: src/copy/proposal-builder-findings.ts:73
 #: src/copy/proposal-builder-frame.ts:19
 #: src/copy/proposal-defaults-words.ts:82
 #: src/copy/proposal-defaults-words.ts:105
-#: src/copy/proposal-template.ts:34
+#: src/copy/proposal-template.ts:33
 msgid "Timeline"
 msgstr "टाइमलाइन"
 
@@ -38438,7 +38438,7 @@ msgid "To do"
 msgstr "करने के काम"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:68
+#: src/copy/company-signup.ts:67
 msgid "To join another company, ask its owner to invite you."
 msgstr "किसी दूसरी कंपनी से जुड़ने के लिए, उसके मालिक से आपको आमंत्रित करने को कहें।"
 
@@ -38681,7 +38681,7 @@ msgid "Total"
 msgstr "कुल"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:90
+#: src/copy/proposal-template.ts:89
 msgid "Total capacity installed"
 msgstr "कुल स्थापित क्षमता"
 
@@ -38828,7 +38828,7 @@ msgstr "इनवॉइस नंबर का कोई हिस्सा आ�
 #: src/copy/proposal-after-won.ts:21
 #: src/copy/proposal-builder-steps.ts:24
 #: src/copy/proposal-defaults-words.ts:56
-#: src/copy/proposal-template.ts:66
+#: src/copy/proposal-template.ts:65
 #: src/copy/role-card.ts:39
 #: src/copy/roles-reference.ts:34
 #: src/copy/sign-in.ts:40
@@ -39299,7 +39299,7 @@ msgid "Until you finish, proposals start without your answers."
 msgstr "पूरा करने तक प्रस्ताव आपके जवाबों के बिना शुरू होंगे।"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:74
+#: src/copy/proposal-template.ts:73
 msgid "Until you save, Discard changes brings it back."
 msgstr "सहेजने से पहले, बदलाव हटाएँ इसे वापस ले आता है।"
 
@@ -39598,7 +39598,7 @@ msgid "Use a different Google account"
 msgstr "दूसरा Google खाता इस्तेमाल करें"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:70
+#: src/copy/company-signup.ts:69
 #: src/copy/invite.ts:52
 msgid "Use a different number"
 msgstr "दूसरा नंबर इस्तेमाल करें"
@@ -39864,7 +39864,7 @@ msgid "Valid until"
 msgstr "तक मान्य"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:135
+#: src/copy/proposal-template.ts:134
 msgid "validity, payment, changes and warranties"
 msgstr "वैधता, भुगतान, बदलाव और वारंटी"
 
@@ -39885,7 +39885,7 @@ msgid "Verification code"
 msgstr "सत्यापन कोड"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:40
+#: src/copy/company-signup.ts:39
 msgid "Verified"
 msgstr "सत्यापित"
 
@@ -39895,7 +39895,7 @@ msgid "Verified datasheet"
 msgstr "सत्यापित डेटाशीट"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:30
+#: src/copy/company-signup.ts:29
 msgid "Verify and continue"
 msgstr "जाँचें और आगे बढ़ें"
 
@@ -39910,12 +39910,12 @@ msgid "Verify the code, link this Google login and sign in"
 msgstr "कोड जाँचें, यह Google लॉगिन जोड़ें और साइन इन करें"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:16
+#: src/copy/company-signup.ts:15
 msgid "Verify your number, then add three company details."
 msgstr "अपना नंबर जाँचें, फिर कंपनी की तीन जानकारियाँ जोड़ें।"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:34
+#: src/copy/company-signup.ts:33
 msgid "Verifying the code creates your account. Your company is created at the next step."
 msgstr "कोड की जाँच से आपका खाता बनता है। आपकी कंपनी अगले चरण में बनती है।"
 
@@ -40480,12 +40480,12 @@ msgid "We could not collect your plan payment."
 msgstr "हम आपके प्लान का भुगतान नहीं ले सके।"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:54
+#: src/copy/company-signup.ts:53
 msgid "We could not confirm the company"
 msgstr "कंपनी बनने की पुष्टि नहीं हो सकी"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:52
+#: src/copy/company-signup.ts:51
 msgid "We could not create the company"
 msgstr "हम कंपनी नहीं बना सके"
 
@@ -40571,7 +40571,7 @@ msgid "We couldn't save these payment terms."
 msgstr "हम ये भुगतान शर्तें सहेज नहीं सके।"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:55
+#: src/copy/company-signup.ts:54
 msgid "We did not hear back"
 msgstr "हमें जवाब नहीं मिला"
 
@@ -40696,7 +40696,7 @@ msgid "We'll link this Google login to your number."
 msgstr "हम यह Google लॉगिन आपके नंबर से जोड़ेंगे।"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:17
+#: src/copy/company-signup.ts:16
 msgid "We'll send a code by SMS."
 msgstr "हम SMS से एक कोड भेजेंगे।"
 
@@ -40778,7 +40778,7 @@ msgid "Welcome back"
 msgstr "फिर से स्वागत है"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:71
+#: src/copy/company-signup.ts:70
 msgid "Welcome back — carry on"
 msgstr "फिर से स्वागत है — आगे बढ़ें"
 
@@ -41048,7 +41048,7 @@ msgid "What one panel costs you, before tax."
 msgstr "एक पैनल की आपकी लागत, टैक्स से पहले।"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:19
+#: src/copy/company-signup.ts:18
 msgid "What signup asks for"
 msgstr "साइन अप में क्या पूछा जाता है"
 
@@ -41068,7 +41068,7 @@ msgid "what the app took as true"
 msgstr "ऐप ने क्या सच माना"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:33
+#: src/copy/company-signup.ts:32
 msgid "What the code does"
 msgstr "कोड क्या करता है"
 
@@ -41104,7 +41104,7 @@ msgid "What this gives them"
 msgstr "इससे उन्हें क्या मिलता है"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:85
+#: src/copy/proposal-template.ts:84
 msgid "What this proposal covers"
 msgstr "इस प्रस्ताव में क्या है"
 
@@ -41286,7 +41286,7 @@ msgid "When the modules and inverter leave for site"
 msgstr "जब मॉड्यूल और इन्वर्टर साइट के लिए निकलें"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:84
+#: src/copy/company-signup.ts:83
 msgid "When the owner of {company}, {city} adds you, an SMS to your number brings you straight in."
 msgstr "जब {company}, {city} के मालिक आपको जोड़ेंगे, तो आपके नंबर पर आया SMS आपको सीधे अंदर ले आएगा।"
 
@@ -41418,7 +41418,7 @@ msgid "Where you are"
 msgstr "आप कहाँ हैं"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:48
+#: src/copy/company-signup.ts:47
 msgid "Where you're based."
 msgstr "आप कहाँ स्थित हैं।"
 
@@ -41947,7 +41947,7 @@ msgid "Would cross"
 msgstr "कटेगा"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:62
+#: src/copy/proposal-template.ts:61
 msgid "Write our own"
 msgstr "अपना लिखें"
 
@@ -41963,7 +41963,7 @@ msgid "Writing the message"
 msgstr "संदेश लिखा जा रहा है"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:51
+#: src/copy/company-signup.ts:50
 msgid "Writing these three details now."
 msgstr "ये तीन जानकारियाँ अभी लिखी जा रही हैं।"
 
@@ -41998,7 +41998,7 @@ msgid "Yearly"
 msgstr "सालाना"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:112
+#: src/copy/proposal-template.ts:111
 msgid "Yearly and lifetime savings, payback."
 msgstr "सालाना और पूरी अवधि की बचत, पेबैक।"
 
@@ -42110,7 +42110,7 @@ msgid "You are still part of {company}. Try again, or ask {name} to check."
 msgstr "आप अब भी {company} का हिस्सा हैं। फिर कोशिश करें, या {name} से जाँचने को कहें।"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:45
+#: src/copy/company-signup.ts:44
 msgid "You become the first EPC owner."
 msgstr "आप पहले EPC Owner बनते हैं।"
 
@@ -42200,7 +42200,7 @@ msgid "You can open the steps in any order."
 msgstr "आप चरण किसी भी क्रम में खोल सकते हैं।"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:31
+#: src/copy/company-signup.ts:30
 msgid "You can paste the whole code."
 msgstr "आप पूरा कोड पेस्ट कर सकते हैं।"
 
@@ -42385,7 +42385,7 @@ msgid "You’re offline. LiDAR needs the internet. Your design is safe."
 msgstr "आप ऑफ़लाइन हैं। LiDAR के लिए इंटरनेट चाहिए। आपका डिज़ाइन सुरक्षित है।"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:60
+#: src/copy/proposal-template.ts:59
 msgid "You're on Raylinea's standard template"
 msgstr "आप Raylinea के मानक टेम्पलेट पर हैं"
 
@@ -42431,7 +42431,7 @@ msgid "Your access was removed"
 msgstr "आपकी पहुँच हटा दी गई है"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:39
+#: src/copy/company-signup.ts:38
 #: src/copy/profile-preferences.ts:26
 msgid "Your account"
 msgstr "आपका खाता"
@@ -42497,7 +42497,7 @@ msgid "Your changes are kept — press Save defaults again."
 msgstr "आपके बदलाव सुरक्षित हैं — ‘डिफ़ॉल्ट सहेजें’ फिर से दबाएँ।"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:72
+#: src/copy/proposal-template.ts:71
 msgid "Your changes are kept — press Save template again."
 msgstr "आपके बदलाव रखे गए हैं — टेम्पलेट सहेजें फिर से दबाएँ।"
 
@@ -42507,7 +42507,7 @@ msgid "Your changes are lost, and the saved defaults stay in force."
 msgstr "आपके बदलाव हट जाएँगे, और सहेजी गई डिफ़ॉल्ट सेटिंग लागू रहेगी।"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:78
+#: src/copy/proposal-template.ts:77
 msgid "Your changes are lost, and the saved template stays in force."
 msgstr "आपके बदलाव हट जाएँगे, और सहेजा गया टेम्पलेट लागू रहेगा।"
 
@@ -42542,8 +42542,8 @@ msgid "Your choices"
 msgstr "आपके चुनाव"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:29
-#: src/copy/company-signup.ts:37
+#: src/copy/company-signup.ts:28
+#: src/copy/company-signup.ts:36
 #: src/copy/proposal-builder-frame.ts:28
 #: src/copy/settings.ts:34
 msgid "Your company"
@@ -42575,7 +42575,7 @@ msgid "Your company kept it, but this design could not take it. Look before you 
 msgstr "आपकी कंपनी ने इसे रख लिया, पर यह डिज़ाइन इसे नहीं ले सका। फिर से रखने से पहले देख लें।"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:56
+#: src/copy/company-signup.ts:55
 msgid "Your company may have been made — trying again cannot make a second."
 msgstr "आपकी कंपनी शायद बन गई हो — फिर से कोशिश करने से दूसरी नहीं बनेगी।"
 
@@ -42897,7 +42897,7 @@ msgid "Your makers could not be read."
 msgstr "आपके निर्माता पढ़े नहीं जा सके।"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:20
+#: src/copy/company-signup.ts:19
 msgid "Your mobile number becomes your Raylinea account."
 msgstr "आपका मोबाइल नंबर आपका Raylinea खाता बन जाता है।"
 
@@ -42917,7 +42917,7 @@ msgid "Your most common job, not your biggest."
 msgstr "आपका सबसे आम काम, सबसे बड़ा नहीं।"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:43
+#: src/copy/company-signup.ts:42
 #: src/copy/first-run-profile.ts:30
 msgid "Your name"
 msgstr "आपका नाम"
@@ -42943,7 +42943,7 @@ msgid "Your name is empty — type the name your team should call you."
 msgstr "आपका नाम खाली है — वह नाम लिखें जिससे आपकी टीम आपको बुलाए।"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:154
+#: src/copy/company-signup.ts:153
 msgid "Your name is needed — you become this company's first EPC owner."
 msgstr "आपका नाम ज़रूरी है — आप इस कंपनी के पहले EPC Owner बनते हैं।"
 
@@ -42963,7 +42963,7 @@ msgid "Your net cost after subsidy"
 msgstr "सब्सिडी के बाद आपकी शुद्ध लागत"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:27
+#: src/copy/company-signup.ts:26
 msgid "Your number"
 msgstr "आपका नंबर"
 
@@ -43205,7 +43205,7 @@ msgid "Your proposal is safe. Try again, or call {person} on {phone}."
 msgstr "आपका प्रस्ताव सुरक्षित है। फिर से कोशिश करें, या {person} को {phone} पर कॉल करें।"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:65
+#: src/copy/proposal-template.ts:64
 msgid "Your proposal template didn't load"
 msgstr "आपका प्रस्ताव टेम्पलेट लोड नहीं हुआ"
 
@@ -43235,17 +43235,17 @@ msgid "Your request"
 msgstr "आपका अनुरोध"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:79
+#: src/copy/company-signup.ts:78
 msgid "Your request did not go through"
 msgstr "आपका अनुरोध नहीं जा सका"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:83
+#: src/copy/company-signup.ts:82
 msgid "Your request is with the owner"
 msgstr "आपका अनुरोध मालिक के पास है"
 
 #. js-lingui-explicit-id
-#: src/copy/company-signup.ts:81
+#: src/copy/company-signup.ts:80
 msgid "Your request may already be with the owner."
 msgstr "आपका अनुरोध शायद मालिक तक पहुँच चुका हो।"
 
@@ -43368,7 +43368,7 @@ msgid "Your team"
 msgstr "आपकी टीम"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:71
+#: src/copy/proposal-template.ts:70
 msgid "Your template didn't save"
 msgstr "आपका टेम्पलेट सहेजा नहीं गया"
 
@@ -43455,27 +43455,27 @@ msgid "zinc"
 msgstr "ज़िंक"
 
 #. js-lingui-explicit-id
-#: src/copy/map-surface.ts:24
+#: src/copy/map-surface.ts:23
 msgid "Zoom {level}"
 msgstr "ज़ूम {level}"
 
 #. js-lingui-explicit-id
-#: src/copy/map-surface.ts:20
+#: src/copy/map-surface.ts:19
 msgid "Zoom in"
 msgstr "ज़ूम इन करें"
 
 #. js-lingui-explicit-id
-#: src/copy/map-surface.ts:22
+#: src/copy/map-surface.ts:21
 msgid "Zoom in — level {level}"
 msgstr "ज़ूम इन करें — स्तर {level}"
 
 #. js-lingui-explicit-id
-#: src/copy/map-surface.ts:21
+#: src/copy/map-surface.ts:20
 msgid "Zoom out"
 msgstr "ज़ूम आउट करें"
 
 #. js-lingui-explicit-id
-#: src/copy/map-surface.ts:23
+#: src/copy/map-surface.ts:22
 msgid "Zoom out — level {level}"
 msgstr "ज़ूम आउट करें — स्तर {level}"
 

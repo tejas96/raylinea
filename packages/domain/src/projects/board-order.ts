@@ -1,9 +1,9 @@
 import type { CalendarDate } from '../format/holidays';
 
 /**
- * How the board's list of projects is ordered and narrowed (`SCR-M08-01`, the list-page top both
+ * How the board's list of projects is ordered and narrowed (the list-page top both
  * lists share): longest in its stage first — the board's own order, so an aged project rises
- * (`M08-12`) — or the nearest install first; and one manager's projects or everyone's. No order
+ * — or the nearest install first; and one manager's projects or everyone's. No order
  * puts the longest stay last.
  */
 export const PROJECT_BOARD_SORTS = ['longest', 'install'] as const;

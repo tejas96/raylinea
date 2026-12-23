@@ -33,7 +33,7 @@ import { aPhone, openPools } from '../support/fixture';
 import { bootHttp, type Http, skipWithoutHarness } from '../support/http';
 
 /**
- * The invite's text leaves AFTER the commit (`T-FPLAT-085` AC-1, `F4-07`): the send stores the
+ * The invite's text leaves AFTER the commit: the send stores the
  * invite with one outbox event naming only ids and sends nothing itself; the worker's run, keyed
  * by the invitation id, calls the api's step, which texts a link made again from that id — and
  * only for an invite the store still holds as pending. Temporal is not reachable in these runs, so
@@ -50,7 +50,7 @@ const LINK = /\/invite\/([A-Za-z0-9_-]{43})/;
 /** The ending the development rail refuses, as a network confirms a hard failure. */
 const REFUSED_ENDING = '0000';
 
-describe.skipIf(skip)('the invite text, handed to the outbox (F4-07)', () => {
+describe.skipIf(skip)('the invite text, handed to the outbox', () => {
   let pools: ReturnType<typeof openPools>;
   let http: Http;
   let here: SessionProjection;

@@ -5,7 +5,7 @@ import { box, designOf, FACTS, p, roofOf, SHED, stairOn, TERRACE } from './roof-
 
 /**
  * Join's one outline, a roof across both arms of another, and how a roof already standing meets
- * the others (`T-M05-002`, part e).
+ * the others.
  */
 describe('Join is offered where the two make one outline', () => {
   const BAR = roofOf('bar', box(0, 6, 12, 5));

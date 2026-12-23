@@ -1,7 +1,7 @@
 /**
  * The charts' own words (`packages/ui`'s `ChartWords`): what a chart frame says while it loads,
  * when it has nothing or too little to plot, when its read failed, and the names its plots carry
- * when the chart has no title — authored once for every chart, in three languages (`F3-07`).
+ * when the chart has no title — authored once for every chart, in three languages.
  */
 import type { Translator } from '../runtime';
 import { SHELL } from './shell';

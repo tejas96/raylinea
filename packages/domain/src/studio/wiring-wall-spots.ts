@@ -12,7 +12,7 @@ import type { CableWall } from './wiring-shapes';
 import { groundOfBox, walksThrough } from './wiring-things';
 
 /**
- * The places along the walls where an inverter may hang (`T-M05-006`), the best first: a hand reaches it,
+ * The places along the walls where an inverter may hang, the best first: a hand reaches it,
  * it is out of the sun, near the strings and the meter, and a person can stand before it.
  */
 

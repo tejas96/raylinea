@@ -20,7 +20,7 @@ import { expectTouchFloor } from '../support/touch-target';
 import { CompanyProfileAsHeld } from './CompanyProfile.story';
 
 /**
- * The company profile at the board's phone width (`SCR-M01-05`): five flat parts with where each
+ * The company profile at the board's phone width: five flat parts with where each
  * stands beside its title, one part open, and one act that is live with nothing filled in. The
  * tax and what-you-sell parts have their own specs; the 1536 arrangement is a later part's.
  */
@@ -31,7 +31,7 @@ test.use({ viewport: { width: 375, height: HEIGHT } });
 
 /** The board's column at 375: the frame less the screen's padding on both sides. */
 const COLUMN = 335;
-/** A flat section's shut header (`SCR-M01-05`, record list 5, N2); a field and the act are `--field-h`. */
+/** A flat section's shut header (record list 5, N2); a field and the act are `--field-h`. */
 const HEADER = 56;
 
 const TITLE = {

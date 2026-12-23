@@ -8,7 +8,7 @@ import { IN_PRICE_BOOK } from '../../src/pricing/india';
 import type { PriceBookPack } from '../../src/pricing/pack';
 import { IN_PAYMENT_RAILS } from '../../src/rails/pack';
 
-const VOICE_RATE = 600; // ₹6 a minute (BM-41)
+const VOICE_RATE = 600; // ₹6 a minute
 
 function voiceAddOns(allowance: TierLimit | undefined, seconds: number) {
   const allowances = new Map<BilledLedgerMeter, TierLimit>();
@@ -16,7 +16,7 @@ function voiceAddOns(allowance: TierLimit | undefined, seconds: number) {
   return overageAddOns(IN_PRICE_BOOK, allowances, new Map([['voice_minutes', seconds]]));
 }
 
-describe('overage add-ons (M12-35)', () => {
+describe('overage add-ons', () => {
   it.each([
     { seconds: 0, minutes: 0 },
     { seconds: 59, minutes: 0 },
@@ -58,7 +58,7 @@ describe('overage add-ons (M12-35)', () => {
     expect(voiceAddOns('unlimited', 1_000_000)).toEqual([]);
     expect(voiceAddOns('custom', 1_000_000)).toEqual([]);
     expect(voiceAddOns(undefined, 1_000_000)).toEqual([]);
-    // Seats and sends are draft in the IN book (BM-26): used far past a zero allowance, no line.
+    // Seats and sends are draft in the IN book: used far past a zero allowance, no line.
     const lines = overageAddOns(
       IN_PRICE_BOOK,
       new Map<BilledLedgerMeter, TierLimit>([

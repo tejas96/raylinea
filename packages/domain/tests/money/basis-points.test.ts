@@ -119,7 +119,7 @@ describe('proportionOf — a part of an amount, rounded once', () => {
   });
 });
 
-describe('amountBeforeRate — a figure typed including its rate (M06-09)', () => {
+describe('amountBeforeRate — a figure typed including its rate', () => {
   it.each([
     ['₹1,90,575 at 8.9% is ₹1,75,000 before it', 19_057_500, 890, 17_500_000],
     ['₹118 at 18% is ₹100', 11_800, 1800, 10_000],

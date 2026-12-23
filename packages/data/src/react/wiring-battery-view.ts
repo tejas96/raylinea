@@ -27,7 +27,7 @@ import {
 } from './wiring-battery-shown';
 import { inverterNamed } from './wiring-inverter-name';
 
-/** The cards of a battery (`T-M05-006`, `E11` `E33` `E42`), from what the catalog holds and where it stands. */
+/** The cards of a battery, from what the catalog holds and where it stands. */
 
 function tileOf(
   offer: BatteryOffer,

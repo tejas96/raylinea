@@ -3,7 +3,7 @@ import type { ProposalBuilderScreen } from '@raylinea/data/react';
 import { AddItemPanel, ImportPanel } from '../../catalog-settings';
 
 /**
- * *Add a new part* from step 8's picker for a panel, an inverter or a battery (`M06-28`), never a
+ * *Add a new part* from step 8's picker for a panel, an inverter or a battery, never a
  * dead end: it is a catalog ITEM, so the catalog's own add form opens here on that kind and the
  * item it saves is picked in place; its spreadsheet row opens the catalog's import over step 8.
  */

@@ -4,7 +4,7 @@ import type { PanelRow } from './panels';
 import type { SteelBarsAt, SteelFloor, SteelPergola, SteelWalk, StudioSteel } from './steel';
 
 /**
- * The places a design's steel holds (`T-M05-005`), in one walk: only floors, walkways and pergolas
+ * The places a design's steel holds, in one walk: only floors, walkways and pergolas
  * hold places, and every point of them goes through its roof's own move, as the panels' do
  * (`panel-places.ts`). A length measured on the picture (a walkway's joins along it, a sheet roof's
  * bars from their edge) grows with the roof when a first true length sizes it. A row's leg lines are

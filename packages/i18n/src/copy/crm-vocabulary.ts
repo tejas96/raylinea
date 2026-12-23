@@ -1,7 +1,7 @@
 /**
- * The CRM's closed vocabularies in words (`M02`): one `Record` over each of domain's tuples, so a
+ * The CRM's closed vocabularies in words: one `Record` over each of domain's tuples, so a
  * member domain adds fails to compile here until it is worded. The key is the stored value, never
- * the English; the words are the display (`F3-12`).
+ * the English; the words are the display.
  */
 import type { TranslatedText } from '@raylinea/contracts';
 import type {
@@ -24,7 +24,7 @@ import type {
 } from '@raylinea/domain';
 import type { MessageRef, Translator } from '../runtime';
 
-/** The eight-step funnel (`M02-41`). */
+/** The eight-step funnel. */
 export const LEAD_STAGE_WORD: Record<LeadStage, MessageRef> = {
   new: /*i18n*/ { id: 'New' },
   contacted: /*i18n*/ { id: 'Contacted' },
@@ -36,7 +36,7 @@ export const LEAD_STAGE_WORD: Record<LeadStage, MessageRef> = {
   won: /*i18n*/ { id: 'Won' },
 };
 
-/** The R9 parking and terminal states (`M02-49`); an active lead shows none. */
+/** The R9 parking and terminal states; an active lead shows none. */
 export const LEAD_STATE_WORD: Record<LeadLifecycleState, MessageRef> = {
   snoozed: /*i18n*/ { id: 'Snoozed' },
   dormant: /*i18n*/ { id: 'Dormant' },
@@ -45,20 +45,20 @@ export const LEAD_STATE_WORD: Record<LeadLifecycleState, MessageRef> = {
   junk: /*i18n*/ { id: 'Junk' },
 };
 
-/** Where an enquiry came from (`M02-13`). */
+/** Where an enquiry came from. */
 export const LEAD_SOURCE_WORD: Record<LeadSource, MessageRef> = {
   quick_add: /*i18n*/ { id: 'Quick add' },
   import: /*i18n*/ { id: 'Import' },
   referral: /*i18n*/ { id: 'Referral' },
 };
 
-/** What one deal is (`M02-05`) — the quick add's "type". */
+/** What one deal is — the quick add's "type". */
 export const DEAL_SEGMENT_WORD: Record<DealSegment, MessageRef> = {
   residential: /*i18n*/ { id: 'Residential' },
   commercial: /*i18n*/ { id: 'Commercial' },
 };
 
-/** The six things qualification asks (`M02-39`): the bill and the five chip questions. */
+/** The six things qualification asks: the bill and the five chip questions. */
 export const QUALIFY_QUESTION_LABEL = {
   monthlyBill: /*i18n*/ { id: 'Monthly bill' },
   roofOwnership: /*i18n*/ { id: 'Roof' },
@@ -98,7 +98,7 @@ export const DECISION_MAKER_WORD: Record<DecisionMaker, MessageRef> = {
   someone_else: /*i18n*/ { id: 'Someone else' },
 };
 
-/** The six reasons a lead is disqualified (`M02-42`). */
+/** The six reasons a lead is disqualified. */
 export const DISQUALIFY_REASON_WORD: Record<DisqualifyReason, MessageRef> = {
   renting: /*i18n*/ { id: 'Renting' },
   budget: /*i18n*/ { id: 'Budget' },
@@ -108,7 +108,7 @@ export const DISQUALIFY_REASON_WORD: Record<DisqualifyReason, MessageRef> = {
   wrong_number: /*i18n*/ { id: 'Wrong number' },
 };
 
-/** The seven reasons a lead is lost (`M02-54`). */
+/** The seven reasons a lead is lost. */
 export const LOST_REASON_WORD: Record<LostReason, MessageRef> = {
   price: /*i18n*/ { id: 'Price' },
   chose_competitor: /*i18n*/ { id: 'Chose a competitor' },
@@ -119,20 +119,20 @@ export const LOST_REASON_WORD: Record<LostReason, MessageRef> = {
   not_interested: /*i18n*/ { id: 'Not interested' },
 };
 
-/** The role labels every company starts with (`M02-34`); a company's own is its typed text. */
+/** The role labels every company starts with; a company's own is its typed text. */
 export const CONTACT_ROLE_SEED_WORD: Record<ContactRoleSeed, MessageRef> = {
   decision_maker: /*i18n*/ { id: 'Decision maker' },
   landlord: /*i18n*/ { id: 'Landlord' },
   spouse: /*i18n*/ { id: 'Spouse' },
 };
 
-/** What a logged call ended as (`M02-43`). */
+/** What a logged call ended as. */
 export const CALL_OUTCOME_WORD: Record<CallOutcome, MessageRef> = {
   answered: /*i18n*/ { id: 'Picked up' },
   no_answer: /*i18n*/ { id: 'No answer' },
 };
 
-/** What a follow-up task asks (`M07-05`). */
+/** What a follow-up task asks. */
 export const TASK_KIND_WORD: Record<TaskKind, MessageRef> = {
   follow_up: /*i18n*/ { id: 'Follow-up' },
   site_visit: /*i18n*/ { id: 'Site visit' },
@@ -141,7 +141,7 @@ export const TASK_KIND_WORD: Record<TaskKind, MessageRef> = {
 };
 
 /**
- * Why an automatic task exists (`M07-06`): the rule that raised it, so a rep always sees why. A
+ * Why an automatic task exists: the rule that raised it, so a rep always sees why. A
  * task a person added says nothing more.
  */
 export const TASK_PROVENANCE_WORD: Record<Exclude<TaskProvenance, 'manual'>, MessageRef> = {
@@ -157,7 +157,7 @@ export const TASK_PROVENANCE_WORD: Record<Exclude<TaskProvenance, 'manual'>, Mes
   customer_call_request: /*i18n*/ { id: 'Customer asked for a call' },
 };
 
-/** What one timeline entry records (`M02-35`); a kind a newer server adds reads as a system entry. */
+/** What one timeline entry records; a kind a newer server adds reads as a system entry. */
 export const ACTIVITY_KIND_WORD: Record<ActivityKind, MessageRef> = {
   lead_created: /*i18n*/ { id: 'Lead created' },
   note: /*i18n*/ { id: 'Note' },

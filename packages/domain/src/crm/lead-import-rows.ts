@@ -10,14 +10,14 @@ import type { DealSegment } from '../tenancy/segment';
 import type { LeadImportCells, LeadImportMappedRow } from './lead-import-fields';
 
 /**
- * How the lead import reads one row of an old spreadsheet (`M02-19`…`M02-21`): its number read the
- * market's way — the identity every duplicate is found by (`M02-02`) — and the lead it would land
+ * How the lead import reads one row of an old spreadsheet: its number read the
+ * market's way — the identity every duplicate is found by — and the lead it would land
  * as, or every reason it cannot land. Nothing is guessed past what a cell says: a cell the import
  * cannot read rejects the row, and the report names why.
  */
 
 /**
- * Why a row cannot land (`M02-21`): a number that does not read as one, no number at all, a cell
+ * Why a row cannot land: a number that does not read as one, no number at all, a cell
  * the import cannot read (a bill that is no amount, a type that is no segment), or a row the run
  * could not write — its own write failed, or the run ended first.
  */
@@ -34,7 +34,7 @@ export interface ImportedLead {
   readonly name: string | null;
   readonly city: string | null;
   readonly segment: DealSegment | null;
-  /** The tenant currency's minor unit (`F1-07`); null where the row names no bill. */
+  /** The tenant currency's minor unit; null where the row names no bill. */
   readonly monthlyBill: MinorUnits | null;
 }
 

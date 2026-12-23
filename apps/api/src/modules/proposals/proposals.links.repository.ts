@@ -4,7 +4,7 @@ import type { DbTransaction } from '@raylinea/db';
 /** What sharing asks of the customer-link module: the customer's own link on a lead. */
 export interface ProposalLinks {
   /**
-   * A share mints the customer's link where the lead holds no live one (`F5-20`): on the share's
+   * A share mints the customer's link where the lead holds no live one: on the share's
    * own transaction, so a link exists once a proposal was shared — and again after a revoke. A
    * lead that holds a live one keeps it.
    */
@@ -18,7 +18,7 @@ export interface ProposalLinks {
 }
 
 /**
- * Who mints and addresses the customer's link (`F5-20`, `M06-53`): the customer-link module
+ * Who mints and addresses the customer's link: the customer-link module
  * registers itself when it starts, so this module asks without importing it — a proposal is what a
  * link serves, and the two would otherwise each need the other. Until one registers no link is
  * minted and a share's message carries none: nothing here invents an address.

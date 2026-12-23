@@ -11,25 +11,25 @@ import type {
 import type { ApiClient } from '../client/client';
 import { normalizeClientError, toApiError } from '../errors/errors';
 
-/** What the centre's list asks for (`F6-17`): a page, and the two filters, both optional. */
+/** What the centre's list asks for: a page, and the two filters, both optional. */
 export interface NotificationCentreQuery extends Partial<PaginationQuery> {
   readonly readState?: NotificationReadFilter;
   readonly typeGroups?: readonly NotificationTypeGroup[];
 }
 
 /**
- * A person's own notifications (`F6-06`): the inbox, the bell's count, and marking one read. The
+ * A person's own notifications: the inbox, the bell's count, and marking one read. The
  * record is the truth, so every one of these reads the record and none of them depends on a push
  * having arrived.
  */
 export interface NotificationRepository {
-  /** Inside the centre's horizon, newest first (`F6-19`); `totalCount` counts the same filters. */
+  /** Inside the centre's horizon, newest first; `totalCount` counts the same filters. */
   inbox(query: NotificationCentreQuery, signal?: AbortSignal): Promise<Paginated<Notification>>;
   unreadCount(signal?: AbortSignal): Promise<UnreadCount>;
-  /** Up only, and set once (`F6-07`) — a second call returns the record unchanged. */
+  /** Up only, and set once — a second call returns the record unchanged. */
   markRead(id: string, signal?: AbortSignal): Promise<Notification>;
   /**
-   * Marks read every unread item the list showed (`F6-07`): `seenThrough` is the newest
+   * Marks read every unread item the list showed: `seenThrough` is the newest
    * `emittedAt` it rendered, and `typeGroups` its own filter. Answers how many were marked.
    */
   markAllRead(
@@ -38,13 +38,13 @@ export interface NotificationRepository {
     signal?: AbortSignal,
   ): Promise<number>;
   /**
-   * Binds this handset's push token to the signed-in person (`F6-13`). Registering the same
+   * Binds this handset's push token to the signed-in person. Registering the same
    * token again replaces the row, so a repeat call on every app start is the intended shape.
    */
   registerDevice(device: RegisterDevice, signal?: AbortSignal): Promise<void>;
   /** On sign-out, or when the person turns push off at the platform. Idempotent. */
   forgetDevice(token: string, signal?: AbortSignal): Promise<void>;
-  /** The reader's push switches: one row per group they are shown, and which may change (`F6-15`). */
+  /** The reader's push switches: one row per group they are shown, and which may change. */
   preferences(signal?: AbortSignal): Promise<readonly NotificationPreference[]>;
   /** Push on or off for one group — never the record, which always lands. Answers the stored row. */
   setPreference(group: NotificationTypeGroup, pushMuted: boolean): Promise<NotificationPreference>;

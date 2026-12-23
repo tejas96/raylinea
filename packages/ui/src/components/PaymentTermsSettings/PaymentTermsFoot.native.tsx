@@ -7,7 +7,7 @@ import { SheetActions } from '../Sheet/SheetActions.native';
 import type { PaymentTermsFootProps } from './PaymentTermsSettings.types';
 
 /**
- * The editor sheet's foot on the phone (`SCR-M01-20` m20-c2): the save-failed banner over the
+ * The editor sheet's foot on the phone: the save-failed banner over the
  * meter, then the acts. While the split is not whole *Save terms* stays focusable and says why;
  * whole, *Cancel* and *Save terms* sit side by side.
  */

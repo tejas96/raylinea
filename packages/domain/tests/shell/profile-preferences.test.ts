@@ -60,7 +60,7 @@ describe('profilePreferencesView', () => {
   });
 });
 
-describe('pushSwitches — the push section as the page draws it (F6-15)', () => {
+describe('pushSwitches — the push section as the page draws it', () => {
   const row = (group: string, pushMuted: boolean, mutable = true) => ({
     group: group as 'sales',
     pushMuted,

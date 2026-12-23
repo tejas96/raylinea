@@ -6,7 +6,7 @@ import type { SteelPartPull } from './steel-pull-view';
 import type { RowsSource } from './steel-rows-of';
 
 /**
- * What a drag of the picked purlin, join or lightning rod reads (`T-M05-005`): the same ways and
+ * What a drag of the picked purlin, join or lightning rod reads: the same ways and
  * the same edits the arrows and the pill use — a purlin up its panel, a join along the row, a rod over
  * the roof — so a drag and an arrow write one thing.
  */

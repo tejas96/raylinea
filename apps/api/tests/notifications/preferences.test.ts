@@ -17,8 +17,8 @@ import { openPools } from '../support/fixture';
 import { bootHttp, type Http, skipWithoutHarness } from '../support/http';
 
 /**
- * Quiet hours and per-user mutes on the WIRE, against a migrated database (`F6-11`, `F6-14`,
- * `F6-15`): the app boots as production boots, and the guard, the path validation, the policy
+ * Quiet hours and per-user mutes on the WIRE, against a migrated database:
+ * the app boots as production boots, and the guard, the path validation, the policy
  * and the tenancy precondition are all in the path — which the repository alone never proves.
  *
  * The person driving founded the company, so they hold the EPC Owner preset: every billing
@@ -102,7 +102,7 @@ describe.skipIf(skip)('quiet hours and push mutes, over HTTP against a migrated 
     await pools.close();
   });
 
-  it('answers every group, whether or not anything is stored (F6-15)', async () => {
+  it('answers every group, whether or not anything is stored', async () => {
     const preferences = await read();
     expect(preferences.map((row) => row.group).sort()).toEqual(
       [...NOTIFICATION_TYPE_GROUPS].sort(),
@@ -110,7 +110,7 @@ describe.skipIf(skip)('quiet hours and push mutes, over HTTP against a migrated 
     expect(preferences.every((row) => row.pushMuted === false)).toBe(true);
   });
 
-  it('marks billing un-mutable for the founder, and every other group mutable (F6-15)', async () => {
+  it('marks billing un-mutable for the founder, and every other group mutable', async () => {
     const preferences = await read();
     const byGroup = new Map(preferences.map((row) => [row.group, row.mutable]));
     expect(byGroup.get('billing')).toBe(false);
@@ -119,7 +119,7 @@ describe.skipIf(skip)('quiet hours and push mutes, over HTTP against a migrated 
     );
   });
 
-  it('switches a group off and reads it back that way (F6-15)', async () => {
+  it('switches a group off and reads it back that way', async () => {
     const put = await http.call<NotificationPreference>(
       'PUT',
       '/notifications/preferences/delivery',
@@ -135,7 +135,7 @@ describe.skipIf(skip)('quiet hours and push mutes, over HTTP against a migrated 
     expect((await read()).find((row) => row.group === 'delivery')?.pushMuted).toBe(false);
   });
 
-  it('REFUSES the billing group to the founder, and stores nothing (F6-15)', async () => {
+  it('REFUSES the billing group to the founder, and stores nothing', async () => {
     const refused = await http.call('PUT', '/notifications/preferences/billing', {
       pushMuted: true,
     });
@@ -159,12 +159,12 @@ describe.skipIf(skip)('quiet hours and push mutes, over HTTP against a migrated 
     expect(refused.status).toBe(HttpStatus.BAD_REQUEST);
   });
 
-  it('answers nothing without a session (F6-09 is about billing, never about auth)', async () => {
+  it('answers nothing without a session (the rule is about billing, never about auth)', async () => {
     const out = await http.callAnonymously('GET', '/notifications/preferences');
     expect(out.status).toBe(HttpStatus.UNAUTHORIZED);
   });
 
-  it("serves the MARKET's window until this company sets one (F6-14)", async () => {
+  it("serves the MARKET's window until this company sets one", async () => {
     const inForce = await http.call<{ source: string; value: { start: string; end: string } }>(
       'GET',
       '/settings/quiet-hours',
@@ -196,7 +196,7 @@ describe.skipIf(skip)('quiet hours and push mutes, over HTTP against a migrated 
     expect(refused.status).toBe(HttpStatus.BAD_REQUEST);
   });
 
-  it('holds a standard push until the window ends, and the record lands at once (F6-13, F6-14)', async () => {
+  it('holds a standard push until the window ends, and the record lands at once', async () => {
     await pools.admin.db.transaction((tx) =>
       recordNotification(tx, sent('held', 'proposal_opened'), NIGHT),
     );
@@ -208,7 +208,7 @@ describe.skipIf(skip)('quiet hours and push mutes, over HTTP against a migrated 
     expect(row?.pushDueAt?.toISOString()).toBe(WINDOW_ENDS);
   });
 
-  it("holds an immediate push too — a customer's Accept at night waits for the morning (F6-14, T-F5-008)", async () => {
+  it("holds an immediate push too — a customer's Accept at night waits for the morning", async () => {
     await pools.admin.db.transaction((tx) =>
       recordNotification(tx, sent('accepted at night', 'proposal_accepted'), NIGHT),
     );

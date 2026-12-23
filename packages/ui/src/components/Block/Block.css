@@ -1,5 +1,5 @@
 /* Block — the section the composed screens are assembled from: header, body, footer, state. A
-   section is a heading on the page (F7-49): no fill, no shadow, no radius, so its controls read the
+   section is a heading on the page: no fill, no shadow, no radius, so its controls read the
    page's ground and a tile inside it is the only surface. An empty block SAYS SO AND STAYS: one
    quiet sentence in its place, never EmptyState's full-region treatment, because the screen around
    it is full and the block still belongs there. */

@@ -9,7 +9,7 @@ const term = (share: number, dueOnStage: ScheduleTerm['dueOnStage'] = 'won'): Sc
   dueOnStage,
 });
 
-describe('splitSchedule — the parts add up to the payable exactly (M11-08, M11-13)', () => {
+describe('splitSchedule — the parts add up to the payable exactly', () => {
   it.each([
     ['40/50/10 of ₹3,00,000', 30_000_000, [4000, 5000, 1000], [12_000_000, 15_000_000, 3_000_000]],
     [
@@ -35,7 +35,7 @@ describe('splitSchedule — the parts add up to the payable exactly (M11-08, M11
     expect(part).toEqual({ label: '100%', share: 10_000, dueOnStage: 'installation', amount: 500 });
   });
 
-  it('makes no parts from no terms — the schedule is absent, not invented (M11-15)', () => {
+  it('makes no parts from no terms — the schedule is absent, not invented', () => {
     expect(splitSchedule(minorUnits(500), [])).toEqual([]);
   });
 

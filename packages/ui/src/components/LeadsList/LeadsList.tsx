@@ -8,7 +8,7 @@ import { useFormat } from '../MarketProvider';
 import type { LeadsListProps, LeadsListRows } from './LeadsList.types';
 
 /**
- * The Leads list's read on the web (`SCR-M02-03`): its wait, its failure, the first run that
+ * The Leads list's read on the web: its wait, its failure, the first run that
  * teaches, no match, or the leads — the screen's table at its width, else the card of rows — and
  * *Show more*.
  */

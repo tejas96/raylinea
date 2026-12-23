@@ -26,7 +26,7 @@ import { footPlace, ownLegs, type RunLine, slideOf } from './steel-maker-leg-pla
 import type { FrameRun } from './steel-maker-run';
 
 /**
- * What a leg's foot stands on beside the frame's own foot (`T-M05-005`): a raised block through a roof
+ * What a leg's foot stands on beside the frame's own foot: a raised block through a roof
  * garden's soil, or a cap cast on a column stub. A stub within 0.30 m of a foot is offered as the foot:
  * its line moves along the row and the foot slides along its rafter until it stands on the stub's
  * middle, the cap cast on it; where it cannot, the foot keeps its own beside the stub and a note says

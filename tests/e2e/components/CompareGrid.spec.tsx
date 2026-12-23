@@ -37,7 +37,7 @@ test('a pinned cell paints its holder’s own fill and frosts the columns runnin
   await expect(pinned).not.toHaveCSS('backdrop-filter', 'none');
 });
 
-test('a numeric row ends its figures on one right edge; a word row stays left (F7-09)', async ({
+test('a numeric row ends its figures on one right edge; a word row stays left', async ({
   mount,
 }) => {
   const figures = [

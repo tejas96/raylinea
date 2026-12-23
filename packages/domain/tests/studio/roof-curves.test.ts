@@ -8,7 +8,7 @@ import { drawingsAfterPinMove } from '../../src/studio/site-moved';
 import { designOf, p, roofOf } from './roof-meet-support';
 
 /**
- * A round side's mark, read before any studio writes it (`T-M05-002`, the pencil plan's 4.4,
+ * A round side's mark, read before any studio writes it (the pencil plan's 4.4,
  * release 1): the corners stay the roof's shape; the mark rides along every change that keeps
  * them, and goes where they change under it.
  */

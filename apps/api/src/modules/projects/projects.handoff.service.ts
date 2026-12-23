@@ -41,10 +41,10 @@ function sharesOfRestOf(parts: readonly SchedulePart[]): readonly (string | null
 }
 
 /**
- * Where a proposal meets its project (`M07-62`, `M08-50`, `M11-14`, `F5-68`): what Mark won takes
+ * Where a proposal meets its project: what Mark won takes
  * from the accepted version, what putting a newer version in force would do, and the evening-before
  * installation message a person sends. Each is read from the deal itself; nothing here is typed by
- * a device (`F4-04`).
+ * a device.
  */
 @Injectable()
 export class ProjectsHandoffService {
@@ -138,7 +138,7 @@ export class ProjectsHandoffService {
   }
 
   /**
-   * The evening-before installation message (`F5-68`), composed from `crew_arrival` in the
+   * The evening-before installation message, composed from `crew_arrival` in the
    * customer's language for a person to send: who is coming, when, for how long, what to expect,
    * and the crew lead's name and number. A fact not yet scheduled is left out, never a placeholder.
    */

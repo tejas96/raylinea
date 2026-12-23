@@ -9,7 +9,7 @@ const NINE_PACK: MarketPack = {
   formats: { ...IN_FORMATS, phone: { ...IN_FORMATS.phone, dialCode: '+9' } },
 };
 
-describe('marketOfPhone — the market a number belongs to, by dial code (F1-49, M01-01)', () => {
+describe('marketOfPhone — the market a number belongs to, by dial code', () => {
   it('resolves an Indian number to the India pack', () => {
     expect(marketOfPhone([IN_PACK], '+919845027746')).toBe(IN_PACK);
   });
@@ -26,7 +26,7 @@ describe('marketOfPhone — the market a number belongs to, by dial code (F1-49,
   });
 });
 
-describe('phoneReach — whether the platform can send to a number (F1-49): market, allowlist, length', () => {
+describe('phoneReach — whether the platform can send to a number: market, allowlist, length', () => {
   it('reaches a well-formed number of an authored market', () => {
     expect(phoneReach([IN_PACK], '+919845027746')).toEqual({ kind: 'reachable', pack: IN_PACK });
   });

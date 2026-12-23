@@ -8,7 +8,7 @@ import { useStudioScreen } from '../../src/react/use-studio-screen';
 import { answerNext, designId, mountedOver, origin } from './studio-origin';
 
 /**
- * The studio's magnet (`T-M05-002`, part b) through the real client: one switch, on by default,
+ * The studio's magnet through the real client: one switch, on by default,
  * that moves at once and is saved to the person's account in the shape older studios read — every
  * helper off; two quick taps end where they began; a save the server refuses is told.
  */

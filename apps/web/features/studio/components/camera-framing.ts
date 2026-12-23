@@ -60,7 +60,7 @@ const onGround = (clear: ClearGround, point: Vector3) =>
   -point.z <= clear.north;
 
 /**
- * How far the studio's camera may come and go, and where it may look (`T-M05-002a`): the picture
+ * How far the studio's camera may come and go, and where it may look: the picture
  * holds it — out no farther than the picture fills the room the view shows at its tilt, looking
  * only where it stays on the picture; in no nearer than it stays sharp — and a frame it was flown
  * to is never pulled in or pushed off by them.

@@ -58,7 +58,7 @@ const everythingSet: TenantSettings = {
   holidays: [{ date: '2026-08-15', label: 'Independence Day' }],
 };
 
-describe('resolveEffectiveSettings — a tenant with no rows gets the platform everywhere (M01-28)', () => {
+describe('resolveEffectiveSettings — a tenant with no rows gets the platform everywhere', () => {
   const effective = resolveEffectiveSettings({
     formats: IN_FORMATS,
     tenant: signupOnly,
@@ -175,7 +175,7 @@ describe('resolveEffectiveSettings — the tenant’s own rows win, each marked 
   });
 });
 
-describe('the seeded split is the platform’s until touched (SCR-M01-20: given, not locked)', () => {
+describe('the seeded split is the platform’s until touched (given, not locked)', () => {
   it('marks an untouched seeded default platform, with its row id', () => {
     const effective = resolveEffectiveSettings({
       formats: IN_FORMATS,

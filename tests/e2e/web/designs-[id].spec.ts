@@ -14,7 +14,7 @@ import { captureLead, ownerWithCompany } from '../support/project';
 import { saveSiteThroughApi, startDesignThroughApi, withoutMapService } from '../support/studio';
 
 /**
- * `/designs/<id>` (`SCR-M05-02`, T-M05-001a, T-M05-002a): where the studio opens. A design whose
+ * `/designs/<id>`: where the studio opens. A design whose
  * site has no place yet names the design, says what comes next, and leads to Site details; with
  * its place saved, the studio opens. The lead's Designs section holds the design's card, and
  * Continue opens this page. A design that is not the reader's says so and offers the way back.

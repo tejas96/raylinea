@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { prefixTermsOf } from '../../src/modules/catalog/internal/search-terms';
 
 /**
- * A search text as the list's full-text query (`M01-38`, decision 2): each word a prefix, every
+ * A search text as the list's full-text query (decision 2): each word a prefix, every
  * word required, punctuation never reaching `to_tsquery` — where it would be syntax, not text. A
  * word of digits also matches the signed number the parser stores after a hyphen.
  */

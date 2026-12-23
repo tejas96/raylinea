@@ -6,7 +6,7 @@ import { studioSteelWalkShapeWords } from './studio-steel-walk-shape';
 type T = Translator['t'];
 
 /**
- * One walkway's choices (`T-M05-005`): its kind, what it is made of, its width and height, each edge,
+ * One walkway's choices: its kind, what it is made of, its width and height, each edge,
  * its way up, what holds it, its faults, and its path pulled by hand. A walkway's rail is a hand rail,
  * never the rail panels stand on. Never a word that says safe, strong or enough.
  */

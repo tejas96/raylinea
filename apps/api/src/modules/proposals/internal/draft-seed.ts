@@ -6,13 +6,13 @@ import { ContractException } from '../../../common/errors/contract-exception';
 import { type AssemblyContext } from '../proposals.assembler.service';
 
 /*
- * What a draft starts from and the one limit its components keep (`T-M06-027`, `M06-27`).
+ * What a draft starts from and the one limit its components keep.
  */
 
 /** The figures a commit stores name no person: the cover's "Prepared by" is not one of them. */
 export const nobody = { userId: '', name: '', phoneE164: null };
 
-/** A new draft, filled from the company's templates and the market's starting figures (`T-M06-027`). */
+/** A new draft, filled from the company's templates and the market's starting figures. */
 export function seededFieldSet(
   context: AssemblyContext,
   segment: Parameters<typeof newDraftFieldSet>[0]['segment'],
@@ -31,7 +31,7 @@ export function seededFieldSet(
 
 const supplyRatesOf = (pack: MarketPack) => pack.tax.systemSupplyRates;
 
-/** A section holds one to three brands (`M06-27`): a fourth is refused with the limit stated. */
+/** A section holds one to three brands: a fourth is refused with the limit stated. */
 export function refuseTooManyBrands(
   components: NonNullable<EditProposal['fields']>['components'],
 ): void {

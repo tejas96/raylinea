@@ -6,7 +6,7 @@ import { PROPOSAL } from './proposals-fixtures';
 import { provided, sell } from './proposals-origin';
 
 /**
- * The document reader through the real client (`SCR-M06-17`, `T-M06-015`, `M06-51`): the PDF opens
+ * The document reader through the real client: the PDF opens
  * once it is made, and a download address past its life is never opened — the file is asked for
  * again and the fresh address opens.
  */

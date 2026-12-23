@@ -10,11 +10,11 @@ import type { FormatPack, MarketFormat } from '../../utils/format';
 export type { FormatPack, MarketFormat };
 
 export interface MarketProviderProps {
-  /** The market's pack. Omit for India, the one authored pack at launch (`F1-06`). */
+  /** The market's pack. Omit for India, the one authored pack at launch. */
   pack?: FormatPack;
   /**
    * The reader's interface language — the one the mount follows. It names a date's month and
-   * weekday; nothing else a format prints moves with it (`F3-20`, `F3-22`). Required, so an app
+   * weekday; nothing else a format prints moves with it. Required, so an app
    * root cannot leave every date in English.
    */
   language: UiLanguage;

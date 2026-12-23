@@ -6,7 +6,7 @@ import { cornerDragged } from '../../src/studio/roof-edit';
 import { roofMoved } from '../../src/studio/roof-move';
 
 /**
- * No roof is refused for lying over another (`T-M05-002`, part e): a stair room on its roof, a hole
+ * No roof is refused for lying over another: a stair room on its roof, a hole
  * in one, an open shed over one, an upper floor that sticks out, and two buildings a person drags
  * together. A roof's own shape and the site's reach are still checked.
  */

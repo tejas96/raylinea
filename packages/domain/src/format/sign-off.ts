@@ -1,5 +1,5 @@
 /**
- * Whether a design is structurally signed off (`F8-26`, `F8-27`). The product never decides
+ * Whether a design is structurally signed off. The product never decides
  * adequacy: it reads the decisions people recorded and says whether one of them approved the
  * design that exists now. Decided by comparison, never stored as a flag — the rule `freshnessOf`
  * applies to a design pin — so an edit un-approves and an undo to the reviewed version does not.
@@ -32,7 +32,7 @@ declare const SIGN_OFF: unique symbol;
 
 /**
  * Branded, so nothing outside this file can write `approved` — the product never implies a
- * decision that no one made (`F8-26`). Kept on one line: the brand registry reads this shape.
+ * decision that no one made. Kept on one line: the brand registry reads this shape.
  */
 export type SignOff = SignOffState & { readonly [SIGN_OFF]: 'sign-off' };
 
@@ -46,7 +46,7 @@ function minted(state: SignOffState): SignOff {
  * an approval, and an approval counts only if every approval there describes the design. A
  * decision with no readable time cannot be placed, so it is read as the latest and never approves.
  * An approval counts only while it names its approver and the version it reviewed is the one that
- * exists now; otherwise it no longer describes the design (`F8-27`).
+ * exists now; otherwise it no longer describes the design.
  */
 export function signOffOf(log: readonly SignOffRecord[], currentVersion: string): SignOff {
   const latestAt = log.reduce(
@@ -67,7 +67,7 @@ export function signOffOf(log: readonly SignOffRecord[], currentVersion: string)
 }
 
 /**
- * Whether a customer-facing surface may show the design as it is now (`F8-29`) — only when its
+ * Whether a customer-facing surface may show the design as it is now — only when its
  * sign-off was read against this very version, so an answer kept from before an edit cannot open
  * the gate.
  */

@@ -10,14 +10,14 @@ import {
 import { Platform } from 'react-native';
 
 /**
- * The native side of push (`F6-13`) — the one place this app touches Firebase or Notifee.
+ * The native side of push — the one place this app touches Firebase or Notifee.
  *
  * It answers two questions and does one thing: may we push, what is this handset's token, and
  * show a message that arrived while the app was in front. Everything downstream — who gets the
  * token, when a push is owed, what it says — is the server's; nothing here decides.
  *
  * Android 13+ and iOS both require an explicit grant. A refusal is a legitimate answer and not an
- * error: `F6-06` makes the record the truth, so a person who says no still has a full inbox.
+ * error: the rule makes the record the truth, so a person who says no still has a full inbox.
  *
  * NOTHING HERE MAY THROW. Push is best effort by contract, and an app that dies because push
  * failed contradicts the law it implements — a person with no notifications must still have
@@ -29,7 +29,7 @@ import { Platform } from 'react-native';
 
 /**
  * Notifee needs a channel on Android before anything can be displayed. One channel, named for
- * what it carries; per-type channels would be a second grouping vocabulary beside `F6-15`'s.
+ * what it carries; per-type channels would be a second grouping vocabulary beside the rule's.
  */
 const ANDROID_CHANNEL = 'raylinea-work';
 
@@ -85,7 +85,7 @@ export async function showInForeground(title: string, body: string): Promise<voi
       android: { channelId: ANDROID_CHANNEL, pressAction: { id: 'default' } },
     });
   } catch {
-    /* The record is the truth (`F6-06`); a notification we could not draw loses nothing. */
+    /* The record is the truth; a notification we could not draw loses nothing. */
   }
 }
 
@@ -93,7 +93,7 @@ export async function showInForeground(title: string, body: string): Promise<voi
  * Every arrival while the app is in front, with the deep link the payload carries.
  *
  * `subjectKind` and `subjectRef` are what the server puts in `data` — a notification is a
- * pointer to a real record and never a dead announcement (`F6-02`). A tap routes through the
+ * pointer to a real record and never a dead announcement. A tap routes through the
  * navigator's linking (`onPushOpened`, `navigation/linking.ts`).
  */
 export function onPushArrived(
@@ -134,7 +134,7 @@ function subscribe(
   return unsubscribe;
 }
 
-/** The subject a tapped push points at (`F6-02`): its kind, and the record's id. */
+/** The subject a tapped push points at: its kind, and the record's id. */
 export interface PushSubject {
   readonly subjectKind?: string;
   readonly subjectRef?: string;

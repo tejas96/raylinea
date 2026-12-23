@@ -19,7 +19,7 @@ import {
 } from './steel-ready-roofs';
 
 /**
- * The Structure step's card, roof by roof (`T-M05-005`): the roofs of one kind make one
+ * The Structure step's card, roof by roof: the roofs of one kind make one
  * line, each line its own frames from `readyFramesFor`, one of them picked, and one yes for all. A
  * roof that holds no steel has its own line, and the yes is for the others.
  */

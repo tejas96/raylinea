@@ -1,7 +1,7 @@
 /**
  * `Transcript`'s own words (`packages/ui`'s `TranscriptWords`): its loading name, the language
  * sentence and the in-flow switch marker, the count line, each turn's seek name, and the reveal
- * control — authored once, in three languages (`F3-07`). `TRANSCRIPT` holds the words
+ * control — authored once, in three languages. `TRANSCRIPT` holds the words
  * the transcript said before a caller named its own.
  */
 import type { TranslatedText } from '@raylinea/contracts';

@@ -26,7 +26,7 @@ export * from './steel-ready-words';
 export { frameLowM, roofFrameOf } from './steel-roof-frames';
 
 /**
- * What each roof offers its rows before their steel (`T-M05-005`): for each way its rows are held, the
+ * What each roof offers its rows before their steel: for each way its rows are held, the
  * ready frames its material and shape take, each with its honest words, the one question a person
  * answers before its yes, or the reason it stands grey; and the roof's own word where it takes none.
  */

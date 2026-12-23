@@ -5,7 +5,7 @@ import type { Translator } from '../runtime';
 type T = Translator['t'];
 
 /**
- * A walkway's faults, and its path pulled by hand (`T-M05-005`, `K07`): a corner added, split where a
+ * A walkway's faults, and its path pulled by hand: a corner added, split where a
  * person points with a piece between, joined at a T. Never a word that says safe, strong or enough.
  */
 

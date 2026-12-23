@@ -9,7 +9,7 @@ import type { ChromeRoom } from './use-chrome-room';
 export const REST = 'rest';
 
 /**
- * The room the camera counts on while a card stands at the foot (`T-M05-004`): the tallest of the card's
+ * The room the camera counts on while a card stands at the foot: the tallest of the card's
  * pages so far. Its lines, its ways to make more room and its offer — or the sun on each panel and on the
  * whole roof — are read one after the other over a roof that stays where it is. `card`: which card, `null`
  * for any other part. A canvas of another size measures afresh. `still`: a card whose panels are tapped on the

@@ -67,7 +67,7 @@ export type StudioPicture =
       readonly ground: SkyGroundLaid | null;
     }
   /**
-   * The company's own photo or drone map (`T-M05-002d`): its pieces in the picture's own units,
+   * The company's own photo or drone map: its pieces in the picture's own units,
    * laid on the ground by `laid`. A drone map's sharpness, and whether its place was read.
    */
   | {
@@ -226,7 +226,7 @@ export function useEditTurn(
         return;
       }
       // A turn that comes free reads the design as its last editor left it; while another person
-      // holds it, each renewal reads it again, so the reader sees each change (`T-M05-005`).
+      // holds it, each renewal reads it again, so the reader sees each change.
       if (held === 'theirs') void readAgain();
       held = next.kind;
       setTurn(next);
@@ -261,7 +261,7 @@ export function useSaveRetries(queue: StudioSaveQueue, saving: StudioSaveState):
 /**
  * The design's document as the studio holds it: read once for the opening, its history of every
  * change since, and the one queue that saves each change. The sky picture is read beside it,
- * fetched for this opening and dropped with it — never kept (`T-M05-002a`).
+ * fetched for this opening and dropped with it — never kept.
  */
 export function useStudioDocument(designId: string, ready: boolean, formats: FormatPack) {
   const repositories = useRepositories();

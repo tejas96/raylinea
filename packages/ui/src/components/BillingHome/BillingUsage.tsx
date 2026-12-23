@@ -6,7 +6,7 @@ import { UsageMeter } from '../UsageMeter';
 import type { BillingHomeWords, BillingUsageView } from './BillingHome.types';
 
 /**
- * `Usage this cycle`: `SCR-M12-04`'s meters nearest their limits, each in its own small glass tile
+ * `Usage this cycle`: the meters nearest their limits, each in its own small glass tile
  * side by side, `All usage` at the region's head, and the two source lines at its foot.
  */
 export function BillingUsage({

@@ -8,7 +8,7 @@ function isKnownStanding(standing: string): standing is ProposalStanding {
 }
 
 /**
- * The one search's answer as the view reads it (`F6-20`). An api built before proposals answers no
+ * The one search's answer as the view reads it. An api built before proposals answers no
  * proposals group, which reads as a group that found nothing. A proposal whose standing this build
  * does not know cannot be worded, so it is left out of the rows and the count rather than drawn
  * under a wrong word (`extensibleEnum`: a reader keeps a fallback).

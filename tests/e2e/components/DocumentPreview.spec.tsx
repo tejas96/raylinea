@@ -6,10 +6,10 @@ import { settledBox } from '../support/layout';
 import { resolvedColour, resolvedFont } from '../support/token';
 
 /**
- * A real tenant's cover (`SCR-M01-18`, `sample={false}`): it prints only what it is passed, its
+ * A real tenant's cover (`sample={false}`): it prints only what it is passed, its
  * words take the ink the server derives from the brand colour (`compliantShades`, D250), a cover
  * with no logo carries the company name alone, and the tax number and the phone print in the mono
- * face with tabular figures (`F7-09`, D273).
+ * face with tabular figures.
  */
 const en = await createTranslator('en');
 
@@ -206,7 +206,7 @@ test('a content fit is whole at any width', async ({ mount }) => {
 });
 
 test('two tranches of one name both draw', async ({ mount }) => {
-  /* Tenant data: a company may name two tranches alike and set both on one stage (SCR-M01-20, decision 6). */
+  /* Tenant data: a company may name two tranches alike and set both on one stage (decision 6). */
   const twice = { label: 'Advance on signing', when: 'When the order is confirmed', share: '50%' };
   const schedule = await mount(
     <DocumentPreview

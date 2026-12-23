@@ -9,7 +9,7 @@ import { colors } from '../../primitives/Color/colors';
  * shadows.
  */
 export const raisedCard = {
-  // biome-ignore lint/plugin/raw-white: float — a menu, a list, a calendar, a toast, a bubble: white with its shadow (F7-15)
+  // biome-ignore lint/plugin/raw-white: float — a menu, a list, a calendar, a toast, a bubble: white with its shadow
   backgroundColor: colors.surface,
   ...theme.elevation.e2,
 } satisfies ViewStyle;

@@ -16,7 +16,7 @@ import {
 import { packDay, packWord } from '../support/project-facts';
 
 /**
- * `/projects/<id>/handover` (`SCR-M08-06`): the project manager finishing a job, come to see what
+ * `/projects/<id>/handover`: the project manager finishing a job, come to see what
  * still waits and hand over. While a row waits, the page names it — a tap opens the checklist — and
  * keeps *Hand over* off with its reason; a row marked not needed waits no more. The pack's tile says
  * what it will hold, and the ready message shows in the customer's language, to send only once

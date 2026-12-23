@@ -8,7 +8,7 @@ import type { NotificationListProps, NotificationListRow } from './NotificationC
 import { NotificationGroup } from './NotificationGroup.native';
 
 /**
- * The centre's list: each day and its rows, then Show older or the horizon (`F6-19`). Pages load
+ * The centre's list: each day and its rows, then Show older or the horizon. Pages load
  * by Show older, never by scrolling, so the rows render inside the sheet's own scroll rather than a
  * second scrolling list within it.
  */

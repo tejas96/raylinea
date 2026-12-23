@@ -7,7 +7,7 @@ import type { Ref } from 'react';
 import { StudioSteelPartFoot } from './StudioSteelPartFoot';
 
 /**
- * Taps on the 3D that mark a thing of a roof's floor (`T-M05-005`, `R09`, `R12`, `R13`, `R15`, `E32`):
+ * Taps on the 3D that mark a thing of a roof's floor:
  * the button on a sheet that starts them, the line at the top that says where to tap, and the foot
  * with *Undo* (each tap one) and *Done*, which brings the sheet back. One kind at a time.
  */

@@ -4,7 +4,7 @@ import { sentencesOf } from './list-of';
 
 type T = Translator['t'];
 
-/** The offer of the Wiring step (`T-M05-006`): a whole wiring, and one yes. Nothing is the design's before it. */
+/** The offer of the Wiring step: a whole wiring, and one yes. Nothing is the design's before it. */
 const OFFER = {
   title: /*i18n*/ { id: '{count, plural, one {Wiring for # panel} other {Wiring for # panels}}' },
   best: /*i18n*/ { id: 'Best fit' },

@@ -9,7 +9,7 @@ import {
 import { LIDAR_START, type LidarView } from '../../src/studio/site-view';
 
 /**
- * What LiDAR says (`T-M05-002g`, board frames 5, 10–17): one instruction under the head, one
+ * What LiDAR says (board frames 5, 10–17): one instruction under the head, one
  * message with one action at the foot, never both for the same thing.
  */
 

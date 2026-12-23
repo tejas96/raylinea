@@ -25,7 +25,7 @@ export interface SceneDetailView {
 }
 
 /**
- * The 3D view's detail (`T-M05-002`, G034): it opens as the device's hints say, and each run of
+ * The 3D view's detail: it opens as the device's hints say, and each run of
  * slow frames while it moves takes it a step lower, for as long as the view is open. The rule is
  * the domain's; the platform hands in its hints and its frames. Only a new detail draws again.
  * A view that draws no frame for a moving frame's length has rested, though no frame says so.

@@ -10,7 +10,7 @@ import type { RoofScene, SceneFace, SceneWall } from './roof-scene';
 import type { RoofsWorked } from './roof-worked';
 
 /**
- * The sloped roofs of the 3D model (`T-M05-002`, part e): each one's faces above its low edge, cut
+ * The sloped roofs of the 3D model: each one's faces above its low edge, cut
  * round its holes; a dormer cut into the roof it sits on, where the two meet in a valley; and the
  * walls that stand in a roof — under a gable end, against a step, a sawtooth's glass.
  */

@@ -1,7 +1,7 @@
 import type { LabelPlace, LevelAsk, RoofLabelAsk, ScreenPoint } from '@raylinea/domain';
 
 /**
- * The length of an edge of the roof being drawn (`T-M05-002`, part b), laid each frame by the marks'
+ * The length of an edge of the roof being drawn, laid each frame by the marks'
  * placer: level, always shown, on the side away from the inside point, by the one label layout;
  * clear of the first corner's glow, and on a phone between the tool columns.
  */

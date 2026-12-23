@@ -20,7 +20,7 @@ const signedIn: SessionSnapshot = sessionAfter(CHECKING, {
 const removed = sessionAfter(signedIn, { kind: 'lost', loss: 'access-removed' });
 const removedAtBoot = sessionAfter(CHECKING, { kind: 'lost', loss: 'access-removed' });
 
-describe('sessionAfter — why a session ended, and what the device keeps of it (M01-07, S1.wrong.4)', () => {
+describe('sessionAfter — why a session ended, and what the device keeps of it (S1.wrong.4)', () => {
   it('holds a signed-in person whose access was removed, with the reason', () => {
     expect(removed).toEqual({ ...signedIn, ended: { tenantId: TENANT_ID } });
     expect(sessionAfter(removed, { kind: 'signed-out' })).toEqual(SIGNED_OUT);
@@ -79,7 +79,7 @@ describe('sessionAfter — why a session ended, and what the device keeps of it 
     ]);
   });
 
-  it('takes a re-read person in place, keeping the home chosen and the steps put off (AC-24)', () => {
+  it('takes a re-read person in place, keeping the home chosen and the steps put off', () => {
     const held: SessionSnapshot = {
       ...signedIn,
       chosenHome: 'sales_executive',

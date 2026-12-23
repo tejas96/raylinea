@@ -36,7 +36,7 @@ export interface WorkedPick {
   readonly pack: MarketPack;
   readonly target: PlanPriceRow;
   readonly toCollection: CollectionKind;
-  /** The part-cycle charge, ex-tax (`M12-48`): an upgrade's, or a cycle switch's ₹0; else `null`. */
+  /** The part-cycle charge, ex-tax: an upgrade's, or a cycle switch's ₹0; else `null`. */
   readonly charge: MinorUnits | null;
 }
 
@@ -46,10 +46,10 @@ const iso = (moment: number) => new Date(moment).toISOString();
 const DIGEST_LENGTH = 32;
 
 /**
- * One review of one pick (`SCR-M12-03`), every amount worked out here (`F4-04`): the kind from
- * the tiers' order (`M12-48`, `M12-49`, `M12-12`), an upgrade's part-cycle charge, and what a
+ * One review of one pick, every amount worked out here: the kind from
+ * the tiers' order, an upgrade's part-cycle charge, and what a
  * downgrade blocks — real usage only: storage and live projects (`PLAN_CHANGE_BLOCKS`). The digest names the
- * usage and the price the review read, so a confirm on a picture that moved is refused (`M12-49`).
+ * usage and the price the review read, so a confirm on a picture that moved is refused.
  */
 @Injectable()
 export class PlanChangePreviewService {
@@ -142,7 +142,7 @@ export class PlanChangePreviewService {
   }
 
   /**
-   * `M12-48` — the days left of the paid period, counted from the start of today on the
+   * The days left of the paid period, counted from the start of today on the
    * company's clock, priced at the new plan's daily rate less the old one's. A cycle's days are
    * its own: this period's from its start to its end, another cycle's from `cycleEnd`.
    */
@@ -175,7 +175,7 @@ export class PlanChangePreviewService {
     const to = { price: plans.to.listMinor, days: toCycleDays };
     const sameCycle = plans.cycle === standing.cycle;
     return {
-      // A cycle switch takes the money path at the period's end: nothing is owed today (`M12-12`).
+      // A cycle switch takes the money path at the period's end: nothing is owed today.
       amount:
         plans.kind === 'cycle_switch' ? minorUnits(0) : partCycleCharge({ daysLeft, from, to }),
       working: {
@@ -193,9 +193,9 @@ export class PlanChangePreviewService {
   }
 
   /**
-   * What the lower plan blocks, from real usage (`M12-49`): storage, when the latest nightly gauge
+   * What the lower plan blocks, from real usage: storage, when the latest nightly gauge
    * is past what the lower plan's storage gate lets through (`storageRefuses`); live projects, when
-   * more are live than the lower plan holds (`M08-07`). Empty when nothing is over.
+   * more are live than the lower plan holds. Empty when nothing is over.
    */
   private async blocksOf(
     tenantId: string,
@@ -218,7 +218,7 @@ export class PlanChangePreviewService {
   }
 }
 
-/** The plan the row holds, as the review names it: `null` on a trial, which holds none (`M12-52`). */
+/** The plan the row holds, as the review names it: `null` on a trial, which holds none. */
 function heldPickOf(standing: PlanStanding): PlanPick | null {
   if (standing.state === 'trialing' || standing.state === 'expired') return null;
   if (standing.tier === null || standing.cycle === null) return null;
@@ -253,7 +253,7 @@ function kindOf(pack: MarketPack, standing: PlanStanding, pick: PlanPick): PlanC
 
 /**
  * When the pick takes the money path: a change at the paid period's end; a conversion now — or,
- * for a cancelled row still running, at its period's end, so no day is paid twice (`M12-08`).
+ * for a cancelled row still running, at its period's end, so no day is paid twice.
  */
 function startsAtOf(standing: PlanStanding, kind: PlanChangeKind, now: number): number {
   const end = standing.paidPeriodEnd;
@@ -272,7 +272,7 @@ function todayOf(
 ): PlanChangePreview['today'] {
   if (kind === 'conversion') return { sale: saleOfList(pack, to.listMinor), partCycle: null };
   // A downgrade pays nothing today and shows no working; an upgrade or a cycle switch shows its
-  // part-cycle working, at ₹0 when the new day rate is no higher (`M12-48`).
+  // part-cycle working, at ₹0 when the new day rate is no higher.
   if (charge === null) return null;
   return { sale: saleOfList(pack, charge.amount), partCycle: charge.working };
 }
@@ -280,7 +280,7 @@ function todayOf(
 /**
  * Everything the review was read on, hashed: the plan held and its paid period's end, the plan
  * picked, today's charge and every block's figures. A renewal, a plan move, a day rolled over or
- * usage that moved names another digest, so a confirm on the old review is refused (`M12-49`).
+ * usage that moved names another digest, so a confirm on the old review is refused.
  */
 function digestOf(picture: {
   readonly toPriceId: string;

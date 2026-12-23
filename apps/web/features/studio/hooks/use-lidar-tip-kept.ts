@@ -8,7 +8,7 @@ const TIP = 'studio.lidar-hint';
 const THINGS_TIP = 'studio.lidar-hint-things';
 
 /**
- * LiDAR's opening hint is said once on a device (`T-M05-002`, L1), for an editor and a reader: the
+ * LiDAR's opening hint is said once on a device, for an editor and a reader: the
  * app's own first-run store (`useCoachMarks`) keeps that it was seen. Seen before, the view starts
  * with the hint gone; the first press while it shows keeps it gone on this device. The Objects
  * step's hint (a tap picks a thing there) is kept apart, so neither hides the other.

@@ -42,7 +42,7 @@ import {
 } from './internal/write-checks';
 
 /**
- * The catalog a tenant sees and writes (`M01-33` … `M01-44`): every item through the one
+ * The catalog a tenant sees and writes: every item through the one
  * resolver, money shown only to its readers (ruling 1A), and every write admitted by the grant
  * first (decision 12) — Finance reads prices and changes nothing; adding an own SKU is also
  * `add_own_catalog_items`'s.
@@ -106,7 +106,7 @@ export class CatalogService {
     act: Act,
   ): Promise<CatalogItemWire> {
     const { rate, ...form } = body;
-    // A price is written only by whoever may read one (b14, §M01.4): the add grant adds unpriced.
+    // A price is written only by whoever may read one (b14): the add grant adds unpriced.
     if (rate !== undefined || !can(roles, 'onboarding.add_own_catalog_items')) admitWrite(roles);
     const scope = await this.scopeOf(tenantId, act.now);
     const item = ownItemOf(form, scope);
@@ -268,7 +268,7 @@ function moneyFor(roles: RoleSet, scope: Scope): MoneyView {
   return { visible: can(roles, MANAGE_CATALOG), minorUnitDigits: scope.resolve.minorUnitDigits };
 }
 
-/** The form as stored, each claim held to the market's evidence rule first (`F1-19`, `F1-44`). */
+/** The form as stored, each claim held to the market's evidence rule first. */
 function ownItemOf(form: OwnCatalogItemWrite, scope: Scope): OwnCatalogItemWrite {
   form.certifications.forEach((claim, index) => {
     const verdict = certificationVerdict(scope.certificationSchemes, claim);

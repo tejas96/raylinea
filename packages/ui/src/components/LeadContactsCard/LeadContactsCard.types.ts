@@ -6,14 +6,14 @@ export interface LeadContactRow {
   readonly id: string | null;
   /** As typed — a fact; null draws the named gap. */
   readonly name: string | null;
-  /** The number as the market writes it, set in mono (`F7-09`). */
+  /** The number as the market writes it, set in mono. */
   readonly phone: string;
   readonly phoneE164: string;
   /** The role label's words — seeded ones from the catalog, a company's own as typed; null for none. */
   readonly role: TranslatedText | null;
-  /** Exactly one row is primary (`M02-34`). */
+  /** Exactly one row is primary. */
   readonly primary: boolean;
-  /** A call to this number is offered (`M02-37`, `M02-44`). */
+  /** A call to this number is offered. */
   readonly dial: boolean;
 }
 
@@ -30,10 +30,10 @@ export interface LeadContactsCardWords {
   readonly makePrimary: (who: string) => TranslatedText;
   /** While a primary is being named — "Making primary…". */
   readonly makingPrimary: TranslatedText;
-  /** The do-not-call switch (`M02-37`) and what it does. */
+  /** The do-not-call switch and what it does. */
   readonly doNotCall: TranslatedText;
   readonly doNotCallHint: TranslatedText;
-  /** The preferred language (`M02-37`), its unset choice and the list's close. */
+  /** The preferred language, its unset choice and the list's close. */
   readonly language: TranslatedText;
   readonly languageUnset: TranslatedText;
   readonly close: TranslatedText;
@@ -47,7 +47,7 @@ export interface LeadCallingFact<V> {
 }
 
 /**
- * The customer's contacts and calling facts (`M02-34`, `M02-37`), above the history so the rep
+ * The customer's contacts and calling facts, above the history so the rep
  * knows who decides before dialling: each person with their role label, the one primary and a call
  * act; add, edit and make primary; the do-not-call switch and the preferred language.
  */

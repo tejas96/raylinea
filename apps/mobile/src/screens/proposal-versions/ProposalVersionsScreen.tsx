@@ -20,7 +20,7 @@ import { styles } from './styles';
 type Props = StaticScreenProps<{ proposalId: string }>;
 
 /**
- * A proposal's versions on the phone (`SCR-M06-16`, `M06-42`): the rep or the owner came to see
+ * A proposal's versions on the phone: the rep or the owner came to see
  * what moved between versions and why — the customer's own reason first — and, after Won, to put a
  * newer accepted version in force. What is read and sent is `useProposalVersionsScreen`'s, the
  * web's too; the phone's part is the navigator.

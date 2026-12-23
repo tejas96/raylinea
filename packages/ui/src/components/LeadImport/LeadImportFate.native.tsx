@@ -9,7 +9,7 @@ import { fateLineOf, fateMarkOf } from './LeadImport.logic';
 import type { LeadImportRow, LeadImportWords } from './LeadImport.types';
 
 /**
- * What happens to one row on the phone (`M02-20`, `M02-21`): its mark in a word, what the duplicate
+ * What happens to one row on the phone: its mark in a word, what the duplicate
  * choice does with it, and — for a number the company already has — the existing lead's three
  * facts: owner, stage, last contact. A lead outside the reader's list shows a lock and its owner.
  */

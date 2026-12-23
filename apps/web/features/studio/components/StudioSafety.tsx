@@ -18,7 +18,7 @@ import {
 import { thinCastDepthOf } from './sun-shadow-filter';
 
 /**
- * Safety on the roofs (`T-M05-004`, S35): rails with their posts, lifelines, lightning rods, and the
+ * Safety on the roofs: rails with their posts, lifelines, lightning rods, and the
  * areas kept free — solid in 3D, lines on the map from above — and the edges with nothing that stops a
  * fall, in the edge gap's own orange.
  */

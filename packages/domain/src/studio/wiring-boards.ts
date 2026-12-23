@@ -4,7 +4,7 @@ import { isCentral } from './wiring-combiners';
 import { type BoxId, wiringIdNumber } from './wiring-ids';
 
 /**
- * Which inverters share an AC board (`T-M05-006`): one board for every 6, in the order of the list; and
+ * Which inverters share an AC board: one board for every 6, in the order of the list; and
  * which of those boards end at one main board, where a site is too big for one transformer. No board is
  * kept as such: only one a person moved is, named by the first inverter it serves.
  */

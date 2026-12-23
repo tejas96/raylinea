@@ -13,7 +13,7 @@ import {
 import { pictureSwitched, placesShownOf } from './picture-places';
 
 /**
- * What a person does with a picture of the company's own (`T-M05-002d`), each one change of the
+ * What a person does with a picture of the company's own, each one change of the
  * document, so each is one Undo. The picture's stored files never change: only where it lies does.
  * A photo or a drone map becomes the ground and is the picture shown; a plan lies over whichever
  * ground shows.
@@ -123,7 +123,7 @@ export const planLocked = (document: StudioDocument, locked: boolean): StudioDoc
 export const planHidden = (document: StudioDocument, hidden: boolean): StudioDocument =>
   planChanged(document, { hidden });
 
-/** Another page of the plan laid in the same place (`T-M05-002d`, ruling 6). */
+/** Another page of the plan laid in the same place (ruling 6). */
 export const planPaged = (document: StudioDocument, page: number): StudioDocument =>
   planChanged(document, { page });
 

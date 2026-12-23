@@ -20,9 +20,9 @@ import { useTenantId } from './use-tenant-id';
 type RecordRead<T> = Exclude<Read<T>, { readonly kind: 'empty' }>;
 
 /**
- * What *Mark won* takes from the lead's proposal (`M07-62`): the accepted version's value — shown,
+ * What *Mark won* takes from the lead's proposal: the accepted version's value — shown,
  * never typed — and its plan, or why the value is typed. Read only while the sheet is open; the
- * server finds the version from the lead itself (`F4-04`).
+ * server finds the version from the lead itself.
  */
 export function useWonBasis(leadId: string, open: boolean): RecordRead<WonBasisWire> {
   const repositories = useRepositories();
@@ -38,7 +38,7 @@ export function useWonBasis(leadId: string, open: boolean): RecordRead<WonBasisW
 }
 
 /**
- * *Put version N in force* after Won (`M08-50`, `M11-14`): what it would do — the new total, what
+ * *Put version N in force* after Won: what it would do — the new total, what
  * is paid and stays, the plan for the rest — read while its sheet names a version, and the act,
  * which answers the project as it now stands. Every receipt is kept.
  */
@@ -106,7 +106,7 @@ function inForceFailureOf(error: unknown): ProposalActFailure {
 }
 
 /**
- * The evening-before installation message a person sends (`F5-68`), in the customer's language:
+ * The evening-before installation message a person sends, in the customer's language:
  * read while its sheet is open. Composed by the server, sent by the person — never a delivery.
  */
 export function useCrewMessage(projectId: string, open: boolean): RecordRead<ComposedMessage> {
@@ -121,7 +121,7 @@ export function useCrewMessage(projectId: string, open: boolean): RecordRead<Com
 }
 
 /**
- * A frozen version for the print page (`T-M06-017`): signed-out, behind the renderer's short-lived
+ * A frozen version for the print page: signed-out, behind the renderer's short-lived
  * grant. It answers exactly what the document's pages draw; the page marks itself ready to print
  * only once this is `ready`.
  */

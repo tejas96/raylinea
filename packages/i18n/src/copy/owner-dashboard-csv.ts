@@ -1,5 +1,5 @@
 /**
- * The owner dashboard as a CSV, with every label beside its figure (`M13-53`): the dashboard's own
+ * The owner dashboard as a CSV, with every label beside its figure: the dashboard's own
  * words (`owner-dashboard.ts`) plus the few only the export says.
  */
 import type { OwnerDashboard } from '@raylinea/contracts';
@@ -51,7 +51,7 @@ function forecastRowOf(
 }
 
 /**
- * The dashboard as a CSV (`M13-52`…`M13-54`): the same scoped figures the screen read, each beside
+ * The dashboard as a CSV: the same scoped figures the screen read, each beside
  * its provenance and caveat — "so far this month", "expected, not promised", the median's n — so
  * an export never says less than the screen. Built from the read the screen already holds, so it
  * can never carry a row the reader could not see.

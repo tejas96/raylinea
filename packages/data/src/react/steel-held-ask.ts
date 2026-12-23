@@ -30,7 +30,7 @@ export type SteelHeldQuestion =
   | { readonly kind: 'lost'; readonly lost: SteelLost }
   | { readonly kind: 'walk'; readonly covered: WalksCovered; readonly failed: boolean }
   /**
-   * Strings a person made that the change would break (`T-M05-006`, `E41`), and with them the legs a hand
+   * Strings a person made that the change would break, and with them the legs a hand
    * set on rows that go: one question for both, since the two have one answer.
    */
   | {

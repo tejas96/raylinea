@@ -4,7 +4,7 @@ import { draftViewOf, roofBarOf } from '../../src/studio/roof-step-view';
 import { CLOSE, drawn, p, RECTANGLE, run, STAMP } from './roof-step-run';
 
 /**
- * The roof step's drawing aids (`T-M05-002`, part b): the first corner that glows, the filled
+ * The roof step's drawing aids: the first corner that glows, the filled
  * pencil that stops, the trash, Redraw and Done just after a close, and a roof deleted.
  */
 describe('the first corner glows when a tap would close', () => {

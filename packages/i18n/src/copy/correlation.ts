@@ -3,9 +3,9 @@ import type { ObservationWindow } from '@raylinea/domain';
 import type { MessageRef, Translator } from '../runtime';
 
 /**
- * The caption the automated agent's impact block carries (`F8-30`): what the product observed, in
+ * The caption the automated agent's impact block carries: what the product observed, in
  * what window, and that it cannot prove the call caused it. A translation keeps all three and makes
- * no causal claim (`F8-32`).
+ * no causal claim.
  *
  * The window is the `{days}` slot, never `#`: `#` prints in the language's own digits, and Marathi's
  * are `३`, beside figures that print `3`.

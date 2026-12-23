@@ -6,7 +6,7 @@ import { ringAreaM2 } from '../../src/studio/roof-polygons';
 import { L_ROOF, p, RECT } from './roof-kernel-support';
 
 /**
- * What is cut out of a roof's faces and laid on them (`T-M05-002`, part e): a lower roof cut into
+ * What is cut out of a roof's faces and laid on them: a lower roof cut into
  * a higher one, a hole in the face it lies in, an outline moved in by each side's own distance,
  * and faces drawn by hand.
  */

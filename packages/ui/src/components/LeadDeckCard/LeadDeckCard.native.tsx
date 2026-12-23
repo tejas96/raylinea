@@ -30,7 +30,7 @@ const ENTER = Easing.bezier(...theme.motion.easings.enter);
 const EXIT = Easing.bezier(...theme.motion.easings.exit);
 
 /**
- * The deck on the phone (`SCR-M02-02`): the lead on the solar glass, the faces under it. A lead
+ * The deck on the phone: the lead on the solar glass, the faces under it. A lead
  * that leaves flies off on the UI thread over the one rising into its place, and the screen
  * reader lands on the new lead's name; under reduced motion the new card is simply there.
  */
@@ -276,7 +276,7 @@ function DeckFace({
   );
 }
 
-/** How long the lead has waited against the 24 hours before its owner is told (`M02-50`). */
+/** How long the lead has waited against the 24 hours before its owner is told. */
 function AgeRing({ elapsedMs, words }: { elapsedMs: number; words: LeadDeckCardWords }) {
   return (
     <View style={styles.age}>

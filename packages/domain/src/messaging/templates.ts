@@ -1,13 +1,10 @@
 /**
- * The keys of every message the product composes for a customer (`F6-26`). The PRD's list is
- * EXHAUSTIVE by owner ruling, so this tuple is closed and the invariant `template-keys-mirror-f6`
- * holds it equal to that row, both ways: a key seeded here and not named there, or named there and
- * missing here, is red before any flow composes it.
+ * The keys of every message the product composes for a customer. The list is EXHAUSTIVE by owner
+ * ruling, so this tuple is closed.
  *
- * A key carries no words yet. Each key's starter text and its placeholders are authored by the task
- * that first sends it, the precedent `T-FPLAT-017` set for notification copy, and every version is
- * tenant content per language under `F3-10` — never the translation catalog (`F6-27`). The task that
- * first sends one authors how a missing version reads.
+ * A key carries no words yet. Each key's starter text and its placeholders are authored by the
+ * change that first sends it, and every version is tenant content per language — never the
+ * translation catalog. That change also authors how a missing version reads.
  */
 export const MESSAGE_TEMPLATE_KEYS = [
   'proposal_share',
@@ -27,7 +24,7 @@ export interface ComposedMessage {
   readonly omitted: readonly string[];
 }
 
-/** `<date>`, as `F6-26` writes it: a name in angle brackets. `<3 kWp>` is text, not a placeholder. */
+/** `<date>`, as the rule writes it: a name in angle brackets. `<3 kWp>` is text, not a placeholder. */
 const PLACEHOLDER = /<([a-z][A-Za-z]*)>/g;
 
 /**
@@ -49,7 +46,7 @@ const CLOSES_UP = /^(?:[.,!?;:।॥]|\r?\n|$)/;
  * before a stop or a line end, none at the start of a line, one between two words. The template's
  * other text and every supplied value are kept exactly as given. The template is read ONCE: a
  * value is never read as a template, and closing a gap never joins two pieces of text into a new
- * placeholder. The customer never reads a raw `<date>` (`M01-55`: "every variable resolved or
+ * placeholder. The customer never reads a raw `<date>` ("every variable resolved or
  * safely omitted").
  */
 export function composeMessage(

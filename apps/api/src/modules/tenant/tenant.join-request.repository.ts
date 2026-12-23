@@ -11,7 +11,7 @@ import {
 } from '../notification/notification.public';
 
 /**
- * The join request's write (`M01-09`), inside the MATCHED company's own transaction: the asker
+ * The join request's write, inside the MATCHED company's own transaction: the asker
  * belongs to no company, so the company is the one the request reaches, and RLS holds every read
  * and write to it.
  */

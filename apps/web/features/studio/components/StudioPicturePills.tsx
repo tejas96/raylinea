@@ -5,7 +5,7 @@ import { Button, IconButton, ShellGlyph, useFormat } from '@raylinea/ui';
 import { useFilePick } from './StudioFilePick';
 
 /**
- * Your picture's pills in the foot (`T-M05-002d`, board 1.3, 1.4, 4.1): the file being read, with ×;
+ * Your picture's pills in the foot: the file being read, with ×;
  * a file not laid, with why and Pick another; the plan picked, with Lock, Hide and Remove.
  */
 

@@ -1,6 +1,6 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
- * The logo's words on the company profile (`SCR-M01-05`, `logo-invalid-limits-stated`): the capture
+ * The logo's words on the company profile (`logo-invalid-limits-stated`): the capture
  * area, the limits stated before any upload, and what a refused image is told — authored once for
  * both platforms (Law 11). Every number is the limits' or the image's own; none is typed here.
  * `MB` and `px` are units and read the same in every language.

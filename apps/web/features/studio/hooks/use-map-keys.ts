@@ -18,10 +18,10 @@ export const arrowKeys: Readonly<Record<string, Arrow>> = {
  * The map's keys while it has the focus, as a map's: the arrows move it, plus and minus zoom, and 0
  * shows every roof again. In LiDAR, with a roof's sheet open for a person who may edit, the arrows move its building
  * 10 cm the way they point on the screen, as the sheet's own arrows do; with a row of panels in hand
- * they move that row as far, and with Shift a centimetre (`T-M05-004`, G18); a picked leg of the steel
+ * they move that row as far, and with Shift a centimetre; a picked leg of the steel
  * goes 5 cm, 1 cm with Shift, along its row or its foot up its rafter, a picked purlin or join as far up
- * its panel or along its row, and a picked beam one leg line along its row (`T-M05-005`). A thing of the
- * wiring in hand goes 10 cm: along its wall and up it, or over its floor (`T-M05-006`). A key held with Ctrl,
+ * its panel or along its row, and a picked beam one leg line along its row. A thing of the
+ * wiring in hand goes 10 cm: along its wall and up it, or over its floor. A key held with Ctrl,
  * Cmd or Alt is the browser's, never the map's.
  */
 export function useMapKeys(

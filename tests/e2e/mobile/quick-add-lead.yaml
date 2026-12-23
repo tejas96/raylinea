@@ -1,4 +1,4 @@
-# Quick add (`SCR-M02-01`, `M02-06`): *Add lead* beside the Leads list's title opens the four fields
+# Quick add: *Add lead* beside the Leads list's title opens the four fields
 # as a sheet over the leads page; the number is checked as it is typed, a number alone saves, the
 # sheet closes and its toast says so; Back returns to the list the act was pressed on.
 appId: com.raylinea.app

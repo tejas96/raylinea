@@ -35,13 +35,13 @@ export interface SessionStore {
    */
   verifyOtp(code: string, door?: SignInDoor): Promise<OtpVerifyResult>;
   /**
-   * Signs in through Google (`M01-02`). With `code` null it asks whether the login is linked;
+   * Signs in through Google. With `code` null it asks whether the login is linked;
    * with a code, the code of the challenge `requestOtp` opened is the proof that links it to that
-   * number. A session is admitted as a verify's is, the shared-device switch included (`F4-37`).
+   * number. A session is admitted as a verify's is, the shared-device switch included.
    */
   signInWithGoogle(token: GoogleToken, code: string | null): Promise<GoogleResult>;
   /**
-   * The invite's one act (`M01-13`): checks the code of the challenge `requestOtp` opened, then
+   * The invite's one act: checks the code of the challenge `requestOtp` opened, then
    * joins the company the link's token names, and only then admits the session — a verified number
    * admitted before the join would land on company signup. A refused code answers on the `code`
    * step, as `verifyOtp` does; a join that fails keeps the verified account for `retryJoin`.
@@ -51,13 +51,13 @@ export interface SessionStore {
   retryJoin(token: string): Promise<InviteJoinOutcome>;
   /**
    * First-Run Profile, owed to the signed-in person after a join named their account from the
-   * invite (`SCR-M01-09`); `null` otherwise. Memory only: a reload owes nothing. Store mechanics:
+   * invite; `null` otherwise. Memory only: a reload owes nothing. Store mechanics:
    * read through `useFirstRunProfile`, never `SessionApi`.
    */
   firstRunOwed(): FirstRunCarry | null;
   /**
    * What the join told the signed-in person — the company and who invited them — until the role
-   * card's act (`SCR-M01-10`); `null` otherwise. Read through `useRoleCard`, never `SessionApi`.
+   * card's act; `null` otherwise. Read through `useRoleCard`, never `SessionApi`.
    */
   firstRunCarry(): FirstRunCarry | null;
   /** First-Run Profile is saved: no longer owed, and the carry stays for the role card. */
@@ -74,14 +74,14 @@ export interface SessionStore {
    * device — keeping the home they chose and the steps they put off. No answer changes nothing.
    */
   rereadUser(): Promise<void>;
-  /** Discards the previous user's held work and lets the pending switch complete (`F4-37`). */
+  /** Discards the previous user's held work and lets the pending switch complete. */
   completeSwitch(): Promise<void>;
-  /** The person chose the account their number already has: it signs in (`M01-08`). */
+  /** The person chose the account their number already has: it signs in. */
   enterKnownAccount(): void;
   /** The person wants another number: the held account's session ends and the door is clear again. */
   leaveKnownAccount(): Promise<void>;
   /**
-   * Company signup's last step (`M01-01`): the tenant, the owner membership and the owner role in
+   * Company signup's last step: the tenant, the owner membership and the owner role in
    * one server transaction, after which this session acts under the new company. Rejects with the
    * `DataError` the wire answered: nothing is created on a refusal, but after no answer the company
    * may exist — the same retry key then answers with it.
@@ -89,7 +89,7 @@ export interface SessionStore {
   createCompany(input: CreateTenant): Promise<void>;
   signOut(): Promise<void>;
   /**
-   * The person switched home for this session (`M13-09`). Memory only — a sign-out's snapshot
+   * The person switched home for this session. Memory only — a sign-out's snapshot
    * carries none — and a preset no longer held falls back to the ladder where it is read
    * (`composedHome`), never here.
    */
@@ -102,19 +102,19 @@ export interface SessionStore {
   putOffSetup(step: OnboardingStep): void;
   signOutEverywhere(): Promise<void>;
   /**
-   * The person chose a language (`F3-04`): the snapshot moves at once and the choice is
+   * The person chose a language: the snapshot moves at once and the choice is
    * persisted through `PATCH /users/me`. Resolves true once the server holds it. A failed
    * persist keeps the choice for this mount — the server's value wins at the next sign-in —
-   * because a switch that waits on a round trip, or undoes itself, is F3-04's own failure.
+   * because a switch that waits on a round trip, or undoes itself, is the failure.
    */
   setInterfaceLanguage(next: UiLanguage): Promise<boolean>;
   /**
-   * The person chose metres or feet (`F3-23`): as `setInterfaceLanguage`, the snapshot moves at
+   * The person chose metres or feet: as `setInterfaceLanguage`, the snapshot moves at
    * once and `PATCH /users/me` persists it; a refusal is held in `refusedPreferences`.
    */
   setUnitPreference(next: MeasurementSystem): Promise<boolean>;
   /**
-   * The person turned a studio helper on or off (`T-M05-002`, part b): as `setUnitPreference`,
+   * The person turned a studio helper on or off: as `setUnitPreference`,
    * the snapshot moves at once and `PATCH /users/me` persists it. Slider or box is the moment's
    * pick, never the account's (`useNumberEntry`).
    */

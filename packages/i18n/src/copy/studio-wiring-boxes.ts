@@ -4,7 +4,7 @@ import type { Translator } from '../runtime';
 
 type T = Translator['t'];
 
-/** One inverter, and all of them (`T-M05-006`, `A4`, `E45`, `E46`). */
+/** One inverter, and all of them. */
 const BOX = {
   name: /*i18n*/ { id: 'Inverter {nth}' },
   count: /*i18n*/ { id: '{count, plural, one {# inverter} other {# inverters}}' },

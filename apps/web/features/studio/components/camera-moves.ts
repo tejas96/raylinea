@@ -7,7 +7,7 @@ import { Spherical, Vector3 } from 'three';
 import { worldPointAt } from './scene-point';
 
 /**
- * Where the studio's camera is going, read off the rig (`T-M05-002`), and whether its zoom stands at a
+ * Where the studio's camera is going, read off the rig, and whether its zoom stands at a
  * limit. The numbers are `domain`'s (`view-moves.ts`).
  */
 

@@ -2,9 +2,9 @@ import { type DbTransaction, file } from '@raylinea/db';
 import { and, eq, inArray } from 'drizzle-orm';
 import type { EntryFacts } from './projects.payments-read.repository';
 
-/* The receipt PDFs the customer's link may serve (`F5-59`, `M11-45`): one per payment still standing. */
+/* The receipt PDFs the customer's link may serve: one per payment still standing. */
 
-/** The payments not taken back: a reversed one's plain PDF is no longer the customer's (`M11-46`). */
+/** The payments not taken back: a reversed one's plain PDF is no longer the customer's. */
 export function standingPaymentsOf(entries: readonly EntryFacts[]): string[] {
   const reversed = new Set(entries.flatMap((entry) => entry.reversesId ?? []));
   return entries

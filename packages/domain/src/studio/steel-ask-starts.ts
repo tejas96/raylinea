@@ -6,7 +6,7 @@ import type { ReadyAsk } from './steel-ready-words';
 import { roofFrameOf } from './steel-roof-frames';
 
 /**
- * Where the card's questions and a tap on the roof start (`T-M05-005`): the market's facts, the
+ * Where the card's questions and a tap on the roof start: the market's facts, the
  * rail-less bracket's own, and our start values where neither names one.
  */
 

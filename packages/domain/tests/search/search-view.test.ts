@@ -76,7 +76,7 @@ const leadRow = (view: ReturnType<typeof searchViewOf<string>>, id: string) => {
   return row;
 };
 
-describe('searchViewOf — the groups as drawn (F6-20)', () => {
+describe('searchViewOf — the groups as drawn', () => {
   it('draws only the groups that found something, in the one order, and walks their rows', () => {
     const view = searchViewOf(HITS, facts('98220'));
     expect(view.groups.map((group) => group.group)).toEqual(['leads', 'customers', 'catalog']);
@@ -152,7 +152,7 @@ describe('searchViewOf — the number typed, marked and ranked', () => {
   });
 });
 
-describe('searchViewOf — a junk lead and its Reopen (F6-23)', () => {
+describe('searchViewOf — a junk lead and its Reopen', () => {
   const reopenOf = (act: SearchReopenAct<string> | undefined, canReopen = true) => {
     const reopens = new Map(act === undefined ? [] : [['lead-suresh', act] as const]);
     return leadRow(searchViewOf(HITS, facts('98220', { reopens, canReopen })), 'lead-suresh');
@@ -208,7 +208,7 @@ describe('searchFoundNothing', () => {
   });
 });
 
-describe('searchViewOf — proposals (F6-20, F6-22, F6-25)', () => {
+describe('searchViewOf — proposals', () => {
   const WITH_PROPOSALS: SearchHits = {
     ...HITS,
     proposals: {

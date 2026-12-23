@@ -22,7 +22,7 @@ import { type CableState, SPARE_TIMES } from './wiring-protect-grid';
 import type { StringRead } from './wiring-string-reads';
 
 /**
- * The thick cable from a combiner to its central inverter (`T-M05-006`): it carries all its strings
+ * The thick cable from a combiner to its central inverter: it carries all its strings
  * together, and loses only what their own cables leave of what a panel's way may lose.
  */
 export interface CombinerWork {

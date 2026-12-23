@@ -4,7 +4,7 @@ import { expectNoSeriousViolations } from '../support/axe';
 import { expectNoSidewaysScroll } from '../support/layout';
 
 /**
- * The Google door on the web (`M01-02`, `SCR-M01-01`). No flow presses through to Google — no
+ * The Google door on the web. No flow presses through to Google — no
  * agent holds a Google password — so the return route is driven with the answers Google's page
  * sends back: a token the api refuses, a cancel, and a planted token whose state this tab never
  * sent. The live round trip is the owner's, in QA.

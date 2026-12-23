@@ -1,6 +1,6 @@
 # @raylinea/worker — NestJS standalone: durable orchestration and heavy compute
 
-Orchestration is Temporal (ADR-0025); the local stack, its runbooks and traps are in
+Orchestration is Temporal; the local stack, its runbooks and traps are in
 `infra/temporal/README.md`. No HTTP surface.
 
 ## Folder shape

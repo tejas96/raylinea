@@ -5,7 +5,7 @@ import { and, desc, eq } from 'drizzle-orm';
 import { REFERENCE_DB } from '../../common/db/reference.token';
 
 /**
- * What the energy source answered for a point, read back (`T-M06-033`). No tenant predicate, and
+ * What the energy source answered for a point, read back. No tenant predicate, and
  * that is correct: a point on the map belongs to no company and holds nothing of one.
  */
 @Injectable()

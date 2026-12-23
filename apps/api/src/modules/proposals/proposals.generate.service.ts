@@ -20,7 +20,7 @@ import { ProposalsGenerateRepository } from './proposals.generate.repository';
 import { ProposalsReadRepository } from './proposals.read.repository';
 import { conflictOf, ProposalsService, refusedAct } from './proposals.service';
 
-/** What a version records of what it was computed from (`F8-14`): the pack's keys it read, and the engine. */
+/** What a version records of what it was computed from: the pack's keys it read, and the engine. */
 export function pinsOf(pack: MarketPack): InputPins {
   return {
     marketPack: {
@@ -32,7 +32,7 @@ export function pinsOf(pack: MarketPack): InputPins {
 }
 
 /**
- * Generate (`M06-22`, `M06-23`, `M06-36`, `M06-37`): every check the proposal enforces, once, as
+ * Generate: every check the proposal enforces, once, as
  * one list — the same from Quick mode, a duplicate and the full rail — then a version frozen whole
  * with the proposal's number. A retry of the same send answers the version the first made.
  */
@@ -86,7 +86,7 @@ export class ProposalsGenerateService {
         allowance: await this.usage.proposalAllowance(tenantId, act.now),
         pins: pinsOf(context.pack),
         freeze: (fields, deal, by) => {
-          // `null` freshness: a version's figures are a record, never recomputed (`F8-15`).
+          // `null` freshness: a version's figures are a record, never recomputed.
           const document = this.assembler.document(context, fields, deal.deal, by, null);
           return { document, verdict: this.assembler.verdict(context, document, seesCost) };
         },

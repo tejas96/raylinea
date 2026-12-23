@@ -40,7 +40,7 @@ export type LeadImportProblemsEnvelope = readonly string[];
 const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
 
 /**
- * One spreadsheet of leads being imported (`M02-18`…`M02-21`). One import family, lifted and never
+ * One spreadsheet of leads being imported. One import family, lifted and never
  * copied: the job walks the catalog import's state machine on those same two
  * types, and its mapping, revision and runner behave as `catalogImportJob`'s. The duplicate choice
  * belongs to the run and is set with it.
@@ -106,9 +106,9 @@ export const leadImport = pgTable(
 
 /**
  * One filled row of a lead import's sheet. Its verdict is what it names, so no outcome is stored:
- * problems (why it cannot land, `M02-21`), the customer its number met or the earlier row of the file
+ * problems (why it cannot land), the customer its number met or the earlier row of the file
  * with that number (a duplicate), or neither (a new lead). The run's result likewise: the lead it
- * landed, the enquiry it logged on the existing record (`M02-20`), or neither (skipped). Counts are
+ * landed, the enquiry it logged on the existing record, or neither (skipped). Counts are
  * read off the rows; a landed row is never rolled back.
  *
  * Tenant-scoped, all four always. DELETE as well as SELECT, INSERT and UPDATE for `app_user`: a new

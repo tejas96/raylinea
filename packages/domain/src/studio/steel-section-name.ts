@@ -2,8 +2,8 @@ import type { BoltFinish, SteelBoltStart } from '../format/steel-facts';
 import type { SteelSection } from './steel-frame';
 
 /**
- * A steel section's name, and a bolt's, as the trade writes them and every screen shows them
- * (`T-M05-005`): a section's shape mark, then its sizes in mm, the thickness last —
+ * A steel section's name, and a bolt's, as the trade writes them and every screen shows them:
+ * a section's shape mark, then its sizes in mm, the thickness last —
  * `C 70 × 40 × 15 × 2.0`, `L 40 × 40 × 4`. Never translated, so one owner writes them.
  */
 

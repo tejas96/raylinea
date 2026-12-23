@@ -5,12 +5,12 @@ import type { TaxComponentAmount } from './breakdown';
 /** One line of an invoice as it was stored at issue: its ex-tax amount, its rate and its tax. */
 export interface StoredInvoiceLine {
   readonly taxableAmount: MinorUnits;
-  /** `null` on a plain invoice (`F1-29`). */
+  /** `null` on a plain invoice. */
   readonly rateBasisPoints: BasisPoints | null;
   readonly components: readonly TaxComponentAmount[];
 }
 
-/** What an invoice prints under its lines (`M12-44`): every figure a sum of the stored lines. */
+/** What an invoice prints under its lines: every figure a sum of the stored lines. */
 export interface InvoiceTotals {
   readonly subtotal: MinorUnits;
   /** Each tax code once, in the order the lines first carry it — `CGST` before `SGST`. */

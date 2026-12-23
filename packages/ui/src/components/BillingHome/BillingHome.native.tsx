@@ -17,7 +17,7 @@ import { BillingUsage } from './BillingUsage.native';
 import { useNeedsFocus } from './use-needs-focus';
 
 /**
- * The billing home's body on the phone (`SCR-M12-02`, the 375 frames): the strip, then one
+ * The billing home's body on the phone (the 375 frames): the strip, then one
  * column — what needs the Owner, the plan, the usage, the payment method, the latest invoices,
  * the two record rows and the quiet cancel. The phone has one column whatever `layout` says. The
  * shell's bar, the record sheets and the asks are the screen's.
@@ -77,7 +77,7 @@ function BillingReady({
 }) {
   const { words, acts } = props;
   const pending = bodyActingOf(props);
-  /* While an act's answer is out, or a PDF signs, every other way on waits (`F7-23` N5). */
+  /* While an act's answer is out, or a PDF signs, every other way on waits. */
   const free = pending === null;
   const when = (press: () => void) => (free ? press : undefined);
   return (

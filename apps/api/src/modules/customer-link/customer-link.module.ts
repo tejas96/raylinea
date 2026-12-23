@@ -19,9 +19,9 @@ import { LinkTokenAdminRepository } from './customer-link.token.admin.repository
 import { PublicCeiling } from './internal/public-ceiling';
 
 /**
- * The customer link (`F5`): one tokenised address per person per deal — the proposal, then the
+ * The customer link: one tokenised address per person per deal — the proposal, then the
  * progress, then the solar file — with the company's link manager beside it. No customer account,
- * no session, no second destination (`F5-01`, `F5-02`).
+ * no session, no second destination.
  */
 @Module({
   // Auth, for the one question a public route asks of a session: is this a company's own member?

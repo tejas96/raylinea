@@ -238,7 +238,7 @@ function Numbers({ studio, words, footRef }: FootFacts) {
 }
 
 /**
- * What stands open at the foot of the Panels step (`T-M05-004`), one part at a time; `null` with none,
+ * What stands open at the foot of the Panels step, one part at a time; `null` with none,
  * where its pill stands. *Add your own panel* opens the catalog's own form over it, and the panel it
  * saves is picked on the shelf; the form's spreadsheet row opens the catalog's import, and its panels
  * join the shelf when it ends while still open.

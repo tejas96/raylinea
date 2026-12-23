@@ -9,7 +9,7 @@ import { PROJECT_ID } from './projects-fixtures';
 import { mountedOver, origin } from './projects-origin';
 
 /**
- * *Put in force* (`M06-56`) through the real client: the project answers, and what follows the
+ * *Put in force* through the real client: the project answers, and what follows the
  * version in force — the project's money and the owner home — is read again.
  */
 describe('Put in force — what it moves is read again', () => {

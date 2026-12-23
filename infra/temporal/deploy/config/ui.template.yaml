@@ -25,7 +25,7 @@ enableUi: true
 host: 127.0.0.1
 port: 8233
 
-# Mutual TLS, exactly as any other client (ADR-0025). The UI is not special.
+# Mutual TLS, exactly as any other client. The UI is not special.
 tls:
   caFile: /secrets/tls/ca-bundle.pem
   certFile: /secrets/tls/operator.pem

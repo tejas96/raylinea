@@ -79,7 +79,7 @@ const jobColumns = {
   runBy: catalogImportJob.runBy,
 };
 
-/** The import's jobs on the runtime pool, inside the tenant transaction (`T-M01-030`). */
+/** The import's jobs on the runtime pool, inside the tenant transaction. */
 @Injectable()
 export class CatalogImportRepository {
   // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
@@ -88,7 +88,7 @@ export class CatalogImportRepository {
   /**
    * The job in `reading` and its handoff to the read step, committed together or not at all
    * (`infra/temporal/README.md` §5). A retried start with its key answers the job the first send
-   * made and writes no second event (`F4-07`).
+   * made and writes no second event.
    */
   async start(
     tenantId: string,

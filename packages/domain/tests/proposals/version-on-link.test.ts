@@ -3,7 +3,7 @@ import { versionAwaitingShare, versionsOnLink } from '../../src/proposals/versio
 
 const AT = '2026-11-14T11:22:00.000Z';
 
-describe('versionsOnLink — the link serves the latest shared version (M06-45)', () => {
+describe('versionsOnLink — the link serves the latest shared version', () => {
   it.each([
     ['nothing generated', [], { shown: null, awaitingShare: null }],
     [

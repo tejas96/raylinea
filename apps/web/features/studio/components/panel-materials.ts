@@ -22,7 +22,7 @@ import {
 import { SLAB_OUTWARD } from './panel-slabs';
 import { castDepthOf } from './sun-shadow-filter';
 
-/** What the panels are drawn with (`T-M05-004`, plan §10): the glass of each look, the marks, and the one shape of each part. */
+/** What the panels are drawn with (plan §10): the glass of each look, the marks, and the one shape of each part. */
 
 /** The mark on a panel that no longer fits lets its glass show through. */
 const CUT_OPACITY = 0.62;
@@ -165,7 +165,7 @@ export function usePanelMaterials(palette: ThemePalette) {
           side: DoubleSide,
         }),
       ],
-      // In the Structure step the panels are glass, so the steel under them shows (`T-M05-005`).
+      // In the Structure step the panels are glass, so the steel under them shows.
       glass: [
         new MeshStandardMaterial({
           map: placed,

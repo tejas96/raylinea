@@ -14,13 +14,13 @@ import type { LinkedLead } from './customer-link.mint.repository';
 import type { CustomerProjectsRegistry } from './customer-link.projects.repository';
 
 /*
- * A deal's links as the company reads them (`F5-26`, `F5-27`, `F5-30`): each with who it is for,
+ * A deal's links as the company reads them: each with who it is for,
  * its state, and the opens attributed to it. A link's address is never read here — it is the key.
  */
 
 /**
  * The lead a member may work links on: one their own lead reads reach, or — once the deal is won —
- * the project they manage (`T-M06-020`: a customer who loses their phone mid-install is served by
+ * the project they manage (a customer who loses their phone mid-install is served by
  * the person they deal with). Anything else answers `null`, as another company's does.
  */
 export async function leadInReach(
@@ -132,7 +132,7 @@ export async function linkById(
   return row === undefined ? null : { link: linkWire(row), leadId: found.leadId };
 }
 
-/** The contacts of the lead's customer — who a new link can be named for (`F5-26`). */
+/** The contacts of the lead's customer — who a new link can be named for. */
 export function contactsOf(tx: DbTransaction, tenantId: string, customerId: string) {
   return tx
     .select({ id: contact.id, name: contact.name })

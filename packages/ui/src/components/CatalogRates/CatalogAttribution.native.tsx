@@ -9,7 +9,7 @@ import { ATTRIBUTION_STACK_BELOW, attributionColumns } from './CatalogRates.attr
 import type { CatalogAttributionProps, CatalogAttributionRow } from './CatalogRates.types';
 
 /**
- * *Why a price is what it is* on the phone (`SCR-M01-15` m15-d): every item the company changed,
+ * *Why a price is what it is* on the phone: every item the company changed,
  * as cards, each field beside the layer that supplied it.
  */
 export function CatalogAttribution(props: CatalogAttributionProps) {

@@ -9,7 +9,7 @@ import { type NumberEntryPick, StudioNumberLine } from './StudioNumberLine';
 const SHOWS = ['panels', 'roof'] as const;
 
 /**
- * The sun on each panel (`T-M05-004`, S34, R32 to R34): the roof wears the sun's colours, the key says what
+ * The sun on each panel: the roof wears the sun's colours, the key says what
  * they stand for, a limit on its slider marks the panels under it, and one yes takes them out: the card asks
  * only then. A reader sees the colours and the key alone.
  */

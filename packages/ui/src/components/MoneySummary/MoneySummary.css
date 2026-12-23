@@ -1,6 +1,6 @@
 /* MoneySummary — WHAT THE FORTY LINES ADD UP TO.
 
-   THIS IS THE EQUATION, NOT A STAT (M06-35 P0 / SCR-M06-05). It survives a page break: the
+   THIS IS THE EQUATION, NOT A STAT. It survives a page break: the
    `data-keep-together` attributes pair with tokens/print.css's `[data-keep-together]{
    break-inside:avoid}` so the equation is never split across two sheets.
 
@@ -104,7 +104,7 @@
   white-space: nowrap;
 }
 
-/* A DISAGREEMENT IS A DEFECT, NOT A DISPLAY DIFFERENCE (SCR-M06-14) — so no price is printed and
+/* A DISAGREEMENT IS A DEFECT, NOT A DISPLAY DIFFERENCE — so no price is printed and
    the sentence names the gap instead of leaving a reader to spot it. */
 .hg-money-summary-defect {
   margin: 0;
@@ -115,7 +115,7 @@
   text-wrap: pretty;
 }
 
-/* A PAYABLE AT OR BELOW ZERO IS SHOWN, WITH A WARNING (M06-35) — the figure, never hidden. */
+/* A PAYABLE AT OR BELOW ZERO IS SHOWN, WITH A WARNING — the figure, never hidden. */
 .hg-money-summary-below-zero {
   margin: 6px 0 0;
   font-size: var(--fs-body-sm);

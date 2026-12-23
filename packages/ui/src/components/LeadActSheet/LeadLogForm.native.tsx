@@ -14,7 +14,7 @@ import { useReportHolds } from './use-form-holds';
 type LogKind = 'call' | 'note';
 
 /**
- * Log activity (`M02-35`, `M02-43`): a call and how it ended with an optional note — no answer
+ * Log activity: a call and how it ended with an optional note — no answer
  * sets one retry inside the calling window — or a note on its own.
  */
 export function LeadLogForm({

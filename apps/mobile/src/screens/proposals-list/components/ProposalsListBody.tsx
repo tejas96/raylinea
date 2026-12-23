@@ -35,7 +35,7 @@ export function ProposalsListBody({
   onNewVersion,
 }: {
   screen: ProposalListScreen;
-  /** The builder, for a new version of a row that is not current (`F8-18`). */
+  /** The builder, for a new version of a row that is not current. */
   onNewVersion: (row: ProposalRow) => void;
 }) {
   const title = useRef<FocusHandle>(null);

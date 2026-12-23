@@ -1,4 +1,4 @@
-/* The number step's task column (`SCR-M01-01` `m-normal`, `d-normal`): the form, the Google rows
+/* The number step's task column: the form, the Google rows
    and the road. The frame, the title block and the column's place are `DoorFrame`'s. Every value a
    token var(). */
 
@@ -8,7 +8,7 @@
   gap: var(--sp-5);
 }
 
-/* The "or" and Continue with Google: sp-5 above (the form's gap), sp-3 between (`SCR-M01-01`). */
+/* The "or" and Continue with Google: sp-5 above (the form's gap), sp-3 between. */
 .hg-door-number-google {
   display: flex;
   flex-direction: column;

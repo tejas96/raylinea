@@ -18,7 +18,7 @@ const FACTS: FocusFacts = {
 };
 const partsOf = (facts: Partial<FocusFacts>) => focusOf({ ...FACTS, ...facts });
 
-describe('LiDAR keeps only what it needs (T-M05-002g, board frames 5 and 16)', () => {
+describe('LiDAR keeps only what it needs (board frames 5 and 16)', () => {
   const lidar = {
     stepSwitcher: 'hidden',
     pictureChip: 'hidden',
@@ -82,8 +82,8 @@ describe('LiDAR keeps only what it needs (T-M05-002g, board frames 5 and 16)', (
   });
 });
 
-describe('the 3D view’s head (T-M05-002g)', () => {
-  it('the 3D head keeps the save mark and the compass alone, whatever the job (T-M05-002g)', () => {
+describe('the 3D view’s head', () => {
+  it('the 3D head keeps the save mark and the compass alone, whatever the job', () => {
     for (const job of FOCUS_JOBS) {
       const parts = partsOf({ job, view: '3d' });
       expect([parts.pictureChip, parts.stepSwitcher, parts.compass]).toEqual([

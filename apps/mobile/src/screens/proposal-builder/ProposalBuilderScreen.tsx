@@ -36,7 +36,7 @@ import { styles } from './styles';
 type Props = StaticScreenProps<{ proposalId: string; step?: string }>;
 
 /**
- * The proposal builder on the phone (`SCR-M06-02`…`SCR-M06-13`): a focus screen — it stands alone,
+ * The proposal builder on the phone: a focus screen — it stands alone,
  * with no shell and no pill, as search does. What it draws is `ProposalBuilderView`'s over
  * `useProposalBuilderScreen` and `proposalBuilderViewSaid`, the web's too. The phone's own parts
  * are the safe areas, the width a page is drawn at, the catalog's sheets and the moves.

@@ -26,7 +26,7 @@ import {
 import { blockersOver, boxOf, gridOf, inBox } from './site-support';
 
 /**
- * The sun bar, the sun chart and sunlight (`T-M05-002`, part g): the day chips for each half of
+ * The sun bar, the sun chart and sunlight: the day chips for each half of
  * the globe, the day on the site's own clock, the skyline the height map and the far hills make,
  * the shade it casts, and the share of the year's sun a spot keeps.
  */

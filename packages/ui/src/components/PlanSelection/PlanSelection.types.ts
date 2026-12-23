@@ -16,9 +16,9 @@ import type { PlanSelectionWords } from './PlanSelection.words';
 export type { PlanSelectionWords } from './PlanSelection.words';
 
 /**
- * The plans (`SCR-M12-03`) as both halves draw them (Law 7): `Your plan`, the cycle chips, the
+ * The plans as both halves draw them (Law 7): `Your plan`, the cycle chips, the
  * plans as cards with Enterprise beside them, the act, the source line and the comparison; the
- * review is `PlanReview`. Every figure arrives formatted from the server's numbers (`F4-04`).
+ * review is `PlanReview`. Every figure arrives formatted from the server's numbers.
  */
 
 /** `Your plan`: the state as its one chip, the pairs, and its one ask on a live row. */
@@ -42,7 +42,7 @@ export interface PlanCardView {
   readonly lines: readonly PlanCardLine[];
 }
 
-/** Enterprise: sold, never bought (`M12-55`) — a row at 375, the fourth card at 1536. */
+/** Enterprise: sold, never bought — a row at 375, the fourth card at 1536. */
 export interface PlanEnterpriseView {
   readonly name: TranslatedText;
   readonly chip: TranslatedText | null;
@@ -71,7 +71,7 @@ export interface PlanPickView {
   /** `Review change`, off with its reason until a plan that changes something is picked. */
   readonly reason: TranslatedText | null;
   readonly source: TranslatedText | null;
-  /** `Prices exclude GST`, once the platform is registered for the scheme (`F1-29`). */
+  /** `Prices exclude GST`, once the platform is registered for the scheme. */
   readonly sourceNote: TranslatedText | null;
 }
 
@@ -95,7 +95,7 @@ export interface PlanCompareView {
   readonly sets: readonly PlanChoice<PlanSet>[];
   readonly set: PlanSet;
   /**
-   * The first plan's chip strip on a trial, which holds no plan (`M12-52`): the pair is two plans
+   * The first plan's chip strip on a trial, which holds no plan: the pair is two plans
    * as the pricing page pairs them, neither marked the reader's own. Empty on a paid plan.
    */
   readonly plans: readonly PlanChoice<Tier>[];
@@ -139,7 +139,7 @@ export type PlanReviewSection =
       readonly source: TranslatedText | null;
     }
   | {
-      /** The downgrade's one tinted block, first (`M12-49`). */
+      /** The downgrade's one tinted block, first. */
       readonly kind: 'blocked';
       readonly key: string;
       readonly title: TranslatedText;
@@ -173,7 +173,7 @@ export interface PlanReviewView {
   /** Why the act did not land, said in the sheet where it was pressed. */
   readonly failure: TranslatedText | null;
   readonly sections: readonly PlanReviewSection[];
-  /** The ONE act and its ONE line; none while no preview stands (`M12-49`: no confirm without it). */
+  /** The ONE act and its ONE line; none while no preview stands (no confirm without it). */
   readonly act: { readonly label: TranslatedText; readonly line: TranslatedText | null } | null;
 }
 
@@ -188,7 +188,7 @@ export interface PlanSelectionView {
   readonly failure: PlanFailureView | null;
   readonly held: PlanHeldView | null;
   readonly plans: PlanPickView | PlanReadOnlyView | null;
-  /** Whose act it is, for a person who is not the Owner (`M12-56`). */
+  /** Whose act it is, for a person who is not the Owner. */
   readonly scope: TranslatedText | null;
   readonly compare: PlanCompareView | null;
   readonly review: PlanReviewView | null;

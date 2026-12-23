@@ -28,7 +28,7 @@ import { type SteelBoxes, useSteelSeen, wallsSeeThrough } from './steel-see-thro
 import { castDepthOf } from './sun-shadow-filter';
 
 /**
- * The roofs' meshes in what each wears (`T-M05-002`, part e, roof looks): plaster walls and the
+ * The roofs' meshes in what each wears (part e, roof looks): plaster walls and the
  * photo's undersides, the photo on the tops the sky sees, a sawtooth's glass, and each material
  * look in its colour with its pattern, relief and gloss. A look's maps load the first time it is
  * drawn; until then it shows its plain colour, so a roof is never blank.

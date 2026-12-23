@@ -37,7 +37,7 @@ import {
 } from './support';
 
 /**
- * A price-book publish (`M01-48`, AC-1, AC-3, AC-5, AC-9 – AC-11), against REAL state: a publish
+ * A price-book publish, against REAL state: a publish
  * writes a new immutable version and leaves every earlier one byte-identical; the newest is the one
  * in force; two publishes held on the lock both land in server order; Finance reads and never
  * publishes; a refused body writes nothing; each publish records one audit entry; a retried

@@ -25,7 +25,7 @@ import { type TenantRow, tenantColumns } from './tenant.admin.repository';
 import { type MemberRow, memberQuery, withRoles } from './tenant.members.repository';
 
 /**
- * How a guarded transition ended (`F2-19`, `F2-20`): the row as it now stands, or the one reason
+ * How a guarded transition ended: the row as it now stands, or the one reason
  * it was refused — no such person in this company, a person who is not active, a change that
  * would leave the company without its last EPC Owner, or an owner taking away their own admin rights.
  */
@@ -33,12 +33,12 @@ export type TransitionOutcome =
   | { readonly outcome: 'done'; readonly member: MemberRow }
   | { readonly outcome: 'not-found' | 'not-active' | Refusal };
 
-/** The F2-19 guards a change can meet; each is recorded as a blocked attempt (`F2-22`). */
+/** The guards a change can meet; each is recorded as a blocked attempt. */
 type Refusal = 'last-owner' | 'own-admin';
 
 /**
  * What the change did, and the old → new the log records for it — written whether it landed or was
- * refused. A change to what is already held changed nothing, and nothing records it (`F4-07`).
+ * refused. A change to what is already held changed nothing, and nothing records it.
  */
 type ChangeOutcome =
   | { readonly outcome: 'done' | Refusal; readonly changePayload: AuditChangePayload | null }
@@ -84,8 +84,8 @@ export class TenantRepository {
   }
 
   /**
-   * Replaces the presets one person holds — the whole set, old → new (`M01-20`) — provided the
-   * company still keeps control afterwards (`F2-19`).
+   * Replaces the presets one person holds — the whole set, old → new — provided the
+   * company still keeps control afterwards.
    */
   async assignRoles(
     tenantId: string,
@@ -127,7 +127,7 @@ export class TenantRepository {
           .update(tenantMembership)
           .set({
             authorizationVersion: nextAuthorizationVersion(),
-            // The credit line's person (`SCR-M01-10` ruling 15), in the same write as the roles.
+            // The credit line's person, in the same write as the roles.
             rolesSetByUserId: act.actorUserId,
           })
           .where(
@@ -139,9 +139,9 @@ export class TenantRepository {
   }
 
   /**
-   * Ends a person's access — deactivated, never deleted (`F2-20`) — under the same guard. A person
+   * Ends a person's access — deactivated, never deleted — under the same guard. A person
    * already deactivated is the same act repeated — a retry — and answers the member, writing
-   * nothing and recording nothing (`F4-07`).
+   * nothing and recording nothing.
    */
   async deactivate(tenantId: string, membershipId: string, act: Act): Promise<TransitionOutcome> {
     return this.transition(
@@ -182,7 +182,7 @@ export class TenantRepository {
       tx: TenantScopedDb,
       othersHold: readonly RolePreset[],
       subjectHolds: readonly RolePreset[],
-      /** The subject is the actor: their own admin rights are guarded too (`F2-19`). */
+      /** The subject is the actor: their own admin rights are guarded too. */
       isSelf: boolean,
     ) => Promise<ChangeOutcome>,
   ): Promise<TransitionOutcome> {
@@ -202,7 +202,7 @@ export class TenantRepository {
         .from(tenantMembership)
         .where(subjectWhere)
         .limit(1);
-      // Neither refusal is one of F2-22's blocked attempts — that list names the last-Owner and
+      // Neither refusal is one of the blocked attempts — that list names the last-Owner and
       // last-Manage-team guards — and there is no subject in this company to record either under.
       if (!subject) return { outcome: 'not-found' };
       if (subject.status === settledAs) return { outcome: 'done', member: await memberAt() };
@@ -224,7 +224,7 @@ export class TenantRepository {
         subject.userId === act.actorUserId,
       );
       if (result.outcome === 'unchanged') return { outcome: 'done', member: await memberAt() };
-      // Written with the change that caused it and inside the same transaction (`F2-22`): they
+      // Written with the change that caused it and inside the same transaction: they
       // commit together, and a refusal — which wrote nothing else — still commits its record.
       await recordAuditEntry(tx, {
         tenantId,
@@ -245,7 +245,7 @@ export class TenantRepository {
 
 /**
  * Every change to what a person may do moves the version on, so a token minted before it is
- * refused at its next request (`admit`, `F2-17`) — compared, never trusted for its remaining life.
+ * refused at its next request (`admit`) — compared, never trusted for its remaining life.
  */
 function nextAuthorizationVersion() {
   return sql`${tenantMembership.authorizationVersion} + 1`;

@@ -32,8 +32,8 @@ export interface OtpInputProps {
   words: OtpInputWords;
   disabled?: boolean;
   /**
-   * Shows a code it will not take: not editable, on the normal ground, never greyed
-   * (`SCR-M01-01`). `disabled` is for a field with nothing to take.
+   * Shows a code it will not take: not editable, on the normal ground, never greyed.
+   * `disabled` is for a field with nothing to take.
    */
   readOnly?: boolean;
   /** A request is running with this code: read-only for its length, and announced as busy. */

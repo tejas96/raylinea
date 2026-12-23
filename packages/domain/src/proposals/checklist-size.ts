@@ -4,7 +4,7 @@ import type { GenerateWarning, SkippedCheck } from './checklist-findings';
 import type { ComponentLine, ProposalDealFacts, ProposalFieldSet } from './field-set';
 
 /**
- * The size checks (`M06-23`, owner ruling 2026-11-13): the panels against the system size, the
+ * The size checks (owner ruling 2026-11-13): the panels against the system size, the
  * panels against the inverter, the system against the sanctioned load, the inverter's phases
  * against the supply. Each WARNS with both figures and never blocks; each runs per brand where a
  * section lists two or three; and one whose input is unknown says it was skipped and why.

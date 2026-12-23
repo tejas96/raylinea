@@ -35,7 +35,7 @@ export function DateSetRow({
         {entry.name === undefined ? null : (
           <span className="hg-date-set-row-name">{entry.name}</span>
         )}
-        {/* ORIGIN AS PERSISTENT CONTENT — never a tone and never a tooltip (`F8-07`). It is the
+        {/* ORIGIN AS PERSISTENT CONTENT — never a tone and never a tooltip. It is the
             same which-layer-supplied-this the rates panel renders, so it is the same component:
             `inherited` · "India market pack" against `own` · "Added by you". */}
         <ValueSource {...row.origin} />

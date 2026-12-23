@@ -62,7 +62,7 @@ const overage = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('ceiling') }),
 ]);
 
-/** `pack.price-book` as a row stores it, validated whole and re-minted (`T-FCORE-017`). */
+/** `pack.price-book` as a row stores it, validated whole and re-minted. */
 export const PRICE_BOOK_PACK_SCHEMA: z.ZodType<PriceBookPack, z.ZodTypeDef, unknown> = z.object({
   tiers: z.object({
     starter: bookRow,

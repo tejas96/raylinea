@@ -21,12 +21,12 @@ export class ChargeRefused extends Error {
 }
 
 /**
- * Charge truth (`M12-09`): the one path every charge fact takes — the gateway's webhook and its
+ * Charge truth: the one path every charge fact takes — the gateway's webhook and its
  * reconcile poll alike, so a payment has one writer. A successful charge records its payment and
  * grows the window in one transaction; no late, repeated or older fact moves a subscription back.
  * The charge that pays for a trial's checkout also makes that checkout's plan the row's own, in
- * the same transaction (`M12-54`), and rewrites the company's limits there too (`M12-16`). Every
- * recorded payment issues its invoice there as well (`M12-44`). What each fact does is domain's
+ * the same transaction, and rewrites the company's limits there too. Every
+ * recorded payment issues its invoice there as well. What each fact does is domain's
  * (`commerce/charges.ts`).
  */
 @Injectable()
@@ -70,7 +70,7 @@ export class ChargeService {
       return this.recordUpgradePaid(charge, on.page, on.subscriptionId, now);
     const cycle = on.conversion?.cycle ?? on.cycle;
     // A renewal buys one cycle from the end of the period before it, never from the payment, so a
-    // company that pays early loses no day (`M12-09`).
+    // company that pays early loses no day.
     const paysThrough =
       on.renewal?.paysThrough ??
       charge.paysThrough ??
@@ -105,9 +105,9 @@ export class ChargeService {
   }
 
   /**
-   * An upgrade's part-cycle page paid (`M12-48`): the row moves to the plan it paid toward in one
+   * An upgrade's part-cycle page paid: the row moves to the plan it paid toward in one
    * transaction; then the old mandate is told to end at its cycle, so it never debits the old
-   * amount again (`M12-57`). A gateway that does not confirm it is alerted.
+   * amount again. A gateway that does not confirm it is alerted.
    */
   private async recordUpgradePaid(
     charge: GatewayCharge,
@@ -188,7 +188,7 @@ export class ChargeService {
   }
 
   /**
-   * A reactivated company holds one live mandate (`M12-08`): the dead row's own is cancelled now,
+   * A reactivated company holds one live mandate: the dead row's own is cancelled now,
    * so a retry at the gateway can never collect on it. A gateway that does not confirm it is
    * alerted; the new row is already live either way.
    */
@@ -234,8 +234,8 @@ export class ChargeService {
     if (charge.amount <= 0) {
       throw new ChargeRefused(`a charge collects an amount above zero, not ${charge.amount}`);
     }
-    // The pack is read before the transaction opens, so the limits rewrite (`M12-16`) and the
-    // invoice issues (`M12-44`) inside it.
+    // The pack is read before the transaction opens, so the limits rewrite and the
+    // invoice issues inside it.
     const marketCode = await this.charges.marketOf(charge.subscriptionId);
     if (marketCode === null) throw new ChargeRefused(`no subscription ${charge.subscriptionId}`);
     const pack = await this.markets.currentPackOf(marketCode);
@@ -302,7 +302,7 @@ export class ChargeService {
   }
 
   /**
-   * A renewal link unpaid at its due moment (`M12-05`): its invoice fails and the row moves as a
+   * A renewal link unpaid at its due moment: its invoice fails and the row moves as a
    * failed charge moves it. `moved`: the row is now past due. `stale`: the invoice failed and the
    * row stays where it was. `settled`: the invoice was paid or failed already.
    */

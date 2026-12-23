@@ -13,8 +13,8 @@ import type { WiringMarksHandle } from './wiring-marks-handle';
 
 /**
  * The Panels step as the scene takes it: what it draws, and what the marks round a row say and do; the
- * steel under the panels (`T-M05-005`), which turns them to glass in its own step; and the wiring that
- * joins them (`T-M05-006`).
+ * steel under the panels, which turns them to glass in its own step; and the wiring that
+ * joins them.
  */
 export interface PanelsInScene {
   readonly drawn: PanelsDrawn;

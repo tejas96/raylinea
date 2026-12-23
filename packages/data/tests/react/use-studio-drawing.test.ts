@@ -9,7 +9,7 @@ import { stored } from './studio-document-origin';
 import { aDesign, designId, mountedOver, origin } from './studio-origin';
 
 /**
- * Stopping a drawing and deleting a roof, through the real client (`T-M05-002`, part b): a stop
+ * Stopping a drawing and deleting a roof, through the real client: a stop
  * saves nothing and one Undo takes the corners up again; a roof deleted is one save, and Undo
  * brings it back as another.
  */

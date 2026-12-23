@@ -11,7 +11,7 @@ interface WebCountBadgeProps extends CountBadgeProps {
 
 /**
  * The unread count. A NUMERAL, not a red dot: a dot is the mark with the word removed — it can't
- * match the list it stands for, and it fails `F7-12` on the surface every other screen copies.
+ * match the list it stands for, and it fails the rule on the surface every other screen copies.
  * Renders nothing at zero; over `max` it reads "99+".
  *
  * TWO OBLIGATIONS THE FIRST VERSION BROKE. A numeral is WORDS, so it takes a `-text` colour on a
@@ -23,7 +23,7 @@ interface WebCountBadgeProps extends CountBadgeProps {
  *
  * A shell counter carries NO PROVENANCE TIER, and that is stated rather than missing: it is a
  * wayfinder, not a reported figure. What it owes instead is that its number match the list it
- * opens, which is why `count` is read from the record (`F6-17`) and never from push state.
+ * opens, which is why `count` is read from the record and never from push state.
  */
 export function CountBadge({
   count,

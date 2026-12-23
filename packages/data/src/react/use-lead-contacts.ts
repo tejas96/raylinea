@@ -28,7 +28,7 @@ export interface LeadContactSave {
 }
 
 /**
- * The customer's contacts and calling facts on the lead (`M02-34`, `M02-37`): add and edit a
+ * The customer's contacts and calling facts on the lead: add and edit a
  * contact — a number someone else holds comes back with that record's facts, pointing to Merge —
  * name the one primary, add a role label of the company's own, and switch do-not-call or the
  * preferred language. A save that came back undone says so in the card or the sheet.

@@ -33,7 +33,7 @@ function RowFace({ row }: { row: ForecastRow }) {
 }
 
 /**
- * The forecast on the phone (`M13-03`, `T-M13-007`): the expected figure with its tier, the count
+ * The forecast on the phone: the expected figure with its tier, the count
  * behind it, one bar split by stage and a row per stage. Expected, never promised, never added to
  * won. An api built before proposals sends no forecast: the card is then the honest gap.
  */

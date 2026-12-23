@@ -11,8 +11,8 @@ import type { ThemeColor } from '../../primitives/Color/colors';
 import type { SurfaceRead } from '../UnavailableNote';
 
 /**
- * A tier: one of `contracts`' four (`F8-02`), or `'unmarked'` — which renders nothing and records
- * that the absence is deliberate. Closed, as `components/Provenance`'s is (`F8-03`).
+ * A tier: one of `contracts`' four, or `'unmarked'` — which renders nothing and records
+ * that the absence is deliberate. Closed, as `components/Provenance`'s is.
  *
  * Declared here rather than imported: a chart draws its own provenance line (`ChartProvenance`).
  */
@@ -26,13 +26,13 @@ interface ProvenanceProps {
    * a derived figure from a stale version is still derived, and still must not read as final.
    */
   standing?: ProvenanceStanding;
-  /** Whether the figure is still current (`F8-18`), as `QualifiedAmount` carries it. */
+  /** Whether the figure is still current, as `QualifiedAmount` carries it. */
   freshness?: Freshness | null;
-  /** The energy data the figure was computed from (`F8-08`), as `QualifiedAmount` carries it. */
+  /** The energy data the figure was computed from, as `QualifiedAmount` carries it. */
   energySource?: EnergySource | null;
-  /** Any word a caller needs beside the tier (`F8-03`). */
+  /** Any word a caller needs beside the tier. */
   source?: TranslatedText;
-  /** The assumptions a multi-year figure rides on (F8-23 / F5-37). */
+  /** The assumptions a multi-year figure rides on. */
   projection?: TranslatedText;
   note?: TranslatedText;
   /** 12 (default) or 13. Never below 12 — the type floor. */
@@ -75,19 +75,19 @@ export interface ChartFrameProps {
   /**
    * Headline figure above the plot. **Format it through the market pack**, not with a baked-in
    * rupee string: `const mkt = useFormat()` → `value={mkt.money(12400000)}`. A literal
-   * `"₹1,24,00,000"` is an India-only chart (`F1` / `F3-20`).
+   * `"₹1,24,00,000"` is an India-only chart.
    */
   value?: ReactNode;
   /**
-   * Provenance for the numbers in this chart — a **visible word** under the value (F8-07), never
-   * a dot alone. Required on anything user-facing (F8-01). Takes a bare tier or a full spec.
+   * Provenance for the numbers in this chart — a **visible word** under the value, never
+   * a dot alone. Required on anything user-facing. Takes a bare tier or a full spec.
    */
   provenance?: ProvenanceProps | ProvenanceTierSpec;
   /** How far the figure can be relied on as final. See `Provenance`. */
   standing?: ProvenanceStanding;
-  /** What data it came from — "Real · PVGIS (SARAH3)" (M05-54). Kept separate from the tier. */
+  /** What data it came from — "Real · PVGIS (SARAH3)". Kept separate from the tier. */
   source?: TranslatedText;
-  /** Assumptions a multi-year figure rides on (F8-23 / F5-37). */
+  /** Assumptions a multi-year figure rides on. */
   projection?: TranslatedText;
   note?: TranslatedText;
   legend?: ReactNode;
@@ -136,7 +136,7 @@ export interface BarChartProps extends Omit<ChartFrameProps, 'children' | 'insuf
    * market pack's `number` (`useFormat().number` — the India pack outside a provider). Pass it
    * only when this chart's figures need something the pack does not say: money (`mkt.money`), a
    * unit (`n => n+" kWh"`), a percentage. Never to hardcode a currency — that is what the pack is
-   * for (`F1` / `F3-20`).
+   * for.
    */
   format?: (n: number) => string;
   /** Below this many values the chart refuses to draw. Default 1. */

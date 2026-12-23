@@ -21,7 +21,7 @@ import {
 import { entriesOf, publishIndiaPack, settingsServicesOf } from './support';
 
 /**
- * The payment-term templates against REAL state (`M01-54`): a save whose lines do not total
+ * The payment-term templates against REAL state: a save whose lines do not total
  * 100.00 is refused naming the remainder and writes nothing; the one default moves and is never
  * archived; an archived template is history. The verdict itself is proven pure in
  * `packages/domain/tests/commerce/tranche-allocation.test.ts`.
@@ -236,7 +236,7 @@ describe.skipIf(skip)('the payment-term templates, against a migrated database',
     ).rejects.toThrow('That template is not this company’s.');
   });
 
-  it('refuses a retry key another person sent, and never reads another company’s record by it (F4-07)', async () => {
+  it('refuses a retry key another person sent, and never reads another company’s record by it', async () => {
     const headers = { [IDEMPOTENCY_KEY_HEADER]: randomUUID() };
     const body = { name: 'Keyed', lines: [line('All', '100.00')] };
     const made = await templates.createTrancheTemplate(here.tenantId, body, headers, by());

@@ -20,7 +20,7 @@ export interface InboxTeachingWords {
 }
 
 /**
- * **The empty inbox teaches** (`M02-25`): with nothing waiting it says what will appear here and
+ * **The empty inbox teaches**: with nothing waiting it says what will appear here and
  * the ways a lead arrives — quick add, an import, a referral — with *Add a lead* first. The first
  * door out of onboarding lands on it.
  */

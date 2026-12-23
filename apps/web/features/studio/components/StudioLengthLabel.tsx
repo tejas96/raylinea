@@ -3,7 +3,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import { Pressable, ShellGlyph } from '@raylinea/ui';
 
 /**
- * A length's label on the model (`T-M05-002`, part b): "~" and no outline from the picture, a
+ * A length's label on the model: "~" and no outline from the picture, a
  * white outline when typed, a green one and a tick when measured on site. With a way to open it, a tap opens the length box.
  */
 export function StudioLengthLabel({

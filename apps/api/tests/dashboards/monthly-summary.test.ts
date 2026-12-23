@@ -16,7 +16,7 @@ import { skipWithoutDatabase } from '../support/fixture';
 import { aDealSoldBy, aLeadOf, firstOfNextMonth, loseLead, thisMonth } from './support';
 
 /**
- * The owner's monthly summary (`M13-21`), driven for one company on an injected clock: written once
+ * The owner's monthly summary, driven for one company on an injected clock: written once
  * on the first of the month at or after 09:00 on the company's clock, of the month just ended, to
  * whoever reads the company's reports company-wide — never to a team-scoped manager.
  */

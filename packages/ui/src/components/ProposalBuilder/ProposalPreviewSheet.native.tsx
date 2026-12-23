@@ -4,7 +4,7 @@ import { Text } from '../../primitives/Text/Text.native';
 import { EditorSurface } from '../EditorSurface/EditorSurface.native';
 import type { ProposalPreviewSheetProps } from './ProposalBuilder.types';
 
-/** The page the customer gets, over the step that feeds it (`T-M06-015`): one renderer, so it cannot differ. */
+/** The page the customer gets, over the step that feeds it: one renderer, so it cannot differ. */
 export function ProposalPreviewSheet(props: ProposalPreviewSheetProps) {
   return (
     <EditorSurface

@@ -25,7 +25,7 @@ interface LimitSpec {
 /**
  * `What changes` (decision 6): each limit that differs as `from → to`, then the ones that do not
  * on ONE line — `Unchanged · Active projects · Users`. Users are unlimited on every plan, so they
- * are always unchanged (`BM-41`).
+ * are always unchanged.
  */
 export function changeRowsOf(
   words: PlanSelectionWords,
@@ -114,7 +114,7 @@ function cycleName(words: PlanSelectionWords, cycle: 'monthly' | 'yearly'): stri
   return cycle === 'yearly' ? words.yearly : words.monthly;
 }
 
-/** One thing the lower plan blocks: what is used now against its limit (`M12-49`). */
+/** One thing the lower plan blocks: what is used now against its limit. */
 export function blockRowOf(
   { words, format }: Pick<PlanSelectionInput, 'words' | 'format'>,
   block: NonNullable<PlanChangePreview['blocks']>[number],

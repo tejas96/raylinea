@@ -26,8 +26,8 @@ interface NativeUsageMeterProps extends UsageMeterProps {
 }
 
 /**
- * A billing meter for `SCR-M12-04` Usage — the same numbers the product enforces and bills from,
- * with no smoothing (`BM-27`).
+ * A billing meter for the Usage screen — the same numbers the product enforces and bills from,
+ * with no smoothing.
  *
  * THREE RULES RUN BEFORE ANY BILLING LOGIC: no figure without a resolved value, no denominator
  * without a rate, and an error shows no numbers — with `error` and `unavailable` tested BEFORE the
@@ -110,7 +110,7 @@ export function UsageMeter({
     );
   }
 
-  /* Period, tier and bundle are the three things BM-27 requires beside the number. */
+  /* Period, tier and bundle are the three things the rule requires beside the number. */
   const prov = (
     <Provenance tier={provenance} standing={standing} source={period} note={bundleName} size={12} />
   );

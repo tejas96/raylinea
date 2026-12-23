@@ -26,7 +26,7 @@ import { aKey } from '../client/creation-key';
 import type { ObjectPicked } from './objects-screen-view';
 
 /**
- * The Objects step's pure builders (`T-M05-003`): what the 3D view draws, what is picked, what the
+ * The Objects step's pure builders: what the 3D view draws, what is picked, what the
  * foot says, and what a tap meets. `use-objects-step.ts` calls them each render.
  */
 

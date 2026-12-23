@@ -23,9 +23,9 @@ import { resolvedColour, resolvedLength } from '../support/token';
 import { AssignRolesAsHeld } from './AssignRoles.story';
 
 /**
- * Assign Roles (`SCR-M01-13`): the sheet at 375 and the 560 side panel at 1536 — the head with the
+ * Assign Roles: the sheet at 375 and the 560 side panel at 1536 — the head with the
  * status and the phone, *Presets*, the twelve rows, the grant card and *Save roles*. Ticks change
- * the sentence before any save (`M01-20`); the sole EPC Owner and your own EPC Owner cannot be
+ * the sentence before any save; the sole EPC Owner and your own EPC Owner cannot be
  * cleared. The words are the catalog's in each language.
  */
 const READERS = {
@@ -246,7 +246,7 @@ for (const [width, height, form] of [
   });
 }
 
-test('a removal asks over the editor, which Escape and the backdrop leave alone (AC-28)', async ({
+test('a removal asks over the editor, which Escape and the backdrop leave alone', async ({
   mount,
   page,
 }) => {

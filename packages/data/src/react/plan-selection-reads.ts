@@ -21,7 +21,7 @@ function present<T, U>(read: Read<T | null>, map: (value: T) => U): Read<U> {
 
 /**
  * The plans' two reads (decision 10): `Your plan` from Billing's own reads — the Owner's home,
- * anyone else's standing and whose act it is (`M12-56`) — and the market's public price list.
+ * anyone else's standing and whose act it is — and the market's public price list.
  */
 export function usePlanReads(tenantId: string, owner: boolean) {
   const repositories = useRepositories();
@@ -62,7 +62,7 @@ function heldOf(plan: Read<BillingFacts>): BillingStanding | null {
 
 /**
  * The comparison's choices (decision 4): open or shut, the two plans and the set it shows. A paid
- * plan is compared against ONE other; a trial holds no plan (`M12-52`), so it pairs two plans as
+ * plan is compared against ONE other; a trial holds no plan, so it pairs two plans as
  * the pricing page does — both chosen, neither the reader's own.
  */
 export function usePlanCompare(book: Read<PublicPricingRead>, heldTier: Tier | null) {

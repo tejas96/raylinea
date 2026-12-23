@@ -6,7 +6,7 @@ import { clearGroundOf, clearOf, roofsOnSharp } from './picture-ground-room';
 import type { ClearGround } from './StudioCameraRig';
 
 /**
- * The scene's pictures (`T-M05-002`): the sky picture stretched about the pin by the first true
+ * The scene's pictures: the sky picture stretched about the pin by the first true
  * length, the straight-down picture moved by the line-up, the one picture the roof tops wear, the
  * camera's room on it, and its sharpness.
  */

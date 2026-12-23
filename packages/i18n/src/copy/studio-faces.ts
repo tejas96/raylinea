@@ -6,7 +6,7 @@ import { compassWord } from './studio-sheet';
 type T = Translator['t'];
 
 /**
- * An Any-shape roof's faces drawn by hand (`T-M05-002`, part e, E082, board 5.10): the pill's
+ * An Any-shape roof's faces drawn by hand: the pill's
  * name for the face being drawn, why a face may not close, the line once the roof stands in its
  * faces, the roof's Faces row, and one face's own sheet.
  */

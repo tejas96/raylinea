@@ -8,7 +8,7 @@ import { useRef } from 'react';
 import { projectEarlyProofPath, projectPath } from '../shell';
 
 /**
- * The Projects board on the web (`SCR-M08-01`). Who uses it: the project manager and the owner,
+ * The Projects board on the web. Who uses it: the project manager and the owner,
  * at a desk between calls or on a phone's browser — they came to see what needs them and do it in
  * one tap, and to see where every job stands. What is read, searched, filtered and counted is
  * `useProjectBoardScreen`'s, the phone's too; the web's own parts are the router and the page.

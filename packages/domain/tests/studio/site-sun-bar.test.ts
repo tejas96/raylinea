@@ -5,7 +5,7 @@ import { compassPointOf, sunBarViewOf } from '../../src/studio/site-sun-bar';
 import { sunPickDay, sunPickOpened, sunPickSlid } from '../../src/studio/site-sun-pick';
 
 /**
- * The sun bar (`T-M05-002`, part g, board G8–G13): the day chips for each half of the globe, the
+ * The sun bar: the day chips for each half of the globe, the
  * day line on the site's own clock, the polar night, and play.
  */
 

@@ -9,7 +9,7 @@ import { tabRoute } from '../shell/doors';
 import { useOpenTab } from '../shell/use-open-tab';
 
 /**
- * The page behind `More` on the pill (`SCR-SHELL-01`, *More: the settings list*): the settings
+ * The page behind `More` on the pill (*More: the settings list*): the settings
  * screens the signed-in person's presets open, as one `SettingsList` inside the shell's page,
  * `More` in view — first the work lists the pill has no slot for, each opening its own list. What it lists is `useSettingsScreen()`'s, the web's too, and the words are
  * i18n's; this draws and routes.

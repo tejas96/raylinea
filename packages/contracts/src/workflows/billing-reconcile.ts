@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { defineWorkflow, type WorkflowResult } from './registry';
 
 /**
- * The 6-hour reconcile (`M12-09`, `M12-43`): a Temporal Schedule runs this workflow, and it asks
+ * The 6-hour reconcile: a Temporal Schedule runs this workflow, and it asks
  * the gateway for the charges on every subscription and open checkout that can still take one,
  * page by page, handing each to the one charge path. A charge the path had not recorded is drift
  * it repaired, and each raises an internal alert — reconciliation is supposed to be boring.

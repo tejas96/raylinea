@@ -88,7 +88,7 @@ test('postponed opens on a month: each chip names the day it comes back, and the
   await expect(send).toBeDisabled();
   // The field the chip opens says what the day is, not the chip's own words again.
   await expect(sheet.getByText(words.dayLabel, { exact: true })).toBeVisible();
-  // The sleeping send says what it still needs (`F7-23`).
+  // The sleeping send says what it still needs.
   await expect(send).toHaveAccessibleDescription(sheetWords.fields.needs(words.dayLabel));
   await spans.getByRole('radio', { name: words.span.month }).click();
   await send.click();

@@ -1,5 +1,5 @@
 /**
- * The Proposal template page's chosen words (`SCR-M01-19`), against the real catalogs: the standing
+ * The Proposal template page's chosen words, against the real catalogs: the standing
  * line by what is known of the last save, every section's name and line, the counted words and each
  * field's refusal. Every Hindi and Marathi line is a draft for the native review.
  */

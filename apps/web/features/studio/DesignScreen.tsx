@@ -104,16 +104,16 @@ import './studio-road-size.css';
 import './studio-road-sun.css';
 
 /**
- * One design's own page (`SCR-M05-02`): the studio (`T-M05-002a`). It opens on the site in the flat
+ * One design's own page: the studio. It opens on the site in the flat
  * top view on its picture, with the pin; a design whose site has no place yet asks for Site details first.
  * Inside the phone app's web view the way back hands the person back to the phone.
  */
 export function DesignScreen(props: {
   designId: string;
-  /** The Proposals page opened it: the way back returns there (`T-M05-001b`). */
+  /** The Proposals page opened it: the way back returns there. */
   fromProposals?: boolean;
 }) {
-  // Each drawn roof is read on the height map in a Web Worker (`T-M05-002`, part g). Keyed by the
+  // Each drawn roof is read on the height map in a Web Worker. Keyed by the
   // design: another design opened in place starts with none of this one's state.
   return (
     <SiteReaderProvider value={workerSiteReaders}>

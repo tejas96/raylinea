@@ -15,7 +15,7 @@ import {
 import { type KeyboardEvent, type Ref, useEffect, useRef, useState } from 'react';
 import { ShapeLine, SheetSwitches, StandsLine, TurnLine, TypeLine } from './StudioObjectSheetRows';
 
-/** Slider or box, as the person picked last (`T-M05-002` *Values*), and how to change it. */
+/** Slider or box, as the person picked last, and how to change it. */
 export interface Entry {
   readonly entry: NumberEntry;
   readonly choose: (entry: NumberEntry) => void;
@@ -23,8 +23,7 @@ export interface Entry {
 
 /**
  * One number's row, as a roof's number row is: its name, its value and the small switch that turns
- * its slider into a box to type, and back; under them the slider, always shown, with − and +
- * (`T-M05-002` *Values*).
+ * its slider into a box to type, and back; under them the slider, always shown, with − and +.
  */
 function NumberLine({
   label,
@@ -113,7 +112,7 @@ function NumberLine({
 }
 
 /**
- * The picked thing's sheet (`T-M05-003`; owner 2026-12-05: the POC's sheets, every number in
+ * The picked thing's sheet (owner 2026-12-05: the POC's sheets, every number in
  * sight): the roof's sheet — at the foot on every screen, sliding up, at most 40 % of the screen
  * high, its rows scrolling inside. As in the POC the bar opens it as Size — a tank's Stands on, its Shape,
  * then Width, Depth, Height and Turn, each slider shown without a tap, two to a line where the screen is

@@ -4,7 +4,7 @@ import { proposalStepNames } from '../src/copy/proposal-builder-frame';
 import { proposalStepWords } from '../src/copy/proposal-builder-steps';
 import { createTranslator } from '../src/runtime';
 
-/** A fourth brand, refused by the server at the parts (`M06-27`), as the draft queue keeps it. */
+/** A fourth brand, refused by the server at the parts, as the draft queue keeps it. */
 const FOURTH_BRAND = {
   kind: 'failed',
   failure: null,

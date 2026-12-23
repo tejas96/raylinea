@@ -19,7 +19,7 @@ import { StudioSheetRows } from './StudioSheetRows';
 import { StudioSideRows } from './StudioSideSheet';
 
 /**
- * A roof's sheet (`T-M05-002`, part e, board section 6): one row per value — what it is, what it
+ * A roof's sheet: one row per value — what it is, what it
  * is made of, its shape, its height, its slope and the shape's own numbers, its setback, and its
  * parapet with everything about its wall under the switch. A side tapped on the model shows its
  * own sheet in the roof's place, as does a face drawn by hand on an Any-shape roof; Back returns to

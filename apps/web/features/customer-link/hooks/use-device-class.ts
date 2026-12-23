@@ -24,9 +24,9 @@ function deviceClass(): LinkDeviceClass {
 }
 
 /**
- * The kind of device the page drew on (`F5-29`: an open records a device class and nothing else).
+ * The kind of device the page drew on (an open records a device class and nothing else).
  * `null` on the server and until the page has drawn in a browser — which is what keeps a link
- * preview, which never draws, from ever counting as an open (`T-F5-007`).
+ * preview, which never draws, from ever counting as an open.
  */
 export function useDeviceClass(): LinkDeviceClass | null {
   return useSyncExternalStore(subscribe, deviceClass, () => null);

@@ -3,7 +3,7 @@ import type { CameraPose, ScreenBox, ScreenPoint, ScreenProjector } from '@rayli
 import type { ChromeRoom } from '../hooks/use-chrome-room';
 
 /**
- * The lines under the sizes on the steel (`T-M05-005`, `M04`): a size's own line with a tick at
+ * The lines under the sizes on the steel: a size's own line with a tick at
  * each end, and a thin line from a mark that stands beside its point; and where they go as the view
  * moves, so a mark stays on the steel until it settles again.
  */

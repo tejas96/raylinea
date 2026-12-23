@@ -93,7 +93,7 @@ export interface TimeFieldProps {
    * typed 21:00, nothing was written, and it says so now, out loud). An `error` is the gate saying
    * this field is why a send refused: the time may be perfectly legal and still be the reason. Same
    * danger ring, `aria-invalid`, and **described rather than announced**, because it was already
-   * true when `M06-22`'s jump landed here. Precedence in the message slot: refusal → error →
+   * true when the jump landed here. Precedence in the message slot: refusal → error →
    * helper. The focus ring rides **on top of** the danger ring rather than behind it — an error
    * only the caller clears must not hide the caret.
    */
@@ -123,7 +123,7 @@ export interface TimeRangeFieldProps {
   /** Fires with both ends once either commits and the pair is valid. */
   onCommit?: (value: { from: TimeString; to: TimeString }) => void;
   label?: TranslatedText;
-  /** Statutory bounds applied to both ends (F1-15 / F1-36). */
+  /** Statutory bounds applied to both ends. */
   min?: TimeString;
   max?: TimeString;
   windowName?: TranslatedText;

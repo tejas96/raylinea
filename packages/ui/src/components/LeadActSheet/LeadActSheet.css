@@ -1,4 +1,4 @@
-/* LeadActSheet — one sheet per act on the lead (`SCR-M02-04`): its fields stacked, chips wrapping,
+/* LeadActSheet — one sheet per act on the lead: its fields stacked, chips wrapping,
    the composed message as a selectable block, and the send at the foot with any failure above it. */
 
 .hg-lead-act {
@@ -137,7 +137,7 @@
   color: var(--danger-text);
 }
 
-/* Mark lost (`M07-63`): the lead's disc and name, the seven reasons as tiles two across — the
+/* Mark lost: the lead's disc and name, the seven reasons as tiles two across — the
    seventh takes the row — and, for *Postponed*, its day and when it comes back. */
 .hg-lead-lost-head {
   display: flex;

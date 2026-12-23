@@ -9,7 +9,7 @@ import { pickProjectFile } from '../../../lib/pick-file';
 import { ProjectToast } from '../../../lib/project-toast';
 
 /**
- * The installer's job on their home (`SCR-M08-05`, `M08-45`): today's job, how to get in, the steps
+ * The installer's job on their home: today's job, how to get in, the steps
  * with a photo each — the next one's *Photo and tick* — and nothing else, never a price. Drawn only when the home in force, or one
  * composed into it, is theirs.
  */

@@ -25,7 +25,7 @@ import { LeadImportRows } from './LeadImportRows';
 import './LeadImport.css';
 
 /**
- * The Lead Import Wizard on the web (`SCR-M02-05`): the four-step track, the step, and its act —
+ * The Lead Import Wizard on the web: the four-step track, the step, and its act —
  * one column below the desktop's room, and the preview's hero and the report's rows beside their
  * side cards at it. The width is the wizard's own room, never the window's.
  */

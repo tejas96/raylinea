@@ -5,7 +5,7 @@ import { shownAsSent } from './assembled';
 
 type T = Translator['t'];
 
-/** Where a proposal stands, in a word (`M06-48`) — one word per standing, never two merged (`F3-12`). */
+/** Where a proposal stands, in a word — one word per standing, never two merged. */
 export const PROPOSAL_STANDING_WORD: Record<ProposalStanding, MessageRef> = {
   draft: /*i18n*/ { id: 'Draft' },
   ready: /*i18n*/ { id: 'Ready to share' },
@@ -19,7 +19,7 @@ export const PROPOSAL_STANDING_WORD: Record<ProposalStanding, MessageRef> = {
   withdrawn: /*i18n*/ { id: 'Withdrawn' },
 };
 
-/** A standing's word; one a newer server learned reads as sent (`F3-05`). */
+/** A standing's word; one a newer server learned reads as sent. */
 export function proposalStandingWord(t: T, standing: string): TranslatedText {
   const word = (PROPOSAL_STANDING_WORD as Record<string, MessageRef | undefined>)[standing];
   return word === undefined ? shownAsSent(standing) : t(word);

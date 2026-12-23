@@ -27,7 +27,7 @@
 - **`session/store.ts` is the one session store for both platforms**: a `subscribe`/`getSnapshot`
   store read via `useSyncExternalStore`. It never holds a credential (the transport carries the
   cookies), and every move goes through domain's `sessionAfter`, which the store only calls. A
-  device changing hands consults `HeldWork` (`F4-37`) before the new user's data loads.
+  device changing hands consults `HeldWork` before the new user's data loads.
 
 ## Done means
 

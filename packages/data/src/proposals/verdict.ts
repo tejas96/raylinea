@@ -15,7 +15,7 @@ import {
 } from '@raylinea/domain';
 
 /**
- * The Generate checklist as the server worked it out (`M06-23`), read back into domain's shape so
+ * The Generate checklist as the server worked it out, read back into domain's shape so
  * the check sheet's words are built over the one vocabulary. Nothing is judged here. A finding this
  * build cannot read — a check a newer server has learned, or one sent without its facts — is left
  * out of the list; `canGenerate` stays the server's own, so a block is never passed by.
@@ -109,7 +109,7 @@ function sizeWarningOf(wire: GenerateWarningWire): GenerateWarning | null {
 
 function warningOf(wire: GenerateWarningWire, formats: FormatPack): GenerateWarning | null {
   if (wire.check !== 'below_cost') return sizeWarningOf(wire);
-  /* The loss is absent for a reader who may not see cost: "below the company's cost" (`M06-37`). */
+  /* The loss is absent for a reader who may not see cost: "below the company's cost". */
   const loss =
     wire.loss === null || wire.loss === undefined
       ? null

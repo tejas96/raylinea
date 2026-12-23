@@ -6,7 +6,7 @@ import { bigWithPhoto, onSky, photoAt, road } from './road-view-origin';
 import { stored } from './studio-document-origin';
 
 /**
- * The road view through the real client (`T-M05-002`, part i): the screen tells what the map
+ * The road view through the real client: the screen tells what the map
  * provider's viewer found; the hook picks the photo for each side, holds the line-up live under a
  * drag and saves it once, with the design, as `site.roadLineUp`.
  */

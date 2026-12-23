@@ -10,7 +10,7 @@ import type { ObjectsNote } from './objects-note-view';
 import type { FoundRead } from './objects-screen-of';
 import type { ObjectPicked } from './objects-screen-view';
 
-/** What the foot says in the Objects step (`T-M05-003`): one note at a time, or none. */
+/** What the foot says in the Objects step: one note at a time, or none. */
 
 /** Check one by one says a found thing's height roughly: to a tenth of a metre. */
 const TENTHS = 10;

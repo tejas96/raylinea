@@ -6,7 +6,7 @@ import { BuilderSaveMark } from './BuilderSaveMark';
 import { builderPlace, trackAt } from './ProposalBuilder.logic';
 import type { ProposalBuilderProps } from './ProposalBuilder.types';
 
-/** A settings page's parts as one scrolling row (`T-M01-030`): the one in view is the ink pill. */
+/** A settings page's parts as one scrolling row: the one in view is the ink pill. */
 function PartTabs({ props, at }: { props: ProposalBuilderProps; at: number }) {
   const row = useRef<HTMLDivElement>(null);
   /* The part in view is brought into the row's room: a part past its edge would read as unchosen. */

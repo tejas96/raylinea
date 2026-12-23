@@ -34,8 +34,8 @@ import { fileErrorCodeSchema } from './file';
 const c = initContract();
 
 /**
- * The spreadsheet import (`M01-41`, `T-M01-030`): a stored price list becomes a job, read in the
- * background, that the wizard (`SCR-M01-17`) maps, previews and runs. Every route is the catalog's
+ * The spreadsheet import: a stored price list becomes a job, read in the
+ * background, that the wizard maps, previews and runs. Every route is the catalog's
  * manage grant held outright — an import writes prices, so Finance's limited cell is refused.
  */
 
@@ -48,7 +48,7 @@ export const catalogImportUnreadableReasonSchema = z.enum(CATALOG_IMPORT_UNREADA
 
 /**
  * Start an import from a stored `catalog` file. The name and the saved date are the device
- * picker's: the store keeps neither, and the wizard names the file by them (`T-M01-030c` decision 8).
+ * picker's: the store keeps neither, and the wizard names the file by them.
  */
 export const catalogImportStartSchema = z.object({
   fileId: uuidSchema,
@@ -75,7 +75,7 @@ const mappingShape = {
 };
 
 /**
- * The mapping step 2 confirms (`T-M01-030d` decision 1). Brand, model and rate placed once each and
+ * The mapping step 2 confirms. Brand, model and rate placed once each and
  * no field twice is the schema's (400); whether it fits the job's sheets is the service's (422) —
  * both are domain's rule, which the wizard holds its confirm to.
  */
@@ -93,7 +93,7 @@ const catalogImportMappingReadSchema = z.object({
   columns: z.array(extensibleEnum(CATALOG_IMPORT_FIELDS).nullable()),
 });
 
-/** The run's counted progress (`SCR-M01-17` pass 3): rows written of rows to write, read off the rows. */
+/** The run's counted progress: rows written of rows to write, read off the rows. */
 const catalogImportRunSchema = z.object({
   done: z.number().int().nonnegative(),
   total: z.number().int().nonnegative(),

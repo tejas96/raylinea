@@ -4,7 +4,7 @@ import { FORMAT_PACK_SCHEMA } from '../../src/format/pack-schema';
 import { IN_ROOF_FACTS, ROOF_FACTS_DEFAULT } from '../../src/format/roof-facts';
 
 /**
- * `T-M05-002`, part e — the market's roof facts. Each has a default in the code, so a pack stored
+ * The market's roof facts. Each has a default in the code, so a pack stored
  * before them still opens, and one that names only some reads the rest from the code.
  */
 /** What the store gives back: the row after a JSON round trip. */

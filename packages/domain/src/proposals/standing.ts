@@ -7,13 +7,13 @@ import { needsBattery } from './system-type';
 import { PROPOSAL_LIMITS } from './vocabulary';
 
 /**
- * How each step of a draft stands (`M06-21`, `T-M06-002`), decided once for the rail, the step
+ * How each step of a draft stands, decided once for the rail, the step
  * sheet and the lead's draft chip. A standing is feedback only: none blocks a step, and the
- * checks that stop Generate are the checklist's (`M06-22`, `M06-23`).
+ * checks that stop Generate are the checklist's.
  */
 
 /**
- * What the company's templates gave the draft for the steps they fill (`M06-18`, `T-M06-027`). A
+ * What the company's templates gave the draft for the steps they fill. A
  * step that still holds exactly this reads `default`; one the person changed reads `done`.
  */
 export type TemplateFilledSteps = Pick<ProposalFieldSet, 'achievements' | 'timeline' | 'terms'>;
@@ -24,7 +24,7 @@ export interface StandingFacts {
   readonly templates: TemplateFilledSteps;
 }
 
-/** The categories a proposal must fill (`M06-27`): the five, and the battery once the system holds one. */
+/** The categories a proposal must fill: the five, and the battery once the system holds one. */
 export function requiredCategories(
   fields: Pick<ProposalFieldSet, 'system'>,
 ): readonly ComponentCategory[] {
@@ -107,14 +107,14 @@ export function stepStandings(facts: StandingFacts): Readonly<Record<ProposalSte
   };
 }
 
-/** The lead's draft chip (`M06-25`): how many of the eleven steps are complete, of how many. */
+/** The lead's draft chip: how many of the eleven steps are complete, of how many. */
 export interface DraftProgress {
   readonly complete: number;
   readonly of: number;
 }
 
 /**
- * "Proposal draft — n/11" (`M06-25`, `T-M06-001`): every step counts, the ones Quick mode hides
+ * "Proposal draft — n/11": every step counts, the ones Quick mode hides
  * included, and a step is complete when it is done or its default is in place.
  */
 export function draftProgress(facts: StandingFacts): DraftProgress {

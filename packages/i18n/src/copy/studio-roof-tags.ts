@@ -14,7 +14,7 @@ import { roofNameWord } from './studio-roof-kinds';
 type T = Translator['t'];
 
 /**
- * The small tags beside the spot and the drag in hand (`T-M05-002`, part b): what a snap caught,
+ * The small tags beside the spot and the drag in hand: what a snap caught,
  * why a spot or a drag would be refused, a turn's size, a new corner.
  */
 const TAG = {

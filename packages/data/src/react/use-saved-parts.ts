@@ -20,7 +20,7 @@ export type SavedPartFailure =
   { readonly kind: 'duplicate'; readonly partId: string } | ProposalActFailure;
 
 /**
- * The company's saved cable, electrical and structure parts (`M06-28`, `T-M06-034`): one kind's
+ * The company's saved cable, electrical and structure parts: one kind's
  * list for a picker, and — for who may — add, change, archive and restore. A proposal's line keeps
  * its own copy, so no write here changes what a proposal already holds.
  */
@@ -34,7 +34,7 @@ export interface SavedParts {
   /** *Add a new part*: saved for every later proposal. A second press while one is out sends nothing. */
   add(part: SavedPartCreate): void;
   readonly adding: boolean;
-  /** The part the last add made — the picker picks it in place (`M06-28`). */
+  /** The part the last add made — the picker picks it in place. */
   readonly added: SavedPart | null;
   save(id: string, part: SavedPartWrite): void;
   archive(id: string): void;

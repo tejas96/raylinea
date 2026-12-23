@@ -3,7 +3,7 @@ import type { BillingPhase, BillingStripGo, Read } from '@raylinea/domain';
 import type { DerivationKind, DerivationKindWords } from '../Derivation/Derivation.types';
 
 /**
- * `SCR-SHELL-06`'s billing strip: one title line, rows of one family — what paused, what still
+ * The billing strip: one title line, rows of one family — what paused, what still
  * works, the dated row and, for the Owner, the amount — the amount's working, then ONE act, or
  * whose act it is. The shell draws it with its act; Billing Home and Plan Selection draw it with
  * none (decision 3a). Both halves draw this one contract (Law 7); every figure arrives formatted.
@@ -11,7 +11,7 @@ import type { DerivationKind, DerivationKindWords } from '../Derivation/Derivati
 
 /**
  * A value as runs of words and figures: a figure — money, an invoice number — is drawn in mono
- * where the translation placed it (`F7-09`); a plain value is one run of words.
+ * where the translation placed it; a plain value is one run of words.
  */
 export type BillingValue = readonly { readonly text: string; readonly mono: boolean }[];
 
@@ -36,18 +36,18 @@ export type { BillingStripGo };
 
 export interface BillingStripView {
   readonly kind: 'dunning' | 'state' | 'cap' | 'bundle';
-  /** A pill is the trial's quiet countdown chip: no rows, no act (`M12-53`). */
+  /** A pill is the trial's quiet countdown chip: no rows, no act. */
   readonly variant: 'block' | 'pill';
   readonly title: TranslatedText;
   readonly rows: readonly BillingStripRow[];
-  /** The amount's working, the Owner's only (`F8-07`). */
+  /** The amount's working, the Owner's only. */
   readonly working: {
     readonly label: TranslatedText;
     readonly parts: readonly BillingWorkingPart[];
   } | null;
   /** The ONE act, its label carrying its figure in mono; `null` on a page that holds the act. */
   readonly act: { readonly label: BillingValue; readonly go: BillingStripGo } | null;
-  /** Whose act it is, in the act's place, for a person who is not the Owner (`M12-56`). */
+  /** Whose act it is, in the act's place, for a person who is not the Owner. */
   readonly scope: TranslatedText | null;
 }
 

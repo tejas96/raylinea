@@ -11,7 +11,7 @@ export type LeadInboxAsk = NonNullable<
 >;
 
 /**
- * The leads reads (`SCR-M02-02` … `04`): the list, the inbox and one lead, each within the reader's
+ * The leads reads: the list, the inbox and one lead, each within the reader's
  * visibility scope — a lead outside it answers 404.
  */
 export interface LeadsRepository {

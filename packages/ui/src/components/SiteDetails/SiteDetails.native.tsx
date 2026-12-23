@@ -12,7 +12,7 @@ import { SiteLocationField } from './SiteLocationField.native';
 import { SitePinMap } from './SitePinMap.native';
 
 /**
- * Site details on the phone (`SCR-M05-01`): the same flat form, one field a row where the room is
+ * Site details on the phone: the same flat form, one field a row where the room is
  * narrow and two where it is wide, ending in its bar. It scrolls with the page that holds it — the
  * page's own frame answers the keyboard — so it draws no scroller of its own.
  */

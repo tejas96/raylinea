@@ -7,7 +7,7 @@ export interface FileChooserHandle {
 }
 
 /**
- * The system's own file picker with no button of its own (`T-M05-002d`): a menu row or an act opens
+ * The system's own file picker with no button of its own: a menu row or an act opens
  * it through its handle. The phone's sheet and the desktop's window are the system's; the files
  * `accept` names are offered, the others stay grey.
  */

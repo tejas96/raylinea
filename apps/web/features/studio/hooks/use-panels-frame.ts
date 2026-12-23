@@ -64,7 +64,7 @@ function framedAfter(
 }
 
 /**
- * The Panels step frames the roofs as large as its room lets it (`T-M05-004`): as the step is taken in
+ * The Panels step frames the roofs as large as its room lets it: as the step is taken in
  * hand, as a part at its foot needs more room than the roofs were framed for, as that part closes, as a
  * line comes under the head, and as a list opens beside its tool. The step taken in hand sets an opening
  * view; each other ask only makes room, so a view the person moved keeps its zoom and its turn

@@ -17,7 +17,7 @@ export const dotMetres = (distance: number, heightPx: number): number =>
   (2 * Math.tan((FOV_DEGREES / 2) * RADIANS) * distance) / heightPx;
 
 /**
- * How far the studio's camera may come and go over its picture (`T-M05-002a`): out until the
+ * How far the studio's camera may come and go over its picture: out until the
  * picture fills the room between the bars, in until it starts to blur, and only where the window
  * stays on the picture.
  */
@@ -30,7 +30,7 @@ const DISTANCE_MIN = 4;
 const NEAR_SHARE = 0.3;
 /**
  * In the Structure step the camera comes this near, whatever the picture's sharpness: a person looks
- * at a bar of steel there, not at the picture (`T-M05-005`).
+ * at a bar of steel there, not at the picture.
  */
 const STEEL_DISTANCE_MIN = 0.6;
 /**

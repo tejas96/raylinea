@@ -25,7 +25,7 @@ import {
 import { steelTablesOf } from './steel-tables';
 
 /**
- * Each table of panels as the steel maker reads it (`T-M05-005`), from the app's own reading of a row
+ * Each table of panels as the steel maker reads it, from the app's own reading of a row
  * (`rowLayOf`, `rowSurfaceOf`): a row's sides in its own ways, from the low-left corner of its panels'
  * back. Rows that stand as one table of two ways (`steelTablesOf`) become one table, a row of its front
  * leading: its frame and its hand make the table.

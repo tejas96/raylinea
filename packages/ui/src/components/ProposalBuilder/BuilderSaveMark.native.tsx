@@ -4,7 +4,7 @@ import { ShellGlyph } from '../AppShell/ShellGlyph.native';
 import type { BuilderSave, ProposalBuilderWords } from './ProposalBuilder.types';
 
 /**
- * The draft's save state beside the title (`T-M06-023`): a quiet *Saved* tick, or what stopped the
+ * The draft's save state beside the title: a quiet *Saved* tick, or what stopped the
  * last commit — said once here, while the field that failed keeps its own line.
  */
 export function BuilderSaveMark({

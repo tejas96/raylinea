@@ -67,7 +67,7 @@ function batteryWire(ctx: StepContext, stored: System, typed: BatteryModel | nul
   };
 }
 
-/** `M06-30`: off-grid with no battery cannot work; hybrid should hold one. Said at once, blocked at Generate. */
+/** Off-grid with no battery cannot work; hybrid should hold one. Said at once, blocked at Generate. */
 function batteryNeeded(system: System): SystemStepModel['batteryNeeded'] {
   if (system.battery !== null || system.systemType === 'on_grid') return null;
   return system.systemType === 'off_grid' ? 'danger' : 'warning';
@@ -80,7 +80,7 @@ function emiTypical(ctx: StepContext): SystemStepModel['emiTypical'] {
     : { ratePercent: Number(basisPointsToPercent(example.rate)), tenureYears: example.tenureYears };
 }
 
-/** Step 3 — the system and its price (`M06-09`, `M06-30`, `M06-35`, `M06-38`, `M06-40`, `T-M06-005`). */
+/** Step 3 — the system and its price. */
 export function systemStepOf(ctx: StepContext): SystemStepModel {
   const { system } = ctx.fields;
   const { money, company } = ctx.detail.document;

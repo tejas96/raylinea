@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { IN_FORMATS } from '../../src/format/pack';
 import { phoneE164Of, phoneFieldE164Of } from '../../src/format/phone';
 
-describe('phoneE164Of — one number, however it is written, is one E.164 string (M02-02)', () => {
+describe('phoneE164Of — one number, however it is written, is one E.164 string', () => {
   it.each([
     '9845027746',
     '98450 27746',

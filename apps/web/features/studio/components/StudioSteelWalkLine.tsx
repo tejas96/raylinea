@@ -6,7 +6,7 @@ import { Button, IconButton, ShellGlyph, useFormat } from '@raylinea/ui';
 import type { Ref } from 'react';
 
 /**
- * The walkways' one line while the step rests (`T-M05-005`, `K05`, `K06`): every rail the market's
+ * The walkways' one line while the step rests: every rail the market's
  * rule asks that is not there, said once for all the walkways that lack one, with *Add a rail*; a market
  * with no rule; the legs that carry a raised walkway, which an engineer sizes. A line that only says
  * something stands at the top; one with an act takes a phone's foot, with ×, and the bar comes back after

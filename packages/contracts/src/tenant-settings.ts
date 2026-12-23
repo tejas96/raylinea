@@ -30,20 +30,20 @@ const c = initContract();
 
 /**
  * The language a template read words the platform's defaults in — the one its caller caches it
- * under, so a language switch can never be answered in the language before it (`F3-10`). Absent,
+ * under, so a language switch can never be answered in the language before it. Absent,
  * the session's language words them.
  */
 const readerQuerySchema = z.object({ reader: uiLanguageSchema.optional() });
 
 /**
- * Tenant settings (`T-M01-026`): every setting's one home, its platform default filled where
- * the tenant set nothing (`M01-28`), and the one resolved read the builder, Quick mode, the
- * documents and the customer link consume (`M01-53`). The shapes sit beside this file by what
+ * Tenant settings: every setting's one home, its platform default filled where
+ * the tenant set nothing, and the one resolved read the builder, Quick mode, the
+ * documents and the customer link consume. The shapes sit beside this file by what
  * they hold — `business-profile.ts`, `document-templates.ts`, `document-content.ts` — and each
  * mirrors a domain view-model (`commerce/effective-settings.ts`, Law 11).
  */
 
-/** `YYYY-MM-DD`, a real day — a holiday is a DAY, compared on the tenant's clock by its readers (`F1-10`). */
+/** `YYYY-MM-DD`, a real day — a holiday is a DAY, compared on the tenant's clock by its readers. */
 export const calendarDateSchema = z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}$/, 'a day is YYYY-MM-DD')
@@ -58,7 +58,7 @@ export const tenantHolidaySchema = z.object({
 });
 export type TenantHoliday = z.infer<typeof tenantHolidaySchema>;
 
-/** The tenant's own additions (`M01-59`), replaced whole; the pack's calendar is never written. */
+/** The tenant's own additions, replaced whole; the pack's calendar is never written. */
 export const holidaysSchema = z.object({
   holidays: z.array(tenantHolidaySchema).max(366),
 });
@@ -67,13 +67,13 @@ export type Holidays = z.infer<typeof holidaysSchema>;
 export const settingSourceSchema = z.enum(SETTING_SOURCES);
 export type SettingSource = z.infer<typeof settingSourceSchema>;
 
-/** A setting in force, marked tenant-set or platform default (`M01-28`). */
+/** A setting in force, marked tenant-set or platform default. */
 function resolved<T extends z.ZodTypeAny>(value: T) {
   return z.object({ source: settingSourceSchema, value });
 }
 
 /**
- * A time of day on the tenant's own clock, `HH:MM` and nothing else (`F1-10`).
+ * A time of day on the tenant's own clock, `HH:MM` and nothing else.
  *
  * The pattern is `packages/domain`'s, imported rather than restated: the wire accepts exactly
  * what `clockTime()` parses, and one shape spelled twice is one shape that will drift.
@@ -81,7 +81,7 @@ function resolved<T extends z.ZodTypeAny>(value: T) {
 export const clockTimeSchema = z.string().regex(CLOCK_TIME_PATTERN, 'HH:MM');
 
 /**
- * The hours a tenant's staff are not pushed (`F6-14`). It may CROSS midnight, which is the
+ * The hours a tenant's staff are not pushed. It may CROSS midnight, which is the
  * ordinary shape of a night, and equal ends mean the tenant keeps no quiet hours at all.
  *
  * Resolved like every other setting: `platform` is the market's default — the hours outside its
@@ -95,12 +95,12 @@ export type QuietHours = z.infer<typeof quietHoursSchema>;
 
 const localeSchema = z.object({
   defaultLanguage: uiLanguageResponseSchema,
-  /** IANA zone — the pack's default until the tenant sets its own (`F1-10`). */
+  /** IANA zone — the pack's default until the tenant sets its own. */
   timezone: z.string().min(1),
 });
 
 /**
- * Every setting resolved (`M01-28`, `M01-53`) — the one read the builder, Quick mode, the
+ * Every setting resolved — the one read the builder, Quick mode, the
  * documents and the customer link consume. Identity facts the tenant never gave read absent
  * with their prompt-point still owed; nothing is undefined.
  */
@@ -114,10 +114,10 @@ export const effectiveSettingsSchema = z.object({
   defaultTrancheTemplate: resolved(
     trancheTemplateWriteSchema.extend({ id: uuidSchema.nullable() }),
   ),
-  /** The days in force: the pack's floor plus the tenant's additions, sorted (`F1-17`). */
+  /** The days in force: the pack's floor plus the tenant's additions, sorted. */
   holidays: resolved(z.array(calendarDateSchema)),
   locale: resolved(localeSchema),
-  /** The skipped facts still owed their one prompt-point (`M01-29`). */
+  /** The skipped facts still owed their one prompt-point. */
   pendingPromptPoints: z.array(promptPointFactSchema),
 });
 export type EffectiveSettings = z.infer<typeof effectiveSettingsSchema>;

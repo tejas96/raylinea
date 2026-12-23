@@ -14,7 +14,7 @@ import {
 } from './steel-walks-site';
 
 /**
- * Where walkways can run on a roof (`T-M05-005`): in the gaps between rows, in front of and
+ * Where walkways can run on a roof: in the gaps between rows, in front of and
  * behind them, beside their ends, and from the roof's way up to them — each kept on the roof, clear of
  * tanks and hatches, off the panels, and away from what breaks under a foot; and routed round what stands
  * in the way, never across it.

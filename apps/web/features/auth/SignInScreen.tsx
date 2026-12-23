@@ -25,7 +25,7 @@ import type { ReactNode } from 'react';
 import { useGoogleReturn, useGoogleSheet } from './hooks/use-google-sheet';
 
 /**
- * The front door on the web (`SCR-M01-01` at 1536): the two-field composition over the flow the
+ * The front door on the web: the two-field composition over the flow the
  * phone runs — `useSignInScreen` decides, `@raylinea/i18n` speaks, this composes. It also serves
  * Google's return route, so the flow Google's page interrupted resumes in the same door. The success
  * beat stays mounted because the route's gate holds the door until the dwell is over.
@@ -44,7 +44,7 @@ export function SignInScreen({ companySignupHref }: { companySignupHref: string 
     onPress: () => router.push(companySignupHref),
   };
 
-  /** The number step; `task` stands in its form's place while a switch is pending (`F4-37`). */
+  /** The number step; `task` stands in its form's place while a switch is pending. */
   const numberStep = (task?: ReactNode) => (
     <DoorNumberStep
       story={doorStoryWords(t)}

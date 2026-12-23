@@ -5,7 +5,7 @@ import { BootSplash, NoConnection } from '@raylinea/ui';
 
 /**
  * While the session resolves: the wordmark and the breathing sun (`BootSplash`). A boot check with
- * no answer keeps the session and asks again (`M01-07`).
+ * no answer keeps the session and asks again.
  */
 export function BootScreen() {
   const { unreachable, retryBoot } = useSession();

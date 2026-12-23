@@ -7,7 +7,7 @@ import type { GroundBox } from '../components/camera-poses';
 const CHECK_ROOM_M = 6;
 
 /**
- * Check one by one goes to each thing (`T-M05-003`, frame 3): a new ask for each thing in hand,
+ * Check one by one goes to each thing (frame 3): a new ask for each thing in hand,
  * its box with room round it, looked at its middle height, so a tree on the ground stands in the
  * middle of the view; `null` while nothing is checked. Once checking ends, the look glides back
  * to the roofs' top, unless the view is the person's own.

@@ -62,7 +62,7 @@ export function CompareOptionHead<Opt extends CompareOption>({
   );
 }
 
-/** A control part: the opposite of what holds it (`F7-15`), flat. */
+/** A control part: the opposite of what holds it, flat. */
 function SelectedPill({ label }: { label: TranslatedText }) {
   const { controlFill } = useGround();
   return (

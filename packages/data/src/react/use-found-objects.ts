@@ -53,7 +53,7 @@ const LOADING: FoundRead = { kind: 'loading' };
 const EMPTY: FoundRead = { kind: 'empty' };
 
 /**
- * The things the site data shows round the roofs (`T-M05-003`, chunk 4): read from the data the
+ * The things the site data shows round the roofs (chunk 4): read from the data the
  * design already has, with no new call, once the step is in hand and again when a roof changes. The
  * map is drawn moved by the line-up: the finder reads in the map's own places, and its finds are
  * moved back onto the picture. A tap on a raised part of a roof (frame 8) and the building a

@@ -1,5 +1,5 @@
 /**
- * A comma-separated text a spreadsheet opens (`M13-52`). Every cell is quoted, quotes doubled, and
+ * A comma-separated text a spreadsheet opens. Every cell is quoted, quotes doubled, and
  * a cell a spreadsheet would run as a formula — one opening with `=`, `+`, `-`, `@`, a tab or a
  * carriage return — gets a leading apostrophe, so a lead named `=HYPERLINK(…)` stays text.
  * Lines end CRLF, as RFC 4180 writes them; the text opens with a byte-order mark so a

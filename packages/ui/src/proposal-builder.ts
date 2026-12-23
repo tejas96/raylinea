@@ -1,5 +1,5 @@
 /**
- * The proposal builder's parts (block 8, `T-M06-001`–`T-M06-013`, `015`, `022`, `023`): the frame,
+ * The proposal builder's parts (block 8, `015`, `022`, `023`): the frame,
  * the eleven steps, step 8's and step 6's sheets, the start sheet, the check before Generate and
  * the screen after it.
  */

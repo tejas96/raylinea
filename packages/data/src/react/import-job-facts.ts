@@ -7,8 +7,8 @@ import {
 } from '@raylinea/domain';
 
 /*
- * What `useImportJob` hands a screen and reads off the wire, for every import (`SCR-M01-17`,
- * `SCR-M02-05`): the chosen file, where its upload stands, and a job's state and mapping as this
+ * What `useImportJob` hands a screen and reads off the wire, for every import:
+ * the chosen file, where its upload stands, and a job's state and mapping as this
  * build knows them.
  */
 

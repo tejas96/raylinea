@@ -15,7 +15,7 @@ export interface SettingsWorkList {
 }
 
 /**
- * The settings list behind `More` (`SCR-SHELL-01`, *More: the settings list*): the page's large
+ * The settings list behind `More` (*More: the settings list*): the page's large
  * title and its line; the person's hero tile — the avatar in a brand ring over the bloom, the name,
  * and their own settings row, one control; then each other group as an overline over ONE glass tile
  * holding its rows, each row an icon chip, the name with what it is for, and a chevron. One column on
@@ -48,7 +48,7 @@ export interface SettingsListProps {
    * `page` (default) is the list behind `More`. `side` is the same list as the 248 px column a
    * settings page draws beside its content at the shell's desktop width — the title as an overline,
    * the person's row first, each group an overline over its rows, no tile and no person's tile —
-   * so the person moves between settings pages without a way back (`SCR-SHELL-01`, *More: the
+   * so the person moves between settings pages without a way back (*More: the
    * settings list*).
    */
   form?: 'page' | 'side';

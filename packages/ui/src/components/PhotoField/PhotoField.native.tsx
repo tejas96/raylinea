@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
      circle rests dimmed until the write answers. */
   waiting: { opacity: 0.5 },
   /* A nameless circle is NEUTRAL: an empty tinted disc reads as a rendering fault rather than as
-     "no name yet", and `F7-19` forbids inventing an image to fill it. */
+     "no name yet", and the rule forbids inventing an image to fill it. */
   nameless: {
     borderRadius: theme.radius['r-pill'],
     backgroundColor: colors['canvas-sunken'],

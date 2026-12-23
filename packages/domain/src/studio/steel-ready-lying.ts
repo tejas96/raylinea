@@ -12,7 +12,7 @@ import {
 import { RAILLESS_START } from './steel-roof-frames';
 
 /**
- * The frames a row lying on its roof is offered (`T-M05-005`), by the roof's material: rails on
+ * The frames a row lying on its roof is offered, by the roof's material: rails on
  * its own feet — two layers over a sheet's purlins, hooks to rafters, seam clamps, flashed feet,
  * hanger bolts — short rails across two ribs, rail-less brackets on the ribs, an in-roof kit. A curved
  * roof takes short rails only. Each waits on the first fact its feet need, and says what MNRE's rules

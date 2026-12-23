@@ -9,7 +9,7 @@ import { CrmLeadFilesService } from './crm.lead-files.service';
 import { readerOf } from './internal/reader';
 
 /**
- * A lead's files (`M02-32`): every member reads them on a lead in their scope; putting one on the
+ * A lead's files: every member reads them on a lead in their scope; putting one on the
  * lead is the add-and-edit grant's, a record edit in the billing matrix — storing the bytes is the
  * files module's own upload row.
  */

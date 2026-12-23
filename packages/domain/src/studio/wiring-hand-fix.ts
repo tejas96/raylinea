@@ -33,7 +33,7 @@ import {
 } from './wiring-work';
 
 /**
- * The one tap that puts a string right (`T-M05-006`): it is too long, too short, or not as long as the
+ * The one tap that puts a string right: it is too long, too short, or not as long as the
  * other one on its input. Free panels fill what is short first; else the other strings take what is over, or
  * give what is short; else a string that is too long becomes two; else its last panels stand free, and the
  * button says how many.

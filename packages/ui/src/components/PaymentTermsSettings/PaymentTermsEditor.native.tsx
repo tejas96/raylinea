@@ -25,7 +25,7 @@ function loadingOf(loading: boolean, label: TranslatedText): PreviewFrameLoading
 }
 
 /**
- * The editor's body on the phone (`SCR-M01-20` m20-c): the schedule the customer gets on top, the
+ * The editor's body on the phone: the schedule the customer gets on top, the
  * template's name, a line per tranche, *Add a tranche*, then the two acts. The sheet around it and
  * its foot (`PaymentTermsFoot`) are the screen's.
  */

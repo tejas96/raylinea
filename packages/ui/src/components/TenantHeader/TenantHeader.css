@@ -1,6 +1,6 @@
 /* TenantHeader / TenantMark — the lockup that says WHOSE Raylinea this is.
 
-   IDENTITY, NEVER THEME. F7-07 lets a tenant configure a logo and a brand colour and forbids
+   IDENTITY, NEVER THEME. The rule lets a tenant configure a logo and a brand colour and forbids
    restyling the OPERATOR application per tenant. The fallback monogram is what keeps that
    honest: it fills with --tenant-mark, a token that exists only inside a CustomerSurface. On a
    customer link page it takes the tenant's colour with no prop; in the operator top bar the
@@ -70,7 +70,7 @@
   color: var(--text-tertiary);
 }
 
-/* A heading on the page (F7-49): no fill, no shadow, no radius, so its actions read the page's
+/* A heading on the page: no fill, no shadow, no radius, so its actions read the page's
    ground. */
 .hg-tenant-header {
   display: flex;

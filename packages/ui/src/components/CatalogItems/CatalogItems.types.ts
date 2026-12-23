@@ -15,7 +15,7 @@ import type { DataTableProps } from '../DataTable/DataTable.types';
 import type { FilterPanelWords } from '../FilterPanel/FilterPanel.types';
 
 /**
- * **Catalog settings' Items panel** (`SCR-M01-15`, `M01-32` to `M01-43`): the release strip, the
+ * **Catalog settings' Items panel**: the release strip, the
  * search with its filters and order, and one resolved list — platform items, own SKUs and
  * overrides collapsed — as a table at 1536 and cards at 375. Every word is the caller's
  * (`@raylinea/i18n`'s catalog words); every decision is domain's. The sheets and panels it opens
@@ -54,11 +54,11 @@ export interface CatalogItemsProps {
   archivedCaption: TranslatedText | null;
   /** Every administration act is offered; without it each is absent, never disabled. */
   administers: boolean;
-  /** *Import a file* (`SCR-M01-17`): `null` draws none — absent without the outright grant, never disabled. */
+  /** *Import a file*: `null` draws none — absent without the outright grant, never disabled. */
   onImport: (() => void) | null;
-  /** *Add an item* (`SCR-M01-16`): `null` draws none — absent without the outright grant. */
+  /** *Add an item*: `null` draws none — absent without the outright grant. */
   onAdd: (() => void) | null;
-  /** The item just added: its row is tinted until the app clears it (`SCR-M01-16` decision 1). */
+  /** The item just added: its row is tinted until the app clears it. */
   addedId: string | null;
   /**
    * The item whose detail is open beside the list — the desktop's docked panel: its row reads as
@@ -240,7 +240,7 @@ export interface CatalogFilterWords {
 
 /**
  * *Show more* under a paged list. It leaves once the last page lands, and focus goes to the list
- * it grew (`F7-23` N5) — never the page's start.
+ * it grew — never the page's start.
  */
 export interface ShowMoreProps {
   label: TranslatedText;

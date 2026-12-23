@@ -14,7 +14,7 @@ interface WebBannerActionProps extends BannerActionProps {
  * Inline text action for a banner — "Take the new value", "Pay now". Never a filled button.
  *
  * THE TARGET AND THE VISIBLE PILL ARE TWO DIFFERENT RECTANGLES — the treatment `FilterBar` states
- * for its parts (N2 / F7-29 / F7-32). The BUTTON is the Pressable primitive, so it carries the
+ * for its parts. The BUTTON is the Pressable primitive, so it carries the
  * 44px floor; the pill inside it stays 32, which keeps a banner's density unchanged. The negative
  * margin is the 6px per side the target borrows back, so a banner does not grow by 12px to gain a
  * target.

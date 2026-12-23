@@ -7,13 +7,13 @@ import type {
 import type { ComponentKind, PanelTechnology } from './vocabulary';
 
 /**
- * What each kind of catalog item says of itself (MS4-13, MS4-23). An envelope holds specs only. A
- * price is the tenant's dated rate entry, never a spec; a certification is its own row (M01-34); stock
+ * What each kind of catalog item says of itself. An envelope holds specs only. A
+ * price is the tenant's dated rate entry, never a spec; a certification is its own row; stock
  * state is the item's, not the datasheet's. The envelope carries its own `kind`, so a stored spec is
  * read whole without its row. The studio's own devices are `studio/device-sheets.ts`'s.
  *
  * A fact added later is optional, or every stored row stops parsing. One that is missing reads as
- * "not known", never as zero: the studio then takes a careful guess and says so (`T-M05-006`).
+ * "not known", never as zero: the studio then takes a careful guess and says so.
  */
 
 export interface PanelSpec {

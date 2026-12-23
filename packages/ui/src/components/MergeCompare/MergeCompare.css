@@ -1,4 +1,4 @@
-/* MergeCompare — Customer Merge's parts (`SCR-M02-06`): the compare (which record stays, a pick
+/* MergeCompare — Customer Merge's parts: the compare (which record stays, a pick
    per differing field), what moves, and the calm done. The compare sizes itself from its own room:
    given two records' width, every row is one shared grid — label, record A, record B — so each
    record's values stand under its card. */

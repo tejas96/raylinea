@@ -14,7 +14,7 @@ import {
 
 const c = initContract();
 
-/** The account as its owner reads it (`M01-14`, `M01-18`): the phone is identity and never edited here. */
+/** The account as its owner reads it: the phone is identity and never edited here. */
 export const userProfileSchema = z.object({
   id: uuidSchema,
   phoneE164: phoneE164Schema,
@@ -22,7 +22,7 @@ export const userProfileSchema = z.object({
   interfaceLanguage: uiLanguageResponseSchema,
   unitPreference: measurementSystemSchema,
   /**
-   * The studio helpers turned off, and how a number is set (`T-M05-002`, part b). Absent from an
+   * The studio helpers turned off, and how a number is set. Absent from an
    * api older than them: none off, and the slider.
    */
   studioHelpersOff: z.array(studioHelperReadSchema).default([]),
@@ -31,7 +31,7 @@ export const userProfileSchema = z.object({
 export type UserProfile = z.infer<typeof userProfileSchema>;
 
 /**
- * The account's profile write (`M01-14`): name, language, units, and the studio's picks — the
+ * The account's profile write: name, language, units, and the studio's picks — the
  * helpers turned off, each named once, and how a number is set. The photo is per company:
  * `setMyPhoto`.
  */
@@ -50,7 +50,7 @@ export const updateUserProfileSchema = z
 export type UpdateUserProfile = z.infer<typeof updateUserProfileSchema>;
 
 /**
- * My photo in the company I am signed in to (`M01-14`): a confirmed file I stored against my own
+ * My photo in the company I am signed in to: a confirmed file I stored against my own
  * `user_account`, or `null` to go back to my initials. Each company keeps its own.
  */
 export const setMyPhotoSchema = z.object({ fileId: uuidSchema.nullable() });

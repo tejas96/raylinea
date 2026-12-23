@@ -1,6 +1,6 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
- * The words of the invite landing's decline (`SCR-M01-08` declined-notifies-owner, `S1.wrong.2`):
+ * The words of the invite landing's decline (`S1.wrong.2`):
  * the control on the live invite, the confirm that names both consequences and the way back, and
  * the after-state, which names them again (brief decision 6). A decline that did not go through
  * reads in the door's own words (brief ruling 19).
@@ -23,7 +23,7 @@ export const INVITE_DECLINE = {
   },
 };
 
-/** Why a decline or an ask did not go through: no answer names both sides (`F8-36`), a refusal is ours. */
+/** Why a decline or an ask did not go through: no answer names both sides, a refusal is ours. */
 export const NOT_THROUGH: Record<'unreached' | 'failed', MessageRef> = {
   unreached: SIGN_IN.notReached,
   failed: SIGN_IN.ourSideFailed,

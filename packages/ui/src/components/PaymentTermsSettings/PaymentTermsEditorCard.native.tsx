@@ -12,7 +12,7 @@ import { TERMS_PREVIEW } from './PaymentTermsSettings.logic';
 import type { PaymentTermsEditorCardProps } from './PaymentTermsSettings.view';
 
 /**
- * The editor as a card beside the cards (`SCR-M01-20` m20-g, m20-h) — the layout a wide room
+ * The editor as a card beside the cards — the layout a wide room
  * takes. The phone's one column never passes it (its editor is a sheet); a tablet's room would.
  */
 export function PaymentTermsEditorCard({

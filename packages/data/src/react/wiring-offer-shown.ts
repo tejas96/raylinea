@@ -3,7 +3,7 @@ import type { AloneView } from './wiring-battery-shown';
 import type { InverterNamed } from './wiring-inverter-name';
 import type { FaultShown } from './wiring-parts-shown';
 
-/** What the offer of the Wiring step shows (`T-M05-006`), as values: the page says the words. */
+/** What the offer of the Wiring step shows, as values: the page says the words. */
 
 /** Why a tile of the offer stands there: `half` and `most`, what still works where one stops. */
 export type OfferWhy = 'best' | 'nearest' | 'half' | 'most' | 'picked';

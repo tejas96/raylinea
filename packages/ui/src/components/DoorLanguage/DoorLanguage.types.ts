@@ -2,7 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { UiLanguage } from '@raylinea/domain';
 
 /**
- * The door's language control (`SCR-M01-01` decision 5): one ghost control that reads the mount's
+ * The door's language control: one ghost control that reads the mount's
  * language under its own name and opens the set, so a shared desk or field phone switches before
  * anyone signs in. `@raylinea/i18n/react`'s `useLanguageChoice` hands out exactly these props.
  */

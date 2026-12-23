@@ -5,9 +5,9 @@ import type { BilledLedgerMeter, CostLine, SubjectKind } from '@raylinea/domain'
 import { recordOutboxEvent } from '../../common/temporal/outbox.repository';
 
 /**
- * One metered unit of work, as its producer knows it (`M12-33`). A billed meter says whether this
+ * One metered unit of work, as its producer knows it. A billed meter says whether this
  * unit bills — a detection that returned nothing does not; a cost line never does, and the type
- * refuses one that claims to (`M12-37`).
+ * refuses one that claims to.
  */
 export type MeteredUnit = {
   readonly tenantId: string;
@@ -24,7 +24,7 @@ export type MeteredUnit = {
 );
 
 /**
- * Meters a unit inside the producer's OWN transaction (`M12-18`): it writes the outbox event and
+ * Meters a unit inside the producer's OWN transaction: it writes the outbox event and
  * nothing else, so the act and its handoff commit together and the ledger row is written after,
  * by the `usageRecord` step — a failing ledger write never fails or delays the act. Returns the
  * event id; the producer's service hands it to `OutboxDispatcher.dispatchNow` after its commit.

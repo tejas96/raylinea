@@ -5,7 +5,7 @@ import { box, designOf, FACTS, roofOf, stairOn, TERRACE } from './roof-meet-supp
 import { shaped } from './roof-sheet-support';
 
 /**
- * What a roof crosses as it is changed (`T-M05-002`, part e, E131): each crossing is named and
+ * What a roof crosses as it is changed: each crossing is named and
  * marked to check, and nothing is refused.
  */
 const kinds = (design: ReturnType<typeof designOf>, index: number) =>

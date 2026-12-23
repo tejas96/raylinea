@@ -10,7 +10,7 @@ export interface SignupStepsWords {
 }
 
 /**
- * Company signup's step header (`SCR-M01-02` decisions 4 and 13): three steps, gated, because the
+ * Company signup's step header: three steps, gated, because the
  * company details read the verified account and cannot be jumped to before it exists; going back
  * stays open. Under the door's breakpoint, and on the phone, the track and its counter, where
  * 335px holds no step names; from the breakpoint the numbered form with the steps spelled out.

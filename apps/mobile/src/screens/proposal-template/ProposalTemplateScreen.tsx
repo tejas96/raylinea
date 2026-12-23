@@ -31,7 +31,7 @@ import { useTemplateActs } from './hooks/use-template-acts';
 import { styles } from './styles';
 
 /**
- * Proposal defaults behind `More` on the phone (`SCR-M01-19`, `T-M01-030`): a focus screen — back,
+ * Proposal defaults behind `More` on the phone: a focus screen — back,
  * the page's name and the eye in its own bar, the seven parts as one row, the part's title with
  * what is in force, a peek of the page it feeds, the builder step's own controls, and the dock.
  * What it draws is `useProposalTemplateScreen`'s, the web's too; the phone's own parts are the

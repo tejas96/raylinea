@@ -1,5 +1,5 @@
 /**
- * How the catalog import names a product (`M01-41`): its brand and model, compared as the matching
+ * How the catalog import names a product: its brand and model, compared as the matching
  * pass compares them. The comparable form of the text itself is the shared import's (`import/text`).
  */
 

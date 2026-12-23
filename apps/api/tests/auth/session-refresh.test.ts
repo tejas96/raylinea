@@ -22,7 +22,7 @@ import {
 import { bootHttp, type Http } from '../support/http';
 
 /**
- * Why a refresh is refused, on the WIRE (`M01-07`, `S1.wrong.4`): only a session acting for a
+ * Why a refresh is refused, on the WIRE (`S1.wrong.4`): only a session acting for a
  * company whose membership was deactivated answers `ACCESS_REMOVED`; every other session that
  * cannot renew answers `UNAUTHENTICATED`, so a device says "removed" only when it was. Each device
  * is a seeded session whose cookie the test holds, so each life — live, revoked, run out — is

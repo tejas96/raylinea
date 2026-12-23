@@ -40,7 +40,7 @@ export interface RoleCardWords {
 export type RoleCardLayout = 'bounded' | 'flowing';
 
 /**
- * The role card (`SCR-M01-10`): the person's presets and who set them, what they can do, what
+ * The role card: the person's presets and who set them, what they can do, what
  * they cannot, and who to ask. While the rows wait, the head draws and the rows are loading lines;
  * a failed read draws the error card with *Try again*.
  */

@@ -12,7 +12,7 @@ import type { SteelRowAsk } from './steel-maker-input';
 import type { SteelBarKind } from './steel-parts';
 
 /**
- * What a table stands on, as the weight on its feet reads it (`T-M05-005`): its lines of supports —
+ * What a table stands on, as the weight on its feet reads it: its lines of supports —
  * legs up the table, or a table lying on its roof on its roof's own feet in lines along the rails they
  * hold — each support with the load it takes.
  */

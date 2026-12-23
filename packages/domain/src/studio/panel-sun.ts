@@ -28,7 +28,7 @@ import { type SunSample, seenFrom, skyViewOf } from './site-sunlight';
 import { dotOf } from './view-pin';
 
 /**
- * The sun each panel keeps over the year (`T-M05-004`). What stands round it is read from the
+ * The sun each panel keeps over the year. What stands round it is read from the
  * studio's one shade model, from the panel's own middle and by its own tilt; what the other rows take
  * is worked out from the rows themselves, over the panel's whole glass, because the model's march
  * starts a metre out.

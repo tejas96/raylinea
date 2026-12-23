@@ -1,7 +1,7 @@
 import { joinSpots } from './steel-maker-joins';
 
 /**
- * *Delete* on a long bar's join (`T-M05-005`, `M15`): the join goes where the pieces on either side
+ * *Delete* on a long bar's join: the join goes where the pieces on either side
  * make one no longer than a bar; else it moves to the nearest other place a bar joins — a fifth of a
  * bay from a leg, as the maker joins it — that keeps both pieces whole; with none, it stays, because
  * a bar is only so long. Places are metres along the row, as its leg lines are.

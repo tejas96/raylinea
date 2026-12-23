@@ -23,7 +23,7 @@ export function doorView(
 export type DoorNotice = 'not-reached' | 'access-removed';
 
 /**
- * The number step's block (`SCR-M01-01`): a first send that got no answer says so (`m-not-reached`);
+ * The number step's block: a first send that got no answer says so (`m-not-reached`);
  * otherwise, on the front door, a removal the session ended on says that (`m-access-removed`,
  * `S1.wrong.4`) until the next sign-in clears it — unless a Google sign-in that did not finish is
  * saying its own block there. The signup door draws no removal. On the code step the frame speaks.

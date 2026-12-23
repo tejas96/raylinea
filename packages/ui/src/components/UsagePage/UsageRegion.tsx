@@ -21,7 +21,7 @@ import type {
   UsageRowView,
 } from './UsagePage.types';
 
-/** A figure on its row's right edge, mono where the view marked it (`F7-09`). */
+/** A figure on its row's right edge, mono where the view marked it. */
 export function UsageFigure({ value }: { value: BillingValue }) {
   return (
     <span className="hg-usage-figure">

@@ -13,7 +13,7 @@ import { phoneLockKey } from './internal/phone-lock';
 import type { LeadReader } from './internal/reader';
 
 /*
- * The customer reads and locks the CRM's slices share (`M02-02`, `M02-60`): who a number belongs
+ * The customer reads and locks the CRM's slices share: who a number belongs
  * to, which customers a stream reads through the merge tombstone, whether a reader may see one, and
  * the one order a write holds them in. Each takes the caller's transaction and names its tenant in
  * every query. A customer as its record shows it is `crm.customer-record.repository.ts`'s.
@@ -41,8 +41,8 @@ export async function customerIdsOf(
 }
 
 /**
- * Queues this save behind any other of the same number in the company until the transaction ends
- * (`M02-66`): the re-check and the insert that follow it see the first save's record.
+ * Queues this save behind any other of the same number in the company until the transaction ends:
+ * the re-check and the insert that follow it see the first save's record.
  */
 export async function lockPhone(
   tx: DbTransaction,
@@ -58,7 +58,7 @@ export async function lockPhone(
  * Holds these customers until the transaction ends — their leads first, then the customers, each
  * in id order, the one order every write takes (`lockLead`) — so a write naming a customer queues
  * behind a merge of it: the `customerInScope` that follows reads it merged, and nothing lands on
- * the tombstone (`M02-60`). A save of a number takes `lockPhone` first, as every capture does, or
+ * the tombstone. A save of a number takes `lockPhone` first, as every capture does, or
  * the two locks could be taken in opposite orders. Neither lock blocks a row that merely names one
  * of these (a timeline entry, a task): only writes to the lead or the customer itself queue.
  *
@@ -100,9 +100,8 @@ export interface PhoneMatch {
 }
 
 /**
- * The customer or contact a pack-normalised number already belongs to (`M02-07`), as the dedupe
- * sheet shows it to this reader: the record in their scope, or its three facts only (`M02-08`,
- * domain's `dedupeSheetOf`). `null` when the number is nobody's.
+ * The customer or contact a pack-normalised number already belongs to, as the dedupe
+ * sheet shows it to this reader: the record in their scope, or its three facts only (domain's `dedupeSheetOf`). `null` when the number is nobody's.
  */
 export async function phoneMatchOf(
   tx: DbTransaction,

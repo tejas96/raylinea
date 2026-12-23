@@ -7,7 +7,7 @@ import { RollingNumber } from '../RollingNumber';
 import { cashFiguresOf, type DashboardPartProps } from './OwnerDashboard.logic';
 
 /**
- * Cash so far this month (`M13-16`): what came in, measured, as the card's one big figure, last
+ * Cash so far this month: what came in, measured, as the card's one big figure, last
  * month's beside it, then what is still to collect and what of it is late — never projected.
  */
 export function CashCard({ view, words }: DashboardPartProps) {

@@ -1,6 +1,6 @@
 import type { PanelRow, PanelSize, RowModel } from '@raylinea/domain';
 
-/** One row of panels as the scene draws it (`T-M05-004`). */
+/** One row of panels as the scene draws it. */
 
 /** How a panel looks: placed, or still glass, offered and not yet placed. */
 export type PanelLook = 'real' | 'offer';

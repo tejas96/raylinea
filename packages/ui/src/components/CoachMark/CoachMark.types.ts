@@ -2,7 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import { FIRST_RUN_COACH_MARKS } from '@raylinea/domain';
 import type { FocusAfter } from '../../primitives/FocusAfter';
 
-/** Never more than three marks on one screen (M01-16). The cap is enforced, not advisory. */
+/** Never more than three marks on one screen. The cap is enforced, not advisory. */
 export const MAX_STEPS = FIRST_RUN_COACH_MARKS;
 
 /**
@@ -33,8 +33,8 @@ export interface CoachMarkStep {
 /**
  * One persistent mark anchored to a live control. Escape dismisses; the screen stays usable.
  *
- * **It is not a tour.** No backdrop, no scrim, no focus trap, no full-screen slide — `MS1-08` says
- * coach marks *replace* the decorative tutorial banner, and `M01-16` says *never a carousel*. The
+ * **It is not a tour.** No backdrop, no scrim, no focus trap, no full-screen slide — the rule says
+ * coach marks *replace* the decorative tutorial banner, and it is *never a carousel*. The
  * mark anchors to the real control, rings it with the system's own 2px accent ring, and the screen
  * underneath stays fully usable.
  */
@@ -51,7 +51,7 @@ interface CoachMarkFields extends CoachMarkStep {
   /** Dismissing is forever ("shown once") — pair it with `useCoachMarks().dismiss`. */
   onDismiss?: () => void;
   /**
-   * Where focus lands once the mark has closed — dismissed, or its last forward act (`F7-23` N5):
+   * Where focus lands once the mark has closed — dismissed, or its last forward act:
    * the control it pointed at, else the screen's heading.
    */
   focusAfter: FocusAfter;
@@ -109,7 +109,7 @@ export interface CoachMarksState {
   seen: boolean;
   /** Records the dismissal under `hg.coachmark.<id>` — shown once, dismissed forever. */
   dismiss: () => void;
-  /** Reopens on demand. This is what the Help menu calls (MS1-08). */
+  /** Reopens on demand. This is what the Help menu calls. */
   replay: () => void;
 }
 

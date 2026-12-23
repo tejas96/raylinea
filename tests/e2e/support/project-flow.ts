@@ -18,8 +18,7 @@ import {
 } from './project-facts.ts';
 
 /*
- * The projects' words for their phone flows (`SCR-M08-01`…`04`, `SCR-M08-06`;
- * `mobile/projects-board.yaml`, `project-detail.yaml`, `project-handover.yaml`), handed to Maestro
+ * The projects' words for their phone flows (`mobile/projects-board.yaml`, `project-detail.yaml`, `project-handover.yaml`), handed to Maestro
  * by `mobile-cli.ts`, which reads no file mid-flow. The project is the one the company step started
  * at Won, from a residential lead, so its next step, its rows and its steps are the India pack's.
  */

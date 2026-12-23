@@ -8,7 +8,7 @@ import { RoleCard } from '../RoleCard/RoleCard.native';
 import type { RoleExplainerProps } from './RoleExplainer.types';
 
 /**
- * The role card at first run on the phone (`SCR-M01-10` m-first-run): the door held still at the
+ * The role card at first run on the phone: the door held still at the
  * screen's height, the heading, then the card — whose rows scroll under its head — and the act
  * right under it. The act follows the card in every state.
  */

@@ -12,7 +12,7 @@ import { panelVoltsOf, type WiringRules } from './wiring-lengths';
 import { type PanelAt, panelsOfRuns } from './wiring-runs';
 
 /**
- * Small inverters under the panels (`T-M05-006`): which panels they work with, and the AC lines their
+ * Small inverters under the panels: which panels they work with, and the AC lines their
  * power goes down on. A line takes as many as its datasheet says, never a number of ours.
  */
 

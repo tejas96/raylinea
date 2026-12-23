@@ -15,7 +15,7 @@ import {
 } from './roof-meet-support';
 
 /**
- * The 3D model of many roofs (`T-M05-002`, part e): every height is counted from the ground, so a
+ * The 3D model of many roofs: every height is counted from the ground, so a
  * roof on another stands on its top; a hole is open down to the floor below; an open shed stands
  * on posts; a sloped roof wears faces; parapets stand only where a side has a wall.
  */

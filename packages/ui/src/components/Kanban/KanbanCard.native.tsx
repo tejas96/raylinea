@@ -120,7 +120,7 @@ export function KanbanCard({
   cardPending,
   words,
 }: KanbanCardProps) {
-  /* `SCR-M08-01`'s move-waiting-server is carried by the visible PendingAction line AND by the
+  /* The move-waiting-server is carried by the visible PendingAction line AND by the
      card's own state, never by the line alone — RN's partner for the web half's `aria-busy` is
      `accessibilityState.busy` on the same node. Set only while busy, as `aria-busy` is. */
   const { pending, busy } = cardPendingOf(item, column, cardPending);

@@ -3,7 +3,7 @@ import { turned } from './objects-screen-of';
 import type { ObjectShown } from './objects-screen-view';
 
 /**
- * Which thing a tap meets (`T-M05-003`): the highest box a sight line meets first, a finger's reach
+ * Which thing a tap meets: the highest box a sight line meets first, a finger's reach
  * round each, so a small thing is easy to hit.
  */
 

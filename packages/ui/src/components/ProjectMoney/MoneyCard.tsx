@@ -9,7 +9,7 @@ import { moneyCardAmountsOf } from './ProjectMoney.logic';
 import type { MoneyCardProps } from './ProjectMoney.types';
 
 /**
- * The project's Money card (`M11-52`'s one mirror on the project page): collected of total, the
+ * The project's Money card (the one mirror on the project page): collected of total, the
  * part due now and how long it has waited, who shared its request last, and the one act that
  * writes no money — share the request. Everything else is on the payments screen it opens.
  */

@@ -6,7 +6,7 @@ import { cutToEdge, meetingOf } from './roof-meet';
 import type { RoofMeeting } from './roof-meeting';
 
 /**
- * How a roof already in the design meets the others (`T-M05-002`, part e): after Cut to edge, or
+ * How a roof already in the design meets the others: after Cut to edge, or
  * once it is dragged off the roof it stood on. The roof itself and what goes with it are left out
  * of the count, and every roof the answer names is named by its place in the whole design.
  */

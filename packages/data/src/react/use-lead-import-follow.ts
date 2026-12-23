@@ -12,7 +12,7 @@ interface Followed {
 
 /**
  * The import a person started or opened on this device, held for as long as the app runs, so
- * leaving the wizard mid-run and coming back finds its progress or its report (`M02-21`). Once its
+ * leaving the wizard mid-run and coming back finds its progress or its report. Once its
  * report has been shown, coming back starts a new import; *Import another file* lets it go. Held
  * in the data layer's own cache, never sent anywhere.
  */

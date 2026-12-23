@@ -23,17 +23,17 @@ import type {
 } from './vocabulary';
 
 /**
- * The eleven-step field set (`M06-42`): everything a person sets on ONE proposal, as one value. A
+ * The eleven-step field set: everything a person sets on ONE proposal, as one value. A
  * draft holds it and edits it; a version snapshots it whole and never changes. What the lead or the
  * company owns — the customer, the site, its supply, the bill, the company's own facts — is not
  * here: a draft reads those live (`ProposalDealFacts`, `ProposalCompanyFacts`) and a version freezes
- * them beside this value (`T-M06-012`, `T-M06-013`). Step 10 therefore holds no field of its own.
+ * them beside this value. Step 10 therefore holds no field of its own.
  */
 export interface ProposalFieldSet {
   readonly version: 1;
   /** Step 1. */
   readonly company: CompanyFields;
-  /** Step 2 — the company's track record as this proposal prints it (`M06-08`). */
+  /** Step 2 — the company's track record as this proposal prints it. */
   readonly achievements: ProposalCover;
   /** Step 3. */
   readonly system: SystemFields;
@@ -63,12 +63,12 @@ export type MaintenancePlan =
   | { readonly kind: Exclude<MaintenanceKind, 'years'> }
   | { readonly kind: 'years'; readonly years: number };
 
-/** A discount as it was typed (`M06-34`): pre-tax, and the mode entered is the mode recorded. */
+/** A discount as it was typed: pre-tax, and the mode entered is the mode recorded. */
 export type DiscountFields =
   | { readonly mode: Extract<DiscountMode, 'percent'>; readonly percent: BasisPoints }
   | { readonly mode: Extract<DiscountMode, 'amount'>; readonly amount: MinorUnits };
 
-/** `M06-30` — the battery added at step 3. Its brand, warranty and print facts are step 8's line. */
+/** The battery added at step 3. Its brand, warranty and print facts are step 8's line. */
 export interface BatteryFields {
   readonly capacityKwh: number;
   /** Typed including tax, as the system price is; `null` until typed. */
@@ -79,7 +79,7 @@ export interface BatteryFields {
   readonly chemistryCustom: string | null;
 }
 
-/** `M06-40` — the EMI example: a yearly rate and a tenure in years. */
+/** The EMI example: a yearly rate and a tenure in years. */
 export interface EmiFields {
   readonly rate: BasisPoints;
   readonly tenureYears: number;
@@ -92,16 +92,16 @@ export interface SystemFields {
   readonly battery: BatteryFields | null;
   readonly maintenance: MaintenancePlan;
   readonly commissioningIncluded: boolean;
-  /** The price the person typed, tax included (`T-M06-024`): the authority the tax is derived from. */
+  /** The price the person typed, tax included: the authority the tax is derived from. */
   readonly priceInclusive: MinorUnits | null;
   /** The rate the system line is priced at; the pack's supply rate until the person changes it. */
   readonly taxRate: BasisPoints;
   readonly discount: DiscountFields | null;
-  /** `M06-38` — off leaves the incentive path: no amount, no certification check. */
+  /** Off leaves the incentive path: no amount, no certification check. */
   readonly incentiveClaimed: boolean;
   /** `null` while the EMI example is off. */
   readonly emi: EmiFields | null;
-  /** `M06-09`, `M06-37` — the company's own cost; never printed, shown only to who may see cost. */
+  /** The company's own cost; never printed, shown only to who may see cost. */
   readonly ourCost: MinorUnits | null;
 }
 
@@ -111,27 +111,27 @@ export type MonthlyFigures = readonly number[];
 export interface PerformanceFields {
   /** Efficiency or performance ratio, percent — applied once to the source's zero-loss yield. */
   readonly efficiencyPercent: number;
-  /** What the source answered: kWh per month for 1 kWp at zero loss; `null` until filled (`T-M06-033`). */
+  /** What the source answered: kWh per month for 1 kWp at zero loss; `null` until filled. */
   readonly yieldPerKwp: MonthlyFigures | null;
   readonly source: EnergySource | null;
   /** How exact the point asked for was: the district's own, or its region's alone. */
   readonly grain: AreaGrain | null;
   /** The person's own month figures for the whole system, kWh; `null` follows the source. */
   readonly editedMonthlyKwh: MonthlyFigures | null;
-  /** The capacity those edits were typed at, so a later size change can say so (`T-M06-033`). */
+  /** The capacity those edits were typed at, so a later size change can say so. */
   readonly editedAtCapacityKw: number | null;
 }
 
 export interface FinancialFields {
-  /** Per kWh; `null` until typed (`M06-09`). */
+  /** Per kWh; `null` until typed. */
   readonly tariffPerKwh: MinorUnits | null;
-  /** The yearly rise a savings projection assumes (`M06-11`). */
+  /** The yearly rise a savings projection assumes. */
   readonly tariffRise: BasisPoints;
-  /** The horizon the lifetime saving runs over, years (`M06-11`). */
+  /** The horizon the lifetime saving runs over, years. */
   readonly horizonYears: number;
 }
 
-/** One step of the customer-facing timeline as this proposal prints it (`M06-12`). */
+/** One step of the customer-facing timeline as this proposal prints it. */
 export interface ProposalPhase {
   readonly name: string;
   readonly description: string;
@@ -145,23 +145,23 @@ export interface PaymentFields {
   readonly tranches: readonly TrancheLine[];
 }
 
-/** What every component line carries (`M06-27`, `M06-31`). */
+/** What every component line carries. */
 interface ComponentLineBase {
   readonly brand: string;
-  /** One line for the customer (`M06-29`). */
+  /** One line for the customer. */
   readonly description: string | null;
-  /** Panels and inverters only (`M06-27`); `null` elsewhere and until typed. */
+  /** Panels and inverters only; `null` elsewhere and until typed. */
   readonly count: number | null;
   readonly source: ComponentLineSource;
   readonly catalogItemId: string | null;
   readonly savedPartId: string | null;
-  /** `assumed` for a line picked without a design (`F8-21`). */
+  /** `assumed` for a line picked without a design. */
   readonly tier: ProvenanceTier;
-  /** What the item is certified under — what the incentive path's check reads (`M06-23`). */
+  /** What the item is certified under — what the incentive path's check reads. */
   readonly certifications: readonly Certification[];
 }
 
-/** What prints for one category, as its edit sheet holds it (`M06-29`). */
+/** What prints for one category, as its edit sheet holds it. */
 export type ComponentPrint =
   | {
       readonly category: Extract<ComponentCategory, 'panel'>;
@@ -205,30 +205,30 @@ export type ComponentPrint =
 export type ComponentLine = ComponentLineBase & ComponentPrint;
 
 export interface BankFields {
-  /** Off: the details stay saved and do not print (`M06-17`). */
+  /** Off: the details stay saved and do not print. */
   readonly includeInProposal: boolean;
 }
 
 /**
- * What a proposal reads of its lead and customer (`T-M06-032`): never copied into the draft, saved
+ * What a proposal reads of its lead and customer: never copied into the draft, saved
  * through the lead's own edit path, and frozen beside the field set when a version is generated.
  */
 export interface ProposalDealFacts {
   readonly segment: DealSegment | null;
-  /** The site's region and district (`M06-09`). */
+  /** The site's region and district. */
   readonly area: AreaRef | null;
   readonly siteAddress: string | null;
   readonly sanctionedLoadKw: number | null;
   readonly supplyPhase: SupplyPhase | null;
   readonly monthlyBill: MinorUnits | null;
   readonly clientName: string | null;
-  /** The customer's number passes the market pack's phone format (`M06-57`). */
+  /** The customer's number passes the market pack's phone format. */
   readonly clientPhoneValid: boolean;
 }
 
-/** What a proposal reads of the company it is from, live until Generate (`T-M06-013`). */
+/** What a proposal reads of the company it is from, live until Generate. */
 export interface ProposalCompanyFacts {
-  /** The company holds a tax registration: with none, no tax line prints (`T-M06-024`). */
+  /** The company holds a tax registration: with none, no tax line prints. */
   readonly taxRegistered: boolean;
   /** The place its registration names, as the tax scheme compares it; `null` with none. */
   readonly supplierPlace: string | null;

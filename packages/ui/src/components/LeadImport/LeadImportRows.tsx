@@ -11,7 +11,7 @@ interface LeadImportRowsProps extends LeadImportProps {
 }
 
 /**
- * The rows (`M02-19`…`M02-21`): in the preview, the file's rows as they will land — each with what
+ * The rows: in the preview, the file's rows as they will land — each with what
  * happens to it — narrowed by the hero's parts; in the report, every row not imported with its
  * reason, under the file's own headers so it is easy to find and fix. A table at the desktop's
  * room, a card a row on the phone; *Show more* pages on.

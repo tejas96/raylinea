@@ -6,7 +6,7 @@ import { skipWithoutDatabase } from '../support/fixture';
 import { OverrideBench } from './override-bench';
 
 /**
- * The trial's one extension against a migrated database (`M12-52`): seven days, once per company,
+ * The trial's one extension against a migrated database: seven days, once per company,
  * only before the trial ends, audited — and never undone by the expiry timer.
  */
 
@@ -17,7 +17,7 @@ const skip = skipWithoutDatabase(
 
 const AN_HOUR_MS = 3_600_000;
 
-describe.skipIf(skip)('the trial extension, audited (M12-52, M12-19)', () => {
+describe.skipIf(skip)('the trial extension, audited', () => {
   let bench: OverrideBench;
 
   beforeAll(async () => {

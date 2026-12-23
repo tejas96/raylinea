@@ -4,7 +4,7 @@
    The banner never covers content and never blocks interaction, and it disappears when the fact
    stops being true rather than being dismissed into silence. The tint is the MARK and the words
    are the message: every tone pairs a -text token with its -bg partner, and the kind's glyph is
-   the second channel, so no state is carried by hue alone (F7-12).
+   the second channel, so no state is carried by hue alone.
 
    The 10/14/17px paddings and gaps are the DS source's own; the 4px scale has no step for them. */
 
@@ -123,7 +123,7 @@
   padding: var(--sp-1) var(--sp-3);
   box-sizing: border-box;
   border-radius: var(--r-pill);
-  /* The opposite of what holds it (F7-15): the banner's tint is a tile ground, so white. */
+  /* The opposite of what holds it: the banner's tint is a tile ground, so white. */
   background: var(--hg-control-fill);
   font-size: var(--fs-body-sm);
   font-weight: var(--fw-medium);

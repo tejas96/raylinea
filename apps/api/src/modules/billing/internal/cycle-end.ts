@@ -5,7 +5,7 @@ const MONTHS_PER_YEAR = 12;
 
 /**
  * The end of the period a charge made at `startsAt` pays for, when the gateway names none — a
- * payment link pays for one cycle from the moment it is paid (`M12-54`: the paid cycle starts at
+ * payment link pays for one cycle from the moment it is paid (the paid cycle starts at
  * conversion), and a renewal from the end of the period before it.
  */
 export function cycleEnd(startsAt: number, cycle: BillingCycle): number {

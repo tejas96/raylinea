@@ -40,7 +40,7 @@ import {
 import { adminUrl, skipWithoutDatabase } from '../support/preconditions';
 
 /**
- * The two notification jobs (`F6-14`, `F6-19`), driven on an injected clock. Both cross
+ * The two notification jobs, driven on an injected clock. Both cross
  * companies, so every moment sits in the 1960s — before any row another suite writes — and a drain
  * or a purge here touches this suite's rows alone.
  */

@@ -95,6 +95,6 @@ const styles = StyleSheet.create({
   finding: { paddingTop: theme.spacing['sp-5'] },
   /** The languages `sp-5` under what leads them. */
   choices: { paddingTop: theme.spacing['sp-5'] },
-  /** The two ways on, 12 apart (`SCR-M01-03`, `m-error`). */
+  /** The two ways on, 12 apart (`m-error`). */
   ways: { gap: theme.spacing['sp-3'] },
 });

@@ -27,7 +27,7 @@ export function upiIdOf(typed: string): string {
   return typed.trim().toLowerCase();
 }
 
-/** What the record sheet says under a typed reference before the save (`M11-38`). */
+/** What the record sheet says under a typed reference before the save. */
 export type ReferenceStanding =
   | { readonly kind: 'unchecked' }
   | { readonly kind: 'new' }

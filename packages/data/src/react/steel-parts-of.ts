@@ -23,7 +23,7 @@ import { sleeveSize, washerSize } from './steel-joint-sizes';
 import type { SteelPartLine, SteelPartsGroup, SteelPartsView } from './steel-views-view';
 
 /**
- * Parts as the Structure step shows them (`T-M05-005`): every count of the maker's parts list,
+ * Parts as the Structure step shows them: every count of the maker's parts list,
  * grouped, each part a line for each size it comes in. Pure; no money — the price is the server's.
  */
 

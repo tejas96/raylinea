@@ -3,7 +3,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 export type RangeValue = [number, number];
 
 /**
- * **Two-ended numeric range** — the control the system was missing, so `M01-38`'s *"key spec
+ * **Two-ended numeric range** — the control the system was missing, so the *"key spec
  * ranges (e.g. wattage, technology)"* had no input at all.
  *
  * Two ways in, one value out: the track is the coarse gesture, the two boxes are the exact one, and

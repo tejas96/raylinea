@@ -18,7 +18,7 @@ import { sizedPartOf, sizedScopeOf } from './steel-leg-sheets-of';
 import { pickSideOf } from './steel-pick';
 
 /**
- * A section for the picked part, as far as the sheet's switch reaches (`T-M05-005`, `M08`): a leg, a
+ * A section for the picked part, as far as the sheet's switch reaches: a leg, a
  * rafter or a brace on its line, its row or every row on its frame; a purlin on its row or every row;
  * a beam by itself or every beam of its row. The same document where the pick names no such part.
  */

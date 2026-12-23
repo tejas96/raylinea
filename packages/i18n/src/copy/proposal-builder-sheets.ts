@@ -145,7 +145,7 @@ const OPTION = {
   },
 } as const;
 
-/** The edit sheet's words for one brand of one kind (`M06-29`). */
+/** The edit sheet's words for one brand of one kind. */
 export function proposalPartEditWords(t: T, facts: { brand: string; category: ComponentCategory }) {
   const worded = (set: Readonly<Record<string, { id: string }>>) =>
     Object.fromEntries(Object.entries(set).map(([value, word]) => [value, t(word)]));
@@ -230,7 +230,7 @@ export function proposalPartAddWords(
     sheetLine: t(ADD.sheetLine),
     save: t(ADD.save),
     saveLine: t(inCatalog(facts.category) ? ADD.saveCatalog : ADD.saveParts),
-    /** Why a save was refused: the part is already listed (`T-M06-034`). */
+    /** Why a save was refused: the part is already listed. */
     duplicate: t(ADD.duplicate),
   };
 }
@@ -272,7 +272,7 @@ const PART = {
   done: /*i18n*/ { id: 'Done' },
 } as const;
 
-/** The payment part's sheet (`M06-13`, `T-M06-009`): its name, and the stage it falls due on. */
+/** The payment part's sheet: its name, and the stage it falls due on. */
 export function proposalPaymentPartWords(t: T, facts: { number: number; isNew: boolean }) {
   return {
     closeLabel: t(PICKER.close),

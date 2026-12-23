@@ -13,7 +13,7 @@ const SERVER_ERROR = status.serverError;
 const SANGLI = sangli;
 
 /**
- * Part g's other sources on answers made in the test (`T-M05-002`): a height map's GeoTIFF read
+ * Part g's other sources on answers made in the test: a height map's GeoTIFF read
  * into its bands on its UTM grid, PVGIS's far horizon and its "over the sea", and OpenStreetMap's
  * buildings and the heights its tags give.
  */

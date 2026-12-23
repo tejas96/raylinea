@@ -8,7 +8,7 @@ import { box, designOf, FACTS, kindOf, roofOf, SHED, stairOn, TERRACE } from './
 import { saidOf } from './roof-step-support';
 
 /**
- * What a roof is made of, as a person sets it (`T-M05-002`, part e): a pick is theirs; Confirm
+ * What a roof is made of, as a person sets it: a pick is theirs; Confirm
  * keeps the guess and confirms what sits on the roof with the same material in the same tap.
  */
 const guess = (type: string) => ({ type, setBy: 'system', confirmed: false }) as const;

@@ -9,7 +9,7 @@ import { answerSaves, savesWaiting, stored } from './studio-document-origin';
 import { aDesign, designId, mountedOver, origin } from './studio-origin';
 
 /**
- * Saving never loses work silently (`T-M05-002`, A5): a save in flight is unsent work for the leave
+ * Saving never loses work silently: a save in flight is unsent work for the leave
  * ask; a failed first ask for the turn to edit is asked again soon; and a studio closed with a save
  * that did not land hands the turn back.
  */
@@ -51,7 +51,7 @@ describe('whose place each roof is, read one release before it is written (A11)'
   });
 });
 
-describe('what stands on and round the roof, read one release before it is written (T-M05-003)', () => {
+describe('what stands on and round the roof, read one release before it is written', () => {
   const THING = {
     id: '01a50000-0000-7000-8000-000000000932',
     kind: 'water_tank',

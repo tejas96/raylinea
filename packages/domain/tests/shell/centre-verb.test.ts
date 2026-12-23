@@ -3,7 +3,7 @@ import { can } from '../../src/authz/policy';
 import { ROLE_PRESETS } from '../../src/authz/roles';
 import { CENTRE_VERB_REQUIRES, centreVerbFor, homeVerbFor } from '../../src/shell/centre-verb';
 
-describe('centreVerbFor — the verb follows the home in force (F7-22)', () => {
+describe('centreVerbFor — the verb follows the home in force', () => {
   it.each(ROLE_PRESETS)(
     '%s: Proposals for the owner, Add lead where another preset may add leads, Start survey where it may only capture surveys, nothing yet elsewhere',
     (preset) => {
@@ -23,12 +23,12 @@ describe('centreVerbFor — the verb follows the home in force (F7-22)', () => {
     {
       home: 'epc_owner',
       verb: 'proposals',
-      by: 'F7-48 — the owner’s centre opens the proposals',
+      by: 'the rule — the owner’s centre opens the proposals',
     },
     {
       home: 'sales_executive',
       verb: 'add_lead',
-      by: 'SCR-SHELL-01 decision 6 — "Add lead" on My Day',
+      by: 'the design decision 6 — "Add lead" on My Day',
     },
     {
       home: 'survey_engineer',
@@ -43,7 +43,7 @@ describe('centreVerbFor — the verb follows the home in force (F7-22)', () => {
     {
       home: 'field_technician',
       verb: null,
-      by: 'no PRD row names an act — the home’s task names it',
+      by: 'no act is named — the home’s task names it',
     },
   ] as const)('$home → $verb ($by)', ({ home, verb }) => {
     expect(centreVerbFor(home)).toBe(verb);
@@ -57,7 +57,7 @@ describe('homeVerbFor — the home’s own button keeps Add lead where the centr
   });
 });
 
-describe('the shell never exposes an act the person’s presets do not permit (F7 §F7.3)', () => {
+describe('the shell never exposes an act the person’s presets do not permit', () => {
   it.each(ROLE_PRESETS)('%s holds the capability each of its verbs performs', (preset) => {
     for (const verb of [centreVerbFor(preset), homeVerbFor(preset)]) {
       if (verb !== null) expect(can([preset], CENTRE_VERB_REQUIRES[verb])).toBe(true);

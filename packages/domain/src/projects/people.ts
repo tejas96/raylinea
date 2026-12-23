@@ -6,7 +6,7 @@ export const PROJECT_MANAGER_PRESETS = [
   'epc_owner',
 ] as const satisfies readonly RolePreset[];
 
-/** Who may be on a crew: the installation team, who sees only the jobs it is on (`F2-14`). */
+/** Who may be on a crew: the installation team, who sees only the jobs it is on. */
 export const PROJECT_CREW_PRESETS = [
   'installation_team_member',
 ] as const satisfies readonly RolePreset[];

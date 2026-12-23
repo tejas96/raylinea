@@ -150,7 +150,7 @@ export class AuthAdminRepository {
   }
 
   /**
-   * Binds a company to a session, and records the sign-in that company never saw (`F2-22`). The
+   * Binds a company to a session, and records the sign-in that company never saw. The
    * signer verified their code BEFORE the company existed, so nothing was written then; this is
    * the moment they begin acting under it, and without the entry every company's founding log
    * opens with a sign-OUT that has no sign-in.
@@ -181,7 +181,7 @@ export class AuthAdminRepository {
     });
   }
 
-  /** Every live session of one account, in ONE write — the revocation sweep (`M01-07`). */
+  /** Every live session of one account, in ONE write — the revocation sweep. */
   async revokeAllSessions(userAccountId: string, at: number): Promise<void> {
     await this.db.transaction(async (tx) => {
       const revoked = await tx
@@ -198,8 +198,8 @@ export class AuthAdminRepository {
   }
 
   /**
-   * Every live session of one account acting under one company — what a deactivation ends
-   * (`F2-20`). It writes no entry of its own: the deactivation that called it already recorded
+   * Every live session of one account acting under one company — what a deactivation ends.
+   * It writes no entry of its own: the deactivation that called it already recorded
    * the act, and the log records acts rather than their consequences.
    */
   async revokeSessionsUnder(userAccountId: string, tenantId: string, at: number): Promise<void> {
@@ -257,8 +257,8 @@ export class AuthAdminRepository {
   }
 
   /**
-   * One auth act, in the SAME transaction as the session write it belongs to (`F2-22`). An
-   * account signing in or out of no company writes nothing: the log is a tenant's own (`F2-23`)
+   * One auth act, in the SAME transaction as the session write it belongs to. An
+   * account signing in or out of no company writes nothing: the log is a tenant's own
    * and there is no tenant to own the entry. The person is both actor and subject.
    */
   private async recordAuthAct(

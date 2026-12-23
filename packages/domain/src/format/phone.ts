@@ -2,8 +2,8 @@ import { asciiDigits } from '../import/text';
 import type { FormatPack } from './pack';
 
 /**
- * Phone DISPLAY, from the market's spec (`F1-49`), and the one reading of a typed or imported number
- * into the E.164 it is stored as (`M02-02`). Storage and transport are always E.164
+ * Phone DISPLAY, from the market's spec, and the one reading of a typed or imported number
+ * into the E.164 it is stored as. Storage and transport are always E.164
  * (`packages/contracts` `phoneE164Schema`); nothing here words a refusal — that is the caller's.
  *
  * The grouping is the PACK's, never a fixed 5+5. That constant lived in two places — the auth
@@ -34,8 +34,8 @@ function groupNationalNumber(digits: string, groups: readonly number[]): string 
  * The national number, digits only — `+91 98450 27746` → `9845027746`. THIS MARKET's calling code
  * is stripped where the value carries it, and a value without one is already national.
  *
- * Exported because the series a caller line belongs to is a property of the national number
- * (`F1-37`), and `calling/routing.ts` reads it. One derivation, so a display and a compliance
+ * Exported because the series a caller line belongs to is a property of the national number,
+ * and `calling/routing.ts` reads it. One derivation, so a display and a compliance
  * check can never disagree about where the code ends.
  */
 export function nationalNumber(pack: FormatPack, value: string): string {
@@ -98,7 +98,7 @@ export interface PhoneDigitsMismatch {
  * Why a typed number cannot be sent a code: its national part has the wrong number of digits
  * for this market (`pack.phone.nsnLength`). `null` when it has exactly the right count. The
  * front door answers this ON THE FIELD when the primary is pressed, never by gating the
- * primary (`SCR-M01-01` decision 2b); the sentence is the screen's, the rule the pack's.
+ * primary; the sentence is the screen's, the rule the pack's.
  */
 export function phoneDigitsMismatch(pack: FormatPack, value: string): PhoneDigitsMismatch | null {
   const typed = nationalNumber(pack, value).length;
@@ -128,7 +128,7 @@ function onlyDiallingPrefix(prefix: string, code: string): boolean {
 }
 
 /**
- * The E.164 a number is stored and matched as (`M02-02`: identity survives any formatting habit and
+ * The E.164 a number is stored and matched as (identity survives any formatting habit and
  * any import) — every way one number is written gives one string: `98450 27746`, `098450-27746`,
  * `+91 (0) 98450 27746`, `0091 9845027746` and `९८४५० २७७४६` all read `+919845027746`. A number
  * written with `+` or `00` and another market's code is kept whole when it has an international

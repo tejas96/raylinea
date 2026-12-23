@@ -23,7 +23,7 @@ const at = (id: string, bearing: number, m: number): RoadPhoto => ({
 });
 const everySees = () => true;
 
-describe('where the provider is asked (T-M05-002, part i)', () => {
+describe('where the provider is asked', () => {
   it('is 10, 25, 45 and 70 m out from the middle of each side of the box round the roofs', () => {
     // Two roofs: the box round them runs 30 m west to 40 m east, 10 m south to 20 m north.
     const asks = roadAsks([

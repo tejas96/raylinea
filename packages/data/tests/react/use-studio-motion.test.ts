@@ -9,7 +9,7 @@ import { stored } from './studio-document-origin';
 import { aDesign, designId, mountedOver, origin } from './studio-origin';
 
 /**
- * How the 3D model moves into a change, through the real client (`T-M05-002`, part e, S18): a
+ * How the 3D model moves into a change, through the real client: a
  * change of state brings one numbered motion for the screen to play; a number on a slider none.
  */
 type WireRoof = StudioDocumentWire['roofs'][number];

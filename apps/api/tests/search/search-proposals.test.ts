@@ -15,7 +15,7 @@ import {
 import { skipWithoutDatabase } from '../support/fixture';
 
 /**
- * Proposals in the global search (`T-M06-025` c; `F6-20`, `F6-22`): found by their customer and by
+ * Proposals in the global search: found by their customer and by
  * their own number, and — every one the searcher reaches — by the words people still type for a
  * priced offer, which are a query alias only: every result says Proposal. A proposal follows its
  * lead's visibility, in its own company.

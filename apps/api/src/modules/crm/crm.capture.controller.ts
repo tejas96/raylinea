@@ -11,7 +11,7 @@ import { actorNameOf, readerOf } from './internal/reader';
 const ADD_EDIT = { capability: 'crm.add_edit_leads' } as const;
 
 /**
- * Capture (`SCR-M02-01`): the live check, quick add and the sheet's enquiry answers — each the
+ * Capture: the live check, quick add and the sheet's enquiry answers — each the
  * add-and-edit grant's, since the check is part of capturing. *Keep both* further needs
  * `crm.dedupe_override`, which the service decides. Creating and logging are records
  * (`create_edit_records`), so a halted company is paused from them.

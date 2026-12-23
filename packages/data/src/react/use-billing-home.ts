@@ -23,7 +23,7 @@ export type BillingSheet = 'invoices' | 'reminders' | 'history' | 'cancel' | 're
 /** An act whose answer is out: it shows pending, and every other act waits for it. */
 export type BillingActing = 'need' | 'method' | 'cancel' | 'refund' | 'pdf';
 
-/** Why an act did not land, said where the person acted (`F7-23` N10). */
+/** Why an act did not land, said where the person acted. */
 export type BillingActFailure =
   | 'gateway_down'
   | 'cancel_not_possible'
@@ -47,16 +47,16 @@ export type BillingFacts =
       readonly owners: TenantOwners | null;
     };
 
-/** How the app opens a page the product does not draw, and the plan screen (`SCR-M12-03`). */
+/** How the app opens a page the product does not draw, and the plan screen. */
 export interface BillingHomeAdapter {
   readonly openExternal: (url: string) => void;
   readonly toPlans: () => void;
 }
 
 /**
- * Billing (`SCR-M12-02`) as both screens draw it, assembled once (Law 11): the page's one read,
+ * Billing as both screens draw it, assembled once (Law 11): the page's one read,
  * the need in force and its one act, the method's update, a PDF, the record sheets and the two
- * asks. Every person may open it (`M12-56`); the Owner reads the whole home, anyone else the
+ * asks. Every person may open it; the Owner reads the whole home, anyone else the
  * standing alone, with no amount, and the owners' names for whose act it is.
  */
 export interface BillingHomeScreen {
@@ -90,7 +90,7 @@ export interface BillingHomeScreen {
   clearDone(): void;
   /**
    * Where focus lands on arrival, when another screen handed the person here — `needs` after the
-   * plans scheduled a downgrade (`SCR-M12-03`); `null` once landed.
+   * plans scheduled a downgrade; `null` once landed.
    */
   readonly arrival: 'needs' | null;
   clearArrival(): void;
@@ -131,7 +131,7 @@ export function useBillingHomeScreen(adapter: BillingHomeAdapter): BillingHomeSc
     setSheetState(next);
     setReason(null);
   };
-  // A second press while an answer is out sends nothing (`F7-23` N5).
+  // A second press while an answer is out sends nothing.
   const inFlight = useRef(false);
 
   const read: Read<BillingFacts> = owner

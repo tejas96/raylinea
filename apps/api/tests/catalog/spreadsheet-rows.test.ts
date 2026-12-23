@@ -1,5 +1,5 @@
 /*
- * The reader's whole-sheet read for the matching pass (`T-M01-030d` decision 2): every row of the
+ * The reader's whole-sheet read for the matching pass: every row of the
  * mapped sheet, at its sheet position and as the file wrote it — the rows the mapping turns into
  * cells. The file is one the read step already opened, so a sheet it does not hold reads as none.
  */
@@ -15,7 +15,7 @@ const A_PRICE = 13_200;
 /** Rows past the top rows the read step keeps, so the whole read is seen to go further. */
 const PAST_THE_SCAN = 5;
 
-describe('reading one sheet whole for the matching pass (`T-M01-030d`)', () => {
+describe('reading one sheet whole for the matching pass', () => {
   it('gives every row of a CSV, past the top rows, by its sheet position and as written', async () => {
     const products = Array.from({ length: HEADER_ROW_SCAN + PAST_THE_SCAN }, (_, row) => [
       'Waaree',

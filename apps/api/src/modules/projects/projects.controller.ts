@@ -9,8 +9,8 @@ import { ProjectsHandoffService } from './projects.handoff.service';
 import { ProjectsService } from './projects.service';
 
 /**
- * The projects' reads (`SCR-M08-01`…`SCR-M08-06`). Every member may ask; the projects they reach
- * are their scope's (`F2-14`) — a preset that reaches none reads an empty board, and a project out
+ * The projects' reads. Every member may ask; the projects they reach
+ * are their scope's — a preset that reaches none reads an empty board, and a project out
  * of reach answers 404. What Mark won opens on is the seller's; a version in force is confirmed by
  * the two people the customer deals with; the crew message is the manager's to send.
  */
@@ -31,7 +31,7 @@ export class ProjectsController {
     people: 'member',
     jobs: 'member',
     wonBasis: { capability: 'sales.mark_won_lost' },
-    // Every member may ask; only the lead's owner or the project's manager is answered (`M08-50`).
+    // Every member may ask; only the lead's owner or the project's manager is answered.
     versionInForcePreview: 'member',
     crewMessage: { capability: 'projects.update_stages' },
   })

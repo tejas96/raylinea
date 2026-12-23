@@ -12,7 +12,7 @@ import { resolvedLength } from '../support/token';
 import { CompanyProfileAsHeld } from './CompanyProfile.story';
 
 /**
- * The company profile's settings life (`SCR-M01-05`, `m-settings`, `d-settings`; the brief's
+ * The company profile's settings life (`m-settings`, `d-settings`; the brief's
  * rulings 54–56): titled by the row that opens it, the parts at the functional density while every
  * field keeps its size, and `Save changes` after the list. The sizes are the brief's
  * (rulings 55–57, `d-settings`).

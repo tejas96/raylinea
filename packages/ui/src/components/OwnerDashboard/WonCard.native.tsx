@@ -18,7 +18,7 @@ import { TargetEditor } from './TargetEditor.native';
 import type { TargetEditing } from './target-draft';
 
 /**
- * Won so far this month on the phone (`M13-17`), against the company's target when one is set; a
+ * Won so far this month on the phone, against the company's target when one is set; a
  * reader who may set it sets or edits it in place. No target and no right to set one: nothing
  * about a target at all.
  */
@@ -92,7 +92,7 @@ export function WonCard(
 }
 
 /**
- * The forecast's honest gap (`M13-14`): no number until proposals price the pipeline — a dashed
+ * The forecast's honest gap: no number until proposals price the pipeline — a dashed
  * outline on the page, not a tile.
  */
 export function ForecastTile({ words }: { words: OwnerDashboardWords }) {

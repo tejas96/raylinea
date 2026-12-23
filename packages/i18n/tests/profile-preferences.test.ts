@@ -12,7 +12,7 @@ import { createTranslator } from '../src/runtime';
 
 const [, , SALES_EXECUTIVE, SURVEY_ENGINEER, DESIGN_ENGINEER] = ROLE_PRESETS;
 
-/** Profile & preferences' words (`SCR-M01-11`): the board's, word for word, in the reader's language. */
+/** Profile & preferences' words: the board's, word for word, in the reader's language. */
 const anjali: SessionUser = {
   id: '8f0c2d1e-0000-4000-8000-0000000000a1',
   name: 'Anjali Kulkarni',

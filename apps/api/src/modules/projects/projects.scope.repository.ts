@@ -4,7 +4,7 @@ import { and, eq, exists, or, type SQL, sql } from 'drizzle-orm';
 import type { MayRead } from '../notification/notification.public';
 
 /*
- * The projects a person may see, as ONE predicate every project read and act applies (`F2-14`):
+ * The projects a person may see, as ONE predicate every project read and act applies:
  * an id outside it answers 404, never 403 — a project out of reach does not exist for them.
  */
 

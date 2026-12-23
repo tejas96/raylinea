@@ -58,7 +58,7 @@ export class MarketPackService {
   /**
    * The pack a phone belongs to, for a message the platform sends to it — refusing a number no
    * market's allowlist covers, and one whose national part is not the length that market fixes
-   * (`F1-49`, `phoneReach`). One answer for the code and the invite, so the two can never
+   * (`phoneReach`). One answer for the code and the invite, so the two can never
    * disagree about where the rail reaches, and a number no rail reaches never becomes an account.
    */
   async deliverablePack(phoneE164: string): Promise<MarketPack> {
@@ -82,7 +82,7 @@ export class MarketPackService {
     return { pack: this.stored(envelope), publishedAt: envelope.publishedAt };
   }
 
-  /** The tenant-facing read: the envelope and the tenant-readable keys, never the book (`F1-25`). */
+  /** The tenant-facing read: the envelope and the tenant-readable keys, never the book. */
   async current(marketCode: string): Promise<MarketPackRead | null> {
     const envelope = await this.packs.currentEnvelope(marketCode);
     if (envelope === null) return null;
@@ -98,7 +98,7 @@ export class MarketPackService {
   }
 
   /**
-   * The stored row, parsed whole (`T-FCORE-017`). A malformed row throws, so the request answers
+   * The stored row, parsed whole. A malformed row throws, so the request answers
    * `INTERNAL`; a property this code does not declare is dropped, never served, and logged, so a
    * row newer than the code during a rolling release reads — and says what it skipped.
    */
@@ -114,7 +114,7 @@ export class MarketPackService {
   }
 
   /**
-   * Publishes a typed literal as its market's next revision (`F1-11`): revision 1 for a market
+   * Publishes a typed literal as its market's next revision: revision 1 for a market
    * with none, the next number when the payload differs, nothing when it does not.
    */
   /**

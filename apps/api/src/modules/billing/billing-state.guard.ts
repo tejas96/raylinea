@@ -16,7 +16,7 @@ import { EntitlementBlockedException } from '../../common/errors/entitlement-blo
 import { BillingStateRepository } from './billing-state.repository';
 
 /**
- * Why a mutation on this row is refused at `now`, or `null` when it may go ahead (`BM-35`): only a
+ * Why a mutation on this row is refused at `now`, or `null` when it may go ahead: only a
  * `paused` cell refuses, so the gate can never move a ✓ to a block. A company with no
  * subscription row is never refused — signup writes one, and refusing would hold a company
  * hostage for our fault.
@@ -39,7 +39,7 @@ export function billingRefusal(
 }
 
 /**
- * The billing-state gate on every mutation (`M12-21`, `M12-23`), bound right after `SessionGuard`
+ * The billing-state gate on every mutation, bound right after `SessionGuard`
  * so the company is known. A read is never gated; a row that no phase can pause skips the read.
  */
 @Injectable()

@@ -6,7 +6,7 @@ import { readPdf } from './read-pdf';
 import { readPhoto } from './read-photo';
 
 /**
- * Your picture's reader (`T-M05-002d`), off the page's thread, so the studio never hangs while a
+ * Your picture's reader, off the page's thread, so the studio never hangs while a
  * 600 MB drone map or a many-page PDF is read. `readerOf` picks the reader by the file's name; what it
  * made goes back with its bytes handed over, never copied.
  */

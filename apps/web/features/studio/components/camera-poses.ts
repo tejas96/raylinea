@@ -7,7 +7,7 @@ import { MathUtils } from 'three';
 import { dotMetres, fieldOfView, seenPerMetre } from './camera-limits';
 
 /**
- * The studio camera's poses (`T-M05-002a`): the tilt and turn of each view, which hand does what in
+ * The studio camera's poses: the tilt and turn of each view, which hand does what in
  * it, and how far the camera stands to frame the ground it is asked to.
  */
 
@@ -24,9 +24,9 @@ export type { GroundBox };
 /** What the camera frames: a ground box, looked at `upM` above the ground (the open roof's top). */
 export interface SceneFit extends GroundBox {
   readonly upM?: number;
-  /** Past the Roof step the camera comes nearer, the aim up to the roof's top (`T-M05-003`). */
+  /** Past the Roof step the camera comes nearer, the aim up to the roof's top. */
   readonly near?: boolean;
-  /** The Structure step: the camera comes as near as a bar of steel (`T-M05-005`). */
+  /** The Structure step: the camera comes as near as a bar of steel. */
   readonly steel?: boolean;
   /**
    * The Panels step's part at the foot: the roofs fill the room over it, each of their sides against
@@ -43,7 +43,7 @@ export interface SceneFit extends GroundBox {
    * each row's panels: an upright window, which has no width to spare, fits them.
    */
   readonly tops?: readonly RoofTop[];
-  /** The side it is looked at from, over the view's own pose (`T-M05-006`): an inverter from before its wall. */
+  /** The side it is looked at from, over the view's own pose: an inverter from before its wall. */
   readonly facing?: Facing;
 }
 
@@ -101,7 +101,7 @@ const POSE: Record<StudioView, { readonly tilt: number; readonly turn: number }>
  * Which hand does what in a view. The top view is a map: a drag pans and nothing tilts. In 3D a
  * drag turns and tilts the camera; on a phone two fingers pinch to zoom and drag to move the
  * view, as on every map — a view that only three fingers could move was one a person could not
- * move (`T-M05-002`). Two fingers up or down together tilt it, and Space + drag moves it on a
+ * move. Two fingers up or down together tilt it, and Space + drag moves it on a
  * desktop (`use-camera-hands.ts`). The library turns and tilts; a move and a pinch are the grip's own
  * (`camera-grip.ts`), which holds what is under the fingers.
  */
@@ -281,7 +281,7 @@ export function sunHoldOf(fit: GroundBox | null): number {
 }
 
 /**
- * The sun's view (`T-M05-002`, A7 and B6): its pose — how far off, the point it looks at, its tilt
+ * The sun's view: its pose — how far off, the point it looks at, its tilt
  * and its turn — and the day's path's radius drawn for it, worked by `domain` for this window.
  */
 export function sunViewIn(

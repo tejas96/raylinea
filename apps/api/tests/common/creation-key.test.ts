@@ -9,7 +9,7 @@ import {
 } from '../../src/common/creation-key';
 
 /**
- * The retry key's two decisions (`F4-07`): which request a key answers — the fingerprint binds
+ * The retry key's two decisions: which request a key answers — the fingerprint binds
  * the actor, the route and the body, so any one of them changed is another request — and what a
  * row an earlier send made means for this send. The lock and the lookup are proven on the wire,
  * in each create route's own suite.
@@ -32,7 +32,7 @@ const keyOf = (overrides: {
     overrides.body ?? BODY,
   );
 
-describe('which request a retry key answers (F4-07)', () => {
+describe('which request a retry key answers', () => {
   it('is none when the send carried no key — an app that has not updated', () => {
     expect(creationKeyOf({}, 'actor-a', ROUTE, BODY)).toBeNull();
   });
@@ -53,7 +53,7 @@ describe('which request a retry key answers (F4-07)', () => {
   });
 });
 
-describe('what an earlier row means for this send (F4-07)', () => {
+describe('what an earlier row means for this send', () => {
   const sent = keyOf({}) as CreationKey;
 
   it.each([

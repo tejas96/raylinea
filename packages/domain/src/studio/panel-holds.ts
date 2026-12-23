@@ -9,7 +9,7 @@ import { isRoofMaterial, type RoofMaterial, type RoofMounting } from './roof-mat
 import type { SteelFloor } from './steel-ground';
 
 /**
- * How a roof holds its panels (`T-M05-004`): the ways its material allows, the first one the start.
+ * How a roof holds its panels: the ways its material allows, the first one the start.
  * Panels lie flat on every sloped roof, and on a flat roof of sheets or tiles, with no choice.
  */
 

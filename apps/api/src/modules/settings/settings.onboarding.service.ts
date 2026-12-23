@@ -17,7 +17,7 @@ import { SettingsRepository } from './settings.repository';
 const FRESH: ProgressRow = { resumeStep: resumeStep({}), stepStates: {}, promptPointStates: {} };
 
 /**
- * The setup corridor (`M01-10`, `M01-29`): where a returning owner resumes, and the one life of
+ * The setup corridor: where a returning owner resumes, and the one life of
  * each prompt-point. The transitions are domain's; this reads the row, applies them, and writes
  * the row back with its resume step kept in step.
  */

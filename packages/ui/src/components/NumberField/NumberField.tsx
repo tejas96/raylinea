@@ -111,8 +111,8 @@ export function NumberField(props: WebNumberFieldProps) {
 
 /**
  * The two lines between the box and its message, each owned by the component that draws it
- * everywhere else: `FieldOverride` for "a person replaced the derived default" (M05-72), and
- * `ValueSource` for "which layer supplied this" (SCR-M01-15).
+ * everywhere else: `FieldOverride` for "a person replaced the derived default", and
+ * `ValueSource` for "which layer supplied this".
  *
  * ONE OF THOSE TWO, NEVER BOTH — an overridden value's own line already says "yours, not the
  * layer's", and two markers under one number make the reader work out which is speaking. Resolving

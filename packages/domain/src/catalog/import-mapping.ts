@@ -10,7 +10,7 @@ import type { ImportSheet } from '../import/sheet';
 import type { CatalogImportField } from './import-columns';
 
 /**
- * The catalog's mapping (`M01-41`): the shared import's mapping over the catalog's fields, held to
+ * The catalog's mapping: the shared import's mapping over the catalog's fields, held to
  * the fields a catalog row cannot do without.
  */
 export type CatalogImportMapping = ImportMapping<CatalogImportField>;

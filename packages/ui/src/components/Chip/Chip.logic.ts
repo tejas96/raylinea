@@ -15,7 +15,7 @@ export const ROLE_KIND_TONE: Record<RoleKind, CategoryHue> = {
 
 /**
  * A team row's standing as a tone — the Status badge's and the Avatar `mark`'s alike, so the dot
- * on a face and the word beside it can never disagree (`SCR-M01-12`).
+ * on a face and the word beside it can never disagree.
  */
 export const TEAM_STATUS_TONE: Record<
   TeamRowStatus,

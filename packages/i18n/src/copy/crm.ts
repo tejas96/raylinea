@@ -1,5 +1,5 @@
 /**
- * The CRM's copy (`M02`), re-exported once so the package root names one line for the whole
+ * The CRM's copy, re-exported once so the package root names one line for the whole
  * area: the vocabulary and marks every lead surface shares, each screen's words, and the notices
  * and messages the api writes. Each module below is the copy; this file holds none of its own.
  */

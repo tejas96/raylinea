@@ -2,7 +2,7 @@ import type { GroundPoint } from './ground';
 import { distanceToSegment, roofsOverlap } from './roof-shape';
 
 /**
- * Roofs that touch (`T-M05-002`, parts b and g): two outlines within 30 cm are one building — LiDAR
+ * Roofs that touch: two outlines within 30 cm are one building — LiDAR
  * moves them as one, and the magnet guides a drawing on it by every roof of it alone.
  */
 

@@ -14,7 +14,7 @@ export interface StoredCollections {
 }
 
 /**
- * How customers pay the company (`SCR-M11-04`): one row per company, written by its owner, every
+ * How customers pay the company: one row per company, written by its owner, every
  * change audited — a changed UPI ID sends every later payment to a new account.
  */
 @Injectable()

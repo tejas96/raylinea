@@ -2,10 +2,10 @@ import type { CalendarDate } from '../format/holidays';
 import { BLOCKER_PARTIES, type BlockerParty, type BlockerReason } from './vocabulary';
 
 /**
- * What needs a person (ruling 2026-11-10, `M08-23`): the acts only they can do — an early proof
+ * What needs a person (ruling 2026-11-10): the acts only they can do — an early proof
  * to confirm, a proof missing, a promised install date passed — and, apart from them, the waits,
  * grouped by who the company waits on with its own first and each group oldest first. Nothing
- * here is on a clock: an old project is the days figure, never a "stuck" flag (`M08-12`).
+ * here is on a clock: an old project is the days figure, never a "stuck" flag.
  */
 
 /** Why a project is on a person's list, in the order the list shows them. */
@@ -25,7 +25,7 @@ export interface NeedsYouFacts {
   readonly earlyProof: boolean;
   readonly missingProof: boolean;
   readonly installDatePassed: boolean;
-  /** A part of the price is due and not fully paid (`M11-53`). */
+  /** A part of the price is due and not fully paid. */
   readonly moneyDue: boolean;
   readonly wait: {
     readonly party: BlockerParty;

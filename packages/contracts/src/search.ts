@@ -9,7 +9,7 @@ import { unauthenticatedEnvelope } from './error';
 const c = initContract();
 
 /*
- * Global search (`F6-24`, `T-FPLAT-020`, `SCR-SHELL-02`): one read over leads, customers, people
+ * Global search: one read over leads, customers, people
  * and catalog items, each group scoped as its own domain is and never billing-gated. A number
  * normalises and an exact match ranks first, then name and city prefixes. Each later module adds
  * its group as a new property (Law 9).
@@ -27,7 +27,7 @@ function groupOf<T extends z.ZodTypeAny>(row: T) {
   return z.object({ total: z.number().int().nonnegative(), items: z.array(row) });
 }
 
-/** A lead row carries its R9 state — a junk lead is found here and nowhere else (`M02-55`). */
+/** A lead row carries its R9 state — a junk lead is found here and nowhere else. */
 export const searchLeadSchema = z.object({
   id: uuidSchema,
   name: z.string().nullable(),
@@ -58,7 +58,7 @@ export const searchCatalogItemSchema = z.object({
 });
 
 /**
- * A proposal (`F6-22`): found by its number, its customer's name or city, and by the words people
+ * A proposal: found by its number, its customer's name or city, and by the words people
  * still type for a priced offer — an alias of the query only, never a word the product shows.
  */
 export const searchProposalSchema = z.object({

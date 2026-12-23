@@ -2,7 +2,7 @@ import type { ObjectKind } from '@raylinea/domain';
 import type { ShellGlyphName } from '@raylinea/ui';
 
 /**
- * The small picture of what a thing is, on its tag in the top view (`T-M05-003`; owner
+ * The small picture of what a thing is, on its tag in the top view (owner
  * 2026-12-05: "a 2D view like Reslink's", where each obstruction carries a tag): a picture, never a
  * word, so it reads the same in every language.
  */

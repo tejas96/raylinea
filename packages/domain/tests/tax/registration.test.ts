@@ -4,7 +4,7 @@ import { packLabel } from '../../src/format/languages';
 import { IN_TAX } from '../../src/tax/pack';
 import { checkTaxRegistration, placeOfArea, placeOfRegistration } from '../../src/tax/registration';
 
-describe('checkTaxRegistration — the format, explained, never a wall (M01-25, F1-13)', () => {
+describe('checkTaxRegistration — the format, explained, never a wall', () => {
   it.each([['27ABCDE1234F1Z5'], ['07AAACI1681G1ZY'], ['29AAAAA0000A1Z0']])(
     'accepts a well-formed value %s',
     (value) => {
@@ -37,7 +37,7 @@ describe('checkTaxRegistration — the format, explained, never a wall (M01-25, 
   });
 });
 
-describe('placeOfArea — a customer’s region as the place rule compares it (M06-34)', () => {
+describe('placeOfArea — a customer’s region as the place rule compares it', () => {
   it.each([
     ['IN-MH', '27'],
     ['IN-GJ', '24'],

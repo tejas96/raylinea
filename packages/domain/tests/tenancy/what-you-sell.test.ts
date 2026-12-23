@@ -16,7 +16,7 @@ import {
 
 const nothing: WhatYouSellAnswers = { segment: null, typicalSystemKwp: null };
 
-describe('columnHoldsTypicalSystemSize — a figure the column stores as written (M01-23)', () => {
+describe('columnHoldsTypicalSystemSize — a figure the column stores as written', () => {
   it.each([
     [0.01, true],
     [5.5, true],
@@ -30,7 +30,7 @@ describe('columnHoldsTypicalSystemSize — a figure the column stores as written
   });
 });
 
-describe('isTypicalSystemSize — what counts as a declared size (M01-23)', () => {
+describe('isTypicalSystemSize — what counts as a declared size', () => {
   it.each([
     { kwp: 0.01, why: 'the smallest figure two decimals hold' },
     { kwp: 5, why: 'a home' },

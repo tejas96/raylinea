@@ -8,8 +8,8 @@ import {
 import { NOTIFICATION_TYPES } from '../../src/notifications/types';
 
 /**
- * The centre's list, decided once for both apps (`F6-12`, `F6-17`, `F6-07`, `F4-27`). Items arrive
- * newest first, as the server sends them; every day is the TENANT's (`F1-10`).
+ * The centre's list, decided once for both apps. Items arrive
+ * newest first, as the server sends them; every day is the TENANT's.
  */
 const IST = 'Asia/Kolkata';
 const NOW = Date.parse('2026-08-19T10:50:00Z'); // 16:20 in Nashik, Wed 19 Aug 2026
@@ -28,7 +28,7 @@ function item(emittedAt: string, groupKey: string | null, read = false): CentreN
 const view = (items: readonly CentreNotification[]) =>
   centreView(items, { now: NOW, timeZone: IST, hasMore: false });
 
-describe('centreView — rows (F6-12)', () => {
+describe('centreView — rows', () => {
   it('groups equal keys into one row at the newest member, members newest first', () => {
     const newest = item('2026-08-19T10:18:00Z', 'k');
     const single = item('2026-08-19T09:00:00Z', null);
@@ -58,7 +58,7 @@ describe('centreView — rows (F6-12)', () => {
   });
 });
 
-describe('centreView — days on the tenant clock (F1-10)', () => {
+describe('centreView — days on the tenant clock', () => {
   it.each([
     ['00:00 IST is today', '2026-08-18T18:30:00Z', 0],
     ['23:59 IST the day before is yesterday', '2026-08-18T18:29:00Z', 1],
@@ -83,7 +83,7 @@ describe('centreView — days on the tenant clock (F1-10)', () => {
   });
 });
 
-describe('centreView — mark all read (F6-07, F4-27)', () => {
+describe('centreView — mark all read', () => {
   it.each([
     ['nothing listed', [], false],
     // A type-group filter can hide every unread while the bell still counts some elsewhere.

@@ -4,7 +4,7 @@ import type { Translator } from '../runtime';
 type T = Translator['t'];
 
 /**
- * Rails on a sheet or tile roof (`T-M05-005`): the panels turned for rail-less, worked out by the Panels
+ * Rails on a sheet or tile roof: the panels turned for rail-less, worked out by the Panels
  * step's own layout before its yes, and a rail's supports, closer in the edge strip where the wind
  * pulls hardest, with the reason and where it comes from. Figures come in the reader's format; never a
  * word that says strong, safe, enough or passed.

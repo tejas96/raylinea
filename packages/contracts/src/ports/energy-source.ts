@@ -1,16 +1,16 @@
 import type { Coordinate, EnergyDatabase } from '@raylinea/domain';
 
 /**
- * The port the market's energy source of record answers through (`F8-08`, `M06-10`): one point in,
+ * The port the market's energy source of record answers through: one point in,
  * what 1 kWp generates there each month at ZERO system loss out, with the database the answer
- * named. A proposal scales it by its size and applies its efficiency once (`T-M06-033`), so the
+ * named. A proposal scales it by its size and applies its efficiency once, so the
  * source is asked once per point and never once per proposal.
  *
  * The v1 adapter is PVGIS, a free public service with no account. It is asked with a fixed
  * timeout, and a source that does not answer in time REJECTS: the caller then fills from the
- * built-in estimate and labels it so (`F8-10`) — the step never waits on a third party.
+ * built-in estimate and labels it so — the step never waits on a third party.
  *
- * Its second question (`T-M05-004`) is what one plane of panels makes there in a year, so the studio
+ * Its second question is what one plane of panels makes there in a year, so the studio
  * can say what a tilt and a direction cost a design.
  */
 export interface EnergyAnswer {

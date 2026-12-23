@@ -1,11 +1,11 @@
 /**
- * An amount as a whole number of the document currency's minor unit — paise under INR
- * (`F1-07`). The generic value the product computes with: a currency's own units are never
+ * An amount as a whole number of the document currency's minor unit — paise under INR.
+ * The generic value the product computes with: a currency's own units are never
  * named on it, and the currency is stamped once, on the document root, never per amount.
  *
  * A brand, so a rupee figure cannot be handed in where paise are due: `minorUnits()` is the
  * only door in and it refuses a fraction. Everything downstream is integer arithmetic, which is
- * what makes sums reconcile to the minor unit by construction (`M11-08`).
+ * what makes sums reconcile to the minor unit by construction.
  */
 declare const MINOR_UNITS: unique symbol;
 

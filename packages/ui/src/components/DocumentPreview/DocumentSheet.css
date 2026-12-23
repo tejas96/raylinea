@@ -184,7 +184,7 @@
   color: var(--text-tertiary);
 }
 
-/* F7-09: an identifier or a phone prints in the mono face with tabular figures — on paper as on
+/* An identifier or a phone prints in the mono face with tabular figures — on paper as on
    screen. Only the figure takes it; its label ("GSTIN") stays in the document's face. */
 .hg-doc-figure {
   font-family: var(--font-mono);

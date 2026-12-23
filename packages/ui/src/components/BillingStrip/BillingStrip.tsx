@@ -24,7 +24,7 @@ const MARK: Record<BillingStripMark, ReactNode> = {
 type Frame = RefObject<HTMLDivElement | null>;
 
 /**
- * The shell's slot (`SCR-SHELL-06`). The frame stays while the read swaps what it holds, so
+ * The shell's slot. The frame stays while the read swaps what it holds, so
  * `Try again` hands focus to it.
  */
 export function BillingStripSlot({ read, words, ...acts }: BillingStripSlotProps) {
@@ -55,7 +55,7 @@ export function BillingStripSlot({ read, words, ...acts }: BillingStripSlotProps
   );
 }
 
-/** `SCR-SHELL-06`'s strip: the trial's chip, or the title, its rows, the working and one act. */
+/** The strip: the trial's chip, or the title, its rows, the working and one act. */
 export function BillingStrip({ strip, words, onAct, acting, failure }: BillingStripProps) {
   const frame = useRef<HTMLDivElement>(null);
   return (

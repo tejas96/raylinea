@@ -24,7 +24,7 @@ class MainApplication : Application(), ReactApplication {
 
   override fun onCreate() {
     super.onCreate()
-    // The app is light-only (F7-04). Without this a phone in dark mode reports night to every
+    // The app is light-only. Without this a phone in dark mode reports night to every
     // window, and React Native then draws light system buttons on a dark bar under a white page —
     // on the activity and on each dialog it opens.
     AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)

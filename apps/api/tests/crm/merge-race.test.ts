@@ -18,7 +18,7 @@ import {
 } from './support';
 
 /**
- * A write that names a customer at the moment that customer is merged away (`M02-60`): it queues
+ * A write that names a customer at the moment that customer is merged away: it queues
  * behind the merge and then meets the tombstone as gone, so no contact, primary, referral or
  * kept-both link ever lands on a merged customer. A write on one of the loser's leads queues behind
  * the merge too and then finds the lead on the survivor — never a deadlock, never a false 404 —

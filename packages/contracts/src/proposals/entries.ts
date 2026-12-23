@@ -13,7 +13,7 @@ import { proposalRowSchema } from './detail';
 import { proposalEntryFilterSchema } from './vocabulary';
 
 /*
- * The Proposals page (`SCR-M06-19`, `T-M05-001b`): the proposals of the leads the reader may see
+ * The Proposals page: the proposals of the leads the reader may see
  * and, between them by time, each design that has no proposal yet. A route of its own, because the
  * list's rows (`GET /proposals`) are proposals alone, and an app built before designs reads them.
  * The page is the host's: it reads the studio's vocabulary, and the studio never reads this file.
@@ -68,9 +68,9 @@ const proposalEntriesObject = z.object({
   currencyCode: currencyCodeSchema,
   rows: paginated(proposalEntrySchema),
   counts: proposalEntryCountsSchema,
-  /** What the waiting proposals are worth together — a pipeline figure, never revenue (`M13-03`). */
+  /** What the waiting proposals are worth together — a pipeline figure, never revenue. */
   waitingValue: amountSchema,
-  /** *New proposal* is offered only to who can save the lead it starts with (`T-M06-032`). */
+  /** *New proposal* is offered only to who can save the lead it starts with. */
   canStart: z.boolean(),
 });
 /** Named, so each route that carries it references the name rather than spelling its whole type. */

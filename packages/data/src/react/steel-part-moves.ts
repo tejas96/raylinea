@@ -37,7 +37,7 @@ import type { SteelLegMoves, SteelLegPull } from './steel-legs-view';
 import { steelPartSized } from './steel-part-sized';
 
 /**
- * The acts on a picked leg (`T-M05-005`): a pull let go, an arrow key, a section, a height, a copy, a
+ * The acts on a picked leg: a pull let go, an arrow key, a section, a height, a copy, a
  * new line, one taken out. Each is one change, one Undo step
  * through the step's one commit. Made each render and kept stable by the caller (`useStableMoves`), so
  * each reads the newest state.

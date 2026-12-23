@@ -35,7 +35,7 @@ export interface StudioFocusFacts {
   readonly lidarFoot: boolean;
   /** The road view: closed, beside the design or big; `null` where it is not offered. */
   readonly road: 'closed' | 'beside' | 'big' | null;
-  /** The step in hand: the Objects step keeps only its own tools (`T-M05-003`). */
+  /** The step in hand: the Objects step keeps only its own tools. */
   readonly step: StepInHand;
   /** The Objects step shows the roofs' edge lengths (Dims). */
   readonly objectsLengths: boolean;
@@ -48,8 +48,8 @@ export interface StudioFocusFacts {
 }
 
 /**
- * Which parts the studio shows (focus mode, `T-M05-002`, part b): the roof step's job, what is open
- * over it, the view and LiDAR (`T-M05-002g`), on a phone-width screen or a wider one.
+ * Which parts the studio shows (focus mode, part b): the roof step's job, what is open
+ * over it, the view and LiDAR, on a phone-width screen or a wider one.
  */
 export function studioFocusOf(input: StudioFocusFacts): (phone: boolean) => FocusParts {
   const { saving } = input;

@@ -17,11 +17,11 @@ export const databaseUrlSchema = z.string().url().startsWith('postgres');
 export const adminDatabaseUrlSchema = databaseUrlSchema.optional();
 
 /**
- * The TCP/RESP endpoint, never the Upstash REST URL (docs/engineering/03 §7).
+ * The TCP/RESP endpoint, never the Upstash REST URL.
  *
- * Redis is NOT the orchestrator any more — ADR-0025 moved that to Temporal, which has its own
- * PostgreSQL and never touches this. Redis stays for rate limiting and SSE fan-out
- * (docs/engineering/08 §7), and for the superseded BullMQ scaffold until Track 7 cuts over.
+ * Redis is NOT the orchestrator any more — that moved to Temporal, which has its own
+ * PostgreSQL and never touches this. Redis stays for rate limiting and SSE fan-out,
+ * and for the superseded BullMQ scaffold until Track 7 cuts over.
  * Removing BullMQ therefore does not remove this variable.
  *
  * Temporal's own connection variables (address, namespace, mTLS paths, token source) land in
@@ -96,7 +96,7 @@ export const WEB_PORT_DEFAULT = 3002;
 export const nodeEnvSchema = z.enum(['development', 'test', 'production']).default('development');
 
 /**
- * Temporal (ADR-0025). Shared by apps/api (which STARTS workflows) and apps/worker (which
+ * Temporal. Shared by apps/api (which STARTS workflows) and apps/worker (which
  * EXECUTES them) — one description, two consumers, which is what this file is for.
  *
  * The certificate paths are FILES, not inline PEM. A private key in an environment variable

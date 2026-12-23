@@ -15,10 +15,10 @@ import type { RichTextValue } from './rich-text';
 import type { TimelinePhase } from './timeline-template-defaults';
 
 /**
- * The sample deal Proposal defaults draws the company's own defaults over (`T-M01-030`): a 3 kW
+ * The sample deal Proposal defaults draws the company's own defaults over: a 3 kW
  * home system, so the stage shows the real pages a customer gets rather than a drawing of them.
- * AUTHORED, never computed: every amount below is written as it stands, the way `M06-35`'s worked
- * case states it, because no device works out a money figure (`F4-04`). The payment plan therefore
+ * AUTHORED, never computed: every amount below is written as it stands, the way the worked
+ * case states it, because no device works out a money figure. The payment plan therefore
  * prints its shares and no amounts — those are the server's, on a real proposal. Its customer's
  * name and place are the reader's words and arrive with the company's own facts.
  */
@@ -57,7 +57,7 @@ const LINE = {
   certifications: [],
 } as const;
 
-/** The parts the sample system names: brand names are facts and are never translated (`F3-08`). */
+/** The parts the sample system names: brand names are facts and are never translated. */
 const COMPONENTS: readonly ComponentLine[] = [
   {
     ...LINE,
@@ -143,7 +143,7 @@ function moneyOf(input: TemplateSampleInput): ProposalMoney {
     netCost: offered ? NET_COST : PAYABLE,
     margin: null,
     perKw: null,
-    /* The plan prints its shares alone: a part's amount is the server's to work out (`F4-04`). */
+    /* The plan prints its shares alone: a part's amount is the server's to work out. */
     tranches: null,
     figures: {
       payable: figure(PAYABLE),
@@ -185,7 +185,7 @@ function savingsOf(formats: FormatPack): ProposalSavings {
 /**
  * The version the defaults' stage draws: the company's own cover, pages, terms, timeline, plan and
  * account over the sample deal. A change to a default changes the page beside it, because the page
- * is the document's own (`T-M06-015`: one renderer).
+ * is the document's own (one renderer).
  */
 export function templateSampleSnapshot(input: TemplateSampleInput): ProposalVersionSnapshot {
   const { customer } = input;
@@ -225,7 +225,7 @@ export function templateSampleSnapshot(input: TemplateSampleInput): ProposalVers
         tariffRise: basisPoints(300),
         horizonYears: HORIZON_YEARS,
       },
-      /* The company's timeline states no durations (`M01-52`), so the sample prints none. */
+      /* The company's timeline states no durations, so the sample prints none. */
       timeline: input.phases.map((phase) => ({ ...phase, durationDays: null })),
       payment: { templateId: null, tranches: input.tranches },
       components: COMPONENTS,

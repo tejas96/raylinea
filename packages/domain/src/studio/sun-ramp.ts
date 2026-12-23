@@ -1,5 +1,5 @@
 /**
- * The sun a panel keeps, on the sun's colours (`T-M05-004`, S34): full sun is the bright end, and what a
+ * The sun a panel keeps, on the sun's colours: full sun is the bright end, and what a
  * roof never keeps in a place worth a panel is the dark one.
  */
 

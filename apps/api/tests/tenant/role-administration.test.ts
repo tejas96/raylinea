@@ -22,7 +22,7 @@ import {
 } from '../support/fixture';
 
 /**
- * The guarded transitions against REAL state (`F2-19`, `F2-20`). The decision itself is proven
+ * The guarded transitions against REAL state. The decision itself is proven
  * pure in `packages/domain/tests/authz/administration.test.ts`; what only a database can show is
  * the transaction around it — that a refusal writes nothing, that a role set is REPLACED rather
  * than added to, that every change moves the authorization version on, and that ending someone's
@@ -36,7 +36,7 @@ import {
 
 /**
  * The presets by their PART in the law rather than by name: the one the guard protects, and two
- * others in the order the matrix fixes them (`F2-25`). Derived from the model's own tuple, so a
+ * others in the order the matrix fixes them. Derived from the model's own tuple, so a
  * preset renamed there renames it here and this file never becomes a second copy of the twelve.
  */
 const OWNER = FOUNDER_ROLE;
@@ -156,7 +156,7 @@ describe.skipIf(skip)(
       ).toBe('not-active');
     });
 
-    it('answers a second deactivation — the retry — with the member, writing nothing (F4-07)', async () => {
+    it('answers a second deactivation — the retry — with the member, writing nothing', async () => {
       const before = await versionOf(spareHere.membershipId);
       const again = done(await tenants.deactivate(here.tenantId, spareHere.membershipId, by()));
       expect(again).toMatchObject({ membershipId: spareHere.membershipId, status: 'deactivated' });

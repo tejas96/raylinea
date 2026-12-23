@@ -7,7 +7,7 @@ import { sell } from './proposals-origin';
 import { originActs } from './proposals-origin-acts';
 
 /**
- * The builder's two ways back (`T-M06-008`, `T-M06-006`) through the real client: step 6's *Reset to
+ * The builder's two ways back through the real client: step 6's *Reset to
  * company timeline* puts the company's template back over a rep's edit, and step 4's ↺ puts the
  * filled figures back over the person's own months, labelled `estimated` as the server answers them.
  */
@@ -19,7 +19,7 @@ const COMPANY_TIMELINE = [
 const FILLED = [354, 372, 438, 450, 456, 354, 288, 294, 336, 378, 348, 336];
 const TYPED = [300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300];
 
-describe('step 6 — Reset puts the company’s timeline back (T-M06-008)', () => {
+describe('step 6 — Reset puts the company’s timeline back', () => {
   it('a rep’s own steps give way to the company’s template in force', async () => {
     const draft = proposalDetail({});
     draft.document.fields.timeline = [
@@ -41,7 +41,7 @@ describe('step 6 — Reset puts the company’s timeline back (T-M06-008)', () =
   });
 });
 
-describe('step 4 — ↺ puts the filled figures back after an edit (T-M06-006)', () => {
+describe('step 4 — ↺ puts the filled figures back after an edit', () => {
   it('the person’s own months give way to the source’s, labelled estimated', async () => {
     const draft = proposalDetail({});
     const source = { kind: 'record' as const, databases: ['ERA5' as const] };

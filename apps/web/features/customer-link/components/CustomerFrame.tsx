@@ -12,7 +12,7 @@ import {
 } from '@raylinea/ui';
 import type { ReactNode, Ref } from 'react';
 
-/** The company as the page dresses itself (`F5-81`): its name, its mark and its colour. */
+/** The company as the page dresses itself: its name, its mark and its colour. */
 export interface FrameCompany {
   readonly name: string;
   readonly logoUrl: string | null;
@@ -20,7 +20,7 @@ export interface FrameCompany {
 }
 
 /**
- * Every page of the customer's link (`SCR-F5-01`…`04`): the company's surface — its mark, its name
+ * Every page of the customer's link: the company's surface — its mark, its name
  * and the shades derived from its colour, in light and in dark — a column that is one hand wide on
  * a phone and two columns at the desktop's room, and the bar that stays in thumb reach.
  */
@@ -125,7 +125,7 @@ export function PageNote({
   title: TranslatedText;
   children?: ReactNode;
   moment?: ReactNode;
-  /** Where focus lands once the act this note answers has gone (`F7-23` N5). */
+  /** Where focus lands once the act this note answers has gone. */
   noteRef?: Ref<HTMLDivElement>;
 }) {
   return (

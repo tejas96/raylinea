@@ -5,7 +5,7 @@ import { isOutboundVoiceAvailable } from '../../src/calling/voice';
 
 const NO_VOICE: CallingRulesPack = { ...IN_CALLING_RULES, voice: { declared: false } };
 
-describe('isOutboundVoiceAvailable — absence is a hard disable (F1-16)', () => {
+describe('isOutboundVoiceAvailable — absence is a hard disable', () => {
   it('is available in IN, whose pack declares the TRAI ruleset', () => {
     expect(isOutboundVoiceAvailable(IN_CALLING_RULES)).toBe(true);
   });

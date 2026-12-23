@@ -7,7 +7,7 @@ import { FaultLine, KindChoice, MadeChoice, WalkNumber } from './StudioSteelWalk
 import type { WalksFacts } from './walks-facts';
 
 /**
- * One walkway's choices (`T-M05-005`, `K02`): its kind — only those that fit this roof, the rest behind
+ * One walkway's choices: its kind — only those that fit this roof, the rest behind
  * *Other kinds* with their reason —, what it is made of, its width and height, each edge on its own, its way
  * up, what holds it, and its faults. Each change stands at once and is one Undo; *This walkway · All
  * walkways* stays pinned above *Undo* and *Done*, and starts on this walkway each time.

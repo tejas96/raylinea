@@ -5,13 +5,13 @@ import { DOOR_PATH } from '../shell';
 export const LEADS_PATH = DOOR_PATH.leads;
 
 /**
- * Quick add for a lead this customer referred (`M02-16`): the add door with the referrer named.
+ * Quick add for a lead this customer referred: the add door with the referrer named.
  * The quick add screen reads `referredBy`.
  */
 export const referralPath = (leadId: string): string =>
   `${DOOR_PATH.add_lead}?referredBy=${encodeURIComponent(leadId)}`;
 
-/** Customer merge with this customer as the survivor, and the other record when known (`SCR-M02-06`). */
+/** Customer merge with this customer as the survivor, and the other record when known. */
 export const mergePath = (survivorId: string, loserId?: string): string =>
   `/customers/merge?survivorId=${encodeURIComponent(survivorId)}${
     loserId === undefined ? '' : `&loserId=${encodeURIComponent(loserId)}`

@@ -39,7 +39,7 @@ export interface TenantRead extends TenantFacts {
 /** Everything the effective read resolves, from one tenant transaction. */
 export interface TenantSettingsRead {
   readonly tenant: TenantRead;
-  /** The picture new proposals' covers start with (`T-M01-030`); `null` until the company picks one. */
+  /** The picture new proposals' covers start with; `null` until the company picks one. */
   readonly coverPicture: CoverPicture | null;
   readonly settings: TenantSettings;
   readonly bankDetailsTyped: BankDetailsTyped | null;
@@ -50,8 +50,8 @@ export interface TenantSettingsRead {
  * The tenant's settings on the runtime pool, inside the tenant transaction: the one read the
  * effective resolver makes, and the writes that stay within tenant scope. The profile's company
  * facts live on `tenant`, an ARMED registry written on the admin path, so that write is
- * `settings.admin.repository.ts`'s. A save equal to what is stored writes and records nothing
- * (`F4-07`): it answers the stored value.
+ * `settings.admin.repository.ts`'s. A save equal to what is stored writes and records nothing:
+ * it answers the stored value.
  */
 @Injectable()
 export class SettingsRepository {
@@ -145,7 +145,7 @@ export class SettingsRepository {
     });
   }
 
-  /** The tenant's additions replaced whole; the pack's own days are never here to remove (`F1-17`). */
+  /** The tenant's additions replaced whole; the pack's own days are never here to remove. */
   async replaceHolidays(
     tenantId: string,
     holidays: readonly TenantHoliday[],

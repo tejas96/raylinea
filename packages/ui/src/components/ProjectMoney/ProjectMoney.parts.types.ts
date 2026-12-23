@@ -10,7 +10,7 @@ import type { DatePickerWords } from '../DatePicker/DatePicker.types';
 import type { NumberFieldWords } from '../NumberField/NumberField.types';
 
 /**
- * The money sheets over the payments screen (`SCR-M11-02`, `SCR-M11-03`): collect a part — its UPI
+ * The money sheets over the payments screen: collect a part — its UPI
  * QR for exactly what it owes, or the bank — record money that arrived, and say why for a reversal
  * or a waiver. While a send is out the fields are inert and every way out waits; a refusal is said
  * inside the sheet, above its send.
@@ -23,7 +23,7 @@ export interface MoneyPhoto {
   readonly preview: string;
 }
 
-/** What a person typed to record money (`M11-34`); the amount is the market's decimal text. */
+/** What a person typed to record money; the amount is the market's decimal text. */
 export interface MoneyTyped {
   readonly partId: string;
   readonly amount: string;
@@ -56,7 +56,7 @@ export type MoneySheetForm =
       readonly onPickPhoto: () => void;
       readonly onRemovePhoto: () => void;
       readonly recorder: string;
-      /** Whether the typed reference is already on a receipt, said before the save (`M11-38`). */
+      /** Whether the typed reference is already on a receipt, said before the save. */
       readonly reference: ReferenceStanding;
       readonly onReference: (typed: string) => void;
       readonly onSend: (typed: MoneyTyped) => void;
@@ -172,7 +172,7 @@ export interface EarlierPlanWords {
 }
 
 /**
- * **The earlier plan** (`T-M06-025` DONE WHEN, `M11-14`): once a newer version's plan is put in
+ * **The earlier plan**: once a newer version's plan is put in
  * force, the replaced parts stay viewable under the live plan — folded, so the plan in force stays
  * the one in view; opened, each replaced plan with the version it belonged to, when and by whom,
  * and its parts with their stage and amount. Drawn only when a plan was replaced.

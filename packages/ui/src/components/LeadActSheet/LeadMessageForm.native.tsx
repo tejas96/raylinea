@@ -10,7 +10,7 @@ import { LeadActSend, type LeadFormFrame } from './LeadActSend.native';
 import type { LeadActForm } from './LeadActSheet.types';
 
 /**
- * The message to copy (`M02-33`, `M02-47`): which message, its text composed for this lead, and
+ * The message to copy: which message, its text composed for this lead, and
  * the phone's share sheet — which holds Copy and the person's own apps. It is sent from their own
  * phone; nothing here ever claims a delivery.
  */

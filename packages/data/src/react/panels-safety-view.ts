@@ -1,7 +1,7 @@
 import type { GroundPoint, ModelPoint, SafetyItem, SafetyKind, SightAt } from '@raylinea/domain';
 import type { PointerScale } from './roof-step-view';
 
-/** Safety and free space, as the screen draws it (`T-M05-004`, S35, R35). */
+/** Safety and free space, as the screen draws it. */
 
 /** A length on its slider, in metres. */
 export interface LengthOnSlider {

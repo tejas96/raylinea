@@ -13,7 +13,7 @@ import {
 } from './roof-parts';
 
 /**
- * The numbers a roof's sheet sets beyond its height (`T-M05-002`, part e): for each, its slider's
+ * The numbers a roof's sheet sets beyond its height: for each, its slider's
  * track, how far typing takes it, the studio's own value, and how a person's value is kept. A roof
  * stores only what a person set: an absent value is the studio's, so a reset takes it away and a
  * later change of material or market still reaches it. A side's own parapet height, setback,

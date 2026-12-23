@@ -8,8 +8,8 @@ import type { CatalogSpec } from './spec-shapes';
 import { catalogSpecSchema } from './specs';
 
 /**
- * A catalog release's lines (M01-43): what one publish says about one item, as a before and an
- * after rather than a list of names (`SCR-M01-15` decision 4). The snapshot is the item's stored
+ * A catalog release's lines: what one publish says about one item, as a before and an
+ * after rather than a list of names. The snapshot is the item's stored
  * facts — the rate in force as `CatalogRate` (its amount in minor units, converted from the
  * ledger's decimal column at the write), the override's percent as the two-decimal text it is
  * kept as — never a resolved view, so a line written by one release reads unchanged on every
@@ -82,8 +82,7 @@ const storedSnapshotSchema = z.discriminatedUnion('kind', [
 export type CatalogReleaseSnapshotEnvelope = z.input<typeof storedSnapshotSchema>;
 
 /**
- * A stored line read whole: unknown keys dropped, the amount re-minted through its one door
- * (`F1-07`).
+ * A stored line read whole: unknown keys dropped, the amount re-minted through its one door.
  */
 export function readReleaseSnapshot(stored: unknown): CatalogReleaseSnapshot {
   const snapshot = storedSnapshotSchema.parse(stored);

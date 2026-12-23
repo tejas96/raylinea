@@ -22,8 +22,8 @@ import { expectNoSidewaysScroll } from '../support/layout';
 import { freshMobile } from '../support/phone';
 
 /**
- * The company profile a new owner meets after the what-you-sell step (`SCR-M01-05`; `M01-24`,
- * `M01-25`). Like the steps before it has no address of its own: the inside group's gate draws it
+ * The company profile a new owner meets after the what-you-sell step.
+ * Like the steps before it has no address of its own: the inside group's gate draws it
  * where the shell would be, so this file is named for the screen and holds no look — the screen's
  * measures are `components/CompanyProfile*.spec.tsx`'s.
  */
@@ -152,7 +152,7 @@ test('what the owner types is what is saved: the address, a tax number taken in 
   });
   expect((await recorded).postDataJSON()).toEqual({ state: 'completed' });
   await expect(inviteStep(page, en)).toBeVisible();
-  // In setup the next step is the answer: no saved toast (`SCR-M01-05` ruling 59).
+  // In setup the next step is the answer: no saved toast.
   await expect(page.getByText(en.t(COMPANY_PROFILE.saved), { exact: true })).toHaveCount(0);
 });
 

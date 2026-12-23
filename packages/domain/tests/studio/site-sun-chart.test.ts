@@ -7,7 +7,7 @@ import { sunChartRoofOf } from '../../src/studio/site-sun-shown';
 import { blockersOver } from './site-support';
 
 /**
- * The sun chart (`T-M05-002`, part g, board G10): a wall south of the roof shades the winter sun
+ * The sun chart: a wall south of the roof shades the winter sun
  * at noon in India and never June's, which crosses to the north; far hills shade sunrise and sunset.
  */
 

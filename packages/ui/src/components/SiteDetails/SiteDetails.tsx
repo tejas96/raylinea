@@ -11,7 +11,7 @@ import { SitePinMap } from './SitePinMap';
 import './SiteDetails.css';
 
 /**
- * Site details on the web (`SCR-M05-01`): one flat grid — two columns where the room is wide, one
+ * Site details on the web: one flat grid — two columns where the room is wide, one
  * where it is narrow — and the bar that stays in view under it. The page's own head is the app's.
  */
 export function SiteDetails(props: SiteDetailsProps) {

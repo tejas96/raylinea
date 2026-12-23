@@ -9,7 +9,7 @@ import type { ImportSheet } from '../../src/import/sheet';
 
 const fieldOf = (header: string) => LEAD_IMPORT_COLUMNS.guessColumns([header])[0]?.field ?? null;
 
-describe('the lead import guesses its columns in English, Hindi and Marathi (M02-19)', () => {
+describe('the lead import guesses its columns in English, Hindi and Marathi', () => {
   it.each<[string, LeadImportField | null]>([
     ['Name', 'name'],
     ['Customer Name', 'name'],
@@ -78,7 +78,7 @@ describe('the lead import guesses its columns in English, Hindi and Marathi (M02
   });
 });
 
-describe('a lead mapping must place the phone, once (M02-02)', () => {
+describe('a lead mapping must place the phone, once', () => {
   it.each<[(LeadImportField | null)[], string | null]>([
     [['phone'], null],
     [['name', 'phone', null, 'city'], null],

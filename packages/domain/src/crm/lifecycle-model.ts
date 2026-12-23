@@ -10,23 +10,23 @@ import type {
 } from './vocabulary';
 
 /**
- * What the lead's two machines read and write (`M02-41`, `M02-49`…`M02-56`): the funnel stage and
+ * What the lead's two machines read and write: the funnel stage and
  * the orthogonal R9 state, the owner, the dates the 09:00 sweep acts on, the current close and the
  * reopen count. Every act below is a pure function over this — the api stamps who and when on the
  * transitions it returns and writes them in one transaction.
  */
 export interface LeadLifecycle {
   readonly stage: LeadStage;
-  /** `null` is an active lead; unassigned is an owner of `null`, never a state (`M02-50`). */
+  /** `null` is an active lead; unassigned is an owner of `null`, never a state. */
   readonly state: LeadLifecycleState | null;
   readonly ownerId: string | null;
-  /** The day a snoozed lead wakes, at 09:00 tenant-local (`M02-51`). */
+  /** The day a snoozed lead wakes, at 09:00 tenant-local. */
   readonly wakeOn: CalendarDate | null;
-  /** The day a loss postponed resurfaces, at 09:00 tenant-local (`M02-54`). */
+  /** The day a loss postponed resurfaces, at 09:00 tenant-local. */
   readonly resurfaceOn: CalendarDate | null;
-  /** The last day no call task is raised, after a loss for *not interested* (`M02-54`). */
+  /** The last day no call task is raised, after a loss for *not interested*. */
   readonly noCallUntil: CalendarDate | null;
-  /** The current close — it stays on the record through a reopen (`M02-56`). */
+  /** The current close — it stays on the record through a reopen. */
   readonly close: LeadClose | null;
   readonly reopenCount: number;
 }
@@ -85,7 +85,7 @@ export type LeadActRefusal = (typeof LEAD_ACT_REFUSALS)[number];
 
 /**
  * An act's answer: the lead after it, every move it made in order, and the follow-up task the rule
- * raises with it (`M02-51`, `M02-54`) — or the reason it was refused, with nothing changed.
+ * raises with it — or the reason it was refused, with nothing changed.
  */
 export type LeadActResult =
   | {

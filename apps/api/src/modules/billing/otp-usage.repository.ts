@@ -12,7 +12,7 @@ export interface SignInCode {
   readonly now: number;
 }
 
-/** Writes a sign-in code's ledger hand-off in the company's own transaction (`M12-33`). */
+/** Writes a sign-in code's ledger hand-off in the company's own transaction. */
 @Injectable()
 export class OtpUsageRepository {
   // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).

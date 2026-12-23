@@ -6,7 +6,7 @@ import { box, designOf, FACTS, stairOn, TERRACE } from './roof-meet-support';
 import { LEAN } from './roof-sheet-support';
 
 /**
- * The top view's setback line and low-side tag (`T-M05-002`, part e, E116, E117, E088): the line
+ * The top view's setback line and low-side tag: the line
  * runs in from the roof's edge and round what stands on it; a low side against a taller wall says so.
  */
 const marksOf = (design: ReturnType<typeof designOf>) =>

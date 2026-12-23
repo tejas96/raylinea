@@ -15,8 +15,8 @@ import type { ApiFetcher } from '@ts-rest/core';
 type Answer = Awaited<ReturnType<ApiFetcher>>;
 
 /**
- * What the transport tells the layer above when the api turns this build away as too old
- * (`F4-36`). REQUIRED on the mobile mode for the reason `SessionSignals` is: unwired, a too-old
+ * What the transport tells the layer above when the api turns this build away as too old.
+ * REQUIRED on the mobile mode for the reason `SessionSignals` is: unwired, a too-old
  * phone would meet a bare error on every call and nothing would fail to compile. The web sends no
  * version and is never refused, so it declares none.
  */
@@ -25,7 +25,7 @@ export interface UpgradeSignals {
 }
 
 /**
- * What the transport tells the layer above when the billing gate refuses a save (`M12-21`). The
+ * What the transport tells the layer above when the billing gate refuses a save. The
  * one denial the app draws reads it, so no screen handles a billing refusal itself. REQUIRED on
  * both session modes for the reason `SessionSignals` is.
  */

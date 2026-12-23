@@ -18,7 +18,7 @@ import type { SiteRoofReader } from './site-readers';
 import { useTenantId } from './use-tenant-id';
 
 /**
- * The site data a studio opens with (`T-M05-002`, part g): fetched once the design's place is
+ * The site data a studio opens with: fetched once the design's place is
  * known, again when a roof is drawn where no call has reached — after that roof is saved, since the
  * api reads the stored roofs — and each drawn roof read on it off the screen's thread.
  */

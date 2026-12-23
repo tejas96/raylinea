@@ -1,5 +1,5 @@
 /**
- * The notification type registry (`F6-05`): what the product can tell someone, who receives it,
+ * The notification type registry: what the product can tell someone, who receives it,
  * where it is delivered and how soon. The RECORD those types are written into is `packages/db`'s;
  * the words they carry are `packages/i18n`'s, authored by the slice that first raises each type.
  */

@@ -1,5 +1,5 @@
 /**
- * What the invite landing draws (`SCR-M01-08`), read from its facts once for both platforms
+ * What the invite landing draws, read from its facts once for both platforms
  * (Law 11). The code area is the door's own frame (`loginFrame`), so the code family's refusals
  * read as they do on the front door; the landing decides only its own parts — the read, the join,
  * the ask, the decline — and which act its primary is.

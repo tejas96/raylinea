@@ -7,7 +7,7 @@ import { FileSubjectRegistry } from '../file/file.public';
 import { leadScopeWhere } from './crm.scope.repository';
 
 /**
- * A lead's papers (`M02-32`): who may see the lead may read them, and who may also edit leads may
+ * A lead's papers: who may see the lead may read them, and who may also edit leads may
  * add one. Registered with the files module when the CRM starts, so files asks without importing it.
  */
 @Injectable()

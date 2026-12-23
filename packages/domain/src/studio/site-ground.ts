@@ -13,7 +13,7 @@ import {
 import { planeFitTwice, planeHeightAt } from './site-plane';
 
 /**
- * The ground a building stands on (`T-M05-002`, part g), read per building and never once for a
+ * The ground a building stands on, read per building and never once for a
  * site, since a hill site's houses stand at different grounds: the open cells in a ring round it,
  * their slope taken out (on a hill the low share alone would read the downhill side), then a low
  * share of what is left, as trees and cars lift the middle, at the building's middle. Joined row houses have no open ring, so the

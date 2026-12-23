@@ -13,7 +13,7 @@ import { PROPOSAL } from './proposals-fixtures';
 import { PLATFORM_TERMS, provided, refusal, sell } from './proposals-origin';
 
 /**
- * Step 9's *Save as default* (`M06-15`) through the real client: it lands where Proposal defaults
+ * Step 9's *Save as default* through the real client: it lands where Proposal defaults
  * reads the template, says it saved or why not, and never stores the platform's own words — in
  * whatever language they were read — as the company's.
  */

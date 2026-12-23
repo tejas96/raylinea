@@ -2,7 +2,7 @@ import { minorUnits } from '@raylinea/domain';
 import type { DocumentFigures, DocumentSubsidy } from './DocumentPreview.types';
 
 /* The sample a settings screen previews its letterhead on. Its total and payable are STATED
-   beside its lines, like any server's figures — the part sums nothing (`F4-04`). */
+   beside its lines, like any server's figures — the part sums nothing. */
 export const SAMPLE_MONEY: DocumentFigures & DocumentSubsidy = {
   lineItems: [
     ['Mono PERC modules 545 W × 16', minorUnits(26_160_000)],
@@ -16,7 +16,7 @@ export const SAMPLE_MONEY: DocumentFigures & DocumentSubsidy = {
 };
 
 /* The sample's identity travels with the sample's figures and never beside real ones: a real
-   document missing a tax number prints none rather than a made-up one (`F4-04` — no device assigns
+   document missing a tax number prints none rather than a made-up one (no device assigns
    a business identifier). */
 export interface DocumentIdentity {
   companyName: string;

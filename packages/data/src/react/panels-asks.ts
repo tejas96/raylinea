@@ -20,7 +20,7 @@ import {
 } from '@raylinea/domain/studio-kernel';
 
 /**
- * How each roof of a design is asked to be laid (`T-M05-004`): as a person chose on the card now, else
+ * How each roof of a design is asked to be laid: as a person chose on the card now, else
  * as they last chose, else as the roof starts. A choice a later build wrote and this one does not know
  * reads as none.
  */

@@ -7,7 +7,7 @@ import { drawingsAfterPinMove } from '../../src/studio/site-moved';
 import { box, designOf, FACTS, p, roofOf } from './roof-meet-support';
 
 /**
- * Any shape's faces drawn by hand (`T-M05-002`, part e, E082): read and kept from this release —
+ * Any shape's faces drawn by hand: read and kept from this release —
  * the roof is built from them, and a move or a turn carries them with the roof.
  */
 const FACE_A = {

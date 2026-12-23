@@ -4,7 +4,7 @@ import type { Translator } from '../runtime';
 
 type T = Translator['t'];
 
-/** Many rows at once (`T-M05-004`, S30 to S32): the list of them all, several picked, and panels added. */
+/** Many rows at once: the list of them all, several picked, and panels added. */
 const MANY = {
   all: /*i18n*/ { id: 'All rows' },
   allCount: /*i18n*/ { id: 'All rows: {count, number}' },

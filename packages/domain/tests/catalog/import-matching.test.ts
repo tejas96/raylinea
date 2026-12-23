@@ -92,7 +92,7 @@ function row(
 
 const priced = (brand: string, model: string, rate = '13,200') => ({ brand, model, rate });
 
-describe('matchImportRows — the matching pass (M01-41, §M01.4 edge cases)', () => {
+describe('matchImportRows — the matching pass', () => {
   it.each([
     [
       'a platform item',
@@ -141,7 +141,7 @@ describe('matchImportRows — the matching pass (M01-41, §M01.4 edge cases)', (
 
   it.each([
     [
-      'a different case is a different product (F3-08)',
+      'a different case is a different product',
       priced('WAAREE', 'WS-545'),
       [{ reason: 'kind_missing', fields: [] }],
     ],
@@ -200,7 +200,7 @@ describe('matchImportRows — the matching pass (M01-41, §M01.4 edge cases)', (
     ]);
   });
 
-  describe('a spec conflict on a match is a question, and no answer edits the platform (AC-5)', () => {
+  describe('a spec conflict on a match is a question, and no answer edits the platform', () => {
     const conflicting = { ...priced('Waaree', 'WS-545'), watt: '540', kind: 'Inverter' };
 
     it('unanswered, it needs attention naming the fields that disagree', () => {

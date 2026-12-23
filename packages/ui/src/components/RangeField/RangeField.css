@@ -95,7 +95,7 @@
   -webkit-appearance: none;
   appearance: none;
   pointer-events: auto;
-  /* 44px TARGET, 22px DISC — the drag target must meet the 44px floor (docs/17 §4), but the
+  /* 44px TARGET, 22px DISC — the drag target must meet the 44px floor, but the
      design system draws a 22px thumb. The box is 44px and the paint is a gradient disc, so
      the target grows without the thumb looking bigger. */
   width: 44px;
@@ -218,7 +218,7 @@
 
 .hg-range-end-unit {
   font-size: var(--fs-caption);
-  /* Text inside a well is --text-secondary or stronger (F7-15): tertiary on the well is 4.48:1. */
+  /* Text inside a well is --text-secondary or stronger: tertiary on the well is 4.48:1. */
   color: var(--text-secondary);
   white-space: nowrap;
 }

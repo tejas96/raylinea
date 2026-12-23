@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { defineWorkflow, type WorkflowResult } from './registry';
 
 /**
- * The owner's monthly summary (`M13-21`): a Temporal Schedule runs this workflow every 15 minutes,
+ * The owner's monthly summary: a Temporal Schedule runs this workflow every 15 minutes,
  * and its one step writes, for each tenant whose local month has turned and whose local clock has
  * passed 09:00 on the first, one in-app summary of the month just ended — once per tenant and month.
  *

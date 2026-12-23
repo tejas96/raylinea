@@ -47,7 +47,7 @@ import {
 const PLAY_STEP_MS = 450;
 
 /**
- * The weather view of the Structure step (`T-M05-005`): the facts of the place, one chip
+ * The weather view of the Structure step: the facts of the place, one chip
  * at a time, and their play on the customer's own roofs. It opens from the step's bar and closes with ×;
  * the steel never waits for it. The one thing it saves is the answer about a factory near the house,
  * one change, one Undo step, kept for the engineer's list.

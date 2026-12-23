@@ -51,9 +51,9 @@ const NO_SHEET: OpenGoogle = () => Promise.resolve({ kind: 'failed' });
  * it asked for — the round trip `pending` names, and the once-a-second clock while the resend
  * gap runs — and hands the answer back as an event. `pack` is the tenant market's format pack,
  * which says how many digits a number here has; `door` says which door verifies, because the
- * signup door holds a number that already has a company back for the person's choice (`M01-08`).
+ * signup door holds a number that already has a company back for the person's choice.
  * `openGoogle` is the platform's Google sheet; a door without one draws no Google control at all —
- * the frames leave it out here, once, so no screen decides it (`MS12-17`: no dead control).
+ * the frames leave it out here, once, so no screen decides it (no dead control).
  */
 export function useSignIn(
   pack: FormatPack,

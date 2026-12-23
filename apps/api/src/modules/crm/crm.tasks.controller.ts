@@ -9,7 +9,7 @@ import { CrmTasksService } from './crm.tasks.service';
 import { readerOf } from './internal/reader';
 
 /**
- * Follow-up tasks (`M07-05`): adding one to a lead is the add-and-edit grant's. Done, move and
+ * Follow-up tasks: adding one to a lead is the add-and-edit grant's. Done, move and
  * reopen are any member's whose task it is or who may work its lead — a surveyor closes the site
  * visit they hold — and the service judges which. Each is a record edit in the billing matrix.
  */

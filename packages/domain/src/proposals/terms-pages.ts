@@ -2,7 +2,7 @@ import type { RichTextBlock, RichTextSpan, RichTextValue } from '../commerce/ric
 import { PROPOSAL_LIMITS } from './vocabulary';
 
 /**
- * How the terms flow over the document's pages (`M06-15`): at the paper's own text size, never
+ * How the terms flow over the document's pages: at the paper's own text size, never
  * shrunk, block by block, a paragraph or list item that does not fit cut at a word and carried on
  * the next page. The builder's page estimate and every reader's pages are THIS computation, so the
  * estimate step 9 states is the number of terms pages that print.
@@ -229,8 +229,8 @@ function blocksOf(rows: readonly Row[]): RichTextBlock[] {
 const planned = new WeakMap<RichTextValue, readonly RichTextValue[]>();
 
 /**
- * The terms as each page prints them, in order — at least one page, as the terms always print
- * (`T-M06-017`). A long text plans more than `PROPOSAL_LIMITS.termsPages`; the edit that would
+ * The terms as each page prints them, in order — at least one page, as the terms always print.
+ * A long text plans more than `PROPOSAL_LIMITS.termsPages`; the edit that would
  * save it is refused (`termsFitTheirPages`).
  */
 export function termsPagesOf(terms: RichTextValue): readonly RichTextValue[] {
@@ -252,7 +252,7 @@ export function termsChars(terms: RichTextValue): number {
   );
 }
 
-/** Step 9's count and page estimate (`M06-15`): the pages the document prints the terms on. */
+/** Step 9's count and page estimate: the pages the document prints the terms on. */
 export function termsEstimate(terms: RichTextValue): {
   readonly pages: number;
   readonly chars: number;
@@ -260,7 +260,7 @@ export function termsEstimate(terms: RichTextValue): {
   return { pages: termsPagesOf(terms).length, chars: termsChars(terms) };
 }
 
-/** Whether the terms print within their three pages (`M06-15`) — what an edit must hold. */
+/** Whether the terms print within their three pages — what an edit must hold. */
 export function termsFitTheirPages(terms: RichTextValue): boolean {
   return termsPagesOf(terms).length <= PROPOSAL_LIMITS.termsPages;
 }

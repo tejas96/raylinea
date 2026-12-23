@@ -6,7 +6,7 @@ import { REFERENCE_DB } from '../../common/db/reference.token';
 
 /**
  * The read of the pack tables. No tenant predicate, and that is correct: the pack is readable
- * global reference data — every tenant reads its market's pack and none owns it (`F1-12`),
+ * global reference data — every tenant reads its market's pack and none owns it,
  * which is why the RLS-subject role has SELECT here and nothing else.
  *
  * It takes the REFERENCE pool rather than the tenant one, and its name says so: an unpinned

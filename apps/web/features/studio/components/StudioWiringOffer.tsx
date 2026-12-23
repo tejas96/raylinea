@@ -240,7 +240,7 @@ function OfferCard(props: OfferFacts) {
 }
 
 /**
- * The offer of the Wiring step (`T-M05-006`): the best wiring for the roof and one yes, or the one thing that
+ * The offer of the Wiring step: the best wiring for the roof and one yes, or the one thing that
  * stands in its way.
  */
 export function StudioWiringOffer({

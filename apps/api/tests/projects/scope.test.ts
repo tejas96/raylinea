@@ -24,7 +24,7 @@ import {
 } from './support';
 
 /**
- * Who sees which project (`F2-14`, the projects row; ruling 2026-11-10), on every read and act: the
+ * Who sees which project (the projects row; ruling 2026-11-10), on every read and act: the
  * owner all, a project manager the ones they manage, an installer the ones whose crew names them,
  * a seller the deals they sold — read-only — and a surveyor none. A project out of reach, or in
  * another company, does not exist for the reader: 404, never 403.
@@ -109,7 +109,7 @@ describe.skipIf(skip)('project visibility, over HTTP against a migrated database
     expect(move.status).toBe(HttpStatus.FORBIDDEN);
   });
 
-  it('an installer reads no paper — no checklist, no other file, no lead file — and opens only a step photo (M08-43)', async () => {
+  it('an installer reads no paper — no checklist, no other file, no lead file — and opens only a step photo', async () => {
     const document = await aStoredFile(world, here.company.tenantId, {
       kind: 'project',
       ref: crewed,

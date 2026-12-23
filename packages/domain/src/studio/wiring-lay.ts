@@ -19,7 +19,7 @@ import { type LaidLine, type TakenBox, wiringTaken } from './wiring-taken';
 import { orderAlongWalls } from './wiring-wall-order';
 
 /**
- * A plan of the maker as a whole wiring (`T-M05-006`): each inverter at a place, each string on its
+ * A plan of the maker as a whole wiring: each inverter at a place, each string on its
  * input, and the meter where the studio guesses it. The offer, − and + on the inverters, *Change* and
  * *Share evenly* all come from here.
  */

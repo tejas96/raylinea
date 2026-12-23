@@ -2,7 +2,7 @@ import type { LegEnd } from './steel';
 import { STEEL_BAR_KINDS, type SteelBarKind } from './steel-parts';
 
 /**
- * The kinds of the steel maker's parts (`T-M05-005`): each bar's and each small part's code, and the
+ * The kinds of the steel maker's parts: each bar's and each small part's code, and the
  * sets the makers, the checker and the list read them by. Read from `steel-maker.ts`. The bars' list
  * is on the index (`steel-parts.ts`), and read from there alone: every device names a picked bar by it.
  */

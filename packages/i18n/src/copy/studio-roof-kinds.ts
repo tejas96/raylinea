@@ -14,7 +14,7 @@ import { shownAsSent } from './assembled';
 type T = Translator['t'];
 
 /**
- * The words for many roofs (`T-M05-002`, part e): what each roof is called, what the line says a
+ * The words for many roofs: what each roof is called, what the line says a
  * new roof became, and the chips that fix a wrong guess. "Roof n" names only a roof on the ground;
  * a roof on another is named by its kind.
  */

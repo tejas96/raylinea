@@ -231,7 +231,7 @@ function useBatteryOffers({ looked, wiring, on, ground, models, phases, tries }:
 }
 
 /**
- * A battery looked at before its yes (`T-M05-006`, `E11` `E33` `E42`): which ones can be used, what each
+ * A battery looked at before its yes: which ones can be used, what each
  * does in a power cut, and the wiring with it on its own place, so the house shows it at once.
  */
 export function useWiringBattery(input: BatteryInput): WiringBatteryRead {

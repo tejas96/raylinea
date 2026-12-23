@@ -11,7 +11,7 @@ import type { InviteLandingWords } from './InviteLanding.types';
 /* The board's inviter row: a 40 disc at 375. */
 const DISC = 40;
 
-/** Who invited: the disc, the name and *EPC Owner · {company}* (`SCR-M01-08` m-normal). */
+/** Who invited: the disc, the name and *EPC Owner · {company}*. */
 export function InviterRow({ inviter }: { inviter: NonNullable<InviteLandingWords['inviter']> }) {
   return (
     <View style={styles.inviter}>

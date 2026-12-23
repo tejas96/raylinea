@@ -65,7 +65,7 @@ function fileRefused(why: string): ContractException {
 }
 
 /**
- * A design's pictures of its own (`T-M05-002d`): kept by whoever may change designs, read by
+ * A design's pictures of its own: kept by whoever may change designs, read by
  * whoever may read the design's lead, and never changed once kept. A CAD plan is read by our
  * server in a workflow (`designPlanRead`), whose api steps are here too. Who may store and read a
  * design's files is this module's answer to the files module (`design`).

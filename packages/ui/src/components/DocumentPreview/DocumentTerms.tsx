@@ -15,7 +15,7 @@ interface DocumentTermsBandProps {
 /**
  * The authored T&C body, read-only — rendered through `RichTextView`, which is deliberately THE
  * ONE read-only renderer, so the document and the customer-link page cannot render the same marks
- * differently (`M06-51`).
+ * differently.
  *
  * The band around it — the brand rule and the overline — is the document's, and stays here. Only
  * the block list is delegated. The ink comes from the sheet's own CSS (`.hg-doc-terms`), so a

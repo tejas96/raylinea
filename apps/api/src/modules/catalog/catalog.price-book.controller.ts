@@ -16,7 +16,7 @@ export class CatalogPriceBookController {
   constructor(@Inject(CatalogPriceBookService) private readonly book: CatalogPriceBookService) {}
 
   @TsRestHandler(priceBookContract)
-  // Every door is the manage grant's (§M01.5): a rate and a margin are money, so Finance's limited
+  // Every door is the manage grant's: a rate and a margin are money, so Finance's limited
   // cell passes it to read, and the service refuses its publish.
   @RouteBillingMap(priceBookContract, { publish: 'ungated' })
   @RouteAccessMap(priceBookContract, {

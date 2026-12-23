@@ -177,7 +177,7 @@ export function Banner({
         style,
       ]}
     >
-      {/* The tint is a tile ground: a control inside it takes the white fill (`F7-15`). */}
+      {/* The tint is a tile ground: a control inside it takes the white fill. */}
       <GroundProvider ground="tile">
         <View style={styles.glyph}>{icon ?? <Glyph name={meta.icon} color={pair.ink} />}</View>
         <Content title={title} tone={pair.ink} actionBelowBody={stacked ? action : undefined}>

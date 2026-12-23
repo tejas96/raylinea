@@ -11,7 +11,7 @@ import {
 } from '../common';
 import { calendarDateSchema } from '../tenant-settings';
 
-/** One part waiting for money, on Money due (`SCR-M11-01`). */
+/** One part waiting for money, on Money due. */
 export const moneyDueRowSchema = z.object({
   projectId: uuidSchema,
   number: z.string(),
@@ -33,7 +33,7 @@ export const moneyDueTileSchema = z.object({
 });
 
 /**
- * Money due (`SCR-M11-01`, `M11-54`): every part due and not fully paid — late first, then due
+ * Money due: every part due and not fully paid — late first, then due
  * today, then part paid, each longest waiting first — with the total to collect, each group's tile
  * and what came in this month.
  */

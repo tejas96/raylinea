@@ -1,4 +1,4 @@
-/* The grips that size the road view's small boxes (`StudioRoadResize`, `T-M05-002` part i): the
+/* The grips that size the road view's small boxes (`StudioRoadResize`): the
    street photo beside the design, and the design small on the big photo. Each stands in a frame
    that takes its box's own place and size (`studio-road.css`, `studio-road-marks.css`), over the
    box and clear of what the box cuts off. */

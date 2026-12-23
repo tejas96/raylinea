@@ -1,7 +1,6 @@
 /**
- * Lead Detail's cards (`SCR-M02-04`): the qualify card (`packages/ui`'s `QualifyCardWords`,
- * `M02-39`), contacts and calling facts (`LeadContactsCardWords`, `M02-34`, `M02-37`) and the six
- * sections (`LeadSectionsWords`, `M02-32`).
+ * Lead Detail's cards: the qualify card (`packages/ui`'s `QualifyCardWords`), contacts and calling facts (`LeadContactsCardWords`) and the six
+ * sections (`LeadSectionsWords`).
  */
 import type { LeadDetail, TranslatedText } from '@raylinea/contracts';
 import {
@@ -122,7 +121,7 @@ const CHOICE_WORD: { readonly [Q in QualifyChoiceQuestion]: Readonly<Record<stri
     decisionMaker: DECISION_MAKER_WORD,
   };
 
-/** `QualifyCard`'s words. An answer a newer server has learned is shown as sent (`F3-05`). */
+/** `QualifyCard`'s words. An answer a newer server has learned is shown as sent. */
 export function qualifyCardWords(t: T) {
   return {
     title: t(PARTS.qualify),
@@ -150,7 +149,7 @@ export function qualifyCardWords(t: T) {
   };
 }
 
-/** A contact's role label: a seeded one in the catalog's words, a company's own as typed (`F3-10`). */
+/** A contact's role label: a seeded one in the catalog's words, a company's own as typed. */
 export function contactRoleWord(t: T, role: ContactRole): TranslatedText | null {
   if (role === null) return null;
   if (role.seed !== null) return t(CONTACT_ROLE_SEED_WORD[role.seed]);

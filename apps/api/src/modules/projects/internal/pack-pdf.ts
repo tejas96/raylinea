@@ -18,10 +18,10 @@ export interface PackMade {
 }
 
 /**
- * The handover pack as one PDF (`M08-46`): each part in order — a PDF's own pages as they are, a
+ * The handover pack as one PDF: each part in order — a PDF's own pages as they are, a
  * locked one included (a portal's approval often is), a photo on an A4 page of its own, scaled to
  * fit and never enlarged. A damaged part is left out and counted rather than failing the whole
- * pack; the files stay on the project either way (`M08-48`). An empty PDF is no pack.
+ * pack; the files stay on the project either way. An empty PDF is no pack.
  */
 export async function packPdfOf(parts: readonly PackPart[]): Promise<PackMade> {
   const pack = await PDFDocument.create();

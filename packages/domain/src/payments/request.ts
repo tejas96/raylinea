@@ -3,8 +3,8 @@ import { type MinorUnits, minorUnitsToDecimal } from '../money/minor-units';
 /**
  * The pay request and the receipt number — the two identifiers the server writes for money.
  *
- * A UPI request (`upi://pay`) asks for exactly what the part still owes (`M11-25`), to the
- * company's own UPI ID, so the money goes straight to the company (`M11-01`). Every UPI app opens
+ * A UPI request (`upi://pay`) asks for exactly what the part still owes, to the
+ * company's own UPI ID, so the money goes straight to the company. Every UPI app opens
  * it with the amount and the note already filled in.
  */
 export interface UpiRequest {
@@ -28,13 +28,13 @@ export function upiRequestUri(request: UpiRequest): string {
   return `upi://pay?${query.join('&')}`;
 }
 
-/** The chat apps a market's pay request can open in, ready to send (`M11-26`'s hand-off). */
+/** The chat apps a market's pay request can open in, ready to send. */
 export const REQUEST_CHATS = ['whatsapp'] as const;
 export type RequestChat = (typeof REQUEST_CHATS)[number];
 
 /**
  * The pay request opened in the customer's own chat with the message already typed — the person
- * still presses send, so the product claims no delivery (`M11-26`). Null where the market names no
+ * still presses send, so the product claims no delivery. Null where the market names no
  * chat app: the person shares or copies it instead.
  */
 export function chatRequestUri(

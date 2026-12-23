@@ -5,7 +5,7 @@ import type { Translator } from '../runtime';
 type T = Translator['t'];
 
 /**
- * The Structure step's views on the 3D (`T-M05-005`): the leg plan, how it is built, the walk under
+ * The Structure step's views on the 3D: the leg plan, how it is built, the walk under
  * the panels and what the customer sees, and their places under More. A view leaves by *Back*;
  * nothing here prints or sends. Never a word that says safe, strong or enough.
  */

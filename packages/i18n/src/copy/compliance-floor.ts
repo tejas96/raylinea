@@ -1,7 +1,7 @@
 /**
  * `ComplianceFloor`'s sentences (`packages/ui`'s `ComplianceFloorWords`): what cannot happen,
- * flatly, then the floor named — one wording wherever the owner meets it, in three languages
- * (`F3-07`). The floor's and the authority's names are the market pack's; the row's is its own.
+ * flatly, then the floor named — one wording wherever the owner meets it, in three languages.
+ * The floor's and the authority's names are the market pack's; the row's is its own.
  */
 import type { TranslatedText } from '@raylinea/contracts';
 import type { MessageRef, Translator } from '../runtime';

@@ -23,7 +23,7 @@ import {
 import { RecordedAlerts, silentLogger } from './support';
 
 /**
- * Cancellation over HTTP (`M12-50`, `M12-04`): an Owner cancels an `active` plan, with a reason or
+ * Cancellation over HTTP: an Owner cancels an `active` plan, with a reason or
  * none, and service runs to the paid period end. A mandate is told to raise no debit after it
  * before the row moves, so a gateway that does not answer changes nothing.
  */
@@ -42,7 +42,7 @@ class SilentGateway extends DevelopmentBillingGateway {
   }
 }
 
-describe.skipIf(skip)('an Owner cancels to the paid period end (M12-50)', () => {
+describe.skipIf(skip)('an Owner cancels to the paid period end', () => {
   let harness: ConversionHarness;
 
   beforeAll(async () => {

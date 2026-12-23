@@ -1,6 +1,6 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
- * **How a whole splits, and the filter onto each part** (`SCR-M01-17`'s overview): one entry per
+ * **How a whole splits, and the filter onto each part**: one entry per
  * part with its count and its hue. `rings` draws a row of share rings — each arc its part's share,
  * the count inside, the label under — and `bar` one stacked bar over a row of count buttons. Every
  * ring or button is a toggle that scopes the caller's list to its part; the one in force is tinted

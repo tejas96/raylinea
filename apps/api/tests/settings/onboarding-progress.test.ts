@@ -15,7 +15,7 @@ import {
 } from '../support/fixture';
 
 /**
- * The setup corridor against REAL state (`M01-10`, `M01-29`): a company with no row resumes at
+ * The setup corridor against REAL state: a company with no row resumes at
  * the first step, each answer moves the resume point as the sequence says, and a prompt-point
  * lives once — fired, then answered — with a second fire refused. The transitions are proven
  * pure in `packages/domain/tests/tenancy/onboarding-steps.test.ts`.

@@ -1,8 +1,8 @@
 import { z } from 'zod';
 
 /*
- * The weather at a design's site (`T-M05-005`, the Structure step): one fact a chip, each with its
- * source and the day it was read. Facts only — never a word about the steel (`F8-25`). A model's
+ * The weather at a design's site (the Structure step): one fact a chip, each with its
+ * source and the day it was read. Facts only — never a word about the steel. A model's
  * worst gust or worst rain is never one of them: models miss the record by half.
  *
  * A fact's `value` is `null` where it is not known: a source has not answered yet or failed, one of
@@ -114,7 +114,7 @@ export const weatherFactSchema = z.discriminatedUnion('key', [
   ),
   /**
    * The lowest and highest air of one station with a long record. The heights and the far stations are
-   * read by the Wiring step (`T-M05-006`); an api from before them sends none.
+   * read by the Wiring step; an api from before them sends none.
    */
   fact('heat', z.union([airStation, noneWithin])).extend({
     /** How high the site stands above the sea, in metres; `null` where it is not known. */

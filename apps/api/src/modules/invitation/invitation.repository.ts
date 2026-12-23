@@ -56,7 +56,7 @@ export interface SentInvite {
 }
 
 /**
- * How a send ended (`M01-12`, `M01-04`): the invite as it now stands, or the one reason nothing
+ * How a send ended: the invite as it now stands, or the one reason nothing
  * was sent — the phone is already on this team, a live invite already went to it, or the day's
  * cap is reached.
  */
@@ -83,7 +83,7 @@ export class InvitationRepository {
    * entry, and — last — the handoff of the text, which the worker's run sends only once this
    * commits, so no link leaves for an invite the store does not hold. A send retried with its key
    * answers with the invite the first send made, BEFORE the checks — which would otherwise call
-   * that invite "already invited" — and hands off nothing again (`F4-07`).
+   * that invite "already invited" — and hands off nothing again.
    */
   async create(
     tenantId: string,
@@ -175,9 +175,8 @@ export class InvitationRepository {
 
   /**
    * Withdraws an invitation the store still holds as pending, run out or not: the link stops
-   * landing and the record stays (`M01-12`). Anything already answered has nothing to withdraw.
-   * A revoked one is the same act repeated — a retry — and answers the invite, writing nothing
-   * (`F4-07`).
+   * landing and the record stays. Anything already answered has nothing to withdraw.
+   * A revoked one is the same act repeated — a retry — and answers the invite, writing nothing.
    */
   async revoke(tenantId: string, id: string, act: Act): Promise<RevokeOutcome> {
     return this.db.withTenantTransaction(tenantId, async (tx) => {

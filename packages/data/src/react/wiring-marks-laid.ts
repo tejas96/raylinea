@@ -8,7 +8,7 @@ import {
 import type { BoxTagged, WiringMark, WiringMarkSaid } from './wiring-mark';
 
 /**
- * Where the marks of the wiring stand on the screen (`T-M05-006`): each on its thing, never on another,
+ * Where the marks of the wiring stand on the screen: each on its thing, never on another,
  * under a card or off the screen. What finds no free place is left out: a list has every string and every
  * inverter too.
  */

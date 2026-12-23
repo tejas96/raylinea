@@ -2,7 +2,7 @@ import type { PerspectiveCamera } from 'three';
 import { skyDistance } from './StudioSkyDome';
 
 /**
- * How big the studio's 3D scene is (`T-M05-002`): the plain ground, the sky's dome and the camera's
+ * How big the studio's 3D scene is: the plain ground, the sky's dome and the camera's
  * far plane, for the ground a design may show.
  */
 

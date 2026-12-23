@@ -4,7 +4,7 @@ import { roofSceneOf } from '../../src/studio/roof-scene-build';
 import { box, designOf, FACTS, roofOf, SHED, stairOn, TERRACE } from './roof-meet-support';
 
 /**
- * What each part of the 3D model is made of (`T-M05-002`, part e, roof looks): a sawtooth's or a
+ * What each part of the 3D model is made of (part e, roof looks): a sawtooth's or a
  * monitor's glass stands apart from the plaster walls, each roof carries its material's look, and
  * a sloped face says which of its edges is a ridge or a hip, for the caps along them.
  */

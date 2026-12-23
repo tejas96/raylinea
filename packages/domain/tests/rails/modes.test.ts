@@ -5,7 +5,7 @@ import { IN_PAYMENT_RAILS } from '../../src/rails/pack';
 const modeNames = (railAvailable: boolean) =>
   availablePaymentModes(IN_PAYMENT_RAILS, railAvailable).map((mode) => mode.mode);
 
-describe('paymentMode — the open-set validation (F1-09, F1-42)', () => {
+describe('paymentMode — the open-set validation', () => {
   it.each(['upi', 'neft', 'cheque', 'cash'])(
     'reads back %s, a mode the IN market declares',
     (mode) => {
@@ -22,7 +22,7 @@ describe('paymentMode — the open-set validation (F1-09, F1-42)', () => {
   });
 });
 
-describe('availablePaymentModes — the rail is an accelerator, never a dependency (F1-42)', () => {
+describe('availablePaymentModes — the rail is an accelerator, never a dependency', () => {
   it('offers the four manual modes whether or not a rail answers', () => {
     expect(modeNames(true)).toEqual(['upi', 'neft', 'cheque', 'cash']);
     expect(modeNames(false)).toEqual(['upi', 'neft', 'cheque', 'cash']);

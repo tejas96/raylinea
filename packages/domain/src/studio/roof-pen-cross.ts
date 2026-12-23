@@ -8,7 +8,7 @@ import type { RoofStepState } from './roof-step-state';
 export const CROSS_COVERED_DEGREES = 15;
 
 /**
- * The pen's cross (`T-M05-002`, part b): while a roof is drawn, two faint lines through where the
+ * The pen's cross: while a roof is drawn, two faint lines through where the
  * next corner would land, across the whole map — along the roof's long side and square to it, or
  * along the map before a side is drawn — so the corner is lined up with an earlier one by eye. It
  * is not the magnet and pulls nothing: it shows with the magnet on or off.

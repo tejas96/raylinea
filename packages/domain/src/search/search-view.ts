@@ -18,7 +18,7 @@ import type {
 import { isExact, numberOf, type SearchNumber } from './search-number';
 
 /*
- * Global Search (`SCR-SHELL-02`, `F6-20`, `F6-23`) decided once for both apps: the groups the one
+ * Global Search decided once for both apps: the groups the one
  * read answered, each row as drawn and the address it opens, the typed digits marked in each
  * number, and a junk lead's Reopen as it stands. A group that found nothing is not drawn, and the
  * kinds no module searches yet — projects, sites — draw no group at all (Law 9).
@@ -44,7 +44,7 @@ export type SearchReopenAct<Failure> =
       readonly state: LeadLifecycleState | null;
     };
 
-/** A junk lead's Reopen (`F6-23`): offered, out, or back undone with why. */
+/** A junk lead's Reopen: offered, out, or back undone with why. */
 export type SearchReopen<Failure> =
   | { readonly kind: 'offered' }
   | { readonly kind: 'waiting' }
@@ -89,7 +89,7 @@ export interface SearchProposalRow {
   readonly customerName: string | null;
   readonly city: string | null;
   readonly standing: ProposalStanding;
-  /** The number typed is this proposal's, whole: it ranks first and says so (`F6-25`). */
+  /** The number typed is this proposal's, whole: it ranks first and says so. */
   readonly exact: boolean;
 }
 
@@ -145,7 +145,7 @@ export type SearchRead<Failure> =
   | { readonly kind: 'empty'; readonly asked: string }
   | Exclude<Read<SearchView<Failure>>, { readonly kind: 'empty' }>;
 
-/** What the reader may open beyond the records themselves (`F7-48`): never a dead link. */
+/** What the reader may open beyond the records themselves: never a dead link. */
 export interface SearchOpens {
   /** The Leads door: the lead group's See all opens its list with the query. */
   readonly leadsList: boolean;
@@ -289,7 +289,7 @@ function catalogRowOf<Failure>(
   };
 }
 
-/** The leads list with a query applied (`SCR-M02-03` takes `q`), as both apps address it. */
+/** The leads list with a query applied (the design takes `q`), as both apps address it. */
 function leadsListOn(query: string): string {
   return `${DOOR_SEGMENT.leads}?q=${encodeURIComponent(query.trim())}`;
 }

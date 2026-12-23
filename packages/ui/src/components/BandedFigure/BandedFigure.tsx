@@ -23,7 +23,7 @@ function RemedyGlyph() {
 }
 
 /**
- * A figure and the named band it lands in. The band is a word, then a mark, then a tint (F7-12),
+ * A figure and the named band it lands in. The band is a word, then a mark, then a tint,
  * and the remedy belongs to the band rather than to the screen — a fault says what to do about it
  * in its own block, never in a banner elsewhere.
  */

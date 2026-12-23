@@ -2,7 +2,7 @@ import type { KeepOff } from './label-layout';
 import type { ScreenPoint } from './screen-shapes';
 
 /**
- * Where LiDAR's pins stand on the screen (`T-M05-002`, the LiDAR board, frames 5–7; L6): a dot on
+ * Where LiDAR's pins stand on the screen (the LiDAR board, frames 5–7; L6): a dot on
  * its roof and a short number just over it. A roof off the frame has no pin; a number that would
  * stand on a control is not drawn, its roof being under the control too; near an edge the number
  * moves in and the dot stays; close ones join into one mark over the middle of their dots. Every

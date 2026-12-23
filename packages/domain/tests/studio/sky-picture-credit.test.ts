@@ -2,13 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { boxWithoutStrip, creditStripOf } from '../../src/studio/sky-picture-credit';
 
 /**
- * Google's Static Maps picture is laid without the credit burned into its foot (`T-M05-002`): its
+ * Google's Static Maps picture is laid without the credit burned into its foot: its
  * south moves north by the strip's share, so what is left still lies where it was photographed.
  */
 
 const PICTURE = { west: -91.5, east: 91.5, south: -91.4, north: 91.6 };
 
-describe('the strip a provider burns into its picture (T-M05-002)', () => {
+describe('the strip a provider burns into its picture', () => {
   it.each([
     ['Static Maps carries Google’s credit', 'google', 24 / 640],
     ['the straight-down picture carries none', 'google_solar', 0],
@@ -18,7 +18,7 @@ describe('the strip a provider burns into its picture (T-M05-002)', () => {
   });
 });
 
-describe('the ground left once the strip is cut (T-M05-002)', () => {
+describe('the ground left once the strip is cut', () => {
   it.each([
     // why, strip → south
     ['no strip: the box as it is', 0, -91.4],

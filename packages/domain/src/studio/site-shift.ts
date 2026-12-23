@@ -3,7 +3,7 @@ import type { GroundPoint } from './ground';
 import type { PictureGridWire } from './site-data';
 
 /**
- * How far the picture lies off the height map (`T-M05-002`, part g): two pictures of the same
+ * How far the picture lies off the height map: two pictures of the same
  * ground, searched ±3 m in 25 cm steps for the shift that lines their edges up best. The roof
  * stays where it was drawn; only the height map moves under it.
  */
@@ -196,7 +196,7 @@ export function greyOnGrid(
 const MID_GREY = 0.5;
 
 /**
- * The studio's own line-up (`T-M05-002g`, step 1): the height map moved onto the picture the
+ * The studio's own line-up: the height map moved onto the picture the
  * roofs were drawn on, by the shift that lines the straight-down picture's edges up with it. `null`
  * where the edges never agree well: the map stays where the data laid it.
  */

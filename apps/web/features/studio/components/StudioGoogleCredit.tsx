@@ -16,7 +16,7 @@ const LOGO_WIDTH = 105;
 const LOGO_HEIGHT = 22;
 
 /**
- * Google's credit on the map (`T-M05-002`; the owner's pick B of 11 Dec 2026, Google's own place):
+ * Google's credit on the map (the owner's pick B of 11 Dec 2026, Google's own place):
  * its logo and its imagery line for what shows, in full, at the map's bottom right beside the zoom
  * buttons — never under the foot's bar or the picture chip. The line follows the zooms on screen.
  * Only on the ground plan: today's fallback picture keeps its credit in the picture panel.

@@ -8,7 +8,7 @@ import {
 } from '@raylinea/ui';
 
 /**
- * *When is it due?* on the phone (`SCR-M01-20` m20-d): a sheet chained above the editor, opened
+ * *When is it due?* on the phone: a sheet chained above the editor, opened
  * after it, so it stands on top; ✕ and *Done* close back to the editor. A pick lands in the draft
  * at once — nothing reaches the server before *Save terms*.
  */

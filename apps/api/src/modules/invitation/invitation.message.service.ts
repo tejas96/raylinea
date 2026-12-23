@@ -20,7 +20,7 @@ export function inviteLinkSecret(invitationId: string): string {
 }
 
 /**
- * The invite's text (`M01-12`) — the one step of the worker's `inviteMessage` run, after the send
+ * The invite's text — the one step of the worker's `inviteMessage` run, after the send
  * committed. An invite no longer pending gets none. A carrier refusal is thrown for the run to
  * retry, named and logged by the invitation's id, never the phone.
  */

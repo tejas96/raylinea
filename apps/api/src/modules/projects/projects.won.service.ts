@@ -19,8 +19,8 @@ import { ProjectsPaymentWordsService } from './projects.payment-words.service';
 import { ProjectsWonRepository } from './projects.won.repository';
 
 /**
- * *Mark won* (`M07-62`): the lead is won and its project exists in the same act
- * (`M08-02`). The plan's active-project limit gates creating one and nothing else (`M08-07`). A
+ * *Mark won*: the lead is won and its project exists in the same act.
+ * The plan's active-project limit gates creating one and nothing else. A
  * second send of the same Won — a retry after a dropped answer — finds the project the first made.
  */
 @Injectable()

@@ -16,7 +16,7 @@ const { summariseDueTenants } = proxyActivities<MonthlySummaryActivities>({
 });
 
 /**
- * The owner's monthly summary (`M13-21`): each company whose clock has passed 09:00 on the first,
+ * The owner's monthly summary: each company whose clock has passed 09:00 on the first,
  * summarised once for the month just ended. The exported name IS the workflow type;
  * `reporting.public.ts` asserts it.
  */

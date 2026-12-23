@@ -17,7 +17,7 @@ import {
 } from './support';
 
 /**
- * Step 4's fill on the wire (`T-M06-033`, `M06-10`, `F8-08`, `F8-10`): the source of record for the
+ * Step 4's fill on the wire: the source of record for the
  * site's point, named with its database; the built-in estimate with its own label when it does not
  * answer; one ask per point; and the size and the efficiency applied once.
  */

@@ -16,7 +16,7 @@ import {
 } from './roof-meet-support';
 
 /**
- * What the kernel keeps from one design to the next (`T-M05-002`, part e): after an edit, a roof
+ * What the kernel keeps from one design to the next: after an edit, a roof
  * the edit did not touch keeps its answers, and every answer is the one a fresh look would give.
  */
 const FAR = roofOf('far', box(60, 0, 8, 6));

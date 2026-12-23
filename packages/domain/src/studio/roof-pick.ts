@@ -4,7 +4,7 @@ import { belongsTo, standsOn } from './roof-kind';
 import { pointInside, roofArea } from './roof-shape';
 
 /**
- * Which roof a tap picks in the top view (`T-M05-002`, part e), where roofs lie on roofs: the first
+ * Which roof a tap picks in the top view, where roofs lie on roofs: the first
  * tap always picks, and never changes a wall.
  */
 

@@ -1,5 +1,5 @@
 /**
- * A DXF as its stream of group-code pairs (`T-M05-002d`), from text or binary: both formats are the
+ * A DXF as its stream of group-code pairs, from text or binary: both formats are the
  * same pairs, written two ways, so the reader of the drawing (`dxf-read.ts`) takes either.
  */
 

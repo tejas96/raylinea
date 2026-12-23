@@ -17,7 +17,7 @@ export interface CentreNotification {
 }
 
 /**
- * One row of the list (`F6-12`): an item on its own, or two or more items the server keyed alike.
+ * One row of the list: an item on its own, or two or more items the server keyed alike.
  * A group is presentation only — every member is still its own record and its own link.
  */
 export type CentreRow<T extends CentreNotification> =
@@ -40,7 +40,7 @@ export interface CentreDay<T extends CentreNotification> {
 
 export interface CentreFacts {
   readonly now: number;
-  /** The tenant's zone (`F1-10`): the same day `centreGroupKey` grouped on. */
+  /** The tenant's zone: the same day `centreGroupKey` grouped on. */
   readonly timeZone: string;
   /** Whether the list can load an older page — the list's own answer, never re-derived here. */
   readonly hasMore: boolean;
@@ -49,13 +49,13 @@ export interface CentreFacts {
 export interface CentreView<T extends CentreNotification> {
   readonly days: readonly CentreDay<T>[];
   /**
-   * Mark all read shows only while something unread is LISTED (`F4-27`): a control with nothing
+   * Mark all read shows only while something unread is LISTED: a control with nothing
    * to do removes itself rather than going grey.
    */
   readonly markAllShows: boolean;
   /**
    * The newest `emittedAt` the list shows — what mark all read sends, so an item that lands after
-   * the render stays unread (`F6-07`). Null when nothing is listed.
+   * the render stays unread. Null when nothing is listed.
    */
   readonly seenThrough: string | null;
   /** Older matches remain past what is loaded, so Show older offers them. */
@@ -63,7 +63,7 @@ export interface CentreView<T extends CentreNotification> {
 }
 
 /**
- * The centre's list, decided once for both apps (`F6-12`, `F6-17`). The items arrive newest first
+ * The centre's list, decided once for both apps. The items arrive newest first
  * from the server; this collects equal `groupKey`s into one row at the newest member's place, and
  * never decides what groups — a null key, which an immediate type always carries, stands alone.
  */
@@ -103,7 +103,7 @@ interface Gathered<T extends CentreNotification> {
   readonly members: T[];
 }
 
-/** One gathered item is a row of its own: a group needs two (`F6-12`). */
+/** One gathered item is a row of its own: a group needs two. */
 function asRow<T extends CentreNotification>({ key, members }: Gathered<T>): CentreRow<T> {
   const [first, second, ...rest] = members;
   if (first === undefined) throw new Error('a gathering always holds the item that opened it');

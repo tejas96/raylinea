@@ -1,5 +1,5 @@
 /**
- * The Wiring step's part of the studio kernel (`T-M05-006`): the maker of the strings, where the
+ * The Wiring step's part of the studio kernel: the maker of the strings, where the
  * inverters stand, and the ways of the cables. The kernel's entry hands it on whole.
  */
 

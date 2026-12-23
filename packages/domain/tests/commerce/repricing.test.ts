@@ -26,7 +26,7 @@ const withProposals = (proposals: TierLimit): TierCapacity => ({
   creationsPerCycle: { ...CURRENT.creationsPerCycle, proposals },
 });
 
-describe('appliesImmediately — growth reaches a company at once (BM-42)', () => {
+describe('appliesImmediately — growth reaches a company at once', () => {
   it('lets an unchanged book through — nothing was taken away', () => {
     expect(appliesImmediately(CURRENT, CURRENT)).toBe(true);
   });

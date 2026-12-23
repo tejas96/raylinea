@@ -11,7 +11,7 @@ interface ComparedWithProps {
 
 /**
  * `Compared with` — one group of rows, our plan beside the benchmark at the same capacity, both
- * yearly; no adjective, no percentage (`SCR-M12-01` 12). Each benchmark names its own source.
+ * yearly; no adjective, no percentage. Each benchmark names its own source.
  */
 export function ComparedWith({ comparisons, listSource, benchmarkSources }: ComparedWithProps) {
   const t = useTranslate();

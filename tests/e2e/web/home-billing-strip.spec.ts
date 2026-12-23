@@ -9,7 +9,7 @@ import { freshMobile } from '../support/phone';
 import { passTheOwnersMark } from '../support/shell';
 
 /**
- * `SCR-SHELL-06` on the web: the strip every inside page carries, its trial chip, and the one
+ * The design on the web: the strip every inside page carries, its trial chip, and the one
  * denial a refused save opens. A fresh company is a real trial; no flow in CI drives a gateway or
  * a clock, so each other state is the company's own home read back in it, and a refusal is the
  * gate's own envelope — the api's refusals are `apps/api/tests/billing/`'s.
@@ -154,7 +154,7 @@ test('a cap’s grace and pause strips name the type and the date', async ({ pag
   );
   await page.reload();
   await signalsRead;
-  // 80%: the usage screen warns; the shell draws nothing, and nothing is gated (`M12-34`).
+  // 80%: the usage screen warns; the shell draws nothing, and nothing is gated.
   await expect(strip(page)).toHaveCount(0);
 
   step = 'grace';

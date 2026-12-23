@@ -3,7 +3,7 @@ import type { RenderedDocument } from './invoice-document';
 import { defineWorkflow, type WorkflowResult } from './registry';
 
 /**
- * A payment's receipt PDF (`M11-41`, `M11-45`): made the first time someone asks for it, then kept
+ * A payment's receipt PDF: made the first time someone asks for it, then kept
  * on the payment and handed out again. Its id is the PAYMENT's, so however often it is asked for,
  * a payment gets one run and one PDF.
  *

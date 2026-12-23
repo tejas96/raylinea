@@ -1,7 +1,7 @@
 import type { TeamActAnswer } from './team-acts';
 
 /**
- * What an answer to an invite send means (`M01-12`, `SCR-M01-07`), read once for both apps and
+ * What an answer to an invite send means, read once for both apps and
  * both lives of the screen (Law 11). A refusal the screen draws is told apart by its code, never
  * its status alone: 422 is both a number no market covers and a reused creation key.
  *

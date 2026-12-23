@@ -31,7 +31,7 @@ import {
 } from './support';
 
 /**
- * The yearly renewal, against a migrated database (`M12-11`, `M12-09`, `M12-44`, `M12-05`): a
+ * The yearly renewal, against a migrated database: a
  * company a payment link collects gets one fresh link and its `issued` invoice once its year
  * closes — the plan and the year's overage, month by month — and the link's charge buys one year
  * from the old end. Timer results are read on this suite's own rows: other suites' rows can be due
@@ -59,7 +59,7 @@ const skip = skipWithoutDatabase(
   'The renewal link, its invoice and the year it buys are UNPROVEN in this run.',
 );
 
-describe.skipIf(skip)('yearly renewal on a fresh payment link (M12-11, M12-09)', () => {
+describe.skipIf(skip)('yearly renewal on a fresh payment link', () => {
   let pools: ReturnType<typeof openPools>;
   let gateway: LinkRecordingGateway;
   let alerts: RecordedAlerts;

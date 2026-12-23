@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
   },
 });
 
-/** The board's two description lengths, a wrapped sentence's (`SCR-M01-13`, `m-loading`). */
+/** The board's two description lengths, a wrapped sentence's (`m-loading`). */
 const OPTION_LINE_LENGTHS: readonly DimensionValue[] = ['85%', '55%'];
 
 function Bar({

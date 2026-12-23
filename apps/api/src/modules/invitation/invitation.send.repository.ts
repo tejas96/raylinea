@@ -23,7 +23,7 @@ export interface MessageFacts {
   readonly defaultLanguage: UiLanguage;
 }
 
-/** A phone that already holds a membership here, in any status: a leaver is not re-invited (`F2-20`). */
+/** A phone that already holds a membership here, in any status: a leaver is not re-invited. */
 export async function isOnTeam(
   tx: TenantScopedDb,
   tenantId: string,
@@ -38,7 +38,7 @@ export async function isOnTeam(
   return row !== undefined;
 }
 
-/** Every send in the cap's window, whatever became of it: each cost a message (`M01-04`). */
+/** Every send in the cap's window, whatever became of it: each cost a message. */
 export async function sentSince(
   tx: TenantScopedDb,
   tenantId: string,

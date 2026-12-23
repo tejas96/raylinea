@@ -23,7 +23,7 @@ import type { StudioWiring } from './wiring';
 
 /**
  * The design document: everything a person makes in the studio, stored whole, one per design. It
- * names no record of a host's (`docs/tasks/M05-design-studio.md`, *The wall*). Every place in it is
+ * names no record of a host's. Every place in it is
  * on the site's ground (`ground.ts`), never on a picture.
  */
 
@@ -54,7 +54,7 @@ export interface PictureStamp {
 /**
  * How an edge's length is known: traced on the picture (drawn dashed), typed by a person (solid),
  * measured on site (solid, with a tick), the market's usual size a typed roof starts at, which no
- * person set, or read from a CAD plan (`T-M05-002d`) — exact, so solid like a set length, and
+ * person set, or read from a CAD plan — exact, so solid like a set length, and
  * derived. Every reader takes `assumed` and `plan` before anything writes them: an open studio older
  * than the release that writes one would refuse the design (`CLAUDE.md` §8, expand then contract).
  */
@@ -79,7 +79,7 @@ export function lengthHeld(trust: RoofEdgeTrust): boolean {
  * expand then contract).
  */
 export const ROOFS_MAX = 200;
-/** How many roofs a stored design may hold: 100 houses, each with a stair room (`T-M05-002`, part e). */
+/** How many roofs a stored design may hold: 100 houses, each with a stair room. */
 export const ROOFS_READ_MAX = 200;
 /**
  * How many corners a studio lets a design's roofs hold in all: with the roof cap it keeps a design
@@ -179,7 +179,7 @@ export interface StudioDocument {
   /** What the flat roofs of a photo type wear in 3D; absent, the photo (`roof-look.ts`). */
   readonly flatRoofs?: FlatRoofWear;
   /**
-   * What the design keeps of its site's data (`T-M05-002`, part g): the data its system heights
+   * What the design keeps of its site's data: the data its system heights
    * were made from and a person's answers. Absent on a design from before part g.
    */
   readonly site?: SiteDataKept;
@@ -197,7 +197,7 @@ export interface StudioDocument {
    */
   readonly truePlaceBy?: Readonly<Record<string, ValueSetter>>;
   /**
-   * What stands on and round the roof (`T-M05-003`): tanks, trees, neighbours. Absent on a design
+   * What stands on and round the roof: tanks, trees, neighbours. Absent on a design
    * from before the Objects step: none.
    */
   readonly objects?: readonly SiteObject[];
@@ -212,11 +212,11 @@ export interface StudioDocument {
    * lies.
    */
   readonly objectShiftBy?: Partial<Record<PicturePlace, Readonly<Record<string, GroundPoint>>>>;
-  /** The panels on its roofs (`T-M05-004`). Absent on a design from before the Panels step: none. */
+  /** The panels on its roofs. Absent on a design from before the Panels step: none. */
   readonly panels?: StudioPanels;
-  /** The steel under its panels (`T-M05-005`). Absent: no steel yet. */
+  /** The steel under its panels. Absent: no steel yet. */
   readonly steel?: StudioSteel;
-  /** Its strings, inverters and cables (`T-M05-006`). Absent: no wiring yet. */
+  /** Its strings, inverters and cables. Absent: no wiring yet. */
   readonly wiring?: StudioWiring;
 }
 
@@ -241,14 +241,14 @@ export type NoPictureReason = 'picked' | SkyPictureGap;
 /** The picture the ground shows. While the sky picture is still on its way, the ground waits for it. */
 export type ShownPicture =
   | { readonly kind: 'sky' }
-  /** The company's own photo or drone map (`T-M05-002d`). */
+  /** The company's own photo or drone map. */
   | { readonly kind: 'own' }
   | { readonly kind: 'waiting' }
   | { readonly kind: 'none'; readonly reason: NoPictureReason };
 
 /**
  * The picture is picked by itself — the sky picture first, then none — unless a person picked one.
- * The company's own shows when it is picked and one is laid (`T-M05-002d`); picked with none laid,
+ * The company's own shows when it is picked and one is laid; picked with none laid,
  * the ground shows none, as a picked "none" does.
  */
 export function shownPicture(
@@ -276,7 +276,7 @@ export function pictureNewerThanDrawn(
 }
 
 /**
- * The picture the roofs were drawn on is newer now (`T-M05-002d`, board 5.1): the sky picture for
+ * The picture the roofs were drawn on is newer now: the sky picture for
  * roofs drawn on it, your own for roofs drawn on yours — never one for the other.
  */
 export function pictureUpdatedOver(

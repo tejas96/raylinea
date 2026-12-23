@@ -17,7 +17,7 @@ import {
 /**
  * The pair on the web: the compare, and beside it the one hero that reads like the confirm — what
  * moves into the record that stays, what the other becomes, no money, that it cannot be undone —
- * with the act under it, asleep until every differing field is picked (`M02-63`).
+ * with the act under it, asleep until every differing field is picked.
  */
 export function MergePairPart({ screen, view }: { screen: CustomerMergeScreen; view: MergeView }) {
   const t = useTranslate();

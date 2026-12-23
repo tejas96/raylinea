@@ -16,7 +16,7 @@ import {
 } from './studio-origin';
 
 /**
- * The pencil, Roofs and the material picker, through the real client (`T-M05-002`, part e): the
+ * The pencil, Roofs and the material picker, through the real client: the
  * pencil does what the moment needs; Roofs holds every roof; a pick or Confirm is one save.
  */
 type Wire = StudioDocumentWire['roofs'][number];

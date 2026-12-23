@@ -5,7 +5,7 @@ import { settledBox } from '../support/layout';
 import { resolvedColour } from '../support/token';
 
 /**
- * A proposal picture (`M06-51`): one of the platform's nine by name, or a company's own photo by
+ * A proposal picture: one of the platform's nine by name, or a company's own photo by
  * address, filling the box its caller gives it. It is decoration — a screen reader passes it by —
  * and words over it take the picture's fixed white ink on its shade, in light and dark alike.
  */

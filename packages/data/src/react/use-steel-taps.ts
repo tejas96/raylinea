@@ -22,7 +22,7 @@ import { roofTapped } from './steel-walks-page';
 import { useDesignWalked } from './use-design-walked';
 
 /**
- * Taps on the 3D that mark a thing of the floor (`T-M05-005`, `R09`, `R12`, `R13`, `R15`, `E32`): where
+ * Taps on the 3D that mark a thing of the floor: where
  * each lands, on which roof, snapped to its edges where it helps, and written on that roof's floor as
  * one change. What the 3D shows is read from the floor itself, so an Undo shows at once; the run keeps
  * only the taps of a line or a pair not yet whole, and starts again whenever the design walks. A tap

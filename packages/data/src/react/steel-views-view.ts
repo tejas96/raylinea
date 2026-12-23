@@ -14,7 +14,7 @@ import type {
 import type { SteelPartsDrawn } from './steel-drawn';
 
 /**
- * The views of the Structure step's steel (`T-M05-005`): Parts, the leg plan as a view on the 3D, how it
+ * The views of the Structure step's steel: Parts, the leg plan as a view on the 3D, how it
  * is built, the walk under the panels, and what the customer sees. Each stands alone at the foot and
  * leaves by its own word; none of them prints or saves anything but the two acts named here (a row
  * raised from the walk, a tape start tapped on the plan), each one Undo step.

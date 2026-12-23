@@ -121,7 +121,7 @@ global:
 
   # ── Metrics ───────────────────────────────────────────────────────────────────────
   # Prometheus on a PRIVATE port. Fly's managed Prometheus scrapes over 6PN; nothing here is
-  # published, and `docs/engineering/09` §3 owns the dashboards these feed.
+  # published.
   metrics:
     prometheus:
       framework: tally

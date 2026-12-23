@@ -1,8 +1,8 @@
 import type { ReferenceRow, ReferenceScope } from '@raylinea/domain';
 
 /**
- * Each matrix row in the person's words, F2 §F2.5's own phrase up to its first qualifier
- * (`SCR-M01-14`). A row added to the matrix fails to compile here until it has its words.
+ * Each matrix row in the person's words, the phrase up to its first qualifier.
+ * A row added to the matrix fails to compile here until it has its words.
  */
 export const REFERENCE_ROW: Record<ReferenceRow, { id: string }> = {
   'onboarding.manage_team': /*i18n*/ { id: 'Manage team and roles' },

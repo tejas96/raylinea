@@ -19,14 +19,14 @@ export interface UnassignedNotice {
   readonly quietHours: TenantQuietHours;
 }
 
-/** A lead waiting in the inbox for more than a day, its EPC Owner not told yet (`M02-50`). */
+/** A lead waiting in the inbox for more than a day, its EPC Owner not told yet. */
 export function waitingUnassignedWhere(clock: { readonly now: number }) {
   const waitingSince = new Date(clock.now - UNASSIGNED_ESCALATES_AFTER_MS);
   return and(awaitingTriage, isNull(lead.unassignedEscalatedAt), lt(lead.createdAt, waitingSince));
 }
 
 /**
- * Leads waiting in the inbox for more than a day (`M02-50`): the EPC Owner is told once per lead,
+ * Leads waiting in the inbox for more than a day: the EPC Owner is told once per lead,
  * and the lead keeps its state — the notice is the whole act. `held` keeps it to the leads the
  * sweep has locked.
  */

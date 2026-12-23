@@ -3,7 +3,7 @@ import type { ScreenPoint } from './screen-shapes';
 export * from './view-pin';
 
 /**
- * The studio camera's own moves (`T-M05-002`): what a wheel asks of it, how far one wheel step
+ * The studio camera's own moves: what a wheel asks of it, how far one wheel step
  * takes it, how it meets a view, and how it answers an ask. Pure numbers: the screen's camera carries them out.
  */
 

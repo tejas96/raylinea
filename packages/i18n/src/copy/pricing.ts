@@ -4,12 +4,12 @@ import type { MessageRef } from '../runtime';
 import { TIER_LABEL } from './invoice-document';
 
 /**
- * The public pricing page's words (`SCR-M12-01`). Plan names are `TIER_LABEL`'s, the same in every
- * language (`BM-11`). Each plan's positioning line and support terms are Tier-keyed screen copy
- * (`BM-14`, `BM-41`; owner ruling 2026-09-07): no book field carries them and nothing computes on
- * them. A market whose terms differ carries them as pack labels (`F1-22`), never here.
+ * The public pricing page's words. Plan names are `TIER_LABEL`'s, the same in every
+ * language. Each plan's positioning line and support terms are Tier-keyed screen copy
+ * (owner ruling 2026-09-07): no book field carries them and nothing computes on
+ * them. A market whose terms differ carries them as pack labels, never here.
  */
-/** A plan's name as words: the same in every language, so no translation can rename it (`BM-11`). */
+/** A plan's name as words: the same in every language, so no translation can rename it. */
 export function planName(tier: Tier): TranslatedText {
   return TIER_LABEL[tier] as TranslatedText;
 }
@@ -28,7 +28,7 @@ export const PLAN_SUPPORT: Record<Tier, MessageRef> = {
   enterprise: /*i18n*/ { id: 'A named contact' },
 };
 
-/** What every plan includes (`BM-05`): one list for every plan, never a grid of ticks. */
+/** What every plan includes: one list for every plan, never a grid of ticks. */
 export const PLAN_INCLUDES: readonly MessageRef[] = [
   /*i18n*/ { id: 'CRM' },
   /*i18n*/ { id: 'Projects' },

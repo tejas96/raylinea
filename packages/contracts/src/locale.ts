@@ -6,7 +6,7 @@ import { extensibleEnum } from './common';
  * UI language identity — the wire and validation half of the set.
  *
  * **The set itself is authored in `packages/domain`** (`format/languages.ts`): a pack
- * declares its display labels per language (`F1-22`), domain owns the pack, and domain imports
+ * declares its display labels per language, domain owns the pack, and domain imports
  * nothing in the workspace — so the tuple has to sit below this package and this one derives from
  * it, exactly as it does for `ROLE_PRESETS`. Re-exported here so `packages/i18n`, the apps and the
  * enum-parity invariant keep one import site; moving the authorship moved no consumer.
@@ -29,7 +29,7 @@ export const uiLanguageSchema = z.enum(UI_LANGUAGES);
 export type UiLanguage = z.infer<typeof uiLanguageSchema>;
 
 /**
- * A language as a RESPONSE carries it (`F3-26`). Adding a language is configuration, so a phone
+ * A language as a RESPONSE carries it. Adding a language is configuration, so a phone
  * built before it must still read the session, the profile or a notification that names it: the
  * wire accepts any language a newer server has learned, and the reader resolves one it has no
  * catalog for with `uiLanguageOrSource`. A request stays `uiLanguageSchema` — the server stores

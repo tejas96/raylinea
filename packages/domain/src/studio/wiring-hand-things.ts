@@ -20,7 +20,7 @@ import type { StoodThing } from './wiring-things';
 import { wiringTidied } from './wiring-tidied';
 
 /**
- * What a person does to the things of a wiring that are not strings (`T-M05-006`): an inverter, the meter
+ * What a person does to the things of a wiring that are not strings: an inverter, the meter
  * or a board on another place, a cable bent or of another size, an earth pit moved, a number typed. None of
  * these changes a string, but the one that takes an inverter away.
  */

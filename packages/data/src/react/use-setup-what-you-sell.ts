@@ -37,7 +37,7 @@ export interface SetupWhatYouSellStep {
 }
 
 /**
- * `SCR-M01-04`'s way on. The profile is read before it is written because the write replaces it
+ * The way on. The profile is read before it is written because the write replaces it
  * whole: the name, the city, the address and the bank details go back exactly as they came. A read
  * that got no answer is made again by the save, so a person is never held on a failed check. The
  * step's answer replaces the progress `useLanding` holds, which is what moves the person on.

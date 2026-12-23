@@ -11,7 +11,7 @@ import { extensibleEnum } from '../common';
 import { groundPointSchema } from './roof';
 
 /**
- * The site data on the wire (`T-M05-002`, part g): what the height map, the building data, the far
+ * The site data on the wire: what the height map, the building data, the far
  * hills and the time zone say of a design's site, read by the api in the request and sent as one
  * small answer — heights as two-byte centimetres, never Google's raw files. Every place in it is on
  * the site's ground, metres east and north of the pin; every height in metres above the site's

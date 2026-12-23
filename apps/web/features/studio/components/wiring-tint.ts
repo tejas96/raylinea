@@ -4,7 +4,7 @@ import { Color } from 'three';
 import { sceneAt } from './scene-point';
 
 /**
- * The panels in their string's colour (`T-M05-006`, board `A2`): one mesh over every panel of the design,
+ * The panels in their string's colour: one mesh over every panel of the design,
  * four corners each, so a site of 10,000 panels is one draw and a string that changed is only new colours.
  */
 

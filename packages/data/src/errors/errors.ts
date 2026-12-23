@@ -13,7 +13,7 @@ interface EnvelopeFields {
 
 /**
  * Stable base for failures crossing the data-layer boundary. `failure` is `null` only when the
- * server described the refusal itself; otherwise it names why no readable answer came (`F8-36`),
+ * server described the refusal itself; otherwise it names why no readable answer came,
  * and the screen words it with `attemptFailureMessageId` — never as "failed", because none of
  * these knows whether a write landed.
  */
@@ -28,7 +28,7 @@ export class DataError extends Error {
   }
 }
 
-/** No readable answer came (`failure` set, the person never left): their network or ours, never our refusal (`F8-36`). */
+/** No readable answer came (`failure` set, the person never left): their network or ours, never our refusal. */
 export function isUnanswered(error: unknown): boolean {
   return error instanceof DataError && error.failure !== null && error.failure !== 'cancelled';
 }

@@ -46,7 +46,7 @@ import {
 } from './steel-card-owns';
 
 /**
- * The steels of the card (`T-M05-005`): what each tile, *As now*, *Fewer legs* and the picks together
+ * The steels of the card: what each tile, *As now*, *Fewer legs* and the picks together
  * are made of, and the one steel the yes writes — all over one base, so what the card shows is what the
  * yes writes. Pure: the card's hook and its yes hand it what they hold.
  */

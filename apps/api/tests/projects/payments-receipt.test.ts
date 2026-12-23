@@ -19,9 +19,9 @@ import {
 } from './support';
 
 /**
- * A payment's receipt (`M11-41`, `M11-42`): the PDF made the way its workflow's two api steps make
+ * A payment's receipt: the PDF made the way its workflow's two api steps make
  * it — through the service, no Temporal — then kept against the payment and handed out by link;
- * and the UTR check the record sheet asks while the reference is typed (`M11-38`).
+ * and the UTR check the record sheet asks while the reference is typed.
  */
 
 const here = aStaffedCompany('Payment Receipt EPC', {
@@ -140,7 +140,7 @@ describe.skipIf(skip)('a payment’s receipt PDF and the UTR check', () => {
     expect(await receipts().page({ tenantId: tenantId(), entryId: randomUUID() })).toBeNull();
   });
 
-  it('hands the kept PDF out by link to who sees the money, never to the crew (M11-56)', async () => {
+  it('hands the kept PDF out by link to who sees the money, never to the crew', async () => {
     const { projectId, entryId } = await aPayment();
     await receipts().keep({ tenantId: tenantId(), entryId, pdfBase64: await aPdf() }, Date.now());
     const path = `/projects/${projectId}/payments/${entryId}/receipt-pdf`;
@@ -155,7 +155,7 @@ describe.skipIf(skip)('a payment’s receipt PDF and the UTR check', () => {
     expect((await installer().call('GET', path)).status).toBe(HttpStatus.NOT_FOUND);
   });
 
-  it('says while it is typed whether a UTR is already on a receipt that stands (M11-38)', async () => {
+  it('says while it is typed whether a UTR is already on a receipt that stands', async () => {
     const utr = freshUtr('7');
     const { payments, entryId } = await aPayment(utr);
     const receipt = payments.entries.find((one) => one.id === entryId)?.receiptNumber;

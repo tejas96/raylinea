@@ -1,6 +1,6 @@
 /**
- * The handover (`SCR-M08-06`): what still waits, the ready message the person sends themselves —
- * no delivery claimed — and the referral ask in the same flow (`M08-47`).
+ * The handover: what still waits, the ready message the person sends themselves —
+ * no delivery claimed — and the referral ask in the same flow.
  */
 import { LANGUAGES, uiLanguageOrSource } from '@raylinea/domain';
 import type { MessageRef, Translator } from '../runtime';
@@ -60,7 +60,7 @@ const HANDOVER = {
   failedTitle: /*i18n*/ { id: 'The handover did not load' },
 } satisfies Record<string, MessageRef>;
 
-/** The handover's words, with the referral ask in the same flow (`M08-47`). */
+/** The handover's words, with the referral ask in the same flow. */
 export function handoverWords(t: T, word: PackWord) {
   return {
     title: t(HANDOVER.title),
@@ -122,8 +122,8 @@ export type HandoverCopy = ReturnType<typeof handoverWords>;
 
 /**
  * The words Raylinea hands a person to send the customer themselves (owner ruling 2026-11-10):
- * the phone's share sheet or a copy carries them, so no delivery is ever claimed (`M08-46`).
- * Rendered by the api in the CUSTOMER's language (`F3-06`), once, for that send.
+ * the phone's share sheet or a copy carries them, so no delivery is ever claimed.
+ * Rendered by the api in the CUSTOMER's language, once, for that send.
  */
 const PROJECT_MESSAGES = {
   handover: /*i18n*/ {

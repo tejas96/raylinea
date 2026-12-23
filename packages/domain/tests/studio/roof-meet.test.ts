@@ -17,7 +17,7 @@ import {
 } from './roof-meet-support';
 
 /**
- * How a new roof meets the roofs already standing (`T-M05-002`, part e): what it is first guessed
+ * How a new roof meets the roofs already standing: what it is first guessed
  * to be, which roof it stands on and belongs to, and the chips that fix a wrong guess.
  */
 const HOUSE = designOf(TERRACE, SHED);

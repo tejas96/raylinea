@@ -8,7 +8,7 @@ import { pointText } from './roof-marks-place';
 import { pickedLineOf } from './StudioRoofLineEdit';
 
 /**
- * One roof's sides in the top view (`T-M05-002`, part e), inside the roofs' drawing: solid where a
+ * One roof's sides in the top view, inside the roofs' drawing: solid where a
  * side has a wall, dashed where it has none, split exactly where another roof takes the side; the
  * picked roof glows; a short line runs down each sloped face, and an Any-shape roof's faces drawn
  * by hand show as they are drawn. A roof with no marks yet — the
@@ -113,7 +113,7 @@ export function RoofSlopeTip() {
 }
 
 /**
- * The marks on the roofs that are not lines (`T-M05-002`, part e): "+3 m" on a roof that stands on
+ * The marks on the roofs that are not lines: "+3 m" on a roof that stands on
  * another and the tag on one that sticks out past its roof. A side's wall is added or taken off in
  * 3D and in the roof's sheet, never here: sides meet too close at a corner to tell apart by a tap.
  */

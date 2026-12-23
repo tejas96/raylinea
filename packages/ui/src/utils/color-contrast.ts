@@ -8,7 +8,7 @@ import {
 import { theme } from '@raylinea/theme';
 
 /**
- * The document's two questions about a tenant brand colour — N4 / F7-11 — bound to the inks this
+ * The document's two questions about a tenant brand colour — bound to the inks this
  * design system draws with. The MATHS is `@raylinea/domain`'s (`contrastRatio`, the floors, and
  * the shade walk a server and a screen must answer alike); this file implements none of it and
  * only says WHICH colours are being measured:

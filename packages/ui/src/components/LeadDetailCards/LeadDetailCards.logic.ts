@@ -149,7 +149,7 @@ export interface LeadDesignsSectionState<Failure> {
 }
 
 /**
- * The Designs section as `LeadSections` draws it (`T-M05-001`), from the screen's own hook — one
+ * The Designs section as `LeadSections` draws it, from the screen's own hook — one
  * assembly for the web and the phone, so the two cannot read the section differently.
  */
 export function leadDesignsPanelOf<Failure>(

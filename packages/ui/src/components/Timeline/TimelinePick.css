@@ -1,4 +1,4 @@
-/* ── pick mode — the chain as a radio group (SCR-M01-20) ─────────────────────
+/* ── pick mode — the chain as a radio group ─────────────────────
    The rail is neutral: nothing is done or current, so nothing is lit. The chosen step is tinted,
    its node filled with the accent and a check at the row's end; every other step's end is an
    empty ring in --mark-subtle (3:1 on white). Nothing moves: tint and check change at once. */

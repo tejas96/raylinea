@@ -3,7 +3,7 @@
    carries its own glyph inside the node, and `upcoming` is an empty disc, which is its own shape.
 
    A node not yet done — current and upcoming — takes the control fill, the opposite of what holds
-   it (F7-15): the well on the page, white inside a tile. Never an outline ring.
+   it: the well on the page, white inside a tile. Never an outline ring.
 
    The node sizes (28 page / 20 compact) are the DS's own; the page label is the card-head role. */
 

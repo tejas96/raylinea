@@ -4,7 +4,7 @@ import type { StudioCanvasWords } from '@raylinea/i18n';
 import { IconButton, ShellGlyph, useFormat } from '@raylinea/ui';
 
 /**
- * Roofs (`T-M05-002`, part e): the stack of roofs, once one stands, with their count on its corner
+ * Roofs: the stack of roofs, once one stands, with their count on its corner
  * in the accent, as the 3D switch's dot. While a roof waits to be checked, a small amber dot sits
  * on its other corner, as on that roof's row. A tap opens Roofs; a second tap closes it.
  */

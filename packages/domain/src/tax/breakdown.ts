@@ -4,11 +4,11 @@ import { type MinorUnits, minorUnits, sumMinorUnits } from '../money/minor-units
 import type { TaxComponentShare, TaxPack } from './pack';
 
 /**
- * The ONE tax computation (`F1-31`, `M11-08`). BOM, proposal, tranche schedule and platform
+ * The ONE tax computation. BOM, proposal, tranche schedule and platform
  * invoice all take their tax from here, so they agree to the minor unit by construction: every
  * total is a SUM of the parts beneath it, never a second computation of the same figure.
  *
- * Scheme-neutral throughout (`F1-08`): the component codes, the place rule and the strategy are
+ * Scheme-neutral throughout: the component codes, the place rule and the strategy are
  * read off `pack.tax`; nothing here knows what `CGST` means.
  */
 
@@ -40,7 +40,7 @@ export interface TaxedLine extends TaxableLine {
   readonly taxAmount: MinorUnits;
 }
 
-/** A document's money block. Every amount in it is in `currency`, stamped here once (`F1-07`). */
+/** A document's money block. Every amount in it is in `currency`, stamped here once. */
 export interface TaxBreakdown {
   readonly currency: string;
   readonly lines: readonly TaxedLine[];
@@ -109,7 +109,7 @@ export function taxBreakdown(
   };
 }
 
-/** A line whose amount was typed including its tax (`M06-09`, `T-M06-024`). */
+/** A line whose amount was typed including its tax. */
 export interface InclusiveLine {
   readonly inclusiveAmount: MinorUnits;
   readonly rateBasisPoints: BasisPoints;

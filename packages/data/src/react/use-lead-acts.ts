@@ -46,22 +46,22 @@ export type LeadSheetSend =
         readonly surveyorId: string;
         readonly address: string;
       };
-      /** The booked visit a no-show reschedule replaces (`M02-48`); null books a first one. */
+      /** The booked visit a no-show reschedule replaces; null books a first one. */
       readonly replaces: string | null;
     }
   | { readonly kind: 'snooze'; readonly wakeOn: string }
   | { readonly kind: 'disqualify'; readonly reason: DisqualifyReason }
-  /** Mark lost (`M07-63`): a postponed loss carries the day it comes back; no other reason does. */
+  /** Mark lost: a postponed loss carries the day it comes back; no other reason does. */
   | { readonly kind: 'lost'; readonly reason: LostReason; readonly resurfaceOn: string | null }
   | { readonly kind: 'junk' }
   | { readonly kind: 'callBack'; readonly date: string; readonly time: string }
   /**
-   * The lead's name and city as the customer gives them (`M02-03`: a capture's gaps are filled on
+   * The lead's name and city as the customer gives them (a capture's gaps are filled on
    * first contact); null empties one back to its named gap.
    */
   | {
       readonly kind: 'details';
-      /** Only the fields the person changed: each is its own last-writer-wins edit (`M02-36`). */
+      /** Only the fields the person changed: each is its own last-writer-wins edit. */
       readonly name?: string | null;
       readonly city?: string | null;
     };
@@ -100,9 +100,9 @@ export interface LeadActs {
 }
 
 /**
- * Lead Detail's acts in sheets (`M02-32`, `M02-43`, `M02-46`…`M02-56`): one send at a time, its
+ * Lead Detail's acts in sheets: one send at a time, its
  * failure kept in its sheet, and a success closing the sheet onto the lead as it now stands. A
- * booked or rescheduled visit opens its confirmation to copy (`M02-47`, `M02-48`).
+ * booked or rescheduled visit opens its confirmation to copy.
  */
 export function useLeadActs(leadId: string, timeZone: string): LeadActs {
   const repositories = useRepositories();

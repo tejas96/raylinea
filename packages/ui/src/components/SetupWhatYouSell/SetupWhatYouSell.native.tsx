@@ -133,7 +133,7 @@ export function SetupWhatYouSell({
 }
 
 const styles = StyleSheet.create({
-  /** The questions `sp-5` under what leads them, `sp-4` apart (`SCR-M01-04`, `m-default`). */
+  /** The questions `sp-5` under what leads them, `sp-4` apart (`m-default`). */
   questions: { paddingTop: theme.spacing['sp-5'], gap: theme.spacing['sp-4'] },
   /** The helper line `sp-2` over the field it guides. */
   size: { gap: theme.spacing['sp-2'] },

@@ -13,7 +13,7 @@ import { roofSunlightOf, sunShareOf, yearSunSamples } from '../../src/studio/sit
 import { blockersOver, boxOf, flatRoofPrism, gridOf, inBox } from './site-support';
 
 /**
- * The one shade model (`T-M05-002`, roof step S1): the chart and Sunlight read one model from one
+ * The one shade model (roof step S1): the chart and Sunlight read one model from one
  * eye over the roof as drawn — the scan cut out under the drawn roofs, the drawn roofs at their own
  * height, one reach — so they agree, and a drawn roof shades its neighbours.
  */
@@ -181,7 +181,7 @@ describe('the map the model reads', () => {
   });
 });
 
-describe('a thing that lets some sun through (`T-M05-003`)', () => {
+describe('a thing that lets some sun through', () => {
   /** H1's wall as a thing's shade shape: 10 m high, 6 m to 9 m south of a 3 m deck. */
   const shapeSouth = (opacity: number | null) => ({
     roof: -1,

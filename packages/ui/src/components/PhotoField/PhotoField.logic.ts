@@ -14,7 +14,7 @@ export function actLabel(
 /**
  * `Avatar` derives its fallback from `name`, so an EMPTY name renders an empty tinted circle. That
  * is a rendering fault rather than "no name yet", so a nameless field with no photo draws a
- * neutral mark — and `F7-19` forbids inventing an image to fill it.
+ * neutral mark — and the rule forbids inventing an image to fill it.
  */
 export function drawsNamelessMark(src: string | undefined, name: string): boolean {
   return src === undefined && initialsOf(name).length === 0;

@@ -10,10 +10,10 @@ import { InsetDoor } from '../shared/InsetDoor';
 import { useGoInside } from '../shared/use-go-inside';
 
 /**
- * First-Run Profile on the phone (`SCR-M01-09`, `M01-14`): the step the invite landing hands a newly
+ * First-Run Profile on the phone: the step the invite landing hands a newly
  * named account to after the join, owed only for this visit (ruling 17). The act opens the photo
- * library, shrunk on the device (ruling 19); once the step ends the role card follows
- * (`SCR-M01-10`), and when nothing is owed the person goes on to the App group's first screen. The
+ * library, shrunk on the device (ruling 19); once the step ends the role card follows,
+ * and when nothing is owed the person goes on to the App group's first screen. The
  * flow is `useFirstRunProfile`'s.
  */
 export function FirstRunProfileScreen() {

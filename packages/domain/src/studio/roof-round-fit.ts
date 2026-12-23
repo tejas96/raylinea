@@ -3,7 +3,7 @@ import { ROOF_CURVE_SIDES_MIN, type RoofCurve } from './roof-parts';
 import { between } from './roof-shape';
 
 /**
- * Taps on one circle (`T-M05-002`, the pencil plan's 4.4): the circle that fits a roof's corners,
+ * Taps on one circle (the pencil plan's 4.4): the circle that fits a roof's corners,
  * and the longest run of them that lies on one — the run Round is offered for.
  */
 

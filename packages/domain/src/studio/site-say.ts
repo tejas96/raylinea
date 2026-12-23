@@ -10,7 +10,7 @@ import {
 import type { SiteReads } from './site-heights';
 
 /**
- * What the bar says of the site's data (`T-M05-002`, part g), one thing at a time, in a short line
+ * What the bar says of the site's data, one thing at a time, in a short line
  * that never holds the person up: the data the heights came from, however old, said once; that a
  * drawn roof has no building under it, so its height is theirs to set; how many floors, where there
  * is no data at all; or which source did not answer. Nothing before a roof is drawn. Nothing is

@@ -13,7 +13,7 @@ import {
 } from './steel-maker';
 
 /**
- * The feet of the parts list (`T-M05-005`): base plates, the J-bolts cast in a block and the anchors
+ * The feet of the parts list: base plates, the J-bolts cast in a block and the anchors
  * in a slab, and the civil quantities the Result step's civil group prices — concrete, bonding agent,
  * grout under a bolted plate, shuttering, a tied block's bars.
  */

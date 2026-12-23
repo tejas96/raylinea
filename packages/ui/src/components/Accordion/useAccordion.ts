@@ -26,7 +26,7 @@ const erroredKeys = (items: AccordionItem[]): string =>
 /**
  * Open/closed, controlled or not — one implementation for both platforms.
  *
- * A section that **becomes** errored opens itself (`M07-19`): a system that refuses a save must not
+ * A section that **becomes** errored opens itself: a system that refuses a save must not
  * then hide which of eight sections to fix. The effect is keyed on WHICH sections are errored, not
  * on the open list, so it reveals a new problem without fighting a user who has just closed one.
  */

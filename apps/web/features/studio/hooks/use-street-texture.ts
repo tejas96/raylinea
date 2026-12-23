@@ -22,7 +22,7 @@ const RGBA = 4;
 const FULL = 255;
 
 /**
- * The street's sunlight as one texture (`T-M05-002`, S2.6, H11): a metre a texel, smooth between
+ * The street's sunlight as one texture (S2.6, H11): a metre a texel, smooth between
  * them as the graphics chip blends its neighbours; its red the share, its alpha whether the metre is
  * worked — so the street fills in band by band as its answers come, with no new texture for each.
  */

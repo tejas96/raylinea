@@ -27,7 +27,7 @@ import { projectScopeWhere } from './projects.scope.repository';
 import { signedProposalBasisOf, signedProposalProofOf } from './projects.won-basis.repository';
 
 /*
- * One project as its screen shows it (`SCR-M08-02`, `M08-16`): every block, each naming the record
+ * One project as its screen shows it: every block, each naming the record
  * it reads, on the caller's transaction — so an act answers with what it just wrote.
  */
 
@@ -192,7 +192,7 @@ export async function loadProjectDetail(
             openedAt: wait.openedAt.toISOString(),
             openedBy: { userId: wait.openedBy, name: wait.openerName ?? '' },
           },
-    // The installer's read holds no paper — no proposal, receipt or lead file (`M08-43`).
+    // The installer's read holds no paper — no proposal, receipt or lead file.
     documents: jobOnly
       ? []
       : documents.map((document) => {
@@ -251,10 +251,10 @@ interface HandoffRow {
 }
 
 /**
- * Where the project meets its proposal and its customer (`M08-50`, `F5-68`): the version it runs
+ * Where the project meets its proposal and its customer: the version it runs
  * on, a newer one that may be put in force and by whom, the installation day as the customer is
  * told it, and whether the evening-before message is due. The installer's read names no
- * commercial paper (`M08-43`).
+ * commercial paper.
  */
 async function handoffBlockOf(
   tx: DbTransaction,

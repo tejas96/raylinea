@@ -2,7 +2,7 @@ import { type MinorUnits, minorUnits, sumMinorUnits } from '../money/minor-units
 import type { TrancheState } from './vocabulary';
 
 /**
- * Where a part stands (`M11-10`, `M11-36`, `M11-48`, `M11-49`), read from its facts and never
+ * Where a part stands, read from its facts and never
  * typed: the money the ledger holds against it (payments less reversals), whether it is due,
  * whether it was waived. A payment above what the part asks for is kept and stated as extra —
  * never moved to another part by itself.
@@ -47,7 +47,7 @@ export interface PartMoney {
 }
 
 /**
- * A project's money (`M11-43`): one figure each, so the card, the payments screen, the board and
+ * A project's money: one figure each, so the card, the payments screen, the board and
  * the home all show the same numbers. `toCollect` is what is owed on parts already due; `next`
  * is what the parts not yet due will ask for.
  */

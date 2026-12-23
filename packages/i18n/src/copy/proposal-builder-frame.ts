@@ -133,7 +133,7 @@ export function proposalBuilderWords(t: T, facts: { name: string; fullName: stri
     title: t(FRAME.title, { name: facts.fullName }),
     status: t(FRAME.draft),
     pays: t(FRAME.pays, { name: facts.name }),
-    /** The payable while the server works it out again: the old figure is never shown as current (`F8-12`). */
+    /** The payable while the server works it out again: the old figure is never shown as current. */
     updating: t(FRAME.updating),
     whatSees: t(FRAME.whatSees, { name: facts.name }),
     /** `Page 6 of 9 · Price and payment`; a page left out of the document says so instead. */

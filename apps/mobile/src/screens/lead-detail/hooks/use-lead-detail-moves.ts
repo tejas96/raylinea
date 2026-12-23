@@ -15,9 +15,9 @@ import { useOpenTab } from '../../shell/use-open-tab';
 /**
  * Lead Detail's ways out on the phone — the platform adapter: back to where it was opened from,
  * the leads list, the dialler, the system share sheet for a message to send from the person's own
- * apps, quick add naming this lead as the referrer (`M02-16`), the system's own chooser for a file
- * and its viewer for one stored (`M02-32`), and where the lead's proposals (`T-M06-001`) and designs
- * (`T-M05-001`) lead.
+ * apps, quick add naming this lead as the referrer, the system's own chooser for a file
+ * and its viewer for one stored, and where the lead's proposals and designs
+ * lead.
  */
 export function useLeadDetailMoves(files: LeadFiles) {
   const navigation = useNavigation();
@@ -60,7 +60,7 @@ export function useLeadDetailMoves(files: LeadFiles) {
       );
     },
     addReferral: (leadId: string) => navigation.navigate('QuickAddLead', { referredBy: leadId }),
-    /** The project *Mark won* started (`M07-62`). */
+    /** The project *Mark won* started. */
     openProject: (projectId: string | null) => {
       if (projectId !== null) navigation.navigate('ProjectDetail', { projectId });
     },
@@ -73,7 +73,7 @@ export function useLeadDetailMoves(files: LeadFiles) {
         .then((url) => Linking.openURL(url))
         .catch(() => undefined);
     },
-    /** Customer merge with this customer as the survivor, and the other record when known (`M02-63`). */
+    /** Customer merge with this customer as the survivor, and the other record when known. */
     merge: (survivorId: string, loserId?: string) =>
       navigation.navigate(
         'CustomerMerge',
@@ -86,7 +86,7 @@ export type LeadDetailMoves = ReturnType<typeof useLeadDetailMoves>;
 
 /**
  * `?won=1` in the route opens *Mark won* once the lead is read by someone who may close it — a
- * proposal's *Confirm won* (`M07-62`); the mark is then taken off the route, so the next *Confirm
+ * proposal's *Confirm won*; the mark is then taken off the route, so the next *Confirm
  * won* handed to this screen, already in the stack, opens the sheet again.
  */
 export function useWonOnArrival(won: string | undefined, screen: LeadDetailScreen): void {

@@ -53,7 +53,7 @@ import {
 } from './wiring-models';
 
 /**
- * The wiring of a design on the wire (domain's `StudioWiring`, `T-M05-006`). Every reader takes it one
+ * The wiring of a design on the wire (domain's `StudioWiring`). Every reader takes it one
  * release before any studio writes it (`CLAUDE.md` §8, expand then contract).
  *
  * A key this release does not know is KEPT and sent back, in the wiring and in each thing it holds

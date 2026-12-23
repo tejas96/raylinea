@@ -12,7 +12,7 @@ import { useTeamScreen } from '../../src/react/use-team-screen';
 import { listeningOrigin, refusal, send, writeBodyOf } from './origin-wire';
 
 /**
- * SCR-M01-12's deactivate confirm with the person's open work (`SCR-M01-12`): their open leads counted,
+ * The deactivate confirm with the person's open work: their open leads counted,
  * one person chosen to take them, and on *Deactivate* every lead moves in bulk with the reason
  * before the person goes — and when the move fails, the person is not deactivated.
  */
@@ -139,7 +139,7 @@ async function askingToDeactivateAnjali() {
   return view;
 }
 
-describe('deactivate with open work (SCR-M01-12)', () => {
+describe('deactivate with open work', () => {
   it('counts the open leads and offers everyone but the person going', async () => {
     const view = await askingToDeactivateAnjali();
     await waitFor(() => expect(view.result.current.reassign.peopleRead.kind).toBe('ready'));

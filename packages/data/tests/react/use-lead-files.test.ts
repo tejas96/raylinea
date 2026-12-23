@@ -25,7 +25,7 @@ import {
 import { refusal } from './origin-wire';
 
 /**
- * A lead's files (`M02-32`) through the real client: read once the section is in view, a picked
+ * A lead's files through the real client: read once the section is in view, a picked
  * file stored against the lead then put on it by name, one at a time, and the one that came back
  * undone kept to send again.
  */

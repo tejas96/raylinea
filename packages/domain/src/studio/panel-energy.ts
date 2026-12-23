@@ -1,7 +1,7 @@
 import type { Way } from './panel-rows';
 
 /**
- * What a plane of panels makes against the best one of the place (`T-M05-004`). The energy source
+ * What a plane of panels makes against the best one of the place. The energy source
  * answered for a few tilts in eight directions; anything between is read in straight lines. Near the
  * equator a plane may make a little more than the best one, so a share stops at 1.
  */

@@ -10,8 +10,7 @@ export interface SelectOption {
   label: string;
   disabled?: boolean;
   /**
-   * **Why it cannot be picked** — `MS2-21`'s *"disabled options explain why inline"*, `M05-53`,
-   * `MS4-20`. Rendered as the **second line of the listbox row**, under the label. Never a tooltip
+   * **Why it cannot be picked** — the *"disabled options explain why inline"*. Rendered as the **second line of the listbox row**, under the label. Never a tooltip
    * (a touch user never opens one) and never folded into the label. The row keeps its
    * `aria-disabled`, the label stays at a readable grey, and the trigger points at the walked option
    * with `aria-activedescendant` — without that last part focus never leaves the trigger and the

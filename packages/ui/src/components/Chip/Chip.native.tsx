@@ -136,7 +136,7 @@ export function Chip({
   style,
 }: NativeChipProps) {
   const active = on ?? false;
-  /* The opposite of what holds it (`F7-15`), flat whether it is a label or pressable. */
+  /* The opposite of what holds it, flat whether it is a label or pressable. */
   const { controlFill } = useGround();
   const pill = (
     <View

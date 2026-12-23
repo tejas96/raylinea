@@ -21,7 +21,7 @@ export interface CompanyProfileStepFacts extends CompanyProfileView {
 }
 
 /**
- * The words of the company profile in the life its hook reads it in (`SCR-M01-05`) — the setup
+ * The words of the company profile in the life its hook reads it in — the setup
  * step or the settings page — built once for both screens. Never `skipped`: a recorded step is not
  * asked again, so nobody is back from a skip. The two labels are the format layer's; the format
  * line is the market pack's, in the reader's language.

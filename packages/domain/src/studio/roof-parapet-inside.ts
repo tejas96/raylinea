@@ -6,7 +6,7 @@ import type { SnapTargets } from './roof-snap';
 import { ringArea } from './wavefront-lines';
 
 /**
- * The inside faces of the roofs' parapets (`T-M05-002`, part e, E130): where each walled stretch
+ * The inside faces of the roofs' parapets: where each walled stretch
  * of a side stands in from the outline by what is built there (`parapetInM`) — so a roof dragged onto another pulls clear of the wall, as a stair room stands.
  */
 export function parapetInsidesOf(document: StudioDocument, facts: RoofFacts): SnapTargets['edges'] {

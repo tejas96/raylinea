@@ -54,7 +54,7 @@ import { SettingsTemplatesRepository } from './settings.templates.repository';
 import { SettingsTranchesRepository, type TemplateOutcome } from './settings.tranches.repository';
 
 /**
- * The document templates (`M01-51`, `M01-52`, `M01-54`): the proposal and timeline templates,
+ * The document templates: the proposal and timeline templates,
  * and the payment-term templates with the one sum rule. The verdict is domain's; a refusal
  * names what is still unplaced, and nothing is written until the lines are whole.
  */
@@ -70,7 +70,7 @@ export class SettingsTemplatesService {
     @Inject(FileDocumentService) private readonly documents: FileDocumentService,
   ) {}
 
-  /** Until the tenant saves one, the platform's template in `reader`'s words (`F3-10`). */
+  /** Until the tenant saves one, the platform's template in `reader`'s words. */
   async proposalTemplate(tenantId: string, reader: UiLanguage): Promise<ProposalTemplateRead> {
     const [effective, last, picture] = await Promise.all([
       this.settings.effective(tenantId, reader),
@@ -85,7 +85,7 @@ export class SettingsTemplatesService {
   }
 
   /**
-   * The picture every new proposal's cover starts with (`T-M01-030`): the one stored, else the
+   * The picture every new proposal's cover starts with: the one stored, else the
    * platform's first — and, for the company's own photo, a short-lived address to show it by.
    */
   private async withPicture(
@@ -102,7 +102,7 @@ export class SettingsTemplatesService {
     return { ...template, coverPicture, coverPhotoUrl: photo?.url ?? null };
   }
 
-  /** The terms stay in whatever the list said (`SCR-M01-19`): the set is made whole in domain before it lands. */
+  /** The terms stay in whatever the list said: the set is made whole in domain before it lands. */
   async saveProposalTemplate(
     tenantId: string,
     body: ProposalTemplate,
@@ -110,7 +110,7 @@ export class SettingsTemplatesService {
     reader: UiLanguage,
   ): Promise<ProposalTemplateRead> {
     // Terms sent back as the platform's, in the saver's words, stay the platform's: stored as
-    // null, they keep reading in each reader's words — a cover edit never freezes them (`F3-10`).
+    // null, they keep reading in each reader's words — a cover edit never freezes them.
     if (body.coverPicture?.kind === 'own') {
       await refuseUnlessOwnCoverPhoto(this.files, tenantId, body.coverPicture.fileId);
     }
@@ -134,7 +134,7 @@ export class SettingsTemplatesService {
     });
   }
 
-  /** Until the tenant saves one, the platform's phases in `reader`'s words (`F3-10`). */
+  /** Until the tenant saves one, the platform's phases in `reader`'s words. */
   async timelineTemplate(tenantId: string, reader: UiLanguage): Promise<TimelineTemplateRead> {
     const [effective, last] = await Promise.all([
       this.settings.effective(tenantId, reader),
@@ -143,7 +143,7 @@ export class SettingsTemplatesService {
     return { ...effective.timelineTemplate.value, changed: lastSaveWire(last) };
   }
 
-  /** Phases sent back as the platform's, in the saver's words, stay the platform's (`F3-10`). */
+  /** Phases sent back as the platform's, in the saver's words, stay the platform's. */
   async saveTimelineTemplate(
     tenantId: string,
     body: TimelineTemplate,
@@ -165,7 +165,7 @@ export class SettingsTemplatesService {
   }
 
   /**
-   * The schedule on the sample contract in the tenant's currency (`F4-04`: the server works out
+   * The schedule on the sample contract in the tenant's currency (the server works out
    * every money figure). Writes nothing; refused, as a save is, unless the shares are whole.
    */
   async previewTrancheSchedule(
@@ -230,7 +230,7 @@ export class SettingsTemplatesService {
   }
 }
 
-/** The lines as domain holds them, admitted only when they total the whole (`M01-54`). */
+/** The lines as domain holds them, admitted only when they total the whole. */
 function wholeContent(body: TrancheTemplateWrite): TrancheTemplateContent {
   const lines = body.lines.map(trancheLineFromWire);
   wholeShares(lines.map((line) => line.share));

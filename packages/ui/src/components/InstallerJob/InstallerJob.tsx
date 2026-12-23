@@ -13,7 +13,7 @@ import { InstallerPhotos, InstallerSteps } from './InstallerSteps';
 import './InstallerJob.css';
 
 /**
- * The installer's job home on the web (`SCR-M08-05`). Narrow, the phone's column: today's job under
+ * The installer's job home on the web. Narrow, the phone's column: today's job under
  * its title, how to get in, its steps, the photos it expects, the other jobs. Wide (its own room),
  * the steps beside the photos and the other jobs. One frame holds every state, so focus sent to it after *Try
  * again* stays while the jobs load again.

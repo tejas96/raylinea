@@ -1,6 +1,6 @@
 /**
- * Every word a payment's receipt PDF prints (`M11-41`, `M11-42`), in the CUSTOMER's language
- * (`F3-06`). The figures, the numbers, the names and the reference arrive as the ledger holds them;
+ * Every word a payment's receipt PDF prints, in the CUSTOMER's language.
+ * The figures, the numbers, the names and the reference arrive as the ledger holds them;
  * a mode prints as the market pack names it.
  */
 export const RECEIPT_DOCUMENT = {
@@ -17,7 +17,7 @@ export const RECEIPT_DOCUMENT = {
   projectTotal: /*i18n*/ { id: 'Project total' },
   paidSoFar: /*i18n*/ { id: 'Paid so far' },
   left: /*i18n*/ { id: 'Left' },
-  /** `M11-42`: a person's record, never a bank's confirmation — said on the paper itself. */
+  /** A person's record, never a bank's confirmation — said on the paper itself. */
   notConfirmed: /*i18n*/ {
     id: 'This is a payment receipt, not a tax invoice. {company} recorded it from the customer’s payment; no bank confirmed it.',
   },

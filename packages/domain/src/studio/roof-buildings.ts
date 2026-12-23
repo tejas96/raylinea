@@ -9,7 +9,7 @@ import { EDGE_SLACK_M, outlinesApart, SAME_BUILDING_M } from './roof-touch';
 import type { RoofDataRead } from './site-heights';
 
 /**
- * The drawn buildings LiDAR moves (`T-M05-002g`): roofs on the ground whose outlines touch, within
+ * The drawn buildings LiDAR moves: roofs on the ground whose outlines touch, within
  * 30 cm, are one building — a tap lights it whole, and a move takes it by one shift, so its
  * roofs never tear apart along the edge they share. What stands on a roof, or is part of it, goes
  * with that roof.
@@ -87,7 +87,7 @@ export interface BuildingScanFit {
 }
 
 /**
- * Several roofs moved together by `by` metres east and north (LiDAR's drag and arrows, `T-M05-002`): each with
+ * Several roofs moved together by `by` metres east and north (LiDAR's drag and arrows): each with
  * what stands on it or is part of it, each carried once, kept to the centimetre — so a building's
  * roofs never tear apart along an edge they share. The first thing wrong with a moved roof comes
  * back with it.
@@ -108,7 +108,7 @@ export function roofsMoved(
 }
 
 /**
- * The studio's magnet on a drag in LiDAR (`T-M05-002g`, step 7): picked roofs dragged within this
+ * The studio's magnet on a drag in LiDAR: picked roofs dragged within this
  * of where the scan sees their building are pulled onto it — the scan's edges are soft over about a
  * metre, so a nearer reach would never catch.
  */

@@ -6,7 +6,7 @@ import { expectTouchFloor } from '../support/touch-target';
 import { OwnerDashboardAsRead } from './OwnerDashboard.story';
 
 /**
- * The owner dashboard's inline target (`M13-17`): edited in place across the won card's row, refused
+ * The owner dashboard's inline target: edited in place across the won card's row, refused
  * on its field before anything is sent, saved with Enter and the figure typed, and a failed save
  * kept in the editor.
  */

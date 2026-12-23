@@ -1,4 +1,4 @@
-/* QRCode (web) — MS9-14 / MS9-24. A scannable code on the proposal link and the proposal document,
+/* QRCode (web). A scannable code on the proposal link and the proposal document,
    both of which a homeowner sees.
 
    "Fails visibly rather than silently" is the honesty law stated for this component: if the payload
@@ -6,7 +6,7 @@
    It says the code isn't available and still shows the link, so the customer always has a way
    through.
 
-   The code carries a real accessible name (MS9-24) — a screen reader gets the destination, not
+   The code carries a real accessible name — a screen reader gets the destination, not
    "image". */
 
 import type { CSSProperties } from 'react';

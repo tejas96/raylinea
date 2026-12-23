@@ -13,7 +13,7 @@ import '../InstallerJob/InstallerJob.css';
 import './ProjectDetail.css';
 
 /**
- * A project's install steps on their own screen (`SCR-M08-04`): who is on the crew, how to get in
+ * A project's install steps on their own screen: who is on the crew, how to get in
  * with its edit, then the installer's own steps — a large tick, who ticked it when, and a photo
  * each. The first tick and the last move the project by themselves (ruling 1).
  */

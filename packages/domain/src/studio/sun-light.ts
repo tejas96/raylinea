@@ -1,7 +1,7 @@
 import { FIRST_LIGHT_DEG, SUN_HORIZON_DEG, sunIsUp } from './site-sun';
 
 /**
- * The sky and the light by the sun's height (`T-M05-002`, S2.3, the sun board): a real sky by the
+ * The sky and the light by the sun's height (S2.3, the sun board): a real sky by the
  * hour, warm near the horizon when the sun is low, a dusk after it sets (R17); the sun's light warm
  * and long when low, white when high (R13); and never a black scene — the sky's light keeps a floor
  * so every roof can be read with the sun low or gone (H9). The scene mixes the colours; these are

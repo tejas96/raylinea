@@ -16,7 +16,7 @@ import {
 import type { SteelKey } from './steel-card-keys';
 
 /**
- * A company's own frames on the card (`T-M05-005`, `A1`, `E20`). The decision: a company frame (from
+ * A company's own frames on the card. The decision: a company frame (from
  * `/studio/steel-frames`) whose kind a line offers, and whose hold the steel picked there takes, stands
  * as one more tile on that line, after the ready frames, with *Saved*. Its kilos and legs are made by
  * the steel maker in the worker as a ready frame's are: the company frame carries every number. Picked,

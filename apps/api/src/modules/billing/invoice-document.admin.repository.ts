@@ -84,7 +84,7 @@ export class InvoiceDocumentAdminRepository {
   }
 
   /**
-   * A credit note to print (`M12-47`): its invoice as stored, with the note's own number and day;
+   * A credit note to print: its invoice as stored, with the note's own number and day;
    * `null` when the note already has its PDF, or no such note exists.
    */
   async creditNoteForDocument(

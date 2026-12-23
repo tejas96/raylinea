@@ -8,7 +8,7 @@ This is a **reviewed candidate**: version-pinned configuration, an image,
 runbooks, and alerts — every one of them validated against the production-like local stack and
 the real built images. It is not a production-ready service; §"What would still be needed"
 says exactly what is missing. Its network and secret steps (private address, remote shell,
-proxy) were written for Fly.io; the Oracle hosting task (`docs/tasks/deferred.md` D50) adapts them.
+proxy) were written for Fly.io; the Oracle hosting task adapts them.
 
 Decisions, and every measured trap behind them: [`../README.md`](../README.md).
 

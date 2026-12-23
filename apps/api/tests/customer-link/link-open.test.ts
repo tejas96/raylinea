@@ -25,7 +25,7 @@ import {
 } from './support';
 
 /**
- * Opens, ceilings and the honest page (`T-F5-007`, `T-F5-004`; `F5-25`, `F5-27`…`F5-29`, `F5-78`):
+ * Opens, ceilings and the honest page:
  * an open is the link, the moment and a device class; a link over its ceiling, turned off or with
  * no live proposal answers a page that names a person and nothing of the customer.
  */
@@ -81,7 +81,7 @@ describe.skipIf(skip)('Opens and the link-off page, over HTTP against a migrated
     await world.close();
   });
 
-  it('an open records the link, the moment and a device class — and the first one tells the rep (F5-27, F5-29, M06-54)', async () => {
+  it('an open records the link, the moment and a device class — and the first one tells the rep', async () => {
     const deal = await aSharedDeal();
     expect((await opened(deal.token)).status).toBe(HttpStatus.NO_CONTENT);
     expect((await opened(deal.token, 'desktop')).status).toBe(HttpStatus.NO_CONTENT);
@@ -91,7 +91,7 @@ describe.skipIf(skip)('Opens and the link-off page, over HTTP against a migrated
       ['opened', 'phone'],
       ['opened', 'desktop'],
     ]);
-    // All an open holds (`F5-29`): no column for an address, an agent or a person exists to fill.
+    // All an open holds: no column for an address, an agent or a person exists to fill.
     expect(Object.keys(events[0] ?? {}).sort()).toEqual(
       [
         'deviceClass',
@@ -121,7 +121,7 @@ describe.skipIf(skip)('Opens and the link-off page, over HTTP against a migrated
       { actorKind: 'customer_link', actorRef: deal.link.id },
       { actorKind: 'customer_link', actorRef: deal.link.id },
     ]);
-    // The company reads its own log back, the customer's acts included (`F5-79`).
+    // The company reads its own log back, the customer's acts included.
     const log = await owner().call<{ items: { actorKind: string }[] }>(
       'GET',
       '/tenants/me/audit-log',
@@ -130,7 +130,7 @@ describe.skipIf(skip)('Opens and the link-off page, over HTTP against a migrated
     expect(log.body.items.some((entry) => entry.actorKind === 'customer_link')).toBe(true);
   });
 
-  it('a company’s own member looking at the page is never an open (T-F5-007)', async () => {
+  it('a company’s own member looking at the page is never an open', async () => {
     const deal = await aSharedDeal();
     const byRep = await world
       .as(here.members.seller)
@@ -145,7 +145,7 @@ describe.skipIf(skip)('Opens and the link-off page, over HTTP against a migrated
     expect(await noticesOf(world, sellerId(), deal.proposalId)).toEqual([]);
   });
 
-  it('a member of another company opening the page is the customer opening it (T-F5-007)', async () => {
+  it('a member of another company opening the page is the customer opening it', async () => {
     const deal = await aSharedDeal();
     const byOutsider = await world
       .as(elsewhere.members.owner)
@@ -154,7 +154,7 @@ describe.skipIf(skip)('Opens and the link-off page, over HTTP against a migrated
     expect(await eventsOf(world, deal.link.id)).toMatchObject([{ eventType: 'opened' }]);
   });
 
-  it('a section’s time on screen is the product’s own evidence of a read (F5-28)', async () => {
+  it('a section’s time on screen is the product’s own evidence of a read', async () => {
     const deal = await aSharedDeal();
     const viewed = await linkAct<null>(world, deal.token, 'viewed', {
       section: 'price',
@@ -166,7 +166,7 @@ describe.skipIf(skip)('Opens and the link-off page, over HTTP against a migrated
     ]);
   });
 
-  it('a link over its hourly views answers the busy page with a person, never a blank or an error (F5-78)', async () => {
+  it('a link over its hourly views answers the busy page with a person, never a blank or an error', async () => {
     const deal = await aSharedDeal();
     const now = new Date();
     await db()
@@ -192,7 +192,7 @@ describe.skipIf(skip)('Opens and the link-off page, over HTTP against a migrated
     expect(await eventsOf(world, deal.link.id)).toHaveLength(LINK_CEILINGS.viewsPerHour + 1);
   });
 
-  it('the question and call buttons share one hourly ceiling; past it an act is refused and the page says so (F5-78)', async () => {
+  it('the question and call buttons share one hourly ceiling; past it an act is refused and the page says so', async () => {
     const deal = await aSharedDeal();
     for (let sent = 1; sent <= LINK_CEILINGS.respondsPerHour; sent += 1) {
       const reply = await linkAct(world, deal.token, 'questions', { text: `Question ${sent}` });
@@ -211,7 +211,7 @@ describe.skipIf(skip)('Opens and the link-off page, over HTTP against a migrated
     });
   });
 
-  it('one address over its share is refused while another address still reads its link (F5-78)', async () => {
+  it('one address over its share is refused while another address still reads its link', async () => {
     const deal = await aSharedDeal();
     const ceiling = publicCeilingOf(world);
     ceiling.reset();
@@ -223,7 +223,7 @@ describe.skipIf(skip)('Opens and the link-off page, over HTTP against a migrated
     ceiling.reset();
   });
 
-  it('unknown tokens from one address use up only that address’s share, never another’s (F5-78)', async () => {
+  it('unknown tokens from one address use up only that address’s share, never another’s', async () => {
     const deal = await aSharedDeal();
     const ceiling = publicCeilingOf(world);
     ceiling.reset();
@@ -238,7 +238,7 @@ describe.skipIf(skip)('Opens and the link-off page, over HTTP against a migrated
     expect((await pageOf(world, deal.token)).status).toBe(HttpStatus.OK);
   });
 
-  it('the backstop over every public route together asks a caller to wait (F5-78)', async () => {
+  it('the backstop over every public route together asks a caller to wait', async () => {
     const deal = await aSharedDeal();
     const ceiling = publicCeilingOf(world);
     ceiling.reset();
@@ -251,7 +251,7 @@ describe.skipIf(skip)('Opens and the link-off page, over HTTP against a migrated
     expect((await pageOf(world, deal.token)).status).toBe(HttpStatus.OK);
   });
 
-  it('a closed lead’s link reads "no longer active" with a person, and nothing of the customer (F5-25)', async () => {
+  it('a closed lead’s link reads "no longer active" with a person, and nothing of the customer', async () => {
     const deal = await aSharedDeal();
     const lost = await owner().call('POST', `/leads/${deal.leadId}/lost`, {
       reason: 'price',
@@ -271,7 +271,7 @@ describe.skipIf(skip)('Opens and the link-off page, over HTTP against a migrated
     expect(JSON.stringify(page.body)).not.toContain('Anil Sharma');
   });
 
-  it('a proposal a person withdrew on an open lead reads "no active proposal" (T-F5-004)', async () => {
+  it('a proposal a person withdrew on an open lead reads "no active proposal"', async () => {
     const deal = await aSharedDeal();
     const withdrawn = await owner().call('POST', `/proposals/${deal.proposalId}/withdraw`, {
       capturedAt: at(),
@@ -283,7 +283,7 @@ describe.skipIf(skip)('Opens and the link-off page, over HTTP against a migrated
     });
   });
 
-  it('the customer’s page never carries our cost or the margin (M06-09, F5-38)', async () => {
+  it('the customer’s page never carries our cost or the margin', async () => {
     const deal = await aSharedDeal();
     const page = await pageOf(world, deal.token);
     const document = page.body.proposal?.document;

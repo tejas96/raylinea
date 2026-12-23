@@ -4,7 +4,7 @@ import type { StudioCanvasWords } from '@raylinea/i18n';
 import { SegmentedControl } from '@raylinea/ui';
 
 /**
- * What a sheet that changes a part changes (`T-M05-005`): *This leg · This row · All 11 rows*,
+ * What a sheet that changes a part changes: *This leg · This row · All 11 rows*,
  * pinned above Undo and Done, as wide as the sheet. It starts on the part tapped and is never
  * remembered; the sheet's data offers *All* only where it reaches more than the one row. On *All*, the
  * line under it says how many rows keep a change of their own (`M08`, "1 row keeps yours"): the

@@ -12,7 +12,7 @@ import type { SteelRowsMoves } from './steel-rows-moves-view';
 import type { RowsSource } from './steel-rows-of';
 
 /**
- * Two acts on the steel a tap or a picked join makes (`T-M05-005`, `M15`): a brace put in an empty
+ * Two acts on the steel a tap or a picked join makes: a brace put in an empty
  * bay, and a heat gap at a long bar's join — the table as two at the panel gaps nearest the join, the
  * market's heat gap between them, each half with its own steel. Each is one Undo step. One with nothing
  * to act on writes nothing; `null` is kept for a change past a limit of the design, which the bar says.

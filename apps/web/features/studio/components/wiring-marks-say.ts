@@ -2,7 +2,7 @@ import type { WiringMark, WiringMarkSaid, WiringMoves } from '@raylinea/data/rea
 import type { StudioCanvasWords, WiringFigures } from '@raylinea/i18n';
 import type { ShellGlyphName } from '@raylinea/ui';
 
-/** What a mark of the wiring says, shows and opens (`T-M05-006`, boards `A2`, `A3`, `E46`). */
+/** What a mark of the wiring says, shows and opens. */
 
 type Words = StudioCanvasWords['wiring'];
 type Boxes = Extract<WiringMarkSaid, { readonly of: 'box' }>;

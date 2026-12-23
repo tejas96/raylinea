@@ -23,7 +23,7 @@ import { objectKeepClearOf } from './site-objects';
 import { stoodNamed } from './wiring-things';
 
 /**
- * Why is this empty (`T-M05-004`, S6 to S8, G13)? One place of a roof, read against what keeps panels
+ * Why is this empty? One place of a roof, read against what keeps panels
  * off it, the nearest reason first: the roof itself, what stands there, its edge, a way, the shade.
  */
 

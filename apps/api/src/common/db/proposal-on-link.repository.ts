@@ -3,7 +3,7 @@ import { sql } from 'drizzle-orm';
 
 /*
  * The SQL mirror of `versionsOnLink(...).shown` (`@raylinea/domain`, `version-on-link.ts`), the one
- * statement of which version's price a proposal shows (`M06-45`). Shared here because `crm` and
+ * statement of which version's price a proposal shows. Shared here because `crm` and
  * `proposals` both price a proposal and `crm` may not import `proposals`; a change to the rule
  * changes the domain function first and this fragment with it.
  */

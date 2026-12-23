@@ -15,10 +15,10 @@ import { freshMobile } from '../support/phone';
 import { passTheOwnersMark } from '../support/shell';
 
 /**
- * `/more/company-profile` (`SCR-M01-05`, `d-settings`; `M01-29`): the business profile behind
+ * `/more/company-profile` (`d-settings`): the business profile behind
  * `More`, inside the shell with `More` in view, titled by its row. `Save changes` writes the
  * profile and never an onboarding step; with *What you sell* open the act says what a changed
- * declaration reprices (`M01-23`).
+ * declaration reprices.
  */
 const en = await createTranslator('en');
 const WORDS = settingsWords(en.t);
@@ -79,7 +79,7 @@ test('the business profile row opens the profile in the shell; a save writes the
   );
   await page.getByRole('button', { name: SAVE }).click();
   expect((await saved).status()).toBe(200);
-  // A save that lands in settings says so (`SCR-M01-05` ruling 59).
+  // A save that lands in settings says so.
   await expect(page.getByText(en.t(COMPANY_PROFILE.saved), { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: SAVE })).toBeEnabled();
   expect(steps).toEqual([]);

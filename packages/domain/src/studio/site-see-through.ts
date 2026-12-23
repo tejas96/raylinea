@@ -3,7 +3,7 @@ import type { ScenePrism } from './roof-scene';
 import { gridHolds, type HeightGrid, heightAt, ringBox } from './site-grid';
 
 /**
- * What lets some sun through on the one shade model (`T-M05-003`, review fix): a tree's crown, a
+ * What lets some sun through on the one shade model (review fix): a tree's crown, a
  * lattice mast, a fence — each a thing's shade shape with its opacity under 1. They stand apart from
  * the solid map, on layers of their own with the share of the sun each cell lets through, so a spot
  * behind a crown that stops three quarters of the sun keeps the other quarter.

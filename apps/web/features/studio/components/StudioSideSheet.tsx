@@ -4,7 +4,7 @@ import { Button, SegmentedControl, Switch } from '@raylinea/ui';
 import { NumberRow, type SheetFacts, SheetRow } from './StudioSheetRow';
 
 /**
- * A side's sheet (`T-M05-002`, part e, board 6.3): opened by a tap on one side on the model, it
+ * A side's sheet: opened by a tap on one side on the model, it
  * holds that side's parapet, its parapet height and its own setback, each with a reset to the
  * roof's; on a sloped roof its own overhang and, where it rises as a face of its own, its slope and
  * how far its eave is raised; and what the side is to the shape — the low side, the glass side, or

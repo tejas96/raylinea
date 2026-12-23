@@ -72,7 +72,7 @@ function SetIt({
 }
 
 /**
- * Every note of the steel, the most serious first (`T-M05-005`, `M22`): what the app took as true, and
+ * Every note of the steel, the most serious first: what the app took as true, and
  * one plain line on what each means. A note a person answers has *Set it*, which opens the place it is
  * set and comes back here; a note that only says something has none. *Done* closes them; the card or
  * More comes back. While their steel is made again its last notes stand, the quiet ring by the title;

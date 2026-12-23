@@ -27,7 +27,7 @@ import {
 } from '../support/fixture';
 
 /**
- * The seed at tenant creation (`M01-28`, `M01-54`), through the REAL signup transaction: a new
+ * The seed at tenant creation, through the REAL signup transaction: a new
  * company holds its corridor row at the first step, one empty profile, and the two standard
  * splits with exactly one default whose lines total the whole — and a second seed for the same
  * company lands nothing twice.

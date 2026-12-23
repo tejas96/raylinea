@@ -107,7 +107,7 @@ function RoofsRow({
 }
 
 /**
- * Roofs, the one sheet that holds every roof (`T-M05-002`, part e): from the foot on a phone, at
+ * Roofs, the one sheet that holds every roof: from the foot on a phone, at
  * the right under the head on a desktop. Its head counts the roofs and their area, every spot once.
  * A row per roof, and what stands on a roof right under it on the same left edge. A row picks its
  * roof and opens its sheet in the list's place; what a roof is made of opens the picker; Copy and

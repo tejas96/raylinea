@@ -14,7 +14,7 @@ import { roofSceneOf } from '../../src/studio/roof-scene-build';
 import { roofStepAfter } from '../../src/studio/roof-step';
 import { designOf, FACTS, p, roofOf } from './roof-meet-support';
 
-/** A round side at its edges (`T-M05-002`, the pencil plan's 4.4): what review found. */
+/** A round side at its edges (the pencil plan's 4.4): what review found. */
 
 const arc = (
   centre: GroundPoint,

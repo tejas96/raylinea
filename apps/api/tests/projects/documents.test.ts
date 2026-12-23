@@ -18,7 +18,7 @@ import {
 } from './support';
 
 /**
- * The checklist on the wire (`M08-30`…`M08-32`, `M08-46`, rulings 2026-11-10): a row is done by
+ * The checklist on the wire (rulings 2026-11-10): a row is done by
  * its document, or *Not needed* with a reason, and reopened when that was a mistake; a document
  * that proves a stage moves a project standing right before it; handover waits on every row but
  * the pack it makes itself.

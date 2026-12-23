@@ -24,16 +24,16 @@ import {
 import { aPlan, chargeServiceOf } from './support';
 
 /**
- * The dunning ladder, against a migrated database (`M12-09`, `M12-39`, `M12-41`): each rung told
+ * The dunning ladder, against a migrated database: each rung told
  * on its day while its state holds, once, and cleared by the payment that ends it.
  */
 
-/** `M12-39` — after the halt, the win-backs come weekly. */
+/** After the halt, the win-backs come weekly. */
 const WEEK_DAYS = 7;
 /** A monthly cycle, paid on the day after the reminder: a month of Growth at ₹3,999, in paise. */
 const PERIOD_DAYS = 30;
 const MONTHLY_PAISE = 399_900;
-/** `M12-39` — the reminder's day. */
+/** The reminder's day. */
 const REMINDER_DAY = 2;
 
 const skip = skipWithoutDatabase(
@@ -41,7 +41,7 @@ const skip = skipWithoutDatabase(
   'The dunning ladder and its clearance by a payment are UNPROVEN in this run.',
 );
 
-describe.skipIf(skip)('the dunning ladder (M12-09, M12-39, M12-41)', () => {
+describe.skipIf(skip)('the dunning ladder', () => {
   let pools: ReturnType<typeof openPools>;
   let notices: BillingNoticeService;
   let companies: NoticeCompanies;

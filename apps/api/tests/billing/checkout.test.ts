@@ -8,7 +8,7 @@ import { ConversionHarness } from './conversion-harness';
 import { aPlan, collectedFor } from './support';
 
 /**
- * Conversion over HTTP (`M12-54`, `M12-10`, `M12-11`): a trial opens the gateway's hosted page on
+ * Conversion over HTTP: a trial opens the gateway's hosted page on
  * the rail the market's ladder names, and the charge that pays it makes the company `active` at
  * once with the plan it chose. The development gateway stands in for the market's; its messages
  * carry its own signature.
@@ -22,7 +22,7 @@ const skip = skipWithoutDatabase(
 const A_MINUTE_MS = 60_000;
 const MONTH_DAYS = 30;
 
-describe.skipIf(skip)('conversion through hosted checkout (M12-54)', () => {
+describe.skipIf(skip)('conversion through hosted checkout', () => {
   let harness: ConversionHarness;
 
   beforeAll(async () => {

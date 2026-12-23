@@ -1,4 +1,4 @@
-/* The Payment terms page body (`SCR-M01-20`). `data-columns` is the room the app gives it: one
+/* The Payment terms page body. `data-columns` is the room the app gives it: one
    column of cards at 375, two at 1536. The page's side padding is the shell's. Every value is a
    token but the board's own sizes: the 92 share field and the 480 sheet the preview prints on.
    The raised cards' ground is `Ground.css`'s; the preview stage's sunken desk is drawn here. */

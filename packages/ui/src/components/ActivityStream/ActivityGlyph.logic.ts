@@ -8,7 +8,7 @@ export const FALLBACK_GLYPH: ShellGlyphName = 'dot';
  * the same outline.
  *
  * `agent` is absent on purpose: brand and AI affordances are a gradient-filled object rather than
- * an outlined icon (`F7-06`), and each half draws that object with its own platform's gradient.
+ * an outlined icon, and each half draws that object with its own platform's gradient.
  */
 export const ACTIVITY_GLYPH: Record<string, ShellGlyphName> = {
   note: 'note',
@@ -25,11 +25,11 @@ export const ACTIVITY_GLYPH: Record<string, ShellGlyphName> = {
   bell: 'bell',
   undo: 'undo',
   dot: 'dot',
-  /* The notification centre's marks (`SCR-SHELL-03`). */
+  /* The notification centre's marks. */
   eye: 'eye',
   'calendar-check': 'calendar-check',
   clock: 'clock',
-  /* The centre's filter bar and its Mark all read (`SCR-SHELL-03`). */
+  /* The centre's filter bar and its Mark all read. */
   'bar-chart': 'bar-chart',
   users: 'people',
   bill: 'document',

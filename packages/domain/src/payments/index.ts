@@ -1,5 +1,5 @@
 /**
- * Payments (`M11`): a project's parts, their payments and what each act may do. The money
+ * Payments: a project's parts, their payments and what each act may do. The money
  * arithmetic — the schedule's split, a part's standing, the request and receipt identifiers —
  * is the server's (`./server`); a screen renders what the server sent.
  */

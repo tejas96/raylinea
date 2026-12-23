@@ -11,7 +11,7 @@ import { joinRequestNotice } from '../src/copy/join-request';
 import { createTranslator, type Translator } from '../src/runtime';
 
 /**
- * The five frames the company step draws (`SCR-M01-02`), in words both platforms say the same
+ * The five frames the company step draws, in words both platforms say the same
  * way: the normal frame carries an intro, the resumed frame greets, the writing frame names the
  * write, the refused frame says nothing was created, and the unanswered frame says it may have been.
  */
@@ -33,7 +33,7 @@ describe('companySignupWords', () => {
     expect(words.block).toBeNull();
   });
 
-  it('the resumed frame greets and drops the intro (M01-10)', async () => {
+  it('the resumed frame greets and drops the intro', async () => {
     const { t } = await createTranslator('en');
     const words = companySignupWords(t, { ...normal, restored: true });
     expect(words.title).not.toBe('Your company');
@@ -50,7 +50,7 @@ describe('companySignupWords', () => {
     expect(words.caption).not.toBeNull();
   });
 
-  /** A refusal is known to have created nothing; a create with no answer may have made it (`F8-36`). */
+  /** A refusal is known to have created nothing; a create with no answer may have made it. */
   it.each([
     [
       'failed',
@@ -101,7 +101,7 @@ describe('companySignupWords', () => {
   });
 
   /**
-   * The helpers and the intro belong to the step as it opens (`SCR-M01-02` word plan): a resumed
+   * The helpers and the intro belong to the step as it opens: a resumed
    * frame, a field refusing the press and a failed write carry none.
    */
   it.each([
@@ -141,7 +141,7 @@ describe('companySignupWords', () => {
 });
 
 /**
- * Every word one company field shows (`SCR-M01-02`, step 3 and the fields-invalid state): its
+ * Every word one company field shows (step 3 and the fields-invalid state): its
  * label and example, the step's line under it for the value typed, and its answer to a press.
  */
 describe('companyFieldWords', () => {
@@ -212,7 +212,7 @@ describe('companyFieldWords', () => {
   });
 });
 
-/** The three values while they are written (`SCR-M01-02`, the loading state): each under its own field's name. */
+/** The three values while they are written (the loading state): each under its own field's name. */
 describe('companyFacts', () => {
   it('pairs each value with its field’s name, in the fields’ order', async () => {
     const { t } = await createTranslator('en');
@@ -227,7 +227,7 @@ describe('companyFacts', () => {
 
 /**
  * The join steer's primary, and the failure it carries after a request that did not land
- * (`M01-09`, `SCR-M01-02` request-failed, request-not-reached): the steer stays whole, and the join
+ * (the design request-failed, request-not-reached): the steer stays whole, and the join
  * road asks again.
  */
 describe('joinSteerWords', () => {
@@ -244,7 +244,7 @@ describe('joinSteerWords', () => {
       },
     ],
     [
-      'after no answer, never claims nothing was sent (F8-36)',
+      'after no answer, never claims nothing was sent',
       'unreached',
       'Send the request again',
       {
@@ -259,7 +259,7 @@ describe('joinSteerWords', () => {
   });
 });
 
-/** The notice an EPC Owner reads, rendered in the owner's language and stored as written (`F6-08`). */
+/** The notice an EPC Owner reads, rendered in the owner's language and stored as written. */
 describe('joinRequestNotice', () => {
   const asker = { name: 'Meera Joshi', phone: '+91 94220 31088' };
 
@@ -283,7 +283,7 @@ describe('joinRequestNotice', () => {
   );
 });
 
-/** The steer's finding names the company and keeps the asker's number on one line (`M01-09`). */
+/** The steer's finding names the company and keeps the asker's number on one line. */
 describe('joinSteerFinding', () => {
   it('names the company and its city, and never breaks the number', async () => {
     const { t } = await createTranslator('en');

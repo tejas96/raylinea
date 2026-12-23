@@ -9,7 +9,7 @@ export interface GroundSpan {
 }
 
 /**
- * One grid the height view draws (`T-M05-002`, part g): an area's sharp grid round its roofs, or
+ * One grid the height view draws: an area's sharp grid round its roofs, or
  * its metre grid round that out to the data's edge, which leaves out what the sharp one covers.
  */
 export interface HeightLayer {

@@ -65,7 +65,7 @@
 }
 
 .hg-input-helper {
-  /* Secondary, not tertiary: the sentence under a field is load-bearing (`F7-11`). */
+  /* Secondary, not tertiary: the sentence under a field is load-bearing. */
   color: var(--text-secondary);
 }
 

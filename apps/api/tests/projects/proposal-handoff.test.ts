@@ -30,8 +30,8 @@ import { paymentsOf } from './payments-support';
 import { detailOf } from './support';
 
 /**
- * Where a proposal meets its project, on the wire (`T-M06-025` b; `M07-62`, `M08-50`, `M11-14`,
- * `F5-46`): Mark won takes the accepted version's value and plan and refuses any other value; a
+ * Where a proposal meets its project, on the wire:
+ * Mark won takes the accepted version's value and plan and refuses any other value; a
  * deal with nothing accepted keeps the typed value and the company's terms; and a newer version is
  * put in force by the lead's owner or the project's manager alone, with every receipt kept.
  */
@@ -77,7 +77,7 @@ describe.skipIf(skip)(
     const anAccepted = () => anAcceptedDeal(world, team());
     const aWonAccepted = () => aWonAcceptedDeal(world, team());
 
-    describe('what Mark won opens on (M07-62)', () => {
+    describe('what Mark won opens on', () => {
       it('a lead with no proposal opens on a typed value and the company’s own terms', async () => {
         const leadId = await aLead(owner());
         const reply = await basisOf(owner(), leadId);
@@ -143,7 +143,7 @@ describe.skipIf(skip)(
       });
     });
 
-    describe('Mark won on an accepted proposal (M07-62, M11-09, F5-46)', () => {
+    describe('Mark won on an accepted proposal', () => {
       it.each([
         ['a rupee more', '190576.00'],
         ['a paisa less', '190574.99'],
@@ -189,7 +189,7 @@ describe.skipIf(skip)(
             ),
           );
         expect(signed).toEqual({ state: 'done', changedBy: null });
-        // …and the row says so on the wire: the version, the link, when, by the customer's Accept (`F5-46`).
+        // …and the row says so on the wire: the version, the link, when, by the customer's Accept.
         const row = detail.documents.find((one) => one.row === 'signed_proposal');
         expect(row?.proof).toEqual({
           version: 1,
@@ -198,7 +198,7 @@ describe.skipIf(skip)(
           act: 'accepted',
         });
 
-        // Mark won closes every proposal task on the lead (`M06-55`).
+        // Mark won closes every proposal task on the lead.
         const open = (await db().select().from(task).where(eq(task.leadId, deal.leadId))).filter(
           (one) => one.status === 'open' && one.provenance.startsWith('proposal_'),
         );

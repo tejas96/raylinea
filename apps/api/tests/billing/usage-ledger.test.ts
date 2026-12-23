@@ -20,7 +20,7 @@ import {
 import { entitlementServiceOf, usageServiceOf } from './support';
 
 /**
- * The usage ledger against a migrated database (`M12-18`, `M12-32`): every figure is one rollup of
+ * The usage ledger against a migrated database: every figure is one rollup of
  * the ledger, a repeated event changes nothing, and a ledger write that fails never undoes the act
  * it records — the step is delivered again and lands once.
  */
@@ -54,7 +54,7 @@ function anEvent(
   };
 }
 
-describe.skipIf(skip)('the usage ledger is the one counter (M12-18, M12-32)', () => {
+describe.skipIf(skip)('the usage ledger is the one counter', () => {
   let pools: ReturnType<typeof openPools>;
   let usage: UsageService;
   const companies: Company[] = [];
@@ -83,9 +83,9 @@ describe.skipIf(skip)('the usage ledger is the one counter (M12-18, M12-32)', ()
     const events = [
       call,
       anEvent(tenantId, { meter: 'voice_minutes', quantity: SECOND_CALL }),
-      // A call on a billed meter that bills nothing: ledgered, and in no billed figure (M12-34).
+      // A call on a billed meter that bills nothing: ledgered, and in no billed figure.
       anEvent(tenantId, { meter: 'voice_minutes', quantity: FIRST_CALL, billable: false }),
-      // A cost line that claims to bill is written as unbilled (M12-37).
+      // A cost line that claims to bill is written as unbilled.
       anEvent(tenantId, { meter: 'ai_extraction', quantity: 3 }),
       // Outside the window: it is in the ledger and in no figure for this window.
       anEvent(tenantId, {
@@ -99,7 +99,7 @@ describe.skipIf(skip)('the usage ledger is the one counter (M12-18, M12-32)', ()
     for (const event of events) {
       expect(await usage.record(event, NOW)).toEqual({ recorded: true });
     }
-    // A retried job or a repeated webhook: the same event again writes nothing (M12-32).
+    // A retried job or a repeated webhook: the same event again writes nothing.
     expect(await usage.record(call, NOW + 1)).toEqual({ recorded: false });
 
     const billed = await usage.billedRollupOf(

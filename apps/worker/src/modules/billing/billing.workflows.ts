@@ -57,7 +57,7 @@ const { tellDueNotices } = proxyActivities<BillingNoticesActivities>({
   retry: { maximumAttempts: 3 },
 });
 
-/** The notices due on every dunning ladder and trial (`M12-39`, `M12-42`). */
+/** The notices due on every dunning ladder and trial. */
 export async function billingNotices(): Promise<{ told: number }> {
   return tellDueNotices();
 }
@@ -70,8 +70,8 @@ const { addDueOverage } = proxyActivities<BillingOverageActivities>({
 });
 
 /**
- * The overage of every closed period, reckoned and added to its mandate's next debit (`M12-35`),
- * and each closed payment-link period's renewal link raised (`M12-11`).
+ * The overage of every closed period, reckoned and added to its mandate's next debit,
+ * and each closed payment-link period's renewal link raised.
  */
 export async function billingOverage(): ReturnType<BillingOverageActivities['addDueOverage']> {
   return addDueOverage();

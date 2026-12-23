@@ -5,7 +5,7 @@ import { lengthIsFirst, onPicture } from './roof-length';
 import { type CurveView, cornersShownOf, curveViewOf, sidesWith } from './roof-round';
 import { cornerAfter, edgeLengths, roofMiddle } from './roof-shape';
 
-/** Each roof's marks as the roof step draws them (`T-M05-002`, part b): its edges and their labels. */
+/** Each roof's marks as the roof step draws them: its edges and their labels. */
 
 /** One edge as its label shows it. */
 export interface EdgeView {

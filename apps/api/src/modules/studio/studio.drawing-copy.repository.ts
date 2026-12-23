@@ -5,7 +5,7 @@ import { and, eq } from 'drizzle-orm';
 import type { Act } from '../../common/auth/session-context';
 
 /**
- * A new design starts with the drawing of the one it was copied from (`T-M05-004`): its own document,
+ * A new design starts with the drawing of the one it was copied from: its own document,
  * first saved by the person who made the copy, with no turn to edit taken. The caller holds the
  * lead's lock, the one a document save takes first, so the drawing read is whole. A design nobody
  * saved has no drawing, and its copy opens empty too.

@@ -4,7 +4,7 @@ import { OBJECT_KIND_FACTS, OBJECT_KINDS } from '@raylinea/domain';
 import { describe, expect, it } from 'vitest';
 
 /**
- * The models the studio draws (`T-M05-003`, PR 1): each kind's model is served by the web app at 3
+ * The models the studio draws (PR 1): each kind's model is served by the web app at 3
  * detail levels, with the size, shade and cost the export measured (`_common/web_export.py` in the
  * model library writes `manifest.json` beside the files), and each kind has its picture tile.
  */

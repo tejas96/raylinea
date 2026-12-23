@@ -5,9 +5,9 @@ import type { Meter, STANDING_METER } from './meters';
 import type { Tier, TierCapacity, TierLimit } from './tiers';
 
 /**
- * Entitlements: a company's current limit per key, the one runtime gate (`M12-15`, `M12-16`).
+ * Entitlements: a company's current limit per key, the one runtime gate.
  * The keys are `TierCapacity`'s four kinds, spelled out — no seat key, no studio key beyond the
- * design ceiling, no proposal-type key and no read or export key (`M12-17`, `M12-20`), so no
+ * design ceiling, no proposal-type key and no read or export key, so no
  * entitlement can ever hold data hostage.
  */
 export const ENTITLEMENT_KEYS = [
@@ -21,7 +21,7 @@ export const ENTITLEMENT_KEYS = [
 ] as const;
 export type EntitlementKey = (typeof ENTITLEMENT_KEYS)[number];
 
-/** Where a limit comes from (`M12-16`): the paid plan, the trial, or a support grant on top of either. */
+/** Where a limit comes from: the paid plan, the trial, or a support grant on top of either. */
 export const ENTITLEMENT_SOURCES = ['plan', 'trial', 'grant'] as const;
 export type EntitlementSource = (typeof ENTITLEMENT_SOURCES)[number];
 
@@ -32,11 +32,11 @@ export type EntitlementSource = (typeof ENTITLEMENT_SOURCES)[number];
 export const ENTITLEMENT_LIMIT_KINDS = ['count', 'unlimited', 'custom'] as const;
 export type EntitlementLimitKind = (typeof ENTITLEMENT_LIMIT_KINDS)[number];
 
-/** Support's two audited acts (`M12-19`, `M12-52`): a raised limit, and the trial's one extension. */
+/** Support's two audited acts: a raised limit, and the trial's one extension. */
 export const ENTITLEMENT_OVERRIDE_KINDS = ['goodwill_credit', 'trial_extension'] as const;
 export type EntitlementOverrideKind = (typeof ENTITLEMENT_OVERRIDE_KINDS)[number];
 
-/** `M12-52` — the one extension support may give a trial, once per company. */
+/** The one extension support may give a trial, once per company. */
 export const TRIAL_EXTENSION_DAYS = 7;
 
 /** Where an extended trial ends: its own end, moved by the one extension. */
@@ -66,8 +66,8 @@ const METER_KEY: Record<PerCycleMeter, EntitlementKey> = {
 };
 
 /**
- * The limits the book gives a company: the trial's caps (`tier` null — `BM-28`) or its paid tier's
- * capacity. A meter the book does not sell yet gets a bundle of 0 (`BM-26`): an unsellable meter
+ * The limits the book gives a company: the trial's caps (`tier` null) or its paid tier's
+ * capacity. A meter the book does not sell yet gets a bundle of 0: an unsellable meter
  * issues no allowance. A paid tier the book has no row for is a broken deployment, said loudly.
  */
 export function bookEntitlements(book: PriceBookPack, tier: Tier | null): Entitlement[] {
@@ -94,7 +94,7 @@ function paidCapacity(book: PriceBookPack, tier: Tier): TierCapacity {
 }
 
 /**
- * `M12-19` — the limits once support's credits are added. A credit raises a counted limit; a key
+ * The limits once support's credits are added. A credit raises a counted limit; a key
  * with no ceiling, or a negotiated one, has no number to raise, so `creditRefusal` refuses it
  * before it is ever written.
  */

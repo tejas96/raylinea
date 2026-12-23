@@ -2,8 +2,8 @@
 import { useState } from 'react';
 
 /**
- * The way out of a page that holds a change, asked first (`SCR-M01-18` s18-w, `SCR-M01-19`
- * m19-n10). The platform holds the move and hands it here — the web's in-app moves
+ * The way out of a page that holds a change, asked first.
+ * The platform holds the move and hands it here — the web's in-app moves
  * (`useLeaveGuard`), the phone's way back and system Back (`usePreventRemove`) — and the move runs
  * only once the person chose to leave.
  */

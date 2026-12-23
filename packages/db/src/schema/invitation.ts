@@ -12,7 +12,7 @@ export const invitationStatus = pgEnum('invitation_status', INVITATION_STATUSES)
 const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
 
 /**
- * A phone-keyed team invite (`M01-12`, `M01-13`): who was asked by whom, for how long, and where
+ * A phone-keyed team invite: who was asked by whom, for how long, and where
  * it stands. Revocation and decline are states, never deletes; expiry is a reading of a pending
  * row past `expires_at`, so the row and the clock cannot disagree. The link's secret is stored
  * as a hash, never in clear, and its unique key is deliberately global: the landing resolves a
@@ -27,7 +27,7 @@ export const invitation = pgTable(
     tenantId: uuid('tenant_id')
       .notNull()
       .references(() => tenant.id),
-    /** Attribution survives the inviter's deactivation: an account is never deleted (`F2-20`). */
+    /** Attribution survives the inviter's deactivation: an account is never deleted. */
     inviterUserId: uuid('inviter_user_id')
       .notNull()
       .references(() => userAccount.id),
@@ -45,22 +45,22 @@ export const invitation = pgTable(
     ...creationKeyColumns(),
   },
   (table) => [
-    /** A send retried with its key finds the invite it made (`F4-07`). */
+    /** A send retried with its key finds the invite it made. */
     uniqueIndex('invitation_tenant_creation_key')
       .on(table.tenantId, table.creationKey)
       .where(sql`${table.creationKey} is not null`),
     uniqueIndex('invitation_token_hash_key').on(table.tokenHash),
-    /** The pending and expired listings, and the HR home (`PS-30`). */
+    /** The pending and expired listings, and the HR home. */
     index('invitation_tenant_status_expires_idx').on(table.tenantId, table.status, table.expiresAt),
     /** The already-invited check before a send. */
     index('invitation_tenant_phone_idx').on(table.tenantId, table.inviteePhoneE164),
-    /** The daily cap: every send in the last day, whatever became of it (`M01-04`). */
+    /** The daily cap: every send in the last day, whatever became of it. */
     index('invitation_tenant_sent_idx').on(table.tenantId, table.sentAt.desc()),
   ],
 );
 
 /**
- * One preset carried by one invitation (`F2-21`), at least one per invite — the empty set is
+ * One preset carried by one invitation, at least one per invite — the empty set is
  * refused at the contract, before anything sends. Accept materialises each row as a
  * `membership_role`. Never a foreign key to a role table: presets are code. Tenant-scoped, all
  * four always.

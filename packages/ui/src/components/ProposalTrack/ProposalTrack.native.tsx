@@ -98,7 +98,7 @@ function Rows(props: Ready) {
   );
 }
 
-/** A proposal after it is built, on the phone (`SCR-M06-18`). */
+/** A proposal after it is built, on the phone. */
 export function ProposalTrack(props: ProposalTrackProps) {
   const { read, words } = props;
   if (read.kind === 'loading') {

@@ -1,7 +1,7 @@
 import type { SteelBarActs, SteelRowsMoves } from '@raylinea/data/react';
 
 /**
- * The keys of a picked part that is no leg (`T-M05-005`): the arrows move a purlin up or down its
+ * The keys of a picked part that is no leg: the arrows move a purlin up or down its
  * panel and a join along the row, 5 cm (1 cm with Shift), and a beam one leg line along the row;
  * Delete takes it out where it may go.
  */

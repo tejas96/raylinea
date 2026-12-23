@@ -1,5 +1,5 @@
 /* How a StatCard's headline number is written — platform-neutral, so both halves print the same
-   figure. The market pack formats it (F1 / F3-20) rather than the caller pre-formatting it; a
+   figure. The market pack formats it rather than the caller pre-formatting it; a
    STRING value is the one case where the caller genuinely owns the text, and it is passed through
    untouched. */
 

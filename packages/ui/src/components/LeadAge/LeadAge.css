@@ -1,4 +1,4 @@
-/* LeadAge — how long a waiting lead has waited (`M02-24`). The age is a number, so it never
+/* LeadAge — how long a waiting lead has waited. The age is a number, so it never
    wraps; past 24 hours it is a warning StatusMark, the escalation visible before it fires. */
 
 .hg-lead-age {

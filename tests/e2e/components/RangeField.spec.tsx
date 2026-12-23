@@ -6,8 +6,7 @@ import { HeldRangeField } from './RangeField.story';
 
 /**
  * A range's two typed ends are fields, so they take `Input`'s face — the sans, normal weight,
- * tabular figures — and their unit is secondary: text in a well is never the quiet role
- * (`F7-15`).
+ * tabular figures — and their unit is secondary: text in a well is never the quiet role.
  */
 const en = await createTranslator('en');
 

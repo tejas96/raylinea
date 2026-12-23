@@ -1,5 +1,5 @@
 /**
- * Where a stored file's bytes live (`forward-compat.md`'s provider-ref law): the store a row
+ * Where a stored file's bytes live: the store a row
  * names, so moving vendor is copying objects and re-pointing rows, never guessing. A vendor is a
  * new value here and a new set of store settings — never adapter code, because every store the
  * suite uses speaks the S3 API. `local` is the development container and never runs in
@@ -18,13 +18,13 @@ export type StorageProvider = (typeof STORAGE_PROVIDERS)[number];
 export const FILE_CONTENT_TYPES = [
   'image/png',
   'image/jpeg',
-  /** A piece of a picture with see-through edges, a drone map's (`T-M05-002d`). */
+  /** A piece of a picture with see-through edges, a drone map's. */
   'image/webp',
   'text/csv',
   'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-  /** A document the platform renders — an invoice's PDF (`M12-44`); no upload rule takes it. */
+  /** A document the platform renders — an invoice's PDF; no upload rule takes it. */
   'application/pdf',
-  /** A plan's lines, read from a DWG, DXF or PDF (`T-M05-002d`): text the studio draws. */
+  /** A plan's lines, read from a DWG, DXF or PDF: text the studio draws. */
   'application/json',
   /** A CAD plan read on the server alone (`CAD_PLAN_CONTENT_TYPES`): a DWG, or a DXF saved in binary. */
   'image/vnd.dwg',

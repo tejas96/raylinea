@@ -9,7 +9,7 @@ const surveyor = alias(userAccount, 'surveyor');
 
 /**
  * The booked visit in force: the newest booking no reschedule has replaced, its moment on the
- * tenant's clock (`F1-10`).
+ * tenant's clock.
  */
 export async function visitOf(
   tx: DbTransaction,

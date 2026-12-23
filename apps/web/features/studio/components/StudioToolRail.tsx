@@ -41,7 +41,7 @@ function sunPlaced(
  * while drawing), which keeps the bottom place. The right column holds Zoom in over Zoom out in one
  * pill. Every other tool stands in one row along the foot from the pencil's side: Undo, Redo, the
  * trash that clears every corner of the drawing, the magnet while a corner is drawn or a roof is
- * picked — what changes the model — then Measure, LiDAR (`T-M05-002g`), Road view (part i) and, last, the
+ * picked — what changes the model — then Measure, LiDAR, Road view (part i) and, last, the
  * switch to 3D once a roof stands — how it is seen. A tool comes only once it can act and takes no place
  * before; a tool coming moves only the ones after it. In 3D the Sun tool (in LiDAR's column on a phone)
  * stands where the switch stood, so no other tool comes under a finger that just pressed it; in the Panels

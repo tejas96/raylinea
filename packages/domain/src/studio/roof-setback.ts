@@ -10,7 +10,7 @@ import { type EdgeStretch, edgesOf, parapetInM, parapetNow } from './roof-open-e
 import { farFromEdge } from './roof-polygons';
 
 /**
- * A roof's setback line (`T-M05-002`, part e): in from the inside of the parapet (from the edge
+ * A roof's setback line: in from the inside of the parapet (from the edge
  * where there is none), round what stands on the roof and along a taller wall, and not at all along
  * a seam. A side with its own setback keeps it; on a sloped roof it is measured along the face, and
  * a market may give its own for each kind of edge.
@@ -22,7 +22,7 @@ const SAME_M = 1e-4;
 
 /**
  * How much more than its setback panels keep from a side, in metres, by the side: the Panels step
- * keeps some spare where the side was traced from a photo (`T-M05-004`). Absent, none.
+ * keeps some spare where the side was traced from a photo. Absent, none.
  */
 export type SideSpare = (side: number) => number;
 const NO_SPARE: SideSpare = () => 0;

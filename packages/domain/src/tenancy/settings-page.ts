@@ -1,5 +1,5 @@
 /**
- * What every settings page with one act bar shares (`SCR-M01-18`, `SCR-M01-19`): the standing line
+ * What every settings page with one act bar shares: the standing line
  * under its title, and one test of whether a draft still equals what is saved.
  */
 

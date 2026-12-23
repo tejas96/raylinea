@@ -14,16 +14,15 @@ import { STUDIO_ROWS } from './studio';
 import { SURVEY_ROWS } from './survey';
 
 /**
- * The capability matrix — the rows of `docs/prd/foundations/F2-roles-and-permissions.md`
- * §F2.5, one file per product area beside this one, named for what it holds and never for the
- * PRD's module number, joined here so the guard's argument is exhaustively typed across the
+ * The capability matrix — one file per product area beside this one, named for what it
+ * holds, joined here so the guard's argument is exhaustively typed across the
  * suite.
  *
- * Only a row the PRD already FIXES is here. A placeholder row lands in its module's file with
+ * Only a row already FIXED is here. A placeholder row lands in its module's file with
  * that module's first slice (Law 9) and joins the union the moment it does; the union is never
  * widened by a screen or a handler.
  *
- * Rows are phrased as ACTS, never as CRUD on entities (F2-25, journey L1440–1441). "Manage
+ * Rows are phrased as ACTS, never as CRUD on entities (journey L1440–1441). "Manage
  * team and roles" is a row; "update users" is not.
  */
 export const CAPABILITY_MATRIX = {
@@ -45,6 +44,6 @@ export const CAPABILITY_MATRIX = {
 
 /**
  * Every capability the suite knows, by id: `crm.add_edit_leads` for row `F2.M02.add-edit-leads`.
- * The code names the area, the PRD numbers it.
+ * The code names the area.
  */
 export type Capability = keyof typeof CAPABILITY_MATRIX;

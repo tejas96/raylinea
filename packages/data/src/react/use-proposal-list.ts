@@ -20,7 +20,7 @@ export type ProposalListHead = Pick<
 type Page = ProposalEntries['rows'] & { readonly head: ProposalListHead };
 
 /**
- * The Proposals page (`SCR-M06-19`, `T-M05-001b`): the proposals of the leads the reader may see,
+ * The Proposals page: the proposals of the leads the reader may see,
  * with each design that has no proposal yet between them, under one filter chip at a time, with
  * every chip's count whatever chip is on. A chip swaps the rows in
  * place — the last ones stay until the new read lands.

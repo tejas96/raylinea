@@ -2,7 +2,7 @@ import type { GroundPoint } from './ground';
 import { type PlanPoint, ringArea } from './wavefront-lines';
 
 /**
- * A roof's outline made ready for its faces (`T-M05-002`, part e): corners on a straight line and
+ * A roof's outline made ready for its faces: corners on a straight line and
  * jogs under 0.3 m are merged — for the faces only, never for the walls — so a hand-drawn step in a
  * wall does not fold the roof over it. Each side of the outline left knows the sides it stands for.
  */

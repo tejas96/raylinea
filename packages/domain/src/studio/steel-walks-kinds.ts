@@ -4,7 +4,7 @@ import { type SteelUse, type WALK_FIXES, WALK_KINDS, type WALK_MADE } from './st
 import type { WalkRoof, WalkRow } from './steel-walks-site';
 
 /**
- * Which walkway fits which roof (`T-M05-005`): each kind is offered only where it fits;
+ * Which walkway fits which roof: each kind is offered only where it fits;
  * one that does not is shown grey with its reason. What holds it and what it is made of follow its
  * kind, and how often people come sets where its width and its way up start.
  */

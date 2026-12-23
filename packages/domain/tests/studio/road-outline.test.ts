@@ -8,7 +8,7 @@ import {
 } from '../../src/studio/road-outline';
 
 /**
- * What the road view draws on the photo (`T-M05-002`, part i): the roof's top edge on the sides
+ * What the road view draws on the photo: the roof's top edge on the sides
  * that face the camera, and the two grips of the edge a person drags.
  */
 

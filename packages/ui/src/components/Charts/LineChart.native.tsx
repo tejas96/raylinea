@@ -35,7 +35,7 @@ export function LineChart({
   gridlines = 4,
   ...frame
 }: NativeLineChartProps) {
-  /* The end dot is cut out of whatever holds the chart (`F7-15`). */
+  /* The end dot is cut out of whatever holds the chart. */
   const { ground } = useGround();
   const [width, setWidth] = useState(0);
   const onLayout = (e: LayoutChangeEvent) => setWidth(e.nativeEvent.layout.width);

@@ -8,8 +8,8 @@ import type { ApiClient } from '../client/client';
 import { normalizeClientError, toApiError } from '../errors/errors';
 
 /**
- * A company's usage this cycle (`SCR-M12-04`): `signals` answers every member — which meter is at
- * its cap or paused, no figure — and the figures and the events are the Owner's (`M12-36`).
+ * A company's usage this cycle: `signals` answers every member — which meter is at
+ * its cap or paused, no figure — and the figures and the events are the Owner's.
  */
 export interface BillingUsageRepository {
   /** `null` for a company that holds no subscription. */

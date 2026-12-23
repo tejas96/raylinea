@@ -12,7 +12,7 @@ import { StudioSunlight } from './StudioSunlight';
 import type { SceneScreen } from './scene-screen';
 
 /**
- * LiDAR in the scene (`T-M05-002g`): on, the stage goes dark and the flat picture steps aside for
+ * LiDAR in the scene: on, the stage goes dark and the flat picture steps aside for
  * the scan (`null` until built); the roofs' sunlight while Sunlight shows; the pins on the roofs.
  * Off, nothing of it shows: the scan is LiDAR's alone.
  */
@@ -31,7 +31,7 @@ export interface LidarLayerShown {
   readonly ground: ClearGround | null;
   /** Compare's scan side while its line is in view or the scan stands alone; `null` at 100 (drawn). */
   readonly compare: { readonly share: number; readonly roofs: readonly CompareRoof[] } | null;
-  /** Where the scan casts no shadow: each found thing a person turned to cast none (`T-M05-003`). */
+  /** Where the scan casts no shadow: each found thing a person turned to cast none. */
   readonly shadeCuts: readonly LidarCut[];
 }
 

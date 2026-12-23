@@ -9,7 +9,7 @@ export function steelFeetLook({ step, steel }: StudioScreen) {
 }
 
 /**
- * The note of legs with no free place (`T-M05-005`, `E02`) at rest: the camera goes close to the thing
+ * The note of legs with no free place at rest: the camera goes close to the thing
  * the first leg stands on only when, standing, the note names another place — never as it first comes,
  * so the opening view stays on the whole building (`useNotePlaceFrame`). A view of the person's own only
  * slides.

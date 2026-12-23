@@ -1,5 +1,5 @@
 /**
- * How an act on a lead that came back undone says why (`F8-36`), wherever the person acted — a
+ * How an act on a lead that came back undone says why, wherever the person acted — a
  * sheet, the dock, the qualify card, a contact row, a task, the assign picker or a search result:
  * the lead's standing refused it, the number may not be called, or no answer came.
  */
@@ -28,7 +28,7 @@ const REFUSAL: Record<LeadActRefusal, MessageRef> = {
 /** A refusal this release does not know yet — a newer server's — said without naming a cause. */
 const NOT_DONE = /*i18n*/ { id: 'Not done. The lead is not open.' };
 
-/** A call-back asked for a number marked wrong or do-not-call (`M02-44`). */
+/** A call-back asked for a number marked wrong or do-not-call. */
 const NOT_DIALLABLE = /*i18n*/ {
   id: 'No call-back added. This number is marked wrong or do-not-call.',
 };

@@ -1,7 +1,7 @@
 /**
  * The words of the top every list page shares (`packages/ui`'s `ListTop`): the summary hero's
  * figures and their spoken phrases, the order's sheet and its choices, and the filter body's
- * dimensions — for the Leads list (`SCR-M02-03`) and the Projects board (`SCR-M08-01`).
+ * dimensions — for the Leads list and the Projects board.
  */
 import type { TranslatedText } from '@raylinea/contracts';
 import {

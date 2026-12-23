@@ -1,7 +1,7 @@
 import type { GroundPoint } from './ground';
 
 /**
- * The ground of one room as the fill reads it (`T-M05-004`): turned so that rows run along it, and
+ * The ground of one room as the fill reads it: turned so that rows run along it, and
  * asked one band at a time which stretches of the band are free from end to end. The answer is exact
  * on any outline: a stretch is free where no edge of the room, or of anything in it, enters the band.
  */

@@ -6,7 +6,7 @@ import { opened, personsPlace } from './lidar-origin';
 import { origin, SANGLI, settle } from './studio-origin';
 
 /**
- * One thing at a phone's foot (`T-M05-002`, the LiDAR board, L24): LiDAR's rows and the time strip
+ * One thing at a phone's foot (the LiDAR board, L24): LiDAR's rows and the time strip
  * never stand there together. Opening the rows closes the strip; opening the strip closes the rows.
  * On a wide screen the strip comes with LiDAR and the rows never fold, so neither closes the other.
  */

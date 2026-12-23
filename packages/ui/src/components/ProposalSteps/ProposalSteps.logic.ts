@@ -67,7 +67,7 @@ export function stepControlsOf(
 }
 
 /**
- * Which of a half's own parts draws this view (`T-M06-003`–`T-M06-013`): decided once, so the two
+ * Which of a half's own parts draws this view: decided once, so the two
  * halves cannot come to draw different steps. No markup of its own — it hands each part its view.
  */
 export function stepBodyOf(
@@ -96,7 +96,7 @@ export function stepBodyOf(
 }
 
 /**
- * The block the customer will read, as the phone opens steps 3, 4, 5 and 7 with it (`T-M06-002`);
+ * The block the customer will read, as the phone opens steps 3, 4, 5 and 7 with it;
  * `null` where the step has none or its figures are not there yet.
  */
 export function stepHeroOf(blocks: StepHeroBlocks, view: ProposalStepView): ReactElement | null {
@@ -121,7 +121,7 @@ export function stepHeroOf(blocks: StepHeroBlocks, view: ProposalStepView): Reac
 }
 
 /**
- * Step 10's two lists (`M06-09`): the region, then its districts — none until a region is picked.
+ * Step 10's two lists: the region, then its districts — none until a region is picked.
  * Picking a region lets the district go; both halves draw these same two.
  */
 export function areaSelects(

@@ -18,7 +18,7 @@ import { NotificationRepository } from './notification.repository';
 import { NotificationService } from './notification.service';
 
 /**
- * The push rail (`F6-13`). The FCM adapter binds when a service account is configured; without
+ * The push rail. The FCM adapter binds when a service account is configured; without
  * one the development adapter writes what it would have sent to the log, so a machine with no
  * Firebase project still exercises the whole path.
  *

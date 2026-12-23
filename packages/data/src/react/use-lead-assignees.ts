@@ -16,9 +16,9 @@ export interface LeadAssignees {
 }
 
 /**
- * Every active member who may hold a lead, with their open and overdue counts at this moment
- * (`M02-28`), read once for the inbox's faces and the picker alike (`M02-29`) — so both show the
- * same figures. Who is listed is the server's: a deactivated member never is (`M02-28`). Any CRM write
+ * Every active member who may hold a lead, with their open and overdue counts at this moment,
+ * read once for the inbox's faces and the picker alike — so both show the
+ * same figures. Who is listed is the server's: a deactivated member never is. Any CRM write
  * refreshes it, since it sits under the CRM prefix.
  */
 export function useLeadAssignees(): LeadAssignees {

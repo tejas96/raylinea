@@ -25,7 +25,7 @@ import {
 
 type T = Translator['t'];
 
-/** The roof step's words (`T-M05-002`, part b): drawing, the bar, the snaps, the length box, the marks. */
+/** The roof step's words: drawing, the bar, the snaps, the length box, the marks. */
 const ROOF = {
   deleteRoof: /*i18n*/ { id: 'Delete roof' },
   roofDeleted: /*i18n*/ { id: 'Roof deleted. Undo brings it back.' },

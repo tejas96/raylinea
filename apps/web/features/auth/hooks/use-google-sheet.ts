@@ -9,11 +9,11 @@ import { GOOGLE_RETURN_ROUTE } from '../constants';
 const GOOGLE_SIGN_IN_PAGE = 'https://accounts.google.com/o/oauth2/v2/auth';
 /** Where the value sent to Google waits while the tab is on Google's page. */
 const PENDING_KEY = 'hg.google.pending';
-/** Google's answer when the person backs out of its page; a cancel is silent (`SCR-M01-01` decision 11). */
+/** Google's answer when the person backs out of its page; a cancel is silent. */
 const CANCELLED = 'access_denied';
 
 /**
- * The web's Google sheet (`M01-02`): a press leaves the tab for Google's sign-in page, which comes
+ * The web's Google sheet: a press leaves the tab for Google's sign-in page, which comes
  * back to `GOOGLE_RETURN_ROUTE` with an ID token in the fragment. One random value is sent as both
  * the nonce, which the server matches inside the token, and the state, which this tab matches on
  * the way back — so a token planted from another site never signs anyone in here. Absent a

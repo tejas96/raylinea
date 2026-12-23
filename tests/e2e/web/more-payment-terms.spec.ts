@@ -17,7 +17,7 @@ import { wordsBeforeDate } from '../support/saved-line';
 import { passTheOwnersMark } from '../support/shell';
 
 /**
- * `/more/payment-terms` (`SCR-M01-20`, `M01-54`): the owner changes a seeded split, saves it, and
+ * `/more/payment-terms`: the owner changes a seeded split, saves it, and
  * a fresh read shows it on its card and names who saved; a split short of the whole is refused
  * with the remainder named; a person whose presets do not open the row meets the not-found page.
  */

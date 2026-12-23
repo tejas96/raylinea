@@ -6,7 +6,7 @@ import type { LengthsMeasured, ParapetBuild, RoofShapeSet, RoofSide, SideEnd } f
 import { parapetRecordOf, roofSettled, roofWithSide, tidy } from './roof-values-set';
 
 /**
- * What a person chooses on a roof's sheet and a side's (`T-M05-002`, part e): the shape, whether
+ * What a person chooses on a roof's sheet and a side's: the shape, whether
  * the parapet runs all round, wall or railing, where the lengths were measured to, and what one
  * side is — the low side, the glass side, a gable end or a hip. Each is the person's from then on.
  * A choice that is the studio's own start is not stored, so the roof still follows its material.

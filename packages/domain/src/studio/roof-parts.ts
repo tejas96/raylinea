@@ -4,14 +4,14 @@ import type { RoofSwatch } from './roof-look-kinds';
 import type { RoofFixedLike, RoofMaterial, RoofShape } from './roof-material';
 
 /**
- * What a roof holds beyond its outline (`T-M05-002`, part e): what it is, what it is made of, its
+ * What a roof holds beyond its outline: what it is, what it is made of, its
  * shape and slope, its parapet and setback, and what each side holds of its own. Every value keeps
- * who set it (`T-M05-002`, *Values*).
+ * who set it (*Values*).
  */
 
 /**
  * Who set a value: the system, from the market pack or a data source, or a person, by typing,
- * sliding or dragging (`T-M05-002`, *Values*). A reset hands the value back to the system.
+ * sliding or dragging (*Values*). A reset hands the value back to the system.
  */
 export const VALUE_SETTERS = ['system', 'person'] as const;
 export type ValueSetter = (typeof VALUE_SETTERS)[number];
@@ -63,7 +63,7 @@ export interface RoofHeight extends ValueSource {
 }
 
 /**
- * What a roof is (`T-M05-002`, part e): a building on the ground, a stair room, an upper floor or
+ * What a roof is: a building on the ground, a stair room, an upper floor or
  * an open shed on another roof, a hole in one, a dormer in a sloped one, or a separate part carved
  * out of a roof of the same building. The set grows (a carport, water, a wall), so a stored kind is
  * read open: one this build does not know is kept, and read as a building (`roof-kind.ts`).

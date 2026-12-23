@@ -42,7 +42,7 @@ export function SheetChoice({
 }
 
 /**
- * A sheet that changes the steel by hand (`T-M05-005`, `M09`, `M11`, `M12`, `E03`, `E12`): its
+ * A sheet that changes the steel by hand: its
  * title, its body that scrolls inside, the switch pinned above *Undo* and a blue *Done*. It has no ×:
  * each change stands at once, *Undo* takes it back, *Done* closes. `part` names the switch's first
  * choice: this joint, this foot. A reader who may only look (`E09`) gets no switch, no *Undo* and no

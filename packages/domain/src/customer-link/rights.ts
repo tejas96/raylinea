@@ -12,16 +12,16 @@ import {
 } from './vocabulary';
 
 /**
- * What a link may do at this moment (`F5-21`, `F5-19`). The link holds no state machine: its phase
+ * What a link may do at this moment. The link holds no state machine: its phase
  * is read from the deal on every open, and a token's rights are its scopes intersected with that
  * phase — so a respond scope grants nothing once the deal has moved past answering.
  */
 
-/** Every scope a newly minted link carries (`F5-21`): the phase, never the token, narrows them. */
+/** Every scope a newly minted link carries: the phase, never the token, narrows them. */
 export const DEFAULT_LINK_SCOPES: readonly LinkScope[] = LINK_SCOPES;
 
 /**
- * The phase, from the deal's own state (`F5-19`, `T-F5-006`): no project yet is the proposal; a
+ * The phase, from the deal's own state: no project yet is the proposal; a
  * project is the progress, cancelled included — it keeps serving its honest state; a handed-over
  * project is the solar file, for life.
  */
@@ -36,7 +36,7 @@ const SCOPES_IN_PHASE: Readonly<Record<LinkPhase, readonly LinkScope[]>> = {
   handover: ['view_handover_pack'],
 };
 
-/** `F5-21` — a token's scopes ∩ the phase's, in `LINK_SCOPES` order. */
+/** A token's scopes ∩ the phase's, in `LINK_SCOPES` order. */
 export function effectiveRights(
   scopes: readonly LinkScope[],
   phase: LinkPhase,
@@ -46,7 +46,7 @@ export function effectiveRights(
   );
 }
 
-/** What the server knows when a token is presented. Billing state and money owed are NOT here (`F5-23`, `F5-24`). */
+/** What the server knows when a token is presented. Billing state and money owed are NOT here. */
 export interface LinkFacts {
   /** `null` for a token the product never minted — it is answered exactly as a revoked one is. */
   readonly link: {
@@ -71,7 +71,7 @@ function fails(reason: LinkFailureReason): LinkServing {
 }
 
 /**
- * What a presented token is served (`F5-25`, `F5-76`, `F5-78`, `T-F5-004`). A revoked, expired or
+ * What a presented token is served. A revoked, expired or
  * unknown token dies at once; a link over its ceiling says so; before Won, a closed lead's link
  * reads "no longer active", and an open lead with no live proposal — never shared, withdrawn by a
  * person, superseded — reads "no active proposal" until a version is shared again. After Won
@@ -93,7 +93,7 @@ export function linkServing(facts: LinkFacts): LinkServing {
   return { kind: 'serves', phase, rights: effectiveRights(link.scopes, phase) };
 }
 
-/** Whether one more respond act fits under the link's ceiling (`F5-78`); `sent` counts the trailing window. */
+/** Whether one more respond act fits under the link's ceiling; `sent` counts the trailing window. */
 export function mayRespond(rights: readonly LinkScope[], sentInWindow: number): boolean {
   return rights.includes('respond') && sentInWindow < LINK_CEILINGS.respondsPerHour;
 }

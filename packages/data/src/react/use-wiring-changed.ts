@@ -2,7 +2,7 @@
 import { panelsInRuns, type StudioWiring } from '@raylinea/domain';
 import { useMemo, useState } from 'react';
 
-/** The strings that followed the panels while another step was in hand (`T-M05-006`, `E05`). */
+/** The strings that followed the panels while another step was in hand. */
 export interface WiringChanged {
   /** The ones that stand with other panels than before, by their place in the list, from 1. */
   readonly strings: readonly number[];

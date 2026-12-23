@@ -27,7 +27,7 @@ import {
 } from '../crm/crm.public';
 
 /*
- * What a proposal reads of itself, its lead and its company (`T-M06-032`), each on the CALLER's
+ * What a proposal reads of itself, its lead and its company, each on the CALLER's
  * transaction and each naming its tenant. A proposal is visible exactly where its lead is
  * (`F2.M02.lead-visibility`): a proposal on a lead outside the reader's scope answers as absent.
  */
@@ -102,7 +102,7 @@ export interface DealRecord {
   readonly owner: { readonly userId: string; readonly name: string } | null;
   readonly city: string | null;
   readonly customerPhoneE164: string;
-  /** False when the customer is do-not-call or a wrong number: no dial offer anywhere (`M02-44`). */
+  /** False when the customer is do-not-call or a wrong number: no dial offer anywhere. */
   readonly canDial: boolean;
   readonly preferredLanguage: UiLanguage | null;
   readonly deal: ProposalDealFacts;
@@ -181,7 +181,7 @@ export async function personNamed(tx: DbTransaction, userId: string): Promise<Na
 
 /**
  * The company's EPC Owner — the first active one: whose number is the company's contact fact until
- * it sets its own (`M06-07`), and who can add a company fact a rep finds missing (`M06-17`).
+ * it sets its own, and who can add a company fact a rep finds missing.
  */
 export async function companyOwner(
   tx: DbTransaction,

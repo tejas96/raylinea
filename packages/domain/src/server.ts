@@ -1,7 +1,7 @@
 /**
- * @raylinea/domain/server — the money computations, for the server alone (`F4-04`).
+ * @raylinea/domain/server — the money computations, for the server alone.
  *
- * `F4-04`: every money figure is computed server-side; no device computes, assigns or finalises
+ * Every money figure is computed server-side; no device computes, assigns or finalises
  * one. The index is what every screen bundles, so a function that works out a NEW figure lives
  * here instead, and dependency-cruiser's `devices-never-compute-money` refuses this entry to every
  * package a device bundles. Their TYPES stay on the index: a screen renders what the server sent.

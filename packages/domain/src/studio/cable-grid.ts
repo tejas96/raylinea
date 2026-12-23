@@ -15,7 +15,7 @@ import { type BoxId, type CableName, cableNameOf, type SourceId } from './wiring
 import type { AcBoard } from './wiring-sources';
 
 /**
- * The cables on the grid's side of a wiring (`T-M05-006`): from each inverter, and from a battery with an
+ * The cables on the grid's side of a wiring: from each inverter, and from a battery with an
  * inverter of its own, to its AC board, from the boards to their main board, and on to the meter; and the one
  * between a battery and its hybrid.
  */

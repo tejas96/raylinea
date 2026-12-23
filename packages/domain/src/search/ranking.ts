@@ -1,7 +1,7 @@
 import { type SearchQuery, searchTermsOf } from './query';
 
 /**
- * Plain ranking (`F6-25`): an exact phone number first, then a number it begins, then name and city
+ * Plain ranking: an exact phone number first, then a number it begins, then name and city
  * matches — no engagement tuning, and a tie keeps the order the server read the records in.
  */
 export const SEARCH_MATCHES = ['exact_phone', 'phone_prefix', 'name_or_city'] as const;

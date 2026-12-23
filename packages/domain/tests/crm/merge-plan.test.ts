@@ -30,7 +30,7 @@ const LOSER: MergeCustomer = {
 /** The loser as a keep-both duplicate: the same number, their own primary. */
 const SAME_NUMBER = { phoneE164: SURVIVOR.phoneE164, primaryContactId: null } as const;
 
-describe('mergeDifferences — the rows the compare step asks a pick for (M02-60)', () => {
+describe('mergeDifferences — the rows the compare step asks a pick for', () => {
   it.each<[Partial<MergeCustomer>, string[]]>([
     [{}, ['name', 'city', 'primary_contact']],
     [{ ...SAME_NUMBER, name: ' Priya Sharma ', city: 'Nashik ' }, []],
@@ -152,7 +152,7 @@ describe('planMerge — ready only when every differing field is picked, never g
   });
 });
 
-describe('the merge’s write set touches no money (M02-62)', () => {
+describe('the merge’s write set touches no money', () => {
   it('no money table is in the write set, and the timeline is appended, never re-pointed', () => {
     const writes: readonly string[] = MERGE_WRITE_SET;
     expect(MONEY_TABLES.filter((table) => writes.includes(table))).toEqual([]);

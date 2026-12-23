@@ -4,7 +4,7 @@ import { SNAPSHOT } from '../support/proposal-document-sample';
 import { PageAsPrinted } from './ProposalPages.story';
 
 /**
- * `T-M06-017` (`F7-07`, `F5-81`): a company's brand dresses its document and changes no number,
+ * A company's brand dresses its document and changes no number,
  * label or disclosure — every page's text layer, under a brand colour that fails contrast, equals
  * the unbranded page's.
  */

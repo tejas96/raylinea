@@ -208,7 +208,7 @@ function useCountSaid(
 }
 
 /**
- * What a leg stands on (`T-M05-005`, `M12`, `M13`): blocks, tied blocks or bolts, a block's size and
+ * What a leg stands on: blocks, tied blocks or bolts, a block's size and
  * its own weight; on bolts the slab drawn with the bolt in true size, its thickness, and whether
  * cables or hollows run in it — then bolts go and blocks are offered. *This foot · This row · All 11
  * rows*; blocks or bolts for a row or all write the row's hold with its steel.

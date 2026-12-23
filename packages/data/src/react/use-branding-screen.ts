@@ -6,12 +6,12 @@ import { type LeaveAsk, useLeaveAsk } from './use-leave-ask';
 import { useSession } from './use-session';
 
 /**
- * Branding (`SCR-M01-18`, `M01-50`) as both screens draw it, assembled once (Law 11, `F7-30`): the
+ * Branding as both screens draw it, assembled once: the
  * page as read, edited and saved, which preview and which part are shown, the full-size view, the
  * logo's remove ask and the ask before leaving a held change.
  */
 export interface BrandingScreen {
-  /** The person's presets open the Branding row (`F7-48`); the web answers not found without. */
+  /** The person's presets open the Branding row; the web answers not found without. */
   readonly allowed: boolean;
   readonly page: BrandingPage;
   readonly preview: BrandingPreview;

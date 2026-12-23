@@ -16,7 +16,7 @@ import type { LeadImportProps } from './LeadImport.types';
 import { LeadImportRows } from './LeadImportRows.native';
 
 /**
- * The report on the phone (`M02-21`): the leads that landed in the one hero, its acts under them,
+ * The report on the phone: the leads that landed in the one hero, its acts under them,
  * what became of the duplicates and how many rows were turned away — then every one of those rows
  * with its reason, and the columns the import read. The screen reader starts at its heading.
  */

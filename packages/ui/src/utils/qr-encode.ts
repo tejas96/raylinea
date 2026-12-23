@@ -1,7 +1,7 @@
 /* Minimal QR encoder — byte mode, EC level M, versions 1–10 (up to 213 bytes).
    Written for Raylinea so a proposal link renders on the device with no dependency and no
    network round-trip. Returns a boolean matrix, or null when the payload doesn't fit — the caller is
-   expected to SHOW that failure rather than draw an empty square (MS9-14).
+   expected to SHOW that failure rather than draw an empty square.
 
    Platform-neutral: both QRCode halves consume it. No DOM types, no RN types.
    This file owns version choice, the placement bit stream, the zigzag data pass and the public

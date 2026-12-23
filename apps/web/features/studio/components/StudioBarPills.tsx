@@ -132,7 +132,7 @@ export function pillOf(
   if (part === 'hidden') return null;
   const pill: Readonly<Record<StepInHand, () => ReactNode>> = {
     roof: () => roofPillOf(studio, words, phone),
-    // The Objects step has its own foot (`T-M05-003`); a reader sees a picked thing's name there.
+    // The Objects step has its own foot; a reader sees a picked thing's name there.
     objects: () => objectsPillOf(studio, words),
     // A row in hand has the foot (G10); else the design's panels in one line.
     panels: () => {
@@ -155,9 +155,9 @@ export function pillOf(
         <StudioPanelsPill studio={studio} words={words} phone={phone} />
       );
     },
-    // The steel in one line, or what the step says while it has none (`T-M05-005`).
+    // The steel in one line, or what the step says while it has none.
     structure: () => <StudioSteelBar {...{ studio, words, phone }} />,
-    // The wiring in one line, or what it waits for (`T-M05-006`).
+    // The wiring in one line, or what it waits for.
     wiring: () => <StudioWiringBar {...{ studio, words, phone, onLeave }} />,
   };
   return pill[studio.step]() ?? (part === 'main' ? backPillOf(studio, words) : null);

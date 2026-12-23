@@ -67,7 +67,7 @@ async function refusalOfChange(
 
 /**
  * The manager's own facts: who manages, the promised date, how the crew gets in — and the
- * installation day as the customer is told it (`F5-68`): when the crew starts, for how long, what
+ * installation day as the customer is told it: when the crew starts, for how long, what
  * to expect, and which of the crew leads it.
  */
 export function changeDetails(context: ActContext, change: DetailsChange) {
@@ -114,7 +114,7 @@ function namedFactsOf(change: DetailsChange) {
   };
 }
 
-/** Whether the person is on this project's crew — only one of the crew can lead it (`F5-68`). */
+/** Whether the person is on this project's crew — only one of the crew can lead it. */
 async function isOnTheCrew(
   tx: DbTransaction,
   locked: LockedProject,

@@ -1,17 +1,17 @@
 import type { PackLabel } from './languages';
 
 /**
- * `M08-41`, owner ruling 2026-11-10 — the standard installation steps a market's projects carry
+ * Owner ruling 2026-11-10 — the standard installation steps a market's projects carry
  * until the design studio derives a work order per design (block 7). The ROW SET is the pack's,
- * the step keys are open-set strings checked against it (`F1-09`), and `M08` seeds and ticks them.
- * Every step expects a photo (`M08-45`).
+ * the step keys are open-set strings checked against it, and projects seeds and ticks them.
+ * Every step expects a photo.
  */
 export interface InstallStepRow {
   readonly step: string;
   readonly label: PackLabel;
 }
 
-/** The market's label for a step, or `null` where it declares none (`F1-09`). */
+/** The market's label for a step, or `null` where it declares none. */
 export function installStepLabel(rows: readonly InstallStepRow[], step: string): PackLabel | null {
   return rows.find((row) => row.step === step)?.label ?? null;
 }

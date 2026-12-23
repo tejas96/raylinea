@@ -40,7 +40,7 @@ const STALE = freshnessOf(
 );
 const CLOSED = lead({ state: 'lost', close: { state: 'lost', reason: 'price', at: 1, by: 'rep' } });
 
-describe('shareProposal — the person’s mark that the latest version went out (M06-45, M06-53)', () => {
+describe('shareProposal — the person’s mark that the latest version went out', () => {
   it('the first share: the version goes live and the lead reads proposal', () => {
     const result = shareProposal(proposal(), lead());
     expect(result).toEqual({
@@ -70,7 +70,7 @@ describe('shareProposal — the person’s mark that the latest version went out
   });
 
   it.each(['accept', 'negotiate', 'decline'] as const)(
-    'sharing again a version the customer already answered (%s) raises no follow-up: nobody chases an answer (M06-55)',
+    'sharing again a version the customer already answered (%s) raises no follow-up: nobody chases an answer',
     (answer) => {
       const answered = proposal({ status: 'shared', sharedVersion: 1, answer });
       expect(shareProposal(answered, lead({ stage: 'proposal' }))).toMatchObject({
@@ -146,10 +146,10 @@ describe('shareProposal — the person’s mark that the latest version went out
   });
 });
 
-describe('answerProposal — one answer per version, from the customer’s link (M06-45, F5-43)', () => {
+describe('answerProposal — one answer per version, from the customer’s link', () => {
   const atProposal = lead({ stage: 'proposal' });
 
-  it('an Accept on figures no longer current is refused, and nothing moves (F5-47, F8-12)', () => {
+  it('an Accept on figures no longer current is refused, and nothing moves', () => {
     expect(answerProposal(SHARED, atProposal, 'accept', 1, STALE)).toEqual({
       kind: 'refused',
       refusal: 'figures_not_current',
@@ -242,7 +242,7 @@ describe('answerProposal — one answer per version, from the customer’s link 
   });
 });
 
-describe('what a proposal reads when something else moves (M06-45)', () => {
+describe('what a proposal reads when something else moves', () => {
   it.each([
     ['draft', 'draft', 'draft'],
     ['shared', 'superseded', 'withdrawn'],
@@ -256,7 +256,7 @@ describe('what a proposal reads when something else moves (M06-45)', () => {
   });
 });
 
-describe('withdrawProposal — a person’s act; nothing withdraws by itself (M06-58)', () => {
+describe('withdrawProposal — a person’s act; nothing withdraws by itself', () => {
   it.each(['draft', 'shared', 'accepted', 'declined'] as const)(
     'a generated %s proposal is withdrawn',
     (status) => {

@@ -3,7 +3,7 @@ import { distanceToSegment, pointInside, segmentsCross } from './roof-shape';
 import { groundRing, nearBox, type P2, type SteelKeepOff } from './steel-maker-input';
 
 /**
- * A straight bar or line seen from above against what keeps off it (`T-M05-005`): over a hatch's or
+ * A straight bar or line seen from above against what keeps off it: over a hatch's or
  * a skylight's area, or nearer a drain or a slab joint than it keeps. The cable frame lays its lines by
  * it, and the checker finds a bar over an opening by it.
  */

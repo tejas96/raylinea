@@ -11,7 +11,7 @@ import {
 } from './steel-maker-input';
 
 /**
- * The purlins of a tilted frame (`T-M05-005`): under each tier of panels at the frame's clamp share, or
+ * The purlins of a tilted frame: under each tier of panels at the frame's clamp share, or
  * under a bolted panel's own holes, or where a hand placed them; the lines their clamps stand on; and
  * what they leave unsaid.
  */

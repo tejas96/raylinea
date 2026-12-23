@@ -1,5 +1,5 @@
 /* Accordion — long forms and settings, split into sections you can collapse. Each section is a
-   heading and its body on the page (F7-49) — a body may hold a field, and a tile never does — so
+   heading and its body on the page — a body may hold a field, and a tile never does — so
    a section has NO fill and no side padding: it starts at the page's own edge, and a thin line
    above it is all that parts it from the section before. The chevron closes the header. */
 
@@ -105,7 +105,7 @@
   background: var(--success);
 }
 
-/* A section in errors says so at the header's end. It has no tint (F7-49), so the word and its dot
+/* A section in errors says so at the header's end. It has no tint, so the word and its dot
    are the whole of its danger. */
 .hg-accordion-state {
   display: inline-flex;

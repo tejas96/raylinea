@@ -12,8 +12,8 @@ import {
 } from './roof-step-state';
 
 /**
- * The faces of an Any-shape roof drawn by hand in the roof step (`T-M05-002`, part e, E082, board
- * 5.10), with the roof's own drawing tool: a face closes onto its roof as one change, with Undo,
+ * The faces of an Any-shape roof drawn by hand in the roof step,
+ * with the roof's own drawing tool: a face closes onto its roof as one change, with Undo,
  * and the next face starts at once; once the faces cover the roof, drawing ends and it stands in
  * them.
  */

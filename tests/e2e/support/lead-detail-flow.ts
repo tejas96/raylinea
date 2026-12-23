@@ -9,7 +9,7 @@ import {
 } from '@raylinea/i18n';
 
 /*
- * Lead Detail's words for its phone flow (`SCR-M02-04`, `mobile/lead-detail.yaml`), handed to Maestro
+ * Lead Detail's words for its phone flow (`mobile/lead-detail.yaml`), handed to Maestro
  * by `mobile-cli.ts`, which reads no file mid-flow.
  */
 

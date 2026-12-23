@@ -21,7 +21,7 @@ import { releaseLineWire, releaseWire } from './internal/release-wire';
 import { admitWrite } from './internal/write-checks';
 
 /**
- * The tenant's catalog releases (`M01-43`): publishing is the outright manage grant's (c6), and
+ * The tenant's catalog releases: publishing is the outright manage grant's (c6), and
  * a release is read by whoever reads prices — the route's door admits Finance's limited cell.
  */
 @Injectable()
@@ -70,7 +70,7 @@ export class CatalogReleasesService {
     }
   }
 
-  /** What a publish now would carry; nothing is written (`SCR-M01-15` s-publish). */
+  /** What a publish now would carry; nothing is written. */
   async preview(
     tenantId: string,
     page: PaginationQuery,

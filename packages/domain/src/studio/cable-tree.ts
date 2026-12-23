@@ -4,7 +4,7 @@ import type { CablePiece, CableWay } from './cables';
 import type { ModelPoint } from './roof-scene';
 
 /**
- * The shortest way of a cable from one place to every other one (`T-M05-006`): one search from an
+ * The shortest way of a cable from one place to every other one: one search from an
  * inverter, and every string that ends there reads its way off it, so strings that go one way lie together.
  */
 

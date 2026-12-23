@@ -31,7 +31,7 @@ export type {
 } from './steel-faults-kinds';
 
 /**
- * The steel's checker (`T-M05-005`): it reads the parts as made and the roofs as they stand, and
+ * The steel's checker: it reads the parts as made and the roofs as they stand, and
  * marks what a person must look at. Where a foot stands, and a bolted foot's anchors in its slab, it
  * tests with its own reading of the roofs, not the maker's (`steel-faults-feet.ts`,
  * `steel-faults-anchors.ts`). It never marks strength: no word of it says a frame holds.

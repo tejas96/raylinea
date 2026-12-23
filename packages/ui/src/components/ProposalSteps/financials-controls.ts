@@ -46,9 +46,9 @@ function assumptionControls(view: FinancialsStepView, shared: ProposalStepWords)
 }
 
 /**
- * Step 5 (`M06-11`, `T-M06-007`): the bill and the tariff the savings are worked out from — by the
+ * Step 5: the bill and the tariff the savings are worked out from — by the
  * server, never here — and the two assumptions a projection rides on, folded. A horizon or a rise
- * that is not a positive number is refused where it is typed (`F8-23`).
+ * that is not a positive number is refused where it is typed.
  */
 export function financialsControls(
   view: FinancialsStepView,
@@ -73,7 +73,7 @@ export function financialsControls(
             value: view.monthlyBill ?? undefined,
             min: 0,
             precision: 0,
-            /* The bill is the lead's own fact: with no commit it is shown, never typed (`M02-05`). */
+            /* The bill is the lead's own fact: with no commit it is shown, never typed. */
             ...(view.onMonthlyBill === undefined
               ? { disabled: true }
               : { onCommit: view.onMonthlyBill, onClear: () => view.onMonthlyBill?.(null) }),

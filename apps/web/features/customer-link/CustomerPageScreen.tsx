@@ -23,10 +23,10 @@ import './customer-cards.css';
 import './customer-phases.css';
 
 /**
- * The customer's one page (`F5-19`): the proposal, then the progress, then the solar file, at one
- * address, with no login (`F5-01`) — or the honest page of a link that cannot serve (`F5-25`). The
+ * The customer's one page: the proposal, then the progress, then the solar file, at one
+ * address, with no login — or the honest page of a link that cannot serve. The
  * page a server render already read is drawn at once; what it reads, sends and holds is
- * `useCustomerPageScreen`'s, and this composes it in the reader's own language (`F5-08`).
+ * `useCustomerPageScreen`'s, and this composes it in the reader's own language.
  */
 export function CustomerPageScreen({
   token,
@@ -43,7 +43,7 @@ export function CustomerPageScreen({
     formats: format.pack,
     ...(initial === null ? {} : { initial }),
   });
-  /* No link has this address: there is no company and no person to name (`T-F5-004`). */
+  /* No link has this address: there is no company and no person to name. */
   if (screen.unserved === 'gone') notFound();
   return (
     <CustomerReader language={screen.language}>

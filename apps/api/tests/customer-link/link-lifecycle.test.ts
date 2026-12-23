@@ -27,7 +27,7 @@ import {
 } from './support';
 
 /**
- * The link's life (`T-F5-006`; `F5-19`…`F5-24`, `F5-75`, `F5-76`): it exists once a proposal is
+ * The link's life: it exists once a proposal is
  * shared and never before; its address is a secret the store never holds; it serves in every
  * billing state; a revoke kills it at once; a new address leaves the earlier one working.
  */
@@ -69,14 +69,14 @@ describe.skipIf(skip)('A customer link, over HTTP against a migrated database', 
     await world.close();
   });
 
-  it('a proposal that was never shared has no link at all (F5-20)', async () => {
+  it('a proposal that was never shared has no link at all', async () => {
     const leadId = await aLead(owner());
     await aGenerated(owner(), leadId);
     expect((await linksOf(owner(), leadId)).body.links).toEqual([]);
     expect(await linkRowsOf(world, leadId)).toEqual([]);
   });
 
-  it('the first share mints the customer’s link once, and the message carries its address (F5-20)', async () => {
+  it('the first share mints the customer’s link once, and the message carries its address', async () => {
     const leadId = await aLead(owner());
     const made = await aGenerated(owner(), leadId);
     const first = await share(owner(), made.proposal.id);
@@ -90,7 +90,7 @@ describe.skipIf(skip)('A customer link, over HTTP against a migrated database', 
     expect(page.body.kind).toBe('proposal');
   });
 
-  it('the address is a secret the store never holds, and names no person (F5-75, F5-77)', async () => {
+  it('the address is a secret the store never holds, and names no person', async () => {
     const leadId = await aLead(owner());
     await aShared(owner(), leadId);
     const { link, token } = await customersLink(owner(), leadId);
@@ -106,7 +106,7 @@ describe.skipIf(skip)('A customer link, over HTTP against a migrated database', 
     expect((await linkAct(world, unknown, 'accept', anyVersion)).status).toBe(HttpStatus.NOT_FOUND);
   });
 
-  it('a revoked link dies at once, and says so with a person to call (F5-76, F5-25)', async () => {
+  it('a revoked link dies at once, and says so with a person to call', async () => {
     const leadId = await aLead(owner());
     await aShared(owner(), leadId);
     const { link, token } = await customersLink(owner(), leadId);
@@ -122,7 +122,7 @@ describe.skipIf(skip)('A customer link, over HTTP against a migrated database', 
     expect(refusalOf(await linkAct(world, token, 'accept', anyVersion))).toBe('link_off');
   });
 
-  it('a new address leaves the earlier one working, unless it is turned off in the same act (F5-22)', async () => {
+  it('a new address leaves the earlier one working, unless it is turned off in the same act', async () => {
     const leadId = await aLead(owner());
     await aShared(owner(), leadId);
     const { link, token: first } = await customersLink(owner(), leadId);
@@ -147,7 +147,7 @@ describe.skipIf(skip)('A customer link, over HTTP against a migrated database', 
   });
 
   it.each(BILLING_STATES)(
-    'a company whose billing is %s still serves the page and takes the customer’s act (F5-23)',
+    'a company whose billing is %s still serves the page and takes the customer’s act',
     async (state) => {
       const leadId = await aLead(owner());
       await aShared(owner(), leadId);
@@ -173,7 +173,7 @@ describe.skipIf(skip)('A customer link, over HTTP against a migrated database', 
     },
   );
 
-  it('once the deal is won the same address serves progress, and the respond scope grants nothing (F5-19, F5-21)', async () => {
+  it('once the deal is won the same address serves progress, and the respond scope grants nothing', async () => {
     const leadId = await aLead(owner());
     await aShared(owner(), leadId);
     const { token } = await customersLink(owner(), leadId);
@@ -196,10 +196,10 @@ describe.skipIf(skip)('A customer link, over HTTP against a migrated database', 
       const page = await pageOf(world, token);
       expect(page.body.kind).toBe('progress');
       expect(page.body.proposal).toBeUndefined();
-      // After Won the page names the project's manager, never the sales rep (`T-F5-002`).
+      // After Won the page names the project's manager, never the sales rep.
       expect(page.body.person?.phoneE164).toBe(here.people.pm.phoneE164);
       expect(refusalOf(await linkAct(world, token, 'accept', anyVersion))).toBe('link_off');
-      // A question is open in every phase (`F5-52`).
+      // A question is open in every phase.
       expect((await linkAct(world, token, 'questions', { text: 'When do you come?' })).status).toBe(
         HttpStatus.OK,
       );

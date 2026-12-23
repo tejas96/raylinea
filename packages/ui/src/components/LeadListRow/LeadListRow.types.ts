@@ -49,7 +49,7 @@ export interface LeadListRowWords {
 }
 
 /**
- * **One lead of the Leads list** (`SCR-M02-03`), its own card on the phone and in a narrow web
+ * **One lead of the Leads list**, its own card on the phone and in a narrow web
  * column, in three lines: the name — or the number while it has none — with the stage as glyph,
  * word and tint; the number under a name, the source's glyph, the city, the bill in mono beside
  * its tier and when it was last touched; then, under a hairline, what comes next and the owner's

@@ -2,9 +2,9 @@ import { type PhoneDigitsMismatch, phoneDigitsMismatch } from '../format/phone';
 import type { MarketPack } from './pack';
 
 /**
- * The market a phone belongs to, by its calling code (`F1-49`): the pack whose dial code the
- * E.164 number starts with, the longest match winning. The server's assignment at signup
- * (`M01-01`, `F1-07`): a tenant's market and currency come from here and are then fixed.
+ * The market a phone belongs to, by its calling code: the pack whose dial code the
+ * E.164 number starts with, the longest match winning. The server's assignment at signup:
+ * a tenant's market and currency come from here and are then fixed.
  * `null` when no authored market claims the number.
  */
 export function marketOfPhone(packs: readonly MarketPack[], phoneE164: string): MarketPack | null {
@@ -18,7 +18,7 @@ export function marketOfPhone(packs: readonly MarketPack[], phoneE164: string): 
 }
 
 /**
- * Whether the platform can send to a number (`F1-49`): the market its dial code names, that
+ * Whether the platform can send to a number: the market its dial code names, that
  * market's destination allowlist, and the national length the market's pack fixes — the rule
  * every door already applies on the field, applied once more where the message leaves. One
  * answer for the code and the invite, so a number no rail reaches never becomes an account.

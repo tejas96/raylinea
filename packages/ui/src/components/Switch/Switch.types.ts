@@ -19,7 +19,7 @@ export interface SwitchProps {
   label?: TranslatedText;
   /**
    * A second line under `label`, in the caption size and the secondary ink — what the setting
-   * does (`SCR-M01-19`'s section rows). It sits INSIDE the hit box, so a tap on the words throws
+   * does. It sits INSIDE the hit box, so a tap on the words throws
    * the switch. It is the switch's description, never part of its name: web `aria-describedby`
    * on the input; the phone reads it after the name.
    */

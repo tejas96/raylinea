@@ -33,8 +33,8 @@ export interface SubscriptionMove {
 }
 
 /**
- * `M12-14`, `M12-52` — a company's trial, started in the transaction that creates it, so no
- * company is ever seen without a subscription, nor without the trial's limits (`M12-16`). No payment instrument and no gateway object: the
+ * A company's trial, started in the transaction that creates it, so no
+ * company is ever seen without a subscription, nor without the trial's limits. No payment instrument and no gateway object: the
  * trial lives in the product alone until conversion.
  *
  * A company that already holds a live subscription keeps it: the one-live key turns a second start
@@ -134,7 +134,7 @@ export class BillingAdminRepository {
             eq(subscription.id, row.id),
             eq(subscription.state, move.from),
             sameMoment(subscription.stateEnteredAt, row.stateEnteredAt),
-            // A trial support extended since the read keeps its new end (`M12-52`).
+            // A trial support extended since the read keeps its new end.
             row.trialEndsAt === null
               ? isNull(subscription.trialEndsAt)
               : sameMoment(subscription.trialEndsAt, row.trialEndsAt),

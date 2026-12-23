@@ -7,7 +7,7 @@ const KILOS = '\\d{1,9}(\\.\\d{1,3})?';
 
 /**
  * `kg=813,924`: one to `STEEL_COST_WEIGHTS_MAX` weights in kg, each the kilos of the whole bars the
- * Parts list names (`T-M05-005`). The price itself is worked out on the server: no device computes money (`F4-04`).
+ * Parts list names. The price itself is worked out on the server: no device computes money.
  */
 export const steelCostQuerySchema = z.object({
   kg: z

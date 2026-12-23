@@ -175,7 +175,7 @@ describe('arriving', () => {
   });
 });
 
-describe('the editor on Profile & preferences (T-M01-011c)', () => {
+describe('the editor on Profile & preferences', () => {
   const SAVED = 'https://store.example/photo';
 
   function edit(events: readonly FirstRunProfileEvent[], saved: string | null = SAVED) {

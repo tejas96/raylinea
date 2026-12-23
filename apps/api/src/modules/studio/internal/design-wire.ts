@@ -63,7 +63,7 @@ type SiteNeed = Pick<
 >;
 
 /**
- * The customer's bill, and the units it pays for (`T-M05-004`): a home's by its power company's own
+ * The customer's bill, and the units it pays for: a home's by its power company's own
  * steps where the market holds them, any other at the market's usual tariff, which then goes with it.
  */
 function billOf(facts: DesignFacts, { formats }: MarketPack): SiteNeed {

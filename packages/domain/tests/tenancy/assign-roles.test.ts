@@ -29,7 +29,7 @@ function row(id: string, roles: readonly RolePreset[], over: Partial<TeamRow> = 
   };
 }
 
-describe('SCR-M01-13 — only an active member opens Assign Roles', () => {
+describe('the design — only an active member opens Assign Roles', () => {
   it.each<[TeamRowStatus, boolean]>([
     ['active', true],
     ['invited', false],
@@ -40,7 +40,7 @@ describe('SCR-M01-13 — only an active member opens Assign Roles', () => {
   });
 });
 
-describe('F2-19 — the presets a sheet cannot clear', () => {
+describe('the rule — the presets a sheet cannot clear', () => {
   const rajesh = row('rajesh', ['epc_owner'], { isViewer: true });
   const vikram = row('vikram', ['survey_engineer', 'design_engineer']);
   const anjali = row('anjali', ['epc_owner', 'finance']);
@@ -142,7 +142,7 @@ describe('a gone refusal keeps Save off even while the list still reads them act
   });
 });
 
-describe('F8-36 — a save with no answer is read back before it is called failed', () => {
+describe('the rule — a save with no answer is read back before it is called failed', () => {
   it('the fresh roles equal the ticks, in any order: it landed', () => {
     expect(
       savedAsPicked(row('vikram', ['finance', 'survey_engineer']), ['survey_engineer', 'finance']),

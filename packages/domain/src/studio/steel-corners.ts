@@ -28,7 +28,7 @@ import {
 } from './steel-maker-input';
 
 /**
- * Where the installer puts the tape (`T-M05-005`): for each table the roof corner where two real walls
+ * Where the installer puts the tape: for each table the roof corner where two real walls
  * meet and reach past its legs, so no tape hangs in the air; each leg along the first wall and square
  * in from it, as a tape laid along the wall and squared off it reads on a corner a little off square;
  * a leg past the wall's end measured on from the last leg the wall reaches ("9 + 2.47"), both diagonals

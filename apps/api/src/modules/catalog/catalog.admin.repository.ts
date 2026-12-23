@@ -14,7 +14,7 @@ import { ADMIN_DB } from '../../common/db/admin.token';
 /**
  * One platform item as the publish command states it: domain's platform item without the facts
  * the store assigns (its id, its archived flag), plus the markets it is sold in. Its kind is the
- * envelope's own (`spec.kind`), spelled once. Specs and claims, never a price (`M01-37`).
+ * envelope's own (`spec.kind`), spelled once. Specs and claims, never a price.
  */
 export type PlatformItemToPublish = Omit<PlatformCatalogItem, 'id' | 'archived'> & {
   readonly markets: readonly string[];
@@ -34,7 +34,7 @@ export interface PlatformPublishOutcome {
 const PUBLISH_LOCK_KEY = 827_012_503;
 
 /**
- * The ONE writer of the platform catalog (`M01-46`): it rides the admin pool because the book is
+ * The ONE writer of the platform catalog: it rides the admin pool because the book is
  * platform-curated reference data no tenant role may write — `app_user` holds SELECT alone.
  * Four statements for the whole list, whatever its length: one upsert on the natural key, one
  * read of the ids, one insert of the market rows and one of the claims; a re-run writes nothing,
@@ -71,7 +71,7 @@ interface StoredItem {
   readonly item: PlatformItemToPublish;
 }
 
-/** The one key a listed model has: its kind, brand and model, byte for byte (`F3-08`). */
+/** The one key a listed model has: its kind, brand and model, byte for byte. */
 function naturalKey(kind: string, brand: string, model: string): string {
   return `${kind}\u0000${brand}\u0000${model}`;
 }

@@ -1,5 +1,5 @@
 /**
- * `T-M05-005` — the steel a market's frames start from: the sections it carries with their weight a
+ * The steel a market's frames start from: the sections it carries with their weight a
  * metre, the start sizes by the free height under the panels, the feet, the bolts and their torque,
  * and every other number the steel maker reads, each group with its source. A person changes each one
  * on the frame, and the value then counts as theirs; the frame keeps its own copy, so a pack revised

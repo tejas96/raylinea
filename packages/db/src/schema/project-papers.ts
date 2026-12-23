@@ -25,7 +25,7 @@ export const projectFileSlot = pgEnum('project_file_slot', PROJECT_FILE_SLOTS);
 const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
 
 /**
- * One checklist row (`M08-30`, `M08-31` as ruled): seeded from the pack for the deal, in the pack's
+ * One checklist row: seeded from the pack for the deal, in the pack's
  * order, and moved between waiting, done and not needed — *Not needed* with its reason.
  *
  * Tenant-scoped, all four always: SELECT, INSERT and UPDATE for `app_user`.
@@ -65,7 +65,7 @@ export const projectDocument = pgTable(
 /**
  * A file on a project (rulings 2026-11-10): a checklist row's document, an install step's photo, or
  * another file a person names. Files are kept: a replacement is a new row, and an earlier one stays
- * readable (`M08-31`). *Show to customer* puts an other file in the handover pack; it starts off.
+ * readable. *Show to customer* puts an other file in the handover pack; it starts off.
  *
  * Tenant-scoped, all four always: SELECT, INSERT and UPDATE for `app_user`.
  */

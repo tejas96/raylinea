@@ -9,10 +9,10 @@ import { useRef } from 'react';
 import { settingsRowPath } from '../shell';
 
 /**
- * How customers pay you, behind `More` on the web (`SCR-M11-04`): the owner at a desk, setting the
+ * How customers pay you, behind `More` on the web: the owner at a desk, setting the
  * company's UPI ID once and testing it with a one-rupee QR from their own phone. The bank account
  * is the business profile's, edited there. What is read and saved is `useCollectionsSettings`'s,
- * the phone's too. Only a person whose presets open the row reaches it (`F7-48`).
+ * the phone's too. Only a person whose presets open the row reaches it.
  */
 export function CollectionsSettingsScreen() {
   const { t, locale } = useI18n();

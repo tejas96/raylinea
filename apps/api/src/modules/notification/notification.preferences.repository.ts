@@ -16,7 +16,7 @@ export interface StoredPreference {
 }
 
 /**
- * A person's own push mutes, inside their own company (`F6-15`).
+ * A person's own push mutes, inside their own company.
  *
  * The runtime pool under the table's policy, with BOTH predicates in the query as well — tenancy
  * is defence in depth, and the user predicate is what makes "own" mean own rather than the
@@ -74,7 +74,7 @@ export class NotificationPreferencesRepository {
   /**
    * The presets this person holds in this company.
    *
-   * The mute rule reads them (`F6-15`): a stored `billing` mute is disregarded for a holder of
+   * The mute rule reads them: a stored `billing` mute is disregarded for a holder of
    * the EPC Owner preset, and a sender running without a session has no `rolesOf(req)` to ask.
    * Tenant-scoped like everything else here — the pair of tenant and user IS the membership.
    */

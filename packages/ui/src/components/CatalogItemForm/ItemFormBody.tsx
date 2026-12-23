@@ -28,7 +28,7 @@ interface BodyProps {
 }
 
 /**
- * The add sheet's body, top to bottom (`SCR-M01-16`): the pre-fill's banner or the spreadsheet
+ * The add sheet's body, top to bottom: the pre-fill's banner or the spreadsheet
  * tile, *What this form needs* while nothing is typed, then the item, its specification, its
  * certification and — for a person who may write one — its price; at 1536 the last two side by side.
  */

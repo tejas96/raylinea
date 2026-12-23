@@ -5,7 +5,7 @@ import { useTranslate } from '@raylinea/i18n/react';
 import { NoConnection } from '@raylinea/ui';
 
 /**
- * A boot check with no answer keeps the session and asks again (`M01-07`); it never opens the
+ * A boot check with no answer keeps the session and asks again; it never opens the
  * door. Shown wherever the web waits on that check — the gated groups and the signup route.
  */
 export function UnreachableScreen() {

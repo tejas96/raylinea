@@ -8,7 +8,7 @@
 - Rules, catalogs and market config arrive as INJECTED parameters. A module-level global is the
   specific anti-pattern this package exists to prevent.
 - **Two entries: the index every device bundles, and `./server` (`src/server.ts`) for `apps/api` and
-  `apps/worker` alone** (`F4-04`: no device computes a money figure). A function that works
+  `apps/worker` alone** (no device computes a money figure). A function that works
   out a NEW money figure goes on `./server` only, even one that returns just a verdict about it
   (`clearsCogsFloor`), and so does a business-identifier formatter when one is written. Its TYPES
   stay on the index, because a screen renders what the server sent. Minting the brand, reading a
@@ -38,20 +38,20 @@
   otherwise it waits for the company's next paid period.
 - This package has no clock, so a billing fact is authored in its own unit, never as an instant:
   the trial is in DAYS, and the soft-block matrix is keyed by PHASE. Turning one into a moment
-  needs the tenant's clock (`F1-10`).
+  needs the tenant's clock.
 - `WorstCaseCogs` sits on each `UnitRate` and `ChannelRate`, never in a separate table, and never
   gains a `verified` field.
 - **A ruleset item declares `floor()` or `tenantDefault()`** (`calling/`), so an unclassified one
-  is a compile error rather than a silent default-to-editable (`F1-17`). A time of day is
-  `ClockTime`, minutes past midnight, carrying no zone — `F1-10` puts every comparison on the
+  is a compile error rather than a silent default-to-editable. A time of day is
+  `ClockTime`, minutes past midnight, carrying no zone — the rule puts every comparison on the
   TENANT's clock and the caller holding the tenant applies it. `packages/ui`'s `TimeField` keeps
   its own parser: that one reads what a person types, not what the platform authors.
 - A pack label is a `PackLabel`: `en` required, other languages optional (an unauthored Hindi
-  label falls back to English, `F3-05`). Labels live on the pack, not in `packages/i18n`, so
+  label falls back to English). Labels live on the pack, not in `packages/i18n`, so
   `UI_LANGUAGES` is authored here. Stage, blocker, checklist and payment-mode keys are open-set
   strings checked against the pack: a reader returns `null` for an unknown key. A tenant's own
-  words are one `string` (or one `RichTextValue`), shown as written — never a `PackLabel`
-  (`F3-10`). The platform's document defaults are catalog copy, passed in as `DocumentDefaults`.
+  words are one `string` (or one `RichTextValue`), shown as written — never a `PackLabel`.
+  The platform's document defaults are catalog copy, passed in as `DocumentDefaults`.
 - **An amount is `MinorUnits` and a rate is `BasisPoints`** (`money/`), brands with one constructor
   each, and `money/` is the ONLY slice that rounds — `applyRate` for a fraction of an
   amount, `amountForQuantity` for a quantity at a per-unit price — so BOM, proposal and invoice can

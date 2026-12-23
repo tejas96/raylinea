@@ -10,7 +10,7 @@ import {
   wholeMajorUnits,
 } from '../../src/money/minor-units';
 
-describe('minorUnits — a whole number of the currency minor unit (F1-07)', () => {
+describe('minorUnits — a whole number of the currency minor unit', () => {
   it.each([[0], [1], [-1], [Number.MAX_SAFE_INTEGER]])('accepts %d', (amount) => {
     expect(minorUnits(amount)).toBe(amount);
   });
@@ -26,7 +26,7 @@ describe('minorUnits — a whole number of the currency minor unit (F1-07)', () 
   });
 });
 
-describe('sumMinorUnits — a total is the sum of its parts (M11-08)', () => {
+describe('sumMinorUnits — a total is the sum of its parts', () => {
   it.each([
     [[], 0],
     [[5], 5],
@@ -74,7 +74,7 @@ describe('amountForQuantity — a quantity at a per-unit amount, rounded once', 
   );
 });
 
-describe('minorUnitsOfDecimal — the wire and the column as whole minor units (F1-07)', () => {
+describe('minorUnitsOfDecimal — the wire and the column as whole minor units', () => {
   it.each([
     ['1234.50', 2, 123450],
     ['1234.500', 2, 123450],

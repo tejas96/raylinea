@@ -3,7 +3,7 @@ import type { GroundPoint } from '@raylinea/domain';
 import { MathUtils } from 'three';
 import type { Facing } from './camera-poses';
 
-/** From which side the Wiring step looks at the house (`T-M05-006`). */
+/** From which side the Wiring step looks at the house. */
 
 const RADIANS = MathUtils.DEG2RAD;
 /** From before a wall, and from the side of the house an inverter stands at: how far to its side, how far down. */

@@ -1,5 +1,5 @@
 /**
- * The global search (`F6-20`…`F6-25`): what a query asks and how results rank. Each module adds its
+ * The global search: what a query asks and how results rank. Each module adds its
  * target to the server's one read when its slice begins (Law 9).
  */
 

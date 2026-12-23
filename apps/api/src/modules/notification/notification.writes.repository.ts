@@ -17,8 +17,8 @@ import { and, eq, isNull } from 'drizzle-orm';
 import type { NoticeWords } from './notification.words';
 
 /**
- * One notification, as the module raising it states it (`F6-06`). The words arrive already
- * RENDERED, in the language they were rendered in (`F6-08`) — this layer stores what it is given
+ * One notification, as the module raising it states it. The words arrive already
+ * RENDERED, in the language they were rendered in — this layer stores what it is given
  * and never translates, so an item read years later still says what it said when it was sent.
  */
 export interface NotificationToWrite {
@@ -33,7 +33,7 @@ export interface NotificationToWrite {
   readonly emittedAt: Date;
 }
 
-/** The tenant's own clock, which decides when a push may sound (`F1-10`, `F6-14`). */
+/** The tenant's own clock, which decides when a push may sound. */
 export interface TenantQuietHours {
   readonly window: QuietWindow;
   readonly timezone: string;
@@ -43,9 +43,9 @@ export interface TenantQuietHours {
  * Writes one record ON THE CALLER'S TRANSACTION, so a notification and the change that earned it
  * commit together or neither does, and answers its id — what the push after the commit sends.
  * `push_sent_at` is left null: the record is the truth and push is a later, best-effort act on top
- * of it (`F6-06`), never a condition of the record existing.
+ * of it, never a condition of the record existing.
  *
- * `push_due_at` is set HERE and never moved (`F6-14`) — only cleared, by the push drain, once no
+ * `push_due_at` is set HERE and never moved — only cleared, by the push drain, once no
  * one is owed the push. It is the one emit door, so a held push cannot be a state a caller forgets
  * to set: the window comes from the tenant, and the decision itself is `packages/domain`'s — this
  * binds the two and computes nothing of its own.
@@ -108,7 +108,7 @@ export async function recordNotificationsTo(
 }
 
 /**
- * The `epc_owner` recipient rule (`F6-05`): the company's active EPC Owners. Either pool's
+ * The `epc_owner` recipient rule: the company's active EPC Owners. Either pool's
  * transaction will do, so the tenant is named in the query itself — under the admin pool it is the
  * only thing keeping one company's notice out of another's.
  */
@@ -133,7 +133,7 @@ export async function activeOwnersOf(
 /**
  * The same notice to each recipient who has not still got it unread — the same type, subject and
  * words — so a person who keeps asking for something that keeps failing tells its owner once while
- * that notice waits, and again only after it was read (`F6-06`). The words name what failed, so a
+ * that notice waits, and again only after it was read. The words name what failed, so a
  * second thing failing on the same subject is still told.
  */
 export async function recordNotificationsOnceTo(

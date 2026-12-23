@@ -5,7 +5,7 @@ import { SANGLI_LINE_UP, SANGLI_OUTLINES, SANGLI_ROOFS } from './sangli-scan-fix
 import { gridOf } from './site-support';
 
 /**
- * The scan's fit tells the truth (`T-M05-002`, A8): a roof that lies on its building where it
+ * The scan's fit tells the truth: a roof that lies on its building where it
  * stands is never "beyond reach"; that is said only when it lies under half on any scan building
  * and the cover still grows at the 5 m edge.
  */

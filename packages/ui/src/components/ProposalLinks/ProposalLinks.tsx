@@ -96,7 +96,7 @@ function Confirm(props: ProposalLinksProps & { links: CustomerLinks['links'] }) 
   );
 }
 
-/** The deal's named links, on the web (`SCR-M06-20`). */
+/** The deal's named links, on the web. */
 export function ProposalLinks(props: ProposalLinksProps) {
   const { read, words } = props;
   if (read.kind === 'loading') {

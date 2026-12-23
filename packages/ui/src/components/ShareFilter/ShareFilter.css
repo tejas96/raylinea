@@ -1,4 +1,4 @@
-/* ShareFilter — how a whole splits, and the filter onto each part (SCR-M01-17's overview).
+/* ShareFilter — how a whole splits, and the filter onto each part.
    A part's hue is `--hg-share-hue`, set by its `hg-share-hue-*` class; a ring takes its hue's ink
    (`ShareFilter.inks.ts`). A pressed part takes its hue's tint, `--hg-share-wash`. The 64px dial,
    the 10px dot and segment floor and the 12px bar are the board's own dimensions.

@@ -37,7 +37,7 @@ export interface ProposalListWords {
   readonly price: (row: ProposalRow) => string | null;
   /** One line for the latest event — "Read for 6 min · 4 days ago". */
   readonly latest: (row: ProposalRow) => TranslatedText;
-  /** Not current: the mark's word — "Not current" (`F8-18`). */
+  /** Not current: the mark's word — "Not current". */
   readonly stale: TranslatedText;
   /** The corrective act on a row that is not current — "Make a new version" — and its spoken name. */
   readonly newVersion: TranslatedText;
@@ -45,7 +45,7 @@ export interface ProposalListWords {
   /** A row's spoken name, and its copy act's — "Use PRP-0042 for another lead". */
   readonly open: (row: ProposalRow) => TranslatedText;
   readonly copyNamed: (row: ProposalRow) => TranslatedText;
-  /** A design with no proposal yet (`T-M05-001b`). */
+  /** A design with no proposal yet. */
   readonly design: {
     /** Its spoken name — "Open the design for Anil Sharma". */
     readonly open: (row: ProposalEntryDesign) => TranslatedText;
@@ -73,7 +73,7 @@ export interface ProposalListWords {
 }
 
 /**
- * **The Proposals page's list** (`SCR-M06-19`, `M06-48`, `T-M05-001b`): filter chips with their
+ * **The Proposals page's list**: filter chips with their
  * counts, the 3D chip first; on a phone one card per row, at width a table set on the page with a
  * line under the header and each row and no card behind it. A proposal shows the customer, the
  * number, the system, the price, the standing as a mark and a word, and one line for the latest
@@ -126,7 +126,7 @@ export interface PickLeadWords {
 }
 
 /**
- * **Copy for which customer?** (`M06-48`): search, the person's recent leads and *A new customer*;
+ * **Copy for which customer?**: search, the person's recent leads and *A new customer*;
  * the builder then opens on the lead picked, every step filled from the proposal copied.
  */
 export interface PickLeadSheetProps {

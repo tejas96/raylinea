@@ -19,11 +19,11 @@ import { catalogOf, matchInput, namingCells, verdictOf } from './internal/import
 import { admitWrite } from './internal/write-checks';
 
 /**
- * The import's run (`T-M01-030f`, `M01-41`): a previewed job handed to the `catalogImport`
+ * The import's run: a previewed job handed to the `catalogImport`
  * workflow, whose step writes its rows into the catalog batch by batch — each row judged again
  * against the catalog as it stands, so a preview gone stale never makes a second SKU — and keeps
  * what it did with every row. A completed job whose open rows were fixed runs again over only
- * those rows (`T-M01-030g`). The route is the manage grant held outright, as every import route is.
+ * those rows. The route is the manage grant held outright, as every import route is.
  */
 @Injectable()
 export class CatalogImportRunService {
@@ -69,7 +69,7 @@ export class CatalogImportRunService {
       throw stepCannotSucceed(`import ${jobId} is running with no one who ran it`);
     }
     // Dated the day this batch is written, never the day the run was pressed: a batch past
-    // midnight would otherwise backdate its prices (rule b4, `T-M01-030f` D3).
+    // midnight would otherwise backdate its prices (rule b4).
     const scope = await this.catalog.scopeOf(tenantId, now);
     const priced = (amount: string): RateToAppend => ({
       amount,

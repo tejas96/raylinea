@@ -14,7 +14,7 @@ import { invoiceDocumentHtml } from './internal/invoice-document.html';
 import { InvoiceDocumentAdminRepository } from './invoice-document.admin.repository';
 
 /**
- * An invoice's PDF (`M12-44`): the page it is printed from, and the PDF kept once it is rendered.
+ * An invoice's PDF: the page it is printed from, and the PDF kept once it is rendered.
  * Both run as steps of the `invoiceDocument` workflow, after the charge committed, so neither can
  * ever touch the payment.
  */
@@ -60,7 +60,7 @@ export class InvoiceDocumentService {
     return { attached: await this.invoices.attachPdf(tenantId, invoiceId, fileId) };
   }
 
-  /** A credit note's page (`M12-47`): its invoice's lines under the note's title; `null` once made. */
+  /** A credit note's page: its invoice's lines under the note's title; `null` once made. */
   async creditNotePage({
     tenantId,
     creditNoteId,

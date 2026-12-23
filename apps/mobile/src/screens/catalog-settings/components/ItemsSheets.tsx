@@ -23,8 +23,8 @@ import { SheetFoot } from './SheetFoot';
 type Release = CatalogFacts['release'];
 
 /**
- * The Items panel's sheets on the phone (`SCR-M01-15` s-attrib, s-archive-confirm, s-publish,
- * s-contents): the price editor, the archive warning, the publish summary and the releases, each
+ * The Items panel's sheets on the phone:
+ * the price editor, the archive warning, the publish summary and the releases, each
  * over the list with its foot pinned. The bodies are the shared ones.
  */
 export function ItemsSheets({

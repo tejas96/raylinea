@@ -16,7 +16,7 @@ const styles = StyleSheet.create({
 
 /**
  * **The caption lives in the shell**, above both forms and every state message, and both forms
- * take their accessible name from it (`F7-27`).
+ * take their accessible name from it.
  */
 export function TableCaption({
   caption,

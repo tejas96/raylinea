@@ -95,7 +95,7 @@ async function photosRound(
 }
 
 /**
- * The map provider's street viewer for the road view (`T-M05-002`, part i). It asks the provider
+ * The map provider's street viewer for the road view. It asks the provider
  * which photos stand round the house — once per opening of the design, and the asks cost nothing —
  * and tells the road view's hook, which picks the photo for each side. It opens ONE viewer while
  * the road view is open, beside the design or big, and tells where the person walks in it. Every

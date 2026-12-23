@@ -1,6 +1,6 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
- * The words of First-Run Profile (`SCR-M01-09`, `M01-14`), for the frame domain's
+ * The words of First-Run Profile, for the frame domain's
  * `firstRunProfileFrame` decides — authored once for both platforms (Law 11). The heading and the
  * three reasons never change by state (brief decisions 10, 14); the inviter is named, never given a
  * pronoun (ruling 15). A refused photo reads the company logo's own limit lines.

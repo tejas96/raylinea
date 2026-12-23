@@ -45,7 +45,7 @@ export interface ProposalListScreen {
 }
 
 /**
- * The Proposals page (`SCR-M06-19`, `M06-48`, `T-M05-001b`): every proposal the reader's leads
+ * The Proposals page: every proposal the reader's leads
  * hold and each design with no proposal yet, under one chip at a time; a draft opens in the
  * builder, any other proposal on its track screen, and a design on its own page.
  */

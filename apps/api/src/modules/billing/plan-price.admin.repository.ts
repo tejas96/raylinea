@@ -4,15 +4,15 @@ import { type BillingCycle, type MinorUnits, minorUnits, type Tier } from '@rayl
 import { and, desc, eq, inArray, type SQLWrapper } from 'drizzle-orm';
 import { ADMIN_DB } from '../../common/db/admin.token';
 
-/** One plan price: a tier on a cycle as the gateway sells it (`M12-12`). */
+/** One plan price: a tier on a cycle as the gateway sells it. */
 export interface PlanPriceRow {
   readonly id: string;
   readonly tier: Tier;
   readonly cycle: BillingCycle;
   readonly currencyCode: string;
-  /** The book's price, ex-tax (`BM-40`): what a sale's working starts from. */
+  /** The book's price, ex-tax: what a sale's working starts from. */
   readonly listMinor: MinorUnits;
-  /** What the gateway collects: the list price, plus the scheme's tax once the platform is registered (`F1-29`). */
+  /** What the gateway collects: the list price, plus the scheme's tax once the platform is registered. */
   readonly collectedMinor: MinorUnits;
   readonly gatewayPlanRef: string;
 }
@@ -40,7 +40,7 @@ type KeyOf<T> = { readonly [K in keyof T]: T[K] | SQLWrapper };
 /**
  * The current row of a market × tier × cycle × currency — the latest written — on
  * `plan_price_current_idx`. Every sale reads it: a new checkout, a reactivation, an upgrade and a
- * renewal bill today's book, never a row a company bought earlier (`M12-57`).
+ * renewal bill today's book, never a row a company bought earlier.
  */
 export function currentPlanPrice(db: Db, key: KeyOf<PlanPriceKey>) {
   return db

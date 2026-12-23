@@ -5,7 +5,7 @@ import { type SnapTargets, snapTargetsOf } from './roof-snap';
 import { EDGE_SLACK_M, outlinesApart, SAME_BUILDING_M } from './roof-touch';
 
 /**
- * The house in hand (`T-M05-002`, parts b and e): the magnet guides a corner by the roofs of the
+ * The house in hand: the magnet guides a corner by the roofs of the
  * house it is drawn, dragged or moved on alone. A roof of another building gives nothing — no
  * corner, no wall, no line across the map — so drawing beside a roof already drawn is never pulled
  * onto it. The house is read from the spots in hand: a roof a spot is on or inside is in it, and

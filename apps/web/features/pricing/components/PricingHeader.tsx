@@ -6,11 +6,11 @@ import type { ReactNode } from 'react';
 interface PricingHeaderProps {
   signIn: TranslatedText;
   onSignIn: () => void;
-  /** The trial act sits here at 1536; absent where there are no prices (`SCR-M12-01` 3, 4). */
+  /** The trial act sits here at 1536; absent where there are no prices. */
   trial: ReactNode;
 }
 
-/** The pre-auth header `SCR-M01-01` carries: the wordmark, the language, `Sign in` — no shell. */
+/** The pre-auth header the design carries: the wordmark, the language, `Sign in` — no shell. */
 export function PricingHeader({ signIn, onSignIn, trial }: PricingHeaderProps) {
   return (
     <header className="hg-pricing-header">

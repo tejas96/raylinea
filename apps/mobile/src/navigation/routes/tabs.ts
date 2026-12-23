@@ -15,7 +15,7 @@ import {
 import { useHasHome } from '../guards';
 
 /**
- * The pill's destinations as tabs (`SCR-SHELL-01`): Home, the work lists and More. A tab opened once
+ * The pill's destinations as tabs: Home, the work lists and More. A tab opened once
  * stays drawn under the others, so going back to it shows it at once and where it was left; a tab
  * out of view is frozen, so it does no work while hidden. The pill is not this navigator's bar: it
  * is the one `PillHost` over every page (`screens/shell/components/PillHost.tsx`), because a page
@@ -35,15 +35,15 @@ export const MainTabs = createBottomTabNavigator({
   },
   screens: {
     [tabRoute.home]: { screen: ShellScreen },
-    /** The Leads list (`SCR-M02-03`), the pill's Leads door. */
+    /** The Leads list, the pill's Leads door. */
     [tabRoute.leads]: { screen: LeadsListScreen, if: useHasHome, linking: DOOR_SEGMENT.leads },
-    /** The Proposals list (`SCR-M06-19`), the pill's Proposals door. */
+    /** The Proposals list, the pill's Proposals door. */
     [tabRoute.proposals]: {
       screen: ProposalsListScreen,
       if: useHasHome,
       linking: DOOR_SEGMENT.proposals,
     },
-    /** The Projects board (`SCR-M08-01`), the pill's Projects door. */
+    /** The Projects board, the pill's Projects door. */
     [tabRoute.projects]: {
       screen: ProjectsBoardScreen,
       if: useHasHome,
@@ -55,7 +55,7 @@ export const MainTabs = createBottomTabNavigator({
       if: useHasHome,
       linking: DOOR_SEGMENT[door],
     })),
-    /** `More` opens the settings list (`SCR-SHELL-01`, *More: the settings list*). */
+    /** `More` opens the settings list (*More: the settings list*). */
     [tabRoute.more]: { screen: SettingsScreen, if: useHasHome, linking: DOOR_SEGMENT.more },
   },
 });

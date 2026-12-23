@@ -5,7 +5,7 @@ import { and, asc, eq, isNotNull, sql } from 'drizzle-orm';
 import { TENANT_DB } from '../../common/db/tenant.token';
 
 /**
- * The company's active EPC Owners by name (`SCR-M01-10` ruling 15), for any member: names only,
+ * The company's active EPC Owners by name, for any member: names only,
  * never a phone. One index-backed read (`membership_role_tenant_preset_idx`); the window count
  * runs over the same `where` before the limit, so the total can never drift from the names.
  */

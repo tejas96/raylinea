@@ -5,7 +5,7 @@ import type { SessionUser } from '../../src/auth/session';
 /**
  * The rule both navigators obey. Its ORDER is the decision: nothing is known while the store is
  * still booting, the door keeps a visitor who is not settled — the sign-in beat included, which
- * is why `signedOut` and not-yet-signed-in answer the same — and only then does `M01-10` choose
+ * is why `signedOut` and not-yet-signed-in answer the same — and only then does the rule choose
  * between a company's home and the step that makes one. A setup step is asked last: it never
  * outranks the company step or a removal.
  */

@@ -44,7 +44,7 @@ function topOf({ corners, topM }: SunlightRoof): ShapeGeometry {
 }
 
 /**
- * Sunlight on the drawn roofs (`T-M05-002`, part g, board G24; S2.6, H11): each roof's top wears
+ * Sunlight on the drawn roofs (part g, board G24; S2.6, H11): each roof's top wears
  * the street's own colours — the share of the year's sun each metre keeps, on the key from the
  * site's shadiest metre to its sunniest — smooth between metres, as the scan under it does; a
  * metre not worked yet shows the roof as it is.

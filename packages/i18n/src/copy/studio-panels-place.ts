@@ -7,7 +7,7 @@ import { roofNameWord } from './studio-roof-kinds';
 type T = Translator['t'];
 type Word = { readonly id: string };
 
-/** Why a place is empty, More room and the way (`T-M05-004`, S2 to S8): each line long, and short for a phone. */
+/** Why a place is empty, More room and the way: each line long, and short for a phone. */
 const WHY = {
   engineer: [
     /*i18n*/ {

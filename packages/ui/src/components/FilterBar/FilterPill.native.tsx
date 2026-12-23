@@ -10,7 +10,7 @@ import { MIN_TOUCH_TARGET } from '../../primitives/Pressable';
 import { Text } from '../../primitives/Text/Text.native';
 import { PILL_HEIGHT } from './FilterBar.types';
 
-/* THE TOUCH TARGET AND THE VISIBLE PILL ARE TWO DIFFERENT RECTANGLES (N2 / F7-29 / F7-32).
+/* THE TOUCH TARGET AND THE VISIBLE PILL ARE TWO DIFFERENT RECTANGLES.
    The target is MIN_TOUCH_TARGET; every pill inside keeps its own height, and the extra is
    transparent padding owned by the target. The look is OneOhm's: the scope switch is its segmented
    control (a white raised thumb on a sunken track), a chip is `Chip`, a sort option a radius-12

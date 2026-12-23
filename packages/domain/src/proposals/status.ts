@@ -10,7 +10,7 @@ import { type Freshness, issueBlockedBy } from '../format/freshness';
 import type { ProposalAnswer, ProposalStatus } from './vocabulary';
 
 /**
- * The proposal status machine (`M06-45`, `M06-58`): status moves by ACTS, never by edits. Sharing
+ * The proposal status machine: status moves by ACTS, never by edits. Sharing
  * is a person's explicit mark; accept, negotiate and decline arrive from the customer's link, one
  * answer per version; a newer proposal shared on the lead supersedes an older one; a person, or
  * the lead closing, withdraws. Each act is a pure function over these facts — the api stamps who
@@ -30,23 +30,23 @@ export interface ProposalStatusFacts {
 export const PROPOSAL_ACT_REFUSALS = [
   /** No version exists: a draft has nothing to share or withdraw. */
   'not_generated',
-  /** The lead is lost, disqualified or junk: reopen it first (`M06-45`). */
+  /** The lead is lost, disqualified or junk: reopen it first. */
   'lead_closed',
   /** Withdrawn or superseded, and nothing newer was generated: nothing revives by itself. */
   'nothing_new_to_share',
   /** The customer's link serves no version of this proposal. */
   'not_shared',
-  /** This version already took its one answer (`M06-45`, `F5-43`). */
+  /** This version already took its one answer. */
   'already_answered',
-  /** The answer names a version the link no longer serves (`F5-47`). */
+  /** The answer names a version the link no longer serves. */
   'version_not_current',
-  /** The deal is already won: the link has no answer to give (`F5-47`). */
+  /** The deal is already won: the link has no answer to give. */
   'deal_won',
   /** Already withdrawn or superseded. */
   'not_active',
   /** A version exists: a generated proposal is withdrawn, never discarded. */
   'already_generated',
-  /** The newest version's figures are no longer current (`F8-17`): generate again before sharing. */
+  /** The newest version's figures are no longer current: generate again before sharing. */
   'figures_not_current',
 ] as const;
 export type ProposalActRefusal = (typeof PROPOSAL_ACT_REFUSALS)[number];
@@ -62,9 +62,9 @@ export type ProposalActResult =
       readonly next: ProposalStatusFacts;
       /** The lead after the act and every move it made, in order; empty when nothing moved. */
       readonly lead: LeadEffect;
-      /** The task the act raises on the lead's owner (`M06-55`); `null` for none. */
+      /** The task the act raises on the lead's owner; `null` for none. */
       readonly raisesTask: TaskProvenance | null;
-      /** The open proposal follow-up closes: the customer answered (`M06-55`). */
+      /** The open proposal follow-up closes: the customer answered. */
       readonly closesFollowUp: boolean;
       /** A newer proposal went live: every other live proposal on the lead turns superseded. */
       readonly supersedesOthers: boolean;
@@ -76,7 +76,7 @@ function refused(refusal: ProposalActRefusal): ProposalActResult {
 }
 
 /**
- * What an act on a proposal does to its lead (`M06-45`, `T-F5-008`): a parked lead wakes, since the
+ * What an act on a proposal does to its lead: a parked lead wakes, since the
  * act is activity on it, and the stage moves forward to `to` where it is not already there or past —
  * reaching it already is success, never a refusal, and the funnel never runs back.
  */
@@ -95,11 +95,11 @@ function leadAfter(lead: LeadLifecycle, to: LeadStage | null): LeadEffect {
 }
 
 /**
- * *Share* (`M06-53`, `M06-45`): the person's mark that the latest version went out. A newer version
+ * *Share*: the person's mark that the latest version went out. A newer version
  * than the link serves goes live — the status reads `shared`, answering opens on it, and the lead
  * reads `proposal` — and a version already live is simply shared again. Each share raises the
  * follow-up, so a second one moves its date — except a share again of a version the customer
- * already answered: nobody chases an answer (`M06-55`).
+ * already answered: nobody chases an answer.
  */
 export function shareProposal(
   proposal: ProposalStatusFacts,
@@ -133,21 +133,21 @@ const AFTER_ANSWER: Readonly<
     }
   >
 > = {
-  /** An Accept never makes the lead won — a person's Mark won does (`M07-62`, `F5-49`). */
+  /** An Accept never makes the lead won — a person's Mark won does. */
   accept: {
     status: 'accepted',
     leadStage: null,
     raisesTask: 'proposal_accepted',
     closesFollowUp: true,
   },
-  /** The proposal stays shared while the rep prepares a new version (`F5-50`). */
+  /** The proposal stays shared while the rep prepares a new version. */
   negotiate: {
     status: 'shared',
     leadStage: 'negotiating',
     raisesTask: null,
     closesFollowUp: false,
   },
-  /** A decline never marks the lead lost: a person gives the reason (`F5-51`). */
+  /** A decline never marks the lead lost: a person gives the reason. */
   decline: {
     status: 'declined',
     leadStage: null,
@@ -157,10 +157,10 @@ const AFTER_ANSWER: Readonly<
 };
 
 /**
- * The customer's answer from their link (`M06-45`, `F5-43`, `F5-47`): on the version the link
+ * The customer's answer from their link: on the version the link
  * serves, once. Refused on a version the link no longer serves, on one already answered, on a
  * deal already won or closed, and — an Accept alone, the one answer that commits money — on
- * figures no longer current (`F8-12`). A refusal records nothing.
+ * figures no longer current. A refusal records nothing.
  */
 export function answerProposal(
   proposal: ProposalStatusFacts,
@@ -204,7 +204,7 @@ function isLive(status: ProposalStatus): boolean {
 }
 
 /**
- * What a proposal reads once a NEWER proposal on its lead is marked shared (`M06-45`): a live one
+ * What a proposal reads once a NEWER proposal on its lead is marked shared: a live one
  * turns superseded; a draft, and one already withdrawn or superseded, stays as it is. A newer
  * proposal that only generated supersedes nothing.
  */
@@ -213,7 +213,7 @@ export function statusWhenSuperseded(status: ProposalStatus): ProposalStatus {
 }
 
 /**
- * What a proposal reads once its lead is marked lost, disqualified or junk (`M06-45`): a live one
+ * What a proposal reads once its lead is marked lost, disqualified or junk: a live one
  * is withdrawn, and its link shows the no-longer-active page. A draft stays a draft — no link was
  * ever minted for it.
  */
@@ -223,7 +223,7 @@ export function statusWhenLeadCloses(status: ProposalStatus): ProposalStatus {
 
 /**
  * A proposal the lead is still working with — its draft, or one the customer's link serves — so two
- * of them is the collision a person settles (`M06-58`). A won deal has none: its project runs on
+ * of them is the collision a person settles. A won deal has none: its project runs on
  * one proposal and the rest are history.
  */
 export function liveOnItsLead(status: ProposalStatus, won: boolean): boolean {
@@ -231,7 +231,7 @@ export function liveOnItsLead(status: ProposalStatus, won: boolean): boolean {
 }
 
 /**
- * A person withdraws their proposal (`M06-58`): any generated proposal that is not already
+ * A person withdraws their proposal: any generated proposal that is not already
  * withdrawn or superseded, on a deal not yet won — a won deal's project runs on its proposal.
  * Nothing withdraws by itself, and the lead does not move.
  */
@@ -254,7 +254,7 @@ export function withdrawProposal(
   };
 }
 
-/** What Mark won may take from a proposal (`M07-62`, `T-M06-025`). */
+/** What Mark won may take from a proposal. */
 export type WonBasis =
   /** The latest shared version was accepted: its payable and its payment plan stand, untyped. */
   | { readonly kind: 'accepted_version'; readonly version: number }
@@ -269,7 +269,7 @@ export type WonBasis =
 
 /**
  * The basis Mark won opens on. Only an acceptance of the latest shared version pre-fills it; the
- * server reads this from the lead itself and refuses a value or a version that disagrees (`F4-04`).
+ * server reads this from the lead itself and refuses a value or a version that disagrees.
  */
 export function wonBasisOf(
   proposal: ProposalStatusFacts | null,

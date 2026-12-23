@@ -14,7 +14,7 @@ import type { PlacedThing } from './wiring-stand-size';
 import { FRONT_M, floorOfHung, HANGS_M, type WallSun } from './wiring-wall-spots';
 
 /**
- * The ground a wiring is laid on (`T-M05-006`): the design's walls, tops and shade, made ready once from
+ * The ground a wiring is laid on: the design's walls, tops and shade, made ready once from
  * what the panel maths holds and read by every ask of the design.
  */
 export interface WiringGround {

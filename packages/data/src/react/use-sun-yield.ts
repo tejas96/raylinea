@@ -8,7 +8,7 @@ import { failedBefore, useRead } from './read';
 import { useTenantId } from './use-tenant-id';
 
 /**
- * The year of 1 kWp at the design's site (`T-M05-004`): asked when the first roof stands, so the
+ * The year of 1 kWp at the design's site: asked when the first roof stands, so the
  * answer is there before a person reaches the panels. A place asked for the first time is still being
  * worked out: it is asked again after these many milliseconds, one after the other, then no more.
  */

@@ -3,7 +3,7 @@ import { cellPlace, cellsOf, columnOf, filledCells, type RowLay } from './panel-
 import type { PanelRow } from './panels';
 
 /**
- * A row with panels taken out (`T-M05-004`): where a whole column of it goes, it becomes two rows,
+ * A row with panels taken out: where a whole column of it goes, it becomes two rows,
  * each in its own place, so no row holds a gap a person walks through.
  */
 

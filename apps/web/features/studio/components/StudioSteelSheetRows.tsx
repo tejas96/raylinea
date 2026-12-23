@@ -94,7 +94,7 @@ function WalkLater({ studio, words }: { studio: SheetStudio; words: StudioCanvas
 }
 
 /**
- * All steel (`T-M05-005`, `E11`, `E12`): every row with its legs and kilos, grouped by roof; a tap lights
+ * All steel: every row with its legs and kilos, grouped by roof; a tap lights
  * the row on the roof and in the list, the arrow — or Enter on the row — opens its numbers. *Undo my
  * changes…* asks first how many rows it takes back. *Pick many* ticks rows; *Change them* opens a row's
  * sheet whose one change goes to each picked row as its own, in one Undo.

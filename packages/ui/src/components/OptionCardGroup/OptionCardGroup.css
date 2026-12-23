@@ -1,5 +1,5 @@
 /* OptionCardGroup — a card-shaped radiogroup. One tab stop, arrow keys move the selection.
-   Each available option is a glass tile (F7-49), drawn by Ground.css's tiles list; an off option is
+   Each available option is a glass tile, drawn by Ground.css's tiles list; an off option is
    not, and lies on the page. Picked, a card is OneOhm's quiet choice, as a chosen chip is: the fill
    it had inside an ink outline, PLUS a filled mark, so the pick is never carried by colour alone —
    no glow, no gradient. `current` is a different fact from selected and takes a word in a

@@ -25,7 +25,7 @@ import { type RoofPlans, roofPlansOf } from './steel-maker-roof-plans';
 import { tableMakerOf } from './steel-maker-which';
 
 /**
- * The steel of every table asked (`T-M05-005`), each by the maker of its hold: a tilted frame on legs,
+ * The steel of every table asked, each by the maker of its hold: a tilted frame on legs,
  * a low frame held by weight, a pergola, or a sloped roof's own frame. What spans rows — a pergola's
  * posts, a cable frame's anchors, an in-roof kit's block — is planned once before, over every row of
  * the roof, so asking only the rows in sight moves no post. A maker that fails leaves no part of its

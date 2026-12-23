@@ -2,7 +2,7 @@ import type { MarketPackRead } from '@raylinea/contracts';
 import type { ApiClient } from '../client/client';
 import { normalizeClientError, toApiError } from '../errors/errors';
 
-/** A market's published pack (`F1-12`): platform reference data any signed-in company may read. */
+/** A market's published pack: platform reference data any signed-in company may read. */
 export interface MarketRepository {
   /** The current version, its keys opaque: domain reads the one a screen needs. */
   currentPack(marketCode: string, signal?: AbortSignal): Promise<MarketPackRead>;

@@ -13,15 +13,14 @@ export interface BackgroundJob extends Omit<OperationProgressProps, 'label' | 's
   label: TranslatedText;
   /**
    * **Where the finished thing is, as a real control.** A job you left is unreachable without one:
-   * `M02-21`'s finished import "produces a report naming every rejected row and why", and
+   * the finished import "produces a report naming every rejected row and why", and
    * *"the person is told where it got to"* is a place, not a sentence.
    */
   destination?: ReactNode;
 }
 
 /**
- * **Work you walked away from, and the one place it lives** (`M02-21` P0, `SCR-M02-05`,
- * `importing-progress`).
+ * **Work you walked away from, and the one place it lives** (`importing-progress`).
  *
  * **It is shell furniture, which is why it sits beside the bell.** The bell says *something
  * happened while you were elsewhere*; this says *something is still happening while you are

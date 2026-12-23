@@ -51,7 +51,7 @@ export const DENSITY: Record<NonNullable<DataTableProps['density']>, DensitySpec
 
 /**
  * The width, of its own room, below which a table becomes one card per record. Published so a
- * screen that draws its own cards below it (`SCR-M01-12`'s member cards) switches at the same width.
+ * screen that draws its own cards below it switches at the same width.
  */
 export const DATA_TABLE_STACK_BELOW = 640;
 

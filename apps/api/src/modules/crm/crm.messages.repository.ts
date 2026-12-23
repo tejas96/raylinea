@@ -64,7 +64,7 @@ const sender = alias(userAccount, 'message_sender');
 const surveyor = alias(userAccount, 'visit_surveyor');
 
 /**
- * Customer messages as copy-paste text (`M02-33`, `M02-47`, `M02-48`) on the
+ * Customer messages as copy-paste text on the
  * runtime pool. Composing records "Message copied" on the timeline and claims no delivery; a visit
  * is messaged once — its confirmation, or for a no-show's successor its one reminder — and a second
  * compose for it answers the same words and records nothing (`reminder_composed_at`).
@@ -105,7 +105,7 @@ export class CrmMessagesRepository {
   }
 }
 
-/** The entry an earlier send with this key wrote, taken under the key's lock (`F4-07`). */
+/** The entry an earlier send with this key wrote, taken under the key's lock. */
 async function sentBefore(tx: DbTransaction, tenantId: string, key: CreationKey) {
   await lockCreationKey(tx, key);
   return activityMadeWith(tx, tenantId, key);
@@ -200,7 +200,7 @@ async function visitOf(
 
 /**
  * Whether this compose is a message the timeline records: every nudge is; a visit's message only
- * the first time, which marks the visit (`M02-48`) — set once where still null, so of two composes
+ * the first time, which marks the visit — set once where still null, so of two composes
  * at one moment only one records it.
  */
 async function isRecorded(

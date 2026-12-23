@@ -25,7 +25,7 @@ export interface MessageSheetWords {
   readonly retry: TranslatedText;
 }
 
-/** A warning above the message — the first send with no tax number (`M01-24`, `M01-29`). */
+/** A warning above the message — the first send with no tax number. */
 export interface MessageSheetNotice {
   readonly title: TranslatedText;
   readonly line: TranslatedText;
@@ -37,7 +37,7 @@ export interface MessageSheetNotice {
 export type MessageSheetAct = 'share' | 'copy' | 'pdf';
 
 /**
- * **A composed message, ready for a person to send** (`M06-53`, `F5-48`, `F5-68`): the words as a
+ * **A composed message, ready for a person to send**: the words as a
  * bubble, *Share on WhatsApp* as the main act, a copy and — for a proposal — its PDF under it, and
  * the line that the person picks the chat and sends. One sheet for the proposal's share, the
  * thank-you after an Accept and the evening-before crew message. It sends nothing itself and

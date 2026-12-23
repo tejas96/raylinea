@@ -56,7 +56,7 @@ function turnOf(editor: DocumentEditor | null, reader: LeadReader, now: number):
 }
 
 /**
- * The design document (`T-M05-002a`): read by whoever may read the design's lead, saved whole by
+ * The design document: read by whoever may read the design's lead, saved whole by
  * the one editor whose turn it is, and the ground its studio opens on — the ground plan, whose
  * pictures the browser loads from Google, or the sky picture fetched for one opening — never
  * stored by us.
@@ -150,7 +150,7 @@ export class StudioDocumentService {
   }
 
   /**
-   * The ground plan of the design's site (`T-M05-002`, the owner's plan of 11 Dec 2026), sized by
+   * The ground plan of the design's site (the owner's plan of 11 Dec 2026), sized by
    * the design's mount. A provider that does not answer is a state, never an error page: the studio
    * falls back to the sky picture route.
    */

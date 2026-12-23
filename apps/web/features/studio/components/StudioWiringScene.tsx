@@ -24,7 +24,7 @@ import type { WiringMarksHandle } from './wiring-marks-handle';
 import { facesOnly, panelFacesOf, panelTintsOf } from './wiring-tint';
 
 /**
- * The wiring in the scene (`T-M05-006`, boards `A2` to `A6`): each panel in its string's colour, the
+ * The wiring in the scene: each panel in its string's colour, the
  * string's line with its arrows, the cables on the roof and the walls, the inverters, and the walls in
  * the colour of their sun while an inverter is in hand.
  */

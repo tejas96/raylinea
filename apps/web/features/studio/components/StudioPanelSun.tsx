@@ -21,7 +21,7 @@ import {
 } from './panel-sun-mesh';
 
 /**
- * The sun on the panels (`T-M05-004`, S34, R32, R33): each panel in the colour of the sun it keeps, with
+ * The sun on the panels: each panel in the colour of the sun it keeps, with
  * its number where it is wide enough on the screen to hold one, and those under the limit ringed; or the
  * whole roof in the same colours, the panels on it as their outlines.
  */

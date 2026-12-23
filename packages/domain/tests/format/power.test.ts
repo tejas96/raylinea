@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { scaledPower } from '../../src/format/power';
 
-describe('scaledPower — a design ceiling in the unit a reader says it in (SCR-M12-01)', () => {
+describe('scaledPower — a design ceiling in the unit a reader says it in', () => {
   it.each([
     { kw: 0, want: { amount: 0, unit: 'kW' } },
     { kw: 50, want: { amount: 50, unit: 'kW' } },

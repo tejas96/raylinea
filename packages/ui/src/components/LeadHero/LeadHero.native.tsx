@@ -17,7 +17,7 @@ import { StatusMark } from '../StatusMark/StatusMark.native';
 import type { LeadHeroProps } from './LeadHero.types';
 
 /**
- * The lead's one hero (`SCR-M02-04`, `M02-32`) on the phone: the stage, the deal, where it came
+ * The lead's one hero on the phone: the stage, the deal, where it came
  * from and who has it — the owner chip opens the assign picker — the ⋯ record menu, any parked state and failed tries,
  * the value or its named gap, and the eight-step track with where it goes next.
  */
@@ -230,7 +230,7 @@ function HeroChip({ glyph, children }: { glyph?: 'link'; children: ReactNode }) 
   );
 }
 
-/** The owner's face and name — or "No owner yet" — opening the assign picker (`M02-29`). */
+/** The owner's face and name — or "No owner yet" — opening the assign picker. */
 function OwnerChip({
   ownerName,
   onOwner,

@@ -16,7 +16,7 @@ export interface ProposalWithdrawWords {
 }
 
 /**
- * **Withdraw one of two proposals** (`M06-58`, `T-M06-031`): the sheet shows that proposal's maker,
+ * **Withdraw one of two proposals**: the sheet shows that proposal's maker,
  * size, price and state, says what its link will show, and withdraws on confirm. A person does
  * this; nothing withdraws by itself.
  */

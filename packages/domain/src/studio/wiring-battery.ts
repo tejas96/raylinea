@@ -4,7 +4,7 @@ import type { BoxId } from './wiring-ids';
 import type { StandSize } from './wiring-stand-size';
 
 /**
- * A battery beside the inverters of a design (`T-M05-006`): whether it works with one, what still runs in a
+ * A battery beside the inverters of a design: whether it works with one, what still runs in a
  * power cut, and the ground it takes. Its cable and its fuse are `wiring-protect-battery.ts`'s.
  */
 

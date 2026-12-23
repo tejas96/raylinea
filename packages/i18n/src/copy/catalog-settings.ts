@@ -13,7 +13,7 @@ import type { Translator } from '../runtime';
 import { assembled } from './assembled';
 import { CHEMISTRY_OPTION, TECHNOLOGY } from './catalog-choice-words';
 
-/** Catalog settings' Items panel (`SCR-M01-15`), chosen once for both apps (Law 11). */
+/** Catalog settings' Items panel, chosen once for both apps (Law 11). */
 export const CATALOG_SETTINGS = {
   title: /*i18n*/ { id: 'Catalog' },
   purpose: /*i18n*/ { id: 'Every item and price your proposals start from.' },

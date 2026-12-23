@@ -13,7 +13,7 @@ import { languageNameOf } from '../../shared/use-proposal-formats';
 import { useProposalMoves } from '../../shared/use-proposal-moves';
 
 /**
- * What a project says of its proposal on the phone (`T-M06-025`, `T-F5-002`), drawn by the shared
+ * What a project says of its proposal on the phone, drawn by the shared
  * `ProjectProposalSection`: the phone's own parts are the navigator, the share sheet that holds
  * Copy, a language named by its own name and the toast.
  */

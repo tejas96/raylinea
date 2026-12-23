@@ -27,8 +27,8 @@ const onMark = (target: EventTarget | null): boolean =>
   target instanceof Element && target.closest('[data-object-mark]') !== null;
 
 /**
- * A press on the row in hand drags it, on its knob turns it, and on an end makes it longer or shorter
- * (`T-M05-004`, S23, S25, S26), by mouse or by finger, in the top view and in 3D: the camera holds
+ * A press on the row in hand drags it, on its knob turns it, and on an end makes it longer or shorter,
+ * by mouse or by finger, in the top view and in 3D: the camera holds
  * still while it is held, and one release keeps it, one Undo step. A press that never moves is a tap.
  * Each part returns `true` when the press was the row's.
  */
@@ -121,7 +121,7 @@ function useRowKeys({ panels, measure }: Pick<StudioScreen, 'panels' | 'measure'
 }
 
 /**
- * What a press on the model drags: the thing picked in the Objects step (`T-M05-003`, frame 10), the
+ * What a press on the model drags: the thing picked in the Objects step (frame 10), the
  * row in hand in the Panels step, a part of the steel, or the wiring's strings and boxes. Each part
  * returns `true` when the press was one of theirs.
  */

@@ -39,7 +39,7 @@ import {
 import { legsOf } from './steel-legs-of';
 
 /**
- * The design's roofs as a walkway meets them (`T-M05-005`), built once while the walkways are open:
+ * The design's roofs as a walkway meets them, built once while the walkways are open:
  * each roof's outline, walls, material and slope from the steel maker's own reading of it, its rows seen
  * from above with every panel, what stands on it, where people come up, and the legs of its steel.
  */

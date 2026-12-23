@@ -8,10 +8,10 @@ import type { RoofSunlight } from './site-sun-shown';
 import { sunAt } from './sun';
 
 /**
- * Sunlight (`T-M05-002`, part g): the share of the year's sun a spot of a roof keeps, 100 % where
+ * Sunlight: the share of the year's sun a spot of a roof keeps, 100 % where
  * nothing shades it. The clear-sky sun on the 21st of each month, every half hour, weighed by how
  * high it stands; the sky's own light counted too, cut by how much of the sky the spot sees. It is
- * shade, never energy — PVGIS is the one energy source (`07-integrations.md` §1) — and it reads
+ * shade, never energy — PVGIS is the one energy source — and it reads
  * the one shade model the sun chart reads, from the same eyes, so the two agree.
  */
 

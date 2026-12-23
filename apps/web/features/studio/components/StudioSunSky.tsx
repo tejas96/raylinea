@@ -227,7 +227,7 @@ export function useSunRound(
 }
 
 /**
- * The day's part of the sun's scene (`T-M05-002`, S2.2, board frame 2): the day picked as one solid
+ * The day's part of the sun's scene (S2.2, board frame 2): the day picked as one solid
  * path with a dot at its hours, the other days as faint ghosts a tap makes the day. It is drawn
  * once for the day: a slide and a play leave it as it is (B2).
  */

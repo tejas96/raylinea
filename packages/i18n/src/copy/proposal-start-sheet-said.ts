@@ -6,7 +6,7 @@ import { type ProposalActFailureLike, proposalActFailureWords } from './proposal
 type T = Translator['t'];
 
 /**
- * The start sheet in words (`T-M06-001`), wherever it opens — the lead and *New proposal* on both
+ * The start sheet in words, wherever it opens — the lead and *New proposal* on both
  * platforms: its own words over the customer's name, the recent proposals it can copy, and why a
  * start — or *With 3D design*'s new design — was refused.
  */

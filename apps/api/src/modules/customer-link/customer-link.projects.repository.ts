@@ -17,9 +17,9 @@ export type LinkProgress = NonNullable<CustomerPage['progress']>;
 export type LinkHandover = NonNullable<CustomerPage['handover']>;
 
 /**
- * What the customer's link asks of the projects module once a deal is won (`F5-19`, `F5-61`,
- * `F5-70`): the phase facts, the progress page, the solar file, and one of its files — each the
- * project's own published facts, never an internal note (`F5-64`).
+ * What the customer's link asks of the projects module once a deal is won:
+ * the phase facts, the progress page, the solar file, and one of its files — each the
+ * project's own published facts, never an internal note.
  */
 export interface CustomerProjects {
   phaseFactsOf(
@@ -27,7 +27,7 @@ export interface CustomerProjects {
     tenantId: string,
     leadId: string,
   ): Promise<ProjectPhaseFacts | null>;
-  /** In `language` — the page's own (`F5-08`). */
+  /** In `language` — the page's own. */
   progressOf(tenantId: string, leadId: string, language: UiLanguage): Promise<LinkProgress | null>;
   solarFileOf(tenantId: string, leadId: string): Promise<LinkHandover | null>;
   /** Only a file the customer's page lists; `null` for any other. */
@@ -35,7 +35,7 @@ export interface CustomerProjects {
 }
 
 /**
- * Who answers for a won deal (`T-F5-002`, `T-F5-003`): the projects module's customer service,
+ * Who answers for a won deal: the projects module's customer service,
  * which registers itself here when it starts, so this module imports nothing of projects — the
  * project reads a link's acceptance proof, and the link reads a project's progress. Until one is
  * bound a link knows no project: every lead reads as still in its proposal phase.

@@ -20,8 +20,8 @@ import { baseError, errorEnvelope, IDEMPOTENCY_KEY_REUSED, unauthenticatedEnvelo
 const c = initContract();
 
 /**
- * The catalog's releases (`M01-43`, `T-M01-027` part c): a labelled, append-only publish of the
- * tenant's catalog changes, each line a before-and-after (`SCR-M01-15` decision 4). A release is
+ * The catalog's releases: a labelled, append-only publish of the
+ * tenant's catalog changes, each line a before-and-after. A release is
  * read by whoever reads prices — every side carries the rate in force on its publish day.
  */
 
@@ -72,7 +72,7 @@ export const catalogReleaseLineSchema = z.object({
 });
 export type CatalogReleaseLineWire = z.infer<typeof catalogReleaseLineSchema>;
 
-/** A release's head: its name and date (`M01-43`), and its lines counted by what they say. */
+/** A release's head: its name and date, and its lines counted by what they say. */
 export const catalogReleaseSchema = z.object({
   id: uuidSchema,
   label: z.string(),
@@ -92,7 +92,7 @@ export const catalogReleaseDetailSchema = z.object({
 export type CatalogReleaseDetailWire = z.infer<typeof catalogReleaseDetailSchema>;
 
 /**
- * What a publish now would carry (`SCR-M01-15` s-publish, d-publish): its lines counted by kind
+ * What a publish now would carry: its lines counted by kind
  * over the whole changed set, and a page of them in the detail's shape. Nothing changed is zero
  * counts and no lines, never a refusal.
  */

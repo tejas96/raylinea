@@ -13,7 +13,7 @@ import { useStreetTexture } from './use-street-texture';
 const NONE: readonly never[] = [];
 
 /**
- * The canvas's part in LiDAR (`T-M05-002g`): the scan as the scene shows it — `null` until its mesh
+ * The canvas's part in LiDAR: the scan as the scene shows it — `null` until its mesh
  * is built, or while LiDAR is off — the roofs' sunlight while Sunlight shows, and the view's turn
  * as the scene last told it, which LiDAR's arrows read so they move the way they point on the screen.
  */
@@ -118,7 +118,7 @@ export function useCanvasLidar(
     () => (lidar.pins.length === 0 ? NONE : pinAnchorsOf(lidar.pins, levels)),
     [lidar.pins, levels],
   );
-  // Under a found thing a person turned to cast none, the scan casts no shadow (`T-M05-003`).
+  // Under a found thing a person turned to cast none, the scan casts no shadow.
   const shadeCuts = studio.lidarCuts.shade;
   // What the scene draws of LiDAR: the same object while nothing in it changes.
   const layer = useMemo(

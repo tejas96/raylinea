@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { edgeDepthAhead, groundReachPerMetre } from '../../src/studio/view-reach';
 
 /**
- * How far a tilted camera sees over the ground (`T-M05-002a`): the 3D view's far limit and the room
+ * How far a tilted camera sees over the ground: the 3D view's far limit and the room
  * it may look in come from the frame's corners on the ground, never from a camera straight down.
  */
 
@@ -14,7 +14,7 @@ const CLEAR = 1.3;
 /* The reaches below were worked apart from the code: each frame corner's ray cast onto the ground
    in 3D with numpy, the haze cut at `CLEAR` camera distances. */
 
-describe('the ground a view shows, per metre the camera stands off (T-M05-002a)', () => {
+describe('the ground a view shows, per metre the camera stands off', () => {
   it.each([
     // why, tilt, frame → reach per metre
     [
@@ -56,7 +56,7 @@ describe('the ground a view shows, per metre the camera stands off (T-M05-002a)'
   });
 });
 
-describe('how deep the picture’s edge lies ahead of the camera (T-M05-002a)', () => {
+describe('how deep the picture’s edge lies ahead of the camera', () => {
   const box = { west: -80, east: 80, south: -80, north: 80 };
   const north = { east: 0, north: 1 };
   it.each([

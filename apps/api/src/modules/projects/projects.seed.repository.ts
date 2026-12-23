@@ -1,7 +1,7 @@
 import { type DbTransaction, projectDocument, projectInstallStep } from '@raylinea/db';
 import { checklistForDeal, type MarketPack } from '@raylinea/domain';
 
-/** The checklist and the install steps, seeded ONCE from the pack in force (`M08-05`). */
+/** The checklist and the install steps, seeded ONCE from the pack in force. */
 export async function seed(
   tx: DbTransaction,
   tenantId: string,

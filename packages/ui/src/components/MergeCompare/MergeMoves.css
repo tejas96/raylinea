@@ -1,4 +1,4 @@
-/* MergeMoves — what a merge moves, counted, and what it leaves (`M02-63`): rows with a hairline
+/* MergeMoves — what a merge moves, counted, and what it leaves: rows with a hairline
    between, their counts in mono, then the facts beside their marks. */
 .hg-merge-moves {
   display: flex;

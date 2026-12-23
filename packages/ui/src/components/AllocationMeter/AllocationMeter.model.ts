@@ -91,7 +91,7 @@ function deriveState(off: number | null, tolerance: number): AllocationState {
   return off > tolerance ? 'over' : 'met';
 }
 
-/** THE REMAINDER IS IN WORDS, NOT A GAP IN A BAR — M06-13 quotes the sentence. */
+/** THE REMAINDER IS IN WORDS, NOT A GAP IN A BAR — the rule quotes the sentence. */
 function remainderSentence(
   model: AllocationModel,
   words: AllocationMeterWords,

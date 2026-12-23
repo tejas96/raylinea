@@ -5,7 +5,7 @@ import { refusal, send, writeBodyOf } from './origin-wire';
 import { PICTURE_ROUTES } from './studio-picture-origin';
 
 /**
- * A design's document through the real client (`T-M05-002`): the origin keeps one document, takes
+ * A design's document through the real client: the origin keeps one document, takes
  * each save whole — checked against the contract — and counts its versions; the reader holds the
  * turn to edit, and the site has no sky picture unless a test lays one.
  */

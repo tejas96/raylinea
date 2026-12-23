@@ -1,8 +1,8 @@
-/* The code step's task column (`SCR-M01-01`, the code family and `d-code-family`): the rows the
+/* The code step's task column (the code family and `d-code-family`): the rows the
    step alone draws. The frame, the title block's rules, the centred row and the column's place are
    `DoorFrame`'s. Every value a token var(). */
 
-/* The frame's way still open: the sentence, sp-4, then the Google control (`M01-04`). */
+/* The frame's way still open: the sentence, sp-4, then the Google control. */
 .hg-door-code-google {
   display: flex;
   flex-direction: column;

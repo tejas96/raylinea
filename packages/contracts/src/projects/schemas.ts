@@ -22,7 +22,7 @@ import { projectMoneyGlanceSchema } from './money';
 import { installationFactsSchema } from './proposal-handoff';
 
 /*
- * The projects' shared shapes (`M08`). A stage, a party, a reason and a row are the
+ * The projects' shared shapes. A stage, a party, a reason and a row are the
  * market-neutral keys; what a person reads for each is the market pack's, rendered on the device.
  * A project's money is the payments block's (`./payments`); the card and the detail carry its
  * glance.
@@ -48,7 +48,7 @@ export const projectTextSchema = z.string().trim().min(1).max(500);
 
 export const projectParamsSchema = z.object({ id: uuidSchema });
 
-/** An open wait as every read shows it (`M08-21`); the internal note travels only on the detail. */
+/** An open wait as every read shows it; the internal note travels only on the detail. */
 export const projectWaitSchema = z.object({
   party: extensibleEnum(BLOCKER_PARTIES),
   reason: extensibleEnum(BLOCKER_REASONS),
@@ -57,13 +57,13 @@ export const projectWaitSchema = z.object({
 export type ProjectWait = z.infer<typeof projectWaitSchema>;
 
 /**
- * One project as the board lists it (`SCR-M08-01`): who, where, the stage and the company day it
+ * One project as the board lists it: who, where, the stage and the company day it
  * entered it — the days figure is counted on the device from the board's `today` — its manager,
  * the promised install date, the ticks, the open wait and what it asks of a person.
  */
 export const projectCardSchema = z.object({
   id: uuidSchema,
-  /** Server-assigned (`M08-03`), as the company reads it: `PRJ-0042`. */
+  /** Server-assigned, as the company reads it: `PRJ-0042`. */
   number: z.string(),
   name: z.string().nullable(),
   place: z.string().nullable(),
@@ -88,14 +88,14 @@ export const projectCardSchema = z.object({
   /** The first checklist row a stage reached by hand still waits on. */
   missingProofRow: z.string().nullable(),
   /**
-   * The project's money at a glance (`M11-53`), for a reader who may see money; absent on an api
-   * built before payments, and for the crew (`M11-56`).
+   * The project's money at a glance, for a reader who may see money; absent on an api
+   * built before payments, and for the crew.
    */
   money: projectMoneyGlanceSchema.nullable().optional(),
 });
 export type ProjectCard = z.infer<typeof projectCardSchema>;
 
-/** A stage on the rail (`M08-10`): how many projects stand in it and the oldest entry day there. */
+/** A stage on the rail: how many projects stand in it and the oldest entry day there. */
 export const stageCountSchema = z.object({
   stage: stageRead,
   count: z.number().int().nonnegative(),
@@ -103,7 +103,7 @@ export const stageCountSchema = z.object({
 });
 
 /**
- * The board (`SCR-M08-01`): the company's today, each stage's count, and every live project the
+ * The board: the company's today, each stage's count, and every live project the
  * reader may see — the working set, bounded by the company's active projects, so the device
  * derives *To do* and *Waiting* from the whole of it (`needsYouOf`). Closed projects are a page
  * of their own (`closed`).
@@ -123,7 +123,7 @@ export const projectFileSchema = leadFileSchema.extend({
 });
 export type ProjectFile = z.infer<typeof projectFileSchema>;
 
-/** One move on the journey (`M08-14`, `M08-17`): who, what and when — never a % bar. */
+/** One move on the journey: who, what and when — never a % bar. */
 export const projectMoveSchema = z.object({
   from: stageRead.nullable(),
   to: stageRead,
@@ -137,7 +137,7 @@ export const projectMoveSchema = z.object({
 export type ProjectMoveEntry = z.infer<typeof projectMoveSchema>;
 
 /**
- * What proves the signed-proposal row (`F5-46`, `T-M06-025`): the version in force, the link it was
+ * What proves the signed-proposal row: the version in force, the link it was
  * accepted on (none where a person put it in force), when, and by which act.
  */
 export const signedProposalProofSchema = z.object({
@@ -148,7 +148,7 @@ export const signedProposalProofSchema = z.object({
 });
 export type SignedProposalProof = z.infer<typeof signedProposalProofSchema>;
 
-/** One checklist row (`SCR-M08-03`): its pack key, state, reason, what it proves and its files. */
+/** One checklist row: its pack key, state, reason, what it proves and its files. */
 export const projectDocumentSchema = z.object({
   row: z.string(),
   state: extensibleEnum(DOCUMENT_STATES),
@@ -164,7 +164,7 @@ export const projectDocumentSchema = z.object({
 });
 export type ProjectDocument = z.infer<typeof projectDocumentSchema>;
 
-/** One install step (`SCR-M08-04`): ticked by whom and when, who did the work, its photos. */
+/** One install step: ticked by whom and when, who did the work, its photos. */
 export const projectStepSchema = z.object({
   step: z.string(),
   tickedAt: z.string().datetime().nullable(),
@@ -174,25 +174,25 @@ export const projectStepSchema = z.object({
 });
 export type ProjectStep = z.infer<typeof projectStepSchema>;
 
-/** The open wait with its internal note (`M08-25`) — the detail's alone, never the link's. */
+/** The open wait with its internal note — the detail's alone, never the link's. */
 export const projectWaitDetailSchema = projectWaitSchema.extend({
   note: z.string().nullable(),
   openedBy: memberRefSchema,
   openedAt: z.string().datetime(),
 });
 
-/** What the reader may do on this project — the screen hides every act it may not (`M08-18`). */
+/** What the reader may do on this project — the screen hides every act it may not. */
 export const projectActsSchema = z.object({
   stages: z.boolean(),
   documents: z.boolean(),
   steps: z.boolean(),
-  /** May put a newer accepted version in force (`M08-50`): the lead's owner or the manager. */
+  /** May put a newer accepted version in force: the lead's owner or the manager. */
   versionInForce: z.boolean().optional(),
 });
 
 /**
- * One project (`SCR-M08-02`): every block on one screen, each naming the record it reads
- * (`M08-16`). The customer is the lead's, by reference (`M08-04`); there is no design or accepted
+ * One project: every block on one screen, each naming the record it reads.
+ * The customer is the lead's, by reference; there is no design or accepted
  * proposal to point at until their modules land, and the detail says so (`design`, `proposal`).
  */
 export const projectDetailSchema = z.object({
@@ -243,10 +243,10 @@ export const projectDetailSchema = z.object({
   designId: uuidSchema.nullable(),
   proposalId: uuidSchema.nullable(),
   acts: projectActsSchema,
-  /** The Money card (`M11-52`'s one mirror): absent for the crew and on an older api (`M11-56`). */
+  /** The Money card: absent for the crew and on an older api. */
   money: projectMoneyGlanceSchema.nullable().optional(),
   /**
-   * The proposal version the project runs on (`M08-50`); `null` for a deal won with no accepted
+   * The proposal version the project runs on; `null` for a deal won with no accepted
    * proposal, which the project says. Absent on an api built before proposals.
    */
   proposalVersion: z
@@ -255,9 +255,9 @@ export const projectDetailSchema = z.object({
     .optional(),
   /** A newer version of that proposal exists and is not in force — what *Put in force* offers. */
   newerVersion: z.number().int().positive().nullable().optional(),
-  /** The installation day's facts the customer's link shows (`F5-68`). */
+  /** The installation day's facts the customer's link shows. */
   installation: installationFactsSchema.optional(),
-  /** The evening-before crew message is due to be sent by a person (`F5-68`). */
+  /** The evening-before crew message is due to be sent by a person. */
   crewMessageDue: z.boolean().optional(),
 });
 export type ProjectDetail = z.infer<typeof projectDetailSchema>;
@@ -269,5 +269,5 @@ export const projectPersonSchema = memberRefSchema.extend({
 });
 export type ProjectPerson = z.infer<typeof projectPersonSchema>;
 
-/** Why a project act was refused — domain's reason (`F4-16`). */
+/** Why a project act was refused — domain's reason. */
 export const projectActRefusalSchema = extensibleEnum(PROJECT_ACT_REFUSALS);

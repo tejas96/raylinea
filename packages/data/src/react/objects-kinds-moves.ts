@@ -9,7 +9,7 @@ import {
 } from '@raylinea/domain';
 
 /**
- * The + list's moves (`T-M05-003`, frames 2 and 6): open it, a tab, a tile — a water tank asks
+ * The + list's moves (frames 2 and 6): open it, a tab, a tile — a water tank asks
  * first where it stands (owner 2026-12-05) — and Change kind for the found thing being checked.
  */
 export interface KindsContext {

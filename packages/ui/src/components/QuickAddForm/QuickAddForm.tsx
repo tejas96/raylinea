@@ -18,7 +18,7 @@ import type { QuickAddFormProps, QuickAddKnownLead } from './QuickAddForm.types'
 import './QuickAddForm.css';
 
 /**
- * Quick add's four fields and Save (`SCR-M02-01`): the referral's chip when there is one, the
+ * Quick add's four fields and Save: the referral's chip when there is one, the
  * phone with the live check's line under it, name, city, the type, and Save with its rail. The
  * phone takes focus as the capture opens — the number is the one task — and again whenever a
  * refused Save names it.

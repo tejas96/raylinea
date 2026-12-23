@@ -1,5 +1,5 @@
 /**
- * Lead Detail's words (`SCR-M02-04`, `M02-32`): the page's reads and its honest landing, the hero
+ * Lead Detail's words: the page's reads and its honest landing, the hero
  * (`packages/ui`'s `LeadHeroWords`) with its record menu, the five actions and the state acts (`LeadActionDock`). The
  * qualify card, contacts and sections are `lead-detail-parts.ts`; the sheets
  * `lead-detail-sheets.ts`; the timeline's entries `lead-timeline.ts`.

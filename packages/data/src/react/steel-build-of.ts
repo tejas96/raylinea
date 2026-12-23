@@ -23,7 +23,7 @@ import { BAR_PART, SPOT_PART } from './steel-parts-of';
 import type { SteelBuildView, SteelPartLine } from './steel-views-view';
 
 /**
- * How the steel is built, as the 3D shows it (`T-M05-005`): each step of the order of work lights
+ * How the steel is built, as the 3D shows it: each step of the order of work lights
  * its own parts over the steps done, counts them as Parts does — by the lines of Parts themselves,
  * so the two never differ — and says what it tightens with the torque of the pack's table. A step
  * with no part on this roof is left out.

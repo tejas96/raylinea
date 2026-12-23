@@ -8,7 +8,7 @@ import { minus, plus } from './wiring-places';
 import type { CableWall } from './wiring-shapes';
 
 /**
- * The net of places a cable may pass (`T-M05-006`): points over each roof's top, along its walls a hand's
+ * The net of places a cable may pass: points over each roof's top, along its walls a hand's
  * reach over the ground and at their foot, and the ways between them over a parapet and down a wall. One
  * search over it from an inverter gives the way of every string that ends there (`cable-tree.ts`).
  */

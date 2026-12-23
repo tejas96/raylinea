@@ -63,7 +63,7 @@ export const LAYOUT = {
 } as const;
 
 /**
- * The 3D studio's chrome over its canvas (`T-M05-002`): its round tools, the edge and gap round
+ * The 3D studio's chrome over its canvas: its round tools, the edge and gap round
  * them, the picture's thumb, the height of a tag on the picture, and its foot's note — a bar whose
  * mark, act, chips and × are pieces. Every part is drawn as small as it still reads, so the 3D
  * view keeps the screen, and smaller again on a phone; the tap area stays `touch-min`. Every studio

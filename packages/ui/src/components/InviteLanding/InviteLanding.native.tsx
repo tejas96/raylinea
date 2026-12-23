@@ -30,7 +30,7 @@ const SKELETON_LABEL = 168;
 const SKELETON_CARD = 163;
 
 /**
- * The landing in the phone's one column (`SCR-M01-08` m-normal): who invited, the heading, the
+ * The landing in the phone's one column: who invited, the heading, the
  * invite card and the code, with the acts held at the foot of the screen (brief ruling 17). The code takes no
  * focus on arrival: the platform's auto-read fills it, and a keyboard would hide who invited
  * (ruling 12). A state that names no live invite is centred, as the frame's wall is.

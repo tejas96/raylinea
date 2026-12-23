@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { matchesFileSignature } from '../../src/files/file-signature';
 
 /**
- * The first bytes of a stored file against the type it was declared as (`T-FPLAT-035` C7,
- * `M01-41`). The store cannot be told the type, so this is what stops HTML or a script being kept
+ * The first bytes of a stored file against the type it was declared as.
+ * The store cannot be told the type, so this is what stops HTML or a script being kept
  * as a logo, and a photograph being kept as a price list.
  */
 const PNG = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];

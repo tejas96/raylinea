@@ -29,9 +29,9 @@ import { CatalogService } from './catalog.service';
 import { CatalogSliceRepository } from './catalog.slice.repository';
 
 /**
- * The catalog (`T-M01-027`): the platform book's publish, and the tenant's market slice, own
- * SKUs, overrides, rate ledger and labelled releases behind the catalog routes; and the price book
- * (`T-M01-031`), the rates panel of the same surface; and the spreadsheet import (`T-M01-030`),
+ * The catalog: the platform book's publish, and the tenant's market slice, own
+ * SKUs, overrides, rate ledger and labelled releases behind the catalog routes; and the price book,
+ * the rates panel of the same surface; and the spreadsheet import,
  * whose steps run here beside the tables they write.
  */
 @Module({

@@ -12,7 +12,7 @@ export const cardWaits = ({ waits, card }: PanelsStepState, document: StudioDocu
   waits && (card.on === null || document?.roofs.some(({ id }) => id === card.on) === true);
 
 /**
- * What stands open as the Panels step is taken in hand (`T-M05-004`): the card it was left with, a
+ * What stands open as the Panels step is taken in hand: the card it was left with, a
  * finished offer where the design has no panel yet, its question where some panels no longer fit, else
  * nothing.
  */

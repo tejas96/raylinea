@@ -3,7 +3,7 @@ import { FilterChips } from '../FilterBar/FilterChips';
 import { SearchField } from '../SearchField/SearchField';
 import type { MemberListHeadProps } from './MemberCard.types';
 
-/** A team list's held head on the web (`SCR-M01-12`): one line at the table's width, two below it. */
+/** A team list's held head on the web: one line at the table's width, two below it. */
 export function MemberListHead({
   query,
   onFind,

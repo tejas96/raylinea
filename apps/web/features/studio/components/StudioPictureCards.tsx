@@ -12,7 +12,7 @@ import { useTranslate } from '@raylinea/i18n/react';
 import { IconButton, SegmentedControl, ShellGlyph, Slider, useFormat } from '@raylinea/ui';
 
 /**
- * Your picture's top cards (`T-M05-002d`, board 2.1, 4.1, 4.5): one row per number — its word, then
+ * Your picture's top cards: one row per number — its word, then
  * − slider + and its value (ruling 5) — or one choice. × closes; nothing below repeats an act the
  * tools already offer (ruling 4).
  */

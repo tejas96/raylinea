@@ -8,7 +8,7 @@ const skip = skipWithoutHarness(
   'The public price list is UNPROVEN to be served in this run.',
 );
 
-describe.skipIf(skip)('GET /pricing/:marketCode — the public price list (SCR-M12-01)', () => {
+describe.skipIf(skip)('GET /pricing/:marketCode — the public price list', () => {
   let http: Http;
 
   beforeAll(async () => {

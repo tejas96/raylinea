@@ -19,7 +19,7 @@ import {
 } from './support';
 
 /**
- * Customer messages as copy-paste text (`M02-33`, `M02-47`, `M02-48`, T-M02-013): the starter words
+ * Customer messages as copy-paste text: the starter words
  * filled with the lead's facts and handed back to paste; the timeline says a message was copied and
  * never that one was delivered, and a visit is messaged once.
  */

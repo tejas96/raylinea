@@ -17,7 +17,7 @@ import { roofNumberSet } from '../../src/studio/roof-values-set';
 import { box, designOf, FACTS, roofOf, SHED, TERRACE } from './roof-meet-support';
 
 /**
- * What a person chooses on a roof's sheet and a side's (`T-M05-002`, part e): each choice is
+ * What a person chooses on a roof's sheet and a side's: each choice is
  * theirs, a choice that is the studio's own start is not stored, and a side keeps what else it holds.
  */
 const PUNE = 18.5;

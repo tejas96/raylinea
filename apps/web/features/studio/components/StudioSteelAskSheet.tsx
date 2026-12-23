@@ -7,7 +7,7 @@ import { type AskFacts, namedOf, person } from './StudioSteelAskParts';
 import { SteelTapButton } from './StudioSteelTaps';
 
 /**
- * A roof's own numbers where no slab carries the steel (`T-M05-005`, `R02`, `R15`, `E32`): a sheet's
+ * A roof's own numbers where no slab carries the steel: a sheet's
  * purlins and ribs, a seam roof's seams, a tiled roof's rafters. Its card asks them first, and the
  * floor keeps them, so each reads only what was said of the roof and where each number starts.
  */

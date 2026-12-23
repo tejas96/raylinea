@@ -50,10 +50,10 @@ export interface SearchResultsWords<Failure> {
 }
 
 /**
- * **Global Search's results** (`SCR-SHELL-02`, `F6-20`): the groups the one read answered, each
+ * **Global Search's results**: the groups the one read answered, each
  * with its count, its rows and See all where the group is cut and a list takes the query; each
- * row a target that opens its record. A junk lead carries its mark and Reopen, out in its row
- * (`F6-23`). Before anything is typed, while the read is out, when nothing is found and when the
+ * row a target that opens its record. A junk lead carries its mark and Reopen, out in its row.
+ * Before anything is typed, while the read is out, when nothing is found and when the
  * read failed, the same place says so — the web's palette and page and the phone's screen draw
  * this one part.
  */

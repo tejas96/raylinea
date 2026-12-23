@@ -125,7 +125,7 @@
   color: var(--text-secondary);
 }
 
-/* A DESCRIBED SWITCH IS A TITLE OVER ITS DESCRIPTION — `SCR-M01-19`'s section rows. Both lines
+/* A DESCRIBED SWITCH IS A TITLE OVER ITS DESCRIPTION — the section rows. Both lines
    sit inside the <label>, so a click on either throws the switch; the words wrap, because they are
    the caller's and a translation is longer than the English. */
 .hg-switch-words {

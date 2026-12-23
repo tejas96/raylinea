@@ -8,7 +8,7 @@ import { PlanPlans } from './PlanPlans';
 import type { PlanSelectionProps } from './PlanSelection.types';
 
 /**
- * The plans (`SCR-M12-03`). At 375 the regions in the order of attention — `Your plan`, the
+ * The plans. At 375 the regions in the order of attention — `Your plan`, the
  * cycle, the cards with the act at their foot, Enterprise, the source line, `Compare all plans`.
  * At 1536 `Your plan` is three cells in a row, the four plans stand side by side and the full
  * matrix is present one region below (decisions 1, 4, 7).

@@ -22,7 +22,7 @@ import { TermsEditorSheet } from './TermsEditorSheet';
 import { TermsStageSheet } from './TermsStageSheet';
 
 /**
- * The open editor's surfaces and asks on the phone (`SCR-M01-20` m20-c … m20-n9): the sheet, the
+ * The open editor's surfaces and asks on the phone: the sheet, the
  * stage picker chained above it, *Archive {name}?* and *Leave without saving?*. Mounted only while
  * a template is open; which picker or ask is open is `usePaymentTermsScreen`'s, and none outlives
  * its template.

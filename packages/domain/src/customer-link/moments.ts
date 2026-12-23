@@ -6,12 +6,12 @@ import type { CalendarDate } from '../format/holidays';
 import { calendarDayAfter, localDate, localInstant } from '../format/zone';
 
 /**
- * The two moments the link's work turns on, both on the TENANT's clock (`F1-10`) — never the
+ * The two moments the link's work turns on, both on the TENANT's clock — never the
  * customer's — with every instant handed in: this package reads no clock.
  */
 
 /**
- * The moment a customer's named time consents to (`F5-54`): the time itself, or `null` where they
+ * The moment a customer's named time consents to: the time itself, or `null` where they
  * named none or named one already past when they asked — a past time consents to no moment that
  * can still come.
  */
@@ -20,7 +20,7 @@ export function consentedCallTime(namedAt: number | null, requestedAt: number): 
 }
 
 /**
- * When a customer's call request falls due (`F5-54`): at the time they consented to — their own
+ * When a customer's call request falls due: at the time they consented to — their own
  * recorded consent, so it stands even outside the ordinary window — or, with none, at the next
  * lawful moment, which the page then states.
  */
@@ -36,14 +36,14 @@ export function callRequestDueAt(
 /** The hour the evening-before message goes, and the window it must sit in — the pack's, the tenant's narrowing inside it. */
 export interface CrewMessageRules {
   readonly rules: Pick<CallingRulesPack, 'messaging'>;
-  /** The tenant's own narrower window, where it keeps one; never wider than the floor (`F1-17`). */
+  /** The tenant's own narrower window, where it keeps one; never wider than the floor. */
   readonly tenantWindow: CallingWindow | null;
-  /** The tenant's own send hour, where it narrowed the default (`M01-56`). */
+  /** The tenant's own send hour, where it narrowed the default. */
   readonly tenantSendHour: ClockTime | null;
 }
 
 /**
- * When the evening-before crew message is due (`F5-68`, `F1-15`): the day before the installation,
+ * When the evening-before crew message is due: the day before the installation,
  * at the market's send hour on the tenant's clock. A slot outside the window in force goes at the
  * last lawful moment BEFORE it and never after — past the close at that day's close, before the
  * open at the previous day's close, the day carried with it.
@@ -62,7 +62,7 @@ export function crewMessageMoment(
 }
 
 /**
- * Whether the composed crew message is offered now (`T-F5-002`): from its moment until the
+ * Whether the composed crew message is offered now: from its moment until the
  * installation day ends on the tenant's clock. Read at open time, so nothing fires on a timer.
  */
 export function isCrewMessageDue(

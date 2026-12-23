@@ -3,8 +3,8 @@ import type { RolePreset } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 
 /**
- * What each preset can do, in one line (`SCR-M01-07`, shared with `SCR-M01-13` word for word). The
- * EPC Owner's line says *company settings*, never *tenant settings* (`F7-42`).
+ * What each preset can do, in one line (shared with the design word for word). The
+ * EPC Owner's line says *company settings*, never *tenant settings*.
  */
 const PRESET_LINE: Record<RolePreset, { id: string }> = {
   epc_owner: /*i18n*/ {
@@ -44,8 +44,8 @@ export function presetAbility(translate: Translator['t'], preset: RolePreset): T
 }
 
 /**
- * Each preset in a few words, under its name on the Roles reference's tile head (`SCR-M01-14`,
- * F2 §F2.1); the details list carries the whole grant. `PRESET_LINE` is the option row's sentence.
+ * Each preset in a few words, under its name on the Roles reference's tile head;
+ * the details list carries the whole grant. `PRESET_LINE` is the option row's sentence.
  */
 export const PRESET_SUMMARY: Record<RolePreset, { id: string }> = {
   epc_owner: /*i18n*/ { id: 'Everything, always' },

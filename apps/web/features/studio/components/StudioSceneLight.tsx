@@ -70,7 +70,7 @@ function groundSeenOf(
 const SKY_LIGHT = 0.8;
 const SUN_LIGHT = 2.4;
 /**
- * The sun's light from where the sun stands (`T-M05-002`, S2.3): warm and long when low, white when
+ * The sun's light from where the sun stands (S2.3): warm and long when low, white when
  * high, its shadows fading out as it comes down to the horizon, a warm glow once it sets; the sky's fill never lets the scene go black. Its
  * shadow map is as sharp as the view's detail allows; a new size is a new light, as three.js keeps
  * a map once made.

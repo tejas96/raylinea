@@ -15,7 +15,7 @@ import {
 } from './home-origin';
 
 /**
- * The owner dashboard (`SCR-M13-01`) through the real client: read only on its home; what needs
+ * The owner dashboard through the real client: read only on its home; what needs
  * you in its fixed order with nothing waiting left out; win rate on closed deals; the inline
  * target set for the read's own month.
  */

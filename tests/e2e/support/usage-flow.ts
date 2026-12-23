@@ -5,7 +5,7 @@ import {
   usageViewWords,
 } from '@raylinea/i18n';
 
-/** The usage screen's words (`SCR-M12-04`): its cards, the meters a fresh trial shows and a ledger's. */
+/** The usage screen's words: its cards, the meters a fresh trial shows and a ledger's. */
 export function usageWords(
   t: Awaited<ReturnType<typeof createTranslator>>,
 ): Record<string, string> {

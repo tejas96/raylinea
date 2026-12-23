@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { defineWorkflow, type WorkflowResult } from './registry';
 
 /**
- * One usage event, carried from the outbox to the ledger (`M12-18`, `M12-32`). A producer writes
+ * One usage event, carried from the outbox to the ledger. A producer writes
  * the outbox row in its own transaction, so the act and its handoff commit together; the ledger
  * row is written by this workflow's step afterwards, so a failing meter write never fails or
  * delays the act it records — Temporal retries the step and the outbox sweep restarts a run that
@@ -47,7 +47,7 @@ export interface UsageRecordActivities {
 }
 
 /**
- * The nightly storage gauge (`M12-33`, `BM-20`): a Temporal Schedule runs this once a day, and its
+ * The nightly storage gauge: a Temporal Schedule runs this once a day, and its
  * step weighs every company's stored files, one page of companies at a time, into
  * `storage_gauge_snapshot`. A gauge is a reading, never a counter, so a second run on the same day
  * writes nothing.

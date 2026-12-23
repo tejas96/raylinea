@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { defineWorkflow, type WorkflowResult } from './registry';
 
 /**
- * The team invite's text (`M01-12`): started from the outbox event the send commits with, so a
+ * The team invite's text: started from the outbox event the send commits with, so a
  * text leaves only for an invite the store holds. Its id is the INVITATION's, not the event's, so
  * however often the event is dispatched an invite gets one run.
  *

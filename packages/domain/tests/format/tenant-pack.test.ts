@@ -4,8 +4,8 @@ import { IN_FORMATS } from '../../src/format/pack';
 import { packOnTenantTime } from '../../src/format/tenant-pack';
 
 /**
- * `F3-22` — a user-facing date renders on the TENANT's timezone. The pack ships the market's
- * default (`F1-10`), and a tenant that sets its own must be read by, not merely stored.
+ * A user-facing date renders on the TENANT's timezone. The pack ships the market's
+ * default, and a tenant that sets its own must be read by, not merely stored.
  *
  * The failure this catches is silent by construction: every date still renders, in the right
  * style, off by one day for exactly the tenants who set a zone of their own.

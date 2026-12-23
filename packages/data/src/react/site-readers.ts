@@ -72,7 +72,7 @@ export const readRoofsInPlace: SiteRoofReader = async (input) =>
 
 type RoofShape = Pick<Roof, 'id' | 'corners'>;
 
-/** Where the scan sees each drawn building (`T-M05-002g`): its shift, and its roofs' reads there. */
+/** Where the scan sees each drawn building: its shift, and its roofs' reads there. */
 export type SiteFitReader = (input: {
   readonly areas: SiteDataWire['areas'];
   readonly buildings: SiteDataWire['buildings'];
@@ -94,7 +94,7 @@ export interface DrawnOnPiece {
 }
 
 /**
- * The studio's own line-up of the height map (`T-M05-002g`, step 1): the straight-down picture
+ * The studio's own line-up of the height map: the straight-down picture
  * matched to the picture the roofs were drawn on. It decodes pictures, which a host with no worker
  * cannot: there it answers `null`, and the map stays where the data laid it.
  */
@@ -105,13 +105,13 @@ export type SiteLineUpReader = (input: {
   readonly scale: number;
 }) => Promise<SiteLineUp | null>;
 
-/** LiDAR's scan as one mesh from the site's grids (`T-M05-002g`); `null` where it was not built. */
+/** LiDAR's scan as one mesh from the site's grids; `null` where it was not built. */
 export type SiteScanReader = (
   layers: readonly { readonly grid: HeightGrid; readonly skip: GroundSpan | null }[],
 ) => Promise<LidarMesh | null>;
 
 /**
- * Sunlight on the street (`T-M05-002`, S2.6): a band of the street's rows on the one shade model,
+ * Sunlight on the street (S2.6): a band of the street's rows on the one shade model,
  * the roofs' own ask with the street's box and the band. `drawn` numbers the drawn roofs the model
  * is built over, so a worker builds it once for every band; `null` where the ask was passed by.
  */
@@ -126,7 +126,7 @@ export type SiteStreetReader = (
   },
 ) => Promise<StreetSunlightBand | null>;
 
-/** What an ask of the panel maths reads of the site and the design (`T-M05-004`). */
+/** What an ask of the panel maths reads of the site and the design. */
 export interface PanelAsk {
   readonly areas: SiteDataWire['areas'];
   readonly buildings: SiteDataWire['buildings'];
@@ -168,7 +168,7 @@ export interface MakerFailed {
 export const MAKER_FAILED: MakerFailed = { failed: true };
 
 /**
- * The steel of the rows (`T-M05-005`), off the page's thread: every bar and small part as typed
+ * The steel of the rows, off the page's thread: every bar and small part as typed
  * arrays handed over, never copied; the weight on each foot, the checker's marks and, when every row
  * is asked, the cut plan and the parts list. An ask of the rows in sight goes ahead of an ask of every
  * row that still waits. `null` where a newer ask of its scope passed it by; `MAKER_FAILED` where the
@@ -177,7 +177,7 @@ export const MAKER_FAILED: MakerFailed = { failed: true };
 export type SiteSteelReader = (input: SteelAsk) => Promise<SteelAnswer | MakerFailed | null>;
 
 /**
- * The walkways worth offering on the design's roofs (`T-M05-005`), with what each brings in reach,
+ * The walkways worth offering on the design's roofs, with what each brings in reach,
  * off the page's thread: on a site of thousands of panels their lanes and reach take long. `null` where
  * a newer ask passed it by; `MAKER_FAILED` where its maths failed. It never rejects.
  */
@@ -191,7 +191,7 @@ export interface WiringRead<Want extends WiringWant> extends Omit<PanelAsk, 'wis
 }
 
 /**
- * The wiring (`T-M05-006`), off the page's thread: the offer, a new share over other inverters, the ways
+ * The wiring, off the page's thread: the offer, a new share over other inverters, the ways
  * of the cables, the sun on the walls. One ground is made ready once for all of a design's asks. `null`
  * where a newer ask of its kind, or one of another design, passed it by; `MAKER_FAILED` where its maths
  * failed. It never rejects.

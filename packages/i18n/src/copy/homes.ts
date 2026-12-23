@@ -2,10 +2,10 @@ import type { RolePreset, TranslatedText } from '@raylinea/contracts';
 import type { Translator } from '../runtime';
 
 /**
- * The title of each preset's home (`M13-09`, the twelve of §M13.5), spelled as the register
+ * The title of each preset's home (twelve), spelled as ruled
  * names the screen — the words the success dwell says ("Taking you to My Day") and the shell's
  * switcher lists. Authored ONCE here so no screen types a second spelling; the Sales Manager's
- * home is the owner dashboard team-scoped (`M13-30`), so it carries that screen's name.
+ * home is the owner dashboard team-scoped, so it carries that screen's name.
  */
 const HOME_TITLE: Record<RolePreset, { id: string }> = {
   epc_owner: /*i18n*/ { id: 'Owner Dashboard' },

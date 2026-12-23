@@ -10,7 +10,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { JoseGoogleIdentity } from '../../src/modules/auth/internal/google-identity.jose';
 
 /**
- * The real Google check (`M01-02`) against a key set this test signs with, so every refusal is
+ * The real Google check against a key set this test signs with, so every refusal is
  * proven without the network: the signature, the issuer, the audience, the expiry, the nonce —
  * and a key set that cannot be fetched reads `unavailable`, never `refused`.
  */

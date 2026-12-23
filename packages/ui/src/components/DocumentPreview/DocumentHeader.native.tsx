@@ -18,7 +18,7 @@ const FADE = {
 const LOGO_MAX_RATIO = 3;
 
 /**
- * The tax number as printed: its label in the document's face, the number in mono (`F7-09`).
+ * The tax number as printed: its label in the document's face, the number in mono.
  * The number is a nested run of the line it sits in, so it keeps that line's size and colour.
  */
 function TaxNumber({ doc, line }: { doc: ResolvedDocument; line: TextStyle[] }) {
@@ -150,7 +150,7 @@ export function DocumentCover({ doc }: { doc: ResolvedDocument }) {
   );
 }
 
-/** The line that runs along the bottom of every page (`M01-50`); its figures in mono (`F7-09`). */
+/** The line that runs along the bottom of every page; its figures in mono. */
 export function DocumentFooter({ doc }: { doc: ResolvedDocument }) {
   const footerNote = doc.letterhead?.footerNote === '' ? undefined : doc.letterhead?.footerNote;
   const line: TextStyle[] = [docStyles.footerText];

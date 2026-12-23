@@ -47,7 +47,7 @@ export const designSubjectSchema = z.object({
    */
   siteRoof: extensibleEnum(SITE_ROOF_HINTS).nullable().optional(),
   /*
-   * What the host knows of how many panels the site needs (`T-M05-004`). Each is absent where the
+   * What the host knows of how many panels the site needs. Each is absent where the
    * host does not know it, and from an api of before the Panels step. The studio computes no money.
    */
   /**

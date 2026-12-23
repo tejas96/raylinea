@@ -20,7 +20,7 @@ import type {
   SheetPhase,
 } from './ProposalPartSheets.types';
 
-/** One of a part's print facts as the field that types it (`M06-29`). */
+/** One of a part's print facts as the field that types it. */
 export type PartFactField =
   | { readonly kind: 'number'; readonly key: string; readonly props: NumberFieldProps }
   | { readonly kind: 'choice'; readonly key: string; readonly props: SelectProps }
@@ -133,7 +133,7 @@ export function partDescriptionField(
   };
 }
 
-/** One timeline step's three fields (`M06-12`, `T-M06-008`), and the phase *Done* hands back. */
+/** One timeline step's three fields, and the phase *Done* hands back. */
 export function phaseFields(
   phase: SheetPhase,
   words: PhaseSheetWords,

@@ -4,7 +4,7 @@ import type { GroundPoint } from '../../src/studio/ground';
 import { sunTakenMostOf, sunTakenOf } from '../../src/studio/objects-best-spot';
 
 /**
- * The Sun label's share (`T-M05-003`, frames 14 and 15): the most of any one roof's yearly sun a
+ * The Sun label's share (frames 14 and 15): the most of any one roof's yearly sun a
  * thing takes — a thing on its roof (on a slope too), a tree on the ground beside it, a find —
  * where only the part of it above another roof's top can shade that roof, and a hole is no roof.
  */

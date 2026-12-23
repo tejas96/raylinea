@@ -49,11 +49,11 @@ export function useExplainer({
     }
     if (dropped > 0) {
       console.warn(
-        `Explainer: ${dropped} page(s) past the third were dropped. That content belongs on the screen, in an Accordion, or on its own help surface (F7-46).`,
+        `Explainer: ${dropped} page(s) past the third were dropped. That content belongs on the screen, in an Accordion, or on its own help surface.`,
       );
     }
     if (report !== '') {
-      console.warn(`Explainer: never opened behind a tap (F8-07, F7-35, MS10-19): ${report}.`);
+      console.warn(`Explainer: never opened behind a tap: ${report}.`);
     }
   }, [total, unworded, dropped, report]);
 

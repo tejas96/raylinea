@@ -2,7 +2,7 @@ import type { GroundPoint } from './ground';
 import type { RoofSkin } from './roof-look-kinds';
 
 /**
- * The model of a design's roofs as the 3D scene draws it (`T-M05-002`, part e): plain solids and
+ * The model of a design's roofs as the 3D scene draws it: plain solids and
  * surfaces in metres, every height counted from the ground, so a roof standing on another stands
  * on that roof's top and nothing is stretched. The studio's kernel builds it (`roof-scene-build.ts`);
  * a screen only turns it into triangles.
@@ -43,7 +43,7 @@ export interface ScenePrism {
   readonly rise?: readonly number[];
   /**
    * How much of the sun it stops, 0 to 1: a thing's shade shape that lets some through — a tree's
-   * crown (`T-M05-003`). Absent, all of it.
+   * crown. Absent, all of it.
    */
   readonly opacity?: number;
 }
@@ -98,7 +98,7 @@ export interface RoofScene {
 export const NO_ROOF_SCENE: RoofScene = { prisms: [], faces: [], walls: [], levels: [], skins: [] };
 
 /**
- * What a tap on the 3D model lands on (`T-M05-002`, part e, board 5.2, 5.3, 6.3): the nearest
+ * What a tap on the 3D model lands on: the nearest
  * thing the tap's line of sight meets — a roof's top, a sloped face, a side (its wall, or its edge
  * where it has none) or a ridge. A side is met within `reachM` of its edge, so a finger finds a
  * thin wall; a ridge within `reachM` of its line.

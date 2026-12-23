@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { type LidarGapFacts, lidarGapOf } from '../../src/studio/lidar-gap';
 
 /**
- * A drawn roof's height against the scan (`T-M05-002`, the LiDAR board, frame 11; L7): one rule for
+ * A drawn roof's height against the scan (the LiDAR board, frame 11; L7): one rule for
  * Compare's pin and the roof's sheet. A tick where the app's own rule says it is not off; the gap
  * with its sign where it is; nothing to say where the read is unclear, the scan has no roof there,
  * the roof slopes, or the scan's reads are not in.

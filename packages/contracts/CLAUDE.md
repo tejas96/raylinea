@@ -47,8 +47,6 @@ openapi/openapi.json        emitted, committed, checked by `pnpm check:openapi` 
   national-number grouping and length) belongs to `pack.formats`; and a WIRE fact no screen ever
   sees belongs HERE, because contracts is the wire truth and domain is business truth.
 - Pagination is offset + `totalCount`; a cursor-based route is a decision the plan records.
-- Before a module's first contract, read its row in `docs/engineering/forward-compat.md`
-  (reference).
 
 ## Done means
 

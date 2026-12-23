@@ -10,10 +10,10 @@ import { stripAlone, sunToolShown } from './focus-strip';
 export type { FocusFacts, FocusParts } from './focus-parts';
 
 /**
- * Focus mode (`T-M05-002`, part b): while a person does one job — draws, drags, sets a length or
+ * Focus mode: while a person does one job — draws, drags, sets a length or
  * has a roof's sheet open — every part of the studio that job does not use steps aside, and comes
  * back when the job ends. In the top view the picture never hides: a job keeps its thumb. The 3D
- * view's head keeps only the save mark and the compass, and LiDAR (`T-M05-002g`) keeps only what
+ * view's head keeps only the save mark and the compass, and LiDAR keeps only what
  * it needs. The screen fades each part in and out; this file alone decides which.
  */
 
@@ -104,7 +104,7 @@ const IN_A_JOB: Record<
     layers: 'hidden',
     zoom: 'hidden',
     otherHandles: 'hidden',
-    // The bar's status line stays on every screen: a refused step says why there (`T-M05-002`).
+    // The bar's status line stays on every screen: a refused step says why there.
     bottomBar: 'status',
   },
   // Type the size (part c): the card holds the numbers and their refusal; the foot is the slim pill
@@ -124,7 +124,7 @@ const IN_A_JOB: Record<
     bottomBar: 'drawing',
   },
   ...LINE_UP_JOBS,
-  // Your picture's card (`T-M05-002d`, board 2.1, 4.1): the card is the job — its picture shows,
+  // Your picture's card: the card is the job — its picture shows,
   // the picture steps down to its thumb, the foot is the slim pill; Undo and the pencil stay.
   picture: {
     stepSwitcher: 'mark',
@@ -135,8 +135,8 @@ const IN_A_JOB: Record<
 };
 
 /**
- * The 3D view holds no handle and no length label (`T-M05-002`, part a); its head keeps the save
- * mark and the compass alone — the steps and the picture are the top view's (`T-M05-002g`).
+ * The 3D view holds no handle and no length label; its head keeps the save
+ * mark and the compass alone — the steps and the picture are the top view's.
  */
 const IN_3D: Partial<FocusParts> = {
   stepSwitcher: 'mark',
@@ -147,7 +147,7 @@ const IN_3D: Partial<FocusParts> = {
 };
 
 /**
- * LiDAR on (`T-M05-002g`, board frame 5): only what LiDAR needs — Undo and Redo once something
+ * LiDAR on (board frame 5): only what LiDAR needs — Undo and Redo once something
  * changed; Sun; the compass; Zoom in and Zoom out, the one way to zoom that needs no wheel and no
  * second finger. Neither the 2D switch nor the LiDAR button: LiDAR's own × leaves it. No save mark
  * unless saving needs the person, no Roofs, no View; its own head and foot.

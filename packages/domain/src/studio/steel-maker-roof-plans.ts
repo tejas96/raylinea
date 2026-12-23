@@ -4,7 +4,7 @@ import { kitBlocksOf } from './steel-maker-inroof';
 import { type PergolaPlan, pergolasOf } from './steel-maker-pergola';
 
 /**
- * What spans rows, planned once before each table is made (`T-M05-005`): the pergolas the rows of
+ * What spans rows, planned once before each table is made: the pergolas the rows of
  * pergola frames make together, each roof's cable frame of each maker — its lines spread apart and its
  * anchors shared out — and the blocks in-roof tables make on each side. Planned over every table of
  * the roofs, so a table asked alone (the rows in sight) is laid as it is among all of them. Each plan

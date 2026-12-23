@@ -40,7 +40,7 @@ function Rise({
 }
 
 /**
- * The owner dashboard on the web (`SCR-M13-01`, sample B · Focus): what needs you now as the hero —
+ * The owner dashboard on the web (sample B · Focus): what needs you now as the hero —
  * one item at a time, or the row of them where the room is wide — then cash, won against the
  * target beside the forecast's honest gap, the pipeline by stage and why deals were lost.
  */

@@ -134,7 +134,7 @@ export function proposalPerformanceStepWords(t: T, facts: PerformanceStepFacts) 
     monthsValue: t(PERFORMANCE.monthsValue),
     monthNames: facts.monthNames.map((name) => shownAsSent(name)),
     monthField: (month: TranslatedText) => t(PERFORMANCE.monthField, { month }),
-    /** The note a changed size raises over the person's own month figures (`T-M06-033`). */
+    /** The note a changed size raises over the person's own month figures. */
     capacityChanged: {
       title:
         facts.sizeText === null

@@ -11,7 +11,7 @@ import type { PanelSetup } from './panels';
 import type { RoofMaterial } from './roof-material';
 
 /**
- * The card that offers a layout (`T-M05-004`, S1, S9 to S18): how many panels it shows, the points on
+ * The card that offers a layout: how many panels it shows, the points on
  * its slider a person cares about, and the lines it says, the most serious first.
  */
 

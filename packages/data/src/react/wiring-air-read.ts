@@ -1,7 +1,7 @@
 import type { SiteWeatherWire, WeatherFact } from '@raylinea/contracts';
 import { type HeightStep, type WiringAir, wiringAirOf } from '@raylinea/domain';
 
-/** The coldest dawn and the hottest day of the site, as far as they are known (`T-M05-006`). */
+/** The coldest dawn and the hottest day of the site, as far as they are known. */
 export type WiringAirRead =
   | { readonly kind: 'known'; readonly air: WiringAir }
   | { readonly kind: 'coming' }

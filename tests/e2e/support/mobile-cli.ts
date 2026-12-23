@@ -120,7 +120,7 @@ if (command === 'words') {
     REVIEW_CHANGE: PLAN_SELECTION.reviewChange,
     WHAT_CHANGES: PLAN_SELECTION.whatChanges,
     PLAN_PRO: tierName('pro'),
-    /** `SCR-M02-01`: the Leads list's *Add lead* and quick add's four fields, Save and its answers. */
+    /** The Leads list's *Add lead* and quick add's four fields, Save and its answers. */
     ADD_LEAD: verbLabel(t.t, 'add_lead'),
     NEW_LEAD: QUICK_ADD.title,
     QUICK_ADD_PHONE: QUICK_ADD.phone,
@@ -130,13 +130,13 @@ if (command === 'words') {
     SAVE_LEAD: QUICK_ADD.save,
     NEW_NUMBER: QUICK_ADD.newNumber,
     LEAD_SAVED: QUICK_ADD.saved,
-    /** `SCR-M02-02`: the inbox's title, a face's spoken name, junk and the teaching inbox. */
+    /** The inbox's title, a face's spoken name, junk and the teaching inbox. */
     INBOX_TITLE: inbox.title,
     GIVE_TO_PREFIX: inbox.dock.giveTo('', 0, 0).split(':')[0]?.trim() ?? '',
     JUNK_THIS_LEAD: inbox.deck.junkThis,
     INBOX_TEACHING: inbox.teaching.title,
     NO_NAME_YET: inbox.deck.noName,
-    /** `SCR-SHELL-02`: the hint, an unnamed lead's row, nothing found, and Cancel. */
+    /** The hint, an unnamed lead's row, nothing found, and Cancel. */
     SEARCH_IDLE: search.idle.title,
     OPEN_THIS_LEAD: search.open('lead', null),
     SEARCH_NONE_BODY: search.none('').body,
@@ -149,7 +149,7 @@ if (command === 'words') {
     ...paymentsFlowWords(t),
     ...ownerDashboardFlowWords(t),
     ...usageWords(t),
-    /** `SCR-SHELL-06`: a fresh trial's quiet count, the day it starts. */
+    /** A fresh trial's quiet count, the day it starts. */
     TRIAL_CHIP: billingStripWords(t.t).trialDaysLeft(14),
     ...proposalFlowWords(t),
     ...studioFlowWords(t),
@@ -200,10 +200,9 @@ async function companyFor(national: string, phoneE164: string): Promise<void> {
   const won = await leadFor(owned, actor.userId, { name: `Won ${national}`, city: 'Pune' });
   const projectId = await projectFor(owned, won.leadId, actor.userId);
   /* A proposal draft on the first lead, started as the start sheet sends it for a home lead: the
-     proposals flows open it (`SCR-M06-16`…`SCR-M06-20`). */
+     proposals flows open it. */
   const proposalId = await draftFor(owned, lead.leadId);
-  /* An empty design on the first lead, as *Create design* sends it: the studio flows open it
-     (`SCR-M05-01`, `SCR-M05-02`). */
+  /* An empty design on the first lead, as *Create design* sends it: the studio flows open it. */
   const designId = await designFor(owned, lead.leadId);
   process.stdout.write(
     `${lead.leadId} ${lead.customerId} ${family.customerId} ${projectId} ${proposalId} ${designId}\n`,
@@ -215,8 +214,8 @@ async function companyFor(national: string, phoneE164: string): Promise<void> {
 }
 
 /**
- * One lead for the Lead Detail, Customer Merge or projects flows (`SCR-M02-04`, `SCR-M02-06`,
- * `SCR-M08-01`), captured as quick add does and given to the owner at once, so it waits in no inbox
+ * One lead for the Lead Detail, Customer Merge or projects flows,
+ * captured as quick add does and given to the owner at once, so it waits in no inbox
  * and the inbox flow still meets only the lead it captured.
  */
 async function leadFor(
@@ -239,14 +238,14 @@ async function leadFor(
   return { leadId: lead.id, customerId: customer.id };
 }
 
-/** The lead's proposal draft (`M06-05`), in Quick mode; answers the proposal's id. */
+/** The lead's proposal draft, in Quick mode; answers the proposal's id. */
 async function draftFor(cookie: string, leadId: string): Promise<string> {
   const key = { [IDEMPOTENCY_KEY_HEADER]: randomUUID() };
   const started = await call(`/leads/${leadId}/proposals`, startProposalBody(true), cookie, key);
   return ((await started.json()) as { id: string }).id;
 }
 
-/** The lead's first design (`T-M05-001`), empty, on a lead that holds its site; answers the design's id. */
+/** The lead's first design, empty, on a lead that holds its site; answers the design's id. */
 async function designFor(cookie: string, leadId: string): Promise<string> {
   // The lead holds its address, state, phase and load first: Site details opens with them filled.
   await call(`/leads/${leadId}`, leadSiteBody(), cookie, {}, 'PATCH');
@@ -257,7 +256,7 @@ async function designFor(cookie: string, leadId: string): Promise<string> {
 }
 
 /**
- * *Mark won* on that lead (`M07-62`), as the lead page's sheet sends it: the owner — the company's
+ * *Mark won* on that lead, as the lead page's sheet sends it: the owner — the company's
  * one project manager — a final value and an install date a month ahead. Answers the project's id.
  */
 async function projectFor(cookie: string, leadId: string, ownerId: string): Promise<string> {
@@ -298,7 +297,7 @@ async function call(
 }
 
 /**
- * The Leads list's words (`SCR-M02-03`): the summary's open figure and its dormant one as a screen
+ * The Leads list's words: the summary's open figure and its dormant one as a screen
  * reader names it, the search's hint, no match and its way back.
  */
 function leadsListFlowWords(

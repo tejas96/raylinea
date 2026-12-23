@@ -15,7 +15,7 @@ import {
 } from './home-origin';
 
 /**
- * My Day (`SCR-M07-01`) through the real client: read only on a home that holds it; the next one
+ * My Day through the real client: read only on a home that holds it; the next one
  * up in the hero and out of its band; each band its first few until *Show more*; a tick, a move
  * and an answered call land as writes the contract accepts, each with *Undo* where it has one.
  */

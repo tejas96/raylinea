@@ -27,7 +27,7 @@ export interface StageMeterWords {
 export type StageMeterForm = 'card' | 'band';
 
 /**
- * **The pipeline by stage** (`SCR-M02-03`, `M02-41`): the shape of the open funnel at a glance, each
+ * **The pipeline by stage**: the shape of the open funnel at a glance, each
  * stage's count a button that filters the list to it — pressed again, it lets go. The chosen stage
  * is the accent wash; the bar is a picture of the counts beside it, never their only carrier.
  */

@@ -26,7 +26,7 @@ function subscribe(onChange: () => void): () => void {
 }
 
 /**
- * Whether the person asked for reduced motion (`F7-51` floor 3): read once here for every
+ * Whether the person asked for reduced motion: read once here for every
  * component, never by its own `AccessibilityInfo` call. With it on a motion shows its end state.
  */
 export function useReducedMotion(): boolean {

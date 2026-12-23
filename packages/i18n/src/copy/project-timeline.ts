@@ -4,7 +4,7 @@ import type { MessageRef, Translator } from '../runtime';
 import { shownAsSent } from './assembled';
 
 /**
- * A project's entries in the one stream its lead shows (`M08-17`): every stage, party, reason, row
+ * A project's entries in the one stream its lead shows: every stage, party, reason, row
  * and step is the market pack's word in the reader's language (`formats.word`).
  */
 type T = Translator['t'];
@@ -62,7 +62,7 @@ const CHANGED: Readonly<Record<string, MessageRef>> = {
   file_shown: PROJECT_ENTRY.fileShownChanged,
 };
 
-/** The installation day's facts, each told as itself (`F5-68`). */
+/** The installation day's facts, each told as itself. */
 const CHANGED_FACT: Readonly<Record<ProjectChangedFact, MessageRef>> = {
   install_start: PROJECT_ENTRY.installStartChanged,
   days_on_site: PROJECT_ENTRY.daysOnSiteChanged,

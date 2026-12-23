@@ -19,7 +19,7 @@ import { expectTouchFloor } from '../support/touch-target';
 import { BlockAsDrawn } from './ProposalDocument.story';
 
 /**
- * The proposal's blocks (`M06-50`: one renderer): each drawn once and read three ways — `app` to
+ * The proposal's blocks (one renderer): each drawn once and read three ways — `app` to
  * the person building, `paper` and `link` to the customer. A block prints the figures it is handed
  * with their honesty beside them, and draws nothing for a fact it was not given.
  */
@@ -241,7 +241,7 @@ test('bank details that are saved and not printed say so to the person building 
   ).toBeVisible();
 });
 
-test('the track record carried onto a proposal states its power figure’s tier, and no count’s (F8-01)', async ({
+test('the track record carried onto a proposal states its power figure’s tier, and no count’s', async ({
   mount,
 }) => {
   const record = await mount(<BlockAsDrawn block="record" mode="paper" />);

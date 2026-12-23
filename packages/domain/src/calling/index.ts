@@ -1,9 +1,9 @@
 /**
- * `pack.calling-rules` (`F1-15`–`F1-17`) and the rules that read it: whether a market may dial
+ * `pack.calling-rules` and the rules that read it: whether a market may dial
  * outbound at all, what a tenant may narrow a floor to, and when a scheduled message goes. The
- * India instance is `IN_CALLING_RULES` (`F1-36`, `F1-39`, `F1-62`).
+ * India instance is `IN_CALLING_RULES`.
  *
- * The compliance gate itself is `M07`'s and is not here. This package supplies what it enforces.
+ * The compliance gate itself is sales' and is not here. This package supplies what it enforces.
  */
 export type { BillingNoticeText, BillingNoticeTexts } from './billing-notice-texts';
 export { IN_BILLING_NOTICE_TEXTS } from './billing-notice-texts';

@@ -1,5 +1,5 @@
 /**
- * The room on a screen that marks are laid in (`T-M05-005`): boxes in CSS pixels on a grid of cells, so
+ * The room on a screen that marks are laid in: boxes in CSS pixels on a grid of cells, so
  * a box is tested only against its neighbours. The size marks on the steel (`marks-placed.ts`) and the
  * roof labels (`label-layout.ts`) lay theirs in it.
  */

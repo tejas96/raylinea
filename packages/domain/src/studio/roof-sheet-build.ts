@@ -27,8 +27,8 @@ import { wallWaitsOn } from './roof-wall-check';
 import type { RoofsWorked } from './roof-worked';
 
 /**
- * A roof's sheet and a side's sheet from the design and what the kernel worked out of it
- * (`T-M05-002`, part e, board section 6). Each row holds what the sheet shows; a row the roof has
+ * A roof's sheet and a side's sheet from the design and what the kernel worked out of it.
+ * Each row holds what the sheet shows; a row the roof has
  * no use for is `null`, so the sheet never shows a value that means nothing here.
  */
 

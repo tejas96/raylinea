@@ -51,7 +51,7 @@ export class FileRepository {
 
   /**
    * The pending row, keyed where the bytes will go. A declare retried with its key answers the
-   * row the first send made (`F4-07`), under the key's lock so two sends never both insert.
+   * row the first send made, under the key's lock so two sends never both insert.
    */
   async declare(
     tenantId: string,
@@ -84,7 +84,7 @@ export class FileRepository {
     });
   }
 
-  /** Whether a declaration with this key was already made — a retry, which no gate refuses (`F4-07`). */
+  /** Whether a declaration with this key was already made — a retry, which no gate refuses. */
   async declaredWithKey(tenantId: string, key: CreationKey): Promise<boolean> {
     const earlier = await this.db.withTenantTransaction(tenantId, (tx) =>
       madeWithKey(tx, tenantId, key),

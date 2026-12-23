@@ -8,9 +8,9 @@ import { partFactsOf } from './projects.money.repository';
 import { projectScopeWhere } from './projects.scope.repository';
 
 /**
- * Each project's money at a glance (`M11-43`, `M11-53`) — the board's money reason and the
+ * Each project's money at a glance — the board's money reason and the
  * project's Money card — for the projects whose money the reader may see; a project they reach
- * only as crew is absent (`M11-56`). A project with no schedule reads all zero (`M11-15`).
+ * only as crew is absent. A project with no schedule reads all zero.
  */
 export async function moneyGlancesOf(
   tx: DbTransaction,

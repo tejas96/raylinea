@@ -10,7 +10,7 @@ import type { SourceId } from './wiring-ids';
 import { isSmall, unitsOf } from './wiring-lines';
 
 /**
- * How the things of 1 phase share a 3-phase meter (`T-M05-006`): the inverters, the lines of small ones and a
+ * How the things of 1 phase share a 3-phase meter: the inverters, the lines of small ones and a
  * battery on the grid's side. Each new one goes on the phase that carries the least.
  */
 

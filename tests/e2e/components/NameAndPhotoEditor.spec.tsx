@@ -10,7 +10,7 @@ import { expectTouchFloor } from '../support/touch-target';
 import { NameAndPhotoEditorAsHeld } from './NameAndPhotoEditor.story';
 
 /**
- * Profile & preferences' *Edit name* editor (`SCR-M01-11`, the `edit-*` frames): a sheet at 375,
+ * Profile & preferences' *Edit name* editor (the `edit-*` frames): a sheet at 375,
  * the 480 right panel with its close at 1536; the name field, then the photo group; one act. Each
  * frame's picture is saved beside the suite's results for the board comparison.
  */

@@ -35,7 +35,7 @@ import { CustomerProjectsRegistry } from './customer-link.projects.repository';
 import type { PresentedToken } from './customer-link.token.admin.repository';
 import { isCompanyMember, type LinkVisit, visitOf } from './customer-link.visit.repository';
 
-/** The one moment more than the link is recorded: the accepting session's own facts (`F5-46`). */
+/** The one moment more than the link is recorded: the accepting session's own facts. */
 export interface AcceptingSession {
   readonly networkAddress: string;
   readonly userAgent: string;
@@ -69,7 +69,7 @@ const ANSWER_NOTICE = {
 } as const;
 
 /**
- * What the customer does to a proposal on their link (`F5-27`, `F5-43`, `F5-46`): opens it, reads
+ * What the customer does to a proposal on their link: opens it, reads
  * it, answers it. Each act is one transaction of the link's own company: the lead is held first,
  * the link and the deal are read after the lock, a refusal writes nothing, and what stands is
  * written with its audit entry, its timeline entry, the task it raises and the notice it sends.
@@ -90,9 +90,9 @@ export class CustomerLinkActsRepository {
   }
 
   /**
-   * One open (`F5-27`, `F5-29`): the link, the moment and a device class — nothing of the reader.
+   * One open: the link, the moment and a device class — nothing of the reader.
    * The first open of the version the link serves stamps the proposal, joins the timeline and
-   * tells the lead's holder (`M06-54`). A link that does not serve records nothing.
+   * tells the lead's holder. A link that does not serve records nothing.
    */
   opened(
     token: PresentedToken,
@@ -126,7 +126,7 @@ export class CustomerLinkActsRepository {
     );
   }
 
-  /** How long a section was on screen (`F5-28`) — the product's own evidence, on a serving proposal page only. */
+  /** How long a section was on screen — the product's own evidence, on a serving proposal page only. */
   viewed(token: PresentedToken, section: LinkSection, seconds: number, now: number): Promise<void> {
     return this.db.withTenantTransaction(token.tenantId, async (tx) => {
       const visit = await visitOf(tx, token, this.projects, now);
@@ -145,7 +145,7 @@ export class CustomerLinkActsRepository {
   }
 
   /**
-   * Accept, a change asked, or a decline (`F5-43`, `F5-47`, `M06-45`): one answer per version,
+   * Accept, a change asked, or a decline: one answer per version,
    * re-checked on the server against the version the link serves now. Only this writes an
    * acceptance; nothing here creates a project or marks a lead lost.
    */
@@ -225,7 +225,7 @@ async function writeAnswer(
     words: ask.answer === 'accept' ? null : ask.words,
   });
   if (ask.answer === 'accept') {
-    // Written once, at this moment (`F5-46`): nothing of the session is kept while a customer only reads.
+    // Written once, at this moment: nothing of the session is kept while a customer only reads.
     await tx.insert(acceptanceRecord).values({
       tenantId: visit.tenantId,
       linkId: visit.linkId,
@@ -248,7 +248,7 @@ async function writeAnswer(
   });
 }
 
-/** The timeline entry of an answer, with the customer's words where they wrote some (`F5-53`). */
+/** The timeline entry of an answer, with the customer's words where they wrote some. */
 function answerEntry(visit: LinkVisit, ask: AnswerAsk) {
   const on = { ...versionOf(visit), ...viaOf(visit) };
   if (ask.answer === 'accept') return { kind: 'proposal_accepted' as const, body: on };
@@ -262,7 +262,7 @@ function answerEntry(visit: LinkVisit, ask: AnswerAsk) {
 }
 
 /**
- * The tasks an answer moves (`M06-55`, `T-F5-008`): the open proposal follow-up closes — nobody
+ * The tasks an answer moves: the open proposal follow-up closes — nobody
  * chases a customer who answered — and an Accept or a Decline raises the next act, due the same
  * day, on the person the page names. The Confirm won task carries the link's name and its contact,
  * so the confirming call checks it was the right person.

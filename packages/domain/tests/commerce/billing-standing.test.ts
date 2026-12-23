@@ -21,7 +21,7 @@ function row(overrides: Partial<StandingRow>): StandingRow {
 
 const TRIAL = { tier: null, cycle: null, paidPeriodEnd: null, trialEndsAt: day(14) } as const;
 
-describe('billingStandingOf — where a subscription stands, with no amount (M12-56)', () => {
+describe('billingStandingOf — where a subscription stands, with no amount', () => {
   it.each([
     {
       name: 'a trial running',

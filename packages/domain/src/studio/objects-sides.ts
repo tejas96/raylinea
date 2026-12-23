@@ -2,7 +2,7 @@ import type { GroundPoint } from './ground';
 import { type Guide, guideOf } from './roof-snap';
 
 /**
- * A thing's lengths to the sides near it (`T-M05-003`, frames 7, 10 and 22): the clear gap from
+ * A thing's lengths to the sides near it (frames 7, 10 and 22): the clear gap from
  * its edge to the two nearest sides — a wall's face, a roof's edge, a house's wall from the
  * ground — each in its own direction, so the two fix the thing's place. A length typed moves the
  * thing until that gap is the length.
@@ -131,7 +131,7 @@ export interface ObjectPull {
 }
 
 /**
- * The pull of the walls and edges (`T-M05-003`, frame 7; there is no Magnet button in this step):
+ * The pull of the walls and edges (frame 7; there is no Magnet button in this step):
  * a thing whose gap to one of its two nearest sides is within `reachM`, or that passes the side,
  * stands flush to it, and that side shows as a guide right across the map. Past the reach it stays
  * where it is.

@@ -4,7 +4,7 @@ import type { Coordinate, EnergyDatabase, MonthlyFigures } from '@raylinea/domai
 import { ADMIN_DB } from '../../common/db/admin.token';
 
 /**
- * Keeps what the energy source answered for a point (`T-M06-033`): global reference data the
+ * Keeps what the energy source answered for a point: global reference data the
  * runtime role may only read, so the server's own fill writes it on the admin path. A point
  * answered twice at once keeps the first answer.
  */

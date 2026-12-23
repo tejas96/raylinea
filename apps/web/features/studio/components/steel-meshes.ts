@@ -16,7 +16,7 @@ import {
 import { sectionOutlineOf } from './steel-outline';
 
 /**
- * The steel's shapes and where each one stands (`T-M05-005`): one unit bar for each section, its
+ * The steel's shapes and where each one stands: one unit bar for each section, its
  * true outline 1 m long, stretched to each bar's length by its own matrix; a plain box for the bars too
  * small to show their shape; one small shape for each kind of small part. A world point is east, north
  * and up from the pin; the scene's is east, up and south.

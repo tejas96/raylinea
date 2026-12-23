@@ -14,7 +14,7 @@ import { createCreationKeys } from '../client/creation-key';
 import { ApiError, bodyAt, bodyOrRefusalAt } from '../errors/errors';
 
 /**
- * A money act the part's standing does not allow (`M11-38`, `M11-46`, `M11-49`): an `ApiError`
+ * A money act the part's standing does not allow: an `ApiError`
  * with code `PAYMENT_ACT_REFUSED` that keeps domain's reason, and for a reused UTR the receipt that
  * already carries it, so the sheet says which.
  */
@@ -34,7 +34,7 @@ export type RecordPaymentBody = ClientInferRequest<typeof paymentsContract.recor
 export type MoneyDueAsk = ClientInferRequest<typeof paymentsContract.moneyDue>['query'];
 
 /**
- * A project's money (`SCR-M11-01`…`03`): Money due across the projects the reader may see, one
+ * A project's money: Money due across the projects the reader may see, one
  * project's schedule and ledger, a receipt to share, and the four acts — each answering the
  * payments screen as it now stands.
  */
@@ -44,12 +44,12 @@ export interface PaymentsRepository {
   receipt(projectId: string, entryId: string, signal?: AbortSignal): Promise<PaymentReceipt>;
   /** The receipt PDF's link: made on the first ask, kept after; null while it is still made. */
   receiptPdf(projectId: string, entryId: string): Promise<ReceiptPdf>;
-  /** Whether a typed UTR or cheque number is already on a receipt that stands (`M11-38`). */
+  /** Whether a typed UTR or cheque number is already on a receipt that stands. */
   referenceCheck(reference: string, signal?: AbortSignal): Promise<ReferenceCheck>;
   /**
    * Money that arrived. The same body sent again — a second tap after a dropped answer — carries
-   * the same retry key and answers the entry the first made (`F4-07`) — and names it, so its photo
-   * is stored against it (`M11-37`).
+   * the same retry key and answers the entry the first made — and names it, so its photo
+   * is stored against it.
    */
   record(projectId: string, body: RecordPaymentBody): Promise<RecordedPayment>;
   reverse(projectId: string, entryId: string, reason: string): Promise<ProjectPayments>;

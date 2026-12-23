@@ -60,7 +60,7 @@ import { useSteelTurn } from './use-steel-turn';
 import { useSteelViews } from './use-steel-views';
 import { useSteelWalks } from './use-steel-walks';
 
-/** What the Structure step reads of the studio it stands in (`T-M05-005`). */
+/** What the Structure step reads of the studio it stands in. */
 export interface SteelInput {
   readonly designId: string;
   readonly document: StudioDocument | null;

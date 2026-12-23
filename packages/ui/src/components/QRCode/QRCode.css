@@ -29,7 +29,7 @@
   fill: var(--text-primary);
 }
 
-/* Fails VISIBLY (MS9-14): a named panel in the code's own footprint, never an empty square. */
+/* Fails VISIBLY: a named panel in the code's own footprint, never an empty square. */
 .hg-qrcode-failed {
   display: flex;
   flex-direction: column;

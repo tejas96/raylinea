@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { billingStripWords } from '../src/copy/billing-strip';
 import { createTranslator } from '../src/runtime';
 
-/** "Account limited" as each language would say it: no pause line may (`M12-31`). */
+/** "Account limited" as each language would say it: no pause line may. */
 const GENERIC: Partial<Record<UiLanguage, RegExp>> = {
   en: /account (is )?limited|account restricted/i,
   hi: /खाता सीमित/,
@@ -19,7 +19,7 @@ function everyLine(words: ReturnType<typeof billingStripWords>): string[] {
   return [...fixed, ...denials];
 }
 
-describe('billingStripWords (M12-31, SCR-SHELL-06)', () => {
+describe('billingStripWords', () => {
   it('no launch language says account limited, and every pause line names what, until when and the act', async () => {
     for (const language of UI_LANGUAGES) {
       const { t } = await createTranslator(language);
@@ -40,7 +40,7 @@ describe('billingStripWords (M12-31, SCR-SHELL-06)', () => {
       expect(words.until, language).not.toBe('');
       expect(words.accountHalts, language).not.toBe('');
       expect(words.cycleResets, language).not.toBe('');
-      // The act: each money act places its one amount where the language puts it (`F7-09`).
+      // The act: each money act places its one amount where the language puts it.
       for (const act of [words.payNow(), words.payWith('UPI AutoPay'), words.reactivateWith()]) {
         expect(act.split(FIGURE_SLOT), `${language}: ${act}`).toHaveLength(2);
       }

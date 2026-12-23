@@ -22,7 +22,7 @@ import type { RowHandInput } from './row-hand-held';
 import type { RowNumberMoves, RowNumbersView } from './row-numbers-view';
 
 /**
- * Tilt and gaps of the row in hand (`T-M05-004`, S33): its numbers on their sliders, held while one
+ * Tilt and gaps of the row in hand: its numbers on their sliders, held while one
  * slides so the model moves with it, and kept once on release, one Undo step — for this row, or for
  * every row like it.
  */

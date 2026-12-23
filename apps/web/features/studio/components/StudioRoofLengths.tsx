@@ -147,7 +147,7 @@ function EdgeLength({
 }
 
 /**
- * Every edge's length on the design's roofs (`T-M05-002`, part b), in the top view: "~" and no
+ * Every edge's length on the design's roofs, in the top view: "~" and no
  * outline from the picture, an outline when set, a tick when measured. The mark placer lays each
  * along its edge, outside the roof, never upside down, out past every corner's touch target; where
  * they touch, picture lengths give way and show again on a tap of their edge. A tap opens the

@@ -1,4 +1,4 @@
-/* Assign Roles (`SCR-M01-13`): the head's *Presets* line, the rows, and the pinned grant card. */
+/* Assign Roles: the head's *Presets* line, the rows, and the pinned grant card. */
 
 .hg-assign-roles-heading {
   display: flex;
@@ -11,7 +11,7 @@
   color: var(--text-tertiary);
 }
 
-/* In the side panel the line sits closer to the head (`SCR-M01-13` d-default draws `--sp-1`). */
+/* In the side panel the line sits closer to the head (the design draws `--sp-1`). */
 .hg-assign-roles-heading[data-form="panel"] {
   margin-top: var(--sp-1);
 }

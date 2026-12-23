@@ -3,7 +3,7 @@ import type { Translator } from '../runtime';
 
 type T = Translator['t'];
 
-/** Sun on each panel, and on the whole roof (`T-M05-004`, S34). */
+/** Sun on each panel, and on the whole roof. */
 const SUN = {
   tool: /*i18n*/ { id: 'Sun on each panel' },
   remove: /*i18n*/ { id: 'Remove panels in shade?' },

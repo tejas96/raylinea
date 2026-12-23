@@ -11,7 +11,7 @@ import './MyDay.css';
 type CssVars = CSSProperties & Record<`--${string}`, string>;
 
 /**
- * My Day on the web (`SCR-M07-01`, sample B): the next task as the hero, then overdue, today and
+ * My Day on the web (sample B): the next task as the hero, then overdue, today and
  * this week. In a wide room the hero and overdue sit on the left and today and this week on the
  * right; in a narrow one, one column in that order.
  */

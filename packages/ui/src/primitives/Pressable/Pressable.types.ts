@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 /**
  * Product law, one declaration: no interactive target in this product measures under
- * 44×44 (docs/engineering/17 §4). Both platform halves enforce it — the native half
+ * 44×44. Both platform halves enforce it — the native half
  * reads this constant, Pressable.css carries the same two values for the web — so a
  * component composing Pressable cannot ship a small target.
  */
@@ -101,7 +101,7 @@ export interface PressableProps {
   accessibilityRole?: PressableRole;
   /**
    * WHAT THIS TARGET'S STATE IS. Announced alongside the name, so "which one is on" is never left
-   * to a tint — the F7-12 defect. Web maps it to `aria-*`, native to `accessibilityState`; both
+   * to a tint — the defect. Web maps it to `aria-*`, native to `accessibilityState`; both
    * merge the top-level `disabled` in.
    */
   accessibilityState?: PressableAccessibilityState;

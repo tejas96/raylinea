@@ -44,8 +44,8 @@ export const BANNER_KINDS: Record<BannerKind, BannerKindMeta> = {
  * The original three: an unfixed validation error blocks a send, a data-integrity problem corrupts
  * records downstream, and a below-cost quote loses money.
  *
- * THE BILLING KINDS. `SCR-SHELL-06` renders its banner *"whenever the tenant is in a trial
- * countdown, a post-expiry soft block, past_due grace, cap-ladder or halted state"*, and `BM-32`
+ * THE BILLING KINDS. The design renders its banner *"whenever the tenant is in a trial
+ * countdown, a post-expiry soft block, past_due grace, cap-ladder or halted state"*, and the rule
  * makes that banner THE GUARANTEED WAY BACK. A dismissible way back is not one: a tenant in a soft
  * block who taps the cross has dismissed the only control that ends the block. So `state`,
  * `dunning` and `cap` join the list.

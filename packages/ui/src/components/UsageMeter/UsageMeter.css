@@ -1,10 +1,10 @@
-/* UsageMeter — the billing meter for SCR-M12-04 (BM-27 / BM-34 / M12-30 / M12-35 / M12-36).
+/* UsageMeter — the billing meter.
 
    NOT A RICHER ProgressBar: this one has a denominator, a period, a provenance tier, a threshold
    tick, a scale that continues past 100% and the billing states. Folding those into ProgressBar
    would put billing semantics into every upload bar in the product.
 
-   M12-36 "NO SCARY METERS" — the meter reports, it never alarms. The 80% mark is --warning-text
+   the rule "NO SCARY METERS" — the meter reports, it never alarms. The 80% mark is --warning-text
    (plain --warning measures 2.17:1 as a mark, under the 3:1 non-text floor), overage is INFO-blue
    because it is expected billable behaviour rather than a fault, and a paused meter greys the bar
    and puts the severity in the words. At 100% a Banner appears — the banner is the alarm.

@@ -1,7 +1,7 @@
 import { acceptanceRecord, contact, customerLink, type DbTransaction } from '@raylinea/db';
 import { and, eq } from 'drizzle-orm';
 
-/** A version's acceptance as its proof reads (`F5-46`, `F5-49`): which link carried it, whose, and when. */
+/** A version's acceptance as its proof reads: which link carried it, whose, and when. */
 export interface AcceptanceProof {
   readonly acceptanceId: string;
   readonly acceptedAt: Date;
@@ -11,7 +11,7 @@ export interface AcceptanceProof {
 
 /**
  * The acceptance recorded on a version, or `null` where the customer never accepted it — Mark won's
- * proof line and the handover checklist's signed-proposal row (`T-M06-025`). On the CALLER's
+ * proof line and the handover checklist's signed-proposal row. On the CALLER's
  * transaction, naming its tenant.
  */
 export async function acceptanceProofOf(

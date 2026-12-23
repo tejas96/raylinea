@@ -8,7 +8,7 @@ import {
 import type { CancelReason, ProjectActRefusal, ProjectMoveCause } from './vocabulary';
 
 /**
- * The project machine (`M08-08`, `M08-14`, owner ruling 2026-11-10). One chain for every project;
+ * The project machine (owner ruling 2026-11-10). One chain for every project;
  * a person taps the stages no proof can show (Material ordered, Dispatched, DISCOM inspection),
  * proof moves the rest, handover ends it and a cancellation can end it anywhere. Every act below is
  * a pure decision — the api stamps who and when on the move it returns and writes it in one
@@ -19,8 +19,8 @@ import type { CancelReason, ProjectActRefusal, ProjectMoveCause } from './vocabu
 export interface ProjectStanding {
   readonly stage: ProjectStage;
   /**
-   * Whether the incentive stage applies to this deal (`F1-35`). Where it does not, the chain passes
-   * over it — never removing it (`M08-09`): the board still shows the true position.
+   * Whether the incentive stage applies to this deal. Where it does not, the chain passes
+   * over it — never removing it: the board still shows the true position.
    */
   readonly incentiveApplies: boolean;
 }
@@ -32,7 +32,7 @@ export interface ProjectMove {
   readonly cause: ProjectMoveCause;
   /** The proof that moved it — a checklist row or an install step's key — or null. */
   readonly proof: string | null;
-  /** Stages the move passed without entering, which count as passed (`M08-36`). */
+  /** Stages the move passed without entering, which count as passed. */
   readonly passed: readonly ProjectChainStage[];
 }
 
@@ -109,7 +109,7 @@ function moved(
 
 /**
  * A person's forward tap: to the next stage only. Handover is its own flow, since only the
- * checklist decides it (`M08-32`); a stage at or behind the project's is one somebody already
+ * checklist decides it; a stage at or behind the project's is one somebody already
  * moved it past — the second of two people tapping at once (ruling 2026-11-10).
  */
 export function decidePersonMove(standing: ProjectStanding, to: ProjectStage): ProjectMoveResult {
@@ -147,7 +147,7 @@ function decideForward(standing: ProjectStanding, to: ProjectStage): ProjectMove
 }
 
 /**
- * *Move back* (`M08-14`): one stage back, recorded with the same weight as a forward move — from
+ * *Move back*: one stage back, recorded with the same weight as a forward move — from
  * the stage the person saw (`from`); a project another person moved since is `already_moved`, so
  * two taps on one screen never step it back twice (ruling 16).
  */
@@ -204,7 +204,7 @@ export interface CancelWhy {
   readonly note: string | null;
 }
 
-/** Cancel (`M08-51`): from any stage but the two ends, with its reason (`M08-51`: mandatory). */
+/** Cancel: from any stage but the two ends, with its reason (mandatory). */
 export function decideCancel(standing: ProjectStanding, why: CancelWhy): ProjectMoveResult {
   if (isClosedStage(standing.stage)) return refused('project_closed');
   if (why.reason === 'something_else' && (why.note ?? '').trim() === '') {
@@ -222,7 +222,7 @@ export function isPromisableInstallDate(on: CalendarDate, today: CalendarDate): 
 }
 
 /**
- * Handover (`M08-32`, `M08-46`): only from the stage directly before it, and only with no row of
+ * Handover: only from the stage directly before it, and only with no row of
  * the checklist still waiting on a person.
  */
 export function decideHandover(

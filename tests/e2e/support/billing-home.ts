@@ -1,14 +1,14 @@
 import type { BillingHome } from '@raylinea/contracts';
 
 /**
- * A paid company's billing home as the billing flows read it back (`SCR-M12-02`, `SCR-M12-03`):
+ * A paid company's billing home as the billing flows read it back:
  * no flow in CI can drive a gateway, so a paid state is the company's own home in that state.
  */
 const DAY = 86_400_000;
 
 export const at = (offsetDays: number) => new Date(Date.now() + offsetDays * DAY).toISOString();
 
-/** Growth, monthly, from the India price list (`BM-41`); the platform bills no GST yet (`F1-29`). */
+/** Growth, monthly, from the India price list; the platform bills no GST yet. */
 export const GROWTH = { list: '3999.00', taxRateBasisPoints: null, tax: null, total: '3999.00' };
 export const GROWTH_SHOWN = '3,999.00';
 

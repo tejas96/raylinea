@@ -45,7 +45,7 @@ export type RowVerdict = Pick<
 
 /**
  * One stored row as the preview grid and the report read it: the rate its matched item holds
- * today, and once the run wrote it, the entry it wrote and the one before (`T-M01-030g`).
+ * today, and once the run wrote it, the entry it wrote and the one before.
  */
 export interface PreviewRow extends JudgedRow {
   readonly fix: CatalogImportCells;
@@ -80,7 +80,7 @@ export const previewColumns = {
   rateEntryId: catalogImportRow.rateEntryId,
 };
 
-/** The import's rows on the runtime pool, inside the tenant transaction (`T-M01-030d`). */
+/** The import's rows on the runtime pool, inside the tenant transaction. */
 @Injectable()
 export class CatalogImportRowsRepository {
   // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).

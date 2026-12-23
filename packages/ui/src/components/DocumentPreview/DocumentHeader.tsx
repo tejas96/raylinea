@@ -11,7 +11,7 @@ export function DocumentSlot({ label }: { label: TranslatedText }) {
   );
 }
 
-/** The tax number as printed: its label in the document's face, the number in mono (`F7-09`). */
+/** The tax number as printed: its label in the document's face, the number in mono. */
 function TaxNumber({ doc }: { doc: ResolvedDocument }) {
   return (
     <>
@@ -101,7 +101,7 @@ export function DocumentCover({ doc }: { doc: ResolvedDocument }) {
   );
 }
 
-/** The line that runs along the bottom of every page (`M01-50`); its figures in mono (`F7-09`). */
+/** The line that runs along the bottom of every page; its figures in mono. */
 export function DocumentFooter({ doc }: { doc: ResolvedDocument }) {
   const footerNote = doc.letterhead?.footerNote === '' ? undefined : doc.letterhead?.footerNote;
   return (

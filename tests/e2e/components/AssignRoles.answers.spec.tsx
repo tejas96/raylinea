@@ -14,10 +14,10 @@ import { resolvedColour, resolvedLength } from '../support/token';
 import { AssignRolesAsHeld } from './AssignRoles.story';
 
 /**
- * Assign Roles' waits and answers (`SCR-M01-13`, `T-M01-013b`): the rows' own skeleton under the
+ * Assign Roles' waits and answers: the rows' own skeleton under the
  * head the row carried (`m-loading`, `d-loading`), and a save that did not land — the banner over
  * the grant card in the catalog's words, the ticks kept, *Save roles* the retry (`m-error`). An
- * unconfirmed save names no failure: it may have landed (`F8-36`).
+ * unconfirmed save names no failure: it may have landed.
  */
 const READERS = {
   en: await createTranslator('en'),

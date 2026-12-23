@@ -3,7 +3,7 @@ import { theme } from '@raylinea/theme';
 
 export { LEAD_INBOX_PATH, leadPath } from '../shell';
 
-/** Where the teaching inbox sends an import (`SCR-M02-05`). */
+/** Where the teaching inbox sends an import. */
 export const LEAD_IMPORT_PATH = `/${DOOR_SEGMENT.leads}/import`;
 
 /**

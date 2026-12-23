@@ -137,7 +137,7 @@ function PullPast({
 }
 
 /**
- * A part picked on the steel (`T-M05-005`, `M06`, `M07`): it stands in the bar's own place, in the
+ * A part picked on the steel: it stands in the bar's own place, in the
  * same pill, its name and its section and length, a picked leg's acts, then *Undo* and a blue *Done*
  * that lets it go. While a finger pulls it the line says the bays either side, and past the row's
  * spacing the pill gives its place to the one line that says so. A reader who may only look gets one

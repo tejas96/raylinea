@@ -3,7 +3,7 @@ import { createTranslator, provenanceWords } from '@raylinea/i18n';
 import { ProjectionAsDrawn } from './ProposalAfterSheets.story';
 
 /**
- * A projection's label (`F8-23`, `T-FPLAT-074`): the tier, the word that calls the figure a
+ * A projection's label: the tier, the word that calls the figure a
  * projection, and every assumption it rides on with its value — never the word alone.
  */
 for (const reader of ['en', 'hi'] as const) {

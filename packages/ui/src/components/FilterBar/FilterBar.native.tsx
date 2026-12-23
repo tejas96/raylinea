@@ -139,7 +139,7 @@ const SQUARE_INK = colors['text-inverse'];
  * search pill (`SearchField`'s `onFilterClick` draws it). 50 across, the primary fill,
  * darker while pressed, radius `r-field`, white sliders; the active count rides its top-right
  * corner, ringed in what holds the circle. Not a phone affordance: on a wide screen the same body
- * opens as a side panel (`F7-31`).
+ * opens as a side panel.
  */
 export function FiltersButton({
   onClick,

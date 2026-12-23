@@ -12,7 +12,7 @@ export interface ItemFormFootProps {
 }
 
 /**
- * The sheet's foot (`SCR-M01-16`): the line read before acting, centred — or, when the create came
+ * The sheet's foot: the line read before acting, centred — or, when the create came
  * back unsent, the returned line with *Try again* and *Dismiss* in its place — then *Cancel* and
  * the primary side by side, the primary busy while the create is out.
  */

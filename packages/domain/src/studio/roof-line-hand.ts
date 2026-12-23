@@ -2,7 +2,7 @@ import type { StudioDocument } from './document';
 import type { GroundPoint } from './ground';
 import type { RoofLine } from './roof-line-cut';
 
-/** What the roof step holds of lines on a roof (`T-M05-002`, the pencil plan's 4.1 and 4.3). */
+/** What the roof step holds of lines on a roof (the pencil plan's 4.1 and 4.3). */
 
 /** A line on a roof, as `roofLinesOf` reads them: the roof's place, then the line's. */
 export interface LineRef {

@@ -120,9 +120,9 @@ const contactPhones = sql<string[]>`array(select k.phone_e164 from ${contact} k
   where k.tenant_id = ${customer.tenantId} and k.customer_id = ${customer.id})`;
 
 /**
- * The global search's own groups (`F6-24`) on the runtime pool: leads in the
- * reader's lead scope, junk ones too with their state (`M02-55`); customers with a lead in that
- * scope and never a merged one; proposals on the leads in that scope (`F6-22`); team members
+ * The global search's own groups on the runtime pool: leads in the
+ * reader's lead scope, junk ones too with their state; customers with a lead in that
+ * scope and never a merged one; proposals on the leads in that scope; team members
  * within the people-records scope. Each group counts
  * with its own `where` and ranks by domain's order, newest first within a rank.
  */
@@ -150,7 +150,7 @@ export class SearchRepository {
 
 type CustomerMatch = NonNullable<ReturnType<typeof customerMatchOf>>;
 
-/** The customer match a proposal is found by: the query's other words where it names one (`F6-22`). */
+/** The customer match a proposal is found by: the query's other words where it names one. */
 function proposalMatchOf(
   reader: LeadReader,
   asked: AskedQuery,
@@ -242,7 +242,7 @@ async function customersFound(
 }
 
 /**
- * Active team members by name or number, within the people-records scope (`F2-14`): every member
+ * Active team members by name or number, within the people-records scope: every member
  * at `all`, only the searcher at `own`, none at `none`. A member reads by name alone.
  */
 async function peopleFound(

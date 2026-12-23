@@ -12,7 +12,7 @@ export interface DiscardConfirmProps {
 }
 
 /**
- * *Discard this panel?* (`SCR-M01-16`, s16-i): a decision over the add sheet, answered only by its
+ * *Discard this panel?* (s16-i): a decision over the add sheet, answered only by its
  * two buttons, since nothing was created and what was typed has no undo.
  */
 export function DiscardConfirm({ open, words, onKeep, onDiscard }: DiscardConfirmProps) {

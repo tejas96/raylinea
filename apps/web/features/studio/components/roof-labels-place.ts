@@ -16,7 +16,7 @@ import {
 import type { ScreenOf } from './StudioRoofs';
 
 /**
- * Lays every length label each drawn frame (`T-M05-002`, part b): each roof's labels are asked at
+ * Lays every length label each drawn frame: each roof's labels are asked at
  * their edges' screen points and their own size, the handles kept clear, and set where the label
  * layout puts them.
  */
@@ -150,7 +150,7 @@ function setLabel(node: HTMLElement, place: LabelPlace | undefined, across: Acro
 }
 
 /**
- * Every length label, laid by the label layout (`T-M05-002`, part b): each roof's labels are asked
+ * Every length label, laid by the label layout: each roof's labels are asked
  * at their edges' screen points and their own measured size, and set where the layout puts them.
  */
 export function placeLabels(

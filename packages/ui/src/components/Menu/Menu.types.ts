@@ -11,7 +11,7 @@ export interface MenuItem {
   /** Marks the entry carries — "Default", "Read-only". Nodes, rendered through `MarkRow`. */
   marks?: ReactNode | ReactNode[];
   /**
-   * The current option, under `selection="single"` — `M13-10`'s preset switcher, where
+   * The current option, under `selection="single"` — the preset switcher, where
    * `single-preset-trivial` only reads as trivial if the one entry is visibly current. A tick plus
    * `aria-checked`, never colour alone.
    */
@@ -40,7 +40,7 @@ export type MenuAlign = 'start' | 'end';
 /**
  * `single` makes this a **switcher** rather than an action menu: `menuitemradio`, `aria-checked`, a
  * tick as the non-colour channel, and a reserved tick column so labels don't shift when the current
- * option changes. `M13-10`'s preset switcher, and every later picker — language, tenant, saved view.
+ * option changes. The preset switcher, and every later picker — language, tenant, saved view.
  */
 export type MenuSelection = 'none' | 'single';
 

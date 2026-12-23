@@ -4,7 +4,7 @@ import { type SeeBand, type SeeThroughGround, seeAlong } from './site-see-throug
 import type { SunPathPoint } from './site-sun';
 
 /**
- * The skyline a spot of the site sees (`T-M05-002`, part g): for each compass bearing, how high
+ * The skyline a spot of the site sees: for each compass bearing, how high
  * the height map stands above the spot's eye, as an angle — the neighbours, the trees, the far side
  * of the street — with the far hills (PVGIS's horizon) laid under it. Where the sun's path dips
  * below the skyline the spot is in shade. The sun chart, the shade times and the sunlight view all

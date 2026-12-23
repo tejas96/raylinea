@@ -13,7 +13,7 @@ import { switcherWidth } from '../../shell/styles';
 import { styles } from '../styles';
 
 /**
- * *Open full size* on the phone (`SCR-M01-18` m18-f): what the stage shows, in a full sheet at the
+ * *Open full size* on the phone: what the stage shows, in a full sheet at the
  * page's column width — the cover from the stage's own props, or the link page — so the two never
  * differ, as the web's does.
  */

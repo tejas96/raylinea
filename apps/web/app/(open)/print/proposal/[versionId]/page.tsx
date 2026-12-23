@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 /**
  * Route entry for /print/proposal/<versionId>?grant=… — routing only. The document renderer alone
- * opens it (`T-M06-017`); the grant in the query is its whole authority, and the api refuses a page
+ * opens it; the grant in the query is its whole authority, and the api refuses a page
  * without one that holds.
  */
 export default async function PrintProposalPage({

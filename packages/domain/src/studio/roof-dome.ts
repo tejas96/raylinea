@@ -3,7 +3,7 @@ import type { BuiltFace, BuiltRoof, FaceCorner, FaceEdge } from './roof-faces';
 import { pointInside, roofArea, roofMiddle } from './roof-shape';
 
 /**
- * A dome over a roof's outline (`T-M05-002`, the pencil plan's part 5): a cap of a sphere whose
+ * A dome over a roof's outline (the pencil plan's part 5): a cap of a sphere whose
  * edge leaves the outline at the roof's slope, built as rings of the outline drawn in toward its
  * middle — each ring the outline smaller and higher — and the faces between two rings, one for
  * each side. Each face is flat (its two edges along the rings run side by side), and the 3D view

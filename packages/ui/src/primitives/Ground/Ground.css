@@ -1,4 +1,4 @@
-/* Ground — what holds a control, and the fill a control takes on it (F7-15, F7-49). A control is
+/* Ground — what holds a control, and the fill a control takes on it. A control is
    the opposite of what holds it: the card colour on the grey page, the grey `--fill` inside a
    white card or tile.
    Two custom properties, inherited through the DOM, so a control reads its fill from whatever
@@ -45,12 +45,12 @@
 .hg-template-card,
 /* The Payment terms editor card at width (`PaymentTermsEditorCard`, `Editor card 1536`). */
 .hg-pay-editor-card,
-/* The proposal builder's step card on a desktop (`ProposalBuilder`, `T-M06-002`): a page ground. */
+/* The proposal builder's step card on a desktop (`ProposalBuilder`): a page ground. */
 .hg-pbf-editor,
 /* A stepped number field: the white well holding its two steppers, which a stepped hero draws as
    discs on the fill (step 3's size) wherever the field stands. */
 .hg-number-field-box[data-steppers="true"],
-/* A raised `Card` (`surface="raised"`, `SCR-M01-20`'s payment terms): a white card on the page,
+/* A raised `Card` (`surface="raised"`): a white card on the page,
    not a tile — it beats the tiles' one-class `.hg-card` entry, and paints its fill from this ground. */
 .hg-card[data-surface="raised"],
 /* The add sheet's raised cards, its spreadsheet tile and a scheme row switched off
@@ -75,7 +75,7 @@
   }
 }
 
-/* The tiles (F7-49): one record, or one item of a list, and a tile ground, so a control inside takes
+/* The tiles: one record, or one item of a list, and a tile ground, so a control inside takes
    the fill. The ONE place a tile is drawn, in two lists, so a tile's fill and its ground cannot part.
    Loaded before every component, so a tile's own state rule — an off option, a played turn — still
    wins over this fill at rest.
@@ -113,11 +113,11 @@
 .hg-card-rows[data-form="joined"],
 .hg-card-rows[data-form="separate"] > .hg-card-row,
 .hg-dt-total-block,
-/* The billing home's two record rows (`SCR-M12-02`, `Payment reminders` and `Plan history`). */
+/* The billing home's two record rows (`Payment reminders` and `Plan history`). */
 .hg-list-row.hg-billing-record,
-/* The plans' Enterprise and `Compare all plans` rows, at rest (`SCR-M12-03`). */
+/* The plans' Enterprise and `Compare all plans` rows, at rest. */
 .hg-list-row.hg-plans-rest,
-/* The usage screen's `Bigger plans` row and its ledger events (`SCR-M12-04`). */
+/* The usage screen's `Bigger plans` row and its ledger events. */
 .hg-list-row.hg-usage-tile,
 /* The first proposal's next step inside Home's hero, and its checklist of steps under it
    (`ProposalReadiness`): records, not figures. */
@@ -215,7 +215,7 @@
 /* The add sheet's scheme row switched on (`CatalogItemForm`): the success wash holds its switch
    and its reference field as any tint does. */
 .hg-item-scheme[data-on="true"],
-/* A stacked record that holds an editor lies on the page (F7-49), but its flag, resolved or selected
+/* A stacked record that holds an editor lies on the page, but its flag, resolved or selected
    tint holds its buttons as any tint does; the editor keeps `FieldBox`'s well. */
 .hg-dt-card[data-issue="true"],
 .hg-dt-card[data-fixed="true"],

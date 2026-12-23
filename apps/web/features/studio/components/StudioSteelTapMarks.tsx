@@ -9,7 +9,7 @@ import { lengthLook } from './StudioObjectMarks';
 import { sceneAt } from './scene-point';
 
 /**
- * What the floor keeps of the kind being tapped (`T-M05-005`, `R02`, `R09`, `R13`, `R15`, `E32`), drawn
+ * What the floor keeps of the kind being tapped, drawn
  * over everything as marks on the picture are, and the same size on the screen however far the camera
  * stands: a dot for each drain, beam, rib or lap tapped, a line for each slab joint or house end, the
  * first tap of a line hollow until its second; the purlins a line of screws gives and the ribs or laps

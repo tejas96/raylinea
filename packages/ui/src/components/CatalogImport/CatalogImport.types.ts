@@ -29,7 +29,7 @@ import type { NumberFieldWords } from '../NumberField/NumberField.types';
 import type { StepperWords } from '../Stepper/Stepper.types';
 
 /**
- * **The catalog import wizard** (`SCR-M01-17`, `M01-41`): File · Columns · Preview · Import report,
+ * **The catalog import wizard**: File · Columns · Preview · Import report,
  * with the matching wait and the run between them, on its own surface — a full sheet at 375 (an
  * auto-height sheet for the two waits) and a 960px non-modal side panel at 1536 over the page that
  * opened it. The frame is domain's `importWizardFrame`; the job, its rows and every act are

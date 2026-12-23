@@ -23,7 +23,7 @@ import {
 } from './wavefront-state';
 
 /**
- * The changes to a wavefront (`T-M05-002`, part e): an edge that shrinks to nothing, a corner that
+ * The changes to a wavefront: an edge that shrinks to nothing, a corner that
  * reaches another edge, a side that starts a new stretch of its travel — and what follows each: a
  * ring with no room left closes, and a fold in the front is folded away.
  */

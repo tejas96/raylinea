@@ -1,8 +1,8 @@
-/* Image / Thumbnail — MS9-23 (P0). Three states, ONE footprint.
+/* Image / Thumbnail. Three states, ONE footprint.
 
    loading · present · permanently missing. The frame is sized from `ratio`/`height` BEFORE
    anything loads, and every state paints into that same box: the proposal document paginates for
-   print (SCR-M06-17), so a layout shift here is a correctness bug, not a polish issue.
+   print, so a layout shift here is a correctness bug, not a polish issue.
 
    The caller's width, radius, fit and position arrive as custom properties on the outermost
    element — they are per-instance values, so they cannot live as declarations here, but every
@@ -143,7 +143,7 @@
   opacity: 1;
 }
 
-/* ── reference-only badge (M05-29) ────────────────────────────────────────── */
+/* ── reference-only badge ────────────────────────────────────────── */
 
 .hg-image-ref {
   position: absolute;

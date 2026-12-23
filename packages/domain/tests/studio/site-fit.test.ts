@@ -13,7 +13,7 @@ import { mapHeightInside, roofFitOf } from '../../src/studio/site-roof-fit';
 import { boxOf, gridOf, inBox, maskOf } from './site-support';
 
 /**
- * A drawn roof stands at its real height (`T-M05-002`, part g): the height map's plane inside the
+ * A drawn roof stands at its real height: the height map's plane inside the
  * roof, less its building's ground; a sloped roof's slope, facing and eave; a tank or a tree left
  * out; a roof with no building under it told apart.
  */

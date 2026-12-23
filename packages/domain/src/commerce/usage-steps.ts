@@ -4,16 +4,16 @@ import type { TierLimit } from './tiers';
 import { BYTES_PER_GB, storageRefuses } from './usage';
 
 /**
- * Where one meter stands this cycle, as the usage screen says it (`SCR-M12-04`, `M12-30`,
- * `M12-34`): quiet, warned at 80%, at its cap, in its grace, paused, or past what a bundle
+ * Where one meter stands this cycle, as the usage screen says it:
+ * quiet, warned at 80%, at its cap, in its grace, paused, or past what a bundle
  * includes. `overage` is a bundle's, never a cap's — a bundle never pauses, it charges.
  */
 export const USAGE_STEPS = ['clear', 'warning', 'at_cap', 'grace', 'paused', 'overage'] as const;
 export type UsageStepName = (typeof USAGE_STEPS)[number];
 
 /**
- * The steps where a meter stands at its cap (`M12-30`), most severe first: the ones a member may
- * see by name (`M12-56`), the shell's strip draws, and the usage screen offers bigger plans on.
+ * The steps where a meter stands at its cap, most severe first: the ones a member may
+ * see by name, the shell's strip draws, and the usage screen offers bigger plans on.
  * `warning` is the usage screen's alone, and `overage` a bundle's.
  */
 export const CAP_HELD_STEPS = [
@@ -42,7 +42,7 @@ export function cappedUsageStep(reading: CapReading): UsageStep {
 }
 
 /**
- * A bundle with a rate beyond it (`BM-41`: Pro's 400 voice minutes, then ₹6 a minute; Starter's
+ * A bundle with a rate beyond it (Pro's 400 voice minutes, then ₹6 a minute; Starter's
  * pay as you go, a bundle of 0): warned at 80%, then `overage` once a unit is used past it.
  */
 export function bundleUsageStep(used: number, bundle: TierLimit): UsageStep {
@@ -51,7 +51,7 @@ export function bundleUsageStep(used: number, bundle: TierLimit): UsageStep {
 }
 
 /**
- * The storage gauge against its ceiling (`BM-20`): warned at 80%, at its cap from 100%, and
+ * The storage gauge against its ceiling: warned at 80%, at its cap from 100%, and
  * paused once the upload gate refuses — `storageRefuses`, the gate's own rule. A gauge has no
  * cycle, so a pause lifts only when files are removed or the plan grows.
  */
@@ -64,7 +64,7 @@ export function storageUsageStep(gaugeBytes: number, limitGb: TierLimit): UsageS
 }
 
 /**
- * The payment that carries this period's extra charges (`M12-35`). A period is reckoned a settle
+ * The payment that carries this period's extra charges. A period is reckoned a settle
  * day after it closes, and an add-on joins a mandate's debit only while that debit is days away
  * (`ADD_ON_LEAD_DAYS`), so the debit at the period's end has already gone: a mandate carries it
  * on the debit after. An invoice company's renewal link is raised after the settle day and

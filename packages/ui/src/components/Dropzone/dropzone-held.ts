@@ -1,8 +1,8 @@
 /* The held-on-device queue and its retry — the one place in the product where anything captured is
-   kept back (M11-37 P0 / SCR-M11-03, F4-21). Not an app-wide connection state: for that, see
+   kept back. Not an app-wide connection state: for that, see
    `NoConnection`.
 
-   THE COUNT IS NOT A STATUS LINE. Photographs are the ONE thing held back, F4-21 is "nothing
+   THE COUNT IS NOT A STATUS LINE. Photographs are the ONE thing held back, the rule is "nothing
    captured is unrecoverable", and a surveyor on a roof with no signal needs to see that their
    eleven photos still exist. The number is a promise being kept, and the retry is the one act that
    can keep it sooner — which is why the count is its OWN element and `heldMessage` replaces the
@@ -45,7 +45,7 @@ export function heldTotal(heldCount: number | undefined, fileCount: number): num
 }
 
 /**
- * The count line, in the CALLER'S noun. Photos are the common case, not the only one: SCR-M08-03's
+ * The count line, in the CALLER'S noun. Photos are the common case, not the only one: the
  * checklist rows hold PDFs, and "3 photos saved on this phone" was wrong on every one of them.
  */
 export function heldCountWords(

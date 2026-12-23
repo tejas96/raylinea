@@ -8,7 +8,7 @@ import { DashBars } from './DashBars.native';
 import { type DashboardPartProps, pipelineBarsOf } from './OwnerDashboard.logic';
 
 /**
- * The pipeline by stage on the phone (`M13-14`): open leads counted stage by stage — counts only,
+ * The pipeline by stage on the phone: open leads counted stage by stage — counts only,
  * until proposals price them — closed by this month's won deals on a bar of their own, then the
  * middle won deal when there are won deals to read.
  */

@@ -18,7 +18,7 @@ interface Held extends SteelSplitFrame {
 }
 
 /**
- * A slab joint's split ask (`T-M05-005`, `E04`) goes close to the joint on the row it names, its legs
+ * A slab joint's split ask goes close to the joint on the row it names, its legs
  * each side and the joint's name in view: each row it asks about is framed once, as its ask comes. The
  * ask stands after the last row is answered, so an older frame never takes over and flies the view
  * back; it goes with the step.

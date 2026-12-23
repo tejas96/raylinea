@@ -7,7 +7,7 @@ import type {
   RoofsPanel,
 } from '@raylinea/domain';
 
-/** Roofs and the material picker, as the screen draws them (`T-M05-002`, part e). */
+/** Roofs and the material picker, as the screen draws them. */
 export interface RoofsPanelView {
   /** What a tap on the pencil does now. */
   readonly pencil: PencilDoes;

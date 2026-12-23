@@ -26,7 +26,7 @@ import { EnvelopeExceptionFilter } from './filters/envelope-exception.filter';
     { provide: APP_INTERCEPTOR, useClass: LoggerErrorInterceptor },
   ],
   // Repositories across every module inject the pools; nothing else should. The three create
-  // routes answer a retried send through `CreationReplies` (`F4-07`).
+  // routes answer a retried send through `CreationReplies`.
   exports: [...dbProviderTokens, CreationReplies],
 })
 export class CommonModule {}

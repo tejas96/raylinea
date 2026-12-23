@@ -4,7 +4,7 @@ import { useI18n } from '@raylinea/i18n/react';
 import { CatalogAttribution, useCatalogFormats } from '@raylinea/ui';
 
 /**
- * *Why a price is what it is* under the rates on the phone (`SCR-M01-15` m15-d, m15-e).
+ * *Why a price is what it is* under the rates on the phone.
  * Nothing changed: no table; a failed read says so, with *Try again*.
  */
 export function ChangedItems({ total }: { total: number }) {

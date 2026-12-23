@@ -10,9 +10,8 @@ import {
 } from './cells';
 
 /**
- * F2 §F2.5-M08 — Projects. Every cell is the PRD's, and
- * `tests/authz/matrix-mirrors-f2.test.ts` holds them equal; a placeholder row of this module is
- * appended HERE by its first slice (Law 9), never typed into a screen or a handler.
+ * Projects. Every cell is a fixed ruling; a
+ * placeholder row of this module is appended HERE by its first slice (Law 9), never typed into a screen or a handler.
  */
 export const PROJECTS_ROWS = {
   // Update project stages
@@ -60,9 +59,9 @@ export const PROJECTS_ROWS = {
       sales_executive: DENIED,
       survey_engineer: DENIED,
       design_engineer: DENIED,
-      project_manager: limited('coordinator, F2-07 attribution'),
+      project_manager: limited('coordinator, with attribution'),
       field_technician: DENIED,
-      installation_team_member: limited('surface obeys F2-06'),
+      installation_team_member: limited('own surface only'),
       hr_admin: DENIED,
       finance: DENIED,
       operations: DENIED,
@@ -72,7 +71,7 @@ export const PROJECTS_ROWS = {
 } as const satisfies Record<string, CapabilityRow>;
 
 export const PROJECTS_VISIBILITY = {
-  // Project visibility scope (the F2-14 projects domain as cells)
+  // Project visibility scope (the projects domain as cells)
   projects: {
     rowKey: 'F2.M08.project-visibility',
     cells: {

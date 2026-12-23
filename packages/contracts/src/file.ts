@@ -22,7 +22,7 @@ export const fileSubjectKindSchema = z.enum(FILE_SUBJECT_KINDS);
 export const checksumSha256Schema = z.string().regex(/^[A-Za-z0-9+/]{42}[AEIMQUYcgkosw048]=$/);
 
 /**
- * One stored file as a client sees it (`T-FPLAT-035`). No field names the store, the bucket or
+ * One stored file as a client sees it. No field names the store, the bucket or
  * the key: where bytes live is the server's, and a vendor move changes none of this.
  * `uploadedAt` is null until `complete` confirmed the bytes; until then nothing can read it.
  */

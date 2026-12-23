@@ -1,5 +1,5 @@
 /**
- * Layer rules from CLAUDE.md, enforced as config-as-code (docs/engineering/03 §3).
+ * Layer rules from CLAUDE.md, enforced as config-as-code.
  * Dependency direction: apps/{web,mobile} → packages/data → packages/contracts →
  * packages/domain. apps/{api,worker} skip data and reach contracts directly — data is the
  * FRONTEND SDK, and the server implements the contract rather than consuming it.
@@ -68,8 +68,8 @@ module.exports = {
       name: 'studio-knows-no-host',
       severity: 'error',
       comment:
-        'The design studio is a box other products can use (docs/tasks/M05-design-studio.md, ' +
-        'The wall): its wire shapes and its pure logic name no lead, customer, proposal or ' +
+        'The design studio is a box other products can use: ' +
+        'its wire shapes and its pure logic name no lead, customer, proposal or ' +
         'project. So its two folders may import only themselves, the market formats ' +
         '(domain) and the shared wire conventions (contracts) — an allowlist, because a ' +
         'host module added later must be refused without this rule learning its name. The ' +
@@ -169,7 +169,7 @@ module.exports = {
       name: 'theme-standalone',
       severity: 'error',
       comment:
-        'theme is GENERATED from the live design system (docs/engineering/17 §6) and depends on nothing in the workspace. Renamed from tokens-standalone; the v1 packages/tokens was deleted with the v1 design system.',
+        'theme is GENERATED from the live design system and depends on nothing in the workspace. Renamed from tokens-standalone; the v1 packages/tokens was deleted with the v1 design system.',
       from: { path: '^packages/theme/' },
       // `[^/]+` after the lookahead is load-bearing. The obvious `^(packages/(?!tokens)|apps)/`
       // is DEAD: its first branch already ends in `/`, so the trailing `/` demanded
@@ -214,7 +214,7 @@ module.exports = {
       name: 'server-no-i18n-frontend-entries',
       severity: 'error',
       comment:
-        "apps/api and apps/worker take @raylinea/i18n's React-free root alone — a notification's words rendered when it is written (F6-08). ./react is the frontend's provider and hooks, ./rn installs Hermes globals; neither belongs in a server. Both forms, as web-no-db: the specifier and the on-disk path.",
+        "apps/api and apps/worker take @raylinea/i18n's React-free root alone — a notification's words rendered when it is written. ./react is the frontend's provider and hooks, ./rn installs Hermes globals; neither belongs in a server. Both forms, as web-no-db: the specifier and the on-disk path.",
       from: { path: '^apps/(api|worker)/' },
       to: { path: '^@raylinea/i18n/(react|rn)|^packages/i18n/(src|dist)/(react|rn)/' },
     },
@@ -303,7 +303,7 @@ module.exports = {
       name: 'devices-never-compute-money',
       severity: 'error',
       comment:
-        'F4-04: every money figure is computed on the server. The computations live on @raylinea/domain/server, and no package a phone or a browser bundles may import it — the two apps and every shared package they carry, WHOLE: data/server is what a Next server component in apps/web imports, so a server half of a shared package is still a device path. apps/api and apps/worker are the only callers. Listing every device package rather than following imports matters: packages resolve through dist/, which is never followed, so a transitive rule would not see a shared package reaching the entry.',
+        'every money figure is computed on the server. The computations live on @raylinea/domain/server, and no package a phone or a browser bundles may import it — the two apps and every shared package they carry, WHOLE: data/server is what a Next server component in apps/web imports, so a server half of a shared package is still a device path. apps/api and apps/worker are the only callers. Listing every device package rather than following imports matters: packages resolve through dist/, which is never followed, so a transitive rule would not see a shared package reaching the entry.',
       from: { path: '^(apps/(web|mobile)|packages/(ui|forms|i18n|theme|contracts|data|env))/' },
       // Same two-form match as `web-no-db`: the bare specifier before a build, the dist path after.
       to: { path: '^@raylinea/domain/server|^packages/domain/(src|dist)/server\\.' },
@@ -312,7 +312,7 @@ module.exports = {
       name: 'roof-kernel-has-its-own-entry',
       severity: 'error',
       comment:
-        'T-M05-002e: the design studio’s roof geometry (the wavefront, the faces, the shape library it hides) and part g’s site maths (the height map, the fit, the skyline, the sunlight) are on @raylinea/domain/studio-kernel alone. T-M05-004’s panel fill, its shade and its checker are there too, and T-M05-005’s steel maker, its cut plan, the weight on its feet, its checker, the wind zones along a roof’s edges (`roof-zones`) and the walkways it offers with the reach they bring (`steel-walks-offers`, `steel-walks-reach`), and T-M05-006’s wiring maker, the places of its inverters and the ways of its cables. The index is what every device bundles, the phone included, and the phone opens the studio as a page of the web app: nothing the index exports may reach the kernel, and the phone app never imports its entry. The hook that asks the kernel is on @raylinea/data/react/studio, so @raylinea/data and @raylinea/data/react, which the phone bundles, never reach it either.',
+        'the design studio’s roof geometry (the wavefront, the faces, the shape library it hides) and its site maths (the height map, the fit, the skyline, the sunlight) are on @raylinea/domain/studio-kernel alone. The panel fill, its shade and its checker are there too, and the steel maker, its cut plan, the weight on its feet, its checker, the wind zones along a roof’s edges (`roof-zones`) and the walkways it offers with the reach they bring (`steel-walks-offers`, `steel-walks-reach`), and the wiring maker, the places of its inverters and the ways of its cables. The index is what every device bundles, the phone included, and the phone opens the studio as a page of the web app: nothing the index exports may reach the kernel, and the phone app never imports its entry. The hook that asks the kernel is on @raylinea/data/react/studio, so @raylinea/data and @raylinea/data/react, which the phone bundles, never reach it either.',
       from: {
         path: '^packages/domain/src/index\\.ts$|^packages/data/src/(index|react/index)\\.ts$|^apps/mobile/',
       },
@@ -326,12 +326,12 @@ module.exports = {
       severity: 'error',
       comment:
         'apps/web and apps/mobile reach the API through @raylinea/data ONLY — the sole ' +
-        'initClient call is packages/data/src/client/client.ts (ADR-0023). A third-party ' +
+        'initClient call is packages/data/src/client/client.ts. A third-party ' +
         'HTTP client bypasses the contract, so contract drift stops being a compile error ' +
         'and becomes a runtime surprise. Complements — does NOT replace — the Biome fetch ban ' +
         'in apps/** (noRestrictedGlobals): a native fetch() via an untyped api<T>() has no ' +
         'import for a bundler graph to catch. No exemptions: the four app-local ' +
-        'client files this rule once anchored were deleted by ADR-0023/0024 (better-auth is ' +
+        'client files this rule once anchored were deleted (better-auth is ' +
         'banned outright by apps-never-touch-the-wire, not exempt).',
       from: {
         path: '^apps/(web|mobile)/',
@@ -356,7 +356,7 @@ module.exports = {
       name: 'package-index-only',
       severity: 'error',
       comment:
-        'apps reach a package ONLY through a path its package.json `exports` declares — never a deep source path (docs/engineering/02 §2). Generalises the former ui-index-only. theme is omitted deliberately: every one of its entry points is a declared subpath export. @raylinea/ui declares a `./styles.css` subpath export (resolved to `src/styles.css`) and a `./print` one (`src/print.ts`, the web print parts), so both are permitted alongside index. @raylinea/i18n declares `.`, `./react` and `./rn` — `./rn` is separate because importing it installs global Intl polyfills that must never enter a web bundle. `packages/contracts/src/locale.ts` needs no subpath: it is re-exported from index, which is how `lingui.config.js` reads the language set. The `@raylinea/*/src/` arm is LOAD-BEARING, not belt-and-braces: every package restricts its `exports`, so a deep source import does NOT resolve to a file — `resolved` stays the BARE SPECIFIER and a `^packages/` regex can never match it. With only the path arms this rule was INERT in exactly the case it exists to catch (found by injection, Track 9) — the same failure mode as the old `bullmq-fenced`.',
+        'apps reach a package ONLY through a path its package.json `exports` declares — never a deep source path. Generalises the former ui-index-only. theme is omitted deliberately: every one of its entry points is a declared subpath export. @raylinea/ui declares a `./styles.css` subpath export (resolved to `src/styles.css`) and a `./print` one (`src/print.ts`, the web print parts), so both are permitted alongside index. @raylinea/i18n declares `.`, `./react` and `./rn` — `./rn` is separate because importing it installs global Intl polyfills that must never enter a web bundle. `packages/contracts/src/locale.ts` needs no subpath: it is re-exported from index, which is how `lingui.config.js` reads the language set. The `@raylinea/*/src/` arm is LOAD-BEARING, not belt-and-braces: every package restricts its `exports`, so a deep source import does NOT resolve to a file — `resolved` stays the BARE SPECIFIER and a `^packages/` regex can never match it. With only the path arms this rule was INERT in exactly the case it exists to catch (found by injection, Track 9) — the same failure mode as the old `bullmq-fenced`.',
       from: { path: '^apps/' },
       to: {
         path: [
@@ -370,7 +370,7 @@ module.exports = {
       },
     },
 
-    /* ---- Structure standard (docs/engineering/02 §2) --------------------------------------------
+    /* ---- Structure standard --------------------------------------------
      * Every rule in this file is `error`. The former `warn` tier — "a rule today's code
      * still violates, flipping to error in the slice that fixes it" — is gone: the
      * restructure landed, and a permanently-warning rule is one nobody acts on. */
@@ -412,7 +412,7 @@ module.exports = {
       name: 'reference-pool-fenced',
       severity: 'error',
       comment:
-        'the REFERENCE pool is the RLS-subject pool with no tenant pinned — correct for the tables no tenant owns (the market pack, F1-12) and for nothing else. Only *.reference.repository.ts and common/db itself may reach it, so an unpinned read is always in a file whose name declares it, never a stray query inside a repository that is otherwise tenant-scoped.',
+        'the REFERENCE pool is the RLS-subject pool with no tenant pinned — correct for the tables no tenant owns (the market pack) and for nothing else. Only *.reference.repository.ts and common/db itself may reach it, so an unpinned read is always in a file whose name declares it, never a stray query inside a repository that is otherwise tenant-scoped.',
       from: {
         path: '^apps/',
         pathNot: '(\\.reference\\.repository\\.ts$|^apps/[^/]+/src/common/db/)',
@@ -490,7 +490,7 @@ module.exports = {
       name: 'no-bullmq',
       severity: 'error',
       comment:
-        'BullMQ is REMOVED (ADR-0025, Track 7) — orchestration is Temporal. This replaced ' +
+        'BullMQ is REMOVED (Track 7) — orchestration is Temporal. This replaced ' +
         '`bullmq-fenced`, which confined queue construction to processors and common/queue. ' +
         'That rule went inert the moment the packages were uninstalled: it filtered on ' +
         "dependencyTypes 'npm', and an uninstalled import resolves to nothing, so the one case " +
@@ -534,7 +534,7 @@ module.exports = {
       name: 'adapters-no-domain-internals',
       severity: 'error',
       comment:
-        'adapters implement ports (contracts/src/ports) and may use domain only through its index — never reach into an engine. INERT until the adapters package exists: it is created by the first module that needs a provider adapter (docs/engineering/07). Kept so the rule lands with the package rather than after it.',
+        'adapters implement ports (contracts/src/ports) and may use domain only through its index — never reach into an engine. INERT until the adapters package exists: it is created by the first module that needs a provider adapter. Kept so the rule lands with the package rather than after it.',
       from: { path: '^packages/adapters/' },
       to: { path: '^packages/domain/src/(?!index)' },
     },

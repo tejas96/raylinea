@@ -56,7 +56,7 @@ function tapped(touch: WiringTouch | null, moves: WiringMoves): void {
 }
 
 /**
- * A finger on the house in the Wiring step (`T-M05-006`): a tap opens the string, the inverter or the
+ * A finger on the house in the Wiring step: a tap opens the string, the inverter or the
  * cable under it; with a string open it paints panels onto it or off it; with a cable open it pulls a white
  * dot; with a thing in hand it carries that. A press on nothing of these is the camera's.
  */

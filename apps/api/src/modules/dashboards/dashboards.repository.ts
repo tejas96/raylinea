@@ -45,7 +45,7 @@ export interface OwnerFacts {
   readonly wonInWindow: { readonly count: number; readonly medianMinor: MinorUnits | null };
   readonly target: MinorUnits | null;
   readonly pipeline: readonly { stage: LeadStage; count: number }[];
-  /** The open proposals as the forecast weighs them, and by their lead's funnel stage (`M13-03`). */
+  /** The open proposals as the forecast weighs them, and by their lead's funnel stage. */
   readonly openProposals: readonly OpenProposalValue[];
   readonly openByStage: readonly OpenProposalStageValue[];
   readonly proposalsUnopened: Awaited<ReturnType<typeof proposalsUnopenedOf>>;
@@ -53,9 +53,9 @@ export interface OwnerFacts {
 }
 
 /**
- * The owner dashboard's reads (`SCR-M13-01`) in ONE tenant transaction, so every figure is of the
+ * The owner dashboard's reads in ONE tenant transaction, so every figure is of the
  * same moment: leads under the reader's lead scope, projects under their project scope, money under
- * the money scope (`M11-56`), and the target the company's own.
+ * the money scope, and the target the company's own.
  */
 @Injectable()
 export class DashboardsRepository {

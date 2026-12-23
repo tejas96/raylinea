@@ -9,7 +9,7 @@ import { StudioSteelPartShape } from './StudioSteelPartShape';
 type LegStudio = Pick<StudioScreen, 'steel' | 'canUndo' | 'moves' | 'units' | 'numberEntry'>;
 
 /**
- * What a picked leg opens at the foot (`T-M05-005`): its section (`M08`), its row's height (`M19`), the
+ * What a picked leg opens at the foot: its section (`M08`), its row's height (`M19`), the
  * line while legs are placed (`M16`, `M25`), and a leg taken out (`M17`). `null` with none of them open.
  */
 export function steelLegSheet({

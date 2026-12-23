@@ -3,7 +3,7 @@ import { subjectAddressOf } from '../../src/notifications/subject-address';
 
 const LEAD = '0190f3b6-7a1c-7c3e-9d2a-5b8e4f6a1c20';
 
-describe('subjectAddressOf — where a notification opens (F6-02)', () => {
+describe('subjectAddressOf — where a notification opens', () => {
   it.each([
     ['a dunning or trial notice opens Billing', 'dunning_event', undefined, 'more/billing'],
     ['a lead notice opens that lead', 'lead', LEAD, `leads/${LEAD}`],

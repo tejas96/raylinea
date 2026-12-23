@@ -26,10 +26,10 @@ import { asksOpen } from './internal/page-rules';
 type PageHead = Pick<CustomerPage, 'company' | 'person'> & { readonly language: UiLanguage };
 
 /**
- * The customer's one page (`F5-19`): the proposal, then the progress, then the solar file, at one
- * address — or the honest page of a link that cannot serve (`F5-25`), which names the company and a
+ * The customer's one page: the proposal, then the progress, then the solar file, at one
+ * address — or the honest page of a link that cannot serve, which names the company and a
  * person and nothing of the customer. One read answers whichever the deal's state calls for; no
- * billing state and no money owed is ever read on the way (`F5-23`, `F5-24`).
+ * billing state and no money owed is ever read on the way.
  */
 @Injectable()
 export class CustomerLinkPageService {
@@ -101,7 +101,7 @@ export class CustomerLinkPageService {
     return { download: await this.versions.pdfOf(visit.tenantId, visit.served.versionId) };
   }
 
-  /** A file the page lists, checked against the link's phase (`F5-21`): only a won deal's page lists any. */
+  /** A file the page lists, checked against the link's phase: only a won deal's page lists any. */
   async file(token: string, fileId: string, now: number): Promise<FileDownload | null> {
     const visit = await this.servingVisit(token, now);
     if (visit === null || visit.serving.kind !== 'serves') return null;
@@ -115,7 +115,7 @@ export class CustomerLinkPageService {
     return (await this.pages.read(presented, now))?.visit ?? null;
   }
 
-  /** The company as the page dresses itself (`F5-81`), the reader's language and the person to call. */
+  /** The company as the page dresses itself, the reader's language and the person to call. */
   private async headOf(visit: LinkVisit): Promise<PageHead> {
     const { inForce } = await this.settings.forProposals(visit.tenantId);
     const identity = inForce.companyIdentity.value;
@@ -141,12 +141,12 @@ export class CustomerLinkPageService {
   }
 }
 
-/** The honest page of a link that cannot serve (`F5-25`): why, the company, a person — nothing else. */
+/** The honest page of a link that cannot serve: why, the company, a person — nothing else. */
 function off(head: PageHead, reason: LinkFailureReason): CustomerPage {
   return { ...head, kind: 'off', off: { reason }, mayAsk: false };
 }
 
-/** The proposal phase (`F5-32`): the served version, what was answered on it, and what may still be done. */
+/** The proposal phase: the served version, what was answered on it, and what may still be done. */
 function proposalOf(
   read: PageRead,
   served: ServedVersion,

@@ -4,11 +4,11 @@ import { ENERGY_SOURCE_WORD, energySourceLabel } from '../src/copy/energy-source
 import { createTranslator } from '../src/runtime';
 
 /**
- * `F8-08` — the two source labels are fixed copy, and the database name and the tolerance inside
+ * The two source labels are fixed copy, and the database name and the tolerance inside
  * them are never translated.
  */
 describe('energySourceLabel', () => {
-  it('reads the fixed English copy (F8-08)', async () => {
+  it('reads the fixed English copy', async () => {
     const { t } = await createTranslator('en');
     expect(energySourceLabel(t, { kind: 'record', databases: ['SARAH3'] })).toBe(
       'Real · PVGIS (SARAH3)',
@@ -19,7 +19,7 @@ describe('energySourceLabel', () => {
     expect(energySourceLabel(t, { kind: 'estimate' })).toBe('Built-in estimate ±10%');
   });
 
-  it('prints each database once, in ladder order, however the source was gathered (F8-24)', async () => {
+  it('prints each database once, in ladder order, however the source was gathered', async () => {
     const { t } = await createTranslator('en');
     expect(energySourceLabel(t, { kind: 'record', databases: ['ERA5', 'SARAH3', 'SARAH3'] })).toBe(
       'Real · PVGIS (SARAH3, ERA5)',
@@ -27,7 +27,7 @@ describe('energySourceLabel', () => {
   });
 
   it.each(UI_LANGUAGES)(
-    'names the database and the tolerance unchanged in every language (F8-08)',
+    'names the database and the tolerance unchanged in every language',
     async (language) => {
       const { t } = await createTranslator(language);
       expect(energySourceLabel(t, { kind: 'record', databases: ['SARAH3', 'ERA5'] })).toContain(

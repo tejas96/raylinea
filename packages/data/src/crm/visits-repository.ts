@@ -4,11 +4,11 @@ import { createCreationKeys } from '../client/creation-key';
 import { bodyAt } from '../errors/errors';
 
 /**
- * The site-visit booking (`M02-46`…`M02-48`): who can take it, book one, or reschedule a no-show
+ * The site-visit booking: who can take it, book one, or reschedule a no-show
  * into a successor. Each write answers the lead as it now stands.
  */
 export interface VisitsRepository {
-  /** Every active member holding survey — whom a booking accepts — by name (`M02-46`, D15). */
+  /** Every active member holding survey — whom a booking accepts — by name. */
   surveyors(signal?: AbortSignal): Promise<MemberRef[]>;
   /** One key per lead and body: a retried send books one visit. */
   book(leadId: string, body: BookVisit): Promise<LeadDetail>;

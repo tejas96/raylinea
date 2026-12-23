@@ -9,7 +9,7 @@ import { type SkyLight, skyLightOf } from './site-sky-light';
 import { type Eye, layerAt, type Skyline, type SkylineGround } from './site-skyline';
 
 /**
- * The one shade model (`T-M05-002`, roof step S1): what stands between a roof and the sun, read
+ * The one shade model (roof step S1): what stands between a roof and the sun, read
  * the same by the 3D shadows, the Sunlight share and the sun chart. The height map moved where the
  * person lined it up, cut out under the roofs they drew; their roofs laid in at their own height
  * and slope; the far hills. Every eye stands a panel's height over the roof as drawn, and every
@@ -223,7 +223,7 @@ export function sunBlockersOf(input: {
   for (const layer of layers) {
     for (const h of layer.heights) if (h > topM) topM = h;
   }
-  // A thing that lets some sun through — a tree's crown — stands on layers of its own (`T-M05-003`).
+  // A thing that lets some sun through — a tree's crown — stands on layers of its own.
   const see = seeThroughOf(input.drawn.prisms, layers, prismTopAt);
   return { layers, topM, drawn: input.drawn, far: input.far, sky: input.sky, see };
 }
@@ -296,7 +296,7 @@ export function siteBlockersOf(
     readonly lineUp: SiteLineUp;
     readonly far: Skyline | null;
     readonly skyShare: number | undefined;
-    /** Where the things cut the scan's shade (`objectShadeOf`, `T-M05-003`). */
+    /** Where the things cut the scan's shade (`objectShadeOf`). */
     readonly cuts?: readonly RoofCut[];
   },
 ): SunBlockers {

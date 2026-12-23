@@ -28,7 +28,7 @@ import {
 } from './support';
 
 /**
- * The sparse override on a platform item (`M01-37`, `M01-38`, AC-8, AC-10), against REAL state:
+ * The sparse override on a platform item, against REAL state:
  * a preferred item ranks first, its tax and rate come from the override, an archived item lists
  * only under its filter; a clear resets every field and ends the rate with one dated absence,
  * the history kept (b11); an own SKU has no override; each act records one entry.

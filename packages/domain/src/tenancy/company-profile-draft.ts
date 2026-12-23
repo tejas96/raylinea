@@ -107,7 +107,7 @@ function bankAtRead({
   };
 }
 
-/** The life's first part, or the part that owes something in its place — it opens itself (`SCR-M01-05`). */
+/** The life's first part, or the part that owes something in its place — it opens itself. */
 export function companyProfileOpenAtRead(
   stored: CompanyProfileStored,
   tax: TaxPack,

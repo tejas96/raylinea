@@ -9,7 +9,7 @@ import type { FrameTo } from './camera-framing';
 import { worldPointAt } from './scene-point';
 
 /**
- * The studio camera never stands in our own house nor under the ground (`T-M05-002`): a house is
+ * The studio camera never stands in our own house nor under the ground: a house is
  * solid from its top down, so a camera over the top under it is clear. At a wall the camera climbs along
  * it, a little with each step; where it can not, the way that is blocked stops and the others go on.
  * A zoom out is never held: out of a corner it goes to the nearest place that is clear.

@@ -24,7 +24,7 @@ type NativeEditorSurfaceProps = EditorSurfaceProps & {
 };
 
 /**
- * `F7-21`'s one sheet grammar, PERFORMED instead of described: a sheet on mobile, a side panel on
+ * The one sheet grammar, PERFORMED instead of described: a sheet on mobile, a side panel on
  * desktop — sheets, not pages. Every editor in the product mounts this instead of picking a form.
  *
  * **The measurement is the layer's own width, never a hardcoded phone assumption.** A tablet in

@@ -2,7 +2,7 @@ import type { ObjectShown } from '@raylinea/data/react';
 import type { GroundPoint } from '@raylinea/domain';
 
 /**
- * The turn handle of the picked thing in the top view (`T-M05-003`; owner 2026-12-05: a thing can
+ * The turn handle of the picked thing in the top view (owner 2026-12-05: a thing can
  * be turned, and its controls stand next to it): a round knob past the thing's north side, as it is
  * turned; a drag round the thing turns it, in whole degrees, or in 15° steps with Shift held. Only
  * a thing added by hand that has sides to turn has one: not a round, a neighbour's outline, a

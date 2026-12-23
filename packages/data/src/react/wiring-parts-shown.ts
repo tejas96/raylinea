@@ -23,7 +23,7 @@ import type { BoardRow, BoxRow } from './wiring-boards-shown';
 import type { InverterNamed } from './wiring-inverter-name';
 
 /**
- * What each part over the bar of the Wiring step shows (`T-M05-006`), as values: the page says the words. A
+ * What each part over the bar of the Wiring step shows, as values: the page says the words. A
  * length a cable has not told yet is `null`, and its place waits.
  */
 

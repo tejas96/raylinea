@@ -22,7 +22,7 @@ export function decimalOf(pack: MarketPack, amount: MinorUnits): string {
 }
 
 /**
- * What a list price bills today (`F1-29`): the platform sale `platformSaleTotal` collects, worked
+ * What a list price bills today: the platform sale `platformSaleTotal` collects, worked
  * out by the one tax computation — the price alone while the platform is not registered.
  */
 export function saleOfList(pack: MarketPack, list: MinorUnits): SaleWire {

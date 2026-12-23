@@ -1,7 +1,7 @@
 import type { RoofAsked, SteelClash, SteelNote } from './steel-said';
 
 /**
- * What the steel maker says of its tables, as lines a person reads (`T-M05-005`, `E25`): each note on
+ * What the steel maker says of its tables, as lines a person reads: each note on
  * the card or in More with what to do, and in the engineer's list — one line a kind, the rows it is on
  * named. A few kinds reach the person another way and are left out here: the card's own notes (legs
  * moved or stuck, rows with no maker, beams not known), a cap on a column stub (the engineer's caps),

@@ -121,7 +121,7 @@
   max-width: 300px;
 }
 
-/* A status beside the title, on its line (`SCR-M01-13`'s *Active*) — outside the heading, so the
+/* A status beside the title, on its line — outside the heading, so the
    dialog's name stays the title alone. */
 .hg-overlay-title-line {
   display: flex;

@@ -14,7 +14,7 @@ import { LoadingBars } from '../LoadingBars/LoadingBars.native';
 import type { PaymentTermsCardView, PaymentTermsListProps } from './PaymentTermsSettings.types';
 
 /**
- * The Payment terms page in the phone's one column (`SCR-M01-20` m20-a), inside the shell's
+ * The Payment terms page in the phone's one column, inside the shell's
  * scrolling page: the saved line under the bar's title, the head, a card per template that shows
  * its split, and the closing line. The archived view swaps in the archived cards (m20-n8).
  */

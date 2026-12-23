@@ -17,11 +17,11 @@ import {
 const LOADING: Read<SkyPictureWire> = { kind: 'loading' };
 
 /**
- * The sky picture a studio opens on (`T-M05-002`): the site's ground plan, whose pictures and tiles
+ * The sky picture a studio opens on: the site's ground plan, whose pictures and tiles
  * the browser loads from Google (the owner's plan of 11 Dec 2026), or — where the plan fails, or
  * its wide picture does not load in the browser (`refuseGround`) — today's sky picture route,
  * fetched for this opening and dropped with it. Where the design picks it, Google's straight-down
- * picture from the site's height data shows in its place (`T-M05-002`, part g); the pick is saved
+ * picture from the site's height data shows in its place; the pick is saved
  * with the design (`savedStraightDown`), so a reader sees the pick as saved.
  * The sky picture stays read while the straight-down one shows: the line-up is worked from it and
  * Compare lays it under the photo, and switching back asks Google nothing again.

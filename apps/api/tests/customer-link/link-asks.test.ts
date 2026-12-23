@@ -28,8 +28,8 @@ import {
 } from './support';
 
 /**
- * What the customer does on their link (`T-F5-001`, `T-F5-008`, `T-M06-025`, `T-M06-030`; `F5-43`…
- * `F5-49`, `F5-52`…`F5-54`, `M06-45`, `M06-55`): an answer is recorded once per version, with its
+ * What the customer does on their link:
+ * an answer is recorded once per version, with its
  * acceptance evidence, the tasks it moves and the people it tells — and a person still confirms
  * the win.
  */
@@ -93,7 +93,7 @@ describe.skipIf(skip)(
       await world.close();
     });
 
-    it('a question is kept as written, shown as received, and raises a call task and a notice (F5-52, F5-53)', async () => {
+    it('a question is kept as written, shown as received, and raises a call task and a notice', async () => {
       const deal = await aSharedDeal();
       const text = 'Who cleans the panels?';
       const reply = await linkAct(world, deal.token, 'questions', { text });
@@ -114,7 +114,7 @@ describe.skipIf(skip)(
       ]);
     });
 
-    it('a call request is the customer’s consent: one open call task per lead, moved by a second request (F5-54)', async () => {
+    it('a call request is the customer’s consent: one open call task per lead, moved by a second request', async () => {
       const deal = await aSharedDeal();
       const tomorrow = new Date(Date.now() + MINUTES_PER_DAY * MINUTE_MS).toISOString();
       const first = await linkAct(world, deal.token, 'call-requests', { at: null });
@@ -139,7 +139,7 @@ describe.skipIf(skip)(
       ['a call request', 'call-requests', { at: null }],
       ['an Accept', 'accept', null],
     ])(
-      '%s wakes a snoozed lead as activity, never as a person’s act, so its task is never hidden (M02-51, T-F5-008)',
+      '%s wakes a snoozed lead as activity, never as a person’s act, so its task is never hidden',
       async (_act, act, body) => {
         const deal = await aSharedDeal();
         const snoozed = await owner().call('POST', `/leads/${deal.leadId}/snooze`, {

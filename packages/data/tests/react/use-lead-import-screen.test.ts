@@ -17,7 +17,7 @@ import {
 /** The poll's interval, and room for one more read after it. */
 const POLLED_MS = 6000;
 
-describe('the lead import wizard, through the real client (SCR-M02-05)', () => {
+describe('the lead import wizard, through the real client', () => {
   const opened = async (address: string | null = JOB_ID) => {
     const wizard = mountedWizard(address);
     await waitFor(() => expect(wizard.screen().job?.id).toBe(JOB_ID));

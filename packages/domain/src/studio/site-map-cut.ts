@@ -5,7 +5,7 @@ import type { HeightGrid, SiteLineUp } from './site-data';
 import { distanceToRing, ringBox } from './site-grid';
 
 /**
- * The height map cut out under the person's drawn roofs (`T-M05-002`, roof step S1): the one rule
+ * The height map cut out under the person's drawn roofs (roof step S1): the one rule
  * the 3D shadows' caster and the shade model both cut by, so they see the same map. The model of
  * the drawn roofs stands in for what is cut.
  */

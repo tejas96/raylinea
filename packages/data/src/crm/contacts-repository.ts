@@ -14,14 +14,14 @@ import { bodyAt, bodyOrRefusalAt } from '../errors/errors';
 
 /**
  * What a contact's save came to: the contact, or the record its number already belongs to — shown
- * with the dedupe sheet's facts, pointing to Merge (`M02-02`). Nothing was saved in the second case.
+ * with the dedupe sheet's facts, pointing to Merge. Nothing was saved in the second case.
  */
 export type ContactSaveOutcome =
   | { readonly kind: 'saved'; readonly contact: Contact }
   | { readonly kind: 'phone_taken'; readonly match: DedupeMatchWire };
 
 /**
- * A customer's contacts (`M02-34`): name, number and role label, and the one primary — the customer
+ * A customer's contacts: name, number and role label, and the one primary — the customer
  * themself unless a contact is named — with the company's role labels.
  */
 export interface ContactsRepository {

@@ -26,7 +26,7 @@ const PANEL_WIDTH = 960;
 const PANEL_ABOVE = 720;
 
 /**
- * The catalog import wizard on the web (`SCR-M01-17`): a 960px non-modal side panel over the page
+ * The catalog import wizard on the web: a 960px non-modal side panel over the page
  * that opened it, drawing the 1536 frames, and below the panel's width a sheet drawing the 375
  * frames — full height for the four steps, sized to its content for the two waits. Which width is
  * drawn is `EditorSurface`'s answer, never the window's.

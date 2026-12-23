@@ -19,7 +19,7 @@ import {
 } from './roof-step-state';
 
 /**
- * The roof step's moves among many roofs (`T-M05-002`, part e): a closed roof takes its place, a
+ * The roof step's moves among many roofs: a closed roof takes its place, a
  * chip makes it another kind, Join makes two roofs one and a kind's chip parts them again, and Cut
  * to edge trims it to its neighbour. Each is one change, with Undo.
  */
@@ -138,7 +138,7 @@ export function closed(
   if (state.kind !== 'drawing') return stay(state);
   const close = draftClose(state.corners, document.roofs, event.id, event.tracedOn, event.ghost);
   if (close.kind === 'refused') return stay({ ...state, refused: close.refusal });
-  // The first roof keeps the picture it was drawn on (M04-10).
+  // The first roof keeps the picture it was drawn on.
   const first = document.roofs.length === 0 && document.drawnOn === null;
   const index = document.roofs.length;
   const stamped = { ...document, drawnOn: first ? event.stamp : document.drawnOn };

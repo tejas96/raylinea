@@ -14,7 +14,7 @@ import type { SurfaceRead } from '../UnavailableNote';
 export interface ActivityEntry {
   id?: string | number;
   /**
-   * What kind of thing happened. **An open vocabulary** — the default registry covers `SCR-M02-04`'s
+   * What kind of thing happened. **An open vocabulary** — the default registry covers the
    * thirteen (`note`, `call`, `agent-call`, `stage`, `assignment`, `proposal`, `link-open`, `survey`,
    * `design`, `sign-off`, `payment`, `document`, `task`, `system`) plus `dunning` and `reversal`, and
    * an unknown kind renders with a neutral mark and its code as its name until a screen names it.
@@ -113,7 +113,7 @@ export interface ActivityStreamProps {
   onLoadMore?: () => void;
   loadingMore?: boolean;
   /**
-   * `SCR-M02-04`'s `timeline-filtered`. It changes the empty sentence: a filtered stream with no
+   * The `timeline-filtered`. It changes the empty sentence: a filtered stream with no
    * matches says *the filters* are narrow, not that the record has no activity, and its action clears
    * the filters rather than offering to add anything.
    */
@@ -183,7 +183,7 @@ export interface StreamEntryProps {
 /**
  * A few timeline entries on their own — a card's latest activity, with no count, paging or read
  * states of its own — drawn by the stream's own entry and frame, so a project's activity and a
- * lead's timeline are one look (`M08-17`, `M02-35`).
+ * lead's timeline are one look.
  */
 export interface StreamEntriesProps {
   entries: ActivityEntry[];

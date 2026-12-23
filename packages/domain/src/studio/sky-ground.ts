@@ -3,7 +3,7 @@ import { coordinateOf, type GroundBox, type GroundPoint, groundOf } from './grou
 import type { DesignMount } from './vocabulary';
 
 /**
- * The studio's ground (`T-M05-002`, the owner's plan of 11 Dec 2026): one wide Google picture sized
+ * The studio's ground (the owner's plan of 11 Dec 2026): one wide Google picture sized
  * by the design's mount, a wider one for zooming out, and Google's sharp tiles only where a person
  * zooms in. Every zoom here is Google's, drawn at twice the density: a zoom-z picture or
  * tile holds 512 pixels where Google's zoom-z world holds 256 points, so zoom 20 is about 7 cm a

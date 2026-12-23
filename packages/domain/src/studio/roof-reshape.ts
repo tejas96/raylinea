@@ -4,7 +4,7 @@ import type { RoofSide } from './roof-parts';
 import { CORNER_GAP_M } from './roof-shape';
 
 /**
- * A roof on a new outline (`T-M05-002`, part e): after Join made two roofs one, or Cut to edge
+ * A roof on a new outline: after Join made two roofs one, or Cut to edge
  * trimmed one. Each side that still stands where it stood keeps what it held.
  */
 

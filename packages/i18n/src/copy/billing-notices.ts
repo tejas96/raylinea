@@ -6,12 +6,12 @@ import {
   pauseNoticeOf,
 } from '@raylinea/domain';
 /**
- * The words of a billing notice (`M12-39`, `M12-41`, `M12-42`) as an EPC Owner reads it in the app
+ * The words of a billing notice as an EPC Owner reads it in the app
  * and on the push. The api renders them in the owner's language when the notice is told and stores
- * them as written (`F6-08`).
+ * them as written.
  *
  * Honest by construction: every notice names the state, what will actually happen and the one way
- * out, and none names a loss of data, because nothing is ever deleted (`BM-32`). What is paused and
+ * out, and none names a loss of data, because nothing is ever deleted. What is paused and
  * what still works are read off the soft-block matrix (`pauseNoticeOf`), never typed here.
  */
 import type { MessageRef, Translator } from '../runtime';
@@ -33,7 +33,7 @@ const CAPABILITY_NAMES = {
   team_invites: /*i18n*/ { id: 'team invites' },
 } satisfies Record<BillingCapability, MessageRef>;
 
-/** One capability as a sentence names it (`M12-31`). */
+/** One capability as a sentence names it. */
 export function billingCapabilityName(
   translate: Translator['t'],
   capability: BillingCapability,
@@ -132,7 +132,7 @@ function listed(
   return { paused: names(paused), working: names(stillWorks) };
 }
 
-/** One notice's words: its facts, then the one way out (`M12-39`, `M12-41`). */
+/** One notice's words: its facts, then the one way out. */
 export function billingNoticeWords(
   translate: Translator['t'],
   notice: BillingNotice,

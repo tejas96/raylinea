@@ -12,8 +12,8 @@ import { DESIGN, LEAD, PROPOSAL, proposalDetail, proposalRow } from './proposals
 import { provided, sell } from './proposals-origin';
 
 /**
- * The proposal screens' view models through the real client (`T-M06-018`, `T-M06-019`,
- * `T-M06-001`): a first share hands off on its answer — the link exists only then — a draft opens in
+ * The proposal screens' view models through the real client:
+ * a first share hands off on its answer — the link exists only then — a draft opens in
  * the builder and any other proposal on its own page, and a proposal started for a home lead starts
  * in Quick mode.
  */
@@ -123,7 +123,7 @@ describe('the track screen — a share is the act itself, and hands off on its a
     expect(performed.opened).toEqual([`builder:${PROPOSAL}`, `lead:${LEAD}`, 'dial:+919850012345']);
   });
 
-  it('the cover and the summary show the version sent, never a later draft edit (M06-43)', async () => {
+  it('the cover and the summary show the version sent, never a later draft edit', async () => {
     const sent = proposalDetail({ priceInclusive: '190575.00', status: 'shared' });
     const summary = {
       version: 1,
@@ -163,7 +163,7 @@ describe('the track screen — a share is the act itself, and hands off on its a
     expect(shown.kind === 'ready' ? shown.value.money?.payable.amount : null).toBe('250000.00');
   });
 
-  it('Call opens the lead, never the dialler, for a customer who may not be called (M02-44)', async () => {
+  it('Call opens the lead, never the dialler, for a customer who may not be called', async () => {
     sell.proposal = proposalDetail({ standing: 'opened', status: 'shared', canDial: false });
     const performed = nothing();
     const view = renderHook(() => useProposalTrackScreen(PROPOSAL, trackMoves(performed)), {

@@ -14,7 +14,7 @@ const REGISTERED = {
   },
 };
 
-describe('platformSaleTotal — what the gateway collects for a sale (BM-40, F1-28)', () => {
+describe('platformSaleTotal — what the gateway collects for a sale', () => {
   it.each([
     { name: 'nothing', list: 0 },
     { name: 'a month of Starter', list: 199_900 },

@@ -13,7 +13,7 @@ import { useConnection } from './use-connection';
 import { useTenantId } from './use-tenant-id';
 
 /**
- * LiDAR's scan (`T-M05-002g`): whether it is here, the straight-down photo it wears, and where it
+ * LiDAR's scan: whether it is here, the straight-down photo it wears, and where it
  * sees each drawn building — asked off the page's thread while LiDAR is on, again when a roof or the
  * line-up changes, an answer to an older ask dropped.
  */

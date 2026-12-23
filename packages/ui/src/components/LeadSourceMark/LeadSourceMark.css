@@ -1,4 +1,4 @@
-/* LeadSourceMark — where an enquiry came from, as a glyph and its word (`M02-13`). The word is
+/* LeadSourceMark — where an enquiry came from, as a glyph and its word. The word is
    information, so it takes --text-secondary; the glyph repeats it. */
 
 .hg-lead-source {

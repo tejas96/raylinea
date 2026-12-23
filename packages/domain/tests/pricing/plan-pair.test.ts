@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { TIERS, type Tier } from '../../src/commerce/tiers';
 import { againstOptionsOf, planPairOf } from '../../src/pricing/plan-pair';
 
-describe('planPairOf — two different plans, always (SCR-M12-01)', () => {
+describe('planPairOf — two different plans, always', () => {
   it.each([
     {
       name: 'two different plans stay',

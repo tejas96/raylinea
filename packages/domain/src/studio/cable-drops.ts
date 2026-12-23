@@ -27,7 +27,7 @@ import { minus, plus } from './wiring-places';
 import type { CableWall } from './wiring-shapes';
 
 /**
- * Where a cable leaves a roof (`T-M05-006`): over its parapet and down its wall, onto a lower roof or to
+ * Where a cable leaves a roof: over its parapet and down its wall, onto a lower roof or to
  * the wall's own points over the ground, and down a post where a roof has no walls.
  */
 

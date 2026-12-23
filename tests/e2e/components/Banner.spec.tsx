@@ -114,7 +114,7 @@ test('a pill has no action row and reports no form', async ({ mount }) => {
 
 test('a dismissible banner names where focus lands once it has gone', () => {
   const dismissible = (
-    // @ts-expect-error a control that removes itself names where focus lands (T-SHELL-014)
+    // @ts-expect-error a control that removes itself names where focus lands
     <Banner title={title} dismissible onDismiss={() => {}} dismissLabel={title} />
   );
   expect(dismissible).toBeTruthy();

@@ -30,9 +30,9 @@ export type LeadWorkOutcome = Keyed<LeadDetail> | { readonly outcome: 'not-found
 const NOT_FOUND = { outcome: 'not-found' } as const;
 
 /**
- * Logging what happened on a lead (`M02-35`, `M02-43`) on the runtime pool: each a timeline entry
- * that carries its create's retry key, so a retried send writes nothing twice (`F4-07`), and any
- * entry returns a dormant lead to its stage (`M02-52`).
+ * Logging what happened on a lead on the runtime pool: each a timeline entry
+ * that carries its create's retry key, so a retried send writes nothing twice, and any
+ * entry returns a dormant lead to its stage.
  */
 @Injectable()
 export class CrmCallsRepository {
@@ -40,9 +40,9 @@ export class CrmCallsRepository {
   constructor(@Inject(TENANT_DB) private readonly db: TenantPool) {}
 
   /**
-   * A call (`M02-43`): answered moves a `new` lead to `contacted` and clears the failed tries; no
+   * A call: answered moves a `new` lead to `contacted` and clears the failed tries; no
    * answer counts one more and keeps one retry, due inside the calling window — on a lead someone
-   * may still dial and is working (`M02-44`).
+   * may still dial and is working.
    */
   async logCall(
     reader: LeadReader,
@@ -82,7 +82,7 @@ export class CrmCallsRepository {
     });
   }
 
-  /** A note on the lead's timeline (`M02-35`). */
+  /** A note on the lead's timeline. */
   async addNote(
     reader: LeadReader,
     leadId: string,
@@ -156,7 +156,7 @@ async function answered(
   await closeTasksRaisedBy(tx, locked.tenantId, locked.leadId, ['retry_after_no_answer']);
 }
 
-/** One more failed try since the last answered call, shown to the lead's owner (`M02-43`). */
+/** One more failed try since the last answered call, shown to the lead's owner. */
 async function countUnanswered(tx: DbTransaction, locked: LockedLead): Promise<void> {
   await tx
     .update(lead)
@@ -165,7 +165,7 @@ async function countUnanswered(tx: DbTransaction, locked: LockedLead): Promise<v
 }
 
 /**
- * A retry is scheduled only for a number someone may dial (`M02-44`) on a lead being worked: an
+ * A retry is scheduled only for a number someone may dial on a lead being worked: an
  * active one, or a dormant one this very call returned. A parked or closed lead raises no call task
  * — a snoozed one wakes with its own, a lost or disqualified one waits for a reopen.
  */

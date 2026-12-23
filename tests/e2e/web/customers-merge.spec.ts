@@ -16,7 +16,7 @@ import { freshMobile } from '../support/phone';
 import { passTheOwnersMark } from '../support/shell';
 
 /**
- * `/customers/merge` (`SCR-M02-06`, T-M02-006): the owner meets one family entered twice — Sunita
+ * `/customers/merge`: the owner meets one family entered twice — Sunita
  * and Vinayak enquired separately. The merge sleeps until every differing field is picked; before it
  * runs the page says what moves, what the other record becomes, that no money changes and that it
  * cannot be undone; it runs only on the press, and lands calm on *Open customer*. A new company is

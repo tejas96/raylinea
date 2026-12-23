@@ -52,7 +52,7 @@ const RECONNECT_AFTER_MS = 15_000;
 
 /**
  * Runs workflow STEPS (activities) inside the api, beside the tables and repositories they write
- * (owner ruling, `T-M01-030`): the worker holds each workflow's sequence, this holds its steps, so
+ * (owner ruling): the worker holds each workflow's sequence, this holds its steps, so
  * no step needs a second copy of a module's repositories, audit entries or rules.
  *
  * One activities-only Temporal worker per registered queue — no workflow bundle, so it never polls
@@ -61,7 +61,7 @@ const RECONNECT_AFTER_MS = 15_000;
  * `raylinea_test` taking the dev api's steps would run them against the wrong database.
  *
  * Started in the background and reconnected while Temporal is unreachable, so an outage never
- * stops the api booting or serving reads (`T-FPLAT-064`). The reconnect is per process by design;
+ * stops the api booting or serving reads. The reconnect is per process by design;
  * a periodic JOB is a Temporal Schedule, created here once per cluster.
  */
 @Injectable()

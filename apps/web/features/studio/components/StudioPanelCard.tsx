@@ -82,7 +82,7 @@ function CardFits({ card, words }: { card: PanelCard; words: StudioCanvasWords['
 }
 
 /**
- * One panel on the shelf (`T-M05-004`, S19): drawn to its true shape, then its watts, who makes it,
+ * One panel on the shelf: drawn to its true shape, then its watts, who makes it,
  * its marks and how many fit on these roofs. One press picks it; the foot of the picker uses it.
  */
 export function StudioPanelCard({

@@ -20,7 +20,7 @@ const NONE: StudioOpenFacts = {
   step: IDLE,
 };
 
-/** The foot is held in the one order the way back closes in (`T-M05-002`). */
+/** The foot is held in the one order the way back closes in. */
 describe('footHolderOf', () => {
   it.each([
     // what is open → who holds the foot

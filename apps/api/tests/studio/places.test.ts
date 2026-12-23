@@ -9,7 +9,7 @@ import { skipWithoutDatabase } from '../support/fixture';
 import { aStaffedCompany, openStudioWorld, preset, type StudioWorld } from './support';
 
 /**
- * The place search of Site details on the wire (`T-M05-001a`): a found place is read as the
+ * The place search of Site details on the wire: a found place is read as the
  * company's market reads it, a map service that is down is answered as "not available" — never as
  * an error — and the search is the design grant's alone.
  */

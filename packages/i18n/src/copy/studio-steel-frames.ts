@@ -5,7 +5,7 @@ import type { Translator } from '../runtime';
 type T = Translator['t'];
 
 /**
- * A company's own frames (`T-M05-005`): the frames it keeps for every design, who
+ * A company's own frames: the frames it keeps for every design, who
  * signed each and up to what, beside this roof's own facts. A figure comes in the reader's format with
  * its unit; a frame's name and a signer's are shown as typed.
  */

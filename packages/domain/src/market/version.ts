@@ -1,7 +1,7 @@
 import type { MarketCode } from './code';
 
 /**
- * The identity a computed output PINS (`F1-11`, `F8-14`): `IN.3` is the third published
+ * The identity a computed output PINS: `IN.3` is the third published
  * revision of the India pack. A revision is a data update that takes the next number, never
  * a product release; an output computed under `IN.2` reads as stale beside `IN.3` and is
  * never rewritten (F8's staleness law).

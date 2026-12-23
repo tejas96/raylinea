@@ -14,7 +14,7 @@ const failed = (code: string | undefined, message = 'The server’s own sentence
 describe('leadActFailureWords — an act that came back undone says why where the person acted', () => {
   it.each<[string, LeadActFailure, string]>([
     [
-      'a call-back to a wrong or do-not-call number (M02-44)',
+      'a call-back to a wrong or do-not-call number',
       { kind: 'not_diallable' },
       'No call-back added. This number is marked wrong or do-not-call.',
     ],
@@ -29,7 +29,7 @@ describe('leadActFailureWords — an act that came back undone says why where th
       'Not done. The lead is not open.',
     ],
     [
-      'no readable answer, never claimed as failed (F8-36)',
+      'no readable answer, never claimed as failed',
       { kind: 'failed', failure: 'no_answer', code: undefined, message: '' },
       'Raylinea did not answer in time. If you were saving, check whether it saved before trying again.',
     ],

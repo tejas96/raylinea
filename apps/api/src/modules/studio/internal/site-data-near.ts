@@ -18,8 +18,8 @@ import {
 } from './site-data-kept';
 
 /**
- * The kept answers of a place, and the place lists that say what is kept near each square
- * (`T-M05-002`, part g): a roof moved on its building, or a group moved inside a map already
+ * The kept answers of a place, and the place lists that say what is kept near each square:
+ * a roof moved on its building, or a group moved inside a map already
  * fetched, is served what is kept, so Google is asked once a building and once an area.
  */
 

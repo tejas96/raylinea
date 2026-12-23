@@ -8,7 +8,7 @@ import {
 import { TemporalActivityHost } from '../../common/temporal/temporal.activity-host';
 import { UsageService } from './usage.service';
 
-/** `M12-33` — storage is a nightly gauge. */
+/** Storage is a nightly gauge. */
 const GAUGE_EVERY = '1 day';
 
 /**

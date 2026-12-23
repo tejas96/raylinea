@@ -22,7 +22,7 @@ const PARKING_ACTS: readonly [string, (lead: LeadLifecycle) => LeadActResult][] 
   ['mark lost', (lead) => markLost(lead, { reason: 'price' }, CONTEXT)],
 ];
 
-describe('the funnel and R9 are two machines (M02-41, M02-49)', () => {
+describe('the funnel and R9 are two machines', () => {
   it('the funnel runs new to won and no parking state moves the stage', () => {
     const steps: readonly ((lead: LeadLifecycle) => LeadActResult)[] = [
       callAnswered,
@@ -67,7 +67,7 @@ describe('the funnel and R9 are two machines (M02-41, M02-49)', () => {
   });
 });
 
-describe('a close needs its reason and a reopen keeps it (M02-53, M02-56)', () => {
+describe('a close needs its reason and a reopen keeps it', () => {
   it.each([null, '', 'price', 'Renting', ' budget', 'junk'])(
     'disqualify without one of the six reasons is refused — %j',
     (reason) => {
@@ -132,7 +132,7 @@ describe('advanceStage — forward only, never on a closed lead', () => {
   });
 });
 
-describe('assign — ownership is its own fact (M02-30, M02-50)', () => {
+describe('assign — ownership is its own fact', () => {
   it('an unassigned lead enters Assigned at new, and no transition is written', () => {
     const result = assign(leadAt({ ownerId: null }), 'rajesh');
     expect(result).toMatchObject({ next: { ownerId: 'rajesh', stage: 'new' }, transitions: [] });
@@ -171,7 +171,7 @@ describe('callAnswered — a record of what happened, never refused', () => {
   });
 });
 
-describe('markQualified — a person decides, from new or contacted only (M02-45)', () => {
+describe('markQualified — a person decides, from new or contacted only', () => {
   it.each([
     ['new', null, null],
     ['contacted', null, null],
@@ -185,7 +185,7 @@ describe('markQualified — a person decides, from new or contacted only (M02-45
   });
 });
 
-describe('visitBooked — moves a lead before survey to survey (M02-46)', () => {
+describe('visitBooked — moves a lead before survey to survey', () => {
   it.each([
     ['new', 'survey'],
     ['qualified', 'survey'],
@@ -207,7 +207,7 @@ describe('visitBooked — moves a lead before survey to survey (M02-46)', () => 
   });
 });
 
-describe('activityRecorded — any activity returns a dormant lead (M02-52)', () => {
+describe('activityRecorded — any activity returns a dormant lead', () => {
   it.each([
     ['dormant', null, 1],
     [null, null, 0],

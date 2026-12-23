@@ -2,7 +2,7 @@ import type { GroundPoint } from './ground';
 import { distanceToSegment, pointInside } from './roof-shape';
 
 /**
- * The walk under the panels (`T-M05-005`): the eye stands at a person's height over the floor,
+ * The walk under the panels: the eye stands at a person's height over the floor,
  * walks only where a floor goes and stops at a wall's face; a walk-under row with less free height
  * than the market's subsidy asks is offered raised by the gap, up to the next 5 cm.
  */

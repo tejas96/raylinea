@@ -10,8 +10,7 @@ export interface DarkModule {
 
 /**
  * The code to draw, or `null` when there is none: no link yet, or one too long to encode. `null`
- * draws the failed panel — never an empty square that reads as a QR which merely won't scan
- * (MS9-14).
+ * draws the failed panel — never an empty square that reads as a QR which merely won't scan.
  */
 export function drawableCode(value: string): QREncodeResult | null {
   if (!value) {

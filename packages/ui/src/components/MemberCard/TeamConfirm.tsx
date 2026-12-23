@@ -9,7 +9,7 @@ import { TeamConfirmLines } from './TeamConfirmLines';
 import { TeamConfirmReassign } from './TeamConfirmReassign';
 
 /**
- * The confirm a Team act opens (`SCR-M01-12`): a decision, so a sheet at 375 and a centred modal at
+ * The confirm a Team act opens: a decision, so a sheet at 375 and a centred modal at
  * 1536, neither dismissible nor closable but by its own two buttons. Focus returns to the act that
  * opened it when it shuts (the overlay restores it). Its last words stay while it closes.
  */

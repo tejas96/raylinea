@@ -5,7 +5,7 @@ import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Input } from '@raylinea/ui';
 
 /**
- * The boxes a length or a height is typed in (`T-M05-002`, *Values*): metres, or feet and inches,
+ * The boxes a length or a height is typed in (*Values*): metres, or feet and inches,
  * as the board draws them. One part for the length field and the roof's sheet. A box keeps what is
  * typed, so a number the reader refuses ("10.001e3400") reaches it and is refused with its reason.
  */

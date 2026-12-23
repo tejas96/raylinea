@@ -1,5 +1,5 @@
 /**
- * The line maths of the roof kernel (`T-M05-002`, part e). A roof's faces come from its sides
+ * The line maths of the roof kernel. A roof's faces come from its sides
  * moving inward as the height grows — a wavefront — and each side is a line that moves:
  * `n · p = a + b · t`, where `n` is the side's inward unit normal, `t` the time (a height, or a
  * share of an offset) and `b` the side's speed. Where three such lines pass through one point at

@@ -23,7 +23,7 @@ const sentState = state({
 });
 const cooled = { ...sentState, resendAt: null, cooldownLeft: 0 };
 
-describe('resend gap (M01-04) — the device counts 30 s from the answer, rounded up', () => {
+describe('resend gap — the device counts 30 s from the answer, rounded up', () => {
   it('opens 30 s after the send answered', () => {
     expect(resendOpensAt(NOW)).toBe(NOW + 30 * SECOND);
   });
@@ -97,7 +97,7 @@ describe('a request answered', () => {
     },
   );
 
-  it('a first send that got no answer stays on the number, which is kept (F8-36)', () => {
+  it('a first send that got no answer stays on the number, which is kept', () => {
     const asked = state({ pending: { kind: 'request', phone: PHONE, channel: 'sms' } });
     const next = loginReducer(asked, { type: 'request-ended', outcome: 'unreached', now: NOW });
     expect(next).toEqual(state({ request: 'unreached' }));

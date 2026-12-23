@@ -1,7 +1,7 @@
 import { type BasisPoints, basisPoints } from '../money/basis-points';
 import type { ProjectChainStage } from '../projects/stages';
 
-/** The most tranches one template holds (`SCR-M01-20`): the editor stops adding and the wire refuses a 13th. */
+/** The most tranches one template holds: the editor stops adding and the wire refuses a 13th. */
 export const TRANCHE_LINE_LIMIT = 12;
 
 export interface TrancheLineDefault {
@@ -37,9 +37,9 @@ interface StandardLine {
 }
 
 /**
- * The two standard splits every tenant starts with (`M01-54` — the source's 10/60/20/10 and
- * 30/60/10), seeded at creation as the tenant's own rows in the creator's words: given, not locked
- * (`SCR-M01-20`). The first is the default.
+ * The two standard splits every tenant starts with (the source's 10/60/20/10 and
+ * 30/60/10), seeded at creation as the tenant's own rows in the creator's words: given, not locked.
+ * The first is the default.
  */
 const STANDARD_SPLITS: readonly [readonly StandardLine[], readonly StandardLine[]] = [
   [

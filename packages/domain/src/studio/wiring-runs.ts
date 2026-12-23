@@ -3,7 +3,7 @@ import type { PanelRow } from './panels';
 import type { PanelRun, WiredString } from './wiring';
 
 /**
- * Panels of a string, one by one and as runs (`T-M05-006`). A run is short to save and says how the
+ * Panels of a string, one by one and as runs. A run is short to save and says how the
  * current walks; to change a string, its panels are read one by one, changed, and written as runs again.
  */
 

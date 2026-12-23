@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { partOnlyOf, sunShadeShownOf } from '../../src/studio/site-sun-shown';
 
 /**
- * What the time strip shows of a roof's shade (`T-M05-002`, board frames 3, 8 and 9): its shade
+ * What the time strip shows of a roof's shade (board frames 3, 8 and 9): its shade
  * line by how the site data's read stands, and the day line's lighter tone.
  */
 

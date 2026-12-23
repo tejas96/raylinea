@@ -1,5 +1,5 @@
 /**
- * What a walkway is built of and how close its supports stand (`T-M05-005`): each a start a
+ * What a walkway is built of and how close its supports stand: each a start a
  * person changes, its source in `source`.
  */
 export interface WalkwayBuild {

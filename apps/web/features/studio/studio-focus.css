@@ -1,5 +1,5 @@
-/* Focus mode and the drawing magnet (`T-M05-002`, part b). */
-/* Focus mode (`T-M05-002`, part b): a tool the job in hand does not use is out of its column — no
+/* Focus mode and the drawing magnet. */
+/* Focus mode: a tool the job in hand does not use is out of its column — no
    place, no tap — and rises back into its place when the job ends. The columns stand on the foot,
    so only the tools above it move (`StudioShown.tsx`). */
 .hg-studio-focus {
@@ -210,7 +210,7 @@
   }
 }
 
-/* The file being read (`T-M05-002d`, board 1.3): what is read, with a small turning ring. */
+/* The file being read: what is read, with a small turning ring. */
 .hg-studio-pill-text {
   display: inline-flex;
   align-items: center;

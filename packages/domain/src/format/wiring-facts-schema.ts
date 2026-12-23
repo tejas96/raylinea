@@ -4,7 +4,7 @@ import { LOAD_COUNTED, type WiringMarketFacts } from './wiring-facts';
 import { WIRING_FACTS_DEFAULT as D } from './wiring-facts-values';
 
 /**
- * `pack.formats.wiring` as a row stores it (`T-M05-006`). Each group a row may leave out reads the code's
+ * `pack.formats.wiring` as a row stores it. Each group a row may leave out reads the code's
  * value (`wiring-facts-values.ts`), and so does each fact of a group, so a pack stored before the wiring
  * opens with them all, and one stored before a later fact opens with that one.
  */

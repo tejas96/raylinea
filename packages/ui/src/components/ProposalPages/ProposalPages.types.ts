@@ -33,7 +33,7 @@ export interface ProposalPageFacts {
   readonly logoSrc?: string;
   /** The company's own cover photo, where the version's cover is the company's own. */
   readonly coverSrc?: string;
-  /** How the generation figures were produced (`F8-02`): the source's fill, or a person's own. */
+  /** How the generation figures were produced: the source's fill, or a person's own. */
   readonly generationTier: ProvenanceTier;
 }
 
@@ -53,7 +53,7 @@ export interface ProposalDocumentBlockWords {
 
 /**
  * The pages' own words (`proposalPageWords`). Every sentence that states a fact is a slot template
- * over the version's own facts (`M06-52`); a line whose fact is absent arrives absent and is left
+ * over the version's own facts; a line whose fact is absent arrives absent and is left
  * out.
  */
 export interface ProposalPagesWords {
@@ -103,13 +103,13 @@ export interface ProposalPageProps {
   /** Which page to draw. */
   page: ProposalPage;
   /**
-   * Which of the page's sheets, from 0 — only the terms run over more than one (`M06-15`), as the
+   * Which of the page's sheets, from 0 — only the terms run over more than one, as the
    * domain's page plan (`proposalSheetsOf`) cuts them. Absent: the first.
    */
   part?: number;
   /**
    * One version's facts, as the server froze them — the one value set the stage, the preview, the
-   * document, the PDF and the customer's page all draw (`F5-38`). Its own `pages` are the pages it
+   * document, the PDF and the customer's page all draw. Its own `pages` are the pages it
    * prints, and a page's number counts within them. A draft is read the same way.
    */
   snapshot: ProposalVersionSnapshot;
@@ -127,7 +127,7 @@ export interface ProposalCoverWords {
 }
 
 /**
- * The cover (`M06-51`), which a draft draws from step 1: its value set may hold no money yet, and
+ * The cover, which a draft draws from step 1: its value set may hold no money yet, and
  * then the figures on glass are left out, the glass with them, while the picture, the customer and
  * the system line show. A version's snapshot is one such value set.
  */

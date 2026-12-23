@@ -19,7 +19,7 @@ const NO_TEXT = new Set([
 
 /**
  * A field that takes text keeps Undo, Redo and Backspace as its own; a slider, a switch, a check
- * or a button does not, so Ctrl/⌘+Z undoes the change just slid (`T-M05-002`).
+ * or a button does not, so Ctrl/⌘+Z undoes the change just slid.
  */
 export function typesText(field: KeyField | null): boolean {
   if (field === null) return false;

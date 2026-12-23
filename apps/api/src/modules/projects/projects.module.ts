@@ -34,9 +34,9 @@ import { ProjectsWonService } from './projects.won.service';
 import { ProjectsWonBasisRepository } from './projects.won-basis.repository';
 
 /**
- * Projects (`M08`): the board, one project, its acts, and *Mark won* that starts one (`M07-62`);
- * and a project's money (`M11`), which is born at Mark won and falls due with its stages. Money due
- * is exported so the owner dashboard reads the very figures the Money due screen shows (`M13-16`).
+ * Projects: the board, one project, its acts, and *Mark won* that starts one;
+ * and a project's money, which is born at Mark won and falls due with its stages. Money due
+ * is exported so the owner dashboard reads the very figures the Money due screen shows.
  */
 @Module({
   imports: [BillingModule, CustomerLinkModule, FileModule, NotificationModule, SettingsModule],

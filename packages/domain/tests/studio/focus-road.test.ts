@@ -19,7 +19,7 @@ const FACTS: FocusFacts = {
 };
 const partsOf = (facts: Partial<FocusFacts>) => focusOf({ ...FACTS, ...facts });
 
-describe('the Road view tool (T-M05-002, part i; board frame 1)', () => {
+describe('the Road view tool (part i; board frame 1)', () => {
   it.each([
     ['in the top view, with a roof', {}, 'shown'],
     ['for a reader too: looking changes nothing', { canEdit: false }, 'shown'],

@@ -33,7 +33,7 @@ const LEADS_PAGE = 20;
 const INBOX_COUNT_ASK = { limit: 1 } as const;
 
 /**
- * The Leads list (`SCR-M02-03`) as both screens draw it, assembled once (Law 11): whose leads, the
+ * The Leads list as both screens draw it, assembled once (Law 11): whose leads, the
  * filters and the order, the pipeline meter, each row's next step, the inbox's count beside it
  * and *Show more*. A filter swaps the rows in place — the last ones stay until the new read lands.
  */

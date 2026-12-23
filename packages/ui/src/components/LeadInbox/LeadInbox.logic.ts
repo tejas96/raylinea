@@ -92,7 +92,7 @@ export function tilePropsOf(
   };
 }
 
-/** The one assign picker, for the lead it was opened from or for the selection (`M02-29`). */
+/** The one assign picker, for the lead it was opened from or for the selection. */
 export function pickerPropsOf({ screen, words }: LeadInboxProps): AssignPickerProps {
   const { picking } = screen;
   return {

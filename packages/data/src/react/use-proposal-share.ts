@@ -13,13 +13,13 @@ import { useTenantId } from './use-tenant-id';
 
 type MessageRead = Exclude<Read<ComposedMessage>, { readonly kind: 'empty' }>;
 
-/** Which of the share's two acts the tap was (`M06-53`). */
+/** Which of the share's two acts the tap was. */
 export type ShareChannel = ShareProposal['channel'];
 
 /** What a share answered: the words with the link in them, and the follow-up it raised or moved. */
 export interface SharedOut {
   readonly message: ComposedMessage;
-  /** The day the follow-up on the lead's owner falls (`M06-55`). */
+  /** The day the follow-up on the lead's owner falls. */
   /** `null` where the share raised no follow-up. */
   readonly followUpOn: string | null;
 }
@@ -31,7 +31,7 @@ export interface ShareSheets {
 }
 
 /**
- * Share, withdraw and the words a person sends (`SCR-M06-18`, `M06-53`, `M06-58`, `F5-48`). The
+ * Share, withdraw and the words a person sends. The
  * share is a person's tap, marked AFTER the hand-off — never a delivery — and the first one mints
  * the customer's link; a later one reuses it. The words are the server's, in the customer's
  * language.

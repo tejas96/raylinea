@@ -7,7 +7,7 @@ import {
 import { platformMessage } from '../../src/calling/platform-message';
 import { inLanguage, type PerLanguage, UI_LANGUAGES } from '../../src/format/languages';
 
-/** The never-call line as the pack words it; a language it has no words for reads English (`F3-05`). */
+/** The never-call line as the pack words it; a language it has no words for reads English. */
 const NEVER_CALL: PerLanguage<string> = {
   en: 'We never call to ask for this code.',
   hi: 'हम यह कोड पूछने के लिए कभी कॉल नहीं करते।',
@@ -23,7 +23,7 @@ const VARIABLES = {
   },
 } as const;
 
-describe('platformMessage — every registered template, every language (M01-06, M01-13, F1-38)', () => {
+describe('platformMessage — every registered template, every language', () => {
   it.each(
     PLATFORM_MESSAGE_KINDS.flatMap((kind) => UI_LANGUAGES.map((language) => ({ kind, language }))),
   )(
@@ -37,14 +37,11 @@ describe('platformMessage — every registered template, every language (M01-06,
     },
   );
 
-  it.each(UI_LANGUAGES)(
-    'the sign-in code in %s carries the never-call line (M01-06)',
-    (language) => {
-      expect(
-        platformMessage(IN_CALLING_RULES, 'sign_in_code', language, VARIABLES.sign_in_code),
-      ).toContain(inLanguage(NEVER_CALL, language));
-    },
-  );
+  it.each(UI_LANGUAGES)('the sign-in code in %s carries the never-call line', (language) => {
+    expect(
+      platformMessage(IN_CALLING_RULES, 'sign_in_code', language, VARIABLES.sign_in_code),
+    ).toContain(inLanguage(NEVER_CALL, language));
+  });
 
   it('writes a value holding a replacement pattern verbatim', () => {
     const message = platformMessage(IN_CALLING_RULES, 'team_invite', 'en', {
@@ -60,7 +57,7 @@ describe('platformMessage — every registered template, every language (M01-06,
     ).toThrow('{link}');
   });
 
-  it('falls back to English for a language the template has not authored (F3-05)', () => {
+  it('falls back to English for a language the template has not authored', () => {
     const englishOnly: CallingRulesPack = {
       ...IN_CALLING_RULES,
       messaging: {

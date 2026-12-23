@@ -8,7 +8,7 @@ import { Timeline } from '../Timeline/Timeline.native';
 import type { PaymentTermsPickerProps } from './PaymentTermsSettings.types';
 
 /**
- * The stage picker's body on the phone (`SCR-M01-20` m20-d), in the chained sheet: the project's
+ * The stage picker's body on the phone, in the chained sheet: the project's
  * journey on one rail, each stage with its glyph, label and short *when*, and the tranches due
  * there as pills. The phone's node cannot recolour a caller's glyph, so the chosen stage's glyph
  * is passed in the inverse tone here.

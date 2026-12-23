@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { IN_MARKET } from '../../src/market/code';
 import { marketOf, packVersion, revisionOf } from '../../src/market/version';
 
-describe('packVersion — the identity an output pins (F1-11)', () => {
+describe('packVersion — the identity an output pins', () => {
   it.each([
     [1, 'IN.1'],
     [12, 'IN.12'],

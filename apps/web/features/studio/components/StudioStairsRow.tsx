@@ -4,7 +4,7 @@ import { Pressable } from '@raylinea/ui';
 import { type SheetFacts, SheetRow } from './StudioSheetRow';
 
 /**
- * A stair room's Stairs row (`T-M05-002`, part e, E120, board 1.4): where its stairs are, and —
+ * A stair room's Stairs row: where its stairs are, and —
  * open — its sides that open onto the roof and Outside, so the stairs move without a drag. A side
  * puts them at its middle; Outside closes the sheet for a tap on a roof's edge in the top view.
  */

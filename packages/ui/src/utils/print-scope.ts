@@ -3,7 +3,7 @@
    `PrintScope` (components/PagedDocument) provides it; `Disclosure` (components/Disclosure)
    consumes it. A mandatory disclosure that finds itself inside a print-SUPPRESSED region registers
    itself here, and the scope renders it again in a print-only clone beside the suppressed block —
-   so SCR-M06-13's internal details stay off the paper while MS9-16's staleness warning still
+   so the internal details stay off the paper while the staleness warning still
    prints. CSS alone cannot do this: `display:block !important` never beats an ancestor's
    `display:none`.
 

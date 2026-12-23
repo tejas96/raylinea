@@ -6,7 +6,7 @@ const MINUTE_MS = 60_000;
 const T0 = 1_800_000_000_000;
 
 /**
- * The public ceiling's address map (`F5-29`, `F5-78`): an address is held for its minute and its
+ * The public ceiling's address map: an address is held for its minute and its
  * wait and no longer, and the map never holds more than its cap — past it a new address is
  * counted by the backstop alone.
  */

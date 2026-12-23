@@ -55,13 +55,13 @@ const STATUS_WORD: Readonly<Record<DesignStatus, MessageRef>> = {
   draft: /*i18n*/ { id: 'Design draft' },
 };
 
-/** A status the catalog names by its word; one a newer server learned is shown as sent (`F3-05`). */
+/** A status the catalog names by its word; one a newer server learned is shown as sent. */
 export function designStatusWord(t: T, status: string): TranslatedText {
   const known = (DESIGN_STATUSES as readonly string[]).includes(status);
   return known ? t(STATUS_WORD[status as DesignStatus]) : shownAsSent(status);
 }
 
-/** The lead's Designs section in words (`T-M05-001`). */
+/** The lead's Designs section in words. */
 export function leadDesignsWords(t: T, formats: LeadDesignsFormats) {
   const number = (design: DesignWire) => ({ number: design.ordinal });
   return {

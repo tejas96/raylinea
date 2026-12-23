@@ -82,7 +82,7 @@ function dayPath(curve: SunChart['days'][number]['curve'], round: Round): string
 }
 
 /**
- * The sun chart (`T-M05-002`, part g, board G10): the skyline the roof sees from its middle, in
+ * The sun chart: the skyline the roof sees from its middle, in
  * grey, the far hills dashed, three days' sun over it with their hours, today's sun as a ring, and
  * each day's shade in clock words below. It is a sheet the time strip's shade line opens: at the
  * side on a wide screen, alone at the foot in the strip's place on a phone.

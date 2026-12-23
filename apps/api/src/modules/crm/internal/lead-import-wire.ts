@@ -21,7 +21,7 @@ export const LEAD_SPREADSHEET = 'lead_import';
 
 /**
  * One job as the wizard polls it. Until the person confirms a mapping, the mapping is the guess the
- * file's headers make — English, Hindi or Marathi (`M02-18`) — for them to correct; the figures
+ * file's headers make — English, Hindi or Marathi — for them to correct; the figures
  * appear as each phase reaches them.
  */
 export function leadImportWire(
@@ -60,7 +60,7 @@ export function leadImportWire(
   };
 }
 
-/** The run's choice, when, who, and its progress — rows taken of the sheet's rows (`M02-21`). */
+/** The run's choice, when, who, and its progress — rows taken of the sheet's rows. */
 function runOf(job: LeadImportJob, tallies: LeadImportTallies): LeadImport['run'] {
   const { duplicateChoice, runAt, runBy } = job;
   if (!hasImportRun(job.status) || duplicateChoice === null || runAt === null || runBy === null) {

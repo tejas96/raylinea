@@ -27,7 +27,7 @@ import { useProjectMoves } from './hooks/use-project-moves';
 import './project-detail.css';
 
 /**
- * One project on the web (`SCR-M08-02`), or its whole checklist (`SCR-M08-03`): the project
+ * One project on the web, or its whole checklist: the project
  * manager or the owner at a desk — they came to see where the job stands and move it on, upload a
  * paper or record a wait, and could be frustrated by a crowded page or an act they cannot find. The
  * way back, the title with its facts and its acts, then the project. What is read and sent is

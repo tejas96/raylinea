@@ -10,7 +10,7 @@ import {
 import { createTranslator } from '../src/runtime';
 
 /**
- * The number step of either door (`SCR-M01-01` `m-normal` and its answers): the words follow the
+ * The number step of either door: the words follow the
  * facts — what the primary is doing, what the field refuses, whether Google is offered, and which
  * block stands above the number.
  */
@@ -126,7 +126,7 @@ describe('doorNoticeWords — a removal found at the door is a fact, not a refus
   });
 });
 
-describe('doorSwitchWords — what is lost is named before the switch (F4-37)', () => {
+describe('doorSwitchWords — what is lost is named before the switch', () => {
   const HELD = { name: 'Priya Sharma', count: 11, date: '19 Aug 2026' };
 
   it.each(LANGUAGES)('the person, the count and the date, in %s', async (language) => {

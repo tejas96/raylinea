@@ -7,7 +7,7 @@ import type { WiringFigures } from './studio-wiring-figures';
 type T = Translator['t'];
 
 /**
- * *Checks* (`T-M05-006`, `E24`): each number an engineer wants, and where it is from. It never says that a
+ * *Checks*: each number an engineer wants, and where it is from. It never says that a
  * number is enough: the engineer does.
  */
 const HEAD = {

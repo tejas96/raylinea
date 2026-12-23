@@ -18,7 +18,7 @@ import { lastContactWord } from './lead-marks';
 import { listOf } from './list-of';
 
 /**
- * The proposal screens' own words (`SCR-M06-16`…`SCR-M06-20`): the page heads, what an act that
+ * The proposal screens' own words: the page heads, what an act that
  * came back undone says where the person acted, and the lines a finished act leaves. The parts'
  * own words are theirs (`proposal-after-*.ts`); these are the screens' around them.
  */
@@ -135,7 +135,7 @@ const REFUSAL: Record<ProposalActRefusal, MessageRef> = {
   },
 };
 
-/** Why *Put version N in force* was refused after Won (`M08-50`) — the version's own standing. */
+/** Why *Put version N in force* was refused after Won — the version's own standing. */
 const IN_FORCE_REFUSAL: Record<VersionInForceRefusal, MessageRef> = {
   version_unknown: /*i18n*/ { id: 'Not done. That version is not on this proposal.' },
   version_already_in_force: /*i18n*/ {
@@ -165,8 +165,8 @@ export type ProposalActFailureLike =
     };
 
 /**
- * Why an act on a proposal came back undone, said where the person acted (`F8-36`). The billing
- * gate's refusal reads `null`: the app's one denial says it (`M12-21`), so no second line.
+ * Why an act on a proposal came back undone, said where the person acted. The billing
+ * gate's refusal reads `null`: the app's one denial says it, so no second line.
  */
 export function proposalActFailureWords(
   t: T,
@@ -244,7 +244,7 @@ const CREW_FACT = {
   crew: PROJECT.factCrew,
 } as const satisfies Record<CrewMessageFact, MessageRef>;
 
-/** What a project says of its proposal, and of the evening-before message (`M07-62`, `M08-50`, `F5-68`). */
+/** What a project says of its proposal, and of the evening-before message. */
 export function projectProposalRowsWords(t: T) {
   return {
     version: (facts: { readonly number: string; readonly version: number }) => ({

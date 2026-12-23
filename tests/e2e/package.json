@@ -2,7 +2,7 @@
   "name": "@raylinea/e2e",
   "version": "0.0.1",
   "private": true,
-  "description": "The regression suite — every shipped web route and phone screen keeps a flow that runs on every change (architecture.md §2 tests/e2e)",
+  "description": "The regression suite — every shipped web route and phone screen keeps a flow that runs on every change",
   "type": "module",
   "scripts": {
     "test:web": "playwright test -c playwright.config.ts",

@@ -12,7 +12,7 @@ interface NativeLeadAgeProps extends LeadAgeProps {
 }
 
 /**
- * A waiting lead's age (`M02-24`). Past 24 hours it is a warning mark — glyph, word and tint —
+ * A waiting lead's age. Past 24 hours it is a warning mark — glyph, word and tint —
  * and in the last quarter before, the clock takes the warning ink. One accessibility element that
  * speaks the whole sentence, never "5 h".
  */

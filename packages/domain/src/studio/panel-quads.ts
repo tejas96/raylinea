@@ -1,7 +1,7 @@
 import { type GroundPoint, ringBox } from './ground';
 
 /**
- * Four-cornered places on the ground and what meets them (`T-M05-004`): a panel seen from above
+ * Four-cornered places on the ground and what meets them: a panel seen from above
  * against a line, an outline or another panel. Two that only touch do not meet.
  */
 

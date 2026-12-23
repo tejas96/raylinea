@@ -4,8 +4,8 @@ import type { Translator } from '../runtime';
 import { PRICING } from './pricing';
 
 /**
- * A plan's figures in the reader's words, as the pricing page (`SCR-M12-01`) and the plans screen
- * (`SCR-M12-03`) both print them. Every value is the book's, through the api; this only says it —
+ * A plan's figures in the reader's words, as the pricing page and the plans screen
+ * both print them. Every value is the book's, through the api; this only says it —
  * a count in the market's grouping, a power in its unit, a negotiated limit as `Custom`.
  */
 
@@ -28,7 +28,7 @@ export interface PlanWords {
   storage(limit: TierLimit): string;
   /** A bundle of 0 is a real zero — the plan prices voice per minute — so it reads `None`. */
   voiceIncluded(limit: TierLimit): string;
-  /** `null` is the named gap: the book has not published this rate (`BM-26`). */
+  /** `null` is the named gap: the book has not published this rate. */
   voiceRate(plan: Pick<BookPlan, 'voiceMinuteRate'>): TranslatedText | null;
   money(value: string): string;
 }
@@ -61,7 +61,7 @@ export function planWords(t: T, format: PlanFormat): PlanWords {
 }
 
 /**
- * The card's headline: the cycle's price, or Enterprise's anchor `From … a month` (`BM-15`). The
+ * The card's headline: the cycle's price, or Enterprise's anchor `From … a month`. The
  * anchor's words sit before or after the figure as the reader's language orders them.
  */
 export interface PlanFigure {
@@ -98,7 +98,7 @@ export function planFigure(
   };
 }
 
-/** `Limits — 500 kW · 300 proposals a month`: the card's ONE flowing line (`SCR-M12-01` redesign). */
+/** `Limits — 500 kW · 300 proposals a month`: the card's ONE flowing line. */
 export function planLimitsLine(
   plan: Pick<BookPlan, 'proposalsPerMonth'>,
   power: PlanPower,

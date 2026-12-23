@@ -18,7 +18,7 @@ export interface UsageMeterMeteredProps
 }
 
 /**
- * The reporting meter: figure over denominator, the re-scaling track, BM-27's persistent
+ * The reporting meter: figure over denominator, the re-scaling track, the persistent
  * provenance line, and one status sentence carrying the whole billing situation in words.
  */
 export function UsageMeterMetered({
@@ -79,7 +79,7 @@ export function UsageMeterMetered({
         thresholdTitle={words.threshold(thresholdPercent)}
       />
 
-      {/* Period, tier and bundle are the three things BM-27 requires beside the number, and they
+      {/* Period, tier and bundle are the three things the rule requires beside the number, and they
           render as one persistent line rather than three loose spans. */}
       {provenance}
 

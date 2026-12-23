@@ -18,9 +18,9 @@ import type { ApiClient } from '../client/client';
 import { normalizeClientError, toApiError } from '../errors/errors';
 
 /**
- * Platform billing as a company reads and acts on it (`SCR-M12-02`). `standing` answers every
+ * Platform billing as a company reads and acts on it. `standing` answers every
  * member; the rest are the Owner's. Every act opens the gateway's own page or moves the row on
- * the server; nothing here holds a payment instrument (`M12-10`).
+ * the server; nothing here holds a payment instrument.
  */
 export interface BillingRepository {
   /** `null` for a company that holds no subscription. */
@@ -38,7 +38,7 @@ export interface BillingRepository {
   cancel(request: CancelRequest): Promise<string>;
   /** Answers the credit note's number. */
   refund(): Promise<string>;
-  /** One pick's review (`SCR-M12-03`): what it changes, costs today and blocks. */
+  /** One pick's review: what it changes, costs today and blocks. */
   planChangePreview(pick: PlanPick, signal?: AbortSignal): Promise<PlanChangePreview>;
   /** A live paid row's change, confirmed on the preview whose digest it carries. */
   planChange(request: PlanChangeRequest): Promise<PlanChangeOutcome>;

@@ -79,7 +79,7 @@ export interface CalendarProps {
   value?: CalendarValue;
   onChange?: (value: CalendarValue) => void;
   /**
-   * `set` is `SCR-M07-06`'s holiday calendar: a bag of dates with nothing between them, which
+   * `set` is the holiday calendar: a bag of dates with nothing between them, which
    * `single` and `range` cannot hold and `markers` could only *display*. Clicking a date toggles it;
    * `onChange` receives the whole sorted array.
    */
@@ -95,13 +95,13 @@ export interface CalendarProps {
   max?: ISODate;
   /**
    * Keyed by ISO date: attendance, leave, holidays, scheduled surveys. **Display only** — a marker
-   * cannot be added to or removed from, and its `label` is a tooltip, which `F8-07` rules out for
+   * cannot be added to or removed from, and its `label` is a tooltip, which the rule sets out for
    * provenance. A set the tenant edits is `mode="set"`.
    */
   markers?: Record<string, DayMarker>;
   disabledDates?: ISODate[];
   /**
-   * `mode="set"` only — members of the set the tenant may **not** remove (`M07-12`). The cell is
+   * `mode="set"` only — members of the set the tenant may **not** remove. The cell is
    * `aria-disabled` and **stays focusable** with activation suppressed, so a keyboard user reaches it
    * and hears why. Its second channel in the grid is a bar under the numeral; the **origin itself is
    * persistent content in `DateSet`'s list**, never a tone and never a tooltip.

@@ -1,5 +1,5 @@
 /**
- * A project's money on screen (`SCR-M11-01`…`04`): the payments screen, its sheets, the project's
+ * A project's money on screen: the payments screen, its sheets, the project's
  * Money card, Money due and the settings for how customers pay — every word both platforms say.
  * Every figure, day and pack word arrives already formatted; a sentence holds its value (`From
  * {price}`), never a word beside it.
@@ -144,7 +144,7 @@ export const PAYMENTS = {
   editUpi: /*i18n*/ { id: 'Edit UPI' },
 } satisfies Record<string, MessageRef>;
 
-/** A part's state as its mark says it: glyph, word and tint, never colour alone (`F7-12`). */
+/** A part's state as its mark says it: glyph, word and tint, never colour alone. */
 export const TRANCHE_STATE_WORDS: Record<TrancheState, MessageRef> = {
   upcoming: /*i18n*/ { id: 'Upcoming' },
   due: /*i18n*/ { id: 'Due' },
@@ -153,7 +153,7 @@ export const TRANCHE_STATE_WORDS: Record<TrancheState, MessageRef> = {
   waived: /*i18n*/ { id: 'Waived' },
 };
 
-/** Why a money act was refused, said where the person is (`F4-16`). */
+/** Why a money act was refused, said where the person is. */
 export const PAYMENT_REFUSAL_WORDS: Record<PaymentRefusal, MessageRef> = {
   amount_not_positive: /*i18n*/ {
     id: 'Enter the money that arrived. A mistake is undone with Reverse — never a minus amount.',
@@ -178,7 +178,7 @@ const EARLIER = {
 } as const;
 
 /**
- * The earlier plan's words (`T-M06-025`, `M11-14`): each replaced plan named by the version it
+ * The earlier plan's words: each replaced plan named by the version it
  * belonged to, when and by whom — a part replaced before those were kept says only when.
  */
 function earlierPlanWords(t: T) {

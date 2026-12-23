@@ -3,7 +3,7 @@ import { EditorSurface } from '../EditorSurface';
 import { Timeline } from '../Timeline';
 import type { BillingTimelineProps } from './BillingHome.parts.types';
 
-/** The history panels' width at 1536 (`F7-21`); the design system has no panel token yet. */
+/** The history panels' width at 1536; the design system has no panel token yet. */
 const TIMELINE_PANEL_WIDTH = 440;
 
 /**

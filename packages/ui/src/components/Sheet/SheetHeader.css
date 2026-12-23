@@ -121,7 +121,7 @@
   color: var(--text-secondary);
 }
 
-/* A number under the title — a phone — is set in the mono face (`F7-09`). */
+/* A number under the title — a phone — is set in the mono face. */
 .hg-sheet-subtitle[data-face="mono"] {
   font-family: var(--font-mono);
 }

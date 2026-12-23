@@ -2,7 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { BillingStripGo, BillingStripRow } from '../BillingStrip/BillingStrip.types';
 
 /**
- * `SCR-SHELL-06`'s denial: what a refused save was, what paused and what still works — the strip's
+ * The denial: what a refused save was, what paused and what still works — the strip's
  * own two lists (decision 10) — and ONE act, or whose act it is. A sheet at 375 and a centred modal
  * at 1536 (`EditorSurface desktop="modal"`). The blocked control is never disabled beforehand.
  */
@@ -10,7 +10,7 @@ export interface BillingDenialView {
   readonly overline: TranslatedText;
   readonly title: TranslatedText;
   readonly rows: readonly BillingStripRow[];
-  /** The act's words with its figures as `FIGURE_SLOT`s, drawn in mono (`F7-09`). */
+  /** The act's words with its figures as `FIGURE_SLOT`s, drawn in mono. */
   readonly act: {
     readonly label: TranslatedText;
     readonly figures: readonly string[];
@@ -18,7 +18,7 @@ export interface BillingDenialView {
     readonly spoken: TranslatedText;
     readonly go: BillingStripGo;
   } | null;
-  /** Whose act it is, for a person who is not the Owner (`M12-56`). */
+  /** Whose act it is, for a person who is not the Owner. */
   readonly scope: TranslatedText | null;
 }
 

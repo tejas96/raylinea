@@ -8,7 +8,7 @@ import { plain } from './BillingHome.values';
 import { BillingPairs } from './BillingPairs';
 
 /**
- * The cancel ask (`M12-50`, decision 15, frame 14 and d6): `Runs until` and `Your data · Kept` on
+ * The cancel ask (decision 15, frame 14 and d6): `Runs until` and `Your data · Kept` on
  * the 120px track, the reasons as a list, `Skip` beside the `destructive` act — a reason is never
  * a gate. A sheet at 375, a centred dialog at width. While the answer is out nothing in it acts.
  */

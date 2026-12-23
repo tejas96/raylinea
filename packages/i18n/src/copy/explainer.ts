@@ -2,7 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { ExplainerPagerWords, ExplainerPages } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 
-/** The pager of the ask (`F7-46`): the only words the component shows that a screen does not write. */
+/** The pager of the ask: the only words the component shows that a screen does not write. */
 const EXPLAINER = {
   next: /*i18n*/ { id: 'Next' },
   back: /*i18n*/ { id: 'Back' },
@@ -13,7 +13,7 @@ const EXPLAINER = {
 type PagesOneCountAtATime<T> = T extends unknown ? { readonly pages: T } : never;
 
 /**
- * An ask's words: its trigger's spoken name, its title, and its pages (`F7-46`). Spread onto
+ * An ask's words: its trigger's spoken name, its title, and its pages. Spread onto
  * `Explainer` with `explainerPagerWords`.
  */
 export type ExplainerWords = {

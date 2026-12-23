@@ -46,10 +46,10 @@ export interface InvoiceFor {
   readonly issuedAt: number;
   /** The company's market pack, current when the charge landed or the link was raised. */
   readonly pack: MarketPack;
-  /** The overage add-ons it bills (`M12-35`), listed after the plan line. */
+  /** The overage add-ons it bills, listed after the plan line. */
   readonly addOns: readonly CollectedAddOn[];
   /**
-   * An upgrade's part-cycle charge (`M12-48`): the plan line bills it in place of the plan's list
+   * An upgrade's part-cycle charge: the plan line bills it in place of the plan's list
    * price, and the invoice issues as the one-time `proration` kind.
    */
   readonly proration?: MinorUnits;
@@ -59,7 +59,7 @@ export interface InvoiceFor {
 type Reader = Pick<DbTransaction, 'select'>;
 
 /**
- * The invoice's lines, registrations and total as the pack works them out now (`M12-44`). The
+ * The invoice's lines, registrations and total as the pack works them out now. The
  * renewal reads it first for the link's amount, then issues it, so the gateway collects exactly
  * what the invoice says.
  */
@@ -85,7 +85,7 @@ export async function workOutInvoice(db: Reader, invoice: InvoiceFor) {
 }
 
 /**
- * Issues one cycle invoice (`M12-09`, `M12-44`) in the caller's transaction: settled by a recorded
+ * Issues one cycle invoice in the caller's transaction: settled by a recorded
  * payment, it issues `paid` beside it, so the two commit together or not at all; raised with a
  * renewal link, it issues `issued`, holding the link. The plan line is the plan the period buys,
  * and each overage add-on is a line after it; the company's registration is read here and copied
@@ -153,7 +153,7 @@ export async function issueInvoice(
       })),
     );
   }
-  // Its PDF is made after this commits, never inside it; the outbox sweep starts the run (`M12-44`).
+  // Its PDF is made after this commits, never inside it; the outbox sweep starts the run.
   await recordOutboxEvent(tx, invoice.tenantId, invoiceDocumentWorkflow, {
     eventId: uuidv7(),
     tenantId: invoice.tenantId,
@@ -195,7 +195,7 @@ export async function payRenewalInvoice(
   return invoiceTotalOf(tx, invoiceId);
 }
 
-/** An invoice's total: the sum of its lines and their taxes, as it issued (`M12-44`). */
+/** An invoice's total: the sum of its lines and their taxes, as it issued. */
 export async function invoiceTotalOf(tx: DbTransaction, invoiceId: string): Promise<MinorUnits> {
   const taxable = sql<number>`coalesce(sum(${invoiceLine.taxableMinor}), 0)`.mapWith(Number);
   const [lines] = await tx

@@ -17,7 +17,7 @@ const MS_PER_MINUTE = 60_000;
 const MS_PER_DAY = 86_400_000;
 
 /**
- * The time strip's pick (`T-M05-002`, part g): the day picked — a chip's, or a date of the person's
+ * The time strip's pick: the day picked — a chip's, or a date of the person's
  * own — and the moment on its day line, kept on the line; as it opens, as it opens again, on
  * another day, and slid. The pick is the moment's, never stored.
  */

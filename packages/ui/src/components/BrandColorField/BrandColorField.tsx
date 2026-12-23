@@ -25,13 +25,13 @@ interface WebBrandColorFieldProps extends BrandColorFieldProps {
 }
 
 /**
- * The tenant's primary brand colour (M01-50 / F7-07). Three product laws shape it:
+ * The tenant's primary brand colour. Three product laws shape it:
  *
- * 1. F7-07 — the colour rides the generated proposal and the customer link page. THE OPERATOR
+ * 1. The colour rides the generated proposal and the customer link page. THE OPERATOR
  *    APPLICATION IS NEVER RESTYLED PER TENANT, so this control writes no token, sets no ancestor
  *    style, and previews the colour only inside a document specimen.
- * 2. N4 / F7-11 — contrast is measured, not eyeballed, at entry, and stated in words.
- * 3. F7-12 — every verdict is a WORD plus a glyph; the swatch is never the message.
+ * 2. contrast is measured, not eyeballed, at entry, and stated in words.
+ * 3. Every verdict is a WORD plus a glyph; the swatch is never the message.
  *
  * It does not refuse a colour. It says what is wrong and offers the derived ink that passes.
  */

@@ -1,6 +1,6 @@
 import type { TranslatedText } from '@raylinea/contracts';
 
-/** Not started / in progress / done / has errors — the four states M05-03 requires. */
+/** Not started / in progress / done / has errors — the four states the rule requires. */
 export type StepState = 'not-started' | 'in-progress' | 'done' | 'errors';
 
 export interface StepperStep {
@@ -24,13 +24,13 @@ export interface StepperStep {
 /**
  * **Who decides which steps can be jumped to.**
  *
- * `free` (**the default**) — every step is reachable, in any order. This is `M06-22` (P0) for the
+ * `free` (**the default**) — every step is reachable, in any order. This is the rule for the
  * eleven-step proposal builder: *"Free navigation everywhere; validation at Generate ONLY; the
  * Next-disabled rule is killed"*. It is the default because a component that gates by inheritance
  * makes a policy decision no row asked it to make.
  *
  * **It is not "every flow unless it says otherwise" — the design studio is ruled the other way, at
- * P0.** `M05-05`: the studio keeps step gating, and `MS8-33` adds the clamp — an error-level
+ * P0.** The studio keeps step gating and adds the clamp — an error-level
  * electrical issue blocks Next and makes the later steps unreachable. A studio surface passes
  * `reachability="entered"` plus per-step `reachable: false`, and says why in words.
  *
@@ -40,12 +40,12 @@ export type StepReachability = 'free' | 'entered';
 
 /**
  * progress = overline + track (sheets, phone wizards) · numbered = horizontal with connectors ·
- * dots = minimal (onboarding) · **rail** = the M05-03 desktop step rail · **indicator** = the
- * M05-03 compact mobile bar ("3 / 9 · Panel layout ‹ ›") that opens a step-list sheet ·
+ * dots = minimal (onboarding) · **rail** = the desktop step rail · **indicator** = the
+ * compact mobile bar ("3 / 9 · Panel layout ‹ ›") that opens a step-list sheet ·
  * **bars** = one thin bar per step, those done and current filled, under a sheet's head — the
  * location only, read by no screen reader (the head names the step) · **numbered-bars** = the same
  * bars with each step's number and name under its bar, the current one marked, a panel's step
- * location (`SCR-M01-17`).
+ * location.
  */
 export type StepperVariant =
   | 'progress'

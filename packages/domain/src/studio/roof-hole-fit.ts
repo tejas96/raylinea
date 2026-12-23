@@ -4,7 +4,7 @@ import { farFromEdge, MET_M, metWith, shapeOf, without } from './roof-polygons';
 import { pointInside, roofMiddle } from './roof-shape';
 
 /**
- * How a hole fits the roof it is cut in (`T-M05-002`, part e, E015). A hole clear inside cuts its
+ * How a hole fits the roof it is cut in. A hole clear inside cuts its
  * roof; one that runs along the roof's edge is no hole but a notch, so the roof's outline takes it
  * instead; one that touches the edge at a corner alone would leave a sliver of roof between two
  * points, so it moves clear of the edge.

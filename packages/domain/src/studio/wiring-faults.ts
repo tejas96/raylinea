@@ -17,7 +17,7 @@ import { STRING_FAULTS, stringVoltsOf } from './wiring-string-reads';
 import { supplyRefuses } from './wiring-supply';
 import { BOX_FRONT_M, onBoxesOf } from './wiring-things';
 
-/** What is wrong with a wiring as a whole (`T-M05-006`), the worst first (`wiring-fault-kinds.ts`). */
+/** What is wrong with a wiring as a whole, the worst first (`wiring-fault-kinds.ts`). */
 
 /** What the site's supply is, as the site keeps it; `null`: not told. */
 export interface WiringSupply {

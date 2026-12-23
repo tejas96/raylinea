@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
     alignItems: 'baseline',
     gap: theme.spacing['sp-2'],
   },
-  /* The card's one headline figure: the display face, tabular (`F7-09`'s hero ruling). */
+  /* The card's one headline figure: the display face, tabular. */
   figure: { fontVariant: ['tabular-nums'] },
   group: { gap: theme.spacing['sp-1'] },
   line: { flexDirection: 'row', alignItems: 'flex-start', gap: theme.spacing['sp-2'] },

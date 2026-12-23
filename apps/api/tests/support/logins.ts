@@ -1,6 +1,6 @@
 import { authIdentity, type Db } from '@raylinea/db';
 
-/** A seeded person who may hold a linked Google login (`M01-02`). */
+/** A seeded person who may hold a linked Google login. */
 interface MaybeLinked {
   readonly userId: string;
   readonly googleSubject?: string;

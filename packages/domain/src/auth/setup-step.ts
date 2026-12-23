@@ -20,7 +20,7 @@ export type SetupScreenStep = (typeof STEPS_WITH_A_SCREEN)[number];
 export type SetupStepOwed = 'wait' | SetupScreenStep | null;
 
 /**
- * The setup step a signed-in session is asked for (`M01-10`), decided once for both apps. Only a
+ * The setup step a signed-in session is asked for, decided once for both apps. Only a
  * person whose roles manage the company's settings is asked — the api refuses everyone else the
  * read — and only for a step that has a screen: the company resumes at later steps too, and a
  * session sent to a step nothing draws would have nowhere to go. A step the session put off is
@@ -40,7 +40,7 @@ export function setupStepOwed(
 }
 
 /**
- * The demo door of *You're ready* (`SCR-M01-06`, `M01-26`): the demo project being read, ready to
+ * The demo door of *You're ready*: the demo project being read, ready to
  * open, or not there. One vocabulary for the hook that reads it and the card that draws it.
  */
 export type DemoDoor = 'loading' | 'ready' | 'unavailable';

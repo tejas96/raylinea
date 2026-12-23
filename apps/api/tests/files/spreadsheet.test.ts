@@ -1,5 +1,5 @@
 /*
- * A supplier's price list in the one files table (`T-M01-030` AC-7): stored against the company's
+ * A supplier's price list in the one files table: stored against the company's
  * catalog by whoever manages it outright, confirmed only when its first bytes are the declared
  * spreadsheet, and refused to Finance, whose catalog grant is to view prices and never to write.
  */

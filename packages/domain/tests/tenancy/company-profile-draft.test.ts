@@ -20,7 +20,7 @@ import {
   WELL_FORMED,
 } from './company-profile-stored';
 
-describe('companyProfileValuesAtRead — what the fields hold when the screen opens (SCR-M01-05)', () => {
+describe('companyProfileValuesAtRead — what the fields hold when the screen opens', () => {
   it('a new company: the name and the city read back, the holder holding the company name', () => {
     expect(companyProfileValuesAtRead(atSignup, IN_TAX)).toEqual({
       companyName: COMPANY,

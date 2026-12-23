@@ -79,7 +79,7 @@ test('the door speaks every language in the set, each in its own words', async (
 });
 
 /*
- * `F8-36`: with no answer from the api, the attempt fails at once and says so, and offers to try
+ * With no answer from the api, the attempt fails at once and says so, and offers to try
  * again. Dropped and aborted are two ways a request goes unanswered; each is its own drive.
  */
 for (const [drop, cut] of [
@@ -111,7 +111,7 @@ for (const [drop, cut] of [
 
 /**
  * The door opens in the browser's first language where the set holds it, with nothing asked of the
- * person (`F3-03`), and in English where it does not.
+ * person, and in English where it does not.
  */
 for (const [browserLanguage, language] of [
   ['hi-IN', 'hi'],
@@ -133,7 +133,7 @@ for (const [browserLanguage, language] of [
 }
 
 /**
- * A signed-in person's own language wins over the browser's (`F3-02`), in the one order that could
+ * A signed-in person's own language wins over the browser's, in the one order that could
  * lose it: the browser's catalog still loading when the session answers. The Hindi catalog is held
  * until the English home is drawn, so the overlap is forced.
  */
@@ -170,7 +170,7 @@ test('an English account reloading on a hi-IN browser keeps its English when the
 });
 
 /*
- * `M01-07`: a boot check with no answer never opens the door by itself — the app says Raylinea
+ * A boot check with no answer never opens the door by itself — the app says Raylinea
  * could not be reached and asks again, and the answer it then gets decides where the person lands.
  */
 test('a boot check with no answer shows the no-connection screen, and Try again asks again', async ({

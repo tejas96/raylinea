@@ -20,7 +20,7 @@ import { areaOf, besideOf, isWide, openAt, panelOn, type WayGrid } from './panel
 import type { PanelKind, PanelRow } from './panels';
 
 /**
- * Whether panels put beside the rows that stand close off what a person can reach now (`T-M05-004`). On a
+ * Whether panels put beside the rows that stand close off what a person can reach now. On a
  * wide roof that is read on the ground round them alone: where every way through it still joins the same
  * ways, nothing past it has changed.
  */

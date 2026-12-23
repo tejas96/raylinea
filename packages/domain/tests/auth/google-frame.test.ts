@@ -11,7 +11,7 @@ const linking = (over: Partial<LoginState>): LoginState => ({
   ...over,
 });
 
-describe('googleLinkFrame — the link step (SCR-M01-01 m-google-link)', () => {
+describe('googleLinkFrame — the link step', () => {
   it('confirms the number: the field and Send code are live', () => {
     expect(googleLinkFrame(linking({}))).toEqual({
       kind: 'link',

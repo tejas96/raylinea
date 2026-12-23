@@ -1,7 +1,7 @@
 import { type Plane, upOn } from './roof-cuts';
 import type { SteelFall, SteelRoofSite } from './steel-maker-input';
 
-/** How a roof's floor falls (`T-M05-005`): toward its drains, or one way, from where it stands highest. */
+/** How a roof's floor falls: toward its drains, or one way, from where it stands highest. */
 
 /** How far a point stands along the fall's measure: from a drain, or along the way it falls. */
 export function fallOf(fall: Pick<SteelFall, 'down' | 'drains'>, e: number, n: number): number {

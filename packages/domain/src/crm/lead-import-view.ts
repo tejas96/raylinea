@@ -8,7 +8,7 @@ import { LEAD_IMPORT_PROBLEMS, type LeadImportProblem } from './lead-import-rows
 import type { ImportDuplicateChoice } from './vocabulary';
 
 /**
- * The Lead Import Wizard (`SCR-M02-05`, `M02-18`…`M02-21`) as both screens draw it: the counts
+ * The Lead Import Wizard as both screens draw it: the counts
  * before anything runs, what the run will do with the one duplicate choice, what happens to each
  * row, the run's progress and the report's figures. Pure; the frames and their moves are the
  * shared import wizard's (`catalog/import-wizard`), which every import draws.
@@ -21,7 +21,7 @@ export interface LeadImportCounts {
   readonly rejected: number;
 }
 
-/** "400 rows · 90 duplicates by phone" (`M02-19`), and the rows that land as new leads. */
+/** "400 rows · 90 duplicates by phone", and the rows that land as new leads. */
 export interface LeadImportFigures extends LeadImportCounts {
   /** Neither a duplicate nor rejected: each lands as a new lead, whatever the duplicate choice. */
   readonly create: number;
@@ -63,7 +63,7 @@ export function leadImportGate(
   return importStepGate(frame, frame === 'columns' ? leadImportColumnsProblem(columns) : null);
 }
 
-/** The report's figures (`M02-21`): the leads that landed, the duplicates, the rows rejected. */
+/** The report's figures: the leads that landed, the duplicates, the rows rejected. */
 export interface LeadImportResults {
   readonly landed: number;
   readonly logged: number;
@@ -101,7 +101,7 @@ export function leadImportProgressOf(run: {
 
 /**
  * What happens to one row — in the preview, what the run will do with it under the choice; once
- * run, what it did (`M02-20`, `M02-21`). A row repeating an earlier row of the file follows the
+ * run, what it did. A row repeating an earlier row of the file follows the
  * duplicate choice once the first has landed.
  */
 export type LeadImportRowFate =
@@ -141,7 +141,7 @@ export type LeadImportRowScope = (typeof LEAD_IMPORT_ROW_SCOPES)[number];
 
 /**
  * The rows a list reads: the preview's every row or one verdict's; the report's, the rejected rows
- * — each with its reason (`M02-21`) — since what landed is counted, and lives in the Inbox.
+ * — each with its reason — since what landed is counted, and lives in the Inbox.
  */
 export function leadImportRowsAskOf(
   phase: 'preview' | 'report',

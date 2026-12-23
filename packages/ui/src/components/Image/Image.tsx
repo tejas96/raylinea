@@ -36,8 +36,8 @@ const px = (v: number | string): string => (typeof v === 'number' ? `${v}px` : v
  * fixed before anything loads. **Missing is a resting state, not an error**, and the two kinds of
  * missing are different facts so they don't look the same.
  *
- * Shortfall reports before age (MS11-11): `staleAt` is suppressed while the image is missing.
- * `referenceOnly` (M05-29) shows in ALL THREE states — the law doesn't lapse because the photo
+ * Shortfall reports before age: `staleAt` is suppressed while the image is missing.
+ * `referenceOnly` shows in ALL THREE states — the law doesn't lapse because the photo
  * hasn't loaded.
  */
 export function Image({

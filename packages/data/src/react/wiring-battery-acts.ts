@@ -4,7 +4,7 @@ import { type WiringActs, wiringChange } from './wiring-now';
 import type { WiringMoves } from './wiring-screen-view';
 
 /**
- * What the cards of a battery do (`T-M05-006`, `E11` `E33` `E42`). A press on one shows it on the house and
+ * What the cards of a battery do. A press on one shows it on the house and
  * saves nothing; the yes is one Undo step.
  */
 export function wiringBatteryActs(

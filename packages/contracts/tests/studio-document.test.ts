@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { studioDocumentSchema } from '../src';
 
 /**
- * The design document on the wire (`T-M05-002`, part b): roofs and the picture's scale are new
+ * The design document on the wire: roofs and the picture's scale are new
  * fields of schema 1. A document saved before them reads as no roofs at scale 1, and a roof whose
  * edges cross is never stored. A roof's height came after the first roofs: one without it stands at
  * the market's storey height, set by the system.

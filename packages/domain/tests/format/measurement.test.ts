@@ -12,12 +12,12 @@ import {
 } from '../../src/format/measurement';
 import { type FormatPack, IN_FORMATS } from '../../src/format/pack';
 
-/** NON-BREAKING space — a value and its unit never separate (`F3-08`). */
+/** NON-BREAKING space — a value and its unit never separate. */
 const NBSP = ' ';
 
 const IMPERIAL_MARKET: FormatPack = { ...IN_FORMATS, measurementSystem: 'imperial' };
 
-describe('procurement is metric for every user (F3-23)', () => {
+describe('procurement is metric for every user', () => {
   it('is a constant, not a preference', () => {
     /* A supplier order in feet is a wrong order, so no caller may vary this. */
     expect(formatLength(IMPERIAL_MARKET, 4.2, PROCUREMENT_SYSTEM)).toBe(`4.2${NBSP}m`);
@@ -48,7 +48,7 @@ describe('formatLength — metres in, the reader’s system out', () => {
   });
 });
 
-describe('a roof’s lengths and area (T-M05-002)', () => {
+describe('a roof’s lengths and area', () => {
   it.each([
     // metres, system, traced → shown
     // One digit count for every length on the roof step: the "~" alone says it is from the picture.

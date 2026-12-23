@@ -7,7 +7,7 @@ import type { StudioDrive } from '../components/StudioCameraRig';
 import { legHeld, onPageAway, type PartPullHeld } from './steel-leg-held';
 
 /**
- * A finger on the picked purlin, join or lightning rod (`T-M05-005`, `M10`, `M15`, `E24`), as a leg
+ * A finger on the picked purlin, join or lightning rod, as a leg
  * is pulled: a press on it takes it, the camera holds still, and the first 8 px choose the way — a
  * purlin up its panel, a join along the row, a rod along the row or across it; then it follows the
  * finger on that way. One release keeps it, one Undo step, through the same edit its arrows make; Esc,

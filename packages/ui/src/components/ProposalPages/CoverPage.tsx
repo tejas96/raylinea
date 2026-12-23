@@ -10,9 +10,8 @@ import type { ProposalCoverProps } from './ProposalPages.types';
 const DOT = ' · ';
 
 /**
- * The cover (`M06-51`): the picture edge to edge, the company's mark and name, the number and the
- * date, who it is for, one line for the system, three figures on glass, each with its tier (`F8-01`:
- * a payback is a money figure) — and who prepared it with its
+ * The cover: the picture edge to edge, the company's mark and name, the number and the
+ * date, who it is for, one line for the system, three figures on glass, each with its tier (a payback is a money figure) — and who prepared it with its
  * validity. The words sit on the picture's shade, so they hold WCAG AA over any picture. A draft
  * with no price yet has no figure to state: the glass is left out until one exists.
  */

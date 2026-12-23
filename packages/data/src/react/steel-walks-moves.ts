@@ -37,7 +37,7 @@ import type { WalksMoves, WalksSheet } from './steel-walks-view';
 export { WALKS_PAGE_START, type WalksPage } from './steel-walks-page';
 
 /**
- * The walkways' acts (`T-M05-005`): each change of the design is one Undo step through the step's
+ * The walkways' acts: each change of the design is one Undo step through the step's
  * commit; what is only looked at (a tick, a sheet, a point in hand) stays on the page.
  */
 

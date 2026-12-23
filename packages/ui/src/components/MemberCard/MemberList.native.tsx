@@ -11,7 +11,7 @@ import type { MemberListProps } from './MemberCard.types';
 import { MemberRow } from './MemberRow.native';
 import { MemberRowsLoading } from './MemberRowsLoading.native';
 
-/** A team list's body (`SCR-M01-12`): its read's state or one of its bodies (`TeamSurface`), never two at once. */
+/** A team list's body: its read's state or one of its bodies (`TeamSurface`), never two at once. */
 export function MemberList({
   read,
   words,

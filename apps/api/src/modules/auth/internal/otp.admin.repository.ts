@@ -18,7 +18,7 @@ export interface ChallengeRow {
 }
 
 /**
- * The sign-in codes (`M01-04`, `M01-05`): keyed to a phone before any account exists, stored as
+ * The sign-in codes: keyed to a phone before any account exists, stored as
  * a hash, read over rolling windows. An unreachable platform table — the admin pool alone.
  */
 @Injectable()

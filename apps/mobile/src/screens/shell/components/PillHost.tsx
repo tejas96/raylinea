@@ -14,7 +14,7 @@ import { doorTarget, type PillDoor } from '../use-open-tab';
 import { usePillItems } from '../use-pill-items';
 
 /**
- * The one pill (`SCR-SHELL-01`), drawn once over every page beside the navigator, so it never
+ * The one pill, drawn once over every page beside the navigator, so it never
  * redraws with a page and stays still while a page slides in over the tabs. It shows while a shell
  * page is in front (`useClaimPill`) and steps aside while the keyboard is up, so it never covers the
  * field being typed in. A tap lights its item in the same frame, before the page it opens is drawn.

@@ -16,8 +16,8 @@ import {
 } from './studio-origin';
 
 /**
- * An Any-shape roof's faces drawn by hand, through the real client (`T-M05-002`, part e, E082,
- * board 5.10): Any shape picked on the roof's sheet starts drawing in the top view; each face closed
+ * An Any-shape roof's faces drawn by hand, through the real client:
+ * Any shape picked on the roof's sheet starts drawing in the top view; each face closed
  * is one save and the next starts at once; Undo between faces takes the last one back; once they
  * cover the roof drawing ends; the Faces row draws them again.
  */

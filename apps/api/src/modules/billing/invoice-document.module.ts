@@ -8,8 +8,8 @@ import { InvoiceDocumentAdminRepository } from './invoice-document.admin.reposit
 import { InvoiceDocumentService } from './invoice-document.service';
 
 /**
- * The invoice and credit note PDFs (`M12-44`, `M12-47`), and the route that signs one for the
- * Owner (`M12-46`). A module of its own beside `BillingModule`, not inside it: the PDF
+ * The invoice and credit note PDFs, and the route that signs one for the
+ * Owner. A module of its own beside `BillingModule`, not inside it: the PDF
  * is kept through `FileModule`, which imports `BillingModule` for the storage gauge, so the other
  * way round would close an import cycle. Nothing but `AppModule` imports this one; the invoice's
  * issue hands it the work through an outbox event.

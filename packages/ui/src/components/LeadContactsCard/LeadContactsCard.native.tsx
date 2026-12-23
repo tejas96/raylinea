@@ -18,7 +18,7 @@ import type { LeadContactsCardProps } from './LeadContactsCard.types';
 const UNSET = '';
 
 /**
- * The customer's contacts and calling facts on the phone (`M02-34`, `M02-37`), above the history:
+ * The customer's contacts and calling facts on the phone, above the history:
  * each person with their role and the one primary, a call act for every number that may be called,
  * add and edit; then the do-not-call switch and the preferred language, each saved as it changes.
  */

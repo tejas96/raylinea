@@ -130,7 +130,7 @@ export async function runTenancyInvariants(adminUrl: string) {
         'tenancy invariants VACUOUS — no table carries tenant_id (only global reference data ' +
           'is migrated). Verified only that app_user exists without BYPASSRLS/superuser and ' +
           'that the connecting role can SET ROLE app_user. CROSS-TENANT ISOLATION IS UNPROVEN ' +
-          "until the identity spine's migration lands (T-M01-025).",
+          "until the identity spine's migration lands.",
       );
       return;
     }
@@ -291,7 +291,7 @@ export async function runTenancyInvariants(adminUrl: string) {
     await assertSettingsWritePath(sql, { tenantA, tenantB, templateB });
     await assertFileWritePath(sql, { tenantA, tenantB, userA, userB, ...files });
 
-    // The audit log, written on the tenant-scoped path a guarded transition uses (`F2-22`).
+    // The audit log, written on the tenant-scoped path a guarded transition uses.
     await sql.begin(async (tx) => {
       await tx`select set_config('app.tenant_id', ${tenantA}, true)`;
       await tx`set local role app_user`;

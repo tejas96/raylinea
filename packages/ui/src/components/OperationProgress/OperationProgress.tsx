@@ -99,7 +99,7 @@ export function OperationProgress({
         <OperationStages stages={stages} stateWords={words.stageState} />
       ) : null}
 
-      {/* M02-21's promise, said where the person is: you may leave. */}
+      {/* The promise, said where the person is: you may leave. */}
       {running && leaveNote !== undefined ? (
         <p className="hg-operation-progress-leave">{leaveNote}</p>
       ) : null}

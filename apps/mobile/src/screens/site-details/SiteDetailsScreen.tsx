@@ -51,7 +51,7 @@ function actsOf(screen: SiteDetailsView, onCancel: () => void): SiteDetailsActs 
 }
 
 /**
- * Site details on the phone (`SCR-M05-01`): a rep at the customer's house confirms the place
+ * Site details on the phone: a rep at the customer's house confirms the place
  * before drawing — the address the lead already holds is there, the pin is moved to the right
  * roof, and one button starts the design. What is read, decided and saved is
  * `useSiteDetailsScreen`'s, the web's too; the phone's own parts are the ways back, held while a

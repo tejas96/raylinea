@@ -10,10 +10,10 @@ const failed = (code: string | null, paths: readonly string[]) => ({
   details: paths.map((path) => ({ path, issue: 'any' })),
 });
 
-describe('proposalFieldRefusalWords — a refusal the server names by its field, said there (F8-36)', () => {
+describe('proposalFieldRefusalWords — a refusal the server names by its field, said there', () => {
   it.each([
     [
-      'a fourth brand in a section (M06-27)',
+      'a fourth brand in a section',
       failed('DOMAIN_RULE_VIOLATION', ['fields.components']),
       'Up to 3 brands. Remove one to add another.',
     ],

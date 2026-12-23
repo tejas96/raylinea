@@ -59,16 +59,16 @@ export interface BuilderScreenOptions {
 }
 
 /**
- * The proposal builder (`SCR-M06-02`…`SCR-M06-13`) as both screens draw it, assembled once (Law
+ * The proposal builder as both screens draw it, assembled once (Law
  * 11): the frame, the step in view, the sheets it opens, the check and the screen after Generate.
- * Navigation never waits on a step (`M06-22`); every field commits when it is left (`M06-25`).
+ * Navigation never waits on a step; every field commits when it is left.
  */
 export interface ProposalBuilderScreen {
   readonly read: Read<{ readonly frame: BuilderFrame; readonly step: BuilderStepModel }>;
   readonly detail: ProposalDetail | null;
   /** The document's own facts beside its value set — number, date, pictures; `null` until read. */
   readonly pageFacts: ProposalPageFactsRead | null;
-  /** The lead moved to another person while the draft was open (`T-M06-023`). */
+  /** The lead moved to another person while the draft was open. */
   readonly moved: { readonly to: MovedTo | null; reload(): void } | null;
   readonly stepsOpen: boolean;
   openSteps(): void;
@@ -79,14 +79,14 @@ export interface ProposalBuilderScreen {
   goStep(step: ProposalStep): void;
   /** The same, by the key a frame or a list answers with; a key that names no step does nothing. */
   goStepByKey(key: string): void;
-  /** The Quick switch (`M06-18`, `M06-19`): loss-free either way. */
+  /** The Quick switch: loss-free either way. */
   toggleQuick(): void;
   close(): void;
   /** `held` while the screen shows what the server does not (`builderHoldsChange`): a way out asks. */
   readonly leave: LeaveAsk & { readonly held: boolean };
   openCheck(): void;
   readonly check: BuilderCheck;
-  /** The plan's count, read only while the check stands at the plan's limit (`T-M06-028`). */
+  /** The plan's count, read only while the check stands at the plan's limit. */
   readonly plan: ProposalPlanLimit | null;
   readonly parts: ProposalParts;
   readonly phase: PhaseEditing | null;
@@ -138,7 +138,7 @@ export function useProposalBuilderScreen(
 
   const goStep = (step: ProposalStep) => {
     setStepsOpen(false);
-    /* A step Quick mode hides opens in the full rail: the mode goes, the values stay (`M06-19`). */
+    /* A step Quick mode hides opens in the full rail: the mode goes, the values stay. */
     if (quick && !QUICK_STEPS.includes(step)) {
       flips.set('quick', false);
       draft.commit('quick', { quickMode: false });
@@ -150,7 +150,7 @@ export function useProposalBuilderScreen(
   };
   const checked = useBuilderCheck(proposalId, {
     saving: draft.saving,
-    /* From version 2 on a version says what changed and why (`M06-42`). */
+    /* From version 2 on a version says what changed and why. */
     asksChangeNote: (detail?.versions.length ?? 0) > 0,
     formats,
     goStep,
@@ -279,8 +279,8 @@ function pageFactsOf(
 }
 
 /**
- * Step 4 fills itself the first time it opens with a place and a size (`M06-10`) — and Quick mode,
- * which never shows steps 4 and 5, fills them the moment both exist (`M06-18`).
+ * Step 4 fills itself the first time it opens with a place and a size — and Quick mode,
+ * which never shows steps 4 and 5, fills them the moment both exist.
  */
 function fillsNow(
   frame: BuilderFrame | null,

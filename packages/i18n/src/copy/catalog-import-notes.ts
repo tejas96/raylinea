@@ -20,7 +20,7 @@ interface UploadFacts {
   readonly refusal?: 'too-large' | 'type-not-taken' | 'empty';
 }
 
-/** The import wizard's refusals (`SCR-M01-17`): a file refused or not uploaded, an act refused. */
+/** The import wizard's refusals: a file refused or not uploaded, an act refused. */
 export function catalogImportNotes(t: T) {
   return {
     upload: (upload: UploadFacts, maxSizeMB: number): TranslatedText | null => {

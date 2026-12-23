@@ -5,7 +5,7 @@ import { holeMmOf } from './steel-bolt-fit';
 import type { SteelPlateHole, SteelPlateMm } from './steel-maker';
 
 /**
- * Where a leg meets its rafter (`T-M05-005`): through one flat cleat plate. Two bolts in line along
+ * Where a leg meets its rafter: through one flat cleat plate. Two bolts in line along
  * the leg cannot stand in a C 70 rafter's web with one and a half holes to each flange, nor two along
  * the rafter across a 40 mm leg, so the leg's top stands under the rafter and the plate holds both:
  * the leg's bolts in line along the leg, each through a slot in the leg (the height is set on site)

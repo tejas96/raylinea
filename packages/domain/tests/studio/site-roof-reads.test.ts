@@ -9,7 +9,7 @@ import {
 import { boxOf, gridOf, inBox } from './site-support';
 
 /**
- * Each drawn roof read on the site data in the studio's Web Worker (`T-M05-002`, part g): the
+ * Each drawn roof read on the site data in the studio's Web Worker: the
  * grid that holds it, its building's ground, and the person's line-up moving the map, never the
  * roof.
  */

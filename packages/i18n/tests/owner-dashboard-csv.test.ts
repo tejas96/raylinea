@@ -51,7 +51,7 @@ const format = {
   day: (date: string) => date,
 };
 
-/** The export carries what the screen carried (`M13-53`) and stays text in a spreadsheet. */
+/** The export carries what the screen carried and stays text in a spreadsheet. */
 describe('ownerDashboardCsv', () => {
   it('every figure keeps its label, its provenance and its caveat', async () => {
     const { t } = await createTranslator('en');
@@ -71,7 +71,7 @@ describe('ownerDashboardCsv', () => {
     }
   });
 
-  it('a forecast the server sent is written as its figure, never as the gap (M13-03, M13-53)', async () => {
+  it('a forecast the server sent is written as its figure, never as the gap', async () => {
     const { t } = await createTranslator('en');
     const forecast: OwnerDashboard['forecast'] = {
       expected: '0.00',

@@ -94,7 +94,7 @@ function SelectTrigger({
       /* THE LIST IT OPENS IS OPEN, SAID RATHER THAN DRAWN. The web half's `aria-expanded` is on
          the trigger; here the same fact goes through the primitive, which spells it
          `accessibilityState.expanded`. Left to the chevron's flip and the accent border it would
-         be state by shape and colour alone — F7-12. */
+         be state by shape and colour alone. */
       accessibilityRole="combobox"
       accessibilityState={{ expanded: open }}
       disabled={disabled}
@@ -260,7 +260,7 @@ const styles = StyleSheet.create({
   },
   list: {
     position: 'absolute',
-    // biome-ignore lint/plugin/raw-white: float — a menu, a list, a calendar, a toast, a bubble: white with its shadow (F7-15)
+    // biome-ignore lint/plugin/raw-white: float — a menu, a list, a calendar, a toast, a bubble: white with its shadow
     backgroundColor: colors.surface,
     borderRadius: theme.radius['r-md'],
     ...theme.elevation.e4,

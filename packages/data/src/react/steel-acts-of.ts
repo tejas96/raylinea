@@ -35,7 +35,7 @@ import { steelPartAt } from './steel-pick';
 import type { RowsSource } from './steel-rows-of';
 
 /**
- * What a picked part that is no leg offers, and what its acts change (`T-M05-005`): a purlin's place up the panels, a brace's bay or line, a long bar's join along the
+ * What a picked part that is no leg offers, and what its acts change: a purlin's place up the panels, a brace's bay or line, a long bar's join along the
  * row, a beam's two lines. Each is read off the steel the maker made, so it names the part on screen.
  */
 

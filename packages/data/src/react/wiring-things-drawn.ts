@@ -17,7 +17,7 @@ import { type CableSurfaces, wiredPoseOf } from '@raylinea/domain/studio-kernel'
 import type { WiringWorks } from './use-wiring-works';
 import type { BoxDrawn, ThingDrawn, WiringDrawn } from './wiring-drawn';
 
-/** The inverters and what stands on the grid's side of them, as the scene draws them (`T-M05-006`). */
+/** The inverters and what stands on the grid's side of them, as the scene draws them. */
 
 /** Every inverter where it stands, in the tone of what is wrong with it. */
 export function boxesDrawn(

@@ -44,7 +44,7 @@ const COPY: Record<BaseErrorCode, { id: string }> = {
 };
 
 /**
- * Route codes that carry user-facing words — the guard-rail explanations F2 §F2.3 translates.
+ * Route codes that carry user-facing words — the guard-rail explanations are translated.
  * A `Record` over each contract's own code enum, so a route code without copy fails compile
  * here, once, for both platforms.
  */
@@ -81,7 +81,7 @@ const ROUTE_COPY: Record<
 };
 
 /**
- * `F8-36` — the words for an attempt the server gave no readable answer to. None of these can know
+ * The words for an attempt the server gave no readable answer to. None of these can know
  * whether a write landed, so each says to check before trying again and none says it failed. The
  * same sentences fit a read, where the "if you were saving" clause asks nothing.
  */
@@ -135,13 +135,13 @@ export interface AttemptFailureLike {
   code?: string;
 }
 
-/** `F8-36` — the catalog id for an attempt that got no readable answer, by why. */
+/** The catalog id for an attempt that got no readable answer, by why. */
 export function transportFailureMessageId(failure: TransportFailure): string {
   return TRANSPORT_COPY[failure].id;
 }
 
 /**
- * `F8-36` — the catalog id for any failed attempt: the failure's words when the server gave no
+ * The catalog id for any failed attempt: the failure's words when the server gave no
  * readable answer, else the server code's. Choosing by `failure` rather than by `code` is what keeps
  * a server code that happens to be spelled like a failure on the server's side.
  * Undefined → render `error.message`, as for `apiErrorMessageId`.

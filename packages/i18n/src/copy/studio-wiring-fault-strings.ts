@@ -1,6 +1,6 @@
 import type { StringFault } from '@raylinea/domain';
 
-/** What is wrong with a string (`T-M05-006`), in two lines: what it is, and what it does. */
+/** What is wrong with a string, in two lines: what it is, and what it does. */
 export const STRING: Readonly<Record<StringFault, readonly [{ id: string }, { id: string }]>> = {
   breaks: [
     /*i18n*/ { id: 'String {string} is too long for this cold place' },

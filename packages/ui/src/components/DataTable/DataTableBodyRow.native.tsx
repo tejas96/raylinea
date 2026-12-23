@@ -219,7 +219,7 @@ export function DataTableBodyRow<Row>({
     /* THE ROW ANNOUNCES ITSELF BUSY WHETHER OR NOT IT IS CLICKABLE. The web half's `aria-busy` sits
        on the `<tr>` unconditionally; carrying it only on the press target meant a pending row in a
        table with no `onRowClick` said nothing at all — a capability present at one configuration
-       and absent at the other (`F7-31`), on the state `M02-67` exists to make visible.
+       and absent at the other, on the state the rule exists to make visible.
 
        AND THE STATE NEEDS A NODE TO SIT ON. A bare `View` is not an accessibility element, so the
        state hung on one was announced nowhere — the same trap `SelectionBar` documents. `role`

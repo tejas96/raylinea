@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { roleCardWords } from '../src/copy/role-card';
 import { createTranslator } from '../src/runtime';
 
-/** The role card's act and the line under it, for every home, in every language (`SCR-M01-10`). */
+/** The role card's act and the line under it, for every home, in every language. */
 
 const [OWNER] = ROLE_PRESETS;
 

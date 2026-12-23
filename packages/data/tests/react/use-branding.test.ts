@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { anImage, mounted, origin, refusal, SAVED_LOGO, savedWithLogo } from './branding-origin';
 
 /**
- * The Branding page's one save, end to end through the real client (`SCR-M01-18`, `D237`): every
+ * The Branding page's one save, end to end through the real client: every
  * answer a save can meet, the logo held on the device until the act, and the save never read as
  * done when the logo did not land.
  */

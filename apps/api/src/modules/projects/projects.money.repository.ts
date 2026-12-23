@@ -12,7 +12,7 @@ import { alias } from 'drizzle-orm/pg-core';
 import { memberNameOf } from '../crm/crm.public';
 
 /*
- * The facts a project's money is read from (`M11-10`): its parts in force, what the ledger holds against
+ * The facts a project's money is read from: its parts in force, what the ledger holds against
  * each, who last shared each part's request, and the stage history that says when each fell due.
  * Nothing here works out a figure — `internal/money.ts` does, on the server.
  */
@@ -70,7 +70,7 @@ export async function partFactsOf(
         and(
           eq(projectTranche.tenantId, tenantId),
           inArray(projectTranche.projectId, ids),
-          // A part a newer version in force replaced is out of the schedule (`M08-50`).
+          // A part a newer version in force replaced is out of the schedule.
           isNull(projectTranche.replacedAt),
         ),
       )

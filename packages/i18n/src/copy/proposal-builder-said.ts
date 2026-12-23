@@ -72,7 +72,7 @@ export interface BuilderSaidFrame {
 
 /**
  * The sheets the document prints as the draft stands — the terms take as many as their plan does
- * (`M06-15`) — so every "N pages" line counts what prints, and the page in view its own place.
+ * — so every "N pages" line counts what prints, and the page in view its own place.
  */
 export function builderSheets(
   frame: Pick<BuilderSaidFrame, 'pages' | 'page' | 'pageAt' | 'fieldSet'>,
@@ -189,7 +189,7 @@ export function proposalBuilderSaid(t: T, input: BuilderSaidInput) {
     shared: proposalStepWords(t),
     list: proposalStepListWords(t, { quick: frame.quick }),
     pageWords,
-    /** The cover's words, there before any price is typed (`M06-51`). */
+    /** The cover's words, there before any price is typed. */
     coverWords,
     blocks,
     partsWords,
@@ -204,14 +204,14 @@ export function proposalBuilderSaid(t: T, input: BuilderSaidInput) {
           : words.pageLine(sheets.at, sheets.count, pageWords.titles[frame.page]),
     /**
      * The payable as the frame prints it: the server's figure, or — while a save is out — that it
-     * is updating, so the old figure never reads as current (`T-M06-005`). `null` with no price yet.
+     * is updating, so the old figure never reads as current. `null` with no price yet.
      */
     payable:
       frame.payableText === null
         ? null
         : { label: words.pays, text: frame.recomputing ? words.updating : frame.payableText },
     saidOf,
-    /** Why the server refused a field's value, said at the field (`F8-36`). */
+    /** Why the server refused a field's value, said at the field. */
     refusal: (failure: unknown): TranslatedText | null =>
       proposalFieldRefusalWords(t, failure) ??
       proposalActFailureWords(t, failure as ProposalActFailureLike),

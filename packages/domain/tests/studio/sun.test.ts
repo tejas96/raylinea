@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { sunAt, towardSunOf } from '../../src/studio/sun';
 
 /**
- * Where the sun is (`T-M05-002`, S2.1, R18): our sun against NOAA's solar calculator method
+ * Where the sun is (S2.1, R18): our sun against NOAA's solar calculator method
  * (Meeus), worked out here on its own as the oracle, at twelve places over four years — within
  * 0.02° in bearing and height wherever the sun is up.
  */

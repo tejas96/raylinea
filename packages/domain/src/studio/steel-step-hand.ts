@@ -9,7 +9,7 @@ import {
 } from './steel-foot';
 
 /**
- * The Structure step's state for the changes by hand to rows, joints and feet (`T-M05-005`): which sheet stands at the foot and on what scope,
+ * The Structure step's state for the changes by hand to rows, joints and feet: which sheet stands at the foot and on what scope,
  * the rows ticked in All steel, the slab joints said to be elsewhere, and whether the card's yes keeps
  * the rows changed by hand. `steel-step.ts` hands these events here.
  */

@@ -19,7 +19,7 @@ import type { TemplateFilledSteps } from './standing';
 import { type CoverPicture, DEFAULT_COVER_PICTURE, PROPOSAL_LIMITS } from './vocabulary';
 
 /**
- * How a new draft is filled (`M06-18`, `M06-49`, `T-M06-027`): each templated step takes the
+ * How a new draft is filled: each templated step takes the
  * company's saved template where one exists and the platform's default where none does — read
  * ONCE, through the settings in force — and the draft then keeps what it holds. An owner's later
  * change reaches an open draft only through that step's Reset, never by itself.
@@ -41,7 +41,7 @@ const NEW_PERFORMANCE: PerformanceFields = {
 };
 
 /**
- * What 1 kWp makes in a year once a new proposal took its losses (`T-M05-004`), from what the source
+ * What 1 kWp makes in a year once a new proposal took its losses, from what the source
  * answered at zero loss — its months, or the year as one figure. The studio's kWh rests on it, so a
  * design and a new proposal for its lead start from the same year.
  */
@@ -55,14 +55,14 @@ export interface TemplateFillInput {
     EffectiveSettings,
     'proposalTemplate' | 'timelineTemplate' | 'defaultTrancheTemplate'
   >;
-  /** The company's default cover picture (`T-M01-030`); `null` until it picks one. */
+  /** The company's default cover picture; `null` until it picks one. */
   readonly coverPicture: CoverPicture | null;
-  /** The size the company usually sells, where it said (`M01-23`); the size stepper starts there. */
+  /** The size the company usually sells, where it said; the size stepper starts there. */
   readonly typicalSystemKwp: number | null;
   readonly subsidy: SubsidyPack;
   readonly supplyRates: SystemSupplyRates | null;
   readonly market: ProposalMarketFacts | null;
-  /** The lead's segment — what the incentive switch's starting position reads (`M06-38`). */
+  /** The lead's segment — what the incentive switch's starting position reads. */
   readonly segment: DealSegment | null;
 }
 
@@ -73,12 +73,12 @@ export const NO_COVER: ProposalCover = {
   citiesServed: null,
 };
 
-/** Step 6 as the template in force gives it — also what its Reset returns to (`M06-12`). */
+/** Step 6 as the template in force gives it — also what its Reset returns to. */
 export function timelineFromTemplate(phases: readonly TimelinePhase[]): readonly ProposalPhase[] {
   return phases.map((phase) => ({ ...phase, durationDays: null }));
 }
 
-/** Step 7 as a named template gives it — the default at fill, and what Reset returns to (`M06-13`). */
+/** Step 7 as a named template gives it — the default at fill, and what Reset returns to. */
 export function paymentFromTemplate(template: TrancheTemplateInForce): PaymentFields {
   return { templateId: template.id, tranches: template.lines };
 }
@@ -102,7 +102,7 @@ function startingCapacity(typical: number | null): number | null {
 
 /**
  * A new draft's field set: nothing pre-filled beyond the company's own settings and the market's
- * starting figures (`M06-02`). The price is left for the person to type; no rate per kW exists.
+ * starting figures. The price is left for the person to type; no rate per kW exists.
  */
 export function newDraftFieldSet(input: TemplateFillInput): ProposalFieldSet {
   const { settings, market, supplyRates, subsidy, segment } = input;

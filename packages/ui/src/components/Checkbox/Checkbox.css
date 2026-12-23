@@ -30,7 +30,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  /* A CONTROL IS THE OPPOSITE OF WHAT HOLDS IT (F7-15): the well on the page or a sheet, white
+  /* A CONTROL IS THE OPPOSITE OF WHAT HOLDS IT: the well on the page or a sheet, white
      inside a tile (primitives/Ground). Found by luminance, never by an edge. */
   background: var(--hg-control-fill);
   /* The fill alone is one step off its ground — invisible on a dark card — so an open box keeps the

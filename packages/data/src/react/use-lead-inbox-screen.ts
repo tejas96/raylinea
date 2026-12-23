@@ -26,16 +26,16 @@ import { useSession } from './use-session';
 const INBOX_PAGE = 20;
 const INBOX_ASK = { limit: INBOX_PAGE } as const;
 
-/** What the open picker gives: one lead, or the selection (`M02-29`). */
+/** What the open picker gives: one lead, or the selection. */
 export type InboxPicking =
   | { readonly kind: 'lead'; readonly lead: LeadSummary }
   | { readonly kind: 'selection'; readonly count: number };
 
 /**
- * The Lead Inbox (`SCR-M02-02`) as both screens draw it, assembled once (Law 11): the queue with
+ * The Lead Inbox as both screens draw it, assembled once (Law 11): the queue with
  * every act's line in place, the deck and its moves, the team's faces, the picker, the selection
  * and the bulk assign. Every act is completed by the server and shown in progress until it
- * confirms (`M02-67`).
+ * confirms.
  */
 export interface LeadInboxScreen {
   /** The reader's shell offers Leads; anyone else meets not found. */
@@ -56,7 +56,7 @@ export interface LeadInboxScreen {
   readonly team: LeadAssignees;
   readonly loadingMore: boolean;
   showMore(): void;
-  /** One tap on a face: gives the lead, no confirm (`M02-28`). */
+  /** One tap on a face: gives the lead, no confirm. */
   give(leadId: string, assignee: Assignee): void;
   junk(leadId: string): void;
   retry(leadId: string): void;

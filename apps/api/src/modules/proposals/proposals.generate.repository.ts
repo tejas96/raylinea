@@ -46,7 +46,7 @@ export type GenerateOutcome =
   | {
       readonly outcome: 'over-limit';
       readonly resetsAt: Date;
-      /** "40 of 40" (`T-M06-028`): the cycle's count and its limit, said to every reader. */
+      /** "40 of 40": the cycle's count and its limit, said to every reader. */
       readonly used: number;
       readonly limit: number;
     };
@@ -70,7 +70,7 @@ export interface GenerateContext {
     readonly resetsAt: Date;
   };
   readonly pins: InputPins;
-  /** The document as Generate freezes it, with the one checklist's verdict over it (`M06-23`). */
+  /** The document as Generate freezes it, with the one checklist's verdict over it. */
   freeze(
     fields: ProposalFieldSet,
     deal: DealRecord,
@@ -79,10 +79,10 @@ export interface GenerateContext {
 }
 
 /**
- * Generate (`M06-23`, `M06-42`, `M06-44`): the one checklist, then a version frozen whole. The
+ * Generate: the one checklist, then a version frozen whole. The
  * first takes the proposal's number from the company's counter, held for the transaction, so two
  * people generating at once take turns and never collide; it is also when the proposal counts
- * against the plan (`T-M06-028`). One retry key makes one version and one number.
+ * against the plan. One retry key makes one version and one number.
  */
 @Injectable()
 export class ProposalsGenerateRepository {
@@ -109,7 +109,7 @@ export class ProposalsGenerateRepository {
       if (money === null) return { outcome: 'not-ready', verdict };
       const version = (stored.latestVersion ?? 0) + 1;
       if (version > 1 && ask.changeNote === null) return { outcome: 'note-missing' };
-      // The company's counter is held from here: first Generates take turns on it (`M06-44`).
+      // The company's counter is held from here: first Generates take turns on it.
       await lockCounter(tx, tenantId, 'proposal');
       const used =
         stored.countedAt === null ? await overLimit(tx, tenantId, context.allowance) : null;
@@ -166,7 +166,7 @@ async function admit(
 }
 
 /**
- * The money a version freezes, or `null` while Generate must wait (`M06-23`, `M06-37`): a block
+ * The money a version freezes, or `null` while Generate must wait: a block
  * stands, no price resolves, or the price loses money and the person has not said go on.
  */
 function moneyToFreeze(
@@ -180,7 +180,7 @@ function moneyToFreeze(
 }
 
 /**
- * This cycle's count and limit when its proposals are used up (`M06-26`), else `null`: counted after
+ * This cycle's count and limit when its proposals are used up, else `null`: counted after
  * the counter's lock, so two firsts cannot both pass.
  */
 async function overLimit(
@@ -198,7 +198,7 @@ async function overLimit(
 }
 
 /**
- * A retry of the same Generate (`F4-07`): the version an earlier send with this key made — the same
+ * A retry of the same Generate: the version an earlier send with this key made — the same
  * request answered again, or, for another request under that key, the key's refusal.
  */
 async function generatedWith(

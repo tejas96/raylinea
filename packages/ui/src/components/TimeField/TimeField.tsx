@@ -23,7 +23,7 @@ interface WebTimeFieldProps extends TimeFieldProps {
  * field restores the last good value and states the permitted hours in words. A preset that falls
  * outside the window is refused the same way, so the thumb path cannot bypass the rule.
  *
- * THE VALUE IS 24-HOUR; THE DISPLAY IS THE MARKET'S (F1 / F3-20). `useFormat().time` spells the
+ * THE VALUE IS 24-HOUR; THE DISPLAY IS THE MARKET'S. `useFormat().time` spells the
  * draft, the preset labels, the placeholder and every refusal in the pack's clock — a 12-hour
  * market reads "5:00 PM" and is told to type "h:mm AM" — while `value`, `onCommit`, `min` and
  * `max` stay canonical "HH:MM". Both spellings parse on entry regardless of the pack.

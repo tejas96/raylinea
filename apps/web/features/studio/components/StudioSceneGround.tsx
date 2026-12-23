@@ -22,9 +22,9 @@ const NO_TOP = () => undefined;
 const GRID_LIFT_M = 0.02;
 
 /**
- * The scene's ground (`T-M05-002a`): the sky picture, stretched about the pin by the first true
+ * The scene's ground: the sky picture, stretched about the pin by the first true
  * length, or plain ground; your own picture laid on it; and the grid where no picture is the
- * ground. LiDAR's scan takes its place (`T-M05-002g`): it hides, still loaded, so the roofs keep
+ * ground. LiDAR's scan takes its place: it hides, still loaded, so the roofs keep
  * the picture their tops wear.
  */
 /** How bright the picture is drawn while LiDAR's scan is on its way: dim, as the scan's ground. */
@@ -49,7 +49,7 @@ function groundsOf(picture: StudioPicture, under: StudioPicture | null) {
 }
 
 /**
- * The ground plan's layers (`T-M05-002`): the ground itself while the sky picture shows (`shown`);
+ * The ground plan's layers: the ground itself while the sky picture shows (`shown`);
  * else under the straight-down picture, or under your own in Compare, at the sky picture's place,
  * telling the roofs nothing of its own.
  */

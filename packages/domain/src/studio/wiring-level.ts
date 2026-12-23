@@ -2,7 +2,7 @@ import { type PanelAt, panelKey } from './wiring-runs';
 import { HAIR_M, lengthOfWalk, placeInString, type WiringSite, withPanel } from './wiring-site';
 
 /**
- * Strings brought to one length (`T-M05-006`): a string that is too short takes one panel at a time,
+ * Strings brought to one length: a string that is too short takes one panel at a time,
  * always the one that costs the least cable, until each has as many as it should.
  */
 

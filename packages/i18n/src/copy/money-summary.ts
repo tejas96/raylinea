@@ -1,7 +1,7 @@
 /**
  * The `MoneySummary` block's own words (`packages/ui`'s `MoneySummaryWords`): the payable's word,
  * the overline, an unresolved line, and the sentences it says when it will not print a price
- * (`SCR-M06-14`) or prints one at or below zero (`M06-35`). The figures arrive formatted.
+ * or prints one at or below zero. The figures arrive formatted.
  */
 import type { Translator } from '../runtime';
 

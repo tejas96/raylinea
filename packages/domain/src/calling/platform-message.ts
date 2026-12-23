@@ -22,9 +22,9 @@ export function platformMessage(
 }
 
 /**
- * A billing notice's SMS in the reader's language (`M12-40`), slots filled as `platformMessage`
+ * A billing notice's SMS in the reader's language, slots filled as `platformMessage`
  * fills them. `null` when the market's pack carries no registered text for the notice: its SMS
- * does not go (`F1-38`).
+ * does not go.
  */
 export function billingNoticeMessage(
   rules: CallingRulesPack,

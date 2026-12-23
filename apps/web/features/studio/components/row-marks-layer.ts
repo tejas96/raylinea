@@ -5,7 +5,7 @@ import type { ThemePalette } from '@raylinea/theme';
 import type { RefObject } from 'react';
 import type { MarkBox } from './row-handle-place';
 
-/** What every mark round the row in hand is drawn from (`T-M05-004`), and the layer it stands in. */
+/** What every mark round the row in hand is drawn from, and the layer it stands in. */
 
 /** In the top view everything lies on the map, this much over the panels. */
 const FLAT_UP_M = 0.07;

@@ -2,7 +2,7 @@
 
 The api and worker run against local Docker Postgres; deploys come later.
 
-## Temporal (ADR-0025)
+## Temporal
 
 The local orchestration stack, its decisions and its runbooks: `infra/temporal/README.md`.
 The reviewed — and **undeployed** — production candidate: `infra/temporal/deploy/README.md`.
@@ -10,8 +10,7 @@ Nothing exists for it yet; creating it is an owner-approved operation.
 
 ## Hosting
 
-Nothing is deployed. Hosting moves to Oracle Cloud; its deploy config comes with that task
-(`docs/tasks/deferred.md` D50).
+Nothing is deployed. Hosting moves to Oracle Cloud; its deploy config comes with that task.
 
 ## Local dev
 
@@ -68,7 +67,7 @@ root and it fills them for you:
 sed -i '' "s|/ABSOLUTE/PATH/TO|$PWD|g" .env.local   # GNU sed: drop the ''
 ```
 
-**One object store** (`T-FPLAT-035`). `raylinea-object-store-local` is RustFS on loopback port
+**One object store**. `raylinea-object-store-local` is RustFS on loopback port
 `9000`, speaking the S3 API the api's one storage adapter speaks; `object-store-bucket` creates the
 `raylinea-files-local` bucket and exits. `.env.example`'s `OBJECT_STORE_*` block holds the matching
 local values. Without them the api keeps files in memory and no client can upload one.

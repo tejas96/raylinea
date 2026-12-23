@@ -4,7 +4,7 @@ import type { BrandingWords } from '@raylinea/i18n';
 import { Button, LeaveConfirm, Modal, ModalActions, Text } from '@raylinea/ui';
 
 /**
- * *Remove your logo?* (`SCR-M01-18` s18-q): a danger ask the person may close or dismiss; nothing
+ * *Remove your logo?*: a danger ask the person may close or dismiss; nothing
  * changes until *Remove logo*, which clears the logo in the draft and raises the act bar.
  */
 export function RemoveLogoAsk({

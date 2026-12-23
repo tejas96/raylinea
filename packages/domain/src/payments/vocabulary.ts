@@ -1,15 +1,15 @@
 /**
- * The payments vocabulary (`M11`): a part of the price (a tranche) and what it can be, the two
+ * The payments vocabulary: a part of the price (a tranche) and what it can be, the two
  * kinds of ledger entry, and why an act on them is refused. The customer pays the company
  * straight; a person records it (owner ruling 2026-11-11), so there is no link and no
  * confirmation state anywhere in it.
  */
 
-/** `M11-10`: read from the ledger and the stage history, never typed. `waived` is terminal. */
+/** Read from the ledger and the stage history, never typed. `waived` is terminal. */
 export const TRANCHE_STATES = ['upcoming', 'due', 'part_received', 'received', 'waived'] as const;
 export type TrancheState = (typeof TRANCHE_STATES)[number];
 
-/** `M11-40`, `M11-46`: a payment adds money; a reversal points at one and takes it back. */
+/** A payment adds money; a reversal points at one and takes it back. */
 export const PAYMENT_ENTRY_KINDS = ['payment', 'reversal'] as const;
 export type PaymentEntryKind = (typeof PAYMENT_ENTRY_KINDS)[number];
 
@@ -22,13 +22,13 @@ export type ScheduleSource = (typeof SCHEDULE_SOURCES)[number];
 
 /** Why a money act is refused — each one a sentence the person reads. */
 export const PAYMENT_REFUSALS = [
-  /** `M11-38`: money that arrived is more than zero; a mistake is a reversal. */
+  /** Money that arrived is more than zero; a mistake is a reversal. */
   'amount_not_positive',
-  /** A waived part takes no more money (`M11-49`). */
+  /** A waived part takes no more money. */
   'tranche_waived',
   /** The same UTR or cheque number is already on a receipt that stands. */
   'reference_used',
-  /** The mode is not one the company's market declares (`M11-35`). */
+  /** The mode is not one the company's market declares. */
   'mode_unknown',
   /** This payment was reversed already. */
   'already_reversed',
@@ -36,7 +36,7 @@ export const PAYMENT_REFUSALS = [
   'not_a_payment',
   /** A fully received part has nothing left to waive. */
   'tranche_received',
-  /** Reverse and waive say why (`M11-46`, `M11-49`). */
+  /** Reverse and waive say why. */
   'reason_needed',
   /** The received day is in the future. */
   'date_in_future',

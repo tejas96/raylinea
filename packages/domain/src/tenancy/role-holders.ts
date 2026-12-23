@@ -10,7 +10,7 @@ export interface UncountedHolder {
 }
 
 /**
- * One preset on the Roles reference (`SCR-M01-14`, `M01-21`): how many active members hold it —
+ * One preset on the Roles reference: how many active members hold it —
  * zero included — who they are, and who is named under it but not counted. An invite that ran out
  * holds nothing and is not named.
  */

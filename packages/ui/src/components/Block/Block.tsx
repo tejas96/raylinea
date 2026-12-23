@@ -16,7 +16,7 @@ type WebBlockProps = BlockProps & {
 };
 
 /**
- * The section — header, body, footer, and the `read` it shows, a heading on the page (`F7-49`).
+ * The section — header, body, footer, and the `read` it shows, a heading on the page.
  * The header stays put through them all.
  */
 export function Block({

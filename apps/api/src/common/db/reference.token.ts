@@ -1,7 +1,7 @@
 /**
  * The RLS-SUBJECT pool, UNPINNED: the same `app_user` connection the tenant path uses, handed
  * over without a tenant, for the tables no tenant owns — the market pack, readable global
- * reference data every tenant reads and none owns (`F1-12`). The role holds SELECT there and no
+ * reference data every tenant reads and none owns. The role holds SELECT there and no
  * write privilege, and with no `app.tenant_id` set every tenant policy sees NULL and matches
  * zero rows, so this pool cannot read another company's data even by mistake.
  *

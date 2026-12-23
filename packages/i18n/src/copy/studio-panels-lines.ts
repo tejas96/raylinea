@@ -5,7 +5,7 @@ import { roofMaterialWord } from './studio-roof-list';
 
 type T = Translator['t'];
 
-/** What the card that offers a layout says of it, one line each (`T-M05-004`, `panelLinesOf`). */
+/** What the card that offers a layout says of it, one line each (`panelLinesOf`). */
 const LINE = {
   openEdge: /*i18n*/ { id: 'No safe wall at the edge. Plan a rail.' },
   openEdgeShort: /*i18n*/ { id: 'No safe wall at the edge' },

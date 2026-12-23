@@ -23,7 +23,7 @@ const ENV = loadWebEnv({
 });
 
 export const API_URL = ENV.NEXT_PUBLIC_API_URL;
-/** The web's Google client (`M01-02`); `undefined` means the door draws no Google control. */
+/** The web's Google client; `undefined` means the door draws no Google control. */
 export const GOOGLE_WEB_CLIENT_ID = ENV.NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID;
 /** The browser key for the studio's pin map; `undefined` means the map draws its neutral grid. */
 export const GOOGLE_MAPS_KEY = ENV.NEXT_PUBLIC_GOOGLE_MAPS_KEY;

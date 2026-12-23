@@ -11,7 +11,7 @@ import {
 } from '../src';
 
 /**
- * `F3-26` — adding a language is configuration, so a build older than the server must still read
+ * Adding a language is configuration, so a build older than the server must still read
  * a response naming a language it has no catalog for. A request stays closed: the server stores
  * only a language it knows.
  */

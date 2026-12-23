@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { forecastLikelihoodOf, IN_PROPOSAL_FACTS } from '../../src/format/proposal-facts';
 import { FORECAST_STAGES } from '../../src/proposals/forecast-stage';
 
-describe('forecastLikelihoodOf — how likely an open proposal is to close, by stage (M13-03)', () => {
+describe('forecastLikelihoodOf — how likely an open proposal is to close, by stage', () => {
   it.each([
     ['shared', 3000],
     ['negotiating', 5000],

@@ -1,5 +1,5 @@
 /* QRCode (native) — same encoder, same failure law: if the payload can't be encoded it SAYS so and
-   still shows the link (MS9-14), never an empty square that reads as a QR which merely won't scan.
+   still shows the link, never an empty square that reads as a QR which merely won't scan.
 
    One difference from the web half, and it is a rendering detail only: the web draws one <rect> per
    dark module, which at version 10 is ~1,600 nodes. react-native-svg pays a real per-node cost on
@@ -75,7 +75,7 @@ export function QRCode({
       /* THE PANEL IS NOT ONE ELEMENT. The web half names this wrapper `role="group"`, which groups
          WITHOUT hiding anything inside it. React Native has no `group` role, and `accessible` is not
          a substitute: it folds the subtree into a single element, so the sentence below ("This link
-         is too long to encode…") and the link that is the whole point of failing visibly (MS9-14)
+         is too long to encode…") and the link that is the whole point of failing visibly
          would be swallowed into one concatenated label. The wrapper therefore carries no name — the
          title, the sentence and the link are each read in order, exactly as on the web. */
       <View style={[styles.root, style]}>

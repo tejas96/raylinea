@@ -57,7 +57,7 @@ function staysAsIs(row: ModelRow, one: BoxId | null, wiring: StudioWiring | null
 }
 
 /**
- * The acts of the offer and of a new share of the roof (`T-M05-006`). Strings a person made themself are
+ * The acts of the offer and of a new share of the roof. Strings a person made themself are
  * never taken by one in silence: the act waits while a card asks which stay (`renew`), or for an offer with
  * fewer panels, whether they go.
  */

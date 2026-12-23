@@ -22,7 +22,7 @@ const EMPTY_PART: PartTyped = {
 };
 
 /**
- * *Add a new part*'s form (`M06-28`): the three things typed, the certified choice where the
+ * *Add a new part*'s form: the three things typed, the certified choice where the
  * market has one, and the save — which asks for the brand and the specification, both required by
  * the saved part's contract, before it sends anything. A field the server refused says so there.
  */

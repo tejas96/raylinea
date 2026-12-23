@@ -4,7 +4,7 @@ import type { Translator } from '../runtime';
 type T = Translator['t'];
 
 /**
- * The walkways in the engineer's list (`T-M05-005`, `E25`, plan §7.6): the loads the codes give, the
+ * The walkways in the engineer's list (`E25`, plan §7.6): the loads the codes give, the
  * rule, how often people come, what the rule asks of a lifeline anchor and the earth question once; then
  * each walkway's kilos, the legs it stands on, the fall at each edge and its grating. A person stands
  * there: the app does not check that weight.

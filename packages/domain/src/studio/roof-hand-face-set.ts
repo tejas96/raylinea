@@ -17,7 +17,7 @@ import { bearingsApart, sideBearing, sideToward } from './roof-slope-way';
 import { roofNumberOf } from './roof-values';
 
 /**
- * A face drawn by hand stands on its roof (`T-M05-002`, part e, E082, board 5.10): it starts with
+ * A face drawn by hand stands on its roof: it starts with
  * the roof's slope and a low side the studio picks, and a person may set either. Each is one
  * change to the design.
  */

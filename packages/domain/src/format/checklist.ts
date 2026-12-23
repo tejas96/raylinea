@@ -4,24 +4,24 @@ import type { DealSegment } from '../tenancy/segment';
 import type { PackLabel } from './languages';
 
 /**
- * `F1-22`, `F1-52` — the project document checklist: which rows a market's projects carry, and
- * which of them a deal omits. `M08` owns seeding, statuses and the handover rule; the ROW SET is
- * this key's, and the row keys are open-set strings validated against the pack (`F1-09`).
+ * The project document checklist: which rows a market's projects carry, and
+ * which of them a deal omits. Projects owns seeding, statuses and the handover rule; the ROW SET is
+ * this key's, and the row keys are open-set strings validated against the pack.
  */
 
 export interface ChecklistRow {
   readonly row: string;
   readonly label: PackLabel;
   /**
-   * The row exists only where the market's incentive actually reaches the deal (`F1-52`).
+   * The row exists only where the market's incentive actually reaches the deal.
    *
    * Read through `isSubsidyAvailable` rather than a segment list carried here: the eligible
-   * segments are declared once, in `pack.subsidy` (`F1-14`), and a second copy is how a
+   * segments are declared once, in `pack.subsidy`, and a second copy is how a
    * commercial project ends up owing a subsidy document the money path says it cannot claim.
    */
   readonly incentiveOnly?: boolean;
   /**
-   * The chain stage this row's document proves (`M08-15`, owner ruling 2026-11-10): uploading it
+   * The chain stage this row's document proves (owner ruling 2026-11-10): uploading it
    * moves a project standing directly before that stage, and asks one tap of a project further
    * back. A row without one proves nothing and moves nothing.
    */
@@ -39,11 +39,11 @@ export const CHECKLIST_ROW_MAKERS = ['payments', 'handover'] as const;
 export type ChecklistRowMaker = (typeof CHECKLIST_ROW_MAKERS)[number];
 
 /**
- * The rows this deal's project carries (`F1-52`, `F1-35`). Residential IN gets all eight;
+ * The rows this deal's project carries. Residential IN gets all eight;
  * commercial drops the subsidy row, because `pack.subsidy` does not reach that segment.
  *
  * A market declaring no subsidy at all drops the row everywhere by the same read — no market
- * check, no branch on a market name (`F1-01`).
+ * check, no branch on a market name.
  */
 export function checklistForDeal(
   rows: readonly ChecklistRow[],
@@ -55,15 +55,15 @@ export function checklistForDeal(
 }
 
 /**
- * India's rows, in the order `F1-52` states them, with the DISCOM feasibility approval and the
+ * India's rows, in the order the rule states them, with the DISCOM feasibility approval and the
  * electrical inspector's (CEIG) approval added by owner ruling 2026-11-10 — each marked *Not
- * needed* with its reason where it does not apply (`M08` renders this order; a checklist whose
+ * needed* with its reason where it does not apply (projects renders this order; a checklist whose
  * rows arrive shuffled reads as a different document).
  *
  * Keys stay market-neutral where a neutral word exists — `utility_approval` labelled "DISCOM
- * approval", the same shape `F1-51` gives the stages — so a second market re-labels rather than
- * re-keys. `DISCOM` is a name and stays as written in every language (`F3-08`); the words around it
- * are translated, as the DISCOM inspection stage is (`F3-09`).
+ * approval", the same shape the rule gives the stages — so a second market re-labels rather than
+ * re-keys. `DISCOM` is a name and stays as written in every language; the words around it
+ * are translated, as the DISCOM inspection stage is.
  */
 export const IN_DOCUMENT_CHECKLIST: readonly ChecklistRow[] = [
   {

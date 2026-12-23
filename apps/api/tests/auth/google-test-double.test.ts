@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 /**
  * The Google check the api's suites sign in through accepts a typed subject, so it must never be
- * built where a person could reach it (`M01-02`): outside `NODE_ENV=test` it refuses to exist.
+ * built where a person could reach it: outside `NODE_ENV=test` it refuses to exist.
  */
 vi.mock('../../src/config/env', async (original) => {
   const real = (await original()) as { ENV: Record<string, unknown> };

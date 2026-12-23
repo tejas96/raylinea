@@ -50,8 +50,8 @@ function enquiryOf(formats: FormatPack, body: LogEnquiry): EnquiryInput {
 }
 
 /**
- * Capture (`SCR-M02-01`): the live number check, the quick add, and the dedupe sheet's enquiry
- * answers. The number is the identity, read once the market's way (`M02-02`), and everything the
+ * Capture: the live number check, the quick add, and the dedupe sheet's enquiry
+ * answers. The number is the identity, read once the market's way, and everything the
  * sheet needs travels with its refusal so the screen answers in one round trip.
  */
 @Injectable()
@@ -106,8 +106,8 @@ export class CrmCaptureService {
   }
 
   /**
-   * Log enquiry on existing (`M02-11`): one entry on the lead, and its owner told — the lead as it
-   * stands, or only which and when for a lead outside the reader's scope (`M02-08`).
+   * Log enquiry on existing: one entry on the lead, and its owner told — the lead as it
+   * stands, or only which and when for a lead outside the reader's scope.
    */
   async logEnquiry(
     reader: LeadReader,
@@ -136,7 +136,7 @@ export class CrmCaptureService {
     return this.replies.rowOf(answer, route, reader.tenantId);
   }
 
-  /** Open existing outside the reader's scope (`M02-08`): an enquiry naming them, to the owner. */
+  /** Open existing outside the reader's scope: an enquiry naming them, to the owner. */
   async askOwner(
     reader: LeadReader,
     askerName: string,
@@ -167,7 +167,7 @@ export class CrmCaptureService {
 
   /**
    * The `lead_enquiry` words in every language, rendered before the write holds its locks: the
-   * lead as it reads in a list — its name, or its number while it has none (`M02-03`).
+   * lead as it reads in a list — its name, or its number while it has none.
    */
   private async noticeOf(
     tenantId: string,

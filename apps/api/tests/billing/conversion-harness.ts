@@ -44,7 +44,7 @@ export const chargeRefOf = (gatewayRef: string, occurredAt: number): string =>
   `pay_${gatewayRef}_${occurredAt}`;
 
 /** A company of its own, its owner signed in, holding a trial. */
-/** A preset that holds no billing capability: what a member who is not the Owner sees (`M12-56`). */
+/** A preset that holds no billing capability: what a member who is not the Owner sees. */
 export const NOT_BILLING: RolePreset = (() => {
   const preset = ROLE_PRESETS.find((each) => !can([each], 'billing.view_usage_and_invoices'));
   if (preset === undefined) throw new Error('every preset sees billing');

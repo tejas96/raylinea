@@ -10,7 +10,7 @@ import { castsFromModel, objectFactsOf, objectSwitchOf, type SiteObject } from '
 import { boxThingsOf } from './wiring-things';
 
 /**
- * What the things add to the one shade model (`T-M05-003`, review fix): a thing added by hand casts
+ * What the things add to the one shade model (review fix): a thing added by hand casts
  * from its hidden shade shapes, as solids beside the roofs; a found crown does the same, the scan's
  * shade cut at its place; any other found thing keeps the scan's own shade and casts nothing of its
  * own, so nothing is counted twice; a found thing with Casts shadow off cuts the scan's shade at its
@@ -114,7 +114,7 @@ export interface ObjectShade {
   readonly cuts: readonly RoofCut[];
 }
 
-/** A lightning rod stands free on its roof and casts as a thing does (`T-M05-004`, S35). */
+/** A lightning rod stands free on its roof and casts as a thing does. */
 const rodCasters = (
   document: StudioDocument,
   scene: Pick<RoofScene, 'prisms' | 'faces' | 'levels'>,

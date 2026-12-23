@@ -16,7 +16,7 @@ import type { ProjectMoneyProps } from './ProjectMoney.types';
 type EntriesProps = ProjectMoneyProps & { readonly payments: ProjectPayments };
 
 /**
- * The money received on the phone (`M11-41`, `M11-42`, `M11-47`), newest first: each payment with
+ * The money received on the phone, newest first: each payment with
  * its mode, reference, day and who recorded it; a reversal beside the payment it takes back.
  */
 export function MoneyEntries(props: EntriesProps) {

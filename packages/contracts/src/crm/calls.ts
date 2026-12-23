@@ -9,13 +9,13 @@ import { callOutcomeSchema } from './vocabulary';
 const c = initContract();
 
 /*
- * Logging what happened on a lead (`M02-35`, `M02-43`): a call and its outcome, or a note. Each is
- * one timeline entry, and any entry returns a dormant lead to its stage (`M02-52`). Both answer the
+ * Logging what happened on a lead: a call and its outcome, or a note. Each is
+ * one timeline entry, and any entry returns a dormant lead to its stage. Both answer the
  * lead as it now stands, since a call can move its stage and raise its tasks.
  */
 
 /**
- * A logged call (`M02-43`): answered moves a `new` lead to `contacted`; no answer logs an attempt,
+ * A logged call: answered moves a `new` lead to `contacted`; no answer logs an attempt,
  * schedules one retry inside the market's calling window and raises the failed-try count.
  */
 export const logCallSchema = z

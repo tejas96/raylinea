@@ -4,7 +4,7 @@ import { parapetInsidesOf } from '../../src/studio/roof-parapet-inside';
 import { box, designOf, FACTS, p, stairOn, TERRACE } from './roof-meet-support';
 
 /**
- * A roof dragged onto another (`T-M05-002`, part e, E130): with the magnet on, a corner within
+ * A roof dragged onto another: with the magnet on, a corner within
  * reach of the other roof's edge, or of the inside face of its parapet, pulls the roof onto it.
  */
 const STAIR = stairOn(box(2, 2, 3, 3));

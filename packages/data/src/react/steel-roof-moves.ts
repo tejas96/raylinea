@@ -31,7 +31,7 @@ import type { SteelRoofMoves } from './steel-roofs-view';
 import type { SteelMakers } from './use-steel-makers';
 
 /**
- * The acts of the card's questions and sheets (`T-M05-005`): each answer said of every roof of its
+ * The acts of the card's questions and sheets: each answer said of every roof of its
  * line, the floor's facts, a panel's clamp range, the two ways on from an asbestos sheet, a maker's
  * table, a pergola's posts and rain, *Fit to the ribs* and a beam over a thing. Each is one change of
  * the design, one Undo step. Made each render; the caller keeps them stable.

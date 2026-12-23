@@ -10,8 +10,8 @@ import { expectNoSidewaysScroll } from '../support/layout';
 import { ownerWithDraft } from '../support/proposal';
 
 /**
- * `/proposals/<id>/links` (`SCR-M06-20`, `F5-30`): who holds which link. A link comes into being
- * when a proposal is shared and never before (`F5-20`), so a draft's page says none exists yet.
+ * `/proposals/<id>/links`: who holds which link. A link comes into being
+ * when a proposal is shared and never before, so a draft's page says none exists yet.
  */
 const en = await createTranslator('en');
 const formats = { money: String, number: String, when: String, ago: String };

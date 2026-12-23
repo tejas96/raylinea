@@ -15,7 +15,7 @@ import {
 } from './wiring-wall-spots';
 
 /**
- * Where the studio stands the inverters by itself (`T-M05-006`): on a wall a hand reaches, out of the sun,
+ * Where the studio stands the inverters by itself: on a wall a hand reaches, out of the sun,
  * near the strings and the meter, with the free space round each that its maker asks for. A person may
  * move one to any other place.
  */

@@ -22,7 +22,7 @@ import { OTP_MAX_FAILED_VERIFIES, type OtpChannel } from './otp-policy';
 
 /**
  * While a round trip is in flight only its answer and the clock are heard — and Google, which the
- * front door keeps live while a code is sending (`SCR-M01-01` `m-loading`): it takes the round trip.
+ * front door keeps live while a code is sending: it takes the round trip.
  */
 export function loginReducer(state: LoginState, event: LoginEvent): LoginState {
   switch (event.type) {
@@ -123,7 +123,7 @@ function verify(state: LoginState): LoginState {
   return { ...state, codeShort: false, pending };
 }
 
-/** A request inside the gap is not sent — the server would refuse it (`M01-04`) — so the press is ignored. */
+/** A request inside the gap is not sent — the server would refuse it — so the press is ignored. */
 function requestOn(state: LoginState, channel: OtpChannel): LoginState {
   if (state.cooldownLeft > 0) return state;
   return {
@@ -134,7 +134,7 @@ function requestOn(state: LoginState, channel: OtpChannel): LoginState {
   };
 }
 
-/** A send and a server-side gap both start the device's gap; every other answer releases it (`M01-03`). */
+/** A send and a server-side gap both start the device's gap; every other answer releases it. */
 function startsCooldown(outcome: OtpRequestOutcome): boolean {
   return outcome === 'sent' || outcome === 'cooldown';
 }

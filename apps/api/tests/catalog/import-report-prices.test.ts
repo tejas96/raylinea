@@ -1,5 +1,5 @@
 /*
- * The report's two prices (`T-M01-030g` AC-13, decision 1), against REAL state: each written row
+ * The report's two prices (decision 1), against REAL state: each written row
  * shows the price in force before its write and the price it applied, the rows narrow by result, a
  * row the run never wrote shows the price its item holds now and none applied, and a written row
  * whose item's price was cleared before the run shows no price before it.

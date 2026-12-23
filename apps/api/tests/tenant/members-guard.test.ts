@@ -17,7 +17,7 @@ import { bearerFor, bootHttp, type Http } from '../support/http';
 
 /**
  * The roster carries every member's phone, so only someone who manages the team reads it
- * (`M01` Permissions, `F2.M01.manage-team`; D324). The role card's owner names stay on the
+ * (onboarding Permissions, `F2.M01.manage-team`; D324). The role card's owner names stay on the
  * names-only `/tenants/me/owners`, which any member reads.
  */
 

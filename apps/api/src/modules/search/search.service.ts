@@ -15,10 +15,10 @@ const NOTHING_ASKED: SearchResults = {
 };
 
 /**
- * The global search (`F6-20`…`F6-25`, `T-FPLAT-020`): the query read once by domain's
+ * The global search: the query read once by domain's
  * `searchQueryOf` in the tenant market's phone format, then each group from its own domain's read —
  * leads, customers and people here, catalog items through the catalog's own list, which every
- * member reads. A read, so no billing state ever stops it (`F6-24`).
+ * member reads. A read, so no billing state ever stops it.
  */
 @Injectable()
 export class SearchService {

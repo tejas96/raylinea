@@ -43,7 +43,7 @@
 }
 
 /* The hint is secondary text, as Input's is: a field hint is load-bearing, and tertiary is the
-   quiet role (F7-11). */
+   quiet role. */
 .hg-textarea-message {
   font-size: var(--fs-field-helper);
   color: var(--text-secondary);

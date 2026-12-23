@@ -30,13 +30,13 @@ const tenantId = () =>
     .references(() => tenant.id);
 
 /**
- * The price book (`T-M01-031`): both tables tenant-scoped, all four always, and append-only —
+ * The price book: both tables tenant-scoped, all four always, and append-only —
  * SELECT and INSERT alone for every role under `app_user` — because a version is immutable and a
- * rate change is a new version (`M01-48`). A sent proposal pins a version forever (`M01-49`).
+ * rate change is a new version. A sent proposal pins a version forever.
  *
  * One immutable set of a tenant's non-catalog rates. The version in force is the tenant's highest
  * `version_number` — derived by the read, never a stored flag, which would need the UPDATE this
- * table must not grant (`F8-13`). The unique key is also the index that read walks backwards.
+ * table must not grant. The unique key is also the index that read walks backwards.
  */
 export const priceBookVersion = pgTable(
   'price_book_version',
@@ -46,7 +46,7 @@ export const priceBookVersion = pgTable(
     versionNumber: integer('version_number').notNull(),
     defaultMarginPct: numeric('default_margin_pct', { precision: 5, scale: 2 }).notNull(),
     currencyCode: text('currency_code').notNull(),
-    /** The publisher's sentence on what changed (§M01.5) — a record, never translated. */
+    /** The publisher's sentence on what changed — a record, never translated. */
     note: text('note').notNull(),
     publishedAt: timestamp('published_at', { withTimezone: true, mode: 'date' }).notNull(),
     publishedBy: uuid('published_by')
@@ -72,7 +72,7 @@ export const priceBookRate = pgTable(
       .notNull()
       .references(() => priceBookVersion.id),
     position: integer('position').notNull(),
-    /** The tenant's name for the rate — one value, shown as written (`F3-10`). */
+    /** The tenant's name for the rate — one value, shown as written. */
     name: text('name').notNull(),
     basis: priceBookRateBasis('basis').notNull(),
     amount: numeric('amount', { precision: 14, scale: 3 }).notNull(),

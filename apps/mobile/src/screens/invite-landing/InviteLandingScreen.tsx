@@ -21,10 +21,10 @@ import { useGoInside } from '../shared/use-go-inside';
 type Props = StaticScreenProps<{ token: string }>;
 
 /**
- * The invite landing on the phone (`SCR-M01-08`, `M01-13`), opened by `raylinea://invite/<token>`
+ * The invite landing on the phone, opened by `raylinea://invite/<token>`
  * signed out or signed in. Once the join admits the session the App group mounts its first screen
  * (`landingFor`), and this screen hands the person there — or, for an account the join named from
- * the invite, to First-Run Profile (`SCR-M01-09`), and anyone else to the role card (`SCR-M01-10`)
+ * the invite, to First-Run Profile, and anyone else to the role card
  * (`useHandOffAfterJoin`); *Sign in to Raylinea* opens the door, or that first screen for a person
  * already inside.
  */

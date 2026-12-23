@@ -14,7 +14,7 @@ import {
 } from '@raylinea/domain/studio-kernel';
 import type { PointerScale } from './roof-step-view';
 
-/** What of Safety lies under a finger (`T-M05-004`, S35), and the area a drag draws. */
+/** What of Safety lies under a finger, and the area a drag draws. */
 
 /** How near a press must be, in CSS pixels, and at least this much on the ground. */
 const FINGER_PX = 26;

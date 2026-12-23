@@ -16,7 +16,7 @@ import type { SteelBayQuestion } from './steel-held-ask';
  * limit, a question still waiting) or nothing to do. `make` gives the design after it: `null` refuses it
  * as past a limit, and only then does the person hear the design is full; with nothing to do it gives
  * the design as it is, and nothing is said. `rules`: what the strings on the panels are cut by, for a
- * change that takes a panel, adds one or numbers them anew (`T-M05-006`). `asks`: a question the step
+ * change that takes a panel, adds one or numbers them anew. `asks`: a question the step
  * asks of the change itself — it is shown, and saved only with its answer (`steel-held.ts`).
  */
 export type PanelsCommit = (
@@ -46,7 +46,7 @@ const sameSeen = (was: StudioDocument, next: StudioDocument, part: StepPart): bo
   ) && seen(was, part) === seen(next, part);
 
 /**
- * Each yes, each release of a hand is one change, one Undo step (`T-M05-004`, `T-M05-005`): the
+ * Each yes, each release of a hand is one change, one Undo step: the
  * Panels step's, and with `part` the Structure step's.
  */
 export const panelsCommitOf =

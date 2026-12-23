@@ -1,5 +1,5 @@
 /**
- * The Panels step's part of the studio kernel (`T-M05-004`): where panels may stand, the fill, the way
+ * The Panels step's part of the studio kernel: where panels may stand, the fill, the way
  * to each panel, the sun of each, and the checker. The kernel's entry hands it on whole.
  */
 

@@ -13,7 +13,7 @@ import { type BoxFit, boxFitter, type InputClass, type SortedPiece } from './wir
 import type { PanelSort } from './wiring-maker-groups';
 
 /**
- * An inverter as the wiring maker weighs it against the panels of a roof (`T-M05-006`): how long its
+ * An inverter as the wiring maker weighs it against the panels of a roof: how long its
  * strings may be, how many each input takes, and how many panels suit its kW.
  */
 

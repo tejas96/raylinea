@@ -6,7 +6,7 @@ import type { CatalogItemsWords } from './CatalogItems.types';
 
 /**
  * *Add an item* and *Import a file* close the phone's list, centred — the add raised, the import
- * quiet — where an owner concludes an item is missing (`SCR-M01-15`, `SCR-M01-16`). Each is absent
+ * quiet — where an owner concludes an item is missing. Each is absent
  * without the outright grant, never disabled.
  */
 export function ListEntries({

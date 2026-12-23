@@ -18,7 +18,7 @@ import { across, dot, unit } from './roof-snap-lines';
 import { type RoofsWorked, roofsWorked } from './roof-worked';
 
 /**
- * The 3D model of a design's roofs (`T-M05-002`, part e), built from what the kernel knows: each
+ * The 3D model of a design's roofs, built from what the kernel knows: each
  * roof stands on the top of the roof under it; a hole is open down to the floor below, with its
  * walls; an open shed is a sheet on posts; a sloped roof wears its faces, with a wall under each
  * gable end; parapets stand side by side, split where a side splits.

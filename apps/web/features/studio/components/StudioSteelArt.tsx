@@ -3,7 +3,7 @@ import type { CardFrame, SteelSize } from '@raylinea/domain';
 import { type OutlinePoint, sectionOutlineOf } from './steel-outline';
 
 /**
- * The Structure step's small pictures (`T-M05-005`, `A1`): a section as a short bar with its true end
+ * The Structure step's small pictures: a section as a short bar with its true end
  * showing, the same end alone beside a name, and a frame as it stands. Art only: no word is drawn in a
  * picture, so each is hidden from a screen reader beside the words that say it.
  */

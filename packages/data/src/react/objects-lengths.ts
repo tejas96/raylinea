@@ -20,7 +20,7 @@ import type { HoverSpot } from './objects-screen-of';
 import type { ObjectLengthShown, ObjectShown } from './objects-screen-view';
 
 /**
- * The lengths to the two nearest sides of the thing in hand (`T-M05-003`, frames 7, 10 and 22): the
+ * The lengths to the two nearest sides of the thing in hand (frames 7, 10 and 22): the
  * copy that waits to be placed, the thing dragged or the thing picked. On a roof they run to its
  * walls' inner faces and its open edges; on the ground, to the houses' walls.
  */
@@ -110,7 +110,7 @@ export function objectGapTyped(metres: number, units: MeasurementSystem): RoofNu
   return lengthTyped(metres, { min: 0, max: GAP_TYPED_MAX_M }, units);
 }
 
-/** A sheet number as its box takes it (`T-M05-002` *Values*): in metres or feet, inside what the wire takes. */
+/** A sheet number as its box takes it: in metres or feet, inside what the wire takes. */
 export function objectNumberTyped(
   number: ObjectNumber,
   metres: number,

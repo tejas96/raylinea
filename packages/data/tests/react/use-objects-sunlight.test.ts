@@ -8,7 +8,7 @@ import { stored } from './studio-document-origin';
 import { origin, SANGLI } from './studio-origin';
 
 /**
- * A thing added by hand joins the one shade model (`T-M05-003`, chunk 3) in the Objects step, and
+ * A thing added by hand joins the one shade model (chunk 3) in the Objects step, and
  * only there: back in the Roof step the roof's sun is as it was (`stepShows`).
  */
 /** The roofs' Sunlight alone, worked in place on a small scan (`use-studio-sun.test.ts`). */

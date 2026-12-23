@@ -165,9 +165,9 @@ function runTracking(tracked: boolean, runCount: number): TextStyle | undefined 
 
 /**
  * A native `Text` carries ONE family, and the brand face has no Devanagari — so the runs are
- * resolved explicitly here (`F3-13`) and each is drawn by the family the theme read from the
+ * resolved explicitly here and each is drawn by the family the theme read from the
  * bundled files. A nested `Text` inherits size, weight and colour, so a run changes the face
- * and nothing else, and the line reads as one typeface decision (`F3-09`).
+ * and nothing else, and the line reads as one typeface decision.
  *
  * An element child draws its own text and keeps its own box; only words this `Text` holds
  * directly are split.

@@ -9,7 +9,7 @@ import { stored } from './studio-document-origin';
 import { settle } from './studio-origin';
 
 /**
- * The system's place through the real client (`T-M05-002`, B2, M2, M4, M9): on a sure fit the
+ * The system's place through the real client: on a sure fit the
  * system puts a roof's straight-down place on the scan in one quiet save, says it once, and never
  * moves a place the person set; Back to automatic hands it back.
  */

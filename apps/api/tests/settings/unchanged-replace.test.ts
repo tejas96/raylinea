@@ -36,7 +36,7 @@ import { noRepeatToProve } from './replace-census';
 import { entriesOf, publishIndiaPack, settingsServicesOf } from './support';
 
 /**
- * A whole-value replace sent again (`F4-07`, `F2-22`): a save equal to what is stored answers the
+ * A whole-value replace sent again: a save equal to what is stored answers the
  * stored value and writes, records and moves nothing — no audit entry, no row version, no new
  * authorization version — while a changed save records once. The census holds every `PUT` and
  * `PATCH` route to this proof or to a stated reason, so a new replace route cannot land unjudged.

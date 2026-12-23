@@ -1,7 +1,7 @@
 import type { BillingState } from './states';
 
 /**
- * What the billing home's first region holds (`SCR-M12-02` decisions 1, 2; §M12.10): one thing
+ * What the billing home's first region holds: one thing
  * that needs the Owner, and its ONE act — or nothing, when nothing does. The screens render this;
  * they never decide it (Law 11).
  */
@@ -20,12 +20,12 @@ export interface BillingNeedsFacts {
 }
 
 /**
- * - `pay`: a charge failed and the grace runs (`M12-06`) — *Pay*.
- * - `renewal`: a yearly renewal's invoice is open (`T-M12-012c`) — *Pay* on its link.
- * - `scheduled_change`: a downgrade or a cycle switch waits for the paid period's end (`M12-49`,
- *   `M12-12`) — *Keep <plan> instead*.
- * - `refund`: the first paid cycle's window is open (`M12-47`) — *Ask for a refund*.
- * - `way_back`: halted, or cancelled past its period — *Reactivate* for one payment (`M12-08`).
+ * - `pay`: a charge failed and the grace runs — *Pay*.
+ * - `renewal`: a yearly renewal's invoice is open — *Pay* on its link.
+ * - `scheduled_change`: a downgrade or a cycle switch waits for the paid period's end
+ *   — *Keep <plan> instead*.
+ * - `refund`: the first paid cycle's window is open — *Ask for a refund*.
+ * - `way_back`: halted, or cancelled past its period — *Reactivate* for one payment.
  * - `pick_plan`: a trial that ended — *Pick a plan*; no mandate ever existed, so no amount.
  * - `running`: cancelled, still inside its paid period — *Reactivate*, which carries it on.
  */

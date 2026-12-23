@@ -8,12 +8,12 @@ import { leadSummarySchema, taskSchema } from './schemas';
 
 const c = initContract();
 
-/** One open task of mine on My Day (`M07-01`), with the lead it is on. */
+/** One open task of mine on My Day, with the lead it is on. */
 export const myDayItemSchema = z.object({
   task: taskSchema,
   band: z.enum(MY_DAY_BANDS),
   lead: leadSummarySchema,
-  /** False when the customer is do-not-call or a wrong number: no call is offered (`M02-44`). */
+  /** False when the customer is do-not-call or a wrong number: no call is offered. */
   canDial: z.boolean(),
   /** A booked visit's place, for directions; `null` for every other task. */
   visitPlace: z.string().nullable(),
@@ -21,9 +21,9 @@ export const myDayItemSchema = z.object({
 export type MyDayItem = z.infer<typeof myDayItemSchema>;
 
 /**
- * My Day (`SCR-M07-01`, `M07-01`…`M07-04`): my open tasks on the leads I can see that are active —
+ * My Day: my open tasks on the leads I can see that are active —
  * overdue, today, then the seven days after today — oldest first. A snoozed, dormant or closed
- * lead's tasks are absent until the lead returns (`M02-58`). `nextTaskId` is the one thing to do now
+ * lead's tasks are absent until the lead returns. `nextTaskId` is the one thing to do now
  * (`nextUpOf`). The counts are whole; `items` holds the first `MY_DAY_ITEMS_MAX`, oldest first.
  */
 export const myDaySchema = z.object({

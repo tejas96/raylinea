@@ -7,7 +7,7 @@ import { sourceGlyphOf } from '../LeadSourceMark/LeadSourceMark.logic';
 import type { InboxTeachingProps } from './InboxTeaching.types';
 
 /**
- * The teaching inbox (`M02-25`): the hero says what will wait here and offers *Add a lead*; under
+ * The teaching inbox: the hero says what will wait here and offers *Add a lead*; under
  * it, each way a lead arrives opens that way.
  */
 export function InboxTeaching({ onAdd, onWay, ways, words, headingRef }: InboxTeachingProps) {

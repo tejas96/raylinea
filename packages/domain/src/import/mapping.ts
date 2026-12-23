@@ -2,7 +2,7 @@ import type { ImportSheet } from './sheet';
 import { isBlank } from './text';
 
 /**
- * The mapping a person confirms in an import's columns step (`M01-41`, `M02-18`): which sheet, which
+ * The mapping a person confirms in an import's columns step: which sheet, which
  * of its top rows is the header, and which field each column fills. Generic over the import's own
  * field list, and client-safe, so a wizard holds its confirm to the same rule the server refuses
  * with (Law 11).

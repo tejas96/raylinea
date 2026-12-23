@@ -28,7 +28,7 @@ import { styles } from './styles';
 type Props = StaticScreenProps<{ survivorId: string; loserId?: string }>;
 
 /**
- * Customer Merge on the phone (`SCR-M02-06`, the 375 frames): an owner or a sales manager who found
+ * Customer Merge on the phone (the 375 frames): an owner or a sales manager who found
  * one family twice. Find the other record, then step 1 — which record stays and a pick for each
  * field that differs, the act asleep until all are picked — and step 2, the confirm read once
  * before the one explicit press. What is read, picked and sent is `useCustomerMergeScreen`'s, the

@@ -6,7 +6,7 @@ import type { RoofFacts } from './roof-levels';
 import type { RoofScene, SceneFace } from './roof-scene';
 
 /**
- * The surface a saved row stands on (`T-M05-004`). The design does not name it, because a side of a
+ * The surface a saved row stands on. The design does not name it, because a side of a
  * roof has no name of its own: a row's middle finds it, and a row whose side has gone from under it
  * still stands on the nearest one, so it is drawn where a person can see that it no longer fits.
  */

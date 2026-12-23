@@ -7,10 +7,10 @@ import { SegmentedControl } from '../SegmentedControl';
 import { type RecordProps, useRecordForm } from './use-record-form';
 
 /**
- * Record money that arrived (`M11-33`…`M11-39`): the amount starts as what the part still owes,
+ * Record money that arrived: the amount starts as what the part still owes,
  * the mode is one the market declares, the UTR or cheque number is kept to stop one payment being
  * recorded twice, and a photo may ride with it. Nothing is typed as a status — the server says how
- * the part stands after the save (`M11-10`).
+ * the part stands after the save.
  */
 export function RecordForm(props: RecordProps) {
   const { form, words, sending } = props;

@@ -5,7 +5,7 @@ import type { ChangeAt, PanelsMoves } from './panels-screen-view';
 import type { CardAsks } from './use-card-asks';
 import type { CardNow } from './use-panel-card';
 
-/** What a person does on the card (`T-M05-004`): each choice is laid again at once, and nothing is saved. */
+/** What a person does on the card: each choice is laid again at once, and nothing is saved. */
 export function cardMoves(context: {
   readonly dispatch: (event: PanelsStepEvent) => void;
   readonly asks: CardAsks;

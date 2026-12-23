@@ -1,4 +1,4 @@
-/* Field — the shared label/hint/error wrapper (docs/17 §4). The error is a SENTENCE in
+/* Field — the shared label/hint/error wrapper. The error is a SENTENCE in
    --danger-text under the control (the DS Input idiom) — words carry the state, colour is
    the second channel. Label weight is --fw-medium, the DS form-label weight (Input.jsx). */
 

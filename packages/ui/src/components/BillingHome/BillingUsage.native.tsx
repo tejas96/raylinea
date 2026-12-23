@@ -10,7 +10,7 @@ import type { BillingHomeProps, BillingUsageView } from './BillingHome.types';
 
 type Words = BillingHomeProps['words'];
 
-/** SCR-M12-04's meters, nearest a limit first, with where the counts and the limits come from. */
+/** The meters, nearest a limit first, with where the counts and the limits come from. */
 export function BillingUsage({
   usage,
   words,

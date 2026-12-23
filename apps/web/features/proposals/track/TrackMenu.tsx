@@ -6,7 +6,7 @@ import { type FocusAfter, Menu, ProposalWithdrawSheet } from '@raylinea/ui';
 import { useProposalFormats } from '../shared/use-proposal-formats';
 
 /**
- * The track page's *More* (`M06-58`, `T-M06-031`): withdrawing the proposal, for who may share it.
+ * The track page's *More*: withdrawing the proposal, for who may share it.
  * The sheet says what the customer's link will then show; nothing is deleted.
  */
 export function TrackMenu({

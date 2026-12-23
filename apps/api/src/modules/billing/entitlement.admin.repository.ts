@@ -23,8 +23,8 @@ import { ADMIN_DB } from '../../common/db/admin.token';
 export type LimitsFor = (tier: Tier | null) => Entitlement[];
 
 /**
- * `M12-16` — a company's limits rewritten on the caller's transaction: the book's limits for its
- * tier, with every goodwill credit issued on this subscription added (`M12-19`). A trial row the book
+ * A company's limits rewritten on the caller's transaction: the book's limits for its
+ * tier, with every goodwill credit issued on this subscription added. A trial row the book
  * no longer issues is deleted, so a converted company holds none for the repair to pick again on
  * every run; any other unknown key is left, since a newer release may have written it during a
  * roll. The caller holds the subscription row, so two recomputes never interleave.

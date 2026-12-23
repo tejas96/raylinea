@@ -4,10 +4,10 @@ import { IN_CALLING_RULES } from '../../src/calling/pack';
 import { marketQuietHours, pushDueAt, type QuietWindow } from '../../src/notifications/quiet-hours';
 
 /**
- * `F6-14` — a push fired inside the tenant's quiet window becomes due at the window's end,
+ * A push fired inside the tenant's quiet window becomes due at the window's end,
  * whatever the type's urgency; the record itself is never held.
  *
- * Every instant is read in the TENANT's timezone (`F1-10`), never the server's.
+ * Every instant is read in the TENANT's timezone, never the server's.
  */
 const IST = 'Asia/Kolkata';
 const night = (start: string, end: string): QuietWindow => ({
@@ -19,7 +19,7 @@ const NIGHT = night('20:00', '08:00');
 const at = (stamp: string) => Date.parse(stamp);
 const iso = (epoch: number) => new Date(epoch).toISOString();
 
-describe('pushDueAt — when a push falls due (F6-13, F6-14)', () => {
+describe('pushDueAt — when a push falls due', () => {
   it('holds a standard push fired after midnight until the window ends that morning', () => {
     // 02:00 IST on the 15th.
     expect(iso(pushDueAt(at('2026-03-14T20:30:00Z'), NIGHT, IST))).toBe(
@@ -59,7 +59,7 @@ describe('pushDueAt — when a push falls due (F6-13, F6-14)', () => {
   });
 
   it('holds an immediate type’s push too: no staff notification wakes a phone at night', () => {
-    // 02:00 IST — a customer's Accept after midnight (`T-F5-008`).
+    // 02:00 IST — a customer's Accept after midnight.
     expect(iso(pushDueAt(at('2026-03-14T20:30:00Z'), NIGHT, IST))).toBe('2026-03-15T02:30:00.000Z');
   });
 
@@ -83,7 +83,7 @@ describe('pushDueAt — when a push falls due (F6-13, F6-14)', () => {
   });
 });
 
-describe('marketQuietHours — the default is the hours a market may not call in (F6-14)', () => {
+describe('marketQuietHours — the default is the hours a market may not call in', () => {
   it('opens where the lawful calling window closes and closes where it opens', () => {
     expect(marketQuietHours(IN_CALLING_RULES)).toEqual({
       start: clockTime('21:00'),

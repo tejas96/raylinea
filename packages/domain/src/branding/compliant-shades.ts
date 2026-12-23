@@ -1,5 +1,5 @@
 /**
- * `F7-07`, `M01-50` — a palette is never rejected. A tenant's brand colour is MEASURED, and what
+ * A palette is never rejected. A tenant's brand colour is MEASURED, and what
  * cannot carry words is answered with a shade that can: the same hue darkened until it clears the
  * text floor on paper, which also makes white honest on a fill of it. The design system's
  * `BrandColorField`, `CustomerSurface` and `DocumentPreview` ask the same two questions through
@@ -79,7 +79,7 @@ export interface CompliantShades {
   readonly whiteOnBrand: boolean;
 }
 
-/** The two questions `SCR-M01-18` asks of a brand colour, answered — never a refusal. */
+/** The two questions the design asks of a brand colour, answered — never a refusal. */
 export function compliantShades(brand: string): CompliantShades {
   const rgb = hexToRgb(brand);
   const normalised = toHexColour(rgb);

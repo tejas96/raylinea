@@ -10,7 +10,7 @@ import {
 import { type FormatPack, IN_FORMATS } from '../../src/format/pack';
 import { minorUnits } from '../../src/money/minor-units';
 
-/** NON-BREAKING space — `F3-08` forbids a value and its unit separating across a line. */
+/** NON-BREAKING space — the rule forbids a value and its unit separating across a line. */
 const NBSP = ' ';
 
 /** A market that writes no symbol of its own and lets Intl answer for the currency. */
@@ -46,7 +46,7 @@ describe('moneySymbol — no component ever owns a currency', () => {
   });
 });
 
-describe('formatMoney — the market decides, in every language (F1-46, F3-20)', () => {
+describe('formatMoney — the market decides, in every language', () => {
   it.each([
     [452471, '₹4,52,471'],
     ['452471', '₹4,52,471'],
@@ -87,7 +87,7 @@ describe('formatMoney — the market decides, in every language (F1-46, F3-20)',
   });
 });
 
-describe('formatCompactMoney (F1-46)', () => {
+describe('formatCompactMoney', () => {
   it.each([
     [9_200_000, '₹92L'],
     [14_000_000, '₹1.4 Cr'],
@@ -111,7 +111,7 @@ describe('formatCompactMoney (F1-46)', () => {
   });
 });
 
-describe('formatMinorUnits — paise printed to the minor unit, in the market’s own money (F1-07)', () => {
+describe('formatMinorUnits — paise printed to the minor unit, in the market’s own money', () => {
   it.each([
     [4_527_101, '₹45,271.01'],
     [100, '₹1.00'],
@@ -132,7 +132,7 @@ describe('formatMinorUnits — paise printed to the minor unit, in the market’
   });
 });
 
-describe('formatMinorUnitsPlainly — a headline leaves a zero fraction unsaid and never rounds (T-M06-017)', () => {
+describe('formatMinorUnitsPlainly — a headline leaves a zero fraction unsaid and never rounds', () => {
   it.each([
     ['a whole amount', 19_057_500, [], '₹1,90,575'],
     ['an amount with paise prints them all', 1_905_750, [], '₹19,057.50'],

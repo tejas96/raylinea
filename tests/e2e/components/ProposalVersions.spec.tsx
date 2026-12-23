@@ -7,7 +7,7 @@ import { IN_FORCE, LATEST_VERSION } from '../support/proposal-after-sample';
 import { VersionsAsDrawn } from './ProposalAfter.story';
 
 /**
- * A proposal's versions (`SCR-M06-16`): the change note first, the facts that moved as old → new,
+ * A proposal's versions: the change note first, the facts that moved as old → new,
  * the line for the pages that did not, a row per version — and, on a won deal, *Put in force*.
  */
 const en = await createTranslator('en');

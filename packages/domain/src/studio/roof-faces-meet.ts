@@ -4,7 +4,7 @@ import { ROOF_LINE_SAME_M } from './roof-line-cut';
 import { cornerAfter, distanceToSegment } from './roof-shape';
 
 /**
- * Where the faces of one roof drawn by hand meet (`T-M05-002`, M04-22, the pencil plan's 4.2): at
+ * Where the faces of one roof drawn by hand meet (the pencil plan's 4.2): at
  * one height. Each face keeps its own slope. A corner two faces share stands at the mean of what
  * each of them says there — what a face whose slope a person set says, where one does: that face
  * stands at exactly that slope, and two such faces that disagree stand apart, a step the person

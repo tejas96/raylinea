@@ -5,7 +5,7 @@ import type { PanelRoom } from './panel-room';
 import type { Plane } from './roof-cuts';
 
 /**
- * *Whole roof* (`T-M05-004`, S34, R32): the sun every place of a roof keeps at the height a panel would
+ * *Whole roof*: the sun every place of a roof keeps at the height a panel would
  * stand, before any panel stands on it, as a plain grid the page draws on the roof.
  */
 

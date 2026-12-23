@@ -1,7 +1,7 @@
 import { type createTranslator, leadImportWords } from '@raylinea/i18n';
 
 /**
- * The Lead Import Wizard's words a phone flow reads (`SCR-M02-05`): its title, the first step's
+ * The Lead Import Wizard's words a phone flow reads: its title, the first step's
  * picker and promise, the step track's first and second steps and the way back to the list.
  */
 export function leadImportFlowWords(

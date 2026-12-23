@@ -11,7 +11,7 @@ import {
 import { isRoofFixedLike, type RoofFixedLike, type RoofMaterial } from './roof-material';
 
 /**
- * What a roof looks like in 3D (`T-M05-002`, part e, roof looks). A flat roof the sky photo shows
+ * What a roof looks like in 3D (part e, roof looks). A flat roof the sky photo shows
  * true — RCC, a brick terrace, a stone slab, a membrane, gravel, a roof garden — wears the photo;
  * every other roof wears its material's look: a pattern at its true size, running down each face,
  * in a colour the material is sold in. The colours themselves are the theme's (`scene-roof-*`);

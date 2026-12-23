@@ -1,8 +1,8 @@
 /**
- * `pack.subsidy` (`F1-14`) and the rules that read it: what the subsidy path demands of
+ * `pack.subsidy` and the rules that read it: what the subsidy path demands of
  * components, and when the claim stage is skippable. The incentive computation is the server's
- * (`subsidyAmount`, on `@raylinea/domain/server` — `F4-04`). The India instance
- * is `IN_SUBSIDY` (`F1-33`–`F1-35`).
+ * (`subsidyAmount`, on `@raylinea/domain/server`). The India instance
+ * is `IN_SUBSIDY`.
  */
 export type { SubsidyDeal } from './amount';
 export type {

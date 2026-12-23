@@ -30,8 +30,8 @@ import { RefundAdminRepository } from './refund.admin.repository';
 const iso = (moment: number | null) => (moment === null ? null : new Date(moment).toISOString());
 
 /**
- * The Owner's billing home (`SCR-M12-02`): where the subscription stands, for everyone (`M12-56`),
- * and the money beside it for the Owner. Every amount is worked out here (`F4-04`, D1a).
+ * The Owner's billing home: where the subscription stands, for everyone,
+ * and the money beside it for the Owner. Every amount is worked out here.
  */
 @Injectable()
 export class BillingHomeService {
@@ -72,7 +72,7 @@ export class BillingHomeService {
       priceListPublishedAt: publishedAt,
       plan: {
         listPrice: own === undefined || own === null ? null : decimalOf(pack, own.listMinor),
-        // A scheduled change bills its new plan from the paid period's end (`M12-49`).
+        // A scheduled change bills its new plan from the paid period's end.
         nextBill:
           scheduledChange === null
             ? await this.nextBillOf(pack, facts, own ?? null)
@@ -106,7 +106,7 @@ export class BillingHomeService {
     };
   }
 
-  /** The change waiting for the paid period's end, billed at today's book for its plan (`M12-57`). */
+  /** The change waiting for the paid period's end, billed at today's book for its plan. */
   private async scheduledChangeOf(
     tenantId: string,
     row: HomeRow,
@@ -153,10 +153,10 @@ export class BillingHomeService {
     return { row, pack, publishedAt, facts: billingStandingOf(row, pack.paymentRails.ladder, now) };
   }
 
-  /** Today's price for the row's tier and cycle, sold (`M12-57`); `null` when the book sells none. */
+  /** Today's price for the row's tier and cycle, sold; `null` when the book sells none. */
   /**
    * The next bill on an `active` row. A mandate debits the amount it was approved for, its own
-   * plan price (D392); a payment link is raised at today's book (`M12-57`).
+   * plan price (D392); a payment link is raised at today's book.
    */
   private async nextBillOf(
     pack: MarketPack,
@@ -232,7 +232,7 @@ export class BillingHomeService {
     };
   }
 
-  /** The first paid cycle's window (`M12-47`): its row still `active`, through its seventh day. */
+  /** The first paid cycle's window: its row still `active`, through its seventh day. */
   private async refundOf(
     tenantId: string,
     row: HomeRow,
@@ -272,7 +272,7 @@ export function standingWire(facts: BillingStandingFacts): BillingStanding {
 
 /**
  * The row's plan as the pricing page prints it, or the trial's caps on a trial, an expired trial
- * or a row with no plan (`M12-55`, `M12-52`).
+ * or a row with no plan.
  */
 export function includesOf(pack: MarketPack, facts: BillingStandingFacts): BillingHome['includes'] {
   return planIncludesOf(

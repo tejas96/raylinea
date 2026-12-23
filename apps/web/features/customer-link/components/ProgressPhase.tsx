@@ -31,10 +31,10 @@ import { QuestionsCard } from './ProposalAnswer';
 type Progress = NonNullable<CustomerPage['progress']>;
 
 /**
- * The customer's page after the deal is won (`SCR-F5-02`, `F5-61`): where the work stands, who is
+ * The customer's page after the deal is won: where the work stands, who is
  * waited on and since when, the installation day, and the money — its receipts as the company
- * recorded them and how to pay the part now due. No percentage, no invented date (`F5-66`), and
- * nothing here is held back over money (`F5-60`).
+ * recorded them and how to pay the part now due. No percentage, no invented date, and
+ * nothing here is held back over money.
  */
 export function ProgressPhase({
   screen,
@@ -105,7 +105,7 @@ export function ProgressPhase({
   );
 }
 
-/** The stages as one list (`F5-62`): done, the one waited on with its start and usual length, ahead. */
+/** The stages as one list: done, the one waited on with its start and usual length, ahead. */
 function StagesCard({ progress, words }: { progress: Progress; words: CustomerProgressWords }) {
   const format = useFormat();
   const { stages, wait } = progress;
@@ -120,7 +120,7 @@ function StagesCard({ progress, words }: { progress: Progress; words: CustomerPr
         <Text variant="overline" color="secondary" as="span">
           {words.over(size)}
         </Text>
-        {/* The size the rep typed, carried onto the customer's page, states its tier (`F8-01`). */}
+        {/* The size the rep typed, carried onto the customer's page, states its tier. */}
         {size === null ? null : <ProvenanceTier tier={STATED_FIGURE_TIER} />}
       </div>
       <Text variant="h1">{headlineOf(progress, at, words, format.word)}</Text>
@@ -129,7 +129,7 @@ function StagesCard({ progress, words }: { progress: Progress; words: CustomerPr
   );
 }
 
-/** What the page says first (`F5-65`): the step, and who is waited on — never a percentage. */
+/** What the page says first: the step, and who is waited on — never a percentage. */
 function headlineOf(
   progress: Progress,
   at: number,
@@ -146,7 +146,7 @@ function headlineOf(
 
 /**
  * One stage on the rail: done, the current one (a clock in its node while it waits on someone), or
- * ahead. A wait says who, why and since when (`F5-63`), then its usual length or that none is known.
+ * ahead. A wait says who, why and since when, then its usual length or that none is known.
  */
 function stageItem(
   stage: Progress['stages'][number],
@@ -189,7 +189,7 @@ function railStatusOf(state: Progress['stages'][number]['state']): TimelineStatu
   return state === 'ahead' ? 'upcoming' : 'current';
 }
 
-/** The installation day's four facts (`F5-68`): each as told, and "not yet known" where none was. */
+/** The installation day's four facts: each as told, and "not yet known" where none was. */
 function InstallationCard({
   progress,
   words,

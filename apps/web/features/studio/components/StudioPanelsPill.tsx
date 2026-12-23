@@ -171,7 +171,7 @@ function CutPill({ studio, words }: Omit<PillFacts, 'phone'>) {
 }
 
 /**
- * The foot of the Panels step at rest (`T-M05-004`, S36): the design's panels in one line, else the
+ * The foot of the Panels step at rest: the design's panels in one line, else the
  * way to the first ones. Each part opens what changes it.
  */
 export function StudioPanelsPill({ studio, words, phone }: PillFacts) {

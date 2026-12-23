@@ -129,7 +129,7 @@ function StepRow({
 }
 
 /**
- * The photos the job expects — one per step (`M08-45`): the steps with a photo of all, each step a
+ * The photos the job expects — one per step: the steps with a photo of all, each step a
  * glyph and its word. Until the project's read lands they are not known, and the block waits.
  */
 export function InstallerPhotos({ words, steps, known }: InstallerPhotosProps) {

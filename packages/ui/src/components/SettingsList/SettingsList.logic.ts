@@ -20,7 +20,7 @@ export const SETTINGS_ROW_GLYPH: Record<SettingsRow, ShellGlyphName> = {
 
 /**
  * Each role's own glyph — one per role on every screen that draws one: the Roles reference's tiles
- * (`SCR-M01-14`) and Assign Roles' grant discs (`SCR-M01-13`; owner ruling 2026-10-24). A
+ * and Assign Roles' grant discs (owner ruling 2026-10-24). A
  * thirteenth preset fails to compile until it has one.
  */
 export const PRESET_GLYPH: Record<RolePreset, ShellGlyphName> = {

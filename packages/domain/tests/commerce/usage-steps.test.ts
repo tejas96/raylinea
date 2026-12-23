@@ -11,7 +11,7 @@ import { MS_PER_DAY } from '../../src/format/zone';
 const NOW = Date.UTC(2026, 8, 15);
 const CYCLE_ENDS = Date.UTC(2026, 9, 1);
 
-describe('cappedUsageStep — a capped count on the cap ladder (M12-30)', () => {
+describe('cappedUsageStep — a capped count on the cap ladder', () => {
   it.each([
     {
       used: 11,
@@ -53,7 +53,7 @@ describe('cappedUsageStep — a capped count on the cap ladder (M12-30)', () => 
   });
 });
 
-describe('bundleUsageStep — a bundle charges past itself, it never pauses (M12-35)', () => {
+describe('bundleUsageStep — a bundle charges past itself, it never pauses', () => {
   it.each([
     { used: 319, bundle: 400, step: 'clear', why: 'one minute under 80% of Pro’s 400' },
     { used: 320, bundle: 400, step: 'warning', why: 'exactly 80% warns' },
@@ -67,7 +67,7 @@ describe('bundleUsageStep — a bundle charges past itself, it never pauses (M12
   });
 });
 
-describe('storageUsageStep — the gauge against its ceiling, paused where the gate refuses (BM-20)', () => {
+describe('storageUsageStep — the gauge against its ceiling, paused where the gate refuses', () => {
   const gb = (n: number) => Math.round(n * BYTES_PER_GB);
   it.each([
     { gauge: gb(39.9), step: 'clear', why: 'under 80% of 50 GB is quiet' },
@@ -92,7 +92,7 @@ describe('storageUsageStep — the gauge against its ceiling, paused where the g
   });
 });
 
-describe('overageBillsOn — extra charges bill on the payment that carries their month (M12-35)', () => {
+describe('overageBillsOn — extra charges bill on the payment that carries their month', () => {
   const periods = { paidPeriodEnd: CYCLE_ENDS, nextPeriodEnd: Date.UTC(2026, 10, 1) };
   it.each([
     {
@@ -110,7 +110,7 @@ describe('overageBillsOn — extra charges bill on the payment that carries thei
   });
 });
 
-describe('storagePausesAboveGb — the size the storage gate refuses past, as the screen says it (BM-20)', () => {
+describe('storagePausesAboveGb — the size the storage gate refuses past, as the screen says it', () => {
   it.each([
     { limit: 5, above: 5.5, why: 'the trial’s 5 GB pauses past 5.5' },
     { limit: 50, above: 55, why: 'Growth’s 50 GB pauses past 55' },

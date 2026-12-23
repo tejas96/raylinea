@@ -39,10 +39,10 @@ export interface ImageProps {
    */
   attribution?: string;
   meta?: string;
-  /** Suppressed while the image is missing: shortfall reports before age (MS11-11). */
+  /** Suppressed while the image is missing: shortfall reports before age. */
   staleAt?: string;
   /**
-   * M05-29: survey photographs are reference and are never measured from. Shows in all three
+   * Survey photographs are reference and are never measured from. Shows in all three
    * states — the law doesn't lapse because the photo hasn't loaded.
    */
   referenceOnly?: boolean;

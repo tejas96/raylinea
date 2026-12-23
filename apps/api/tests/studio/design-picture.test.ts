@@ -19,7 +19,7 @@ import {
 } from './support';
 
 /**
- * A design's pictures of its own on the wire (`T-M05-002d`), read on the device: who may keep one
+ * A design's pictures of its own on the wire, read on the device: who may keep one
  * and who may read it, that every file it names is this design's and of its part's type, that a
  * retry keeps no second one — and that another company's design answers as no such design, on the
  * route our server reads a CAD plan from too.

@@ -10,7 +10,7 @@ import { awayAtFoot } from './StudioSteelAway';
 import { moreAtFoot } from './StudioSteelMore';
 import { walkLineAtFoot } from './StudioSteelWalkLine';
 
-/** The picked thing's sheet is open: it holds the foot as a roof's sheet does (`T-M05-003`). */
+/** The picked thing's sheet is open: it holds the foot as a roof's sheet does. */
 export function objectSheetOpen(studio: StudioScreen): boolean {
   const { here, picked, state } = studio.objects;
   const sheet = state.panel === 'sheet' || state.panel === 'settings';

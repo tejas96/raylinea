@@ -17,7 +17,7 @@ const evidence = (over: Partial<StandingEvidence>): StandingEvidence => ({
   ...over,
 });
 
-describe('proposalStandingOf — one word for where a proposal stands (M06-54)', () => {
+describe('proposalStandingOf — one word for where a proposal stands', () => {
   it.each([
     [{}, 'draft'],
     [{ generated: true }, 'ready'],
@@ -42,7 +42,7 @@ describe('proposalStandingOf — one word for where a proposal stands (M06-54)',
   });
 });
 
-describe('matchesListFilter — the list’s chips (T-M06-019)', () => {
+describe('matchesListFilter — the list’s chips', () => {
   it.each([
     ['draft', ['draft', 'ready']],
     ['waiting', ['shared', 'opened', 'negotiating']],
@@ -56,7 +56,7 @@ describe('matchesListFilter — the list’s chips (T-M06-019)', () => {
   });
 });
 
-describe('listFilterOf — the chip a proposal sits under, from its status and its deal (T-M06-019)', () => {
+describe('listFilterOf — the chip a proposal sits under, from its status and its deal', () => {
   it.each([
     ['draft', false, 'draft'],
     ['draft', true, 'draft'],
@@ -72,7 +72,7 @@ describe('listFilterOf — the chip a proposal sits under, from its status and i
   });
 });
 
-describe('forecastStageOf — only an open, priced proposal is forecast (M13-03)', () => {
+describe('forecastStageOf — only an open, priced proposal is forecast', () => {
   it.each([
     ['draft', null],
     ['ready', null],

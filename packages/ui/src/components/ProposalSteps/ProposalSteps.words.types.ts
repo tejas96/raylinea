@@ -184,7 +184,7 @@ export interface TermsStepWords {
   /** `About 1 page · 468 characters`; absent until the editor has measured. */
   readonly estimate?: TranslatedText;
   readonly saveAsDefault: TranslatedText;
-  /** Terms that would print past their pages cannot be saved (`M06-15`): said under the field. */
+  /** Terms that would print past their pages cannot be saved: said under the field. */
   readonly overPages: TranslatedText;
   /** `Saved as the company default.` — the done of *Save as company default*. */
   readonly defaultSaved: TranslatedText;
@@ -213,7 +213,7 @@ export interface ClientStepWords {
 
 export interface BankStepWords {
   readonly include: TranslatedText;
-  /** What the switch came to: on the last page, or saved and not printed (`M06-17`). */
+  /** What the switch came to: on the last page, or saved and not printed. */
   readonly includeLine: TranslatedText;
   readonly fields: Readonly<Record<BankField, TranslatedText>>;
   /** For who may not write them: who can. */

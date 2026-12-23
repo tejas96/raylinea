@@ -35,7 +35,7 @@ function useFormats() {
 }
 
 /**
- * The Proposals section as `LeadSections` draws it (`T-M06-001`): its five states and their acts.
+ * The Proposals section as `LeadSections` draws it: its five states and their acts.
  * `null` on an api built before proposals, where the section draws its count alone.
  */
 export function useLeadProposalsPanel(

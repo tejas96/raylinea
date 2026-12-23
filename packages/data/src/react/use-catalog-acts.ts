@@ -55,14 +55,14 @@ export interface CatalogActs {
   togglePreferred(item: Item): void;
   toggleHidden(item: Item): void;
   savePrice(item: Item, price: CatalogPrice): Promise<CatalogSaveOutcome>;
-  /** The drafts still naming an own SKU, read before *Archive* asks (`§M01.4`). */
+  /** The drafts still naming an own SKU, read before *Archive* asks. */
   draftsNaming(item: Item): Promise<number>;
   archive(item: Item): void;
   restore(item: Item): void;
 }
 
 /**
- * Catalog settings' row acts (`M01-37`, `SCR-M01-15`): each write is sent once per tap, a row
+ * Catalog settings' row acts: each write is sent once per tap, a row
  * shows it is working, a failure keeps the old value and offers *Retry* in place, and every
  * success refreshes the catalog's prefix — prices, layers, counts and the next release move
  * together. A toggle flips from the value last asked for, never the one a control hands back.

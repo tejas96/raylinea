@@ -1,7 +1,7 @@
 // An icon's shape is Lucide's, named once in SHELL_GLYPHS (packages/ui's AppShell/ShellGlyph.icons.ts,
 // which also draws the two Lucide lacks), so a string that is SVG path data is refused anywhere else:
 // M or m and a number, then either a path command letter or three more numbers, and nothing but
-// path characters ("M18 6 6 18M6 6l12 12", "m9 18 6-6-6-6"). A requirement id ("M01-04") has
+// path characters ("M18 6 6 18M6 6l12 12", "m9 18 6-6-6-6"). A requirement id (a letter, digits, a dash) has
 // neither, so it is never read as one. It cannot see path data built by concatenation
 // ('M18 6 ' + '6 18') or computed at run time; review holds those.
 or {

@@ -10,7 +10,7 @@ interface Held {
 }
 
 /**
- * The roofs' tops framed above what is read at the foot (`T-M05-005`): the notes (`M22`), All facts
+ * The roofs' tops framed above what is read at the foot: the notes (`M22`), All facts
  * (`W08`) and the engineer's list (`E25`); and Rain (`W05`), whose arrows and drains lie on the floors
  * and whose drains are set by a tap there. As a list opens, the roofs' tops come whole into the room over it by the smallest move, the person's
  * zoom kept where they fit (`reveal`); Rain frames them close itself (`frame`). Never the whole

@@ -3,10 +3,10 @@ import { IN_PACK } from '../../src/market/pack';
 import { minorUnits } from '../../src/money/minor-units';
 import { activeStatutoryExtras } from '../../src/tax/extras';
 
-/** ₹5,00,00,000.00 in paise — the IN e-invoicing threshold (F1-30). */
+/** ₹5,00,00,000.00 in paise — the IN e-invoicing threshold. */
 const FIVE_CRORE = 50_000_000_000;
 
-describe('activeStatutoryExtras — a duty binds strictly past its threshold (F1-30)', () => {
+describe('activeStatutoryExtras — a duty binds strictly past its threshold', () => {
   it.each([
     [0, []],
     [FIVE_CRORE - 1, []],

@@ -19,7 +19,7 @@ import {
 } from './wavefront-state';
 
 /**
- * The wavefront run (`T-M05-002`, part e): an outline's sides move inward, each at its own speed
+ * The wavefront run: an outline's sides move inward, each at its own speed
  * from its own time, and the front is followed from change to change until nothing is left of it,
  * or until a stop time. What it leaves behind is every face's edges; what is left standing at the
  * stop time is the outline moved in — a setback line, a wall's inner face, the walls under an

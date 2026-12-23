@@ -4,7 +4,7 @@ import { IconButton, ShellGlyph } from '@raylinea/ui';
 import { type KeyboardEvent, type ReactNode, type Ref, useEffect, useRef } from 'react';
 
 /**
- * The frame of a line-up sheet (`T-M05-002`): the studio's short sheet at the foot — the roof
+ * The frame of a line-up sheet: the studio's short sheet at the foot — the roof
  * sheet's own, so nothing is new to learn — with its title, its one line, × and its foot of acts.
  * The picture's line-up and the road view's are both this frame, each with its own rows. It takes
  * the focus when it opens. On a phone it spans the foot, and Back to automatic stands beside the

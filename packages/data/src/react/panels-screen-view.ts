@@ -26,7 +26,7 @@ import type { RowInBar, RowMoves } from './row-hand-view';
 import type { PanelMark } from './use-panel-catalog';
 
 /**
- * The Panels step's view model (`T-M05-004`): what the screen draws and what each act does. The
+ * The Panels step's view model: what the screen draws and what each act does. The
  * screen renders it; every decision is made in `use-panels-step.ts` over domain's builders.
  */
 

@@ -20,8 +20,8 @@ import { expectNoSidewaysScroll } from '../support/layout';
 import { freshMobile } from '../support/phone';
 
 /**
- * The step that asks a new owner what the company sells, straight after the language step
- * (`SCR-M01-04`, `M01-23`). Like that step it has no address of its own: the inside group's gate
+ * The step that asks a new owner what the company sells, straight after the language step.
+ * Like that step it has no address of its own: the inside group's gate
  * draws it where the shell would be, so this file is named for the screen and holds no look — the
  * step's measures are `components/SetupWhatYouSell.spec.tsx`'s.
  */

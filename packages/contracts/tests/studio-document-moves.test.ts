@@ -16,7 +16,7 @@ import { describe, expect, it } from 'vitest';
 import { studioDocumentSchema } from '../src';
 
 /**
- * Every app version open while part e ships keeps a design whole (`T-M05-002`, part e): each edit
+ * Every app version open while part e ships keeps a design whole: each edit
  * this release makes, run on a design a later studio saved — roofs standing on roofs, a hole, sides
  * with their own settings — leaves a design the contract still reads, with the later studio's
  * fields where it put them.

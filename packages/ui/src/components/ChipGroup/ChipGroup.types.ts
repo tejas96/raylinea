@@ -23,7 +23,7 @@ interface ChipGroupFields {
   /** The group's noun — "roles", "schemes". Becomes the accessible name. */
   label?: TranslatedText;
   /**
-   * What zero chips renders. Nothing by default, and **never an error** (`M01-34`). Two answers,
+   * What zero chips renders. Nothing by default, and **never an error**. Two answers,
    * and a hand-rolled grey line is neither: `null` where the law says no badges at all, or
    * `<NamedGap scale="cell" gap="No flags" />` where the absence should be **named** — that is the
    * system's one treatment for an absent cell value.

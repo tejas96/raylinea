@@ -12,7 +12,7 @@ import { DEAL_SEGMENT_WORD as SEGMENT } from './crm-vocabulary';
 import { QUICK_ADD } from './quick-add';
 
 /**
- * Step 3's words (`packages/ui`'s `SystemStepWords`, `T-M06-005`): the size, the price and the rows
+ * Step 3's words (`packages/ui`'s `SystemStepWords`): the size, the price and the rows
  * that open in place. A tax's, an incentive's and a scheme's name are the market pack's; every
  * amount arrives as the text the server sent. kW and kWh are never translated.
  */

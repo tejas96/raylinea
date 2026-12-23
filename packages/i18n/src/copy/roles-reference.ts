@@ -15,7 +15,7 @@ import { settingsRowName } from './settings';
 import { presetName } from './shell';
 import { teamStatusWord } from './team';
 
-/** The Roles reference's words (`SCR-M01-14`, `M01-21`), chosen once for both apps (Law 11). */
+/** The Roles reference's words, chosen once for both apps (Law 11). */
 export const ROLES_REFERENCE = {
   lede: /*i18n*/ { id: 'Twelve fixed roles. Tap one to see what it can do.' },
   ledeWide: /*i18n*/ { id: 'Twelve fixed roles. Choose one to see what it can do.' },

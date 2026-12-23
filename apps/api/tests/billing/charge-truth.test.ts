@@ -23,7 +23,7 @@ import { publishIndiaPack } from '../support/market';
 import { aPlan, chargeServiceOf } from './support';
 
 /**
- * Charge truth, against a migrated database (`M12-09`): a successful charge records its payment
+ * Charge truth, against a migrated database: a successful charge records its payment
  * and grows the window in one act, and no late, repeated or older message moves a company back.
  * Every moment sits in 1995: the billing timers' suite sweeps 1990, and a trial here ends in 2100,
  * so no timer run of another suite touches these rows.
@@ -46,7 +46,7 @@ const TRIAL_END_FAR_AWAY = Date.parse('2100-01-01T00:00:00Z');
 const NOW = Date.parse('1995-06-01T00:00:00Z');
 const HALTED_AT = FAILED_AT + PAST_DUE_GRACE_DAYS * MS_PER_DAY;
 
-describe.skipIf(skip)('charge truth (M12-09)', () => {
+describe.skipIf(skip)('charge truth', () => {
   let pools: ReturnType<typeof openPools>;
   let charges: ChargeService;
   let companies: Company[] = [];

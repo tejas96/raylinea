@@ -23,7 +23,7 @@ interface LeadDesignListProps {
 }
 
 /**
- * The Designs section, on the phone (`T-M05-001`): the lead's designs, one card a row, or the
+ * The Designs section, on the phone: the lead's designs, one card a row, or the
  * empty scene with *Create design*. One frame holds every state, so the screen reader sent to it
  * after *Try again* stays while the designs read again.
  */

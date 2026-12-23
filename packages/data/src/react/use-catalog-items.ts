@@ -34,7 +34,7 @@ export interface CatalogView {
 }
 
 /**
- * The list's question: Catalog settings always keeps hidden items (`M01-37` — hide reaches
+ * The list's question: Catalog settings always keeps hidden items (hide reaches
  * pickers, never this list), and a flag that is off is no filter at all.
  */
 export function catalogAskOf(view: CatalogView, page: number, limit: number): CatalogItemsAsk {
@@ -58,7 +58,7 @@ export function catalogAskOf(view: CatalogView, page: number, limit: number): Ca
 }
 
 /**
- * The item just added stands first, once (`SCR-M01-16` decision 1): a page that brings it back
+ * The item just added stands first, once: a page that brings it back
  * after the catalog refreshes drops its own copy, so the list never names it twice.
  */
 function usePinnedFirst<Item extends { readonly id: string }>(

@@ -8,19 +8,19 @@ import { trialCapacity } from './book';
 import type { PriceBookPack, TierBookRow } from './pack';
 
 /**
- * What a public pricing page may print of a market's book (`BM-05`, `BM-07`, `SCR-M12-01`), and
+ * What a public pricing page may print of a market's book, and
  * nothing more: no worst-case cost, no draft rate's figure, no V2 add-on. It reads figures out of
  * the pack and computes none, so it stays on the index.
  *
  * A plan carries capacity only. No field names a module or a feature, because every module is in
- * every plan (`BM-05`) — a feature field here would be the first ransom.
+ * every plan — a feature field here would be the first ransom.
  */
 
 export type PublicPrice =
   | { readonly kind: 'listed'; readonly perCycle: Record<BillingCycle, MinorUnits> }
   | { readonly kind: 'anchored'; readonly from: MinorUnits; readonly per: BillingCycle };
 
-/** A rate the book marks draft is a named gap on a public page, never its number (`BM-26`). */
+/** A rate the book marks draft is a named gap on a public page, never its number. */
 export type PublicRate =
   | { readonly kind: 'published'; readonly rate: MinorUnits }
   | { readonly kind: 'unpublished' }
@@ -67,13 +67,13 @@ export interface PublicPricing {
   readonly trial: PublicTrial;
   readonly comparisons: readonly PublicComparison[];
   readonly benchmarkSources: readonly PublicBenchmarkSource[];
-  /** The scheme's name (`GST`) and whether prices are said to exclude it: only once registered (`F1-29`). */
+  /** The scheme's name (`GST`) and whether prices are said to exclude it: only once registered. */
   readonly taxScheme: string;
   readonly taxExcluded: boolean;
   readonly salesContact: string | null;
 }
 
-/** The public view of this market's book, or `null` when it sells no plan (`BM-37`). */
+/** The public view of this market's book, or `null` when it sells no plan. */
 export function publicPricing(pack: MarketPack): PublicPricing | null {
   const book = pack.priceBook;
   const plans = TIERS.flatMap((tier) => {
@@ -132,7 +132,7 @@ function publicTrial(book: PriceBookPack): PublicTrial {
 }
 
 /**
- * `BM-39` — a yearly rung pairs with the plan whose ceiling is the rung's, both yearly; a rung with
+ * A yearly rung pairs with the plan whose ceiling is the rung's, both yearly; a rung with
  * no such plan, or quoted per month, is not drawn — the page prints every pair as a year's price.
  */
 function comparisonsOf(plans: readonly PublicPlan[], book: PriceBookPack): PublicComparison[] {

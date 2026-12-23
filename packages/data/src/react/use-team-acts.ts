@@ -38,14 +38,14 @@ export interface TeamActs {
 }
 
 /**
- * The Team row acts (`M01-19`): one confirm at a time, each write sent once per tap, and what each
+ * The Team row acts: one confirm at a time, each write sent once per tap, and what each
  * answer means read from domain's `teamActOutcome`. The server decides every write; a stale list
  * meets a refresh, the refused form, or a re-read of the person's own presets.
  */
 export function useTeamActs(
   team: Team,
   onNote: (note: TeamActNote) => void,
-  /** Runs before a deactivation is sent — its open leads move first (`SCR-M01-12`); a throw stops it. */
+  /** Runs before a deactivation is sent — its open leads move first; a throw stops it. */
   beforeDeactivate: () => Promise<void> = async () => {},
 ): TeamActs {
   const { signOut, rereadUser } = useSession();

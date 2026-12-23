@@ -1,8 +1,8 @@
 /**
- * Progressive setup (`M01-10`, `M01-22`, `M01-29`): a sequence of skippable moments, never a
+ * Progressive setup: a sequence of skippable moments, never a
  * wizard that must complete. The steps in the order the screens run them after signup; the state
  * a step can be left in; the four facts a skip leaves for later, each with exactly one prompt-point
- * at its moment of need — §M01.3's list: the company profile at the first send, the catalog at the
+ * at its moment of need — the company profile at the first send, the catalog at the
  * first component pick, the payment terms at the first builder use of their step, the bank details
  * at the builder's bank step.
  *
@@ -38,7 +38,7 @@ export type StepStates = Readonly<Partial<Record<OnboardingStep, StepState>>>;
 export type PromptPointStates = Readonly<Partial<Record<PromptPointFact, PromptPointState>>>;
 
 /**
- * Where a returning owner resumes (`M01-10`): the first step neither completed nor skipped, in
+ * Where a returning owner resumes: the first step neither completed nor skipped, in
  * sequence; `null` once every step is answered — the corridor is closed and never reopens. A
  * session passes over the steps it put off: they stay unanswered, so the next sign-in asks again.
  */
@@ -61,7 +61,7 @@ export type PromptPointOutcome =
   | { readonly outcome: 'already-fired' | 'already-answered' | 'not-fired' };
 
 /**
- * Exactly one prompt-point per skipped fact (`M01-29`): it fires once — a second fire is refused,
+ * Exactly one prompt-point per skipped fact: it fires once — a second fire is refused,
  * so a closed sheet never nags — and is then answered once, completed or declined. Declining
  * leaves the working default in place; nothing here touches the setting itself.
  */

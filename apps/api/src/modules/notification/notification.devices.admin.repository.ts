@@ -5,7 +5,7 @@ import { eq, inArray } from 'drizzle-orm';
 import { ADMIN_DB } from '../../common/db/admin.token';
 
 /**
- * The handsets a person is pushed on (`F6-06`, `F6-13`).
+ * The handsets a person is pushed on.
  *
  * The ADMIN pool, because `push_device` is a global table with no grant to `app_user` — the same
  * answer `session` gives, and for the same reason: a row keyed to a PERSON rather than a tenant
@@ -49,7 +49,7 @@ export class PushDeviceAdminRepository {
   }
 
   /**
-   * Deletes tokens the provider called dead. `F6` §F6.2 is explicit that nothing retries one:
+   * Deletes tokens the provider called dead. Notifications is explicit that nothing retries one:
    * the app is gone or the device was reset, and the inbox loses nothing when a push does.
    */
   async forgetDead(tokens: readonly string[]): Promise<void> {

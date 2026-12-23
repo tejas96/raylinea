@@ -12,7 +12,7 @@ import { homeOf } from './billing-home-fixtures';
 import { listeningOrigin, send } from './origin-wire';
 
 /**
- * The usage screen's reads through the real client (`SCR-M12-04`): the Owner reads the figures and
+ * The usage screen's reads through the real client: the Owner reads the figures and
  * never the signals; anyone else the signals and the owners, never a figure; one meter's events
  * open, page and close.
  */

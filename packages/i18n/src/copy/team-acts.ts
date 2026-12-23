@@ -9,7 +9,7 @@ import type { Translator } from '../runtime';
 import { apiErrorMessageId, INTERNAL_ERROR } from './api-error';
 import { SHELL } from './shell';
 
-/** The Team row acts' words (`SCR-M01-12`), chosen once for both apps (Law 11). */
+/** The Team row acts' words, chosen once for both apps (Law 11). */
 const ACT: Record<TeamAct, { id: string }> = {
   deactivate: /*i18n*/ { id: 'Deactivate' },
   revoke: /*i18n*/ { id: 'Revoke invite' },

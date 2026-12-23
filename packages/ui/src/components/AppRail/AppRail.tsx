@@ -184,7 +184,7 @@ function RailMarks({ item, tipped }: { item: RailItem; tipped: boolean }) {
           {item.tag}
         </span>
       )}
-      {/* F6-17: the badge counts unread from the record. A number, not a dot — see CountBadge. */}
+      {/* The badge counts unread from the record. A number, not a dot — see CountBadge. */}
       {showsBadge(item.badge) ? (
         <span className="hg-app-rail-badge">
           <CountBadge count={item.badge} />

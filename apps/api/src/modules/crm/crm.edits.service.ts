@@ -9,8 +9,8 @@ import { moneyOf } from './internal/lead-wire';
 import type { LeadReader } from './internal/reader';
 
 /**
- * Lead edits (`M02-36`, `M02-39`): each field saves alone as it is answered, per-field last writer
- * wins by the server's apply order, and every applied change is on the timeline (`F4-16`).
+ * Lead edits: each field saves alone as it is answered, per-field last writer
+ * wins by the server's apply order, and every applied change is on the timeline.
  */
 @Injectable()
 export class CrmEditsService {

@@ -1,6 +1,6 @@
 import type { InverterFacts, WirePlace } from './wiring';
 
-/** What the things of a wiring measure (`T-M05-006`). */
+/** What the things of a wiring measure. */
 
 /** What a box measures, with the free space it needs round it. */
 export interface StandSize {

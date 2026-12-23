@@ -66,7 +66,7 @@ export function resolvePercent(
  *
  * The number renderer is passed IN — `useFormat().number`, the market's. It used to construct
  * a bare `new Intl.NumberFormat()`, which groups by the DEVICE's locale: an Indian tenant on a
- * US phone read `452,471` where every other figure on the screen read `4,52,471`. `F3-19` allows
+ * US phone read `452,471` where every other figure on the screen read `4,52,471`. The rule allows
  * exactly one number implementation and it is `@raylinea/domain`'s.
  */
 export function countWords(

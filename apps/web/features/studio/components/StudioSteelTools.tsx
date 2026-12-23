@@ -40,7 +40,7 @@ function Tool({
 }
 
 /**
- * The Structure step's left bar on a wide screen (`T-M05-005`, `M02`): each tool with its word, so a
+ * The Structure step's left bar on a wide screen: each tool with its word, so a
  * person who has never seen a steel tool knows what it does. Only the tools that work stand here; Undo
  * and Redo keep their places, dim while they cannot act. A phone has none: Undo stands in its bar and the
  * rest under More, so nothing covers its foot.

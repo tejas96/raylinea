@@ -23,7 +23,7 @@ function partWire(row: SavedPartRow): SavedPart {
 }
 
 /**
- * The company's saved parts (`M06-28`, `T-M06-034`): added once, tapped on every later proposal —
+ * The company's saved parts: added once, tapped on every later proposal —
  * brand, specification, warranty and one line for the customer; no price, no count, no stock.
  */
 @Injectable()

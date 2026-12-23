@@ -1,6 +1,6 @@
 import { ProposalVersionsScreen } from '../../../../../features/proposals/versions';
 
-/** Route entry for /proposals/<id>/versions — routing only (`SCR-M06-16`). */
+/** Route entry for /proposals/<id>/versions — routing only. */
 export default async function ProposalVersionsPage({
   params,
 }: {

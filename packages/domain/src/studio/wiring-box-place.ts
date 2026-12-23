@@ -25,7 +25,7 @@ import {
 } from './wiring-wall-spots';
 
 /**
- * A place a person drags an inverter, a board or the meter to (`T-M05-006`): where it comes to stand
+ * A place a person drags an inverter, a board or the meter to: where it comes to stand
  * under the finger, and whether it can be there. The studio says no only where a thing cannot stand by
  * what it knows; every other thing about a place is a warning.
  */

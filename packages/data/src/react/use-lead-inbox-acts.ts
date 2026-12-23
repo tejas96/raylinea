@@ -29,7 +29,7 @@ export type InboxActNote =
   | { readonly kind: 'given'; readonly lead: LeadSummary; readonly name: string }
   | { readonly kind: 'junked' | 'restored' | 'undo-failed'; readonly lead: LeadSummary };
 
-/** The inbox's acts and what they left that the next read does not hold yet (`M02-67`). */
+/** The inbox's acts and what they left that the next read does not hold yet. */
 export interface InboxActs {
   readonly settled: ReadonlySet<string>;
   readonly acts: ReadonlyMap<string, InboxActState>;
@@ -46,14 +46,14 @@ export interface InboxActs {
   /** Clears a returned act's line; the lead stays only while the read still lists it. */
   dismiss(leadId: string): void;
   dismissBulkReport(): void;
-  /** Reopens the lead the last junk binned, back into the queue (`M02-56`). */
+  /** Reopens the lead the last junk binned, back into the queue. */
   undoJunk(): void;
   dismissNote(): void;
   clearDeparted(): void;
 }
 
 /**
- * Why an act came back undone, read off the failure (`F8-36`: no readable answer is unconfirmed).
+ * Why an act came back undone, read off the failure (no readable answer is unconfirmed).
  * A refusal keeps its code alone: the screen words it, never showing the server's English.
  */
 export function inboxReturnOf(error: unknown): InboxActReturn {
@@ -69,7 +69,7 @@ export function inboxReturnOf(error: unknown): InboxActReturn {
 
 /**
  * The two triage acts and the bulk assign, each completed by the server and never shown done
- * before it confirms (`M02-67`). A confirmed lead leaves at once and the CRM is read again; one
+ * before it confirms. A confirmed lead leaves at once and the CRM is read again; one
  * that comes back undone stays in its place, naming why, until its line is cleared. `isDeck`
  * says whether a lead is the deck's, so the one that leaves from there flies off.
  */

@@ -14,7 +14,7 @@ import type { LengthsMeasured, ParapetBuild } from './roof-parts';
 import { farApart, type Stretch, stretchesTaken } from './roof-polygons';
 
 /**
- * Where a roof has a parapet (`T-M05-002`, part e): only where it is open to the sky. Along any
+ * Where a roof has a parapet: only where it is open to the sky. Along any
  * stretch of its edge where a higher roof with walls stands on it or against it, that roof's wall
  * is there; where two roofs of one height meet, the seam has none. The edge splits exactly where
  * the other roof starts. A side a person tapped keeps their choice.

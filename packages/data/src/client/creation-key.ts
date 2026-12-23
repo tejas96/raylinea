@@ -1,7 +1,7 @@
 import { IDEMPOTENCY_KEY_HEADER } from '@raylinea/contracts';
 
 /**
- * The retry key a create carries (`F4-07`), held for ONE submission: the same input sent again —
+ * The retry key a create carries, held for ONE submission: the same input sent again —
  * a second tap after a dropped connection, whose first answer never arrived — carries the same
  * key, so the server answers with the record the first send made instead of making another. A
  * success or a changed input starts a new key: a person who fixes a form and sends again is
@@ -9,7 +9,7 @@ import { IDEMPOTENCY_KEY_HEADER } from '@raylinea/contracts';
  * succeeded gets a second record.
  *
  * Held in memory, per repository: an app killed mid-send loses the key, and a relaunch reads what
- * the server holds instead of retrying (`T-FPLAT-011`, out of scope).
+ * the server holds instead of retrying (out of scope).
  */
 export interface CreationKeys {
   /** The headers for this send: the held key when the input is the one it was made for. */

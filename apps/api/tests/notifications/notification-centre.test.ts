@@ -18,13 +18,13 @@ import { openPools } from '../support/fixture';
 import { bootHttp, type Http, skipWithoutHarness } from '../support/http';
 
 /**
- * The notification CENTRE on the wire (`F6-07`, `F6-12`, `F6-17`, `F6-19`): the horizon every
+ * The notification CENTRE on the wire: the horizon every
  * read is bounded by, the two filters, the group key and mark-all-read — the app production
  * boots, on port 0, against a migrated database. Rows are seeded through the one writer, because
  * no module emits a notification yet.
  */
 
-/** A window with no length keeps no quiet hours (`F6-14`), so no seeded push is held. */
+/** A window with no length keeps no quiet hours, so no seeded push is held. */
 const NO_QUIET_HOURS = {
   window: { start: clockTime('00:00'), end: clockTime('00:00') },
   timezone: 'Asia/Kolkata',
@@ -139,7 +139,7 @@ describe.skipIf(skip)('the notification centre, over HTTP against a migrated dat
     await pools.close();
   });
 
-  it('lists and counts only inside the horizon, and the badge agrees (F6-19, F6-17)', async () => {
+  it('lists and counts only inside the horizon, and the badge agrees', async () => {
     const all = await list();
     expect(all.status).toBe(HttpStatus.OK);
     expect(titles(all.body)).toEqual(
@@ -153,7 +153,7 @@ describe.skipIf(skip)('the notification centre, over HTTP against a migrated dat
     });
   });
 
-  it('filters to the unread, counting the same filter (F6-17)', async () => {
+  it('filters to the unread, counting the same filter', async () => {
     const unread = await list('&readState=unread');
     expect(titles(unread.body)).toEqual(
       ['escalation', 'insideHorizon', 'opened', 'payment'].sort(),
@@ -167,15 +167,12 @@ describe.skipIf(skip)('the notification centre, over HTTP against a migrated dat
     ['payments,payments', ['payment']],
     // No source raises a billing type yet, so the group admits nothing — and must match nothing.
     ['billing', []],
-  ])(
-    'filters to the type groups %s, counting the same filter (F6-17)',
-    async (groups, expected) => {
-      const filtered = await list(`&typeGroups=${groups}`);
-      expect(filtered.status).toBe(HttpStatus.OK);
-      expect(titles(filtered.body)).toEqual([...expected].sort());
-      expect(filtered.body.totalCount).toBe(expected.length);
-    },
-  );
+  ])('filters to the type groups %s, counting the same filter', async (groups, expected) => {
+    const filtered = await list(`&typeGroups=${groups}`);
+    expect(filtered.status).toBe(HttpStatus.OK);
+    expect(titles(filtered.body)).toEqual([...expected].sort());
+    expect(filtered.body.totalCount).toBe(expected.length);
+  });
 
   it.each(['sales,nope', '', 'sales,,payments'])(
     'refuses the type-group list %j before any query runs',
@@ -189,7 +186,7 @@ describe.skipIf(skip)('the notification centre, over HTTP against a migrated dat
     },
   );
 
-  it("carries the domain's group key, in the tenant's zone, and none for an immediate type (F6-12)", async () => {
+  it("carries the domain's group key, in the tenant's zone, and none for an immediate type", async () => {
     const all = await list();
     for (const item of all.body.items) {
       expect(item.groupKey).toBe(
@@ -215,7 +212,7 @@ describe.skipIf(skip)('the notification centre, over HTTP against a migrated dat
     expect(reply.body.error.details?.map((d) => d.path)).toContain('seenThrough');
   });
 
-  it('marks read only what the list showed, inside its filter, up only, deleting nothing (F6-07)', async () => {
+  it('marks read only what the list showed, inside its filter, up only, deleting nothing', async () => {
     const shown = await list('&readState=unread');
     const seenThrough = shown.body.items[0]?.emittedAt as string;
     // A notification that lands after the reader's list rendered, and before the tap.
@@ -256,7 +253,7 @@ describe.skipIf(skip)('the notification centre, over HTTP against a migrated dat
     expect(rowsAfter.length).toBe(rowsBefore.length);
   });
 
-  it('keeps the first read moment when mark-all-read reaches an item already read (F6-07)', async () => {
+  it('keeps the first read moment when mark-all-read reaches an item already read', async () => {
     const [before] = await pools.admin.db
       .select({ readAt: notification.readAt })
       .from(notification)

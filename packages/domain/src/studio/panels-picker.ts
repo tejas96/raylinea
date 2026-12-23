@@ -1,6 +1,6 @@
 import type { PanelFacts } from './panels';
 
-/** The panel picker's own state (`T-M05-004`, S19 to S21): its page, its filter and what is picked on it. */
+/** The panel picker's own state: its page, its filter and what is picked on it. */
 
 /** The numbers of a panel a person may read and fill in, in the order a datasheet gives them. */
 export const PANEL_NUMBERS = [

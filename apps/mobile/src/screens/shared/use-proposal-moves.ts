@@ -8,7 +8,7 @@ import { openInside } from './open-inside';
 import { openOutside } from './open-outside';
 
 /**
- * The address the builder stands at (`SCR-M06-02`), as the web's `/proposals/<id>/build`. Its route
+ * The address the builder stands at, as the web's `/proposals/<id>/build`. Its route
  * row is the builder slice's (`navigation/routes/app.ts`): a proposal screen opens it by address,
  * through the link table, so the two meet nowhere else.
  */
@@ -20,7 +20,7 @@ export const proposalBuildAddress = (proposalId: string): string =>
  * handed: the navigator, the customer's chat opened with the words typed, the phone's share sheet
  * (it holds Copy and the person's own apps — React Native's clipboard has left its core) and a
  * stored file in the phone's viewer. The person sends a message themself; nothing here claims a
- * delivery (`M06-53`).
+ * delivery.
  */
 export function useProposalMoves() {
   const navigation = useNavigation();
@@ -29,7 +29,7 @@ export function useProposalMoves() {
    * Hands the text to the share sheet; `handedOn` runs once the person took it somewhere. Android
    * answers "shared" even when the person backs out of the chooser, so there nothing is claimed —
    * no "copied", no "the customer has the link" — and the sheet itself was the feedback. The share
-   * stays recorded on the tap (`T-M06-018`).
+   * stays recorded on the tap.
    */
   const handOn = (text: string, handedOn: () => void, refused: () => void) => {
     void Share.share({ message: text }).then((answer) => {
@@ -69,7 +69,7 @@ export function useProposalMoves() {
     dial: (phoneE164: string) => {
       void Linking.openURL(`tel:${phoneE164}`).catch(() => undefined);
     },
-    /** The lead, opened on its *Mark won* sheet — a proposal's *Confirm won* (`M07-62`). */
+    /** The lead, opened on its *Mark won* sheet — a proposal's *Confirm won*. */
     toLeadWon: (leadId: string) => navigation.navigate('LeadDetail', { leadId, won: '1' }),
     toProject: (projectId: string) => navigation.navigate('ProjectDetail', { projectId }),
     toTaxNumber: () =>

@@ -10,12 +10,12 @@ import {
 import { and, count, eq, gte, isNull, lt, ne, type SQL, sql } from 'drizzle-orm';
 
 /*
- * The figures the owner dashboard and the monthly summary share (`M13-14`, `M13-21`), each on the
+ * The figures the owner dashboard and the monthly summary share, each on the
  * caller's transaction and naming its tenant: one formula per figure, whoever reads it. A scope
  * argument is the reader's predicate — `undefined` for the whole company.
  */
 
-/** Deals won in `[from, to)`: the projects Mark won started then, a cancelled one never counted (`M13-04`). */
+/** Deals won in `[from, to)`: the projects Mark won started then, a cancelled one never counted. */
 export async function wonIn(
   tx: DbTransaction,
   tenantId: string,
@@ -42,7 +42,7 @@ export async function wonIn(
 
 /**
  * The deals won since `from` and not cancelled: how many, and the LOW median of their final values
- * (`M13-18`) — `percentile_disc(0.5)` picks the lower middle of an even count, so no amount is
+ * — `percentile_disc(0.5)` picks the lower middle of an even count, so no amount is
  * split or rounded. One row comes back however many deals the window holds.
  */
 export async function wonSince(
@@ -76,8 +76,8 @@ export async function wonSince(
 
 /**
  * Leads closed lost in `[from, to)` and lost still, counted by reason in the vocabulary's order,
- * zeros left out. The close stays on the record through a reopen (`M02-56`), so `closed_as` alone
- * would count a lead that came back — or came back and was won — as lost too (`M07-65`).
+ * zeros left out. The close stays on the record through a reopen, so `closed_as` alone
+ * would count a lead that came back — or came back and was won — as lost too.
  */
 export async function lostIn(
   tx: DbTransaction,
@@ -106,7 +106,7 @@ export async function lostIn(
   });
 }
 
-/** The open leads by funnel stage, every stage before won in order, zeros kept (`M13-14`). */
+/** The open leads by funnel stage, every stage before won in order, zeros kept. */
 export async function pipelineOf(
   tx: DbTransaction,
   tenantId: string,
@@ -126,7 +126,7 @@ export async function pipelineOf(
   }));
 }
 
-/** The company's target for the month starting `firstDay`, or `null` when none is set (`M13-17`). */
+/** The company's target for the month starting `firstDay`, or `null` when none is set. */
 export async function targetOf(
   tx: DbTransaction,
   tenantId: string,

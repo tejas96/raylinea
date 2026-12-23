@@ -1,7 +1,7 @@
 import type { ScreenPoint } from './label-layout';
 
 /**
- * Where a point of the scene lands on the screen (`T-M05-002`, part e): every mark the page keeps
+ * Where a point of the scene lands on the screen: every mark the page keeps
  * on the model — a height, a ring, an arrow, the pin — is placed through here, with the camera of
  * the frame being drawn. A camera's own view matrix is refreshed only when a frame is drawn, so a
  * mark placed with it before the draw trails the model by one frame; this reads where the camera

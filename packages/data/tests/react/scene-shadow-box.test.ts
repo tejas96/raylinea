@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { sceneShadowBoxOf, sceneShadowMapOf } from '../../src/react/scene-shadow-box';
 
 /**
- * The shadows' box from what the 3D draws (`T-M05-002`, S2.5): the roofs as scaled on the picture,
+ * The shadows' box from what the 3D draws (S2.5): the roofs as scaled on the picture,
  * and the sharp scan where the map is lined up.
  */
 const prism = (west: number, east: number, topM: number) =>

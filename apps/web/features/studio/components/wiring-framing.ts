@@ -3,7 +3,7 @@ import type { GroundPoint, ModelPoint } from '@raylinea/domain';
 import type { Facing, GroundBox } from './camera-poses';
 import { before, faceOf, houseFacing, overRoofs } from './wiring-facing';
 
-/** What the Wiring step asks the camera to look at (`T-M05-006`, boards `A1` to `A6`). */
+/** What the Wiring step asks the camera to look at. */
 export interface WiringFrame {
   readonly ask: object;
   /** `null`: the whole house. */

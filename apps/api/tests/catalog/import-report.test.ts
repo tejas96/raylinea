@@ -1,5 +1,5 @@
 /*
- * The report's *Fix the N rows* (`T-M01-030g` AC-14), against REAL state: a row the run left open
+ * The report's *Fix the N rows*, against REAL state: a row the run left open
  * is fixed on the completed job and run again, and only it is written; a row the run wrote is
  * never written or priced again. The report's prices are `import-report-prices.test.ts`; what the
  * fix refuses on a completed job is `import-fix-refusals.test.ts`.

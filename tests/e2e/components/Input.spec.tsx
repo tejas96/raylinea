@@ -36,7 +36,7 @@ test('an expressive field is the form colour in its hairline, the field height, 
   await expect(ground).toHaveCSS('box-shadow', await resolvedBoxShadow(page, FOCUS_RING));
 });
 
-test('a field in error shows focus while it has it, and its danger ring when it does not (F7-24)', async ({
+test('a field in error shows focus while it has it, and its danger ring when it does not', async ({
   mount,
   page,
 }) => {
@@ -54,7 +54,7 @@ test('a field in error shows focus while it has it, and its danger ring when it 
   await expect(field.getByText(needed)).toBeVisible();
 });
 
-/** A placeholder is a hint, never a typed value (`F7-15`): tertiary in the well, secondary when disabled. */
+/** A placeholder is a hint, never a typed value: tertiary in the well, secondary when disabled. */
 test.describe('the placeholder', () => {
   const placeholderColour = (input: HTMLInputElement) =>
     getComputedStyle(input, '::placeholder').color;

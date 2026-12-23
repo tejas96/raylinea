@@ -15,7 +15,7 @@ import { lineCross } from './roof-snap-lines';
 import { draftSpot } from './roof-snap-spot';
 
 /**
- * Drawing a new roof in the top view (`T-M05-002`, part b): each tap places a corner, snapped to
+ * Drawing a new roof in the top view: each tap places a corner, snapped to
  * what is near; a tap on the first corner or Close shape closes it. The draft is the corners placed
  * so far; it is never saved, and Cancel or Esc drops it.
  */
@@ -122,7 +122,7 @@ export type DraftClose =
 /**
  * The draft closed into a roof — with the ghost corner when it is offered. Every edge is traced, on
  * the picture shown. It may lie over another roof, in one or beside one: no roof is refused for
- * where it lies (`T-M05-002`, part e), and how it meets the others says what it is (`roof-place.ts`).
+ * where it lies, and how it meets the others says what it is (`roof-place.ts`).
  */
 export function draftClose(
   corners: readonly GroundPoint[],

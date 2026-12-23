@@ -8,7 +8,7 @@ import { REQUEST_ID_HEADER, resolveRequestId, safeRequestId } from './request-id
  * depend on pino to be useful, which no shared package may.
  *
  * Redaction is DPDP hygiene for the Indian launch market and the equivalent regime in every
- * market added after it (docs/engineering/08 §9).
+ * market added after it.
  */
 const REDACTED_PATHS = [
   'req.headers.authorization',
@@ -28,7 +28,7 @@ const REDACTED_PATHS = [
   '*.refreshToken',
   '*.token',
   // The business profile's financial and business-PII parts, and the regulated tax
-  // identifiers, wherever a serializer nests them (`T-M01-026`, the sensitive-data register).
+  // identifiers, wherever a serializer nests them (the sensitive-data register).
   '*.address',
   '*.postalCode',
   '*.bankDetails',
@@ -61,7 +61,7 @@ const REDACTED_PATHS = [
 /**
  * Each path whose segment after the prefix IS a credential, so it never reaches a log line: the
  * invite link's token opens a stranger's invite (`landingParamsSchema`), and a customer link's
- * token is that link's whole authority (`F5-21`). A new credential-bearing path joins by one line.
+ * token is that link's whole authority. A new credential-bearing path joins by one line.
  */
 const SECRET_IN_PATH: readonly RegExp[] = [
   /^(\/invitations\/landing\/)[^/]+/i,

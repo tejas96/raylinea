@@ -3,7 +3,7 @@ import { useState } from 'react';
 import type { NotificationListRow } from './NotificationCard.types';
 
 /**
- * Which mark each notification type wears (`SCR-SHELL-03`), drawn from the activity glyphs so a
+ * Which mark each notification type wears, drawn from the activity glyphs so a
  * shape is outlined once. `system` has none: product news wears the product's own tile.
  */
 const GLYPH_BY_TYPE: Record<Exclude<NotificationType, 'system'>, string> = {
@@ -29,7 +29,7 @@ const GLYPH_BY_TYPE: Record<Exclude<NotificationType, 'system'>, string> = {
   reinvite_requested: 'undo',
   project_moved: 'flag',
   monthly_summary: 'bar-chart',
-  /* Billing's notices wear the billing group's own mark (`M12-39`, `M12-42`). */
+  /* Billing's notices wear the billing group's own mark. */
   dunning_notice: 'bill',
   trial_nudge: 'bill',
 };

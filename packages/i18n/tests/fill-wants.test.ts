@@ -3,7 +3,7 @@ import { fillWantsLine } from '../src/copy/proposal-builder-performance';
 import { createTranslator } from '../src/runtime';
 
 /**
- * Step 4 says exactly why it is not filled (`M06-10`): the size, the site's state, or both — and,
+ * Step 4 says exactly why it is not filled: the size, the site's state, or both — and,
  * with both given, that the place asked about holds no estimate when the server refused the fill.
  */
 describe('fillWantsLine', () => {

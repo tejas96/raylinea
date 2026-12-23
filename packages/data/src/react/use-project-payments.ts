@@ -19,14 +19,14 @@ import { type ReferenceCheckScreen, useReferenceCheck } from './use-reference-ch
 import { useSession } from './use-session';
 import { useTenantId } from './use-tenant-id';
 
-/** The sheet open over the payments screen — one at a time (`SCR-M11-02`, `SCR-M11-03`). */
+/** The sheet open over the payments screen — one at a time. */
 export type PaymentSheet =
   | { readonly kind: 'collect'; readonly partId: string }
   | { readonly kind: 'record'; readonly partId: string }
   | { readonly kind: 'reverse'; readonly entryId: string }
   | { readonly kind: 'waive'; readonly partId: string };
 
-/** What a person typed to record money that arrived (`M11-34`). */
+/** What a person typed to record money that arrived. */
 export interface PaymentTyped {
   readonly partId: string;
   readonly amount: string;
@@ -37,7 +37,7 @@ export interface PaymentTyped {
 
 export type { PaymentPhoto } from './use-payment-photo';
 
-/** A money act, as the screen sends it; a record's photo is stored after it (`M11-37`). */
+/** A money act, as the screen sends it; a record's photo is stored after it. */
 export type PaymentSend =
   | { readonly kind: 'record'; readonly typed: PaymentTyped }
   | { readonly kind: 'reverse'; readonly entryId: string; readonly reason: string }
@@ -76,14 +76,14 @@ export interface PaymentsScreen {
   readonly sheet: PaymentSheet | null;
   open(sheet: PaymentSheet): void;
   close(): void;
-  /** A money act needs the server (`M11-06`): offline, every act is refused, never queued. */
+  /** A money act needs the server: offline, every act is refused, never queued. */
   readonly online: boolean;
   readonly sending: boolean;
   readonly failure: PaymentFailure | null;
   /** The field the failure is about — a UTR already on a receipt is said at the UTR. */
   readonly failureField: 'reference' | null;
   send(act: PaymentSend): void;
-  /** The receipt photo the record sheet holds until it is saved or closed (`M11-37`). */
+  /** The receipt photo the record sheet holds until it is saved or closed. */
   readonly photo: PaymentPhoto | null;
   pickPhoto(photo: PaymentPhoto): void;
   removePhoto(): void;
@@ -112,16 +112,16 @@ export interface PaymentsScreen {
   receipt(entryId: string): Promise<PaymentReceipt>;
   /** The receipt PDF's short-lived address; null while it is still being made. */
   receiptPdf(entryId: string): Promise<string | null>;
-  /** Whether the reference typed in the record sheet is already on a receipt (`M11-38`). */
+  /** Whether the reference typed in the record sheet is already on a receipt. */
   readonly reference: ReferenceCheckScreen;
   /** A stored file's short-lived address — a payment's receipt photo. */
   fileLink(fileId: string): Promise<string>;
 }
 
 /**
- * The payments screen (`SCR-M11-02`): the project's schedule and ledger, the sheet open over it,
+ * The payments screen: the project's schedule and ledger, the sheet open over it,
  * and the four acts, each answering the screen as it now stands. A payment is saved first and its
- * receipt photo stored against it after, so a slow photo never holds the money back (`M11-37`).
+ * receipt photo stored against it after, so a slow photo never holds the money back.
  */
 export function useProjectPayments(projectId: string): PaymentsScreen {
   const repositories = useRepositories();

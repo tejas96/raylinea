@@ -7,7 +7,7 @@ import { rowsApart } from './panel-work-apart';
 import type { PanelKind, PanelRow } from './panels';
 
 /**
- * The way on each flat roof as it stands (`T-M05-004`, C12, S5): the floor a person gets to from where
+ * The way on each flat roof as it stands: the floor a person gets to from where
  * people come up, as shapes to draw, and the panels nobody can reach. Nothing is taken out.
  */
 

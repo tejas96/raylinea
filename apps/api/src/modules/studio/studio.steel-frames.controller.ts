@@ -10,7 +10,7 @@ import { StudioSteelFramesService } from './studio.steel-frames.service';
 const DESIGN = { capability: 'studio.create_edit_designs' } as const;
 
 /**
- * The company's own steel frames (`T-M05-005`). Reading and keeping them is the design grant's, as
+ * The company's own steel frames. Reading and keeping them is the design grant's, as
  * drawing the steel is; the service asks for the approval grant where a signature is concerned. In
  * the billing matrix every write is the design's own save, which pauses with the plan.
  */

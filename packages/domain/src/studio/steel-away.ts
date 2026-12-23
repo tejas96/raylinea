@@ -18,7 +18,7 @@ import {
 import { steelRowNumberOf, steelTablesOf, tableLeadsOf } from './steel-tables';
 
 /**
- * What changed under the steel while the Structure step was away (`T-M05-005`). Each row
+ * What changed under the steel while the Structure step was away. Each row
  * keeps `laid`, a short sum of its panels and where they stand: a row whose panels give another sum
  * changed, or was moved, while a person worked in another step or on another phone. The step names
  * every such row once, in one note; *Show* or × writes the new sums in one save, so the note never

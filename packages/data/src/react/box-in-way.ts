@@ -8,7 +8,7 @@ import {
   type StudioDocument,
 } from '@raylinea/domain';
 
-/** What a person put over an inverter or a battery in the step in hand (`T-M05-006`, `E61`): said there, in red. */
+/** What a person put over an inverter or a battery in the step in hand: said there, in red. */
 export interface BoxInWay {
   readonly thing: StoodThing;
   readonly what: ObjectKind | 'walkway';

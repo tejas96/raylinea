@@ -17,7 +17,7 @@ import {
 import { entriesOf, publishIndiaPack, settingsServicesOf } from './support';
 
 /**
- * The cover picture in Proposal defaults, against REAL state (`T-M01-030`, `M06-07`): the picture
+ * The cover picture in Proposal defaults, against REAL state: the picture
  * every new proposal's cover starts with is one of the platform's or the company's own stored
  * photo; a save that never names it keeps it; and one company can never name another's file.
  */

@@ -12,7 +12,7 @@ import { Switch } from '../Switch';
 import type { LeadContactRow, LeadContactsCardProps } from './LeadContactsCard.types';
 
 /**
- * The customer's contacts and calling facts (`M02-34`, `M02-37`): each person with their role or
+ * The customer's contacts and calling facts: each person with their role or
  * the primary mark, their number in mono and a call act; add, edit and make primary; then the
  * do-not-call switch and the preferred language, each its own small tile.
  */

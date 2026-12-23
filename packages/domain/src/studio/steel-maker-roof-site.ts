@@ -15,7 +15,7 @@ import {
 import { inRing, type P2, type SteelRoofSite, type SteelRowAsk } from './steel-maker-input';
 
 /**
- * One side of a sloped roof as its rails meet it (`T-M05-005`): what a
+ * One side of a sloped roof as its rails meet it: what a
  * person said of that side — its rafters, ribs or seams, laps and purlins — in the side's own measure,
  * from the first corner of its eave along the eave and up the slope, and the edge strip over it. A
  * rafter, a rib and a lap stand along the eave and run up the slope; a purlin runs along the eave.

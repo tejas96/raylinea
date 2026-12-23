@@ -4,7 +4,7 @@ import { View } from 'react-native';
 import { styles } from '../styles';
 
 /**
- * A catalog sheet's pinned foot (`SCR-M01-15` sheetFoot): an optional consequence line centred
+ * A catalog sheet's pinned foot: an optional consequence line centred
  * above *Cancel* and the act, the act the wider — or the act alone, full width, where the sheet's
  * own close is the way out (the price sheet, direction A).
  */

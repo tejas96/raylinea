@@ -4,7 +4,7 @@ import { contrastRatio } from '@raylinea/domain';
 import { TenantTintAsDrawn } from './ProposalAfterSheets.story';
 
 /**
- * A tenant's colour in the dark scheme (`T-F5-001`): the brand's tint and the words on it are
+ * A tenant's colour in the dark scheme: the brand's tint and the words on it are
  * re-made for a dark page, so a dark brand never draws dark words on a dark tile. WCAG AA holds in
  * both schemes for a dark brand, a light one and a mid one.
  */

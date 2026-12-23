@@ -17,7 +17,7 @@ import {
 } from './leads-list-origin';
 
 /**
- * The Leads list's reads, end to end through the real client (`SCR-M02-03`, `M02-40`, `M02-52`):
+ * The Leads list's reads, end to end through the real client:
  * whose leads, each filter as the read asks it, the pipeline holding its shape while a filter
  * narrows the rows, the first run, no match, a failure and *Show more*.
  */

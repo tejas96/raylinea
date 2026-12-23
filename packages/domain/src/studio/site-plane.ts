@@ -2,7 +2,7 @@ import type { GroundPoint } from './ground';
 import type { GridCell } from './site-grid';
 
 /**
- * A plane fitted to a roof's heights by least squares (`T-M05-002`, part g): height = `height` at
+ * A plane fitted to a roof's heights by least squares: height = `height` at
  * the cells' middle, rising `eastRise` metres for each metre east and `northRise` for each metre
  * north. `rmseM`, how far the cells lie off it, says how far it can be trusted.
  */

@@ -22,7 +22,7 @@ import { packWord } from '../support/project-facts';
 import { passTheOwnersMark } from '../support/shell';
 
 /**
- * `/leads/<id>` (`SCR-M02-04`, T-M02-004): a rep on a call meets the header's facts, the five
+ * `/leads/<id>`: a rep on a call meets the header's facts, the five
  * actions with Call first, the six sections with the timeline, and the qualifying questions inline —
  * one tap saves an answer, with no form and no submit. The owner chip opens the inbox's own assign
  * picker with each person's counts as the api states them. A new company is empty, so the lead is

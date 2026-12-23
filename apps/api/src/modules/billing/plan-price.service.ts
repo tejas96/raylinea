@@ -13,7 +13,7 @@ import { platformSaleTotal } from '@raylinea/domain/server';
 import { PlanPriceAdminRepository } from './plan-price.admin.repository';
 
 /**
- * The gateway's plan objects and their mirror rows (`M12-12`): every tier the book sells, on both
+ * The gateway's plan objects and their mirror rows: every tier the book sells, on both
  * cycles, at what the gateway collects. Run by the publish command after the pack. A price whose
  * collected amount is unchanged keeps its plan object and row, so a repeat run writes nothing; a
  * repriced one gets a new plan object and a new row, and the old row stands for whoever bills on it.

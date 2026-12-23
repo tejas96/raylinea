@@ -44,7 +44,7 @@ export function DataTableGrid<Row>({
   return (
     <>
       {/* THE GRID IS THE `<table>`, AND IT IS WHERE BOTH ITS ROLE AND ITS NAME BELONG — the web
-          half writes `<table aria-labelledby>` on this very component. F7-27's caption names both
+          half writes `<table aria-labelledby>` on this very component. The caption names both
           forms, and a name needs something to hang on: a bare `View` carrying `accessibilityLabel`
           is not an accessibility element, so `role` is what makes this one expose the caption at
           all — the same pairing the stacked list uses (`accessibilityRole="list"` beside its

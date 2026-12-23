@@ -19,7 +19,7 @@ import { PageCard } from './CustomerFrame';
 type Snapshot = NonNullable<CustomerPageScreen['snapshot']>;
 type BlockWords = ReturnType<typeof proposalDocumentReadWords>['blocks'];
 
-/** The hero (`F5-07`): the cover picture, a greeting, and the three figures a homeowner decides on. */
+/** The hero: the cover picture, a greeting, and the three figures a homeowner decides on. */
 export function ProposalHero({
   snapshot,
   coverSrc,
@@ -75,7 +75,7 @@ export function ProposalHero({
   );
 }
 
-/** A money figure's tier on the glass, under its label (`F5-36`); a duration carries none. */
+/** A money figure's tier on the glass, under its label; a duration carries none. */
 function HeroTier({ tier }: { tier: Snapshot['money']['figures']['payable']['tier'] }) {
   return (
     <dd className="hg-cust-hero-tier">
@@ -85,8 +85,8 @@ function HeroTier({ tier }: { tier: Snapshot['money']['figures']['payable']['tie
 }
 
 /**
- * The proposal's cards (`F5-32`), each drawn by the document's own part in its `link` voice — so a
- * figure, its tier, its source label and its disclosure line are the PDF's, to the word (`F5-38`).
+ * The proposal's cards, each drawn by the document's own part in its `link` voice — so a
+ * figure, its tier, its source label and its disclosure line are the PDF's, to the word.
  * A card whose fact the version does not hold is left out; nothing prints a placeholder.
  */
 export function ProposalCards({
@@ -105,7 +105,7 @@ export function ProposalCards({
   words: CustomerProposalWords;
 }) {
   const { money, savings, generation, emi, fields, deal } = snapshot;
-  /* A page the company switched off is left out here as in the document (`T-M01-030`); the price
+  /* A page the company switched off is left out here as in the document; the price
      and the terms always print. */
   const prints = (page: Snapshot['pages'][number]) => snapshot.pages.includes(page);
   return (

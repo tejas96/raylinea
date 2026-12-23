@@ -5,11 +5,11 @@ import { useSession } from './use-session';
 import { type PaymentTermsPage, useTrancheTemplates } from './use-tranche-templates';
 
 /**
- * Payment terms (`SCR-M01-20`) as both screens draw it, assembled once (Law 11, `F7-30`): the
+ * Payment terms as both screens draw it, assembled once: the
  * page, which cards are in view, and the open editor's stage picker and its two asks.
  */
 export interface PaymentTermsScreen {
-  /** The reader's presets open the Payment terms row (`F7-48`); the web answers anyone else with not found. */
+  /** The reader's presets open the Payment terms row; the web answers anyone else with not found. */
   readonly allowed: boolean;
   readonly page: PaymentTermsPage;
   /** The archived templates are in view instead of those in use. */

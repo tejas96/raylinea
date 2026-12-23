@@ -13,7 +13,7 @@ import type { OwingProject } from '../projects.payments-read.repository';
 import { type MoneyFormat, stoodPartsOf } from './money';
 
 /**
- * Money due (`SCR-M11-01`, `M11-54`): every part due and not fully paid — late first, then due
+ * Money due: every part due and not fully paid — late first, then due
  * today, then part paid (`moneyDueGroupOf`), each longest waiting first — with the one total to
  * collect and each group's tile. The list is every unpaid part the reader may see — or one group's
  * alone — paged here; the tiles always count every group.

@@ -6,7 +6,7 @@ import { pushGroupsShownTo } from '../notifications/mutes';
 import type { NotificationTypeGroup } from '../notifications/types';
 
 /**
- * Where a preference's value comes from, as its line under the control says (`F7-11`):
+ * Where a preference's value comes from, as its line under the control says:
  * `inherited` while it still equals the default it started from, `own` once the person moved it.
  * No column records "chosen", so equality with the default is the whole test.
  */
@@ -16,11 +16,11 @@ export interface ProfilePreferencesFacts {
   readonly user: SessionUser;
   /** The device's first language where the set holds it (`useI18n().device`), else null. */
   readonly device: UiLanguage | null;
-  /** The market's default measurement system (`pack.measurementSystem`, `F1-21`). */
+  /** The market's default measurement system (`pack.measurementSystem`). */
   readonly marketUnits: MeasurementSystem;
 }
 
-/** Profile & preferences (`SCR-M01-11`) as both platforms render it. */
+/** Profile & preferences as both platforms render it. */
 export interface ProfilePreferencesView {
   /** Every preset the person holds, each a badge, never a count or a cut. */
   readonly roles: readonly RolePreset[];
@@ -49,7 +49,7 @@ export function profilePreferencesView(facts: ProfilePreferencesFacts): ProfileP
 }
 
 /**
- * One push group as the api answers it (`F6-15`). The group is open: an app older than the api may
+ * One push group as the api answers it. The group is open: an app older than the api may
  * meet a group it does not know, and draws no switch for it.
  */
 export interface PushPreference {

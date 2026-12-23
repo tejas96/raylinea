@@ -2,7 +2,7 @@ import type { GroundPoint } from './ground';
 import { cornerAfter, distanceToSegment, pointInside, twiceSignedArea } from './roof-shape';
 
 /**
- * Lines a person traces on a roof (`T-M05-002`, M04-22, the pencil plan's 4.1 and 4.3): what you
+ * Lines a person traces on a roof (the pencil plan's 4.1 and 4.3): what you
  * draw is what you get. The roof's outline and its lines cut it into faces — each closed area one
  * face. The studio adds no line and moves no line. A line with an end that meets nothing is loose:
  * it cuts nothing until another line meets it. The faces are stored as the hand faces the roof

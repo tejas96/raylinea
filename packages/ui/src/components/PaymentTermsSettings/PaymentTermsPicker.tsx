@@ -6,7 +6,7 @@ import { Timeline } from '../Timeline/Timeline';
 import type { PaymentTermsPickerProps } from './PaymentTermsSettings.types';
 
 /**
- * The stage picker's body (`SCR-M01-20` m20-d, m20-h): the project's journey on one rail, each
+ * The stage picker's body: the project's journey on one rail, each
  * stage with its glyph, the pack's label and the short *when*, the tranches already due there as
  * pills — this tranche's in the accent. A stage a project may skip takes the warning node and
  * *Can be skipped*, and stays choosable. Its foot (`PaymentTermsPickerFoot`) says the rule once.

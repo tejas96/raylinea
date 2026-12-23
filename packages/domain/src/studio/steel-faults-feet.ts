@@ -34,7 +34,7 @@ import {
 import { segmentOver } from './steel-maker-segments';
 
 /**
- * Where the checker finds a part on what it must not stand on or over (`T-M05-005`): its own reading
+ * Where the checker finds a part on what it must not stand on or over: its own reading
  * of the roofs, on the shared ring maths (`roof-shape.ts`), not the maker's — so a slip in the maker's
  * test shows here.
  */

@@ -116,7 +116,7 @@ export interface ProposalEntriesAsk {
 }
 
 /**
- * The proposals list (`M06-48`, `T-M06-019`) and the Proposals page (`T-M05-001b`): the proposals
+ * The proposals list and the Proposals page: the proposals
  * of the leads the reader may see — and, on the page, each design with no proposal yet — newest
  * change first, with each chip's count over the same leads; one tenant transaction, no read per row.
  */

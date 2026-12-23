@@ -3,7 +3,7 @@ import type { MergeSide } from '../crm/merge-plan';
 import type { MergeField } from '../crm/vocabulary';
 
 /**
- * What the append-only log records (`F2-22`). The vocabulary is CLOSED to F2-22's covered-events
+ * What the append-only log records. The vocabulary is CLOSED to the covered-events
  * checklist — no analytics event is ever a value here — and it GROWS with the slice that performs
  * the act (Law 9): a module appends its own value, and its own pgEnum step, when its transition
  * lands. A readonly tuple, so contracts derives its `z.enum` and the migration mirrors the pgEnum
@@ -37,7 +37,7 @@ export const AUDIT_EVENT_TYPES = [
   'catalog.override_cleared',
   'catalog.rate_recorded',
   'catalog.release_published',
-  /** A saved cable, electrical or structure part added, changed, archived or restored (`M06-28`). */
+  /** A saved cable, electrical or structure part added, changed, archived or restored. */
   'saved_parts.part_added',
   'saved_parts.part_changed',
   'saved_parts.part_archived',
@@ -51,32 +51,32 @@ export const AUDIT_EVENT_TYPES = [
   'billing.plan_changed',
   'billing.plan_change_scheduled',
   'billing.plan_change_withdrawn',
-  /** A second lead kept on purpose despite a matching number, with its reason (`M02-12`). */
+  /** A second lead kept on purpose despite a matching number, with its reason. */
   'crm.duplicate_kept',
-  /** Two customers merged onto a survivor, with every field choice (`M02-61`). */
+  /** Two customers merged onto a survivor, with every field choice. */
   'crm.customers_merged',
-  /** A lead closed lost with its reason (`F2-22`'s Won/Lost, `M07-63`). */
+  /** A lead closed lost with its reason. */
   'crm.lead_lost',
-  /** A deal marked won — the project it starts is the subject (`F2-22`, `M07-62`). */
+  /** A deal marked won — the project it starts is the subject. */
   'projects.project_won',
-  /** A project cancelled after Won, with its reason (`F2-22`, `M13-04`). */
+  /** A project cancelled after Won, with its reason. */
   'projects.project_cancelled',
   'payments.payment_recorded',
   'payments.payment_reversed',
   'payments.tranche_waived',
   'payments.request_shared',
   'settings.collections_changed',
-  /** The company's monthly target set or cleared on the dashboard (`M13-17`). */
+  /** The company's monthly target set or cleared on the dashboard. */
   'settings.monthly_target_changed',
-  /** A proposal's audited acts (`F2-22`, `M06` §M06.4): generate, a discount with its amount, a version. */
+  /** A proposal's audited acts: generate, a discount with its amount, a version. */
   'proposals.proposal_generated',
   'proposals.discount_applied',
   'proposals.version_created',
   'proposals.proposal_shared',
   'proposals.proposal_withdrawn',
-  /** A newer accepted version put in force on the project, with who said the customer agreed (`M08-50`). */
+  /** A newer accepted version put in force on the project, with who said the customer agreed. */
   'proposals.version_put_in_force',
-  /** Every act on a customer link (`F5-31`, `F5-79`); the customer's own carry the `customer_link` actor. */
+  /** Every act on a customer link; the customer's own carry the `customer_link` actor. */
   'customer_link.minted',
   'customer_link.reminted',
   'customer_link.revoked',
@@ -88,17 +88,17 @@ export const AUDIT_EVENT_TYPES = [
 export type AuditEventType = (typeof AUDIT_EVENT_TYPES)[number];
 
 /**
- * Who acted (`F2-24`). The first two kinds are a `user_account` — the one identity table for every
+ * Who acted. The first two kinds are a `user_account` — the one identity table for every
  * human — so platform staff are simply an account holding no membership in the tenant whose log the
  * entry sits in, and the entry's own tenant says whose log that is. `customer_link` is the one actor
- * that is no account: a customer's act is attributed to the link and its contact (`F5-31`), since
- * the customer never has an identity here (`F5-01`).
+ * that is no account: a customer's act is attributed to the link and its contact, since
+ * the customer never has an identity here.
  */
 export const AUDIT_ACTOR_KINDS = ['tenant_user', 'platform_staff', 'customer_link'] as const;
 export type AuditActorKind = (typeof AUDIT_ACTOR_KINDS)[number];
 
 /**
- * The change one entry records (`F2-22`), its shape named by the event type: the presets a person
+ * The change one entry records, its shape named by the event type: the presets a person
  * held before and after a role change, what a customer merge folded in, or why a duplicate was
  * kept. An act that changes nothing beyond what its own name says carries null.
  */
@@ -108,7 +108,7 @@ export interface AuditRoleSetChange {
 }
 
 /**
- * `crm.customers_merged` (`M02-61`): the customer merged away and the side each differing field was
+ * `crm.customers_merged`: the customer merged away and the side each differing field was
  * taken from. The survivor is the entry's subject.
  */
 export interface AuditCustomerMerge {
@@ -117,7 +117,7 @@ export interface AuditCustomerMerge {
 }
 
 /**
- * `crm.duplicate_kept` (`M02-12`): why the new customer was kept beside the one its number already
+ * `crm.duplicate_kept`: why the new customer was kept beside the one its number already
  * named — the reason the person gave, and that customer. The new customer is the entry's subject.
  */
 export interface AuditDuplicateKept {
@@ -126,7 +126,7 @@ export interface AuditDuplicateKept {
 }
 
 /**
- * A proposal's money acts (`F2-22`, `M06-23`): the amount a Generate froze, a discount applied or
+ * A proposal's money acts: the amount a Generate froze, a discount applied or
  * a version created — in the company's currency, as a decimal, with the version where one exists.
  * The proposal is the entry's subject.
  */

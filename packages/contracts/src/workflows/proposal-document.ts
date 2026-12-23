@@ -3,18 +3,18 @@ import type { PageToPrint, PrintedDocument } from './invoice-document';
 import { defineWorkflow, type WorkflowResult } from './registry';
 
 /**
- * A proposal version's PDF (`M06-51`, `F5-39`, `F3-15`): made the first time someone asks for it —
+ * A proposal version's PDF: made the first time someone asks for it —
  * the rep after Generate, the customer on the link — then kept on the version and handed out again.
  * Its id is the VERSION's, so however often it is asked for, a version gets one run and one PDF.
  *
  * Three steps, as a receipt's, with two differences. The page is not HTML the api writes but the
  * web's own print page, drawn from the same parts as the preview and the customer's link, so the
- * PDF cannot differ from them (`F5-38`). And the PDF never rides the workflow: the api answers the
+ * PDF cannot differ from them. And the PDF never rides the workflow: the api answers the
  * page's address, the origins it may load from and a signed store address; the worker prints the
  * page and PUTs the bytes there; the api checks the store holds what was printed and keeps it
  * against the version. Ids and small facts only (`infra/temporal/README.md` §4).
  *
- * A render is tried twice, then the run FAILS and the operator is told (`F5-39`); the customer's
+ * A render is tried twice, then the run FAILS and the operator is told; the customer's
  * page still reads every figure. A failed run's id may start again, so the next ask prints anew.
  */
 export const proposalDocumentWorkflow = defineWorkflow({
@@ -56,6 +56,6 @@ export interface ProposalDocumentActivities {
   keepProposalDocument(
     input: ProposalDocumentStepInput & PrintedDocument,
   ): Promise<ProposalDocumentStepResult>;
-  /** Tells the operator the PDF could not be made (`F5-39`); once while the last notice is unread. */
+  /** Tells the operator the PDF could not be made; once while the last notice is unread. */
   proposalDocumentFailed(input: ProposalDocumentStepInput): Promise<void>;
 }

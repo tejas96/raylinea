@@ -16,7 +16,7 @@ import { numberFieldWords } from './number-field';
 import { SEARCH_FIELD } from './search-field';
 import { SELECT } from './select';
 
-/** Catalog settings' Rates panel (`SCR-M01-15`, `M01-48`), chosen once for both apps (Law 11). */
+/** Catalog settings' Rates panel, chosen once for both apps (Law 11). */
 export const PRICE_BOOK = {
   priceBook: /*i18n*/ { id: 'Price book' },
   version: /*i18n*/ { id: 'V{number}' },
@@ -140,7 +140,7 @@ export function priceBookProblemOf(t: Translator['t'], problem: PriceBookPublish
     case 'refused':
       return t(PRICE_BOOK.refused);
     case 'failed':
-      /* No clear answer: the attempt's own words, which never claim nothing changed (`F8-36`). */
+      /* No clear answer: the attempt's own words, which never claim nothing changed. */
       return t(
         attemptFailureMessageId({ failure: problem.failure, code: problem.code ?? undefined }) ??
           INTERNAL_ERROR,

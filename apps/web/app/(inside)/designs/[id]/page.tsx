@@ -15,7 +15,7 @@ export const viewport: Viewport = {
 };
 
 /**
- * Route entry for /designs/<id> — routing only (`SCR-M05-02`): one design's own page;
+ * Route entry for /designs/<id> — routing only: one design's own page;
  * `?from=proposals` when the Proposals page opened it, so its way back returns there.
  */
 export default async function DesignPage({

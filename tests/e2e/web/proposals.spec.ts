@@ -19,7 +19,7 @@ import { CUSTOMER, ownerWithDraft } from '../support/proposal';
 import { withoutMapService } from '../support/studio';
 
 /**
- * `/proposals` (`SCR-M06-19`, `M06-48`, `T-M05-001b`): a rep or the owner, come to find a proposal
+ * `/proposals`: a rep or the owner, come to find a proposal
  * or start one. The lead's draft is on the list by its customer's name with its standing as a word;
  * *New proposal* asks who it is for first, and closing that capture makes neither a lead nor a
  * proposal. *With 3D design* makes a design and opens its Site details, whose way back comes back

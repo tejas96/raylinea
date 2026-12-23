@@ -7,11 +7,11 @@ import { FileSubjectRegistry, type SubjectPerson } from '../file/file.public';
 import { projectScopeWhere } from './projects.scope.repository';
 
 /**
- * A project's papers and photos (`M08-30`, `M08-42`, ruling 2026-11-10), and the lead's papers read
+ * A project's papers and photos (ruling 2026-11-10), and the lead's papers read
  * through the project won from it: whoever may see the project reads them; storing one also takes
  * the grant to work its documents or its install steps. A payment's receipt photo is the money's:
- * read by whoever may see the project's money, stored once by who may record payments
- * (`M11-37`, `M11-56`). Registered with the files module on start.
+ * read by whoever may see the project's money, stored once by who may record payments.
+ * Registered with the files module on start.
  */
 @Injectable()
 export class ProjectFileSubjects implements OnModuleInit {
@@ -28,7 +28,7 @@ export class ProjectFileSubjects implements OnModuleInit {
         can(person.roles, 'projects.installation_checklist');
       if (act === 'upload' && !works) return false;
       if (!(await this.reaches(tenantId, eq(project.id, projectId), person))) return false;
-      // The installer opens a step's photo, never a paper (`M08-43`).
+      // The installer opens a step's photo, never a paper.
       if (act === 'read' && seesOnlyTheJob(projectScopeOf(person.roles))) {
         return fileId !== null && this.isStepPhoto(tenantId, projectId, fileId);
       }

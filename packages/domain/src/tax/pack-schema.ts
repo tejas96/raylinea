@@ -19,7 +19,7 @@ const platformRegistration = z
   .nullable()
   .default(null);
 
-/** `pack.tax` as a row stores it, validated whole and re-minted (`T-FCORE-017`). */
+/** `pack.tax` as a row stores it, validated whole and re-minted. */
 export const TAX_PACK_SCHEMA: z.ZodType<TaxPack, z.ZodTypeDef, unknown> = z.object({
   scheme: z.string(),
   strategy: z.enum(TAX_STRATEGIES),

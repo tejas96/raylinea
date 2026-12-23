@@ -55,7 +55,7 @@ function StepRow({
 }
 
 /**
- * Every step in one list (`M06-24`): the phone's capsule opens it, and so does a long title the
+ * Every step in one list: the phone's capsule opens it, and so does a long title the
  * capsule had to cut. A step Quick mode hides is offered quietly; opening it is the expansion.
  */
 export function ProposalStepList(props: ProposalStepListProps) {

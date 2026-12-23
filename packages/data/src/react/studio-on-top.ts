@@ -12,7 +12,7 @@ import type { SunBarState } from './use-sun-bar';
 
 /**
  * What can be open over the studio, top first: the one order the way back (the phone's back, Esc)
- * closes in and the foot is held in (`T-M05-002`). Match a corner, then the line-up sheet; the
+ * closes in and the foot is held in. Match a corner, then the line-up sheet; the
  * material picker, Roofs; the pictures; a Your picture card or a
  * file being read; Measure; the Panels step's part at the foot; a roof's sheet; the strip's calendar, the sun chart,
  * then the time strip; LiDAR; the road view; placing the stairs; the job in hand; a picked corner;
@@ -82,7 +82,7 @@ export interface StudioOpenFacts {
   readonly step: RoofStepState;
   /** Measure runs: its pill holds the foot, and the way back closes it before what lies under. */
   readonly measuring: boolean;
-  /** The Panels step's card, picker or another part of it stands open at the foot (`T-M05-004`). */
+  /** The Panels step's card, picker or another part of it stands open at the foot. */
   readonly panelsOpen: boolean;
 }
 

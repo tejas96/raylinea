@@ -11,7 +11,7 @@ interface MapPlaceLayerProps {
 
 /**
  * Tap-to-place — a touch addition, so it exists only where the directive puts it. It sits above
- * the tiles and BELOW the pin, the controls and the overlay: the overlay carries `MS1-18`'s
+ * the tiles and BELOW the pin, the controls and the overlay: the overlay carries the
  * Confirm Location, and a placement layer stacked over it made the one button that consumes the
  * pending state untappable — the tap re-placed the pin instead.
  *

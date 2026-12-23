@@ -14,7 +14,7 @@ import {
 } from './wiring-places';
 
 /**
- * The wiring follows its roofs and its picture (`T-M05-006`), as the panels do (`panels-ride.ts`): through
+ * The wiring follows its roofs and its picture, as the panels do (`panels-ride.ts`): through
  * a roof moved whole, a first true length and a switch of the picture.
  */
 

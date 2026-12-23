@@ -1,4 +1,4 @@
-/* StatusMark — label + mark, never colour alone (F7-12, docs/17 §4). The words come from
+/* StatusMark — label + mark, never colour alone. The words come from
    the caller; the glyph is the non-colour channel. Colours are the semantic -text/-bg
    partners: the -text tokens are the only semantic colours allowed to set words, and every
    warning MARK takes --warning-text because --warning itself clears no contrast floor

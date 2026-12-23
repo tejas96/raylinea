@@ -3,7 +3,7 @@ import type { SteelPlateMm } from './steel-bolt-fit';
 import { STEEL_NOTE_ORDER, type SteelCardNote, steelNoteKeyOf } from './steel-notes';
 
 /**
- * The notes of the engineer's list (`T-M05-005`, `E25`): the card's own, and those the rows, the frames'
+ * The notes of the engineer's list: the card's own, and those the rows, the frames'
  * kinds and what stands round the steel raise for an engineer; each by its own key among them.
  */
 

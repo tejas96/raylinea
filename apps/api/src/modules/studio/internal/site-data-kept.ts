@@ -16,7 +16,7 @@ import { z } from 'zod';
 import { bandsOf } from './geotiff-read';
 
 /**
- * What the api keeps of a place's height data for up to 30 days (`T-M05-002`, part g; Solar terms
+ * What the api keeps of a place's height data for up to 30 days (part g; Solar terms
  * §21.2): Google's answers as they came — the panels step reads them later with no new call — and
  * the site data read from them, so a place is read once a month whoever designs there. Every kept
  * shape names the moment it was kept; one older than 30 days is never served.

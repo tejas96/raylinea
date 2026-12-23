@@ -7,7 +7,7 @@ import { roofStepAfter } from '../../src/studio/roof-step';
 import { idle } from '../../src/studio/roof-step-state';
 
 /**
- * A PDF plan lies at our 1:100 guess (`T-M05-002d`, DONE WHEN part d): the first length typed on a
+ * A PDF plan lies at our 1:100 guess (DONE WHEN part d): the first length typed on a
  * roof made from it sizes the plan and the roofs made from it, never the picture under them.
  */
 const PLAN_ID = '01a50000-0000-7000-8000-0000000000c1';

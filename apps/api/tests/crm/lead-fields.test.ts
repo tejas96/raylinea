@@ -19,7 +19,7 @@ import {
 } from './support';
 
 /**
- * Lead edits (`M02-36`, `M02-39`, `F4-16`): each field saves alone, per-field last writer wins by
+ * Lead edits: each field saves alone, per-field last writer wins by
  * the server's apply order — never the device clock — and every applied change writes one
  * `field_change` entry with field, old, new, actor and capture time; a value sent as stored writes
  * nothing.

@@ -28,9 +28,9 @@ import {
 export type OverridePatch = Omit<CatalogOverrideWrite, 'rate'>;
 
 /**
- * The tenant's prices and overrides on platform items, on the runtime pool (`M01-37`, `M01-44`):
+ * The tenant's prices and overrides on platform items, on the runtime pool:
  * the sparse override set and cleared, and the dated rate appended — on an own SKU or on a
- * platform item's override. A retried send with its key appends nothing twice (b8, `F4-07`).
+ * platform item's override. A retried send with its key appends nothing twice.
  */
 @Injectable()
 export class CatalogPricesRepository {
@@ -168,7 +168,7 @@ export type PricedItem =
 /**
  * One dated price ON THE CALLER'S TRANSACTION — on an own SKU, or on a platform item's override,
  * made bare if it has none — with its audit entry: the single rate send and an import's matched
- * row alike (`M01-44`). The caller holds the catalog lock. Answers the entry's id.
+ * row alike. The caller holds the catalog lock. Answers the entry's id.
  */
 export async function priceItemIn(
   tx: TenantScopedDb,

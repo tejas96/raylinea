@@ -7,8 +7,8 @@ import { PROJECTS_VISIBILITY } from './projects';
 import type { RolePreset } from './roles';
 
 /**
- * Each domain's ladder, narrowest first (F2-14): leads Own ⊂ Team ⊂ All; projects Own ⊂ Team ⊂
- * Portfolio ⊂ All — F2-14 names the rungs that differ from leads, and §F2.5-M08's Team cell for
+ * Each domain's ladder, narrowest first: leads Own ⊂ Team ⊂ All; projects Own ⊂ Team ⊂
+ * Portfolio ⊂ All — the rule names the rungs that differ from leads, and the Team cell for
  * Sales Manager is the fourth; field work Own ⊂ Team ⊂ All; people and money Own ⊂ All;
  * campaigns has All alone, its one narrower cell being a read of results carried as a
  * qualifier. Widest wins INSIDE a domain and a wide scope in one domain never widens another.
@@ -23,7 +23,7 @@ export const DOMAIN_LADDERS: Readonly<Record<VisibilityDomain, readonly LadderSc
 };
 
 /**
- * The visibility rows §F2.5 fixes, by domain. `money` has no fixed row: F2-14 names the domain
+ * The visibility rows the rule fixes, by domain. `money` has no fixed row: the rule names the domain
  * and no table carries its cells, so it stays ABSENT until the payments slice appends one —
  * absent resolves to none, never to a guess.
  */
@@ -46,7 +46,7 @@ export interface ResolvedVisibility {
   /** An assigned-only preset sees what is assigned to it beside — never instead of — its rung. */
   readonly includesAssigned: boolean;
   readonly through: readonly ReachedThrough[];
-  /** The held presets whose cell IS the winning rung — "which role is doing the work" (F2-13). */
+  /** The held presets whose cell IS the winning rung — "which role is doing the work". */
   readonly grantedBy: readonly RolePreset[];
 }
 
@@ -87,10 +87,10 @@ function foldCell(
 }
 
 /**
- * Widest wins on the domain's ladder (F2-13); `assigned` is noted beside it, `none` never wins,
+ * Widest wins on the domain's ladder; `assigned` is noted beside it, `none` never wins,
  * a cell that reads through another domain is carried out whole for the caller to join, and the
  * presets whose cell is the winning rung are named in the order they were given — `visibilityIn`
- * gives them in matrix order, once each (F2-15: the answer is a function of the SET of presets).
+ * gives them in matrix order, once each (the answer is a function of the SET of presets).
  */
 export function resolveVisibility(
   held: readonly HeldCell[],

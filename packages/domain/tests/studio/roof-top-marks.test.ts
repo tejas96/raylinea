@@ -8,7 +8,7 @@ import { box, designOf, FACTS, kindOf, p, SHED, stairOn, TERRACE } from './roof-
 import { saidOf } from './roof-step-support';
 
 /**
- * What the top view marks on each roof (`T-M05-002`, part e): a solid side where it has a wall and
+ * What the top view marks on each roof: a solid side where it has a wall and
  * a dashed one where it has none, split exactly; "+3 m" on a roof that stands
  * on another; and an arrow down each sloped face.
  */

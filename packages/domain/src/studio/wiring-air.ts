@@ -2,7 +2,7 @@ import type { HeightStep } from '../format/wiring-facts';
 import { WIRING_AIR_LEAST_C, WIRING_AIR_MOST_C, type WiringAir } from './wiring';
 
 /**
- * The coldest dawn and the hottest day the strings are cut for (`T-M05-006`), from the weather stations
+ * The coldest dawn and the hottest day the strings are cut for, from the weather stations
  * near the site. Air is colder higher up, so a station's record is carried to the site's height, and
  * always to the careful side: a site above its station is colder, one below it is only hotter.
  */
