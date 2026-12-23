@@ -13,8 +13,9 @@
  *
  * The Structure step's steel maker lives here too (`T-M05-005`): from the rows to every bar, foot and
  * bolt, the cut plan, the weight on each foot and the checker — run by the studio's Web Worker. So do
- * the walkways it offers and the panels each brings in reach (`walkOffersOf`); the lanes a walkway keeps
- * to are on the index, where one drawn by hand snaps to them.
+ * the walkways it offers and the panels each brings in reach (`walkOffersOf`); the page counts those in
+ * reach again as each is ticked (`walksReachOf`). The lanes a walkway keeps to are on the index, where
+ * one drawn by hand snaps to them.
  *
  * So does the Wiring step's maker (`T-M05-006`): the strings of a roof on any number of inverters, where
  * those stand, and the ways of the cables. What a hand does to a string and what is wrong with one are on
@@ -317,5 +318,6 @@ export { type UtmPoint, type UtmZone, utmOf, utmZoneOfEpsg } from './studio/site
 export { type JoinDrop, joinDropOf } from './studio/steel-cuts-hand';
 export * from './studio/steel-kernel';
 export * from './studio/steel-maker-kernel';
-export { walkOffersOf } from './studio/steel-walks-offers';
+export { walkOffersOf, walksReachOf } from './studio/steel-walks-offers';
+export { walkFloorsOf } from './studio/steel-walks-reach';
 export * from './studio/wiring-kernel';

@@ -137,7 +137,7 @@ export interface RoofSheetRows {
     /** A wall's thickness; `null` for a railing, which stands its own few centimetres. */
     readonly thickness: RoofNumberShown | null;
     readonly measured: LengthsMeasured;
-    /** Higher than a parapet usually stands: check it on site, whoever set it. */
+    /** Its height waits for a person: only the studio's guess, tall or with panels behind it. */
     readonly waits: boolean;
   } | null;
   /** What it crosses now: lit on the model with a tag, each marked to check. */
@@ -194,7 +194,7 @@ export interface SideSheetRows {
   readonly slope: RoofNumberShown | null;
   readonly eave: RoofNumberShown | null;
   readonly role: SideRole | null;
-  /** Its parapet height waits for a person: above what is checked on site. */
+  /** Its parapet height waits for a person: only the studio's guess, tall or with panels behind it. */
   readonly heightWaits: boolean;
   /** Something on the side waits for a person: its height, or a low side against a wall. */
   readonly waits: boolean;

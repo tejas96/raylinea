@@ -112,7 +112,7 @@ function keyOf(note: SteelMakerSaid): string {
     case 'no_size':
     case 'size_from':
       return `${note.kind}:${note.part}`;
-    case 'back_own':
+    case 'joined_own':
       return `${note.kind}:${note.what}`;
     case 'crosses':
       return `${note.kind}:${note.edge}`;

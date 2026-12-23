@@ -3,12 +3,13 @@ import type { SteelAskView, SteelRoofMoves } from '@raylinea/data/react';
 import {
   type MeasurementSystem,
   STEEL_PANEL_FRAME_MM,
+  STEEL_PANEL_FRAME_SOLD_MM,
   STEEL_PANEL_FRAME_START_MM,
 } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { numberFieldWords } from '@raylinea/i18n';
 import { useTranslate } from '@raylinea/i18n/react';
-import { Chip, NumberField, ShellGlyph, Switch } from '@raylinea/ui';
+import { Chip, NumberField, ShellGlyph, Switch, useFormat } from '@raylinea/ui';
 import { useState } from 'react';
 import { StudioSteelAskNumber } from './StudioSteelAskNumber';
 
@@ -33,6 +34,17 @@ export function namedOf(words: Words) {
     slideIt: words.slideIt(name),
     marks: words.steel.marks,
   });
+}
+
+/** A value outside what is usual, under its slider: it stands, and is checked on site. */
+export function Unusual({ when, words }: { when: boolean; words: Words }) {
+  if (!when) return null;
+  return (
+    <p className="hg-steel-ask-warn" role="status">
+      <ShellGlyph name="alert-triangle" size="sm" tone="current" />
+      {words.steel.roofs.sheets.unusual}
+    </p>
+  );
 }
 
 /** A slab's own numbers: its thickness and what is in it, the tiles and screed, a coba. */
@@ -78,6 +90,7 @@ export function Layers({ ask, moves, words }: AskFacts) {
         digits={0}
         onSet={(value) => moves.answer({ slabMm: { value, ...person } })}
       />
+      <Unusual when={ask.unusual.slab} words={words} />
       <Switch
         label={said.slabHas}
         checked={floor?.slabHas !== undefined}
@@ -114,14 +127,22 @@ export function Beams({ ask, moves, words, units }: AskFacts) {
         mark={ask.starts.beamsM}
         onSet={moves.beams}
       />
+      <Unusual when={ask.unusual.beams} words={words} />
       <p className="hg-steel-ask-quiet">{said.beamsLook}</p>
     </>
   );
 }
 
-/** The panel's frame height from its datasheet: its end clamps and their bolts follow it. */
+/**
+ * The panel's frame height from its datasheet, and under it, as the slider moves, what it makes of the
+ * steel: the end clamp's height and its bolt.
+ */
 export function FrameHeight({ ask, moves, words }: AskFacts) {
   const said = words.steel.roofs.sheets;
+  const format = useFormat();
+  const [held, setHeld] = useState<number | null>(null);
+  const now = held ?? ask.frameMm ?? STEEL_PANEL_FRAME_START_MM;
+  const mm = (value: number) => format.withUnit(value, 'mm');
   return (
     <>
       <StudioSteelAskNumber
@@ -132,8 +153,16 @@ export function FrameHeight({ ask, moves, words }: AskFacts) {
         step={1}
         unit="mm"
         digits={0}
+        ticks={STEEL_PANEL_FRAME_SOLD_MM.map((value) => ({ value }))}
+        onLive={setHeld}
         onSet={moves.frameMm}
       />
+      {ask.clampBolts === null ? null : (
+        <p className="hg-steel-ask-made">
+          {said.frameClamp(mm(now), ask.clampBolts(now).map(mm).join(', '))}
+        </p>
+      )}
+      <Unusual when={ask.unusual.frame} words={words} />
       <p className="hg-steel-ask-quiet">{said.frameWhere}</p>
     </>
   );

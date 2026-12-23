@@ -23,18 +23,21 @@ export interface RoofFacts extends RoofMarketFacts {
   readonly storeyHeightM: number;
   /** Panels keep this far from a wall that stands on the roof: a stair room's, an upper floor's. */
   readonly wallGapM: number;
+  /** A wall at the edge this high stops a fall. */
+  readonly fallWallM: number;
 }
 
-/** The roof facts of a market's formats: its pack's roof values, its storey and its wall gap. */
+/** The roof facts of a market's formats: its pack's roof values, its storey, its wall gap and the wall that stops a fall. */
 export function roofFactsOf(formats: {
   readonly roof: RoofMarketFacts;
   readonly storeyHeightM: number;
-  readonly panels: { readonly wallGapM: number };
+  readonly panels: { readonly wallGapM: number; readonly fallWallM: number };
 }): RoofFacts {
   return {
     ...formats.roof,
     storeyHeightM: formats.storeyHeightM,
     wallGapM: formats.panels.wallGapM,
+    fallWallM: formats.panels.fallWallM,
   };
 }
 

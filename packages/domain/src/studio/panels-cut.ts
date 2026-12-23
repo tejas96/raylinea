@@ -173,10 +173,7 @@ export function panelsTakenOut(
   const rows = [...cut.rows, ...more];
   if (rows.length > PANEL_ROWS_MAX) return null;
   const taken = wiringSplit({ ...document, panels: { ...panels, rows } }, cut.cuts, rules);
-  return cut.cuts.reduce<StudioDocument | null>(
-    (at, { parent, pieces }) => (at === null ? null : steelSplit(at, parent, pieces)),
-    taken,
-  );
+  return steelSplit(document, taken, cut.cuts);
 }
 
 /** The rows that stay once *Take out* took its panels, before anyone said yes to it. */

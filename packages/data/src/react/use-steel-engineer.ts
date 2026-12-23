@@ -22,7 +22,6 @@ import type {
   EngineerPlace,
   EngineerScreen,
 } from './steel-follow-view';
-import { rowNameOf } from './steel-rows-of';
 import { walkNumberOf } from './steel-walks-shown';
 import type { WalkCounted } from './steel-walks-view';
 import type { SiteWeatherRead } from './use-site-weather';
@@ -129,12 +128,8 @@ function faultsOf(answer: SteelAnswer | null): readonly EngineerFault[] {
   if (answer === null) return [];
   return answer.faults.flatMap((fault): EngineerFault[] => {
     if (!('row' in fault) || fault.kind === 'low_edge') return [];
-    const leg =
-      fault.kind === 'foot' || fault.kind === 'end_hang' || fault.kind === 'anchor_edge'
-        ? fault.line + 1
-        : null;
     const rows = answer.made.rows[fault.row]?.rows ?? [];
-    return [{ fault, row: rowNameOf(fault.row), leg, rows }];
+    return [{ fault, rows }];
   });
 }
 

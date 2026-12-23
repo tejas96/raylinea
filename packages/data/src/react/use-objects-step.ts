@@ -26,12 +26,12 @@ import { foundMoves } from './objects-found-moves';
 import { handMoves, useHeldNow } from './objects-hand-moves';
 import { kindsMoves } from './objects-kinds-moves';
 import { objectGuidesOf, objectLengthsOf } from './objects-lengths';
+import { noteOf } from './objects-note-of';
 import {
   type DragSpot,
   type FoundRead,
   type HeldNumber,
   type HoverSpot,
-  noteOf,
   offeredOf,
   pickedOf,
 } from './objects-screen-of';
@@ -216,9 +216,9 @@ export function useObjectsStep(input: ObjectsInput): {
     () =>
       noteOf({
         ...{ state, offered, found, picked, checkTotal },
-        ...{ full: full || input.designFull, bumpKey: bump?.key ?? null, atCap },
+        ...{ full: full || input.designFull, bumpKey: bump?.key ?? null, atCap, placed: objects },
       }),
-    [state, offered, found, full, input.designFull, picked, checkTotal, bump, atCap],
+    [state, offered, found, full, input.designFull, picked, checkTotal, bump, atCap, objects],
   );
   const reads = { ...input, shown, pickedId: picked?.id ?? null };
   const { kinds, shadeCuts: cuts, sunShare } = useObjectsReads(state, document, scene, reads);

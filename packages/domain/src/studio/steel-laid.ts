@@ -184,15 +184,16 @@ export const laidInStep = (stored: SteelLaid, now: SteelLaidNow): boolean =>
 /**
  * The sum a row keeps after a change on this page took its panels from `was` to `now` (`was`: its
  * sum before the change, which it was in step with or followed here). `null`: the sum stands — it
- * was out of step another way before, or the change left it as it was.
+ * was out of step another way before, or the change left it as it was. `was` is `null` for
+ * a row that takes its first hand's change with this one: it had none to lose before.
  */
 export function laidFollowed(
   stored: SteelLaid,
-  was: SteelLaidNow,
+  was: SteelLaidNow | null,
   now: SteelLaidNow,
 ): SteelLaid | null {
-  const before = laidRead(stored, was);
-  if (before !== 'same' && before !== 'here') return null;
+  const before = laidRead(stored, was ?? now);
+  if (before === 'new' || before === 'other' || (before === 'away' && was !== null)) return null;
   // In step again: the plain sum, as if nothing had changed.
   if (laidRead(stored, now) === 'same') return stored === now ? null : now;
   const first = halfOf(stored);

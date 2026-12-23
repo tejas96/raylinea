@@ -90,8 +90,8 @@ export const SAID_LINE = {
     id: '{tiers, plural, one {the purlins you placed were for {was} tiers; the row now has # tier} other {the purlins you placed were for {was} tiers; the row now has # tiers}}',
   },
   joinOff: /*i18n*/ { id: 'a joint you placed was too near a bar’s end' },
-  backFrame: /*i18n*/ { id: 'the back row has a frame of its own' },
-  backHand: /*i18n*/ { id: 'the back row has changes of its own' },
+  joinedFrame: /*i18n*/ { id: 'a row joined to it has a frame of its own' },
+  joinedHand: /*i18n*/ { id: 'a row joined to it has changes of its own' },
   carryShort: /*i18n*/ { id: 'people carry up {m} at most, less than the shortest piece' },
   roofer: /*i18n*/ { id: 'rails on posts through the cover' },
   fewSupports: /*i18n*/ {
@@ -212,8 +212,8 @@ function plainLine(t: T, say: SteelMakerSaid, m: string): TranslatedText {
       return t(SAID_LINE.purlinsOld, { was: say.was, tiers: say.tiers });
     case 'join_off':
       return t(SAID_LINE.joinOff);
-    case 'back_own':
-      return t(say.what === 'frame' ? SAID_LINE.backFrame : SAID_LINE.backHand);
+    case 'joined_own':
+      return t(say.what === 'frame' ? SAID_LINE.joinedFrame : SAID_LINE.joinedHand);
     case 'carry_short':
       return t(SAID_LINE.carryShort, { m });
     case 'roofer':

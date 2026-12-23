@@ -99,3 +99,15 @@
     transform: translateY(var(--sp-1));
   }
 }
+
+/* What the finder never sees, in a row of its own under what it found: the words, then the button. */
+.hg-objects-flat {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-2);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--text-secondary);
+}

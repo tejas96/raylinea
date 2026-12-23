@@ -95,6 +95,8 @@ const ASK = {
   clampTo: /*i18n*/ { id: 'To' },
   clampWhere: /*i18n*/ { id: 'From the panel’s corner, as its manual gives it.' },
   frame: /*i18n*/ { id: 'Frame height' },
+  frameClamp: /*i18n*/ { id: 'End clamp {clamp}, bolt {bolt}' },
+  unusual: /*i18n*/ { id: 'Unusual here. Check it on site.' },
   frameWhere: /*i18n*/ {
     id: 'From the panel’s datasheet: its end clamps and their bolts follow it.',
   },
@@ -171,6 +173,9 @@ export function studioSteelSheetsWords(t: T) {
     clampWhere: t(ASK.clampWhere),
     frame: t(ASK.frame),
     frameWhere: t(ASK.frameWhere),
+    /** What a frame height makes of the steel: "End clamp 40 mm, bolt 70 mm". */
+    frameClamp: (clamp: string, bolt: string) => t(ASK.frameClamp, { clamp, bolt }),
+    unusual: t(ASK.unusual),
     lab: t(ASK.lab),
     labWhy: t(ASK.labWhy),
     tilesHold: t(ASK.tilesHold),

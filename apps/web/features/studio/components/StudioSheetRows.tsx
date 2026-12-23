@@ -131,6 +131,7 @@ function ParapetRows({ facts, parapet }: { facts: SheetFacts; parapet: ParapetRo
             shown={parapet.height}
             label={words.rowNumber('parapet_height')}
             waits={parapet.waits}
+            asksRight={parapet.waits}
           />
           {parapet.thickness === null ? null : (
             <NumberRow

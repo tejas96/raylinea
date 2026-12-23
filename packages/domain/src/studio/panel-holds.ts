@@ -2,7 +2,7 @@ import type { PanelMarketFacts } from '../format/panel-facts';
 import type { Roof } from './document';
 import type { GroundPoint } from './ground';
 import type { KnownHold, RowDraft } from './panel-layout';
-import { panelSizeOf, panelsInRows } from './panel-rows';
+import { panelSizeOf, panelsInRows, panelsLongOf } from './panel-rows';
 import type { PanelHold, PanelKind } from './panels';
 import { roofMaterialNow } from './roof-levels';
 import { isRoofMaterial, type RoofMaterial, type RoofMounting } from './roof-material';
@@ -112,38 +112,91 @@ export interface TallFacts {
 const STEP_M = 0.02;
 const RADIANS = Math.PI / 180;
 
-const kindOf = (row: RowDraft, kinds: readonly PanelKind[]) =>
-  kinds.find(({ id }) => id === row.kind)?.spec ?? null;
+/**
+ * How far off two rows that meet may stand: places are saved to the centimetre, and a gap set by hand
+ * leaves each row's middle where it was.
+ */
+const MEET_M = 0.05;
+
+/** A row's panels from its middle: how far they reach along it, and up their tilt; `null` for a panel gone. */
+function reachOf({ kind, way, across, up, gap }: RowDraft, kinds: readonly PanelKind[]) {
+  const spec = kinds.find(({ id }) => id === kind)?.spec;
+  const size = spec === undefined ? null : panelSizeOf(spec, way);
+  if (size === null) return null;
+  return {
+    alongM: panelsLongOf(across, size.alongM, gap.metres) / 2,
+    upM: panelsLongOf(up, size.upM, gap.metres) / 2,
+  };
+}
+
+/** A row as the one behind: its reach, and the way it looks and tilts, worked out once for every front. */
+function backOf(row: RowDraft, kinds: readonly PanelKind[]) {
+  const reach = reachOf(row, kinds);
+  if (reach === null) return null;
+  const turn = row.turnDeg * RADIANS;
+  return {
+    ...reach,
+    row,
+    sin: Math.sin(turn),
+    cos: Math.cos(turn),
+    tilt: row.tilt.degrees * RADIANS,
+  };
+}
 
 /**
- * The row a row stands behind in one table: a table of two ways is saved as two rows on one plane, and
- * the one behind starts where the first ends. `undefined` for a row that leads its table, or stands alone.
+ * How far a row runs beside the one it stands behind, both on one plane with a panel gap between them;
+ * 0 where it does not stand behind it so.
  */
-export function tableFrontOf<Row extends RowDraft>(
+function besideOf(
+  { row, alongM, upM, sin, cos, tilt }: NonNullable<ReturnType<typeof backOf>>,
+  each: RowDraft,
+  kinds: readonly PanelKind[],
+): number {
+  if (each.on !== row.on || each.way === row.way) return 0;
+  if (Math.abs(each.turnDeg - row.turnDeg) > 0.1 || each.tilt.degrees !== row.tilt.degrees)
+    return 0;
+  const front = reachOf(each, kinds);
+  if (front === null) return 0;
+  const east = each.at.east - row.at.east;
+  const north = each.at.north - row.at.north;
+  const besideM = alongM + front.alongM - Math.abs(east * cos - north * sin);
+  if (besideM <= 0) return 0;
+  // Seen from above, the space from the front row's high edge to this one's low edge.
+  const clearM = east * sin + north * cos - (upM + front.upM) * Math.cos(tilt);
+  if (clearM < -MEET_M || clearM > each.gap.metres + MEET_M) return 0;
+  const planeM = each.low.metres + 2 * front.upM * Math.sin(tilt) + clearM * Math.tan(tilt);
+  return Math.abs(row.low.metres - planeM) < STEP_M ? besideM : 0;
+}
+
+/** A row in front of another in one table, and how far the two run beside each other. */
+export interface TableFront<Row> {
+  readonly row: Row;
+  readonly besideM: number;
+}
+
+/**
+ * The rows a row stands behind in one table: a table of two ways is saved as rows on one plane, and the
+ * one behind starts where the first ends, a panel gap on. Behind two, as where a table's front was split
+ * in two, the one it runs beside the most comes first. None for a row that leads its table, stands
+ * alone, or lies on its roof: such rows are laid at one height, each on rails of its own.
+ */
+export function tableFrontsOf<Row extends RowDraft>(
   row: RowDraft,
   { kinds, among }: Pick<TallFacts, 'kinds'> & { readonly among: readonly Row[] },
-): Row | undefined {
-  const low = row.low.metres;
-  const slant = Math.sin(row.tilt.degrees * RADIANS);
-  return among.find((each) => {
-    if (each === row || each.on !== row.on || each.way === row.way) return false;
-    if (Math.abs(each.turnDeg - row.turnDeg) > 0.1 || each.tilt.degrees !== row.tilt.degrees)
-      return false;
-    const spec = kindOf(each, kinds);
-    const size = spec === null ? null : panelSizeOf(spec, each.way);
-    if (size === null) return false;
-    const deepM = size.upM + each.gap.metres;
-    const apart = Math.hypot(each.at.east - row.at.east, each.at.north - row.at.north);
-    return (
-      Math.abs(low - each.low.metres - deepM * slant) < STEP_M &&
-      apart < Math.max(deepM, row.across * size.alongM)
-    );
-  });
+): TableFront<Row>[] {
+  const back = row.hold === 'flat_on' ? null : backOf(row, kinds);
+  if (back === null) return [];
+  const fronts: TableFront<Row>[] = [];
+  for (const each of among) {
+    const besideM = besideOf(back, each, kinds);
+    if (besideM > 0) fronts.push({ row: each, besideM });
+  }
+  return fronts.sort((p, q) => q.besideM - p.besideM);
 }
 
 /** The low edge of the table a row stands in: the front row's, for the row behind it. */
 const tableLowM = (row: RowDraft, tall: TallFacts): number =>
-  tableFrontOf(row, tall)?.low.metres ?? row.low.metres;
+  tableFrontsOf(row, tall)[0]?.row.low.metres ?? row.low.metres;
 
 /** The holds that stand a row on legs of its own. */
 const STANDING: readonly KnownHold[] = ['blocks', 'bolted', 'weights'];

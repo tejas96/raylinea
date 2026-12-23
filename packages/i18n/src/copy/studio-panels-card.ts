@@ -27,7 +27,9 @@ const CARD = {
   placing: /*i18n*/ { id: 'Placing panels…' },
   how: /*i18n*/ { id: 'How the rows lie' },
   mostEnergy: /*i18n*/ { id: 'Most energy' },
-  countOf: /*i18n*/ { id: '{count} of {fits}' },
+  countOf: /*i18n*/ {
+    id: '{count, plural, one {{shown} panel, room for {fits}} other {{shown} panels, room for {fits}}}',
+  },
   kwhYear: /*i18n*/ { id: '{kwh}\u00a0kWh a year' },
   kwh: /*i18n*/ { id: '{kwh}\u00a0kWh' },
   holdsHow: /*i18n*/ { id: 'How the roof holds them' },
@@ -174,8 +176,8 @@ export function studioPanelsCardWords(
       return t(short ? words.short : words.long);
     },
     mostEnergy: t(CARD.mostEnergy),
-    /** "12 of 39", its count where the figure's slot falls. */
-    countOf: (fits: string) => t(CARD.countOf, { count: FIGURE_SLOT, fits }),
+    /** "12 panels, room for 39", its count where the figure's slot falls. */
+    countOf: (count: number, fits: string) => t(CARD.countOf, { count, shown: FIGURE_SLOT, fits }),
     energy: (kwh: string, short: boolean) => t(short ? CARD.kwh : CARD.kwhYear, { kwh }),
     holdsHow: t(CARD.holdsHow),
     hold: (hold: KnownHold) => panelHoldWord(t, hold),

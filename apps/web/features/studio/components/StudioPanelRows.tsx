@@ -1,5 +1,6 @@
 'use client';
 import type { PanelRowShown } from '@raylinea/data/react';
+import { PANEL_THICK_M } from '@raylinea/domain/studio-kernel';
 import { useThree } from '@react-three/fiber';
 import { memo, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import type { BufferGeometry, InstancedMesh, Material, Matrix4 } from 'three';
@@ -12,8 +13,7 @@ import { slabGeometryOf } from './panel-slabs';
  * legs left out where no eye sees them, and on a very big site each run of panels as one slab.
  */
 
-/** A panel's frame, and how high a flat one lies over the picture, in metres. */
-const THICK_M = 0.035;
+/** How high a flat panel lies over the picture, in metres. */
 const FLAT_M = 0.045;
 /** An offered panel is its face alone: thin, never of no thickness, which has no right way up. */
 const THIN_M = 0.001;
@@ -179,8 +179,12 @@ function Each({
     const flatM = flat ? FLAT_M : null;
     const overM = flat ? FLAT_M + OFFER_OVER_M : null;
     return {
-      placed: panelMatricesOf(flat ? real.filter((row) => !isCut(row)) : real, THICK_M, flatM),
-      blocked: flat ? panelMatricesOf(real.filter(isCut), THICK_M, flatM) : [],
+      placed: panelMatricesOf(
+        flat ? real.filter((row) => !isCut(row)) : real,
+        PANEL_THICK_M,
+        flatM,
+      ),
+      blocked: flat ? panelMatricesOf(real.filter(isCut), PANEL_THICK_M, flatM) : [],
       offered: panelMatricesOf(lookedAs(rows, 'offer'), THIN_M, overM),
       frames: legs ? frameMatricesOf(legged) : [],
       feet: legs ? footMatricesOf(legged) : [],

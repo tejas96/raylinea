@@ -73,8 +73,9 @@ function unspaced(hand: Written): Written {
 /**
  * A row's hand with every leg line written down (`lines`, the maker's, metres along the row): each
  * with an id from the row's own counter, and its spacing and ends gone, since the lines now say
- * where every leg stands. A hand that wrote them before keeps its own. `null` past the ids or the
- * most lines a row holds.
+ * where every leg stands. A hand that wrote them before keeps its own. A leg under a row behind that
+ * starts before the leading row stands at that one's first panel edge: a saved line starts at 0. `null`
+ * past the ids or the most lines a row holds.
  */
 export function handWithLines(
   hand: SteelHand | undefined,
@@ -88,7 +89,7 @@ export function handWithLines(
   for (const at of lines) {
     const id = give();
     if (id === null) return null;
-    written.push({ id, at: toMm(at) });
+    written.push({ id, at: Math.max(0, toMm(at)) });
   }
   const last = written[written.length - 1]?.id;
   const kept = { ...(hand ?? { was }), was: hand?.was ?? was, lines: written };

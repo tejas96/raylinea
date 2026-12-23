@@ -64,7 +64,7 @@ export interface RoofNumberSpec {
 /** A mansard's or a gambrel's lower slope is steep: its slider's track. */
 export const LOWER_SLOPE_SLIDE = { min: 30, max: 80, step: 1 } as const;
 
-/** A parapet above this keeps its amber dot, whoever set it: check it on site. */
+/** A guessed parapet above this keeps its amber dot until a person says its height. */
 export const PARAPET_CHECK_ABOVE_M = 1.5;
 
 export const ROOF_NUMBER_SPECS: Record<RoofNumber, RoofNumberSpec> = {

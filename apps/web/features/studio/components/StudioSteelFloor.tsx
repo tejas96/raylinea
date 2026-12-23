@@ -6,7 +6,7 @@ import { Button, Chip, SegmentedControl, Switch } from '@raylinea/ui';
 import { Fragment, type Ref } from 'react';
 import { fallHeld } from '../hooks/steel-fall-held';
 import { StudioSteelAskNumber } from './StudioSteelAskNumber';
-import { namedOf, person } from './StudioSteelAskParts';
+import { namedOf, person, Unusual } from './StudioSteelAskParts';
 import { Purlins, Rafters, Ribs } from './StudioSteelAskSheet';
 import { StudioSteelPartFoot } from './StudioSteelPartFoot';
 import { SteelTapButton } from './StudioSteelTaps';
@@ -193,6 +193,7 @@ function SlabRows({ floor, moves, words }: FloorFacts) {
         digits={0}
         onSet={(value) => moves.floorSaid({ slabMm: { value, ...person } })}
       />
+      <Unusual when={floor.unusual.slab} words={words} />
       <Switch
         label={said.slabHas}
         checked={now?.slabHas !== undefined}

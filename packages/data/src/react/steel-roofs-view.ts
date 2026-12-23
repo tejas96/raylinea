@@ -17,6 +17,7 @@ import type {
   SteelFloor,
   SteelFrameSheet,
   SteelMakerFrame,
+  SteelUnusual,
 } from '@raylinea/domain';
 import type { SteelTapView } from './steel-taps-view';
 import type { MakerTyped } from './use-steel-makers';
@@ -58,6 +59,13 @@ export interface SteelAskView {
   readonly clamp: { readonly fromMm: number | null; readonly toMm: number | null };
   /** The panel's frame height from its datasheet, mm; `null`: not said. */
   readonly frameMm: number | null;
+  /**
+   * How long the end clamps' bolts are at a frame height, mm, each length once: the steel shown now,
+   * by the maker's own rule; `null` where no end clamp holds these rows.
+   */
+  readonly clampBolts: ((frameMm: number) => readonly number[]) | null;
+  /** The values said that lie outside what is usual: each stands, with a line to check it on site. */
+  readonly unusual: SteelUnusual;
   /** No steel stands on this roof until it is answered. */
   readonly blocks: boolean;
   /**
@@ -79,6 +87,7 @@ export interface SteelFloorView {
   /** What the floor asks of this roof, by what it is made of: a slab's facts, a sheet's, rafters. */
   readonly asks: readonly FloorAsk[];
   readonly floor: SteelFloor | null;
+  readonly unusual: SteelUnusual;
   /** A fall a person sets starts at 1 in this. */
   readonly fallStart: number;
   readonly starts: SteelAskStarts;

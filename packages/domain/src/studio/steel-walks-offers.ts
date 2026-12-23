@@ -5,6 +5,7 @@ import {
   type WalkOffer,
   type WalkOfferGroup,
   type WalkOffers,
+  type WalksReach,
   walkOfferGroupOf,
   walkOffersLookOf,
 } from './steel-walks-asked';
@@ -244,22 +245,20 @@ export function walkOffersOf(ask: WalkAsk): WalkOffers {
   const room = walksRoomOf(ask.walks);
   const kept = new Set(ranked.slice(0, room));
   const offers = found.filter((offer) => kept.has(offer));
-  const reach = (with_: readonly WalkOffer[]) =>
-    panelsInReach(
-      walkReachOf(
-        ask.site,
-        [...ask.walks.map(walkStandOf), ...with_.map((one) => walkStandOf(one.draft))],
-        ask.reachM,
-        floors,
-      ),
-    );
-  const first = offers.find((one) => one.why !== 'way_in');
   return {
     offers,
     out: outOf(ranked.slice(room)),
     look: walkOffersLookOf(ask.site),
-    panels: ask.site.rows.reduce((sum, row) => sum + row.panels.length, 0),
-    inFirst: reach(first === undefined ? [] : [first]),
-    inAll: reach(offers),
   };
+}
+
+/** What the walkways given bring in reach; `floors`: the site's, worked out once for every count. */
+export function walksReachOf(
+  site: WalkSite,
+  walks: readonly Pick<SteelWalk, 'on' | 'line' | 'widthM'>[],
+  reachM: number,
+  floors: WalkFloors,
+): WalksReach {
+  const rows = walkReachOf(site, walks.map(walkStandOf), reachM, floors);
+  return { panels: rows.reduce((sum, row) => sum + row.panels, 0), inReach: panelsInReach(rows) };
 }

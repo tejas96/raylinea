@@ -87,22 +87,31 @@ export interface ClampHold {
 }
 
 /**
- * The clamps of a band: their bolt, a person's else its frame's — the frame's as long as the panel's
- * frame height and `pastMm` (the clamp's top and the nut) take, where the band's panel names its
- * height — through a closed tube, `topBolt`'s.
+ * A clamp's bolt: a person's as they set it, else the frame's as long as the panel's frame height and
+ * `pastMm` (the clamp's top and the nut) take, where the panel names its height; through a closed tube,
+ * `topBolt`'s.
  */
+export function clampBoltOf(
+  ask: Pick<SteelRowAsk, 'frame' | 'hand'>,
+  { frameMm, pastMm }: { readonly frameMm: number | null; readonly pastMm: number },
+  on?: { readonly size: SteelSize; readonly joints: SteelJointFacts },
+): SteelBolt {
+  const given = boltFor(ask.frame, ask.hand, 'clamp');
+  const own = given === ask.frame.bolts.clamp && frameMm !== null;
+  const sized = own ? { ...given, long: boltOnSaleMm(frameMm + pastMm) } : given;
+  return topBolt(sized, on, sized.n);
+}
+
+/** The clamps of a band: their bolt (`clampBoltOf`), and the height of the frame they hold. */
 export function clampOn(
   pieces: SteelPieces,
   ask: Pick<SteelRowAsk, 'frame' | 'hand'>,
   band: { readonly frame: Pick<SteelBand, 'frameMm'> | null; readonly pastMm: number },
   on?: { readonly size: SteelSize; readonly joints: SteelJointFacts },
 ): ClampHold {
-  const given = boltFor(ask.frame, ask.hand, 'clamp');
   const frameMm = band.frame?.frameMm ?? null;
-  // A person's bolt stands as they set it; the frame's own is cut to the panel's frame.
-  const own = given === ask.frame.bolts.clamp && frameMm !== null;
-  const sized = own ? { ...given, long: boltOnSaleMm(frameMm + band.pastMm) } : given;
-  return { bolt: pieces.boltKey(topBolt(sized, on, sized.n)), frameMm };
+  const bolt = clampBoltOf(ask, { frameMm, pastMm: band.pastMm }, on);
+  return { bolt: pieces.boltKey(bolt), frameMm };
 }
 
 /**

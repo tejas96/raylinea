@@ -1,6 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { SteelCardNote } from '@raylinea/domain';
 import type { Translator } from '../runtime';
+import { markedLine } from './studio-steel-checked';
 import { type NoteFigures, saidLine } from './studio-steel-said';
 import { saidWhy } from './studio-steel-said-why';
 
@@ -44,9 +45,8 @@ const NOTE = {
   storms: /*i18n*/ { id: 'Cyclones passed near here: feet start tied to the slab' },
   windTied: /*i18n*/ { id: 'The code wind here is {wind}: feet start tied to the slab' },
   tiedWhy: /*i18n*/ { id: 'A start from the facts. Plain blocks are one tap away.' },
-  marked: /*i18n*/ {
-    id: '{count, plural, one {The checker marked # place on the steel} other {The checker marked # places on the steel}}',
-  },
+  /** The worst place the checker marked, and how many more. */
+  markedMore: /*i18n*/ { id: '{line}, and {count, plural, one {# more} other {# more}}' },
   markedWhy: /*i18n*/ { id: 'For the engineer names each one, orange on the steel.' },
   title: /*i18n*/ { id: '{count, plural, one {# note} other {# notes}}' },
   more: /*i18n*/ { id: '{count, plural, one {# more note} other {# more notes}}' },
@@ -89,8 +89,10 @@ function noteLine(t: T, note: SteelCardNote, figures: NoteFigures): TranslatedTe
       return t(NOTE.coat);
     case 'cyclones':
       return note.why.kind === 'storms' ? t(NOTE.storms) : t(NOTE.windTied, { wind: figure });
-    case 'marked':
-      return t(NOTE.marked, { count: note.count });
+    case 'marked': {
+      const line = markedLine(t, note.worst, { m: figures.m ?? '' });
+      return note.more === 0 ? line : t(NOTE.markedMore, { line, count: note.more });
+    }
     default:
       return saidLine(t, note, figures);
   }
@@ -117,7 +119,8 @@ export function studioSteelNotesWords(t: T) {
     /**
      * "64 blocks put 7,373 kg on the roof": `figures` are the note's figures already in the reader's
      * format — `figure`, the blocks' kilos together, the code wind of a cyclone note, or the height a tall frame
-     * stands over; a line of the maker's by the names its words read (`m`, `mm`, `most`).
+     * stands over; a line of the maker's by the names its words read (`m`, `mm`, `most`);
+     * the length of the checker's worst mark (`m`).
      */
     noteLine: (note: SteelCardNote, figures: NoteFigures) => noteLine(t, note, figures),
     noteWhy: (note: SteelCardNote) =>

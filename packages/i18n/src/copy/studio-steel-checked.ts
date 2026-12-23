@@ -1,5 +1,10 @@
 import type { TranslatedText } from '@raylinea/contracts';
-import { STEEL_CLASH_SAID, type SteelFault } from '@raylinea/domain';
+import {
+  STEEL_CLASH_SAID,
+  type SteelListedFault,
+  type SteelRowFault,
+  steelFaultLegOf,
+} from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import { FEET_THING } from './studio-steel-kits';
 import { SAID_LINE, SAID_ROWS } from './studio-steel-said';
@@ -26,7 +31,8 @@ const FACT = {
   endHang: /*i18n*/ { id: 'its end hangs {m} past the last leg' },
   noLine: /*i18n*/ { id: '{m} of panels with no legs under them' },
   rafterSpan: /*i18n*/ { id: '{m} between two legs along a rafter' },
-  headRoom: /*i18n*/ { id: '{m} free under the lowest steel' },
+  headRoom: /*i18n*/ { id: 'head room {m}' },
+  lowEdge: /*i18n*/ { id: 'low edge {m}' },
   legShort: /*i18n*/ { id: 'a leg {m} long' },
   pieceLong: /*i18n*/ { id: 'a piece {m} long' },
   hold: /*i18n*/ { id: 'held in a way this roof does not allow' },
@@ -56,10 +62,8 @@ const RULE = {
 /** A mark's figures already in the reader's format: `m`, `most`, and the rule's `sag` length. */
 export type CheckedFigures = Readonly<Record<'m' | 'most' | 'sag', string>>;
 
-type RowFault = Exclude<SteelFault, { readonly walk: unknown }>;
-
 /** What is at the place. */
-function factOf(t: T, fault: RowFault, f: CheckedFigures): TranslatedText {
+function factOf(t: T, fault: SteelRowFault, f: Pick<CheckedFigures, 'm'>): TranslatedText {
   switch (fault.kind) {
     case 'foot':
       return t(FACT.foot, { thing: t(FEET_THING[STEEL_CLASH_SAID[fault.why]]) });
@@ -87,13 +91,15 @@ function factOf(t: T, fault: RowFault, f: CheckedFigures): TranslatedText {
       return t(FACT.anchorDeep, { m: f.m });
     case 'anchor_edge':
       return t(FACT.anchorEdge, { m: f.m });
-    default:
+    case 'low_edge':
+      return t(FACT.lowEdge, { m: f.m });
+    case 'hold':
       return t(FACT.hold);
   }
 }
 
 /** What the rule asks there. */
-function ruleOf(t: T, fault: RowFault, f: CheckedFigures, past: boolean): TranslatedText {
+function ruleOf(t: T, fault: SteelListedFault, f: CheckedFigures, past: boolean): TranslatedText {
   switch (fault.kind) {
     case 'foot':
       return t(RULE.foot);
@@ -120,9 +126,23 @@ function ruleOf(t: T, fault: RowFault, f: CheckedFigures, past: boolean): Transl
       return t(RULE.anchorDeep, { most: f.most });
     case 'anchor_edge':
       return t(RULE.anchorEdge, { most: f.most });
-    default:
+    case 'hold':
       return t(RULE.hold);
   }
+}
+
+/** A mark's line: "Row 6: 4.10 m between two legs", "Row 3, leg 2: its foot stands on a pipe". */
+export function markedLine(
+  t: T,
+  fault: SteelRowFault,
+  figures: Pick<CheckedFigures, 'm'>,
+): TranslatedText {
+  const row = fault.row + 1;
+  const leg = steelFaultLegOf(fault);
+  return t(SAID_ROWS.at, {
+    rows: leg === null ? t(HEAD.row, { number: row }) : t(HEAD.leg, { row, leg }),
+    line: factOf(t, fault, figures),
+  });
 }
 
 export function studioSteelCheckedWords(t: T) {
@@ -130,21 +150,14 @@ export function studioSteelCheckedWords(t: T) {
     group: t(HEAD.group),
     /**
      * A mark's line and what the rule asks: "Row 6: 4.10 m between two legs" / "past 3.00 m the rule
-     * asks for a sag rod". `leg` from 1 where the mark names one; `past` where a span is past the sag rod's.
+     * asks for a sag rod". `past` where a span is past the sag rod's.
      */
     fault: (
-      fault: RowFault,
-      at: { readonly row: number; readonly leg: number | null },
+      fault: SteelListedFault,
       figures: CheckedFigures,
       past: boolean,
     ): readonly [TranslatedText, TranslatedText] => [
-      t(SAID_ROWS.at, {
-        rows:
-          at.leg === null
-            ? t(HEAD.row, { number: at.row })
-            : t(HEAD.leg, { row: at.row, leg: at.leg }),
-        line: factOf(t, fault, figures),
-      }),
+      markedLine(t, fault, figures),
       ruleOf(t, fault, figures, past),
     ],
   };

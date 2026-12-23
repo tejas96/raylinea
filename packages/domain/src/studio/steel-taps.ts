@@ -76,7 +76,7 @@ export type SteelTapRefusal =
 const far = (a: GroundPoint, b: GroundPoint) => Math.hypot(a.east - b.east, a.north - b.north);
 
 /**
- * A tap on a roof whose outline is `corners`, snapped as its kind asks: to a corner within reach, else
+ * A tap on a roof whose outline is `corners`, snapped as its kind asks: to the nearest corner within reach, else
  * to the nearest edge within reach; else where it fell.
  */
 export function steelTapSnapped(
@@ -87,8 +87,8 @@ export function steelTapSnapped(
   const snap = tap === 'start' ? START_SNAP : TAP_RULES[tap].snap;
   if (snap === 'none' || corners.length < 2) return at;
   if (snap === 'corners') {
-    const corner = corners.find((one) => far(one, at) <= CORNER_REACH_M);
-    if (corner !== undefined) return corner;
+    const corner = corners.reduce((best, one) => (far(one, at) < far(best, at) ? one : best));
+    if (far(corner, at) <= CORNER_REACH_M) return corner;
   }
   const edge = outlineNearest(corners, at);
   return far(edge, at) <= EDGE_REACH_M ? edge : at;

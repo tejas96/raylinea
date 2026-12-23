@@ -108,7 +108,13 @@ export type PanelLineSaid =
   /** Panels on a tall frame: how many, and how high the highest stands. */
   | { readonly kind: 'engineer'; readonly count: number; readonly lowM: number }
   | { readonly kind: 'fragile'; readonly material: RoofMaterial }
-  | { readonly kind: 'power_check'; readonly upToKw: number; readonly days: number }
+  /** A size the power company checks first; `over`: the size and the smaller connection it goes on. */
+  | {
+      readonly kind: 'power_check';
+      readonly upToKw: number;
+      readonly days: number;
+      readonly over: { readonly kw: number; readonly loadKw: number } | null;
+    }
   /** A mark net metering asks for; `nowhere`: not one panel of the catalog carries it. */
   | { readonly kind: 'no_mark'; readonly mark: string; readonly nowhere: boolean }
   | { readonly kind: 'no_incentive_mark'; readonly mark: string }
@@ -164,10 +170,10 @@ function powerLine({ kw, need, panel }: PanelLineFacts): PanelLineSaid | null {
   const { loadRaise } = panel;
   if (loadRaise === null) return null;
   const { upToKw, checkDays } = loadRaise;
-  if (kw > upToKw) return { kind: 'power_check', upToKw, days: checkDays };
   const { loadKw } = need;
-  if (loadKw === null || loadKw <= 0 || kw <= loadKw) return null;
-  return { kind: 'load_goes_up', fromKw: loadKw, toKw: kw };
+  const over = loadKw === null || loadKw <= 0 || kw <= loadKw ? null : { kw, loadKw };
+  if (kw > upToKw) return { kind: 'power_check', upToKw, days: checkDays, over };
+  return over === null ? null : { kind: 'load_goes_up', fromKw: over.loadKw, toKw: kw };
 }
 
 type Lines = readonly (PanelLineSaid | null)[];

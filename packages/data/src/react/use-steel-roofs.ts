@@ -1,26 +1,35 @@
 'use client';
 import {
+  type CardLine,
   cardLinesOf,
   floorAsksOf,
   floorOn,
   type History,
   lineBlocked,
+  type PanelRow,
   type RoofScene,
   ribsShownOf,
   roofMaterialNow,
   roofNameOf,
+  STEEL_PANEL_FRAME_START_MM,
   type SteelStepEvent,
   type SteelStepState,
   type StepInHand,
   type StudioDocument,
   steelAskStartsOf,
+  steelUnusualOf,
 } from '@raylinea/domain';
-import { raiseOf, type SteelAnswer } from '@raylinea/domain/studio-kernel';
+import {
+  endClampBoltsOf,
+  raiseOf,
+  type SteelAnswer,
+  steelTablesOf,
+} from '@raylinea/domain/studio-kernel';
 import { useMemo, useState } from 'react';
 import type { PanelsCommit } from './panels-commit';
 import { useSameData, useSameFields } from './same-data';
 import { useStableMoves } from './stable-moves';
-import { type CardSource, cardFactsOf } from './steel-card-steels';
+import { type CardSource, cardFactsOf, cardSteelOf } from './steel-card-steels';
 import type { SteelTapsDrawn } from './steel-drawn';
 import { steelFeetOf } from './steel-feet-of';
 import { steelRoofMoves } from './steel-roof-moves';
@@ -43,6 +52,24 @@ import { useSteelTaps } from './use-steel-taps';
 const NOT_ASKED = { view: null, shown: null } as const;
 
 /**
+ * The end clamps' bolts of a line's rows at any frame height, on the steel the card shows — or the
+ * design's own, with nothing picked; `null` where no end clamp holds them.
+ */
+function clampBoltsOf(
+  document: StudioDocument,
+  source: CardSource,
+  lines: readonly CardLine[],
+  picks: SteelStepState['picks'],
+  rows: readonly PanelRow[],
+): SteelAskView['clampBolts'] {
+  const steel = cardSteelOf(document, source, lines, picks, false);
+  if (steel === null) return null;
+  const { leadOf } = steelTablesOf(document, steel);
+  const boltsAt = (mm: number) => endClampBoltsOf(steel, rows, mm, source.formats.steel, leadOf);
+  return boltsAt(STEEL_PANEL_FRAME_START_MM).length === 0 ? null : boltsAt;
+}
+
+/**
  * A question the card asked, as its sheet shows it, and what it shows on its line's roofs of a tap
  * that answers it; both `null` with none.
  */
@@ -50,6 +77,7 @@ function askedOf(
   foot: SteelStepState['foot'],
   document: StudioDocument | null,
   source: CardSource,
+  picks: SteelStepState['picks'],
 ): { readonly view: SteelAskView | null; readonly shown: SteelTapsShown | null } {
   if (foot?.kind !== 'ask' || document === null) return NOT_ASKED;
   const facts = source.formats.steel;
@@ -66,6 +94,8 @@ function askedOf(
     roof: roofNameOf(document, first),
     clamp: { fromMm: spec?.clampFromMm ?? null, toMm: spec?.clampToMm ?? null },
     frameMm: spec?.frameMm ?? null,
+    unusual: steelUnusualOf(floor, line.material, spec?.frameMm ?? null),
+    clampBolts: foot.ask === 'frame_mm' ? clampBoltsOf(document, source, lines, picks, rows) : null,
     blocks: lineBlocked(line),
     shown: ribsShownOf(foot.ask, floor, starts),
   };
@@ -137,8 +167,8 @@ export function useSteelRoofs(input: {
   const [floorPick, setFloorPick] = useState<string | null>(null);
 
   const { view: ask, shown: tapsShown } = useMemo(
-    () => askedOf(foot, document, source),
-    [foot, document, source],
+    () => askedOf(foot, document, source, state.picks),
+    [foot, document, source, state.picks],
   );
 
   const floor = useMemo((): SteelFloorView | null => {
@@ -154,12 +184,14 @@ export function useSteelRoofs(input: {
     });
     const shown = roofs.find((roof) => roof.id === floorPick) ?? roofs[0];
     if (shown === undefined) return null;
+    const said = floorOn(document, shown.id) ?? null;
     return {
       roofs,
       roof: shown.id,
       material: shown.material,
       asks: floorAsksOf(shown.material),
-      floor: floorOn(document, shown.id) ?? null,
+      floor: said,
+      unusual: steelUnusualOf(said, shown.material, null),
       fallStart: facts.fallIn,
       starts: steelAskStartsOf(facts, shown.material),
     };

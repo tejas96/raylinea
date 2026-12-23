@@ -57,6 +57,7 @@ export function StudioSheetNumber({
   const text = numberShownBy(useFormat(), units);
   const typing = studio.numberEntry === 'box' || shown.outside;
   const editable = studio.editing.kind === 'editor';
+  const resetTo = resetWords(words, shown, text, { onSide, onFace });
   const onKeyDown = boxOnDigit(typing, (digit) => {
     studio.moves.chooseNumberEntry('box');
     studio.moves.startNumber(shown.key, digit);
@@ -81,10 +82,10 @@ export function StudioSheetNumber({
           {...(ticks === undefined ? {} : { ticks })}
         />
       )}
-      {editable && shown.byPerson ? (
+      {editable && shown.byPerson && resetTo !== null ? (
         <span className="hg-sheet-reset">
           <Button variant="ghost" size="md" onClick={onReset}>
-            {resetWords(words, text({ ...shown, value: shown.system }), onSide, onFace)}
+            {resetTo}
           </Button>
         </span>
       ) : null}
@@ -128,9 +129,20 @@ function NumberBox({
   );
 }
 
-/** The reset's words: back to the roof's slope for a face, the roof's for a side, else the studio's. */
-function resetWords(words: StudioCanvasWords, value: string, onSide: boolean, onFace: boolean) {
-  return onFace ? words.resetFace(value) : words.reset(value, onSide);
+/**
+ * What the reset says; null where it would change nothing: the roof's own number, already the same
+ * to read. A side's or a face's own number keeps it: the reset makes it follow the roof again.
+ */
+function resetWords(
+  words: StudioCanvasWords,
+  shown: RoofNumberShown,
+  text: ReturnType<typeof numberShownBy>,
+  { onSide, onFace }: { onSide: boolean; onFace: boolean },
+) {
+  const value = text({ ...shown, value: shown.system });
+  if (onFace) return words.resetFace(value);
+  if (!onSide && value === text(shown)) return null;
+  return words.reset(value, onSide);
 }
 
 /** A number's value, large, and the small switch that turns its slider into a box and back. */
