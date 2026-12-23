@@ -129,10 +129,9 @@ export function changeOf(
     const guarded = steel?.check(latest.current, ridden, asks) ?? { kind: 'go', history: ridden };
     if (guarded.kind === 'wait') return false;
     const kept = guarded.kind === 'held' ? guarded.held.shown : guarded.history;
-    // Roofs and things each fit at their caps, but not both at once: a change whose save would pass the
-    // studio's size limit is refused here, for every step, and the bar says the design is full; one that
-    // makes a full design smaller is kept.
-    if (!fitsSave(kept.present, latest.current)) {
+    // Roofs, things, rows and wiring each fit at their caps, but not all at once: a change whose save would
+    // pass the size limit is refused here, for every step, and the bar says the design is full.
+    if (!fitsSave(kept.present)) {
       full(true);
       return false;
     }
@@ -157,7 +156,7 @@ export function useStudioChanges(
 ) {
   // A change refused for the save's size: the bar says so until the next change is kept, or ×.
   const [full, setFull] = useState(false);
-  const { guard, ask } = useSteelHeld(latest, setHistory, queue);
+  const { guard, ask } = useSteelHeld(latest, setHistory, queue, rules);
   const change = useMemo(
     () => changeOf(editable, latest, setHistory, queue, setFull, facts, rules, guard),
     [editable, latest, setHistory, queue, facts, rules, guard],

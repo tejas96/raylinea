@@ -79,11 +79,20 @@ export type RoofSaid =
   | { readonly kind: 'corner_removed'; readonly at: GroundPoint }
   | { readonly kind: 'roof_moved' }
   | { readonly kind: 'roof_turned'; readonly degrees: number }
-  /** Undo or Redo walked the design's history: the bar names it, and what it changed. */
-  | { readonly kind: 'undone'; readonly change: StudioChange }
-  | { readonly kind: 'redone'; readonly change: StudioChange }
+  /**
+   * Undo or Redo walked the design's history: the bar names it, and what it changed; `step`: the step before
+   * the one in hand that made the change, `null` for a change of the step in hand.
+   */
+  | { readonly kind: 'undone'; readonly change: StudioChange; readonly step: StudioStep | null }
+  | { readonly kind: 'redone'; readonly change: StudioChange; readonly step: StudioStep | null }
   /** Undo or Redo would change what a later step made, which this step does not show: it waits there. */
-  | { readonly kind: 'walk_waits'; readonly undone: boolean; readonly step: StudioStep }
+  | {
+      readonly kind: 'walk_waits';
+      readonly undone: boolean;
+      readonly step: StudioStep;
+      /** Each press is answered: the same words again are a new thing said. */
+      readonly press: number;
+    }
   /** A roof picked from its 3D sheet, to fix its outline here: its height, in metres. */
   | {
       readonly kind: 'roof_picked';

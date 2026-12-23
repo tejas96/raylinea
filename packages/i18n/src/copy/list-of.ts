@@ -18,3 +18,9 @@ export function listOf(t: T, items: readonly TranslatedText[]): TranslatedText {
   if (items.length === 3) return t(LIST.three, { first, second, third });
   return t(LIST.four, { first, second, third, fourth });
 }
+
+const SENTENCES = /*i18n*/ { id: '{first}. {second}' };
+
+/** One short sentence after another, with the language's own full stop between them. */
+export const sentencesOf = (t: T, first: TranslatedText, second: TranslatedText): TranslatedText =>
+  t(SENTENCES, { first, second });

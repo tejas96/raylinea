@@ -10,6 +10,7 @@ import type {
   SiteStreetReader,
   SiteSunlightReader,
   SiteWalksReader,
+  WiringRead,
 } from '@raylinea/data/react/studio';
 import {
   automaticLineUpOf,
@@ -33,7 +34,11 @@ import {
   steelAnswerOf,
   steelMovedOf,
   streetSunlightOf,
+  type WiringGround,
+  type WiringWant,
   walkOffersOf,
+  wiringAnswerOf,
+  wiringGroundOf,
   yearSunSamples,
 } from '@raylinea/domain/studio-kernel';
 import type { DecodedPiece } from './hooks/use-site-reader';
@@ -42,7 +47,8 @@ import type { DecodedPiece } from './hooks/use-site-reader';
  * The site's reads off the page's thread (`T-M05-002`, part g; `T-M05-002g`): each drawn roof on
  * the height map, so a campus of thirty roofs never stalls a drag; each roof's sunlight, the
  * heaviest maths the studio does; where the scan sees each drawn building; the studio's own
- * line-up of the map; the scan's mesh for LiDAR; the panel maths (`T-M05-004`); and the steel and the walkways it offers (`T-M05-005`). Each ask carries its number; its answer the
+ * line-up of the map; the scan's mesh for LiDAR; the panel maths (`T-M05-004`); the steel and the
+ * walkways it offers (`T-M05-005`); and the wiring (`T-M05-006`). Each ask carries its number; its answer the
  * same, with the mesh's and the steel's lists handed over, never copied.
  */
 /** A read's ask with its site map named by number: the map came once, in a `site` message. */
@@ -95,7 +101,15 @@ type Ask =
   | { readonly id: number; readonly kind: 'roof_suns'; readonly input: OnDesign<'roofSuns'> }
   | { readonly id: number; readonly kind: 'check'; readonly input: PanelCheck }
   | { readonly id: number; readonly kind: 'steel'; readonly input: Parameters<SiteSteelReader>[0] }
-  | { readonly id: number; readonly kind: 'walks'; readonly input: Parameters<SiteWalksReader>[0] };
+  | { readonly id: number; readonly kind: 'walks'; readonly input: Parameters<SiteWalksReader>[0] }
+  | {
+      readonly id: number;
+      readonly kind: 'wiring';
+      readonly input: OnSite<WiringRead<WiringWant>> & {
+        readonly numbered: number;
+        readonly want: WiringWant;
+      };
+    };
 
 /** A `data:` picture as the bytes it holds. */
 function blobOf(image: string): Blob {
@@ -155,11 +169,19 @@ function panelWorkFor({
   site,
   numbered,
   design,
-}: OnDesign<'layout' | 'suns' | 'ways' | 'why' | 'roofSuns'>) {
+}: Pick<OnDesign<'roofSuns'>, 'site' | 'numbered' | 'design'>) {
   if (panelWork?.site !== site || panelWork.numbered !== numbered) {
     panelWork = { site, numbered, work: panelWorkOf(design, gridsOf(site).grids.areas) };
   }
   return panelWork.work;
+}
+
+/** The ground the wiring's maths holds ready, with the panel work it was made from. */
+let wiringGround: { readonly work: OfferWork; readonly ground: WiringGround } | null = null;
+
+function wiringGroundFor(work: OfferWork): WiringGround {
+  if (wiringGround?.work !== work) wiringGround = { work, ground: wiringGroundOf(work) };
+  return wiringGround.ground;
 }
 
 async function answerOf(
@@ -239,6 +261,10 @@ async function answerOf(
     }
     case 'walks':
       return { answer: walkOffersOf(ask.input), moved: [] };
+    case 'wiring': {
+      const ground = wiringGroundFor(panelWorkFor(ask.input));
+      return { answer: wiringAnswerOf(ground, ask.input.want, ask.input.ask), moved: [] };
+    }
     case 'scan': {
       const mesh = scanMeshOf(ask.input);
       return {

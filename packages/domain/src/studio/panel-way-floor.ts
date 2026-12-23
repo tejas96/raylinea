@@ -10,6 +10,7 @@ import { eachNear, openAt, squareAt, type WayGrid, wayGrid } from './panel-way-g
 import type { PanelKind, PanelRow } from './panels';
 import { roofKindOf, standsOn } from './roof-kind';
 import { objectKindOf, type SiteObject } from './site-objects';
+import { boxThingsOn } from './wiring-things';
 
 /**
  * The floor of one flat roof as a person meets it (`T-M05-004`): what stands on it, where people step
@@ -23,20 +24,21 @@ const THING_REACH_M = 0.35;
 /** A way up opens onto floor no farther than this from it. */
 export const START_REACH_M = 4;
 
-/** What stands on the floor: the things, at their own size, and the roofs with walls on this one. */
+/** What stands on the floor: the things and the inverters, at their own size, and the roofs with walls on this one. */
 function solidsOn(input: RoomInput, index: number): readonly Quad[] {
   const { document } = input;
   const roof = document.roofs[index] as Roof;
   const things = objectsOf(document)
     .filter((object) => object.on === roof.id)
     .map((object) => thingRing(object, 0));
+  const boxes = boxThingsOn(document, roof.id).map(({ body }) => thingRing(body, 0));
   const rooms = document.roofs
     .filter((other) => standsOn(document, other) === index && roofKindOf(other) !== 'open_shed')
     .map((other) => other.corners);
   const holes = document.roofs
     .filter((other) => roofKindOf(other) === 'hole' && other.partOf === roof.id)
     .map((other) => other.corners);
-  return [...things, ...rooms, ...holes];
+  return [...things, ...boxes, ...rooms, ...holes];
 }
 
 /** The floor with everything but the panels on it, for a person `wideM` wide; `part`: that piece alone. */

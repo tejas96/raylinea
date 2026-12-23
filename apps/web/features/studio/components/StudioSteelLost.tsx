@@ -30,8 +30,8 @@ export function StudioSteelLost({
     <SteelAskCard
       title={said.askTitle(lost, structure)}
       part="steel-lost"
-      lead={{ glyph: 'alert-triangle', line: hand }}
-      {...{ lines, words, footRef }}
+      said={<SteelAskSaid glyph="alert-triangle" line={hand} lines={lines} />}
+      {...{ words, footRef }}
       onClose={ask.back}
     >
       {lost.why === 'changed' ? (
@@ -52,15 +52,40 @@ export function StudioSteelLost({
   );
 }
 
+/** What the card says: the first line with its sign, and what more there is. */
+export function SteelAskSaid({
+  glyph,
+  line: first,
+  lines,
+}: {
+  glyph: ShellGlyphName;
+  line: string;
+  lines: readonly string[];
+}) {
+  return (
+    <div className="hg-steel-lost-said">
+      <p className="hg-steel-lost-hand">
+        <ShellGlyph name={glyph} size="sm" tone="current" />
+        <span>{first}</span>
+      </p>
+      {lines.map((line) => (
+        <p key={line} className="hg-steel-lost-line">
+          {line}
+        </p>
+      ))}
+    </div>
+  );
+}
+
 /**
  * The card a held change asks from, at the foot of the step where the change was made, alone: its
- * title and ×, the first line with its sign, what more it says, and its answers.
+ * title and ×, what it says, and its answers with a quiet line before them.
  */
 export function SteelAskCard({
   title,
   part,
-  lead,
-  lines,
+  said,
+  hint = null,
   words,
   footRef,
   onClose,
@@ -68,8 +93,8 @@ export function SteelAskCard({
 }: {
   title: string;
   part: string;
-  lead: { readonly glyph: ShellGlyphName; readonly line: string };
-  lines: readonly string[];
+  said: ReactNode;
+  hint?: string | null;
   words: StudioCanvasWords;
   footRef: Ref<HTMLElement> | null;
   onClose: () => void;
@@ -90,18 +115,9 @@ export function SteelAskCard({
           <ShellGlyph name="close" size="md" />
         </IconButton>
       </div>
-      <div className="hg-steel-lost-said">
-        <p className="hg-steel-lost-hand">
-          <ShellGlyph name={lead.glyph} size="sm" tone="current" />
-          <span>{lead.line}</span>
-        </p>
-        {lines.map((line) => (
-          <p key={line} className="hg-steel-lost-line">
-            {line}
-          </p>
-        ))}
-      </div>
+      {said}
       <div className="hg-panels-foot">
+        {hint === null ? null : <span className="hg-panels-line">{hint}</span>}
         <span className="hg-panels-acts">{children}</span>
       </div>
     </section>

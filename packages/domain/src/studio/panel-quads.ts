@@ -172,3 +172,22 @@ export const squareRound = ({ east, north }: GroundPoint, halfM: number): Quad =
   { east: east + halfM, north: north + halfM },
   { east: east - halfM, north: north + halfM },
 ];
+
+/** Whether a panel reaches into the round a box holds: read on the round's own axes, its edge at 1. */
+export function roundMeets(quad: Quad, box: Quad): boolean {
+  const [a, b, , d] = box as readonly [GroundPoint, GroundPoint, GroundPoint, GroundPoint];
+  const middle = quadMiddle(box);
+  const wide = { e: (b.east - a.east) / 2, n: (b.north - a.north) / 2 };
+  const deep = { e: (d.east - a.east) / 2, n: (d.north - a.north) / 2 };
+  const [w, h] = [Math.hypot(wide.e, wide.n), Math.hypot(deep.e, deep.n)];
+  const on = quad.map((at): GroundPoint => {
+    const [e, n] = [at.east - middle.east, at.north - middle.north];
+    return {
+      east: (e * wide.e + n * wide.n) / (w * w),
+      north: (e * deep.e + n * deep.n) / (h * h),
+    };
+  });
+  const centre = { east: 0, north: 0 };
+  const edge = 1 - TOUCHING_M / Math.min(w, h);
+  return insideRings(centre, [on]) || farFromRing(centre, on) < edge;
+}

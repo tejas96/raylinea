@@ -1,0 +1,104 @@
+/* The marks over the wiring (`T-M05-006`, boards `A2` to `A6`), the same on the picture in every mode: a
+   tag a person may press is white, a number that only tells is dark glass, as the sizes on the steel are. */
+
+.hg-wiring-marks {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-semibold);
+  line-height: calc(var(--sp-6) + var(--sp-1));
+}
+
+.hg-wiring-mark {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--sp-1) + var(--sp-0-5));
+  box-sizing: border-box;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--scene-shade) 82%, transparent);
+  color: var(--scene-mark);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 var(--sp-0-5) var(--sp-2) color-mix(in srgb, var(--scene-shade) 28%, transparent);
+}
+
+.hg-wiring-mark:is([data-of="string"], [data-of="box"], [data-of="thing"]) {
+  background: var(--scene-mark);
+  color: var(--scene-shade);
+}
+
+.hg-studio-scene[data-wiring="hold"] canvas {
+  cursor: move;
+}
+
+.hg-studio-scene[data-wiring="open"] canvas {
+  cursor: pointer;
+}
+
+/* A whole finger to press, whatever the tag's own size. */
+.hg-wiring-mark-hit {
+  position: absolute;
+  inset-block: calc((100% - var(--touch-min)) / 2);
+  inset-inline: min(0px, calc((100% - var(--touch-min)) / 2));
+  border-radius: var(--r-pill);
+  pointer-events: auto;
+}
+
+.hg-wiring-tag-nth {
+  display: grid;
+  place-items: center;
+  min-inline-size: var(--sp-5);
+  block-size: var(--sp-5);
+  border-radius: var(--r-pill);
+  background: var(--hg-string);
+  color: var(--scene-string-ink);
+  font-size: var(--fs-caption);
+}
+
+/* The numbers of the string in hand: small, one on each panel; its two ends wear a white ring. */
+.hg-wiring-mark[data-of="panel"] {
+  font-size: var(--fs-caption);
+  box-shadow: none;
+}
+
+.hg-wiring-mark[data-end="true"] {
+  box-shadow: 0 0 0 var(--sp-0-5) var(--scene-mark);
+}
+
+/* A name with no room on the screen: a person who uses the keyboard still comes to it, and sees it then. */
+.hg-wiring-mark[data-quiet="true"]:not(:focus-within) {
+  opacity: 0;
+}
+
+.hg-wiring-mark[data-quiet="true"] > .hg-wiring-mark-hit {
+  pointer-events: none;
+}
+
+/* A white dot bends the cable: the one thing on it to pull. */
+.hg-wiring-mark[data-of="dot"] {
+  border: var(--sp-1) solid var(--accent);
+  background: var(--scene-mark);
+}
+
+.hg-wiring-mark[data-picked="true"] {
+  box-shadow: 0 0 0 calc(var(--sp-0-5) + var(--hg-studio-line)) var(--accent);
+}
+
+.hg-wiring-mark[data-kind="amber"] {
+  background: var(--scene-look);
+  color: var(--scene-string-ink);
+}
+
+.hg-wiring-mark[data-kind="red"] {
+  background: var(--scene-bad);
+  color: var(--scene-mark);
+}

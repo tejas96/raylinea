@@ -4,7 +4,7 @@ import { type RefObject, useCallback, useMemo } from 'react';
 import type { SceneFit } from '../components/camera-poses';
 import type { Reveal } from '../components/camera-reveal';
 import type { StudioDrive } from '../components/StudioCameraRig';
-import type { ToolsStudio } from '../components/StudioToolRail';
+import type { ToolsStudio } from '../components/StudioStepTools';
 
 /** A finger's half-width on the screen: a side or a ridge this near a tap is the one tapped. */
 const FINGER_PX = 22;

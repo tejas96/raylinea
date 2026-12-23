@@ -6,6 +6,8 @@ export interface PanelCutView {
   readonly why: PanelFaultWhy;
   /** The one thing that stands in their place. */
   readonly thing: { readonly id: string; readonly kind: ObjectKind } | null;
+  /** The inverter that stands in their place, by id. */
+  readonly box: string | null;
   /** The roof they stand on, with its name where the design has others; `null` where they stand on more than one. */
   readonly roof: { readonly id: string; readonly name: RoofName | null } | null;
   readonly mixed: boolean;

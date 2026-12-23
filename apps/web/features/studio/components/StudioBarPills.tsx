@@ -10,6 +10,7 @@ import { StudioPanelsPill } from './StudioPanelsPill';
 import { picturePillOf } from './StudioPicturePills';
 import { StudioPickPill, StudioRowBar } from './StudioRowBar';
 import { StudioSteelBar } from './StudioSteelBar';
+import { StudioWiringBar } from './StudioWiringBar';
 
 interface PillFacts {
   readonly studio: SteadyStudio;
@@ -155,7 +156,9 @@ export function pillOf(
       );
     },
     // The steel in one line, or what the step says while it has none (`T-M05-005`).
-    structure: () => <StudioSteelBar {...{ studio, words, phone, onLeave }} />,
+    structure: () => <StudioSteelBar {...{ studio, words, phone }} />,
+    // The wiring in one line, or what it waits for (`T-M05-006`).
+    wiring: () => <StudioWiringBar {...{ studio, words, phone, onLeave }} />,
   };
   return pill[studio.step]() ?? (part === 'main' ? backPillOf(studio, words) : null);
 }

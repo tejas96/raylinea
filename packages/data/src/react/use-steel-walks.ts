@@ -221,7 +221,7 @@ export function useSteelWalks(input: WalksInput): {
   );
   const views = useWalksViews({
     ...{
-      here: input.here,
+      drawn: input.here || input.shown,
       sheet,
       page,
       document,

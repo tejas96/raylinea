@@ -100,8 +100,8 @@ export interface MarketFormat {
   clockAt: (value: string) => string;
   /** A short length held in metres, in the reader's system — `14 cm`, `5.5 in` (`F3-23`). */
   fineLength: (metres: number, system: MeasurementSystem) => string;
-  /** A length held in metres, in the reader's system — `10 m`, `20 ft` (`F3-23`). */
-  length: (metres: number, system: MeasurementSystem) => string;
+  /** A length held in metres, in the reader's system, to `digits` places (one by default) — `10 m`, `20 ft` (`F3-23`). */
+  length: (metres: number, system: MeasurementSystem, digits?: number) => string;
   /** A roof edge's length: traced `~7.8 m`, set `8.20 m`, or `26 ft 11 in` (`T-M05-002`). */
   roofLength: (metres: number, system: MeasurementSystem, traced: boolean) => string;
   /** A roof's height: `3.0 m`, `9 ft 10 in` (`T-M05-002`). */
@@ -158,7 +158,7 @@ export function createFormat(
     monthYear: (value) => formatMonthYear(pack, value, language),
     clockAt: (value) => formatClockAt(pack, value),
     fineLength: (metres, system) => formatFineLength(pack, metres, system),
-    length: (metres, system) => formatLength(pack, metres, system),
+    length: (metres, system, digits) => formatLength(pack, metres, system, digits),
     roofLength: (metres, system, traced) => formatRoofLength(pack, metres, system, traced),
     roofHeight: (metres, system) => formatRoofHeight(pack, metres, system),
     steelLength: (metres, system) => formatSteelLength(pack, metres, system),

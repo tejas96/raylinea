@@ -2,6 +2,7 @@
 import type { SteelCardLine, SteelCardView, SteelMoves, SteelTile } from '@raylinea/data/react';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { useRef } from 'react';
+import { radioWalk } from '../hooks/radio-walk';
 import { usePickedInView } from '../hooks/use-picked-in-view';
 import { useTallestHeld } from '../hooks/use-tallest-held';
 import {
@@ -23,13 +24,6 @@ interface TileFacts {
   /** The kind of roof the frames stand on: a frame's name follows its material. */
   readonly line: SteelCardLine;
 }
-
-const WALK: Readonly<Record<string, number>> = {
-  ArrowRight: 1,
-  ArrowDown: 1,
-  ArrowLeft: -1,
-  ArrowUp: -1,
-};
 
 /** A tile picked: a company frame's by its id, a ready frame's by its kind. */
 function pickTile({ moves, line }: TileFacts, tile: SteelTile) {
@@ -82,22 +76,10 @@ export function StudioSteelTiles({
   const tiles = card.tiles.map((tile) => ({ tile, shown: frameShown(tile, facts) }));
   // One walk over the leads, then the frames: each may be picked unless it stands grey.
   const all = [
-    ...leads.map((lead) => ({ open: lead.off === null, pick: lead.pick })),
-    ...tiles.map(({ tile, shown }) => ({
-      open: shown.off === null,
-      pick: () => pickTile(facts, tile),
-    })),
+    ...leads.map((lead) => (lead.off === null ? lead.pick : null)),
+    ...tiles.map(({ tile, shown }) => (shown.off === null ? () => pickTile(facts, tile) : null)),
   ];
-  const walk = (from: number) => (key: string) => {
-    const by = WALK[key];
-    if (by === undefined) return false;
-    const next = all[from + by];
-    if (next?.open === true) {
-      next.pick();
-      row.current?.querySelectorAll<HTMLElement>('[role="radio"]')[from + by]?.focus();
-    }
-    return true;
-  };
+  const walk = radioWalk(row, all);
   const { words, phone } = facts;
   return (
     <div

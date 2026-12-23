@@ -46,6 +46,12 @@ export interface FrameTo {
   readonly move: boolean;
 }
 
+const ROUND = 2 * Math.PI;
+
+/** The same turn, counted from where the camera stands now: it never flies the long way round the house. */
+const shortWay = (from: number, to: number | null): number =>
+  to === null ? from : to + Math.round((from - to) / ROUND) * ROUND;
+
 /** Whether a point of the scene (x east, z south) lies on the ground. */
 const onGround = (clear: ClearGround, point: Vector3) =>
   point.x >= clear.west &&
@@ -91,6 +97,10 @@ export class CameraFraming {
   /** The tilt from straight down the camera is going to. */
   tiltOf(rig: CameraControlsImpl): number {
     return rig.getSpherical(this.heading, true).phi;
+  }
+  /** The compass turn the camera is going to: a frame asked as it still flies keeps it. */
+  turnOf(rig: CameraControlsImpl): number {
+    return rig.getSpherical(this.heading, true).theta;
   }
 
   /** How near and how far the camera may stand at a tilt, counted to the level it was framed at. */
@@ -234,6 +244,6 @@ export class CameraFraming {
     void rig.dollyTo(going, to.move);
     void rig.moveTo(to.at.x, to.at.y, to.at.z, to.move);
     if (to.turn !== null || to.tilt !== this.tiltOf(rig))
-      void rig.rotateTo(to.turn ?? rig.azimuthAngle, to.tilt, to.move);
+      void rig.rotateTo(shortWay(this.turnOf(rig), to.turn), to.tilt, to.move);
   }
 }

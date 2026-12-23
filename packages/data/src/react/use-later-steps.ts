@@ -1,6 +1,7 @@
 'use client';
 import type { StepInHand, StudioStep, StudioView } from '@raylinea/domain';
 import { useMemo, useState } from 'react';
+import { boxInWayOf } from './box-in-way';
 import type { ChangeAt } from './panels-screen-view';
 import type { RowInBar } from './row-hand-view';
 import { objectsHolderOf } from './size-card';
@@ -13,24 +14,40 @@ import { useStudioMeasure } from './use-studio-measure';
 import { useStudioObjects } from './use-studio-objects';
 import { useStudioPanels } from './use-studio-panels';
 import { useStudioSteel } from './use-studio-steel';
+import { useStudioWiring } from './use-studio-wiring';
+import type { WiringFootShown } from './wiring-screen-view';
 
 type Objects = Parameters<typeof useStudioObjects>[0];
 type Panels = Parameters<typeof useStudioPanels>[0];
 type Steel = Parameters<typeof useStudioSteel>[0];
+type Wiring = Parameters<typeof useStudioWiring>[0];
 type Measure = Parameters<typeof useStudioMeasure>[0];
 
 /** What holds a number in the Panels step: a distance of the row in hand. */
 const rowHolderOf = (row: RowInBar | null): string | null =>
   row === null || row.typing === null ? null : `row:${row.id}:${row.typing.side}`;
 
+/** What holds a number in the Wiring step: its number card, or the slider of how many inverters. */
+function wiringHolderOf(foot: WiringFootShown | null): string | null {
+  if (foot?.kind === 'boxes') return foot.boxes.slider === null ? null : 'wiring:boxes';
+  return foot?.kind === 'number' ? `wiring:${JSON.stringify(foot.number.number)}` : null;
+}
+
+/** The step that can change what stands in the way of a panel. */
+const stepThatChanges = (at: ChangeAt): StepInHand => {
+  if ('box' in at) return 'wiring';
+  return 'roof' in at ? 'roof' : 'objects';
+};
+
 /**
- * The steps after the roof — the objects, the panels, then the steel — with Measure, which every step
- * has, and the way from one step into another: what is open in the step left closes first.
+ * The steps after the roof — the objects, the panels, the steel, then the wiring — with Measure, which
+ * every step has, and the way from one step into another: what is open in the step left closes first.
  */
 export function useLaterSteps(
   input: Objects &
     Omit<Panels, 'leadsBack' | 'changeAt' | 'comeBack'> &
     Omit<Steel, 'toStep' | 'ground'> &
+    Omit<Wiring, 'ground' | 'legs' | 'rows' | 'leads' | 'leadsBack' | 'comeBack'> &
     Pick<Measure, 'view' | 'lidarOn' | 'scan'> & {
       readonly steps: StepsInHand;
       readonly see: (view: StudioView) => void;
@@ -50,9 +67,11 @@ export function useLaterSteps(
     ...input,
     leadsBack: sentBy === 'panels' && steps.step !== 'panels',
     changeAt: (at) => {
-      toStep('thing' in at || 'step' in at ? 'objects' : 'roof');
-      setSentBy('panels');
+      const from = steps.step;
+      if (!toStep(stepThatChanges(at))) return;
+      setSentBy(from);
       if ('thing' in at) objects.screen.moves.pick(at.thing);
+      if ('box' in at) sendBox(at.box);
       if ('roof' in at) input.openRoof(at);
     },
     comeBack: () => toStep(sentBy ?? 'panels'),
@@ -62,6 +81,18 @@ export function useLaterSteps(
     ground: panels.ground,
     toStep: (next) => toStep(next),
   });
+  const wiring = useStudioWiring({
+    ...input,
+    ...{ ground: panels.ground, legs: steel.legs, rows: panels.drawn.rows },
+    leads: { toRoof: () => void toStep('roof'), toPanels: () => void toStep('panels') },
+    leadsBack: sentBy !== null && steps.step === 'wiring',
+    comeBack: () => void toStep(sentBy ?? 'wiring'),
+  });
+  /** An inverter in the way of a panel, opened in *Move* there. */
+  const sendBox = (box: string) => {
+    const mine = input.document?.wiring?.boxes.find(({ id }) => id === box);
+    if (mine !== undefined) wiring.screen.moves.openMove({ of: 'box', box: mine.id });
+  };
   const measure = useStudioMeasure({
     ...{ view: input.view, grids: site.grids, lineUp: site.lineUp, scene: input.scene },
     ...{ lidarOn: input.lidarOn, scan: input.scan, shown: input.shown, step: steps.step },
@@ -91,6 +122,10 @@ export function useLaterSteps(
         steel.screen.moves.leave();
         return true;
       },
+      wiring: () => {
+        wiring.screen.moves.leave();
+        return true;
+      },
     },
     input.see,
   );
@@ -109,8 +144,10 @@ export function useLaterSteps(
     latitude: input.pin?.latitude ?? 0,
     look: () => void toStep('structure'),
   });
+  const inWay = useMemo(() => boxInWayOf(input.document, steps.step), [input.document, steps.step]);
   const { cutCount } = panels.screen;
   const steelCheck = steel.screen.toCheck + feet.count;
+  const wiringCheck = wiring.screen.toCheck;
   const rail = useMemo(() => {
     // In their own step the roofs and the panels to check are said at the foot; the steel's dot also
     // stands in the head there.
@@ -119,27 +156,36 @@ export function useLaterSteps(
       roof: away('roof', roofsWaiting),
       panels: away('panels', cutCount),
       structure: steelCheck,
+      wiring: away('wiring', wiringCheck),
     };
     return steps.rail.map((place) => ({ ...place, toCheck: toCheck[place.step] ?? 0 }));
-  }, [steps.rail, steps.step, cutCount, roofsWaiting, steelCheck]);
+  }, [steps.rail, steps.step, cutCount, roofsWaiting, steelCheck, wiringCheck]);
   return {
-    ...{ objects, panels, steel, measure, pointing, toStep, rail },
-    /** The legs a thing put in the Objects step now stands under; `null` with none to say. */
-    objectsFeet: feet.view,
-    /** The step's own part stands at the foot: the Panels step's, or the Structure step's. */
-    footOpen: panels.screen.footOpen || steel.screen.footOpen,
+    ...{ objects, panels, steel, wiring, measure, pointing, toStep, rail },
+    /** The legs a thing put in the Objects step now stands under, and what stands over an inverter. */
+    said: { objectsFeet: feet.view, boxInWay: inWay },
+    /** The step's own part stands at the foot: the Panels, the Structure or the Wiring step's. */
+    footOpen: panels.screen.footOpen || steel.screen.footOpen || wiring.screen.footOpen,
     stepBack: () =>
-      objects.screen.moves.back() || panels.screen.moves.back() || steel.screen.moves.back(),
+      objects.screen.moves.back() ||
+      panels.screen.moves.back() ||
+      steel.screen.moves.back() ||
+      wiring.screen.moves.back(),
     /**
      * With nothing left open in a step opened from another, the way back is *Back to* that step. In
-     * the Structure step at rest the way back leaves the step, to the panels it stands under.
+     * the Structure step at rest the way back leaves the step, to the panels it stands under; in the
+     * Wiring step, to the steel.
      */
     tripBack: () =>
       (sentBy !== null && steps.step !== sentBy && toStep(sentBy)) ||
-      (steps.step === 'structure' && toStep('panels')),
+      (steps.step === 'structure' && toStep('panels')) ||
+      (steps.step === 'wiring' && toStep('structure')),
     ...{
       objectsInHand,
-      numberHolder: objectsHolderOf(objectsInHand) ?? rowHolderOf(panels.screen.row),
+      numberHolder:
+        objectsHolderOf(objectsInHand) ??
+        rowHolderOf(panels.screen.row) ??
+        wiringHolderOf(wiring.screen.foot),
     },
   };
 }

@@ -26,6 +26,7 @@ import type {
   SunShadeFar,
   SunShadeShown,
 } from '@raylinea/domain';
+import type { BoxInWay } from './box-in-way';
 import type { LidarCuts, LidarScreen } from './lidar-view';
 import type { LineUpScreen } from './line-up-view';
 import type { MeasureDrawn, MeasureScreen } from './measure-view';
@@ -40,7 +41,7 @@ import type { RoofMoves, RoofPlaceMoves, RoofStepView } from './roof-step-view';
 import type { RoofsPanelMoves, RoofsPanelView } from './roofs-panel-view';
 import type { HeightLayer } from './site-layer';
 import type { SteelDrawn } from './steel-drawn';
-import type { SteelHeldAsk } from './steel-held';
+import type { SteelHeldAsk } from './steel-held-ask';
 import type { SteelScreen } from './steel-screen-view';
 import type { StreetSunlight } from './street-sunlight-view';
 import type { SkyFacts, StudioEditing, StudioPicture } from './studio-document-state';
@@ -53,6 +54,8 @@ import type { OwnPictureMoves, OwnPictureView } from './use-own-picture-screen';
 import type { RoofSheetMoves, RoofSheetState } from './use-roof-sheet';
 import type { StairsMoves, StairsView } from './use-studio-stairs';
 import type { SunBarMoves, SunBarState } from './use-sun-bar';
+import type { WiringDrawn } from './wiring-drawn';
+import type { WiringScreen } from './wiring-screen-view';
 
 /** The studio screen's view model (`T-M05-002`): what its hook assembles for the web and the phone. */
 
@@ -191,6 +194,10 @@ export interface StudioScreen
   readonly steel: SteelScreen;
   /** What the scene draws of the steel: the offer in blue glass, or the steel in zinc. */
   readonly steelDrawn: SteelDrawn;
+  /** The Wiring step: its offer, its bar and the one part over it (`T-M05-006`). */
+  readonly wiring: WiringScreen;
+  /** What the scene draws of it, which a dragged inverter or a painted string moves. */
+  readonly wiringDrawn: WiringDrawn;
   /** Measure, in every step and view (owner 2026-12-11): its pill and its moves. */
   readonly measure: MeasureScreen;
   /** What the scene draws of Measure: its points, and the point a mouse aims at. */
@@ -228,6 +235,8 @@ export interface StudioScreen
    * opened or × is pressed. `null` with none.
    */
   readonly objectsFeet: ObjectsFeetView | null;
+  /** What a person put over an inverter in this step: red, until one of the two moves. */
+  readonly boxInWay: BoxInWay | null;
   /** A change waits, not sent: no connection, or the api did not save it. Leaving loses it. */
   readonly unsent: boolean;
   readonly units: MeasurementSystem;

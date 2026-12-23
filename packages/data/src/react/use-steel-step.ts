@@ -73,6 +73,8 @@ export interface SteelInput {
   readonly here: boolean;
   /** The step before it is in hand: the first card's steel is made ahead (`useSteelAhead`). */
   readonly ahead: boolean;
+  /** The step after it is in hand, which draws the design's own steel and leads its cables down a leg. */
+  readonly shown: boolean;
   readonly editable: boolean;
   readonly facts: RoofFacts;
   readonly formats: FormatPack;
@@ -212,18 +214,16 @@ export function useSteelStep(input: SteelInput): {
   const bar = useSameData(here ? barOf(shown) : null);
   const foot = here ? state.foot : null;
   const notes = useSameData(notesShownOf(foot, steels));
-  const more = useSameData(
-    foot?.kind === 'more'
-      ? { notes: own?.notes.length ?? 0, coming: steels.coming.has(STANDING) }
-      : null,
-  );
+  const coming = steels.coming.has(STANDING);
+  const noted = { notes: own?.notes.length ?? 0, coming };
+  const more = useSameData(foot?.kind === 'more' ? noted : null);
   const hasPanels = (document?.panels?.rows.length ?? 0) > 0;
   const commit = panelsCommitOf(input, 'steel');
   const latest = () => input.latest.current?.present ?? null;
   const ownGot = ownAnswerOf(steels, cardShown);
   const flash = useSteelFlash(here, ownGot, steels.fresh, document);
   const walks = useSteelWalks({
-    ...{ here, editable, foot, dispatch, document, commit, cardShown },
+    ...{ here, shown: input.shown, editable, foot, dispatch, document, commit, cardShown },
     ...{ facts: input.facts, formats, scene: input.scene, latitude: input.latitude },
     ...{ made: ownGot?.made ?? null, keep: quietWriteOf(input.latest, input.system) },
   });
@@ -298,11 +298,10 @@ export function useSteelStep(input: SteelInput): {
     flash,
   });
   const drawn = useSteelStepDrawn({
-    ...{ here, steels, cardShown, walks: walks.drawn, acts: hand.acts },
+    ...{ here, shown: input.shown, steels, cardShown, walks: walks.drawn, acts: hand.acts },
     ...{ taps: roofs.taps, split: hand.split, document, scene: input.scene, floor: floorDrawn },
     frame: cardShown ? lookedOf(card) : chosenOf(document, steel),
   });
-  const notesOwn = own?.notes ?? NO_NOTES;
-  const ownSaid = { answer: ownGot, notes: notesOwn, walks: walks.counted, loads: walks.loads };
-  return { screen, drawn, own: ownSaid };
+  const read = { answer: ownGot, coming, notes: own?.notes ?? NO_NOTES };
+  return { screen, drawn, own: { ...read, walks: walks.counted, loads: walks.loads } };
 }

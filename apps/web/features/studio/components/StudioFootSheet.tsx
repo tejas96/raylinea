@@ -14,6 +14,8 @@ import { StudioSteelFoot } from './StudioSteelFoot';
 import { StudioSteelLost } from './StudioSteelLost';
 import { StudioSteelBayAsk } from './StudioSteelPartPlace';
 import { StudioSteelWalkOver } from './StudioSteelWalkOver';
+import { StudioWiringFoot } from './StudioWiringFoot';
+import { StudioWiringLost } from './StudioWiringLost';
 
 /**
  * A roof's sheet at the foot: the studio's own, or in LiDAR the same sheet drawn small — its height
@@ -62,8 +64,8 @@ export function StudioFootSheet({
         map={map}
       />
     );
-  // A change that would take steel a person changed by hand, or lay a panel over a walkway, asks
-  // first, in its own step (`E33`).
+  // A change that would take steel or strings a person made by hand, or lay a panel over a walkway,
+  // asks first, in its own step (`E33`, `E41`).
   const ask = studio.steelAsk;
   if (ask !== null) {
     switch (ask.kind) {
@@ -73,6 +75,8 @@ export function StudioFootSheet({
       }
       case 'walk':
         return <StudioSteelWalkOver ask={ask} words={words} footRef={panelsRef} />;
+      case 'strings':
+        return <StudioWiringLost ask={ask} words={words} footRef={panelsRef} />;
       case 'bay':
         return (
           <StudioSteelBayAsk ask={ask} units={studio.units} words={words} footRef={panelsRef} />
@@ -84,6 +88,9 @@ export function StudioFootSheet({
   }
   if (studio.step === 'structure') {
     return <StudioSteelFoot {...{ studio, words, phone, onSite }} footRef={panelsRef} />;
+  }
+  if (studio.step === 'wiring') {
+    return <StudioWiringFoot {...{ words, phone }} studio={steady} footRef={panelsRef} />;
   }
   // The Objects step's sheet is the roof's sheet, at the foot on every screen (`T-M05-003`).
   if (studio.step === 'objects') {

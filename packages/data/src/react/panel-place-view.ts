@@ -14,6 +14,8 @@ export type WhyAct =
   /** Into the Roof step: its edge gap, its type, or the side to measure. */
   | { readonly kind: 'change_gap' | 'change_type' | 'measure' | 'turn_on' }
   | { readonly kind: 'move_thing' | 'change_thing' }
+  /** Into the Wiring step, with the inverter in hand. */
+  | { readonly kind: 'move_box' }
   /** Panels put there at once, the design's other rows as they are. */
   | { readonly kind: 'lift' | 'use_shady' | 'add_more'; readonly count: number }
   /** The card, on this roof, with as many as it holds: more than a few, so it says what they change. */

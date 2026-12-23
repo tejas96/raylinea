@@ -67,7 +67,7 @@ const WORDS = {
   prefilled: /*i18n*/ { id: 'Creates your own SKU; the platform item stays unchanged.' },
   unpriced: /*i18n*/ { id: 'No price yet; a catalog manager adds it later.' },
   setBySettings: /*i18n*/ { id: 'Set by Catalog settings.' },
-  setByPicker: /*i18n*/ { id: 'Set by the component picker.' },
+  setByPicker: /*i18n*/ { id: 'The list you came from shows only this kind.' },
   returnedSettings: /*i18n*/ { id: 'Not added — everything you typed is still here.' },
   returnedPicker: /*i18n*/ { id: 'Not added or selected — everything you typed is still here.' },
   tryAgain: /*i18n*/ { id: 'Try again' },

@@ -17,6 +17,19 @@ export const refusedFor = (failure: unknown, refusal: DesignActRefusal): boolean
   failure instanceof DesignActRefusedError && failure.refusal === refusal;
 
 /**
+ * Why a save of the site did not land: the lead closed meanwhile, someone else saved the site since the
+ * page read it (the page now shows theirs), or anything else.
+ */
+export type SiteSaveFailure = 'host_closed' | 'site_changed' | 'other';
+
+export const siteSaveFailureOf = (failure: unknown): SiteSaveFailure | null => {
+  // Roofs left behind are a question, never a failure line.
+  if (failure === null || refusedFor(failure, 'roofs_off_site')) return null;
+  if (refusedFor(failure, 'host_closed')) return 'host_closed';
+  return refusedFor(failure, 'site_changed') ? 'site_changed' : 'other';
+};
+
+/**
  * A pin moved to another site (`roofs_off_site`): the refused save is held, the person is asked,
  * and only their yes sends it again with the roofs let go. `failed` goes to the save's `onFailed`.
  */

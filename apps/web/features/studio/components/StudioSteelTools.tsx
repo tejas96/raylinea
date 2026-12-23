@@ -1,4 +1,5 @@
 'use client';
+import type { TranslatedText } from '@raylinea/contracts';
 import type { FocusParts } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Pressable, ShellGlyph, type ShellGlyphName } from '@raylinea/ui';
@@ -59,6 +60,7 @@ export function StudioSteelTools({
   onAllSteel,
   allSteelOpen = false,
   phone,
+  label = words.steel.tools,
 }: {
   parts: FocusParts;
   editable: boolean;
@@ -78,6 +80,8 @@ export function StudioSteelTools({
   allSteelOpen?: boolean;
   /** A phone-width screen: the tools stand under More. */
   phone: boolean;
+  /** What the bar is called: the Wiring step has the same one with its own name. */
+  label?: TranslatedText;
 }) {
   if (phone) return null;
   const measure = parts.measure === 'shown';
@@ -87,7 +91,7 @@ export function StudioSteelTools({
   const all = steelRows > 0 ? (onAllSteel ?? null) : null;
   if (!measure && !undo && !redo && !addLeg && all === null) return null;
   return (
-    <div className="hg-studio-glass hg-steel-tools" role="toolbar" aria-label={words.steel.tools}>
+    <div className="hg-studio-glass hg-steel-tools" role="toolbar" aria-label={label}>
       {all === null ? null : (
         <Tool
           glyph="layers"

@@ -1,5 +1,5 @@
 'use client';
-import type { PanelsDrawn, SteelDrawn, StudioScreen } from '@raylinea/data/react';
+import type { PanelsDrawn, SteelDrawn, StudioScreen, WiringDrawn } from '@raylinea/data/react';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { useFormat } from '@raylinea/ui';
 import { type RefObject, useMemo, useRef } from 'react';
@@ -9,10 +9,12 @@ import type { WalkHandlesFeed } from './StudioSteelWalkways';
 import type { SceneScreen } from './scene-screen';
 import { type SteelInScene, useSteelInScene } from './steel-in-scene';
 import type { SteelMarksHandle } from './steel-marks-tap';
+import type { WiringMarksHandle } from './wiring-marks-handle';
 
 /**
- * The Panels step as the scene takes it: what it draws, and what the marks round a row say and do; and
- * the steel under the panels (`T-M05-005`), which turns them to glass in its own step.
+ * The Panels step as the scene takes it: what it draws, and what the marks round a row say and do; the
+ * steel under the panels (`T-M05-005`), which turns them to glass in its own step; and the wiring that
+ * joins them (`T-M05-006`).
  */
 export interface PanelsInScene {
   readonly drawn: PanelsDrawn;
@@ -32,6 +34,12 @@ export interface PanelsInScene {
   readonly views: SteelInScene;
   /** The walkways' ends and corners over the 3D, which hear each frame where the view stands. */
   readonly walks: RefObject<WalkHandlesFeed | null>;
+  /** The strings, the cables and the inverters, and their marks, which hear each frame. */
+  readonly wiring: {
+    readonly drawn: WiringDrawn;
+    readonly handle: RefObject<WiringMarksHandle | null>;
+    readonly screen: SceneScreen;
+  };
 }
 
 export function usePanelsInScene(
@@ -60,8 +68,14 @@ export function usePanelsInScene(
   const sizes = useMemo(() => ({ handle, bars, spots, screen }), [bars, spots, screen]);
   const views = useSteelInScene(studio, canvasWords);
   const walks = useRef<WalkHandlesFeed>(null);
+  const wires = useRef<WiringMarksHandle>(null);
+  const { wiringDrawn } = studio;
+  const wiring = useMemo(
+    () => ({ drawn: wiringDrawn, handle: wires, screen }),
+    [wiringDrawn, screen],
+  );
   return useMemo(
-    () => ({ drawn, steel, marks, sizes, views, walks }),
-    [drawn, steel, marks, sizes, views],
+    () => ({ drawn, steel, marks, sizes, views, walks, wiring }),
+    [drawn, steel, marks, sizes, views, wiring],
   );
 }

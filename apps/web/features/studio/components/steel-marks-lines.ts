@@ -1,5 +1,5 @@
 import type { SizeLaid, WorldPoint } from '@raylinea/data/react';
-import type { ScreenBox, ScreenPoint, ScreenProjector } from '@raylinea/domain';
+import type { CameraPose, ScreenBox, ScreenPoint, ScreenProjector } from '@raylinea/domain';
 import type { ChromeRoom } from '../hooks/use-chrome-room';
 
 /**
@@ -83,4 +83,30 @@ export function followMark(
   const dot = lines.querySelector('circle');
   dot?.setAttribute('cx', String(moved.from.x));
   dot?.setAttribute('cy', String(moved.from.y));
+}
+
+/** Where the lens's own scale up the screen stands in its projection's sixteen numbers. */
+const LENS_UP = 5;
+/** The lens's own scale up the screen: 1 where the view's half height is as far as it is deep. */
+export const lensUpOf = ({ projection }: Pick<CameraPose, 'projection'>): number =>
+  projection[LENS_UP] ?? 1;
+
+/** The eye's stand, to the mm and the thousandth: a frame drawn for anything else moves no mark. */
+const STAND_DIGITS = 3;
+/** The lens, finer: a view's middle gliding a pixel moves its numbers by about a thousandth. */
+const LENS_DIGITS = 6;
+
+/**
+ * Where the view stands, as one word: the eye, its turn, the lens and the screen. The lens counts: a sheet
+ * sliding in or a bar growing glides the view's middle by the lens alone (`useGlidingMiddle`), with the
+ * camera still, and the marks must go with the steel then too.
+ */
+export function standOf(
+  pose: CameraPose,
+  size: { readonly width: number; readonly height: number },
+) {
+  const { position: at, quaternion: turn } = pose;
+  const stand = [at.x, at.y, at.z, turn.x, turn.y, turn.z, turn.w, size.width, size.height];
+  const lens = Array.from(pose.projection, (n) => n.toFixed(LENS_DIGITS));
+  return [...stand.map((n) => n.toFixed(STAND_DIGITS)), ...lens].join('|');
 }

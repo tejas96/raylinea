@@ -16,6 +16,10 @@
  * the walkways it offers and the panels each brings in reach (`walkOffersOf`); the lanes a walkway keeps
  * to are on the index, where one drawn by hand snaps to them.
  *
+ * So does the Wiring step's maker (`T-M05-006`): the strings of a roof on any number of inverters, where
+ * those stand, and the ways of the cables. What a hand does to a string and what is wrong with one are on
+ * the index: the page answers each tap itself.
+ *
  * Belongs here: pure roof and site geometry. Never here: a reducer, a view model, anything a screen of the
  * phone app needs.
  */
@@ -163,6 +167,7 @@ export {
 } from './studio/roof-slope-way';
 export { roofTopMarksOf } from './studio/roof-top-marks-build';
 export { outlinesApart, SAME_BUILDING_M } from './studio/roof-touch';
+export { touchedBy } from './studio/roof-touched';
 export { roofNumberOf } from './studio/roof-values';
 export { roofNumberReset, roofNumberSet } from './studio/roof-values-set';
 export { type RoofsWorked, roofsWorked, type WorkedBefore } from './studio/roof-worked';
@@ -313,3 +318,4 @@ export { type JoinDrop, joinDropOf } from './studio/steel-cuts-hand';
 export * from './studio/steel-kernel';
 export * from './studio/steel-maker-kernel';
 export { walkOffersOf } from './studio/steel-walks-offers';
+export * from './studio/wiring-kernel';

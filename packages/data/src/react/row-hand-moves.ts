@@ -182,7 +182,7 @@ export function rowHandMoves(context: HandContext): {
         const { row: next, stop } =
           typeof cell === 'number' ? rowToggled(at, cell) : rowPulling(at, cell, 1);
         if (next === null) {
-          if (keep([])) dispatch({ type: 'pick_row', row: null });
+          keep([]);
           return;
         }
         says(stop);
@@ -213,10 +213,8 @@ export function rowHandMoves(context: HandContext): {
       says(null);
       keepAll([row, ...(ready?.others ?? [])].map((each) => rowLocked(each, locked)));
     },
-    deleteRow: () =>
-      open(() => {
-        if (commit((now) => rowsGone(now, inHand))) pick([]);
-      }),
+    // The hand lets go by itself once the row is gone: a question asked first may still keep it.
+    deleteRow: () => open(() => void commit((now) => rowsGone(now, inHand))),
     otherPanel: () =>
       open((at) => dispatch({ type: 'open_picker', picked: kindKeyOf(at), row: at.row.id })),
     raiseOver: () =>

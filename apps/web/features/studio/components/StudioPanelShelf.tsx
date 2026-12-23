@@ -2,18 +2,13 @@
 import { PANEL_SIDE_MIN_MM } from '@raylinea/domain';
 import { Button, ShellGlyph, useFormat } from '@raylinea/ui';
 import { useEffect, useRef } from 'react';
+import { radioWalk } from '../hooks/radio-walk';
 import { usePickedInView } from '../hooks/use-picked-in-view';
 import { StudioPanelCard } from './StudioPanelCard';
 import type { PickerFacts } from './StudioPanelUse';
 
 /** The next page is asked this many cards' widths before the shelf's end. */
 const ASK_AHEAD = 3;
-const WALK: Readonly<Record<string, number>> = {
-  ArrowRight: 1,
-  ArrowDown: 1,
-  ArrowLeft: -1,
-  ArrowUp: -1,
-};
 /** The shelf's waiting cards, while the first panels are read. */
 const WAITING = ['a', 'b', 'c', 'd', 'e'];
 
@@ -80,16 +75,14 @@ export function StudioPanelShelf(facts: PickerFacts) {
     at.addEventListener('wheel', turned, { passive: false });
     return () => at.removeEventListener('wheel', turned);
   }, []);
-  const walk = (from: number) => (key: string) => {
-    const by = WALK[key];
-    if (by === undefined) return false;
-    const next = cards[from + by];
-    if (next !== undefined) {
-      moves.pickPanel(next.key);
-      shelf.current?.querySelectorAll<HTMLElement>('[role="radio"]')[from + by]?.focus();
-    }
-    return true;
-  };
+  const walk = radioWalk(
+    shelf,
+    cards.map(
+      ({ key }) =>
+        () =>
+          moves.pickPanel(key),
+    ),
+  );
   const longestMm = Math.max(PANEL_SIDE_MIN_MM, ...cards.map((card) => card.spec.lengthMm ?? 0));
   const stop = picked?.key ?? cards[0]?.key;
   const none = read.kind === 'ready' && cards.length === 0;

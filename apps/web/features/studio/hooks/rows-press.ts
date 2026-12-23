@@ -2,6 +2,7 @@
 import { type RowGrip, type StudioScreen, typesText } from '@raylinea/data/react';
 import { type PointerEvent, type RefObject, useEffect, useRef } from 'react';
 import type { StudioDrive } from '../components/StudioCameraRig';
+import type { WiringMarksHandle } from '../components/wiring-marks-handle';
 import { pointerScaleAt } from '../snap-reach';
 import { useBoxDrag, useGroundDrag } from './area-press';
 import { keyFieldOf } from './key-field';
@@ -9,6 +10,7 @@ import { sightsNear, sightThrough } from './map-sights';
 import { useObjectsDrag } from './objects-hover';
 import { useSteelLegPress } from './steel-leg-press';
 import { useSteelPartPress } from './steel-part-press';
+import { useWiringDrag } from './wiring-press';
 
 /** A press that moves less than this, in CSS pixels, is a tap; more drags what it holds. */
 const DRAG_PX = 6;
@@ -119,18 +121,28 @@ function useRowKeys({ panels, measure }: Pick<StudioScreen, 'panels' | 'measure'
 }
 
 /**
- * What a press on the model drags: the thing picked in the Objects step (`T-M05-003`, frame 10), or
- * the row in hand in the Panels step. Each part returns `true` when the press was one of theirs.
+ * What a press on the model drags: the thing picked in the Objects step (`T-M05-003`, frame 10), the
+ * row in hand in the Panels step, a part of the steel, or the wiring's strings and boxes. Each part
+ * returns `true` when the press was one of theirs.
  */
-export function useModelDrags(studio: StudioScreen, drive: RefObject<StudioDrive | null>) {
+export function useModelDrags(
+  studio: StudioScreen,
+  drive: RefObject<StudioDrive | null>,
+  /** The wiring's marks, which know where a point of the house falls on the screen. */
+  wiringMarks: RefObject<WiringMarksHandle | null>,
+  /** Where the loupe stands for a finger that paints; `null` takes it away. */
+  onAim: (at: { readonly x: number; readonly y: number } | null) => void,
+) {
   const thing = useObjectsDrag(studio, drive);
   const row = useRowsDrag(studio, drive);
   const safety = useGroundDrag(studio, drive);
   const box = useBoxDrag(studio, drive);
   const leg = useSteelLegPress(studio, drive);
   const part = useSteelPartPress(studio, drive);
+  const wiring = useWiringDrag(studio, drive, wiringMarks, onAim);
   useRowKeys(studio);
   return {
+    wiringTap: wiring.tap,
     // While Measure runs nothing is taken in hand: Measure only looks.
     down: (event: PointerEvent<HTMLDivElement>) =>
       !studio.measure.on &&
@@ -139,21 +151,24 @@ export function useModelDrags(studio: StudioScreen, drive: RefObject<StudioDrive
         row.down(event) ||
         box.down(event) ||
         leg.down(event) ||
-        part.down(event)),
+        part.down(event) ||
+        wiring.down(event)),
     move: (event: PointerEvent<HTMLDivElement>) =>
       safety.move(event) ||
       thing.move(event) ||
       row.move(event) ||
       box.move(event) ||
       leg.move(event) ||
-      part.move(event),
+      part.move(event) ||
+      wiring.move(event),
     up: (event: PointerEvent<HTMLDivElement>) =>
       safety.up(event) ||
       thing.up(event) ||
       row.up(event) ||
       box.up(event) ||
       leg.up(event) ||
-      part.up(event),
+      part.up(event) ||
+      wiring.up(event),
     cancel: (event?: PointerEvent<HTMLDivElement>) => {
       safety.cancel(event);
       thing.cancel(event);
@@ -161,6 +176,7 @@ export function useModelDrags(studio: StudioScreen, drive: RefObject<StudioDrive
       box.cancel(event);
       leg.cancel(event);
       part.cancel(event);
+      wiring.cancel(event);
     },
   };
 }

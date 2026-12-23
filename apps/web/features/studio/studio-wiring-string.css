@@ -1,0 +1,149 @@
+/* A string in the hand, a cable and a number (`T-M05-006`, `A3`, `A5`, `E63`). */
+
+/* A string in cells (`A3`). */
+.hg-string-count {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.hg-string-steps {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.hg-string-cells {
+  display: flex;
+  flex: 1;
+  gap: calc(var(--sp-1) - var(--hg-studio-line));
+  min-inline-size: 0;
+}
+
+.hg-string-cells[data-many="true"] {
+  gap: var(--sp-0-5);
+}
+
+.hg-string-cell {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  max-inline-size: calc(var(--sp-6) + var(--sp-0-5));
+  block-size: calc(var(--sp-6) + var(--sp-0-5));
+  border-radius: var(--sp-1);
+  background: var(--hg-string);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  transition: background var(--dur-fast) var(--ease-standard);
+}
+
+/* Empty places: more fit there, and under the least that must be on it a thicker foot. */
+.hg-string-cell:is([data-cell="room"], [data-cell="least"]) {
+  background: none;
+  box-shadow: inset 0 0 0 var(--hg-studio-line) var(--text-tertiary);
+}
+
+.hg-string-cell[data-cell="least"] {
+  box-shadow:
+    inset 0 0 0 var(--hg-studio-line) var(--text-tertiary),
+    inset 0 calc(-1 * var(--sp-1)) 0 var(--text-tertiary);
+}
+
+.hg-string-cell[data-cell="waits"] {
+  background: var(--warning);
+  color: var(--scene-string-ink);
+}
+
+.hg-string-cell[data-cell="breaks"] {
+  background: var(--danger);
+  color: var(--text-inverse);
+}
+
+.hg-string-scale {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  font-size: var(--fs-body-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+.hg-string-scale > :first-child {
+  font-weight: var(--fw-medium);
+  color: var(--text-primary);
+}
+
+.hg-string-scale[data-steps="true"] {
+  padding-inline: calc(var(--touch-min) + var(--sp-2));
+}
+
+.hg-string-all {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-4);
+  padding-inline: var(--sp-1);
+}
+
+/* A cable's sizes cut across (`A5`). */
+.hg-wiring-size {
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.hg-wiring-size:disabled {
+  opacity: 0.5;
+}
+
+.hg-wiring-size.hg-wiring-tone-amber .hg-wiring-said > small {
+  color: var(--warning-text);
+}
+
+.hg-cable-art {
+  inline-size: var(--sp-10);
+  block-size: var(--sp-10);
+}
+
+.hg-cable-sheath {
+  fill: var(--scene-wire-sheath);
+}
+
+.hg-cable-copper {
+  fill: var(--scene-wire-copper);
+}
+
+/* One number (`E63`): its value large, its slider under it. */
+.hg-wiring-number {
+  display: grid;
+  gap: var(--sp-1);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0 var(--sp-1);
+  border: 0;
+}
+
+.hg-wiring-number-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hg-wiring-number-value {
+  font-family: var(--font-display);
+  font-size: var(--fs-figure);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+@media (width < 968px) {
+  .hg-string-steps {
+    gap: var(--sp-1);
+  }
+
+  .hg-string-cells {
+    gap: var(--sp-0-5);
+  }
+
+  .hg-string-scale[data-steps="true"] {
+    padding-inline: var(--sp-1);
+  }
+}

@@ -115,3 +115,12 @@ export type RoofHit =
  * not (behind the camera). Two heights make the line.
  */
 export type SightAt = (heightM: number) => GroundPoint | null;
+
+/** What a finger touched: a wall of a roof, its top, or the ground. */
+export interface Touched {
+  /** The roof's place in the design; `null` for the ground. */
+  readonly roof: number | null;
+  readonly wall: boolean;
+  readonly at: GroundPoint;
+  readonly upM: number;
+}

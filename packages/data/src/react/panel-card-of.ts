@@ -5,6 +5,7 @@ import {
   materialFragile,
   type PanelKind,
   type PanelLayout,
+  type PanelLineFacts,
   type PanelLineSaid,
   type PanelMarketFacts,
   type PanelNeed,
@@ -26,6 +27,7 @@ import {
   unitsCoveredPercent,
 } from '@raylinea/domain';
 import { roofMountingOf } from '@raylinea/domain/studio-kernel';
+import type { CardKept } from './card-kept';
 import type { NothingFits, PanelsCover, PanelsMade, RoofWithNone } from './panel-card-view';
 import type { PanelOffered } from './panel-kind-of';
 import type { RoofToLay } from './panels-asks';
@@ -98,7 +100,7 @@ const BY_WEIGHT: ReadonlySet<PanelRow['hold']> = new Set(['blocks', 'weights']);
 /** A roof of sheets or tiles: the panels hang on them and on what carries them. */
 const SHEETS: ReadonlySet<RoofMounting> = new Set(['metal', 'tile', 'cement']);
 
-/** The lines the card says, the most serious first. */
+/** The lines the card says: the strings that go first, for that is work undone, then the most serious. */
 export function linesOf(input: {
   readonly layout: PanelLayout;
   readonly count: number;
@@ -113,6 +115,8 @@ export function linesOf(input: {
   readonly rows: readonly RowDraft[];
   readonly kind: PanelKind | null;
   readonly standingKw: number;
+  /** The rows that stay on these roofs. */
+  readonly kept: CardKept;
 }): readonly PanelLineSaid[] {
   const { layout, count, panel, need, facts, document, rows } = input;
   const used = usedOf(layout, count);
@@ -152,7 +156,24 @@ export function linesOf(input: {
         : null,
     oneSide: sides.length === 1 && only !== undefined ? only.share : null,
     noWayUp: used.filter((roof) => roof.noWayUp).map((roof) => roof.on),
+    stringsGo: stringsGoing(document, isUsed, input.kept),
   });
+}
+
+/** How many strings have a panel on a row that goes for the new ones, and whether none keeps another. */
+function stringsGoing(
+  document: StudioDocument,
+  laidOn: ReadonlySet<string>,
+  { stays, again }: CardKept,
+): PanelLineFacts['stringsGo'] {
+  const stay = new Set([...stays, ...again].map(({ id }) => id));
+  const rows = panelsOf(document).rows.filter(({ id, on }) => laidOn.has(on) && !stay.has(id));
+  const go = new Set(rows.map(({ id }) => id));
+  const strings = document.wiring?.strings ?? [];
+  return {
+    count: strings.filter(({ runs }) => runs.some(({ row }) => go.has(row))).length,
+    all: strings.every(({ runs }) => runs.every(({ row }) => go.has(row))),
+  };
 }
 
 /** The names of some roofs of the design, in its order. */

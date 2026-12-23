@@ -59,8 +59,6 @@ export const WIRING_FACT_MAX = 1_000_000;
 export const WIRING_INPUTS_MAX = 1_000;
 /** The facts one model may have, each a dotted path a person may have typed. */
 export const WIRING_FILLED_IN_MAX = 80;
-/** Notes answered, each one word of `WiringNote`. */
-export const WIRING_SETTLED_MAX = 40;
 
 /** The three wires of a 3-phase supply. */
 export const WIRING_PHASES = [1, 2, 3] as const;
@@ -174,6 +172,8 @@ export interface WiredString {
   readonly runs: readonly PanelRun[];
   /** Its plus and minus ends are swapped. */
   readonly flip?: true;
+  /** A person read that shade pulls it down, and left it so. */
+  readonly shadeLeft?: true;
   /** A person's once a hand changed it: the studio then never cuts it again by itself. */
   readonly setBy: ValueSetter;
 }
@@ -207,10 +207,12 @@ export interface WiredOptimisers {
  * `backup` is the switch that cuts the house off the street in a power cut.
  */
 export interface WiredBoard {
-  readonly kind: Stored<'ac' | 'main' | 'dc' | 'backup' | 'solar_meter' | 'lock_switch'>;
+  readonly kind: Stored<
+    'ac' | 'main' | 'dc' | 'backup' | 'solar_meter' | 'lock_switch' | 'controller'
+  >;
   /** Empty where only small inverters feed it. */
   readonly boxes: readonly BoxId[];
-  /** Which one, from 0: of the combiners of one central box, or of the AC boards of small inverters. */
+  /** Which one, from 0: of the combiners of one central box, or of the AC or main boards of small inverters. */
   readonly nth?: number;
   readonly place: WirePlace;
 }
@@ -265,14 +267,6 @@ export interface WiringAir {
   readonly station: WiringStation | null;
 }
 
-/** A note a person answered once: it is not said again. */
-export type WiringNote =
-  | 'over_load'
-  | 'box_in_sun'
-  | 'cold_guess'
-  | 'catalog_changed'
-  | 'box_too_big';
-
 export interface StudioWiring {
   /** The maker's method (`WIRING_MAKER`). */
   readonly maker: number;
@@ -285,7 +279,7 @@ export interface StudioWiring {
   /** The numbers of the last string id and the last box id given. */
   readonly lastString: number;
   readonly lastBox: number;
-  /** Absent: not told, and a guess is drawn. */
+  /** Of the system's own setting: a guess. Absent: no place was found to draw one. */
   readonly meter?: WirePlace;
   /** The main electrical panel where solar joins, in a shop or a factory. Absent: at the meter. */
   readonly joins?: WirePlace;
@@ -305,7 +299,6 @@ export interface StudioWiring {
   /** Panels a person chose to leave on no string. */
   readonly leftOut?: readonly PanelRun[];
   readonly air: WiringAir;
-  readonly settled?: readonly Stored<WiringNote>[];
 }
 
 /** Whether a string ends on a box, and not on a line of small inverters. */

@@ -6,7 +6,7 @@ import {
   useViewCalm,
   type WorldPoint,
 } from '@raylinea/data/react';
-import type { CameraPose, ScreenBox, ScreenProjector } from '@raylinea/domain';
+import type { ScreenBox, ScreenProjector } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Pressable, useFormat } from '@raylinea/ui';
 import {
@@ -24,8 +24,10 @@ import {
   followMark,
   keptOf,
   leadOf,
+  lensUpOf,
   sizeLineOf,
   sizeMovedOf,
+  standOf,
   worldOnScreen,
 } from './steel-marks-lines';
 import { type MarkMeasure, markMeasureOf, sizeSayOf } from './steel-marks-say';
@@ -40,27 +42,7 @@ import { type SizesHeld, steelTapped } from './steel-marks-tap';
  */
 
 const NONE: readonly SizeLaid[] = [];
-/** The eye's stand, to the mm and the thousandth: a frame drawn for anything else moves no mark. */
-const STAND_DIGITS = 3;
-/** The lens, finer: a view's middle gliding a pixel moves its numbers by about a thousandth. */
-const LENS_DIGITS = 6;
-
-/**
- * Where the view stands, as one word: the eye, its turn, the lens and the screen. The lens counts: a sheet
- * sliding in or a bar growing glides the view's middle by the lens alone (`useGlidingMiddle`), with the
- * camera still, and the marks must go with the steel then too.
- */
-function standOf(pose: CameraPose, size: { readonly width: number; readonly height: number }) {
-  const { position: at, quaternion: turn } = pose;
-  const stand = [at.x, at.y, at.z, turn.x, turn.y, turn.z, turn.w, size.width, size.height];
-  const lens = Array.from(pose.projection, (n) => n.toFixed(LENS_DIGITS));
-  return [...stand.map((n) => n.toFixed(STAND_DIGITS)), ...lens].join('|');
-}
-
 type SteelMarksStudio = Pick<StudioScreen, 'steel' | 'steelDrawn' | 'units' | 'view'>;
-
-/** Where the lens's own scale up the screen stands in its projection's sixteen numbers. */
-const LENS_UP = 5;
 
 /** Where a mark stands, as one word: a mark at a new place fades in. */
 const placeOf = (one: SizeLaid): string => `${one.box.x},${one.box.y}`;
@@ -223,7 +205,7 @@ export function StudioSteelMarks({
       frame(screen, size, pose) {
         const stand = standOf(pose, size);
         const moved = stand !== seen.current.stand;
-        const lens = pose.projection[LENS_UP] ?? 1;
+        const lens = lensUpOf(pose);
         seen.current = { screen, size, eye: pose.position, lens, stand };
         if (!moved) return;
         latest.current.follow();

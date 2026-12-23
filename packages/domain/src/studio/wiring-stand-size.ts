@@ -1,0 +1,59 @@
+import type { InverterFacts } from './wiring';
+
+/** What the things of a wiring measure (`T-M05-006`). */
+
+/** What a box measures, with the free space it needs round it. */
+export interface StandSize {
+  readonly wideM: number;
+  readonly highM: number;
+  readonly deepM: number;
+  readonly sideM: number;
+  readonly aboveM: number;
+  readonly belowM: number;
+}
+
+const MM = 1000;
+/** A box whose datasheet gives no size, by its kW: small ones on a wall, one as big as a cupboard. */
+const SIZE_ELSE = { wideM: 0.4, highM: 0.52, deepM: 0.2 };
+const BIG_ELSE = { wideM: 1.05, highM: 0.66, deepM: 0.36 };
+const BIG_FROM_KW = 50;
+/** The free space where the manual is silent. */
+const SIDE_M = 0.3;
+const ABOVE_M = 0.5;
+const BELOW_M = 0.5;
+
+/** What an inverter takes on a wall, from its datasheet; ours where it is silent. */
+export function standSizeOf(spec: InverterFacts): StandSize {
+  const metres = (mm: number | null | undefined, or: number) => (mm == null ? or : mm / MM);
+  if (spec.kind !== 'inverter')
+    return { ...SIZE_ELSE, sideM: SIDE_M, aboveM: ABOVE_M, belowM: BELOW_M };
+  const other = (spec.acKw ?? 0) >= BIG_FROM_KW ? BIG_ELSE : SIZE_ELSE;
+  return {
+    wideM: metres(spec.widthMm, other.wideM),
+    highM: metres(spec.heightMm, other.highM),
+    deepM: metres(spec.depthMm, other.deepM),
+    sideM: metres(spec.clearance?.sideMm, SIDE_M),
+    aboveM: metres(spec.clearance?.aboveMm, ABOVE_M),
+    belowM: metres(spec.clearance?.belowMm, BELOW_M),
+  };
+}
+
+const HAIR = 1e-6;
+
+/** Whether a box needs more room somewhere than another one of `had`. */
+export const growsPast = (size: StandSize, had: StandSize): boolean =>
+  size.wideM > had.wideM + HAIR ||
+  size.highM > had.highM + HAIR ||
+  size.deepM > had.deepM + HAIR ||
+  size.sideM > had.sideM + HAIR ||
+  size.aboveM > had.aboveM + HAIR ||
+  size.belowM > had.belowM + HAIR;
+
+/** The room beside a box where the AC board of its group stands. */
+export const BOARD_ROOM_M = 0.5;
+
+/** A board, a switch or the meter: a small case. */
+export const SMALL_CASE: StandSize = {
+  ...{ wideM: 0.3, highM: 0.36, deepM: 0.14 },
+  ...{ sideM: 0.1, aboveM: 0.1, belowM: 0.1 },
+};

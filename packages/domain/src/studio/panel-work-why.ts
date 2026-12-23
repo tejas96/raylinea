@@ -86,6 +86,8 @@ function standsThere({ work, asked, room }: Read): Found | null {
       return found({ kind: 'shed', roof: id }, ground);
     case 'free':
       return found({ kind: 'free', area: id }, ground);
+    case 'box':
+      return found({ kind: 'box', box: id }, ground);
     case 'rod':
       return found({ kind: 'rod', rod: id }, ground);
     case 'cross_way':

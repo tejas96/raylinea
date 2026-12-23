@@ -4,6 +4,7 @@ import type { RoofScene } from '@raylinea/domain';
 import { useMemo } from 'react';
 import type { SceneFit } from '../components/camera-poses';
 import { weatherRoundTops } from '../components/weather-scene';
+import { livesIn3d } from '../constants';
 
 type RoofTop = NonNullable<SceneFit['tops']>[number];
 const NO_ROWS: readonly PanelRowShown[] = [];
@@ -57,7 +58,7 @@ export function useRoofTops(
   inRows: boolean,
 ): SceneFit['tops'] {
   const asked = inRows && view !== 'top';
-  const whole = step === 'structure';
+  const whole = livesIn3d(step);
   const [roofs, levels] = [shown?.roofs, scene.levels];
   const rows = whole ? panelsDrawn.rows : NO_ROWS;
   const round = whole ? weatherRoundTops(steelDrawn.weather) : NO_TOPS;

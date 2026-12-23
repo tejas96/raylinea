@@ -46,10 +46,11 @@ export function formatLength(
   pack: FormatPack,
   metres: number,
   system: MeasurementSystem = pack.measurementSystem,
+  digits = 1,
 ): string {
   const imperial = system === 'imperial';
   const value = imperial ? metres / METRES_PER_FOOT : metres;
-  return `${formatNumber(pack, value, { maximumFractionDigits: 1 })}${NBSP}${imperial ? 'ft' : 'm'}`;
+  return `${formatNumber(pack, value, { maximumFractionDigits: digits })}${NBSP}${imperial ? 'ft' : 'm'}`;
 }
 
 /** Millimetres in a metre: a steel size is held in millimetres, a length in metres. */

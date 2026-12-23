@@ -9,7 +9,7 @@ import {
   wiringReadable,
   wiringRulesOf,
 } from '@raylinea/domain';
-import type { SteelBayQuestion } from './steel-held';
+import type { SteelBayQuestion } from './steel-held-ask';
 
 /**
  * One change of the design; `false` where nothing was written: refused (a reader, the save's size, a
@@ -27,12 +27,17 @@ export type PanelsCommit = (
 /** A person's change of the whole design, with the question the step asks of it itself, if any. */
 export type DesignChange = (next: History<StudioDocument>, asks?: SteelBayQuestion) => boolean;
 
-/** The part of the design a step changes: the Panels step's panels, the Structure step's steel. */
-type StepPart = 'panels' | 'steel';
+/** The part of the design a step changes: the panels, the steel, or the wiring. */
+type StepPart = 'panels' | 'steel' | 'wiring';
 
-/** The part as a person sees it: who set a number changes nothing on the screen. */
+/**
+ * The part as a person sees it: who set a number changes nothing on the screen. Of the wiring it does: a
+ * string or a place that is now a person's own stays when the roof is shared anew.
+ */
 const seen = (document: StudioDocument, part: StepPart): string =>
-  JSON.stringify(document[part] ?? null, (key, value) => (key === 'setBy' ? undefined : value));
+  JSON.stringify(document[part] ?? null, (key, value) =>
+    key === 'setBy' && part !== 'wiring' ? undefined : value,
+  );
 
 /** Only the part was made anew, and it is what it was: a slider moved and put back. */
 const sameSeen = (was: StudioDocument, next: StudioDocument, part: StepPart): boolean =>

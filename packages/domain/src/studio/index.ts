@@ -257,6 +257,7 @@ export {
 } from './roof-type';
 export * from './scene-detail';
 export * from './screen-point';
+export { boxesMeet, screenRoomOf } from './screen-room';
 export * from './site';
 export * from './site-data';
 export * from './site-form';

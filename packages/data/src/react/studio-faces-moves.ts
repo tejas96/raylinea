@@ -7,6 +7,7 @@ import {
   type RoofStepEvent,
   type RoofStepState,
   roofsBox,
+  type StepInHand,
   type StudioDocument,
 } from '@raylinea/domain';
 import { handFacesCleared } from '@raylinea/domain/studio-kernel';
@@ -29,6 +30,8 @@ export function studioFacesMoves(args: {
   /** Faces are drawn in the top view: the camera flies there. */
   toTop: () => void;
   startFaces: (roof: number) => void;
+  /** The step in hand: a change another one made is named by its step. */
+  here: StepInHand;
   /** The sheet's own pick of a shape, and the sheet open, on its roof. */
   pickShape: (shape: RoofShape) => void;
   sheet: { readonly roof: number } | null;
@@ -51,8 +54,9 @@ export function studioFacesMoves(args: {
     const at = latest.current;
     if (at === null) return;
     const now = step.current;
-    const on = historyStep(at, undone);
-    act({ kind: 'history', undone, change: on.change, after: on.next.present });
+    const on = historyStep(at, undone, args.here);
+    const { step: madeIn, next } = on;
+    act({ kind: 'history', undone, change: on.change, step: madeIn, after: next.present });
     change(on.next);
     const faces = now.kind === 'drawing' ? now.faces : undefined;
     if (faces !== undefined && !facesStillDrawn(on.next.present, faces)) act({ kind: 'cancel' });

@@ -1,13 +1,14 @@
 'use client';
 import type { DesignDetail } from '@raylinea/contracts';
-import type {
-  Coordinate,
-  FormatPack,
-  History,
-  RoofFacts,
-  RoofScene,
-  StudioDocument,
-  StudioView,
+import {
+  type Coordinate,
+  type FormatPack,
+  type History,
+  type RoofFacts,
+  type RoofScene,
+  type StudioDocument,
+  type StudioView,
+  showsSteel,
 } from '@raylinea/domain';
 import { useMemo } from 'react';
 import type { PanelsDrawn } from './panels-drawn';
@@ -35,6 +36,8 @@ export function useStudioPanels(input: {
   /** The design as the screen shows it: its roofs, and its rows with them, at the places on screen. */
   readonly shown: StudioDocument | null;
   readonly editable: boolean;
+  /** A change is held for a question: what it shows may still be taken back. */
+  readonly asking: boolean;
   /** LiDAR only looks: its roofs stand at their true places, and no act of this step works inside it. */
   readonly lidarOn: boolean;
   readonly scene: RoofScene;
@@ -49,15 +52,16 @@ export function useStudioPanels(input: {
 }): {
   readonly screen: PanelsScreen;
   readonly drawn: PanelsDrawn;
-  /** What the panels' layout stands on, in the Panels and Structure steps; `null` while it is read. */
+  /** What the panels' layout stands on, from the Panels step on; `null` while it is read. */
   readonly ground: PanelGround | null;
 } {
   const { document, shown, scene, formats, steps, opened } = input;
   const here = steps.step === 'panels';
   const roofStands = (document?.roofs.length ?? 0) > 0;
   const sun = useSunYield(input.designId, roofStands);
-  // The Structure step reads the same ground: rail-less turns the panels with this step's own layout.
-  const grounded = here || steps.step === 'structure';
+  // The Structure step reads the same ground: rail-less turns the panels with this step's own layout. So
+  // does the Wiring step: its inverters and cables stand on it.
+  const grounded = here || showsSteel(steps.step);
   const ground = usePanelDesign({
     ...{ here: grounded, document, facts: input.facts, formats, pin: input.pin, site: input.site },
     sun,
@@ -70,7 +74,7 @@ export function useStudioPanels(input: {
   const { screen, offer } = usePanelsStep({
     ...{ stands, shown: onScreen, flat: input.view === 'top', pin: input.pin },
     ...{ document, latest: input.latest, change: input.change, setFull: input.setFull },
-    ...{ here, editable: input.editable && !input.lidarOn },
+    ...{ here, editable: input.editable && !input.lidarOn, asking: input.asking },
     ...{ ground, scene, sun, formats, facts: formats.panels, roofFacts: input.facts },
     subject: opened?.subject ?? null,
     loadKw: opened?.site.sanctionedLoadKw ?? null,

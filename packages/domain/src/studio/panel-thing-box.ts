@@ -17,7 +17,11 @@ export function thingHalves(object: SiteObject, gapM: number) {
 }
 
 /** A place beside its middle, along its own sides. */
-export function besideThing({ at, turnDeg }: SiteObject, along: number, back: number): GroundPoint {
+export function besideThing(
+  { at, turnDeg }: Pick<SiteObject, 'at' | 'turnDeg'>,
+  along: number,
+  back: number,
+): GroundPoint {
   const turn = -turnDeg * RADIANS;
   return {
     east: at.east + along * Math.cos(turn) - back * Math.sin(turn),

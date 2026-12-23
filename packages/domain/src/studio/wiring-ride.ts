@@ -2,6 +2,7 @@ import type { StudioDocument } from './document';
 import { type GroundPoint, savedPoint } from './ground';
 import { roofMovesOf } from './objects-ride';
 import { sizedMoveOn } from './panels-ride';
+import { placesShownOf } from './picture-places';
 import type { PicturePlace } from './pictures';
 import {
   type GroundSpot,
@@ -49,6 +50,35 @@ export function wiringSizedWith(
   const roof = sizedMoveOn(roofs, scaled);
   const moves = withGround ? { roof, ground } : { roof };
   return { ...document, wiring: wiringPlaced(wiring, moves) };
+}
+
+/**
+ * The design with its wiring's things at their places on `place`, where the shade model reads them: each
+ * on a roof goes `by` its roof's shift; each on the ground stands at the place it had there, else where
+ * the roofs say. Read, never stored.
+ */
+export function wiringAtPlaces(
+  document: StudioDocument,
+  place: PicturePlace,
+  by: ReadonlyMap<string, GroundPoint>,
+  guess: () => GroundPoint,
+): Pick<StudioDocument, 'wiring'> {
+  const { wiring } = document;
+  if (wiring === undefined) return {};
+  if (place === placesShownOf(document)) return { wiring };
+  const opened = document.shiftBy?.[place] !== undefined;
+  const elsewhere = guess();
+  const moves = {
+    roof: (id: string) => {
+      const shift = by.get(id);
+      return shift && { place: (at: GroundPoint) => plus(at, shift), turnDeg: 0 };
+    },
+    ground: ({ at, shiftBy }: GroundSpot): GroundSpot => ({
+      at: plus(at, (opened ? shiftBy?.[place] : undefined) ?? elsewhere),
+      shiftBy,
+    }),
+  };
+  return { wiring: wiringPlaced(wiring, moves) };
 }
 
 /** A switch of the picture on screen, as the wiring's things on the ground follow it. */

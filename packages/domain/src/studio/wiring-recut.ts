@@ -1,20 +1,16 @@
-import type { StudioDocument } from './document';
 import type { StringOnBox, WiredString } from './wiring';
-import { type EqualCut, equalCutOf, type WiringRules } from './wiring-lengths';
+import { type EqualCut, equalCutOf } from './wiring-lengths';
 import { levelled } from './wiring-level';
 import type { PanelAt } from './wiring-runs';
 import {
   cutByUs,
   type InputFit,
   inputFitOf,
-  inputKey,
   panelsOn,
   stringAdded,
   stringSet,
   stringsAt,
   type WiringWork,
-  wiringOfWork,
-  wiringWorkOf,
 } from './wiring-work';
 
 /**
@@ -116,21 +112,4 @@ export function inputCut(
   for (const { string } of gone) stringSet(work, string, []);
   for (const [i, string] of strings.entries()) stringSet(work, string, next[i] ?? []);
   return spare;
-}
-
-/**
- * The design with the strings of these inputs cut again, equal on each: their panels changed. A panel
- * that is over stays on no string.
- */
-export function wiringRecut(
-  document: StudioDocument,
-  inputs: readonly StringOnBox[],
-  rules: WiringRules,
-): StudioDocument {
-  const { wiring } = document;
-  if (wiring === undefined || inputs.length === 0) return document;
-  const work = wiringWorkOf(document, wiring, rules);
-  const seen = new Map(inputs.map((to) => [inputKey(to), to]));
-  for (const to of seen.values()) inputCut(work, to);
-  return { ...document, wiring: wiringOfWork(work) };
 }

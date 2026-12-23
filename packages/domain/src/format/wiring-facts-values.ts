@@ -25,6 +25,7 @@ const DC_CABLE: CableTable = {
     { upToC: 80, share: 0.84 },
     { upToC: 90, share: 0.75 },
   ],
+  hotKindPastC: null,
   source: 'EN 50618, as a cable maker lists it (AEI Cables, H1Z2Z2-K, December 2020).',
 };
 
@@ -54,9 +55,12 @@ const AC_CABLE: CableTable = {
     { upToC: 50, share: 0.71 },
     { upToC: 55, share: 0.61 },
     { upToC: 60, share: 0.5 },
+    { upToC: 80, share: 0.5 },
+    { upToC: 85, share: 0.35 },
   ],
+  hotKindPastC: 60,
   source:
-    'IEC 60364-5-52, tables B.52.4 and B.52.14, on a wall. The paper is paid: an engineer confirms.',
+    'IEC 60364-5-52, tables B.52.4 and B.52.14, on a wall. PVC carries nothing much past 60 °C: from there the shares are of a cable with XLPE cover (tables B.52.5 and B.52.14), which carries at least this much. The paper is paid: an engineer confirms.',
 };
 
 /** What a pack stored before these facts reads, and any market with none of its own. */

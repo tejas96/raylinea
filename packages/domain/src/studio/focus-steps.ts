@@ -98,6 +98,16 @@ function structureStepParts(shown: FocusParts, facts: FocusFacts): FocusParts {
   return facts.panelsFoot === true ? { ...parts, measure: 'hidden' } : parts;
 }
 
+/**
+ * The Wiring step's parts (`T-M05-006`): the Structure step's, whose 3D view it keeps. On a phone Redo and
+ * Measure stay, as the step has no More to hold them; they step aside while a card stands at the foot.
+ */
+function wiringStepParts(shown: FocusParts, facts: FocusFacts): FocusParts {
+  const parts = structureStepParts(shown, facts);
+  if (!facts.phone || facts.panelsFoot === true) return parts;
+  return { ...parts, redo: shown.redo, measure: shown.measure };
+}
+
 /** What each step in hand keeps of the parts. */
 const STEP_PARTS: Readonly<
   Record<StepInHand, (shown: FocusParts, facts: FocusFacts) => FocusParts>
@@ -106,6 +116,7 @@ const STEP_PARTS: Readonly<
   objects: objectsStepParts,
   panels: panelsStepParts,
   structure: structureStepParts,
+  wiring: wiringStepParts,
 };
 
 /** The parts of the step in hand; the roof's where none is said. */

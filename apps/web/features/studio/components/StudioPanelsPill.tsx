@@ -6,6 +6,7 @@ import { Button, IconButton, Pressable, ShellGlyph, useFormat } from '@raylinea/
 import { type ReactNode, useCallback, useRef } from 'react';
 import { useFocusBack } from '../hooks/use-focus-back';
 import { panelName } from './panel-name';
+import { BarSaid } from './StudioBarPlace';
 import { StudioPanelArt } from './StudioPanelArt';
 import { shutLine } from './StudioPanelsWay';
 
@@ -138,6 +139,37 @@ function TotalPill({ studio, words, phone }: PillFacts) {
   );
 }
 
+/** Panels that no longer fit wait for an answer; one over an inverter names it, with the way to move that. */
+function CutPill({ studio, words }: Omit<PillFacts, 'phone'>) {
+  const { moves, cutCount, cutBox } = studio.panels;
+  const { panel } = words;
+  if (cutBox === null) {
+    return (
+      <AskPill
+        line={panel.cutTitle(cutCount)}
+        act={panel.cutLook}
+        onPlace={moves.openCut}
+        onLeave={null}
+        warns
+        words={words}
+      />
+    );
+  }
+  return (
+    <BarSaid
+      glyph={<ShellGlyph name="alert-triangle" size="md" tone="current" />}
+      line={panel.cutOnBox.title}
+      under={panel.cutOnBox.line}
+      tone="danger"
+      acts={
+        <Button variant="primary" size="md" onClick={() => moves.changeAt({ box: cutBox })}>
+          {panel.moveBox}
+        </Button>
+      }
+    />
+  );
+}
+
 /**
  * The foot of the Panels step at rest (`T-M05-004`, S36): the design's panels in one line, else the
  * way to the first ones. Each part opens what changes it.
@@ -161,14 +193,7 @@ export function StudioPanelsPill({ studio, words, phone }: PillFacts) {
         words={words}
       />
     ) : cutCount > 0 && editable ? (
-      <AskPill
-        line={words.panel.cutTitle(cutCount)}
-        act={words.panel.cutLook}
-        onPlace={moves.openCut}
-        onLeave={null}
-        warns
-        words={words}
-      />
+      <CutPill studio={studio} words={words} />
     ) : shut.shut + shut.things.length > 0 && editable ? (
       <AskPill
         line={shutLine(shut, words.panel, phone)}

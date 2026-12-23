@@ -20,6 +20,7 @@ import {
   type SteelRoofSite,
   type SteelSite,
 } from './steel-maker-input';
+import { boxThingsOn } from './wiring-things';
 
 /**
  * Each roof as the feet meet it (`T-M05-005`): its outline and the inner face of its walls, what
@@ -125,6 +126,7 @@ function roofSite(
     sideIn: sidesIn(document, index, roof, facts),
     keepOff: [
       ...things.map(thingOff),
+      ...boxThingsOn(document, roof.id).map(({ body }) => thingOff(body)),
       ...keepFree.map((free) => area('keep_free', free.corners, free.id)),
       ...(safety?.lines ?? [])
         .filter((one) => one.on === roof.id)

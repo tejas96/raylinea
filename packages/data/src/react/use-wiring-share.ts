@@ -1,0 +1,99 @@
+'use client';
+import type { History, RenewFor, StringId, StudioDocument, StudioWiring } from '@raylinea/domain';
+import type { WiringCounted, WiringOn } from '@raylinea/domain/studio-kernel';
+import { useContext, useRef, useState } from 'react';
+import type { InverterOffered } from './inverter-kind-of';
+import type { PanelsCommit } from './panels-commit';
+import { SiteReaderContext } from './site-readers';
+import type { PanelGround } from './use-panel-design';
+import { shareAskOf } from './wiring-share-ask';
+
+/** A new share of the roof that a person asked for, laid off the page's thread and then saved as one change. */
+export interface WiringShare {
+  readonly run: (then: RenewFor, stays?: readonly StringId[]) => void;
+  /** It is worked out now. */
+  readonly working: boolean;
+  /** The number of inverters asked last, while it is worked out: the next press counts on from it. */
+  readonly aim: number | null;
+  /**
+   * What the last one said, while the wiring it gave is the one that stands; `failed`: nothing changed,
+   * for the maths failed, another press passed it by, or the design changed meanwhile; `again` presses
+   * once more.
+   */
+  readonly last: WiringCounted | 'failed' | null;
+  readonly again: () => void;
+  /** The person went on: what the last one said is not said again. */
+  readonly forget: () => void;
+}
+
+export function useWiringShare(input: {
+  readonly ground: PanelGround | null;
+  readonly on: WiringOn | null;
+  readonly latest: { readonly current: History<StudioDocument> | null };
+  /** The wiring that stands. */
+  readonly wiring: StudioWiring | undefined;
+  readonly models: readonly InverterOffered[] | null;
+  readonly commit: PanelsCommit;
+}): WiringShare {
+  const { ground, on, latest, models, commit } = input;
+  const { wiring: reader } = useContext(SiteReaderContext);
+  const presses = useRef(0);
+  /** The presses that wait for the one before: each is one change, so each is one Undo. */
+  const line = useRef<Promise<void>>(Promise.resolve());
+  const [aim, setAim] = useState<{ readonly count: number | null } | null>(null);
+  const [said, setSaid] = useState<{
+    readonly counted: WiringCounted | 'failed';
+    readonly wiring: StudioWiring | undefined;
+    readonly press: { readonly then: RenewFor; readonly stays: readonly StringId[] };
+  } | null>(null);
+  /** One press worked out and saved: what it said, and the wiring that stands after it. */
+  const lay = async (then: RenewFor, stays: readonly StringId[]) => {
+    const from = latest.current?.present;
+    const failed = { counted: 'failed' as const, wiring: from?.wiring };
+    if (from?.wiring === undefined || on === null || ground === null) return failed;
+    // The press waited, and the panels changed meanwhile: it was pressed for other rows than these.
+    if (on.rows !== from.panels?.rows) return failed;
+    const ask = shareAskOf(on, from.wiring, then, stays, models ?? []);
+    if (ask === null) return failed;
+    const counted = await reader('count', { ...ground, ask, pressed: true });
+    if (counted === null || 'failed' in counted) return failed;
+    const { answer } = counted;
+    if (!answer.ok) return { counted, wiring: from.wiring };
+    const { wiring } = answer.laid;
+    let stands: StudioWiring | undefined = wiring;
+    commit((now) => {
+      if (now.wiring === from.wiring && now.panels === from.panels) return { ...now, wiring };
+      // Something else changed the design meanwhile: what was laid is not of it any more.
+      stands = now.wiring;
+      return now;
+    });
+    return { counted: stands === wiring ? counted : ('failed' as const), wiring: stands };
+  };
+  const run = (then: RenewFor, stays: readonly StringId[] = []) => {
+    presses.current += 1;
+    const press = presses.current;
+    setAim({ count: then.to === 'count' ? then.count : null });
+    setSaid(null);
+    line.current = line.current.then(async () => {
+      const laid = await lay(then, stays).catch((error: unknown) => {
+        // One press that breaks says so, and the next ones still have their turn.
+        console.error('wiring: a new share was not laid', { to: then.to, error });
+        return { counted: 'failed' as const, wiring: latest.current?.present.wiring };
+      });
+      // The number pressed last stands on the card till it is laid too.
+      if (press !== presses.current) return;
+      setAim(null);
+      setSaid({ ...laid, press: { then, stays } });
+    });
+  };
+  return {
+    run,
+    working: aim !== null,
+    aim: aim?.count ?? null,
+    last: said !== null && said.wiring === input.wiring ? said.counted : null,
+    again: () => {
+      if (said?.counted === 'failed') run(said.press.then, said.press.stays);
+    },
+    forget: () => setSaid(null),
+  };
+}

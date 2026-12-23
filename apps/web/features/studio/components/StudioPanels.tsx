@@ -24,12 +24,14 @@ import { StudioSteelViewMarks } from './StudioSteelViewMarks';
 import { StudioSteelWalkways } from './StudioSteelWalkways';
 import { StudioSteelByEngineer, StudioSteelZones } from './StudioSteelZones';
 import { StudioWeatherPlay } from './StudioWeatherPlay';
+import { StudioWiringScene } from './StudioWiringScene';
 import type { SteelInScene } from './steel-in-scene';
 
 /**
  * The design's panels in the scene (`T-M05-004`, plan §10): placed ones with their frames and plain
  * legs, offered ones as clear glass; in the top view each lies flat on the map at its true place. In the
- * Structure step the steel stands under them (`T-M05-005`), and they turn to glass over it.
+ * Structure step the steel stands under them (`T-M05-005`), and they turn to glass over it; in the Wiring
+ * step (`T-M05-006`) they are solid again on that steel, each in its string's colour.
  * A finger finds a panel by the maths on the ground under it, never by these meshes.
  */
 
@@ -44,18 +46,20 @@ export const StudioPanels = memo(function StudioPanels({
   views,
   sizes,
   walks,
+  wiring,
 }: {
   /** The sizes on the steel and the picked part (`T-M05-005`). */
   sizes: PanelsInScene['sizes'];
   /** The walkways' handles over the 3D, which hear where the view stands. */
   walks: PanelsInScene['walks'];
+  wiring: PanelsInScene['wiring'];
   drawn: PanelsDrawn;
   /**
    * A view of the steel: the panels solid (the walk, the customer) or gone until the build reaches them,
    * and how it is built, the steps done in zinc under the one lit.
    */
   views: SteelInScene;
-  /** The Structure step's steel: there the panels are glass, and the plain legs of a row with steel go. */
+  /** The Structure step's steel: there the panels are glass, and the plain legs of a row with steel go; the Wiring step's too. */
   steel: SteelDrawn;
   /** The top view: every panel lies on the map. */
   flat: boolean;
@@ -131,13 +135,16 @@ export const StudioPanels = memo(function StudioPanels({
           />
           <StudioSteelFall fall={steel.fall} palette={palette} />
           <StudioSteelPartPull made={steel.made} screen={sizes.screen} palette={palette} />
-          <StudioSteelWalkways
-            drawn={steel.walks}
-            palette={palette}
-            handles={walks}
-            screen={sizes.screen}
-          />
         </>
+      )}
+      {/* The Wiring step draws the walkways too, as they stand: a box may be in the way of one. */}
+      {flat ? null : (
+        <StudioSteelWalkways
+          drawn={steel.walks}
+          palette={palette}
+          handles={walks}
+          screen={sizes.screen}
+        />
       )}
       {flat ? null : (
         <StudioWeatherPlay
@@ -156,6 +163,7 @@ export const StudioPanels = memo(function StudioPanels({
           layer={marks.layer}
         />
       )}
+      <StudioWiringScene {...wiring} {...{ rows, flat, still, palette }} />
       <StudioRowsPicked
         {...{ flat, palette }}
         picked={drawn.picked}

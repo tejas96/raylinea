@@ -6,6 +6,7 @@ import {
   type StepPlace,
   type StudioDocument,
   type StudioView,
+  showsSteel,
   steelRowCount,
   stepRail,
   stepShows,
@@ -32,7 +33,13 @@ export function useStepInHand(document: StudioDocument | null): StepsInHand {
   const [inHand, setInHand] = useState<StepInHand | null>(null);
   // Once, as the design is first read: no later change takes a person to another step.
   if (inHand === null && document !== null) {
-    setInHand(openingStep(panelsOf(document).rows.length, steelRowCount(document)));
+    setInHand(
+      openingStep({
+        panelRows: panelsOf(document).rows.length,
+        steelRows: steelRowCount(document),
+        strings: document.wiring?.strings.length ?? 0,
+      }),
+    );
   }
   // With every roof gone nothing else has a place to stand on: the Roof step is in hand.
   const step: StepInHand = roofClosed ? (inHand ?? 'roof') : 'roof';
@@ -44,8 +51,8 @@ export function useStepInHand(document: StudioDocument | null): StepsInHand {
   };
 }
 
-/** The view a step starts in: the top view, where 3D waits to be asked; the steel lives in 3D. */
-export const startViewOf = (step: StepInHand): StudioView => (step === 'structure' ? '3d' : 'top');
+/** The view a step starts in: the top view, where 3D waits to be asked; the steel and the wiring live in 3D. */
+export const startViewOf = (step: StepInHand): StudioView => (showsSteel(step) ? '3d' : 'top');
 
 /**
  * Into another step: what is open in the step left closes, and the next one starts in its own view

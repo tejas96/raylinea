@@ -25,7 +25,8 @@ import { NO_WALKS_DRAWN, type WalksSheet } from './steel-walks-view';
  * being drawn, and what the scene draws — the walkway in hand as it is pulled, before it is let go.
  */
 export function useWalksViews(input: {
-  readonly here: boolean;
+  /** The walkways are drawn: in their own step, and in the one that draws them as they stand. */
+  readonly drawn: boolean;
   readonly sheet: WalksSheet | null;
   readonly page: WalksPage;
   readonly document: StudioDocument | null;
@@ -42,7 +43,7 @@ export function useWalksViews(input: {
   /** Offered by itself with the first steel, not opened from More. */
   readonly first: boolean;
 }) {
-  const { here, sheet, page, document, scene, site, facts, offers, fresh, failed } = input;
+  const { sheet, page, document, scene, site, facts, offers, fresh, failed } = input;
   const { counts, faults, first } = input;
   const walks = document?.steel?.walks ?? NO_WALKS;
   const use = document?.steel?.use;
@@ -149,7 +150,7 @@ export function useWalksViews(input: {
     return made === null ? ticked : [...ticked, { key: DRAWING_KEY, draft: made }];
   }, [ticked, sheet, draft, site, facts, use]);
   const drawn = useMemo(() => {
-    if (!here || document === null || site === null) return NO_WALKS_DRAWN;
+    if (!input.drawn || document === null || site === null) return NO_WALKS_DRAWN;
     const shaping =
       sheet?.kind === 'shape' && inHand !== undefined
         ? shownWalks.find((walk) => walk.id === inHand.id)
@@ -161,7 +162,19 @@ export function useWalksViews(input: {
       draft: sheet?.kind === 'draw' ? draft : null,
       cut: shaping === undefined ? null : page.cut,
     });
-  }, [here, document, site, scene, facts, shownWalks, shownOffers, inHand, sheet, draft, page.cut]);
+  }, [
+    input.drawn,
+    document,
+    site,
+    scene,
+    facts,
+    shownWalks,
+    shownOffers,
+    inHand,
+    sheet,
+    draft,
+    page.cut,
+  ]);
   return { offersView, one, shape, drawing, drawn };
 }
 

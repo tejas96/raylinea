@@ -43,6 +43,15 @@ export interface SceneFit extends GroundBox {
    * each row's panels: an upright window, which has no width to spare, fits them.
    */
   readonly tops?: readonly RoofTop[];
+  /** The side it is looked at from, over the view's own pose (`T-M05-006`): an inverter from before its wall. */
+  readonly facing?: Facing;
+}
+
+/** How the camera stands to what it frames, in radians; `turn` is `null` where the person's own stays. */
+export interface Facing {
+  readonly turn: number | null;
+  /** From straight down. */
+  readonly tilt: number;
 }
 
 interface RoofTop {
@@ -185,6 +194,9 @@ const WIDE_TURN_GAIN = 1.05;
  * long site stands near enough that the picture still lies under it, as a card frames it from that turn.
  */
 export function poseOf(view: StudioView, room: CloseRoom, fit: SceneFit | null) {
+  if (view !== 'top' && fit?.facing !== undefined) {
+    return { tilt: fit.facing.tilt, turn: fit.facing.turn ?? POSE[view].turn };
+  }
   const tops = fit?.tops ?? [];
   const upright = isUpright(room.size);
   if (view === 'top' || fit === null || tops.length === 0 || (!upright && fit.steel !== true)) {
@@ -204,6 +216,21 @@ export function poseOf(view: StudioView, room: CloseRoom, fit: SceneFit | null) 
     .filter((one) => one.far <= least * WIDE_TURN_GAIN)
     .sort((a, b) => Math.abs(a.turn - TURN_3D) - Math.abs(b.turn - TURN_3D));
   return { tilt, turn: near[0]?.turn ?? TURN_3D };
+}
+
+/**
+ * What of its pose a frame takes: all of it at a new view (`poses`), else none — the person's own turn
+ * and tilt stay (`turn: null`) — but for a frame looked at from its own side, which takes that side's.
+ */
+export function poseTaken(
+  view: StudioView,
+  pose: { readonly tilt: number; readonly turn: number },
+  fit: SceneFit | null,
+  poses: boolean,
+  tilt: number,
+): Facing {
+  if (poses) return pose;
+  return (view === 'top' ? undefined : fit?.facing) ?? { tilt, turn: null };
 }
 
 /**

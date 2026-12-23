@@ -126,9 +126,16 @@ export function cutNowOf(
     view: {
       ...{ count: cut.count, why: cut.why, mixed: cut.mixed, takes },
       thing: object === undefined ? null : { id: object.id, kind: objectKindOf(object.kind) },
+      box: cut.box,
       roof: on === undefined || others.length > 0 ? null : { id: on, name },
       elsewhere: read === 'coming' ? null : fits,
       raises: raiseTo !== null,
     },
   };
 }
+
+/** What every step may tell of the panels that no longer fit: how many, and the inverter in their place. */
+export const cutToldOf = (faults: CutInput['faults'], { cut }: CutAsks) => ({
+  cutCount: faults.length,
+  cutBox: cut?.box ?? null,
+});

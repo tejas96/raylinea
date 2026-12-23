@@ -112,11 +112,14 @@ function useStopPast({ document, hand, dispatch }: RowHandInput): void {
   }, [past, dispatch]);
 }
 
-/** A row taken away by an Undo is let go: the hand never holds what is not there. */
-function useGoneLetGo({ document, hand, dispatch }: RowHandInput): void {
+/** A row taken away is let go: the hand never holds what is not there. One a question may keep waits for it. */
+function useGoneLetGo({ document, hand, asking, dispatch }: RowHandInput): void {
   const id = hand?.row ?? null;
   const gone =
-    id !== null && document !== null && !panelsOf(document).rows.some((row) => row.id === id);
+    id !== null &&
+    !asking &&
+    document !== null &&
+    !panelsOf(document).rows.some((row) => row.id === id);
   useEffect(() => {
     if (gone) dispatch({ type: 'pick_row', row: null });
   }, [gone, dispatch]);

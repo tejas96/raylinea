@@ -1,6 +1,6 @@
 import { cellsOf } from './panel-rows';
 import type { PanelRow } from './panels';
-import type { PanelRun } from './wiring';
+import type { PanelRun, WiredString } from './wiring';
 
 /**
  * Panels of a string, one by one and as runs (`T-M05-006`). A run is short to save and says how the
@@ -15,6 +15,21 @@ export interface PanelAt {
 
 /** One panel as a key: a panel is on one string at most. */
 export const panelKey = ({ row, cell }: PanelAt): string => `${row}|${cell}`;
+
+/** A panel that keeps less of its sun than this stands in shade for much of the day. */
+const DARK_BELOW = 0.75;
+
+/** The panels that stand in shade for much of the day, by key, each with the share of its sun it keeps. */
+export const darkPanelsOf = (
+  suns: readonly { readonly row: string; readonly shares: ArrayLike<number> }[],
+): ReadonlyMap<string, number> =>
+  new Map(
+    suns.flatMap(({ row, shares }) =>
+      Array.from(shares).flatMap((share, cell) =>
+        share > 0 && share < DARK_BELOW ? [[panelKey({ row, cell }), share] as const] : [],
+      ),
+    ),
+  );
 
 /** The panels of some runs, in the order the current walks them. */
 export const panelsOfRuns = (runs: readonly PanelRun[]): readonly PanelAt[] =>
@@ -102,4 +117,14 @@ export function runsKept(
     panelsOfRuns(runs).filter((panel) => rows.stands(panel) && keeps(panel)),
     rows,
   );
+}
+
+/** A string with other panels under it: *Leave it* was said of the shade on those before. */
+export function stringWith(
+  { shadeLeft, ...string }: WiredString,
+  runs: readonly PanelRun[],
+): WiredString {
+  const keys = (of: readonly PanelRun[]) => panelsOfRuns(of).map(panelKey).sort().join();
+  const same = shadeLeft === true && keys(string.runs) === keys(runs);
+  return { ...string, runs, ...(same ? { shadeLeft } : {}) };
 }

@@ -26,7 +26,6 @@ import {
   WIRING_MODELS_MAX,
   WIRING_PITS_MAX,
   WIRING_RUNS_MAX,
-  WIRING_SETTLED_MAX,
   WIRING_STRING_RUNS_MAX,
   WIRING_STRINGS_MAX,
   WIRING_UP_MAX_M,
@@ -116,6 +115,7 @@ const stringShape = {
   to: z.union([z.object(onBoxShape).passthrough(), z.object(onLineShape).passthrough()]),
   runs: z.array(runSchema).min(1).max(WIRING_STRING_RUNS_MAX),
   flip: z.literal(true).optional(),
+  shadeLeft: z.literal(true).optional(),
   setBy,
 };
 
@@ -192,7 +192,6 @@ const wiringShape = {
   pits: z.array(z.object(pitShape).passthrough()).max(WIRING_PITS_MAX).optional(),
   leftOut: runs.optional(),
   air: z.object(airShape).passthrough(),
-  settled: z.array(storedName).max(WIRING_SETTLED_MAX).optional(),
 };
 
 /** Typed as domain's own shape, so every place the document travels names it, never spells it out. */

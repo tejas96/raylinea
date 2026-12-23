@@ -240,6 +240,7 @@ export {
 export { LADDER_GUARD_ISO, ladderGuardOf } from './walkway-rules';
 export {
   type CableTable,
+  type HeightStep,
   LOAD_COUNTED,
   type LoadCounted,
   type StringFacts,

@@ -3,7 +3,7 @@ import type { SteelWalkAsk } from '@raylinea/data/react';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button } from '@raylinea/ui';
 import type { Ref } from 'react';
-import { SteelAskCard } from './StudioSteelLost';
+import { SteelAskCard, SteelAskSaid } from './StudioSteelLost';
 
 /**
  * A panel laid over a walkway asks first (`T-M05-005`), in the step where it was laid,
@@ -26,11 +26,16 @@ export function StudioSteelWalkOver({
     <SteelAskCard
       title={said.title(ask.numbers)}
       part="steel-walk-over"
-      lead={{ glyph: 'walkway', line: said.why }}
-      lines={[
-        ...(ask.failed ? [said.failed] : []),
-        ...(ask.stuck === 0 ? [] : [said.stuck(ask.stuck)]),
-      ]}
+      said={
+        <SteelAskSaid
+          glyph="walkway"
+          line={said.why}
+          lines={[
+            ...(ask.failed ? [said.failed] : []),
+            ...(ask.stuck === 0 ? [] : [said.stuck(ask.stuck)]),
+          ]}
+        />
+      }
       {...{ words, footRef }}
       onClose={ask.back}
     >

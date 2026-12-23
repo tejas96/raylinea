@@ -13,7 +13,7 @@ import { focusFor, useKeyLast } from '../hooks/use-key-last';
 import type { BarView } from './bar-view';
 import { lidarNoteShown } from './canvas-foot';
 import { pillOf } from './StudioBarPills';
-import { alertMessagesOf, barMessagesOf } from './StudioBarViews';
+import { alertMessagesOf, barMessagesOf, isWalkedKey } from './StudioBarViews';
 import { StudioFootNote } from './StudioFootNote';
 
 /** The Objects step's note, by its key's tag (`objectsMessage`). */
@@ -91,7 +91,10 @@ export const StudioBottomBar = memo(function StudioBottomBar({
     // One note at a time (N15, L11): while LiDAR says why it is off, the bar's note steps aside.
     (message) =>
       !studio.lidar.view.why &&
-      (!job || urgent.has(message.key) || (lidarNote && message.key.startsWith(OBJECTS_NOTE))),
+      (!job ||
+        urgent.has(message.key) ||
+        (pill !== null && isWalkedKey(message.key)) ||
+        (lidarNote && message.key.startsWith(OBJECTS_NOTE))),
     closeGone,
   );
   const actsHolder = useRef<HTMLSpanElement>(null);

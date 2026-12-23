@@ -38,7 +38,13 @@ function kwOn(work: WiringWork, box: BoxId): number {
 }
 
 /** Whether a box takes `count` more panels like this one: under its datasheet's limit, and the band's too. */
-function takes(work: WiringWork, box: BoxId, like: PanelAt, count: number, band: boolean): boolean {
+export function takes(
+  work: WiringWork,
+  box: BoxId,
+  like: PanelAt,
+  count: number,
+  band: boolean,
+): boolean {
   const spec = boxOf(work, box)?.spec;
   if (spec === undefined) return false;
   const { sheetKw, bandKw } = mostOnBox(spec, work.rules);
@@ -110,14 +116,15 @@ export function freeInputsOf(work: WiringWork, box: BoxId): readonly StringOnBox
     .filter((to) => stringsAt(work, to).length === 0);
 }
 
-/** Panels that may share a string, each put where it goes; what finds no string stays on none. */
-export function panelsJoined(work: WiringWork, panels: readonly PanelAt[]): void {
+/** Panels that may share a string, each put where it goes; how many found none, and stay on no string. */
+export function panelsJoined(work: WiringWork, panels: readonly PanelAt[]): number {
   let left = panels;
   for (let home = homeOf(work, left); home !== null; home = homeOf(work, left)) {
     const over = inputCut(work, home.to, { panels: left, ...home });
-    if (over === null || over.length >= left.length) return;
+    if (over === null || over.length >= left.length) break;
     left = over;
   }
+  return left.length;
 }
 
 /**

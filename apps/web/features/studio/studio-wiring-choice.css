@@ -1,0 +1,168 @@
+/* The offer's line from the sun to the meter, and the ways out of a question (`T-M05-006`, `A1`, `E01`). */
+
+/* From the sun to the meter in four numbers, on one line. */
+.hg-wiring-flow {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-block-size: calc(var(--sp-12) + var(--sp-1));
+  padding-inline: var(--sp-4) var(--sp-3);
+  border-radius: var(--r-tile);
+  background: var(--fill);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+}
+
+.hg-wiring-flow > svg {
+  flex: none;
+  color: var(--text-secondary);
+}
+
+.hg-wiring-flow-line,
+.hg-wiring-flow-pair {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.hg-wiring-flow-stop {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+}
+
+.hg-wiring-flow-stop > svg {
+  flex: none;
+  color: var(--accent-text);
+}
+
+.hg-wiring-flow-stop + .hg-wiring-flow-stop,
+.hg-wiring-flow-pair + .hg-wiring-flow-pair > .hg-wiring-flow-stop {
+  flex: 1;
+}
+
+:is(.hg-wiring-flow-stop, .hg-wiring-flow-pair) + .hg-wiring-flow-stop::before,
+.hg-wiring-flow-pair + .hg-wiring-flow-pair > .hg-wiring-flow-stop::before {
+  flex: 1;
+  min-inline-size: var(--sp-2);
+  block-size: var(--sp-0-5);
+  margin-inline-end: var(--sp-1);
+  background: var(--line-strong);
+  content: "";
+}
+
+.hg-wiring-flow[aria-busy="true"] {
+  color: var(--text-secondary);
+}
+
+.hg-panel-bone.hg-wiring-flow-bone {
+  inline-size: 100%;
+  block-size: calc(var(--sp-12) + var(--sp-1));
+  margin: 0;
+  border-radius: var(--r-tile);
+  background: var(--fill);
+}
+
+.hg-wiring-flow-bone > .hg-panels-line {
+  display: grid;
+  block-size: 100%;
+  align-content: center;
+  padding-inline: var(--sp-3);
+}
+
+/* A question's ways out. */
+.hg-wiring-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--sp-1);
+}
+
+.hg-wiring-choice > b {
+  font-weight: var(--fw-semibold);
+}
+
+.hg-wiring-choice > small,
+.hg-string-all > small,
+.hg-wiring-chip > small {
+  font-size: var(--fs-body-sm);
+  line-height: 1.35;
+  color: var(--text-secondary);
+}
+
+.hg-wires-art {
+  inline-size: var(--sp-16);
+  block-size: var(--sp-10);
+}
+
+.hg-wires-art path {
+  fill: none;
+  stroke: var(--text-tertiary);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.hg-wires-art .hg-wires-meter {
+  fill: var(--fill);
+  stroke: var(--text-secondary);
+  stroke-width: 2;
+}
+
+.hg-wires-art path[data-wire="live-1"] {
+  stroke: var(--scene-wire-sheath);
+}
+
+.hg-wires-art path[data-wire="live-2"] {
+  stroke: var(--scene-wire-grid);
+}
+
+.hg-wires-art path[data-wire="live-3"] {
+  stroke: var(--accent);
+}
+
+@media (width < 968px) {
+  .hg-wiring-flow {
+    padding: var(--sp-2);
+    font-size: var(--fs-body-sm);
+  }
+
+  /* On one line where the four fit, else two and two: never out of the card. */
+  .hg-wiring-flow-line {
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+  }
+
+  .hg-wiring-flow-pair {
+    flex: 1 1 auto;
+    gap: var(--sp-2);
+  }
+
+  .hg-wiring-flow > svg:last-child,
+  .hg-wiring-flow .hg-wiring-flow-stop::before {
+    display: none;
+  }
+
+  .hg-wiring-flow-stop {
+    gap: var(--sp-1);
+  }
+
+  .hg-wiring-flow .hg-wiring-flow-stop {
+    flex: 1 1 0;
+  }
+
+  /* Three ways out stand one under the other: each keeps its line. */
+  .hg-wiring-choices[data-count="3"],
+  .hg-wiring-choices[data-count="4"] {
+    grid-auto-flow: row;
+  }
+}
+
+/* What a first offer waits for is said only once it takes longer than about two seconds. */
+.hg-wiring-card:has(.hg-wiring-flow-bone) .hg-panels-line {
+  animation: hg-fade-in var(--dur-emphasised) var(--ease-enter) calc(var(--dur-data) * 4) backwards;
+}

@@ -26,6 +26,8 @@ const SHEET_C = 25;
 /** A whole number that a sum of parts missed by a hair is that number. */
 const HAIR = 1e-9;
 const PERCENT = 100;
+/** An inverter is offered a bit too big from this many percent, where none suits better; under it, it is far too big. */
+export const BIT_BIG_PERCENT = 60;
 
 const warmed = (value: number, percentPerC: number, atC: number): number =>
   value * (1 + (percentPerC / PERCENT) * (atC - SHEET_C));
@@ -69,6 +71,8 @@ export interface StringSpan {
   readonly least: number;
   /** What the maker aims at: above it a cold dawn waits for the inverter to start. */
   readonly most: number;
+  /** The volts above which it waits. */
+  readonly worksV: number;
   /** Above this many it must not be: `stop` says of what. */
   readonly never: number;
   readonly stop: LengthStop;
@@ -111,11 +115,13 @@ export function stringSpanOf(
   const starts = Math.max(known(box.startV) ?? 0, mppt.minV);
   const least = Math.max(1, Math.ceil(starts / volts.hotV - HAIR));
   const never = fits(stopV);
-  const works = fits(Math.min(stopV, mppt.maxV));
+  const worksV = Math.min(stopV, mppt.maxV);
+  const works = fits(worksV);
   // An inverter of `lateStartV` or more starts later on a cold dawn by design: where its working top is
   // under what its start asks, its strings go by its largest volts.
   const late = works < least && least <= never && maxDcV >= strings.lateStartV;
-  return { volts, least, most: late ? never : works, never, stop, stopV, breaks: fits(maxDcV) };
+  const most = late ? never : works;
+  return { volts, least, most, worksV, never, stop, stopV, breaks: fits(maxDcV) };
 }
 
 /** One input of a box: how many strings it takes, and its current limits. */

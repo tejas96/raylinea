@@ -30,13 +30,16 @@ export function boardNow(boxes: readonly WiredBox[], first: BoxId): readonly Wir
   return boards[Math.min(boards.length - 1, Math.floor(middle / BOXES_ON_BOARD))] ?? null;
 }
 
-/** What tells a board a person moved from every other one of the design. */
-export const boardName = ({ kind, boxes, nth }: WiredBoard): string =>
-  `${kind}|${boxes.join()}|${nth ?? ''}`;
+/**
+ * What tells a board a person moved from every other one of the design: the first inverter it serves, so it
+ * is the same board when one more joins it.
+ */
+export const boardName = ({ kind, boxes: [first], nth }: Omit<WiredBoard, 'place'>): string =>
+  `${kind}|${first ?? ''}|${nth ?? ''}`;
 
 /**
  * Whether a board that names no inverter has something to serve: the solar's own boards need a line of
- * small inverters, and the house's (its backup, its solar meter, its lock switch) stand by themselves.
+ * small inverters, and the house's (its backup, its solar meter, its lock switch, a controller) stand by themselves.
  */
 export const servesNoBox = ({ kind }: WiredBoard, hasLines: boolean): boolean =>
   kind !== 'dc' && (hasLines || (kind !== 'ac' && kind !== 'main'));

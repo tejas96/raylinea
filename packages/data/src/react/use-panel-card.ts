@@ -190,7 +190,7 @@ export function cardOf(
       : linesOf({
           ...(shown === null ? { layout, count, rows } : laidWhole(shown.picked.layout)),
           ...{ panel, need, facts, document, roofFacts, kind: asks.kind },
-          standingKw: besideOf(input, asks).kw,
+          ...{ standingKw: besideOf(input, asks).kw, kept: asks.kept },
           ...{ catalog: input.catalog, marksFirst: input.marksFirst },
         });
   const view: PanelCardView = {

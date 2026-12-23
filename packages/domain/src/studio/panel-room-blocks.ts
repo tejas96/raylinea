@@ -23,6 +23,7 @@ import {
   objectSwitchOf,
   type SiteObject,
 } from './site-objects';
+import { boxThingsOn } from './wiring-things';
 
 /** What keeps panels off a part of a roof (`T-M05-004`), each with the ground it takes and its reason. */
 
@@ -55,6 +56,8 @@ export type BlockReason =
   | 'free'
   /** A lightning rod. */
   | 'rod'
+  /** An inverter on its stand, with the place before it. */
+  | 'box'
   /** A way across the rows. */
   | 'cross_way';
 
@@ -109,6 +112,15 @@ function thingBlocks(input: RoomInput, roof: Roof): RoomBlock[] {
     return [{ why, ring, id: object.id, ...over, ...sun }];
   });
 }
+
+/** The inverters that stand on a roof. */
+const boxBlocks = ({ document }: RoomInput, roof: Roof): RoomBlock[] =>
+  boxThingsOn(document, roof.id).map(({ id, kept, overM }) => ({
+    why: 'box',
+    ring: kept,
+    id,
+    overM,
+  }));
 
 /** The ground kept at a place people come up: room to step off a ladder. */
 export const wayUpGround = (at: GroundPoint): Quad => squareRound(at, WAY_UP_HALF_M);
@@ -194,6 +206,7 @@ export function roomBlocksOf(input: RoomInput, index: number, roof: Roof): reado
     .map(({ id, at }): RoomBlock => ({ why: 'rod', ring: rodKeeps(at), id }));
   return [
     ...thingBlocks(input, roof),
+    ...boxBlocks(input, roof),
     ...rods,
     ...wayUpBlocks(input, index, roof),
     ...shedBlocks(document, index),

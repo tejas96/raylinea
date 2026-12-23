@@ -25,6 +25,8 @@ export interface PanelsInput {
   /** The Panels step is in hand. */
   readonly here: boolean;
   readonly editable: boolean;
+  /** A change is held for a question: what it shows may still be taken back. */
+  readonly asking: boolean;
   /** What the host knows of the customer's need; `null` until the design is read. */
   readonly subject: DesignSubjectWire | null;
   readonly loadKw: number | null;

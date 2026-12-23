@@ -4,6 +4,7 @@ import { FIGURE_SLOT } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Pressable, ShellGlyph, useFormat } from '@raylinea/ui';
 import { useRef } from 'react';
+import { radioWalk } from '../hooks/radio-walk';
 import { usePickedInView } from '../hooks/use-picked-in-view';
 import { StudioPanelsPlan } from './StudioPanelsPlan';
 
@@ -16,13 +17,6 @@ interface TileFacts {
 
 /** From this many kWh a tile has no room for "a year": the card's own figures say it. */
 const YEAR_UNDER_KWH = 100_000;
-
-const WALK: Readonly<Record<string, number>> = {
-  ArrowRight: 1,
-  ArrowDown: 1,
-  ArrowLeft: -1,
-  ArrowUp: -1,
-};
 
 /** One way the rows may lie: its picture, its count and what it makes in a year. */
 function LieTile({
@@ -147,16 +141,14 @@ export function StudioPanelsTiles(facts: TileFacts) {
   const { card, moves, words } = facts;
   const row = useRef<HTMLDivElement>(null);
   usePickedInView(row, card.pictures.find(({ picked }) => picked)?.lie ?? null);
-  const walk = (from: number) => (key: string) => {
-    const by = WALK[key];
-    if (by === undefined) return false;
-    const next = card.pictures[from + by];
-    if (next !== undefined) {
-      moves.pickLie(next.lie);
-      row.current?.querySelectorAll<HTMLElement>('[role="radio"]')[from + by]?.focus();
-    }
-    return true;
-  };
+  const walk = radioWalk(
+    row,
+    card.pictures.map(
+      ({ lie }) =>
+        () =>
+          moves.pickLie(lie),
+    ),
+  );
   const short = facts.phone || card.pictures.some(({ laid }) => (laid?.kwh ?? 0) >= YEAR_UNDER_KWH);
   if (card.lieFlat !== null) return <LieFlat {...{ facts, short }} lieFlat={card.lieFlat} />;
   if (card.pictures.length > 0) {

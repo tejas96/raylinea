@@ -49,6 +49,7 @@ export type {
   WhyView,
 } from './panel-place-view';
 export type { PanelLook, PanelRowShown } from './panel-row-shown';
+export { type PanelSpot, panelSpotsOf } from './panel-spots';
 export type { AddMoves, AddView } from './panels-add-view';
 export type { PanelsDrawn, ScenePlate } from './panels-drawn';
 export type { RowListed, RowsListed } from './panels-rows-view';
@@ -130,25 +131,9 @@ export type {
   SteelRodDrawn,
 } from './steel-drawn';
 export { STEEL_FALL_ARROW_M } from './steel-drawn';
-export type {
-  EngineerFault,
-  EngineerLookAt,
-  EngineerLooked,
-  EngineerPlace,
-  EngineerScreen,
-  PlaceFact,
-  SteelFollowMoves,
-  SteelFollowScreen,
-} from './steel-follow-view';
-export type {
-  DesignFrameShown,
-  FramesMoves,
-  FramesPage,
-  FramesScreen,
-  FrameTyped,
-  OwnFrameShown,
-} from './steel-frames-view';
-export type { SteelBayAsk, SteelHeldAsk, SteelLostAsk, SteelWalkAsk } from './steel-held';
+export type * from './steel-follow-view';
+export type * from './steel-frames-view';
+export type * from './steel-held-ask';
 export type * from './steel-legs-view';
 export {
   type SteelLengthTyping,
@@ -246,7 +231,7 @@ export type { OwnPictureMoves, OwnPictureView } from './use-own-picture-screen';
 export type { PassingMessage, PassingMessageView } from './use-passing-message';
 export { usePassingMessage } from './use-passing-message';
 export { useRepeatPress } from './use-press-timing';
-export type { RoofsOffSiteAsk } from './use-roofs-off-site';
+export type { RoofsOffSiteAsk, SiteSaveFailure } from './use-roofs-off-site';
 export { useSavedFlash } from './use-saved-flash';
 export type { SceneDetailView } from './use-scene-detail';
 export { useSceneDetail } from './use-scene-detail';
@@ -257,7 +242,6 @@ export type {
   SiteDetailsScreen,
   SiteDetailsShown,
   SitePlaceSearchState,
-  SiteSaveFailure,
 } from './use-site-details-screen';
 export { useSiteDetailsScreen } from './use-site-details-screen';
 export {
@@ -293,3 +277,13 @@ export {
   type WeatherValue,
   type WindShown,
 } from './weather-view';
+export type * from './wiring-ask-shown';
+export type * from './wiring-drawn';
+export * from './wiring-look-at';
+export * from './wiring-marks';
+export * from './wiring-marks-laid';
+export type * from './wiring-offer-shown';
+export type * from './wiring-parts-shown';
+export type * from './wiring-screen-view';
+export { stringWaysOf } from './wiring-string-ways';
+export * from './wiring-wall-runs';

@@ -100,12 +100,13 @@ interface LidarInput {
   readonly magnet: () => boolean;
 }
 
-/** What a tap inside LiDAR picks, by the step in hand; the panels and the steel are only looked at there. */
+/** What a tap inside LiDAR picks, by the step in hand; from the panels on they are only looked at there. */
 const TAPS = {
   roof: 'roofs',
   objects: 'things',
   panels: null,
   structure: null,
+  wiring: null,
 } as const satisfies Record<StepInHand, LidarMoment['taps']>;
 
 export function useLidar(input: LidarInput): {

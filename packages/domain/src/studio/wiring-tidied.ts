@@ -16,7 +16,7 @@ import { bendKept, cableEndsOf } from './wiring-bends';
 import { boardKept, boardName } from './wiring-boards';
 import type { BoxId, ModelId } from './wiring-ids';
 import type { WiringRules } from './wiring-lengths';
-import { wiringRecut } from './wiring-recut';
+import { wiringRecut } from './wiring-rejoin';
 import {
   type PanelAt,
   panelKey,
@@ -24,6 +24,7 @@ import {
   type RowsRead,
   rowsRead,
   runsKept,
+  stringWith,
 } from './wiring-runs';
 import { inputKey } from './wiring-work';
 
@@ -64,7 +65,7 @@ function stringsKept(
     if (runs === string.runs) return string;
     drop();
     if (endsOnBox(string.to)) lost.set(inputKey(string.to), string.to);
-    return { ...string, runs };
+    return stringWith(string, runs);
   });
   const strings = only(
     cut,

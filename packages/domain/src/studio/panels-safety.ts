@@ -187,3 +187,12 @@ export const safetyHeightSet = (
     rods: safety.rods.map((rod) => (rod.id === id ? { ...rod, height } : rod)),
   }));
 };
+
+/** Where every lightning rod of a design stands: a thing of its own, or put up with the panels' safety. */
+export const rodsOf = ({
+  objects = [],
+  panels,
+}: Pick<StudioDocument, 'objects' | 'panels'>): readonly GroundPoint[] => [
+  ...objects.flatMap(({ kind, at }) => (kind === 'lightning_arrester' ? [at] : [])),
+  ...(panels?.safety?.rods ?? []).map(({ at }) => at),
+];

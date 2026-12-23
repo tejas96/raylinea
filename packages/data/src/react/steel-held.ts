@@ -2,21 +2,24 @@
 import {
   type History,
   historyEveryState,
-  type LegBayRule,
-  type SteelLost,
   type StudioDocument,
   steelFramedNew,
   steelLostAnswered,
-  steelLostOf,
   steelMarkedHere,
-  steelWalksCoveredOf,
   type WalksCovered,
+  type WiringRules,
   walkCutAtGlass,
   walkMovedOffGlass,
 } from '@raylinea/domain';
 import { useCallback, useMemo, useRef, useState } from 'react';
+import {
+  askOf,
+  questionOf,
+  type SteelBayQuestion,
+  type SteelHeldAsk,
+  type SteelHeldQuestion,
+} from './steel-held-ask';
 import { pathChanged } from './steel-walks-changes';
-import { walkNumberOf } from './steel-walks-shown';
 
 /**
  * Every step's change on its way to the screen and the save (`T-M05-005`): a panel row it added takes
@@ -27,25 +30,9 @@ import { walkNumberOf } from './steel-walks-shown';
  * saved with the answer. The answer saves it, one Undo step for both; × is an Undo of the change,
  * keeping a quiet write made meanwhile. An Undo puts the question away as × does, and a Redo onto
  * that change, never saved, asks it again, a quiet write since or not. Every step's change passes
- * here, so the Roof and Objects steps ask too. Steel a hand changed is asked of first; a walkway the
- * answer still leaves under glass asks next.
+ * here, so the Roof and Objects steps ask too. Steel a hand changed is asked of first, then strings made
+ * by hand that it breaks (`T-M05-006`); a walkway the answer still leaves under glass asks last.
  */
-
-/** A question a step asks of its own change: a leg taken out left a bay past the rule (`M17`). */
-export interface SteelBayQuestion {
-  readonly kind: 'bay';
-  readonly bayM: number;
-  readonly rule: LegBayRule;
-}
-
-/**
- * What a held change asks: steel a hand changed would go, glass now lies over a walkway (`failed`:
- * an answer could not change the walkway), or the step's own question.
- */
-export type SteelHeldQuestion =
-  | { readonly kind: 'lost'; readonly lost: SteelLost }
-  | { readonly kind: 'walk'; readonly covered: WalksCovered; readonly failed: boolean }
-  | SteelBayQuestion;
 
 /** A change held for its question. */
 export interface SteelHeld {
@@ -68,45 +55,6 @@ export type SteelGuarded =
   | { readonly kind: 'back'; readonly history: History<StudioDocument> }
   | { readonly kind: 'held'; readonly held: SteelHeld }
   | { readonly kind: 'wait' };
-
-/** The question of steel a hand changed, as a step's foot shows it, and its answers. */
-export interface SteelLostAsk {
-  readonly lost: SteelLost;
-  /** *Keep my legs*, or *Make it new* with `fresh`: saved with the change, one Undo step. */
-  readonly answer: (fresh: boolean) => void;
-  /** ×: the design as it was before the change; nothing was saved. */
-  readonly back: () => void;
-}
-
-/** A panel laid over a walkway, as a step's foot shows it, and its answers. */
-export interface SteelWalkAsk {
-  /** The walkways under the new glass, by the numbers people know them by. */
-  readonly numbers: readonly number[];
-  /** Those with no free place near: *Move the walkway* takes them out. */
-  readonly stuck: number;
-  /** An answer could not change the walkway: the question stays, and says so. */
-  readonly failed: boolean;
-  /** *Move the walkway* (`true`) or *Keep the panel*: saved with the change, one Undo step. */
-  readonly answer: (move: boolean) => void;
-  /** ×: the design as it was before the change; nothing was saved. */
-  readonly back: () => void;
-}
-
-/** A leg taken out left a bay past the rule (`M17`), as the step's foot shows it, and its answers. */
-export interface SteelBayAsk {
-  readonly bayM: number;
-  readonly rule: LegBayRule;
-  /** *Leave it so*: the change saved, one Undo step. */
-  readonly leave: () => void;
-  /** *Put the legs back*: the design as it was before the change; nothing was saved. */
-  readonly back: () => void;
-}
-
-/** What a step's foot asks while a change is held: by its kind. */
-export type SteelHeldAsk =
-  | ({ readonly kind: 'lost' } & SteelLostAsk)
-  | ({ readonly kind: 'walk' } & SteelWalkAsk)
-  | ({ readonly kind: 'bay' } & SteelBayAsk);
 
 export interface SteelGuard {
   /** `asks`: the question the step asks of its own change, where the change asks nothing else. */
@@ -136,6 +84,7 @@ export function steelGuarded(
   before: History<StudioDocument> | null,
   next: History<StudioDocument>,
   unasked: SteelHeld | null,
+  rules: WiringRules,
   asks?: SteelBayQuestion,
 ): SteelGuarded {
   if (before === null) return { kind: 'go', history: next };
@@ -156,7 +105,7 @@ export function steelGuarded(
   // A row this page changed is marked so, so the step's note never says an older app took its steel.
   const framed = steelMarkedHere(before.present, steelFramedNew(before.present, next.present));
   const shown = framed === next.present ? next : { ...next, present: framed };
-  const ask = questionOf(before.present, shown.present) ?? asks ?? null;
+  const ask = questionOf(before.present, shown.present, rules) ?? asks ?? null;
   return ask === null
     ? { kind: 'go', history: shown }
     : { kind: 'held', held: { ask, before, shown } };
@@ -187,14 +136,6 @@ function heldMoved(held: SteelHeld, move: (state: StudioDocument) => StudioDocum
   return { ...held, before, shown, ...(before === held.before ? {} : { wrote: true as const }) };
 }
 
-/** What the change from `before` to `after` asks first: steel a hand changed, then a covered walkway. */
-function questionOf(before: StudioDocument, after: StudioDocument): SteelHeldQuestion | null {
-  const lost = steelLostOf(before, after);
-  if (lost !== null) return { kind: 'lost', lost };
-  const covered = steelWalksCoveredOf(before, after);
-  return covered === null ? null : { kind: 'walk', covered, failed: false };
-}
-
 /**
  * The design with the walkways under the new glass answered: each moved off it, or its stretch under
  * the glass taken out; a walkway's lifeline is laid again along what is left, in the same change.
@@ -221,6 +162,8 @@ function walksAnswered(
 function answeredOf(held: SteelHeld, yes: boolean): StudioDocument | null {
   const { ask, shown } = held;
   if (ask.kind === 'lost') return steelLostAnswered(shown.present, ask.lost, yes);
+  if (ask.kind === 'strings' && ask.legs !== null)
+    return steelLostAnswered(shown.present, ask.legs, false);
   return ask.kind === 'walk' ? walksAnswered(shown.present, ask.covered, yes) : shown.present;
 }
 
@@ -232,6 +175,8 @@ export function useSteelHeld(
   latest: { readonly current: History<StudioDocument> | null },
   setHistory: (next: History<StudioDocument>) => void,
   queue: { readonly put: (document: StudioDocument) => void },
+  /** What the strings on the panels are cut by. */
+  rules: WiringRules,
 ): { readonly guard: SteelGuard; readonly ask: SteelHeldAsk | null } {
   const [held, setHeld] = useState<SteelHeld | null>(null);
   // What a change reads at the moment it runs, never a render behind.
@@ -253,7 +198,7 @@ export function useSteelHeld(
     (): SteelGuard => ({
       check: (before, next, asks) => {
         const asked = waiting();
-        const guarded = steelGuarded(asked, before, next, unasked.current, asks);
+        const guarded = steelGuarded(asked, before, next, unasked.current, rules, asks);
         // Past a waiting question only an Undo goes: the question goes with it.
         if (asked !== null && guarded.kind !== 'held' && guarded.kind !== 'wait') put(null);
         return guarded;
@@ -272,7 +217,7 @@ export function useSteelHeld(
         return true;
       },
     }),
-    [waiting, put, latest],
+    [waiting, put, latest, rules],
   );
   const answer = useCallback(
     (yes: boolean) => {
@@ -288,14 +233,13 @@ export function useSteelHeld(
       unasked.current = null;
       const next = present === asked.shown.present ? asked.shown : { ...asked.shown, present };
       setHistory(next);
-      // Steel a hand changed answered, a walkway the change left under glass asks next.
-      const covered =
-        asked.ask.kind === 'lost' ? steelWalksCoveredOf(asked.before.present, present) : null;
-      if (covered !== null)
-        put({ ask: { kind: 'walk', covered, failed: false }, before: asked.before, shown: next });
+      // One answered, what else the change breaks asks next: strings made by hand, then a covered walkway.
+      const { kind } = asked.ask;
+      const after = kind === 'bay' ? null : questionOf(asked.before.present, present, rules, kind);
+      if (after !== null) put({ ask: after, before: asked.before, shown: next });
       else queue.put(next.present);
     },
-    [waiting, put, setHistory, queue],
+    [waiting, put, setHistory, queue, rules],
   );
   const back = useCallback(() => {
     const asked = waiting();
@@ -313,22 +257,4 @@ export function useSteelHeld(
     [shown, answer, back],
   );
   return { guard, ask };
-}
-
-/** The question held, as the step's foot asks it. */
-function askOf(held: SteelHeld, answer: (yes: boolean) => void, back: () => void): SteelHeldAsk {
-  if (held.ask.kind === 'lost') return { kind: 'lost', lost: held.ask.lost, answer, back };
-  if (held.ask.kind === 'bay') {
-    const { bayM, rule } = held.ask;
-    return { kind: 'bay', bayM, rule, leave: () => answer(true), back };
-  }
-  const { walks } = held.ask.covered;
-  return {
-    kind: 'walk',
-    numbers: walks.map((walk) => walkNumberOf(walk.id)),
-    stuck: walks.filter((walk) => !walk.moves).length,
-    failed: held.ask.failed,
-    answer,
-    back,
-  };
 }

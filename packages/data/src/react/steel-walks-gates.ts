@@ -18,6 +18,8 @@ import type { WalksPage } from './steel-walks-page';
 /** Where the walkways stand in the step, as their gates read it. */
 export interface WalksAt {
   readonly here: boolean;
+  /** Another step draws the walkways that stand: Wiring, where an inverter may be in the way of one. */
+  readonly shown: boolean;
   readonly editable: boolean;
   readonly foot: StructureFoot | null;
   readonly document: StudioDocument | null;
@@ -61,7 +63,7 @@ export function walksWaitOn(site: WalkLookSite | null): boolean {
 
 /** The gates: the first offer is asked at rest, to a person who may change it, over steel with no walkway. */
 export function walksGatesOf(at: WalksAt, page: WalksPage) {
-  const { here, editable, document } = at;
+  const { here, shown, editable, document } = at;
   const steel = document?.steel;
   const footOpen = here && at.foot?.kind === 'walks';
   const atRest = here && at.foot === null && !at.cardShown;
@@ -77,7 +79,7 @@ export function walksGatesOf(at: WalksAt, page: WalksPage) {
     firstAsked,
     // The whole site, panels and legs with it, while the walkways' foot is open or a walkway stands;
     // to ask the first offer or keep a put-off one, only how the roofs ask for walkways.
-    needed: here && steel !== undefined && (footOpen || anyWalk),
+    needed: footOpen ? steel !== undefined : (here || shown) && anyWalk,
     looked: here && steel !== undefined && (firstAsked || (later && rowsOpen)),
     sheetOffers: footOpen && page.sheet?.kind === 'offers',
     later,
