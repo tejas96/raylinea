@@ -63,8 +63,6 @@ __pycache__/
 # The Playwright MCP's scratch output.
 .playwright-mcp/
 
-# graphify — generated knowledge-graph cache, never committed
-graphify-out/
 drizzle-draft/
 
 # Signed dev JWT for Temporal, written by `pnpm infra:token`. Twelve-hour TTL, minted from the

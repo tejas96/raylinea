@@ -1,7 +1,7 @@
 /**
  * Turn an RSA public key into the JWKS document Temporal's default key provider fetches.
  *
- * Hand-rolled rather than pulling in `jose`: this runs only in the local spike, and adding a
+ * Hand-rolled rather than pulling in `jose`: this runs only for the local stack, and adding a
  * runtime dependency to the workspace for a script that never ships is the kind of drift the
  * dependency gates exist to catch.
  */
