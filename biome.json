@@ -17,7 +17,6 @@
       "!apps/mobile/android",
       "!apps/mobile/vendor",
       "!**/*.pbxproj",
-      "!graphify-out",
       "!packages/ui/src/components/LottieMoment/moments",
       "!apps/web/public/studio/draco"
     ]
