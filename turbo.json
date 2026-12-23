@@ -114,9 +114,9 @@
           "allow": ["app-invariants", "contracts", "domain", "db", "env", "config"]
         }
       },
-      "app-e2e": {
+      "app-qa-seed": {
         "dependencies": {
-          "allow": ["app-e2e", "contracts", "domain", "i18n", "theme", "ui", "config"]
+          "allow": ["app-qa-seed", "contracts", "domain", "config"]
         }
       },
       "env": {

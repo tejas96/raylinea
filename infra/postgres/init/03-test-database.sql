@@ -4,8 +4,8 @@
 --
 -- SAME container, SEPARATE database: live QA, local api tests and the invariants run here, and
 -- raylinea_dev keeps only the owner's own development data.
--- vitest.config.mts skips the api tests off CI unless both URLs name raylinea_test, and throws on
--- raylinea_dev whenever they are collected. Switching is the database name in DATABASE_URL and
+-- vitest.config.mts skips the api tests unless both URLs name raylinea_test.
+-- Switching is the database name in DATABASE_URL and
 -- DATABASE_ADMIN_URL in .env.local, then an api restart. No data is copied.
 CREATE DATABASE raylinea_test;
 

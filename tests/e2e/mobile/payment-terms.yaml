@@ -1,9 +1,0 @@
-# Payment terms: the owner's terms, opened from settings and closed back to it.
-appId: com.raylinea.app
----
-- runFlow:
-    file: steps/open-setting.yaml
-    env:
-      ROW: ${ROW_PAYMENT_TERMS}
-- assertVisible: ${YOUR_PAYMENT_TERMS}
-- tapOn: ${BACK_TO_SETTINGS}

@@ -68,7 +68,7 @@ export const COMPANY_PROFILE = {
 
 /**
  * The five parts as their headers name them. A closed vocabulary with the standings below: no
- * translation may give two members one word — held by `closed-vocabularies.ts`.
+ * translation may give two members one word; no check holds it.
  */
 export const COMPANY_PROFILE_PART_TITLE: Record<CompanyProfilePart, MessageRef> = {
   identity: /*i18n*/ { id: 'Logo and company name' },

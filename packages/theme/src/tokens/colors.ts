@@ -4,7 +4,7 @@
  * for sunlight: it overrides only what it must, and wins over dark while it is on.
  *
  * Text tokens clear WCAG AA (4.5:1) on every surface they land on; marks clear 3:1. The pairs and
- * their floors are `contrast.ts`, measured in every mode by `tests/contrast.test.ts`.
+ * their floors are `contrast.ts`, measured in every mode by `build.ts`.
  */
 import { DAYLIGHT, SCENE_TOKENS } from './scene';
 export const COLOR_TOKENS = [

@@ -6209,7 +6209,7 @@ msgid "{years, plural, one {#-year warranty} other {#-year warranty}}"
 msgstr "{years, plural, one {# वर्षाची वॉरंटी} other {# वर्षांची वॉरंटी}}"
 
 #. js-lingui-explicit-id
-#: src/copy/provenance.ts:48
+#: src/copy/provenance.ts:47
 msgid "{years, plural, one {over # year} other {over # years}}"
 msgstr "{years, plural, one {# वर्षात} other {# वर्षांत}}"
 
@@ -7034,7 +7034,7 @@ msgid "A project moves one stage at a time."
 msgstr "प्रोजेक्ट एका वेळी एकच टप्पा पुढे जातो."
 
 #. js-lingui-explicit-id
-#: src/copy/provenance.ts:44
+#: src/copy/provenance.ts:43
 msgid "A projection"
 msgstr "एक अंदाज"
 
@@ -8328,7 +8328,7 @@ msgid "Advance on signing"
 msgstr "स्वाक्षरीवर आगाऊ रक्कम"
 
 #. js-lingui-explicit-id
-#: src/copy/provenance.ts:54
+#: src/copy/provenance.ts:53
 msgid "after {value} of incentive"
 msgstr "{value} प्रोत्साहन रकमेनंतर"
 
@@ -9350,7 +9350,7 @@ msgid "Assignment"
 msgstr "सोपवलेले काम"
 
 #. js-lingui-explicit-id
-#: src/copy/provenance.ts:16
+#: src/copy/provenance.ts:15
 msgid "Assumed"
 msgstr "गृहीत धरलेले"
 
@@ -9360,7 +9360,7 @@ msgid "Assumptions"
 msgstr "गृहीतके"
 
 #. js-lingui-explicit-id
-#: src/copy/provenance.ts:52
+#: src/copy/provenance.ts:51
 msgid "at {value}% a year"
 msgstr "वार्षिक {value}% दराने"
 
@@ -12153,7 +12153,7 @@ msgstr "तुमचा मोबाइल नंबर निश्चित �
 
 #. js-lingui-explicit-id
 #: src/copy/lead-detail-parts.ts:78
-#: src/copy/provenance.ts:24
+#: src/copy/provenance.ts:23
 msgid "Confirmed"
 msgstr "पुष्टी झालेले"
 
@@ -13454,7 +13454,7 @@ msgid "Depth"
 msgstr "खोली"
 
 #. js-lingui-explicit-id
-#: src/copy/provenance.ts:14
+#: src/copy/provenance.ts:13
 msgid "Derived"
 msgstr "गणनेतून काढलेले"
 
@@ -14775,7 +14775,7 @@ msgid "Equipment warranties are the manufacturers’ and are handed over at comm
 msgstr "उपकरणांची वॉरंटी उत्पादकांची असते आणि ती कमिशनिंगच्या वेळी सुपूर्द केली जाते."
 
 #. js-lingui-explicit-id
-#: src/copy/provenance.ts:15
+#: src/copy/provenance.ts:14
 msgid "Estimated"
 msgstr "अंदाजित"
 
@@ -21090,7 +21090,7 @@ msgid "Measure this side"
 msgstr "ही बाजू मोजा"
 
 #. js-lingui-explicit-id
-#: src/copy/provenance.ts:13
+#: src/copy/provenance.ts:12
 msgid "Measured"
 msgstr "मोजलेले"
 
@@ -24737,7 +24737,7 @@ msgid "Not yet"
 msgstr "अजून नाही"
 
 #. js-lingui-explicit-id
-#: src/copy/provenance.ts:27
+#: src/copy/provenance.ts:26
 msgid "Not yet calculated"
 msgstr "अद्याप गणना झालेली नाही"
 
@@ -28600,7 +28600,7 @@ msgstr "ॲस्बेस्टॉस नाही हे सिद्ध क�
 
 #. js-lingui-explicit-id
 #: src/copy/lead-detail.ts:46
-#: src/copy/provenance.ts:25
+#: src/copy/provenance.ts:24
 msgid "Provisional"
 msgstr "तात्पुरते"
 
@@ -29765,7 +29765,7 @@ msgid "Replaces {label} for every new proposal."
 msgstr "प्रत्येक नव्या प्रस्तावासाठी {label} ची जागा घेईल."
 
 #. js-lingui-explicit-id
-#: src/copy/provenance.ts:26
+#: src/copy/provenance.ts:25
 msgid "Reported"
 msgstr "कळवलेले"
 
@@ -30066,7 +30066,7 @@ msgid "right side"
 msgstr "उजव्या बाजूला"
 
 #. js-lingui-explicit-id
-#: src/copy/provenance.ts:51
+#: src/copy/provenance.ts:50
 msgid "rising {value}% a year"
 msgstr "दरवर्षी {value}% वाढ"
 
@@ -41729,7 +41729,7 @@ msgid "With 3D design"
 msgstr "3D डिझाइनसह"
 
 #. js-lingui-explicit-id
-#: src/copy/provenance.ts:53
+#: src/copy/provenance.ts:52
 msgid "with a {value}% margin"
 msgstr "{value}% मार्जिनसह"
 

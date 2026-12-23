@@ -8,8 +8,7 @@
     // FetchOptions (derived from globalThis.Request) collapses to never, which silently
     // types every fetch option as `undefined`.
     "lib": ["ES2023", "DOM"],
-    // No ambient Node globals in a package both platforms bundle: `@types/node` is here for the
-    // tests alone, and `tests/tsconfig.json` takes it back.
+    // No ambient Node globals in a package both platforms bundle.
     "types": []
   },
   "include": ["src/**/*.ts", "src/**/*.tsx"]

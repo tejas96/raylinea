@@ -21,7 +21,7 @@ pnpm infra:reset   # down -v — destroys the volume
 
 **One Postgres container, four databases** (owner ruling 2026-08-27; the fourth 2026-10-05).
 `raylinea-pg-local` on port `5544` holds `raylinea_dev` (the owner's development data) and
-`raylinea_test` (live QA with its seeded QA companies, the local api tests, the local web flows
+`raylinea_test` (live QA with its seeded QA companies, the local api tests
 and the invariants — disposable, but reseed the QA companies after a reset), both on the
 Drizzle migrations, plus `temporal` and `temporal_visibility` (owned by `temporal-sql-tool`). Two
 migration tools, separate databases, so neither can reach the other's tables — and the tenancy
@@ -48,8 +48,8 @@ the file exported (`set -a; . ./.env.local; set +a` — the command reads the sh
 and a restart of the api alone; web, Metro and the phones keep talking to the api. A fresh test
 database holds no market pack, so before the first sign-in there run
 `pnpm --filter @raylinea/api pack:publish` (it reads `.env.local` itself). `vitest.config.mts`
-collects `apps/api/tests` locally only while both lines name `raylinea_test`, skips them with a
-warning otherwise, and throws when a collected run names `raylinea_dev`. A volume created before
+collects `apps/api/tests` only while both lines name `raylinea_test`, and skips them with a
+warning otherwise. A volume created before
 `03-test-database.sql` existed receives the database once:
 
 ```

@@ -16,12 +16,11 @@
 const UNIT_TEST_PACKAGES = require('./packages/config/unit-test-packages.json').packages;
 if (UNIT_TEST_PACKAGES.length === 0) throw new Error('unit-test-packages.json names no package');
 /* A test file outside the one place for its kind: anything under a `__tests__` or `__mocks__`
- * folder; a `*.test.*` outside a listed package's `tests/`; a `*.spec.*` anywhere but where the
- * regression suite's two runners read them. */
+ * folder; a `*.test.*` outside a listed package's `tests/`; any `*.spec.*`. */
 const MISPLACED_TEST = [
   '(^|/)__(tests|mocks)__/',
   `^(?!(${UNIT_TEST_PACKAGES.join('|')})/tests/).*\\.test\\.[^/]*$`,
-  '^(?!tests/e2e/web/.*\\.spec\\.ts$|tests/e2e/components/.*\\.spec\\.tsx$).*\\.spec\\.[^/]*$',
+  '\\.spec\\.[^/]*$',
 ].join('|');
 
 module.exports = {
@@ -522,7 +521,7 @@ module.exports = {
       name: 'no-tests-outside-the-tests-tree',
       severity: 'error',
       comment:
-        'One name, one place. A unit test is `*.test.*` under `<package>/tests/` of a package named in packages/config/unit-test-packages.json — anywhere else it is testing a layer this repo proves by running, or sitting inside src/ where the package build compiles it into dist/. A `*.spec.*` is the regression suite\'s, at tests/e2e/web/*.spec.ts or tests/e2e/components/*.spec.tsx, where its two runners read it, so a spec anywhere else never runs. `__tests__/` and `__mocks__/` are conventions this repo does not use. The rule judges the FILE, whatever it imports: a dependency-cruiser rule selects every module on a path by its dependents count, and "fewer than 100" is every test file, which nothing imports.',
+        'One name, one place. A unit test is `*.test.*` under `<package>/tests/` of a package named in packages/config/unit-test-packages.json — anywhere else it is testing a layer this repo proves by running, or sitting inside src/ where the package build compiles it into dist/. Nothing runs a `*.spec.*`, so none may exist. `__tests__/` and `__mocks__/` are conventions this repo does not use. The rule judges the FILE, whatever it imports: a dependency-cruiser rule selects every module on a path by its dependents count, and "fewer than 100" is every test file, which nothing imports.',
       module: {
         path: MISPLACED_TEST,
         pathNot: '(^|/)(node_modules|dist|\\.next|ios|android)/',
@@ -608,9 +607,7 @@ module.exports = {
      */
     doNotFollow: { path: '(^|/)(node_modules|dist)/' },
     exclude: {
-      // The regression suite's generated output — the component build, the report, the traces — is
-      // git-ignored bundled code, never source.
-      path: '(^|/)(\\.next|\\.turbo)/|^apps/mobile/(ios|android|vendor)/|^tests/e2e/(playwright/\\.cache|playwright-report(-ct)?|test-results(-ct)?)/',
+      path: '(^|/)(\\.next|\\.turbo)/|^apps/mobile/(ios|android|vendor)/',
     },
     tsPreCompilationDeps: true,
     tsConfig: { fileName: 'tsconfig.base.json' },

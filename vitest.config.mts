@@ -28,26 +28,22 @@ const COMPLETE = { statements: 100, branches: 100, functions: 100, lines: 100 };
 /*
  * `.env.local` reaches the tests, exactly as it reaches the invariants (whose runner passes
  * `--env-file-if-exists`), so a test needing the local database runs against it rather than
- * skipping. Node's own loader, so no dependency and no second dotenv parser; absent, CI's real
- * variables stand as they are.
+ * skipping. Node's own loader, so no dependency and no second dotenv parser; absent, the
+ * shell's variables stand as they are.
  */
 try {
   process.loadEnvFile('.env.local');
 } catch (error) {
-  // No local file is the ordinary case — CI supplies the variables directly, and a machine with
-  // neither skips loudly. Anything else (an unreadable or malformed file) is a real problem and
+  // No local file: the shell may supply the variables, and a machine with neither skips loudly. Anything else (an unreadable or malformed file) is a real problem and
   // must not be swallowed: a silently ignored env file is how a proof stops running unnoticed.
   if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
 }
 
-/* The api tests sign companies up through the api and remove none, so they run only against a
-   database that is theirs: `raylinea_test` locally (infra/postgres/init/03-test-database.sql),
-   `raylinea_ci` in CI. Off CI they are collected only when BOTH database URLs name the test
-   database; whenever they are collected and either URL names `raylinea_dev`, the run refuses
-   here, before collection — a loud stop, never a test run against the owner's development data.
-   Off CI with any other pair of names they are skipped, and the warning below says so. */
+/* The api tests sign companies up through the api and remove none, so they run only against the
+   database that is theirs, `raylinea_test` (infra/postgres/init/03-test-database.sql): they are
+   collected only when BOTH database URLs name it, never against the owner's `raylinea_dev`. With any
+   other pair of names they are skipped, and the warning below says so. */
 const TEST_DATABASE = 'raylinea_test';
-const DEVELOPMENT_DATABASE = 'raylinea_dev';
 /* A missing or malformed URL reads as "no name": the api tests are then skipped with the warning,
    and the api's own env loader reports the bad value with its variable name. */
 const databaseNameOf = (url: string | undefined) => {
@@ -58,17 +54,9 @@ const databaseNameOf = (url: string | undefined) => {
     return undefined;
   }
 };
-const databaseNames = [process.env.DATABASE_URL, process.env.DATABASE_ADMIN_URL].map(
-  databaseNameOf,
+const runApiTests = [process.env.DATABASE_URL, process.env.DATABASE_ADMIN_URL].every(
+  (url) => databaseNameOf(url) === TEST_DATABASE,
 );
-const bothNameTheTestDatabase = databaseNames.every((name) => name === TEST_DATABASE);
-const runApiTests = process.env.CI !== undefined || bothNameTheTestDatabase;
-if (runApiTests && databaseNames.includes(DEVELOPMENT_DATABASE)) {
-  throw new Error(
-    `apps/api/tests refuse ${DEVELOPMENT_DATABASE}: point DATABASE_URL and DATABASE_ADMIN_URL at ` +
-      `${TEST_DATABASE} in .env.local (vitest.config.mts)`,
-  );
-}
 if (!runApiTests) {
   process.emitWarning(
     `apps/api/tests are skipped: both DATABASE_URL and DATABASE_ADMIN_URL must name ${TEST_DATABASE} (vitest.config.mts)`,
@@ -108,9 +96,6 @@ export default defineConfig({
       /* `all` counts an untested file as 0% rather than omitting it — a file with no test is
          the gap you are looking for, and a report that hides it is worse than no report. */
       all: true,
-      /* The same one list. `packages/i18n` contributes `runtime.ts` alone: the provider, the
-         loaders and the polyfills are proven by running, and a bar over them would
-         buy an import-only test. */
       include: COVERED_SOURCES,
       exclude: ['**/index.ts', '**/*.d.ts', 'packages/contracts/src/scripts/**'],
       /*

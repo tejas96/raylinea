@@ -43,12 +43,8 @@ apps/mobile/.bundle/config
 *.xcuserdata
 *.xcworkspace/xcuserdata/
 
-# Playwright / test artifacts — the component suite's build lands in playwright/.cache/
-playwright-report/
+# The QA seed's run output (Playwright is its runner).
 test-results/
-playwright-report-ct/
-test-results-ct/
-tests/e2e/playwright/.cache/
 
 # Python bytecode.
 __pycache__/

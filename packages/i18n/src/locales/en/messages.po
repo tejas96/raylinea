@@ -6209,7 +6209,7 @@ msgid "{years, plural, one {#-year warranty} other {#-year warranty}}"
 msgstr "{years, plural, one {#-year warranty} other {#-year warranty}}"
 
 #. js-lingui-explicit-id
-#: src/copy/provenance.ts:48
+#: src/copy/provenance.ts:47
 msgid "{years, plural, one {over # year} other {over # years}}"
 msgstr "{years, plural, one {over # year} other {over # years}}"
 
@@ -7034,7 +7034,7 @@ msgid "A project moves one stage at a time."
 msgstr "A project moves one stage at a time."
 
 #. js-lingui-explicit-id
-#: src/copy/provenance.ts:44
+#: src/copy/provenance.ts:43
 msgid "A projection"
 msgstr "A projection"
 
@@ -8328,7 +8328,7 @@ msgid "Advance on signing"
 msgstr "Advance on signing"
 
 #. js-lingui-explicit-id
-#: src/copy/provenance.ts:54
+#: src/copy/provenance.ts:53
 msgid "after {value} of incentive"
 msgstr "after {value} of incentive"
 
@@ -9350,7 +9350,7 @@ msgid "Assignment"
 msgstr "Assignment"
 
 #. js-lingui-explicit-id
-#: src/copy/provenance.ts:16
+#: src/copy/provenance.ts:15
 msgid "Assumed"
 msgstr "Assumed"
 
@@ -9360,7 +9360,7 @@ msgid "Assumptions"
 msgstr "Assumptions"
 
 #. js-lingui-explicit-id
-#: src/copy/provenance.ts:52
+#: src/copy/provenance.ts:51
 msgid "at {value}% a year"
 msgstr "at {value}% a year"
 
@@ -12153,7 +12153,7 @@ msgstr "Confirm your mobile number"
 
 #. js-lingui-explicit-id
 #: src/copy/lead-detail-parts.ts:78
-#: src/copy/provenance.ts:24
+#: src/copy/provenance.ts:23
 msgid "Confirmed"
 msgstr "Confirmed"
 
@@ -13454,7 +13454,7 @@ msgid "Depth"
 msgstr "Depth"
 
 #. js-lingui-explicit-id
-#: src/copy/provenance.ts:14
+#: src/copy/provenance.ts:13
 msgid "Derived"
 msgstr "Derived"
 
@@ -14775,7 +14775,7 @@ msgid "Equipment warranties are the manufacturers’ and are handed over at comm
 msgstr "Equipment warranties are the manufacturers’ and are handed over at commissioning."
 
 #. js-lingui-explicit-id
-#: src/copy/provenance.ts:15
+#: src/copy/provenance.ts:14
 msgid "Estimated"
 msgstr "Estimated"
 
@@ -21090,7 +21090,7 @@ msgid "Measure this side"
 msgstr "Measure this side"
 
 #. js-lingui-explicit-id
-#: src/copy/provenance.ts:13
+#: src/copy/provenance.ts:12
 msgid "Measured"
 msgstr "Measured"
 
@@ -24737,7 +24737,7 @@ msgid "Not yet"
 msgstr "Not yet"
 
 #. js-lingui-explicit-id
-#: src/copy/provenance.ts:27
+#: src/copy/provenance.ts:26
 msgid "Not yet calculated"
 msgstr "Not yet calculated"
 
@@ -28600,7 +28600,7 @@ msgstr "Prove there is no asbestos"
 
 #. js-lingui-explicit-id
 #: src/copy/lead-detail.ts:46
-#: src/copy/provenance.ts:25
+#: src/copy/provenance.ts:24
 msgid "Provisional"
 msgstr "Provisional"
 
@@ -29765,7 +29765,7 @@ msgid "Replaces {label} for every new proposal."
 msgstr "Replaces {label} for every new proposal."
 
 #. js-lingui-explicit-id
-#: src/copy/provenance.ts:26
+#: src/copy/provenance.ts:25
 msgid "Reported"
 msgstr "Reported"
 
@@ -30066,7 +30066,7 @@ msgid "right side"
 msgstr "right side"
 
 #. js-lingui-explicit-id
-#: src/copy/provenance.ts:51
+#: src/copy/provenance.ts:50
 msgid "rising {value}% a year"
 msgstr "rising {value}% a year"
 
@@ -41729,7 +41729,7 @@ msgid "With 3D design"
 msgstr "With 3D design"
 
 #. js-lingui-explicit-id
-#: src/copy/provenance.ts:53
+#: src/copy/provenance.ts:52
 msgid "with a {value}% margin"
 msgstr "with a {value}% margin"
 

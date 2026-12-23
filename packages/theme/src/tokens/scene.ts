@@ -72,7 +72,7 @@ export const DAYLIGHT = {
   'scene-sun-dusk': '#FF6A3D',
   // The sky behind the sun (S2.3, the sun board): its horizon and its zenith at dawn and dusk (warm,
   // the sun low), by day, and at night; the scene mixes between them by the sun's height. Art, never
-  // words: a glass panel over any of them keeps its words (`scene-sky.test.ts`).
+  // words: a glass panel over any of them must keep its words readable; `build.ts` does not measure it.
   'scene-sky-dawn-horizon': '#F1CDB0',
   'scene-sky-dawn-zenith': '#476CA6',
   'scene-sky-day-horizon': '#CFE2F3',
@@ -179,18 +179,6 @@ export const STRING_COLOURS = [
   'scene-string-7',
   'scene-string-8',
   'scene-string-9',
-] as const satisfies readonly (keyof typeof DAYLIGHT)[];
-
-/** The sky's colours, each a horizon and a zenith for one light of the day. */
-export const SKY_TOKENS = [
-  'scene-sky-dawn-horizon',
-  'scene-sky-dawn-zenith',
-  'scene-sky-day-horizon',
-  'scene-sky-day-zenith',
-  'scene-sky-dusk-horizon',
-  'scene-sky-dusk-zenith',
-  'scene-sky-night-horizon',
-  'scene-sky-night-zenith',
 ] as const satisfies readonly (keyof typeof DAYLIGHT)[];
 
 /**

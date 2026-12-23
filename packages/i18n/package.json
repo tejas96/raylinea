@@ -36,11 +36,9 @@
   "devDependencies": {
     "@lingui/cli": "5.9.5",
     "@raylinea/config": "workspace:*",
-    "@types/node": "22.20.1",
     "@types/react": "19.2.17",
     "react": "19.2.3",
-    "typescript": "5.8.3",
-    "vitest": "5.0.0"
+    "typescript": "5.8.3"
   },
   "peerDependencies": {
     "react": "19.2.3"
