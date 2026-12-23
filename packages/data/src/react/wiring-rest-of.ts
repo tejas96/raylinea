@@ -8,7 +8,12 @@ import type { WiringChanged } from './use-wiring-changed';
 import type { WiringWorks } from './use-wiring-works';
 import { wiringBarOf } from './wiring-bar-view';
 import { faultsShown } from './wiring-fault-shown';
-import type { WiringFootShown, WiringSaid, WiringScreen } from './wiring-screen-view';
+import type {
+  WiringFootShown,
+  WiringNewsRead,
+  WiringSaid,
+  WiringScreen,
+} from './wiring-screen-view';
 
 /** The Wiring step's foot (`T-M05-006`): what stands at rest, what is in hand over it, and what Esc closes. */
 
@@ -27,12 +32,18 @@ function saidOf(
   panels: number,
   { wired, offering, editable }: RestAt,
   changed: WiringChanged | null,
+  news: WiringNewsRead | null,
 ): WiringSaid | null {
   if (panels === 0) return { kind: 'no_panels' };
   if (offering) return null;
-  if (wired) return changed === null ? null : { kind: 'changed', ...changed };
+  if (wired && changed !== null) return { kind: 'changed', ...changed };
+  if (wired) return news === null ? null : { kind: 'news', ...news };
   return { kind: 'none', panels, choose: editable };
 }
+
+/** What the step list marks: strings the studio changed, and what holds the way on; a warning waits in the step. */
+const redOf = (works: WiringWorks): number =>
+  faultsShown(works).filter(({ tone }) => tone === 'red').length;
 
 /** What stands while no part is open: the bar, the line without a wiring, and what waits for a look. */
 export function restOf(
@@ -41,15 +52,21 @@ export function restOf(
     readonly works: WiringWorks | null;
     readonly panels: number;
     readonly changed: WiringChanged | null;
+    readonly news: WiringNewsRead | null;
   },
   foot: WiringFootShown | null,
 ): Pick<WiringScreen, 'bar' | 'said' | 'toCheck'> {
-  const { here, wired, offering, works, panels, changed } = at;
-  const bar = here && wired && foot === null && works !== null;
+  const { here, wired, offering, works, panels, changed, news } = at;
+  const bar = here && wired && panels > 0 && foot === null && works !== null;
   return {
     bar: bar ? wiringBarOf(works) : null,
-    said: here ? saidOf(panels, at, changed) : null,
-    toCheck: offering ? 0 : works === null ? 0 : faultsShown(works).length,
+    said: here ? saidOf(panels, at, changed, news) : null,
+    toCheck:
+      offering || works === null || panels === 0
+        ? 0
+        : changed === null
+          ? redOf(works)
+          : changed.strings.length + changed.gone,
   };
 }
 

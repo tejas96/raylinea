@@ -19,7 +19,7 @@ export function cableCardOf(
     const work = worked?.strings.find(({ string }) => string === named.string);
     return {
       ...own,
-      ...{ string: chipOf(mine), where: whereOf(read, mine), of: read.strings.length },
+      ...{ string: chipOf(mine), where: whereOf(read, mine), to: null, of: read.strings.length },
       metres: cables?.strings.find(({ string }) => string === named.string)?.metres ?? null,
       lossPercent: work?.lossPercent ?? null,
       sizes:
@@ -34,6 +34,7 @@ export function cableCardOf(
   return {
     ...own,
     ...{ string: null, where: null, of: 0, sizes: [] },
+    to: cable === 'meter' ? 'meter' : 'board',
     metres: part?.metres ?? null,
     lossPercent: part?.lossPercent ?? null,
   };

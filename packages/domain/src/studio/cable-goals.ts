@@ -112,7 +112,7 @@ function bentAt(net: CableNet, surfaces: CableSurfaces, point: CablePoint, onGro
     if (to === undefined) continue;
     const turn = raised(to, point.upM);
     join(net, node, spot.node, flat, { pieces: [turn, to].map((each) => ({ to: each, flat })) });
-    const top = topOver(net, spot.node);
+    const top = topOver(net, spot.node, wall.roof);
     if (top !== null) join(net, node, top.node, flat, { pieces: [{ to: turn, flat }, ...top.up] });
   }
   return node;
@@ -120,9 +120,12 @@ function bentAt(net: CableNet, surfaces: CableSurfaces, point: CablePoint, onGro
 const ON_WALL_M = 0.35;
 const WALL_LINKS = 6;
 
-/** The point of the roof over a point of its wall, with the way up to it. */
-function topOver(net: CableNet, node: number) {
-  const link = net.links[node]?.find(({ pieces }) => pieces !== undefined);
+/** The point of the roof over a point of its wall, with the way up to it: no other way of it ends on a top. */
+function topOver(net: CableNet, node: number, roof: number) {
+  const { first = 0, end = 0 } = net.tops.get(roof) ?? {};
+  const link = net.links[node]?.find(
+    ({ pieces, to }) => pieces !== undefined && to >= first && to < end,
+  );
   return link?.pieces === undefined ? null : { node: link.to, up: link.pieces };
 }
 

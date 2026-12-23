@@ -1,15 +1,7 @@
-import type { OfferPick } from '@raylinea/domain';
-import type { ModelRefusal, NoOffer, NotLaid } from '@raylinea/domain/studio-kernel';
-import type { FaultShown } from './wiring-parts-shown';
+import type { ModelLine, ModelRefusal, NoOffer, OfferPick } from '@raylinea/domain';
+import type { FaultShown, InverterNamed } from './wiring-parts-shown';
 
 /** What the offer of the Wiring step shows (`T-M05-006`), as values: the page says the words. */
-
-/** An inverter's name as a person reads it, and its kW. */
-export interface InverterNamed {
-  readonly brand: string;
-  readonly model: string;
-  readonly kw: number | null;
-}
 
 /** Why a tile of the offer stands there: `half` and `most`, what still works where one stops. */
 export type OfferWhy = 'best' | 'nearest' | 'half' | 'most' | 'picked';
@@ -26,6 +18,8 @@ export type ModelRow = InverterNamed & {
   readonly key: string;
   readonly stock: 'out_of_stock' | 'discontinued' | null;
   readonly inUse: boolean;
+  /** The one of the offer that stands on the roof now. */
+  readonly picked: boolean;
   /** Another row has the same brand and size: only its model tells the two apart. */
   readonly twin: boolean;
 } & (
@@ -36,9 +30,8 @@ export type ModelRow = InverterNamed & {
         /** Where one of several changes: the fewest and the most on the others then. */
         readonly others: readonly [number, number] | null;
         readonly left: number;
-        /** Bigger than this roof needs. */
-        readonly big: boolean;
-        readonly over: boolean;
+        /** How well they are filled. */
+        readonly load: Extract<ModelLine, { readonly count: number }>['load'];
       }
     | { readonly fits: false; readonly why: ModelRefusal }
   );
@@ -71,17 +64,22 @@ export interface OfferView {
   readonly off: number;
   /** It stands over a wiring that stays until the yes. */
   readonly over: boolean;
+  /** The panels were laid anew, and no string was left. */
+  readonly bare: boolean;
   readonly tiles: readonly OfferTile[];
-  /** The inverters of the catalog. */
-  readonly all: number;
+  /** The inverters of the catalog; `null` until it is read. */
+  readonly all: number | null;
   readonly figures: OfferFigures | null;
   /** The one thing to know before the yes. */
   readonly note: FaultShown | null;
   /** A press on it opens where a person puts it right before the yes. */
   readonly noteOpens: boolean;
   readonly none: {
-    readonly why: NoOffer | NotLaid;
-    readonly least: number | null;
+    readonly why: NoOffer;
+    /** The fewest panels an inverter needs, for `too_few`; else 0. */
+    readonly least: number;
+    /** They face one way, as a string asks. */
+    readonly oneWay: boolean;
     readonly near: readonly ModelRow[];
   } | null;
 }

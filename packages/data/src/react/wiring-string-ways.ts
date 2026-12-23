@@ -1,12 +1,10 @@
-import { type ModelPoint, type PanelAt, panelKey } from '@raylinea/domain';
+import { joinedByLeads, type ModelPoint, type PanelAt, panelKey } from '@raylinea/domain';
 import { overPanel, type PanelSpot } from './panel-spots';
 
 /** The line over the glass of a string's panels, from middle to middle. */
 
 /** Over the glass, so the line never flickers into it. */
 const OVER_M = 0.07;
-/** Two panels of a row nearer than this are joined by their own leads; past it a cable goes between them. */
-const LEADS_M = 2.5;
 /** A point this near the line between its two neighbours is left out. */
 const STRAIGHT_M = 0.01;
 
@@ -31,7 +29,8 @@ export function stringWaysOf(
 ): StringWays {
   const lines: ModelPoint[][] = [];
   const steps: (readonly [ModelPoint, ModelPoint])[] = [];
-  let before: { readonly row: string; readonly at: ModelPoint } | null = null;
+  let before: { readonly row: string; readonly at: ModelPoint; readonly spot: PanelSpot } | null =
+    null;
   for (const panel of panels) {
     const spot = spots.get(panelKey(panel));
     if (spot === undefined) continue;
@@ -41,14 +40,14 @@ export function stringWaysOf(
       before !== null &&
       line !== undefined &&
       before.row === panel.row &&
-      far(before.at, at) < LEADS_M
+      joinedByLeads(before.spot.at, spot.at, before.spot)
     ) {
       const [a, b] = [line.at(-2), line.at(-1)];
       if (a !== undefined && b !== undefined && isStraight(a, b, at)) line.pop();
       line.push(at);
       steps.push([before.at, at]);
     } else lines.push([at]);
-    before = { row: panel.row, at };
+    before = { row: panel.row, at, spot };
   }
   return { lines: lines.filter((line) => line.length > 1), steps };
 }

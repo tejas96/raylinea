@@ -2,16 +2,18 @@ import {
   cableEndsOf,
   cableNamed,
   cableServes,
+  endsOnBox,
   type StudioWiring,
   type WiringFoot,
 } from '@raylinea/domain';
 
 /** Whether what a part at the foot is about is still in the wiring: an Undo may have taken it away. */
-function stillThere(foot: WiringFoot, wiring: StudioWiring): boolean {
+export function stillThere(foot: WiringFoot, wiring: StudioWiring): boolean {
   const boxThere = (id: string | null) => id === null || wiring.boxes.some((box) => box.id === id);
   switch (foot.kind) {
     case 'string':
-      return wiring.strings.some(({ id }) => id === foot.string);
+    case 'shade':
+      return wiring.strings.some(({ id, to }) => id === foot.string && endsOnBox(to));
     case 'box':
     case 'remove':
       return boxThere(foot.box);
@@ -32,11 +34,16 @@ function stillThere(foot: WiringFoot, wiring: StudioWiring): boolean {
   }
 }
 
-/** Over an offer only the parts stand that change what is offered, and the ones that say its numbers. */
+/**
+ * Over an offer only the parts stand that change what is offered, and the ones that say its numbers. Of the
+ * numbers that is the coldest day alone: the others are kept with a wiring, which the yes makes.
+ */
 export const overOffer = (foot: WiringFoot): boolean =>
-  OFFERS.has(foot.kind) || (foot.kind === 'move' && foot.thing.of === 'meter');
+  OFFERS.has(foot.kind) ||
+  (foot.kind === 'number' && foot.number.of === 'cold') ||
+  (foot.kind === 'move' && foot.thing.of === 'meter');
 const OFFERS: ReadonlySet<WiringFoot['kind']> = new Set([
-  ...(['models', 'number', 'checks', 'earth', 'load', 'phases'] as const),
+  ...(['models', 'checks', 'earth', 'load', 'meter', 'phases'] as const),
 ]);
 
 /** What a person who may only look opens: the parts that say something, none that changes it. */

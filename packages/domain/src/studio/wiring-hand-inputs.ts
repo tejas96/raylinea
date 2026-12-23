@@ -4,11 +4,12 @@ import { byPerson } from './wiring-hand-step';
 import type { StringId } from './wiring-ids';
 import { mostOnBox, type WiringRules } from './wiring-lengths';
 import { type PanelAt, panelKey } from './wiring-runs';
-import { spotsApart, withPanel } from './wiring-site';
+import { alikeOf, spotsApart, withPanel } from './wiring-site';
 import {
   boxOf,
   inputFitOf,
   inputKey,
+  kwOf,
   panelsOn,
   stringAdded,
   stringMoved,
@@ -26,7 +27,7 @@ export type PlaceRefusal =
   /** The place is taken, or its input carries no more. */
   | { readonly why: 'full' }
   /** The string there faces another way, tilts another way or is of another panel. */
-  | { readonly why: 'other_way' }
+  | { readonly why: 'other_way' | 'other_panel' }
   /** The string there has this many panels. */
   | { readonly why: 'other_length'; readonly length: number }
   | { readonly why: 'too_long' | 'too_short' }
@@ -40,18 +41,14 @@ export interface PlaceFor {
   readonly refused: PlaceRefusal | null;
 }
 
-const W_PER_KW = 1000;
 const HAIR = 1e-9;
-
-const kwOf = ({ site }: WiringWork, panels: readonly PanelAt[]): number =>
-  panels.reduce((sum, panel) => sum + (site.kind(panel)?.spec.watt ?? 0), 0) / W_PER_KW;
 
 /** The strings of an inverter. */
 const stringsOnBox = (work: WiringWork, { box }: StringOnBox): readonly WiredString[] =>
   (boxOf(work, box)?.inputs ?? []).flatMap((_, input) => stringsAt(work, { box, input }));
 
 /** Why `panels` may not be a string at a place, beside the strings that stand there. */
-function refusedAt(
+export function refusedAt(
   work: WiringWork,
   to: StringOnBox,
   panels: readonly PanelAt[],
@@ -65,7 +62,10 @@ function refusedAt(
   if (there.length >= fit.room) return { why: 'full' };
   const [twin] = there;
   const twins = twin === undefined ? [] : panelsOn(work, twin);
-  if (twins[0] !== undefined && !work.site.alike(twins[0], like)) return { why: 'other_way' };
+  if (twins[0] !== undefined && !work.site.alike(twins[0], like)) {
+    const same = work.site.kind(twins[0]) === work.site.kind(like);
+    return { why: same ? 'other_way' : 'other_panel' };
+  }
   if (twin !== undefined && twins.length !== panels.length) {
     return { why: 'other_length', length: twins.length };
   }
@@ -121,25 +121,47 @@ export function stringTaken(
   return wiringOfWork(work);
 }
 
-/** The free panels a new string at a place would have: as many as its twin, else as many as fit well. */
+/** The free panels in groups that may share a string, the biggest first. */
+const groupsOfFree = ({ site }: WiringWork, free: readonly PanelAt[]) =>
+  [...alikeOf(site, free)].sort((a, b) => b.length - a.length);
+
+/** The free panels a new string at a place would have: like its twin's, else of the biggest group that can. */
 function newString(
   work: WiringWork,
   to: StringOnBox,
   free: readonly PanelAt[],
 ): readonly PanelAt[] | null {
-  const spec = boxOf(work, to.box)?.spec;
   const [twin] = stringsAt(work, to);
   const twins = twin === undefined ? null : panelsOn(work, twin);
-  const like = twins?.[0] ?? free[0];
+  const [like] = twins ?? [];
+  const groups =
+    like === undefined
+      ? groupsOfFree(work, free)
+      : [free.filter((panel) => work.site.alike(like, panel))];
+  for (const alike of groups) {
+    const made = stringOfAlike(work, to, alike, twins?.length ?? null);
+    if (made !== null) return made;
+  }
+  return null;
+}
+
+/** A string of some free panels that are alike, as long as its twin, else as long as fits well. */
+function stringOfAlike(
+  work: WiringWork,
+  to: StringOnBox,
+  alike: readonly PanelAt[],
+  twinsLong: number | null,
+): readonly PanelAt[] | null {
+  const spec = boxOf(work, to.box)?.spec;
+  const [like] = alike;
   if (spec === undefined || like === undefined) return null;
   const fit = inputFitOf(work, to, like);
-  const alike = free.filter((panel) => work.site.alike(like, panel));
-  if (fit === null || alike.length === 0) return null;
+  if (fit === null) return null;
   const { sheetKw } = mostOnBox(spec, work.rules);
   const kw = stringsOnBox(work, to).reduce((sum, s) => sum + kwOf(work, panelsOn(work, s)), 0);
   const each = kwOf(work, [like]);
   const room = each > 0 ? Math.floor((sheetKw - kw) / each + HAIR) : alike.length;
-  const count = twins?.length ?? Math.min(fit.span.most, alike.length, room);
+  const count = twinsLong ?? Math.min(fit.span.most, alike.length, room);
   if (count > alike.length || count > room || count < fit.span.least) return null;
   // One beside the other, from the first free one on.
   const left = [...alike];

@@ -38,7 +38,7 @@ function stands(work: WiringWork, string: WiredString): boolean {
 /**
  * The strings a person made that a change of the panels would break (`T-M05-006`, `E41`): one that goes
  * with its panels, gets a length that does not fit, or is no longer like its twin. One that was wrong
- * before is not named, and an act of the Wiring step never is: it changes no panel.
+ * before is not named, and a change of the wiring alone never is.
  */
 export function wiringLostOf(
   before: StudioDocument,

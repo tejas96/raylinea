@@ -45,10 +45,10 @@ export function wiringStringActs(
     },
     fixString: () => {
       if (inHand === null) return;
-      wiringChange(
-        acts,
-        (wiring, document) => stringFixed(document, wiring, inHand, rules)?.wiring ?? null,
-      );
+      wiringChange(acts, (wiring, document) => {
+        const { free } = wiringReadOf(document, wiring, rules);
+        return stringFixed(document, wiring, inHand, free, rules)?.wiring ?? null;
+      });
     },
     paint: (panels, on, done) => {
       const document = wiringNow();

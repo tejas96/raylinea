@@ -1,34 +1,30 @@
 import type { StudioDocument } from './document';
 import type { GroundPoint } from './ground';
-import { cellsOf } from './panel-rows';
 import { buildingsOf } from './roof-buildings';
-import type {
-  InverterModel,
-  StudioWiring,
-  WiredBox,
-  WiredString,
-  WirePlace,
-  WiringAir,
+import {
+  endsOnBox,
+  type InverterModel,
+  type StudioWiring,
+  type WiredBox,
+  type WiredString,
+  type WirePlace,
+  type WiringAir,
 } from './wiring';
+import { type PlacedThing, placeReadOf } from './wiring-box-place';
 import type { WiringGround } from './wiring-ground';
-import type { StringId } from './wiring-ids';
+import type { BoxId, StringId } from './wiring-ids';
 import type { WiringRules } from './wiring-lengths';
-import { type NoPlan, type PlannedString, type WiringPlan, wiringPlanOf } from './wiring-maker';
-import { type BoxHeld, makerBoxOf } from './wiring-maker-box';
+import { type PlannedString, type WiringPlan, wiringPlanOf } from './wiring-maker';
+import { type BoxHeld, type MakerBox, makerBoxOf } from './wiring-maker-box';
 import { type RoofPanels, roofPanelsOf } from './wiring-maker-groups';
 import { panelKey, panelsOfRuns } from './wiring-runs';
-import { type WiringSite, wiringSiteOf } from './wiring-site';
-import { standSizeOf } from './wiring-stand-size';
-import {
-  BOXES_IN_ROW,
-  METER_ROOM_M,
-  orderAlongWalls,
-  type StandsAsk,
-  type Stood,
-  standsOf,
-} from './wiring-stands';
+import type { NotLaid } from './wiring-shapes';
+import { siteKw, type WiringSite, wiringSiteOf } from './wiring-site';
+import { growsPast, standSizeOf } from './wiring-stand-size';
+import { BOXES_IN_ROW, METER_ROOM_M, type StandsAsk, type Stood, standsOf } from './wiring-stands';
 import { phasesOrGuess } from './wiring-supply';
 import { type TakenBox, wiringTaken } from './wiring-taken';
+import { orderAlongWalls } from './wiring-wall-order';
 
 /**
  * A plan of the maker as a whole wiring (`T-M05-006`): each inverter at a place, each string on its
@@ -66,8 +62,6 @@ export interface WiringLaid {
   readonly plan: Pick<WiringPlan, 'left' | 'boxes' | 'spread' | 'crosses'>;
 }
 
-/** Why none was laid: the maker's reason, no place for an inverter, or more than a design holds. */
-export type NotLaid = NoPlan | 'no_place' | 'full';
 export type LayAnswer =
   | { readonly ok: true; readonly laid: WiringLaid }
   | { readonly ok: false; readonly why: NotLaid };
@@ -96,19 +90,52 @@ export function panelsToLay(
   });
 }
 
-/** What stands already and stays: the boxes a person moved, and the meter. */
-function stoodOf({ document, boxes }: LayAsk): readonly Stood[] {
+/**
+ * The place a person gave each inverter. One of its model stays there, whatever is wrong with it; a bigger
+ * one only where it has room too, or the studio itself would make a wiring that may not be.
+ */
+function ownPlaces(
+  { surfaces }: WiringGround,
+  { document, boxes, models }: LayAsk,
+): readonly (PlacedThing | undefined)[] {
   const { wiring } = document;
-  if (wiring === undefined) return [];
-  const kept = new Set(boxes.map(({ was }) => was));
-  const moved = wiring.boxes.flatMap(({ id, model, place }) => {
-    const spec = wiring.models.find((each) => each.id === model)?.spec;
-    if (!kept.has(id) || place.setBy !== 'person' || spec === undefined) return [];
-    const { wideM, sideM } = standSizeOf(spec);
-    return [{ place, wideM: wideM + sideM }];
+  const asked = boxes.map(({ was, model }) => {
+    const box = wiring?.boxes.find(({ id }) => id === was);
+    const spec = models[model]?.spec;
+    const had = wiring?.models.find(({ id }) => id === box?.model)?.spec;
+    if (box?.place.setBy !== 'person' || spec === undefined || had === undefined) return undefined;
+    const size = standSizeOf(spec);
+    return { place: box.place, size, grows: growsPast(size, standSizeOf(had)) };
   });
+  const kept: PlacedThing[] = asked.flatMap((one) => (one === undefined || one.grows ? [] : [one]));
+  return asked.map((one) => {
+    if (one === undefined || !one.grows) return one;
+    if (placeReadOf(document, surfaces, one, kept).refused !== null) return undefined;
+    kept.push(one);
+    return one;
+  });
+}
+
+/** What stands already and stays: the boxes a person moved, and the meter. */
+function stoodOf(
+  { document: { wiring } }: LayAsk,
+  own: readonly (PlacedThing | undefined)[],
+): readonly Stood[] {
+  if (wiring === undefined) return [];
+  const moved = own.flatMap((one) =>
+    one === undefined ? [] : [{ place: one.place, wideM: one.size.wideM + one.size.sideM }],
+  );
   const meter = wiring.joins ?? wiring.meter;
   return [...(meter === undefined ? [] : [{ place: meter, wideM: METER_ROOM_M }]), ...moved];
+}
+
+/** Where the first box stands now, with the room it takes along its wall. */
+function firstNow({ wiring }: StudioDocument, was: BoxId | undefined): StandsAsk['from'] {
+  const box = wiring?.boxes.find(({ id }) => id === was);
+  const spec = wiring?.models.find(({ id }) => id === box?.model)?.spec;
+  if (box === undefined || spec === undefined) return undefined;
+  const { wideM, sideM } = standSizeOf(spec);
+  return { place: box.place, leftM: (wideM + sideM) / 2 };
 }
 
 /** A place for each box: a person's own stays, the others are laid anew, beside it where there is one. */
@@ -119,12 +146,8 @@ function placed(
 ): { readonly places: readonly WirePlace[]; readonly meter: WirePlace | null } | null {
   const { document, boxes, models } = ask;
   const { surfaces, sunOn } = ground;
-  const before = new Map((document.wiring?.boxes ?? []).map((box) => [box.id, box.place]));
-  const own = boxes.map(({ was }) => {
-    const place = was === undefined ? undefined : before.get(was);
-    return place?.setBy === 'person' ? place : undefined;
-  });
-  const lastOwn = own.findLast((place) => place !== undefined);
+  const own = ownPlaces(ground, ask);
+  const lastOwn = own.findLast((one) => one !== undefined)?.place;
   const free = boxes.flatMap((box, i) => (own[i] === undefined ? [{ box, i }] : []));
   const sizes = free.map(({ box }) => {
     const spec = models[box.model]?.spec;
@@ -135,47 +158,62 @@ function placed(
   const at: StandsAsk = {
     ...{ document, surfaces, sunOn },
     meter: document.wiring?.grid === 'none' ? null : (meter?.at ?? null),
-    stood: stoodOf(ask),
+    stood: stoodOf(ask, own),
   };
   const near = free.map(({ i }) => (lastOwn === undefined ? (panelsOf[i] ?? []) : [lastOwn.at]));
+  const from = lastOwn === undefined ? firstNow(document, boxes[0]?.was) : undefined;
   const stands = standsOf(
-    at,
+    { ...at, from },
     sizes.flatMap((size) => size ?? []),
     near,
   );
   if (stands === null) return null;
   const laid = new Map(free.map(({ i }, n) => [i, stands.boxes[n]]));
-  const places = boxes.flatMap((_, i) => own[i] ?? laid.get(i) ?? []);
+  const places = boxes.flatMap((_, i) => own[i]?.place ?? laid.get(i) ?? []);
   return places.length === boxes.length ? { places, meter: stands.meter } : null;
 }
 
-/** Many boxes in the order they stand along the walls, so one board's boxes stand beside each other. */
+/**
+ * The strings of many boxes given to them in the order they stand along the walls, so one board's boxes stand
+ * beside each other and the numbers go round the building. Only boxes of one model give each other theirs,
+ * and one that a person placed, or that holds strings that stay, keeps its own.
+ */
 function inWallOrder(
   ground: WiringGround,
   ask: LayAsk,
   site: WiringSite,
-  strings: readonly PlannedString[],
+  { strings }: Pick<WiringPlan, 'strings'>,
+  stays: readonly WiredString[],
 ) {
   const { boxes, models, document } = ask;
-  const panelsOf = boxes.map((_, u) =>
-    strings.filter(({ box }) => box === u).flatMap(({ panels }) => panels.map(site.spot)),
-  );
-  // One that stands already keeps its number.
-  if (boxes.length <= BOXES_IN_ROW || boxes.some(({ was }) => was !== undefined)) {
-    return { boxes, strings, panelsOf };
-  }
+  const panelsOf = (of: readonly PlannedString[]) => {
+    const on = boxes.map((): GroundPoint[] => []);
+    for (const { box, panels } of of) on[box]?.push(...panels.map(site.spot));
+    return on;
+  };
+  const near = panelsOf(strings);
+  if (boxes.length <= BOXES_IN_ROW) return { strings, panelsOf: near };
   const sizes = boxes.flatMap(({ model }) => {
     const spec = models[model]?.spec;
     return spec === undefined ? [] : [standSizeOf(spec)];
   });
-  const at = { document, surfaces: ground.surfaces, sunOn: ground.sunOn, meter: null };
-  const order = orderAlongWalls(at, sizes, panelsOf);
-  const next = new Map(order.map((from, to) => [from, to]));
-  return {
-    boxes: order.flatMap((from) => boxes[from] ?? []),
-    strings: strings.map((string) => ({ ...string, box: next.get(string.box) ?? string.box })),
-    panelsOf: order.map((from) => panelsOf[from] ?? []),
-  };
+  const { wiring } = document;
+  const holds = new Set(stays.flatMap(({ to }) => (endsOnBox(to) ? [to.box] : [])));
+  for (const { id, place } of wiring?.boxes ?? []) if (place.setBy === 'person') holds.add(id);
+  const meter = (wiring?.joins ?? wiring?.meter)?.at ?? null;
+  const at = { document, surfaces: ground.surfaces, sunOn: ground.sunOn, meter };
+  const order = orderAlongWalls(at, sizes, near).filter((i) => {
+    const was = boxes[i]?.was;
+    return was === undefined || !holds.has(was);
+  });
+  const next = new Map<number, number>();
+  for (const model of new Set(boxes.map((box) => box.model))) {
+    const mine = order.filter((i) => boxes[i]?.model === model);
+    const numbers = [...mine].sort((a, b) => a - b);
+    for (const [n, from] of mine.entries()) next.set(from, numbers[n] ?? from);
+  }
+  const given = strings.map((string) => ({ ...string, box: next.get(string.box) ?? string.box }));
+  return { strings: given, panelsOf: panelsOf(given) };
 }
 
 /** A plan of the maker for the boxes asked, as a whole wiring; `null` where it cannot stand or be kept. */
@@ -186,9 +224,9 @@ export function wiringLaidOf(
   plan: WiringPlan,
   stays: readonly WiredString[] = [],
 ): LayAnswer {
-  const { document, models, air, rules } = ask;
-  const { boxes, strings, panelsOf } = inWallOrder(ground, ask, site, plan.strings);
-  const stands = placed(ground, { ...ask, boxes }, panelsOf);
+  const { document, models, boxes, air, rules } = ask;
+  const { strings, panelsOf } = inWallOrder(ground, ask, site, plan, stays);
+  const stands = placed(ground, ask, panelsOf);
   if (stands === null) return { ok: false, why: 'no_place' };
   const wiring = wiringTaken(document, {
     boxes: boxes.flatMap(({ model, was, setBy }, i): TakenBox[] => {
@@ -202,16 +240,6 @@ export function wiringLaidOf(
   if (wiring === null) return { ok: false, why: 'full' };
   const { left, boxes: loads, spread, crosses } = plan;
   return { ok: true, laid: { wiring, plan: { left, boxes: loads, spread, crosses } } };
-}
-
-/** All panels of a design, in kW. */
-export function siteKw({ panels }: Pick<StudioDocument, 'panels'>): number {
-  const watts = new Map((panels?.kinds ?? []).map(({ id, spec }) => [id, spec.watt ?? 0]));
-  const all = (panels?.rows ?? []).reduce(
-    (sum, row) => sum + (watts.get(row.kind) ?? 0) * (cellsOf(row) - row.out.length),
-    0,
-  );
-  return all / W_PER_KW;
 }
 
 /** What each box holds on strings that stay: the inputs they take, and their panels' kW. */
@@ -239,11 +267,18 @@ export function wiringShared(ground: WiringGround, ask: LayAsk): LayAnswer {
   );
   const panels = panelsToLay(ask, site, stays);
   const held = heldOf(ask, site, stays);
+  // Inverters of one model that hold nothing are one to the maker: what it learns of one goes for all.
+  const alike = new Map<number, MakerBox | null>();
   const made = boxes.map(({ model }, i) => {
     const spec = models[model]?.spec;
-    return spec?.kind === 'inverter'
-      ? makerBoxOf(spec, { sorts: panels.sorts, air, rules }, held[i])
-      : null;
+    if (spec?.kind !== 'inverter') return null;
+    const mine = held[i];
+    const empty = mine === undefined || (mine.inputs.size === 0 && mine.kw === 0);
+    const same = empty ? alike.get(model) : undefined;
+    if (same !== undefined) return same;
+    const box = makerBoxOf(spec, { sorts: panels.sorts, air, rules }, mine);
+    if (empty) alike.set(model, box);
+    return box;
   });
   if (made.some((box) => box === null)) return { ok: false, why: 'no_length' };
   const answer = wiringPlanOf(

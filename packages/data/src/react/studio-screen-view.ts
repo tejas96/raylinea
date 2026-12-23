@@ -26,6 +26,7 @@ import type {
   SunShadeFar,
   SunShadeShown,
 } from '@raylinea/domain';
+import type { BoxInWay } from './box-in-way';
 import type { LidarCuts, LidarScreen } from './lidar-view';
 import type { LineUpScreen } from './line-up-view';
 import type { MeasureDrawn, MeasureScreen } from './measure-view';
@@ -234,6 +235,8 @@ export interface StudioScreen
    * opened or × is pressed. `null` with none.
    */
   readonly objectsFeet: ObjectsFeetView | null;
+  /** What a person put over an inverter in this step: red, until one of the two moves. */
+  readonly boxInWay: BoxInWay | null;
   /** A change waits, not sent: no connection, or the api did not save it. Leaving loses it. */
   readonly unsent: boolean;
   readonly units: MeasurementSystem;

@@ -4,6 +4,8 @@ import type {
   CableName,
   FactPath,
   FaultTone,
+  InHand,
+  NotLaid,
   PlaceRefusal,
   RoofNumberTyped,
   StringFault,
@@ -11,14 +13,12 @@ import type {
   StringId,
   StringOnBox,
   StringSpan,
-  WiredThing,
   WirePlace,
   WiringAir,
   WiringFault,
   WiringNumber,
+  WiringPhase,
 } from '@raylinea/domain';
-import type { NotLaid } from '@raylinea/domain/studio-kernel';
-import type { InverterNamed } from './wiring-offer-shown';
 
 /**
  * What each part over the bar of the Wiring step shows (`T-M05-006`), as values: the page says the words. A
@@ -31,6 +31,8 @@ export interface FaultShown {
   readonly tone: FaultTone;
   /** Every inverter has it, so it names none. */
   readonly all: boolean;
+  /** So many strings, or inverters, have it in the same way: from 3 on it is one line that names none. */
+  readonly many: number;
 }
 
 /** A string by its number, in its colour. */
@@ -57,20 +59,23 @@ export interface StringCardView extends StringChip {
   readonly to: BoxId;
   readonly cells: readonly StringCell[];
   /** How many fit; `null` while a datasheet does not say. */
-  readonly span: Pick<StringSpan, 'least' | 'most' | 'never' | 'stop' | 'stopV' | 'breaks'> | null;
+  readonly span: Omit<StringSpan, 'volts'> | null;
   readonly volts: { readonly coldV: number; readonly hotV: number } | null;
-  readonly startV: number | null;
   /** The strings on its input, its own with them. */
   readonly twins: readonly StringChip[];
   readonly free: number;
-  /** After a change: every string, so each one that gave or took a panel is seen. */
-  readonly all: readonly StringChip[] | null;
+  /** It is the one string there is: no other one can give or take a panel. */
+  readonly only: boolean;
+  /** After a change: every string, or of many only those that gave or took a panel, and how many more did. */
+  readonly all: { readonly chips: readonly StringChip[]; readonly more: number } | null;
   readonly fix: StringFix | null;
   /**
    * Its ends, by their numbers in the string, where an engineer opened it from *Checks*; `null` elsewhere:
    * the maker picks the ends that need the least cable.
    */
   readonly ends: { readonly plus: number; readonly minus: number } | null;
+  /** Opened by its name from a list, and not on the house where it lies. */
+  readonly listed: boolean;
   readonly less: boolean;
   readonly more: boolean;
 }
@@ -93,7 +98,7 @@ export interface BoxTile {
 /** What still works where one of several stops: half, the other one, or the others. */
 export type StopsLeft = 'half' | 'other' | 'others';
 
-/** The one line under − and +: what the press did, or what would be better. */
+/** The one line over − and +: what the press did, or what would be better. */
 export type BoxesNote =
   | {
       readonly kind: 'swapped';
@@ -103,10 +108,14 @@ export type BoxesNote =
     }
   | { readonly kind: 'better'; readonly to: InverterNamed; readonly key: string }
   | { readonly kind: 'refused'; readonly why: NotLaid }
+  /** The press could not be worked out. */
+  | { readonly kind: 'failed' }
   | { readonly kind: 'fault'; readonly fault: FaultShown };
 
 export interface BoxesView {
   readonly name: InverterNamed | null;
+  /** How many there are; while a press is worked out, how many it asked for. */
+  readonly count: number;
   readonly boxes: readonly BoxTile[];
   readonly panelKw: number;
   readonly acKw: number;
@@ -139,6 +148,8 @@ export interface BoxCardView {
   readonly name: InverterNamed;
   readonly panels: number;
   readonly panelKw: number;
+  /** The phase of a 3-phase meter that it is on; `null` for one on all of them, and on a meter of 1 phase. */
+  readonly phase: WiringPhase | null;
   readonly inputs: readonly InputView[];
   readonly fault: FaultShown | null;
   readonly count: number;
@@ -161,33 +172,6 @@ export interface PlaceView {
   readonly fresh: number | null;
 }
 
-export interface RemoveView {
-  readonly box: BoxId;
-  readonly nth: number;
-  readonly panels: number;
-  /** How many panels each of the others would then have; `null`: they cannot take them. */
-  readonly after: readonly [number, number] | null;
-  readonly others: number;
-  /** One bigger inverter that takes all, where the others cannot. */
-  readonly bigger: (InverterNamed & { readonly key: string }) | null;
-  readonly working: boolean;
-}
-
-/** Panels on no string, and the ways to put them to work. */
-export interface FreeView {
-  readonly panels: number;
-  readonly all: number;
-  /** The free panels are one, and it joins a string by one lead. */
-  readonly join: StringChip | null;
-  /** What *Take it away* leaves. */
-  readonly stay: number;
-  readonly stayKw: number;
-  readonly count: number;
-  readonly one: 'more' | null;
-  readonly bigger: (InverterNamed & { readonly key: string; readonly count: number }) | null;
-  readonly working: boolean;
-}
-
 export interface CableSizeView {
   readonly mm2: number;
   readonly lossPercent: number;
@@ -199,6 +183,8 @@ export interface CableCardView {
   readonly cable: CableName;
   readonly string: StringChip | null;
   readonly where: StringWhere | null;
+  /** Of a cable of the grid's side: where it goes. */
+  readonly to: 'meter' | 'board' | null;
   readonly metres: number | null;
   readonly lossPercent: number | null;
   readonly sizes: readonly CableSizeView[];
@@ -211,14 +197,20 @@ export interface CableCardView {
 }
 
 export interface MoveView {
-  readonly thing: WiredThing | { readonly of: 'all' };
+  readonly thing: InHand;
   readonly nth: number | null;
   readonly count: number;
   readonly on: WirePlace['on'] | null;
   readonly room: boolean;
   /** Where the hand holds it now, it cannot be. */
-  readonly refused: BoxPlaceRead['refused'];
+  readonly refused: BoxPlaceRead['refused'] | 'no_room';
+  /** Where it stands already, something is in its place. */
+  readonly blocked: BoxPlaceRead['refused'] | 'walkway';
   readonly warns: BoxPlaceRead['warns'];
+  /** What to know of a place with nothing wrong. */
+  readonly tip: BoxPlaceRead['tip'] | null;
+  /** What a person needs free before it, in metres. */
+  readonly walkM: number;
   /** Its wall or its roof is gone: a new place is shown in blue. */
   readonly gone: 'wall' | 'roof' | null;
   /** Made for inside, and it stands in the rain. */
@@ -231,10 +223,20 @@ export interface MoveView {
   readonly lossPercent: number | null;
   /** More than a cable should lose: a thicker one is better. */
   readonly loses: boolean;
-  /** The studio would stand it elsewhere: *Put it back*. */
+  /** And no cable is thicker: only a nearer place helps. */
+  readonly thickest: boolean;
+  /** Its wall or its roof is gone, and the studio's own place for it shows in blue. */
+  readonly blue: boolean;
+  /** It left the place where it was, or the studio would stand it elsewhere: *Put it back*. */
   readonly back: boolean;
+  /** It has not moved since *Move* opened: the line says how. */
+  readonly still: boolean;
+  /** A cable that a person bent does not go by that bend any more: this move left it behind. */
+  readonly unbent: boolean;
   /** The studio's guess of the meter, which nobody said is right. */
   readonly guess: boolean;
+  /** Under the finger now, and not let go yet. */
+  readonly dragged: boolean;
 }
 
 /** A number on its slider, and what it does. */
@@ -248,6 +250,8 @@ export interface NumberView {
   readonly step: number;
   /** What the studio says; `null`: it has no number of its own. */
   readonly ours: number | null;
+  /** Nobody said it yet: *Done* takes the value shown. */
+  readonly open: boolean;
   readonly path: FactPath | null;
   readonly name: InverterNamed | null;
   /** The panels that fit a string with it. */
@@ -260,20 +264,9 @@ export interface FaultRow extends FaultShown {
   readonly leads: boolean;
 }
 
-/** The meter has one phase, and the roof is too big for that. */
-export interface PhasesView {
-  readonly mostKw: number;
-  readonly panels: number;
-  /** Panels that stay on a meter of one phase; `null`: none can. */
-  readonly stay: number | null;
-}
-
-/** More than the bill allows. */
-export interface LoadView {
-  readonly loadKw: number;
-  readonly kw: number;
-  /** What a person asks the power company for: whole kW, never less than what stands. */
-  readonly askKw: number;
-  readonly panels: number;
-  readonly stay: number | null;
+/** An inverter's name as a person reads it, and its kW. */
+export interface InverterNamed {
+  readonly brand: string;
+  readonly model: string;
+  readonly kw: number | null;
 }

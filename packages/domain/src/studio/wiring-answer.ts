@@ -4,14 +4,16 @@ import { outBy } from './cable-surfaces';
 import type { StudioDocument } from './document';
 import type { StudioWiring, WirePlace } from './wiring';
 import { choicesOf, countOf, documentOf, offersOf } from './wiring-answer-make';
+import { companyCasesOf } from './wiring-board-stands';
 import { placeGone, placeReadOf } from './wiring-box-place';
 import type { WiringGround } from './wiring-ground';
 import { homesOf } from './wiring-homes';
 import type { BoxId } from './wiring-ids';
 import type { BoxPlaceRead } from './wiring-place-read';
+import type { WallHours } from './wiring-shapes';
 import { standSizeOf } from './wiring-stand-size';
 import { floorOfHung, wallFootAt } from './wiring-wall-spots';
-import type { WallHours, WiringAskOf, WiringRouted, WiringWant, WiringWants } from './wiring-wants';
+import type { WiringAskOf, WiringRouted, WiringWant, WiringWants } from './wiring-wants';
 
 /** What the wiring's worker answers (`T-M05-006`), over a design made ready once (`wiringGroundOf`). */
 
@@ -30,11 +32,14 @@ function hoursAt({ surfaces, sunOn, openSun }: WiringGround, place: WirePlace): 
 }
 
 function cablesOf(ground: WiringGround, ask: WiringAskOf<'cables'>): WiringRouted {
-  const { wiring, legs } = ask;
+  const { wiring, legs, rules } = ask;
   const steel: CableLegs = new Map(Object.entries(legs));
   const document = documentOf(ground, ask);
   return {
-    cables: wiringCablesOf({ document, wiring, scene: ground.scene, legs: steel }),
+    cables: wiringCablesOf({
+      ...{ document, wiring, scene: ground.scene, legs: steel },
+      company: companyCasesOf(rules.facts, wiring),
+    }),
     places: placesOf(ground, document, wiring),
   };
 }
@@ -50,7 +55,9 @@ function placesOf(ground: WiringGround, document: StudioDocument, wiring: Studio
       const others = all.filter(({ id }) => id !== box.id);
       const read = placeReadOf(document, surfaces, box, others);
       const gone = placeGone(surfaces, box.place);
-      return [box.id, { ...read, gone, hours: hoursAt(ground, box.place) }];
+      // The hours are of the open roof: under panels their shade is what counts.
+      const hours = read.tip === 'under_panels' ? 0 : hoursAt(ground, box.place);
+      return [box.id, { ...read, gone, hours }];
     }),
   );
 }

@@ -1,16 +1,25 @@
 import type { StudioDocument } from './document';
+import type { GroundPoint } from './ground';
+import { between } from './roof-shape';
 import type { StudioWiring } from './wiring';
 import { stringPainted } from './wiring-hand-inputs';
 import type { StringId } from './wiring-ids';
 import type { WiringRules } from './wiring-lengths';
-import { stringHolds, wiringReadOf } from './wiring-reads';
+import { wiringReadOf } from './wiring-reads';
 import type { PanelAt } from './wiring-runs';
+import { wiringSiteOf } from './wiring-site';
 
-/** So many strings are tried, the ones with the most room first: more would keep a person waiting. */
+/** So many strings are tried, the nearest first: more would keep a person waiting. */
 const TRIED = 24;
 
+/** Panels on no string that joined one. */
+export interface FreeJoined {
+  readonly string: StringId;
+  readonly wiring: StudioWiring;
+}
+
 /**
- * Panels on no string put on the one string that takes them all with nothing wrong after (`T-M05-006`,
+ * Panels on no string put on the nearest string that takes them all with nothing wrong after (`T-M05-006`,
  * `E02`): the lead to it may be long, which is why the maker left them. `null` where none does.
  */
 export function freeJoined(
@@ -18,17 +27,26 @@ export function freeJoined(
   wiring: StudioWiring,
   free: readonly PanelAt[],
   rules: WiringRules,
-): { readonly string: StringId; readonly wiring: StudioWiring } | null {
+): FreeJoined | null {
   if (free.length === 0) return null;
   const { strings } = wiringReadOf(document, wiring, rules);
-  const room = strings
+  const { spot } = wiringSiteOf(document);
+  const spots = free.map(spot);
+  const near = strings
     .filter(({ span, panels }) => span !== null && panels.length + free.length <= span.most)
-    .sort((a, b) => a.panels.length - b.panels.length);
-  for (const { string } of room.slice(0, TRIED)) {
+    .map(({ string, panels }) => ({ string, farM: farOf(spots, panels.map(spot)) }))
+    .sort((a, b) => a.farM - b.farM);
+  for (const { string } of near.slice(0, TRIED)) {
     const next = stringPainted(document, wiring, string.id, free, true, rules);
     const after = wiringReadOf(document, next, rules);
-    const holds = after.strings.some(({ faults }) => stringHolds(faults[0] ?? null));
-    if (!holds && after.free.length === 0) return { string: string.id, wiring: next };
+    const mine = after.strings.find((each) => each.string.id === string.id);
+    const box = after.boxes.find(({ nth }) => nth === mine?.box);
+    // What is wrong elsewhere in the design is not this string's.
+    const good = mine?.faults.length === 0 && box?.over === false;
+    if (good && after.free.length === 0) return { string: string.id, wiring: next };
   }
   return null;
 }
+
+const farOf = (some: readonly GroundPoint[], others: readonly GroundPoint[]): number =>
+  Math.min(...some.flatMap((a) => others.map((b) => between(a, b))));

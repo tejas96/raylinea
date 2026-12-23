@@ -21,7 +21,9 @@
     container: hg-steel-foot / inline-size;
   }
 
-  .hg-studio-bar[data-kind="pill"] .hg-studio-bar-acts > :is(.hg-steel-bar, .hg-steel-said) {
+  .hg-studio-bar[data-kind="pill"]
+    .hg-studio-bar-acts
+    > :is(.hg-steel-bar, .hg-steel-said, :has(> .hg-steel-said)) {
     flex: 1 1 auto;
     min-inline-size: 0;
   }

@@ -1,0 +1,24 @@
+/* The save mark: a quiet mark in white; a state that needs the person keeps its warning colour. */
+.hg-studio-save {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  min-inline-size: var(--studio-tool);
+  min-block-size: var(--studio-tool);
+}
+
+/* Saved shows a moment after a save lands, then fades; Saving stays while it lasts. */
+.hg-studio-save-quiet {
+  display: inline-grid;
+  transition: opacity var(--dur-standard) var(--ease-standard);
+}
+
+.hg-studio-save-quiet[data-shown="false"] {
+  opacity: 0;
+}
+
+/* A change that is not saved is amber on the picture as well: the theme's own warning ink is for paper. */
+.hg-studio-save .hg-shell-glyph[data-tone="warning"]:not(.hg-menu-list *) {
+  color: var(--scene-look);
+}

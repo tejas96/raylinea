@@ -35,6 +35,10 @@ export function heatShare({ heat }: CableTable, heatC: number): number {
   return step?.share ?? 1;
 }
 
+/** Whether the air here is too hot for all but a cable made for 90 °C. */
+export const needsHotKind = ({ hotKindPastC }: CableTable, heatC: number): boolean =>
+  hotKindPastC !== null && heatC > hotKindPastC + HAIR;
+
 const sizeOf = ({ sizes }: CableTable, mm2: number): CableSize | undefined =>
   sizes.find((size) => size.mm2 === mm2);
 

@@ -1,6 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
-import type { WiringAir, WiringCheck } from '@raylinea/domain';
+import type { WiringCheck } from '@raylinea/domain';
 import type { Translator } from '../runtime';
+import { airFrom, CHECK_NOTES } from './studio-wiring-check-notes';
 import type { WiringFigures } from './studio-wiring-figures';
 
 type T = Translator['t'];
@@ -16,11 +17,8 @@ const HEAD = {
 } as const;
 
 const FROM = {
-  station: /*i18n*/ { id: 'Weather station, {km} away' },
-  far: /*i18n*/ { id: 'Our guess. The nearest weather station is {km} away' },
-  guess: /*i18n*/ { id: 'Our guess. No weather station is near' },
-  typed: /*i18n*/ { id: 'You typed it' },
   sheet: /*i18n*/ { id: 'Inverter datasheet' },
+  partGuess: /*i18n*/ { id: 'We guess the {amps}. The rest is from its datasheet' },
   company: /*i18n*/ { id: 'Rule of the power company' },
   yours: /*i18n*/ { id: 'You set it' },
 } as const;
@@ -29,29 +27,34 @@ const DC = {
   cold: /*i18n*/ { id: 'Coldest dawn {temperature}' },
   volts: /*i18n*/ { id: 'String {string}: {cold} V cold, {hot} V hot' },
   voltsWhy: /*i18n*/ { id: 'It must stay between {from} and {to} V' },
+  voltsWait: /*i18n*/ { id: 'The inverter waits until it is under {volts}' },
   input: /*i18n*/ { id: 'Input {input}: {work} of {most}, short circuit {short} of {mostShort}' },
   noFuse: /*i18n*/ { id: 'No string fuse' },
   noFuseWhy: /*i18n*/ {
-    id: '{count, plural, one {# string on an input. A fuse starts at 3} other {# strings on an input. A fuse starts at 3}}',
+    id: '{count, plural, one {# string on an input. A fuse starts at {from, number}} other {# strings on an input. A fuse starts at {from, number}}}',
   },
+  noFuseAsk: /*i18n*/ { id: 'Does a string need a fuse?' },
+  noFuseAskWhy: /*i18n*/ { id: 'The panel datasheet gives no short-circuit current' },
   fuse: /*i18n*/ { id: 'String fuse {amps} on each string' },
   fuseWhy: /*i18n*/ {
     id: '{count, plural, other {# strings on an input can push back more than a panel holds}}',
   },
   cable: /*i18n*/ { id: 'DC cable {size}, {percent} lost' },
   cableWhy: /*i18n*/ { id: 'Our rule: {percent} or less' },
-  surge: /*i18n*/ { id: 'Surge parts at both ends of the DC cable' },
-  surgeOne: /*i18n*/ { id: 'Surge part at the inverter, DC side' },
+  surge: /*i18n*/ { id: 'Surge parts (SPD) at both ends of the DC cable' },
+  surgeOne: /*i18n*/ { id: 'Surge part (SPD) at the inverter, DC side' },
   far: /*i18n*/ { id: 'The way is longer than {length}' },
   near: /*i18n*/ { id: 'The way is shorter than {length}' },
   rod: /*i18n*/ { id: 'Type 1 and 2, because a lightning rod stands here' },
   switchIn: /*i18n*/ { id: 'DC switch: in the inverter' },
   switchBeside: /*i18n*/ {
-    id: '{count, plural, one {DC switch beside # inverter} other {DC switch beside # inverters}}',
+    id: '{count, plural, one {DC switch beside the inverter} other {DC switch beside # inverters}}',
   },
   switchBesideWhy: /*i18n*/ { id: 'Its datasheet names none inside it' },
   switchInside: /*i18n*/ { id: 'One more DC switch where the cable enters the house' },
-  switchInsideWhy: /*i18n*/ { id: 'The inverter stands in a room' },
+  switchInsideWhy: /*i18n*/ {
+    id: 'From there a metal pipe marked “Solar DC”, the shortest way',
+  },
 } as const;
 
 const AC = {
@@ -65,14 +68,17 @@ const AC = {
   cable: /*i18n*/ { id: 'AC cable {size}, {percent} lost' },
   cableSide: /*i18n*/ { id: 'AC cable {count, number} × {size}, {percent} lost' },
   cableWhy: /*i18n*/ { id: 'It carries more than the {amps} breaker' },
+  hot: /*i18n*/ { id: 'AC cable on the roof: with XLPE cover, made for 90 °C' },
+  hotWhy: /*i18n*/ { id: 'A roof in the sun is too hot for a cable with PVC cover' },
   switch: /*i18n*/ { id: 'AC switch beside the inverter' },
   switchWhy: /*i18n*/ { id: 'Its breaker is more than {length} away' },
-  leak: /*i18n*/ { id: 'Leak switch {size}' },
-  surge: /*i18n*/ { id: 'AC surge part at the meter' },
-  surgeBoth: /*i18n*/ { id: 'AC surge parts at the inverter and at the meter' },
+  leak: /*i18n*/ { id: 'Leak switch (RCCB) {size}' },
+  surge: /*i18n*/ { id: 'AC surge part (SPD) at the meter' },
+  surgeBoth: /*i18n*/ { id: 'AC surge parts (SPD) at the inverter and at the meter' },
   exportAll: /*i18n*/ { id: 'Goes to the grid: all of it' },
-  exportAllWhy: /*i18n*/ { id: 'The power company sets no limit here. Tap to change' },
+  exportAllWhy: /*i18n*/ { id: 'The power company sets no limit here' },
   exportSome: /*i18n*/ { id: 'Goes to the grid: {kw} at most' },
+  exportWhy: /*i18n*/ { id: 'One controller and one meter at the grid hold the rest back' },
   exportOff: /*i18n*/ { id: 'Goes to the grid: nothing' },
   exportMix: /*i18n*/ { id: 'One controller must hold back inverters of two makers' },
   solarMeter: /*i18n*/ { id: 'A meter for the solar power' },
@@ -89,10 +95,15 @@ const REST = {
   earthRod: /*i18n*/ { id: 'Thicker, because a lightning rod stands here' },
   strength: /*i18n*/ { id: 'How strong each breaker must be is not known' },
   strengthWhy: /*i18n*/ { id: 'Ask the power company for the short circuit current here' },
+  joinsMeter: /*i18n*/ { id: 'Solar joins at the meter' },
+  joinsMeterWhy: /*i18n*/ {
+    id: 'A shop or a factory often has a main electrical panel',
+  },
+  joinsPanel: /*i18n*/ { id: 'Solar joins at the main electrical panel' },
   bars: /*i18n*/ { id: 'The main electrical panel carries street and sun together' },
   barsWhy: /*i18n*/ { id: 'An engineer looks at its bars' },
   dieselAsk: /*i18n*/ { id: 'Is there a diesel generator?' },
-  dieselAskWhy: /*i18n*/ { id: 'Sun power must not push into it. Tap to say' },
+  dieselAskWhy: /*i18n*/ { id: 'Sun power must not push into it' },
   dieselYes: /*i18n*/ { id: 'Diesel generator: a controller holds the sun power back' },
   dieselNo: /*i18n*/ { id: 'No diesel generator' },
   yes: /*i18n*/ { id: 'Yes' },
@@ -102,7 +113,7 @@ const REST = {
   inside: /*i18n*/ {
     id: '{count, plural, one {The cable inside # room is not counted} other {The cable inside # rooms is not counted}}',
   },
-  insideWhy: /*i18n*/ { id: 'Tap to type its length' },
+  insideWhy: /*i18n*/ { id: 'Its length is not known yet' },
   salt: /*i18n*/ { id: 'The sea is {km} away. Ask for IP66' },
   saltWhy: /*i18n*/ { id: 'Salt in the air eats metal' },
 } as const;
@@ -115,13 +126,6 @@ const pair = (title: TranslatedText, line: TranslatedText): CheckSaid => ({ titl
 
 type OfKind<Kind extends WiringCheck['kind']> = WiringCheck & { readonly kind: Kind };
 
-/** Where the air is from. */
-function airFrom(t: T, { from, station }: WiringAir, say: WiringFigures): TranslatedText {
-  if (from === 'typed') return t(FROM.typed);
-  if (station === null) return t(FROM.guess);
-  return t(from === 'station' ? FROM.station : FROM.far, { km: say.km(station.km) });
-}
-
 /** A surge part: why both ends of its way carry one, or that a lightning rod asks for the stronger type. */
 function surgeWhy(
   t: T,
@@ -132,12 +136,10 @@ function surgeWhy(
   return t(bothEnds ? DC.far : DC.near, { length: say.metres(pastM) });
 }
 
-function switchSaid(t: T, { beside, inside }: OfKind<'dc_switch'>): CheckSaid {
-  if (beside > 0) return pair(t(DC.switchBeside, { count: beside }), t(DC.switchBesideWhy));
-  return inside > 0
-    ? pair(t(DC.switchInside), t(DC.switchInsideWhy))
+const switchSaid = (t: T, { beside }: OfKind<'dc_switch'>): CheckSaid =>
+  beside > 0
+    ? pair(t(DC.switchBeside, { count: beside }), t(DC.switchBesideWhy))
     : pair(t(DC.switchIn), t(FROM.sheet));
-}
 
 function breakerSaid(t: T, check: OfKind<'breaker'>, say: WiringFigures): CheckSaid {
   const { at, breakerA, amps, times, count, phases } = check;
@@ -162,12 +164,13 @@ function acCableSaid(t: T, check: OfKind<'ac_cable'>, say: WiringFigures): Check
 function exportSaid(t: T, { kw, brands }: OfKind<'export'>, say: WiringFigures): CheckSaid {
   if (kw === null) return pair(t(AC.exportAll), t(AC.exportAllWhy));
   const title = kw === 0 ? t(AC.exportOff) : t(AC.exportSome, { kw: say.kw(kw) });
-  return pair(title, t(brands > 1 ? AC.exportMix : FROM.yours));
+  return pair(title, t(brands > 1 ? AC.exportMix : AC.exportWhy));
 }
 
-function fuseSaid(t: T, { fuseA, strings }: OfKind<'fuse'>, say: WiringFigures): CheckSaid {
+function fuseSaid(t: T, { fuseA, strings, from }: OfKind<'fuse'>, say: WiringFigures): CheckSaid {
+  if (from === null) return pair(t(DC.noFuseAsk), t(DC.noFuseAskWhy));
   return fuseA === null
-    ? pair(t(DC.noFuse), t(DC.noFuseWhy, { count: strings }))
+    ? pair(t(DC.noFuse), t(DC.noFuseWhy, { count: strings, from }))
     : pair(t(DC.fuse, { amps: say.amps(fuseA) }), t(DC.fuseWhy, { count: strings }));
 }
 
@@ -187,18 +190,20 @@ type Say = {
 const SAID: Say = {
   cold: (t, { air }, say) =>
     pair(t(DC.cold, { temperature: say.celsius(air.coldC) }), airFrom(t, air, say)),
-  volts: (t, { string, coldV, hotV, fromV, toV }, say) =>
+  volts: (t, { string, coldV, hotV, fromV, toV, waits }, say) =>
     pair(
       t(DC.volts, { string, cold: say.number(coldV), hot: say.number(hotV) }),
-      t(DC.voltsWhy, { from: say.number(fromV), to: say.number(toV) }),
+      waits
+        ? t(DC.voltsWait, { volts: say.number(toV) })
+        : t(DC.voltsWhy, { from: say.number(fromV), to: say.number(toV) }),
     ),
-  input: (t, { input, workA, maxA, shortA, mostShortA }, say) =>
+  input: (t, { input, workA, maxA, shortA, mostShortA, guessed }, say) =>
     pair(
       t(DC.input, {
         ...{ input: input + 1, work: say.amps(workA), most: say.amps(maxA) },
         ...{ short: say.amps(shortA), mostShort: say.amps(mostShortA) },
       }),
-      t(FROM.sheet),
+      guessed ? t(FROM.partGuess, { amps: say.amps(mostShortA) }) : t(FROM.sheet),
     ),
   fuse: (t, check, say) => fuseSaid(t, check, say),
   dc_cable: (t, { mm2, lossPercent, mostPercent }, say) =>
@@ -211,8 +216,10 @@ const SAID: Say = {
   surge_ac: (t, check, say) =>
     pair(t(check.bothEnds ? AC.surgeBoth : AC.surge), surgeWhy(t, check, say)),
   dc_switch: (t, check) => switchSaid(t, check),
+  dc_inside: (t) => pair(t(DC.switchInside), t(DC.switchInsideWhy)),
   breaker: (t, check, say) => breakerSaid(t, check, say),
   ac_cable: (t, check, say) => acCableSaid(t, check, say),
+  hot_cable: (t) => pair(t(AC.hot), t(AC.hotWhy)),
   ac_switch: (t, { pastM }, say) =>
     pair(t(AC.switch), t(AC.switchWhy, { length: say.metres(pastM) })),
   leak: (t, { mA }, say) => pair(t(AC.leak, { size: `${say.number(mA)} mA` }), t(FROM.company)),
@@ -226,10 +233,13 @@ const SAID: Say = {
       rod ? t(REST.earthRod) : t(REST.earthWhy, { ohm: say.ohm(mostOhm), size: say.mm2(boxMm2) }),
     ),
   breaker_strength: (t) => pair(t(REST.strength), t(REST.strengthWhy)),
+  joins: (t, { own }) =>
+    own ? pair(t(REST.joinsPanel), t(FROM.yours)) : pair(t(REST.joinsMeter), t(REST.joinsMeterWhy)),
   panel_bars: (t) => pair(t(REST.bars), t(REST.barsWhy)),
   diesel: (t, check) => dieselSaid(t, check),
   inside_metres: (t, { count }) => pair(t(REST.inside, { count }), t(REST.insideWhy)),
   salt: (t, { km }, say) => pair(t(REST.salt, { km: say.km(km) }), t(REST.saltWhy)),
+  ...CHECK_NOTES,
 };
 
 export function studioWiringChecksWords(t: T) {

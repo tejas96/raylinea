@@ -1,10 +1,4 @@
-import {
-  type CableSurfaces,
-  type CableWall,
-  cableSurfacesOf,
-  outBy,
-  times,
-} from './cable-surfaces';
+import { type CableSurfaces, cableSurfacesOf, outBy, times } from './cable-surfaces';
 import type { StudioDocument } from './document';
 import type { GroundPoint } from './ground';
 import type { OfferWork } from './panel-offers';
@@ -14,6 +8,7 @@ import { roofSceneOf } from './roof-scene-build';
 import { heightAt } from './site-grid';
 import { layerAt, skylineAt, sunPassOf } from './site-skyline';
 import { plus } from './wiring-places';
+import type { CableWall } from './wiring-shapes';
 import { FRONT_M, HANGS_M, type WallSun } from './wiring-wall-spots';
 
 /**

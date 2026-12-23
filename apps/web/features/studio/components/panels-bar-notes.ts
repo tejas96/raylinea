@@ -3,6 +3,9 @@ import { panelName } from './panel-name';
 
 /** What the Panels step says over the canvas (`T-M05-004`), here or in another step. */
 export function panelNotes({ studio, words }: BarFacts): BarView[] {
+  // One thing at the foot at a time: over a card of the Wiring step, or its own red word, it waits.
+  const { footOpen, bar } = studio.wiring;
+  if (studio.step === 'wiring' && (footOpen || (bar !== null && bar.red !== null))) return [];
   const notes: BarView[] = [];
   // A change here left placed panels with no place: said here, and answered in their own step.
   const { cutNote, cutCount, moves: panels } = studio.panels;

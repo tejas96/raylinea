@@ -1,5 +1,5 @@
 import type { AreaRef, Coordinate } from '../format/areas';
-import { SUPPLY_PHASES, type SupplyPhase } from '../format/supply-phase';
+import type { SupplyPhase } from '../format/supply-phase';
 import type { UtilityDirectory } from '../format/utility';
 import {
   type CoordinateFault,
@@ -50,7 +50,8 @@ export interface SiteForm {
   /** The area was filled from the found place: its field says so until the person changes it. */
   readonly areaFromPlace: boolean;
   readonly utilityOperator: string | null;
-  readonly supplyPhase: SupplyPhase;
+  /** `null` until the person says it: the Wiring step works from it, so it is never guessed. */
+  readonly supplyPhase: SupplyPhase | null;
   /** The sanctioned load as typed, in kW. */
   readonly sanctionedLoad: string;
 }
@@ -74,8 +75,6 @@ export type SiteFormEvent =
   | { readonly kind: 'phase-picked'; readonly phase: SupplyPhase }
   | { readonly kind: 'load-typed'; readonly load: string };
 
-/** A home's supply, until the person says otherwise. */
-const [FIRST_PHASE] = SUPPLY_PHASES;
 const LOAD_TYPED = /[^0-9.]/g;
 const LOAD_MAX_KW = 100_000;
 
@@ -110,7 +109,7 @@ export function siteFormOf(
     area: site.area,
     areaFromPlace: false,
     utilityOperator: site.utilityOperator,
-    supplyPhase: site.supplyPhase ?? FIRST_PHASE,
+    supplyPhase: site.supplyPhase,
     sanctionedLoad: site.sanctionedLoadKw === null ? '' : String(site.sanctionedLoadKw),
   };
 }

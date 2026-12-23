@@ -1,6 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { Translator } from '../runtime';
 import { assembled } from './assembled';
+import { sentencesOf } from './list-of';
 
 type T = Translator['t'];
 
@@ -9,6 +10,7 @@ const MODELS = {
   title: /*i18n*/ { id: 'Inverters' },
   one: /*i18n*/ { id: 'Change inverter {nth}' },
   inUse: /*i18n*/ { id: 'In use' },
+  picked: /*i18n*/ { id: 'Picked' },
   takesAll: /*i18n*/ { id: '{count, plural, one {Takes the # panel} other {Takes all # panels}}' },
   each: /*i18n*/ { id: '{count, plural, one {# panel each} other {# panels each}}' },
   eachSpan: /*i18n*/ { id: '{from, number} to {to, number} panels each' },
@@ -21,9 +23,7 @@ const MODELS = {
     id: '{count, plural, one {The other gets # panel} other {The other gets # panels}}',
   },
   big: /*i18n*/ { id: 'Bigger than this roof needs' },
-  left: /*i18n*/ {
-    id: '{count, plural, one {# panel gets no string} other {# panels get no string}}',
-  },
+  full: /*i18n*/ { id: 'A bit small for this roof' },
   most: /*i18n*/ {
     id: '{count, plural, one {Takes # panel at most. You have {all, number}} other {Takes # panels at most. You have {all, number}}}',
   },
@@ -65,6 +65,7 @@ export function studioWiringModelsWords(t: T) {
     /** "Change inverter 2": one of several. */
     one: (nth: number) => t(MODELS.one, { nth }),
     inUse: t(MODELS.inUse),
+    picked: t(MODELS.picked),
     takesAll: (count: number) => t(MODELS.takesAll, { count }),
     each,
     onIt: (count: number) => t(MODELS.onIt, { count }),
@@ -73,8 +74,11 @@ export function studioWiringModelsWords(t: T) {
       if (count === 1) return t(MODELS.other, { count: to });
       return from === to ? t(MODELS.others, { count: to }) : t(MODELS.othersSpan, { from, to });
     },
-    big: t(MODELS.big),
-    left: (count: number) => t(MODELS.left, { count }),
+    /** What the size is for this roof, after what each would carry; nothing where it is right. */
+    sized: (line: TranslatedText, load: 'right' | 'big' | 'full'): TranslatedText =>
+      load === 'right' ? line : sentencesOf(t, line, t(MODELS[load])),
+    /** "15 panels. The others get 5 panels each": one of several, and what that does to the rest. */
+    both: (own: TranslatedText, rest: TranslatedText): TranslatedText => sentencesOf(t, own, rest),
     /** "Takes 38 panels at most. You have 40". */
     most: (count: number, all: number) => t(MODELS.most, { count, all }),
     over: t(MODELS.over),

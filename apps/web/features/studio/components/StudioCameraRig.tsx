@@ -219,7 +219,8 @@ export const StudioCameraRig = memo(function StudioCameraRig({
     // show every roof whole (`framed`): a site's roofs can lie wider than the picture's sharp
     // ground. A limit the sun's path widened is let go here.
     flyTo(rig, {
-      distance: framed,
+      // Corners fitted one by one can ask for more than the box round them: the limit gives way to them.
+      distance: of?.tops === undefined ? framed : Math.max(framed, distance),
       going: distance,
       at: new Vector3(middle.east, aimOf(of), -middle.north),
       tilt,

@@ -145,6 +145,17 @@ function noteMessages(facts: BarFacts): BarView[] {
   // A change refused for the save's size; the Objects step says it in its own note.
   const full = { tone: 'warning', line: words.designFull, onClose: moves.closeFull } as const;
   if (studio.designFull && studio.step !== 'objects') notes.push(message('design-full', full));
+  if (studio.boxInWay !== null) {
+    const { box, what } = studio.boxInWay;
+    notes.push(
+      message('box-in-way', {
+        tone: 'error',
+        line: words.panel.onBox(what),
+        act: { label: words.panel.moveBox, onPress: () => studio.panels.moves.changeAt({ box }) },
+        closable: false,
+      }),
+    );
+  }
   notes.push(...panelNotes(facts));
   if (studio.pictureUpdated) {
     // Closing it is the Checked it held.
@@ -190,6 +201,24 @@ function objectsMessage(facts: BarFacts): BarView | null {
   return candidate === null ? null : message('objects', candidate);
 }
 
+/** The key of what Undo and Redo say in a later step: an answer to a press, so it shows over the step's bar. */
+export const isWalkedKey = (key: string): boolean => key.startsWith('walked-');
+
+/** Undo or Redo of a change another step made: that step's name, or that it waits there. */
+function walkedMessage({ studio, words, format, units }: BarFacts): BarView | null {
+  const { bar, step } = studio;
+  const said = bar?.kind === 'roofs' || bar?.kind === 'start' ? bar.said : null;
+  const walked =
+    said?.kind === 'walk_waits' ||
+    ((said?.kind === 'undone' || said?.kind === 'redone') && said.step !== null);
+  if (step === 'roof' || said === null || !walked) return null;
+  const shown = roofWordsShown(format, units, studio.startHeightM, studio.roofNames);
+  const line = words.roofLine(said, false, shown);
+  return line === null
+    ? null
+    : message(`walked-${saidId(said)}`, { tone: 'info', line, once: true, answers: true });
+}
+
 /** What each step has to say now, when nothing more pressing is said. */
 const STEP_MOMENT: Readonly<
   Record<StepInHand, (facts: BarFacts, editor: boolean) => BarView | null>
@@ -218,7 +247,7 @@ export function barMessagesOf(editing: StudioEditing, facts: BarFacts): BarView[
   const moment =
     say !== null
       ? message('own', { tone: 'info', line: words.ownSay(say), fades: !sayWaits })
-      : STEP_MOMENT[studio.step](facts, editing.kind === 'editor');
+      : (walkedMessage(facts) ?? STEP_MOMENT[studio.step](facts, editing.kind === 'editor'));
   // A question in hand (a new roof's kind, the stairs) keeps the bar: the site's own question
   // waits, and shows once it is answered.
   const site =

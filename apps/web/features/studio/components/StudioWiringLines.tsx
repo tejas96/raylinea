@@ -19,7 +19,8 @@ interface LineLook {
 }
 
 const untouched = () => null;
-const NEARER = { polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 } as const;
+/** One dot of the screen nearer: more than that shines through a thin wall from behind, seen from far. */
+const NEARER = { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -8 } as const;
 
 /** One mesh of lines; nothing with none. */
 export const WiringLines = memo(function WiringLines({

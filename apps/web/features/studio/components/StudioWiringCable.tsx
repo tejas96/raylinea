@@ -62,9 +62,10 @@ export function StudioWiringCable({ facts, view }: { facts: WiringFacts; view: C
   const { studio, words, say } = facts;
   const { moves, editable } = studio.wiring;
   const said = words.wiring.place.cable;
-  const { string, where, metres, lossPercent, sizes, bent, sized, of } = view;
+  const { string, where, to, metres, lossPercent, sizes, bent, sized, of } = view;
   const title = said.title(metres === null ? null : say.metres(metres));
-  const lost = lossPercent === null ? null : said.lost(say.percent(lossPercent));
+  const lost = lossPercent === null ? null : say.percent(lossPercent);
+  const way = to === null ? null : said.to(to, lost);
   const row = useRef<HTMLDivElement>(null);
   const walk = radioWalk(
     row,
@@ -79,7 +80,7 @@ export function StudioWiringCable({ facts, view }: { facts: WiringFacts; view: C
       part="cable"
       lead={string === null ? null : <StringDot nth={string.nth} size="lg" />}
       title={title}
-      sub={where === null ? lost : words.wiring.string.where(where.box, where.input)}
+      sub={where === null ? way : words.wiring.string.where(where.box, where.input)}
       busy={metres === null}
       onClose={moves.close}
       foot={{

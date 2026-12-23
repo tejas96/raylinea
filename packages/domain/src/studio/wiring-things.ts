@@ -51,6 +51,27 @@ export function groundOfBox(
   return sides.map(([along, out]) => besideThing({ at, turnDeg: faceDeg }, along, out));
 }
 
+/** A thing within this of a wall is in the way of what hangs there. */
+const BEFORE_WALL_M = 0.4;
+/** The ground that must be free before something that hangs on a wall: none of it lies behind the wall. */
+export const groundBeforeWall = (
+  place: Pick<WirePlace, 'at' | 'faceDeg'>,
+  size: Pick<StandSize, 'wideM'>,
+): Quad => groundOfBox(place, { wideM: size.wideM, deepM: 0 }, BEFORE_WALL_M);
+
+/** The top of its cover over the floor it stands on. */
+const topOf = ({ highM }: Pick<StandSize, 'highM'>): number => STAND_M + highM + COVER_M;
+
+/** The ground a box on its stand keeps free: its shape, its free space at the sides, and the place before it. */
+export const keptGround = (
+  place: Pick<WirePlace, 'at' | 'faceDeg'>,
+  { wideM, deepM, sideM }: StandSize,
+): Quad => groundOfBox(place, { wideM: wideM + 2 * sideM, deepM }, BOX_FRONT_M);
+
+/** A row may stand over a box of this size once its low edge is this far over the floor. */
+export const freeOver = (size: StandSize): number =>
+  Math.max(OVER_LEAST_M, topOf(size) + size.aboveM);
+
 const own = (metres: number): SetMetres => ({ metres, setBy: 'system' });
 
 function thingOf({ id, place }: WiredBox, wiring: Pick<StudioWiring, 'models'>, model: string) {
@@ -59,16 +80,15 @@ function thingOf({ id, place }: WiredBox, wiring: Pick<StudioWiring, 'models'>, 
   if (place.on === 'ground' && place.room === true) return null;
   const spec = wiring.models.find((each) => each.id === model)?.spec;
   if (spec === undefined) return null;
-  const { wideM, highM, deepM, sideM, aboveM } = standSizeOf(spec);
-  const topM = STAND_M + highM + COVER_M;
+  const size = standSizeOf(spec);
+  const { wideM, deepM, sideM } = size;
   const body: SiteObject = {
     ...{ id, kind: 'other_box', at: place.at, turnDeg: place.faceDeg },
-    ...{ width: own(wideM), depth: own(deepM), height: own(topM), keepClear: own(sideM) },
+    ...{ width: own(wideM), depth: own(deepM), height: own(topOf(size)), keepClear: own(sideM) },
     ...(place.on === 'roof' ? { on: place.roof } : {}),
   };
-  const kept = groundOfBox(place, { wideM: wideM + 2 * sideM, deepM }, BOX_FRONT_M);
-  const overM = Math.max(OVER_LEAST_M, topM + aboveM);
-  return { id, on: place.on === 'roof' ? place.roof : null, body, kept, overM };
+  const on = place.on === 'roof' ? place.roof : null;
+  return { id, on, body, kept: keptGround(place, size), overM: freeOver(size) };
 }
 
 /** The inverters of a design that stand on a roof or on the ground. */
@@ -105,30 +125,57 @@ export type OnBox =
   /** `nth`: its place in the design's list of walkways, from 0. */
   | { readonly box: BoxId; readonly what: 'walkway'; readonly nth: number };
 
+/** The walkways that cross a ring, by their place in the design's list; `ringBy` is that ring wider by so many metres. */
+export const walksThrough = (
+  { steel }: Pick<StudioDocument, 'steel'>,
+  ringBy: (metres: number) => Quad,
+): readonly number[] =>
+  (steel?.walks ?? []).flatMap(({ line, widthM }, nth) => {
+    const ring = ringBy(widthM.metres / 2);
+    const through = line.some((at, i) => {
+      const next = line[i + 1];
+      return next !== undefined && lineThrough(ring, at, next);
+    });
+    return through ? [nth] : [];
+  });
+
+/** Whether a walkway goes through a box, or through the place before it. */
+export const onWalkway = (
+  document: StudioDocument,
+  place: Pick<WirePlace, 'at' | 'faceDeg'>,
+  { wideM, deepM }: Pick<StandSize, 'wideM' | 'deepM'>,
+): boolean => {
+  const ringBy = (by: number) =>
+    groundOfBox(place, { wideM: wideM + 2 * by, deepM: deepM + 2 * by }, BOX_FRONT_M);
+  return walksThrough(document, ringBy).length > 0;
+};
+
 /**
  * The things and the walkways that stand on an inverter. A panel on one is a fault of its row
  * (`panelFaultsOf`, `box`).
  */
 export function onBoxesOf(document: StudioDocument): readonly OnBox[] {
-  const boxes = boxThingsOf(document);
-  if (boxes.length === 0) return [];
+  const { wiring } = document;
+  if (wiring === undefined) return [];
   const things = (document.objects ?? []).filter((each) => objectSwitchOf(each, 'blocksPanels'));
-  return boxes.flatMap(({ id, on, body }): readonly OnBox[] => {
+  // What stands before the wall one hangs on: on the ground or on a lower roof, never on the wall's own.
+  const beforeWalls = wiring.boxes.flatMap(({ id, place, model }): readonly OnBox[] => {
+    const spec = wiring.models.find((each) => each.id === model)?.spec;
+    if (place.on !== 'wall' || spec === undefined) return [];
+    const before = groundBeforeWall(place, standSizeOf(spec));
+    return things
+      .filter((each) => each.on !== place.roof && ringsMeet(before, thingBox(each, 0)))
+      .map((each): OnBox => ({ box: id, what: 'thing', id: each.id }));
+  });
+  const onFloors = boxThingsOf(document).flatMap(({ id, on, body }): readonly OnBox[] => {
     const ring = thingBox(body, 0);
     const mine = things.filter(
       (each) => (each.on ?? null) === on && ringsMeet(ring, thingBox(each, 0)),
     );
-    const walks = (document.steel?.walks ?? []).flatMap((walk, nth): readonly OnBox[] => {
-      const over =
-        walk.on === on &&
-        walk.line.some((at, i) => {
-          const next = walk.line[i + 1];
-          return (
-            next !== undefined && lineThrough(thingBox(body, walk.widthM.metres / 2), at, next)
-          );
-        });
-      return over ? [{ box: id, what: 'walkway', nth }] : [];
-    });
+    const walks = walksThrough(document, (metres) => thingBox(body, metres))
+      .filter((nth) => document.steel?.walks[nth]?.on === on)
+      .map((nth): OnBox => ({ box: id, what: 'walkway', nth }));
     return [...mine.map((each): OnBox => ({ box: id, what: 'thing', id: each.id })), ...walks];
   });
+  return [...onFloors, ...beforeWalls];
 }

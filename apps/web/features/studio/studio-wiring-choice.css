@@ -19,6 +19,14 @@
   color: var(--text-secondary);
 }
 
+.hg-wiring-flow-line,
+.hg-wiring-flow-pair {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
 .hg-wiring-flow-stop {
   display: flex;
   align-items: center;
@@ -32,11 +40,13 @@
   color: var(--accent-text);
 }
 
-.hg-wiring-flow-stop + .hg-wiring-flow-stop {
+.hg-wiring-flow-stop + .hg-wiring-flow-stop,
+.hg-wiring-flow-pair + .hg-wiring-flow-pair > .hg-wiring-flow-stop {
   flex: 1;
 }
 
-.hg-wiring-flow-stop + .hg-wiring-flow-stop::before {
+:is(.hg-wiring-flow-stop, .hg-wiring-flow-pair) + .hg-wiring-flow-stop::before,
+.hg-wiring-flow-pair + .hg-wiring-flow-pair > .hg-wiring-flow-stop::before {
   flex: 1;
   min-inline-size: var(--sp-2);
   block-size: var(--sp-0-5);
@@ -55,6 +65,13 @@
   margin: 0;
   border-radius: var(--r-tile);
   background: var(--fill);
+}
+
+.hg-wiring-flow-bone > .hg-panels-line {
+  display: grid;
+  block-size: 100%;
+  align-content: center;
+  padding-inline: var(--sp-3);
 }
 
 /* A question's ways out. */
@@ -97,7 +114,7 @@
 }
 
 .hg-wires-art path[data-wire="live-1"] {
-  stroke: var(--scene-string-4);
+  stroke: var(--scene-wire-sheath);
 }
 
 .hg-wires-art path[data-wire="live-2"] {
@@ -110,14 +127,23 @@
 
 @media (width < 968px) {
   .hg-wiring-flow {
-    justify-content: space-between;
-    gap: var(--sp-1);
-    padding-inline: var(--sp-2);
+    padding: var(--sp-2);
     font-size: var(--fs-body-sm);
   }
 
+  /* On one line where the four fit, else two and two: never out of the card. */
+  .hg-wiring-flow-line {
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+  }
+
+  .hg-wiring-flow-pair {
+    flex: 1 1 auto;
+    gap: var(--sp-2);
+  }
+
   .hg-wiring-flow > svg:last-child,
-  .hg-wiring-flow-stop + .hg-wiring-flow-stop::before {
+  .hg-wiring-flow .hg-wiring-flow-stop::before {
     display: none;
   }
 
@@ -125,8 +151,8 @@
     gap: var(--sp-1);
   }
 
-  .hg-wiring-flow-stop + .hg-wiring-flow-stop {
-    flex: none;
+  .hg-wiring-flow .hg-wiring-flow-stop {
+    flex: 1 1 0;
   }
 
   /* Three ways out stand one under the other: each keeps its line. */
@@ -134,4 +160,9 @@
   .hg-wiring-choices[data-count="4"] {
     grid-auto-flow: row;
   }
+}
+
+/* What a first offer waits for is said only once it takes longer than about two seconds. */
+.hg-wiring-card:has(.hg-wiring-flow-bone) .hg-panels-line {
+  animation: hg-fade-in var(--dur-emphasised) var(--ease-enter) calc(var(--dur-data) * 4) backwards;
 }

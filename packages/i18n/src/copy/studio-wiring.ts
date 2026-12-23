@@ -1,7 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { Translator } from '../runtime';
 import { assembled } from './assembled';
-import { listOf } from './list-of';
+import { listOf, sentencesOf } from './list-of';
 import { studioWiringBoxesWords } from './studio-wiring-boxes';
 import { studioWiringChecksWords } from './studio-wiring-checks';
 import { studioWiringFaultWords } from './studio-wiring-faults';
@@ -10,6 +10,7 @@ import { studioWiringMeterWords } from './studio-wiring-meter';
 import { studioWiringModelsWords } from './studio-wiring-models';
 import { studioWiringOfferWords } from './studio-wiring-offer';
 import { studioWiringPlaceWords } from './studio-wiring-place';
+import { studioWiringShadeWords } from './studio-wiring-shade';
 import { studioWiringStringsWords } from './studio-wiring-strings';
 
 type T = Translator['t'];
@@ -48,6 +49,7 @@ const BAR = {
   fix: /*i18n*/ { id: 'Fix it' },
   tools: /*i18n*/ { id: 'Wiring tools' },
   cablesFailed: /*i18n*/ { id: 'We could not work out the cables' },
+  lookOnly: /*i18n*/ { id: 'You can look, not change' },
 } as const;
 
 const SAID = {
@@ -57,7 +59,6 @@ const SAID = {
   noPanels: /*i18n*/ { id: 'Place panels first' },
   noPanelsWhy: /*i18n*/ { id: 'Wiring joins them to the inverter' },
   toPanels: /*i18n*/ { id: 'Go to Panels' },
-  lookOnly: /*i18n*/ { id: 'You can look, not change' },
 } as const;
 
 /** The strings followed the panels while another step was in hand. */
@@ -69,8 +70,32 @@ const CHANGED = {
     id: '{panels, plural, one {Strings {names} have # panel now} other {Strings {names} have # panels now}}',
   },
   many: /*i18n*/ { id: '{count, plural, one {# string changed} other {# strings changed}}' },
+  gone: /*i18n*/ { id: '{gone, plural, one {# string is gone} other {# strings are gone}}' },
+  both: /*i18n*/ {
+    id: '{count, plural, one {# string changed} other {# strings changed}}, {gone} gone',
+  },
   why: /*i18n*/ { id: 'They follow your panels. Undo puts them back' },
   ok: /*i18n*/ { id: 'OK' },
+} as const;
+
+/** A temperature as the station has it now, and the one the strings are cut for. */
+type NewAir = { readonly now: string; readonly was: string };
+
+/** The weather station or the catalog has other numbers now than the wiring was made with. */
+const NEWS = {
+  cold: /*i18n*/ { id: 'The coldest dawn here is {now} now, not {was}' },
+  hot: /*i18n*/ { id: 'The hottest day here is {now} now, not {was}' },
+  coldWhy: /*i18n*/ { id: 'New numbers of the weather station. Strings may get another length' },
+  sheets: /*i18n*/ {
+    id: '{count, plural, one {The datasheet of your inverter changed} other {The datasheets of # inverters changed}}',
+  },
+  hotToo: /*i18n*/ { id: 'The hottest day is {now} now' },
+  sheetsToo: /*i18n*/ {
+    id: '{count, plural, one {The datasheet of your inverter changed too} other {The datasheets of # inverters changed too}}',
+  },
+  sheetsWhy: /*i18n*/ { id: 'The new numbers are in your catalog. Strings may get another length' },
+  use: /*i18n*/ { id: 'Use the new numbers' },
+  keep: /*i18n*/ { id: 'Keep mine' },
 } as const;
 
 /** What a person made themself, that a change of the panels would break. */
@@ -107,6 +132,8 @@ export function studioWiringWords(t: T) {
           ? strings(count)
           : assembled(`${strings(count)} · ${t(BAR.cable, { length })}`),
       free,
+      /** "3 strings · You can look, not change": for a person who may only look, or while another edits. */
+      looks: (count: number): TranslatedText => assembled(`${strings(count)} · ${t(BAR.lookOnly)}`),
       /** "2 inverters, 25 kW": inverters of different size have no one name. */
       mixed: (count: number, kw: string) => t(BAR.mixed, { count, kw }),
       /** "2 × Sungrow 10 kW": figures and a name, the same in every language. */
@@ -130,13 +157,15 @@ export function studioWiringWords(t: T) {
       noPanels: t(SAID.noPanels),
       noPanelsWhy: t(SAID.noPanelsWhy),
       toPanels: t(SAID.toPanels),
-      lookOnly: t(SAID.lookOnly),
     },
     changed: {
-      /** "Strings 1 and 2 have 14 panels now"; how many changed where they hold different numbers. */
-      line: (strings: readonly number[], panels: number | null, count: number): TranslatedText => {
+      /** "Strings 1 and 2 have 14 panels now"; how many changed, and how many went, where that is not all. */
+      line: (strings: readonly number[], panels: number | null, gone: number): TranslatedText => {
         const [nth] = strings;
-        if (panels === null || nth === undefined) return t(CHANGED.many, { count });
+        const count = strings.length;
+        if (nth === undefined) return t(CHANGED.gone, { gone });
+        if (gone > 0) return t(CHANGED.both, { count, gone });
+        if (panels === null) return t(CHANGED.many, { count });
         if (strings.length === 1) return t(CHANGED.one, { nth, panels });
         return t(CHANGED.same, {
           names: listOf(
@@ -148,6 +177,29 @@ export function studioWiringWords(t: T) {
       },
       why: t(CHANGED.why),
       ok: t(CHANGED.ok),
+    },
+    news: {
+      /** The weather first: it decides the length of every string. */
+      line: (
+        { cold, hot }: { readonly cold: NewAir | null; readonly hot: NewAir | null },
+        sheets: number,
+      ) => {
+        if (cold !== null) return t(NEWS.cold, cold);
+        return hot === null ? t(NEWS.sheets, { count: sheets }) : t(NEWS.hot, hot);
+      },
+      /** What else a yes changes, else what it may do. */
+      why: (
+        { cold, hot }: { readonly cold: NewAir | null; readonly hot: NewAir | null },
+        sheets: number,
+      ): TranslatedText => {
+        if (cold === null && hot === null) return t(NEWS.sheetsWhy);
+        const day = cold === null || hot === null ? null : t(NEWS.hotToo, { now: hot.now });
+        const paper = sheets === 0 ? null : t(NEWS.sheetsToo, { count: sheets });
+        if (day !== null && paper !== null) return sentencesOf(t, day, paper);
+        return day ?? paper ?? t(NEWS.coldWhy);
+      },
+      use: t(NEWS.use),
+      keep: t(NEWS.keep),
     },
     lost: {
       /** `rows`: how many rows the change takes away; 0 where it does more than that. */
@@ -173,6 +225,7 @@ export function studioWiringWords(t: T) {
     place: studioWiringPlaceWords(t),
     fault: studioWiringFaultWords(t),
     checks: studioWiringChecksWords(t),
+    shade: studioWiringShadeWords(t),
     marks: studioWiringMarksWords(t),
   };
 }

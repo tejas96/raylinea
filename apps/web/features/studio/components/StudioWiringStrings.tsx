@@ -1,7 +1,13 @@
 'use client';
 import type { FreeView, PlaceView, StringChip, StringRow } from '@raylinea/data/react';
 import { Button, Pressable, ShellGlyph } from '@raylinea/ui';
-import { WiringCard, type WiringChoice, WiringChoices, type WiringFacts } from './StudioWiringCard';
+import {
+  WiringCard,
+  type WiringChoice,
+  WiringChoices,
+  type WiringFacts,
+  WiringFailed,
+} from './StudioWiringCard';
 import { StringDot, StringPill, WiringNote, WiringRow } from './StudioWiringParts';
 
 /** A string in the list of all: its panels, where it ends and its cable; a press opens it and the view goes to it. */
@@ -60,7 +66,7 @@ export function StudioWiringStrings({
           : null
       }
     >
-      <ul className="hg-wiring-list" data-tall>
+      <ul className="hg-wiring-list">
         {strings.map((row) => (
           <StringLine key={row.id} {...{ row, facts }} />
         ))}
@@ -69,23 +75,45 @@ export function StudioWiringStrings({
   );
 }
 
+/** Past this many dots a card names their number alone. */
+const DOTS_MOST = 8;
+
+/** The strings a choice is about, by their numbers. */
+const StringDots = ({ strings }: { strings: readonly StringChip[] }) =>
+  strings.length > DOTS_MOST ? null : (
+    <span className="hg-string-dots">
+      {strings.map(({ id, nth }) => (
+        <StringDot key={id} nth={nth} />
+      ))}
+    </span>
+  );
+
 /** Strings a person made by hand stand, and a new wiring would take them (`E34`): which of them stay. */
 export function StudioWiringRenew({
   facts,
   strings,
+  stay,
 }: {
   facts: WiringFacts;
   strings: readonly StringChip[];
+  /** They may stay; an offer with fewer panels keeps none. */
+  stay: boolean;
 }) {
   const { moves } = facts.studio.wiring;
   const { renew } = facts.words.wiring.offer;
   const choices: readonly WiringChoice<'keep' | 'all'>[] = [
-    { key: 'keep', title: renew.keep(strings.length), line: renew.keepWhy },
+    {
+      key: 'keep',
+      title: renew.keep(strings.length),
+      line: renew.keepWhy,
+      art: <StringDots strings={strings} />,
+    },
     { key: 'all', title: renew.all, line: renew.allWhy },
   ];
   return (
     <WiringChoices
-      {...{ facts, choices }}
+      facts={facts}
+      choices={stay ? choices : choices.slice(1)}
       part="renew"
       title={renew.title(strings.length)}
       onClose={moves.close}
@@ -103,24 +131,26 @@ function waysOf(free: FreeView, facts: WiringFacts): readonly WiringChoice<FreeW
   const { join, one, bigger, panels, all, count, stay, stayKw } = free;
   const ways: WiringChoice<FreeWay>[] = [];
   if (join !== null) {
-    ways.push({ key: 'join', title: words.join, line: words.joinTo(join.nth) });
+    const more = join.moreM === null ? null : say.metres(join.moreM);
+    ways.push({ key: 'join', title: words.join, line: words.joinTo(join.nth, more) });
   }
-  if (one !== null) {
+  // One lead does it: another inverter is no question then.
+  if (join === null && one !== null) {
     ways.push({ key: 'more', title: words.more, line: words.moreWhy(count + 1, all) });
   }
-  if (bigger !== null) {
+  if (join === null && bigger !== null) {
     const size = bigger.kw === null ? bigger.model : say.kw(bigger.kw);
     ways.push({ key: 'bigger', title: words.bigger, line: words.biggerWhy(size, all) });
   }
-  // Taking panels off the roof is offered only where no inverter puts them to work.
-  if (stay > 0 && one === null && bigger === null) {
+  ways.push({ key: 'leave', title: words.leave(panels), line: words.leaveWhy(panels) });
+  // Taking panels off the roof is not offered where another inverter puts them to work, and never picked before.
+  if (stay > 0 && (join !== null || (one === null && bigger === null))) {
     ways.push({
       key: 'away',
       title: words.away(panels),
       line: words.awayWhy(stay, say.kw(stayKw)),
     });
   }
-  ways.push({ key: 'leave', title: words.leave(panels), line: words.leaveWhy(panels) });
   return ways;
 }
 
@@ -135,6 +165,7 @@ export function StudioWiringFree({ facts, free }: { facts: WiringFacts; free: Fr
       title={words.bar.free(free.panels)}
       choices={waysOf(free, facts)}
       pending={free.working}
+      note={free.failed ? <WiringFailed facts={facts} /> : null}
       onClose={moves.close}
       onChoose={moves.freePut}
     />

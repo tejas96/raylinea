@@ -274915,6 +274915,12 @@
                                       true
                                     ]
                                   },
+                                  "shadeLeft": {
+                                    "type": "boolean",
+                                    "enum": [
+                                      true
+                                    ]
+                                  },
                                   "setBy": {
                                     "type": "string",
                                     "enum": [
@@ -276712,14 +276718,6 @@
                                 "station"
                               ],
                               "additionalProperties": true
-                            },
-                            "settled": {
-                              "type": "array",
-                              "items": {
-                                "type": "string",
-                                "pattern": "^[a-z][a-z0-9_]{0,39}$"
-                              },
-                              "maxItems": 40
                             }
                           },
                           "required": [
@@ -284875,6 +284873,12 @@
                                     true
                                   ]
                                 },
+                                "shadeLeft": {
+                                  "type": "boolean",
+                                  "enum": [
+                                    true
+                                  ]
+                                },
                                 "setBy": {
                                   "type": "string",
                                   "enum": [
@@ -286672,14 +286676,6 @@
                               "station"
                             ],
                             "additionalProperties": true
-                          },
-                          "settled": {
-                            "type": "array",
-                            "items": {
-                              "type": "string",
-                              "pattern": "^[a-z][a-z0-9_]{0,39}$"
-                            },
-                            "maxItems": 40
                           }
                         },
                         "required": [

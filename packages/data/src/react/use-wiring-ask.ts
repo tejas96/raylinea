@@ -49,6 +49,10 @@ export function useWiringAsk<Want extends WiringWant>(
   const known =
     ask === null ? undefined : kept.find((one) => one.ground === ground && sameAsk(one.ask, ask));
   const isKnown = known !== undefined;
+  // What was shown last stands while the next is worked out: after an Undo that is the older answer.
+  if (known !== undefined && kept[0] !== known) {
+    setKept([known, ...kept.filter((one) => one !== known)]);
+  }
   useEffect(() => {
     if (ground === null || ask === null || isKnown) return;
     let current = true;

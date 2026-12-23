@@ -1,6 +1,10 @@
 import type { ResolvedCatalogItemWire } from '@raylinea/contracts';
-import { type InverterFacts, WIRING_FACT_MAX, WIRING_FACT_MIN } from '@raylinea/domain';
-import type { CatalogInverter } from '@raylinea/domain/studio-kernel';
+import {
+  type CatalogInverter,
+  type InverterFacts,
+  WIRING_FACT_MAX,
+  WIRING_FACT_MIN,
+} from '@raylinea/domain';
 import type { PanelOffered } from './panel-kind-of';
 
 /**

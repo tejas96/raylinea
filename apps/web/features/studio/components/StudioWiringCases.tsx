@@ -108,6 +108,7 @@ function useCaseMaterials(palette: ThemePalette) {
     () => ({
       solid: solidCase(),
       flat: new MeshBasicMaterial({ vertexColors: true, toneMapped: false }),
+      goes: new MeshBasicMaterial({ color: palette['scene-look'], toneMapped: false }),
       glass: new MeshStandardMaterial({
         color: palette['scene-panel-offer'],
         emissive: palette['scene-panel-offer'],
@@ -140,7 +141,7 @@ export const StudioWiringCases = memo(function StudioWiringCases({
   const invalidate = useThree((state) => state.invalidate);
   // biome-ignore lint/correctness/useExhaustiveDependencies: a case that moved asks for one frame
   useEffect(() => invalidate(), [boxes, things, homes, flat, invalidate]);
-  const { solid, flat: plain, glass } = useCaseMaterials(palette);
+  const { solid, flat: plain, glass, goes } = useCaseMaterials(palette);
   const real = flat ? plain : solid;
   const offered = look === 'offer';
   return (
@@ -150,7 +151,7 @@ export const StudioWiringCases = memo(function StudioWiringCases({
           key={box.id}
           kind="inverter"
           stands={box}
-          material={offered ? glass : real}
+          material={offered ? glass : box.goes ? goes : real}
           glass={offered}
           {...{ flat, palette }}
         />

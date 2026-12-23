@@ -223,7 +223,7 @@ export function useSteelStep(input: SteelInput): {
   const ownGot = ownAnswerOf(steels, cardShown);
   const flash = useSteelFlash(here, ownGot, steels.fresh, document);
   const walks = useSteelWalks({
-    ...{ here, editable, foot, dispatch, document, commit, cardShown },
+    ...{ here, shown: input.shown, editable, foot, dispatch, document, commit, cardShown },
     ...{ facts: input.facts, formats, scene: input.scene, latitude: input.latitude },
     ...{ made: ownGot?.made ?? null, keep: quietWriteOf(input.latest, input.system) },
   });

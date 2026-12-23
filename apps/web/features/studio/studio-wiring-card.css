@@ -34,6 +34,17 @@
   font-weight: var(--fw-medium);
 }
 
+.hg-wiring-card[data-part="wiring-string"] .hg-wiring-names {
+  flex: none;
+}
+
+.hg-wiring-card[data-part="wiring-string"] .hg-wiring-link {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  margin-inline-start: auto;
+  text-align: end;
+}
+
 .hg-wiring-back {
   align-self: flex-start;
   gap: var(--sp-1);
@@ -158,18 +169,25 @@
   border-radius: var(--r-sm);
 }
 
+/* Half a row shows that more of them follow. */
+.hg-wiring-card[data-part="wiring-boxes"] .hg-wiring-list {
+  max-block-size: calc((var(--sp-12) + var(--sp-2)) * 3.5);
+}
+
 @media (width < 968px) {
   .hg-wiring-card,
   .hg-wiring-card[data-wide="true"] {
     inline-size: 100%;
   }
 
-  .hg-wiring-foot {
+  .hg-wiring-foot,
+  .hg-steel-lost > .hg-panels-foot {
     flex-wrap: wrap;
     justify-content: flex-end;
   }
 
-  .hg-wiring-foot > .hg-panels-line {
+  .hg-wiring-foot > .hg-panels-line,
+  .hg-steel-lost > .hg-panels-foot > .hg-panels-line {
     flex: 1;
     min-inline-size: calc(var(--sp-24) * 1.2);
   }

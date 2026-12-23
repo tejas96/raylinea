@@ -115,6 +115,7 @@ const stringShape = {
   to: z.union([z.object(onBoxShape).passthrough(), z.object(onLineShape).passthrough()]),
   runs: z.array(runSchema).min(1).max(WIRING_STRING_RUNS_MAX),
   flip: z.literal(true).optional(),
+  shadeLeft: z.literal(true).optional(),
   setBy,
 };
 

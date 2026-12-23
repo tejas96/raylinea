@@ -1,6 +1,7 @@
 'use client';
 import type { StepInHand, StudioStep, StudioView } from '@raylinea/domain';
 import { useMemo, useState } from 'react';
+import { boxInWayOf } from './box-in-way';
 import type { ChangeAt } from './panels-screen-view';
 import type { RowInBar } from './row-hand-view';
 import { objectsHolderOf } from './size-card';
@@ -14,6 +15,7 @@ import { useStudioObjects } from './use-studio-objects';
 import { useStudioPanels } from './use-studio-panels';
 import { useStudioSteel } from './use-studio-steel';
 import { useStudioWiring } from './use-studio-wiring';
+import type { WiringFootShown } from './wiring-screen-view';
 
 type Objects = Parameters<typeof useStudioObjects>[0];
 type Panels = Parameters<typeof useStudioPanels>[0];
@@ -24,6 +26,12 @@ type Measure = Parameters<typeof useStudioMeasure>[0];
 /** What holds a number in the Panels step: a distance of the row in hand. */
 const rowHolderOf = (row: RowInBar | null): string | null =>
   row === null || row.typing === null ? null : `row:${row.id}:${row.typing.side}`;
+
+/** What holds a number in the Wiring step: its number card, or the slider of how many inverters. */
+function wiringHolderOf(foot: WiringFootShown | null): string | null {
+  if (foot?.kind === 'boxes') return foot.boxes.slider === null ? null : 'wiring:boxes';
+  return foot?.kind === 'number' ? `wiring:${JSON.stringify(foot.number.number)}` : null;
+}
 
 /** The step that can change what stands in the way of a panel. */
 const stepThatChanges = (at: ChangeAt): StepInHand => {
@@ -39,7 +47,7 @@ export function useLaterSteps(
   input: Objects &
     Omit<Panels, 'leadsBack' | 'changeAt' | 'comeBack'> &
     Omit<Steel, 'toStep' | 'ground'> &
-    Omit<Wiring, 'ground' | 'legs' | 'rows' | 'toPanels' | 'leadsBack' | 'comeBack'> &
+    Omit<Wiring, 'ground' | 'legs' | 'rows' | 'leads' | 'leadsBack' | 'comeBack'> &
     Pick<Measure, 'view' | 'lidarOn' | 'scan'> & {
       readonly steps: StepsInHand;
       readonly see: (view: StudioView) => void;
@@ -76,7 +84,7 @@ export function useLaterSteps(
   const wiring = useStudioWiring({
     ...input,
     ...{ ground: panels.ground, legs: steel.legs, rows: panels.drawn.rows },
-    toPanels: () => void toStep('panels'),
+    leads: { toRoof: () => void toStep('roof'), toPanels: () => void toStep('panels') },
     leadsBack: sentBy !== null && steps.step === 'wiring',
     comeBack: () => void toStep(sentBy ?? 'wiring'),
   });
@@ -136,6 +144,7 @@ export function useLaterSteps(
     latitude: input.pin?.latitude ?? 0,
     look: () => void toStep('structure'),
   });
+  const inWay = useMemo(() => boxInWayOf(input.document, steps.step), [input.document, steps.step]);
   const { cutCount } = panels.screen;
   const steelCheck = steel.screen.toCheck + feet.count;
   const wiringCheck = wiring.screen.toCheck;
@@ -153,8 +162,8 @@ export function useLaterSteps(
   }, [steps.rail, steps.step, cutCount, roofsWaiting, steelCheck, wiringCheck]);
   return {
     ...{ objects, panels, steel, wiring, measure, pointing, toStep, rail },
-    /** The legs a thing put in the Objects step now stands under; `null` with none to say. */
-    objectsFeet: feet.view,
+    /** The legs a thing put in the Objects step now stands under, and what stands over an inverter. */
+    said: { objectsFeet: feet.view, boxInWay: inWay },
     /** The step's own part stands at the foot: the Panels, the Structure or the Wiring step's. */
     footOpen: panels.screen.footOpen || steel.screen.footOpen || wiring.screen.footOpen,
     stepBack: () =>
@@ -173,7 +182,10 @@ export function useLaterSteps(
       (steps.step === 'wiring' && toStep('structure')),
     ...{
       objectsInHand,
-      numberHolder: objectsHolderOf(objectsInHand) ?? rowHolderOf(panels.screen.row),
+      numberHolder:
+        objectsHolderOf(objectsInHand) ??
+        rowHolderOf(panels.screen.row) ??
+        wiringHolderOf(wiring.screen.foot),
     },
   };
 }

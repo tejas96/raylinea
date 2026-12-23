@@ -17,13 +17,16 @@ export const StringDot = ({ nth, size = 'md' }: { nth: number; size?: 'sm' | 'md
 
 /** A string's dot and its panels: "② 15". */
 export const StringPill = ({ chip }: { chip: StringChip }) => (
-  <span className="hg-string-pill" data-fault={chip.fault !== null}>
+  <span className="hg-string-pill" data-tone={chip.tone}>
     <StringDot nth={chip.nth} />
     <b>{chip.panels}</b>
   </span>
 );
 
-/** An inverter as it looks on a wall: its case, its display and the cables under it. Two stand for several. */
+/** So many side by side at most: past it the number says it. */
+const ARTS_MOST = 3;
+
+/** An inverter as it looks on a wall: its case, its display and the cables under it. Three stand for more. */
 export function InverterArt({ count = 1 }: { count?: number }) {
   const one = (key: number) => (
     <svg key={key} viewBox="0 0 50 74" className="hg-inverter-art" aria-hidden="true">
@@ -34,7 +37,12 @@ export function InverterArt({ count = 1 }: { count?: number }) {
       <circle className="hg-inverter-light" cx="35" cy="16" r="1.8" />
     </svg>
   );
-  return <span className="hg-inverter-arts">{count > 1 ? [one(0), one(1)] : one(0)}</span>;
+  const shown = Math.min(count, ARTS_MOST);
+  return (
+    <span className="hg-inverter-arts" data-count={shown}>
+      {Array.from({ length: shown }, (_, i) => one(i))}
+    </span>
+  );
 }
 
 const TONE_GLYPH: Readonly<Record<FaultTone | 'info', ShellGlyphName>> = {

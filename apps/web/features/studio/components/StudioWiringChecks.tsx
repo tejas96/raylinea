@@ -18,8 +18,10 @@ const CHECK_GLYPH: Readonly<Record<WiringCheck['kind'], ShellGlyphName>> = {
   surge_dc: 'bolt',
   surge_ac: 'bolt',
   dc_switch: 'box',
+  dc_inside: 'house',
   breaker: 'box',
   ac_cable: 'cable',
+  hot_cable: 'sun',
   ac_switch: 'box',
   leak: 'bolt',
   export: 'meter',
@@ -28,10 +30,17 @@ const CHECK_GLYPH: Readonly<Record<WiringCheck['kind'], ShellGlyphName>> = {
   relay: 'box',
   earth: 'pin',
   breaker_strength: 'info',
+  joins: 'meter',
   panel_bars: 'box',
   diesel: 'info',
   inside_metres: 'house',
   salt: 'info',
+  no_load: 'info',
+  phases: 'meter',
+  no_rule: 'info',
+  panel_guess: 'info',
+  bridge: 'cable',
+  ground: 'info',
 };
 
 const lead = (glyph: ShellGlyphName): ReactNode => (
@@ -51,8 +60,9 @@ interface FaultFacts {
 /** Each fault as a row; a press leads to where a person puts it right. */
 function Faults({ faults, facts, count }: FaultFacts) {
   const { studio, words, say } = facts;
-  return faults.map(({ fault, tone, all, leads }, i) => {
-    const { title, line } = words.wiring.fault.said(fault, all ? 'all' : count, say);
+  return faults.map((row, i) => {
+    const { fault, tone, leads } = row;
+    const { title, line } = words.wiring.fault.said(row, count, say);
     return (
       <WiringRow
         // biome-ignore lint/suspicious/noArrayIndexKey: two faults of one kind differ only by their place in the list
@@ -62,7 +72,7 @@ function Faults({ faults, facts, count }: FaultFacts) {
         line={line}
         tone={tone}
         end={leads ? onward : null}
-        onPress={leads ? () => studio.wiring.moves.openFault(fault) : null}
+        onPress={leads ? () => studio.wiring.moves.openFault(row) : null}
       />
     );
   });
@@ -81,7 +91,7 @@ export function StudioWiringFaults(props: FaultFacts) {
       onClose={facts.studio.wiring.moves.close}
       foot={{ hint: fault.foot(red) }}
     >
-      <ul className="hg-wiring-list" data-tall>
+      <ul className="hg-wiring-list">
         <Faults {...props} />
       </ul>
     </WiringCard>
@@ -107,7 +117,7 @@ export function StudioWiringChecks({
       onClose={studio.wiring.moves.close}
       foot={{ hint: said.foot }}
     >
-      <ul className="hg-wiring-list" data-tall data-columns>
+      <ul className="hg-wiring-list" data-columns>
         <Faults {...props} />
         {checks.map(({ check, leads }, i) => {
           const { title, line } = said.said(check, say);

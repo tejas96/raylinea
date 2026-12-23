@@ -114,6 +114,8 @@ export type PanelLineSaid =
   | { readonly kind: 'no_incentive_mark'; readonly mark: string }
   | { readonly kind: 'load_goes_up'; readonly fromKw: number; readonly toKw: number }
   | { readonly kind: 'side_sun'; readonly percent: number }
+  /** Strings of the rows that this layout takes the place of; `all`: none is left, so new ones are offered. */
+  | { readonly kind: 'strings_go'; readonly count: number; readonly all: boolean }
   | { readonly kind: 'ladder' }
   /** A sloped roof has no wall at its edge. */
   | { readonly kind: 'lifeline' }
@@ -151,6 +153,8 @@ export interface PanelLineFacts {
   /** The one side the panels lie on, as a share of the best plane's year; `null` with more. */
   readonly oneSide: number | null;
   readonly noWayUp: readonly string[];
+  /** So many strings lose their rows, and whether not one keeps any. */
+  readonly stringsGo: { readonly count: number; readonly all: boolean };
 }
 
 const PERCENT = 100;
@@ -188,12 +192,14 @@ const workLines = (facts: PanelLineFacts): Lines => [
   facts.noWayUp.length > 0 ? { kind: 'way_up', roofs: facts.noWayUp } : null,
 ];
 
-/** The card's lines, the most serious first. */
+/** The card's lines: what the layout takes away, then the most serious first. */
 export function panelLinesOf(facts: PanelLineFacts): readonly PanelLineSaid[] {
   const power = powerLine(facts);
   const { oneSide, panel, lacksIncentive } = facts;
   const lowSide = oneSide !== null && oneSide * PERCENT < panel.sideLimitPercent ? oneSide : null;
   const lines: Lines = [
+    // What a yes takes away stands where it is read before the yes.
+    facts.stringsGo.count > 0 ? { kind: 'strings_go', ...facts.stringsGo } : null,
     ...safetyLines(facts),
     power?.kind === 'power_check' ? power : null,
     ...facts.lacks.map(({ mark, nowhere }) => ({ kind: 'no_mark', mark, nowhere }) as const),

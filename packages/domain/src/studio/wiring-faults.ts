@@ -1,13 +1,16 @@
+import type { CableTable } from '../format/wiring-facts';
+import type { WiringCables } from './cables';
 import type { StudioDocument } from './document';
 import { type StudioWiring, WIRING_PHASES, type WiredBox, type WiringAir } from './wiring';
 import { FAULT_KINDS, faultTone, type WiringFault } from './wiring-fault-kinds';
-import { cableNameOf } from './wiring-ids';
-import { mostOnBox, type WiringRules } from './wiring-lengths';
+import { type CableName, cableNameOf } from './wiring-ids';
+import { BIT_BIG_PERCENT, mostOnBox, type WiringRules } from './wiring-lengths';
 import { type BoxPlaceRead, type NoPlace, SUNNY_HOURS } from './wiring-place-read';
-import type { WiringWorked } from './wiring-protect';
-import { type BoxLoad, type StringRead, stringVoltsOf, type WiringRead } from './wiring-reads';
+import type { StringWork, WiringWorked } from './wiring-protect';
+import { type BoxLoad, STRING_FAULTS, stringVoltsOf, type WiringRead } from './wiring-reads';
+import { panelKey } from './wiring-runs';
 import { supplyRefuses } from './wiring-supply';
-import { onBoxesOf } from './wiring-things';
+import { BOX_FRONT_M, onBoxesOf } from './wiring-things';
 
 /** What is wrong with a wiring as a whole (`T-M05-006`), the worst first (`wiring-fault-kinds.ts`). */
 
@@ -24,9 +27,13 @@ export interface FaultsAsk {
   /** `null` while the cables are worked out. */
   readonly worked: WiringWorked | null;
   readonly places: ReadonlyMap<WiredBox['id'], BoxPlaceRead>;
-  /** Strings with no way to their inverter. */
-  readonly lost: readonly StringRead['string']['id'][];
+  /** What the cables of this very wiring found no way for; `null` while they are worked out. */
+  readonly lost: Pick<WiringCables, 'lost' | 'gridLost'> | null;
+  /** The meter, or the panel where solar joins, is not there any more. */
+  readonly meterGone: boolean;
   readonly supply: WiringSupply;
+  /** The panels in shade for much of the day (`darkPanelsOf`). */
+  readonly dark: ReadonlyMap<string, number>;
   readonly rules: WiringRules;
 }
 
@@ -52,10 +59,24 @@ function stringFaults({ read, lost }: FaultsAsk): readonly WiringFault[] {
       ...(fault === undefined
         ? []
         : [{ kind: 'string' as const, string: nth, fault, panels: panels.length, volts }]),
-      ...(lost.includes(string.id) ? [{ kind: 'no_way' as const, string: nth }] : []),
+      ...(lost?.lost.includes(string.id) ? [{ kind: 'no_way' as const, string: nth }] : []),
     ];
   });
 }
+
+/** The strings that some of their panels pull down: one all in shade has no better panel to lose. */
+function shadeFaults({ read, dark }: FaultsAsk): readonly WiringFault[] {
+  if (dark.size === 0) return [];
+  return read.strings.flatMap(({ string, nth, panels }): readonly WiringFault[] => {
+    if (string.shadeLeft === true) return [];
+    const shares = panels.flatMap((panel) => dark.get(panelKey(panel)) ?? []);
+    if (shares.length === 0 || shares.length === panels.length) return [];
+    const lost = shares.reduce((sum, share) => sum + 1 - share, 0);
+    const lessPercent = (lost / panels.length) * PERCENT;
+    return [{ kind: 'shaded', string: nth, panels: shares.length, lessPercent }];
+  });
+}
+const PERCENT = 100;
 
 /** What is wrong with the place of an inverter. */
 function placeFaults({ places, document }: FaultsAsk, load: BoxLoad): readonly WiringFault[] {
@@ -73,7 +94,9 @@ function placeFaults({ places, document }: FaultsAsk, load: BoxLoad): readonly W
   return [
     ...(why === null ? [] : [{ kind: 'blocked' as const, box: nth, why }]),
     ...rain,
-    ...place.warns.map((warn) => ({ kind: warn, box: nth })),
+    ...place.warns.map((warn) =>
+      warn === 'walk' ? { kind: warn, box: nth, underM: BOX_FRONT_M } : { kind: warn, box: nth },
+    ),
     ...(outside && place.hours > SUNNY_HOURS
       ? [{ kind: 'in_sun' as const, box: nth, hours: place.hours }]
       : []),
@@ -102,7 +125,8 @@ function loadFaults({ read, supply, rules }: FaultsAsk, load: BoxLoad): readonly
       return [{ kind: 'over_panels', box: nth, panelKw, mostKw: mostOnBox(spec, rules).sheetKw }];
     }
     if (percent === null || (percent >= from && percent <= to)) return [];
-    return [{ kind: percent > to ? 'full' : 'big', box: nth, percent }];
+    const big = percent < BIT_BIG_PERCENT ? 'too_big' : 'big';
+    return [{ kind: percent > to ? 'full' : big, box: nth, percent }];
   };
   return [
     ...(refused === null ? [] : [joins[refused]]),
@@ -113,22 +137,27 @@ function loadFaults({ read, supply, rules }: FaultsAsk, load: BoxLoad): readonly
   ];
 }
 
-function cableFaults({ worked }: FaultsAsk): readonly WiringFault[] {
+function cableFaults({ worked, rules }: FaultsAsk): readonly WiringFault[] {
   if (worked === null) return [];
-  const strings = worked.strings.flatMap(({ string, nth, state, lossPercent }): WiringFault[] => {
-    const cable = cableNameOf({ of: 'string', string });
+  const { dcCable, acCable } = rules.facts;
+  const faultOf = (
+    { cable, string }: { readonly cable: CableName; readonly string: number | null },
+    { state, lossPercent, pick }: Pick<StringWork, 'state' | 'lossPercent' | 'pick'>,
+    { sizes }: CableTable,
+  ): readonly WiringFault[] => {
     if (state === 'good') return [];
-    return state === 'cannot'
-      ? [{ kind: 'thin_cable', cable, string: nth }]
-      : [{ kind: 'loses', cable, string: nth, lossPercent }];
+    if (state === 'cannot') return [{ kind: 'thin_cable', cable, string }];
+    const thickest = pick.mm2 === sizes.at(-1)?.mm2;
+    return [{ kind: 'loses', cable, string, lossPercent, thickest }];
+  };
+  const strings = worked.strings.flatMap((work) => {
+    const cable = cableNameOf({ of: 'string', string: work.string });
+    return faultOf({ cable, string: work.nth }, work, dcCable);
   });
-  const grid = worked.grid.flatMap(({ cable, state, breakerA, lossPercent }): WiringFault[] => {
-    // Past the largest breaker an engineer groups the inverters by transformer: no cable is at fault.
-    if (state === 'good' || breakerA === null) return [];
-    return state === 'cannot'
-      ? [{ kind: 'thin_cable', cable, string: null }]
-      : [{ kind: 'loses', cable, string: null, lossPercent }];
-  });
+  // Past the largest breaker an engineer groups the inverters by transformer: no cable is at fault.
+  const grid = worked.grid.flatMap((part) =>
+    part.breakerA === null ? [] : faultOf({ cable: part.cable, string: null }, part, acCable),
+  );
   return [...strings, ...grid];
 }
 
@@ -154,14 +183,26 @@ const W_PER_KW = 1000;
 
 const guessedAir = ({ from }: WiringAir): boolean => from === 'far_station' || from === 'guess';
 
+/** What is wrong with where the solar power joins the house. */
+function meterFaults({ wiring, lost, meterGone }: FaultsAsk): readonly WiringFault[] {
+  const of = wiring.joins === undefined ? 'meter' : 'joins';
+  const place = wiring.joins ?? wiring.meter;
+  if (meterGone && place !== undefined) {
+    return [{ kind: 'meter_gone', of, from: place.on === 'roof' ? 'roof' : 'wall' }];
+  }
+  return lost?.gridLost === true ? [{ kind: 'no_way', string: null }] : [];
+}
+
 /** What is wrong with the site as a whole. */
-function siteFaults({ read, wiring, supply, rules, document }: FaultsAsk): readonly WiringFault[] {
+function siteFaults(ask: FaultsAsk): readonly WiringFault[] {
+  const { read, wiring, supply, rules, document } = ask;
   const { free } = read;
   const { supply: rule, shutOff, powerCompany } = rules.facts;
   const { loadKw, phases } = supply;
   const kw = countedKw(read, rules);
   const last = powerCompany.lastPanelMayPass ? lastPanelKw(document) : 0;
-  const gap = phaseGapKw(read);
+  // On a 1-phase meter all give into the one wire, whatever phase each was put on before.
+  const gap = phases === 1 ? 0 : phaseGapKw(read);
   const out: WiringFault[] = [];
   if (free.length > 0) out.push({ kind: 'free', panels: free.length });
   const under = phases === 1 ? rule.onePhaseUnderKw : null;
@@ -187,11 +228,20 @@ export function wiringFaultsOf(ask: FaultsAsk): readonly WiringFault[] {
   const { read } = ask;
   const all = [
     ...stringFaults(ask),
+    ...shadeFaults(ask),
     ...read.boxes.flatMap((load) => [...placeFaults(ask, load), ...loadFaults(ask, load)]),
     ...cableFaults(ask),
+    ...meterFaults(ask),
     ...siteFaults(ask),
   ];
-  const place = (fault: WiringFault) =>
-    (faultTone(fault) === 'red' ? 0 : FAULT_KINDS.length) + FAULT_KINDS.indexOf(fault.kind);
-  return all.sort((a, b) => place(a) - place(b));
+  const place = (fault: WiringFault) => {
+    if (faultTone(fault) === 'red') return FAULT_KINDS.indexOf(fault.kind);
+    // A string that only loses a little stands behind what holds the whole roof back.
+    const kind = fault.kind === 'string' ? 'loses' : fault.kind;
+    return FAULT_KINDS.length + FAULT_KINDS.indexOf(kind);
+  };
+  /** Among strings, one that breaks the inverter stands before one that is only not equal. */
+  const within = (fault: WiringFault) =>
+    fault.kind === 'string' ? STRING_FAULTS.indexOf(fault.fault) : 0;
+  return all.sort((a, b) => place(a) - place(b) || within(a) - within(b));
 }

@@ -144,11 +144,16 @@
   color: var(--text-secondary);
 }
 
-.hg-wiring-box-tile.hg-wiring-tone-red > b {
+/* Why, close under the panels it speaks of. */
+.hg-wiring-box-tile > .hg-wiring-box-why {
+  margin-block-start: calc(var(--sp-1) * -1);
+}
+
+.hg-wiring-box-tile.hg-wiring-tone-red > :is(b, .hg-wiring-box-why) {
   color: var(--danger-text);
 }
 
-.hg-wiring-box-tile.hg-wiring-tone-amber > b {
+.hg-wiring-box-tile.hg-wiring-tone-amber > :is(b, .hg-wiring-box-why) {
   color: var(--warning-text);
 }
 

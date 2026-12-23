@@ -19,7 +19,9 @@ const TWO_TRIANGLES: readonly number[] = [0, 1, 2, 1, CORNERS - 1, 2];
 const HALF = 0.5;
 
 /** How much of the glass the colour covers. */
-const SHARE = { string: 0.66, offer: 0.42, faint: 0.12, free: 0.62, off: 0.62 } as const;
+const SHARE = {
+  ...{ string: 0.66, offer: 0.42, faint: 0.12, free: 0.62, off: 0.62, dark: 0.62 },
+} as const;
 
 export interface PanelFaces {
   readonly positions: Float32Array;
@@ -73,10 +75,12 @@ export function panelFacesOf(rows: readonly PanelRowShown[], flatM: number | nul
 export const stringColour = (palette: ThemePalette, nth: number): string =>
   palette[STRING_COLOURS[(nth - 1) % STRING_COLOURS.length] ?? STRING_COLOURS[0]];
 
+type TintsDrawn = Pick<WiringDrawn, 'strings' | 'free' | 'off' | 'dark' | 'look'>;
+
 /** The colours of every panel, clear where a panel is on nothing. */
 export function panelTintsOf(
   { nthOf, count }: PanelFaces,
-  { strings, free, off, look }: Pick<WiringDrawn, 'strings' | 'free' | 'off' | 'look'>,
+  { strings, free, off, dark, look }: TintsDrawn,
   palette: ThemePalette,
 ): Float32Array {
   const colours = new Float32Array(count * CORNERS * RGBA);
@@ -94,6 +98,7 @@ export function panelTintsOf(
   }
   paint(free, palette['scene-look'], SHARE.free);
   paint(off, palette['scene-bad'], SHARE.off);
+  paint(dark, palette['scene-shade'], SHARE.dark);
   return colours;
 }
 

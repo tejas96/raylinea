@@ -1,25 +1,19 @@
-import type { CableWall } from './cable-surfaces';
 import type { WiringCables } from './cables';
 import type { PanelLeg } from './panel-row-model';
 import type { PanelKind, PanelRow } from './panels';
 import type { InverterModel, StudioWiring, WirePlace, WiringAir } from './wiring';
 import type { HomeOf } from './wiring-homes';
 import type { BoxId, StringId } from './wiring-ids';
-import type { AskedBox, LayAnswer, NotLaid, WiringLaid } from './wiring-lay';
+import type { AskedBox, LayAnswer, WiringLaid } from './wiring-lay';
 import type { WiringRules } from './wiring-lengths';
-import type { ModelRefusal } from './wiring-offers';
 import type { BoxPlaceRead } from './wiring-place-read';
+import type { CatalogInverter, ModelLine, NoOffer, WallHours } from './wiring-shapes';
 
 /**
  * What the page may ask the wiring's worker (`T-M05-006`), and what each answer holds: the offer, a new
  * share of the roof over other inverters, the list of all of them with what each would carry, the ways of
  * the cables, and the sun on the walls.
  */
-
-/** An inverter of the company's catalog; `key` is what the page knows it by. */
-export interface CatalogInverter extends Omit<InverterModel, 'id'> {
-  readonly key: string;
-}
 
 /** What every ask reads of the design. */
 export interface WiringOn {
@@ -44,30 +38,6 @@ export interface OfferedWiring extends WiringLaid {
   readonly standsAlone: boolean;
 }
 
-/** Why nothing is offered. */
-export type NoOffer =
-  | 'no_model'
-  /** No string can start, or the smallest inverter is far too big for so few panels. */
-  | 'too_few'
-  | 'none_fits'
-  | Extract<NotLaid, 'no_place' | 'full'>;
-
-/** What a model would carry here, so many of it; or why it is not for this roof. */
-export type ModelLine =
-  | {
-      readonly key: string;
-      readonly count: number;
-      /** The fewest and the most panels on one of them. */
-      readonly panels: readonly [number, number];
-      /** Where one of several changes: the fewest and the most on the others then. */
-      readonly others: readonly [number, number] | null;
-      /** Panels it would leave on no string. */
-      readonly left: number;
-      readonly inBand: boolean;
-      readonly over: boolean;
-    }
-  | { readonly key: string; readonly why: ModelRefusal };
-
 export interface WiringOffered {
   readonly best: OfferedWiring | null;
   readonly spare: OfferedWiring | null;
@@ -75,8 +45,10 @@ export interface WiringOffered {
   readonly phases: 1 | 3;
   readonly none: {
     readonly why: NoOffer;
-    /** The fewest panels a string needs here; `null` where no inverter says. */
-    readonly least: number | null;
+    /** The fewest panels an inverter needs here, for `too_few`; 0 where panels are not what is missing. */
+    readonly least: number;
+    /** A string asks for them: they face one way. Else it is the kW that is missing. */
+    readonly oneWay: boolean;
     /** The nearest ones, for the card that says what would solve it. */
     readonly near: readonly ModelLine[];
   } | null;
@@ -92,19 +64,6 @@ export interface WiringCounted {
   readonly swapped: { readonly from: string | null; readonly to: string } | null;
   /** A size that would fit the number better, where a person's own choice stays. */
   readonly better: string | null;
-}
-
-/** One metre of a wall: its hours of sun a day at a person's height, and where it starts and ends. */
-export interface WallMetre {
-  readonly hours: number;
-  readonly floorM: number;
-  readonly topM: number;
-}
-
-/** The sun on a wall, at every metre along it from `from`. */
-export interface WallHours {
-  readonly wall: CableWall;
-  readonly metres: readonly WallMetre[];
 }
 
 /** The cables, and what each inverter's place is like. */

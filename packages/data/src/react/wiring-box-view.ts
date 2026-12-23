@@ -1,4 +1,5 @@
 import {
+  BIT_BIG_PERCENT,
   type BoxId,
   type BoxLoad,
   endsOnBox,
@@ -7,6 +8,7 @@ import {
   type StringOnBox,
   stringMadeAt,
   type WiringRules,
+  type WiringSupply,
 } from '@raylinea/domain';
 import type { WiringCounted } from '@raylinea/domain/studio-kernel';
 import type { InverterOffered } from './inverter-kind-of';
@@ -41,7 +43,11 @@ function inputsOf(works: WiringWorks, load: BoxLoad, rules: WiringRules): readon
 }
 
 /** The card of one inverter; `null` where it is not there. */
-export function boxCardOf(works: WiringWorks, id: BoxId, rules: WiringRules): BoxCardView | null {
+export function boxCardOf(
+  works: WiringWorks,
+  id: BoxId,
+  { rules, supply }: { readonly rules: WiringRules; readonly supply: WiringSupply },
+): BoxCardView | null {
   const { read, faults } = works;
   const load = read.boxes.find(({ box }) => box.id === id);
   if (load === undefined) return null;
@@ -49,60 +55,86 @@ export function boxCardOf(works: WiringWorks, id: BoxId, rules: WiringRules): Bo
   return {
     ...{ box: id, nth: count > 1 ? load.nth : null, name: inverterNamed(load.model) },
     ...{ panels: load.panels, panelKw: load.panelKw, count },
+    phase: supply.phases === 3 ? (load.box.phase ?? null) : null,
     inputs: inputsOf(works, load, rules),
     fault: faultOfBox(faults, load.nth),
   };
 }
 
-const stopsOf = (count: number): StopsLeft | null =>
-  count < 2 ? null : count === 2 ? 'half' : 'others';
+/** Two that carry as many panels each leave half; else only the other one is sure to work on. */
+function stopsOf(count: number, boxes: readonly { readonly panels: number }[]): StopsLeft | null {
+  if (count !== 2) return count < 2 ? null : 'others';
+  const panels = boxes.map((box) => box.panels);
+  return Math.min(...panels) >= Math.max(...panels) * EVEN_SHARE ? 'half' : 'other';
+}
+const EVEN_SHARE = 0.9;
 
 /** What the last press of − or + did beside the number itself; else what is wrong with one of them. */
 function noteOf(
   works: WiringWorks,
-  counted: WiringCounted | null,
+  counted: WiringCounted | 'failed' | null,
   models: readonly InverterOffered[],
 ): BoxesNote | null {
   const named = (key: string | null | undefined) => {
     const model = models.find((one) => one.key === key);
     return model === undefined ? null : { key: model.key, name: inverterNamed(model) };
   };
+  if (counted === 'failed') return { kind: 'failed' };
+  if (counted !== null && !counted.answer.ok) return { kind: 'refused', why: counted.answer.why };
+  // What cannot be speaks first, then what the site does not allow, then what would only be cheaper.
+  const faults = faultsShown(works).filter((each) => BOX_FAULTS.has(each.fault.kind));
+  const [worst] = faults;
+  if (worst !== undefined && (worst.tone === 'red' || SITE_FAULTS.has(worst.fault.kind))) {
+    return { kind: 'fault', fault: worst };
+  }
   if (counted !== null) {
-    if (!counted.answer.ok) return { kind: 'refused', why: counted.answer.why };
     const [to, from] = [named(counted.swapped?.to), named(counted.swapped?.from)];
     if (to !== null && from !== null) {
       return { kind: 'swapped', to: to.name, from: from.name, keep: from.key };
     }
   }
-  // What puts panels at risk speaks before what would only be cheaper.
-  const fault = faultsShown(works).find((each) => BOX_FAULTS.has(each.fault.kind));
-  if (fault !== undefined) return { kind: 'fault', fault };
+  if (worst !== undefined) return { kind: 'fault', fault: worst };
   const better = named(counted?.better);
   return better === null ? null : { kind: 'better', to: better.name, key: better.key };
 }
-const BOX_FAULTS: ReadonlySet<string> = new Set(['over_panels', 'full', 'empty', 'big']);
+const SITE_FAULTS: ReadonlySet<string> = new Set(['one_phase_meter', 'over_load']);
+const BOX_FAULTS: ReadonlySet<string> = new Set([
+  ...SITE_FAULTS,
+  ...['three_phase', 'one_phase', 'other_volts', 'phase_gap'],
+  ...['gone', 'blocked', 'indoors'],
+  'over_panels',
+  'free',
+  'full',
+  'empty',
+  'big',
+  'too_big',
+]);
 
 /** The card of all inverters, with − and +. */
 export function boxesViewOf(
   works: WiringWorks,
   rules: WiringRules,
   counted: {
-    /** What a share over the inverters that stand says: the most this roof feeds. */
+    /** What a share over so many inverters says: the most this roof feeds. */
     readonly now: WiringCounted | null;
     /** The last press of − or +, while its wiring is the one that stands. */
-    readonly last: WiringCounted | null;
+    readonly last: WiringCounted | 'failed' | null;
     readonly working: boolean;
+    /** The number pressed last, while its share is worked out. */
+    readonly aim: number | null;
   },
   models: readonly InverterOffered[],
 ): BoxesView {
   const { read, wiring, faults } = works;
-  const count = read.boxes.length;
+  // The number changes with the press; its inverters follow.
+  const boxesIn = read.boxes.length;
+  const count = counted.aim ?? boxesIn;
   const most = counted.now?.most ?? null;
   const [model] = wiring.models;
   const one = wiring.models.length === 1 && model !== undefined ? inverterNamed(model) : null;
-  const kw = one?.kw ?? (count === 0 ? 0 : read.acKw / count);
+  const kw = one?.kw ?? (boxesIn === 0 ? 0 : read.acKw / boxesIn);
   const band = rules.bandPercent;
-  const slides = count > BOX_PICTURES_MOST && band !== null && kw > 0;
+  const slides = boxesIn > BOX_PICTURES_MOST && band !== null && kw > 0;
   const boxes = read.boxes.map(
     (load): BoxTile => ({
       ...{ box: load.box.id, nth: load.nth, kw: load.spec?.acKw ?? null, panels: load.panels },
@@ -111,13 +143,21 @@ export function boxesViewOf(
     }),
   );
   return {
-    ...{ name: one, boxes, panelKw: read.panelKw, acKw: read.acKw, stops: stopsOf(count) },
+    ...{ name: one, count, boxes, acKw: read.acKw, stops: stopsOf(count, read.boxes) },
+    panelKw: read.boxes.reduce((sum, load) => sum + load.panelKw, 0),
     less: count > 1,
     more: most === null || count < most ? true : { most, least: counted.now?.least ?? 0 },
     slider: slides
       ? {
-          from: Math.max(1, Math.ceil((read.panelKw * PERCENT) / (kw * band.to))),
-          to: Math.max(count, Math.floor((read.panelKw * PERCENT) / (kw * band.from))),
+          from: Math.min(count, Math.max(1, Math.ceil((read.panelKw * PERCENT) / (kw * band.to)))),
+          // Past the end that is worth its money, + still goes on; never past the most this roof feeds.
+          to: Math.max(
+            count,
+            Math.min(
+              most ?? Number.POSITIVE_INFINITY,
+              Math.max(count + 1, Math.floor((read.panelKw * PERCENT) / (kw * BIT_BIG_PERCENT))),
+            ),
+          ),
           typed: typedIn(count, [1, Math.max(count, most ?? count)], ''),
         }
       : null,

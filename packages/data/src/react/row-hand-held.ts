@@ -30,6 +30,8 @@ export interface RowHandInput {
   readonly document: StudioDocument | null;
   readonly here: boolean;
   readonly editable: boolean;
+  /** A change is held for a question: what it shows may still be taken back. */
+  readonly asking: boolean;
   /** Nothing stands open at the foot: a tap on the model is a row's. */
   readonly free: boolean;
   readonly hand: RowHand | null;

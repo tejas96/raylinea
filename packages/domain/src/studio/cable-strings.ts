@@ -1,7 +1,7 @@
 import type { CableEnd } from './cable-ends';
 import { bendNodes, type CableGoal, goalByNodes, goalFromRoof, goalOf } from './cable-goals';
 import { type CableNet, farBetween } from './cable-net';
-import { alongRow, type CableRow, panelDown } from './cable-panels';
+import { alongRow, type CableRow, leadsJoin, panelDown } from './cable-panels';
 import type { CableSurfaces } from './cable-surfaces';
 import {
   type CableTree,
@@ -22,15 +22,20 @@ import { type PanelAt, panelsOfRuns } from './wiring-runs';
  * stand on different rows.
  */
 
-/** Two panels whose middles stand this near are joined by their own leads. */
-const OWN_LEADS_M = 2.5;
-
 /** What a router keeps while it works. */
 export interface Routing {
   readonly net: CableNet;
   readonly surfaces: CableSurfaces;
   readonly rowOf: (id: string) => CableRow | null;
 }
+
+/** How far each point of the net lies from a spot, straight. */
+const nearTo =
+  ({ spots }: CableNet, spot: ModelPoint) =>
+  (node: number): number => {
+    const at = spots[node];
+    return at === undefined ? Number.POSITIVE_INFINITY : farBetween(at, spot);
+  };
 
 /** The way between two panels of different rows: down a leg, over the roof and up again. */
 function jumpOf({ net, surfaces, rowOf }: Routing, a: PanelAt, b: PanelAt): CableWay | null {
@@ -39,14 +44,10 @@ function jumpOf({ net, surfaces, rowOf }: Routing, a: PanelAt, b: PanelAt): Cabl
   if (one === other) return alongRow(one, a.cell, b.cell);
   const to = other.spots.get(b.cell);
   if (to === undefined) return null;
-  const nearTo = (spot: ModelPoint) => (node: number) => {
-    const at = net.spots[node];
-    return at === undefined ? Number.POSITIVE_INFINITY : farBetween(at, spot);
-  };
-  const down = panelDown(net, surfaces, one, a, nearTo(to));
+  const down = panelDown(net, surfaces, one, a, nearTo(net, to));
   const start = net.spots[down?.node ?? -1];
   if (down === null || start === undefined) return null;
-  const up = panelDown(net, surfaces, other, b, nearTo(start));
+  const up = panelDown(net, surfaces, other, b, nearTo(net, start));
   if (up === null) return null;
   const between = wayBack(net, cableTreeOf(net, up.node, { until: down.node }), down.node);
   return between === null ? null : wayThen(wayThen(down.way, between), wayTurned(up.way));
@@ -56,10 +57,22 @@ function jumpsOf(routing: Routing, panels: readonly PanelAt[]): readonly CableWa
   return panels.flatMap((panel, i): CableWay[] => {
     const next = panels[i + 1];
     if (next === undefined) return [];
+    if (panel.row === next.row && leadsJoin(routing.rowOf(panel.row), panel.cell, next.cell)) {
+      return [];
+    }
     const way = jumpOf(routing, panel, next);
-    const own = panel.row === next.row && way !== null && wayLengthM(way) < OWN_LEADS_M;
-    return way === null || own ? [] : [wayStraight(way)];
+    return way === null ? [] : [wayStraight(way)];
   });
+}
+
+/** An end of a string on its way: where its cable meets the roof, and how it goes from there. */
+interface EndWay {
+  readonly panel: PanelAt;
+  /** Its point of the net. */
+  readonly node: number;
+  readonly way: CableWay;
+  /** From that point on to the inverter. */
+  readonly on: CableWay;
 }
 
 /** The way from one end of a string to its inverter. */
@@ -68,11 +81,48 @@ function endWay(
   panel: PanelAt,
   goal: CableGoal,
   into: CableWay,
-): CableWay | null {
+): EndWay | null {
   const row = rowOf(panel.row);
   const down = row === null ? null : panelDown(net, surfaces, row, panel, goal.farOf);
-  const on = down === null ? null : goal.wayFrom(down.node);
-  return down === null || on === null ? null : wayStraight(wayThen(wayThen(down.way, on), into));
+  const rest = down === null ? null : goal.wayFrom(down.node);
+  if (down === null || rest === null) return null;
+  const on = wayThen(rest, into);
+  return { panel, node: down.node, way: wayStraight(wayThen(down.way, on)), on };
+}
+
+/** The way of a string's other end: to the end that leads, along the row or over the roof, and on beside it. */
+function wayBeside(routing: Routing, { panel, node, way, on }: EndWay, other: PanelAt) {
+  const { net, surfaces, rowOf } = routing;
+  const row = rowOf(other.row);
+  if (row === null) return null;
+  if (row === rowOf(panel.row)) {
+    const along = other.cell === panel.cell ? null : alongRow(row, other.cell, panel.cell);
+    return along === null ? way : wayStraight(wayThen(along, way));
+  }
+  const spot = net.spots[node];
+  const down = spot === undefined ? null : panelDown(net, surfaces, row, other, nearTo(net, spot));
+  if (down === null) return null;
+  const between = wayBack(net, cableTreeOf(net, node, { until: down.node }), down.node);
+  return between === null ? null : wayStraight(wayThen(wayThen(down.way, between), on));
+}
+
+/**
+ * The two cables of a string to its inverter, first end and last: they run side by side all the way, so
+ * lightning finds no wide loop. The end that is nearer leads, and the other one comes to it first.
+ */
+function endWays(
+  routing: Routing,
+  { first, last }: Pick<StringEnds, 'first' | 'last'>,
+  goal: CableGoal,
+  into: CableWay,
+): readonly CableWay[] | null {
+  const [one, other] = [first, last].map((panel) => endWay(routing, panel, goal, into));
+  if (one == null || other == null) return null;
+  const leads = wayLengthM(one.way) <= wayLengthM(other.way);
+  const near = leads ? one : other;
+  const beside = wayBeside(routing, near, leads ? last : first);
+  if (beside === null) return null;
+  return leads ? [near.way, beside] : [beside, near.way];
 }
 
 type StringHere = WiredString & { readonly to: StringOnBox };
@@ -92,7 +142,10 @@ export function stringEnds(
 ): readonly StringEnds[] {
   return strings.flatMap((string): StringEnds[] => {
     const { to } = string;
-    const panels = panelsOfRuns(string.runs);
+    // One the row does not have is read as not there, as the rest of the wiring reads it.
+    const panels = panelsOfRuns(string.runs).filter(
+      ({ row, cell }) => rowOf(row)?.spots.has(cell) !== false,
+    );
     const [first, last] = [panels[0], panels.at(-1)];
     if (!endsOnBox(to) || first === undefined || last === undefined) return [];
     const roof = rowOf(first.row)?.roof ?? -1;
@@ -107,8 +160,8 @@ function stringCable(
   goal: CableGoal,
   into: CableWay,
 ): StringCable | null {
-  const ends = [first, last].flatMap((panel) => endWay(routing, panel, goal, into) ?? []);
-  if (ends.length < 2) return null;
+  const ends = endWays(routing, { first, last }, goal, into);
+  if (ends === null) return null;
   const jumps = jumpsOf(routing, panels);
   const lengths = ends.map(wayLengthM);
   const metres = [...lengths, ...jumps.map(wayLengthM)].reduce((sum, each) => sum + each, 0);

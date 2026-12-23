@@ -1,34 +1,25 @@
 import type { StudioDocument } from './document';
 import type { InverterModel } from './wiring';
+import { placeGone } from './wiring-box-place';
 import type { WiringGround } from './wiring-ground';
-import {
-  type AskedBox,
-  type LayAsk,
-  panelsToLay,
-  siteKw,
-  wiringLaidOf,
-  wiringShared,
-} from './wiring-lay';
+import { type AskedBox, type LayAsk, panelsToLay, wiringLaidOf, wiringShared } from './wiring-lay';
+import { BIT_BIG_PERCENT } from './wiring-lengths';
 import { boxesOff, type WiringPlan, wiringPlanOf } from './wiring-maker';
 import { BEST_PERCENT, type MakerBox, makerBoxOf } from './wiring-maker-box';
 import type { RoofPanels } from './wiring-maker-groups';
 import {
+  fewestPanelsOf,
   type OfferedModel,
   type OffersAsk,
   type WiringOffer,
   wiringChoicesOf,
   wiringOffersOf,
 } from './wiring-offers';
-import { wiringSiteOf } from './wiring-site';
+import { ON_ONE_PHASE } from './wiring-one-phase';
+import type { CatalogInverter, ModelLine } from './wiring-shapes';
+import { siteKw, wiringSiteOf } from './wiring-site';
 import { phasesOrGuess, supplyRefuses } from './wiring-supply';
-import type {
-  CatalogInverter,
-  ModelLine,
-  WiringAskOf,
-  WiringCounted,
-  WiringOffered,
-  WiringOn,
-} from './wiring-wants';
+import type { WiringAskOf, WiringCounted, WiringOffered, WiringOn } from './wiring-wants';
 
 /**
  * The answers that lay a wiring (`T-M05-006`): the offer of a catalog, the roof shared over a number of
@@ -55,9 +46,15 @@ function lineOf(key: string, count: number, plan: WiringPlan, mine?: number): Mo
     ...{ key, count, left: plan.left.length },
     panels: spanOf(mine === undefined ? panels : [panels[mine] ?? 0]),
     others: rest.length === 0 ? null : spanOf(rest),
-    inBand: boxesOff(plan) === 0,
-    over: plan.boxes.some(({ over }) => over),
+    load: loadOf(plan.boxes),
   };
+}
+
+function loadOf(boxes: WiringPlan['boxes']): Extract<ModelLine, { count: number }>['load'] {
+  if (boxes.some(({ over }) => over)) return 'over';
+  const off = boxes.filter(({ inBand }) => !inBand);
+  if (off.length === 0) return 'right';
+  return off.some(({ percent }) => percent > BEST_PERCENT) ? 'full' : 'big';
 }
 
 /** The offers of a catalog, each as a whole wiring that stands where the studio would put it. */
@@ -71,12 +68,27 @@ export function offersOf(ground: WiringGround, ask: WiringAskOf<'offers'>): Wiri
     models: models.flatMap(offeredOf),
   };
   const { best, spare, phases } = wiringOffersOf(offers);
+  if (ask.phases === 1 && best !== null && best.count > ON_ONE_PHASE) {
+    return {
+      best: null,
+      spare: null,
+      phases,
+      none: { why: 'one_phase', least: 0, oneWay: false, near: [] },
+    };
+  }
+  // Where a person put an inverter, the new one stands too, while that place is there and has the room.
+  const put = (document.wiring?.boxes ?? []).filter(
+    ({ place }) => place.setBy === 'person' && !placeGone(ground.surfaces, place),
+  );
   const laidOf = (offer: WiringOffer | null) => {
     const model = models.find(({ key }) => key === offer?.key);
     if (offer === null || model === undefined) return null;
     const { key, ...facts } = model;
     const { count, inBand, standsAlone, plan } = offer;
-    const boxes = Array.from({ length: count }, (): AskedBox => ({ model: 0, setBy: 'system' }));
+    const boxes = Array.from({ length: count }, (_, i): AskedBox => {
+      const was = put[i]?.id;
+      return { model: 0, setBy: 'system', ...(was === undefined ? {} : { was }) };
+    });
     const answer = wiringLaidOf(
       ground,
       { document, models: [facts], boxes, stays: [], air, phases: ask.phases, dark, rules },
@@ -94,35 +106,46 @@ export function offersOf(ground: WiringGround, ask: WiringAskOf<'offers'>): Wiri
     return { best: first, spare: other, phases, none: null };
   }
   const failed = first?.failed ?? null;
-  const none = failed === null ? whyNone(offers) : { why: failed, least: null, near: [] };
+  const none =
+    failed === null ? whyNone(offers) : { why: failed, least: 0, oneWay: false, near: [] };
   return { best: null, spare: null, phases, none };
 }
 
-/** An inverter with less than this share of its kW is far too big: small ones come first there. */
-const FAR_TOO_BIG_PERCENT = 60;
 /** The card names this many of the nearest. */
 const NEAR = 2;
 
+/** The inverters that cannot do it at all, one for each reason: the first of the list's order. */
+function refusedOf(choices: ReturnType<typeof wiringChoicesOf>): readonly ModelLine[] {
+  const said = new Map<string, ModelLine>();
+  for (const choice of choices) {
+    if ('why' in choice && !said.has(choice.why)) said.set(choice.why, choice);
+  }
+  return [...said.values()];
+}
+
+/** More panels are the way out up to this many times those that stand; past it, a smaller inverter is. */
+const MORE_TIMES = 2;
+
 /** Why nothing suits a roof, with the inverters that come nearest. */
 function whyNone(offers: OffersAsk): NonNullable<WiringOffered['none']> {
-  const { models, panels, air, rules } = offers;
-  if (models.length === 0) return { why: 'no_model', least: null, near: [] };
+  const { models, panels } = offers;
+  if (models.length === 0) return { why: 'no_model', least: 0, oneWay: false, near: [] };
   const choices = wiringChoicesOf(offers);
-  const leasts = models.flatMap(({ spec }) => {
-    const least = makerBoxOf(spec, { sorts: panels.sorts, air, rules })?.least;
-    return least === undefined || !Number.isFinite(least) ? [] : [least];
-  });
-  const least = leasts.length === 0 ? null : Math.min(...leasts);
+  const least = fewestPanelsOf(offers);
   const stand = choices.flatMap((choice) => ('offer' in choice ? [choice.offer] : []));
   const bigOnly = stand.every(({ plan }) =>
-    plan.boxes.every(({ percent }) => percent < FAR_TOO_BIG_PERCENT),
+    plan.boxes.every(({ percent }) => percent < BIT_BIG_PERCENT),
   );
   const starts = choices.some((choice) => 'why' in choice && choice.why === 'too_few');
-  const few = stand.length > 0 ? bigOnly : starts;
+  const few =
+    least !== null &&
+    (stand.length > 0 ? bigOnly && least.count <= panels.count * MORE_TIMES : starts);
+  const near = stand.slice(0, NEAR).map(({ key, count, plan }) => lineOf(key, count, plan));
   return {
     why: few ? 'too_few' : 'none_fits',
-    least,
-    near: stand.slice(0, NEAR).map(({ key, count, plan }) => lineOf(key, count, plan)),
+    least: few ? least.count : 0,
+    oneWay: few && least.oneWay,
+    near: near.length > 0 ? near : refusedOf(choices).slice(0, NEAR),
   };
 }
 
@@ -212,12 +235,12 @@ export function choicesOf(ground: WiringGround, ask: WiringAskOf<'choices'>): re
   }
   const makerOf = (spec: InverterModel['spec'] | undefined) =>
     spec?.kind === 'inverter' ? makerBoxOf(spec, { sorts: panels.sorts, air, rules }) : null;
-  const standing = wiring.boxes.map(({ model }) =>
-    makerOf(wiring.models.find(({ id }) => id === model)?.spec),
-  );
+  // Those of one model are one to the maker: what it learns of one goes for all.
+  const ofModel = new Map(wiring.models.map(({ id, spec }) => [id, makerOf(spec)]));
+  const standing = wiring.boxes.map(({ model }) => ofModel.get(model) ?? null);
   const kw = siteKw(document);
   const site = { kw, phases: phasesOrGuess(phases, kw, rules.facts.supply) };
-  return models.map(({ key, spec }): ModelLine => {
+  const lines = models.map(({ key, spec }): ModelLine => {
     if (spec.kind !== 'inverter') return { key, why: 'no_sheet' };
     const why = supplyRefuses(spec, site, rules.facts.supply);
     if (why !== null) return { key, why };
@@ -229,4 +252,12 @@ export function choicesOf(ground: WiringGround, ask: WiringAskOf<'choices'>): re
     );
     return answer.ok ? lineOf(key, 1, answer.plan, one) : { key, why: answer.why };
   });
+  return lines.sort((a, b) => suitsAs(a) - suitsAs(b));
+}
+
+const LOADS = ['right', 'big', 'full', 'over'] as const;
+/** The place of a model in the list: those that suit first, then those that leave panels out, then the rest. */
+function suitsAs(line: ModelLine): number {
+  if ('why' in line) return LOADS.length * 2;
+  return LOADS.indexOf(line.load) + (line.left > 0 ? LOADS.length : 0);
 }

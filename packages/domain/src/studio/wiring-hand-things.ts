@@ -4,7 +4,6 @@ import {
   type CablePoint,
   type EarthPit,
   endsOnBox,
-  type InverterFacts,
   type StudioWiring,
   type WiredBoard,
   type WirePlace,
@@ -12,6 +11,7 @@ import {
 } from './wiring';
 import { bendsFollowed } from './wiring-bends';
 import { boardName } from './wiring-boards';
+import { factSet } from './wiring-facts-edit';
 import type { BoxId, CableName, ModelId, StringId } from './wiring-ids';
 import type { WiringRules } from './wiring-lengths';
 import { type PanelAt, panelKey, panelsOfRuns, rowsRead, runsOfPanels } from './wiring-runs';
@@ -31,6 +31,9 @@ export type WiredThing =
   | { readonly of: 'joins' }
   | { readonly of: 'board'; readonly board: Omit<WiredBoard, 'place'> };
 
+/** What *Move* holds: one thing, or all inverters. */
+export type InHand = WiredThing | { readonly of: 'all' };
+
 /** Some of a list with one of them in the place of the one of its name, or at the end. */
 function withOne<Item>(
   items: readonly Item[] | undefined,
@@ -43,24 +46,46 @@ function withOne<Item>(
   return at < 0 ? [...held, one] : held.map((item, i) => (i === at ? one : item));
 }
 
-/** The wiring with a thing at another place. */
+/** Where a person put a thing; `null` for a board, the panel or the meter that nobody placed. */
+export function placeGiven(wiring: StudioWiring, thing: WiredThing): WirePlace | null {
+  switch (thing.of) {
+    case 'box':
+      return wiring.boxes.find(({ id }) => id === thing.box)?.place ?? null;
+    case 'board': {
+      const name = boardName(thing.board);
+      return wiring.boards?.find((each) => boardName(each) === name)?.place ?? null;
+    }
+    default:
+      return wiring[thing.of] ?? null;
+  }
+}
+
+/** The wiring with a thing at another place. `stood`: where a board stood that nobody had moved before. */
 export function thingMoved(
   wiring: StudioWiring,
   thing: WiredThing,
   place: WirePlace,
+  stood: WirePlace | null = null,
 ): StudioWiring {
   switch (thing.of) {
     case 'meter': {
       const moved = { ...wiring, meter: place };
-      return wiring.meter === undefined
+      // With a main electrical panel no cable of the solar ends at the meter.
+      return wiring.meter === undefined || wiring.joins !== undefined
         ? moved
-        : bendsFollowed(moved, thing, wiring.meter.at, place.at);
+        : bendsFollowed(moved, { of: 'joins' }, wiring.meter.at, place.at);
     }
-    case 'joins':
-      return { ...wiring, joins: place };
+    case 'joins': {
+      const was = wiring.joins ?? wiring.meter;
+      const moved = { ...wiring, joins: place };
+      return was === undefined ? moved : bendsFollowed(moved, thing, was.at, place.at);
+    }
     case 'board': {
       const board: WiredBoard = { ...thing.board, place };
-      return { ...wiring, boards: withOne(wiring.boards, board, boardName, boardName(board)) };
+      const was = placeGiven(wiring, thing) ?? stood;
+      const boards = withOne(wiring.boards, board, boardName, boardName(board));
+      const moved = { ...wiring, boards };
+      return was === null ? moved : bendsFollowed(moved, thing, was.at, place.at);
     }
     default: {
       const was = wiring.boxes.find(({ id }) => id === thing.box);
@@ -71,32 +96,27 @@ export function thingMoved(
   }
 }
 
-/** Where a thing of the wiring stands; `null` for one that is not there, or a board nobody moved. */
-export function thingPlace(wiring: StudioWiring, thing: WiredThing): WirePlace | null {
-  switch (thing.of) {
-    case 'meter':
-      return wiring.meter ?? null;
-    case 'joins':
-      return wiring.joins ?? null;
-    case 'board': {
-      const name = boardName({ ...thing.board, place: NOWHERE });
-      return wiring.boards?.find((board) => boardName(board) === name)?.place ?? null;
-    }
-    default:
-      return wiring.boxes.find(({ id }) => id === thing.box)?.place ?? null;
+/**
+ * The wiring with a board where the studio stands it again, or with solar joining at the meter again;
+ * `null` where no person moved that thing. `homeOf`: where a board stands in the wiring without that move.
+ */
+export function thingPutBack(
+  wiring: StudioWiring,
+  thing: Extract<WiredThing, { readonly of: 'board' | 'joins' }>,
+  homeOf: (wiring: StudioWiring) => WirePlace | null = () => null,
+): StudioWiring | null {
+  if (thing.of === 'joins') {
+    const { joins, ...rest } = wiring;
+    if (joins === undefined) return null;
+    return rest.meter === undefined ? rest : bendsFollowed(rest, thing, joins.at, rest.meter.at);
   }
-}
-/** A board's name does not say its place. */
-const NOWHERE: WirePlace = {
-  ...{ on: 'ground', at: { east: 0, north: 0 }, faceDeg: 0, setBy: 'system' },
-};
-
-/** The wiring with a board back where the studio stands it. */
-export function boardPutBack(wiring: StudioWiring, board: Omit<WiredBoard, 'place'>): StudioWiring {
   const { boards = [], ...rest } = wiring;
-  const name = boardName({ ...board, place: NOWHERE });
-  const left = boards.filter((each) => boardName(each) !== name);
-  return left.length === 0 ? rest : { ...rest, boards: left };
+  const was = boards.find((each) => boardName(each) === boardName(thing.board));
+  if (was === undefined) return null;
+  const left = boards.filter((each) => each !== was);
+  const back = left.length === 0 ? rest : { ...rest, boards: left };
+  const home = homeOf(back);
+  return home === null ? back : bendsFollowed(back, thing, was.place.at, home.at);
 }
 
 /**
@@ -162,32 +182,23 @@ export const pitMoved = (wiring: StudioWiring, pit: EarthPit, at: number | null)
   return { ...wiring, pits };
 };
 
-/** A fact of a datasheet that a person types, by its dotted name; `null` in no place that there is. */
-function factSet(spec: InverterFacts, path: string, value: number): InverterFacts {
-  const [top = '', under] = path.split('.');
-  if (under === undefined) return { ...spec, [top]: value } as InverterFacts;
-  const group = (spec as Readonly<Record<string, unknown>>)[top];
-  if (typeof group !== 'object' || group === null) return spec;
-  return { ...spec, [top]: { ...group, [under]: value } } as InverterFacts;
-}
-
-/** The wiring with a number typed that a model's datasheet did not give. */
+/** The wiring with a number typed that a model's datasheet does not give; `null`: it is guessed again. */
 export const factTyped = (
   wiring: StudioWiring,
   model: ModelId,
   path: string,
-  value: number,
+  value: number | null,
 ): StudioWiring => ({
   ...wiring,
-  models: wiring.models.map((each) =>
-    each.id === model
-      ? {
-          ...each,
-          spec: factSet(each.spec, path, value),
-          filledIn: [...new Set([...each.filledIn, path])],
-        }
-      : each,
-  ),
+  models: wiring.models.map((each) => {
+    if (each.id !== model) return each;
+    const filled = each.filledIn.filter((one) => one !== path);
+    return {
+      ...each,
+      spec: factSet(each.spec, path, value),
+      filledIn: value === null ? filled : [...filled, path],
+    };
+  }),
 });
 
 /** The wiring for another air: what a person typed, or the station's own again. */
@@ -203,6 +214,12 @@ export function exportSet(wiring: StudioWiring, kw: number | null): StudioWiring
 export const dieselSet = (wiring: StudioWiring, diesel: boolean): StudioWiring => ({
   ...wiring,
   diesel,
+});
+
+/** The wiring with the shade on a string left as it is: it is not asked about again. */
+export const shadeLeft = (wiring: StudioWiring, id: StringId): StudioWiring => ({
+  ...wiring,
+  strings: wiring.strings.map((each) => (each.id === id ? { ...each, shadeLeft: true } : each)),
 });
 
 /** The wiring with the plus and the minus end of one string changed over: no panel moves. */

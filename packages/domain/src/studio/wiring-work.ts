@@ -16,7 +16,7 @@ import {
   stringsOnInput,
   type WiringRules,
 } from './wiring-lengths';
-import { type PanelAt, panelKey, panelsOfRuns, runsOfPanels } from './wiring-runs';
+import { type PanelAt, panelKey, panelsOfRuns, runsOfPanels, stringWith } from './wiring-runs';
 import { type WiringSite, wiringSiteOf } from './wiring-site';
 
 /**
@@ -57,6 +57,11 @@ function ownRuleOf({ optimisers }: StudioWiring): ReadonlySet<string> {
   const own = [fixedV, minInString, maxInString].some((fact) => fact != null);
   return new Set(own ? panelsOfRuns(optimisers.under).map(panelKey) : []);
 }
+
+const W_PER_KW = 1000;
+/** Some panels' kW together. */
+export const kwOf = ({ site }: Pick<WiringWork, 'site'>, panels: readonly PanelAt[]): number =>
+  panels.reduce((sum, panel) => sum + (site.kind(panel)?.spec.watt ?? 0), 0) / W_PER_KW;
 
 export const inputKey = ({ box, input }: StringOnBox): string => `${box}|${input}`;
 
@@ -104,11 +109,14 @@ function dropped({ strings, byInput, byRow }: WiringWork, id: StringId): void {
   if (endsOnBox(string.to)) byInput.get(inputKey(string.to))?.delete(id);
 }
 
-/** A string's panels, in the order the current walks them. */
+/**
+ * A string's panels, in the order the current walks them. A saved string may name a panel that stands no
+ * more, from an app that did not know of strings when it changed the row: that one is read as not there.
+ */
 export function panelsOn(work: WiringWork, string: WiredString): readonly PanelAt[] {
   const held = work.panels.get(string.id);
   if (held !== undefined) return held;
-  const panels = panelsOfRuns(string.runs);
+  const panels = panelsOfRuns(string.runs).filter(work.site.stands);
   work.panels.set(string.id, panels);
   return panels;
 }
@@ -126,8 +134,22 @@ export function stringSet(work: WiringWork, string: WiredString, panels: readonl
     work.byRow.get(row)?.delete(string.id);
   const runs = runsOfPanels(panels, work.site);
   for (const { row } of runs) listed(work.byRow, row, string.id);
-  work.strings.set(string.id, { ...string, runs });
+  work.strings.set(string.id, stringWith(string, runs));
   work.panels.set(string.id, panels);
+}
+
+/** A string that was taken apart, as it was and in its old place of the list (`order`). */
+export function stringBack(
+  work: WiringWork,
+  string: WiredString,
+  order: readonly StringId[],
+): void {
+  held(work, string);
+  const at = new Map(order.map((id, i) => [id, i]));
+  const placeOf = (id: StringId) => at.get(id) ?? order.length;
+  const all = [...work.strings].sort(([a], [b]) => placeOf(a) - placeOf(b));
+  work.strings.clear();
+  for (const [id, one] of all) work.strings.set(id, one);
 }
 
 /** A string moved to another input, with its panels. */

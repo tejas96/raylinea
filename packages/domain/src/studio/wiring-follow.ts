@@ -12,11 +12,11 @@ import {
   withOverBeside,
 } from './wiring-join';
 import type { WiringRules } from './wiring-lengths';
+import { inputsRejoined } from './wiring-rejoin';
 import { type PanelAt, panelKey, panelsOfRuns, runsOfPanels } from './wiring-runs';
 import {
   cutByUs,
   inputKey,
-  panelsOn,
   stringSet,
   type WiringWork,
   wiringOfWork,
@@ -28,7 +28,8 @@ import {
  * back. A panel's number is its place in its row, so a row made longer, cut or given another shape
  * numbers its panels anew: the act says what became of each row (`RowChange`), and each string goes with
  * its own panels. A panel that is gone leaves its string; a new one joins a string the app made
- * (`wiring-join.ts`); and only the inputs whose panels changed are cut again (`wiring-recut.ts`).
+ * (`wiring-join.ts`); and only the inputs whose panels changed are cut again (`wiring-recut.ts`). A
+ * string left too short to start goes together with another one (`wiring-rejoin.ts`).
  */
 
 /** A panel's place as a person sees it: a tent's second side counts its columns the other way. */
@@ -164,9 +165,10 @@ function stringsWent(work: WiringWork, went: WentOf, before: WiringWork) {
         byHand: was?.byHand === true || !ours,
       });
     }
-    const held = panelsOn(work, string);
+    // Its panels by their old numbers: only `went` knows which of those still stand in a changed row.
+    const held = panelsOfRuns(string.runs);
     const swapped = rows.some((row) => went.get(row)?.swapped === true);
-    const moved = panelsWent(held, went);
+    const moved = panelsWent(held, went).filter(work.site.stands);
     const now = swapped ? oneModel(moved, work) : moved;
     stringSet(work, string, now);
     if (endsOnBox(string.to) && (swapped || now.length < held.length)) {
@@ -237,6 +239,7 @@ export function wiringSplit(
   }
   const leftOut = new Set(panelsOfRuns(others.leftOut ?? []).map(panelKey));
   for (const to of touched.values()) inputMended(work, to, leftOut);
+  inputsRejoined(work, touched.values());
   for (const panels of seekersOf(work, went, strung, leftOut)) panelsJoined(work, panels);
   return { ...document, wiring: wiringOfWork(work) };
 }

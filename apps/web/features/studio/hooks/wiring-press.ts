@@ -4,6 +4,7 @@ import { type PointerEvent, type RefObject, useRef } from 'react';
 import type { StudioDrive } from '../components/StudioCameraRig';
 import type { WiringMarksHandle } from '../components/wiring-marks-handle';
 import { pressMoved } from '../snap-reach';
+import { type Finger, replayDown } from './finger-replay';
 import { sightsNear, sightThrough } from './map-sights';
 
 interface Xy {
@@ -23,10 +24,11 @@ function pressAt(
 ): WiringPress | null {
   const now = marks.current?.now() ?? null;
   if (now === null || drive.current === null) return null;
+  const at = { x: x - now.left, y: y - now.top };
   return {
     ...{ sight: sightThrough(drive, x, y), near: sightsNear(drive, x, y, touch) },
     screenOf: (east, north, up) => now.screen(east, up, -north),
-    ...{ at: { x: x - now.left, y: y - now.top }, flat: drive.current.flat },
+    ...{ at, flat: drive.current.flat, tag: marks.current?.tagAt(at, touch) ?? null },
   };
 }
 
@@ -40,9 +42,11 @@ function stepsTo(from: Xy, to: Xy): readonly Xy[] {
 }
 
 interface Drag {
-  readonly pointer: number;
+  readonly finger: Finger;
   readonly from: Xy;
+  /** Where it was read last, and where the finger is now. */
   readonly last: Xy;
+  readonly at: Xy;
   readonly moved: boolean;
   /** From the finger to the middle of what it holds: a thing never jumps under it. */
   readonly off: Xy;
@@ -62,9 +66,12 @@ export function useWiringDrag(
   onAim: (at: Xy | null) => void,
 ) {
   const drag = useRef<Drag | null>(null);
+  const frame = useRef<number | null>(null);
   const here = studio.step === 'wiring';
   const { press } = studio.wiring;
   const letGo = () => {
+    if (frame.current !== null) cancelAnimationFrame(frame.current);
+    frame.current = null;
     drag.current = null;
     drive.current?.hold(false);
     onAim(null);
@@ -78,21 +85,45 @@ export function useWiringDrag(
     const seen = looks ? pressAt(drive, marks, at, false) : null;
     event.currentTarget.dataset.wiring = (seen === null ? null : press.over(seen)) ?? '';
   };
+  /** What the finger did since it was read last. */
+  const readDrag = () => {
+    frame.current = null;
+    const held = drag.current;
+    if (held === null || !held.moved) return;
+    const { last, at, off } = held;
+    if (last.x === at.x && last.y === at.y) return;
+    for (const { x, y } of held.paints ? stepsTo(last, at) : [at]) {
+      const seen = pressAt(drive, marks, { x: x + off.x, y: y + off.y }, false);
+      if (seen !== null) press.dragTo(seen);
+    }
+    drag.current = { ...held, last: at };
+  };
+  /** A finger moves more often than a big site can be drawn: it is read once a picture, where it is then. */
   const dragOn = (held: Drag, event: PointerEvent<HTMLDivElement>) => {
     const moved = held.moved || pressMoved(held.from, event);
     if (!moved) return;
     const at = { x: event.clientX, y: event.clientY };
-    for (const { x, y } of held.paints ? stepsTo(held.last, at) : [at]) {
-      const seen = pressAt(drive, marks, { x: x + held.off.x, y: y + held.off.y }, false);
-      if (seen !== null) press.dragTo(seen);
-    }
-    drag.current = { ...held, moved, last: at };
+    drag.current = { ...held, moved, at };
+    frame.current ??= requestAnimationFrame(readDrag);
     if (held.paints && isTouch(event)) onAim(at);
+  };
+  const cancel = () => {
+    letGo();
+    press.putBack();
+  };
+  /** A second finger is the map's: what the first one did is put back, and both pinch. */
+  const pinches = (): boolean => {
+    const first = drag.current;
+    if (first === null) return false;
+    cancel();
+    replayDown({ ...first.finger, ...first.at });
+    return true;
   };
   return {
     down: (event: PointerEvent<HTMLDivElement>): boolean => {
-      if (!here || !event.nativeEvent.isTrusted || event.button !== 0 || !event.isPrimary)
-        return false;
+      // The first finger given again to the camera is the camera's alone.
+      if (!here || !event.nativeEvent.isTrusted || event.button !== 0) return false;
+      if (pinches() || !event.isPrimary) return false;
       const at = { x: event.clientX, y: event.clientY };
       const seen = pressAt(drive, marks, at, isTouch(event));
       const held = seen === null ? null : press.grab(seen);
@@ -105,7 +136,8 @@ export function useWiringDrag(
       event.currentTarget.setPointerCapture(event.pointerId);
       const paints = held.what === 'paint';
       drag.current = {
-        ...{ pointer: event.pointerId, from: at, last: at, moved: false, paints },
+        finger: { id: event.pointerId, target: event.target, ...at },
+        ...{ from: at, last: at, at, moved: false, paints },
         off: paints ? { x: 0, y: 0 } : held.off,
       };
       if (paints && isTouch(event)) onAim(at);
@@ -117,23 +149,23 @@ export function useWiringDrag(
         looksAt(event);
         return false;
       }
-      if (event.pointerId === held.pointer) dragOn(held, event);
+      if (event.pointerId === held.finger.id) dragOn(held, event);
       return true;
     },
     /** `true` when the press was the wiring's: a panel tapped with its string open was painted by it. */
     up: (event: PointerEvent<HTMLDivElement>): boolean => {
       const held = drag.current;
       if (held === null) return false;
-      if (event.pointerId !== held.pointer) return true;
+      if (event.pointerId !== held.finger.id) return true;
+      readDrag();
       letGo();
       press.drop(held.moved);
       return true;
     },
     cancel: (event?: PointerEvent<HTMLDivElement>) => {
       const held = drag.current;
-      if (held === null || (event !== undefined && event.pointerId !== held.pointer)) return;
-      letGo();
-      press.putBack();
+      if (held === null || (event !== undefined && event.pointerId !== held.finger.id)) return;
+      cancel();
     },
     /** A tap on the house is the step's own: no roof's sheet opens here. */
     tap: (event: PointerEvent<HTMLDivElement>): boolean => {

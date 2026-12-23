@@ -43,7 +43,7 @@
 }
 
 /* A line in the bar's place, with what follows under it. */
-.hg-steel-said[data-tone="danger"] > svg {
+.hg-steel-said[data-tone="danger"] > :is(svg, .hg-steel-said-line) {
   color: var(--danger-text);
 }
 
@@ -62,9 +62,13 @@
   justify-self: center;
   align-self: end;
   z-index: 4;
+  /* One width for every line: its last button stays under the finger as the words change. */
+  inline-size: calc(var(--sp-24) * 6);
+  max-inline-size: 100%;
 }
 
 .hg-wiring-move .hg-steel-said {
+  flex: 1;
   min-block-size: var(--studio-piece);
 }
 
@@ -148,6 +152,11 @@
     flex: 1 1 calc(var(--sp-20) * 2);
   }
 
+  /* With two acts or more the line has its own row, and they stand together under it. */
+  .hg-wiring-move[data-row="true"] .hg-steel-said-line {
+    flex-basis: calc(100% - var(--sp-10));
+  }
+
   .hg-wiring-move .hg-steel-said-acts {
     display: contents;
   }
@@ -158,6 +167,14 @@
 
   .hg-wiring-move .hg-button + .hg-button {
     margin-inline-start: 0;
+  }
+}
+
+/* A phone on its side: the panel at the right (`studio-steel-bar-phone.css`), as wide as the name of the
+   inverters on one line with Undo beside it. */
+@media (width < 968px) and (orientation: landscape) {
+  .hg-studio .hg-studio-bar[data-kind="pill"]:has(.hg-wiring-bar) {
+    inline-size: min(100%, max(calc(var(--sp-20) * 4), 34ch));
   }
 }
 

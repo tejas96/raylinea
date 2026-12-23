@@ -10,15 +10,25 @@ export type PlaceWarn =
   /** Less than a metre is left to walk before it. */
   | 'walk';
 
+/** What a person should know of a place with nothing wrong. */
+export type PlaceTip =
+  /** It hangs on the stair room, whose door the studio does not know. */
+  | 'door_side'
+  /** It stands on open ground, and nobody told how high water comes. */
+  | 'water'
+  /** Panels stand high over it. */
+  | 'under_panels';
+
 export interface PlaceRead {
   readonly refused: NoPlace | null;
   readonly warns: readonly PlaceWarn[];
+  readonly tip?: PlaceTip;
 }
 
 export interface BoxPlaceRead extends PlaceRead {
   /** Its wall or its roof is not there any more. */
   readonly gone: boolean;
-  /** Hours of sun a day over the year; 0 in a room. */
+  /** Hours of sun a day over the year; 0 in a room, and under panels. */
   readonly hours: number;
 }
 

@@ -2,6 +2,7 @@ import type { WiringMarketFacts } from '../format/wiring-facts';
 import type { StringCable, WiringCables } from './cables';
 import type { StudioDocument } from './document';
 import type { PanelFacts } from './panels';
+import { rodsOf } from './panels-safety';
 import type { StudioWiring } from './wiring';
 import {
   type CablePick,
@@ -38,7 +39,6 @@ export interface StringWork {
   /** `null`: it needs none. */
   readonly fuseA: number | null;
   readonly pick: CablePick;
-  readonly byHand: boolean;
   readonly lossPercent: number;
   readonly state: CableState;
   readonly work: CableWork;
@@ -77,14 +77,16 @@ export interface WiringWorked {
 
 const HAIR = 1e-9;
 
-/** Whether an input's strings need a fuse each: the others can push more into one than its panels stand. */
-export function needsFuse(
+/**
+ * From how many strings on an input each needs a fuse: the others can then push more into one than its
+ * panels stand. `null` while the datasheet does not say.
+ */
+export function fuseFrom(
   { iscA, maxFuseA }: Pick<PanelFacts, 'iscA' | 'maxFuseA'>,
-  strings: number,
   { facts }: WiringRules,
-): boolean {
-  if (iscA === null) return false;
-  return (strings - 1) * iscA > (maxFuseA ?? facts.strings.panelMaxFuseA) + HAIR;
+): number | null {
+  if (iscA === null || iscA <= 0) return null;
+  return Math.floor((maxFuseA ?? facts.strings.panelMaxFuseA) / iscA + HAIR) + 2;
 }
 
 /** What a string's cable has to do; `null` while a datasheet does not say. */
@@ -98,7 +100,10 @@ function stringWork(
   if (panel === undefined || span === null || panel.iscA === null || panel.impA === null)
     return null;
   const { facts } = rules;
-  const fuseA = needsFuse(panel, twins.length, rules) ? stringFuseOf(panel, rules) : null;
+  const fuseA =
+    twins.length >= (fuseFrom(panel, rules) ?? Number.POSITIVE_INFINITY)
+      ? stringFuseOf(panel, rules)
+      : null;
   return {
     fuseA,
     work: {
@@ -171,7 +176,6 @@ function stringsWorked(
         ...{ string: id, nth: each.nth, fuseA, pick, work },
         metres: work.metres,
         wayM: cable.longestM,
-        byHand: mm2 !== undefined,
         lossPercent: lossPercent(dcCable, pick, work),
         state: stringCableState(pick, work, rules.facts),
       },
@@ -205,8 +209,12 @@ function boxWorked(
   };
 }
 
-const hasRod = ({ objects = [] }: Pick<StudioDocument, 'objects'>): boolean =>
-  objects.some(({ kind }) => kind === 'lightning_arrester');
+/** On a meter of 1 phase all give into the one wire, whatever phase each was put on for another meter. */
+const onOneWire = (loads: readonly BoxLoad[]): readonly BoxLoad[] =>
+  loads.map((load) => {
+    const { phase: _none, ...box } = load.box;
+    return { ...load, box };
+  });
 
 /** Every cable's size, every fuse, breaker, switch and earth wire of a wiring, once its cables are known. */
 export function wiringWorkedOf(
@@ -215,15 +223,18 @@ export function wiringWorkedOf(
   read: WiringRead,
   cables: WiringCables,
   rules: WiringRules,
+  /** The phases of the meter; `null` while nobody told them. */
+  phases: 1 | 3 | null,
 ): WiringWorked {
   const { facts } = rules;
+  const loads = phases === 1 ? onOneWire(read.boxes) : read.boxes;
   const strings = stringsWorked(document, wiring, read, cables, rules);
-  const grid = gridPartsOf(wiring, read.boxes, cables.grid, facts);
-  const rod = hasRod(document);
+  const grid = gridPartsOf(wiring, loads, cables.grid, facts);
+  const rod = rodsOf(document).length > 0;
   return {
     ...{ strings, grid, rod },
-    boxes: read.boxes.map((load) => boxWorked(load, strings, grid, facts)),
-    amps: ampsTogether(read.boxes, facts.supply),
+    boxes: loads.map((load) => boxWorked(load, strings, grid, facts)),
+    amps: ampsTogether(loads, facts.supply),
     earthMm2: rod ? facts.earth.wireWithRodMm2 : facts.earth.wireMm2,
   };
 }

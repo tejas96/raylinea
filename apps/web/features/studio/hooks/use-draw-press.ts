@@ -18,6 +18,7 @@ import { sightsNear, sightThrough } from './map-sights';
 import { measureKey, useMeasurePress } from './measure-press';
 import { objectsTookTap, useObjectsMiddleAim, withObjectsHover } from './objects-hover';
 import { useModelDrags } from './rows-press';
+import { wiringKey } from './wiring-keys';
 
 /** The desktop's own Undo and Redo: ⌘Z or Ctrl+Z, ⇧⌘Z or Ctrl+Y; as the buttons, idle when they rest. */
 function historyKey(
@@ -85,7 +86,10 @@ function drawKey(
   }
   if (!typing) historyKey(event, can, moves);
   // A key typed in a field, a menu or a sheet is that part's own.
-  if (!typing && !keysOwnedAt(target)) roofKey(event, studio);
+  if (!typing && !keysOwnedAt(target)) {
+    roofKey(event, studio);
+    wiringKey(event, studio);
+  }
   // Esc is the phone's system back: the top thing open closes.
   // A part that took the Esc itself (a card, a field, a dialog) has had it; one Esc goes back once.
   if (event.key === 'Escape' && !event.defaultPrevented && moves.back()) event.preventDefault();

@@ -11,7 +11,6 @@ import {
 import {
   type CableFloor,
   type CableSurfaces,
-  type CableWall,
   dot,
   floorUnder,
   outBy,
@@ -25,6 +24,7 @@ import type { GroundPoint } from './ground';
 import { LEVEL_M } from './roof-levels';
 import type { ModelPoint } from './roof-scene';
 import { minus, plus } from './wiring-places';
+import type { CableWall } from './wiring-shapes';
 
 /**
  * Where a cable leaves a roof (`T-M05-006`): over its parapet and down its wall, onto a lower roof or to

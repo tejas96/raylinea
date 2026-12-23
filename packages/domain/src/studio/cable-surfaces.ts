@@ -1,6 +1,7 @@
 import type { StudioDocument } from './document';
-import { type GroundPoint, ringBox } from './ground';
+import { type GroundBox, type GroundPoint, ringBox } from './ground';
 import { objectsOf } from './objects';
+import { ROD_KEEPS_M, rodKeeps } from './panel-rods';
 import { thingRing } from './panel-room-blocks';
 import { rowSurfaceOf } from './panel-stand';
 import { type Plane, planeOf, upOn } from './roof-cuts';
@@ -8,8 +9,9 @@ import { carvedOutOf, roofKindOf, standsOn } from './roof-kind';
 import { LEVEL_M, roofHasWalls } from './roof-levels';
 import type { ModelPoint, RoofScene, ScenePrism } from './roof-scene';
 import { turnsLeft } from './roof-scene-parapets';
-import { between, pointInside } from './roof-shape';
+import { between, distanceToSegment, pointInside } from './roof-shape';
 import { minus, plus } from './wiring-places';
+import type { CableWall } from './wiring-shapes';
 
 /**
  * What a cable lies on (`T-M05-006`): the tops of the roofs, the walls round them and the ground, as the
@@ -22,24 +24,16 @@ export interface CableFloor {
   readonly roof: number;
   readonly id: string;
   readonly corners: readonly GroundPoint[];
+  /** The box round its corners: a place outside it is not over this floor. */
+  readonly box: GroundBox;
   readonly topM: number;
+  /** Along its edges cables run this far in, beside the wall there. */
+  readonly edgeInM: number;
   /** What stands on it or is cut out of it: a cable goes round. */
   readonly keeps: readonly (readonly GroundPoint[])[];
   readonly upAt: (at: GroundPoint) => number;
   /** The way its top looks at a place. */
   readonly normalAt: (at: GroundPoint) => ModelPoint;
-}
-
-/** One side of a roof's walls, seen from outside. */
-export interface CableWall {
-  readonly roof: number;
-  readonly id: string;
-  readonly from: GroundPoint;
-  readonly to: GroundPoint;
-  readonly lengthM: number;
-  /** One metre along it, and one metre out of it. */
-  readonly along: GroundPoint;
-  readonly out: GroundPoint;
 }
 
 export interface CableSurfaces {
@@ -81,6 +75,29 @@ function topOf(scene: RoofScene, roof: number, topM: number) {
   };
 }
 
+/** How far a place is from the nearest side of an outline. */
+export const nearEdge = (at: GroundPoint, corners: readonly GroundPoint[]): number =>
+  Math.min(
+    ...corners.map((a, i) => distanceToSegment(at, a, corners[(i + 1) % corners.length] ?? a)),
+  );
+
+/** From a bare edge to the cables along it, and from the wall there: as wide as they hang side by side. */
+const FROM_EDGE_M = 0.3;
+const FROM_WALL_M = 0.2;
+
+/** How far from a roof's outline its cables run: clear of the wall round it, as thick as it is drawn. */
+function edgeInOf(scene: RoofScene, roof: number): number {
+  const walls = scene.prisms.filter((prism) => prism.part === 'parapet' && prism.roof === roof);
+  // A wall is one long strip a side: its short side is how thick it is.
+  const thickM = Math.max(
+    0,
+    ...walls.map(({ outer }) =>
+      Math.min(...outer.map((at, i) => between(at, outer[(i + 1) % outer.length] ?? at))),
+    ),
+  );
+  return Math.max(FROM_EDGE_M, thickM + FROM_WALL_M);
+}
+
 function floorOf(document: StudioDocument, scene: RoofScene, roof: number): CableFloor | null {
   const drawn = document.roofs[roof];
   if (drawn === undefined || roofKindOf(drawn) === 'hole') return null;
@@ -93,14 +110,25 @@ function floorOf(document: StudioDocument, scene: RoofScene, roof: number): Cabl
   );
   const things = objectsOf(document)
     .filter(({ on }) => on === drawn.id)
-    .map((thing) => thingRing(thing, ROUND_THINGS_M));
-  const keeps = [...[...higher, ...carvedOutOf(document, drawn)].map((o) => o.corners), ...things];
-  return { roof, id: drawn.id, corners: drawn.corners, topM, keeps, ...topOf(scene, roof, topM) };
+    .map((thing) =>
+      thingRing(thing, thing.kind === 'lightning_arrester' ? ROD_KEEPS_M : ROUND_THINGS_M),
+    );
+  // A strike jumps from a rod to a cable that lies near it.
+  const rods = (document.panels?.safety?.rods ?? [])
+    .filter(({ on }) => on === drawn.id)
+    .map(({ at }) => rodKeeps(at));
+  const cut = [...higher, ...carvedOutOf(document, drawn)].map((o) => o.corners);
+  const keeps = [...cut, ...things, ...rods];
+  const { id, corners } = drawn;
+  const edgeInM = edgeInOf(scene, roof);
+  const box = ringBox(corners);
+  return { roof, id, corners, box, topM, edgeInM, keeps, ...topOf(scene, roof, topM) };
 }
 
-function wallsOf(document: StudioDocument, roof: number): readonly CableWall[] {
+/** The sides of a roof as walls, also of one that stands on posts and has none. */
+export function sidesOf(document: StudioDocument, roof: number): readonly CableWall[] {
   const drawn = document.roofs[roof];
-  if (drawn === undefined || !roofHasWalls(drawn)) return [];
+  if (drawn === undefined) return [];
   const { corners, id } = drawn;
   const left = turnsLeft(corners) ? 1 : -1;
   return corners.flatMap((from, i): CableWall[] => {
@@ -111,6 +139,11 @@ function wallsOf(document: StudioDocument, roof: number): readonly CableWall[] {
     const out = times({ east: along.north, north: -along.east }, left);
     return [{ roof, id, from, to, lengthM, along, out }];
   });
+}
+
+function wallsOf(document: StudioDocument, roof: number): readonly CableWall[] {
+  const drawn = document.roofs[roof];
+  return drawn !== undefined && roofHasWalls(drawn) ? sidesOf(document, roof) : [];
 }
 
 function byRoof<Item>(items: readonly { readonly roof: number; readonly item: Item }[]) {
@@ -136,6 +169,9 @@ export function cableSurfacesOf(document: StudioDocument, scene: RoofScene): Cab
   };
 }
 
+const inBox = ({ east, north }: GroundPoint, box: GroundBox): boolean =>
+  east > box.west && east < box.east && north > box.south && north < box.north;
+
 /** The highest top under a place that is no higher than `mostM`; `null` over the ground. */
 export function floorUnder(
   { floors }: CableSurfaces,
@@ -145,7 +181,7 @@ export function floorUnder(
   let best: CableFloor | null = null;
   for (const floor of floors) {
     if (floor.topM > mostM || (best !== null && floor.topM <= best.topM)) continue;
-    if (pointInside(at, floor.corners)) best = floor;
+    if (inBox(at, floor.box) && pointInside(at, floor.corners)) best = floor;
   }
   return best;
 }

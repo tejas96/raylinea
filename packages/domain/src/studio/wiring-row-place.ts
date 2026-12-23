@@ -1,10 +1,10 @@
 import { type CableSurfaces, times } from './cable-surfaces';
-import type { Touched } from './roof-touched';
+import type { Touched } from './roof-scene';
 import type { WirePlace } from './wiring';
-import { BOXES_ON_BOARD } from './wiring-boards';
 import { placeUnder } from './wiring-box-place';
 import { plus } from './wiring-places';
-import { BOARD_ROOM_M, SMALL_CASE, type StandSize } from './wiring-stand-size';
+import { SMALL_CASE, type StandSize } from './wiring-stand-size';
+import { roomsOf } from './wiring-stands';
 import { wallOfPlace } from './wiring-wall-spots';
 
 const RADIANS = Math.PI / 180;
@@ -27,9 +27,10 @@ export function rowUnder(
   const right = { east: -Math.cos(face), north: Math.sin(face) };
   const offs: number[] = [];
   let edgeM = 0;
-  for (const [i, { wideM, sideM }] of sizes.entries()) {
-    offs.push(edgeM + wideM / 2);
-    edgeM += wideM + sideM + ((i + 1) % BOXES_ON_BOARD === 0 ? BOARD_ROOM_M : 0);
+  for (const { boardM, wideM } of roomsOf(sizes)) {
+    // The room of a board is on the left of its box.
+    offs.push(edgeM + (boardM + wideM) / 2);
+    edgeM += wideM;
   }
   const startM = offs[0] ?? 0;
   const lastM = (offs.at(-1) ?? 0) - startM;

@@ -6,7 +6,7 @@ import { useWiringFigures } from '../hooks/use-wiring-figures';
 import { BarPlace, BarSaid } from './StudioBarPlace';
 import { footUndoOf, StudioFootUndo } from './StudioFootUndo';
 import { Working } from './StudioSteelTile';
-import { inverterName } from './wiring-name';
+import { inverterName, notSharedSaid } from './wiring-name';
 
 interface BarFacts {
   readonly studio: Pick<SteadyStudio, 'wiring' | 'canUndo' | 'moves' | 'units'>;
@@ -29,13 +29,14 @@ const nameOf = (
 /** What comes under the name: the strings and their cable, else what a person should know first. */
 function lineOf(
   bar: WiringBarView,
-  editable: boolean,
+  { editable, notShared }: Pick<SteadyStudio['wiring'], 'editable' | 'notShared'>,
   words: StudioCanvasWords['wiring'],
   say: WiringFigures,
 ) {
+  if (notShared !== null) return notSharedSaid(notShared, words);
   if (bar.failed) return words.bar.cablesFailed;
   if (bar.free > 0) return words.bar.free(bar.free);
-  if (!editable) return words.said.lookOnly;
+  if (!editable) return words.bar.looks(bar.strings);
   return words.bar.line(bar.strings, bar.metres === null ? null : say.metres(bar.metres));
 }
 
@@ -56,9 +57,9 @@ function WiringName({
     <Pressable
       className="hg-steel-bar-steel hg-wiring-who"
       accessibilityLabel={words.bar.open(name)}
-      onPress={wiring.moves.openInverters}
+      onPress={() => wiring.moves.openInverters(null)}
     >
-      <ShellGlyph name="inverter" size="md" tone="current" />
+      <ShellGlyph name={wiring.editable ? 'inverter' : 'eye'} size="md" tone="current" />
       <span className="hg-wiring-who-words">
         <span className="hg-wiring-who-name">
           {name}
@@ -66,11 +67,11 @@ function WiringName({
         </span>
         <span
           className="hg-wiring-who-line"
-          data-warns={bar.failed || bar.free > 0}
+          data-warns={bar.failed || bar.free > 0 || wiring.notShared !== null}
           aria-busy={bar.coming}
           aria-live="polite"
         >
-          {lineOf(bar, wiring.editable, words, say)}
+          {lineOf(bar, wiring, words, say)}
           {bar.coming ? <Working /> : null}
         </span>
       </span>
@@ -93,7 +94,7 @@ function WiringBar({
   say: WiringFigures;
 }) {
   const { studio, words, phone, onLeave } = facts;
-  const { moves, editable } = studio.wiring;
+  const { moves, editable, notShared } = studio.wiring;
   const { bar: said } = words.wiring;
   return (
     <span className="hg-steel-bar hg-wiring-bar" data-phone={phone}>
@@ -120,7 +121,7 @@ function WiringBar({
       </span>
       {editable ? (
         <span className="hg-steel-next">
-          {bar.failed ? (
+          {bar.failed || notShared === 'failed' ? (
             <Button variant="ghost" size="md" onClick={moves.retry}>
               {words.tryAgain}
             </Button>
@@ -137,16 +138,17 @@ function WiringBar({
 /** Something breaks, or cannot be: it holds the way on, and its button leads to where it is put right (`E29`). */
 function RedBar({ bar, facts, say }: { bar: WiringBarView; facts: BarFacts; say: WiringFigures }) {
   const { studio, words, phone } = facts;
-  const { moves, editable } = studio.wiring;
+  const { moves, editable, notShared } = studio.wiring;
   const { red } = bar;
   if (red === null) return null;
-  const { title, line } = words.wiring.fault.said(red.fault, red.all ? 'all' : bar.count, say);
+  const { title, line } = words.wiring.fault.said(red, bar.count, say);
   const undo = footUndoOf(studio, words.undo, phone && editable);
   return (
     <BarSaid
       glyph={<ShellGlyph name="alert-triangle" size="md" tone="current" />}
       line={title}
-      under={line}
+      // The way out a person just tried came to nothing: that is news, the fault is not.
+      under={notShared === null ? line : notSharedSaid(notShared, words.wiring)}
       tone="danger"
       acts={
         <>
@@ -156,8 +158,13 @@ function RedBar({ bar, facts, say }: { bar: WiringBarView; facts: BarFacts; say:
               {words.wiring.bar.toLook(bar.faults)}
             </Button>
           ) : null}
+          {editable && notShared === 'failed' ? (
+            <Button variant="ghost" size="md" onClick={moves.retry}>
+              {words.tryAgain}
+            </Button>
+          ) : null}
           {editable ? (
-            <Button variant="primary" size="md" onClick={() => moves.openFault(red.fault)}>
+            <Button variant="primary" size="md" onClick={() => moves.openFault(red)}>
               {words.wiring.bar.fix}
             </Button>
           ) : null}
@@ -172,7 +179,7 @@ function NoWiring({
   said,
   facts,
 }: {
-  said: Exclude<WiringSaid, { readonly kind: 'changed' }>;
+  said: Exclude<WiringSaid, { readonly kind: 'changed' | 'news' }>;
   facts: BarFacts;
 }) {
   const { studio, words, phone } = facts;
@@ -217,13 +224,48 @@ function Changed({
   return (
     <BarSaid
       glyph={<ShellGlyph name="string" size="md" tone="current" />}
-      line={changed.line(said.strings, said.panels, said.count)}
+      line={changed.line(said.strings, said.panels, said.gone)}
       under={changed.why}
       acts={
         <>
           {undo === null ? null : <StudioFootUndo undo={undo} />}
           <Button variant="primary" size="md" onClick={moves.seen}>
             {changed.ok}
+          </Button>
+        </>
+      }
+    />
+  );
+}
+
+/** The weather station or the catalog has other numbers now: they are taken over on a yes alone. */
+function News({
+  said,
+  facts,
+  say,
+}: {
+  said: Extract<WiringSaid, { readonly kind: 'news' }>;
+  facts: BarFacts;
+  say: WiringFigures;
+}) {
+  const { moves } = facts.studio.wiring;
+  const { news } = facts.words.wiring;
+  const { cold, hot, sheets } = said;
+  const shown = (air: typeof cold) =>
+    air === null ? null : { now: say.celsius(air.nowC), was: say.celsius(air.wasC) };
+  const air = { cold: shown(cold), hot: shown(hot) };
+  return (
+    <BarSaid
+      glyph={<ShellGlyph name="info" size="md" tone="current" />}
+      line={news.line(air, sheets)}
+      under={news.why(air, sheets)}
+      acts={
+        <>
+          <Button variant="ghost" size="md" onClick={moves.passNews}>
+            {news.keep}
+          </Button>
+          <Button variant="primary" size="md" onClick={moves.useNews}>
+            {news.use}
           </Button>
         </>
       }
@@ -239,6 +281,7 @@ export function StudioWiringBar(facts: BarFacts) {
   if (footOpen) return null;
   if (bar?.red != null) return <RedBar {...{ bar, facts, say }} />;
   if (said?.kind === 'changed') return <Changed {...{ said, facts }} />;
+  if (said?.kind === 'news') return <News {...{ said, facts, say }} />;
   if (bar !== null) return <WiringBar {...{ bar, facts, say }} />;
   return said === null ? null : <NoWiring {...{ said, facts }} />;
 }

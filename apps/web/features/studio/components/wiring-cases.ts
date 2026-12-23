@@ -67,6 +67,13 @@ const METER = {
   screen: { as: 'box', token: 'scene-meter-screen', y: 0.18, z: 0.54, w: 0.6, h: 0.17, d: 0.04 },
 } as const satisfies Record<string, Piece>;
 
+/** The switch the power company can lock: its handle in the place of a window. */
+const SWITCH = {
+  body: BOARD.body,
+  plate: { as: 'box', token: 'scene-board-window', z: 0.5, w: 0.62, h: 0.66, d: 0.06 },
+  handle: { as: 'box', token: 'scene-bad', y: 0.02, z: 0.62, w: 0.16, h: 0.42, d: 0.2 },
+} as const satisfies Record<string, Piece>;
+
 /** How round a case's edge is, as a share of its smallest side, and the flat faces that make it. */
 const ROUNDED = { share: 0.17, faces: 3 } as const;
 const PEG_SIDES = 12;
@@ -116,7 +123,10 @@ const piecesOf = (pieces: readonly Piece[], { wideM, highM, deepM }: Size, palet
 /** A case at its true size, its middle at 0 and its face to +z. */
 export function caseShapeOf(kind: Case, size: Size, palette: ThemePalette): BufferGeometry {
   if (kind === 'inside') return joined(piecesOf(Object.values(HOLE), METRE, palette));
-  if (kind === 'meter') return joined(piecesOf(Object.values(METER), size, palette));
+  if (kind === 'meter' || kind === 'solar_meter') {
+    return joined(piecesOf(Object.values(METER), size, palette));
+  }
+  if (kind === 'lock_switch') return joined(piecesOf(Object.values(SWITCH), size, palette));
   if (kind !== 'inverter') return joined(piecesOf(Object.values(BOARD), size, palette));
   const { from, step, count, down, wide, high } = GLANDS;
   const glands = Array.from({ length: count }, (_, i): Piece => {

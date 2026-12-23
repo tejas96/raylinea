@@ -3,15 +3,16 @@
  * inverters stand, and the ways of the cables. The kernel's entry hands it on whole.
  */
 
-export { type CableSurfaces, type CableWall, cableSurfacesOf } from './cable-surfaces';
+export { type CableSurfaces, cableSurfacesOf } from './cable-surfaces';
 export { wiringAnswerOf } from './wiring-answer';
-export { type PlacedThing, placeReadOf, placeUnder } from './wiring-box-place';
-export { EARTHED, type Earthed, type EarthPitStands, earthPitsOf } from './wiring-earth';
+export { companyCasesOf, gridStandsOf } from './wiring-board-stands';
+export { type PlacedThing, placeReadOf, placeUnder, stillInside } from './wiring-box-place';
+export { earthPitsOf } from './wiring-earth';
 export { type WiringGround, wiringGroundOf } from './wiring-ground';
 export type { HomeOf } from './wiring-homes';
-export type { AskedBox, LayAnswer, NotLaid, WiringLaid } from './wiring-lay';
-export type { ModelRefusal } from './wiring-offers';
-export { type WiredPose, wiredPoseOf } from './wiring-pose';
+export type { AskedBox, LayAnswer, WiringLaid } from './wiring-lay';
+export { tooBigForOnePhase } from './wiring-one-phase';
+export { wiredPoseOf } from './wiring-pose';
 export { rowUnder } from './wiring-row-place';
-export { wallOfPlace } from './wiring-wall-spots';
+export { floorOfHung, wallOfPlace } from './wiring-wall-spots';
 export * from './wiring-wants';

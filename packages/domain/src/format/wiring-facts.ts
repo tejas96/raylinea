@@ -72,6 +72,11 @@ export interface CableTable extends Sourced {
   /** Thinnest first. */
   readonly sizes: readonly CableSize[];
   readonly heat: readonly CableHeat[];
+  /**
+   * Hotter than this, only a cable whose cover is made for 90 °C may lie there, and the shares past it
+   * count on that one; `null`: the table is of such a cable already.
+   */
+  readonly hotKindPastC: number | null;
 }
 
 /** A string's fuse: between these times the panel's short-circuit amps, from a list of sizes. */

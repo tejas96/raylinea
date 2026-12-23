@@ -135,13 +135,16 @@ export const StudioPanels = memo(function StudioPanels({
           />
           <StudioSteelFall fall={steel.fall} palette={palette} />
           <StudioSteelPartPull made={steel.made} screen={sizes.screen} palette={palette} />
-          <StudioSteelWalkways
-            drawn={steel.walks}
-            palette={palette}
-            handles={walks}
-            screen={sizes.screen}
-          />
         </>
+      )}
+      {/* The Wiring step draws the walkways too, as they stand: a box may be in the way of one. */}
+      {flat ? null : (
+        <StudioSteelWalkways
+          drawn={steel.walks}
+          palette={palette}
+          handles={walks}
+          screen={sizes.screen}
+        />
       )}
       {flat ? null : (
         <StudioWeatherPlay

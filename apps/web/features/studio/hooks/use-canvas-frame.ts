@@ -26,6 +26,7 @@ import { useThingReveal } from './use-thing-reveal';
 import { useWayUpReveal } from './use-way-up-reveal';
 import {
   useWiringFrames,
+  useWiringThingReveal,
   useWiringViewKept,
   wiredFitOf,
   wiredFrameOf,
@@ -51,7 +52,7 @@ export function useCanvasFrame(
 ) {
   const { roofStep } = studio;
   const card = cardAt(studio, footHolder);
-  const free = useCardRoom(room, card);
+  const free = useCardRoom(room, card, card === 'string');
   // Past the Roof step the camera looks at what stands on the roofs.
   const later = studio.step !== 'roof';
   const said = roofStep.kind === 'idle' ? roofStep.said : null;
@@ -79,6 +80,7 @@ export function useCanvasFrame(
   const cardBack = useSteelCardBack(studio, ownView, changeStood);
   const steelKept = useSteelViewKept(studio, ownView, changeStood);
   const wiring = useWiringFrames(studio);
+  const wiringThing = useWiringThingReveal(studio);
   const wiringKept = useWiringViewKept(studio, wiring, ownView);
   const { inPanels, whole, inRows } = rowsStepOf(studio.step);
   const panelsOpen = footHolder === 'panels';
@@ -98,7 +100,7 @@ export function useCanvasFrame(
     askOf('goes', studio.own.landed),
     ...[sight, check].map((one) => askOf('goes', one?.ask)),
     askOf(rowKindOf(rowClose), rowClose?.ask),
-    ...[thing, wayUp, steelPart].map((one) => askOf('room', one?.on)),
+    ...[thing, wayUp, steelPart, wiringThing].map((one) => askOf('room', one?.on)),
     ...steelFrames.goes.map((one) => askOf('goes', one?.ask)),
     ...steelFrames.rooms.map((one) => askOf('room', one?.ask)),
     askOf('room', cardBack),
@@ -114,7 +116,7 @@ export function useCanvasFrame(
   }, [frameOn, landed, landingDone]);
   const [fit, roofReveal] = useFrameFit(studio, frameOn, [closed, sheetFraming]);
   const reveal =
-    [thing, rowClose?.reveal, wayUp, steelPart, ...steelFrames.reveals].find(
+    [thing, rowClose?.reveal, wayUp, steelPart, wiringThing, ...steelFrames.reveals].find(
       (each) => each?.on === frameOn,
     ) ?? roofReveal;
   // Its own box: the road view's house, a thing checked one by one, the row whose panels are changed,
@@ -233,7 +235,7 @@ function cardAt(
   holder: FootHolder,
 ): string | null {
   if (step === 'structure') return steelCardAt(steel, holder);
-  if (step === 'wiring') return holder === 'panels' ? (wiring.foot?.kind ?? REST) : REST;
+  if (step === 'wiring') return holder === 'panels' ? wiringCardAt(wiring.foot) : REST;
   if (step !== 'panels') return null;
   if (holder === 'bar') return road.view.open === 'closed' ? REST : null;
   if (holder !== 'panels') return null;
@@ -243,6 +245,12 @@ function cardAt(
   const tall = [picker, cut, safety, list, add, row?.numbers ?? null];
   // One line about the roof; also while its words are still read.
   return tall.some((part) => part !== null) ? null : REST;
+}
+
+/** The card of the Wiring step; the inverters as a list are taller than as pictures, and count as another. */
+function wiringCardAt(foot: StudioScreen['wiring']['foot']): string {
+  if (foot?.kind === 'boxes' && foot.boxes.slider !== null) return 'boxes-list';
+  return foot?.kind ?? REST;
 }
 
 /** What stands at the Structure step's foot, as the camera counts its room: the card, its bar or a line. */

@@ -1,10 +1,4 @@
-import {
-  type CableFloor,
-  type CableSurfaces,
-  type CableWall,
-  outBy,
-  times,
-} from './cable-surfaces';
+import { type CableFloor, type CableSurfaces, outBy, times } from './cable-surfaces';
 import type { StudioDocument } from './document';
 import type { GroundPoint } from './ground';
 import { objectsOf } from './objects';
@@ -12,14 +6,15 @@ import { farFromRing, liesIn, meetsShape, type Quad, ringsMeet } from './panel-q
 import { thingRing } from './panel-room-blocks';
 import { cellsWalked } from './panel-way-floor';
 import { roofKindOf } from './roof-kind';
+import type { Touched } from './roof-scene';
 import { between, nearestOnSegment } from './roof-shape';
-import type { Touched } from './roof-touched';
 import { objectKindOf } from './site-objects';
 import type { WirePlace } from './wiring';
-import type { NoPlace, PlaceRead, PlaceWarn } from './wiring-place-read';
+import type { NoPlace, PlaceRead, PlaceTip, PlaceWarn } from './wiring-place-read';
 import { plus } from './wiring-places';
+import type { CableWall } from './wiring-shapes';
 import type { StandSize } from './wiring-stand-size';
-import { BOX_FRONT_M, groundOfBox, STAND_M } from './wiring-things';
+import { BOX_FRONT_M, freeOver, groundBeforeWall, groundOfBox, keptGround } from './wiring-things';
 import {
   FULL_TURN,
   floorOfHung,
@@ -44,8 +39,6 @@ const EDGE_NEAR_M = 3;
 const CORNER_M = 0.05;
 /** The steepest top a stand may stand on, by the up part of the way it looks. */
 const STEEP_UP = Math.cos((10 * Math.PI) / HALF_TURN);
-/** A thing within this of a wall is in the way of what hangs there. */
-const BEFORE_WALL_M = 0.4;
 /** Free round the stair room, for people who come out in a fire. */
 const WAY_OUT_M = 1;
 
@@ -97,6 +90,17 @@ export function placeUnder(
   return { on: 'roof', roof: floor.id, at: spot, faceDeg, setBy: 'person' };
 }
 
+/** A thing that a person said stands in a room is moved along with its room, till they say *Outside*. */
+export function stillInside(place: WirePlace, was: WirePlace): WirePlace {
+  if (place.on === 'wall' && was.on === 'inside') {
+    const { insideM } = was;
+    return { ...place, on: 'inside', ...(insideM === undefined ? {} : { insideM }) };
+  }
+  return place.on === 'ground' && was.on === 'ground' && was.room === true
+    ? { ...place, room: true }
+    : place;
+}
+
 /** Something that stands already, and the ground it takes. */
 interface Standing {
   readonly why: NoPlace;
@@ -128,14 +132,27 @@ export interface PlacedThing {
   readonly size: StandSize;
 }
 
-/** The panels of a roof that are too low for a thing to stand under them. */
-function lowPanels({ panels }: StudioDocument, roof: string, size: StandSize): readonly Quad[] {
-  const overM = Math.max(UNDER_LEAST_M, STAND_M + size.highM + size.aboveM);
+/** The panels of a roof that are too low for a thing to stand under them, or for a person to work before it. */
+export function lowPanels(
+  { panels }: StudioDocument,
+  roof: string,
+  size: StandSize,
+): readonly Quad[] {
+  const overM = freeOver(size);
   const rows = (panels?.rows ?? []).filter(({ on, low }) => on === roof && low.metres < overM);
   return cellsWalked(rows, panels?.kinds ?? []).map(({ quad }) => quad);
 }
-/** Free under panels that a box stands below. */
-const UNDER_LEAST_M = 1.8;
+
+/** Whether panels stand over a thing on a roof, high enough for it. */
+function underPanels(
+  { panels }: StudioDocument,
+  place: Extract<WirePlace, { readonly on: 'roof' }>,
+  size: StandSize,
+): boolean {
+  const body = groundOfBox(place, size);
+  const rows = (panels?.rows ?? []).filter(({ on }) => on === place.roof);
+  return cellsWalked(rows, panels?.kinds ?? []).some(({ quad }) => ringsMeet(body, quad));
+}
 
 /** A thing on the wall of a roof: whether it fits there, and nothing is before it. */
 function onWallRead(
@@ -155,7 +172,7 @@ function onWallRead(
   const short = topM - floorM < place.upM + size.highM / 2;
   if (short || alongM < half || alongM > wall.lengthM - half)
     return { refused: 'narrow', warns: [] };
-  const before = groundOfBox(place, { ...size, deepM: BEFORE_WALL_M * 2 });
+  const before = groundBeforeWall(place, size);
   const things = standingOn(document, floor?.id ?? null, []);
   const met = things.find(({ ring }) => meetsShape(before, ring));
   const beside = others.some(({ place: other, size: { wideM, highM } }) => {
@@ -182,9 +199,10 @@ function onRoofRead(
 ): PlaceRead {
   const body = groundOfBox(place, size);
   if (floor.normalAt(place.at).up < STEEP_UP) return { refused: 'steep', warns: [] };
+  const kept = keptGround(place, size);
   const standing = standingOn(document, floor.id, others);
   const met = standing.find(({ ring }) => meetsShape(body, ring));
-  const under = lowPanels(document, floor.id, size).some((quad) => ringsMeet(body, quad));
+  const under = lowPanels(document, floor.id, size).some((quad) => ringsMeet(kept, quad));
   const rooms = document.roofs.filter(
     ({ id, corners }) => id !== floor.id && floor.keeps.includes(corners),
   );
@@ -216,8 +234,29 @@ export function placeGone(surfaces: CableSurfaces, place: WirePlace): boolean {
   return wallOfPlace(surfaces, place) === null;
 }
 
+/** What a person should know of a good place; `null` with nothing to say. */
+function tipOf(document: StudioDocument, { place, size }: PlacedThing): PlaceTip | null {
+  if (place.on === 'roof') return underPanels(document, place, size) ? 'under_panels' : null;
+  if (place.on === 'ground') return place.room === true ? null : 'water';
+  if (place.on === 'inside') return null;
+  const roof = document.roofs.find(({ id }) => id === place.roof);
+  return roof !== undefined && roofKindOf(roof) === 'stair_room' ? 'door_side' : null;
+}
+
 /** Whether a thing may stand at a place, and what a person should know of it there. */
 export function placeReadOf(
+  document: StudioDocument,
+  surfaces: CableSurfaces,
+  thing: PlacedThing,
+  others: readonly PlacedThing[],
+): PlaceRead {
+  const read = placeStands(document, surfaces, thing, others);
+  const tip = read.refused === null && read.warns.length === 0 ? tipOf(document, thing) : null;
+  return tip === null ? read : { ...read, tip };
+}
+
+/** Whether it may stand there, and what is in its way. */
+function placeStands(
   document: StudioDocument,
   surfaces: CableSurfaces,
   { place, size }: PlacedThing,

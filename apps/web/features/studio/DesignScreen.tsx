@@ -17,7 +17,7 @@ import { useLeaveGuard } from '../../lib/leave-guard';
 import { inPhoneWebView, leaveToPhone, siteToPhone } from '../../lib/web-view-host';
 import { StudioCanvas } from './components/StudioCanvas';
 import { StudioMoving } from './components/StudioMoving';
-import { SITE_DETAILS_WIDE_FROM } from './constants';
+import { livesIn3d, SITE_DETAILS_WIDE_FROM } from './constants';
 import { usePhoneBack, usePhoneUnsent } from './hooks/use-phone-back';
 import { usePhoneInsets } from './hooks/use-phone-insets';
 import { StudioPageHead } from './StudioPageHead';
@@ -26,6 +26,7 @@ import { useStudioSubject } from './use-studio-subject';
 
 import './studio.css';
 import './studio-canvas.css';
+import './studio-save.css';
 import './studio-units.css';
 import './studio-picture.css';
 import './studio-roof.css';
@@ -137,7 +138,7 @@ function DesignStudio({
   const studio = useStudioScreen(designId, format.pack);
   // Each maker's worker loads in the step before its own, so its first answer waits only for its maths.
   const steelNext = studio.step === 'panels' || studio.step === 'structure';
-  const wiringNext = studio.step === 'structure' || studio.step === 'wiring';
+  const wiringNext = livesIn3d(studio.step);
   useEffect(() => {
     if (steelNext) warmSteelReader();
     if (wiringNext) warmWiringReader();

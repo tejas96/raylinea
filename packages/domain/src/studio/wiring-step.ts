@@ -1,5 +1,5 @@
 import type { FactPath, StringOnBox, WirePlace, WiringAir } from './wiring';
-import type { WiredThing } from './wiring-hand-things';
+import type { InHand } from './wiring-hand-things';
 import type { BoxId, CableName, ModelId, StringId } from './wiring-ids';
 
 /**
@@ -11,7 +11,6 @@ import type { BoxId, CableName, ModelId, StringId } from './wiring-ids';
 /** A number a person slides or types. */
 export type WiringNumber =
   | { readonly of: 'cold' }
-  | { readonly of: 'hot' }
   | { readonly of: 'export' }
   /** Metres of cable inside the room an inverter stands in. */
   | { readonly of: 'inside'; readonly box: BoxId }
@@ -22,7 +21,8 @@ export type WiringNumber =
 export type RenewFor =
   | { readonly to: 'offer' }
   | { readonly to: 'share' }
-  | { readonly to: 'count'; readonly count: number }
+  /** So many inverters, of the size that fits the number; `same`: one more of the ones that stand. */
+  | { readonly to: 'count'; readonly count: number; readonly same?: true }
   /** So many of a model for the whole roof; with `one`, that inverter alone changes. */
   | {
       readonly to: 'model';
@@ -31,14 +31,17 @@ export type RenewFor =
       readonly one: BoxId | null;
     }
   /** One inverter goes, and the others take its panels. */
-  | { readonly to: 'without'; readonly box: BoxId };
+  | { readonly to: 'without'; readonly box: BoxId }
+  /** A new offer for fewer panels: no string stays as it is. */
+  | { readonly to: 'fewer'; readonly panels: number };
 
 export type WiringFoot =
-  | { readonly kind: 'string'; readonly string: StringId }
+  /** `met`: a person touched it on the house, so they see where it lies. */
+  | { readonly kind: 'string'; readonly string: StringId; readonly met?: true }
+  | { readonly kind: 'shade'; readonly string: StringId }
   | {
       readonly kind:
         | 'strings'
-        | 'boxes'
         | 'checks'
         /** Whether a diesel set stands on the site. */
         | 'diesel'
@@ -46,15 +49,19 @@ export type WiringFoot =
         | 'free'
         | 'faults'
         | 'load'
+        /** Which meter the house has, and what to do where one phase is too small for the roof. */
+        | 'meter'
         | 'phases';
     }
+  /** `near`: the one a person touched on the house, so they stay where it lies. */
+  | { readonly kind: 'boxes'; readonly near?: BoxId }
   | { readonly kind: 'box' | 'remove'; readonly box: BoxId }
   /** All inverters of the catalog: for the whole roof, or for one of several (`one`). */
   | { readonly kind: 'models'; readonly one: BoxId | null }
   /** A free place on an input: a string comes to it. */
   | { readonly kind: 'place'; readonly to: StringOnBox }
   /** A thing in hand: it goes where a finger drags it or taps. */
-  | { readonly kind: 'move'; readonly thing: WiredThing | { readonly of: 'all' } }
+  | { readonly kind: 'move'; readonly thing: InHand }
   | { readonly kind: 'cable'; readonly cable: CableName }
   | { readonly kind: 'number'; readonly number: WiringNumber }
   /** Strings made by hand stand, and a new share would take them: which stay. */
@@ -113,17 +120,24 @@ export type WiringStepEvent =
   | { readonly type: 'pick'; readonly pick: OfferPick }
   /** The yes was saved. */
   | { readonly type: 'taken' }
-  | { readonly type: 'air'; readonly air: Pick<WiringAir, 'coldC' | 'hotC'> }
-  | { readonly type: 'meter'; readonly place: WirePlace }
+  /** The air a person typed before the first yes; `null`: the station's again. */
+  | { readonly type: 'air'; readonly air: Pick<WiringAir, 'coldC' | 'hotC'> | null }
+  /** The meter as a person put it in an offer; `null`: where the studio itself would. */
+  | { readonly type: 'meter'; readonly place: WirePlace | null }
   | { readonly type: 'phase_later' }
   | { readonly type: 'phase_asked' }
+  /** The meter or the load was told and saved with the site: what asked for it closes. */
+  | { readonly type: 'supply_told' }
   /** A thing touched on the house, or a place on the bar: it stands alone at the foot. */
   | { readonly type: 'open'; readonly foot: WiringFoot }
   /** A thing opened from the card that stands: × leads back to that card. */
   | { readonly type: 'over'; readonly foot: WiringFoot }
-  /** ×, Esc: the part on top closes, and what opened it comes back. */
-  | { readonly type: 'close' }
-  /** *Done*: the bar comes back. */
+  /**
+   * ×, Esc: the part on top closes, and what opened it comes back. `foot`: the one a person sees, for one
+   * over it whose thing an Undo took is still in the list, and goes with it.
+   */
+  | { readonly type: 'close'; readonly foot?: WiringFoot | null }
+  /** *Done*: the bar comes back, or the list of what to look at that the part was opened from. */
   | { readonly type: 'rest' }
   | { readonly type: 'retry' }
   /** Out of the step: what is open closes; × on the offer stays said. */
@@ -138,7 +152,15 @@ const opened = (state: WiringStepState, feet: readonly WiringFoot[]): WiringStep
 const over = ({ feet }: WiringStepState, foot: WiringFoot): readonly WiringFoot[] =>
   feet.at(-1)?.kind === foot.kind ? [...feet.slice(0, -1), foot] : [...feet, foot];
 
+/** The lists a person goes down line by line: *Done* with one line is not done with the list. */
+const LISTS: ReadonlySet<WiringFoot['kind']> = new Set(['checks', 'faults'] as const);
+const rested = ({ feet }: WiringStepState): readonly WiringFoot[] =>
+  feet.slice(0, feet.slice(0, -1).findLastIndex(({ kind }) => LISTS.has(kind)) + 1);
+
 const CLOSED = { feet: [], renewing: false, pick: 'best', fewer: null } as const;
+
+/** The parts that ask what the site's connection is, or for another one. */
+const ASKS_SUPPLY: ReadonlySet<WiringFoot['kind']> = new Set(['meter', 'phases', 'load'] as const);
 
 /** The state after an event; the same object where nothing changed. */
 export function wiringStepAfter(state: WiringStepState, event: WiringStepEvent): WiringStepState {
@@ -146,7 +168,8 @@ export function wiringStepAfter(state: WiringStepState, event: WiringStepEvent):
     case 'choose':
       return { ...state, ...CLOSED, declined: false };
     case 'renew':
-      return { ...state, ...CLOSED, renewing: true };
+      // The meter told on an offer before is that offer's: this one starts from where it stands.
+      return { ...state, ...CLOSED, renewing: true, meter: null };
     case 'fewer':
       return { ...state, ...CLOSED, declined: false, renewing: true, fewer: event.panels };
     case 'offer_closed':
@@ -163,14 +186,19 @@ export function wiringStepAfter(state: WiringStepState, event: WiringStepEvent):
       return { ...state, phaseLater: true };
     case 'phase_asked':
       return { ...state, phaseLater: false };
+    case 'supply_told':
+      return { ...state, feet: state.feet.filter(({ kind }) => !ASKS_SUPPLY.has(kind)) };
     case 'open':
       return opened(state, [event.foot]);
     case 'over':
       return opened(state, over(state, event.foot));
-    case 'close':
-      return state.feet.length === 0 ? state : { ...state, feet: state.feet.slice(0, -1) };
+    case 'close': {
+      const seen = event.foot == null ? -1 : state.feet.indexOf(event.foot);
+      const feet = state.feet.slice(0, seen);
+      return state.feet.length === 0 ? state : { ...state, feet };
+    }
     case 'rest':
-      return state.feet.length === 0 ? state : { ...state, feet: [] };
+      return state.feet.length === 0 ? state : { ...state, feet: rested(state) };
     case 'retry':
       return { ...state, tries: state.tries + 1 };
     case 'leave':

@@ -16,16 +16,26 @@ interface Said {
 /** What is wrong where it stands, the worst first; `null` with nothing. */
 function wrongOf(view: MoveView, facts: WiringFacts): Said | null {
   const words = facts.words.wiring.place;
-  const { refused, gone, rain, warns, lossPercent, loses } = view;
+  const { thing, blocked, gone, rain, warns, walkM, lossPercent, loses, thickest } = view;
   const alert = 'alert-triangle';
-  if (refused !== null) return { glyph: alert, title: words.no(refused), tone: 'red' };
-  if (gone !== null) return { glyph: alert, title: words.gone(gone), tone: 'red' };
+  // Where it was let go, or where it stands with something else put there since.
+  const no = view.refused ?? blocked;
+  if (no !== null) return { glyph: alert, title: words.no(no), tone: 'red' };
+  if (gone !== null) {
+    const of = thing.of === 'meter' || thing.of === 'joins' ? thing.of : 'box';
+    return { glyph: alert, title: words.gone(of, gone), tone: 'red' };
+  }
   if (rain) return { glyph: alert, title: words.rain, tone: 'red' };
   if (warns.includes('way_out')) return { glyph: alert, title: words.wayOut, tone: 'amber' };
   if (loses && lossPercent !== null) {
-    return { glyph: alert, title: words.loses(facts.say.percent(lossPercent)), tone: 'amber' };
+    const title = words.loses(facts.say.percent(lossPercent), thickest);
+    return { glyph: alert, title, tone: 'amber' };
   }
-  return warns.includes('walk') ? { glyph: alert, title: words.walk, tone: 'amber' } : null;
+  // The sun shortens its life, and a narrow way only slows its repair.
+  if (view.full) return null;
+  return warns.includes('walk')
+    ? { glyph: alert, title: words.walk(facts.say.metres(walkM)), tone: 'amber' }
+    : null;
 }
 
 /** What it is, for one that no sun warms: the meter, a board, the electrical panel. */
@@ -34,8 +44,11 @@ function nameOf({ thing, count, nth }: MoveView, facts: WiringFacts): Translated
   if (thing.of === 'all') return what.all(count);
   if (thing.of === 'meter') return what.meter;
   if (thing.of === 'joins') return what.joins;
-  return thing.of === 'box' ? what.box(nth) : what.board(thing.board.kind === 'main');
+  return thing.of === 'box' ? what.box(nth) : what.board(thing.board.kind);
 }
+
+const isMeter = (thing: MoveView['thing']): boolean =>
+  thing.of === 'meter' || (thing.of === 'board' && thing.board.kind === 'solar_meter');
 
 /** The first line: what is wrong, else the sun a day on it, else what is in hand. */
 function headOf(view: MoveView, facts: WiringFacts): Said {
@@ -49,7 +62,7 @@ function headOf(view: MoveView, facts: WiringFacts): Said {
   const warms = thing.of === 'box' || thing.of === 'all';
   if (!warms) {
     return {
-      glyph: thing.of === 'meter' ? 'meter' : 'box',
+      glyph: isMeter(thing) ? 'meter' : 'box',
       title: nameOf(view, facts),
       tone: null,
     };
@@ -58,18 +71,44 @@ function headOf(view: MoveView, facts: WiringFacts): Said {
   return { glyph: room ? 'house' : 'sun', title, tone: full ? 'amber' : null };
 }
 
+/** The kind of place it stands on. A small room of its own needs air; a room of the house is no bedroom. */
+function whereOf(
+  { room, thing }: MoveView,
+  on: NonNullable<MoveView['on']>,
+  facts: WiringFacts,
+): TranslatedText {
+  const words = facts.words.wiring.place;
+  if (!room || thing.of !== 'box') return words.on(on);
+  return on === 'ground' ? words.hut : words.bedroom;
+}
+
+/** What the line asks of the person who holds it; `null` once it hangs where they put it. */
+function askOf(view: MoveView, words: WiringFacts['words']['wiring']['place']) {
+  const { gone, thing } = view;
+  // It stays where it is: a good place, but for one that is itself gone or taken.
+  const good = gone === null && view.blocked === null;
+  if (view.refused !== null && good) return words.stays(thing.of === 'all');
+  if (gone !== null && view.blue) return words.goneWhy;
+  if (gone !== null || view.blocked !== null) return words.how;
+  if (thing.of === 'meter' && view.guess) return words.meterGuess;
+  if (thing.of === 'all' && !view.back) return words.howAll(view.count);
+  // Until it moves the line says how; what its place costs is in the card it came from.
+  return view.still ? words.how : null;
+}
+
 /** The second line: where it stands with its cable, what a refused place means, or how to move it. */
 function lineOf(view: MoveView, facts: WiringFacts): TranslatedText {
   const words = facts.words.wiring.place;
   const { say } = facts;
-  const { on, refused, gone, guess, thing, metres, lossPercent, count, room } = view;
-  if (refused !== null) return words.stays;
-  if (gone !== null) return words.goneWhy;
-  if (thing.of === 'meter' && guess) return words.meterGuess;
-  if (on === null) return thing.of === 'all' ? words.howAll(count) : words.how;
-  if (room && thing.of === 'box') return words.bedroom;
+  const { on, thing, metres, lossPercent, count } = view;
+  const asks = askOf(view, words);
+  if (on === null) return thing.of === 'meter' && asks !== null ? asks : words.howNew;
+  if (asks !== null) return asks;
+  if (view.unbent) return words.unbent;
+  if (view.tip != null) return words.tip(view.tip);
+  const where = whereOf(view, on, facts);
   return words.stands(
-    words.on(on),
+    thing.of === 'all' ? words.allOn(count, where) : where,
     metres === null ? null : say.metres(metres),
     lossPercent === null ? null : say.percent(lossPercent),
   );
@@ -78,8 +117,7 @@ function lineOf(view: MoveView, facts: WiringFacts): TranslatedText {
 /** *Inside* or *Outside*: a wall has a room behind it, and a small room may stand on the ground. */
 function RoomToggle({ view, facts }: { view: MoveView; facts: WiringFacts }) {
   const words = facts.words.wiring.place;
-  const { on, room, thing } = view;
-  if (thing.of !== 'box' || on === null || on === 'roof') return null;
+  const { room } = view;
   return (
     <WiringAct
       glyph={room ? 'sun' : 'house'}
@@ -119,14 +157,17 @@ export function StudioWiringMove({ facts, view }: { facts: WiringFacts; view: Mo
   const said = words.wiring.place;
   const { glyph, title, tone } = headOf(view, facts);
   const undo = footUndoOf(studio, words.undo, phone && studio.canUndo);
-  const { thing, gone, back, guess } = view;
+  const { thing, back, guess, blue: inBlue } = view;
   const asks = thing.of === 'meter' && guess;
+  const turns = thing.of === 'box' && view.on !== null && view.on !== 'roof';
+  const acts = [undo !== null, turns, back && !inBlue].filter(Boolean).length;
   return (
     <section
       ref={footRef}
       className="hg-studio-glass hg-studio-bar hg-wiring-move"
       data-part="wiring-move"
       data-tone={tone ?? undefined}
+      data-row={acts > 1}
       aria-label={nameOf(view, facts)}
     >
       <BarSaid
@@ -138,16 +179,20 @@ export function StudioWiringMove({ facts, view }: { facts: WiringFacts; view: Mo
           <>
             <PlaceKeys facts={facts} />
             {undo === null ? null : <StudioFootUndo undo={undo} />}
-            <RoomToggle {...{ view, facts }} />
-            {back && gone === null ? (
-              <Button variant="ghost" size="md" onClick={moves.putBack}>
-                {said.back}
-              </Button>
+            {turns ? <RoomToggle {...{ view, facts }} /> : null}
+            {back && !inBlue ? (
+              <WiringAct glyph="retry" label={said.back} onPress={moves.putBack} />
             ) : null}
-            {gone !== null ? (
-              <Button variant="primary" size="md" onClick={moves.putBack}>
-                {said.putHere}
-              </Button>
+            {/* The new place shows in blue: one press puts it there. */}
+            {inBlue ? (
+              <>
+                <Button variant="secondary" size="md" onClick={moves.rest}>
+                  {said.later}
+                </Button>
+                <Button variant="primary" size="md" onClick={moves.putBack}>
+                  {said.putHere}
+                </Button>
+              </>
             ) : asks ? (
               <Button
                 variant="primary"

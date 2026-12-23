@@ -181,9 +181,9 @@ function roofSaidLine(t: T, said: RoofSaid, shown: RoofWordsShown): TranslatedTe
       // A turn is said by its size: which way it went is on the screen.
       return t(ROOF.roofTurned, { degrees: Math.abs(said.degrees) });
     case 'undone':
-      return historyLine(t, true, said.change);
+      return historyLine(t, true, said);
     case 'redone':
-      return historyLine(t, false, said.change);
+      return historyLine(t, false, said);
     case 'walk_waits':
       return historyWaitsLine(t, said.undone, said.step);
     case 'roof_picked':

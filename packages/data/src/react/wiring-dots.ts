@@ -4,18 +4,10 @@ import {
   type CableWay,
   cableNamed,
   type ModelPoint,
+  type Touched,
 } from '@raylinea/domain';
-import type { Touched } from '@raylinea/domain/studio-kernel';
 import type { WiringWorks } from './use-wiring-works';
-
-/** A white dot of the cable in hand: a finger pulls the cable there. */
-export interface CableDot {
-  readonly at: ModelPoint;
-  /** Its place among the points a person bent it to. */
-  readonly nth: number;
-  /** It is no point yet: a pull makes one. */
-  readonly fresh: boolean;
-}
+import type { CableDot } from './wiring-drawn';
 
 /** A straight piece shorter than this has no dot: two would lie on each other under a finger. */
 const LONG_M = 1.1;

@@ -244,11 +244,18 @@ const steelLane = lane(
  */
 const walksLane = lane(NEWEST, () => null, { failed: () => MAKER_FAILED });
 
-/** A wiring ask passes by every one of another design, and the older ones of its own kind. */
-type NumberedWiring = Pick<NumberedPanels, 'numbered'> & { readonly want: string };
+/**
+ * A wiring ask passes by every one of another design, and the older ones of its own kind: a card's own ask
+ * never takes the place of the one a person pressed for.
+ */
+type NumberedWiring = Pick<NumberedPanels, 'numbered'> & {
+  readonly want: string;
+  readonly pressed?: true;
+};
 const wiringPassed = (newer: Ask, waits: Ask): boolean => {
   const [now, then] = [newer.input as NumberedWiring, waits.input as NumberedWiring];
-  return now.numbered !== then.numbered || now.want === then.want;
+  const alike = now.want === then.want && now.pressed === then.pressed;
+  return now.numbered !== then.numbered || alike;
 };
 /** The wiring (`T-M05-006`), on a worker of its own: a string changed by hand never waits for the steel. */
 const wiringLane = lane(wiringPassed, () => null, { failed: () => MAKER_FAILED });

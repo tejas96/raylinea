@@ -6,6 +6,7 @@ import { Button, IconButton, Pressable, ShellGlyph } from '@raylinea/ui';
 import { type ReactNode, type Ref, useRef, useState } from 'react';
 import { radioWalk } from '../hooks/radio-walk';
 import { footUndoOf, StudioFootUndo } from './StudioFootUndo';
+import { WiringNote } from './StudioWiringParts';
 
 /** What every part at the foot of the Wiring step reads. */
 export interface WiringFacts {
@@ -127,7 +128,7 @@ export interface WiringChoice<Key extends string> {
 
 /**
  * A question with a few ways out: the first one is picked, a press picks another, and the card's button says
- * and does the one picked.
+ * and does the one picked. With `atOnce` none is picked for the person, and a press on a way is the answer.
  */
 export function WiringChoices<Key extends string>({
   facts,
@@ -138,6 +139,7 @@ export function WiringChoices<Key extends string>({
   note = null,
   pending = false,
   now = null,
+  atOnce = false,
   onClose,
   onChoose,
 }: {
@@ -151,20 +153,24 @@ export function WiringChoices<Key extends string>({
   pending?: boolean;
   /** The one that is picked as the card opens; `null`: the first. */
   now?: Key | null;
+  atOnce?: boolean;
   onClose: () => void;
   onChoose: (key: Key) => void;
 }) {
   const row = useRef<HTMLDivElement>(null);
   const [asked, setAsked] = useState<Key | null>(now);
-  const picked = choices.find(({ key }) => key === asked) ?? choices[0];
-  if (picked === undefined) return null;
+  const [first] = choices;
+  if (first === undefined) return null;
+  const picked = choices.find(({ key }) => key === asked) ?? (atOnce ? null : first);
+  const press = (key: Key) => {
+    setAsked(key);
+    if (atOnce) onChoose(key);
+  };
   const walk = radioWalk(
     row,
-    choices.map(
-      ({ key }) =>
-        () =>
-          setAsked(key),
-    ),
+    choices.map(({ key }) => () => {
+      if (!atOnce) setAsked(key);
+    }),
   );
   return (
     <WiringCard
@@ -172,16 +178,17 @@ export function WiringChoices<Key extends string>({
       undo={false}
       foot={{
         hint,
-        act: (
-          <Button
-            variant="primary"
-            size="md"
-            loading={pending}
-            onClick={() => onChoose(picked.key)}
-          >
-            {picked.title}
-          </Button>
-        ),
+        act:
+          picked === null || atOnce ? null : (
+            <Button
+              variant="primary"
+              size="md"
+              loading={pending}
+              onClick={() => onChoose(picked.key)}
+            >
+              {picked.title}
+            </Button>
+          ),
       }}
     >
       <div
@@ -196,9 +203,10 @@ export function WiringChoices<Key extends string>({
             key={key}
             className="hg-wiring-choice"
             accessibilityRole="radio"
-            accessibilityState={{ checked: key === picked.key }}
-            focusGroup={{ tabbable: key === picked.key, onKey: walk(i) }}
-            onPress={() => setAsked(key)}
+            disabled={atOnce && pending}
+            accessibilityState={{ checked: key === picked?.key }}
+            focusGroup={{ tabbable: key === (picked ?? first).key, onKey: walk(i) }}
+            onPress={() => press(key)}
           >
             {art}
             <b>{name}</b>
@@ -208,5 +216,14 @@ export function WiringChoices<Key extends string>({
       </div>
       {note}
     </WiringCard>
+  );
+}
+
+/** A press or a question could not be worked out: nothing changed, and a tap asks again. */
+export function WiringFailed({ facts }: { facts: WiringFacts }) {
+  const { words, studio } = facts;
+  const { failed, failedWhy } = words.wiring.box.note;
+  return (
+    <WiringNote tone="amber" title={failed} line={failedWhy} onPress={studio.wiring.moves.retry} />
   );
 }

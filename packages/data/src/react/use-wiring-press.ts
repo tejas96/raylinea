@@ -2,31 +2,55 @@
 import {
   type CablePoint,
   cableHandSet,
+  type EarthPitStands,
   type GroundPoint,
+  type InHand,
   type PanelAt,
   panelKey,
   pitMoved,
   type RoofScene,
+  type ScreenPoint,
   type StudioDocument,
   type StudioWiring,
+  type Touched,
+  type WiringFoot,
 } from '@raylinea/domain';
-import { type EarthPitStands, type Touched, touchedBy } from '@raylinea/domain/studio-kernel';
+import { touchedBy } from '@raylinea/domain/studio-kernel';
 import { useRef } from 'react';
-import { panelNear } from './panel-hit';
 import type { PanelRowShown } from './panel-row-shown';
 import { useStableMoves } from './stable-moves';
-import { type CableDot, pointOf, pointsWith } from './wiring-dots';
-import type { WiringDrawn } from './wiring-drawn';
-import type { WiringFootShown, WiringMoves, WiringPressing } from './wiring-screen-view';
-import { type WiringPress, type WiringTouch, wiringTouchOf } from './wiring-touch';
+import { pointOf, pointsWith } from './wiring-dots';
+import type { CableDot, WiringDrawn } from './wiring-drawn';
+import { footOpens } from './wiring-foot-of';
+import { type WiringHeld as Held, paintHeld } from './wiring-held';
+import type { WiringMarkSaid } from './wiring-marks';
+import type {
+  WiringFootShown,
+  WiringMoves,
+  WiringPress,
+  WiringPressing,
+} from './wiring-screen-view';
+import { middleSeen, type WiringTouch, wiringTouchOf } from './wiring-touch';
 
-/** What a finger holds until it lets go. */
-interface Held {
-  readonly what: 'paint' | 'dot' | 'carry' | 'dig';
-  readonly dragTo: (press: WiringPress) => void;
-  readonly drop: (moved: boolean) => void;
-  readonly putBack: () => void;
+/** The part of the step a tap on a thing or a cable opens; `null` for a panel, which its string decides. */
+function footTapped(touch: WiringTouch, offered: boolean): WiringFoot | null {
+  switch (touch.of) {
+    case 'box':
+      return offered ? { kind: 'models', one: null } : { kind: 'box', box: touch.box };
+    case 'thing':
+      return { kind: 'move', thing: touch.thing };
+    case 'cable':
+      return { kind: 'cable', cable: touch.cable };
+    default:
+      return null;
+  }
 }
+
+/** The inverter a name is of; `null` for a name of several. */
+const boxNamed = ({ boxes }: Extract<WiringMarkSaid, { readonly of: 'box' }>): InHand | null => {
+  const [first, ...more] = boxes;
+  return first === undefined || more.length > 0 ? null : { of: 'box', box: first.id };
+};
 
 /** A tap opens the inverter, the board, the meter or the cable it meets. */
 function tapped(touch: WiringTouch | null, moves: WiringMoves): void {
@@ -66,31 +90,27 @@ export function useWiringPress(input: {
       const row = foot.place.strings.find(({ id }) => id === string?.id);
       if (row !== undefined && row.refused === null) moves.take(row.id);
       if (string === undefined && foot.place.fresh !== null) moves.makeHere();
-    } else if (string !== undefined) moves.openString(string.id);
+    } else if (string !== undefined) moves.openString(string.id, true);
     else moves.openFree();
   };
 
+  /** Whether a tap there would open something now. */
+  const opensAt = (touch: WiringTouch): boolean => {
+    const offered = drawn.look === 'offer';
+    const string = touch.of === 'panel' ? stringOf(touch.panel) : undefined;
+    if (touch.of === 'panel' && foot?.kind === 'place') return true;
+    const opened: WiringFoot | null =
+      touch.of !== 'panel'
+        ? footTapped(touch, offered)
+        : string === undefined
+          ? { kind: 'free' }
+          : { kind: 'string', string: string.id };
+    return opened !== null && footOpens(opened, { stands: !offered, editable: drawn.editable });
+  };
+
   const grabPanel = (first: PanelAt): Held => {
-    /** The panels of the string as the finger came down. */
-    const own = new Set(drawn.strings.find(({ picked }) => picked)?.panels.map(panelKey));
-    const panels = new Map([[panelKey(first), first]]);
-    /** They join it, or go off it; `null` until the finger reaches a second panel. */
-    let on = own.has(panelKey(first)) ? null : true;
-    if (on) moves.paint([first], true, false);
-    return {
-      what: 'paint',
-      dragTo: (press) => {
-        const panel = panelNear(rows, press.sight, [], press.flat);
-        if (panel === null || panels.has(panelKey(panel))) return;
-        // From a panel of its own the second panel says it: over a free one the string grows, back along
-        // itself it gets shorter.
-        on ??= !own.has(panelKey(panel));
-        panels.set(panelKey(panel), panel);
-        moves.paint([...panels.values()], on, false);
-      },
-      drop: () => moves.paint([...panels.values()], on ?? false, true),
-      putBack: () => moves.paint([], true, false),
-    };
+    const string = drawn.strings.find(({ picked }) => picked)?.panels ?? [];
+    return paintHeld(string, first, rows, moves);
   };
 
   const grabDot = (dot: CableDot): Held | null => {
@@ -138,12 +158,15 @@ export function useWiringPress(input: {
     };
   };
 
-  /** The thing in hand, where a press lies on it. */
-  const isCarried = (touch: WiringTouch | null): boolean =>
-    touch?.of === 'box'
-      ? drawn.boxes.some(({ id, picked }) => picked && id === touch.box)
-      : touch?.of === 'thing' &&
-        drawn.things.some(({ thing, picked }) => picked && thing.of === touch.thing.of);
+  /** Whether a thing is the one in hand. */
+  const isCarried = (thing: InHand): boolean =>
+    thing.of === 'box'
+      ? drawn.boxes.some(({ id, picked }) => picked && id === thing.box)
+      : drawn.things.some((each) => each.picked && each.thing === thing);
+  const touchCarried = (touch: WiringTouch | null): boolean => {
+    if (touch?.of === 'box') return isCarried({ of: 'box', box: touch.box });
+    return touch?.of === 'thing' && isCarried(touch.thing);
+  };
 
   const grabThing = (): Held => {
     let last: Touched | null = null;
@@ -162,9 +185,20 @@ export function useWiringPress(input: {
     };
   };
 
+  /** The middle of what the finger took; of a whole row that is its first one, which leads the others. */
+  const middleOf = (what: Held['what'], press: WiringPress): ScreenPoint | null => {
+    if (what === 'paint') return null;
+    const [first, second] = drawn.boxes.filter(({ picked }) => picked);
+    if (what === 'carry' && first !== undefined && second !== undefined) {
+      return middleSeen(press, first.pose);
+    }
+    const touch = touchOf(press);
+    return touch !== null && 'middle' in touch ? touch.middle : null;
+  };
+
   /** What a press takes in hand; `null` is the camera's. */
   const holdOf = (touch: WiringTouch | null): Held | null => {
-    if (drawn.hand === 'carry') return isCarried(touch) ? grabThing() : null;
+    if (drawn.hand === 'carry') return touchCarried(touch) ? grabThing() : null;
     switch (touch?.of) {
       case 'pit':
         return drawn.hand === 'dig' ? grabPit(touch.pit) : null;
@@ -179,9 +213,30 @@ export function useWiringPress(input: {
 
   /** A tap with a thing in hand puts it there; one on a blue place takes the studio's own. */
   const carryTo = (press: WiringPress, touch: WiringTouch | null) => {
+    const { tag } = press;
+    // A name is no place: a tap on another thing's takes that one in hand.
+    if (tag?.of === 'thing' || tag?.of === 'box') {
+      const thing = tag.of === 'thing' ? tag.thing : boxNamed(tag);
+      if (thing !== null && !isCarried(thing)) moves.openMove(thing);
+      return;
+    }
     const met = metBy(press);
     if (touch?.of === 'home') moves.putBack();
     else if (met !== null) moves.putAt(met);
+  };
+
+  /**
+   * What the finger holds; `null` once the part that let it take that is closed (Esc, an Undo): all is as it
+   * was before.
+   */
+  const inHand = (): Held | null => {
+    const hand = held.current;
+    if (hand === null) return null;
+    const open = hand.what === 'dot' ? drawn.dots.length > 0 : drawn.hand === hand.what;
+    if (open) return hand;
+    held.current = null;
+    hand.putBack();
+    return null;
   };
 
   return useStableMoves<WiringPressing>({
@@ -191,13 +246,12 @@ export function useWiringPress(input: {
       held.current = free ? null : holdOf(touchOf(press));
       if (held.current === null) return null;
       const { what } = held.current;
-      const touch = what === 'paint' ? null : touchOf(press);
-      const middle = touch !== null && 'middle' in touch ? touch.middle : press.at;
+      const middle = middleOf(what, press) ?? press.at;
       return { what, off: { x: middle.x - press.at.x, y: middle.y - press.at.y } };
     },
-    dragTo: (press) => held.current?.dragTo(press),
+    dragTo: (press) => inHand()?.dragTo(press),
     drop: (moved) => {
-      const hand = held.current;
+      const hand = inHand();
       held.current = null;
       hand?.drop(moved);
     },
@@ -219,7 +273,8 @@ export function useWiringPress(input: {
       const touch = touchOf(press);
       if (touch === null) return null;
       const holds = drawn.hand === 'carry' || touch.of === 'dot';
-      return holds || (touch.of === 'pit' && drawn.hand === 'dig') ? 'hold' : 'open';
+      if (holds || (touch.of === 'pit' && drawn.hand === 'dig')) return 'hold';
+      return opensAt(touch) ? 'open' : null;
     },
   });
 }

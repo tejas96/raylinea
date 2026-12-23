@@ -14,7 +14,6 @@ import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Pressable, ShellGlyph } from '@raylinea/ui';
 import {
   type RefObject,
-  useEffect,
   useImperativeHandle,
   useInsertionEffect,
   useLayoutEffect,
@@ -38,6 +37,8 @@ import { wiringMarkAct, wiringMarkGlyph, wiringMarkSay } from './wiring-marks-sa
 
 const NONE: readonly WiringMarkLaid[] = [];
 const NO_ROWS: readonly PanelRowShown[] = [];
+/** A finger that comes down this near to a tag means it. */
+const FINGER_PX = 8;
 /** A tag's height where the page sets none. */
 const TAG_PX = 28;
 
@@ -51,13 +52,16 @@ interface Seen {
 const NOTHING: Seen = { screen: null, size: { width: 0, height: 0 }, pose: null, stand: '' };
 
 /** A tag's circle with its string's number, or its glyph; its words beside it. */
-function Inside({ mark: { said }, text }: Pick<WiringMarkLaid, 'mark' | 'text'>) {
+function Inside({ mark: { said, tone }, text }: Pick<WiringMarkLaid, 'mark' | 'text'>) {
   const glyph = wiringMarkGlyph(said);
   return (
     <>
       {said.of === 'string' ? <span className="hg-wiring-tag-nth">{said.nth}</span> : null}
       {glyph === null ? null : <ShellGlyph name={glyph} size="sm" tone="current" />}
       {text}
+      {said.of === 'string' && tone === 'red' ? (
+        <ShellGlyph name="alert-triangle" size="sm" tone="current" />
+      ) : null}
     </>
   );
 }
@@ -129,9 +133,9 @@ export function StudioWiringMarks({
         node.style.transform = `translate(${now.x - from.x}px, ${now.y - from.y}px)`;
     }
   };
-  const latest = useRef({ lay, follow, moved: calm.moved });
+  const latest = useRef({ lay, follow, moved: calm.moved, laid });
   useInsertionEffect(() => {
-    latest.current = { lay, follow, moved: calm.moved };
+    latest.current = { lay, follow, moved: calm.moved, laid };
   });
   useImperativeHandle(
     handle,
@@ -155,12 +159,22 @@ export function StudioWiringMarks({
           ? null
           : { screen, left: box.left, top: box.top };
       },
+      tagAt: ({ x, y }, touch) => {
+        const by = touch ? FINGER_PX : 0;
+        const met = latest.current.laid.find(({ box, quiet }) => {
+          if (quiet) return false;
+          const beside = Math.max(box.x - x, x - box.x - box.w);
+          return beside <= by && Math.max(box.y - y, y - box.y - box.h) <= by;
+        });
+        return met?.mark.said ?? null;
+      },
     }),
     [],
   );
-  // Laid again for new marks, words or room, and once the view has stood still.
+  // Laid again for new marks, words or room, and once the view has stood still; before the picture is shown,
+  // so a mark goes with what a finger carries and each move is one picture.
   // biome-ignore lint/correctness/useExhaustiveDependencies: each of these lays the marks anew
-  useEffect(() => latest.current.lay(), [marks, text, kept, flat, calm.still]);
+  useLayoutEffect(() => latest.current.lay(), [marks, text, kept, flat, calm.still]);
   // A mark laid anew stands where it was laid: what the moving view wrote on it goes.
   // biome-ignore lint/correctness/useExhaustiveDependencies: only a new laying clears it
   useLayoutEffect(() => {
@@ -171,14 +185,14 @@ export function StudioWiringMarks({
     latest.current.follow();
   }, [laid]);
 
-  if (!drawn.here) return null;
+  if (!drawn.here && drawn.no === null) return null;
   // A thing in hand is carried by its tag too: the press goes on to the house.
   const holds = drawn.hand === 'carry' || drawn.hand === 'dig';
   return (
     <div ref={layer} className="hg-wiring-marks">
       {laid.map((one) => {
-        const { mark, box, text: said } = one;
-        const act = holds ? null : wiringMarkAct(mark.said, said, words.wiring, wiring.moves);
+        const { mark, box, quiet, text: said } = one;
+        const act = holds ? null : wiringMarkAct(mark, words.wiring, say, wiring.moves);
         const ends = mark.said.of === 'panel' && mark.said.end;
         return (
           <span
@@ -190,6 +204,7 @@ export function StudioWiringMarks({
             className="hg-wiring-mark"
             data-kind={kindOf(mark)}
             data-of={mark.said.of}
+            data-quiet={quiet}
             data-picked={mark.picked}
             data-end={ends}
             style={{

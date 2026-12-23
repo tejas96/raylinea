@@ -8,15 +8,26 @@ import { InverterArt, WiringNote, WiringRow } from './StudioWiringParts';
 import { inverterName } from './wiring-name';
 
 /** What a model would carry here, or why it is not for this roof. */
-function lineOf(row: ModelRow, facts: WiringFacts, all: number, one: boolean): TranslatedText {
+function lineOf(row: ModelRow, { facts, all, others: rest }: ListFacts): TranslatedText {
   const words = facts.words.wiring.models;
   if (!row.fits) return words.why(row.why);
-  const { count, panels, others, left, big, over } = row;
-  if (over) return words.over;
+  const { count, panels, others, left, load } = row;
+  if (load === 'over') return words.over;
   if (left > 0) return words.most(all - left, all);
-  if (big) return words.big;
-  if (one) return others === null ? words.onIt(panels[1]) : words.others(others, 2);
-  return count > 1 ? words.each(panels) : words.takesAll(panels[1]);
+  if (rest > 0) {
+    const own = words.onIt(panels[1]);
+    return others === null ? own : words.both(own, words.others(others, rest));
+  }
+  return words.sized(count > 1 ? words.each(panels) : words.takesAll(panels[1]), load);
+}
+
+/** What every row of the list is said by. */
+interface ListFacts {
+  readonly facts: WiringFacts;
+  /** The panels to carry. */
+  readonly all: number;
+  /** One of several changes, and so many others stand beside it; 0 where all change. */
+  readonly others: number;
 }
 
 /** The tick on the one that stands now. */
@@ -28,27 +39,19 @@ const InUse = ({ label }: { label: TranslatedText }) => (
 );
 
 /** Two of one brand and size are told apart by their model. */
-function saidOf(row: ModelRow, facts: WiringFacts, all: number, one: boolean): TranslatedText {
-  const line = lineOf(row, facts, all, one);
-  return row.twin ? facts.words.wiring.models.model(row.model, line) : line;
+function saidOf(row: ModelRow, list: ListFacts): TranslatedText {
+  const line = lineOf(row, list);
+  return row.twin ? list.facts.words.wiring.models.model(row.model, line) : line;
 }
 
-function ModelLine({
-  row,
-  facts,
-  all,
-  one,
-}: {
-  row: ModelRow;
-  facts: WiringFacts;
-  all: number;
-  one: boolean;
-}) {
-  const { studio, words, say } = facts;
+function ModelLine({ row, ...list }: ListFacts & { row: ModelRow }) {
+  const { studio, words, say } = list.facts;
   const said = words.wiring.models;
-  const count = row.fits && !one ? row.count : 1;
+  const count = row.fits && list.others === 0 ? row.count : 1;
   const end: ReactNode = row.inUse ? (
     <InUse label={said.inUse} />
+  ) : row.picked ? (
+    <InUse label={said.picked} />
   ) : row.stock === null ? null : (
     <span className="hg-wiring-tag hg-wiring-tag-quiet">{said.stock(row.stock)}</span>
   );
@@ -56,7 +59,7 @@ function ModelLine({
     <WiringRow
       lead={<InverterArt count={count} />}
       title={inverterName(row, words.wiring, say, count)}
-      line={saidOf(row, facts, all, one)}
+      line={saidOf(row, list)}
       end={end}
       off={!row.fits}
       onPress={row.fits ? () => studio.wiring.moves.model(row.key) : null}
@@ -72,6 +75,7 @@ export function StudioWiringModels({
   facts,
   models,
   nth,
+  others,
   failed,
   panels,
   onAdd,
@@ -79,6 +83,7 @@ export function StudioWiringModels({
   facts: WiringFacts;
   models: readonly ModelRow[] | null;
   nth: number | null;
+  others: number;
   failed: boolean;
   /** The panels to carry. */
   panels: number;
@@ -112,7 +117,7 @@ export function StudioWiringModels({
       {failed ? (
         <WiringNote tone="amber" title={said.failed} line={said.failedWhy} onPress={moves.retry} />
       ) : (
-        <ul className="hg-wiring-list" data-tall>
+        <ul className="hg-wiring-list">
           {models === null
             ? ['a', 'b', 'c'].map((bone) => (
                 <li key={bone} className="hg-wiring-row">
@@ -127,8 +132,7 @@ export function StudioWiringModels({
                 <ModelLine
                   key={`${row.key}:${row.fits ? row.count : 0}`}
                   {...{ row, facts }}
-                  all={panels}
-                  one={nth !== null}
+                  {...{ all: panels, others }}
                 />
               ))}
         </ul>

@@ -4,6 +4,7 @@ import {
   stringFixed,
   stringStepped,
   stringVoltsOf,
+  type WiringFoot,
   type WiringRules,
 } from '@raylinea/domain';
 import type { WiringWorks } from './use-wiring-works';
@@ -22,13 +23,26 @@ function cellsOf({ span, panels }: StringRead): readonly StringCell[] {
   });
 }
 
-/** Whether a panel went on a string or off one: another end or another input moves none. */
-const panelsMoved = (before: StudioWiring, now: StudioWiring): boolean => {
-  if (before.strings === now.strings) return false;
-  const runs = (wiring: StudioWiring) =>
-    JSON.stringify(wiring.strings.map((string) => [string.id, string.runs]));
-  return runs(before) !== runs(now);
-};
+/** Past this many, only the strings that gave or took a panel are shown. */
+const ALL_MOST = 12;
+
+/** The strings with their new counts once a panel moved: another end or another input moves none. */
+function allAfter(
+  before: StudioWiring | null,
+  { wiring, read }: WiringWorks,
+): StringCardView['all'] {
+  if (before === null || before.strings === wiring.strings) return null;
+  const had = new Map(before.strings.map(({ id, runs }) => [id, JSON.stringify(runs)]));
+  const moved = read.strings.filter(
+    ({ string }) => had.get(string.id) !== JSON.stringify(string.runs),
+  );
+  if (moved.length === 0 && had.size === read.strings.length) return null;
+  const shown = read.strings.length > ALL_MOST ? moved : read.strings;
+  return {
+    chips: shown.slice(0, ALL_MOST).map(chipOf),
+    more: Math.max(0, shown.length - ALL_MOST),
+  };
+}
 
 /** The current walks a string from its first panel to its last, and leaves at the plus end. */
 const endsOf = ({ string, panels }: StringRead) =>
@@ -37,12 +51,12 @@ const endsOf = ({ string, panels }: StringRead) =>
 /** The card of the string in hand; `null` where it is not there. */
 export function stringCardOf(
   works: WiringWorks,
-  id: string,
+  { string: id, met }: Extract<WiringFoot, { readonly kind: 'string' }>,
   rules: WiringRules,
   /** The wiring as the card opened: once a panel moved, every string shows, so a person sees what gave. */
   before: StudioWiring | null,
-  /** Opened from *Checks*: an engineer reads its ends too. */
-  checked: boolean,
+  /** What it was opened from. */
+  under: WiringFoot['kind'] | null,
 ): StringCardView | null {
   const { document, wiring, read } = works;
   const mine = read.strings.find(({ string }) => string.id === id);
@@ -50,7 +64,6 @@ export function stringCardOf(
   const step = (by: 1 | -1) =>
     stringStepped(document, wiring, mine.string.id, by, read.free, rules) !== null;
   const { box } = mine.string.to;
-  const spec = read.boxes.find((each) => each.box.id === box)?.spec;
   return {
     ...chipOf(mine),
     where: whereOf(read, mine),
@@ -58,15 +71,17 @@ export function stringCardOf(
     cells: cellsOf(mine),
     span: mine.span,
     volts: stringVoltsOf(mine),
-    startV: spec?.startV ?? null,
     twins: chipsOf(read, mine.twins),
     free: read.free.length,
-    all: before !== null && panelsMoved(before, wiring) ? read.strings.map(chipOf) : null,
+    only: read.strings.length === 1,
+    all: allAfter(before, works),
     fix:
       mine.faults.length > 0
-        ? (stringFixed(document, wiring, mine.string.id, rules)?.fix ?? null)
+        ? (stringFixed(document, wiring, mine.string.id, read.free, rules)?.fix ?? null)
         : null,
-    ends: checked ? endsOf(mine) : null,
+    // Opened from *Checks*: an engineer reads its ends too.
+    ends: under === 'checks' ? endsOf(mine) : null,
+    listed: met !== true && (under === 'checks' || under === 'strings'),
     ...{ less: step(-1), more: step(1) },
   };
 }

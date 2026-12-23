@@ -231,7 +231,7 @@ export type { OwnPictureMoves, OwnPictureView } from './use-own-picture-screen';
 export type { PassingMessage, PassingMessageView } from './use-passing-message';
 export { usePassingMessage } from './use-passing-message';
 export { useRepeatPress } from './use-press-timing';
-export type { RoofsOffSiteAsk } from './use-roofs-off-site';
+export type { RoofsOffSiteAsk, SiteSaveFailure } from './use-roofs-off-site';
 export { useSavedFlash } from './use-saved-flash';
 export type { SceneDetailView } from './use-scene-detail';
 export { useSceneDetail } from './use-scene-detail';
@@ -242,7 +242,6 @@ export type {
   SiteDetailsScreen,
   SiteDetailsShown,
   SitePlaceSearchState,
-  SiteSaveFailure,
 } from './use-site-details-screen';
 export { useSiteDetailsScreen } from './use-site-details-screen';
 export {
@@ -278,7 +277,7 @@ export {
   type WeatherValue,
   type WindShown,
 } from './weather-view';
-export type { CableDot } from './wiring-dots';
+export type * from './wiring-ask-shown';
 export type * from './wiring-drawn';
 export * from './wiring-look-at';
 export * from './wiring-marks';
@@ -287,5 +286,4 @@ export type * from './wiring-offer-shown';
 export type * from './wiring-parts-shown';
 export type * from './wiring-screen-view';
 export { stringWaysOf } from './wiring-string-ways';
-export type { WiringPress } from './wiring-touch';
 export * from './wiring-wall-runs';

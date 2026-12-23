@@ -1,6 +1,7 @@
 import type { StudioDocument } from './document';
 import type { GroundPoint } from './ground';
 import type { PanelKind, PanelRow } from './panels';
+import { between } from './roof-shape';
 import { type PanelAt, panelKey } from './wiring-runs';
 import { HAIR_M, SAME_WAY_DEG, turnBetween, type WiringSite, wayOfPanel } from './wiring-site';
 
@@ -66,9 +67,6 @@ export interface RoofPanelsAsk {
 }
 
 const NONE: ReadonlySet<string> = new Set();
-
-const gap = (a: GroundPoint, b: GroundPoint): number =>
-  Math.hypot(a.east - b.east, a.north - b.north);
 
 /** A tier of a row cut into lines: where the shade starts or ends, a new one. */
 function linesOfTier(
@@ -138,7 +136,7 @@ function mayJoin(a: LinesAlike, b: LinesAlike): boolean {
   if (Math.abs(a.tiltDeg - b.tiltDeg) > SAME_WAY_DEG) return false;
   if (turnBetween(a.wayDeg, b.wayDeg) > SAME_WAY_DEG) return false;
   const others = endSpots(b);
-  return endSpots(a).some((spot) => others.some((other) => gap(spot, other) <= REACH_M));
+  return endSpots(a).some((spot) => others.some((other) => between(spot, other) <= REACH_M));
 }
 
 /** With this many lines or fewer a walk is tried from every one of them, else from the first and the last. */
@@ -169,12 +167,18 @@ function endsOf(lines: readonly PanelLine[]): LineEnds {
 /** The line whose end is nearest to a point: its place in `rest`, and whether it is walked from its last panel. */
 function nearestLine(from: GroundPoint, rest: readonly number[], { east, north }: LineEnds) {
   let best = { at: 0, back: false, farM: Number.POSITIVE_INFINITY };
-  for (const [at, line] of rest.entries()) {
-    for (const back of [false, true]) {
-      const end = line * 2 + (back ? 1 : 0);
-      const farM = Math.hypot(from.east - (east[end] ?? 0), from.north - (north[end] ?? 0));
-      if (farM < best.farM - HAIR_M) best = { at, back, farM };
-    }
+  let least = Number.POSITIVE_INFINITY;
+  // Each line has two ends. Squares first: 2,000 rows ask this millions of times.
+  for (let k = 0; k < rest.length * 2; k++) {
+    const end = (rest[k >> 1] ?? 0) * 2 + (k & 1);
+    const by = from.east - (east[end] ?? 0);
+    const up = from.north - (north[end] ?? 0);
+    const square = by * by + up * up;
+    if (square >= least) continue;
+    const farM = Math.sqrt(square);
+    if (farM >= best.farM - HAIR_M) continue;
+    least = square;
+    best = { at: k >> 1, back: (k & 1) === 1, farM };
   }
   return best;
 }
@@ -292,7 +296,7 @@ export function stepsOfWalk(panels: readonly PlacedPanel[]) {
   for (const [i, panel] of panels.entries()) {
     const before = panels[i - 1];
     if (before === undefined) continue;
-    const stepM = gap(before.spot, panel.spot);
+    const stepM = between(before.spot, panel.spot);
     longestM = Math.max(longestM, stepM);
     if (before.row !== panel.row) leadM += stepM;
   }

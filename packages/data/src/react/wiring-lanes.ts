@@ -1,4 +1,10 @@
-import type { BoxId, CableWay, ModelPoint, WiringCables } from '@raylinea/domain';
+import {
+  type BoxId,
+  type CableWay,
+  laneApartM,
+  type ModelPoint,
+  type WiringCables,
+} from '@raylinea/domain';
 
 /**
  * Cables that go to one inverter share the studio's path (`T-M05-006`, board `A4`). On a wall they hang side
@@ -6,7 +12,6 @@ import type { BoxId, CableWay, ModelPoint, WiringCables } from '@raylinea/domain
  * metres that are counted stay the path's own.
  */
 
-const LANE = { apartM: 0.045, allM: 0.36 } as const;
 /** A way that turns back this sharply keeps each lane where it was: else they would cross like a knot. */
 const TURN_BACK = -0.5;
 
@@ -28,7 +33,7 @@ export function lanesOf({ strings, grid }: Pick<WiringCables, 'strings' | 'grid'
   }
   const lanes = new Map<CableWay, number>();
   for (const ways of byBox.values()) {
-    const apartM = Math.min(LANE.apartM, LANE.allM / Math.max(1, ways.length - 1));
+    const apartM = laneApartM(ways.length);
     for (const [i, { way, sign }] of ways.entries()) {
       lanes.set(way, sign * (i - (ways.length - 1) / 2) * apartM);
     }
@@ -39,17 +44,32 @@ export function lanesOf({ strings, grid }: Pick<WiringCables, 'strings' | 'grid'
 const along = (a: ModelPoint, b: ModelPoint): number =>
   a.east * b.east + a.north * b.north + a.up * b.up;
 
+/** Square to both, one metre long; `null` where they lie closer to one line than `leastSin`. */
+function squareTo(a: ModelPoint, b: ModelPoint, leastSin = 1e-6): ModelPoint | null {
+  const east = a.north * b.up - a.up * b.north;
+  const north = a.up * b.east - a.east * b.up;
+  const up = a.east * b.north - a.north * b.east;
+  const long = Math.hypot(east, north, up);
+  return long < leastSin ? null : { east: east / long, north: north / long, up: up / long };
+}
+
 /** Across a piece, on its own surface: right around a corner and over an edge it stays the same side. */
-function acrossPiece(from: ModelPoint, to: ModelPoint, flat: ModelPoint): ModelPoint | null {
-  const go = { east: to.east - from.east, north: to.north - from.north, up: to.up - from.up };
-  const side = {
-    east: flat.north * go.up - flat.up * go.north,
-    north: flat.up * go.east - flat.east * go.up,
-    up: flat.east * go.north - flat.north * go.east,
-  };
-  const long = Math.hypot(side.east, side.north, side.up);
-  if (long < 1e-6) return null;
-  return { east: side.east / long, north: side.north / long, up: side.up / long };
+const acrossPiece = (from: ModelPoint, to: ModelPoint, flat: ModelPoint): ModelPoint | null =>
+  squareTo(flat, {
+    east: to.east - from.east,
+    north: to.north - from.north,
+    up: to.up - from.up,
+  });
+
+/** Two surfaces this far off one level meet in an edge: the sine of about 6°. */
+const EDGE_SIN = 0.1;
+
+/** A corner where a way leaves one surface for another stays on their edge: beside it a lane is in the wall. */
+function onEdge(corner: ModelPoint, before: ModelPoint, after: ModelPoint): ModelPoint {
+  const edge = squareTo(before, after, EDGE_SIN);
+  if (edge === null) return corner;
+  const far = along(corner, edge);
+  return { east: edge.east * far, north: edge.north * far, up: edge.up * far };
 }
 
 /** Where two lanes meet at a corner. */
@@ -62,8 +82,12 @@ function cornerOf(before: ModelPoint, after: ModelPoint): ModelPoint {
   };
 }
 
-/** A way's points in its lane, `acrossM` from the path. */
-export function pointsInLane({ from, pieces }: CableWay, acrossM: number): readonly ModelPoint[] {
+/** A way's points in its lane, `acrossM` from the path; `joins`: at its end it is back on the path itself. */
+export function pointsInLane(
+  { from, pieces }: CableWay,
+  acrossM: number,
+  joins = false,
+): readonly ModelPoint[] {
   const points = [from, ...pieces.map(({ to }) => to)];
   if (acrossM === 0) return points;
   // A piece that stands straight out of its surface has no side of its own: it goes on as the one before.
@@ -78,9 +102,15 @@ export function pointsInLane({ from, pieces }: CableWay, acrossM: number): reado
   });
   const first = sides.find((side) => side !== null);
   if (first === undefined) return points;
+  const end = points.length - 1;
   return points.map((at, i) => {
+    if (joins && i === end) return at;
     const before = sides[i - 1] ?? sides[i] ?? first;
-    const side = cornerOf(before, sides[i] ?? before);
+    const flat = pieces[i - 1]?.flat ?? pieces[i]?.flat;
+    // The last piece of one that joins lies on the path: only the piece before it is still in its lane.
+    const after = joins && i === end - 1 ? null : sides[i];
+    const corner = cornerOf(before, after ?? before);
+    const side = flat === undefined ? corner : onEdge(corner, flat, pieces[i]?.flat ?? flat);
     return {
       east: at.east + side.east * acrossM,
       north: at.north + side.north * acrossM,

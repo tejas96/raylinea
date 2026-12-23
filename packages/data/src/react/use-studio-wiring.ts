@@ -27,21 +27,22 @@ import { useWiringDrawn } from './use-wiring-drawn';
 import { useWiringFacts, type WiringFacts } from './use-wiring-facts';
 import { useWiringFoot } from './use-wiring-foot';
 import { useWiringMove } from './use-wiring-move';
+import { useWiringNews } from './use-wiring-news';
 import { offeredWiring, useWiringOffer, type WiringOfferRead } from './use-wiring-offer';
 import { useWiringPress } from './use-wiring-press';
-import { useWiringShare } from './use-wiring-share';
+import { useWiringShare, type WiringShare } from './use-wiring-share';
 import { useWiringWorks, type WiringWorks } from './use-wiring-works';
 import { handStrings } from './wiring-bar-view';
 import type { WiringDrawn } from './wiring-drawn';
 import { wiringFootOf } from './wiring-foot-of';
 import type { WiringLegs } from './wiring-legs';
-import { wiringMoveActs } from './wiring-move-acts';
+import { savedOf, wiringMoveActs } from './wiring-move-acts';
 import type { WiringActs } from './wiring-now';
-import { offerViewOf } from './wiring-offer-view';
+import { offerFootOf } from './wiring-offer-foot';
 import { wiringOpenActs } from './wiring-open-acts';
 import { AIR_START } from './wiring-parts';
 import { backOf, inHandOf, panelsIn, restOf } from './wiring-rest-of';
-import type { WiringFootShown, WiringMoves, WiringScreen } from './wiring-screen-view';
+import type { WiringMoves, WiringScreen } from './wiring-screen-view';
 import { wiringStepActs } from './wiring-step-acts';
 import { freeActs, wiringStringActs } from './wiring-string-acts';
 import { wiringThingActs } from './wiring-thing-acts';
@@ -69,7 +70,8 @@ export interface WiringInput {
   readonly legs: WiringLegs | null;
   /** The rows of panels as the scene draws them: a finger finds a panel on them. */
   readonly rows: readonly PanelRowShown[];
-  readonly toPanels: () => void;
+  /** The steps where a person makes what the wiring misses. */
+  readonly leads: Pick<WiringMoves, 'toRoof' | 'toPanels'>;
   /** Another step sent a person here to move an inverter: *Done* leads back to it. */
   readonly leadsBack: boolean;
   readonly comeBack: () => void;
@@ -77,20 +79,6 @@ export interface WiringInput {
 
 /** The steps that show the inverters where they stand: they cast their shade, and a row or a thing may meet one. */
 const BOXES_SHOW: ReadonlySet<StepsInHand['step']> = new Set(['objects', 'panels', 'structure']);
-
-/** The offer, or the meter's question before the first one: the one part that stands there by itself. */
-function offerFootOf(
-  offering: boolean,
-  supply: { readonly pending: boolean; readonly failed: boolean },
-  from: Parameters<typeof offerViewOf>[0],
-): WiringFootShown | null {
-  if (!offering) return null;
-  const asksMeter = from.phases === null && !from.state.phaseLater && !from.over;
-  const { pending, failed } = supply;
-  return asksMeter
-    ? { kind: 'meter', pending, failed }
-    : { kind: 'offer', offer: offerViewOf(from) };
-}
 
 /** Into the step, and with a thing in hand, the view is 3D: a wall has no width from above. */
 function useWiringIn3d(
@@ -119,13 +107,11 @@ function footOf(
 const airNowOf = ({ air }: WiringFacts, state: WiringStepState) =>
   air.kind === 'known' ? air.air : (state.air ?? AIR_START);
 
-/** A thing at its new place saved; of an offer only the meter moves, and the offer is laid anew from there. */
-const savedOf =
-  (offering: boolean, { commit, dispatch }: WiringActs) =>
-  (wiring: StudioWiring): void => {
-    if (!offering) commit((now) => ({ ...now, wiring }));
-    else if (wiring.meter !== undefined) dispatch({ type: 'meter', place: wiring.meter });
-  };
+/** What the last press for a new share came to, where it changed nothing. */
+const notSharedOf = ({ last }: WiringShare): WiringScreen['notShared'] => {
+  if (last === null || last === 'failed') return last;
+  return last.answer.ok ? null : 'refused';
+};
 
 /** The wiring on the screen: what a finger still changes, the offer looked at, or the design's own. */
 function useWiringShown(input: {
@@ -142,21 +128,29 @@ function useWiringShown(input: {
   const settled = offering ? offeredWiring(offer) : (document?.wiring ?? null);
   const works = useWiringWorks({
     document: offering ? (facts.fewer ?? document) : document,
-    wiring: held ?? settled,
-    ...{ ground, legs, on: facts.on, supply: facts.supply, rules: facts.rules, tries: state.tries },
+    ...{ wiring: settled, held },
+    ...{ ground, legs, on: facts.on, supply: facts.supply, shades: facts.shades },
+    ...{ rules: facts.rules, tries: state.tries },
   });
   return { settled, works };
 }
 
 /** What of the wiring the step in hand shows. */
-function shownIn({ steps, document, editable: may, lidarOn }: WiringInput, state: WiringStepState) {
+function shownIn(
+  { steps, document, editable: may, lidarOn }: WiringInput,
+  state: WiringStepState,
+  /** Panels laid anew left no string of the one that stands: it is offered as the first one was. */
+  bare: boolean,
+) {
   const here = steps.step === 'wiring';
   const editable = may && !lidarOn;
   const wired = document?.wiring !== undefined;
-  /** There is something to see here: the step is in hand, and there are panels to wire. */
-  const inHere = here && !lidarOn && (document?.panels?.rows.length ?? 0) > 0;
-  const offering = inHere && editable && (state.renewing || (!wired && !state.declined));
-  return { here, editable, wired, plain: wired && BOXES_SHOW.has(steps.step), inHere, offering };
+  /** The step is in hand, and there are panels to wire: with none its parts open nothing. */
+  const wires = here && (document?.panels?.rows.length ?? 0) > 0;
+  const inHere = wires && !lidarOn;
+  const offering = inHere && editable && (state.renewing || ((!wired || bare) && !state.declined));
+  const plain = wired && BOXES_SHOW.has(steps.step);
+  return { here, editable, wired, plain, wires, inHere, offering };
 }
 
 /**
@@ -171,7 +165,11 @@ export function useStudioWiring(input: WiringInput): {
   const { designId, opened, document, latest, scene, pin, ground, legs, formats } = input;
   const [state, dispatch] = useReducer(wiringStepAfter, WIRING_STEP_START);
   const [held, setHeld] = useState<StudioWiring | null>(null);
-  const { here, editable, wired, plain, inHere, offering } = shownIn(input, state);
+  const { changed, bare, seen } = useWiringChanged(
+    input.steps.step === 'wiring',
+    document?.wiring ?? null,
+  );
+  const { here, editable, wired, plain, wires, inHere, offering } = shownIn(input, state, bare);
   const facts = useWiringFacts({
     ...{ designId, formats, opened, document, scene, pin, here, offering, ground, state, plain },
   });
@@ -183,23 +181,35 @@ export function useStudioWiring(input: WiringInput): {
   const foot = inHere ? footOf(state, offering, document?.wiring ?? null, editable) : null;
   const inHand = inHandOf(foot);
   const commit = panelsCommitOf(input, 'wiring');
-  const share = useWiringShare({ ground, on: facts.on, document, models, commit });
+  const share = useWiringShare({
+    ...{ ground, on: facts.shareOn, latest, wiring: document?.wiring, models, commit },
+  });
   const move = useWiringMove({
     ...{ thing: inHand.thing, works, wiring: settled, surfaces: facts.surfaces, ground },
-    ...{ on: facts.on, tries: state.tries },
+    ...{ on: facts.on, tries: state.tries, offering },
   });
-  const supply = useSupplySave(designId, opened);
-  const { changed, seen } = useWiringChanged(here, document?.wiring ?? null);
+  const supply = useSupplySave(designId, opened, () => dispatch({ type: 'supply_told' }));
+  const news = useWiringNews({
+    ...{ here, editable, wiring: document?.wiring ?? null, air: facts.airOurs, models, commit },
+  });
   const over = useWiringFoot({
-    ...{ foot, works, facts, ground, state, share, move, supply, stands: !offering },
-    ...{ units: input.units, editable },
+    ...{ foot, works, facts, ground, legs, state, share, move, supply, stands: !offering },
+    ...{ units: input.units, editable, dragged: held !== null },
   });
   useWiringIn3d(input, here, inHand.thing !== null);
   const atFoot =
     over ??
     offerFootOf(offering, supply, {
-      ...{ state, over: wired, air: facts.air, models, modelsFailed: facts.modelsFailed },
+      ...{
+        state,
+        over: wired,
+        bare,
+        air: facts.air,
+        models,
+        modelsFailed: facts.modelsAgain !== null,
+      },
       ...{ offer, works, phases: facts.supply.phases },
+      onePhaseMostKw: rules?.facts.supply.onePhaseUnderKw ?? null,
       panels: panelsIn(facts.fewer ?? document),
       off: facts.fewer === null ? 0 : panelsIn(document) - panelsIn(facts.fewer),
     });
@@ -211,31 +221,48 @@ export function useStudioWiring(input: WiringInput): {
   };
   const own = freeActs(acts, works?.read.free ?? [], facts.groundUnder);
   const { freeShare, ...steps } = wiringStepActs({
-    ...{ acts, document, fewer: facts.fewer, offering, share, supply, foot: atFoot, letGo },
+    ...{ acts, document, fewer: facts.fewer, offering, share, supply },
+    ...{ foot: atFoot, top: foot, letGo },
     laid: offer.coming ? null : offeredWiring(offer),
     hand: handStrings(document?.wiring ?? null),
-    weatherAgain: facts.weatherAgain,
+    ...{ weatherAgain: facts.weatherAgain, modelsAgain: facts.modelsAgain },
   });
   const rest = () => {
     letGo();
+    for (const each of [share, supply]) each.forget();
     dispatch({ type: 'rest' });
     if (input.leadsBack) input.comeBack();
   };
+  const { string, place } = inHand;
+  const strings = wiringStringActs({ ...acts, inHand: string, place, hold: setHeld });
   const moves = useStableMoves<WiringMoves>({
     ...steps,
-    ...wiringOpenActs({ works, offering, foot, last: state.last, dispatch }),
-    ...wiringStringActs({ ...acts, inHand: inHand.string, place: inHand.place, hold: setHeld }),
+    ...wiringOpenActs({
+      ...{ works, offering, editable, foot, last: state.last, dispatch },
+      take: strings.take,
+      listed: state.feet.some(({ kind }) => kind === 'strings' || kind === 'checks'),
+    }),
+    ...strings,
     ...wiringThingActs({
       ...{ ...acts, cable: inHand.cable, number: inHand.number, air: facts.airOurs },
       airNow: airNowOf(facts, state),
     }),
     ...wiringMoveActs({
       ...{ thing: inHand.thing, works, surfaces: facts.surfaces, under: move.under, held },
-      ...{ letGo: move.letGo, homes: move.homes, hold: setHeld },
-      save: savedOf(offering, acts),
+      ...{
+        letGo: move.letGo,
+        stood: move.stood,
+        homeOf: move.homeOf,
+        homes: move.homes,
+        hold: setHeld,
+      },
+      opened: move.opened,
+      layAnew: move.anew ? () => dispatch({ type: 'meter', place: null }) : null,
+      save: savedOf(offering, works?.wiring ?? null, acts),
+      now: () => (offering ? undefined : acts.latest.current?.present.wiring),
     }),
     freePut: (how) => (how === 'more' || how === 'bigger' ? freeShare(how) : own[how]()),
-    ...{ toPanels: input.toPanels, seen, rest },
+    ...{ ...input.leads, seen, useNews: news.use, passNews: news.pass, rest },
     back: () => {
       const way = backOf(state, foot, input.leadsBack);
       if (way === 'offer') dispatch({ type: 'offer_closed' });
@@ -245,27 +272,26 @@ export function useStudioWiring(input: WiringInput): {
     },
   });
   const drawn = useWiringDrawn({
-    ...{ here, offering, works, foot, surfaces: facts.surfaces, move, editable, document },
+    shades: facts.shades,
+    ...{ here: wires, offering, works, foot, surfaces: facts.surfaces },
+    ...{ move, editable, document },
     ...{ fewer: facts.fewer, pits: rules.facts.earth.pits },
+    tooFew: offering && offer.offered?.none?.why === 'too_few',
   });
   const press = useWiringPress({
     ...{ rows: input.rows, drawn, foot: atFoot, moves, document, scene, hold: setHeld },
   });
   const screen = useSameFields<WiringScreen>({
-    ...{
-      here,
-      editable,
-      panels: panelsIn(document),
-      foot: atFoot,
-      footOpen: atFoot !== null,
-      moves,
-      press,
-    },
+    ...{ here, editable, panels: panelsIn(document), foot: atFoot },
+    ...{ footOpen: atFoot !== null, moves, press },
     ...restOf(
-      { here, wired, offering, editable, works, panels: panelsIn(document), changed },
+      {
+        ...{ here, wired, offering, editable, works, panels: panelsIn(document) },
+        ...{ changed, news: news.news },
+      },
       atFoot,
     ),
-    leadsBack: input.leadsBack,
+    ...{ leadsBack: input.leadsBack, notShared: notSharedOf(share) },
   });
   return useMemo(() => ({ screen, drawn }), [screen, drawn]);
 }

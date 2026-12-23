@@ -1,15 +1,26 @@
 import {
+  type BoxId,
   type MeasurementSystem,
+  type ModelLine,
   type StudioWiring,
   type WiringFoot,
   wiringChecksOf,
 } from '@raylinea/domain';
-import type { ModelLine, WiringCounted } from '@raylinea/domain/studio-kernel';
+import type { WiringCounted } from '@raylinea/domain/studio-kernel';
+import type { SupplySaving } from './use-supply-save';
 import type { WiringFacts } from './use-wiring-facts';
+import type { JoinedRead } from './use-wiring-joined';
 import type { useWiringMove } from './use-wiring-move';
 import type { WiringShare } from './use-wiring-share';
 import type { WiringWorks } from './use-wiring-works';
-import { biggerOf, freeViewOf, loadViewOf, phasesViewOf, removeViewOf } from './wiring-ask-views';
+import {
+  biggerOf,
+  freeViewOf,
+  loadViewOf,
+  phasesViewOf,
+  removeViewOf,
+  shadeViewOf,
+} from './wiring-ask-views';
 import { chipsOf, handStrings } from './wiring-bar-view';
 import { boxCardOf, boxesViewOf, placeViewOf } from './wiring-box-view';
 import { cableCardOf } from './wiring-cable-view';
@@ -17,7 +28,7 @@ import { faultsShown } from './wiring-fault-shown';
 import { footOpens } from './wiring-foot-of';
 import { moveViewOf } from './wiring-move-view';
 import { numberViewOf } from './wiring-number-view';
-import { modelRowsOf } from './wiring-offer-view';
+import { type ModelsInUse, modelRowsOf } from './wiring-offer-view';
 import { footOfCheck, footOfFault, footOfOffered } from './wiring-open-acts';
 import type { CheckRow, WiringFootShown } from './wiring-screen-view';
 import { stringCardOf, stringRowsOf } from './wiring-string-view';
@@ -32,18 +43,26 @@ export interface PartsFrom {
   readonly share: WiringShare;
   readonly move: ReturnType<typeof useWiringMove>;
   /** The meter or the bill is being saved with the site. */
-  readonly supply: { readonly pending: boolean; readonly failed: boolean };
+  readonly supply: SupplySaving;
   /** What the catalog's inverters are on this roof, while a part that needs them stands. */
   readonly choices: readonly ModelLine[] | null;
   readonly choicesFailed: boolean;
   /** The roof shared anew, as the part at the foot asks it. */
-  readonly shared: { readonly counted: WiringCounted | null; readonly working: boolean };
+  readonly shared: {
+    readonly counted: WiringCounted | null;
+    readonly working: boolean;
+    readonly failed: boolean;
+  };
+  /** The string that could take the panels on none, while their card stands. */
+  readonly joined: JoinedRead | null;
   readonly units: MeasurementSystem;
   readonly editable: boolean;
   /** The wiring that stands is on the screen, and not an offer. */
   readonly stands: boolean;
-  /** The wiring as the string's card opened: once another one stands, every string shows. */
+  /** The wiring as the string's card or *Move* opened: once another one stands, what went shows. */
   readonly before: StudioWiring | null;
+  /** A finger holds something of the wiring: what stands on the screen is not saved yet. */
+  readonly dragged: boolean;
   /** What the part on top was opened from; `null`: from the house or the bar. */
   readonly under: WiringFoot['kind'] | null;
 }
@@ -55,14 +74,15 @@ type PartOf = {
   ) => WiringFootShown | null;
 };
 
-const biggest = ({ choices, facts }: PartsFrom) => biggerOf(choices, facts.models ?? []);
+const biggest = ({ works, choices, facts }: PartsFrom) =>
+  biggerOf(choices, facts.models ?? [], works);
 
 /** Every fault with where a press on it leads, for this person now. */
 function faultRowsOf({ works, stands, editable }: PartsFrom) {
   const leads = stands ? footOfFault : footOfOffered;
   const faults = faultsShown(works).map((shown) => ({
     ...shown,
-    leads: editable && leads(shown.fault, works) !== null,
+    leads: editable && leads(shown, works) !== null,
   }));
   return { faults, count: works.wiring.boxes.length };
 }
@@ -70,19 +90,25 @@ function faultRowsOf({ works, stands, editable }: PartsFrom) {
 /** Each part of the step, by its kind: `null` where there is nothing left for it to say. */
 const PARTS: PartOf = {
   string: (foot, { works, facts, before, under }) => {
-    const string = stringCardOf(works, foot.string, facts.rules, before, under === 'checks');
+    const string = stringCardOf(works, foot, facts.rules, before, under);
     return string === null ? null : { kind: 'string', string };
+  },
+  shade: (foot, { works, facts, shared }) => {
+    const shade = shadeViewOf(works, foot.string, facts.shades, shared, facts.rules);
+    return shade === null ? null : { kind: 'shade', shade };
   },
   strings: (_foot, { works }) => ({
     ...{ kind: 'strings', strings: stringRowsOf(works), free: works.read.free.length },
   }),
   box: (foot, { works, facts }) => {
-    const box = boxCardOf(works, foot.box, facts.rules);
+    const box = boxCardOf(works, foot.box, facts);
     return box === null ? null : { kind: 'box', box };
   },
-  boxes: (_foot, { works, facts, shared, share }) => {
-    const counted = { now: shared.counted, last: share.last, working: share.working };
-    return { kind: 'boxes', boxes: boxesViewOf(works, facts.rules, counted, facts.models ?? []) };
+  boxes: ({ near = null }, { works, facts, shared, share }) => {
+    const { last, working, aim } = share;
+    const counted = { now: shared.counted, last, working, aim };
+    const boxes = boxesViewOf(works, facts.rules, counted, facts.models ?? []);
+    return { kind: 'boxes', boxes, near };
   },
   remove: (foot, from) => {
     const remove = removeViewOf(from.works, foot.box, from.shared, biggest(from));
@@ -96,68 +122,105 @@ const PARTS: PartOf = {
     const cable = cableCardOf(works, foot.cable, facts.rules);
     return cable === null ? null : { kind: 'cable', cable };
   },
-  move: (foot, { works, move }) => ({ kind: 'move', move: moveViewOf(works, foot.thing, move) }),
+  move: (foot, { works, move, before, dragged }) => ({
+    ...{ kind: 'move', move: { ...moveViewOf(works, foot.thing, move, before), dragged } },
+  }),
   free: (_foot, from) =>
     from.works.read.free.length === 0
       ? null
       : {
           kind: 'free',
-          free: freeViewOf(from.works, from.facts.rules, from.shared, biggest(from)),
+          free: freeViewOf(from.works, from.joined, from.shared, biggest(from)),
         },
   faults: (_foot, from) =>
     from.works.faults.length === 0 ? null : { kind: 'faults', ...faultRowsOf(from) },
   checks: (_foot, from) => {
     const { works, facts } = from;
-    const { document, wiring, read, worked } = works;
-    const { saltKm, rules } = facts;
+    const { document, wiring, read, worked, cables } = works;
+    const { saltKm, supply, rules } = facts;
     const { editable, stands } = from;
-    const checks = wiringChecksOf({ document, wiring, read, worked, saltKm, rules }).map(
-      (check): CheckRow => {
-        const leads = footOfCheck(check, works);
-        return { check, leads: leads !== null && footOpens(leads, { stands, editable }) };
-      },
-    );
+    const checks = wiringChecksOf({
+      ...{ document, wiring, read, worked, cables, saltKm, supply, rules },
+    }).map((check): CheckRow => {
+      const leads = footOfCheck(check, works);
+      return { check, leads: leads !== null && footOpens(leads, { stands, editable }) };
+    });
     return { kind: 'checks', checks, ...faultRowsOf(from) };
   },
   diesel: (_foot, { works }) => ({ kind: 'diesel', has: works.wiring.diesel ?? null }),
   earth: (_foot, { facts }) => ({ kind: 'earth', pits: facts.rules.facts.earth.pits }),
+  meter: (_foot, { facts, supply }) => ({
+    ...{ kind: 'meter', now: facts.supply.phases, inOffer: false, ...supply },
+  }),
   phases: (_foot, { works, facts, supply }) => {
-    const phases = phasesViewOf(works, facts.rules);
-    return phases === null ? null : { kind: 'phases', phases, ...supply };
+    const phases = phasesViewOf(works, facts);
+    return phases === null ? null : { kind: 'phases', phases, ...supply, inOffer: false };
   },
   load: (_foot, { works, facts, supply }) => {
-    const load = loadViewOf(works, facts.supply, facts.rules);
+    const load = loadViewOf(works, facts);
     return load === null ? null : { kind: 'load', load, ...supply };
   },
-  renew: (_foot, { works }) => {
+  renew: ({ then }, { works }) => {
     const hand = new Set(handStrings(works.wiring));
     const nths = works.read.strings.flatMap((each) => (hand.has(each.string.id) ? [each.nth] : []));
-    return { kind: 'renew', strings: chipsOf(works.read, nths) };
+    return { kind: 'renew', strings: chipsOf(works.read, nths), stay: then.to !== 'fewer' };
   },
 };
+
+const spanOf = (panels: readonly number[]): readonly [number, number] => [
+  Math.min(...panels),
+  Math.max(...panels),
+];
+
+/** The models the list has first: of one inverter its own, else those of all. */
+function modelsInUse(works: WiringWorks | null, one: number | null, stands: boolean): ModelsInUse {
+  const boxes = works?.read.boxes ?? [];
+  const mine = boxes.filter((_, at) => one === null || at === one);
+  const rest = boxes.filter((load) => !mine.includes(load)).map(({ panels }) => panels);
+  const others = rest.length === 0 ? null : spanOf(rest);
+  const items = new Set(mine.flatMap(({ model }) => model.item ?? []));
+  // Of two sizes each row says what its own inverters carry.
+  return new Map(
+    [...items].map((item) => {
+      const its = mine.flatMap(({ model, panels }) => (model.item === item ? [panels] : []));
+      return [item, stands ? { count: its.length, panels: spanOf(its), others } : null];
+    }),
+  );
+}
+
+/** The list of models: for one of several inverters, or for all of them. */
+function modelsPartOf(
+  one: BoxId | null,
+  from: Omit<PartsFrom, 'works'> & { readonly works: WiringWorks | null },
+): WiringFootShown {
+  const boxes = from.works?.wiring.boxes ?? [];
+  const at = boxes.findIndex(({ id }) => id === one);
+  const { choices, facts } = from;
+  const used = modelsInUse(from.works, at < 0 ? null : at, from.stands);
+  return {
+    kind: 'models',
+    models: choices === null ? null : modelRowsOf(choices, facts.models ?? [], used),
+    nth: at < 0 ? null : at + 1,
+    others: at < 0 ? 0 : boxes.length - 1,
+    failed: from.choicesFailed,
+  };
+}
 
 /** The part of the step at the foot, as the page shows it; `null` where its thing is gone. */
 export function wiringPartOf(
   foot: WiringFoot,
   from: Omit<PartsFrom, 'works'> & { readonly works: WiringWorks | null },
 ): WiringFootShown | null {
-  const { works, facts, choices } = from;
+  const { works, facts } = from;
   if (foot.kind === 'number') {
     const now = facts.air.kind === 'known' ? facts.air.air : null;
     const air = { now, ours: facts.airOurs };
-    const number = numberViewOf(foot.number, works, air, AIR_START, from.units);
+    const number = numberViewOf(foot.number, {
+      ...{ works, air, start: AIR_START, units: from.units, rules: facts.rules },
+    });
     return number === null ? null : { kind: 'number', number };
   }
-  if (foot.kind === 'models') {
-    const used = new Set(works?.wiring.models.flatMap(({ item }) => item ?? []));
-    const at = works?.wiring.boxes.findIndex(({ id }) => id === foot.one) ?? -1;
-    return {
-      kind: 'models',
-      models: choices === null ? null : modelRowsOf(choices, facts.models ?? [], used),
-      nth: at < 0 ? null : at + 1,
-      failed: from.choicesFailed,
-    };
-  }
+  if (foot.kind === 'models') return modelsPartOf(foot.one, from);
   if (works === null) return null;
   // One function a kind: the kind of the part picks the one that takes it.
   const part = PARTS[foot.kind] as

@@ -4,12 +4,14 @@
  */
 
 export * from './cables';
+export { joinedByLeads } from './own-leads';
 export * from './row-pieces';
 export * from './wiring';
 export * from './wiring-air';
 export { cableEndsOf, cableServes } from './wiring-bends';
 export * from './wiring-boards';
 export * from './wiring-cable-size';
+export * from './wiring-check-kinds';
 export * from './wiring-checks';
 export * from './wiring-fault-kinds';
 export * from './wiring-faults';
@@ -21,14 +23,18 @@ export * from './wiring-hand-inputs';
 export { panelsMoved, stringStepped } from './wiring-hand-step';
 export * from './wiring-hand-things';
 export * from './wiring-ids';
+export { laneApartM } from './wiring-lanes';
 export * from './wiring-lengths';
 export * from './wiring-lost';
+export * from './wiring-news';
 export * from './wiring-place-read';
 export { wiringToCentimetre } from './wiring-places';
 export * from './wiring-protect';
 export * from './wiring-reads';
-export { wiringRecut } from './wiring-recut';
+export { wiringRecut } from './wiring-rejoin';
 export * from './wiring-runs';
+export { ownInputOf, stringAlone } from './wiring-shade-input';
+export * from './wiring-shapes';
 export * from './wiring-stand-size';
 export * from './wiring-step';
 export * from './wiring-supply';

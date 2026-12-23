@@ -62,6 +62,8 @@ type Candidate = Pick<BarView, 'tone' | 'line'> &
     readonly fades?: boolean;
     /** What an act just did (`PassingMessage.once`): shown once, when it happens. */
     readonly once?: boolean;
+    /** What a press of Undo or Redo did elsewhere (`PassingMessage.answers`): before a warning. */
+    readonly answers?: boolean;
   };
 
 /** The message as the bar shows it; `tag` names what says it, so a new line of it is a new message. */
@@ -82,5 +84,6 @@ export function message(tag: string, candidate: Candidate): BarView {
     stays: candidate.fades === false,
     actElsewhere: candidate.fades === true,
     once: candidate.once === true,
+    answers: candidate.answers === true,
   };
 }

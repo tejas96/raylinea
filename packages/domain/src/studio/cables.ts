@@ -43,10 +43,18 @@ export interface StringCable {
   readonly longestM: number;
 }
 
-/** Where each AC board, the main board and the meter stand. */
+/**
+ * What the power company asks for between the breaker box and where solar joins, in the order the power
+ * goes; and the controller that holds solar power back, which stands beside them and carries none of it.
+ */
+export const COMPANY_CASES = ['solar_meter', 'lock_switch', 'controller'] as const;
+export type CompanyCase = (typeof COMPANY_CASES)[number];
+
+/** Where each AC board, the main board, the power company's own cases and the meter stand. */
 export interface GridStands {
   readonly boards: readonly WirePlace[];
   readonly main: WirePlace | null;
+  readonly company: readonly { readonly kind: CompanyCase; readonly place: WirePlace }[];
   readonly meter: WirePlace | null;
 }
 
@@ -66,4 +74,6 @@ export interface WiringCables {
   readonly grid: readonly GridCable[];
   /** Strings with no way to their inverter: its place is gone, or nothing leads there. */
   readonly lost: readonly StringId[];
+  /** A cable of the grid's side whose two ends stand finds no way. */
+  readonly gridLost: boolean;
 }

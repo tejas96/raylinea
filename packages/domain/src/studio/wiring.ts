@@ -172,6 +172,8 @@ export interface WiredString {
   readonly runs: readonly PanelRun[];
   /** Its plus and minus ends are swapped. */
   readonly flip?: true;
+  /** A person read that shade pulls it down, and left it so. */
+  readonly shadeLeft?: true;
   /** A person's once a hand changed it: the studio then never cuts it again by itself. */
   readonly setBy: ValueSetter;
 }
@@ -205,10 +207,12 @@ export interface WiredOptimisers {
  * `backup` is the switch that cuts the house off the street in a power cut.
  */
 export interface WiredBoard {
-  readonly kind: Stored<'ac' | 'main' | 'dc' | 'backup' | 'solar_meter' | 'lock_switch'>;
+  readonly kind: Stored<
+    'ac' | 'main' | 'dc' | 'backup' | 'solar_meter' | 'lock_switch' | 'controller'
+  >;
   /** Empty where only small inverters feed it. */
   readonly boxes: readonly BoxId[];
-  /** Which one, from 0: of the combiners of one central box, or of the AC boards of small inverters. */
+  /** Which one, from 0: of the combiners of one central box, or of the AC or main boards of small inverters. */
   readonly nth?: number;
   readonly place: WirePlace;
 }

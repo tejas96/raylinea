@@ -74,6 +74,15 @@
   box-shadow: 0 0 0 var(--sp-0-5) var(--scene-mark);
 }
 
+/* A name with no room on the screen: a person who uses the keyboard still comes to it, and sees it then. */
+.hg-wiring-mark[data-quiet="true"]:not(:focus-within) {
+  opacity: 0;
+}
+
+.hg-wiring-mark[data-quiet="true"] > .hg-wiring-mark-hit {
+  pointer-events: none;
+}
+
 /* A white dot bends the cable: the one thing on it to pull. */
 .hg-wiring-mark[data-of="dot"] {
   border: var(--sp-1) solid var(--accent);

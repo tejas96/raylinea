@@ -2,6 +2,8 @@ import { CABLE_OFF_M, type CableNet, nearestTop } from './cable-net';
 import { type CableSurfaces, raised } from './cable-surfaces';
 import type { CablePiece, CableWay } from './cables';
 import type { StudioDocument } from './document';
+import type { GroundPoint } from './ground';
+import { joinedByLeads } from './own-leads';
 import { PANEL_THICK_M, rowModelOf } from './panel-model';
 import type { PanelLeg, RowModel } from './panel-row-model';
 import { panelSizeOf, rowLayOf } from './panel-rows';
@@ -20,9 +22,12 @@ export interface CableRow {
   readonly model: RowModel;
   readonly spots: ReadonlyMap<number, ModelPoint>;
   readonly sides: ReadonlyMap<number, number>;
-  readonly legs: readonly RowLeg[];
+  /** The legs under each of its sides: a tent has two, and a cable goes down on its own. */
+  readonly legs: readonly (readonly RowLeg[])[];
   /** Where a panel of it that lies on its roof lets a cable down. */
   readonly roof: number;
+  /** From one of its places to the next. */
+  readonly pitchM: number;
 }
 
 interface RowLeg {
@@ -54,15 +59,14 @@ export function cableRowsOf(
     if (row === undefined || size === null) return null;
     const roof = roofPlaceOf(document, row.on);
     const surface = rowSurfaceOf(scene, roof, row.at);
-    const model = rowModelOf(row, rowLayOf(row, size, surface.ground), surface);
-    const legs = (steel.get(id) ?? model.legs).map((leg) => ({
-      leg,
-      node: nearestTop(net, roof, leg) ?? -1,
-    }));
+    const lay = rowLayOf(row, size, surface.ground);
+    const model = rowModelOf(row, lay, surface);
+    const legs = (steel.get(id) ?? model.legs)
+      .map((leg) => ({ leg, node: nearestTop(net, roof, leg) ?? -1 }))
+      .filter(({ node }) => node >= 0);
     return {
-      model,
-      roof,
-      legs: legs.filter(({ node }) => node >= 0),
+      ...{ model, roof, pitchM: lay.size.alongM + lay.gapM },
+      legs: legsBySide(model, legs),
       spots: new Map(model.panels.map(({ cell, at }) => [cell, at])),
       sides: new Map(model.panels.map(({ cell, side }) => [cell, side])),
     };
@@ -74,6 +78,25 @@ export function cableRowsOf(
     held.set(id, row);
     return row;
   };
+}
+
+/** A leg this far past a tent's top line still stands under it. */
+const AT_TOP_M = 0.1;
+
+/** The legs under each side of a row: a tent's top line parts them. A side with none may use them all. */
+function legsBySide(
+  { sides, panels }: RowModel,
+  legs: readonly RowLeg[],
+): readonly (readonly RowLeg[])[] {
+  return sides.map(({ up }, nth) => {
+    const upTo = (at: GroundPoint) => at.east * up.east + at.north * up.north;
+    const own = panels.filter(({ side }) => side === nth).map(({ at }) => upTo(at));
+    const other = panels.filter(({ side }) => side !== nth).map(({ at }) => upTo(at));
+    if (own.length === 0 || other.length === 0) return legs;
+    const top = (Math.max(...own) + Math.min(...other)) / 2;
+    const under = legs.filter(({ leg }) => upTo(leg) <= top + AT_TOP_M);
+    return under.length === 0 ? legs : under;
+  });
 }
 
 type Way3 = Pick<ModelPoint, 'east' | 'north' | 'up'>;
@@ -125,7 +148,8 @@ export function panelDown(
 ): PanelDown | null {
   const back = backOf(row, cell);
   if (back === null) return null;
-  if (row.legs.length === 0) {
+  const legs = row.legs[row.sides.get(cell) ?? 0] ?? [];
+  if (legs.length === 0) {
     const node = nearestTop(net, row.roof, back.at);
     const floor = surfaces.floors.find(({ roof }) => roof === row.roof);
     if (node === null || floor === undefined || !Number.isFinite(farOf(node))) return null;
@@ -133,11 +157,9 @@ export function panelDown(
     return { node, way: { from: back.at, pieces: [{ to: under, flat: back.up }] } };
   }
   let best: { leg: PanelLeg; node: number; cost: number } | null = null;
-  for (const { leg, node } of row.legs) {
-    const { along, up, at, normal } = back;
+  for (const { leg, node } of legs) {
+    const { along, up, at } = back;
     const head = { east: leg.east - at.east, north: leg.north - at.north, up: leg.headM - at.up };
-    // A leg of a tent's other side: no way to it under these panels.
-    if (Math.abs(inner(head, normal)) > OFF_PLANE_M) continue;
     const cost = Math.abs(inner(head, along)) + Math.abs(inner(head, up)) + leg.headM - leg.footM;
     const all = cost + farOf(node);
     if (Number.isFinite(all) && (best === null || all < best.cost)) best = { leg, node, cost: all };
@@ -145,12 +167,46 @@ export function panelDown(
   return best === null ? null : { node: best.node, way: downLeg(back, best.leg) };
 }
 
-const OFF_PLANE_M = 0.4;
+/** Whether two panels of a row are joined by their own leads; one that is not there is joined by none. */
+export function leadsJoin(row: CableRow | null, from: number, to: number): boolean {
+  if (row === null) return false;
+  const [a, b] = [row.spots.get(from), row.spots.get(to)];
+  const along = row.model.sides[row.sides.get(from) ?? 0]?.along;
+  if (a === undefined || b === undefined || along === undefined) return false;
+  return joinedByLeads(a, b, { along, pitchM: row.pitchM });
+}
 
-/** From one panel to another of the same row: straight along its frame. */
+/**
+ * From one panel to another of the same row: to the rail that its legs hold up, along it, and up to the
+ * other; straight where they lie on the roof, or stand on two sides of a tent.
+ */
 export function alongRow(row: CableRow, from: number, to: number): CableWay | null {
   const [a, b] = [backOf(row, from), backOf(row, to)];
-  return a === null || b === null
-    ? null
-    : { from: a.at, pieces: [{ to: b.at, flat: turned(a.normal) }] };
+  if (a === null || b === null) return null;
+  const flat = turned(a.normal);
+  const straight: CableWay = { from: a.at, pieces: [{ to: b.at, flat }] };
+  const side = row.sides.get(from) ?? 0;
+  if ((row.sides.get(to) ?? 0) !== side) return straight;
+  const upOf = ({ at, up }: typeof a, { leg }: RowLeg) =>
+    inner({ east: leg.east - at.east, north: leg.north - at.north, up: leg.headM - at.up }, up);
+  const best = nearestRail((row.legs[side] ?? []).map((leg) => [upOf(a, leg), upOf(b, leg)]));
+  if (best === null) return straight;
+  const [down, back] = best;
+  return {
+    from: a.at,
+    pieces: [
+      { to: moved(a.at, a.up, down), flat },
+      { to: moved(b.at, b.up, back), flat },
+      { to: b.at, flat },
+    ],
+  };
 }
+
+/** How far each of two panels is from a rail, up its tilt: of the nearest rail to both. */
+const nearestRail = (
+  rails: readonly (readonly [number, number])[],
+): readonly [number, number] | null =>
+  rails.reduce<readonly [number, number] | null>((best, rail) => {
+    const far = ([a, b]: readonly [number, number]) => Math.abs(a) + Math.abs(b);
+    return best === null || far(rail) < far(best) ? rail : best;
+  }, null);

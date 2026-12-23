@@ -186,6 +186,8 @@ export type SiteWalksReader = (input: WalkAsk) => Promise<WalkOffers | MakerFail
 /** An ask of the wiring's maths, on the ground its panels stand on. */
 export interface WiringRead<Want extends WiringWant> extends Omit<PanelAsk, 'wish'> {
   readonly ask: WiringAskOf<Want>;
+  /** A person pressed for it: only a newer press passes it by, never the card's own ask of its kind. */
+  readonly pressed?: true;
 }
 
 /**

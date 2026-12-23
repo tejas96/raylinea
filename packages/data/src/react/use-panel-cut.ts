@@ -133,3 +133,9 @@ export function cutNowOf(
     },
   };
 }
+
+/** What every step may tell of the panels that no longer fit: how many, and the inverter in their place. */
+export const cutToldOf = (faults: CutInput['faults'], { cut }: CutAsks) => ({
+  cutCount: faults.length,
+  cutBox: cut?.box ?? null,
+});

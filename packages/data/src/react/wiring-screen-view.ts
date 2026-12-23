@@ -2,38 +2,39 @@ import type {
   BoxId,
   CableName,
   CablePoint,
+  EarthPitStands,
   GroundPoint,
+  InHand,
   OfferPick,
   PanelAt,
   ScreenPoint,
+  SightAt,
   StringId,
   StringOnBox,
-  WiredThing,
+  Touched,
   WiringCheck,
-  WiringFault,
   WiringNumber,
 } from '@raylinea/domain';
-import type { EarthPitStands, Touched } from '@raylinea/domain/studio-kernel';
+import type { SteelScreenOf } from './studio-pointing';
+import type { SupplySaving } from './use-supply-save';
 import type { WiringChanged } from './use-wiring-changed';
-import type { InverterNamed, ModelRow, OfferView } from './wiring-offer-shown';
+import type { FreeView, LoadView, PhasesView, RemoveView, ShadeView } from './wiring-ask-shown';
+import type { WiringMarkSaid } from './wiring-marks';
+import type { ModelRow, OfferView } from './wiring-offer-shown';
 import type {
   BoxCardView,
   BoxesView,
   CableCardView,
   FaultRow,
   FaultShown,
-  FreeView,
-  LoadView,
+  InverterNamed,
   MoveView,
   NumberView,
-  PhasesView,
   PlaceView,
-  RemoveView,
   StringCardView,
   StringChip,
   StringRow,
 } from './wiring-parts-shown';
-import type { WiringPress } from './wiring-touch';
 
 /**
  * What the Wiring step shows (`T-M05-006`), as values: the offer, the bar at rest, and the one part that
@@ -64,7 +65,9 @@ export type WiringSaid =
   /** × on the offer, or a reader who may only look: no wiring. */
   | { readonly kind: 'none'; readonly panels: number; readonly choose: boolean }
   /** A wiring stands, and followed the panels while another step was in hand (`E05`). */
-  | ({ readonly kind: 'changed' } & WiringChanged);
+  | ({ readonly kind: 'changed' } & WiringChanged)
+  /** The weather station or the catalog has other numbers now. */
+  | ({ readonly kind: 'news' } & WiringNewsRead);
 
 /** A check, and whether a press on it leads this person anywhere. */
 export interface CheckRow {
@@ -73,24 +76,37 @@ export interface CheckRow {
 }
 
 export type WiringFootShown =
-  | { readonly kind: 'meter'; readonly pending: boolean; readonly failed: boolean }
-  | { readonly kind: 'offer'; readonly offer: OfferView }
+  | ({
+      readonly kind: 'meter';
+      /** The meter as it was told; `null`: nobody told yet. */
+      readonly now: 1 | 3 | null;
+      /** It is asked before the first offer; else a person opened it to change it. */
+      readonly inOffer: boolean;
+    } & SupplySaving)
+  /** Its meter's phase may be changed in the card: that is saved on the lead, and may fail. */
+  | ({
+      readonly kind: 'offer';
+      readonly offer: OfferView;
+    } & SupplySaving)
   | {
       readonly kind: 'models';
       readonly models: readonly ModelRow[] | null;
+      /** One of several changes: its number, and how many others there are. */
       readonly nth: number | null;
+      readonly others: number;
       readonly failed: boolean;
     }
   | { readonly kind: 'string'; readonly string: StringCardView }
   | { readonly kind: 'strings'; readonly strings: readonly StringRow[]; readonly free: number }
   | { readonly kind: 'box'; readonly box: BoxCardView }
-  | { readonly kind: 'boxes'; readonly boxes: BoxesView }
+  | { readonly kind: 'boxes'; readonly boxes: BoxesView; readonly near: BoxId | null }
   | { readonly kind: 'remove'; readonly remove: RemoveView }
   | { readonly kind: 'place'; readonly place: PlaceView }
   | { readonly kind: 'cable'; readonly cable: CableCardView }
   | { readonly kind: 'move'; readonly move: MoveView }
   | { readonly kind: 'number'; readonly number: NumberView }
   | { readonly kind: 'free'; readonly free: FreeView }
+  | { readonly kind: 'shade'; readonly shade: ShadeView }
   /** `count`: so many inverters stand, so one alone is not numbered. */
   | { readonly kind: 'faults'; readonly faults: readonly FaultRow[]; readonly count: number }
   | {
@@ -103,24 +119,26 @@ export type WiringFootShown =
   | { readonly kind: 'diesel'; readonly has: boolean | null }
   /** How many pits stand. */
   | { readonly kind: 'earth'; readonly pits: number }
-  | {
+  | ({
       readonly kind: 'phases';
       readonly phases: PhasesView;
-      readonly pending: boolean;
-      readonly failed: boolean;
-    }
-  | {
+      /** It stands in the offer's own place: nothing fits before it is answered, and × closes the offer. */
+      readonly inOffer: boolean;
+    } & SupplySaving)
+  | ({
       readonly kind: 'load';
       readonly load: LoadView;
-      readonly pending: boolean;
-      readonly failed: boolean;
-    }
-  | { readonly kind: 'renew'; readonly strings: readonly StringChip[] };
+    } & SupplySaving)
+  /** `stay`: the strings made by hand may stay; an offer with fewer panels keeps none. */
+  | { readonly kind: 'renew'; readonly strings: readonly StringChip[]; readonly stay: boolean };
 
 export interface WiringMoves {
   readonly choose: () => void;
   /** *Got it*: what the panels did to the strings was read. */
   readonly seen: () => void;
+  /** The numbers of now taken over: one Undo step. ×: the wiring keeps its own. */
+  readonly useNews: () => void;
+  readonly passNews: () => void;
   /** *New wiring*: asks first what of a person's own strings stays. */
   readonly renew: () => void;
   readonly closeOffer: () => void;
@@ -130,25 +148,26 @@ export interface WiringMoves {
   readonly phase: (phases: 1 | 3) => void;
   readonly phaseLater: () => void;
   readonly phaseAsk: () => void;
+  readonly toRoof: () => void;
   readonly toPanels: () => void;
   readonly retry: () => void;
   /** A thing touched on the house or on the bar. */
-  readonly openString: (id: StringId) => void;
+  /** `met`: touched on the house itself, by its panels or its tag. */
+  readonly openString: (id: StringId, met?: true) => void;
   readonly openBox: (id: BoxId) => void;
   /** The inverter's name: its card, or the card of all of them. */
-  readonly openInverters: () => void;
+  readonly openInverters: (near: BoxId | null) => void;
   readonly openStrings: () => void;
   readonly openCable: (cable: CableName | null) => void;
   readonly openChecks: () => void;
-  readonly openEarth: () => void;
   readonly openFree: () => void;
   readonly openModels: (one: BoxId | null) => void;
   readonly openPlace: (to: StringOnBox) => void;
-  readonly openMove: (thing: WiredThing | { readonly of: 'all' }) => void;
+  readonly openMove: (thing: InHand) => void;
   readonly openNumber: (number: WiringNumber) => void;
   readonly openRemove: (box: BoxId) => void;
   /** What puts a fault right: the part of the step where a person does it. */
-  readonly openFault: (fault: WiringFault) => void;
+  readonly openFault: (shown: FaultShown) => void;
   /** The part a check is about: the number it stands on, its string, its cable. */
   readonly openCheck: (check: WiringCheck) => void;
   readonly openFaults: () => void;
@@ -168,6 +187,8 @@ export interface WiringMoves {
   readonly makeHere: () => void;
   readonly remove: (how: 'share' | 'away' | 'bigger') => void;
   readonly freePut: (how: 'join' | 'more' | 'bigger' | 'leave' | 'away') => void;
+  /** The shade on a string: more inverters, or it stays so. */
+  readonly shadePut: (how: 'own' | 'more' | 'leave') => void;
   readonly cableSize: (mm2: number | null) => void;
   readonly cableBend: (points: readonly CablePoint[]) => void;
   readonly cableNext: (by: 1 | -1) => void;
@@ -197,6 +218,9 @@ export interface WiringMoves {
   readonly leave: () => void;
 }
 
+/** What a press takes in hand: a stroke over panels, a bend of a cable, a thing, or an earth pit. */
+export type WiringGrip = 'paint' | 'dot' | 'carry' | 'dig';
+
 /** A finger on the house while the step is in hand (`use-wiring-press.ts`). */
 export interface WiringPressing {
   /**
@@ -205,7 +229,7 @@ export interface WiringPressing {
    */
   readonly grab: (
     press: WiringPress,
-  ) => { readonly what: 'paint' | 'dot' | 'carry' | 'dig'; readonly off: ScreenPoint } | null;
+  ) => { readonly what: WiringGrip; readonly off: ScreenPoint } | null;
   readonly dragTo: (press: WiringPress) => void;
   /** The finger let go: one Undo step. A press that never moved is a tap on what it took. */
   readonly drop: (moved: boolean) => void;
@@ -230,8 +254,34 @@ export interface WiringScreen {
   readonly said: WiringSaid | null;
   /** What waits for a person's look: the amber dot in the step list. */
   readonly toCheck: number;
+  /** A press for a new share of the roof came to nothing: it cannot be, or it could not be worked out. */
+  readonly notShared: 'refused' | 'failed' | null;
   /** The step that sent a person here to move an inverter: *Done* leads back to it. */
   readonly leadsBack: boolean;
   readonly moves: WiringMoves;
   readonly press: WiringPressing;
+}
+
+/** What the weather station or the catalog says now beside the wiring that stands. */
+export interface WiringNewsRead {
+  /** The coldest dawn as it is known now, with the one the strings are cut for; `null`: the same. */
+  readonly cold: { readonly nowC: number; readonly wasC: number } | null;
+  /** The same of the hottest day: it lowers the volts of a string. */
+  readonly hot: { readonly nowC: number; readonly wasC: number } | null;
+  /** So many of its inverters' datasheets have other numbers. */
+  readonly sheets: number;
+}
+
+/** A press on the house as the page saw it. */
+export interface WiringPress {
+  readonly sight: SightAt;
+  /** The sights half a finger round it; none of a mouse. */
+  readonly near: readonly SightAt[];
+  /** Where a point of the house falls on the screen now. */
+  readonly screenOf: SteelScreenOf;
+  readonly at: ScreenPoint;
+  /** The top view, where all lies on the map. */
+  readonly flat: boolean;
+  /** The tag under it, over the house. */
+  readonly tag: WiringMarkSaid | null;
 }

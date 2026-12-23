@@ -8,6 +8,7 @@ import {
   cableFor,
   carriesIt,
   lossPercent,
+  needsHotKind,
   percentPerOhm,
   thicker,
 } from './wiring-cable-size';
@@ -35,8 +36,9 @@ export interface GridPart {
   /** `null`: more than any breaker of the list. */
   readonly breakerA: number | null;
   readonly pick: CablePick;
-  readonly byHand: boolean;
   readonly lossPercent: number;
+  /** It lies where only a cable made for 90 °C may lie. */
+  readonly hotKind: boolean;
   readonly state: CableState;
 }
 
@@ -52,6 +54,12 @@ const voltsOf = ({ spec }: Pick<BoxLoad, 'spec'>, { shapes }: SupplyRules): numb
   return (
     spec?.acV ?? shapes.find((shape) => shape.phases === phases)?.volts ?? shapes[0]?.volts ?? 1
   );
+};
+
+/** The volts between two phases of the supply: what several inverters on three phases give into. */
+const threePhaseVolts = (loads: readonly BoxLoad[], supply: SupplyRules): number => {
+  const one = loads.find(({ spec }) => spec?.phases === 3);
+  return one !== undefined ? voltsOf(one, supply) : voltsOf({ spec: null }, supply);
 };
 
 /** The largest amps an inverter gives; from its kW where the datasheet does not say. */
@@ -120,6 +128,9 @@ function thickened(
   }
 }
 
+const onRoof = ({ goes }: GridCable, loads: readonly BoxLoad[]): boolean =>
+  goes !== 'to_meter' && loads.some(({ box }) => box.place.on === 'roof');
+
 /** Every part of the grid's side, with its breaker and its cable. */
 export function gridPartsOf(
   wiring: Pick<StudioWiring, 'bends' | 'air'>,
@@ -135,10 +146,15 @@ export function gridPartsOf(
     const breakerA = breakerOf(facts.breaker, amps);
     const onePhase = mine.every(({ spec, box }) => spec?.phases === 1 && box.phase === undefined);
     const alone = onePhase || (mine.length === 1 && mine[0]?.spec?.phases === 1);
-    const volts = mine[0] === undefined ? 1 : voltsOf(mine[0], facts.supply);
+    const [first] = mine;
+    const volts =
+      alone && first !== undefined
+        ? voltsOf(first, facts.supply)
+        : threePhaseVolts(mine, facts.supply);
     const work: CableWork = {
       carryA: breakerA ?? amps * facts.breaker.times,
-      heatC: wiring.air.hotC,
+      // It lies on a hot roof only where it starts at an inverter there; else on walls and in the ground.
+      heatC: wiring.air.hotC + (onRoof(part, mine) ? facts.strings.riseFrameC : 0),
       percentPerOhm: percentPerOhm(amps, volts) * (alone ? 1 : ROOT_3),
       metres: part.metres * SPARE_TIMES * (alone ? 2 : 1),
     };
@@ -162,7 +178,7 @@ export function gridPartsOf(
       ),
     ]),
   );
-  return parts.map(({ part, name, amps, breakerA, work, pick, byHand }): GridPart => {
+  return parts.map(({ part, name, amps, breakerA, work, pick }): GridPart => {
     const most = Math.max(0, ...part.boxes.map((id) => lossOfWay.get(id) ?? 0));
     const state = !carriesIt(facts.acCable, pick, work)
       ? 'cannot'
@@ -170,9 +186,10 @@ export function gridPartsOf(
         ? 'loses'
         : 'good';
     return {
-      ...{ cable: name, goes: part.goes, boxes: part.boxes, amps, breakerA, pick, byHand, state },
+      ...{ cable: name, goes: part.goes, boxes: part.boxes, amps, breakerA, pick, state },
       metres: part.metres * SPARE_TIMES,
       lossPercent: lossPercent(facts.acCable, pick, work),
+      hotKind: needsHotKind(facts.acCable, work.heatC),
     };
   });
 }

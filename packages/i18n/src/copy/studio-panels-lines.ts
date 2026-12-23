@@ -41,6 +41,18 @@ const LINE = {
   noIncentive: /*i18n*/ { id: 'No {mark} mark. The subsidy asks for one.' },
   loadUp: /*i18n*/ { id: 'The load goes from {from} to {to}\u00a0kW. The fixed charge can go up.' },
   side: /*i18n*/ { id: 'This side gets {percent}\u00a0% of the best sun.' },
+  stringsGo: /*i18n*/ {
+    id: '{count, plural, one {# string goes. Wiring makes a new one.} other {# strings go. Wiring makes new ones.}}',
+  },
+  stringsLeave: /*i18n*/ {
+    id: '{count, plural, one {# string goes. The new panels need one in Wiring.} other {# strings go. The new panels need new ones in Wiring.}}',
+  },
+  stringsLeaveShort: /*i18n*/ {
+    id: '{count, plural, one {# string goes} other {# strings go}}',
+  },
+  stringsGoShort: /*i18n*/ {
+    id: '{count, plural, one {# string is made new} other {# strings are made new}}',
+  },
   ladder: /*i18n*/ { id: 'Cleaning needs a ladder or a walkway.' },
   flatRain: /*i18n*/ { id: 'Rain does not clean a flat panel.' },
   wayUp: /*i18n*/ { id: 'Show where people come up' },
@@ -83,6 +95,16 @@ export function panelLineWord(
   return lineWithFigures(t, unmarked, line as LineWithFigures, figures, short);
 }
 
+/** The strings of the rows that go; where some stay, no new wiring is offered for the new panels. */
+function stringsSaid(
+  t: T,
+  { count, all }: Extract<PanelLineSaid, { kind: 'strings_go' }>,
+  short: boolean,
+): TranslatedText {
+  if (all) return t(short ? LINE.stringsGoShort : LINE.stringsGo, { count });
+  return t(short ? LINE.stringsLeaveShort : LINE.stringsLeave, { count });
+}
+
 type LineWithFigures = Exclude<PanelLineSaid, { kind: keyof typeof PLAIN }>;
 
 function lineWithFigures(
@@ -121,5 +143,7 @@ function lineWithFigures(
       });
     case 'side_sun':
       return t(LINE.side, { percent: line.percent });
+    case 'strings_go':
+      return stringsSaid(t, line, short);
   }
 }

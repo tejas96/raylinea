@@ -1,17 +1,7 @@
 import type { StudioDocument } from './document';
-import type { GroundPoint } from './ground';
 import { ABOVE_M, type Met, metAll, nearestSide } from './roof-hit';
-import type { RoofScene, SightAt } from './roof-scene';
+import type { RoofScene, SightAt, Touched } from './roof-scene';
 import { type Sight, sightEnds } from './roof-sight';
-
-/** What a finger touched: a wall of a roof, its top, or the ground. */
-export interface Touched {
-  /** The roof's place in the design; `null` for the ground. */
-  readonly roof: number | null;
-  readonly wall: boolean;
-  readonly at: GroundPoint;
-  readonly upM: number;
-}
 
 /** A wall met this near its roof's outline is that roof's own; the back of its low wall stands farther in. */
 const OUTLINE_M = 0.05;

@@ -18,7 +18,7 @@ import { StudioPictureCards } from './StudioPictureCards';
 import { StudioPictureChip } from './StudioPictureChip';
 import { pictureDataOf } from './StudioPictureData';
 import { StudioPlanRow } from './StudioPlanRow';
-import { StudioSaveMark } from './StudioSaveMark';
+import { StudioSaveLine, StudioSaveMark } from './StudioSaveMark';
 import { StudioSizeCard } from './StudioSizeCard';
 import { StudioSteelHeadLines } from './StudioSteelHeadLines';
 import { StudioStepLine } from './StudioStepLine';
@@ -195,6 +195,9 @@ export const StudioCanvasHead = memo(function StudioCanvasHead({
           <MeasureHint studio={studio} words={words} />
           {studio.step === 'structure' ? (
             <StudioSteelHeadLines studio={studio} words={words} phone={phone} />
+          ) : null}
+          {studio.step === 'wiring' ? (
+            <StudioSaveLine editing={studio.editing} saving={studio.saving} words={words} />
           ) : null}
           <LidarHint studio={studio} words={words} />
           {studio.lineUp.sheet.open && studio.lineUp.sheet.match === null ? (

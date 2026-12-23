@@ -1,38 +1,27 @@
 import type {
   BoxId,
   CableName,
+  EarthPitStands,
   GroundPoint,
+  InHand,
   ModelPoint,
   PanelAt,
   ScreenPoint,
-  SightAt,
   StandSize,
+  Touched,
+  WiredPose,
 } from '@raylinea/domain';
-import type { EarthPitStands, Touched, WiredPose } from '@raylinea/domain/studio-kernel';
 import { panelNear } from './panel-hit';
 import type { PanelRowShown } from './panel-row-shown';
 import { pxFromLine } from './steel-pick';
-import type { SteelScreenOf } from './studio-pointing';
-import type { InHand } from './use-wiring-move';
-import type { CableDot } from './wiring-dots';
-import type { WiringDrawn } from './wiring-drawn';
+import type { CableDot, WiringDrawn } from './wiring-drawn';
+import { overCase, overPit, type WiringMarkSaid } from './wiring-marks';
+import type { WiringPress } from './wiring-screen-view';
 
 /**
  * What a finger meets of the wiring (`T-M05-006`), by the maths and never by the meshes: an inverter, a
  * board or the meter, a white dot, a panel or a cable.
  */
-
-/** A press on the house as the page saw it. */
-export interface WiringPress {
-  readonly sight: SightAt;
-  /** The sights half a finger round it; none of a mouse. */
-  readonly near: readonly SightAt[];
-  /** Where a point of the house falls on the screen now. */
-  readonly screenOf: SteelScreenOf;
-  readonly at: ScreenPoint;
-  /** The top view, where all lies on the map. */
-  readonly flat: boolean;
-}
 
 export type WiringTouch =
   | { readonly of: 'dot'; readonly dot: CableDot; readonly middle: ScreenPoint }
@@ -191,6 +180,67 @@ function cableTouched(
   return near === null || near.far > CABLE_PX ? null : { of: 'cable', cable: near.cable };
 }
 
+/** The middle of a case on the screen; `null` behind the eye. */
+export const middleSeen = (press: WiringPress, { middle }: WiredPose): ScreenPoint | null =>
+  seenAt(press, middle);
+
+/** What it is, its middle, and the top its tag stands over. */
+type Named = readonly [
+  (
+    | { readonly of: 'pit'; readonly pit: EarthPitStands }
+    | { readonly of: 'box'; readonly box: BoxId }
+    | { readonly of: 'thing'; readonly thing: InHand }
+  ),
+  ScreenPoint | null,
+  ScreenPoint | null,
+];
+
+/** What a tag names, of the things in hand, with the middle that is carried. */
+function namedBy(press: WiringPress, drawn: WiringDrawn, tag: WiringMarkSaid): Named | null {
+  if (tag.of === 'pit') {
+    const pit = drawn.pits.find(({ of }) => of === tag.earthed);
+    if (pit === undefined) return null;
+    return [{ of: 'pit', pit }, seenAt(press, { ...pit.at, up: 0 }), seenAt(press, overPit(pit))];
+  }
+  if (tag.of === 'box') {
+    const box = drawn.boxes.find(
+      ({ id, picked }) => picked && tag.boxes.some((named) => named.id === id),
+    );
+    if (box === undefined) return null;
+    return [{ of: 'box', box: box.id }, middleSeen(press, box.pose), seenAt(press, overCase(box))];
+  }
+  if (tag.of !== 'thing') return null;
+  const thing = drawn.things.find(({ picked, what }) => picked && what === tag.what);
+  if (thing === undefined) return null;
+  return [
+    { of: 'thing', thing: thing.thing },
+    middleSeen(press, thing.pose),
+    seenAt(press, overCase(thing)),
+  ];
+}
+
+/** A thing in hand is carried by its tag too: a small case is easier met by its name. */
+function tagTouched(press: WiringPress, drawn: WiringDrawn): WiringTouch | null {
+  const { tag } = press;
+  const wants = tag?.of === 'pit' ? 'dig' : 'carry';
+  if (tag === null || drawn.hand !== wants) return null;
+  const [touch, middle, top] = namedBy(press, drawn, tag) ?? [null, null, null];
+  if (touch === null || middle === null) return null;
+  return { ...touch, middle: underTag(press, middle, top ?? middle) };
+}
+
+/** A finger on a tag is at most this far over the top of its thing, where no other tag pushed it up. */
+const TAG_OVER_PX = 44;
+
+/**
+ * Where a thing held by its tag is carried: right under the finger's tag. In a crowd the tags stand in a
+ * pile, and a thing carried so far below its own would land where nobody aimed.
+ */
+function underTag({ at }: WiringPress, middle: ScreenPoint, top: ScreenPoint): ScreenPoint {
+  const most = Math.abs(middle.y - top.y) + TAG_OVER_PX;
+  return { x: middle.x, y: at.y + Math.min(Math.max(middle.y - at.y, -most), most) };
+}
+
 /** What a press meets: the small things first, for they stand on what lies under them. */
 export function wiringTouchOf(
   press: WiringPress,
@@ -198,7 +248,8 @@ export function wiringTouchOf(
   rows: readonly PanelRowShown[],
   met: Touched | null,
 ): WiringTouch | null {
-  const small = dotTouched(press, drawn) ?? caseTouched(press, drawn, met);
+  const small =
+    tagTouched(press, drawn) ?? dotTouched(press, drawn) ?? caseTouched(press, drawn, met);
   if (small !== null) return small;
   // On a wall or a cable no panel is near enough to be meant: half a finger is the roof's own.
   const panel = panelNear(rows, press.sight, [], press.flat);

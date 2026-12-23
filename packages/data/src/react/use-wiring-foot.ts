@@ -1,11 +1,13 @@
 'use client';
-import type { StringId, StudioWiring, WiringFoot, WiringStepState } from '@raylinea/domain';
+import type { StudioWiring, WiringFoot, WiringStepState } from '@raylinea/domain';
 import type { WiringOn } from '@raylinea/domain/studio-kernel';
 import { useMemo, useState } from 'react';
 import type { PanelGround } from './use-panel-design';
 import { useWiringAsk } from './use-wiring-ask';
 import type { WiringFacts } from './use-wiring-facts';
+import { useWiringJoined } from './use-wiring-joined';
 import type { WiringWorks } from './use-wiring-works';
+import type { WiringLegs } from './wiring-legs';
 import { type PartsFrom, wiringPartOf } from './wiring-parts';
 import type { WiringFootShown } from './wiring-screen-view';
 import { shareAskOf } from './wiring-share-ask';
@@ -18,6 +20,7 @@ const listsModels = (foot: WiringFoot | null): boolean =>
 function useFootAsks(input: {
   readonly foot: WiringFoot | null;
   readonly wiring: StudioWiring | null;
+  /** What a share over the inverters reads. */
   readonly on: WiringOn | null;
   readonly ground: PanelGround | null;
   readonly models: WiringFacts['models'];
@@ -35,44 +38,60 @@ function useFootAsks(input: {
   }, [lists, on, wiring, models, one]);
   const shareAsk = useMemo(() => {
     if (on === null || wiring === null) return null;
-    if (kind === 'boxes') return shareAskOf(on, wiring, { to: 'share' }, [], []);
+    const count = wiring.boxes.length;
+    // The sizes a press of + may take: the most this roof feeds is of the smallest of them.
+    if (kind === 'boxes') return shareAskOf(on, wiring, { to: 'count', count }, [], models ?? []);
     if (removed !== null) return shareAskOf(on, wiring, { to: 'without', box: removed }, [], []);
+    // Two that fit in place of one: each string may then come to an input of its own.
+    if (kind === 'shade') {
+      return shareAskOf(on, wiring, { to: 'count', count: count + 1 }, [], models ?? []);
+    }
     return kind === 'free'
-      ? shareAskOf(on, wiring, { to: 'count', count: wiring.boxes.length + 1 }, [], [])
+      ? shareAskOf(on, wiring, { to: 'count', count: count + 1, same: true }, [], [])
       : null;
-  }, [on, wiring, kind, removed]);
+  }, [on, wiring, kind, removed, models]);
   const choices = useWiringAsk('choices', ground, choicesAsk, tries);
   const share = useWiringAsk('count', ground, shareAsk, tries);
-  return { choices, shared: { counted: share.answer, working: share.coming } };
+  const { answer: counted, coming: working, failed } = share;
+  return { choices, shared: { counted, working, failed } };
 }
 
 /** The part of the step at the foot, as the page shows it; `null` where its thing is gone. */
 export function useWiringFoot(
-  input: Omit<PartsFrom, 'works' | 'choices' | 'choicesFailed' | 'shared' | 'before' | 'under'> & {
+  input: Omit<
+    PartsFrom,
+    'works' | 'choices' | 'choicesFailed' | 'shared' | 'joined' | 'before' | 'under'
+  > & {
     readonly foot: WiringFoot | null;
     readonly works: WiringWorks | null;
     readonly ground: PanelGround | null;
+    readonly legs: WiringLegs | null;
     readonly state: WiringStepState;
   },
 ): WiringFootShown | null {
-  const { foot, works, facts, ground, state, ...rest } = input;
+  const { foot, works, facts, ground, legs, state, ...rest } = input;
   const wiring = rest.stands ? (works?.wiring ?? null) : null;
   const { choices, shared } = useFootAsks({
-    ...{ foot, wiring, on: facts.on, ground, models: facts.models, tries: state.tries },
+    ...{ foot, wiring, on: facts.shareOn, ground, models: facts.models, tries: state.tries },
   });
-  // The wiring as the string's card opened.
-  const string = foot?.kind === 'string' ? foot.string : null;
+  const joined = useWiringJoined({
+    ...{ works: foot?.kind === 'free' ? works : null, on: facts.on, legs, ground },
+    tries: state.tries,
+  });
+  // The wiring as the string's card or *Move* opened.
+  const compares = wiring !== null && (foot?.kind === 'string' || foot?.kind === 'move');
   const [opened, setOpened] = useState<{
-    readonly string: StringId;
+    readonly foot: WiringFoot;
     readonly wiring: StudioWiring;
   } | null>(null);
-  if (string !== (opened?.string ?? null)) {
-    setOpened(string === null || wiring === null ? null : { string, wiring });
+  if ((compares ? foot : null) !== (opened?.foot ?? null)) {
+    setOpened(compares ? { foot, wiring } : null);
   }
   if (foot === null) return null;
   return wiringPartOf(foot, {
-    ...{ ...rest, works, facts, shared, before: opened?.wiring ?? null },
-    ...{ choices: choices.answer, choicesFailed: choices.failed },
+    ...{ ...rest, works, facts, shared, joined, before: opened?.wiring ?? null },
+    choices: choices.answer,
+    choicesFailed: choices.failed || facts.modelsAgain !== null,
     under: state.feet.at(-2)?.kind ?? null,
   });
 }

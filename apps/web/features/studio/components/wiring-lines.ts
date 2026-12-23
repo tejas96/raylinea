@@ -44,7 +44,7 @@ function linesOf(
 
 /** The strings' own lines over the glass; none of a string that steps back. */
 export function stringLinesOf(
-  { strings, look }: WiringDrawn,
+  { strings, look }: Pick<WiringDrawn, 'strings' | 'look'>,
   spots: Spots,
   palette: ThemePalette,
   flat: boolean,
@@ -96,7 +96,11 @@ export const earthLinesOf = (
   );
 
 /** A small arrow between two panels, the way the current goes; none where the numbers say it. */
-export function arrowsOf({ strings }: WiringDrawn, spots: Spots, flat: boolean): Float32Array {
+export function arrowsOf(
+  strings: WiringDrawn['strings'],
+  spots: Spots,
+  flat: boolean,
+): Float32Array {
   const out: number[] = [];
   for (const { panels, faint, picked } of strings) {
     if (faint || picked) continue;

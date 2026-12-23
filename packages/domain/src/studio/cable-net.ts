@@ -1,10 +1,11 @@
-import { type CableFloor, type CableWall, dot, raised, times } from './cable-surfaces';
+import { type CableFloor, dot, nearEdge, raised, times } from './cable-surfaces';
 import type { CablePiece } from './cables';
 import type { GroundPoint } from './ground';
 import { LEVEL_M } from './roof-levels';
 import type { ModelPoint } from './roof-scene';
-import { distanceToSegment, pointInside } from './roof-shape';
+import { pointInside } from './roof-shape';
 import { minus, plus } from './wiring-places';
+import type { CableWall } from './wiring-shapes';
 
 /**
  * The net of places a cable may pass (`T-M05-006`): points over each roof's top, along its walls a hand's
@@ -44,6 +45,8 @@ export interface FloorGrid {
   readonly along: GroundPoint;
   readonly across: GroundPoint;
   readonly from: GroundPoint;
+  /** Its first points stand this far in from the edges. */
+  readonly inM: number;
   readonly stepM: number;
   readonly wide: number;
   readonly deep: number;
@@ -61,11 +64,12 @@ export const FOOT_M = 0.3;
 /** Points no closer than this, and no more than about this many on one roof. */
 const STEP_LEAST_M = 0.5;
 const FLOOR_SPOTS = 4000;
-/** The first points stand this far in from a roof's edge: clear of its parapet. */
-const EDGE_IN_M = 0.3;
 /** Along a roof's edge a cable is out of the way: such a metre counts as this. */
 const BESIDE_EDGE = 0.8;
-const EDGE_NEAR_M = 0.6;
+const EDGE_ROOM_M = 0.3;
+/** On a narrow roof cables run no more than this share of its width from an edge. */
+const NARROW_SHARE = 1 / 3;
+
 export const farBetween = (a: ModelPoint, b: ModelPoint): number =>
   Math.hypot(a.east - b.east, a.north - b.north, a.up - b.up);
 
@@ -130,11 +134,6 @@ function gridFrame(corners: readonly GroundPoint[]) {
   return { along, across, u, v, wideM: Math.max(...us) - u, deepM: Math.max(...vs) - v };
 }
 
-const nearEdge = (at: GroundPoint, corners: readonly GroundPoint[]): number =>
-  Math.min(
-    ...corners.map((a, i) => distanceToSegment(at, a, corners[(i + 1) % corners.length] ?? a)),
-  );
-
 /** A straight line over a floor meets nothing that stands on it. */
 function clearOver({ keeps }: CableFloor, a: GroundPoint, b: GroundPoint): boolean {
   if (keeps.length === 0) return true;
@@ -147,15 +146,16 @@ function clearOver({ keeps }: CableFloor, a: GroundPoint, b: GroundPoint): boole
 /** How the points of a roof lie: in rows along its longest side; `null` on one too small for any. */
 function gridOf(floor: CableFloor): Omit<FloorGrid, 'nodes' | 'first' | 'end'> | null {
   const { along, across, u, v, wideM, deepM } = gridFrame(floor.corners);
-  const [roomU, roomV] = [wideM - 2 * EDGE_IN_M, deepM - 2 * EDGE_IN_M];
+  const inM = Math.min(floor.edgeInM, Math.min(wideM, deepM) * NARROW_SHARE);
+  const [roomU, roomV] = [wideM - 2 * inM, deepM - 2 * inM];
   if (roomU <= 0 || roomV <= 0) return null;
   const stepM = Math.max(STEP_LEAST_M, Math.sqrt((roomU * roomV) / FLOOR_SPOTS));
   const wide = Math.max(1, Math.round(roomU / stepM)) + 1;
   const deep = Math.max(1, Math.round(roomV / stepM)) + 1;
   const [du, dv] = [roomU / (wide - 1), roomV / (deep - 1)];
-  const from = plus(times(along, u + EDGE_IN_M), times(across, v + EDGE_IN_M));
+  const from = plus(times(along, u + inM), times(across, v + inM));
   const ways = { along: times(along, du), across: times(across, dv) };
-  return { floor, ...ways, from, stepM: Math.max(du, dv), wide, deep };
+  return { floor, ...ways, from, inM, stepM: Math.max(du, dv), wide, deep };
 }
 
 /** Joins a point of a roof to the one before it, where nothing stands between. */
@@ -163,7 +163,7 @@ function joinTop(net: CableNet, floor: CableFloor, node: number, other: number |
   const [a, b] = [net.spots[node], net.spots[other ?? -1]];
   if (a === undefined || b === undefined || other === undefined) return;
   if (!clearOver(floor, a, b)) return;
-  const beside = [a, b].every((at) => nearEdge(at, floor.corners) < EDGE_NEAR_M);
+  const beside = [a, b].every((at) => nearEdge(at, floor.corners) < floor.edgeInM + EDGE_ROOM_M);
   join(net, node, other, floor.normalAt(a), { times: beside ? BESIDE_EDGE : 1 });
 }
 
@@ -171,7 +171,7 @@ function joinTop(net: CableNet, floor: CableFloor, node: number, other: number |
 export function addFloor(net: CableNet, floor: CableFloor): void {
   const grid = gridOf(floor);
   if (grid === null) return;
-  const { wide, deep, from, along, across } = grid;
+  const { wide, deep, from, along, across, inM } = grid;
   const nodes = new Int32Array(wide * deep).fill(-1);
   const first = net.spots.length;
   for (let k = 0; k < nodes.length; k++) {
@@ -179,7 +179,7 @@ export function addFloor(net: CableNet, floor: CableFloor): void {
     const at = plus(from, plus(times(along, i), times(across, j)));
     const free =
       pointInside(at, floor.corners) &&
-      nearEdge(at, floor.corners) >= EDGE_IN_M - LEVEL_M &&
+      nearEdge(at, floor.corners) >= inM - LEVEL_M &&
       !floor.keeps.some((ring) => pointInside(at, ring));
     if (!free) continue;
     const node = addSpot(net, raised(at, floor.upAt(at) + CABLE_OFF_M));

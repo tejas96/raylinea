@@ -9,20 +9,14 @@ import {
   nearestTop,
   type WallSpot,
 } from './cable-net';
-import {
-  type CableFloor,
-  type CableSurfaces,
-  type CableWall,
-  outBy,
-  raised,
-  times,
-  UP,
-} from './cable-surfaces';
+import { type CableFloor, type CableSurfaces, outBy, raised, times, UP } from './cable-surfaces';
 import type { CableWay } from './cables';
 import type { GroundPoint } from './ground';
 import type { ModelPoint } from './roof-scene';
 import type { WirePlace } from './wiring';
+import { besideCaseM } from './wiring-lanes';
 import { plus } from './wiring-places';
+import type { CableWall } from './wiring-shapes';
 import type { StandSize } from './wiring-stand-size';
 import { STAND_M } from './wiring-things';
 import { floorOfHung } from './wiring-wall-spots';
@@ -42,8 +36,6 @@ export interface CableEnd {
 
 /** A cable turns up into a case this far under it. */
 const UNDER_M = 0.18;
-/** It comes down this far beside the case. */
-const BESIDE_M = 0.12;
 
 const outside = ({ out }: CableWall): ModelPoint => ({ ...out, up: 0 });
 
@@ -68,6 +60,8 @@ interface Hung {
   readonly at: GroundPoint;
   readonly underM: number;
   readonly node: number;
+  /** From its middle to where its cables come down. */
+  readonly besideM: number;
 }
 
 /** From under a box on a roof's wall down to the floor before it. */
@@ -80,13 +74,14 @@ function toFloor(net: CableNet, { wall, at, node }: Hung, floor: CableFloor): vo
 }
 
 /** From under a box to the line at the wall's foot, and up both its sides to the high one. */
-function toWallLines(net: CableNet, { wall, alongM, at, underM, node }: Hung, wideM: number): void {
+function toWallLines(net: CableNet, hung: Hung): void {
+  const { wall, alongM, at, underM, node, besideM } = hung;
   const flat = outside(wall);
   const face = outBy(at, wall.out, CABLE_OFF_M);
   const foot = addSpot(net, raised(face, Math.min(FOOT_M, underM - CABLE_OFF_M)));
   join(net, node, foot, flat);
   for (const { node: next } of besideOnWall(net.foot, wall, alongM)) join(net, foot, next, flat);
-  for (const byM of [-1, 1].map((way) => way * (wideM / 2 + BESIDE_M))) {
+  for (const byM of [-besideM, besideM]) {
     const spot = plus(face, times(wall.along, byM));
     const beside = addSpot(net, raised(spot, underM));
     join(net, node, beside, flat);
@@ -105,6 +100,7 @@ function onWall(
   surfaces: CableSurfaces,
   place: Extract<WirePlace, { readonly on: 'wall' | 'inside' }>,
   size: StandSize,
+  cables: number,
 ): CableEnd | null {
   const found = floorOfHung(surfaces, place);
   if (found === null) return null;
@@ -113,8 +109,9 @@ function onWall(
   const underM = Math.max(floorM + FOOT_LEAST_M, bottomM - UNDER_M);
   const face = outBy(at, wall.out, CABLE_OFF_M);
   const from = raised(face, underM);
-  const hung: Hung = { wall, alongM, at, underM, node: addSpot(net, from) };
-  if (floor === null) toWallLines(net, hung, size.wideM);
+  const besideM = size.wideM / 2 + besideCaseM(cables);
+  const hung: Hung = { wall, alongM, at, underM, node: addSpot(net, from), besideM };
+  if (floor === null) toWallLines(net, hung);
   else toFloor(net, hung, floor);
   // It lies on the wall to the end: out to the middle of the case's depth it would show a step.
   const pieces = [{ to: raised(face, bottomM), flat: outside(wall) }];
@@ -137,13 +134,15 @@ export function cableEndOf(
   place: WirePlace,
   size: StandSize,
   onGround: number[],
+  /** How many cables come to it side by side. */
+  cables = 1,
 ): CableEnd | null {
   if (place.on === 'ground') {
     const node = addOnGround(net, surfaces, raised(place.at, CABLE_OFF_M), onGround);
     onGround.push(node);
     return { node, into: upStand(place.at, 0, FRONT) };
   }
-  if (place.on !== 'roof') return onWall(net, surfaces, place, size);
+  if (place.on !== 'roof') return onWall(net, surfaces, place, size, cables);
   const floor = surfaces.floors.find(({ id }) => id === place.roof);
   if (floor === undefined) return null;
   const upM = floor.upAt(place.at);

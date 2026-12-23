@@ -150,14 +150,18 @@ export function relaid(work: WiringWork, lengths: ReadonlyMap<Pair, number>): vo
   for (const string of changed) stringSet(work, string, best?.way.get(string.id) ?? []);
 }
 
-/** The free panels that may join a string, the nearest to its − end first. */
-function freeNear(work: WiringWork, me: WiredString, free: readonly PanelAt[]): readonly PanelAt[] {
-  const panels = panelsOn(work, me);
+/** The free panel that joins a string best: the nearest to its − end; none where no other is like it. */
+function freeNear(
+  { site }: WiringWork,
+  panels: readonly PanelAt[],
+  free: readonly PanelAt[],
+): PanelAt | undefined {
   const last = panels.at(-1);
-  if (last === undefined) return [];
-  return free
-    .filter((panel) => work.site.alike(last, panel))
-    .sort((a, b) => spotsApart(work.site, last, a) - spotsApart(work.site, last, b));
+  if (last === undefined) return undefined;
+  const [next] = free
+    .filter((panel) => site.alike(last, panel))
+    .sort((a, b) => spotsApart(site, last, a) - spotsApart(site, last, b));
+  return next;
 }
 
 /** Marks a string as a person's own: the studio never cuts it again by itself. */
@@ -166,17 +170,32 @@ export const byPerson = (work: WiringWork, id: StringId): void => {
   if (string !== undefined) work.strings.set(id, { ...string, setBy: 'person' });
 };
 
-/** Each string of a pair with one free panel more; `false` where one of them finds none. */
-function fedFrom(work: WiringWork, { strings }: Pair, free: readonly PanelAt[]): boolean {
+/** Each string of a pair `length` long by free panels alone; `false`, and none changed, where they are too few. */
+export function fedTo(
+  work: WiringWork,
+  { strings }: Pair,
+  length: number,
+  free: readonly PanelAt[],
+): boolean {
   const spare = [...free];
+  const fed: (readonly PanelAt[])[] = [];
   for (const string of strings) {
-    const [next] = freeNear(work, string, spare);
-    if (next === undefined) return false;
-    spare.splice(spare.indexOf(next), 1);
-    stringSet(work, string, withPanel(panelsOn(work, string), next, work.site));
+    let list = panelsOn(work, string);
+    while (list.length < length) {
+      const next = freeNear(work, list, spare);
+      if (next === undefined) return false;
+      spare.splice(spare.indexOf(next), 1);
+      list = withPanel(list, next, work.site);
+    }
+    fed.push(list);
   }
+  for (const [i, string] of strings.entries()) stringSet(work, string, fed[i] ?? []);
   return true;
 }
+
+/** The panels on the longest string of a pair: one of them may be shorter by a panel taken off. */
+export const longestOf = (work: WiringWork, { strings }: Pair): number =>
+  Math.max(...strings.map((string) => panelsOn(work, string).length));
 
 /** A pair that gives a panel to the strings beside it, or takes one of theirs; `false` where none has one. */
 function sharedBeside(work: WiringWork, me: WiredString, mine: Pair, by: 1 | -1): boolean {
@@ -214,11 +233,8 @@ export function stringStepped(
   const top = mine.span?.never ?? Number.POSITIVE_INFINITY;
   // Past an end only a step back towards it is let through.
   if ((by > 0 && length > top) || (by < 0 && length < least(mine))) return null;
-  const more = by > 0 ? freeNear(work, me, free) : [];
-  const done =
-    by > 0 && more.length >= mine.strings.length
-      ? fedFrom(work, mine, more)
-      : sharedBeside(work, me, mine, by);
+  const feeds = by > 0 && longestOf(work, mine) <= length;
+  const done = (feeds && fedTo(work, mine, length, free)) || sharedBeside(work, me, mine, by);
   if (!done) return null;
   byPerson(work, id);
   return wiringOfWork(work);

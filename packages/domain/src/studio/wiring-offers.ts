@@ -1,9 +1,15 @@
 import type { WiringAir } from './wiring';
-import type { BoxFacts, WiringRules, WiringSpot } from './wiring-lengths';
-import { boxesOff, type NoPlan, panelsLost, type WiringPlan, wiringPlanOf } from './wiring-maker';
+import {
+  BIT_BIG_PERCENT,
+  type BoxFacts,
+  type WiringRules,
+  type WiringSpot,
+} from './wiring-lengths';
+import { boxesOff, panelsLost, type WiringPlan, wiringPlanOf } from './wiring-maker';
 import { BAND_ELSE, BEST_PERCENT, type MakerBox, makerBoxOf, panelKw } from './wiring-maker-box';
 import type { RoofPanels } from './wiring-maker-groups';
-import { phasesOrGuess, type SupplyRefusal, supplyRefuses } from './wiring-supply';
+import type { ModelRefusal, NoPlan } from './wiring-shapes';
+import { phasesOrGuess, supplyRefuses } from './wiring-supply';
 
 /**
  * Which inverter the studio offers for a roof (`T-M05-006`), and how many of it. Price never decides: who
@@ -38,16 +44,11 @@ export interface WiringOffer {
   readonly standsAlone: boolean;
 }
 
-/** Why a model is not for this roof. */
-export type ModelRefusal = SupplyRefusal | NoPlan | 'no_sheet';
-
 export type ModelChoice =
   | { readonly key: string; readonly offer: WiringOffer }
   | { readonly key: string; readonly why: ModelRefusal };
 
 const PERCENT = 100;
-/** An inverter is offered a bit too big from this many percent, where none suits better. */
-const BIT_BIG_PERCENT = 60;
 /** Of several inverters each holds nearly its even part from this share of it. */
 const EVEN_SHARE = 0.8;
 /** A second offer, with more inverters, only from this many kW of panels. */
@@ -94,7 +95,8 @@ const offered = ({ model }: Weighed, count: number, plan: WiringPlan): WiringOff
 function offersOfModel(weighed: Weighed, panels: RoofPanels): readonly WiringOffer[] | NoPlan {
   const { likely, box } = weighed;
   const offers: WiringOffer[] = [];
-  let why: NoPlan = 'too_few';
+  // Why the fewest of them cannot be: one alone that starts no string says more than two that do not.
+  let why: NoPlan | null = null;
   for (const count of new Set([Math.max(1, likely - 1), likely, likely + 1])) {
     // The slow search only where the panels may fit in so many.
     const load = box.band.to * count;
@@ -104,9 +106,9 @@ function offersOfModel(weighed: Weighed, panels: RoofPanels): readonly WiringOff
       panels.count <= load || count === likely,
     );
     if (answer.ok) offers.push(offered(weighed, count, answer.plan));
-    else why = answer.why;
+    else why ??= answer.why;
   }
-  return offers.length > 0 ? offers : why;
+  return offers.length > 0 ? offers : (why ?? 'too_few');
 }
 
 const percentOf = ({ plan }: WiringOffer): number =>
@@ -147,6 +149,29 @@ function modelsHere(ask: OffersAsk) {
   }
   return { phases, kw, weighed, refused };
 }
+
+/** How many panels an inverter needs, and whether a string asks for them, so that they face one way. */
+export interface FewestPanels {
+  readonly count: number;
+  readonly oneWay: boolean;
+}
+
+/**
+ * The fewest panels with which an inverter of the catalog may be offered: a string starts, and it is a bit
+ * big at most. `null`: no inverter may join here at all.
+ */
+export function fewestPanelsOf(ask: OffersAsk): FewestPanels | null {
+  const each = Math.max(...ask.panels.sorts.map(panelKw));
+  const needs = modelsHere(ask).weighed.map(({ model, box }) => {
+    const fills = ((model.spec.acKw ?? 0) * (BIT_BIG_PERCENT - ROUNDS)) / PERCENT / each;
+    const count = Math.max(box.least, Math.ceil(fills));
+    return { count, oneWay: count === box.least };
+  });
+  const [least] = needs.sort((a, b) => a.count - b.count || Number(a.oneWay) - Number(b.oneWay));
+  return least ?? null;
+}
+/** A percent is rounded before it is weighed: this much less is as good. */
+const ROUNDS = 0.5;
 
 /** The models that are tried for the offer: on a big site only those nearest in kW. */
 function triedFor({ panels }: OffersAsk, weighed: readonly Weighed[], kw: number) {

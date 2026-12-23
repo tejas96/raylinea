@@ -16,7 +16,9 @@ const STRING = {
   panels: /*i18n*/ { id: '{count, plural, one {# panel} other {# panels}}' },
   freeToo: /*i18n*/ { id: '{panels}, {free, number} on no string' },
   fit: /*i18n*/ { id: '{least, number} to {most, number} fit' },
+  noneGives: /*i18n*/ { id: 'No string can give a panel' },
   equal: /*i18n*/ { id: 'Strings on one input stay equal' },
+  andMore: /*i18n*/ { id: 'and {count, number} more' },
   hint: /*i18n*/ { id: 'Tap or drag panels to add them.' },
   less: /*i18n*/ { id: 'One panel less' },
   more: /*i18n*/ { id: 'One panel more' },
@@ -45,6 +47,7 @@ const FIX = {
   all: /*i18n*/ { id: 'Make all {strings, number} {count, number} long' },
   parts: /*i18n*/ { id: 'Make {lengths}' },
   partsMany: /*i18n*/ { id: 'Make {count, number} strings' },
+  andFree: /*i18n*/ { id: '{made}, {count, number} free' },
 } as const;
 
 const LIST = {
@@ -64,6 +67,7 @@ const PLACE = {
   how: /*i18n*/ { id: 'Tap one here or on the roof. It moves to this place.' },
   full: /*i18n*/ { id: 'no room' },
   otherWay: /*i18n*/ { id: 'other way' },
+  otherPanel: /*i18n*/ { id: 'other panel' },
   only: /*i18n*/ { id: '{count, number} only' },
   tooLong: /*i18n*/ { id: 'too long' },
   tooShort: /*i18n*/ { id: 'too short' },
@@ -74,11 +78,11 @@ const PLACE = {
 const FREE = {
   join: /*i18n*/ { id: 'Join it' },
   joinTo: /*i18n*/ { id: 'It joins string {nth}' },
+  joinFar: /*i18n*/ { id: 'It joins string {nth}, with {length} more cable' },
   more: /*i18n*/ { id: 'One more inverter' },
   moreWhy: /*i18n*/ {
     id: '{panels, plural, one {{count, number} then. The # panel makes power} other {{count, number} then. All # panels make power}}',
   },
-  noMore: /*i18n*/ { id: 'No more fit here' },
   bigger: /*i18n*/ { id: 'One bigger inverter' },
   biggerWhy: /*i18n*/ {
     id: '{count, plural, one {{kw} takes the # panel} other {{kw} takes all #}}',
@@ -110,9 +114,10 @@ function fixWord(t: T, fix: StringFix): TranslatedText {
       ? t(FIX.partsMany, { count: lengths.length })
       : t(FIX.parts, { lengths: listed(t, lengths) });
   }
-  const { strings, length: count } = fix;
-  if (strings === 1) return t(FIX.it, { count });
-  return strings === 2 ? t(FIX.both, { count }) : t(FIX.all, { strings, count });
+  const { strings, length: count, off } = fix;
+  const many = strings === 2 ? t(FIX.both, { count }) : t(FIX.all, { strings, count });
+  const made = strings === 1 ? t(FIX.it, { count }) : many;
+  return off === 0 ? made : t(FIX.andFree, { made, count: off });
 }
 
 function refusedWord(t: T, refused: PlaceRefusal): TranslatedText {
@@ -121,6 +126,8 @@ function refusedWord(t: T, refused: PlaceRefusal): TranslatedText {
       return t(PLACE.full);
     case 'other_way':
       return t(PLACE.otherWay);
+    case 'other_panel':
+      return t(PLACE.otherPanel);
     case 'other_length':
       return t(PLACE.only, { count: refused.length });
     case 'too_long':
@@ -158,6 +165,7 @@ export function studioWiringStringsWords(t: T) {
     panelsFree: (count: number, free: number): TranslatedText =>
       free === 0 ? panels(count) : t(STRING.freeToo, { panels: panels(count), free }),
     fit: (least: number, most: number) => t(STRING.fit, { least, most }),
+    noneGives: t(STRING.noneGives),
     equal: t(STRING.equal),
     hint: t(STRING.hint),
     less: t(STRING.less),
@@ -178,12 +186,14 @@ export function studioWiringStringsWords(t: T) {
         title: t(WRONG.unequal, { count: nths.length, strings: listed(t, nths) }),
         line: t(WRONG.share, { input, counts: listed(t, counts) }),
       }),
-      waits: (coldV: number, startV: number, say: WiringFigures): SaidWrong => ({
+      waits: (coldV: number, worksV: number, say: WiringFigures): SaidWrong => ({
         title: t(WRONG.waits, { volts: say.number(coldV) }),
-        line: t(WRONG.waitsWhy, { volts: say.number(startV) }),
+        line: t(WRONG.waitsWhy, { volts: say.number(worksV) }),
       }),
     },
     fix: (fix: StringFix) => fixWord(t, fix),
+    /** Strings that changed too and have no room in the line. */
+    andMore: (count: number) => t(STRING.andMore, { count }),
     list: {
       allOn: (count: number) => t(LIST.allOn, { count }),
       /** "Input 1 · 66 m of cable"; `length` `null` while the cables are worked out. */
@@ -202,11 +212,12 @@ export function studioWiringStringsWords(t: T) {
     },
     free: {
       join: t(FREE.join),
-      joinTo: (nth: number) => t(FREE.joinTo, { nth }),
+      /** `length`: how much more cable it takes, where that is a lot. */
+      joinTo: (nth: number, length: string | null) =>
+        length === null ? t(FREE.joinTo, { nth }) : t(FREE.joinFar, { nth, length }),
       more: t(FREE.more),
-      /** `count` inverters then; `null`: no more of them fit. */
-      moreWhy: (count: number | null, all: number): TranslatedText =>
-        count === null ? t(FREE.noMore) : t(FREE.moreWhy, { count, panels: all }),
+      /** `count` inverters then. */
+      moreWhy: (count: number, all: number) => t(FREE.moreWhy, { count, panels: all }),
       bigger: t(FREE.bigger),
       biggerWhy: (kw: string, count: number) => t(FREE.biggerWhy, { kw, count }),
       away: (count: number) => t(FREE.away, { count }),

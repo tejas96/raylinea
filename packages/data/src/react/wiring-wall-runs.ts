@@ -1,5 +1,10 @@
-import { FULL_SUN_HOURS, type ModelPoint, SUNNY_HOURS } from '@raylinea/domain';
-import type { WallHours, WallMetre } from '@raylinea/domain/studio-kernel';
+import {
+  FULL_SUN_HOURS,
+  type ModelPoint,
+  SUNNY_HOURS,
+  type WallHours,
+  type WallMetre,
+} from '@raylinea/domain';
 
 /** How much sun a place of a wall gets: little, some, or most of the day. */
 export type WallTone = 'cool' | 'warm' | 'hot';
@@ -19,7 +24,7 @@ export interface WallRun {
   readonly hours: number;
   /** Its two feet and its two heads. */
   readonly corners: readonly [ModelPoint, ModelPoint, ModelPoint, ModelPoint];
-  /** Where its hours are written, and the way the wall looks. */
+  /** Where its hours are written: on that metre, so a thing put there gets as many. And the way the wall looks. */
   readonly at: ModelPoint;
   readonly out: { readonly east: number; readonly north: number };
 }
@@ -35,6 +40,20 @@ const SAYS_M = 2;
 /** The hours are written at this share of the stretch's height. */
 const SAID_AT = 0.86;
 const HALF = 0.5;
+
+/** A thing no further than this from the wall's face hangs on it. */
+const HANGS_M = 0.6;
+
+/** Whether a thing hangs on this stretch of the wall. */
+export function hangsOn({ corners, out }: WallRun, middle: ModelPoint): boolean {
+  const [from, to] = corners;
+  const run = { east: to.east - from.east, north: to.north - from.north };
+  const at = { east: middle.east - from.east, north: middle.north - from.north };
+  const share =
+    (at.east * run.east + at.north * run.north) / (run.east * run.east + run.north * run.north);
+  const off = at.east * out.east + at.north * out.north;
+  return share >= 0 && share <= 1 && Math.abs(off) <= HANGS_M;
+}
 
 const joins = (a: WallMetre, b: WallMetre): boolean =>
   toneOf(a.hours) === toneOf(b.hours) && Math.abs(a.floorM - b.floorM) < SAME_FLOOR_M;
@@ -63,14 +82,19 @@ export function wallRunsOf(walls: readonly WallHours[]): readonly (WallRun & { s
       const low = first.floorM + FROM_M;
       const high = Math.min(first.floorM + TO_M, ...of.map(({ topM }) => topM));
       if (high <= low) return [];
-      const hours = Math.max(...of.map((metre) => metre.hours));
+      const middle = (of.length - 1) * HALF;
+      const [sunniest = 0] = [...of.keys()].sort(
+        (a, b) =>
+          (of[b]?.hours ?? 0) - (of[a]?.hours ?? 0) || Math.abs(a - middle) - Math.abs(b - middle),
+      );
+      const hours = of[sunniest]?.hours ?? 0;
       const foot = [pointAt(from, low), pointAt(to, low)] as const;
       const head = [pointAt(from, high), pointAt(to, high)] as const;
       return [
         {
           ...{ key: `${nth}:${from}`, tone: toneOf(hours), hours, out: wall.out },
           corners: [...foot, ...head] as const,
-          at: pointAt((from + to) * HALF, low + (high - low) * SAID_AT),
+          at: pointAt(from + sunniest + HALF, low + (high - low) * SAID_AT),
           said: (to - from) * share >= SAYS_M,
         },
       ];

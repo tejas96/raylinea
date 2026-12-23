@@ -18,6 +18,10 @@ const MARK = {
   board: /*i18n*/ { id: 'Breaker box' },
   main: /*i18n*/ { id: 'Main breaker box' },
   joins: /*i18n*/ { id: 'Main electrical panel' },
+  solarMeter: /*i18n*/ { id: 'Solar meter' },
+  lock: /*i18n*/ { id: 'Lock switch' },
+  controller: /*i18n*/ { id: 'Controller' },
+  looks: /*i18n*/ { id: '{string}. It needs a look' },
   inside: /*i18n*/ { id: '{inverter} goes inside' },
   inverters: /*i18n*/ { id: '{count, plural, one {# inverter} other {# inverters}}' },
   sun: /*i18n*/ { id: '{count, number} h' },
@@ -25,12 +29,19 @@ const MARK = {
   move: /*i18n*/ { id: 'Move {what}' },
 } as const;
 
-const THING = { meter: MARK.meter, ac: MARK.board, main: MARK.main, joins: MARK.joins } as const;
+const THING = {
+  ...{ meter: MARK.meter, ac: MARK.board, main: MARK.main, joins: MARK.joins },
+  ...{ solar_meter: MARK.solarMeter, lock_switch: MARK.lock, controller: MARK.controller },
+} as const;
 
 export function studioWiringMarksWords(t: T) {
   return {
     panels: (count: number) => t(MARK.panels, { count }),
-    openString: (nth: number, count: number) => t(MARK.string, { nth, count }),
+    /** `looks`: something is wrong with it, which its red or amber tag says to the eye. */
+    openString: (nth: number, count: number, looks: boolean): TranslatedText => {
+      const string = t(MARK.string, { nth, count });
+      return looks ? t(MARK.looks, { string }) : string;
+    },
     openFree: (count: number) => t(MARK.free, { count }),
     thing: (what: keyof typeof THING, guess: boolean) => t(guess ? MARK.guess : THING[what]),
     inside: (inverter: string) => t(MARK.inside, { inverter }),

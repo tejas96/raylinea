@@ -1,6 +1,6 @@
 import type { GroundPoint } from './ground';
-import { type CableHand, endsOnBox, type StudioWiring } from './wiring';
-import { boardNow } from './wiring-boards';
+import { type CableHand, endsOnBox, type StudioWiring, type WiredBoard } from './wiring';
+import { boardNow, boardsOf } from './wiring-boards';
 import { type BoxId, type CableNamed, cableNamed, cableNameOf, type StringId } from './wiring-ids';
 
 /** The cables a person bent (`T-M05-006`), each kept while what it serves is there. */
@@ -70,6 +70,28 @@ export function bendKept(
     : { ...bend, cable: name, points };
 }
 
+/** A thing cables end at: an inverter, a board, or where solar joins. */
+type MovedThing =
+  | { readonly of: 'box'; readonly box: BoxId }
+  | { readonly of: 'board'; readonly board: Pick<WiredBoard, 'kind' | 'boxes'> }
+  | { readonly of: 'joins' };
+
+/** The boards that the last cable goes through; a controller has only a thin wire of its own. */
+const ON_LAST_WAY: ReadonlySet<WiredBoard['kind']> = new Set([
+  ...(['main', 'solar_meter', 'lock_switch'] as const),
+]);
+
+/** Whether a cable of the grid's side begins or ends at a board; `many`: the AC boards end at a main one. */
+function onBoard(
+  { kind, boxes }: Pick<WiredBoard, 'kind' | 'boxes'>,
+  cable: CableNamed,
+  many: boolean,
+): boolean {
+  if (cable.of === 'meter') return ON_LAST_WAY.has(kind) || (kind === 'ac' && !many);
+  if (kind === 'main') return cable.of === 'board';
+  return kind === 'ac' && (cable.of === 'box' || cable.of === 'board') && boxes.includes(cable.box);
+}
+
 /** A bend that is this much farther from the thing than before is no longer on the cable's way to it. */
 const LEFT_BEHIND_M = 3;
 
@@ -79,7 +101,7 @@ const LEFT_BEHIND_M = 3;
  */
 export function bendsFollowed(
   wiring: StudioWiring,
-  thing: { readonly of: 'box'; readonly box: BoxId } | { readonly of: 'meter' },
+  thing: MovedThing,
   from: GroundPoint,
   to: GroundPoint,
 ): StudioWiring {
@@ -90,8 +112,11 @@ export function bendsFollowed(
       .filter((each) => thing.of === 'box' && endsOnBox(each.to) && each.to.box === thing.box)
       .map(({ id }) => id),
   );
+  const many = boardsOf(wiring.boxes).length > 1;
   const leadsTo = (cable: CableNamed | null): boolean => {
-    if (cable === null || thing.of === 'meter') return cable?.of === 'meter';
+    if (cable === null) return false;
+    if (thing.of === 'joins') return cable.of === 'meter';
+    if (thing.of === 'board') return onBoard(thing.board, cable, many);
     if (cable.of === 'string') return ownStrings.has(cable.string);
     return 'box' in cable && cable.box === thing.box;
   };

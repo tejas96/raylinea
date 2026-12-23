@@ -30,7 +30,7 @@ function Cells({ cells, nth }: { cells: readonly StringCell[]; nth: number }) {
 
 /** What is wrong with the string, in two lines; `null` with nothing. */
 function wrongOf(view: StringCardView, facts: WiringFacts) {
-  const { fault, span, volts, twins, where, startV } = view;
+  const { fault, span, volts, twins, where } = view;
   const { wrong } = facts.words.wiring.string;
   const { say } = facts;
   if ((fault === 'breaks' || fault === 'over_limit') && span !== null && volts !== null)
@@ -42,12 +42,15 @@ function wrongOf(view: StringCardView, facts: WiringFacts) {
       where.input,
       twins.map(({ panels }) => panels),
     );
-  if (fault === 'waits' && volts !== null && startV !== null)
-    return wrong.waits(volts.coldV, startV, say);
+  if (fault === 'waits' && volts !== null && span !== null)
+    return wrong.waits(volts.coldV, span.worksV, say);
   if (fault === null) return null;
   // Any other kind is said as the list of faults says it.
   return facts.words.wiring.fault.said(
-    { kind: 'string', string: view.nth, fault, panels: view.panels, volts },
+    {
+      fault: { kind: 'string', string: view.nth, fault, panels: view.panels, volts },
+      ...{ all: false, many: 1 },
+    },
     1,
     say,
   );
@@ -57,8 +60,10 @@ function wrongOf(view: StringCardView, facts: WiringFacts) {
 function Count({ facts, view }: { facts: WiringFacts; view: StringCardView }) {
   const { moves, editable } = facts.studio.wiring;
   const words = facts.words.wiring.string;
-  const { cells, nth, span, panels, free } = view;
+  const { cells, nth, span, panels, free, only } = view;
   const count = words.panelsFree(panels, free);
+  // It could be longer, but no panel is free and no string beside it can miss one.
+  const alone = editable && !only && !view.more && span !== null && panels < span.most;
   return (
     <div className="hg-string-count">
       <div className="hg-string-steps">
@@ -76,7 +81,9 @@ function Count({ facts, view }: { facts: WiringFacts; view: StringCardView }) {
       </div>
       <div className="hg-string-scale" data-steps={editable}>
         <span aria-live="polite">{count}</span>
-        {span === null ? null : <span>{words.fit(span.least, span.most)}</span>}
+        {span === null ? null : (
+          <span>{alone ? words.noneGives : words.fit(span.least, span.most)}</span>
+        )}
       </div>
     </div>
   );
@@ -117,13 +124,15 @@ function Acts({ facts, view }: { facts: WiringFacts; view: StringCardView }) {
 /** Every string after a change, so the one that gave or took a panel is seen (`A7`). */
 function All({ facts, view }: { facts: WiringFacts; view: StringCardView }) {
   const { all, twins, fault } = view;
-  if (all === null || all.length < 2) return null;
+  if (all === null || all.chips.length < 2) return null;
+  const said = facts.words.wiring.string;
   return (
     <div className="hg-string-all">
-      {all.slice(0, ALL_MOST).map((chip) => (
+      {all.chips.map((chip) => (
         <StringPill key={chip.id} chip={chip} />
       ))}
-      {twins.length > 1 && fault === null ? <small>{facts.words.wiring.string.equal}</small> : null}
+      {all.more > 0 ? <small>{said.andMore(all.more)}</small> : null}
+      {twins.length > 1 && fault === null ? <small>{said.equal}</small> : null}
     </div>
   );
 }
@@ -147,7 +156,12 @@ export function StudioWiringString({ facts, view }: { facts: WiringFacts; view: 
       link={{ label: at, said: said.openWhere(at), onPress: () => moves.openBox(view.to) }}
       onClose={moves.close}
       foot={{
-        hint: view.ends !== null ? said.endsAt(view.ends) : quiet ? said.hint : null,
+        hint:
+          view.ends !== null
+            ? said.endsAt(view.ends)
+            : quiet && !(view.only && view.free === 0)
+              ? said.hint
+              : null,
         act: <Acts {...{ facts, view }} />,
       }}
     >
@@ -160,5 +174,3 @@ export function StudioWiringString({ facts, view }: { facts: WiringFacts; view: 
     </WiringCard>
   );
 }
-/** Past this many, the strings are read on the roof and in *Strings*. */
-const ALL_MOST = 12;

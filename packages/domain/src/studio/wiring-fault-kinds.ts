@@ -20,6 +20,12 @@ export type WiringFault =
     }
   /** Its wall or its roof is gone. */
   | { readonly kind: 'gone'; readonly box: number; readonly from: 'wall' | 'roof' }
+  /** The wall or the roof of the meter is gone, or of the main electrical panel where solar joins. */
+  | {
+      readonly kind: 'meter_gone';
+      readonly of: 'meter' | 'joins';
+      readonly from: 'wall' | 'roof';
+    }
   /** Something stands over it, or it cannot stand there any more. */
   | { readonly kind: 'blocked'; readonly box: number; readonly why: NoPlace | 'walkway' }
   /** Made for inside, and it stands in the rain. */
@@ -42,14 +48,25 @@ export type WiringFault =
       readonly cable: CableName;
       readonly string: number | null;
       readonly lossPercent: number;
+      /** It is the thickest cable there is: only a shorter way loses less. */
+      readonly thickest: boolean;
     }
-  /** No way leads from a string to its inverter. */
-  | { readonly kind: 'no_way'; readonly string: number }
+  /** No way leads from a string to its inverter; `null`: from an inverter to the meter. */
+  | { readonly kind: 'no_way'; readonly string: number | null }
   | { readonly kind: 'free'; readonly panels: number }
   | { readonly kind: 'cold_guess'; readonly coldC: number; readonly km: number | null }
   | { readonly kind: 'in_sun'; readonly box: number; readonly hours: number }
-  | { readonly kind: 'way_out' | 'walk' | 'empty'; readonly box: number }
-  | { readonly kind: 'full' | 'big'; readonly box: number; readonly percent: number }
+  | { readonly kind: 'way_out' | 'empty'; readonly box: number }
+  /** Less than `underM` before it is free for a person to pass. */
+  | { readonly kind: 'walk'; readonly box: number; readonly underM: number }
+  | { readonly kind: 'full' | 'big' | 'too_big'; readonly box: number; readonly percent: number }
+  /** Some of its panels stand in shade for much of the day, and all of it gives less. */
+  | {
+      readonly kind: 'shaded';
+      readonly string: number;
+      readonly panels: number;
+      readonly lessPercent: number;
+    }
   /** A number of its datasheet is missing, and one is guessed. */
   | { readonly kind: 'guessed'; readonly box: number; readonly amps: number }
   | { readonly kind: 'phase_gap'; readonly kw: number }
@@ -66,6 +83,7 @@ export type FaultKind = WiringFault['kind'];
 /** Every kind, the worst first: the list and the bar go by it. */
 export const FAULT_KINDS: readonly FaultKind[] = [
   'gone',
+  'meter_gone',
   'string',
   'blocked',
   'indoors',
@@ -81,12 +99,14 @@ export const FAULT_KINDS: readonly FaultKind[] = [
   'empty',
   'full',
   'cold_guess',
+  'too_big',
+  'big',
   'guessed',
+  'shaded',
   'loses',
   'way_out',
   'in_sun',
   'walk',
-  'big',
   'phase_gap',
   'shut_off',
   'transformer',

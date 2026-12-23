@@ -52,7 +52,7 @@ export function SiteConnectionFields({
       <SegmentedControl
         label={words.phase}
         fill
-        value={form.supplyPhase}
+        value={form.supplyPhase ?? ''}
         options={phaseOptionsOf(words)}
         onChange={(value) => {
           const phase = phaseOf(value);

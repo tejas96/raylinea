@@ -20,6 +20,7 @@ import { StudioWiringModels } from './StudioWiringModels';
 import { StudioWiringMove } from './StudioWiringMove';
 import { StudioWiringNumber } from './StudioWiringNumber';
 import { StudioWiringOffer } from './StudioWiringOffer';
+import { StudioWiringShade } from './StudioWiringShade';
 import { StudioWiringString } from './StudioWiringString';
 import {
   StudioWiringFree,
@@ -37,7 +38,7 @@ function Part({ facts, onAdd }: { facts: WiringFacts; onAdd: (() => void) | null
     case 'meter':
       return <StudioWiringMeter {...{ facts, ...foot }} />;
     case 'offer':
-      return <StudioWiringOffer {...{ facts, onAdd }} offer={foot.offer} />;
+      return <StudioWiringOffer {...{ facts, onAdd, ...foot }} />;
     case 'models':
       return <StudioWiringModels {...{ facts, onAdd, panels, ...foot }} />;
     case 'string':
@@ -47,7 +48,7 @@ function Part({ facts, onAdd }: { facts: WiringFacts; onAdd: (() => void) | null
     case 'box':
       return <StudioWiringBox facts={facts} view={foot.box} />;
     case 'boxes':
-      return <StudioWiringBoxes facts={facts} view={foot.boxes} />;
+      return <StudioWiringBoxes facts={facts} view={foot.boxes} near={foot.near} />;
     case 'remove':
       return <StudioWiringRemove facts={facts} view={foot.remove} />;
     case 'place':
@@ -60,6 +61,8 @@ function Part({ facts, onAdd }: { facts: WiringFacts; onAdd: (() => void) | null
       return <StudioWiringNumber key={foot.number.number.of} facts={facts} view={foot.number} />;
     case 'free':
       return <StudioWiringFree facts={facts} free={foot.free} />;
+    case 'shade':
+      return <StudioWiringShade key={foot.shade.string.id} facts={facts} shade={foot.shade} />;
     case 'faults':
       return <StudioWiringFaults {...{ facts, ...foot }} />;
     case 'checks':

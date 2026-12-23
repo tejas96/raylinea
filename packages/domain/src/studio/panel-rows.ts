@@ -217,6 +217,10 @@ export const columnOf = (row: Pick<PanelRow, 'across'>, lay: RowLay, cell: numbe
   return side === 0 ? place : row.across - 1 - place;
 };
 
+/** The same column, off the row's shape alone. */
+export const columnIn = ({ across, up }: Pick<PanelRow, 'across' | 'up'>, cell: number): number =>
+  cell < across * up ? cell % across : across - 1 - (cell % across);
+
 /** The panel on the other side of a tent, which stands and goes with this one; `null` in a plain row. */
 export function mateOf(
   { form, across, up }: Pick<PanelRow, 'form' | 'across' | 'up'>,

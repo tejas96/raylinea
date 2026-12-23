@@ -1,59 +1,48 @@
 'use client';
-import type { BoxesNote, BoxesView, BoxTile, RemoveView } from '@raylinea/data/react';
+import type { BoxesNote, BoxesView, FaultShown, RemoveView } from '@raylinea/data/react';
 import type { WiringFault } from '@raylinea/domain';
 import { sliderWords } from '@raylinea/i18n';
 import { useTranslate } from '@raylinea/i18n/react';
-import { Button, IconButton, Pressable, ShellGlyph, Slider } from '@raylinea/ui';
-import { useState } from 'react';
-import { DoneButton, WiringCard, type WiringFacts } from './StudioWiringCard';
-import { InverterArt, StringDot, WiringAct, WiringNote, WiringRow } from './StudioWiringParts';
+import { Button, IconButton, ShellGlyph, Slider } from '@raylinea/ui';
+import { useEffect, useRef, useState } from 'react';
+import { BoxPicture, StringDots } from './StudioWiringBoxTile';
+import { DoneButton, WiringCard, type WiringFacts, WiringFailed } from './StudioWiringCard';
+import { InverterArt, WiringAct, WiringNote, WiringRow } from './StudioWiringParts';
 import { WiringTyped } from './StudioWiringTyped';
 import { inverterName, inverterSize } from './wiring-name';
 
-/** Past this many strings a picture says only how many panels it has. */
-const DOTS_MOST = 4;
+/** The site's meter or its bill does not allow it: no other number of inverters helps. */
+const ofSite = ({ kind }: WiringFault): boolean =>
+  kind === 'over_load' ||
+  kind === 'one_phase_meter' ||
+  kind === 'three_phase' ||
+  kind === 'one_phase' ||
+  kind === 'other_volts';
 
-/** One inverter as a small picture: its number, the colours of its strings, its panels. */
-function Tile({ tile, facts, mixed }: { tile: BoxTile; facts: WiringFacts; mixed: boolean }) {
-  const { words, studio, say } = facts;
-  const said = words.wiring;
-  const { nth, kw, strings, panels, fault, box } = tile;
-  const size = kw === null ? '' : say.kw(kw);
-  const tone = fault === null ? '' : ` hg-wiring-tone-${fault.tone}`;
-  return (
-    <Pressable
-      className={`hg-wiring-box-tile${tone}`}
-      accessibilityLabel={said.box.tile(nth, size, panels)}
-      onPress={() => studio.wiring.moves.openBox(box)}
-    >
-      <span className="hg-wiring-box-nth">{nth}</span>
-      <InverterArt />
-      {strings.length > DOTS_MOST ? null : (
-        <span className="hg-wiring-box-dots">
-          {strings.map((chip) => (
-            <StringDot key={chip.id} nth={chip.nth} size="sm" />
-          ))}
-        </span>
-      )}
-      <b>{said.string.panels(panels)}</b>
-      {mixed && kw !== null ? <small>{size}</small> : null}
-    </Pressable>
-  );
-}
+/** What the site does not allow, where it may still stand so. */
+const warnsOfSite = (note: BoxesNote): boolean =>
+  note.kind === 'fault' && note.fault.tone === 'amber' && ofSite(note.fault.fault);
 
-/** What a press on a fault of one inverter does here: the same number shared evenly, or one more. */
-function faultActOf(fault: WiringFault, view: BoxesView, facts: WiringFacts) {
+/** It stands where it cannot: no other number of inverters helps, another place does. */
+const ofPlace = ({ kind }: WiringFault): boolean =>
+  kind === 'gone' || kind === 'blocked' || kind === 'indoors';
+
+/** What a press on a fault does here: the same number shared evenly, or one more; else what puts it right. */
+function faultActOf(shown: FaultShown, view: BoxesView, facts: WiringFacts) {
+  const { fault } = shown;
   const { moves } = facts.studio.wiring;
   const { note } = facts.words.wiring.box;
-  if (fault.kind === 'big') return null;
+  if (fault.kind === 'big' || fault.kind === 'too_big') return null;
+  if (fault.kind === 'free') return { word: null, act: moves.openFree };
+  // Of many in a bad place each has its own picture here.
+  if (ofPlace(fault) && shown.many > 1) return null;
+  if (ofSite(fault) || ofPlace(fault)) return { word: null, act: () => moves.openFault(shown) };
   // One is full while others have room: the panels are only shared badly.
   const uneven =
     fault.kind === 'empty' ||
     view.boxes.some((box) => box.fault === null && box.nth !== boxOfFault(fault));
   if (uneven) return { word: note.tapEven, act: moves.shareEvenly };
-  return view.more === true
-    ? { word: note.tapAdd, act: () => moves.count(view.boxes.length + 1) }
-    : null;
+  return view.more === true ? { word: note.tapAdd, act: () => moves.count(view.count + 1) } : null;
 }
 const boxOfFault = (fault: WiringFault): number | null => ('box' in fault ? fault.box : null);
 
@@ -63,7 +52,7 @@ function Note({ note, view, facts }: { note: BoxesNote; view: BoxesView; facts: 
   const { moves, editable } = studio.wiring;
   const said = words.wiring.box.note;
   if (note.kind === 'swapped') {
-    const count = view.boxes.length;
+    const { count } = view;
     const to = inverterSize(note.to, words.wiring, say, count);
     const from = inverterSize(note.from, words.wiring, say, count);
     return <WiringNote tone="info" title={said.swapped(to, from)} line={null} />;
@@ -82,16 +71,12 @@ function Note({ note, view, facts }: { note: BoxesNote; view: BoxesView; facts: 
   if (note.kind === 'refused') {
     return <WiringNote tone="amber" title={said.noMore} line={said.noMoreWhy} />;
   }
-  const { fault, tone, all } = note.fault;
-  const { title, line } = words.wiring.fault.said(fault, all ? 'all' : view.boxes.length, say);
-  const way = editable ? faultActOf(fault, view, facts) : null;
+  if (note.kind === 'failed') return <WiringFailed facts={facts} />;
+  const { tone } = note.fault;
+  const { title, line } = words.wiring.fault.said(note.fault, view.boxes.length, say);
+  const way = editable ? faultActOf(note.fault, view, facts) : null;
   return (
-    <WiringNote
-      tone={tone}
-      title={title}
-      line={way === null ? line : way.word}
-      onPress={way?.act ?? null}
-    />
+    <WiringNote tone={tone} title={title} line={way?.word ?? line} onPress={way?.act ?? null} />
   );
 }
 
@@ -99,7 +84,8 @@ function Note({ note, view, facts }: { note: BoxesNote; view: BoxesView; facts: 
 function Pictures({ view, facts }: { view: BoxesView; facts: WiringFacts }) {
   const { moves, editable } = facts.studio.wiring;
   const words = facts.words.wiring.box;
-  const count = view.boxes.length;
+  // The number a press asked for: a second press while it is worked out counts on from there.
+  const { count } = view;
   return (
     <div className="hg-wiring-count" data-steps={editable}>
       {editable ? (
@@ -107,9 +93,14 @@ function Pictures({ view, facts }: { view: BoxesView; facts: WiringFacts }) {
           <ShellGlyph name="minus" size="md" />
         </IconButton>
       ) : null}
-      <div className="hg-wiring-boxes" data-count={count}>
+      <div className="hg-wiring-boxes" data-count={view.boxes.length}>
         {view.boxes.map((tile) => (
-          <Tile key={tile.box} {...{ tile, facts }} mixed={view.name === null} />
+          <BoxPicture
+            key={tile.box}
+            {...{ tile, facts }}
+            mixed={view.name === null}
+            noted={view.note?.kind === 'fault' ? view.note.fault.fault.kind : null}
+          />
         ))}
       </div>
       {editable ? (
@@ -130,9 +121,12 @@ function Many({
   view,
   facts,
   slider,
+  near,
 }: {
   view: BoxesView;
   facts: WiringFacts;
+  /** The inverter that was touched: the list opens on it. */
+  near: string | null;
   slider: NonNullable<BoxesView['slider']>;
 }) {
   const t = useTranslate();
@@ -140,7 +134,12 @@ function Many({
   const { moves, editable } = studio.wiring;
   const said = words.wiring;
   const [held, setHeld] = useState<number | null>(null);
-  const count = view.boxes.length;
+  const { count } = view;
+  const list = useRef<HTMLUListElement>(null);
+  const at = view.boxes.findIndex(({ box }) => box === near);
+  useEffect(() => {
+    if (at > 0) list.current?.children[at]?.scrollIntoView({ block: 'center' });
+  }, [at]);
   return (
     <>
       {editable ? (
@@ -169,15 +168,20 @@ function Many({
           />
         </WiringTyped>
       ) : null}
-      <ul className="hg-wiring-list">
+      <ul ref={list} className="hg-wiring-list">
         {view.boxes.map((tile) => (
           <WiringRow
             key={tile.box}
             lead={<InverterArt />}
             title={said.box.name(tile.nth)}
-            line={said.box.tile(tile.nth, tile.kw === null ? '' : say.kw(tile.kw), tile.panels)}
+            line={said.box.row(tile.kw === null ? null : say.kw(tile.kw), tile.panels)}
             tone={tile.fault?.tone ?? null}
-            end={<ShellGlyph name="chevron-right" size="sm" tone="current" />}
+            end={
+              <>
+                <StringDots strings={tile.strings} />
+                <ShellGlyph name="chevron-right" size="sm" tone="current" />
+              </>
+            }
             onPress={() => moves.openBox(tile.box)}
           />
         ))}
@@ -202,18 +206,25 @@ function KeepSize({ note, facts }: { note: BoxesView['note']; facts: WiringFacts
  * All inverters in one card (`E46`, `E47`, `E50`): − and + give one less or one more and share the roof again
  * at once, and each press is one Undo. The app picks the size that fits the number, and says so.
  */
-export function StudioWiringBoxes({ facts, view }: { facts: WiringFacts; view: BoxesView }) {
+export function StudioWiringBoxes({
+  facts,
+  view,
+  near,
+}: {
+  facts: WiringFacts;
+  view: BoxesView;
+  near: string | null;
+}) {
   const { studio, words, say } = facts;
   const { moves, editable } = studio.wiring;
   const said = words.wiring.box;
-  const { boxes, name, stops, note, more, slider } = view;
-  const one = boxes.length === 1;
+  const { count, name, stops, note, more, slider } = view;
+  const one = count === 1;
   const title =
     name === null
-      ? words.wiring.bar.mixed(boxes.length, say.kw(view.acKw))
-      : inverterName(name, words.wiring, say, boxes.length);
-  const most =
-    more === true || note !== null ? null : said.note.mostHere(more.most, Math.max(1, more.least));
+      ? words.wiring.bar.mixed(count, say.kw(view.acKw))
+      : inverterName(name, words.wiring, say, count);
+  const most = more === true ? null : said.note.mostHere(more.most, Math.max(1, more.least));
   return (
     <WiringCard
       facts={facts}
@@ -245,28 +256,48 @@ export function StudioWiringBoxes({ facts, view }: { facts: WiringFacts; view: B
         ),
       }}
     >
-      {note === null ? null : <Note {...{ note, view, facts }} />}
+      {/* At the most this roof feeds, that is the line to read: only what cannot stay so comes before it. */}
+      {note === null || (most !== null && warnsOfSite(note)) ? null : (
+        <Note {...{ note, view, facts }} />
+      )}
       {most === null ? null : <WiringNote tone="info" title={most} line={null} />}
-      {slider === null ? <Pictures {...{ view, facts }} /> : <Many {...{ view, facts, slider }} />}
+      {slider === null ? (
+        <Pictures {...{ view, facts }} />
+      ) : (
+        <Many {...{ view, facts, slider, near }} />
+      )}
     </WiringCard>
   );
 }
 
-/** One of several goes away (`E37`): its panels to the others, or left with none. */
-export function StudioWiringRemove({ facts, view }: { facts: WiringFacts; view: RemoveView }) {
-  const { studio, words, say } = facts;
+/** What puts its panels to work again: the others take them, or one bigger takes all; `null`: nothing does. */
+function bestOf({ after, others, bigger }: RemoveView, { studio, words, say }: WiringFacts) {
   const { moves } = studio.wiring;
   const said = words.wiring.box.away;
-  const { nth, panels, after, others, bigger, working } = view;
-  const best =
-    after !== null
-      ? { word: said.shareIt(others), act: () => moves.remove('share') }
-      : bigger === null
-        ? null
-        : {
-            word: said.bigger(bigger.kw === null ? bigger.model : say.kw(bigger.kw)),
-            act: () => moves.remove('bigger'),
-          };
+  if (after !== null) return { word: said.shareIt(others), act: () => moves.remove('share') };
+  if (bigger === null) return null;
+  const size = bigger.kw === null ? bigger.model : say.kw(bigger.kw);
+  return { word: said.bigger(size), act: () => moves.remove('bigger') };
+}
+
+/** What becomes of its panels. */
+function WhereTo({ view, facts }: { view: RemoveView; facts: WiringFacts }) {
+  const said = facts.words.wiring.box.away;
+  const { panels, after, others, working, failed } = view;
+  if (failed) return <WiringFailed facts={facts} />;
+  if (after === null && !working) {
+    return <WiringNote tone="amber" title={said.noPlace(panels)} line={said.noPower} />;
+  }
+  const line = after === null ? null : said.after(after, others);
+  return <WiringNote tone="info" title={said.share(panels, others)} line={line} />;
+}
+
+/** One of several goes away (`E37`): its panels to the others, or left with none. */
+export function StudioWiringRemove({ facts, view }: { facts: WiringFacts; view: RemoveView }) {
+  const { moves } = facts.studio.wiring;
+  const said = facts.words.wiring.box.away;
+  const { nth, others, working, failed } = view;
+  const best = bestOf(view, facts);
   return (
     <WiringCard
       facts={facts}
@@ -281,7 +312,7 @@ export function StudioWiringRemove({ facts, view }: { facts: WiringFacts; view: 
             <Button variant="secondary" size="md" onClick={() => moves.remove('away')}>
               {said.away}
             </Button>
-            {best === null && !working ? null : (
+            {best === null && (failed || !working) ? null : (
               <Button
                 variant="primary"
                 size="md"
@@ -295,15 +326,8 @@ export function StudioWiringRemove({ facts, view }: { facts: WiringFacts; view: 
         ),
       }}
     >
-      {after === null && !working ? (
-        <WiringNote tone="amber" title={said.noPlace(panels)} line={said.noPower} />
-      ) : (
-        <WiringNote
-          tone="info"
-          title={said.share(panels, others)}
-          line={after === null ? null : said.after(after, others)}
-        />
-      )}
+      <WhereTo {...{ view, facts }} />
+      {view.bent ? <WiringNote tone="info" glyph="cable" title={said.bent} line={null} /> : null}
     </WiringCard>
   );
 }

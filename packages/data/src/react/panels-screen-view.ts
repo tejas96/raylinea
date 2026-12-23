@@ -236,6 +236,8 @@ export interface PanelsScreen {
   readonly cut: PanelCutView | null;
   /** How many placed panels no longer fit, in any step. */
   readonly cutCount: number;
+  /** The inverter that stands in their place, by id, in any step. */
+  readonly cutBox: string | null;
   /** Another step says it: the number changed there and the person has not seen it yet. */
   readonly cutNote: boolean;
   /** Another step was opened from here: *Back to Panels* stands there. */

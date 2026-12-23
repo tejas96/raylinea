@@ -167,7 +167,7 @@ function boardRefused(
   if (new Set(boxes).size !== boxes.length) return 'A board names an inverter once.';
   if (kind === 'dc' && boxes.length !== 1) return 'A combiner serves one inverter.';
   if (boxes.length === 0 && !servesNoBox(board, hasLines)) return 'A board serves something.';
-  const numbered = kind === 'dc' || (kind === 'ac' && boxes.length === 0);
+  const numbered = kind === 'dc' || (boxes.length === 0 && (kind === 'ac' || kind === 'main'));
   return nth === undefined || numbered
     ? null
     : 'Only a combiner, or a board of small inverters, has a number.';

@@ -167,7 +167,7 @@ export {
 } from './studio/roof-slope-way';
 export { roofTopMarksOf } from './studio/roof-top-marks-build';
 export { outlinesApart, SAME_BUILDING_M } from './studio/roof-touch';
-export { type Touched, touchedBy } from './studio/roof-touched';
+export { touchedBy } from './studio/roof-touched';
 export { roofNumberOf } from './studio/roof-values';
 export { roofNumberReset, roofNumberSet } from './studio/roof-values-set';
 export { type RoofsWorked, roofsWorked, type WorkedBefore } from './studio/roof-worked';

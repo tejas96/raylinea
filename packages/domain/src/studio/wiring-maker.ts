@@ -8,6 +8,7 @@ import {
 import { mendedShare, shareCost } from './wiring-maker-mend';
 import type { GroupSize, MakerRoof, Piece, Share } from './wiring-maker-pieces';
 import { simpleShares } from './wiring-maker-shares';
+import type { NoPlan } from './wiring-shapes';
 
 /**
  * The wiring maker (`T-M05-006`): the panels of a roof on some inverters. First each inverter gets its
@@ -64,8 +65,6 @@ export interface WiringPlan {
   readonly leadM: number;
 }
 
-/** Why no wiring stands: none was asked for, no string length fits, too few panels, or too many boxes. */
-export type NoPlan = 'no_box' | 'no_length' | 'too_few' | 'too_many';
 export type PlanAnswer =
   | { readonly ok: true; readonly plan: WiringPlan }
   | { readonly ok: false; readonly why: NoPlan };

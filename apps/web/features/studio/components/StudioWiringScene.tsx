@@ -66,10 +66,10 @@ function Tints({
     return shape;
   }, [faces]);
   useEffect(() => () => geometry.dispose(), [geometry]);
-  const { strings, free, off, look } = drawn;
+  const { strings, free, off, dark, look } = drawn;
   const colours = useMemo(
-    () => panelTintsOf(faces, { strings, free, off, look }, palette),
-    [faces, strings, free, off, look, palette],
+    () => panelTintsOf(faces, { strings, free, off, dark, look }, palette),
+    [faces, strings, free, off, dark, look, palette],
   );
   useEffect(() => {
     geometry.setAttribute('color', new BufferAttribute(colours, RGBA));
@@ -99,7 +99,8 @@ function Flash({
   colour: string;
 }) {
   const invalidate = useThree((state) => state.invalidate);
-  const left = useRef(1);
+  /** When it began, by the scene's clock: the scene stood still before it, so a frame's own length is no measure. */
+  const began = useRef<number | null>(null);
   const material = useMemo(
     () =>
       new MeshBasicMaterial({
@@ -116,16 +117,16 @@ function Flash({
     return shape;
   }, [faces, flash]);
   useEffect(() => {
-    left.current = 1;
+    began.current = null;
     invalidate();
     return () => geometry.dispose();
   }, [geometry, invalidate]);
   useEffect(() => () => material.dispose(), [material]);
-  useFrame((_, seconds) => {
-    if (left.current <= 0) return;
-    left.current = Math.max(0, left.current - seconds / FLASH.seconds);
-    material.opacity = FLASH.opacity * left.current;
-    invalidate();
+  useFrame(({ clock }) => {
+    began.current ??= clock.elapsedTime;
+    const left = Math.max(0, 1 - (clock.elapsedTime - began.current) / FLASH.seconds);
+    material.opacity = FLASH.opacity * left;
+    if (left > 0) invalidate();
   });
   return <mesh {...{ geometry, material }} renderOrder={LINE_ORDER.flash} raycast={untouched} />;
 }
@@ -268,24 +269,30 @@ export const StudioWiringScene = memo(function StudioWiringScene({
   const { camera, size } = useThree();
   const invalidate = useThree((state) => state.invalidate);
   const { here, look, flash, walls } = drawn;
+  // Another step has one mark of it: where an inverter stands in the way.
+  const marked = here || drawn.no !== null;
   useFrame(() => {
-    if (here) {
+    if (marked) {
       handle.current?.frame(screenOfFrame(screen, camera, size), size, cameraPoseOf(camera));
     }
   });
   // biome-ignore lint/correctness/useExhaustiveDependencies: the step's first frame tells its marks
-  useEffect(() => invalidate(), [here, flat, invalidate]);
+  useEffect(() => invalidate(), [marked, flat, invalidate]);
   const shown = here ? rows : NONE;
   const faces = useMemo(() => panelFacesOf(shown, flat ? FLAT_M : null), [shown, flat]);
   const spots = useMemo(() => panelSpotsOf(shown), [shown]);
+  // Of the strings alone: a thing that is carried draws none of a big site's lines again.
+  const { strings } = drawn;
   const lines = useMemo(
-    () => stringLinesOf(drawn, spots, palette, flat),
-    [drawn, spots, palette, flat],
+    () => stringLinesOf({ strings, look }, spots, palette, flat),
+    [strings, look, spots, palette, flat],
   );
-  const arrows = useMemo(() => arrowsOf(drawn, spots, flat), [drawn, spots, flat]);
+  const arrows = useMemo(() => arrowsOf(strings, spots, flat), [strings, spots, flat]);
+  // On another step's map only what stands on its own feet takes room; the walls are lines there.
+  const cases = useMemo(() => (flat && !here ? onFeet(drawn) : drawn), [drawn, flat, here]);
   return (
     <group name="wiring">
-      {flat && !here ? null : <StudioWiringCases {...{ drawn, flat, palette }} />}
+      <StudioWiringCases drawn={cases} {...{ flat, palette }} />
       {here ? (
         <>
           <Tints {...{ drawn, faces, palette }} />
@@ -312,3 +319,10 @@ export const StudioWiringScene = memo(function StudioWiringScene({
 });
 
 const NONE: readonly PanelRowShown[] = [];
+
+const onFeet = ({ boxes, things, look }: WiringDrawn) => ({
+  boxes: boxes.filter(({ pose }) => pose.stands),
+  things: things.filter(({ pose }) => pose.stands),
+  homes: [],
+  look,
+});

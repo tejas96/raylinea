@@ -26,7 +26,12 @@ import { useAction } from './action';
 import { useRepositories } from './context';
 import { recordReadOf } from './read';
 import { type LeaveAsk, useLeaveAsk } from './use-leave-ask';
-import { type RoofsOffSiteAsk, refusedFor, useRoofsOffSite } from './use-roofs-off-site';
+import {
+  type RoofsOffSiteAsk,
+  type SiteSaveFailure,
+  siteSaveFailureOf,
+  useRoofsOffSite,
+} from './use-roofs-off-site';
 import { useSiteForm } from './use-site-form';
 import { type SiteMapHeld, useSiteMapLoad } from './use-site-map-load';
 import { type SitePlaceSearchState, useSitePlaceSearch } from './use-site-place-search';
@@ -38,12 +43,6 @@ export type { SitePlaceSearchState } from './use-site-place-search';
 export interface SiteDetailsMoves {
   toDesign(designId: string): void;
 }
-
-/**
- * Why the save came back undone: the lead closed meanwhile, someone saved the site since the form
- * read it (the form now shows theirs), or anything else.
- */
-export type SiteSaveFailure = 'host_closed' | 'site_changed' | 'other';
 
 export interface SiteDetailsShown {
   /** The design as read: who it is for, and whether the reader may change it. */
@@ -112,13 +111,6 @@ type SiteSaveBody = NonNullable<ReturnType<typeof siteSaveOf>> & {
 
 const samePoint = (left: Coordinate | null, right: Coordinate | null): boolean =>
   left?.latitude === right?.latitude && left?.longitude === right?.longitude;
-
-const saveFailureOf = (failure: unknown): SiteSaveFailure | null => {
-  // Roofs left behind are a question, never a failure line.
-  if (failure === null || refusedFor(failure, 'roofs_off_site')) return null;
-  if (refusedFor(failure, 'host_closed')) return 'host_closed';
-  return refusedFor(failure, 'site_changed') ? 'site_changed' : 'other';
-};
 
 /**
  * Site details (`SCR-M05-01`, `T-M05-001`), the web's and the phone's alike: the design read, the
@@ -265,7 +257,7 @@ export function useSiteDetailsScreen(
       void save.run({ ...body, seen });
     },
     saving: save.pending,
-    failure: saveFailureOf(save.failure),
+    failure: siteSaveFailureOf(save.failure),
     changed: held.changed,
     leave,
     roofsOffSite: roofsOffSite.ask,

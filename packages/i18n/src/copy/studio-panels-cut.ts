@@ -3,6 +3,7 @@ import type { ObjectKind, PanelFaultWhy, RoofName } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import { nameInLine } from './in-line';
 import { roofNameWord } from './studio-roof-kinds';
+import { panelOverBox } from './studio-wiring-faults';
 
 type T = Translator['t'];
 
@@ -24,6 +25,8 @@ const CUT = {
   raiseShort: /*i18n*/ { id: 'Raise the row' },
   move: /*i18n*/ { id: 'Move the {thing}' },
   moveBox: /*i18n*/ { id: 'Move the inverter' },
+  onBox: /*i18n*/ { id: 'In the way of the inverter: {thing}. Move it, or move the inverter' },
+  walkOnBox: /*i18n*/ { id: 'A walkway goes through the inverter. Move one of the two' },
   look: /*i18n*/ { id: 'Show' },
   edgeGap: /*i18n*/ { id: 'Change the edge gap' },
   toCheck: /*i18n*/ { id: '{count, number} to check' },
@@ -44,6 +47,8 @@ const ON_ROOF = /*i18n*/ { id: '{roof}: {why}' };
 export function studioPanelsCutWords(t: T, kindName: (kind: ObjectKind) => TranslatedText) {
   return {
     cutTitle: (count: number) => t(CUT.title, { count }),
+    /** The panel that no longer fits stands over an inverter. */
+    cutOnBox: panelOverBox(t, 0),
     /** What is in the way; with the roof's name where the design has more than one. */
     cutWhy: (
       why: PanelFaultWhy,
@@ -67,6 +72,9 @@ export function studioPanelsCutWords(t: T, kindName: (kind: ObjectKind) => Trans
     cutMove: (thing: ObjectKind) => t(CUT.move, { thing: nameInLine(kindName(thing)) }),
     /** An inverter in the way: moved in the Wiring step. */
     moveBox: t(CUT.moveBox),
+    /** In the Objects or the Structure step: what a person put over an inverter. */
+    onBox: (what: ObjectKind | 'walkway'): TranslatedText =>
+      what === 'walkway' ? t(CUT.walkOnBox) : t(CUT.onBox, { thing: nameInLine(kindName(what)) }),
     cutLook: t(CUT.look),
     /** The way to what is wrong, where the edge gap alone is. */
     changeEdgeGap: t(CUT.edgeGap),

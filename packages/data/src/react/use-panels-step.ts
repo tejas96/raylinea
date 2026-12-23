@@ -37,7 +37,7 @@ import { useMoreRoom } from './use-more-room';
 import { bigSite, catalogState, useOwnPanel } from './use-own-panel';
 import { cardOf } from './use-panel-card';
 import { usePanelCatalog } from './use-panel-catalog';
-import { cutNowOf, useCutAsks } from './use-panel-cut';
+import { cutNowOf, cutToldOf, useCutAsks } from './use-panel-cut';
 import { usePanelLayouts } from './use-panel-layouts';
 import { usePanelNews } from './use-panel-news';
 import { pickerViewOf, usePickerShelf } from './use-panel-picker';
@@ -182,7 +182,7 @@ export function usePanelsStep(input: PanelsInput): {
   const rowHand = useRowHand({
     ...{ document, here, editable, dispatch, commit, scene, design, shown: input.shown },
     ...{ hand: state.hand, free: footLetsRows(state.foot), picking: state.foot?.kind === 'many' },
-    ...{ stands: input.stands, flat: input.flat },
+    ...{ stands: input.stands, flat: input.flat, asking: input.asking },
   });
   const safety = usePanelsSafety({
     ...{ state, document, shown: input.shown, scene, editable, dispatch, commit },
@@ -266,7 +266,8 @@ export function usePanelsStep(input: PanelsInput): {
     ...{ here, total, rights, moves, wayUp: around.wayUp, picker: pickerView },
     ...atFoot,
     ...groundShown(around.now, state.shutLeft),
-    ...{ cutCount: faults.length, leadsBack: input.leadsBack },
+    ...cutToldOf(faults, cutAsks),
+    leadsBack: input.leadsBack,
     cutNote: seen.note && !input.leadsBack,
     catalog: catalogState(catalog),
   });

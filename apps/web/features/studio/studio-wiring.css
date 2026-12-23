@@ -28,6 +28,12 @@
   font-size: var(--fs-body-sm);
 }
 
+.hg-string-dots {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+}
+
 .hg-string-pill {
   display: inline-flex;
   align-items: center;
@@ -40,10 +46,14 @@
   font-weight: var(--fw-semibold);
 }
 
-/* One with something wrong wears a ring, so it is found among the others. */
-.hg-string-pill[data-fault="true"] > .hg-string-dot {
-  outline: var(--sp-0-5) solid var(--danger);
+/* One with something wrong wears a ring, so it is found among the others: red where it holds the way on. */
+.hg-string-pill[data-tone] > .hg-string-dot {
+  outline: var(--sp-0-5) solid var(--warning);
   outline-offset: var(--hg-studio-line);
+}
+
+.hg-string-pill[data-tone="red"] > .hg-string-dot {
+  outline-color: var(--danger);
 }
 
 /* The inverter as it hangs on a wall. */
@@ -57,6 +67,15 @@
   display: block;
   block-size: calc(var(--sp-16) + var(--sp-2));
   inline-size: auto;
+}
+
+/* Three take the width of two. */
+.hg-inverter-arts[data-count="3"] {
+  align-items: center;
+}
+
+.hg-inverter-arts[data-count="3"] > .hg-inverter-art {
+  block-size: var(--sp-12);
 }
 
 .hg-inverter-case {
@@ -135,10 +154,12 @@
   background: var(--danger-bg);
 }
 
-/* A list in a card: it scrolls by itself, its card's title and acts stay. */
+/* A list in a card: it scrolls by itself, its card's title and acts stay. A longer one always ends inside
+   a row, never between two: the cut row says that more follow. */
 .hg-wiring-list {
+  --hg-wiring-row: calc(var(--sp-12) + var(--sp-2));
   display: grid;
-  max-block-size: 42vh;
+  max-block-size: calc(round(down, 34vh, var(--hg-wiring-row)) + var(--hg-wiring-row) / 2);
   margin: 0;
   margin-inline: calc(-1 * var(--sp-1));
   padding: 0;
@@ -157,7 +178,7 @@
   gap: var(--sp-3);
   box-sizing: border-box;
   inline-size: 100%;
-  min-block-size: calc(var(--sp-12) + var(--sp-2));
+  min-block-size: var(--hg-wiring-row, calc(var(--sp-12) + var(--sp-2)));
   padding: var(--sp-2) var(--sp-1);
   border-radius: var(--r-sm);
   color: var(--text-primary);
@@ -229,6 +250,13 @@
 .hg-wiring-tag-quiet {
   background: var(--fill);
   color: var(--text-secondary);
+}
+
+/* A phone's list may be longer: the roof stands over it, not beside it. */
+@media (width < 968px) {
+  .hg-wiring-list {
+    max-block-size: min(42vh, calc((var(--sp-12) + var(--sp-2)) * 5.5));
+  }
 }
 
 @media (width >= 968px) {

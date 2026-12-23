@@ -203,17 +203,18 @@ const ON: Handlers = {
   pick_line: linePicked,
   remove_line: lineGone,
   walk_waits: (state, { undone, step }) =>
-    inState(state, 'idle', (looking) =>
-      stay(idle({ kind: 'walk_waits', undone, step }, looking.roof)),
-    ),
+    inState(state, 'idle', ({ roof, said }) => {
+      const press = said?.kind === 'walk_waits' ? said.press + 1 : 1;
+      return stay(idle({ kind: 'walk_waits', undone, step, press }, roof));
+    }),
   // The picked roof is found again by its id: a roof that went before it moves its number.
-  history: (state, { undone, change, after }, document) =>
+  history: (state, { undone, change, step, after }, document) =>
     state.kind === 'drawing'
       ? linesWalked(state, undone)
       : inState(state, 'idle', (looking) => {
           const id = looking.roof === null ? undefined : document.roofs[looking.roof]?.id;
           const found = id === undefined ? -1 : after.roofs.findIndex((roof) => roof.id === id);
-          const said = { kind: undone ? 'undone' : 'redone', change } as const;
+          const said = { kind: undone ? 'undone' : 'redone', change, step } as const;
           return stay(idle(said, found === -1 ? null : found));
         }),
   pick_roof: (state, { roof, metres }, document) =>

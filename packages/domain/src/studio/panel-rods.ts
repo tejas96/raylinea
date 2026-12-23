@@ -12,7 +12,7 @@ const ROD_WIDE_M = 0.06;
 export const ROD_OPACITY = ROD_WIDE_M / (2 * ROD_HALF_M);
 
 /** Kept free round a rod: room for its base, and the gap a strike must not jump. */
-const ROD_KEEPS_M = 0.5;
+export const ROD_KEEPS_M = 0.5;
 
 /** The block it casts as, and the ground no panel may stand on. */
 export const rodRing = (at: GroundPoint) => squareRound(at, ROD_HALF_M);

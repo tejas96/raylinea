@@ -18,6 +18,8 @@ export interface PassingMessage {
    * said while `shows` keeps it out of view, its moment has passed and it never shows.
    */
   readonly once?: boolean;
+  /** It answers a press just made, which looks dead without it: it goes before a warning that stands. */
+  readonly answers?: boolean;
 }
 
 /** The one message in view, and how it is closed. */
@@ -29,6 +31,13 @@ export interface PassingMessageView<M extends PassingMessage> {
 }
 
 const NONE: ReadonlySet<string> = new Set();
+
+/** An error first, then the answer to a press, then the worst of the rest. */
+function firstOf<M extends PassingMessage>(messages: readonly M[]): M | null {
+  const worst = worstMessage(messages);
+  if (worst?.tone === 'error') return worst;
+  return messages.find(({ answers }) => answers === true) ?? worst;
+}
 
 /**
  * Of the messages there, the worst not closed is in view — an error, a warning, a question, an
@@ -49,7 +58,7 @@ export function usePassingMessage<M extends PassingMessage>(
   // `once` keys already met, so the first time one is said is known.
   const met = useRef<Set<string>>(new Set());
   const said = messages.map((message) => message.key).join('\n');
-  const worst = worstMessage(
+  const worst = firstOf(
     messages.filter(
       (message) => shows(message) && !closed.has(message.key) && !spent.has(message.key),
     ),

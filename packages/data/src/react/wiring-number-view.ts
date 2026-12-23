@@ -13,6 +13,7 @@ import {
   WIRING_INSIDE_MAX_M,
   type WiringAir,
   type WiringNumber,
+  type WiringRules,
 } from '@raylinea/domain';
 import type { WiringWorks } from './use-wiring-works';
 import { inverterNamed } from './wiring-offer-view';
@@ -20,7 +21,6 @@ import type { NumberView } from './wiring-parts-shown';
 
 /** The ends of each slider; what is typed may go past them, up to what a design holds. */
 const COLD = { from: -40, to: 20 };
-const HOT = { from: 20, to: 55 };
 const INSIDE = { from: 0, to: 40 };
 const AMPS = { from: 5, to: 100 };
 
@@ -38,7 +38,7 @@ export const typedIn = (
   unit: string,
 ): RoofNumberTyped => ({ ...{ value, min, max, unit }, step: 1, back: (typed) => typed });
 
-type Base = Pick<NumberView, 'step' | 'path' | 'name' | 'span' | 'air'>;
+type Base = Pick<NumberView, 'step' | 'path' | 'name' | 'span' | 'air' | 'open'>;
 type Slid = Omit<NumberView, 'number' | keyof Base> & Partial<Base>;
 
 /** The air the strings are cut for, and the station's own. */
@@ -47,11 +47,10 @@ interface AirKnown {
   readonly ours: WiringAir | null;
 }
 
-function airSlid(key: 'coldC' | 'hotC', { now, ours }: AirKnown, start: number): Slid {
-  const value = now?.[key] ?? start;
+function coldSlid({ now, ours }: AirKnown, start: number): Slid {
+  const value = now?.coldC ?? start;
   return {
-    ...(key === 'coldC' ? COLD : HOT),
-    ...{ value, ours: ours?.[key] ?? null },
+    ...{ ...COLD, value, ours: ours?.coldC ?? null, open: now === null },
     typed: typedIn(value, [WIRING_AIR_LEAST_C, WIRING_AIR_MOST_C], '°C'),
   };
 }
@@ -71,46 +70,52 @@ function insideSlid({ wiring }: WiringWorks, box: BoxId, units: MeasurementSyste
   return { ...INSIDE, value, ours: null, typed };
 }
 
-/** A number the datasheet of a model does not give: the studio's guess, until a person types it. */
-function factSlid({ wiring, read }: WiringWorks, id: ModelId, path: FactPath): Slid | null {
+/** The short-circuit amps a datasheet leaves out: the studio's guess, until a person types them. */
+function factSlid(
+  { wiring, read }: WiringWorks,
+  { model: id, path }: { readonly model: ModelId; readonly path: FactPath },
+  rules: WiringRules,
+): Slid | null {
   const model = wiring.models.find((each) => each.id === id);
-  const load = read.boxes.find(({ box }) => box.model === id);
-  if (model === undefined) return null;
-  const guess = load?.inputs[0]?.input.shortCircuitA ?? AMPS.from;
-  const to = Math.min(WIRING_FACT_MAX, Math.max(AMPS.to, Math.ceil(guess * 2)));
-  const typed = typedIn(guess, [1, WIRING_FACT_MAX], 'A');
+  const input = read.boxes.find(({ box }) => box.model === id)?.inputs[0]?.input;
+  if (model === undefined || input === undefined) return null;
+  const { shortCircuitA: value, maxA } = input;
+  const ours = maxA * rules.facts.strings.shortCircuitTimes;
+  const to = Math.min(WIRING_FACT_MAX, Math.max(AMPS.to, Math.ceil(Math.max(value, ours) * 2)));
+  const typed = typedIn(value, [1, WIRING_FACT_MAX], 'A');
   return {
-    ...{ from: AMPS.from, to, typed, value: guess, ours: guess, path },
-    name: inverterNamed(model),
+    ...{ from: AMPS.from, to, typed, value, ours, path, name: inverterNamed(model) },
+    open: !model.filledIn.includes(path),
   };
+}
+
+interface NumberFrom {
+  readonly works: WiringWorks | null;
+  readonly air: AirKnown;
+  /** Where the slider of the air stands while no station says it. */
+  readonly start: Pick<WiringAir, 'coldC'>;
+  readonly units: MeasurementSystem;
+  readonly rules: WiringRules;
 }
 
 function slidOf(
   number: WiringNumber,
-  works: WiringWorks | null,
-  air: AirKnown,
-  start: { readonly coldC: number; readonly hotC: number },
-  units: MeasurementSystem,
+  { works, air, start, units, rules }: NumberFrom,
 ): Slid | null {
-  if (number.of === 'cold') return airSlid('coldC', air, start.coldC);
-  if (number.of === 'hot') return airSlid('hotC', air, start.hotC);
+  if (number.of === 'cold') return coldSlid(air, start.coldC);
   if (works === null) return null;
   if (number.of === 'export') return exportSlid(works);
   return number.of === 'inside'
     ? insideSlid(works, number.box, units)
-    : factSlid(works, number.model, number.path);
+    : factSlid(works, number, rules);
 }
 
 /** A number of the wiring on its slider: what it is now, what the studio says, and what it does. */
-export function numberViewOf(
-  number: WiringNumber,
-  works: WiringWorks | null,
-  air: AirKnown,
-  start: { readonly coldC: number; readonly hotC: number },
-  units: MeasurementSystem,
-): NumberView | null {
-  const slid = slidOf(number, works, air, start, units);
+export function numberViewOf(number: WiringNumber, from: NumberFrom): NumberView | null {
+  const slid = slidOf(number, from);
   if (slid === null) return null;
+  const { works, air } = from;
   const span = works === null ? null : spanOf(works.read.strings.map((each) => each.span));
-  return { number, step: 1, path: null, name: null, span, air: air.now, ...slid };
+  const base: Base = { step: 1, path: null, name: null, span, air: air.now, open: false };
+  return { number, ...base, ...slid };
 }

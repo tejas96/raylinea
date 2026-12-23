@@ -11,11 +11,12 @@ import {
   type WiringSupply,
   type WiringWorked,
   wiringFaultsOf,
+  wiringReadCarried,
   wiringReadOf,
   wiringWorkedOf,
 } from '@raylinea/domain';
 import type { WiringOn } from '@raylinea/domain/studio-kernel';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import type { PanelGround } from './use-panel-design';
 import { useWiringAsk } from './use-wiring-ask';
 import type { WiringLegs } from './wiring-legs';
@@ -39,31 +40,58 @@ export interface WiringWorks {
 
 const NO_PLACES: ReadonlyMap<BoxId, BoxPlaceRead> = new Map();
 
+/** The wiring as a person reads it: the one a finger still changes is read beside the one that stands. */
+function useWiringRead(
+  {
+    document,
+    wiring: stands,
+    rules,
+  }: Pick<Parameters<typeof useWiringWorks>[0], 'document' | 'wiring' | 'rules'>,
+  shown: StudioWiring | null,
+): WiringRead | null {
+  const read = useMemo(
+    () => (document === null || stands === null ? null : wiringReadOf(document, stands, rules)),
+    [document, stands, rules],
+  );
+  return useMemo(() => {
+    if (document === null || shown === null || shown === stands) return read;
+    const carried =
+      read === null || stands === null ? null : wiringReadCarried(read, stands, shown);
+    return carried ?? wiringReadOf(document, shown, rules);
+  }, [document, stands, shown, rules, read]);
+}
+
 export function useWiringWorks(input: {
   readonly document: StudioDocument | null;
   readonly wiring: StudioWiring | null;
+  /** That wiring while a finger still changes it. */
+  readonly held: StudioWiring | null;
   readonly ground: PanelGround | null;
   /** What every ask reads; `null` while the step is not in hand. */
   readonly on: WiringOn | null;
   /** `null` while the steel is still made: a cable waits for the leg it goes down. */
   readonly legs: WiringLegs | null;
   readonly supply: WiringSupply;
+  /** The panels in shade for much of the day, each with the share of its sun it keeps. */
+  readonly shades: ReadonlyMap<string, number>;
   readonly rules: WiringRules;
   readonly tries: number;
 }): WiringWorks | null {
-  const { document, wiring, ground, on, legs, supply, rules, tries } = input;
+  const { document, ground, on, legs, supply, shades, rules, tries } = input;
+  const wiring = input.held ?? input.wiring;
   const shown = useMemo(
     () => (document === null || wiring === null ? null : { ...document, wiring }),
     [document, wiring],
   );
-  const read = useMemo(
-    () => (shown === null ? null : wiringReadOf(shown, shown.wiring, rules)),
-    [shown, rules],
-  );
-  const ask = useMemo(
+  const read = useWiringRead(input, wiring);
+  const made = useMemo(
     () => (on === null || wiring === null || legs === null ? null : { ...on, wiring, legs }),
     [on, wiring, legs],
   );
+  // While the steel is made again the cables stand as they were worked out last.
+  const [last, setLast] = useState(made);
+  if (made !== last && (made !== null || on === null)) setLast(made);
+  const ask = made ?? (on === null || wiring === null ? null : last);
   const { answer, coming: asked, failed } = useWiringAsk('cables', ground, ask, tries);
   const coming = asked || (on !== null && legs === null);
   const cables = answer?.cables ?? null;
@@ -71,16 +99,20 @@ export function useWiringWorks(input: {
     () =>
       shown === null || read === null || cables === null
         ? null
-        : wiringWorkedOf(shown, shown.wiring, read, cables, rules),
-    [shown, read, cables, rules],
+        : wiringWorkedOf(shown, shown.wiring, read, cables, rules, supply.phases),
+    [shown, read, cables, rules, supply.phases],
   );
   const places = answer?.places ?? NO_PLACES;
   const faults = useMemo(() => {
     if (shown === null || read === null) return [];
-    const lost = coming ? [] : (cables?.lost ?? []);
-    const own = { document: shown, wiring: shown.wiring };
-    return wiringFaultsOf({ ...own, read, worked, places, lost, supply, rules });
-  }, [shown, read, cables, worked, places, coming, supply, rules]);
+    const own = shown.wiring;
+    const told = own.grid === 'none' ? undefined : (own.joins ?? own.meter);
+    return wiringFaultsOf({
+      ...{ document: shown, wiring: own, read, worked, places, supply, dark: shades, rules },
+      lost: coming ? null : cables,
+      meterGone: !coming && told !== undefined && cables !== null && cables.stands.meter === null,
+    });
+  }, [shown, read, cables, worked, places, coming, supply, shades, rules]);
   return useMemo(
     () =>
       shown === null || read === null

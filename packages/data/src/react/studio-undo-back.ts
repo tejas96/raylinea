@@ -1,4 +1,5 @@
 import {
+  changeStepOf,
   type History,
   handFacesDrawn,
   historyRedone,
@@ -15,6 +16,7 @@ import {
   type StepWalks,
   type StudioChange,
   type StudioDocument,
+  type StudioStep,
   studioChangeOf,
   type UndoSlots,
   undoRedoIn,
@@ -235,13 +237,19 @@ export function facesStillDrawn(document: StudioDocument, roof: number): boolean
 export function historyStep(
   history: History<StudioDocument>,
   undone: boolean,
-): { readonly next: History<StudioDocument>; readonly change: StudioChange } {
+  here: StepInHand,
+): {
+  readonly next: History<StudioDocument>;
+  readonly change: StudioChange;
+  readonly step: StudioStep | null;
+} {
   const next = undone ? historyUndone(history) : historyRedone(history);
   // The change named is the one as it was made: Undo takes back the step into the present.
-  const change = undone
-    ? studioChangeOf(next.present, history.present)
-    : studioChangeOf(history.present, next.present);
-  return { next, change };
+  const [before, after] = undone
+    ? [next.present, history.present]
+    : [history.present, next.present];
+  const step = changeStepOf(before, after);
+  return { next, change: studioChangeOf(before, after), step: step === here ? null : step };
 }
 
 /**

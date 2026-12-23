@@ -38,6 +38,17 @@ export function standSizeOf(spec: InverterFacts): StandSize {
   };
 }
 
+const HAIR = 1e-6;
+
+/** Whether a box needs more room somewhere than another one of `had`. */
+export const growsPast = (size: StandSize, had: StandSize): boolean =>
+  size.wideM > had.wideM + HAIR ||
+  size.highM > had.highM + HAIR ||
+  size.deepM > had.deepM + HAIR ||
+  size.sideM > had.sideM + HAIR ||
+  size.aboveM > had.aboveM + HAIR ||
+  size.belowM > had.belowM + HAIR;
+
 /** The room beside a box where the AC board of its group stands. */
 export const BOARD_ROOM_M = 0.5;
 

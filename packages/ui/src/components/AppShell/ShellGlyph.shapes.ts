@@ -107,7 +107,6 @@ const SignatureIcon = Lucide.createLucideIcon({
   ],
 });
 
-/** The steel's own shapes, each named for what it draws; `SHELL_GLYPHS` holds them with the rest. */
 /** Four panels joined by one line: panels on a string (the Wiring step). */
 const StringIcon = Lucide.createLucideIcon({
   name: 'string',
@@ -120,6 +119,7 @@ const StringIcon = Lucide.createLucideIcon({
   ],
 });
 
+/** The steel's own shapes, each named for what it draws; `SHELL_GLYPHS` holds them with the rest. */
 export const STEEL_GLYPHS = {
   /** A square with a dot at each corner: legs seen from straight above (the leg plan). */
   'dots-square': DotsSquareIcon,

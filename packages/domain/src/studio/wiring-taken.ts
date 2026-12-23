@@ -134,6 +134,19 @@ function boxesNamed(
   return { boxes, last: given };
 }
 
+/** The new strings with those that stay, each at its own place: it keeps its number and its colour. */
+function withStays(
+  fresh: readonly WiredString[],
+  stays: readonly WiredString[],
+  before: StudioWiring | undefined,
+): readonly WiredString[] {
+  const nthOf = new Map(before?.strings.map(({ id }, i) => [id, i]));
+  const strings = [...fresh];
+  const byNth = [...stays].sort((a, b) => (nthOf.get(a.id) ?? 0) - (nthOf.get(b.id) ?? 0));
+  for (const stay of byNth) strings.splice(nthOf.get(stay.id) ?? 0, 0, stay);
+  return strings;
+}
+
 /** The wiring of a design once it is laid; `null` where the design holds no more of them. */
 export function wiringTaken(
   { panels, wiring: before }: Pick<StudioDocument, 'panels' | 'wiring'>,
@@ -146,7 +159,7 @@ export function wiringTaken(
   if (offer.strings.length + offer.stays.length > WIRING_STRINGS_MAX) return null;
   const rows = rowsRead(panels?.rows ?? []);
   let lastString = before?.lastString ?? 0;
-  const laid: WiredString[] = [...offer.stays];
+  const laid: WiredString[] = [];
   for (const { box, input, panels: on } of offer.strings) {
     const id: StringId | null = stringIdOf(++lastString);
     const to = boxes[box]?.id;
@@ -157,7 +170,8 @@ export function wiringTaken(
   const places = new Map(boxes.map(({ id }, i) => [id, i]));
   const at = ({ to }: WiredString) => (endsOnBox(to) ? (places.get(to.box) ?? 0) : 0);
   const input = ({ to }: WiredString) => (endsOnBox(to) ? to.input : 0);
-  const strings = laid.sort((a, b) => at(a) - at(b) || input(a) - input(b));
+  const fresh = laid.sort((a, b) => at(a) - at(b) || input(a) - input(b));
+  const strings = withStays(fresh, offer.stays, before);
   return {
     ...before,
     ...(before?.meter === undefined && offer.meter !== null ? { meter: offer.meter } : {}),

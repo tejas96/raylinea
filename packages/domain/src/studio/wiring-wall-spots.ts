@@ -1,11 +1,4 @@
-import {
-  type CableSurfaces,
-  type CableWall,
-  dot,
-  floorUnder,
-  outBy,
-  times,
-} from './cable-surfaces';
+import { type CableSurfaces, dot, floorUnder, outBy, times } from './cable-surfaces';
 import type { StudioDocument } from './document';
 import type { GroundPoint } from './ground';
 import { objectsOf } from './objects';
@@ -15,6 +8,8 @@ import { between, nearestOnSegment, pointInside } from './roof-shape';
 import type { WirePlace } from './wiring';
 import { SUNNY_HOURS } from './wiring-place-read';
 import { minus, plus } from './wiring-places';
+import type { CableWall } from './wiring-shapes';
+import { groundOfBox, walksThrough } from './wiring-things';
 
 /**
  * The places along the walls where an inverter may hang (`T-M05-006`), the best first: a hand reaches it,
@@ -25,6 +20,8 @@ import { minus, plus } from './wiring-places';
 export const HANGS_M = 1.4;
 export const HANGS_LEAST_M = 1.1;
 export const HANGS_MOST_M = 1.9;
+/** It stands out of the wall by this much. */
+const HANGS_DEEP_M = 0.3;
 /** Free ground in front of it. */
 export const FRONT_M = 1;
 /** Places along a wall are looked at this far apart. */
@@ -106,12 +103,26 @@ interface Middle {
   readonly wayM: number;
 }
 
+/** Whether a walkway of the roof below runs right before a row on a wall: the row would stand in its way. */
+function walkwayBefore(
+  { document }: SpotsAsk,
+  wall: CableWall,
+  alongM: number,
+  wideM: number,
+): boolean {
+  const place = { at: plus(wall.from, times(wall.along, alongM)), faceDeg: wallFaceDeg(wall) };
+  return walksThrough(document, (by) =>
+    groundOfBox(place, { wideM: wideM + 2 * by, deepM: 2 * by }, HANGS_DEEP_M),
+  ).some((nth) => document.steel?.walks[nth]?.on !== wall.id);
+}
+
 /** A place on a wall for a row `wideM` long with its middle there; `null` where it is not free. */
 function spotOn(ask: SpotsAsk, { wall, alongM, wayM }: Middle, wideM: number): WallSpot | null {
   const spans = [alongM - wideM / 2, alongM, alongM + wideM / 2];
   const floors = spans.map((along) => floorBefore(ask, wall, along));
   const [floorM = null] = floors;
   if (floorM === null || floors.some((floor) => floor !== floorM)) return null;
+  if (floorM > 0 && walkwayBefore(ask, wall, alongM, wideM)) return null;
   const { hours, shut } = ask.sunOn(wall, alongM, floorM);
   const sunny = hours > SUNNY_HOURS ? SUNNY_AS_M : 0;
   const sun = Math.max(0, hours - SHADY_HOURS) * HOUR_AS_M + sunny;
@@ -125,7 +136,7 @@ function middlesOn(
   wall: CableWall,
   wideM: number,
   near: GroundPoint,
-): readonly Middle[] {
+): Middle[] {
   const room = wall.lengthM - wideM - 2 * CORNER_M;
   if (room < 0) return [];
   return Array.from({ length: Math.ceil(room / LOOK_M) + 1 }, (_, i) => {
@@ -136,6 +147,45 @@ function middlesOn(
   });
 }
 
+/** Whether a row `wideM` long with its middle there lies on nothing that stands on the wall already. */
+const isFree = (
+  { wall, alongM }: Pick<Middle, 'wall' | 'alongM'>,
+  wideM: number,
+  taken: readonly TakenWall[],
+): boolean =>
+  !taken.some(
+    (each) =>
+      each.wall === wall &&
+      each.from < alongM + wideM / 2 - TOUCH_M &&
+      each.to > alongM - wideM / 2 + TOUCH_M,
+  );
+/** Places are kept to the centimetre: two that touch are beside each other. */
+const TOUCH_M = 0.03;
+
+/** That very place of a wall for a row `wideM` long; `null` where the row does not fit or cannot hang there. */
+export function wallSpotAt(
+  ask: SpotsAsk,
+  at: Pick<Middle, 'wall' | 'alongM'>,
+  wideM: number,
+  taken: readonly TakenWall[],
+): WallSpot | null {
+  const ends = [at.alongM - wideM / 2, at.wall.lengthM - at.alongM - wideM / 2];
+  const fits = ends.every((roomM) => roomM >= CORNER_M - TOUCH_M);
+  return fits && isFree(at, wideM, taken) ? spotOn(ask, { ...at, wayM: 0 }, wideM) : null;
+}
+
+/** The walls with the least way each can cost, the shortest first. */
+function wallsByWay({ surfaces, meter }: SpotsAsk, near: GroundPoint) {
+  const farM = (at: GroundPoint, { from, to }: CableWall) =>
+    between(nearestOnSegment(at, from, to), at);
+  return surfaces.walls
+    .map((wall) => ({
+      wall,
+      leastM: farM(near, wall) + (meter === null ? 0 : farM(meter, wall) * TO_METER),
+    }))
+    .sort((a, b) => a.leastM - b.leastM);
+}
+
 /** The best free place for a row `wideM` long; `null` where no wall has the room. */
 export function bestWallSpot(
   ask: SpotsAsk,
@@ -143,20 +193,19 @@ export function bestWallSpot(
   wideM: number,
   taken: readonly TakenWall[],
 ): WallSpot | null {
-  const isFree = ({ wall, alongM }: Middle) =>
-    !taken.some(
-      (each) =>
-        each.wall === wall && each.from < alongM + wideM / 2 && each.to > alongM - wideM / 2,
-    );
-  // The nearest first: past the best cost so far, no way is short enough to win.
-  const middles = ask.surfaces.walls
-    .flatMap((wall) => middlesOn(ask, wall, wideM, near))
-    .sort((a, b) => a.wayM - b.wayM);
   let best: WallSpot | null = null;
-  for (const middle of middles) {
-    if (best !== null && middle.wayM >= best.cost) break;
-    const spot = isFree(middle) ? spotOn(ask, middle, wideM) : null;
-    if (spot !== null && (best === null || spot.cost < best.cost)) best = spot;
+  // Past the best cost so far no way is short enough to win: the walls and the places after it are left out.
+  const wins = (cost: number) => best === null || cost < best.cost;
+  for (const { wall, leastM } of wallsByWay(ask, near)) {
+    if (!wins(leastM)) break;
+    const middles = middlesOn(ask, wall, wideM, near).filter(
+      (middle) => wins(middle.wayM) && isFree(middle, wideM, taken),
+    );
+    for (const middle of middles.sort((a, b) => a.wayM - b.wayM)) {
+      if (!wins(middle.wayM)) break;
+      const spot = spotOn(ask, middle, wideM);
+      if (spot !== null && wins(spot.cost)) best = spot;
+    }
   }
   return best;
 }

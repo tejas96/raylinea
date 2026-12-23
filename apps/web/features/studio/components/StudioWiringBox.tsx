@@ -1,9 +1,9 @@
 'use client';
 import type { BoxCardView, InputView } from '@raylinea/data/react';
 import { Pressable, ShellGlyph } from '@raylinea/ui';
-import { DoneButton, WiringCard, type WiringFacts } from './StudioWiringCard';
+import { DoneButton, WiringCard, type WiringFacts, WiringFailed } from './StudioWiringCard';
 import { StringPill, WiringAct, WiringNote } from './StudioWiringParts';
-import { inverterName } from './wiring-name';
+import { inverterName, notSharedSaid } from './wiring-name';
 
 /** An input as it is on the inverter: its strings, each a press, and a + where one more could come. */
 function Input({ input, facts }: { input: InputView; facts: WiringFacts }) {
@@ -44,23 +44,26 @@ function Input({ input, facts }: { input: InputView; facts: WiringFacts }) {
   );
 }
 
+/** So many inputs lie in two rows of a card as wide as the others: *Done* then stays under the finger. */
+const ONE_CARD = 6;
+
 /** One inverter (`A4`, `E45`): the panels on it against its size, its inputs as they are on the case, and its acts. */
 export function StudioWiringBox({ facts, view }: { facts: WiringFacts; view: BoxCardView }) {
   const { studio, words, say } = facts;
-  const { moves, editable } = studio.wiring;
+  const { moves, editable, notShared } = studio.wiring;
   const said = words.wiring.box;
   const { box, nth, name, count, fault } = view;
   const alone = count === 1;
   const full = inverterName(name, words.wiring, say);
   const load = said.load(say.kw(view.panelKw), name.kw === null ? full : say.kw(name.kw));
-  const wrong = fault === null ? null : words.wiring.fault.said(fault.fault, count, say);
+  const wrong = fault === null ? null : words.wiring.fault.said(fault, count, say);
   return (
     <WiringCard
       facts={facts}
       part="box"
-      wide
+      wide={view.inputs.length > ONE_CARD}
       title={nth === null ? full : said.name(nth)}
-      sub={load}
+      sub={view.phase === null ? load : said.onPhase(load, view.phase)}
       onClose={moves.close}
       foot={{
         tools: editable ? (
@@ -90,12 +93,20 @@ export function StudioWiringBox({ facts, view }: { facts: WiringFacts; view: Box
           <Input key={input.input} {...{ input, facts }} />
         ))}
       </ul>
+      {notShared === 'failed' ? <WiringFailed facts={facts} /> : null}
+      {notShared === 'refused' ? (
+        <WiringNote
+          tone="amber"
+          title={notSharedSaid(notShared, words.wiring)}
+          line={said.note.noMoreWhy}
+        />
+      ) : null}
       {fault === null || wrong === null ? null : (
         <WiringNote
           tone={fault.tone}
           title={wrong.title}
           line={wrong.line}
-          onPress={editable ? () => moves.openFault(fault.fault) : null}
+          onPress={editable ? () => moves.openFault(fault) : null}
         />
       )}
     </WiringCard>

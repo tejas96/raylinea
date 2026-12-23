@@ -15,6 +15,7 @@ const figuresOf = (format: MarketFormat, units: MeasurementSystem): WiringFigure
   kw: (value) => format.withUnit(value, 'kW', ONE_DIGIT),
   amps: (value) => format.withUnit(value, 'A', ONE_DIGIT),
   percent: (value) => format.withUnit(value, '%', TO_A_TENTH),
+  about: (value) => format.withUnit(Math.max(1, Math.round(value)), '%'),
   celsius: (value) => format.withUnit(value, '°C', ONE_DIGIT),
   metres: (value) => format.length(value, units, value < WHOLE_FROM_M ? 1 : 0),
   km: (value) => format.withUnit(Math.round(value), 'km'),

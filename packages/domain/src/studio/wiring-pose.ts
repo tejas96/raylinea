@@ -1,23 +1,9 @@
 import { type CableSurfaces, outBy, raised } from './cable-surfaces';
-import type { ModelPoint } from './roof-scene';
 import type { WirePlace } from './wiring';
+import type { WiredPose } from './wiring-shapes';
 import type { StandSize } from './wiring-stand-size';
 import { STAND_M } from './wiring-things';
 import { floorOfHung, wallFaceDeg } from './wiring-wall-spots';
-
-/** Where the 3D draws a thing of the wiring (`T-M05-006`), and how it stands there. */
-export interface WiredPose {
-  /** The middle of its case. */
-  readonly middle: ModelPoint;
-  /** The compass way it looks. */
-  readonly faceDeg: number;
-  /** What a person stands on before it. */
-  readonly floorM: number;
-  /** On its own stand, and not on a wall. */
-  readonly stands: boolean;
-  /** In a room: the house hides it. */
-  readonly inside: boolean;
-}
 
 /** Where a thing of a size stands; `null` where its wall or its roof is gone. */
 export function wiredPoseOf(

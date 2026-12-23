@@ -2,6 +2,7 @@ import { addPosts, addWall } from './cable-drops';
 import {
   addFloor,
   addSpot,
+  CABLE_OFF_M,
   type CableNet,
   cableNet,
   farBetween,
@@ -9,6 +10,7 @@ import {
   type WallSpot,
 } from './cable-net';
 import { type CableSurfaces, UP } from './cable-surfaces';
+import type { CablePiece } from './cables';
 import type { GroundPoint } from './ground';
 import type { ModelPoint } from './roof-scene';
 import { segmentsCross } from './roof-shape';
@@ -33,6 +35,25 @@ function clearOnGround(
   b: GroundPoint,
 ): boolean {
   return !walls.some(({ from, to }) => segmentsCross(a, b, from, to));
+}
+
+/** Joins two places over the ground: down the wall one hangs on, over the ground, and up the other's. */
+function joinOverGround(
+  net: CableNet,
+  a: { readonly node: number; readonly wall?: WallSpot['wall'] },
+  b: { readonly node: number; readonly wall?: WallSpot['wall'] },
+): void {
+  const [from, to] = [net.spots[a.node], net.spots[b.node]];
+  if (from === undefined || to === undefined) return;
+  const low = (spot: ModelPoint): ModelPoint => ({ ...spot, up: Math.min(spot.up, CABLE_OFF_M) });
+  const along = (wall?: WallSpot['wall']): ModelPoint =>
+    wall === undefined ? UP : { ...wall.out, up: 0 };
+  const pieces: CablePiece[] = [
+    ...(from.up > CABLE_OFF_M ? [{ to: low(from), flat: along(a.wall) }] : []),
+    { to: low(to), flat: UP },
+    ...(to.up > CABLE_OFF_M ? [{ to, flat: along(b.wall) }] : []),
+  ];
+  join(net, a.node, b.node, UP, { pieces, times: TRENCH });
 }
 
 /** Points of two walls that meet at a corner are one way round it. */
@@ -87,7 +108,7 @@ function joinBuildings(net: CableNet, surfaces: CableSurfaces): void {
   for (const [i, one] of groups.entries()) {
     for (const other of groups.slice(i + 1)) {
       const near = nearestTwo(net, surfaces, one, other);
-      if (near !== null) join(net, near.a, near.b, UP, { times: TRENCH });
+      if (near !== null) joinOverGround(net, near.a, near.b);
     }
   }
 }
@@ -97,12 +118,12 @@ function nearestTwo(
   surfaces: CableSurfaces,
   one: readonly WallSpot[],
   other: readonly WallSpot[],
-): { readonly a: number; readonly b: number } | null {
-  let best: { a: number; b: number } | null = null;
+): { readonly a: WallSpot; readonly b: WallSpot } | null {
+  let best: { a: WallSpot; b: WallSpot } | null = null;
   let least = Number.POSITIVE_INFINITY;
-  for (const { node: a } of one) {
-    for (const { node: b } of other) {
-      const [from, to] = [net.spots[a], net.spots[b]];
+  for (const a of one) {
+    for (const b of other) {
+      const [from, to] = [net.spots[a.node], net.spots[b.node]];
       if (from === undefined || to === undefined) continue;
       const far = farBetween(from, to);
       if (far < least && clearOnGround(surfaces, from, to)) {
@@ -135,14 +156,12 @@ export function addOnGround(
 ): number {
   const node = addSpot(net, at);
   const seen = net.foot
-    .map((spot) => ({ spot: spot.node, far: farTo(net, spot.node, at) }))
+    .map((spot) => ({ spot, far: farTo(net, spot.node, at) }))
     .sort((a, b) => a.far - b.far)
     .slice(0, LOOKS_AT);
-  for (const other of [...seen.map(({ spot }) => spot), ...others]) {
-    const to = net.spots[other];
-    if (to !== undefined && clearOnGround(surfaces, at, to)) {
-      join(net, node, other, UP, { times: TRENCH });
-    }
+  for (const other of [...seen.map(({ spot }) => spot), ...others.map((id) => ({ node: id }))]) {
+    const to = net.spots[other.node];
+    if (to !== undefined && clearOnGround(surfaces, at, to)) joinOverGround(net, { node }, other);
   }
   return node;
 }

@@ -1,5 +1,6 @@
 'use client';
-import { useMemo } from 'react';
+import { type StudioDocument, sameBesideWiring } from '@raylinea/domain';
+import { useMemo, useState } from 'react';
 
 /** `true` for plain data — no function anywhere in it — so its JSON is the whole of it. */
 type Plain<T> = T extends string | number | boolean | bigint | null | undefined
@@ -38,4 +39,15 @@ export function useSameData<T>(
 export function useSameFields<T extends object>(value: T): T {
   // biome-ignore lint/correctness/useExhaustiveDependencies: the fields are the whole of the value
   return useMemo(() => value, Object.values(value));
+}
+
+/**
+ * The design, the same object while only its strings and its cables change: the house and its panels read
+ * neither, so a press in the Wiring step builds none of them again.
+ */
+export function useBesideWiring(document: StudioDocument | null): StudioDocument | null {
+  const [steady, setSteady] = useState(document);
+  const same = document !== null && steady !== null && sameBesideWiring(steady, document);
+  if (!same && steady !== document) setSteady(document);
+  return same ? steady : document;
 }

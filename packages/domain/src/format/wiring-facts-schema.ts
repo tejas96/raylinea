@@ -46,6 +46,7 @@ const cableTable = (from: WiringMarketFacts['dcCable']) =>
         .max(20)
         .refine((list) => climbing(list, (step) => step.upToC), 'Heat is listed from the coolest.')
         .default([...from.heat]),
+      hotKindPastC: degrees.nullable().default(from.hotKindPastC),
       source: source(from.source),
     })
     .default({});

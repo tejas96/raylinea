@@ -14,7 +14,6 @@ import { inverterName } from './wiring-name';
 function textOf({ number }: NumberView, { say }: WiringFacts) {
   switch (number.of) {
     case 'cold':
-    case 'hot':
       return say.celsius;
     case 'export':
       return say.kw;
@@ -35,23 +34,51 @@ function doesOf(view: NumberView, held: number | null, facts: WiringFacts): Tran
   return span === null ? null : words.fit(span);
 }
 
+/** *Put it back* once it is not ours, and the way on: a guess is used, and degrees nobody said are taken. */
+function NumberActs({ facts, view }: { facts: WiringFacts; view: NumberView }) {
+  const { words, studio } = facts;
+  const { moves } = studio.wiring;
+  const { number, value, ours, open } = view;
+  const { place } = words.wiring;
+  const takes = () => {
+    moves.setNumber(value);
+    moves.close();
+  };
+  return (
+    <>
+      {ours !== null && value !== ours ? (
+        <Button variant="ghost" size="md" onClick={moves.numberBack}>
+          {place.back}
+        </Button>
+      ) : null}
+      {open ? (
+        <Button variant="primary" size="md" onClick={number.of === 'fact' ? moves.close : takes}>
+          {number.of === 'fact' ? place.number.useGuess : words.steel.done}
+        </Button>
+      ) : (
+        <DoneButton facts={facts} />
+      )}
+    </>
+  );
+}
+
 /**
  * One number of the wiring (`E63`): its slider first with our value ticked, a switch to type it, what it does
- * in one line, and *Put it back* once it is not ours. One the datasheet leaves out has our guess (`E16`).
+ * in one line, and *Put it back* once it is not ours. One the datasheet leaves out has our guess (`E16`), and
+ * where no weather station is near, *Done* takes the degrees that show.
  */
 export function StudioWiringNumber({ facts, view }: { facts: WiringFacts; view: NumberView }) {
   const t = useTranslate();
   const { studio, words, say } = facts;
   const { moves } = studio.wiring;
   const said = words.wiring.place.number;
-  const { number, value, from, to, step, ours, typed, name, air } = view;
+  const { number, value, from, to, step, ours, typed, name, air, open } = view;
   const [held, setHeld] = useState<number | null>(null);
   const text = textOf(view, facts);
   const title = said[number.of];
   const does = doesOf(view, held, facts);
   const km = number.of === 'cold' && air?.from === 'far_station' ? (air.station?.km ?? null) : null;
-  const guess = number.of === 'fact';
-  const theirs = !guess && ours !== null && value !== ours;
+  const guess = number.of === 'fact' && open;
   return (
     <WiringCard
       facts={facts}
@@ -61,22 +88,7 @@ export function StudioWiringNumber({ facts, view }: { facts: WiringFacts; view: 
       onClose={moves.close}
       foot={{
         hint: guess ? said.engineer : null,
-        act: (
-          <>
-            {theirs ? (
-              <Button variant="ghost" size="md" onClick={moves.numberBack}>
-                {words.wiring.place.back}
-              </Button>
-            ) : null}
-            {guess ? (
-              <Button variant="primary" size="md" onClick={moves.close}>
-                {said.useGuess}
-              </Button>
-            ) : (
-              <DoneButton facts={facts} />
-            )}
-          </>
-        ),
+        act: <NumberActs {...{ facts, view }} />,
       }}
     >
       <WiringTyped

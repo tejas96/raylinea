@@ -46,10 +46,14 @@ export function wiringThingActs(
 > {
   const { cable, number, air, airNow, dispatch } = acts;
   const wiringNow = () => acts.latest.current?.present.wiring;
-  const typeAir = (next: WiringAir) => {
+  /** The air a person typed; `null`: the station's again. */
+  const typeAir = (typed: Pick<WiringAir, 'coldC' | 'hotC'> | null) => {
     // Before the first yes there is no wiring to keep it: the offer is made from it.
-    if (wiringNow() === undefined) dispatch({ type: 'air', air: next });
-    else wiringChange(acts, (wiring) => airSet(wiring, next));
+    if (wiringNow() === undefined) dispatch({ type: 'air', air: typed });
+    else {
+      const next = typed === null ? air : airTyped(typed);
+      if (next !== null) wiringChange(acts, (wiring) => airSet(wiring, next));
+    }
   };
   return {
     cableSize: (mm2) => {
@@ -78,8 +82,7 @@ export function wiringThingActs(
     },
     setNumber: (value) => {
       if (number === null) return;
-      if (number.of === 'cold') typeAir(airTyped({ ...airNow, coldC: value }));
-      else if (number.of === 'hot') typeAir(airTyped({ ...airNow, hotC: value }));
+      if (number.of === 'cold') typeAir({ hotC: airNow.hotC, coldC: value });
       else {
         wiringChange(acts, (wiring) => {
           if (number.of === 'export') return exportSet(wiring, value);
@@ -90,11 +93,11 @@ export function wiringThingActs(
     },
     numberBack: () => {
       if (number === null) return;
-      if (number.of === 'cold' || number.of === 'hot') {
-        if (air !== null) typeAir(air);
-        return;
+      if (number.of === 'cold') typeAir(null);
+      else if (number.of === 'export') wiringChange(acts, (wiring) => exportSet(wiring, null));
+      else if (number.of === 'fact') {
+        wiringChange(acts, (wiring) => factTyped(wiring, number.model, number.path, null));
       }
-      if (number.of === 'export') wiringChange(acts, (wiring) => exportSet(wiring, null));
     },
     movePit: ({ of, kept }, at) => {
       wiringChange(acts, (wiring) => pitMoved(wiring, { of, at }, kept));

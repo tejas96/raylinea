@@ -22,6 +22,7 @@ import {
   boxOf,
   inputFitOf,
   inputKey,
+  kwOf,
   panelsOn,
   type WiringWork,
   wiringWorkOf,
@@ -32,7 +33,7 @@ import {
  * its kW and the one thing about it that matters most.
  */
 
-/** What is wrong with a string, the worst first. The first six hold *Next*; the last three only warn. */
+/** What is wrong with a string, the worst first. Those before `two_ways` hold *Next*; the others only warn. */
 export const STRING_FAULTS = [
   /** The inverter breaks on a cold dawn. */
   'breaks',
@@ -42,12 +43,14 @@ export const STRING_FAULTS = [
   'stops',
   /** Panels of two models. */
   'two_models',
-  /** Another length than the strings on its input. */
+  /** Another length, or another panel, than the strings on its input. */
   'unequal',
   /** More strings on its input than that carries. */
   'input_full',
   /** Panels that look, or tilt, two ways: the weaker side sets the string. */
   'two_ways',
+  /** The strings on its input look, or tilt, another way than it does. */
+  'other_way',
   /** The inverter waits on a cold dawn. */
   'waits',
   /** The input takes less current than the panels give: a little power is lost at noon. */
@@ -112,14 +115,10 @@ export interface WiringRead {
   readonly acKw: number;
 }
 
-const W_PER_KW = 1000;
 const PERCENT = 100;
 const HAIR = 1e-9;
 /** Less than this over what an input takes is lost only in the few brightest minutes of a year. */
 const CLIPS_FROM = 1.05;
-
-const kwOf = ({ site }: WiringWork, panels: readonly PanelAt[]): number =>
-  panels.reduce((sum, panel) => sum + (site.kind(panel)?.spec.watt ?? 0), 0) / W_PER_KW;
 
 const wayAt = ({ row }: WiringSite, { row: id, cell }: PanelAt): number => {
   const found = row(id);
@@ -155,14 +154,17 @@ function faultsOf(
   const count = panels.length;
   const span = fit?.span ?? null;
   const amps = (kind?.impA ?? 0) * twins.length;
+  const likes = twins.flatMap((twin) => panelsOn(work, twin).slice(0, 1));
+  const beside = sameAll(work, [first, ...likes]);
   const is: Record<StringFault, boolean> = {
     breaks: span !== null && count > span.breaks,
     over_limit: span !== null && count > span.never && count <= span.breaks,
     stops: span !== null && count < span.least,
     two_models: !same.model,
-    unequal: twins.some((twin) => panelsOn(work, twin).length !== count),
+    unequal: !beside.model || twins.some((twin) => panelsOn(work, twin).length !== count),
     input_full: fit !== null && twins.length > fit.room,
     two_ways: same.model && !same.way,
+    other_way: same.model && same.way && !beside.way,
     waits: span !== null && count > span.most && count <= span.never,
     clips: input !== undefined && amps > input.maxA * CLIPS_FROM,
   };
@@ -248,6 +250,29 @@ export function wiringReadOf(
     acKw: boxes.reduce((sum, { spec }) => sum + (spec?.acKw ?? 0), 0),
   };
 }
+
+/**
+ * The same wiring read while a thing of it is carried or a cable is pulled: its strings, its models and which
+ * inverters it has are as they were, so only where the inverters stand is new. A site of 10,000 panels is
+ * read once for the whole way. `null`: more than that changed, and it is read afresh.
+ */
+export function wiringReadCarried(
+  read: WiringRead,
+  from: StudioWiring,
+  to: StudioWiring,
+): WiringRead | null {
+  const same = READ_OF.every((key) => from[key] === to[key]);
+  const boxes = read.boxes.flatMap((load) => {
+    const box = to.boxes[load.nth - 1];
+    const alike = box?.id === load.box.id && box.model === load.box.model;
+    return alike ? [{ ...load, box }] : [];
+  });
+  const all = boxes.length === read.boxes.length && from.boxes.length === to.boxes.length;
+  return same && all ? { ...read, boxes } : null;
+}
+
+/** What a reading is made of, the inverters aside. */
+const READ_OF = ['strings', 'models', 'optimisers', 'leftOut', 'air'] as const;
 
 /** The volts of a string at the coldest dawn and on the hottest day; `null` while no datasheet says. */
 export const stringVoltsOf = ({ span, panels }: Pick<StringRead, 'span' | 'panels'>) =>

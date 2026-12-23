@@ -1,9 +1,36 @@
 'use client';
+import type { StudioScreen } from '@raylinea/data/react';
 import type { FocusParts } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { IconButton, ShellGlyph } from '@raylinea/ui';
 import { StudioSteelTools } from './StudioSteelTools';
-import type { ToolsStudio } from './StudioToolRail';
+
+/** What the tools read of the studio: none of it moves while a height or a number slides. */
+export type ToolsStudio = Pick<
+  StudioScreen,
+  | 'moves'
+  | 'lidar'
+  | 'magnet'
+  | 'pencil'
+  | 'panel'
+  | 'objects'
+  | 'panels'
+  | 'units'
+  | 'measure'
+  | 'step'
+> & {
+  /** A roof is picked in Roofs' bar: the magnet stands for the drags to come. */
+  readonly roofPicked: boolean;
+  /** The time strip is open. */
+  readonly sunOpen: boolean;
+  /** The Structure step's *Add leg* (`M16`); `null` while there are no legs to add to. */
+  readonly addLeg: (() => void) | null;
+  /** Rows with steel, and *All steel* (`E11`): it stands while there is one. */
+  readonly steelRows: number;
+  readonly allSteel: () => void;
+  /** All steel's sheet stands open. */
+  readonly allSteelOpen: boolean;
+};
 
 interface StepTools {
   readonly studio: ToolsStudio;

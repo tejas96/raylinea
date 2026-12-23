@@ -13,7 +13,7 @@ export const factsOf = ({ item, brand, model, spec, filledIn }: InverterOffered)
 /**
  * The roof shared anew over the inverters a person asked for (`T-M05-006`): one more or one less, another
  * size, one that goes, or the same ones once more. The strings in `stays` are left as they are. `null`
- * where the size asked is not in the catalog any more.
+ * where the size asked is not in the catalog any more, and for an offer with fewer panels, which is made anew.
  */
 export function shareAskOf(
   on: WiringOn,
@@ -32,6 +32,8 @@ export function shareAskOf(
     ...more,
   });
   switch (then.to) {
+    case 'fewer':
+      return null;
     case 'offer':
     case 'share':
       return ask(now);
@@ -44,9 +46,11 @@ export function shareAskOf(
         { length: Math.max(0, then.count - now.length) },
         (): AskedBox => ({ model: last.model, setBy: 'system' }),
       );
+      const boxes = [...now.slice(0, then.count), ...added];
+      if (then.same === true) return ask(boxes);
       const brand = models[last.model]?.brand;
       const sizes = catalog.filter((each) => each.brand === brand);
-      return ask([...now.slice(0, then.count), ...added], { sizes, keep: false });
+      return ask(boxes, { sizes, keep: false });
     }
     case 'model': {
       const picked = catalog.find(({ key }) => key === then.key);

@@ -6,9 +6,11 @@ import { cableTreeOf, wayBack, wayStraight, wayThen, wayTurned } from './cable-t
 import type { CableWay, WiringCables } from './cables';
 import type { StudioDocument } from './document';
 import type { GroundPoint } from './ground';
+import { rodsOf } from './panels-safety';
 import { between, pointInside } from './roof-shape';
 import type { StudioWiring } from './wiring';
 import { plus } from './wiring-places';
+import { EARTHED, type Earthed, type EarthPitStands } from './wiring-shapes';
 import { SMALL_CASE, standSizeOf } from './wiring-stand-size';
 
 /**
@@ -16,19 +18,6 @@ import { SMALL_CASE, standSizeOf } from './wiring-stand-size';
  * and one for the lightning rod, each in the ground beside the building, near what it earths, with its green
  * wire. A person may drag each to any other place on the ground.
  */
-
-/** What is earthed, the one that matters most first: a market that asks for one pit has the inverter's. */
-export const EARTHED = ['inverter', 'panels', 'lightning'] as const;
-export type Earthed = (typeof EARTHED)[number];
-
-export interface EarthPitStands {
-  readonly of: Earthed;
-  /** Its place in the wiring's own list; `null` while nobody moved it. */
-  readonly kept: number | null;
-  readonly at: GroundPoint;
-  /** Its green wire, from what it earths; `null` where nothing leads there. */
-  readonly way: CableWay | null;
-}
 
 /** A pit is dug this far from the wall, and two never stand nearer than their rods are long. */
 const OUT_M = 1.2;
@@ -40,11 +29,26 @@ const ROUND = 8;
 /** What a pit earths, joined to the net: the point its wire starts from. */
 type Start = Pick<CableEnd, 'node'> & { readonly into: CableWay | null; readonly at: GroundPoint };
 
-/** The point of a roof nearest to what stands on it. */
+/** The point of a roof nearest to a place on it. */
+function onRoof(net: CableNet, roof: number, at: GroundPoint): Start | null {
+  const node = nearestTop(net, roof, at);
+  return node === null ? null : { node, into: null, at };
+}
+
+/** The same for what stands on the highest roof there. */
 function onTop(net: CableNet, surfaces: CableSurfaces, at: GroundPoint): Start | null {
   const floor = floorUnder(surfaces, at);
-  const node = floor === null ? null : nearestTop(net, floor.roof, at);
-  return node === null ? null : { node, into: null, at };
+  return floor === null ? null : onRoof(net, floor.roof, at);
+}
+
+/** From the foot of a rod: other cables keep clear of it, so its own wire first goes straight over the roof. */
+function onRod(net: CableNet, surfaces: CableSurfaces, at: GroundPoint): Start | null {
+  const floor = floorUnder(surfaces, at);
+  const start = floor === null ? null : onRoof(net, floor.roof, at);
+  const from = net.spots[start?.node ?? -1];
+  if (floor === null || start === null || from === undefined) return start;
+  const to = raised(at, floor.upAt(at) + CABLE_OFF_M);
+  return { ...start, into: { from, pieces: [{ to, flat: floor.normalAt(at) }] } };
 }
 
 /** Where each wire begins: the first inverter, the first string's first panel, the rod or the highest corner. */
@@ -59,14 +63,15 @@ function startsOf(
   const end = box === undefined ? null : cableEndOf(net, surfaces, box.place, size, onGround);
   const inverter = end === null || box === undefined ? null : { ...end, at: box.place.at };
   const panel = cables?.strings[0]?.ends[0]?.from ?? null;
-  const rod = document.objects?.find(({ kind }) => kind === 'lightning_arrester');
+  const [rod] = rodsOf(document);
   const [top] = [...surfaces.floors].sort((a, b) => b.topM - a.topM);
   const [corner] = top?.corners ?? [];
-  const high = rod?.at ?? corner ?? null;
+  const highest = top === undefined || corner === undefined ? null : onRoof(net, top.roof, corner);
+  const rodEnd = rod === undefined ? null : onRod(net, surfaces, rod);
   return {
     inverter,
     panels: panel === null ? inverter : (onTop(net, surfaces, panel) ?? inverter),
-    lightning: high === null ? inverter : (onTop(net, surfaces, high) ?? inverter),
+    lightning: rodEnd ?? highest ?? inverter,
   };
 }
 
