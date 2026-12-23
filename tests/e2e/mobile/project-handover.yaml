@@ -1,4 +1,4 @@
-# Project handover (`SCR-M08-06`): the project's handover opens at its address and names what still
+# Project handover: the project's handover opens at its address and names what still
 # waits. The row the project flow marked not needed waits no more; the next row still does; the
 # pack's tile says there is nothing to put in one yet — no row has a file — and Hand over stays on
 # the page, off, with its reason, while any row waits.

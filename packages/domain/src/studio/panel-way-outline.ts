@@ -7,7 +7,7 @@ import type { WayGrid } from './panel-way-grid';
 import { ringArea } from './wavefront-lines';
 
 /**
- * The floor a person gets to, as clean shapes to draw (`T-M05-004`, C12): the squares' own edge walked
+ * The floor a person gets to, as clean shapes to draw: the squares' own edge walked
  * round once, each step of it cut to its middle and its straight sides made straight again.
  */
 

@@ -1,4 +1,4 @@
-/* The Branding page body (`SCR-M01-18`). `data-layout` is the room the shell gives it, measured
+/* The Branding page body. `data-layout` is the room the shell gives it, measured
    by the component: `narrow` is the 375 column, `wide` the 1536 pair. Every value is a token but
    the board's own sizes: the 380 editor card, the 480 sheet and the link
    page's 360 floor. The stage's ground and the card's are `Ground.css`'s lists. */

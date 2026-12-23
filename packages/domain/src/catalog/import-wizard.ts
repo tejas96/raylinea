@@ -13,7 +13,7 @@ import type { SpecPath } from './spec-shapes';
 import { SPEC_FIELDS, specFieldNamed } from './specs';
 
 /*
- * The import wizard's flow (`SCR-M01-17`, `M01-41`), authored once for the web panel and the phone
+ * The import wizard's flow, authored once for the web panel and the phone
  * sheet (Law 11): which frame a job and the person's place draw, which step that is, why a step's
  * act waits, the mapping the device proposes, and which act each question's card offers.
  */

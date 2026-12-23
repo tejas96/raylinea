@@ -18,7 +18,7 @@ import { freshMobile } from '../support/phone';
 import { passTheOwnersMark } from '../support/shell';
 
 /**
- * `/more/billing` (`SCR-M12-02`, AC-4): the Owner sees each of the six states' surfaces and its one
+ * `/more/billing`: the Owner sees each of the six states' surfaces and its one
  * act; anyone else sees the state and whose act it is, with no amount. A fresh company is a real
  * trial; no flow in CI can drive a gateway (it runs no worker and no gateway), so each paid state
  * is the company's own home read back in that state — the api's answers for each state are
@@ -184,7 +184,7 @@ test('the owner sees every billing surface and its act in each of the six states
 
 /**
  * Frame 16: a downgrade waiting for the paid period's end is the need — `Moving to Starter`, its
- * date and `Keep Growth instead`, which withdraws it and leaves the plan as it was (`M12-49`).
+ * date and `Keep Growth instead`, which withdraws it and leaves the plan as it was.
  */
 test('a scheduled downgrade is kept away with one press, and nothing else changes', async ({
   page,
@@ -223,7 +223,7 @@ test('a scheduled downgrade is kept away with one press, and nothing else change
 /**
  * As in `more-payment-terms.spec.ts`, the reader is the owner's own session read back as a Sales
  * Manager's, its standing read back as a failed payment's: the page asks the standing alone, which
- * carries no amount (`M12-56`, D1).
+ * carries no amount.
  */
 test('a member sees the state and whose act it is, with no amount', async ({ page }) => {
   await createCompany(page, en, freshMobile());

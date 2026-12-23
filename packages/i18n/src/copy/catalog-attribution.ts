@@ -20,7 +20,7 @@ const ATTRIBUTION = {
 } as const;
 
 /**
- * The Rates panel's attribution table at 375 (`SCR-M01-15` m15-d): its caption over the changed
+ * The Rates panel's attribution table at 375: its caption over the changed
  * count of the whole catalog, and the column words the items list already says.
  */
 export function catalogAttributionWords(

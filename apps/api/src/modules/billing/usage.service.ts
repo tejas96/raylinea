@@ -26,7 +26,7 @@ import {
 const GAUGE_PAGE = 200;
 
 /**
- * The usage ledger (`M12-32`): the outbox step's write, the one rollup behind two typed doors, the
+ * The usage ledger: the outbox step's write, the one rollup behind two typed doors, the
  * nightly storage gauge and the storage gate it feeds. What a meter IS and when storage refuses
  * are domain's (`commerce/usage.ts`); this reads, writes and asks.
  */
@@ -54,7 +54,7 @@ export class UsageService {
 
   /**
    * What a company used of each billed meter in a window, counting billable units only — the one
-   * figure the usage screen, the gates and the invoice read (`M12-34`). A meter with no use is 0.
+   * figure the usage screen, the gates and the invoice read. A meter with no use is 0.
    */
   billedRollupOf(
     tenantId: string,
@@ -86,7 +86,7 @@ export class UsageService {
     return this.scoped.crossedAt(tenantId, meter, window, units);
   }
 
-  /** One page of a meter's ledger rows in the window, newest first (`M12-36`'s ledger detail). */
+  /** One page of a meter's ledger rows in the window, newest first. */
   eventsOf(
     tenantId: string,
     meter: LedgerMeter,
@@ -96,12 +96,12 @@ export class UsageService {
     return this.scoped.eventsOf(tenantId, meter, window, page);
   }
 
-  /** The company's active projects — what the active-projects limit counts (`M08-07`). */
+  /** The company's active projects — what the active-projects limit counts. */
   activeProjects(tenantId: string): Promise<number> {
     return this.scoped.activeProjects(tenantId);
   }
 
-  /** The proposals counted against the plan since `since` — the cycle's start (`M06-26`). */
+  /** The proposals counted against the plan since `since` — the cycle's start. */
   proposalsCounted(tenantId: string, since: Date): Promise<number> {
     return this.scoped.proposalsCounted(tenantId, since);
   }
@@ -128,9 +128,9 @@ export class UsageService {
   }
 
   /**
-   * The storage gate (`M12-23`, `BM-20`), at upload issuance only: refuses when the latest gauge
+   * The storage gate, at upload issuance only: refuses when the latest gauge
    * is past the ceiling plus a tenth. No gauge yet, no limit row, or a limit with no number
-   * refuses nothing — a gate never invents a block (`M12-21`).
+   * refuses nothing — a gate never invents a block.
    */
   async refuseUploadOverStorage(tenantId: string): Promise<void> {
     const gauge = await this.scoped.latestGauge(tenantId);

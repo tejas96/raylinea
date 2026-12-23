@@ -7,11 +7,11 @@ import { refusal, sell } from './proposals-origin';
 
 /**
  * What the builder asks on a sheet of its own, through the real client: the note a version from the
- * second on carries (`M06-42`), a payment part's name and due stage (`T-M06-009`), and a value the
- * server refuses said at its field (`F8-36`).
+ * second on carries, a payment part's name and due stage, and a value the
+ * server refuses said at its field.
  */
 
-describe('a later version says what changed (M06-42)', () => {
+describe('a later version says what changed', () => {
   const versioned = () => ({
     ...proposalDetail({}),
     versions: [
@@ -63,7 +63,7 @@ describe('a later version says what changed (M06-42)', () => {
   });
 });
 
-describe('step 7 — a part’s own sheet: its name and its due stage (M06-13, T-M06-009)', () => {
+describe('step 7 — a part’s own sheet: its name and its due stage', () => {
   it('Add a part opens the sheet on a new part, due where the last one is, and offers stages', async () => {
     const { view } = await mounted('payment');
     const before = stepOf(view.result.current, 'payment').parts;
@@ -125,7 +125,7 @@ describe('step 7 — a part’s own sheet: its name and its due stage (M06-13, T
   });
 });
 
-describe('a value the server refuses says why at its field (F8-36)', () => {
+describe('a value the server refuses says why at its field', () => {
   it('a 422 is a refusal with the server’s reason, never a plain not-saved', async () => {
     sell.writes = [{ status: 422, body: refusal('DOMAIN_RULE_VIOLATION') }];
     const { view } = await mounted();
@@ -143,7 +143,7 @@ describe('a value the server refuses says why at its field (F8-36)', () => {
   });
 });
 
-describe('step 8 — a part the server refuses says why at the step (F8-36, M06-27)', () => {
+describe('step 8 — a part the server refuses says why at the step', () => {
   it('a fourth brand refused reads refused with the server’s field, never nothing', async () => {
     const { view } = await mounted('components');
     act(() => view.result.current.parts.open('panel'));

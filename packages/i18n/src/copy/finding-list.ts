@@ -1,7 +1,7 @@
 /**
  * The `FindingList` gate's own words (`packages/ui`'s `FindingListWords`): each status's word, the
  * worst-of verdict, the counted heading and line, the ready fold and the jump — authored once for
- * every gate that lists what must be fixed (`M06-23`, `M05-58`).
+ * every gate that lists what must be fixed.
  */
 import type { Translator } from '../runtime';
 

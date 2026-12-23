@@ -3,7 +3,7 @@ import { createTranslator, SIGN_IN } from '@raylinea/i18n';
 import { TextDivider } from '@raylinea/ui';
 import { resolvedColour } from '../support/token';
 
-/** The "or" between Send code and Continue with Google (`SCR-M01-01`), in the phone's 375 and the desktop's 420 column. */
+/** The "or" between Send code and Continue with Google, in the phone's 375 and the desktop's 420 column. */
 const or = (await createTranslator('en')).t(SIGN_IN.or);
 
 for (const width of [375, 420]) {

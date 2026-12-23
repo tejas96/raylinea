@@ -9,7 +9,7 @@ import { openPools, skipWithoutDatabase } from '../support/fixture';
 import { aDevelopmentGateway, silentLogger } from './support';
 
 /**
- * Plan objects and their mirror rows (`M12-12`): every tier the book sells exists on both cycles
+ * Plan objects and their mirror rows: every tier the book sells exists on both cycles
  * at what the gateway collects, and a repeat publish writes nothing.
  */
 
@@ -42,7 +42,7 @@ const skip = skipWithoutDatabase(
   'The plan prices the gateway mirrors are UNPROVEN in this run.',
 );
 
-describe.skipIf(skip)('plan prices (M12-12)', () => {
+describe.skipIf(skip)('plan prices', () => {
   let pools: ReturnType<typeof openPools>;
   let prices: PlanPriceAdminRepository;
   let service: PlanPriceService;

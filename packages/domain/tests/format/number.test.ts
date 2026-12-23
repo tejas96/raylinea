@@ -7,7 +7,7 @@ import {
 } from '../../src/format/number';
 import { IN_FORMATS } from '../../src/format/pack';
 
-/** A market that declares no compact ladder — the `F1-21` "may be empty" case. */
+/** A market that declares no compact ladder — the "may be empty" case. */
 const NO_LADDER = { ...IN_FORMATS, compactSteps: [] };
 
 describe('isRenderableNumber', () => {
@@ -29,7 +29,7 @@ describe('isRenderableNumber', () => {
   });
 });
 
-describe('formatNumber — the market groups, never the reader (F3-20)', () => {
+describe('formatNumber — the market groups, never the reader', () => {
   it.each([
     [452471, '4,52,471'],
     ['452471', '4,52,471'],
@@ -51,7 +51,7 @@ describe('formatNumber — the market groups, never the reader (F3-20)', () => {
   });
 });
 
-describe('formatCompact — the rungs and their edges (F1-46)', () => {
+describe('formatCompact — the rungs and their edges', () => {
   it.each([
     /* Exactly ON each rung, and exactly one below it. The boundary is where a ladder breaks. */
     [1e7, '1 Cr'],

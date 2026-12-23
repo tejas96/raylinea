@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { liveOnItsLead } from '../../src/proposals/status';
 
-describe('liveOnItsLead — two live proposals are the collision a person settles (M06-58)', () => {
+describe('liveOnItsLead — two live proposals are the collision a person settles', () => {
   it.each([
     ['draft', false, true],
     ['shared', false, true],

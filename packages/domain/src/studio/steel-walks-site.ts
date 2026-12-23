@@ -3,7 +3,7 @@ import type { RoofMaterial, RoofShape } from './roof-material';
 import { distanceToSegment, pointInside, segmentsCross } from './roof-shape';
 
 /**
- * The roofs as a walkway meets them (`T-M05-005`): what a person walks on, what keeps them off,
+ * The roofs as a walkway meets them: what a person walks on, what keeps them off,
  * where they come up and what stops a fall. The studio builds it once from the design; every walkway
  * rule reads only this, so each can be worked out on a phone.
  */

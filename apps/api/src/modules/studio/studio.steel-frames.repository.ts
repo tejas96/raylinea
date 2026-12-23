@@ -45,7 +45,7 @@ export type SteelFrameOutcome =
   | SteelFrameRefused;
 
 /**
- * A company's own steel frames on the runtime pool (`T-M05-005`). Every read and write is the
+ * A company's own steel frames on the runtime pool. Every read and write is the
  * company's own: another company's frame answers as no frame. A change locks the row and is decided
  * on what it holds then, so two changes made on one version land one, and the other is told.
  */

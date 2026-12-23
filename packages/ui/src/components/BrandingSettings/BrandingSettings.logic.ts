@@ -11,7 +11,7 @@ export function brandingColourShown(colour: string | null): string {
   return colour ?? NEAR_BLACK;
 }
 
-/** The board's design sheet the stage scales: A4 at 480 wide (`SCR-M01-18`, `pfStageDoc`). */
+/** The board's design sheet the stage scales: A4 at 480 wide (`pfStageDoc`). */
 export const BRANDING_SHEET = { width: 480, height: 679 } as const;
 
 /** The 375 stage's window (`pfStageDoc`): the cover cut at 186, or 120 while the part below must stay in view. */
@@ -27,7 +27,7 @@ export const BRANDING_LOGO_MARK = { width: 96, height: 56 } as const;
 export const BRANDING_FULL_SIZE = { narrow: 343, wide: 560, panel: 720 } as const;
 
 /**
- * The cover as the tenant's customers get it: only the tenant's own values, no sample (`T-M01-029`),
+ * The cover as the tenant's customers get it: only the tenant's own values, no sample,
  * the cover band alone. The stage and an app's full-size view draw the same props, so they agree.
  */
 export function brandingCoverProps(

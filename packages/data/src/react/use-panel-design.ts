@@ -17,7 +17,7 @@ import { sunRoofsAt } from './site-surface';
 import type { SunYieldRead } from './use-sun-yield';
 
 /**
- * The design as the panel maths reads it (`T-M05-004`): its roofs and things, what a person keeps
+ * The design as the panel maths reads it: its roofs and things, what a person keeps
  * free, the site's one shade model and the sun of the place. The panels themselves are left out, so
  * placing or moving a row keeps everything the worker has already made ready.
  */

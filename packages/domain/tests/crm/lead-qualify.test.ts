@@ -21,7 +21,7 @@ function questionOf(card: ReturnType<typeof qualifyCardOf>, question: QualifyQue
   return found;
 }
 
-describe('qualify inline on the lead (M02-39)', () => {
+describe('qualify inline on the lead', () => {
   it.each<[QualifyQuestion, string | null, object | null]>([
     ['monthlyBill', '5100', { monthlyBill: '5100' }],
     ['monthlyBill', null, { monthlyBill: null }],

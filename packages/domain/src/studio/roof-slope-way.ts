@@ -11,7 +11,7 @@ import { stretchesTaken } from './roof-polygons';
 import { distance, type PlanPoint, ringArea } from './wavefront-lines';
 
 /**
- * Which way a roof slopes (`T-M05-002`, part e). A shed's low side comes first from a person's
+ * Which way a roof slopes. A shed's low side comes first from a person's
  * tap, then from a taller wall it stands against (its high side goes against that wall), and else
  * it is the side that looks most toward the equator. A gable on a roof with no clearly longer side
  * runs its ridge so one face looks toward the equator; a sawtooth's glass looks away from it. The

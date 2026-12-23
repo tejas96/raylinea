@@ -15,7 +15,7 @@ import { steelAskOf, steelChosen } from './use-steel-made';
 import { type SteelGot, type SteelRead, useSteelReads } from './use-steel-reads';
 
 /**
- * The legs a thing put in the Objects step now stands under (`T-M05-005`): with steel chosen, the
+ * The legs a thing put in the Objects step now stands under: with steel chosen, the
  * steel is made in the worker for the design as the step found it and as it is now — never on the main
  * thread — and the legs that stand on a thing with no free place beside it (a leg a person moved stays
  * where they put it) are counted. More than before, the step's foot says so with *Look*, and Structure

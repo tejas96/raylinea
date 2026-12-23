@@ -1,10 +1,10 @@
 import type { FormatPack } from './pack';
 
 /**
- * The ONE non-money number implementation (`F3-19`) — a kWh figure, a panel count, a percentage.
+ * The ONE non-money number implementation — a kWh figure, a panel count, a percentage.
  *
- * It renders through the MARKET's grouping, not the reader's language (`F3-20`), in Latin digits
- * always (`F3-21`). Money shares this grouping and this compact ladder and adds a currency on
+ * It renders through the MARKET's grouping, not the reader's language, in Latin digits
+ * always. Money shares this grouping and this compact ladder and adds a currency on
  * top; it never re-derives either.
  */
 
@@ -64,9 +64,9 @@ function trimCompact(value: number): string {
 }
 
 /**
- * `9200000` → `92L`; `14000000` → `1.4 Cr` (`F1-46`).
+ * `9200000` → `92L`; `14000000` → `1.4 Cr`.
  *
- * The suffix is the PACK's, so it is identical in every language — `F3-08` puts a unit in the
+ * The suffix is the PACK's, so it is identical in every language — the rule puts a unit in the
  * never-translated set and forbids separating it from its value. Below the smallest rung there
  * is nothing to compact, so the number keeps the market's grouping rather than falling out raw.
  */

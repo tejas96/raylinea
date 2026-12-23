@@ -18,7 +18,7 @@ export interface ReleasePreview {
 }
 
 /**
- * What a publish now would carry (`SCR-M01-15` s-publish): the publish's own compare under the
+ * What a publish now would carry: the publish's own compare under the
  * catalog lock every write takes — so no write lands between its reads — and nothing written.
  * The changed set is computed whole, as the publish computes it; its counts cover the whole set
  * and a page of its lines is sliced in the detail's order.

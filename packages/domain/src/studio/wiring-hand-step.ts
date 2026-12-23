@@ -17,7 +17,7 @@ import {
 } from './wiring-work';
 
 /**
- * A string one panel longer or shorter by − and + (`T-M05-006`). The strings on its input step with it,
+ * A string one panel longer or shorter by − and +. The strings on its input step with it,
  * and the other strings of the roof take what it gives, or give what it takes, so each string stays in
  * one piece. Where none has room, the panel stands free.
  */

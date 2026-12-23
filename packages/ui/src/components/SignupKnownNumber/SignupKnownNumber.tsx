@@ -7,7 +7,7 @@ import type { SignupKnownNumberProps } from './SignupKnownNumber.types';
 
 /**
  * The known number in the frame's two fields: the finding, its rule and the tinted block in the
- * identity half (`SCR-M01-02` decision 21), the number as a fact and both roads in the task.
+ * identity half, the number as a fact and both roads in the task.
  */
 export function SignupKnownNumber({
   language,

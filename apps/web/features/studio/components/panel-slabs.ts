@@ -2,7 +2,7 @@ import type { PanelRowShown } from '@raylinea/data/react';
 import { BufferGeometry, Float32BufferAttribute } from 'three';
 
 /**
- * A very big site's panels (`T-M05-004`, plan §10): every run of them side by side is one slab, with the
+ * A very big site's panels (plan §10): every run of them side by side is one slab, with the
  * picture of one panel repeated along it, so a hundred thousand panels are a few thousand triangles in
  * one draw. A row with panels taken out is drawn as its runs.
  */

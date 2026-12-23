@@ -9,7 +9,7 @@ import {
   settingsRowsFor,
 } from '../../src/shell/settings-rows';
 
-describe('settingsRowsFor — the rows a person’s presets open (F7-48, the F2 matrix)', () => {
+describe('settingsRowsFor — the rows a person’s presets open (the F2 matrix)', () => {
   it.each([
     {
       who: 'an EPC Owner — every group, every row, in the page’s order',
@@ -73,7 +73,7 @@ describe('settingsRowsFor — the rows a person’s presets open (F7-48, the F2 
     expect(settingsRowsFor(held)).toEqual(groups);
   });
 
-  it('hands Finance the billing state alone, never the owner’s money rows (M12-56)', () => {
+  it('hands Finance the billing state alone, never the owner’s money rows', () => {
     const rows = settingsRowsFor(['finance']).flatMap((group) => group.rows);
     expect(rows).not.toContain('usage');
     expect(rows).not.toContain('collections');
@@ -88,18 +88,13 @@ describe('opensSettingsRow — one row, asked by name (the refusal a row’s add
     ['a person holding no preset opens their own settings', [], 'profile', true],
     ['a Field Technician never opens Team', ['field_technician'], 'team', false],
     ['an EPC Owner opens Collections', ['epc_owner'], 'collections', true],
-    [
-      'a Field Technician opens Billing to see its state (M12-56)',
-      ['field_technician'],
-      'billing',
-      true,
-    ],
+    ['a Field Technician opens Billing to see its state', ['field_technician'], 'billing', true],
   ] as const)('%s', (_, held, row, opens) => {
     expect(opensSettingsRow(held, row)).toBe(opens);
   });
 });
 
-describe('SETTINGS_SEGMENT — one address per row under More (M01-61)', () => {
+describe('SETTINGS_SEGMENT — one address per row under More', () => {
   it('gives every row a distinct plain address word, none a door’s', () => {
     const segments = SETTINGS_ROWS.map((row) => SETTINGS_SEGMENT[row]);
     expect(new Set(segments).size).toBe(SETTINGS_ROWS.length);

@@ -6,7 +6,7 @@ import { InsetDoor } from '../shared/InsetDoor';
 import { useGoInside } from '../shared/use-go-inside';
 
 /**
- * The role card at first run on the phone (`SCR-M01-10`, `M01-15`): the step the invite landing or
+ * The role card at first run on the phone: the step the invite landing or
  * First-Run Profile hands a new teammate to. The act opens the home the roles decide, and the card
  * leaves the stack with it.
  */

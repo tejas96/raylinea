@@ -4,7 +4,7 @@ import { heightAt, percentile } from './site-grid';
 import { type Eye, layerAt, type SkylineGround } from './site-skyline';
 
 /**
- * What a street photo sees (`T-M05-002`, part i): the map provider holds photos on every street
+ * What a street photo sees: the map provider holds photos on every street
  * round a house, and the nearest on a side is often one that looks at a neighbour's wall. A photo
  * is the house's only when its lens has a clear line to the roof's edge over the height map.
  */

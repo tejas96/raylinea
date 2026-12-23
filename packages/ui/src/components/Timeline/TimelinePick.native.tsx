@@ -1,4 +1,4 @@
-/* Timeline's pick mode (native) — the chain as a radio group, `SCR-M01-20`'s stage picker. The web
+/* Timeline's pick mode (native) — the chain as a radio group, the stage picker. The web
    half is `role="radiogroup"` named by `label`; here the role sits on a plain View and
    `accessibilityLabel` names it without making it a leaf, so each step stays separately
    reachable. The rail is neutral: nothing is done or current here, so nothing is lit. */

@@ -29,7 +29,7 @@ import type {
   PaymentTermsStageView,
 } from './PaymentTermsSettings.types';
 
-/** The sheet the preview prints on, and how tall its window stands in each editor (`SCR-M01-20`). */
+/** The sheet the preview prints on, and how tall its window stands in each editor. */
 export const TERMS_PREVIEW = {
   width: 480,
   minScale: 0.6,
@@ -82,7 +82,7 @@ export function termsContextOf(
   };
 }
 
-/** A stage as the pack names it; the canonical name is the data's, never shown (`F1-22`). */
+/** A stage as the pack names it; the canonical name is the data's, never shown. */
 function stageNameOf(context: PaymentTermsContext, stage: ProjectChainStage): string {
   const label = stageLabel(context.vocabulary, stage);
   return label === null ? '' : packLabel(label, context.language);

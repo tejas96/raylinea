@@ -1,7 +1,7 @@
 import { AvatarGroup, ShellGlyph } from '@raylinea/ui';
 
 /**
- * Design-system change 18 as the grant card draws it (`SCR-M01-13`): things as glyph discs, in a
+ * Design-system change 18 as the grant card draws it: things as glyph discs, in a
  * group whose ring takes the tinted ground it sits on. `discs` glyphs, four shown, then *+N*.
  */
 export function GlyphGroupOnTint({ discs }: { discs: number }) {

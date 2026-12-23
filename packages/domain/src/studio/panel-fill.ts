@@ -16,7 +16,7 @@ import type { RoomBlock } from './panel-room-blocks';
 import type { PanelSunMap } from './panel-sun-map';
 
 /**
- * The smart fill of one room (`T-M05-004`). A neat layout — rows of one way, each running the whole
+ * The smart fill of one room. A neat layout — rows of one way, each running the whole
  * roof — is always tried; a mix of ways, rows of their own in each corner of the roof, or a stagger
  * is kept only where it holds clearly more, because neat rows are quicker to build and to clean.
  */

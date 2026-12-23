@@ -92,7 +92,7 @@ function drawLoupe(
 }
 
 /**
- * The phone's loupe (`T-M05-002`, part b): while a finger aims a corner, the spot under it shows
+ * The phone's loupe: while a finger aims a corner, the spot under it shows
  * larger, above the finger, with the roof's lines and a cross on the spot, and the live length
  * under it. It shows what the scene and the marks draw; it holds nothing of its own.
  */

@@ -27,7 +27,7 @@ const THREE_DAYS_AGO = -3;
 const TWO_DAYS_AGO = -2;
 const YESTERDAY = -1;
 
-describe.skipIf(skip)('GET /billing/usage/events (SCR-M12-04, M12-36)', () => {
+describe.skipIf(skip)('GET /billing/usage/events', () => {
   let bench: Bench;
   let usage: UsageBench;
 

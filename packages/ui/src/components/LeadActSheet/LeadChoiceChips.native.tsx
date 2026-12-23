@@ -16,7 +16,7 @@ interface LeadChoiceChipsProps<V extends string> {
 
 /**
  * One answer of a few, as chips: a radio group a screen reader hears with its name and which chip
- * is on (`F7-12`). The chosen chip is the shared `Chip`'s accent wash, as on the web — never a pill
+ * is on. The chosen chip is the shared `Chip`'s accent wash, as on the web — never a pill
  * of its own.
  */
 export function LeadChoiceChips<V extends string>({

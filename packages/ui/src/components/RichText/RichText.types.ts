@@ -25,8 +25,8 @@ export type RichTextTextBlock = Extract<RichTextBlock, { spans: RichTextSpan[] }
 export type RichTextListBlock = Extract<RichTextBlock, { items: RichTextSpan[][] }>;
 
 /**
- * **A block list, not HTML.** It round-trips into the tenant's template set (`M01-51`) and is the
- * same content type `SCR-M01-19`'s authored T&C body uses, rather than being local to the proposal
+ * **A block list, not HTML.** It round-trips into the tenant's template set and is the
+ * same content type the authored T&C body uses, rather than being local to the proposal
  * builder. HTML would carry whatever the browser felt like emitting.
  */
 export interface RichTextValue {
@@ -48,7 +48,7 @@ export interface RichTextRow {
   blocks: RichTextBlock[];
 }
 
-/** One saved body in the tenant's template set (`M01-51`). */
+/** One saved body in the tenant's template set. */
 export interface RichTextTemplate {
   id: string;
   name: string;
@@ -107,7 +107,7 @@ export interface RichTextProps {
   helper?: TranslatedText;
   /** The hint while the body is empty. Omit and no hint shows. */
   placeholder?: TranslatedText;
-  /** Editor height floor. Design at the cap: `M06-15` allows three pages, not a two-line box. */
+  /** Editor height floor. Design at the cap: the rule allows three pages, not a two-line box. */
   minHeight?: number;
   /**
    * Hard character stop. **Not a pagination budget** and it never pretends to be one — see
@@ -115,18 +115,18 @@ export interface RichTextProps {
    */
   maxLength?: number;
   disabled?: boolean;
-  /** `M06-15`'s add-logo toggle. Reflected in the value as a `logo` block; `onLogoChange` reports it. */
+  /** The add-logo toggle. Reflected in the value as a `logo` block; `onLogoChange` reports it. */
   logo?: boolean;
   onLogoChange?: (on: boolean, value: RichTextValue) => void;
   logoSrc?: string;
-  /** The tenant's template set (`M01-51`) — the round trip in and out. */
+  /** The tenant's template set — the round trip in and out. */
   templates?: RichTextTemplate[];
   onLoadTemplate?: (id: string) => void;
   onSaveAsTemplate?: (value: RichTextValue, metrics: RichTextMetrics) => void;
   /** The save button's words. The button shows only with both this and `onSaveAsTemplate`. */
   saveTemplateLabel?: TranslatedText;
   /**
-   * **The seam left for `M06-15`'s "≈ PDF page estimate".** Supplied by the caller, rendered in the
+   * **The seam left for the "≈ PDF page estimate".** Supplied by the caller, rendered in the
    * footer beside the character count, and **nothing** when empty — the editor never prints "≈ 1
    * page" it cannot stand behind. What fills it is `PageEstimate`, fed by `RichText.measure(value)`
    * and computed against `PagedDocument`'s own `PAGE_GEOMETRY`, so the editor's estimate and the
@@ -137,7 +137,7 @@ export interface RichTextProps {
   onMeasure?: (metrics: RichTextMetrics) => void;
   /**
    * The five marks alone — bold, italic, heading, list, numbered list — with no link and no logo:
-   * a text whose links and logo the document places itself (step 9, `T-M06-011` ruling).
+   * a text whose links and logo the document places itself.
    */
   marksOnly?: boolean;
   /** The count and the page estimate sit beside the label, above the box, instead of under it. */

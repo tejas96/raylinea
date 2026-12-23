@@ -27,15 +27,15 @@ export interface QuickAddSheetActsOptions {
   /** What was typed, as an enquiry or a create carries it; `null` while the number is refused. */
   readonly typedCapture: () => LogEnquiry | null;
   readonly finish: (done: QuickAddDone) => void;
-  /** The capture's create with *Keep both*'s reason riding along (`M02-12`). */
+  /** The capture's create with *Keep both*'s reason riding along. */
   readonly create: (capture: LogEnquiry, keepBoth: KeepBoth) => Promise<void>;
   /** *Open existing* on a record in scope: nothing is sent, the lead opens. */
   readonly openLead: (leadId: string) => void;
 }
 
 /**
- * The duplicate sheet's three answers (`M02-09`, `M02-11`, `M02-12`), one at a time: an ask to the
- * owner outside the reader's scope (`M02-08`), an enquiry logged on the existing lead, or both kept
+ * The duplicate sheet's three answers, one at a time: an ask to the
+ * owner outside the reader's scope, an enquiry logged on the existing lead, or both kept
  * with a reason. A second press while one is out sends nothing; a failure is said under the choice.
  */
 export function useQuickAddSheetActs(options: QuickAddSheetActsOptions) {
@@ -95,7 +95,7 @@ export function useQuickAddSheetActs(options: QuickAddSheetActsOptions) {
         leadId: duplicate.match.leadId,
         capture,
       })),
-    /* Offered only against a record the person may see, to one who may override (`M02-12`). */
+    /* Offered only against a record the person may see, to one who may override. */
     keepBoth: (reason: string) => {
       const duplicate = options.duplicate;
       if (duplicate?.match.kind !== 'visible' || !duplicate.canKeepBoth) return;

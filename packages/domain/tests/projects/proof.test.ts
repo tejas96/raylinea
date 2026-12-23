@@ -115,7 +115,7 @@ describe('missingProofOf — a stage reached while the row proving it still wait
   });
 });
 
-describe('isInstallDatePassed — the promised day is behind today and the crew has not started (M07-62)', () => {
+describe('isInstallDatePassed — the promised day is behind today and the crew has not started', () => {
   const TODAY = '2026-11-10';
 
   it.each([

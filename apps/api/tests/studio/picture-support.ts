@@ -18,7 +18,7 @@ import {
   saveSite,
 } from './support';
 
-/** A design's own picture in a proof (`T-M05-002d`): the bytes, the facts and the calls. */
+/** A design's own picture in a proof: the bytes, the facts and the calls. */
 
 /** A JPEG's first bytes: what the store holds it to. */
 export const JPEG = new Uint8Array(Buffer.from('ffd8ffe000104a464946', 'hex'));

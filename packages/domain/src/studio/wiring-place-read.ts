@@ -1,4 +1,4 @@
-/** What a place of an inverter is like (`T-M05-006`), as a screen reads it: the kernel works it out (`placeReadOf`). */
+/** What a place of an inverter is like, as a screen reads it: the kernel works it out (`placeReadOf`). */
 
 /** Why a thing cannot stand at a place. */
 export type NoPlace = 'panel' | 'thing' | 'narrow' | 'steep' | 'neighbour';

@@ -33,8 +33,8 @@ function priceOf(read: Read<SteelCostWire>, online: boolean, kg: number | null):
 }
 
 /**
- * The price of the steel's whole bars (`T-M05-005`): asked of the server, which alone computes money
- * (`F4-04`), and only for a reader with the catalog's price right — without it nothing is asked and
+ * The price of the steel's whole bars: asked of the server, which alone computes money,
+ * and only for a reader with the catalog's price right — without it nothing is asked and
  * there is no price (`null`). With no connection every count stands and the price says so, never an
  * old one; a price is never kept, as the price book may change any time.
  */

@@ -7,7 +7,7 @@ import { listOf } from './list-of';
 type T = Translator['t'];
 
 /**
- * What another step says of the steel (`T-M05-005`): a panel laid over a walkway asks first, in the
+ * What another step says of the steel: a panel laid over a walkway asks first, in the
  * step where it was laid; a thing put in the Objects step that a leg now stands on is said there, with
  * *Look*. Never strong, safe, enough or passed.
  */

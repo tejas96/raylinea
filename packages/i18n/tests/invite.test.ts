@@ -4,7 +4,7 @@ import { apiErrorMessageId } from '../src/copy/api-error';
 import { inviteFieldWords, inviteWords, setupInviteWords } from '../src/copy/invite';
 import { createTranslator } from '../src/runtime';
 
-/** Invite Teammate's words (`SCR-M01-07`): the board's, word for word. */
+/** Invite Teammate's words: the board's, word for word. */
 let t: Awaited<ReturnType<typeof createTranslator>>['t'];
 beforeAll(async () => {
   t = (await createTranslator('en')).t;

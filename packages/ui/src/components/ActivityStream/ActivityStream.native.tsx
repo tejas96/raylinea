@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
 });
 
 /**
- * The append-only activity stream (`M02-35` / `SCR-M02-04`). It renders NO filter UI: a kind filter
+ * The append-only activity stream. It renders NO filter UI: a kind filter
  * over 13 values is a set, so the stream ships the two pure helpers and the screen mounts the panel.
  */
 export function ActivityStream({

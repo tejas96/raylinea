@@ -73,8 +73,8 @@ function EditFields({ edit, words }: { edit: PartEditing; words: ProposalPartEdi
 }
 
 /**
- * *Edit what prints* (`M06-29`): the brand is fixed; the kind's own facts and one line for the
- * customer are this proposal's alone — the catalog item never changes (`M06-31`).
+ * *Edit what prints*: the brand is fixed; the kind's own facts and one line for the
+ * customer are this proposal's alone — the catalog item never changes.
  */
 export function ProposalPartEdit({ open, onClose, words, line, onDone }: ProposalPartEditProps) {
   const edit = usePartEdit(open, line, words);

@@ -23,7 +23,7 @@ interface LeadDesignListProps {
 }
 
 /**
- * The Designs section, on the web (`T-M05-001`): the lead's designs as cards in a grid, or the
+ * The Designs section, on the web: the lead's designs as cards in a grid, or the
  * empty scene with *Create design*. One frame holds every state, so focus sent to it after
  * *Try again* stays while the designs read again.
  */

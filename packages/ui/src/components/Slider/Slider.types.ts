@@ -27,7 +27,7 @@ export interface SliderProps {
   /**
    * Live signal — fires continuously during a drag. **Wire this to the preview**, and open the
    * editor holding this slider with no backdrop, so the geometry behind it actually repaints while
-   * the drag happens (`MS3-27`, `MS3-30`, `MS6-19`).
+   * the drag happens.
    */
   onInput?: (value: number) => void;
   /**
@@ -60,24 +60,24 @@ export interface SliderProps {
   /** The steppers' names — `sliderWords(t)`. */
   words: SliderWords;
   /**
-   * The system's own value, marked on the track (`T-M05-002`, *Values*): the picture's length, the
+   * The system's own value, marked on the track (*Values*): the picture's length, the
    * storey height — a tick a person can slide back to. Outside the ends, no mark.
    */
   mark?: number;
   /**
-   * Named points on the track, each a tick with its word under the track (`T-M05-002`, a roof's
+   * Named points on the track, each a tick with its word under the track (a roof's
    * floors). With them, − and + step from one to the next unless `nudge` says otherwise; a drag
    * still sets any value.
    */
   ticks?: readonly SliderTick[];
   /**
    * What − and + move by on a track with ticks: to the next `tick` (the default), or by one `step`
-   * — a count whose ticks only mark its limits (`T-M05-004`, how many panels).
+   * — a count whose ticks only mark its limits (how many panels).
    */
   nudge?: SliderNudge;
   /** Custom value formatter — overrides value + unit. */
   format?: (value: number) => string;
-  /** 44px minus/plus buttons either side. On by default (MS12-26). */
+  /** 44px minus/plus buttons either side. On by default. */
   steppers?: boolean;
   disabled?: boolean;
   /**

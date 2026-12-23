@@ -23,7 +23,7 @@ export interface ObjectsNoteCandidate {
 }
 
 /**
- * A thing put here that a leg of the steel now stands on (`T-M05-005`): said once with *Look*,
+ * A thing put here that a leg of the steel now stands on: said once with *Look*,
  * which opens Structure where the leg shows; a steel that could not be made to check it, with *Try
  * again*. × says it is seen. Behind every note of the step's own.
  */
@@ -66,7 +66,7 @@ const flatRow = (studio: SteadyStudio, words: StudioCanvasWords) => (
 );
 
 /**
- * The Objects step's one note at the foot (`T-M05-003`, frames 1, 3, 5, 17, 18): what was found,
+ * The Objects step's one note at the foot (frames 1, 3, 5, 17, 18): what was found,
  * with Add all and Check one by one; the thing being checked, with Keep, Remove and Change kind; a
  * found stair room, with Go to Roof; nothing found, or no height data, said once; old
  * solar panels asked for beside each, as the finder never sees them; the design full.

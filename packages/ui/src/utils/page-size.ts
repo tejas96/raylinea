@@ -3,7 +3,7 @@
    Without a page box the browser decides the two things that matter most, paper size and paper
    margins, so a section sized to A4 (794×1123px at 96dpi) is laid inside the browser's smaller
    default printable area and either shrinks to fit or spills onto a second page. That is exactly
-   the outcome measure-then-emit exists to prevent, and MS8-02 requires paper size to be consistent
+   the outcome measure-then-emit exists to prevent, and the rule requires paper size to be consistent
    across every drawing sheet besides.
 
    WHY IT IS A MODULE AND NOT A STYLE PROP. `@page` is a document-level at-rule: it cannot be set
@@ -87,7 +87,7 @@ export function registerPageSize(id: string, spec: PageSizeSpec): () => void {
   };
 }
 
-/** The owner of a sheet SET — a sheet inside one does not declare its own paper (MS8-02). */
+/** The owner of a sheet SET — a sheet inside one does not declare its own paper. */
 export const PageSizeOwnerContext = createContext(false);
 
 /** Declare the page box for as long as this component is mounted. `null` declares nothing. */

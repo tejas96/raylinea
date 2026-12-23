@@ -3,7 +3,7 @@ import { roadHeadingTo } from './road-camera';
 import { nearestOnSegment, pointInside } from './roof-shape';
 
 /**
- * The road view's sides (`T-M05-002`, part i): where the map provider is asked for the house's
+ * The road view's sides: where the map provider is asked for the house's
  * street photos, and which photo stands for each side of the house. It asks nothing of the
  * provider: the screen does, and tells the answers here.
  */

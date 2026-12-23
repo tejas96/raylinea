@@ -58,7 +58,7 @@ export function Checkbox({
   style,
 }: NativeCheckboxProps) {
   const tick = disabled ? colors['text-disabled'] : colors['text-inverse'];
-  /* The opposite of what holds it (`F7-15`): the well on the page, white inside a tile. */
+  /* The opposite of what holds it: the well on the page, white inside a tile. */
   const { controlFill, controlFillDisabled } = useGround();
   return (
     <Pressable

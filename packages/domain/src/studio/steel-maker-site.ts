@@ -23,7 +23,7 @@ import {
 import { boxThingsOn } from './wiring-things';
 
 /**
- * Each roof as the feet meet it (`T-M05-005`): its outline and the inner face of its walls, what
+ * Each roof as the feet meet it: its outline and the inner face of its walls, what
  * stands on it, the free ways a person keeps, the floor a person described. Pure reading of the
  * design: the maker decides nothing here.
  */

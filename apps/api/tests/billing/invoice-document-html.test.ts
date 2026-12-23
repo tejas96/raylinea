@@ -5,11 +5,11 @@ import { invoiceDocumentHtml } from '../../src/modules/billing/internal/invoice-
 import type { InvoiceForDocument } from '../../src/modules/billing/invoice-document.admin.repository';
 
 /**
- * The invoice's page from what an invoice stored (`M12-44`, `M12-35`): every line in words, the
+ * The invoice's page from what an invoice stored: every line in words, the
  * tax by code and the total summed from the stored lines — never worked out again from a pack.
  */
 
-/** GST on the platform's sale, 18% (`F1-28`). */
+/** GST on the platform's sale, 18%. */
 const RATE_BASIS_POINTS = 1800;
 const RATE = basisPoints(RATE_BASIS_POINTS);
 /** Growth monthly, ex-tax: ₹2,999.00, and its CGST and SGST halves of 9%. */

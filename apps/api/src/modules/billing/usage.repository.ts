@@ -41,7 +41,7 @@ export interface StorageGauge {
 }
 
 /**
- * The ONE reader of the usage ledger and the storage gauge (`M12-32`, `M12-34`): the usage screen,
+ * The ONE reader of the usage ledger and the storage gauge: the usage screen,
  * every gate, the invoice and the quotas read these two queries and nothing else — the Biome plugin
  * `usage-ledger-reader` refuses either table in any other file. On the tenant pool, the policy and
  * the predicate both, so a reader can only ever sum its own.
@@ -149,7 +149,7 @@ export class UsageRepository {
   }
 
   /**
-   * The proposals that used one of the plan's this cycle (`M06-26`, `T-M06-028`): each counts at its
+   * The proposals that used one of the plan's this cycle: each counts at its
    * first Generate, so an abandoned draft never uses one up.
    */
   async proposalsCounted(tenantId: string, since: Date): Promise<number> {
@@ -162,7 +162,7 @@ export class UsageRepository {
     return row?.count ?? 0;
   }
 
-  /** The company's active projects (`M08-07`): neither handed over nor cancelled. */
+  /** The company's active projects: neither handed over nor cancelled. */
   async activeProjects(tenantId: string): Promise<number> {
     const [row] = await this.db.withTenantTransaction(tenantId, (tx) =>
       tx

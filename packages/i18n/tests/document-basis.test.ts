@@ -4,9 +4,9 @@ import { BASIS_LINE_WORD } from '../src/copy/document-basis';
 import { createTranslator } from '../src/runtime';
 
 /**
- * `F8-20` / `F8-22` — the basis lines are fixed copy. The English below is copied character for
- * character from `docs/prd/foundations/F8-data-honesty.md`, NOT from the catalog, so a catalog id
- * that drifts from the PRD fails here rather than passing against itself.
+ * The basis lines are fixed copy. The English below is copied character for
+ * character from the rule, NOT from the catalog, so a catalog id
+ * that drifts from the ruling fails here rather than passing against itself.
  */
 const VERBATIM = {
   'indicative-basis':

@@ -4,7 +4,7 @@ import { truePlaceByOf } from '../../src/studio/true-place';
 import { box, designOf, roofOf } from './roof-meet-support';
 
 /**
- * Whose a roof's straight-down place is (`T-M05-002`, M2, R1): the system's or the person's. An old
+ * Whose a roof's straight-down place is: the system's or the person's. An old
  * design has no record: a roof with no shift of its own on any picture reads as the system's.
  */
 const A = roofOf('a', box(0, 0, 8, 6));

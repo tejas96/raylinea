@@ -63,7 +63,7 @@ function AddFoot({ props, add }: { props: ProposalPartAddProps; add: PartAdding 
 }
 
 /**
- * *Add a new part* (`M06-28`): saved to the catalog or the company's parts and picked in place, so
+ * *Add a new part*: saved to the catalog or the company's parts and picked in place, so
  * a missing brand is never a dead end and the flow never leaves step 8. While the save is out its
  * fields are inert and the sheet waits.
  */

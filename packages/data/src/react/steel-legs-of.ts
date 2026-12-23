@@ -13,7 +13,7 @@ type Made = Pick<SteelPartsDrawn, 'bars' | 'spots'>;
 type RowMade = SteelPartsDrawn['rows'][number];
 
 /**
- * The legs of a table as the sizes on the steel read them (`T-M05-005`): each with its side, the floor
+ * The legs of a table as the sizes on the steel read them: each with its side, the floor
  * under it and the block it stands on, and the line of legs along its front. A tent's two sides share
  * their lines' numbers and ends, so a leg is its line, its end and its side, read here alone.
  */

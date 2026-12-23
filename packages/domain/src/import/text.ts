@@ -1,5 +1,5 @@
 /**
- * The comparable form of a spreadsheet's text, shared by every import (`M01-41`, `M02-18`): the
+ * The comparable form of a spreadsheet's text, shared by every import: the
  * column guess every device may show and the cell readers the server runs.
  */
 

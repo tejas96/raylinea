@@ -22,7 +22,7 @@ export const CHECK_TONE: Readonly<Record<QuickAddCheckLine['kind'], StatusTone>>
   unchecked: 'info',
 };
 
-/** The type's two segments, in domain's order (`M02-05`). */
+/** The type's two segments, in domain's order. */
 export function segmentOptionsOf(words: QuickAddFormWords): SegmentedOption[] {
   return DEAL_SEGMENTS.map((segment) => ({ value: segment, label: words.segments[segment] }));
 }
@@ -71,7 +71,7 @@ export function quickAddFormPropsOf(
   };
 }
 
-/** The ask over a close that would drop the typing — both screens draw it alike (`M02-01`). */
+/** The ask over a close that would drop the typing — both screens draw it alike. */
 export function quickAddLeaveOf(
   screen: QuickAddScreenFacts,
   words: Pick<LeaveConfirmProps, 'title' | 'body' | 'discard' | 'keep'>,

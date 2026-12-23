@@ -89,7 +89,7 @@ export interface HandoverReferralDraft {
 }
 
 /**
- * The handover (`SCR-M08-06`, `M08-46`, `M08-47`), in two beats. Before: the one hero says every
+ * The handover, in two beats. Before: the one hero says every
  * document is done — or names each row that still waits, with the way to its document — then the
  * pack it will make, the message in the customer's own language, and the act, off with its reason
  * while a row waits. After: the moment it is handed over; the pack the server makes a few seconds

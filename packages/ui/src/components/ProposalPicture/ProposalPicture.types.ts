@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 /**
- * The proposal's own pictures, one platform set in one style (`M06-51`): four a company may put on
+ * The proposal's own pictures, one platform set in one style: four a company may put on
  * its cover — `home`, `villa`, `factory`, `society` — and five the document dresses its pages with.
  * A picture is decoration and carries no fact, so it has no words of its own and a screen reader
  * passes it by.

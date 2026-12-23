@@ -17,7 +17,7 @@ export interface ProjectDetailStatesWords {
 }
 
 /**
- * The project page before its project is there (`SCR-M08-02`): loading, a read that failed with its
+ * The project page before its project is there: loading, a read that failed with its
  * retry, or a project out of reach or gone — never a blank page.
  */
 export interface ProjectDetailStatesProps {

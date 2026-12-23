@@ -117,7 +117,7 @@ function CodeTitle({ words, phone }: { words: DoorCodeStepWords; phone: string }
         <Text variant="display">{words.title}</Text>
         {words.explainer === null ? null : <Explainer {...words.explainer} />}
       </div>
-      {/* The lead-in is a line of its own, sentence case, the number under it (`SCR-M01-01` code family). */}
+      {/* The lead-in is a line of its own, sentence case, the number under it. */}
       <Text variant="body-sm" color="secondary">
         {words.sub}
       </Text>
@@ -135,7 +135,7 @@ function CodeTitle({ words, phone }: { words: DoorCodeStepWords; phone: string }
 
 /**
  * The Google way a code frame keeps open: on the locked frame the sentence that says the SMS lock
- * does not close it (`M01-04`), then the control; on the taken-phone frame the control alone.
+ * does not close it, then the control; on the taken-phone frame the control alone.
  */
 function CodeGoogle({
   words,

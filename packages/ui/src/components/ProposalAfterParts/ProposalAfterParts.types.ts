@@ -53,7 +53,7 @@ export interface AfterRowsProps {
 }
 
 /**
- * The composed message as a chat bubble (`M06-53`, `F5-48`, `F5-68`): the words a person will send,
+ * The composed message as a chat bubble: the words a person will send,
  * exactly as written, and a note that they were written for them. It claims no send.
  */
 export interface MessageBubbleProps {

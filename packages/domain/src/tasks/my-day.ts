@@ -8,8 +8,8 @@ import {
 } from '../format/zone';
 
 /**
- * My Day's bands (`M07-01`, `M07-02`): a list of what to do, ordered by urgency, never a chart.
- * The caller holds the tenant's clock (`F1-10`) and hands in the three instants that cut the day;
+ * My Day's bands: a list of what to do, ordered by urgency, never a chart.
+ * The caller holds the tenant's clock and hands in the three instants that cut the day;
  * this file never reads a clock.
  */
 export interface MyDayClock {
@@ -21,7 +21,7 @@ export interface MyDayClock {
   readonly weekEnds: number;
 }
 
-/** The fixed order of the bands (`M07-02`): overdue first, always; this week closes the screen. */
+/** The fixed order of the bands: overdue first, always; this week closes the screen. */
 export const MY_DAY_BANDS = ['overdue', 'today', 'week'] as const;
 export type MyDayBand = (typeof MY_DAY_BANDS)[number];
 
@@ -47,7 +47,7 @@ export interface NextUpCandidate {
 }
 
 /**
- * The one thing to do now (`M07-01`, "who do I call next"): the open task due earliest among those
+ * The one thing to do now ("who do I call next"): the open task due earliest among those
  * due before today ends — the most overdue first, then today's by time. Nothing due today or
  * before → none; the week is not "now". Ties fall to the id, so web and phone agree.
  */
@@ -70,7 +70,7 @@ export function nextUpOf<Task extends NextUpCandidate>(
 }
 
 /**
- * *Move to tomorrow* (`M07-05`): the same clock time on the day after today, both on the tenant's
+ * *Move to tomorrow*: the same clock time on the day after today, both on the tenant's
  * clock — a 4 pm follow-up three days late lands at 4 pm tomorrow, never "now + 24 h".
  */
 export function movedToTomorrow(dueAt: number, now: number, timeZone: string): number {
@@ -78,10 +78,10 @@ export function movedToTomorrow(dueAt: number, now: number, timeZone: string): n
   return localInstant(tomorrow, localMinutes(dueAt, timeZone), timeZone);
 }
 
-/** "This week" is the seven tenant-local days after today (`M07-02`): it ends as day eight begins. */
+/** "This week" is the seven tenant-local days after today: it ends as day eight begins. */
 const WEEK_ENDS_AFTER_DAYS = 8;
 
-/** My Day's day on the company's clock (`F1-10`): today, when it began, and where its bands end. */
+/** My Day's day on the company's clock: today, when it began, and where its bands end. */
 export interface MyDayDay extends MyDayClock {
   readonly today: CalendarDate;
   readonly todayBegan: number;
@@ -99,7 +99,7 @@ export function myDayDayOf(now: number, timeZone: string): MyDayDay {
 }
 
 /**
- * How many tenant-local days late an overdue task is (`M07-02`: "a follow-up three days late"):
+ * How many tenant-local days late an overdue task is ("a follow-up three days late"):
  * today's date less the due date, so a task due at 9 am and read at 5 pm the same day is 0 days
  * late — late today, not a day late.
  */

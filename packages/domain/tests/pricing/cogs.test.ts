@@ -19,7 +19,7 @@ function bookWhere(overage: Partial<PriceBookPack['overage']>): PriceBookPack {
 const ONE_RUPEE_OF_COST = costing(100);
 const ITS_FLOOR = 140;
 
-describe('clearsCogsFloor — a rate is judged at the floor, not near it (BM-17)', () => {
+describe('clearsCogsFloor — a rate is judged at the floor, not near it', () => {
   it.each([
     { rate: ITS_FLOOR, clears: true, why: 'exactly on the floor clears it — ≥40%, not >40%' },
     { rate: ITS_FLOOR - 1, clears: false, why: 'one paisa under the floor is an invalid row' },
@@ -36,7 +36,7 @@ describe('clearsCogsFloor — a rate is judged at the floor, not near it (BM-17)
   });
 });
 
-describe('metersBelowCogsFloor — which rows a book got wrong (BM-17, BM-41)', () => {
+describe('metersBelowCogsFloor — which rows a book got wrong', () => {
   it('finds nothing wrong with the IN book — every published rate clears its floor', () => {
     expect(metersBelowCogsFloor(IN_PRICE_BOOK)).toEqual([]);
   });
@@ -54,7 +54,7 @@ describe('metersBelowCogsFloor — which rows a book got wrong (BM-17, BM-41)', 
     expect(metersBelowCogsFloor(bookWhere({ [meter]: underpriced }))).toEqual([meter]);
   });
 
-  it('names a per-channel meter ONCE however many of its channels fail (BM-21)', () => {
+  it('names a per-channel meter ONCE however many of its channels fail', () => {
     const bothChannelsUnderpriced: MeterOverage = {
       kind: 'per_channel',
       draft: true,
@@ -102,11 +102,11 @@ describe('metersBelowCogsFloor — which rows a book got wrong (BM-17, BM-41)', 
     ]);
   });
 
-  it('never names storage — a ceiling has no rate to hold above a floor (BM-20)', () => {
+  it('never names storage — a ceiling has no rate to hold above a floor', () => {
     expect(metersBelowCogsFloor(bookWhere({ storage: { kind: 'ceiling' } }))).toEqual([]);
   });
 
-  it('names every failing meter at once, in the meter list’s own order (BM-16)', () => {
+  it('names every failing meter at once, in the meter list’s own order', () => {
     const atCost = (rate: number): MeterOverage => ({
       kind: 'per_unit',
       rate: minorUnits(rate),
@@ -121,7 +121,7 @@ describe('metersBelowCogsFloor — which rows a book got wrong (BM-17, BM-41)', 
   });
 });
 
-/** The largest whole-paise cost a rate survives under the floor — the figure `BM-26`'s ruling authors. */
+/** The largest whole-paise cost a rate survives under the floor — the figure the ruling authors. */
 function largestSurvivableCost(rate: MinorUnits): number {
   let cost = 0;
   while (clearsCogsFloor(rate, costing(cost + 1))) cost += 1;
@@ -152,7 +152,7 @@ function publishedRates(): PublishedRate[] {
   return METERS.flatMap((meter) => ratesOf(meter, IN_PRICE_BOOK.overage[meter]));
 }
 
-describe('the IN book’s worst-case figures are the ceilings its own rates imply (BM-17, BM-26)', () => {
+describe('the IN book’s worst-case figures are the ceilings its own rates imply', () => {
   it.each(publishedRates())(
     '$label: the authored figure is the largest cost its rate survives',
     ({ rate, authored }) => {

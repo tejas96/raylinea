@@ -9,7 +9,7 @@ import type { Translator } from '../runtime';
 import { apiErrorMessageId, INTERNAL_ERROR } from './api-error';
 import { SHELL } from './shell';
 
-/** The Team row acts' words (`SCR-M01-12`), chosen once for both apps (Law 11). */
+/** The Team row acts' words, chosen once for both apps (Law 11). */
 const ACT: Record<TeamAct, { id: string }> = {
   deactivate: /*i18n*/ { id: 'Deactivate' },
   revoke: /*i18n*/ { id: 'Revoke invite' },
@@ -37,7 +37,7 @@ export const TEAM_ACTS = {
   revokedLine: /*i18n*/ { id: 'Inviting {first} again sends a new link.' },
 } as const;
 
-/** A row act as a screen reader hears it: the act's own visible words first, then the person (D291). */
+/** A row act as a screen reader hears it: the act's own visible words first, then the person. */
 const SPOKEN: Record<TeamAct, { id: string }> = {
   deactivate: /*i18n*/ { id: 'Deactivate {name}' },
   revoke: /*i18n*/ { id: 'Revoke invite for {name}' },

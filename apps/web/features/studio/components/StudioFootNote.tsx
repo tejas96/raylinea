@@ -17,7 +17,7 @@ export interface FootNoteAct {
 }
 
 /**
- * The one note the studio's foot says (`T-M05-002`): a round tone mark, one short line — what
+ * The one note the studio's foot says: a round tone mark, one short line — what
  * happened, then what to do — its one act right after the words, and ×. A choice puts its chips
  * under the words. The bar's message, LiDAR's foot and why LiDAR is off are all this part.
  */

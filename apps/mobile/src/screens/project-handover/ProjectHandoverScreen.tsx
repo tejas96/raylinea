@@ -17,7 +17,7 @@ import { styles } from './styles';
 type Props = StaticScreenProps<{ projectId: string }>;
 
 /**
- * The handover on the phone (`SCR-M08-06`): the project manager finishing a job, often at the
+ * The handover on the phone: the project manager finishing a job, often at the
  * customer's door, one hand on the phone — they came to see that nothing waits, hand over, open
  * the pack, send the ready message from their own apps, and ask for a referral while the customer
  * is happy. What is read and sent is `useHandover`'s and `useProjectScreen`'s, the web's too; the

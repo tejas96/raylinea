@@ -16,7 +16,7 @@ const BUILD = { capability: 'proposals.create_edit_proposals' } as const;
 const SEND = { capability: 'proposals.send_proposals' } as const;
 
 /**
- * Proposals (`M06`). Reading is every member's, narrowed to the leads their presets reach
+ * Proposals. Reading is every member's, narrowed to the leads their presets reach
  * (`F2.M02.lead-visibility`); building is the create-and-edit grant's; sharing and withdrawing the
  * send grant's. In the billing matrix a draft's edits are record edits, and Generate and share are
  * the paused row (`sell_and_deliver`) — reading, the PDF and every customer link never pause.

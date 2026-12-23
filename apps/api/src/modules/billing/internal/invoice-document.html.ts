@@ -22,13 +22,13 @@ import type {
 } from '../invoice-document.admin.repository';
 
 /**
- * The invoice's page (`M12-44`, `M12-45`): one whole HTML document the renderer prints as it is.
+ * The invoice's page: one whole HTML document the renderer prints as it is.
  * It prints what the invoice stored at issue — never a figure worked out again — and the parties.
  * Plain black on white: no board draws a document yet, and this app imports no `theme`.
  *
  * Every value is escaped: a company's name or address is text its owner typed.
  *
- * A credit note (`M12-47`) prints its invoice's lines under its own title, number and day, and
+ * A credit note prints its invoice's lines under its own title, number and day, and
  * names the invoice it pays back.
  */
 export function invoiceDocumentHtml(
@@ -43,7 +43,7 @@ export function invoiceDocumentHtml(
       `the ${pack.market} pack names no supplier, so invoice ${invoice.number} cannot print`,
     );
   }
-  // Dates on the company's own clock (`F1-10`); money in the currency's grouping in every language.
+  // Dates on the company's own clock; money in the currency's grouping in every language.
   const formats: FormatPack = { ...pack.formats, timeZone: invoice.company.timeZone };
   const money = (amount: Parameters<typeof formatMinorUnits>[1]) =>
     mono(formatMinorUnits(formats, amount));
@@ -151,7 +151,7 @@ export function invoiceDocumentHtml(
 </html>`;
 }
 
-/** What a line sells, in words: the plan on its cycle, or the overage at its rate (`M12-35`). */
+/** What a line sells, in words: the plan on its cycle, or the overage at its rate. */
 function describe(line: DocumentLine, formats: FormatPack, t: Translator['t']): string {
   const { sells } = line;
   if (sells.kind === 'plan') {
@@ -173,7 +173,7 @@ function companyAddress(company: InvoiceForDocument['company']): string {
   return [company.address, place].filter((part) => part !== null && part !== '').join('\n');
 }
 
-/** A figure, a number or a registration: mono (`F7-09`). */
+/** A figure, a number or a registration: mono. */
 function mono(value: string): string {
   return `<span class="mono">${text(value)}</span>`;
 }

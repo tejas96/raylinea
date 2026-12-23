@@ -2,7 +2,7 @@ import type { StackAsk } from './panel-fill-stack';
 import { type LaidTable, type TableKind, tableOn } from './panel-fill-tables';
 
 /**
- * Tables side by side (`T-M05-004`). The parts of a roof are filled each up to the line it was parted at,
+ * Tables side by side. The parts of a roof are filled each up to the line it was parted at,
  * and two stretches of one line may end at one corner, so two tables can meet there: they are drawn a
  * panel's gap apart, each on its own stretch, and a panel goes only where the two have no room for that.
  */

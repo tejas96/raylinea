@@ -22,8 +22,8 @@ import {
 import { billingRefusal } from '../../src/modules/billing/billing-state.guard';
 
 /**
- * The billing gate's route map, read off every controller the app boots (`M12-21`–`M12-23`,
- * `BM-35`): every mutation names one matrix row, no read names any, and a row is refused exactly
+ * The billing gate's route map, read off every controller the app boots:
+ * every mutation names one matrix row, no read names any, and a row is refused exactly
  * where the matrix pauses it.
  */
 
@@ -123,7 +123,7 @@ const routes = routesOf(apiContract);
 const pausable = (row: BillingRow) =>
   row !== 'ungated' && BILLING_PHASES.some((phase) => capabilityStanding(row, phase) === 'paused');
 
-describe('the billing gate’s route map (M12-21, M12-23, BM-35)', () => {
+describe('the billing gate’s route map', () => {
   it.each(BILLING_PHASES)('the clock for %s sits in that phase', (phase) => {
     expect(billingPhaseAt(CLOCK[phase], NOW)).toBe(phase);
   });

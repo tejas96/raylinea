@@ -13,7 +13,7 @@ import {
 } from './roof-shape';
 
 /**
- * A plan's closed outlines as roofs (`T-M05-002d`, board 4.3, 4.4): which outline a tap lands in,
+ * A plan's closed outlines as roofs: which outline a tap lands in,
  * its corners on the ground, and the roof it makes with the plan's exact lengths.
  */
 
@@ -75,7 +75,7 @@ function sameOutline(one: readonly GroundPoint[], other: readonly GroundPoint[])
 /**
  * A roof made from a tapped closed outline of the plan (board 4.4): its corners the outline's on
  * the ground, its edges exact when the plan's scale holds, checked as a drawn roof is. The first
- * roof keeps the picture it was drawn on (M04-10).
+ * roof keeps the picture it was drawn on.
  */
 export function roofFromPlanOutline(
   document: StudioDocument,

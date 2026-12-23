@@ -1,8 +1,7 @@
 import { type CapabilityRow, DENIED, GRANTED } from './cells';
 
 /**
- * F2 §F2.5-M05 — Design studio. Every cell is the PRD's, and
- * the invariant `matrix-mirrors-f2` holds them equal; a placeholder row of this module is
+ * Design studio. Every cell is a fixed ruling; a placeholder row of this module is
  * appended HERE by its first slice (Law 9), never typed into a screen or a handler.
  */
 export const STUDIO_ROWS = {
@@ -24,7 +23,7 @@ export const STUDIO_ROWS = {
       marketing: DENIED,
     },
   },
-  // Approve designs (sign-off) — approval capability, F2-04 author rule applies
+  // Approve designs (sign-off) — approval capability, the author rule applies
   'studio.approve_designs': {
     rowKey: 'F2.M05.approve-designs',
     grants: {

@@ -21,7 +21,7 @@ const part = (facts: Partial<Part>): Part =>
     ...facts,
   }) as Part;
 
-describe('Put in force names when each part of the new plan falls (M08-50, M11-14)', () => {
+describe('Put in force names when each part of the new plan falls', () => {
   it.each<[string, Partial<Part>, string | null]>([
     [
       'a kept part says the day it was paid',

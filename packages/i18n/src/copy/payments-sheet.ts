@@ -1,5 +1,5 @@
 /**
- * The money sheets' words (`MoneySheetWords`, `SCR-M11-02`, `SCR-M11-03`): collect a part, record
+ * The money sheets' words (`MoneySheetWords`): collect a part, record
  * money that arrived, and say why for a reversal or a waiver. The market's words — a payment
  * mode, its bank routing label — arrive from the pack; every figure arrives formatted.
  */
@@ -115,7 +115,7 @@ export function moneySheetWords(t: T, market: MarketOf, way: PaySendWay) {
 }
 
 /**
- * How customers pay you (`CollectionsSettingsWords`, `SCR-M11-04`). `oneUnit` is one of the
+ * How customers pay you (`CollectionsSettingsWords`). `oneUnit` is one of the
  * currency's main unit, formatted — what the test request asks for.
  */
 export function collectionsSettingsWords(

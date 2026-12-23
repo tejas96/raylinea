@@ -27,7 +27,7 @@ import {
 } from './support';
 
 /**
- * The 6-hour reconcile against a migrated database (`M12-09`, `M12-43`): a charge the gateway
+ * The 6-hour reconcile against a migrated database: a charge the gateway
  * collected but whose message never landed is recorded through the one charge path and alerted;
  * the next run finds nothing to do; money on a row no charge moves is alerted from either door.
  */
@@ -44,7 +44,7 @@ const MONTH_DAYS = 30;
 const TRIAL_DAYS_LEFT = 7;
 const TRIAL_ENDS_AT = NOW + TRIAL_DAYS_LEFT * MS_PER_DAY;
 
-describe.skipIf(skip)('the 6-hour reconcile (M12-09, M12-43)', () => {
+describe.skipIf(skip)('the 6-hour reconcile', () => {
   let pools: ReturnType<typeof openPools>;
   let gateway: DevelopmentBillingGateway;
   let alerts: RecordedAlerts;

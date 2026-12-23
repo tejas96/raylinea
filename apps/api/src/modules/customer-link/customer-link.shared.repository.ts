@@ -6,7 +6,7 @@ import { customersLinkOf, liveTokenOf, mintForCustomer } from './customer-link.m
 import { linkAddressOf } from './internal/link-secret';
 
 /**
- * What sharing asks of this module (`F5-20`, `M06-53`): a share mints the customer's own link,
+ * What sharing asks of this module: a share mints the customer's own link,
  * where none is live, on the share's transaction, and a share's message carries that link's address. Registered
  * with the proposals module when this one starts, so proposals never imports it.
  */

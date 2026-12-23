@@ -3,7 +3,7 @@ import type { Capability } from '../../src/authz/capabilities';
 import { can, limitsOn, visibilityIn } from '../../src/authz/policy';
 import { ROLE_PRESETS } from '../../src/authz/roles';
 
-describe('F2-03 — design sign-off is a capability of the Design Engineer preset', () => {
+describe('design sign-off is a capability of the Design Engineer preset', () => {
   it.each(ROLE_PRESETS)('%s approves designs only as EPC Owner or Design Engineer', (preset) => {
     expect(can([preset], 'studio.approve_designs')).toBe(
       preset === 'epc_owner' || preset === 'design_engineer',
@@ -11,7 +11,7 @@ describe('F2-03 — design sign-off is a capability of the Design Engineer prese
   });
 });
 
-describe('F2-08 — Sales Manager is the direct successor of the v1 Manager preset', () => {
+describe('Sales Manager is the direct successor of the v1 Manager preset', () => {
   /** The v1 `Manager` matrix grants, by their V2 row (journey L1443–1461). */
   const carriedGrants: readonly Capability[] = [
     'crm.add_edit_leads',
@@ -40,7 +40,7 @@ describe('F2-08 — Sales Manager is the direct successor of the v1 Manager pres
   });
 });
 
-describe('F2-14 — a cell that reads through another domain is carried, never folded or dropped', () => {
+describe('a cell that reads through another domain is carried, never folded or dropped', () => {
   it.each([
     ['operations', 'portfolio'],
     ['project_manager', 'own'],
@@ -58,7 +58,7 @@ describe('F2-14 — a cell that reads through another domain is carried, never f
   });
 });
 
-describe('F5-30 — who operates a customer link (owner ruling 2026-11-13)', () => {
+describe('who operates a customer link (owner ruling 2026-11-13)', () => {
   const LINK_HOLDERS = ['epc_owner', 'sales_manager', 'sales_executive', 'project_manager'];
 
   it.each(ROLE_PRESETS)(

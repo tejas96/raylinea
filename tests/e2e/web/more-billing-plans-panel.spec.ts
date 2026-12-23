@@ -19,10 +19,10 @@ import { passTheOwnersMark } from '../support/shell';
 import { expectTouchFloor } from '../support/touch-target';
 
 /**
- * `/more/billing/plans` (`SCR-M12-03`), the review panel at width and the comparison on a trial —
+ * `/more/billing/plans`, the review panel at width and the comparison on a trial —
  * beside `more-billing-plans.spec.ts`, which holds the route's landing and acts. The panel opens
  * beside the plans, leaving them their room (brief decision 9, board d2), names its
- * Close in every language, and a trial's comparison marks no plan as its own (`M12-52`).
+ * Close in every language, and a trial's comparison marks no plan as its own.
  */
 const en = await createTranslator('en');
 const hi = await createTranslator('hi');

@@ -2,7 +2,7 @@ import type { GroundPoint } from './ground';
 import { objectPlanSize } from './object-families';
 import { objectKindOf, type SiteObject } from './site-objects';
 
-/** The ground a thing covers on its own turn, `gapM` wider on every side (`T-M05-004`): a box, whatever its shape. */
+/** The ground a thing covers on its own turn, `gapM` wider on every side: a box, whatever its shape. */
 
 const RADIANS = Math.PI / 180;
 

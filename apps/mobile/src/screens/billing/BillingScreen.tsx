@@ -23,7 +23,7 @@ import { BillingToasts } from './components/BillingToasts';
 import { useBillingAdapter } from './hooks/use-billing-adapter';
 
 /**
- * Billing behind `More` on the phone (`SCR-M12-02`, the 375 frames): the settings page's bar with
+ * Billing behind `More` on the phone (the 375 frames): the settings page's bar with
  * its way back, then the body in one column; the record lists and the two asks rise as sheets.
  * What is read and acted on is `useBillingHomeScreen`'s and what is drawn `billingPageOf`'s, the
  * web's too; the phone's own parts are the system browser for a gateway page and the plans route

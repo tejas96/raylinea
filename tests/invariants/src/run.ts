@@ -2,17 +2,14 @@ import { loadInvariantsEnv } from '@raylinea/env/server';
 import { runBannedWordOtherFiles } from './banned-word-other-files';
 import { runBiomePluginScopes } from './biome-plugin-scopes';
 import { runBrandRegistry } from './brand-registry';
-import { runBuildOrderHolds } from './build-order-holds';
 import { runDockerfileUnprivileged } from './dockerfile-unprivileged';
 import { runEnumParity } from './enum-parity';
 import { runEnvExampleComplete } from './env-example-complete';
 import { runFormatInvariants } from './format-rendering';
 import { runLanguageFonts } from './language-fonts';
-import { runMatrixMirrorsF2 } from './matrix-mirrors-f2';
 import { REPO_ROOT } from './repo-root';
 import { runSchemaParity } from './schema-parity';
 import { runTableTenancyScan } from './table-tenancy-scan';
-import { runTemplateKeysMirrorF6 } from './template-keys-mirror-f6';
 import { runTenancyInvariants } from './tenancy-rls';
 import { runTenantIdOnTheWire } from './tenant-id-on-the-wire';
 import { runTenantPin, runTenantPinCallSites } from './tenant-pin';
@@ -23,11 +20,10 @@ import { runVocabularyCopies } from './vocabulary-copies';
 /**
  * Locked invariant runner. Sets: tenancy (live), table scoping (live), enum parity (live),
  * schema parity (live), tenant-pin (live, and static over its call sites), tenant-id-on-the-wire
- * (static), format rendering (static, F3-19…F3-24), matrix-mirrors-f2 (static, F2-25),
- * brand-registry (static), template-keys-mirror-f6 (static, F6-26), and the static repo
+ * (static), format rendering (static), brand-registry (static), and the static repo
  * checks: vocabulary-copies, dockerfile-unprivileged,
  * banned-word-other-files, env-example-complete, language-fonts,
- * biome-plugin-scopes, build-order-holds, ui-colour-pairs.
+ * biome-plugin-scopes, ui-colour-pairs.
  * Requires a migrated database via DATABASE_URL/DATABASE_ADMIN_URL; skips LOUDLY when
  * absent (CI always provides one — see .github/workflows/ci.yml).
  */
@@ -35,9 +31,7 @@ async function main() {
   const env = loadInvariantsEnv();
   runTenantIdOnTheWire(); // static — needs no database, must never be skipped
   runFormatInvariants(); // static — the format layer needs no database either
-  runMatrixMirrorsF2(); // static — the permission matrices equal the PRD, cell for cell
   runBrandRegistry(REPO_ROOT); // static — every brand is enrolled with the cast check
-  runTemplateKeysMirrorF6(); // static — the message-template keys equal F6-26's exhaustive list
   runTenantPinCallSites(REPO_ROOT); // static — every tenant pin call is transaction-local
   runVocabularyCopies(REPO_ROOT); // static — no package copies an owner's vocabulary
   runDockerfileUnprivileged(REPO_ROOT); // static — every server image drops root
@@ -45,7 +39,6 @@ async function main() {
   runEnvExampleComplete(REPO_ROOT); // static — .env.example names every schema variable
   await runLanguageFonts(REPO_ROOT); // static — reads the BUILT i18n and theme packages
   runBiomePluginScopes(REPO_ROOT); // static — every lint plugin covers a place that exists
-  runBuildOrderHolds(REPO_ROOT); // static — every file placed, no loop, later-block waits recorded
   runUiColourPairs(REPO_ROOT); // static — every colour ui sets on a background is a declared pair
   runUiHalvesShareParts(REPO_ROOT); // static — a phone half draws the shared parts its web half does
   const url = env.DATABASE_ADMIN_URL ?? env.DATABASE_URL;

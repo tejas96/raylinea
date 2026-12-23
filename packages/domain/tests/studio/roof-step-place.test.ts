@@ -9,7 +9,7 @@ import { box, designOf, FACTS, p, roofOf, SHED, TERRACE } from './roof-meet-supp
 import { draw, KERNEL, run, saidOf } from './roof-step-support';
 
 /**
- * The roof step among many roofs (`T-M05-002`, part e): a closed roof takes its place and the line
+ * The roof step among many roofs: a closed roof takes its place and the line
  * says what it became; a chip makes it another kind; Join and Cut to edge are each one change with
  * Undo, and a kind's chip parts two roofs Join made one.
  */

@@ -22,7 +22,7 @@ const PIN_TIP = { '--hg-map-pin-tip': `${MAP_PIN_TIP}px` } as CSSProperties;
 /**
  * PENDING vs CONFIRMED, **in words first**. Pending is an accent pin with a hollow core, a soft
  * halo and the words "Pin pending"; confirmed is a filled success pin with a tick and "Location
- * confirmed". `MS1-18`'s Confirm button is disabled until a pin pends, so the two must be
+ * confirmed". The Confirm button is disabled until a pin pends, so the two must be
  * tellable apart at a glance AND on a screen reader — neither reading rests on the colour.
  */
 export function MapLocationPin({

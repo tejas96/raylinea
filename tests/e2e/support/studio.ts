@@ -9,7 +9,7 @@ import { API } from './api-log';
 import { leadSiteBody, SITE_POINT } from './studio-flow';
 
 /*
- * The studio specs' way to a design (`T-M05-001`). A new company is empty, so a spec that is not
+ * The studio specs' way to a design. A new company is empty, so a spec that is not
  * about *Create design* makes its design through the api under the owner's own session;
  * `designs-[id]-site.spec.ts` presses the lead page's own button.
  */

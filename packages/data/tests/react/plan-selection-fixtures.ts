@@ -1,7 +1,7 @@
 import type { PlanChangePreview, PublicPricingRead } from '@raylinea/contracts';
 
 /**
- * The plans' records (`SCR-M12-03`) for `billing-origin.ts`: the India price list as the public
+ * The plans' records for `billing-origin.ts`: the India price list as the public
  * pricing read answers it, and a pick's preview in the contract's shape (`billing-plan-change.ts`).
  */
 export const PAGE_URL = 'https://pay.example/plan-change';

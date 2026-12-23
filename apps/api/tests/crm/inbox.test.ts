@@ -16,7 +16,7 @@ import {
 } from './support';
 
 /**
- * The Lead Inbox (`M02-23`, `SCR-M02-02`): one queue of unassigned active leads from every source,
+ * The Lead Inbox: one queue of unassigned active leads from every source,
  * newest first, with the head's counts — an assigned or parked lead is not in it.
  */
 
@@ -113,7 +113,7 @@ describe.skipIf(skip)('the lead inbox, over HTTP against a migrated database', (
     expect(reply.body.totalCount).toBe(WAITING);
   });
 
-  it('a lead past new has left triage, owner or not (M02-23)', async () => {
+  it('a lead past new has left triage, owner or not', async () => {
     const stagedOwner = world.as(staged.members.owner);
     const fresh = await captured(stagedOwner, aCapture(aPhone()));
     const moved = await captured(stagedOwner, aCapture(aPhone()));

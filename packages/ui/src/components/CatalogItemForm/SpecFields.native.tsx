@@ -23,7 +23,7 @@ import type { SpecFieldsProps } from './CatalogItemForm.parts.types';
 type CellProps = SpecCellFacts & { cell: SpecCell };
 
 /**
- * The kind's typed specification (`SCR-M01-16`, the 375 frames): its pairs as the board lays them
+ * The kind's typed specification (the 375 frames): its pairs as the board lays them
  * out (`SPEC_LAYOUT`), a lone field full width, then its optional values — folded behind *Add
  * optional values* while every one is blank, under *Optional* once one holds a figure. The facts of
  * no side come first and need no head of their own.

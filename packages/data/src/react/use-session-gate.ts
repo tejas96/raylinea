@@ -8,11 +8,11 @@ import { useSessionPhase } from './use-session-phase';
 export type GateNeed = 'signed-out' | 'signed-in';
 
 /**
- * A route group's gate, assembled once (Law 11, `F7-30`): where the visitor belongs and whether
+ * A route group's gate, assembled once: where the visitor belongs and whether
  * this group keeps them. The landing is a decision, never a route — the app maps it to its own.
  */
 export interface SessionGateView {
-  /** The boot check got no answer (`M01-07`): the gate draws the retry screen in the group's place. */
+  /** The boot check got no answer: the gate draws the retry screen in the group's place. */
   readonly unreachable: boolean;
   /** Where the visitor belongs (`useLanding`); `wait` while nothing is known, and nothing renders. */
   readonly landing: SessionLanding;
@@ -20,7 +20,7 @@ export interface SessionGateView {
   readonly leaves: boolean;
   /** The landing opens the link a person followed while signed out: the home, and a setup step before it. */
   readonly opensTheLink: boolean;
-  /** The setup step drawn in the group's place (`SCR-M01-03`…`07`); `null` draws the group's page. */
+  /** The setup step drawn in the group's place; `null` draws the group's page. */
   readonly setupStep: SetupLanding | null;
 }
 
@@ -46,7 +46,7 @@ function opensTheLink(landing: SessionLanding): boolean {
 
 /**
  * Whether a visitor does not belong in this group. The landing itself is `landingFor` — the same
- * function the phone's navigator branches on, so `M01-10`'s rule is answered once.
+ * function the phone's navigator branches on, so the rule is answered once.
  */
 function leavesFor(need: GateNeed, landing: SessionLanding): boolean {
   if (landing === 'wait') return false;

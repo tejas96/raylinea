@@ -10,7 +10,7 @@ import { provided, sell } from './proposals-origin';
 
 /**
  * Track shows what the customer's link serves — the latest SHARED version — until the newer one is
- * shared (`M06-45`, `T-M06-018`): its cover, its summary and its Generated time; the newer version
+ * shared: its cover, its summary and its Generated time; the newer version
  * waits with its own act.
  */
 
@@ -73,7 +73,7 @@ function served(v2SharedAt: string | null) {
   };
 }
 
-describe('Track while a newer version waits to be shared (M06-45)', () => {
+describe('Track while a newer version waits to be shared', () => {
   it.each([
     ['v2 generated, not shared: v1 shows, v2 waits', null, '190575.00', V1_AT, 2],
     ['v2 shared: v2 shows, nothing waits', '2026-11-14T06:10:00.000Z', '175000.00', V2_AT, null],

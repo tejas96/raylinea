@@ -60,7 +60,7 @@ export interface BuilderDrawn {
   /** What a step's view is joined with (`proposalStepViewOf`). */
   partsOf(peek?: StepViewParts['peek']): StepViewParts;
   /**
-   * Step 9's count and page estimate over the terms as they stand (`M06-15`): the pages the
+   * Step 9's count and page estimate over the terms as they stand: the pages the
    * document's own plan prints them on (`termsPagesOf`), so the estimate is the printed count.
    */
   termsEstimate(terms: RichTextValue): { readonly pages: number; readonly chars: number };

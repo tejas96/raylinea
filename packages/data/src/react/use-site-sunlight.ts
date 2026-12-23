@@ -18,7 +18,7 @@ export interface SunRoofs {
   /** Their 3D model there: solids, sloped faces and each roof's levels. */
   readonly scene: Pick<RoofScene, 'prisms' | 'faces' | 'levels'>;
   readonly lineUp: SiteLineUp;
-  /** Where the things cut the scan's shade: a found thing turned to cast none (`T-M05-003`). */
+  /** Where the things cut the scan's shade: a found thing turned to cast none. */
   readonly cuts?: readonly RoofCut[];
 }
 
@@ -36,7 +36,7 @@ export type SiteSunlightReader = (
 ) => Promise<Record<string, RoofSunlight>>;
 
 /**
- * Sunlight on the roofs while the height view shows it (`T-M05-002`, part g, board G24): asked
+ * Sunlight on the roofs while the height view shows it: asked
  * again when the roofs, their heights or the line-up change; an answer to an older ask is dropped.
  * `null` until it comes.
  */

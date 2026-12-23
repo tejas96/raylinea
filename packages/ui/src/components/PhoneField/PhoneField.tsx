@@ -51,7 +51,7 @@ export function PhoneField({
 
   /* On a server-rendered page the HTML's own `autofocus` focuses the input before React hydrates
      it, so React never hears that focus: without this read the caret sits in a field that draws no
-     ring (F7-24). */
+     ring. */
   useEffect(() => {
     if (inputRef.current !== null && inputRef.current === document.activeElement) setFocused(true);
   }, []);

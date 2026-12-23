@@ -11,7 +11,7 @@ import type { ProvenanceWords } from '../Provenance/Provenance.types';
 import type { ChartFrameProps } from './Charts.types';
 
 /**
- * The provenance line under a chart's headline value (`F8-01` / `F8-07`): **the word is the
+ * The provenance line under a chart's headline value: **the word is the
  * carrier, the dot is the second channel.** Never a tooltip, never a hover, never colour alone.
  * Parts render in the order `standing · freshness · tier · energy source · source · projection ·
  * note`, the label's — standing and freshness lead, because "this is not final" outranks "this is

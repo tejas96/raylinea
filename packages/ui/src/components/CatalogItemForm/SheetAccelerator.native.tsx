@@ -8,7 +8,7 @@ import { raisedCard } from '../Import/Import.surfaces.native';
 import type { SheetAcceleratorProps } from './CatalogItemForm.parts.types';
 
 /**
- * *Add many at once from a spreadsheet* (`SCR-M01-16`, the 375 frames): the add sheet's one
+ * *Add many at once from a spreadsheet* (the 375 frames): the add sheet's one
  * accelerator, a raised tile on its own full-width row that hands the person to the import sheet.
  */
 export function SheetAccelerator({ title, sub, disabled, onPress }: SheetAcceleratorProps) {

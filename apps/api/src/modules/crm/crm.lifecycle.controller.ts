@@ -11,7 +11,7 @@ import { readerOf } from './internal/reader';
 const STATE_CHANGES = { capability: 'crm.lead_state_changes' } as const;
 
 /**
- * The lead's acts (`SCR-M02-04`): *Mark qualified* is the add-and-edit grant's, since the qualify
+ * The lead's acts: *Mark qualified* is the add-and-edit grant's, since the qualify
  * card is the lead's own edit; snooze, wake, disqualify, junk and reopen are the state-change
  * grant's (`F2.M02.lead-state-changes`); Mark lost is the close grant's (`F2.M07.mark-won-lost`).
  * Each is a record edit in the billing matrix.

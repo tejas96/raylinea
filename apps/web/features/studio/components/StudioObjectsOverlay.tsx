@@ -12,7 +12,7 @@ import { StudioObjectBar } from './StudioObjectBar';
 import { objectBarBeside } from './StudioObjectPill';
 
 /**
- * The Objects step's layer over the map (`T-M05-003`; owner 2026-12-05: "a 2D view like Reslink's"
+ * The Objects step's layer over the map (owner 2026-12-05: "a 2D view like Reslink's"
  * and "all the controls open near the object"): in the top view each thing's tag — its kind's
  * picture on a small chip, as Reslink tags each obstruction — the picked thing's turn knob, and the
  * picked thing's bar beside it, in the top view and in 3D. The scene moves each of them every

@@ -13,8 +13,8 @@ import { roofNameWord } from './studio-roof-kinds';
 type T = Translator['t'];
 
 /**
- * Roofs, the one sheet that holds every roof, the button that opens it, and what a roof is made of
- * (`T-M05-002`, part e). The list of materials lives in the code, so every country sees every
+ * Roofs, the one sheet that holds every roof, the button that opens it, and what a roof is made of.
+ * The list of materials lives in the code, so every country sees every
  * type: their names are the studio's words in each language.
  */
 const LIST = {

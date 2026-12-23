@@ -35,7 +35,7 @@ import {
 import { type FrameRun, placeOf } from './steel-maker-run';
 
 /**
- * One leg line of a tilted frame (`T-M05-005`): its rafter, joined where it is longer than a bar; its
+ * One leg line of a tilted frame: its rafter, joined where it is longer than a bar; its
  * legs, each from the floor under its own foot up under the rafter, as many along the rafter as keep
  * its spans; each foot's plate, block, anchors, and the cleat plate and bolts of leg to rafter
  * (`legCleatOf`). A leg stands turned web to web with its rafter, so the cleat plate lies flat on the

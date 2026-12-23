@@ -1,7 +1,7 @@
 /**
  * The `ActorClass` line's words (`packages/ui`'s `ActorClassWords`): who or what did something, in
  * the reader's language. A person is a name; every other class states its class in words, so an
- * automatic resurface never reads as a human act (`M07-06`, `SCR-M07-04`).
+ * automatic resurface never reads as a human act.
  */
 import type { Translator } from '../runtime';
 

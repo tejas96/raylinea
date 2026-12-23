@@ -53,7 +53,7 @@ import {
 import { walkwayBuildOf, walkwayRuleSchema } from './walkway-build-schema';
 
 /**
- * `pack.formats.steel` as a row stores it (`T-M05-005`). Each field a row may leave out reads the
+ * `pack.formats.steel` as a row stores it. Each field a row may leave out reads the
  * code's value (`steel-facts-values.ts`), field by field, so a pack stored before the steel facts
  * opens with them all, and one stored before a later field opens with that one. A value a frame
  * copies is bounded by the range the design's schema holds it to, so a pack never

@@ -10,7 +10,7 @@ import {
 const HOUR = 3_600_000;
 const clock = { now: 100 * HOUR, todayEnds: 110 * HOUR, weekEnds: 278 * HOUR };
 
-describe('myDayBandOf — overdue, today, this week, then nothing (M07-02)', () => {
+describe('myDayBandOf — overdue, today, this week, then nothing', () => {
   it.each([
     [clock.now - 1, 'overdue'],
     [clock.now, 'today'],
@@ -23,7 +23,7 @@ describe('myDayBandOf — overdue, today, this week, then nothing (M07-02)', () 
   });
 });
 
-describe('nextUpOf — the most overdue first, then today by time (M07-01)', () => {
+describe('nextUpOf — the most overdue first, then today by time', () => {
   it.each([
     { tasks: [], next: null },
     { tasks: [{ id: 'w', dueAt: clock.todayEnds }], next: null },
@@ -60,7 +60,7 @@ describe('nextUpOf — the most overdue first, then today by time (M07-01)', () 
   });
 });
 
-describe('movedToTomorrow — same clock time, the day after today, on the tenant clock (M07-05)', () => {
+describe('movedToTomorrow — same clock time, the day after today, on the tenant clock', () => {
   const kolkata = 'Asia/Kolkata';
   it.each([
     ['late by days, 4 pm', '2026-11-09T10:30:00Z', '2026-11-12T06:00:00Z', '2026-11-13T10:30:00Z'],
@@ -93,7 +93,7 @@ describe('movedToTomorrow — same clock time, the day after today, on the tenan
   });
 });
 
-describe('daysLateOf — tenant-local calendar days (M07-02)', () => {
+describe('daysLateOf — tenant-local calendar days', () => {
   const at = (iso: string) => Date.parse(iso);
   it.each([
     ['same local day, hours later', '2026-11-12T03:30:00Z', '2026-11-12T11:30:00Z', 0],
@@ -106,7 +106,7 @@ describe('daysLateOf — tenant-local calendar days (M07-02)', () => {
   });
 });
 
-describe('myDayDayOf — the bands cut on the tenant clock (M07-02, F1-10)', () => {
+describe('myDayDayOf — the bands cut on the tenant clock', () => {
   it('today ends at local midnight and the week as day eight begins', () => {
     const day = myDayDayOf(Date.parse('2026-11-12T20:00:00Z'), 'Asia/Kolkata');
     expect(day.today).toBe('2026-11-13');

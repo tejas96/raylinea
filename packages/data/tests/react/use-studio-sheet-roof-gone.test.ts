@@ -9,7 +9,7 @@ import { stored } from './studio-document-origin';
 import { aDesign, designId, mountedOver, origin } from './studio-origin';
 
 /**
- * A roof's sheet holds its roof by id, through the real client (`T-M05-002`): a roof deleted, made
+ * A roof's sheet holds its roof by id, through the real client: a roof deleted, made
  * a hole or put back by Undo moves the others in the list, and the sheet never moves on to the roof
  * that comes to stand in its roof's place, nor keeps a height in hand on it.
  */

@@ -3,9 +3,9 @@ import type { TransportFailure } from '../format/transport-failure';
 import { isUnassignedOverdue } from './crm-clock';
 
 /*
- * The Lead Inbox (`SCR-M02-02`) decided once for both apps: the one queue as the person sees it
- * while their acts are out (`M02-23`, `M02-67`), the lead the deck shows, and the head's counts.
- * Nothing here is optimistic — a lead leaves only once the server confirmed its act (`F8-36`).
+ * The Lead Inbox decided once for both apps: the one queue as the person sees it
+ * while their acts are out, the lead the deck shows, and the head's counts.
+ * Nothing here is optimistic — a lead leaves only once the server confirmed its act.
  */
 
 /** What the inbox reads of a waiting lead; the wire's `LeadSummary` satisfies it. */
@@ -19,11 +19,11 @@ export interface InboxLead {
   readonly monthlyBill: { readonly amount: string; readonly tier: ProvenanceTier } | null;
 }
 
-/** The two triage decisions (`M02-24`). */
+/** The two triage decisions. */
 export type InboxAct = 'assign' | 'junk';
 
 /**
- * Why an act came back undone, for the line that names it (`M02-67`): someone assigned it first;
+ * Why an act came back undone, for the line that names it: someone assigned it first;
  * it is no longer one this person may act on (gone, out of reach, binned or closed); the person
  * it went to can no longer hold a lead; no readable answer came, so it is unconfirmed, not failed;
  * or the server refused it for another reason, kept as its code alone — the screen words it from
@@ -64,17 +64,17 @@ export interface InboxTriage<L extends InboxLead> {
 /** The head's facts as the server counted them over the whole queue. */
 export interface InboxCounts {
   readonly totalCount: number;
-  /** Waiting MORE than 24 hours, the escalation's rule (`isUnassignedOverdue`, `M02-50`). */
+  /** Waiting MORE than 24 hours, the escalation's rule (`isUnassignedOverdue`). */
   readonly pastDayCount: number;
   readonly oldestAt: string | null;
 }
 
 export interface InboxCard<L extends InboxLead> {
   readonly lead: L;
-  /** Wall-clock milliseconds since capture (`M02-24`'s age). */
+  /** Wall-clock milliseconds since capture. */
   readonly elapsedMs: number;
   readonly act: InboxActState | null;
-  /** Its act is out: its own acts wait, every other lead's stay live (`M02-67`). */
+  /** Its act is out: its own acts wait, every other lead's stay live. */
   readonly waiting: boolean;
   readonly selected: boolean;
 }
@@ -89,12 +89,12 @@ export interface InboxView<L extends InboxLead> {
   /** The queue without the deck's lead: what waits under it. */
   readonly upNext: readonly InboxCard<L>[];
   readonly waiting: number;
-  /** Waiting past the 24-hour escalation (`M02-50`). */
+  /** Waiting past the 24-hour escalation. */
   readonly pastDay: number;
   readonly oldestElapsedMs: number | null;
   /** Waiting beyond the pages read — what *Show more* brings. */
   readonly unread: number;
-  /** The selected leads a bulk assign may send (`M02-29`): none with its act out. */
+  /** The selected leads a bulk assign may send: none with its act out. */
   readonly selection: readonly string[];
 }
 
@@ -131,7 +131,7 @@ function queueOf<L extends InboxLead>(listed: readonly L[], triage: InboxTriage<
   return [...listed, ...kept].filter((lead) => !triage.settled.has(lead.id)).sort(newestFirst);
 }
 
-/** The inbox for one read and what the person did since (`M02-23`, `M02-67`). */
+/** The inbox for one read and what the person did since. */
 export function inboxViewOf<L extends InboxLead>(
   listed: readonly L[],
   counts: InboxCounts,
@@ -191,11 +191,11 @@ export interface BulkAssignResultFacts {
   readonly owner?: { readonly name: string };
 }
 
-/** What a bulk assign came to (`M02-29`): how many left the inbox, and each that stayed and why. */
+/** What a bulk assign came to: how many left the inbox, and each that stayed and why. */
 export interface BulkAssignReport {
   /** Given to the person — or theirs already, so it left the inbox all the same. */
   readonly given: number;
-  /** Each lead that stayed, by id, with the reason its card names (`M02-67`). */
+  /** Each lead that stayed, by id, with the reason its card names. */
   readonly returned: ReadonlyMap<string, InboxActReturn>;
 }
 

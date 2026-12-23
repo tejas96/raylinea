@@ -46,7 +46,7 @@ export function oneOf<const T extends readonly number[]>(values: T) {
 }
 
 /**
- * A value per language, English required (`F3-05`), no language outside the set — built from the
+ * A value per language, English required, no language outside the set — built from the
  * set itself, so a new language is accepted here without an edit.
  */
 export function perLanguage<T>(value: z.ZodType<T, z.ZodTypeDef, unknown>) {

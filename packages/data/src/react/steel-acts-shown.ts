@@ -24,7 +24,7 @@ import type { RowsSource } from './steel-rows-of';
 import type { SteelBarActs, SteelHeatView } from './steel-rows-view';
 
 /**
- * What a picked part that is no leg offers at the foot (`T-M05-005`): a purlin's place and the panel's
+ * What a picked part that is no leg offers at the foot: a purlin's place and the panel's
  * clamp zones it may stand in, a brace's way, a long bar's join with the row's growth in the heat, a
  * beam's bolts and the lines it may move to, a rafter's *Shape* (its section) and a rail's *Supports*.
  */

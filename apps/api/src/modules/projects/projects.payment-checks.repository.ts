@@ -19,7 +19,7 @@ import { partFactsOf } from './projects.money.repository';
 import type { NoticeProject, PaymentNoticeWords } from './projects.payment-notices.repository';
 
 /*
- * What the money acts check before they write (`M11-33`…`M11-49`): the part is the project's,
+ * What the money acts check before they write: the part is the project's,
  * the reference is not on a receipt that stands, the photo is the project's file, and a retry is
  * the first send again.
  */
@@ -61,7 +61,7 @@ export async function receiptCarrying(
 
 /**
  * The receipt a payment that stands carries this reference on, read without a lock — what the
- * record sheet says while the reference is typed (`M11-38`); the save checks again under its lock.
+ * record sheet says while the reference is typed; the save checks again under its lock.
  */
 export async function receiptOnReference(
   tx: DbTransaction,
@@ -85,7 +85,7 @@ export async function receiptOnReference(
     : receiptNumberOf(found.receipt);
 }
 
-/** A retry of the same recording (`F4-07`): the entry the first send made, or the key's refusal. */
+/** A retry of the same recording: the entry the first send made, or the key's refusal. */
 export async function madeWith(
   tx: DbTransaction,
   tenantId: string,
@@ -105,7 +105,7 @@ export type PaymentActOutcome =
   | {
       readonly outcome: 'done';
       readonly notified: readonly string[];
-      /** The payment a recording wrote, so its photo can be stored against it (`M11-37`). */
+      /** The payment a recording wrote, so its photo can be stored against it. */
       readonly recorded?: string;
       /** Outbox events the act wrote — the receipt's PDF — started after its commit. */
       readonly started?: readonly string[];

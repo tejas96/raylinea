@@ -23,7 +23,7 @@ function usePressTimer() {
 }
 
 /**
- * The studio's press timing (`T-M05-002`, part b): a held − or + steps again and again. The screen
+ * The studio's press timing: a held − or + steps again and again. The screen
  * says when a press starts and ends; the timing is here.
  */
 export function useRepeatPress(): { start(step: () => void): void; stop(): void } {

@@ -24,7 +24,7 @@ function phoneHost(): PhoneHost | null {
   return (window as { ReactNativeWebView?: PhoneHost }).ReactNativeWebView ?? null;
 }
 
-/** Whether this page is shown inside the phone app's web view (`T-M05-002a`). */
+/** Whether this page is shown inside the phone app's web view. */
 export function inPhoneWebView(): boolean {
   return phoneHost() !== null;
 }

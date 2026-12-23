@@ -29,7 +29,7 @@ export function faultFiguresOf(
 }
 
 /**
- * A card note's figures in the reader's own format (`T-M05-005`), by the names its words read: a
+ * A card note's figures in the reader's own format, by the names its words read: a
  * block's kilos, the code's wind of a cyclone note, the height a tall frame stands over (`figure`); a
  * length the maker names (`m`), a bolt's depth and the most it may reach (`mm`, `most`), an anchor's
  * distance from the slab's edge and the least it keeps (`mm`, `least`); the checker's worst mark (`m`).

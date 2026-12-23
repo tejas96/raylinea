@@ -19,7 +19,7 @@ import {
 import { dayOf, knotsToMs, toTenth } from './weather-source';
 
 /*
- * What our own weather tables say near the EXACT pin (`T-M05-005`): the cyclones that passed, and how
+ * What our own weather tables say near the EXACT pin: the cyclones that passed, and how
  * far the sea is. Read at every view, so a storm added to the table shows at the next one.
  */
 

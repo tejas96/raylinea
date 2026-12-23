@@ -18,7 +18,7 @@ import { SettingsTemplatesService } from './settings.templates.service';
 import { SettingsTranchesRepository } from './settings.tranches.repository';
 
 /**
- * Tenant settings and the setup corridor (`T-M01-026`). It reads the tenant's market pack for
+ * Tenant settings and the setup corridor. It reads the tenant's market pack for
  * the tax formats and the holiday floor, and asks the file module whether a logo is the company's
  * own; the tenant module calls its seed inside the creation
  * transaction and reads a company's quiet hours through the public surface, never the other way

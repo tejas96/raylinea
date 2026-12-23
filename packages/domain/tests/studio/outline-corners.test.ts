@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { GroundPoint } from '../../src/studio/ground';
 import { outlineCorners } from '../../src/studio/outline-corners';
 
-/** A traced outline cut to its true corners (`T-M05-002`, part g). */
+/** A traced outline cut to its true corners. */
 
 /** A wall traced a metre at a time, every other step 0.3 m inside it; its end left to the next. */
 function wobbly(from: GroundPoint, to: GroundPoint): GroundPoint[] {

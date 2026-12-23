@@ -84,8 +84,8 @@ function JoinActs({
 }
 
 /**
- * The acts of a picked part that is no leg, in the part's pill (`T-M05-005`, `M10`, `M14`, `M15`,
- * `E29`, `R14`): a purlin moved up or down its panel, one more, or one less; a brace copied to the next
+ * The acts of a picked part that is no leg, in the part's pill:
+ * a purlin moved up or down its panel, one more, or one less; a brace copied to the next
  * bay or taken out; a long bar's join moved along the row or taken out — grey where a bar is only so
  * long; a beam moved a line along or taken away; *Shape*, the part's section; a rail's *Supports*.
  */

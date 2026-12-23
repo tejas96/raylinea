@@ -2,7 +2,7 @@
 
    The only colours this file cannot express as tokens are the tenant's own hex values, which are
    DATA and land inline on the swatches and the specimen. Nothing here writes a token, and nothing
-   here restyles an ancestor: F7-07 makes the operator app identical for every tenant. */
+   here restyles an ancestor: the operator app is identical for every tenant. */
 
 .hg-brand-color {
   display: flex;
@@ -110,7 +110,7 @@
   gap: 7px;
 }
 
-/* A word plus a glyph — the verdict is never carried by the tint alone (F7-12). */
+/* A word plus a glyph — the verdict is never carried by the tint alone. */
 .hg-brand-color-verdict {
   margin: 0;
   display: flex;
@@ -171,7 +171,7 @@
   text-wrap: pretty;
 }
 
-/* The disc carries the glyph — the mark, not the tint, is the message (F7-12). */
+/* The disc carries the glyph — the mark, not the tint, is the message. */
 .hg-brand-color-short-disc {
   width: 22px;
   height: 22px;
@@ -197,7 +197,7 @@
   color: var(--text-secondary);
 }
 
-/* A tile: its fill and ground are Ground.css's (F7-49); it keeps only its radius and padding. */
+/* A tile: its fill and ground are Ground.css's; it keeps only its radius and padding. */
 .hg-brand-color-ink {
   display: flex;
   align-items: center;

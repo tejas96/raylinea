@@ -30,7 +30,7 @@ import {
 } from './support';
 
 /**
- * Assignment (`M02-27`…`M02-31`, `M02-67`): the picker lists who can hold a lead with their open
+ * Assignment: the picker lists who can hold a lead with their open
  * and overdue counts; one tap assigns, compare-and-set on the owner the screen showed, so the loser
  * of a race learns who won; a selection goes to one person with each lead's result; every
  * assignment appends who, to whom, when and the open count, and tells the new owner once.
@@ -150,7 +150,7 @@ describe.skipIf(skip)('lead assignment, over HTTP against a migrated database', 
       person('sunita'),
     ]);
     expect([await ownerOf(world, junked), await ownerOf(world, theirs)]).toEqual([null, null]);
-    // One notice for the batch, counting it (`F6-12`), opening the first lead given.
+    // One notice for the batch, counting it, opening the first lead given.
     const toSunita = await noticesOf(world, person('sunita'), first);
     expect(toSunita).toMatchObject([{ type: 'lead_assigned', title: '2 leads assigned to you' }]);
     expect(await noticesOf(world, person('sunita'), second)).toHaveLength(0);

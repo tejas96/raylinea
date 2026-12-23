@@ -11,7 +11,7 @@ import { setbackLines } from './roof-setback';
 import { boxThingsOn } from './wiring-things';
 
 /**
- * A row in hand (`T-M05-004`, S25): what is round it, read once as it is taken up, and what pulls it
+ * A row in hand: what is round it, read once as it is taken up, and what pulls it
  * as it is dragged: the edge gap, another row's line, its column, the same gap as between the other
  * rows. How far it stands from what is next to it is `panel-work-distances.ts`'s.
  */

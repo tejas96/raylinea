@@ -8,7 +8,7 @@ import {
 } from '@raylinea/domain';
 
 /**
- * The walkways' one line while the step rests (`T-M05-005`, `K05`, `K06`): every rail the market's rule
+ * The walkways' one line while the step rests: every rail the market's rule
  * asks that is not there, said once for all the walkways that lack one, with the place the camera shows;
  * then a market with no rule, the same way; then the legs that carry a raised walkway.
  */

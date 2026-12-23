@@ -19,7 +19,7 @@ import { useReportHolds } from './use-form-holds';
 type VisitForm = Extract<LeadActForm, { kind: 'visit' }>;
 
 /**
- * Book visit (`M02-46`) — or a no-show's reschedule (`M02-48`), starting from the booked visit's
+ * Book visit — or a no-show's reschedule, starting from the booked visit's
  * surveyor and address: the day, the time, who surveys and the address as the customer confirmed
  * it, all four required.
  */

@@ -5,7 +5,7 @@ import { Button, IconButton, ShellGlyph } from '@raylinea/ui';
 import type { Ref } from 'react';
 
 /**
- * What changed while the Structure step was away (`T-M05-005`, `E34`): one note names the rows, with
+ * What changed while the Structure step was away: one note names the rows, with
  * *Show*, which lights them, and ×. It has an act, so on a phone it takes the foot by itself and the bar
  * comes back after it; on a laptop it stands under the step's name.
  */

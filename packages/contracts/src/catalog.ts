@@ -40,13 +40,13 @@ export {
 const c = initContract();
 
 /**
- * The catalog (`T-M01-027`): its closed sets, derived from domain's tuples and mirrored as
+ * The catalog: its closed sets, derived from domain's tuples and mirrored as
  * pgEnums (invariant `enum-parity`); the market-scoped read through `resolveCatalogItem`; and the
  * tenant's writes — own SKUs, the sparse override, the dated rate ledger. The releases are
  * `catalog-releases.ts`.
  */
 
-/** Where an item's specs came from (`M01-35`) — never a statement about a price. */
+/** Where an item's specs came from — never a statement about a price. */
 export const catalogProvenanceSchema = z.enum(CATALOG_PROVENANCE_LABELS);
 export type CatalogProvenanceLabel = z.infer<typeof catalogProvenanceSchema>;
 
@@ -54,18 +54,18 @@ export type CatalogProvenanceLabel = z.infer<typeof catalogProvenanceSchema>;
 export const catalogAvailabilitySchema = z.enum(CATALOG_AVAILABILITY);
 export type CatalogAvailability = z.infer<typeof catalogAvailabilitySchema>;
 
-/** What one release line says about one item (`M01-43`). */
+/** What one release line says about one item. */
 export const releaseChangeKindSchema = z.enum(RELEASE_CHANGE_KINDS);
 export type ReleaseChangeKind = z.infer<typeof releaseChangeKindSchema>;
 
-/** One scheme-keyed claim (`M01-34`): a `list_reference` scheme carries its reference, a flag none. */
+/** One scheme-keyed claim: a `list_reference` scheme carries its reference, a flag none. */
 export const catalogCertificationSchema = z.object({
   scheme: z.string().trim().min(1).max(40),
   reference: z.string().trim().min(1).max(200).nullable(),
 });
 
 /**
- * A rate as the reader is shown it (`MS4-07`): the amount in the tenant's currency and the date
+ * A rate as the reader is shown it: the amount in the tenant's currency and the date
  * of the ledger entry in force.
  */
 export const resolvedRateSchema = z.object({
@@ -83,7 +83,7 @@ const resolvedTaxSchema = z.object({
 /**
  * `ResolvedCatalogItem` on the wire (Law 11). `rate` and `tax` are ABSENT for a reader without
  * `onboarding.manage_catalog` in any form, and `null` when nothing is in force — so "no price" and
- * "not yours to see" never read alike (ruling 1A, §M01.4).
+ * "not yours to see" never read alike (ruling 1A).
  */
 export const resolvedCatalogItemSchema = z.object({
   id: uuidSchema,
@@ -112,14 +112,14 @@ export type CatalogItemWire = z.infer<typeof catalogItemSchema>;
 /** A price of one unit in the tenant's currency; zero is a price, a negative one is not. */
 export const priceSchema = nonNegativeAmountSchema;
 
-/** A dated entry (`M01-44`): no date means today on the tenant's clock, never a day before it. */
+/** A dated entry: no date means today on the tenant's clock, never a day before it. */
 export const rateWriteSchema = z.object({
   amount: priceSchema,
   effectiveOn: calendarDateSchema.optional(),
 });
 export type RateWrite = z.infer<typeof rateWriteSchema>;
 
-/** The single form (`M01-39`): the spec is its kind's envelope, held by its gates (`MS4-13`). */
+/** The single form: the spec is its kind's envelope, held by its gates. */
 export const ownCatalogItemWriteSchema = z.object({
   brand: z.string().trim().min(1).max(120),
   model: z.string().trim().min(1).max(120),
@@ -134,7 +134,7 @@ export const ownCatalogItemCreateSchema = ownCatalogItemWriteSchema.extend({
 });
 export type OwnCatalogItemCreate = z.infer<typeof ownCatalogItemCreateSchema>;
 
-/** Only what is sent changes; `taxPct: null` falls back to the market's rate (`M01-37`). */
+/** Only what is sent changes; `taxPct: null` falls back to the market's rate. */
 export const catalogOverrideWriteSchema = z.object({
   taxPct: percentSchema.nullable().optional(),
   hidden: z.boolean().optional(),

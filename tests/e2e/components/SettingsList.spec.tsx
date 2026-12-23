@@ -13,7 +13,7 @@ import { expectTouchFloor } from '../support/touch-target';
 import { SettingsListAsHeld } from './SettingsList.story';
 
 /**
- * The settings list behind More at the board's two widths (`SCR-SHELL-01`, *More: the settings
+ * The settings list behind More at the board's two widths (*More: the settings
  * list*): the owner's twelve rows in six groups in one column; at 1536 the `side` form a settings
  * page stands beside; the technician's one row; every row a 56-tall tile that reports which screen it
  * opens; in Hindi and Marathi every word the catalog's and nothing clipped. Each frame's picture
@@ -78,7 +78,7 @@ test.describe('at 375', () => {
       WORDS.rows.profile,
       WORDS.rows.billing,
     ]);
-    // Seeing the billing state is everyone's (`M12-56`); the Owner's other money rows are not.
+    // Seeing the billing state is everyone's; the Owner's other money rows are not.
     await expect(list.getByText(WORDS.groups.money, { exact: true })).toHaveCount(1);
     await expect(list.getByText(WORDS.rows.usage, { exact: true })).toHaveCount(0);
     await page.screenshot({ path: `${PICTURES}/more-technician-375.png`, fullPage: true });

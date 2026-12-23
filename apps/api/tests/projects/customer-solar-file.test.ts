@@ -14,7 +14,7 @@ import {
 } from './support';
 
 /**
- * The solar file's documents as the customer's link reads them (`T-F5-003`; `F5-71`, `M08-46`):
+ * The solar file's documents as the customer's link reads them:
  * a DONE checklist row's paper and a file the company switched on — no row invented, no absent
  * document shown — and only a listed file is ever served.
  */
@@ -82,7 +82,7 @@ describe.skipIf(skip)('the solar file’s documents, against a migrated database
     expect(await service().customerFile(tenantId(), won.leadId, paper)).toBeNull();
   });
 
-  it('a deal won with no accepted proposal passes a referral the company’s own number (F5-72, M06-07)', async () => {
+  it('a deal won with no accepted proposal passes a referral the company’s own number', async () => {
     const won = await aWonProject(owner(), here.people.owner.userId);
     const [founder] = await world.pools.admin.db
       .select({ phoneE164: userAccount.phoneE164 })

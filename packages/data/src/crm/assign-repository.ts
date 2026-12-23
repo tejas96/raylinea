@@ -11,21 +11,21 @@ import { bodyAt, bodyOrRefusalAt } from '../errors/errors';
 
 /**
  * What an assign came to: the lead as it now stands, or the race lost — someone assigned it first,
- * and `owner` holds it now (`M02-67`). Nothing moved in the second case.
+ * and `owner` holds it now. Nothing moved in the second case.
  */
 export type LeadAssignOutcome =
   | { readonly kind: 'assigned'; readonly lead: LeadDetail }
   | { readonly kind: 'already_assigned'; readonly owner: MemberRef | null };
 
 /**
- * Assignment (`M02-27`…`M02-31`): the people a lead can go to with their load, and the one-tap
+ * Assignment: the people a lead can go to with their load, and the one-tap
  * assign — compare-and-set on the owner the screen showed.
  */
 export interface LeadAssignRepository {
-  /** Active members holding `crm.add_edit_leads`, each with open and overdue counts (`M02-28`). */
+  /** Active members holding `crm.add_edit_leads`, each with open and overdue counts. */
   assignees(signal?: AbortSignal): Promise<Assignees>;
   assign(leadId: string, body: AssignLead): Promise<LeadAssignOutcome>;
-  /** Each lead on its own; the answer names every lead's result (`M02-29`). */
+  /** Each lead on its own; the answer names every lead's result. */
   bulkAssign(body: BulkAssign): Promise<BulkAssigned>;
 }
 

@@ -20,7 +20,7 @@ import './pricing.css';
 import './pricing-desk.css';
 
 /**
- * The public pricing page (`SCR-M12-01`), for the launch market: the price list read, its four
+ * The public pricing page, for the launch market: the price list read, its four
  * plans, the comparison, `Compared with` and the one trial act. No shell, before sign-in. Where
  * there are no prices to read — loading, no book, a failed read — the cycle, the comparison and the
  * trial act are absent, not disabled (decisions 4 and 14).
@@ -193,7 +193,7 @@ export function PricingScreen() {
   );
 }
 
-/** The trial's caps as `TrialCaps` takes them (`BM-41`). */
+/** The trial's caps as `TrialCaps` takes them. */
 function trialCaps(view: PricingView) {
   return {
     designPower: view.trialDesignPower,

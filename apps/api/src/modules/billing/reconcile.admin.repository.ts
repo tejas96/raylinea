@@ -13,7 +13,7 @@ export interface CollectedRef {
 /**
  * The four sets a charge can still land on, read in this order: live converted rows, halts still
  * inside their grace (a charge made before the halt undoes it, `charges.ts`), pages still able
- * to take money, and renewal links still able to (`M12-11`). Each is read on its own partial
+ * to take money, and renewal links still able to. Each is read on its own partial
  * index, in the ref's order. A new set goes last: an older api handed its cursor ends that run.
  */
 const SETS = ['live', 'halted', 'open', 'renewal'] as const;

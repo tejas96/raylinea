@@ -3,7 +3,7 @@ import { shadowBoxOf, shadowBoxSeen, shadowDepthOf } from '../../src/studio/site
 import { SUN_REACH_M } from '../../src/studio/site-skyline';
 
 /**
- * Where the sun's shadows fall (`T-M05-002`, S2.5, H14): over the whole scan where there is one,
+ * Where the sun's shadows fall (S2.5, H14): over the whole scan where there is one,
  * so a tall neighbour 80 m away shades the house as the chart says; round the roofs where there is
  * none, as tight as their tallest shadow needs.
  */

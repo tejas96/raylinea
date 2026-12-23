@@ -9,7 +9,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { bootHttp, type Http, skipWithoutHarness } from '../support/http';
 
 /**
- * The api with a minimum phone version set (`F4-36`). The environment is stubbed in a hoisted
+ * The api with a minimum phone version set. The environment is stubbed in a hoisted
  * block, which runs BEFORE the imports above — `ENV` is read once and frozen at import.
  */
 vi.hoisted(() => {

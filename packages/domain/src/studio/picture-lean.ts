@@ -1,8 +1,8 @@
 import type { GroundPoint } from './ground';
 
 /**
- * How far a picture shows a thing off its true place for each metre it stands up (`T-M05-002`,
- * `T-M05-003`): a sky picture is taken from a little off overhead, so a roof's top shows past its
+ * How far a picture shows a thing off its true place for each metre it stands up:
+ * a sky picture is taken from a little off overhead, so a roof's top shows past its
  * walls by its height times this, while the ground shows where it is — the map's line-up already
  * puts the scan on the picture's ground. Each roof's move to its straight-down place is that lean
  * at its top; the lean is the one that fits them all (least squares through the ground). A roof

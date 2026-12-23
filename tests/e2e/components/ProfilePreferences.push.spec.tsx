@@ -7,10 +7,10 @@ import { expectTouchFloor } from '../support/touch-target';
 import { ProfilePreferencesAsHeld } from './ProfilePreferences.story';
 
 /**
- * Profile & preferences' push section and the push read's frames (`SCR-M01-11`, `F6-15`): a switch
+ * Profile & preferences' push section and the push read's frames: a switch
  * per group the person is shown, on while push is on; the Owner's Billing on, locked, its reason
  * one tap away; the page's loading bars and error banner while the read is out or failed; a
- * refused write on its own switch (D219). Each frame's picture is saved for the board comparison.
+ * refused write on its own switch. Each frame's picture is saved for the board comparison.
  */
 const en = await createTranslator('en');
 const W = (key: keyof typeof PROFILE_PREFERENCES) => en.t(PROFILE_PREFERENCES[key]);
@@ -101,7 +101,7 @@ test.describe('at 375', () => {
     await expect(card.getByRole('heading', { level: 1 })).toBeFocused();
   });
 
-  test('a refused write shows on its own switch, and on no other (D219)', async ({ mount }) => {
+  test('a refused write shows on its own switch, and on no other', async ({ mount }) => {
     const card = await mount(<ProfilePreferencesAsHeld reader="en" refusedGroups={['sales']} />);
     await expect(card.getByText(W('notSaved'))).toHaveCount(1);
     await expect(card.getByRole('switch', { name: GROUP('sales') })).toHaveAttribute(

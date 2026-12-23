@@ -40,7 +40,7 @@ export const numberEntry = pgEnum('number_entry', NUMBER_ENTRIES);
 const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
 
 /**
- * The global platform account, keyed by the verified phone (`M01-18`): one account whatever
+ * The global platform account, keyed by the verified phone: one account whatever
  * door it enters, never deleted. It carries no status — that is the membership's — and no
  * `tenant_id`. ARMED: RLS with one SELECT policy, the row visible to a session whose tenant
  * holds a membership on it, so the roster and every picker read names under RLS; every write
@@ -51,13 +51,13 @@ export const userAccount = pgTable('user_account', {
     .primaryKey()
     .$defaultFn(() => uuidv7()),
   phoneE164: text('phone_e164').notNull().unique(),
-  /** Null until the person types a name — at signup, or on the invited first run (`M01-14`). */
+  /** Null until the person types a name — at signup, or on the invited first run. */
   name: text('name'),
   interfaceLanguage: uiLanguage('interface_language').notNull(),
   unitPreference: measurementSystem('unit_preference').notNull(),
-  /** The studio helpers the person turned off (`T-M05-002`, part b): none, at first. */
+  /** The studio helpers the person turned off: none, at first. */
   studioHelpersOff: studioHelper('studio_helpers_off').array().notNull().default([]),
-  /** How the person sets a number: the slider first, at first (`T-M05-002`, *Values*). */
+  /** How the person sets a number: the slider first, at first (*Values*). */
   numberEntry: numberEntry('number_entry').notNull().default('slider'),
   createdAt: instant('created_at').notNull(),
 });
@@ -67,7 +67,7 @@ export const AUTH_IDENTITY_SUBJECT_KEY = 'auth_identity_provider_subject_pk';
 export const AUTH_IDENTITY_ACCOUNT_KEY = 'auth_identity_account_provider_unique';
 
 /**
- * A provider login linked to an account (`M01-02`): a convenience door onto the SAME
+ * A provider login linked to an account: a convenience door onto the SAME
  * phone-identity account. One login links one account (`AUTH_IDENTITY_SUBJECT_KEY`), and an
  * account holds at most one login per provider (`AUTH_IDENTITY_ACCOUNT_KEY`). A provider is a
  * value of `login_provider`, never a column. UNREACHABLE: the admin path alone reads and writes it,
@@ -91,7 +91,7 @@ export const authIdentity = pgTable(
 );
 
 /**
- * A single-use sign-in code keyed to a phone before any account exists (`M01-04`, `M01-05`).
+ * A single-use sign-in code keyed to a phone before any account exists.
  * The code is stored as a hash, never in clear. Caps, the lock and the cooldown are DERIVED
  * from these rows over rolling windows, on the phone, never on a user. UNREACHABLE: the admin
  * path alone reads and writes it.
@@ -109,7 +109,7 @@ export const otpChallenge = pgTable(
     failedVerifies: integer('failed_verifies').notNull(),
     verifiedAt: instant('verified_at'),
     invalidatedAt: instant('invalidated_at'),
-    /** A CONFIRMED hard delivery failure (`M01-03`); it releases the resend cooldown and nothing else. */
+    /** A CONFIRMED hard delivery failure; it releases the resend cooldown and nothing else. */
     deliveryFailedAt: instant('delivery_failed_at'),
   },
   (table) => [
@@ -119,7 +119,7 @@ export const otpChallenge = pgTable(
 );
 
 /**
- * A device session (`M01-07`): the refresh grant the API token is minted from. The cookie
+ * A device session: the refresh grant the API token is minted from. The cookie
  * carries a random secret; the row stores its hash. Web rolls 30 days; mobile idles 7 days on
  * foreground use. Revoked within one token life. UNREACHABLE: the admin path alone.
  */
@@ -134,7 +134,7 @@ export const session = pgTable(
       .references(() => userAccount.id),
     tokenHash: text('token_hash').notNull().unique(),
     platformKind: platformKind('platform_kind').notNull(),
-    /** The company this session acts under; null until signup or accept gives it one (`M01-10`). */
+    /** The company this session acts under; null until signup or accept gives it one. */
     activeTenantId: uuid('active_tenant_id').references(() => tenant.id),
     expiresAt: instant('expires_at').notNull(),
     /** Server-authoritative last FOREGROUND use; background work never writes it. */
@@ -149,8 +149,8 @@ export const session = pgTable(
 );
 
 /**
- * A person inside ONE company (`M01-18`, `F2-10`): the membership their roles stack on. The
- * signup owner membership is written here; the invite-accept membership by `T-M01-028`.
+ * A person inside ONE company: the membership their roles stack on. The
+ * signup owner membership is written here; the invite-accept membership when the invite is accepted.
  * `authorization_version` is bumped by every change to what the person may do, so a token is
  * compared, never trusted for its remaining life. Tenant-scoped, all four always.
  */
@@ -168,13 +168,13 @@ export const tenantMembership = pgTable(
       .references(() => userAccount.id),
     status: membershipStatus('status').notNull(),
     lastActiveAt: instant('last_active_at'),
-    /** The first-run coach marks dismissed so far, at most three (`M01-16`). */
+    /** The first-run coach marks dismissed so far, at most three. */
     coachMarksDismissed: smallint('coach_marks_dismissed').notNull(),
     authorizationVersion: integer('authorization_version').notNull(),
     createdAt: instant('created_at').notNull(),
     /**
      * Who last wrote this person's roles — the inviter at the join, the owner at a role change —
-     * written in the same transaction as the roles (`SCR-M01-10` ruling 15). Null for the founder.
+     * written in the same transaction as the roles. Null for the founder.
      */
     rolesSetByUserId: uuid('roles_set_by_user_id').references(() => userAccount.id),
   },
@@ -196,9 +196,9 @@ export const tenantMembership = pgTable(
 );
 
 /**
- * One preset stacked onto one membership (`F2-10`, `F2-11`): a person's grants OR across
+ * One preset stacked onto one membership: a person's grants OR across
  * their rows, and stacking is the only way to widen access. Rows are replaced only through the
- * guarded role-set transition, which judges `F2-19` inside the same transaction; migration 0003
+ * guarded role-set transition, which judges the lock-out guard rails inside the same transaction; migration 0003
  * grants that path INSERT and DELETE under the policy. Tenant-scoped, all four always.
  */
 export const membershipRole = pgTable(

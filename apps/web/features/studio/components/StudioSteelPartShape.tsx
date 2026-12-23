@@ -78,8 +78,8 @@ function OwnSize({
 }
 
 /**
- * Another shape for a part — the legs, a purlin, a brace, a rafter or a beam, the sheet named for it
- * (`T-M05-005`, `M08`): the eight shapes in their one order, the
+ * Another shape for a part — the legs, a purlin, a brace, a rafter or a beam, the sheet named for it:
+ * the eight shapes in their one order, the
  * shape's sizes from the market's pack with their weight a metre and the table they come from, and
  * *Your own size*. The model changes as a size is tapped, as far as the switch reaches; the sheet changes
  * the steel, so it has no ×: *Undo* takes a change back, *Done* closes.

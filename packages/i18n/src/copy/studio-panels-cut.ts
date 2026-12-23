@@ -7,7 +7,7 @@ import { panelOverBattery, panelOverBox } from './studio-wiring-faults';
 
 type T = Translator['t'];
 
-/** The question over panels that no longer fit, and the way back from another step (`T-M05-004`, S28). */
+/** The question over panels that no longer fit, and the way back from another step. */
 const CUT = {
   title: /*i18n*/ {
     id: '{count, plural, one {# panel no longer fits} other {# panels no longer fit}}',

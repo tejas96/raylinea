@@ -68,7 +68,7 @@ export interface BuilderCheckInput {
 }
 
 /**
- * The plan's count as the check prints it (`T-M06-028`): the refusal's own count where it carries
+ * The plan's count as the check prints it: the refusal's own count where it carries
  * one — every reader gets it — else the usage read's; a plan with no limit, or none read, prints none.
  */
 export function planCountsOf(
@@ -136,7 +136,7 @@ function rowsOf(t: T, input: BuilderCheckInput) {
 
 /**
  * Why Generate came back undone, said on the sheet; the checklist and the plan's limit say their
- * own. A refused value is named by its step, with the server's reason (`F8-36`).
+ * own. A refused value is named by its step, with the server's reason.
  */
 export function builderCheckFailureWords(
   t: T,
@@ -155,7 +155,7 @@ export function builderCheckFailureWords(
 
 const REFUSED_IN_STEP = /*i18n*/ { id: 'Not saved in {step}: {reason}' };
 
-/** When the plan's cycle starts again, and its count where the viewer may read it (`T-M06-028`). */
+/** When the plan's cycle starts again, and its count where the viewer may read it. */
 function planOf(input: BuilderCheckInput) {
   const { failure } = input.check;
   const blocked = failure?.kind === 'billing' ? failure.blocked : null;
@@ -170,9 +170,9 @@ function planOf(input: BuilderCheckInput) {
 }
 
 /**
- * The check before Generate, in words (`M06-22`, `M06-23`, `T-M06-022`, `T-M06-028`): how it
+ * The check before Generate, in words: how it
  * stands, every block and warning as a row with its step, the summary's lines, the note a version
- * from the second on must carry (`M06-42`), and why a Generate came back undone.
+ * from the second on must carry, and why a Generate came back undone.
  */
 export function proposalBuilderCheckSaid(t: T, input: BuilderCheckInput) {
   const { check, frame } = input;

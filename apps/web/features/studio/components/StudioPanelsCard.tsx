@@ -282,7 +282,7 @@ function usePageFocus(page: PanelCardView['page'] | 'lines') {
 }
 
 /**
- * Place panels like this? (`T-M05-004`, S1, S9 to S18): one finished layout on the roof, the other
+ * *Place panels like this?* — one finished layout on the roof, the other
  * ways as pictures of the same roof, how the roof holds them, how many, and one yes. Nothing is
  * placed or saved before it.
  */

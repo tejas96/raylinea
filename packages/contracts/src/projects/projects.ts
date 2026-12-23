@@ -29,7 +29,7 @@ export const handoverPreviewSchema = z.object({
 });
 export type HandoverPreview = z.infer<typeof handoverPreviewSchema>;
 
-/** The installer's job (`SCR-M08-05`): only what the work needs — never a price (`M08-43`). */
+/** The installer's job: only what the work needs — never a price. */
 export const projectJobSchema = z.object({
   id: uuidSchema,
   number: z.string(),
@@ -38,7 +38,7 @@ export const projectJobSchema = z.object({
   phoneE164: z.string(),
   stage: projectStageReadSchema,
   accessNote: z.string().nullable(),
-  /** The steps and their ticks; their photos are the project's own read (`M08-45`). */
+  /** The steps and their ticks; their photos are the project's own read. */
   steps: z.array(projectDetailSchema.shape.steps.element.omit({ files: true })),
 });
 export type ProjectJob = z.infer<typeof projectJobSchema>;
@@ -65,7 +65,7 @@ export const projectsContract = c.router({
     method: 'GET',
     path: '/projects/closed',
     query: closedProjectsQuerySchema,
-    summary: 'Handed-over or cancelled projects, newest first — never deleted (`M08-49`, `M08-53`)',
+    summary: 'Handed-over or cancelled projects, newest first — never deleted',
     responses: { 200: paginated(projectCardSchema), 401: unauthenticatedEnvelope },
   },
   people: {
@@ -85,7 +85,7 @@ export const projectsContract = c.router({
     method: 'GET',
     path: '/projects/:id',
     pathParams: projectParamsSchema,
-    summary: 'One project — every block on one screen (`M08-16`)',
+    summary: 'One project — every block on one screen',
     responses: { 200: projectDetailSchema, 401: unauthenticatedEnvelope, 404: projectNotFound },
   },
   versionInForcePreview: {
@@ -104,8 +104,7 @@ export const projectsContract = c.router({
     method: 'GET',
     path: '/projects/:id/crew-message',
     pathParams: projectParamsSchema,
-    summary:
-      'The evening-before installation message a person sends, in the customer’s language (`F5-68`)',
+    summary: 'The evening-before installation message a person sends, in the customer’s language',
     responses: { 200: shareableMessageSchema, 401: unauthenticatedEnvelope, 404: projectNotFound },
   },
   wonBasis: {

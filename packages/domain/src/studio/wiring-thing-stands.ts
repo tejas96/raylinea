@@ -11,7 +11,7 @@ import {
   standSizeOf,
 } from './wiring-stand-size';
 
-/** Each thing of a wiring as it stands now (`T-M05-006`): what it measures, and where. */
+/** Each thing of a wiring as it stands now: what it measures, and where. */
 
 /** What a thing of a wiring measures. */
 export function sizeOfThing(wiring: StudioWiring, thing: WiredThing): StandSize {

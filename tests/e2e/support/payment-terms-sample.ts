@@ -1,7 +1,7 @@
 import type { TrancheTemplateRead } from '@raylinea/domain';
 
 /**
- * The board's tenant and its terms (`SCR-M01-20` m20-a, m20-n8), as a company types them — never a
+ * The board's tenant and its terms, as a company types them — never a
  * word of the product's. Six in use, the default first, the two seeded ones untouched; two archived.
  */
 
@@ -91,7 +91,7 @@ export const ARCHIVED: TrancheTemplateRead[] = [
   ),
 ];
 
-/** The board's letterhead (SCR-M01-18's saved branding). */
+/** The board's letterhead. */
 export const LETTERHEAD = {
   facts: {
     companyName: 'Suryodaya Solar Pvt Ltd',
@@ -106,7 +106,7 @@ export const LETTERHEAD = {
   colour: '#0D7A4F',
 };
 
-/** The api's answer for the sample: ₹4,20,000, each share of it exact (`F4-04`). */
+/** The api's answer for the sample: ₹4,20,000, each share of it exact. */
 export function scheduleOf(percents: readonly string[]) {
   return {
     contract: '420000.00',

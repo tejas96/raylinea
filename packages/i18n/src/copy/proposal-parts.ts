@@ -4,7 +4,7 @@ import type { Translator } from '../runtime';
 import { catalogChemistryOption, catalogTechnology } from './catalog-settings';
 
 /**
- * What goes on the roof, in words (`M06-27`, `M06-29`): a category's name, how many, and what one
+ * What goes on the roof, in words: a category's name, how many, and what one
  * line prints — its own specification and warranty, never a fact the line does not hold. The
  * picker, the document and the customer's page read these, so a part reads the same on all three.
  */
@@ -60,7 +60,7 @@ function measured(
   return value === null ? null : t(unit, { [slot]: facts.numberText(value) });
 }
 
-/** What each category prints, in print order — each a fact of the line, none invented (`M06-29`). */
+/** What each category prints, in print order — each a fact of the line, none invented. */
 const PRINTED: {
   readonly [C in ComponentCategory]: (t: T, facts: ProposalPartsFacts, line: Line<C>) => Printed;
 } = {

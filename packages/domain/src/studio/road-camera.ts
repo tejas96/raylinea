@@ -4,7 +4,7 @@ import type { ModelPoint } from './roof-scene';
 import { LINE_UP_LIFT_MAX_M, LINE_UP_STEP_M, type SiteLineUp } from './site-data';
 
 /**
- * The road view's camera (`T-M05-002`, part i): where a street photo stands and looks, in the
+ * The road view's camera: where a street photo stands and looks, in the
  * design's own metres, so the design is drawn on the photo in place. Pure sums: the photo comes
  * from the map provider's viewer, which gives where it stands, its heading, its pitch and its zoom.
  */
@@ -135,7 +135,7 @@ export function roadScreenOf(camera: RoadCamera, point: ModelPoint): RoadScreenP
 const SKY_AHEAD_MIN = 0.1;
 
 /**
- * Where a way in the sky shows on the photo (`T-M05-002`, part i, board frame 11): a point so far
+ * Where a way in the sky shows on the photo (part i, board frame 11): a point so far
  * out that the lens's own place moves it not at all, so the sun and its path stand over every tree
  * and roof of the photo, as they do in the sky. `null` behind the lens or off its side.
  */

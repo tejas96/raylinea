@@ -2,7 +2,7 @@ import type { SteelFault, SteelFaultKind, SteelRowFault } from './steel-checked'
 import type { SteelSaidNote } from './steel-notes-said';
 
 /**
- * The checker's marks as one note of the Structure step's card (`T-M05-005`, `E25`): the worst one with
+ * The checker's marks as one note of the Structure step's card: the worst one with
  * its row, and how many more. A mark another note of the card says already is left to that note.
  */
 export interface SteelMarked {

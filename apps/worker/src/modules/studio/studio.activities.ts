@@ -14,7 +14,7 @@ import {
 } from '@raylinea/domain';
 
 /**
- * The CAD reader (`T-M05-002d`): a DWG read by LibreDWG built for WebAssembly, or a DXF saved in
+ * The CAD reader: a DWG read by LibreDWG built for WebAssembly, or a DXF saved in
  * binary read by domain's own DXF reader, turned into the plan's lines by domain's one converter
  * (`planLinesOf`), and PUT to the signed address the api handed out. LibreDWG is GPL: it runs on
  * our server alone and never ships to a device. Its DXF import is not used: it loses block names.

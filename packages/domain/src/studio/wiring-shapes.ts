@@ -5,7 +5,7 @@ import type { InverterModel } from './wiring';
 import type { SupplyRefusal } from './wiring-supply';
 
 /**
- * What the studio's kernel says of a wiring, as the screens read it (`T-M05-006`): shapes and one list of
+ * What the studio's kernel says of a wiring, as the screens read it: shapes and one list of
  * names, so the index holds them and no device takes the kernel in with them.
  */
 
@@ -88,7 +88,7 @@ export interface WallHours {
   readonly metres: readonly WallMetre[];
 }
 
-/** Where the 3D draws a thing of the wiring (`T-M05-006`), and how it stands there. */
+/** Where the 3D draws a thing of the wiring, and how it stands there. */
 export interface WiredPose {
   /** The middle of its case. */
   readonly middle: ModelPoint;

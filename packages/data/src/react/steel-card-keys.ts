@@ -8,7 +8,7 @@ import {
 import type { SteelLead } from './steel-change-view';
 
 /**
- * The names of the card's steels and each line's frame now (`T-M05-005`): what the card, its tiles, the
+ * The names of the card's steels and each line's frame now: what the card, its tiles, the
  * card's hook and the card that changes the steel all read, so each says it one way.
  */
 

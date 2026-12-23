@@ -1,7 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
- * The Proposal template's field refusals (`SCR-M01-19`). The page's other words are
- * `proposal-template.ts`'s; a phase is edited on the builder's own phase sheet (`T-M01-030`).
+ * The Proposal template's field refusals. The page's other words are
+ * `proposal-template.ts`'s; a phase is edited on the builder's own phase sheet.
  */
 import { PHASE_NAME_LIMIT, type TemplateRefusal } from '@raylinea/domain';
 import type { Translator } from '../runtime';

@@ -12,7 +12,7 @@ import {
 import { steelCopied } from './steel-follow';
 
 /**
- * The Panels step's changes to the design document (`T-M05-004`): each takes the document and gives
+ * The Panels step's changes to the design document: each takes the document and gives
  * the next, so one change is one Undo step. `null`: it would pass a limit, and the design is full.
  */
 

@@ -33,12 +33,12 @@ export const cancellationReason = pgEnum('cancellation_reason', CANCELLATION_REA
 const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
 
 /**
- * One tier on one cycle as the gateway sells it (`M12-12`): the mirror of one gateway plan object.
+ * One tier on one cycle as the gateway sells it: the mirror of one gateway plan object.
  * Our rows are the truth for entitlements and the gateway's for money. The publish command writes a
  * row when the latest one for its market × tier × cycle × currency collects a different amount, so
  * an unchanged price keeps its plan object across pack revisions; `pack_version` is the revision
- * that first sold it (`F1-11`). A row's amounts never change and no row is deleted — a sent price
- * stands (`M12-57`). Only `gateway_plan_ref` is ever rewritten, when the bound gateway does not hold
+ * that first sold it. A row's amounts never change and no row is deleted — a sent price
+ * stands. Only `gateway_plan_ref` is ever rewritten, when the bound gateway does not hold
  * that plan object (`plan-price.service.ts`): such a ref can open no page.
  *
  * Global: no company owns a price. `app_user` holds no grant; the admin path alone reads and writes.
@@ -54,9 +54,9 @@ export const planPrice = pgTable(
     tier: tier('tier').notNull(),
     cycle: billingCycle('cycle').notNull(),
     currencyCode: text('currency_code').notNull(),
-    /** The book's price, ex-tax (`BM-40`). */
+    /** The book's price, ex-tax. */
     listMinor: bigint('list_minor', { mode: 'number' }).notNull(),
-    /** What the gateway collects: the list price, plus the platform sale's tax once registered (`F1-29`). */
+    /** What the gateway collects: the list price, plus the platform sale's tax once registered. */
     collectedMinor: bigint('collected_minor', { mode: 'number' }).notNull(),
     gatewayPlanRef: text('gateway_plan_ref').notNull(),
     createdAt: instant('created_at').notNull(),
@@ -81,11 +81,11 @@ export const planPrice = pgTable(
 );
 
 /**
- * A company's subscription — the one lifecycle machine (`M12-04`). The edges and the timers are
+ * A company's subscription — the one lifecycle machine. The edges and the timers are
  * domain's (`commerce/lifecycle.ts`); this stores where the machine stands. The phase is never
  * stored: the clock settles it from these columns.
  *
- * Reactivation starts a NEW row (`M12-08`), so `expired` and `cancelled` are final for their row,
+ * Reactivation starts a NEW row, so `expired` and `cancelled` are final for their row,
  * and `halted` is left only by a charge made inside its grace (`commerce/charges.ts`). A company
  * holds at most one row in a live state — the partial unique key.
  *
@@ -102,15 +102,15 @@ export const subscription = pgTable(
       .notNull()
       .references(() => tenant.id),
     state: billingState('state').notNull(),
-    /** When the row entered its state — the day count of `past_due` runs from here (`M12-06`). */
+    /** When the row entered its state — the day count of `past_due` runs from here. */
     stateEnteredAt: instant('state_entered_at').notNull(),
-    /** Set on a row that began as a trial (`M12-52`); null on one that never trialled. */
+    /** Set on a row that began as a trial; null on one that never trialled. */
     trialEndsAt: instant('trial_ends_at'),
-    /** The end of the paid period, from conversion onward (`M12-05`, `M12-50`). */
+    /** The end of the paid period, from conversion onward. */
     paidPeriodEnd: instant('paid_period_end'),
     createdAt: instant('created_at').notNull(),
     /**
-     * What the company pays for, set by the charge that converted it (`M12-54`). All four are null
+     * What the company pays for, set by the charge that converted it. All four are null
      * on a trial that has not paid, and all four are set together after.
      */
     tier: tier('tier'),
@@ -118,23 +118,23 @@ export const subscription = pgTable(
     planPriceId: uuid('plan_price_id').references(() => planPrice.id),
     /** The gateway's subscription or payment link this row is collected on. */
     gatewayRef: text('gateway_ref'),
-    /** Why the Owner cancelled (`M12-50`): signal, never a gate — null when they skipped it. */
+    /** Why the Owner cancelled: signal, never a gate — null when they skipped it. */
     cancellationReason: cancellationReason('cancellation_reason'),
     /**
-     * How the plan is collected — a standing mandate or one payment link per period (`M12-11`):
+     * How the plan is collected — a standing mandate or one payment link per period:
      * set with the plan, so a renewal reads the rail of the plan it renews, never the first
      * checkout's. Null on a trial that has not paid.
      */
     collection: collectionKind('collection'),
     /**
      * When the gateway was asked to stop this row's mandate at its cycle's end because the plan
-     * changed (`M12-57`): its next period then renews through a fresh hosted page. Null while the
+     * changed: its next period then renews through a fresh hosted page. Null while the
      * mandate collects.
      */
     mandateEndingAt: instant('mandate_ending_at'),
   },
   (table) => [
-    /** `M12-04` — at most one live subscription per company. */
+    /** At most one live subscription per company. */
     uniqueIndex('subscription_one_live_per_tenant')
       .on(table.tenantId)
       .where(sql`${table.state} in ('trialing', 'active', 'past_due')`),
@@ -153,11 +153,11 @@ export const subscription = pgTable(
     index('subscription_reconcile_halted_idx')
       .on(table.stateEnteredAt)
       .where(sql`${table.gatewayRef} is not null and ${table.state} = 'halted'`),
-    /** The renewal sweep's queue: live rows whose paid period has ended (`M12-11`). */
+    /** The renewal sweep's queue: live rows whose paid period has ended. */
     index('subscription_renewal_due_idx')
       .on(table.paidPeriodEnd)
       .where(sql`${table.gatewayRef} is not null and ${table.state} = 'active'`),
-    /** The renewal sweep's read of rows whose mandate a plan change stopped (`M12-57`). */
+    /** The renewal sweep's read of rows whose mandate a plan change stopped. */
     index('subscription_mandate_ending_idx')
       .on(table.mandateEndingAt)
       .where(sql`${table.mandateEndingAt} is not null and ${table.state} = 'active'`),
@@ -177,7 +177,7 @@ export const subscription = pgTable(
 );
 
 /**
- * Every state a subscription entered, when and why (`M12-04`, §M12.2). Read it in `id` order —
+ * Every state a subscription entered, when and why. Read it in `id` order —
  * the order rows were written: `entered_at` is when the state took effect, so a halt undone by a
  * charge made inside its grace records an `entered_at` before the halt's. Append-only: no role under
  * `app_user` holds UPDATE, DELETE or TRUNCATE (`append-only-ledgers.ts`). Whether a transition was
@@ -209,7 +209,7 @@ export const subscriptionStateHistory = pgTable(
 );
 
 /**
- * Every charge the gateway collected (`M12-09`): the payment a successful charge writes, the
+ * Every charge the gateway collected: the payment a successful charge writes, the
  * entitlement truth. Append-only: no role under `app_user` holds UPDATE, DELETE or TRUNCATE
  * (`append-only-ledgers.ts`). Only successful charges are rows; a failure is a state move.
  *
@@ -230,7 +230,7 @@ export const subscriptionPayment = pgTable(
       .notNull()
       .references(() => subscription.id),
     gatewayChargeRef: text('gateway_charge_ref').notNull(),
-    /** Whole minor units of the company's one currency, stamped beside it (`F1-07`). */
+    /** Whole minor units of the company's one currency, stamped beside it. */
     amountMinor: bigint('amount_minor', { mode: 'number' }).notNull(),
     currencyCode: text('currency_code').notNull(),
     /** The end of the period this charge pays for. */
@@ -238,7 +238,7 @@ export const subscriptionPayment = pgTable(
     /** When the gateway collected it — the order charges are judged in. */
     occurredAt: instant('occurred_at').notNull(),
     recordedAt: instant('recorded_at').notNull(),
-    /** When the overage of the period it pays for was reckoned (`M12-35`); `null` until then. */
+    /** When the overage of the period it pays for was reckoned; `null` until then. */
     overageReckonedAt: instant('overage_reckoned_at'),
   },
   (table) => [
@@ -257,8 +257,8 @@ export const subscriptionPayment = pgTable(
 );
 
 /**
- * Every gateway message the api acted on, by the provider's own event id: the transport dedupe
- * (`forward-compat.md`, webhooks), so a message sent again does nothing and alerts nothing twice.
+ * Every gateway message the api acted on, by the provider's own event id: the transport
+ * dedupe, so a message sent again does nothing and alerts nothing twice.
  * A row is written only once its effect is done; the effects are idempotent on their own keys
  * besides, so a message acted on twice still moves nothing twice.
  *

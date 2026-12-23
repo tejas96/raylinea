@@ -27,7 +27,7 @@ function RowFace({ row }: { row: ForecastRow }) {
 }
 
 /**
- * The forecast (`M13-03`, `T-M13-007`): what the open proposals are expected to bring, with its
+ * The forecast: what the open proposals are expected to bring, with its
  * tier, the count behind it, one bar split by stage and a row per stage. Expected, never promised,
  * and never in a total with won — the card says so in words. An api built before proposals sends
  * no forecast, and the card is then the honest gap it was.

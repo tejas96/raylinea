@@ -10,13 +10,13 @@ import {
 import { LEAD_STAGES, type LeadStage, type TransitionCause } from './vocabulary';
 
 /**
- * The funnel (`M02-41`): stage is moved by the work that happens to a lead, forward only, and never
+ * The funnel: stage is moved by the work that happens to a lead, forward only, and never
  * by a parking or terminal state (`lifecycle-parking.ts`, `lifecycle-close.ts`). A closed lead's
- * stage is where it closed — the win/loss lists read it (`M13`) — so no work moves it until a reopen.
+ * stage is where it closed — the win/loss lists read it — so no work moves it until a reopen.
  */
 
 /**
- * Any activity on a dormant lead returns it to its stage (`M02-52`); an active, parked or closed
+ * Any activity on a dormant lead returns it to its stage; an active, parked or closed
  * lead is left as it is.
  */
 function returnedFromDormant(lead: LeadLifecycle): readonly LeadTransition[] {
@@ -48,7 +48,7 @@ export function activityRecorded(lead: LeadLifecycle): LeadActResult {
 /**
  * A forward move along the funnel to `to`, skipping stages between where the work does. Refused on
  * a closed lead, and at `to` or past it — the funnel never runs backwards. A parked lead keeps its
- * state, since stage and state are orthogonal (`M02-41`); a dormant one returns, as any work does.
+ * state, since stage and state are orthogonal; a dormant one returns, as any work does.
  */
 export function advanceStage(
   lead: LeadLifecycle,
@@ -65,8 +65,8 @@ export function advanceStage(
 }
 
 /**
- * Who owns the lead (`M02-30`): a fact apart from its stage and state, so assigning moves neither.
- * A lead waits unassigned at stage `new` (`M02-50`), so assigning it is the lead entering Assigned
+ * Who owns the lead: a fact apart from its stage and state, so assigning moves neither.
+ * A lead waits unassigned at stage `new`, so assigning it is the lead entering Assigned
  * at `new`; a reassignment — a rep on leave — keeps the stage the work reached. A closed lead takes
  * no owner until a reopen: junk and closed leads are in no one's queue.
  */
@@ -87,7 +87,7 @@ export function callAnswered(lead: LeadLifecycle): LeadActResult {
 }
 
 /**
- * *Mark qualified* on the qualify card: the six answers inform and a person decides (`M02-45`).
+ * *Mark qualified* on the qualify card: the six answers inform and a person decides.
  * From `new` or `contacted` only; a lead already qualified or further on is refused.
  */
 export function markQualified(lead: LeadLifecycle): LeadActResult {
@@ -95,7 +95,7 @@ export function markQualified(lead: LeadLifecycle): LeadActResult {
 }
 
 /**
- * A site visit booked (`M02-46`): a lead before `survey` moves to it; one at `survey` or past it — a
+ * A site visit booked: a lead before `survey` moves to it; one at `survey` or past it — a
  * second visit — keeps its stage. Refused on a closed lead, which takes no visit until a reopen.
  */
 export function visitBooked(lead: LeadLifecycle): LeadActResult {
@@ -105,12 +105,12 @@ export function visitBooked(lead: LeadLifecycle): LeadActResult {
 }
 
 /**
- * *Mark won* (`M07-62`): the deal is won and its project starts in the same act (`M08-02`), from any
+ * *Mark won*: the deal is won and its project starts in the same act, from any
  * open stage before it. Refused on a closed lead and on one already won — a won deal is a project,
- * and there is never a second one. Winning ends a snooze, as it ends dormancy (`T-M06-025`).
+ * and there is never a second one. Winning ends a snooze, as it ends dormancy.
  */
 export function markWon(lead: LeadLifecycle): LeadActResult {
-  // A won deal is never parked: a snooze would have the daily sweep wake a won lead (`M02-51`).
+  // A won deal is never parked: a snooze would have the daily sweep wake a won lead.
   const unparked = lead.state === 'snoozed' ? { ...lead, state: null, wakeOn: null } : lead;
   const won = advanceStage(unparked, 'won');
   if (won.kind === 'refused' || unparked === lead) return won;

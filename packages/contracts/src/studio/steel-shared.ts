@@ -38,7 +38,7 @@ import { z } from 'zod';
 import { setMetres, storedName, valueSource } from './roof';
 
 /**
- * The values a design's steel shares on the wire (`T-M05-005`): numbers within domain's ranges, the
+ * The values a design's steel shares on the wire: numbers within domain's ranges, the
  * ids, and the section, bolt, foot and maker's table that frames and a hand's changes both hold. A
  * key this release does not know is kept and sent back (`.passthrough()`); the shared values stay
  * strict. Each domain type's keys are named by its schema, checked as the code compiles.

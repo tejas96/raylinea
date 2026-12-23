@@ -40,7 +40,7 @@ function ratesRead<Wire extends { readonly rates: readonly PriceBookRateWire[] }
   return { ...rest, ...priceBookRatesSplit(rates) };
 }
 
-/** The rate card in force (`M01-48`): the newest version, or the platform default before the first. */
+/** The rate card in force: the newest version, or the platform default before the first. */
 export function usePriceBook() {
   const repositories = useRepositories();
   const tenantId = useTenantId();
@@ -96,7 +96,7 @@ export function usePublishPriceBookVersion(
 }
 
 /**
- * Browsing the versions (`SCR-M01-15` d-versions, s-versions): whether the browser is open, the
+ * Browsing the versions: whether the browser is open, the
  * list, and one opened read-only; closing forgets which.
  */
 export function usePriceBookBrowse() {

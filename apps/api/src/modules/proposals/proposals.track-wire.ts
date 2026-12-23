@@ -16,7 +16,7 @@ import type { VersionRow } from './proposals.track.repository';
 
 /*
  * A proposal's standing, its versions and what its link saw, as the track screen and the lists read
- * them (`M06-42`, `M06-54`, `F8-13`): one mapping from the stored facts, so no two surfaces word a
+ * them: one mapping from the stored facts, so no two surfaces word a
  * proposal's state differently.
  */
 
@@ -32,7 +32,7 @@ export function standingOf(facts: Pick<ProposalFacts, 'proposal' | 'project'>) {
   });
 }
 
-/** Whether the newest version's figures are still current (`F8-13`): its own stored pins against now. */
+/** Whether the newest version's figures are still current: its own stored pins against now. */
 export function latestFreshness(
   latest: Pick<VersionRow, 'pins'> | undefined,
   pack: MarketPack,
@@ -41,11 +41,11 @@ export function latestFreshness(
   const now: CurrentInputs = { engines: PROPOSAL_ENGINES, recomputeInFlight: false };
   const samePack = latest.pins.marketPack?.version === pack.version;
   // A pack revision since Generate is a moved input: the pinned pack is not fetched to compare key
-  // by key, so the version reads unchecked and is generated again rather than trusted (`F8-14`).
+  // by key, so the version reads unchecked and is generated again rather than trusted.
   return freshnessOf(samePack ? { engines: latest.pins.engines } : latest.pins, now);
 }
 
-/** Why the newest version may not be shared yet (`F8-17`, `F8-18`), or `null`: a shared version is a record. */
+/** Why the newest version may not be shared yet, or `null`: a shared version is a record. */
 export function shareBlockOf(facts: ProposalFacts, pack: MarketPack): string | null {
   const [latest] = facts.versions;
   if (latest === undefined || latest.version === facts.proposal.sharedVersion) return null;

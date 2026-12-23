@@ -4,8 +4,8 @@ import { type JoinSteer, signupView } from '../../src/auth/signup-view';
 
 /**
  * Which panel the company-signup door shows. Two orderings matter: a number that already has a
- * company is asked about BEFORE anything of that account loads (`M01-08`), and a settled person
- * without a company belongs on the company step rather than inside (`M01-10`).
+ * company is asked about BEFORE anything of that account loads, and a settled person
+ * without a company belongs on the company step rather than inside.
  */
 const withoutCompany: SessionUser = {
   id: 'u1',
@@ -64,7 +64,7 @@ describe('signupView', () => {
   });
 
   /**
-   * The join steer (`M01-09`) only ever replaces the company step: a known number, a company
+   * The join steer only ever replaces the company step: a known number, a company
    * already made and the steps before the code verifies all outrank it.
    */
   const companyless = signup({ status: 'authenticated', user: withoutCompany });

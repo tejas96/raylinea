@@ -34,10 +34,10 @@ import { ProjectsPaymentsRepository } from './projects.payments.repository';
 import { ProjectsPaymentsReadRepository } from './projects.payments-read.repository';
 
 /**
- * A project's money (`M11`): the payments screen, Money due, the reference check and the four
+ * A project's money: the payments screen, Money due, the reference check and the four
  * acts. The customer pays
  * the company straight and a person records it (owner ruling 2026-11-11). Every figure is worked
- * out here, on the server (`F4-04`).
+ * out here, on the server.
  */
 @Injectable()
 export class ProjectsPaymentsService {
@@ -91,7 +91,7 @@ export class ProjectsPaymentsService {
     return moneyDueOf(owing, pack, timezone, today, page, canRemind);
   }
 
-  /** Whether a typed reference is already on a receipt that stands (`M11-38`). */
+  /** Whether a typed reference is already on a receipt that stands. */
   async referenceCheck(reader: ProjectReader, reference: string): Promise<ReferenceCheck> {
     return { receiptNumber: await this.reads.receiptWithReference(reader.tenantId, reference) };
   }

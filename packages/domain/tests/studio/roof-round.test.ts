@@ -14,7 +14,7 @@ import { roofStepAfter } from '../../src/studio/roof-step';
 import { roofNumberSet } from '../../src/studio/roof-values-set';
 import { designOf, FACTS, p, roofOf } from './roof-meet-support';
 
-/** A round side (`T-M05-002`, the pencil plan's 4.4): offered, made, shown, bent, made straight. */
+/** A round side (the pencil plan's 4.4): offered, made, shown, bent, made straight. */
 
 const arc = (
   centre: GroundPoint,

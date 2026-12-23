@@ -171,7 +171,7 @@ function whoLine(
   return t(named, { name: version.generatedBy.name, when });
 }
 
-/** `ProposalVersions`' words (`SCR-M06-16`). */
+/** `ProposalVersions`' words. */
 export function proposalVersionsWords(t: T, formats: ProposalVersionsFormats) {
   return {
     changedTitle: (version: number) =>

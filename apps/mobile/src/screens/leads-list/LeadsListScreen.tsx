@@ -8,7 +8,7 @@ import { LeadsListBody } from './components/LeadsListBody';
 import { useLeadsListMoves } from './hooks/use-leads-list-moves';
 
 /**
- * The Leads list on the phone (`SCR-M02-03`, the 375 frames): a rep between calls, often outdoors
+ * The Leads list on the phone (the 375 frames): a rep between calls, often outdoors
  * on a slow network, finds one lead fast and sees where each deal stands; the owner pulls up the
  * quiet ones. What is read, filtered and counted is `useLeadsListScreen`'s, the web's too.
  */

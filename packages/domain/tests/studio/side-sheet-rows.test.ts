@@ -9,7 +9,7 @@ import { box, designOf, FACTS, roofOf, TERRACE } from './roof-meet-support';
 import { LEAN, shaped, sideOf } from './roof-sheet-support';
 
 /**
- * A side's sheet (`T-M05-002`, part e, board 6.3), and a number as its box takes it: which way the
+ * A side's sheet, and a number as its box takes it: which way the
  * side looks, its parapet and why, its own numbers, and what it is to the roof's shape.
  */
 describe('a side’s sheet', () => {

@@ -72,7 +72,7 @@ function SizeRow({
 }
 
 /**
- * Type the size (`T-M05-002`, part c): a rectangle's length and width, sliders first, in the
+ * Type the size: a rectangle's length and width, sliders first, in the
  * length box's place. The keyboard switch turns them into boxes — on a desktop in metres one box
  * takes both, `13.2x8.6`. Place roof is the foot's pill; on a phone with the boxes open the
  * keyboard covers the foot, so it sits here instead, never in both places. × or Esc places nothing.

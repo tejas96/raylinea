@@ -8,7 +8,7 @@ import { tenant } from './tenant';
 const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
 
 /**
- * A file on a lead (`M02-32`): a customer's bill, a roof photo, named by who added it. The project
+ * A file on a lead: a customer's bill, a roof photo, named by who added it. The project
  * won from the lead shows them too (ruling 2026-11-10).
  *
  * Tenant-scoped, all four always: SELECT and INSERT for `app_user`.

@@ -39,7 +39,7 @@ function SortGlyph({ dir, active }: { dir: DataTableSort['dir'] | null; active: 
  * **How the header announces its sort.** RN has no `aria-sort`, so the fact the web half puts on
  * the `<th>` (`DataTableHead.tsx:28-31`) rides in the button's own accessible name: which column
  * is sorted, and which way. Left to the glyph it would be direction by path and opacity — state by
- * shape and colour alone, which is `F7-12`.
+ * shape and colour alone, which is not allowed.
  */
 function sortedName(label: string, state: ColumnSortState, words: DataTableWords) {
   if (!state.active) return words.notSorted(label);

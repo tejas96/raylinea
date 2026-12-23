@@ -1,6 +1,6 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
- * What a split that must total exactly the whole says (`M01-54`, `SCR-M01-20`): the meter's
+ * What a split that must total exactly the whole says: the meter's
  * remainder line, and the reason *Save terms* is refused. Both read the ONE verdict
  * (`allocationVerdict`), so the meter and the save can never say different things.
  */

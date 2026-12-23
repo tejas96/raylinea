@@ -1,7 +1,7 @@
-/* A settings page beside the settings list (`SCR-SHELL-01`, *More: the settings list*). Below the
+/* A settings page beside the settings list (*More: the settings list*). Below the
    shell's desktop width the list is not drawn and the page keeps its own padding. With the
-   notification centre open the list steps aside too, and the page takes the shell's own clearance
-   (`SCR-SHELL-03` d-default): list, page and panel side by side leave the page no room at 1536. */
+   notification centre open the list steps aside too, and the page takes the shell's own clearance:
+   list, page and panel side by side leave the page no room at 1536. */
 .hg-settings-page-side {
   display: none;
 }

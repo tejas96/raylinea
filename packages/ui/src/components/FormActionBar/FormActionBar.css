@@ -1,4 +1,4 @@
-/* FormActionBar — the act bar a settings form raises with a change (SCR-M01-18 s18-m, s18-r).
+/* FormActionBar — the act bar a settings form raises with a change.
    One order at both placements: the consequence, then Save, then Discard. On the phone it is a pane
    of glass that rises into place once when a change is held; it leaves at once. */
 
@@ -10,7 +10,7 @@
 }
 
 /* The phone: a band pinned to the bottom of its scroller, in the place of the bottom nav, painted
-   under the device's own bottom inset so its acts stand clear of the home indicator (F7-50). */
+   under the device's own bottom inset so its acts stand clear of the home indicator. */
 .hg-form-action-bar[data-placement="sticky"] {
   position: sticky;
   bottom: 0;
@@ -52,7 +52,7 @@
   gap: var(--sp-3);
 }
 
-/* The consequence centred over the acts it qualifies (SCR-M01-18, G1). */
+/* The consequence centred over the acts it qualifies. */
 .hg-form-action-bar[data-align="center"] {
   align-items: center;
 }

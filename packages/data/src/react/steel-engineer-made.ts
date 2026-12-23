@@ -3,7 +3,7 @@ import { type SteelAnswer, spotCodeOf } from '@raylinea/domain/studio-kernel';
 import { rowNameOf } from './steel-rows-of';
 
 /**
- * What the engineer's list reads off the made steel (`T-M05-005`): the legs on caps cast on column stubs,
+ * What the engineer's list reads off the made steel: the legs on caps cast on column stubs,
  * and the legs' cleat plates with the bolts of one joint.
  */
 

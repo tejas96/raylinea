@@ -1,6 +1,6 @@
 import type { RoofName } from '@raylinea/domain';
 
-/** Every row of the design in one list, by roof (`T-M05-004`, S30, G17), each with its sun. */
+/** Every row of the design in one list, by roof, each with its sun. */
 
 export interface RowListed {
   readonly id: string;

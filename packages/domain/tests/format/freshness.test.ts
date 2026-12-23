@@ -11,8 +11,8 @@ import { envelopeOf, type PackEnvelope } from '../../src/market/envelope';
 import { IN_PACK } from '../../src/market/pack';
 
 /**
- * `F8-13` and `F8-14` — an output records what it was computed from, and whether it is current is
- * decided by comparing that record with what is current now, never by a flag. `F8-17` — a
+ * An output records what it was computed from, and whether it is current is
+ * decided by comparing that record with what is current now, never by a flag. A
  * recompute in flight holds the output provisional and blocks issue for the whole window.
  */
 
@@ -46,7 +46,7 @@ const NOW: CurrentInputs = {
   recomputeInFlight: false,
 };
 
-describe('freshnessOf — staleness is a comparison (F8-13)', () => {
+describe('freshnessOf — staleness is a comparison', () => {
   it('an output whose pins all match is current', () => {
     expect(freshnessOf(PINS, NOW).kind).toBe('current');
   });
@@ -57,13 +57,13 @@ describe('freshnessOf — staleness is a comparison (F8-13)', () => {
     { input: 'tenantPriceBook', now: { ...NOW, tenantPriceBook: 4 } },
     { input: 'marketPack', now: { ...NOW, currentPack: revisedAt('tax', { scheme: 'VAT' }) } },
     { input: 'engines', now: { ...NOW, engines: { shading: '2.2.0', bom: '1.4.0' } } },
-  ] as const)('each pinned input stales the output on its own (F8-14)', ({ input, now }) => {
+  ] as const)('each pinned input stales the output on its own', ({ input, now }) => {
     const freshness = freshnessOf(PINS, now);
     expect(freshness.kind).toBe('stale');
     expect(freshness.kind === 'stale' && freshness.moved).toEqual([input]);
   });
 
-  it('a pack revision to a key the output never read leaves it current (F8-13)', () => {
+  it('a pack revision to a key the output never read leaves it current', () => {
     const repriced = revisedAt('priceBook', { priceProtectionMonths: 36 });
     expect(freshnessOf(PINS, { ...NOW, currentPack: repriced }).kind).toBe('current');
   });
@@ -114,8 +114,8 @@ describe('freshnessOf — staleness is a comparison (F8-13)', () => {
   });
 });
 
-describe('a comparison that could not be made is never current (F8-13, F8-14)', () => {
-  it('a comparison against the wrong pack is unchecked (F8-13)', () => {
+describe('a comparison that could not be made is never current', () => {
+  it('a comparison against the wrong pack is unchecked', () => {
     const laterEnvelope = { ...NOW, pinnedPack: revisedAt('tax', { scheme: 'VAT' }) };
     expect(freshnessOf(PINS, laterEnvelope).kind).toBe('unchecked');
     const otherMarket = { ...NOW, currentPack: { ...REVISION_1, market: 'KE' } };
@@ -134,7 +134,7 @@ describe('a comparison that could not be made is never current (F8-13, F8-14)', 
     { pins: { design: null, catalogRelease: null, tenantPriceBook: null, engines: null } },
     { pins: { design: '', marketPack: null } },
   ] as const)(
-    'an output that pinned nothing, or was not compared, is never current (F8-14)',
+    'an output that pinned nothing, or was not compared, is never current',
     ({ pins }) => {
       expect(freshnessOf(pins, NOW).kind).toBe('unchecked');
     },
@@ -148,7 +148,7 @@ describe('a comparison that could not be made is never current (F8-13, F8-14)', 
     { absent: 'currentPack' },
     { absent: 'engines' },
   ] as const)(
-    'an output that pinned nothing, or was not compared, is never current (F8-14)',
+    'an output that pinned nothing, or was not compared, is never current',
     ({ absent }) => {
       const { [absent]: _dropped, ...now } = NOW;
       expect(freshnessOf(PINS, now).kind).toBe('unchecked');
@@ -162,7 +162,7 @@ describe('a comparison that could not be made is never current (F8-13, F8-14)', 
     { stored: { pinnedPack: null } },
     { stored: { engines: null } },
   ] as const)(
-    'an output that pinned nothing, or was not compared, is never current (F8-14)',
+    'an output that pinned nothing, or was not compared, is never current',
     ({ stored }) => {
       expect(freshnessOf(PINS, { ...NOW, ...stored }).kind).toBe('unchecked');
     },
@@ -184,15 +184,15 @@ describe('a comparison that could not be made is never current (F8-13, F8-14)', 
   });
 });
 
-describe('a recompute in flight (F8-17)', () => {
-  it('a recompute in flight is recomputing however the pins compare (F8-17)', () => {
+describe('a recompute in flight', () => {
+  it('a recompute in flight is recomputing however the pins compare', () => {
     expect(freshnessOf(PINS, { ...NOW, recomputeInFlight: true }).kind).toBe('recomputing');
     const moved = { ...NOW, tenantPriceBook: 4, recomputeInFlight: true };
     expect(freshnessOf(PINS, moved).kind).toBe('recomputing');
     expect(freshnessOf({}, { recomputeInFlight: true }).kind).toBe('recomputing');
   });
 
-  it('issue is blocked unless the output is current (F8-17)', () => {
+  it('issue is blocked unless the output is current', () => {
     expect(issueBlockedBy(freshnessOf(PINS, NOW))).toBeNull();
     expect(issueBlockedBy(freshnessOf(PINS, { ...NOW, tenantPriceBook: 4 }))).toBe('stale');
     expect(issueBlockedBy(freshnessOf(PINS, { ...NOW, recomputeInFlight: true }))).toBe(
@@ -202,7 +202,7 @@ describe('a recompute in flight (F8-17)', () => {
   });
 });
 
-describe('only the comparison can say current (F8-13)', () => {
+describe('only the comparison can say current', () => {
   it('only the comparison can say current', () => {
     // @ts-expect-error — a literal is not a `Freshness`: nothing but `freshnessOf` mints `current`.
     const forged: Freshness = { kind: 'current' };

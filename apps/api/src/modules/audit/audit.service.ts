@@ -3,7 +3,7 @@ import type { AuditLogEntry, Paginated, PaginationQuery } from '@raylinea/contra
 import { AuditRepository } from './audit.repository';
 
 /**
- * The tenant's own log, read back (`F2-23`). Their data: it answers in every billing state, and
+ * The tenant's own log, read back. Their data: it answers in every billing state, and
  * it answers with this tenant's entries and no other tenant's.
  */
 @Injectable()

@@ -7,7 +7,7 @@ import { STEEL_ROW_NUMBER } from './studio-steel-sizes';
 type T = Translator['t'];
 
 /**
- * The changes by hand to rows, joints and feet (`T-M05-005`): a row's sheet, a joint's bolts, a leg's
+ * The changes by hand to rows, joints and feet: a row's sheet, a joint's bolts, a leg's
  * feet and the slab, All steel, the floor's fall and a slab joint (`studio-steel-row-acts.ts`: a
  * part's own acts). Section and bolt names (C 70 × 40 × 15 × 2.0, M12 × 30), mm, kg, Nm and MNRE are
  * never translated; never a word that says strong, safe, enough or passed.

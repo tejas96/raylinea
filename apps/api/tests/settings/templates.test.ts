@@ -25,7 +25,7 @@ import { bearerFor, bootHttp, type Http } from '../support/http';
 import { entriesOf, publishIndiaPack, settingsServicesOf } from './support';
 
 /**
- * The Proposal template page's two records against REAL state (`M01-51`, `M01-52`, `SCR-M01-19`):
+ * The Proposal template page's two records against REAL state:
  * each read names who saved it last, `null` until a first save; a save equal to what is stored
  * keeps who and when; and only the owner's grant may write either.
  */

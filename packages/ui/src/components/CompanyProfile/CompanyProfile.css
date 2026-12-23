@@ -1,4 +1,4 @@
-/* The company profile (`SCR-M01-05`). In setup it is inside the door's frame: at 375 the frame
+/* The company profile. In setup it is inside the door's frame: at 375 the frame
    owns the page, the bloom, the wordmark and the held act, and these rules place what this screen
    adds; from the door's breakpoint they re-place the frame's slots beside a letterhead. In settings
    it is the shell's page (the last rules). Every value is a token var() but the drawing's own

@@ -31,7 +31,7 @@ import { TEAM, TEAM_EMPTY_CHIP, TEAM_STATUS_WORD } from './team';
 
 /**
  * The words one surface shows together. Every member of every vocabulary in a group must read as
- * its own word, in every language (`F3-12`) — a tier word equal to a standing word would print one
+ * its own word, in every language — a tier word equal to a standing word would print one
  * word twice with two meanings on the same label.
  */
 export interface ClosedVocabularyGroup {

@@ -1,7 +1,7 @@
 /**
- * Win rate on CLOSED deals only (`M13-27`): won ÷ (won + lost). Below the floor the number would be
- * a story, not a rate, so the tile says there are too few yet and shows the counts (`M13-18`'s
- * small-sample honesty). A rate is basis points, rounded half up — never money.
+ * Win rate on CLOSED deals only: won ÷ (won + lost). Below the floor the number would be
+ * a story, not a rate, so the tile says there are too few yet and shows the counts.
+ * A rate is basis points, rounded half up — never money.
  */
 export const WIN_RATE_MIN_CLOSED = 5;
 
@@ -20,5 +20,5 @@ export function winRateOf(won: number, lost: number): WinRate {
   return { kind: 'rate', won, lost, basisPoints: Math.round((won * 10_000) / closed) };
 }
 
-/** The look-back the rate reads (`M13-23`): the last 90 days on the tenant's clock. */
+/** The look-back the rate reads: the last 90 days on the tenant's clock. */
 export const WIN_RATE_WINDOW_DAYS = 90;

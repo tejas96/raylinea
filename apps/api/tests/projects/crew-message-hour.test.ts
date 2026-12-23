@@ -13,7 +13,7 @@ import {
 } from './support';
 
 /*
- * The evening-before crew message turns due on the company's clock (`T-F5-002`, `F5-68`): at the
+ * The evening-before crew message turns due on the company's clock: at the
  * pack's send hour the day before the installation, in the company's own zone, and not a minute
  * sooner. The day is set in the past so the faked clock only ever runs behind the signed-in token.
  */

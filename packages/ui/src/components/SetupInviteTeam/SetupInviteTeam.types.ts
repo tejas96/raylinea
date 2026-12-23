@@ -39,8 +39,8 @@ export interface SetupInviteTeamWords extends InviteFormWords {
 }
 
 /**
- * The invite step of setup (`SCR-M01-07` m-default, d-default and the refusals, `M01-12`): the
- * one invite form in the onboarding frame, with *Skip for now* beside *Send invite*. A number
+ * The invite step of setup, with its refusals: the one
+ * invite form in the onboarding frame, with *Skip for now* beside *Send invite*. A number
  * already on Team swaps the send for *Use a different number*; at the cap only *Continue setup*
  * is left. The banner's *Open Team* leaves the step for Team.
  */

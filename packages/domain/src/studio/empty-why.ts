@@ -3,7 +3,7 @@ import type { GroundShape, RoofTakesNone, RowDraft } from './panel-layout';
 import type { StoodThing } from './wiring-things';
 
 /**
- * Why one place on a roof is empty (`T-M05-004`, S6 to S8), as plain values: what keeps panels off it,
+ * Why one place on a roof is empty, as plain values: what keeps panels off it,
  * and the ground it takes. What a button can change there is worked out beside it.
  */
 export type EmptyReason =

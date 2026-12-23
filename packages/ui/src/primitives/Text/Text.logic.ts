@@ -10,7 +10,7 @@ import { Children, isValidElement, type ReactNode } from 'react';
 import type { TextVariant } from './Text.types';
 
 /**
- * The type scale's script half, shared by both halves of `Text` (`F3-09`, `F3-13`, `F3-17`).
+ * The type scale's script half, shared by both halves of `Text`.
  *
  * A browser resolves a font stack per character; React Native gives one family to a whole
  * `Text`. Both halves resolve from the ONE answer here, so a mixed line is broken into the same
@@ -72,7 +72,7 @@ export interface DrawnAt {
 /**
  * The role's line box, raised to fit the tallest face this text is drawn in.
  *
- * `F3-17` — the scale keeps its sizes, and a script whose marks sit above and below the baseline
+ * The scale keeps its sizes, and a script whose marks sit above and below the baseline
  * takes the room its face asks for. `undefined` means the scale already fits: the brand face
  * imposes no floor, so a Latin line is drawn exactly as it was before and neither half sets
  * anything. Only a line the scale would clip is raised.
@@ -90,14 +90,14 @@ export function lineHeightFor(
 /**
  * The least line box this text's tallest face needs at the variant's size, in px; 0 for Latin. A
  * caller that draws a tighter line than the role's own takes the larger of the two, so a Hindi or
- * Marathi mark is never clipped (`F3-17`).
+ * Marathi mark is never clipped.
  */
 export function scriptFloorFor(
   variant: TextVariant,
   children: ReactNode,
   fontSize: number = roleOf(variant).fontSize,
 ): number {
-  /* Mono sets the never-translated set (`F3-08`) — figures, identifiers and units, Latin in
+  /* Mono sets the never-translated set — figures, identifiers and units, Latin in
      every language — in a family the stack does not name, so no script floor reaches it. */
   const floorEm = isMono(variant)
     ? 0

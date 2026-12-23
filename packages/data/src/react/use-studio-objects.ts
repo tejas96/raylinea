@@ -26,7 +26,7 @@ import type { StepsInHand } from './use-step-in-hand';
 const NO_ROOFS: readonly Roof[] = [];
 
 /**
- * The Objects step as the studio holds it (`T-M05-003`): the finder over the site data the design
+ * The Objects step as the studio holds it: the finder over the site data the design
  * already has, and the step's view and acts. It is in hand only once a roof is closed.
  */
 export function useStudioObjects(input: {

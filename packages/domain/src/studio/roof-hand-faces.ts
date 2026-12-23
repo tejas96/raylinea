@@ -15,7 +15,7 @@ import {
 import { ringTargets, type SnapTargets } from './roof-snap';
 
 /**
- * The faces a person draws on a roof of any shape (`T-M05-002`, part e, E082, board 5.10), as far
+ * The faces a person draws on a roof of any shape, as far
  * as the outline alone decides them: whether they still sit on it, whether they cover it, where a
  * new face may not go, and what its corners pull to. What a closed face starts with — its slope and
  * its low side — is the kernel's (`roof-hand-face-set.ts`).

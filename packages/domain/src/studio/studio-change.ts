@@ -3,7 +3,7 @@ import { placesShownOf } from './picture-places';
 
 /**
  * What one change to a design did, as a person would name it — so Undo and Redo say what they
- * took back or made again (`T-M05-002`, part b). `other`: nothing a person sees changed.
+ * took back or made again. `other`: nothing a person sees changed.
  */
 export const STUDIO_CHANGES = [
   'roof_added',

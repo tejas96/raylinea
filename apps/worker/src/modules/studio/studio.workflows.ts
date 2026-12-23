@@ -16,7 +16,7 @@ import { ActivityFailure, proxyActivities } from '@temporalio/workflow';
 /**
  * DETERMINISTIC CODE — replayed from history (`platform.workflows.ts` says what that forbids).
  *
- * A design's CAD plan read on our server (`T-M05-002d`). Where the plan is and where its lines go,
+ * A design's CAD plan read on our server. Where the plan is and where its lines go,
  * and the keep, run in the api, typed against the contract type-only; the read runs here, on the
  * CAD reader's own queue.
  */
@@ -93,7 +93,7 @@ const { loadCoastline } = proxyActivities<SiteWeatherLoadActivities>({
 });
 
 /**
- * The weather's storm table loaded (`T-M05-005`): every basin since 1980, started by the api while
+ * The weather's storm table loaded: every basin since 1980, started by the api while
  * the table does not hold that history. The exported names ARE the workflow types;
  * `studio.public.ts` asserts them.
  */

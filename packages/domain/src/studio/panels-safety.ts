@@ -11,7 +11,7 @@ import { panelsOf } from './panels-edit';
 import { cornerAfter, pointInside } from './roof-shape';
 
 /**
- * Safety and free space (`T-M05-004`, S35): the way's least width, rails, lifelines, lightning rods and
+ * Safety and free space: the way's least width, rails, lifelines, lightning rods and
  * the areas a person keeps free. Each takes the design and gives the next, one Undo step; `null` past
  * the most a design holds.
  */
@@ -105,7 +105,7 @@ function rodOnRoof(document: StudioDocument, id: string) {
 }
 
 /**
- * A rod on its own foot at another place on its roof (`T-M05-005`, `E24`): the Structure step shows and
+ * A rod on its own foot at another place on its roof: the Structure step shows and
  * moves it. The same document where it is gone, or where the place lies off its roof's corners.
  */
 export function rodMovedTo(document: StudioDocument, id: string, at: GroundPoint): StudioDocument {

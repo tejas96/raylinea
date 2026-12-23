@@ -30,7 +30,7 @@ import type { PanelGround } from './use-panel-design';
 import type { PanelSuns } from './use-panel-suns';
 
 /**
- * Sun on each panel (`T-M05-004`, S34, C10, R32 to R34): how much of its sun each one keeps, a limit a
+ * Sun on each panel: how much of its sun each one keeps, a limit a
  * person sets, the panels under it marked, and one yes that takes them out; or the whole roof's sun.
  */
 

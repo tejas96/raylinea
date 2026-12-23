@@ -66,12 +66,12 @@ export type MarkWonOutcome =
   | { readonly outcome: 'not-found' };
 
 /**
- * *Mark won* (`M07-62`, `M08-02`…`M08-05`): the lead moves to Won and its project is created in
+ * *Mark won*: the lead moves to Won and its project is created in
  * the SAME transaction — numbered from the company's own counter, seeded once from the pack in
  * force, pointing at the lead and its customer and copying neither. The lead is locked first, as
  * every CRM write is, so two people winning one deal make one project.
  *
- * The accepted proposal is found from the lead itself (`T-M06-025`, `F4-04`): where the customer
+ * The accepted proposal is found from the lead itself: where the customer
  * accepted the latest shared version, the final value MUST be that version's payable and the
  * schedule is that version's own plan; otherwise the typed value and the company's terms stand.
  */
@@ -113,7 +113,7 @@ export class ProjectsWonRepository {
       const accepted = stands;
       const capturedAt = new Date(body.capturedAt);
       await recordLeadMoves(tx, locked, result, personOf(act), capturedAt);
-      // The deal is decided: no proposal follow-up, confirm-won or declined task stays open (`M06-55`).
+      // The deal is decided: no proposal follow-up, confirm-won or declined task stays open.
       await closeTasksRaisedBy(tx, reader.tenantId, leadId, PROPOSAL_TASK_PROVENANCES);
       const created = await startProject(tx, {
         accepted,
@@ -269,7 +269,7 @@ async function startProject(
 }
 
 /**
- * A retry of the same Won (`F4-07`): the project an earlier send with this key made — the same
+ * A retry of the same Won: the project an earlier send with this key made — the same
  * request answered again, or, for another request under that key, the key's refusal.
  */
 async function madeWith(
@@ -287,7 +287,7 @@ async function madeWith(
     : { outcome: 'key-reused' };
 }
 
-/** The company's active projects (`M08-07`) — what the plan limit counts. */
+/** The company's active projects — what the plan limit counts. */
 async function activeCount(tx: DbTransaction, tenantId: string): Promise<number> {
   const [row] = await tx
     .select({ count: count() })

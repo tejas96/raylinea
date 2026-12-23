@@ -10,7 +10,7 @@ import { runFront } from './wavefront-run';
 import type { FrontSide } from './wavefront-state';
 
 /**
- * What is cut out of a roof's faces, and laid on them (`T-M05-002`, part e): an outline moved in by
+ * What is cut out of a roof's faces, and laid on them: an outline moved in by
  * each side's own distance (a setback line, a parapet's inner face, the walls under an overhang);
  * a lower roof cut into a higher roof's faces where they meet (a porch gable against the house, a
  * dormer); a hole cut out of the face it lies in; and faces a person draws by hand.

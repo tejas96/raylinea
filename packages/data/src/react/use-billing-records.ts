@@ -38,7 +38,7 @@ export interface BillingDocumentsList extends BillingList<BillingDocumentRow> {
 
 const NO_COUNTS: BillingDocuments['counts'] = { all: 0, paid: 0, failed: 0 };
 
-/** Every invoice and credit note, searched and filtered on the server (`M12-46`). */
+/** Every invoice and credit note, searched and filtered on the server. */
 export function useBillingDocuments(open: boolean): BillingDocumentsList {
   const repositories = useRepositories();
   const queryClient = useQueryClient();
@@ -90,7 +90,7 @@ export function useBillingReminders(
   return { ...listOf(list), upcoming: first?.next ?? null };
 }
 
-/** Every state the company's subscriptions entered, newest first (§M12.2). */
+/** Every state the company's subscriptions entered, newest first. */
 export function useBillingHistory(open: boolean): BillingList<HistoryEntry> {
   const repositories = useRepositories();
   const tenantId = useSession().user?.tenant?.id ?? '';

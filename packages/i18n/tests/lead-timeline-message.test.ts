@@ -23,7 +23,7 @@ const composed = {
 } as unknown as LeadTimelineEntryFacts;
 
 /**
- * A composed message is recorded when its words are made, before anyone copies them (`M02-33`):
+ * A composed message is recorded when its words are made, before anyone copies them:
  * the timeline says it was made ready to send, never that it was copied or sent.
  */
 describe('the timeline entry of a composed message', () => {

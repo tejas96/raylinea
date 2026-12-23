@@ -3,7 +3,7 @@ import { PRINT_READY_ATTRIBUTE, PRINT_REFUSED_ATTRIBUTE } from '@raylinea/contra
 import { useEffect } from 'react';
 
 /**
- * The print page tells the renderer when to print (`T-M06-017`): the document is light whatever the
+ * The print page tells the renderer when to print: the document is light whatever the
  * machine prefers, and the root element carries `PRINT_READY_ATTRIBUTE` only once every sheet is
  * drawn, its faces are loaded and its pictures decoded — never before, and never for a page that
  * drew nothing.
@@ -32,7 +32,7 @@ export function usePrintReady(drawn: boolean): void {
 /**
  * A print page whose read was refused — a grant expired or not its own — says so on its root
  * element at once (`PRINT_REFUSED_ATTRIBUTE`), so the renderer fails the print now rather than
- * waiting out its timeout, and no empty page is ever kept as the PDF (`F5-39`).
+ * waiting out its timeout, and no empty page is ever kept as the PDF.
  */
 export function usePrintRefused(refused: boolean): void {
   useEffect(() => {

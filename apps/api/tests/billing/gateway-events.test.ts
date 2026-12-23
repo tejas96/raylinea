@@ -27,7 +27,7 @@ import { bootHttp, type Http } from '../support/http';
 import { aTrial, collectedFor, signed } from './support';
 
 /**
- * The gateway's signed messages over HTTP (`M12-09`, `M12-13`): money no subscription can take
+ * The gateway's signed messages over HTTP: money no subscription can take
  * is acknowledged and alerted, never retried; a pause the product does not offer is alerted and
  * never applied; an unsigned message is refused; a message sent twice alerts once.
  */
@@ -42,7 +42,7 @@ const DOOR = '/billing/gateway-events';
 const SHA256_BYTES = 32;
 const FORGED_SIGNATURE = '00'.repeat(SHA256_BYTES);
 
-describe.skipIf(skip)('the gateway’s signed messages (M12-09, M12-13)', () => {
+describe.skipIf(skip)('the gateway’s signed messages', () => {
   let pools: ReturnType<typeof openPools>;
   let http: Http;
   let raise: MockInstance<BillingAlerts['raise']>;

@@ -45,7 +45,7 @@ export interface DraftChange {
   readonly quickMode?: boolean;
 }
 
-/** What a commit needs worked out for the row it writes: the server's own figures (`F4-04`). */
+/** What a commit needs worked out for the row it writes: the server's own figures. */
 export interface DraftFigures {
   readonly money: LeadMoney;
   /** The company's market formats: how its customer's number is judged, how its money is scaled. */
@@ -58,7 +58,7 @@ export interface DraftFigures {
 }
 
 /**
- * A draft's writes on the runtime pool (`T-M06-032`, `M06-25`). Every write locks the lead first —
+ * A draft's writes on the runtime pool. Every write locks the lead first —
  * the one lock order every lead write takes — then the proposal, so two devices on one draft apply
  * one after the other and the later one is refused on its stale revision, never merged.
  */
@@ -69,8 +69,8 @@ export class ProposalsRepository {
 
   /**
    * Starts a proposal on the lead, or opens its draft again: a lead holds one draft that was never
-   * generated (`T-M06-001`), and a closed lead none (`M06-45`). `seed` fills a new draft from the
-   * company's templates; a copy takes every step of the proposal it names (`M06-48`).
+   * generated, and a closed lead none. `seed` fills a new draft from the
+   * company's templates; a copy takes every step of the proposal it names.
    */
   start(
     reader: LeadReader,
@@ -92,16 +92,16 @@ export class ProposalsRepository {
       const begin = await beginOf(tx, reader, leadId, body, seed);
       if (begin === null) return { outcome: 'copy-not-found' };
       const proposalId = await insertDraft(tx, { tenantId, leadId }, begin, key, act);
-      // A draft act is work on its lead: a dormant one returns to its stage (`M02-49`).
+      // A draft act is work on its lead: a dormant one returns to its stage.
       await leadWorkedOn(tx, tenantId, locked.customerId, leadId);
       return { outcome: 'created', proposalId };
     });
   }
 
   /**
-   * One commit (`M06-25`): refused on a stale revision; a lead the reader lost since they worked on
+   * One commit: refused on a stale revision; a lead the reader lost since they worked on
    * the draft answers who holds it now. A lead fact typed at a step is saved through the lead's own
-   * edit path, each a timeline entry (`T-M06-032`). A commit equal to what is stored writes nothing.
+   * edit path, each a timeline entry. A commit equal to what is stored writes nothing.
    */
   commit(
     reader: LeadReader,

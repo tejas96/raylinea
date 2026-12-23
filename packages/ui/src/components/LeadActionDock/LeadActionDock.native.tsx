@@ -10,7 +10,7 @@ import { DOCK_ROUND } from './LeadActionDock.logic';
 import type { LeadActionDockProps, LeadDockAct, LeadDockCall } from './LeadActionDock.types';
 
 /**
- * The lead's five actions on the phone (`M02-32`). The `dock` draws them as one row of equal
+ * The lead's five actions on the phone. The `dock` draws them as one row of equal
  * circles, Call the one ocean circle — the dialler opens on its number, never for one that may not
  * be called; the `grid` stands Call across and the four
  * as pills two by two. Under them the state acts this layout keeps; the rest are the record menu's.

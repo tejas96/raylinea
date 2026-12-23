@@ -80,7 +80,7 @@ function mountedHook<T>(hook: () => T) {
 
 afterEach(cleanup);
 
-describe('usePricing — the public price list, through the real client (SCR-M12-01)', () => {
+describe('usePricing — the public price list, through the real client', () => {
   it.each([
     { name: 'a market with prices', code: 'IN', kind: 'ready' },
     { name: 'a market that publishes none', code: 'ZZ', kind: 'empty' },
@@ -91,7 +91,7 @@ describe('usePricing — the public price list, through the real client (SCR-M12
   });
 });
 
-describe('usePricingPage — the choices the pricing page holds (SCR-M12-01)', () => {
+describe('usePricingPage — the choices the pricing page holds', () => {
   async function ready() {
     const view = mountedHook(() => usePricingPage('IN'));
     await waitFor(() => expect(view.result.current.view).not.toBeNull(), { timeout: 5_000 });

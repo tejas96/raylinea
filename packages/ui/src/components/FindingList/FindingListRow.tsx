@@ -51,7 +51,7 @@ export function FindingListRow({ finding, words, onJump, jumpLabel }: FindingLis
             className="hg-finding-status"
           />
         </div>
-        {/* M05-58: the meaning in plain language, always — a check name is not a sentence. */}
+        {/* The meaning in plain language, always — a check name is not a sentence. */}
         {finding.meaning === undefined ? null : (
           <p className="hg-finding-meaning">{finding.meaning}</p>
         )}
@@ -71,7 +71,7 @@ export function FindingListRow({ finding, words, onJump, jumpLabel }: FindingLis
                 {jumpName}
               </Button>
             )}
-            {/* The second, inline one-tap fix — MS6-27's "Auto-string now". Optional by design:
+            {/* The second, inline one-tap fix — "Auto-string now". Optional by design:
                 most findings have no such act, and inventing one promises a fix that isn't there. */}
             {finding.fix === undefined ? null : (
               <Pressable className="hg-finding-fix" onPress={finding.fix.onFix}>

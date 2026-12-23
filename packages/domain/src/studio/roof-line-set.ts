@@ -12,7 +12,7 @@ import { cornerAfter, innerPoint, pointInside, roofArea } from './roof-shape';
 import { sideBearing } from './roof-slope-way';
 
 /**
- * Lines traced on a roof become its faces (`T-M05-002`, M04-22, the pencil plan's 4.1–4.3): a line
+ * Lines traced on a roof become its faces (the pencil plan's 4.1–4.3): a line
  * finished, a line taken off, a line's end dragged, a face turned by its arrow. Each is one change
  * to the design. The faces are the hand faces the roof keeps, so a saved design is as before.
  */

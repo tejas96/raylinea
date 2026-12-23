@@ -4,7 +4,7 @@ import { createTranslator, removeRolesWords, teamActWords } from '@raylinea/i18n
 import { TeamConfirm } from '@raylinea/ui';
 import { TeamConfirmStory } from './TeamConfirm.story';
 
-/* The Team confirm (`SCR-M01-12`): m-deactivate, and m-refused — a write another device made unsafe,
+/* The Team confirm: m-deactivate, and m-refused — a write another device made unsafe,
    which the live app reaches only by racing two devices, so its look is proven here (P6s). */
 const rajesh: TeamRow = {
   id: 'm-1',
@@ -59,7 +59,7 @@ for (const language of ['en', 'hi', 'mr'] as const) {
   }
 }
 
-test('Cancel shuts the confirm and gives focus back to the act that opened it (AC-21)', async ({
+test('Cancel shuts the confirm and gives focus back to the act that opened it', async ({
   mount,
   page,
 }) => {
@@ -82,7 +82,7 @@ const [, , , SURVEY, DESIGN, , , INSTALL] = ROLE_PRESETS;
 
 for (const language of ['en', 'hi', 'mr'] as const) {
   for (const width of [375, 1536]) {
-    test(`a roles removal in ${language} at ${width}: the handle, a md modal with no tone, the body and the bold way back (AC-23)`, async ({
+    test(`a roles removal in ${language} at ${width}: the handle, a md modal with no tone, the body and the bold way back`, async ({
       mount,
       page,
     }) => {
@@ -124,7 +124,7 @@ for (const language of ['en', 'hi', 'mr'] as const) {
   }
 }
 
-test('a Team act keeps its look: no handle, a danger sm modal (AC-23)', async ({ mount, page }) => {
+test('a Team act keeps its look: no handle, a danger sm modal', async ({ mount, page }) => {
   const { t } = await createTranslator('en');
   const shown = teamActWords(t, 'Suryodaya Solar').confirm({
     kind: 'asking',

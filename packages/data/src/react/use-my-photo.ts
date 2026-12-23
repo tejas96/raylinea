@@ -7,7 +7,7 @@ import { useFileLink } from './use-file-link';
 import { useSession } from './use-session';
 
 /**
- * My photo in the company I act under (`M01-14`): held is the server's answer, known before and
+ * My photo in the company I act under: held is the server's answer, known before and
  * apart from its picture, which is `null` while it is read, when I have none, and when its link
  * cannot be had.
  */

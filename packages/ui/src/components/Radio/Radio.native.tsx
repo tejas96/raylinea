@@ -55,7 +55,7 @@ const styles = StyleSheet.create({
  * them to, so they do not appear in the tree. THE ROLE AND THE CHOICE GO THROUGH THE PRIMITIVE:
  * `accessibilityRole="radio"` with `accessibilityState.checked` is the RN reading of the real
  * `<input type="radio">` the web half draws, so which one is on is announced rather than left to
- * the accent ring — the `F7-12` defect — and the 44px law is kept at the same time.
+ * the accent ring — the defect — and the 44px law is kept at the same time.
  */
 export function Radio({
   checked = false,
@@ -64,7 +64,7 @@ export function Radio({
   disabled = false,
   style,
 }: NativeRadioProps) {
-  /* The opposite of what holds it (`F7-15`): the well on the page, white inside a tile. */
+  /* The opposite of what holds it: the well on the page, white inside a tile. */
   const { controlFill, controlFillDisabled } = useGround();
   return (
     <Pressable

@@ -10,7 +10,7 @@ const SAME_STATE = { registrationType: 'IN_GST', value: '27ABCDE1234F1Z5' };
 const OTHER_STATE = { registrationType: 'IN_GST', value: '29ABCDE1234F1Z5' };
 const STARTER_MONTH = minorUnits(199_900);
 
-describe('platformInvoice — one platform invoice’s money and parties (M12-44, M12-45)', () => {
+describe('platformInvoice — one platform invoice’s money and parties', () => {
   it('an unregistered platform issues a plain invoice with no tax', () => {
     const invoice = platformInvoice(IN_PACK, [STARTER_MONTH], SAME_STATE);
     expect(invoice).toEqual({

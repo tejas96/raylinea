@@ -31,7 +31,7 @@ function discountControls(view: SystemStepView, shared: ProposalStepWords): Step
         value: discount.mode,
         onChange: (value) => {
           const mode = memberOf(DISCOUNT_MODES, value);
-          /* The mode entered is the mode recorded: switching it starts the figure again (`M06-34`). */
+          /* The mode entered is the mode recorded: switching it starts the figure again. */
           if (mode !== undefined && mode !== discount.mode) view.onDiscount({ mode, value: null });
         },
         options: DISCOUNT_MODES.map((mode) => ({ value: mode, label: words.discountModes[mode] })),
@@ -169,7 +169,7 @@ function costControls(view: SystemStepView, shared: ProposalStepWords): StepCont
 }
 
 /**
- * Step 3's rows that open in place (`T-M06-005`): discount, the incentive switch, site supply,
+ * Step 3's rows that open in place: discount, the incentive switch, site supply,
  * yearly maintenance, the EMI example, the battery where the system carries one, and — only for a
  * viewer handed it — our cost. One row is open at a time.
  */

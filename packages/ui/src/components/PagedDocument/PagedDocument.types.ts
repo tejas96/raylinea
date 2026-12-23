@@ -14,7 +14,7 @@ import type { SurfaceRead } from '../UnavailableNote';
 
 export type Paper = 'a4' | 'letter';
 export type PageOrientation = 'portrait' | 'landscape';
-/** `MS9-04`'s audience variants of the same pages. */
+/** The audience variants of the same pages. */
 export type DocumentAudience = 'customer' | 'internal';
 export type SectionAudience = DocumentAudience | 'both';
 export type DocumentRendering = 'paged' | 'web';
@@ -68,7 +68,7 @@ export interface DocumentSection<Row = unknown> {
    */
   content?: ReactNode;
   /**
-   * **The one thing that must break** — a 40-line BOM (`SCR-M06-14`). Declare the rows and the
+   * **The one thing that must break** — a 40-line BOM. Declare the rows and the
    * engine cuts *between* them.
    */
   rows?: Row[];
@@ -91,15 +91,15 @@ export interface DocumentSection<Row = unknown> {
   /** Starts a fresh sheet — a drawing page, a terms page, an annexure. */
   startsPage?: boolean;
   /**
-   * **Conditional pages** (`MS9-25`: the SLD page is *"offered only when a real SLD exists"*).
+   * **Conditional pages** (the SLD page is *"offered only when a real SLD exists"*).
    * `false` drops the section **before** packing, so the numbering counts what remains and no page
    * renders empty.
    */
   when?: boolean;
-  /** `both` (default) · `customer` · `internal` — `MS9-04`'s audience variants of the same pages. */
+  /** `both` (default) · `customer` · `internal` — the audience variants of the same pages. */
   audience?: SectionAudience;
   /**
-   * `SCR-M06-13`'s details that *"save but **will not print**"*. A screen-only section renders in
+   * For details that *"save but **will not print**"*. A screen-only section renders in
    * the **annotation band beside the sheets**, never on one: content that vanishes on paper cannot
    * sit inside a sheet whose whole claim is that screen and paper are identical.
    */
@@ -112,7 +112,7 @@ export interface DocumentSection<Row = unknown> {
 
 export interface TitleBlockSpec {
   /**
-   * **The customer-facing project name — never the internal design or variant name** (`MS9-01`).
+   * **The customer-facing project name — never the internal design or variant name**.
    * Absent renders a named gap; it never falls back to the design's name.
    */
   projectName?: string;
@@ -148,7 +148,7 @@ export interface TitleBlockWords {
   validUntil: TranslatedText;
 }
 
-/** `MS9-01`'s title block. The customer-facing name is a different prop from the internal one. */
+/** The title block. The customer-facing name is a different prop from the internal one. */
 export interface TitleBlockProps extends TitleBlockSpec {
   audience?: DocumentAudience;
   words: TitleBlockWords;
@@ -212,12 +212,12 @@ export interface PagedDocumentProps<Row = unknown> {
   margin?: number | Partial<PageMargin>;
   /**
    * `paged` — real sheets at real paper size. `web` — **the same section list with the cut turned
-   * off** (`F5-39`: *"the customer link always renders the proposal as web — PDF is an artifact,
-   * never the only path to the number"*; `M06-51`: *"the link renders the same content as web"*).
+   * off** (*"the customer link always renders the proposal as web — PDF is an artifact,
+   * never the only path to the number"*; *"the link renders the same content as web"*).
    * Not a second authored document: one `sections` array, one order, one set of disclosures.
    */
   rendering?: DocumentRendering;
-  /** `MS9-04`: **never internal by default** on a customer artefact. Internal stamps every sheet. */
+  /** **never internal by default** on a customer artefact. Internal stamps every sheet. */
   audience?: DocumentAudience;
   titleBlock?: TitleBlockSpec;
   sections?: DocumentSection<Row>[];
@@ -225,7 +225,7 @@ export interface PagedDocumentProps<Row = unknown> {
    * The mandatory lines. **A required flow atom, not a section** — there is no prop that hides it,
    * it cannot be marked `screenOnly`, and it renders in the reading flow at the weight of the
    * figures it qualifies. Presence is enforced too, not remembered: a document with
-   * `audience="customer"` and no `disclosures` **warns in the console** (`M06-04`, P0).
+   * `audience="customer"` and no `disclosures` **warns in the console**.
    */
   disclosures?: (DisclosureKind | DisclosureSpec)[];
   /** Put them after this section id. Default: directly after the title block. */

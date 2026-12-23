@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { checksumSha256Schema } from '../src/file';
 
 /**
- * The checksum a client declares (`T-FPLAT-035`): canonical base64 of a SHA-256 only, because the
+ * The checksum a client declares: canonical base64 of a SHA-256 only, because the
  * store reports the canonical form back and `complete` compares the two as strings.
  */
 const canonical = createHash('sha256').update('logo').digest('base64');

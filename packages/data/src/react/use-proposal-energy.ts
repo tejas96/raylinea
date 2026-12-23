@@ -12,7 +12,7 @@ export const PROPOSAL_ACT_KEYS = {
 } as const;
 
 /**
- * Step 4's fill and the two step resets (`M06-10`, `M06-12`, `M06-13`, `T-M06-033`), sent through
+ * Step 4's fill and the two step resets, sent through
  * the draft's own queue so they move the same revision the fields do: a fill pressed while a field
  * is still saving goes after it. Each answers the proposal with the server's values in place.
  */

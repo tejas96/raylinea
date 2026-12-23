@@ -2,15 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { pushIsDue } from '../../src/notifications/delivery';
 
 /**
- * `F6-13` and `F6-06` — whether a push leaves NOW. Four facts decide it and nothing else: the
- * channels this type still delivers on for this reader (`T-FPLAT-018`'s answer), the instant it
+ * Whether a push leaves NOW. Four facts decide it and nothing else: the
+ * channels this type still delivers on for this reader, the instant it
  * fell due, whether one was already sent, and the clock.
  */
 const AT = 1_800_000_000_000;
 const BOTH = ['in_app', 'push'] as const;
 const RECORD_ONLY = ['in_app'] as const;
 
-describe('pushIsDue — whether a push leaves now (F6-06, F6-13)', () => {
+describe('pushIsDue — whether a push leaves now', () => {
   it('leaves when it is due and nothing has been sent', () => {
     expect(pushIsDue(BOTH, AT, null, AT)).toBe(true);
   });

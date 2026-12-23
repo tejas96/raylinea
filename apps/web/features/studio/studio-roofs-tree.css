@@ -1,4 +1,4 @@
-/* Roofs' rows as a tree (`T-M05-002`): what stands on a roof sits under it, joined by a line. */
+/* Roofs' rows as a tree: what stands on a roof sits under it, joined by a line. */
 /* What stands on a roof or is part of it sits one step in, under that roof, and a tree's line runs
    from the roof's picture down to each of its rows: on through a middle row, ending with a soft
    corner at the last. The row's fill starts where the step in starts, so the line stays outside it. */

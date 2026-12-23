@@ -23,7 +23,7 @@ interface StairsSeen {
 }
 
 /**
- * The stairs in the studio (`T-M05-002`, part e, E119–E122, board 7): the mark dragged to another
+ * The stairs in the studio: the mark dragged to another
  * side or a roof's edge, the bar's Place and Skip where no stair room says where they are, and the
  * stair room's Stairs row. Each placing is one change, kept with Undo.
  */

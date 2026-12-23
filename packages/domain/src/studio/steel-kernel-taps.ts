@@ -19,7 +19,7 @@ import { type SteelTap, type SteelTapRefusal, steelTapPair, steelTapWaits } from
 import { STEEL_FLOOR_MARKS_MAX, STEEL_RIB_M } from './steel-values';
 
 /**
- * What a tap on the roof writes of its floor (`T-M05-005`, `R09`, `R12`, `R13`, `R15`, `E32`): read in
+ * What a tap on the roof writes of its floor: read in
  * the side's own measure, the one the steel maker lays rails by, so a purlin tapped is the purlin it
  * lays. Each tap that writes is one change, one Undo; the first of a line of two writes nothing.
  */

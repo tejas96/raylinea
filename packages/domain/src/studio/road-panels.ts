@@ -4,7 +4,7 @@ import { type RoadBody, roadHides } from './road-outline';
 import type { ModelPoint } from './roof-scene';
 
 /**
- * The design's panels on a street photo (`T-M05-004`, plan §10; `T-M05-002`, part i): each one whose glass
+ * The design's panels on a street photo (plan §10, part i): each one whose glass
  * looks at the lens and that no house stands before. From the street a flat roof hides its own panels
  * behind its wall, as it would on site; a slope that faces the street shows them.
  */

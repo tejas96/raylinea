@@ -16,7 +16,7 @@ export type LeadImportRowsAsk = NonNullable<
 >;
 
 /**
- * The lead import (`M02-18`…`M02-21`, `SCR-M02-05`): start one from a stored spreadsheet, read the
+ * The lead import: start one from a stored spreadsheet, read the
  * job while the server reads and previews it, confirm its columns, page its rows, run it.
  */
 export interface LeadImportRepository {

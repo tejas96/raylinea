@@ -48,24 +48,24 @@ export const lostReason = pgEnum('lost_reason', LOST_REASONS);
 export const supplyPhase = pgEnum('supply_phase', SUPPLY_PHASES);
 
 const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
-/** `YYYY-MM-DD` on the tenant's clock — the day the 09:00 sweep acts on (`M02-49`). */
+/** `YYYY-MM-DD` on the tenant's clock — the day the 09:00 sweep acts on. */
 const day = (name: string) => date(name, { mode: 'string' });
 
 /**
- * An enquiry or deal (`M02-41`): its customer, where it came from, its segment, the funnel stage and
- * the orthogonal R9 state (null is active), its owner (null is unassigned — not a state, `M02-50`),
- * the bill and the five qualifying answers (`M02-39`, each `assumed`).
+ * An enquiry or deal: its customer, where it came from, its segment, the funnel stage and
+ * the orthogonal R9 state (null is active), its owner (null is unassigned — not a state),
+ * the bill and the five qualifying answers (each `assumed`).
  *
- * Only the phone is required at capture (`M02-01`, `M02-03`); the segment is a gap where an imported
+ * Only the phone is required at capture; the segment is a gap where an imported
  * row carries no type. The bill is the tenant currency's minor unit. A snoozed lead names its wake
  * day and only a lost one names a resurface day. The latest close is domain's `LeadClose` — the
- * terminal state, its reason where it has one, when, by whom — set together and kept through a reopen
- * (`M02-56`), so it is tied to `closed_as`, never to the current state. The counters and
+ * terminal state, its reason where it has one, when, by whom — set together and kept through a reopen,
+ * so it is tied to `closed_as`, never to the current state. The counters and
  * `last_activity_at` are written by the act that changes them, so the sweep and every list read one
  * row (decision 7).
  *
  * Tenant-scoped, all four always. SELECT, INSERT and UPDATE for `app_user`; no state ever deletes a
- * lead (`M02-49`).
+ * lead.
  */
 export const lead = pgTable(
   'lead',
@@ -91,7 +91,7 @@ export const lead = pgTable(
     buyingTimeline: buyingTimeline('buying_timeline'),
     decisionMaker: decisionMaker('decision_maker'),
     /**
-     * Where the system goes and the supply it meets (`M06-09`, `M06-16`): typed once — at a visit
+     * Where the system goes and the supply it meets: typed once — at a visit
      * booking or in a proposal — and read by the proposal, the studio and the project. The region is
      * the market pack's code, the district its name there.
      */
@@ -109,7 +109,7 @@ export const lead = pgTable(
     siteLatitude: numeric('site_latitude', { precision: 9, scale: 6, mode: 'number' }),
     siteLongitude: numeric('site_longitude', { precision: 9, scale: 6, mode: 'number' }),
     siteUtility: text('site_utility'),
-    /** The "came from" of a referrer who is not a customer (`M02-16`). */
+    /** The "came from" of a referrer who is not a customer. */
     referredByName: text('referred_by_name'),
     snoozeWakeOn: day('snooze_wake_on'),
     resurfaceOn: day('resurface_on'),
@@ -119,15 +119,15 @@ export const lead = pgTable(
     closedAs: leadLifecycleState('closed_as'),
     closedAt: instant('closed_at'),
     closedBy: uuid('closed_by').references(() => userAccount.id),
-    /** The last day no call task is raised, after a loss for *not interested* (`M02-54`). */
+    /** The last day no call task is raised, after a loss for *not interested*. */
     noCallUntil: day('no_call_until'),
     reopenCount: integer('reopen_count').notNull().default(0),
-    /** Failed tries since the last answered call (`M02-43`). */
+    /** Failed tries since the last answered call. */
     unansweredCalls: integer('unanswered_calls').notNull().default(0),
     lastActivityAt: instant('last_activity_at').notNull(),
-    /** When the owner was told it sat unassigned past 24 hours — once per lead (`M02-50`). */
+    /** When the owner was told it sat unassigned past 24 hours — once per lead. */
     unassignedEscalatedAt: instant('unassigned_escalated_at'),
-    /** When the device captured it — shown, never sorted by (`F4-19`). */
+    /** When the device captured it — shown, never sorted by. */
     capturedAt: instant('captured_at').notNull(),
     createdAt: instant('created_at').notNull(),
     createdBy: uuid('created_by')
@@ -138,7 +138,7 @@ export const lead = pgTable(
   (table) => [
     index('lead_tenant_customer_idx').on(table.tenantId, table.customerId),
     index('lead_tenant_created_idx').on(table.tenantId, table.createdAt.desc()),
-    /** The inbox: unassigned active leads, newest first (`M02-23`). */
+    /** The inbox: unassigned active leads, newest first. */
     index('lead_tenant_inbox_idx')
       .on(table.tenantId, table.createdAt.desc())
       .where(sql`${table.ownerUserId} is null and ${table.lifecycleState} is null`),
@@ -149,7 +149,7 @@ export const lead = pgTable(
       table.stage,
     ),
     index('lead_tenant_bill_idx').on(table.tenantId, table.monthlyBillMinor),
-    /** The sweep's dormant flag (`M02-52`). */
+    /** The sweep's dormant flag. */
     index('lead_tenant_last_activity_idx').on(table.tenantId, table.lastActivityAt),
     index('lead_tenant_snooze_wake_idx')
       .on(table.tenantId, table.snoozeWakeOn)
@@ -196,7 +196,7 @@ export const lead = pgTable(
 );
 
 /**
- * A referring customer linked to the lead they sent (`M02-16`), shown on both records. One per lead.
+ * A referring customer linked to the lead they sent, shown on both records. One per lead.
  * Attribution only: no credit, redemption or balance column exists, and none may (`§5`).
  *
  * Tenant-scoped, all four always. SELECT, INSERT and UPDATE for `app_user` (a merge re-points the

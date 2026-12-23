@@ -7,7 +7,7 @@ import { ConversionHarness } from './conversion-harness';
 import { collectedFor } from './support';
 
 /**
- * A new pick cancels the open page at the gateway (`M12-09`, `M12-54`). The cancel is safe to send
+ * A new pick cancels the open page at the gateway. The cancel is safe to send
  * again, so a lost answer never leaves the company stuck, and a cancelled page is never handed out.
  */
 

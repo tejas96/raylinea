@@ -1,5 +1,5 @@
 /* Provenance (native) — same law, same words, same order as the web half: the WORD is the carrier
-   and the 5px dot is the second, non-colour channel (N6). F8-07 forbids a tooltip and a hover, so
+   and the 5px dot is the second, non-colour channel (N6). The rule forbids a tooltip and a hover, so
    there is nothing here that a touch device could not render; the whole line is always visible. */
 
 import { theme } from '@raylinea/theme';
@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
   },
 });
 
-/** The words' role: the quiet role, or the secondary one where the line is load-bearing (`F7-11`). */
+/** The words' role: the quiet role, or the secondary one where the line is load-bearing. */
 const WORDS: Record<ProvenanceEmphasis, TextColor> = {
   quiet: 'tertiary',
   'load-bearing': 'secondary',
@@ -225,7 +225,7 @@ Provenance.isEmpty = isProvenanceEmpty;
 
 /**
  * Accepts a spec object or a bare tier, so every host can offer ONE `provenance` prop. Never a
- * ready node: a caller's element could print a fifth tier past the closed set (`F8-03`).
+ * ready node: a caller's element could print a fifth tier past the closed set.
  */
 export function renderProvenance(
   spec?: ProvenanceProps | ProvenanceTierSpec | null,

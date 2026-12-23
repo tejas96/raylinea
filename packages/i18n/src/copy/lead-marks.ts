@@ -47,7 +47,7 @@ function spanOf(elapsedMs: number): { unit: 'minutes' | 'hours' | 'days'; count:
   return { unit: 'days', count: Math.floor(elapsedMs / DAY_MS) };
 }
 
-/** `StageTrack`'s spoken name: "Step 3 of 8: Qualified" (`M02-41`). */
+/** `StageTrack`'s spoken name: "Step 3 of 8: Qualified". */
 export function stageTrackWords(t: Translator['t']) {
   return {
     stepOf: (stage: LeadStage) =>
@@ -59,7 +59,7 @@ export function stageTrackWords(t: Translator['t']) {
   };
 }
 
-/** A source's word; one a newer server has learned is shown as sent (`F3-05`). */
+/** A source's word; one a newer server has learned is shown as sent. */
 export function leadSourceWord(t: Translator['t'], source: string): TranslatedText {
   const known = LEAD_SOURCES.find((member): member is LeadSource => member === source);
   return known === undefined ? shownAsSent(source.replace(/_/g, ' ')) : t(LEAD_SOURCE_WORD[known]);
@@ -80,7 +80,7 @@ export function leadStateLabel(
 
 /**
  * A waiting lead's age, cut as `LeadAge` draws it: whole days once it is past the 24-hour
- * escalation (`M02-50`), and hours until then — never "1 d" on a lead not yet past it.
+ * escalation, and hours until then — never "1 d" on a lead not yet past it.
  */
 function waitOf(elapsedMs: number): { unit: 'minutes' | 'hours' | 'days'; count: number } {
   if (isUnassignedOverdue(0, elapsedMs))
@@ -89,7 +89,7 @@ function waitOf(elapsedMs: number): { unit: 'minutes' | 'hours' | 'days'; count:
   return { unit: 'hours', count: Math.floor(elapsedMs / HOUR_MS) };
 }
 
-/** `LeadAge`'s words: the short age and the sentence a screen reader says (`M02-24`, `M02-50`). */
+/** `LeadAge`'s words: the short age and the sentence a screen reader says. */
 export function leadAgeWords(t: Translator['t']) {
   const short = { minutes: MARKS.ageMinutes, hours: MARKS.ageHours, days: MARKS.ageDays };
   const spoken = {
@@ -109,7 +109,7 @@ export function leadAgeWords(t: Translator['t']) {
   };
 }
 
-/** When a lead was last contacted, from the milliseconds since — "4 days ago" (`M02-08`). */
+/** When a lead was last contacted, from the milliseconds since — "4 days ago". */
 export function lastContactWord(t: Translator['t'], elapsedMs: number | null): TranslatedText {
   if (elapsedMs === null) return t(MARKS.notContacted);
   const { unit, count } = spanOf(elapsedMs);

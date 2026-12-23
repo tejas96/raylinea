@@ -9,9 +9,9 @@ import type { QualifyCardProps, QualifyMarkAct } from './QualifyCard.types';
 import { QualifyQuestion } from './QualifyQuestion';
 
 /**
- * The six qualifying questions inline on the lead (`M02-39`): no form and no submit — each answer
+ * The six qualifying questions inline on the lead: no form and no submit — each answer
  * saves alone as it is given, the count and the dots follow the record, and Mark qualified sits
- * under them because the person decides, never the answers (`M02-45`).
+ * under them because the person decides, never the answers.
  */
 export function QualifyCard({
   questions,

@@ -1,6 +1,6 @@
 import { MS_PER_DAY } from '../format/zone';
 /**
- * Session lifetimes (`M01-07`), as the numbers and the two decisions both platforms obey. Time
+ * Session lifetimes, as the numbers and the two decisions both platforms obey. Time
  * enters as `now: number` (epoch milliseconds); nothing here reads a clock.
  *
  * Web rolls: every use pushes the expiry a full window out. Mobile idles: only FOREGROUND use
@@ -11,11 +11,11 @@ import { MS_PER_DAY } from '../format/zone';
 export const PLATFORM_KINDS = ['web', 'mobile'] as const;
 export type PlatformKind = (typeof PLATFORM_KINDS)[number];
 
-/** `M01-07` — a web session is 30 days, rolling. */
+/** A web session is 30 days, rolling. */
 export const WEB_SESSION_ROLLING_DAYS = 30;
-/** `M01-07` — seven full days without foreground authenticated use expires a mobile session. */
+/** Seven full days without foreground authenticated use expires a mobile session. */
 export const MOBILE_IDLE_DAYS = 7;
-/** `M01-07` — the API token's life, and therefore the revocation bound. */
+/** The API token's life, and therefore the revocation bound. */
 export const API_TOKEN_MINUTES = 10;
 
 const MS_PER_MINUTE = 60_000;

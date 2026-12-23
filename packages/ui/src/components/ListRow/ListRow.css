@@ -29,7 +29,7 @@
   border-radius: var(--rf-md);
 }
 
-/* The opposite of what holds it (F7-15), flat — hover never lifts a row. */
+/* The opposite of what holds it, flat — hover never lifts a row. */
 .hg-list-row:hover {
   background: var(--hg-control-fill);
 }

@@ -9,9 +9,8 @@ import {
 } from './cells';
 
 /**
- * F2 §F2.5-M10 — HR-lite. Every cell is the PRD's, and
- * `tests/authz/matrix-mirrors-f2.test.ts` holds them equal; a placeholder row of this module is
- * appended HERE by its first slice (Law 9), never typed into a screen or a handler.
+ * HR-lite. Every cell is a fixed ruling; a
+ * placeholder row of this module is appended HERE by its first slice (Law 9), never typed into a screen or a handler.
  */
 export const HR_ROWS = {
   // Request one's **own** leave
@@ -71,7 +70,7 @@ export const HR_ROWS = {
 } as const satisfies Record<string, CapabilityRow>;
 
 export const HR_VISIBILITY = {
-  // Read and edit employee records; upload and manage employee documents (the `F2-14` **people records** domain as
+  // Read and edit employee records; upload and manage employee documents (the **people records** domain as
   people: {
     rowKey: 'F2.M10.people-records',
     cells: {

@@ -14,7 +14,7 @@ import {
 } from './roof-snap';
 
 /**
- * The lines the magnet holds a spot on (`T-M05-002`, part e): other roofs' walls right across the
+ * The lines the magnet holds a spot on: other roofs' walls right across the
  * map, the lines through their corners, and where two lines cross; with the plane geometry of a
  * line they are built on.
  */

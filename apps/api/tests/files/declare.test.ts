@@ -17,7 +17,7 @@ import {
 import { declarationOf, fileServiceOf, NON_UPLOADER, pngOf, UPLOADER } from './support';
 
 /**
- * Declaring a file (`T-FPLAT-035` C1, C3, C4, C5, C15), through the service over the real
+ * Declaring a file, through the service over the real
  * repository and a migrated database: who may, how large, against what, and a retried send.
  */
 /** A small logo's size in bytes; its exact value matters to no case here. */

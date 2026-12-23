@@ -40,10 +40,10 @@ export type CustomerProgress = z.infer<typeof linkProgressSchema>;
 export type CustomerSolarFile = z.infer<typeof linkHandoverSchema>;
 
 /**
- * A won deal's project as its customer reads it on their link (`F5-57`…`F5-73`): the stages with
+ * A won deal's project as its customer reads it on their link: the stages with
  * the market's own labels, the open wait as published, the installation day, the payment plan with
  * each receipt, and at the end the documents. Every figure and word is worked out here, on the
- * server; nothing here is gated by money (`F5-24`), and nothing the company did not publish leaves.
+ * server; nothing here is gated by money, and nothing the company did not publish leaves.
  */
 @Injectable()
 export class ProjectsCustomerService {
@@ -66,7 +66,7 @@ export class ProjectsCustomerService {
   }
 
   /**
-   * The progress page (`F5-61`), in `language` — the page's own, else the customer's (`F5-08`).
+   * The progress page, in `language` — the page's own, else the customer's.
    * `null` while the lead has no project.
    */
   async progressOf(
@@ -108,7 +108,7 @@ export class ProjectsCustomerService {
     };
   }
 
-  /** The solar file (`F5-70`…`F5-72`); `null` while the lead has no project. */
+  /** The solar file; `null` while the lead has no project. */
   async solarFileOf(tenantId: string, leadId: string): Promise<CustomerSolarFile | null> {
     const facts = await this.projects.facts(tenantId, leadId);
     if (facts === null) return null;
@@ -124,7 +124,7 @@ export class ProjectsCustomerService {
   /**
    * A short-lived link to a file the customer's page lists — a receipt's PDF while the project
    * runs, a handover document once it is handed over — and `null` for any other file, whatever
-   * its id (`T-F5-006`: the page serves only its own files).
+   * its id (the page serves only its own files).
    */
   async customerFile(
     tenantId: string,
@@ -145,14 +145,14 @@ export class ProjectsCustomerService {
   }
 }
 
-/** The market's word for a stage in the reader's language, else its key (`F1-09`). */
+/** The market's word for a stage in the reader's language, else its key. */
 function stageWord(pack: MarketPack, stage: string, language: UiLanguage): string {
   const label = stageLabel(pack.formats.vocabulary, stage);
   return label === null ? stage : packLabel(label, language);
 }
 
 /**
- * The deal's own chain (`F5-62`): a stage it does not walk is absent, never an empty row. Behind
+ * The deal's own chain: a stage it does not walk is absent, never an empty row. Behind
  * the stage reached every stage is done; the stage reached is current, or waiting while a wait is
  * open on it; the rest are ahead. A cancelled project shows how far it got and nothing as current.
  */
@@ -186,7 +186,7 @@ function stagesOf(
   });
 }
 
-/** The installation day's four facts (`F5-68`): each `null` until the manager schedules it. */
+/** The installation day's four facts: each `null` until the manager schedules it. */
 export function installationOf(
   facts: Pick<
     CustomerProjectFacts,
@@ -210,9 +210,9 @@ export function installationOf(
 }
 
 /**
- * The payment plan as the customer reads it (`F5-57`…`F5-59`): each part with what came in and
+ * The payment plan as the customer reads it: each part with what came in and
  * its receipts — recorded by the company, never confirmed by a bank — and how to pay the part now
- * due, for exactly what it owes. An overdue part changes nothing else on the page (`F5-24`). A
+ * due, for exactly what it owes. An overdue part changes nothing else on the page. A
  * cancelled project shows what was paid and asks for nothing.
  */
 function paymentsOf(

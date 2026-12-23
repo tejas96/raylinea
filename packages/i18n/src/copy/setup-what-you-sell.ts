@@ -1,6 +1,6 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
- * The words of the second setup step (`SCR-M01-04`, `M01-23`): the two questions, each one's
+ * The words of the second setup step: the two questions, each one's
  * refusal, the size's source, and what a failed save says — authored once for both platforms
  * (Law 11). The component picks no word by state; it draws what this returns.
  */
@@ -50,7 +50,7 @@ export const SETUP_WHAT_YOU_SELL = {
 
 /**
  * What an EPC sells, as a person reads it. A closed vocabulary: no translation may give two kinds
- * one word (`F3-12`) — held by the registry in `closed-vocabularies.ts`.
+ * one word — held by the registry in `closed-vocabularies.ts`.
  */
 export const TENANT_SEGMENT_WORD: Record<TenantSegment, MessageRef> = {
   residential: /*i18n*/ { id: 'Residential' },

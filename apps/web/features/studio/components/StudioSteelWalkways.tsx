@@ -16,7 +16,7 @@ import { castDepthOf } from './sun-shadow-filter';
 import { walkBoxesOf } from './walk-boxes';
 
 /**
- * The walkways in the scene (`T-M05-005`): each in the colour of what it is made of — FRP
+ * The walkways in the scene: each in the colour of what it is made of — FRP
  * grating's grey, aluminium, the steel's zinc, rubber pads, concrete pavers —, a free path in the Panels
  * step's free-path green, the one picked in the studio's blue, the paths offered as blue glass. No
  * colour, tick or glyph says a walkway is safe. A walking surface is drawn at least `LEAST_PX` wide on the

@@ -1,4 +1,4 @@
-/* AccountTile — the tile (F7-49) naming the account a step acts for. Its fill is the tiles' list's
+/* AccountTile — the tile naming the account a step acts for. Its fill is the tiles' list's
    (primitives/Ground/Ground.css); this keeps the tile's radius and padding. */
 
 .hg-account-tile {

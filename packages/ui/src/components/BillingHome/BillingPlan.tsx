@@ -124,7 +124,7 @@ function HeroFacts({ facts }: { facts: readonly BillingFact[] }) {
   );
 }
 
-/** `Payment method`: the method as the gateway names it, never an instrument detail (`M12-10`). */
+/** `Payment method`: the method as the gateway names it, never an instrument detail. */
 export function BillingMethod({
   method,
   words,

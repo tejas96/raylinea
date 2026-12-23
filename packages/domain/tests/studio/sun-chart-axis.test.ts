@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { chartAzimuth, sunChartPoints, sunChartStartOf } from '../../src/studio/sun-chart-axis';
 
 /**
- * Where the sun chart's compass starts (`T-M05-002`, part g, board G10): at a point no day's sun
+ * Where the sun chart's compass starts: at a point no day's sun
  * passes, so every day draws as one arc.
  */
 
@@ -21,7 +21,7 @@ const CHENNAI = [day(66, -66, -1), day(90, 270, 1), day(113, 247, 1)];
 /** Melbourne, 38° S: every sun passes north. */
 const MELBOURNE = [day(60, -60, -1), day(90, -90, -1), day(120, -120, -1)];
 
-describe('the sun chart starts where no day passes (T-M05-002)', () => {
+describe('the sun chart starts where no day passes', () => {
   it.each([
     // why, days → start
     ['no day: north first', [], 0],
@@ -34,7 +34,7 @@ describe('the sun chart starts where no day passes (T-M05-002)', () => {
   });
 });
 
-describe('a day lies on the chart as one arc from its start (T-M05-002)', () => {
+describe('a day lies on the chart as one arc from its start', () => {
   it.each([
     ['Delhi', DELHI],
     ['Chennai', CHENNAI],
@@ -55,7 +55,7 @@ describe('a day lies on the chart as one arc from its start (T-M05-002)', () => 
   });
 });
 
-describe('the chart’s compass round from its start (T-M05-002)', () => {
+describe('the chart’s compass round from its start', () => {
   it.each([
     [0, ['n', 'e', 's', 'w', 'n']],
     [90, ['e', 's', 'w', 'n', 'e']],

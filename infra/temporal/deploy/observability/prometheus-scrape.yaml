@@ -1,7 +1,7 @@
 # Scrape configuration for raylinea-temporal.
 #
 # Fly's managed Prometheus reaches the machine over 6PN; port 9090 is PRIVATE and never
-# published. `docs/engineering/09` §3 owns where these land (Grafana Cloud) — this file owns
+# published. The metrics land in Grafana Cloud — this file owns
 # only what is scraped and how often.
 scrape_configs:
   - job_name: raylinea-temporal

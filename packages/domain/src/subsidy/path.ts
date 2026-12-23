@@ -9,11 +9,11 @@ import type { SubsidyPack } from './pack';
 /**
  * The subsidy path's two rules that are not money: what it demands of the components on an
  * output, and whether a project must visit the claim stage. Both read the same declaration, so
- * a market that declares no subsidy (`F1-14`) answers "nothing" and "skippable" by construction
+ * a market that declares no subsidy answers "nothing" and "skippable" by construction
  * rather than by a caller remembering to check.
  */
 
-/** A project the canonical incentive-claim stage is being judged for (`F1-35`). */
+/** A project the canonical incentive-claim stage is being judged for. */
 export interface IncentiveProject {
   readonly segment: DealSegment;
   /** What the project actually carries — `subsidyAmount`'s answer. Zero is "no incentive". */
@@ -21,8 +21,8 @@ export interface IncentiveProject {
 }
 
 /**
- * Whether this market's incentive reaches this segment at all (`F1-14`). The checklist's subsidy
- * row is seeded on this answer and omitted on its negation (`F1-52` for commercial; `M08` seeds).
+ * Whether this market's incentive reaches this segment at all. The checklist's subsidy
+ * row is seeded on this answer and omitted on its negation (a commercial deal in India); the projects module seeds it.
  */
 export function isSubsidyAvailable(subsidy: SubsidyPack, segment: DealSegment): boolean {
   return subsidy.offered && subsidy.eligibility.segments.includes(segment);
@@ -37,8 +37,8 @@ export function incentiveCapKw(subsidy: SubsidyPack): number | null {
 }
 
 /**
- * The scheme keys every component on a subsidy-path output must carry (`F1-14`, `F1-19`). `M06`
- * fails the output naming the component and the scheme (`F1-34`, `M06-23`); a market declaring
+ * The scheme keys every component on a subsidy-path output must carry. The proposals module
+ * fails the output naming the component and the scheme; a market declaring
  * no subsidy requires nothing, so the gate is dead there rather than absent.
  */
 export function requiredSubsidySchemes(subsidy: SubsidyPack): readonly string[] {
@@ -46,9 +46,9 @@ export function requiredSubsidySchemes(subsidy: SubsidyPack): readonly string[] 
 }
 
 /**
- * The schemes a component on a subsidy-path output does not hold (`F1-19`, `F1-34`). Empty
- * means it passes. `M06`'s Generate gate fails the output naming the component and these
- * schemes (`M06-23`); the DECISION is here, so no module carries the rule.
+ * The schemes a component on a subsidy-path output does not hold. Empty
+ * means it passes. The proposals Generate gate fails the output naming the component and these
+ * schemes; the DECISION is here, so no module carries the rule.
  *
  * A market declaring no subsidy demands nothing, so every component passes there by
  * construction rather than by a caller remembering to skip the check.
@@ -61,8 +61,8 @@ export function unmetSubsidySchemes(
 }
 
 /**
- * The schemes one line of a subsidy-path output does not hold, among those that bind its category
- * (`M06-23`(f), `F1-34`): a panel is read against DCR, and an inverter, a cable, an electrical or
+ * The schemes one line of a subsidy-path output does not hold, among those that bind its category:
+ *a panel is read against DCR, and an inverter, a cable, an electrical or
  * a structure line against nothing the scheme does not bind.
  */
 export function unmetSubsidySchemesOf(
@@ -75,14 +75,14 @@ export function unmetSubsidySchemesOf(
   );
 }
 
-/** A deal the incentive is being offered to at step 3 (`M06-38`). */
+/** A deal the incentive is being offered to at step 3. */
 export interface IncentiveOffer {
   readonly segment: DealSegment;
   readonly systemType: SystemType;
 }
 
 /**
- * Whether the market's incentive is offered to this deal at all (`M06-38`): its segment and its
+ * Whether the market's incentive is offered to this deal at all: its segment and its
  * system type are both ones the scheme reaches. Step 3's *incentive claimed* switch exists, and
  * starts on, exactly where this holds; elsewhere the incentive is not offered and is zero.
  */
@@ -95,9 +95,9 @@ export function isIncentiveOffered(subsidy: SubsidyPack, deal: IncentiveOffer): 
 }
 
 /**
- * Whether the incentive-claim stage may be skipped (`F1-35`). Skippable market-wide where the
- * pack declares no subsidy (`F1-14`), for a project carrying no incentive whatever its segment,
- * and for the segments the pack names. A skipped stage stays in the chain — `M08` owns the
+ * Whether the incentive-claim stage may be skipped. Skippable market-wide where the
+ * pack declares no subsidy, for a project carrying no incentive whatever its segment,
+ * and for the segments the pack names. A skipped stage stays in the chain — projects owns the
  * machine and never removes it.
  */
 export function isIncentiveStageSkippable(

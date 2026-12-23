@@ -1,6 +1,6 @@
 /**
  * `JobTray`'s own words (`packages/ui`'s `JobTray`): the tray's name, its clear act, and the one
- * line its trigger says about the work inside — in three languages (`F3-07`).
+ * line its trigger says about the work inside — in three languages.
  */
 import type { TranslatedText } from '@raylinea/contracts';
 import type { Translator } from '../runtime';

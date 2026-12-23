@@ -7,7 +7,7 @@ import { rowLanesOf, sameLane, type WalkLane, type WalkWhy } from './steel-walks
 import { apart, WALK_MEETS_M, type WalkRoof, type WalkSite } from './steel-walks-site';
 
 /**
- * Where a walkway the design has runs (`T-M05-005`, `K02`), named as the offer named it: from a place
+ * Where a walkway the design has runs, named as the offer named it: from a place
  * people come up, or along the lane among its roof's rows it was offered on.
  */
 

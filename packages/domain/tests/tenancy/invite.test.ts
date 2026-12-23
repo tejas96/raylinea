@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { inviteOutcome, inviteRefusal, numberOnTeam, sendsNothing } from '../../src/tenancy/invite';
 
-describe('inviteOutcome — what an answer to a send means (SCR-M01-07)', () => {
+describe('inviteOutcome — what an answer to a send means', () => {
   it('a 201 is sent', () => {
     expect(inviteOutcome({ status: 201, code: '' })).toBe('sent');
   });

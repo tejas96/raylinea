@@ -5,7 +5,7 @@ const PLACEHOLDERS = ['a', 'b', 'c'] as const;
 
 /**
  * Three team rows' shapes in the list's one card — the face, the name, the line and the roles —
- * while the read is out, so nothing moves when it lands (`SCR-M01-12`, `m-loading`).
+ * while the read is out, so nothing moves when it lands (`m-loading`).
  */
 export function MemberRowsLoading({ label }: MemberRowsLoadingProps) {
   return (

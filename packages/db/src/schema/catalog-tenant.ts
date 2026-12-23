@@ -38,17 +38,17 @@ const tenantId = () =>
     .references(() => tenant.id);
 
 /**
- * The tenant's half of the catalog (`T-M01-027`): every table tenant-scoped, all four always.
+ * The tenant's half of the catalog: every table tenant-scoped, all four always.
  * The ledger and the release pair are append-only — SELECT and INSERT alone for every role under
  * `app_user`; the owning admin role is the one exception, and it writes here only on the admin
- * path — and no catalog table grants DELETE: a product is archived, never deleted (`M01-42`).
+ * path — and no catalog table grants DELETE: a product is archived, never deleted.
  */
 
 /**
- * A tenant's own full SKU (`M01-36`, `M01-39`): usable everywhere a platform item is, invisible
+ * A tenant's own full SKU: usable everywhere a platform item is, invisible
  * to every other tenant, labelled `tenant_provided` by the resolver — the label is not stored.
- * No natural key: a spec-edited variant keeps the listed brand and model (`M01-39`).
- * `certifications` is the scheme-keyed array the tenant entered, never inherited (`M01-39`).
+ * No natural key: a spec-edited variant keeps the listed brand and model.
+ * `certifications` is the scheme-keyed array the tenant entered, never inherited.
  */
 export const tenantCatalogItem = pgTable(
   'tenant_catalog_item',
@@ -87,7 +87,7 @@ export const tenantCatalogItem = pgTable(
       'gin',
       sql`to_tsvector('simple', ${table.brand} || ' ' || ${table.model})`,
     ),
-    /** The scheme-badge filter over the tenant's own entries (`M01-38`). */
+    /** The scheme-badge filter over the tenant's own entries. */
     index('tenant_catalog_item_certifications_idx').using(
       'gin',
       table.certifications.op('jsonb_path_ops'),
@@ -102,7 +102,7 @@ export const tenantCatalogItem = pgTable(
 );
 
 /**
- * A tenant's sparse override on one platform item (`M01-37`): only the changed fields, at most
+ * A tenant's sparse override on one platform item: only the changed fields, at most
  * one per item. An unset field falls through in the resolver; a cleared override keeps its row
  * with every field reset, and its price lives in the ledger alone.
  */
@@ -127,7 +127,7 @@ export const tenantCatalogOverride = pgTable(
 );
 
 /**
- * The append-only dated ledger of a component's rate on an own SKU or an override (`M01-44`):
+ * The append-only dated ledger of a component's rate on an own SKU or an override:
  * the rate on a date is the newest entry on or before it, two entries on one date settled by
  * `sequence` — the ledger's insertion order, an identity column and unique. A null amount is a
  * cleared rate: a dated absence. The currency is the tenant's, stamped at the write.
@@ -178,9 +178,9 @@ export const catalogRateEntry = pgTable(
 );
 
 /**
- * A labelled, append-only publish of the tenant's catalog changes (`M01-43`): the label rides
+ * A labelled, append-only publish of the tenant's catalog changes: the label rides
  * into every design fingerprint and proposal version that used it, and a publish self-stales
- * older pins by comparison (`F8-13`, `F8-14`). The tenant publishes.
+ * older pins by comparison. The tenant publishes.
  */
 export const catalogRelease = pgTable(
   'catalog_release',
@@ -204,9 +204,9 @@ export const catalogRelease = pgTable(
 );
 
 /**
- * One changed item of a release (`M01-43`), as a before and an after — domain's snapshot
- * ENVELOPE, a plain number at rest and re-minted on read — never a list of names (`SCR-M01-15`
- * decision 4). Exactly one of the two item references is set. Immutable with the release.
+ * One changed item of a release, as a before and an after — domain's snapshot
+ * ENVELOPE, a plain number at rest and re-minted on read — never a list of names.
+ * Exactly one of the two item references is set. Immutable with the release.
  */
 export const catalogReleaseLine = pgTable(
   'catalog_release_line',

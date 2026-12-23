@@ -19,7 +19,7 @@ import { useReopenOnArrival } from '../hooks/use-reopen-on-arrival';
 import { QuickAddDuplicateSheet } from './QuickAddDuplicateSheet';
 
 /**
- * Quick add on the web (`SCR-M02-01`): the four fields in a side panel from the editor breakpoint
+ * Quick add on the web: the four fields in a side panel from the editor breakpoint
  * up and a sheet below it, the duplicate sheet over them, and the toast a finished capture leaves.
  * Everything it reads, checks and sends is `useQuickAddScreen`'s, the phone's too; this composes.
  * `onLeft` is the route's move once the panel has gone — closed, or its capture finished.
@@ -50,7 +50,7 @@ export function QuickAddLead({
     },
   });
   useReopenOnArrival(screen.reopen);
-  /* A person who may not add a lead meets the page that does not exist (`F7-48`). */
+  /* A person who may not add a lead meets the page that does not exist. */
   if (!screen.allowed) notFound();
 
   const { referrer } = screen;

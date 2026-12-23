@@ -14,9 +14,9 @@ export interface NewLead {
   /** The tenant currency's minor unit; null where nothing names the bill. */
   readonly monthlyBillMinor: number | null;
   readonly source: LeadSource;
-  /** The "came from" of a referrer who is not a customer (`M02-16`). */
+  /** The "came from" of a referrer who is not a customer. */
   readonly referredByName: string | null;
-  /** When the device — or the import — captured it: shown, never sorted by (`F4-19`). */
+  /** When the device — or the import — captured it: shown, never sorted by. */
   readonly capturedAt: Date;
   readonly key: CreationKey | null;
 }
@@ -28,7 +28,7 @@ export interface MadeLead {
 }
 
 /**
- * A new customer and their lead, waiting unassigned at `new` (`M02-50`), and its creation on the
+ * A new customer and their lead, waiting unassigned at `new`, and its creation on the
  * timeline — on the caller's transaction, which holds the number's lock (`lockPhone`). Every way a
  * lead is created writes it here: quick add, a referral, an import row.
  */

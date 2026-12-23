@@ -22,7 +22,7 @@ export class DevelopmentPushDelivery implements PushDelivery {
   }
 
   /**
-   * A token spelled `dead:<anything>` is reported dead, so the deletion rule (`F6` §F6.2) has a
+   * A token spelled `dead:<anything>` is reported dead, so the deletion rule has a
    * way to be driven without a real provider revoking a real handset. No live token takes this
    * shape: FCM mints base64url with no colon.
    */

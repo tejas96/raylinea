@@ -221,7 +221,7 @@ function SlabRows({ floor, moves, words }: FloorFacts) {
 }
 
 /**
- * The floor (`T-M05-005`, `E32`, More → *The floor*): one roof at a time — how it falls and toward
+ * The floor (`E32`, More → *The floor*): one roof at a time — how it falls and toward
  * what, the slab's thickness and what is in it, its coat and who restores it, the tile and screed, a
  * coba, a garden's soil; the drains, slab joints and house ends it has marked. Each change is one Undo
  * step and the steel is worked out again. A sheet that changes the steel has no ×: *Done* closes it.

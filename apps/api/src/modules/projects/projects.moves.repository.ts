@@ -22,7 +22,7 @@ import { noticePartsNowDue, type PaymentNoticeWords } from './projects.payment-n
 import { projectReadableBy } from './projects.scope.repository';
 
 /*
- * Writing a move (`M08-14`): the board's position and the ledger row in ONE write, the
+ * Writing a move: the board's position and the ledger row in ONE write, the
  * waits a forward move closes (ruling 2026-11-10), the timeline entry, and the manager's notice
  * when the move was not theirs — so nothing moves in silence.
  */
@@ -51,7 +51,7 @@ export interface MoveNotice {
     why: ProjectMoveWhy,
   ) => Promise<(language: UiLanguage) => NoticeWords>;
   readonly quietHours: TenantQuietHours;
-  /** The money notices a forward move may raise: a part that falls due (`M11-11`). */
+  /** The money notices a forward move may raise: a part that falls due. */
   readonly payments?: PaymentNoticeWords;
 }
 

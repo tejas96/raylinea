@@ -22,7 +22,7 @@ import type { SteelTileFigures } from './steel-figures-view';
 import type { SteelTurnedView } from './steel-rails-view';
 
 /**
- * What the Structure step's card shows (`T-M05-005`, `A1`, `M18`, `R11`): each kind of roof a line with
+ * What the Structure step's card shows: each kind of roof a line with
  * its frames and their figures, the question that comes first, the storm facts while they are not in,
  * and one yes.
  */

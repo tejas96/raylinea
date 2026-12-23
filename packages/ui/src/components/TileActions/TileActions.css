@@ -1,7 +1,7 @@
 /* TileActions — a list tile's foot: small LABELLED pills below a thin --line-tile rule, never
    unlabelled round icons. The pill is 36 tall and the target 44: the transparent difference
    belongs to the target, which Pressable owns. The pill's fill is the opposite of what holds it
-   (F7-15) — white inside the grey tile. Its height, side padding, icon and inner gap are the
+   — white inside the grey tile. Its height, side padding, icon and inner gap are the
    design system's drawing and on no token scale, so they are named here. The words take the
    nearest type step, --fs-body-sm, and are free to wrap: a translated word never clips. */
 

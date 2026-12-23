@@ -4,7 +4,7 @@ import { proposalCoverWords } from '../src/copy/proposal-document-cover';
 import { createTranslator } from '../src/runtime';
 
 /*
- * The cover's validity line (`M06-15`) prints the days the server read off the terms — never a
+ * The cover's validity line prints the days the server read off the terms — never a
  * guess from the reader's language. Only what the cover's words read is filled in.
  */
 function coverOf(validityDays: number | null): ProposalDraftValueSet {

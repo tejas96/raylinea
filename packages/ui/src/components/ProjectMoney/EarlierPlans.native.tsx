@@ -10,7 +10,7 @@ import { projectCard } from '../ProjectDetail/ProjectDetailParts.native';
 import { amountsOf } from './ProjectMoney.logic';
 import type { EarlierPlansProps } from './ProjectMoney.parts.types';
 
-/** The earlier plan under the live one, on the phone (`T-M06-025`, `M11-14`): one folded card. */
+/** The earlier plan under the live one, on the phone: one folded card. */
 export function EarlierPlans({ plans, words }: EarlierPlansProps) {
   const format = useFormat();
   const [open, setOpen] = useState(false);

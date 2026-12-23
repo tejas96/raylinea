@@ -4,7 +4,7 @@ import { can, limitsOn, visibilityIn } from './policy';
 import { inMatrixOrder, ROLE_PRESETS, type RolePreset } from './roles';
 
 /**
- * The grant line on Assign Roles (`SCR-M01-13`, `M01-20`): which held presets speak in the one
+ * The grant line on Assign Roles: which held presets speak in the one
  * sentence that says what a person can do. A held preset another held preset already covers is
  * left out, so EPC Owner speaks alone; the speakers together still hold exactly what the whole
  * set holds (Law 11). The sentence's words are `packages/i18n`'s, one clause per speaker.
@@ -12,7 +12,7 @@ import { inMatrixOrder, ROLE_PRESETS, type RolePreset } from './roles';
  * No two presets cover each other in today's matrix (a test holds it), so no tie needs breaking.
  */
 export interface GrantLine {
-  /** In F2's order (F2-25). Empty when no preset is held. */
+  /** In F2's order. Empty when no preset is held. */
   readonly speakers: readonly RolePreset[];
 }
 

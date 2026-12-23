@@ -1,5 +1,5 @@
 /**
- * The studio's daylight scene and the marks drawn on its picture (`T-M05-002`): the sky's light,
+ * The studio's daylight scene and the marks drawn on its picture: the sky's light,
  * the ground's light and the walls' plaster; a corner's white, a tag's shade, a refusal's red and
  * the setback line's orange and the stairs' clear strip's green; the height view's and sunlight's
  * keys (part g).
@@ -7,7 +7,7 @@
  * palette; only the roof's line (`scene-line`) steps brighter in dark, beside the dark glass.
  */
 /**
- * The colours a roof's material is sold in, as daylight shows them (`T-M05-002`, part e, roof
+ * The colours a roof's material is sold in, as daylight shows them (part e, roof
  * looks): a sheet's paint, a tile's clay, a slab's stone. Each lies under its material's pattern in
  * 3D; which material comes in which is domain's (`roof-look.ts`).
  */
@@ -48,7 +48,7 @@ export const DAYLIGHT = {
   'scene-bad': '#C4432C',
   'scene-setback': '#FF8A2A',
   'scene-clear': '#2EB86E',
-  // The height view's key (`T-M05-002`, part g, board G7): low to high. Art over the picture, never
+  // The height view's key: low to high. Art over the picture, never
   // words; each band is also named in metres on the key.
   'scene-height-1': '#2B5FD9',
   'scene-height-2': '#21A8A8',
@@ -101,7 +101,7 @@ export const DAYLIGHT = {
   'scene-kind-power': '#FACC15',
   'scene-kind-building': '#E2E8F0',
   'scene-kind-fixture': '#FDBA74',
-  // Solar panels (`T-M05-004`): their frame, their glass and its cell lines; the same seen from
+  // Solar panels: their frame, their glass and its cell lines; the same seen from
   // straight above, where the matte picture needs a lighter glass; and a panel offered, not placed.
   'scene-panel-frame': '#E5E7E9',
   'scene-panel-glass': '#172A50',
@@ -117,12 +117,12 @@ export const DAYLIGHT = {
   'scene-cell-line': '#3F5378',
   'scene-cell-line-poly': '#6F8FD0',
   'scene-cell-frame': '#AEB4BB',
-  // Walkways (`T-M05-005`), each in the colour of what it is made of: FRP grating's grey, aluminium,
+  // Walkways, each in the colour of what it is made of: FRP grating's grey, aluminium,
   // rubber pads. GI is the steel's own zinc; pavers the roof's concrete. Never a colour that says safe.
   'scene-walk-frp': '#9A9C96',
   'scene-walk-aluminium': '#C9CED2',
   'scene-walk-rubber': '#3D4247',
-  // The strings of panels (`T-M05-006`), each its own colour on the panels and on its cable: art, never
+  // The strings of panels, each its own colour on the panels and on its cable: art, never
   // words; a dark number stands on it. None is an offer's blue, a warning's amber, a refusal's red, or
   // the earth wire's green, so a colour never says more than which string it is.
   'scene-string-1': '#1FC0AE',
@@ -195,7 +195,7 @@ export const SKY_TOKENS = [
 
 /**
  * Every scene colour's name: daylight's; the roof's line, which steps brighter in dark; and the light
- * zinc of the hot-dip steel under the panels (`T-M05-005`), a little lighter in dark so a thin bar
+ * zinc of the hot-dip steel under the panels, a little lighter in dark so a thin bar
  * still reads.
  */
 export const SCENE_TOKENS = [

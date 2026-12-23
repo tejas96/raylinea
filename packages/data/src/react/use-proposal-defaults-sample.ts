@@ -9,9 +9,9 @@ import {
 import type { ProposalTemplateScreen } from './use-proposal-template-screen';
 
 /**
- * Proposal defaults' sample document, as both apps draw it (`T-M01-030`): the screen's snapshot —
+ * Proposal defaults' sample document, as both apps draw it: the screen's snapshot —
  * the company's defaults over the sample deal — dated today, with the company's logo and cover
- * photo, through `useProposalReaderDocument`. The words are the caller's (`architecture.md` §2).
+ * photo, through `useProposalReaderDocument`. The words are the caller's.
  * `null` until the page and the market's names are read.
  */
 export function useProposalDefaultsSample<W>(

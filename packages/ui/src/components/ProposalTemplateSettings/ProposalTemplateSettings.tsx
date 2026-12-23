@@ -183,7 +183,7 @@ function Body(props: ProposalTemplateSettingsProps) {
 }
 
 /**
- * Proposal defaults (`SCR-M01-19`, `T-M01-030`): the builder's own frame over seven parts, the page
+ * Proposal defaults: the builder's own frame over seven parts, the page
  * each feeds beside it, and the builder step's own controls as its editor.
  */
 export function ProposalTemplateSettings(props: ProposalTemplateSettingsProps) {

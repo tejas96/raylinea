@@ -12,7 +12,7 @@ import {
 } from '../../src/studio/scene-detail';
 
 /**
- * How much detail the 3D view draws (`T-M05-002`, G034): full, a step lower on a small device, and
+ * How much detail the 3D view draws: full, a step lower on a small device, and
  * a step lower again each time it draws slowly while it moves; never back up.
  */
 describe('the detail the view opens at', () => {

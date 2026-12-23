@@ -26,7 +26,7 @@ import { OtpService } from './internal/otp.service';
 
 /**
  * The reader's language for the code message: the first `Accept-Language` tag the product
- * ships (`F3-03`), else the source language. Nothing about the account is known yet at request
+ * ships, else the source language. Nothing about the account is known yet at request
  * time — the message goes to a phone, not a user.
  */
 function languageOf(req: Request): UiLanguage {
@@ -59,7 +59,7 @@ export class AuthController {
     refresh: 'session-cookie',
     signOut: 'session',
     signOutEverywhere: 'session',
-    // Public so a signed-out visitor is answered, not refused (`D104`); the handler resolves.
+    // Public so a signed-out visitor is answered, not refused; the handler resolves.
     session: 'public',
   })
   handler(@Req() req: Request) {

@@ -7,7 +7,7 @@ import { useMemo } from 'react';
 import { useSpreadsheetFile } from '../../../lib/use-spreadsheet-file';
 
 /**
- * The import wizard opened from Catalog settings on the web (`SCR-M01-17`): what it draws is
+ * The import wizard opened from Catalog settings on the web: what it draws is
  * `useCatalogImportPanel`'s, the phone's too; the catalog's words name it, `CatalogImport` draws
  * it. The web's own part is the file picker. Mounted only while open, so each opening starts on
  * the file step with nothing held from the last.

@@ -8,7 +8,7 @@ import { roofLinesOf } from '../../src/studio/roof-lines';
 import { sideBearing } from '../../src/studio/roof-slope-way';
 import { FACTS, p } from './roof-meet-support';
 
-/** A line taken off or dragged, a face turned (`T-M05-002`, the pencil plan's 4.3). */
+/** A line taken off or dragged, a face turned (the pencil plan's 4.3). */
 
 import { finished, flat, LATITUDE, line } from './roof-line-support';
 

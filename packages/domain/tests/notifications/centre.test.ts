@@ -9,10 +9,10 @@ import { NOTIFICATION_REGISTRY, typeGroupOf } from '../../src/notifications/regi
 import { NOTIFICATION_TYPES } from '../../src/notifications/types';
 
 /**
- * The notification centre's three decisions (`F6-12`, `F6-17`, `F6-19`): how far back it reads,
+ * The notification centre's three decisions: how far back it reads,
  * which types a group filter admits, and which items group together.
  *
- * Every day is the TENANT's calendar day (`F1-10`), never the server's.
+ * Every day is the TENANT's calendar day, never the server's.
  */
 const IST = 'Asia/Kolkata';
 const MS_PER_DAY = 24 * 60 * 60 * 1_000;
@@ -33,14 +33,14 @@ const otherStandardType = NOTIFICATION_TYPES.find(
 );
 if (otherStandardType === undefined) throw new Error('the registry must carry two standard types');
 
-describe('centreHorizonStart — how far back the centre reads (F6-19)', () => {
+describe('centreHorizonStart — how far back the centre reads', () => {
   it('starts exactly the horizon before now', () => {
     const now = at('2026-09-24T12:00:00Z');
     expect(now - centreHorizonStart(now)).toBe(NOTIFICATION_CENTRE_HORIZON_DAYS * MS_PER_DAY);
   });
 });
 
-describe('typesInGroups — which types a group filter admits (F6-17)', () => {
+describe('typesInGroups — which types a group filter admits', () => {
   it.each([
     ['one group', ['sales'] as const],
     ['two groups', ['sales', 'payments'] as const],
@@ -58,7 +58,7 @@ describe('typesInGroups — which types a group filter admits (F6-17)', () => {
   });
 });
 
-describe('centreGroupKey — which items group (F6-12)', () => {
+describe('centreGroupKey — which items group', () => {
   const key = (
     type: (typeof NOTIFICATION_TYPES)[number],
     subjectKind: 'tenant' | 'user_account',

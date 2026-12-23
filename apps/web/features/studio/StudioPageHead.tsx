@@ -5,7 +5,7 @@ import { IconButton, LargeTitle, PageTrail, ShellGlyph } from '@raylinea/ui';
 /**
  * A studio page's head, the app's own pattern: the way back above the title —
  * the leads, then the lead the design hangs on once it is read; or, when the Proposals page opened
- * it, Proposals alone, so the way back returns there (`T-M05-001b`) — and the large title with its
+ * it, Proposals alone, so the way back returns there — and the large title with its
  * one summary line.
  */
 export function StudioPageHead({

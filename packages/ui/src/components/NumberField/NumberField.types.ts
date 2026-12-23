@@ -38,7 +38,7 @@ export interface NumberFieldWords {
  *
  * **Out-of-range has two behaviours and the caller picks one.** `outOfRange="clamp"` (default) is the
  * dimension answer — the nearest legal value is committed and the field says so rather than snapping
- * silently. `outOfRange="refuse"` is the money answer (`SCR-M11-03`): nothing is committed, the
+ * silently. `outOfRange="refuse"` is the money answer: nothing is committed, the
  * constraint is stated in place, and `refusalPath` names the reversal. Same rule `TimeField` applies
  * to a calling window.
  *
@@ -55,7 +55,7 @@ export interface NumberFieldProps {
   focusRequest?: number;
   /**
    * The figure, or none: with no `value` the field is UNSET — an empty box beside its unit, never
-   * `0`. A figure nobody declared has no tier that could qualify it (`F8-01`), which is why this
+   * `0`. A figure nobody declared has no tier that could qualify it, which is why this
    * port does not take the design system's `0` default. An empty draft committed on an unset field
    * leaves it unset; `onCommit` only ever receives a figure.
    */
@@ -69,7 +69,7 @@ export interface NumberFieldProps {
    */
   startDraft?: string;
   /**
-   * The person emptied a field that held a figure — a price taken away (`M01-37`). Without it an
+   * The person emptied a field that held a figure — a price taken away. Without it an
    * empty draft restores the last figure, as before.
    */
   onClear?: () => void;
@@ -90,13 +90,13 @@ export interface NumberFieldProps {
   precision?: number;
   label?: TranslatedText;
   /**
-   * The label is spoken and not shown — a row of fields whose column already names them
-   * (`SCR-M01-15`'s version rows). The field keeps its accessible name.
+   * The label is spoken and not shown — a row of fields whose column already names them.
+   * The field keeps its accessible name.
    */
   labelSpokenOnly?: boolean;
   /**
    * The input's accessible name **when no visible `label` is drawn** — a repeated line that labels
-   * its column once (`SCR-M01-20`: *"Share of Second instalment"*). The stepper buttons take the
+   * its column once (*"Share of Second instalment"*). The stepper buttons take the
    * same name. Ignored when `label` is set.
    */
   ariaLabel?: TranslatedText;
@@ -105,12 +105,12 @@ export interface NumberFieldProps {
   disabled?: boolean;
   density?: 'expressive' | 'functional';
   /**
-   * The one large figure a step is about — the proposal's price (`T-M06-005`): a taller well and the
+   * The one large figure a step is about — the proposal's price: a taller well and the
    * display face. Never a second size of ordinary field; `density` keeps that choice.
    */
   hero?: boolean;
   /**
-   * The figure IS the field (`T-M06-004`): no well and no edge — the display face on whatever holds
+   * The figure IS the field: no well and no edge — the display face on whatever holds
    * it, which draws the frame and shows focus. Only where the printed figure is tapped to change.
    */
   plain?: boolean;
@@ -129,7 +129,7 @@ export interface NumberFieldProps {
    */
   error?: ReactNode;
   /**
-   * Display the amount in the active market's currency and grouping (F1 / F3-20). The field is
+   * Display the amount in the active market's currency and grouping. The field is
    * EDITED as a plain number and the committed value is always a number — formatting never leaks
    * into it. `unit` stays the suffix for "m" and "kWp" and is ignored here.
    *
@@ -152,7 +152,7 @@ export interface NumberFieldProps {
    * says so rather than snapping silently.
    *
    * `refuse` — **nothing is committed.** The last good value is restored, the constraint is stated in
-   * place in danger words, and `refusalPath` names the honest route (`SCR-M11-03`). An amount is a
+   * place in danger words, and `refusalPath` names the honest route. An amount is a
    * **record of something that happened**, so a clamp writes a figure the person did not type.
    */
   outOfRange?: OutOfRangeMode;
@@ -168,22 +168,22 @@ export interface NumberFieldProps {
    * The +/− buttons and the ArrowUp/ArrowDown nudge. Defaults to `!currency`: **`step` and stepper
    * buttons are a dimension's grammar**, and nobody arrives at a received payment by pressing + eleven
    * times. With them the figure sits centred between them; without, it starts at the left in
-   * `Input`'s sans face, an amount in the mono face (`F7-09`), and the unit closes the field.
+   * `Input`'s sans face, an amount in the mono face, and the unit closes the field.
    */
   steppers?: boolean;
   /**
-   * The provenance of a pre-filled value (MS1-01) — "from survey, 12 Mar", or the estimated tier on
-   * SCR-M01-16's engine-extracted specifications. Renders directly under the field, above the hint.
+   * The provenance of a pre-filled value — "from survey, 12 Mar", or the estimated tier on
+   * the engine-extracted specifications. Renders directly under the field, above the hint.
    */
   provenance?: ProvenanceProps | ProvenanceTierSpec;
   /**
-   * A person replaced a derived default (`M05-72`, `MS10-13`, `M05-65`). One treatment, rendered by
+   * A person replaced a derived default. One treatment, rendered by
    * `FieldOverride`: the marker, the superseded value and the reset, in that order, **directly under
    * the field and above its provenance line**, which is a different axis and keeps its own slot.
    */
   override?: FieldOverrideSpec | ReactNode;
   /**
-   * **Which layer supplied this value** (`SCR-M01-15`) — rendered by `ValueSource` in the same place
+   * **Which layer supplied this value** — rendered by `ValueSource` in the same place
    * the override line uses. **Mutually exclusive with `override`, and the field enforces it:** an
    * overridden value's own line already says "yours, not the layer's", and two markers under one
    * number make the reader work out which is speaking.

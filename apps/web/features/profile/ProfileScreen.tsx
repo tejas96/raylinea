@@ -19,9 +19,9 @@ import { useAppearance } from '../../lib/appearance';
 import { openImagePicker, useImageFile } from '../../lib/use-image-file';
 
 /**
- * Profile & preferences (`SCR-M01-11`): every person's own page, open to every preset (the
+ * Profile & preferences: every person's own page, open to every preset (the
  * settings row `profile`). What it draws is `useProfileScreen`'s, the phone's too; the web's own
- * part is the file picker. A language applies through the provider, which saves it (`F3-04`);
+ * part is the file picker. A language applies through the provider, which saves it;
  * the appearance is kept on this browser.
  */
 export function ProfileScreen() {

@@ -2,7 +2,7 @@ import type { SteelYes } from '@raylinea/data/react';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { roofsWord } from './StudioSteelLines';
 
-/** The yes's words (`T-M05-005`): one frame's own, both, the other roof's, or turning the panels first. */
+/** The yes's words: one frame's own, both, the other roof's, or turning the panels first. */
 export function yesWord(yes: SteelYes | null, words: StudioCanvasWords) {
   const said = words.steel.roofs;
   if (yes === null) return words.steel.use;

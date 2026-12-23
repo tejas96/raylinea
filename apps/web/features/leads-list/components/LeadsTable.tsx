@@ -38,9 +38,9 @@ function listSortOf(sort: DataTableSort): LeadsListSort | null {
 }
 
 /**
- * The leads at the table's width (`SCR-M02-03`), as OneOhm draws a table — lines, no card: the lead
+ * The leads at the table's width, as OneOhm draws a table — lines, no card: the lead
  * (name, number, city), stage, source, the monthly bill in the tenant's currency with its one tier
- * on the head and sortable (`M02-40`), owner, what comes next and the last activity. The server
+ * on the head and sortable, owner, what comes next and the last activity. The server
  * orders every page, and `DataTable` re-sorts the rows it holds by the active column — so each key
  * must order exactly as the server does: the bill in whole minor units, never a float, and a lead
  * whose bill is unknown last either way.

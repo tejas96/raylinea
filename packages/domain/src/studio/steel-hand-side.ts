@@ -1,7 +1,7 @@
 import type { LegEnd, LineSlides, SteelHand, SteelHandLists, SteelLine, TentSide } from './steel';
 
 /**
- * A tent's two sides in one hand (`T-M05-005`): the only place that writes the stored `far` or reads
+ * A tent's two sides in one hand: the only place that writes the stored `far` or reads
  * what is in it. Everything else reads a hand as one side sees it and changes that, so a reader and a
  * writer of a plain row serve both sides of a tent as they are. The leg lines, their ids and the row's own words
  * are the row's: both sides stand on them.

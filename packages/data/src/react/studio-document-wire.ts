@@ -64,7 +64,7 @@ const saveBytesOf = (document: StudioDocument): number =>
   new TextEncoder().encode(JSON.stringify(wireDocument(document))).length + SAVE_ROOM_BYTES;
 
 /**
- * The document's save stays under what the api takes (`T-M05-003`): roofs, things, rows and wiring each fit
+ * The document's save stays under what the api takes: roofs, things, rows and wiring each fit
  * at their caps, but not all at once, so a change past it is refused before it is sent.
  */
 export const fitsSave = (document: StudioDocument): boolean =>

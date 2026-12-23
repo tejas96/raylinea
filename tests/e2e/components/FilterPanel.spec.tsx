@@ -5,7 +5,7 @@ import type { FilterDimension } from '@raylinea/ui';
 import { HeldFilterPanel } from './FilterPanel.story';
 
 /**
- * Design-system change 8 (`SCR-M01-15`, design-system change 8): one column of sections at every width, a hairline between,
+ * Design-system change 8 (design-system change 8): one column of sections at every width, a hairline between,
  * *Clear all* once in the footer, every flag a `Switch` row in a last *Show* section, a chip list
  * longer than six capped behind *Show all*, and a dimension under a value folded as one
  * `Accordion` line that shows only while the value is chosen and is cleared when it is not.
@@ -13,7 +13,7 @@ import { HeldFilterPanel } from './FilterPanel.story';
 const en = await createTranslator('en');
 const words = filterPanelWords(en.t);
 
-/* A screen's dimensions are the screen's own words — catalog data here, as `SCR-M01-15`'s board
+/* A screen's dimensions are the screen's own words — catalog data here, as the board
    passes them. Only the panel's own words are asserted, and they come from the catalog. */
 const PANELS = 'Panels';
 const PANEL_SPECS = { key: 'kind', value: PANELS, group: en.t('Panel specs') };

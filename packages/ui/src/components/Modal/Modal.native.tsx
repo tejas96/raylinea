@@ -80,7 +80,7 @@ export function Modal({
     if (!open) {
       return;
     }
-    // Reduced motion shows the dialog at its end state at once (`F7-51` floor 3).
+    // Reduced motion shows the dialog at its end state at once.
     if (reduced) {
       enter.setValue(1);
       return;

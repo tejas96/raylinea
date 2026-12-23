@@ -76,7 +76,7 @@ interface OptionRowProps {
  * and `accessibilityState.disabled` is what makes that row SAY it is off while staying reachable
  * (the web half's `aria-disabled`); the plain prop would take it out of the walk entirely.
  *
- * **WHICH ONE IS PICKED IS SPOKEN, not left to the tick and the bold weight** (`F7-12`). The web
+ * **WHICH ONE IS PICKED IS SPOKEN, not left to the tick and the bold weight**. The web
  * half's `aria-selected` and this `accessibilityState.selected` are one declaration in the
  * primitive's vocabulary, mapped per platform. The `option` role itself is the row's structural
  * word inside `role="listbox"`, so it sits on the row rather than on the press target — the same

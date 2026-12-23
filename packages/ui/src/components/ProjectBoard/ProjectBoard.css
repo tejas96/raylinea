@@ -1,4 +1,4 @@
-/* ProjectBoard — the board under its large title (`SCR-M08-01`, the picked design). Sized from its
+/* ProjectBoard — the board under its large title (the picked design). Sized from its
    own room: the wrapper is the container, so a rule on the board itself can ask how wide it is.
    Narrow, one column as the phone draws it; at 960 px of room, the desk's frame — the list top
    across the page, the day's work beside the table. */

@@ -1,4 +1,4 @@
-# Site details (`SCR-M05-01`, T-M05-001a): the design's site opens at its address with the lead's
+# Site details: the design's site opens at its address with the lead's
 # address and state filled and no location yet, so *Start design* says why it is off; Coordinates takes the two numbers a rep types, the pin
 # stands under the map, and *Start design* saves the site and opens the design's studio.
 appId: com.raylinea.app

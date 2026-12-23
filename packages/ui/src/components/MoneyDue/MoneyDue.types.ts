@@ -3,7 +3,7 @@ import type { MoneyDueGroup, MoneyDueGroupView, Read } from '@raylinea/domain';
 import type { FocusAfter } from '../../primitives/FocusAfter';
 
 /**
- * Money due (`SCR-M11-01`, `M11-54`, design A): the one total to collect in the hero with the late
+ * Money due (design A): the one total to collect in the hero with the late
  * and due-today tiles and what came in this month, then the parts grouped — late, due today, part
  * paid — each longest waiting first and showing its first few until *Show all*. Late from the day
  * after a part fell due, no grace and no threshold. A row opens its project's payments; *Remind*

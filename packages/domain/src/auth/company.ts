@@ -2,7 +2,7 @@ import type { RolePreset } from '../authz/roles';
 import { homeFor } from '../shell/home';
 import type { SessionUser } from './session';
 
-/** A signed-in person belongs inside only with a company; without one they belong on the company step (`M01-10`). */
+/** A signed-in person belongs inside only with a company; without one they belong on the company step. */
 export function hasCompany(user: SessionUser | null): boolean {
   return user !== null && user.tenant !== null;
 }

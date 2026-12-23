@@ -14,7 +14,7 @@ export type CountBadgeTone = 'danger' | 'accent' | 'warning' | 'info' | 'success
 
 export interface CountBadgeProps {
   /**
-   * The number of unread items, read **from the record** (`F6-17`) — never from push state, so it
+   * The number of unread items, read **from the record** — never from push state, so it
    * always matches the list it opens. `true` falls back to a bare dot for the rare case where a
    * count genuinely isn't known; prefer a number.
    */
@@ -82,18 +82,18 @@ interface AppHeaderOwnProps {
    */
   brand?: ReactNode;
   /**
-   * The **tenant's** identity — a `TenantMark` (`MS12-19`). The other half of the pair, and a
+   * The **tenant's** identity — a `TenantMark`. The other half of the pair, and a
    * different job: the product mark says which application this is, the tenant mark says whose.
    * Pass it even when `brand` is omitted, which is the desktop case — the rail carries the product
    * mark and the header carries the tenant's, so the top bar is never identity-less.
    */
   tenant?: ReactNode;
-  /** The **global** search box (`F6-20`) — one box, in the shell. A list filter is not this. */
+  /** The **global** search box — one box, in the shell. A list filter is not this. */
   search?: ReactNode;
   actions?: ReactNode;
   /**
    * **Work the person walked away from** — a `JobTray`. It lives in the shell because that is the
-   * only layer that outlives the screen which started it (`M02-21`). Rendered **before** the bell:
+   * only layer that outlives the screen which started it. Rendered **before** the bell:
    * the bell says something happened while you were elsewhere, the tray says something is still
    * happening while you are elsewhere.
    */
@@ -110,7 +110,7 @@ export type AppHeaderProps = AppHeaderOwnProps & (AppHeaderQuiet | AppHeaderWith
 export interface MobileTopBarProps {
   /**
    * The tenant's company name — plain words after the mark, bold, one line, cut by an ellipsis.
-   * Not a control: V1 has no company switcher (`T-SHELL-001`), and a grey chip reads as one.
+   * Not a control: V1 has no company switcher, and a grey chip reads as one.
    */
   company?: string;
   /** The Search button's name, in the reader's language — the bar holds no English of its own. */
@@ -121,11 +121,11 @@ export interface MobileTopBarProps {
   notificationsName?: TranslatedText;
   /** The product mark. Defaults to the 32 `LogoTile`. */
   brand?: ReactNode;
-  /** Opens the global search door — the phone's half of `F6-20`. */
+  /** Opens the global search door on the phone. */
   onSearchClick?: () => void;
   /** The `JobTray`, before the bell. */
   jobs?: ReactNode;
-  /** Unread count, read from the record (`F6-17`). */
+  /** Unread count, read from the record. */
   notifications?: number | boolean;
   onNotificationsClick?: () => void;
   /** The 44 avatar. */
@@ -133,7 +133,7 @@ export interface MobileTopBarProps {
   /** Back button or menu, before the mark. */
   leading?: ReactNode;
   /**
-   * A page opened from a list (`SCR-M01-05`, `m-settings`): its title, after `leading`, in place of
+   * A page opened from a list (`m-settings`): its title, after `leading`, in place of
    * the product tile and the company — the bar shows its way back and its title. It wraps rather
    * than cuts, so a longer language keeps every word.
    */
@@ -175,10 +175,10 @@ export interface ShellGlyphProps {
   size?: ShellGlyphSize;
   /**
    * `secondary` at rest, `inverse` on the near-black pill, `primary` on a state's mark and in a
-   * round shell button, `accent` in a settings row's icon circle (`SCR-SHELL-01`, *More*), `danger`
+   * round shell button, `accent` in a settings row's icon circle (*More*), `danger`
    * on a `Button` whose `tone` is `danger`, so the glyph matches its words, `info` in an info icon
-   * circle (`SCR-M01-06`'s demo door), `success` on a granted line (`SCR-M01-10`'s role card),
-   * `warning` on the billing strip's `Paused` mark (`SCR-M12-02`). `current` takes the colour of
+   * circle, `success` on a granted line,
+   * `warning` on the billing strip's `Paused` mark. `current` takes the colour of
    * what holds it — the words beside it on the web, `GlyphInkContext` on the phone.
    */
   tone?:
@@ -208,7 +208,7 @@ export interface AppShellProps {
   /** `<AppHeader />`. */
   header?: ReactNode;
   /**
-   * `SCR-SHELL-06`'s billing strip: pinned between the header and the scrolling content, never in
+   * The billing strip: pinned between the header and the scrolling content, never in
    * the header (decision 12) and never scrolled away. The slot part draws its own room.
    */
   strip?: ReactNode;

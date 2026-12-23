@@ -5,7 +5,7 @@ import { standardSplits } from './settings-rows';
 
 const split = (...percents: string[]) => percents.map(percentToBasisPoints);
 
-describe('allocationVerdict — exactly 100.00, no tolerance (M01-54)', () => {
+describe('allocationVerdict — exactly 100.00, no tolerance', () => {
   it.each([
     { lines: split('10.00', '60.00', '20.00', '10.00'), state: 'met', remainder: 0 },
     { lines: split('30.00', '60.00', '10.00'), state: 'met', remainder: 0 },

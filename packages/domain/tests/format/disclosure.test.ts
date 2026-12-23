@@ -3,8 +3,8 @@ import { basisLineOf, tierFitsBasis } from '../../src/format/disclosure';
 import { PROVENANCE_TIERS } from '../../src/format/qualified';
 
 /**
- * `F8-20` / `F8-22` — which honesty line a document carries is read off two facts: whether a design
- * stands behind it, and how that design's roof was captured. `F8-21` — a document with no design
+ * Which honesty line a document carries is read off two facts: whether a design
+ * stands behind it, and how that design's roof was captured. A document with no design
  * holds only heuristic figures. LITERAL answers, so a reorder of the tier tuple cannot move them.
  */
 describe('basisLineOf', () => {
@@ -15,7 +15,7 @@ describe('basisLineOf', () => {
     { roofTier: 'estimated' },
     { roofTier: 'assumed' },
   ] as const)(
-    'a document without a design carries the indicative line, whatever survey exists (F8-20)',
+    'a document without a design carries the indicative line, whatever survey exists',
     ({ roofTier }) => {
       expect(basisLineOf({ designed: false, roofTier })).toBe('indicative-basis');
     },
@@ -28,7 +28,7 @@ describe('basisLineOf', () => {
     { roofTier: null, line: 'remote-survey' },
     { roofTier: 'measured', line: null },
   ] as const)(
-    'a design on a roof not measured on site carries the remote-survey line (F8-22)',
+    'a design on a roof not measured on site carries the remote-survey line',
     ({ roofTier, line }) => {
       expect(basisLineOf({ designed: true, roofTier })).toBe(line);
     },
@@ -42,7 +42,7 @@ describe('tierFitsBasis', () => {
     { tier: 'estimated', withoutDesign: true },
     { tier: 'assumed', withoutDesign: true },
   ] as const)(
-    'a document without a design takes only estimated or assumed figures (F8-21)',
+    'a document without a design takes only estimated or assumed figures',
     ({ tier, withoutDesign }) => {
       expect(tierFitsBasis({ designed: false, roofTier: null }, tier)).toBe(withoutDesign);
       expect(tierFitsBasis({ designed: false, roofTier: 'measured' }, tier)).toBe(withoutDesign);

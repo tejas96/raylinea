@@ -7,7 +7,7 @@ import { EngineerGroup, EngineerLine, lookOf } from './StudioSteelEngineerLines'
 import { faultFiguresOf } from './steel-note-line';
 
 /**
- * The checker's marks at the head of the engineer's list (`T-M05-005`, `E25`, plan §7.5): each place by
+ * The checker's marks at the head of the engineer's list (`E25`, plan §7.5): each place by
  * its row (and leg), what is there and what the rule asks; the same places stand orange on the steel
  * while the list is open, and a tap flies to the row.
  */

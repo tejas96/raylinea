@@ -28,8 +28,8 @@ export interface LandingRow {
 }
 
 /**
- * How a join ended (`M01-13`): the company joined — or joined already by this same person, whose
- * repeat answers as the join did (`F4-07`) — or the one reason nothing was written: the link no
+ * How a join ended: the company joined — or joined already by this same person, whose
+ * repeat answers as the join did — or the one reason nothing was written: the link no
  * longer lands (answered, withdrawn or run out), or the person is already on this team.
  */
 export type AcceptOutcome =
@@ -73,7 +73,7 @@ export class InvitationAdminRepository {
     return { ...row, roles: carried.map((r) => r.rolePreset) };
   }
 
-  /** The join (`M01-13`): one transaction, never a half-joined state. */
+  /** The join: one transaction, never a half-joined state. */
   async accept(tokenHash: string, userId: string, now: number): Promise<AcceptOutcome> {
     return this.db.transaction((tx) => acceptInvitation(tx, { tokenHash, userId, now }));
   }
@@ -82,7 +82,7 @@ export class InvitationAdminRepository {
 /**
  * The join as one step on the caller's transaction, exported so its atomicity can be PROVEN: a
  * failure anywhere after it rolls every row it wrote back — the membership, its roles, the
- * invitation's flip, the name and the entry — and the invitation still lands (`M01-13`).
+ * invitation's flip, the name and the entry — and the invitation still lands.
  */
 export async function acceptInvitation(
   tx: DbTransaction,
@@ -118,7 +118,7 @@ export async function acceptInvitation(
       coachMarksDismissed: 0,
       authorizationVersion: 0,
       createdAt: at,
-      // The inviter set these roles (`SCR-M01-10` ruling 15), in the same write as the roles.
+      // The inviter set these roles, in the same write as the roles.
       rolesSetByUserId: row.inviterUserId,
     })
     .returning({ id: tenantMembership.id });
@@ -127,7 +127,7 @@ export async function acceptInvitation(
     .select({ rolePreset: invitationRole.rolePreset })
     .from(invitationRole)
     .where(eq(invitationRole.invitationId, row.id));
-  // The contract refuses an empty set before anything sends (F2-21); a row without one is a
+  // The contract refuses an empty set before anything sends; a row without one is a
   // broken store, not a person to admit with nothing.
   if (carried.length === 0) throw new Error('an invitation carries at least one preset');
   await tx.insert(membershipRole).values(
@@ -141,7 +141,7 @@ export async function acceptInvitation(
     .update(invitation)
     .set({ status: 'accepted', acceptedAt: at })
     .where(eq(invitation.id, row.id));
-  // The inviter's spelling is the first run's pre-fill (`M01-14`); a name the person already chose stays.
+  // The inviter's spelling is the first run's pre-fill; a name the person already chose stays.
   await tx
     .update(userAccount)
     .set({ name: row.inviteeName })

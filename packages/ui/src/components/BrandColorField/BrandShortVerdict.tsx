@@ -5,7 +5,7 @@ import { VERDICT_GLYPH } from './BrandVerdictLine.logic';
 
 /**
  * `verdict="short"` — the outcome in one line, no ratio, beside a glyph disc: a WORD plus a mark,
- * never the tint alone (F7-12). A failing colour gets its derived ink as a quiet row — the shade,
+ * never the tint alone. A failing colour gets its derived ink as a quiet row — the shade,
  * what it is, and one secondary act that takes it.
  */
 export function BrandShortVerdict({

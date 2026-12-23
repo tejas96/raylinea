@@ -17,10 +17,10 @@ const IN_RULES: CrewMessageRules = {
   tenantSendHour: null,
 };
 
-describe('callRequestDueAt — the time they named, else the next lawful moment (F5-54)', () => {
+describe('callRequestDueAt — the time they named, else the next lawful moment', () => {
   const NINE_TO_NINE = callingWindow('09:00', '21:00');
 
-  /* `F5-54`: a time they name outside the ordinary window is their own recorded consent and stands;
+  /* A time they name outside the ordinary window is their own recorded consent and stands;
      a time already past when they asked consents to nothing, so the request reads as naming none. */
   it.each([
     [
@@ -81,7 +81,7 @@ describe('callRequestDueAt — the time they named, else the next lawful moment 
   });
 });
 
-describe('consentedCallTime — the moment a named time consents to (F5-54)', () => {
+describe('consentedCallTime — the moment a named time consents to', () => {
   const NOON = at('2026-11-14T12:00:00+05:30');
   it.each([
     ['none named', null, null],
@@ -93,7 +93,7 @@ describe('consentedCallTime — the moment a named time consents to (F5-54)', ()
   });
 });
 
-describe('crewMessageMoment — the evening before, on the tenant’s clock (F5-68, F1-15)', () => {
+describe('crewMessageMoment — the evening before, on the tenant’s clock', () => {
   it('India: 19:00 the day before the installation; no window holds it', () => {
     expect(crewMessageMoment('2026-11-20', IST, IN_RULES)).toBe(at('2026-11-19T19:00:00+05:30'));
   });

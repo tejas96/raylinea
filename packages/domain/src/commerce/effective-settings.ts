@@ -21,7 +21,7 @@ import type { TimelinePhase } from './timeline-template-defaults';
 import type { TrancheTemplateDefault } from './tranche-template-defaults';
 
 /**
- * The tenant's settings as ONE shape (`M01-28`, `M01-53` — Law 11): what the tenant stored, and
+ * The tenant's settings as ONE shape: what the tenant stored, and
  * what is in force once every platform default is filled in. The settings screens, the builder,
  * Quick mode, the documents and the customer link read the resolved half; nothing else decides
  * what a missing setting means.
@@ -38,7 +38,7 @@ export interface Resolved<T, S extends string = SettingSource> {
 }
 
 /**
- * `M06-17`'s four bank facts, market-neutral names: the routing identifier is IFSC in IN, labelled
+ * The four bank facts, market-neutral names: the routing identifier is IFSC in IN, labelled
  * by the pack (`formats.bankRoutingLabel`).
  */
 export interface BankDetails {
@@ -51,7 +51,7 @@ export interface BankDetails {
 export interface BusinessProfileSettings {
   readonly address: string | null;
   readonly postalCode: string | null;
-  /** The stored file that is the company's logo (`M01-31`, `M01-50`): a `file` id, never the image. */
+  /** The stored file that is the company's logo: a `file` id, never the image. */
   readonly logoFileId: string | null;
   readonly bankDetails: BankDetails | null;
 }
@@ -76,10 +76,10 @@ export interface BrandingSettings {
 export interface ProposalTemplateSettings {
   readonly cover: ProposalCover | null;
   readonly sectionsIncluded: readonly ProposalSection[];
-  /** The tenant's own words — one value, shown as written (`F3-10`). */
+  /** The tenant's own words — one value, shown as written. */
   readonly defaultTerms: RichTextValue;
   /**
-   * The picture every new proposal's cover starts with (`T-M01-030`); absent where a reader built
+   * The picture every new proposal's cover starts with; absent where a reader built
    * before the field answers without it — the platform's first picture then stands.
    */
   readonly coverPicture?: CoverPicture;
@@ -87,7 +87,7 @@ export interface ProposalTemplateSettings {
 
 /**
  * The proposal template as stored: `defaultTerms` is null while the terms are still the platform's,
- * so they keep reading in each reader's words until the tenant writes its own (`F3-10`).
+ * so they keep reading in each reader's words until the tenant writes its own.
  */
 export interface StoredProposalTemplate extends Omit<ProposalTemplateSettings, 'defaultTerms'> {
   readonly defaultTerms: RichTextValue | null;
@@ -97,7 +97,7 @@ export interface TimelineTemplateSettings {
   readonly phases: readonly TimelinePhase[];
 }
 
-/** The timeline as stored: `phases` null while they are still the platform's, read per reader (`F3-10`). */
+/** The timeline as stored: `phases` null while they are still the platform's, read per reader. */
 export interface StoredTimelineTemplate {
   readonly phases: readonly TimelinePhase[] | null;
 }
@@ -137,7 +137,7 @@ export interface TenantSettings {
   readonly holidays: readonly TenantHoliday[];
 }
 
-/** The facts on `tenant` itself: the signup facts, the two `M01-23` declarations, the locale pair. */
+/** The facts on `tenant` itself: the signup facts, the two declarations, the locale pair. */
 export interface TenantFacts {
   readonly companyName: string;
   readonly city: string;
@@ -176,17 +176,17 @@ export interface EffectiveSettings {
   readonly proposalTemplate: Resolved<ProposalTemplateSettings>;
   readonly timelineTemplate: Resolved<TimelineTemplateSettings>;
   readonly defaultTrancheTemplate: Resolved<TrancheTemplateInForce>;
-  /** The days in force: the pack's floor plus the tenant's additions, sorted (`F1-17`). */
+  /** The days in force: the pack's floor plus the tenant's additions, sorted. */
   readonly holidays: Resolved<readonly CalendarDate[]>;
   readonly locale: Resolved<LocaleInForce>;
-  /** The skipped facts still owed their one prompt-point (`M01-29`). */
+  /** The skipped facts still owed their one prompt-point. */
   readonly pendingPromptPoints: readonly PromptPointFact[];
 }
 
 /**
  * The platform's document defaults in ONE reader's words — catalog copy, so `packages/i18n`'s
  * `documentDefaults` builds them and this package never holds a translation. A default stays the
- * platform's, in whoever reads it, until the tenant saves its own (`M01-28`, `F3-10`).
+ * platform's, in whoever reads it, until the tenant saves its own.
  */
 export interface DocumentDefaults {
   readonly terms: RichTextValue;
@@ -205,7 +205,7 @@ export interface EffectiveSettingsInput {
 /**
  * The facts a skip left absent, judged from the rows alone: the profile until an address or a
  * registration exists, the bank details until they exist, the payment terms until any template is
- * the tenant's own. The catalog's absence is `T-M01-027`'s to judge, so it is never absent here.
+ * the tenant's own. The catalog's absence is not judged here, so it is never absent here.
  */
 export function absentFacts(settings: TenantSettings): readonly PromptPointFact[] {
   const absent: PromptPointFact[] = [];
@@ -289,7 +289,7 @@ function localeInForce(formats: FormatPack, tenant: TenantFacts): Resolved<Local
   };
 }
 
-/** Every setting in force for one tenant — the platform default wherever the tenant set nothing (`M01-28`). */
+/** Every setting in force for one tenant — the platform default wherever the tenant set nothing. */
 export function resolveEffectiveSettings(input: EffectiveSettingsInput): EffectiveSettings {
   const { formats, tenant, settings, promptPoints, defaults } = input;
   return {

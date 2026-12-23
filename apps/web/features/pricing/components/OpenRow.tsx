@@ -9,7 +9,7 @@ interface OpenRowProps {
   onToggle?: () => void;
 }
 
-/** A row that opens what it names in place, its chevron turned while open (`SCR-M12-01` 18). */
+/** A row that opens what it names in place, its chevron turned while open. */
 export function OpenRow({ icon, title, open, onToggle }: OpenRowProps) {
   return (
     <ListRow

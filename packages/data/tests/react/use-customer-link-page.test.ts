@@ -7,7 +7,7 @@ import { NEWER_VERSION_ID, SERVED_VERSION_ID } from './proposals-fixtures';
 import { provided, refusalWith, sell, TOKEN } from './proposals-origin';
 
 /**
- * The customer's page through the real client (`F5-19`, `F5-27`, `F5-47`, `T-F5-007`): signed-out,
+ * The customer's page through the real client: signed-out,
  * the open sent once by a page that drew for a visitor and never for a company's own person, and
  * every act answering the page as it now stands.
  */

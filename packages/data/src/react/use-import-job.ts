@@ -61,7 +61,7 @@ export interface ImportJobSource<Job extends ImportJobWire, Field extends string
 }
 
 /**
- * One import, from a chosen file to its report (`SCR-M01-17`, `SCR-M02-05`): the file judged on
+ * One import, from a chosen file to its report: the file judged on
  * the device and stored, the job started and read again every `IMPORT_POLL_SECONDS` while the
  * server reads, matches or runs it, the mapping the device proposes and the person changes, and
  * each step's act. A stored file is never stored twice: a start that failed is sent again from it.

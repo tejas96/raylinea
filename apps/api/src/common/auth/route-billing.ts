@@ -4,10 +4,10 @@ import type { AppRouter } from '@ts-rest/core';
 import { routeKey } from './access';
 
 /**
- * Which row of the billing matrix a mutating route belongs to (`M12-21`, `BM-35`), or `ungated`
+ * Which row of the billing matrix a mutating route belongs to, or `ungated`
  * for a mutation in none of its paused rows — a setting, the catalog, the team, a person's own
  * profile — or one that only finishes an act its row already let start: closing an upload already
- * issued, or capturing inside a field visit begun before a halt (`M12-27`). Pausing those would
+ * issued, or capturing inside a field visit begun before a halt. Pausing those would
  * widen a block the matrix does not draw.
  */
 export type BillingRow = BillingCapability | 'ungated';
@@ -24,7 +24,7 @@ type MutatingName<R extends AppRouter> = {
 /**
  * Declares every mutating route's matrix row on the controller method that serves the router,
  * beside `RouteAccessMap`. Typed on the router's non-`GET` keys, so a new mutation fails to compile
- * until it names its row, and a read cannot be named at all (`M12-23`: nothing fires on read).
+ * until it names its row, and a read cannot be named at all (nothing fires on read).
  */
 export function RouteBillingMap<R extends AppRouter>(
   router: R,

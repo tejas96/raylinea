@@ -20,7 +20,7 @@ import { ridersPastReach, ridersSizedWith } from './roof-riders';
 import { between, CORNER_GAP_M, cornerAfter, cornerAngle, edgeLengths } from './roof-shape';
 
 /**
- * A roof edge's true length (`T-M05-002`, part b): the first on a roof traced on the picture sizes
+ * A roof edge's true length: the first on a roof traced on the picture sizes
  * the picture and every roof traced on it; any other fixes only its own edge, and never changes a
  * length a person set.
  */
@@ -44,7 +44,7 @@ export function onPicture(roof: Roof): boolean {
 /**
  * Whether a picture keeps an unsized scale and no length of a roof traced on it is typed or
  * measured yet: the next one set on such a roof sizes the picture and every roof traced on it. Only
- * a picture of the company's own while its size is our guess (`T-M05-002d`) is unsized. The sky
+ * a picture of the company's own while its size is our guess is unsized. The sky
  * picture comes at the map's own scale, true like the scan and the straight-down picture it lines
  * up with: a length set on it sets that edge alone (owner ruling). A drone map's own scale is true
  * too, and a picture once sized stays sized, though the length that sized it is split or deleted.

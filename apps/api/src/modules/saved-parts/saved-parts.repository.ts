@@ -33,7 +33,7 @@ export type PartOutcome =
   | { readonly outcome: 'duplicate'; readonly partId: string };
 
 /**
- * The same part typed two ways is one part (`T-M06-034`): its brand and specification with case
+ * The same part typed two ways is one part: its brand and specification with case
  * and every space gone.
  */
 export function matchKeyOf(part: Pick<SavedPartWrite, 'brand' | 'specification'>): string {
@@ -42,7 +42,7 @@ export function matchKeyOf(part: Pick<SavedPartWrite, 'brand' | 'specification'>
 }
 
 /**
- * The company's saved parts on the runtime pool (`M06-28`, `T-M06-034`): cable, electrical and
+ * The company's saved parts on the runtime pool: cable, electrical and
  * structure, each once. A live part with the same brand and specification is the part it is, so a
  * second is refused naming it; an archived one does not stand in the way.
  */
@@ -157,7 +157,7 @@ export class SavedPartsRepository {
   }
 }
 
-/** A catalog change on the company's record (`F2-22`): the event names the whole change. */
+/** A catalog change on the company's record: the event names the whole change. */
 function recorded(
   tx: DbTransaction,
   event: Extract<AuditEventType, `saved_parts.${string}`>,

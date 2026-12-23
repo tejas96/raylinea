@@ -33,7 +33,7 @@ export type PhaseOpen =
   | { readonly key: null };
 
 /**
- * What the page opens over itself (`SCR-M01-19` m19-g, m19-n7, `T-M01-030`): a phase's editor, the
+ * What the page opens over itself: a phase's editor, the
  * delete ask and the phone's sheet of the page. Every act lands in the page's draft only — nothing
  * reaches the server before *Save*.
  */
@@ -71,13 +71,13 @@ export interface TemplateSampleWords {
 }
 
 /**
- * Proposal defaults (`SCR-M01-19`, `M01-51`, `M01-52`, `T-M01-030`) as both screens draw it,
- * assembled once (Law 11, `F7-30`): the page as read, edited and saved, its view, which of the
+ * Proposal defaults as both screens draw it,
+ * assembled once: the page as read, edited and saved, its view, which of the
  * seven parts is open, the sample document the stage draws, the company's payment plans, the
  * cover photo, the overlays and the ask before leaving a held change.
  */
 export interface ProposalTemplateScreen {
-  /** The person's presets open the Proposal defaults row (`F7-48`); the web answers not found without. */
+  /** The person's presets open the Proposal defaults row; the web answers not found without. */
   readonly allowed: boolean;
   readonly page: ProposalTemplatePage;
   readonly view: ProposalTemplateView;
@@ -86,7 +86,7 @@ export interface ProposalTemplateScreen {
   readonly held: boolean;
   /** The company's defaults over the sample deal; `null` until the page and Branding are read. */
   readonly sample: ProposalVersionSnapshot | null;
-  /** The company's payment plans and the one editor that changes them (`SCR-M01-20`). */
+  /** The company's payment plans and the one editor that changes them. */
   readonly plans: PaymentTermsScreen;
   /** The default plan edited inline with step 7's rows, sent by the page's one *Save*. */
   readonly plan: DefaultsPlan;

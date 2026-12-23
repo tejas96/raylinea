@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
 /**
  * **The card's ground** — the same order the grid row holds: selection, then issue, then resolved.
  * A record with no editor is a tile; one holding an editor lies on the page, since a tile never
- * holds a field (`F7-49`).
+ * holds a field.
  */
 function cardTintStyle(state: RowState, editable: boolean): StyleProp<ViewStyle> {
   return [
@@ -81,7 +81,7 @@ function cardTintStyle(state: RowState, editable: boolean): StyleProp<ViewStyle>
 
 /**
  * **What the card says after its figures** — the act in flight, what is wrong in words, and the
- * actions the phone must not lose (`F7-31`). Each is a control in its own right, so an action
+ * actions the phone must not lose. Each is a control in its own right, so an action
  * never also fires the row.
  */
 function CardNotes<Row>({
@@ -193,7 +193,7 @@ export interface NativeCardProps<Row> {
 }
 
 /**
- * **One record, as a card.** Every per-row capability reaches it (`F7-31`).
+ * **One record, as a card.** Every per-row capability reaches it.
  *
  * **The row target wraps only the record's own body**, and every operable part inside it (the
  * checkbox, a live cell, the row note, the actions) is a control in its own right — RN dispatches

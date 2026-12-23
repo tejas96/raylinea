@@ -1,7 +1,7 @@
-/* Slider — MS12-26 / MS3-27. Stepper buttons flank the track because a gloved thumb cannot land a
+/* Slider. Stepper buttons flank the track because a gloved thumb cannot land a
    1 degree change on a roof.
 
-   THE TRACK'S FIELD-MODE EDGE IS OUTSET, AND THAT IS WHY THE RAIL IS A SPAN (F7-16). --control-edge
+   THE TRACK'S FIELD-MODE EDGE IS OUTSET, AND THAT IS WHY THE RAIL IS A SPAN. --control-edge
    is a 1.5px INSET ring, and on a 6px track that leaves a 3px core inside a dark outline, so an
    EMPTY slider would read as a FULL one. The rail therefore reads --track-edge, an OUTSET hairline
    that rings it from outside, and an empty track still reads empty.
@@ -62,7 +62,7 @@
   place-items: center;
   border: none;
   border-radius: var(--r-pill);
-  /* A control is the opposite of what holds it (F7-15): the well on the page, white in a tile. */
+  /* A control is the opposite of what holds it: the well on the page, white in a tile. */
   background: var(--hg-control-fill);
   box-shadow: none;
   color: var(--text-primary);

@@ -7,7 +7,7 @@ import { useTenantId } from '../../src/react/use-tenant-id';
 import { moneyDueOf, mountedOver, NO_MONEY_DUE, origin, readsOf, settle } from './payments-origin';
 
 /**
- * Money due (`SCR-M11-01`) through the real client: read only on a home that holds it, in one page,
+ * Money due through the real client: read only on a home that holds it, in one page,
  * grouped late, due today and part paid, each group showing its first few until *Show all*.
  */
 

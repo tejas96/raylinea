@@ -16,10 +16,10 @@ import { wordsBeforeDate } from '../support/saved-line';
 import { passTheOwnersMark } from '../support/shell';
 
 /**
- * `/more/proposal-templates` — Proposal defaults (`SCR-M01-19`, `M01-51`, `M01-52`, `T-M01-030`): a
+ * `/more/proposal-templates` — Proposal defaults: a
  * focus screen with seven parts. The owner switches a page off and moves a phase, saves each in one
  * press, and a fresh read holds both and names who saved; a person whose presets do not open the
- * row meets the not-found page (`F7-48`).
+ * row meets the not-found page.
  */
 const en = await createTranslator('en');
 const ROWS = settingsWords(en.t).rows;
@@ -77,7 +77,7 @@ test('an owner switches a page off and reads it back', async ({ page }) => {
   await expect(
     page.getByRole('switch', { name: WORDS.printPage(WORDS.pageName.generation) }),
   ).not.toBeChecked();
-  /* The cover, the price page and the terms carry no switch (`T-M06-017`). */
+  /* The cover, the price page and the terms carry no switch. */
   await expect(
     page.getByRole('switch', { name: WORDS.printPage(WORDS.pageName.terms) }),
   ).toHaveCount(0);

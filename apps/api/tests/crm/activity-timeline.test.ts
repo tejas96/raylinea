@@ -17,9 +17,9 @@ import {
 } from './support';
 
 /**
- * The timeline (`M02-35`, T-M02-012): one append-only stream the api role can only add to, each
+ * The timeline: one append-only stream the api role can only add to, each
  * entry naming its kind and actor, newest first by the server's apply order; a customer's stream
- * reads through the merge tombstone; and work on a dormant lead returns it to its stage (`M02-52`).
+ * reads through the merge tombstone; and work on a dormant lead returns it to its stage.
  */
 
 const here = aStaffedCompany('Timeline EPC', { owner: [FOUNDER_ROLE] });

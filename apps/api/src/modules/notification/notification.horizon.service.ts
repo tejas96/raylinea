@@ -9,7 +9,7 @@ const PURGE_BATCH = 1_000;
 const PURGE_BATCHES_PER_RUN = 100;
 
 /**
- * The horizon purge (`F6-19`): every notice older than the centre reads is deleted, a batch at
+ * The horizon purge: every notice older than the centre reads is deleted, a batch at
  * a time, from the same horizon every centre read is bounded by. A backlog larger than one run
  * finishes on the next.
  */

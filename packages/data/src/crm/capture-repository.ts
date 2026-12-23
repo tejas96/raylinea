@@ -13,7 +13,7 @@ import { bodyAt, bodyOrRefusalAt } from '../errors/errors';
 
 /**
  * What a quick add came to: the lead it made, or the record its number already belongs to — the
- * dedupe sheet's facts (`M02-07`, `M02-66`). Nothing was saved in the second case.
+ * dedupe sheet's facts. Nothing was saved in the second case.
  */
 export type LeadCaptureOutcome =
   | { readonly kind: 'created'; readonly lead: LeadDetail }
@@ -21,27 +21,27 @@ export type LeadCaptureOutcome =
 
 /**
  * What logging an enquiry came to: the lead as it stands, or — for a lead outside the reader's
- * scope — only which lead and when (`M02-08`).
+ * scope — only which lead and when.
  */
 export type EnquiryOutcome =
   | { readonly kind: 'in_scope'; readonly lead: LeadDetail }
   | { readonly kind: 'out_of_scope'; readonly logged: EnquiryLogged };
 
 /**
- * Capture (`SCR-M02-01`, `M02-01`…`M02-16`): the live number check, the quick add, and the dedupe
+ * Capture: the live number check, the quick add, and the dedupe
  * sheet's answers — log an enquiry on the existing lead, or ask its owner for it.
  */
 export interface LeadCaptureRepository {
-  /** What the number already belongs to, `null` when nothing (`M02-07`). */
+  /** What the number already belongs to, `null` when nothing. */
   match(phoneE164: string, signal?: AbortSignal): Promise<DedupeMatchWire | null>;
   /**
    * One key per body: a retried send makes one lead, and a changed body — a *Keep both* with its
    * reason — is a new create.
    */
   create(body: CreateLead): Promise<LeadCaptureOutcome>;
-  /** On any lead the sheet showed, in the reader's scope or not (`M02-11`, `M02-08`). */
+  /** On any lead the sheet showed, in the reader's scope or not. */
   logEnquiry(leadId: string, body: LogEnquiry): Promise<EnquiryOutcome>;
-  /** *Open existing* on a lead outside the reader's scope: its owner is asked (`M02-08`). */
+  /** *Open existing* on a lead outside the reader's scope: its owner is asked. */
   askOwner(leadId: string, body: OwnerRequest): Promise<OwnerRequestSent>;
 }
 

@@ -6,7 +6,7 @@ import type { UsageEventRow, UsageInput, UsageLedgerView } from './UsagePage.typ
 /** Ledger seconds in a minute, for a call's duration. */
 const SECONDS = 60;
 
-/** One meter's events panel (`M12-36`), its subtitle the meter's own figure for the cycle. */
+/** One meter's events panel, its subtitle the meter's own figure for the cycle. */
 export function usageLedgerViewOf(
   meter: UsageEventMeter,
   usage: BillingUsage | null,

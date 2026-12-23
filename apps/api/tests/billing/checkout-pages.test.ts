@@ -7,7 +7,7 @@ import { ConversionHarness } from './conversion-harness';
 import { collectedFor } from './support';
 
 /**
- * One hosted page collects at most once (`M12-09`, `M12-54`): a page the gateway already took
+ * One hosted page collects at most once: a page the gateway already took
  * money on is never closed for a new pick, and money on a page a new pick closed converts nothing.
  */
 

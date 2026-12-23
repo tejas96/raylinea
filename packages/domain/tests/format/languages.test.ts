@@ -8,7 +8,7 @@ import {
 import { formatMoney } from '../../src/format/money';
 import { IN_FORMATS } from '../../src/format/pack';
 
-describe('packLabel — the one fallback (F3-05)', () => {
+describe('packLabel — the one fallback', () => {
   it('reads the reader’s language where the pack authored it', () => {
     expect(packLabel({ en: 'Subsidy claimed', mr: 'अनुदान' }, 'mr')).toBe('अनुदान');
   });
@@ -26,7 +26,7 @@ describe('packLabel — the one fallback (F3-05)', () => {
   });
 });
 
-describe('uiLanguageOrSource — a language this build does not know (F3-26)', () => {
+describe('uiLanguageOrSource — a language this build does not know', () => {
   it('keeps a language in the set', () => {
     expect(uiLanguageOrSource('mr')).toBe('mr');
     expect(uiLanguageOrSource('en')).toBe('en');
@@ -42,7 +42,7 @@ describe('uiLanguageOrSource — a language this build does not know (F3-26)', (
   });
 });
 
-describe('uiLanguageOfTag — a device, browser or header tag read as a language of the set (F3-03)', () => {
+describe('uiLanguageOfTag — a device, browser or header tag read as a language of the set', () => {
   it.each([
     ['hi', 'hi'],
     ['hi-IN', 'hi'],
@@ -62,17 +62,17 @@ describe('uiLanguageOfTag — a device, browser or header tag read as a language
   );
 });
 
-describe('money renders identically in every IN language (F1-46, F1-47, F3-20)', () => {
+describe('money renders identically in every IN language', () => {
   it('uses ₹ with lakh/crore grouping', () => {
     expect(formatMoney(IN_FORMATS, 452471)).toBe('₹4,52,471');
   });
 
-  it('takes no language argument at all — that is what makes F3-20 hold by construction', () => {
+  it('takes no language argument at all — that is what makes the rule hold by construction', () => {
     expect(formatMoney.length).toBe(3);
     expect(formatMoney(IN_FORMATS, 452471, { digits: 0 })).toBe('₹4,52,471');
   });
 
-  it('renders Latin digits, never Devanagari numerals, in any locale (F1-47, F3-21)', () => {
+  it('renders Latin digits, never Devanagari numerals, in any locale', () => {
     expect(formatMoney(IN_FORMATS, 452471)).toMatch(/^₹[0-9,]+$/);
   });
 });

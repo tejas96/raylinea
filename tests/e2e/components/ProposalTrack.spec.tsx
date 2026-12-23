@@ -12,7 +12,7 @@ import { TrackAsDrawn } from './ProposalAfter.story';
 import { TrackOfVersionShown } from './ProposalTrack.story';
 
 /**
- * A proposal after it is built (`SCR-M06-18`): where it stands as a mark and a word, one sentence,
+ * A proposal after it is built: where it stands as a mark and a word, one sentence,
  * the one next act for that standing, the four steps with their times, the line that no delivery
  * is claimed, and the rows. Its loading and failed reads.
  */

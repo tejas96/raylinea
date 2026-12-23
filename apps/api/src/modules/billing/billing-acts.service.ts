@@ -17,7 +17,7 @@ import { BillingAlerts } from './internal/billing-alerts';
 import { type ProrationRefund, RefundAdminRepository } from './refund.admin.repository';
 
 /**
- * The Owner's two ways out (`M12-50`, `M12-47`). The gateway is asked first and the database moves
+ * The Owner's two ways out. The gateway is asked first and the database moves
  * after, so a gateway that does not answer changes nothing; each gateway call is safe to send
  * again (the port's promise), so a retry after a lost answer finishes the work once.
  */
@@ -38,7 +38,7 @@ export class BillingActsService {
   }
 
   /**
-   * `M12-50` — service runs to the paid period end. A mandate is told to raise no debit after it;
+   * Service runs to the paid period end. A mandate is told to raise no debit after it;
    * a payment link needs nothing, since renewals are raised only for `active` rows.
    */
   async cancel(
@@ -72,7 +72,7 @@ export class BillingActsService {
   }
 
   /**
-   * `M12-47` — the first paid cycle, inside its window, goes back to its source in full: the
+   * The first paid cycle, inside its window, goes back to its source in full: the
    * gateway pays it back, the mandate stops now, then the row ends today with the invoice's credit
    * note. An upgrade's part-cycle charge paid inside that cycle goes back with it, under its own
    * credit note. A renewal cycle never refunds: only the company's first payment is ever looked at.
@@ -132,7 +132,7 @@ export class BillingActsService {
   }
 }
 
-/** How the row's plan is collected, by the market's ladder (`M12-11`); `null` for a trial. */
+/** How the row's plan is collected, by the market's ladder; `null` for a trial. */
 function collectionOf(
   pack: MarketPack,
   tier: Tier | null,

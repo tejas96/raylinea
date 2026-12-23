@@ -54,7 +54,7 @@ function CoverStrip({ view }: { view: CompanyStepView }) {
 }
 
 /**
- * Step 1 (`M06-06`, `M06-07`, `T-M06-003`): who owns the system, the cover picture for this
+ * Step 1: who owns the system, the cover picture for this
  * proposal, and the company's facts — read-only here, with one line naming who can change them.
  */
 export function CompanyStep({ view, wide }: { view: CompanyStepView; wide: boolean }) {

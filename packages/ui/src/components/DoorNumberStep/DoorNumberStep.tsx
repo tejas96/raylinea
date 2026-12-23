@@ -7,7 +7,7 @@ import { TextDivider } from '../TextDivider/TextDivider';
 import { TintedBlock } from '../TintedBlock/TintedBlock';
 import type { DoorNumberStepProps } from './DoorNumberStep.types';
 
-/** The number step in the frame's two fields: the title in the identity half, the form and the road in the task. The field takes the focus as the step opens (`SCR-M01-01`, desktop only). */
+/** The number step in the frame's two fields: the title in the identity half, the form and the road in the task. The field takes the focus as the step opens (desktop only). */
 export function DoorNumberStep({
   story,
   language,

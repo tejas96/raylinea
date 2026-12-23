@@ -24,7 +24,7 @@ import {
 } from './wiring-work';
 
 /**
- * The wiring follows the panels' own acts (`T-M05-006`), in the same change, so one Undo takes both
+ * The wiring follows the panels' own acts, in the same change, so one Undo takes both
  * back. A panel's number is its place in its row, so a row made longer, cut or given another shape
  * numbers its panels anew: the act says what became of each row (`RowChange`), and each string goes with
  * its own panels. A panel that is gone leaves its string; a new one joins a string the app made

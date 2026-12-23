@@ -17,7 +17,7 @@ interface LeadTaskListProps {
 }
 
 /**
- * The Tasks section (`M07-05`): each open task with what it asks, when it is due and the overdue
+ * The Tasks section: each open task with what it asks, when it is due and the overdue
  * mark, done or reopened in place by its icon, as the web's — every row's act inert while one is
  * out, its failure said under it as the shared returned line — and *Add a call-back* at the foot.
  */

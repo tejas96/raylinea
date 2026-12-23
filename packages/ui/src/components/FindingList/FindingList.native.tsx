@@ -68,7 +68,7 @@ export function FindingList(props: NativeFindingListProps) {
        finding's "Fix in …" and inline fix — the whole point of the gate — into one element. So the
        dead label goes and the reader walks the heading, the count and the findings. */
     <View style={[styles.root, density === 'functional' ? styles.padFn : styles.padEx, style]}>
-      {/* A heading on the page (`F7-49`): no fill, no shadow, no ground of its own. Each finding
+      {/* A heading on the page: no fill, no shadow, no ground of its own. Each finding
           is the tile. */}
       <View style={styles.head}>
         <Text variant="h3" style={styles.heading}>

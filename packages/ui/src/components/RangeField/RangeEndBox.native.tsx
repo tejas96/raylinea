@@ -76,7 +76,7 @@ export function RangeEndBox({
           }}
           onSubmitEditing={commit}
         />
-        {/* Text inside a well is secondary or stronger (`F7-15`): tertiary on the well is 4.48:1. */}
+        {/* Text inside a well is secondary or stronger: tertiary on the well is 4.48:1. */}
         {unit !== undefined ? (
           <Text variant="caption" color="secondary">
             {unit}

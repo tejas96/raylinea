@@ -7,7 +7,7 @@ import { type GLTF, GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { ModelMotion, shapeInPlace } from './object-motion';
 
 /**
- * The Objects step's models (`T-M05-003`): each served file is read once and kept for the page;
+ * The Objects step's models: each served file is read once and kept for the page;
  * the Draco reader is the site's own copy, never an outside address.
  */
 

@@ -1,7 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
  * AccountTile — the account a step acts for, named in a filled tile: a short overline over one
- * bold line ("Signing in with Google" over the email, `SCR-M01-01`'s link step). The line wraps
+ * bold line ("Signing in with Google" over the email). The line wraps
  * anywhere, so a long email breaks inside the tile rather than past it.
  */
 export interface AccountTileProps {

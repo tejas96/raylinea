@@ -9,7 +9,7 @@ import { useSearchMoves } from './hooks/use-search-moves';
 import { styles } from './styles';
 
 /**
- * Search on the phone (`SCR-SHELL-02`): the top bar's search opens it as a full-height sheet, the
+ * Search on the phone: the top bar's search opens it as a full-height sheet, the
  * field taking the keyboard at once and Cancel beside it, the results grouped under them — a
  * number read off a ringing phone is one tap from its record. What is read, drawn and reopened is
  * `useSearchScreen`'s, the web's too; the phone's own parts are the insets, the keyboard and the

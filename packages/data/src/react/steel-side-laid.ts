@@ -1,7 +1,7 @@
 import { cutsBox, type ScreenBox, type ScreenPoint } from '@raylinea/domain';
 
 /**
- * Where the words of the Height sheet's side view stand (`T-M05-005`, `M19`), in the drawing's own
+ * Where the words of the Height sheet's side view stand, in the drawing's own
  * units: each at the nearest place by its own point that is inside the view and clear of every line of
  * the drawing — the floor, the legs, the panels' edge, the size lines and their ticks, the cut's
  * slashes — and of every word laid before it. A word with no such place is left out: the drawing never

@@ -18,7 +18,7 @@ import { stepperWords } from './stepper';
 
 type T = Translator['t'];
 
-/** The Lead Import Wizard (`SCR-M02-05`, `M02-18`…`M02-21`), chosen once for both apps (Law 11). */
+/** The Lead Import Wizard, chosen once for both apps (Law 11). */
 const WORDS = {
   title: /*i18n*/ { id: 'Import leads' },
   close: /*i18n*/ { id: 'Close' },

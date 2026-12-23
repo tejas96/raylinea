@@ -3,10 +3,10 @@ import type { ShellView } from './shell-view';
 import type { StandingDestination } from './standing-destinations';
 
 /**
- * Every door the shell opens (`SCR-SHELL-01`): a standing destination other than the home the
+ * Every door the shell opens: a standing destination other than the home the
  * shell already is, the add action's verb and search. Both shells title a door from this one
  * list, so a door added here is a door each app must route. The bell opens no door: the centre is
- * an overlay over the page in view (`SCR-SHELL-03` decision 1).
+ * an overlay over the page in view.
  */
 export type ShellDoor = Exclude<StandingDestination, 'home'> | CentreVerb | 'search';
 
@@ -30,7 +30,7 @@ export const DOOR_SEGMENT: Record<ShellDoor, string> = {
 type DoorsView = Pick<ShellView, 'destinations' | 'centreVerb' | 'homeVerb'>;
 
 /**
- * The doors a person's shell may open (`F7-48`): each standing destination but the home, the
+ * The doors a person's shell may open: each standing destination but the home, the
  * centre's verb, the home's verb and search. A door outside this list is not this person's, so a screen
  * that opens doors by address answers it as not found.
  */

@@ -4,7 +4,7 @@ import type { ThemePalette } from '@raylinea/theme';
 import { Color } from 'three';
 import { stringColour } from './wiring-tint';
 
-/** The lines of the wiring as numbers for one mesh each (`T-M05-006`): two ends a piece, a colour an end. */
+/** The lines of the wiring as numbers for one mesh each: two ends a piece, a colour an end. */
 export interface LineSet {
   readonly positions: Float32Array;
   readonly colours: Float32Array;

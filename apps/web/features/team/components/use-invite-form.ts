@@ -21,7 +21,7 @@ export type InviteFormFields = Pick<
  * each field answers in `inviteFieldWords`, *Use a different number* clears the number and focuses
  * it, and a send that did not go out keeps the form and says so in a toast. A 403 says the reader
  * no longer invites, then `onForbidden` lets the host move on. The form library and the words may
- * meet only in an app (`architecture.md` §2).
+ * meet only in an app.
  */
 export function useInviteForm(
   invite: Invite,

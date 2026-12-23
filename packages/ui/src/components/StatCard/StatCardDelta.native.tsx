@@ -1,7 +1,7 @@
 /* The change under a StatCard's figure (native) — the same two facts as the web half.
 
    `dir` is WHICH WAY the figure moved, carried by the arrow glyph. `sentiment` is WHETHER THAT IS
-   GOOD NEWS, carried by the tint AND by a word (F7-12). The web half's sr-only direction word is
+   GOOD NEWS, carried by the tint AND by a word. The web half's sr-only direction word is
    the chip's `accessibilityLabel` here, which is the same sentence read the same way.
 
    A named gap suppresses the whole chip: a delta of an absent value is arithmetic on nothing. */

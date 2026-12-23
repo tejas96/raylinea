@@ -1,5 +1,5 @@
 /**
- * The sign-in providers the door accepts beside the phone (`M01-02`). Each is a convenience door
+ * The sign-in providers the door accepts beside the phone. Each is a convenience door
  * onto the SAME phone-identity account; adding one is a value here and its token checker in the
  * api's registry — the route, the table and the rule below never name a provider.
  */
@@ -7,7 +7,7 @@ export const LOGIN_PROVIDERS = ['google'] as const;
 export type LoginProvider = (typeof LOGIN_PROVIDERS)[number];
 
 /**
- * The provider door's one rule (`M01-02`): a provider login is linked once to a phone-identity
+ * The provider door's one rule: a provider login is linked once to a phone-identity
  * account and never makes a second one. What the caller knows before any code is checked decides
  * the road:
  * - `session` — the login is linked, and no other phone is named: sign in as its account.

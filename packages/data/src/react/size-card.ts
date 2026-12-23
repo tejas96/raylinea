@@ -37,7 +37,7 @@ import type { RoofStepView, SizeCardView } from './roof-step-view';
 import type { StudioEditing, StudioPicture } from './studio-document-state';
 
 /**
- * Type the size's card (`T-M05-002`, part c), as the roof step's hook hands it to the screen: its
+ * Type the size's card, as the roof step's hook hands it to the screen: its
  * numbers, the dashed rectangle and why it cannot stand; and the numbers following the reader's
  * metres or feet while it is open.
  */
@@ -224,7 +224,7 @@ export function objectsHolderOf(objects: ObjectsStepState | null): string | null
 }
 
 /**
- * Slider or box, for the one thing open that holds a number (`T-M05-002`): every number opens on
+ * Slider or box, for the one thing open that holds a number: every number opens on
  * its slider; the box is picked on demand and holds only while what holds the number stays open —
  * a roof's sheet, a side's or a face's, a length's box, the size card, a thing's sheet or its gap's
  * box in the Objects step, a row's distance in the Panels step, a number card in the Wiring step. Once

@@ -10,7 +10,7 @@ export interface FocusHandle {
 
 /**
  * Where focus lands once a control that removes itself has gone — *Try again*, *Undo*, *Dismiss*,
- * *Remove* (`F7-23` N5). Required on every such control: with none, the keyboard and the screen
+ * *Remove*. Required on every such control: with none, the keyboard and the screen
  * reader fall to the page's start.
  */
 export type FocusAfter = RefObject<FocusHandle | null>;

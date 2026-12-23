@@ -25,18 +25,18 @@ export interface ShellFrameProps {
   onScrolledChange?: (scrolled: boolean) => void;
   /**
    * A list page's head — its search and filters — held at the top while the list scrolls under it
-   * (`SCR-M01-12`, `list-head`). Such a page keeps the list's own rhythm, `sp-4` between its parts.
+   * (`list-head`). Such a page keeps the list's own rhythm, `sp-4` between its parts.
    */
   stickyHead?: ReactNode;
-  /** What scrolls away above the held head — Team's *Invite teammate* (`SCR-M01-12` m-default). */
+  /** What scrolls away above the held head — Team's *Invite teammate*. */
   lead?: ReactNode;
   /**
    * The page's side padding: `expressive` (the default) or the tighter `functional` a board of
-   * dense rows draws (`SCR-M01-11`, `--screen-pad-mobile-fn`).
+   * dense rows draws (`--screen-pad-mobile-fn`).
    */
   pad?: 'expressive' | 'functional';
   /**
-   * An act bar raised in the pill's place (`SCR-M01-18` s18-m: a settings form with an unsaved
+   * An act bar raised in the pill's place (a settings form with an unsaved
    * change). It sits under the content and above the keyboard; the pill is hidden while it shows.
    */
   foot?: ReactNode;
@@ -51,7 +51,7 @@ export interface ShellFrameProps {
 }
 
 /**
- * The shell's arrangement (`SCR-SHELL-01`): the top bar stays put under the status band, the
+ * The shell's arrangement: the top bar stays put under the status band, the
  * content scrolls under it — the frame tells the bar how far, so its frosted band comes in with the
  * distance rather than all at once (`BarScrollContext`) — and under the pill, which is drawn once
  * over every page (`PillHost`): the page in front claims it, and leaves room for it at its foot.
@@ -90,7 +90,7 @@ export function ShellFrame({
         <BrandBloom placement="page" />
         <PinnedTop band={band} reach={insets.top}>
           {topBar}
-          {/* SCR-SHELL-06: pinned under the bar, outside the scroll; Frame 8 (no pill) reads nothing. */}
+          {/* Pinned under the bar, outside the scroll; Frame 8 (no pill) reads nothing. */}
           {withPill && stripless !== true ? <ShellBillingStrip /> : null}
         </PinnedTop>
         <View style={styles.region}>
@@ -119,7 +119,7 @@ export function ShellFrame({
             contentContainerStyle={[
               styles.scroll,
               // With no pill the page is Frame 8, centred in the whole region: the home's top gap
-              // would push it 16 below the middle (`D77`).
+              // would push it 16 below the middle.
               footPadding(pill, foot !== undefined, insets.bottom),
               stickyHead === undefined && lead === undefined ? null : styles.listRhythm,
               pad === 'functional' ? styles.functionalPad : null,

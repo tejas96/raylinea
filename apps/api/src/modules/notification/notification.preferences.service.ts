@@ -9,7 +9,7 @@ import {
 import { NotificationPreferencesRepository } from './notification.preferences.repository';
 
 /**
- * A person's push mutes, read and written (`F6-15`).
+ * A person's push mutes, read and written.
  *
  * Every group the person is shown is answered, every time — a person who has stored nothing still
  * sees a row per group, because the preferences surface asks what is possible and not what happens
@@ -62,7 +62,7 @@ export class NotificationPreferencesService {
   ): NotificationPreference {
     const mutable = mayMute(group, presets);
     /* A stored mute the rule refuses is reported as OFF, because that is what delivery does with
-       it (`F6-15`): the row outlives a preset change, and the reader is told the truth about
+       it: the row outlives a preset change, and the reader is told the truth about
        what will reach them rather than what is on disk. */
     return { group, pushMuted: mutable && pushMuted, mutable };
   }

@@ -6,7 +6,7 @@ import { ROUND_KINDS } from './object-kinds-round';
 import type { SetMetres, ValueSetter } from './roof-parts';
 
 /**
- * What stands on or round the roof (`T-M05-003`, the Objects step): a tank, a tree, a neighbour's
+ * What stands on or round the roof (the Objects step): a tank, a tree, a neighbour's
  * block. Each is stored on the design document with where it stands, its size and who set each
  * value; the kind list below says how each kind looks and behaves before a person changes it.
  */
@@ -72,7 +72,7 @@ const ROUND_IN_PLAN: ReadonlySet<ObjectKind> = new Set<ObjectKind>([
 ]);
 
 /**
- * A kind lies as a circle in the flat top view (`T-M05-003`; owner 2026-12-05, as Reslink draws a
+ * A kind lies as a circle in the flat top view (owner 2026-12-05, as Reslink draws a
  * tree): a plain round, or a model round in plan. A circle looks the same at every turn, so a thing
  * of such a kind has no turn to set.
  */
@@ -208,7 +208,7 @@ export function objectKindsOn(tab: ObjectTab): readonly ObjectKind[] {
 }
 
 /**
- * Kinds with types (`T-M05-003`; owner 2026-12-05: "we will ask user to select when user select
+ * Kinds with types (owner 2026-12-05: "we will ask user to select when user select
  * water tank"). The + list shows one tile for them, and picking it asks which type; the picked
  * thing's sheet switches between them (`objectTyped`). A water tank stands flat on the roof, on a
  * steel stand or on a concrete base.

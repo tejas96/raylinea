@@ -34,7 +34,7 @@ function idOf(message: string | MessageRef): string {
 
 /**
  * The ONE way a catalog becomes active. Lingui formats an ICU `#` with `Intl` in `locales`; left to
- * the language alone, Marathi's `#` prints `३` beside a plain `{n}`'s `3` (`F3-21`).
+ * the language alone, Marathi's `#` prints `३` beside a plain `{n}`'s `3`.
  */
 function activate(i18n: I18n, locale: UiLanguage, messages: Messages): void {
   i18n.loadAndActivate({
@@ -83,7 +83,7 @@ function wordsOf(
 
 /**
  * The other source of words: a market pack's own label in the reader's language — a tax id's
- * format line, a routing code's name (`F3-05`'s fallback to English where the pack has none).
+ * format line, a routing code's name (the fallback to English where the pack has none).
  * The pack authors it per language, so it is words, minted here like the catalog's.
  */
 export function packWords(label: PackLabel, reader: UiLanguage): TranslatedText {
@@ -93,7 +93,7 @@ export function packWords(label: PackLabel, reader: UiLanguage): TranslatedText 
 /**
  * A project's market word — a stage, a waited-on party, a wait's reason, a checklist row, an install
  * step — in the reader's language, minted as words like `packWords`; a key the pack does not
- * declare reads as the key itself, shown as sent (`F1-09`).
+ * declare reads as the key itself, shown as sent.
  */
 export function projectPackWords(
   pack: FormatPack,

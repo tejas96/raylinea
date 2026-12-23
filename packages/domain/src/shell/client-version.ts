@@ -1,5 +1,5 @@
 /**
- * The version a phone runs and the server-declared minimum it must meet (`F4-36`).
+ * The version a phone runs and the server-declared minimum it must meet.
  *
  * The grammar is one to three dot-separated whole numbers — what the App Store's
  * `CFBundleShortVersionString` allows and what the Play build's `versionName` is written as. A

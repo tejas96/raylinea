@@ -36,7 +36,7 @@ export interface InviteJoin {
 }
 
 /**
- * The invite's one act (`M01-13`): the code, then the join, and only then the session. A verified
+ * The invite's one act: the code, then the join, and only then the session. A verified
  * number with no company is admitted nowhere — admitted first, it would land on company signup
  * (`landingFor`) before the membership exists. So the verified account waits here, unadmitted,
  * until the accept answers: a member's session is admitted, and a join that fails keeps the

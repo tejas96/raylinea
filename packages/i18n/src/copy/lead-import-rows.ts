@@ -9,7 +9,7 @@ import { lastContactWord, stageTrackWords } from './lead-marks';
 type T = Translator['t'];
 
 /**
- * The Lead Import Wizard's rows and report (`SCR-M02-05`, `M02-20`, `M02-21`): what happens to each
+ * The Lead Import Wizard's rows and report: what happens to each
  * row, the facts of the record a duplicate met, why a row cannot land, and the report's figures.
  */
 const ROWS = {

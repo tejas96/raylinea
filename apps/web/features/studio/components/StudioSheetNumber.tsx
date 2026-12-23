@@ -18,7 +18,7 @@ import { numberShownBy } from './sheet-number-shown';
 import { boxOnDigit } from './slider-digit';
 
 /**
- * One number of a roof's sheet or a side's (`T-M05-002`, *Values*): the slider first, with − and
+ * One number of a roof's sheet or a side's (*Values*): the slider first, with − and
  * + and the studio's value ticked on its track; a small switch turns it into a box to type, and
  * back; a value a person set carries its reset. A reader sees the value alone.
  */

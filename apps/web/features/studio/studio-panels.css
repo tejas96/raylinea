@@ -1,4 +1,4 @@
-/* The Panels step at the foot (`T-M05-004`): its cards — the layout, the picker, one part at a time. */
+/* The Panels step at the foot: its cards — the layout, the picker, one part at a time. */
 .hg-panels-card {
   grid-row: 2 / -1;
   grid-column: 1 / -1;

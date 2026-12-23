@@ -1,4 +1,4 @@
-# Leads list (`SCR-M02-03`, `M02-52`): the pill's Leads door opens the list under the shared list
+# Leads list: the pill's Leads door opens the list under the shared list
 # top — the summary with the open leads, the search with the order and the filters, the stage
 # chips — over the owner's leads. The summary's dormant figure narrows the list to the quiet ones,
 # none in a new company, so the page says nothing matches while the top stays; Clear filters

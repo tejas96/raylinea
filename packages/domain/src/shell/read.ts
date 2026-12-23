@@ -1,13 +1,13 @@
 import type { TransportFailure } from '../format/transport-failure';
 
 /**
- * Why a read has no value: no readable answer came (`F8-36`), or the server refused it.
+ * Why a read has no value: no readable answer came, or the server refused it.
  * The words for each are `packages/i18n`'s.
  */
 export type ReadFailure = TransportFailure | 'refused';
 
 /**
- * **The one state of a read**, on every screen and both platforms (`F7-23` N10). The retry lives
+ * **The one state of a read**, on every screen and both platforms. The retry lives
  * inside `failed`, so a failed read with no way to ask again cannot be written; the value lives
  * inside `ready`, so nothing draws a value that has not come.
  */

@@ -6,7 +6,7 @@ import { type Ref, useId } from 'react';
 import { StudioPanelHead } from './StudioPanelHead';
 
 /**
- * A scan building no roof is drawn on, tapped in LiDAR (`T-M05-002`): a small card at the foot with
+ * A scan building no roof is drawn on, tapped in LiDAR: a small card at the foot with
  * its height from the ground as the scan reads it — one where one roof plane fits it, else its low
  * and high, as a sloped roof's sheet says — read only, drawn as LiDAR's roof sheet is.
  */

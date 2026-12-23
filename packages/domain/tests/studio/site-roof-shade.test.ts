@@ -6,7 +6,7 @@ import { seenFrom } from '../../src/studio/site-sunlight';
 import { blockersOver, boxOf, gridOf, inBox } from './site-support';
 
 /**
- * A roof's shade on one day, read over the whole roof (`T-M05-002`, roof step S1): when any part
+ * A roof's shade on one day, read over the whole roof (roof step S1): when any part
  * of it is in shade and when all of it is — never the middle alone, which a corner's shade misses.
  */
 

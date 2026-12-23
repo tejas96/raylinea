@@ -12,7 +12,7 @@ import type { WiringWorks } from './use-wiring-works';
 import type { BoardRow, BoardView, BoxRow } from './wiring-boards-shown';
 
 /**
- * The inverters of a big site by the board they end at (`T-M05-006`, `E52` `E53`): its main boards, or with
+ * The inverters of a big site by the board they end at: its main boards, or with
  * one of them its AC boards. A list of 40 inverters is nobody's to read.
  */
 const boardsIn = (

@@ -43,16 +43,16 @@ const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'd
 const day = (name: string) => date(name, { mode: 'string' });
 
 /**
- * A won deal's delivery (`M08-02`…`M08-05`): created by Mark won in the same transaction, it points
+ * A won deal's delivery: created by Mark won in the same transaction, it points
  * at its lead and customer and copies neither. `stage` and `stage_entered_at` are the board's
  * indexed position, rewritten only by the write that appends the move to
- * `project_stage_transition` (`M08-14`). The checklist and steps are seeded once from the pack
+ * `project_stage_transition`. The checklist and steps are seeded once from the pack
  * revision named in `pack_version`; `incentive_applies` is that seeding's answer for the deal.
  *
- * *Mark won* carries its retry key, so a retried send finds the project the first one made (`F4-07`).
+ * *Mark won* carries its retry key, so a retried send finds the project the first one made.
  *
- * Tenant-scoped, all four always: SELECT, INSERT and UPDATE for `app_user`. Never deleted
- * (`M08-52`): a mistaken Won is cancelled, with its reason.
+ * Tenant-scoped, all four always: SELECT, INSERT and UPDATE for `app_user`. Never deleted:
+ * a mistaken Won is cancelled, with its reason.
  */
 export const project = pgTable(
   'project',
@@ -75,21 +75,21 @@ export const project = pgTable(
     managerId: uuid('manager_id')
       .notNull()
       .references(() => userAccount.id),
-    /** Who owned the lead when it was won — the seller's read-only scope (`M08-18`). */
+    /** Who owned the lead when it was won — the seller's read-only scope. */
     soldBy: uuid('sold_by').references(() => userAccount.id),
-    /** `M07-62`'s promise; past it before Installation, the project asks its manager. */
+    /** The promised install date; past it before Installation, the project asks its manager. */
     expectedInstallOn: day('expected_install_on'),
-    /** `M07-62`'s final value, in the company currency's minor unit. */
+    /** The final value, in the company currency's minor unit. */
     finalValueMinor: bigint('final_value_minor', { mode: 'number' }).notNull(),
     packVersion: text('pack_version').notNull(),
     incentiveApplies: boolean('incentive_applies').notNull(),
     /**
-     * The proposal version the project runs on (`M08-50`): the one accepted at Mark won, then any
+     * The proposal version the project runs on: the one accepted at Mark won, then any
      * later one a person put in force. Null for a deal won with no accepted proposal.
      */
     proposalVersionId: uuid('proposal_version_id').references(() => proposalVersion.id),
     /**
-     * The installation day as the customer is told it (`F5-68`): when the crew starts, in minutes
+     * The installation day as the customer is told it: when the crew starts, in minutes
      * past midnight on the company's clock, for how many working days, and what to expect — the
      * manager's own sentence. Each null until scheduled.
      */
@@ -100,7 +100,7 @@ export const project = pgTable(
       mode: 'number',
     }),
     installDisturbance: text('install_disturbance'),
-    /** How the crew gets in (`M08-45`) until the site record exists (M04). */
+    /** How the crew gets in until the site record exists (M04). */
     accessNote: text('access_note'),
     cancelReason: projectCancelReason('cancel_reason'),
     /** The person's words beside the reason — always there for `something_else`. */
@@ -145,7 +145,7 @@ export const project = pgTable(
 );
 
 /**
- * One move of a project (`M08-14`): from where (null for the creation), to where, what
+ * One move of a project: from where (null for the creation), to where, what
  * moved it and which proof, when and by whom (null for a proof's own move). A backward move is a
  * row with the same weight; an undo is a new row, never a rewrite.
  *
@@ -187,8 +187,8 @@ export const projectStageTransition = pgTable(
 );
 
 /**
- * A wait (`M08-20`…`M08-29`): who the project waits on, the reason class the customer link can say,
- * the internal note it never publishes (`M08-25`), and the company day it began. One is open at a
+ * A wait: who the project waits on, the reason class the customer link can say,
+ * the internal note it never publishes, and the company day it began. One is open at a
  * time; ending it records who and how — a person, or the forward move that closed it.
  *
  * Tenant-scoped, all four always: SELECT, INSERT and UPDATE for `app_user`.

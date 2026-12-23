@@ -238,7 +238,7 @@ export const docStyles = StyleSheet.create({
     textAlign: 'right',
     fontVariant: ['tabular-nums'],
   },
-  /* Where the terms band sits. Its TYPE is RichTextView's — one read-only renderer (M06-51). */
+  /* Where the terms band sits. Its TYPE is RichTextView's — one read-only renderer. */
   terms: { marginTop: 8 },
   footer: {
     paddingTop: 14,
@@ -256,7 +256,7 @@ export const docStyles = StyleSheet.create({
     lineHeight: 13,
     color: faint,
   },
-  /* F7-09: an identifier or a phone takes the mono face with tabular figures; its label does not. */
+  /* An identifier or a phone takes the mono face with tabular figures; its label does not. */
   figure: { fontFamily: mono, fontVariant: ['tabular-nums'] },
   footerNote: {
     fontFamily: sans,

@@ -255,7 +255,7 @@ export async function runLanguageFonts(repo: string): Promise<void> {
     throw new Error(
       'language-fonts: a language that fails is never offered:\n  ' +
         findings.join('\n  ') +
-        '\n  The playbook is docs/engineering/adding-a-language.md.',
+        '\n  The steps are in packages/i18n/CLAUDE.md.',
     );
   }
   console.log(`language-fonts OK — ${summary}`);

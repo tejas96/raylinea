@@ -25,9 +25,9 @@ import { receiptOnReference } from './projects.payment-checks.repository';
 import { projectScopeWhere } from './projects.scope.repository';
 
 /*
- * What the payments screen and Money due read (`SCR-M11-02`, `SCR-M11-01`): a project's money
+ * What the payments screen and Money due read: a project's money
  * facts and its ledger, and every unpaid part across the projects whose money the reader may see
- * — never the crew's (`M11-56`).
+ * — never the crew's.
  */
 
 /** The project a payments read is about. */
@@ -96,7 +96,7 @@ export async function paymentsHeadOf(
 }
 
 /**
- * A payment's receipt photo: the first image stored against it (`M11-37`). Its receipt PDF hangs on
+ * A payment's receipt photo: the first image stored against it. Its receipt PDF hangs on
  * the same payment and is not a photo.
  */
 const photoOf = sql<
@@ -139,7 +139,7 @@ export async function entriesOf(
 /**
  * What came in on the company's `month` (`YYYY-MM`) on the projects `scope` reaches — by the day
  * the money was received, else the company day it was recorded. Money due's "collected this month"
- * and the owner dashboard's cash read this one sum, so the two can never disagree (`M13-16`).
+ * and the owner dashboard's cash read this one sum, so the two can never disagree.
  */
 export async function collectedIn(
   tx: DbTransaction,
@@ -191,7 +191,7 @@ export class ProjectsPaymentsReadRepository {
     });
   }
 
-  /** The receipt a typed UTR or cheque number is already on, company-wide (`M11-38`). */
+  /** The receipt a typed UTR or cheque number is already on, company-wide. */
   receiptWithReference(tenantId: string, reference: string): Promise<string | null> {
     const key = referenceKeyOf(reference);
     if (key === null) return Promise.resolve(null);
@@ -199,8 +199,8 @@ export class ProjectsPaymentsReadRepository {
   }
 
   /**
-   * Every live project whose money the reader may see with a part not waived and not fully paid
-   * (`M11-54`), its parts' facts beside it, and what came in on the company's `month` (`YYYY-MM`).
+   * Every live project whose money the reader may see with a part not waived and not fully paid,
+   * its parts' facts beside it, and what came in on the company's `month` (`YYYY-MM`).
    * A cancelled project is left out: what it owed is settled by the company, not chased here.
    */
   owing(

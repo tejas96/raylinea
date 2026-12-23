@@ -6,7 +6,7 @@ import { GOOGLE_IOS_CLIENT_ID, GOOGLE_WEB_CLIENT_ID } from '../env';
 let configured = false;
 
 /**
- * The phone's Google sheet (`M01-02`): Google's own library on the device, which hands back an ID
+ * The phone's Google sheet: Google's own library on the device, which hands back an ID
  * token the server checks — no secret is on the device (ruled at the task's /start). The token's
  * audience is the WEB client on Android and the iOS client on iOS; the api accepts both. The last
  * Google login is signed out first, so the chooser shows on every press and a shared field phone

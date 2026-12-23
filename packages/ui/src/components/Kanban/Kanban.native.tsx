@@ -25,7 +25,7 @@ interface NativeKanbanProps extends KanbanProps {
  * **Two forms, and the component owns the switch on its own width.** The web half measures with a
  * private `ResizeObserver`; RN's partner is `onLayout` on the same element, and the answer is
  * published through the same `onFormChange` callback. Below `stackBelow` the board is ONE COLUMN
- * WITH A STAGE FILTER (`M08-10` P0), not nine columns stacked.
+ * WITH A STAGE FILTER, not nine columns stacked.
  *
  * HTML5 drag has no native equivalent — and never fired on touch anyway — so the always-visible
  * 44dp move buttons on each card are the whole of the move affordance here.

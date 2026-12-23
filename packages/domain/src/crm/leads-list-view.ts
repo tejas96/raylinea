@@ -13,18 +13,18 @@ import {
 } from './vocabulary';
 
 /*
- * The Leads list (`SCR-M02-03`) decided once for both apps: whose leads it shows, the filters as
+ * The Leads list decided once for both apps: whose leads it shows, the filters as
  * the list's read asks them, the pipeline's shape, and what each row says comes next. The bill
- * sorts as data in the tenant's currency (`M02-40`) — the server orders it; nothing here sums money.
+ * sorts as data in the tenant's currency — the server orders it; nothing here sums money.
  */
 
-/** What the list orders by (`M02-40`: the bill sorts); each runs largest or newest first by default. */
+/** What the list orders by (the bill sorts); each runs largest or newest first by default. */
 export const LEAD_LIST_SORTS = ['created_at', 'monthly_bill', 'last_activity'] as const;
 export type LeadListSortKey = (typeof LEAD_LIST_SORTS)[number];
 
 /**
  * Whose leads the list shows: the person's own, or the widest rung their visibility holds — the
- * team's (own plus the unassigned queue until M10 maps managers) or the company's (`F2-12`…`F2-14`).
+ * team's (own plus the unassigned queue until M10 maps managers) or the company's.
  */
 export const LEADS_WHOSE = ['mine', 'team', 'all'] as const;
 export type LeadsWhose = (typeof LEADS_WHOSE)[number];
@@ -38,7 +38,7 @@ export interface LeadsListSort {
 export interface LeadsListFilters {
   readonly whose: LeadsWhose;
   readonly stage: LeadStage | null;
-  /** Only the leads thirty quiet days flagged (`M02-52`): the list's one surface for them (`M02-58`). */
+  /** Only the leads thirty quiet days flagged: the list's one surface for them. */
   readonly dormant: boolean;
   readonly source: LeadSource | null;
   readonly sort: LeadsListSort;
@@ -76,7 +76,7 @@ export function leadsWhoseOf(roles: readonly RolePreset[]): readonly LeadsWhose[
   return ['mine'];
 }
 
-/** The inbox is offered beside the list to a person whose scope reaches the unassigned queue (`M02-23`). */
+/** The inbox is offered beside the list to a person whose scope reaches the unassigned queue. */
 export function leadsInboxOffered(roles: readonly RolePreset[]): boolean {
   const scope = leadScopeOf(roles);
   return scope.kind === 'all' || scope.reaches.includes('unassigned_queue');
@@ -126,7 +126,7 @@ export function leadsListAskOf(
   };
 }
 
-/** The orders the list offers, in the sort sheet's order (`M02-40`: the bill sorts both ways). */
+/** The orders the list offers, in the sort sheet's order (the bill sorts both ways). */
 export const LEADS_LIST_ORDERS: readonly LeadsListSort[] = [
   LEADS_LIST_FIRST_SORT,
   { key: 'monthly_bill', order: 'desc' },
@@ -178,11 +178,11 @@ export function leadsPipelineOf(counted: {
   };
 }
 
-/** What a listed lead says comes next (`SCR-M02-03`'s Next). */
+/** What a listed lead says comes next. */
 export type LeadRowNext =
   | { readonly kind: 'snoozed'; readonly wakeOn: string | null }
   | { readonly kind: 'dormant'; readonly quietDays: number }
-  /** Failed tries since the last answered call (`M02-43`). */
+  /** Failed tries since the last answered call. */
   | { readonly kind: 'tries'; readonly count: number }
   | {
       readonly kind: 'task';
@@ -232,7 +232,7 @@ export function leadRowNextOf(lead: LeadsListLead, now: number): LeadRowNext {
 }
 
 /**
- * A row's monthly bill in the tenant's money (`M02-40`), the way the lead's own value reads
+ * A row's monthly bill in the tenant's money, the way the lead's own value reads
  * (`leadValueShownOf`): the wire's decimal text handed to the one money renderer as sent, never
  * through a float first — `123456.00` reads `₹1,23,456` in every language; null while unknown.
  */
@@ -266,7 +266,7 @@ export interface LeadsListView<L extends LeadsListLead> {
 
 /**
  * The list for one read. `null` is the first run — the company has no lead this person may see yet,
- * and nothing narrows the list — which teaches how leads arrive instead (`M02-25`'s way).
+ * and nothing narrows the list — which teaches how leads arrive instead.
  */
 export function leadsListViewOf<L extends LeadsListLead>(
   listed: readonly L[],

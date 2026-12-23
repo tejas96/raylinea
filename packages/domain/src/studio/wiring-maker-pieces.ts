@@ -1,7 +1,7 @@
 import type { MakerBox } from './wiring-maker-box';
 
 /**
- * The parts of a roof the inverters take (`T-M05-006`), in panels: what a share is made of, whichever way
+ * The parts of a roof the inverters take, in panels: what a share is made of, whichever way
  * it is worked out.
  */
 

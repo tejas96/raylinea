@@ -7,7 +7,7 @@ import type { RunLine } from './steel-maker-leg-place';
 import type { FrameRun } from './steel-maker-run';
 
 /**
- * Where the leg lines of a run stand (`T-M05-005`): the fewest that keep each span inside the rule,
+ * Where the leg lines of a run stand: the fewest that keep each span inside the rule,
  * the ends hanging the frame's share of a span (a fifth to start) and never more than the pack's most
  * (a third), or a typed end length; on the beams below where a person marked them; moved along the row
  * onto a column stub near a foot, or off what a foot must not stand on.

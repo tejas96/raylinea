@@ -54,7 +54,7 @@ function viewOf(preview: MergePreviewRead, choices: MergeChoices) {
   return view;
 }
 
-describe('which customer merge is unavailable, and why (M02-63)', () => {
+describe('which customer merge is unavailable, and why', () => {
   it.each([
     [
       { blocked: 'out_of_scope', heldBy: 'Rajesh' },
@@ -84,7 +84,7 @@ describe('which customer merge is unavailable, and why (M02-63)', () => {
   });
 });
 
-describe('the merge waits for a pick on every differing field (M02-60)', () => {
+describe('the merge waits for a pick on every differing field', () => {
   it.each([
     [{}, ['name', 'city', 'primary_contact'], false],
     [{ name: 'sunita' }, ['city', 'primary_contact'], false],
@@ -154,7 +154,7 @@ describe('a pick follows its record when the other one is made to stay', () => {
   });
 });
 
-describe('the other number is never lost (M02-60)', () => {
+describe('the other number is never lost', () => {
   it.each([
     ['two numbers', VINAYAK.phoneE164, VINAYAK.phoneE164],
     ['one number kept twice', SUNITA.phoneE164, null],

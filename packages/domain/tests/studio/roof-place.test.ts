@@ -5,7 +5,7 @@ import { roofMadeInto, roofPlaced } from '../../src/studio/roof-place';
 import { box, designOf, FACTS, kindOf, p, roofOf, SHED, TERRACE } from './roof-meet-support';
 
 /**
- * A roof takes its place among the others (`T-M05-002`, part e): from how it meets them when it
+ * A roof takes its place among the others: from how it meets them when it
  * closes, and from the kind a person picks after. Only that roof changes.
  */
 const RCC = { type: 'rcc', setBy: 'person', confirmed: true } as const;

@@ -14,8 +14,8 @@ const KEPT_PAGE = 20;
 const READ_FAILED = { conflict: false } as const;
 
 /**
- * The import wizard opened from Catalog settings (`SCR-M01-17`) as both screens draw it, assembled
- * once (Law 11, `F7-30`): the import, its fixes and lists, the kept reports, the overview's scope
+ * The import wizard opened from Catalog settings as both screens draw it, assembled
+ * once: the import, its fixes and lists, the kept reports, the overview's scope
  * and search, and what last did not go through.
  */
 export interface CatalogImportPanel {

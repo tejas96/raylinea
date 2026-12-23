@@ -31,7 +31,7 @@ export { isSideways } from './steel-maker-input';
 export { type ClampLine, purlinNotes, type RunBar } from './steel-maker-purlins';
 
 /**
- * One run of a tilted frame (`T-M05-005`): a stretch of a table's side with no empty column, where
+ * One run of a tilted frame: a stretch of a table's side with no empty column, where
  * its bars run whole, and the places up the tilt every part of it stands at. The frame maker reads it;
  * the legs, the braces and the bars each read only it.
  */

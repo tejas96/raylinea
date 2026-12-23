@@ -15,14 +15,13 @@ interface WebChecklistProps extends ChecklistProps {
 }
 
 /**
- * **The list a coordinator ticks off on a roof** — `M05-76` / `SCR-MS-17`, `MS11-30`, `MS11-35`,
- * `MS10-10`.
+ * **The list a coordinator ticks off on a roof.**
  *
- * **A tick is a server write, not a checkbox flip.** Ticks persist per project, and `F8-36`
+ * **A tick is a server write, not a checkbox flip.** Ticks persist per project, and the rule
  * forbids showing an optimistic result — so the box holds its previous state, the row shows a
  * `PendingAction` line naming the act, the row stays operable, and only confirmed data flips it.
  *
- * **A phase heading cannot repeat** (`MS11-30`): items are grouped by phase in a stable order and
+ * **A phase heading cannot repeat**: items are grouped by phase in a stable order and
  * each heading is rendered once from its group — not by a change-detector walking a flat list.
  *
  * **Numbering is counted.** The number is the item's position in the whole list, so no second

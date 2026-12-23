@@ -1,5 +1,5 @@
 /**
- * Tenant branding for customer documents and link pages (`F7-07`, `M01-50`): the one hex shape,
+ * Tenant branding for customer documents and link pages: the one hex shape,
  * the WCAG maths and its two floors, and the contrast re-verification that makes a palette
  * measurable rather than refusable.
  */

@@ -10,8 +10,8 @@ import type { RowVerdict, StoredRow } from '../catalog.import-rows.repository';
 import type { NamedItem } from '../catalog.slice.repository';
 
 /*
- * How a stored row is put to the matching pass — by the pass over a fixed group (`T-M01-030e`) and
- * by the run judging its batch again at the write (`T-M01-030f` decision 4), one way for both.
+ * How a stored row is put to the matching pass — by the pass over a fixed group and
+ * by the run judging its batch again at the write, one way for both.
  */
 
 /** A row's cells as it names its product: the person's typed value over the file's. */

@@ -8,7 +8,7 @@ import {
 } from '@raylinea/ui';
 
 /**
- * The template editor on the phone (`SCR-M01-20` m20-c, m20-c2, m20-c3): a full sheet over the
+ * The template editor on the phone: a full sheet over the
  * cards, the customer's schedule at its top, the lines, and the meter with *Save terms* in its
  * sticky foot. The sheet lifts itself over the keyboard (`Sheet`), as the phase editor's does.
  */

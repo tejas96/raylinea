@@ -11,7 +11,7 @@ import { SERVED_VERSION_ID } from './proposals-fixtures';
 import { provided, sell, TOKEN } from './proposals-origin';
 
 /**
- * The customer's page as its screen draws it (`SCR-F5-01`): the one sheet that is open, what the
+ * The customer's page as its screen draws it: the one sheet that is open, what the
  * customer typed in it, and the act that sheet sends — through the real client, so what reaches
  * the server is what the route's contract takes.
  */

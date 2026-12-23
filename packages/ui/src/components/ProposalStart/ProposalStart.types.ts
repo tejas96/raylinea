@@ -3,7 +3,7 @@ import type { ProposalStartMode } from '@raylinea/domain';
 import type { OverlayCloseWords } from '../Sheet/OverlayClose.types';
 
 /**
- * *New proposal* (`M06-05`, `M06-19`, `T-M06-001`, `T-M05-001b`): option cards — Quick, four steps;
+ * *New proposal*: option cards — Quick, four steps;
  * Full, eleven; and With 3D design, for who may design — then *or start from* with the person's
  * recent proposals. Quick is picked first for a home lead and Full for any other; one tap changes
  * it.

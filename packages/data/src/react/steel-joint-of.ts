@@ -23,7 +23,7 @@ import { steelPartAt, steelPickOfBar, steelPickOfSpot } from './steel-pick';
 import type { SteelPartView, SteelSizeMark } from './steel-sizes-view';
 
 /**
- * Very close to a leg, its joint names its parts (`T-M05-005`): the leg's section, the
+ * Very close to a leg, its joint names its parts: the leg's section, the
  * rafter's and the purlin's, the block and its own weight, the bolts at the top and a clamp near it.
  * And the picked part as its foot names it. Section and bolt names are never translated.
  */

@@ -31,7 +31,7 @@ export function roadLineUpKeys(road: Pick<RoadScreen, 'moves'>, look: LiveLook) 
 }
 
 /**
- * The road view's line-up sheet (`T-M05-002`, part i; board frame 8): the picture's line-up sheet
+ * The road view's line-up sheet (part i; board frame 8): the picture's line-up sheet
  * with the rows the street photo needs — how far the design is moved, the 10 cm cross, Back to
  * automatic and Done. The person drags the roof's edge on the photo; the arrows finish it: left and
  * right move the design across the photo, up and down lift it.

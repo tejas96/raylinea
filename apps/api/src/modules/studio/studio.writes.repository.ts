@@ -65,7 +65,7 @@ async function leadIdOfDesign(
   return found?.leadId ?? null;
 }
 
-/** The design an earlier send with this retry key made, or `null` when the key is new (`F4-07`). */
+/** The design an earlier send with this retry key made, or `null` when the key is new. */
 async function madeWith(
   tx: DbTransaction,
   tenantId: string,
@@ -163,7 +163,7 @@ export class StudioWritesRepository {
       if (body.copyOf !== null) {
         await copyDrawing(tx, tenantId, { from: body.copyOf, to: made }, facts, act);
       }
-      // Starting a design is work on its lead: a dormant one returns to its stage (`M02-49`).
+      // Starting a design is work on its lead: a dormant one returns to its stage.
       await leadWorkedOn(tx, tenantId, locked.customerId, leadId);
       return { outcome: 'created', row: made };
     });

@@ -57,7 +57,7 @@ function placeSun(disc: HTMLSpanElement | null, where: RoadScreenPoint | null, w
 }
 
 /**
- * The studio's one sun on the street photo (`T-M05-002`, part i; board frames 11 and 12): the day
+ * The studio's one sun on the street photo (part i; board frames 11 and 12): the day
  * picked as one solid gold path, the other days as faint ghosts, the whole hours, and the real sun
  * with its time — the same day and moment the time strip holds, so a day picked here is the day in
  * 3D. It stands far out in the sky, over every tree and roof of the photo, and follows the photo on

@@ -2,7 +2,7 @@ import type { DesignWire, LeadProposals, TranslatedText } from '@raylinea/contra
 import type { LeadDetailSection, Read } from '@raylinea/domain';
 import type { ReactNode } from 'react';
 
-/** One task as the Tasks section draws it (`M07-05`). */
+/** One task as the Tasks section draws it. */
 export interface LeadTaskRow {
   readonly id: string;
   /** What it asks — its kind's word, or a custom task's own words. */
@@ -33,9 +33,9 @@ export interface LeadSitePanelFacts {
 export interface LeadSiteVisit {
   /** "Fri 14 Nov, 10:00 · Rajesh Jadhav". */
   readonly line: TranslatedText;
-  /** Reschedule a no-show (`M02-48`). */
+  /** Reschedule a no-show. */
   readonly onReschedule: () => void;
-  /** Copy the visit confirmation (`M02-47`). */
+  /** Copy the visit confirmation. */
   readonly onConfirmation: () => void;
 }
 
@@ -110,7 +110,7 @@ export interface LeadFilePending {
 export type LeadFileRefusal = 'too-large' | 'type-not-taken';
 
 /**
- * The Files section (`M02-32`): the files, oldest first, each opened with a tap; the add — absent
+ * The Files section: the files, oldest first, each opened with a tap; the add — absent
  * for a reader who may not add one — inert while a pick goes up; and the pick's own line.
  */
 export interface LeadFilesPanel {
@@ -125,7 +125,7 @@ export interface LeadFilesPanel {
 /** One proposal on the lead, as the server sends it. */
 export type LeadProposal = LeadProposals['items'][number];
 
-/** The Proposals section's words (`T-M06-001`, `T-M06-031`) — `leadProposalsWords`, by shape. */
+/** The Proposals section's words — `leadProposalsWords`, by shape. */
 export interface LeadProposalsWords {
   readonly noneTitle: TranslatedText;
   /** "Build one for Anil in about a minute." */
@@ -152,13 +152,13 @@ export interface LeadProposalsWords {
   readonly closedTitle: TranslatedText;
   readonly closedLine: TranslatedText;
   readonly reopenLead: TranslatedText;
-  /** Another lead of this customer holds a live proposal (`M06-58`). */
+  /** Another lead of this customer holds a live proposal. */
   readonly siblingLine: (number: string | null) => TranslatedText;
   readonly openSibling: TranslatedText;
 }
 
 /**
- * The Proposals section (`M06-02`, `M06-25`, `M06-58`): one of five states — none (the empty scene
+ * The Proposals section: one of five states — none (the empty scene
  * and *Create proposal*), a draft (the n/11 ring and *Continue*), one proposal (number, version,
  * standing), two live proposals (the warning and *Withdraw* on each), and a closed lead (*Reopen
  * lead*, no create).
@@ -182,7 +182,7 @@ export interface LeadProposalsPanel {
 /** One design on the lead, as the server sends it. */
 export type LeadDesign = DesignWire;
 
-/** The Designs section's words (`T-M05-001`) — `leadDesignsWords`, by shape. */
+/** The Designs section's words — `leadDesignsWords`, by shape. */
 export interface LeadDesignsWords {
   readonly noneTitle: TranslatedText;
   /** "Start a design for this roof. The address and the connection come from this lead." */
@@ -222,7 +222,7 @@ export interface LeadDesignsWords {
 }
 
 /**
- * The Designs section (`T-M05-001`): the lead's designs as cards, newest change first, or the
+ * The Designs section: the lead's designs as cards, newest change first, or the
  * empty scene with *Create design*. A reader without the design grant opens a card to view it and
  * is offered nothing else; a closed lead takes no new design. Every act — a create, a copy, the
  * recommended mark — waits for its answer, and one that came back undone says so here.
@@ -253,7 +253,7 @@ export interface LeadDesignsPanel {
 }
 
 /**
- * The lead's six sections as tabs (`M02-32`): Timeline, Site, Designs, Proposals, Tasks and Files,
+ * The lead's six sections as tabs: Timeline, Site, Designs, Proposals, Tasks and Files,
  * each with its count where it has one. The timeline is the caller's `LeadTimeline`; the site is
  * its address — confirmed by a booked visit — and its supply, else its named gap; designs are the
  * lead's design cards; tasks are

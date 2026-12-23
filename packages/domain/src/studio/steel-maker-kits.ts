@@ -9,7 +9,7 @@ import { bandWideOf, type SteelRowAsk, type SteelSite } from './steel-maker-inpu
 import { kitBlocksOf } from './steel-maker-inroof';
 
 /**
- * A maker's own parts, counted from its typed table (`T-M05-005`): a rail-less bracket maker's bonding
+ * A maker's own parts, counted from its typed table: a rail-less bracket maker's bonding
  * and clips, a cable frame's system, an in-roof kit. Each part is counted by its unit — a panel, a row,
  * a metre of row, a metre of the block's top, side or bottom edge, a metre of the roof's edge, an
  * anchor, a roof — and rounded up once per roof: the part marked `anchor` first, then the parts counted

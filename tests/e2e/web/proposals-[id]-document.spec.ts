@@ -5,7 +5,7 @@ import { expectNoSidewaysScroll } from '../support/layout';
 import { ownerWithDraft } from '../support/proposal';
 
 /**
- * `/proposals/<id>/document` (`SCR-M06-17`, `T-M06-015`): the pages the customer gets. A draft with
+ * `/proposals/<id>/document`: the pages the customer gets. A draft with
  * no price typed has no page to draw — a figure with no value is never read as zero — so the page
  * heads itself as the draft and waits; the pages of a generated version are read in the builder's
  * flow, which makes one.

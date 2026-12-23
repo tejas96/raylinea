@@ -7,7 +7,7 @@ import type { DedupeSheetProps } from './DedupeSheet.types';
 import { useKeepBoth } from './use-keep-both';
 
 /**
- * The duplicate sheet (`M02-08`, `M02-09`, `M02-66`): the record the number already belongs to,
+ * The duplicate sheet: the record the number already belongs to,
  * its three facts, and exactly three choices — the third opening a reason box. It opens on its
  * panel, named by its heading, gives focus back to the capture when it closes, and creates
  * nothing when dismissed. While an act waits every choice and every way out waits with it. Below

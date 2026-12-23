@@ -23,8 +23,8 @@ import {
 } from './support';
 
 /**
- * Sharing and withdrawing on the wire (`T-M06-018`, `T-M06-025`, `T-M06-030`, `T-M06-031`,
- * `M06-45`, `M06-53`, `M06-55`, `M06-58`): a share is a person's tap that moves the proposal and
+ * Sharing and withdrawing on the wire:
+ * a share is a person's tap that moves the proposal and
  * its lead, raises the follow-up, and replaces an older proposal — and never claims a delivery.
  */
 
@@ -128,7 +128,7 @@ describe.skipIf(skip)('Sharing a proposal, over HTTP against a migrated database
     },
   );
 
-  it('sharing again a version the customer already accepted raises no follow-up to chase them (M06-55)', async () => {
+  it('sharing again a version the customer already accepted raises no follow-up to chase them', async () => {
     const leadId = await aLead(owner());
     const shared = await aShared(owner(), leadId);
     const { token } = await customersLink(owner(), leadId);

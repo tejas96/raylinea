@@ -10,7 +10,7 @@ const GOOGLE_ISSUERS = ['https://accounts.google.com', 'accounts.google.com'];
 class KeysUnreachable extends Error {}
 
 /**
- * The real Google check (`M01-02`): the signature against Google's published keys, the issuer,
+ * The real Google check: the signature against Google's published keys, the issuer,
  * one of this environment's client ids as the audience, the expiry, and the nonce when the device
  * sent one. A key set that cannot be fetched — a timeout, a network failure, a non-200, a body
  * that is not a key set — is `unavailable`, never a refusal: the person did nothing wrong, and

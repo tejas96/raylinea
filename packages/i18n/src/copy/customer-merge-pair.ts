@@ -1,6 +1,6 @@
 /**
- * Customer Merge's words for a pair being compared and confirmed (`SCR-M02-06`, `M02-60`,
- * `M02-63`): the compare's counter, the fields the two agree on, the picks still waiting, what moves
+ * Customer Merge's words for a pair being compared and confirmed:
+ * the compare's counter, the fields the two agree on, the picks still waiting, what moves
  * and what the other record becomes, and why a confirmed merge did not run.
  */
 import type { TranslatedText } from '@raylinea/contracts';
@@ -169,7 +169,7 @@ function failureLine(t: T, failure: CustomerMergeFailure): TranslatedText {
 }
 
 /**
- * The calm done's words (`SCR-M02-06`): "Merged.", who now points where, by whom and when, its two
+ * The calm done's words: "Merged.", who now points where, by whom and when, its two
  * acts, and what moved — counted, with nothing left to warn of.
  */
 export function customerMergeDoneWords(

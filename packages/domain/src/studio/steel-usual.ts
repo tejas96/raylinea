@@ -2,7 +2,7 @@ import type { RoofMaterial } from './roof-material';
 import type { SteelFloor } from './steel-ground';
 
 /**
- * What a slab, its beams and a panel's frame usually measure (`T-M05-005`, ours, confirm): a value a
+ * What a slab, its beams and a panel's frame usually measure (ours, confirm): a value a
  * person sets outside it is taken as it is, and one line asks them to check it on site.
  */
 

@@ -38,7 +38,7 @@ import { uuidSchema } from '../common';
 import { groundPointSchema, setDegreesTo, setMetres, storedName } from './roof';
 
 /**
- * The panels of a design on the wire (domain's `StudioPanels`, `T-M05-004`). Every reader takes them
+ * The panels of a design on the wire (domain's `StudioPanels`). Every reader takes them
  * one release before any studio writes them (`CLAUDE.md` §8, expand then contract).
  *
  * A key this release does not know is KEPT and sent back, in the panels and in each thing they hold
@@ -83,7 +83,7 @@ const panelFactsSchema = z
     tempCoeffPmaxPct: panelFact,
     bifacialityPct: panelFact,
     warrantyYears: panelFact,
-    // The panel's clamp range and hole spacing (`T-M05-005`): read from this release, written from
+    // The panel's clamp range and hole spacing: read from this release, written from
     // the next (`CLAUDE.md` §8). Absent on a design from before them: not known.
     clampFromMm: panelClamp,
     clampToMm: panelClamp,
@@ -94,7 +94,7 @@ const panelFactsSchema = z
       .max(STEEL_HOLE_SPACING_MM.max)
       .nullable()
       .optional(),
-    // The panel's frame height (`T-M05-005`): absent on a design from before it, not known; an older
+    // The panel's frame height: absent on a design from before it, not known; an older
     // reader keeps it (`passthrough`).
     frameMm: z
       .number()
@@ -102,7 +102,7 @@ const panelFactsSchema = z
       .max(STEEL_PANEL_FRAME_MM.max)
       .nullable()
       .optional(),
-    // The most volts it stands in a string and its largest fuse (`T-M05-006`): absent, as an older
+    // The most volts it stands in a string and its largest fuse: absent, as an older
     // design has them, is not known, as `null` is; an older reader keeps them (`passthrough`).
     maxSystemV: panelFact.optional(),
     maxFuseA: panelFact.optional(),

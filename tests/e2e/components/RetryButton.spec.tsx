@@ -5,9 +5,9 @@ import { Banner } from '@raylinea/ui';
 import { RetriedBlockStory } from './RetryButton.story';
 
 /**
- * A control that removes itself names where focus lands (`T-SHELL-014`): *Try again* leaves with
+ * A control that removes itself names where focus lands: *Try again* leaves with
  * the failed state it sits in, and the keyboard lands on the part that reloads — never the page's
- * start — wearing the ring a focused control wears (`F7-24`).
+ * start — wearing the ring a focused control wears.
  */
 const en = await createTranslator('en');
 const tryAgain = en.t(SIGN_IN.tryAgain);

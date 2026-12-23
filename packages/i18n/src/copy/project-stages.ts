@@ -1,7 +1,7 @@
 /**
- * What each stage of `M08-08`'s chain says beyond its label (`SCR-M01-20`, decision 1): a short
+ * What each stage of the chain says beyond its label: a short
  * form for the stage picker, and the *when* sentence a payment schedule prints under a tranche.
- * The LABEL is the pack's (`F1-22`, `stageLabel`); these are the words the pack does not hold. A
+ * The LABEL is the pack's (`stageLabel`); these are the words the pack does not hold. A
  * `Record` over domain's chain, so a new stage fails to compile here. A sentence names no scheme:
  * a scheme's name comes from the pack.
  */

@@ -10,7 +10,7 @@ import { StudioObjectsList } from './StudioObjectsList';
 import { StudioPanelHead } from './StudioPanelHead';
 
 /**
- * The Objects step's left column (`T-M05-003`, frames 2 and 6): + over the Objects list with its
+ * The Objects step's left column (frames 2 and 6): + over the Objects list with its
  * count. + opens the list of kinds as small pictures in three tabs, the last used first; on a phone
  * it takes the foot alone. A reader sees the list, never +.
  */

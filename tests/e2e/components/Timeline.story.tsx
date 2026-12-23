@@ -14,7 +14,7 @@ export interface PickStage {
 }
 
 /**
- * Design-system change 17 as `SCR-M01-20`'s stage picker draws it: the chain as a radio group,
+ * Design-system change 17 as the stage picker draws it: the chain as a radio group,
  * `onChange` bound in the browser. Every pick is written, in order, to the frame's `data-picks`,
  * so a spec reads what the timeline reported, not only what it shows.
  */

@@ -7,7 +7,7 @@ import type { PanelRoom, RoofRooms } from './panel-room';
 import type { RoomInput } from './panel-room-blocks';
 import type { PanelHold, PanelRow } from './panels';
 
-/** How a roof is asked to be laid (`T-M05-004`), and what that makes of its rows: how high, which way. */
+/** How a roof is asked to be laid, and what that makes of its rows: how high, which way. */
 
 /** How one roof is asked to be laid; what is absent follows the roof's own start. */
 export interface RoofAsk {

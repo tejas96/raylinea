@@ -1,7 +1,7 @@
 import type { WiringMarkSaid } from '@raylinea/data/react';
 import type { CameraPose, ScreenPoint, ScreenProjector } from '@raylinea/domain';
 
-/** What the scene hands the marks of the wiring each frame, and what a press asks them back (`T-M05-006`). */
+/** What the scene hands the marks of the wiring each frame, and what a press asks them back. */
 export interface WiringMarksHandle {
   /** Where the world falls on the screen now, the screen's size, and the camera as it stands. */
   frame(

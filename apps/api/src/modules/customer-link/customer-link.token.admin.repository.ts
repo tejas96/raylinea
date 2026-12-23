@@ -13,7 +13,7 @@ export interface PresentedToken {
 }
 
 /**
- * Whose link a token opens (`F5-21`): the customer arrives with no session and no company — the
+ * Whose link a token opens: the customer arrives with no session and no company — the
  * token is their whole authority — so the company is found here, by the token's hash, on the admin
  * path, and every read and write after it is that company's own. It answers the ids and nothing a
  * page could show.

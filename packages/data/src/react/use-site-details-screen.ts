@@ -113,7 +113,7 @@ const samePoint = (left: Coordinate | null, right: Coordinate | null): boolean =
   left?.latitude === right?.latitude && left?.longitude === right?.longitude;
 
 /**
- * Site details (`SCR-M05-01`, `T-M05-001`), the web's and the phone's alike: the design read, the
+ * Site details, the web's and the phone's alike: the design read, the
  * form over it — every decision domain's `siteFormStep` — the address search, the place a
  * suggestion or a typed point names, and the save that starts the design.
  */

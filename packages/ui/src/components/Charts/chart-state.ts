@@ -61,7 +61,7 @@ export function chartNote(input: ChartNoteInput): ChartNote | null {
 export interface ChartFrameReading {
   state: ChartSurfaceState;
   onRetry: (() => void) | undefined;
-  /** One provenance line under the headline value — word first, dot second (F8-07). */
+  /** One provenance line under the headline value — word first, dot second. */
   facts: ProvenanceFacts | null;
   stateNote: ChartNote | null;
   hasCaption: boolean;

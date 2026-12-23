@@ -11,7 +11,7 @@ function checkOf({ toCheck, here }: StepPlace, words: StudioCanvasWords): Partia
 }
 
 /**
- * The studio's steps, straight on the map in the head's middle (`T-M05-002a`): the step in hand —
+ * The studio's steps, straight on the map in the head's middle: the step in hand —
  * a press lists every step, done, in hand or locked with its reason — with the step before and the
  * step after on each side; how far the design has come is the line on the screen's top edge
  * (`StudioStepLine`). The way to the site is the step before the roof: a press opens Site details

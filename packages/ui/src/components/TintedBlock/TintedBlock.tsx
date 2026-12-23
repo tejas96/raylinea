@@ -5,7 +5,7 @@ import { Explainer } from '../Explainer/Explainer';
 import type { TintedBlockProps } from './TintedBlock.types';
 
 interface WebTintedBlockProps extends TintedBlockProps {
-  /** Where focus lands once the act this block answers has gone (`F7-23` N5); it takes `tabIndex={-1}`. */
+  /** Where focus lands once the act this block answers has gone; it takes `tabIndex={-1}`. */
   blockRef?: Ref<HTMLDivElement>;
   className?: string;
   style?: CSSProperties;

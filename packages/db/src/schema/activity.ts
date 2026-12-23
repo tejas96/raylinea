@@ -31,15 +31,15 @@ export type ActivityBodyEnvelope = Readonly<Record<string, unknown>>;
 const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
 
 /**
- * One entry of the one stream a customer and their leads show (`M02-35`): anchored on its customer,
+ * One entry of the one stream a customer and their leads show: anchored on its customer,
  * with an optional lead. `sequence` is the order — numbered by the database in apply order, so the
- * server decides and the device clock never does (`F4-19`); `captured_at` is shown, never sorted by.
+ * server decides and the device clock never does; `captured_at` is shown, never sorted by.
  * `actor_ref` carries no key, as the audit log's does not: an entry outlives what it names, and the
  * agent and the customer hold no account. A merge changes no entry: the survivor's stream reads every
  * customer merged into it.
  *
  * An entry a person's create wrote — a call, a note, an enquiry, a message copied — carries that
- * create's retry key, so a retried send finds it (`F4-07`); an entry a create wrote beside its own
+ * create's retry key, so a retried send finds it; an entry a create wrote beside its own
  * keyed row carries none.
  *
  * Tenant-scoped, all four always, and APPEND-ONLY: SELECT and INSERT alone for `app_user`

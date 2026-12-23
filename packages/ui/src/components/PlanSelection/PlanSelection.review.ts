@@ -13,7 +13,7 @@ const BASIS_POINTS_PER_PERCENT = 100;
 
 /**
  * The review (decision 6): `What changes`, `What you pay today`, `When it starts` and ONE act — a
- * downgrade's blocked block first (`M12-49`). Until a preview stands it draws its loading or its
+ * downgrade's blocked block first. Until a preview stands it draws its loading or its
  * retry and no act: the preview is the consent surface.
  */
 export function reviewOf(
@@ -243,7 +243,7 @@ function workingOf(
 }
 
 /**
- * The charge's second working line, every figure the server's (`F4-04`): two prices on one cycle
+ * The charge's second working line, every figure the server's: two prices on one cycle
  * differ by `difference` a cycle; two cycles compare their day rates, the cycle switched to first.
  */
 function comparisonOf(

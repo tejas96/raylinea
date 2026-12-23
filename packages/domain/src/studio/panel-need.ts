@@ -2,7 +2,7 @@ import type { LoadRaiseRule } from '../format/panel-facts';
 import { panelsReaching, panelsWithin } from './panel-size';
 
 /**
- * How many panels an offer opens with (`T-M05-004`): what the customer's bill needs, else their load,
+ * How many panels an offer opens with: what the customer's bill needs, else their load,
  * else the size the incentive stops growing at, else the whole roof. A person moves it from there.
  */
 

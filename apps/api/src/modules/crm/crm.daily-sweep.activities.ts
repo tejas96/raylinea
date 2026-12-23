@@ -9,7 +9,7 @@ import { CrmDailySweepService } from './crm.daily-sweep.service';
 
 /**
  * How often the sweep looks: the longest past 09:00 a company's day waits to be swept. Every lead's
- * wake is 09:00 on its company's clock (`M02-49`), and companies sit in every zone.
+ * wake is 09:00 on its company's clock, and companies sit in every zone.
  */
 const SWEEP_EVERY = '15 minutes';
 

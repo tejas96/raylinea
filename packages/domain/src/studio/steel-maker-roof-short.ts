@@ -13,7 +13,7 @@ import {
 import { gridOnPath, onRoof, pathAlong } from './steel-maker-roof-site';
 
 /**
- * Short rails (`T-M05-005`): one under each clamp place, always across the ribs — along the row,
+ * Short rails: one under each clamp place, always across the ribs — along the row,
  * for upright and sideways panels alike — reaching over two ribs and screwed to each, of the length
  * and with the screws of the market's sheet rail. Where the ribs are known each short rail is centred
  * between the two nearest its place; where not, the paper says to slide each to the nearest crest. A

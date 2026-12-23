@@ -30,7 +30,7 @@ const KNOWN_CONTENT_TYPES = sql.raw(FILE_CONTENT_TYPES.map((type) => `'${type}'`
 const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
 
 /**
- * The one files table (`forward-compat.md`): every stored byte-stream in the suite is one row
+ * The one files table: every stored byte-stream in the suite is one row
  * here, and only here are its size, checksum, type and store location kept. A module's own row —
  * a survey photograph, an employee document — holds the domain facts and points at one of these.
  *
@@ -53,7 +53,7 @@ export const file = pgTable(
     tenantId: uuid('tenant_id')
       .notNull()
       .references(() => tenant.id),
-    /** The record that owns the file — the suite's one polymorphic pointer (`F2-22`). */
+    /** The record that owns the file — the suite's one polymorphic pointer. */
     subjectKind: subjectKind('subject_kind').notNull(),
     subjectRef: uuid('subject_ref').notNull(),
     provider: storageProvider('provider').notNull(),
@@ -79,7 +79,7 @@ export const file = pgTable(
       table.provider,
       table.externalId,
     ),
-    /** A declare retried with its key finds the file it made (`F4-07`). */
+    /** A declare retried with its key finds the file it made. */
     uniqueIndex('file_tenant_creation_key')
       .on(table.tenantId, table.creationKey)
       .where(sql`${table.creationKey} is not null`),

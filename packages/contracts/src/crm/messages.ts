@@ -9,7 +9,7 @@ import { capturedAtSchema } from './schemas';
 const c = initContract();
 
 /*
- * Customer messages as copy-paste text (`M02-33`, `M02-47`, `M02-48`): the
+ * Customer messages as copy-paste text: the
  * tenant's template filled for this lead, handed back to be sent from the person's own phone. The
  * timeline records the message as ready to send (kind `message_copied`) and never claims a delivery.
  */
@@ -22,7 +22,7 @@ export type CrmMessageTemplateKey = z.infer<typeof crmMessageTemplateKeySchema>;
 
 /**
  * Which message, and for a visit confirmation the visit it confirms — what, when, who is coming and
- * their number. A visit is confirmed once and reminded once (`M02-48`): composing it again answers
+ * their number. A visit is confirmed once and reminded once: composing it again answers
  * the same text and records no second message.
  */
 export const composeMessageSchema = z

@@ -2,7 +2,7 @@ import type { HomeTariff } from '../format/home-tariff';
 import type { MinorUnits } from '../money/minor-units';
 
 /**
- * The units of a month a home's bill pays for, by its power company's own steps (`T-M05-004`): the
+ * The units of a month a home's bill pays for, by its power company's own steps: the
  * duty and the fixed charge are taken off, and what is left buys units step by step. Nothing is left
  * of a bill no higher than its fixed charge.
  */

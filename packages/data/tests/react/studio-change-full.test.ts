@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import { changeOf } from '../../src/react/studio-views';
 
 /**
- * The size guard on the studio's one change path (`T-M05-003`): every person's change — a roof
+ * The size guard on the studio's one change path: every person's change — a roof
  * drawn or copied in the Roof step as a thing added in the Objects step — is refused when its save
  * would pass the api's size limit, and the studio is told the design is full; a change that fits
  * is kept and the note goes.

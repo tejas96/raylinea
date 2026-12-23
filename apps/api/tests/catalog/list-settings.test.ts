@@ -24,7 +24,7 @@ import {
 } from './support';
 
 /**
- * Catalog settings' list (`SCR-M01-15`): hidden items stay in it while pickers lose them, every
+ * Catalog settings' list: hidden items stay in it while pickers lose them, every
  * order ends in a unique tiebreak, an item with no price follows every priced one, a price change
  * counts as a change, kinds narrow as a list, and the changed list holds what this company set and
  * nothing another set. Every row is this run's, found by its word.

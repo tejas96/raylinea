@@ -3,8 +3,8 @@ import type { ApiClient } from '../client/client';
 import { bodyAt } from '../errors/errors';
 
 /**
- * The owner dashboard (`SCR-M13-01`): one read scoped by role, and the company target set inline
- * (`M13-17`). A target for a month that is not the current one is refused
+ * The owner dashboard: one read scoped by role, and the company target set inline.
+ * A target for a month that is not the current one is refused
  * `TARGET_MONTH_NOT_CURRENT` (422).
  */
 export interface DashboardsRepository {

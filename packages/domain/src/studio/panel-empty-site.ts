@@ -5,7 +5,7 @@ import type { Skyline } from './site-skyline';
 import { type DrawnRoofs, type SunBlockers, sunBlockersOf } from './site-sun-blockers';
 
 /**
- * The one shade model where a site has no height map (`T-M05-004`): the same model on level, empty
+ * The one shade model where a site has no height map: the same model on level, empty
  * ground round the drawn roofs, so their walls, stair rooms, tanks and the trees a person added
  * still cast. It knows no neighbour, and says nothing of one.
  */

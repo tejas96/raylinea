@@ -1,7 +1,7 @@
 /* ValueSource — WHICH LAYER SUPPLIED THIS VALUE. A separate slot from FieldOverride, on purpose.
 
-   M01-32 fixes the resolution order — tenant override → tenant own item → platform item — and
-   M01-37 makes the override SPARSE, so an unset field falls through to the platform value. Three
+   The rule fixes the resolution order — tenant override → tenant own item → platform item — and
+   makes the override SPARSE, so an unset field falls through to the platform value. Three
    fields side by side on one rates panel can therefore be:
      · overridden          — two values. FieldOverride already says this, completely.
      · tenant's own SKU    — ONE value, and it is theirs.

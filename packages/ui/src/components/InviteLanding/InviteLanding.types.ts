@@ -86,7 +86,7 @@ export interface InviteLandingWords {
 }
 
 /**
- * The invite landing (`SCR-M01-08`, `M01-13`): who invited, to which company, the roles and the
+ * The invite landing: who invited, to which company, the roles and the
  * number the code went to, the code that came by itself, and one act that joins. The onboarding
  * two-pane at 1536 — the invite in the context pane, the code task centred in the task pane — and
  * one column at 375, its actions following the content (brief rulings 13, 14). The structure is

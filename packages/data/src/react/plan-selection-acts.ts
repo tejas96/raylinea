@@ -4,9 +4,9 @@ import type { Repositories } from '../data-layer';
 import { ApiError } from '../errors/errors';
 
 /**
- * Why the plans' act did not land (`F7-23` N10): the gateway refused or did not answer, the row
+ * Why the plans' act did not land: the gateway refused or did not answer, the row
  * cannot change this way (`PLAN_CHANGE_NOT_POSSIBLE`, `TIER_NOT_SOLD`), the usage moved under the
- * preview (`M12-49`) — which the screen answers by reading it again — or anything else.
+ * preview — which the screen answers by reading it again — or anything else.
  */
 export type PlanActFailure =
   | 'gateway_down'
@@ -22,7 +22,7 @@ export type PlanLanded =
   | { readonly kind: 'scheduled' };
 
 /**
- * The one act a review confirms: a conversion goes through checkout (`M12-54`), every live row's
+ * The one act a review confirms: a conversion goes through checkout, every live row's
  * change through the plan-change route on the preview it was read on.
  */
 export async function planConfirmOf(

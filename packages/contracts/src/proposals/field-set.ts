@@ -26,7 +26,7 @@ import {
 } from './vocabulary';
 
 /*
- * The eleven-step field set on the wire (`M06-42`) — domain's `ProposalFieldSet`, step for step,
+ * The eleven-step field set on the wire — domain's `ProposalFieldSet`, step for step,
  * with the wire's two spellings: an amount is a decimal string in the company's currency and a rate
  * a two-decimal percent. A draft's read and its edit carry the same shape; a version carries it
  * frozen. What the lead and the company own is not here (`proposalDealSchema`, `proposalCompanySchema`).
@@ -52,7 +52,7 @@ const maintenanceSchema = z.discriminatedUnion('kind', [
   }),
 ]);
 
-/** A discount as it was typed (`M06-34`): pre-tax, a percent or an amount. */
+/** A discount as it was typed: pre-tax, a percent or an amount. */
 const discountSchema = z.discriminatedUnion('mode', [
   z.object({ mode: z.literal('percent'), percent: percentSchema }),
   z.object({ mode: z.literal('amount'), amount: nonNegativeAmountSchema }),
@@ -73,20 +73,20 @@ const emiFieldsSchema = z.object({
 });
 
 const systemFieldsSchema = z.object({
-  /** Any positive capacity is stored; the step's typed entry holds `M06-09`'s range (`T-M06-005`). */
+  /** Any positive capacity is stored; the step's typed entry holds the allowed range. */
   capacityKw: z.number().positive().nullable(),
   systemType: systemTypeSchema,
   battery: batteryFieldsSchema.nullable(),
   maintenance: maintenanceSchema,
   commissioningIncluded: z.boolean(),
-  /** The price as typed, tax included — the authority the tax is derived from (`T-M06-024`). */
+  /** The price as typed, tax included — the authority the tax is derived from. */
   priceInclusive: nonNegativeAmountSchema.nullable(),
   taxPercent: percentSchema,
   discount: discountSchema.nullable(),
   incentiveClaimed: z.boolean(),
   emi: emiFieldsSchema.nullable(),
   /**
-   * The company's own cost (`M06-37`): absent on a read for a person who may not see cost, and an
+   * The company's own cost: absent on a read for a person who may not see cost, and an
    * edit from such a person leaves what is stored as it stands.
    */
   ourCost: nonNegativeAmountSchema.nullable().optional(),
@@ -94,7 +94,7 @@ const systemFieldsSchema = z.object({
 
 const monthlyFiguresSchema = z.array(z.number().nonnegative()).length(MONTHS_PER_YEAR);
 
-/** Where an energy figure came from (`F8-08`): the source of record with its databases, or the built-in estimate. */
+/** Where an energy figure came from: the source of record with its databases, or the built-in estimate. */
 export const energySourceSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('record'), databases: z.array(energyDatabaseSchema).min(1) }),
   z.object({ kind: z.literal('estimate') }),
@@ -135,9 +135,9 @@ const paymentFieldsSchema = z.object({
 
 const componentBase = {
   brand: shortText(120),
-  /** One line for the customer (`M06-29`). */
+  /** One line for the customer. */
   description: shortText(PROPOSAL_LIMITS.componentDescription).nullable(),
-  /** Panels and inverters only (`M06-27`). */
+  /** Panels and inverters only. */
   count: z.number().int().positive().nullable(),
   source: componentLineSourceSchema,
   catalogItemId: uuidSchema.nullable(),
@@ -147,7 +147,7 @@ const componentBase = {
 };
 const printText = shortText(120).nullable();
 
-/** One brand in one section of step 8, with what its edit sheet prints (`M06-29`). */
+/** One brand in one section of step 8, with what its edit sheet prints. */
 export const componentLineSchema = z.discriminatedUnion('category', [
   z.object({
     ...componentBase,
@@ -205,7 +205,7 @@ const fieldSetShape = {
   financials: financialFieldsSchema,
   timeline: z.array(proposalPhaseSchema).max(TIMELINE_PHASE_LIMIT),
   payment: paymentFieldsSchema,
-  /** Every brand of every section; the three-brand limit is the server's refusal (`M06-27`). */
+  /** Every brand of every section; the three-brand limit is the server's refusal. */
   components: z.array(componentLineSchema).max(60),
   terms: richTextValueSchema,
   bank: bankFieldsSchema,
@@ -217,13 +217,13 @@ export const proposalFieldSetSchema: ProposalFieldSetSchema = z.object(fieldSetS
 export type ProposalFieldSetWire = z.infer<typeof proposalFieldSetSchema>;
 
 /**
- * What one commit carries (`M06-25`): the steps it changed, each sent whole — a step is small, and a
+ * What one commit carries: the steps it changed, each sent whole — a step is small, and a
  * whole step cannot be half-applied. A step left out is left as stored.
  */
 const proposalFieldsEditObject = z
   .object({
     ...fieldSetShape,
-    /* An edit that would run the terms past their three pages is refused (`M06-15`); a stored
+    /* An edit that would run the terms past their three pages is refused; a stored
        version is read as it was frozen, so the cap is the edit's alone. */
     terms: richTextValueSchema.refine(termsFitTheirPages, 'terms past their page limit'),
   })

@@ -14,7 +14,7 @@ import { roofsWorked } from '../../src/studio/roof-worked';
 import { box, designOf, FACTS, p, roofOf, SHED, stairOn, TERRACE } from './roof-meet-support';
 
 /**
- * The stairs and their clear path (`T-M05-002`, part e, E119–E122, board 7): a stair room's stairs
+ * The stairs and their clear path: a stair room's stairs
  * start on its side that faces the most open roof; a drag or a tap moves them to a stair room's
  * side or a roof's edge, never a side another roof takes; with none, the bar asks until skipped.
  */

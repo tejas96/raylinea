@@ -6,7 +6,7 @@ import { refusalOf } from '../support/proposal-step-cases';
 import { StepRefusedStory } from './ProposalStepRefused.story';
 
 /**
- * Every field a step saves draws the server's refusal at itself (`F8-36`, `T-M06-023`): the web
+ * Every field a step saves draws the server's refusal at itself: the web
  * half of each step reads its view's `saves`, which `fieldStateOf` fills, and says the reason — a
  * folded field once its row is opened — never a plain *not saved*.
  */

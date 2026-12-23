@@ -11,7 +11,7 @@ import type {
 import type { LeadSelectionBarProps, LeadTileWords } from '../LeadTile/LeadTile.types';
 import type { TeamDockWords } from '../TeamDock/TeamDock.types';
 
-/** What the open picker gives: one lead by its name, or the selection by its size (`M02-29`). */
+/** What the open picker gives: one lead by its name, or the selection by its size. */
 export type InboxPickerSubject = { readonly name: string | null } | { readonly count: number };
 
 /**
@@ -77,8 +77,8 @@ export interface LeadInboxWords {
 }
 
 /**
- * **The Lead Inbox's body** (`SCR-M02-02`), both platforms: the queue's calm wait, its failure with
- * *Try again*, the teaching inbox (`M02-25`), or the deck with the team docked in it and the queue
+ * **The Lead Inbox's body**, both platforms: the queue's calm wait, its failure with
+ * *Try again*, the teaching inbox, or the deck with the team docked in it and the queue
  * under it, and the one assign picker. What it draws is the hook's; the screen supplies only its
  * platform's moves and the bill's formatter.
  */

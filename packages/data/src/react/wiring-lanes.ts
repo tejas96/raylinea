@@ -1,7 +1,7 @@
 import { type CableWay, laneApartM, type ModelPoint, type WiringCables } from '@raylinea/domain';
 
 /**
- * Cables that go to one inverter share the studio's path (`T-M05-006`, board `A4`). On a wall they hang side
+ * Cables that go to one inverter share the studio's path. On a wall they hang side
  * by side, so each string's colour is seen and pressed: here each gets its own lane, and its way in it. The
  * metres that are counted stay the path's own.
  */

@@ -24,8 +24,8 @@ export interface ProposalDocumentReadInput {
 /**
  * The document's words for every surface that draws it — the document screen, the track, the
  * customer's link, the printer's page and the defaults' sample — so none builds them its own way.
- * A certification scheme prints as its key: the key a market declares IS its statutory name
- * (`F1-20`, `F3-08`), so the market fact is the key itself.
+ * A certification scheme prints as its key: the key a market declares IS its statutory name,
+ * so the market fact is the key itself.
  */
 export function proposalDocumentReadWords(t: T, input: ProposalDocumentReadInput) {
   const { snapshot, version, format, taxName } = input;

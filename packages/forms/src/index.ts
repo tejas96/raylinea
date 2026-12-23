@@ -1,5 +1,5 @@
 /**
- * @raylinea/forms — headless form layer (foundation-dx spec §2). Apps import ONLY this
+ * @raylinea/forms — headless form layer. Apps import ONLY this
  * package for form state: react-hook-form directly is fenced (dep-cruiser
  * `forms-through-raylinea-forms` + Biome noRestrictedImports).
  */

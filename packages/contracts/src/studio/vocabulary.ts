@@ -19,7 +19,7 @@ export const designStatusSchema = z.enum(DESIGN_STATUSES);
 export const designStatusReadSchema = extensibleEnum(DESIGN_STATUSES);
 export const designActRefusalSchema = extensibleEnum(DESIGN_ACT_REFUSALS);
 
-/** A person's picks for the studio (`T-M05-002`, part b), kept on their account, mirrored as pgEnums. */
+/** A person's picks for the studio, kept on their account, mirrored as pgEnums. */
 export const studioHelperSchema = z.enum(STUDIO_HELPERS);
 export const studioHelperReadSchema = extensibleEnum(STUDIO_HELPERS);
 export const numberEntrySchema = z.enum(NUMBER_ENTRIES);

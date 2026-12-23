@@ -5,7 +5,7 @@ import { apiContract } from '../src/index';
 import { routesOf } from './support/routes';
 
 /**
- * `F4-07`: a create applied twice never makes a second record. A route that answers 201 creates,
+ * A create applied twice never makes a second record. A route that answers 201 creates,
  * and the retry key is how the server knows the second send is the first one again — so a create
  * route without the key header is a duplicate waiting for a dropped connection.
  */
@@ -14,7 +14,7 @@ function carriesRetryKey(route: AppRoute): boolean {
   return headers?.shape?.[IDEMPOTENCY_KEY_HEADER] !== undefined;
 }
 
-describe('every create route carries the retry key (F4-07)', () => {
+describe('every create route carries the retry key', () => {
   const creates = routesOf(apiContract)
     .map(({ route }) => route)
     .filter((route) => '201' in route.responses);

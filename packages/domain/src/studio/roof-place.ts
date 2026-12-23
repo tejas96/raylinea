@@ -8,7 +8,7 @@ import type { RoofKind, RoofMaterialSet } from './roof-parts';
 import type { RoofBecame, RoofPlacing } from './roof-step-state';
 
 /**
- * A roof takes its place among the others (`T-M05-002`, part e): what it is, the roof it stands on
+ * A roof takes its place among the others: what it is, the roof it stands on
  * and the one it belongs to, and what it starts as — from how it meets them when it closes, or from
  * the kind a person picks after. Only this roof changes: a roof already standing never changes what
  * it is because another was drawn.

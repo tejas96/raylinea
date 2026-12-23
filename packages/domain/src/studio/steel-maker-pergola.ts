@@ -37,7 +37,7 @@ import { anchorRuleOf, BAR_PAST_M, barMostOf } from './steel-maker-run';
 export type { PergolaPlan } from './steel-maker-pergola-under';
 
 /**
- * A pergola: the walk-under frame shaped for people (`T-M05-005`). Rows of one height and tilt side by
+ * A pergola: the walk-under frame shaped for people. Rows of one height and tilt side by
  * side in one line, less than its span apart, make one pergola, as deep as its deepest row. It has
  * posts only on its front and back lines, at most its span apart and over the slab's beams where a
  * person marked them, each foot inside the parapet's inner face and clear of what stands there, and

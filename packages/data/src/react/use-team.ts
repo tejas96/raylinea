@@ -21,7 +21,7 @@ import { useRepositories } from './context';
 import { readOf } from './read';
 import { useSession } from './use-session';
 
-/** The Team screen's read (`SCR-M01-12`), as both platforms render it (Law 11). */
+/** The Team screen's read, as both platforms render it (Law 11). */
 export interface Team {
   /**
    * The list in view and which body draws it — `teamSurface`'s answer — once every read has
@@ -36,7 +36,7 @@ export interface Team {
   readonly roster: readonly TeamRow[];
   /**
    * Reads every list again and answers with the whole list as it now stands — null when a read got
-   * no answer, so a caller never judges a write against the list it had before (`F8-36`).
+   * no answer, so a caller never judges a write against the list it had before.
    */
   reread(): Promise<readonly TeamRow[] | null>;
   /**

@@ -34,13 +34,13 @@ export interface CatalogFormats {
   readonly percent: (pct: string) => string;
 }
 
-/** The schemes an item holds, of the market's declared ones, in the market's order (`M01-34`). */
+/** The schemes an item holds, of the market's declared ones, in the market's order. */
 function heldOf(item: ResolvedCatalogItemWire, schemes: readonly string[]): string[] {
   const held = new Set(item.certifications.map((claim) => claim.scheme));
   return schemes.filter((scheme) => held.has(scheme));
 }
 
-/** One resolved item as the Items panel draws it (`SCR-M01-15`): facts and their words. */
+/** One resolved item as the Items panel draws it: facts and their words. */
 export function catalogRowOf(
   t: T,
   item: ResolvedCatalogItemWire,
@@ -105,7 +105,7 @@ function valueWord(
 }
 
 /**
- * A release's before-and-after (`M01-43`): its counts as tiles — a kind with none draws no tile —
+ * A release's before-and-after: its counts as tiles — a kind with none draws no tile —
  * and each item with the fields it moved. An addition reads *New*, with no before.
  */
 export function catalogReleaseChangesOf(
@@ -161,7 +161,7 @@ export function catalogRowStatusWords(t: T, act: CatalogRowAct, item: ResolvedCa
 export type CatalogItemsInput = CatalogItemsListed<ResolvedCatalogItemWire>;
 
 /**
- * The Items panel's words and rows in one (`SCR-M01-15`): the strip, the view-only line, the
+ * The Items panel's words and rows in one: the strip, the view-only line, the
  * first-day card, the archived caption, every row and every row's pending or failed line. The
  * apps add the handlers.
  */
@@ -243,7 +243,7 @@ export function catalogPublishProblem(
 }
 
 /**
- * The publish dialog's body from the preview (`SCR-M01-15` s-publish): the count tiles and change
+ * The publish dialog's body from the preview: the count tiles and change
  * cards, the publish's own refusal under the name, the calm state in the name's place when the
  * preview carries nothing new, and whether *Publish* may be pressed.
  */

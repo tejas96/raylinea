@@ -10,7 +10,7 @@ import type { ApiClient } from '../client/client';
 import { ApiError, bodyOrRefusalAt } from '../errors/errors';
 
 /**
- * A move the lead's standing does not allow (`F4-16`): an `ApiError` with code
+ * A move the lead's standing does not allow: an `ApiError` with code
  * `LEAD_TRANSITION_REFUSED` that keeps domain's reason, so the screen says why in place.
  */
 export class LeadActRefusedError extends ApiError {
@@ -25,17 +25,17 @@ export class LeadActRefusedError extends ApiError {
 }
 
 /**
- * The R9 acts and Mark qualified (`M02-45`, `M02-49`…`M02-56`), each answering the lead as it now
+ * The R9 acts and Mark qualified, each answering the lead as it now
  * stands. A move the lead's standing does not allow leaves as a `LeadActRefusedError`.
  */
 export interface LeadLifecycleRepository {
   markQualified(leadId: string, body: LeadAct): Promise<LeadDetail>;
-  /** The wake date is mandatory; the lead wakes at 09:00 tenant time that day (`M02-51`). */
+  /** The wake date is mandatory; the lead wakes at 09:00 tenant time that day. */
   snooze(leadId: string, body: SnoozeLead): Promise<LeadDetail>;
   wake(leadId: string, body: LeadAct): Promise<LeadDetail>;
-  /** One of the six reasons, mandatory (`M02-42`). */
+  /** One of the six reasons, mandatory. */
   disqualify(leadId: string, body: DisqualifyLead): Promise<LeadDetail>;
-  /** One of the seven reasons; *postponed* carries its day (`M07-63`). The lead's open tasks end. */
+  /** One of the seven reasons; *postponed* carries its day. The lead's open tasks end. */
   lost(leadId: string, body: MarkLost): Promise<LeadDetail>;
   junk(leadId: string, body: LeadAct): Promise<LeadDetail>;
   reopen(leadId: string, body: LeadAct): Promise<LeadDetail>;

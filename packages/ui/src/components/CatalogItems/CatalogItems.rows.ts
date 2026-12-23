@@ -20,7 +20,7 @@ export const CATALOG_WIDE_FROM = 720;
  */
 export const CATALOG_ROOMY_FROM = 560;
 
-/** A kind's tile: the glyph on its iris, as `Avatar` and `Badge` tint a kind (`D268`). */
+/** A kind's tile: the glyph on its iris, as `Avatar` and `Badge` tint a kind. */
 export const CATALOG_KIND_LEADING: Readonly<Record<ComponentKind, DataTableLeading>> = {
   panel: { glyph: 'solar-panel', hue: 'ocean' },
   inverter: { glyph: 'inverter', hue: 'teal' },

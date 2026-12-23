@@ -10,7 +10,7 @@ import {
 } from '../src';
 import { packLabelSchema, richTextValueSchema } from '../src/document-content';
 
-describe('a market-pack label on the wire — English required, a stranger language refused (F3-05)', () => {
+describe('a market-pack label on the wire — English required, a stranger language refused', () => {
   it.each([[{ en: 'Standard' }], [{ en: 'Standard', hi: 'मानक', mr: 'मानक' }]])(
     'accepts %o',
     (label) => {
@@ -26,7 +26,7 @@ describe('a market-pack label on the wire — English required, a stranger langu
   );
 });
 
-describe('rich text on the wire — a block list, never HTML (M06-51)', () => {
+describe('rich text on the wire — a block list, never HTML', () => {
   it('accepts every block kind and refuses an unknown one', () => {
     expect(
       richTextValueSchema.safeParse({
@@ -74,7 +74,7 @@ describe('the small shapes at their edges', () => {
   });
 });
 
-describe('a tenant label on the wire — one value as written, never one per language (F3-10)', () => {
+describe('a tenant label on the wire — one value as written, never one per language', () => {
   const line = { percent: '10.00', dueOnStage: 'won' };
 
   it.each([
@@ -87,7 +87,7 @@ describe('a tenant label on the wire — one value as written, never one per lan
   });
 });
 
-describe('tax registrations on the wire — one entry per type (M01-24)', () => {
+describe('tax registrations on the wire — one entry per type', () => {
   const one = { registrationType: 'IN_GST', value: '27ABCDE1234F1Z5' };
 
   it('accepts one entry per type, and an empty list', () => {
@@ -107,7 +107,7 @@ describe('tax registrations on the wire — one entry per type (M01-24)', () => 
   });
 });
 
-describe('the business profile on the wire — each bound at its edge (M01-23, M01-24)', () => {
+describe('the business profile on the wire — each bound at its edge', () => {
   const profile = {
     companyName: 'Sunrise Solar',
     city: 'Pune',
@@ -167,7 +167,7 @@ describe('the business profile on the wire — each bound at its edge (M01-23, M
   });
 });
 
-describe('bank details typed half way on the wire — one to three facts, never beside the whole (M06-17)', () => {
+describe('bank details typed half way on the wire — one to three facts, never beside the whole', () => {
   const profile = {
     companyName: 'Sunrise Solar',
     city: 'Pune',

@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
 });
 
 /**
- * The section — header, body, footer, and the `read` it shows, a heading on the page (`F7-49`):
+ * The section — header, body, footer, and the `read` it shows, a heading on the page:
  * no fill, no shadow, and no ground of its own, so its controls read whatever holds it. The header
  * stays put through them all.
  */

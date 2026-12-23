@@ -1,4 +1,4 @@
-/* StageMeter — the pipeline by stage (`SCR-M02-03`). Its look as a tile is `Ground`'s tiles list;
+/* StageMeter — the pipeline by stage. Its look as a tile is `Ground`'s tiles list;
    it keeps its own radius, padding and the stages' pills. Each share of the bar grows with its
    stage's count (`--hg-stage-meter-share`), so the bar is the funnel's shape. */
 

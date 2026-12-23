@@ -18,7 +18,7 @@
    THE WORDS ARE THE CALLER'S. The registry holds tones only: a chip's word arrives as `label`, in
    the reader's language, so no status renders English on a Hindi or Marathi row.
 
-   F7-12 holds throughout: this chip is always label-plus-mark, never a colour on its own — which is
+   The rule holds throughout: this chip is always label-plus-mark, never a colour on its own — which is
    why both halves render it through StatusMark rather than re-answering it. */
 
 import type { LeadStage } from '@raylinea/domain';
@@ -26,8 +26,8 @@ import type { StatusTone } from '../StatusMark';
 import type { SolarStatus } from './StatusChip.types';
 
 /* The leads funnel, read from domain's `LEAD_STAGES` — a stage domain adds fails to compile here
-   until it has a tone. Same semantic palette, no new colours; the words are `M02-41`'s, from
-   `@raylinea/i18n`'s `LEAD_STAGE_WORD`. */
+   until it has a tone. Same semantic palette, no new colours; the words are `@raylinea/i18n`'s
+   `LEAD_STAGE_WORD`. */
 export const LEAD_STAGE_TONE: Record<LeadStage, StatusTone> = {
   new: 'neutral',
   contacted: 'accent',

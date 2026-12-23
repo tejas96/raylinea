@@ -28,10 +28,10 @@ import { StudioWiringScene } from './StudioWiringScene';
 import type { SteelInScene } from './steel-in-scene';
 
 /**
- * The design's panels in the scene (`T-M05-004`, plan §10): placed ones with their frames and plain
+ * The design's panels in the scene (plan §10): placed ones with their frames and plain
  * legs, offered ones as clear glass; in the top view each lies flat on the map at its true place. In the
- * Structure step the steel stands under them (`T-M05-005`), and they turn to glass over it; in the Wiring
- * step (`T-M05-006`) they are solid again on that steel, each in its string's colour.
+ * Structure step the steel stands under them, and they turn to glass over it; in the Wiring
+ * step they are solid again on that steel, each in its string's colour.
  * A finger finds a panel by the maths on the ground under it, never by these meshes.
  */
 
@@ -48,7 +48,7 @@ export const StudioPanels = memo(function StudioPanels({
   walks,
   wiring,
 }: {
-  /** The sizes on the steel and the picked part (`T-M05-005`). */
+  /** The sizes on the steel and the picked part. */
   sizes: PanelsInScene['sizes'];
   /** The walkways' handles over the 3D, which hear where the view stands. */
   walks: PanelsInScene['walks'];

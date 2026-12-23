@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { csvText } from '../../src/format/csv';
 
-describe('csvText — quoted cells, formulas kept as text (M13-52)', () => {
+describe('csvText — quoted cells, formulas kept as text', () => {
   it.each([
     ['plain', '"plain"'],
     ['', '""'],

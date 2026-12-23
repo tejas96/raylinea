@@ -9,7 +9,7 @@ import type { usePanelsSafety } from './use-panels-safety';
 import type { usePanelsSun } from './use-panels-sun';
 import type { useRowHand } from './use-row-hand';
 
-/** What a tap on the model means in the Panels step (`T-M05-004`), and what is asked again after a failure. */
+/** What a tap on the model means in the Panels step, and what is asked again after a failure. */
 
 /** A tap on the model: where people come up, a row, or why a place is empty; it is the step's always. */
 export function tappedOn(

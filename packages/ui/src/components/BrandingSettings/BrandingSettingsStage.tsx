@@ -19,7 +19,7 @@ const PREVIEWS: readonly BrandingPreview[] = ['proposal', 'link'];
 type StageProps = BrandingSettingsProps & { wide: boolean };
 
 /**
- * What the tenant's customers get, from its own values (`T-M01-029`): the proposal's cover or the
+ * What the tenant's customers get, from its own values: the proposal's cover or the
  * link page, and the switch between them. At 375 the window sits above its switch row and is cut
  * short (`STAGE-375`); at width the switch row leads and the whole 480-wide sheet follows
  * (`STAGE-1536`, a named region).

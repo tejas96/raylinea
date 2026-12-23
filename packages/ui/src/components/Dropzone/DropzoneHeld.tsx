@@ -19,8 +19,8 @@ interface DropzoneHeldProps {
 }
 
 /**
- * THE WAITING COUNT AND THE RETRY, ON THE CAPTURE SCREEN ITSELF (`M11-37` P0 / `SCR-M11-03`,
- * `F4-21`). `heldOnDevice` alone is a bare boolean, so the two things `M11-37` requires this screen
+ * THE WAITING COUNT AND THE RETRY, ON THE CAPTURE SCREEN ITSELF.
+ * `heldOnDevice` alone is a bare boolean, so the two things the rule requires this screen
  * to show were the two things the component could not show.
  *
  * The count is its OWN element above the sentence, so `heldMessage` replaces the wording and never

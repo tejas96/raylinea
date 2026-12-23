@@ -5,7 +5,7 @@ import { isWithinFloor, lawfulSendTime, windowInForce } from '../../src/calling/
 
 const STATUTORY = callingWindow('09:00', '21:00');
 
-describe('isWithinFloor — a tenant narrows a floor and never widens it (F1-17)', () => {
+describe('isWithinFloor — a tenant narrows a floor and never widens it', () => {
   it.each([
     ['10:00', '20:00', true, 'narrower on both sides'],
     ['09:00', '21:00', true, 'exactly the floor — narrowing to it is not widening it'],
@@ -22,7 +22,7 @@ describe('isWithinFloor — a tenant narrows a floor and never widens it (F1-17)
   });
 });
 
-describe('windowInForce — the floor stands where a tenant would cross it (F1-12, F1-17)', () => {
+describe('windowInForce — the floor stands where a tenant would cross it', () => {
   it('takes the tenant’s window where it narrows the floor', () => {
     const narrower = callingWindow('10:00', '18:00');
     expect(windowInForce(STATUTORY, narrower)).toBe(narrower);
@@ -37,7 +37,7 @@ describe('windowInForce — the floor stands where a tenant would cross it (F1-1
   });
 });
 
-describe('lawfulSendTime — the hour yields to the window on both sides (F1-15, F1-62)', () => {
+describe('lawfulSendTime — the hour yields to the window on both sides', () => {
   it.each([
     ['12:00', '12:00', 'same', 'inside the window'],
     ['09:00', '09:00', 'same', 'exactly as it opens'],

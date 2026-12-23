@@ -12,7 +12,7 @@ import {
 import type { BillingStripView } from './BillingStrip.types';
 import { plain } from './BillingStrip.values';
 
-/** A meter at its cap (`M12-30`, decision 9): in its grace, paused, or a ceiling at its limit. */
+/** A meter at its cap (decision 9): in its grace, paused, or a ceiling at its limit. */
 export function capView(
   fact: Extract<BillingStripFact, { kind: 'cap' }>,
   facts: StripFacts,
@@ -76,7 +76,7 @@ export function capView(
   };
 }
 
-/** The Owner's count against the limit, as the title says it; `null` for anyone else (`M12-56`). */
+/** The Owner's count against the limit, as the title says it; `null` for anyone else. */
 function countsOf(
   meter: string,
   usage: BillingUsage | null,

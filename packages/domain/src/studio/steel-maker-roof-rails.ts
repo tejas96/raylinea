@@ -26,7 +26,7 @@ import { BAR_PAST_M } from './steel-maker-run';
 import type { SteelBarKind } from './steel-parts';
 
 /**
- * Rails on a sloped roof's own feet (`T-M05-005`): one layer along the row, or two — on tiles and
+ * Rails on a sloped roof's own feet: one layer along the row, or two — on tiles and
  * seams the lower one along the row across the rafters or seams for sideways panels; on sheets with
  * purlins the lower one up the slope on each purlin. Each support stands on the roof's own line where a
  * person gave it (a rafter, a seam, a purlin, a rib's crest), at the rail maker's spacing, closer in

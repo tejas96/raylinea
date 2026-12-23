@@ -5,7 +5,7 @@ import { drawing } from '../../src/studio/roof-step-draw';
 import type { RoofStepState } from '../../src/studio/roof-step-state';
 
 /**
- * The pen's cross (`T-M05-002`, part b): while a roof is drawn, two faint lines through the pen,
+ * The pen's cross: while a roof is drawn, two faint lines through the pen,
  * across the whole map — along the roof's long side and square to it — so a corner is lined up
  * with an earlier one by eye. It is not the magnet: it shows with the magnet on or off.
  */

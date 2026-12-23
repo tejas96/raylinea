@@ -1,7 +1,7 @@
 import type { WalkwayRule } from './steel-facts';
 
 /**
- * `T-M05-005` — each market's rule for a walkway's edges, as its pack names it. A market with none in
+ * Each market's rule for a walkway's edges, as its pack names it. A market with none in
  * its pack says "Check your country's rule" and assumes nothing. A number one rule borrows from
  * another source says so beside it.
  */

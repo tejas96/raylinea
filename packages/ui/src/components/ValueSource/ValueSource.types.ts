@@ -2,7 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 
 /**
  * `own` — the tenant's own item supplied it: one value, and it is **theirs**. `inherited` — the
- * override is sparse and this field fell through to the platform item (`M01-37`): one value, and it
+ * override is sparse and this field fell through to the platform item: one value, and it
  * is **not theirs**. `unmarked` renders nothing **and records that the absence is deliberate**, the
  * same distinction `Provenance` draws.
  *

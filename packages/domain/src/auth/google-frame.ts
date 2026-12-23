@@ -1,5 +1,5 @@
 /**
- * The Google door's own frames (`SCR-M01-01`), decided once for both doors (Law 11): the link step
+ * The Google door's own frames, decided once for both doors (Law 11): the link step
  * a first Google sign-in lands on, and the Google control on the phone step. The words are
  * `packages/i18n`'s; the screen draws and decides nothing.
  */
@@ -31,7 +31,7 @@ export function googleLinkFrame(state: LoginState): GoogleLinkFrame {
 /**
  * The Google control on the phone step: it spins while Google's sheet is open or its token is
  * checked, and a sign-in that did not finish says so above the field. A cancelled sheet says
- * nothing (`SCR-M01-01` decision 11).
+ * nothing.
  */
 export interface PhoneGoogle {
   readonly busy: boolean;

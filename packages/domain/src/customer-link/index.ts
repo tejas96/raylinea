@@ -1,5 +1,5 @@
 /**
- * The customer link (`F5`): one tokenised link per named contact, serving the proposal, then the
+ * The customer link: one tokenised link per named contact, serving the proposal, then the
  * progress, then the solar file — no login, no account. This package holds its vocabulary and its
  * pure rules; the token, its storage and every page are the api's and the web's.
  */

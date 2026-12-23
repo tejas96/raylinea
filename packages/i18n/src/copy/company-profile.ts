@@ -1,6 +1,6 @@
 /**
- * Every message of the company profile's two lives, setup and settings (`SCR-M01-05`; `M01-24`,
- * `M01-25`, `M01-31`): the five parts, where each stands, every field and line, and what a failed
+ * Every message of the company profile's two lives, setup and settings:
+ * the five parts, where each stands, every field and line, and what a failed
  * read or save says — authored once for both platforms (Law 11). `companyProfileWords` picks among
  * them by state. The tax label, the bank-routing label and the format line are the market pack's:
  * this module names no market's tax or bank identifier.
@@ -10,7 +10,7 @@ import type { CompanyProfilePart, CompanyProfileStanding, TenantSegment } from '
 import type { MessageRef } from '../runtime';
 
 /**
- * The example the PIN field shows while empty (`SCR-M01-05`, `m-address-open`): a specimen, never a
+ * The example the PIN field shows while empty (`m-address-open`): a specimen, never a
  * value, and digits read the same in every language — so it is not catalog copy.
  */
 export const POSTAL_CODE_SPECIMEN = '411038' as TranslatedText;
@@ -45,7 +45,7 @@ export const COMPANY_PROFILE = {
   saveSpoken: /*i18n*/ { id: 'Save your company profile and continue setting up Raylinea' },
   saveChanges: /*i18n*/ { id: 'Save changes' },
   saveChangesSpoken: /*i18n*/ { id: 'Save changes to your business profile' },
-  /** The toast a save that lands in settings raises (`SCR-M01-05` ruling 59). */
+  /** The toast a save that lands in settings raises. */
   saved: /*i18n*/ { id: 'Business profile saved' },
   loading: /*i18n*/ { id: 'Loading your company profile' },
   stillLoading: /*i18n*/ { id: 'Profile still loading' },
@@ -68,7 +68,7 @@ export const COMPANY_PROFILE = {
 
 /**
  * The five parts as their headers name them. A closed vocabulary with the standings below: no
- * translation may give two members one word (`F3-12`) — held by `closed-vocabularies.ts`.
+ * translation may give two members one word — held by `closed-vocabularies.ts`.
  */
 export const COMPANY_PROFILE_PART_TITLE: Record<CompanyProfilePart, MessageRef> = {
   identity: /*i18n*/ { id: 'Logo and company name' },

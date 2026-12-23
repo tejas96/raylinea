@@ -96,7 +96,7 @@ function drawKey(
 }
 
 /**
- * The web's press on the map (a platform adapter, `T-M05-002` part b): a tap places a corner while
+ * The web's press on the map (a platform adapter): a tap places a corner while
  * drawing, or lets a picked corner go; a drag is the camera's. On a phone, while drawing, a finger
  * aims from the moment it lands, with the loupe — held still or slid at once — and places on lift;
  * two fingers move the map, and place nothing. A mouse shows the spot as it moves. Esc puts back
@@ -120,7 +120,7 @@ export function useDrawPress(
   // Measure, in every step and view, takes the presses first while it runs (owner 2026-12-11).
   const measure = useMeasurePress(studio, drive);
   useObjectsMiddleAim(studio, drive);
-  // While drawing, a spot near the plan lies on its corner or its line (`T-M05-002d`, board 4.6).
+  // While drawing, a spot near the plan lies on its corner or its line.
   const magnet = studio.bar?.kind === 'drawing' && studio.bar.magnet;
   const groundAt = (x: number, y: number): GroundPoint | null => {
     const at = drive.current?.groundAt(x, y, 0) ?? null;
@@ -258,7 +258,7 @@ export function useDrawPress(
     measure.leave(event);
     if (drawing && event.pointerType === 'mouse') moves.hover(null);
   };
-  // While a kind waits to be placed, the pointer carries its glass copy (`T-M05-003`).
+  // While a kind waits to be placed, the pointer carries its glass copy.
   const handlers = withObjectsHover(studio, drive, {
     onPointerDownCapture,
     onPointerDown,

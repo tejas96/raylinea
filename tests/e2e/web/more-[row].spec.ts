@@ -13,7 +13,7 @@ import { freshMobile } from '../support/phone';
 import { passTheOwnersMark } from '../support/shell';
 
 /**
- * `/more/[row]` (`SCR-SHELL-01`, *More: the settings list*): a row opens its screen's address
+ * `/more/[row]` (*More: the settings list*): a row opens its screen's address
  * inside the shell — the shell's placeholder until that screen lands — with `More` in view on the
  * phone's width and the sidebar's *Settings* at the desktop width; Back returns to where the row was
  * opened from: the list page on the phone's width, the first settings page beside the side list at

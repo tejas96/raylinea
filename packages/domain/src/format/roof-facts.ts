@@ -1,5 +1,5 @@
 /**
- * `T-M05-002`, part e — what a market's roofs usually measure, and which roof types it meets
+ * What a market's roofs usually measure, and which roof types it meets
  * first. A design starts each value here, `assumed`, until a person sets it. Every value has a
  * default in the code (`ROOF_FACTS_DEFAULT`), so a pack stored before it still opens.
  */

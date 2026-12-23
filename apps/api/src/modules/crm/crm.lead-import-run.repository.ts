@@ -59,7 +59,7 @@ const NOT_WRITTEN = {
 } as const;
 
 /**
- * The lead import's run on the runtime pool (`M02-20`, `M02-21`): each row lands in its own small
+ * The lead import's run on the runtime pool: each row lands in its own small
  * transaction under its number's lock, so a row that fails rolls back alone and every row already
  * landed stays landed.
  */
@@ -185,7 +185,7 @@ export class CrmLeadImportRunRepository {
 
   /**
    * The run ends: on a failure past every retry, every row still untaken is rejected as not
-   * written; then each owner whose leads took an enquiry is told once for the batch (`F6-12`), and
+   * written; then each owner whose leads took an enquiry is told once for the batch, and
    * the job completes — in one transaction, so the notices are written once. Answers where the job
    * is and the notices written; null when not this company's.
    */

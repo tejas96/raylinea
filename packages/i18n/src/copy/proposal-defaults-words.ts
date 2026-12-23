@@ -18,7 +18,7 @@ import {
 import { backToSettings, settingsRowName, settingsSavedLine, settingsWords } from './settings';
 
 /**
- * Proposal defaults' own words (`SCR-M01-19`, `T-M01-030`), authored once for both platforms
+ * Proposal defaults' own words, authored once for both platforms
  * (Law 11): the frame said for a settings page, the seven parts, the pages and the cover pictures.
  * The parts' editors say the builder steps' words (`proposal-builder-steps*.ts`).
  */
@@ -225,7 +225,7 @@ export function proposalDefaultsStanding(
 
 /**
  * The timeline rows' words for the company's own timeline: a phase's second line is its sentence as
- * the company wrote it — the company's timeline states no durations (`M01-52`) — and Reset goes back
+ * the company wrote it — the company's timeline states no durations — and Reset goes back
  * to Raylinea's phases.
  */
 export function proposalDefaultsTimelineWords(t: T) {

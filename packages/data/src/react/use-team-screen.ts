@@ -35,11 +35,11 @@ export interface TeamScreenNotes extends RolesRemovalNotes {
    * web's overlay returns it itself.
    */
   onInviteShut?(): void;
-  /** The reason a deactivation's moved leads record (`SCR-M01-12`, `M02-30`), in the reader's words. */
+  /** The reason a deactivation's moved leads record, in the reader's words. */
   readonly deactivatedReason: string;
 }
 
-/** Assign Roles over the Team page (`SCR-M01-13`): `useAssignRoles`' editor, and its rows' read. */
+/** Assign Roles over the Team page: `useAssignRoles`' editor, and its rows' read. */
 export interface TeamRolesEditor extends AssignRolesEditor {
   /**
    * The Team list's read carrying the sheet's rows in the reader's words: until the list has come,
@@ -48,7 +48,7 @@ export interface TeamRolesEditor extends AssignRolesEditor {
   rowsRead<Rows>(rows: Rows): Read<Rows>;
 }
 
-/** Invite Teammate over the Team page (`SCR-M01-07`, `T-M01-007`): its send and its open fact. */
+/** Invite Teammate over the Team page: its send and its open fact. */
 export interface TeamInviteEditor {
   readonly send: Invite;
   readonly isOpen: boolean;
@@ -56,7 +56,7 @@ export interface TeamInviteEditor {
   open(): void;
   /** Stable: an overlay re-runs its focus effect whenever its close handler changes. */
   close(): void;
-  /** A 403 on the send: the editor shuts and the team is read again (AC-19). */
+  /** A 403 on the send: the editor shuts and the team is read again. */
   forbidden(): Promise<void>;
   /**
    * The first invite ended the teaching state, and with it the act that opened the editor: once the
@@ -66,9 +66,9 @@ export interface TeamInviteEditor {
   refocused(): void;
 }
 
-/** The Team page (`SCR-M01-12`) as both screens draw it, assembled once (Law 11, `F7-30`). */
+/** The Team page as both screens draw it, assembled once. */
 export interface TeamScreen {
-  /** The reader's presets open the Team row (`F7-48`); the web answers anyone else with not found. */
+  /** The reader's presets open the Team row; the web answers anyone else with not found. */
   readonly allowed: boolean;
   readonly team: Team;
   /** The company's name; empty until the shell has read it. */
@@ -80,7 +80,7 @@ export interface TeamScreen {
   /** The rows in view, as the table draws them with its own wait. */
   readonly rows: Read<readonly TeamRow[]>;
   readonly acts: TeamActs;
-  /** A deactivation's open leads and who takes them (`SCR-M01-12`). */
+  /** A deactivation's open leads and who takes them. */
   readonly reassign: DeactivateReassign;
   readonly roles: TeamRolesEditor;
   /** A row's open — none before the company's name has come, as the sole-owner reason names it. */

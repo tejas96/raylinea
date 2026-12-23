@@ -19,7 +19,7 @@ import { useState } from 'react';
 import type { WalksFacts } from './walks-facts';
 
 /**
- * The rows of the walkways' list (`T-M05-005`, `K01`): how often people clean, asked once; each path
+ * The rows of the walkways' list: how often people clean, asked once; each path
  * offered with its tick, the free paths and on a big site each kind's paths as one line; the walkways
  * laid, each opening its own sheet, laid out a page at a time as the list scrolls.
  */

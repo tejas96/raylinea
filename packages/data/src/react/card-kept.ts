@@ -20,7 +20,7 @@ import {
 } from '@raylinea/domain/studio-kernel';
 import type { PanelSuns } from './use-panel-suns';
 
-/** The rows that stay while a card lays their roofs again (`T-M05-004`, S22, S29). */
+/** The rows that stay while a card lays their roofs again. */
 export interface CardKept {
   /** What stands before the new rows on the card's layouts: the two below, as it counts them. */
   readonly rows: readonly KeptRow[];

@@ -5,7 +5,7 @@ import { heightBandOf, OWN_SIZES_SOURCE, readyFrameOf } from './steel-ready';
 import type { RoofFrame } from './steel-ready-words';
 
 /**
- * The ready frames of a sloped roof and the four more frames, from the market's facts (`T-M05-005`):
+ * The ready frames of a sloped roof and the four more frames, from the market's facts:
  * rails of the market's aluminium section on the roof's own feet, at its hook or rail-foot spacing —
  * the same in the edge strip until a rail maker's table names its own; a pergola on the walk-under
  * sizes of its height. A cable frame and an in-roof kit come with the maker the company typed.

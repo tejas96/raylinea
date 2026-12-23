@@ -16,7 +16,7 @@ import {
 const person = { setBy: 'person' } as const;
 
 /**
- * *Add a maker* (`T-M05-005`, `R20`): a cable frame's or an in-roof kit's table, typed once from the
+ * *Add a maker*: a cable frame's or an in-roof kit's table, typed once from the
  * maker's own sheet and kept as the company's frame for every design to take. The app lays the frame
  * out from it and counts it; it never sizes a cable, an anchor or a kit itself.
  */

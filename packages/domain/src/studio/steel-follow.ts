@@ -5,7 +5,7 @@ import { laidInStep, laidOf, STEEL_PERGOLA_ROWS_READ_MAX, type SteelRow } from '
 import { handsCarried } from './steel-follow-hand';
 
 /**
- * The steel follows the panels' own acts (`T-M05-005`): a row split, cut by *Take out*, pulled at an
+ * The steel follows the panels' own acts: a row split, cut by *Take out*, pulled at an
  * end, trimmed or copied keeps its steel, in the same change, so one Undo takes both back, and a page
  * with no steel maker can do it. A piece keeps a hand's lines that stand on it, and what the hand named
  * on a line goes with that line (`handsCarried`, which every other change of the rows takes too). A row gone leaves its steel aside, not drawn,

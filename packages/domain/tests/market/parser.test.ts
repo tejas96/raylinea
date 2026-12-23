@@ -7,7 +7,7 @@ import { PACK_SCHEMAS, parseStoredPack, readStoredPack } from '../../src/market/
 import { packVersion } from '../../src/market/version';
 
 /**
- * `F1-01`, `F1-02` — a stored pack is validated WHOLE before anything reads it: every key's
+ * A stored pack is validated WHOLE before anything reads it: every key's
  * interior, every brand re-minted by its owner's constructor, and a malformed key named exactly —
  * which key, which path inside it, what was found — with no partial pack returned.
  */
@@ -34,7 +34,7 @@ function thrownBy(construct: () => unknown): string {
   throw new Error('the constructor accepted the value');
 }
 
-describe('parseStoredPack — a stored pack read whole (F1-01, F1-02)', () => {
+describe('parseStoredPack — a stored pack read whole', () => {
   it('gives the India pack back whole, every brand re-minted', () => {
     expect(parseStoredPack(envelope)).toEqual({ ok: true, pack: IN_PACK, dropped: [] });
   });
@@ -221,7 +221,7 @@ describe('parseStoredPack — a stored pack read whole (F1-01, F1-02)', () => {
   });
 });
 
-describe('readStoredPack — a server read, which throws rather than serves (T-FCORE-017)', () => {
+describe('readStoredPack — a server read, which throws rather than serves', () => {
   it('returns the pack for a well-formed row', () => {
     expect(readStoredPack(envelope)).toEqual({ pack: IN_PACK, dropped: [] });
   });

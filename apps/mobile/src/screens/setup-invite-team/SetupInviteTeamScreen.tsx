@@ -10,15 +10,15 @@ import { linkingOptions } from '../../navigation/linking';
 import { InsetDoor } from '../shared/InsetDoor';
 import { useInviteForm } from '../team';
 
-/* Team's row, by its public address (`M01-61`): leaving the step takes this screen away and brings
+/* Team's row, by its public address: leaving the step takes this screen away and brings
    the shell's routes in on the next render, so the row is opened as its link, once they are. */
 const TEAM_ROW_LINK = `${linkingOptions.prefixes[0]}${DOOR_SEGMENT.more}/${SETTINGS_SEGMENT.team}`;
 
 /**
- * The invite step of setup on the phone (`SCR-M01-07`, `M01-12`), mounted for an owner whose
+ * The invite step of setup on the phone, mounted for an owner whose
  * company still owes it. The send and the step's writes are `useSetupInvite`'s, the form
  * `useInviteForm`'s; a send that did not go out is said in this step's own toast host, standing on
- * its held acts. *Open Team* leaves setup and opens Team (AC-20; `T-M01-006` D2).
+ * its held acts. *Open Team* leaves setup and opens Team.
  */
 export function SetupInviteTeamScreen() {
   const { t } = useI18n();

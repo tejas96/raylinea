@@ -7,7 +7,7 @@ import type { useRoofPress } from '../hooks/use-roof-press';
 import { pointText } from './roof-marks-place';
 
 /**
- * The plan's move and turn handles while it is picked (`T-M05-002d`, board 4.1, 4.2): a drag of one
+ * The plan's move and turn handles while it is picked: a drag of one
  * carries or turns the plan — the turn in 5° steps — and it is kept when the finger lifts, as one
  * change. Placed each frame by the marks' layer, as a roof's handles are.
  */

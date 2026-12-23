@@ -15,7 +15,7 @@ export interface ProfileRow {
 }
 
 /**
- * The one profile write (`M01-14`). `user_account` is a platform table every write reaches on
+ * The one profile write. `user_account` is a platform table every write reaches on
  * the admin path; the actor is the session's, never a body field, so a person edits only their
  * own row — there is no way to name another account.
  */

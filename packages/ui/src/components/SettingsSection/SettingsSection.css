@@ -1,4 +1,4 @@
-/* A settings page's section card (`SCR-SHELL-01`): a raised white card, a title row, and rows of
+/* A settings page's section card: a raised white card, a title row, and rows of
    label and control split by hairlines — the owner's settings-page ruling, drawn on the M01 board. */
 /* A solid tile, drawn by `Ground.css`; the card keeps only its radius. */
 .hg-settings-card {

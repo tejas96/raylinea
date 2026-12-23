@@ -9,10 +9,10 @@ import {
 import type { MessageRef, Translator } from '../runtime';
 
 /**
- * The platform's document defaults (`M01-28`, `M01-51`, `M01-52`, `M01-54`): short, neutral, and
+ * The platform's document defaults: short, neutral, and
  * the tenant's to replace. They are catalog copy, so a new language translates them with every
  * other line; a default reads in its reader's words until the tenant saves its own, which is then
- * one value, shown as written (`F3-10`). The terms' one number is the validity `M06-15` rules, a
+ * one value, shown as written. The terms' one number is the validity the rule sets, a
  * sentence and never a field, its days `packages/domain`'s; a price is the proposal's own fact.
  */
 const VALIDITY: MessageRef = /*i18n*/ {
@@ -31,7 +31,7 @@ const TERMS: readonly MessageRef[] = [
   },
 ];
 
-/** `M08-08`'s chain after Won, in the customer's words: one name and one sentence each. */
+/** The chain after Won, in the customer's words: one name and one sentence each. */
 const PHASES: readonly { readonly name: MessageRef; readonly description: MessageRef }[] = [
   {
     name: /*i18n*/ { id: 'Material ordered' },

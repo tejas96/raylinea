@@ -11,7 +11,7 @@ import { LimitFields, SignerFields } from './StudioSteelFrameFields';
 type Typed = NonNullable<Typing['on']>;
 
 /**
- * A company frame's name, who signed it and up to what (`T-M05-005`, `E21`): typed from the engineer's
+ * A company frame's name, who signed it and up to what: typed from the engineer's
  * paper, every limit a field of its own, never a chip. Who may not approve designs keeps the frame with
  * no signer, and the sheet says an approver adds who signed. On a phone a tap on a field shrinks the
  * sheet to that one field over the keyboard, with *Next*, then *Done* after the last (`E37`).

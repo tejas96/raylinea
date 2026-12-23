@@ -16,21 +16,21 @@ import type { DataError } from '../errors/errors';
 import type { ProposalActFailure } from './proposal-cache';
 
 /**
- * The builder's eleven steps as both screens draw them (`M06-07`–`M06-17`, Law 11): one model per
+ * The builder's eleven steps as both screens draw them: one model per
  * step — the values its fields show, what each field's last commit came to, and one callback per
  * commit. No words and no markup: `packages/ui` turns a model into its step view with the words
  * `packages/i18n` builds over the same facts. Money a person types travels as the major-unit
- * number in the field; every figure a person reads is the server's (`F4-04`).
+ * number in the field; every figure a person reads is the server's.
  */
 
 type Wire = ProposalFieldSetWire;
 
-/** What a field's last commit came to (`T-M06-023`); the typed value stays in the field throughout. */
+/** What a field's last commit came to; the typed value stays in the field throughout. */
 export interface BuilderFieldSave {
   readonly kind: 'saving' | 'saved' | 'unsaved' | 'conflict' | 'refused';
   readonly onRetry?: () => void;
   readonly onReload?: () => void;
-  /** `refused`: why the server would not take the value itself — said at the field (`F8-36`). */
+  /** `refused`: why the server would not take the value itself — said at the field. */
   readonly failure?: ProposalActFailure;
 }
 export type BuilderFieldSaves<Field extends string> = Readonly<
@@ -45,7 +45,7 @@ export interface CompanyStepModel {
   readonly covers: readonly { key: string; picture?: CoverPictureKey; src?: string }[];
   readonly cover: string;
   readonly onCover: (key: string) => void;
-  /** The company's facts as the document prints them, read-only here (`M06-07`). */
+  /** The company's facts as the document prints them, read-only here. */
   readonly facts: readonly {
     key: 'company' | 'phone' | 'email' | 'address' | 'tax';
     value: string;
@@ -83,20 +83,20 @@ export interface SystemStepModel {
   readonly onCapacity: (kw: number) => void;
   readonly systemType: SystemType;
   readonly onSystemType: (type: SystemType) => void;
-  /** Home or business: the lead's own Category, written back to the lead (`M06-09`); `null` unset. */
+  /** Home or business: the lead's own Category, written back to the lead; `null` unset. */
   readonly segment: DealSegment | null;
   readonly onSegment: (segment: DealSegment) => void;
-  /** The system needs a battery and holds none (`M06-30`): off-grid cannot work, hybrid should. */
+  /** The system needs a battery and holds none: off-grid cannot work, hybrid should. */
   readonly batteryNeeded: 'danger' | 'warning' | null;
   /** Opens step 8's battery picker. */
   readonly onPickBattery: () => void;
   readonly priceInclusive: number | null;
   readonly onPrice: (price: number | null) => void;
-  /** The company holds no tax registration: no tax line prints (`T-M06-024`). */
+  /** The company holds no tax registration: no tax line prints. */
   readonly noTax: boolean;
   readonly discount: { readonly mode: DiscountMode; readonly value: number | null };
   readonly onDiscount: (discount: { mode: DiscountMode; value: number | null }) => void;
-  /** Absent where the market offers this deal no incentive (`M06-38`). */
+  /** Absent where the market offers this deal no incentive. */
   readonly incentive?: {
     readonly claimed: boolean;
     readonly onClaimed: (on: boolean) => void;
@@ -117,7 +117,7 @@ export interface SystemStepModel {
   readonly emiTypical: { readonly ratePercent: number; readonly tenureYears: number };
   readonly battery: BatteryModel | null;
   readonly onBattery: (battery: BatteryModel | null) => void;
-  /** Present only for a viewer who may see cost (`M06-09`). */
+  /** Present only for a viewer who may see cost. */
   readonly ourCost?: {
     readonly value: number | null;
     readonly onCost: (cost: number | null) => void;
@@ -143,7 +143,7 @@ export interface PerformanceStepModel {
    */
   readonly asked: { readonly place: string | null; readonly capacityKw: number | null };
   readonly onRefill: () => void;
-  /** The person's own month figures were typed at another size (`T-M06-033`). */
+  /** The person's own month figures were typed at another size. */
   readonly capacityChanged: boolean;
   readonly efficiencyPercent: number;
   readonly onEfficiency: (percent: number) => void;
@@ -154,7 +154,7 @@ export interface PerformanceStepModel {
 
 export interface FinancialsStepModel {
   readonly step: 'financials';
-  /** The lead's monthly bill: typed here and saved on the lead (`T-M06-007`). */
+  /** The lead's monthly bill: typed here and saved on the lead. */
   readonly monthlyBill: number | null;
   readonly onMonthlyBill: (bill: number | null) => void;
   readonly tariffPerKwh: number | null;
@@ -191,7 +191,7 @@ export interface PaymentStepModel {
   readonly onShare: (index: number, percent: number) => void;
   /** Absent while the plan holds one part: a plan with none cannot be shared out. */
   readonly onRemove?: (index: number) => void;
-  /** Opens the part's own sheet: its name and the stage it falls due on (`T-M06-009`). */
+  /** Opens the part's own sheet: its name and the stage it falls due on. */
   readonly onOpen: (index: number) => void;
   /** Opens that sheet on a new part. */
   readonly onAdd: () => void;
@@ -212,14 +212,14 @@ export interface TermsStepModel {
   readonly terms: Wire['terms'];
   readonly onChange: (terms: Wire['terms']) => void;
   readonly onCommit: (terms: Wire['terms']) => void;
-  /** For a holder of the settings right alone (`M06-15`). */
+  /** For a holder of the settings right alone. */
   readonly onSaveAsDefault?: () => void;
   readonly savingDefault: boolean;
   /** The terms on screen are the company's default now: the last *Save as default* landed. */
   readonly defaultSaved: boolean;
   /** Why the last *Save as default* did not land, said at its button; `null` while none failed. */
   readonly defaultFailure: DataError | null;
-  /** The language the company's terms exist in, when it is not the customer's (`T-M06-027`). */
+  /** The language the company's terms exist in, when it is not the customer's. */
   readonly printsIn: string | null;
   readonly saves: BuilderFieldSaves<'terms'>;
 }
@@ -233,12 +233,12 @@ export interface ClientStepModel {
   readonly onAddress: (address: string) => void;
   /** Empty, and Generate was asked for: said under the field where the check's row lands. */
   readonly addressMissing: boolean;
-  /** The site's region and district (`M06-09`): saved on the lead, read by the tax and the energy fill. */
+  /** The site's region and district: saved on the lead, read by the tax and the energy fill. */
   readonly area: { readonly area: string; readonly district: string | null } | null;
   readonly onArea: (area: { area: string; district: string | null }) => void;
   /** No state, and Generate was asked for: said on the State field, where the check's row lands. */
   readonly areaMissing: boolean;
-  /** `null` until the first Generate assigns it (`M06-44`). */
+  /** `null` until the first Generate assigns it. */
   readonly number: string | null;
   readonly language: string;
   readonly saves: BuilderFieldSaves<'address' | 'area'>;
@@ -248,7 +248,7 @@ export interface BankStepModel {
   readonly step: 'bank';
   readonly include: boolean;
   readonly onInclude: (include: boolean) => void;
-  /** The viewer may write the company's facts (`M06-17`); the fields are theirs alone. */
+  /** The viewer may write the company's facts; the fields are theirs alone. */
   readonly mayEdit: boolean;
   /** The company's account as typed, for who may write it; absent for anyone else, or until read. */
   readonly edit?: {
@@ -278,13 +278,13 @@ export type BuilderStepModel =
   | ClientStepModel
   | BankStepModel;
 
-/** One brand a picker offers (`M06-28`): a resolved catalog item or one of the company's saved parts. */
+/** One brand a picker offers: a resolved catalog item or one of the company's saved parts. */
 export interface PartChoice {
   readonly key: string;
   readonly brand: string;
   /** Its specification and warranty, as stored. */
   readonly line: string;
-  /** Certification scheme keys the item holds — the mark a subsidy-path proposal checks (`F1-34`). */
+  /** Certification scheme keys the item holds — the mark a subsidy-path proposal checks. */
   readonly schemes: readonly string[];
   readonly picked: boolean;
 }

@@ -5,7 +5,7 @@ import { resolvedColour, resolvedLength } from '../support/token';
 import { CompanyProfileAsHeld } from './CompanyProfile.story';
 
 /**
- * The company profile's other states at the board's phone width (`SCR-M01-05`): the record still
+ * The company profile's other states at the board's phone width: the record still
  * loading, a profile that could not be read, a save that failed, and a save under way. None is a
  * wall: each keeps a way on, and a failed save keeps everything typed.
  */

@@ -10,7 +10,7 @@ const tilt = z.number().min(0).max(90);
 const facing = z.number().min(0).lt(360);
 
 /**
- * What 1 kWp makes in a year at a design's site (`T-M05-004`). A design's kWh is its kWp × `kwhPerKwp`
+ * What 1 kWp makes in a year at a design's site. A design's kWh is its kWp × `kwhPerKwp`
  * × (the yield of its own tilt and direction ÷ the best one's) × the share its shade leaves.
  *
  * `best` and `planes` are read against each other alone: both are at zero system loss and with no

@@ -18,7 +18,7 @@ const EVERY = 'every';
 /** A panel's height beside its name, in CSS pixels. */
 const ART_PX = 28;
 
-/** Both roofs, or one of them (`T-M05-004`, S22, S29, R14); nothing where the design has one roof alone. */
+/** Both roofs, or one of them; nothing where the design has one roof alone. */
 export function StudioPanelsRoofs({
   card,
   moves,
@@ -90,7 +90,7 @@ function Side({
 }
 
 /**
- * Change the panel? (`T-M05-004`, S22, R5): now and new, side by side, for every roof or for one; the new
+ * Change the panel?: now and new, side by side, for every roof or for one; the new
  * panels stand on the roof in glass, and nothing changes before the yes.
  */
 export function StudioPanelsChange({

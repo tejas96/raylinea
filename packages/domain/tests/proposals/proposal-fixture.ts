@@ -14,7 +14,7 @@ import { type ProposalMoneyInput, proposalMoney } from '../../src/proposals/mone
 
 /** A seed two suites share: it asserts nothing, so proofs of one proposal cannot drift. */
 
-/** `M06-35`'s own case: ₹1,75,000 before tax, ₹15,575 of tax, typed as ₹1,90,575. */
+/** The case: ₹1,75,000 before tax, ₹15,575 of tax, typed as ₹1,90,575. */
 export const PRICE_TYPED = minorUnits(19_057_500);
 
 type LineOf<Category extends ComponentLine['category']> = Extract<

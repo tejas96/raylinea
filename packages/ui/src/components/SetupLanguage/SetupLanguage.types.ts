@@ -29,7 +29,7 @@ export interface SetupLanguageWords {
 }
 
 /**
- * The first setup step (`SCR-M01-03`, `F3-03`): each language under its own name, the one the app
+ * The first setup step: each language under its own name, the one the app
  * is in selected, and one way on. A choice applies at once, so there is no save control; the
  * primary only records the step, and after a failed save it stands beside a way on without it.
  */

@@ -16,7 +16,7 @@ import { API_PORT_DEFAULT, googleClientIdSchema, originSchema } from './fragment
  */
 export const webEnvSchema = z.object({
   NEXT_PUBLIC_API_URL: originSchema.default(`http://localhost:${API_PORT_DEFAULT}`),
-  /** The web's Google client (`M01-02`). Absent, the door draws no Google control — never a dead one. */
+  /** The web's Google client. Absent, the door draws no Google control — never a dead one. */
   NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID: googleClientIdSchema.optional(),
   /**
    * The browser key for the map under the pin on the studio's Site details (Maps JavaScript API).

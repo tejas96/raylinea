@@ -127,7 +127,7 @@ describe('the sun in the studio', () => {
 });
 
 /**
- * The sun chart's eye (`T-M05-002`, roof step S1.2): over the roof as drawn at its Straight-down
+ * The sun chart's eye (roof step S1.2): over the roof as drawn at its Straight-down
  * place — where the map is lined up — not where it is drawn on the sky picture on screen.
  */
 describe('the sun chart’s eye', () => {
@@ -156,7 +156,7 @@ describe('the sun chart’s eye', () => {
   });
 });
 
-/** Sunlight's sky light (`T-M05-002`, roof step S1.4): the place's own share from the site data. */
+/** Sunlight's sky light (roof step S1.4): the place's own share from the site data. */
 describe('the sky’s share of light in Sunlight', () => {
   /**
    * The roofs' Sunlight alone is read here, three times over: a small scan, and a small device,

@@ -11,7 +11,7 @@ import { baseError, errorEnvelope, unauthenticatedEnvelope } from './error';
 const c = initContract();
 
 /**
- * The setup corridor (`M01-10`, `M01-22`, `M01-29`): where a returning owner resumes, and the
+ * The setup corridor: where a returning owner resumes, and the
  * one prompt-point each skipped fact is owed. The vocabularies are domain's
  * (`tenancy/onboarding-steps.ts`), derived here.
  */
@@ -25,12 +25,12 @@ export type PromptPointFact = z.infer<typeof promptPointFactSchema>;
 export const promptPointStateSchema = z.enum(PROMPT_POINT_STATES);
 export type PromptPointState = z.infer<typeof promptPointStateSchema>;
 
-/** Where setup stands (`M01-10`): the step to resume at, each step's answer, each prompt-point's state. */
+/** Where setup stands: the step to resume at, each step's answer, each prompt-point's state. */
 export const onboardingProgressSchema = z.object({
   resumeStep: onboardingStepSchema.nullable(),
   steps: z.record(onboardingStepSchema, stepStateSchema),
   promptPoints: z.record(promptPointFactSchema, promptPointStateSchema),
-  /** The skipped facts still owed their one prompt-point (`M01-29`). */
+  /** The skipped facts still owed their one prompt-point. */
   pendingPromptPoints: z.array(promptPointFactSchema),
 });
 export type OnboardingProgress = z.infer<typeof onboardingProgressSchema>;

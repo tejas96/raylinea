@@ -1,4 +1,4 @@
-/* LeadListRow — one lead of the Leads list (`SCR-M02-03`), its own card in the separate form of
+/* LeadListRow — one lead of the Leads list, its own card in the separate form of
    `CardRows`, whose frame and open target are the card's. The body lays out the face and the three
    lines: the name with the stage, the facts, then what comes next over the owner. */
 
@@ -54,7 +54,7 @@
   overflow-wrap: anywhere;
 }
 
-/* A lead with no name yet is its number, in the face numbers take (`F7-09`). */
+/* A lead with no name yet is its number, in the face numbers take. */
 .hg-lead-list-row-phone {
   font-family: var(--font-mono);
   font-size: var(--fs-body);
@@ -80,7 +80,7 @@
   overflow-wrap: anywhere;
 }
 
-/* The number under a name, in the face numbers take (`F7-09`). */
+/* The number under a name, in the face numbers take. */
 .hg-lead-list-row-number {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;

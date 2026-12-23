@@ -100,7 +100,7 @@ export function OperationProgress({
         <OperationStages stages={stages} words={words} />
       ) : null}
 
-      {/* M02-21's promise, said where the person is: you may leave. */}
+      {/* The promise, said where the person is: you may leave. */}
       {running && leaveNote !== undefined ? renderNode(leaveNote, tertiary, 'caption') : null}
 
       {!running && message !== undefined ? (

@@ -4,7 +4,7 @@ import { BufferGeometry, Float32BufferAttribute, Matrix4, Vector3 } from 'three'
 import { type ScenePoint, sceneAt } from './scene-point';
 
 /**
- * The weather's shapes in the scene (`T-M05-005`, `W01`–`W07`): the wind's ring of sides round the
+ * The weather's shapes in the scene: the wind's ring of sides round the
  * roofs, its arrows over them, a storm's arrows from every side, the edge strips, the water's arrows,
  * and the snow on each panel. A world point is east, north and up from the pin; the scene's is east,
  * up and south.

@@ -14,7 +14,7 @@ import {
 import { actBy, aRateSet, noKey, preset, priceBookServiceOf, publishIndiaPack } from './support';
 
 /**
- * The rate card in force (§M01.5, AC-2, AC-4, AC-8), against REAL state: before a company's first
+ * The rate card in force, against REAL state: before a company's first
  * publish it reads no version, no rates and the platform default margin, and that publish is
  * version 1 (owner ruling 1A); after it, the read names the newest version a draft compares its
  * pin against; a rate's name keeps every language its author wrote; another company's version is

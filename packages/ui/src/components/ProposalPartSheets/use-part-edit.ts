@@ -4,7 +4,7 @@ import { partDescriptionField, partFactFields } from './sheet-fields';
 import { useSheetDraft } from './use-sheet-draft';
 
 /**
- * *Edit what prints* (`M06-29`): the line as the person has it now, its print facts as fields and
+ * *Edit what prints*: the line as the person has it now, its print facts as fields and
  * the one line for the customer — `null` while the sheet is shut. Nothing leaves it until *Done*.
  */
 export function usePartEdit(open: boolean, given: ComponentLine | null, words: PartEditWords) {

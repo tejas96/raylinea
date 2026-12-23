@@ -12,8 +12,8 @@ import type { SystemType } from './system-type';
  */
 
 /**
- * The stages a payment part may fall due on (`M06-13`, `T-M06-009`): only the stages this
- * segment's projects visit. The pack names the stages a market may skip (`F1-51`); a segment the
+ * The stages a payment part may fall due on: only the stages this
+ * segment's projects visit. The pack names the stages a market may skip; a segment the
  * incentive never reaches skips them, so a commercial proposal is never offered the claim stage.
  * With the segment or the pack still unknown the skippable stages are left out — never offered on a
  * guess.
@@ -35,7 +35,7 @@ export function trancheDueStages(
 }
 
 /**
- * Whether step 3 offers the *incentive claimed* switch (`M06-38`): the pack's own rule for the
+ * Whether step 3 offers the *incentive claimed* switch: the pack's own rule for the
  * deal's segment and the system type, so the switch is there before any price is typed. `null`
  * while the pack or the segment is not known — the caller then offers nothing yet.
  */

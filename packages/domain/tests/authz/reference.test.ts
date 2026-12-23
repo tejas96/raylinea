@@ -27,7 +27,7 @@ describe('REFERENCE_ROWS', () => {
     const rows = [...Object.keys(CAPABILITY_MATRIX), ...Object.keys(VISIBILITY_MATRIX)];
     expect([...REFERENCE_ROWS].sort()).toEqual(rows.sort());
     expect(new Set(REFERENCE_ROWS).size).toBe(REFERENCE_ROWS.length);
-    /* F2 §F2.5's tables in F2's order — M01 … M13, then F5 — each visibility row inside its own
+    /* The tables in F2's order — M01 … M13, then F5 — each visibility row inside its own
        table: the row keys' tables never step back. */
     const TABLES = [
       'M01',
@@ -121,7 +121,7 @@ describe('roleReference', () => {
     expect(line(preset, row)).toEqual({ can: null, cant: true });
   });
 
-  it('no PRD rule id reaches a scope', () => {
+  it('no code note reaches a scope', () => {
     expect(line('project_manager', 'projects.installation_checklist').can).toEqual({
       row: 'projects.installation_checklist',
       scope: 'coordinator',

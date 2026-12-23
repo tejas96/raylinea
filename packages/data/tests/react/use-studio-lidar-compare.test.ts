@@ -7,7 +7,7 @@ import { stored } from './studio-document-origin';
 import { settle } from './studio-origin';
 
 /**
- * Compare (`T-M05-002`, the LiDAR board, frames 10–12; L22, L34): a way to look, never a change of
+ * Compare (the LiDAR board, frames 10–12; L22, L34): a way to look, never a change of
  * the design — no save, no Undo step. A tap meets a roof by the model's own maths, so it opens the
  * roof's sheet on either side of the line, where the drawn roofs are hidden too.
  */

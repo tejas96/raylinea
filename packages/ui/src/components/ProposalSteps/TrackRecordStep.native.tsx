@@ -39,7 +39,7 @@ function About({ view, shared }: { view: TrackRecordStepView; shared: ProposalSt
 }
 
 /**
- * Step 2 (`M06-08`, `T-M06-004`): the three figures the customer reads are the fields. Numbers
+ * Step 2: the three figures the customer reads are the fields. Numbers
  * only; each figure's unit is the word under it.
  */
 export function TrackRecordStep({

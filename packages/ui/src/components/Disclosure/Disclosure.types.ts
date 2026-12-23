@@ -6,10 +6,10 @@ import type { ReactNode } from 'react';
  * The four ruled kinds — `domain`'s `RULED_DISCLOSURES` — and `custom`, the only one whose `text`
  * is read.
  *
- * - `indicative-basis` — `F8-20` / `M06-04`, the Path B line on every document.
- * - `remote-survey` — `F8-22`, the basis line when nobody stood on the roof.
- * - `structure` — `F8-28` / `MS9-17`, wherever structure or mounting is quoted.
- * - `staleness` — `MS9-16`, and the one that prints even inside a print-suppressed region.
+ * - `indicative-basis` — the Path B line on every document.
+ * - `remote-survey` — the basis line when nobody stood on the roof.
+ * - `structure` — wherever structure or mounting is quoted.
+ * - `staleness` — and the one that prints even inside a print-suppressed region.
  */
 export type DisclosureKind = RuledDisclosure | 'custom';
 
@@ -32,7 +32,7 @@ export interface DisclosureSpec {
   detail?: TranslatedText;
   /**
    * `screen` (default) — `--fs-body-lg` (17px) with a 700 lead clause, at or above every run of
-   * prose around it, so the default surface is already in the reading flow (`F5-37`).
+   * prose around it, so the default surface is already in the reading flow.
    * `document` — the lead clause at `--doc-fs-figure` (22px = 16.5pt, **the money figure's own
    * size**) and the sentence at `--doc-fs` (12pt reading copy).
    */
@@ -57,7 +57,7 @@ export interface DisclosureSetProps {
 /**
  * The words a disclosure prints, in the reader's language. The consumer builds them from
  * `@raylinea/i18n`'s `disclosureLead` / `disclosureLine` and mounts them once with
- * `DisclosureWordsProvider`; this package holds no line of its own (`F3-12`).
+ * `DisclosureWordsProvider`; this package holds no line of its own.
  */
 export interface DisclosureWords {
   /** The 700 lead clause. */

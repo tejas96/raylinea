@@ -4,7 +4,7 @@ import type { SiteLineUp } from './site-data';
 import { lineUpDragged, lineUpOf } from './site-view';
 
 /**
- * Line up the picture (`T-M05-002`, the RFC "Line up the true-position picture in 2D", board v7):
+ * Line up the picture (the RFC "Line up the true-position picture in 2D", board v7):
  * the straight-down picture opens moved by the line-up in force, under the roofs as drawn, and a
  * short sheet fixes it in 2D — a drag, the 10 cm arrows, Compare, Match a corner, Back to
  * automatic. One line-up moves the photo, the LiDAR scan and the heights. This file holds the
@@ -215,7 +215,7 @@ export function lineUpMatched(
 }
 
 /**
- * The picture the first roof keeps (M04-10). On the straight-down picture moved by a line-up, the
+ * The picture the first roof keeps. On the straight-down picture moved by a line-up, the
  * lines are drawn where the sky picture lays the roofs, so they keep the sky picture: the line-up
  * stays on for them. With no line-up in force they keep the straight-down picture, which lies on
  * the map already.

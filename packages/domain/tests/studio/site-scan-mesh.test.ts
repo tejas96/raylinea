@@ -3,7 +3,7 @@ import { SCAN_TRIANGLES_MAX, scanMeshOf, scanThinning } from '../../src/studio/s
 import { gridOf } from './site-support';
 
 /**
- * LiDAR's scan as one lit mesh (`T-M05-002g`, step 5): every cell of the grids at its own
+ * LiDAR's scan as one lit mesh: every cell of the grids at its own
  * sharpness within the phone's budget of triangles, normals that face the sky on flat ground, holes
  * where the data has none, and the metre grid left out under the sharp one.
  */

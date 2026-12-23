@@ -11,8 +11,6 @@ import type { SessionProjection } from '../session';
  * Returning `null` means "no valid session", never "an anonymous one" — there is no anonymous
  * actor in this product. A route that genuinely needs no session is marked public explicitly;
  * silence is denial.
- *
- * `T-M01-025` lands the guard, the resolver and the tables together.
  */
 
 /** What resolving a request yields: the projection every screen sees, and WHICH session it is. */

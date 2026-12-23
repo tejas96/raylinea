@@ -3,7 +3,7 @@ import type { ThemeColor } from '../../primitives/Color/colors';
 
 /**
  * Perfect-circle avatar with an initials fallback, and the overlapping group built from it.
- * The shared contract both platform halves import (docs/engineering/17 §2).
+ * The shared contract both platform halves import.
  */
 
 /** The three category hues: a person's tint, a label's kind — never a state. */
@@ -26,11 +26,10 @@ export interface AvatarProps {
    * flat lavender.
    */
   hue?: AvatarHue;
-  /** A thing, not a person: the glyph in `--accent` on a white disc, with no initials and no tint
-   *  (`SCR-M01-13`'s capability cluster). */
+  /** A thing, not a person: the glyph in `--accent` on a white disc, with no initials and no tint. */
   glyph?: ReactNode;
   /**
-   * The person's standing as a dot at the disc's foot, in a ring of `--canvas` (`SCR-M01-12`). It
+   * The person's standing as a dot at the disc's foot, in a ring of `--canvas`. It
    * repeats what the words beside it say — never the only carrier of the state — so it is not read
    * aloud. Drawn for a 40–56px disc.
    */

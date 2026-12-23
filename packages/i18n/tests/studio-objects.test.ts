@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { studioObjectsWords } from '../src/copy/studio-objects';
 import { createTranslator } from '../src/runtime';
 
-/** A kind's name inside the Objects step's sentences (`T-M05-003`, frame 7). */
+/** A kind's name inside the Objects step's sentences (frame 7). */
 describe('a kind named in a sentence', async () => {
   const words = studioObjectsWords((await createTranslator('en')).t);
 

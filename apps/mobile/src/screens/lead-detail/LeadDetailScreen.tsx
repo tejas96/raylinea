@@ -31,13 +31,13 @@ import {
 import { styles } from './styles';
 
 /**
- * A lead opens at `raylinea://leads/<id>` — from a list, a search result or a notice (`F6-02`);
- * `?won=1` opens its *Mark won* sheet on arrival, a proposal's *Confirm won* (`M07-62`).
+ * A lead opens at `raylinea://leads/<id>` — from a list, a search result or a notice;
+ * `?won=1` opens its *Mark won* sheet on arrival, a proposal's *Confirm won*.
  */
 type Props = StaticScreenProps<{ leadId: string; won?: string }>;
 
 /**
- * Lead Detail on the phone (`SCR-M02-04`, the 375 frames): a rep on a call or at the door, one hand
+ * Lead Detail on the phone (the 375 frames): a rep on a call or at the door, one hand
  * on the phone. Call, Message, Log, Visit and Design sit in thumb reach under the hero; the six
  * questions are answered inline as the customer talks; contacts and calling facts sit above the
  * history. Everything read, answered and sent is `useLeadDetailScreen`'s, the web's too; the

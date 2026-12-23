@@ -14,7 +14,7 @@ import { Ring, ThingMarks } from './StudioObjectMarks';
 import { PlainShapes } from './StudioObjectsPlain';
 
 /**
- * What stands on and round the roof, in 3D (`T-M05-003`): each kind's real model, one instanced
+ * What stands on and round the roof, in 3D: each kind's real model, one instanced
  * mesh per model, level and look, so many things cost few draw calls; found things and the copy
  * waiting for a tap as glass; a ring under each found or picked thing; the keep-clear band round
  * the picked one. Scene space: x east, y up, z south.

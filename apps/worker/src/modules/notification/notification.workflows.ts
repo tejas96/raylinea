@@ -18,7 +18,7 @@ const { pushDueNotifications } = proxyActivities<NotificationPushDrainActivities
   retry: { maximumAttempts: 3 },
 });
 
-/** The held pushes now due (`F6-14`). The exported name IS the workflow type. */
+/** The held pushes now due. The exported name IS the workflow type. */
 export async function notificationPushDrain(): Promise<{ pushed: number }> {
   return pushDueNotifications();
 }
@@ -30,7 +30,7 @@ const { purgeNotificationsPastHorizon } = proxyActivities<NotificationHorizonPur
   retry: { maximumAttempts: 3 },
 });
 
-/** The notices past the centre's horizon (`F6-19`). The exported name IS the workflow type. */
+/** The notices past the centre's horizon. The exported name IS the workflow type. */
 export async function notificationHorizonPurge(): Promise<{ purged: number }> {
   return purgeNotificationsPastHorizon();
 }

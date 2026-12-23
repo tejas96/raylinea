@@ -140,7 +140,7 @@ function OtherType({ picker, studio, words }: PickerFacts) {
 }
 
 /**
- * What a roof is made of (`T-M05-002`, part e): from the foot on every screen, in the place of the
+ * What a roof is made of: from the foot on every screen, in the place of the
  * sheet it was opened from. The market's first five as pictures, then every type in its group, then a type of
  * one's own. A tap on a picture is the person's pick; Confirm keeps a guess that is right. It sets
  * how panels are fixed, and the first shape, slope and parapet.

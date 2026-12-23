@@ -20,7 +20,7 @@ import type { CardChange } from './panel-change-view';
 import { type PanelOffered, panelOfDesign } from './panel-kind-of';
 import type { CardAsks } from './use-card-asks';
 
-/** What the card that changes rows says of them (`T-M05-004`, S22, S29). */
+/** What the card that changes rows says of them. */
 
 const kwOf = (rows: readonly PanelRow[], kinds: readonly PanelKind[]): number =>
   rows.reduce((sum, row) => {

@@ -22,7 +22,7 @@ export function dayOf(value: CalendarValue): ISODate | null {
   return typeof value === 'string' ? value : null;
 }
 
-/** Snooze (`M02-51`): the wake day is required — the send sleeps until one is picked. */
+/** Snooze: the wake day is required — the send sleeps until one is picked. */
 export function LeadSnoozeForm({ form, frame }: FormOf<'snooze'>) {
   const [wakeOn, setWakeOn] = useState<ISODate | null>(null);
   useReportHolds(frame.holds, wakeOn !== null);
@@ -50,7 +50,7 @@ export function LeadSnoozeForm({ form, frame }: FormOf<'snooze'>) {
   );
 }
 
-/** Disqualify (`M02-42`): one of the six reasons is required, and the act cannot leave without it. */
+/** Disqualify: one of the six reasons is required, and the act cannot leave without it. */
 export function LeadDisqualifyForm({ form, frame }: FormOf<'disqualify'>) {
   const [reason, setReason] = useState<DisqualifyReason | null>(null);
   useReportHolds(frame.holds, reason !== null);
@@ -84,7 +84,7 @@ export function LeadDisqualifyForm({ form, frame }: FormOf<'disqualify'>) {
   );
 }
 
-/** Junk (`M02-55`): it leaves every queue, is never deleted, and can be reopened — said, then sent. */
+/** Junk: it leaves every queue, is never deleted, and can be reopened — said, then sent. */
 export function LeadJunkForm({ form, frame }: FormOf<'junk'>) {
   return (
     <View style={styles.form}>
@@ -100,7 +100,7 @@ export function LeadJunkForm({ form, frame }: FormOf<'junk'>) {
   );
 }
 
-/** A call-back (`M07-05`): its day and time on the tenant's clock, both required. */
+/** A call-back: its day and time on the tenant's clock, both required. */
 export function LeadCallBackForm({ form, frame }: FormOf<'callBack'>) {
   const [date, setDate] = useState<ISODate | null>(null);
   const [time, setTime] = useState('');

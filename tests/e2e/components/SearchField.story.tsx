@@ -4,7 +4,7 @@ import { Button, FilterChips, type FocusHandle, SearchField } from '@raylinea/ui
 import { useRef, useState } from 'react';
 
 /**
- * A search, a chip row and two acts that send focus to them through their handles (D286); the second
+ * A search, a chip row and two acts that send focus to them through their handles; the second
  * chooses the first chip and focuses it in the same turn, as *Show all* does.
  */
 export function FocusHandlesStory({

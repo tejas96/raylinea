@@ -76,7 +76,7 @@ function PhonePill({ studio, parts, editable, canRedo, words, onRedo }: StepTool
 
 /**
  * The left bar of the steps that live in 3D, its tools with their words: the Structure step's (`M02`) and
- * the Wiring step's (`T-M05-006`, board `A2`). A phone has none, so nothing covers the foot: the Structure
+ * the Wiring step's. A phone has none, so nothing covers the foot: the Structure
  * step's tools stand under More, and the Wiring step, which has no More, has one small pill at the top.
  */
 export function StudioStepTools(props: StepTools) {

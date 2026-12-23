@@ -11,7 +11,7 @@ import { ConversionHarness, chargeRefOf } from './conversion-harness';
 import { midCycle, PlanScreen } from './plan-change-bench';
 
 /**
- * The first cycle's refund with an upgrade paid inside it (`M12-47`, `M12-48`): both charges go
+ * The first cycle's refund with an upgrade paid inside it: both charges go
  * back to their source in the one act, each invoice under its own credit note, and a retry issues
  * no note twice.
  */
@@ -24,7 +24,7 @@ const skip = skipWithoutDatabase(
 /** Two days into its first 30-day cycle: inside the 7-day window. */
 const DAYS_LEFT = 28;
 
-describe.skipIf(skip)('the first cycle’s refund pays back its upgrade too (M12-47)', () => {
+describe.skipIf(skip)('the first cycle’s refund pays back its upgrade too', () => {
   let harness: ConversionHarness;
   let screen: PlanScreen;
 

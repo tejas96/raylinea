@@ -38,7 +38,7 @@ export const bodyGrows = (route: { readonly metadata?: unknown }): boolean =>
   (route.metadata as Partial<typeof GROWING_BODY> | undefined)?.body === GROWING_BODY.body;
 
 /**
- * The retry key every create route carries (`F4-07`): the same key sent again answers with the
+ * The retry key every create route carries: the same key sent again answers with the
  * record the first send made, never a second one. OPTIONAL, because an app in the field sends
  * none until it updates, and a request without one is applied exactly as before.
  * `tests/create-retry-key.test.ts` fails for a route that answers 201 without it.
@@ -69,7 +69,7 @@ export function extensibleEnum<const K extends readonly [string, ...string[]]>(
 
 /**
  * When the person did it, by their device's clock — shown and audited, never what orders a
- * timeline: the server's apply order does (`F4-19`, `M02-36`).
+ * timeline: the server's apply order does.
  */
 export const capturedAtSchema = z.string().datetime();
 
@@ -84,7 +84,7 @@ export const geoPointSchema = z.object({
 });
 export type GeoPoint = z.infer<typeof geoPointSchema>;
 
-/** A site's region and district, as the market pack names them (`M06-09`). */
+/** A site's region and district, as the market pack names them. */
 export const areaRefSchema = z.object({
   /** The market pack's region code — `IN-MH`. */
   area: z.string().min(1).max(12),
@@ -92,7 +92,7 @@ export const areaRefSchema = z.object({
 });
 export type AreaRefWire = z.infer<typeof areaRefSchema>;
 
-/** E.164 — the only phone shape stored or transported (`T-M01-025`, the identity spine). */
+/** E.164 — the only phone shape stored or transported (the identity spine). */
 export const phoneE164Schema = z
   .string()
   .regex(/^\+[1-9]\d{6,14}$/, 'must be E.164, e.g. +919876543210');
@@ -117,7 +117,7 @@ export const nonNegativeAmountSchema = amountSchema.refine(
   'never below zero',
 );
 
-/** ISO 4217 — the tenant's one currency, server-assigned from its market's pack (`F1-07`). */
+/** ISO 4217 — the tenant's one currency, server-assigned from its market's pack. */
 export const currencyCodeSchema = z.string().length(3);
 
 /** Percentages: numeric(5,2) as string, 0.00–100.00. */
@@ -127,7 +127,7 @@ export const percentSchema = z
   .refine((v) => Number(v) <= 100, 'percent ≤ 100.00');
 
 /**
- * Provenance tier — product law: every user-visible number carries one (`F8-01`). `PROVENANCE_TIERS`
+ * Provenance tier — product law: every user-visible number carries one. `PROVENANCE_TIERS`
  * in domain, derived here, so the format layer that must carry a tier and the surfaces that render
  * one read one list.
  */
@@ -135,7 +135,7 @@ export const provenanceTierSchema = z.enum(PROVENANCE_TIERS);
 export type ProvenanceTier = z.infer<typeof provenanceTierSchema>;
 
 /**
- * How far a figure can be relied on as FINAL (`F8-12`) — the second axis, orthogonal to the tier.
+ * How far a figure can be relied on as FINAL — the second axis, orthogonal to the tier.
  * `PROVENANCE_STANDINGS` in domain, derived here; the design system reads this type rather than
  * declaring its own list beside it.
  */
@@ -147,21 +147,21 @@ export const measurementSystemSchema = z.enum(MEASUREMENT_SYSTEMS);
 export type MeasurementSystem = z.infer<typeof measurementSystemSchema>;
 
 /**
- * The TWELVE preset roles — F2-01. They supersede the retired six-value set, which must
+ * The TWELVE preset roles. They supersede the retired six-value set, which must
  * not be restored.
  *
  * Built from `ROLE_PRESETS` in `@raylinea/domain`, never restated: domain is the bottom
  * layer, so the list is written once and this enum is derived. `z.enum` needs a non-empty
  * literal tuple, which the `as const` tuple already is.
  *
- * OR across held roles (F2-11); widest visibility wins, per domain (F2-13/F2-14). Both live
+ * OR across held roles; widest visibility wins, per domain. Both live
  * in `@raylinea/domain/authz` — they are policy, not wire shape.
  */
 export const rolePresetSchema = z.enum(ROLE_PRESETS);
 export type RolePreset = z.infer<typeof rolePresetSchema>;
 
 /**
- * The presets a person holds — at least one, always (F2-21): a person with no role signs in and
+ * The presets a person holds — at least one, always: a person with no role signs in and
  * sees nothing, so the invite, the role-set write and the session projection all refuse the
  * empty set through this ONE schema. Ending access is a deactivation, never an empty set.
  */
@@ -172,28 +172,28 @@ export type RoleSet = z.infer<typeof roleSetSchema>;
 export const tenantSegmentSchema = z.enum(TENANT_SEGMENTS);
 export type TenantSegment = z.infer<typeof tenantSegmentSchema>;
 
-/** A person's state inside ONE company (`M01-18`) — on the membership, never on the account. */
+/** A person's state inside ONE company — on the membership, never on the account. */
 export const membershipStatusSchema = z.enum(MEMBERSHIP_STATUSES);
 export type MembershipStatus = z.infer<typeof membershipStatusSchema>;
 
-/** Which platform a session was opened on; the lifetime rules differ (`M01-07`). */
+/** Which platform a session was opened on; the lifetime rules differ. */
 export const platformKindSchema = z.enum(PLATFORM_KINDS);
 export type PlatformKind = z.infer<typeof platformKindSchema>;
 
 /**
- * What a record points AT — the kind half of the suite's ONE polymorphic pointer (`F2-22`,
- * `F6-02`). The audit entry and the notification read this same union, so a subject named on one
+ * What a record points AT — the kind half of the suite's ONE polymorphic pointer.
+ * The audit entry and the notification read this same union, so a subject named on one
  * wire cannot be a subject the other has never heard of. Mirrored as a pgEnum (invariant
  * `enum-parity`).
  */
 export const subjectKindSchema = z.enum(SUBJECT_KINDS);
 export type SubjectKind = z.infer<typeof subjectKindSchema>;
 
-/** A sign-in provider beside the phone (`M01-02`) — `LOGIN_PROVIDERS` in domain; mirrored as a pgEnum (invariant `enum-parity`). */
+/** A sign-in provider beside the phone — `LOGIN_PROVIDERS` in domain; mirrored as a pgEnum (invariant `enum-parity`). */
 export const loginProviderSchema = z.enum(LOGIN_PROVIDERS);
 export type LoginProvider = z.infer<typeof loginProviderSchema>;
 
-/** How a code is delivered: SMS, or the user-initiated voice call (`M01-03`). */
+/** How a code is delivered: SMS, or the user-initiated voice call. */
 export const otpChannelSchema = z.enum(OTP_CHANNELS);
 export type OtpChannel = z.infer<typeof otpChannelSchema>;
 

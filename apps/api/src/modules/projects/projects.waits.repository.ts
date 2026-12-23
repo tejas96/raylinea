@@ -16,7 +16,7 @@ import {
 import { type LockedProject, standingOfLocked, todayOfLocked } from './projects.lock.repository';
 
 /*
- * The work beside the stage that is the manager's (`M08-20`…`M08-29`, rulings 2026-11-10): the
+ * The work beside the stage that is the manager's (rulings 2026-11-10): the
  * crew, the waits, the handover's own rows and the project's own facts — each written on the act's
  * locked project with its timeline entry.
  */
@@ -47,7 +47,7 @@ export async function replaceCrew(
   crew: readonly string[],
   context: ActContext,
 ): Promise<void> {
-  // A new pick replaces the crew; its lead keeps the mark where the pick still names them (`F5-68`).
+  // A new pick replaces the crew; its lead keeps the mark where the pick still names them.
   const [led] = await tx
     .select({ userId: projectCrewMember.userId })
     .from(projectCrewMember)
@@ -126,7 +126,7 @@ export async function markHandoverRowsDone(
     );
 }
 
-/** A wait starts: one at a time, a reason of its party, never a day ahead (`M08-21`). */
+/** A wait starts: one at a time, a reason of its party, never a day ahead. */
 export function startWait(context: ActContext, wait: WaitToStart, note: string | null) {
   return async (tx: DbTransaction, locked: LockedProject): Promise<StepOutcome> => {
     const [open] = await tx
@@ -159,7 +159,7 @@ export function startWait(context: ActContext, wait: WaitToStart, note: string |
   };
 }
 
-/** *The wait is over*: who ended it and when are recorded (`M08-21`). */
+/** *The wait is over*: who ended it and when are recorded. */
 export function endWait(context: ActContext) {
   return async (tx: DbTransaction, locked: LockedProject): Promise<StepOutcome> => {
     const ended = await tx

@@ -1,6 +1,6 @@
 /**
  * The `QRCode`'s own words (`packages/ui`'s `QRCodeProps`): its accessible name, which names the
- * destination, and what a code that cannot be drawn says instead (`MS9-14`, `MS9-24`).
+ * destination, and what a code that cannot be drawn says instead.
  */
 import type { Translator } from '../runtime';
 

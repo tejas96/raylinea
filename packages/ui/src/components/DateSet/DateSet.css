@@ -54,7 +54,7 @@
   gap: var(--sp-2);
 }
 
-/* A row is one tile (F7-49): its grey and its flat rest are drawn by Ground.css's tiles list, and
+/* A row is one tile: its grey and its flat rest are drawn by Ground.css's tiles list, and
    the refusal's tint below wins over that grey because this sheet loads after it. The calendar is
    not a row: it stays on the page. */
 .hg-date-set-row {

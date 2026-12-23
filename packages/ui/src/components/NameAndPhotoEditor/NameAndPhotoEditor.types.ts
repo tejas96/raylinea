@@ -24,9 +24,9 @@ export interface NameAndPhotoEditorWords {
 }
 
 /**
- * Profile & preferences' *Edit name* editor (`SCR-M01-11`, ruling 1 at `T-M01-011`): the name and
- * the photo alone (`M01-14`), over the page — a sheet with its handle on the phone, the 480 right
- * panel with its close from the panel width (`F7-21`). First-Run Profile's field and `PhotoField`
+ * Profile & preferences' *Edit name* editor: the name and
+ * the photo alone, over the page — a sheet with its handle on the phone, the 480 right
+ * panel with its close from the panel width. First-Run Profile's field and `PhotoField`
  * without its onboarding chrome; one act, *Save*, or *Done* once the photo alone failed. While a
  * save is out only the act is busy: the field and the photo stay as typed and chosen.
  */

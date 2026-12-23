@@ -7,7 +7,7 @@ import { aPerson, type Person } from './fixture';
 import type { Http } from './http';
 
 /**
- * The Google door's proofs (`M01-02`) share these: a token the api's test double reads, a fresh
+ * The Google door's proofs share these: a token the api's test double reads, a fresh
  * Google subject, a person whose account already holds a login, and the two calls a device makes.
  */
 

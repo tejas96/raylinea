@@ -37,9 +37,9 @@ export interface DocumentMade {
 }
 
 /**
- * Documents the platform makes itself — an invoice's PDF (`M12-44`) — kept in the one files table
+ * Documents the platform makes itself — an invoice's PDF — kept in the one files table
  * like any upload, with no uploader. For a workflow step only: the user file flow matches the
- * uploader, so it never serves one, and the storage meter counts none (`M12-18`).
+ * uploader, so it never serves one, and the storage meter counts none.
  */
 @Injectable()
 export class FileDocumentService {
@@ -140,7 +140,7 @@ export class FileDocumentService {
 
   /**
    * A short-lived link to a document the platform made for this company — an invoice's or a credit
-   * note's PDF, which its own record's route asks for (`M12-46`); `null` when the company holds no
+   * note's PDF, which its own record's route asks for; `null` when the company holds no
    * such file.
    */
   async signedDownload(

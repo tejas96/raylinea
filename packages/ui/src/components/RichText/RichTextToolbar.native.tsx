@@ -56,7 +56,7 @@ function ToolButton({ active = false, label, glyph, word, onPress }: ToolButtonP
   return (
     <Pressable
       accessibilityLabel={label}
-      /* WHETHER THE MARK IS ON, said rather than tinted (F7-12): the filled pill is the
+      /* WHETHER THE MARK IS ON, said rather than tinted: the filled pill is the
          sighted channel and `selected` is the spoken one — the web half's `aria-pressed={active}`,
          which the primitive maps to `accessibilityState.selected` here. */
       accessibilityState={{ selected: active }}

@@ -23,7 +23,7 @@ import {
 import { pathChanged } from './steel-walks-changes';
 
 /**
- * Every step's change on its way to the screen and the save (`T-M05-005`): a panel row it added takes
+ * Every step's change on its way to the screen and the save: a panel row it added takes
  * the design's steel at once, and a change that would take steel a person changed by hand, or lay a
  * panel over a walkway, is held for one question, asked in the step where it was made; so is one a
  * step asks of itself, as a leg taken out that leaves a bay past the rule (`M17`). Held, it is
@@ -32,7 +32,7 @@ import { pathChanged } from './steel-walks-changes';
  * keeping a quiet write made meanwhile. An Undo puts the question away as × does, and a Redo onto
  * that change, never saved, asks it again, a quiet write since or not. Every step's change passes
  * here, so the Roof and Objects steps ask too. Steel a hand changed is asked of first, then strings made
- * by hand that it breaks (`T-M05-006`); a walkway the answer still leaves under glass asks last.
+ * by hand that it breaks; a walkway the answer still leaves under glass asks last.
  */
 
 /** A change held for its question. */

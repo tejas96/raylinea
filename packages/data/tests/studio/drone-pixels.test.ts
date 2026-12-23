@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { droneRgbaOf } from '../../src/studio/drone-pixels';
 
 /**
- * A drone map's pixels as a piece draws them (`T-M05-002d`): its own see-through band kept, and a
+ * A drone map's pixels as a piece draws them: its own see-through band kept, and a
  * pixel the file names as empty made see-through, so a map's ragged edge never shows black or white.
  */
 describe('droneRgbaOf', () => {

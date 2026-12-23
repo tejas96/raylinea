@@ -14,7 +14,7 @@ import { openPools } from '../support/fixture';
 import { bootHttp, type Http, skipWithoutHarness } from '../support/http';
 
 /**
- * Devices and the send, on the WIRE against a migrated database (`F6-06`, `F6-13`).
+ * Devices and the send, on the WIRE against a migrated database.
  *
  * `push_device` is a GLOBAL table with no grant to `app_user`, so every assertion about a row
  * reads it on the admin pool — there is no tenant-scoped way to see one, which is the point.
@@ -122,7 +122,7 @@ describe.skipIf(skip)('push devices and the send, over HTTP against a migrated d
     expect(http.app.get(PUSH_DELIVERY)).toBeInstanceOf(DevelopmentPushDelivery);
   });
 
-  it('registers this handset against the person the session names (F6-13)', async () => {
+  it('registers this handset against the person the session names', async () => {
     const token = aToken('android');
     const reply = await http.call('POST', '/notifications/devices', { platform: 'android', token });
     expect(reply.status).toBe(HttpStatus.OK);
@@ -166,7 +166,7 @@ describe.skipIf(skip)('push devices and the send, over HTTP against a migrated d
     expect(reply.status).toBe(HttpStatus.UNAUTHORIZED);
   });
 
-  it('sends an immediate push at once and marks the record (F6-13)', async () => {
+  it('sends an immediate push at once and marks the record', async () => {
     await http.call('POST', '/notifications/devices', {
       platform: 'android',
       token: aToken('live'),
@@ -177,13 +177,13 @@ describe.skipIf(skip)('push devices and the send, over HTTP against a migrated d
     expect(await sentAtOf(id)).not.toBeNull();
   });
 
-  it('sends nothing for a record the quiet window still holds, and marks nothing (F6-14)', async () => {
+  it('sends nothing for a record the quiet window still holds, and marks nothing', async () => {
     const id = await emit('held', 'proposal_opened', AT_NIGHT, NIGHT);
     await push.deliver(tenantId, id, AT_NIGHT);
     expect(await sentAtOf(id)).toBeNull();
   });
 
-  it('DELETES a token the provider calls dead, and the record still stands (F6 §F6.2)', async () => {
+  it('DELETES a token the provider calls dead, and the record still stands', async () => {
     await http.call('POST', '/notifications/devices', { platform: 'android', token: DEAD });
     tokens.push(DEAD);
     expect(await rowsFor(DEAD)).toHaveLength(1);
@@ -194,7 +194,7 @@ describe.skipIf(skip)('push devices and the send, over HTTP against a migrated d
     expect(await sentAtOf(id)).not.toBeNull();
   });
 
-  it('never sends twice: a record already marked is left alone (F6-06)', async () => {
+  it('never sends twice: a record already marked is left alone', async () => {
     await http.call('POST', '/notifications/devices', {
       platform: 'android',
       token: aToken('once'),
@@ -206,7 +206,7 @@ describe.skipIf(skip)('push devices and the send, over HTTP against a migrated d
     expect(await sentAtOf(id)).toEqual(first);
   });
 
-  it('sends nothing when the person has muted the group (F6-15)', async () => {
+  it('sends nothing when the person has muted the group', async () => {
     await http.call('POST', '/notifications/devices', {
       platform: 'android',
       token: aToken('muted'),

@@ -3,7 +3,7 @@ import type { PaymentTermsWords } from '@raylinea/i18n';
 import { Button, LeaveConfirm, Modal, SheetActions } from '@raylinea/ui';
 
 /**
- * *Archive {name}?* (`SCR-M01-20` m20-n9): opened from the editor, so it stands above the sheet.
+ * *Archive {name}?*: opened from the editor, so it stands above the sheet.
  * The archive itself is the page's act; its success closes the editor.
  */
 export function TermsArchiveConfirm({

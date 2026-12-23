@@ -43,7 +43,7 @@ import { SUBJECT_LOOKUPS } from './internal/subject-lookup';
 const SECOND_MS = 1_000;
 
 /**
- * The one files table's three acts (`T-FPLAT-035`): declare a file and hand back a link the
+ * The one files table's three acts: declare a file and hand back a link the
  * client uploads to directly, confirm what arrived, and hand out a short-lived link to read it.
  * The bytes never pass through here — only a HEAD and the first few bytes, which is how a store
  * that cannot be told the type is still held to it.
@@ -92,7 +92,7 @@ export class FileService {
     }
     const route = fileContract.declare;
     const key = creationKeyOf(headers, act.actorUserId, route, body);
-    // Issuing a NEW upload is storage's one gate (`M12-23`); a retry answers what it made first.
+    // Issuing a NEW upload is storage's one gate; a retry answers what it made first.
     if (key === null || !(await this.files.declaredWithKey(tenantId, key))) {
       await this.usage.refuseUploadOverStorage(tenantId);
     }

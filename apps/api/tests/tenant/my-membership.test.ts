@@ -21,7 +21,7 @@ import { holdLock } from '../support/held-lock';
 import { bearerFor, bootHttp, type Http } from '../support/http';
 
 /**
- * The caller's own membership on the WIRE (`M01-16`): the first-run coach marks a person has
+ * The caller's own membership on the WIRE: the first-run coach marks a person has
  * passed, read and raised through `GET`/`PATCH /tenants/me/membership`. The app boots as
  * production boots, so the guard, the body's bound, the tenant transaction and the one
  * conditional write are all in the path.

@@ -5,19 +5,19 @@ import { AGENT_CALL_CORRELATION, agentCallCorrelation } from '../src/copy/correl
 import { createTranslator } from '../src/runtime';
 
 /**
- * `F8-30` — the caption the agent's impact block carries. Copied from the PRD row and NOT from the
+ * The caption the agent's impact block carries. Copied from the ruling and NOT from the
  * catalog, so a catalog id that drifts from the row fails here.
  */
 const F8_30_CAPTION =
   'The agent called and the customer responded within 3 days. We cannot prove the call caused it.';
 
 describe('the agent call correlation caption', () => {
-  it("prints the agent's caption in English exactly as F8-30 words it", async () => {
+  it("prints the agent's caption in English exactly as the rule words it", async () => {
     const { t } = await createTranslator('en');
     expect(agentCallCorrelation(t, AGENT_CALL_WINDOW)).toBe(F8_30_CAPTION);
   });
 
-  it("prints the agent's caption in Hindi and Marathi (F8-30)", async () => {
+  it("prints the agent's caption in Hindi and Marathi", async () => {
     const hindi = await createTranslator('hi');
     const marathi = await createTranslator('mr');
     /* A missing translation falls back to English and would still print a line. */
@@ -29,7 +29,7 @@ describe('the agent call correlation caption', () => {
   });
 
   it.each(UI_LANGUAGES)(
-    'states the window it is given, in Latin digits, in every language (F8-32)',
+    'states the window it is given, in Latin digits, in every language',
     async (language) => {
       const { t } = await createTranslator(language);
       /* Each plural branch, and windows the catalog was never written with: a branch that wrote a
@@ -44,7 +44,7 @@ describe('the agent call correlation caption', () => {
     },
   );
 
-  it('takes only a window the domain states (F8-32)', async () => {
+  it('takes only a window the domain states', async () => {
     const { t } = await createTranslator('en');
     // @ts-expect-error — a bare number is not an `ObservationWindow`: only `packages/domain` states one.
     expect(agentCallCorrelation(t, 3)).toBe(F8_30_CAPTION);

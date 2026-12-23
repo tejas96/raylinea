@@ -5,7 +5,7 @@ import type { CardNow } from './use-panel-card';
 import type { CutNow } from './use-panel-cut';
 import type { PanelsPlace } from './use-panels-place';
 
-/** What stands open in the Panels step, as its view says it (`T-M05-004`). */
+/** What stands open in the Panels step, as its view says it. */
 
 /** The panel of what stands on offer: the card's, else that of the question, the place or the area. */
 export const kindOnOffer = (asked: readonly ({ readonly kind: PanelKind | null } | null)[]) =>

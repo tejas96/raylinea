@@ -24,7 +24,7 @@ const SIDE_BY_SIDE = 720;
 const PAIRED = 440;
 
 /**
- * The owner dashboard on the phone (`SCR-M13-01`, sample B · Focus): what needs you now as the
+ * The owner dashboard on the phone (sample B · Focus): what needs you now as the
  * hero, then cash, won against the target beside the forecast's honest gap, the pipeline by stage
  * and why deals were lost. The screen's scroll view holds it.
  */

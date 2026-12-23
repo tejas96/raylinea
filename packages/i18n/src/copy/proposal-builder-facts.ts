@@ -121,7 +121,7 @@ function moneyFacts(facts: BuilderSaidFacts, money: Money | null) {
   };
 }
 
-/** The picked panel's count and watt-peak, once step 8 holds one (`T-M06-005`). */
+/** The picked panel's count and watt-peak, once step 8 holds one. */
 function panelFacts(snapshot: ProposalVersionSnapshot | null) {
   const panel = snapshot?.fields.components.find((line) => line.category === 'panel');
   if (panel?.category !== 'panel' || panel.count === null || panel.wattPeak === null) return {};

@@ -1,7 +1,7 @@
 import { type RefObject, useEffect } from 'react';
 
 /**
- * A field the caller asks to take focus — the first one a refused form names (`F7-26`): each new
+ * A field the caller asks to take focus — the first one a refused form names: each new
  * `request` focuses the control once. `undefined` and `0` ask nothing, so a field that is never
  * asked never moves the page.
  */

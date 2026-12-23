@@ -11,7 +11,7 @@ import type { SteelRowsMoves } from './steel-rows-moves-view';
 import type { RowsSource } from './steel-rows-of';
 
 /**
- * All steel, row by row, and many rows at once (`T-M05-005`): a tap lights a
+ * All steel, row by row, and many rows at once: a tap lights a
  * row, ticks pick rows, *Change them* opens the row's sheet for every picked row — one change goes to
  * each as its own hand, one Undo — and *All automatic* takes every hand back after its question.
  */

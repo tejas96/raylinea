@@ -2,7 +2,7 @@ import { NO_CATALOG_FILTER } from '@raylinea/domain';
 import { describe, expect, it } from 'vitest';
 import { catalogAskOf } from '../../src/react/use-catalog-items';
 
-/** The list's question as Catalog settings sends it (`M01-37`, `M01-38`). */
+/** The list's question as Catalog settings sends it. */
 describe('catalogAskOf — the list question', () => {
   it('always keeps hidden items and sends no filter that is off', () => {
     expect(catalogAskOf({ q: '  ', filter: NO_CATALOG_FILTER, sort: 'preferred' }, 1, 20)).toEqual({

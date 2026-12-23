@@ -9,7 +9,7 @@ import {
 
 const NOW = Date.parse('2026-11-09T03:00:00Z');
 
-describe('isOpenLead — owned, not parked, not closed, not won (M02-28)', () => {
+describe('isOpenLead — owned, not parked, not closed, not won', () => {
   it.each<[LoadLead, boolean]>([
     [{ ownerId: 'rajesh', stage: 'new', state: null }, true],
     [{ ownerId: 'rajesh', stage: 'negotiating', state: null }, true],

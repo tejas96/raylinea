@@ -12,7 +12,7 @@ import type {
 import type { SteelLengthView, WorldPoint } from './steel-sizes-view';
 
 /**
- * A picked leg as the Structure step hands it to the page (`T-M05-005`): the acts its pill holds, what a pull of it may do, its two sheets, and the legs a
+ * A picked leg as the Structure step hands it to the page: the acts its pill holds, what a pull of it may do, its two sheets, and the legs a
  * finger places. Lengths in metres, points east, north and up from the pin; the page writes them in
  * the reader's units.
  */
@@ -160,7 +160,7 @@ export interface SteelOwnSize {
   readonly kgM: number;
 }
 
-/** The acts on a picked leg (`T-M05-005`): each change one Undo step through the step's commit. */
+/** The acts on a picked leg: each change one Undo step through the step's commit. */
 export interface SteelLegMoves {
   readonly openSheet: (sheet: LegSheet) => void;
   /** The foot's sheet of the picked leg. */

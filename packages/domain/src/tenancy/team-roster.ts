@@ -6,7 +6,7 @@ import type { Read } from '../shell/read';
 import type { MembershipStatus } from './membership';
 
 /**
- * The Team screen's one list (`M01-19`, `SCR-M01-12`), built once for both platforms (Law 11): the
+ * The Team screen's one list, built once for both platforms (Law 11): the
  * roster and the invites joined, ordered and narrowed. Screens render these rows and decide none
  * of it.
  */
@@ -43,7 +43,7 @@ export interface TeamRow {
   readonly id: string;
   readonly name: string;
   readonly phoneE164: string;
-  /** In F2's order (F2-25), every one held — the list shows them all (F2-10). */
+  /** In F2's order, every one held — the list shows them all. */
   readonly roles: readonly RolePreset[];
   readonly status: TeamRowStatus;
   readonly isViewer: boolean;
@@ -121,7 +121,7 @@ function listedInvites(members: readonly RosterMember[], invites: readonly Roste
   );
 }
 
-/** Open invites, run-out invites, people on the team, people let go — each by name (AC-10). */
+/** Open invites, run-out invites, people on the team, people let go — each by name. */
 export function teamRoster(
   members: readonly RosterMember[],
   invites: readonly RosterInvite[],
@@ -141,7 +141,7 @@ function matches(row: TeamRow, query: string): boolean {
   return words === '' || row.name.toLocaleLowerCase().includes(words);
 }
 
-/** What *Find in this list* and the Status chips leave in view, and the counts they show (AC-7). */
+/** What *Find in this list* and the Status chips leave in view, and the counts they show. */
 export function teamRosterView(
   rows: readonly TeamRow[],
   query: string,
@@ -186,7 +186,7 @@ export function teamStatusFilterOf(value: string): TeamStatusFilter | null {
 }
 
 /**
- * Which body the Team list shows (`SCR-M01-12`). Teaching only while the reader is alone and nothing
+ * Which body the Team list shows. Teaching only while the reader is alone and nothing
  * narrows the list; no match only when the words typed find no one at all — words that find someone
  * a Status chip leaves out say the chip is empty, never that nobody matches.
  */

@@ -2,7 +2,7 @@ import type { GroundPoint } from './ground';
 import { nearestOnSegment } from './roof-shape';
 
 /**
- * What a tap on the roof marks in the Structure step (`T-M05-005`), one kind at a time: a line of
+ * What a tap on the roof marks in the Structure step, one kind at a time: a line of
  * screws (`R13`), the beams below (`R09`, `R12`), two ribs, a lap or a rib (`R15`), and the drains,
  * slab joints and where the house below ends (`E32`). The floor of the roof tapped keeps each, as a
  * person said it; the steel maker reads it there. The tape's own start (`P04`) is the leg plan's two

@@ -27,7 +27,7 @@ import {
 } from './support';
 
 /**
- * The design document on the wire (`T-M05-002a`): one document per design, saved whole over the
+ * The design document on the wire: one document per design, saved whole over the
  * version it was changed from; one editor at a time; a save that started from an older version is
  * refused with who saved first and when; the sky picture fetched for each opening; and every route
  * answers another company and a lead out of scope as no such design.

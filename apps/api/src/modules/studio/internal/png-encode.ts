@@ -1,7 +1,7 @@
 import { crc32, deflateSync } from 'node:zlib';
 
 /**
- * A picture's red, green and blue bytes as a PNG (`T-M05-002`, part g: the straight-down picture),
+ * A picture's red, green and blue bytes as a PNG (part g: the straight-down picture),
  * written with Node's own zlib: eight bits a channel, no alpha, each row with no filter.
  */
 /** PNG's eight-byte signature, as its spec writes it. */

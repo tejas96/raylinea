@@ -5,7 +5,7 @@ import { CrmMyDayRepository } from './crm.my-day.repository';
 import { moneyOf } from './internal/lead-wire';
 import type { LeadReader } from './internal/reader';
 
-/** My Day (`SCR-M07-01`): the reader's open tasks, read in the tenant's currency and on its clock. */
+/** My Day: the reader's open tasks, read in the tenant's currency and on its clock. */
 @Injectable()
 export class CrmMyDayService {
   // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).

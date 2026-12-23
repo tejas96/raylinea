@@ -13,7 +13,7 @@ const PRIYA: DedupeMatch = {
   inScope: true,
 };
 
-describe('the dedupe sheet (M02-08, M02-09)', () => {
+describe('the dedupe sheet', () => {
   it('the sheet shows owner, stage and last contact, and only those when the record is out of scope', () => {
     expect(dedupeSheetOf(PRIYA, ['sales_executive']).record).toEqual({
       kind: 'visible',

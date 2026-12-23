@@ -4,7 +4,7 @@ import type { StudioCanvasWords } from '@raylinea/i18n';
 import { IconButton, Pressable, ShellGlyph } from '@raylinea/ui';
 
 /**
- * The plan's row in the picture menu (`T-M05-002d`, board 4.7, 4.8): its name — a tap picks it — its
+ * The plan's row in the picture menu: its name — a tap picks it — its
  * eye and its lock, so a hidden plan is never lost; for a PDF of many pages, the page laid with ‹ ›, and one line on
  * what to do when we picked the wrong one.
  */

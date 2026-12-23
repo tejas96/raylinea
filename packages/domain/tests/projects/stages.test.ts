@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CANCELLED_STAGE, isTrancheDueStage, PROJECT_STAGE_CHAIN } from '../../src/projects/stages';
 
-describe('isTrancheDueStage — a tranche falls due on a stage a project passes through (M01-54, M08-08)', () => {
+describe('isTrancheDueStage — a tranche falls due on a stage a project passes through', () => {
   it.each(PROJECT_STAGE_CHAIN.map((stage) => [stage]))('accepts the chain stage %s', (stage) => {
     expect(isTrancheDueStage(stage)).toBe(true);
   });

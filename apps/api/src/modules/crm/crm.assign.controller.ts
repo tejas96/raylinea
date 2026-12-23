@@ -11,7 +11,7 @@ import { actorNameOf, readerOf } from './internal/reader';
 const ASSIGN = { capability: 'crm.assign_leads' } as const;
 
 /**
- * Assignment (`M02-27`…`M02-31`): the assign grant's — the picker's loads included, since only an
+ * Assignment: the assign grant's — the picker's loads included, since only an
  * assigner opens it. Giving a lead away is a record edit, paused for a halted company.
  */
 @Controller()

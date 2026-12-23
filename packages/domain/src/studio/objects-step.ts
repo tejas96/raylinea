@@ -2,7 +2,7 @@ import type { ObjectTab } from './object-kind-facts';
 import { type ObjectKind, objectTileOf } from './site-objects';
 
 /**
- * The Objects step's own state (`T-M05-003`): what is picked, what is open and what waits for a
+ * The Objects step's own state: what is picked, what is open and what waits for a
  * tap. The document's changes are `objects-edit.ts`'s; this holds only what the screen shows.
  */
 

@@ -25,7 +25,7 @@ import { partFactsOf } from './projects.money.repository';
 import { planOfVersion } from './projects.won-basis.repository';
 
 /*
- * What a project stands on when a newer proposal version is put in force (`M08-50`, `M11-14`): the
+ * What a project stands on when a newer proposal version is put in force: the
  * version it runs on, the one asked for, and what the schedule becomes — each read on the caller's
  * transaction, every figure domain's.
  */
@@ -189,7 +189,7 @@ export interface InForcePlan {
 }
 
 /**
- * What putting `asked` in force does to the project's schedule (`M11-14`), worked out by domain's
+ * What putting `asked` in force does to the project's schedule, worked out by domain's
  * `scheduleInForce`: a part with money against it, or a waived one, stays; an untouched part is
  * replaced by the new version's plan for what remains.
  */

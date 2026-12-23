@@ -71,7 +71,7 @@
 /* ── Chip ─────────────────────────────────────────────────────────────────── */
 
 .hg-chip {
-  /* The opposite of what holds it (F7-15): the well on the page or a sheet, white inside a tile,
+  /* The opposite of what holds it: the well on the page or a sheet, white inside a tile,
      with a hairline so it reads on the glass. A label a record HAS is the tinted Badge. */
   background: var(--hg-control-fill);
   color: var(--text-primary);

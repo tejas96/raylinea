@@ -10,7 +10,7 @@ import { type Team, useTeam } from '../../src/react/use-team';
 import { baseUrlOf, FINANCE, ISHA, OWNER, origin, VIKRAM } from './assign-roles-origin';
 
 /**
- * Assign Roles stepping aside for the Roles reference and coming back (`T-M01-014` AC-5): Team
+ * Assign Roles stepping aside for the Roles reference and coming back: Team
  * unmounts on the web, so the ticks must outlive it — under the provider that both screens share.
  */
 interface Seen {

@@ -18,7 +18,7 @@ import {
 const withComponents = (components: readonly ComponentLine[]) => aFieldSet({ components });
 const others = [GROWATT, POLYCAB, HAVELLS, TATA_STRUCTURE];
 
-describe('generateVerdict — (e) every required field, on its own step (M06-23)', () => {
+describe('generateVerdict — (e) every required field, on its own step', () => {
   const blank = aFieldSet();
   it.each([
     [
@@ -142,7 +142,7 @@ describe('generateVerdict — (e) every required field, on its own step (M06-23)
   });
 });
 
-describe('generateVerdict — (f) the incentive path’s certification check (M06-23, F1-34)', () => {
+describe('generateVerdict — (f) the incentive path’s certification check', () => {
   const PLAIN_PANEL: ComponentLine = { ...WAAREE, brand: 'Adani', certifications: [] };
 
   it('a DCR panel and a non-DCR panel: the non-DCR brand fails by name', () => {
@@ -179,7 +179,7 @@ describe('generateVerdict — (f) the incentive path’s certification check (M0
   });
 });
 
-describe('generateVerdict — no figure borrows a design’s tier (F8-21)', () => {
+describe('generateVerdict — no figure borrows a design’s tier', () => {
   it.each(['derived', 'measured'] as const)(
     'a %s line on a document with no design is refused',
     (tier) => {
@@ -205,7 +205,7 @@ describe('generateVerdict — no figure borrows a design’s tier (F8-21)', () =
   });
 });
 
-describe('generateVerdict — below cost warns, with the loss, and never blocks (M06-37)', () => {
+describe('generateVerdict — below cost warns, with the loss, and never blocks', () => {
   const below = withSystem({ ourCost: minorUnits(18_000_000) });
 
   it('a holder of the cost grant reads the loss', () => {

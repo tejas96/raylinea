@@ -18,7 +18,7 @@ export const onObjectMark = (target: EventTarget | null) =>
   target instanceof Element && target.closest('[data-object-mark]') !== null;
 
 /**
- * While a kind waits to be placed (`T-M05-003`, frame 7), a mouse over the model carries its glass
+ * While a kind waits to be placed (frame 7), a mouse over the model carries its glass
  * copy, standing on what is under it, pulled to the walls and edges near it; off the model the copy
  * stays where it was, so the pill's act can place it. A finger moves the map: on a phone the copy
  * waits at the map's middle (`useObjectsMiddleAim`).
@@ -79,8 +79,7 @@ function aimAtMiddle(
 }
 
 /**
- * Where a kind waits to be placed, its glass copy first stands at the map's middle (`T-M05-003`,
- * frame 7). On a phone it stays there while the map moves under it, and the slim pill's act places
+ * Where a kind waits to be placed, its glass copy first stands at the map's middle (frame 7). On a phone it stays there while the map moves under it, and the slim pill's act places
  * it; on a desktop the mouse takes it from there.
  */
 export function useObjectsMiddleAim(
@@ -105,7 +104,7 @@ export function useObjectsMiddleAim(
 }
 
 /**
- * The Objects step takes every tap on the model while it is in hand (`T-M05-003`): it places,
+ * The Objects step takes every tap on the model while it is in hand: it places,
  * picks or lets go, and the roof's own taps never come. `false` in the Roof step.
  */
 export function objectsTookTap(
@@ -123,7 +122,7 @@ export function objectsTookTap(
 const DRAG_PX = 6;
 
 /**
- * A press on the picked thing drags it (`T-M05-003`, frame 10), by mouse or by finger, in 3D or
+ * A press on the picked thing drags it (frame 10), by mouse or by finger, in 3D or
  * from above: the camera holds still while it is held, and one release keeps it, one Undo step. A
  * press that never moves is a tap. Each part returns `true` when the press was the drag's.
  */
@@ -290,7 +289,7 @@ function keyAct(
 }
 
 /**
- * The Objects step's keys on a desktop (`T-M05-003`, chunk 6): Esc stops the job in hand, else lets
+ * The Objects step's keys on a desktop (chunk 6): Esc stops the job in hand, else lets
  * go of the picked thing (a panel closes on its own Esc first); Delete or Backspace removes it.
  */
 export function useObjectsKeys(

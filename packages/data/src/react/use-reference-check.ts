@@ -15,7 +15,7 @@ export interface ReferenceCheckScreen {
 
 /**
  * Whether a UTR or cheque number is already on a receipt that stands, said while it is typed
- * (`M11-38`) — one UTR typed two ways is one payment (`referenceKeyOf`). The save checks again
+ * — one UTR typed two ways is one payment (`referenceKeyOf`). The save checks again
  * under its lock; this only spares the person a refused save.
  */
 export function useReferenceCheck(): ReferenceCheckScreen {

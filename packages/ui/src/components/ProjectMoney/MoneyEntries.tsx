@@ -8,7 +8,7 @@ import { entriesNewestFirst, entryActsOf, paymentsAmountOf } from './ProjectMone
 import type { ProjectMoneyProps } from './ProjectMoney.types';
 
 /**
- * The money received (`M11-41`, `M11-42`, `M11-47`), newest first: each payment with its mode,
+ * The money received, newest first: each payment with its mode,
  * reference, day and who recorded it; a reversal beside the payment it takes back, both kept.
  */
 export function MoneyEntries(props: ProjectMoneyProps & { readonly payments: ProjectPayments }) {

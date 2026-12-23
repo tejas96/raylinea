@@ -20,7 +20,7 @@ function limitIn(entitlements: readonly Entitlement[], key: Entitlement['key']):
   return found.limit;
 }
 
-describe('the entitlement keys (M12-17, M12-20, M12-16)', () => {
+describe('the entitlement keys', () => {
   it('the key set is the tier capacity and nothing else', () => {
     const perCycleMeters = METERS.filter((meter) => meter !== STANDING_METER);
     expect([...ENTITLEMENT_KEYS].sort()).toEqual(
@@ -44,7 +44,7 @@ describe('the entitlement keys (M12-17, M12-20, M12-16)', () => {
   });
 });
 
-describe('bookEntitlements — the limits the book gives (M12-16, M12-17, BM-28)', () => {
+describe('bookEntitlements — the limits the book gives', () => {
   it("a trial and each tier read the book's capacity", () => {
     const trial = bookEntitlements(IN_PRICE_BOOK, null);
     const caps = trialCapacity(IN_PRICE_BOOK);
@@ -80,7 +80,7 @@ describe('bookEntitlements — the limits the book gives (M12-16, M12-17, BM-28)
   });
 });
 
-describe("withCredits — support's goodwill on top of the book (M12-19)", () => {
+describe("withCredits — support's goodwill on top of the book", () => {
   it('a credit raises a count and refuses a ceiling it cannot raise', () => {
     const base: Entitlement[] = [
       { key: 'voice_minutes', limit: 100, source: 'plan' },
@@ -112,7 +112,7 @@ describe("withCredits — support's goodwill on top of the book (M12-19)", () =>
   });
 });
 
-describe("extendedTrialEndsAt — the trial's one extension (M12-52)", () => {
+describe("extendedTrialEndsAt — the trial's one extension", () => {
   it("moves the trial's own end by seven days", () => {
     const endsAt = Date.parse('2026-11-14T00:00:00Z');
     expect(extendedTrialEndsAt(endsAt)).toBe(Date.parse('2026-11-21T00:00:00Z'));

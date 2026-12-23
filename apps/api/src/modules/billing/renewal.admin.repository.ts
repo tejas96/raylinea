@@ -26,7 +26,7 @@ import { currentPlanPrice } from './plan-price.admin.repository';
 /**
  * A live row a payment link collects, or one whose mandate a plan change ended, whose paid period
  * has closed with no renewal raised. Its plan is the CURRENT row of the plan it holds: the next
- * period bills today's book (`M12-57`).
+ * period bills today's book.
  */
 export interface RenewalDue {
   readonly tenantId: string;
@@ -73,7 +73,7 @@ export interface RenewalLink {
 }
 
 /**
- * The yearly renewal's reads and writes (`M12-11`), across every company, so on the admin pool. A
+ * The yearly renewal's reads and writes, across every company, so on the admin pool. A
  * renewal is an invoice raised with its own payment link, one per period
  * (`subscription_invoice_renewal_key`).
  */
@@ -142,7 +142,7 @@ export class RenewalAdminRepository {
   /**
    * Live rows a payment link collects whose renewal is past its due moment with no link raised —
    * the gateway would not open one, or the pack no longer sells the period by link. Unpaid all the
-   * same, each is a failed charge at that moment (`M12-05`), so none keeps its service for free
+   * same, each is a failed charge at that moment, so none keeps its service for free
    * or holds the renewal queue's head. Oldest first, on `subscription_renewal_due_idx`.
    */
   async unraised(now: number, limit: number): Promise<RenewalUnraised[]> {
@@ -161,7 +161,7 @@ export class RenewalAdminRepository {
    * The renewal invoice as it would issue now — the plan and every add-on the link takes — and
    * its total, the amount the page is opened for. A fresh mandate's page takes the plan alone: its
    * first debit is the plan amount, so the add-ons stay `pending` for the overage sweep to put on
-   * that mandate's next debit once it collects (`M12-35`). Commits only the move of add-ons still
+   * that mandate's next debit once it collects. Commits only the move of add-ons still
    * on a cancelled mandate back to `pending`.
    */
   async draft(

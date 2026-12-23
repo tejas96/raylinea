@@ -8,7 +8,7 @@ import { tenantSegmentSchema, uuidSchema } from './common';
 import { citySchema, companyNameSchema } from './tenant';
 
 /**
- * The company's identity facts (`M01-24`, `M01-25`, `M01-31`): one write-point every document,
+ * The company's identity facts: one write-point every document,
  * script, link and invoice reads by reference. Mirrors domain's `BusinessProfileSettings` and
  * `TaxRegistration`.
  */
@@ -19,7 +19,7 @@ function boundedText(field: keyof typeof COMPANY_PROFILE_FIELD_CAP) {
 }
 
 /**
- * `M06-17`'s four bank facts under market-neutral names; the routing identifier is what the pack
+ * The four bank facts under market-neutral names; the routing identifier is what the pack
  * labels IFSC in IN (`formats.bankRoutingLabel`).
  */
 export const bankDetailsSchema = z.object({
@@ -49,7 +49,7 @@ export type BankDetailsTyped = z.infer<typeof bankDetailsTypedSchema>;
 const postalCodeSchema = boundedText('postalCode');
 
 /**
- * The business profile (`M01-31`): the five parts as one write, the two `M01-23` declarations
+ * The business profile: the five parts as one write, the two declarations
  * among them. Replaced whole — a screen sends what it read, changed where the owner typed.
  */
 export const businessProfileSchema = z.object({
@@ -104,7 +104,7 @@ export const businessProfileWriteSchema = businessProfileSchema
   });
 export type BusinessProfileWrite = z.infer<typeof businessProfileWriteSchema>;
 
-/** One registration of a type the tenant's market declares (`M01-24`, `M01-25`); the type is `pack.tax`'s word. */
+/** One registration of a type the tenant's market declares; the type is `pack.tax`'s word. */
 export const taxRegistrationSchema = z.object({
   registrationType: z.string().trim().min(1).max(40),
   value: boundedText('taxRegistration'),

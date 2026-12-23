@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import { hapticToPhone } from '../../../lib/web-view-host';
 
 /**
- * The phone's taps in the studio (`T-M05-002`, part b; the platform adapter): what each change
+ * The phone's taps in the studio (part b; the platform adapter): what each change
  * asks for is the data package's; this sends it to the phone around the page. A browser that is
  * not the phone's web view sends nothing.
  */

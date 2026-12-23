@@ -41,8 +41,8 @@ pnpm --filter @raylinea/i18n extract | build | typecheck   # extract sweeps web,
   in `packages/domain/src/format/languages.ts`.
 - **The provider FOLLOWS the session.** A root mounts `LanguageFollowsUser` with
   `follow={user?.interfaceLanguage ?? null}`, `device` and `onChosen`; a screen calls `setLocale`
-  and never writes the profile itself (`F3-02`, `F3-04`). With nobody signed in the mount rests in
-  `device` — the device's first language where the set holds it (`F3-03`), else null and the
+  and never writes the profile itself. With nobody signed in the mount rests in
+  `device` — the device's first language where the set holds it, else null and the
   runtime's own language — or in the language chosen on the door since. A screen reads it as
   `useI18n().device`.
 - **One instance per mount and per request. Never a module-scope one** — Next evaluates a module
@@ -50,15 +50,17 @@ pnpm --filter @raylinea/i18n extract | build | typecheck   # extract sweeps web,
   one mutable active locale for every concurrent visitor.
 - `t` takes the descriptor itself, never `.id` · `createTranslator(locale)` off the React tree.
   Store message IDs plus data, never a translated business record — that is wrong for
-  every other reader of it. A notification is the one exception: it has one reader, and `F6-08`
-  fixes its words in that reader's language when the api writes it (`createTranslator`).
+  every other reader of it. A notification is the one exception: it has one reader, and its
+  words are fixed in that reader's language when the api writes it (`createTranslator`).
 - **A word that sits beside a value is one message with the value in it** (`From {price}`), never
   a word in its own element before or after: Hindi and Marathi put `से`, `पासून` after the figure.
   A value styled apart is placed where the translation's `{slot}` falls (`src/copy/plan-words.ts`).
 
 ## Adding a language
 
-Follow `docs/engineering/adding-a-language.md`; the typecheck, `check:catalogs` and the
+Add its entry to `LANGUAGES` (`packages/domain/src/format/languages.ts`), build, and wire each
+loader the typecheck names. Then `pnpm db:migration:new` (the `ui_language` enum grows), extract
+and translate every line, and bundle a face when no bundled one draws the script. The typecheck, `check:catalogs` and the
 `language-fonts` invariant refuse a half-added one.
 
 ## Done means

@@ -88,7 +88,7 @@ export interface PriceBookDraft {
 const named = (rate: DraftRate) => rate.name.trim() !== '';
 
 /**
- * The new price-book version's draft (`M01-48`): it starts as a copy of the version in force,
+ * The new price-book version's draft: it starts as a copy of the version in force,
  * every rate named once in the language the company chooses, and publishes as the whole set —
  * never an edit of the one before.
  */

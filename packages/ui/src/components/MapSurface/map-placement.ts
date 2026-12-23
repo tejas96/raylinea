@@ -10,7 +10,7 @@ import type {
 } from './MapSurface.types';
 
 /**
- * `MS1-16`'s touch/pointer split is **additive**, not a preference: pointer keeps
+ * The touch/pointer split is **additive**, not a preference: pointer keeps
  * drag-map-under-fixed-pin with the pill, touch **adds** tap-to-place and direct pin drag.
  * No mode ever removes the fixed-pin reading, so the rule lives in one function.
  */
@@ -55,7 +55,7 @@ export function normalisePlacement(
 }
 
 /**
- * `M05-16` in words beside the attribution — *"Imagery 12 Mar 2026 · pinned at capture · Bhuvan"*.
+ * The imagery's date and source, in words beside the attribution — *"Imagery 12 Mar 2026 · pinned at capture · Bhuvan"*.
  * A promise nobody can see kept is not one.
  */
 export function imageryWords(
@@ -93,7 +93,7 @@ export function isBlockedState(state: SurfaceState): boolean {
 
 /**
  * A pin is either pending or confirmed — there is no third reading, and no pin at all is not a
- * state of the pin. `MS1-18` hangs Confirm Location on the difference.
+ * state of the pin. Confirm Location hangs on the difference.
  */
 export function resolvePinState(pin: MapSurfaceProps['pin']): 'pending' | 'confirmed' | null {
   if (pin === null || pin === undefined) {

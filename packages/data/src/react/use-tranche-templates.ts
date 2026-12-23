@@ -51,7 +51,7 @@ export interface PaymentTermsEditor {
   /** The template as saved; `null` for *Add payment terms*. */
   readonly saved: TrancheTemplateRead | null;
   readonly changed: boolean;
-  /** The ONE verdict the meter draws and *Save terms* reads (`M01-54`). */
+  /** The ONE verdict the meter draws and *Save terms* reads. */
   readonly verdict: AllocationVerdict;
   readonly refusals: TrancheRefusals;
   /** A refused *Save terms* was pressed: the fields now say what they refuse. */
@@ -66,12 +66,12 @@ export interface PaymentTermsEditor {
   readonly preview: {
     readonly source: 'saved' | 'draft';
     readonly lines: readonly TrancheLineRead[];
-    /** The api's amounts for these lines (`F4-04`); `null` until an answer comes. */
+    /** The api's amounts for these lines; `null` until an answer comes. */
     readonly schedule: TrancheSchedulePreview | null;
   } | null;
 }
 
-/** The Payment terms page as both screens consume it (Law 11, `SCR-M01-20`). */
+/** The Payment terms page as both screens consume it. */
 export interface PaymentTermsPage {
   /** The list of templates as read; the cards and the standing are drawn from it once it came. */
   readonly read: Read<TrancheTemplateList>;
@@ -115,7 +115,7 @@ const ASKED_ONCE = { staleTime: Number.POSITIVE_INFINITY, networkMode: 'always' 
 const CONFLICT = 409;
 
 /**
- * `SCR-M01-20`'s reads, its editor and its five acts. A write's answer replaces the template in
+ * The payment terms page's reads, its editor and its five acts. A write's answer replaces the template in
  * the list at once, and the list is read again for what the answer does not carry — the saved line,
  * and the default that stepped down. `standard` is the default split in the reader's words
  * (`documentDefaults`), which names a new template's first tranche.

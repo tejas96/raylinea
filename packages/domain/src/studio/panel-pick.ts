@@ -5,7 +5,7 @@ import { type RowSun, sunWithRows } from './panel-sun';
 import type { PanelRow } from './panels';
 
 /**
- * Which panels come first (`T-M05-004`): whole tables, the sunniest, close together, on as few roofs
+ * Which panels come first: whole tables, the sunniest, close together, on as few roofs
  * as it takes. The order is worked out once for a layout, so one more panel is the next in it; the
  * others stay, but for the one a frame lends so that no panel stands alone (`firstPanels`).
  */

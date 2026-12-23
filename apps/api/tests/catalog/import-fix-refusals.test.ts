@@ -1,5 +1,5 @@
 /*
- * What the import's row fix refuses (`T-M01-030e` AC-8, AC-12; `T-M01-030g` AC-14), against REAL
+ * What the import's row fix refuses, against REAL
  * state: an answer to a row that asks none, a job a new mapping is matching again, a row a
  * completed run wrote, a role without the outright manage grant, and another company's job or a
  * row the sheet does not hold — each with nothing written.

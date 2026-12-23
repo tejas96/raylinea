@@ -23,7 +23,7 @@ import { roofSceneOf } from './roof-scene-build';
 import { roofsWorked } from './roof-worked';
 
 /**
- * One panel or a block of them where a person taps (`T-M05-004`, S32): as the rows beside it stand, else
+ * One panel or a block of them where a person taps: as the rows beside it stand, else
  * as the roof holds its panels, and in the free place nearest to the tap: one that keeps the winter gap to
  * each row — a person's own way where the rows stand closer — and to a thing that needs the sun, in line
  * with the rows beside it. It asks no map, so it still works where a layout could not be had.

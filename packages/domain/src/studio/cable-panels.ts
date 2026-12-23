@@ -13,7 +13,7 @@ import type { ModelPoint, RoofScene } from './roof-scene';
 import type { PanelAt } from './wiring-runs';
 
 /**
- * The cable under the panels (`T-M05-006`): from a panel's back along the frame to a leg, and down it to
+ * The cable under the panels: from a panel's back along the frame to a leg, and down it to
  * the roof. Panels that lie on the roof let it down where they are.
  */
 

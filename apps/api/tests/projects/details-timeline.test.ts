@@ -12,7 +12,7 @@ import {
 } from './support';
 
 /*
- * The installation day's facts on the timeline (`F5-68`, `M02-35`): each change is told as the fact
+ * The installation day's facts on the timeline: each change is told as the fact
  * it is — the start time, the days on site, what to expect, the crew's lead — never folded into
  * "install date" or "crew".
  */

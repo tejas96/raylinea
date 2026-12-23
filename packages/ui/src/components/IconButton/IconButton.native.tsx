@@ -21,7 +21,7 @@ interface VariantVisual {
 }
 
 const VARIANT: Record<IconButtonVariant, VariantVisual> = {
-  /* The opposite of what holds it (`F7-15`): the well on the page, white inside a tile; flat. */
+  /* The opposite of what holds it: the well on the page, white inside a tile; flat. */
   surface: {},
   dark: { background: colors['action-primary'] },
   /* Web ghost reads --control-edge so field mode can ring it; RN has no field-mode edge yet. */

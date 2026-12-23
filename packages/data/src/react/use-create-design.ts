@@ -27,8 +27,8 @@ export interface MakeDesign {
 /**
  * **Make a design on a lead** — the one way every door makes one: the lead's *Create design* and
  * *Copy as a variant*, and *With 3D design* in the start sheet. One submission keeps its moment, so
- * the same ask sent again carries the same retry key and finds the design the first send made
- * (`F4-07`). The design's own read is kept, and every list that shows it is read again: the lead's
+ * the same ask sent again carries the same retry key and finds the design the first send made.
+ * The design's own read is kept, and every list that shows it is read again: the lead's
  * designs, the lead's count, and the Proposals page.
  */
 export function useCreateDesign(onMade: (designId: string) => void): Action<MakeDesign, unknown> {

@@ -6,7 +6,7 @@ import { useTrancheTemplates } from '../../src/react/use-tranche-templates';
 import { providedTerms, refusal, STANDARD_SPLIT, termsOrigin } from './tranche-templates-origin';
 
 /**
- * Proposal defaults' Payment part (`T-M01-030`), through the real client: the default plan edited
+ * Proposal defaults' Payment part, through the real client: the default plan edited
  * with step 7's rows, held until the page's one *Save*, which writes the plan where it lives — the
  * company's tranche template. A failed save keeps every change and says so.
  */

@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react';
 import { DoneButton, WiringCard, type WiringFacts } from './StudioWiringCard';
 import { WiringRow } from './StudioWiringParts';
 
-/** The inverters of a big site, by the board they end at (`T-M05-006`, `E52` `E53`). */
+/** The inverters of a big site, by the board they end at. */
 
 const Opens = () => <ShellGlyph name="chevron-right" size="sm" tone="current" />;
 

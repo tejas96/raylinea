@@ -3,7 +3,7 @@ import { type RoofName, roofNameOf } from './roof-names';
 import { type ObjectKind, objectKindOf } from './site-objects';
 
 /**
- * The Objects list by kind (`T-M05-003`, owner pick 2026-12-07, sample A): one row a kind with how
+ * The Objects list by kind (owner pick 2026-12-07, sample A): one row a kind with how
  * many and where, opening to its things, each named by its kind and its number. A search shows only
  * past `OBJECTS_SEARCH_FROM` things: a short list is read at a glance.
  */

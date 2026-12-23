@@ -1,8 +1,8 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
- * The words of a roles save that takes presets away (`SCR-M01-13` m-confirm, m-after) — authored
+ * The words of a roles save that takes presets away — authored
  * once for both platforms (Law 11). The confirm names every preset leaving and, in the grant line's
- * own clauses, what the person can no longer do (`T-M01-013` Decision 2A); the toast after it holds
+ * own clauses, what the person can no longer do; the toast after it holds
  * the undo, and its line the way back once the toast has gone (brief decision 5).
  */
 
@@ -108,7 +108,7 @@ export function rolesRemovedToast(
 /**
  * The toast an undo that did not land raises: the save's own refusal words (`m-error`), save that a
  * failed undo points at the row, not at a Save the closed editor no longer shows. When no one can
- * say whether it landed (F8-36) the words have no title, so their line leads alone.
+ * say whether it landed the words have no title, so their line leads alone.
  */
 export function rolesUndoFailedToast(
   translate: Translator['t'],

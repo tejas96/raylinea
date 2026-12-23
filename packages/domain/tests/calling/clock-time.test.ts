@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { clockTime, clockTimeHhmm, clockTimeOfMinutes } from '../../src/calling/clock-time';
 
-describe('clockTime — the one door into a policy time of day (F1-36, F1-62)', () => {
+describe('clockTime — the one door into a policy time of day', () => {
   it.each([
     ['00:00', 0],
     ['09:00', 540],
@@ -30,7 +30,7 @@ describe('clockTimeHhmm — back to the spelling formatTime renders', () => {
   });
 });
 
-describe("clockTimeOfMinutes — the stored form's door (T-FCORE-017)", () => {
+describe("clockTimeOfMinutes — the stored form's door", () => {
   it.each([0, 540, 1439])('accepts %i minutes past midnight', (minutes) => {
     expect(clockTimeOfMinutes(minutes)).toBe(minutes);
   });

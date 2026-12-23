@@ -241,7 +241,7 @@ export function TrailAsDrawn({ narrow = false }: { narrow?: boolean }) {
   );
 }
 
-/** A projection's label: the word and each stated assumption, beside the tier (`T-FPLAT-074`). */
+/** A projection's label: the word and each stated assumption, beside the tier. */
 export function ProjectionAsDrawn({ reader = 'en' }: { reader?: Reader }) {
   return (
     <Frame act="" reader={reader}>
@@ -250,7 +250,7 @@ export function ProjectionAsDrawn({ reader = 'en' }: { reader?: Reader }) {
   );
 }
 
-/** A tenant's colour scope with one tinted tile in it, for the dark scheme's check (`T-F5-001`). */
+/** A tenant's colour scope with one tinted tile in it, for the dark scheme's check. */
 export function TenantTintAsDrawn({ brand }: { brand: string }) {
   return (
     <CustomerSurface brandColor={brand}>

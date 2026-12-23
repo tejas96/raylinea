@@ -31,7 +31,7 @@ const addressed = ({ link, tokenId }: AddressedLink): LinkWithAddress => ({
 
 const noSuchLink = () => new NotFoundException('No such link.');
 
-/** A link act the deal's state refuses (`F5-20`, `F5-76`), as the routes declare it. */
+/** A link act the deal's state refuses, as the routes declare it. */
 function refusedLinkAct(refusal: 'not_shared' | 'already_revoked'): ContractException {
   return new ContractException(
     LINK_ACT_REFUSED,
@@ -52,7 +52,7 @@ function rowOf<Row>(outcome: LinkOutcome<Row>): Row {
 }
 
 /**
- * The deal's links as the company works them (`SCR-M06-20`, `F5-30`): who each is for and who
+ * The deal's links as the company works them: who each is for and who
  * opened it, a named link for another person, a new address, the kill switch. The customer's page
  * shows none of it.
  */

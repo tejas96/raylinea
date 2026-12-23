@@ -21,7 +21,7 @@ import {
 } from '../../src/studio/site-objects';
 
 /**
- * The kind list and the stored thing (`T-M05-003`, PR 1): a kind this studio does not know reads
+ * The kind list and the stored thing (PR 1): a kind this studio does not know reads
  * as a plain box; a switch a person turned off is kept for the Result step.
  */
 const tank = (over: Partial<SiteObject> = {}): SiteObject => ({

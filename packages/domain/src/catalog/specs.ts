@@ -23,8 +23,8 @@ import type { CatalogSpec, PanelSpec, SpecPath } from './spec-shapes';
 import { type ComponentKind, PANEL_TECHNOLOGIES } from './vocabulary';
 
 /**
- * The gates that refuse a physically impossible spec at the write, so it never reaches a picker
- * (MS4-13, MS4-23). Ported from the POC's `panels.ts`, `inverters.ts`, `batteries.ts` and
+ * The gates that refuse a physically impossible spec at the write, so it never reaches a picker.
+ * Ported from the POC's `panels.ts`, `inverters.ts`, `batteries.ts` and
  * `catalog.test.ts`. The shapes themselves are `spec-shapes.ts`'s.
  */
 
@@ -189,7 +189,7 @@ const OPTIMISER_ENVELOPE = z.object({
 /**
  * Every kind's envelope as one schema, discriminated by `kind`, so a form, a route and a stored read
  * refuse the same spec. A failed field-order gate carries no message: it carries the field it is
- * compared with, and `i18n` words it. Exported for the create body's contract (`T-M01-027`); it
+ * compared with, and `i18n` words it. Exported for the create body's contract; it
  * parses specs and computes no figure, which `tests/money/device-entry.test.ts` records.
  */
 export const catalogSpecSchema: z.ZodType<CatalogSpec, z.ZodTypeDef, unknown> = z
@@ -211,7 +211,7 @@ export const catalogSpecSchema: z.ZodType<CatalogSpec, z.ZodTypeDef, unknown> = 
   });
 
 /**
- * One field of a kind's envelope as a reader of loose text sees it (`M01-41`'s import): its dotted
+ * One field of a kind's envelope as a reader of loose text sees it: its dotted
  * path, whether the envelope requires it, and the values it takes when it is a closed set. DERIVED
  * from the envelopes above, so a field added to one is importable the day it lands.
  */
@@ -278,7 +278,7 @@ const isGroup = (value: unknown): value is Readonly<Record<string, unknown>> =>
 /**
  * A spec sent again over the stored one: a fact it does not name keeps its stored value, inside a
  * group too. An app drops each fact it does not know as it reads, so an older one that sends an item
- * back would otherwise wipe the newer facts (`T-M05-006`). Refused where the two together break a gate.
+ * back would otherwise wipe the newer facts. Refused where the two together break a gate.
  */
 export function specKeeping(stored: CatalogSpec, sent: CatalogSpec): SpecParse {
   const both: Record<string, unknown> = { ...stored, ...sent };

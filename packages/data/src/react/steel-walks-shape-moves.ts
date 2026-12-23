@@ -30,7 +30,7 @@ const moved = (document: StudioDocument, id: WalkId, index: number, to: GroundPo
   alone(document, id, (now) => walkPointMoved(now, id, index, to));
 
 /**
- * A walkway's path by hand, and the line at the top (`T-M05-005`): a point pressed, pulled and let go
+ * A walkway's path by hand, and the line at the top: a point pressed, pulled and let go
  * (one Undo), or put back; a corner added; a split with its piece; the walkway taken away with its
  * lifeline; *Add a rail* and × on the line, for every walkway it names. A lifeline moves with every
  * change of the path.

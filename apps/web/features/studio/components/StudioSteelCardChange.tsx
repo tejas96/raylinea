@@ -16,7 +16,7 @@ import type { TileLead } from './StudioSteelTile';
 type Change = NonNullable<SteelCardView['change']>;
 
 /**
- * The card over steel that stands (`T-M05-005`, `M18`): *As now* the first tile and picked as it opens,
+ * The card over steel that stands: *As now* the first tile and picked as it opens,
  * *Fewer legs* beside it, the legs apart at most the new steel takes, and a yes that names the legs
  * before and after, or waits while nothing would change. Nothing is saved before the yes.
  */

@@ -14,8 +14,8 @@ import { expectNoSidewaysScroll } from '../support/layout';
 import { freshMobile } from '../support/phone';
 
 /**
- * The language step a new owner meets once, straight after the company is made (`SCR-M01-03`,
- * `F3-03`). It has no address of its own: the inside group's gate draws it where the shell would
+ * The language step a new owner meets once, straight after the company is made.
+ * It has no address of its own: the inside group's gate draws it where the shell would
  * be, so this file is named for the screen and holds no look — the step's measures are
  * `components/SetupLanguage.spec.tsx`'s.
  */
@@ -90,7 +90,7 @@ test.describe('a hi-IN browser', () => {
 });
 
 /*
- * A device outside the set is told so (`SCR-M01-03` decision 10). The app's root hands the
+ * A device outside the set is told so. The app's root hands the
  * provider the device's own answer; handing it English in its place would draw the first frame.
  */
 test.describe('a ta-IN browser', () => {
@@ -161,7 +161,7 @@ test('a save that fails says so with two ways on, and Try again opens the next s
 });
 
 /*
- * `Continue` sends the language before it records the step (`SCR-M01-03` decision 14): a step
+ * `Continue` sends the language before it records the step: a step
  * recorded over a language that was never stored would open the next sign-in in the old one.
  */
 test('a language that does not save keeps the step open: the banner shows and the step is not recorded', async ({

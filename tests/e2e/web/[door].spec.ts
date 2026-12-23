@@ -120,7 +120,7 @@ test('a door the person is not offered, or no door at all, is not found', async 
   }
 });
 
-/* `F8-36`: offline, the shell shows the one no-connection screen instead of a page that waits forever. */
+/* Offline, the shell shows the one no-connection screen instead of a page that waits forever. */
 test('offline, a door shows the no-connection screen, and comes back with the connection', async ({
   page,
   context,
@@ -140,7 +140,7 @@ test('offline, a door shows the no-connection screen, and comes back with the co
 });
 
 /*
- * `M01-61`: signing in returns a person to the link they opened while signed out. The owner below
+ * Signing in returns a person to the link they opened while signed out. The owner below
  * has a company and no session — the cookies are gone, as in a browser that never signed in.
  */
 type Mobile = ReturnType<typeof freshMobile>;

@@ -17,7 +17,7 @@ import type { UsagePageProps, UsagePageView } from './UsagePage.types';
 import { type UsageOpeners, UsagePlansRow, UsageRegion } from './UsageRegion.native';
 
 /**
- * The usage screen's body on the phone (`SCR-M12-04`, the 375 frames): the cycle line and its one
+ * The usage screen's body on the phone (the 375 frames): the cycle line and its one
  * chip, `Nothing used yet` or `Needs you`, the two cards, whose screen it is, and the way to a
  * bigger plan; a meter's events rise as a sheet. The phone has one column whatever `layout` says.
  * The shell draws the bar, its way back and the billing strip.

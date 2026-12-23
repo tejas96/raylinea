@@ -3,7 +3,7 @@ import type { HandRound, HandSegment } from './panel-work-hand';
 import type { RowSideKey } from './row-hand';
 
 /**
- * How far each side of a row in hand stands from what is next to it (`T-M05-004`, S25): the roof's
+ * How far each side of a row in hand stands from what is next to it: the roof's
  * edge, another row, a thing. A person reads the four as the row moves, and types one to set it.
  */
 

@@ -1,7 +1,7 @@
 /**
  * The `RichText` editor's own words (`packages/ui`'s `RichTextWords`): its toolbar's names, the
  * logo toggle, the template picker, the link field and the character count — authored once for
- * every screen that edits rich text, in three languages (`F3-07`).
+ * every screen that edits rich text, in three languages.
  */
 import type { Translator } from '../runtime';
 

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { sceneLightViewOf, sunSkyDayOf, sunSkyNowOf } from '../../src/react/sun-sky-view';
 
 /**
- * The sun's scene as the 3D draws it (`T-M05-002`, S2.2): every point a step toward the sun; the
+ * The sun's scene as the 3D draws it (S2.2): every point a step toward the sun; the
  * day picked solid with its hours, the other days as ghosts; LiDAR stays dark (R11).
  */
 const SANGLI = { latitude: 16.85, longitude: 74.58 };

@@ -46,7 +46,7 @@ function ShelfNote({ picker, words }: PickerFacts) {
 }
 
 /**
- * The shelf (`T-M05-004`, S19): the panels in one row that scrolls sideways, read a page at a time as
+ * The shelf: the panels in one row that scrolls sideways, read a page at a time as
  * a person nears its end. The arrows walk it and pick, as a group of radios does.
  */
 export function StudioPanelShelf(facts: PickerFacts) {

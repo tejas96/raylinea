@@ -23,11 +23,11 @@ import type { ProposalDraft } from './use-proposal-draft';
 export interface BuilderStepFact {
   readonly step: ProposalStep;
   readonly standing: StepStanding;
-  /** Quick mode hides it: the list still offers it, quietly (`M06-18`). */
+  /** Quick mode hides it: the list still offers it, quietly. */
   readonly quiet: boolean;
 }
 
-/** What the draft's last commit came to, as the frame says it once (`T-M06-023`). */
+/** What the draft's last commit came to, as the frame says it once. */
 export type BuilderSaveState =
   | { readonly kind: 'saved' }
   | { readonly kind: 'saving' }
@@ -35,7 +35,7 @@ export type BuilderSaveState =
   | { readonly kind: 'offline' }
   | { readonly kind: 'conflict' };
 
-/** The frame around every step (`M06-21`, `M06-24`, `T-M06-002`). */
+/** The frame around every step. */
 export interface BuilderFrame {
   /** Every step, the ones Quick mode hides included. */
   readonly allSteps: readonly BuilderStepFact[];
@@ -46,7 +46,7 @@ export interface BuilderFrame {
   readonly save: BuilderSaveState | null;
   /** The payable as the server last worked it out; `null` while no price is typed. */
   readonly payableText: string | null;
-  /** A commit is out: the figures on screen are about to move, so none reads as current (`F8-12`). */
+  /** A commit is out: the figures on screen are about to move, so none reads as current. */
   readonly recomputing: boolean;
   /** How many things stop Generate. */
   readonly toFix: number;

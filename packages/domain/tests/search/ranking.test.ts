@@ -11,7 +11,7 @@ const PRIYA: SearchCandidate = {
   city: 'Nashik',
 };
 
-describe('searchMatchOf — plain ranking (F6-25)', () => {
+describe('searchMatchOf — plain ranking', () => {
   it.each([
     ['98450 27746', 'exact_phone'],
     ['+91 98000 00001', 'exact_phone'],

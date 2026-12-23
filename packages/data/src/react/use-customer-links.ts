@@ -11,7 +11,7 @@ import { type ProposalActFailure, proposalActFailureOf } from './proposal-cache'
 import { recordReadOf } from './read';
 import { useTenantId } from './use-tenant-id';
 
-/** A link's address, the one moment it is on the device: copied, then let go (`F5-75`). */
+/** A link's address, the one moment it is on the device: copied, then let go. */
 export interface LinkAddress {
   readonly linkId: string;
   readonly url: string;
@@ -24,10 +24,10 @@ export interface MintAsk {
 }
 
 /**
- * The Deal Link Manager's data (`SCR-M06-20`, `F5-26`, `F5-27`, `F5-30`): the deal's named links,
+ * The Deal Link Manager's data: the deal's named links,
  * who opened which and when; a new link named for another person; and each live link's three acts
  * — copy its address, give it a new one, turn it off. Turning one off stops it at once and there is
- * no undo (`F5-76`). An address is never in the list: it is answered once, by the act that asks.
+ * no undo. An address is never in the list: it is answered once, by the act that asks.
  */
 export interface CustomerLinksRead {
   readonly read: Exclude<Read<CustomerLinks>, { readonly kind: 'empty' }>;
@@ -44,7 +44,7 @@ export interface CustomerLinksRead {
   acting(linkId: string): boolean;
   /** The address the last mint, copy or re-mint answered — for the clipboard; cleared once used. */
   readonly address: LinkAddress | null;
-  /** `refused` carries `not_shared` before the first share (`F5-20`), or `already_revoked`. */
+  /** `refused` carries `not_shared` before the first share, or `already_revoked`. */
   readonly failure: ProposalActFailure | null;
   clear(): void;
 }

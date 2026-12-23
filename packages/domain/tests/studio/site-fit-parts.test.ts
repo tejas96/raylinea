@@ -3,7 +3,7 @@ import { mainGroupOf, roofFitOf } from '../../src/studio/site-roof-fit';
 import { boxOf, gridOf, inBox } from './site-support';
 
 /**
- * An outline drawn over parts at different heights (`T-M05-002`, part g): a tower and its annex,
+ * An outline drawn over parts at different heights: a tower and its annex,
  * a roof under trees. The map is read on its main part alone, never as one plane over all of it —
  * that reads a tower and its annex as a 40° slope.
  */

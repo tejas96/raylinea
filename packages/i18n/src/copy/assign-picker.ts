@@ -1,5 +1,5 @@
 /**
- * The assign picker's words (`packages/ui`'s `AssignPickerWords`, `M02-28`, `M02-29`): what is being
+ * The assign picker's words (`packages/ui`'s `AssignPickerWords`): what is being
  * given, each person's load, and the people read's own states — and, on Lead Detail, the line an
  * assign draws while it is out and why one came back undone (`LeadAssignPickerWords`).
  */
@@ -32,7 +32,7 @@ const PICKER = {
 
 /**
  * What is being given: one lead — by its name, `null` while it has none — or a selection of
- * `count` leads from the inbox (`M02-29`).
+ * `count` leads from the inbox.
  */
 export type AssignPickerSubject = { readonly name: string | null } | { readonly count: number };
 
@@ -63,7 +63,7 @@ export function assignPickerWords(t: Translator['t'], subject: AssignPickerSubje
 
 /**
  * The line an assign draws while it is out, and the sentence it comes back with when someone
- * assigned the lead first (`M02-67`) — for the caller's `PendingAction` line, in the picker's row
+ * assigned the lead first — for the caller's `PendingAction` line, in the picker's row
  * or on the lead's card.
  */
 export function assignPendingWords(t: Translator['t']) {

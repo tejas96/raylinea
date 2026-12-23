@@ -15,10 +15,10 @@ import { derivationWords } from './derivation';
 import { SHELL } from './shell';
 
 /**
- * The shell's billing strip, its trial chip and the denial (`SCR-SHELL-06`). Every pause line names
- * what paused, until when and the act that ends it (`M12-31`): what paused and what still works are
+ * The shell's billing strip, its trial chip and the denial. Every pause line names
+ * what paused, until when and the act that ends it: what paused and what still works are
  * the soft-block matrix's (`pauseNoticeOf`) or the cap's own, never a generic "account limited". A
- * figure inside a label is `FIGURE_SLOT`, placed in mono where the translation put it (`F7-09`).
+ * figure inside a label is `FIGURE_SLOT`, placed in mono where the translation put it.
  */
 
 type T = Translator['t'];

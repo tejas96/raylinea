@@ -1,8 +1,8 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
- * The words of Profile & preferences' *Edit name* editor (`SCR-M01-11`), for the frame domain's
+ * The words of Profile & preferences' *Edit name* editor, for the frame domain's
  * first-run flow decides. It takes First-Run Profile's field and photo words as they stand; only
- * its act, its refusal and a failed removal (owner ruling 4 at `T-M01-011c`) are its own. A failed
+ * its act, its refusal and a failed removal are its own. A failed
  * upload reads the 1536 line at both widths: the phone's First-Run line points at this page.
  */
 

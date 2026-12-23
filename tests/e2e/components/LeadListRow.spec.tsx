@@ -5,7 +5,7 @@ import { expectNothingClipped } from '../support/layout';
 import { NamedLeadCard } from './LeadListRow.story';
 
 /**
- * A lead's card (`SCR-M02-03`) holds every field the desktop's table does — the number under the
+ * A lead's card holds every field the desktop's table does — the number under the
  * name, when it was last touched and who owns it — so the phone and a narrow web column lose
  * nothing the table shows.
  */

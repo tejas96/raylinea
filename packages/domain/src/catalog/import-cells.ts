@@ -18,7 +18,7 @@ import { parseCatalogSpec, SPEC_FIELDS, type SpecField } from './specs';
 import type { ComponentKind, PanelTechnology } from './vocabulary';
 
 /**
- * How the import reads one cell of a supplier's spreadsheet (`M01-41`): loose text in, a typed
+ * How the import reads one cell of a supplier's spreadsheet: loose text in, a typed
  * value or a refusal out. Nothing here guesses past what the text says — a cell it cannot read is
  * a row that needs attention, never a value made up.
  */
@@ -60,7 +60,7 @@ const PRICE_WHOLE_DIGITS = 11;
 const GROUPED_WHOLE = /^(?:\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})*,\d{3}|\d+)$/;
 
 /**
- * The tenant's one currency as its market pack writes it (`F1-07`): the price cells are judged
+ * The tenant's one currency as its market pack writes it: the price cells are judged
  * against this and no other.
  */
 export type ImportCurrency = Pick<

@@ -6,7 +6,7 @@ import {
   versionInForceRefusal,
 } from '../../src/projects/version-in-force';
 
-describe('mayPutVersionInForce — the lead’s owner or the project’s manager alone (T-M06-025)', () => {
+describe('mayPutVersionInForce — the lead’s owner or the project’s manager alone', () => {
   const parties = { managerId: 'manager', leadOwnerId: 'owner' };
   it.each([
     ['the project’s manager', 'manager', parties, true],
@@ -23,7 +23,7 @@ describe('mayPutVersionInForce — the lead’s owner or the project’s manager
   });
 });
 
-describe('versionInForceRefusal — only a newer version that exists (M08-50)', () => {
+describe('versionInForceRefusal — only a newer version that exists', () => {
   it.each([
     ['the next version over the one in force', 1, 2, 2, null],
     ['a later one, skipping one', 1, 3, 3, null],
@@ -38,7 +38,7 @@ describe('versionInForceRefusal — only a newer version that exists (M08-50)', 
   });
 });
 
-describe('typicalWaitDays — the pack’s own length, or none (M08-26, F5-66)', () => {
+describe('typicalWaitDays — the pack’s own length, or none', () => {
   it('a utility approval takes the longer end of the pack’s range, in days', () => {
     expect(typicalWaitDays(IN_UTILITIES, 'utility_approval')).toBe(42);
   });

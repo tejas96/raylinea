@@ -16,7 +16,7 @@ import type { PanelsCommit } from './panels-commit';
 import type { PanelPicker, PanelsMoves } from './panels-screen-view';
 import type { PanelCatalog } from './use-panel-catalog';
 
-/** What a person does on the panel picker (`T-M05-004`): nothing changes until *Use this panel*. */
+/** What a person does on the panel picker: nothing changes until *Use this panel*. */
 export function pickerMoves(context: {
   readonly state: PanelsStepState;
   readonly dispatch: (event: PanelsStepEvent) => void;

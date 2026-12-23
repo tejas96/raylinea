@@ -35,7 +35,7 @@ const ON_UPPER = snapTargetsOf([UPPER]);
 const WALL_LINE = { kind: 'wall_line', owner: { kind: 'roof', roof: 0 } } as const;
 const doc = (roofs: Roof[]): StudioDocument => ({ roofs }) as unknown as StudioDocument;
 
-describe('the magnet knows every roof: wall lines past their ends (T-M05-002, part e)', () => {
+describe('the magnet knows every roof: wall lines past their ends', () => {
   // The lower terrace, drawn from the upper's east wall: (8, 4) → (15, 4), then down to its south wall line.
   const LOWER = [p(8, 4), p(15, 4)];
 

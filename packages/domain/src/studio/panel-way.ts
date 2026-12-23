@@ -6,7 +6,7 @@ import { besidePanel, besideServed, floorFor, servedOn, startsOf } from './panel
 import { panelOn, panelsOnWay, type WayGrid, walkedFrom, widestOf } from './panel-way-grid';
 
 /**
- * Can a person walk to every panel (`T-M05-004`)? One joined way leads from where people come up —
+ * Can a person walk to every panel? One joined way leads from where people come up —
  * the stairs, a roof hatch, the place a person set — between the rows to each panel, and to each tank
  * and AC unit. An edge with no wall that stops a fall is never a way.
  *

@@ -8,7 +8,7 @@ import { pointInside } from '../../src/studio/roof-shape';
 import { box, designOf, FACTS, kindOf, p, roofOf, SHED, TERRACE } from './roof-meet-support';
 
 /**
- * A sloped roof's walls rise until they meet the roof (`T-M05-002`): along the line they stand on,
+ * A sloped roof's walls rise until they meet the roof: along the line they stand on,
  * inside the overhang, nothing is left open between the walls' top and the faces over them — no
  * slot under a gable end, a mansard's steep lower slope or an eave. A wall that closed the end at
  * the drip edge instead, an overhang out from the walls, left the inside of the building in view.

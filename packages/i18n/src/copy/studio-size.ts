@@ -5,7 +5,7 @@ import type { RoofWordsShown } from './studio-roof';
 
 type T = Translator['t'];
 
-/** Type the size's words (`T-M05-002`, part c): the card that makes a roof from two numbers. */
+/** Type the size's words: the card that makes a roof from two numbers. */
 const SIZE = {
   typeSize: /*i18n*/ { id: 'Type the size' },
   sizeTitle: /*i18n*/ { id: 'Roof size' },

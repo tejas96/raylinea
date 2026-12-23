@@ -144,10 +144,10 @@ export interface CompanyProfileWords {
 export type { CompanyProfileField, CompanyProfileValues };
 
 /**
- * The company profile (`SCR-M01-05`; `M01-24`, `M01-31`): five flat parts with where each stands,
+ * The company profile: five flat parts with where each stands,
  * one open at a time, and one act that is live with nothing filled in. In setup it fills the door's
  * frame; in settings it sits inside the app's shell, its parts drawn at the functional density
- * (`F7-17`) and its act after the list. From the door's breakpoint the web half sets a decorative
+ * and its act after the list. From the door's breakpoint the web half sets a decorative
  * letterhead beside the list. The component holds no draft and saves nothing: every keystroke is
  * reported by its field, so a field can also be emptied, and the screen that holds the values
  * decides what a save writes.

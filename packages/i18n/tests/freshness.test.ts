@@ -12,7 +12,7 @@ import { freshnessLabel } from '../src/copy/freshness';
 import { createTranslator } from '../src/runtime';
 
 /**
- * `F8-18` — a figure that is not current says so beside its tier, and a stale one says what moved.
+ * A figure that is not current says so beside its tier, and a stale one says what moved.
  * Every state is built by `freshnessOf`, the one minter, never cast.
  */
 const PINS = {

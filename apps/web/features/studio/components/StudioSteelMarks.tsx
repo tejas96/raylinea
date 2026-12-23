@@ -34,7 +34,7 @@ import { type MarkMeasure, markMeasureOf, sizeSayOf } from './steel-marks-say';
 import { type SizesHeld, steelTapped } from './steel-marks-tap';
 
 /**
- * The sizes on the steel (`T-M05-005`, `M03`–`M06`, `E19`): marks over the 3D, placed on the screen
+ * The sizes on the steel: marks over the 3D, placed on the screen
  * by the studio's one rule, never on each other, on a button or off the screen. While the view moves
  * they keep their place on the steel and none is added; once it stops they settle again, with a fade
  * (none with less motion). A tap on one opens its number or picks its part. A tap on the steel itself

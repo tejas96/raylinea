@@ -28,11 +28,11 @@ import {
 } from './support';
 
 /**
- * A release is a labelled, append-only publish of the tenant's catalog changes (`M01-43`, AC-9),
+ * A release is a labelled, append-only publish of the tenant's catalog changes,
  * against REAL state: one line per changed own SKU or override with its before and after; a used
  * label, a publish with nothing changed and a reused retry key are refused with nothing written;
  * a change made and reverted between releases says nothing; a rate dated ahead is named by the
- * first publish on or after its day (c1); each publish records one audit entry (AC-10).
+ * first publish on or after its day (c1); each publish records one audit entry.
  */
 
 const DAY_MS = 86_400_000;

@@ -5,7 +5,7 @@ import type { DataTableColumn } from '../DataTable/DataTable.types';
 import type { LeadImportProps, LeadImportRow } from './LeadImport.types';
 
 /**
- * The rows' table, for both halves (`SCR-M02-05`): one row a sheet row, its cells by the field each
+ * The rows' table, for both halves: one row a sheet row, its cells by the field each
  * fills, as the file wrote them; a blank cell is a named gap. The preview's columns are the lead's
  * fields and what happens; the report's are the file's own headers and why.
  */

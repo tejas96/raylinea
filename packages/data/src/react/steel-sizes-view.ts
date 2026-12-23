@@ -3,7 +3,7 @@ import type { LegEnd, SteelBarKind, SteelPick, SteelRowNumber, SteelSize } from 
 export type { SteelPartName } from '@raylinea/domain';
 
 /**
- * The sizes on the steel (`T-M05-005`), as the step hands them to the page: each size a person may
+ * The sizes on the steel, as the step hands them to the page: each size a person may
  * read off the steel, at its world points, in the order a person looks at them, and what a tap on it
  * opens. The page places them on its screen (`steelSizesLaid`) and writes each in the reader's words.
  */
@@ -116,7 +116,7 @@ export interface SteelNumberView {
 /** A length of a sheet, as `StudioSteelNumber` takes it. */
 export type SteelLengthView = Pick<SteelNumberView, 'metres' | 'hand' | 'min' | 'max'>;
 
-/** The acts of the sizes on the steel and of a picked part (`T-M05-005`). */
+/** The acts of the sizes on the steel and of a picked part. */
 export interface SteelSizesMoves {
   /** A part picked on the steel; `null` lets the picked one go. */
   readonly pickPart: (pick: SteelPick | null) => void;

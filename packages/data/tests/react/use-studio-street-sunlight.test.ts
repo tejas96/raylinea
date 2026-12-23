@@ -10,7 +10,7 @@ import { stored } from './studio-document-origin';
 import { origin, SANGLI } from './studio-origin';
 
 /**
- * Sunlight on the whole street (`T-M05-002`, S2.6, H8): with Sunlight on in LiDAR the street's
+ * Sunlight on the whole street (S2.6, H8): with Sunlight on in LiDAR the street's
  * metres fill in band by band from the one shade model, so a roof's metre on the street reads as
  * the roof's own; a small device works the roofs alone and says so.
  */

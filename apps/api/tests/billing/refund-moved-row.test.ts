@@ -8,7 +8,7 @@ import { skipWithoutDatabase } from '../support/fixture';
 import { ConversionHarness, type PaidOwner } from './conversion-harness';
 
 /**
- * The refund's database half when the row moved after the gateway paid (`M12-47`): the plan still
+ * The refund's database half when the row moved after the gateway paid: the plan still
  * ends and the note is still issued, unless the row is dead.
  */
 
@@ -17,7 +17,7 @@ const skip = skipWithoutDatabase(
   'A refund paid at the gateway on a row that moved is UNPROVEN in this run.',
 );
 
-describe.skipIf(skip)('a refund recorded on a row that moved meanwhile (M12-47)', () => {
+describe.skipIf(skip)('a refund recorded on a row that moved meanwhile', () => {
   let harness: ConversionHarness;
 
   beforeAll(async () => {

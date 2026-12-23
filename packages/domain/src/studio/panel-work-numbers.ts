@@ -20,7 +20,7 @@ import { panelsOf } from './panels-edit';
 import type { RowNumber, RowNumberShown, RowShade, RowStop } from './row-hand';
 
 /**
- * A row's numbers (`T-M05-004`, S33): its tilt, how high its low edge stands, the gap to the next row
+ * A row's numbers: its tilt, how high its low edge stands, the gap to the next row
  * and the gap between its panels. Each goes as far as the rows still fit, for one row or for every row
  * that stands as it does.
  */

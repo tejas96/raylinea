@@ -17,7 +17,7 @@ function revisedAt(key: keyof PackEnvelope['pack'], change: object): PackEnvelop
 
 const design: PackPin = { version: IN_PACK.version, keysRead: ['formats', 'tax'] };
 
-describe('stalePinnedKeys — staleness is per key read (F8-13, F8-14, F1-11)', () => {
+describe('stalePinnedKeys — staleness is per key read', () => {
   it('keeps a design fresh across a revision that only repriced the book', () => {
     const repriced = revisedAt('priceBook', { priceProtectionMonths: 36 });
     expect(stalePinnedKeys(design, REVISION_1, repriced)).toEqual([]);
@@ -28,7 +28,7 @@ describe('stalePinnedKeys — staleness is per key read (F8-13, F8-14, F1-11)', 
     expect(stalePinnedKeys(design, REVISION_1, retaxed)).toEqual(['tax']);
   });
 
-  it('reports in PRD order however the pin listed its keys', () => {
+  it('reports in key order however the pin listed its keys', () => {
     const both: PackEnvelope = {
       ...revisedAt('tax', { recordRetentionYears: 8 }),
       pack: {

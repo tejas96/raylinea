@@ -7,7 +7,7 @@ import {
 
 /*
  * The owner dashboard's periods as the database reads them: the domain's company-clock instants
- * (`F1-10`) as the `Date`s a timestamp comparison takes. The rules themselves are the domain's.
+ * as the `Date`s a timestamp comparison takes. The rules themselves are the domain's.
  */
 export {
   firstDayOf,

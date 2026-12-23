@@ -20,7 +20,7 @@ export interface SetupInvite extends Invite {
   skip(): Promise<void>;
   /**
    * *Open Team*: leaves setup for good — the step, and *You're ready* after it, both skipped — so
-   * Team opens inside the app (owner ruling D2 on `T-M01-006`). Both answers land before the progress
+   * Team opens inside the app (owner ruling D2). Both answers land before the progress
    * is replaced, so *You're ready* does not show on the way — unless a skip was already out, which
    * lands first; one that could not be recorded is put off for the session.
    */
@@ -28,7 +28,7 @@ export interface SetupInvite extends Invite {
 }
 
 /**
- * `SCR-M01-07`'s way on (`M01-12`): a sent invite records the step completed, a skip records it
+ * The way on: a sent invite records the step completed, a skip records it
  * skipped, and the progress each answers replaces the one `useLanding` holds, which is what moves
  * the person on. One way out is recorded, never two: a later write replaces an earlier one, so a
  * skip pressed while a sent invite is being recorded would store the invite as skipped. When the

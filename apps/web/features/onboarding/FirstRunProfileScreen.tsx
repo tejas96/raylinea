@@ -9,8 +9,8 @@ import { openImagePicker, useImageFile } from '../../lib/use-image-file';
 import { HOME_ROUTE, WELCOME_ROLE_ROUTE } from '../auth';
 
 /**
- * First-Run Profile on the web (`SCR-M01-09`, `M01-14`): the step after a join, owed only for this
- * visit (ruling 17); once saved, the role card follows (`SCR-M01-10`). Anyone it is not owed to —
+ * First-Run Profile on the web: the step after a join, owed only for this
+ * visit (ruling 17); once saved, the role card follows. Anyone it is not owed to —
  * a reload, a typed address, someone signed out — goes home, whose gate sends a signed-out visitor
  * to the door. The flow is `useFirstRunProfile`'s and
  * every word `firstRunProfileWords`'; this screen holds the file chooser and the navigation.

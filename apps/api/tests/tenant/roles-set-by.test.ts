@@ -20,7 +20,7 @@ import {
 } from '../support/fixture';
 
 /**
- * Who last set a person's roles (`SCR-M01-10` ruling 15), against REAL state: the join writes the
+ * Who last set a person's roles, against REAL state: the join writes the
  * inviter in the same transaction as the roles, a role change writes the person who made it, the
  * founder has none, and migration 0028's backfill reads the same answer out of the audit log.
  */

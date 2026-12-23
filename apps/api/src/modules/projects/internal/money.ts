@@ -10,8 +10,8 @@ import { minorUnitsToDecimal, projectMoneyOf, trancheStandingOf } from '@rayline
 import type { PartFacts } from '../projects.money.repository';
 
 /*
- * A project's money worked out from its facts (`M11-10`, `M11-43`), on the server alone
- * (`F4-04`): each part's standing, and the one set of figures every surface shows.
+ * A project's money worked out from its facts, on the server alone:
+ * each part's standing, and the one set of figures every surface shows.
  */
 
 export interface MoneyFormat {
@@ -25,7 +25,7 @@ export function moneyFormatOf(formats: FormatPack, timeZone: string): MoneyForma
   return { currency: formats.currency, digits: formats.minorUnitDigits, timeZone };
 }
 
-/** A part is due and owes money — the money reason a project asks of a person (`M11-53`). */
+/** A part is due and owes money — the money reason a project asks of a person. */
 export function isMoneyDue(glance: ProjectMoneyGlance | null | undefined): boolean {
   return (glance?.duePart ?? null) !== null;
 }

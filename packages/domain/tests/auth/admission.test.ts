@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { admit, refreshVerdict } from '../../src/auth/admission';
 
-describe('admit — a token is compared, never trusted for its remaining life (M01-07, F2-17)', () => {
+describe('admit — a token is compared, never trusted for its remaining life', () => {
   it.each([
     {
       membership: null,
@@ -33,7 +33,7 @@ describe('admit — a token is compared, never trusted for its remaining life (M
   });
 });
 
-describe('refreshVerdict — the server names why a session cannot renew (M01-07, S1.wrong.4)', () => {
+describe('refreshVerdict — the server names why a session cannot renew (S1.wrong.4)', () => {
   const NOW = 1_000_000;
   const live = { expiresAt: NOW + 1, revokedAt: null };
   const revoked = { expiresAt: NOW + 1, revokedAt: NOW - 1 };

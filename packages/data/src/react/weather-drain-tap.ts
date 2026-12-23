@@ -14,7 +14,7 @@ import type { PanelsCommit } from './panels-commit';
 import { roofTapped } from './steel-walks-page';
 
 /**
- * Rain's drains (`T-M05-005`, `W05`): a tap on a slab's floor while Rain shows sets a drain there, as
+ * Rain's drains: a tap on a slab's floor while Rain shows sets a drain there, as
  * *The floor*'s drain taps do, one change and one Undo step. Only a slab with panels takes one; a
  * sheet roof's water runs off its own slope.
  */

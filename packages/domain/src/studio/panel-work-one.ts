@@ -17,7 +17,7 @@ import type { PanelRow } from './panels';
 import { panelsOf } from './panels-edit';
 
 /**
- * *Add one panel* (`T-M05-004`): one alone where no two fit, as near the place pressed as it goes. It
+ * *Add one panel*: one alone where no two fit, as near the place pressed as it goes. It
  * keeps a layout's own rules: the winter gap to each row, save where a person has the rows closer, and to
  * a thing that needs the sun, and the line of the rows beside it.
  */

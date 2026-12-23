@@ -8,10 +8,10 @@ import type { TierLimit } from './tiers';
 import { BILLED_LEDGER_METERS, type BilledLedgerMeter } from './usage';
 
 /**
- * The add-ons one closed period owes (`M12-35`): each sellable per-unit meter used past the
+ * The add-ons one closed period owes: each sellable per-unit meter used past the
  * company's allowance, at the book's published rate. A meter with no allowance, or an `unlimited`
- * or `custom` one, bills nothing — billing never invents a charge. A draft meter bills nothing
- * (`BM-26`). A sellable per-channel meter throws: the ledger carries no channel to price it by.
+ * or `custom` one, bills nothing — billing never invents a charge. A draft meter bills nothing.
+ * A sellable per-channel meter throws: the ledger carries no channel to price it by.
  */
 export function overageAddOns(
   book: PriceBookPack,
@@ -37,7 +37,7 @@ export function overageAddOns(
 }
 
 /**
- * Whether one more add-on rides the mandate's next debit (`F1-40`): the plan, the add-ons already
+ * Whether one more add-on rides the mandate's next debit: the plan, the add-ons already
  * waiting there and this one, as the gateway collects them, must fit the rail's per-debit cap — a
  * debit over it fails whole, plan included. One that does not fit even beside the plan alone fits
  * no debit at all.

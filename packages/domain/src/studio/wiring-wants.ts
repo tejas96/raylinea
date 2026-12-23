@@ -11,7 +11,7 @@ import type { BoxPlaceRead } from './wiring-place-read';
 import type { CatalogInverter, ModelLine, NoOffer, WallHours } from './wiring-shapes';
 
 /**
- * What the page may ask the wiring's worker (`T-M05-006`), and what each answer holds: the offer, a new
+ * What the page may ask the wiring's worker, and what each answer holds: the offer, a new
  * share of the roof over other inverters, the list of all of them with what each would carry, the ways of
  * the cables, and the sun on the walls.
  */

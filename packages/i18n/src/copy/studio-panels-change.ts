@@ -3,7 +3,7 @@ import type { Translator } from '../runtime';
 
 type T = Translator['t'];
 
-/** The layout, or the panel, changed later (`T-M05-004`, S22, S29, G16). */
+/** The layout, or the panel, changed later. */
 const CHANGE = {
   layout: /*i18n*/ { id: 'Change the layout?' },
   panel: /*i18n*/ { id: 'Change the panel?' },

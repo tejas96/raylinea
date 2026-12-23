@@ -26,7 +26,7 @@ import { proposalEmi, proposalMoney, proposalSavings } from '@raylinea/domain/se
 import type { LiveDocument } from './document-wire';
 
 /*
- * A proposal's one value set, assembled (`M06-41`, `F5-38`, `T-M06-024`): the field set, the
+ * A proposal's one value set, assembled: the field set, the
  * lead's and the company's facts and the pack go in; the figures every surface prints come out,
  * each worked out by domain — nothing here multiplies a rate. A draft is assembled on every read; a
  * version stores what Generate assembled and never assembles again.
@@ -40,12 +40,12 @@ export function computedNow(): Freshness {
   );
 }
 
-/** The company as a document prints it, read from the settings in force (`T-M06-013`). */
+/** The company as a document prints it, read from the settings in force. */
 export interface CompanyNow {
   readonly identity: CompanyIdentity;
   readonly taxRegistrations: readonly TaxRegistration[];
   readonly brandColour: string | null;
-  /** The EPC Owner's sign-in number — the company's contact fact until it sets its own (`M06-07`). */
+  /** The EPC Owner's sign-in number — the company's contact fact until it sets its own. */
   readonly phoneE164: string | null;
 }
 
@@ -64,7 +64,7 @@ export interface AssemblyInput {
   readonly freshness: Freshness | null;
 }
 
-/** What the money block reads of the company: whether it is registered, and where (`T-M06-024`). */
+/** What the money block reads of the company: whether it is registered, and where. */
 export function companyFactsOf(company: CompanyNow, pack: MarketPack): ProposalCompanyFacts {
   const [registration] = company.taxRegistrations;
   return {
@@ -75,7 +75,7 @@ export function companyFactsOf(company: CompanyNow, pack: MarketPack): ProposalC
   };
 }
 
-/** The bank details this proposal prints: the company's, unless the step switched them off (`M06-17`). */
+/** The bank details this proposal prints: the company's, unless the step switched them off. */
 function bankPrinted(fields: ProposalFieldSet, company: CompanyNow): BankDetails | null {
   return fields.bank.includeInProposal ? company.identity.bankDetails : null;
 }

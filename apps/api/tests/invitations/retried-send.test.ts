@@ -18,7 +18,7 @@ import { holdLock } from '../support/held-lock';
 import { bootHttp, type Http, skipWithoutHarness } from '../support/http';
 
 /**
- * An invite sent twice is ONE invite and ONE handoff of its text (`F4-07`), on the wire against a
+ * An invite sent twice is ONE invite and ONE handoff of its text, on the wire against a
  * migrated database. The replay is answered BEFORE the send's checks — which would otherwise call
  * the first invite "already invited" — and before the handoff, the transaction's last write.
  * A revoke repeated is the retry of a revoke and answers the invite; a revoke of an invite the
@@ -32,7 +32,7 @@ const skip = skipWithoutHarness(
 
 const [ROLE] = ROLE_PRESETS;
 
-describe.skipIf(skip)('a retried invite send, over HTTP (F4-07)', () => {
+describe.skipIf(skip)('a retried invite send, over HTTP', () => {
   let pools: ReturnType<typeof openPools>;
   let http: Http;
   let here: SessionProjection;
@@ -86,7 +86,7 @@ describe.skipIf(skip)('a retried invite send, over HTTP (F4-07)', () => {
     expect(await invitesTo(body.phoneE164)).toBe(1);
   });
 
-  it('leaves no key behind a send whose transaction failed, so the same key sends again (F4-07)', async () => {
+  it('leaves no key behind a send whose transaction failed, so the same key sends again', async () => {
     const key = randomUUID();
     const body = invite('Carrier Refused Once');
     const tenantSide = new InvitationRepository(pools.tenants);

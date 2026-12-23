@@ -10,7 +10,7 @@ import type { ReadyAsk } from './steel-ready-words';
 import type { SteelTap } from './steel-taps';
 
 /**
- * The Structure step's state for the card's roofs (`T-M05-005`): the frame picked on each line, the
+ * The Structure step's state for the card's roofs: the frame picked on each line, the
  * line open, a question or a sheet of the floor, and taps on the 3D. `steel-step.ts` hands these
  * events here.
  */

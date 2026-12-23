@@ -1,20 +1,20 @@
 /**
- * `M08`'s closed, market-neutral sets. Readonly tuples, so contracts derives each `z.enum` and the
+ * The projects module's closed, market-neutral sets. Readonly tuples, so contracts derives each `z.enum` and the
  * migration mirrors each pgEnum from this one list (invariant `enum-parity`). What a user reads for
  * a party or a reason is the market pack's (`format/vocabulary.ts`).
  */
 
 /**
- * Who a project waits on (`M08-20`): exactly four, `company` the tenant itself. The order is the
- * working view's — the company's own waits first (`M08-23`, `PS-34`).
+ * Who a project waits on: exactly four, `company` the tenant itself. The order is the
+ * working view's — the company's own waits first.
  */
 export const BLOCKER_PARTIES = ['company', 'customer', 'utility', 'material'] as const;
 export type BlockerParty = (typeof BLOCKER_PARTIES)[number];
 
 /**
- * Why a project waits, as a class the customer link can say in any language (`M08-29`): closed
+ * Why a project waits, as a class the customer link can say in any language: closed
  * and market-neutral; the person's own words are the internal note beside it,
- * never published (`M08-25`). `other` fits every party.
+ * never published. `other` fits every party.
  */
 export const BLOCKER_REASONS = [
   'crew_availability',
@@ -55,28 +55,28 @@ export function isReasonOfParty(party: BlockerParty, reason: BlockerReason): boo
 }
 
 /**
- * What moved a project (`M08-14`, owner ruling 2026-11-10): a person's tap, a proof landing (an
+ * What moved a project (owner ruling 2026-11-10): a person's tap, a proof landing (an
  * install tick, a document), the handover, a cancellation, or a person's undo of their own move.
  */
 export const PROJECT_MOVE_CAUSES = ['person', 'proof', 'handover', 'cancel', 'undo'] as const;
 export type ProjectMoveCause = (typeof PROJECT_MOVE_CAUSES)[number];
 
 /**
- * A checklist row's one state (`M08-31` as ruled 2026-11-10): waiting, done, or not needed with a
+ * A checklist row's one state (ruled 2026-11-10): waiting, done, or not needed with a
  * reason. No verify step — uploading the file is the doing.
  */
 export const DOCUMENT_STATES = ['pending', 'done', 'not_needed'] as const;
 export type DocumentState = (typeof DOCUMENT_STATES)[number];
 
 /**
- * The act that proves the signed-proposal row (`F5-46`, `T-M06-025`): the customer's Accept on a
- * link, or a person's record that the customer agreed to a newer version put in force (`M08-50`).
+ * The act that proves the signed-proposal row: the customer's Accept on a
+ * link, or a person's record that the customer agreed to a newer version put in force.
  */
 export const SIGNED_PROPOSAL_ACTS = ['accepted', 'put_in_force'] as const;
 export type SignedProposalAct = (typeof SIGNED_PROPOSAL_ACTS)[number];
 
 /**
- * The installation day's facts a timeline entry names finer than its field (`F5-68`): when the
+ * The installation day's facts a timeline entry names finer than its field: when the
  * crew starts, how many days it is on site, what to expect, and who of the crew leads it.
  */
 export const PROJECT_CHANGED_FACTS = [
@@ -122,7 +122,7 @@ export const PROJECT_ACT_REFUSALS = [
 export type ProjectActRefusal = (typeof PROJECT_ACT_REFUSALS)[number];
 
 /**
- * Why a project is cancelled (`M08-51`; the picked design, 2026-11-11): one tap per reason, and
+ * Why a project is cancelled (the picked design, 2026-11-11): one tap per reason, and
  * `something_else` carries the person's own words — the one reason a note is needed for.
  */
 export const CANCEL_REASONS = [

@@ -6,7 +6,7 @@ import { handChangedOn } from './steel-hand-side';
 import { rowStretchOf, type SteelTables, steelTablesOf } from './steel-tables';
 
 /**
- * Where a hand's changes go when the rows of a table change (`T-M05-005`): a table's hand is its leading
+ * Where a hand's changes go when the rows of a table change: a table's hand is its leading
  * row's, and its leg lines are metres from that row's first panel edge. Whatever takes a row out of its
  * table — a cut, a move, a delete, a copy — each row that leads a table after it keeps the lines that
  * stand in that table, measured again from its own first edge.

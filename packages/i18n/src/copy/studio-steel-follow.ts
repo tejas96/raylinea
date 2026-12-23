@@ -9,7 +9,7 @@ import { studioSteelFramesWords } from './studio-steel-frames';
 type T = Translator['t'];
 
 /**
- * The steel following the panels (`T-M05-005`): what changed while the Structure step was away, and
+ * The steel following the panels: what changed while the Structure step was away, and
  * the question a change asks before it takes steel a person changed by hand. Rows are named by their
  * numbers; past four, they are counted.
  */

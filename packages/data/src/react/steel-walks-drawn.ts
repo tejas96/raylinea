@@ -21,7 +21,7 @@ import { floorUpAt } from './steel-walks-site-of';
 import type { WalkDrawn, WalksDrawn } from './steel-walks-view';
 
 /**
- * What the scene draws of the walkways (`T-M05-005`): each on its roof at its own height, its rails
+ * What the scene draws of the walkways: each on its roof at its own height, its rails
  * and toe boards, its posts or the brackets on the legs, its ladder or stairs; the paths offered as glass;
  * the ends and corners of the one being shaped; the points tapped while one is drawn.
  */

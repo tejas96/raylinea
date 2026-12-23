@@ -58,7 +58,7 @@ function actWord(
 }
 
 /**
- * Why is this empty? (`T-M05-004`, S6 to S8, G13): the place pressed is lit on the roof, one line says
+ * *Why is this empty?* — the place pressed is lit on the roof, one line says
  * what keeps panels off it, and one button changes that. What it adds already stands there in glass.
  */
 export function StudioPanelsWhy({

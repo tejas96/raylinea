@@ -4,7 +4,7 @@ import { walkFloorsOf, walksReachOf } from '@raylinea/domain/studio-kernel';
 import { useMemo } from 'react';
 
 /**
- * The panels the walkways laid and ticked bring in reach (`T-M05-005`, `K01`), counted again at each tick
+ * The panels the walkways laid and ticked bring in reach, counted again at each tick
  * and at nothing else: a big site's floors are worked out once. `null` where the list says no reach — it
  * is not open, or its rows stand low.
  */

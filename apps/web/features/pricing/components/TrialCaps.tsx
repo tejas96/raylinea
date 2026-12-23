@@ -11,12 +11,12 @@ interface TrialCapsProps {
   voiceMinutes: TierLimit;
   storageGb: TierLimit;
   open: boolean;
-  /** Absent at 1536, where the caps stand open on `Compared with`'s value edge (`SCR-M12-01`). */
+  /** Absent at 1536, where the caps stand open on `Compared with`'s value edge. */
   onToggle?: () => void;
   source: string;
 }
 
-/** The trial's caps, the book's data (`BM-41`); what they do not cap reads `Not capped`. */
+/** The trial's caps, the book's data; what they do not cap reads `Not capped`. */
 export function TrialCaps(props: TrialCapsProps) {
   const t = useTranslate();
   const words = planWords(t, useFormat());

@@ -1,10 +1,9 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
- * The Proposal template page's words (`SCR-M01-19`, `M01-51`, `M01-52`), authored once for both
- * platforms (Law 11) in every catalog language (`F3-07`). The section names are a `Record` over
+ * The Proposal template page's words, authored once for both
+ * platforms (Law 11) in every catalog language. The section names are a `Record` over
  * domain's `PROPOSAL_SECTIONS`, so a new section fails to compile here. The standing line is the
- * settings pages' one sentence (`settingsSavedLine`); the document's name is the ruled *Proposal*
- * (`F3-11`).
+ * settings pages' one sentence (`settingsSavedLine`); the document's name is the ruled *Proposal*.
  */
 import {
   type CoverCount,

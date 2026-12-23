@@ -6,14 +6,14 @@ import type { ShellGlyphName } from '../AppShell/ShellGlyph.icons';
 import type { OverlayCloseWords } from '../Sheet/OverlayClose.types';
 
 /**
- * The builder's frame (`M06-21`, `M06-24`, `T-M06-002`): a focus screen with no app sidebar and no
+ * The builder's frame: a focus screen with no app sidebar and no
  * bottom bar. On a phone — an icon bar (close, the `n of N · title` capsule that opens every step,
  * the preview eye), one track segment per step, the large title with the save state, the step, and a
  * floating dock. On a desktop — the top bar, one labelled rail of every step, the page the customer
  * gets on a stage, and the step in a card with Back, the payable and Next in its foot.
  *
- * It holds no step of its own: Proposal defaults mounts the same frame over its seven parts
- * (`T-M01-030`). Navigation never waits on a step being complete (`M06-22`), so nothing here is
+ * It holds no step of its own: Proposal defaults mounts the same frame over its seven parts.
+ * Navigation never waits on a step being complete, so nothing here is
  * ever disabled but Back on the first step.
  */
 
@@ -34,7 +34,7 @@ export interface BuilderStep {
   readonly quiet?: boolean;
 }
 
-/** What the draft's last commit came to (`M06-25`, `T-M06-023`); `null` while the step is not read. */
+/** What the draft's last commit came to; `null` while the step is not read. */
 export type BuilderSave =
   | { readonly kind: 'saved' }
   | { readonly kind: 'saving' }
@@ -62,15 +62,14 @@ export interface BuilderStage {
   readonly at: number | null;
 }
 
-/** The Quick switch (`M06-18`); absent where the frame has no Quick mode. */
+/** The Quick switch; absent where the frame has no Quick mode. */
 export interface BuilderQuick {
   readonly on: boolean;
   readonly onChange: (on: boolean) => void;
 }
 
 /**
- * The frame over a settings page's parts instead of a draft's steps (Proposal defaults,
- * `T-M01-030`): the page's own head in the builder's place. Desktop — the breadcrumb where the
+ * The frame over a settings page's parts instead of a draft's steps (Proposal defaults): the page's own head in the builder's place. Desktop — the breadcrumb where the
  * close button and title stand, a note beside the act, and each rail node wearing its part's glyph.
  * Phone — back in the icon bar, the page's name held still in the capsule, and the parts as one
  * scrolling row where the track stands. Parts carry no standing, so none is drawn.
@@ -140,7 +139,7 @@ export interface ProposalBuilderProps {
   readonly toFix?: number;
   /** The desktop stage; the phone draws none. */
   readonly stage?: BuilderStage;
-  /** A settings page's parts, not a draft's steps: the frame draws that page's head (`T-M01-030`). */
+  /** A settings page's parts, not a draft's steps: the frame draws that page's head. */
   readonly parts?: BuilderPartsHead;
   readonly onStep: (key: string) => void;
   readonly onClose: () => void;
@@ -173,7 +172,7 @@ export interface ProposalStepListWords extends OverlayCloseWords {
   readonly note: TranslatedText;
 }
 
-/** The list of every step (`M06-24`): the Quick switch, a row per step, and Generate. */
+/** The list of every step: the Quick switch, a row per step, and Generate. */
 export interface ProposalStepListProps {
   readonly open: boolean;
   readonly onClose: () => void;
@@ -186,7 +185,7 @@ export interface ProposalStepListProps {
   readonly onGenerate: () => void;
 }
 
-/** `See the customer's page` (`T-M06-015`): the page the step in view feeds, as the customer gets it. */
+/** `See the customer's page`: the page the step in view feeds, as the customer gets it. */
 export interface ProposalPreviewSheetProps extends OverlayCloseWords {
   readonly open: boolean;
   readonly onClose: () => void;

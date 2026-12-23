@@ -30,7 +30,7 @@ function sameAsk(a: object, b: object): boolean {
 }
 
 /**
- * One ask of the wiring's maths (`T-M05-006`), worked out off the page's thread; `null` asks nothing. The
+ * One ask of the wiring's maths, worked out off the page's thread; `null` asks nothing. The
  * last answer stands while a newer one comes, so a number on the screen changes once.
  */
 export function useWiringAsk<Want extends WiringWant>(

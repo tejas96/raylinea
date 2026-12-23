@@ -34,7 +34,7 @@ export interface DoorLinkStepWords {
 }
 
 /**
- * The link step a first Google sign-in lands on (`SCR-M01-01` `m-google-link`, `d-google-link`):
+ * The link step a first Google sign-in lands on:
  * the number the Google login joins, proven by its code. A locked number keeps the step and loses
  * Send code (`m-google-link-locked`). The frame's structure is `domain`'s and its words `i18n`'s;
  * this draws them and raises the presses.
@@ -44,7 +44,7 @@ export interface DoorLinkStepProps {
   story?: DoorStory;
   /**
    * The door's language control. It is page chrome from the door's breakpoint only: under it, and
-   * on the phone, the header row holds the way back alone (`SCR-M01-01` "375 vertical layout"), so
+   * on the phone, the header row holds the way back alone, so
    * the native half reads none.
    */
   language: ReactNode;

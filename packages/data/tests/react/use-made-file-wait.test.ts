@@ -8,7 +8,7 @@ import { provided, sell } from './proposals-origin';
 import { originActs } from './proposals-origin-acts';
 
 /**
- * A PDF the server is still making (`M06-51`, `F5-39`), through the real client: it is asked for
+ * A PDF the server is still making, through the real client: it is asked for
  * again every few seconds until it is there, and then no more; past the wait the screen says it is
  * late, and *Look again* waits as long again. The wait is measured on the answers' clock, so the
  * clock alone is moved past it — the looks themselves still go out on their own interval.

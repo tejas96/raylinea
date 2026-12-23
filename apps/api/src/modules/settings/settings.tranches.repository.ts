@@ -21,7 +21,7 @@ export type TemplateOutcome =
   | { readonly outcome: 'not-found' | 'archived' | 'is-default' };
 
 /**
- * The named payment-term templates on the runtime pool (`M01-54`): a list that archives and
+ * The named payment-term templates on the runtime pool: a list that archives and
  * never deletes, with exactly one default the database holds. The sum rule is judged before
  * anything reaches here; a line lands only as part of a whole template.
  */
@@ -43,7 +43,7 @@ export class SettingsTranchesRepository {
   /**
    * A new named template, never the default — unless the tenant holds no live default at all,
    * which only a company older than the seed can be; then the first one it makes is. A send
-   * retried with its key answers with the template the first send made (`F4-07`).
+   * retried with its key answers with the template the first send made.
    */
   async createTrancheTemplate(
     tenantId: string,
@@ -116,7 +116,7 @@ export class SettingsTranchesRepository {
       const [stored] = await trancheTemplatesOf(tx, tenantId, id);
       if (stored === undefined) return { outcome: 'not-found' };
       if (stored.archived) return { outcome: 'archived' };
-      // The content as stored, sent again, writes and records nothing (`F4-07`).
+      // The content as stored, sent again, writes and records nothing.
       const { name, lines } = stored;
       if (isDeepStrictEqual({ name, lines }, content)) return { outcome: 'done', template: stored };
       await tx
@@ -148,7 +148,7 @@ export class SettingsTranchesRepository {
   /**
    * Archived, never deleted; the default stays live until another is made default. Archiving an
    * archived template is the same act repeated — a retry — and answers the template, writing
-   * nothing (`F4-07`).
+   * nothing.
    */
   async archiveTrancheTemplate(tenantId: string, id: string, act: Act): Promise<TemplateOutcome> {
     return this.db.withTenantTransaction(tenantId, async (tx) => {
@@ -178,7 +178,7 @@ export class SettingsTranchesRepository {
 
   /**
    * Back in use, never as the default: the template keeps its place by creation. Restoring one
-   * already in use is the same act repeated — a retry — and answers it, writing nothing (`F4-07`).
+   * already in use is the same act repeated — a retry — and answers it, writing nothing.
    */
   async restoreTrancheTemplate(tenantId: string, id: string, act: Act): Promise<TemplateOutcome> {
     return this.db.withTenantTransaction(tenantId, async (tx) => {

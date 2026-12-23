@@ -7,7 +7,7 @@ import {
   planUnitOfInsunits,
 } from '../../src/studio/plan-lines';
 
-/** A plan's lines (`T-M05-002d`): one converter for the DXF read on the device and the DWG read on our server. */
+/** A plan's lines: one converter for the DXF read on the device and the DWG read on our server. */
 
 const pointsOf = (drawing: CadDrawing) => planLinesOf(drawing, PLAN_LINES_MAX)?.lines ?? [];
 const pairs = (points: readonly number[]) =>

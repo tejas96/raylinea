@@ -5,7 +5,7 @@ import type { PanelKind, PanelRow } from './panels';
 import type { SteelHand, StudioSteel } from './steel';
 
 /**
- * The steel's tables (`T-M05-005`): each row with steel is a table, but rows that stand as one table of
+ * The steel's tables: each row with steel is a table, but rows that stand as one table of
  * two ways (`tableFrontsOf`) are one, a row of its front line leading. The maker makes them in the order
  * of `steel.rows`, and a row's number — as All steel, the notes, the leg plan, a row's sheets and the
  * question before its steel is lost all say it — is its table's place among them, from 1.

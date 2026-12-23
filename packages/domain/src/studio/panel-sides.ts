@@ -6,7 +6,7 @@ import { panelSizeOf } from './panel-rows';
 import type { PanelKind } from './panels';
 
 /**
- * The sides of a sloped roof as its card shows them (`T-M05-004`, S12): each with what its own
+ * The sides of a sloped roof as its card shows them: each with what its own
  * direction and slope make of the best plane's year, and whether it starts on. Direction alone decides
  * that; shade has its own limit and is never mixed in.
  */

@@ -3,7 +3,7 @@ import type { GroundPoint } from '../../src/studio/ground';
 import type { HandFaceSet } from '../../src/studio/roof-parts';
 import { box, p, roofOf } from './roof-meet-support';
 
-/** Any shape's faces drawn by hand (`T-M05-002`, part e, E082): the roofs and faces the tests share. */
+/** Any shape's faces drawn by hand: the roofs and faces the tests share. */
 
 /** North of the equator: a face with no side along the outline slopes down to the south. */
 export const NORTH = 18.5;

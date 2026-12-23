@@ -7,7 +7,7 @@ import {
 import type { DealSegment } from '../tenancy/segment';
 import type { CapacitySlab, SubsidyPack } from './pack';
 
-/** What the pack's eligibility dimensions are read against (`F1-14`, `F1-33`). */
+/** What the pack's eligibility dimensions are read against. */
 export interface SubsidyDeal {
   readonly segment: DealSegment;
   readonly capacityKwp: number;
@@ -32,12 +32,12 @@ function ladderAmount(slabs: readonly CapacitySlab[], capacityKwp: number): Mino
 }
 
 /**
- * What a deal earns under the pack's incentive model (`F1-33`: geography × capacity, with the
+ * What a deal earns under the pack's incentive model (geography × capacity, with the
  * market ladder and the deal region's top-up summed). The answer pins the pack version its
- * caller resolved, so a slab revision self-stales it rather than rewriting it (`F1-11`, `F8`).
+ * caller resolved, so a slab revision self-stales it rather than rewriting it.
  *
  * Component conformity is NOT an input. A non-conforming component on a subsidy-path output
- * FAILS that output at `M06`'s Generate gate (`F1-34`); were it zeroed here instead, a proposal
+ * FAILS that output at proposals' Generate gate; were it zeroed here instead, a proposal
  * that elected the path and then swapped in a non-DCR panel would quietly read ₹0 and the gate
  * would have nothing left to fail. `requiredSubsidySchemes` is the rule that gate enforces.
  */

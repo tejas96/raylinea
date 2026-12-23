@@ -95,7 +95,7 @@ const SITE = {
 } as const;
 
 /**
- * Every word the Site details form says (`SCR-M05-01`). `started`: the design already opened once,
+ * Every word the Site details form says. `started`: the design already opened once,
  * so the form is a change to its site — its button saves and goes back to the design.
  */
 export function siteDetailsWords(t: T, started: boolean) {
@@ -174,7 +174,7 @@ const DESIGN = {
   proposals: /*i18n*/ { id: 'Proposals' },
 } as const;
 
-/** One design's own page (`SCR-M05-02`): its name, and what stands where the studio will. */
+/** One design's own page: its name, and what stands where the studio will. */
 export function designPageWords(t: T) {
   return {
     /** "Design 2". */
@@ -218,7 +218,7 @@ export function siteDetailsPageWords(t: T) {
     /** Out of a started design to its lead, where the narrow way back leads to the studio. */
     backToLead: t(DESIGN.backToLead),
     leads: t(DESIGN.leads),
-    /** The trail's start when the Proposals page opened the design (`T-M05-001b`). */
+    /** The trail's start when the Proposals page opened the design. */
     proposals: t(DESIGN.proposals),
     viewOnly: t(SITE.viewOnly),
     saveFailed: (refused: 'host_closed' | 'site_changed' | 'other') =>

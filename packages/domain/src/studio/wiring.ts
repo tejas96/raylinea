@@ -11,7 +11,7 @@ import type { Stored, ValueSetter } from './roof-parts';
 import type { BoxId, CableName, ModelId, StringId } from './wiring-ids';
 
 /**
- * The wiring of a design (`T-M05-006`): which panels make a string, on which input of which inverter
+ * The wiring of a design: which panels make a string, on which input of which inverter
  * each string ends, and where the inverters, the batteries and the meter stand. One optional key of
  * the design document; a design without it has no wiring.
  *

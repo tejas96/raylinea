@@ -2,7 +2,7 @@ import type { CancelReason } from '@raylinea/domain';
 import type { MessageRef } from '../runtime';
 
 /**
- * Why a project was cancelled (`M08-51`), one word per reason — the cancel sheet offers them, the
+ * Why a project was cancelled, one word per reason — the cancel sheet offers them, the
  * project and the manager's notice name them.
  */
 export const CANCEL_REASON_WORDS: Record<CancelReason, MessageRef> = {

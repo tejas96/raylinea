@@ -22,7 +22,7 @@ export type BannerKind =
 
 export type BannerTone = 'danger' | 'warning' | 'info' | 'success' | 'accent' | 'neutral';
 
-/** The glyph names the kind table picks from. Each is the kind's non-colour channel (F7-12). */
+/** The glyph names the kind table picks from. Each is the kind's non-colour channel. */
 export type BannerGlyph = 'alert' | 'info' | 'rupee' | 'review' | 'spark';
 
 /** One row of the kind table: tone, precedence rank, ARIA role and glyph. */
@@ -39,8 +39,8 @@ export interface BannerKindMeta {
  * stops being true rather than being dismissed into silence.
  *
  * **Not the home of a mandatory disclosure.** `kind="disclaimer"` is superseded by `Disclosure`:
- * `M06-04`'s verbatim line belongs *in the reading flow at the weight of the figures it qualifies*,
- * on the customer's own surface, where `MS9-11` bans operator alerts. It still renders and is never
+ * the verbatim line belongs *in the reading flow at the weight of the figures it qualifies*,
+ * on the customer's own surface, where the rule bans operator alerts. It still renders and is never
  * dismissible, and it warns in the console.
  */
 interface BannerOwnProps {
@@ -55,8 +55,8 @@ interface BannerOwnProps {
   /**
    * Opt-in only. **Ignored for eight kinds** — `validation`, `data-integrity`, `below-cost`, the
    * billing/lifecycle three, `state`, `dunning` and `cap`, `info`, and the superseded `disclaimer`.
-   * None of them stops being true because a user tapped the cross, and `SCR-SHELL-06`'s banner is
-   * `BM-32`'s **guaranteed way back** — a dismissible way back is not one.
+   * None of them stops being true because a user tapped the cross, and the billing banner is the
+   * **guaranteed way back** — a dismissible way back is not one.
    */
   dismissible?: boolean;
   /** Override the kind's tone. Rarely right. */
@@ -88,7 +88,7 @@ interface BannerDismissed {
   onDismiss: () => void;
   /** The cross's accessible name — it carries no words, so this is all a screen reader hears. */
   dismissLabel: TranslatedText;
-  /** Where focus lands once the banner has gone (`F7-23` N5). */
+  /** Where focus lands once the banner has gone. */
   focusAfter: FocusAfter;
 }
 
@@ -113,7 +113,7 @@ export interface BannerActionProps {
   onClick?: () => void;
   /**
    * Where focus lands once the action has ended the banner's fact and the banner has gone with it
-   * (`F7-23` N5) — what replaced the banner, else its part's frame or heading.
+   * — what replaced the banner, else its part's frame or heading.
    */
   focusAfter: FocusAfter;
 }
@@ -122,7 +122,7 @@ export interface BannerActionProps {
  * Orders banners by precedence and applies the surface's one-or-many rule.
  *
  * **Neither `mode` nor `max` may hide a mandatory banner.** They are arrangements for facts that
- * can speak for one another, and a never-dismissible kind cannot: a tenant's way back (`BM-32`) is
+ * can speak for one another, and a never-dismissible kind cannot: a tenant's way back is
  * not less true because a below-cost warning outranks it. Every `NEVER_DISMISSIBLE` child renders,
  * and the cap applies to the rest.
  *

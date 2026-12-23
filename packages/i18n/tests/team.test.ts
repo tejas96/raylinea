@@ -11,7 +11,7 @@ import { teamActWords } from '../src/copy/team-acts';
 import { teamListWords } from '../src/copy/team-list';
 import { createTranslator } from '../src/runtime';
 
-/** The Team screen's words (`SCR-M01-12`), chosen by the facts a row holds. */
+/** The Team screen's words, chosen by the facts a row holds. */
 let t: Awaited<ReturnType<typeof createTranslator>>['t'];
 beforeAll(async () => {
   t = (await createTranslator('en')).t;
@@ -99,7 +99,7 @@ describe('teamRowWords — each row’s line, invite bar and last cell', () => {
   });
 });
 
-describe('the head count — singular at one, plural otherwise (AC-15)', () => {
+describe('the head count — singular at one, plural otherwise', () => {
   it.each([
     [0, 0, '0 people · 0 invites'],
     [1, 1, '1 person · 1 invite'],
@@ -226,7 +226,7 @@ describe('teamActWords — the row acts’ confirms, refusal and toasts', () => 
   });
 });
 
-describe('teamActWords.spoken — a row act heard with its person (D291)', () => {
+describe('teamActWords.spoken — a row act heard with its person', () => {
   it.each([
     ['deactivate', 'Deactivate Anjali Kulkarni'],
     ['revoke', 'Revoke invite for Anjali Kulkarni'],

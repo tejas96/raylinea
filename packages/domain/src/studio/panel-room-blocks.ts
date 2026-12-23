@@ -25,7 +25,7 @@ import {
 } from './site-objects';
 import { boxThingsOn } from './wiring-things';
 
-/** What keeps panels off a part of a roof (`T-M05-004`), each with the ground it takes and its reason. */
+/** What keeps panels off a part of a roof, each with the ground it takes and its reason. */
 
 /** What the rooms are read from: a design, its 3D model and what was worked out of it. */
 export interface RoomInput {

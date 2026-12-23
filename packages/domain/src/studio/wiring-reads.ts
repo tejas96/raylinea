@@ -22,7 +22,7 @@ import { type StringRead, stringFaultsOf } from './wiring-string-reads';
 import { boxOf, inputKey, kwOf, panelsOn, type WiringWork, wiringWorkOf } from './wiring-work';
 
 /**
- * A design's wiring as a person reads it (`T-M05-006`): each string and each inverter by its number, with
+ * A design's wiring as a person reads it: each string and each inverter by its number, with
  * its kW and the one thing about it that matters most.
  */
 

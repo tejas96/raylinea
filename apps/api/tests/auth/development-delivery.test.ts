@@ -7,7 +7,7 @@ function adapter() {
   return { delivery: new DevelopmentMessageDelivery(logger as never), warn };
 }
 
-describe('the development delivery adapter — the one way to drive a hard SMS failure before a rail exists (M01-03)', () => {
+describe('the development delivery adapter — the one way to drive a hard SMS failure before a rail exists', () => {
   it('logs the code for an ordinary number and delivers', async () => {
     const { delivery, warn } = adapter();
     await expect(

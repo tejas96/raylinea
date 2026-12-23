@@ -56,7 +56,7 @@ export interface CompanyStepView {
   /** The phone's peek of the cover page; pressing it opens the preview. */
   /** `null` while no price is typed: no page draws yet, so no peek is drawn. */
   readonly peek?: { readonly page: ReactNode | null; readonly onOpen: () => void };
-  /** The company's facts, read-only here: changed in settings by who may (`M06-07`). */
+  /** The company's facts, read-only here: changed in settings by who may. */
   readonly facts: readonly StepFact[];
 }
 
@@ -72,7 +72,7 @@ export interface TrackRecordStepView {
 
 export type MaintenanceChoice = { readonly kind: MaintenanceKind; readonly years: number | null };
 
-/** The battery a system carries (`M06-30`), as step 3 types it; money in the major unit. */
+/** The battery a system carries, as step 3 types it; money in the major unit. */
 export interface BatteryDraft {
   readonly capacityKwh: number;
   readonly cost: number | null;
@@ -100,19 +100,19 @@ export interface SystemStepView {
   readonly onCapacity: (kw: number) => void;
   readonly systemType: SystemType;
   readonly onSystemType: (type: SystemType) => void;
-  /** Home or business, the lead's Category (`M06-09`); `null` until chosen. */
+  /** Home or business, the lead's Category; `null` until chosen. */
   readonly segment: DealSegment | null;
   readonly onSegment: (segment: DealSegment) => void;
-  /** The system needs a battery and holds none: said at once, blocked only at Generate (`M06-30`). */
+  /** The system needs a battery and holds none: said at once, blocked only at Generate. */
   readonly batteryNotice?: StepNotice & { readonly tone: 'danger' | 'warning' };
   /** The price as typed, tax included; `null` until typed. */
   readonly priceInclusive: number | null;
   readonly onPrice: (price: number | null) => void;
-  /** The company holds no tax registration: no tax line prints, and the step says so (`T-M06-024`). */
+  /** The company holds no tax registration: no tax line prints, and the step says so. */
   readonly noTax?: StepNotice;
   readonly discount: { readonly mode: DiscountMode; readonly value: number | null };
   readonly onDiscount: (discount: { mode: DiscountMode; value: number | null }) => void;
-  /** Absent where the market offers this deal no incentive (`M06-38`). */
+  /** Absent where the market offers this deal no incentive. */
   readonly incentive?: { readonly claimed: boolean; readonly onClaimed: (on: boolean) => void };
   readonly sanctionedLoadKw: number | null;
   readonly onSanctionedLoad: (kw: number | null) => void;
@@ -128,7 +128,7 @@ export interface SystemStepView {
   /** `null` while the system carries no battery. */
   readonly battery: BatteryDraft | null;
   readonly onBattery: (battery: BatteryDraft | null) => void;
-  /** Present only for a viewer who may see cost (`M06-09`): absent, the row is not drawn at all. */
+  /** Present only for a viewer who may see cost: absent, the row is not drawn at all. */
   readonly ourCost?: {
     readonly value: number | null;
     readonly onCost: (cost: number | null) => void;
@@ -145,7 +145,7 @@ export interface PerformanceStepView {
   readonly fill: 'source' | 'built_in' | 'none' | 'filling';
   /** Restores the source's figures after an edit, or asks the source again when it was down. */
   readonly onRefill: () => void;
-  /** The size changed since the person typed their own month figures (`T-M06-033`). */
+  /** The size changed since the person typed their own month figures. */
   readonly capacityChanged?: StepNotice;
   readonly efficiencyPercent: number;
   readonly onEfficiency: (percent: number) => void;
@@ -180,7 +180,7 @@ export interface TimelineStepView {
   /** Opens the one sheet for a phase's name, sentence and duration. */
   readonly onEdit: (index: number) => void;
   readonly onAdd: () => void;
-  /** Back to the company's timeline in force (`M06-12`). */
+  /** Back to the company's timeline in force. */
   readonly onReset: () => void;
 }
 
@@ -199,7 +199,7 @@ export interface PaymentStepView {
   readonly step: 'payment';
   readonly words: PaymentStepWords;
   readonly split: Omit<ProposalSplitBlockProps, 'mode'>;
-  /** The company's named plans (`M01-54`). */
+  /** The company's named plans. */
   readonly plans: readonly { readonly id: string; readonly name: string }[];
   /** The plan the rows still match; `null` once a row was changed. */
   readonly planId: string | null;
@@ -209,7 +209,7 @@ export interface PaymentStepView {
   readonly parts: readonly PaymentPartView[];
   readonly onShare: (index: number, percent: number) => void;
   readonly onRemove?: (index: number) => void;
-  /** Opens the part's own sheet: its name and the stage it falls due on (`T-M06-009`). */
+  /** Opens the part's own sheet: its name and the stage it falls due on. */
   readonly onOpen?: (index: number) => void;
   readonly onAdd: () => void;
   readonly onReset: () => void;
@@ -218,11 +218,11 @@ export interface PaymentStepView {
 export interface ComponentsStepView {
   readonly step: 'components';
   readonly words: ComponentsStepWords;
-  /** How many of the required kinds hold a brand — the counter is the gate (`M06-27`). */
+  /** How many of the required kinds hold a brand — the counter is the gate. */
   readonly picked: number;
   readonly required: number;
   readonly parts: Omit<ProposalPartsBlockProps, 'mode'>;
-  /** The parts' last save: a section the server refused — a fourth brand — says why here (`F8-36`). */
+  /** The parts' last save: a section the server refused — a fourth brand — says why here. */
   readonly saves?: FieldSaves<'components'>;
 }
 
@@ -233,7 +233,7 @@ export interface TermsStepView {
   readonly onChange: (terms: RichTextValue) => void;
   readonly onCommit: (terms: RichTextValue) => void;
   readonly maxLength?: number;
-  /** For a holder of the settings right alone: makes these the company's default terms (`M06-15`). */
+  /** For a holder of the settings right alone: makes these the company's default terms. */
   readonly onSaveAsDefault?: () => void;
   readonly savingDefault?: boolean;
   /** The terms on screen are the company's default now: the last *Save as company default* landed. */
@@ -243,7 +243,7 @@ export interface TermsStepView {
   readonly saves?: FieldSaves<'terms'>;
 }
 
-/** One region a site may sit in, with its districts — the market pack's (`M06-09`). */
+/** One region a site may sit in, with its districts — the market pack's. */
 export interface ClientAreaOption {
   readonly code: string;
   /** A fact: the region's name as the market pack writes it. */
@@ -258,13 +258,13 @@ export interface ClientStepView {
   readonly name: string;
   /** A fact: the customer's number, as the pack groups it; absent where the read carries none. */
   readonly phone?: string;
-  /** The site's address: saved on the lead (`M06-16`). */
+  /** The site's address: saved on the lead. */
   readonly address: string;
   readonly onAddress: (address: string) => void;
   /** The address is missing: said under the field, and listed at Generate. */
   readonly addressMissing: boolean;
   /**
-   * The site's region and district (`M06-09`, `T-M06-012`): saved on the lead; the tax and the
+   * The site's region and district: saved on the lead; the tax and the
    * generation estimate read them. Absent where the market declares no regions.
    */
   readonly area?: {
@@ -287,7 +287,7 @@ export interface BankStepView {
   readonly bank: Omit<ProposalBankBlockProps, 'mode'> | null;
   readonly include: boolean;
   readonly onInclude: (include: boolean) => void;
-  /** For a holder of the settings right alone (`M06-17`): absent, a line names who can add them. */
+  /** For a holder of the settings right alone: absent, a line names who can add them. */
   readonly edit?: {
     readonly details: BankDetails;
     readonly onDetail: (field: BankField, value: string) => void;

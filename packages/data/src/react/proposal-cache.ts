@@ -16,7 +16,7 @@ const CHANGED_ELSEWHERE = 'PROPOSAL_CHANGED_ELSEWHERE';
 const LEAD_MOVED = 'PROPOSAL_LEAD_MOVED';
 const ENTITLEMENT_BLOCKED = 'ENTITLEMENT_BLOCKED';
 
-/** Who a lead moved to, for *This lead moved to {person}* (`T-M06-023`). */
+/** Who a lead moved to, for *This lead moved to {person}*. */
 export interface MovedTo {
   readonly userId: string;
   readonly name: string;
@@ -24,16 +24,16 @@ export interface MovedTo {
 
 /**
  * Why an act on a proposal did not land, from what the client threw — one reading for every
- * proposal hook, so each screen says the same thing for the same refusal (`F4-16`).
+ * proposal hook, so each screen says the same thing for the same refusal.
  */
 export type ProposalActFailure =
   /** The status machine or the lead's state does not allow it; domain's reason, as sent. */
   | { readonly kind: 'refused'; readonly refusal: string }
-  /** Another device changed the draft first: reload, nothing was overwritten (`M06-25`). */
+  /** Another device changed the draft first: reload, nothing was overwritten. */
   | { readonly kind: 'changed_elsewhere' }
   /** The lead was given to someone else; the draft stays with the lead. */
   | { readonly kind: 'lead_moved'; readonly to: MovedTo | null }
-  /** The billing gate refused it: the app's one denial says why (`M12-21`), so no second line. */
+  /** The billing gate refused it: the app's one denial says why, so no second line. */
   | { readonly kind: 'billing' }
   /** No answer, or an answer no rule here names: the transport's reason, else the server's code. */
   | {
@@ -100,7 +100,7 @@ export function proposalCacheOf(queryClient: QueryClient, tenantId: string): Pro
     void queryClient.invalidateQueries({
       queryKey: queryKeys.proposals.about(tenantId, proposalId),
     });
-    // The lead's page shows the proposals section and the draft's "n/11" (`M06-25`).
+    // The lead's page shows the proposals section and the draft's "n/11".
     void queryClient.invalidateQueries({ queryKey: queryKeys.crm.lead(tenantId, leadId) });
   };
   const landed = (proposal: ProposalDetail) => {
@@ -119,7 +119,7 @@ export function proposalCacheOf(queryClient: QueryClient, tenantId: string): Pro
       void queryClient.invalidateQueries({
         queryKey: queryKeys.proposals.wonBasis(tenantId, leadId),
       });
-      // The lead's stage follows a share by itself (`M06-45`), and the pipeline its value.
+      // The lead's stage follows a share by itself, and the pipeline its value.
       void queryClient.invalidateQueries({ queryKey: queryKeys.crm.all(tenantId) });
       void queryClient.invalidateQueries({ queryKey: queryKeys.dashboards.owner(tenantId) });
     },

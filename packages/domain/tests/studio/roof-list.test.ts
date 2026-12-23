@@ -6,7 +6,7 @@ import { roofsWorked } from '../../src/studio/roof-worked';
 import { box, designOf, FACTS, kindOf, roofOf, SHED, stairOn, TERRACE } from './roof-meet-support';
 
 /**
- * Roofs, the one sheet (`T-M05-002`, part e): a row for each roof, what stands on a roof right
+ * Roofs, the one sheet: a row for each roof, what stands on a roof right
  * under it, every spot of ground counted once, and what waits for a person to check.
  */
 const STAIR = stairOn(box(0, 0, 3, 3));

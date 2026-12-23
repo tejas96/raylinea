@@ -10,7 +10,7 @@ import {
   undeclaredSchemes,
 } from '../../src/certification/schemes';
 
-/** A market that requires no scheme — permitted content, never a missing key (`F1-19`). */
+/** A market that requires no scheme — permitted content, never a missing key. */
 const NO_SCHEMES: CertificationSchemesPack = {
   schemes: [],
   standards: { family: 'EN', additional: [] },
@@ -19,7 +19,7 @@ const NO_SCHEMES: CertificationSchemesPack = {
 const ALMM_LISTED: Certification = { scheme: 'ALMM', reference: 'MNRE/ALMM/I/2026/0412' };
 const DCR_COMPLIANT: Certification = { scheme: 'DCR', reference: null };
 
-describe('certificationScheme — the open-set validation (F1-09, F1-19)', () => {
+describe('certificationScheme — the open-set validation', () => {
   it('reads back a scheme the market declares', () => {
     expect(certificationScheme(IN_CERTIFICATION_SCHEMES, 'ALMM')?.scheme).toBe('ALMM');
   });
@@ -30,7 +30,7 @@ describe('certificationScheme — the open-set validation (F1-09, F1-19)', () =>
   });
 });
 
-describe('badgedSchemes — what a picker badges (F1-19, M01-34)', () => {
+describe('badgedSchemes — what a picker badges', () => {
   it('badges both IN schemes', () => {
     expect(badgedSchemes(IN_CERTIFICATION_SCHEMES)).toEqual(['ALMM', 'DCR']);
   });
@@ -40,7 +40,7 @@ describe('badgedSchemes — what a picker badges (F1-19, M01-34)', () => {
   });
 });
 
-describe('holdsScheme — presence is the claim, absence fails closed (F1-19)', () => {
+describe('holdsScheme — presence is the claim, absence fails closed', () => {
   it('reads an item certified under the scheme', () => {
     expect(holdsScheme([ALMM_LISTED, DCR_COMPLIANT], 'DCR')).toBe(true);
   });
@@ -51,7 +51,7 @@ describe('holdsScheme — presence is the claim, absence fails closed (F1-19)', 
   });
 });
 
-describe('undeclaredSchemes — the guard against a rule that gates on nothing (F1-19)', () => {
+describe('undeclaredSchemes — the guard against a rule that gates on nothing', () => {
   it('passes a rule naming only declared schemes', () => {
     expect(undeclaredSchemes(IN_CERTIFICATION_SCHEMES, ['DCR', 'ALMM'])).toEqual([]);
   });
@@ -72,7 +72,7 @@ describe('undeclaredSchemes — the guard against a rule that gates on nothing (
   });
 });
 
-describe('certificationVerdict — whether one claim may be held under a market (F1-19, F1-44)', () => {
+describe('certificationVerdict — whether one claim may be held under a market', () => {
   it.each([
     ['a listed ALMM entry', { scheme: 'ALMM', reference: 'MNRE/ALMM/I/2026/0412' }, 'held'],
     ['a DCR flag', { scheme: 'DCR', reference: null }, 'held'],
@@ -94,7 +94,7 @@ describe('certificationVerdict — whether one claim may be held under a market 
   });
 });
 
-describe('schemeBinds — which component categories a scheme applies to (M06-23, F1-34)', () => {
+describe('schemeBinds — which component categories a scheme applies to', () => {
   it.each([
     ['DCR', 'panel', true],
     ['DCR', 'inverter', false],

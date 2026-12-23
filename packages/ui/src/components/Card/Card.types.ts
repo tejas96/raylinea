@@ -14,8 +14,8 @@ export interface CardFrameProps {
   /** the inset 1.5px accent ring a focused field also draws; on `raised`, an outer 2px ring */
   selected?: boolean;
   /**
-   * `tile` (default): the grey `--fill` tile (`F7-49`). `raised`: a white `--surface` card on
-   * `--e1`, `--r-lg` — a list of records set on the page (`SCR-M01-20`'s payment terms). It is a
+   * `tile` (default): the grey `--fill` tile. `raised`: a white `--surface` card on
+   * `--e1`, `--r-lg` — a list of records set on the page. It is a
    * page ground, not a tile, so a control inside it takes the page's fill.
    */
   surface?: 'tile' | 'raised';

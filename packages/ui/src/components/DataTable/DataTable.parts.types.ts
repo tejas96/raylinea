@@ -18,7 +18,7 @@ interface FormProps<Row> {
   selected: (string | number)[];
   onToggleRow: (key: string | number) => void;
   /**
-   * **The caption's link** (`F7-27`): its id on the web. RN has no `aria-labelledby`, so the
+   * **The caption's link**: its id on the web. RN has no `aria-labelledby`, so the
    * caption cannot be pointed at by id — the phone carries its WORDS as the form's own accessible
    * name, and without them the form announces as an unnamed collection of rows.
    */

@@ -59,7 +59,7 @@ import { useSunShade } from './use-sun-shade';
 import { useWiringLost } from './use-wiring-lost';
 
 /**
- * The studio's canvas (`T-M05-002a`): the design, its document and the sky picture under it; each
+ * The studio's canvas: the design, its document and the sky picture under it; each
  * change saved the moment it is made, one editor at a time, Undo and Redo through every change
  * since the design opened; the reader's metres or feet.
  */

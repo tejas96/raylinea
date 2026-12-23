@@ -29,7 +29,7 @@ import type { PointerScale } from './roof-step-view';
 import type { BuildingReader } from './use-found-objects';
 
 /**
- * What the hand does on the model in the Objects step (`T-M05-003`, frames 7 and 10): the copy that
+ * What the hand does on the model in the Objects step (frames 7 and 10): the copy that
  * waits under the pointer and the tap that places it; the picked thing taken hold of and dragged,
  * standing on what is under it, and kept once on release — one Undo step.
  */

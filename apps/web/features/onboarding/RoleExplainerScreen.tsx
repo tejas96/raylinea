@@ -8,7 +8,7 @@ import { useEffect } from 'react';
 import { HOME_ROUTE } from '../auth';
 
 /**
- * The role card at first run on the web (`SCR-M01-10`, `M01-15`): the step after First-Run Profile,
+ * The role card at first run on the web: the step after First-Run Profile,
  * or after a join that owed no name. A person signed out, with no company, or whose access was
  * removed has no role to read and goes home, whose gate sends them on. The act ends the steps after
  * the join and replaces this page, so back never returns here.

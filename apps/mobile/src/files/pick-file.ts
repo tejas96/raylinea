@@ -11,7 +11,7 @@ import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import { bytesOfLocalFile } from './local-file';
 
 /**
- * A photo's longest side once shrunk (`F8-36`): a site photo or a scanned page stays readable,
+ * A photo's longest side once shrunk: a site photo or a scanned page stays readable,
  * and a slow network carries it — never the camera's full size.
  */
 const PHOTO_SIDE_PX = 2048;
@@ -26,7 +26,7 @@ const PHOTO_QUALITY = 0.8;
 export const takePhoto = (name: string): Promise<PickedFile | null> => pickPhoto(true, name);
 export const choosePhoto = (name: string): Promise<PickedFile | null> => pickPhoto(false, name);
 
-/** A receipt photo (`M11-37`), with the address the phone shows it from before it goes up. */
+/** A receipt photo, with the address the phone shows it from before it goes up. */
 export async function pickReceiptPhoto(
   fromCamera: boolean,
   name: string,

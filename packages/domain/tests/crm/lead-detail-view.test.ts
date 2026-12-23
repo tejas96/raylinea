@@ -72,7 +72,7 @@ function task(id: string, dueAt: string, status: LeadTaskFacts['status'] = 'open
   return { id, kind: 'call', title: null, status, dueAt, assignee: RAJESH };
 }
 
-describe('lead detail: the call offer (M02-37, M02-44)', () => {
+describe('lead detail: the call offer', () => {
   it.each([
     [true, false, false, { kind: 'dial', phoneE164: '+919822014567' }],
     [false, true, false, { kind: 'blocked', reason: 'do_not_call' }],
@@ -87,7 +87,7 @@ describe('lead detail: the call offer (M02-37, M02-44)', () => {
   );
 });
 
-describe('lead detail: the acts its standing offers (M02-45, M02-51…M02-56)', () => {
+describe('lead detail: the acts its standing offers', () => {
   it.each<[LeadLifecycleState | null, readonly string[]]>([
     [null, ['snooze', 'disqualify', 'junk']],
     ['snoozed', ['wake', 'snooze', 'disqualify', 'junk']],
@@ -102,7 +102,7 @@ describe('lead detail: the acts its standing offers (M02-45, M02-51…M02-56)', 
   it.each<[LeadLifecycleState | null, readonly string[]]>([
     [null, ['snooze']],
     ['snoozed', ['wake', 'snooze']],
-  ])('a won lead in state %s offers %j — no close reaches a project (M07-62)', (state, acts) => {
+  ])('a won lead in state %s offers %j — no close reaches a project', (state, acts) => {
     expect(leadStateActsOf(state, 'won')).toEqual(acts);
     expect(leadActsOf(withLead({ stage: 'won', state })).stateActs).toEqual(acts);
   });
@@ -153,7 +153,7 @@ describe('lead detail: the acts its standing offers (M02-45, M02-51…M02-56)', 
   });
 });
 
-describe('lead detail: contacts (M02-34)', () => {
+describe('lead detail: contacts', () => {
   it('the customer is primary until a contact is named, and exactly one is primary', () => {
     const own = leadContactsOf(PRIYA);
     expect(own.map((contact) => [contact.id, contact.primary])).toEqual([
@@ -187,7 +187,7 @@ describe('lead detail: contacts (M02-34)', () => {
   );
 });
 
-describe('lead detail: tasks (M07-05)', () => {
+describe('lead detail: tasks', () => {
   it.each([
     ['2026-11-09T09:59:00Z', true],
     ['2026-11-09T10:00:00Z', false],
@@ -208,7 +208,7 @@ describe('lead detail: tasks (M07-05)', () => {
   });
 });
 
-describe('lead detail: the header and sections (M02-32, M02-43, M02-51)', () => {
+describe('lead detail: the header and sections', () => {
   it.each([
     [0, null],
     [1, null],
@@ -258,7 +258,7 @@ describe('lead detail: the header and sections (M02-32, M02-43, M02-51)', () => 
   });
 });
 
-describe('lead detail: the hero’s value in the tenant’s money (M02-38, F3-20)', () => {
+describe('lead detail: the hero’s value in the tenant’s money', () => {
   it.each([
     [345_000, '₹3,450'],
     [123_456_700, '₹12,34,567'],

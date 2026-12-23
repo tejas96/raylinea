@@ -29,22 +29,22 @@ import type {
 } from './ProposalBlocks.parts.types';
 
 /**
- * The blocks a proposal is made of, drawn once and read three ways (`M06-50`: one renderer). `app`
+ * The blocks a proposal is made of, drawn once and read three ways (one renderer). `app`
  * is the builder's step, spoken to the person building; `paper` is the document's A4 page and
  * `link` the customer's page, both spoken to the customer. Paper is light in every scheme.
  *
  * A block takes the server's own answer — the money block, the projections, the field set's lines
- * — as `packages/domain` types it (`F4-04`, `F8-24`), so a screen's hook passes it straight
+ * — as `packages/domain` types it, so a screen's hook passes it straight
  * through and no block formats or works out a money figure of its own.
  */
 export type ProposalBlockMode = 'app' | 'paper' | 'link';
 
-/** The price (`M06-35`): the proposal money block, whole. */
+/** The price: the proposal money block, whole. */
 export interface ProposalPriceBlockProps {
   mode: ProposalBlockMode;
   /**
    * The server's money block. The per-kW check and the margin print in `app` alone, and the margin
-   * only when the server sent it — it sends it to holders of the cost alone (`M06-37`).
+   * only when the server sent it — it sends it to holders of the cost alone.
    */
   money: ProposalMoney;
   words: ProposalPriceWords;
@@ -56,7 +56,7 @@ export type ProposalGenerationFacts = Pick<FrozenGeneration, 'monthlyKwh' | 'yea
 export interface ProposalGenerationBlockProps {
   mode: ProposalBlockMode;
   generation: ProposalGenerationFacts;
-  /** `estimated` for figures the source filled, `assumed` for a person's own (`F8-02`). */
+  /** `estimated` for figures the source filled, `assumed` for a person's own. */
   tier: ProvenanceTier;
   words: ProposalGenerationWords;
 }
@@ -71,7 +71,7 @@ export interface ProposalSavingsBlockProps {
   words: ProposalSavingsWords;
 }
 
-/** The EMI example (`M06-40`): a projection, never an offer. */
+/** The EMI example: a projection, never an offer. */
 export interface ProposalEmiBlockProps {
   mode: ProposalBlockMode;
   emi: ProposalEmi;
@@ -86,7 +86,7 @@ export interface ProposalSplitBlockProps {
   tranches: readonly TrancheLine[];
   /** The money block's amounts for them; `null` until the shares add up and the payable is above zero. */
   amounts: readonly SchedulePart[] | null;
-  /** The amounts' tier where they are carried to a customer (`F8-01`); absent where the company sets its own plan. */
+  /** The amounts' tier where they are carried to a customer; absent where the company sets its own plan. */
   tier?: ProvenanceTier;
   /**
    * The run of parts this sheet prints, as the page plan cut them (`priceSheetsOf`); the head and
@@ -100,7 +100,7 @@ export interface ProposalPartsBlockProps {
   mode: ProposalBlockMode;
   /** The categories this proposal must fill (`requiredCategories`), in their order. */
   categories: readonly ComponentCategory[];
-  /** Step 8's lines; a category's two or three read as alternatives (`M06-27`). */
+  /** Step 8's lines; a category's two or three read as alternatives. */
   components: readonly ComponentLine[];
   words: ProposalPartsWords;
   /** `app` only: opens the picker for a category. Without it a tile is read, not pressed. */
@@ -117,7 +117,7 @@ export interface ProposalTimelineBlockProps {
 
 export interface ProposalTrackRecordBlockProps {
   mode: ProposalBlockMode;
-  /** The company's track record as this proposal prints it (`M06-08`); a count not given is left out. */
+  /** The company's track record as this proposal prints it; a count not given is left out. */
   record: ProposalCover;
   words: ProposalTrackRecordWords;
 }
@@ -154,7 +154,7 @@ export interface ProposalBankBlockProps {
   mode: ProposalBlockMode;
   /** The account the customer pays into — the business profile's, never a placeholder. */
   bank: BankDetails;
-  /** `app` only: the details are saved and this proposal does not print them (`M06-17`). */
+  /** `app` only: the details are saved and this proposal does not print them. */
   notPrinted?: boolean;
   words: ProposalBankWords;
 }

@@ -19,8 +19,8 @@ import {
 const c = initContract();
 
 /*
- * A customer's contacts (`M02-34`): name, number and role label, exactly one primary — the customer
- * themself unless a contact is named. A contact's number joins dedupe (`M02-02`), so a number that
+ * A customer's contacts: name, number and role label, exactly one primary — the customer
+ * themself unless a contact is named. A contact's number joins dedupe, so a number that
  * already belongs to another customer is refused with that record's facts, pointing to Merge.
  */
 
@@ -43,7 +43,7 @@ export type EditContact = z.infer<typeof editContactSchema>;
 export const setPrimaryContactSchema = z.object({ contactId: uuidSchema.nullable() }).strict();
 export type SetPrimaryContact = z.infer<typeof setPrimaryContactSchema>;
 
-/** The company's own label, as typed (`F3-10`); the seeded three are worded by the catalog. */
+/** The company's own label, as typed; the seeded three are worded by the catalog. */
 export const addContactRoleLabelSchema = z.object({ text: roleLabelTextSchema }).strict();
 export type AddContactRoleLabel = z.infer<typeof addContactRoleLabelSchema>;
 

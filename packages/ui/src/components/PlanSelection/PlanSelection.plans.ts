@@ -27,7 +27,7 @@ import type {
 } from './PlanSelection.types';
 import type { BookPlan, PlanPower } from './PlanSelection.words';
 
-/** The three plans bought through the product (`BM-14`); Enterprise is sold and stands apart. */
+/** The three plans bought through the product; Enterprise is sold and stands apart. */
 const BOUGHT: readonly Tier[] = TIERS.filter((tier) => tierBand(tier) === 'self_serve');
 
 export function powerOf(kw: TierLimit): PlanPower {
@@ -35,7 +35,7 @@ export function powerOf(kw: TierLimit): PlanPower {
 }
 
 /**
- * `Your plan` — Billing's own block (`SCR-M12-02` inherits it from here): the state's chip and its
+ * `Your plan` — Billing's own block: the state's chip and its
  * pairs, with no amount under the next bill. The price row and its source line stand only while
  * the plans region prints prices too (frame s3), and the ask only where something is behind it.
  */
@@ -46,7 +46,7 @@ export function heldOf(
 ): PlanHeldView {
   const standing = facts.kind === 'owner' ? facts.home.standing : facts.standing;
   const chip = planChipOf(input.words.view, standing, input.now);
-  /* An ended trial is a warning, not yet a loss: it converts from here (frame s4, `M12-53`). */
+  /* An ended trial is a warning, not yet a loss: it converts from here (frame s4). */
   const held = { ...chip, tone: standing.state === 'expired' ? ('warning' as const) : chip.tone };
   const own = ownRowsOf(standing, input);
   if (facts.kind === 'member') {
@@ -103,7 +103,7 @@ function ownRowsOf(standing: BillingStanding, input: PlanSelectionInput): Billin
   }
 }
 
-/** `Upgrade`, `Downgrade` or the plan held, by the tiers' order — the capacity ladder (`BM-12`). */
+/** `Upgrade`, `Downgrade` or the plan held, by the tiers' order — the capacity ladder. */
 function relationOf(input: PlanSelectionInput, tier: Tier) {
   const held = input.heldTier;
   if (held === null) return null;

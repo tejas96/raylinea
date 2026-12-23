@@ -7,26 +7,26 @@ import type { FormatPack } from './pack';
 import type { ProjectionAssumptions } from './projection';
 
 /**
- * The honesty half of the format layer (`F3-24`) — a figure and the obligations it carries,
+ * The honesty half of the format layer — a figure and the obligations it carries,
  * obtained together or not at all.
  *
  * **Why this is a value and not a prop.** A tier passed beside an amount is a tier a narrow
- * screen can leave out, and `F3-24` names that exact temptation: compact notation and small
+ * screen can leave out, and the temptation is real: compact notation and small
  * screens are where a qualifier gets dropped "for space". Here the amount cannot be produced
  * without its tier, and compacting rewrites only the figure — so the layout gives way and the
  * content does not.
  *
  * The three laws it joins, each owned elsewhere and consumed here: every user-visible quantity
- * carries exactly one tier (`F8-01`), a figure that is not reconciled reads provisional rather
- * than final (`F8-12`), and one computed figure renders identically wherever it appears with the
- * same tier and the same disclosure (`F8-24`).
+ * carries exactly one tier, a figure that is not reconciled reads provisional rather
+ * than final, and one computed figure renders identically wherever it appears with the
+ * same tier and the same disclosure.
  */
 
 /**
- * The four tiers, product-wide (`F8-01`). A readonly tuple, so `packages/contracts` derives its
+ * The four tiers, product-wide. A readonly tuple, so `packages/contracts` derives its
  * `z.enum` from this one list rather than restating it — the shape `MEASUREMENT_SYSTEMS` takes.
  *
- * **The order is policy**: strongest first, weakest last, and `weakestTier` reads it (`F8-04`).
+ * **The order is policy**: strongest first, weakest last, and `weakestTier` reads it.
  * Reordering it changes the tier of every aggregate the product computes.
  *
  * `packages/domain` cannot import `packages/contracts`, so the format layer that carries a tier
@@ -38,22 +38,22 @@ export type ProvenanceTier = (typeof PROVENANCE_TIERS)[number];
 
 /**
  * The tier of a figure a person typed or a company stated, with nothing measured or designed behind
- * it (`F8-21`): a typed price, a typed system size, the company's own track record — and so is all
- * it is summed into. A surface that carries such a figure on to someone else states it (`F8-01`).
+ * it: a typed price, a typed system size, the company's own track record — and so is all
+ * it is summed into. A surface that carries such a figure on to someone else states it.
  */
 export const STATED_FIGURE_TIER: ProvenanceTier = 'assumed';
 
 /**
- * The second axis (`F8-12`): how far a figure can be relied on as FINAL. Orthogonal to the tier —
+ * The second axis: how far a figure can be relied on as FINAL. Orthogonal to the tier —
  * a derived figure computed from a stale version is still derived, and still must not read final.
  */
 export const PROVENANCE_STANDINGS = ['confirmed', 'provisional', 'reported', 'pending'] as const;
 export type ProvenanceStanding = (typeof PROVENANCE_STANDINGS)[number];
 
 /**
- * The tier an aggregate carries: the weakest among its members (`F8-04`). `null` when there are no
+ * The tier an aggregate carries: the weakest among its members. `null` when there are no
  * members or any member's tier is not established — a number whose tier cannot be established is
- * not rendered as a number (`F8-01`), and taking the weakest of the REST would launder the unknown.
+ * not rendered as a number, and taking the weakest of the REST would launder the unknown.
  */
 export function weakestTier(members: readonly (ProvenanceTier | null)[]): ProvenanceTier | null {
   let weakest: ProvenanceTier | null = null;
@@ -78,7 +78,7 @@ interface FigureQualifier extends QualifierBase {
 }
 
 /**
- * A projection (`F8-23`) — savings, payback, lifetime value, an EMI — with the assumptions it
+ * A projection — savings, payback, lifetime value, an EMI — with the assumptions it
  * rests on. Never `confirmed`: that is the standing of a reconciled figure, money owed, and a
  * projection is never owed, earned or promised. Refused here rather than rewritten, so the
  * caller's claim is corrected where it is made.
@@ -89,34 +89,33 @@ interface ProjectionQualifier extends QualifierBase {
 }
 
 interface QualifierBase {
-  /** Exactly one, always — `F8-01` has no default and no absent case for a quantity. */
+  /** Exactly one, always — there is no default and no absent case for a quantity. */
   readonly tier: ProvenanceTier;
-  /** The words that must travel with the figure — `"Excludes subsidy"` (`F8-24`). */
+  /** The words that must travel with the figure — `"Excludes subsidy"`. */
   readonly disclosure?: string;
   /**
-   * The energy data the figure was computed from (`F8-08`), `null` where no irradiance fed it.
+   * The energy data the figure was computed from, `null` where no irradiance fed it.
    * Required, not optional: a payback call site that left it out would print a figure computed
-   * from the fallback as final — the omission `F8-10` exists to stop.
+   * from the fallback as final — the omission the rule exists to stop.
    */
   readonly energySource: EnergySource | null;
   /**
-   * Whether the figure is still current (`F8-13`), from `freshnessOf`; `null` for a RECORD — a
+   * Whether the figure is still current, from `freshnessOf`; `null` for a RECORD — a
    * payment received, an amount a person typed, a shared version's figures — which was never
    * computed, so nothing was pinned and nothing can go stale. Required, not optional: a proposal
-   * total that left it out would print a stale price as final — the omission `F8-12` forbids.
+   * total that left it out would print a stale price as final — the omission the rule forbids.
    */
   readonly freshness: Freshness | null;
 }
 
 /**
  * A rendered figure and everything that must render with it. The one shape a surface, a document,
- * an export and the voice agent all read, so two renderings of one figure cannot disagree
- * (`F8-24`).
+ * an export and the voice agent all read, so two renderings of one figure cannot disagree.
  */
 export interface QualifiedAmount {
   /**
-   * The computed figure itself, in MAJOR units — the one source every rendering re-reads
-   * (`F8-24`). It travels with the value so that compacting re-renders this figure rather than
+   * The computed figure itself, in MAJOR units — the one source every rendering re-reads.
+   * It travels with the value so that compacting re-renders this figure rather than
    * whichever number a second call site happened to hold.
    */
   readonly value: Numberish;
@@ -127,14 +126,14 @@ export interface QualifiedAmount {
   readonly disclosure: string | null;
   readonly energySource: EnergySource | null;
   readonly freshness: Freshness | null;
-  /** The assumptions a projection rests on (`F8-23`); `null` for a figure that is not one. */
+  /** The assumptions a projection rests on; `null` for a figure that is not one. */
   readonly projection: ProjectionAssumptions | null;
 }
 
 /**
  * Money that cannot be relied on as final never reads final: money computed from the energy
- * fallback (`F8-10`), and money whose comparison did not say current — stale, recomputing, or never
- * compared (`F8-12`). A standing that would read final — none, or `confirmed` — becomes
+ * fallback, and money whose comparison did not say current — stale, recomputing, or never
+ * compared. A standing that would read final — none, or `confirmed` — becomes
  * `provisional`; `pending` and `reported` already read not final. The tier is left alone: neither
  * changes how the figure was produced.
  */
@@ -174,7 +173,7 @@ export function qualifyMoney(
 
 /**
  * A minor-unit amount with its obligations, printed TO the minor unit — the figure that has to
- * reconcile (`F1-07`). Never rounded to the screen default on the way out.
+ * reconcile. Never rounded to the screen default on the way out.
  */
 export function qualifyMinorUnits(
   pack: FormatPack,
@@ -191,7 +190,7 @@ export function qualifyMinorUnits(
  * The compact figure, carrying the SAME obligations the full rendering carried.
  *
  * It takes a qualified amount rather than a raw number on purpose: compacting is the one place
- * `F3-24` says a qualifier gets lost, so the only way to reach the compact form is through a
+ * a qualifier gets lost, so the only way to reach the compact form is through a
  * value that already has one.
  */
 export function compactQualified(pack: FormatPack, amount: QualifiedAmount): QualifiedAmount {
@@ -205,10 +204,9 @@ export function compactQualified(pack: FormatPack, amount: QualifiedAmount): Qua
  * The energy source is NOT in it: its label names a database, so it is no single identity word.
  * A surface prints `energySource` through `@raylinea/i18n`'s `energySourceLabel` beside this
  * list, or it drops an obligation. Nor is `freshness`: a stale figure already reads `provisional`
- * here, and what moved is printed beside it by the provenance label (`T-FPLAT-073`). Nor is
+ * here, and what moved is printed beside it by the provenance label. Nor is
  * `projection`: the word that calls a figure a projection, and each assumption with its value, are
- * printed beside this list by the same label (`T-FPLAT-074`), or the projection reads as money owed
- * (`F8-23`).
+ * printed beside this list by the same label, or the projection reads as money owed.
  */
 export function qualifiers(amount: QualifiedAmount): string[] {
   const words: string[] = [amount.tier];

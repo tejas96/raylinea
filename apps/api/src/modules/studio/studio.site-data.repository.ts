@@ -5,9 +5,9 @@ import { TENANT_DB } from '../../common/db/tenant.token';
 import { meterUsage } from '../billing/billing.public';
 
 /**
- * The cost lines of a design's height data calls (`T-M05-002`, part g): each call Google bills is
- * one `solar_imagery` row against the design, never billed to the company (`M12-37`) — the owner
- * sees the spend. Written in the company's own transaction (`M12-18`).
+ * The cost lines of a design's height data calls: each call Google bills is
+ * one `solar_imagery` row against the design, never billed to the company — the owner
+ * sees the spend. Written in the company's own transaction.
  */
 @Injectable()
 export class StudioSiteDataRepository {

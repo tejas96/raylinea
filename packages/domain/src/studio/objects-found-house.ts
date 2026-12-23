@@ -3,7 +3,7 @@ import { pointInside } from './roof-shape';
 import type { HeightGrid } from './site-data';
 
 /**
- * The house as the scan stands it (`T-M05-003`): the cells under each drawn roof at that roof's
+ * The house as the scan stands it: the cells under each drawn roof at that roof's
  * own height, grown over the cells joined to them that stand about as tall, no farther from the
  * roof than the picture it was traced on can lie off the scan. Read by the drawn outline alone, the
  * house's own walls and top past it were found as trees and palms as tall as the house.

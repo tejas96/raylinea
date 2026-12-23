@@ -6,10 +6,10 @@ import { CANCEL_REASON_WORDS } from './project-cancel';
 /**
  * The project notice (ruling 2026-11-10): a project moved by its proof or by someone other than
  * its manager tells the manager what moved it, so nothing moves in silence. The api renders it in
- * the RECIPIENT's language when it emits and stores it as written (`F6-08`).
+ * the RECIPIENT's language when it emits and stores it as written.
  */
 
-/** The centre groups a day's moves of one kind by these words (`F6-12`). */
+/** The centre groups a day's moves of one kind by these words. */
 export const PROJECTS_MOVED_COUNT: MessageRef = /*i18n*/ {
   id: '{count, plural, one {# project moved} other {# projects moved}}',
 };

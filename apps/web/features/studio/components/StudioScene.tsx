@@ -58,9 +58,9 @@ export interface StudioSceneProps {
   /** The scene's light (`SceneLightView`): where it comes from, how strong, how warm. */
   light: SceneLightView;
   palette: ThemePalette;
-  /** What stands on and round the roof (`T-M05-003`), and the picked thing's Sun label. */
+  /** What stands on and round the roof, and the picked thing's Sun label. */
   objects: ObjectsInScene;
-  /** The design's panels (`T-M05-004`), placed and offered, and the steel under them (`T-M05-005`). */
+  /** The design's panels, placed and offered, and the steel under them. */
   panels: PanelsInScene;
   /** Measure's marks, in every step and view; `null` while Measure is off. */
   measure: MeasureInScene | null;
@@ -99,14 +99,14 @@ export interface StudioSceneProps {
   rise: RoofRise;
   /** The page's marks on the roofs, told each frame where the model lands. */
   roofMarks: RefObject<RoofMarksHandle | null>;
-  /** The plan over the ground (`T-M05-002d`), drawn in the top view alone; `null` with none. */
+  /** The plan over the ground, drawn in the top view alone; `null` with none. */
   plan: PlanShown | null;
   /** The street photo's camera on the design (part i), in the top view; `null` with no photo. */
   road: RoadMarkShown | null;
   /** Where a scene point lands on the screen: every mark on the model is placed through it. */
   screen: SceneScreen;
   /**
-   * LiDAR (`T-M05-002g`): on, its scan (`null` until built) and the roofs' sunlight; the stage
+   * LiDAR: on, its scan (`null` until built) and the roofs' sunlight; the stage
    * goes dark and the flat picture steps aside for the scan.
    */
   lidar: LidarLayerShown;
@@ -133,7 +133,7 @@ export interface StudioSceneProps {
 }
 
 /**
- * The studio's one canvas (`T-M05-002a`): the site's ground with its picture, the pin, the real sun
+ * The studio's one canvas: the site's ground with its picture, the pin, the real sun
  * for the place and the hour, and a camera that flies between the top view and the 3D view. It
  * draws only when something changes, and as much detail as the device keeps smooth.
  */

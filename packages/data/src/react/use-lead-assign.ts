@@ -11,13 +11,13 @@ import { readOf } from './read';
 import { useSession } from './use-session';
 import { useTenantId } from './use-tenant-id';
 
-/** How the last assign came back undone: someone assigned it first (`M02-67`), or it failed. */
+/** How the last assign came back undone: someone assigned it first, or it failed. */
 export type LeadAssignReturn =
   | { readonly kind: 'already_assigned'; readonly userId: string; readonly owner: MemberRef | null }
   | { readonly kind: 'failed'; readonly userId: string; readonly failure: LeadActFailure };
 
 /**
- * The owner chip's picker (`M02-29`): the same people, with the same open and overdue counts, as
+ * The owner chip's picker: the same people, with the same open and overdue counts, as
  * the inbox's — one tap assigns, compare-and-set on the owner this screen showed.
  */
 export interface LeadAssign {

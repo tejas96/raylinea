@@ -8,7 +8,7 @@ interface TrialActProps {
   onStart: () => void;
 }
 
-/** ONE trial act for the whole page — the trial is tied to no plan (`M12-14`, `M12-52`). */
+/** ONE trial act for the whole page — the trial is tied to no plan. */
 export function TrialAct({ label, line, size, onStart }: TrialActProps) {
   return (
     <div className="hg-pricing-trial-act">

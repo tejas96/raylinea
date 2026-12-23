@@ -15,7 +15,7 @@ interface OpenLeads {
   readonly ids: readonly string[];
 }
 
-/** A deactivation's open leads, and who takes them (`SCR-M01-12`), as the confirm draws them. */
+/** A deactivation's open leads, and who takes them, as the confirm draws them. */
 export interface DeactivateReassign {
   /** How many open leads the person going holds — `empty` for none; `null` while no deactivation asks. */
   readonly open: Read<number> | null;
@@ -31,7 +31,7 @@ export interface DeactivateReassign {
   closePicker(): void;
   /**
    * Gives every open lead to the chosen person, a hundred at a time, each assignment carrying
-   * `reason` (`M02-30`); nothing when no one is chosen. A failure throws, so the deactivation that
+   * `reason`; nothing when no one is chosen. A failure throws, so the deactivation that
    * waits on it is not sent.
    */
   move(): Promise<void>;
@@ -41,7 +41,7 @@ export interface DeactivateReassign {
 const BULK_LIMIT = MAX_PAGE_LIMIT;
 
 /**
- * SCR-M01-12's deactivate confirm gains the person's open work (`SCR-M01-12`): their open leads, read
+ * The deactivate confirm gains the person's open work: their open leads, read
  * through `leads.list` with their id, and the one picker that moves them all in bulk with the
  * deactivation's reason before the person goes.
  */

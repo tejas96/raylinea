@@ -4,7 +4,7 @@ import type { DropzoneWords, PickedFile } from '../Dropzone/Dropzone.types';
 import type { OperationProgressWords } from '../OperationProgress/OperationProgress.types';
 
 /**
- * **The spreadsheet import's shared parts** (`M01-41`, `M02-18`): the file step with its kept
+ * **The spreadsheet import's shared parts**: the file step with its kept
  * reports, the columns step, the two waits and the step's act — drawn alike by every import that
  * reads a spreadsheet (the catalog's price list, the CRM's old leads). Each import supplies its own
  * job, fields and words; nothing here knows which import it draws.

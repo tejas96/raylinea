@@ -9,7 +9,7 @@ import type { DataTableColumn } from './DataTableColumn.types';
    the native block all read this, so the sum, its scope and its reconciliation sentence cannot
    diverge between the forms the same table takes.
 
-   SCR-M06-14: "BOM total ↔ proposal price — reconciles under the locked invariants… A DISAGREEMENT
+   The rule: "BOM total ↔ proposal price — reconciles under the locked invariants… A DISAGREEMENT
    IS A DEFECT, NOT A DISPLAY DIFFERENCE." */
 
 export interface TotalModel {
@@ -40,11 +40,11 @@ function totalScope(
 /**
  * **Whether the two figures agree, and the sentence that says so.**
  *
- * The comparison is the server's (`F4-04`): it ran `reconcileMinorUnits` over whole minor units,
+ * The comparison is the server's: it ran `reconcileMinorUnits` over whole minor units,
  * the same one behind `MoneySummary`'s equation, so the two figures agree only when they are equal
  * and no surface can call a gap "reconciles" that another calls a defect. This prints its verdict.
  *
- * A disagreement is stated in the market pack's own money (`SCR-M06-14`): an unsymbolled
+ * A disagreement is stated in the market pack's own money: an unsymbolled
  * locale-default number is not the figure a reader is reconciling against.
  *
  * The verdict is the domain's `PayableReconciliation`, whose `label` and `amount` are
@@ -75,7 +75,7 @@ function reconcileNotes(
 
 /**
  * **The total states its sum and, when given the other figure, whether the two agree.** A
- * disagreement renders in danger words naming the gap: `SCR-M06-14` calls it a defect, not a
+ * disagreement renders in danger words naming the gap: the design calls it a defect, not a
  * display difference.
  *
  * **Every figure here is the market pack's**, `format` threaded in from the component that read

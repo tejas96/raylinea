@@ -134,11 +134,11 @@ function AppTile({
 }
 
 /**
- * What goes on the roof (`M06-27`): one row per kind — its brands, read as alternatives where two
+ * What goes on the roof: one row per kind — its brands, read as alternatives where two
  * or three are listed, the first brand's specification and warranty, and the certification mark.
  * In the builder a kind is a tile that opens its picker, and an empty one is drawn in the danger
  * tint with its line; on paper an empty kind says it is left out; on the customer's page it is
- * simply absent — no placeholder is ever sent (`M06-17`).
+ * simply absent — no placeholder is ever sent.
  */
 export function ProposalPartsBlock({
   mode,

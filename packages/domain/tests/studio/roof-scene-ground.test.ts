@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { roofSceneOf } from '../../src/studio/roof-scene-build';
 import { box, designOf, FACTS, stairOn, TERRACE } from './roof-meet-support';
 
-/** Each roof stands on its building's ground (`T-M05-002`, G1): what stands on it, with it. */
+/** Each roof stands on its building's ground: what stands on it, with it. */
 const STAIR = stairOn(box(0, 0, 3, 3));
 
 describe('a roof stands on its building’s ground (G1)', () => {

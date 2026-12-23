@@ -1,7 +1,7 @@
 /**
- * The Lead Inbox's words (`SCR-M02-02`): its head, the deck (`LeadDeckCardWords`), the docked team
+ * The Lead Inbox's words: its head, the deck (`LeadDeckCardWords`), the docked team
  * (`TeamDockWords`), each queued lead (`LeadTileWords`), the selection bar and the teaching empty
- * inbox (`InboxTeachingWords`, `M02-25`). What an act says while out and when it comes back is
+ * inbox (`InboxTeachingWords`). What an act says while out and when it comes back is
  * `lead-inbox-acts.ts`'s.
  */
 import type { TranslatedText } from '@raylinea/contracts';

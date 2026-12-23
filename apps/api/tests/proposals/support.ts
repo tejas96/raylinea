@@ -54,7 +54,7 @@ export async function openProposalsWorld(
     ...world,
     async close() {
       const db = world.pools.admin.db;
-      // A project names the version it runs on (`M08-50`): the pointer goes before the version.
+      // A project names the version it runs on: the pointer goes before the version.
       await db
         .update(project)
         .set({ proposalVersionId: null })

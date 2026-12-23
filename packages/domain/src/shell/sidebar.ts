@@ -23,7 +23,7 @@ export function workListLanded(destination: WorkDestination): boolean {
 }
 
 /**
- * The desktop sidebar's work lists. The pill keeps `F7-48`'s two slots for the thumb; the sidebar
+ * The desktop sidebar's work lists. The pill keeps its two slots for the thumb; the sidebar
  * has the room, so after each slot it also lists every landed list read through the same
  * visibility domain — a proposal is read with its lead, so whoever holds Leads sees Proposals
  * beside it. A list is never offered that no slot's grant reads.
@@ -88,7 +88,7 @@ function isWorkDestination(destination: StandingDestination): destination is Wor
 
 /**
  * The work lists the phone's More offers first: each landed list the person reads that the pill has
- * no slot for. `F7-48` keeps the pill at its two slots; the lists `sidebarWorkLists` adds beside a
+ * no slot for. The pill keeps to its two slots; the lists `sidebarWorkLists` adds beside a
  * slot would otherwise have no way in on a phone. Proposals is left out where the pill's own action
  * opens the proposals list: the pill already holds its way in.
  */

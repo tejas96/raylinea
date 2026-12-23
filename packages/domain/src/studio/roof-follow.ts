@@ -9,7 +9,7 @@ import {
 import type { SnapOwner, SnapTargets } from './roof-snap';
 
 /**
- * Follow the wall (`T-M05-002`, part e): a roof drawn against another, whose first and last
+ * Follow the wall: a roof drawn against another, whose first and last
  * corners both stand on the other's outline with its corners between them, can take those
  * corners in one tap and close along the shared wall. Offered, never done by itself: an upper floor
  * drawn over a lower roof touches its walls too, and there a straight side is right.

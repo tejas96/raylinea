@@ -2,8 +2,8 @@ import type { GroundPoint } from './ground';
 import type { RoofKind } from './roof-parts';
 
 /**
- * How a new roof meets the roofs already standing, as a fact the roof step is handed
- * (`T-M05-002`, part e). The studio's kernel works it out (`roof-meet.ts`); the roof step, which
+ * How a new roof meets the roofs already standing, as a fact the roof step is handed.
+ * The studio's kernel works it out (`roof-meet.ts`); the roof step, which
  * every device bundles, only reads it, so it names no geometry of its own.
  */
 

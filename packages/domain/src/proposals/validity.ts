@@ -3,7 +3,7 @@ import { sameContent } from '../format/same-content';
 import { PROPOSAL_VALIDITY_DAYS } from './vocabulary';
 
 /**
- * The days a proposal's terms state (`M06-15`): the platform's while they are its default terms
+ * The days a proposal's terms state: the platform's while they are its default terms
  * word for word in a language they can be filled in, and none for any other words, which no page
  * can read a number out of. The caller passes the default terms in the language the terms were
  * filled in — the api passes every launch language, so the reader's language plays no part.

@@ -13,7 +13,7 @@ import type { BillingState } from './states';
 import { type Tier, tierBand } from './tiers';
 
 /**
- * Where a company's subscription stands at `now`, with no amount (`M12-56`): what everyone in the
+ * Where a company's subscription stands at `now`, with no amount: what everyone in the
  * company may read, the shell's strip and the billing home both. A timed move the sweep has not
  * recorded yet is settled here, as `billingPhaseAt` settles it, so a late sweep never shows the
  * wrong state; each date is set only in the state that has it.
@@ -35,7 +35,7 @@ export interface BillingStandingFacts {
   readonly stateEnteredAt: number;
   /** A trial's end, while it runs or once it ended unpaid. */
   readonly trialEndsAt: number | null;
-  /** `past_due`: the moment the per-use features pause (`M12-06`). */
+  /** `past_due`: the moment the per-use features pause. */
   readonly pausesAt: number | null;
   /** `past_due`: the moment the row halts unpaid. */
   readonly graceEndsAt: number | null;

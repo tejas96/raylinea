@@ -2,8 +2,7 @@ import type { StepLock } from './steps';
 
 /**
  * The camera's views of the one model: the top view and the 3D view. A roof's outline is drawn and
- * changed in the top view only; 3D shows the result and changes a roof's height in its sheet
- * (`T-M05-002`, part a).
+ * changed in the top view only; 3D shows the result and changes a roof's height in its sheet.
  */
 export const STUDIO_VIEWS = ['top', '3d'] as const;
 export type StudioView = (typeof STUDIO_VIEWS)[number];

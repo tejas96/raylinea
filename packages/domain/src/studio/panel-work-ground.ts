@@ -5,7 +5,7 @@ import type { PanelRoom } from './panel-room';
 import { type FlatShape, shapeOf, shared, without } from './roof-polygons';
 import { ringArea } from './wavefront-lines';
 
-/** Pieces of a roof's ground (`T-M05-004`): what lights up where a person asks why a place is empty. */
+/** Pieces of a roof's ground: what lights up where a person asks why a place is empty. */
 
 const ringTurn = (ring: readonly GroundPoint[]) =>
   ringArea(ring.map((at) => ({ x: at.east, y: at.north })));

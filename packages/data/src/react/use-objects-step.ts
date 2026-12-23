@@ -84,7 +84,7 @@ export interface ObjectsInput {
 /** No thing on the design: one list for every render. */
 const NO_THINGS: readonly SiteObject[] = [];
 
-/** The Objects step: its view and its acts (`T-M05-003`). Each change is one Undo step. */
+/** The Objects step: its view and its acts. Each change is one Undo step. */
 export function useObjectsStep(input: ObjectsInput): {
   readonly screen: ObjectsScreen;
   readonly drawn: ObjectsDrawn;

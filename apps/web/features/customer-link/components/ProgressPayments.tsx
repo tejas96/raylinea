@@ -17,7 +17,7 @@ const TONE: Readonly<Record<string, 'success' | 'warning' | 'neutral' | undefine
 };
 
 /**
- * The money as the customer reads it (`F5-57`…`F5-59`): a paid part with its receipt, said as
+ * The money as the customer reads it: a paid part with its receipt, said as
  * recorded by the company and never as confirmed by a bank; the part now due with the company's own
  * UPI and bank and the exact amount, only where the company saved them; the parts ahead. A cancelled
  * project keeps its receipts and shows nothing else.
@@ -146,7 +146,7 @@ function WholeNumber({ sentence, number }: { sentence: string; number: string })
   );
 }
 
-/** How to pay the part now due (`F5-58`): what the company saved, and nothing made up beside it. */
+/** How to pay the part now due: what the company saved, and nothing made up beside it. */
 function PayTo({
   due,
   words,

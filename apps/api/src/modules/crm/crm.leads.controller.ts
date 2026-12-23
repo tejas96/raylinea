@@ -7,8 +7,8 @@ import { CrmLeadsService } from './crm.leads.service';
 import { readerOf } from './internal/reader';
 
 /**
- * The leads reads (`SCR-M02-02` … `04`). Every member reads through their lead scope — a preset
- * that reaches no lead reads an empty list and 404s — and no read is billing-gated (`M12-23`).
+ * The leads reads. Every member reads through their lead scope — a preset
+ * that reaches no lead reads an empty list and 404s — and no read is billing-gated.
  */
 @Controller()
 export class CrmLeadsController {

@@ -1,6 +1,6 @@
 /**
  * The market's identifier, `IN`, as a BRAND so that no app can spell one: a market-conditional
- * code path cannot compile (`F1-04`), and the value is a code, never a label (`F1-09`). A
+ * code path cannot compile, and the value is a code, never a label. A
  * market is added here once; everything else imports it.
  *
  * A key's file reaches this leaf by its path, `../market/code`, never through `../market`:
@@ -12,10 +12,10 @@ declare const MARKET_CODE: unique symbol;
 /** ISO 3166-1 alpha-2, unspeakable outside this package (`CLAUDE.md` §8). */
 export type MarketCode = string & { readonly [MARKET_CODE]: 'market' };
 
-/** India, the one authored market at launch (`F1-06`). */
+/** India, the one authored market at launch. */
 export const IN_MARKET = 'IN' as MarketCode;
 
-/** Every authored market. A stored row may name no other code (`F1-06`). */
+/** Every authored market. A stored row may name no other code. */
 const AUTHORED_MARKETS: readonly MarketCode[] = [IN_MARKET];
 
 /**

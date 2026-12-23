@@ -6,7 +6,7 @@ import { TENANT_DB } from '../../common/db/tenant.token';
 /** My own membership as the shell and the role card read it. */
 export interface MyMembershipRow {
   readonly coachMarksDismissed: number;
-  /** Who last set my roles; null for the founder (`SCR-M01-10` ruling 15). */
+  /** Who last set my roles; null for the founder. */
   readonly rolesSetByName: string | null;
 }
 
@@ -26,7 +26,7 @@ export class MyMembershipRepository {
   constructor(@Inject(TENANT_DB) private readonly db: TenantPool) {}
 
   /**
-   * The first-run coach marks the person has passed here (`M01-16`) and who last set their roles;
+   * The first-run coach marks the person has passed here and who last set their roles;
    * null when they hold no membership. The setter is a member of this company, so the
    * membership-armed `user_account` policy lets the tenant read their name.
    */

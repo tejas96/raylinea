@@ -21,7 +21,7 @@ import {
 import type { SiteDataStore } from './site-data-near';
 
 /**
- * Google's straight-down picture (`T-M05-002`, part g, board G26): the colour picture from the same
+ * Google's straight-down picture: the colour picture from the same
  * height data call, read onto the site's ground round the pin at its own sharpness — a tall wall
  * stands where it is, never leaning over the street. No new call: it is kept with the height map.
  */

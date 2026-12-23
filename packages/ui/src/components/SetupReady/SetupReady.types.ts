@@ -31,7 +31,7 @@ export interface SetupReadyWords {
 }
 
 /**
- * *You're ready*, setup's last screen (`SCR-M01-06`, `M01-26`): the heading with the company read
+ * *You're ready*, setup's last screen: the heading with the company read
  * back, and exactly two doors, each a card with one act — the card itself is not a target (brief
  * decision 4). Door one starts with a real lead; door two opens the demo project and follows
  * `demo`, keeping the ready door's height while it loads or fails, so nothing above it moves.
@@ -47,7 +47,7 @@ export interface SetupReadyProps {
   leaving: boolean;
   onStartWithLead: () => void;
   onOpenDemo: () => void;
-  /** The demo door's *Try again*: *You're ready* is read again (`SCR-M01-06` m-error-demo). */
+  /** The demo door's *Try again*: *You're ready* is read again. */
   onRetryDemo: () => void;
   /** The wall's *Try again* is out: the company is being read again. */
   retrying: boolean;
@@ -55,7 +55,7 @@ export interface SetupReadyProps {
 
 /**
  * The wall's *Try again*: it takes itself away with the wall once the company reads, and focus
- * lands on door one's act, where the person goes next (`F7-23` N5).
+ * lands on door one's act, where the person goes next.
  */
 export interface SetupWallRetryProps {
   label: TranslatedText;

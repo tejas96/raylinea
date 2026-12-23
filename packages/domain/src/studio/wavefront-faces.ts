@@ -3,7 +3,7 @@ import type { FrontResult } from './wavefront-run';
 import type { FrontEdgeKind, FrontHalfEdge } from './wavefront-state';
 
 /**
- * The faces a wavefront run leaves behind (`T-M05-002`, part e): each plane's edges, joined end to
+ * The faces a wavefront run leaves behind: each plane's edges, joined end to
  * end into the rings that bound its face. A plane swept in two places has two faces.
  */
 

@@ -1,5 +1,4 @@
-# You're ready: the corridor's end, whose first door taken closes setup and opens the shell
-# (`SCR-M01-06`).
+# You're ready: the corridor's end, whose first door taken closes setup and opens the shell.
 appId: com.raylinea.app
 ---
 - extendedWaitUntil:

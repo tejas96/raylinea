@@ -23,7 +23,7 @@ interface WebKanbanProps extends KanbanProps {
  * Pipeline board — sunken grey columns, floating functional cards, StatusChip headers.
  *
  * **Two forms, and the component owns the switch on its own width.** Above `stackBelow` the full
- * board scrolls sideways between columns; below it, `M08-10`'s phone answer — ONE COLUMN WITH A
+ * board scrolls sideways between columns; below it, the phone answer — ONE COLUMN WITH A
  * STAGE FILTER, not nine columns stacked. The measurement is published through `onFormChange`,
  * because a screen cannot arrange around a breakpoint it is not told about.
  *

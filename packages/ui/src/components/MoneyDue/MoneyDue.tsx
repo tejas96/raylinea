@@ -17,7 +17,7 @@ import './MoneyDue.css';
 type DueProps = MoneyDueProps & { readonly due: Due };
 
 /**
- * Money due on the web (`SCR-M11-01`): the hero with the total to collect, the late and due-today
+ * Money due on the web: the hero with the total to collect, the late and due-today
  * tiles and what came in this month — or, under a dashboard that holds the cash, a plain head —
  * then the groups, each its first few rows until *Show all*.
  */

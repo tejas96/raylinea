@@ -23,7 +23,7 @@ export interface OwnerAct {
 }
 
 /**
- * Cancellation's writes (`M12-50`). The subscription is written on the admin path, as every
+ * Cancellation's writes. The subscription is written on the admin path, as every
  * billing move is (`app_user` holds SELECT alone); each statement still names the company.
  */
 @Injectable()

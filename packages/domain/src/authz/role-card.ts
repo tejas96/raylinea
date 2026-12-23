@@ -3,7 +3,7 @@ import { can, visibilityIn } from './policy';
 import { inMatrixOrder, type RolePreset } from './roles';
 
 /**
- * The role card (`SCR-M01-10`, `M01-15`): what a person's held presets let them do and what they
+ * The role card: what a person's held presets let them do and what they
  * do not, as closed lines both platforms render (Law 11). Every line is decided by the matrix,
  * so the card can never claim a grant `can` refuses, and a limit one held preset lifts is no
  * limit (brief ruling 4). The words are `packages/i18n`'s, keyed by the line.
@@ -13,7 +13,7 @@ import { inMatrixOrder, type RolePreset } from './roles';
  * What decides a line. A `row` names its matrix row; a `limited(…)` cell there grants the line
  * or denies it, written per line, because a cell's phrase is a narrower act the card cannot
  * print. `leads` reads the leads visibility; `preset` is the one line no row carries (the Field
- * Technician's own work, F2 §F2.1).
+ * Technician's own work).
  */
 export type RoleCardDecider =
   | { readonly kind: 'row'; readonly row: Capability; readonly limited: 'grants' | 'denies' }
@@ -58,7 +58,7 @@ export type RoleCardLineKey = (typeof ROLE_CARD_LINES)[number]['key'];
 
 /**
  * What each preset is told it cannot do — F2's *Not theirs* text for the preset, as lines. The
- * Sales Executive's adds company settings: the locked board draws it, and F2 names company
+ * Sales Executive's adds company settings: the locked board draws it, and the matrix names company
  * settings as not the Sales Manager's either. A line here shows only while no held preset
  * holds it.
  */
@@ -90,7 +90,7 @@ export const ROLE_CARD_LIMITS = {
   marketing: ['leads_edit', 'leads_assign', 'proposals_edit'],
 } as const satisfies Readonly<Record<RolePreset, readonly RoleCardLineKey[]>>;
 
-/** The owners the card's note names before it counts the rest (`SCR-M01-10` ruling 15). */
+/** The owners the card's note names before it counts the rest. */
 export const ROLE_CARD_OWNERS_SHOWN = 2;
 
 export interface RoleCard {

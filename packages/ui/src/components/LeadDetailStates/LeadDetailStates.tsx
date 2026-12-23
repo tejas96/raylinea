@@ -4,7 +4,7 @@ import { LoadingBars } from '../LoadingBars';
 import { UnavailableNote } from '../UnavailableNote';
 import type { LeadDetailStatesProps } from './LeadDetailStates.types';
 
-/** Lead Detail's wait, failure or honest landing on the web (`SCR-M02-04`). */
+/** Lead Detail's wait, failure or honest landing on the web. */
 export function LeadDetailStates({ read, words, onBackToList, focusAfter }: LeadDetailStatesProps) {
   if (read.kind === 'loading') {
     return <LoadingBars bars={['panel', 'control', 'panel', 'row', 'row']} label={words.loading} />;

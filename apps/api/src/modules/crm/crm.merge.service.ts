@@ -13,7 +13,7 @@ import type { LeadReader } from './internal/reader';
 const notFound = () => new NotFoundException('No such customer.');
 
 /**
- * Customer merge (`M02-59`…`M02-63`): the compare read and the one-transaction merge. A customer
+ * Customer merge: the compare read and the one-transaction merge. A customer
  * outside the person's scope or already merged makes the pair unavailable with its reason; a field
  * the two disagree on with no side picked is refused naming each.
  */

@@ -7,7 +7,7 @@ import type { DashboardPartProps } from './OwnerDashboard.logic';
 import { pipelineBarsOf } from './OwnerDashboard.logic';
 
 /**
- * The pipeline by stage (`M13-14`): open leads counted stage by stage — counts only, since a stage
+ * The pipeline by stage: open leads counted stage by stage — counts only, since a stage
  * has no value until proposals price it — closed by this month's won deals on a bar of their own,
  * then the middle won deal when there are won deals to read.
  */

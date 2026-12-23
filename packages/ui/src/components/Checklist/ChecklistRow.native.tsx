@@ -16,7 +16,7 @@ import type { ChecklistItem, ChecklistRowProps, ChecklistWords } from './Checkli
 const BOX = 22;
 const BOX_RADIUS = 7;
 
-/* A step is one tile (`F7-49`): `tileSurface` draws its grey and its flat rest, and it keeps only
+/* A step is one tile: `tileSurface` draws its grey and its flat rest, and it keeps only
    its radius and padding — the web half's `.hg-checklist-row` on `Ground.css`'s tiles list. */
 const styles = StyleSheet.create({
   row: {
@@ -67,7 +67,7 @@ function TickBox({
   printable?: boolean;
 }) {
   const filled = done && printable !== true;
-  /* The opposite of what holds it (`F7-15`): white inside the step's tile. */
+  /* The opposite of what holds it: white inside the step's tile. */
   const { controlFill } = useGround();
   return (
     <View
@@ -127,7 +127,7 @@ function Body({
           {materials}
         </Text>
       )}
-      {/* MS10-10's proof. `href` cannot be followed from inside the design system — opening a URL
+      {/* The proof. `href` cannot be followed from inside the design system — opening a URL
           is the host's act, not a component's — so the touch form fires `onOpen` and the caller
           decides where it goes. */}
       {item.evidence === undefined ? null : (
@@ -157,7 +157,7 @@ function Body({
 
 /**
  * One step. **A tick is a server write, not a checkbox flip** — the box holds its previous state,
- * `item.pending` names the act, the row stays operable, and only confirmed data flips it (`F8-36`).
+ * `item.pending` names the act, the row stays operable, and only confirmed data flips it.
  */
 export function ChecklistRow({ item, number, onToggle, surface, words }: ChecklistRowProps) {
   const { done, waiting, tickLabel } = stepStateOf(item, words);

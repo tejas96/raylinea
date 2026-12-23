@@ -1,4 +1,4 @@
-# Customer Merge (`SCR-M02-06`, `M02-60`, `M02-63`): the company's two records for one family open at
+# Customer Merge: the company's two records for one family open at
 # their address; the review sleeps until each differing field is picked from the record that stays;
 # the confirm names what moves, that no money changes and that it cannot be undone; the merge runs
 # only on its press and lands calm on Open customer, which opens the lead that stayed.

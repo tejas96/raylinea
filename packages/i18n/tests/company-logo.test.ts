@@ -1,5 +1,5 @@
 /**
- * The logo's words on the company profile (`SCR-M01-05`, `logo-invalid-limits-stated`), against the
+ * The logo's words on the company profile (`logo-invalid-limits-stated`), against the
  * real catalogs. No board frame draws them in Hindi or Marathi: every Hindi and Marathi line below
  * is a draft for the native review.
  */

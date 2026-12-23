@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { SteelFlash } from './steel-screen-view';
 
 /**
- * The rows whose steel followed their panels by itself (`T-M05-005`, steel follows the panels): a row
+ * The rows whose steel followed their panels by itself (steel follows the panels): a row
  * nobody changed by hand that was moved or turned in another step, or whose legs or spacing the maker
  * gave anew — an end pulled, a panel put in, a row added after the yes. Their numbers flash once as the
  * Structure step is taken in hand again; a change a person makes in the step itself never flashes,

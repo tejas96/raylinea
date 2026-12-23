@@ -2,8 +2,8 @@ import type { StudioDocument } from './document';
 import type { GroundPoint } from './ground';
 
 /**
- * Where the tape starts on a roof where no two walls meet near the steel, or the corner is blocked
- * (`T-M05-005`): any two points a person taps — the start, and the way it runs. The roof's floor
+ * Where the tape starts on a roof where no two walls meet near the steel, or the corner is blocked:
+ * any two points a person taps — the start, and the way it runs. The roof's floor
  * keeps them (`floors[].start`), so the leg plan reads every leg from there. One Undo step.
  */
 export function steelTapeStarted(

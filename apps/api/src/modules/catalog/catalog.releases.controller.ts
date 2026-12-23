@@ -15,7 +15,7 @@ export class CatalogReleasesController {
   constructor(@Inject(CatalogReleasesService) private readonly releases: CatalogReleasesService) {}
 
   @TsRestHandler(catalogReleasesContract)
-  // Every door is the manage grant's (§M01.4): Finance's limited cell passes it to read the
+  // Every door is the manage grant's: Finance's limited cell passes it to read the
   // prices a line carries, and the service refuses its publish (c6).
   @RouteBillingMap(catalogReleasesContract, { publish: 'ungated' })
   @RouteAccessMap(catalogReleasesContract, {

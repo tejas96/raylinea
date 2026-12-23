@@ -7,7 +7,7 @@ import {
 } from '../../src/format/scripts';
 
 /**
- * `F3-09` and `F3-13`: a line that mixes scripts is normal, and on a platform with no
+ * A line that mixes scripts is normal, and on a platform with no
  * per-codepoint fallback the runs are resolved explicitly. These tables are the resolution —
  * the same answer a browser reaches from a font stack, so the two platforms agree (Law 7).
  */
@@ -26,7 +26,7 @@ const STACK: ScriptStack = [
   },
 ];
 
-describe('splitScriptRuns — which face draws which run (F3-09, F3-13)', () => {
+describe('splitScriptRuns — which face draws which run', () => {
   it('returns nothing for nothing', () => {
     expect(splitScriptRuns('', STACK)).toEqual([]);
   });
@@ -66,7 +66,7 @@ describe('splitScriptRuns — which face draws which run (F3-09, F3-13)', () => 
 
   it('keeps a character no bundled face covers inside the run beside it', () => {
     // A joiner decides whether क् + ष draws as the conjunct क्ष. Cut the run at it and the
-    // conjunct breaks — which is the F3-15 output no document may carry.
+    // conjunct breaks — which is the output no document may carry.
     expect(splitScriptRuns('क्‍ष', STACK)).toEqual([{ text: 'क्‍ष', family: DEVANAGARI }]);
   });
 
@@ -86,7 +86,7 @@ describe('splitScriptRuns — which face draws which run (F3-09, F3-13)', () => 
   });
 });
 
-describe('isBrandFaceRun — only the brand face is tracked (F3-13)', () => {
+describe('isBrandFaceRun — only the brand face is tracked', () => {
   it.each([
     [{ text: '5 kW ', family: LATIN }, true],
     [{ text: 'सिस्टम', family: DEVANAGARI }, false],
@@ -96,7 +96,7 @@ describe('isBrandFaceRun — only the brand face is tracked (F3-13)', () => {
   });
 });
 
-describe('lineBoxRaisedTo — a script floor raises a line, a larger drawn box is kept (F3-17)', () => {
+describe('lineBoxRaisedTo — a script floor raises a line, a larger drawn box is kept', () => {
   it.each([
     [0, 20, undefined],
     [24, 23, 24],

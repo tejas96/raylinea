@@ -46,12 +46,12 @@ export type SuccessRecorded =
   | { readonly kind: 'another currency'; readonly companyCurrency: string };
 
 /**
- * Charge truth's one transaction (`M12-09`). A gateway's messages cross every company, so this rides
+ * Charge truth's one transaction. A gateway's messages cross every company, so this rides
  * the admin pool. The subscription row is read `FOR UPDATE` first: a charge, a failure and the
  * timers' conditional move each find it where the one before left it. What a charge does is
  * domain's; the caller hands it in as `decide`.
  *
- * The invoice (`M12-44`) with the overage add-ons the debit collected (`M12-35`), the entitlement recompute (`M12-16`) and the dunning clear (`M12-39`)
+ * The invoice with the overage add-ons the debit collected, the entitlement recompute and the dunning clear
  * ride `recordSuccess`'s transaction: every recorded payment issues its invoice, a dead one's too.
  */
 @Injectable()
@@ -159,7 +159,7 @@ export class ChargeAdminRepository {
   }
 
   /**
-   * A renewal still unpaid at its due moment is the failed charge (`M12-05`): its invoice turns
+   * A renewal still unpaid at its due moment is the failed charge: its invoice turns
    * `failed`, and the row moves as a failure moves it, at that moment, in one transaction. The
    * row's lock comes first, so a payment landing at the same moment either paid the invoice
    * already — nothing changes — or waits and then pays the `failed` one. `null`: no longer

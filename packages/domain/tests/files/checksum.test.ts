@@ -3,7 +3,7 @@ import { checksumSha256Of } from '../../src/files/checksum';
 import { base64Of, bytesOfBase64 } from '../../src/format/base64';
 
 /**
- * The checksum a device declares a file with (`T-FPLAT-035`): the store holds the upload to it, so
+ * The checksum a device declares a file with: the store holds the upload to it, so
  * a device that computed another value could never store a file.
  */
 const bytesOf = (text: string) => Uint8Array.from([...text].map((letter) => letter.charCodeAt(0)));

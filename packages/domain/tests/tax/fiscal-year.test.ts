@@ -3,7 +3,7 @@ import { creditNoteNumber, fiscalYearOf, invoiceNumber } from '../../src/tax/fis
 
 const KOLKATA = 'Asia/Kolkata';
 
-describe('fiscalYearOf and invoiceNumber — a platform invoice’s number (M12-44, F1-30)', () => {
+describe('fiscalYearOf and invoiceNumber — a platform invoice’s number', () => {
   it.each([
     { name: 'the last moment of March in India', at: '2027-03-31T18:29:59.999Z', year: '2026-27' },
     { name: 'the first moment of April in India', at: '2027-03-31T18:30:00.000Z', year: '2027-28' },
@@ -29,7 +29,7 @@ describe('fiscalYearOf and invoiceNumber — a platform invoice’s number (M12-
   });
 });
 
-describe('creditNoteNumber — a credit note’s own series, never read as an invoice’s (M12-47)', () => {
+describe('creditNoteNumber — a credit note’s own series, never read as an invoice’s', () => {
   it.each([
     [1, 'CN-2026-27/000001'],
     [42, 'CN-2026-27/000042'],

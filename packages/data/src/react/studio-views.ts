@@ -28,8 +28,8 @@ import { fitsSave } from './studio-document-wire';
 import { sitePhasesOf } from './use-supply-save';
 
 /**
- * The camera's view picked (`T-M05-002`, part a): a view that waits for a roof is not taken,
- * whoever asks for it. LiDAR is 3D only (`T-M05-002g`): the top view turns it off, and the LiDAR
+ * The camera's view picked: a view that waits for a roof is not taken,
+ * whoever asks for it. LiDAR is 3D only: the top view turns it off, and the LiDAR
  * button brings it back. A new roof is drawn, or typed, in the top view only: leaving it in the Roof
  * step drops the draft; in another step the draft waits for the Roof step. A roof's sheet stays open in
  * either view: its height in hand is kept first, and a height that is refused keeps the view, with its
@@ -75,7 +75,7 @@ export function pictureUpdatedFor(
  * Drawing happens in the top view only: the camera flies there first. A roof's sheet is the 3D
  * view's: its height is kept and it closes, as when the top view is picked; a height that is
  * refused keeps the sheet, and nothing is drawn. With `corners` the drawing starts from them,
- * ready for Close shape: a stair or lift room the Objects step found (`T-M05-003`, owner ruling).
+ * ready for Close shape: a stair or lift room the Objects step found (owner ruling).
  * LiDAR is 3D only: it goes off with the flight, as when the top view is picked (`seeOf`), so Make it
  * a roof or Go to Roof from inside LiDAR never leaves it on behind the top view.
  */
@@ -122,8 +122,8 @@ export function changeOf(
 ): DesignChange {
   return (next, asks) => {
     if (!editable || next === latest.current) return false;
-    // What stands on a roof — a thing, a row of panels — rides with it in the same step
-    // (`T-M05-003`, `T-M05-004`), so one Undo brings both back; a thing on the ground goes to its
+    // What stands on a roof — a thing, a row of panels — rides with it in the same step,
+    // so one Undo brings both back; a thing on the ground goes to its
     // place on a picture switched to, in the same step too.
     const ridden = historyWithObjectPlaces(
       latest.current,

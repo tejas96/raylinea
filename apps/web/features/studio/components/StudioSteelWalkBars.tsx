@@ -4,7 +4,7 @@ import { Button, ShellGlyph, useFormat } from '@raylinea/ui';
 import type { WalksFacts } from './walks-facts';
 
 /**
- * The walkway bars at the foot (`T-M05-005`, `K07`): drawing one by taps along the roof, and shaping
+ * The walkway bars at the foot: drawing one by taps along the roof, and shaping
  * one — its ends and corners pulled in the 3D, a corner added, split with a piece between, deleted. One
  * white pill on a laptop; full width on a phone, the blue button beside the words and the other acts in
  * a row under them.

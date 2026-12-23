@@ -10,7 +10,7 @@ import {
 import { z } from 'zod';
 
 /*
- * The customer link's closed sets (`F5-21`, `F5-27`, `F5-29`), each derived from domain's tuple —
+ * The customer link's closed sets, each derived from domain's tuple —
  * the wire's writes and the store's enums read one list (invariant `enum-parity`).
  */
 

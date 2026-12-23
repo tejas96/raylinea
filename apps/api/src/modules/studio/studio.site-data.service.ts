@@ -52,8 +52,8 @@ function pinBuildingOf(pin: Coordinate, answer: BuildingAnswer | null): GroundPo
 }
 
 /**
- * The site data of a design (`T-M05-002`, part g): read inside the request that opens the studio,
- * since its answer is what that request needs (`07-integrations.md` §1). Google's height map, one
+ * The site data of a design: read inside the request that opens the studio,
+ * since its answer is what that request needs. Google's height map, one
  * call for each group of roofs, and its building data at the pin and each roof's middle; where it
  * has none, OpenStreetMap's outlines; the far hills and the sky's share of light from PVGIS; the
  * time zone from the point. Each

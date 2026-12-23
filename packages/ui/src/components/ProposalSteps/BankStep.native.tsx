@@ -38,7 +38,7 @@ function BankFields({
 }
 
 /**
- * Step 11 (`M06-17`, `T-M06-013`): the account as the customer reads it, one switch to print it or
+ * Step 11: the account as the customer reads it, one switch to print it or
  * not, and the fields only for who may write the company's account — anyone else reads who can.
  */
 export function BankStep({

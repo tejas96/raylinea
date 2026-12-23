@@ -6,7 +6,7 @@ import { invite, member, NOW, VIEWER } from './team-fixtures';
 
 const names = (rows: readonly TeamRow[]) => rows.map((row) => row.name);
 
-describe('teamRoster — the order the list renders in (AC-10)', () => {
+describe('teamRoster — the order the list renders in', () => {
   const owner = member('Rajesh Kulkarni', { userId: VIEWER, roles: ['epc_owner'] });
   const amit = member('Amit Rane');
   const anjali = member('Anjali Kulkarni');
@@ -63,7 +63,7 @@ describe('teamRoster — the order the list renders in (AC-10)', () => {
   });
 
   it.each(['revoked', 'declined', 'accepted'] as const)(
-    'lets a newest %s invite hide an older expired one for the phone (AC-22)',
+    'lets a newest %s invite hide an older expired one for the phone',
     (status) => {
       const phone = '+919700000098';
       const older = invite('Priya D', 12, { phoneE164: phone, status: 'expired' });
@@ -72,7 +72,7 @@ describe('teamRoster — the order the list renders in (AC-10)', () => {
     },
   );
 
-  it('lists a newest expired invite over an older revoked one (AC-22)', () => {
+  it('lists a newest expired invite over an older revoked one', () => {
     const phone = '+919700000097';
     const older = invite('Priya D', 20, { phoneE164: phone, status: 'revoked' });
     const newest = invite('Priya Deshmukh', 9, { phoneE164: phone, status: 'expired' });
@@ -99,7 +99,7 @@ describe('teamRoster — the order the list renders in (AC-10)', () => {
   });
 });
 
-describe('teamRoster — a pending invite’s seven days (AC-11)', () => {
+describe('teamRoster — a pending invite’s seven days', () => {
   it.each([
     [0, 'invited', 1],
     [0.5, 'invited', 1],
@@ -141,7 +141,7 @@ describe('teamRoster — a pending invite’s seven days (AC-11)', () => {
   });
 });
 
-describe('teamRosterView — search, the Status chips and the head count (AC-7, AC-15)', () => {
+describe('teamRosterView — search, the Status chips and the head count', () => {
   const rows = teamRoster(
     [
       member('Rajesh Kulkarni', { userId: VIEWER }),

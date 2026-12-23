@@ -102,8 +102,8 @@ export interface LeadDetailCardsWords<Failure> {
 }
 
 /**
- * **Who to reach and what has happened** on Lead Detail (`SCR-M02-04`, `M02-32`, `M02-34`,
- * `M02-37`), both platforms: the contacts with the calling facts, and the six sections — the
+ * **Who to reach and what has happened** on Lead Detail,
+ * both platforms: the contacts with the calling facts, and the six sections — the
  * timeline, the site, designs, proposals, tasks and files. What they read and press is
  * `useLeadDetailScreen`'s; the screen supplies its timeline, its dialler and its file chooser.
  */

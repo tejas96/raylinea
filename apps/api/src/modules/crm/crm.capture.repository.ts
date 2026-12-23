@@ -30,20 +30,20 @@ import { recordActivity } from './crm.timeline.repository';
 import type { LeadMoney } from './internal/lead-wire';
 import type { LeadReader } from './internal/reader';
 
-/** What a quick add typed (`M02-01`), its number already pack-normalised (`M02-02`). */
+/** What a quick add typed, its number already pack-normalised. */
 export interface CaptureInput {
   readonly phoneE164: string;
   readonly name: string | null;
   readonly city: string | null;
   readonly segment: DealSegment | null;
   readonly capturedAt: Date;
-  /** The existing customer who referred the lead (`M02-16`)… */
+  /** The existing customer who referred the lead… */
   readonly referrerId: string | null;
   /** …or the name typed for a referrer who is not one; at most one of the two is set. */
   readonly referredByName: string | null;
-  /** Create anyway (`M02-12`): the customer the number met, and why both are kept. */
+  /** Create anyway: the customer the number met, and why both are kept. */
   readonly keepBoth: { readonly otherCustomerId: string; readonly reason: string } | null;
-  /** *New proposal*'s capture: the lead is its maker's from the start (`T-M06-001`). */
+  /** *New proposal*'s capture: the lead is its maker's from the start. */
   readonly ownedByCapturer: boolean;
 }
 
@@ -61,7 +61,7 @@ interface KeptBeside {
 }
 
 /**
- * Capture's writes (`M02-01`…`M02-16`, `M02-66`) on the runtime pool: the number's lock, the
+ * Capture's writes on the runtime pool: the number's lock, the
  * dedupe re-check and the new customer with its lead, in ONE transaction — so of two same-moment
  * saves of one number the second meets the first's record and writes nothing.
  */
@@ -70,7 +70,7 @@ export class CrmCaptureRepository {
   // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
   constructor(@Inject(TENANT_DB) private readonly db: TenantPool) {}
 
-  /** The live check (`M02-07`): what the number belongs to, as this reader's sheet shows it. */
+  /** The live check: what the number belongs to, as this reader's sheet shows it. */
   async match(reader: LeadReader, phoneE164: string): Promise<DedupeMatchWire | null> {
     return this.db.withTenantTransaction(reader.tenantId, async (tx) => {
       const match = await phoneMatchOf(tx, reader, phoneE164);
@@ -79,10 +79,10 @@ export class CrmCaptureRepository {
   }
 
   /**
-   * A new customer and lead. A retry with its key answers the first lead (`F4-07`); a number
+   * A new customer and lead. A retry with its key answers the first lead; a number
    * someone already holds answers the sheet's facts unless kept both beside that very customer,
    * whom the reader must be able to see — as they must the referrer. A lead captured outside the
-   * calling window gets its first call-back, due at the window's next opening (`M02-15`).
+   * calling window gets its first call-back, due at the window's next opening.
    */
   async create(
     reader: LeadReader,
@@ -167,8 +167,8 @@ async function detailOf(
 }
 
 /**
- * The customer and their lead, waiting unassigned at `new` (`M02-50`), its creation on the
- * timeline, and the referral on both records (`M02-16`).
+ * The customer and their lead, waiting unassigned at `new`, its creation on the
+ * timeline, and the referral on both records.
  */
 async function writeCapture(
   tx: DbTransaction,
@@ -247,7 +247,7 @@ async function nameOf(
 }
 
 /**
- * Create anyway (`M02-12`): the two customers linked with the reason, the reason on both
+ * Create anyway: the two customers linked with the reason, the reason on both
  * customers' leads with who and when, and the act in the audit log naming the kept customer.
  */
 async function keepBoth(

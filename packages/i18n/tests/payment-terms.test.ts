@@ -1,5 +1,5 @@
 /**
- * The Payment terms page's chosen words (`SCR-M01-20`), against the real catalogs: the meter's
+ * The Payment terms page's chosen words, against the real catalogs: the meter's
  * line and the save's refusal off the one verdict, the saved line, and every stage's words. Every
  * Hindi and Marathi line is a draft for the native review.
  */
@@ -20,7 +20,7 @@ beforeAll(async () => {
 const verdictOf = (...shares: number[]) => allocationVerdict(shares.map(basisPoints));
 const formats = { date: () => '22 Aug 2026' };
 
-describe('the meter’s line and the save’s refusal read one verdict (M01-54)', () => {
+describe('the meter’s line and the save’s refusal read one verdict', () => {
   it.each([
     {
       shares: [1000, 6000, 2000],
@@ -76,7 +76,7 @@ describe('the page’s named words', () => {
   });
 });
 
-describe('every stage’s words (SCR-M01-20, decision 1)', () => {
+describe('every stage’s words', () => {
   it('gives every chain stage a short form and a sentence, in Hindi too', () => {
     const english = stageWords(en);
     const hindi = stageWords(hi);

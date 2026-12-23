@@ -34,7 +34,7 @@ import { type StudioPicture, tracedOnOf } from './studio-document-state';
 export type { RoofMoves, RoofStepView, SizeCardView } from './roof-step-view';
 
 /**
- * The roof step's state and moves (`T-M05-002`, part b, Law 11): the reducer's state, each event
+ * The roof step's state and moves: the reducer's state, each event
  * run over the design as it stands, and an act that ends committed as one change. The studio's
  * own hook holds the history and the save; this one only asks it to change.
  */

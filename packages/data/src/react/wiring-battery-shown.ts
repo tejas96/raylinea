@@ -1,7 +1,7 @@
 import type { Backup, BatteryPick, BoxId, StudioWiring, WiredBattery } from '@raylinea/domain';
 import type { InverterNamed } from './wiring-inverter-name';
 
-/** What the cards of a battery show (`T-M05-006`), as values: the page says the words. */
+/** What the cards of a battery show, as values: the page says the words. */
 
 /** Whether it works where it is offered or stands: as it is, only with another inverter that has a port for it, or not. */
 export type BatteryFits = 'here' | 'with_hybrid' | 'no';

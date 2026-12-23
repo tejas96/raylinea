@@ -25,7 +25,7 @@ import { useProjectMoves } from '../hooks/use-project-moves';
 import { styles } from '../styles';
 
 /**
- * A project's install steps on the phone (`SCR-M08-04`), from the hero's *Steps and photos*: the
+ * A project's install steps on the phone, from the hero's *Steps and photos*: the
  * large title says the steps done, then the crew, how to get in and the installer's own steps — a
  * large tick and a photo each — with the one sheet (how to get in) and the toast an act leaves.
  */

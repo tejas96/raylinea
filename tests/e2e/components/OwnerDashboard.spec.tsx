@@ -8,7 +8,7 @@ import { expectTouchFloor } from '../support/touch-target';
 import { OwnerDashboardAsRead } from './OwnerDashboard.story';
 
 /**
- * The owner dashboard (`SCR-M13-01`, sample B): what needs you now as the hero — one at a time at
+ * The owner dashboard (sample B): what needs you now as the hero — one at a time at
  * 375, every item in a row at 1280 — then cash, won against the target, the forecast's gap, the
  * pipeline and win/loss, then the export; its loading and failed reads; the inline target.
  */

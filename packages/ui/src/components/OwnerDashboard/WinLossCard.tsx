@@ -7,7 +7,7 @@ import type { DashboardPartProps } from './OwnerDashboard.logic';
 import { lostBarsOf, percentOf } from './OwnerDashboard.logic';
 
 /**
- * Win and loss on closed deals over the window (`M13-23`, `M13-27`): the rate once enough deals
+ * Win and loss on closed deals over the window: the rate once enough deals
  * have closed for it to mean something, else the honest counts; then why deals were lost, the
  * commonest reason first.
  */

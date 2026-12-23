@@ -1,5 +1,5 @@
 /**
- * A drone map's pixels as a piece draws them (`T-M05-002d`): the map's own see-through band kept,
+ * A drone map's pixels as a piece draws them: the map's own see-through band kept,
  * and a pixel whose every band is the value the file names as empty (GDAL's no-data) made
  * see-through — so a map's ragged edge lies on the ground, never as a black or white frame.
  */

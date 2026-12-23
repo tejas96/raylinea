@@ -1,5 +1,5 @@
 /*
- * The import's read step (`T-M01-030c` AC-10), against REAL state: a stored price list becomes its
+ * The import's read step, against REAL state: a stored price list becomes its
  * sheets as the file wrote them — once, however often Temporal retries the step — and a file that
  * cannot be read, or a store that stays down, ends the job `unreadable` with the reason step 1
  * shows. The step is called as the step host calls it; Temporal's own client only records.

@@ -11,7 +11,7 @@ import type { Standing } from './panels-total';
 import type { PanelCatalog } from './use-panel-catalog';
 import type { SunYieldRead } from './use-sun-yield';
 
-/** What the card that offers a layout reads of the design and of the customer's need (`T-M05-004`). */
+/** What the card that offers a layout reads of the design and of the customer's need. */
 export interface CardInput {
   readonly state: PanelsStepState;
   readonly document: StudioDocument | null;

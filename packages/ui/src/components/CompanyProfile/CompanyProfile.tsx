@@ -11,7 +11,7 @@ import { Letterhead } from './CompanyProfileLetterhead';
 import { ProfileSet } from './CompanyProfileSets';
 
 /**
- * The company profile (`SCR-M01-05`). In setup it fills the door's frame; in settings it is the
+ * The company profile. In setup it fills the door's frame; in settings it is the
  * shell's page. Under the door's breakpoint it is the column alone; from it the column stands on
  * the left at the list's wide measure, beside a letterhead that shows what the fields hold
  * (`d-default`, `d-settings`). A profile that could not be read has no letterhead. In settings the

@@ -33,7 +33,7 @@ import { readOf } from './read';
 import { type ChosenPicture, useCompanyLogo } from './use-company-logo';
 import { useSession } from './use-session';
 
-/** The Branding page as both screens consume it (Law 11, `SCR-M01-18`). */
+/** The Branding page as both screens consume it. */
 export interface BrandingPage {
   /** Branding and the profile as saved; `failed` when a read got no answer before they came. */
   readonly read: Read<BrandingSaved>;
@@ -48,7 +48,7 @@ export interface BrandingPage {
   readonly saving: boolean;
   /** The company's facts as the cover prints them (`companyLetterhead`): name, address, registration. */
   readonly company: CompanyLetterhead | null;
-  /** What both previews print, from the draft: the tenant's own values only (`T-M01-029`). */
+  /** What both previews print, from the draft: the tenant's own values only. */
   readonly cover: BrandingCover | null;
   readonly logo: CompanyLogoCaptureFacts;
   /** The last chosen file's name, which a refusal names it by; `null` where the device gave none. */
@@ -89,10 +89,10 @@ function wireOf(write: BrandingDraftWrite): BrandingSave {
 class LogoNotSaved extends Error {}
 
 /**
- * `SCR-M01-18`'s reads and its one save. Nothing is written before the act; a chosen logo is held
+ * The Branding page's reads and its one save. Nothing is written before the act; a chosen logo is held
  * on the device, stored at the act, and sent with the branding in ONE write, which the api lands
  * in one transaction. The answer replaces the branding held here and the profile's logo, so the
- * Business profile page shows the same logo without a read (`D237`).
+ * Business profile page shows the same logo without a read.
  */
 export function useBranding(): BrandingPage {
   const { user } = useSession();

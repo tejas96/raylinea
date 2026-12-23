@@ -6,7 +6,7 @@ import { pointInside } from './roof-shape';
 import { sunAt } from './sun';
 
 /**
- * Best spot (`T-M05-003`, frame 16): for a thing that can move, the place on its roof where its
+ * Best spot (frame 16): for a thing that can move, the place on its roof where its
  * shadow falls on the roof least over a year — the 21st of each month, every hour from 8:00 to
  * 17:00 — kept a half-size and its keep-clear gap in from the roof's edge.
  */
@@ -114,7 +114,7 @@ function takenWith(input: BestSpotInput, suns: readonly Sun[]): number {
 }
 
 /**
- * The share of the roof's sun over a year a thing takes (`T-M05-003`, frame 14, the Sun label):
+ * The share of the roof's sun over a year a thing takes (frame 14, the Sun label):
  * the hours its shadow lies on the roof, over the hours of sun the whole roof gets — each sampled
  * every half metre. Shade the roof already has is not taken off, so it reads a little high there.
  */
@@ -140,7 +140,7 @@ export interface SunTakenInput {
 }
 
 /**
- * The Sun label's share (`T-M05-003`, frames 14 and 15): the most of any one roof's yearly sun the
+ * The Sun label's share (frames 14 and 15): the most of any one roof's yearly sun the
  * thing takes. On its own roof all of it shades that roof, on a slope too; any other roof only
  * the part of it above that roof's top can shade, so a tree no taller than a roof takes none of
  * it. A hole is not a roof of its own.

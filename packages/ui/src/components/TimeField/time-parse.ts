@@ -58,7 +58,7 @@ export function isSameTime(a: string, b: string): boolean {
 }
 
 /**
- * What the user reads. THE VALUE IS 24-HOUR; THE DISPLAY IS THE MARKET'S (F1 / F3-20). "HH:MM" is
+ * What the user reads. THE VALUE IS 24-HOUR; THE DISPLAY IS THE MARKET'S. "HH:MM" is
  * the storage and prop spelling everywhere — one canonical form means no AM/PM ambiguity in the
  * data — while what a user reads follows the pack's clock, so a 12-hour market renders "5:00 PM".
  *

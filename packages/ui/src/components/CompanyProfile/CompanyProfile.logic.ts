@@ -20,7 +20,7 @@ import type {
 } from './CompanyProfile.types';
 
 /**
- * The density the parts are drawn at (`F7-17`): expressive in the setup corridor, functional in
+ * The density the parts are drawn at: expressive in the setup corridor, functional in
  * settings — the list headers and the option cards; every field keeps its size (the record's
  * decision 4 and gap 10).
  */
@@ -96,7 +96,7 @@ export interface ProfileSetSpec {
 type FieldFacts = Pick<ProfileFieldSpec, 'field' | 'label'> & Partial<ProfileFieldSpec>;
 
 /**
- * What a part asks in text fields (`SCR-M01-05`), one answer both halves draw. What you sell is
+ * What a part asks in text fields, one answer both halves draw. What you sell is
  * cards and a figure, not text: it returns none, and each half draws it from the same words.
  */
 export function profileSet(
@@ -183,7 +183,7 @@ export function profileSet(
  * The typical size's field (`m-declarations-open`), one answer both halves draw. It reports as
  * typed, because the act is pressed without leaving it; a stepper never takes it under nothing;
  * and only a figure domain reads as a declaration carries the tier — a 0 or an empty box has no
- * figure a tier could qualify (`F8-01`), and the part's header already reads it as not declared.
+ * figure a tier could qualify, and the part's header already reads it as not declared.
  */
 export function sizeField(
   words: CompanyProfileWords['declarations'],

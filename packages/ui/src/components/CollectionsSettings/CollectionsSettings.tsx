@@ -14,7 +14,7 @@ import type { CollectionsSettingsProps } from './CollectionsSettings.types';
 import './CollectionsSettings.css';
 
 /**
- * How customers pay the company, on the web (`SCR-M11-04`): the UPI ID and shown name with their
+ * How customers pay the company, on the web: the UPI ID and shown name with their
  * one save, the one-rupee test QR, the bank from the business profile, and the ways to record.
  */
 export function CollectionsSettings(props: CollectionsSettingsProps) {

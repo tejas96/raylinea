@@ -15,9 +15,9 @@ interface AddressCount {
 }
 
 /**
- * The ceilings over every public link route (`F5-78`, `T-F5-004`), counted in this process's memory
+ * The ceilings over every public link route, counted in this process's memory
  * for the running minute and nothing else — never stored, never logged, so a restart forgets them
- * and no address outlives its minute (`F5-29`). Each network address gets its own share, so one
+ * and no address outlives its minute. Each network address gets its own share, so one
  * caller meets a 429 with the wait while every other customer still reads; the count over all
  * addresses together is only a backstop, far above one address's share. The per-link ceilings,
  * which a family reading across an evening never meets, are counted over the link's own rows.

@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation';
 import { HOME_ROUTE, LOGIN_ROUTE } from './constants';
 
 /**
- * An address no route serves (`SCR-M01-01` `m-not-found`, `d-not-found`): what happened, in the
+ * An address no route serves: what happened, in the
  * reader's language, under the front door's header, and one way home — sign in when signed out,
  * the home when signed in. A door the shell does not offer is the shell's own `ShellNotFoundScreen`.
  */

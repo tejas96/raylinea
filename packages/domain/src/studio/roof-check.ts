@@ -4,10 +4,10 @@ import { between, CORNER_GAP_M, edgesCross } from './roof-shape';
 import type { Guide, RoofSnap } from './roof-snap';
 
 /**
- * What every change to a standing roof answers (`T-M05-002`, part b): the design after it, or why
+ * What every change to a standing roof answers: the design after it, or why
  * it is not made. Every change works on the whole document, so one change is one Undo, and is
  * checked the same way: no edges that cross, nothing past the site's reach. No roof is refused for
- * lying over another (`T-M05-002`, part e).
+ * lying over another.
  */
 
 /** Why a change is not made. */

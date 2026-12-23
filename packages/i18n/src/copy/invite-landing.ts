@@ -1,6 +1,6 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
- * The words of the invite landing (`SCR-M01-08`, `M01-13`), for the frame domain's
+ * The words of the invite landing, for the frame domain's
  * `inviteLandingFrame` decides — authored once for both platforms (Law 11). The code area is the
  * door's own family (`signInWords`), so a cap, the lock or a failed send reads as it does on the
  * front door; only the landing's parts and the board's code words are its own.
@@ -195,7 +195,7 @@ function inviteHead(
   invite: InviteFacts | null,
 ): Pick<InviteLandingWords, 'inviter' | 'title' | 'facts'> {
   if (invite === null) return { inviter: null, title: null, facts: null };
-  // Only the founder's preset may invite (`F2.M01.manage-team`), so the label is its name (brief decision 3, D217).
+  // Only the founder's preset may invite (`F2.M01.manage-team`), so the label is its name (brief decision 3).
   const role = presetName(translate, FOUNDER_ROLE);
   return {
     inviter: {

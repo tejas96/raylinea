@@ -17,11 +17,11 @@ import { HeroPanel } from '../HeroPanel/HeroPanel.native';
 import { LottieMoment } from '../LottieMoment/LottieMoment.native';
 import type { SetupReadyDoorWords, SetupReadyProps, SetupWallRetryProps } from './SetupReady.types';
 
-/* The board's `iconCircle`: each door's mark in a 40 circle (`SCR-M01-06`). */
+/* The board's `iconCircle`: each door's mark in a 40 circle. */
 const DOOR_CIRCLE = 40;
 
 /**
- * *You're ready* in the phone's one column (`SCR-M01-06` m-default): the heading and the company
+ * *You're ready* in the phone's one column: the heading and the company
  * line under the wordmark, then the two doors stacked, the spare room below the last one.
  */
 export function SetupReady({
@@ -171,7 +171,7 @@ function Door({
 /**
  * Door two. While the demo is not ready the ready door still lays out, unseen and out of reach, and
  * the card's loading or error form is drawn over it, so door two keeps the ready door's size in
- * every language. Its *Try again* reads the screen again until the demo can be read (`T-M01-029`).
+ * every language. Its *Try again* reads the screen again until the demo can be read.
  */
 function DemoDoorCard({
   demo,

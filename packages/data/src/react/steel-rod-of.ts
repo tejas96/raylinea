@@ -13,7 +13,7 @@ import { steelLengthIn } from './steel-length-typing';
 import type { SteelRodActs } from './steel-rod-view';
 
 /**
- * A lightning rod as the Structure step shows it (`T-M05-005`): the Panels step's
+ * A lightning rod as the Structure step shows it: the Panels step's
  * rod, on its own foot beside the row, never on the frame; its height and how far it stands from the
  * nearest row's footprint.
  */

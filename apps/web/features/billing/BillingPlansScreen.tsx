@@ -15,11 +15,11 @@ import { useRef, useState } from 'react';
 import { usePlansAdapter } from './hooks/use-plans-adapter';
 import './billing-plans.css';
 
-/** The room from which the plans stand side by side and the matrix is whole (`SCR-M12-03` 1536). */
+/** The room from which the plans stand side by side and the matrix is whole. */
 const PLANS_COLUMNS_FROM = theme.layout['bp-desktop'];
 
 /**
- * The plans behind Billing on the web (`SCR-M12-03`): `Your plan`, the cycle, the plans, the act
+ * The plans behind Billing on the web: `Your plan`, the cycle, the plans, the act
  * and the comparison, and the review as the non-modal side panel at width — the settings list
  * steps aside for the plans (decision 9). What is read and acted on is
  * `usePlanSelectionScreen`'s and what is drawn `planSelectionPageOf`'s, the phone's too; this holds

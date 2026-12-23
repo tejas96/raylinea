@@ -1,12 +1,12 @@
 import type { CatalogSource, ComponentKind, PanelTechnology } from './vocabulary';
 
 /**
- * Catalog settings' view-model (`SCR-M01-15`): the orders the list sorts by, what the filter
+ * Catalog settings' view-model: the orders the list sorts by, what the filter
  * holds, which layer an item reads as and which tier supplied each of its money fields. Both
  * platforms read it, so neither screen holds the rule.
  */
 
-/** The list's orders. `preferred` is the shipped order and the default (`M01-38`). */
+/** The list's orders. `preferred` is the shipped order and the default. */
 export const CATALOG_SORTS = ['preferred', 'name', 'price', 'recent'] as const;
 export type CatalogSort = (typeof CATALOG_SORTS)[number];
 
@@ -91,7 +91,7 @@ export interface TierRow {
 }
 
 /**
- * Why each money field shows what it shows (`M01-32`, `M01-37`). A platform item carries no
+ * Why each money field shows what it shows. A platform item carries no
  * price, so a missing price is named against its own layer; a missing tax is the pack's gap.
  * `null` for a reader the wire hides money from.
  */
@@ -143,7 +143,7 @@ export type ReleaseFieldChange =
     };
 
 /**
- * What a release line moved, field by field (`M01-43`, its before-and-after). An addition names
+ * What a release line moved, field by field (its before-and-after). An addition names
  * only what it set — a first price shows as *New* with no before (brief) — never its defaults.
  */
 export function releaseFieldChanges(

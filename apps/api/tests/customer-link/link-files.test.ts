@@ -23,8 +23,8 @@ import {
 } from './support';
 
 /**
- * The link's files, the renderer's read and a merge (`T-F5-006`, `T-F5-009`, `T-M06-017`; `F5-21`,
- * `F5-38`, `M02-60`): the PDF and every file are reached by the token and checked against the
+ * The link's files, the renderer's read and a merge:
+ * the PDF and every file are reached by the token and checked against the
  * link's phase; the print page reads a frozen version behind its grant; a merged customer's link
  * keeps working.
  */
@@ -60,7 +60,7 @@ describe.skipIf(skip)('A link’s files and its merge, over HTTP against a migra
     await world.close();
   });
 
-  it('the token reaches the kept PDF of the version the page shows, and a dead link reaches none (F5-21, F5-38)', async () => {
+  it('the token reaches the kept PDF of the version the page shows, and a dead link reaches none', async () => {
     const deal = await aSharedDeal();
     const version = { tenantId: tenantId(), versionId: deal.versionId };
     const printed = await printedThroughStore(world, version, await aPdf());
@@ -82,7 +82,7 @@ describe.skipIf(skip)('A link’s files and its merge, over HTTP against a migra
     expect((await anonymous(`/customer-link/${deal.token}/pdf`)).status).toBe(HttpStatus.NOT_FOUND);
   });
 
-  it('the print read answers the frozen version behind its grant, and nothing without one (T-M06-017)', async () => {
+  it('the print read answers the frozen version behind its grant, and nothing without one', async () => {
     const deal = await aSharedDeal();
     const grant = mintPrintGrant(ENV.AUTH_TOKEN_SECRET, deal.versionId, Date.now());
     const printed = await anonymous<{ document: { version: number; money: { margin?: unknown } } }>(
@@ -91,7 +91,7 @@ describe.skipIf(skip)('A link’s files and its merge, over HTTP against a migra
     expect(printed.status).toBe(HttpStatus.OK);
     expect(printed.body.document.version).toBe(1);
     expect(printed.body.document.money.margin ?? null).toBeNull();
-    // The page and the print read draw one value set (`F5-38`).
+    // The page and the print read draw one value set.
     const page = await pageOf(world, deal.token);
     expect(page.body.proposal?.document.money).toEqual(printed.body.document.money);
 
@@ -104,7 +104,7 @@ describe.skipIf(skip)('A link’s files and its merge, over HTTP against a migra
     }
   });
 
-  it('a merged customer’s link resolves to the survivor and its token keeps working (M02-60)', async () => {
+  it('a merged customer’s link resolves to the survivor and its token keeps working', async () => {
     const { survivor, loser } = await aPair(owner());
     await aShared(owner(), loser.lead.id);
     const { token } = await customersLink(owner(), loser.lead.id);

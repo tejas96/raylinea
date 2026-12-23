@@ -2,7 +2,7 @@ import type { ThemePalette } from '@raylinea/theme';
 import { CanvasTexture, Color, SRGBColorSpace } from 'three';
 import { SUN_KEY } from './lidar-scan-look';
 
-/** The sun's colours and numbers on the panels (`T-M05-004`, S34). */
+/** The sun's colours and numbers on the panels. */
 
 /** A place on the sun's colours, 0 to 1, as its colour, mixed as the card's key mixes them. */
 export function sunColourOf(palette: ThemePalette): (at: number) => Color {

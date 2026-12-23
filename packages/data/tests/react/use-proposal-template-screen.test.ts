@@ -7,7 +7,7 @@ import { DEFAULTS, providedTemplate, refusal, templateOrigin } from './proposal-
 import { STANDARD_SPLIT, termsOrigin } from './tranche-templates-origin';
 
 /**
- * Proposal defaults as both screens draw it (`T-M01-030`), through the real client: the page's one
+ * Proposal defaults as both screens draw it, through the real client: the page's one
  * *Save* sends each record that changed — the page's template, the default payment plan and the
  * account typed here — each to its own route; a plan that does not save keeps its changes and says
  * so, while what did save is let go.

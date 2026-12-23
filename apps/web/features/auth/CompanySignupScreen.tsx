@@ -45,13 +45,13 @@ import { keptReturnPath } from './return-path';
 import { UnreachableScreen } from './UnreachableScreen';
 
 /**
- * Company signup on the web (`SCR-M01-02` at 1536): the number, the code, then three fields, over
- * the flow `T-M01-036` landed and the door's two-field composition. The open group holds no gate:
+ * Company signup on the web: the number, the code, then three fields, over
+ * the shared signup flow and the door's two-field composition. The open group holds no gate:
  * the screen opens to a new number before any session exists and to a verified number
- * without a company (`M01-10`). Which panel shows is `useCompanySignupScreen`'s, the phone's too,
- * over the join steer it holds (`M01-09`); this composes, and on the
- * `done` view sends a person who has a company to the link they opened signed out (`M01-61`), else
- * to their home, once the session phase is signed in (`M01-08`) — at once for an owner who arrives
+ * without a company. Which panel shows is `useCompanySignupScreen`'s, the phone's too,
+ * over the join steer it holds; this composes, and on the
+ * `done` view sends a person who has a company to the link they opened signed out, else
+ * to their home, once the session phase is signed in — at once for an owner who arrives
  * signed in, after the beat for a known number entered here.
  */
 export function CompanySignupScreen() {
@@ -67,7 +67,7 @@ export function CompanySignupScreen() {
     if (sendHome) router.replace(keptReturnPath() ?? HOME_ROUTE);
   }, [sendHome, router]);
 
-  // This route sits outside the gates, so it answers a boot check with no answer itself (`M01-07`).
+  // This route sits outside the gates, so it answers a boot check with no answer itself.
   if (unreachable) return <UnreachableScreen />;
 
   if (panel.view === 'known') {
@@ -135,8 +135,8 @@ export function CompanySignupScreen() {
 }
 
 /**
- * Step 3 — the three fields over the verified number, and the one write this screen owns
- * (`M01-01`). The form holds only its fields; the write, the steer and their waits are
+ * Step 3 — the three fields over the verified number, and the one write this screen owns.
+ * The form holds only its fields; the write, the steer and their waits are
  * `useCompanySignup`'s, and every word is `companyStepWords`'. Each field is bound alone
  * (`fieldBinder`), so a keystroke re-renders one input and never this step.
  */

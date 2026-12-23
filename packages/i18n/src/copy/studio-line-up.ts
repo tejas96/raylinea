@@ -5,7 +5,7 @@ import type { Translator } from '../runtime';
 type T = Translator['t'];
 
 /**
- * Line up the picture (`T-M05-002`, RFC "Line up the true-position picture in 2D", board v7): the
+ * Line up the picture (RFC "Line up the true-position picture in 2D", board v7): the
  * chip's word on the straight-down picture, the foot's notes, Match a corner's two steps and the
  * short sheet. Back to automatic, Done, Close and the arrows' names are the studio's own words.
  */

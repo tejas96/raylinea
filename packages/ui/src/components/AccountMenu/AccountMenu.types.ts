@@ -2,8 +2,8 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { MenuAlign } from '../Menu/Menu.types';
 
 /**
- * The avatar's menu (`SCR-SHELL-01` decision 2): the published grievance contact (`F1-59`) and
- * sign-out (`MS12-19`) — two items, neither destructive, since sign-out keeps the person's work.
+ * The avatar's menu: the published grievance contact and
+ * sign-out — two items, neither destructive, since sign-out keeps the person's work.
  * Every word arrives as a prop.
  */
 export interface AccountMenuProps {

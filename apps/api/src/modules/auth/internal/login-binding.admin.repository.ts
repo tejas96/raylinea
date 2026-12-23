@@ -24,7 +24,7 @@ export interface LoginIdentity {
 class CodeSpent extends Error {}
 
 /**
- * The provider door's bind (`M01-02`): the code's claim and the login's link in one transaction.
+ * The provider door's bind: the code's claim and the login's link in one transaction.
  * A platform table read and written before any session exists — the admin pool alone.
  */
 @Injectable()

@@ -2,7 +2,7 @@ import { type GroundBox, type GroundPoint, meanOf } from './ground';
 import { roofMiddle } from './roof-shape';
 
 /**
- * The calls a site's height map takes (`T-M05-002`, part g): one call holds a group of roofs and
+ * The calls a site's height map takes: one call holds a group of roofs and
  * what stands round them, so roofs far apart — a campus — each get a call of their own. A house is
  * one call round the pin.
  */

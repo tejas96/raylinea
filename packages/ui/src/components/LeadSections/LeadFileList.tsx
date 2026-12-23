@@ -16,7 +16,7 @@ interface LeadFileListProps {
 }
 
 /**
- * The Files section (`M02-32`): the lead's papers, oldest first, each by its own name with who
+ * The Files section: the lead's papers, oldest first, each by its own name with who
  * added it and when, opened with a tap; then the pick going up — or come back undone, with its
  * retry — and *Add a file*. One frame holds every state, so focus sent to it after *Try again*
  * stays while the list reads again.

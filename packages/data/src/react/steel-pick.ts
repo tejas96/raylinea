@@ -4,7 +4,7 @@ import type { SteelPartsDrawn, WholeList } from './steel-drawn';
 import type { SteelScreenOf } from './studio-pointing';
 
 /**
- * A finger on the steel (`T-M05-005`): a bar is thinner than a finger, so the nearest part — a bar or
+ * A finger on the steel: a bar is thinner than a finger, so the nearest part — a bar or
  * a long bar's join — within `STEEL_FINGER_PX` on the screen is found by the maths, never by the
  * meshes; a second tap takes the next one under it. A pick names its part by its table, line, end and
  * kind, so it stays on the same part when the steel is made again.

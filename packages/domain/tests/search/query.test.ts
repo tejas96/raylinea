@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { IN_FORMATS } from '../../src/format/pack';
 import { searchQueryOf, searchTermsOf } from '../../src/search/query';
 
-describe('searchQueryOf — a phone, whole or begun, in the stored form (F6-20)', () => {
+describe('searchQueryOf — a phone, whole or begun, in the stored form', () => {
   it.each([
     ['98450 27746', { e164Prefix: '+919845027746', e164: '+919845027746' }],
     ['+91 98450-27746', { e164Prefix: '+919845027746', e164: '+919845027746' }],
@@ -47,7 +47,7 @@ describe('searchTermsOf — whole tokens, the hyphen kept', () => {
   });
 });
 
-describe('searchQueryOf — the words people type for a proposal (F6-22)', () => {
+describe('searchQueryOf — the words people type for a proposal', () => {
   it.each([
     ['quote', true],
     ['Quotation', true],

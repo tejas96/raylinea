@@ -7,7 +7,7 @@ export const TEST_GOOGLE_TOKEN_PREFIX = 'test-google:';
 export const TEST_GOOGLE_UNAVAILABLE = 'test-google-unavailable';
 
 /**
- * The Google check the api's own tests sign in through (`M01-02`): no agent and no suite can hold
+ * The Google check the api's own tests sign in through: no agent and no suite can hold
  * a real Google login, so the binding rule is proven over HTTP with tokens this double reads.
  * Bound only under `NODE_ENV=test`, and it refuses to be built anywhere else — a door that accepts
  * a typed subject must never face a person.

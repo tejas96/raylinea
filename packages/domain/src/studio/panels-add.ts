@@ -1,7 +1,7 @@
 import type { GroundPoint } from './ground';
 import type { PanelRow } from './panels';
 
-/** Panels added by hand (`T-M05-004`, S32): one, a block of them, or as many as a drawn area holds. */
+/** Panels added by hand: one, a block of them, or as many as a drawn area holds. */
 
 export const PANEL_ADDS = ['one', 'block', 'area'] as const;
 export type PanelAdd = (typeof PANEL_ADDS)[number];

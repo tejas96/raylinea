@@ -15,7 +15,7 @@ export interface BarAct {
 }
 
 /**
- * The one message the bar shows (`T-M05-002`): a sign by its tone, one short line, chips when it
+ * The one message the bar shows: a sign by its tone, one short line, chips when it
  * asks a choice, its one act, and × — which also does what closing means for it (Skip the stairs,
  * the picture checked). An info line with nothing to press goes by itself.
  */

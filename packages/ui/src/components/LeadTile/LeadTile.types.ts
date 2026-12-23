@@ -18,10 +18,10 @@ export interface LeadTileWords extends WaitingLeadWords {
 export type LeadTileForm = 'row' | 'tile';
 
 /**
- * **A lead waiting under the deck** (`SCR-M02-02`, `M02-24`): only what the decision needs — name,
+ * **A lead waiting under the deck**: only what the decision needs — name,
  * city, source, age and the bill when known — and the two decisions, each one tap: assign (the
- * picker) and junk. Its act's line sits in it while out or when back undone (`M02-67`); every
- * other lead stays operable. In a selection it carries the tick a bulk assign reads (`M02-29`).
+ * picker) and junk. Its act's line sits in it while out or when back undone; every
+ * other lead stays operable. In a selection it carries the tick a bulk assign reads.
  */
 export interface LeadTileProps {
   lead: WaitingLead;
@@ -47,7 +47,7 @@ export interface LeadTileProps {
   words: LeadTileWords;
 }
 
-/** The bar a selection raises: how many, and the one act a selection takes — assign (`M02-29`). */
+/** The bar a selection raises: how many, and the one act a selection takes — assign. */
 export interface LeadSelectionBarProps {
   count: number;
   onAssign: () => void;

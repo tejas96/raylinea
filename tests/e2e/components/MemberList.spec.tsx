@@ -4,7 +4,7 @@ import { settledBox } from '../support/layout';
 import { TeamListStory } from './MemberList.story';
 
 /**
- * The Team list's body (`SCR-M01-12`) in each state the web draws below the table's width and the
+ * The Team list's body in each state the web draws below the table's width and the
  * phone always draws: the failure with *Try again* (`m-error`), the search with no match, the
  * reader alone, a Status chip with nobody under it, and the named list of rows. The live app shows the failure only on a phone — a web
  * reload without the api stops at the app's own boot — so the web half's is proven here.
@@ -96,7 +96,7 @@ test('while the read is out, the placeholder rows are one named busy region', as
   await expect(page.getByRole('status', { name: en.t(TEAM.loading) })).toBeVisible();
 });
 
-test('each row carries its one act, and the only EPC Owner’s own Deactivate is off with its reason (AC-1)', async ({
+test('each row carries its one act, and the only EPC Owner’s own Deactivate is off with its reason', async ({
   mount,
   page,
 }) => {
@@ -111,7 +111,7 @@ test('each row carries its one act, and the only EPC Owner’s own Deactivate is
   await expect(own).toHaveAccessibleDescription(acts.onlyOwner);
 });
 
-test('an active row opens the person; an invite does not, and a row act runs its act (D242)', async ({
+test('an active row opens the person; an invite does not, and a row act runs its act', async ({
   mount,
   page,
 }) => {
@@ -133,7 +133,7 @@ test('an active row opens the person; an invite does not, and a row act runs its
   await expect(frame).toHaveAttribute('data-opened', 'Rajesh Patil');
 });
 
-test('each act is heard with its person, and still found by its visible words (D291, AC-28)', async ({
+test('each act is heard with its person, and still found by its visible words', async ({
   mount,
   page,
 }) => {

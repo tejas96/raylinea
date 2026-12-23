@@ -19,8 +19,8 @@ interface WebRichTextProps extends RichTextProps {
 type MarkState = Partial<Record<ToolCommand['key'], boolean>>;
 
 /**
- * **Rich-text authoring for `M06-15` step 9** (Terms & Conditions, up to 3 pages) — and it ships
- * with its renderer, because `M06-51`'s *"one computed value set feeds the document, the link and
+ * **Rich-text authoring for the proposal's Terms & Conditions** (up to 3 pages) — and it ships
+ * with its renderer, because *"one computed value set feeds the document, the link and
  * every export"* means this content is read in three places the author never sees.
  *
  * **The mark set is closed and small:** bold · italic · heading · bulleted list · numbered list ·

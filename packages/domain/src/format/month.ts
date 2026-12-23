@@ -2,7 +2,7 @@ import type { CalendarDate } from './holidays';
 import { localInstant } from './zone';
 
 /**
- * A company month, `YYYY-MM` (`F1-10`): "this month" is the company's calendar month on its own
+ * A company month, `YYYY-MM`: "this month" is the company's calendar month on its own
  * clock, never UTC's — what Money due sums and what the owner dashboard reads.
  */
 export type Month = string;

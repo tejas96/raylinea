@@ -13,7 +13,7 @@ import {
 import { box, designOf, roofOf } from './roof-meet-support';
 
 /**
- * The system's place (`T-M05-002`, B2, M2, M4, R1): on a sure fit the system sets a roof's
+ * The system's place: on a sure fit the system sets a roof's
  * straight-down place onto the scan — never its place on the picture it was traced on, never a
  * place a person set — as a system value, not an Undo step. A person's whole move of the
  * straight-down place makes it theirs.

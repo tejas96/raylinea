@@ -16,7 +16,7 @@ import { lockCreationKey } from '../../common/db/creation-key-lock';
 import { TENANT_DB } from '../../common/db/tenant.token';
 import { recordOutboxEvent } from '../../common/temporal/outbox.repository';
 
-/** A lead import as the one-job read and the steps read it (`M02-18`…`M02-21`). */
+/** A lead import as the one-job read and the steps read it. */
 export interface LeadImportJob {
   readonly id: string;
   readonly fileId: string;

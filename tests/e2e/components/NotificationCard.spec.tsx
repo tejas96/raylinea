@@ -10,7 +10,7 @@ import {
   TILE_SHADOW,
 } from '../support/token';
 
-/** The centre's parts (`SCR-SHELL-03`), at the phone's 335 and the web panel's 456. */
+/** The centre's parts, at the phone's 335 and the web panel's 456. */
 const en = await createTranslator('en');
 const unread = en.t(NOTIFICATION_CENTRE.unread);
 const item = {

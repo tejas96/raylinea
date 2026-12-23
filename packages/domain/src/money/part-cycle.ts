@@ -28,10 +28,10 @@ export function dayRate({ price, days }: CyclePrice): MinorUnits {
 }
 
 /**
- * `M12-48` — the part of this cycle a plan change bills today: the days left priced at the new
+ * The part of this cycle a plan change bills today: the days left priced at the new
  * plan's daily rate, less the same days at the old plan's. Rounded ONCE to the minor unit, half
  * away from zero, from one BigInt fraction, so the per-day rates the working shows never round on
- * their own. Never below zero: the product makes no mid-cycle refund (`M12-49`), so a change to a
+ * their own. Never below zero: the product makes no mid-cycle refund, so a change to a
  * cheaper day rate — monthly to yearly on the same plan — costs nothing today.
  */
 export function partCycleCharge({ daysLeft, from, to }: PartCycle): MinorUnits {

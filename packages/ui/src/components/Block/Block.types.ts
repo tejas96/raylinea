@@ -25,14 +25,14 @@ export interface BlockFrameProps {
   /** Uppercase micro-label above the title. */
   overline?: TranslatedText;
   title?: TranslatedText;
-  /** The object this block reads and the version in force (`M08-16`) — "Quote v4 · 12 Aug 2026". */
+  /** The object this block reads and the version in force — "Quote v4 · 12 Aug 2026". */
   meta?: ReactNode;
   /** Header-right slot: a link, a small button, a menu. */
   action?: ReactNode;
   /**
    * **How many** — the block's summary count, a tabular numeral in a neutral pill in the header. It
    * renders whether or not there is a `title`: an overline-only block (`overline="AGENT CALLS"`,
-   * `count={6}` — the `SCR-M07-01` / `M13-10` shape) shows the numeral beside the overline.
+   * `count={6}` — the shape) shows the numeral beside the overline.
    *
    * A **total**, not an unread badge: grouped by the market pack (`1,240`, not `99+`) and **not**
    * `CountBadge`, whose accessible name says "unread" and whose tone is danger. Nothing is drawn at

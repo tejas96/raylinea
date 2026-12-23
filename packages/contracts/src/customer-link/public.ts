@@ -11,10 +11,10 @@ import { deviceClassSchema, linkSectionSchema } from './vocabulary';
 const c = initContract();
 
 /*
- * The customer's side of the link (`F5`): public — the token is the customer's whole authority
- * (`F5-21`), so no route here declares a 401 and none takes a session. No path or query carries a
- * name, a number or a company (`F5-77`). An unknown token is a plain 404; a link that is known and
- * cannot serve answers its honest page (`F5-25`); the ceiling across all links answers 429.
+ * The customer's side of the link: public — the token is the customer's whole authority,
+ * so no route here declares a 401 and none takes a session. No path or query carries a
+ * name, a number or a company. An unknown token is a plain 404; a link that is known and
+ * cannot serve answers its honest page; the ceiling across all links answers 429.
  */
 
 /** The secret in the address: 32 random bytes, base64url. The store holds its hash, never the value. */
@@ -25,7 +25,7 @@ const notFound = errorEnvelope(baseError('NOT_FOUND'));
 const rateLimited = errorEnvelope(baseError('RATE_LIMITED'));
 
 /**
- * An answer the server did not record (`F5-47`): the version is no longer the one the link serves,
+ * An answer the server did not record: the version is no longer the one the link serves,
  * it already took its answer, the deal is won or closed, or the link's hourly ceiling is met.
  * Nothing partial is written.
  */
@@ -40,8 +40,8 @@ const notTaken = errorEnvelopeWithFacts(
 const words = z.string().trim().min(1).max(LINK_TEXT_LIMIT);
 
 /**
- * The version the customer was reading when they answered, by its id — re-checked by the server
- * (`F5-47`). Its number alone would name a newer proposal's version 1 on the same lead.
+ * The version the customer was reading when they answered, by its id — re-checked by the server.
+ * Its number alone would name a newer proposal's version 1 on the same lead.
  */
 const answerSchema = z.object({ versionId: uuidSchema });
 
@@ -49,7 +49,7 @@ export const acceptSchema = answerSchema.strict();
 export const negotiateSchema = answerSchema.extend({ words }).strict();
 export const declineSchema = answerSchema.extend({ reason: words.nullable() }).strict();
 export const questionSchema = z.object({ text: words }).strict();
-/** A call asked for (`F5-54`): the time the customer named, or `null` for the next lawful moment. */
+/** A call asked for: the time the customer named, or `null` for the next lawful moment. */
 export const callRequestSchema = z.object({ at: z.string().datetime().nullable() }).strict();
 
 const pageAnswers = { 200: customerPageSchema, 404: notFound, 422: notTaken, 429: rateLimited };
@@ -69,7 +69,7 @@ export const customerLinkPublicContract = c.router({
     pathParams: tokenParamsSchema,
     body: z.object({ deviceClass: deviceClassSchema }).strict(),
     summary:
-      'The page drew for a person: one open, with the device class and nothing else (`F5-29`) — never sent by a link preview',
+      'The page drew for a person: one open, with the device class and nothing else — never sent by a link preview',
     responses: { 204: c.noBody(), 404: notFound, 429: rateLimited },
   },
   sectionViewed: {
@@ -88,7 +88,7 @@ export const customerLinkPublicContract = c.router({
     pathParams: tokenParamsSchema,
     body: acceptSchema,
     summary:
-      'Accept the version on the page — the only way an acceptance is ever recorded (`F5-43`); a person still confirms the win',
+      'Accept the version on the page — the only way an acceptance is ever recorded; a person still confirms the win',
     responses: pageAnswers,
   },
   negotiate: {
@@ -121,7 +121,7 @@ export const customerLinkPublicContract = c.router({
     path: '/customer-link/:token/call-requests',
     pathParams: tokenParamsSchema,
     body: callRequestSchema,
-    summary: 'Ask for a call — the customer’s own timestamped consent to be called (`F5-54`)',
+    summary: 'Ask for a call — the customer’s own timestamped consent to be called',
     responses: pageAnswers,
   },
   file: {

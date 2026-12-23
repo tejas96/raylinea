@@ -6,7 +6,7 @@ import { type EdgeStretch, parapetNow } from './roof-open-edges';
 import type { RoofsWorked } from './roof-worked';
 
 /**
- * A wall at a roof's edge whose height is only the studio's first guess (`T-M05-002`, `T-M05-004`): one
+ * A wall at a roof's edge whose height is only the studio's first guess: one
  * rule for the card that offers panels, the Roofs list, the roof's and the side's sheet and the step
  * list. A height a person set is known, and never waits.
  */

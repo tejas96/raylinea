@@ -5,7 +5,7 @@ import { navigationRef } from '../../navigation/ref';
 
 /**
  * The strip's and the denial's phone adapter: a pay page opens in the system browser — the product
- * never takes a payment itself (`M12-10`) — and Billing and the plans are routes pushed on the
+ * never takes a payment itself — and Billing and the plans are routes pushed on the
  * stack, so Back returns to the screen the act was pressed on (decision 3). Through the
  * navigator's handle, since the denial lives above every screen.
  */

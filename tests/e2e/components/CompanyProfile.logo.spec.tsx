@@ -17,7 +17,7 @@ import { expectTouchFloor } from '../support/touch-target';
 import { CompanyProfileAsHeld } from './CompanyProfile.story';
 
 /**
- * The logo's capture area on the company profile (`SCR-M01-05`: `m-default`, `m-logo-invalid`,
+ * The logo's capture area on the company profile (`m-default`, `m-logo-invalid`,
  * `m-normal`'s first part, `d-default`): off until a screen can upload, then at rest, refused and
  * held; the hint by pointer, and the letterhead's tile.
  */

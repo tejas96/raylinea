@@ -24,7 +24,7 @@ import {
 import { aDevelopmentGateway, entitlementServiceOf, RecordedAlerts, silentLogger } from './support';
 
 /**
- * Overage add-ons, against a migrated database (`M12-35`, `M12-44`): a closed mandate period's use
+ * Overage add-ons, against a migrated database: a closed mandate period's use
  * past the company's allowance is reckoned at the book's rates, added to the mandate's next debit,
  * and listed on that debit's invoice.
  */
@@ -65,7 +65,7 @@ const MINUTES_THAT_NEVER_FIT = 2_200;
 const OURS = { registrationType: 'IN_GST', value: '27AAACH7409R1ZV' };
 const REGISTERED = { ...IN_PACK, tax: { ...IN_PACK.tax, platformRegistration: OURS } };
 
-describe.skipIf(skip)('overage add-ons (M12-35)', () => {
+describe.skipIf(skip)('overage add-ons', () => {
   let pools: ReturnType<typeof openPools>;
   let companies: Company[] = [];
   let gateway: DevelopmentBillingGateway;
@@ -123,7 +123,7 @@ describe.skipIf(skip)('overage add-ons (M12-35)', () => {
         amountMinor: VOICE_MAY,
       },
     ]);
-    // The unregistered platform's gateway collects the ex-tax amount (F1-29).
+    // The unregistered platform's gateway collects the ex-tax amount.
     const atGateway = gateway.addedTo(mandate.gatewayRef);
     expect(atGateway.map(({ meter, amount }) => [meter, amount])).toEqual([
       ['voice_minutes', VOICE_MAY],
@@ -158,7 +158,7 @@ describe.skipIf(skip)('overage add-ons (M12-35)', () => {
     expect(invoiced).toEqual([['invoiced', julyInvoice?.id]]);
 
     // Registered: the same lines carry the scheme's split at the supplier's place, since the
-    // company gave no registration of its own (F1-29).
+    // company gave no registration of its own.
     const taxed = await aStarterMayOverBundle();
     await sweep.addDue(MAY_SETTLED);
     const charge = aDebit(taxed, JULY, AUGUST);

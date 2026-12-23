@@ -33,7 +33,7 @@ export function lineUpPiecesOf(picture: LineUpSource): readonly SkyPicturePiece[
 }
 
 /**
- * The Google sky picture, read for the whole opening whichever picture shows (`T-M05-002`): the
+ * The Google sky picture, read for the whole opening whichever picture shows: the
  * line-up is worked from its pieces — from the ground plan, Google's zoom 18, the picture today's
  * roofs were lined up on — Compare lays it under the photo, and the first roof drawn on the
  * straight-down picture moved by a line-up keeps it as the picture it was drawn on.

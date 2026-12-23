@@ -1,7 +1,7 @@
 /**
  * The `UsageMeter` words the meter composes itself (`packages/ui`'s `UsageMeterWords`): its
  * unmetered, unresolved, failed and unavailable lines, the figure's *of*, the track's names and
- * value, and the one status sentence per billing situation (`SCR-M12-04`, `M12-36`). The figures
+ * value, and the one status sentence per billing situation. The figures
  * arrive formatted; `bundle` is the screen's bundle name where it has one.
  */
 import type { Translator } from '../runtime';

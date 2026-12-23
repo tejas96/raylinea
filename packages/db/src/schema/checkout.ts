@@ -22,7 +22,7 @@ export const checkoutPurpose = pgEnum('checkout_purpose', CHECKOUT_PURPOSES);
 const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
 
 /**
- * A hosted checkout a trial or a dead row opened (`M12-54`, `M12-08`): which plan it buys, on which rail, and the gateway's
+ * A hosted checkout a trial or a dead row opened: which plan it buys, on which rail, and the gateway's
  * page. The gateway's message names its `gateway_ref`, so the charge it collected finds the plan
  * the company chose. Open until a charge converts the subscription or a new pick replaces it; one
  * open checkout per subscription, so two pages can never both collect.
@@ -52,7 +52,7 @@ export const billingCheckout = pgTable(
     expiresAt: instant('expires_at').notNull(),
     /**
      * When the paid period it collects begins, for a page a cancelled row still running opened: its
-     * period end, so no day is paid twice (`M12-08`). Null: the period begins at the charge.
+     * period end, so no day is paid twice. Null: the period begins at the charge.
      */
     startsAt: instant('starts_at'),
     openedAt: instant('opened_at').notNull(),
@@ -62,9 +62,9 @@ export const billingCheckout = pgTable(
      */
     cancelRequestedAt: instant('cancel_requested_at'),
     closedAt: instant('closed_at'),
-    /** The Owner who opened it: the reactivation its charge makes is their act (`M12-58`). */
+    /** The Owner who opened it: the reactivation its charge makes is their act. */
     openedBy: uuid('opened_by').references(() => userAccount.id),
-    /** A conversion or reactivation, or an upgrade's part-cycle charge (`M12-48`). */
+    /** A conversion or reactivation, or an upgrade's part-cycle charge. */
     purpose: checkoutPurpose('purpose').notNull().default('conversion'),
     /** An upgrade's page alone: the charge for the days left, ex-tax, and the plan it pays toward. */
     chargeMinor: bigint('charge_minor', { mode: 'number' }),

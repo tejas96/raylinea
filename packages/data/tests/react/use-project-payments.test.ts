@@ -19,10 +19,10 @@ import {
 import { FILE_ID, PROJECT_ID, TODAY } from './projects-fixtures';
 
 /**
- * The payments screen (`SCR-M11-02`) through the real client: a payment is saved first and its
- * receipt photo stored against it after, so a slow photo never holds the money back (`M11-37`); a
+ * The payments screen through the real client: a payment is saved first and its
+ * receipt photo stored against it after, so a slow photo never holds the money back; a
  * refusal stays in the sheet with what the api said; a request handed to another app is recorded as
- * shared only when the person says it went out; offline no money act leaves the device (`M11-06`).
+ * shared only when the person says it went out; offline no money act leaves the device.
  */
 
 const PAYMENTS = `/projects/${PROJECT_ID}/payments`;
@@ -47,7 +47,7 @@ async function mounted() {
 }
 
 describe('Payments — recording money', () => {
-  it('saves the payment first, then stores its photo against that payment (M11-37)', async () => {
+  it('saves the payment first, then stores its photo against that payment', async () => {
     const view = await mounted();
     act(() => view.result.current.open({ kind: 'record', partId: BOOKING }));
     act(() => view.result.current.pickPhoto(PHOTO));
@@ -189,7 +189,7 @@ describe('Payments — the request handed to another app', () => {
   });
 });
 
-describe('Payments — the reference while it is typed (M11-38)', () => {
+describe('Payments — the reference while it is typed', () => {
   it.each([
     ['nothing typed: nothing asked', '', { kind: 'unchecked' }],
     [

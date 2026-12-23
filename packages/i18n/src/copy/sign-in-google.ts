@@ -1,6 +1,6 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
- * The Google door's own words (`SCR-M01-01`): the Google control on the phone step, and the link
+ * The Google door's own words: the Google control on the phone step, and the link
  * step a first Google sign-in lands on. Keyed by what `packages/domain` decides (`phoneGoogle`,
  * `googleLinkFrame`); the code step's Google words are `signInWords`'.
  */
@@ -24,7 +24,7 @@ import { SIGN_IN } from './sign-in';
 export interface DoorBlockWords {
   readonly tone: BlockTone;
   readonly title: TranslatedText;
-  /** Omitted where the title says it all, as the lock's does (`F7-46`). */
+  /** Omitted where the title says it all, as the lock's does. */
   readonly body?: TranslatedText;
   /** How it is spoken when it appears; omitted, it is read in its place like any text. */
   readonly announce?: BlockAnnouncement;
@@ -34,7 +34,7 @@ export interface DoorBlockWords {
 export interface PhoneGoogleWords {
   readonly or: TranslatedText;
   readonly label: TranslatedText;
-  /** The account rule lives here, not in a caption (`SCR-M01-01` decision 12). */
+  /** The account rule lives here, not in a caption. */
   readonly aria: TranslatedText;
   readonly failed: DoorBlockWords | null;
 }

@@ -70,7 +70,7 @@
   min-width: 0;
 }
 
-/* A page opened from a list: its title `sp-3` from the back control (`SCR-M01-05`, `m-settings`),
+/* A page opened from a list: its title `sp-3` from the back control (`m-settings`),
    wrapping before it cuts. */
 .hg-app-shell-topbar-title {
   flex: 1;

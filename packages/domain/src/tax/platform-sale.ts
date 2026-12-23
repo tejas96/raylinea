@@ -3,9 +3,9 @@ import type { MoneyScheme } from './breakdown';
 import { platformInvoice } from './platform-invoice';
 
 /**
- * What the gateway collects for one platform sale (`BM-40`, `F1-28`): the total of the invoice that
+ * What the gateway collects for one platform sale: the total of the invoice that
  * sale issues, so the two can never part. The book's ex-tax price, plus the scheme's tax once the
- * platform holds a registration in this market; the price alone before (`F1-29`, owner ruling
+ * platform holds a registration in this market; the price alone before (owner ruling
  * 2026-10-30).
  *
  * It is worked out at the supplier's own place. The recipient's place is captured at conversion,

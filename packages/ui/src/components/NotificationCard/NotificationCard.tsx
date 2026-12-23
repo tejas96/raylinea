@@ -13,7 +13,7 @@ import type {
 } from './NotificationCard.types';
 
 /**
- * One notification (`SCR-SHELL-03`): its mark, the record's sentence and body, when, and whether
+ * One notification: its mark, the record's sentence and body, when, and whether
  * it is read. The face is a sibling button under the content, as `RecordCard`'s is, so an act in
  * the foot is a real control of its own and a tap on it never opens the card too.
  */
@@ -75,7 +75,7 @@ export function NotificationAnnouncement({
   );
 }
 
-/** The honest landing (`F6-16`'s edge): the subject is out of reach, and the way back. */
+/** The honest landing: the subject is out of reach, and the way back. */
 export function NotificationLanding({
   title,
   message,

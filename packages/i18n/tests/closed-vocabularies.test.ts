@@ -8,10 +8,10 @@ import {
 import { createTranslator, type MessageRef } from '../src/runtime';
 
 /**
- * `F3-12` — a closed vocabulary keeps its English identity and translates its display, and no
+ * A closed vocabulary keeps its English identity and translates its display, and no
  * translation may merge two members into one word. "One word" is decided as a reader sees it.
  */
-describe('closed vocabularies (F3-12)', () => {
+describe('closed vocabularies', () => {
   it.each([
     { language: 'en', a: 'Measured', b: 'measured' },
     { language: 'en', a: 'Measured', b: '  Measured ' },

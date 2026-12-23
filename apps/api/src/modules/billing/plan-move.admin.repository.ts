@@ -27,14 +27,14 @@ export interface PlanMove {
   readonly collection: CollectionKind;
 }
 
-/** The rail the pack's ladder collects a plan on (`M12-11`). */
+/** The rail the pack's ladder collects a plan on. */
 export function collectionOf(pack: MarketPack, tier: Tier, cycle: BillingCycle): CollectionKind {
   return collectionRoute(pack.paymentRails, tierBand(tier), cycle).collection;
 }
 
 /**
- * Moves a held row wholly onto another plan in the caller's transaction (`M12-48`, `M12-49`): its
- * tier, cycle, price row and rail, its limits rewritten for the new tier at once (`M12-16`), and
+ * Moves a held row wholly onto another plan in the caller's transaction: its
+ * tier, cycle, price row and rail, its limits rewritten for the new tier at once, and
  * audit `billing.plan_changed` as the Owner's act. Its paid period's end is kept. A change still
  * scheduled is replaced — unless it is the one being applied — so a row holds one change at a
  * time. A row a link collected that moves to a mandate rail holds no mandate yet: it is marked
@@ -106,7 +106,7 @@ export async function settleScheduled(
 }
 
 /**
- * The mandate a plan change must stop at its cycle's end (`M12-57`): the row's own, while it
+ * The mandate a plan change must stop at its cycle's end: the row's own, while it
  * still collects. `null` for a link, or a mandate already told to end — the gateway is asked once.
  */
 export function mandateToEnd(held: LockedSubscription): string | null {
@@ -114,7 +114,7 @@ export function mandateToEnd(held: LockedSubscription): string | null {
   return held.gatewayRef;
 }
 
-/** Records that the row's mandate was told to end at its cycle (`M12-57`). */
+/** Records that the row's mandate was told to end at its cycle. */
 export async function markMandateEnding(
   tx: Pick<DbTransaction, 'update'>,
   subscriptionId: string,
@@ -127,7 +127,7 @@ export async function markMandateEnding(
 }
 
 /**
- * A row whose mandate a plan change ended renews through a fresh hosted page (`M12-57`, D387):
+ * A row whose mandate a plan change ended renews through a fresh hosted page:
  * once that page's renewal is paid, the row is collected on it — a new mandate's later debits
  * land on the row by its ref — and it collects again. The page is kept as the row's closed
  * checkout, as every page a row is collected on is, so the reconcile, the overage sweep and the

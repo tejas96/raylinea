@@ -9,9 +9,9 @@ import type { LeadSectionsProps } from './LeadSections.types';
 type LeadSitePanelProps = Pick<LeadSectionsProps, 'site' | 'visit' | 'words'>;
 
 /**
- * The Site section (`M02-46`): the address — confirmed once a visit is booked — and the supply the
+ * The Site section: the address — confirmed once a visit is booked — and the supply the
  * proposal typed, or its named gap while nothing is known; with a visit, when and who, its no-show
- * reschedule (`M02-48`) and the confirmation to copy (`M02-47`).
+ * reschedule and the confirmation to copy.
  */
 export function LeadSitePanel({ site, visit, words }: LeadSitePanelProps) {
   return (

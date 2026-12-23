@@ -51,7 +51,7 @@ import {
 import './lead-detail.css';
 
 /**
- * Lead Detail on the web (`SCR-M02-04`, `M02-32`): for a rep on a call — call, note what was said,
+ * Lead Detail on the web: for a rep on a call — call, note what was said,
  * answer the six questions as the customer talks, book the visit. Below the desktop's room the
  * phone's one column; at it, two columns — the hero, the actions and qualify on the left, the
  * sections and contacts on the right. What is read, answered and acted on is
@@ -63,7 +63,7 @@ export function LeadDetailScreen({
   won = false,
 }: {
   leadId: string;
-  /** The address asked for the *Mark won* sheet — a proposal's *Confirm won* (`M07-62`). */
+  /** The address asked for the *Mark won* sheet — a proposal's *Confirm won*. */
   won?: boolean;
 }) {
   const t = useTranslate();

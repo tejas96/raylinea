@@ -23,7 +23,7 @@ const size = (length: string, width: string): RoofStepEvent => ({
   width: m(width),
 });
 
-describe('a box reads a plain number, never part of one (T-M05-002)', () => {
+describe('a box reads a plain number, never part of one', () => {
   it.each([
     ['13.2', 13.2],
     ['.5', 0.5],
@@ -78,7 +78,7 @@ describe('a box reads a plain number, never part of one (T-M05-002)', () => {
   });
 });
 
-describe('Type the size: the card, the place and Place roof (T-M05-002c)', () => {
+describe('Type the size: the card, the place and Place roof', () => {
   it('opens at the market’s start size, on the pin', () => {
     const { state } = run([OPEN]);
     expect(state.kind).toBe('typing');
@@ -177,7 +177,7 @@ describe('Type the size: the card, the place and Place roof (T-M05-002c)', () =>
   });
 });
 
-describe('a typed roof beside the roof on the pin (T-M05-002c)', () => {
+describe('a typed roof beside the roof on the pin', () => {
   // The drawn roof covers 0..8 east, 0..6 north: the pin (0, 0) is on its corner.
   it('goes east of the roof in the way, sharing its wall', () => {
     expect(typedPlaceOf(drawn.roofs, 10, 8)).toEqual({ kind: 'beside', roof: 0, side: 'east' });
@@ -222,7 +222,7 @@ describe('a typed roof beside the roof on the pin (T-M05-002c)', () => {
   });
 });
 
-describe('only a roof traced on the picture sizes it (T-M05-002c)', () => {
+describe('only a roof traced on the picture sizes it', () => {
   const typedOnly = run([OPEN, size('6', '4'), PLACE]).document;
 
   it('a typed roof does not stop the first picture length from sizing the picture', () => {
@@ -262,7 +262,7 @@ describe('only a roof traced on the picture sizes it (T-M05-002c)', () => {
   });
 });
 
-describe('the one box waits while a pair is half typed (T-M05-002c)', () => {
+describe('the one box waits while a pair is half typed', () => {
   it.each(['', '1', '13.2', '13.2x', '13.2 ×', '.', 'x8'])('%j waits', (text) => {
     const { state } = run([OPEN, { kind: 'type_pair', text }]);
     if (state.kind !== 'typing') throw new Error(state.kind);

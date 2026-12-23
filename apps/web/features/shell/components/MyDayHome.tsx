@@ -10,7 +10,7 @@ import { openDirections } from '../../../lib/open-external';
 import { leadPath } from '../constants';
 
 /**
- * The sales executive's My Day on their home (`SCR-M07-01`): the web's adapters around the one
+ * The sales executive's My Day on their home: the web's adapters around the one
  * component — a call through the device's dialler, a visit's place in the maps, the lead's page —
  * and the act's toast, with *Undo* after a tick or a move. Drawn only when the home holds My Day.
  */

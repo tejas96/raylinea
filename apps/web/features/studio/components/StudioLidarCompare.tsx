@@ -7,7 +7,7 @@ import { useEffect, useMemo } from 'react';
 import { DoubleSide, type Object3D, type Scene, Shape, ShapeGeometry, Vector2 } from 'three';
 
 /**
- * Compare in the scene (`T-M05-002`, the LiDAR board, frames 10–12; C2, L8): left of the line the
+ * Compare in the scene (the LiDAR board, frames 10–12; C2, L8): left of the line the
  * drawn roofs, right of it the scan alone with each drawn roof as an outline and a thin top, and a
  * post from the scan's roof to the drawn top where they differ. Two draws only while the line is in
  * view; the sun's shadows are worked once a frame, for the first.

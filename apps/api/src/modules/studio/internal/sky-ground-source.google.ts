@@ -91,7 +91,7 @@ function cutAreasOf(pin: Coordinate, rects: readonly ZoomRect[], asked: GroundBo
 }
 
 /**
- * Google's satellite ground plan for a site (`T-M05-002`, the owner's plan of 11 Dec 2026): a
+ * Google's satellite ground plan for a site (the owner's plan of 11 Dec 2026): a
  * wide Static picture sized by the design's mount and a wider one, addressed with the BROWSER key
  * — which Google locks to our sites — and signed where the api holds the secret; and a
  * Map Tiles session, made with the server key and kept until it has a day left (Google lets one

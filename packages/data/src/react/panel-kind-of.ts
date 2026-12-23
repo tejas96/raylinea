@@ -11,7 +11,7 @@ import {
 } from '@raylinea/domain';
 
 /**
- * A panel of the company's catalog as the studio keeps it (`T-M05-004`): the host's side of the wall,
+ * A panel of the company's catalog as the studio keeps it: the host's side of the wall,
  * because the studio never reads a catalog. Its numbers are copied, so a design never changes when the
  * catalog does. One the datasheet lacks, or one no panel has — a length typed in centimetres — is
  * `null`: a person fills it in, and a save that held it would be refused.

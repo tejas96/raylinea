@@ -34,7 +34,7 @@ import {
 } from './support';
 
 /**
- * A design's site data over HTTP (`T-M05-002`, part g): every member who reads the lead reads it;
+ * A design's site data over HTTP: every member who reads the lead reads it;
  * another company and a lead out of scope find no design. Google's height map at the site, its
  * buildings and eaves and faces; where Google has none, OpenStreetMap's outlines; the far hills,
  * the time zone and the credits; each source that does not answer said in the gaps. What is kept
@@ -195,7 +195,7 @@ describe.skipIf(skip)('A design’s site data, over HTTP against a migrated data
     const scan = surround === undefined ? null : gridFromWire(surround);
     expect(scan).not.toBeNull();
     if (scan === null || piece === undefined) return;
-    // LiDAR's scan wears it out to its own edge (`T-M05-002g`), never cut short of it.
+    // LiDAR's scan wears it out to its own edge, never cut short of it.
     const edges = [
       [piece.west, scan.west],
       [piece.south, scan.south],

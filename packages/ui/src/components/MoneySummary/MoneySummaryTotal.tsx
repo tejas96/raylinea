@@ -1,9 +1,9 @@
 /* What the lines add up to (web) — or the reason they do not add up to a price.
 
-   NO PRICE. A failed reconciliation is a defect (SCR-M06-14) and an unresolved line is not a zero,
+   NO PRICE. A failed reconciliation is a defect and an unresolved line is not a zero,
    so on either the payable is not printed at all and `noPriceSentence` names the gap instead.
 
-   Otherwise: the payable — shown even at or below zero, with the warning M06-35 asks for — the
+   Otherwise: the payable — shown even at or below zero, with the warning the rule asks for — the
    tier the payable was arrived at, and the reconciliation that agreed. */
 
 import { useFormat } from '../MarketProvider';
@@ -18,7 +18,7 @@ export function MoneySummaryTotal({
   provenance,
   note,
 }: {
-  /** The server's resolved equation — the one money path (`F4-04`). */
+  /** The server's resolved equation — the one money path. */
   money: ResolvedMoney;
   words: MoneySummaryWords;
   payableLabel: string;

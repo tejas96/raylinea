@@ -12,8 +12,8 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 /**
- * The shape of an inverter, a battery, a board, the main panel and the meter (`T-M05-006`, boards `A2`,
- * `E11`, `E32`): one mesh each, its colours in its corners. Each is made at its true size with its face to +z.
+ * The shape of an inverter, a battery, a board, the main panel and the meter:
+ * one mesh each, its colours in its corners. Each is made at its true size with its face to +z.
  */
 
 type Case = 'inverter' | 'inside' | ThingDrawn['what'];

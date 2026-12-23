@@ -1,11 +1,11 @@
 /**
- * The format layer — `pack.formats` values (`F1-21`) and the four single rendering
- * implementations that consume them (`F3-19`): money, non-money numbers, dates and times,
+ * The format layer — `pack.formats` values and the four single rendering
+ * implementations that consume them: money, non-money numbers, dates and times,
  * measurements, plus phone display from the same pack key.
  *
  * There is exactly one of each, product-wide. A surface that needs a formatted value imports
  * from here; it never composes its own, and `packages/ui` consumes these rather than restating
- * them (`docs/engineering/architecture.md` §2 — `ui` may import `domain`).
+ * them (`ui` may import `domain`).
  */
 
 export { APPEARANCES, type Appearance, appearanceOf } from './appearance';

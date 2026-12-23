@@ -3,9 +3,9 @@ import { PROJECTS_VISIBILITY } from '../authz/projects';
 import type { RolePreset } from '../authz/roles';
 
 /**
- * Which projects a person may see (`F2-14`, the projects row), as the one predicate every project
+ * Which projects a person may see (the projects row), as the one predicate every project
  * read applies — the api turns each reach into a clause and ORs them; an id outside answers 404.
- * Resolved from `visibilityIn(roles, 'projects')`, so the held presets are the only input (`F2-15`).
+ * Resolved from `visibilityIn(roles, 'projects')`, so the held presets are the only input.
  */
 
 /**
@@ -39,7 +39,7 @@ function ownReachOf(preset: RolePreset): readonly ProjectReach[] {
 
 /**
  * Whether the person reaches projects only as their crew — the installer, whose surface holds no
- * paper and no commercial figure, whoever looks (`M08-43`): only the job and its step photos.
+ * paper and no commercial figure, whoever looks: only the job and its step photos.
  */
 export function seesOnlyTheJob(scope: ProjectScope): boolean {
   return (
@@ -69,7 +69,7 @@ export function projectScopeOf(roles: readonly RolePreset[]): ProjectScope {
 }
 
 /**
- * The projects whose MONEY a reader may see (`M11-56`): every project they may see, less the ones
+ * The projects whose MONEY a reader may see: every project they may see, less the ones
  * they reach only as crew — no commercial figure reaches an installer, whatever else they hold.
  */
 export function moneyScopeOf(scope: ProjectScope): ProjectScope {

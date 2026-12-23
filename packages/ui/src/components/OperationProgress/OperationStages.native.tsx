@@ -13,7 +13,7 @@ function DoneGlyph() {
 }
 
 /**
- * MS2-38's three narrated steps: done · running · not yet. Defaults are `active` for the first
+ * The three narrated steps: done · running · not yet. Defaults are `active` for the first
  * stage and `waiting` after, exactly as the DS resolves them.
  */
 export function OperationStages({

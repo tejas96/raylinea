@@ -11,7 +11,7 @@ import {
 import { type PdfPageCount, pdfPagePick } from '../../src/studio/pdf-page-pick';
 
 /**
- * Where a picture of the company's own first lies (`T-M05-002d`). The UTM and Web Mercator points
+ * Where a picture of the company's own first lies. The UTM and Web Mercator points
  * are proj4 2.15's own answers for the same places, to the millimetre.
  */
 

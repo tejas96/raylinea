@@ -4,7 +4,7 @@ import { expectNoSidewaysScroll } from '../support/layout';
 import { LeaveConfirmAsHeld } from './LeaveConfirm.story';
 
 /**
- * The shared *Leave without saving?* (`SCR-M01-18` s18-w, `SCR-M01-19` m19-n10): a warning sm
+ * The shared *Leave without saving?*: a warning sm
  * modal answered only by its two buttons, in the words the page hands it — Hindi here, so an
  * English word of the component's own would show.
  */

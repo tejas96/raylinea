@@ -1,4 +1,4 @@
-/* InviteForm (`SCR-M01-07`): the board's gaps — sp-5 between the parts in the setup step, sp-4 in
+/* InviteForm: the board's gaps — sp-5 between the parts in the setup step, sp-4 in
    Team's editor, sp-8 in the 1536 task pane; the heading row's ask sp-1 from its words. */
 
 .hg-invite-form {
@@ -27,7 +27,7 @@
   gap: var(--sp-5);
 }
 
-/* The number and a refusal under it, sp-3 apart (`SCR-M01-07` m-already-member). */
+/* The number and a refusal under it, sp-3 apart. */
 .hg-invite-form-number {
   display: flex;
   flex-direction: column;

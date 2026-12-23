@@ -5,9 +5,9 @@ import { tierOf } from './roof-kind';
 import type { RoofHeight, ValueSetter } from './roof-parts';
 
 /**
- * A roof's height (`T-M05-002`, part b): the system sets it, a person may change it — by the
+ * A roof's height: the system sets it, a person may change it — by the
  * sheet's slider or its box — and a reset hands it back (*Values*). Until the height map is read
- * (part g) the system's value is the market pack's storey height, assumed (`F8-02`); a height a
+ * (part g) the system's value is the market pack's storey height, assumed; a height a
  * person sets is estimated.
  */
 

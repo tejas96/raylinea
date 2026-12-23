@@ -28,13 +28,13 @@ const tsvector = customType<{ data: string }>({ dataType: () => 'tsvector' });
 const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
 
 /**
- * A phone-identified person or organisation, the dedupe anchor (`M02-02`). The number is the
- * identity, not a unique key: *Keep both* lands a second row with the same number (`M02-12`), so
+ * A phone-identified person or organisation, the dedupe anchor. The number is the
+ * identity, not a unique key: *Keep both* lands a second row with the same number, so
  * `(tenant_id, phone_e164)` is a plain index — `text_pattern_ops`, so it answers the dedupe's exact
  * match and search's national-number prefix (the tenant's calling code plus the digits typed).
  *
- * Only the number is required (`M02-03`): a missing name or city is a named gap. Do-not-call and the
- * wrong-number block are the moment each was set — set is on, null is off (`M02-37`, `M02-44`).
+ * Only the number is required: a missing name or city is a named gap. Do-not-call and the
+ * wrong-number block are the moment each was set — set is on, null is off.
  * `primary_contact_id` null means the customer is their own primary; set, the key holds it to one of
  * THEIR contacts, so a merge clears the loser's before re-pointing its contacts. A merged customer is
  * a tombstone: `merged_into`, `merged_at` and `merged_by` are set together and the row stays.
@@ -50,7 +50,7 @@ export const customer = pgTable(
     tenantId: uuid('tenant_id')
       .notNull()
       .references(() => tenant.id),
-    /** Normalised by the market pack (`M02-02`). */
+    /** Normalised by the market pack. */
     phoneE164: text('phone_e164').notNull(),
     name: text('name'),
     city: text('city'),
@@ -58,7 +58,7 @@ export const customer = pgTable(
     preferredLanguage: uiLanguage('preferred_language'),
     doNotCallSetAt: instant('do_not_call_set_at'),
     doNotCallSetBy: uuid('do_not_call_set_by').references(() => userAccount.id),
-    /** Set, no dial is offered for this number (`M02-44`). */
+    /** Set, no dial is offered for this number. */
     wrongNumberAt: instant('wrong_number_at'),
     primaryContactId: uuid('primary_contact_id'),
     mergedInto: uuid('merged_into').references((): AnyPgColumn => customer.id),
@@ -68,7 +68,7 @@ export const customer = pgTable(
     createdBy: uuid('created_by')
       .notNull()
       .references(() => userAccount.id),
-    /** Name and city as `simple` terms — search's document (`F6-24`); the database writes it. */
+    /** Name and city as `simple` terms — search's document; the database writes it. */
     search: tsvector('search').generatedAlwaysAs(
       sql`to_tsvector('simple', coalesce("name", '') || ' ' || coalesce("city", ''))`,
     ),
@@ -99,7 +99,7 @@ export const customer = pgTable(
 );
 
 /**
- * A role a contact is given (`M02-34`): one of the three seeds every company starts with — stored by
+ * A role a contact is given: one of the three seeds every company starts with — stored by
  * its key, because its words are catalog copy — or a company's own plain text, never both. Seeded
  * for each company at its creation.
  *
@@ -140,8 +140,8 @@ export const contactRoleLabel = pgTable(
 );
 
 /**
- * Another person on a customer — the decision-maker, the landlord, a spouse (`M02-34`). Their number
- * joins the dedupe, so a capture of it meets this customer (`M02-02`). The unique key on
+ * Another person on a customer — the decision-maker, the landlord, a spouse. Their number
+ * joins the dedupe, so a capture of it meets this customer. The unique key on
  * (tenant, customer, id) is what the customer's primary-contact key points at.
  *
  * Tenant-scoped, all four always. SELECT, INSERT and UPDATE for `app_user` (a merge re-points
@@ -178,8 +178,8 @@ export const contact = pgTable(
 );
 
 /**
- * Two customers kept apart on purpose despite one number (`M02-12`): only *Keep both* writes one,
- * with its mandatory reason, and a merge resolves it (T-M02-008's grain: customers, never leads).
+ * Two customers kept apart on purpose despite one number: only *Keep both* writes one,
+ * with its mandatory reason, and a merge resolves it. It links customers, never leads.
  *
  * Tenant-scoped, all four always. SELECT, INSERT and UPDATE for `app_user`; never deleted.
  */

@@ -3,7 +3,7 @@ import { sql } from 'drizzle-orm';
 import { check, integer, jsonb, pgTable, primaryKey, text } from 'drizzle-orm/pg-core';
 
 /**
- * OpenStreetMap's coastline, cut into cells at its two levels (`COAST_LEVELS`, `T-M05-005`): how far the sea is from a pin is read
+ * OpenStreetMap's coastline, cut into cells at its two levels (`COAST_LEVELS`): how far the sea is from a pin is read
  * from the cells round it, with no map database. Loaded by the `coastlineLoaded` workflow.
  *
  * `lines` holds the pieces of coast that cross the cell, each as an encoded polyline (five decimals),

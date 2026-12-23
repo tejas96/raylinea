@@ -30,9 +30,9 @@ export interface LeadProposalsSection {
   continueDraft(proposalId: string): void;
   open(proposalId: string): void;
   openSibling(): void;
-  /** The start sheet (`T-M06-001`): Quick, Full or With 3D design, or the same as a recent proposal. */
+  /** The start sheet: Quick, Full or With 3D design, or the same as a recent proposal. */
   readonly start: ProposalStartSheetState;
-  /** *Withdraw* on one of two proposals (`M06-58`): the sheet's proposal, the send and its answer. */
+  /** *Withdraw* on one of two proposals: the sheet's proposal, the send and its answer. */
   readonly withdraw: {
     readonly proposalId: string | null;
     ask(proposalId: string): void;
@@ -44,7 +44,7 @@ export interface LeadProposalsSection {
 }
 
 /**
- * The lead's Proposals section (`T-M06-001`, `T-M06-031`): none, a draft, one proposal, two with
+ * The lead's Proposals section: none, a draft, one proposal, two with
  * the warning, or a closed lead. A home lead starts in Quick mode and any other in Full; one tap
  * changes it (owner ruling 2026-11-13).
  */

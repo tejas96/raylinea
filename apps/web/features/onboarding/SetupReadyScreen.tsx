@@ -7,9 +7,9 @@ import { useRouter } from 'next/navigation';
 import { DOOR_PATH } from '../shell';
 
 /**
- * *You're ready* on the web (`SCR-M01-06`, `M01-26`), drawn by the inside group's gate for an owner
+ * *You're ready* on the web, drawn by the inside group's gate for an owner
  * whose company has not closed setup. Door one opens Leads, then records the step: the gate draws
- * the shell there once the answer lands. The demo door opens nothing until `T-M01-029`.
+ * the shell there once the answer lands. The demo door opens nothing until the demo lead exists.
  */
 export function SetupReadyScreen() {
   const { t } = useI18n();

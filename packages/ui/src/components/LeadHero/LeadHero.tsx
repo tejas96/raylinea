@@ -11,7 +11,7 @@ import { StatusMark } from '../StatusMark';
 import type { LeadHeroIdentity, LeadHeroProps } from './LeadHero.types';
 
 /**
- * The lead's one hero (`SCR-M02-04`): who it is on the desktop, the stage, the deal, where it came
+ * The lead's one hero: who it is on the desktop, the stage, the deal, where it came
  * from and who has it — the owner chip opens the assign picker — the ⋯ record menu, any parked state and failed tries,
  * the value or its named gap, and the eight-step track with where the lead goes next.
  */

@@ -5,7 +5,7 @@
 
    An append-only activity log (13+ kinds, four actor CLASSES, hundreds of entries all `done`) is
    `ActivityStream`: the rail would light every node and say nothing, and `actor` as a free string
-   cannot tell a person from the agent, the system or the customer (M07-03). */
+   cannot tell a person from the agent, the system or the customer. */
 
 import type { CSSProperties } from 'react';
 import { useRef } from 'react';

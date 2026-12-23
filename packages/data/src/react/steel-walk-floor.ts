@@ -2,7 +2,7 @@ import type { GroundPoint } from '@raylinea/domain';
 import { type SteelWalkFloor, steelWalkStep } from '@raylinea/domain';
 
 /**
- * Where a tap of the walk under the panels takes the eye (`T-M05-005`): as far towards it as a
+ * Where a tap of the walk under the panels takes the eye: as far towards it as a
  * floor goes, so a wall stops the walk at its face (`steelWalkStep`); `null`: nowhere to go.
  */
 export function steelWalkTo(

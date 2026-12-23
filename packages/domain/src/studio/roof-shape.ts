@@ -1,7 +1,7 @@
 import { type GroundBox, type GroundPoint, meanOf } from './ground';
 
 /**
- * Two corners of a roof never stand nearer than this, so no edge is shorter (`T-M05-002`, part b):
+ * Two corners of a roof never stand nearer than this, so no edge is shorter:
  * a tap this near the last corner places nothing — a double tap is one corner — and one this near
  * another, a drag or a length that would bring two this close, is refused.
  */

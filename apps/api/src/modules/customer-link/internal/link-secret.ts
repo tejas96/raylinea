@@ -2,10 +2,10 @@ import { hashSecret, keyedSecret } from '../../../common/auth/secrets';
 import { ENV } from '../../../config/env';
 
 /*
- * A link's address (`F5-21`, `F5-75`): its token's secret is made from the token's own id and the
+ * A link's address: its token's secret is made from the token's own id and the
  * api's token key — 32 bytes, base64url, unguessable without the key — so the store holds only its
  * hash, and the one act that shows an address again (`customerLinks.address`) makes the same value
- * the hash was taken from. The address names no person and no company (`F5-77`).
+ * the hash was taken from. The address names no person and no company.
  */
 
 /** The secret a token's address carries; never stored. */

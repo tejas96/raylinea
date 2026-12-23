@@ -10,7 +10,7 @@ import { stored } from './studio-document-origin';
 import { origin, SANGLI, settle } from './studio-origin';
 
 /**
- * LiDAR through the real client (`T-M05-002`, LiDAR made simple): the button opens the 3D with the
+ * LiDAR through the real client (LiDAR made simple): the button opens the 3D with the
  * scan, Photo first; a tap opens the studio's own roof sheet on the roof, which says where the scan
  * sees it; a drag or an arrow moves its building; Esc closes the sheet, a phone's rows, then LiDAR;
  * a reader sees the facts and changes nothing; no height data keeps the button off.

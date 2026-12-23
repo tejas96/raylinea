@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { pickSpreadsheet } from '../../../files/pick-document';
 
 /**
- * The import wizard opened from Catalog settings on the phone (`SCR-M01-17`): what it draws is
+ * The import wizard opened from Catalog settings on the phone: what it draws is
  * `useCatalogImportPanel`'s, the web's too; the catalog's words name it, `CatalogImport` draws it
  * as a sheet. The file comes from the system's document picker (`src/files/pick-document.ts`).
  * Mounted only while open, so each opening starts on the file step with nothing held from the last.

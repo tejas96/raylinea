@@ -41,7 +41,7 @@ function skyReadOf(read: Read<SkyPictureWire>): SkyPictureRead {
 import type { SkyGroundLaid } from './use-sky-ground';
 import { useTenantId } from './use-tenant-id';
 
-/** A design's own picture and its plan's lines, as the studio shows them (`T-M05-002d`). */
+/** A design's own picture and its plan's lines, as the studio shows them. */
 
 const MS_PER_SECOND = 1_000;
 const RENEW_BEFORE_SECONDS = 60;
@@ -92,7 +92,7 @@ export function usePlanLines(picture: DesignPictureWire | null, page: number): R
 }
 
 /**
- * The picture the ground shows (`T-M05-002d`): the sky picture, the company's own once it is read,
+ * The picture the ground shows: the sky picture, the company's own once it is read,
  * or none — and the sky picture as domain's rules read it.
  */
 export function useStudioPicture(

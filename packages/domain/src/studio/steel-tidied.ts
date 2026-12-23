@@ -25,7 +25,7 @@ function walkKept(
 }
 
 /**
- * The design without what its steel keeps for a row, a roof or a frame that is gone (`T-M05-005`): a
+ * The design without what its steel keeps for a row, a roof or a frame that is gone: a
  * save never refuses one, a reader draws none, and the next change drops it here. A row's steel goes
  * with its frame. With its panel row gone it stays, kept and not drawn, until the Structure step names
  * it ("A row is gone with its panels") and its answer drops it (`steelAwaySeenEvery`) — a row nobody

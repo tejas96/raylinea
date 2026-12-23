@@ -20,7 +20,7 @@ import {
 } from '../support/fixture';
 
 /**
- * The effective read against REAL rows (`M01-28`, `M01-53`): a company with no settings rows
+ * The effective read against REAL rows: a company with no settings rows
  * at all resolves every setting to its platform default, marked so, and the seeded company reads
  * the platform split through its own row. The resolver's decisions are proven pure in
  * `packages/domain/tests/commerce/effective-settings.test.ts`; what only a database can show is

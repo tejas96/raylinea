@@ -1,5 +1,5 @@
-/* What a roof is made of: the picker's picture tiles, its groups and a type of one's own
-   (`T-M05-002`, part e). The panel that holds them is Roofs' (`studio-roofs.css`). */
+/* What a roof is made of: the picker's picture tiles, its groups and a type of one's own.
+   The panel that holds them is Roofs' (`studio-roofs.css`). */
 /* The picker's tiles: a picture of each type with its name under it. */
 .hg-material-tiles {
   display: grid;

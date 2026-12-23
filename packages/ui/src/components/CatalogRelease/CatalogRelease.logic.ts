@@ -6,7 +6,7 @@ type ChangeKind = CatalogReleaseItem['kind'];
 
 const CHANGE_ORDER: readonly ChangeKind[] = RELEASE_CHANGE_KINDS;
 
-/** A count tile's numeral ink; the word under it carries the kind (`F7-12`). */
+/** A count tile's numeral ink; the word under it carries the kind. */
 export const RELEASE_CHANGE_INK: Readonly<Record<ChangeKind, TextColor>> = {
   added: 'success',
   changed: 'info',

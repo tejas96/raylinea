@@ -7,7 +7,7 @@ import { upOn } from './roof-cuts';
 import type { ModelPoint } from './roof-scene';
 
 /**
- * A row as the 3D model draws it (`T-M05-004`): where each panel's glass stands, and the plain legs
+ * A row as the 3D model draws it: where each panel's glass stands, and the plain legs
  * that hold a raised row, so a person sees its height. The Structure step draws the real steel.
  */
 

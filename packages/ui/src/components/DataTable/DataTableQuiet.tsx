@@ -2,12 +2,12 @@ import { alignOf } from './DataTable.logic';
 import type { DataTableProps } from './DataTable.types';
 import { ColumnName } from './DataTableHead';
 
-/** The three placeholder rows a quiet table stands in for while its read is out (`SCR-M01-12`). */
+/** The three placeholder rows a quiet table stands in for while its read is out. */
 const PLACEHOLDER_ROWS = ['a', 'b', 'c'] as const;
 
 /**
  * **A quiet table's loading form keeps its labels and its lines**, with three rows the height of the
- * rows they stand for, so nothing moves when the read lands (`SCR-M01-12`, `d-loading`). The table is
+ * rows they stand for, so nothing moves when the read lands (`d-loading`). The table is
  * hidden from a screen reader: the shell is busy, and the caption names what is loading.
  */
 export function QuietSkeleton<Row>({ table }: { table: DataTableProps<Row> }) {

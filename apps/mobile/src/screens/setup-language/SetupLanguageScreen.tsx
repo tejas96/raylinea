@@ -5,7 +5,7 @@ import { SetupLanguage } from '@raylinea/ui';
 import { InsetDoor } from '../shared/InsetDoor';
 
 /**
- * The first setup step on the phone (`SCR-M01-03`, `F3-03`), mounted for an owner whose company
+ * The first setup step on the phone, mounted for an owner whose company
  * still owes it. A tap is the provider's `setLocale`, which redraws and saves at once; the way on
  * is `useSetupLanguage`'s, and every word is `setupLanguageWords`'. This composes.
  */

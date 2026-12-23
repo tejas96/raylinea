@@ -1,18 +1,18 @@
 import { type MinorUnits, minorUnits, sumMinorUnits } from './minor-units';
 
 /**
- * The client-payable equation — `cost + battery − discount = payable` (`M06-35`) — every amount a
+ * The client-payable equation — `cost + battery − discount = payable` — every amount a
  * whole number of the currency's minor unit, so the block, the table and the document that all
- * state a total can only agree (`M11-08`). An incentive is a deduction ONLY where the market pack
+ * state a total can only agree. An incentive is a deduction ONLY where the market pack
  * says the company receives it; where the customer does — India — it never lowers the payable and
  * the caller shows it beside the total as information (`proposals/money.ts` decides, from the pack).
  *
- * The row fixes three things a display might be tempted to soften. A payable driven to zero or
- * below is REPORTED — the card warns with the negative figure, and the block belongs to Generate
- * (`M06-36`). A line whose amount has not resolved is `unresolved`, never counted as zero: no
+ * The equation fixes three things a display might be tempted to soften. A payable driven to zero or
+ * below is REPORTED — the card warns with the negative figure, and the block belongs to Generate.
+ * A line whose amount has not resolved is `unresolved`, never counted as zero: no
  * figure without a resolved value. And two figures that must agree, agree only when they are
- * EQUAL — whole minor units leave no rounding to allow for, so one paisa apart is the defect
- * `SCR-M06-14` names, not a display difference.
+ * EQUAL — whole minor units leave no rounding to allow for, so one paisa apart is a defect,
+ * not a display difference.
  */
 
 export type EquationSign = 'add' | 'deduct';
@@ -69,7 +69,7 @@ export interface ResolvedPayable<L extends PayableLine = PayableLine> {
   deductions: MinorUnits;
   /** `gross − deductions` — negative when the deductions exceed the gross; reported, never floored. */
   payable: MinorUnits;
-  /** A deduction drove the payable to zero or below, so the card warns (`M06-35`). No deduction, no warning. */
+  /** A deduction drove the payable to zero or below, so the card warns. No deduction, no warning. */
   zeroOrBelow: boolean;
   /** The keys — or, without one, the labels — of the lines with no resolved amount. */
   unresolved: string[];

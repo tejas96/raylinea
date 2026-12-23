@@ -8,7 +8,7 @@ import { useTenantId } from './use-tenant-id';
 /** A market read holds for the session: a pack revision reaches the app on its next start. */
 const ASKED_ONCE = { staleTime: Number.POSITIVE_INFINITY } as const;
 
-/** The market's own names a proposal's words carry (`F1-13`): never typed in a screen. */
+/** The market's own names a proposal's words carry: never typed in a screen. */
 export interface ProposalMarketNames {
   /** The tax scheme's name — `GST` — or `null` until the company's market pack is read. */
   readonly taxName: string | null;
@@ -18,7 +18,7 @@ export interface ProposalMarketNames {
 
 /**
  * The names a proposal's document, its share sheet and its notices take from the company's market
- * pack (`M06-34`): no market term is hard-coded, so a screen asks here.
+ * pack: no market term is hard-coded, so a screen asks here.
  */
 export function useProposalMarketNames(): ProposalMarketNames {
   const repositories = useRepositories();

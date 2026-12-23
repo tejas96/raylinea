@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { leadTaskTitle } from '../src/copy/lead-task-title';
 import { createTranslator } from '../src/runtime';
 
-describe('a task raised by the customer’s answer says the next act, naming the link (M06-55, T-F5-008)', () => {
+describe('a task raised by the customer’s answer says the next act, naming the link', () => {
   it.each<[string, string | null, string]>([
     ['proposal_accepted', 'Anil · Anil Sharma', 'Confirm won · Anil · Anil Sharma'],
     ['proposal_accepted', null, 'Confirm won'],

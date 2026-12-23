@@ -1,5 +1,5 @@
-/* NotificationCard — a notification, a group of them, product news and the honest landing
-   (SCR-SHELL-03). The tile's fill and shadow are Ground.css's; this keeps radius, padding, rings. */
+/* NotificationCard — a notification, a group of them, product news and the honest landing.
+   The tile's fill and shadow are Ground.css's; this keeps radius, padding, rings. */
 
 .hg-notification-card {
   position: relative;
@@ -177,7 +177,7 @@
   display: flex;
 }
 
-/* The list (`SCR-SHELL-03` d-default): days 20 apart, rows 12, the tail centred. */
+/* The list: days 20 apart, rows 12, the tail centred. */
 .hg-notification-list {
   display: flex;
   flex-direction: column;
@@ -199,7 +199,7 @@
   text-align: center;
 }
 
-/* ── the head (`SCR-SHELL-03` d-default) ─────────────────────────────────────────────────────
+/* ── the head ─────────────────────────────────────────────────────
    One count line, Mark all read at its right end; it scrolls away with the list. */
 .hg-notification-head {
   display: flex;

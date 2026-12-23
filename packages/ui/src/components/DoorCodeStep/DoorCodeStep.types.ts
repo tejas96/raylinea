@@ -32,14 +32,14 @@ export interface DoorCodeStepWords {
   /** The resend gap, in the waiting control's own label and its spoken name. */
   wait: { label: TranslatedText; spoken: TranslatedText } | null;
   call: TranslatedText | null;
-  /** The Google way a frame keeps open; its sentence says why it still works (`M01-04`). */
+  /** The Google way a frame keeps open; its sentence says why it still works. */
   google: { sentence: TranslatedText | null; label: TranslatedText; aria: TranslatedText } | null;
   foot: TranslatedText | null;
 }
 
 /**
- * The code family of either door — one frame per outcome, drawn once (`SCR-M01-01`, the `m-*` code
- * states and `d-code-family`; `SCR-M01-02` `m-step2-code`). The frame's structure is `domain`'s
+ * The code family of either door — one frame per outcome, drawn once. The
+ * frame's structure is `domain`'s
  * and its words `i18n`'s; this draws them and raises the presses. The signup door passes its step
  * header, the wider measure and the code field's helper. A door with a step header places its
  * heading `sp-8` under it; a door without one opens its sheet with the heading, under the sky.
@@ -49,7 +49,7 @@ export interface DoorCodeStepProps {
   story?: DoorStory;
   /**
    * The door's language control. It is page chrome from the door's breakpoint only: under it, and
-   * on the phone, the header row holds the way back alone (`SCR-M01-01` "375 vertical layout"), so
+   * on the phone, the header row holds the way back alone, so
    * the native half reads none.
    */
   language: ReactNode;

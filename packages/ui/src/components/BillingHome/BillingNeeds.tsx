@@ -47,7 +47,7 @@ export function BillingWorking({
 }
 
 /**
- * `Needs you` / `The way back` / `Needs the owner` (decisions 1, 2, 14): `SCR-M12-04`'s rows, the
+ * `Needs you` / `The way back` / `Needs the owner`: the rows, the
  * data kept in the strip's row form, the amount's working, then the ONE act — or, for a person who
  * is not the Owner, whose act it is.
  */

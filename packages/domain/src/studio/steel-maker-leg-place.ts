@@ -6,7 +6,7 @@ import { cross3, flat3, placeOn, plus3, sizeB, times3, unit3, type V3 } from './
 import type { FrameRun } from './steel-maker-run';
 
 /**
- * Where a leg stands (`T-M05-005`): its line along the row and its foot's slide along its rafter, and
+ * Where a leg stands: its line along the row and its foot's slide along its rafter, and
  * its place against the bar its top meets — under it, turned web to web with it, so the cleat plate
  * lies flat on the backs of both (`legCleatOf`).
  */

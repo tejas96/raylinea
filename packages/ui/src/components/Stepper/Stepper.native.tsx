@@ -36,7 +36,7 @@ export function Stepper({
   style,
 }: NativeStepperProps) {
   const { total, index, percent, stepName } = stepperPosition(steps, current);
-  /* The track and the dots are the control fill, the opposite of what holds them (`F7-15`). */
+  /* The track and the dots are the control fill, the opposite of what holds them. */
   const { controlFill } = useGround();
 
   if (isBarsVariant(variant)) {

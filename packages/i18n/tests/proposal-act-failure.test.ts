@@ -10,16 +10,16 @@ async function wordsOf(failure: ProposalActFailureLike) {
   return proposalActFailureWords(t, failure);
 }
 
-describe('proposalActFailureWords — a refused act says why where the person acted (F8-36)', () => {
+describe('proposalActFailureWords — a refused act says why where the person acted', () => {
   it.each<[string, string, string]>([
     ['a proposal refusal domain names', 'not_generated', 'Not done. Generate the proposal first.'],
     [
-      'a version past the latest, or none at all (M08-50)',
+      'a version past the latest, or none at all',
       'version_unknown',
       'Not done. That version is not on this proposal.',
     ],
     [
-      'a version already in force, or an older one (M08-50)',
+      'a version already in force, or an older one',
       'version_already_in_force',
       'Not done. That version is already in force, or a newer one is.',
     ],

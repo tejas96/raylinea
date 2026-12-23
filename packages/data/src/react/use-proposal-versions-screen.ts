@@ -49,8 +49,8 @@ export interface ProposalVersionsScreen {
 }
 
 /**
- * A proposal's versions (`SCR-M06-16`, `M06-42`): the change note first, what moved, then every
- * version; after Won, a newer accepted version is put in force by a person (`M08-50`, `M11-14`).
+ * A proposal's versions: the change note first, what moved, then every
+ * version; after Won, a newer accepted version is put in force by a person.
  */
 export function useProposalVersionsScreen(
   proposalId: string,

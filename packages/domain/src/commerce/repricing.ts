@@ -1,20 +1,20 @@
 import type { TierCapacity, TierLimit } from './tiers';
 
 /**
- * Repricing (`BM-42`) — a new book reaches every company at its next paid period, never inside
+ * Repricing — a new book reaches every company at its next paid period, never inside
  * one, and no company keeps a signed-up price. WHEN a period starts is the tenant's clock and
- * cycle anchor (`F1-10`) — `M12`'s, never this package's. Here is the one decision that is not
+ * cycle anchor — billing's, never this package's. Here is the one decision that is not
  * about time: which capacity changes may reach a company before then.
  */
 
 /**
- * `BM-42` — whether a capacity change may reach a company at once, before its next paid period.
+ * Whether a capacity change may reach a company at once, before its next paid period.
  * Growth may: giving a company more is never a trust event. Taking anything away waits for the
  * company's next paid period.
  *
- * CAPACITY only. `BM-42` grants the immediate path to caps and bundle growth and says nothing
+ * CAPACITY only. The rule grants the immediate path to caps and bundle growth and says nothing
  * about a price cut, so nothing here reads a price — inventing that rule would be this package
- * writing law the document does not carry.
+ * inventing policy.
  *
  * A change is generous only when EVERY limit grew or held. One rung taken away makes the whole
  * change wait, because a tenant does not experience a book revision one field at a time.

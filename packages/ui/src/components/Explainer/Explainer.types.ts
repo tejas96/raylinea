@@ -4,7 +4,7 @@ import type { ReactElement, ReactNode } from 'react';
 
 /**
  * One page: a sentence, or one node holding one to three short sentences. Never an array — an
- * array is PAGES, and a bare `ReactNode` would let four of them in as "one page" (`F7-46`).
+ * array is PAGES, and a bare `ReactNode` would let four of them in as "one page".
  */
 export type ExplainerPage = TranslatedText | ReactElement;
 
@@ -78,7 +78,7 @@ export interface ExplainerBaseProps {
   within?: ExplainerBox;
   /**
    * `auto` (default) opens on hover wherever the pointer can hover — a capability, never a width
-   * (`F7-29a`) — and hover is never the only way in (`N1`). A touch screen has no hover, so the
+   * — and hover is never the only way in (`N1`). A touch screen has no hover, so the
    * native half never reads it.
    */
   hover?: 'auto' | boolean;
@@ -104,7 +104,7 @@ export interface ExplainerBaseProps {
  * both platforms, never a sheet on one and a bubble on the other. It carries TEACHING only: how a
  * feature works, why a rule exists, what the product can read.
  *
- * What it may never hold (`F8-07`, `F7-35`, `MS10-19`): a tier, a source, a staleness state, a
+ * What it may never hold: a tier, a source, a staleness state, a
  * caveat, a number's derivation, money, what paused, an error's fix, a consequence read before
  * acting. There is no prop for any of them, and a page holding `Provenance`, `Derivation`,
  * `Disclosure`, `MoneySummary` or their siblings is warned by name with its real home.

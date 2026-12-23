@@ -6,7 +6,7 @@ import type { LeadActForm } from './LeadActSheet.types';
 type MessageForm = Extract<LeadActForm, { kind: 'message' }>;
 
 /**
- * The message to copy (`M02-33`, `M02-47`): which message, its text ready to paste as the tenant
+ * The message to copy: which message, its text ready to paste as the tenant
  * wrote it, and the one act that hands it on — never a sent or delivered claim.
  */
 export function LeadMessageBody({ form }: { form: MessageForm }) {

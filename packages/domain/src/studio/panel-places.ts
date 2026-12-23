@@ -2,7 +2,7 @@ import { type GroundPoint, savedPoint } from './ground';
 import type { StudioPanels } from './panels';
 
 /**
- * The places the panels of a design hold (`T-M05-004`), in one walk: every point a row, an area, a
+ * The places the panels of a design hold, in one walk: every point a row, an area, a
  * card's choice or a safety item keeps is sent through its roof's own move, so a field with a new
  * place is added here once and no caller leaves it behind.
  */

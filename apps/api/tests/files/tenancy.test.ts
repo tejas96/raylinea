@@ -6,7 +6,7 @@ import { bootHttp, type Http, skipWithoutHarness } from '../support/http';
 import { declarationOf, pngOf } from './support';
 
 /**
- * A stored file is its company's alone (`T-FPLAT-035` C2, D2), on the WIRE: the guard, the tenant
+ * A stored file is its company's alone, on the WIRE: the guard, the tenant
  * pin and RLS together, which the service alone proves none of. One person holds two companies;
  * under the second, the first's file does not exist.
  */

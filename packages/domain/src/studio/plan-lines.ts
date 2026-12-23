@@ -1,7 +1,7 @@
 import { METRES_PER_PLAN_UNIT, PLAN_UNITS, type PlanUnit } from './own-picture';
 
 /**
- * A CAD plan turned into the lines the studio draws (`T-M05-002d`). Each reader — the DXF reader on
+ * A CAD plan turned into the lines the studio draws. Each reader — the DXF reader on
  * the device, the DWG reader on our server — hands over the drawing in these few shapes, and this
  * one function makes the lines, so the two can never draw a plan differently.
  */

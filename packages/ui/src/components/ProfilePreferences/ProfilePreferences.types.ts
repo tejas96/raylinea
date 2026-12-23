@@ -45,7 +45,7 @@ export interface ProfilePreferencesWords {
     readonly about: { readonly label: TranslatedText; readonly line: TranslatedText };
     readonly whyBilling: { readonly label: TranslatedText; readonly line: TranslatedText };
     readonly groups: Readonly<Record<NotificationTypeGroup, TranslatedText>>;
-    /** Under a switch whose last write was refused (D219). */
+    /** Under a switch whose last write was refused. */
     readonly notSaved: TranslatedText;
   };
   /** The loading bars' name while the push read is out. */
@@ -59,7 +59,7 @@ export interface ProfilePreferencesWords {
 }
 
 /**
- * Profile & preferences (`SCR-M01-11`): the person's name and roles, then their language and
+ * Profile & preferences: the person's name and roles, then their language and
  * units, then a push switch per group, each applied as it is touched — no Save (brief decision 2).
  * Until the push read answers the page is its loading bars, and its error banner if it fails.
  * Below the desktop room the phone's page: an account tile, option cards for the language, each
@@ -75,7 +75,7 @@ export interface ProfilePreferencesProps {
   readonly photo?: string;
   /** *Edit name*: opens the name and photo editor. */
   readonly onEditName: () => void;
-  /** *Your role*: opens the role card (`SCR-M01-10`'s reopened life). */
+  /** *Your role*: opens the role card. */
   readonly onRole: () => void;
   readonly onLanguage: (next: UiLanguage) => void;
   readonly onUnits: (next: MeasurementSystem) => void;

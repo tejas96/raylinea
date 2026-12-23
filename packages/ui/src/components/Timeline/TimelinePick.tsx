@@ -1,4 +1,4 @@
-/* Timeline's pick mode (web) — the chain as a radio group, `SCR-M01-20`'s stage picker. One step
+/* Timeline's pick mode (web) — the chain as a radio group, the stage picker. One step
    is in the tab order (the chosen one, else the first); the arrow keys move AND choose, Enter and
    Space choose, and Tab leaves the group. The rail is neutral: nothing is done or current here, so
    nothing is lit. */

@@ -1,5 +1,5 @@
 /**
- * The Leads list's words (`SCR-M02-03`): its head and summary, whose leads, the pipeline meter
+ * The Leads list's words: its head and summary, whose leads, the pipeline meter
  * (`packages/ui`'s `StageMeterWords`), the filters, the table's columns, each listed lead
  * (`LeadListRowWords`) and what comes next on it, and its first run, no match and failure.
  */

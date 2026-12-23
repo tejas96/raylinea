@@ -19,7 +19,7 @@ const LeaveGuardContext = createContext<LeaveGuardHolder | null>(null);
 
 /**
  * The one place a page with an unsaved change is asked about before an in-app move: the shell's
- * rail, its search and the settings side list go through `useGuardedMove` (`SCR-M01-18`, D1 A).
+ * rail, its search and the settings side list go through `useGuardedMove`.
  * Mounted once by the shell around every inside page.
  */
 export function LeaveGuardProvider({ children }: { children: ReactNode }) {

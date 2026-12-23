@@ -16,7 +16,7 @@ import { markWonBody } from './project-facts';
 import { passTheOwnersMark } from './shell';
 
 /*
- * The projects specs' way to a project (`M08`). A new company is empty, so each spec captures its
+ * The projects specs' way to a project. A new company is empty, so each spec captures its
  * lead through the api under the owner's own session, as the leads specs do; a spec that is not
  * about *Mark won* starts its project through the api too — `projects-[id].spec.ts` drives the
  * lead page's sheet itself.

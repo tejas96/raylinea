@@ -17,7 +17,7 @@ const CHOICE_GLYPH: Record<MeetChoice, ShellGlyphName> = {
 };
 
 /**
- * The chips on the line after a new roof closes (`T-M05-002`, part e): its likely kinds in one row
+ * The chips on the line after a new roof closes: its likely kinds in one row
  * that scrolls sideways on a phone, the one it is now first and marked with a check, so a wrong
  * guess is one tap.
  */

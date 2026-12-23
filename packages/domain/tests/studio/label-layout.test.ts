@@ -186,7 +186,7 @@ describe('where labels touch, picture lengths give way', () => {
   });
 });
 
-describe('the length in hand stays level, clear of its edge (T-M05-002)', () => {
+describe('the length in hand stays level, clear of its edge', () => {
   // Its − and + are pressed, so it never turns: on an upright edge it stands out by half its width.
   it.each([
     ['the right edge', 1, xy(100 + LABEL_GAP_PX + 50, 50)],
@@ -201,7 +201,7 @@ describe('the length in hand stays level, clear of its edge (T-M05-002)', () => 
   });
 });
 
-describe('labels keep off every handle (T-M05-002)', () => {
+describe('labels keep off every handle', () => {
   it('a picture length under a handle gives way; a set length still shows', () => {
     // The top edge's label sits just above its middle: a handle there takes its place.
     const handle = { at: xy(50, -OFF), width: 32, height: 32 };

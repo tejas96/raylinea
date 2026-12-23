@@ -7,7 +7,7 @@ import { NUMBER } from '../support/proposal-document-sample';
 import { SearchProposalsAsDrawn } from './ProposalAfterShipped.story';
 
 /**
- * Search's Proposals group (`F6-20`, `T-M06-031`): a proposal's row says its customer, its number
+ * Search's Proposals group: a proposal's row says its customer, its number
  * and where it stands as a word, and opens it; a draft with no name still has a spoken name.
  */
 const en = await createTranslator('en');

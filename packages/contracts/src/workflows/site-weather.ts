@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { defineWorkflow } from './registry';
 
 /*
- * The studio's own weather tables, loaded on our server (`T-M05-005`): the cyclone tracks of IBTrACS
+ * The studio's own weather tables, loaded on our server: the cyclone tracks of IBTrACS
  * and the coastline of OpenStreetMap. Each place question is then a look-up in our own database, and
  * nothing of a site leaves us for it. Their steps run in the api, beside the tables; the worker holds
  * the sequences. The api starts a load when a view finds its table not loaded: the coast empty, or

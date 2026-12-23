@@ -7,7 +7,7 @@ import { laidOf } from './steel-laid';
 import { STEEL_ROWS_MAX } from './steel-values';
 
 /**
- * *An engineer draws it* (`T-M05-005`, plan edge 214): rows no frame of the card can hold — a cable
+ * *An engineer draws it* (plan edge 214): rows no frame of the card can hold — a cable
  * frame's rows it cannot clamp, on a roof that takes no other frame — marked by a person, so the yes no
  * longer waits on them. A mark holds the row's sum when it was marked: a row moved since asks again,
  * and only a row gone takes its mark away (`steelTidied`). One mark is one change, one Undo step.

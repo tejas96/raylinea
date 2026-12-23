@@ -28,9 +28,9 @@ import {
 } from './support';
 
 /**
- * The owner dashboard on the wire (`SCR-M13-01`, `M13-14`): the EPC Owner reads the whole company,
+ * The owner dashboard on the wire: the EPC Owner reads the whole company,
  * a Sales Manager the team — own leads and the queue (ruling 8) — and nobody else reads it. Cash is
- * Money due's own figures for the same reader (`M13-16`); a cancelled deal is never won (`M13-04`);
+ * Money due's own figures for the same reader; a cancelled deal is never won;
  * another company's rows are never counted; and the read answers in every billing state.
  */
 
@@ -75,7 +75,7 @@ describe.skipIf(skip)('the owner dashboard, over HTTP against a migrated databas
       .where(eq(lead.id, made.queued));
     await loseLead(world, await aLeadOf(world, owner(), ids.manager), ids.manager, 'price');
     await loseLead(world, await aLeadOf(world, owner(), ids.rep), ids.rep, 'chose_competitor');
-    // A loss the owner took back: reopened, it is no longer lost and counts in no list (M07-65).
+    // A loss the owner took back: reopened, it is no longer lost and counts in no list.
     const cameBack = await aLeadOf(world, owner(), ids.owner);
     await loseLead(world, cameBack, ids.owner, 'financing_failed');
     const reopened = await owner().call('POST', `/leads/${cameBack}/reopen`, {
@@ -113,7 +113,7 @@ describe.skipIf(skip)('the owner dashboard, over HTTP against a migrated databas
     await world.close();
   });
 
-  it('shows the EPC Owner the whole company, a cancelled deal never won (M13-04, M13-14)', async () => {
+  it('shows the EPC Owner the whole company, a cancelled deal never won', async () => {
     const read = await dashboardOf(owner());
     expect(read).toMatchObject({
       scope: 'company',
@@ -177,7 +177,7 @@ describe.skipIf(skip)('the owner dashboard, over HTTP against a migrated databas
     });
   });
 
-  it('shows a Sales Manager the team alone: a rep’s lead, loss and deal are not theirs (M13-07)', async () => {
+  it('shows a Sales Manager the team alone: a rep’s lead, loss and deal are not theirs', async () => {
     const read = await dashboardOf(manager());
     expect(read).toMatchObject({
       scope: 'team',
@@ -200,7 +200,7 @@ describe.skipIf(skip)('the owner dashboard, over HTTP against a migrated databas
   it.each([
     ['the EPC Owner', () => here.members.owner],
     ['a Sales Manager', () => here.members.manager],
-  ])("shows %s cash as Money due's own figures (M13-16)", async (_who, member) => {
+  ])("shows %s cash as Money due's own figures", async (_who, member) => {
     const caller = world.as(member());
     const read = await dashboardOf(caller);
     const due = (await caller.call<MoneyDue>('GET', '/payments/due?page=1&limit=1')).body;
@@ -220,7 +220,7 @@ describe.skipIf(skip)('the owner dashboard, over HTTP against a migrated databas
     });
   });
 
-  it('counts the reader’s own overdue tasks on leads they may see (M13-10)', async () => {
+  it('counts the reader’s own overdue tasks on leads they may see', async () => {
     const before = (await dashboardOf(owner())).needsYou.myOverdueTasks;
     // An hour ago, but never before today began on the company's clock: a task due yesterday is
     // refused, so a run just past midnight would otherwise send one.

@@ -28,7 +28,7 @@ type WebSheetProps = SheetProps & {
  * and fades it toward white; never a dark scrim. Springs from the bottom edge, 32px top radius
  * (16px functional), e5. Traps focus, restores it on close, closes on Esc.
  *
- * **Two callers, one preferred.** An editor mounts `EditorSurface`, which performs `F7-21`'s
+ * **Two callers, one preferred.** An editor mounts `EditorSurface`, which performs the
  * sheet-on-mobile / panel-on-desktop switch and renders this. Mount `Sheet` directly only for a
  * surface that is a sheet by nature at every width. With `modal={false}` the backdrop, the focus
  * trap and the scroll lock all go — see `EditorSurface` for what that variant is for.

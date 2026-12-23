@@ -6,9 +6,9 @@ import { HeldNumberField, NamedNumberField } from './NumberField.story';
 
 /**
  * A number field with no value is UNSET: an empty box beside its unit, never `0` — a figure nobody
- * declared has no tier that could qualify it (`F8-01`). A figure commits once on blur; an empty
+ * declared has no tier that could qualify it. A figure commits once on blur; an empty
  * draft commits nothing. And the tier line under it can be load-bearing: the secondary role
- * instead of the quiet one, picked by the component (`F7-11`).
+ * instead of the quiet one, picked by the component.
  */
 const en = await createTranslator('en');
 
@@ -214,7 +214,7 @@ test('an amount keeps the mono face', async ({ mount, page }) => {
   await expect(input).toHaveCSS('text-align', 'start');
 });
 
-/* The column on `SCR-M01-20` labels its shares once; each row's field is named by `ariaLabel`. */
+/* The payment terms column labels its shares once; each row's field is named by `ariaLabel`. */
 const SHARE_NAME = paymentTermsWords(en.t).shareOf('Second instalment');
 
 test('an ariaLabel names the field', async ({ mount }) => {

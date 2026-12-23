@@ -33,7 +33,7 @@ import {
 } from './steel-walks-site';
 
 /**
- * The walkways the studio offers (`T-M05-005`): from each roof's way up to
+ * The walkways the studio offers: from each roof's way up to
  * its rows, in the gaps between them, and as many more as bring every panel in reach — each ticked or not,
  * none saved until a person says yes. A floor a person may stand on needs only its way in and the narrow
  * gaps kept free; a sheet, a cover, a fragile roof or tall frames need a walkway to every row.

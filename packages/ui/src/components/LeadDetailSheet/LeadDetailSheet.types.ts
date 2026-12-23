@@ -67,9 +67,9 @@ export interface LeadDetailSheetScreen {
     readonly sendFailure: LeadActFailure | null;
     send(act: LeadSheetAct): void;
   };
-  /** Who can survey (`D15`), read once the visit sheet opens. */
+  /** Who can survey, read once the visit sheet opens. */
   readonly surveyors: Read<readonly LeadMember[]>;
-  /** Books the visit — or, with one booked, reschedules it as a no-show (`M02-48`). */
+  /** Books the visit — or, with one booked, reschedules it as a no-show. */
   sendVisit(visit: LeadVisitDraft): void;
   /** The messages on offer: the follow-up, and the visit confirmation once a visit is booked. */
   readonly templates: readonly CrmMessageTemplateKey[];
@@ -124,7 +124,7 @@ export interface LeadDetailSheetWords {
 }
 
 /**
- * **The sheet over Lead Detail** (`SCR-M02-04`'s states table), both platforms: the open act's form
+ * **The sheet over Lead Detail**, both platforms: the open act's form
  * wired to the screen's sends. While a send is out its fields wait; a failure is said inside the
  * sheet. The screen supplies how a message is handed on and the way to merge.
  */

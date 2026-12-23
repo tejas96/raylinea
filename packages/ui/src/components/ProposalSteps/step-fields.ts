@@ -25,7 +25,7 @@ export interface TrackRecordCell {
   readonly save: FieldSave | undefined;
 }
 
-/** Step 2's three figures (`M06-08`, `T-M06-004`): numbers only; each unit is the word under it. */
+/** Step 2's three figures: numbers only; each unit is the word under it. */
 export function trackRecordCells(
   view: TrackRecordStepView,
   shared: ProposalStepWords,
@@ -53,14 +53,14 @@ export function trackRecordCells(
 
 /**
  * What step 9's field last came to: terms that would print past their pages are refused where
- * they are typed (`M06-15`) — the server refuses the save — before any answer says so.
+ * they are typed — the server refuses the save — before any answer says so.
  */
 export function termsSave(view: TermsStepView): FieldSave | undefined {
   if (!termsFitTheirPages(view.terms)) return { kind: 'refused', reason: view.words.overPages };
   return view.saves?.terms;
 }
 
-/** What the last *Save as company default* came to, said at its button (`T-M06-011`). */
+/** What the last *Save as company default* came to, said at its button. */
 export function termsDefaultSave(view: TermsStepView): FieldSave | undefined {
   if (view.defaultFailure !== undefined) return { kind: 'refused', reason: view.defaultFailure };
   if (view.savingDefault === true) return undefined;
@@ -69,7 +69,7 @@ export function termsDefaultSave(view: TermsStepView): FieldSave | undefined {
     : undefined;
 }
 
-/** Step 9's one rich-text field (`M06-15`, `T-M06-011`), with its count and page estimate. */
+/** Step 9's one rich-text field, with its count and page estimate. */
 export function termsField(view: TermsStepView): RichTextProps {
   const { words } = view;
   return {
@@ -91,7 +91,7 @@ const TYPE_GLYPH: Readonly<Record<ProposalType, ShellGlyphName>> = {
   customer_pays_for_power: 'bolt',
 };
 
-/** Step 1's first choice (`M06-06`): who owns the system, each option with its glyph. */
+/** Step 1's first choice: who owns the system, each option with its glyph. */
 export function proposalTypeChoice(view: CompanyStepView) {
   const { words } = view;
   return {

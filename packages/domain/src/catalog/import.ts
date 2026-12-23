@@ -2,7 +2,7 @@ import { FILE_MAX_BYTES } from '../files/rules';
 import type { ImportSheet } from '../import/sheet';
 
 /**
- * The spreadsheet import's closed sets (`M01-41`). Contracts derives its `z.enum`s from these and
+ * The spreadsheet import's closed sets. Contracts derives its `z.enum`s from these and
  * the database mirrors them as pgEnums when the job's table lands, so a member added here is added
  * to both in the same change.
  */
@@ -23,13 +23,13 @@ export const CATALOG_IMPORT_STATES = [
 ] as const;
 export type CatalogImportState = (typeof CATALOG_IMPORT_STATES)[number];
 
-/** The wizard's three doors (`M01-41`): one wizard, reached from onboarding, settings or a flow. */
+/** The wizard's three doors: one wizard, reached from onboarding, settings or a flow. */
 export const CATALOG_IMPORT_ENTRY_POINTS = ['onboarding', 'settings', 'in_flow'] as const;
 export type CatalogImportEntryPoint = (typeof CATALOG_IMPORT_ENTRY_POINTS)[number];
 
 /**
- * Why a file was not read — each one step 1's error, answered by choosing another file
- * (`SCR-M01-17` decision 27). `not_read` is a store or database that stayed down past every retry:
+ * Why a file was not read — each one step 1's error, answered by choosing another file.
+ * `not_read` is a store or database that stayed down past every retry:
  * the file may be fine, and choosing it again reads it again.
  */
 export const CATALOG_IMPORT_UNREADABLE_REASONS = [
@@ -40,7 +40,7 @@ export const CATALOG_IMPORT_UNREADABLE_REASONS = [
 ] as const;
 export type CatalogImportUnreadableReason = (typeof CATALOG_IMPORT_UNREADABLE_REASONS)[number];
 
-/** How many times its stored size a workbook may unpack to (`T-M01-030c` decision 2). */
+/** How many times its stored size a workbook may unpack to. */
 const UNPACKED_TIMES_STORED = 10;
 
 /**
@@ -65,7 +65,7 @@ export type CatalogImportSheet = ImportSheet;
 /**
  * What the matching pass makes of one row. A match on a platform item becomes a price override and
  * never a second copy of it; a match on one of the tenant's own SKUs becomes a dated rate on that
- * SKU, which is why a file imported twice makes no second SKU (§M01.4 edge cases).
+ * SKU, which is why a file imported twice makes no second SKU.
  */
 export const CATALOG_IMPORT_ROW_OUTCOMES = [
   'price_override',
@@ -93,7 +93,7 @@ export const CATALOG_IMPORT_ATTENTION_REASONS = [
 export type CatalogImportAttentionReason = (typeof CATALOG_IMPORT_ATTENTION_REASONS)[number];
 
 /**
- * The two answers to a spec conflict on a match (`SCR-M01-17` decision 31): keep the catalog's
+ * The two answers to a spec conflict on a match: keep the catalog's
  * spec and set only the price, or import the row as an own SKU. There is no third answer that
  * edits a platform spec.
  */
@@ -125,7 +125,7 @@ export function countImportMatches(byOutcome: CatalogImportOutcomeCounts): Catal
   };
 }
 
-/** Where a job takes a new mapping: once read, and until it runs (`T-M01-030d` decision 3). */
+/** Where a job takes a new mapping: once read, and until it runs. */
 export const CATALOG_IMPORT_MAPPABLE_STATES = ['mapped', 'matching', 'previewed'] as const;
 
 export function takesImportMapping(state: CatalogImportState): boolean {
@@ -138,9 +138,9 @@ export function hasImportPreview(state: CatalogImportState): boolean {
 }
 
 /**
- * What the run did with one row (`SCR-M01-17` pass 3: a preview projects, a report records). A row
+ * What the run did with one row (a preview projects, a report records). A row
  * the preview did not settle is left out and stays unchanged in the catalog; a row the catalog
- * could not take is failed with its reason (`T-M01-030f` decisions 4 and 6).
+ * could not take is failed with its reason.
  */
 export const CATALOG_IMPORT_ROW_RESULTS = [
   'price_applied',
@@ -173,8 +173,8 @@ export const CATALOG_IMPORT_WRITTEN_OUTCOMES = [
 export const CATALOG_IMPORT_RUN_BATCH_ROWS = 100;
 
 /**
- * A run starts from the preview, and again from a completed job whose open rows were fixed
- * (`T-M01-030g` decision 5): a second run writes only the rows that now write.
+ * A run starts from the preview, and again from a completed job whose open rows were fixed:
+ * a second run writes only the rows that now write.
  */
 export function takesImportRun(state: CatalogImportState): boolean {
   return state === 'previewed' || state === 'completed';
@@ -190,7 +190,7 @@ export type CatalogImportResultCounts = Readonly<
   Partial<Record<CatalogImportRowResult | 'pending', number>>
 >;
 
-/** The run's counted progress (`SCR-M01-17` pass 3, "218 of 405"): rows written of rows to write. */
+/** The run's counted progress ("218 of 405"): rows written of rows to write. */
 export interface CatalogImportRunProgress {
   readonly done: number;
   readonly total: number;
@@ -221,8 +221,8 @@ export function countImportResults(byResult: CatalogImportResultCounts): Catalog
 }
 
 /**
- * The results a run leaves open — the rows *Fix the N rows* takes back into the preview
- * (`SCR-M01-17` decision 32): left out unchanged, or failed with its reason.
+ * The results a run leaves open — the rows *Fix the N rows* takes back into the preview:
+ * left out unchanged, or failed with its reason.
  */
 export const CATALOG_IMPORT_OPEN_RESULTS = [
   'left_out',
@@ -247,7 +247,7 @@ export function takesImportFix(state: CatalogImportState): boolean {
 
 /**
  * Whether one row takes a fix: any row of a preview; of a completed job, only a row the run left
- * open. A row the run wrote is never judged again into a write (`T-M01-030g` decision 2).
+ * open. A row the run wrote is never judged again into a write.
  */
 export function fixesImportRow(
   state: CatalogImportState,

@@ -22,7 +22,7 @@ export interface RoleCardRead {
   readonly read: Read<RoleCardNames>;
   /**
    * The company or the setter is still being read and no carry names them: the first-run heading
-   * and credit line wait undrawn rather than show a title that changes (`SCR-M01-10`).
+   * and credit line wait undrawn rather than show a title that changes.
    * The reopened card needs none of it: its sheet is titled by the role alone.
    */
   readonly namesPending: boolean;

@@ -7,7 +7,7 @@ import { useCrewMessage } from './use-proposal-hand-off';
 
 /** Where a project's proposal rows lead, and what the device does for the crew message. */
 export interface ProjectProposalMoves {
-  /** The proposal's versions, where a newer one is put in force (`M08-50`). */
+  /** The proposal's versions, where a newer one is put in force. */
   toVersions(proposalId: string): void;
   openChat(message: ComposedMessage): void;
   /** `notCopied` runs when the device refuses the clipboard. */
@@ -26,7 +26,7 @@ export interface ProjectProposalRows {
   /** A newer version exists and is not in force: the versions page offers *Put in force*. */
   readonly newerVersion: number | null;
   openVersions(): void;
-  /** The evening-before installation message is due (`F5-68`): a person sends it. */
+  /** The evening-before installation message is due: a person sends it. */
   readonly crewDue: boolean;
   /**
    * What the message still lacks while it is due — who leads, when, how long, the crew: the row
@@ -47,7 +47,7 @@ export interface ProjectProposalRows {
 }
 
 /**
- * What a project says of its proposal (`T-M06-025`, `T-F5-002`): the version in force — or that the
+ * What a project says of its proposal: the version in force — or that the
  * deal was won without an accepted one — and, the evening before the installation, the composed
  * message a person sends. Nothing here sends anything, and no delivery is claimed.
  */

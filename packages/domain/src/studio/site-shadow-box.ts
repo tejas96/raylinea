@@ -21,7 +21,7 @@ const HALF_MAX_M = 60;
 const ROOM_M = 4;
 
 /**
- * Where the sun's shadows fall (`T-M05-002`, S2.5, H14): the whole scan, so a far neighbour's
+ * Where the sun's shadows fall (S2.5, H14): the whole scan, so a far neighbour's
  * shadow reaches the house as the chart says it does; with no scan, round the roofs; with neither,
  * round the pin. The scan's box is where the scene draws it — moved with the map's line-up.
  */

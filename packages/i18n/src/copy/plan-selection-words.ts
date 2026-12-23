@@ -207,7 +207,7 @@ export function planSelectionWords(t: T, reader: UiLanguage, format: PlanFormat)
 }
 
 /**
- * Whose act a plan change is, for a person who is not the Owner (`M12-56`): *Only Mahesh Bhosale
+ * Whose act a plan change is, for a person who is not the Owner: *Only Mahesh Bhosale
  * (owner) can change this plan.* — `null` while the owners' names are not read.
  */
 export function planSelectionScope(t: T, owners: TenantOwners | null): TranslatedText | null {

@@ -53,12 +53,11 @@ const ISSUES_LOGGED = 3;
 type TableLoad = typeof stormsLoadedWorkflow | typeof coastlineLoadedWorkflow;
 
 /**
- * The weather at a design's site (`T-M05-005`). Facts from our own tables — the code's, the sea, the
+ * The weather at a design's site. Facts from our own tables — the code's, the sea, the
  * cyclones — are read from the exact pin at every view. Outside facts are asked for the rounded place
  * once a year, shared by every company there, and the answer never waits for them: the asks go on
  * after it, and the studio asks again while the answer says `asking`. A run lost with its process
- * costs a later ask and nothing else, so it is no durable job, as the sun yield's
- * (`07-integrations.md` §1).
+ * costs a later ask and nothing else, so it is no durable job, as the sun yield's.
  */
 @Injectable()
 export class StudioWeatherService {
@@ -281,7 +280,7 @@ export class StudioWeatherService {
   }
 }
 
-/** What the site's air still needs of the two sources asked after the others (`T-M05-006`). */
+/** What the site's air still needs of the two sources asked after the others. */
 interface HeatWants {
   /** NOAA answered, and no station near kept the air. */
   readonly farAir: boolean;

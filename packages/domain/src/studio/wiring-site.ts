@@ -6,7 +6,7 @@ import { between } from './roof-shape';
 import { type PanelAt, type RowsRead, rowsRead } from './wiring-runs';
 
 /**
- * What a string asks of the panels it joins (`T-M05-006`): where each stands, its model, and the way it
+ * What a string asks of the panels it joins: where each stands, its model, and the way it
  * looks. Read off the design's rows once for a change; a row is laid out only when it is asked about.
  */
 

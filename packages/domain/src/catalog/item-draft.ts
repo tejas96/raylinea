@@ -4,7 +4,7 @@ import { catalogSpecSchema, SPEC_FIELDS } from './specs';
 import type { ComponentKind } from './vocabulary';
 
 /**
- * The add sheet's draft (`SCR-M01-16`, `M01-36`, `M01-39`): one own item being typed, before it is
+ * The add sheet's draft: one own item being typed, before it is
  * sent. A spec value is held by its dotted path (`mppt.maxV`) as `SPEC_FIELDS` names it, `null`
  * while unset; the price is the decimal as typed, `''` unset, so the wire gets what was typed.
  */
@@ -85,7 +85,7 @@ function valueAt(spec: CatalogSpec, path: string): ItemSpecValue {
 }
 
 /**
- * *Enter specs manually* from a selected item (`M01-39`): its brand, model and typed specs. Never
+ * *Enter specs manually* from a selected item: its brand, model and typed specs. Never
  * its certifications and never a price — a spec-edited variant is not the listed model.
  */
 export function itemDraftFrom(item: {

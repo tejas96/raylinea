@@ -3,7 +3,7 @@ import { Button, EmptyState, type FocusAfter, FormActionBar } from '@raylinea/ui
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 /**
- * The act bar a held change raises in the pill's place (`SCR-M01-18` s18-m): the consequence over
+ * The act bar a held change raises in the pill's place: the consequence over
  * *Save branding* and *Discard changes*, its band reaching under the device's home indicator.
  */
 export function BrandingActBar({

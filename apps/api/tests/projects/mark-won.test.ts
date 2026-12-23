@@ -23,7 +23,7 @@ import {
 } from './support';
 
 /**
- * *Mark won* on the wire (`M07-62`, `M08-02`…`M08-05`): the lead is won and its project exists in
+ * *Mark won* on the wire: the lead is won and its project exists in
  * the same act, numbered by the company's counter, its checklist and install steps seeded from the
  * pack in force — and a win the lead, the manager or the value does not allow is refused.
  */

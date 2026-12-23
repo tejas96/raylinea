@@ -9,7 +9,7 @@ import { useLegHeld } from '../hooks/steel-leg-held';
 type PlaceStudio = Pick<SteadyStudio, 'steel' | 'canUndo' | 'moves' | 'units'>;
 
 /**
- * Legs to place (`T-M05-005`, `M16`, `M25`): one line at the foot while a faint copy follows the finger
+ * Legs to place: one line at the foot while a faint copy follows the finger
  * along a row and snaps to a free place, never on a drain or a tank. One tap drops it; *Undo* takes it
  * back; × stops placing.
  */
@@ -100,7 +100,7 @@ function OutCard({
   );
 }
 
-/** A leg that may not be taken out (`T-M05-005`, `M17`): why it stays, and *Done*. */
+/** A leg that may not be taken out: why it stays, and *Done*. */
 export function StudioSteelPartOut({
   said,
   studio,
@@ -128,7 +128,7 @@ export function StudioSteelPartOut({
 }
 
 /**
- * A leg taken out that left a bay past the rule (`T-M05-005`, `M17`): the bay and the rule-book line it
+ * A leg taken out that left a bay past the rule: the bay and the rule-book line it
  * passes, with *Leave it so* and a blue *Put the legs back*. The change waits unsaved for the answer;
  * Undo puts the question away and Redo asks it again.
  */

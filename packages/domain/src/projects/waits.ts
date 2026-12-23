@@ -4,15 +4,15 @@ import type { BlockerParty, BlockerReason, ProjectActRefusal } from './vocabular
 import { isReasonOfParty } from './vocabulary';
 
 /**
- * Waits and documents — the two acts beside the stage (`M08-20`…`M08-31`, rulings 2026-11-10).
- * A wait rides on its stage and never moves it (`M08-22`); one wait is open at a time, its party
- * and reason class required and its start never a day ahead (`M08-21`).
+ * Waits and documents — the two acts beside the stage (rulings 2026-11-10).
+ * A wait rides on its stage and never moves it; one wait is open at a time, its party
+ * and reason class required and its start never a day ahead.
  */
 
 /** The longest note a wait or a *Not needed* reason keeps. */
 export const PROJECT_NOTE_MAX = 500;
 
-/** Whole days from one company day to another — the days figure every list shows (`M08-11`). */
+/** Whole days from one company day to another — the days figure every list shows. */
 export function daysFrom(from: CalendarDate, to: CalendarDate): number {
   const ms = Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`);
   return Number.isFinite(ms) ? Math.max(0, Math.round(ms / 86_400_000)) : 0;
@@ -43,7 +43,7 @@ export function decideWaitEnd(hasOpenWait: boolean): ProjectActRefusal | null {
   return hasOpenWait ? null : 'no_open_wait';
 }
 
-/** *Not needed* takes its reason, in the person's words (`M08-31` as ruled). */
+/** *Not needed* takes its reason, in the person's words. */
 export function decideNotNeeded(
   standing: ProjectStanding,
   reason: string,
@@ -61,7 +61,7 @@ export interface HandoverRow {
 }
 
 /**
- * The rows still waiting on a person (`M08-32`): every row past pending is the condition, save the
+ * The rows still waiting on a person: every row past pending is the condition, save the
  * one handover itself makes — waiting on it would make handover wait on itself.
  */
 export function rowsWaitingForHandover(rows: readonly HandoverRow[]): readonly string[] {

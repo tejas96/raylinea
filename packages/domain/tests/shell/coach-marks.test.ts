@@ -6,7 +6,7 @@ import {
   marksToShow,
 } from '../../src/shell/coach-marks';
 
-describe('firstRunMarksFor — a mark only for a control on screen (M01-16)', () => {
+describe('firstRunMarksFor — a mark only for a control on screen', () => {
   it.each([
     { homes: 1, centreVerb: null, marks: [] },
     { homes: 1, centreVerb: 'add_lead', marks: ['centre-action'] },
@@ -26,7 +26,7 @@ describe('firstRunMarksFor — a mark only for a control on screen (M01-16)', ()
   });
 });
 
-describe('marksToShow — the marks after the passed count (M01-16)', () => {
+describe('marksToShow — the marks after the passed count', () => {
   it.each([
     { marks: ['switch-home', 'centre-action'], passed: null, toShow: [] },
     {
@@ -53,7 +53,7 @@ describe('marksToShow — the marks after the passed count (M01-16)', () => {
   });
 });
 
-describe('markInView — the one mark on screen and its place in the run (M01-16)', () => {
+describe('markInView — the one mark on screen and its place in the run', () => {
   it.each([
     { marks: ['switch-home', 'centre-action'], passed: null, inView: null },
     {

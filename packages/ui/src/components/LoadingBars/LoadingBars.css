@@ -1,4 +1,4 @@
-/* LoadingBars — the bars a list shows while its record loads (`SCR-M01-05`, `m-loading`): one per
+/* LoadingBars — the bars a list shows while its record loads (`m-loading`): one per
    part, a closed section's height or an open one's. Each part is a skeleton (`hg-skeleton`). */
 
 .hg-loading-bars {
@@ -49,7 +49,7 @@
 }
 
 /* A list of phrases waits as lines: a mark the size of a row's glyph and a text-high bar beside it,
-   on the card's own grey (`SCR-M01-10`, `m-loading`). The lengths vary so the wait reads as words,
+   on the card's own grey (`m-loading`). The lengths vary so the wait reads as words,
    six in turn, the board's own. */
 .hg-loading-bars[data-sizes="line"] {
   gap: var(--sp-3);
@@ -101,7 +101,7 @@
 }
 
 /* A list of option cards waits as their own shape: the mark, the title and the description, on
-   the card's grey (`SCR-M01-13`, `m-loading`). The description wraps to two lines in a sheet and
+   the card's grey (`m-loading`). The description wraps to two lines in a sheet and
    fits one in a wide panel (`d-loading`), so the room it sits in decides, never the window. */
 .hg-loading-bars[data-sizes="option"] {
   container-type: inline-size;
@@ -191,7 +191,7 @@
 }
 
 /* A count waits in its own place: a caption-high box holding a short pill, on the tile's grey
-   (`SCR-M01-14`, `m-loading`), so the tile does not move when the figure lands. */
+   (`m-loading`), so the tile does not move when the figure lands. */
 .hg-loading-count {
   display: flex;
   align-items: center;

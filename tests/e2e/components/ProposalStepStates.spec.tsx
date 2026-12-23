@@ -4,7 +4,7 @@ import { expectNoSidewaysScroll } from '../support/layout';
 import { StepStateStory } from './ProposalStepStates.story';
 
 /**
- * A builder step in the states its view model reaches (`T-M06-005`, `T-M06-009`, `F8-36`): while a
+ * A builder step in the states its view model reaches: while a
  * save is out the hero says it is updating and reads as stale; a value the server refused says why
  * at its field, never a plain not-saved; and a payment part's words open its own sheet.
  */

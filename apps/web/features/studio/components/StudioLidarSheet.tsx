@@ -133,7 +133,7 @@ function StatusLine({ shown, words, units }: Omit<RowFacts, 'lidar'>) {
 }
 
 /**
- * A roof's sheet in LiDAR (`T-M05-002`, LiDAR made simple): the studio's own roof sheet, opened by
+ * A roof's sheet in LiDAR (LiDAR made simple): the studio's own roof sheet, opened by
  * a tap on a roof, drawn small at the foot. Row 1 is the roof sheet's own height row; row 2 moves
  * the roof, or its whole building, 10 cm. One status line when needed. A reader gets the facts only.
  */

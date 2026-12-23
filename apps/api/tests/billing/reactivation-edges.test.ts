@@ -10,7 +10,7 @@ import { ConversionHarness } from './conversion-harness';
 import { chargeServiceOf, collectedFor, RecordedAlerts, silentLogger } from './support';
 
 /**
- * Two edges of reactivation (`M12-08`): a running cancelled company's page outlives a second
+ * Two edges of reactivation: a running cancelled company's page outlives a second
  * press, and a halted mandate company's old mandate is closed once the new row is paid.
  */
 
@@ -22,7 +22,7 @@ const skip = skipWithoutDatabase(
 const A_MINUTE_MS = 60_000;
 const MONTH_DAYS = 30;
 
-describe.skipIf(skip)('reactivation page and old mandate (M12-08)', () => {
+describe.skipIf(skip)('reactivation page and old mandate', () => {
   let harness: ConversionHarness;
 
   beforeAll(async () => {

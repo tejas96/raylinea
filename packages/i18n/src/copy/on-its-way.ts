@@ -5,7 +5,7 @@ import { settingsRowName } from './settings';
 import { doorTitle } from './shell';
 
 /**
- * A page whose module has not landed (`F7-48`'s doors and the settings rows behind `More`): what it
+ * A page whose module has not landed (the doors and the settings rows behind `More`): what it
  * will do, said plainly, with no figure or record it cannot show yet. A page here is every door
  * but the settings list, which is built, and the settings row still to come.
  */

@@ -10,7 +10,7 @@ import {
 } from './use-proposal-generate';
 import { useProposalVersions } from './use-proposal-versions';
 
-/** The check before Generate (`M06-22`, `M06-23`, `T-M06-022`, `T-M06-028`). */
+/** The check before Generate. */
 export interface BuilderCheck {
   readonly open: boolean;
   /** A commit is still out: the checklist is about to move. */
@@ -22,20 +22,20 @@ export interface BuilderCheck {
   /** Opens a failing step — in the full rail where Quick mode hid it — and closes the sheet. */
   fix(step: ProposalStep): void;
   /**
-   * From version 2 on: what changed and why, as the person types it (`M06-42`); `null` for a first
+   * From version 2 on: what changed and why, as the person types it; `null` for a first
    * version, which carries none. Generate is not sent while it is asked for and still empty.
    */
   readonly changeNote: { readonly text: string; type(text: string): void } | null;
   /** The note is asked for and empty: the sheet says so instead of sending a Generate the server refuses. */
   readonly noteMissing: boolean;
-  /** Generate was asked for: from then on a step marks the fields its blocks name (`T-M06-022`). */
+  /** Generate was asked for: from then on a step marks the fields its blocks name. */
   readonly asked: boolean;
   /** *Generate*, or *Generate anyway* over warnings: pressing it is the below-cost confirmation. */
   generate(): void;
   close(): void;
 }
 
-/** The screen after Generate (`T-M06-022`). */
+/** The screen after Generate. */
 export interface BuilderReady {
   readonly made: GeneratedVersion;
   readonly pdf: MadeFileRead;

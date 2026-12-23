@@ -23,7 +23,7 @@ import {
 } from './roof-step-state';
 
 /**
- * The roof step's drawing (`T-M05-002`, part b): a corner tapped, the shape closed, a drawing
+ * The roof step's drawing: a corner tapped, the shape closed, a drawing
  * stopped and taken up again by Undo; a closed roof stands at once, and Undo takes it back. The reducer
  * (`roof-step.ts`) routes each event here.
  */

@@ -4,7 +4,7 @@ import type { SunClock } from './site-sun-bar';
 import type { SunPosition } from './sun';
 
 /**
- * What the sun chart and sunlight show (`T-M05-002`, part g, board G10 and G24), as the screens
+ * What the sun chart and sunlight show, as the screens
  * read them; the kernel works them out.
  */
 

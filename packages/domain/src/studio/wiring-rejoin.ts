@@ -19,7 +19,7 @@ import {
 } from './wiring-work';
 
 /**
- * Strings of the app that no cut of their own input makes right any more (`T-M05-006`): half a roof went,
+ * Strings of the app that no cut of their own input makes right any more: half a roof went,
  * and six panels are left of a string that starts with eight. Two halves make one good string, on the
  * input of one of them; else a half is taken apart, and its panels go where new ones would
  * (`wiring-join.ts`). Where no string takes any of them it stays as it was, and the step says what is wrong.

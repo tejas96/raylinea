@@ -3,7 +3,7 @@ import type { ApiClient } from '../client/client';
 import { bodyAt } from '../errors/errors';
 
 /**
- * A lead's files (`M02-32`): the list, oldest first, and a stored file put on the lead by name —
+ * A lead's files: the list, oldest first, and a stored file put on the lead by name —
  * answered with the list as it then stands. The file id is the retry key: the same file sent again
  * adds nothing.
  */

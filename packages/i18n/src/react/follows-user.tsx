@@ -5,13 +5,12 @@ import type { I18nRuntime } from '../runtime';
 import { type LocaleChange, RaylineaI18nProvider } from './provider';
 
 /**
- * The mount follows the signed-in person's language (`F3-02`), and a language the person chooses
- * HERE is persisted through the one path both platforms share (`F3-04`).
+ * The mount follows the signed-in person's language, and a language the person chooses
+ * HERE is persisted through the one path both platforms share.
  *
  * Both apps wrote this, and the two copies differed only by web's `<html lang>` half. It lives
  * here rather than in `packages/data` because a provider is i18n's, and the SESSION is passed in
- * rather than read here because `packages/i18n` may not import `data` (`architecture.md` §2:
- * allowed deps are contracts, domain and config). That boundary is why `follow` and `onChosen`
+ * rather than read here because `packages/i18n` may not import `data` (allowed deps are contracts, domain and config). That boundary is why `follow` and `onChosen`
  * are props: each app still asks its own `useSession()`, which is two lines rather than twenty.
  */
 export interface LanguageFollowsUserProps {
@@ -20,7 +19,7 @@ export interface LanguageFollowsUserProps {
   /** The signed-in person's own language, or null when nobody is signed in. */
   follow: UiLanguage | null;
   /**
-   * The device's own language where the set holds it (`F3-03`), else null — never the source
+   * The device's own language where the set holds it, else null — never the source
    * language in its place: a screen must be able to tell the two apart.
    * Required: an app that forgets it would open in English on every device and still compile.
    */

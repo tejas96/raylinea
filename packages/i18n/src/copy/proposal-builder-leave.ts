@@ -2,7 +2,7 @@ import type { Translator } from '../runtime';
 
 type T = Translator['t'];
 
-/** The builder's ask before a way out, while a value is not stored (`T-M06-023`). */
+/** The builder's ask before a way out, while a value is not stored. */
 const LEAVE = {
   title: /*i18n*/ { id: 'Leave without saving?' },
   body: /*i18n*/ { id: 'Some of what you typed is not saved yet. It is lost if you leave.' },

@@ -6,7 +6,7 @@ import {
 } from '../../src/proposals/component-category';
 import { needsBattery, SYSTEM_TYPES } from '../../src/proposals/system-type';
 
-describe('the sections of step 8 (M06-27, M06-28)', () => {
+describe('the sections of step 8', () => {
   it('only panels and inverters carry a count', () => {
     expect(COMPONENT_CATEGORIES.filter(isCountedCategory)).toEqual(['panel', 'inverter']);
   });
@@ -20,7 +20,7 @@ describe('the sections of step 8 (M06-27, M06-28)', () => {
   });
 });
 
-describe('needsBattery — a system that cannot work without storage (M06-30)', () => {
+describe('needsBattery — a system that cannot work without storage', () => {
   it('on-grid alone works without one', () => {
     expect(SYSTEM_TYPES.filter(needsBattery)).toEqual(['hybrid', 'off_grid']);
   });

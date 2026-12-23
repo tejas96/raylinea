@@ -65,7 +65,7 @@ export interface RoofSheetState {
 }
 
 /**
- * The roof sheet's state and moves (`T-M05-002`, part b): which roof's sheet is open and the
+ * The roof sheet's state and moves: which roof's sheet is open and the
  * height in hand; each height kept is one change, through the studio's history and save. What
  * counts as a change, a step and a hit is domain's.
  */

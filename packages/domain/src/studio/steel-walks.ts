@@ -1,4 +1,4 @@
-// The walkways of the Structure step (`T-M05-005`) reach the index through this one. The offers are
+// The walkways of the Structure step reach the index through this one. The offers are
 // worked out in the studio's Web Worker (`walkOffersOf`), and the reach of those ticked on the page
 // (`walksReachOf`), both on the kernel: only what they are asked with and what comes back is here.
 

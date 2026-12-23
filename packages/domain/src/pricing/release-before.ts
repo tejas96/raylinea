@@ -6,7 +6,8 @@ import type { PriceBookPack } from './pack';
  * `overage` and in `trialCaps`, and refuses a pack without them — and it reads the revision this
  * release publishes while the roll is under way. So the stored book carries the entries it needs:
  * a zero bundle and a zero, DRAFT rate, which that api neither issues an allowance for nor bills.
- * This release's parser drops them. Delete this file once this release is the one before (`D398`).
+ * This release's parser drops them. Delete this file when the meter comes back
+ * with real values.
  */
 export function withReleaseBeforeDetections(book: PriceBookPack): unknown {
   const tiers = Object.fromEntries(

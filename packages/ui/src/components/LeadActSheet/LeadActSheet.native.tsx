@@ -33,7 +33,7 @@ function draftKeyOf(form: LeadActForm): string {
 }
 
 /**
- * The lead's acts, each in one sheet (`SCR-M02-04`), on the phone: the form the act needs, its
+ * The lead's acts, each in one sheet, on the phone: the form the act needs, its
  * failure said inside it, and every way out — the drag, the backdrop, Back — waiting while its
  * send is out.
  */

@@ -15,7 +15,7 @@ function sized(
   return sizeFindings(aFieldSet({ components }), deal, market);
 }
 
-describe('sizeFindings — M06-23’s own case: four warnings, each with both figures', () => {
+describe('sizeFindings — four warnings, each with both figures', () => {
   const panels: ComponentLine = { ...WAAREE, count: 6, wattPeak: 579 };
   const inverter: ComponentLine = { ...GROWATT, capacityKw: 5, phases: 3 };
   const found = sized([panels, inverter], {

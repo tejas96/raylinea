@@ -21,7 +21,7 @@ import {
 import { thingBox } from '@raylinea/domain/studio-kernel';
 import type { PanelPlan, Quad } from './panel-card-view';
 
-/** The small pictures of the card (`T-M05-004`): the roofs from above, and the panels on them. */
+/** The small pictures of the card: the roofs from above, and the panels on them. */
 
 /** Past this many panels a picture draws whole rows: no eye tells them apart, and it stays quick. */
 const EACH_UP_TO = 400;

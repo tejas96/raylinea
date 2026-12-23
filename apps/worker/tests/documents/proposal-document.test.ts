@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { proposalDocument } from '../../src/modules/documents/documents.workflows';
 
 /**
- * A proposal version's PDF run (`F5-39`): the render is tried twice in all, then the run fails and
+ * A proposal version's PDF run: the render is tried twice in all, then the run fails and
  * the operator is told; the PDF's bytes never ride the workflow. The steps are stubbed by name —
  * the sequence is what is under test, and Temporal's own retry honours the options it is given.
  */

@@ -11,7 +11,7 @@ import type { InviteFieldState, InviteFormProps } from './InviteForm.types';
 /**
  * Invite Teammate's form: the name, the phone, then *What can they do?* with its ask and the twelve
  * presets. A press with no preset raises the refusal at the top of the role list and scrolls it into
- * view (`SCR-M01-07` blocked-no-role); the act stays live. A send the api turned down draws its
+ * view; the act stays live. A send the api turned down draws its
  * refusal in place (`refusal`).
  */
 export function InviteForm({

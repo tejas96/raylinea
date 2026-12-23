@@ -6,7 +6,7 @@ import { INCENTIVE_RECEIVERS, type SubsidyPack } from './pack';
 
 const slab = z.object({ kw: packCount, perKw: packAmount });
 
-/** `pack.subsidy` as a row stores it, validated whole and re-minted (`T-FCORE-017`). */
+/** `pack.subsidy` as a row stores it, validated whole and re-minted. */
 export const SUBSIDY_PACK_SCHEMA: z.ZodType<SubsidyPack, z.ZodTypeDef, unknown> =
   z.discriminatedUnion('offered', [
     z.object({ offered: z.literal(false) }),

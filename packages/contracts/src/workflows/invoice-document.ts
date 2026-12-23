@@ -3,7 +3,7 @@ import type { SignedUpload } from '../ports/object-store';
 import { defineWorkflow, type TaskQueue, type WorkflowResult } from './registry';
 
 /**
- * An invoice's PDF (`M12-44`): started from the outbox event its issue commits with, so the PDF is
+ * An invoice's PDF: started from the outbox event its issue commits with, so the PDF is
  * made only for an invoice the store holds, and never inside the charge — a render that fails or
  * takes seconds can never roll back a payment. Its id is the INVOICE's, so however often the event
  * is dispatched an invoice gets one run.
@@ -62,7 +62,7 @@ export interface InvoiceDocumentActivities {
 export const DOCUMENT_RENDER_QUEUE = 'raylinea-documents' satisfies TaskQueue;
 
 /**
- * The one document renderer (`03-tech-stack.md` §16, `F3-15`): a whole HTML page in, a PDF out.
+ * The one document renderer: a whole HTML page in, a PDF out.
  * It shapes every script the suite writes — Devanagari conjuncts included — which is why it is a
  * browser engine. A document is its page; the renderer adds nothing to it.
  */
@@ -70,7 +70,7 @@ export interface DocumentRenderActivities {
   renderPdf(input: { readonly html: string }): Promise<RenderedDocument>;
   /**
    * A page the web draws from the product's own parts, printed as it stands: the proposal document
-   * has one renderer, so its PDF cannot differ from its preview or the customer's link (`F5-38`).
+   * has one renderer, so its PDF cannot differ from its preview or the customer's link.
    * The browser may load from `origins` alone — the web and the api — and every other request is
    * refused. It prints once the page marks itself ready (`PRINT_READY_ATTRIBUTE`), never before, and
    * fails at once on a page that answers an error or marks itself refused (`PRINT_REFUSED_ATTRIBUTE`).

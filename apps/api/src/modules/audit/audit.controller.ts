@@ -12,7 +12,7 @@ export class AuditController {
   constructor(@Inject(AuditService) private readonly audit: AuditService) {}
 
   @TsRestHandler(auditContract)
-  // F2-23 gives the log to "a tenant administrator", and in this matrix exactly one preset is
+  // The rule gives the log to "a tenant administrator", and in this matrix exactly one preset is
   // that administrator — the row it already holds. No matrix row is coined for a read.
   @RouteAccessMap(auditContract, {
     entries: { capability: 'onboarding.manage_tenant_settings' },

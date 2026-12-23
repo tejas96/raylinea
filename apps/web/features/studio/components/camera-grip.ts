@@ -12,7 +12,7 @@ import { type GripParts, levelAt, middleAt, offFrom, pointAt, viewNow } from './
 import { worldPointAt } from './scene-point';
 
 /**
- * The person's grip on the camera (`T-M05-002`): the point they press or point at is pinned to its
+ * The person's grip on the camera: the point they press or point at is pinned to its
  * place on the screen, and the library's own turn, tilt and zoom go round it, each drawn frame after
  * its ease — so nothing slides. A move carries the point along its own level. At rest the camera
  * looks at what stands in the middle of the view, which moves nothing on the screen.

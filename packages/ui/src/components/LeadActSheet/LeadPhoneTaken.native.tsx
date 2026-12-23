@@ -10,7 +10,7 @@ import type { LeadContactWords } from './LeadActSheet.parts.types';
 import type { LeadPhoneTaken } from './LeadActSheet.types';
 
 /**
- * The refusal of a contact whose number is another customer's (`M02-02`): nothing was saved; the
+ * The refusal of a contact whose number is another customer's: nothing was saved; the
  * record by name — or that it is outside the person's list — its owner, stage and last contact,
  * and Merge where the person may reach that record.
  */

@@ -6,7 +6,7 @@ import { sell } from './proposals-origin';
 import { originActs } from './proposals-origin-acts';
 
 /**
- * Step 4's card names what the fill was asked for (`M06-10`): the draft's own place and size, read
+ * Step 4's card names what the fill was asked for: the draft's own place and size, read
  * from the lead and step 3 — never from a preview that may not exist yet. The place is the district
  * where one is picked, else the state's name; a fact the draft does not hold is `null`.
  */

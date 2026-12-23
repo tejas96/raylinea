@@ -4,7 +4,7 @@ import type { MinorUnits } from '../../src/money/minor-units';
 import * as serverEntry from '../../src/server';
 import type { Roof, StudioDocument } from '../../src/studio/document';
 
-/* `F4-04`: no device computes a money figure. The index is what every device bundles, so anything on
+/* No device computes a money figure. The index is what every device bundles, so anything on
    it that hands out a function returning a figure — the export itself, a member of an exported
    object, or a function another function returns — is one a screen can call and print. The type
    half reads RETURN TYPES and fails closed past its depth: it cannot see a function that computes a
@@ -112,7 +112,7 @@ type ReviewedComputesNothing =
   /* read a figure out of a pack as written */
   | 'tierRow'
   | 'listedPrice'
-  /* the public price list: the book's figures as written, the draft ones withheld (`SCR-M12-01`) */
+  /* the public price list: the book's figures as written, the draft ones withheld */
   | 'publicPricing'
   | 'mandateType'
   | 'activeStatutoryExtras'
@@ -138,26 +138,26 @@ type ReviewedComputesNothing =
   | 'templateDraftOf'
   | 'templateEdit'
   | 'templateWritesOf'
-  /* Proposal defaults' sample deal (`T-M01-030`): every amount in it is authored as it stands and labelled, none worked out — the payment plan prints no part amounts for that reason */
+  /* Proposal defaults' sample deal: every amount in it is authored as it stands and labelled, none worked out — the payment plan prints no part amounts for that reason */
   | 'templateSampleSnapshot'
   /* Global Search's groups, as drawn from the answer it is handed: its rows outrun the depth the check walks, and they hold no figure */
   | 'searchViewOf'
   /* the Projects board, as drawn from the cards it is handed: its groups of rows outrun the depth the check walks, and they hold no figure (block 4 ships no money) */
   | 'projectBoardViewOf'
-  /* label a figure they are handed (`F8`) */
+  /* label a figure they are handed */
   | 'qualifyMoney'
   | 'qualifyMinorUnits'
   | 'compactQualified'
   | 'statedAssumptions'
   /* splits a proposal's terms into the sheets they print on: words in, words out, no figure */
   | 'termsPagesOf'
-  /* the studio's roof step (`T-M05-002`): its design document outruns the depth the check walks, and holds lengths, never money */
+  /* the studio's roof step: its design document outruns the depth the check walks, and holds lengths, never money */
   | 'roofStepAfter'
-  /* the roof step's first state (`T-M05-002`): a line's end in hand carries a mover that hands back the design document, which outruns the depth the check walks, and holds lengths, never money */
+  /* the roof step's first state: a line's end in hand carries a mover that hands back the design document, which outruns the depth the check walks, and holds lengths, never money */
   | 'ROOF_STEP_START'
   /* a moved pin's drawings (`site-moved.ts`): the design documents outrun the depth the check walks, and hold lengths, never money */
   | 'drawingsAfterPinMove'
-  /* the DXF reader (`T-M05-002d`): a plan's blocks and shapes outrun the depth the check walks, and hold its lines' lengths, never money */
+  /* the DXF reader: a plan's blocks and shapes outrun the depth the check walks, and hold its lines' lengths, never money */
   | 'dxfDrawingOf'
   | 'dxfDrawingOfFile';
 

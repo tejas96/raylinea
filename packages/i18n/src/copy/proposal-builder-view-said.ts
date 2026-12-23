@@ -74,7 +74,7 @@ function sheetsSaid(t: T, facts: BuilderViewFacts) {
 }
 
 /**
- * The fields the step in view marks once Generate was asked for (`T-M06-022` DONE WHEN 2): each
+ * The fields the step in view marks once Generate was asked for : each
  * block's field, by its path, with the block's own words — the row the Check sheet opened it from.
  */
 function marksOf(
@@ -90,7 +90,7 @@ function marksOf(
 }
 
 /**
- * Everything the builder says once its draft is read (`SCR-M06-02`…`SCR-M06-13`), the web's and
+ * Everything the builder says once its draft is read, the web's and
  * the phone's alike: the frame and the step in view (`proposalBuilderSaid`), the sheets, the check
  * before Generate and the screen after it. `null` while the draft is not read.
  */

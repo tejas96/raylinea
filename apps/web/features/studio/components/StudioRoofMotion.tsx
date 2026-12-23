@@ -8,7 +8,7 @@ import type { RoofTopPicture } from './photo-reader';
 import { StudioRoofLooks, useRoofMeshes } from './StudioRoofLooks';
 
 /**
- * The 3D model moving into a change (`T-M05-002`, part e, plan step S18): each part that moves is
+ * The 3D model moving into a change (part e, plan step S18): each part that moves is
  * drawn on its own while the move plays — rising from the roof it stands on, growing from the
  * ground, shrinking away, folding up, turning, sinking, lifting or fading — then the model is
  * whole again. Under reduced motion each move is a short fade. The scene animates in its own code,

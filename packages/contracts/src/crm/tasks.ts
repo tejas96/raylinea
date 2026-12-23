@@ -14,7 +14,7 @@ import { taskKindSchema } from './vocabulary';
 const c = initContract();
 
 /*
- * Follow-up tasks (`M07-05`): built once here for the call-backs, retries,
+ * Follow-up tasks: built once here for the call-backs, retries,
  * wakes and the Tasks section. Overdue is derived from `dueAt`, never stored.
  */
 
@@ -42,7 +42,7 @@ export type TaskAct = z.infer<typeof taskActSchema>;
 
 /**
  * The task refusals: the assignee is not an active member of the company; a call to a number no
- * one may dial — a wrong number or do-not-call (`M02-44`); a lead that is closed until a reopen.
+ * one may dial — a wrong number or do-not-call; a lead that is closed until a reopen.
  */
 export const taskErrorCodes = [
   'ASSIGNEE_UNAVAILABLE',
@@ -51,7 +51,7 @@ export const taskErrorCodes = [
 ] as const;
 export const taskErrorCodeSchema = z.enum(taskErrorCodes);
 
-/** Move an open task to another moment (`M07-05`): overdue follows the new due time at once. */
+/** Move an open task to another moment: overdue follows the new due time at once. */
 export const moveTaskSchema = taskActSchema.extend({ dueAt: z.string().datetime() }).strict();
 export type MoveTask = z.infer<typeof moveTaskSchema>;
 

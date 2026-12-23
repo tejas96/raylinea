@@ -1,6 +1,6 @@
-/* The plans (`SCR-M12-03`). One column at 375 in the order of attention; at 1536 `Your plan` is
+/* The plans. One column at 375 in the order of attention; at 1536 `Your plan` is
    three cells in a row, the four plans stand side by side at one height (decisions 1, 7). The
-   review's amounts end on one right edge (decision 6); every figure is mono (`F7-09`). */
+   review's amounts end on one right edge (decision 6); every figure is mono. */
 
 .hg-plans {
   display: flex;

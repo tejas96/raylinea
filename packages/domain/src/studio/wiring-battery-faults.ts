@@ -7,7 +7,7 @@ import { type BoxPlaceRead, SUNNY_HOURS } from './wiring-place-read';
 import type { WiringRead } from './wiring-reads';
 import { onBoxesOf } from './wiring-things';
 
-/** What is wrong with the batteries of a wiring (`T-M05-006`), and whether a case may stand in the rain. */
+/** What is wrong with the batteries of a wiring, and whether a case may stand in the rain. */
 
 /** Rain and dust stay out of a case from this one on. */
 const OUTDOOR_IP = 65;

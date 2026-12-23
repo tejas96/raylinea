@@ -13,8 +13,8 @@ interface NativeStepperMarkerProps {
 
 /**
  * The step's glyph. Each state has its own — a tick, an exclamation, a number in an accent ring,
- * a plain number — so a step's state is never carried by colour alone (F7-12). A step not yet done
- * is a disc in the control fill, the opposite of what holds it (`F7-15`), never an outline ring.
+ * a plain number — so a step's state is never carried by colour alone. A step not yet done
+ * is a disc in the control fill, the opposite of what holds it, never an outline ring.
  *
  * The in-progress ring is web's `box-shadow: 0 0 0 5px`; RN's `outline*` props are the one
  * equivalent that adds no layout, which the rail's connector geometry depends on.
@@ -45,7 +45,7 @@ export function StepperMarker({ index, size = 28, step }: NativeStepperMarkerPro
         running ? styles.running : null,
       ]}
     >
-      {/* Text inside a well is secondary or stronger (`F7-15`). */}
+      {/* Text inside a well is secondary or stronger. */}
       <Text variant="caption" color={running ? 'accent' : 'secondary'} style={styles.number}>
         {String(index + 1)}
       </Text>

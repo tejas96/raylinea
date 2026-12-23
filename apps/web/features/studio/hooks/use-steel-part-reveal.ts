@@ -95,7 +95,7 @@ export function steelRowListed({ step, steel }: StudioScreen): number | null {
 
 /**
  * What is in hand on the steel — a picked part, or the part or row a sheet changes — comes whole into the
- * free room by the smallest move (`T-M05-005`, `E01`, `M08`, `M13`, `M19`): *Show* on the legs moved off a
+ * free room by the smallest move: *Show* on the legs moved off a
  * thing picks a leg the person may not see, and a sheet opening at a laptop's right or a phone's foot may
  * stand over the part it changes. A part already in view moves nothing; the zoom and the angle stay. Each
  * new thing in hand, and each new room at the foot or the side while it is held (never the keyboard's),

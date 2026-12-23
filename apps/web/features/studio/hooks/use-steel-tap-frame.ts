@@ -75,7 +75,7 @@ function roofsOf(studio: StudioScreen, on: readonly string[]) {
 }
 
 /**
- * Taps on the roof (`T-M05-005`, `R09`, `R12`, `R13`, `R15`, `E32`) go close to the roofs being tapped:
+ * Taps on the roof go close to the roofs being tapped:
  * as a kind of tap starts, the camera frames their outline whole in the room it has, or a winged roof's
  * largest side. Then the view
  * stays the person's: once a tap is given, nothing at the foot or the top moves the view under the

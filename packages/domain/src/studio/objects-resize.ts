@@ -4,7 +4,7 @@ import { objectChanged, objectReseated } from './objects-edit';
 import { OBJECT_SIZE_MAX_M, OBJECT_SIZE_MIN_M, objectFactsOf } from './site-objects';
 
 /**
- * A thing resized by a handle on the map (`T-M05-003`; owner 2026-12-05, the POC's corner
+ * A thing resized by a handle on the map (owner 2026-12-05, the POC's corner
  * handles): a corner pulled grows or shrinks the thing along its own sides while the corner across
  * stays where it stood; a round thing's one handle on its rim sets the width across round its
  * middle. Its turn holds.

@@ -9,7 +9,7 @@ const facts = (amount: number, received: number, due: boolean, waived = false) =
   waived,
 });
 
-describe('trancheStandingOf — the state the facts imply, never typed (M11-10)', () => {
+describe('trancheStandingOf — the state the facts imply, never typed', () => {
   it.each([
     ['nothing in, not due', 1000, 0, false, false, 'upcoming', 1000, 0],
     ['nothing in, due', 1000, 0, true, false, 'due', 1000, 0],
@@ -17,18 +17,9 @@ describe('trancheStandingOf — the state the facts imply, never typed (M11-10)'
     ['paid early, before it is due', 1000, 400, false, false, 'part_received', 600, 0],
     ['one paisa short', 1000, 999, true, false, 'part_received', 1, 0],
     ['exactly paid', 1000, 1000, true, false, 'received', 0, 0],
-    [
-      'paid over — the extra is stated, never moved (M11-36)',
-      1000,
-      1500,
-      true,
-      false,
-      'received',
-      0,
-      500,
-    ],
-    ['reversed back to nothing (M11-48)', 1000, 0, true, false, 'due', 1000, 0],
-    ['waived with nothing in (M11-49)', 1000, 0, true, true, 'waived', 0, 0],
+    ['paid over — the extra is stated, never moved', 1000, 1500, true, false, 'received', 0, 500],
+    ['reversed back to nothing', 1000, 0, true, false, 'due', 1000, 0],
+    ['waived with nothing in', 1000, 0, true, true, 'waived', 0, 0],
     ['waived after a part payment', 1000, 300, true, true, 'waived', 0, 0],
   ] as const)('%s', (_, amount, received, due, waived, state, outstanding, extra) => {
     expect(trancheStandingOf(facts(amount, received, due, waived))).toEqual({
@@ -39,7 +30,7 @@ describe('trancheStandingOf — the state the facts imply, never typed (M11-10)'
   });
 });
 
-describe('projectMoneyOf — one figure each, whoever looks (M11-43)', () => {
+describe('projectMoneyOf — one figure each, whoever looks', () => {
   const part = (amount: number, received: number, due: boolean, waived = false): PartMoney => ({
     amount: minorUnits(amount),
     received: minorUnits(received),
@@ -66,7 +57,7 @@ describe('projectMoneyOf — one figure each, whoever looks (M11-43)', () => {
     });
   });
 
-  it('is all zero for a project with no schedule (M11-15)', () => {
+  it('is all zero for a project with no schedule', () => {
     expect(projectMoneyOf([])).toEqual({ total: 0, collected: 0, toCollect: 0, next: 0 });
   });
 });

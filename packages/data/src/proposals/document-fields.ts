@@ -11,7 +11,7 @@ import {
 /**
  * A proposal's eleven-step field set as the wire carries it — amounts as decimal text, rates as
  * two-decimal percents — read back into the shape `packages/domain` types it in, so the document's
- * parts take the server's own answer (`F8-24`). Nothing is worked out here: every figure is the
+ * parts take the server's own answer. Nothing is worked out here: every figure is the
  * one the server sent, in another spelling.
  */
 
@@ -69,7 +69,7 @@ function componentOf(line: ComponentLineWire): ComponentLine {
   return line;
 }
 
-/** The field set in domain's shape; `minorUnitDigits` is the document currency's (`F1-07`). */
+/** The field set in domain's shape; `minorUnitDigits` is the document currency's. */
 export function fieldSetOfDocument(
   fields: ProposalFieldSetWire,
   minorUnitDigits: number,
@@ -107,7 +107,7 @@ export function fieldSetOfDocument(
 
 type SourceWire = ProposalFieldSetWire['performance']['source'];
 
-/** The energy source as domain names it: a record always names at least one database (`F8-08`). */
+/** The energy source as domain names it: a record always names at least one database. */
 export function sourceOf(source: SourceWire): ProposalFieldSet['performance']['source'] {
   if (source === null) return null;
   if (source.kind === 'estimate') return { kind: 'estimate' };

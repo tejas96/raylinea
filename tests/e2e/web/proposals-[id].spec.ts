@@ -5,7 +5,7 @@ import { expectNoSidewaysScroll } from '../support/layout';
 import { ownerWithDraft } from '../support/proposal';
 
 /**
- * `/proposals/<id>` (`SCR-M06-18`): the rep, come to see where a proposal stands and do the one
+ * `/proposals/<id>`: the rep, come to see where a proposal stands and do the one
  * next thing. A draft's one act continues it in the builder; the page never claims a delivery; its
  * rows open the versions, the links and the document. A generated proposal's share and tracking are
  * driven from the builder's flow, which makes one.

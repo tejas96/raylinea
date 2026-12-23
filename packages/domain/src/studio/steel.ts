@@ -20,7 +20,7 @@ export * from './steel-laid';
 export * from './steel-values';
 
 /**
- * The steel of a design (`T-M05-005`): the frames a person chose, what a hand changed on each row,
+ * The steel of a design: the frames a person chose, what a hand changed on each row,
  * and what a person said of each roof's floor, its walkways and its pergolas. One optional key of the
  * design document; a design without it has no steel yet. Steel itself is worked out each time and
  * never stored: the design keeps the choice, and every number the maker used is copied into the
@@ -153,7 +153,7 @@ export interface SteelRow {
 }
 
 /**
- * A row a person marked *An engineer draws it* (`T-M05-005`, plan edge 214): no frame of the card can
+ * A row a person marked *An engineer draws it* (plan edge 214): no frame of the card can
  * hold it, so its frame comes from their engineer. The mark holds the row's sum when it was marked: a
  * row moved since (another sum) asks again; a row gone takes its mark with it.
  */

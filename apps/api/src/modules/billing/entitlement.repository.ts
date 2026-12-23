@@ -12,7 +12,7 @@ export interface StoredEntitlement {
 }
 
 /**
- * The hot-path read every gate makes (`M12-16`): one company's limits, by the table's primary key,
+ * The hot-path read every gate makes: one company's limits, by the table's primary key,
  * on the tenant pool — the policy and the predicate both, so a gate can only ever read its own.
  */
 @Injectable()

@@ -9,7 +9,7 @@ import { isAssignWaiting, loadSharesOf, pickOf } from './AssignPicker.logic';
 import type { AssignPickerProps } from './AssignPicker.types';
 
 /**
- * THE assign picker (`M02-28`, `M02-29`) — one list for the inbox and lead detail alike: each
+ * THE assign picker — one list for the inbox and lead detail alike: each
  * person's face, name, open and overdue counts and load bar, and one tap picks with no confirm.
  * While the caller's assign waits, its line sits in that person's row and nothing else moves —
  * neither a drag, the backdrop nor Android's Back closes the sheet.

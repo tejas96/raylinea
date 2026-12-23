@@ -19,7 +19,7 @@ function admitManager(roles: readonly RolePreset[]): void {
 }
 
 /**
- * The company's saved parts (`T-M06-034`). Every member reads them: a picker offers them to whoever
+ * The company's saved parts. Every member reads them: a picker offers them to whoever
  * builds a proposal. Adding one is the catalog-add grant's — `add_own_catalog_items` or
  * `manage_catalog` held outright, either — so the route admits a member and the handler asks for
  * one of the two; editing and archiving are the outright `manage_catalog`'s alone.

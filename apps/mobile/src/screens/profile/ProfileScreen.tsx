@@ -21,10 +21,10 @@ import { useSettingsDrillDown } from '../settings/hooks/use-settings-drill-down'
 import { ShellPage } from '../shell/components/ShellPage';
 
 /**
- * Profile & preferences behind `More` on the phone (`SCR-M01-11`, `m-default`): under the settings
+ * Profile & preferences behind `More` on the phone (`m-default`): under the settings
  * page's bar — its way back, its title and the search. What it draws is `useProfileScreen`'s, the
- * web's too; the phone's own part is the photo library, the photo shrunk on the device
- * (`SCR-M01-09` ruling 19). A language applies through the provider, which saves it (`F3-04`).
+ * web's too; the phone's own part is the photo library, the photo shrunk on the device.
+ * A language applies through the provider, which saves it.
  */
 export function ProfileScreen() {
   const drillDown = useSettingsDrillDown('profile');

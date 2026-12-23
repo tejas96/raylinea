@@ -3,7 +3,7 @@ import type { GroundPoint } from './ground';
 import type { LidarView } from './site-view';
 
 /**
- * What LiDAR says (`T-M05-002`, LiDAR made simple): one instruction under the head, one note at
+ * What LiDAR says (LiDAR made simple): one instruction under the head, one note at
  * the foot, and where a roof stands against the scan — each for the moment the person is in, one
  * at a time.
  */

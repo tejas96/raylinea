@@ -24,7 +24,7 @@ function edit(field: string, from: string | null, to: string | null): LeadTimeli
   } as unknown as LeadTimelineEntryFacts;
 }
 
-describe('the lead timeline names the site facts a proposal writes on the lead (M06-09, M06-16)', () => {
+describe('the lead timeline names the site facts a proposal writes on the lead', () => {
   it.each<[string, string | null, string | null, string, string]>([
     ['siteAddress', null, '12 Baner Road', 'Site address changed', 'Not set → 12 Baner Road'],
     // The server writes the region by its code, which is never shown: the pack names it.

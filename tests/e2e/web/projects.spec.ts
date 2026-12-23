@@ -17,7 +17,7 @@ import {
 import { PACK } from '../support/project-facts';
 
 /**
- * `/projects` (`SCR-M08-01`): the project manager or the owner between calls, come to see what needs
+ * `/projects`: the project manager or the owner between calls, come to see what needs
  * them and where every job stands. A new company has no project, so the board teaches the one way a
  * project starts — a lead marked won. Once one is won, its project stands under Won with its days
  * figure, today, and nothing asks the owner anything yet. The list top every list page shares heads

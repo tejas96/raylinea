@@ -1,5 +1,5 @@
 /**
- * The words of the first setup step (`SCR-M01-03`, `F3-03`): the question, each language under its
+ * The words of the first setup step: the question, each language under its
  * own name, where an unmade choice came from, and what a failed save says — authored once for both
  * platforms (Law 11). The component picks no word by state; it draws what this returns.
  */
@@ -61,8 +61,8 @@ export interface SetupLanguageWords {
 
 /**
  * `device` is the device's own language where the set holds it, else null; `failed` is the step's
- * save having failed. The pill follows the device and never the selection (`SCR-M01-03` decision
- * 3): it says where the first language came from, which choosing another does not change.
+ * save having failed. The pill follows the device and never the selection:
+ * it says where the first language came from, which choosing another does not change.
  */
 export function setupLanguageWords(
   translate: Translator['t'],

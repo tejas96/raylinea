@@ -32,7 +32,7 @@ import { aKey } from '../client/creation-key';
 import type { ObjectShadeCut } from './site-layer';
 
 /**
- * Rows, Mirror and Best spot (`T-M05-003`, chunk 5): each shows its glass copies first; one act
+ * Rows, Mirror and Best spot (chunk 5): each shows its glass copies first; one act
  * places them, one Undo takes them back.
  */
 export interface CopiesContext {

@@ -100,7 +100,7 @@ function walkFigure(line: SteelWalkPartLine, format: Format, units: MeasurementS
   return format.number(line.count);
 }
 
-/** Each walkway's own parts, by its number: only what it has (`T-M05-005`). */
+/** Each walkway's own parts, by its number: only what it has. */
 function PartsWalks({
   walks,
   words,
@@ -237,7 +237,7 @@ function Figures({
 }
 
 /**
- * Parts (`T-M05-005`, `P01`, `P03`, `E35`): the kilos, the whole bars to buy and what is left over, every
+ * Parts: the kilos, the whole bars to buy and what is left over, every
  * part by its group with its size and count, and the civil quantities the Result step prices. The price
  * stands only for a reader with the right to see it; with no connection every count stays and only the
  * price says so. × closes it.

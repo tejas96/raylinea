@@ -15,7 +15,7 @@ import { messages as sourceMessages } from './locales/en/messages';
  */
 export { loadCatalog } from './catalog-loader';
 
-/** Every language a picker offers, each named in itself and tagged for a screen reader (`F3-03`). */
+/** Every language a picker offers, each named in itself and tagged for a screen reader. */
 export function languageOptions(): readonly {
   readonly value: UiLanguage;
   readonly label: TranslatedText;

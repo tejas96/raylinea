@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { siteTimeZoneAt } from '../../src/modules/studio/internal/site-time-zone';
 
 /**
- * Every land site gets a real clock (`T-M05-002`, S2.1, R18): the sun bar's times and the chart's
+ * Every land site gets a real clock (S2.1, R18): the sun bar's times and the chart's
  * shade times are read on it, summer time and odd offsets included. The boundaries give places
  * that have kept one clock since 1970 one name (Nairobi reads as Asia/Riyadh), so the test holds
  * the clock each site reads in January and in July, not the name.

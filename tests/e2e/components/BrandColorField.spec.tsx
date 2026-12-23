@@ -5,7 +5,7 @@ import { expectTouchFloor } from '../support/touch-target';
 import { HeldBrandColorField } from './BrandColorField.story';
 
 /**
- * `SCR-M01-18`'s colour field beside the live preview (design-system change 12): no specimen, and
+ * The colour field beside the live preview (design-system change 12): no specimen, and
  * one line naming the outcome. A colour that fails either question is offered its derived ink —
  * domain's `compliantShades(hex).ink`, the shade the api saves — and *Use it* takes it.
  */

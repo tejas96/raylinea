@@ -2,7 +2,7 @@ import { type Camera, Matrix4, type Object3D, Vector3 } from 'three';
 import type { ChromeRoom } from '../hooks/use-chrome-room';
 import { barsOver, type MarkBox, overlaps } from './row-handle-place';
 
-/** Where the words about the rows a person moved stand on the screen (`T-M05-004`, S29). */
+/** Where the words about the rows a person moved stand on the screen. */
 
 export type ScenePoint = readonly [number, number, number];
 type Corner = readonly [number, number];

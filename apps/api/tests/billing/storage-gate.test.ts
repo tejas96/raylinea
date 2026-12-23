@@ -17,7 +17,7 @@ import {
 } from '../support/fixture';
 
 /**
- * The storage gate (`M12-23`, `BM-20`) at upload issuance, through the file service over the real
+ * The storage gate at upload issuance, through the file service over the real
  * repositories: only a gauge past the ceiling plus a tenth refuses a new upload, with the typed cap
  * denial; confirming an upload already declared is never gated.
  */
@@ -35,7 +35,7 @@ const HEADROOM_BYTES = CEILING_GB * GB + CEILING_GB * (GB / 10);
 const FAR_OVER_BYTES = CEILING_GB * HEADROOM_BYTES;
 const A_PHOTO = 200;
 
-describe.skipIf(skip)('the storage gate (M12-23, BM-20)', () => {
+describe.skipIf(skip)('the storage gate', () => {
   const owner = aPerson('Storage Owner');
   const companies: Company[] = [];
   let pools: ReturnType<typeof openPools>;

@@ -21,10 +21,10 @@ import { ProjectsPaymentReceiptRepository } from './projects.payment-receipt.rep
 import { ProjectsPaymentsReadRepository } from './projects.payments-read.repository';
 
 /**
- * A payment's receipt (`M11-41`): as text to share, and as a PDF made the first time someone asks
+ * A payment's receipt: as text to share, and as a PDF made the first time someone asks
  * for it — through the `paymentReceipt` workflow, whose two api steps live here — then kept against
- * the payment. Both are in the customer's language (`F3-06`), and both say a person recorded the
- * money, never a bank (`M11-42`).
+ * the payment. Both are in the customer's language, and both say a person recorded the
+ * money, never a bank.
  */
 @Injectable()
 export class ProjectsPaymentReceiptService {
@@ -129,7 +129,7 @@ export class ProjectsPaymentReceiptService {
     }
   }
 
-  /** A standing payment of this project, in the reader's money reach (`M11-56`); else 404. */
+  /** A standing payment of this project, in the reader's money reach; else 404. */
   private async paymentSeenBy(
     reader: ProjectReader,
     projectId: string,

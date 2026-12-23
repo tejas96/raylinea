@@ -15,7 +15,7 @@ import { keptOf } from './steel-marks-lines';
 import { moveFigure, phoneWide } from './steel-view-marks';
 
 /**
- * The lightning rods in the Structure step (`T-M05-005`, `E24`): each on its own foot on the roof's
+ * The lightning rods in the Structure step: each on its own foot on the roof's
  * floor — never on the frame — with its earth strip across the roof to the nearest edge and down the
  * wall to the ground. The rod open at the foot stands in the studio blue, and while a finger drags it,
  * where it would stand; its height is named at its top, by its number where the design has two or

@@ -1,5 +1,5 @@
 /**
- * The sell loop's hooks (`M06`, `F5`): proposals, the company's saved parts, both sides of the
+ * The sell loop's hooks: proposals, the company's saved parts, both sides of the
  * customer's link and where a proposal meets its project. Listed here so the adapter's index
  * names them in one line; each hook still lives in its own file beside this one.
  */

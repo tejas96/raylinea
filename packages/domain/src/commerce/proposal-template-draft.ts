@@ -10,7 +10,7 @@ import type { RichTextValue } from './rich-text';
 import { TIMELINE_PHASE_LIMIT, type TimelinePhase } from './timeline-template-defaults';
 
 /**
- * The Proposal template page's one draft (`M01-51`, `M01-52`, `SCR-M01-19`), which both screens
+ * The Proposal template page's one draft, which both screens
  * render: the cover, the sections and the terms of one record, the phases of another, and one
  * *Save template* that writes only the record that changed. A part is Raylinea's while it holds
  * the platform's value and the owner has not chosen *Write our own*.
@@ -43,7 +43,7 @@ export interface TemplateDraft {
 
 export type TemplateEdit =
   | { readonly kind: 'writeOwn'; readonly part: TemplatePart }
-  /** The picture every new proposal's cover starts with (`T-M01-030`). */
+  /** The picture every new proposal's cover starts with. */
   | { readonly kind: 'coverPicture'; readonly picture: CoverPicture }
   | { readonly kind: 'about'; readonly text: string }
   | { readonly kind: 'count'; readonly count: CoverCount; readonly value: number | null }
@@ -53,7 +53,7 @@ export type TemplateEdit =
   /** `key` null adds the phase at the end. */
   | { readonly kind: 'phase'; readonly key: number | null; readonly phase: TimelinePhase }
   | { readonly kind: 'move'; readonly from: number; readonly to: number }
-  /** Back to a whole timeline — Raylinea's phases, in the reader's words (`T-M01-030`). */
+  /** Back to a whole timeline — Raylinea's phases, in the reader's words. */
   | { readonly kind: 'phases'; readonly phases: readonly TimelinePhase[] }
   | { readonly kind: 'delete'; readonly key: number };
 

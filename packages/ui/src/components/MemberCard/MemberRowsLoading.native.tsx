@@ -18,7 +18,7 @@ function Bar({ style, width }: { style: object; width?: DimensionValue }) {
 }
 
 /**
- * Three team rows' shapes in the list's one card while the read is out (`SCR-M01-12`, `m-loading`).
+ * Three team rows' shapes in the list's one card while the read is out (`m-loading`).
  * The rows pulse as every phone skeleton does (`usePulse`). React Native has no `status` role: `accessible` makes the region one element so its
  * name speaks.
  */

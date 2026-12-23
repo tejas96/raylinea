@@ -7,7 +7,7 @@ import { box, designOf, FACTS, stairOn, TERRACE } from './roof-meet-support';
 import { NORTH_OF_EQUATOR, SLIDE, sheetOf } from './roof-sheet-support';
 
 /**
- * One rule for "to check" (`T-M05-002`, A8: L6, X2, NS5): the Roofs list and a roof's sheet agree on
+ * One rule for "to check" (A8: L6, X2, NS5): the Roofs list and a roof's sheet agree on
  * every roof, and each row says why in words — its checks.
  */
 const SURE = {

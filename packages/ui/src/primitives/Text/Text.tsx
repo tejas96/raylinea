@@ -54,8 +54,8 @@ export function Text({
 }: WebTextProps) {
   const Element = as ?? DEFAULT_ELEMENT[variant];
   /* The browser resolves the stack per character, so the face needs no help here — but a line
-     the scale would clip needs the same room the phone gives it, from the same answer (`F3-17`,
-     Law 7). Undefined for every Latin line, which is drawn exactly as Text.css draws it. */
+     the scale would clip needs the same room the phone gives it, from the same answer.
+     Undefined for every Latin line, which is drawn exactly as Text.css draws it. */
   const lineHeight = lineHeightFor(variant, children);
   return (
     <Element

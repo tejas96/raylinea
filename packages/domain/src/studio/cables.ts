@@ -4,7 +4,7 @@ import type { BoxId, CableName, SourceId, StringId } from './wiring-ids';
 import type { AcBoard } from './wiring-sources';
 
 /**
- * The cables of a wiring as the studio draws and counts them (`T-M05-006`). They are worked out each time
+ * The cables of a wiring as the studio draws and counts them. They are worked out each time
  * (`cable-router.ts`, in the kernel) and never kept.
  */
 

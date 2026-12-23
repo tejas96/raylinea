@@ -18,7 +18,7 @@ import { lowOver } from './panels-cut';
 import type { RowStop } from './row-hand';
 
 /**
- * What a hand does to a row (`T-M05-004`, S23 to S27), each kept to where the row fits: it goes as far
+ * What a hand does to a row, each kept to where the row fits: it goes as far
  * as it may, and says what stopped it. Nothing here changes the design; the release does.
  */
 

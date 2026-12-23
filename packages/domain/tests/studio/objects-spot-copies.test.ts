@@ -5,7 +5,7 @@ import { objectOfKind } from '../../src/studio/objects-edit';
 import { objectFootAt, objectSpotAt } from '../../src/studio/objects-spot';
 import type { RoofScene } from '../../src/studio/roof-scene';
 
-/** Where a tap places a thing, and the copies Rows and Mirror make (`T-M05-003`, frames 7, 12, 13). */
+/** Where a tap places a thing, and the copies Rows and Mirror make (frames 7, 12, 13). */
 const square = (west: number, south: number, side: number): GroundPoint[] => [
   { east: west, north: south },
   { east: west + side, north: south },

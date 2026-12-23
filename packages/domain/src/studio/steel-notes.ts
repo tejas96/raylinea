@@ -6,7 +6,7 @@ import type { SteelSaidNote } from './steel-notes-said';
 import type { RoofAsked } from './steel-said';
 
 /**
- * What the Structure step's card says beside its frames (`T-M05-005`): one note a fact a person
+ * What the Structure step's card says beside its frames: one note a fact a person
  * should know, the most serious first. None says strong, safe or enough; none turns the yes off.
  */
 

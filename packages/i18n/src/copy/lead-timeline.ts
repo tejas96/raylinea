@@ -1,7 +1,7 @@
 /**
- * The lead's timeline in words (`M02-35`): each entry's line and its second line, chosen by its
+ * The lead's timeline in words: each entry's line and its second line, chosen by its
  * kind and body. A kind a newer server has learned reads as a plain system entry, its code shown as
- * sent (`F3-05`), so a new kind never breaks an older reader.
+ * sent, so a new kind never breaks an older reader.
  */
 import type { KnownActivity, TranslatedText } from '@raylinea/contracts';
 import {
@@ -157,7 +157,7 @@ function templateWord(t: T, key: string): TranslatedText {
   return asSent(MESSAGE_TEMPLATE_KEYS.find((known) => known === key) ?? key);
 }
 
-/** An applied edit (`F4-16`): which field, and its old and new values in words. */
+/** An applied edit: which field, and its old and new values in words. */
 function fieldChange(
   t: T,
   formats: LeadTimelineFormats,

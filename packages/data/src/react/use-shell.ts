@@ -36,22 +36,22 @@ export interface Shell extends ShellView {
    */
   readonly accessRemoved: boolean;
   readonly companyName: string | null;
-  /** The doors this person's shell opens (`F7-48`); a door by address outside them is not found. */
+  /** The doors this person's shell opens; a door by address outside them is not found. */
   readonly doors: readonly ShellDoor[];
   /** How many of `coachMarks` are passed; the marks after it are the ones still to show. */
   readonly coachMarksPassed: number | null;
-  /** The one mark to show and its place in the run (`M01-16`) — none while the count loads or once all are passed. */
+  /** The one mark to show and its place in the run — none while the count loads or once all are passed. */
   readonly coachMarkInView: MarkInView | null;
   chooseHome(preset: RolePreset): void;
   /** The person moved past mark `count` (1-based). A count at or below the stored one sends nothing. */
   passCoachMark(count: number): void;
-  /** The run was dismissed or finished: every mark is passed, for good (`M01-16`). */
+  /** The run was dismissed or finished: every mark is passed, for good. */
   dismissCoachMarks(): void;
 }
 
 /**
  * Mounted only under a session that acts for a company: `landingFor` sends a session with none to the
- * company step (`M01-10`) before any shell mounts. Without a company nothing is read, and
+ * company step before any shell mounts. Without a company nothing is read, and
  * `read` stays `loading`.
  */
 export function useShell(): Shell {

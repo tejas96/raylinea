@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { type PassingMessage, usePassingMessage } from '../../src/react/use-passing-message';
 
 /**
- * The studio's one bottom bar (`T-M05-002`): of the messages there, the worst not closed shows;
+ * The studio's one bottom bar: of the messages there, the worst not closed shows;
  * information that asks nothing goes by itself; × closes only the one in view; the same words said
  * again after they went show again.
  */

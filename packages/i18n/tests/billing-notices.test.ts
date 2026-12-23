@@ -11,7 +11,7 @@ import { billingCapabilityName, billingNoticeWords } from '../src/copy/billing-n
 import { createTranslator } from '../src/runtime';
 
 /**
- * Words that would threaten a loss of data (`M12-41`): nothing is ever deleted (`BM-32`), so no
+ * Words that would threaten a loss of data: nothing is ever deleted, so no
  * notice may name one, in any language.
  */
 const THREATS: Partial<Record<UiLanguage, RegExp>> = {
@@ -20,14 +20,14 @@ const THREATS: Partial<Record<UiLanguage, RegExp>> = {
   mr: /हटव|पुस|डिलीट|नष्ट|गमाव/,
 };
 
-/** A launch price, as each language writes it: no company keeps one (`BM-42`), so no notice names it. */
+/** A launch price, as each language writes it: no company keeps one, so no notice names it. */
 const LAUNCH_PRICE: Partial<Record<UiLanguage, string>> = {
   en: 'launch price',
   hi: 'लॉन्च कीमत',
   mr: 'लॉन्च किंमत',
 };
 
-describe('billingNoticeWords (M12-39, M12-41)', () => {
+describe('billingNoticeWords', () => {
   it('the day-4 notice names what the matrix pauses and the halt notice what still works', async () => {
     for (const language of UI_LANGUAGES) {
       const { t } = await createTranslator(language);

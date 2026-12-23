@@ -8,7 +8,7 @@ import { Switch } from '../Switch/Switch.native';
 import type { SchemeSwitchRowProps } from './CatalogItemForm.parts.types';
 
 /**
- * One declared scheme (`SCR-M01-16`, the 375 frames): its switch across the row, words first;
+ * One declared scheme (the 375 frames): its switch across the row, words first;
  * switched on, a list scheme asks for its reference under it. On, the row takes the success wash
  * and holds its controls as a tint does; off, it lies on the card's own white inside a thin edge.
  */

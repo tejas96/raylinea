@@ -18,7 +18,7 @@ import { billingStripWords } from './billing-strip';
 import { SHELL } from './shell';
 
 /**
- * Billing's records, its strip and its two asks (`SCR-M12-02` decisions 12–15, D9): the invoice
+ * Billing's records, its strip and its two asks: the invoice
  * list's search and chips, each state history's reason, the reminders, the cancel sheet with its
  * reasons, the refund's one ask, and what each act says when it lands or fails. The strip's words
  * are `billing-strip.ts`'s.
@@ -73,7 +73,7 @@ const REASON: Record<CancellationReason, MessageRef> = {
   something_else: /*i18n*/ { id: 'Something else' },
 };
 
-/** Why each state was entered, as the plan history says it (§M12.2). */
+/** Why each state was entered, as the plan history says it. */
 const CAUSE: Record<SubscriptionCause, MessageRef> = {
   trial_started: /*i18n*/ { id: 'Signed up · 14-day trial' },
   paid: BILLING_RECORDS.paymentReceived,
@@ -194,7 +194,7 @@ const ACT_FAILURE: Record<string, MessageRef> = {
   pdf: BILLING_RECORDS.pdfFailed,
 };
 
-/** Why a billing act did not land, said where the person acted (`F7-23` N10). */
+/** Why a billing act did not land, said where the person acted. */
 export function billingActFailureWords(t: T, why: string): TranslatedText {
   return t(ACT_FAILURE[why] ?? BILLING_RECORDS.actFailed);
 }

@@ -24,7 +24,7 @@ import { type StepSteels, steelChosen } from './use-steel-made';
 import type { SteelGot } from './use-steel-reads';
 
 /**
- * The card over steel that stands as its screen says it (`T-M05-005`, `M18`): the steel as it is, its two
+ * The card over steel that stands as its screen says it: the steel as it is, its two
  * leads, the legs apart at most the new steel takes, and what the yes says. Pure: the step's hook hands
  * it the answers and the leads.
  */

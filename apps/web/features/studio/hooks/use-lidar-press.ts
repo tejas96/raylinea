@@ -27,7 +27,7 @@ const fingerOf = (event: PointerEvent): Finger => ({
 });
 
 /**
- * LiDAR's presses on the 3D (`T-M05-002`, LiDAR made simple): with a roof's sheet open, a drag that
+ * LiDAR's presses on the 3D (LiDAR made simple): with a roof's sheet open, a drag that
  * starts on its lit building moves the building — at once with a mouse, after a short hold on a
  * phone, where a plain swipe always turns the view. The scan is never dragged here: it is lined up
  * in the top view. A press anywhere else is the view's. The first press puts the opening tip away.

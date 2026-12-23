@@ -13,9 +13,9 @@ import type { QualifyCardProps } from './QualifyCard.types';
 import { QualifyQuestion } from './QualifyQuestion.native';
 
 /**
- * The six qualifying questions inline on the lead (`M02-39`), on the phone: no form and no
+ * The six qualifying questions inline on the lead, on the phone: no form and no
  * submit — each answer saves alone, the count and the dots follow the record, and Mark qualified
- * (`M02-45`) sits under them while the stage offers it.
+ * sits under them while the stage offers it.
  */
 export function QualifyCard({
   questions,

@@ -1,7 +1,7 @@
 import type { CalendarDate } from './holidays';
 
 /**
- * `T-M05-004` — how a market's panels stand, how far a person is kept from them, and what its power
+ * How a market's panels stand, how far a person is kept from them, and what its power
  * company and its rules ask. The Panels step starts each value here, `assumed`, until a person sets
  * it. Every value has a default in the code (`PANEL_FACTS_DEFAULT`), so a pack stored before it still
  * opens. Lengths are in metres, angles in degrees, shares in percent.

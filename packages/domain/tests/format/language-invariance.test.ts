@@ -6,7 +6,7 @@ import { formatNumber } from '../../src/format/number';
 import { type FormatPack, IN_FORMATS } from '../../src/format/pack';
 
 /**
- * `F3-20` and `F3-22`'s acceptance line: a reader who switches interface language re-reads the
+ * A reader who switches interface language re-reads the
  * same amount and measurement CHARACTER-IDENTICAL, and the same date with only its month and
  * weekday names in their own words. Only those words change.
  *
@@ -58,7 +58,7 @@ describe('a language reaching the pack changes the value, which is why it never 
   });
 });
 
-describe('Latin digits survive a pack authored with any tag (F3-21)', () => {
+describe('Latin digits survive a pack authored with any tag', () => {
   it('renders 0–9 where the numbering system is pinned, and does not where it is not', () => {
     /* `-u-nu-latn` is the pin `IN_FORMATS` carries. Its absence is the whole defect. */
     expect(formatNumber(packInReaderLanguage('hi-IN-u-nu-latn'), AMOUNT)).toBe('4,52,471');

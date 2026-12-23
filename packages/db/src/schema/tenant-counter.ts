@@ -7,7 +7,7 @@ import { tenant } from './tenant';
 export const tenantCounterKind = pgEnum('tenant_counter_kind', TENANT_COUNTER_KINDS);
 
 /**
- * A company's own number series (`M08-03`): the last number handed out per kind, bumped inside the
+ * A company's own number series: the last number handed out per kind, bumped inside the
  * transaction that creates the record, so two creates at once queue on the row and never collide.
  *
  * Tenant-scoped, all four always: SELECT, INSERT and UPDATE for `app_user`.

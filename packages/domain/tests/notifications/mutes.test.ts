@@ -4,14 +4,14 @@ import { typeGroupOf } from '../../src/notifications/registry';
 import { NOTIFICATION_TYPE_GROUPS, NOTIFICATION_TYPES } from '../../src/notifications/types';
 
 /**
- * `F6-15` — a person may mute PUSH per type-group. Never the record, which always lands
- * (`F6-06`), and never the billing group for a holder of the EPC Owner preset, whose rows are
+ * A person may mute PUSH per type-group. Never the record, which always lands,
+ * and never the billing group for a holder of the EPC Owner preset, whose rows are
  * the audit-relevant ones the law names.
  */
 const OWNER = ['epc_owner'] as const;
 const REP = ['sales_executive'] as const;
 
-describe('mayMute — which groups a person may switch off (F6-15)', () => {
+describe('mayMute — which groups a person may switch off', () => {
   it('lets anyone mute every group but billing, and the Owner mute every group but billing', () => {
     const others = NOTIFICATION_TYPE_GROUPS.filter((group) => group !== 'billing');
     expect(others.every((group) => mayMute(group, REP))).toBe(true);
@@ -26,7 +26,7 @@ describe('mayMute — which groups a person may switch off (F6-15)', () => {
   });
 });
 
-describe('pushGroupsShownTo — the groups a person is offered (F6-15, brief ruling 3)', () => {
+describe('pushGroupsShownTo — the groups a person is offered (brief ruling 3)', () => {
   const FOUR = ['sales', 'delivery', 'payments', 'team'];
 
   it.each([
@@ -39,7 +39,7 @@ describe('pushGroupsShownTo — the groups a person is offered (F6-15, brief rul
   });
 });
 
-describe('pushMuted — whether a stored mute stands when the push resolves (F6-15)', () => {
+describe('pushMuted — whether a stored mute stands when the push resolves', () => {
   it('stands for a group the person muted, and not for one they did not', () => {
     expect(pushMuted('sales', ['sales'], REP)).toBe(true);
     expect(pushMuted('delivery', ['sales'], REP)).toBe(false);
@@ -53,7 +53,7 @@ describe('pushMuted — whether a stored mute stands when the push resolves (F6-
   });
 });
 
-describe('channelsOwed — what a muted type still delivers (F6-11, F6-15)', () => {
+describe('channelsOwed — what a muted type still delivers', () => {
   it('leaves an unmuted type with the channels its registration names', () => {
     expect(channelsOwed('proposal_opened', [], REP)).toEqual(['in_app', 'push']);
   });
@@ -78,7 +78,7 @@ describe('channelsOwed — what a muted type still delivers (F6-11, F6-15)', () 
   });
 });
 
-describe('typeGroupOf — every type reaches a group, and none falls through (F6-15)', () => {
+describe('typeGroupOf — every type reaches a group, and none falls through', () => {
   /**
    * WHAT THIS DOES NOT HOLD: that a source is assigned to the RIGHT group. Both sides are
    * strings and no type can tell them apart, so the assignment stands exactly where `raisedBy`,

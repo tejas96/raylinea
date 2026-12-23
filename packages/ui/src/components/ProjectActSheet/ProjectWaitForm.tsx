@@ -11,7 +11,7 @@ import { partyOf, reasonFor, reasonsOf, typedOf } from './ProjectActSheet.logic'
 import type { ProjectFormOf } from './ProjectActSheet.types';
 
 /**
- * A wait (`M08-20`…`25`, the picked design): who — the four parties as tiles, each with what it
+ * A wait (the picked design): who — the four parties as tiles, each with what it
  * covers — then why, from that party's reasons; since when, said inline (today by default, never
  * after it) and changed with a tap; the team's own note behind *+ Team note*; and what the customer
  * will read of it. The note never reaches the customer.

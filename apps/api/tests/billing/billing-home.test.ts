@@ -42,7 +42,7 @@ const RENEWS_IN_DAYS = 5;
 const PAID_YEAR_DAYS_AGO = 360;
 const MEMBER_PAST_DUE_DAYS = 5;
 
-describe.skipIf(skip)('GET /billing/standing and /billing/home (SCR-M12-02, M12-56)', () => {
+describe.skipIf(skip)('GET /billing/standing and /billing/home', () => {
   let bench: Bench;
 
   beforeAll(async () => {

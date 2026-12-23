@@ -17,7 +17,7 @@ import {
 import type { SteelCamera, SteelPlanSize, SteelPlanView, SteelPoint } from './steel-views-view';
 
 /**
- * The steel on its roofs, as the leg plan and the walk read it (`T-M05-005`): each table's tape corner
+ * The steel on its roofs, as the leg plan and the walk read it: each table's tape corner
  * and the distances of its legs from it (`steelCornersOf`), and the floor under each point. Worked on
  * the page only while one of those views stands.
  */

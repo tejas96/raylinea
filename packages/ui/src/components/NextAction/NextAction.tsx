@@ -18,8 +18,8 @@ interface WebNextActionProps extends NextActionProps {
  * that turns red, which is what keeps red meaningful; snoozed records go tertiary rather than
  * disappearing.
  *
- * A TASK SAYS WHY IT EXISTS (`M07-06`): `origin` is that slot and `ActorClass` renders it. A
- * corrected task keeps both readings (`SCR-M07-13`): `correction` is a `FieldOverride` spec, the
+ * A TASK SAYS WHY IT EXISTS: `origin` is that slot and `ActorClass` renders it. A
+ * corrected task keeps both readings: `correction` is a `FieldOverride` spec, the
  * system's one superseded-value treatment.
  */
 export function NextAction({

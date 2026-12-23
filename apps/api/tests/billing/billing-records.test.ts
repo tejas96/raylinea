@@ -54,13 +54,13 @@ const REFUNDED_DAYS_AGO = 5;
 const CLEARED_AFTER_MS = 60_000;
 
 const at = (daysAgo: number) => daysFromNow(-daysAgo);
-/** The dunning ladder's second weekly win-back, in days from the failure it began with (`M12-39`). */
+/** The dunning ladder's second weekly win-back, in days from the failure it began with. */
 const TWO_WEEKS_DAYS = 14;
 const SECOND_WIN_BACK_DAYS = PAST_DUE_GRACE_DAYS + TWO_WEEKS_DAYS;
 /** A page of the history shorter than the history, so the order is read across a cut. */
 const HISTORY_PAGE = 4;
 
-describe.skipIf(skip)('Billing records: invoices, reminders, history (M12-46, D3)', () => {
+describe.skipIf(skip)('Billing records: invoices, reminders, history', () => {
   let bench: Bench;
   let held: HomeCompany;
   /** Each run's own series, so a search for it finds only this company's documents. */

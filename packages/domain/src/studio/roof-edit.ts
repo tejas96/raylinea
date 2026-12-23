@@ -14,7 +14,7 @@ import { roofWithCorner, roofWithoutCorner } from './roof-sides';
 import { SNAP_M } from './roof-snap';
 
 /**
- * Fixing a roof's shape once it stands (`T-M05-002`, part b): drag a corner with the magnet, add
+ * Fixing a roof's shape once it stands: drag a corner with the magnet, add
  * one with the +, remove a picked one (moving and turning a whole roof: `roof-move.ts`). A drag
  * hands back the roof as it would stand, what it snapped to, and why it would go back.
  */

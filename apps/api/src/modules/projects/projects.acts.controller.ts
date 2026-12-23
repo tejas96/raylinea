@@ -35,7 +35,7 @@ const DOCUMENTS = { capability: 'projects.project_documents' } as const;
 const STEPS = { capability: 'projects.installation_checklist' } as const;
 
 /**
- * The project acts and *Mark won* (`M07-62`, `M08-14`…`M08-46`). The stage, the wait, the
+ * The project acts and *Mark won*. The stage, the wait, the
  * manager's facts, cancel and handover are the update-stages grant's; the checklist is the
  * documents grant's; the ticks are the installation checklist's. A file is either a document or a
  * step's photo, so its route admits every member and the act names the grant it takes. Every act

@@ -7,7 +7,7 @@ import { createQueryClient } from './query-client';
 import { useSession } from './use-session';
 
 /**
- * Nothing a device fetched for one person survives into the next (`F4-37`): the moment the
+ * Nothing a device fetched for one person survives into the next: the moment the
  * session's user changes — sign-in, sign-out, a switch — every cached read is dropped before
  * the new user's screens can ask for anything.
  */

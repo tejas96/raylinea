@@ -14,10 +14,10 @@ import {
 } from '@raylinea/domain';
 
 /**
- * Proposal defaults' pure answers from what `useProposalTemplate` holds (`SCR-M01-19`,
- * `T-M01-030`), which both screens hand to `ProposalTemplateSettings` with their words: the cover
+ * Proposal defaults' pure answers from what `useProposalTemplate` holds,
+ * which both screens hand to `ProposalTemplateSettings` with their words: the cover
  * picture, the track record, the page rows, the phases and the terms. What the tenant wrote is one
- * value, shown as written in every language (`F3-10`).
+ * value, shown as written in every language.
  */
 
 export interface ProposalTemplateView {

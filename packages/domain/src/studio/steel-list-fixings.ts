@@ -14,7 +14,7 @@ import {
 import { askFor, type SteelMakerSite, type SteelRowAsk } from './steel-maker-input';
 
 /**
- * The fixings of rails on a sloped roof (`T-M05-005`), each by its kind and size, and the seals the roof
+ * The fixings of rails on a sloped roof, each by its kind and size, and the seals the roof
  * table's rain column asks with them: a sealing washer (EPDM) under each screw or bolt through a sheet,
  * a shingle's flashing or a tile's crown; an EPDM pad under each roof foot and short rail on a
  * trapezoidal or corrugated sheet (a corrugated sheet's hanger feet take the washer, not a pad).

@@ -1,9 +1,8 @@
 import { type CapabilityRow, DENIED, GRANTED, limited } from './cells';
 
 /**
- * F2 §F2.5-M07 — Sales execution. Every cell is the PRD's, and
- * `tests/authz/matrix-mirrors-f2.test.ts` holds them equal; a placeholder row of this module is
- * appended HERE by its first slice (Law 9), never typed into a screen or a handler.
+ * Sales execution. Every cell is a fixed ruling; a
+ * placeholder row of this module is appended HERE by its first slice (Law 9), never typed into a screen or a handler.
  */
 export const SALES_ROWS = {
   // See agent performance (the per-rep view is Sales Manager's and the EPC Owner's)
@@ -24,7 +23,7 @@ export const SALES_ROWS = {
       marketing: DENIED,
     },
   },
-  // Hand a lead to the voice agent on demand (D17's second trigger path)
+  // Hand a lead to the voice agent on demand
   'sales.hand_lead_to_agent': {
     rowKey: 'F2.M07.hand-lead-to-agent',
     grants: {

@@ -57,7 +57,7 @@ import {
 } from './steel-ground';
 
 /**
- * The steel of a design on the wire (domain's `StudioSteel`, `T-M05-005`). Every reader takes it one
+ * The steel of a design on the wire (domain's `StudioSteel`). Every reader takes it one
  * release before any studio writes it (`CLAUDE.md` §8, expand then contract). As in the panels
  * (`panels.ts`), a key this release does not know is KEPT and sent back, in the steel and in each
  * thing it holds (`.passthrough()`), and the shared values and points stay strict.

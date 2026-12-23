@@ -1,6 +1,6 @@
 /**
  * `Banner`'s own words (`packages/ui`'s `Banner` and `BannerStack`): the cross's spoken name, and
- * the line under a stack that capped some banners away — in three languages (`F3-07`).
+ * the line under a stack that capped some banners away — in three languages.
  */
 import type { TranslatedText } from '@raylinea/contracts';
 import type { Translator } from '../runtime';

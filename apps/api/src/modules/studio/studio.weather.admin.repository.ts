@@ -43,7 +43,7 @@ async function loadedNow(tx: DbTransaction, table: WeatherTable): Promise<void> 
 }
 
 /**
- * Writes the studio's weather tables (`T-M05-005`): global reference data the runtime role may only
+ * Writes the studio's weather tables: global reference data the runtime role may only
  * read, so the server's own fill and loads write it on the admin path.
  */
 @Injectable()

@@ -18,10 +18,10 @@ interface ShellTopBarProps {
 }
 
 /**
- * The product's tile, then the company's name as words (`F7-07`: the tenant appears by name, no
- * chip — it opens nothing), Search, the bell with its unread count from the records (`F6-17`),
+ * The product's tile, then the company's name as words (the tenant appears by name, no
+ * chip — it opens nothing), Search, the bell with its unread count from the records,
  * which opens the notification centre over the screen in view, and the avatar. Frame 8 keeps the
- * tile and the name only (`SCR-SHELL-01`): every read is refused there.
+ * tile and the name only: every read is refused there.
  */
 export function ShellTopBar({ screen, nameOnly = false }: ShellTopBarProps) {
   const t = useTranslate();

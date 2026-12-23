@@ -22,8 +22,8 @@ export const planChangeStatus = pgEnum('plan_change_status', PLAN_CHANGE_STATUSE
 const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
 
 /**
- * A downgrade or a cycle switch the Owner confirmed, waiting for the paid period's end
- * (`M12-49`, `M12-12`). The billing timers apply it then, before the renewal is raised; the
+ * A downgrade or a cycle switch the Owner confirmed, waiting for the paid period's end.
+ * The billing timers apply it then, before the renewal is raised; the
  * Owner can withdraw it until they do. A later pick replaces it, so a row holds at most one
  * `scheduled` change. `preview_digest` names the usage the Owner confirmed on: the timers read
  * the preview again and tell the Owner when the picture changed.

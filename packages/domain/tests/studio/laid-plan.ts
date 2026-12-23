@@ -2,7 +2,7 @@ import { EMPTY_STUDIO_DOCUMENT } from '../../src/studio/document';
 import type { LaidPicture } from '../../src/studio/own-picture';
 import { planLaid } from '../../src/studio/own-picture-acts';
 
-/** A plan laid on an empty design, for the own-picture tests (`T-M05-002d`). */
+/** A plan laid on an empty design, for the own-picture tests. */
 
 export const LAID: LaidPicture = {
   pictureId: '01a50000-0000-7000-8000-0000000000aa',

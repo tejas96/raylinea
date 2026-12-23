@@ -8,10 +8,10 @@ import { useEffect } from 'react';
 import { LOGIN_ROUTE, WELCOME_ROLE_ROUTE, WELCOME_ROUTE } from '../auth';
 
 /**
- * The invite landing on the web (`SCR-M01-08`, `M01-13`) — also the phone's, in its browser, until
+ * The invite landing on the web — also the phone's, in its browser, until
  * app links exist (brief ruling 16). Once the join admits the session the person goes on: a newly
- * named account to First-Run Profile (`SCR-M01-09`), anyone else straight to the role card
- * (`SCR-M01-10`), whose act opens their home.
+ * named account to First-Run Profile, anyone else straight to the role card,
+ * whose act opens their home.
  */
 export function InviteLandingScreen({ token }: { token: string }) {
   const t = useTranslate();

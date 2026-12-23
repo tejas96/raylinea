@@ -15,7 +15,7 @@ async function returnedWords(act: InboxActState, code: string, reader: UiLanguag
   return inboxActWords(t).returned(act, { kind: 'refused', code });
 }
 
-describe('inboxActWords — an act the server refused says why in the catalog’s words (M02-67)', () => {
+describe('inboxActWords — an act the server refused says why in the catalog’s words', () => {
   it.each([
     [ASSIGN, 'FORBIDDEN', "Not assigned — You don't have access to do that."],
     [
@@ -51,7 +51,7 @@ describe('inboxActWords — an act the server refused says why in the catalog’
   });
 });
 
-describe('bulkAssignToasts — a bulk assign’s one line (M02-29)', () => {
+describe('bulkAssignToasts — a bulk assign’s one line', () => {
   it.each([
     ['no report', null, []],
     [

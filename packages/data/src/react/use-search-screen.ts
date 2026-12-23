@@ -26,7 +26,7 @@ import { useSession } from './use-session';
 import { useSettled } from './use-settled';
 
 /**
- * Global Search (`SCR-SHELL-02`, `F6-20`, `F6-23`) as every surface draws it — the web's palette
+ * Global Search as every surface draws it — the web's palette
  * and page and the phone's screen — assembled once (Law 11): what is typed, the answer for it as
  * drawn, and a junk lead's Reopen, out in its row until the server confirms.
  */

@@ -4,8 +4,8 @@ import { type FlatShape, ringAreaM2, shapeOf, shared } from './roof-polygons';
 import { lineThrough, type MovingLine, ringArea } from './wavefront-lines';
 
 /**
- * Roofs whose height changes one way only, across the roof from one of its sides (`T-M05-002`,
- * part e): a shed, a butterfly, a sawtooth, a monitor and a curved roof. Each is a profile — the
+ * Roofs whose height changes one way only, across the roof from one of its sides:
+ * a shed, a butterfly, a sawtooth, a monitor and a curved roof. Each is a profile — the
  * height at each distance in from that side — cut into strips; each strip of the outline is one
  * flat face, and where the profile jumps a wall stands: a sawtooth's glass, a monitor's side.
  */

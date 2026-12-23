@@ -16,7 +16,7 @@ import {
 } from './roof-meet-support';
 
 /**
- * A roof's free ground (`T-M05-002`, part e): an area that leaves out holes and what stands on the
+ * A roof's free ground: an area that leaves out holes and what stands on the
  * roof, the site's area with every spot counted once, and a setback line in from the inside of the
  * parapet.
  */

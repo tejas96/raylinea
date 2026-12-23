@@ -11,7 +11,7 @@ import {
 } from '../../src/studio/view-moves';
 
 /**
- * The studio camera's own moves (`T-M05-002`, the audit's A4–A6): a wheel always zooms, by a
+ * The studio camera's own moves (the audit's A4–A6): a wheel always zooms, by a
  * gentle step whatever the device sends; a zoom keeps the ground under the pointer where it is;
  * closing the sun gives the person their own view back.
  */

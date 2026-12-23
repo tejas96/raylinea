@@ -2,12 +2,12 @@ import type { RoofName, SteelFrameId, SteelPick } from '@raylinea/domain';
 import type { SteelLengthView } from './steel-sizes-view';
 
 /**
- * Rails on a sheet or tile roof as the Structure step shows them (`T-M05-005`): a picked rail's
+ * Rails on a sheet or tile roof as the Structure step shows them: a picked rail's
  * supports and their acts, and rail-less's panels turned by the Panels step's own layout.
  */
 
 /**
- * A picked rail's supports (`T-M05-005`, `R14`): apart in the middle and near the roof's edges, from
+ * A picked rail's supports: apart in the middle and near the roof's edges, from
  * its frame's rail table, with the edge strip the closer spacing stands in and where the strip and
  * the spacings come from. The maker lays the supports by them in the worker.
  */
@@ -26,7 +26,7 @@ export interface SteelRailsView {
   readonly source: string | null;
 }
 
-/** A picked rail's supports (`T-M05-005`, `R14`): opened from its pill, each change one Undo step. */
+/** A picked rail's supports: opened from its pill, each change one Undo step. */
 export interface SteelRailMoves {
   readonly openRails: (pick: SteelPick) => void;
   /** Apart in the middle; `null`: back to the frame's start. */

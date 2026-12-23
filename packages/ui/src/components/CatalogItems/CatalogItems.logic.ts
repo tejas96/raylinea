@@ -29,7 +29,7 @@ const SOURCES = ['platform_item', 'own_item'] as const;
 const ANY = 'any';
 
 /**
- * The catalog's filter dimensions (`M01-38`): source, kind, the two panel specs folded under
+ * The catalog's filter dimensions: source, kind, the two panel specs folded under
  * *Panels*, the market's schemes — absent when it declares none — and the two switches.
  */
 export function catalogFilterDimensions(

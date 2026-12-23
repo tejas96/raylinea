@@ -1,6 +1,6 @@
 /* Timeline's node, skeleton and message (native). Status is never colour alone: each state carries
    its own glyph inside the node, and `upcoming` is an empty disc, which is its own shape. A node
-   not yet done takes the control fill, the opposite of what holds it (`F7-15`), never an outline.
+   not yet done takes the control fill, the opposite of what holds it, never an outline.
 
    Two web-only things are mapped rather than dropped:
    · the `0 0 0 5px` ring on the current node becomes an absolutely-positioned View behind it, so

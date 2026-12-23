@@ -6,8 +6,8 @@ import { TermsArchiveConfirm } from './TermsArchiveConfirm';
 import { TermsEditorSheet } from './TermsEditorSheet';
 
 /**
- * The payment-terms editor opened from another page (`T-M01-030`: Proposal defaults' *New plan* and
- * *Change this plan*): the same sheet, stage picker and asks Payment terms draws (`SCR-M01-20`),
+ * The payment-terms editor opened from another page (Proposal defaults' *New plan* and
+ * *Change this plan*): the same sheet, stage picker and asks Payment terms draws,
  * over the same `usePaymentTermsScreen` — never a second editor.
  */
 export function PaymentPlanEditor({ screen }: { screen: PaymentTermsScreen }) {

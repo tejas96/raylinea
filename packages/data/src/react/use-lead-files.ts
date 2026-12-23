@@ -11,7 +11,7 @@ import { useSession } from './use-session';
 import { useTenantId } from './use-tenant-id';
 
 /**
- * The lead's Files section (`M02-32`): the customer's papers, oldest first, and a picked file
+ * The lead's Files section: the customer's papers, oldest first, and a picked file
  * stored against the lead then put on it — one at a time, the one that came back undone kept to
  * send again.
  */

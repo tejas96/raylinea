@@ -6,8 +6,8 @@ import type { CompareAttribute, CompareOption } from '@raylinea/ui';
 type Translate = ReturnType<typeof useTranslate>;
 
 /**
- * The comparison's rows for one set — `SCR-M12-03`'s set words, `Limits` · `Included` ·
- * `Extra charges`. The table carries the period with the value (`SCR-M12-01` decision 7).
+ * The comparison's rows for one set: `Limits` · `Included` ·
+ * `Extra charges`. The table carries the period with the value.
  */
 export function compareAttributes(set: PricingSet, t: Translate): CompareAttribute[] {
   if (set === 'included') {

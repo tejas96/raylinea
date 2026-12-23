@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import type { OverlayCloseWords } from '../Sheet/OverlayClose.types';
 
 /**
- * The check before Generate (`M06-22`, `M06-23`, `M06-36`, `T-M06-022`): one sheet over the builder,
+ * The check before Generate: one sheet over the builder,
  * and the one place a proposal is validated. Blocked — every failure a row that opens its step, and
  * the main button goes to the first; never a dead Generate. Warnings sit under them, each with both
  * its figures, and never block. Clear — what is about to be generated, then Generate.
@@ -33,7 +33,7 @@ export interface CheckSummary {
 }
 
 /**
- * What changed and why (`M06-42`): asked from version 2 on, typed here, kept with the version. The
+ * What changed and why: asked from version 2 on, typed here, kept with the version. The
  * caller says when it is still owed (`error`) — Generate then waits on the person, never on a dead
  * button.
  */
@@ -67,7 +67,7 @@ export type ProposalCheckState =
       readonly failure?: TranslatedText;
       readonly onGenerate: () => void;
     }
-  /** The plan's count for the cycle is used (`M06-26`, `T-M06-028`); the draft stays saved. */
+  /** The plan's count for the cycle is used; the draft stays saved. */
   | { readonly kind: 'limit'; readonly onPlans?: () => void };
 
 export interface ProposalCheckWords extends OverlayCloseWords {

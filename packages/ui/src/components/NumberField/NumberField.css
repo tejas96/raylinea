@@ -1,8 +1,9 @@
 /* NumberField — typed dimensions in the display unit, committed ONCE on blur or Enter.
 
    The box is a well, and the FieldBox primitive owns its ground, radius and rings — the danger ring
-   and the focus ring are two channels there, so a focused field in error shows both (M06-22 jumps
-   to a step with SEVERAL failing fields and the keyboard user has to see which holds the caret). */
+   and the focus ring are two channels there, so a focused field in error shows both (a failed
+   Generate jumps to a step
+   with SEVERAL failing fields and the keyboard user has to see which holds the caret). */
 
 .hg-number-field-label {
   display: block;
@@ -69,7 +70,7 @@
   text-align: center;
 }
 
-/* An amount is money, and money is mono wherever it is read (`F7-09`). */
+/* An amount is money, and money is mono wherever it is read. */
 .hg-number-field-input[data-currency="true"] {
   font-family: var(--font-mono);
 }
@@ -82,7 +83,7 @@
   color: var(--text-secondary);
 }
 
-/* A unit is part of the number, so it is load-bearing and never tertiary (F7-11). */
+/* A unit is part of the number, so it is load-bearing and never tertiary. */
 /* Money's currency symbol (`CurrencyMark`): mono and quiet, a hairline between it and the amount. */
 .hg-number-field-currency {
   flex-shrink: 0;
@@ -157,7 +158,7 @@
   text-align: end;
 }
 
-/* A stepped hero — step 3's size (`T-M06-005`), the one figure a person steps with a thumb: the
+/* A stepped hero — step 3's size, the one figure a person steps with a thumb: the
    figure large and its unit beside it, the pair centred between two 56-wide discs. The phone half
    draws the same (`NumberFieldBox.native.tsx`, `hug`). */
 .hg-number-field-box[data-hero][data-steppers="true"] {

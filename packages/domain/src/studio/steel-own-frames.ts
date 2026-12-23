@@ -13,7 +13,7 @@ import { steelRowsStanding } from './steel-away';
 import { LEG_FRAMES } from './steel-ready';
 
 /**
- * A company's own frames in a design (`T-M05-005`): a frame kept once for every design
+ * A company's own frames in a design: a frame kept once for every design
  * to take, its limits as its signer named them beside this roof's own facts, and the design's copy of
  * it. A design copies the frame whole, so a new signature or an archive at the company moves nothing
  * here. A design holds twelve frames at most.

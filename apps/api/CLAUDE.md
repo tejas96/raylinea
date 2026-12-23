@@ -48,7 +48,7 @@ curl localhost:8084/health                               # liveness · /health/r
   reaches structured fields only.
 - **A create route** takes `createHeadersSchema` (`@raylinea/contracts`) and resolves its retry
   through `creationKeyOf` (`common/creation-key.ts`), so the same idempotency key returns the first
-  answer (`F4-07`).
+  answer.
 - **An audited `PUT` or `PATCH` sent again with what is stored** writes, records and moves nothing.
 - **Start workflows through `TemporalGateway`** with the contract from
   `@raylinea/contracts/workflows`. The durable handoff is an outbox row in the SAME transaction:

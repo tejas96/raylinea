@@ -8,7 +8,7 @@ import type {
 /**
  * The default kind registry's look; each kind's name is the words' `kind`. OPEN: an unknown kind
  * renders with a neutral mark and its code as its name, so a screen with its own vocabulary works
- * without editing this file — `SCR-M12-02`'s dunning steps and `SCR-M11-02`'s reversal pairs each
+ * without editing this file — the dunning steps and the reversal pairs each
  * name their own.
  */
 export const ACTIVITY_KINDS: Record<string, ActivityKindLook> = {

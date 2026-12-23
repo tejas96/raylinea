@@ -27,7 +27,7 @@ export interface Sidebar {
   soon(destination: StandingDestination): boolean;
   /**
    * The sidebar's lists for these slots: every landed list a slot's grant reads, after it — the
-   * pill keeps `F7-48`'s two, the sidebar has the room (`sidebarWorkLists`).
+   * pill keeps two, the sidebar has the room (`sidebarWorkLists`).
    */
   lists(destinations: readonly StandingDestination[]): readonly WorkDestination[];
   /** Those lists by group, each under its overline (Sales, Delivery, Team), a group with none left out. */

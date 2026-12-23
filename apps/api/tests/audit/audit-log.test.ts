@@ -20,7 +20,7 @@ import {
 } from '../support/fixture';
 
 /**
- * The append-only log against REAL state (`F2-22`, `F2-23`, `F2-24`). What only a database can
+ * The append-only log against REAL state. What only a database can
  * show: that an entry is written INSIDE the transaction that caused it, that a refused act still
  * records itself while changing nothing, that one company's export carries no other company's
  * rows, and that a platform-staff actor needs no membership in the company whose log they
@@ -138,7 +138,7 @@ describe.skipIf(skip)('the append-only audit log, against a migrated database', 
       subjectRef: spareHere.membershipId,
       changePayload: null,
     });
-    // The same act again is a retry: answered as done, and never a second record (`F4-07`).
+    // The same act again is a retry: answered as done, and never a second record.
     const again = await tenants.deactivate(here.tenantId, spareHere.membershipId, {
       actorUserId: owner.userId,
       now: Date.now(),
@@ -207,9 +207,9 @@ describe.skipIf(skip)('the append-only audit log, against a migrated database', 
   });
 
   /**
-   * Platform staff reading this company's data (`F2-24`): an account holding no membership here,
-   * recorded under the company whose log it is. The read path itself has no surface yet —
-   * `docs/tasks/deferred.md` owns it — so the ENTRY is what this file proves.
+   * Platform staff reading this company's data: an account holding no membership here,
+   * recorded under the company whose log it is. The read path itself has no surface yet,
+   * so the ENTRY is what this file proves.
    */
   function staffRead() {
     return {

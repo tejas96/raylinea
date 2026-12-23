@@ -3,8 +3,8 @@ import type { UsageWindow } from '../usage.repository';
 import { monthsAfter } from './cycle-end';
 
 /**
- * A paid period cut into calendar months from its own start: the book's bundles are per month
- * (`BM-41`), so a yearly period's use is measured month by month against the monthly allowance.
+ * A paid period cut into calendar months from its own start: the book's bundles are per month,
+ * so a yearly period's use is measured month by month against the monthly allowance.
  * The last window ends at the period's end, however short.
  */
 export function monthlyWindowsOf(period: UsageWindow): UsageWindow[] {
@@ -21,7 +21,7 @@ export function monthlyWindowsOf(period: UsageWindow): UsageWindow[] {
 }
 
 /**
- * When an unpaid renewal link counts as a failed charge: the moment entitlement ends (`M12-05`),
+ * When an unpaid renewal link counts as a failed charge: the moment entitlement ends,
  * since a link has no failure of its own at the gateway.
  */
 export function renewalDueAt(paidPeriodEnd: number): number {
@@ -29,8 +29,8 @@ export function renewalDueAt(paidPeriodEnd: number): number {
 }
 
 /**
- * When the gateway stops taking money on the link: the moment the row halts unpaid (`M12-06`).
- * After it, paying is reactivation (`M12-08`), never this link.
+ * When the gateway stops taking money on the link: the moment the row halts unpaid.
+ * After it, paying is reactivation, never this link.
  */
 export function renewalLinkExpiresAt(paidPeriodEnd: number): number {
   return renewalDueAt(paidPeriodEnd) + PAST_DUE_GRACE_DAYS * MS_PER_DAY;

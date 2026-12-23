@@ -141,7 +141,7 @@ export interface SiteDetailsActs {
 }
 
 /**
- * **Site details** (`SCR-M05-01`, `T-M05-001`): the one flat form a design starts with — for a rep
+ * **Site details**: the one flat form a design starts with — for a rep
  * at the customer's house who confirms the place before drawing. No cards: one grid, two columns
  * where the room is wide and one where it is narrow, a label above each field and its hint below.
  * Site name and where the panels go; the location by address or by coordinates; the map with its

@@ -25,7 +25,7 @@ import type { Skyline } from './site-skyline';
 import { siteBlockersOf } from './site-sun-blockers';
 
 /**
- * The Panels step's asks of its maths (`T-M05-004`), answered off the page's thread: a design made
+ * The Panels step's asks of its maths, answered off the page's thread: a design made
  * ready once, then each layout of it, and the sun of the panels already placed. Answers are plain
  * values, so they cross to the page as they are.
  */

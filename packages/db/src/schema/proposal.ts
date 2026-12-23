@@ -49,20 +49,20 @@ const tenantId = () =>
 const person = (name: string) => uuid(name).references(() => userAccount.id);
 
 /**
- * The one commercial document on a lead (`M06-01`, `M06-45`). Its eleven-step field set is ONE value
+ * The one commercial document on a lead. Its eleven-step field set is ONE value
  * (`field_set`) — components, payment parts and timeline included — edited on `revision`, which
- * every commit carries back and a stale one is refused on (`M06-25`). The status moves by acts,
+ * every commit carries back and a stale one is refused on. The status moves by acts,
  * never by edits. The number comes from the company's counter at the first Generate and is null
- * until then (`M06-44`): an abandoned draft burns none.
+ * until then: an abandoned draft burns none.
  *
  * `latest_version`, `shared_version`, `shared_at`, `answer`, `answered_at`, `opened_at` and
  * `payable_minor` are the position its lists and the forecast read in one row, each rewritten only
  * by the act that appends its record — a version, a share, the link's event, a commit — never by a
  * job (`lead.last_activity_at`'s rule). `counted_at` is when it used one of the plan's proposals: at
- * its first Generate, never at draft creation (`T-M06-028`).
+ * its first Generate, never at draft creation.
  *
- * A lead holds one draft that was never generated (`T-M06-001`). Starting carries its retry key
- * (`F4-07`). Tenant-scoped, all four always: SELECT, INSERT, UPDATE for `app_user`, and DELETE for
+ * A lead holds one draft that was never generated. Starting carries its retry key.
+ * Tenant-scoped, all four always: SELECT, INSERT, UPDATE for `app_user`, and DELETE for
  * a draft nobody was ever shown — discarded before its first Generate.
  */
 export const proposal = pgTable(
@@ -83,7 +83,7 @@ export const proposal = pgTable(
     latestVersion: integer('latest_version'),
     sharedVersion: integer('shared_version'),
     sharedAt: instant('shared_at'),
-    /** The first open of the version the link serves, since it was shared (`F5-27`). */
+    /** The first open of the version the link serves, since it was shared. */
     openedAt: instant('opened_at'),
     answer: proposalAnswer('answer'),
     answeredAt: instant('answered_at'),
@@ -142,14 +142,14 @@ export const proposal = pgTable(
 );
 
 /**
- * One generated version (`M06-42`, `M06-43`): the field set, the lead's and the company's facts and
+ * One generated version: the field set, the lead's and the company's facts and
  * the computed value set, frozen whole in `snapshot` — its component and payment rows with it, so
- * nothing else can write them. `pins` is what it was computed from (`F8-14`), never updated.
+ * nothing else can write them. `pins` is what it was computed from, never updated.
  * `payable_minor` repeats the snapshot's payable for the sums a list and the forecast take. The
  * change note is asked from the second version on. Its PDF is a file stored against it, so no row
  * here is ever changed to point at one.
  *
- * Generate carries its retry key: one version and one number however often it is sent (`M06-44`).
+ * Generate carries its retry key: one version and one number however often it is sent.
  * Tenant-scoped, all four always, and APPEND-ONLY: SELECT and INSERT alone for `app_user`
  * (`append-only-ledgers.ts`).
  */
@@ -197,8 +197,8 @@ export const proposalVersion = pgTable(
 );
 
 /**
- * Each tap that marked a proposal shared (`M06-53`): which version, by which of the two acts, by
- * whom. A tap, never a delivery (`F5-28`). Tenant-scoped, all four always, and APPEND-ONLY.
+ * Each tap that marked a proposal shared: which version, by which of the two acts, by
+ * whom. A tap, never a delivery. Tenant-scoped, all four always, and APPEND-ONLY.
  */
 export const proposalShare = pgTable(
   'proposal_share',
@@ -224,7 +224,7 @@ export const proposalShare = pgTable(
 );
 
 /**
- * The company's saved parts (`M06-28`, `T-M06-034`): cable, electrical and structure — brand,
+ * The company's saved parts: cable, electrical and structure — brand,
  * specification, warranty and one line for the customer. No price, no count, no stock. `match_key`
  * is the brand and specification with case and spaces gone, so the same part typed two ways is one
  * part. Archived, it leaves the pickers; a proposal's line holds its own copy either way.

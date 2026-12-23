@@ -23,7 +23,7 @@ export class CatalogImportController {
 
   @TsRestHandler(catalogImportContract)
   // Every door is the manage grant's; Finance's limited cell passes it and the service refuses it,
-  // since an import writes prices (`T-M01-030c` decision 9).
+  // since an import writes prices.
   @RouteBillingMap(catalogImportContract, {
     start: 'ungated',
     map: 'ungated',

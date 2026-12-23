@@ -3,7 +3,7 @@ import type { GroundPoint } from './ground';
 import type { PanelFacts, PanelRow } from './panels';
 
 /**
- * Where a row's panels stand (`T-M05-004`): the one reading of a saved row, which the top view, the
+ * Where a row's panels stand: the one reading of a saved row, which the top view, the
  * 3D model, the shade, the fill and the checker all draw from. A row stands on a surface — a flat
  * roof, or one side of a sloped one — and everything here is counted from that surface.
  */

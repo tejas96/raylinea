@@ -4,7 +4,7 @@ import type { ImportAct } from '../Import/Import.types';
 import type { ShareFilterItem } from '../ShareFilter/ShareFilter.types';
 import type { CatalogImportProps, CatalogImportWords, ImportGroupId } from './CatalogImport.types';
 
-/** The overview and the step's act, from the job (`SCR-M01-17`). Pure. */
+/** The overview and the step's act, from the job. Pure. */
 
 const NO_COUNTS = { rows: 0, matched: 0, newItems: 0, needsAttention: 0, leftOut: 0 };
 const NO_RESULTS = { priceApplied: 0, productCreated: 0, leftOut: 0, failed: 0 };

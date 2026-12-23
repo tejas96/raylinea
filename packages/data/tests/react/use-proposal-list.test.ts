@@ -10,7 +10,7 @@ import { provided, sell } from './proposals-origin';
 const shown = (row: ProposalEntry) => (row.kind === 'design' ? 'design' : row.standing);
 
 /**
- * The Proposals page through the real client (`SCR-M06-19`, `T-M05-001b`): the chip that is on is
+ * The Proposals page through the real client: the chip that is on is
  * the filter the read asks with, every chip's count rides on each answer, and a chip swaps the rows
  * in place.
  */

@@ -3,7 +3,7 @@ import { CRM_VISIBILITY } from '../../src/authz/crm';
 import { ROLE_PRESETS, type RolePreset } from '../../src/authz/roles';
 import { type LeadReach, leadScopeOf } from '../../src/crm/lead-scope';
 
-describe('leadScopeOf — the leads row as one predicate (F2-12…F2-14)', () => {
+describe('leadScopeOf — the leads row as one predicate', () => {
   it.each<[readonly RolePreset[], 'all' | readonly LeadReach[]]>([
     [['epc_owner'], 'all'],
     [['sales_manager'], ['owned_by_me', 'unassigned_queue']],

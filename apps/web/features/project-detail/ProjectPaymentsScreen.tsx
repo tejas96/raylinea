@@ -27,7 +27,7 @@ import { usePaymentMoves } from './hooks/use-payment-moves';
 import './project-detail.css';
 
 /**
- * A project's payments on the web (`SCR-M11-02`, design A): the owner or accountant at a desk —
+ * A project's payments on the web (design A): the owner or accountant at a desk —
  * they came to see what is due, send the pay message in the customer's chat or copy it, and record
  * the money that came in, without a figure typed twice. What is read and sent is
  * `useProjectPayments`'s, the phone's too; the web's own parts are the router, the tab a link

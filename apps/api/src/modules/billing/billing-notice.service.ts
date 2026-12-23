@@ -38,11 +38,11 @@ const NOTICE_BATCH = 100;
 type WordsOf = (notice: BillingNotice) => (language: UiLanguage) => NoticeWords;
 
 /**
- * The billing notices (`M12-39`–`M12-42`): every run tells each ladder the notice that has fallen
+ * The billing notices: every run tells each ladder the notice that has fallen
  * due — in the app and by push to the company's EPC Owners, then by the market's SMS text. Which
  * notice, and whether it is true now, is domain's; this reads, asks and writes.
  *
- * A notice is told outside the company's quiet window only (`F6-14`): its push is then due when it
+ * A notice is told outside the company's quiet window only: its push is then due when it
  * is written and leaves at once. The SMS leaves after the commit, best effort like the push: a
  * carrier's refusal is logged by the notice, never the phone, and fails nothing.
  */

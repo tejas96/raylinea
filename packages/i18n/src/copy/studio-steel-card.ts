@@ -5,8 +5,8 @@ import type { Translator } from '../runtime';
 type T = Translator['t'];
 
 /**
- * The Structure step's card while something is not in yet, and the card over steel that stands
- * (`T-M05-005`): the storm facts still read, not read or not known, a frame the maker could not make,
+ * The Structure step's card while something is not in yet, and the card over steel that stands:
+ * the storm facts still read, not read or not known, a frame the maker could not make,
  * why the yes waits, *As now*, *Fewer legs* and the legs before and after, the company's frames and
  * makers still read or not read. Figures come in the reader's format; never a word that says strong,
  * safe, enough or passed.

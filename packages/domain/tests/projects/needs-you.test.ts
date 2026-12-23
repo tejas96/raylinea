@@ -38,7 +38,7 @@ describe('todoOf — one act a project asks, early proof first (ruling 2026-11-1
   it.each([
     [true, 'install_date_passed'],
     [false, 'money_due'],
-  ] as const)('money due behind install date passed %s asks %s (M11-53)', (passed, todo) => {
+  ] as const)('money due behind install date passed %s asks %s', (passed, todo) => {
     expect(todoOf(project('p', { installDatePassed: passed, moneyDue: true }))).toBe(todo);
   });
 
@@ -47,7 +47,7 @@ describe('todoOf — one act a project asks, early proof first (ruling 2026-11-1
   });
 });
 
-describe('needsYouOf — to-dos by kind and oldest first, then waits by party (M08-23)', () => {
+describe('needsYouOf — to-dos by kind and oldest first, then waits by party', () => {
   const lateInstall = project('late-install', { installDatePassed: true, enteredOn: '2026-10-01' });
   const missing = project('missing', { missingProof: true, enteredOn: '2026-11-01' });
   const earlyNewer = project('early-newer', { earlyProof: true, enteredOn: '2026-11-05' });

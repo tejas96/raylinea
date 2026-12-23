@@ -17,9 +17,9 @@ export interface ProgressRow {
 }
 
 /**
- * Where setup stands (`M01-10`), on the runtime pool. Seeded at creation; a company older than
+ * Where setup stands, on the runtime pool. Seeded at creation; a company older than
  * the seed reads as fresh and gains its row on its first answer. Not a settings change, so no
- * audit entry rides here (`F2-22` names none).
+ * audit entry rides here.
  */
 @Injectable()
 export class SettingsOnboardingRepository {

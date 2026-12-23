@@ -5,7 +5,7 @@ import { DocumentPreview, PreviewFrame } from '@raylinea/ui';
 import { settledBox } from '../support/layout';
 
 /**
- * The stage while the tenant's values load (`SCR-M01-18`'s s18-j): the frame keeps its footprint
+ * The stage while the tenant's values load: the frame keeps its footprint
  * and draws the theme's sweep over the sunken ground — never the subject's white paper — as a busy
  * region named by what it loads, with no subject drawn. Reduced motion stills the sweep, and the
  * sweep ends with the wait.

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { firstDayOf, monthOf, monthShifted, monthSpan } from '../../src/format/month';
 
-describe('company months (F1-10)', () => {
+describe('company months', () => {
   it.each([
     ['2026-11', -1, '2026-10'],
     ['2026-01', -1, '2025-12'],

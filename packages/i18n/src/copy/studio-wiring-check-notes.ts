@@ -7,7 +7,7 @@ import type { WiringFigures } from './studio-wiring-figures';
 
 type T = Translator['t'];
 
-/** *Checks* (`T-M05-006`): what is only guessed, what nobody told, and what a place asks of the people who build it. */
+/** *Checks*: what is only guessed, what nobody told, and what a place asks of the people who build it. */
 const FROM = {
   station: /*i18n*/ { id: 'Weather station, {km} away' },
   far: /*i18n*/ { id: 'Our guess. The nearest weather station is {km} away' },

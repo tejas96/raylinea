@@ -5,7 +5,7 @@ import { box, designOf, p, SHED, stairOn, TERRACE } from './roof-meet-support';
 import { run, saidOf } from './roof-step-support';
 
 /**
- * Copy and Delete (`T-M05-002`, part e): each takes what stands on the roof with it, is one change
+ * Copy and Delete: each takes what stands on the roof with it, is one change
  * with Undo, and the line names the roof.
  */
 describe('Copy and Delete, from a roof’s row', () => {

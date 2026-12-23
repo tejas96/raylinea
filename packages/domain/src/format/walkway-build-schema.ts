@@ -3,7 +3,7 @@ import { STEEL_USE_DAYS } from './steel-ranges';
 import type { WalkwayBuild } from './walkway-build';
 
 /**
- * `pack.formats.steel.walkway.build` as a row stores it (`T-M05-005`): what a walkway is built of
+ * `pack.formats.steel.walkway.build` as a row stores it: what a walkway is built of
  * and how close its supports stand. A row stored before it reads the code's start, whole; one stored
  * before the grating's depth and the lifeline anchor reads those two from the start (`walkwayBuildOf`).
  */

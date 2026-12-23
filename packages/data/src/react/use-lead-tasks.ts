@@ -7,7 +7,7 @@ import { useRepositories } from './context';
 import { leadActFailureOf, useLeadDetailCache } from './lead-detail-cache';
 
 /**
- * The Tasks section's acts (`M07-05`): done and reopen in place. A task done here keeps its row,
+ * The Tasks section's acts: done and reopen in place. A task done here keeps its row,
  * marked done with its Reopen, until the lead is read again — so a mistaken tap is one tap to undo.
  */
 export interface LeadTasks {

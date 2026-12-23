@@ -21,7 +21,7 @@ import {
 } from './roof-step-state';
 
 /**
- * The roof step's length in the box (`T-M05-002`, part b): opened on an edge, stepped, asked about
+ * The roof step's length in the box: opened on an edge, stepped, asked about
  * once when far off the picture, and kept as one change — or let go when left as it opened.
  */
 

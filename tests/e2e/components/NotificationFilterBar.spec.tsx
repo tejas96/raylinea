@@ -4,7 +4,7 @@ import { settledBox } from '../support/layout';
 import { MIN_TOUCH_TARGET } from '../support/touch-target';
 import { FilterBarAsHeld } from './NotificationFilterBar.story';
 
-/** The centre's filter bar (`SCR-SHELL-03`, the owner's board change), at the web panel's 456. */
+/** The centre's filter bar (the owner's board change), at the web panel's 456. */
 const en = await createTranslator('en');
 const sales = en.t(TYPE_GROUP_NAME.sales);
 const delivery = en.t(TYPE_GROUP_NAME.delivery);

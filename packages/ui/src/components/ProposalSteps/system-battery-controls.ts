@@ -4,7 +4,7 @@ import type { ProposalStepWords } from './ProposalSteps.words.types';
 import { memberOf, present, type StepControl, savedNumber } from './step-controls';
 
 /**
- * The battery a hybrid or off-grid system carries (`M06-30`): its capacity, its cost, its
+ * The battery a hybrid or off-grid system carries: its capacity, its cost, its
  * chemistry — named in words when it is none of the listed ones — and the act that removes it.
  */
 export function batteryControls(view: SystemStepView, shared: ProposalStepWords): StepControl[] {

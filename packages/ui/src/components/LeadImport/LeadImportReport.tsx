@@ -11,7 +11,7 @@ import type { LeadImportProps } from './LeadImport.types';
 import { LeadImportRows } from './LeadImportRows';
 
 /**
- * The report (`M02-21`): the leads that landed in the one hero, with what became of the duplicates
+ * The report: the leads that landed in the one hero, with what became of the duplicates
  * and how many rows were turned away — then every one of those rows with its reason, beside the
  * columns the import read. Focus lands on its heading as it opens. What landed is never rolled back.
  */

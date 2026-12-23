@@ -20,8 +20,8 @@ interface FieldRefusalLike {
 }
 
 /**
- * A field's refusal the server names by its path (`F8-36`), said at the field in the step's own
- * words — a section's fourth brand at step 8 (`M06-27`) — or one the device held before sending: an
+ * A field's refusal the server names by its path, said at the field in the step's own
+ * words — a section's fourth brand at step 8 — or one the device held before sending: an
  * amount past the wire's whole digits. `null` for any other refusal, which the shared failure words say.
  */
 export function proposalFieldRefusalWords(t: T, failure: unknown): TranslatedText | null {

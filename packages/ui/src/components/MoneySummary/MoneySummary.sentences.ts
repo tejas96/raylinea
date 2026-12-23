@@ -1,7 +1,7 @@
 /* What the summary SAYS when it will not print a price — platform-neutral, so both halves say it
    in the same words.
 
-   SCR-M06-14: a disagreement between the BOM total and the price is a DEFECT, not a display
+   A disagreement between the BOM total and the price is a DEFECT, not a display
    difference, so the payable is withheld and the two figures are named with the distance between
    them. An unresolved line is the other reason, and it is not a zero. Either way the sentence names
    the gap rather than leaving a reader to spot it. */

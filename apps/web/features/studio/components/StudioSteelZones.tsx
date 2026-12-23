@@ -6,7 +6,7 @@ import { BufferGeometry, DoubleSide, Float32BufferAttribute, MeshBasicMaterial }
 import { sceneAt } from './scene-point';
 
 /**
- * Where a picked purlin may hold its panels (`T-M05-005`, `M10`): a green band across each panel of its
+ * Where a picked purlin may hold its panels: a green band across each panel of its
  * row, where the panel's maker lets a clamp hold it, just over the glass. The Panels step's free-path
  * green: no other part of the steel is green. And the rows an engineer draws (plan edge 214): no steel
  * stands under them, so their panels are lit whole in the offer's blue, as the card lights its rows.

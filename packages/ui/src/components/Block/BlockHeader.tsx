@@ -67,7 +67,7 @@ export function BlockHeader({
             {badge}
           </div>
         ) : null}
-        {/* M08-16: the object this block reads, and the version in force. */}
+        {/* The object this block reads, and the version in force. */}
         {meta !== undefined ? <div className="hg-block-meta">{meta}</div> : null}
       </div>
       {action !== undefined ? <div className="hg-block-action">{action}</div> : null}

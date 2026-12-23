@@ -49,7 +49,7 @@ export function MenuTrigger({ disabled, label, onToggle, open, trigger, look }: 
     <Pressable
       accessibilityLabel={label}
       /* THE MENU IS OPEN OR IT IS NOT, and the trigger says which — the web half's
-         `aria-expanded={open}`. Without it the only channel is the tinted overflow dot (F7-12). */
+         `aria-expanded={open}`. Without it the only channel is the tinted overflow dot. */
       accessibilityState={{ expanded: open }}
       disabled={disabled}
       onPress={onToggle}

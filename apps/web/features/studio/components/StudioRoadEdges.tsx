@@ -56,8 +56,8 @@ function fingerIn(event: PointerEvent<HTMLElement>): RoadScreenPoint | null {
 }
 
 /**
- * The design on the street photo (`T-M05-002`, part i; board frames 8 and 18): the panels a person
- * in the street would see (`T-M05-004`), and each roof's top edge, on the sides that face the camera, drawn in the scene's own mark with a dark edge so it
+ * The design on the street photo (part i; board frames 8 and 18): the panels a person
+ * in the street would see, and each roof's top edge, on the sides that face the camera, drawn in the scene's own mark with a dark edge so it
  * reads on a pale wall or the sky. It follows the photo on every frame the person turns or zooms
  * it, so it is placed in the page itself, never rendered again. While the house is lined up, the
  * longest edge carries two grips: a drag of one moves the whole design under the photo.

@@ -6,7 +6,7 @@ import type { useFormat } from '@raylinea/ui';
 import { StudioSiteChips } from './StudioSiteChips';
 
 /**
- * The bar's message on the site's data (`T-M05-002`, part g, board group 6), as the bar draws
+ * The bar's message on the site's data (part g, board group 6), as the bar draws
  * any message: its tone, line, chips or act. A reader who may only view gets the words.
  */
 export function siteBarMessage(

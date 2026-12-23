@@ -17,18 +17,18 @@ const RECENT_OFFERED = 5;
 export interface StartAsk {
   readonly leadId: string;
   readonly quickMode: boolean;
-  /** *Same as {customer}* and *Copy for another lead* (`M06-48`); `null` starts empty. */
+  /** *Same as {customer}* and *Copy for another lead*; `null` starts empty. */
   readonly copyOf: string | null;
 }
 
-/** The draft a start opened: just made, or the lead's open one found again (`T-M06-001`). */
+/** The draft a start opened: just made, or the lead's open one found again. */
 export interface StartedDraft {
   readonly proposal: ProposalDetail;
   readonly resumed: boolean;
 }
 
 /**
- * The entry sheet's data (`SCR-M06-01`, `M06-05`, `M06-48`): the reader's own recent proposals to
+ * The entry sheet's data: the reader's own recent proposals to
  * start *Same as*, read only while the sheet is open, and the start itself — one key per ask, so a
  * second tap after a dropped answer opens the draft the first made. A lead holds one open draft:
  * starting on it again resumes that one.

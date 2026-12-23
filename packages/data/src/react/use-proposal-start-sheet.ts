@@ -7,7 +7,7 @@ import { type DesignActFailure, designActFailureOf, useCreateDesign } from './us
 import { useProposalStart } from './use-proposal-start';
 import { useSession } from './use-session';
 
-/** The ways a proposal starts on a lead (`M06-19`, `T-M05-001b`): four steps, all eleven, or a 3D design. */
+/** The ways a proposal starts on a lead: four steps, all eleven, or a 3D design. */
 export type LeadStartMode = ProposalStartMode;
 
 /** Where a start leads: the builder on the draft, or the Site details of the design just made. */
@@ -16,7 +16,7 @@ export interface ProposalStartMoves {
   toSiteDetails(designId: string): void;
 }
 
-/** The start sheet (`T-M06-001`): Quick, Full or With 3D design, or the same as a recent proposal. */
+/** The start sheet: Quick, Full or With 3D design, or the same as a recent proposal. */
 export interface ProposalStartSheetState {
   readonly open: boolean;
   readonly mode: LeadStartMode;
@@ -42,10 +42,10 @@ export interface ProposalStartSheetHandle {
 }
 
 /**
- * The one start sheet every way in opens (`T-M06-001`): on the lead and after *New proposal*'s
+ * The one start sheet every way in opens: on the lead and after *New proposal*'s
  * capture alike. Quick is picked first on a home lead and Full on any other, read from the lead the
  * server holds — never from a form that has already reset — and one tap changes it. *With 3D
- * design* makes the lead's next design and opens its Site details (`T-M05-001b`).
+ * design* makes the lead's next design and opens its Site details.
  */
 export function useProposalStartSheet(
   leadId: string | null,

@@ -9,7 +9,7 @@ import {
 } from '../../src/customer-link/rights';
 import { LINK_CEILINGS, LINK_SCOPES } from '../../src/customer-link/vocabulary';
 
-describe('linkPhaseOf — read from the deal, never stored (F5-19)', () => {
+describe('linkPhaseOf — read from the deal, never stored', () => {
   it.each([
     [null, 'proposal'],
     ['won', 'progress'],
@@ -22,7 +22,7 @@ describe('linkPhaseOf — read from the deal, never stored (F5-19)', () => {
   });
 });
 
-describe('effectiveRights — the token’s scopes ∩ the phase (F5-21)', () => {
+describe('effectiveRights — the token’s scopes ∩ the phase', () => {
   it.each([
     ['proposal', ['view_proposal', 'respond']],
     ['progress', ['view_progress']],
@@ -59,7 +59,7 @@ function facts(over: Partial<LinkFacts> = {}): LinkFacts {
   };
 }
 
-describe('linkServing — it serves, or it fails honestly (F5-25, F5-76, F5-78)', () => {
+describe('linkServing — it serves, or it fails honestly', () => {
   it('a shared proposal serves the proposal, with both rights', () => {
     expect(linkServing(facts())).toEqual({
       kind: 'serves',
@@ -141,7 +141,7 @@ describe('linkServing — it serves, or it fails honestly (F5-25, F5-76, F5-78)'
   });
 });
 
-describe('mayRespond — five respond acts in the hour, and only in the proposal phase (F5-78)', () => {
+describe('mayRespond — five respond acts in the hour, and only in the proposal phase', () => {
   it.each([
     [['view_proposal', 'respond'], 0, true],
     [['view_proposal', 'respond'], 4, true],

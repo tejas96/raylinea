@@ -16,7 +16,7 @@ function isNoStoredLogo(refusal: unknown): boolean {
 /**
  * A logo is this company's own confirmed image or it is refused at its field: a pointer taken on
  * trust would let one company name another's file. Both doors that write the logo — the business
- * profile and branding (`D237`) — ask here. The file service refuses with a 404 (no such file of
+ * profile and branding — ask here. The file service refuses with a 404 (no such file of
  * this company and kind) or a 409 (declared, never stored) — statuses neither route declares — so
  * those two become the shared 400, and anything else is thrown on as it is.
  */
@@ -33,7 +33,7 @@ export async function refuseUnlessOwnLogo(
 }
 
 /**
- * The company's own cover photo (`T-M01-030`): stored through the same door as its logo — the
+ * The company's own cover photo: stored through the same door as its logo — the
  * company's own confirmed image, or refused at its field.
  */
 export async function refuseUnlessOwnCoverPhoto(

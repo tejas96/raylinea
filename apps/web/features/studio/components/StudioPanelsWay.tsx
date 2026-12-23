@@ -28,7 +28,7 @@ function saidOf(
 const GLYPH = { asks: 'person-standing', good: 'check', warns: 'alert-triangle' } as const;
 
 /**
- * Show where people come up (`T-M05-004`, R13): the card steps aside, one tap on the roof sets the
+ * Show where people come up: the card steps aside, one tap on the roof sets the
  * place, another moves it, and Done ends it.
  */
 export function StudioPanelsWayUp({
@@ -114,7 +114,7 @@ function wayLine(way: WayView, words: StudioCanvasWords['panel'], phone: boolean
 }
 
 /**
- * Can a person reach it? (`T-M05-004`, S5, C12): the floor a person gets to lies green on the roof. Where
+ * Can a person reach it?: the floor a person gets to lies green on the roof. Where
  * rows stand too close, the panels nobody reaches are marked, by another colour those that one act takes out
  * to open the way.
  */

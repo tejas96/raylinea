@@ -17,9 +17,9 @@ interface NativeBottomNavProps extends BottomNavProps {
 }
 
 /**
- * The phone shell's footer (`F7-22`): one white pill that floats, so it separates by its shadow
- * and its lit hairline edge, never a dividing line (`F7-15`). Floating, it sits at the design system's inset and gap from the
- * bottom of the frame it floats in. The device's bottom inset is the app's (`F7-50`): its frame
+ * The phone shell's footer: one white pill that floats, so it separates by its shadow
+ * and its lit hairline edge, never a dividing line. Floating, it sits at the design system's inset and gap from the
+ * bottom of the frame it floats in. The device's bottom inset is the app's: its frame
  * ends there, so `safeBottom` is met by the caller on the phone and not read here.
  *
  * Slots sit space-between at a fixed width, so More stays at the right end whatever the count and
@@ -103,7 +103,7 @@ const styles = StyleSheet.create({
     height: theme.layout['bottomnav-pill-h'],
     paddingHorizontal: theme.spacing['sp-2'],
     borderRadius: theme.radius['r-pill'],
-    // biome-ignore lint/plugin/raw-white: float — a menu, a list, a calendar, a toast, a bubble: white with its shadow (F7-15)
+    // biome-ignore lint/plugin/raw-white: float — a menu, a list, a calendar, a toast, a bubble: white with its shadow
     backgroundColor: colors.surface,
     /* The glass pill's lit edge: the phone draws no blur, so the edge and the deep ocean shadow
        carry the float (redesign direction A). */

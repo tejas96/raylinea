@@ -23,7 +23,7 @@ import {
 } from './support';
 
 /**
- * The design record on the wire (`T-M05-001a`): who may make and change one, that it is visible
+ * The design record on the wire: who may make and change one, that it is visible
  * exactly where its lead is, that the server numbers a lead's designs, that a retry makes no
  * second one, and that one design of a lead at most is recommended.
  */

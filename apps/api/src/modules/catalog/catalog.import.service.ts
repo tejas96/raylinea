@@ -44,10 +44,10 @@ import { importJobOf, PRICE_LIST } from './internal/import-job';
 import { admitWrite } from './internal/write-checks';
 
 /**
- * The spreadsheet import (`M01-41`): a stored price list becomes a job, handed to the
+ * The spreadsheet import: a stored price list becomes a job, handed to the
  * `catalogImport` workflow in the same transaction, and read by its step in the background. Every
  * route is the manage grant held outright — an import writes prices, so Finance is refused even a
- * read of one (`T-M01-030c` decision 9).
+ * read of one.
  */
 @Injectable()
 export class CatalogImportService {
@@ -132,7 +132,7 @@ export class CatalogImportService {
   }
 
   /**
-   * Confirms step 2's mapping and hands the matching pass to the workflow (`T-M01-030d`). A mapping
+   * Confirms step 2's mapping and hands the matching pass to the workflow. A mapping
    * sent while a pass runs supersedes it; the same mapping sent again answers the job as it stands.
    */
   async map(

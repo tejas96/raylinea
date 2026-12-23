@@ -82,7 +82,7 @@ test('a new owner lands on their home inside the shell, with one mark on the ver
   await page.reload();
   // The home teaches only once the company and the passed marks are read, so the mark's absence
   // is checked against the server's count, never against a page still loading. A new company has
-  // nothing waiting, so the owner dashboard's hero says so calmly (M13-12).
+  // nothing waiting, so the owner dashboard's hero says so calmly.
   await expect(page.getByText(dashboard.allClearTitle)).toBeVisible();
   await expect(page.getByText(verbMark?.body ?? '')).toBeHidden();
 });
@@ -153,7 +153,7 @@ test('the bell opens the notification centre beside the home, and Escape hands f
   await expect(bellButton).toBeFocused();
 
   if (besideThePage(page)) {
-    // No backdrop and no lock (F4-27): the home's own verb still answers with the centre open.
+    // No backdrop and no lock: the home's own verb still answers with the centre open.
     await bellButton.click();
     await expect(centre).toBeVisible();
     await page.getByRole('button', { name: addLead }).click();
@@ -202,8 +202,8 @@ test('the centre says when it could not be read, and Try again recovers it', asy
   const tryAgain = centre.getByRole('button', { name: en.t(NOTIFICATION_CENTRE.tryAgain) });
   const empty = centre.getByText(en.t(NOTIFICATION_CENTRE.emptyTitle));
 
-  // A request that never reaches the server (F8-36), then a server error — each on a fresh load,
-  // since a list already read stays on screen rather than giving way to an error (F4-27).
+  // A request that never reaches the server, then a server error — each on a fresh load,
+  // since a list already read stays on screen rather than giving way to an error.
   await page.route(theList, (route) => route.abort());
   await page.getByRole('button', { name: bell, exact: true }).click();
   await expect(failed).toBeVisible();

@@ -34,12 +34,12 @@ import {
 import { versionOnLink } from '../../common/db/proposal-on-link.repository';
 
 /*
- * What the deal's later steps read of its proposals (`M07-62`, `M13-03`), each on the CALLER's
+ * What the deal's later steps read of its proposals, each on the CALLER's
  * transaction: the basis Mark won opens on, and what the open proposals are worth. Nothing here
  * weights or sums a figure — domain's `pipelineForecast` does.
  */
 
-/** The version Mark won takes its value and its payment plan from (`M07-62`). */
+/** The version Mark won takes its value and its payment plan from. */
 export interface AcceptedVersion {
   readonly proposalId: string;
   readonly versionId: string;
@@ -56,9 +56,9 @@ export interface WonBasisOfLead {
 }
 
 /**
- * The basis Mark won opens on, read from the lead itself (`T-M06-025`): the lead's live proposal,
+ * The basis Mark won opens on, read from the lead itself: the lead's live proposal,
  * and the newest version of it the customer accepted. Only an acceptance of the latest shared
- * version pre-fills the win; the server refuses a value or a version that disagrees (`F4-04`).
+ * version pre-fills the win; the server refuses a value or a version that disagrees.
  */
 export async function wonBasisOfLead(
   tx: DbTransaction,
@@ -123,7 +123,7 @@ export function dealWon(tx: DbTransaction): SQL {
  * Which proposals the forecast and the stage values count — the one predicate both read: each
  * lead's live proposal that is shared or accepted, at its latest SHARED version, on a lead not yet
  * won. A snoozed or dormant lead's proposal counts: it is still open on the customer's link and can
- * still be accepted (`T-M13-007`: "each open proposal"). `leads` narrows it to a reader's leads.
+ * still be accepted ("each open proposal"). `leads` narrows it to a reader's leads.
  */
 function openProposalsWhere(tx: DbTransaction, tenantId: string, leads: SQL | undefined) {
   return and(
@@ -143,7 +143,7 @@ const onSharedVersion = and(
 const summedPayable = sql<string>`coalesce(sum(${proposalVersion.payableMinor}), 0)`;
 
 /**
- * The open proposals the forecast weighs (`M13-03`, `T-M13-007`), grouped by where they stand and
+ * The open proposals the forecast weighs, grouped by where they stand and
  * summed in the database; domain's `pipelineForecast` alone weighs them.
  */
 export async function openProposalValues(
@@ -182,7 +182,7 @@ export interface OpenProposalStageValue {
 }
 
 /**
- * What each funnel stage's open proposals are worth (`M13-14`): the same proposals the forecast
+ * What each funnel stage's open proposals are worth: the same proposals the forecast
  * weighs, by their lead's stage, summed in the database.
  */
 export async function openProposalStageValues(
@@ -200,7 +200,7 @@ export async function openProposalStageValues(
   return rows.map((row) => ({ stage: row.stage, count: row.n, payableMinor: Number(row.payable) }));
 }
 
-/** A shared proposal its customer has not opened — what the owner's "what needs you" lists (`M13-15`). */
+/** A shared proposal its customer has not opened — what the owner's "what needs you" lists. */
 export interface UnopenedProposal {
   readonly proposalId: string;
   readonly leadId: string;

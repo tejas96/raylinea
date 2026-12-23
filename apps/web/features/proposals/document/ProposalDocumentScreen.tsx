@@ -18,7 +18,7 @@ import { useProposalPages } from '../shared/use-proposal-pages';
 import '../shared/proposals.css';
 
 /**
- * A proposal's document on the web (`SCR-M06-17`, `T-M06-015`): the rep reads exactly what the
+ * A proposal's document on the web: the rep reads exactly what the
  * customer will — the same pages the link and the PDF draw — before it goes out, and shares or
  * downloads it from here. What is read is `useProposalReaderScreen`'s, the phone's too; the web's
  * own parts are the page's width and the PDF's tab.

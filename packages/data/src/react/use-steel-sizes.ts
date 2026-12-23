@@ -47,7 +47,7 @@ function pickedOf(all: readonly SteelSizeMark[], part: SteelPartView | null) {
 }
 
 /**
- * The sizes on the design's own steel (`T-M05-005`): with *Sizes* on, every size of every row; with
+ * The sizes on the design's own steel: with *Sizes* on, every size of every row; with
  * it off, only the picked part's own, or the spacing and ends of the row whose numbers stand open.
  * `null` with none of these, or while the steel is not made.
  */

@@ -4,7 +4,7 @@ import { Button } from '@raylinea/ui';
 import { type ReactNode, type RefObject, useRef } from 'react';
 
 /**
- * One field of a company frame's form (`T-M05-005`, `E21`, `E37`). On a phone the field typed in
+ * One field of a company frame's form. On a phone the field typed in
  * stands alone over the keyboard, with *Next*.
  */
 

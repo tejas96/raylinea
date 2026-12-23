@@ -28,7 +28,7 @@ import { phasesOrGuess, supplyRefuses } from './wiring-supply';
 import type { WiringAskOf, WiringCounted, WiringOffered, WiringOn } from './wiring-wants';
 
 /**
- * The answers that lay a wiring (`T-M05-006`): the offer of a catalog, the roof shared over a number of
+ * The answers that lay a wiring: the offer of a catalog, the roof shared over a number of
  * inverters, and what each model of the catalog would carry.
  */
 

@@ -11,7 +11,7 @@ import {
 } from '../../src/studio/own-picture-read';
 
 /**
- * Your picture's reading, the part both platforms share (`T-M05-002d`): which reader a file takes,
+ * Your picture's reading, the part both platforms share: which reader a file takes,
  * where a picture first lies, what a DXF holds, and which PDF page is laid. A platform's reader only
  * draws the pixels these decide.
  */

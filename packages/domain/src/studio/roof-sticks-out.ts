@@ -4,7 +4,7 @@ import { belongsTo, standsOn } from './roof-kind';
 import { cornerAfter, distanceToSegment, pointInside, roofsOverlap } from './roof-shape';
 
 /**
- * A roof past the edge of the roof it stands on (`T-M05-002`, part e): after a person drags it half
+ * A roof past the edge of the roof it stands on: after a person drags it half
  * out, or makes the roof under it smaller. Nothing jumps back and nothing is refused: what sticks
  * out is marked to check. A roof dragged clear of its roof is its own roof again.
  */

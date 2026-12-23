@@ -56,8 +56,8 @@ import { MainTabs } from './tabs';
  * group would declare a shared screen twice, and duplicate route names are a hard throw.
  *
  * Every door the shell opens exists, so no control is dead: each module's screen replaces its
- * placeholder when it lands (`T-SHELL-001`'s Used by). A door's link is domain's address for it, the
- * one the web serves (`M01-61`).
+ * placeholder when it lands. A door's link is domain's address for it, the
+ * one the web serves.
  */
 /**
  * A proposal's screens are one per proposal: a link to another proposal while one is open pushes its
@@ -77,21 +77,21 @@ export const appScreens = {
    * page below opens over them.
    */
   Main: { screen: MainTabs, if: useShowsShell },
-  /** The step after a join that named the account from the invite (`SCR-M01-09`); the landing opens it. */
+  /** The step after a join that named the account from the invite; the landing opens it. */
   [firstRunRoute]: { screen: FirstRunProfileScreen, if: useHasHome },
-  /** The role card at first run (`SCR-M01-10`); First-Run Profile or the landing opens it. */
+  /** The role card at first run; First-Run Profile or the landing opens it. */
   [roleExplainerRoute]: { screen: RoleExplainerScreen, if: useHasHome },
-  /** A verified number with no company yet lands on the company step (`SCR-M01-01` decision 1, `M01-10`). */
+  /** A verified number with no company yet lands on the company step. */
   CompanySetup: { screen: CompanySignupScreen, if: useHasNoTenant },
-  /** An owner whose company still owes its first setup step lands here before the shell (`SCR-M01-03`, `F3-03`). */
+  /** An owner whose company still owes its first setup step lands here before the shell. */
   SetupLanguage: { screen: SetupLanguageScreen, if: useOwesLanguageStep },
-  /** Then the step that asks what the company sells (`SCR-M01-04`, `M01-23`). */
+  /** Then the step that asks what the company sells. */
   SetupWhatYouSell: { screen: SetupWhatYouSellScreen, if: useOwesWhatYouSellStep },
-  /** Then the company profile, skippable: its act is live with nothing filled in (`SCR-M01-05`, `M01-24`). */
+  /** Then the company profile, skippable: its act is live with nothing filled in. */
   SetupCompanyProfile: { screen: CompanyProfileScreen, if: useOwesCompanyProfileStep },
-  /** Then the first invite, skippable (`SCR-M01-07`, `M01-12`). */
+  /** Then the first invite, skippable. */
   SetupInviteTeam: { screen: SetupInviteTeamScreen, if: useOwesInviteTeamStep },
-  /** Then the corridor's end: two doors, and the first taken closes setup (`SCR-M01-06`, `M01-26`). */
+  /** Then the corridor's end: two doors, and the first taken closes setup. */
   SetupReady: { screen: SetupReadyScreen, if: useOwesReadyStep },
   /*
    * Every action door whose module has not landed, drawn by `PlaceholderScreen` at domain's address
@@ -103,15 +103,15 @@ export const appScreens = {
     if: useHasHome,
     linking: DOOR_SEGMENT[door],
   })),
-  /** The morning triage (`SCR-M02-02`): the Leads screen opens it, as the web's `/leads/inbox`. */
+  /** The morning triage: the Leads screen opens it, as the web's `/leads/inbox`. */
   LeadInbox: { screen: LeadInboxScreen, if: useHasHome, linking: `${DOOR_SEGMENT.leads}/inbox` },
   /**
-   * The Lead Import Wizard (`SCR-M02-05`), as the web's `/leads/import`: the inbox's and the list's
+   * The Lead Import Wizard, as the web's `/leads/import`: the inbox's and the list's
    * Import open it, and an import's notice opens `?job=<id>` where it stands.
    */
   LeadImport: { screen: LeadImportScreen, if: useHasHome, linking: `${DOOR_SEGMENT.leads}/import` },
   /**
-   * One lead (`SCR-M02-04`) at `leads/<id>`, the address a list, a search result and a lead notice
+   * One lead at `leads/<id>`, the address a list, a search result and a lead notice
    * open (`subjectAddressOf`). The inbox's fixed segment above wins over the id.
    */
   LeadDetail: {
@@ -120,7 +120,7 @@ export const appScreens = {
     linking: `${DOOR_SEGMENT.leads}/:leadId`,
   },
   /**
-   * One design's own page (`SCR-M05-02`) at `designs/<id>`, where the studio opens: a lead's
+   * One design's own page at `designs/<id>`, where the studio opens: a lead's
    * Designs section and Site details open it. A drag on the studio is the map's — a pan, a turn,
    * a slider — so the iPhone's swipe-back starts at the screen's edge alone: from iOS 26 it is
    * taken anywhere on the page unless a screen says otherwise.
@@ -131,14 +131,14 @@ export const appScreens = {
     linking: 'designs/:designId',
     options: { fullScreenGestureEnabled: false },
   },
-  /** The Site details a design starts with (`SCR-M05-01`) at `designs/<id>/site`, as the web's. */
+  /** The Site details a design starts with at `designs/<id>/site`, as the web's. */
   SiteDetails: {
     screen: SiteDetailsScreen,
     if: useHasHome,
     linking: 'designs/:designId/site',
   },
   /**
-   * One project (`SCR-M08-02`) at `projects/<id>`, the address the board, a project notice and
+   * One project at `projects/<id>`, the address the board, a project notice and
    * *Mark won* open (`subjectAddressOf`); its checklist and its handover sit under it.
    */
   ProjectDetail: {
@@ -161,14 +161,14 @@ export const appScreens = {
     if: useHasHome,
     linking: `${DOOR_SEGMENT.projects}/:projectId/handover`,
   },
-  /** A project's payments (`SCR-M11-02`); `?collect=<part>` opens that part's collect sheet. */
+  /** A project's payments; `?collect=<part>` opens that part's collect sheet. */
   ProjectPayments: {
     screen: ProjectPaymentsScreen,
     if: useHasHome,
     linking: `${DOOR_SEGMENT.projects}/:projectId/payments`,
   },
   /**
-   * One proposal after it is built (`SCR-M06-18`) at `proposals/<id>`, the address the list, a
+   * One proposal after it is built at `proposals/<id>`, the address the list, a
    * lead, a search result and a proposal notice open; `?share=1` opens its share sheet on arrival.
    * Its document, its versions and its links sit under it, as on the web.
    */
@@ -179,7 +179,7 @@ export const appScreens = {
     getId: proposalScreenId,
   },
   /**
-   * The builder (`SCR-M06-02`) at `proposals/<id>/build`, as the web's: a focus screen with no
+   * The builder at `proposals/<id>/build`, as the web's: a focus screen with no
    * shell. `?step=<key>` names a step. The proposal screens open it by this address
    * (`proposalBuildAddress`, `screens/shared/use-proposal-moves.ts`).
    */
@@ -189,7 +189,7 @@ export const appScreens = {
     linking: `${DOOR_SEGMENT.proposals}/:proposalId/build`,
     getId: proposalScreenId,
   },
-  /** A proposal's document (`SCR-M06-17`); `?v=<n>` names a version, else the newest is read. */
+  /** A proposal's document; `?v=<n>` names a version, else the newest is read. */
   ProposalDocument: {
     screen: ProposalDocumentScreen,
     if: useHasHome,
@@ -209,24 +209,24 @@ export const appScreens = {
     getId: proposalScreenId,
   },
   /**
-   * Customer Merge (`SCR-M02-06`) at `customers/merge?survivorId=…&loserId=…`, as the web's
+   * Customer Merge at `customers/merge?survivorId=…&loserId=…`, as the web's
    * `/customers/merge`: Lead Detail's More menu opens it with this lead's customer.
    */
   CustomerMerge: { screen: CustomerMergeScreen, if: useHasHome, linking: 'customers/merge' },
-  /** A settings row (`SCR-SHELL-01`, *More: the settings list*); a row's screen replaces its placeholder when it lands. */
+  /** A settings row (*More: the settings list*); a row's screen replaces its placeholder when it lands. */
   SettingsRow: {
     screen: SettingsRowScreen,
     if: useHasHome,
     linking: `${DOOR_SEGMENT.more}/:segment`,
   },
-  /** The plans billing's `Change plan` opens (`SCR-M12-03`): the *coming later* page until it lands. */
+  /** The plans billing's `Change plan` opens: the *coming later* page until it lands. */
   BillingPlans: {
     screen: BillingPlansScreen,
     if: useHasHome,
     linking: `${DOOR_SEGMENT.more}/billing/plans`,
   },
   /**
-   * Quick add (`SCR-M02-01`): the pill's add action opens it as a sheet over the leads page; the page
+   * Quick add: the pill's add action opens it as a sheet over the leads page; the page
    * fades in under the sheet's own rise, so the move reads as one sheet, not a page and a sheet.
    */
   [doorRoute.add_lead]: {
@@ -235,7 +235,7 @@ export const appScreens = {
     linking: DOOR_SEGMENT.add_lead,
     options: { animation: 'fade' as const },
   },
-  /** Global Search (`SCR-SHELL-02`): the top bar's search rises as a full-height sheet over the page. */
+  /** Global Search: the top bar's search rises as a full-height sheet over the page. */
   [doorRoute.search]: {
     screen: SearchScreen,
     if: useHasHome,

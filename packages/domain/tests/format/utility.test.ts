@@ -4,7 +4,7 @@ import { operatorsForRegion, typicalWait } from '../../src/format/utility';
 
 const IN = IN_FORMATS.utilities;
 
-describe('the IN utility directory (F1-53, MS1-03)', () => {
+describe('the IN utility directory', () => {
   it('carries the 37 states and union territories a site record selects from', () => {
     expect(IN.regions).toHaveLength(37);
   });
@@ -23,7 +23,7 @@ describe('the IN utility directory (F1-53, MS1-03)', () => {
     expect(operatorsForRegion(IN, 'Lakshadweep')).toEqual([]);
   });
 
-  it('returns empty for a region this market does not have at all (F1-09)', () => {
+  it('returns empty for a region this market does not have at all', () => {
     expect(operatorsForRegion(IN, 'Bavaria')).toEqual([]);
   });
 
@@ -34,8 +34,8 @@ describe('the IN utility directory (F1-53, MS1-03)', () => {
   });
 });
 
-describe('wait attribution — the honest framing a customer link renders (F1-53)', () => {
-  it('gives net-metering approval the three-to-six-week range F1-53 states', () => {
+describe('wait attribution — the honest framing a customer link renders', () => {
+  it('gives net-metering approval the three-to-six-week range the rule states', () => {
     expect(typicalWait(IN, 'net_metering_approval')?.typicalWeeks).toEqual({ from: 3, to: 6 });
   });
 

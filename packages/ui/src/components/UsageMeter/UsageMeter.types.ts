@@ -3,7 +3,7 @@ import type { ShellGlyphName } from '../AppShell/AppShell.types';
 import type { ProvenanceStanding, ProvenanceTierSpec } from '../Provenance/Provenance.types';
 import type { SurfaceState } from '../UnavailableNote/UnavailableNote.types';
 
-/** The billing situations `SCR-M12-04` sits inside, plus the ordinary case. */
+/** The billing situations the Usage screen sits inside, plus the ordinary case. */
 export type UsageBillingState =
   | 'ok'
   | 'overage-accruing'
@@ -18,7 +18,7 @@ export type UsageBillingState =
  * what they mean everywhere else; `ready` is accepted as a synonym of this component's own `ok`, so
  * a screen threading one `state` through several surfaces needs no translation. **`empty` is
  * deliberately not in the union**: zero consumption is a real, resolved figure with a real
- * denominator, not an absence, and a meter that read "empty" would be hiding a number `BM-27`
+ * denominator, not an absence, and a meter that read "empty" would be hiding a number the rule
  * requires it to show.
  *
  * The non-reporting states are mutually exclusive with the billing ones and are **checked in that
@@ -74,15 +74,15 @@ export interface UsageMeterProps {
   /** The meter's own words — `usageMeterWords(t)`. */
   words: UsageMeterWords;
   /**
-   * Consumption so far. May exceed `limit`: overage accrues visibly (`M12-35`).
+   * Consumption so far. May exceed `limit`: overage accrues visibly.
    *
    * **A non-finite or missing value renders as unresolved**, whatever the caller passed — the
    * label, a shimmer in the figure's footprint and the period, and no numeral. There is no default
-   * of 0, because a zero presented as a rollup is the failure `SCR-M12-04` names.
+   * of 0, because a zero presented as a rollup is the failure this prevents.
    */
   value?: number;
   /**
-   * The bundle's allowance — the denominator (`BM-27`). **Defaults to `null`, not 0.** A meter with
+   * The bundle's allowance — the denominator. **Defaults to `null`, not 0.** A meter with
    * no positive limit is **unmetered**, not zero-capped: it renders the count alone, with no
    * " of ", **no track**, and one line saying there is no bundle to measure against. Overage, the
    * threshold tick and the percentage all derive from a rate, so none is drawn without one.
@@ -90,35 +90,34 @@ export interface UsageMeterProps {
   limit?: number | null;
   /** What is counted — *sends*, *seats*. */
   unit?: TranslatedText;
-  /** The billing period these numbers belong to — "1–31 Aug 2026". BM-27 requires it. */
+  /** The billing period these numbers belong to — "1–31 Aug 2026". The rule requires it. */
   period?: string;
   /**
-   * Provenance tier for the number (N7 / F8-01) — rendered as a visible word beside the period.
-   * One of the four (`F8-03`). M12-34 forbids the word "measured" on the usage screen, and this
-   * component has no slot yet for that screen's own word (`docs/tasks/UI.md`).
+   * Provenance tier for the number — rendered as a visible word beside the period.
+   * One of the four. The rule forbids the word "measured" on the usage screen, and this
+   * component has no slot yet for that screen's own word.
    */
   provenance?: ProvenanceTierSpec;
   /** How far the figure can be relied on as final. See `Provenance`. */
   standing?: ProvenanceStanding;
-  /** The bundle this consumption is shown against — "Growth bundle" (BM-27). */
+  /** The bundle this consumption is shown against — "Growth bundle". */
   bundleName?: TranslatedText;
   /** Default `"ok"` (`"ready"` is accepted as its synonym). See `UsageState` for the precedence. */
   state?: UsageState;
-  /** Warning threshold, drawn as a tick on the track. Default 80 (BM-34). */
+  /** Warning threshold, drawn as a tick on the track. Default 80. */
   thresholdPercent?: number;
-  /** Days left in the 7-day grace window. Used by `cap-reached-grace` (M12-30). */
+  /** Days left in the 7-day grace window. Used by `cap-reached-grace`. */
   graceDaysLeft?: number;
   note?: TranslatedText;
   /**
    * Whether the meter says its own status sentence — *82% of the bundle used.* Default `true`. A
-   * screen that already says it elsewhere turns it off, so no meter says it twice (`SCR-M12-04`,
-   * `Needs you`).
+   * screen that already says it elsewhere turns it off, so no meter says it twice (`Needs you`).
    */
   statusLine?: boolean;
   /**
    * Whether the meter falls back to its default sentences — `words.noLimit` for a count with no
    * allowance, `words.loading` while unresolved — when the caller passes none. Default `true`;
-   * `false` draws no sentence at all where the screen has none to say (`SCR-M12-04` decision 16).
+   * `false` draws no sentence at all where the screen has none to say.
    */
   defaultNotes?: boolean;
   /** Replaces `words.noLimit`. Say the commercial rule if you know it — "Billed per send". */

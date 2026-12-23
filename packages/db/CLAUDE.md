@@ -1,14 +1,12 @@
 # @raylinea/db — append-only, tenant-scoped, fail-closed
 
 > Migration numbers go in LANDING order: a branch whose merge of `origin/main` brings a migration
-> renumbers its own after it, fixes the docs that name it, and rebuilds `raylinea_test`
+> renumbers its own after it, fixes every pointer that names it, and rebuilds `raylinea_test`
 > (`infra/README.md`).
 
 ## What lives here / what must never live here
 
-- This package holds the schema: the migrations and `src/schema/` are the record; a task's Data
-  model block is reference. `docs/engineering/forward-compat.md` lists what your first migration
-  must already satisfy.
+- This package holds the schema: the migrations and `src/schema/` are the record.
 - The `./uuid` subpath is backend-only; `node:crypto` cannot resolve in a browser or Metro bundle.
 
 ## Where files go

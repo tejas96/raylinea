@@ -21,7 +21,7 @@ import type { LeadReader } from './internal/reader';
 const notFound = () => new NotFoundException('No such customer, contact or label.');
 
 /**
- * A customer's contacts and the company's role labels (`M02-34`). A number already held by a
+ * A customer's contacts and the company's role labels. A number already held by a
  * customer or a contact is refused with that record's facts, pointing to Merge.
  */
 @Injectable()

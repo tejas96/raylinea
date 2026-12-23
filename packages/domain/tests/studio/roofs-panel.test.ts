@@ -8,7 +8,7 @@ import {
 } from '../../src/studio/roofs-panel';
 import { designOf, FACTS, SHED, TERRACE } from './roof-meet-support';
 
-/** Roofs and the material picker (`T-M05-002`, part e): one of them is open at a time. */
+/** Roofs and the material picker: one of them is open at a time. */
 const opened = (...events: RoofsPanelEvent[]) =>
   events.reduce<RoofsPanel>(roofsPanelAfter, ROOFS_PANEL_START);
 

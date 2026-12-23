@@ -63,7 +63,7 @@ function FormOf(props: MoneySheetProps & { readonly form: MoneySheetForm }) {
   }
 }
 
-/** Why a payment is taken back or a part waived — the record explains itself (`M11-46`, `M11-49`). */
+/** Why a payment is taken back or a part waived — the record explains itself. */
 function ReasonForm(props: ReasonProps) {
   const reason = useReasonForm(props);
   return (

@@ -23,7 +23,7 @@ import type { SteelTapView } from './steel-taps-view';
 import type { MakerTyped } from './use-steel-makers';
 
 /**
- * What the Structure step's card shows for every roof, and the sheets its questions open (`T-M05-005`):
+ * What the Structure step's card shows for every roof, and the sheets its questions open:
  * each kind of roof a line with its own frames, the question that comes first, the floor, the legs that
  * met a thing, and the four more frames' own sheets. The card's own shapes live in
  * `steel-card-view.ts`; the roofs' screens re-export them.

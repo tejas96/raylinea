@@ -8,9 +8,9 @@ export interface UsageCycle {
 }
 
 /**
- * This cycle (`M12-30`: counts reset on the company's own billing anchor): the trial's days on a
+ * This cycle (counts reset on the company's own billing anchor): the trial's days on a
  * row that never paid; else the current paid period, cut to its calendar month on a yearly cycle,
- * since the book's bundles are per month (`BM-41`). The billing home, the usage screen and its
+ * since the book's bundles are per month. The billing home, the usage screen and its
  * events all read this one window, so no two figures cover different days.
  */
 export async function usageCycleOf(

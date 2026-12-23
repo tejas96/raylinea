@@ -35,14 +35,14 @@ const iso = (moment: Date | number) => new Date(moment).toISOString();
 /** Ledger seconds in one billed voice minute — the unit `billedQuantityOf` turns the total by. */
 const SECONDS_PER_MINUTE = 60;
 
-/** The steps a person who is not the Owner may see, by name only (`M12-56`). */
+/** The steps a person who is not the Owner may see, by name only. */
 const SIGNALLED: ReadonlySet<string> = new Set(CAP_HELD_STEPS);
 
 /**
- * The usage screen (`SCR-M12-04`): this cycle's rollups against the company's limits, read by the
- * same queries the gates and the invoice read (`M12-34`) — `billedRollupOf`, the storage gauge and
+ * The usage screen: this cycle's rollups against the company's limits, read by the
+ * same queries the gates and the invoice read — `billedRollupOf`, the storage gauge and
  * `EntitlementService.limitsOf` — and extra charges worked out by `overageAddOns`, the function
- * the overage sweep bills by (`M12-35`), so the screen and the next invoice cannot differ.
+ * the overage sweep bills by, so the screen and the next invoice cannot differ.
  */
 /** This cycle's proposal limit and the window it counts in. */
 export interface ProposalAllowance {
@@ -101,7 +101,7 @@ export class BillingUsageService {
   }
 
   /**
-   * What the proposal gate reads (`M06-26`, `T-M06-028`): this cycle's limit — `null` where the
+   * What the proposal gate reads: this cycle's limit — `null` where the
    * plan sets none a count can reach — the day the count began and the day it starts again.
    */
   async proposalAllowance(tenantId: string, now: number): Promise<ProposalAllowance> {
@@ -117,7 +117,7 @@ export class BillingUsageService {
 
   /**
    * Voice minutes this cycle: the billed minutes, the book's rate, what they owe so far — `null`
-   * on a trial, which pays nothing (`M12-52`) — and where they stand: a trial's cap climbs the cap
+   * on a trial, which pays nothing — and where they stand: a trial's cap climbs the cap
    * ladder, a plan's bundle charges past itself.
    */
   private async voiceOf(
@@ -138,7 +138,7 @@ export class BillingUsageService {
       0;
     const usedMinutes = billedQuantityOf('voice_minutes', seconds);
     const voiceLimit = limits.get('voice_minutes') ?? null;
-    // Only a live paid company is collected from, so only it shows what it owes (D395).
+    // Only a live paid company is collected from, so only it shows what it owes.
     const extra = facts.state === 'active' ? extraChargesOf(pack, voiceLimit, seconds) : null;
     const step = onTrial
       ? await this.trialVoiceStep(tenantId, window, { usedMinutes, voiceLimit }, cycle, now)
@@ -153,7 +153,7 @@ export class BillingUsageService {
     return { wire, extra };
   }
 
-  /** Which meter is at its cap or paused, by name alone: the figures stay the Owner's (`M12-56`). */
+  /** Which meter is at its cap or paused, by name alone: the figures stay the Owner's. */
   async signalsOf(tenantId: string, now: number): Promise<BillingUsageSignals> {
     const usage = await this.usageOf(tenantId, now);
     const meters = [
@@ -165,7 +165,7 @@ export class BillingUsageService {
     return { signals: meters.filter((each) => SIGNALLED.has(each.usage.step)) };
   }
 
-  /** One page of a meter's ledger rows this cycle, newest first (`M12-36`). */
+  /** One page of a meter's ledger rows this cycle, newest first. */
   async eventsOf(
     tenantId: string,
     query: BillingUsageEventsQuery,
@@ -192,7 +192,7 @@ export class BillingUsageService {
   }
 
   /**
-   * A trial's voice minutes are a cap (`BM-41`: 15 minutes), so they climb the cap ladder; the
+   * A trial's voice minutes are a cap (15 minutes), so they climb the cap ladder; the
    * grace counts from the moment the ledger's running total reached the cap.
    */
   private async trialVoiceStep(
@@ -231,13 +231,13 @@ export class BillingUsageService {
 
 /**
  * The cycle so far, never past its own end: in the days after a paid period ends and before the
- * next is paid (`M12-05`'s buffer), new use belongs to the next period, as the sweep reckons it.
+ * next is paid, new use belongs to the next period, as the sweep reckons it.
  */
 function soFarOf(cycle: UsageCycle, now: number): UsageWindow {
   return { from: cycle.from, to: new Date(Math.min(now, cycle.resetsAt.getTime())) };
 }
 
-/** A count the cap ladder reads: proposals counted at their first Generate (`M06-26`), active projects (`M08-07`). */
+/** A count the cap ladder reads: proposals counted at their first Generate, active projects. */
 function counted(used: number, limit: TierLimit | null, cycle: UsageCycle, now: number) {
   return {
     used,
@@ -274,7 +274,7 @@ function extraChargesOf(pack: MarketPack, voiceLimit: TierLimit | null, voiceSec
   }
 }
 
-/** Extra charges and the payment that carries them, on a paid `active` row only (`M12-35`). */
+/** Extra charges and the payment that carries them, on a paid `active` row only. */
 function extraChargesWire(
   pack: MarketPack,
   facts: BillingStandingFacts,

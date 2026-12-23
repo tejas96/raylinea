@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GoogleSkyPictureSource } from '../../src/modules/studio/internal/sky-picture-source.google';
 
 /**
- * The sky picture is two Google Static Maps pictures round the pin (`T-M05-002a`), asked side by
+ * The sky picture is two Google Static Maps pictures round the pin, asked side by
  * side: zoom 20 is the sharp centre — measured in 4 Indian cities at 3–6× the fine detail of zoom 19
  * enlarged — and zoom 18 the surround, four times its side: a big site shows whole, as Reslink's
  * one zoom 18 picture does. Both 1,280 px a side, JPEG. Where Google holds no picture it answers 200

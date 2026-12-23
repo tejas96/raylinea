@@ -3,7 +3,7 @@ import { StatusChip } from '../StatusChip';
 import { GLYPH_TONE_OF, proposalStandingGlyph, proposalStandingTone } from './ProposalStatus.logic';
 import type { ProposalStatusProps } from './ProposalStatus.types';
 
-/** A proposal's standing as a status chip: mark, word and tint (`F7-12`). */
+/** A proposal's standing as a status chip: mark, word and tint. */
 export function ProposalStatus({ standing, label, density }: ProposalStatusProps) {
   const tone = proposalStandingTone(standing);
   const glyph = proposalStandingGlyph(standing);

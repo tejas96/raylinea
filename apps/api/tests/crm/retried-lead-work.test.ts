@@ -18,7 +18,7 @@ import {
 } from './support';
 
 /**
- * Work on a lead sent twice is ONE write (`F4-07`): a call, a note, a message, a task and a visit
+ * Work on a lead sent twice is ONE write: a call, a note, a message, a task and a visit
  * each carry their create's retry key — the timeline's entries on their own column — so a retry
  * on a slow network finds the first and writes nothing more, and a key reused for another request
  * is refused with nothing written.

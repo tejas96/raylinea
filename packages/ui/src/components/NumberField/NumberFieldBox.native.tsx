@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
     padding: 0,
   },
   inputSteppers: { textAlign: 'center' },
-  /* An amount is money, and money is mono wherever it is read (`F7-09`). */
+  /* An amount is money, and money is mono wherever it is read. */
   inputCurrency: { fontFamily: theme.type.families.mono },
   /* After the money face, so a hero amount reads in the display face as a hero figure does (§9). */
   inputHero: {

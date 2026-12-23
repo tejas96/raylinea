@@ -108,7 +108,7 @@ function HeadCell<Row>({
  * Headers use the system's overline micro-label on white; the header separates from the rows by
  * luminance and weight, never by a rule.
  *
- * **The tier is a WORD in the header, not a dot with a tooltip** (`F8-07`).
+ * **The tier is a WORD in the header, not a dot with a tooltip**.
  */
 export function DataTableHead<Row>({
   columns,

@@ -10,7 +10,7 @@ import type {
 } from '@raylinea/domain';
 
 /**
- * A roof's sheet beyond its height, and a side's sheet (`T-M05-002`, part e): the view model's
+ * A roof's sheet beyond its height, and a side's sheet: the view model's
  * types, apart from the hook that asks the roof kernel (`use-roof-sheet-rows.ts`).
  */
 

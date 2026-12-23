@@ -23,7 +23,7 @@ import type { SceneFace } from './roof-scene';
 import { faceEdgeIn, type SideSpare, setbackLines } from './roof-setback';
 
 /**
- * Where on a design's roofs a panel may stand (`T-M05-004`): each flat roof, and each side of a
+ * Where on a design's roofs a panel may stand: each flat roof, and each side of a
  * sloped one, as the ground inside its edge gap, and everything on it that keeps panels away, each
  * with its reason. The fill, the reasons an empty place gives and the way people walk all read it.
  */

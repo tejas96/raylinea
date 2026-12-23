@@ -15,7 +15,7 @@ import { useReportHolds } from './use-form-holds';
 type VisitForm = Extract<LeadActForm, { kind: 'visit' }>;
 
 /**
- * Book visit (`M02-46`) — or, with one booked, the no-show reschedule (`M02-48`): the day, the time,
+ * Book visit — or, with one booked, the no-show reschedule: the day, the time,
  * who goes and the address the customer confirmed. The send sleeps until all four are given.
  */
 export function LeadVisitForm({

@@ -25,7 +25,7 @@ import { TokenService } from './internal/token.service';
  * The front door. Three ports are bound here: `SESSION_RESOLVER`, which the root module's guard
  * depends on, and `MESSAGE_DELIVERY` — the platform rail the code and the invite leave through —
  * bound to the development adapter until the SMS adapter lands, and exported so the invite
- * module sends through the same rail — and `IDENTITY_PROVIDERS`, each sign-in provider's token check and client ids (`M01-02`).
+ * module sends through the same rail — and `IDENTITY_PROVIDERS`, each sign-in provider's token check and client ids.
  */
 @Module({
   imports: [MarketModule, BillingModule],

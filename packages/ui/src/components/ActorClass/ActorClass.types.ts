@@ -3,7 +3,7 @@ import { ACTIVITY_ACTORS, type ActivityActor } from '@raylinea/domain';
 import type { ReactElement } from 'react';
 import type { ThemeColor } from '../../primitives/Color/colors';
 
-/** The four actor classes — domain's `ACTIVITY_ACTORS` (`M02-35`). */
+/** The four actor classes — domain's `ACTIVITY_ACTORS`. */
 export type ActorClassName = ActivityActor;
 
 /** The glyph each class draws. `agent` is the brand gradient object, not an outlined icon. */
@@ -22,11 +22,11 @@ export interface ActorClassProps {
    */
   form?: 'stream' | 'origin';
   /**
-   * The act, in `origin` form: "Created by", "Reopened by", "Resurfaced by" (SCR-M07-04). Without
+   * The act, in `origin` form: "Created by", "Reopened by", "Resurfaced by". Without
    * it, `words.createdBy`.
    */
   verb?: TranslatedText;
-  /** The rule's own name, as the company wrote it — M07-06's "a rep always sees WHY a task exists". */
+  /** The rule's own name, as the company wrote it, so "a rep always sees WHY a task exists". */
   rule?: string;
   size?: number;
   color?: ThemeColor;

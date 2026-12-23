@@ -9,7 +9,7 @@ export interface HeldView {
 }
 
 /**
- * Whether the view stays where it is as the bars change (`T-M05-002`). While a roof is drawn the
+ * Whether the view stays where it is as the bars change. While a roof is drawn the
  * map never moves for a bar's message coming or going — not even with a corner off a zoomed-in
  * screen or under a bar — or the next corner lands off the spot the person aimed at; they move
  * the map themselves. Nor does it move under a corner or a roof in a drag. A roof's sheet never

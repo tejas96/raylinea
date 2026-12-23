@@ -9,7 +9,7 @@ import type { NotificationGroupProps, NotificationMemberProps } from './Notifica
 // web-only part: ActivityStream — its glyph is drawn by NotificationCard.native, which draws ActivityGlyph.
 
 /**
- * Two or more of one type on one day (`F6-12`). The group card is not a link — grouping is
+ * Two or more of one type on one day. The group card is not a link — grouping is
  * presentation only — and its members stack under it at full width, each its own record.
  */
 export function NotificationGroup({

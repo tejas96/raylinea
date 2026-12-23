@@ -7,7 +7,7 @@ import { expectTouchFloor } from '../support/touch-target';
 import { LinksAsDrawn } from './ProposalAfter.story';
 
 /**
- * The deal's named links (`SCR-M06-20`, `F5-30`): a card per link with who it is for, its state
+ * The deal's named links: a card per link with who it is for, its state
  * and its last open; a live link's three acts; Turn off asks once; a link that is off offers none.
  */
 const en = await createTranslator('en');

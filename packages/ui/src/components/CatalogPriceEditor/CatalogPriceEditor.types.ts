@@ -3,7 +3,7 @@ import type { CatalogProvenanceLabel, ComponentKind, ExplainerPagerWords } from 
 import type { NumberFieldWords } from '../NumberField/NumberField.types';
 
 /**
- * **The price editor's body** (`SCR-M01-15`, `M01-37`): one item's price, a platform item's tax
+ * **The price editor's body**: one item's price, a platform item's tax
  * and its two picker toggles — the sparse override; the tax names the market's gap.
  * The app holds it in a sheet at 375 and a side panel at 1536 that leaves the list reachable, and
  * draws the *Cancel* / *Save* foot there. Words are the caller's.
@@ -19,7 +19,7 @@ export interface CatalogPriceEditorProps {
   onTaxPct: (taxPct: string) => void;
   /** The tax is the tenant's own (it shows *Edited*); unset falls through to the pack. */
   taxOverridden: boolean;
-  /** The pack's category rate is unauthored (`D241`): the gap and the lock note are drawn. */
+  /** The pack's category rate is unauthored: the gap and the lock note are drawn. */
   packRateMissing: boolean;
   /**
    * A platform item's two picker states, drawn as *Prefer* and *Hide* (direction A) and saved with

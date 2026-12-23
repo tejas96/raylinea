@@ -25,7 +25,7 @@ import {
 } from './roof-polygons';
 
 /**
- * How a new roof meets the roofs already standing (`T-M05-002`, part e): inside one, beside one,
+ * How a new roof meets the roofs already standing: inside one, beside one,
  * partly over one, or over a whole one. From that the studio guesses what the new roof is, which
  * roof it stands on and belongs to, and its first height — and offers the other likely kinds as
  * chips, so a wrong guess is one tap. Only the new roof is placed this way: a roof already standing

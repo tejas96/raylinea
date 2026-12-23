@@ -14,7 +14,7 @@ import {
 } from './search-origin';
 
 /**
- * Global Search's reads and its one act, end to end through the real client (`F6-20`, `F6-23`):
+ * Global Search's reads and its one act, end to end through the real client:
  * the typing rests before it asks, an answer is drawn in groups or as nothing found, a failed read
  * offers its retry, and a junk lead's Reopen is out in its row until the server confirms it.
  */
@@ -115,7 +115,7 @@ describe('the keyboard’s cursor', () => {
   });
 });
 
-describe('a junk lead is found with its mark, and Reopen is out in its row (F6-23)', () => {
+describe('a junk lead is found with its mark, and Reopen is out in its row', () => {
   it('waits in the row, sends once, then draws the lead open with no Reopen', async () => {
     const view = mountedSearch();
     typeEach(view, ['98220 36941']);

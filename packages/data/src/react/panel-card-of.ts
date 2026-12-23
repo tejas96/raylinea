@@ -34,7 +34,7 @@ import type { RoofToLay } from './panels-asks';
 import type { Standing } from './panels-total';
 import type { PanelCatalog } from './use-panel-catalog';
 
-/** What the card says of the layout it offers (`T-M05-004`): its need, its lines, its one line of what the roof is made of. */
+/** What the card says of the layout it offers: its need, its lines, its one line of what the roof is made of. */
 
 /** What the host knows of the customer's need, as the studio reads it. */
 export const needOf = (subject: DesignSubjectWire | null, loadKw: number | null): PanelNeed => ({

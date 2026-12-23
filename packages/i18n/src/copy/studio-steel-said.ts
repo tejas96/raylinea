@@ -18,7 +18,7 @@ type T = Translator['t'];
 export type NoteFigures = Readonly<Record<string, string>>;
 
 /**
- * What the steel maker says of its tables (`T-M05-005`, `E25`), as the notes and the engineer's list
+ * What the steel maker says of its tables, as the notes and the engineer's list
  * say it: the rows it is on, then one line (what to do: `studio-steel-said-why.ts`). A fact asked uses
  * the card's own question. Never strong, safe, enough or passed; mm, kg and MNRE are never translated.
  */

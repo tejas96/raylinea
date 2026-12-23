@@ -107,7 +107,7 @@ function AskTyped({
 }
 
 /**
- * One number a question of the steel asks (`T-M05-005`: slider first): the slider with − and +,
+ * One number a question of the steel asks (slider first): the slider with − and +,
  * and the small keyboard beside its value to type it instead. Each release, each Enter, is one Undo
  * step. A number in mm or m², as its name says; a length in the design's units, shown and typed alike;
  * the start a question stands on is ticked on the track.

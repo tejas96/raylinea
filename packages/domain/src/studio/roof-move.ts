@@ -16,7 +16,7 @@ import {
 } from './roof-snap-lines';
 
 /**
- * Moving and turning a whole roof once it stands (`T-M05-002`, part b): the move and turn handles,
+ * Moving and turning a whole roof once it stands: the move and turn handles,
  * and their arrow keys. A turn lines up with another roof's edge, which shows as a guide.
  */
 

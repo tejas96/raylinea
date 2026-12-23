@@ -13,7 +13,7 @@ import { roofNumberReset, roofNumberSet } from '../../src/studio/roof-values-set
 import { box, designOf, FACTS, kindOf, roofOf, SHED, TERRACE } from './roof-meet-support';
 
 /**
- * The numbers a roof's sheet sets (`T-M05-002`, part e): each starts as the studio's own value, a
+ * The numbers a roof's sheet sets: each starts as the studio's own value, a
  * person's value is kept and marked theirs, and a reset leaves the roof as it was.
  */
 const HOUSE = designOf(TERRACE, SHED);

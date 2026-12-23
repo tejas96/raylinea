@@ -130,7 +130,7 @@ function KitNotes({
 }
 
 /**
- * A maker's system picked on the card (`T-M05-005`, `R16`, `R17`, `R24`): a cable frame asks where its
+ * A maker's system picked on the card: a cable frame asks where its
  * cables pull and whether the roof carries weights, with no answer picked at the start; an in-roof kit
  * says the panels are the roof, and who makes the roof good round them. Each counts its table on the
  * rows ("12 cable lines, 24 anchors…") and names the rows it cannot hold or close, with the move in

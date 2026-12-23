@@ -9,7 +9,7 @@ interface WebBlockGridProps extends BlockGridProps {
 }
 
 /**
- * The seam (`M13-10`). Blocks composed into one screen sit on this grid, so a screen can host
+ * The seam. Blocks composed into one screen sit on this grid, so a screen can host
  * foreign today-blocks without the layout breaking.
  */
 export function BlockGrid({

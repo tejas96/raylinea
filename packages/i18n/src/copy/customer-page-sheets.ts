@@ -2,7 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { MessageRef, Translator } from '../runtime';
 
 /**
- * The sheets the customer answers on (`SCR-F5-01`, `F5-43`, `F5-52`…`F5-54`): Accept, the four
+ * The sheets the customer answers on: Accept, the four
  * ways to ask, and each of them. In the customer's voice; a suggestion or a reason the customer
  * taps is sent as its own words, in the language they read it in.
  */

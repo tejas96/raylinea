@@ -45,7 +45,7 @@ interface ToastHostDismissed {
   /** The cross's accessible name — it carries no words, so this is all a screen reader hears. */
   dismissLabel: TranslatedText;
   /**
-   * Where focus lands once the cross has closed its toast (`F7-23` N5) — the page the toast spoke
+   * Where focus lands once the cross has closed its toast — the page the toast spoke
    * about. A toast's *Undo* names its own.
    */
   focusAfter: FocusAfter;

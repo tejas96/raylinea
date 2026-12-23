@@ -71,7 +71,7 @@ const NO_OWNS: readonly CardOwn[] = [];
 const NO_REPEATS: ReadonlySet<SteelKey> = new Set();
 
 /**
- * The card's lines, one a kind of roof, and the steels it asks the maker for (`T-M05-005`): the
+ * The card's lines, one a kind of roof, and the steels it asks the maker for: the
  * picks together first, which the 3D draws, then each line's frames and company frames for their
  * tiles; one line alone shares its pick's steel with the picks together. Empty while the card is not
  * shown.

@@ -22,7 +22,7 @@ type WebEditorSurfaceProps = EditorSurfaceProps & {
 };
 
 /**
- * `F7-21`'s one sheet grammar, PERFORMED instead of described: a sheet on mobile, a side panel on
+ * The one sheet grammar, PERFORMED instead of described: a sheet on mobile, a side panel on
  * desktop — sheets, not pages. Every editor in the product mounts this instead of picking a form;
  * `Sheet` and `DetailPanel` are the two forms it renders.
  *

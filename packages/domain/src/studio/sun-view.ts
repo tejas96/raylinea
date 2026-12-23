@@ -3,7 +3,7 @@ import { VIEW_TILT_3D, VIEW_TILT_MAX } from './view-moves';
 import type { ViewSpread } from './view-reach';
 
 /**
- * The sun's view (`T-M05-002`, the audit's A7 and B6): the house is the subject. The camera stands
+ * The sun's view (the audit's A7 and B6): the house is the subject. The camera stands
  * no farther from the roofs than their own frame needs, from the side away from the noon sun,
  * looking toward it, low enough that the sky shows over the roofs. Where the ground at the foot of
  * the view would lie off the picture, the view slides on toward the sun until the foot lies on it,

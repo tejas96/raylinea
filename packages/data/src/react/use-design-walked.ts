@@ -3,7 +3,7 @@ import type { History, StudioDocument } from '@raylinea/domain';
 import { useEffect, useInsertionEffect, useRef } from 'react';
 
 /**
- * Calls `onWalk` when an Undo or a Redo walked the design (`T-M05-005`): the design shown now is the
+ * Calls `onWalk` when an Undo or a Redo walked the design: the design shown now is the
  * one before the last, or the one after. What a part held of the design it was made on — legs being
  * placed, a run of taps — may name what is gone, so it lets go.
  */

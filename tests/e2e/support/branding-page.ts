@@ -19,7 +19,7 @@ import { resolvedColour, resolvedLength, resolvedShadow } from './token';
 import { expectTouchFloor } from './touch-target';
 
 /**
- * The Branding page spec's shared reads (`SCR-M01-18`): the board's tenant values, the words in
+ * The Branding page spec's shared reads: the board's tenant values, the words in
  * each language, and the measures every frame is read against.
  */
 export const COMPANY = 'Suryodaya Solar Pvt Ltd';

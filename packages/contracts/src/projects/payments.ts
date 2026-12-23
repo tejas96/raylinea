@@ -28,9 +28,9 @@ import { projectParamsSchema, projectStageReadSchema } from './schemas';
 const c = initContract();
 
 /*
- * A project's money (`M11`). The customer pays the company straight — its UPI ID or its bank
+ * A project's money. The customer pays the company straight — its UPI ID or its bank
  * account — and a person records it (owner ruling 2026-11-11): no link, no confirmation, nothing
- * sent by the product. Every figure is the server's (`F4-04`), as a decimal string in the
+ * sent by the product. Every figure is the server's, as a decimal string in the
  * company's currency; a screen renders it.
  */
 
@@ -39,7 +39,7 @@ export const paymentEntryKindSchema = z.enum(PAYMENT_ENTRY_KINDS);
 export const scheduleSourceSchema = z.enum(SCHEDULE_SOURCES);
 export const paymentRefusalSchema = z.enum(PAYMENT_REFUSALS);
 
-/** One part of the schedule (`M11-52`): its state, what it asks, what came in and what is left. */
+/** One part of the schedule: its state, what it asks, what came in and what is left. */
 export const projectPartSchema = z.object({
   id: uuidSchema,
   /** Its place among the parts in force, 1…n — never the stored position, which a replaced plan's parts keep. */
@@ -51,7 +51,7 @@ export const projectPartSchema = z.object({
   state: extensibleEnum(TRANCHE_STATES),
   received: amountSchema,
   outstanding: nonNegativeAmountSchema,
-  /** What came in above the part's amount — stated, never moved (`M11-36`). */
+  /** What came in above the part's amount — stated, never moved. */
   extra: nonNegativeAmountSchema,
   dueOn: calendarDateSchema.nullable(),
   waived: z
@@ -61,7 +61,7 @@ export const projectPartSchema = z.object({
 });
 export type ProjectPart = z.infer<typeof projectPartSchema>;
 
-/** One ledger entry (`M11-41`, `M11-42`): what came in, against which part, how, and who said so. */
+/** One ledger entry: what came in, against which part, how, and who said so. */
 export const projectPaymentEntrySchema = z.object({
   id: uuidSchema,
   partId: uuidSchema,
@@ -73,14 +73,14 @@ export const projectPaymentEntrySchema = z.object({
   receivedOn: calendarDateSchema.nullable(),
   /** `RCPT-0187`; a reversal has none. */
   receiptNumber: z.string().nullable(),
-  /** The receipt photo, stored against the payment once it was saved (`M11-37`). */
+  /** The receipt photo, stored against the payment once it was saved. */
   fileId: uuidSchema.nullable(),
   recordedAt: z.string().datetime(),
   recordedBy: memberRefSchema,
   /** A reversal's payment, and its reason. */
   reversesId: uuidSchema.nullable(),
   reason: z.string().nullable(),
-  /** This payment was reversed (`M11-47`): both rows stay, and the totals show it. */
+  /** This payment was reversed: both rows stay, and the totals show it. */
   reversed: z.boolean(),
 });
 export type ProjectPaymentEntry = z.infer<typeof projectPaymentEntrySchema>;
@@ -98,7 +98,7 @@ export const payRequestSchema = z.object({
   /** The message in the customer's language, with the amount and how to pay. */
   message: z.object({ language: z.string(), text: z.string() }),
   /**
-   * The message opened in the customer's chat, to their number, ready to send (`M11-26`); null
+   * The message opened in the customer's chat, to their number, ready to send; null
    * where the market names no chat app.
    */
   chatUri: z.string().nullable(),
@@ -113,7 +113,7 @@ export const paymentActsSchema = z.object({
 });
 
 /**
- * A plan a newer version put in force replaced (`T-M06-025`, `M11-14`): its unpaid parts, under the
+ * A plan a newer version put in force replaced: its unpaid parts, under the
  * version they belonged to — null for the plan made at Mark won with none — with when and by whom.
  * A part replaced before who and which were kept reads null for both.
  */
@@ -132,7 +132,7 @@ export const earlierPlanSchema = z.object({
 });
 export type EarlierPlan = z.infer<typeof earlierPlanSchema>;
 
-/** The payments screen (`SCR-M11-02`): the whole schedule, the ledger and the requests. */
+/** The payments screen: the whole schedule, the ledger and the requests. */
 export const projectPaymentsSchema = z.object({
   projectId: uuidSchema,
   number: z.string(),
@@ -140,7 +140,7 @@ export const projectPaymentsSchema = z.object({
   stage: projectStageReadSchema,
   today: calendarDateSchema,
   money: projectMoneySchema,
-  /** Empty when the company had no payment terms at Mark won (`M11-15`). */
+  /** Empty when the company had no payment terms at Mark won. */
   parts: z.array(projectPartSchema),
   entries: z.array(projectPaymentEntrySchema),
   /** The earlier plans, newest replaced first; empty while the plan is the first. */
@@ -148,7 +148,7 @@ export const projectPaymentsSchema = z.object({
   payTo: payToSchema,
   /** One per part that still owes money, due first. */
   requests: z.array(payRequestSchema),
-  /** The market pack's modes a payment may be recorded as (`M11-35`). */
+  /** The market pack's modes a payment may be recorded as. */
   modes: z.array(z.string()),
   acts: paymentActsSchema,
 });
@@ -170,7 +170,7 @@ export const paymentActRefusedEnvelope = errorEnvelopeWithFacts(
 
 const reasonSchema = z.string().trim().min(1).max(PAYMENT_REASON_LIMIT);
 
-/** Recording money that arrived (`M11-33`, `M11-34`): the amount is filled with what is left. */
+/** Recording money that arrived: the amount is filled with what is left. */
 export const recordPaymentSchema = z
   .object({
     partId: uuidSchema,
@@ -194,7 +194,7 @@ export const shareRequestSchema = z.object({ capturedAt: capturedAtSchema }).str
 export const partParamsSchema = projectParamsSchema.extend({ partId: uuidSchema });
 export const entryParamsSchema = projectParamsSchema.extend({ entryId: uuidSchema });
 
-/** The receipt as text to share, in the customer's language (`M11-41`). */
+/** The receipt as text to share, in the customer's language. */
 export const paymentReceiptSchema = z.object({
   receiptNumber: z.string(),
   language: z.string(),
@@ -202,11 +202,11 @@ export const paymentReceiptSchema = z.object({
 });
 export type PaymentReceipt = z.infer<typeof paymentReceiptSchema>;
 
-/** A payment's receipt PDF (`M11-41`): its link, or null while it is still being made. */
+/** A payment's receipt PDF: its link, or null while it is still being made. */
 export const receiptPdfSchema = z.object({ download: fileDownloadSchema.nullable() });
 export type ReceiptPdf = z.infer<typeof receiptPdfSchema>;
 
-/** Whether a reference is already on a receipt that stands — said while it is typed (`M11-38`). */
+/** Whether a reference is already on a receipt that stands — said while it is typed. */
 export const referenceCheckQuerySchema = z.object({
   reference: z.string().trim().min(1).max(PAYMENT_REFERENCE_LIMIT),
 });
@@ -232,7 +232,7 @@ export const paymentsContract = c.router({
     method: 'GET',
     path: '/projects/:id/payments',
     pathParams: projectParamsSchema,
-    summary: 'A project’s schedule, ledger and pay requests (`SCR-M11-02`)',
+    summary: 'A project’s schedule, ledger and pay requests',
     responses: { 200: projectPaymentsSchema, 401: unauthenticatedEnvelope, 404: projectNotFound },
   },
   record: {
@@ -241,7 +241,7 @@ export const paymentsContract = c.router({
     pathParams: projectParamsSchema,
     headers: createHeadersSchema,
     body: recordPaymentSchema,
-    summary: 'Record money that arrived against a part (`M11-33`); a retry returns the first entry',
+    summary: 'Record money that arrived against a part; a retry returns the first entry',
     responses: {
       201: recordedPaymentSchema,
       401: unauthenticatedEnvelope,
@@ -254,7 +254,7 @@ export const paymentsContract = c.router({
     path: '/projects/:id/payments/:entryId/reverse',
     pathParams: entryParamsSchema,
     body: reversePaymentSchema,
-    summary: 'Take a payment back with its reason — the original stays (`M11-46`)',
+    summary: 'Take a payment back with its reason — the original stays',
     responses: answers,
   },
   waive: {
@@ -262,7 +262,7 @@ export const paymentsContract = c.router({
     path: '/projects/:id/parts/:partId/waive',
     pathParams: partParamsSchema,
     body: waivePartSchema,
-    summary: 'Waive a part with its reason — terminal, never counted as collected (`M11-49`)',
+    summary: 'Waive a part with its reason — terminal, never counted as collected',
     responses: answers,
   },
   shared: {
@@ -278,21 +278,21 @@ export const paymentsContract = c.router({
     path: '/projects/:id/payments/:entryId/receipt-pdf',
     pathParams: entryParamsSchema,
     summary:
-      'A payment’s receipt PDF in the customer’s language (`M11-41`): made on first ask, then kept; null while it is made',
+      'A payment’s receipt PDF in the customer’s language: made on first ask, then kept; null while it is made',
     responses: { 200: receiptPdfSchema, 401: unauthenticatedEnvelope, 404: projectNotFound },
   },
   referenceCheck: {
     method: 'GET',
     path: '/payments/references',
     query: referenceCheckQuerySchema,
-    summary: 'Whether a UTR or cheque number is already on a receipt that stands (`M11-38`)',
+    summary: 'Whether a UTR or cheque number is already on a receipt that stands',
     responses: { 200: referenceCheckSchema, 401: unauthenticatedEnvelope },
   },
   receipt: {
     method: 'GET',
     path: '/projects/:id/payments/:entryId/receipt',
     pathParams: entryParamsSchema,
-    summary: 'A payment’s receipt as text, in the customer’s language (`M11-41`)',
+    summary: 'A payment’s receipt as text, in the customer’s language',
     responses: { 200: paymentReceiptSchema, 401: unauthenticatedEnvelope, 404: projectNotFound },
   },
 });

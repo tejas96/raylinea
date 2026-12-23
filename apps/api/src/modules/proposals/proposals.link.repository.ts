@@ -17,7 +17,7 @@ import { recordLeadMoves } from '../crm/crm.public';
 import { latestFreshness } from './proposals.track-wire';
 
 /*
- * What the customer's link reads and writes of a proposal (`M06-45`, `F5-40`, `F5-43`, `F5-47`),
+ * What the customer's link reads and writes of a proposal,
  * each on the CALLER's transaction. The link module holds the token, the events and the acceptance
  * record; the status machine, the served version and the lead's stage are this module's.
  */
@@ -78,9 +78,9 @@ async function servedRow(tx: DbTransaction, tenantId: string, leadId: string) {
 }
 
 /**
- * The version the lead's link serves (`F5-40`): the LATEST SHARED version of its live proposal —
+ * The version the lead's link serves: the LATEST SHARED version of its live proposal —
  * one only generated is invisible to the customer — or `null` where no proposal is live: the lead
- * was closed, the proposal withdrawn, or a reopened lead has none yet (`T-F5-004`).
+ * was closed, the proposal withdrawn, or a reopened lead has none yet.
  */
 export async function servedVersionOf(
   tx: DbTransaction,
@@ -118,12 +118,12 @@ export async function proposalStatusesOf(
   return rows.map((row) => row.status);
 }
 
-/** Whether the served version's figures are still current (`F8-12`) — what Share reads of its version too. */
+/** Whether the served version's figures are still current — what Share reads of its version too. */
 export function servedFigures(served: Pick<ServedVersion, 'pins'>, pack: MarketPack): Freshness {
   return latestFreshness(served, pack) ?? UNCHECKED;
 }
 
-/** Whether any proposal on the lead was ever shared — what a named link is minted after (`F5-20`). */
+/** Whether any proposal on the lead was ever shared — what a named link is minted after. */
 export async function leadWasShared(
   tx: DbTransaction,
   tenantId: string,
@@ -152,7 +152,7 @@ export interface AnsweredLead {
 }
 
 /**
- * The customer's one answer on a version (`M06-45`, `F5-43`, `F5-47`): domain decides — refused on
+ * The customer's one answer on a version: domain decides — refused on
  * a version the link no longer serves, on one already answered, on a deal won or closed — and a
  * refusal writes nothing. An answer that stands sets the proposal's status and moves the lead as
  * the machine says (a Negotiate reads `negotiating`; an Accept never makes it won). The task it
@@ -212,7 +212,7 @@ export async function recordAnswer(
 }
 
 /**
- * The first open of the version the link serves (`F5-27`): stamped once, so "opened" is the
+ * The first open of the version the link serves: stamped once, so "opened" is the
  * product's own evidence. `true` when this open was the first — the one that notifies the rep.
  */
 export async function stampOpened(

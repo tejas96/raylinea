@@ -19,7 +19,7 @@ interface QualifyQuestionProps {
 }
 
 /**
- * One qualifying question (`M02-39`): its words, where its answer stands — not asked, on its way,
+ * One qualifying question: its words, where its answer stands — not asked, on its way,
  * saved — and its answer: the bill typed, or one chip of its set. An answer that came back unsaved
  * says so here, with Try again; once that goes, focus lands on the question's own words.
  */

@@ -13,7 +13,7 @@ import { objectKindOf, type SiteObject } from './site-objects';
 import { boxThingsOn } from './wiring-things';
 
 /**
- * The floor of one flat roof as a person meets it (`T-M05-004`): what stands on it, where people step
+ * The floor of one flat roof as a person meets it: what stands on it, where people step
  * onto it, and where they stand to reach a panel or a thing they serve.
  */
 

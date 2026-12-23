@@ -19,7 +19,7 @@ import {
 /**
  * The web's own moves off a proposal page — the platform adapter every proposal view model is
  * handed: the router, the customer's chat opened in a new tab, the clipboard and a stored file
- * opened in a tab. The person sends a message themself; nothing here claims a delivery (`M06-53`).
+ * opened in a tab. The person sends a message themself; nothing here claims a delivery.
  */
 export function useProposalMoves() {
   const router = useRouter();

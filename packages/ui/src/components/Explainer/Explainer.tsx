@@ -23,7 +23,7 @@ function pointerCanHover(): boolean {
 }
 
 /**
- * The ask (`F7-46`). Opens on tap and on keyboard focus; hover opens it too where the pointer can
+ * The ask. Opens on tap and on keyboard focus; hover opens it too where the pointer can
  * hover. Closes on Escape, an outside tap and scrolling away, and focus returns to the trigger —
  * the "i", or the host's control given as `trigger`, which the wrapper's hover, focus and Escape
  * listeners serve alike.

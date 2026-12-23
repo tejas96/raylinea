@@ -4,7 +4,7 @@ import type { Translator } from '../runtime';
 
 type T = Translator['t'];
 
-/** Safety and free space (`T-M05-004`, S35): its six pictures, the line while one is put on, and its card. */
+/** Safety and free space: its six pictures, the line while one is put on, and its card. */
 const SAFETY = {
   title: /*i18n*/ { id: 'Safety and free space' },
   walkway: /*i18n*/ { id: 'Walkway' },

@@ -1,4 +1,4 @@
-# Lead inbox (`SCR-M02-02`, `M02-24`): the lead quick add just captured waits unassigned on the deck,
+# Lead inbox: the lead quick add just captured waits unassigned on the deck,
 # its missing name a named gap; one tap on the owner's own face gives it away with no confirm, and
 # with nothing left waiting the inbox teaches what will appear here.
 appId: com.raylinea.app

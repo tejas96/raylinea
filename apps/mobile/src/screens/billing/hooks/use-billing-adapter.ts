@@ -5,8 +5,8 @@ import { Linking } from 'react-native';
 
 /**
  * The phone's half of billing's ways out: a gateway page opens in the system browser — the
- * product never takes a payment itself (`M12-10`) — the plans open on their own route
- * (`SCR-M12-03`) and `All usage` on the usage row's page (`SCR-M12-04`). A link the browser
+ * product never takes a payment itself — the plans open on their own route
+ * and `All usage` on the usage row's page. A link the browser
  * refuses changes nothing, and the page refetches when the app comes back.
  */
 export function useBillingAdapter(): BillingHomeAdapter & { readonly toUsage: () => void } {

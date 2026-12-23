@@ -17,8 +17,8 @@ interface WebButtonProps extends ButtonProps {
 /**
  * Primary action is near-black — the strongest identity marker. Always pill-shaped.
  *
- * A DISABLED BUTTON CAN SAY WHY. `disabledReason` is the sentence — the precondition half of
- * MS4-15's "when unavailable the control STATES THE REASON" — and it opens in the Explainer bubble
+ * A DISABLED BUTTON CAN SAY WHY. `disabledReason` is the sentence — the precondition half of "when
+ * unavailable the control STATES THE REASON" — and it opens in the Explainer bubble
  * above the pill (`ReasonExplainer`), never as a line under it. With a reason the button is
  * `aria-disabled` and STAYS FOCUSABLE, its act suppressed and its press opening the bubble: a native
  * `disabled` leaves the tab order, and `aria-describedby` on an unreachable element is never
@@ -102,7 +102,7 @@ export function Button({
     >
       {loading ? (
         /* The spinner is drawn for the eye; the words stay for a screen reader, so a button that is
-           working keeps its name (`F7-26`). */
+           working keeps its name. */
         <>
           <span className="hg-button-spinner" aria-hidden="true" />
           <Text as="span" spokenOnly>

@@ -129,11 +129,11 @@ export interface Repositories {
   visits: VisitsRepository;
   proposals: ProposalsRepository;
   savedParts: SavedPartsRepository;
-  /** The design studio (`T-M05-001`): a lead's designs, and the search that finds a site's place. */
+  /** The design studio: a lead's designs, and the search that finds a site's place. */
   studio: StudioRepository;
   places: PlacesRepository;
   customerLinks: CustomerLinksRepository;
-  /** The customer's own side of a link: signed-out, the token its whole authority (`F5-21`). */
+  /** The customer's own side of a link: signed-out, the token its whole authority. */
   customerLinkPublic: CustomerLinkPublicRepository;
 }
 

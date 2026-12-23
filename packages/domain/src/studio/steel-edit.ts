@@ -16,7 +16,7 @@ import {
 import type { SteelRowNumber } from './steel-foot';
 
 /**
- * The Structure step's acts on the design (`T-M05-005`): each a whole new document, one Undo step
+ * The Structure step's acts on the design: each a whole new document, one Undo step
  * through the studio's one commit. × on the first card is no act: nothing is saved.
  */
 

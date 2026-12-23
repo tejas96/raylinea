@@ -21,7 +21,7 @@ export interface CommitDraft {
 }
 
 /**
- * Commit-once mode (MS12-26 / MS3-26), the whole of it, shared by both platform halves.
+ * Commit-once mode, the whole of it, shared by both platform halves.
  *
  * Three rules the DS spells out and this hook is the single home for: EMPTY NEVER COMMITS (the
  * field restores the last committed value instead), AN UNCHANGED STRING NEVER COMMITS (so a

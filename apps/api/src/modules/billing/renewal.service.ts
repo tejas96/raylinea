@@ -24,10 +24,10 @@ const RAISE_BATCH = 25;
 const FAIL_BATCH = 100;
 
 /**
- * The renewal of a company a payment link collects (`M12-11`, `F1-40`: every IN yearly tier): once
+ * The renewal of a company a payment link collects (every IN yearly tier): once
  * its paid period closes, a fresh link and its `issued` invoice for the next period — the plan
  * and the closed period's overage. Its charge lands through the charge path; left unpaid at its due
- * moment, it is a failed charge (`M12-05`).
+ * moment, it is a failed charge.
  */
 @Injectable()
 export class RenewalService {
@@ -113,7 +113,7 @@ export class RenewalService {
     const route = collectionRoute(pack.paymentRails, tierBand(due.tier), due.cycle);
     // The pack moved this tier onto a mandate since conversion: that rail's re-pick is the owner's.
     // A row whose mandate a plan change ended renews on a new mandate the Owner approves on the
-    // page, never a second live one (`M12-57`).
+    // page, never a second live one.
     if (route.collection !== 'invoice' && !due.mandateEnded) return 'not by link';
     const invoiceId = this.renewals.newId();
     const draft = await this.renewals.draft(

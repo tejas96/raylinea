@@ -5,7 +5,7 @@ import type { InverterOffered } from './inverter-kind-of';
 import type { PanelsCommit } from './panels-commit';
 import type { WiringNewsRead } from './wiring-screen-view';
 
-/** Told once, on the step; the wiring keeps its numbers until a person says yes (`T-M05-006`). */
+/** Told once, on the step; the wiring keeps its numbers until a person says yes. */
 export function useWiringNews(input: {
   readonly here: boolean;
   readonly editable: boolean;

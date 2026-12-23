@@ -4,9 +4,9 @@ import type { RolePreset } from '../authz/roles';
 import type { ResolvedVisibility } from '../authz/visibility';
 
 /**
- * Which leads a person may see and act on (`F2-12`…`F2-14`), as the one predicate every lead read
+ * Which leads a person may see and act on, as the one predicate every lead read
  * and act applies — the api turns each reach into a clause and ORs them; an id outside answers 404.
- * Resolved from `visibilityIn(roles, 'leads')`, so the held presets are the only input (`F2-15`).
+ * Resolved from `visibilityIn(roles, 'leads')`, so the held presets are the only input.
  */
 
 /**
@@ -32,7 +32,7 @@ export type LeadScope =
 /**
  * What an `own` cell of the leads row reaches: a bare `own` is the person's owned leads; a cell
  * qualified by a phrase reaches what that phrase says, and a phrase not read here reaches nothing
- * — a scope fails closed, never wider (`matrix-mirrors-f2` holds the phrases to the PRD).
+ * — a scope fails closed, never wider.
  */
 const OWN_CELL_REACH: Readonly<Record<string, LeadReach>> = {
   'captures until triage': 'my_unassigned_captures',

@@ -14,7 +14,7 @@ import { ApiError, bodyAt, bodyOrRefusalAt, bodyOrRefusalsAt } from '../errors/e
 export type SavedPartCreate = ClientInferRequest<typeof savedPartsContract.add>['body'];
 
 /**
- * The same brand and specification is already saved (`T-M06-034`): the part it is rides along, so
+ * The same brand and specification is already saved: the part it is rides along, so
  * the picker picks that one instead of saying only "refused".
  */
 export class SavedPartDuplicateError extends ApiError {
@@ -27,7 +27,7 @@ export class SavedPartDuplicateError extends ApiError {
   }
 }
 
-/** The company's saved cable, electrical and structure parts (`M06-28`). */
+/** The company's saved cable, electrical and structure parts. */
 export interface SavedPartsRepository {
   /**
    * One page of parts. A picker asks for one kind, live parts only; the catalog holder's view asks

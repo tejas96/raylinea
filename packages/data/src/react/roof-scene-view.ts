@@ -119,7 +119,7 @@ export interface SheetOpen {
 
 /**
  * The design as it stands, or the preview of what is in hand, with the open sheet's height where
- * it is in hand (`T-M05-002`, part e). The kernel splits each side and builds each sloped roof
+ * it is in hand. The kernel splits each side and builds each sloped roof
  * once, and the 3D model and the top view's marks both read that.
  */
 const NO_UNCLEAR: ReadonlySet<string> = new Set();

@@ -19,7 +19,7 @@ function isSort(value: string): value is ProjectBoardSort {
 }
 
 /**
- * The board's list top (`SCR-M08-01`): the live projects with what is the person's to do and what
+ * The board's list top: the live projects with what is the person's to do and what
  * waits on others — the whole board, whatever the search — the search with the order and the
  * manager filter, and the stage chips, each with its count; the handed-over chip its last 30 days.
  */

@@ -3,7 +3,7 @@ import type { FaceEdgeKind } from './roof-scene';
 import type { PartId, SteelFramePart } from './steel';
 
 /**
- * What the steel maker says of a table besides its parts (`T-M05-005`): why a foot cannot stand where
+ * What the steel maker says of a table besides its parts: why a foot cannot stand where
  * its line puts it, what the sloped roofs' frames say, and each note a card, More, a mark or the
  * engineer's list names. Types only, on the index, so a screen reads what the maker says without
  * reaching the maker (`steel-notes-said.ts` turns them into the lines a person reads).

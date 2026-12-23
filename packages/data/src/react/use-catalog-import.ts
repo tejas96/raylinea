@@ -19,7 +19,7 @@ import { useImportJob } from './use-import-job';
 import { useTenantId } from './use-tenant-id';
 
 /**
- * One catalog import, from a chosen file to its report (`SCR-M01-17`, `M01-41`): the shared import
+ * One catalog import, from a chosen file to its report: the shared import
  * job (`useImportJob`) over the catalog's routes, fields and guess. A start or a run reads the kept
  * reports again; a completed run reads the whole catalog again, since it wrote prices.
  */

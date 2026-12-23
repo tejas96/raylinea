@@ -15,7 +15,7 @@ import { wiringSiteOf } from './wiring-site';
 import { COMBINER_CASE } from './wiring-stand-size';
 import { freeStands, type Standing } from './wiring-stands-free';
 
-/** Where the combiners of the central inverters stand (`T-M05-006`), and their cables to them. */
+/** Where the combiners of the central inverters stand, and their cables to them. */
 
 /** Every combiner with its place: where a person put it, else at the edge nearest to where its strings start. */
 export function combinerStandsOf(

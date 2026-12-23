@@ -49,7 +49,7 @@ const NO_PANELS: readonly RoadPanel[] = [];
 const ORIGIN: Coordinate = { latitude: 0, longitude: 0 };
 
 /**
- * The road view's state and moves (`T-M05-002`, part i). The screen opens the provider's viewer and
+ * The road view's state and moves. The screen opens the provider's viewer and
  * tells what it found; this hook picks the photo for each side (`roadPhotosFound`), holds the
  * line-up live under a drag, and saves it once — one Undo step, joined for arrow keys pressed close
  * together. It lives where `roadViewHasPlace` says: elsewhere it closes.

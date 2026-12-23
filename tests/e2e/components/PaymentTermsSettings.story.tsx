@@ -45,7 +45,7 @@ const TRANSLATORS = {
 
 const noop = () => undefined;
 
-/** What a spec asks the page to hold: a frame of `SCR-M01-20`, as plain words and ids. */
+/** What a spec asks the page to hold: a frame of the design, as plain words and ids. */
 export interface TermsFrame {
   reader: UiLanguage;
   wide: boolean;

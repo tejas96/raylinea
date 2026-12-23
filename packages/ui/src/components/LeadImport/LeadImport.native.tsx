@@ -19,7 +19,7 @@ import { LeadImportReport } from './LeadImportReport.native';
 import { LeadImportRows } from './LeadImportRows.native';
 
 /**
- * The Lead Import Wizard on the phone (`SCR-M02-05`, the 375 frames): the four-step track, the
+ * The Lead Import Wizard on the phone (the 375 frames): the four-step track, the
  * step, and its one act full width with its line under it — the preview's rows below that act, so
  * *Import* sits under the counts it is decided by. One column always; the page that holds it
  * scrolls. The file comes from the system's document picker (`onRequestFiles`).

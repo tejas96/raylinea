@@ -1,7 +1,7 @@
 import type { CoastLevel, Coordinate } from '@raylinea/domain';
 
 /*
- * The cells the weather tables are read by (`T-M05-005`): the globe cut into squares of a whole
+ * The cells the weather tables are read by: the globe cut into squares of a whole
  * fraction of a degree, so "what lies near this pin" is a look-up of a few cells and a little
  * arithmetic, with no map database. One rule for the storm points and both coast levels.
  */

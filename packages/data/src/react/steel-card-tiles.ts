@@ -35,7 +35,7 @@ import type { SteelTileFigures } from './steel-figures-view';
 import { type SteelFigures, shownOf } from './steel-shown';
 
 /**
- * The open line's frames on the card (`T-M05-005`, `A1`, `R01`): each ready frame and company frame a
+ * The open line's frames on the card: each ready frame and company frame a
  * tile with its section, its figures, whether they are still worked out or could not be made, and the
  * lightest marked once every weight is in — only among frames known to meet the market's sizes for
  * their height and its subsidy rules. Pure: the card hands it the maker's figures, and the lightest

@@ -131,7 +131,7 @@ describe('rolesUndoFailedToast — an undo that did not land says why', () => {
     });
   });
 
-  it('an undo nobody can confirm leads with the transport’s line alone (F8-36)', async () => {
+  it('an undo nobody can confirm leads with the transport’s line alone', async () => {
     const { t } = await createTranslator('en');
     expect(rolesUndoFailedToast(t, { kind: 'unconfirmed', failure: 'no_answer' }, facts)).toEqual({
       tone: 'danger',

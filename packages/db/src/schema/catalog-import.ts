@@ -65,12 +65,12 @@ export const catalogImportRowFailure = pgEnum(
 const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
 
 /**
- * One spreadsheet import (`T-M01-030`, `M01-41`): the stored price list it reads and where the job
+ * One spreadsheet import: the stored price list it reads and where the job
  * is. The file's name and saved date are what the device's picker gave — the store keeps neither —
  * and `sheets` is what the read step counted in the file, null until it has read it.
  *
  * Tenant-scoped, all four always. SELECT, INSERT and UPDATE for `app_user`: a job moves through its
- * states and is kept — nothing purges a report (`M01-41`: kept and re-openable).
+ * states and is kept — nothing purges a report (kept and re-openable).
  */
 export const catalogImportJob = pgTable(
   'catalog_import_job',
@@ -133,7 +133,7 @@ export const catalogImportJob = pgTable(
 );
 
 /**
- * One filled row of an import's sheet and the matching pass's verdict on it (`T-M01-030d`): its
+ * One filled row of an import's sheet and the matching pass's verdict on it: its
  * cells, what the person answered, and what the pass made of it — the outcome, why it needs
  * attention, and the item it matched. The counts are read off these rows, never stored.
  *
@@ -166,7 +166,7 @@ export const catalogImportRow = pgTable(
     /**
      * The items the row's brand and model named, whatever its outcome: the one it matched, the one
      * a question is about, or the candidates it asks between. What a question names and what a
-     * left-out row's *Price before* reads (D129); empty on a row judged before this was kept.
+     * left-out row's *Price before* reads; empty on a row judged before this was kept.
      */
     namedItems: jsonb('named_items').$type<readonly ImportNamedItem[]>().notNull().default([]),
     /** On a `repeated_in_file` row, the sheet row number of the earlier row naming its product. */

@@ -19,7 +19,7 @@ import { roofMaterialWord } from './studio-roof-list';
 type T = Translator['t'];
 
 /**
- * The card that offers a layout (`T-M05-004`): its pictures, its numbers, what it says of them and its
+ * The card that offers a layout: its pictures, its numbers, what it says of them and its
  * yes. kW, kWp and kWh are never translated.
  */
 const CARD = {

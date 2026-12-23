@@ -28,7 +28,7 @@ import { useCallback, useEffect, useInsertionEffect, useMemo, useRef, useState }
 import { useSunPlay } from './sun-play';
 import { type SceneLightView, sceneLightViewOf } from './sun-sky-view';
 
-/** The time strip's moves (`T-M05-002`, part g, board G8–G13). */
+/** The time strip's moves. */
 export interface SunBarMoves {
   /**
    * The strip opens, in the 3D view or LiDAR: on the day and the time the person last picked, else

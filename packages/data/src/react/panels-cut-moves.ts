@@ -9,7 +9,7 @@ import type { PanelsCommit } from './panels-commit';
 import type { PanelsMoves } from './panels-screen-view';
 import type { CutAsks, CutNow } from './use-panel-cut';
 
-/** The ways out for panels that no longer fit (`T-M05-004`, S28): each is one change, one Undo step. */
+/** The ways out for panels that no longer fit: each is one change, one Undo step. */
 export function cutMoves(context: {
   readonly dispatch: (event: PanelsStepEvent) => void;
   readonly commit: PanelsCommit;

@@ -31,8 +31,8 @@ const assigneeUnavailable = () =>
   );
 
 /**
- * Assignment (`M02-27`…`M02-31`): the picker's people with their load, the one-tap assign that
- * loses a race honestly (`M02-67`), and a selection to one person. Every assignment is recorded
+ * Assignment: the picker's people with their load, the one-tap assign that
+ * loses a race honestly, and a selection to one person. Every assignment is recorded
  * with the assignee's load at that moment, and the new owner is told once per act.
  */
 @Injectable()
@@ -104,7 +104,7 @@ export class CrmAssignService {
   /**
    * The `lead_assigned` notice: the push's clock, read before the write, and its words in every
    * language once the write knows what it gave — one lead as it reads in a list (its name, or its
-   * number while it has none, `M02-03`), or how many.
+   * number while it has none), or how many.
    */
   private async noticeOf(
     tenantId: string,

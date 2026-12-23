@@ -1,5 +1,5 @@
-/* ForecastCard — the owner home's forecast (`T-M13-007`). */
-/* The forecast (`T-M13-007`): one bar split by stage, then a row per stage. The hues are the
+/* ForecastCard — the owner home's forecast. */
+/* The forecast: one bar split by stage, then a row per stage. The hues are the
    chart's own; each row's words carry the fact, the dot only ties it to its part of the bar. */
 .hg-owner-forecast-bar {
   display: flex;

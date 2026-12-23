@@ -27,7 +27,7 @@ const partPaid = (amount: number, received: number): KeptPart => ({
   floor: minorUnits(received),
 });
 
-describe('scheduleInForce — paid parts stay, the rest is split by the new plan (M08-50, M11-14)', () => {
+describe('scheduleInForce — paid parts stay, the rest is split by the new plan', () => {
   it.each([
     [
       'the advance is paid: the three parts after it share what is left, 60:20:10',

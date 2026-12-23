@@ -39,7 +39,7 @@ const atReady = at(readySteps);
 const closed = at({ ...readySteps, ready: 'completed' });
 const closedFromTeam = at({ ...readySteps, ready: 'skipped' });
 
-describe('setupStepOwed — the setup step a session is asked for (M01-10, F3-03)', () => {
+describe('setupStepOwed — the setup step a session is asked for', () => {
   it.each([
     { who: 'an owner whose company resumes at the language step', user: owner, read: atLanguage },
     { who: 'an owner who holds a second role', user: ownerWhoSells, read: atLanguage },

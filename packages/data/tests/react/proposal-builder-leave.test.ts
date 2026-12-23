@@ -3,8 +3,8 @@ import type { BuilderSaveState } from '../../src/react/proposal-builder-frame';
 import { builderHoldsChange } from '../../src/react/proposal-builder-leave';
 
 /**
- * The builder's way out asks first only while the screen shows what the server does not hold
- * (`T-M06-023`): the web's leave guard and the phone's `usePreventRemove` both read this one rule.
+ * The builder's way out asks first only while the screen shows what the server does not hold:
+ * the web's leave guard and the phone's `usePreventRemove` both read this one rule.
  */
 describe('builderHoldsChange', () => {
   it('a draft not read yet holds nothing', () => {

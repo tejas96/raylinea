@@ -19,7 +19,7 @@ const chipsOf = (chips: readonly number[]): string => {
 };
 
 /**
- * Every row in one list, by roof (`T-M05-004`, S30, G17): its panels in the colours of their sun, how
+ * Every row in one list, by roof: its panels in the colours of their sun, how
  * many, and the sun they keep. A tap picks it on the roof, where a small one is as easy to find as a long
  * one; a second tap closes the list, and the row's own bar stands there.
  */

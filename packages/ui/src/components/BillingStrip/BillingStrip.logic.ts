@@ -31,8 +31,8 @@ export function billingStripOf(
 /**
  * Billing Home's and Plan Selection's own strip: no act, no amount and no cap, since `Needs you`
  * and the plans carry them, and no trial count, which their plan chip carries. It shows its state
- * to whoever opens the page (`M12-56`: seeing state is everyone's); the shell's banner audience
- * (`M12-40`) is the shell's.
+ * to whoever opens the page (seeing state is everyone's); the shell's banner audience
+ * is the shell's.
  */
 export function pageStripOf(
   standing: BillingStanding,
@@ -130,7 +130,7 @@ function trialEnd(facts: BillingStripFacts, format: MarketFormat): string {
   return format.date(facts.standing.trialEndsAt ?? facts.standing.stateEnteredAt);
 }
 
-/** A dead state: what paused and the four things that always work (`BM-32`). */
+/** A dead state: what paused and the four things that always work. */
 function deadView(
   facts: StripFacts,
   { words }: BillingStripContext,

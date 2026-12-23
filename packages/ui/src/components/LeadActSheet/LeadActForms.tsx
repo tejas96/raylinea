@@ -26,7 +26,7 @@ export interface FormFrame {
 
 type FormOf<K extends LeadActForm['kind']> = Extract<LeadActForm, { kind: K }>;
 
-/** Log activity (`M02-43`): a call and how it ended, with an optional note — or a note alone. */
+/** Log activity: a call and how it ended, with an optional note — or a note alone. */
 export function LogForm({
   form,
   pending,
@@ -95,7 +95,7 @@ export function LogForm({
   );
 }
 
-/** Snooze (`M02-51`): the wake day is required, tomorrow at the earliest. */
+/** Snooze: the wake day is required, tomorrow at the earliest. */
 export function SnoozeForm({
   form,
   pending,
@@ -129,7 +129,7 @@ export function SnoozeForm({
   );
 }
 
-/** Disqualify (`M02-42`): one of the six reasons, or the act cannot complete. */
+/** Disqualify: one of the six reasons, or the act cannot complete. */
 export function DisqualifyForm({
   form,
   pending,
@@ -166,7 +166,7 @@ export function DisqualifyForm({
   );
 }
 
-/** Junk (`M02-55`): what it does is the sheet's line; the send is the one act. */
+/** Junk: what it does is the sheet's line; the send is the one act. */
 export function JunkForm({ form, pending, failure }: FormFrame & { form: FormOf<'junk'> }) {
   return (
     <ActSend

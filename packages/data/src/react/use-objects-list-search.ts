@@ -3,7 +3,7 @@ import { type ObjectGroup, type ObjectListed, objectGroupsMatching } from '@rayl
 import { useMemo, useState } from 'react';
 
 /**
- * The Objects list's search (`T-M05-003`, owner pick 2026-12-07): what is typed, and the kinds it
+ * The Objects list's search (owner pick 2026-12-07): what is typed, and the kinds it
  * finds in. `say` reads a thing as the screen names it — its name and its place in the reader's
  * language — so a search finds what the person sees. It starts empty each time the list opens.
  */

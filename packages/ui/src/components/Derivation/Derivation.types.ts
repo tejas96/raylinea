@@ -4,9 +4,9 @@ import type { ReactNode } from 'react';
 /**
  * The four things a long-form explanation can be, plus `note`.
  *
- * - `formula` — `M05-72`'s *formula in words*.
- * - `assumption` — `MS6-47`'s "nominal — engineer to confirm".
- * - `boundary` — `MS7-22`'s model boundary, *stated in the surface that uses it*.
+ * - `formula` — the *formula in words*.
+ * - `assumption` — "nominal — engineer to confirm".
+ * - `boundary` — the model boundary, *stated in the surface that uses it*.
  * - `exclusion` — what the figure leaves out.
  */
 export type DerivationKind = 'formula' | 'assumption' | 'boundary' | 'exclusion' | 'note';

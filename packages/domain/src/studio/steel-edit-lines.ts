@@ -14,7 +14,7 @@ import { handWasOf, toMm, withHand } from './steel-edit';
 import { handChangedOn } from './steel-hand-side';
 
 /**
- * How a hand change of a row's legs reaches the design (`T-M05-005`): the first change of a part on a
+ * How a hand change of a row's legs reaches the design: the first change of a part on a
  * line writes ALL lines of its row down, each with an id that never changes, and names the line it
  * changes by that id ever after. Every act on legs, feet, bolts, braces and beams stands on this one
  * writer.

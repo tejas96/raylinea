@@ -24,7 +24,7 @@ import type { SteelFrameId } from './steel-ids';
 import type { SetNumber, SetShare, SteelPurlinCount } from './steel-values';
 
 /**
- * A frame of a design's steel (`T-M05-005`): what holds its panels, the size of each part, the feet,
+ * A frame of a design's steel: what holds its panels, the size of each part, the feet,
  * the bolts and every other number the maker used, copied in, so a market fact that changes later
  * moves nothing.
  */

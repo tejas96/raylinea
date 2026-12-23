@@ -6,7 +6,7 @@ import type { PanelFacts, PanelRow } from './panels';
 import { STEEL_LAID_LENGTH } from './steel-values';
 
 /**
- * A row's `laid` (`T-M05-005`): a short sum of its panels and where they stand, kept on its steel
+ * A row's `laid`: a short sum of its panels and where they stand, kept on its steel
  * row, so the Structure step knows which rows changed while it was away. It is 12 lowercase letters
  * and digits, as every reader since the steel was first saved takes it, and its head says how it was
  * made:

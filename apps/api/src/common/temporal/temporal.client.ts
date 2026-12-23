@@ -8,7 +8,7 @@ import { ENV } from '../../config/env';
  *
  * Both halves of identity — the certificate that says who is calling and the signed token that
  * says what it may do — are read by `@raylinea/env/server`, the one reader both this app and
- * the worker use (ADR-0025).
+ * the worker use.
  */
 export async function createTemporalClient(): Promise<Client> {
   const connection = await Connection.connect({
@@ -27,7 +27,7 @@ export async function createTemporalClient(): Promise<Client> {
 }
 
 /**
- * The client, connected on FIRST USE rather than at boot (owner ruling, `T-FPLAT-064`). The
+ * The client, connected on FIRST USE rather than at boot (owner ruling). The
  * environment is still validated when the process starts — a misconfigured service refuses to
  * boot — but the socket opens only when a workflow is first started, signalled or queried. So an
  * api whose work is reads keeps serving them while Temporal is down, and a test that starts no

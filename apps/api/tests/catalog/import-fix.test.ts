@@ -1,5 +1,5 @@
 /*
- * The import's row fix (`T-M01-030e` AC-1, AC-12), against REAL state: a typed cell, a row left
+ * The import's row fix, against REAL state: a typed cell, a row left
  * out or brought back, or an answer re-judges every row naming the fixed row's product, the counts
  * move with it, and the verdicts stored are the ones a whole new pass would give. No platform item
  * changes. What a fix refuses is `import-fix-refusals.test.ts`.

@@ -20,7 +20,7 @@ import { CrmTasksRepository, type TaskActOutcome } from './crm.tasks.repository'
 import type { LeadReader } from './internal/reader';
 
 /**
- * Follow-up tasks (`M07-05`): added on a lead for its owner or a named person, and
+ * Follow-up tasks: added on a lead for its owner or a named person, and
  * done or reopened by whoever holds them. Overdue is the screen's to derive from `dueAt`.
  */
 @Injectable()
@@ -71,7 +71,7 @@ export class CrmTasksService {
         'NUMBER_NOT_DIALLABLE',
         'This number is marked wrong or do-not-call, so no call can be set.',
         HttpStatus.UNPROCESSABLE_ENTITY,
-        [{ path: 'kind', issue: 'a number someone may dial (M02-44)' }],
+        [{ path: 'kind', issue: 'a number someone may dial' }],
       );
     }
     return this.replies.rowOf(outcome, route, reader.tenantId);
@@ -104,7 +104,7 @@ function taskOf(outcome: TaskActOutcome): Task {
   return outcome.task;
 }
 
-/** A due day before today on the company's clock, refused at its field (`F1-10`). */
+/** A due day before today on the company's clock, refused at its field. */
 function dueDayPast(): ContractException {
   return new ContractException(
     'VALIDATION_FAILED',

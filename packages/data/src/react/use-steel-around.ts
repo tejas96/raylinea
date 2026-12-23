@@ -21,7 +21,7 @@ import { useSteelFollow } from './use-steel-follow';
 import { useSteelFrames } from './use-steel-frames';
 
 /**
- * What stands round the Structure step's own work (`T-M05-005`): what changed while it was away, the
+ * What stands round the Structure step's own work: what changed while it was away, the
  * company's own frames and the engineer's list, each opened from More and closed back to the bar.
  */
 export function useSteelAround(input: {

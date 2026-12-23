@@ -5,7 +5,7 @@ import { panelsOfKwp } from './panel-size';
 import type { PanelRow, StudioPanels } from './panels';
 
 /**
- * The layout changed later (`T-M05-004`, S22, S29): the rows a person changed stay, the new ones go round
+ * The layout changed later: the rows a person changed stay, the new ones go round
  * them, and the card counts them together.
  */
 

@@ -3,7 +3,7 @@ import type { ThemePalette } from '@raylinea/theme';
 import { BoxGeometry, CanvasTexture, Matrix4, PlaneGeometry, SRGBColorSpace, Vector3 } from 'three';
 
 /**
- * The panels' meshes (`T-M05-004`, plan §10): one shape for every panel of a model, placed by a
+ * The panels' meshes (plan §10): one shape for every panel of a model, placed by a
  * matrix each, and its glass drawn once on a canvas with its frame and its cell lines, so a roof of
  * a thousand panels is a few draws. Scene space: x east, y up, z south.
  */

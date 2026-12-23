@@ -13,7 +13,7 @@ import { sceneVectorAt } from './scene-point';
 import type { SteelInScene } from './steel-in-scene';
 
 /**
- * The cameras the Structure step's views take over from the studio's own (`T-M05-005`): straight down
+ * The cameras the Structure step's views take over from the studio's own: straight down
  * on a table for the leg plan (`P04`), and the eye under the panels for the walk (`P07`). Each stands
  * in the studio rig's place while its view is open; × Back gives the studio its own camera again.
  */

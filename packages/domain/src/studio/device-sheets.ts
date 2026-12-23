@@ -1,17 +1,17 @@
 /**
- * What the datasheet of each device the wiring uses says (`T-M05-006`): an inverter, a battery, a small
+ * What the datasheet of each device the wiring uses says: an inverter, a battery, a small
  * inverter and an optimiser. The host's catalog holds its items in these shapes, and the studio copies
  * one in (`CopiedFacts`), so the studio reads no catalog. A fact added later is optional, or every stored
  * item stops parsing; one that is missing reads as "not known", never as zero.
  */
 
-/** `custom` carries the person's own words beside it (`M06-30`): a chemistry no member names. */
+/** `custom` carries the person's own words beside it: a chemistry no member names. */
 export const BATTERY_CHEMISTRIES = ['lfp', 'nmc', 'lead_acid', 'custom'] as const;
 export type BatteryChemistry = (typeof BATTERY_CHEMISTRIES)[number];
 
 /**
  * A string inverter, one with a battery port, one big box that DC combiners feed, or one that runs a site
- * with no grid (`T-M05-006`).
+ * with no grid.
  */
 export const INVERTER_SORTS = ['string', 'hybrid', 'central', 'off_grid'] as const;
 export type InverterSort = (typeof INVERTER_SORTS)[number];

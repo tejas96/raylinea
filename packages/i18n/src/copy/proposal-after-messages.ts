@@ -5,9 +5,9 @@ import type { Translator } from '../runtime';
 type T = Translator['t'];
 
 /**
- * The words of a composed message's sheet (`M06-53`, `F5-48`, `F5-68`): the proposal's share, the
+ * The words of a composed message's sheet: the proposal's share, the
  * thank-you after an Accept and the evening-before crew message. Each says a person sends it; none
- * claims a delivery (`F5-28`).
+ * claims a delivery.
  */
 const MESSAGE = {
   shareTitle: /*i18n*/ { id: 'Share with {name}' },
@@ -59,7 +59,7 @@ export interface MessageSheetFacts {
   readonly segment: DealSegment | null;
   /** The language the message is written in, in its own name. */
   readonly language: string;
-  /** The first send goes out with no tax number (`M01-24`): the main act then reads "Send without it". */
+  /** The first send goes out with no tax number: the main act then reads "Send without it". */
   readonly withoutTaxNumber?: boolean;
 }
 
@@ -89,7 +89,7 @@ export function messageSheetWords(t: T, kind: MessageSheetKind, facts: MessageSh
   };
 }
 
-/** The first-send notice (`M01-24`, `M01-29`): the market's tax name, and who can add the number. */
+/** The first-send notice: the market's tax name, and who can add the number. */
 export function taxNumberNoticeWords(
   t: T,
   facts: { readonly taxName: string; readonly mayAdd: boolean; readonly ownerName: string | null },

@@ -35,7 +35,7 @@ function thingRoomOf(frame: HTMLElement | null): RevealRoom {
 
 /**
  * A thing picked from the Objects list, or one whose sheet opens, is brought into the free room by
- * the smallest move (`T-M05-003`): clear of the tool columns, its bar and the sheet, as a roof's
+ * the smallest move: clear of the tool columns, its bar and the sheet, as a roof's
  * sheet keeps its roof above it. Each pick and each sheet asks once; the zoom and angle stay.
  */
 export function useThingReveal(

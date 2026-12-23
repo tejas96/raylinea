@@ -9,7 +9,7 @@ import type { PlanCardFigure, PlanCardLine } from '../PlanCard/PlanCard.types';
 export type BookPlan = PublicPricingRead['plans'][number];
 export type PlanPower = ScaledPower | 'unlimited' | 'custom';
 
-/** A plan's book values in the reader's words — `@raylinea/i18n`'s `planWords` (`SCR-M12-01`'s too). */
+/** A plan's book values in the reader's words — `@raylinea/i18n`'s `planWords`. */
 export interface PlanBookWords {
   // biome-ignore lint/plugin/copy-prop-type: a book value — a figure in the market's grouping
   limit(limit: TierLimit): string;
@@ -27,7 +27,7 @@ export interface PlanBookWords {
 /**
  * Every word the plans screen says — `@raylinea/i18n`'s `planSelectionWords` gives them. A
  * sentence holding a figure carries it as `FIGURE_SLOT`, so the reader's language places it and the
- * screen draws it in mono (`F7-09`).
+ * screen draws it in mono.
  */
 export interface PlanSelectionWords {
   readonly view: BillingViewWords;
@@ -171,9 +171,9 @@ export interface PlanSelectionWords {
   /** `From ₹24,999 / mo`: the price is a `FIGURE_SLOT`. */
   enterpriseFrom(cycle: BillingCycle): TranslatedText;
   failure(why: string): TranslatedText;
-  /** `Prices exclude GST`, once the platform is registered for the scheme (`F1-29`). */
+  /** `Prices exclude GST`, once the platform is registered for the scheme. */
   pricesExclude(scheme: string): TranslatedText;
-  /** Whose act a plan change is, for a person who is not the Owner (`M12-56`). */
+  /** Whose act a plan change is, for a person who is not the Owner. */
   scope(owners: TenantOwners | null): TranslatedText | null;
   /** A pack's own label in the reader's language — the market's name in the source line. */
   packText(label: PackLabel): TranslatedText;

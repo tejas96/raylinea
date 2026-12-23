@@ -82,7 +82,7 @@ export function LineTargets({
 }
 
 /**
- * The picked line on a roof (`T-M05-002`, the pencil plan's 4.3): its × at its middle takes it
+ * The picked line on a roof (the pencil plan's 4.3): its × at its middle takes it
  * off, and a drag on either end slides it along the edge or line it sits on — as a picked corner's
  * × and a corner's dot do.
  */

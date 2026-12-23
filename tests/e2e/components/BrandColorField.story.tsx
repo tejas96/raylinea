@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { BRAND_COLOUR_WORDS } from '../support/brand-colour-words';
 
 /**
- * The colour field as `SCR-M01-18` mounts it beside the live preview: the words hold functions
+ * The colour field as the design mounts it beside the live preview: the words hold functions
  * the field calls while it renders, and the colour lives here, in the browser, arriving only
  * through `onChange` — a value handed to `mount` never changes.
  */

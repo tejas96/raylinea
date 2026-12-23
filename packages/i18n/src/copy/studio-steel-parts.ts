@@ -7,7 +7,7 @@ import { saidRowsOf } from './studio-steel-said';
 type T = Translator['t'];
 
 /**
- * Parts in the Structure step (`T-M05-005`): every part of the steel by its group, the kilos, the
+ * Parts in the Structure step: every part of the steel by its group, the kilos, the
  * whole bars to buy and their price for a reader who may see it. A section's name, mm, kg and a bolt's
  * size are never translated; nothing says strong, safe or enough.
  */

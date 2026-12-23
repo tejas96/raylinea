@@ -4,7 +4,7 @@ import type { GroundPoint } from './ground';
 import { LINE_UP_LIFT_MAX_M, LINE_UP_STEP_M, type SiteLineUp } from './site-data';
 
 /**
- * LiDAR (`T-M05-002`, the LiDAR board): Google's height map as a lit 3D scan in the studio's own 3D
+ * LiDAR (the LiDAR board): Google's height map as a lit 3D scan in the studio's own 3D
  * view, with the person's drawn roofs on it. One look of three — Photo, Heights, Sunlight — Compare
  * (the drawn roofs against the scan) and Scan height as two thin rows, the time strip; a tap on a
  * roof opens the studio's own roof sheet. This file holds the view's state and the map's line-up;

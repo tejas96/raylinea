@@ -1,8 +1,8 @@
 import type { BrandColorSpecimenProps } from './BrandColorField.types';
 
 /**
- * The document context, and the ONLY thing the tenant colour paints. F7-07 makes the operator
- * application identical for every tenant, so this control writes no token and touches no ancestor
+ * The document context, and the ONLY thing the tenant colour paints. The operator application is
+ * identical for every tenant, so this control writes no token and touches no ancestor
  * style — the inline colours below are the tenant's data inside a specimen, nothing more. It
  * prints no figure: an untiered amount has no place on a screen of the tenant's own values.
  */

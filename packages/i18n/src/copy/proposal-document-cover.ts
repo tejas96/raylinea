@@ -10,7 +10,7 @@ import type { Translator } from '../runtime';
 import { wordsAroundFigure } from './assembled';
 
 /**
- * The cover's words (`M06-51`), built over a draft's value set as it stands: the cover is drawn from
+ * The cover's words, built over a draft's value set as it stands: the cover is drawn from
  * step 1, before any price is typed, so nothing here reads the money but the payable's own label.
  * The document's other pages take `proposalPageWords`, which carries these.
  */

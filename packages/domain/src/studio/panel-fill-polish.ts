@@ -3,7 +3,7 @@ import { type Bands, STRETCH_LEAST_M, type StackAsk } from './panel-fill-stack';
 import { type LaidTable, LINE_STEP_M, type TableKind, tableOn } from './panel-fill-tables';
 
 /**
- * What is left over, filled (`T-M05-004`): a table is put wherever one still fits, and then each
+ * What is left over, filled: a table is put wherever one still fits, and then each
  * table in turn is taken out to see whether others fill its ground better. It only ever keeps a
  * better layout. For the small roof, where each panel counts.
  */

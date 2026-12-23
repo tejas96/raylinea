@@ -10,7 +10,7 @@ import type { RoofCrossing } from './roof-sheet-rows';
 import { STICKS_OUT_MIN_M, sticksOutM } from './roof-sticks-out';
 
 /**
- * What a roof crosses as it is changed (`T-M05-002`, part e, E131, board 10.3): its walls rising
+ * What a roof crosses as it is changed: its walls rising
  * above a roof standing on it, its ridge through a higher roof it meets, its top sunk below the
  * parapet of the roof it stands on, or a part of it past its roof's edge. Each is allowed and
  * marked to check, never refused: the screen lights what is crossed and names it.

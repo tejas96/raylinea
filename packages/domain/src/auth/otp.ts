@@ -6,7 +6,7 @@
  *
  * The phone pair that used to sit beside them — the `+91` calling code and the 10-digit
  * national length — is a MARKET fact, not a protocol one, and moved into `pack.formats`
- * (`format/pack.ts`, `F1-49`) when the format slice landed. Read `IN_FORMATS.phone`.
+ * (`format/pack.ts`) when the format slice landed. Read `IN_FORMATS.phone`.
  */
 export const OTP_LENGTH = 6;
 /** Seconds. Surfaced so client countdowns cannot disagree with the issuer. */

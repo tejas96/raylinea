@@ -1,5 +1,5 @@
 /**
- * Where the sun chart's compass starts (`T-M05-002`, part g, board G10): at a point no day's sun
+ * Where the sun chart's compass starts: at a point no day's sun
  * passes, so each day is one arc. North first, as most of India's sun stays south of it; south
  * first where the sun passes north; east first in the tropics, where June's sun passes north and
  * December's south. Every sun rises in the east half and sets in the west, so east or west never

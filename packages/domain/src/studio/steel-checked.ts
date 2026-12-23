@@ -2,12 +2,12 @@ import type { WalkId } from './steel';
 import type { SteelClash } from './steel-said';
 
 /**
- * What the steel's checker marks (`T-M05-005`, plan §7.5), one kind of fault each: types only, on the
+ * What the steel's checker marks (plan §7.5), one kind of fault each: types only, on the
  * index, so the engineer's list names each without reaching the checker (`steel-faults.ts`). A foot's
  * part is one of the maker's own kinds of small part, or a plate, a mat or a base rail's end.
  */
 
-/** The walkways' faults: a later part of `T-M05-005` finds them and passes them in (`walks`). */
+/** The walkways' faults: another part finds them and passes them in (`walks`). */
 export interface SteelWalkFault {
   readonly kind:
     | 'walk_under_glass'

@@ -6,7 +6,7 @@ import { bodyAt } from '../errors/errors';
 export type SearchAsk = NonNullable<Parameters<ApiClient['search']['search']>[0]>['query'];
 
 /**
- * Global search (`F6-24`, `T-FPLAT-020`): leads, customers, people and catalog items in one read,
+ * Global search: leads, customers, people and catalog items in one read,
  * each group only what the searcher may open, in every billing state.
  */
 export interface SearchRepository {

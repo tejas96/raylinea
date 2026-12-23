@@ -23,7 +23,7 @@ import {
 } from './support';
 
 /**
- * A person's moves on the wire (`M08-14`, `M08-51`, rulings 2026-11-10): forward to the next stage
+ * A person's moves on the wire (rulings 2026-11-10): forward to the next stage
  * only, *Dispatched* with its crew, one stage back, undo of one's own last move, cancel with its
  * reason — and every refusal answered with domain's reason, the project left where it stood.
  */

@@ -14,7 +14,7 @@ import type { PanelsTotal, WayUpShown } from './panels-screen-view';
 import type { PanelSuns } from './use-panel-suns';
 import type { SunYieldRead } from './use-sun-yield';
 
-/** The design's panels in one line (`T-M05-004`, S36), and what the place people come up opens. */
+/** The design's panels in one line, and what the place people come up opens. */
 
 interface Rows {
   readonly rows: readonly PanelRow[];

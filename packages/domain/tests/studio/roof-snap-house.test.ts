@@ -9,7 +9,7 @@ import { drawing, drawTargetsOf } from '../../src/studio/roof-step-draw';
 import { box, designOf, roofOf } from './roof-meet-support';
 
 /**
- * The magnet helps on the house in hand alone (`T-M05-002`, parts b and e): a roof of another
+ * The magnet helps on the house in hand alone: a roof of another
  * building gives a drawing nothing — no corner, no wall, no line across the map — and where two
  * lines cross, the corner stays on one of them with a ghost at the crossing, taken only by a tap on
  * the ghost itself.

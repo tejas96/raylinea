@@ -27,9 +27,9 @@ import { atGateway } from './internal/at-gateway';
 import { PlanPriceAdminRepository } from './plan-price.admin.repository';
 
 /**
- * Conversion's and reactivation's first half (`M12-54`, `M12-08`): a trial, or a dead row, picks a
+ * Conversion's and reactivation's first half: a trial, or a dead row, picks a
  * tier and a cycle, and the gateway's hosted page opens on the rail the market's ladder names for
- * it (`M12-11`). A trial stays `trialing` with everything it had until the gateway says the page
+ * it. A trial stays `trialing` with everything it had until the gateway says the page
  * was paid; the charge path then makes the plan the row's own — or, on a dead row, starts a new
  * row with it. One open page per subscription, so two can never both collect.
  */
@@ -102,7 +102,7 @@ export class CheckoutService {
   /**
    * The subscription's one open hosted page for this pick: the same page again while it can take
    * money, else the unpaid one closed and a new one opened. A conversion and an upgrade's
-   * part-cycle charge (`M12-48`) share it, so one subscription never holds two pages that collect.
+   * part-cycle charge share it, so one subscription never holds two pages that collect.
    * `refused` names the caller's own conflict code.
    */
   async openPage(
@@ -171,7 +171,7 @@ export class CheckoutService {
   }
 
   /**
-   * Closes an upgrade's page still open on the row (`M12-48`), so a plan change that does not pay
+   * Closes an upgrade's page still open on the row, so a plan change that does not pay
    * on it leaves no page pricing a plan the row is leaving. Money already taken on it goes through
    * the charge path first, and the change is refused, as a new pick is.
    */
@@ -189,8 +189,8 @@ export class CheckoutService {
   /**
    * Closes the open page before a new pick opens one — unless the gateway took money on it: that
    * charge goes through the charge path, which converts the company on the plan it paid for, and
-   * the new pick is refused. A paid page is never closed, so a company can never pay two
-   * (`M12-09`). The gateway is asked again after the cancel, while the row is still open, so a
+   * the new pick is refused. A paid page is never closed, so a company can never pay two.
+   * The gateway is asked again after the cancel, while the row is still open, so a
    * payment made in between still converts; a row a charge closed first refuses the pick. The
    * cancel is safe to send again (the port's promise), so a lost answer is fixed by a retry.
    */
@@ -239,7 +239,7 @@ export interface HostedPage {
   readonly planPriceId: string;
   readonly route: CollectionRoute;
   readonly gatewayPlanRef: string;
-  /** What the gateway collects on it, tax included once registered (`F1-29`). */
+  /** What the gateway collects on it, tax included once registered. */
   readonly amount: MinorUnits;
   readonly currencyCode: string;
   /** Until when the page is ours to hand out again. */
@@ -265,8 +265,8 @@ interface PageWindow {
 }
 
 /**
- * A running trial converts: its page takes no money after the trial ends (`M12-54`). A dead row
- * reactivates (`M12-08`): its page stays open for a day — but a cancelled row still running opens
+ * A running trial converts: its page takes no money after the trial ends. A dead row
+ * reactivates: its page stays open for a day — but a cancelled row still running opens
  * one that stays open until its period ends, where its new period begins, so no day is paid twice.
  * A live row past its trial has nothing to buy here.
  */

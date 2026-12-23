@@ -6,7 +6,7 @@ import { AT, aProject, PROJECT_ID, READER, TODAY } from './projects-fixtures';
 import { actRefused, answerNext, mountedOver, origin, settle, writesSent } from './projects-origin';
 
 /**
- * One project when it is not where the person thinks (`SCR-M08-02`, ruling 16): an address that
+ * One project when it is not where the person thinks (ruling 16): an address that
  * names no project, a move another person made first — read again and named — and a proof that
  * came early, which asks in its own sheet before anything is sent.
  */

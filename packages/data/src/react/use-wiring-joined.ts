@@ -20,7 +20,7 @@ export interface JoinedRead extends FreeJoined {
 const metresOf = ({ strings }: WiringCables): number =>
   strings.reduce((sum, { metres }) => sum + metres, 0);
 
-/** The string that takes all the panels on none (`T-M05-006`, `E02`), looked for once: a big site takes a while. */
+/** The string that takes all the panels on none, looked for once: a big site takes a while. */
 export function useWiringJoined(input: {
   /** `null` while the card about them is not open. */
   readonly works: WiringWorks | null;

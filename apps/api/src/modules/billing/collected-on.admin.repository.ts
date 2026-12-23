@@ -16,7 +16,7 @@ import {
 import { eq } from 'drizzle-orm';
 
 /**
- * Which subscription a charge on a gateway ref lands on (`M12-09`): the read every charge fact
+ * Which subscription a charge on a gateway ref lands on: the read every charge fact
  * starts from, on the admin pool, since the gateway's messages cross every company.
  */
 
@@ -34,14 +34,14 @@ export interface Conversion {
   /** The Owner who opened it; null on a page opened before it was recorded. */
   readonly openedBy: string | null;
   /**
-   * The page was opened after its row died, so its charge starts a new row (`M12-08`). A trial's
+   * The page was opened after its row died, so its charge starts a new row. A trial's
    * own page paid after the trial ended is not one: that charge is dead, and alerted.
    */
   readonly reactivates: boolean;
 }
 
 /**
- * An upgrade's part-cycle page (`M12-48`), open on the live row it moves: its charge moves the row
+ * An upgrade's part-cycle page, open on the live row it moves: its charge moves the row
  * to the plan it pays toward and keeps the paid period's end.
  */
 export interface PlanChangePaid {
@@ -54,11 +54,11 @@ export interface PlanChangePaid {
   /** The plan and the paid period's end the charge was priced on: a row that moved is refused. */
   readonly fromPlanPriceId: string;
   readonly pricedThrough: number;
-  /** The Owner who opened it: the change is their act (`M12-56`). */
+  /** The Owner who opened it: the change is their act. */
   readonly openedBy: string | null;
 }
 
-/** A renewal payment link (`M12-11`): the invoice it collects and the period end it buys. */
+/** A renewal payment link: the invoice it collects and the period end it buys. */
 export interface Renewal {
   readonly invoiceId: string;
   readonly paysThrough: number;
@@ -70,7 +70,7 @@ export interface Renewal {
  * Which subscription a gateway subscription or payment link collects for. `plan_change`: an
  * upgrade's part-cycle page on its live row. `stray`: a checkout page that can convert nothing — a new pick closed it, or its live row already converted on another
  * page — so money on it is no subscription's to take. A page a dead row opened is reactivation,
- * though the row still names its old mandate (`M12-08`).
+ * though the row still names its old mandate.
  */
 export type CollectedOn =
   | {

@@ -8,7 +8,7 @@ import { useSettingsDrillDown } from '../settings/hooks/use-settings-drill-down'
 import { ShellPage } from '../shell/components/ShellPage';
 
 /**
- * The Roles reference behind `More` on the phone (`SCR-M01-14`, the 375 frames): the settings
+ * The Roles reference behind `More` on the phone (the 375 frames): the settings
  * page's bar, the twelve roles, who holds each and what each can do. Opened from Assign Roles, the
  * bar's way back names it and pops back to Team, still under this page, where the editor opens
  * again with the ticks it kept (`useAssignRoles`' `resume`).

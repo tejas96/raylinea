@@ -19,7 +19,7 @@ import { renewalServiceOf } from './renewal-bench';
 import { aDevelopmentGateway, entitlementServiceOf, RecordedAlerts, silentLogger } from './support';
 
 /**
- * The billing timers, against a migrated database (`M12-04`, `M12-06`, `M12-07`, `M12-52`).
+ * The billing timers, against a migrated database.
  *
  * The timers read every company, and other suites run beside this one. So every moment here sits
  * in 1990, where no row but this suite's lives: the timers never touch another suite's company.
@@ -37,7 +37,7 @@ const DAYS_LATE = 3;
 /** A new company is found the next run, minutes after it signs up. */
 const FIVE_MINUTES_AFTER_SIGNUP = 300_000;
 
-describe.skipIf(skip)('the billing timers (M12-04, M12-06, M12-52)', () => {
+describe.skipIf(skip)('the billing timers', () => {
   let pools: ReturnType<typeof openPools>;
   let timers: BillingService;
   let repository: BillingAdminRepository;

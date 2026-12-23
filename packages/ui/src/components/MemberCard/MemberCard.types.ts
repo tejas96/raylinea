@@ -27,7 +27,7 @@ export interface MemberInvite {
 }
 
 /**
- * **What a team row says of its person** (`SCR-M01-12`): the face with the status dot, the name with
+ * **What a team row says of its person**: the face with the status dot, the name with
  * *You* beside it for the reader, the status line, every preset held as a badge that wraps whole,
  * and an open invite's day of seven. Every word is the caller's.
  */
@@ -37,13 +37,13 @@ export interface MemberFacts {
   /** The reader's own card: the words of the badge beside the name. */
   youLabel?: TranslatedText;
   line: TranslatedText;
-  /** In F2's order, every one held — never capped (F2-10). */
+  /** In F2's order, every one held — never capped. */
   roles: MemberRole[];
   invite?: MemberInvite;
 }
 
 /**
- * **A person on the team, one row of the list's glass card** (`SCR-M01-12`, direction A): their
+ * **A person on the team, one row of the list's glass card** (direction A): their
  * facts, and the row's one act at its end, outside the target that opens the person.
  */
 export interface MemberRowProps extends MemberFacts {
@@ -55,7 +55,7 @@ export interface MemberRowProps extends MemberFacts {
   first: boolean;
 }
 
-/** The placeholder rows a team list shows while its read is out (`SCR-M01-12`, `m-loading`). */
+/** The placeholder rows a team list shows while its read is out (`m-loading`). */
 export interface MemberRowsLoadingProps {
   /** Required words — what is loading. A busy region with no name tells a screen reader nothing. */
   label: TranslatedText;
@@ -92,7 +92,7 @@ export interface MemberListWords {
 }
 
 /**
- * **A team list's body** (`SCR-M01-12`): the placeholder rows, the failure with *Try again*, the
+ * **A team list's body**: the placeholder rows, the failure with *Try again*, the
  * reader's own row with the teaching state, the empty state for a search with no match, or the
  * rows in one glass card. Drawn by the phone and by the web below the table's width from this one contract. A wide
  * web page hands its table in `records` and its table's loading in `waiting`, so the states around
@@ -119,7 +119,7 @@ export interface MemberListProps {
   actOf?: (row: TeamRow) => ReactNode;
   /** A row's open — the whole row; undefined for a row that opens nothing (Assign Roles opens an active person only). */
   openOf?: (row: TeamRow) => (() => void) | undefined;
-  /** The teaching state's act under its words — *Invite your first teammate* (`SCR-M01-12` m-teaching). */
+  /** The teaching state's act under its words — *Invite your first teammate*. */
   teachingAction?: ReactNode;
 }
 
@@ -136,7 +136,7 @@ export interface MemberPersonProps {
 }
 
 /**
- * **A row's one act** (`SCR-M01-12`): *Deactivate* quiet danger words, *Revoke invite* quiet
+ * **A row's one act**: *Deactivate* quiet danger words, *Revoke invite* quiet
  * words, *Invite again* the filled pill, each with its glyph (`MEMBER_ACT_LOOK`), at `sm` — at a
  * row's end and in the 1536 table's last cell alike.
  */
@@ -147,7 +147,7 @@ export interface MemberActProps {
   offReason?: TranslatedText;
   /** The act's write is out. */
   busy?: boolean;
-  /** What a screen reader hears — the act's words, then the person (D291). */
+  /** What a screen reader hears — the act's words, then the person. */
   spokenName: TranslatedText;
   onPress: () => void;
   /** Lets the caller send focus back to this act when a confirm it opened closes. */
@@ -155,27 +155,27 @@ export interface MemberActProps {
 }
 
 /**
- * **The confirm a Team act opens** (`SCR-M01-12`, m-deactivate, m-revoke, m-refused): a sheet at
+ * **The confirm a Team act opens** (m-deactivate, m-revoke, m-refused): a sheet at
  * 375 and a centred modal at 1536, a decision — not dismissible, no close button. On the refused
  * form the banner says what stopped it and the go button is off with its reason. The `roles` look
- * is Assign Roles' removal (`SCR-M01-13` m-confirm, d-confirm): a handle on the sheet, a `md`
+ * is Assign Roles' removal: a handle on the sheet, a `md`
  * modal with no tone, and the way back as a second line under the body.
  */
 export interface TeamConfirmProps {
   /** What the open confirm says; null while it is shut. The last words stay while it closes. */
   words: TeamConfirmWords | null;
-  /** `act` — a Team row act, as `SCR-M01-12` draws it (the default) · `roles` — a roles removal. */
+  /** `act` — a Team row act, as the design draws it (the default) · `roles` — a roles removal. */
   look?: 'act' | 'roles';
   busy: boolean;
   onGo: () => void;
   /** *Cancel*, or *Close* on the refused form. */
   onLeave: () => void;
-  /** A deactivation's open work and who takes it (`SCR-M01-12`); absent for every other act. */
+  /** A deactivation's open work and who takes it; absent for every other act. */
   reassign?: TeamConfirmReassignProps;
 }
 
 /**
- * **A deactivation's open leads, and who takes them** (`SCR-M01-12`, `M02-30`): the person's open-lead
+ * **A deactivation's open leads, and who takes them**: the person's open-lead
  * count, and the one row that opens the assign picker to choose who takes them all — moved in one
  * bulk assign, with the reason, before the person goes. Not choosing leaves them with the person.
  */
@@ -221,7 +221,7 @@ export interface TeamConfirmWords {
 }
 
 /**
- * **A team list's head** (`SCR-M01-12`): *Find in this list* and the Status chips with their counts,
+ * **A team list's head**: *Find in this list* and the Status chips with their counts,
  * held at the top while the list scrolls. Both screens draw it from this one contract; every word is
  * the caller's.
  */
@@ -266,7 +266,7 @@ export interface TeamReassignFacts {
 }
 
 /**
- * **A row act's confirm, with a deactivation's open work** (`SCR-M01-12`): `TeamConfirm`, and the one
+ * **A row act's confirm, with a deactivation's open work**: `TeamConfirm`, and the one
  * assign picker that chooses who takes the person's open leads. The confirm steps aside while the
  * picker is open and comes back with the choice — one layer at a time, so each is read.
  */

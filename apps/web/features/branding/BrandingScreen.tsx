@@ -29,11 +29,11 @@ import { BrandingUnread } from './components/BrandingUnread';
 import { RemoveLogoConfirm } from './components/RemoveLogoConfirm';
 
 /**
- * Branding behind `More` on the web (`SCR-M01-18`, `M01-50`): the proposal cover or the link page
+ * Branding behind `More` on the web: the proposal cover or the link page
  * as the customer gets them, and the logo, colour and letterhead that change them. What it draws
  * is `useBrandingScreen`'s, the phone's too; the page body is `BrandingSettings`. The web's own
  * parts are the picker, the full-size view, the two confirms and the leave guard (D1 A). Only a
- * person whose presets open the row reaches it (`F7-48`).
+ * person whose presets open the row reaches it.
  */
 export function BrandingScreen() {
   const screen = useBrandingScreen();

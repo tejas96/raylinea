@@ -32,7 +32,7 @@ import {
 import { barMarkOf } from './weather-units';
 
 /**
- * The weather played on the customer's own roofs (`T-M05-005`, `W01`–`W07`), for the chip shown: the
+ * The weather played on the customer's own roofs, for the chip shown: the
  * wind's sides round the roofs and its arrows over them, a storm's arrows from every side, the edge
  * strips, the water running to the drains, the longest bar growing in the sun, the deepest snow on the
  * panels. Nothing here is picked by a finger.

@@ -14,9 +14,9 @@ export const FOCUS_JOBS = [
   'sizing',
   'typing',
   'sheet',
-  /** A card of your picture's is open: North, the plan's or its unit (`T-M05-002d`). */
+  /** A card of your picture's is open: North, the plan's or its unit. */
   'picture',
-  /** Roofs or the material picker is open (`T-M05-002`, part e); a reader may open them too. */
+  /** Roofs or the material picker is open; a reader may open them too. */
   'roofs',
   /**
    * The picture panel is open: on a phone it opens at the foot, in the tools' and

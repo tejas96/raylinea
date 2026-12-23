@@ -33,7 +33,7 @@ const WHOLE_SHARE: Share = { parts: 1, ofParts: 1 };
 /**
  * `amount × rate × share`, rounded ONCE to the minor unit, half away from zero. This is the only
  * place money rounds: a second rounding, anywhere, is how a BOM and its proposal come to differ
- * by a paisa (`M11-08`).
+ * by a paisa.
  *
  * BigInt, not float: `amount × rate` passes 2^53 well inside numeric(14,3)'s range, and a float
  * would then carry the wrong paisa without a word.
@@ -104,7 +104,7 @@ export function proportionOf(amount: MinorUnits, share: Share): MinorUnits {
 }
 
 /**
- * What an amount typed INCLUDING a rate is before it (`M06-09`): `inclusive ÷ (1 + rate)`, rounded
+ * What an amount typed INCLUDING a rate is before it: `inclusive ÷ (1 + rate)`, rounded
  * once. The typed figure stays the authority — its tax is `inclusive − this`, so the two always
  * add up to what was typed.
  */

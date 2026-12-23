@@ -14,7 +14,7 @@ export interface NumberEntryPick {
 }
 
 /**
- * One number of a card, in one row (`T-M05-002` *Values*): its name, its value large, the slider first
+ * One number of a card, in one row: its name, its value large, the slider first
  * with − and +, and the small switch that turns it into a box to type and back. A slide is held, and
  * kept once on release.
  */

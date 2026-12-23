@@ -14,8 +14,8 @@ import { ProjectsPaymentsService } from './projects.payments.service';
 const RECORD = { capability: 'payments.record_payments' } as const;
 
 /**
- * A project's money (`M11`): the reads are every member's within the projects whose money they
- * may see — never the crew's (`M11-56`); recording and reversing are `F2.M11.record-payments`,
+ * A project's money: the reads are every member's within the projects whose money they
+ * may see — never the crew's; recording and reversing are `F2.M11.record-payments`,
  * waiving `F2.M11.waive-tranche`, sharing a request `F2.M11.send-request-message`.
  */
 @Controller()

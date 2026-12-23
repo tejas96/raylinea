@@ -43,7 +43,7 @@ const override = (over: Partial<Extract<CatalogReleaseSnapshot, { kind: 'overrid
     ...over,
   }) satisfies CatalogReleaseSnapshot;
 
-describe('changeKindOf — what one release line says about one item (M01-43)', () => {
+describe('changeKindOf — what one release line says about one item', () => {
   it('an item with no earlier line is added', () => {
     expect(changeKindOf(null, ownItem())).toBe('added');
     expect(changeKindOf(null, override({ hidden: true }))).toBe('added');
@@ -100,7 +100,7 @@ describe('changeKindOf — what one release line says about one item (M01-43)', 
   });
 });
 
-describe('readReleaseSnapshot — a stored line read whole, its amount re-minted (F1-07)', () => {
+describe('readReleaseSnapshot — a stored line read whole, its amount re-minted', () => {
   it('mints the stored number as minor units and keeps every other field', () => {
     const stored = {
       ...override({ taxPct: '18.00' }),

@@ -4,7 +4,7 @@ import type { SteelSize } from './steel';
 import { holeMmOf, isClosed, slotWasherOf } from './steel-bolt-fit';
 
 /**
- * The parts a joint takes beside its bolts (`T-M05-005`): the inner sleeve that joins two tubes, the
+ * The parts a joint takes beside its bolts: the inner sleeve that joins two tubes, the
  * angle a cleat is cut from, a base plate's holes, a welded tube's vent; each from the pack's own
  * sections and joint facts.
  */

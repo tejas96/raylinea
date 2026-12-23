@@ -1,4 +1,4 @@
-/** Which customer surface Branding's stage shows (`SCR-M01-18`, *Proposal · Link page*). */
+/** Which customer surface Branding's stage shows (*Proposal · Link page*). */
 export type BrandingPreview = 'proposal' | 'link';
 
 /** The parts Branding's editor switches between, in the switch's order (*Logo · Colour · Letterhead*). */

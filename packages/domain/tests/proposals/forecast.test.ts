@@ -4,7 +4,7 @@ import { minorUnits } from '../../src/money/minor-units';
 import { pipelineForecast } from '../../src/proposals/forecast';
 import { proposalNumberOf } from '../../src/proposals/number';
 
-describe('pipelineForecast — value × likelihood, by stage (M13-03)', () => {
+describe('pipelineForecast — value × likelihood, by stage', () => {
   it('the approved design’s card: three shared, one negotiating, one accepted', () => {
     const forecast = pipelineForecast(IN_PROPOSAL_FACTS, 2, [
       { stage: 'shared', count: 1, value: minorUnits(60_952_500) },
@@ -78,7 +78,7 @@ describe('pipelineForecast — value × likelihood, by stage (M13-03)', () => {
   });
 });
 
-describe('proposalNumberOf — PRP-0001, beside PRJ- and RCPT- (M06-44)', () => {
+describe('proposalNumberOf — PRP-0001, beside PRJ- and RCPT-', () => {
   it.each([
     [1, 'PRP-0001'],
     [42, 'PRP-0042'],

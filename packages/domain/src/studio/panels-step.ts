@@ -27,7 +27,7 @@ import {
 } from './row-hand';
 
 /**
- * The Panels step's own state (`T-M05-004`): what stands at its foot and what is picked there. The
+ * The Panels step's own state: what stands at its foot and what is picked there. The
  * design's changes are `panels-edit.ts`'s; this holds only what the screen shows.
  */
 

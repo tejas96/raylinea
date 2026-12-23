@@ -8,7 +8,7 @@ import { type StandingDestinationSet, standingDestinationsFor } from './standing
 export interface ShellView {
   /** Null only for a person who holds no preset — no home to land on. */
   readonly home: ComposedHome | null;
-  /** The switcher's list, in ladder order; one entry means no switcher (`M13-10`). */
+  /** The switcher's list, in ladder order; one entry means no switcher. */
   readonly homes: readonly RolePreset[];
   readonly centreVerb: CentreVerb | null;
   /** The act on the home's own button (`homeVerbFor`). */
@@ -19,7 +19,7 @@ export interface ShellView {
 
 /**
  * The shell for a person holding `held`, with `chosen` the switcher's pick for this session. The
- * slots follow the PERSON — the ladder-top preset (`F7-48`) — so a switch never moves one; the
+ * slots follow the PERSON — the ladder-top preset — so a switch never moves one; the
  * verbs and the marks follow the home in force, so a mark never points at a centre that is gone.
  */
 export function shellViewFor(held: readonly RolePreset[], chosen: RolePreset | null): ShellView {

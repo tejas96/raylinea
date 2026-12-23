@@ -1,6 +1,6 @@
-/* SettingsList — the settings list behind More (SCR-SHELL-01, "More: the settings list"). The
+/* SettingsList — the settings list behind More ("More: the settings list"). The
    large title and its line; the person's hero tile; then each group an overline over ONE glass tile
-   (F7-49) holding its rows. The tiles' fill is the tiles' list's (primitives/Ground/Ground.css);
+   holding its rows. The tiles' fill is the tiles' list's (primitives/Ground/Ground.css);
    this keeps each tile's radius and padding. Sized from its own room: from a wide container the
    groups stand two by two under the person's tile. */
 
@@ -73,7 +73,7 @@
   pointer-events: none;
 }
 
-/* The ring: the brand gradient as atmosphere around the avatar, never a fill (F7-11). */
+/* The ring: the brand gradient as atmosphere around the avatar, never a fill. */
 .hg-settings-person-ring {
   position: relative;
   flex-shrink: 0;
@@ -185,8 +185,8 @@
   }
 }
 
-/* The `side` form — the 248 px column beside a settings page at the shell's desktop width
-   (`SCR-SHELL-01`): overlines over 44 px rows, the page in view a raised card row. No tile: the
+/* The `side` form — the 248 px column beside a settings page at the shell's desktop width:
+   overlines over 44 px rows, the page in view a raised card row. No tile: the
    column is navigation, not content. It stays in view while the page beside it scrolls. */
 .hg-settings-side {
   position: sticky;

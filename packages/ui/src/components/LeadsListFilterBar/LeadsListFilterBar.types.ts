@@ -74,7 +74,7 @@ export interface LeadsListTopWords {
 }
 
 /**
- * **The Leads list's top** (`SCR-M02-03`, `M02-41`), both platforms: the shared `ListTop` filled
+ * **The Leads list's top**, both platforms: the shared `ListTop` filled
  * from the list's screen — the open leads with the inbox and the dormant beside them, whose leads,
  * the search with the order and the filters (source, dormant), and the stage chips, Won last. It
  * stays while a filter's read is out and when nothing matches, so the way back is never hidden.

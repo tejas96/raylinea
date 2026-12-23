@@ -16,12 +16,12 @@ import { SPEC_FIELDS } from './specs';
 import { COMPONENT_KINDS } from './vocabulary';
 
 /**
- * The matching pass (`M01-41`, §M01.4 edge cases): each row of a mapped sheet against the tenant's
+ * The matching pass: each row of a mapped sheet against the tenant's
  * market slice and its own SKUs. Brand and model are compared exactly as written, outer spaces
- * aside — never case-folded, never translated (`F3-08`). A match yields a price and NEVER a spec:
+ * aside — never case-folded, never translated. A match yields a price and NEVER a spec:
  * a spec that disagrees is a question for the person, and no answer edits a platform item.
  * It reads a price out of a file and judges it against the currency's minor unit, so it is on
- * `./server` (`F4-04`).
+ * `./server`.
  */
 
 /** One row as the preview holds it: its mapped cells and what the person has answered on it. */

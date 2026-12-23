@@ -3,7 +3,7 @@ import { SHADE } from './studio-wiring-fault-strings';
 
 type T = Translator['t'];
 
-/** Shade on a string, and what to do about it (`T-M05-006`, `E04`). */
+/** Shade on a string, and what to do about it. */
 const CARD = {
   line: /*i18n*/ {
     id: '{count, plural, one {It stands in shade for much of the day} other {They stand in shade for much of the day}}',

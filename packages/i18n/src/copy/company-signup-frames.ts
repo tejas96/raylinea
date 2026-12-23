@@ -1,5 +1,5 @@
 /**
- * The words of the company step's frames (`SCR-M01-02`): as it opens, resumed (`M01-10`), a field
+ * The words of the company step's frames: as it opens, resumed, a field
  * refusing the press, writing, the company refused, and the create with no answer — authored once for both platforms
  * (Law 11), the same shape as `signInWords`. Nothing here chooses a frame: the screen says which
  * facts hold, and each sentence is looked up by its key.
@@ -13,7 +13,7 @@ import type { DoorBlockWords } from './sign-in-google';
 
 /** The facts that pick the frame; the screen reads them from its own hook and form. */
 export interface CompanySignupFrame {
-  /** The person came back to a step already begun (`M01-10`). */
+  /** The person came back to a step already begun. */
   readonly restored: boolean;
   /** The write is in flight. */
   readonly writing: boolean;
@@ -31,7 +31,7 @@ export interface CompanyFieldHelpers {
 }
 
 /**
- * The line under City (`SCR-M01-02` word plan): the step's, while City is empty or holds only
+ * The line under City: the step's, while City is empty or holds only
  * spaces. Under the join steer the fields carry no helpers at all.
  */
 export function cityHelper(
@@ -63,7 +63,7 @@ export interface CompanyFieldWords {
 }
 
 /**
- * One company field's words for what it holds now (`SCR-M01-02`, step 3 and the fields-invalid
+ * One company field's words for what it holds now (step 3 and the fields-invalid
  * state): its name, its example, the step's line under it and its answer to a press. Called by
  * the field's own binding with its own value and error, never by the step — a step that
  * re-rendered on each keystroke would drop typed characters on the phone. Under the join steer no
@@ -95,7 +95,7 @@ function lineUnder(
   return field === 'ownerName' ? (helpers?.ownerName ?? undefined) : undefined;
 }
 
-/** The three values while they are written (`SCR-M01-02`, the loading state): each under its field's name. */
+/** The three values while they are written (the loading state): each under its field's name. */
 export function companyFacts(
   translate: Translator['t'],
   values: CreateTenant,
@@ -115,7 +115,7 @@ export interface CompanySignupWords {
   readonly primary: TranslatedText;
   /** Above the held primary: what the write means while it runs, what to do if it keeps failing. */
   readonly caption: TranslatedText | null;
-  /** Under the heading after a write that did not land: what is known about it (`F8-36`). */
+  /** Under the heading after a write that did not land: what is known about it. */
   readonly block: DoorBlockWords | null;
   readonly helpers: CompanyFieldHelpers;
 }
@@ -197,7 +197,7 @@ export interface JoinBlockWords {
 }
 
 /**
- * The join steer's primary, and the failure it carries (`M01-09`, `SCR-M01-02` decisions 23–24):
+ * The join steer's primary, and the failure it carries:
  * the request, or — after one that did not land — sending it again, with what is known said in a
  * block under the heading while the rest of the steer stays whole: refused, nothing was sent;
  * unanswered, it may already be with the owner, and nothing is promised about sending again.
@@ -217,7 +217,7 @@ export function joinSteerWords(
 const NO_BREAK_SPACE = '\u00a0';
 
 /**
- * The join steer's finding (`M01-09`, `SCR-M01-02` decision 18): the company and its city, and
+ * The join steer's finding: the company and its city, and
  * where a request goes — its owner, never a name. The number arrives grouped and is kept on one
  * line, so a narrow screen never breaks it after its dial code.
  */

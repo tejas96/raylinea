@@ -11,13 +11,13 @@ import {
 const NOW = Date.UTC(2026, 8, 9, 9, 0, 0);
 const DAY = 24 * 60 * 60 * 1000;
 
-describe('invitationExpiresAt — seven days from the send (M01-12)', () => {
+describe('invitationExpiresAt — seven days from the send', () => {
   it('runs out exactly seven days after the send', () => {
     expect(invitationExpiresAt(NOW)).toBe(NOW + 7 * DAY);
   });
 });
 
-describe('invitationStatus — what an invitation is NOW (M01-12)', () => {
+describe('invitationStatus — what an invitation is NOW', () => {
   it.each([
     { status: 'pending', at: NOW - 1, expected: 'pending' },
     { status: 'pending', at: NOW, expected: 'expired' },
@@ -35,7 +35,7 @@ describe('invitationStatus — what an invitation is NOW (M01-12)', () => {
   );
 });
 
-describe('inviteCapReached — the per-tenant daily cap (M01-04)', () => {
+describe('inviteCapReached — the per-tenant daily cap', () => {
   it.each([
     { sent: 0, reached: false },
     { sent: 49, reached: false },
@@ -50,7 +50,7 @@ describe('inviteCapReached — the per-tenant daily cap (M01-04)', () => {
   });
 });
 
-describe('inviteLandingPath — where the link lands (M01-13)', () => {
+describe('inviteLandingPath — where the link lands', () => {
   it('carries the token once, under the one landing path', () => {
     expect(inviteLandingPath('abc123')).toBe('/invite/abc123');
   });

@@ -12,7 +12,7 @@ import { underPill } from '../../shell/styles';
 import { styles } from '../styles';
 
 /**
- * The company profile in one life, as both phone screens draw it (`SCR-M01-05`): what is read,
+ * The company profile in one life, as both phone screens draw it: what is read,
  * typed and saved is `useCompanyProfile`'s, every word is `companyProfileStepWords`', and a logo
  * is chosen in the system's picker (`pickImage`); a save that lands in settings raises a toast.
  * The screen around it is the chrome.
@@ -64,7 +64,7 @@ export function ProfileEditor({
           onRequestLogo={requestLogo}
         />
       </View>
-      {/* A save that lands in settings says so (`SCR-M01-05` ruling 59); setup moves on instead. */}
+      {/* A save that lands in settings says so; setup moves on instead. */}
       {/* Above the pill, which stands on the device's home-bar inset — the package reads no inset. */}
       <ToastHost
         toasts={toasts.toasts}

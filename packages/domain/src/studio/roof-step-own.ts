@@ -11,7 +11,7 @@ import {
 } from './roof-step-state';
 
 /**
- * What a person sets on one roof from its marks and its row (`T-M05-002`, part e): a side's wall,
+ * What a person sets on one roof from its marks and its row: a side's wall,
  * and what the roof is made of. Each is one change, with Undo, and the roof stays picked.
  */
 

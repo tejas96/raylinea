@@ -21,7 +21,7 @@ interface KitInput {
 }
 
 /**
- * A maker's system on the card (`T-M05-005`, `R16`, `R17`): the maker the company typed, what its table
+ * A maker's system on the card: the maker the company typed, what its table
  * counts on the rows, and what it says of them — rows it cannot hold or close, a table short of anchors
  * — each with the way on.
  */

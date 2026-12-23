@@ -29,7 +29,7 @@ const cap = (step: StripSignal['step'], meter = 'proposals'): StripSignal => ({
   resetsAt: step === 'paused' ? daysAhead(12) : null,
 });
 
-describe('billingStripFactOf — one strip, the broadest true fact (SCR-SHELL-06, M12-06, M12-39)', () => {
+describe('billingStripFactOf — one strip, the broadest true fact', () => {
   it('days 0–3 speak the early rung, day 4 the metered pause, day 6 the final warning, day 7 the halt', () => {
     const early = (day: number) =>
       billingStripFactOf(input({ phase: 'past_due_full_function', stateEnteredAt: daysAgo(day) }));
@@ -43,7 +43,7 @@ describe('billingStripFactOf — one strip, the broadest true fact (SCR-SHELL-06
     expect(billingStripFactOf(input({ phase: 'halted' }))).toEqual({ kind: 'halted' });
   });
 
-  it('a past-due strip reaches only the Owner and the managers; a halt reaches everyone (M12-40, M12-56)', () => {
+  it('a past-due strip reaches only the Owner and the managers; a halt reaches everyone', () => {
     const pastDue = { phase: 'past_due_metered_paused' as const, stateEnteredAt: daysAgo(4) };
     expect(billingStripFactOf(input({ ...pastDue, audience: 'manager' })).kind).toBe('dunning');
     expect(billingStripFactOf(input({ ...pastDue, audience: 'member' }))).toEqual({ kind: 'none' });
@@ -100,7 +100,7 @@ describe('billingStripFactOf — one strip, the broadest true fact (SCR-SHELL-06
   });
 });
 
-describe('billingStripAudienceOf — who the strip speaks to (M12-40, M12-56)', () => {
+describe('billingStripAudienceOf — who the strip speaks to', () => {
   it('the Owner, a manager, or any other member', () => {
     expect(billingStripAudienceOf(['epc_owner'])).toBe('owner');
     expect(billingStripAudienceOf(['sales_manager'])).toBe('manager');

@@ -17,7 +17,7 @@ import { StudioWeatherReferenceRepository } from './studio.weather.reference.rep
 const STORMS_REFRESHED_EVERY = '7 days';
 
 /**
- * The weather tables' loads, the api's steps (`T-M05-005`): registered with the step host, they run
+ * The weather tables' loads, the api's steps: registered with the step host, they run
  * here beside the tables. The worker's `stormsLoaded` and `coastlineLoaded` workflows call them when
  * the weather view finds a table not loaded, and `stormsRefreshed` every week through its schedule,
  * on the studio's own queue. The refresh fails for good while the history since 1980 is not loaded:

@@ -27,7 +27,7 @@ import {
 } from './steel-meshes';
 
 /**
- * The picked part in the studio blue (`T-M05-005`, `M06`), a little wider than its own bar so it shows
+ * The picked part in the studio blue, a little wider than its own bar so it shows
  * over the zinc, and what the step marks in orange under it (`E02`, `E25`); and each frame the scene
  * draws, where the world falls on the screen, handed to the sizes over the 3D (`StudioSteelMarks`) so
  * they keep to the steel. Every lit bar of one colour is one instance of one mesh: All steel lighting

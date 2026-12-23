@@ -2,7 +2,7 @@
  * The paged document's own words (`packages/ui`'s `PagedDocumentWords`, `TitleBlockWords` and
  * `PageEstimateWords`): its sheets' counted numbering and names, the internal marks, the
  * annotation band, its states, its title block's fields, and a page estimate in words — authored
- * once for the print surface, in three languages (`F3-07`).
+ * once for the print surface, in three languages.
  */
 import type { Translator } from '../runtime';
 import { TEMPLATE } from './proposal-template';

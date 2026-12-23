@@ -1,5 +1,5 @@
 /**
- * How the scene draws the steel (`T-M05-005`): only what an eye can see. A bar 70 mm wide is drawn
+ * How the scene draws the steel: only what an eye can see. A bar 70 mm wide is drawn
  * true where it stands 6 px wide or more, as a plain box down to 0.1 px — some 1 km off, past every
  * view of one house, the card's included — and not at all below that; the choice is made by table,
  * four times a second. A plain box thinner than 2 px on the screen is drawn 2 px wide, so a low frame

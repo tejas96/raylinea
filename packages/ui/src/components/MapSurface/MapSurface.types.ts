@@ -42,7 +42,7 @@ export interface MapPin {
   x?: number;
   y?: number;
   /**
-   * `pending` — a pin exists and nobody has agreed to it (`MS1-18`: Confirm Location is disabled
+   * `pending` — a pin exists and nobody has agreed to it (Confirm Location is disabled
    * until a pin **pends**). Accent, hollow core, soft halo, the words "Pin pending".
    * `confirmed` — filled success pin, a tick, and "Location confirmed".
    */
@@ -56,7 +56,7 @@ export interface MapPin {
 export interface MapPlacementSpec {
   /**
    * `auto` (default) — a coarse pointer **adds** tap-to-place and pin drag. `pointer`, `touch`, or
-   * `both` to force. **No mode ever removes the fixed-pin reading**, because `MS1-16` is additive:
+   * `both` to force. **No mode ever removes the fixed-pin reading**, because touch is additive:
    * pointer *keeps* drag-map-under-fixed-pin, touch *adds* the other two.
    */
   input?: 'auto' | 'pointer' | 'touch' | 'both';
@@ -99,7 +99,7 @@ export interface MapAccuracy {
   r: number;
 }
 
-/** `M05-16` — the imagery tile the design is traced on is pinned at capture. */
+/** The imagery tile the design is traced on is pinned at capture. */
 export interface MapImagerySpec {
   capturedAt?: string;
   source?: string;
@@ -184,7 +184,7 @@ export interface MapSurfaceProps {
   onZoomIn?: () => void;
   onZoomOut?: () => void;
   /**
-   * **Re-centre never changes zoom** (`MS1-15`: *user zoom preserved on re-centre*), so the current
+   * **Re-centre never changes zoom** (*user zoom preserved on re-centre*), so the current
    * level is handed back rather than left for the host to restore.
    */
   onRecenter?: (info: { zoom?: number }) => void;
@@ -192,7 +192,7 @@ export interface MapSurfaceProps {
   pin?: MapPin | null;
   /** Turns the surface into a placement surface. A string is shorthand for `{ }`. */
   placement?: MapPlacementSpec | 'fixed-pin' | null;
-  /** A tap on the surface (touch) — `MS1-16`'s "pin jumps". */
+  /** A tap on the surface (touch): the pin jumps there. */
   onPlace?: (e: MapPlaceEvent) => void;
   /** The pin dragged directly (touch). */
   onPinMove?: (e: MapPlaceEvent) => void;
@@ -202,17 +202,17 @@ export interface MapSurfaceProps {
   maxZoom?: number;
   /** **The zoom level, out** — the one channel every level change travels through. */
   onZoomChange?: (zoom: number, info: { reason: MapZoomReason }) => void;
-  /** `MS1-15`'s *zoom 20 on first pin*, announced through `onZoomChange` when a first pin appears. */
+  /** The zoom a first pin takes, announced through `onZoomChange` when a first pin appears. */
   firstPinZoom?: number;
   showZoomLevel?: boolean;
   /**
-   * `M05-16` — *"the imagery tile the design is traced on is **pinned at capture**"*. Rendered in
+   * *"the imagery tile the design is traced on is **pinned at capture**"*. Rendered in
    * words beside the attribution, because a promise nobody can see kept is not one.
    */
   imagery?: MapImagerySpec | TranslatedText | null;
   /**
-   * Node pinned to the bottom of the surface — an address card, a playback scrubber, `MS1-18`'s
-   * Confirm Location. It sits **above** the placement layer: a placement layer stacked over it made
+   * Node pinned to the bottom of the surface — an address card, a playback scrubber, the Confirm
+   * Location button. It sits **above** the placement layer: a placement layer stacked over it made
    * the one button that consumes the pending pin untappable on touch — the tap re-placed the pin
    * instead. Anything a finger must reach goes here, not under it.
    */

@@ -3,7 +3,7 @@ import { overPanel, type PanelSpot } from './panel-spots';
 import type { StringDrawn, WiringDrawn } from './wiring-drawn';
 import { BARE, type Laid, type Spots, type WiringMarkSaid } from './wiring-mark';
 
-/** The marks over the panels (`T-M05-006`): the strings, their numbers, the parts under some, and what is amber. */
+/** The marks over the panels: the strings, their numbers, the parts under some, and what is amber. */
 
 /** How far over a panel its mark stands, in metres. */
 const OVER_PANEL_M = 0.3;

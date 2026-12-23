@@ -36,13 +36,13 @@ export interface PointerScale {
   readonly touch: boolean;
 }
 
-/** The roof step's moves (`T-M05-002`, part b): drawing, the length box, and the fixes on a roof. */
+/** The roof step's moves: drawing, the length box, and the fixes on a roof. */
 export interface RoofMoves {
   /** Draw a roof: the pencil, Draw myself, Draw on the grid, or + for another roof. */
   draw(): void;
   /**
    * Draw a roof from these corners, ready for Close shape: a stair or lift room the Objects step
-   * found, its outline from the scan (`T-M05-003`, owner ruling).
+   * found, its outline from the scan (owner ruling).
    */
   drawFrom(corners: readonly GroundPoint[]): void;
   /** The magnet turned on or off: the pick follows the person to every device. */
@@ -131,7 +131,7 @@ export interface LineActs {
   readonly turned: (roof: number, face: number) => StudioDocument;
 }
 
-/** A roof's place among the others (`T-M05-002`, part e): its chips, and Copy and Delete from its row. */
+/** A roof's place among the others: its chips, and Copy and Delete from its row. */
 export interface RoofPlaceMoves {
   /** A chip on the line after a roof closes: a kind to make it, Join, or Cut to edge. */
   chooseKind(choice: MeetChoice): void;
@@ -229,7 +229,7 @@ export interface RoofStepView {
     /** The slider's ends, its step and the picture's mark on its track. */
     readonly slide: LengthSlide;
   } | null;
-  /** How the person sets a number: the slider first, or a box (`T-M05-002`, *Values*). */
+  /** How the person sets a number: the slider first, or a box (*Values*). */
   readonly numberEntry: NumberEntry;
   /** Where each length's label sits on the screen: along its edge, out past a short one. */
   readonly layoutLabels: typeof labelLayoutOf;
@@ -239,7 +239,7 @@ export interface RoofStepView {
   readonly clearLevel: typeof levelClearOf;
   /**
    * Where the scene's points land on the screen for a camera as it stands now: every mark the page
-   * keeps on the model is placed through it, in the frame being drawn (`T-M05-002`, part e).
+   * keeps on the model is placed through it, in the frame being drawn.
    */
   readonly screenProjector: typeof screenProjector;
   /** The picked corner's angle, in whole degrees. */

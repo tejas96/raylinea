@@ -4,7 +4,7 @@ import { Button, EmptyState } from '@raylinea/ui';
 import { tabRoute } from '../doors';
 import { useOpenTab } from '../use-open-tab';
 
-/** A page this person's shell does not offer (`F7-48`), inside the shell: the heading and the way home. */
+/** A page this person's shell does not offer, inside the shell: the heading and the way home. */
 export function ShellNotFoundState() {
   const t = useTranslate();
   const openTab = useOpenTab();

@@ -16,7 +16,7 @@ import { type SignIn, useSignIn } from './use-sign-in';
 export type SignupPanel =
   | {
       readonly view: 'known';
-      /** The number that already has a company (`M01-08`). */
+      /** The number that already has a company. */
       readonly phoneE164: string;
       enter(): void;
       /** The held account's session ends, and the number step comes back with the field cleared. */
@@ -36,24 +36,24 @@ export type SignupPanel =
       readonly phoneE164: string;
     }
   | {
-      /** `join`: the steer replaces the company step's primary (`M01-09`). */
+      /** `join`: the steer replaces the company step's primary. */
       readonly view: 'company' | 'join';
       readonly user: SessionUser;
-      /** The person is back on a live session, which the step greets (`M01-10`). */
+      /** The person is back on a live session, which the step greets. */
       readonly restored: boolean;
     }
   | { readonly view: 'code' }
   | { readonly view: 'phone' };
 
 /**
- * Company signup (`SCR-M01-02`) as both screens draw it, assembled once (Law 11, `F7-30`): the
+ * Company signup as both screens draw it, assembled once: the
  * number's flow, the company step's write and steer, and the one panel they show.
  */
 export interface CompanySignupScreen {
   readonly signIn: SignIn;
   readonly signup: CompanySignup;
   readonly panel: SignupPanel;
-  /** The boot check got no answer (`M01-07`); a screen outside the gates answers it itself. */
+  /** The boot check got no answer; a screen outside the gates answers it itself. */
   readonly unreachable: boolean;
 }
 

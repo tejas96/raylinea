@@ -3,7 +3,7 @@ import type { ReadyAsk } from './steel-ready-words';
 import type { SteelTap } from './steel-taps';
 
 /**
- * What stands open in the Structure step (`T-M05-005`): one part at its foot. Every part the step
+ * What stands open in the Structure step: one part at its foot. Every part the step
  * will have is named here, so a later screen only adds its own sheet; a part with no screen yet is never
  * opened.
  */

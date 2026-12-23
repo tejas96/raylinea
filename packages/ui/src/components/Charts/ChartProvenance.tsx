@@ -8,7 +8,7 @@ interface ChartProvenanceProps {
 }
 
 /**
- * One provenance line under the headline value — **word first, dot second** (F8-07). The dot is
+ * One provenance line under the headline value — **word first, dot second**. The dot is
  * the second, non-colour channel; removing it would lose a cue, never the meaning.
  */
 export function ChartProvenance({ facts }: ChartProvenanceProps) {

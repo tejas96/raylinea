@@ -74,7 +74,7 @@ function scaledAmount(stored: string, minorUnitDigits: number): string {
 }
 
 /**
- * The report's two prices for one row (`T-M01-030g`): a row the run wrote shows the rate in force
+ * The report's two prices for one row: a row the run wrote shows the rate in force
  * before its write and the rate it wrote; any other row of a run, the rate its item holds now and
  * none applied — it is unchanged. A row not yet run shows neither.
  */

@@ -15,8 +15,7 @@ export interface Connection {
 /**
  * The device's own word on reachability — the browser's, or the host's through
  * `followHostLifecycle` — read from this package's query client, whose reads pause while it is
- * false. A shell shows the one no-connection screen then, instead of blocks that load forever
- * (`F8-36`).
+ * false. A shell shows the one no-connection screen then, instead of blocks that load forever.
  */
 export function useConnection(): Connection {
   const online = useSyncExternalStore(

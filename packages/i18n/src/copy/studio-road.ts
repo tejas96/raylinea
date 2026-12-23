@@ -8,7 +8,7 @@ import { POINT_LETTER } from './studio-sun';
 type T = Translator['t'];
 
 /**
- * The road view (`T-M05-002`, part i; board frames 1 to 19): the street photo of the house with the
+ * The road view (part i; board frames 1 to 19): the street photo of the house with the
  * design drawn on it. Its tool and its box's acts, the four sides, the notes of the big view, what
  * it says while a photo is found, when there is none and when it did not load, and the line-up
  * sheet's one line and its arrows. Done, Close, Moved, Back to automatic, Try again, Line up, North

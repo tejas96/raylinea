@@ -93,7 +93,7 @@ export function DoorNumberStep({
 const styles = StyleSheet.create({
   title: { paddingBottom: theme.spacing['sp-6'] },
   form: { gap: theme.spacing['sp-5'] },
-  /** The "or" and Continue with Google: `sp-5` above (the form's gap), `sp-3` between (`SCR-M01-01`). */
+  /** The "or" and Continue with Google: `sp-5` above (the form's gap), `sp-3` between. */
   google: { gap: theme.spacing['sp-3'] },
   /** Takes the free height under the form, so the road reaches the column's foot; never under `sp-6`. */
   spacer: { flex: 1, minHeight: theme.spacing['sp-6'] },

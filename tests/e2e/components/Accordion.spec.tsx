@@ -5,7 +5,7 @@ import { bottomOf, expectNoSidewaysScroll, rightOf, settledBox } from '../suppor
 import { resolvedColour, resolvedLength } from '../support/token';
 
 /**
- * The open page's section list (the design system's `Accordion`; `SCR-M01-05`'s five parts): flat
+ * The open page's section list (the design system's `Accordion`): flat
  * sections with a thin line between them, where a section stands read beside its title as a word
  * and a dot, and the chevron last. The words are borrowed: the list has none of its own.
  */

@@ -1,5 +1,5 @@
 /**
- * A deactivation's open leads (`SCR-M01-12`, `M02-30`): the words `TeamConfirm`'s reassign part says — how
+ * A deactivation's open leads: the words `TeamConfirm`'s reassign part says — how
  * many the person holds and who takes them — and the reason the moved leads' trail records.
  */
 import type { TranslatedText } from '@raylinea/contracts';
@@ -36,7 +36,7 @@ export function deactivateReassignWords(t: T, name: string) {
 }
 
 /**
- * Why the leads moved, as the assignment trail records it (`M02-30`): a reason the person giving
+ * Why the leads moved, as the assignment trail records it: a reason the person giving
  * them would type, so it is written in their language, as any typed reason is.
  */
 export function deactivatedReason(t: T): TranslatedText {
@@ -44,7 +44,7 @@ export function deactivatedReason(t: T): TranslatedText {
 }
 
 /**
- * The confirm's reassign part (`SCR-M01-12`) for `TeamActConfirm`: the open work as read, its words for the
+ * The confirm's reassign part for `TeamActConfirm`: the open work as read, its words for the
  * person going, and the picker's words for how many leads it gives.
  */
 export function confirmReassignOf<Facts extends { readonly open: Read<number> | null }>(

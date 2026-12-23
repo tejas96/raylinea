@@ -15,7 +15,7 @@ type Few = 'small' | 'more' | `big:${string}`;
 const bigOf = ({ none }: OfferView): Extract<ModelRow, { fits: true }> | null =>
   none?.near.find((row): row is Extract<ModelRow, { fits: true }> => row.fits) ?? null;
 
-/** Too few panels for a string (`T-M05-006`, `E21`): one small inverter under each, a big one, or more panels. */
+/** Too few panels for a string: one small inverter under each, a big one, or more panels. */
 export function StudioWiringFew({ facts, offer }: { facts: WiringFacts; offer: OfferView }) {
   const { studio, say, words } = facts;
   const { moves } = studio.wiring;

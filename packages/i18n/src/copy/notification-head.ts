@@ -8,9 +8,9 @@ import type { Translator } from '../runtime';
 import { centreHeadLine, NOTIFICATION_CENTRE, TYPE_GROUP_NAME } from './notifications';
 
 /**
- * The centre's head, as both apps draw it (`SCR-SHELL-03`, `F6-17`): one count line, and Mark all
- * read's name while anything unread is listed — absent otherwise, so the control removes itself
- * (`F4-27`). The count carries no tier: it tallies the reader's own records (`F8-01` ruling).
+ * The centre's head, as both apps draw it: one count line, and Mark all
+ * read's name while anything unread is listed — absent otherwise, so the control removes itself.
+ * The count carries no tier: it tallies the reader's own records.
  */
 export function centreHeadWords(
   translate: Translator['t'],
@@ -65,7 +65,7 @@ export function centreFilterWords(translate: Translator['t']) {
   };
 }
 
-/** The toast an act's outcome raises; none when a second press was not sent (`F4-27`, `F6-07`). */
+/** The toast an act's outcome raises; none when a second press was not sent. */
 export function centreActToast(
   translate: Translator['t'],
   outcome: MarkAllOutcome | { readonly kind: 'read-failed' },

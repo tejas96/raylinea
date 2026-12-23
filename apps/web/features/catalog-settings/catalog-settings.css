@@ -1,4 +1,4 @@
-/* Catalog settings' page (`SCR-M01-15`): its head — the title, and at 1536 the panel tabs beside
+/* Catalog settings' page: its head — the title, and at 1536 the panel tabs beside
    it. Everything else is the shared panels' own. */
 
 .hg-catalog-switch {
@@ -6,7 +6,7 @@
   max-width: calc(var(--form-max) * 0.75);
 }
 
-/* An overlay's foot: *Cancel* and the act side by side, the act the wider (`SCR-M01-15` sheet
+/* An overlay's foot: *Cancel* and the act side by side, the act the wider (the sheet
    and panel feet); the publish foot stacks its consequence line above them. */
 .hg-catalog-foot {
   display: flex;

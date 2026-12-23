@@ -1,5 +1,5 @@
 /*
- * The import run writes each row once (`T-M01-030f` AC-2, D2), against REAL state: the same file
+ * The import run writes each row once, against REAL state: the same file
  * imported twice makes one SKU per unknown product and a second dated price on each matched
  * override; two imports previewed from one file before either ran make one SKU, because each row is
  * judged again at its write; a step run again after its commit was lost writes nothing twice; and a

@@ -10,7 +10,7 @@ const ringOf = (ring: Ring) => `M${ring.map(at).join('L')}Z`;
 const pathOf = (rings: readonly Ring[]) => rings.map(ringOf).join('');
 
 /**
- * The person's own roofs from above, with the panels on them (`T-M05-004`): what each picture of the
+ * The person's own roofs from above, with the panels on them: what each picture of the
  * card shows. Every panel of a picture is one path, so a roof of hundreds draws as fast as one of ten.
  */
 export const StudioPanelsPlan = memo(function StudioPanelsPlan({

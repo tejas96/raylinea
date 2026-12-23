@@ -7,7 +7,7 @@ import {
 
 const MS_PER_HOUR = 60 * 60 * 1_000;
 
-describe('refundWindowClosesAt — the first cycle refunds through its seventh calendar day (M12-47)', () => {
+describe('refundWindowClosesAt — the first cycle refunds through its seventh calendar day', () => {
   it.each([
     // Paid 12 Sept on the company's clock: open through 18 Sept, closed as 19 Sept begins.
     {
@@ -51,7 +51,7 @@ describe('refundWindowClosesAt — the first cycle refunds through its seventh c
   });
 });
 
-describe('reactivationPageExpiresAt — a dead row’s hosted page takes money for a day (M12-08)', () => {
+describe('reactivationPageExpiresAt — a dead row’s hosted page takes money for a day', () => {
   it.each([0, Date.parse('2026-10-25T00:30:00Z')])(
     'a page opened at %s closes 24 hours on',
     (openedAt) => {

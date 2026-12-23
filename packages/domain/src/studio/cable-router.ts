@@ -18,7 +18,7 @@ import { cablesOfBox } from './wiring-lanes';
 import { COMBINER_CASE, SMALL_CASE, type StandSize, standSizeOf } from './wiring-stand-size';
 
 /**
- * Every cable of a wiring (`T-M05-006`): from each string's two ends to its inverter, and the grid's side
+ * Every cable of a wiring: from each string's two ends to its inverter, and the grid's side
  * (`cable-grid.ts`). A cable runs over what is there: under the panels, down a leg, over the roof's floor
  * and its parapet, down the wall, and in the ground.
  */

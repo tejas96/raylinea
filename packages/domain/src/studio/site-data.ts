@@ -1,7 +1,7 @@
 import type { GroundPoint } from './ground';
 
 /**
- * The site data (`T-M05-002`, part g): what a height map, a building's roof faces, the far hills
+ * The site data: what a height map, a building's roof faces, the far hills
  * and the time zone say of a site, read once by the server and sent to the studio as one small
  * answer. These are its words and the facts of it the design keeps.
  */
@@ -122,7 +122,7 @@ export interface SiteEave {
 }
 
 /**
- * A grid of heights on the site's ground (`T-M05-002`, part g): square cells `stepM` a side, from
+ * A grid of heights on the site's ground: square cells `stepM` a side, from
  * the south-west corner `west, south` (metres east and north of the pin), row 0 the southmost.
  * Each height is in metres above the site's datum; `NaN` where the data holds none.
  */

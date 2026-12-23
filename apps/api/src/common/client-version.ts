@@ -24,7 +24,7 @@ export interface MinimumClientVersion {
 const LOGGED_VERSION_LENGTH = 32;
 
 /**
- * The configured minimum, or null when none is set and nothing is refused (`F4-36`). THROWS,
+ * The configured minimum, or null when none is set and nothing is refused. THROWS,
  * naming the key, on a minimum it cannot read or one without both store links: the boot stops
  * rather than refuse every phone or none, or refuse one with nowhere to update from.
  */

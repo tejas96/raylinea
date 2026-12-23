@@ -16,7 +16,7 @@ import type { InstallerJobProps, InstallerOtherJobsProps } from './InstallerJob.
 import { InstallerPhotos, InstallerSteps } from './InstallerSteps.native';
 
 /**
- * The installer's job home on the phone (`SCR-M08-05`): today's job under its title, how to get
+ * The installer's job home on the phone: today's job under its title, how to get
  * in, its steps, the photos it expects and the other jobs, one column. One frame holds every
  * state, so the screen reader lands on it after *Try again* while the jobs load again.
  */

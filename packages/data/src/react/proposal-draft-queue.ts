@@ -8,11 +8,11 @@ import { ApiError } from '../errors/errors';
 import type { FillEnergy, ResetStep } from '../proposals/proposals-repository';
 import { type MovedTo, type ProposalActFailure, proposalActFailureOf } from './proposal-cache';
 
-/** The lead's own facts a step writes (`M06-09`, `M06-16`), as one commit carries them. */
+/** The lead's own facts a step writes, as one commit carries them. */
 export type ProposalDealEdit = NonNullable<EditProposal['deal']>;
 
 /**
- * One change to the draft (`M06-25`). `fields` builds the steps it rewrites, each WHOLE, on the
+ * One change to the draft. `fields` builds the steps it rewrites, each WHOLE, on the
  * field set as the server holds it when the change is sent — so a change waiting behind another
  * is built on that one's answer, and never puts an earlier answer back.
  */
@@ -31,7 +31,7 @@ export type DraftAct =
 /** Why a typed value is still not saved: the send failed, the device is offline, or the draft moved on. */
 export type UnsavedReason = 'failed' | 'offline' | 'conflict';
 
-/** One field's save as its screen draws it (`T-M06-023`). */
+/** One field's save as its screen draws it. */
 export type DraftFieldState =
   | { readonly kind: 'saving' }
   /** The quiet tick on the field just left. */
@@ -67,7 +67,7 @@ export interface DraftQueueDeps {
   /** Sends one act on the revision given, answering the proposal as it now stands. */
   send(act: DraftAct, on: ProposalDetail): Promise<ProposalDetail>;
   landed(proposal: ProposalDetail): void;
-  /** The device's own word on reachability; a commit made offline is kept, never queued (`F8-36`). */
+  /** The device's own word on reachability; a commit made offline is kept, never queued. */
   online(): boolean;
 }
 
@@ -82,7 +82,7 @@ const SERVER_FAULT = 500;
 const EMPTY: DraftSnapshot = { entries: [], lastSaved: null, conflict: null };
 
 /**
- * The draft's saves (`M06-25`, `T-M06-023`), ONE queue per proposal so the builder's fields, the
+ * The draft's saves, ONE queue per proposal so the builder's fields, the
  * generation fill and Generate all move the same revision in order. One send is out at a time:
  * each carries the revision the last answer gave, so a later field never overtakes an earlier one.
  * A value typed again while its field waits replaces the waiting one; one typed while its send is
@@ -120,7 +120,7 @@ export class ProposalDraftQueue {
     this.pump();
   }
 
-  /** A value the device refuses before sending — held as typed with why, never sent (`F8-36`). */
+  /** A value the device refuses before sending — held as typed with why, never sent. */
   hold(key: string, act: DraftAct, failure: ProposalActFailure): void {
     const entries = this.snapshot.entries.filter(
       (entry) => entry.key !== key || entry.status === 'sending',
@@ -235,7 +235,7 @@ export class ProposalDraftQueue {
           : entry;
       });
     if (failure.kind === 'changed_elsewhere' || failure.kind === 'lead_moved') {
-      // Everything typed on the old revision is kept on screen; none of it is sent (`M06-25`).
+      // Everything typed on the old revision is kept on screen; none of it is sent.
       this.set({ entries: keep('conflict', true), conflict: failure });
       return;
     }

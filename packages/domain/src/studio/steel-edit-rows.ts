@@ -19,7 +19,7 @@ import type { SteelRowNumber } from './steel-foot';
 import { handChangedOn } from './steel-hand-side';
 
 /**
- * A row's steel changed by hand (`T-M05-005`): its spacing and
+ * A row's steel changed by hand: its spacing and
  * ends, its braces and its wind shield, for one row, for rows picked, or for every row.
  * Every row's change is its own `hand`; *All rows* changes the frame, so an untouched row stays
  * untouched and a row with a change of its own keeps it. Each act is a whole new document, one Undo

@@ -4,9 +4,9 @@ import type { Translator } from '../runtime';
 import { shownAsSent } from './assembled';
 
 /**
- * A proposal's and its customer link's entries in the one stream their lead shows (`M06-45`,
- * `F5-31`, `M02-35`). A share is a person's tap and never a delivery (`M06-53`); what the customer
- * wrote is shown as sent, never translated (`F5-53`).
+ * A proposal's and its customer link's entries in the one stream their lead shows.
+ * A share is a person's tap and never a delivery; what the customer
+ * wrote is shown as sent, never translated.
  */
 type T = Translator['t'];
 
@@ -86,7 +86,7 @@ function linkChange(
     case 'revoked':
       return line(t(PROPOSAL_ENTRY.linkRevoked, label));
     default:
-      /* A change a newer server has learned reads as its code, as sent (`F3-05`). */
+      /* A change a newer server has learned reads as its code, as sent. */
       return line(shownAsSent(body.change), shownAsSent(body.label));
   }
 }

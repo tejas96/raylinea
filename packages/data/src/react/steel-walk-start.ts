@@ -14,7 +14,7 @@ import type { SteelCamera, SteelUp } from './steel-views-view';
 import { steelWalkTo } from './steel-walk-floor';
 
 /**
- * Where the walk under the panels starts (`T-M05-005`, `P07`): the floors a person may walk on inside
+ * Where the walk under the panels starts: the floors a person may walk on inside
  * their walls, the eye at one end of a table looking along it — far enough back that its first leg
  * shows whole, floor to steel, and none stands in its face — and each place the table's lowest steel
  * is, where the free height is measured from the floor up.

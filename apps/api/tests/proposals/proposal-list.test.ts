@@ -26,8 +26,8 @@ import {
 } from './support';
 
 /**
- * The proposals a person finds (`T-M06-019`, `M06-48`; the lead's section `M06-02`, `M06-58`; the
- * catalog's open-draft count `M01-42`): the list holds the proposals of the leads its reader may
+ * The proposals a person finds, the lead's section and the
+ * catalog's open-draft count: the list holds the proposals of the leads its reader may
  * see, each chip's count and what the waiting ones are worth; the lead says where each of its own
  * stands; and an item named by an open draft says so before it is archived.
  */
@@ -108,7 +108,7 @@ describe.skipIf(skip)('Finding proposals, over HTTP against a migrated database'
     expect(draft?.progress.of).toBe(STEPS);
   });
 
-  it('a draft edited after its share is not the price the list shows: the row and the waiting total keep the sent price (M06-48)', async () => {
+  it('a draft edited after its share is not the price the list shows: the row and the waiting total keep the sent price', async () => {
     const editor = world.as(editing.members.owner);
     const sent = await aShared(editor, await aLead(editor));
     const lower = await edited(editor, sent, {
@@ -121,7 +121,7 @@ describe.skipIf(skip)('Finding proposals, over HTTP against a migrated database'
     expect(list.waitingValue).toBe(PAYABLE);
   });
 
-  it('a newer version generated and not shared is not the price the customer was sent: the row, the waiting total and the lead keep the shared one, and name it (M06-45)', async () => {
+  it('a newer version generated and not shared is not the price the customer was sent: the row, the waiting total and the lead keep the shared one, and name it', async () => {
     const rep = world.as(repricing.members.owner);
     const leadId = await aLead(rep);
     const sent = await aShared(rep, leadId);

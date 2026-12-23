@@ -5,7 +5,7 @@ import type { StudioDrive } from '../components/camera-drive';
 import { type Finger, replayDown } from './finger-replay';
 import { sightThrough } from './map-sights';
 
-/** A drag that takes ground or rows, never the map (`T-M05-004`, S31, S32, S35), by mouse or by finger. */
+/** A drag that takes ground or rows, never the map, by mouse or by finger. */
 
 /** A press that moves less than this, in CSS pixels, is a tap. */
 const BOX_PX = 8;

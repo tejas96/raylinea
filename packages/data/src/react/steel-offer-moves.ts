@@ -10,7 +10,7 @@ import { type CardSource, cardFactsOf, cardSteelOf } from './steel-card-steels';
 import type { SteelMoves, SteelPlace } from './steel-screen-view';
 
 /**
- * The Structure step's acts (`T-M05-005`): the card's pick and yes, its ×, More and the notes, and
+ * The Structure step's acts: the card's pick and yes, its ×, More and the notes, and
  * the ways on when the maker fails. The yes is one change, one Undo step; nothing else is saved.
  * Made each render and kept stable by the caller (`useStableMoves`), so each reads the newest state.
  */

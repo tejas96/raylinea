@@ -53,7 +53,7 @@ export type LeadTimelineEntry =
   | { readonly known: true; readonly activity: KnownActivity }
   | { readonly known: false; readonly activity: Activity };
 
-/** The timeline (`M02-35`), newest first by the server's apply order, a page at a time. */
+/** The timeline, newest first by the server's apply order, a page at a time. */
 export interface LeadTimeline {
   readonly read: Read<readonly LeadTimelineEntry[]>;
   readonly total: number;
@@ -62,7 +62,7 @@ export interface LeadTimeline {
   loadMore(): void;
 }
 
-/** Lead Detail (`SCR-M02-04`) as both screens draw it, assembled once (Law 11). */
+/** Lead Detail as both screens draw it, assembled once (Law 11). */
 export interface LeadDetailScreen {
   readonly read: LeadDetailRead;
   /** Today and tomorrow on the tenant's clock: the first days a visit, call-back or wake may take. */
@@ -72,7 +72,7 @@ export interface LeadDetailScreen {
   readonly timeline: LeadTimeline;
   readonly qualify: LeadQualify;
   readonly acts: LeadActs;
-  /** Books the visit — or, with one booked, reschedules it as a no-show (`M02-48`). */
+  /** Books the visit — or, with one booked, reschedules it as a no-show. */
   sendVisit(visit: Extract<LeadSheetSend, { kind: 'visit' }>['visit']): void;
   /** The messages on offer: the follow-up, and the visit confirmation once a visit is booked. */
   readonly templates: readonly CrmMessageTemplateKey[];
@@ -82,19 +82,19 @@ export interface LeadDetailScreen {
   saveContact(contact: LeadContactSave['contact']): void;
   readonly surveyors: Read<readonly LeadSurveyor[]>;
   readonly tasks: LeadTasks;
-  /** The Files section (`M02-32`): its list, read once in view, and a picked file added. */
+  /** The Files section: its list, read once in view, and a picked file added. */
   readonly files: LeadFiles;
   readonly assign: LeadAssign;
   /** The reader may merge this customer with another (`crm.merge_customers`: Owner, Sales Manager). */
   readonly canMerge: boolean;
-  /** The reader may close the deal as won and start its project (`sales.mark_won_lost`, `M07-62`). */
+  /** The reader may close the deal as won and start its project (`sales.mark_won_lost`). */
   readonly canWin: boolean;
   /**
    * The won lead's project answered this reader: the lead links to it only then — a seller sees the
    * deal they sold — never to a page that would answer "not yours to see".
    */
   readonly canOpenProject: boolean;
-  /** *Mark won* on this lead: its sheet, its draft and the project it starts (`M07-62`). */
+  /** *Mark won* on this lead: its sheet, its draft and the project it starts. */
   readonly won: MarkWon;
 }
 
@@ -105,7 +105,7 @@ function entryOf(activity: Activity): LeadTimelineEntry {
   return known.success ? { known: true, activity: known.data } : { known: false, activity };
 }
 
-/** Fills `LeadDetailScreen` for one lead; `timeZone` is the tenant's clock (`F1-10`). */
+/** Fills `LeadDetailScreen` for one lead; `timeZone` is the tenant's clock. */
 export function useLeadDetailScreen(leadId: string, timeZone: string): LeadDetailScreen {
   const repositories = useRepositories();
   const tenantId = useTenantId();

@@ -34,7 +34,7 @@ import {
 } from '../support/fixture';
 
 /**
- * The invite lifecycle against REAL state (`M01-12`, `M01-04`): the send with its three refusals
+ * The invite lifecycle against REAL state: the send with its three refusals
  * and the handoff of its text, the Team list by state, the revoke, the decline and the one-tap ask
  * for a fresh link — each transition at its edges. What an invite IS now is domain's pure
  * decision; what only a database can show is that a refused send hands nothing off, that the cap
@@ -179,7 +179,7 @@ describe.skipIf(skip)('the invite lifecycle, against a migrated database', () =>
     expect(all.items.map((row) => row.id)).not.toContain(pendingElsewhere.invitationId);
   });
 
-  it('revokes a pending invite once, with its entry; a second revoke is the retry and answers the invite, recording nothing (F4-07)', async () => {
+  it('revokes a pending invite once, with its entry; a second revoke is the retry and answers the invite, recording nothing', async () => {
     const revoked = await tenantSide.revoke(here.tenantId, sentToNewcomer, by(owner.userId));
     expect(revoked.outcome).toBe('done');
     expect(await statusOf(sentToNewcomer)).toBe('revoked');

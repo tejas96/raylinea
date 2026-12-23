@@ -3,7 +3,7 @@ import type { ModelPoint, SightAt } from './roof-scene';
 import { pointInside, SAME_M as SAME_PLACE_M } from './roof-shape';
 
 /**
- * A tap's line of sight through the 3D model (`T-M05-002`, part e): where it stands at a height,
+ * A tap's line of sight through the 3D model: where it stands at a height,
  * where it meets a face or an upright wall, and where it starts — at the camera.
  */
 

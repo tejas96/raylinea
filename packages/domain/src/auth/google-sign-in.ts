@@ -1,5 +1,5 @@
 /**
- * The Google door as the device runs it (`M01-02`): a convenience sign-in onto the SAME
+ * The Google door as the device runs it: a convenience sign-in onto the SAME
  * phone-identity account. Google's sheet hands the device a token; the server signs a linked
  * login straight in, and an unlinked one runs the phone step, whose code is the proof the link
  * needs. These are the shapes both doors name; the moves are `loginReducer`'s.
@@ -14,7 +14,7 @@ export interface GoogleToken {
   readonly email: string;
 }
 
-/** How Google's sheet closed. A cancel is silent (`SCR-M01-01` decision 11); a failure has its frame. */
+/** How Google's sheet closed. A cancel is silent; a failure has its frame. */
 export type GoogleSheetResult =
   | { readonly kind: 'token'; readonly token: GoogleToken }
   | { readonly kind: 'cancelled' }

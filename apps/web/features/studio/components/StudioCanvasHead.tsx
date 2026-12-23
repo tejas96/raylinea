@@ -235,7 +235,7 @@ function HeadLengthBox({ studio, words }: { studio: SteadyStudio; words: StudioC
       sizing === null ? null : (
         <StudioLengthBox sizing={sizing} studio={studio} units={studio.units} words={words} />
       ),
-    // The Objects step's gap box stands where the roof's length box does (`T-M05-003`, frame 7).
+    // The Objects step's gap box stands where the roof's length box does (frame 7).
     objects: () => <StudioObjectLength studio={studio} words={words} />,
     panels: () => <StudioRowDistance studio={studio} words={words} />,
     structure: () => null,

@@ -7,7 +7,7 @@ import { resolvedColour, resolvedLength, resolvedShadow } from '../support/token
 import { expectTouchFloor } from '../support/touch-target';
 
 /**
- * The act bar a settings form raises with a change (`SCR-M01-18` s18-m at 375, s18-r at 1536):
+ * The act bar a settings form raises with a change:
  * the consequence, then Save, then Discard, at both placements. The words are borrowed from
  * screens that already show them — the bar has no word of its own.
  */

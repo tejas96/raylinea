@@ -45,7 +45,7 @@ import type { SteelMakers } from './use-steel-makers';
 import { useSteelTaps } from './use-steel-taps';
 
 /**
- * The card's questions and the sheets of the steel chosen (`T-M05-005`): what each question shows and starts at, the floor of one roof at a time, the legs that met a
+ * The card's questions and the sheets of the steel chosen: what each question shows and starts at, the floor of one roof at a time, the legs that met a
  * thing, a pergola's head room and the rail-less points with no rib, with their acts.
  */
 

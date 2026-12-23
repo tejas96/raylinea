@@ -7,13 +7,13 @@ import { useRepositories } from './context';
 import { companyRead } from './shell-reads';
 import { useTenantId } from './use-tenant-id';
 
-/** What the builder reads of the market pack: the tax's name and a new battery's tax rate (`F1-13`). */
+/** What the builder reads of the market pack: the tax's name and a new battery's tax rate. */
 export interface BuilderMarket {
   /** The tax scheme's identifier — `GST`; empty until the pack is read. */
   readonly taxName: string;
   /** The rate a battery added here takes; `null` until the pack is read. */
   readonly batteryTaxPercent: string | null;
-  /** The market's incentive model (`F1-14`); `null` until the pack is read. */
+  /** The market's incentive model; `null` until the pack is read. */
   readonly subsidy: SubsidyPack | null;
 }
 
@@ -49,7 +49,7 @@ export function useFlips() {
   };
 }
 
-/** Step 4 fills itself the first time it opens with a place and a size (`T-M06-006`) — once. */
+/** Step 4 fills itself the first time it opens with a place and a size — once. */
 export function useFirstFill(fillable: boolean, fill: () => void) {
   const filled = useRef(false);
   useEffect(() => {

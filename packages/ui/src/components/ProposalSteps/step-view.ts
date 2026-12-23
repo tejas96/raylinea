@@ -9,7 +9,7 @@ import type {
 } from './step-view.types';
 
 /**
- * A step's view from its model and its words (`T-M06-003`–`T-M06-013`), joined with the document's
+ * A step's view from its model and its words, joined with the document's
  * value set — once, so the web and the phone draw one step from one place.
  */
 
@@ -255,7 +255,7 @@ function refusalsWorded(view: ProposalStepView, parts: StepViewParts): ProposalS
   return { ...view, saves } as ProposalStepView;
 }
 
-/** The market's regions as step 10's two lists offer them (`M06-09`): a code, its name, its districts. */
+/** The market's regions as step 10's two lists offer them: a code, its name, its districts. */
 export function stepAreasOf(
   areas: readonly {
     readonly code: string;

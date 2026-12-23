@@ -40,10 +40,10 @@ export interface ProposalReaderDocumentRead<W> {
 }
 
 /**
- * The ONE way a snapshot becomes pages (`F5-38`: the proposal has one renderer): the document
+ * The ONE way a snapshot becomes pages (the proposal has one renderer): the document
  * screen, the track, the customer's link, the printer's page and the defaults' sample all read it
  * here, on both apps. The words come from the caller — this package may not import `i18n`
- * (`architecture.md` §2) — as `proposalDocumentReadWords` over the input handed to `words`.
+ * — as `proposalDocumentReadWords` over the input handed to `words`.
  * `null` while a draft has no price typed (no money block exists to draw) or while the market's
  * tax name is still out.
  */

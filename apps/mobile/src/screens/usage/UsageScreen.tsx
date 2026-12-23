@@ -14,7 +14,7 @@ import { ShellPage } from '../shell/components/ShellPage';
 import { useUsageAdapter } from './hooks/use-usage-adapter';
 
 /**
- * Usage behind `More` on the phone (`SCR-M12-04`, the 375 frames): the page's bar with its way back
+ * Usage behind `More` on the phone (the 375 frames): the page's bar with its way back
  * to Billing, then the body in one column; a meter's events rise as a sheet. What is read is
  * `useUsageScreen`'s and what is drawn `usagePageViewOf`'s, the web's too; the phone's own parts are
  * the plans route and the way back (`useUsageAdapter`).

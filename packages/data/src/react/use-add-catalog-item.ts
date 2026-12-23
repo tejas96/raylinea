@@ -27,14 +27,14 @@ import { useTenantId } from './use-tenant-id';
 export interface AddCatalogItemOptions {
   /** The kind the caller is picking; Catalog settings opens on a panel. */
   readonly kind: ComponentKind;
-  /** *Enter specs manually* from a selected item (`M01-39`): its id, read for the pre-fill. */
+  /** *Enter specs manually* from a selected item: its id, read for the pre-fill. */
   readonly fromItemId?: string | null;
   /** The person may write a price (`F2.M01.manage-catalog` outright): only then is a rate sent. */
   readonly priced: boolean;
   readonly onAdded: (item: CatalogItemWire) => void;
   /** The sheet closes: a clean draft at once, a dirty one after the discard confirm. */
   readonly onClose: () => void;
-  /** *Add many at once from a spreadsheet*: offered only to a person who may price (`M01-39`). */
+  /** *Add many at once from a spreadsheet*: offered only to a person who may price. */
   readonly onSpreadsheet: () => void;
 }
 
@@ -68,7 +68,7 @@ function failuresOf(error: unknown, sent: OwnItemCreateBody): readonly ItemField
 }
 
 /**
- * The add sheet's write (`SCR-M01-16`): the draft, the market's schemes with their evidence, the
+ * The add sheet's write: the draft, the market's schemes with their evidence, the
  * pre-fill read, and one keyed create. A second press while one is out sends nothing; a failed
  * send keeps every typed value and its key, so *Try again* makes one item.
  */

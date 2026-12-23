@@ -2,8 +2,8 @@ import { LeadsListScreen } from '../../../features/leads-list';
 import { AddLeadScreen } from '../../../features/quick-add-lead';
 
 /**
- * Route entry for /add-lead — quick add over the leads page (`SCR-M02-01`); routing only. A
- * referral arrives as `?referredBy=<the referring lead>` (`M02-16`).
+ * Route entry for /add-lead — quick add over the leads page; routing only. A
+ * referral arrives as `?referredBy=<the referring lead>`.
  */
 export default async function AddLeadPage({
   searchParams,

@@ -19,8 +19,8 @@ export interface SetupLanguageStep {
 }
 
 /**
- * `SCR-M01-03`'s way on. The language is sent again here although a tap already sent it: a tap's
- * save may fail with no sign (`F3-04`), and a step recorded over a language that was never stored
+ * The way on. The language is sent again here although a tap already sent it: a tap's
+ * save may fail with no sign, and a step recorded over a language that was never stored
  * would open the next sign-in in the old one. The step's answer replaces the progress `useLanding`
  * holds, which is what moves the person on.
  */

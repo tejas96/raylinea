@@ -20,7 +20,7 @@ export type FormActionBarAlign = 'start' | 'center';
 export interface FormActionBarProps {
   /**
    * What a save does — shown above the acts. A settings screen that writes customer-facing output
-   * says that what was already sent keeps what it was made with (`F8-15`).
+   * says that what was already sent keeps what it was made with.
    */
   consequence?: ReactNode;
   /** The primary's words ("Save branding"). Required. */
@@ -30,7 +30,7 @@ export interface FormActionBarProps {
   discardLabel: TranslatedText;
   onDiscard?: () => void;
   /**
-   * Where focus lands once a saved or discarded change has taken the bar away (`F7-23` N5) — the
+   * Where focus lands once a saved or discarded change has taken the bar away — the
    * part being edited, never the page's start. A failed save keeps the bar, and the focus on it.
    */
   focusAfter: FocusAfter;
@@ -39,7 +39,7 @@ export interface FormActionBarProps {
   /** Default `sticky`. */
   placement?: FormActionBarPlacement;
   /**
-   * Not in the design system's contract: SCR-M01-18 centres the consequence over the acts it
+   * Not in the design system's contract: the design centres the consequence over the acts it
    * qualifies at both placements (its G1), which every caller would otherwise write as style.
    * Default `start`, the design system's own look.
    */

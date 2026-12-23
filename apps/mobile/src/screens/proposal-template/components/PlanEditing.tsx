@@ -5,8 +5,8 @@ import { termsContextOf, termsLetterheadOf, useFormat } from '@raylinea/ui';
 import { TermsEditing } from '../../payment-terms/components/TermsEditing';
 
 /**
- * The payment-terms editor opened from Proposal defaults (`T-M01-030`: *New plan* and *Change this
- * plan*): the same sheet, stage picker and asks Payment terms draws (`SCR-M01-20`), over the same
+ * The payment-terms editor opened from Proposal defaults (*New plan* and *Change this
+ * plan*): the same sheet, stage picker and asks Payment terms draws, over the same
  * `usePaymentTermsScreen` — never a second editor.
  */
 export function PlanEditing({ plans }: { plans: PaymentTermsScreen }) {

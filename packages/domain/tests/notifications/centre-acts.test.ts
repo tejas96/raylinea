@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { nextOpenGroup } from '../../src/notifications/centre-acts';
 
-describe('nextOpenGroup — one type group open at a time (SCR-SHELL-03)', () => {
+describe('nextOpenGroup — one type group open at a time', () => {
   it.each([
     ['nothing open, tap Sales → Sales opens', null, 'sales', 'sales'],
     ['Sales open, tap Sales → it closes', 'sales', 'sales', null],

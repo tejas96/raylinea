@@ -5,7 +5,7 @@ import type { LeadAgeWords } from '../LeadAge/LeadAge.types';
 import type { PendingActionSpec } from '../PendingAction/PendingAction.types';
 
 /**
- * A lead waiting in the inbox, as triage needs it and nothing more (`M02-24`): its name, its city,
+ * A lead waiting in the inbox, as triage needs it and nothing more: its name, its city,
  * where it came from, how long it has waited and its bill when known.
  */
 export interface WaitingLead {
@@ -76,9 +76,9 @@ export interface LeadDeckPlace {
 }
 
 /**
- * **The deck** (`SCR-M02-02`, Look A): the newest waiting lead, big, on the solar glass, the team
+ * **The deck** (Look A): the newest waiting lead, big, on the solar glass, the team
  * under it — one tap on a face gives it away, one tap bins it. Until the server confirms, the act's
- * line sits in the card and its acts wait (`M02-67`); when the lead leaves, it flies off as the
+ * line sits in the card and its acts wait; when the lead leaves, it flies off as the
  * next rises into its place, and the keyboard's focus lands on the new lead's name.
  */
 export interface LeadDeckCardProps {

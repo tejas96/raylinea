@@ -90,7 +90,7 @@ export async function fillCompanyDetails(
 
 /**
  * A new number through the signup door's three steps — the number, its code, the company — to the
- * language step every new owner meets once (`SCR-M01-03`), with nothing pressed there. Answers the
+ * language step every new owner meets once, with nothing pressed there. Answers the
  * company's name.
  */
 export async function reachLanguageStep(
@@ -119,7 +119,7 @@ export async function passLanguageStep(page: Page, t: Translator): Promise<void>
 
 /**
  * A new number through signup and the language step to the what-you-sell step every new owner
- * meets next (`SCR-M01-04`), with nothing answered there. Answers the company's name.
+ * meets next, with nothing answered there. Answers the company's name.
  */
 export async function reachWhatYouSellStep(
   page: Page,
@@ -151,7 +151,7 @@ export async function passWhatYouSellStep(page: Page, t: Translator): Promise<vo
 
 /**
  * A new number through signup and the two steps before it to the company profile every new owner
- * meets next (`SCR-M01-05`), read and with nothing typed there. Answers the company's name.
+ * meets next, read and with nothing typed there. Answers the company's name.
  */
 export async function reachCompanyProfileStep(
   page: Page,
@@ -216,7 +216,7 @@ export async function passCompanyProfileStep(page: Page, t: Translator): Promise
   await expect(step).toBeHidden();
 }
 
-/** The invite step of setup (`SCR-M01-07`), by its heading. */
+/** The invite step of setup, by its heading. */
 export function inviteStep(page: Page, t: Translator) {
   return page.getByRole('heading', { name: inviteWords(t.t).title, level: 1 });
 }
@@ -228,7 +228,7 @@ export async function skipInviteStep(page: Page, t: Translator): Promise<void> {
   await expect(inviteStep(page, t)).toBeHidden();
 }
 
-/** *You're ready*, setup's last screen (`SCR-M01-06`), by its heading. */
+/** *You're ready*, setup's last screen, by its heading. */
 export function readyStep(page: Page, t: Translator) {
   return page.getByRole('heading', { name: setupReadyWords(t.t).title, level: 1 });
 }

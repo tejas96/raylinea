@@ -44,7 +44,7 @@ export interface RailTap {
   readonly onWall: boolean;
 }
 
-/** The open edges of the roofs (`T-M05-004`, S35), worked out only while something speaks of them. */
+/** The open edges of the roofs, worked out only while something speaks of them. */
 export function useRoofEdges({ document, facts, panel, latitude }: EdgesInput, wanted: boolean) {
   const open = useMemo(
     () =>

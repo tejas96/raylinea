@@ -152,7 +152,7 @@ function readyOf(props: ProposalBuilderViewProps, drawn: BuilderDrawn): Proposal
 
 /**
  * The page the step feeds, in the sheet the bar's eye opens. Before a price only the cover can be
- * drawn, so the eye shows it on every step (`M06-51`).
+ * drawn, so the eye shows it on every step.
  */
 function previewOf(
   props: ProposalBuilderViewProps,

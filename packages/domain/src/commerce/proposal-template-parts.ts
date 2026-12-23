@@ -2,7 +2,7 @@ import type { ProposalPage } from '../proposals/steps';
 import type { TemplatePart } from './proposal-template-draft';
 
 /**
- * Proposal defaults' seven parts (`T-M01-030`, `SCR-M01-19`), in the order its rail shows them:
+ * Proposal defaults' seven parts, in the order its rail shows them:
  * what every new proposal starts with. Each part feeds one page of the document, which the stage
  * shows beside it; *Pages* feeds them all, so its stage is the wall of every page.
  */
@@ -36,5 +36,5 @@ export const DEFAULTS_PART_OF: Readonly<Record<TemplatePart, DefaultsPart>> = {
   timeline: 'timeline',
 };
 
-/** The About text's bound (`M06-08`): what the cover's story may hold. */
+/** The About text's bound: what the cover's story may hold. */
 export const ABOUT_COMPANY_LIMIT = 2000;

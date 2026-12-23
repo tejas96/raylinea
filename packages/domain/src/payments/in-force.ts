@@ -3,7 +3,7 @@ import { type MinorUnits, minorUnits, sumMinorUnits } from '../money/minor-units
 import type { SchedulePart, ScheduleTerm } from './schedule';
 
 /**
- * A project's schedule once a newer accepted version is put in force (`M08-50`, `M11-14`): the
+ * A project's schedule once a newer accepted version is put in force: the
  * parts already paid stay as they are, the unpaid ones are replaced by the new version's plan for
  * what remains, and money collected past the new total is stated as a surplus — never hidden. One
  * arithmetic, on the server, so the sheet's preview and the schedule it writes can only agree.

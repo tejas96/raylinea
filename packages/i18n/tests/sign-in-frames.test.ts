@@ -19,7 +19,7 @@ const askIn = (t: Translator['t']) => ({
 });
 
 /**
- * No answer is never told as our failure (`F8-36`, `SCR-M01-01` decision 17): each request or check
+ * No answer is never told as our failure: each request or check
  * that got no answer names both sides, and each refusal keeps its own words.
  */
 const FACTS = { cooldownLeft: 0, triesLeft: 5 };
@@ -52,8 +52,8 @@ describe('signInWords — a request or a check with no answer names both sides',
 });
 
 /**
- * The signup door's ask beside the code step's title (`SCR-M01-02` *What the code does*): it stands
- * where the frame carries no rule of its own, and a limit frame keeps its own (`SCR-M01-01`).
+ * The signup door's ask beside the code step's title: it stands
+ * where the frame carries no rule of its own, and a limit frame keeps its own.
  */
 describe('signInWords — the door’s ask beside the title', () => {
   it.each([
@@ -67,7 +67,7 @@ describe('signInWords — the door’s ask beside the title', () => {
 });
 
 /**
- * The pager's words reach the ask with its own (`F7-46`): `packages/ui` cannot ask for them, so a
+ * The pager's words reach the ask with its own: `packages/ui` cannot ask for them, so a
  * frame's rule and a door's ask both leave here complete, and a frame with no ask carries none.
  */
 describe('signInWords — the ask beside the title carries the pager’s words', () => {

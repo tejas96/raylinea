@@ -11,7 +11,7 @@ import {
 } from '@raylinea/ui';
 
 /**
- * *Open full size* (`SCR-M01-18` m18-f, d18-i): what the stage shows, larger — a full sheet below
+ * *Open full size* (d18-i): what the stage shows, larger — a full sheet below
  * the panel width, and at width a side panel that leaves the editor in reach (non-modal), so an
  * edit redraws it in place. The cover is the stage's own props (`brandingCoverProps`), so the two
  * cannot differ.

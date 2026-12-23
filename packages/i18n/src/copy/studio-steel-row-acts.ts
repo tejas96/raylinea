@@ -3,7 +3,7 @@ import type { Translator } from '../runtime';
 type T = Translator['t'];
 
 /**
- * The acts of a picked part that is no leg (`T-M05-005`): a purlin in the panel's clamp zone, a brace,
+ * The acts of a picked part that is no leg: a purlin in the panel's clamp zone, a brace,
  * a long bar's join and the row's growth in the heat, a beam over a thing, a lightning rod on its own
  * foot. Section and bolt names, mm and °C are never translated.
  */

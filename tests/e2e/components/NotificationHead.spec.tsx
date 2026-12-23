@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/experimental-ct-react';
 import { centreHeadWords, createTranslator } from '@raylinea/i18n';
 import { NotificationHead } from '@raylinea/ui';
 
-/** The centre's head (`SCR-SHELL-03`, the owner's board change), at the web panel's 456. */
+/** The centre's head (the owner's board change), at the web panel's 456. */
 const en = await createTranslator('en');
 const facts = {
   readState: 'all',
@@ -25,7 +25,7 @@ test('the count and, at its end, Mark all read named with the count', async ({ m
   expect(pressed).toBe(1);
 });
 
-test('nothing unread listed: Mark all read is absent, never greyed (F4-27)', async ({ mount }) => {
+test('nothing unread listed: Mark all read is absent, never greyed', async ({ mount }) => {
   const head = await mount(
     <NotificationHead {...centreHeadWords(en.t, { ...facts, markAllShows: false })} />,
   );

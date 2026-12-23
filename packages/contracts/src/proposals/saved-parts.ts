@@ -21,7 +21,7 @@ import { savedPartKindSchema } from './vocabulary';
 const c = initContract();
 
 /*
- * The company's saved parts (`M06-28`, `T-M06-034`): cable, electrical and structure, added once
+ * The company's saved parts: cable, electrical and structure, added once
  * and tapped on every later proposal — brand, specification, warranty and one line for the
  * customer. No price, no count, no stock. A proposal's line keeps its own copy, so editing or
  * archiving a part never changes what a proposal already holds.

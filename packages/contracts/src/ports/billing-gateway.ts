@@ -7,17 +7,17 @@ import type {
 } from '@raylinea/domain';
 
 /**
- * The port platform billing reaches its gateway through (`M12-03`): plan objects, hosted checkout,
+ * The port platform billing reaches its gateway through: plan objects, hosted checkout,
  * the gateway's signed messages and the reconcile poll. Every shape here is provider-neutral; an
  * adapter turns its gateway's own objects into these, and a second market adds an adapter, never
- * a field. The platform never sees a payment instrument (`M12-10`): nothing here carries one.
+ * a field. The platform never sees a payment instrument: nothing here carries one.
  *
  * Every moment is the gateway's, in epoch milliseconds. Every amount is whole minor units of the
  * company's one currency — what the gateway collects: the list price, plus the scheme's tax once
- * the platform is registered (`F1-29`).
+ * the platform is registered.
  */
 
-/** One plan object at the gateway: a tier on a cycle at one amount (`M12-12`). */
+/** One plan object at the gateway: a tier on a cycle at one amount. */
 export interface GatewayPlanRequest {
   readonly tier: Tier;
   readonly cycle: BillingCycle;
@@ -26,11 +26,10 @@ export interface GatewayPlanRequest {
 }
 
 /**
- * A hosted page to open: a company converting (`M12-54`), or a renewal on a payment link
- * (`M12-11`).
+ * A hosted page to open: a company converting, or a renewal on a payment link.
  */
 export interface GatewayCheckoutRequest {
-  /** How the pack's ladder collects this tier on this cycle (`M12-11`). */
+  /** How the pack's ladder collects this tier on this cycle. */
   readonly route: CollectionRoute;
   /** The plan object, for a mandate route; a payment link carries the amount alone. */
   readonly gatewayPlanRef: string;
@@ -42,12 +41,12 @@ export interface GatewayCheckoutRequest {
   readonly expiresAt: number;
   /**
    * A mandate's first debit waits until this moment: a cancelled row still running reactivates
-   * from its period end, so no day is paid twice (`M12-08`). `null`: the first debit is now.
+   * from its period end, so no day is paid twice. `null`: the first debit is now.
    */
   readonly startsAt: number | null;
 }
 
-/** A charge to pay back to the source it came from (`M12-47`). */
+/** A charge to pay back to the source it came from. */
 export interface GatewayRefundRequest {
   readonly chargeRef: string;
   readonly amount: MinorUnits;
@@ -58,12 +57,12 @@ export interface GatewayRefundRequest {
 export interface OpenedCheckout {
   /** The gateway's id for the subscription (mandate) or payment link (invoice) it opened. */
   readonly gatewayRef: string;
-  /** The gateway's own page; the product collects nothing itself (`M12-10`). */
+  /** The gateway's own page; the product collects nothing itself. */
   readonly hostedUrl: string;
 }
 
 /**
- * One overage add-on to put on a mandate's next debit (`M12-35`): the gateway adds it to the debit
+ * One overage add-on to put on a mandate's next debit: the gateway adds it to the debit
  * it raises next on that subscription, and to that debit alone.
  */
 export interface GatewayAddOnRequest {
@@ -96,7 +95,7 @@ export interface GatewayCharge {
 
 /**
  * What one signed message says. `paused` and `resumed` exist because a gateway can emit them;
- * the product offers no pause, so they are alerted and never applied (`M12-13`). `other` is every
+ * the product offers no pause, so they are alerted and never applied. `other` is every
  * message billing does not act on.
  */
 export type GatewayEvent = { readonly eventRef: string } & (
@@ -132,8 +131,8 @@ export interface BillingGateway {
    */
   closeCheckout(collection: CollectionKind, gatewayRef: string): Promise<void>;
   /**
-   * Stops a mandate after the debit that ends its current cycle: no further debit is raised
-   * (`M12-50`). Safe to send again: a mandate already ending or ended counts as done. Throws when
+   * Stops a mandate after the debit that ends its current cycle: no further debit is raised.
+   * Safe to send again: a mandate already ending or ended counts as done. Throws when
    * the gateway did not answer and the mandate may still renew.
    */
   cancelAtCycleEnd(gatewayRef: string): Promise<void>;

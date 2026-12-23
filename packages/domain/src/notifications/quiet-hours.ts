@@ -4,22 +4,22 @@ import type { CallingRulesPack } from '../calling/pack';
 import { localMinutes, nextLocalTime } from '../format/zone';
 
 /**
- * When a push falls due (`F6-13`, `F6-14`).
+ * When a push falls due.
  *
- * The RECORD is never held — it is the truth and lands at emit (`F6-06`). Only the push waits,
- * and it waits whatever the type's urgency: `F6-14` — where an immediate type ever fires inside
+ * The RECORD is never held — it is the truth and lands at emit. Only the push waits,
+ * and it waits whatever the type's urgency: where an immediate type ever fires inside
  * the window, the push holds and the record stands, so no staff notification wakes a phone at
  * night. Urgency decides grouping (`centre.ts`), never this.
  *
  * Pure: the instant is handed in as epoch milliseconds, never read from a clock and never
  * constructed — `new Date(…)` is how a clock read gets into this package and the spelling is
  * banned outright (`packages/domain/CLAUDE.md`). The window is the tenant's own, read in the
- * tenant's own timezone (`F1-10`): the same instant answers differently for two tenants, which
+ * tenant's own timezone: the same instant answers differently for two tenants, which
  * is the point.
  */
 
 /**
- * The hours a tenant's staff are not to be pushed, on the tenant's own clock (`F1-10`).
+ * The hours a tenant's staff are not to be pushed, on the tenant's own clock.
  *
  * `ClockTime` is minutes past midnight and carries no zone, so this is compared as one number.
  * Unlike a `CallingWindow` it may CROSS midnight, which is the ordinary shape of a night.
@@ -34,9 +34,9 @@ export interface QuietWindow {
 const ALWAYS_AUDIBLE: QuietWindow = { start: clockTime('00:00'), end: clockTime('00:00') };
 
 /**
- * The market's default (`F6-14`): the hours OUTSIDE its lawful calling window.
+ * The market's default: the hours OUTSIDE its lawful calling window.
  *
- * Derived rather than authored, and the row is why — `F6-14` explains its own default by saying
+ * Derived rather than authored:
  * agent calls run in the market's lawful calling window, so the window a market already declares
  * IS its statement of when a person may be contacted. A second number beside it could only
  * disagree with it.

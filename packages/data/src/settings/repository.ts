@@ -21,19 +21,19 @@ import type { ApiClient } from '../client/client';
 import { createCreationKeys } from '../client/creation-key';
 import { bodyAt, normalizeClientError, toApiError } from '../errors/errors';
 
-/** A company's settings (`M01-31`). The api answers only a person who manages them. */
+/** A company's settings. The api answers only a person who manages them. */
 export interface SettingsRepository {
   businessProfile(signal?: AbortSignal): Promise<BusinessProfileRead>;
   /** Replaces the profile whole: send what was read, changed where the person answered. */
   saveBusinessProfile(profile: BusinessProfileWrite): Promise<BusinessProfileRead>;
   taxRegistrations(signal?: AbortSignal): Promise<TaxRegistrations>;
-  /** Replaces the list whole; the api refuses it whole when one entry is malformed (`M01-25`). */
+  /** Replaces the list whole; the api refuses it whole when one entry is malformed. */
   saveTaxRegistrations(registrations: TaxRegistrations): Promise<TaxRegistrations>;
-  /** Branding as its page reads it: the logo beside it and who saved it last (`SCR-M01-18`). */
+  /** Branding as its page reads it: the logo beside it and who saved it last. */
   branding(signal?: AbortSignal): Promise<BrandingRead>;
-  /** The colour, the letterhead and the logo as one write; the colour is never refused (`F7-07`). */
+  /** The colour, the letterhead and the logo as one write; the colour is never refused. */
   saveBranding(branding: BrandingSave): Promise<BrandingRead>;
-  /** The document defaults and who saved them last (`SCR-M01-19`); the platform's where unset. */
+  /** The document defaults and who saved them last; the platform's where unset. */
   proposalTemplate(reader: UiLanguage, signal?: AbortSignal): Promise<ProposalTemplateRead>;
   /** Replaces the document defaults whole; the terms always stay in the section set. */
   saveProposalTemplate(template: ProposalTemplate): Promise<ProposalTemplateRead>;
@@ -41,18 +41,18 @@ export interface SettingsRepository {
   timelineTemplate(reader: UiLanguage, signal?: AbortSignal): Promise<TimelineTemplateRead>;
   /** Replaces the phases whole, in the order sent. */
   saveTimelineTemplate(timeline: TimelineTemplate): Promise<TimelineTemplateRead>;
-  /** Every payment-term template and who saved one last (`SCR-M01-20`). */
+  /** Every payment-term template and who saved one last. */
   trancheTemplates(signal?: AbortSignal): Promise<TrancheTemplateList>;
-  /** A new template; a retry of the same input carries the same key, so one is made (`F4-07`). */
+  /** A new template; a retry of the same input carries the same key, so one is made. */
   createTrancheTemplate(template: TrancheTemplateWrite): Promise<TrancheTemplate>;
   saveTrancheTemplate(id: string, template: TrancheTemplateWrite): Promise<TrancheTemplate>;
   /** One of the three acts on a template: each answers the template as it now stands. */
   actOnTrancheTemplate(id: string, act: TrancheTemplateAct): Promise<TrancheTemplate>;
-  /** How customers pay the company: its UPI ID, the name shown, its bank (`SCR-M11-04`). */
+  /** How customers pay the company: its UPI ID, the name shown, its bank. */
   collections(signal?: AbortSignal): Promise<CollectionsSettings>;
   /** The UPI ID and the name shown; the api refuses an ID that does not read as name@bank. */
   saveCollections(write: CollectionsSettingsWrite): Promise<CollectionsSettings>;
-  /** The schedule on the sample contract, worked out by the api (`F4-04`). */
+  /** The schedule on the sample contract, worked out by the api. */
   previewTrancheSchedule(
     request: TrancheSchedulePreviewRequest,
     signal?: AbortSignal,

@@ -21,7 +21,7 @@ import { type CableName, cableNameOf, type SourceId } from './wiring-ids';
 import { type AcSource, acSourcesOf, ampsTogether, supplyVolts } from './wiring-sources';
 
 /**
- * The grid's side of a wiring (`T-M05-006`): the amps of each inverter and of several together, the
+ * The grid's side of a wiring: the amps of each inverter and of several together, the
  * breaker of each part of the way, and its cable. A cable always carries its breaker, and the whole way
  * from an inverter to where solar joins loses no more than the market allows.
  */

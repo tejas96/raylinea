@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 /**
  * A door under the phone's insets. The bloom runs from the screen's top edge, under a transparent
- * status bar (`SCR-M01-01`), so the top inset is handed to the frame as its padding — the bloom is
+ * status bar, so the top inset is handed to the frame as its padding — the bloom is
  * placed absolutely and ignores it. The home-indicator band is handed in too: the frame keeps it in
  * its footer, which rides on the keyboard and drops the band behind it.
  */

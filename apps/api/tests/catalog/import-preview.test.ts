@@ -1,5 +1,5 @@
 /*
- * The import's matching pass and preview (`T-M01-030d` AC-1, AC-5), against REAL state: a mapped
+ * The import's matching pass and preview, against REAL state: a mapped
  * price list becomes one judged row per filled sheet row, counted as the wizard shows them, each
  * with the file's price beside the catalog's price today — and no platform item changes, whatever
  * the file says about it. The steps are called as the step host calls them.

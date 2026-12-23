@@ -34,7 +34,7 @@ export interface AssignOrder {
   readonly reason: string | null;
 }
 
-/** A selection for one person; `reason` moves leads someone else owns too (`M02-30`). */
+/** A selection for one person; `reason` moves leads someone else owns too. */
 export interface BulkAssignOrder {
   readonly leadIds: readonly string[];
   readonly assigneeId: string;
@@ -76,8 +76,8 @@ function bulkResultOf(leadId: string, decision: BulkDecision | undefined): BulkA
 }
 
 /**
- * Assignment (`M02-27`…`M02-31`) on the runtime pool. Each act locks the leads it moves, so of two
- * people assigning one lead the second reads what the first wrote (`M02-67`).
+ * Assignment on the runtime pool. Each act locks the leads it moves, so of two
+ * people assigning one lead the second reads what the first wrote.
  */
 @Injectable()
 export class CrmAssignRepository {
@@ -157,7 +157,7 @@ export class CrmAssignRepository {
   }
 
   /**
-   * A selection to one person, each lead on its own (`M02-29`): the leads are locked in id order —
+   * A selection to one person, each lead on its own: the leads are locked in id order —
    * so two bulk assigns never deadlock — and each in the reader's scope is answered with domain's
    * decision; a lead gone or out of scope is unavailable. A send without a reason gives only
    * unassigned leads: one someone else holds stays theirs and names them — one taken while the

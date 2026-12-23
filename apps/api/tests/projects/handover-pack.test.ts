@@ -25,7 +25,7 @@ import {
 } from './support';
 
 /**
- * The handover pack (`M08-46`, `M08-48`) made the way the workflow's one step makes it — through
+ * The handover pack made the way the workflow's one step makes it — through
  * the api's own service, no Temporal: one PDF of every done row's file in the pack's row order and
  * every other file shown to the customer, put on the `handover_pack` row once.
  */

@@ -48,7 +48,7 @@ export interface StartSheetState {
   readonly starting: boolean;
 }
 
-/** The sheet's props from its state and its words — one mount for every way in (`T-M06-001`). */
+/** The sheet's props from its state and its words — one mount for every way in. */
 export function proposalStartSheetPropsOf(
   sheet: StartSheetState,
   said: Pick<ProposalStartSheetProps, 'words' | 'sources' | 'failure'>,

@@ -1,4 +1,4 @@
-/* AN OVERLAY THAT HOLDS THINGS IS --surface, AND WHAT IT HOLDS IS DARKER (F7-15): a field inside is
+/* AN OVERLAY THAT HOLDS THINGS IS --surface, AND WHAT IT HOLDS IS DARKER: a field inside is
    a well and a control the opposite of its ground, so nothing inside is white on white. Header and
    footer are clear, so the panel's one pane of glass shows through with no seam. */
 /* Sheet — the system's primary overlay surface (≈180 screens). Springs from the bottom edge on a

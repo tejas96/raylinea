@@ -6,8 +6,8 @@ import { resolvedColour, resolvedLength } from '../support/token';
 import { MIN_TOUCH_TARGET } from '../support/touch-target';
 
 /**
- * The phone footer (`F7-22`, the design system's open-page `BottomNav`): one glass pill on the
- * footer tokens, separated by its shadow and its lit edge, never a line (`F7-15`); the verb is a lit accent circle that runs its act and is
+ * The phone footer (the design system's open-page `BottomNav`): one glass pill on the
+ * footer tokens, separated by its shadow and its lit edge, never a line; the verb is a lit accent circle that runs its act and is
  * never the item in view.
  */
 const en = await createTranslator('en');

@@ -12,8 +12,8 @@ export class BillingHomeController {
   constructor(@Inject(BillingHomeService) private readonly home: BillingHomeService) {}
 
   @TsRestHandler(billingHomeContract)
-  // Seeing the state is everyone's; money and the records are the Owner's (`M12-56`). Every route
-  // is a read, so no billing state refuses one (`BM-32`).
+  // Seeing the state is everyone's; money and the records are the Owner's. Every route
+  // is a read, so no billing state refuses one.
   @RouteAccessMap(billingHomeContract, {
     standing: 'member',
     home: { capability: 'billing.view_usage_and_invoices' },

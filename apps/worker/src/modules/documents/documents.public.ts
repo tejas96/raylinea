@@ -36,7 +36,7 @@ export const handoverPackWorkerRegistration: TemporalWorkerRegistration = {
 };
 
 /**
- * Renders one machine runs at once (`07-integrations.md` §10): each holds a Chromium page of
+ * Renders one machine runs at once: each holds a Chromium page of
  * 300–500 MB, beside every billing workflow this process also runs.
  */
 const RENDERS_AT_ONCE = 2;

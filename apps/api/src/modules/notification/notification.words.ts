@@ -1,7 +1,7 @@
 import { UI_LANGUAGES, type UiLanguage } from '@raylinea/domain';
 import { createTranslator, type Translator } from '@raylinea/i18n';
 
-/** The words of one notice, in the language they were rendered in (`F6-08`). */
+/** The words of one notice, in the language they were rendered in. */
 export interface NoticeWords {
   readonly title: string;
   readonly body: string;

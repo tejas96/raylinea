@@ -6,7 +6,7 @@ import { stepOf } from './picture-places';
 import type { SiteObject } from './site-objects';
 
 /**
- * A thing rides with its roof (`T-M05-003`, review fix): a roof moved or turned whole takes the
+ * A thing rides with its roof (review fix): a roof moved or turned whole takes the
  * things on it the same way, and a roof deleted takes them with it — in the same change, so one
  * Undo brings both back. A roof reshaped (a corner dragged) leaves its things where they stand. A
  * new height needs nothing here: a thing stands on its roof's top as the roof stands.

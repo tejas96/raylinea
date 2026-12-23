@@ -8,7 +8,7 @@ import { resolvedLength } from '../support/token';
 import { SetupReadyAsHeld } from './SetupReady.story';
 
 /**
- * *You're ready* (`SCR-M01-06` m-default, m-loading, m-error-demo, d-default): the heading with the
+ * *You're ready*: the heading with the
  * company read back in its hero panel, and exactly two doors under it; door two follows the demo and keeps the ready door's
  * height, so the heading and door one never move as it resolves.
  */

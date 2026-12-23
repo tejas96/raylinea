@@ -6,7 +6,7 @@ import type { WALK_GUARDS } from './steel-ground';
 import { sidesOf, type WalkRoof } from './steel-walks-site';
 
 /**
- * The market's rules for a walkway's edges and its way up (`T-M05-005`): when a rail is asked,
+ * The market's rules for a walkway's edges and its way up: when a rail is asked,
  * where a fall is measured to the ground, what a tall ladder takes, and what a slope asks. A market
  * with no rule assumes nothing: each answer then says so.
  */

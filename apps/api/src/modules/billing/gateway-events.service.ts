@@ -6,7 +6,7 @@ import { GatewayEventAdminRepository } from './gateway-event.admin.repository';
 import { BillingAlerts } from './internal/billing-alerts';
 
 /**
- * The gateway's signed messages (`M12-09`, `M12-13`). Each is read only once its signature holds,
+ * The gateway's signed messages. Each is read only once its signature holds,
  * acted on until its event id is remembered, and handed to the one charge path. `invalid` is a message whose
  * signature does not hold: nothing of it is read.
  */
@@ -50,7 +50,7 @@ export class GatewayEventsService {
         return;
       case 'paused':
       case 'resumed':
-        // The product offers no pause (`M12-13`): logged and alerted, never applied.
+        // The product offers no pause: logged and alerted, never applied.
         this.alerts.raise('billing_pause_event', {
           event: event.kind,
           gatewayRef: event.gatewayRef,

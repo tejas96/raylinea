@@ -102,7 +102,7 @@ function CollisionRow({ proposal, panel }: { proposal: LeadProposal; panel: Lead
   );
 }
 
-/** The lead's Proposals section, on the web: one of its five states (`T-M06-001`). */
+/** The lead's Proposals section, on the web: one of its five states. */
 export function LeadProposalList({ panel }: { panel: LeadProposalsPanel }) {
   const { section, words } = panel;
   const state = leadProposalsState(section, panel.closed);

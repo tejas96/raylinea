@@ -17,7 +17,7 @@ export interface ActionReasonSpec {
 
 /**
  * **Why this control is off — stated beside it, in words, permanently.** Sixteen P0 rows across
- * eleven screens (`MS4-15`, `MS8-07`, `M05-53`, `MS2-21`, `MS4-20`, `SCR-MS-07`) ask for the same
+ * eleven screens ask for the same
  * sentence in the same place, and the system had five `disabled` flags and no reason slot anywhere.
  *
  * **This is the precondition answer, one of three.** The control is present, it is off, and the
@@ -34,8 +34,8 @@ export interface ActionReasonSpec {
  * - **`SelectOption`** — the second line of the listbox row, under the option label.
  * - **`OptionCardItem`** — its own line under `description`, never *inside* it.
  *
- * **The treatment.** The word carries the meaning; a barred-circle glyph is the second channel
- * (`F7-12`). Neutral — never a warning tint, because a precondition is not a fault. The words take
+ * **The treatment.** The word carries the meaning; a barred-circle glyph is the second channel.
+ * Neutral — never a warning tint, because a precondition is not a fault. The words take
  * `--text-secondary`, never `--text-disabled`: the control may be grey, the sentence explaining it
  * is not.
  *

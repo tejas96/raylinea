@@ -50,11 +50,11 @@ export async function createApp(): Promise<INestApplication> {
     credentials: true,
     exposedHeaders: [REQUEST_ID_HEADER],
   });
-  // Before the body parsers: a too-old phone is answered before its body is judged (F4-36).
+  // Before the body parsers: a too-old phone is answered before its body is judged.
   const minimumClientVersion = readMinimumClientVersion(ENV);
   if (minimumClientVersion !== null) app.use(refuseClientsBelow(minimumClientVersion, edgeLogger));
   // The gateway signs its message's exact bytes, so that one route keeps them raw; a parsed and
-  // re-serialised body would never verify (`forward-compat.md`, webhooks). Every other route
+  // re-serialised body would never verify. Every other route
   // keeps the parsed body, because the raw parser marks the body read and `json` then skips it.
   app.use(
     billingContract.gatewayEvents.path,
@@ -83,7 +83,7 @@ export async function createApp(): Promise<INestApplication> {
   // like any other provider.
   app.enableShutdownHooks();
 
-  // Tenancy precondition (docs/engineering/08 §4, BYPASSRLS warning): a SUPERUSER or BYPASSRLS runtime
+  // Tenancy precondition (BYPASSRLS warning): a SUPERUSER or BYPASSRLS runtime
   // role makes RLS a silent no-op. Fail at boot rather than serve cross-tenant data that
   // looks correct. This survives the auth teardown deliberately — it inspects role
   // privileges, not tables, so it is valid against an empty database and must be armed

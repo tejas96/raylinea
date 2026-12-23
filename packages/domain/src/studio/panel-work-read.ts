@@ -8,7 +8,7 @@ import type { PanelRoom, RoofRooms } from './panel-room';
 import type { PanelKind, PanelRow } from './panels';
 import { shapeOf } from './roof-polygons';
 
-/** One place of a roof, as each reason it may be empty for is read (`T-M05-004`, S6 to S8). */
+/** One place of a roof, as each reason it may be empty for is read. */
 
 export interface EmptyAsk {
   readonly on: string;

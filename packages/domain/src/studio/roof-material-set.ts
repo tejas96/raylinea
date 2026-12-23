@@ -5,7 +5,7 @@ import type { RoofFixedLike, RoofMaterial } from './roof-material';
 import { MATERIAL_NAME_MAX, type RoofKind, type RoofMaterialSet } from './roof-parts';
 
 /**
- * What a roof is made of, as a person sets it (`T-M05-002`, part e): a tap on a type's picture is
+ * What a roof is made of, as a person sets it: a tap on a type's picture is
  * their pick; Confirm keeps the studio's guess as it is. Either way the roof no longer waits. The
  * roof's first shape, slope and parapet follow its material where no one has set them: they are
  * read from it, never stored beside it.

@@ -3,7 +3,7 @@ import type { NoPlace } from './wiring-place-read';
 import { type StringFault, stringHolds } from './wiring-string-reads';
 
 /**
- * What can be wrong with a wiring (`T-M05-006`), the worst first. A red one holds *Next*: it breaks
+ * What can be wrong with a wiring, the worst first. A red one holds *Next*: it breaks
  * something, or it cannot be. An amber one only warns.
  */
 

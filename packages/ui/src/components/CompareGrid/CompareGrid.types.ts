@@ -84,7 +84,7 @@ export interface CompareGridWords {
 }
 
 export interface CompareGridProps<Opt extends CompareOption = CompareOption> {
-  /** The rows. `MS4-30`'s eleven computed comparison columns are eleven of these. */
+  /** The rows. The eleven computed comparison columns are eleven of these. */
   attributes: CompareAttribute<Opt>[];
   /** The columns — 2 to 4 options, and the snap rendering holds four. */
   options: Opt[];

@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { defineWorkflow } from './registry';
 
 /**
- * The catalog import (`T-M01-030`): ONE workflow type, started once per handoff with the phase it
+ * The catalog import: ONE workflow type, started once per handoff with the phase it
  * runs: `read` opens the stored file, `match` matches its rows by the confirmed mapping, `run`
  * writes them into the catalog. A phase is an added value, which every payload already stored
  * still parses (`outbox.ts` says why that matters).

@@ -10,7 +10,7 @@ import { inRowOf } from './steel-rod-of';
 import { floorUpAt } from './steel-walks-site-of';
 
 /**
- * The floor's fall on the 3D (`T-M05-005`, `E03`): where a person said a roof's floor falls, arrows
+ * The floor's fall on the 3D: where a person said a roof's floor falls, arrows
  * on the floor toward its drains, or the way the arrow they turned points; never under the panels,
  * so no arrow sits over the glass.
  */

@@ -9,7 +9,7 @@ import { StudioSteelFrameLimits } from './StudioSteelFrameLimits';
 import { frameNameOf as nameOf, frameRowsOf as rowsOf } from './steel-frame-name';
 
 /**
- * More → *Your own frames* (`T-M05-005`, `E20`, `E21`): the design's frames, each kept as the company's
+ * More → *Your own frames*: the design's frames, each kept as the company's
  * with *Keep this frame*, and the company's frames with *Saved*; one opens with this roof's facts beside
  * what was signed, *Use it* and *Ask the engineer*. A company's later signature or archive moves nothing
  * in the design: it keeps its copy, and says when the company signed again.

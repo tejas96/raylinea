@@ -36,7 +36,7 @@ export interface ReorderListProps<T = unknown> {
   keyOf?: (item: T, index: number) => string | number;
   /** The row's name — the caller's word or a fact it holds. Said in every announcement and label. */
   labelOf: (item: T, index: number) => string;
-  /** The row body — the record's own content, never a field: a row is a tile (`F7-49`), and a
+  /** The row body — the record's own content, never a field: a row is a tile, and a
    *  field is edited in a sheet. Anything focusable inside stays reachable. */
   renderItem?: (item: T, index: number) => ReactNode;
   /** `(key, fromIndex, toIndex)` — **an index**, unlike `Kanban.onMove`, because the index is the value. */
@@ -45,7 +45,7 @@ export interface ReorderListProps<T = unknown> {
   /** Per-row veto. A row that can't be deleted has **no** delete button, not a dead one. */
   canDelete?: (item: T, index: number) => boolean;
   /**
-   * **A row protected by law** (`M07-11` P0 / `SCR-M07-05`: *"none forced — except 'asks to stop',
+   * **A row protected by law** (*"none forced — except 'asks to stop',
    * which is the statutory opt-out and cannot be removed"*). Returns a `ComplianceFloor` spec or node
    * — the row renders it as a permanent line and loses its delete button. `canDelete` vetoes silently;
    * this row's whole point is that the reason is sayable, and that it is a **floor**, not a preference
@@ -64,13 +64,13 @@ export interface ReorderListProps<T = unknown> {
   /**
    * Where the ⌃ ⌄ 🗑 targets sit. Defaults: `stack` (expressive/phone), `row` (functional). `foot` sets
    * them in one line under the row's body, at its end, so the body takes the row's full width — for a
-   * narrow editor where beside-the-text controls wrap every title (`SCR-M01-19`). Same targets, order,
+   * narrow editor where beside-the-text controls wrap every title. Same targets, order,
    * announcements and focus rules in every placement.
    */
   controls?: ReorderListControls;
   /**
    * With `controls="foot"`: the row's own act — an edit pencil — placed at the **start** of the foot
-   * row, with ⌃ ⌄ 🗑 at its end, so a row's icons are one line (`SCR-M01-19`). The caller's node, named
+   * row, with ⌃ ⌄ 🗑 at its end, so a row's icons are one line. The caller's node, named
    * by the caller ("Edit <phase>"); it comes before ⌃ in the tab order. Ignored in `stack` and `row`.
    */
   actionOf?: (item: T, index: number) => ReactNode;

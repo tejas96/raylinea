@@ -19,7 +19,7 @@ import { StudioWiringLost } from './StudioWiringLost';
 
 /**
  * A roof's sheet at the foot: the studio's own, or in LiDAR the same sheet drawn small — its height
- * row and Move — beside the scan (`T-M05-002`, LiDAR made simple).
+ * row and Move — beside the scan (LiDAR made simple).
  */
 export function StudioFootSheet({
   footRef,
@@ -92,7 +92,7 @@ export function StudioFootSheet({
   if (studio.step === 'wiring') {
     return <StudioWiringFoot {...{ words, phone }} studio={steady} footRef={panelsRef} />;
   }
-  // The Objects step's sheet is the roof's sheet, at the foot on every screen (`T-M05-003`).
+  // The Objects step's sheet is the roof's sheet, at the foot on every screen.
   if (studio.step === 'objects') {
     const { picked } = studio.objects;
     if (!objectSheetOpen(studio) || picked === null) return null;

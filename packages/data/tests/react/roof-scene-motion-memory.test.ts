@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { motionOf, type RoofMemory } from '../../src/react/roof-scene-view';
 
 /**
- * The model's motion between designs drawn (`T-M05-002`, part e, S18): while a drag or a slider
+ * The model's motion between designs drawn: while a drag or a slider
  * holds a value nothing moves, and the model moves on from the last design kept.
  */
 const FACTS = { ...IN_FORMATS.roof, storeyHeightM: IN_FORMATS.storeyHeightM };

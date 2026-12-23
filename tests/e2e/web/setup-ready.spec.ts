@@ -12,7 +12,7 @@ import { expectNoSidewaysScroll } from '../support/layout';
 import { freshMobile } from '../support/phone';
 
 /**
- * *You're ready*, setup's last screen (`SCR-M01-06`, `M01-26`). Like the steps before it, it has no
+ * *You're ready*, setup's last screen. Like the steps before it, it has no
  * address of its own: the inside group's gate draws it where the shell would be, so this file is
  * named for the screen and holds no look — its measures are `components/SetupReady.spec.tsx`'s.
  */

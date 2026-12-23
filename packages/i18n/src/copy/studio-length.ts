@@ -3,7 +3,7 @@ import { shownAsSent } from './assembled';
 
 type T = Translator['t'];
 
-/** The length field's words (`T-M05-002`, part b): the true length of an edge, set or measured. */
+/** The length field's words: the true length of an edge, set or measured. */
 const LENGTH = {
   lengthLabel: /*i18n*/ { id: 'True length of this edge' },
   lengthTitle: /*i18n*/ { id: 'True length' },
@@ -34,7 +34,7 @@ export function studioLengthWords(t: T) {
     typeLength: t(LENGTH.typeLength),
     lengthFeet: t(LENGTH.lengthFeet),
     lengthInches: t(LENGTH.lengthInches),
-    /** The unit symbols on the length box: never translated (`F3-08`). */
+    /** The unit symbols on the length box: never translated. */
     unitMetres: shownAsSent('m'),
     unitFeet: shownAsSent('ft'),
     unitInches: shownAsSent('in'),

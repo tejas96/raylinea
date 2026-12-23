@@ -55,7 +55,7 @@ function Body({
           {materials}
         </p>
       )}
-      {/* MS10-10: where the design can prove an item, the proof is a real link — never a claim. */}
+      {/* Where the design can prove an item, the proof is a real link — never a claim. */}
       {item.evidence === undefined ? null : (
         <a
           className="hg-checklist-evidence"
@@ -83,7 +83,7 @@ function Body({
 
 /**
  * One step. **A tick is a server write, not a checkbox flip** — the box holds its previous state,
- * `item.pending` names the act, the row stays operable, and only confirmed data flips it (`F8-36`).
+ * `item.pending` names the act, the row stays operable, and only confirmed data flips it.
  */
 export function ChecklistRow({ item, number, onToggle, surface, words }: ChecklistRowProps) {
   const { done, waiting, tickLabel } = stepStateOf(item, words);

@@ -142,10 +142,10 @@ function MarginStrip({
 }
 
 /**
- * The price (`M06-35`): what the customer pays the company as the one large figure, its tax, and —
+ * The price: what the customer pays the company as the one large figure, its tax, and —
  * as information beside it, never taken off it — the incentive the customer receives and their net
- * cost after it. A payable at or below zero is shown as it is, in the danger ink, with its line
- * (`M06-36`). The margin is drawn only when the caller holds it and hands it over (`M06-37`).
+ * cost after it. A payable at or below zero is shown as it is, in the danger ink, with its line.
+ * The margin is drawn only when the caller holds it and hands it over.
  */
 export function ProposalPriceBlock({ mode, money, words }: ProposalPriceBlockProps) {
   const ink = useBlockInk(mode);

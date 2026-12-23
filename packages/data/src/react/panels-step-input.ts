@@ -14,7 +14,7 @@ import type { ChangeAt } from './panels-screen-view';
 import type { PanelGround } from './use-panel-design';
 import type { SunYieldRead } from './use-sun-yield';
 
-/** What the Panels step reads of the studio it stands in (`T-M05-004`). */
+/** What the Panels step reads of the studio it stands in. */
 export interface PanelsInput {
   readonly document: StudioDocument | null;
   readonly latest: { readonly current: History<StudioDocument> | null };
@@ -31,7 +31,7 @@ export interface PanelsInput {
   readonly subject: DesignSubjectWire | null;
   readonly loadKw: number | null;
   readonly facts: PanelMarketFacts;
-  /** What the strings on the panels are cut by (`T-M05-006`). */
+  /** What the strings on the panels are cut by. */
   readonly formats: Pick<FormatPack, 'wiring' | 'proposal'>;
   readonly roofFacts: RoofFacts;
   readonly scene: RoofScene;

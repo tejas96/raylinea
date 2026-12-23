@@ -6,7 +6,7 @@ import { useCoverPhoto } from '../../src/react/use-cover-photo';
 import { anImage, NEW_LOGO, origin, provided, refusal, SAVED_LOGO } from './branding-origin';
 
 /**
- * The company's own cover photo on Proposal defaults (`T-M01-030`) through the real client: an
+ * The company's own cover photo on Proposal defaults through the real client: an
  * image the company may store is stored the moment it is chosen and then named in the page's draft;
  * one the device refuses sends nothing; a store that fails names nothing and says so.
  */

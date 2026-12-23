@@ -1,7 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
- * The Payment terms page's words (`SCR-M01-20`, `M01-54`), authored once for both platforms
- * (Law 11) in three languages (`F3-07`). A stage's label is the pack's (`stageLabel`); its short
+ * The Payment terms page's words, authored once for both platforms
+ * (Law 11) in three languages. A stage's label is the pack's (`stageLabel`); its short
  * form and *when* sentence are `stageWords`; the meter's line is `allocationSentence`. The saved
  * line is the settings pages' one sentence (`settingsSavedLine`).
  */
@@ -149,7 +149,7 @@ export function paymentTermsSavedLine(
 }
 
 /**
- * The words of an act or a save that failed (`F8-36`): the failure's when no readable answer came,
+ * The words of an act or a save that failed: the failure's when no readable answer came,
  * else the api's code's; the api's own message when the catalog names neither.
  */
 export function paymentTermsFailureWords(t: T, error: Failure): TranslatedText {

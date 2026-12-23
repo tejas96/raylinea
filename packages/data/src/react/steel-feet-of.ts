@@ -17,7 +17,7 @@ import type {
 } from './steel-roofs-view';
 
 /**
- * The legs of the design's own steel that met a thing on the floor (`T-M05-005`, `E01`, `E02`): the
+ * The legs of the design's own steel that met a thing on the floor: the
  * lines moved off one, and the legs with no free place — counted leg by leg, the thing the first stands
  * on named by its kind, and where the camera looks and the thing's name stands.
  */

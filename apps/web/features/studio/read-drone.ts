@@ -4,7 +4,7 @@ import { fromBlob, type GeoTIFFImage } from 'geotiff';
 import { jpegOf } from './read-photo';
 
 /**
- * A drone map read on the device (`T-M05-002d`): only the window round the pin is read — a 600 MB
+ * A drone map read on the device: only the window round the pin is read — a 600 MB
  * map never leaves the phone — at the step `dronePlan` sets, cut into JPEG pieces. Its place, north
  * and scale come from the file. Runs in the reader's worker; geotiff.js reads the pixels.
  */

@@ -3,7 +3,7 @@ import { TIERS, tierBand } from '../../src/commerce/tiers';
 import { collectionRoute } from '../../src/rails/ladder';
 import { IN_PAYMENT_RAILS } from '../../src/rails/pack';
 
-describe('tierBand — which band buys this tier (BM-11, BM-14, BM-15, F1-18)', () => {
+describe('tierBand — which band buys this tier', () => {
   it.each([
     { tier: 'starter', band: 'self_serve', rung: 'the entry rung, bought in the product' },
     { tier: 'growth', band: 'self_serve', rung: 'the default recommendation, still self-serve' },
@@ -13,11 +13,11 @@ describe('tierBand — which band buys this tier (BM-11, BM-14, BM-15, F1-18)', 
     expect(tierBand(tier)).toBe(band);
   });
 
-  it('sells exactly one tier, so every other rung stays buyable without a salesperson (BM-08)', () => {
+  it('sells exactly one tier, so every other rung stays buyable without a salesperson', () => {
     expect(TIERS.filter((tier) => tierBand(tier) === 'enterprise')).toEqual(['enterprise']);
   });
 
-  it('gives every tier a collection route on both cycles — no rung is unsellable (BM-13)', () => {
+  it('gives every tier a collection route on both cycles — no rung is unsellable', () => {
     for (const tier of TIERS) {
       expect(collectionRoute(IN_PAYMENT_RAILS, tierBand(tier), 'monthly')).toBeDefined();
       expect(collectionRoute(IN_PAYMENT_RAILS, tierBand(tier), 'yearly')).toBeDefined();

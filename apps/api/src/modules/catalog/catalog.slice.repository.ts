@@ -66,7 +66,7 @@ type UnionRow = Omit<SliceRow, 'certifications' | 'rate'> & {
 };
 
 /**
- * The tenant's market slice on the runtime pool (`M01-33`, b3): its market's platform items —
+ * The tenant's market slice on the runtime pool: its market's platform items —
  * joined through the availability row, so no other market's item is ever read — with the
  * tenant's override, and the tenant's own SKUs, in ONE `UNION ALL` (decision 17). `app_user`
  * reads the platform tables and RLS pins the tenant's.
@@ -115,7 +115,7 @@ export class CatalogSliceRepository {
     });
   }
 
-  /** One item by id, hidden or archived — history resolves every item it ever named (`M01-42`). */
+  /** One item by id, hidden or archived — history resolves every item it ever named. */
   async item(
     tenantId: string,
     marketCode: string,
@@ -131,8 +131,8 @@ export class CatalogSliceRepository {
 
   /**
    * The items an import's rows name, by brand and model exactly as given — archived and hidden ones
-   * too, since a second SKU for a product the tenant already has is what an import must never make
-   * (`T-M01-030d` decision 6). Only what the pass compares: no claims, no rates.
+   * too, since a second SKU for a product the tenant already has is what an import must never make.
+   * Only what the pass compares: no claims, no rates.
    */
   async named(
     tenantId: string,
@@ -148,7 +148,7 @@ export class CatalogSliceRepository {
 
 /**
  * `named`, inside the caller's transaction — a fix reads its candidates under its job's lock — or
- * the items rows named, by id, which a question names them by (`T-M01-017`).
+ * the items rows named, by id, which a question names them by.
  */
 export async function namedIn(
   tx: TenantScopedDb,

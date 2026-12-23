@@ -48,7 +48,7 @@ const CONTROLS_READ_S = 0.25;
 const keyOf = (roofs: readonly number[]) => roofs.join(',');
 
 /**
- * LiDAR's pins (`T-M05-002`, the LiDAR board, frames 5–7): a dot on each drawn roof and a short
+ * LiDAR's pins (the LiDAR board, frames 5–7): a dot on each drawn roof and a short
  * number over it — its height, or its sun a year in the key's unit with Sunlight; a roof the system
  * could not place carries the warning mark. A single pin takes no tap: the tap goes to its roof.
  * Close pins join into one mark, a real button that zooms in until they part. The page draws them;

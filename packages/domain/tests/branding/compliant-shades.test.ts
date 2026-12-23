@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { compliantShades } from '../../src/branding/compliant-shades';
 import { contrastRatio, TEXT_CONTRAST_FLOOR } from '../../src/branding/contrast';
 
-describe('compliantShades — measured, never refused (F7-07, M01-50)', () => {
+describe('compliantShades — measured, never refused', () => {
   it('returns a readable colour as it is, normalised, and lets white sit on it', () => {
     expect(compliantShades('#0000ff')).toEqual({
       brand: '#0000FF',

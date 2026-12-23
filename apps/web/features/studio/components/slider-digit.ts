@@ -3,7 +3,7 @@ import type { KeyboardEvent } from 'react';
 const ONE_DIGIT = /^[0-9]$/;
 
 /**
- * A digit typed while a slider has focus (`T-M05-002`, *Values*, G027): the person wants to type,
+ * A digit typed while a slider has focus (*Values*, G027): the person wants to type,
  * so the slider's box opens holding it. The digit, else `null` — a shortcut held with Ctrl, ⌘ or
  * Alt is not typing.
  */

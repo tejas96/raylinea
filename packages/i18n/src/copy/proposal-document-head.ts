@@ -1,7 +1,7 @@
 import type { Translator } from '../runtime';
 import { factsLine } from './proposal-screens-words';
 
-/** The document reader's summary line (`SCR-M06-17`): who it is for, its size and its year. */
+/** The document reader's summary line: who it is for, its size and its year. */
 const DOCUMENT_HEAD = {
   kw: /*i18n*/ { id: '{size} kW' },
   yearlyKwh: /*i18n*/ { id: '{energy} kWh a year' },

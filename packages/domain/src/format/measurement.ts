@@ -2,21 +2,21 @@ import { formatNumber, type Numberish, type NumberOptions } from './number';
 import type { FormatPack, MeasurementSystem } from './pack';
 
 /**
- * The ONE measurement implementation (`F3-19`, `F3-23`).
+ * The ONE measurement implementation.
  *
- * The unit symbol is never translated and never separates from its value (`F3-08`) — `4.2 m`
+ * The unit symbol is never translated and never separates from its value — `4.2 m`
  * reads `4.2 m` in Marathi, joined by a non-breaking space so a narrow card cannot split it.
  */
 
 /**
  * Procurement, BOM and supplier-facing quantities are metric for EVERY user, whatever their
- * preference says (`F3-23`). It is a constant rather than a parameter because there is no
+ * preference says. It is a constant rather than a parameter because there is no
  * caller that may vary it: a supplier order in feet is a wrong order.
  */
 export const PROCUREMENT_SYSTEM: MeasurementSystem = 'metric';
 
 export const METRES_PER_FOOT = 0.3048;
-/** NON-BREAKING: `F3-08` forbids a value and its unit separating across a line. */
+/** NON-BREAKING: the rule forbids a value and its unit separating across a line. */
 const NBSP = '\u00a0';
 
 /** A figure whose unit is the same for every reader — `585 W`, `24 kWp`, `34.5 kg` — kept on one line. */
@@ -29,7 +29,7 @@ export const formatWithUnit = (
 
 /**
  * The system a reader sees — their own preference where they have one, else the market's
- * default (`F1-50`). Pass `PROCUREMENT_SYSTEM` instead on any supplier-facing quantity.
+ * default. Pass `PROCUREMENT_SYSTEM` instead on any supplier-facing quantity.
  */
 export function resolveMeasurementSystem(
   pack: FormatPack,
@@ -87,7 +87,7 @@ export function formatFineLength(
 const INCHES_PER_FOOT = 12;
 const SQUARE_FEET_PER_SQUARE_METRE = 1 / (METRES_PER_FOOT * METRES_PER_FOOT);
 const CUBIC_FEET_PER_CUBIC_METRE = SQUARE_FEET_PER_SQUARE_METRE / METRES_PER_FOOT;
-/** Before a length read off a picture: it is about this long (`T-M05-002`). Never translated. */
+/** Before a length read off a picture: it is about this long. Never translated. */
 const ABOUT = '~';
 
 /** A length in whole feet and whole inches, the inches rounded and never 12. */
@@ -102,7 +102,7 @@ export function metresOfFeetAndInches(feet: number, inches: number): number {
 }
 
 /**
- * A roof edge's length (`T-M05-002`): to the centimetre, every length on the roof step alike — set
+ * A roof edge's length: to the centimetre, every length on the roof step alike — set
  * by a person, `8.20 m`, as the box holds it; read off the picture, `~7.84 m`, its "~" alone saying
  * it is about. One digit count, so a label, the length card and the typed preview never disagree
  * (`~29.0` beside `28.98`). In feet, `26 ft 11 in` either way: a tape in feet reads whole inches.
@@ -123,7 +123,7 @@ export function formatRoofLength(
 }
 
 /**
- * A roof's height (`T-M05-002`): `3.0 m` — slid in 10 cm steps, so to the decimetre, and to the
+ * A roof's height: `3.0 m` — slid in 10 cm steps, so to the decimetre, and to the
  * centimetre when typed so (`3.25 m`) — or in whole feet and inches.
  */
 export function formatRoofHeight(
@@ -138,8 +138,8 @@ export function formatRoofHeight(
 }
 
 /**
- * A length of the steel (`T-M05-005`): `2.05 m`, or in feet `6′ 9″` — short, as the marks on the
- * steel read it, where nine must fit a phone. A section's size and a cut stay in mm (`F3-23`).
+ * A length of the steel: `2.05 m`, or in feet `6′ 9″` — short, as the marks on the
+ * steel read it, where nine must fit a phone. A section's size and a cut stay in mm.
  */
 export function formatSteelLength(
   pack: FormatPack,
@@ -159,7 +159,7 @@ const PITCH_RUN_IN = 12;
 const RADIANS = Math.PI / 180;
 
 /**
- * A roof's slope in the reader's system (`T-M05-002`, part e): degrees, `30°`; where feet are used,
+ * A roof's slope in the reader's system: degrees, `30°`; where feet are used,
  * its rise in 12 with the degrees beside it, `3/12 · 14°`.
  */
 export function formatRoofSlope(

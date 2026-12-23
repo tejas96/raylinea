@@ -21,7 +21,7 @@ import { segmentMeets } from './steel-maker-segments';
 import type { SteelRoofNote } from './steel-said';
 
 /**
- * A cable frame: a maker's system, laid out from its typed table (`T-M05-005`). Each row's lines run
+ * A cable frame: a maker's system, laid out from its typed table. Each row's lines run
  * along it to the roof's edge, an anchor at each end, inside the wall's inner face and clear of what
  * stands there. The anchors are as many as the table's anchor part counts on the roof: the line ends
  * first, the rest spread evenly round the roof's edge, each carried by the row nearest it. A table with

@@ -20,7 +20,7 @@ import { bearerFor, bootHttp, type Http } from '../support/http';
 import { entriesOf, publishIndiaPack, settingsServicesOf } from './support';
 
 /**
- * The Branding page's save against REAL state (`M01-50`, `D237`, `SCR-M01-18`): the colour, the
+ * The Branding page's save against REAL state: the colour, the
  * letterhead and the logo commit as one; the logo is the profile's one stored value, so either
  * door reads what the other wrote; the read names who saved last; a save equal to what is stored
  * writes nothing; the later of two saves is in force; and only the owner's grant may write it.

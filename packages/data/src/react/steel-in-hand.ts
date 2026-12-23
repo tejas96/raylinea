@@ -6,7 +6,7 @@ import { pickKeyOf } from './steel-pick';
 import type { SteelInHand, SteelLit } from './steel-rows-view';
 
 /**
- * What a person has in hand on the steel (`T-M05-005`, `M06`, `M08`, `M09`, `M13`, `M19`, `E11`): lit in
+ * What a person has in hand on the steel: lit in
  * the studio blue — a picked part; while a sheet changes it, the part, its row or every row its switch
  * reaches; All steel's lit and picked rows — and what the camera keeps in view: the part, or the row, the
  * sheet works on. Read off the design's own steel, so the blue is what a change reaches.

@@ -12,10 +12,10 @@ const percentWire = (percent: number): string => percent.toFixed(2);
 const WHOLE = 100;
 
 /**
- * The default payment plan edited inline on Proposal defaults (`T-M01-030`, `d-defaults-payment`):
+ * The default payment plan edited inline on Proposal defaults (`d-defaults-payment`):
  * step 7's own rows — a share up or down, a part added or removed, *Reset* — held on the page with
- * its other changes and sent by the page's one *Save*. The plan is the company's tranche template
- * (`M01-54`), so its save goes there; *New plan* keeps opening the Payment terms editor.
+ * its other changes and sent by the page's one *Save*. The plan is the company's tranche template,
+ * so its save goes there; *New plan* keeps opening the Payment terms editor.
  */
 export interface DefaultsPlan {
   /** The default plan's parts as the page holds them; `null` while the plans are not read. */

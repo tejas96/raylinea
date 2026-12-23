@@ -16,7 +16,7 @@ import {
 import { type ReactNode, type RefObject, useCallback, useRef } from 'react';
 
 /**
- * The customer's page reads in the READER's language (`F5-08`) — the contact's, else the customer's,
+ * The customer's page reads in the READER's language — the contact's, else the customer's,
  * else the company's — never the browser's and never a signed-in rep's. So the page owns its own
  * language mount, apart from the app's: its own runtime, following the language the page's read
  * names, with the market's formats and the honesty labels' words bound to it.

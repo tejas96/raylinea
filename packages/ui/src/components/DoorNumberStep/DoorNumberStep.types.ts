@@ -27,8 +27,8 @@ export interface DoorRoad {
 }
 
 /**
- * Frame 1 of either door — the number as it opens, and its answers on the field (`SCR-M01-01`
- * `m-normal`, `SCR-M01-02` `m-step1-number`). The two doors share the field and the primary and
+ * Frame 1 of either door — the number as it opens, and its answers on the field.
+ * The two doors share the field and the primary and
  * differ in what they pass: the title, the road at the foot, and on the signup door the step
  * header, the wider measure and the field's helper. A door with a step header places its heading
  * `sp-8` under it; a door without one opens its sheet with the heading, under the sky.
@@ -56,7 +56,7 @@ export interface DoorNumberStepProps {
   taskMeasure?: DoorTaskMeasure;
   helper?: TranslatedText;
   /**
-   * Stands in the form's place while the session holds a pending switch (`F4-37`): at 1536 the
+   * Stands in the form's place while the session holds a pending switch: at 1536 the
    * decision is the task column's content. The phone draws it as a sheet over the step, so the
    * native half reads none.
    */

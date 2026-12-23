@@ -287,7 +287,7 @@ export function leadDetailSheetWords(t: T, handOn: 'copy' | 'share') {
   };
 }
 
-/** The ask before a way out drops a form's typing — a lead sheet's, a quick add's (`M02-32`). */
+/** The ask before a way out drops a form's typing — a lead sheet's, a quick add's. */
 export function formLeaveWords(t: T) {
   return {
     title: t(SHEETS.leaveTitle),

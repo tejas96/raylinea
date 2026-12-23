@@ -26,7 +26,7 @@
 }
 
 /* A nameless circle is NEUTRAL — an empty tinted disc reads as a rendering fault rather than as
-   "no name yet", and `F7-19` forbids inventing an image to fill it. The fill follows whatever is
+   "no name yet", and the rule forbids inventing an image to fill it. The fill follows whatever is
    behind it, which is `--canvas-sunken` on a form card and on the page alike. */
 .hg-photo-field-nameless {
   display: block;

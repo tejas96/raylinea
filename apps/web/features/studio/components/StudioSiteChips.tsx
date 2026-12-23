@@ -3,7 +3,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import { Chip } from '@raylinea/ui';
 
 /**
- * A bar message's choices on the site's data (`T-M05-002`, part g): "Yes, it changed" and "No",
+ * A bar message's choices on the site's data: "Yes, it changed" and "No",
  * or the floors G, G+1, G+2, G+3+ — one row that scrolls sideways on a phone, one tap each.
  */
 export function StudioSiteChips({

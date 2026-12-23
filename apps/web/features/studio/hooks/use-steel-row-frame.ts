@@ -11,7 +11,7 @@ interface Held {
 }
 
 /**
- * A row opened from All steel (`T-M05-005`, `M09`): the list names it by its number alone, so the camera
+ * A row opened from All steel: the list names it by its number alone, so the camera
  * goes to it, its whole table in the room beside its sheet and its legs lit in the studio blue — each
  * time a row opens. The frame stays after the sheet closes, so an older frame never flies the view
  * back; it goes with the step.

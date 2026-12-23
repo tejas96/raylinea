@@ -1,4 +1,4 @@
-/* CatalogRates — the price book's panel and one version's body (`SCR-M01-15`, `m15-d`, `d-rates`,
+/* CatalogRates — the price book's panel and one version's body (`m15-d`, `d-rates`,
    `s-versions`, `s-version-open`, `s-version-new`). Tiles take their fill from `Ground`, through
    `Card`; the panel sizes itself from its own room. */
 
@@ -164,7 +164,7 @@
 
 /* A rate of the new version, as s-version-new lists it: the name — the way into the rate sheet —
    with its *was* under it, and one small money box. The rows sit on the sheet, not in a tile: a
-   tile never holds a field (F7-49). */
+   tile never holds a field. */
 .hg-cat-edit-rows {
   display: flex;
   flex-direction: column;

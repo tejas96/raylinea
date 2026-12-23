@@ -24,7 +24,7 @@ export interface Scope extends CatalogTenant {
 }
 
 /**
- * A rate as the ledger stores it (`M01-44`): dated today when no day is sent, never a day before
+ * A rate as the ledger stores it: dated today when no day is sent, never a day before
  * today on the tenant's clock — a backdated entry would change the rate an earlier day resolved
  * to (b4) — and scaled to the currency's minor unit, a fraction of one refused, never rounded.
  * `at` prefixes the body path a refusal names (`rate.` inside a larger body).

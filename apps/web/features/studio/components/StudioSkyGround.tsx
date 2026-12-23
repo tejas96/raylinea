@@ -74,7 +74,7 @@ function RoofPatch({
 }
 
 /**
- * The site's ground from its ground plan (`T-M05-002`, the owner's plan of 11 Dec 2026): Google's
+ * The site's ground from its ground plan (the owner's plan of 11 Dec 2026): Google's
  * wide picture, the wider one round it once the view shows ground past the wide one — in the top
  * view its edge sharp on the page round it, in 3D faded into the plain ground — and Google's sharp
  * tiles where the top view stretches the picture under them. It lies at the sky picture's place, stretched about the pin by

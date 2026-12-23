@@ -1,5 +1,5 @@
 /**
- * The one box every field draws (`F7-15`, `F7-24`): a well, darker than the page or sheet that
+ * The one box every field draws: a well, darker than the page or sheet that
  * holds it, never white on white and never outlined. Each field keeps its own size and layout and
  * hands its state here; the well, the radius and the rings are decided once.
  */
@@ -7,7 +7,7 @@ export type FieldBoxDensity = 'expressive' | 'functional';
 
 /**
  * The field's verdict on its value. Only an error rings: a success ring would differ from the
- * error's by hue alone (`F7-12`), so a field states success in words under it.
+ * error's by hue alone, so a field states success in words under it.
  */
 export type FieldBoxTone = 'none' | 'error';
 

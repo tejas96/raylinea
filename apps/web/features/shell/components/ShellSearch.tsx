@@ -12,7 +12,7 @@ export interface ShellSearchProps {
 }
 
 /**
- * The one search (`F6-20`), in the sidebar: what is typed here opens the search over the page with
+ * The one search, in the sidebar: what is typed here opens the search over the page with
  * it, as Enter does, and Command K (Ctrl K off a Mac) opens it from anywhere — its keys shown
  * beside the field. The field's own clear empties the query; the browser's is hidden.
  */

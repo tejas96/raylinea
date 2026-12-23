@@ -19,9 +19,9 @@ export const tenantSegment = pgEnum('tenant_segment', TENANT_SEGMENTS);
 export const uiLanguage = pgEnum('ui_language', UI_LANGUAGES);
 
 /**
- * One EPC company's isolated workspace (`M01-01`): the root scope for data, market, currency
+ * One EPC company's isolated workspace: the root scope for data, market, currency
  * and team. One market and one currency, fixed at creation from the owner's phone and the
- * market's pack (`F1-07`); every market fact resolves from the versioned pack, never a stored
+ * market's pack; every market fact resolves from the versioned pack, never a stored
  * constant. ARMED, not tenant-scoped: it carries no `tenant_id`, and a member reads its own
  * row through the SELECT policy on `id`; INSERT is never granted to `app_user`, because signup
  * crosses tenancy and runs on the admin path. Columns owed to other modules — quiet hours,
@@ -42,29 +42,29 @@ export const tenant = pgTable(
     currencyCode: text('currency_code').notNull(),
     /** Governs customer-document and new-invite defaults only; the interface language is per user. */
     defaultLanguage: uiLanguage('default_language').notNull(),
-    /** IANA zone. The pack supplies the market's default; this is the tenant's own (`F1-10`). */
+    /** IANA zone. The pack supplies the market's default; this is the tenant's own. */
     timezone: text('timezone').notNull(),
     segment: tenantSegment('segment'),
-    /** Declared in kWp (`M01-23`); null until the setup step that asks. */
+    /** Declared in kWp; null until the setup step that asks. */
     typicalSystemKwp: numeric('typical_system_kwp', { precision: 8, scale: 2 }),
     createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull(),
     ...creationKeyColumns(),
   },
   (table) => [
     /**
-     * A signup retried with its key finds the company it made (`F4-07`). Global, not tenant-led:
+     * A signup retried with its key finds the company it made. Global, not tenant-led:
      * no company exists yet when the key is sent (`GLOBAL_UNIQUES`).
      */
     uniqueIndex('tenant_creation_key')
       .on(table.creationKey)
       .where(sql`${table.creationKey} is not null`),
-    /** Likely-existing-workspace detection at signup (`M01-09`). */
-    // The M01-09 steer matches case-insensitively, so the index is on the lowered pair.
+    /** Likely-existing-workspace detection at signup. */
+    // The steer matches case-insensitively, so the index is on the lowered pair.
     index('tenant_company_name_city_idx').on(
       sql`lower(${table.companyName})`,
       sql`lower(${table.city})`,
     ),
-    /** The billing timers find the newest companies with no subscription (`M12-14`). */
+    /** The billing timers find the newest companies with no subscription. */
     index('tenant_created_at_idx').on(table.createdAt),
   ],
 );

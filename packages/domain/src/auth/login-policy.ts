@@ -3,13 +3,13 @@
  * in parity across web and RN (Law 7).
  */
 
-/** Seconds before "Resend code" becomes available again (`M01-04`, the ruled 30 s). */
+/** Seconds before "Resend code" becomes available again (the ruled 30 s). */
 export const RESEND_SECONDS = 30;
 
 /**
  * How long the success beat holds before handing off to the home, so "You are in" is READ on a
  * slow hand-off — a silent beat is indistinguishable from a stall. One value for both platforms
- * (`SCR-M01-01` decision 6, the brief's 1.2 s). Changing the dwell changes this line and nothing else.
+ * (the brief's 1.2 s). Changing the dwell changes this line and nothing else.
  */
 export const DONE_DWELL_MS = 1200;
 

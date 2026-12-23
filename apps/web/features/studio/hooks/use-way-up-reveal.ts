@@ -7,8 +7,8 @@ import { type Reveal, revealRoomPx } from '../components/camera-reveal';
 const MARK_PX = 16;
 
 /**
- * The place a person shows where people come up stays in view as the line at the foot grows under it
- * (`T-M05-004`): the map moves only where the line would cover it, and then by the smallest move. It stays
+ * The place a person shows where people come up stays in view as the line at the foot grows under it:
+ * the map moves only where the line would cover it, and then by the smallest move. It stays
  * so once the line closes.
  */
 export function useWayUpReveal(

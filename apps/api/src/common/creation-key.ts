@@ -9,7 +9,7 @@ import { PinoLogger } from 'nestjs-pino';
 import { ContractException } from './errors/contract-exception';
 
 /**
- * A create's retry key and the one request it answers (`F4-07`). The fingerprint is sha-256 over
+ * A create's retry key and the one request it answers. The fingerprint is sha-256 over
  * the actor, the route and the PARSED body — zod emits an object's keys in schema order, so the
  * same input always hashes the same, and a key replayed by another person or with another body
  * never matches.

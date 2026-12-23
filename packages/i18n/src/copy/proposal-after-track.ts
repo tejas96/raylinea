@@ -194,7 +194,7 @@ function openedStory(
   };
 }
 
-/** Why sharing is refused, from the server's reason (`F8-17`); a reason a newer server learned reads as not current. */
+/** Why sharing is refused, from the server's reason; a reason a newer server learned reads as not current. */
 function blockedLineOf(t: T, kind: string): TranslatedText {
   switch (kind) {
     case 'stale':
@@ -208,7 +208,7 @@ function blockedLineOf(t: T, kind: string): TranslatedText {
   }
 }
 
-/** `ProposalTrack`'s words (`SCR-M06-18`): each sentence chosen by where the proposal stands. */
+/** `ProposalTrack`'s words: each sentence chosen by where the proposal stands. */
 export function proposalTrackWords(t: T, formats: ProposalTrackFormats) {
   return {
     heroName: t(TRACK.heroName),

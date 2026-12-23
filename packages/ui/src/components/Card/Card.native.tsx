@@ -29,7 +29,7 @@ const RAISED_RING = 2;
 
 const styles = StyleSheet.create({
   card: {
-    /* The tile's look is `tileSurface` (`F7-49`). The web ring is an inset box-shadow; RN has none,
+    /* The tile's look is `tileSurface`. The web ring is an inset box-shadow; RN has none,
        so the ring is the field's inset edge, always present and only changing colour — the frame
        must not move between selected and unselected. */
     borderWidth: FIELD_BOX_EDGE,
@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
 });
 
 /**
- * The tile (`F7-49`): one record, the card colour inside a hairline — a summary card is glass
+ * The tile: one record, the card colour inside a hairline — a summary card is glass
  * (`tile="glass"`); a control inside it takes the fill. `surface="raised"` is the white card set on the page instead. Ships loading / empty /
  * error / unavailable, like every surface (law 1).
  */

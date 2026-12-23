@@ -9,7 +9,7 @@ import {
 } from './roof-parts';
 
 /**
- * Reading what part e stores on a roof (`T-M05-002`, part e). Every reader here is forgiving, so a
+ * Reading what is stored on a roof. Every reader here is forgiving, so a
  * design saved by any open studio still opens whole: a kind this build does not know is a building,
  * a link to a roof that is gone means standing on the ground, and a side list that does not match
  * the corners means no side has anything of its own.
@@ -17,7 +17,7 @@ import {
 
 const TIER_OF: Record<ValueSetter, ProvenanceTier> = { system: 'assumed', person: 'estimated' };
 
-/** A value's tier: its own where it carries one, else its setter's usual (`T-M05-002`, *Values*). */
+/** A value's tier: its own where it carries one, else its setter's usual (*Values*). */
 export function tierOf(source: ValueSource): ProvenanceTier {
   return source.tier ?? TIER_OF[source.setBy];
 }

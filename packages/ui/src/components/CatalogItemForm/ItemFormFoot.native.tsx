@@ -7,7 +7,7 @@ import { PendingAction } from '../PendingAction/PendingAction.native';
 import type { CatalogItemFormProps } from './CatalogItemForm.types';
 
 /**
- * The sheet's foot (`SCR-M01-16`, the 375 frames): the line read before acting, centred — or, when
+ * The sheet's foot (the 375 frames): the line read before acting, centred — or, when
  * the create came back unsent, the returned line with *Try again* and *Dismiss* in its place — then
  * *Cancel* and the primary side by side, the primary busy while the create is out.
  */

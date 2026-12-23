@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { defineWorkflow, type WorkflowResult } from './registry';
 
 /**
- * A project's handover pack (`M08-46`, `M08-48`): one PDF of every done checklist row's file and
+ * A project's handover pack: one PDF of every done checklist row's file and
  * every other file shown to the customer, made after the handover commits — never inside it, so
  * a slow store or a large file can never roll back the handover. Its id is the PROJECT's, so
  * however often the event is dispatched a project gets one pack.

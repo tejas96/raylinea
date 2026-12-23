@@ -17,8 +17,8 @@ interface BareRoof {
 const NO_ROOFS: readonly BareRoof[] = [];
 
 /**
- * The roofs drawn after the panels were placed, which take panels and have none, with no word on them
- * (`T-M05-004`, S36); none while the design has no panel at all.
+ * The roofs drawn after the panels were placed, which take panels and have none, with no word on them;
+ * none while the design has no panel at all.
  */
 export function useBareRoofs(
   { document, roofFacts, here, editable }: PanelsInput,

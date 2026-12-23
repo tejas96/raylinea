@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<!--
-	  The push capability (F6-13). `development` is the sandbox APNs environment, which is what a
+	  The push capability. `development` is the sandbox APNs environment, which is what a
 	  debug build and TestFlight use; a release build to the App Store is re-signed against
 	  `production` by the distribution profile, so this value is correct for every build this
 	  repo produces today.

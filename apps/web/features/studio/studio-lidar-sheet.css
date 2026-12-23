@@ -1,4 +1,4 @@
-/* A roof's sheet in LiDAR (`T-M05-002`, LiDAR made simple): one small sheet at the foot, between
+/* A roof's sheet in LiDAR (LiDAR made simple): one small sheet at the foot, between
    the tool columns, at most 40 % of the screen high — its head stays, only its body scrolls. */
 .hg-lidar-sheet {
   flex-direction: column;

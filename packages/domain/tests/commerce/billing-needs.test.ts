@@ -19,7 +19,7 @@ function facts(
   };
 }
 
-describe('billingNeedOf — the one thing Needs you holds, and its one act (SCR-M12-02)', () => {
+describe('billingNeedOf — the one thing Needs you holds, and its one act', () => {
   it.each([
     ['a trial needs nothing', facts('trialing'), 'none'],
     ['an active plan with nothing open needs nothing', facts('active'), 'none'],

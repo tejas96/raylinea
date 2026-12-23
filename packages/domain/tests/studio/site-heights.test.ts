@@ -18,7 +18,7 @@ import {
 import { box, designOf, FACTS, roofOf, stairOn, TERRACE } from './roof-meet-support';
 
 /**
- * A drawn roof stands at its real height (`T-M05-002`, part g, *Values*): the data sets the
+ * A drawn roof stands at its real height (part g, *Values*): the data sets the
  * system's value, `derived`; a person's is never replaced; a reset hands it back to the data; a
  * stair room counts from its roof; an old "Yes, it changed" no longer sets the data aside.
  */

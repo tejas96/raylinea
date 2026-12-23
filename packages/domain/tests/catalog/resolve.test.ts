@@ -87,7 +87,7 @@ function rateOn(pricedOn: string, rates: readonly CatalogRateEntry[]) {
   return resolvePlatform(override({ rates }), pricedOn).rate?.value.amount ?? null;
 }
 
-describe('the rate on a date (M01-44)', () => {
+describe('the rate on a date', () => {
   it.each([
     ['2026-05-01', 1_375_000],
     ['2026-05-31', 1_375_000],
@@ -150,7 +150,7 @@ describe('the rate on a date (M01-44)', () => {
   });
 });
 
-describe('the override on a platform item (M01-37, M01-32)', () => {
+describe('the override on a platform item', () => {
   it("an override's set fields win", () => {
     const resolved = resolvePlatform(
       override({ taxRate: basisPoints(1200), hidden: true, preferred: true }),
@@ -197,7 +197,7 @@ describe('the override on a platform item (M01-37, M01-32)', () => {
   });
 });
 
-describe("a tenant's own SKU (M01-36)", () => {
+describe("a tenant's own SKU", () => {
   it('an own SKU shadows no platform item', () => {
     const own = resolveCatalogItem({
       ownItem: OWN_PANEL,
@@ -232,7 +232,7 @@ describe("a tenant's own SKU (M01-36)", () => {
   });
 });
 
-describe('archive, hide and badges never change what an old output resolves (M01-42, M01-34)', () => {
+describe('archive, hide and badges never change what an old output resolves', () => {
   it.each(['2026-05-15', '2026-06-15', '2026-07-15'])(
     'an archived or hidden item resolves identically apart from its flag (%s)',
     (pricedOn) => {

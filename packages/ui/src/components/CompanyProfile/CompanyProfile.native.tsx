@@ -17,7 +17,7 @@ import type { CompanyProfileProps, CompanyProfileWords } from './CompanyProfile.
 import { ProfileSet } from './CompanyProfileSets.native';
 
 /**
- * The company profile in the phone's one column (`SCR-M01-05` at 375). In setup it is the door:
+ * The company profile in the phone's one column. In setup it is the door:
  * the heading and its line, the five flat parts with one open, and the act held under the
  * scrolling column. In settings it is the shell's page, which the shell scrolls: the line, the
  * parts and the act after them (`m-settings`). While the record is read, bars stand in the list's

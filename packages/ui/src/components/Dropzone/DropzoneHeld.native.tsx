@@ -53,8 +53,8 @@ interface NativeDropzoneHeldProps {
 }
 
 /**
- * THE WAITING COUNT AND THE RETRY, ON THE CAPTURE SCREEN ITSELF (`M11-37` P0 / `SCR-M11-03`,
- * `F4-21`) — the surface this law was written for is this one, a surveyor on a roof with no signal.
+ * THE WAITING COUNT AND THE RETRY, ON THE CAPTURE SCREEN ITSELF
+ * — the surface this law was written for is this one, a surveyor on a roof with no signal.
  *
  * The count is its OWN element above the sentence, so `heldMessage` replaces the wording and never
  * the number. Web's `role="status"` is `accessibilityLiveRegion` here; the 44dp floor on the retry
@@ -74,7 +74,7 @@ export function DropzoneHeld({
   const { failure, flushing, run } = useHeldFlush(onRetry, retryTimeout);
   const failureWords = heldFailureWords(failure, { failedMessage, timeoutMessage });
   const waiting = flushing || busy;
-  /* The opposite of what holds it (`F7-15`), flat; a retry out of reach takes the disabled fill. */
+  /* The opposite of what holds it, flat; a retry out of reach takes the disabled fill. */
   const { controlFill, controlFillDisabled } = useGround();
 
   return (

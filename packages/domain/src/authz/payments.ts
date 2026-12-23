@@ -1,9 +1,8 @@
 import { type CapabilityRow, DENIED, GRANTED } from './cells';
 
 /**
- * F2 §F2.5-M11 — Payments & collections. Every cell is the PRD's, and
- * `tests/authz/matrix-mirrors-f2.test.ts` holds them equal; a placeholder row of this module is
- * appended HERE by its first slice (Law 9), never typed into a screen or a handler.
+ * Payments & collections. Every cell is a fixed ruling; a
+ * placeholder row of this module is appended HERE by its first slice (Law 9), never typed into a screen or a handler.
  */
 export const PAYMENTS_ROWS = {
   // Record payments against tranches (with mode and receipt)

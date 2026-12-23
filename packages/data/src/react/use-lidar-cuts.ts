@@ -13,7 +13,7 @@ import { useMemo } from 'react';
 import type { LidarCut, LidarCuts } from './lidar-view';
 
 /**
- * LiDAR's cuts (`T-M05-002g`): each of domain's map cuts as the scan's shader reads it, on the
+ * LiDAR's cuts: each of domain's map cuts as the scan's shader reads it, on the
  * cells the shade model judges by, where the scan lies now.
  */
 function lidarCutsOf(

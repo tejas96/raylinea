@@ -5,7 +5,7 @@ import { DARK, FIELD_PALETTE, LIGHT, type ThemePalette } from '../src/tokens/col
 import { SKY_TOKENS } from '../src/tokens/scene';
 
 /**
- * The sky behind the sun (`T-M05-002`, S2.3, rule S4, Q-S25): its colours are tokens, daylight's
+ * The sky behind the sun (S2.3, rule S4, Q-S25): its colours are tokens, daylight's
  * one value in every mode, and a studio glass panel over the brightest and the darkest of them keeps
  * its words at AA. The glass's share of the card colour is read from base.css, where it is set.
  */

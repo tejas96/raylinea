@@ -10,7 +10,7 @@ import { ConversionHarness, NOT_BILLING } from './conversion-harness';
 import { midCycle, PlanScreen } from './plan-change-bench';
 
 /**
- * The plan screen's refusals and repeats (`M12-48`, `M12-49`, `M12-12`, `M12-56`): a review the
+ * The plan screen's refusals and repeats: a review the
  * usage moved past, a row that is not `active`, a plan not sold, a gateway that does not answer,
  * a second press, a withdraw, a replacement, and another company's usage never read.
  */

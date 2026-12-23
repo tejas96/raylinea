@@ -8,7 +8,7 @@ import { panelsInZones, type RoofZones, ridgesOf, roofZonesOf } from './roof-zon
 import type { P2 } from './steel-maker-input';
 
 /**
- * The edge strip of each roof of a design, where the wind pulls hardest (`T-M05-005`), as the
+ * The edge strip of each roof of a design, where the wind pulls hardest, as the
  * weather view draws it: its width from the roof's true size and the market's code, and how many of
  * the design's panels stand in it. A roof whose market names no code has none.
  */

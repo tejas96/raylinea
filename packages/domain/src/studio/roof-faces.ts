@@ -13,7 +13,7 @@ import { runFront } from './wavefront-run';
 import type { FrontEdgeKind, FrontSide } from './wavefront-state';
 
 /**
- * A roof's faces from its sides (`T-M05-002`, part e). Each side carries one plane: its slope, the
+ * A roof's faces from its sides. Each side carries one plane: its slope, the
  * height of its eave, and whether it is an eave or a gable end. The faces are where those planes
  * meet, on any outline: a corner that points inward makes a valley, a gable end leaves a standing
  * wall, and a second slope past a break makes a mansard. Every face is flat, slopes square to its

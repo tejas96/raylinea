@@ -236,7 +236,7 @@ function CardBody({ card, moves, roofs, words, phone, units }: CardFacts) {
 }
 
 /**
- * Steel for these panels (`T-M05-005`, `A1`, `E15`, `R01`–`R24`): every roof's ready frames as pictures
+ * Steel for these panels: every roof's ready frames as pictures
  * with their weight and legs, a kind of roof a line where the design has several (`R11`), the question
  * that comes first, the most serious note, where the sizes come from, and one yes. A roof that takes no
  * steel says why with one way on. The picks stand under the panels in blue glass; nothing is saved

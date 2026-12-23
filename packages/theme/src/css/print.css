@@ -4,7 +4,7 @@
    tokens/ had no print file and base.css carried no @media print rule of any kind, so nothing in
    this system knew what paper was. Two halves live here: the page GEOMETRY every sheet reads, and
    the small set of print rules that make one DOM render identically on screen and on paper
-   (M06-50, SCR-M06-15: "pixel-for-content identical to what the customer's rendering will show").
+   ("pixel-for-content identical to what the customer's rendering will show").
 
    THE TYPE ON PAPER (its tokens are `DOCUMENT_TYPE` in src/tokens/typography.ts) IS NOT THE TYPE ON SCREEN. Screen tokens are px at 96dpi; a sheet is real
    paper, so these are stated in pt as well and the reading floor is 12pt. 96dpi → 1pt = 1.333px.
@@ -14,8 +14,8 @@
    Nothing on a sheet goes below --doc-fs-small. DocumentPreview draws the same roles times
    --doc-preview-scale: a 480px picture of the page, not paper. */
 
-/* PRINT SCOPING RUNS IN BOTH DIRECTIONS, and this is the whole contract (SCR-M06-13's details that
-   "save but will not print"; MS9-16's staleness warning that prints and is never print-suppressed).
+/* PRINT SCOPING RUNS IN BOTH DIRECTIONS, and this is the whole contract (the details that
+   "save but will not print"; the staleness warning that prints and is never print-suppressed).
      data-print="screen-only"  saved, on screen, never on paper
      data-print="print-only"   on paper only — a print-only clone, a continuation note
      data-print="always"       must print wherever it sits (Disclosure carries this)
@@ -29,8 +29,8 @@
 /* THE PAGE BOX. `@page` is the one piece of print geometry no element can set: it is document-level,
    it does not cascade from a subtree, and without it the browser chooses BOTH paper size and paper
    margins. A .hg-sheet sized to A4 then lands inside a smaller printable area and either shrinks or
-   breaks — the exact outcome the measure-then-emit architecture exists to prevent, and MS8-02's
-   "paper size consistent across every sheet" has nowhere else to live.
+   breaks — the exact outcome the measure-then-emit architecture exists to prevent, and "paper size
+   consistent across every sheet" has nowhere else to live.
 
    This is the DEFAULT, so a page that renders sheets without declaring paper still prints on the paper
    this system's geometry assumes (A4 at 96dpi = 794×1123px, which is what --page-w-a4 above says).
@@ -67,7 +67,7 @@
   }
 
   /* One sheet, one page. The cut is computed in JS and emitted as explicit sheets, so the browser
-     has nothing left to decide; break-after on the LAST sheet is exactly what produces MS9-02's
+     has nothing left to decide; break-after on the LAST sheet is exactly what produces the
      forbidden trailing blank page, so the last sheet never carries one. */
   .hg-sheet {
     box-shadow: none !important;

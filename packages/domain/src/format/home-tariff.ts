@@ -3,7 +3,7 @@ import { type MinorUnits, minorUnits } from '../money/minor-units';
 import type { CalendarDate } from './holidays';
 
 /**
- * `T-M05-004` — what a power company charges a home: a price for each step of a month's units, a
+ * What a power company charges a home: a price for each step of a month's units, a
  * fixed charge, and the duty on both. A home's bill is read back into units with it, so a design
  * opens at the panels that cover that bill. A company with none here is read at the market's usual
  * tariff, and the screen says so.

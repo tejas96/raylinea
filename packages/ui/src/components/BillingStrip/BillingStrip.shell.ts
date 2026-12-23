@@ -24,7 +24,7 @@ export interface ShellBilling {
 }
 
 /**
- * The shell's strip and denial (`SCR-SHELL-06`) from the shell's billing read, as both shells draw
+ * The shell's strip and denial from the shell's billing read, as both shells draw
  * them (Law 11). Loading holds the slot; a failed read says so with no figure; no condition is
  * nothing at all.
  */

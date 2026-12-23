@@ -16,7 +16,7 @@ interface NativeCalendarProps extends CalendarProps {
 
 const local = StyleSheet.create({
   frame: {
-    // biome-ignore lint/plugin/raw-white: float — a menu, a list, a calendar, a toast, a bubble: white with its shadow (F7-15)
+    // biome-ignore lint/plugin/raw-white: float — a menu, a list, a calendar, a toast, a bubble: white with its shadow
     backgroundColor: colors.surface,
     borderRadius: theme.radius['r-lg'],
     padding: theme.spacing['sp-4'],

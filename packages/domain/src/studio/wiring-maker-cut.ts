@@ -1,7 +1,7 @@
 import type { StringSpan } from './wiring-lengths';
 
 /**
- * How one inverter takes its part of a roof (`T-M05-006`): the part comes in pieces, one for each way the
+ * How one inverter takes its part of a roof: the part comes in pieces, one for each way the
  * panels look, and each piece gets inputs of its own. Strings on one input are equal, there are as few of
  * them as can be, and their lengths differ by one at most.
  */

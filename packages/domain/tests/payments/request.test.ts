@@ -3,7 +3,7 @@ import { minorUnits } from '../../src/money/minor-units';
 import { isUpiId, referenceKeyOf, upiIdOf } from '../../src/payments/reference';
 import { chatRequestUri, receiptNumberOf, upiRequestUri } from '../../src/payments/request';
 
-describe('upiRequestUri — exactly what the part owes, to the company (M11-25, M11-01)', () => {
+describe('upiRequestUri — exactly what the part owes, to the company', () => {
   it('asks for the amount to the paisa, with the note', () => {
     expect(
       upiRequestUri({

@@ -8,7 +8,7 @@ interface PlanIncludesProps {
   onToggle: () => void;
 }
 
-/** `BM-05`'s list, one for every plan, opened in place — never a grid of ticks. */
+/** What every plan includes: one list, opened in place — never a grid of ticks. */
 export function PlanIncludes({ open, onToggle }: PlanIncludesProps) {
   const t = useTranslate();
   return (

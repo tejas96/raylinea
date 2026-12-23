@@ -45,7 +45,7 @@ const HEAD_COLUMNS = {
 };
 
 /**
- * The tenant's releases read back on the runtime pool (`M01-43`): the list, newest first, and one
+ * The tenant's releases read back on the runtime pool: the list, newest first, and one
  * release's before-and-after lines. Every stored side is read through domain's one schema (c4).
  */
 @Injectable()

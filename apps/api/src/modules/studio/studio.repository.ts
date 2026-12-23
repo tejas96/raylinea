@@ -97,7 +97,7 @@ export interface DesignFacts {
   readonly leadId: string;
   readonly customerName: string | null;
   readonly customerPhone: string | null;
-  /** The roof type the lead was qualified with (`M02-39`); `null` where no one has said. */
+  /** The roof type the lead was qualified with; `null` where no one has said. */
   readonly roofType: (typeof lead.$inferSelect)['roofType'];
   readonly segment: (typeof lead.$inferSelect)['segment'];
   readonly monthlyBillMinor: number | null;

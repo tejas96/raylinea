@@ -42,7 +42,7 @@ export interface ProjectProposalSectionWords<Missing> {
 }
 
 /**
- * **What a project says of its proposal** (`T-M06-025`, `T-F5-002`), both platforms: the version it
+ * **What a project says of its proposal**, both platforms: the version it
  * runs on — or that it was won without an accepted one — and, the evening before the installation,
  * the crew message a person sends from their own chat, or the facts it still needs. Nothing here
  * sends; no delivery is claimed.

@@ -2,7 +2,7 @@ import type { ModelPoint } from '@raylinea/domain';
 import { Vector3 } from 'three';
 
 /**
- * A world point as the scene holds it (`T-M05-005`): the world is east, north and up from the pin; the
+ * A world point as the scene holds it: the world is east, north and up from the pin; the
  * scene's ways are east, up and south. Every steel and weather layer turns its points here.
  */
 

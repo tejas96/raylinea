@@ -19,7 +19,7 @@ export type CatalogImportRowsAsk = NonNullable<
 >['query'];
 
 /**
- * A company's spreadsheet imports (`M01-41`, `T-M01-030`): start one from a stored file, read it
+ * A company's spreadsheet imports: start one from a stored file, read it
  * while the server reads, matches and runs it, confirm its mapping, page and fix its rows, run it.
  */
 export interface CatalogImportRepository {

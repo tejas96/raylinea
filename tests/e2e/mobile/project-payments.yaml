@@ -1,4 +1,4 @@
-# Project payments (`SCR-M11-02`): the project the company step started opens its payments at their
+# Project payments: the project the company step started opens its payments at their
 # address. Won from the company's default terms, it has its parts, the first due at Won, so the hero
 # asks for it with Collect and Record. The company has no UPI ID and no bank yet, so Collect opens on
 # UPI saying where to add the ID, with Send on WhatsApp under it, and its bank way says where to add

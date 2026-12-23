@@ -16,7 +16,7 @@ import {
 export const energyDatabase = pgEnum('energy_database', ENERGY_DATABASES);
 
 /**
- * What the energy source of record answered for one point (`F8-08`, `T-M06-033`): kWh a month for
+ * What the energy source of record answered for one point: kWh a month for
  * 1 kWp at zero loss, with the database the answer named. A proposal scales it by its size and
  * applies its efficiency once, so the source is asked once per point, never once per proposal.
  *
@@ -46,7 +46,7 @@ export const energyEstimate = pgTable(
 );
 
 /**
- * What the energy source of record answered for one plane at one point (`T-M05-004`): the kWh a year
+ * What the energy source of record answered for one plane at one point: the kWh a year
  * 1 kWp makes at that tilt and direction, at zero loss and with no far hills. `best` marks the point's
  * best plane: it faces the equator, at the tilt the source picked.
  * The studio reads a design's panels against them, so each plane is asked once per point.

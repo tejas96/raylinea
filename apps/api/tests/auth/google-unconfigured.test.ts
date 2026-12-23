@@ -2,7 +2,7 @@ import { HttpStatus } from '@nestjs/common';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 /**
- * The Google door with no client ids (`M01-02`): every token is refused. The test double stays
+ * The Google door with no client ids: every token is refused. The test double stays
  * bound, and it WOULD accept the token below — so only the service's own check can answer 401.
  * The api's env is frozen on load, so this file hands it the real one with the ids removed.
  */

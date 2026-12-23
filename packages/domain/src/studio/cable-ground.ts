@@ -16,7 +16,7 @@ import type { ModelPoint } from './roof-scene';
 import { segmentsCross } from './roof-shape';
 
 /**
- * The ways of a cable over the ground (`T-M05-006`): round the foot of a building, from one building to
+ * The ways of a cable over the ground: round the foot of a building, from one building to
  * the next, and out to a thing that stands apart. In the ground it lies in a trench, so a metre there
  * counts for more than one on a wall.
  */

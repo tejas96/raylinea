@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { createTranslator } from '../src/runtime';
 
 /**
- * `F3-07`: everything the product says is translated content. `TranslatedText` is the only type a
+ * Everything the product says is translated content. `TranslatedText` is the only type a
  * `packages/ui` copy prop takes, and `packages/i18n` is the only package that hands one out. The
  * runtime half reads real catalogs; the type half is the lines marked `@ts-expect-error`, which
  * this package's typecheck compiles: if a raw string were ever accepted as words, the marker would
@@ -19,7 +19,7 @@ interface CopyProps {
   readonly label: TranslatedText;
 }
 
-describe('TranslatedText — words reach a component only through the catalog (F3-07)', () => {
+describe('TranslatedText — words reach a component only through the catalog', () => {
   it("a translator hands back its catalog's words as TranslatedText, and a literal, a template literal and an English default are refused", async () => {
     const reader = await createTranslator('hi');
     const words: TranslatedText = reader.t(HELD);

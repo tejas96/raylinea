@@ -28,7 +28,7 @@ import { useProjectMoves } from './hooks/use-project-moves';
 import './project-detail.css';
 
 /**
- * A project's install steps on the web (`SCR-M08-04`), opened from the hero's *Steps and photos*:
+ * A project's install steps on the web, opened from the hero's *Steps and photos*:
  * the manager checking the crew's progress, or a crew member at a laptop — they came to tick a step,
  * add its photo or read how to get in. The way back to the project, the title with the steps done,
  * then the crew, the way in and the steps. Read and sent through `useProjectScreen`, as the project.

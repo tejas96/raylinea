@@ -100,14 +100,14 @@ function previewOf(value: string): BrandingPreview {
 }
 
 const styles = StyleSheet.create({
-  /** The stage: the window, then the switch row, `sp-3` apart inside `sp-3` (`SCR-M01-18` at 375). */
+  /** The stage: the window, then the switch row, `sp-3` apart inside `sp-3`. */
   stage: { padding: theme.spacing['sp-3'], gap: theme.spacing['sp-3'] },
   /** The surface switch, a spacer, and *Open full size*, `sp-3` apart. */
   switchRow: { flexDirection: 'row', alignItems: 'center', gap: theme.spacing['sp-3'] },
   /**
    * The switch takes the row's free width: the phone's `SegmentedControl` splits its width into
    * equal segments and has no fit-to-its-words width, so at its content width its words break a
-   * letter a line (`D360`).
+   * letter a line.
    */
   switchHolder: { flexGrow: 1 },
 });

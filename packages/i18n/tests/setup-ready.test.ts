@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { setupReadyWords } from '../src/copy/setup-ready';
 import { createTranslator } from '../src/runtime';
 
-/** *You're ready*'s words (`SCR-M01-06`): the board's, word for word. */
+/** *You're ready*'s words: the board's, word for word. */
 let t: Awaited<ReturnType<typeof createTranslator>>['t'];
 beforeAll(async () => {
   t = (await createTranslator('en')).t;

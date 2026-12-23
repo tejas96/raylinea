@@ -105,8 +105,7 @@ export function OpeningTable({
 }
 
 /**
- * A one-record table whose name column has a kind tile before it and a quiet line under it
- * (`D268`). Both are read while the table renders, so they are bound here, in the browser.
+ * A one-record table whose name column has a kind tile before it and a quiet line under it. Both are read while the table renders, so they are bound here, in the browser.
  */
 export function KindTable({
   label,

@@ -53,7 +53,7 @@ export function oneDecimal(format: MarketFormat, value: number): string {
   return format.number(value, { maximumFractionDigits: 1 });
 }
 
-/** One figure on the cover's glass: its value, the words under it and its tier (`F8-01`). */
+/** One figure on the cover's glass: its value, the words under it and its tier. */
 export interface CoverFigure {
   readonly key: 'payable' | 'generation' | 'payback';
   readonly value: string;
@@ -63,7 +63,7 @@ export interface CoverFigure {
 
 /**
  * The cover's figures, each only where the value set holds it — a draft with no price has none
- * of the money, and a cover with no figure draws no glass (`M06-51`). Both halves draw this list.
+ * of the money, and a cover with no figure draws no glass. Both halves draw this list.
  */
 export function coverFiguresOf(
   { snapshot, facts, words }: Pick<ProposalCoverProps, 'snapshot' | 'facts' | 'words'>,

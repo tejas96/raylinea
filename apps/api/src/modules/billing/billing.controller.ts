@@ -20,9 +20,9 @@ export class BillingController {
   ) {}
 
   @TsRestHandler(billingContract)
-  // Every billing act is the EPC Owner's (`M12-56`). The gateway's message carries no session:
+  // Every billing act is the EPC Owner's. The gateway's message carries no session:
   // its signature is its authentication, checked before a byte of it is read.
-  // Pay, cancel, refund and reactivate stay open in every billing state (`BM-32`).
+  // Pay, cancel, refund and reactivate stay open in every billing state.
   @RouteBillingMap(billingContract, {
     checkout: 'billing_screens',
     cancel: 'billing_screens',

@@ -14,7 +14,7 @@ import type { DedupeSheetProps } from './DedupeSheet.types';
 type DedupeRecordProps = Pick<DedupeSheetProps, 'record' | 'ownerName' | 'stage' | 'words'>;
 
 /**
- * The existing record and its three facts (`M02-08`): who it is when the person may open it, a
+ * The existing record and its three facts: who it is when the person may open it, a
  * lock and nothing of it when they may not — and in both, owner, stage and last contact.
  */
 export function DedupeRecord({ record, ownerName, stage, words }: DedupeRecordProps) {

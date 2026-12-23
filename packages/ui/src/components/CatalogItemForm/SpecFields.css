@@ -1,4 +1,4 @@
-/* SpecFields — the add sheet's spec block (`SCR-M01-16`); see CatalogItemForm.css. Each row is a
+/* SpecFields — the add sheet's spec block; see CatalogItemForm.css. Each row is a
    grid of equal columns, 12 apart, its fields top-aligned; rows lie 16 apart, as the card's own
    parts do. A row may leave a column empty: a lone field keeps its column's width. */
 

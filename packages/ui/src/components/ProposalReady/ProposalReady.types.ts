@@ -2,7 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { ReactNode } from 'react';
 
 /**
- * After Generate (`M06-20`, `T-M06-022`): one screen where the cover lands with the server's number
+ * After Generate: one screen where the cover lands with the server's number
  * and the version, *See it and share* as the main act and *Download PDF* beside it. The landing
  * plays once; with reduced motion the cover is simply there.
  */

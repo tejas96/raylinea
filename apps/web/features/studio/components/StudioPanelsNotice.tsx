@@ -4,7 +4,7 @@ import { IconButton, ShellGlyph } from '@raylinea/ui';
 import type { ReactNode, Ref } from 'react';
 
 /**
- * A card with one thing to say and one act (`T-M05-004`): an empty catalog, a roof where nothing
+ * A card with one thing to say and one act: an empty catalog, a roof where nothing
  * fits, a layout that could not be worked out.
  */
 export function StudioPanelsNotice({

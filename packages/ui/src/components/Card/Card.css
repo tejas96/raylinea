@@ -1,4 +1,4 @@
-/* Card — the tile (F7-49): one record. A data or list card is OneOhm's paper card — the card colour,
+/* Card — the tile: one record. A data or list card is OneOhm's paper card — the card colour,
    a hairline, radius 24, no shadow; a summary card (`data-tile="glass"`) a pane of frosted glass on
    the page. Its fill and its ground are drawn by the tiles' lists (primitives/Ground/Ground.css), so
    a control inside takes the fill. Under the pointer its edge strengthens and nothing moves; pressed

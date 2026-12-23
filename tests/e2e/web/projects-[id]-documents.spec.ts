@@ -21,7 +21,7 @@ import {
 import { packDay, packWord } from '../support/project-facts';
 
 /**
- * `/projects/<id>/documents` (`SCR-M08-03`): the project manager at a desk going through the papers.
+ * `/projects/<id>/documents`: the project manager at a desk going through the papers.
  * The title counts what is done of all; the page lists every row the project carries, as the api
  * reads them — each waiting row with *Upload* and a quiet *Not needed*, each spoken with its row, the
  * row handover itself makes marked so — and says when handover opens. *Not needed* keeps a row with

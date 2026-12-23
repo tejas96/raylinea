@@ -8,7 +8,7 @@ import { loggedPath, loggedRequest, pinoHttpOptions } from '../../src/common/log
  * the key to a stranger's invite — is censored wherever the path carries it.
  */
 const TOKEN = 'the-invite-link-token-in-this-test';
-/** A customer link's token is the link's only credential (`F5-21`). */
+/** A customer link's token is the link's only credential. */
 const LINK_TOKEN = 'aDTz_-W-0SOV-QeCustomerLinkTokenInThisTest1';
 
 describe('loggedRequest', () => {

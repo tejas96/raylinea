@@ -16,7 +16,7 @@ function at(stage: ProjectStage): ProjectStanding {
 
 const TODAY = '2026-11-10';
 
-describe('daysFrom — whole company days between two (M08-11)', () => {
+describe('daysFrom — whole company days between two', () => {
   it.each([
     ['2026-11-10', '2026-11-10', 0],
     ['2026-11-10', '2026-11-11', 1],
@@ -31,7 +31,7 @@ describe('daysFrom — whole company days between two (M08-11)', () => {
   });
 });
 
-describe('decideWaitStart — one open wait, a reason of its party, never a day ahead (M08-21)', () => {
+describe('decideWaitStart — one open wait, a reason of its party, never a day ahead', () => {
   it.each([
     ['handed_over', true, 'customer', 'crew_availability', '2026-11-11', 'project_closed'],
     ['cancelled', false, 'customer', 'site_access', TODAY, 'project_closed'],
@@ -61,7 +61,7 @@ describe('decideWaitEnd — a person ends only an open wait', () => {
   });
 });
 
-describe('decideNotNeeded — takes its reason in the person’s words (M08-31)', () => {
+describe('decideNotNeeded — takes its reason in the person’s words', () => {
   it.each([
     ['dispatched', 'Rooftop already has a meter', null],
     ['dispatched', 'x', null],
@@ -76,7 +76,7 @@ describe('decideNotNeeded — takes its reason in the person’s words (M08-31)'
   });
 });
 
-describe('rowsWaitingForHandover — every pending row but the one handover makes (M08-32)', () => {
+describe('rowsWaitingForHandover — every pending row but the one handover makes', () => {
   it.each([
     ['pending', null, ['row']],
     ['pending', 'payments', ['row']],

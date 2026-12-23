@@ -58,7 +58,7 @@ export function LeadWork({
 }
 
 /**
- * Who to reach and what has happened (`M02-32`, `M02-34`, `M02-37`): the contacts with the calling
+ * Who to reach and what has happened: the contacts with the calling
  * facts and the six sections — the files with the browser's chooser — in the order the column
  * takes them.
  */

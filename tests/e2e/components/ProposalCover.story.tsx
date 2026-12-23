@@ -15,7 +15,7 @@ export const BEFORE_PRICE = {
 };
 
 /**
- * A draft's cover before its price is typed (`M06-51`), as the builder's step-1 peek draws it: the
+ * A draft's cover before its price is typed, as the builder's step-1 peek draws it: the
  * picture, the customer and the system line, and no figure on glass.
  */
 export function CoverBeforePrice({ width }: { width: number }) {

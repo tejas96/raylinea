@@ -4,7 +4,7 @@ import { isOverdue } from '../../src/tasks/overdue';
 const NOW = Date.parse('2026-11-09T06:00:00Z');
 const DAY = 24 * 60 * 60 * 1_000;
 
-describe('overdue is derived, never stored (M07-05)', () => {
+describe('overdue is derived, never stored', () => {
   it('a task due yesterday is overdue until its due date moves to tomorrow', () => {
     const task = { status: 'open', dueAt: NOW - DAY } as const;
     expect(isOverdue(task, NOW)).toBe(true);

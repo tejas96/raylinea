@@ -28,7 +28,7 @@ import {
 } from './support';
 
 /**
- * A project's money acts on the wire (`M11`, owner rulings 2026-11-10 and 2026-11-11): the
+ * A project's money acts on the wire (owner rulings 2026-11-10 and 2026-11-11): the
  * schedule made at Mark won from the company's payment terms, money recorded by hand with its UTR
  * guarded against reuse, part payments, retries, reversals and waivers with their reasons, and each
  * part falling due when its stage is reached.
@@ -67,7 +67,7 @@ describe.skipIf(skip)('a project’s money acts, over HTTP against a migrated da
     await world.close();
   });
 
-  it('makes the schedule at Mark won from the default terms, summing to the final value (M11-08)', async () => {
+  it('makes the schedule at Mark won from the default terms, summing to the final value', async () => {
     const projectId = await aProject();
     const payments = await paymentsOf(owner(), projectId);
     const total = payments.parts.reduce((sum, part) => sum + Number(part.amount), 0);
@@ -80,7 +80,7 @@ describe.skipIf(skip)('a project’s money acts, over HTTP against a migrated da
     expect(payments.modes).toEqual(['upi', 'neft', 'cheque', 'cash']);
   });
 
-  it('records a payment, numbers its receipt and clears the part (M11-34, M11-41)', async () => {
+  it('records a payment, numbers its receipt and clears the part', async () => {
     const projectId = await aProject();
     const [first] = (await paymentsOf(owner(), projectId)).parts;
     const reply = await record(finance(), projectId, {
@@ -113,7 +113,7 @@ describe.skipIf(skip)('a project’s money acts, over HTTP against a migrated da
     expect(refusalOf(again)).toBe('reference_used');
   });
 
-  it('a part payment leaves the part part-received with the rest stated (M11-36)', async () => {
+  it('a part payment leaves the part part-received with the rest stated', async () => {
     const projectId = await aProject();
     const [first] = (await paymentsOf(owner(), projectId)).parts;
     const reply = await record(owner(), projectId, {
@@ -126,7 +126,7 @@ describe.skipIf(skip)('a project’s money acts, over HTTP against a migrated da
     });
   });
 
-  it('a retry with the same key answers the first recording and writes once (F4-07)', async () => {
+  it('a retry with the same key answers the first recording and writes once', async () => {
     const projectId = await aProject();
     const [first] = (await paymentsOf(owner(), projectId)).parts;
     const same = key();
@@ -156,7 +156,7 @@ describe.skipIf(skip)('a project’s money acts, over HTTP against a migrated da
     expect((await paymentsOf(owner(), projectId)).entries).toHaveLength(0);
   });
 
-  it('a reversal takes the money back, keeps both rows and frees the UTR (M11-46, M11-47)', async () => {
+  it('a reversal takes the money back, keeps both rows and frees the UTR', async () => {
     const projectId = await aProject();
     const [first] = (await paymentsOf(owner(), projectId)).parts;
     const reference = freshUtr('7');
@@ -194,7 +194,7 @@ describe.skipIf(skip)('a project’s money acts, over HTTP against a migrated da
     expect(reRecorded.status).toBe(HttpStatus.CREATED);
   });
 
-  it('a waived part leaves what is owed and takes no more money (M11-49)', async () => {
+  it('a waived part leaves what is owed and takes no more money', async () => {
     const projectId = await aProject();
     const parts = (await paymentsOf(owner(), projectId)).parts;
     const last = parts.at(-1);
@@ -212,7 +212,7 @@ describe.skipIf(skip)('a project’s money acts, over HTTP against a migrated da
     expect(refusalOf(paid)).toBe('tranche_waived');
   });
 
-  it('a part falls due when its stage is reached and the board asks for the money (M11-11, M11-53)', async () => {
+  it('a part falls due when its stage is reached and the board asks for the money', async () => {
     const projectId = await aProject();
     const [first, second] = (await paymentsOf(owner(), projectId)).parts;
     await record(owner(), projectId, { partId: first?.id, amount: first?.amount });
@@ -224,7 +224,7 @@ describe.skipIf(skip)('a project’s money acts, over HTTP against a migrated da
     expect(card).toMatchObject({ todo: 'money_due', money: { duePart: { id: second?.id } } });
   });
 
-  it('the part-due notice prints a paise amount exactly — ₹19,057.50, never ₹19,058 (F1-07)', async () => {
+  it('the part-due notice prints a paise amount exactly — ₹19,057.50, never ₹19,058', async () => {
     /* The default terms ask 60% before dispatch: 60% of ₹31,762.50 is ₹19,057.50. */
     const projectId = await aProject('31762.50');
     const [first] = (await paymentsOf(owner(), projectId)).parts;

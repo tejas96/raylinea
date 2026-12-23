@@ -20,7 +20,7 @@ import { partRowsOf } from './ProjectMoney.logic';
 import type { ProjectMoneyProps } from './ProjectMoney.types';
 
 /**
- * A project's payments on the phone (`SCR-M11-02`, design A), one column: the hero, the parts as a
+ * A project's payments on the phone (design A), one column: the hero, the parts as a
  * timeline, the money received. The screen's scroll view holds it.
  */
 export function ProjectMoney(props: ProjectMoneyProps) {
@@ -49,7 +49,7 @@ export function ProjectMoney(props: ProjectMoneyProps) {
   );
 }
 
-/** Every part, its share, amount and state, in order — the schedule the terms made (`M11-52`). */
+/** Every part, its share, amount and state, in order — the schedule the terms made. */
 function MoneyParts(props: ProjectMoneyProps & { readonly payments: ProjectPayments }) {
   const { words } = props;
   const format = useFormat();

@@ -13,7 +13,7 @@ const styles = StyleSheet.create({
 });
 
 /**
- * The seam (`M13-10`). RN has no CSS grid, so `repeat(auto-fit, minmax(min, 1fr))` is measured:
+ * The seam. RN has no CSS grid, so `repeat(auto-fit, minmax(min, 1fr))` is measured:
  * the row's own width decides how many columns of at least `min` fit, and every cell takes the
  * exact same width — the same result the web half gets from the grid algorithm.
  */

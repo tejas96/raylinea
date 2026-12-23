@@ -53,7 +53,7 @@ function Verdict({
 }
 
 /**
- * The payment plan (`M06-13`): one bar split by share, each part in its own chart colour, then a
+ * The payment plan: one bar split by share, each part in its own chart colour, then a
  * row per part — its share, its name and the stage it falls due on, and its amount. Whether the
  * shares add up is said in words beside the head, never left to the bar; a shortfall also shows as
  * an edged gap. Colour is never the only signal: each row repeats its swatch beside its words.

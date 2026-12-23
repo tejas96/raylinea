@@ -7,7 +7,7 @@ import type { PendingSwitch, SessionSnapshot, SessionUser } from '../../src/auth
 /**
  * Which panel the sign-in door shows. The ORDER is the decision: a pending switch outranks a
  * settled session, and a settled session outranks the flow's own step — so a device changing
- * hands can never slip past the question it must ask first (`F4-37`).
+ * hands can never slip past the question it must ask first.
  */
 const aUser: SessionUser = {
   id: 'u1',
@@ -67,7 +67,7 @@ describe('doorView', () => {
   });
 });
 
-describe('doorNotice — the one block above the number (F8-36, S1.wrong.4)', () => {
+describe('doorNotice — the one block above the number (S1.wrong.4)', () => {
   const login = (over: Partial<LoginState>): LoginState => ({ ...INITIAL_LOGIN_STATE, ...over });
   const removed = { tenantId: null };
   it.each([
@@ -101,7 +101,7 @@ describe('doorNotice — the one block above the number (F8-36, S1.wrong.4)', ()
     expect(doorNotice(state, ended, 'sign-in')).toBe(expected);
   });
 
-  it('the signup door draws no removal (SCR-M01-02)', () => {
+  it('the signup door draws no removal', () => {
     expect(doorNotice(login({}), removed, 'signup')).toBeNull();
   });
 

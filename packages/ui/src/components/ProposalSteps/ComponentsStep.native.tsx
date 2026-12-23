@@ -11,7 +11,7 @@ import { FieldSaveLine } from './StepParts.native';
 const OF = '/';
 
 /**
- * Step 8 (`M06-27`, `T-M06-010`): the ring that counts the kinds picked, then one tile per kind —
+ * Step 8: the ring that counts the kinds picked, then one tile per kind —
  * the proposal's own parts block, in which an empty kind says so in words and opens its picker.
  */
 export function ComponentsStep({

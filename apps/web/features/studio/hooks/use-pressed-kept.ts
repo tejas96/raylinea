@@ -2,7 +2,7 @@
 import { type RefCallback, useCallback } from 'react';
 
 /**
- * The control a finger is on stays under it (a platform adapter, `T-M05-002`): in a box that
+ * The control a finger is on stays under it (a platform adapter): in a box that
  * scrolls, a row that comes in or goes above the control last pressed would push it away, and the
  * next press at the same place would land on another row. The box scrolls by as much as the control
  * moved, so it stands where it stood: what the row pushes out of sight is the box's top, which a

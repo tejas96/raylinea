@@ -7,7 +7,7 @@ import {
 import type { ObjectShown } from './objects-screen-view';
 
 /**
- * The picked thing's size handles in the top view (`T-M05-003`; owner 2026-12-05, the POC's corner
+ * The picked thing's size handles in the top view (owner 2026-12-05, the POC's corner
  * handles; `sizeHandlesAt`): a thing with a neighbour's outline has none, since the scan sets its
  * shape, nor a thing a person locked. The page draws them where this puts them on the ground, the same points a press is tried
  * at, and a drag on one hands its frame and corner to `slideSize`.

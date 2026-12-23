@@ -1,5 +1,5 @@
 /**
- * The project page's own lines (`SCR-M08-02`…`04`, the picked design): the facts under its title, the
+ * The project page's own lines (the picked design): the facts under its title, the
  * closed hero, the documents' rows and their spoken names, the activity, the checklist's own screen,
  * the install steps' screen, and the kind line *Remind* hands the person to send the customer.
  */
@@ -99,7 +99,7 @@ export function projectPageWords(t: T, word: PackWord, day: (date: string) => st
       t(PAGE.byWithCrew, { name, crew: crew.join(', ') }),
     notNeededBecause: (reason: string) => t(PAGE.notNeededBecause, { reason }),
     uploadedBy: (name: string, date: string) => t(PAGE.uploadedBy, { name, date: day(date) }),
-    /** The signed-proposal row's proof (`F5-46`): which version, on which link or by whom, and when. */
+    /** The signed-proposal row's proof: which version, on which link or by whom, and when. */
     signedProof: (proof: SignedProposalProof, by: string | null): TranslatedText => {
       const { version } = proof;
       const date = day(proof.at);
@@ -149,7 +149,7 @@ export function alreadyMovedWords(
 
 /**
  * *Remind*'s words in the CUSTOMER's language — the translator the screen made for that language, so
- * a Marathi customer reads Marathi whatever the manager reads (`F3-06`). The person sends it
+ * a Marathi customer reads Marathi whatever the manager reads. The person sends it
  * themselves, from the share sheet or a copy.
  */
 export function projectRemindMessage(

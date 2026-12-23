@@ -10,7 +10,7 @@ const NOW = Date.UTC(2026, 8, 8, 9, 0, 0);
 const DAY = 24 * 60 * 60 * 1000;
 const MINUTE = 60 * 1000;
 
-describe('sessionExpiresAt — a new session’s window per platform (M01-07)', () => {
+describe('sessionExpiresAt — a new session’s window per platform', () => {
   it.each([
     { kind: 'web', days: 30 },
     { kind: 'mobile', days: 7 },
@@ -19,7 +19,7 @@ describe('sessionExpiresAt — a new session’s window per platform (M01-07)', 
   });
 });
 
-describe('refreshedExpiry — what a use moves (M01-07)', () => {
+describe('refreshedExpiry — what a use moves', () => {
   it('rolls a web session on any use, foreground or not', () => {
     expect(refreshedExpiry('web', NOW, true)).toBe(NOW + 30 * DAY);
     expect(refreshedExpiry('web', NOW, false)).toBe(NOW + 30 * DAY);
@@ -34,7 +34,7 @@ describe('refreshedExpiry — what a use moves (M01-07)', () => {
   });
 });
 
-describe('apiTokenExpiresAt — the revocation bound (M01-07)', () => {
+describe('apiTokenExpiresAt — the revocation bound', () => {
   it('lives ten minutes', () => {
     expect(apiTokenExpiresAt(NOW)).toBe(NOW + 10 * MINUTE);
   });

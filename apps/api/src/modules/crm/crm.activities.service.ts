@@ -4,7 +4,7 @@ import { CrmActivitiesRepository } from './crm.activities.repository';
 import { pageOf } from './internal/page';
 import type { LeadReader } from './internal/reader';
 
-/** The timeline's two reads (`M02-35`): a lead's entries, and a customer's one stream. */
+/** The timeline's two reads: a lead's entries, and a customer's one stream. */
 @Injectable()
 export class CrmActivitiesService {
   // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).

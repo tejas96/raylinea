@@ -8,7 +8,7 @@ import { between, nearestOnSegment } from './roof-shape';
 import type { CablePoint } from './wiring';
 
 /**
- * Where a cable is on its way to (`T-M05-006`): straight to its end, by the one place where all the cables
+ * Where a cable is on its way to: straight to its end, by the one place where all the cables
  * of a roof leave it, or by the points a person pulled it to.
  */
 

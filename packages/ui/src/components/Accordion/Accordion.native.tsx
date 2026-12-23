@@ -23,7 +23,7 @@ const type = theme.type.roles;
 const PANEL_FOOT = 6;
 
 const styles = StyleSheet.create({
-  /* A thin line above a section is all that parts it from the one before (`F7-49`). */
+  /* A thin line above a section is all that parts it from the one before. */
   parted: { borderTopWidth: 1, borderTopColor: colors['line-soft'] },
   head: { flexDirection: 'row', alignItems: 'center', minWidth: 0 },
   toggle: {
@@ -176,7 +176,7 @@ export function Accordion({
       {items.map((item, index) => {
         const isOpen = openList.includes(item.key);
         return (
-          /* A heading and its body on the page (`F7-49`): no fill, no ground of its own. An item
+          /* A heading and its body on the page: no fill, no ground of its own. An item
              in errors has no tint; its state word and dot carry the danger. */
           <View key={item.key} style={index > 0 ? styles.parted : undefined}>
             <View style={styles.head}>

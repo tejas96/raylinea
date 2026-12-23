@@ -17,7 +17,7 @@ import {
 } from './support';
 
 /**
- * The design document's roofs on the wire (`T-M05-002`, part b): new fields of schema 1, so a
+ * The design document's roofs on the wire: new fields of schema 1, so a
  * document saved before them reads as no roofs at the picture's own scale, and a roof saved before
  * heights stands at the system's; a roof whose edges cross is never stored; only the edit key
  * saves, and another company finds no design.

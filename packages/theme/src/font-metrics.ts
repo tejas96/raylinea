@@ -1,13 +1,11 @@
 /**
- * What the bundled faces themselves say — read at build time, never transcribed (`F3-13`,
- * `F3-14`, `F3-17`).
+ * What the bundled faces themselves say — read at build time, never transcribed.
  *
  * The brand face has no Devanagari; a browser resolves that per character from the stack and
  * React Native cannot. So the stack's coverage, its order and the room each face needs are
  * emitted as data, and both platform halves resolve one line from the same answer (Law 7).
  *
- * fontkit reads tables here; it never SHAPES text — shaping is the document renderer's, and
- * `docs/engineering/03-tech-stack.md` keeps the two apart.
+ * fontkit reads tables here; it never SHAPES text — shaping is the document renderer's.
  */
 import * as fontkit from 'fontkit';
 
@@ -19,7 +17,7 @@ export interface BundledFace {
   /**
    * The line box this face needs, in em, or 0 for the face the type scale was drawn against.
    *
-   * `F3-17` — the scale keeps its sizes and takes a per-script line height. The brand face
+   * The scale keeps its sizes and takes a per-script line height. The brand face
    * DEFINES the scale's boxes, so it imposes no floor; every other bundled face must fit its own
    * metrics inside them, and the face's own ascent-plus-descent is its statement of that. Read
    * from the face rather than its glyphs on purpose: a rare mark the product never draws — a
@@ -48,7 +46,7 @@ function toRanges(codePoints: readonly number[]): (readonly [number, number])[] 
  *
  * `families` is the stack's own order and decides priority: a face named ahead of another takes
  * every codepoint they share, exactly as a browser walks a font stack. Adding a language in a new
- * script is then bundling its face and naming it in the stack — no code change (`F3-26`, `F3-28`).
+ * script is then bundling its face and naming it in the stack — no code change.
  */
 interface FaceFile {
   readonly codePoints: readonly number[];
@@ -66,7 +64,7 @@ function readFaceFile(family: string, file: string): FaceFile {
   const axis = font.variationAxes.wght;
   if (axis === undefined) {
     throw new Error(
-      `${family} declares no weight axis, so the platform would synthesize every weight but its own (F3-14)`,
+      `${family} declares no weight axis, so the platform would synthesize every weight but its own`,
     );
   }
   return {
@@ -97,7 +95,7 @@ export function readBundledFaces(
 }
 
 /**
- * `F3-14` — a weight the interface uses and a face does not ship is SYNTHESIZED by the platform,
+ * A weight the interface uses and a face does not ship is SYNTHESIZED by the platform,
  * which distorts a script's strokes and matras. The build refuses rather than ship that.
  */
 export function assertWeightsShipped(faces: readonly BundledFace[], sanctioned: readonly number[]) {
@@ -107,7 +105,7 @@ export function assertWeightsShipped(faces: readonly BundledFace[], sanctioned: 
     if (missing.length > 0) {
       throw new Error(
         `${face.family} ships weights ${low}–${high}; the design language sanctions ` +
-          `${missing.join(', ')}, which the platform would synthesize (F3-14)`,
+          `${missing.join(', ')}, which the platform would synthesize`,
       );
     }
   }

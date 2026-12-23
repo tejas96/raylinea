@@ -12,9 +12,9 @@ import { useProposal } from './use-proposal';
 
 /** What the Check sheet sends with Generate. */
 export interface GenerateAsk {
-  /** What changed and why — asked from the second version on (`M06-42`); `null` on the first. */
+  /** What changed and why — asked from the second version on; `null` on the first. */
   readonly changeNote: string | null;
-  /** The person read the below-cost warning and goes on (`M06-37`). */
+  /** The person read the below-cost warning and goes on. */
   readonly belowCostConfirmed: boolean;
 }
 
@@ -26,7 +26,7 @@ export interface GeneratedVersion {
 
 /** Why Generate did not make a version, as the Check sheet says it. */
 export type GenerateFailure =
-  /** The server's checklist stopped it: every block, as one list to tap through (`M06-23`). */
+  /** The server's checklist stopped it: every block, as one list to tap through. */
   | { readonly kind: 'not_ready'; readonly verdict: GenerateVerdictWire }
   /** A typed value is still not saved, or the draft is in conflict: nothing was sent. */
   | { readonly kind: 'unsaved' }
@@ -40,7 +40,7 @@ export type GenerateFailure =
       readonly failure: ProposalActFailure;
     }
   /**
-   * The billing gate refused it (`T-M06-028`): this cycle's proposals are used (`reason: 'cap'`,
+   * The billing gate refused it: this cycle's proposals are used (`reason: 'cap'`,
    * with when the cycle starts again), or the company's billing state pauses Generate. The draft
    * stays saved. `blocked` is the gate's own facts; `null` only if the refusal carried none.
    */
@@ -48,10 +48,10 @@ export type GenerateFailure =
   | Exclude<ProposalActFailure, { readonly kind: 'billing' }>;
 
 /**
- * Generate (`M06-23`, `T-M06-022`): the one checklist, then a frozen version and — on the first —
+ * Generate: the one checklist, then a frozen version and — on the first —
  * the proposal's number. It waits for every field still saving, so it never runs on a revision a
  * commit is about to move. One submission keeps its moment and its retry key, so a second tap
- * after a dropped answer finds the version the first made (`M06-44`).
+ * after a dropped answer finds the version the first made.
  */
 export interface ProposalGenerate {
   /** The checklist as the server last worked it out, from the proposal's own read; `null` before it. */
@@ -102,7 +102,7 @@ export function useProposalGenerate(proposalId: string): ProposalGenerate {
       },
       onFailed: (error) => {
         const failed = generateFailureOf(error, blocked.getSnapshot()?.blocked ?? null);
-        /* The builder draws a billing refusal as its own gate (`T-M06-028`), so the app's one
+        /* The builder draws a billing refusal as its own gate, so the app's one
            denial stays shut: one message for one act. */
         if (failed.kind === 'billing') blocked.dismiss();
         setFailure(failed);

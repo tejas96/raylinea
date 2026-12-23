@@ -21,7 +21,7 @@ import {
 import { bootHttp, type Http } from '../support/http';
 
 /**
- * The join request on the WIRE (`M01-09`): someone signing up asks a company that already exists
+ * The join request on the WIRE: someone signing up asks a company that already exists
  * to add them. The request is a notice to each of that company's active EPC Owners and nothing
  * else, so the proofs read the notification rows. Each caller carries a bearer minted for a seeded
  * session with no company — never the shared development number, whose sign-in binds to whichever

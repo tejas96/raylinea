@@ -28,7 +28,7 @@ interface TeamTableProps {
 }
 
 /**
- * The team at the table's width (`SCR-M01-12`, `d-default`), as OneOhm lays out its people: Person
+ * The team at the table's width (`d-default`), as OneOhm lays out its people: Person
  * (the face, the name with *You*, the phone under it), Roles (each in its kind's tone, as the member
  * card draws them), Status and Last active, on `DataTable`'s quiet head (design-system change 20),
  * and each row's act in a column of its own.

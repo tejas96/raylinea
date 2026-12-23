@@ -3,7 +3,7 @@ import { outlineCorners } from './outline-corners';
 import type { MaskGrid } from './site-grid';
 
 /**
- * Building outlines traced off the height map's building mask (`T-M05-002`, part g): each
+ * Building outlines traced off the height map's building mask: each
  * building's cells joined side to side, its outer edge followed along the cells' sides, cut to its
  * corners, and squared to its longest walls — what the magnet pulls a drawn corner to.
  */

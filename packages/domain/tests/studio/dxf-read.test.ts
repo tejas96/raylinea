@@ -9,7 +9,7 @@ import { cadEntitySeenFromAbove, dxfDrawingOfFile } from '../../src/studio/dxf-r
 import { PLAN_LINES_MAX, planLinesOf } from '../../src/studio/plan-lines';
 
 /**
- * A DXF read into the plan's lines (`T-M05-002d`), text or binary — one stream of group pairs
+ * A DXF read into the plan's lines, text or binary — one stream of group pairs
  * written two ways. The plan here is written out by hand: a 12 × 8.5 m outline in mm (closed), an
  * inner wall, a door block placed twice (once turned 90°), a half-round bay, an arc drawn from below,
  * a hatch that draws no line, and an old-style polyline of three vertices. The binary files are

@@ -45,7 +45,7 @@ export class DesignActRefusedError extends ApiError {
 
 /**
  * A save the studio refuses in place: someone saved after the version it was made on — who, and
- * when — or another person holds the design's turn to edit. Nothing merges (`F4-15`).
+ * when — or another person holds the design's turn to edit. Nothing merges.
  */
 export class DocumentConflictError extends ApiError {
   constructor(
@@ -80,7 +80,7 @@ function actRefusal(error: {
 }
 
 /**
- * Designs (`T-M05-001`): the reads within the reader's lead scope — a design outside it answers
+ * Designs: the reads within the reader's lead scope — a design outside it answers
  * 404 — and every act. A refusal a screen answers in place leaves as `DesignActRefusedError`.
  */
 export interface StudioRepository {
@@ -111,7 +111,7 @@ export interface StudioRepository {
   /** The turn to edit given back. */
   giveEditTurn(id: string): Promise<void>;
   /**
-   * The site's ground plan (`T-M05-002`): addresses of Google's pictures and tiles, which the
+   * The site's ground plan: addresses of Google's pictures and tiles, which the
    * browser loads from Google itself, or why there is none. An api older than it answers 404, read
    * as a failure: the studio falls back to the sky picture.
    */
@@ -124,27 +124,27 @@ export interface StudioRepository {
   ): Promise<SkyPictureWire>;
   /**
    * What the height map, the building data, the far hills and the time zone say of the design's
-   * site (`T-M05-002`, part g), and what did not answer.
+   * site, and what did not answer.
    */
   siteData(id: string, signal?: AbortSignal): Promise<SiteDataWire>;
   /**
-   * What 1 kWp makes in a year at the design's site, and how its tilt and direction change that
-   * (`T-M05-004`); `asking` while the energy source still answers for the place.
+   * What 1 kWp makes in a year at the design's site, and how its tilt and direction change that;
+   * `asking` while the energy source still answers for the place.
    */
   sunYield(id: string, signal?: AbortSignal): Promise<SunYieldWire>;
   /**
-   * The weather at the design's site, each fact with its source and its day (`T-M05-005`); `asking`
+   * The weather at the design's site, each fact with its source and its day; `asking`
    * while outside sources still answer for the place.
    */
   weather(id: string, signal?: AbortSignal): Promise<SiteWeatherWire>;
   /**
-   * What weights of the design's steel cost at the company's price for a kg of steel (`T-M05-005`),
+   * What weights of the design's steel cost at the company's price for a kg of steel,
    * worked out on the server; `ratePerKg: null` where the company has none. Asked only by a reader
    * with the catalog's price right: anyone else is refused.
    */
   steelCost(id: string, kilos: readonly number[], signal?: AbortSignal): Promise<SteelCostWire>;
   /**
-   * The company's own steel frames that are not archived (`T-M05-005`): among them the cable frames and
+   * The company's own steel frames that are not archived: among them the cable frames and
    * in-roof kits a person typed from a maker's sheet, which the Structure step offers. One page of
    * them, with how many there are: the reader reads every page.
    */
@@ -160,7 +160,7 @@ export interface StudioRepository {
   /** A company's frame archived: designs that took it keep their own copy. */
   archiveSteelFrame(id: string): Promise<void>;
   /**
-   * A picture of the company's own read on the device, kept with the design (`T-M05-002d`); the
+   * A picture of the company's own read on the device, kept with the design; the
    * same send again carries the same retry key. A refusal leaves as an `ApiError` naming its code.
    */
   addPicture(id: string, body: AddDesignPicture): Promise<DesignPictureWire>;

@@ -46,7 +46,7 @@ const person = (name: string) => uuid(name).references(() => userAccount.id);
  * two people starting a design at once never share a number; a number is never used twice.
  * `mount` is where the panels go — the design's own fact, because one site can carry a roof design
  * and a ground design. At most one design of a lead is `recommended`. `duplicated_from` keeps a
- * copy's lineage. Creating one carries its retry key (`F4-07`).
+ * copy's lineage. Creating one carries its retry key.
  *
  * The drawing itself is the design document (`design_document`). Tenant-scoped, all four always:
  * SELECT, INSERT and UPDATE for `app_user`. No DELETE: nothing removes a design yet.
@@ -98,8 +98,8 @@ export interface DesignDocumentEnvelope {
 
 /**
  * The design document: the whole drawing of one design, stored as one document and saved whole on
- * each change (`T-M05-002a`). `version` counts the saves — a save made over an older count is
- * refused, never merged (`F4-15`) — and 0 is a design whose turn was taken but nothing saved yet;
+ * each change. `version` counts the saves — a save made over an older count is
+ * refused, never merged — and 0 is a design whose turn was taken but nothing saved yet;
  * `saved_opening` is the studio opening that made the last save, so a save whose answer was lost
  * knows its own.
  * `editor_id` holds the design's turn to edit until `editor_until`: one editor at a time, and a
@@ -153,7 +153,7 @@ export interface DesignPictureFactsEnvelope {
 }
 
 /**
- * A picture of the company's own on a design (`T-M05-002d`): a photo, a drone map or a plan, with
+ * A picture of the company's own on a design: a photo, a drone map or a plan, with
  * the file's name and what it said of itself (`facts`). It never changes: a newer file is a new
  * row, and the design document names the one it shows. A plan read on the device is `ready` when
  * it is added; a CAD plan read on our server is `reading` until the read ends — `ready` with its

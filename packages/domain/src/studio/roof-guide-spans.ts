@@ -3,7 +3,7 @@ import type { Guide } from './roof-snap';
 import type { RoofStepState } from './roof-step-state';
 
 /**
- * Guides as drawn (`T-M05-002`, part e): each guide the corner in hand is held on is a straight
+ * Guides as drawn: each guide the corner in hand is held on is a straight
  * line right across the map, so it shows past a finger and lines the corner up with what is far.
  */
 

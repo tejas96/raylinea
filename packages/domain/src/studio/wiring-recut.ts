@@ -14,7 +14,7 @@ import {
 } from './wiring-work';
 
 /**
- * Strings cut again (`T-M05-006`): only those of an input whose panels changed, and as little as it
+ * Strings cut again: only those of an input whose panels changed, and as little as it
  * takes. The strings on one input stay equal: the ones that are longer give from an end, the ones that
  * are shorter take the nearest panel, and what is left over stays on no string. A string a person made
  * is never cut; nor is one whose optimisers have their own length, nor a line of small inverters.

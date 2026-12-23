@@ -48,7 +48,7 @@ export interface SupplySaving {
   readonly failure: SiteSaveFailure | null;
 }
 
-/** The meter's phases and the allowed load, told in the studio and kept with the site (`T-M05-006`). */
+/** The meter's phases and the allowed load, told in the studio and kept with the site. */
 export function useSupplySave(
   designId: string,
   detail: DesignDetail | null,

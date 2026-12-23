@@ -8,7 +8,7 @@ import { type SheetStudio, StudioSteelSheetFrame } from './StudioSteelSheetFrame
 import { StudioSteelValue } from './StudioSteelValue';
 
 /**
- * A rail's supports (`T-M05-005`, `R14`): apart in the middle of the row and, closer, near the roof's
+ * A rail's supports: apart in the middle of the row and, closer, near the roof's
  * edges, where the wind pulls harder — the frame's rail table, which the maker lays in the worker.
  * *Why?* opens the reason with where the edge strip and the spacings come from; the switch *Same
  * spacing everywhere* puts the edges back to the middle's, and off gives the edges their own spacing,

@@ -16,7 +16,7 @@ import { sessionProjectionSchema } from './session';
 const c = initContract();
 
 /**
- * Where an invitation stands (`M01-12`). Built from `INVITATION_STATUSES` in `@raylinea/domain`,
+ * Where an invitation stands. Built from `INVITATION_STATUSES` in `@raylinea/domain`,
  * never restated; the migration mirrors the same tuple as a pgEnum (invariant `enum-parity`).
  * `expired` is a reading of a pending invitation past its expiry — the server derives it, the store
  * never writes it.
@@ -27,8 +27,8 @@ export type InvitationStatus = z.infer<typeof invitationStatusSchema>;
 const inviteeNameSchema = z.string().trim().min(1).max(120);
 
 /**
- * The invite (`M01-12`): a name, a phone and the presets the person will hold — at least one
- * (`roleSetSchema`, F2-21). Nothing else is asked; the person adds their own photo on first run.
+ * The invite: a name, a phone and the presets the person will hold — at least one
+ * (`roleSetSchema`). Nothing else is asked; the person adds their own photo on first run.
  */
 export const createInvitationSchema = z.object({
   inviteeName: inviteeNameSchema,
@@ -38,7 +38,7 @@ export const createInvitationSchema = z.object({
 export type CreateInvitation = z.infer<typeof createInvitationSchema>;
 
 /**
- * Invite Teammate's form (`SCR-M01-07`): the invite, with the number held to this market's digit
+ * Invite Teammate's form: the invite, with the number held to this market's digit
  * count — the door's rule — so a short number is answered on its field and never sent. The api
  * reads the market itself (`deliverablePack`); this is the screens' and their spec's one build.
  */
@@ -50,7 +50,7 @@ export function inviteFormSchema(pack: FormatPack) {
   });
 }
 
-/** One invitation as the Team screen lists it (`M01-19`): who was asked, for what, and where it stands. */
+/** One invitation as the Team screen lists it: who was asked, for what, and where it stands. */
 export const invitationSchema = z.object({
   id: uuidSchema,
   inviteeName: inviteeNameSchema,
@@ -60,13 +60,13 @@ export const invitationSchema = z.object({
   /** A `user_account` id; attribution survives the inviter's deactivation. */
   inviterUserId: uuidSchema,
   sentAt: z.string().datetime(),
-  /** Derived from the send and the policy window. A date, so it carries no provenance tier (`F8-01`). */
+  /** Derived from the send and the policy window. A date, so it carries no provenance tier. */
   expiresAt: z.string().datetime(),
 });
 export type Invitation = z.infer<typeof invitationSchema>;
 
 /**
- * What the invited person sees on the landing (`M01-13`): who invited them, to which company,
+ * What the invited person sees on the landing: who invited them, to which company,
  * the phone the invite is keyed to, and the role names. Only a live or an expired invitation
  * lands; every other state answers not-found. No id, no tenant: the link's token is the key.
  */
@@ -121,7 +121,7 @@ export const invitationContract = c.router({
       401: unauthenticated,
       /** Already on this team, in any status; or a live invite already went to this phone. */
       409: errorEnvelope(invitationErrorCodeSchema.extract(['ALREADY_MEMBER', 'ALREADY_INVITED'])),
-      /** A number no authored market's allowlist covers (`F1-49`); or the retry key made an invite for another request. */
+      /** A number no authored market's allowlist covers; or the retry key made an invite for another request. */
       422: errorEnvelope(extensibleEnum(['DOMAIN_RULE_VIOLATION', IDEMPOTENCY_KEY_REUSED])),
       429: errorEnvelope(invitationErrorCodeSchema.extract(['INVITE_CAP_REACHED'])),
     },

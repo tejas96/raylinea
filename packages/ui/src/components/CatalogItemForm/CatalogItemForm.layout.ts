@@ -40,7 +40,7 @@ const CHEMISTRY: SpecCell = { path: 'chemistry', as: 'choice', optional: false }
 const WINDOW: SpecCell = { path: 'mppt.window', as: 'window' };
 
 /**
- * Each kind's spec block as the Add catalog item screen (`SCR-M01-16`) lays it out: the panel,
+ * Each kind's spec block as the Add catalog item screen lays it out: the panel,
  * inverter and battery each their own; the micro-inverter and the optimiser, which have no layout of
  * their own, one rated figure.
  */

@@ -14,7 +14,7 @@ import type {
 import type { MoveView } from './wiring-parts-shown';
 
 /**
- * What the scene draws of the wiring (`T-M05-006`): the panels in their string's colour, each cable's way,
+ * What the scene draws of the wiring: the panels in their string's colour, each cable's way,
  * the inverters, the boards and the meter. The page gives each its colour and its shape.
  */
 

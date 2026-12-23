@@ -32,14 +32,14 @@ export const invoiceStatus = pgEnum('invoice_status', INVOICE_STATUSES);
 const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
 
 /**
- * One platform invoice (`M12-44`, `M12-45`): a frozen document, worked out once when it issues and
+ * One platform invoice: a frozen document, worked out once when it issues and
  * never recomputed, so a later pack changes no invoice already issued. Its money is its lines;
  * every total is their sum. The parties are copied as they stood: the platform's registration
- * (none on a plain invoice, `F1-29`) and the company's, with the place each names.
+ * (none on a plain invoice) and the company's, with the place each names.
  *
  * Most issue `paid`, naming the payment that landed. A renewal's issues first, with the payment
- * link that collects it (`M12-11`), and names its payment once the link is paid. A refunded
- * first cycle turns `refunded` and keeps its payment (`M12-47`). Only `status` and `payment_id`
+ * link that collects it, and names its payment once the link is paid. A refunded
+ * first cycle turns `refunded` and keeps its payment. Only `status` and `payment_id`
  * ever change, and `pdf_file_id` once, from null.
  *
  * Tenant-scoped, all four; `app_user` holds SELECT alone — the charge crosses tenants, so the
@@ -79,9 +79,9 @@ export const subscriptionInvoice = pgTable(
     /** A renewal's payment link at the gateway, and the page the company pays on. */
     gatewayRef: text('gateway_ref'),
     hostedUrl: text('hosted_url'),
-    /** When a renewal still unpaid is a failed charge (`M12-05`). */
+    /** When a renewal still unpaid is a failed charge. */
     dueAt: instant('due_at'),
-    /** Its PDF, made once after it issues and never again; null until then (`M12-44`). */
+    /** Its PDF, made once after it issues and never again; null until then. */
     pdfFileId: uuid('pdf_file_id').references(() => file.id),
   },
   (table) => [
@@ -109,7 +109,7 @@ export const subscriptionInvoice = pgTable(
     index('subscription_invoice_open_link_idx')
       .on(table.dueAt)
       .where(sql`${table.status} in ('issued', 'failed')`),
-    /** A paid invoice names its payment, and a refunded one keeps it (`M12-47`). */
+    /** A paid invoice names its payment, and a refunded one keeps it. */
     check(
       'subscription_invoice_paid_by_payment',
       sql`(${table.paymentId} is not null) = (${table.status} not in ('issued', 'failed'))`,
@@ -145,7 +145,7 @@ export const invoiceLine = pgTable(
     position: smallint('position').notNull(),
     /** A plan line: the tier on its cycle it sells, as the gateway sold it. */
     planPriceId: uuid('plan_price_id').references(() => planPrice.id),
-    /** An add-on line: the overage it bills, whose meter, quantity and rate it shows (`M12-35`). */
+    /** An add-on line: the overage it bills, whose meter, quantity and rate it shows. */
     overageAddOnId: uuid('overage_addon_id').references(() => overageAddOn.id),
     taxableMinor: bigint('taxable_minor', { mode: 'number' }).notNull(),
     rateBasisPoints: integer('rate_basis_points'),
@@ -201,7 +201,7 @@ export const invoiceSequence = pgTable(
 );
 
 /**
- * The scheme's credit note against a refunded first-cycle invoice (`M12-47`): one per invoice,
+ * The scheme's credit note against a refunded first-cycle invoice: one per invoice,
  * frozen when it issues. Its amount is the invoice's total, its number its own series'
  * (`credit_note_sequence`), its artefact the scheme's name for it as the pack gave it then.
  *
@@ -259,7 +259,7 @@ export const creditNoteSequence = pgTable(
 export const overageAddOnStatus = pgEnum('overage_addon_status', OVERAGE_ADDON_STATUSES);
 
 /**
- * One meter's overage in one closed paid period (`M12-35`): reckoned from the usage ledger past
+ * One meter's overage in one closed paid period: reckoned from the usage ledger past
  * the company's allowance at the book's published rate, added to the company's mandate so a later
  * debit collects it, and then a line on that debit's invoice. Its meter, quantity and rate are
  * fixed at reckoning; the invoice line points here rather than copying them.
@@ -284,7 +284,7 @@ export const overageAddOn = pgTable(
     paymentId: uuid('payment_id')
       .notNull()
       .references(() => subscriptionPayment.id),
-    // A retired value stays in the enum for the release before; nothing writes it (`D398`).
+    // A retired value stays in the enum for the release before; nothing writes it.
     meter: usageMeter('meter').notNull().$type<LedgerMeter>(),
     windowFrom: instant('window_from').notNull(),
     windowTo: instant('window_to').notNull(),

@@ -29,13 +29,13 @@ import { TeamToastHost } from './components/TeamToastHost';
 import { useInviteSent } from './hooks/use-invite-sent';
 
 /**
- * The Team page behind `More` on the phone (`SCR-M01-12`, the 375 frames): the settings page's bar
+ * The Team page behind `More` on the phone (the 375 frames): the settings page's bar
  * with its way back, the search and the Status chips held at the top, and one member card per
- * person and open or run-out invite. The settings row opens it once its presets allow (`F7-48`).
+ * person and open or run-out invite. The settings row opens it once its presets allow.
  * What it draws is `useTeamScreen`'s, the web's too, and every word `teamListWords`' and
  * `teamActWords`'; the phone's own parts are the sheet's way back, the toasts' inset and focus.
- * *Invite teammate* opens Invite Teammate as a sheet over the page (`SCR-M01-07`, `T-M01-007`); an
- * active person's card opens Assign Roles (`SCR-M01-13`).
+ * *Invite teammate* opens Invite Teammate as a sheet over the page; an
+ * active person's card opens Assign Roles.
  */
 export function TeamScreen() {
   const drillDown = useSettingsDrillDown('team');

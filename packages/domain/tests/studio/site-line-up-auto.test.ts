@@ -8,7 +8,7 @@ import {
 } from '../../src/studio/site-shift';
 
 /**
- * The studio lines the height map up by itself (`T-M05-002g`, step 1): the straight-down picture,
+ * The studio lines the height map up by itself: the straight-down picture,
  * which lies on the height map, is matched by its edges to the picture the roofs were drawn on.
  * Synthetic pictures: no Google data is kept in the repo (Solar terms §21.2).
  */

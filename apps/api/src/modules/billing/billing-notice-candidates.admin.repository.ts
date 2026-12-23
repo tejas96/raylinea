@@ -12,7 +12,7 @@ export interface NoticeCandidate {
 }
 
 /**
- * Which ladders the notice sweep looks at (`M12-39`, `M12-42`). It crosses every company, so it
+ * Which ladders the notice sweep looks at. It crosses every company, so it
  * rides the admin pool; each read is bounded and walks an index — the ladders' next look by the
  * partial index on `next_due_at`, a ladder's first notice by the subscription's state.
  */

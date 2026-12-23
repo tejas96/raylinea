@@ -19,7 +19,7 @@ import { usePaginatedList } from './use-paginated-list';
 import { useSession } from './use-session';
 
 /**
- * The bell's count (`F6-17`): the reader's unread records, never a push's say-so. Read apart
+ * The bell's count: the reader's unread records, never a push's say-so. Read apart
  * from the list, so the bell shows it without loading the centre. Null while it is unknown.
  */
 export function useUnreadCount(): number | null {
@@ -28,7 +28,7 @@ export function useUnreadCount(): number | null {
 
 /**
  * The count, read `always` when the centre opens: the list it opens on is read then, so the count
- * the head names beside it (and the bell, which shares it) is read then too (`F6-17`).
+ * the head names beside it (and the bell, which shares it) is read then too.
  */
 function useUnreadRead(onMount: 'always' | 'when stale'): number | null {
   const { tenantId, reading } = useReader();
@@ -46,7 +46,7 @@ function useUnreadRead(onMount: 'always' | 'when stale'): number | null {
 export interface NotificationCentre {
   /**
    * The list as the screen draws it — its days and rows, decided by `centreView` on the tenant's
-   * clock (`F6-12`, `F6-17`, `F6-19`).
+   * clock.
    */
   readonly view: CentreView<Notification>;
   /**
@@ -67,25 +67,25 @@ export interface NotificationCentre {
     readonly unreadListed: number;
     readonly markAllShows: boolean;
   };
-  /** Older pages failed while the pages shown stand: said beside Show older (`F4-27`). */
+  /** Older pages failed while the pages shown stand: said beside Show older. */
   readonly olderFailed: boolean;
-  /** Mark all read is on its way: a second press sends nothing (`F6-07`). */
+  /** Mark all read is on its way: a second press sends nothing. */
   readonly markingAll: boolean;
   readonly filtered: boolean;
   readonly unreadOn: boolean;
-  /** The one type group the bar has open, or null for every group (`SCR-SHELL-03`). */
+  /** The one type group the bar has open, or null for every group. */
   readonly openGroup: NotificationTypeGroup | null;
   readonly loadingOlder: boolean;
   setUnreadOn(on: boolean): void;
   /** Opens one type group, or none; a value this build does not know opens none. */
   setOpenGroup(group: string | null): void;
   showOlder(): void;
-  /** Up only, and once (`F6-07`). Answers false when the read was refused, so the screen says so. */
+  /** Up only, and once. Answers false when the read was refused, so the screen says so. */
   markRead(notification: Notification): Promise<boolean>;
-  /** Where the notification's subject opens (`F6-02`); `null` for a kind with no screen yet. */
+  /** Where the notification's subject opens; `null` for a kind with no screen yet. */
   addressOf(notification: Notification): string | null;
   /**
-   * Marks read what the list showed under its own filter (`F6-07`): through the newest `emittedAt`
+   * Marks read what the list showed under its own filter: through the newest `emittedAt`
    * shown, so an item that lands after the render stays unread.
    */
   markAllRead(): Promise<MarkAllOutcome>;

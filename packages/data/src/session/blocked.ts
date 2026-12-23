@@ -16,7 +16,7 @@ export interface BlockedStore {
 }
 
 /**
- * The latest save the billing gate refused (`M12-21`), held for the one denial the app draws: the
+ * The latest save the billing gate refused, held for the one denial the app draws: the
  * transport reports every `ENTITLEMENT_BLOCKED` here and still rejects the call, so the screen
  * that saved learns it failed and the denial says why — one message for one act.
  */

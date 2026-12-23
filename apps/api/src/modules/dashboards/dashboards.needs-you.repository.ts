@@ -26,12 +26,12 @@ import {
 import { unopenedProposals } from '../proposals/proposals.public';
 
 /*
- * "What needs you" (`M13-15`) on the caller's transaction: each item a bounded read — a count, an
+ * "What needs you" on the caller's transaction: each item a bounded read — a count, an
  * oldest row, or the top three — under the reader's lead or project predicate and the tenant.
  */
 
 /**
- * Leads with no owner past a day (`M02-50`'s rule, without its once-only notice mark): how many,
+ * Leads with no owner past a day (without its once-only notice mark): how many,
  * the oldest one's wait, the ids oldest first (as many as one bulk assign takes), and who to give
  * them to — the member who works leads (holds, never assigns) with the fewest open ones, never the
  * reader (plan gap 17).
@@ -127,12 +127,12 @@ export async function blockedOnUsOf(
   return { count: total, oldest };
 }
 
-/** How many leads "waiting longest" names (`M13-25`): the top few, never a threshold. */
+/** How many leads "waiting longest" names: the top few, never a threshold. */
 const WAITING_SHOWN = 3;
 
 /**
  * The active leads waiting longest in their current funnel stage: since the last funnel move into
- * that stage, else since the lead was made — a parking spell never restarts the count (`M13-22`).
+ * that stage, else since the lead was made — a parking spell never restarts the count.
  */
 export async function waitingLongestOf(
   tx: DbTransaction,
@@ -151,7 +151,7 @@ export async function waitingLongestOf(
   return rows.map((row) => ({ ...row, since: new Date(row.since) }));
 }
 
-/** The reader's own open tasks past due on active leads they may see (`M13-10`'s edge case). */
+/** The reader's own open tasks past due on active leads they may see. */
 export async function myOverdueTasksOf(
   tx: DbTransaction,
   tenantId: string,
@@ -177,7 +177,7 @@ export async function myOverdueTasksOf(
 }
 
 /**
- * Proposals shared and not yet opened (`M13-15`): how many, and the one waiting longest — what
+ * Proposals shared and not yet opened: how many, and the one waiting longest — what
  * *Open* opens. One leaves at its link's first open, since the read is of what stands, not a mark.
  */
 export async function proposalsUnopenedOf(

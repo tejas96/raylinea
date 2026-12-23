@@ -2,7 +2,7 @@ import { readFileSync, statSync } from 'node:fs';
 import type { ApiEnv } from './schema/api';
 
 /**
- * How a process presents itself to Temporal (ADR-0025), read in ONE place because both halves
+ * How a process presents itself to Temporal, read in ONE place because both halves
  * are credentials and both processes must present them the same way:
  *  - mutual TLS says WHO is calling — this process's own certificate, not the other's;
  *  - a signed token says WHAT IT MAY DO, read from a FILE because a private credential in an

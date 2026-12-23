@@ -25,7 +25,7 @@ import {
 import { longSideOf } from './roof-snap-spot';
 
 /**
- * Where a corner dragged on a standing roof snaps (`T-M05-002`, parts b and e): other roofs'
+ * Where a corner dragged on a standing roof snaps: other roofs'
  * corners, wall middles, walls and their lines, a square corner, and a typed length's circle
  * where it meets a wall line. The drag itself is `roof-edit.ts`'s.
  */

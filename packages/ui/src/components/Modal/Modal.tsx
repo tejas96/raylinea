@@ -22,7 +22,7 @@ interface WebModalProps extends ModalProps {
  * `Sheet`.
  *
  * **A decision reached from a screen mounts `EditorSurface` with `desktop="modal"`, not this.**
- * That component performs `F7-21`'s switch off the layer's own width and renders this as the
+ * That component performs the switch off the layer's own width and renders this as the
  * desktop half, so no screen has to remember to swap a Modal for a Sheet at 720px. Mount `Modal`
  * directly only where you own the switch yourself.
  *

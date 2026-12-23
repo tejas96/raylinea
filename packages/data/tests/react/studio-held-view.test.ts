@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import { heldViewOf } from '../../src/react/studio-held-view';
 
 /**
- * The view held still while the bars change (`T-M05-002`): a corner tapped stays under the finger,
+ * The view held still while the bars change: a corner tapped stays under the finger,
  * so the map never moves between two taps unless a bar would cover what is drawn.
  */
 

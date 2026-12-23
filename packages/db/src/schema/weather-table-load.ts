@@ -6,7 +6,7 @@ export const WEATHER_TABLES = ['storm_point', 'coastline'] as const;
 export type WeatherTable = (typeof WEATHER_TABLES)[number];
 
 /**
- * When each of the studio's weather tables was last loaded (`T-M05-005`): a fact read from one is
+ * When each of the studio's weather tables was last loaded: a fact read from one is
  * "as of" that day. Written in the load's own transaction, so a table and its day never disagree.
  *
  * GLOBAL reference data, as the tables it dates: every company reads it; only the server's own load

@@ -9,7 +9,7 @@ import type { ProposalStepWords } from './ProposalSteps.words.types';
 import { memberOf, present, type StepControl } from './step-controls';
 import { systemFolds } from './system-fold-controls';
 
-/** The sizes offered as chips (`T-M06-005`): the common home sizes, kW. */
+/** The sizes offered as chips: the common home sizes, kW. */
 const SIZE_CHIPS = [2, 3, 5, 10] as const;
 
 function sizeControl(view: SystemStepView, shared: ProposalStepWords): StepControl {
@@ -88,7 +88,7 @@ function priceControl(view: SystemStepView, shared: ProposalStepWords): StepCont
 }
 
 /**
- * Step 3 (`M06-09`, `M06-30`, `M06-35`, `T-M06-005`): the size, the system type, the price as one
+ * Step 3: the size, the system type, the price as one
  * large field marked as including tax, then the rows that open in place. The price is typed — the
  * figure per kW the hero shows is a check on it, never its source — and every figure the customer
  * will read is the server's, in the block above.

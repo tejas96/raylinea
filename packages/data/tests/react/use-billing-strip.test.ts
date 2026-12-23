@@ -6,7 +6,7 @@ import { useBillingStrip } from '../../src/react/use-billing-strip';
 import { CHECKOUT_URL, dueOf, homeOf, PAY_URL, reactivationOf } from './billing-home-fixtures';
 import { origin, requestsTo, SALES, wrapperOf } from './billing-origin';
 
-/** What the billing gate says when it refuses a save (`M12-21`). */
+/** What the billing gate says when it refuses a save. */
 const BLOCKED: EntitlementBlocked = {
   reason: 'billing_state',
   capability: 'team_invites',
@@ -43,7 +43,7 @@ async function mountedStrip() {
 }
 
 /**
- * The shell's billing strip and its denial through the real client (`SCR-SHELL-06`): who reads
+ * The shell's billing strip and its denial through the real client: who reads
  * what, where the one act goes, and the refusal every save can meet.
  */
 describe('The billing strip, through the real client', () => {

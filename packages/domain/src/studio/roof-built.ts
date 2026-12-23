@@ -15,7 +15,7 @@ import { materialSlopeDeg, type RoofShape } from './roof-material';
 import { type HandFaceSet, type RoofSide, SIDE_ENDS, type SideEnd } from './roof-parts';
 
 /**
- * A stored roof as the kernel builds it (`T-M05-002`, part e): its shape and one slope, and all it
+ * A stored roof as the kernel builds it: its shape and one slope, and all it
  * stores beyond them — the ridge turned, the low or the glass side, the teeth, an upper slope and
  * its break, a raised middle, a valley's place, and each side's own end, slope and eave. One place
  * reads the roof, so its faces, its surface and its setback are built from the same form.

@@ -10,7 +10,7 @@ import type { WiringRules } from './wiring-lengths';
 import { growsPast, type PlacedThing, standSizeOf } from './wiring-stand-size';
 import { METER_ROOM_M, type StandsAsk, type Stood, standsOf } from './wiring-stands';
 
-/** Where the inverters of a new wiring stand (`T-M05-006`): what a person placed stays, the rest is laid. */
+/** Where the inverters of a new wiring stand: what a person placed stays, the rest is laid. */
 
 /** An inverter as it is asked: a new one, or one of the design, which keeps its name. */
 export interface AskedBox {

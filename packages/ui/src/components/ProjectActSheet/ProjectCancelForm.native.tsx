@@ -11,7 +11,7 @@ import { ProjectSheetSend } from './ProjectSheetSend.native';
 import { useTypedDraft } from './use-typed-draft';
 
 /**
- * Cancel on the phone (`M08-51`): why, from the closed reasons, and a note — needed only for
+ * Cancel on the phone: why, from the closed reasons, and a note — needed only for
  * *Something else*. The send is the danger one; *Keep it* is the way out.
  */
 export function CancelForm({ form, words, ...frame }: ProjectFormOf<'cancel'>) {

@@ -1,5 +1,5 @@
 /**
- * The lead's timeline as `ActivityStream` draws it (`M02-35`, `packages/ui`'s `LeadTimelineWords`):
+ * The lead's timeline as `ActivityStream` draws it (`packages/ui`'s `LeadTimelineWords`):
  * each entry with its actor and its words from `lead-timeline.ts`, the CRM's kinds by name, and the
  * stream's own words for its count, its days and each state of its read.
  */
@@ -23,7 +23,7 @@ export interface LeadTimelineStreamEntry {
   readonly id: string;
   /** The wire's kind for a known entry; `system` for one a newer server learned. */
   readonly kind: string;
-  /** The server's apply moment: the stream is ordered by it, never by a device clock (`F4-19`). */
+  /** The server's apply moment: the stream is ordered by it, never by a device clock. */
   readonly at: string;
   readonly actorClass: ActivityActor;
   readonly actor?: string;

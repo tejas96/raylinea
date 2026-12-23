@@ -1,9 +1,9 @@
 import type { ProposalSection } from '../commerce/proposal-template-defaults';
 
 /**
- * The eleven steps (`M06-07`…`M06-17`), in their reading order, by stable keys: a step's number is
+ * The eleven steps, in their reading order, by stable keys: a step's number is
  * its place in this list, never stored. Step order is a default reading order, not a wall — any
- * step is reachable in any state (`M06-22`).
+ * step is reachable in any state.
  */
 export const PROPOSAL_STEPS = [
   'company',
@@ -26,7 +26,7 @@ export function stepNumberOf(step: ProposalStep): number {
 }
 
 /**
- * Quick mode shows only these four (`M06-18`) — product law, never stored: steps 4 and 5 are
+ * Quick mode shows only these four — product law, never stored: steps 4 and 5 are
  * filled for the person and 6, 7, 9 and 11 carry the company's defaults.
  */
 export const QUICK_STEPS: readonly ProposalStep[] = ['company', 'system', 'components', 'client'];
@@ -37,14 +37,14 @@ export function presentedSteps(quickMode: boolean): readonly ProposalStep[] {
 }
 
 /**
- * How a step stands on the rail (`T-M06-002`): done, filled from the company's defaults, or still
+ * How a step stands on the rail: done, filled from the company's defaults, or still
  * to do — each a mark and a word, never a colour alone, and none of them blocks navigation.
  */
 export const STEP_STANDINGS = ['done', 'default', 'to_do'] as const;
 export type StepStanding = (typeof STEP_STANDINGS)[number];
 
 /**
- * The document's nine pages in print order (`T-M06-017`). A page number is its place among the
+ * The document's nine pages in print order. A page number is its place among the
  * pages that print, counted again when one is left out.
  */
 export const PROPOSAL_PAGES = [
@@ -60,11 +60,11 @@ export const PROPOSAL_PAGES = [
 ] as const;
 export type ProposalPage = (typeof PROPOSAL_PAGES)[number];
 
-/** The cover, the price page and the terms always print (`T-M06-017`, `T-M01-030`). */
+/** The cover, the price page and the terms always print. */
 export const PAGES_ALWAYS_PRINTED: readonly ProposalPage[] = ['cover', 'price', 'terms'];
 
 /**
- * The company's section setting each other page follows (`M01-51`): the one stored choice, read by
+ * The company's section setting each other page follows: the one stored choice, read by
  * page — never a second "pages off" list beside it. The price page holds the system price and the
  * payment plan, so those two sections always print with it.
  */
@@ -90,7 +90,7 @@ export function isPageOptional(page: ProposalPage): boolean {
 }
 
 /**
- * The pages a document prints, in order (`T-M06-017`): the three that always print, and each other
+ * The pages a document prints, in order: the three that always print, and each other
  * page whose section the company includes. A page left out is left out of the document and the
  * customer link alike; its builder step stays.
  */
@@ -103,7 +103,7 @@ export function pagesPrinted(
   });
 }
 
-/** The page the desktop stage shows beside a step (`T-M06-002`): the page that step feeds. */
+/** The page the desktop stage shows beside a step: the page that step feeds. */
 export const STEP_PAGE: Readonly<Record<ProposalStep, ProposalPage>> = {
   company: 'cover',
   achievements: 'about',

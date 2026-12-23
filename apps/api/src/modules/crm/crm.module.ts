@@ -60,7 +60,7 @@ import { CrmVisitsRepository } from './crm.visits.repository';
 import { CrmVisitsService } from './crm.visits.service';
 
 /**
- * The CRM (`M02`, build-order block 3): leads and their customers, capture with the dedupe sheet,
+ * The CRM: leads and their customers, capture with the dedupe sheet,
  * edits, the timeline, contacts, the lead's files and the lead import, whose steps run here beside
  * the tables they write. It reads the tenant's market pack and quiet hours through the settings
  * module, a stored spreadsheet through the file module, and raises its notices through the

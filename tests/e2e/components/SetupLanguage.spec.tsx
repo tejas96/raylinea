@@ -6,7 +6,7 @@ import { MIN_TOUCH_TARGET } from '../support/touch-target';
 import { LanguageStepAsHeld } from './SetupLanguage.story';
 
 /**
- * The language step at the board's two widths (`SCR-M01-03`), and between them: the languages are
+ * The language step at the board's two widths, and between them: the languages are
  * one column under the question at every width, with the way on held on screen on a phone; from the
  * door's breakpoint the ways on stand at their own width. A failed save is an alert with two ways
  * on; a device outside the set is a status, with its pill on English.

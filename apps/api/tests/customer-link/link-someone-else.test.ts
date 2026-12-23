@@ -21,7 +21,7 @@ import {
 } from './support';
 
 /*
- * A link named for someone the customer record does not hold (`F5-26`: "where the contact is
+ * A link named for someone the customer record does not hold ("where the contact is
  * known") is its own link, never the customer's: a later share must not hand out its address —
  * with the customer's own revoked, it mints them a new one.
  */
@@ -47,7 +47,7 @@ describe.skipIf(skip)('A link for someone else, over HTTP against a migrated dat
     await world.close();
   });
 
-  it('mints its own link, and a later share never reuses it as the customer’s (F5-20, F5-26)', async () => {
+  it('mints its own link, and a later share never reuses it as the customer’s', async () => {
     const leadId = await aLead(owner());
     const shared = await aShared(owner(), leadId);
     const own = await customersLink(owner(), leadId);
@@ -79,7 +79,7 @@ describe.skipIf(skip)('A link for someone else, over HTTP against a migrated dat
     expect((await pageOf(world, tokenOf(address ?? ''))).body.kind).toBe('proposal');
   });
 
-  it('another link on the deal never shows the words the customer wrote on theirs (F5-30)', async () => {
+  it('another link on the deal never shows the words the customer wrote on theirs', async () => {
     const leadId = await aLead(owner());
     await aShared(owner(), leadId);
     const own = await customersLink(owner(), leadId);

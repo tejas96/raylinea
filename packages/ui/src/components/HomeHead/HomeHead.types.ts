@@ -13,8 +13,8 @@ export interface HomeHeadEntry {
 }
 
 /**
- * The home's head (`SCR-SHELL-01`, redesign direction A): today's date, the greeting for the hour
- * in the display face, the home's title as the switcher (`M13-10`) with the line saying whose home
+ * The home's head (redesign direction A): today's date, the greeting for the hour
+ * in the display face, the home's title as the switcher with the line saying whose home
  * this is, and the role's verb as THE action — prominent at both widths, never a small button.
  * The page's one heading still names the home; the greeting is its welcome, not its name.
  */
@@ -33,11 +33,11 @@ export interface HomeHeadProps {
   switchLabel: TranslatedText;
   /** Every held preset's home, in ladder order. One entry still opens the switcher. */
   entries: HomeHeadEntry[];
-  /** Whose home this is (`M13-10`): "Sales Executive home · you also hold Survey Engineer". */
+  /** Whose home this is: "Sales Executive home · you also hold Survey Engineer". */
   presetLine: TranslatedText;
   /** The switcher's width: the phone spans its column, the desktop's is the drawing's 284. */
   switcherWidth: number;
-  /** What the switcher's coach mark points at (`M01-16`): a ref the head binds to the title. */
+  /** What the switcher's coach mark points at: a ref the head binds to the title. */
   titleAnchor?: CoachMarkAnchor;
   /** The role's verb (*Add lead*), a `prominent` button: beside the titles on a wide screen, under them on a phone. */
   action?: ReactNode;

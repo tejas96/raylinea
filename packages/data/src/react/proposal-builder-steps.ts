@@ -98,7 +98,7 @@ function financialsStepOf(ctx: StepContext): FinancialsStepModel {
   return {
     step: 'financials',
     monthlyBill: typedOf(ctx.deal.monthlyBill),
-    /* The lead's own bill, carried from the lead and saved back on it (`T-M06-005`, `M02-05`). */
+    /* The lead's own bill, carried from the lead and saved back on it. */
     onMonthlyBill: (bill) =>
       editDeal(
         ctx,
@@ -123,7 +123,7 @@ function financialsStepOf(ctx: StepContext): FinancialsStepModel {
         tariffRisePercent: percentWire(percent),
       })),
     horizonYears: financials.horizonYears,
-    /* `T-M06-007`: a horizon that is zero, negative or not a number is refused where it is typed. */
+    /* A horizon that is zero, negative or not a number is refused where it is typed. */
     onHorizon: (years) => {
       if (!Number.isInteger(years) || years <= 0) return;
       edit('financials.horizon', (stored) => ({ ...stored, horizonYears: years }));
@@ -163,7 +163,7 @@ function paymentStepOf(ctx: StepContext): PaymentStepModel {
   const plans = ctx.detail.paymentPlans;
   const edit = (change: (stored: Wire['payment']) => Wire['payment']) =>
     editStep(ctx, 'payment.rows', 'payment', change);
-  /* A row changed by hand no longer follows a plan: the rows are this proposal's alone (`M06-13`). */
+  /* A row changed by hand no longer follows a plan: the rows are this proposal's alone. */
   const own = (tranches: Wire['payment']['tranches']) => ({ templateId: null, tranches });
   const removable = payment.tranches.length > 1;
   return {

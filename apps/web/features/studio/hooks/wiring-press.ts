@@ -54,7 +54,7 @@ interface Drag {
 }
 
 /**
- * A finger or a mouse on the house in the Wiring step (`T-M05-006`, boards `A3`, `A5`, `A6`): it paints
+ * A finger or a mouse on the house in the Wiring step: it paints
  * panels onto the open string, pulls a cable's white dot, or carries what is in hand, and the camera
  * holds still as long. One release is one Undo step. A finger that paints sees the panel under it in the
  * loupe. Each part returns `true` when the press was the wiring's.

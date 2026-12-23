@@ -29,7 +29,7 @@ import type { LeadReader } from './internal/reader';
 import { sitePinOf } from './internal/site-pin';
 
 /*
- * One lead as Lead Detail shows it (`M02-32`), read on the caller's transaction so a write and the
+ * One lead as Lead Detail shows it, read on the caller's transaction so a write and the
  * answer it returns see the same rows.
  */
 
@@ -176,7 +176,7 @@ export async function loadLeadDetail(
 
 type LastClose = LeadDetail['lifecycle']['lastClose'];
 
-/** The latest close, kept through a reopen (`M02-56`); the columns are whole or absent together. */
+/** The latest close, kept through a reopen; the columns are whole or absent together. */
 function lastCloseOf(row: {
   closedAs: LeadLifecycleState | null;
   disqualifyReason: NonNullable<LastClose>['disqualifyReason'];
@@ -197,7 +197,7 @@ function lastCloseOf(row: {
   };
 }
 
-/** When the lead last entered `qualified` — the moment Mark qualified was pressed (`M02-45`). */
+/** When the lead last entered `qualified` — the moment Mark qualified was pressed. */
 async function qualifiedAtOf(tx: DbTransaction, tenantId: string, leadId: string) {
   const [moved] = await tx
     .select({ at: max(leadStageTransition.movedAt) })
@@ -212,7 +212,7 @@ async function qualifiedAtOf(tx: DbTransaction, tenantId: string, leadId: string
   return moved?.at?.toISOString() ?? null;
 }
 
-/** The referrer: a customer's record, else the name typed for someone who is not one (`M02-16`). */
+/** The referrer: a customer's record, else the name typed for someone who is not one. */
 async function cameFromOf(
   tx: DbTransaction,
   tenantId: string,

@@ -1,9 +1,9 @@
 /**
  * The catalog's closed sets. Contracts derives its `z.enum`s from these and the database mirrors
- * them as pgEnums (`T-M01-027`), so a member added here is added to both in the same change.
+ * them as pgEnums, so a member added here is added to both in the same change.
  */
 
-/** What a catalog item is. Micro-inverters and optimisers are ordinary members (`M01-45`). */
+/** What a catalog item is. Micro-inverters and optimisers are ordinary members. */
 export const COMPONENT_KINDS = [
   'panel',
   'inverter',
@@ -14,7 +14,7 @@ export const COMPONENT_KINDS = [
 export type ComponentKind = (typeof COMPONENT_KINDS)[number];
 
 /**
- * Where an item's SPECS came from (`M01-35`) — never a statement about a price, since a platform
+ * Where an item's SPECS came from — never a statement about a price, since a platform
  * item carries none. `tenant_provided` is every own SKU's, always.
  */
 export const CATALOG_PROVENANCE_LABELS = [
@@ -29,7 +29,7 @@ export const CATALOG_AVAILABILITY = ['available', 'out_of_stock', 'discontinued'
 export type CatalogAvailability = (typeof CATALOG_AVAILABILITY)[number];
 
 /**
- * Which tier supplied a resolved value (MS4-07's second axis): the tenant's override on a platform
+ * Which tier supplied a resolved value: the tenant's override on a platform
  * item, the tenant's own SKU, the platform item, or the market pack a value falls through to.
  */
 export const CATALOG_SOURCES = ['override', 'own_item', 'platform_item', 'pack'] as const;
@@ -46,7 +46,7 @@ export const PANEL_TECHNOLOGIES = [
   'bifacial',
   'poly',
   'hjt',
-  /** The proposal's edit sheet lists these two as well (`M06-29`): one vocabulary, never a second list. */
+  /** The proposal's edit sheet lists these two as well: one vocabulary, never a second list. */
   'mono',
   'thin_film',
 ] as const;

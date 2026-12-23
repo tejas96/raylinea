@@ -7,7 +7,7 @@ import {
 } from './pack';
 import { badgedSchemes } from './schemes';
 
-/** `pack.certification-schemes` as a row stores it, validated whole (`T-FCORE-017`). */
+/** `pack.certification-schemes` as a row stores it, validated whole. */
 export const CERTIFICATION_SCHEMES_PACK_SCHEMA: z.ZodType<
   CertificationSchemesPack,
   z.ZodTypeDef,

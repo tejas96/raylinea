@@ -19,7 +19,7 @@ import {
 } from './weather-source';
 
 /*
- * The facts of a site's weather, put together from what is kept (`T-M05-005`): every distance from
+ * The facts of a site's weather, put together from what is kept: every distance from
  * the EXACT pin, though the outside answers were asked and kept for the rounded place. A fact not
  * known names the source that would hold it; a station fact whose sources answered and found no
  * station near, read or not, says so (`none`), which is a known answer, not an unknown one.

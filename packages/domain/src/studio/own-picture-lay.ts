@@ -1,7 +1,7 @@
 import { gridAt, type LatLon, type MapSystem, projected } from './map-systems';
 
 /**
- * Where a picture of the company's own first lies (`T-M05-002d`), worked out from what the file
+ * Where a picture of the company's own first lies, worked out from what the file
  * says: a drone map in its true place round the pin, a photo at an assumed size on the pin, and the
  * pieces each is kept in. Every box is in true metres east and north of the picture's origin, so a
  * laid picture's `metresPerUnit` is 1 for a drone map; a photo's boxes are in its pixels.

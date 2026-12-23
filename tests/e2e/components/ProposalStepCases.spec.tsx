@@ -16,8 +16,8 @@ import { DEFAULT_FAILED, MARK } from '../support/proposal-step-cases';
 import { StepCaseStory } from './ProposalStepCases.story';
 
 /**
- * Builder steps in the cases their view models reach (`T-M06-008`, `T-M06-011`, `T-M06-013`,
- * `T-M06-022`, `M06-15`): a blocking row marks its field once Generate jumps there; terms past
+ * Builder steps in the cases their view models reach:
+ * a blocking row marks its field once Generate jumps there; terms past
  * their pages are refused where they are typed; *Save as company default* says what it came to, and
  * is not offered without the right; the bank switch off says the account is kept but not printed;
  * and a row act that takes itself away hands focus to the step's title.
@@ -152,7 +152,7 @@ test('the proposal number is shown as the server gives it, never as a field', as
 });
 
 /*
- * `T-M06-006`: step 4's figures fill themselves and say so — the yearly figure labelled
+ * Step 4's figures fill themselves and say so — the yearly figure labelled
  * `estimated` over its twelve bars — and ↺ puts the filled months back after a month is typed over.
  */
 test('step 4’s filled figures are labelled estimated, chart their months, and ↺ restores them', async ({
@@ -187,7 +187,7 @@ test('step 4’s filled figures are labelled estimated, chart their months, and 
 });
 
 /*
- * `T-M06-010`: an empty draft's step 8 counts none of the five kinds picked; each empty kind says
+ * An empty draft's step 8 counts none of the five kinds picked; each empty kind says
  * so and opens its picker.
  */
 test('an empty draft’s step 8 counts 0 of 5 kinds', async ({ mount, page }) => {

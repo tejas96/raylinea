@@ -10,7 +10,7 @@ import type { CameraPose, ScreenProjector } from '@raylinea/domain';
 import type { RefObject } from 'react';
 
 /**
- * A tap on the Structure step's steel (`T-M05-005`): the handle the scene feeds the size marks each
+ * A tap on the Structure step's steel: the handle the scene feeds the size marks each
  * frame and each tap on the map that no mark took, and what such a tap does to the steel.
  */
 

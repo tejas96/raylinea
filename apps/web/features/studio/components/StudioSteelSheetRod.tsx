@@ -85,7 +85,7 @@ function RodPill({
 }
 
 /**
- * A lightning rod (`T-M05-005`, `E24`): the Panels step's own rod, on its own foot beside
+ * A lightning rod: the Panels step's own rod, on its own foot beside
  * the row, never on the frame, with its own pit. It opens as the picked part does, in the bar's place —
  * which rod of the design it is, how far it stands from the row, *Height*, *Move it*, *Delete* — and
  * *Height* or *Move it* opens its own sheet, with the way back to the pill. The row's two earth points

@@ -3,7 +3,7 @@ import type { TenantCounterKind } from '@raylinea/domain';
 import { and, eq, sql } from 'drizzle-orm';
 
 /*
- * A company's own number series (`M08-03`, `M11-41`, `M06-44`): projects, receipts and proposals are numbered by the
+ * A company's own number series: projects, receipts and proposals are numbered by the
  * server from the company's counter, inside the transaction that makes the record, so two at once
  * take turns and never collide.
  */

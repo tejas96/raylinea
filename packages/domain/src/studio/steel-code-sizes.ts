@@ -4,8 +4,8 @@ import type { SteelFrame, SteelSize, StudioSteel } from './steel';
 import { heightBandOf, LEG_FRAMES, steelSizeOf } from './steel-ready';
 
 /**
- * How a frame's sections stand against the market's own for the height its rows stand at
- * (`T-M05-005`), MNRE's table in India: its own sizes or larger of the same shape (`meets`); smaller —
+ * How a frame's sections stand against the market's own for the height its rows stand at,
+ * MNRE's table in India: its own sizes or larger of the same shape (`meets`); smaller —
  * a section of the same shape smaller in any side, or of another shape shallower and lighter a metre
  * (`under`); or of another shape the table cannot be read against (`other`). *Lightest* goes only to a
  * frame that meets them, and a frame under them says so on its tile. It judges sizes, never strength.

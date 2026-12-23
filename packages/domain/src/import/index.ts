@@ -1,5 +1,5 @@
 /**
- * The spreadsheet import every module shares (`M01-41`, `M02-18`): the sheet a read step counts, the
+ * The spreadsheet import every module shares: the sheet a read step counts, the
  * header guess, the confirmed mapping and the rows it reads. Each import supplies its own fields,
  * their header words and the fields it requires; the catalog and the lead import draw this one.
  */

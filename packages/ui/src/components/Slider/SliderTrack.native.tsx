@@ -60,7 +60,7 @@ export function SliderTrack({
   value,
 }: SliderTrackProps) {
   const [width, setWidth] = useState(0);
-  /* The rail is the control fill; the knob, the opposite of the rail, is the ground (`F7-15`). */
+  /* The rail is the control fill; the knob, the opposite of the rail, is the ground. */
   const { ground, controlFill } = useGround();
 
   const touch = (event: GestureResponderEvent) => {

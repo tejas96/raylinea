@@ -7,7 +7,7 @@ import { expectTouchFloor } from '../support/touch-target';
 import { MessageAsDrawn } from './ProposalAfterSheets.story';
 
 /**
- * A composed message, ready for a person to send (`M06-53`, `F5-48`, `F5-68`): the words as a
+ * A composed message, ready for a person to send: the words as a
  * bubble with the link, *Share on WhatsApp* as the main act, a copy and the PDF, and the line that
  * the person picks the chat. The first send with no tax number says so and still sends.
  */

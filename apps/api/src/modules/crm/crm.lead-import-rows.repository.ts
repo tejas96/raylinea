@@ -167,7 +167,7 @@ export class CrmLeadImportRowsRepository {
 
   /**
    * A page of the preview or the report by sheet row, narrowed to one verdict or one result, and the
-   * sheet's facts of the customers its duplicates met, as this reader may see them (`M02-20`) — read
+   * sheet's facts of the customers its duplicates met, as this reader may see them — read
    * once for the page, never per row.
    */
   async page(

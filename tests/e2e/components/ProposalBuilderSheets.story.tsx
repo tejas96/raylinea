@@ -78,7 +78,7 @@ function cover(t: Translator['t'], width: number, number?: string) {
 const isCheck = (sheet: StorySheet): sheet is CheckSheet => sheet?.startsWith('check') === true;
 
 /** The builder's sheets over the sample deal: the story names which is open. */
-/** The stages a business deal's part may fall due on: the claim stage is not among them (`T-M06-009`). */
+/** The stages a business deal's part may fall due on: the claim stage is not among them. */
 const PART_STAGES = [
   { value: 'won', label: 'On signing' as never },
   { value: 'installation', label: 'On installation' as never },

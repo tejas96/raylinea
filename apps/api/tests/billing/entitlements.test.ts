@@ -39,7 +39,7 @@ import {
 } from './support';
 
 /**
- * Entitlements against a migrated database (`M12-16`): a company's limits are written by the act
+ * Entitlements against a migrated database: a company's limits are written by the act
  * that changes them, in that act's transaction, and every read after it sees them.
  */
 
@@ -65,7 +65,7 @@ function asRead(limits: readonly Entitlement[]) {
   return new Map(limits.map((one) => [one.key, one]));
 }
 
-describe.skipIf(skip)('entitlements are recomputed in the act that changes them (M12-16)', () => {
+describe.skipIf(skip)('entitlements are recomputed in the act that changes them', () => {
   let pools: ReturnType<typeof openPools>;
   let entitlements: EntitlementService;
   let charges: ChargeService;

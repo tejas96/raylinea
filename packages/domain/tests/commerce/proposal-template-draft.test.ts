@@ -136,7 +136,7 @@ describe('the sections', () => {
   });
 });
 
-/** Numbered clauses: 36 print on the terms' three pages, 37 run onto a fourth (`M06-15`). */
+/** Numbered clauses: 36 print on the terms' three pages, 37 run onto a fourth. */
 const clauses = (count: number) =>
   richTextParagraphs(
     Array.from(

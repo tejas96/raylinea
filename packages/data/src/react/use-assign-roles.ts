@@ -25,7 +25,7 @@ import { useRepositories } from './context';
 import { useSession } from './use-session';
 import type { Team } from './use-team';
 
-/** Assign Roles as both screens hold it (`SCR-M01-13`, Law 11): who is open, the ticks, the save. */
+/** Assign Roles as both screens hold it: who is open, the ticks, the save. */
 export interface AssignRolesEditor {
   readonly open: boolean;
   /**
@@ -56,7 +56,7 @@ export interface AssignRolesEditor {
   close(): void;
   /**
    * Closes the editor and keeps who it was open for and the ticks, so the screen can leave for the
-   * Roles reference (`SCR-M01-14`) — a page of its own — and come back to them. Nothing to keep
+   * Roles reference — a page of its own — and come back to them. Nothing to keep
    * while it is closed.
    */
   stepAside(): void;
@@ -86,7 +86,7 @@ export interface RolesRemoval {
 /** A save as it leaves: the sheet it is sent from, what a removal names, and the ticks. */
 type SaveOut = { from: number; removal: RolesRemoval; ticks: readonly RolePreset[] };
 
-/** What a write came back with: the server's answer, or why none came (`F8-36`). */
+/** What a write came back with: the server's answer, or why none came. */
 interface Sent {
   readonly answer: TeamActAnswer;
   readonly failure: TransportFailure | null;
@@ -94,7 +94,7 @@ interface Sent {
 
 /**
  * One person's presets at a time, from the row they were opened on. A save sends the whole set
- * once per tap; the server decides it (`T-FPLAT-003`) and `assignRolesOutcome` says what its answer
+ * once per tap; the server decides it and `assignRolesOutcome` says what its answer
  * means. Every answer lands only on the sheet it was sent from.
  */
 export function useAssignRoles(team: Team, notes: RolesRemovalNotes): AssignRolesEditor {

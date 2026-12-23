@@ -8,7 +8,7 @@ interface IssueLike {
 }
 
 /**
- * Route zod's DEFAULT messages through a translator (foundation-dx spec §2.4) — called
+ * Route zod's DEFAULT messages through a translator — called
  * once at app start with @raylinea/i18n's formsValidationMessage. Schema-authored
  * messages bypass the map entirely (zod consults it only when no message was given), and
  * a translator returning undefined keeps zod's own default.

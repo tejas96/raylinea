@@ -19,7 +19,7 @@ import { useRead } from './read';
 import { useTenantId } from './use-tenant-id';
 
 /**
- * The makers a company typed from their sheets (`T-M05-005`): the cable frames and in-roof kits among
+ * The makers a company typed from their sheets: the cable frames and in-roof kits among
  * its own frames, which the Structure step alone offers; the app never sizes one itself. *Add a maker*
  * keeps a new table as the company's frame, for every design to take.
  */

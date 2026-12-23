@@ -7,7 +7,7 @@ import { down, withATank } from './objects-tank';
 import { stored } from './studio-document-origin';
 
 /**
- * A picked thing turned and resized (`T-M05-003`; owner 2026-12-05): its turn and its size handles,
+ * A picked thing turned and resized (owner 2026-12-05): its turn and its size handles,
  * each held and shown at once, kept as one save and one Undo step.
  */
 describe('turning a thing', () => {

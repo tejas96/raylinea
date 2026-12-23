@@ -41,7 +41,7 @@ export class ProposalsVersionsRepository {
   /**
    * Tells the proposal's owner — its lead's owner while an active member, else the company's
    * owners, as the `system` type's registration routes it — that the version's PDF could not be
-   * made (`F5-39`), as the in-app notice the proposal opens; once while that notice is unread, so a
+   * made, as the in-app notice the proposal opens; once while that notice is unread, so a
    * person who keeps asking does not tell them again and again. Nothing when the version is gone.
    */
   async tellPdfFailed(tenantId: string, versionId: string, notice: PdfFailedNotice): Promise<void> {

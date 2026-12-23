@@ -150,7 +150,7 @@ export function DataTable<Row = Record<string, unknown>>(props: WebDataTableProp
         </div>
       )}
 
-      {/* M01-41's summary line. The words are the caller's: only they know what the rows are. */}
+      {/* The summary line. The words are the caller's: only they know what the rows are. */}
       {summary === undefined ? null : (
         <div className="hg-dt-summary" data-stacked={stackedAttr}>
           {summary}

@@ -5,7 +5,7 @@ import { roofSceneOf } from '../../src/studio/roof-scene-build';
 import { box, designOf, FACTS, kindOf, roofOf } from './roof-meet-support';
 
 /**
- * Two sloped roofs that meet (`T-M05-002`, part e, E083): a lower one run into a higher one is cut
+ * Two sloped roofs that meet: a lower one run into a higher one is cut
  * into its faces, and over the ground both cover the higher surface is the roof.
  */
 const sheet = {

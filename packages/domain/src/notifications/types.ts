@@ -1,8 +1,8 @@
 /**
- * What the product can tell someone (`F6-05`). This vocabulary is COMPLETE from day one and
- * forward-compatible — the row says so in its own words — which is the one place Law 9's
+ * What the product can tell someone. This vocabulary is COMPLETE from day one and
+ * forward-compatible, which is the one place Law 9's
  * grow-with-the-slice is overridden, and deliberately: the registry beside it is what stops the
- * first module that needs a notification from inventing a private one (`F6-01`).
+ * first module that needs a notification from inventing a private one.
  *
  * A readonly tuple, so contracts derives its `z.enum` and the migration mirrors the pgEnum from
  * this one list. A V2 module extends it by REGISTRATION — a value here and a row in the
@@ -26,11 +26,11 @@ export const NOTIFICATION_TYPES = [
   'reinvite_requested',
   'dunning_notice',
   'trial_nudge',
-  /** A project moved by proof or by someone else — told to its project manager (`M08`, ruling 2026-11-10). */
+  /** A project moved by proof or by someone else — told to its project manager (ruling 2026-11-10). */
   'project_moved',
-  /** The owner's month in four figures, on the first morning of the next (`M13-21`). */
+  /** The owner's month in four figures, on the first morning of the next. */
   'monthly_summary',
-  /** What the customer did on their link (`F5` §4, `F6`'s event matrix): raised to the deal's people. */
+  /** What the customer did on their link: raised to the deal's people. */
   'proposal_accepted',
   'proposal_declined',
   'negotiation_requested',
@@ -46,8 +46,8 @@ export function isKnownType(type: string): type is NotificationType {
 }
 
 /**
- * Where a notification can be delivered, and nowhere else (`F6-11`). The in-app record is the
- * truth and is always written; push is best-effort on top of it (`F6-06`). The one sanctioned
+ * Where a notification can be delivered, and nowhere else. The in-app record is the
+ * truth and is always written; push is best-effort on top of it. The one sanctioned
  * exception — the billing family riding the market pack's channels — belongs to the slice that
  * raises those types and is not authored here.
  */
@@ -55,17 +55,17 @@ export const NOTIFICATION_CHANNELS = ['in_app', 'push'] as const;
 export type NotificationChannel = (typeof NOTIFICATION_CHANNELS)[number];
 
 /**
- * How soon, fixed per TYPE and never improvised per event (`F6-13`): `immediate` is pushed at
+ * How soon, fixed per TYPE and never improvised per event: `immediate` is pushed at
  * once in the working day and never grouped; `standard` is everything else. Quiet hours hold
- * either kind's push (`F6-14`). Whether a type groups is read from this
+ * either kind's push. Whether a type groups is read from this
  * and from nothing else, which is why the registry carries no grouping class of its own.
  */
 export const NOTIFICATION_URGENCIES = ['immediate', 'standard'] as const;
 export type NotificationUrgency = (typeof NOTIFICATION_URGENCIES)[number];
 
 /**
- * Who a type is addressed to, in KIND (`F6-05`). Turning one of these plus a record into actual
- * people is `F6-16`'s scope resolution, which is a different row and a different slice — this
+ * Who a type is addressed to, in KIND. Turning one of these plus a record into actual
+ * people is scope resolution, which is done elsewhere — this
  * says only which relationship to the subject the recipient stands in.
  */
 export const NOTIFICATION_RECIPIENT_RULES = [
@@ -81,10 +81,10 @@ export const NOTIFICATION_RECIPIENT_RULES = [
 export type NotificationRecipientRule = (typeof NOTIFICATION_RECIPIENT_RULES)[number];
 
 /**
- * The five groups a person may mute push for (`F6-15`) and the notification centre filters by
- * (`F6-17`). `F6` never enumerates them; the raising module is the only grouping it offers, so
+ * The five groups a person may mute push for and the notification centre filters by.
+ * The raising module is the only grouping there is, so
  * these ARE that grouping, named for the work rather than for a module id. One taxonomy, not
- * two: `F6-12`'s grouping is not a vocabulary at all — records group by type and subject within
+ * two: grouping within the list is not a vocabulary at all — records group by type and subject within
  * a day, and whether a type groups is its urgency.
  *
  * A type does not carry its group. The group is derived from what RAISES the type
@@ -100,15 +100,15 @@ export const NOTIFICATION_TYPE_GROUPS = [
 export type NotificationTypeGroup = (typeof NOTIFICATION_TYPE_GROUPS)[number];
 
 /**
- * Which read state the centre lists (`F6-17`): everything, or only what is still unread. Read
- * state moves one way (`F6-07`), so there is no "read only" view to offer — a read item is
+ * Which read state the centre lists: everything, or only what is still unread. Read
+ * state moves one way, so there is no "read only" view to offer — a read item is
  * simply one the reader has already seen.
  */
 export const NOTIFICATION_READ_FILTERS = ['all', 'unread'] as const;
 export type NotificationReadFilter = (typeof NOTIFICATION_READ_FILTERS)[number];
 
 /**
- * The platforms a push can be addressed to (`F6-13`). Closed: a handset runs one of these, and
+ * The platforms a push can be addressed to. Closed: a handset runs one of these, and
  * the transport needs to know which to shape its payload. Mirrored as a pgEnum (invariant
  * `enum-parity`).
  */
@@ -117,7 +117,7 @@ export type PushPlatform = (typeof PUSH_PLATFORMS)[number];
 
 /**
  * What raises a notification — named for the work it does, never for a document id. A type
- * belongs to exactly one of these, and that is the only grouping `F6` itself offers.
+ * belongs to exactly one of these, and that is the only grouping a type has.
  */
 export const NOTIFICATION_SOURCES = [
   'crm',
@@ -125,16 +125,16 @@ export const NOTIFICATION_SOURCES = [
   'design',
   'proposals',
   'sales_execution',
-  /** The customer's own acts on their link (`F5`). */
+  /** The customer's own acts on their link. */
   'customer_link',
-  /** The delivery after Won (`M08`). */
+  /** The delivery after Won. */
   'projects',
   'payments',
   /** The company's own team — who joins it. Never the platform: product news is apart (`F6.4`). */
   'team',
-  /** The company's own subscription with the platform — what it owes and how its trial runs (`M12`). */
+  /** The company's own subscription with the platform — what it owes and how its trial runs. */
   'billing',
-  /** The owner's own read of the company — dashboards and their monthly summary (`M13`). */
+  /** The owner's own read of the company — dashboards and their monthly summary. */
   'reporting',
   'platform',
 ] as const;

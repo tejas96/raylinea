@@ -2,11 +2,10 @@ import type { TranslatedText } from '@raylinea/contracts';
 /**
  * What one bar stands for while a list's record loads: `row` a closed section's header, `panel` a
  * section that will open with its fields, `control` a switch or one control row (40px —
- * `SCR-M01-18`'s editor switch), `line` one line of a list of phrases — a mark and the
- * phrase beside it (`SCR-M01-10`, `m-loading`), `option` one option card — its mark, its title and
- * its description (`SCR-M01-13`, `m-loading`; two description lines in a narrow room, one in a
- * wide one), `count` one count in a tile, a caption-high box holding a short pill (`SCR-M01-14`,
- * `m-loading`), `text` one line of a paragraph — a card's or a block's body while its read is out
+ * the editor switch), `line` one line of a list of phrases — a mark and the
+ * phrase beside it, `option` one option card — its mark, its title and
+ * its description (two description lines in a narrow room, one in a
+ * wide one), `count` one count in a tile, a caption-high box holding a short pill, `text` one line of a paragraph — a card's or a block's body while its read is out
  * (`StateBody`), the lengths a paragraph's in turn. A size is a name, never a number from the caller, so two screens cannot draw the same
  * wait at two heights.
  */

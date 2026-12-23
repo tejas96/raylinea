@@ -2,7 +2,7 @@ import { ProjectDetailScreen } from '../../../../features/project-detail';
 import { EARLY_PROOF_ASK } from '../../../../features/shell';
 
 /**
- * Route entry for /projects/<id> — routing only; the shell is this group's layout (`SCR-M08-02`).
+ * Route entry for /projects/<id> — routing only; the shell is this group's layout.
  * `?ask=early-proof` opens it asking about its early proof (the board's *To do*).
  */
 export default async function ProjectPage({

@@ -38,7 +38,7 @@ import { type RowsSource, scopeOf, scopesOn } from './steel-rows-of';
 import type { SteelBoltLine, SteelJointView } from './steel-rows-view';
 
 /**
- * What the sheet of a joint's bolts shows (`T-M05-005`): read off the steel the maker made at the part
+ * What the sheet of a joint's bolts shows: read off the steel the maker made at the part
  * picked — leg to rafter by each side of its cleat plate — and the lengths each bolt is offered in.
  */
 

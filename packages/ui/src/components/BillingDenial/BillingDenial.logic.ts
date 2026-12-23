@@ -25,7 +25,7 @@ const METER_OF_KEY: Record<string, string> = {
 };
 
 /**
- * The denial for one refusal (`M12-21`, `M12-31`): a billing state's lists are the matrix's
+ * The denial for one refusal: a billing state's lists are the matrix's
  * (`pauseNoticeOf`), a cap's are the cap's own (decision 9); the act is the strip's for that state.
  */
 export function billingDenialOf(

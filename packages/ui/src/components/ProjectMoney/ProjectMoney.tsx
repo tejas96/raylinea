@@ -15,7 +15,7 @@ import type { ProjectMoneyProps } from './ProjectMoney.types';
 import './ProjectMoney.css';
 
 /**
- * A project's payments on the web (`SCR-M11-02`, design A): the hero, the parts as a timeline, the
+ * A project's payments on the web (design A): the hero, the parts as a timeline, the
  * money received.
  */
 export function ProjectMoney(props: ProjectMoneyProps) {
@@ -44,7 +44,7 @@ export function ProjectMoney(props: ProjectMoneyProps) {
   );
 }
 
-/** Every part, its share, amount and state, in order — the schedule the terms made (`M11-52`). */
+/** Every part, its share, amount and state, in order — the schedule the terms made. */
 function MoneyParts(props: ProjectMoneyProps & { readonly payments: ProjectPayments }) {
   const { words } = props;
   const format = useFormat();

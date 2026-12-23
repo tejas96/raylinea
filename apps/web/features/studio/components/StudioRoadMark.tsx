@@ -45,7 +45,7 @@ export interface RoadMarkShown {
 }
 
 /**
- * The street photo's camera on the design (`T-M05-002`, part i; board frames 2, 5 and 6): a dot
+ * The street photo's camera on the design (part i; board frames 2, 5 and 6): a dot
  * where the photo stands and a cone the way it looks, as wide as the photo sees. A drag of the dot
  * walks to the provider's photo nearest the drop; a drag of the small grip turns the photo. The
  * cone follows the photo on every frame it turns, so it is placed in the page, never rendered again.

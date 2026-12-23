@@ -14,7 +14,7 @@ import { minus, plus } from './wiring-places';
 import type { CableWall } from './wiring-shapes';
 
 /**
- * What a cable lies on (`T-M05-006`): the tops of the roofs, the walls round them and the ground, as the
+ * What a cable lies on: the tops of the roofs, the walls round them and the ground, as the
  * 3D draws them. A cable never crosses the air, so every point of its way is a point of one of these.
  */
 

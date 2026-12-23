@@ -1,6 +1,6 @@
 import { ProjectDetailScreen } from '../../../../../features/project-detail';
 
-/** Route entry for /projects/<id>/documents — routing only (`SCR-M08-03`). */
+/** Route entry for /projects/<id>/documents — routing only. */
 export default async function ProjectDocumentsPage({
   params,
 }: {

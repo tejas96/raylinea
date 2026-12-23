@@ -23,7 +23,7 @@ import { type FrameRun, placeOf } from './steel-maker-run';
 import type { SteelBarKind } from './steel-parts';
 
 /**
- * The braces of a tilted frame (`T-M05-005`): a crossed pair between back legs in the first bay and
+ * The braces of a tilted frame: a crossed pair between back legs in the first bay and
  * every few bays after it, one on each of the legs' closed faces so they pass each other, and one
  * front to back at both ends of a run, once a leg's top stands over `braceFromM`, on the legs' backs
  * under their cleat plates. A walk-under frame has a short knee on both sides of each leg instead,

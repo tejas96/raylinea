@@ -70,7 +70,7 @@ function snapshot(fields: ProposalFieldSet = aFieldSet()): ProposalVersionSnapsh
 
 const V1 = snapshot();
 
-describe('versionDiff — only what moved, old value → new value (M06-42)', () => {
+describe('versionDiff — only what moved, old value → new value', () => {
   it('nothing changed: no change, every page as it was', () => {
     expect(versionDiff(V1, V1)).toEqual({ changes: [], pagesUnchanged: PROPOSAL_PAGES.length });
   });
@@ -220,7 +220,7 @@ describe('versionDiff — only what moved, old value → new value (M06-42)', ()
   });
 });
 
-describe('versionDiff — steps 1, 2, 10 and 11 are compared too (M06-42)', () => {
+describe('versionDiff — steps 1, 2, 10 and 11 are compared too', () => {
   const BANK = {
     bankName: 'State Bank of India',
     accountName: 'Suryodaya Solar',

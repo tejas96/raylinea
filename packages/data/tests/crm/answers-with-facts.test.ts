@@ -6,7 +6,7 @@ import { ApiError } from '../../src/errors/errors';
 import { listeningOrigin, refusal, send, writeBodyOf } from '../react/origin-wire';
 
 /**
- * The CRM writes a screen answers in place (`M02-07`, `M02-34`, `M02-67`): the refusal that carries
+ * The CRM writes a screen answers in place: the refusal that carries
  * the record a number belongs to, or the owner who won a race, comes back as an outcome with its
  * facts — driven through the real client against an origin answering in the contract's shapes.
  */

@@ -14,14 +14,14 @@ import { useRepositories } from './context';
 import { readOf } from './read';
 import { useSession } from './use-session';
 
-/** The person's push switches on Profile & preferences (`F6-15`), as both platforms render them. */
+/** The person's push switches on Profile & preferences, as both platforms render them. */
 export interface PushPreferences {
   /**
    * One switch per group shown, a tap still on its way already applied (brief decision 2); the
    * page draws its loading or error frame until the rows arrive.
    */
   readonly read: Read<readonly PushSwitch[]>;
-  /** The groups whose last write was refused: each shows *Not saved* on its own switch (D219). */
+  /** The groups whose last write was refused: each shows *Not saved* on its own switch. */
   readonly refused: readonly NotificationTypeGroup[];
   /** A switch was tapped: push for that group flips, applied as it is touched. */
   flip(group: NotificationTypeGroup): void;
@@ -29,7 +29,7 @@ export interface PushPreferences {
 
 /**
  * A group's writes go one after another, so two fast taps reach the server in the order they were
- * made and the last tap is the last write (AC-12). A tap flips from the last value tapped, held in
+ * made and the last tap is the last write. A tap flips from the last value tapped, held in
  * a ref, never from the switch's drawn value: a second tap can land before the screen redraws, and
  * would ask for the same value twice. Until a group's last write answers, the page shows what was
  * tapped; then it shows what the server holds, and a refusal marks the switch.

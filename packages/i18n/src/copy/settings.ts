@@ -10,19 +10,19 @@ import {
 import type { Translator } from '../runtime';
 
 /**
- * The settings list behind `More` (`SCR-SHELL-01`, *More: the settings list*): the page's title,
+ * The settings list behind `More` (*More: the settings list*): the page's title,
  * each group's name in the person's words, and each row's name — its screen's register name,
- * shortened. Authored once for both platforms (Law 11) in three languages (`F3-07`). A screen that
+ * shortened. Authored once for both platforms (Law 11) in three languages. A screen that
  * lands reuses its row's word as its own title, so the row and the page never disagree.
  */
 const SETTINGS = {
-  /** The page's title: the bar reads `More`, the page it opens reads this (`SCR-M01-05`'s `Back to settings`). */
+  /** The page's title: the bar reads `More`, the page it opens reads this. */
   title: /*i18n*/ { id: 'Settings' },
   /** The line under the settings list's large title. */
   summary: /*i18n*/ { id: 'You, your team and your company, in one place.' },
-  /** A settings screen's way back to the list, on the phone's bar (`SCR-M01-05`, `m-settings`). */
+  /** A settings screen's way back to the list, on the phone's bar (`m-settings`). */
   back: /*i18n*/ { id: 'Back to settings' },
-  /** The standing line under a settings page's title (`SCR-M01-18`, `SCR-M01-19`). */
+  /** The standing line under a settings page's title. */
   savedBy: /*i18n*/ { id: 'Saved and in force · {name}, {date}' },
   savedOn: /*i18n*/ { id: 'Saved and in force · {date}' },
   saved: /*i18n*/ { id: 'Saved and in force' },

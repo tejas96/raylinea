@@ -2,7 +2,7 @@
 import { useSyncExternalStore } from 'react';
 
 /**
- * The fall arrow's way while a finger turns its slider (`T-M05-005`, `E03`, `E32`): the page alone holds
+ * The fall arrow's way while a finger turns its slider: the page alone holds
  * it, 60 times a second, so the arrows on the floor turn with the slider; the design takes the way only
  * once the slider is let go.
  */

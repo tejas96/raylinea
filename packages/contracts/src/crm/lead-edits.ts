@@ -19,12 +19,12 @@ import {
 const c = initContract();
 
 /**
- * The fields a person edits on a lead and its customer (`M02-36`, `M02-37`, `M02-39`): the four
+ * The fields a person edits on a lead and its customer: the four
  * capture facts, the bill and the five qualifying chips, preferred language and do-not-call, and the
  * site's address, area and supply. Each
  * is sent alone as it is answered; `null` empties a field back to its named gap. Every applied
  * change writes one timeline entry with the old and new value, and the server's apply order —
- * never the device clock — decides which of two edits to one field stands (`F4-16`).
+ * never the device clock — decides which of two edits to one field stands.
  */
 export const leadFieldsSchema = z.object({
   name: personNameSchema.nullable(),
@@ -38,9 +38,9 @@ export const leadFieldsSchema = z.object({
   decisionMaker: decisionMakerSchema.nullable(),
   preferredLanguage: uiLanguageSchema.nullable(),
   doNotCall: z.boolean(),
-  /** Where the system goes (`M06-16`): one address, kept on the lead for the proposal and the project. */
+  /** Where the system goes: one address, kept on the lead for the proposal and the project. */
   siteAddress: z.string().trim().min(1).max(500).nullable(),
-  /** The site's region and district, as the market pack names them (`M06-09`). */
+  /** The site's region and district, as the market pack names them. */
   area: z
     .object({ area: z.string().min(1).max(12), district: z.string().min(1).max(120).nullable() })
     .nullable(),

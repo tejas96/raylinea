@@ -41,7 +41,7 @@ export interface CustomerMergeOptions {
 /** Find the other record, pick what stays, then (on the phone) read the confirm before merging. */
 export type CustomerMergeStep = 'find' | 'choose' | 'confirm';
 
-/** The pair's read: the compare once both answer, or why the two cannot merge here (`M02-63`). */
+/** The pair's read: the compare once both answer, or why the two cannot merge here. */
 export type CustomerMergeRead =
   | Read<MergeView>
   | { readonly kind: 'unavailable'; readonly unavailable: MergeUnavailable };
@@ -62,7 +62,7 @@ export interface CustomerMergeDone {
   readonly moves: MergeMoves;
 }
 
-/** Customer Merge (`SCR-M02-06`) as both screens draw it, assembled once (Law 11). */
+/** Customer Merge as both screens draw it, assembled once (Law 11). */
 export interface CustomerMergeScreen {
   /** The reader may merge customers (`crm.merge_customers`: Owner, Sales Manager). */
   readonly allowed: boolean;
@@ -71,7 +71,7 @@ export interface CustomerMergeScreen {
   readonly read: CustomerMergeRead;
   /** Makes this record the one that stays; every pick follows its record. */
   stay(customerId: string): void;
-  /** Keeps this record's value of a differing field (`M02-60`: explicit, never guessed). */
+  /** Keeps this record's value of a differing field (explicit, never guessed). */
   pick(field: MergeField, customerId: string): void;
   /** The screen found the other record itself, so it may go back and find a different one. */
   readonly canChangeOther: boolean;

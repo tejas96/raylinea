@@ -37,7 +37,7 @@
   text-align: center;
 }
 
-/* The proposal basis (`T-M06-025`): the acceptance as proof, the locked value, the plan. */
+/* The proposal basis: the acceptance as proof, the locked value, the plan. */
 .hg-mark-won-proof {
   display: flex;
   align-items: center;

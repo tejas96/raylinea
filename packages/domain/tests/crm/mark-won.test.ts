@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { markWon } from '../../src/crm/lifecycle';
 import { leadAt, refusalOf } from './lead-fixture';
 
-describe('markWon — the deal is won from any open stage before it (M07-62, M08-02)', () => {
+describe('markWon — the deal is won from any open stage before it', () => {
   it.each([
     ['new', null, null],
     ['negotiating', null, null],
@@ -37,7 +37,7 @@ describe('markWon — the deal is won from any open stage before it (M07-62, M08
     });
   });
 
-  it('wakes a snoozed lead as it wins it, so the sweep never wakes a won deal (T-M06-025)', () => {
+  it('wakes a snoozed lead as it wins it, so the sweep never wakes a won deal', () => {
     expect(markWon(leadAt({ stage: 'proposal', state: 'snoozed', wakeOn: '2026-12-01' }))).toEqual({
       kind: 'moved',
       next: leadAt({ stage: 'won', state: null, wakeOn: null }),

@@ -34,7 +34,7 @@ const NOT_SHOWN: Read<readonly LeadImportRow[]> = { kind: 'empty' };
 
 /**
  * The preview's rows — every row, or one verdict's — or the report's rejected rows, each with its
- * fate under the duplicate choice and the facts of the record it met (`M02-19`…`M02-21`). A frame
+ * fate under the duplicate choice and the facts of the record it met. A frame
  * with no list reads nothing.
  */
 export function useLeadImportRows(

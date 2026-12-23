@@ -39,7 +39,7 @@ import { isTheCrewToName } from './projects.people.repository';
 import { markHandoverRowsDone, reopenWaitEndedBy, replaceCrew } from './projects.waits.repository';
 
 /**
- * The project acts (`M08-14`, rulings 2026-11-10) on the runtime pool: the project is locked,
+ * The project acts (rulings 2026-11-10) on the runtime pool: the project is locked,
  * domain decides on what it finds, and every write — the move, its ledger row, the waits it
  * closes, its timeline entry, its notice — commits together, or a refusal writes nothing.
  */
@@ -159,7 +159,7 @@ export function confirmProof(context: ActContext, to: ProjectStage) {
   };
 }
 
-/** Cancel with its reason (`M13-04`): the cancellation is audited with the move (`F2-22`). */
+/** Cancel with its reason: the cancellation is audited with the move. */
 export function cancelWith(context: ActContext, why: CancelWhy) {
   return async (tx: DbTransaction, locked: LockedProject) => {
     const decided = decideCancel(standingOfLocked(locked), why);
@@ -178,7 +178,7 @@ export function cancelWith(context: ActContext, why: CancelWhy) {
   };
 }
 
-/** Handover (`M08-32`): only with no row waiting on a person; the pack's own row is made here. */
+/** Handover: only with no row waiting on a person; the pack's own row is made here. */
 export function handOver(context: ActContext) {
   return async (tx: DbTransaction, locked: LockedProject) => {
     const facts = await proofFactsOf(tx, locked);

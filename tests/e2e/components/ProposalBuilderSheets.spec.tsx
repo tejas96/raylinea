@@ -16,7 +16,7 @@ import { NUMBER } from '../support/proposal-document-sample';
 import { ReadyStory, SheetStory } from './ProposalBuilderSheets.story';
 
 /**
- * The builder's sheets (`M06-23`, `M06-27`–`M06-29`, `T-M06-001`, `T-M06-022`): the picker holds
+ * The builder's sheets: the picker holds
  * three brands and says so, the edit sheet keeps the brand fixed and the description to its limit,
  * the check never offers a dead Generate, and the start sheet starts in the mode it shows.
  */
@@ -226,7 +226,7 @@ test('after Generate the cover lands with the number and the two ways on', async
   await expect(page.getByTestId('log')).toHaveText('download');
 });
 
-/* `T-M06-010`, `M06-28`: a new part is added inline only with the right; the import only by its holder. */
+/* A new part is added inline only with the right; the import only by its holder. */
 test('the picker offers a new part only to a reader who may add one', async ({ mount, page }) => {
   const words = (canAdd: boolean) =>
     proposalPartPickerWords(en.t, { category: 'panel', picked: 1, max, scheme: 'DCR', canAdd });

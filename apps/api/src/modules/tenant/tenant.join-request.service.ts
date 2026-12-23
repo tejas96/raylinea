@@ -12,7 +12,7 @@ import { TenantAdminRepository } from './tenant.admin.repository';
 import { JoinRequestRepository } from './tenant.join-request.repository';
 
 /**
- * The join request (`M01-09`): someone signing up asks the company they typed to add them. The
+ * The join request: someone signing up asks the company they typed to add them. The
  * company is matched again here from the typed name and city — never taken from the caller — and
  * the oldest match is the one the steer named. The request is a notice to each of its active EPC
  * Owners and nothing else; the invite the owner then sends is the answer.

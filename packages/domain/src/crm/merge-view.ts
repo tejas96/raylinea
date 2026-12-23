@@ -2,7 +2,7 @@ import type { MergeSide } from './merge-plan';
 import { MERGE_FIELDS, type MergeField } from './vocabulary';
 
 /*
- * Customer Merge (`SCR-M02-06`, `M02-59`…`M02-63`), decided once for both screens: which record
+ * Customer Merge, decided once for both screens: which record
  * stays, one explicit pick for every field the two disagree on — never guessed — what moves, and
  * why a pair cannot merge. The shapes are named here because `packages/contracts` derives from this
  * package; the wire's `MergePreview` satisfies `MergePreviewRead`.
@@ -16,7 +16,7 @@ export interface MergeRecord {
   readonly city: string | null;
 }
 
-/** What re-points from the loser to the survivor, counted (`M02-63`: the confirm says what moves). */
+/** What re-points from the loser to the survivor, counted (the confirm says what moves). */
 export interface MergeMoves {
   readonly contacts: number;
   readonly leads: number;
@@ -58,7 +58,7 @@ export interface MergePreviewRead {
 }
 
 /**
- * Why the two cannot merge here, with no merge act anywhere on the screen (`M02-63`): one record is
+ * Why the two cannot merge here, with no merge act anywhere on the screen: one record is
  * outside the person's list — said with who holds it, never its name — one was already merged, or
  * one does not exist in the company.
  */
@@ -99,7 +99,7 @@ export interface MergeOption {
 export interface MergeFieldPick {
   readonly field: MergeField;
   readonly options: readonly [MergeOption, MergeOption];
-  /** The record whose value is kept; `null` until the person picks — never guessed (`M02-60`). */
+  /** The record whose value is kept; `null` until the person picks — never guessed. */
   readonly pickedId: string | null;
 }
 

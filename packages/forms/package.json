@@ -2,7 +2,7 @@
   "name": "@raylinea/forms",
   "version": "0.0.1",
   "private": true,
-  "description": "Headless form layer — the ONLY form-state path for apps/web and apps/mobile (foundation-dx spec §2)",
+  "description": "Headless form layer — the ONLY form-state path for apps/web and apps/mobile",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {

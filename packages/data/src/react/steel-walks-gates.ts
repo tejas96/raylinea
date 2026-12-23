@@ -10,7 +10,7 @@ import {
 import type { WalksPage } from './steel-walks-page';
 
 /**
- * When the Structure step's walkways are read, offered and shown (`T-M05-005`, `E26`): their foot
+ * When the Structure step's walkways are read, offered and shown: their foot
  * open, the step at rest, the first offer asked — never again once put off with *Not now*, on this visit
  * or kept in the design from an earlier one — and All steel, where a put-off offer waits, said once.
  */

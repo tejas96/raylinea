@@ -4,16 +4,16 @@ import { type BasisPoints, basisPoints } from '../money/basis-points';
 import { type MinorUnits, minorUnits } from '../money/minor-units';
 
 /**
- * `pack.tax` — the market's tax scheme as scheme-neutral structure (`F1-08`, `F1-13`). The
+ * `pack.tax` — the market's tax scheme as scheme-neutral structure. The
  * product stores and renders percentages, a components breakdown and tenant registrations; the
  * scheme's own words (`GST`, `CGST`, `IN_GST`, `998434`) appear only as VALUES here, never as a
  * field, a column or a line of copy anywhere else. `tax/breakdown.ts` is the maths that reads
- * this; `M12` reads it for the platform invoice, `M05`/`M06`/`M11` for the tenant's money path,
- * `M01` for registration capture, and `pack.data-rights` for the retention period.
+ * this; billing reads it for the platform invoice, the studio, proposals and payments for the tenant's money path,
+ * onboarding for registration capture, and `pack.data-rights` for the retention period.
  */
 
 /**
- * How rates attach (`F1-08`). `per_line_rate`: every catalog, proposal and invoice line carries
+ * How rates attach. `per_line_rate`: every catalog, proposal and invoice line carries
  * its own rate and the document breakdown is the sum of the lines. `document_level`: one rate on
  * the document's taxable total — vocabulary today, since no authored market declares it; its
  * maths lands with the first pack that does, because which rate a document carries is that
@@ -24,14 +24,14 @@ export type TaxStrategy = (typeof TAX_STRATEGIES)[number];
 
 /** One component of the tax a line carries, and the part of the line's rate it takes. */
 export interface TaxComponentShare {
-  /** The scheme's own code — `CGST`. Printed as is: a statutory name is never translated (`F3-08`). */
+  /** The scheme's own code — `CGST`. Printed as is: a statutory name is never translated. */
   readonly code: string;
   /** Parts of the rate, out of the sum of parts in its list. CGST and SGST take 1 each of 2. */
   readonly parts: number;
 }
 
 /**
- * Where the scheme splits tax by place (`F1-13`): the components a line carries when the
+ * Where the scheme splits tax by place: the components a line carries when the
  * supplier and the recipient sit in the same place, and when they do not. A scheme that never
  * splits declares the same single component on both sides.
  */
@@ -40,7 +40,7 @@ export interface PlaceOfSupplyRule {
   readonly differentPlace: readonly TaxComponentShare[];
   /**
    * The scheme's own code for each administrative area (`formats.areas`): what a customer's region
-   * is compared by against a supplier's registration place (`M06-34`, `F1-29`). Empty on a pack
+   * is compared by against a supplier's registration place. Empty on a pack
    * stored before the table existed, where a customer's place is then unknown.
    */
   readonly placeByArea: readonly AreaPlace[];
@@ -54,7 +54,7 @@ export interface AreaPlace {
 
 /**
  * The rates a company's own sale of a solar system carries where the proposal names no per-item
- * rate (`M06-09`, `M06-34`): the system as one supply, and a battery sold with it. A proposal built
+ * rate: the system as one supply, and a battery sold with it. A proposal built
  * without a design starts on these and its line keeps the rate it was priced at.
  */
 export interface SystemSupplyRates {
@@ -62,26 +62,26 @@ export interface SystemSupplyRates {
   readonly battery: BasisPoints;
 }
 
-/** A tenant registration the scheme knows, and when the product asks for it (`F1-13`). */
+/** A tenant registration the scheme knows, and when the product asks for it. */
 export interface TaxRegistrationType {
   /** The value a stored registration validates against — `IN_GST`. Text, never a closed enum. */
   readonly type: string;
   /**
-   * RegExp source of a well-formed value; `M01-25` explains a malformed one against it. Source
+   * RegExp source of a well-formed value; a malformed one is explained against it. Source
    * text rather than a RegExp, because a pack is data that will be stored.
    */
   readonly pattern: string;
-  /** At conversion: a paying tenant needs it on its invoice, and not before (`F1-29`). */
+  /** At conversion: a paying tenant needs it on its invoice, and not before. */
   readonly capturedAt: 'conversion';
   /**
-   * The format in words, per language — what a refusal explains a malformed value against
-   * (`M01-25`). A pack label, because the product never names one market's tax id itself
-   * (`F1-22`); the example inside it is the scheme's own shape and stays untranslated.
+   * The format in words, per language — what a refusal explains a malformed value against.
+   * A pack label, because the product never names one market's tax id itself;
+   * the example inside it is the scheme's own shape and stays untranslated.
    */
   readonly format: PackLabel;
   /**
-   * Where the holder's place sits in a well-formed value — what the place-of-supply split reads
-   * (`F1-29`). `null`: a value names no place, so every holder sits at the supplier's.
+   * Where the holder's place sits in a well-formed value — what the place-of-supply split reads.
+   * `null`: a value names no place, so every holder sits at the supplier's.
    */
   readonly placeAt: RegistrationPlace | null;
   /**
@@ -92,7 +92,7 @@ export interface TaxRegistrationType {
 }
 
 /**
- * The platform as the supplier of record names itself on its invoices (`M12-45`): its legal name
+ * The platform as the supplier of record names itself on its invoices: its legal name
  * and its address, exactly as registered. One string each, never translated — a legal name is the
  * one the registry holds.
  */
@@ -108,7 +108,7 @@ export interface RegistrationPlace {
   readonly length: number;
 }
 
-/** How the platform's own subscription sale is taxed in this market (`F1-13`, `BM-40`). */
+/** How the platform's own subscription sale is taxed in this market. */
 export interface PlatformSaleTax {
   /** The scheme's service classification for the sale — `998434`, cloud/SaaS, in IN. */
   readonly serviceCode: string;
@@ -116,7 +116,7 @@ export interface PlatformSaleTax {
 }
 
 /**
- * A scheme-tagged duty that attaches to invoices only past a threshold (`F1-13`, `F1-30`). Once
+ * A scheme-tagged duty that attaches to invoices only past a threshold. Once
  * it binds it binds from then on; nothing before it is backfilled.
  */
 export interface StatutoryExtra {
@@ -132,40 +132,38 @@ export interface TaxPack {
   readonly strategy: TaxStrategy;
   readonly registrationTypes: readonly TaxRegistrationType[];
   readonly placeOfSupply: PlaceOfSupplyRule;
-  /** `M06-34` — `null` on a pack stored before proposals: step 3 then has no rate to start from. */
+  /** `null` on a pack stored before proposals: step 3 then has no rate to start from. */
   readonly systemSupplyRates: SystemSupplyRates | null;
   readonly platformSale: PlatformSaleTax;
   /**
    * Whether the platform itself is supplier of record for subscription sales here — its
-   * registration, its remittance, its liability — or a merchant of record sells for it
-   * (`F1-13`, `BM-40`).
+   * registration, its remittance, its liability — or a merchant of record sells for it.
    */
   readonly platformIsSupplierOfRecord: boolean;
   /**
    * The platform's own registration here, in force from the pack revision that publishes it;
    * `null` while it holds none. With none it collects no tax and its invoices are plain
-   * (`F1-29`, owner ruling 2026-10-30).
+   * (owner ruling 2026-10-30).
    */
   readonly platformRegistration: TaxRegistration | null;
   /** Who the platform is on its invoices; `null` on a pack stored before it existed. */
   readonly platformSupplier: PlatformSupplier | null;
   readonly statutoryExtras: readonly StatutoryExtra[];
-  /** The month the statutory financial year opens: a threshold is validated at each close (`F1-30`). */
+  /** The month the statutory financial year opens: a threshold is validated at each close. */
   readonly fiscalYearStartMonth: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
   /**
    * Statutory retention of financial and tax records, in years — the erasure carve-out that
-   * `pack.data-rights` honors (`F1-13`, `F1-24`).
+   * `pack.data-rights` honors.
    */
   readonly recordRetentionYears: number;
 }
 
 /**
- * India — GST (`F1-28`). Every value cites the row that fixes it; a reader checks this table
- * against the PRD rather than trusting the code.
+ * India — GST. Every value is a fixed ruling.
  */
 export const IN_TAX: TaxPack = {
   scheme: 'GST',
-  /** `F1-28`, `F1-31` — per-line GST, with the document-level breakdown summed from the lines. */
+  /** Per-line GST, with the document-level breakdown summed from the lines. */
   strategy: 'per_line_rate',
   registrationTypes: [
     {
@@ -175,21 +173,21 @@ export const IN_TAX: TaxPack = {
        * only; the check character is the registry's to verify, and the product says so.
        */
       pattern: '^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$',
-      /** `F1-29` — a B2B tenant needs it on the invoice for input tax credit. */
+      /** A B2B tenant needs it on the invoice for input tax credit. */
       capturedAt: 'conversion',
       format: {
         en: '15 characters · like 27ABCDE1234F1Z5',
         hi: '15 अक्षर · जैसे 27ABCDE1234F1Z5',
         mr: '15 अक्षरे · जसे 27ABCDE1234F1Z5',
       },
-      /** `F1-29` — the state code is the GSTIN's first two characters. */
+      /** The state code is the GSTIN's first two characters. */
       placeAt: { start: 0, length: 2 },
-      /** `F1-28` — the scheme's own name for it, the same in every language. */
+      /** The scheme's own name for it, the same in every language. */
       name: { en: 'GSTIN' },
     },
   ],
   /**
-   * `F1-29` — a place is the two-digit state code, the GSTIN's first two characters.
+   * A place is the two-digit state code, the GSTIN's first two characters.
    * Intra-state: CGST and SGST in halves. Inter-state: IGST.
    */
   placeOfSupply: {
@@ -239,28 +237,28 @@ export const IN_TAX: TaxPack = {
     ],
   },
   /**
-   * `M06-35`'s own worked case — ₹15,575 of tax on ₹1,75,000 — is 8.9 %: a solar system sold as one
+   * The worked case — ₹15,575 of tax on ₹1,75,000 — is 8.9 %: a solar system sold as one
    * supply, 70 % goods at 5 % and 30 % services at 18 %. A battery sold with it carries 18 %.
    */
   systemSupplyRates: { system: basisPoints(890), battery: basisPoints(1800) },
-  /** `F1-28` — SAC 998434, cloud/SaaS, at 18%; book prices are ex-tax (`BM-40`). */
+  /** SAC 998434, cloud/SaaS, at 18%; book prices are ex-tax. */
   platformSale: { serviceCode: '998434', rateBasisPoints: basisPoints(1800) },
-  /** `F1-29` — our GSTIN, our remittance, our liability; the gateway is a gateway. */
+  /** Our GSTIN, our remittance, our liability; the gateway is a gateway. */
   platformIsSupplierOfRecord: true,
-  /** `F1-29` — no GSTIN yet: the platform registers once its turnover needs it. */
+  /** No GSTIN yet: the platform registers once its turnover needs it. */
   platformRegistration: null,
-  /** `M12-45` — the platform's legal name and address as registered (owner, 2026-10-31). */
+  /** The platform's legal name and address as registered (owner, 2026-10-31). */
   platformSupplier: {
     legalName: 'Tejas Patil',
     address:
       'Swapnanagari, Government Colony\nSangli, Vishrambag\nSangli Miraj Kupwad, Maharashtra 416415',
   },
   statutoryExtras: [
-    /** `F1-30` — e-invoicing (IRN) binds once turnover exceeds ₹5 crore: 5,00,00,000.00 in paise. */
+    /** E-invoicing (IRN) binds once turnover exceeds ₹5 crore: 5,00,00,000.00 in paise. */
     { key: 'e_invoicing', activatesWhenTurnoverExceeds: minorUnits(50_000_000_000) },
   ],
-  /** `F1-30` — the Indian financial year opens 1 April. */
+  /** The Indian financial year opens 1 April. */
   fiscalYearStartMonth: 4,
-  /** `F1-32` — GST records are kept 6+ years; `pack.data-rights` reads this as its carve-out. */
+  /** GST records are kept 6+ years; `pack.data-rights` reads this as its carve-out. */
   recordRetentionYears: 6,
 };

@@ -15,7 +15,7 @@ import { MIN_TOUCH_TARGET } from '../support/touch-target';
 import { CatalogItemsAsRead } from './CatalogItems.story';
 
 /**
- * Catalog settings' Items panel (`SCR-M01-15`): the strip, the search and its kinds, and one
+ * Catalog settings' Items panel: the strip, the search and its kinds, and one
  * resolved list — the one-line table at 1536, the phone's cards at 375 — with each board frame,
  * the price editor's tiers and a release's before-and-after.
  */

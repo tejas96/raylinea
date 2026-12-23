@@ -10,9 +10,9 @@ import type { Act } from '../../common/auth/session-context';
 import type { CreationKey } from '../../common/creation-key';
 
 /*
- * The follow-up tasks a rule or a person raises on a lead (`M07-05`), written on the
+ * The follow-up tasks a rule or a person raises on a lead, written on the
  * CALLER's transaction so a task commits with the act that raised it. A task lands on a named person,
- * never a pool (`M07-06`); overdue is derived from `due_at` and never stored.
+ * never a pool; overdue is derived from `due_at` and never stored.
  */
 
 /** One task to write: whose, what, when it falls due, and the rule or person that raised it. */
@@ -66,7 +66,7 @@ export interface CallBack {
 }
 
 /**
- * A lead captured outside the market's calling window (`M02-15`): its first call-back waits for the
+ * A lead captured outside the market's calling window: its first call-back waits for the
  * window's next opening, due then and never earlier. Captured inside it, the lead is called from
  * the inbox now, so no task is raised — one due at once would be overdue the moment it was written.
  */
@@ -83,7 +83,7 @@ async function raiseCallBackOutsideWindow(tx: DbTransaction, callBack: CallBack)
 }
 
 /**
- * The capture's hook (`M02-15`): the new lead has no owner yet, so its first call-back goes to the
+ * The capture's hook: the new lead has no owner yet, so its first call-back goes to the
  * person who took the enquiry — the one colleague who has spoken to the customer.
  */
 export async function raiseFirstCallBack(
@@ -112,7 +112,7 @@ export async function raiseFirstCallBack(
 }
 
 /**
- * The one retry an unanswered call schedules (`M02-43`), due at the next moment inside the calling
+ * The one retry an unanswered call schedules, due at the next moment inside the calling
  * window: a retry still open is moved to that moment rather than joined by a second, so a lead
  * never holds two retries at once.
  */
@@ -135,8 +135,8 @@ export async function keepOneRetry(tx: DbTransaction, callBack: CallBack): Promi
 }
 
 /**
- * Cancels the open tasks of these kinds on these leads — a dial no surface may offer any more
- * (`M02-44`), a visit a reschedule replaced. A cancelled task is kept as history, never deleted.
+ * Cancels the open tasks of these kinds on these leads — a dial no surface may offer any more,
+ * a visit a reschedule replaced. A cancelled task is kept as history, never deleted.
  */
 export async function cancelOpenTasks(
   tx: DbTransaction,
@@ -160,7 +160,7 @@ export async function cancelOpenTasks(
 
 /**
  * The lead's one open task a rule raised under any of `provenances` — the proposal follow-up, the
- * Confirm won, the decline call (`M06-55`): a lead holds one at a time, so the newest is the one.
+ * Confirm won, the decline call: a lead holds one at a time, so the newest is the one.
  */
 export async function openTaskRaisedBy(
   tx: DbTransaction,
@@ -184,7 +184,7 @@ export async function openTaskRaisedBy(
   return open ?? null;
 }
 
-/** A second share moves the one open follow-up's date and hands it to who holds the lead now (`M06-55`). */
+/** A second share moves the one open follow-up's date and hands it to who holds the lead now. */
 export async function moveTaskDue(
   tx: DbTransaction,
   tenantId: string,
@@ -199,7 +199,7 @@ export async function moveTaskDue(
 
 /**
  * Closes the lead's open tasks raised under any of `provenances`: the customer answered, the
- * proposal was withdrawn or the deal was won, so nobody chases it (`M06-55`).
+ * proposal was withdrawn or the deal was won, so nobody chases it.
  */
 export async function closeTasksRaisedBy(
   tx: DbTransaction,

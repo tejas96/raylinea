@@ -58,7 +58,7 @@ const grips = (mode: RowHand['mode'] | undefined) => mode === 'row' || mode === 
 const NUDGE_M = 0.1;
 const NUDGE_FINE_M = 0.01;
 
-/** What the hand does on the model with a row, and the acts of its bar (`T-M05-004`, S23 to S27). */
+/** What the hand does on the model with a row, and the acts of its bar. */
 export function rowHandMoves(context: HandContext): {
   readonly moves: Omit<RowMoves, keyof RowNumberMoves>;
   /** A tap on the model; `false` where it lies on no row and none was in hand. */

@@ -6,7 +6,7 @@ import { panelSizeOf, rowLayOf } from './panel-rows';
 import type { RowStanding } from './panel-sun';
 import type { PanelKind, PanelRow } from './panels';
 
-/** The room of a roof that holds a place (`T-M05-004`): the roof itself, or the side under it. */
+/** The room of a roof that holds a place: the roof itself, or the side under it. */
 export function roomUnder(work: OfferWork, roof: number, at: GroundPoint): PanelRoom | null {
   const { scene, document } = work.input;
   const on = document.roofs[roof]?.id;

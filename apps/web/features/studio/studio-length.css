@@ -1,4 +1,4 @@
-/* The roof step's length box and the phone's loupe (`T-M05-002`, part b). */
+/* The roof step's length box and the phone's loupe. */
 /* The phone's loupe: the spot under the finger, larger, above it. */
 .hg-roof-loupe {
   position: absolute;
@@ -161,7 +161,7 @@
   -moz-appearance: textfield;
 }
 
-/* Type the size's card (`T-M05-002`, part c): in the length box's place, one row per number — its
+/* Type the size's card: in the length box's place, one row per number — its
    word, then the slider and its value, or the boxes — and the reason a size cannot stand. */
 .hg-size-card {
   gap: 0;

@@ -1,7 +1,7 @@
 import type { Coordinate } from '../format/areas';
 
 /**
- * UTM, the grid Google's height maps are laid on (`T-M05-002`, part g): a place on the globe to
+ * UTM, the grid Google's height maps are laid on: a place on the globe to
  * metres east and north in its zone, by the Snyder series for the WGS 84 ellipsoid (within a
  * millimetre inside a zone). The height map is read onto the site's own ground through it, so the
  * zone's turn off true north — up to 3° at a zone's edge — never moves a roof.

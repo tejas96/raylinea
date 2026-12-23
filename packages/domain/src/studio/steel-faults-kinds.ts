@@ -5,7 +5,7 @@ import type { SteelMakerSite, SteelRowAsk } from './steel-maker-input';
 
 export type { SteelFault, SteelFaultKind, SteelFootPart, SteelWalkFault } from './steel-checked';
 
-/** What the steel's checker reads (`T-M05-005`); its marks are in `steel-checked.ts`. Read from `steel-faults.ts`. */
+/** What the steel's checker reads; its marks are in `steel-checked.ts`. Read from `steel-faults.ts`. */
 
 export interface SteelCheckInput {
   readonly made: SteelMade;

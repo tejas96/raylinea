@@ -7,7 +7,7 @@ import { DESIGN, designEntry, PROPOSAL, proposalRow } from './proposals-fixtures
 import { provided } from './proposals-origin';
 
 /**
- * The Proposals page's view model through the real client (`SCR-M06-19`, `T-M05-001b`): where each
+ * The Proposals page's view model through the real client: where each
  * row opens, and the rows and their chips arriving as one list.
  */
 describe('the page — a draft opens in the builder, any other proposal on its own page, a design on its own', () => {

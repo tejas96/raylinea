@@ -44,7 +44,7 @@ vi.mock('../../src/config/env', async (original) => {
 });
 
 /**
- * The Google door on the WIRE (`M01-02`, `M01-04`): a linked login signs in as its phone account
+ * The Google door on the WIRE: a linked login signs in as its phone account
  * and makes no second one; an unlinked login links only once the code for a phone matches, and
  * the code and the link are spent together. Tokens are the test double's — no suite can hold a
  * real Google login — so every case here is the binding rule, not Google's signature (that is
@@ -84,7 +84,7 @@ const lastMissCode = aChallenge(misses.phoneE164, CODE, {
 const freshCode = aChallenge(freshPhone, CODE);
 const retriedCode = aChallenge(retried.phoneE164, CODE);
 const rowCode = aChallenge(rowed.phoneE164, CODE);
-// Codes used up in a row: asked before the request window, used up inside the lock (`M01-04`).
+// Codes used up in a row: asked before the request window, used up inside the lock.
 const lockedHistory = Array.from({ length: OTP_INVALIDATIONS_TO_LOCK }, (_, index) =>
   aChallenge(locked.phoneE164, CODE, {
     issuedAt: now - (OTP_REQUEST_WINDOW_MINUTES + 1) * MS_PER_MINUTE,

@@ -7,7 +7,7 @@ import { isSmall, linesOf, unitsOf } from './wiring-lines';
 import { lineKw, sunFeedsOf } from './wiring-phases';
 
 /**
- * What gives its power to the grid's side of a wiring (`T-M05-006`): an inverter, an AC line of small ones,
+ * What gives its power to the grid's side of a wiring: an inverter, an AC line of small ones,
  * or a battery with an inverter of its own. Each has its breaker on an AC board, and all of one board are
  * added phase by phase.
  */

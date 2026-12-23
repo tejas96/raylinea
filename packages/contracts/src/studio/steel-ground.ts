@@ -63,7 +63,7 @@ import {
 
 /**
  * What a design's steel keeps of the ground on the wire (domain's `SteelFloor`, `SteelLand`,
- * `SteelUse`, `SteelWalk` and `SteelPergola`, `T-M05-005`). A floor, a walkway or a pergola that names
+ * `SteelUse`, `SteelWalk` and `SteelPergola`). A floor, a walkway or a pergola that names
  * a roof or a row that is gone is no fault: it is kept, not drawn, and the next change drops it
  * (`steelTidied`). A key this release does not know is kept and sent back.
  */

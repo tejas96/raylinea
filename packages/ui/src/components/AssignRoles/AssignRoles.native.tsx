@@ -148,7 +148,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: colors['line-soft'],
   },
-  /* The side panel draws the line closer to the head (`SCR-M01-13` d-default, `--sp-1`). */
+  /* The side panel draws the line closer to the head (`--sp-1`). */
   headingInPanel: { marginTop: theme.spacing['sp-1'] },
   body: { gap: theme.spacing['sp-4'], paddingTop: theme.spacing['sp-3'] },
   foot: { gap: theme.spacing['sp-3'] },

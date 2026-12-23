@@ -64,7 +64,7 @@ interface FixAsk {
 const NOT_SENT: FixSent = { answer: 'failed', rows: [] };
 
 /**
- * The fixes of one import (`T-M01-030e`): each sent once while one for the same row is out, the
+ * The fixes of one import: each sent once while one for the same row is out, the
  * job's counts and its row lists refreshed from the answer, and the rows this visit settled held
  * with their undo — a fixed row leaves *Need you*, and its fixed card stays until the person
  * leaves. A 409 means the job ran or was mapped again meanwhile: it is read again.

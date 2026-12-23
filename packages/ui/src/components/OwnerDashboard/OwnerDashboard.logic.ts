@@ -50,7 +50,7 @@ export interface NeedItem {
   readonly other?: { readonly act: TranslatedText; readonly open: NeedOpen };
 }
 
-/** Each kind's mark: glyph and tint together, never the tint alone (`F7-12`). */
+/** Each kind's mark: glyph and tint together, never the tint alone. */
 const NEED_MARK: Record<NeedsYouKind, Pick<NeedItem, 'glyph' | 'hue'>> = {
   unassigned: { glyph: 'user-plus', hue: 'warning' },
   payments_late: { glyph: 'rupee', hue: 'danger' },
@@ -220,7 +220,7 @@ export interface DashBar {
   readonly tone: 'accent' | 'danger' | 'neutral' | 'success';
   /** How deep the fill reads, 0 to 1: a stage further down the funnel reads deeper. */
   readonly depth: number;
-  /** A figure under the words — a stage's value, where proposals price it (`M13-14`). */
+  /** A figure under the words — a stage's value, where proposals price it. */
   // biome-ignore lint/plugin/copy-prop-type: a figure, printed by the market format
   readonly note?: string;
 }

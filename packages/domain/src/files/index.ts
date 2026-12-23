@@ -1,5 +1,5 @@
 /**
- * The one files table's rules (`T-FPLAT-035`): where bytes live, which types exist, which subject
+ * The one files table's rules: where bytes live, which types exist, which subject
  * may own a file and who may store or read it.
  */
 

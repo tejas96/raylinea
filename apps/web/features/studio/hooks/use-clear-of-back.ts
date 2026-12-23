@@ -33,7 +33,7 @@ function clearOfBack(studio: HTMLElement | null): void {
 }
 
 /**
- * *Back to Panels* stands on the map at the foot (`T-M05-004`): a control or a label it would cover steps out
+ * *Back to Panels* stands on the map at the foot: a control or a label it would cover steps out
  * of sight until the map moves it clear. Read once the marks have their place: after each drawn frame, and
  * after each render, which may bring a new one.
  */

@@ -33,7 +33,7 @@ export interface StatCardProps {
   /** The card's own words — its loading name and the delta's direction and sentiment. */
   words: StatCardWords;
   /**
-   * The number. Pass a **number** and the market pack formats it (`F1` / `F3-20`); pass a string
+   * The number. Pass a **number** and the market pack formats it; pass a string
    * only when the caller genuinely owns the text.
    *
    * **Required.** An absent figure has two sanctioned routes and neither is an omitted `value`:
@@ -44,10 +44,10 @@ export interface StatCardProps {
   unit?: string;
   /** Format the value as currency in the active market's currency and grouping. */
   money?: boolean;
-  /** Use the pack's compact form — "4.52 lakh" under the IN pack (`M06-07`). */
+  /** Use the pack's compact form — "4.52 lakh" under the IN pack. */
   compact?: boolean;
   /**
-   * **The figure is absent, and this names what is missing** — `M02-03`'s named gaps. Rendered by
+   * **The figure is absent, and this names what is missing** — a named gap. Rendered by
    * `NamedGap` in the value's own footprint on an otherwise **ready** card, which is a different
    * statement from an `empty` read. A gap **suppresses the delta and the provenance slot**: a delta
    * of an absent value is arithmetic on nothing, and a tier answers *how a figure was arrived at*,
@@ -62,7 +62,7 @@ export interface StatCardProps {
    */
   deltaDir?: StatCardDeltaDir;
   /**
-   * Sentiment is carried by the tint **and by a word** — `F7-12` forbids a good/bad reading resting
+   * Sentiment is carried by the tint **and by a word** — the rule forbids a good/bad reading resting
    * on colour alone. **Default `neutral`, deliberately:** a caller that passes only `deltaDir` gets
    * the neutral tint, the arrow, and no good/bad claim.
    */
@@ -70,7 +70,7 @@ export interface StatCardProps {
   /** Replaces the sentiment word ("better" / "worse") with the figure's own: "behind", "over budget". */
   sentimentLabel?: TranslatedText;
   /**
-   * **The band the figure itself lands in** — "Good", "Fair", "Poor" (`M05-06`, `M05-40`). A
+   * **The band the figure itself lands in** — "Good", "Fair", "Poor". A
    * separate axis from `deltaSentiment`, which judges the *delta*. A `gap` suppresses it.
    */
   band?: BandSpec | string | ReactNode;
@@ -79,7 +79,7 @@ export interface StatCardProps {
    * and above `children`. A spec object or a bare tier.
    */
   provenance?: ProvenanceProps | ProvenanceTierSpec;
-  /** Makes the whole card a button — the tappable preview counts on SCR-M02-05 / SCR-M01-17. */
+  /** Makes the whole card a button — tappable preview counts. */
   onClick?: () => void;
   ariaLabel?: TranslatedText;
   /**

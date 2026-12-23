@@ -12,7 +12,7 @@ const IN_SERIES = IN_VOICE.callerLineSeries.value;
 const allowed = (trafficClass: TrafficClass, e164: string) =>
   isCallerLineAllowed(IN_SERIES, trafficClass, nationalNumber(IN_FORMATS, e164));
 
-describe('isCallerLineAllowed — the IN caller-line series rule (F1-37)', () => {
+describe('isCallerLineAllowed — the IN caller-line series rule', () => {
   it.each([
     ['+911402345678', true, 'the 140-series RTM route'],
     ['+919845027746', false, 'an ordinary mobile line'],

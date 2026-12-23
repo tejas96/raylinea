@@ -36,7 +36,7 @@ const releaseBeforeBook = z
   })
   .passthrough();
 
-describe('the published book, read by the api of the release before (D398)', () => {
+describe('the published book, read by the api of the release before', () => {
   it('the api of the release before parses the published India book', () => {
     const read = releaseBeforeBook.parse(payloadOf(IN_PACK).priceBook);
     // It issues no allowance for a draft meter and bills none (`isSellable` of that release).

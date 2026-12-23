@@ -1,14 +1,14 @@
 import type { PackLabel } from './languages';
 
 /**
- * `F1-22`, `M06-09` — the market's administrative areas: the regions a site sits in (India's states
+ * The market's administrative areas: the regions a site sits in (India's states
  * and union territories), each with its districts and a representative coordinate. Step 3 offers
- * them, the energy estimate is asked for the coordinate (`F8-08`), and the tax and incentive rules
+ * them, the energy estimate is asked for the coordinate, and the tax and incentive rules
  * read the region's code (`tax/pack.ts`, `subsidy/pack.ts`).
  *
  * A region's `code` is its ISO 3166-2 code (`IN-MH`): stable, never translated, never shown. Its
  * name is a label per language; a district's name is one string, as its own state writes it in
- * English (`F3-08`: a place name is never translated here, as an operator's is not).
+ * English (a place name is never translated here, as an operator's is not).
  */
 
 /** Decimal degrees, WGS 84. */
@@ -31,7 +31,7 @@ export interface AdministrativeArea {
   readonly districts: readonly AdministrativeDistrict[];
 }
 
-/** What a site names: its region, and its district where the person picked one (`T-M06-033`). */
+/** What a site names: its region, and its district where the person picked one. */
 export interface AreaRef {
   readonly area: string;
   readonly district: string | null;
@@ -46,7 +46,7 @@ export interface LocatedArea {
   readonly grain: AreaGrain;
 }
 
-/** The market's declaration for a region code, or `null` where it declares none (`F1-09`). */
+/** The market's declaration for a region code, or `null` where it declares none. */
 export function areaOf(
   areas: readonly AdministrativeArea[],
   code: string,
@@ -55,7 +55,7 @@ export function areaOf(
 }
 
 /**
- * The point an estimate is asked for (`T-M06-033`): the district's where the pack holds that
+ * The point an estimate is asked for: the district's where the pack holds that
  * district, else the region's own — the coarser point, which the caller labels as such — and `null`
  * for a region the market never declared.
  */

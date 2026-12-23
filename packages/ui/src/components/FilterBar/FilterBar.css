@@ -2,7 +2,7 @@
    chips, sort pills, the filter circle. The same parts on 375 and 1440; only the arrangement
    changes.
 
-   THE TOUCH TARGET AND THE VISIBLE PILL ARE TWO DIFFERENT RECTANGLES (N2 / F7-29 / F7-32).
+   THE TOUCH TARGET AND THE VISIBLE PILL ARE TWO DIFFERENT RECTANGLES.
    The BUTTON is 44 and the pill drawn inside it may be shorter:
 
        .hg-filter-target   min-height/width 44        ← the target

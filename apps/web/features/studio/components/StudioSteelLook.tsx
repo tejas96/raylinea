@@ -4,7 +4,7 @@ import type { StudioCanvasWords } from '@raylinea/i18n';
 import { ShellGlyph } from '@raylinea/ui';
 
 /**
- * Why the Structure step changes nothing for this reader (`T-M05-005`, `E09`, `E10`): another person
+ * Why the Structure step changes nothing for this reader: another person
  * holds the turn, by name, or the reader may only look. `null` for an editor, or while the page opens.
  */
 export function steelLookSaid(editing: StudioEditing, words: StudioCanvasWords): string | null {

@@ -15,7 +15,7 @@ import { studioPanelsSunWords } from './studio-panels-sun';
 type T = Translator['t'];
 
 /**
- * The Panels step (`T-M05-004`): its picker — the shelf, the filter, one panel's numbers — and the
+ * The Panels step: its picker — the shelf, the filter, one panel's numbers — and the
  * pill that says the design's panels in one line. A mark (`ALMM`, `DCR`), a brand, kWp and kWh are
  * never translated, nor are a datasheet's own names (Voc, Isc).
  */

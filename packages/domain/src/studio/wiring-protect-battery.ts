@@ -19,7 +19,7 @@ import { type BoxId, type CableName, cableNameOf } from './wiring-ids';
 import { type CableState, SPARE_TIMES } from './wiring-protect-grid';
 
 /**
- * The cable from a battery to a hybrid's port, with its fuse (`T-M05-006`). A battery works at few volts, so
+ * The cable from a battery to a hybrid's port, with its fuse. A battery works at few volts, so
  * its amps are many and its cable is the thickest of a house. One on the AC side is a source among the
  * others (`wiring-sources.ts`).
  */

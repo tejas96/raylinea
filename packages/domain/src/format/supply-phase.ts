@@ -1,5 +1,5 @@
 /**
- * The supply a site meets (`M06-09`, `M06-23`): one phase or three. A fact of the site, read by the
+ * The supply a site meets: one phase or three. A fact of the site, read by the
  * lead, the proposal and the studio alike, so it lives beside the market's utility directory and
  * in no module's own folder.
  */

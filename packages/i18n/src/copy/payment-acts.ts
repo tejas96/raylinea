@@ -1,7 +1,7 @@
 import type { MessageRef } from '../runtime';
 
 /**
- * The words a money act says beyond its sheet (`SCR-M11-02`, `SCR-M11-03`): the request opened in
+ * The words a money act says beyond its sheet: the request opened in
  * the customer's chat, what the record sheet says while the amount and the UTR are typed, the ask
  * after a hand-off, a photo stored after its payment, and the receipt PDF.
  */

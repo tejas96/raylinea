@@ -12,13 +12,13 @@ export type SheetSize = 'auto' | 'half' | 'full';
 /** Expressive = the 32px sheet radius and roomy padding; functional = 16px and tighter. */
 export type SheetDensity = 'expressive' | 'functional';
 
-/** A status beside an overlay's title — the person's *Active* on Assign Roles (`SCR-M01-13`). */
+/** A status beside an overlay's title — the person's *Active* on Assign Roles. */
 export interface OverlayStatus {
   readonly label: TranslatedText;
   readonly tone: StatusTone;
 }
 
-/** The face of the line under the title: `mono` when it carries a number (`F7-09`). */
+/** The face of the line under the title: `mono` when it carries a number. */
 export type OverlaySubtitleFace = 'sans' | 'mono';
 
 interface SheetOwnProps extends OverlayCloseWords {
@@ -30,12 +30,12 @@ interface SheetOwnProps extends OverlayCloseWords {
   title?: string;
   /** Drawn beside the title, on its line. */
   status?: OverlayStatus;
-  // biome-ignore lint/plugin/copy-prop-type: a fact as often as words — a phone set in mono (F7-09)
+  // biome-ignore lint/plugin/copy-prop-type: a fact as often as words — a phone set in mono
   subtitle?: string;
-  /** `sans` by default; `mono` for a number such as a phone (`F7-09`). */
+  /** `sans` by default; `mono` for a number such as a phone. */
   subtitleFace?: OverlaySubtitleFace;
   /**
-   * Drawn before the heading block, the title's own mark — a role's disc (`SCR-M01-14`). The same
+   * Drawn before the heading block, the title's own mark — a role's disc. The same
    * slot as `DetailPanel`'s `leading`.
    */
   leading?: ReactNode;
@@ -68,14 +68,14 @@ interface SheetOwnProps extends OverlayCloseWords {
   /**
    * **Modal by default.** `false` drops the backdrop, the focus trap and the scroll lock together —
    * the three are one decision. Use it only through `EditorSurface`, whose docs carry the rule:
-   * a non-modal editor is for editors whose subject is the live surface behind them (`MS3-27`'s
-   * setback ring), never for a decision that must be answered.
+   * a non-modal editor is for editors whose subject is the live surface behind them,
+   * never for a decision that must be answered.
    */
   modal?: boolean;
   dragToDismiss?: boolean;
   /**
    * `false`: the body does not scroll — its content bounds itself and scrolls its own part, so a
-   * head inside it stays in view (`SCR-M01-10`'s role card, `m-reopened`). Default `true`.
+   * head inside it stays in view. Default `true`.
    */
   bodyScrolls?: boolean;
   /** Sticky footer. Gets a luminance fade above it, never a divider line. */

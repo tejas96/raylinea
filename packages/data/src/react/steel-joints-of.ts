@@ -29,7 +29,7 @@ import { type RowsSource, scopeOf, scopesOn } from './steel-rows-of';
 import type { SteelFeetView } from './steel-rows-view';
 
 /**
- * What the sheets of a joint and of a leg's feet show (`T-M05-005`): each
+ * What the sheets of a joint and of a leg's feet show: each
  * read off the steel the maker made at the part picked, so they say what stands there now.
  */
 

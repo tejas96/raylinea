@@ -13,7 +13,7 @@ import type { PlaceFact } from './weather-view';
 export type { PlaceFact } from './weather-view';
 
 /**
- * What the Structure step shows round its own work (`T-M05-005`): the note of what changed while it was
+ * What the Structure step shows round its own work: the note of what changed while it was
  * away, and the engineer's list.
  */
 

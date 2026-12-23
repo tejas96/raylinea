@@ -9,7 +9,7 @@ import { AccountRow } from './AccountRow';
 
 /**
  * The avatar, and its menu: the grievance contact and sign-out. The web draws it at the rail's
- * foot, where `SCR-SHELL-01`'s desktop frames size the avatar 32 inside the 44 button.
+ * foot, where the desktop frames size the avatar 32 inside the 44 button.
  */
 export function AccountMenu(props: AccountMenuProps) {
   const avatar = <Avatar name={props.name} size={theme.spacing['sp-8']} />;

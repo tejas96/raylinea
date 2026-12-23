@@ -36,7 +36,7 @@ export function StepperNumberedItem({
 }: StepperNumberedItemProps) {
   const word = stateWord(step, words);
   const note = numberedNote(step);
-  /* The line is the control fill, the opposite of what holds it (`F7-15`). */
+  /* The line is the control fill, the opposite of what holds it. */
   const { controlFill } = useGround();
   return (
     <View style={[styles.item, last ? styles.itemLast : undefined]}>

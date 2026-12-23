@@ -4,7 +4,7 @@ import { ringAreaM2 } from '../../src/studio/roof-polygons';
 import { box, p, TERRACE } from './roof-meet-support';
 
 /**
- * How a hole fits the roof it is cut in (`T-M05-002`, part e, E015): clear inside it is a hole;
+ * How a hole fits the roof it is cut in: clear inside it is a hole;
  * along the edge it is a notch in the roof's outline; at a corner alone it moves clear.
  */
 describe('how a hole meets its roof’s edge', () => {

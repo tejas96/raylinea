@@ -18,7 +18,7 @@ import type {
 } from './NotificationCard.types';
 
 /**
- * One notification (`SCR-SHELL-03`). The face is a sibling Pressable under the content, as on the
+ * One notification. The face is a sibling Pressable under the content, as on the
  * web: a Pressable is one accessibility element on iOS, so a tile that WAS the Pressable would hide
  * the act inside it from a screen reader. The words let touches through (`pointerEvents="none"`)
  * to the face; only an act takes its own.
@@ -82,7 +82,7 @@ export function NotificationAnnouncement({
   );
 }
 
-/** The honest landing (`F6-16`'s edge): the subject is out of reach, and the way back. */
+/** The honest landing: the subject is out of reach, and the way back. */
 export function NotificationLanding({
   title,
   message,
@@ -101,7 +101,7 @@ export function NotificationLanding({
   );
 }
 
-/** A tile (`F7-49`), with its face under the content when a tap on it does something. */
+/** A tile, with its face under the content when a tap on it does something. */
 export function Tile({
   name,
   onOpen,

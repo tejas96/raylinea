@@ -25,7 +25,7 @@ export type LeadFileOutcome =
 const adder = alias(userAccount, 'lead_file_adder');
 
 /**
- * A lead's files (`M02-32`) on the runtime pool: read in the reader's scope, and put on the lead
+ * A lead's files on the runtime pool: read in the reader's scope, and put on the lead
  * under its lock, so a file lands on the lead a merge or an edit left, never on one they changed
  * under it.
  */

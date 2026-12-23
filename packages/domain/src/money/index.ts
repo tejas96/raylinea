@@ -1,5 +1,5 @@
 /**
- * Market-generic money (`F1-07`): an amount is a whole number of the document currency's minor
+ * Market-generic money: an amount is a whole number of the document currency's minor
  * unit, a rate is whole basis points, and money rounds only where this slice rounds it.
  */
 export {

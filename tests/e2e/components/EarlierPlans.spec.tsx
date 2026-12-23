@@ -7,7 +7,7 @@ import { expectTouchFloor } from '../support/touch-target';
 import { EarlierPlansOnAProject } from './EarlierPlans.story';
 
 /**
- * The earlier plan on the payments screen (`T-M06-025`, `M11-14`): folded under the live plan,
+ * The earlier plan on the payments screen: folded under the live plan,
  * opened it names each replaced plan's version, when and by whom, and its parts and amounts.
  */
 const en = await createTranslator('en');

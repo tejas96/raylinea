@@ -13,8 +13,8 @@ import { CrmDailySweepService } from '../../src/modules/crm/crm.daily-sweep.serv
 import { type Caller, type CrmWorld, retryKey } from './support';
 
 /*
- * The lead's life after capture as its proofs drive it: the calls, visits and sweeps of
- * T-M02-010, 013, 014 and 015, on the clock every seeded company keeps.
+ * The lead's life after capture as its proofs drive it: the calls, visits and sweeps,
+ * on the clock every seeded company keeps.
  */
 
 /** Every seeded company's zone (`support/fixture.ts`). */

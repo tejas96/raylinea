@@ -5,7 +5,7 @@ import { expectNoSidewaysScroll } from '../support/layout';
 import { ownerWithDraft } from '../support/proposal';
 
 /**
- * `/proposals/<id>/versions` (`SCR-M06-16`, `M06-42`): what moved between versions and why. A
+ * `/proposals/<id>/versions`: what moved between versions and why. A
  * draft never generated holds none, and the page says that Generate makes the first.
  */
 const en = await createTranslator('en');

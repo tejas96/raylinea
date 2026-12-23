@@ -13,7 +13,7 @@ import { and, asc, eq, gt, isNotNull, isNull, lte, or, sql } from 'drizzle-orm';
 import { TENANT_DB } from '../../common/db/tenant.token';
 import { memberNameOf } from '../crm/crm.public';
 
-/** What a payment's receipt prints (`M11-41`): the payment, its part, and the ledger as it stood. */
+/** What a payment's receipt prints: the payment, its part, and the ledger as it stood. */
 export interface ReceiptFacts {
   readonly entryId: string;
   readonly receiptNumber: number;
@@ -41,7 +41,7 @@ export interface ReceiptFacts {
 }
 
 /**
- * A payment's receipt PDF (`M11-41`): its facts, read as the ledger stood when the payment was
+ * A payment's receipt PDF: its facts, read as the ledger stood when the payment was
  * recorded — so the paper says the same whenever it is first asked for — and the PDF kept against
  * the payment once made (`FileDocumentService.kept`). Read by the workflow's steps, with the
  * company's id and no person.
@@ -105,7 +105,7 @@ export class ProjectsPaymentReceiptRepository {
             eq(projectTranche.tenantId, tenantId),
             eq(projectTranche.projectId, row.projectId),
             // The schedule as it stood then: a part a later version in force added was not there
-            // yet, and one it replaced still was (`M11-14`).
+            // yet, and one it replaced still was.
             lte(projectTranche.createdAt, row.recordedAt),
             or(isNull(projectTranche.replacedAt), gt(projectTranche.replacedAt, row.recordedAt)),
           ),

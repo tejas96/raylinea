@@ -16,9 +16,9 @@ import { freshMobile } from '../support/phone';
 import { passTheOwnersMark } from '../support/shell';
 
 /**
- * `/more/usage` (`SCR-M12-04`): the Owner reads this cycle's meters against the company's limits,
+ * `/more/usage`: the Owner reads this cycle's meters against the company's limits,
  * what needs them, and one meter's events; anyone else sees which meter is at its cap and whose
- * screen this is, with no figure (`M12-56`). A fresh company is a real trial; no flow in CI can
+ * screen this is, with no figure. A fresh company is a real trial; no flow in CI can
  * drive a paid cycle, so a paid cycle is the company's own usage read back in that state — every
  * faked body is checked against its contract first.
  */
@@ -167,7 +167,7 @@ test('the voice ledger opens from its named opener, says when it holds no call, 
 /**
  * As in `more-billing.spec.ts`, the reader is the owner's own session read back as a Sales
  * Manager's, and the signals read back with proposals paused: the page asks the signals alone,
- * which carry no figure (`M12-56`).
+ * which carry no figure.
  */
 test('a person who is not the Owner sees the chip and whose screen it is, with no figure', async ({
   page,

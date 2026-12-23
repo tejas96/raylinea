@@ -21,8 +21,8 @@ import {
 const REPAIR_BATCH = 100;
 
 /**
- * Entitlements (`M12-16`): the hot-path read the gates make, the book's limits for a market, the
- * timers' repair, and support's audited overrides (`M12-19`, `M12-52`). What a limit IS is
+ * Entitlements: the hot-path read the gates make, the book's limits for a market, the
+ * timers' repair, and support's audited overrides. What a limit IS is
  * domain's (`commerce/entitlements.ts`); this reads, asks and writes.
  */
 @Injectable()
@@ -91,7 +91,7 @@ export class EntitlementService {
     return repaired;
   }
 
-  /** `M12-19` — support raises one counted key for the life of the company's subscription. */
+  /** Support raises one counted key for the life of the company's subscription. */
   async issueCredit(
     act: StaffAct,
     credit: { readonly key: EntitlementKey; readonly amount: number },
@@ -101,7 +101,7 @@ export class EntitlementService {
     return this.overrides.issueCredit(act, credit, await this.limitsIn(marketCode));
   }
 
-  /** `M12-52` — support gives a trial its one seven-day extension. */
+  /** Support gives a trial its one seven-day extension. */
   async extendTrial(act: StaffAct): Promise<OverrideIssued> {
     if ((await this.admin.marketOf(act.tenantId)) === null) {
       return { kind: 'refused', reason: 'no such company' };

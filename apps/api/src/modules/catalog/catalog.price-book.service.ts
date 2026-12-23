@@ -42,9 +42,9 @@ export interface SteelRate {
 }
 
 /**
- * The price book (`M01-48`): a tenant's non-catalog rates as immutable versions, the newest in
+ * The price book: a tenant's non-catalog rates as immutable versions, the newest in
  * force. Every read is the catalog's money grant's — the route's door admits Finance's limited
- * cell — and the publish is the outright grant's (§M01.5).
+ * cell — and the publish is the outright grant's.
  */
 @Injectable()
 export class CatalogPriceBookService {
@@ -57,7 +57,7 @@ export class CatalogPriceBookService {
 
   /**
    * The rate card in force. Before a company's first publish there is no version: no rates and the
-   * platform default margin (§M01.5, owner ruling 1A), in the company's own currency.
+   * platform default margin (owner ruling 1A), in the company's own currency.
    */
   async active(tenantId: string, now: number): Promise<PriceBookActiveWire> {
     const scope = await this.catalog.scopeOf(tenantId, now);
@@ -103,7 +103,7 @@ export class CatalogPriceBookService {
   }
 
   /**
-   * The company's price for a kg of steel (`T-M05-005`): the one `per_kg_steel` rate of the version
+   * The company's price for a kg of steel: the one `per_kg_steel` rate of the version
    * in force; `null` before the first publish or with no such rate.
    */
   async steelRate(tenantId: string, now: number): Promise<SteelRate | null> {
@@ -183,7 +183,7 @@ function refuseBasisNotOffered(rates: SentRates): asserts rates is OfferedRates 
 }
 
 /**
- * A version holds one price for a kg of steel (`T-M05-005`): the studio finds the steel's price by
+ * A version holds one price for a kg of steel: the studio finds the steel's price by
  * its basis, so a second one would leave it to guess. Refused naming every steel rate after the first.
  */
 function refuseSecondSteelRate(rates: RateBases): void {

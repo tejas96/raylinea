@@ -9,7 +9,7 @@ const NO_RODS: readonly SteelRodDrawn[] = [];
 const NO_FALL: readonly SteelFallDrawn[] = [];
 
 /**
- * What the Structure step draws on the roofs' floors besides the steel (`T-M05-005`, `E03`, `E24`): the
+ * What the Structure step draws on the roofs' floors besides the steel: the
  * lightning rods on their own feet with their earth strips, and the fall arrows; none outside the step.
  */
 export function useSteelFloorDrawn(

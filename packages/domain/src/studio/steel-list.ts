@@ -28,7 +28,7 @@ export type { SteelCivil } from './steel-list-feet';
 export { barKg, spotKg } from './steel-list-kg';
 
 /**
- * What to buy for the steel (`T-M05-005`): every part by its section and length, every bolt by its
+ * What to buy for the steel: every part by its section and length, every bolt by its
  * size and length, plates, J-bolts and anchors, cleats and the legs' cleat plates, joint plates, clamps, the wind shield, cable
  * clips, earth points, and the civil quantities the Result step's civil group prices; the kilos of
  * whole bars, what the yard sells. No money: the device computes none.

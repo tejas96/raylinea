@@ -37,34 +37,34 @@ import { useTenantId } from './use-tenant-id';
 export type { QuickAddAct } from './use-quick-add-sheet-acts';
 
 export interface QuickAddOptions {
-  /** The market's phone spec: the live check asks once the number is whole (`M02-07`). */
+  /** The market's phone spec: the live check asks once the number is whole. */
   readonly pack: FormatPack;
-  /** The referring lead, when quick add opens from its *Add a referral* (`M02-16`); else `null`. */
+  /** The referring lead, when quick add opens from its *Add a referral*; else `null`. */
   readonly referredBy: string | null;
   /**
-   * *New proposal*'s capture (`T-M06-001`, `M06-05`): the lead is the maker's own from its first
+   * *New proposal*'s capture: the lead is the maker's own from its first
    * moment, and a number already a lead the person reaches IS that lead — no sheet, no second one.
    */
   readonly ownedByCapturer?: boolean;
   /** The capture closed with nothing created — ✕, Esc, the backdrop, Back: the route's way out. */
   readonly onClosed: () => void;
   /**
-   * A lead to open — *Open existing* on a record the person may see (`M02-08`), or the saved
-   * toast's *Open*: the route goes to its address, the one both apps read (`M01-61`).
+   * A lead to open — *Open existing* on a record the person may see, or the saved
+   * toast's *Open*: the route goes to its address, the one both apps read.
    */
   readonly onOpenLead: (address: string) => void;
   /** A capture finished and its sheet closed: the screen says what it came to. */
   readonly onDone: (done: QuickAddDone) => void;
 }
 
-/** Who referred the lead, as its chip names them: their name, else their number (`M02-16`). */
+/** Who referred the lead, as its chip names them: their name, else their number. */
 export interface QuickAddReferrer {
   readonly name: string | null;
   readonly phoneE164: string;
 }
 
 /**
- * Quick add (`SCR-M02-01`) as both screens draw it, assembled once (Law 11): the four fields, the
+ * Quick add as both screens draw it, assembled once (Law 11): the four fields, the
  * live number check, Save and its answers, the referral, and the duplicate sheet over the capture.
  */
 export interface QuickAddScreen {
@@ -77,7 +77,7 @@ export interface QuickAddScreen {
   setName(name: string): void;
   setCity(city: string): void;
   setSegment(segment: DealSegment): void;
-  /** The line under the phone (`M02-07`). */
+  /** The line under the phone. */
   readonly check: NumberCheck;
   /** Why the pressed Save sent nothing, said at the phone; cleared as the number changes. */
   readonly phoneRefusal: PhoneRefusal | null;
@@ -109,7 +109,7 @@ export interface QuickAddScreen {
   openExisting(): void;
   logEnquiry(): void;
   keepBoth(reason: string): void;
-  /** The sheet's close: nothing is created, and the capture is back with its typing (`M02-09`). */
+  /** The sheet's close: nothing is created, and the capture is back with its typing. */
   dismissDuplicate(): void;
 }
 

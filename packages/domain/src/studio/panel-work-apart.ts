@@ -7,7 +7,7 @@ import type { PanelKind, PanelRow } from './panels';
 import { panelsOf } from './panels-edit';
 
 /**
- * *Move the rows apart* (`T-M05-004`, S5): rows that stand too close for a person go back to the least
+ * *Move the rows apart*: rows that stand too close for a person go back to the least
  * way, each along its own tilt and no further than it must.
  */
 

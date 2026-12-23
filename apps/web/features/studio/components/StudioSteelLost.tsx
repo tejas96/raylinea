@@ -5,7 +5,7 @@ import { Button, IconButton, ShellGlyph, type ShellGlyphName } from '@raylinea/u
 import type { ReactNode, Ref } from 'react';
 
 /**
- * The question a change asks before it takes steel a person changed by hand (`T-M05-005`): in the
+ * The question a change asks before it takes steel a person changed by hand: in the
  * step where the change was made, at its foot, alone (`E33`); in the Structure step it says the row's
  * panels now (`E05`). The change shows and is not saved: *Keep my legs* keeps what still has a panel over
  * it, *Make it new* gives the rows back to the maker, × puts the panels back. Rows that are all gone ask

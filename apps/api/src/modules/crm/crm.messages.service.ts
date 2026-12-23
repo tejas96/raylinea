@@ -20,7 +20,7 @@ import { CrmMessagesRepository, type MessageFacts } from './crm.messages.reposit
 import type { LeadReader } from './internal/reader';
 
 /**
- * Customer messages as copy-paste text (`M02-33`, `M02-47`, `M02-48`, T-M02-013): the message's
+ * Customer messages as copy-paste text: the message's
  * words in the language the customer reads, filled with this lead's facts — what, when, who is
  * coming and their number — and handed back to be sent from the person's own phone. Nothing is
  * sent, so nothing claims a delivery.

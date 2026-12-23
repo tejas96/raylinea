@@ -8,7 +8,7 @@ import { type StandsAsk, standsOf } from './wiring-stands';
 import { FULL_TURN, wallOfPlace } from './wiring-wall-spots';
 
 /**
- * Where the studio stands a battery (`T-M05-006`): on the floor, as near as it can to the inverter it
+ * Where the studio stands a battery: on the floor, as near as it can to the inverter it
  * serves and out of the sun, on the same wall, roof or ground, clear of all that stands there. A person may move it.
  */
 

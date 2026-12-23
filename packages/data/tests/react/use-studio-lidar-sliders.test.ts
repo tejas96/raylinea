@@ -7,7 +7,7 @@ import { stored } from './studio-document-origin';
 import { settle } from './studio-origin';
 
 /**
- * LiDAR's sliders through the real client (`T-M05-002`): Scan height and a roof's height move the
+ * LiDAR's sliders through the real client: Scan height and a roof's height move the
  * scene while held and save once when let go; a hold handed back to the saved value (a touch taken
  * back) lets the preview go, and the same value is never saved twice.
  */

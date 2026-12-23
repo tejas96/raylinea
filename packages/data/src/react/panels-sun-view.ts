@@ -1,6 +1,6 @@
 import type { ModelPoint, PanelsSunState } from '@raylinea/domain';
 
-/** The sun on each panel and on the whole roof, as the card and the scene show it (`T-M05-004`, S34). */
+/** The sun on each panel and on the whole roof, as the card and the scene show it. */
 
 export interface PanelsSunView extends Pick<PanelsSunState, 'show' | 'below'> {
   /** The slider's ends, in whole percent; the colours' dark end is the first. */

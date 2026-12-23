@@ -7,7 +7,7 @@ import type { LeadAgeStanding } from './LeadAge.types';
  */
 const NEARING_SHARE = 0.75;
 
-/** Where a lead that has waited `elapsedMs` stands against the escalation (`M02-50`). */
+/** Where a lead that has waited `elapsedMs` stands against the escalation. */
 export function leadAgeStandingOf(elapsedMs: number): LeadAgeStanding {
   if (isUnassignedOverdue(0, elapsedMs)) return 'past';
   if (elapsedMs >= UNASSIGNED_ESCALATES_AFTER_MS * NEARING_SHARE) return 'nearing';

@@ -5,7 +5,7 @@ import type { RoofCurve, RoofSide } from './roof-parts';
 import { between, cornerAfter } from './roof-shape';
 
 /**
- * A roof's side list kept right while its corners change (`T-M05-002`, part e): each side's own
+ * A roof's side list kept right while its corners change: each side's own
  * settings stay on that side when a corner is added or removed, so a wall a person took off never
  * moves to its neighbour. A list that did not match the corners held nothing a reader would use,
  * and is dropped.

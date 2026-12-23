@@ -10,7 +10,7 @@ export interface RepeatedRow {
   readonly fix: CatalogImportCells;
 }
 
-/** What a page's rows named (`T-M01-017`), read once for the page, never per row. */
+/** What a page's rows named, read once for the page, never per row. */
 export interface NamesOnPage {
   readonly items: ReadonlyMap<string, NamedItem>;
   readonly repeated: ReadonlyMap<number, RepeatedRow>;

@@ -30,7 +30,7 @@ import { thisPlatform } from './src/push/messaging';
 import { ReactQueryHost } from './src/react-query-host';
 
 /* Reanimated notes, in development only, that the device asks for reduced motion. The app already
-   honours it (`useReducedMotion`, `F7-51`), and the note's box sits over the act at the screen's
+   honours it (`useReducedMotion`), and the note's box sits over the act at the screen's
    foot on CI's emulator, where animations are off, so a flow's tap lands on the note instead. */
 LogBox.ignoreLogs(['[Reanimated] Reduced motion setting is enabled']);
 
@@ -64,14 +64,14 @@ export default function App() {
       language: () => i18nRuntime.locale,
       storage: keychainStorage,
       // The store version — Android's versionName, iOS's MARKETING_VERSION — which a person
-      // compares against the one a too-old refusal names (F4-36).
+      // compares against the one a too-old refusal names.
       appVersion: getVersion(),
       // The store this build updates from, whose link a too-old refusal's button opens — the same
       // platform push registers as, read once.
       storePlatform: thisPlatform,
     }),
   );
-  // The device's first language where the set holds it (`F3-03`), else null — never the source
+  // The device's first language where the set holds it, else null — never the source
   // language in its place: the language step says when English was chosen for a device outside the set.
   const [device] = useState(() => uiLanguageOfTag(deviceLanguageTag()));
 
@@ -104,9 +104,9 @@ export default function App() {
 
 /**
  * The market's formats in the reader's words: the language the mount follows names a date's month
- * and weekday (`F3-22`). Inside the language provider, because only it knows the active language.
+ * and weekday. Inside the language provider, because only it knows the active language.
  * Every provenance label's words, and every disclosure line's (a proposal page's basis line), are
- * mounted here too, once: neither has English of its own and each throws without them (`F3-12`). Built on each render of this mount, which a language change
+ * mounted here too, once: neither has English of its own and each throws without them. Built on each render of this mount, which a language change
  * causes, so every label redraws in the new language.
  */
 function ReaderMarket({ children }: { children: ReactNode }) {
@@ -131,8 +131,8 @@ function InsetPortalHost({ children }: { children: ReactNode }) {
 }
 
 /**
- * The mount follows the signed-in person's language (`F3-02`) and persists a choice made here
- * (`F3-04`). The FOLLOW itself is `@raylinea/i18n/react`'s and shared with the web; this holds
+ * The mount follows the signed-in person's language and persists a choice made here.
+ * The FOLLOW itself is `@raylinea/i18n/react`'s and shared with the web; this holds
  * only the session read, because `packages/i18n` may not import `packages/data`. The phone has
  * no document, so it passes no `onDocumentLanguage` — that half is web's alone.
  */

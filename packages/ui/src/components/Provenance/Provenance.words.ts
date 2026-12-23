@@ -4,7 +4,7 @@ import type { ProvenanceWords } from './Provenance.types';
 /**
  * THE CONTEXT IS AUTHORED ONCE, here, and both platform halves read it — the way `MarketProvider`
  * carries the market. It has NO default: an English fallback inside the design system is the
- * defect this replaces (`F3-12`), and a label with no words must fail where it is first rendered,
+ * defect this replaces, and a label with no words must fail where it is first rendered,
  * not ship English to a Marathi reader.
  */
 const ProvenanceWordsContext = createContext<ProvenanceWords | null>(null);

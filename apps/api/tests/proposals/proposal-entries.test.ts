@@ -8,7 +8,7 @@ import { skipWithoutDatabase } from '../support/fixture';
 import { aDraft, aLead, aShared, aStaffedCompany, type Caller, ownLead, preset } from './support';
 
 /**
- * The Proposals page (`T-M05-001b`): the proposals of the leads its reader may see and, between
+ * The Proposals page: the proposals of the leads its reader may see and, between
  * them by time, each design with no proposal yet; the 3D chip holds the designs, a status chip the
  * proposals alone; a design reaches its reader as its lead does; and the list an older app reads
  * (`GET /proposals`) holds no design.

@@ -4,7 +4,7 @@ import { rolesOf, sessionOf, tenantIdOf } from '../../../common/auth/session-con
 
 /**
  * Who reads or acts on projects: the company, the person, their presets and the projects those
- * presets reach (`projectScopeOf`, `F2-14`). Built once per request from the session.
+ * presets reach (`projectScopeOf`). Built once per request from the session.
  */
 export interface ProjectReader {
   readonly tenantId: string;

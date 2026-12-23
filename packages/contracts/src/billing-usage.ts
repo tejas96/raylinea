@@ -34,17 +34,17 @@ const countedSchema = z
   .strict();
 
 /**
- * The Owner's usage this cycle (`SCR-M12-04`): every figure the rollup the gates and the invoice
- * read (`M12-34`), against the company's limits as the gates hold them, support grants included.
- * Every amount is worked out by the server (`F4-04`).
+ * The Owner's usage this cycle: every figure the rollup the gates and the invoice
+ * read, against the company's limits as the gates hold them, support grants included.
+ * Every amount is worked out by the server.
  */
 export const billingUsageSchema = z
   .object({
     standing: billingStandingSchema,
     currencyCode: currencyCodeSchema,
-    /** The price list's date: the pack revision that published it (`F1-25`). */
+    /** The price list's date: the pack revision that published it. */
     priceListPublishedAt: instant,
-    /** The window every count covers, and the moment the counts reset (`M12-30`). */
+    /** The window every count covers, and the moment the counts reset. */
     cycle: z.object({ from: instant, resetsAt: instant }).strict(),
     proposals: countedSchema,
     activeProjects: countedSchema,
@@ -54,7 +54,7 @@ export const billingUsageSchema = z
         /** Billed minutes, rounded down once on the cycle's total (`billedQuantityOf`). */
         usedMinutes: z.number().int().nonnegative(),
         limit: limitSchema.nullable(),
-        /** The book's published rate a minute; null on a trial, which pays nothing (`M12-52`). */
+        /** The book's published rate a minute; null on a trial, which pays nothing. */
         rate: amountSchema.nullable(),
         /** The add-on this cycle's minutes owe so far, as the sweep reckons it; null while none. */
         soFar: amountSchema.nullable(),
@@ -70,7 +70,7 @@ export const billingUsageSchema = z
         usage: usageStepSchema,
       })
       .strict(),
-    /** Sign-in codes sent for the company this cycle: tracked, never billed (`M12-33`). */
+    /** Sign-in codes sent for the company this cycle: tracked, never billed. */
     otpCodes: z.number().int().nonnegative(),
     /** Extra charges so far and the payment that carries them; null on a trial or with none. */
     extraCharges: z.object({ total: amountSchema, billsOn: instant }).strict().nullable(),
@@ -87,7 +87,7 @@ export const USAGE_SIGNAL_METERS = [
 ] as const;
 export type UsageSignalMeter = (typeof USAGE_SIGNAL_METERS)[number];
 
-/** Which meter is at its cap or paused, with no figure (`M12-56`): what any member may see. */
+/** Which meter is at its cap or paused, with no figure: what any member may see. */
 export const billingUsageSignalsSchema = z
   .object({
     signals: z
@@ -104,7 +104,7 @@ export const billingUsageSignalsSchema = z
   .strict();
 export type BillingUsageSignals = z.infer<typeof billingUsageSignalsSchema>;
 
-/** The meters whose events the ledger panel lists (`M12-36`). */
+/** The meters whose events the ledger panel lists. */
 export const USAGE_EVENT_METERS = ['voice_minutes', 'otp_delivery'] as const;
 export type UsageEventMeter = (typeof USAGE_EVENT_METERS)[number];
 
@@ -134,8 +134,8 @@ export type BillingUsageEvent = z.infer<typeof usageEventSchema>;
 const notFound = errorEnvelope(baseError('NOT_FOUND'));
 
 /**
- * What the usage screen reads (`SCR-M12-04`). Every route is a read, so no billing state refuses
- * one (`BM-32`). `signals` answers any member; the figures and the events are the Owner's (`M12-36`).
+ * What the usage screen reads. Every route is a read, so no billing state refuses
+ * one. `signals` answers any member; the figures and the events are the Owner's.
  */
 export const billingUsageContract = c.router({
   usage: {

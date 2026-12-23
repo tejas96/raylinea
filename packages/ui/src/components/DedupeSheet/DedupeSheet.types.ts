@@ -3,7 +3,7 @@ import type { DedupeChoice, LeadStage } from '@raylinea/domain';
 import type { StageTrackWords } from '../StageTrack/StageTrack.types';
 
 /**
- * The record a number already belongs to, as the sheet may show it (`M02-08`): one the person may
+ * The record a number already belongs to, as the sheet may show it: one the person may
  * open shows who it is; one outside their scope shows nothing of itself — only the three facts.
  */
 export type DedupeSheetRecord =
@@ -46,12 +46,12 @@ export interface DedupeSheetWords {
   lastContactLabel: TranslatedText;
   /** The owner fact while the lead waits unassigned — "No owner yet". */
   noOwner: TranslatedText;
-  /** The stage's word (`M02-41`). */
+  /** The stage's word. */
   stage: TranslatedText;
   /** "4 days ago", or "Not contacted yet". */
   lastContact: TranslatedText;
   stageTrack: StageTrackWords;
-  /** Open existing — or, outside the person's scope, "Ask Rajesh to share it" (`M02-08`). */
+  /** Open existing — or, outside the person's scope, "Ask Rajesh to share it". */
   openExisting: DedupeChoiceWords;
   logEnquiry: DedupeChoiceWords;
   keepBoth: DedupeChoiceWords;
@@ -60,14 +60,14 @@ export interface DedupeSheetWords {
   reasonPlaceholder: TranslatedText;
   /** The reason box's confirm — asleep until a reason is typed. */
   keepBothConfirm: TranslatedText;
-  /** "Close this and nothing is created." (`M02-09`). */
+  /** "Close this and nothing is created.". */
   nothingCreated: TranslatedText;
   /** The line under a choice while its act waits — "Logging the enquiry…". */
   waiting: Readonly<Record<DedupeChoice, TranslatedText>>;
 }
 
 /**
- * The duplicate sheet (`M02-08`, `M02-09`, `M02-66`): the record a typed number already belongs
+ * The duplicate sheet: the record a typed number already belongs
  * to, its three facts — owner, stage, last contact — and exactly three choices, each with one line
  * under it: *Open existing* (an ask to the owner when the record is outside the person's scope),
  * *Log enquiry on it*, and *Keep both leads*, which opens a reason box whose confirm sleeps until

@@ -4,9 +4,9 @@ import type { FocusAfter } from '../../primitives/FocusAfter';
 import type { EarlierPlanWords } from './ProjectMoney.parts.types';
 
 /**
- * A project's money (`SCR-M11-02`, design A "Quiet Ledger"): the hero with what to collect now and
+ * A project's money (design A "Quiet Ledger"): the hero with what to collect now and
  * the money bar, the parts as a timeline, the money received. Every figure is the server's; this
- * draws it through the market's format and never works one out (`F4-04`).
+ * draws it through the market's format and never works one out.
  */
 
 /** The read the screen draws: waiting, failed with its retry, or the payments. */
@@ -51,14 +51,14 @@ export interface ProjectMoneyWords {
   readonly receiptPdf: TranslatedText;
   readonly receiptPhoto: TranslatedText;
   readonly addReceiptPhoto: TranslatedText;
-  /** A payment whose photo is still uploading after its save (`M11-37`). */
+  /** A payment whose photo is still uploading after its save. */
   readonly photoAttaching: TranslatedText;
   readonly reverse: TranslatedText;
   readonly waive: TranslatedText;
   readonly shareRequest: TranslatedText;
   readonly partMenu: (part: string) => TranslatedText;
   readonly entryMenu: (receipt: string) => TranslatedText;
-  /** The folded earlier plan under the live one (`T-M06-025`, `M11-14`). */
+  /** The folded earlier plan under the live one. */
   readonly earlier: EarlierPlanWords;
   readonly noScheduleTitle: TranslatedText;
   readonly noScheduleBody: TranslatedText;
@@ -68,14 +68,14 @@ export interface ProjectMoneyWords {
   readonly retry: TranslatedText;
   readonly offline: TranslatedText;
   readonly days: (count: number) => TranslatedText;
-  /** A part's state as its mark says it: glyph, word and tint (`F7-12`). */
+  /** A part's state as its mark says it: glyph, word and tint. */
   readonly state: (state: string) => TranslatedText;
 }
 
 export interface ProjectMoneyProps {
   readonly read: ProjectMoneyRead;
   readonly words: ProjectMoneyWords;
-  /** A money act needs the server (`M11-06`): offline, the acts are inert and say why. */
+  /** A money act needs the server: offline, the acts are inert and say why. */
   readonly online: boolean;
   readonly onCollect: (partId: string) => void;
   readonly onRecord: (partId: string) => void;
@@ -83,7 +83,7 @@ export interface ProjectMoneyProps {
   readonly onWaive: (partId: string) => void;
   readonly onShareRequest: (partId: string) => void;
   readonly onShareReceipt: (entryId: string) => void;
-  /** Open the payment's receipt PDF — made on the first ask (`M11-41`). */
+  /** Open the payment's receipt PDF — made on the first ask. */
   readonly onReceiptPdf: (entryId: string) => void;
   /** Add a receipt photo to a payment saved without one. */
   readonly onAddPhoto: (entryId: string) => void;
@@ -109,7 +109,7 @@ export interface MoneyCardWords {
 }
 
 /**
- * The project's Money card (`M11-52`'s one mirror): collected of total, the part due now with its
+ * The project's Money card: collected of total, the part due now with its
  * days, and its one act — share the request, which writes no money — beside the way into payments.
  */
 export interface MoneyCardProps {

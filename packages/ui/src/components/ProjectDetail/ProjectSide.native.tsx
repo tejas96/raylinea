@@ -32,7 +32,7 @@ export function ProjectJourney(props: ProjectDetailProps) {
 }
 
 /**
- * The deal behind the project on the phone too (`M08-16`: one screen holds the whole project): the
+ * The deal behind the project on the phone too (one screen holds the whole project): the
  * customer with their number, who manages it, and the design and proposal it will point at once
  * their modules land — none linked yet, said so.
  */
@@ -100,8 +100,8 @@ function Quiet({ children }: { children: ProjectDetailProps['words']['noneLinked
 }
 
 /**
- * The latest of what happened on the project, newest first — the product's one timeline
- * (`M08-17`), each entry drawn as the lead's timeline draws it.
+ * The latest of what happened on the project, newest first — the product's one timeline,
+ * each entry drawn as the lead's timeline draws it.
  */
 export function ProjectActivity({ project, words }: ProjectDetailProps) {
   return (

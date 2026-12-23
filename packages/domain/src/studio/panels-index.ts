@@ -1,5 +1,5 @@
 /**
- * The Panels step on the index (`T-M05-004`): what a screen and the api read of a design's panels. What
+ * The Panels step on the index: what a screen and the api read of a design's panels. What
  * lays them out is on the kernel (`panels-kernel.ts`).
  */
 

@@ -7,7 +7,7 @@ import { LEAD } from './proposals-fixtures';
 import { provided, refusalWith, sell } from './proposals-origin';
 
 /**
- * The start sheet's *With 3D design* through the real client (`T-M05-001b`): a design the lead
+ * The start sheet's *With 3D design* through the real client: a design the lead
  * refuses says why on the sheet, and that word leaves once the person picks another way — it never
  * stands over a later start's own answer.
  */

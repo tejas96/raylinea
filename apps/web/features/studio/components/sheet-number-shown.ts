@@ -5,7 +5,7 @@ import type { MarketFormat } from '@raylinea/ui';
 const PERCENT = 100;
 
 /**
- * A sheet's number as it reads (`T-M05-002`, part e): a length as a roof's height reads, a slope in
+ * A sheet's number as it reads: a length as a roof's height reads, a slope in
  * degrees — rise in 12 where feet are used — a valley's place in per cent, a count as it is.
  */
 export function numberShownBy(format: MarketFormat, units: MeasurementSystem) {

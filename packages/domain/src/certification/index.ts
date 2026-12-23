@@ -1,10 +1,9 @@
 /**
- * `pack.certification-schemes` (`F1-19`, `F1-20`) and the rules that read it: whether a market
+ * `pack.certification-schemes` and the rules that read it: whether a market
  * declares a scheme, what a picker badges, whether an item holds one, and which required
- * schemes a market never declared. The India instance is `IN_CERTIFICATION_SCHEMES` (`F1-44`,
- * `F1-45`).
+ * schemes a market never declared. The India instance is `IN_CERTIFICATION_SCHEMES`.
  *
- * The catalog item is `M01`'s and the Generate-time gate is `M06`'s; neither is here. This
+ * The catalog item is onboarding's and the Generate-time gate is proposals'; neither is here. This
  * package supplies the market facts both of them run on.
  */
 export type {

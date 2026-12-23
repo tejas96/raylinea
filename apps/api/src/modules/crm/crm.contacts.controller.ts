@@ -11,7 +11,7 @@ import { readerOf } from './internal/reader';
 const ADD_EDIT = { capability: 'crm.add_edit_leads' } as const;
 
 /**
- * A customer's contacts (`M02-34`): changed under the add-and-edit grant, as record edits in the
+ * A customer's contacts: changed under the add-and-edit grant, as record edits in the
  * billing matrix; the role labels are every member's to read.
  */
 @Controller()

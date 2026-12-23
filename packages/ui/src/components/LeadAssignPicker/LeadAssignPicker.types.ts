@@ -2,7 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { LeadActFailure, Read } from '@raylinea/domain';
 import type { AssignPickerPerson, AssignPickerWords } from '../AssignPicker/AssignPicker.types';
 
-/** How the last assign came back undone: someone assigned the lead first (`M02-67`), or it failed. */
+/** How the last assign came back undone: someone assigned the lead first, or it failed. */
 export type LeadAssignReturned =
   | {
       readonly kind: 'already_assigned';
@@ -42,9 +42,9 @@ export interface LeadAssignPickerWords {
 }
 
 /**
- * **The owner chip's picker on Lead Detail** (`M02-29`), both platforms: the inbox's own
+ * **The owner chip's picker on Lead Detail**, both platforms: the inbox's own
  * `AssignPicker`, with the same people and the same open and overdue counts. The assign out is the
- * picked person's row line; one that came back undone — someone assigned it first (`M02-67`), or
+ * picked person's row line; one that came back undone — someone assigned it first, or
  * it failed — stays on that row saying why.
  */
 export interface LeadAssignPickerProps {

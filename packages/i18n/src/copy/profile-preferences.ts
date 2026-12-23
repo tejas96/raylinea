@@ -1,8 +1,8 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
- * The words of Profile & preferences (`SCR-M01-11`), for the view domain's
+ * The words of Profile & preferences, for the view domain's
  * `profilePreferencesView` decides — authored once for both platforms (Law 11). Each language is
- * named in its own script by `LANGUAGES`, never here (`F3-03`); the market's name is the pack's.
+ * named in its own script by `LANGUAGES`, never here; the market's name is the pack's.
  */
 
 import {
@@ -93,7 +93,7 @@ export interface ProfilePreferencesWords {
     readonly about: { readonly label: TranslatedText; readonly line: TranslatedText };
     readonly whyBilling: { readonly label: TranslatedText; readonly line: TranslatedText };
     readonly groups: Readonly<Record<NotificationTypeGroup, TranslatedText>>;
-    /** Under a switch whose last write was refused (D219). */
+    /** Under a switch whose last write was refused. */
     readonly notSaved: TranslatedText;
   };
   /** The push read's frames: its loading bars' name, and its error banner. */

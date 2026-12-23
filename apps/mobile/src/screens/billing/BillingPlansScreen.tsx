@@ -14,7 +14,7 @@ import { ShellPage } from '../shell/components/ShellPage';
 import { usePlansAdapter } from './hooks/use-plans-adapter';
 
 /**
- * The plans on the phone (`SCR-M12-03`, the 375 frames), opened by `Change plan` and the trial's
+ * The plans on the phone (the 375 frames), opened by `Change plan` and the trial's
  * `Pick a plan`: the plans page's bar with its way back to Billing, the body in one column, and
  * the review as the sheet that rises from the act. What is read and acted on is
  * `usePlanSelectionScreen`'s and what is drawn `planSelectionPageOf`'s, the web's too.

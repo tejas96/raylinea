@@ -27,7 +27,7 @@ import {
 import { packDay, packWord } from '../support/project-facts';
 
 /**
- * `/projects/<id>` (`SCR-M08-02`): the project manager or the owner, come to move the job on or say
+ * `/projects/<id>`: the project manager or the owner, come to move the job on or say
  * why a paper does not apply. A project starts only from *Mark won* on its lead, so the first flow
  * drives that sheet from the lead page to the project at Won; the others start theirs through the
  * api (`support/project.ts`), as the sheet sends it. The title carries the manager and the install

@@ -1,4 +1,4 @@
-/* SheetAccelerator — the add sheet's spreadsheet tile (`SCR-M01-16`); see CatalogItemForm.css.
+/* SheetAccelerator — the add sheet's spreadsheet tile; see CatalogItemForm.css.
    White at e2 over the sheet, its corner the board's 18; a page ground (Ground.css). Two classes:
    `Pressable`'s reset loads later and would clear a one-class fill. */
 

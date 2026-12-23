@@ -12,7 +12,7 @@ interface Held extends SteelSplitFrame {
 }
 
 /**
- * How it is built (`T-M05-005`, `P06`) frames every table whole, the card under it: as the view opens and
+ * How it is built frames every table whole, the card under it: as the view opens and
  * at each step (`again`), where a view the person moved keeps its zoom; a step on the same rows asks the
  * same frame, which moves nothing. The frame stays after × (it goes with the step);
  * opening the view again frames the rows again.

@@ -10,7 +10,7 @@ import type {
 } from '@raylinea/domain';
 
 /**
- * The weather view of the Structure step (`T-M05-005`): one chip a fact, each with one
+ * The weather view of the Structure step: one chip a fact, each with one
  * short line, one picture on the customer's own roof and its source. Facts only: never a word about
  * the steel. The words are the screen's; this names what each chip shows.
  */

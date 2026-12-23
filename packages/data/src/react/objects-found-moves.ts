@@ -11,7 +11,7 @@ import {
 import { objectOfFound } from './objects-screen-of';
 
 /**
- * The found things' acts (`T-M05-003`, frames 1 to 4): Add all, Check one by one with Keep, Remove
+ * The found things' acts (frames 1 to 4): Add all, Check one by one with Keep, Remove
  * and Change kind, each going on to the next by itself. A removed find is remembered, so it never
  * comes back when the scan is read again.
  */

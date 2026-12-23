@@ -17,7 +17,7 @@ import type { SteelNote } from './steel-said';
 export type { SteelClash, SteelNote } from './steel-said';
 
 /**
- * What the steel maker gives (`T-M05-005`): every bar and every small part of the rows, as typed
+ * What the steel maker gives: every bar and every small part of the rows, as typed
  * arrays the page draws with one instanced mesh a shape and a worker hands over without a copy. Each
  * maker of a frame — the tilted frame, the weights frame, the sloped roofs' frames — writes through
  * the one set of emitters here, so a new kind of part never changes this shape.

@@ -15,7 +15,7 @@ import {
 } from './support';
 
 /**
- * An own SKU from the single form, on the wire (`M01-36`, `M01-39`, `M01-42`; AC-2, AC-7, AC-10):
+ * An own SKU from the single form, on the wire:
  * a spec failing its kind's gate is 400 at the field with nothing written; a claim the market
  * does not hold is 422 at its path; a body pre-filled from a platform item carries only what it
  * names; archive and unarchive keep the row and every rate entry; each act records one entry.

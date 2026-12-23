@@ -5,7 +5,7 @@ import type { ExplainerProps } from '../Explainer/Explainer.types';
 
 /**
  * The tinted block above a locked code field or under a finding: the words carry the reason, the
- * tint is the second channel — never colour alone (`F7-12`).
+ * tint is the second channel — never colour alone.
  */
 export interface TintedBlockProps {
   /** A reason's tone, or a calm note's: `success` an answer given, `neutral` what happened. */
@@ -23,7 +23,7 @@ export interface TintedBlockProps {
   announce?: BlockAnnouncement;
   /**
    * The title is the page's heading: a failure that takes the heading's place holds what went
-   * wrong and what fixes it as one message (`SCR-M01-04`, `m-error`). Drawn in the `h3` role in the
+   * wrong and what fixes it as one message (`m-error`). Drawn in the `h3` role in the
    * tone's ink; on the web it is the document's `h1`, so the screen that sets it draws no other.
    */
   heading?: boolean;

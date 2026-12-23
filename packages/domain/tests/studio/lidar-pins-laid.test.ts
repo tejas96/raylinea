@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { lidarPinsLaidOf, PIN_LIFT_PX, type PinAsk } from '../../src/studio/lidar-pins-laid';
 
 /**
- * Where LiDAR's pins stand (`T-M05-002`, the LiDAR board, frames 5–7; L6): a dot on its roof and a
+ * Where LiDAR's pins stand (the LiDAR board, frames 5–7; L6): a dot on its roof and a
  * short number over it; none for a roof off the frame or under a control; near an edge the number
  * moves in and the dot stays; close ones join into one mark.
  */

@@ -7,7 +7,7 @@ import { FieldSaveLine, StepHint } from './StepParts';
 import { termsDefaultSave, termsField, termsSave } from './step-fields';
 
 /**
- * Step 9 (`M06-15`, `T-M06-011`): the terms in the one rich-text field, with their count and page
+ * Step 9: the terms in the one rich-text field, with their count and page
  * estimate. *Save as company default* is drawn only for who may set the company's terms; anyone
  * else reads that the change stays on this proposal.
  */

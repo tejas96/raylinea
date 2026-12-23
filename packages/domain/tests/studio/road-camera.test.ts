@@ -70,7 +70,7 @@ function within(camera: RoadCamera, drawn: readonly { x: number; y: number }[], 
   });
 }
 
-describe('the angle of view at a zoom (T-M05-002, part i)', () => {
+describe('the angle of view at a zoom', () => {
   it('is 90° at zoom 1 and 52° where a phone opens, near zoom 2', () => {
     expect(roadAcrossDeg(1)).toBeCloseTo(90, 6);
     expect(roadAcrossDeg(PHONE.zoom)).toBeCloseTo(51.978467167666025, 6);

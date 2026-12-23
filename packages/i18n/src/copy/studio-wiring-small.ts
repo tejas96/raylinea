@@ -5,7 +5,7 @@ import { sentencesOf } from './list-of';
 
 type T = Translator['t'];
 
-/** A small inverter under each panel (`T-M05-006`, `E12`, `E21`): lines to the meter, no strings. */
+/** A small inverter under each panel: lines to the meter, no strings. */
 const SMALL = {
   count: /*i18n*/ { id: '{count, plural, one {# small inverter} other {# small inverters}}' },
   lines: /*i18n*/ {

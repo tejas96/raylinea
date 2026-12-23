@@ -2,7 +2,7 @@ import type { PublicPricingRead } from '@raylinea/contracts';
 import type { ApiClient } from '../client/client';
 import { normalizeClientError, toApiError } from '../errors/errors';
 
-/** A market's public price list (`SCR-M12-01`): read before any account exists. */
+/** A market's public price list: read before any account exists. */
 export interface PricingRepository {
   /** `null` when the market publishes no prices — the page's empty state, never a failure. */
   current(marketCode: string, signal?: AbortSignal): Promise<PublicPricingRead | null>;

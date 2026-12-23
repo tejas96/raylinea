@@ -18,7 +18,7 @@ export type StoredPackKey = Exclude<keyof MarketPack, 'market' | 'version'>;
 /**
  * One schema per stored key, each typed to its key's own type — a key added to `MarketPack`
  * fails to compile here until its schema exists, and a schema whose output drifts from the key's
- * type fails the same way (`F1-02`). Key order is `PACK_KEYS`'s.
+ * type fails the same way. Key order is `PACK_KEYS`'s.
  */
 export const PACK_SCHEMAS: {
   readonly [K in StoredPackKey]: z.ZodType<MarketPack[K], z.ZodTypeDef, unknown>;
@@ -48,7 +48,7 @@ export type StoredPackRead =
 const PAYLOAD_SCHEMA = z.object(PACK_SCHEMAS);
 
 /**
- * A stored pack, validated WHOLE before anything reads it (`F1-01`, `F1-02`): the envelope's
+ * A stored pack, validated WHOLE before anything reads it: the envelope's
  * market and revision through their constructors, then every key's interior through its schema,
  * every brand re-minted by its owner. The row is untrusted however it was written — a hand, a
  * file, or code older than the code reading it — so nothing partial is ever returned.
@@ -110,7 +110,7 @@ function issuesOf(issue: z.ZodIssue): PackIssue[] {
  * Every property the row holds that the code does not declare, named and never served. A release
  * rolls machine by machine, so old code reads a row newer code published: a field it does not know
  * is dropped rather than refused, and a field it NEEDS that the row lacks is still a failure
- * (expand, then contract — `docs/engineering/09-observability-and-ops.md`).
+ * (expand, then contract).
  */
 function droppedKeys(stored: unknown, kept: unknown, path: readonly string[]): PackIssue[] {
   if (Array.isArray(stored) && Array.isArray(kept)) {

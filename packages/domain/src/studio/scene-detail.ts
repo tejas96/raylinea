@@ -1,5 +1,5 @@
 /**
- * How much detail the 3D view draws (`T-M05-002`, *Look and motion*, G034): a weak phone shows less
+ * How much detail the 3D view draws (*Look and motion*, G034): a weak phone shows less
  * detail and the same numbers. The view starts at full detail, a step lower on a small device, and
  * steps down once more each time it draws slowly while it moves — the models' own motion is the
  * first thing given up (`still`), before any pixel or shadow; it never steps back up while it
@@ -78,7 +78,7 @@ export function sceneDetailAtStart({ cores, memoryGb }: DeviceHints): SceneDetai
 }
 
 /**
- * Sunlight on the whole street, or on the roofs alone (`T-M05-002`, S2.6): a small device — the
+ * Sunlight on the whole street, or on the roofs alone (S2.6): a small device — the
  * one the view opens a step lower on — works the roofs alone and says so; the street's colours
  * would keep it busy for many seconds.
  */

@@ -1,4 +1,4 @@
-// A screen file holds markup and its platform adapters (`T-SHELL-015`, F7-30): what both platforms
+// A screen file holds markup and its platform adapters: what both platforms
 // decide is decided once, in the screen's packages/data hook, over packages/domain. So a screen
 // calls no packages/domain function — it imports from domain only constants (UPPER_SNAKE) and
 // types. A function renamed on import (`fn as other`) is the same call.

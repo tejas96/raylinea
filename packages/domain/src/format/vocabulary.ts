@@ -1,35 +1,34 @@
 import type { PackLabel } from './languages';
 
 /**
- * `F1-22` — the display vocabularies half of `pack.formats`: what a user READS for a canonical
- * machine value. The machines themselves keep market-neutral value names everywhere (`F1-09`);
- * `M08` owns the project chain, `M11` the payment ledger, and neither carries a label.
+ * The display vocabularies half of `pack.formats`: what a user READS for a canonical
+ * machine value. The machines themselves keep market-neutral value names everywhere: the
+ * projects module owns the project chain, payments the payment ledger, and neither carries a label.
  *
- * **Every key here is an open-set string, and that is deliberate.** `F1-09` validates market
- * vocabularies against the pack rather than baking one market's set into a `pg` enum or a union,
- * and `M08`'s stage machine is not authored yet (Law 9) — a closed union would either invent it
- * or block this key on it. A reader returns `null` for an undeclared key rather than guessing.
+ * **Every key here is an open-set string, and that is deliberate.** Market
+ * vocabularies are validated against the pack, so one market's set is never baked into a `pg` enum
+ * or a union. A reader returns `null` for an undeclared key rather than guessing.
  *
  * A label is per language (`PackLabel`) and lives on the pack, not in `packages/i18n`, so a label
- * change stays a pack revision (`F1-11`)
- * instead of a catalog release. Names in the never-translated set — `DISCOM` above all (`F3-08`,
- * `F1-51`) — carry `en` alone and read identically everywhere by construction.
+ * change stays a pack revision
+ * instead of a catalog release. Names in the never-translated set — `DISCOM` above all
+ * — carry `en` alone and read identically everywhere by construction.
  */
 
-/** One canonical stage's label. `stage` is `M08`'s value name, never a market's word (`F1-09`). */
+/** One canonical stage's label. `stage` is projects' value name, never a market's word. */
 export interface StageLabel {
   readonly stage: string;
   readonly label: PackLabel;
 }
 
-/** One blocker party's label — who a project is waiting on (`F1-22`; `M08` owns the blocker). */
+/** One blocker party's label — who a project is waiting on (projects owns the blocker). */
 export interface BlockerPartyLabel {
   readonly party: string;
   readonly label: PackLabel;
 }
 
 /**
- * One wait reason's label (`M08-29`): the reason CLASS is a closed, market-neutral set
+ * One wait reason's label: the reason CLASS is a closed, market-neutral set
  * (`projects/vocabulary.ts`); the pack supplies only what a user reads for it.
  */
 export interface BlockerReasonLabel {
@@ -38,8 +37,7 @@ export interface BlockerReasonLabel {
 }
 
 /**
- * One payment mode's display name. The MODE is `pack.payment-rails` vocabulary (`F1-18`,
- * `rails/pack.ts`) and the NAME is this key's (§F1.2's assignment ruling), so the two are
+ * One payment mode's display name. The MODE is `pack.payment-rails` vocabulary (`rails/pack.ts`) and the NAME is this key's, so the two are
  * declared once each and a market renames without touching the ledger.
  */
 export interface PaymentModeLabel {
@@ -50,9 +48,9 @@ export interface PaymentModeLabel {
 export interface DisplayVocabulary {
   readonly stages: readonly StageLabel[];
   /**
-   * The stages a project may pass without entering (`F1-22`). Names stages, never removes them:
-   * a skipped stage stays in `M08`'s chain. The INCENTIVE stage's skippability is computed from
-   * the deal by `subsidy/path.ts` (`F1-35`) — this list is the market's static declaration.
+   * The stages a project may pass without entering. Names stages, never removes them:
+   * a skipped stage stays in projects' chain. The INCENTIVE stage's skippability is computed from
+   * the deal by `subsidy/path.ts` — this list is the market's static declaration.
    */
   readonly skippableStages: readonly string[];
   readonly blockerParties: readonly BlockerPartyLabel[];
@@ -60,17 +58,17 @@ export interface DisplayVocabulary {
   readonly paymentModes: readonly PaymentModeLabel[];
 }
 
-/** The market's label for a stage, or `null` where it declares none (`F1-09`). */
+/** The market's label for a stage, or `null` where it declares none. */
 export function stageLabel(vocabulary: DisplayVocabulary, stage: string): PackLabel | null {
   return vocabulary.stages.find((declared) => declared.stage === stage)?.label ?? null;
 }
 
-/** The market's label for a blocker party, or `null` where it declares none (`F1-09`). */
+/** The market's label for a blocker party, or `null` where it declares none. */
 export function blockerPartyLabel(vocabulary: DisplayVocabulary, party: string): PackLabel | null {
   return vocabulary.blockerParties.find((declared) => declared.party === party)?.label ?? null;
 }
 
-/** The market's label for a wait reason, or `null` where it declares none (`F1-09`). */
+/** The market's label for a wait reason, or `null` where it declares none. */
 export function blockerReasonLabel(
   vocabulary: DisplayVocabulary,
   reason: string,
@@ -78,22 +76,22 @@ export function blockerReasonLabel(
   return vocabulary.blockerReasons.find((declared) => declared.reason === reason)?.label ?? null;
 }
 
-/** The market's display name for a payment mode, or `null` where it declares none (`F1-09`). */
+/** The market's display name for a payment mode, or `null` where it declares none. */
 export function paymentModeLabel(vocabulary: DisplayVocabulary, mode: string): PackLabel | null {
   return vocabulary.paymentModes.find((declared) => declared.mode === mode)?.label ?? null;
 }
 
-/** `F1-22` — whether the market lets a project pass this stage without entering it. */
+/** Whether the market lets a project pass this stage without entering it. */
 export function isSkippableStage(vocabulary: DisplayVocabulary, stage: string): boolean {
   return vocabulary.skippableStages.includes(stage);
 }
 
 /**
- * India (`F1-51`). Every stage of `M08`'s chain is labelled, because a payment tranche falls due on
- * one and the Payment terms page names it (`SCR-M01-20`); `F1-51` fixes two of the nine, and the
- * other seven take neutral words. The blocker party is the one the PRD names.
+ * India. Every stage of projects' chain is labelled, because a payment tranche falls due on
+ * one and the Payment terms page names it; two of the nine carry India's own words, and the
+ * other seven take neutral ones. The blocker parties are the four of `projects/vocabulary.ts`.
  *
- * `DISCOM` is an operator-class name in the never-translated set (`F3-08`), so its stage and its
+ * `DISCOM` is an operator-class name in the never-translated set, so its stage and its
  * party carry `en` alone: "DISCOM inspection" reads the same in Marathi, and three identical
  * strings would be three places to get it wrong.
  */
@@ -121,11 +119,11 @@ export const IN_VOCABULARY: DisplayVocabulary = {
     },
     { stage: 'handed_over', label: { en: 'Handed over', hi: 'सौंप दिया', mr: 'सुपूर्द' } },
   ],
-  /** `F1-51`, per `F1-35`. */
+  /** The stages a project may skip. */
   skippableStages: ['incentive_claimed'],
   /**
-   * `company` is the tenant itself, read in the first person (`M08-20`); `utility` is `F1-51`'s
-   * DISCOM, never translated (`F3-08`).
+   * `company` is the tenant itself, read in the first person; `utility` is the
+   * DISCOM, never translated.
    */
   blockerParties: [
     { party: 'company', label: { en: 'Us', hi: 'हम', mr: 'आम्ही' } },
@@ -168,7 +166,7 @@ export const IN_VOCABULARY: DisplayVocabulary = {
     { reason: 'other', label: { en: 'Something else', hi: 'कुछ और', mr: 'इतर काही' } },
   ],
   /**
-   * One name per mode `IN_PAYMENT_RAILS` declares (`F1-18`). `UPI` is the market's own word, not
+   * One name per mode `IN_PAYMENT_RAILS` declares. `UPI` is the market's own word, not
    * translated copy; `neft` stands for every bank transfer (NEFT, RTGS, IMPS).
    */
   paymentModes: [

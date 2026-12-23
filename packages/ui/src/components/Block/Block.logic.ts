@@ -25,7 +25,7 @@ export function spokenCountOf(shownCount: string, countLabel: TranslatedText | u
  * **What the header draws**, or `null` when it has nothing at all. The title row draws for a
  * title, a count OR a badge — the heading is the optional part: it used to render inside the
  * `title` branch, so an overline-only block (`overline="AGENT CALLS"`, `count={6}` — the
- * `SCR-M07-01` / `M13-10` shape) drew an empty row and dropped the numeral.
+ * shape) drew an empty row and dropped the numeral.
  */
 export function blockHeaderOf(
   parts: Pick<BlockFrameProps, 'overline' | 'title' | 'meta' | 'action' | 'badge'> & {

@@ -30,9 +30,9 @@ export interface StepPlace {
 }
 
 /**
- * The steps a person works in today: the roof, what stands on and round it (`T-M05-003`), the
- * panels (`T-M05-004`), the steel under them (`T-M05-005`), then the wiring to the meter
- * (`T-M05-006`). A place that acts by the step in hand answers for each of them in a
+ * The steps a person works in today: the roof, what stands on and round it, the
+ * panels, the steel under them, then the wiring to the meter.
+ * A place that acts by the step in hand answers for each of them in a
  * `Record<StepInHand, …>`, so a new step does not build until every place has its answer.
  */
 export const STEPS_IN_HAND = [

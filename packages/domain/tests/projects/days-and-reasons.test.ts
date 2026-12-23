@@ -59,7 +59,7 @@ describe('isPromisableInstallDate — a promised date is today or later', () => 
   });
 });
 
-describe('decideCancel — from any stage but the two ends (M08-51)', () => {
+describe('decideCancel — from any stage but the two ends', () => {
   it.each([
     ['won', null],
     ['incentive_claimed', null],

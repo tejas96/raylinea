@@ -16,12 +16,12 @@ import { freshMobile } from '../support/phone';
 import { passTheOwnersMark } from '../support/shell';
 
 /**
- * `/more/profile` (`SCR-M01-11`): the person's own page — their name and role, then the languages
+ * `/more/profile`: the person's own page — their name and role, then the languages
  * in their own scripts and the measurements, each applied as it is touched and kept by the server
- * across a reload, with no Save; a renewed token reads the person again, once; a language redraws the page in place (`F3-03`, `F3-04`, `F3-23`);
+ * across a reload, with no Save; a renewed token reads the person again, once; a language redraws the page in place;
  * a push group switched off stays off across a reload and a language change, and the Owner's
- * Billing stays on, locked (`F6-15`); *Edit name* changes the name in a panel, and the page and the
- * account menu follow (`T-M01-011c`).
+ * Billing stays on, locked; *Edit name* changes the name in a panel, and the page and the
+ * account menu follow.
  */
 const en = await createTranslator('en');
 const hi = await createTranslator('hi');

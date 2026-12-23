@@ -30,7 +30,7 @@ export interface SteelFrameEnvelope {
 }
 
 /**
- * A company's own frame of the steel (`T-M05-005`): kept once, for any of its designs to take. A
+ * A company's own frame of the steel: kept once, for any of its designs to take. A
  * design copies the frame whole, so a change, a new signature or the archive here moves nothing in a
  * design that took it. `version` counts the changes: a change made on an older count is refused,
  * never merged. Who signed it, their number and the day were typed from the engineer's paper, by the

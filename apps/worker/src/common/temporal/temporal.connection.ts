@@ -7,8 +7,8 @@ import { NativeConnection } from '@temporalio/worker';
 import { ENV } from '../../config/env';
 
 /**
- * The worker's connection. Same two halves of identity as the API's, through the same reader
- * (ADR-0025), and a DIFFERENT certificate and token — two identities, so a compromise of one is
+ * The worker's connection. Same two halves of identity as the API's, through the same reader,
+ * and a DIFFERENT certificate and token — two identities, so a compromise of one is
  * not a compromise of both.
  *
  * `NativeConnection`, not the client's `Connection`: a worker polls through the Rust core, and

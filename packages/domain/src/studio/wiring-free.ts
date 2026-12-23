@@ -19,8 +19,8 @@ export interface FreeJoined {
 }
 
 /**
- * Panels on no string put on the nearest string that takes them all with nothing wrong after (`T-M05-006`,
- * `E02`): the lead to it may be long, which is why the maker left them. `null` where none does.
+ * Panels on no string put on the nearest string that takes them all with nothing wrong after:
+ * the lead to it may be long, which is why the maker left them. `null` where none does.
  */
 export function freeJoined(
   document: StudioDocument,

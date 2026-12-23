@@ -1,11 +1,11 @@
 /* Checklist — the list a coordinator ticks off on a roof.
 
    A tick is a SERVER WRITE, not a checkbox flip: the box holds its previous state while the write
-   is in flight, and nothing here flips optimistically (F8-36). The toggle is a 44px target around
+   is in flight, and nothing here flips optimistically. The toggle is a 44px target around
    a 22px box — the two-rectangles rule again — and `surface="document"` drops the affordance and
    prints an empty box, because a paper checklist is ticked with a pen.
 
-   The list is a heading on the page and each step one tile (F7-49): the frame has no fill, no
+   The list is a heading on the page and each step one tile: the frame has no fill, no
    shadow and no radius, the steps stand apart by space, and a step's grey and flat rest are drawn
    by Ground.css's tiles list, so its tick box turns white.
 
@@ -129,7 +129,7 @@
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  /* The opposite of what holds it (F7-15, primitives/Ground): white inside the step's tile. Flat —
+  /* The opposite of what holds it (primitives/Ground): white inside the step's tile. Flat —
      the mark's own ring draws the box, never a shadow. */
   background: var(--hg-control-fill);
   box-shadow: inset 0 0 0 1.5px var(--mark-subtle);

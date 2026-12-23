@@ -30,7 +30,7 @@ import {
 } from './roof-mesh';
 
 /**
- * The roofs' meshes (`T-M05-002`, part e, roof looks): the kernel's model of the whole design
+ * The roofs' meshes (part e, roof looks): the kernel's model of the whole design
  * sorted by what each part wears — every wall, parapet and post in plaster; a sawtooth's glass;
  * the tops that wear the photo, laid by their east and north so the ground's picture lies on them
  * where it lies on the ground, with plaster under a face; and one mesh for each material look and

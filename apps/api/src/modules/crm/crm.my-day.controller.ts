@@ -7,8 +7,8 @@ import { CrmMyDayService } from './crm.my-day.service';
 import { readerOf } from './internal/reader';
 
 /**
- * My Day (`SCR-M07-01`): every member reads their own tasks through their lead scope — a preset
- * that reaches no lead reads an empty day — and no read is billing-gated (`M12-23`).
+ * My Day: every member reads their own tasks through their lead scope — a preset
+ * that reaches no lead reads an empty day — and no read is billing-gated.
  */
 @Controller()
 export class CrmMyDayController {

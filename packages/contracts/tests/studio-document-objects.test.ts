@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { studioDocumentSchema } from '../src';
 
 /**
- * What stands on and round the roof (`objects`, `T-M05-003`), read one release before any studio
+ * What stands on and round the roof (`objects`), read one release before any studio
  * writes it (`CLAUDE.md` §8, expand then contract): a design from before it reads with none; a
  * design that carries it reads back as sent, each size with its tier; past the cap, a repeated id
  * or a field it does not know is refused.

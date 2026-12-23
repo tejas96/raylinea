@@ -11,7 +11,7 @@ import { LoadingBars } from '../LoadingBars/LoadingBars.native';
 import type { TeamConfirmReassignProps } from './MemberCard.types';
 
 /**
- * A deactivation's open leads on the phone (`SCR-M01-12`): how many the person holds, and the row that
+ * A deactivation's open leads on the phone: how many the person holds, and the row that
  * chooses who takes them all. The row names the chosen person once picked.
  */
 export function TeamConfirmReassign({ read, to, onChoose, words }: TeamConfirmReassignProps) {

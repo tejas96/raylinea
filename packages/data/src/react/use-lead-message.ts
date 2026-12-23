@@ -13,7 +13,7 @@ export interface LeadMessageAsk {
   readonly visitId: string | null;
 }
 
-/** The message to copy (`M02-33`, `M02-47`): its text as it is composed, and whether it was handed on. */
+/** The message to copy: its text as it is composed, and whether it was handed on. */
 export interface LeadMessage {
   readonly read: Read<string>;
   /** Copied, or handed to the phone's share sheet: the act says so — and nothing claims delivery. */
@@ -28,7 +28,7 @@ function keyOf(ask: LeadMessageAsk): string {
 /**
  * Composes the tenant's template for this lead once per message asked for: the text comes back
  * ready to paste and the timeline records it was copied. A visit's confirmation is composed once —
- * asking again answers the same text (`M02-48`).
+ * asking again answers the same text.
  */
 export function useLeadMessage(leadId: string, ask: LeadMessageAsk | null): LeadMessage {
   const repositories = useRepositories();

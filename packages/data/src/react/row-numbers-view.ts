@@ -7,7 +7,7 @@ import {
   type RowShade,
 } from '@raylinea/domain';
 
-/** Tilt and gaps of the row in hand, as the screen draws them (`T-M05-004`, S33). */
+/** Tilt and gaps of the row in hand, as the screen draws them. */
 
 /** The sheet as the screen draws it. */
 export interface RowNumbersView {

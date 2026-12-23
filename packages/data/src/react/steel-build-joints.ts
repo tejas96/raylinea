@@ -9,7 +9,7 @@ import { sleeveSize, washerSize } from './steel-joint-sizes';
 import type { SteelBuildView, SteelPartLine } from './steel-views-view';
 
 /**
- * What a step of how it is built puts on its joints (`T-M05-005`): the bolts, plate washers and crush
+ * What a step of how it is built puts on its joints: the bolts, plate washers and crush
  * sleeves of the joints it tightens, each as Parts counts it; the legs' fixings and vents; each torque.
  */
 

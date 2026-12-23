@@ -34,8 +34,8 @@ import {
 } from './support';
 
 /**
- * The customer's link over its PUBLIC routes, on real project rows (`T-F5-002`, `T-F5-003`;
- * `F5-21`, `F5-24`, `F5-59`, `F5-71`, `M08-39`): a receipt's PDF and a handed-over document are
+ * The customer's link over its PUBLIC routes, on real project rows:
+ * a receipt's PDF and a handed-over document are
  * served by the token only once the page lists them, and a part long overdue withholds nothing.
  */
 
@@ -82,7 +82,7 @@ describe.skipIf(skip)('the customer’s link over its public routes, on real pro
     await world.close();
   });
 
-  it('a receipt’s kept PDF is served by the token once the page lists it, and no other file is (F5-59, M11-45)', async () => {
+  it('a receipt’s kept PDF is served by the token once the page lists it, and no other file is', async () => {
     const deal = await aWonAcceptedDeal(world, team());
     const [first] = (await paymentsOf(owner(), deal.projectId)).parts;
     const paid = await recordPayment(world.as(here.members.finance), deal.projectId, {
@@ -109,7 +109,7 @@ describe.skipIf(skip)('the customer’s link over its public routes, on real pro
     expect((await fileOf(deal.token, unlisted)).status).toBe(HttpStatus.NOT_FOUND);
   });
 
-  it('a reversed payment’s receipt stays on the page, reads reversed with its day, and its PDF is no longer served (F5-59, M11-46)', async () => {
+  it('a reversed payment’s receipt stays on the page, reads reversed with its day, and its PDF is no longer served', async () => {
     const deal = await aWonAcceptedDeal(world, team());
     const [first] = (await paymentsOf(owner(), deal.projectId)).parts;
     const paid = await recordPayment(owner(), deal.projectId, {
@@ -134,7 +134,7 @@ describe.skipIf(skip)('the customer’s link over its public routes, on real pro
     expect((await fileOf(deal.token, kept.fileId ?? '')).status).toBe(HttpStatus.NOT_FOUND);
   });
 
-  it('a done row’s paper is in the solar file and served only once the project is handed over (F5-71, M08-46)', async () => {
+  it('a done row’s paper is in the solar file and served only once the project is handed over', async () => {
     const leadId = await aLead(owner());
     await aShared(owner(), leadId);
     const { token } = await customersLink(owner(), leadId);
@@ -168,7 +168,7 @@ describe.skipIf(skip)('the customer’s link over its public routes, on real pro
     expect((await fileOf(token, randomUUID())).status).toBe(HttpStatus.NOT_FOUND);
   });
 
-  it('a part weeks overdue withholds nothing: the progress, the way to pay and the asks all stand (F5-24, M08-39)', async () => {
+  it('a part weeks overdue withholds nothing: the progress, the way to pay and the asks all stand', async () => {
     const deal = await aWonAcceptedDeal(world, team());
     await world.pools.admin.db
       .update(projectStageTransition)

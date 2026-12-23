@@ -15,7 +15,7 @@ import {
 import { companyOwner, type ProposalRecord } from './proposals.facts.repository';
 
 /*
- * What a share or a withdrawal sets moving beside its own row (`M06-45`, `M06-55`, `M06-58`): the
+ * What a share or a withdrawal sets moving beside its own row: the
  * older proposal it replaces, the lead's stage, and the one follow-up task — each inside the act's
  * transaction, after the lead and the proposal are held.
  */
@@ -24,7 +24,7 @@ export const numberOf = (stored: ProposalRecord): string | null =>
   stored.number === null ? null : proposalNumberOf(stored.number);
 
 /**
- * The proposal as the share leaves it (`M06-45`): its newest version the one the customer reads,
+ * The proposal as the share leaves it: its newest version the one the customer reads,
  * with no open and no answer yet, and every other proposal of the lead replaced by it.
  */
 export async function takeItsPlace(
@@ -54,7 +54,7 @@ export async function takeItsPlace(
   if (result.supersedesOthers) await supersedeOthers(tx, tenantId, stored);
 }
 
-/** A newer proposal went live: every other one on the lead that a link served is replaced (`M06-45`). */
+/** A newer proposal went live: every other one on the lead that a link served is replaced. */
 async function supersedeOthers(
   tx: DbTransaction,
   tenantId: string,
@@ -94,7 +94,7 @@ export async function anotherIsLive(
   return other !== undefined;
 }
 
-/** What the act did to its lead: woken if parked, moved forward where it was behind (`M06-45`). */
+/** What the act did to its lead: woken if parked, moved forward where it was behind. */
 export async function moveLead(
   tx: DbTransaction,
   locked: LockedLead,
@@ -118,7 +118,7 @@ export async function moveLead(
 }
 
 /**
- * The one open proposal follow-up of the lead (`M06-55`): raised by the first share, moved by a
+ * The one open proposal follow-up of the lead: raised by the first share, moved by a
  * later one, and always with who holds the lead now — the EPC Owner when it has no active owner.
  */
 export async function followUp(
@@ -146,7 +146,7 @@ export async function followUp(
   });
 }
 
-/** Who a proposal task goes to (`M06-55`): the lead's owner while active, else the EPC Owner, else who acted. */
+/** Who a proposal task goes to: the lead's owner while active, else the EPC Owner, else who acted. */
 export async function holderOf(tx: DbTransaction, locked: LockedLead, act: Act): Promise<string> {
   const owner = locked.lifecycle.ownerId;
   if (owner !== null && (await activeMemberOf(tx, locked.tenantId, owner)) !== null) return owner;

@@ -12,8 +12,8 @@ import {
 import { useSession } from './use-session';
 
 /**
- * The settings list behind `More` and the rows it opens (`SCR-SHELL-01`, *More: the settings
- * list*), as both platforms draw them, assembled once (Law 11, `F7-30`). The list's words are
+ * The settings list behind `More` and the rows it opens (*More: the settings
+ * list*), as both platforms draw them, assembled once. The list's words are
  * `settingsListFor`'s, from `roles`.
  */
 export interface SettingsScreen {
@@ -33,7 +33,7 @@ export interface SettingsScreen {
   readonly firstBeside: SettingsRow | null;
   /**
    * The row an address's segment names when this person's presets open it; null for any other
-   * address, which is not found (`F7-48`).
+   * address, which is not found.
    */
   openedRow(segment: string): SettingsRow | null;
 }

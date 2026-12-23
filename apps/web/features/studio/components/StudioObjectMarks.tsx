@@ -10,7 +10,7 @@ import { clearOf, clearOfKnob, figureOf, outFrom } from './object-gap-figures';
 import type { ObjectLengthInScene } from './objects-bar-note';
 import { StudioLengthLabel } from './StudioLengthLabel';
 
-/** The marks on the things in 3D (`T-M05-003`): rings, the keep-clear band, the Sun label. */
+/** The marks on the things in 3D: rings, the keep-clear band, the Sun label. */
 
 const RING_GAP_M = 0.25;
 const RING_LIFT_M = 0.05;

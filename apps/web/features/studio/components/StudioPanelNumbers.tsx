@@ -70,7 +70,7 @@ function FactLine({ name, children }: { name: TranslatedText; children: ReactNod
 }
 
 /**
- * One panel's datasheet (`T-M05-004`, S21): its shape with its size, and every number. One the
+ * One panel's datasheet: its shape with its size, and every number. One the
  * datasheet lacks says so, and a person may fill it in, for this design alone.
  */
 export function StudioPanelNumbers(facts: PickedFacts) {

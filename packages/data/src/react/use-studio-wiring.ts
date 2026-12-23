@@ -133,7 +133,7 @@ function shownIn(
 }
 
 /**
- * The Wiring step as the studio holds it (`T-M05-006`): a whole wiring offered and taken with one yes, its
+ * The Wiring step as the studio holds it: a whole wiring offered and taken with one yes, its
  * bar at rest, one part at a time over it, and what the 3D draws. The cables are worked out off the page's
  * thread; a string that a hand changed shows at once.
  */

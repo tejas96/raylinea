@@ -16,7 +16,7 @@ import {
 } from './support';
 
 /**
- * Waits on the wire (`M08-20`…`M08-22`, rulings 2026-11-10): who the project waits on, why and
+ * Waits on the wire (rulings 2026-11-10): who the project waits on, why and
  * since when — one open at a time, a reason of its party, never a day ahead — ended by a person or
  * closed by a forward move, and never moving the stage itself.
  */
@@ -68,7 +68,7 @@ describe.skipIf(skip)('the project waits, over HTTP against a migrated database'
     });
   });
 
-  it('a rejected subsidy claim is a wait on DISCOM naming the rejection and why, and the stage holds (M08-27)', async () => {
+  it('a rejected subsidy claim is a wait on DISCOM naming the rejection and why, and the stage holds', async () => {
     const { projectId } = await aWonProject(owner(), ownerId());
     const rejected = await acted(
       owner(),
@@ -88,7 +88,7 @@ describe.skipIf(skip)('the project waits, over HTTP against a migrated database'
     });
   });
 
-  it("each act lands on the lead's one timeline with who did it, newest first, nothing editable (M08-17)", async () => {
+  it("each act lands on the lead's one timeline with who did it, newest first, nothing editable", async () => {
     const { projectId, leadId } = await aWonProject(owner(), ownerId());
     await acted(owner(), projectId, 'move', { to: 'material_ordered' });
     await acted(owner(), projectId, 'wait', aWait());

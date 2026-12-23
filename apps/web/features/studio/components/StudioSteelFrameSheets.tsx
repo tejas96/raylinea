@@ -65,7 +65,7 @@ function Sheet({
 }
 
 /**
- * A pergola (`T-M05-005`, `R18`): its posts apart at most, how rain goes, and its head room under the
+ * A pergola: its posts apart at most, how rain goes, and its head room under the
  * lowest steel against what is asked, with *Raise* where it falls short. Its beams are an engineer's.
  * Every length is in the design's units, shown and typed alike, as every other length of the steel.
  */
@@ -132,7 +132,7 @@ export function StudioSteelPergola({
 }
 
 /**
- * Rail-less clamp points with no rib in the panel's range (`T-M05-005`, `R23`): how many, what *Fit to
+ * Rail-less clamp points with no rib in the panel's range: how many, what *Fit to
  * the ribs* would leave, and the two ways on — the slide in Panels with one yes, or rails.
  */
 export function StudioSteelRibs({

@@ -6,7 +6,7 @@ import { box, designOf, FACTS, kindOf, roofOf, SHED, stairOn, TERRACE } from './
 import { LEAN, SLIDE, shaped, sheetOf } from './roof-sheet-support';
 
 /**
- * A roof's sheet and a side's sheet (`T-M05-002`, part e, board section 6): one row per value, a
+ * A roof's sheet and a side's sheet: one row per value, a
  * row the roof has no use for left out, and the amber dot only where something waits for a person.
  */
 describe('the height slider’s floors', () => {

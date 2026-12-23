@@ -4,7 +4,7 @@ import { minorUnitsToDecimal } from '@raylinea/domain/server';
 import { sitePinOf } from './site-pin';
 
 /**
- * A lead's editable facts (`M02-36`, `M02-37`, `M02-39`), each as the timeline records it — text,
+ * A lead's editable facts, each as the timeline records it — text,
  * an amount, a vocabulary key, `true` or `false`; `null` is a gap.
  */
 export type LeadFieldTexts = Readonly<Record<LeadField, string | null>>;
@@ -110,7 +110,7 @@ export interface FieldChange {
 
 /**
  * The fields an edit changes, in the contract's field order. A field not sent is no change, and
- * neither is one sent as it is stored (`F4-16`: an unchanged value writes nothing).
+ * neither is one sent as it is stored (an unchanged value writes nothing).
  */
 export function fieldChangesOf(
   stored: LeadFieldTexts,

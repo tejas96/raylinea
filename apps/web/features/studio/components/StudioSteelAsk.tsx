@@ -101,7 +101,7 @@ function Body(facts: AskFacts & { lab: string; onLab: (n: string) => void }) {
 }
 
 /**
- * A question of the card (`T-M05-005`, `R02`, `R03`, `R09`, `R12`, `R15`, `R24`): its title, its own
+ * A question of the card: its title, its own
  * numbers or choices, and at its foot *Undo* and *Done*. Each number released is one change, said of
  * every roof of its kind; *Done* also says a ribs number or a frame height shown and not answered yet,
  * as it stands; × means not now. The beams, a lab paper and what a roof is like are said with their own

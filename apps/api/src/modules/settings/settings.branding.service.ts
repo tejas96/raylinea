@@ -9,9 +9,9 @@ import { SettingsBrandingRepository } from './settings.branding.repository';
 import { SettingsService } from './settings.service';
 
 /**
- * The Branding page (`M01-50`, `SCR-M01-18`): the branding in force with its derived shades, the
+ * The Branding page: the branding in force with its derived shades, the
  * profile's logo beside it, and who saved it last — and the one save that writes all three. The
- * colour is never refused (`F7-07`); it is stored as the derivation normalises it, and the shades
+ * colour is never refused; it is stored as the derivation normalises it, and the shades
  * are derived on every read, never stored.
  */
 @Injectable()

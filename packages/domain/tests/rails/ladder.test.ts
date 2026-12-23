@@ -9,7 +9,7 @@ const railFor = (type: string): MandateType => {
   return rail;
 };
 
-describe('collectionRoute — the IN mandate ladder (F1-40)', () => {
+describe('collectionRoute — the IN mandate ladder', () => {
   it('collects a self-serve month on UPI AutoPay, falling back to the card e-mandate', () => {
     expect(collectionRoute(IN_PAYMENT_RAILS, 'self_serve', 'monthly')).toEqual({
       collection: 'mandate',
@@ -28,18 +28,18 @@ describe('collectionRoute — the IN mandate ladder (F1-40)', () => {
   });
 });
 
-describe('mandateType — the open-set validation (F1-09)', () => {
+describe('mandateType — the open-set validation', () => {
   it('reads back a type the market declares', () => {
     expect(mandateType(IN_PAYMENT_RAILS, 'upi_autopay')?.type).toBe('upi_autopay');
   });
 
-  it('refuses a type the market does not declare, e-NACH among them (F1-41)', () => {
+  it('refuses a type the market does not declare, e-NACH among them', () => {
     expect(mandateType(IN_PAYMENT_RAILS, 'enach')).toBeNull();
     expect(mandateType(IN_PAYMENT_RAILS, 'sepa_direct_debit')).toBeNull();
   });
 });
 
-describe('fitsPerDebitCap — what shapes the ladder (F1-40)', () => {
+describe('fitsPerDebitCap — what shapes the ladder', () => {
   const upiAutopay = railFor('upi_autopay');
 
   it.each([

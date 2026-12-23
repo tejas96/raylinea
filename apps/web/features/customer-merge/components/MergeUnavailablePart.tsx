@@ -5,7 +5,7 @@ import { useTranslate } from '@raylinea/i18n/react';
 import { Button, Card, ListRow, ScopeNote, ShellGlyph, StatusChip } from '@raylinea/ui';
 
 /**
- * Why the two cannot merge here, with no merge act anywhere (`M02-63`): a record outside the list
+ * Why the two cannot merge here, with no merge act anywhere: a record outside the list
  * shows who holds it and never its name; then the way back.
  */
 export function MergeUnavailablePart({

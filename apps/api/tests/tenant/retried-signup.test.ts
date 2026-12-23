@@ -18,7 +18,7 @@ import { holdLock } from '../support/held-lock';
 import { bootHttp, type Http, skipWithoutHarness } from '../support/http';
 
 /**
- * A company signup sent twice is ONE company (`F4-07`), on the wire against a migrated database.
+ * A company signup sent twice is ONE company, on the wire against a migrated database.
  * The signup is the create whose answer carries a login token, so a replay must adopt the SAME
  * company again and mint its token then — no token is ever stored — and it is the create that can die
  * between its two steps: the company committed, the session not yet moved onto it.
@@ -38,7 +38,7 @@ const signup = (companyName: string): CreateTenant => ({
   city: 'Pune',
 });
 
-describe.skipIf(skip)('a retried company signup, over HTTP (F4-07)', () => {
+describe.skipIf(skip)('a retried company signup, over HTTP', () => {
   let pools: ReturnType<typeof openPools>;
   let http: Http;
   let userId: string;

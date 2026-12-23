@@ -4,7 +4,7 @@ import type { Translator } from '../runtime';
 import { shownAsSent } from './assembled';
 import { leadTaskTitle } from './lead-detail-parts';
 
-/** The track screen's acts, steps and rows in words (`SCR-M06-18`), beside its story's. */
+/** The track screen's acts, steps and rows in words, beside its story's. */
 type T = Translator['t'];
 
 /**

@@ -2,7 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { Read, ReleaseChangeKind } from '@raylinea/domain';
 
 /**
- * **A catalog release's body** (`SCR-M01-15`, `M01-43`): the publish summary — a name for the
+ * **A catalog release's body**: the publish summary — a name for the
  * release and what it will carry — and a published release's contents as a before-and-after,
  * with the earlier releases under it. The app holds it in a sheet at 375 and a modal (publish) or
  * the same sheet's place at 1536, and draws the foot there. Words are the caller's.
@@ -70,7 +70,7 @@ export interface CatalogReleaseField {
   /** `null` is an addition, drawn as *New*. */
   readonly from: string | null;
   readonly to: string;
-  /** Money and figures are set in the mono face (`F7-09`). */
+  /** Money and figures are set in the mono face. */
   readonly figure: boolean;
 }
 

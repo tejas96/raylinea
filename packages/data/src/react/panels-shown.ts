@@ -20,7 +20,7 @@ import { NOTHING_DRAWN } from './panels-safety-drawn';
 import { rowOutline } from './row-hand-drawn';
 
 /**
- * The design's rows as the scene draws them (`T-M05-004`), in the top view and in 3D: each at its
+ * The design's rows as the scene draws them, in the top view and in 3D: each at its
  * place on screen, on the roof model drawn now. A row whose roof or whose panel is gone is not drawn.
  */
 

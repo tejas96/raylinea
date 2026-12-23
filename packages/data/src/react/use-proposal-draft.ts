@@ -15,10 +15,10 @@ import { fieldStateOf, workingDealOf, workingFieldsOf } from './proposal-draft-w
 import { type ProposalRead, useProposal } from './use-proposal';
 
 /**
- * The draft as the builder edits it (`M06-25`, `T-M06-023`): every field commits when it is left,
+ * The draft as the builder edits it: every field commits when it is left,
  * each on the revision the last answer gave, and the server's answer — fresh figures, standings and
  * the checklist — replaces the proposal held. A failed commit keeps what was typed and says so;
- * nothing is queued offline and nothing is retried by itself (`F8-36`).
+ * nothing is queued offline and nothing is retried by itself.
  */
 export interface ProposalDraft {
   /** The proposal as the server last answered it. */
@@ -46,7 +46,7 @@ export interface ProposalDraft {
   hold(key: string, change: DraftChange, failure: ProposalActFailure): void;
   /** One field's save: saving, saved, kept unsaved, or refused; `null` when there is nothing to say. */
   stateOf(key: string): DraftFieldState | null;
-  /** A commit is waiting or out: the figures on screen are about to move (`F8-12`). */
+  /** A commit is waiting or out: the figures on screen are about to move. */
   readonly saving: boolean;
   /** The field whose value landed last — its quiet tick shows. */
   readonly lastSaved: string | null;

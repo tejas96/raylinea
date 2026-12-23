@@ -4,7 +4,7 @@ import { barKg, spotKg } from './steel-list';
 import { barCodeOf, type SteelMade, type SteelRowMade } from './steel-maker';
 
 /**
- * One table of the steel as its lists count it (`T-M05-005`): its kilos, each bar at its section's
+ * One table of the steel as its lists count it: its kilos, each bar at its section's
  * weight and each small part at its own, as the whole steel's list counts them, so the rows' kilos and
  * the steel's are one sum; the rails a frame lying on its roof takes, where it has no legs to count; and
  * whether two steels' tables are one.

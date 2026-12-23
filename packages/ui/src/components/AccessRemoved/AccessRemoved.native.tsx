@@ -37,7 +37,7 @@ export function AccessRemoved({
 }
 
 const styles = StyleSheet.create({
-  // Grows to the region and centres in it — the region must grow to the page too (`D77`).
+  // Grows to the region and centres in it — the region must grow to the page too.
   page: {
     flexGrow: 1,
     justifyContent: 'center',

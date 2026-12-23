@@ -6,7 +6,7 @@ import type { AssigneeLoadProps } from './AssignPicker.types';
 type BarVars = CSSProperties & Record<`--${string}`, string>;
 
 /**
- * One person's load (`M02-28`): open leads, overdue tasks — with the warning glyph when any are
+ * One person's load: open leads, overdue tasks — with the warning glyph when any are
  * overdue, so you do not bury someone — and a bar of their share of the busiest load. The bar
  * repeats the words and is hidden from a screen reader.
  */

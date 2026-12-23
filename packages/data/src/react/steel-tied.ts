@@ -3,7 +3,7 @@ import { kmhOf, type SteelTiedWhy } from '@raylinea/domain';
 import type { SteelStorm, SteelStormMissing, SteelStormSaid } from './steel-roofs-view';
 
 /**
- * Whether block feet start tied into the slab (`T-M05-005`): a cyclone passed within the
+ * Whether block feet start tied into the slab: a cyclone passed within the
  * weather's reach of the site (100 km since 1980), or the code's wind of its district is this high. A
  * start from the facts, never a verdict: plain blocks stay one tap away. `null` where neither is known.
  */

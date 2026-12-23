@@ -10,7 +10,7 @@ import { type ProjectScreen, useProjectScreen } from './use-project-screen';
 import { useSession } from './use-session';
 
 export interface InstallerJobs {
-  /** The home in force, or one composed into it, is the installer's: its job is drawn (`M08-45`). */
+  /** The home in force, or one composed into it, is the installer's: its job is drawn. */
   readonly shown: boolean;
   /** The chosen job's project — its steps and photos, its ticks and uploads. */
   readonly project: ProjectScreen;
@@ -60,9 +60,9 @@ function useTickOncePhotographed(project: ProjectScreen, jobId: string | null) {
 }
 
 /**
- * The installer's job home (`SCR-M08-05`): the jobs their crew is on — the first is today's — and
+ * The installer's job home: the jobs their crew is on — the first is today's — and
  * the one chosen. Its steps, photos and ticks are the project's own (`useProjectScreen`), which the
- * crew reaches through its scope; nothing commercial is read here (`M08-43`).
+ * crew reaches through its scope; nothing commercial is read here.
  */
 export function useInstallerJobs(): InstallerJobs {
   const repositories = useRepositories();

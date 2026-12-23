@@ -6,7 +6,7 @@ import type { HomeBlocksProps } from './HomeBlocks.types';
 
 /**
  * The home's blocks — each teaching, failing or loading together, side by side where two fit,
- * flush with the head above them as `SCR-SHELL-01` draws them: the page already pads the region.
+ * flush with the head above them as the design draws them: the page already pads the region.
  */
 export function HomeBlocks(props: HomeBlocksProps) {
   return (

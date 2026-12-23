@@ -13,7 +13,7 @@ import { googleLinkWords, phoneGoogleWords } from '../src/copy/sign-in-google';
 import { createTranslator } from '../src/runtime';
 
 /**
- * The Google door's words (`SCR-M01-01`, the Google frames), read against the real catalogs:
+ * The Google door's words (the Google frames), read against the real catalogs:
  * English as the board draws it, and every new sentence translated in Hindi and Marathi.
  */
 const EMAIL = 'priya.sharma@gmail.com';
@@ -32,7 +32,7 @@ const google = { idToken: 't', nonce: null, email: EMAIL };
 const signInFrame = (state: LoginState) => loginFrame(state, true);
 
 describe('the code frames carry Google', () => {
-  it('the locked frame offers Google with the hedged sentence (M01-04)', async () => {
+  it('the locked frame offers Google with the hedged sentence', async () => {
     const { t } = await createTranslator('en');
     const words = signInWords(t, signInFrame(otp({ request: 'locked' })), FACTS);
     expect(words.google).toEqual({
@@ -42,7 +42,7 @@ describe('the code frames carry Google', () => {
     });
   });
 
-  it('the locked frame names what paused and for how long, and nothing else (M01-04, F7-46)', async () => {
+  it('the locked frame names what paused and for how long, and nothing else', async () => {
     const { t } = await createTranslator('en');
     const words = signInWords(t, signInFrame(otp({ request: 'locked' })), FACTS);
     expect(words.title).toBe('SMS codes paused for 15 minutes');
@@ -207,7 +207,7 @@ describe('googleLinkWords', () => {
   );
 });
 
-/** Every key this door added; each must read in the reader's own language (`F3-07`). */
+/** Every key this door added; each must read in the reader's own language. */
 const GOOGLE_KEYS = [
   'or',
   'continueWithGoogle',
@@ -235,7 +235,7 @@ const GOOGLE_KEYS = [
   'signInWithThisNumberLabel',
   'lockedGoogleSentence',
   'linkLockedSentence',
-  // The words pass (`F7-46`): every sentence it changed or added.
+  // The words pass: every sentence it changed or added.
   'intro',
   'wrongError',
   'triesLeft',

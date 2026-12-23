@@ -51,8 +51,8 @@
           "level": "error",
           "options": {
             "paths": {
-              "zod/v4": "Zod 4 is banned until ts-rest ships stable Zod-4 support (docs/engineering/03 §4, spike S3). Import from 'zod' only.",
-              "zod/v4-mini": "Zod 4 is banned until ts-rest ships stable Zod-4 support (docs/engineering/03 §4, spike S3). Import from 'zod' only.",
+              "zod/v4": "Zod 4 is banned until ts-rest ships stable Zod-4 support. Import from 'zod' only.",
+              "zod/v4-mini": "Zod 4 is banned until ts-rest ships stable Zod-4 support. Import from 'zod' only.",
               "@lingui/macro": "Explicit-id <Trans id=…> only — the macro pipeline is blocked on the swc plugin (packages/i18n/CLAUDE.md, THE CONVENTION). Mixing macro and explicit ids corrupts translations.",
               "@lingui/react/macro": "Explicit-id <Trans id=…> only — the macro pipeline is blocked on the swc plugin (packages/i18n/CLAUDE.md, THE CONVENTION). Mixing macro and explicit ids corrupts translations."
             }
@@ -705,7 +705,7 @@
               "level": "error",
               "options": {
                 "deniedGlobals": {
-                  "fetch": "The wire is packages/data's, and an app that calls fetch has its own transport: no cookie mode, no timeout, no error envelope, no retry policy (ADR-0023). Use the typed client. Zero apps called it when this was added."
+                  "fetch": "The wire is packages/data's, and an app that calls fetch has its own transport: no cookie mode, no timeout, no error envelope, no retry policy. Use the typed client. Zero apps called it when this was added."
                 }
               }
             }
@@ -794,7 +794,7 @@
               "level": "error",
               "options": {
                 "deniedGlobals": {
-                  "fetch": "The wire is packages/data's, and an app that calls fetch has its own transport: no cookie mode, no timeout, no error envelope, no retry policy (ADR-0023). Use the typed client.",
+                  "fetch": "The wire is packages/data's, and an app that calls fetch has its own transport: no cookie mode, no timeout, no error envelope, no retry policy. Use the typed client.",
                   "setTimeout": "A timer in a screen is flow policy — a countdown, a retry, a beat. It lives in the packages/data hook a packages/domain reducer drives (Law 11); the screen renders what that hook returns.",
                   "setInterval": "A timer in a screen is flow policy — a countdown, a retry, a beat. It lives in the packages/data hook a packages/domain reducer drives (Law 11); the screen renders what that hook returns."
                 }
@@ -818,14 +818,14 @@
                       "TouchableHighlight",
                       "Switch"
                     ],
-                    "message": "Import the equivalent from '@raylinea/ui' instead — one package holds both platforms, RN via the .native.tsx half (docs/engineering/17-ui-architecture-v2.md §2). View, ScrollView, StyleSheet and Platform are layout and stay allowed."
+                    "message": "Import the equivalent from '@raylinea/ui' instead — one package holds both platforms, RN via the .native.tsx half. View, ScrollView, StyleSheet and Platform are layout and stay allowed."
                   },
-                  "zod/v4": "Zod 4 is banned until ts-rest ships stable Zod-4 support (docs/engineering/03 §4, spike S3). Import from 'zod' only.",
-                  "zod/v4-mini": "Zod 4 is banned until ts-rest ships stable Zod-4 support (docs/engineering/03 §4, spike S3). Import from 'zod' only.",
+                  "zod/v4": "Zod 4 is banned until ts-rest ships stable Zod-4 support. Import from 'zod' only.",
+                  "zod/v4-mini": "Zod 4 is banned until ts-rest ships stable Zod-4 support. Import from 'zod' only.",
                   "@lingui/macro": "Explicit-id <Trans id=…> only — the macro pipeline is blocked on the swc plugin (packages/i18n/CLAUDE.md, THE CONVENTION). Mixing macro and explicit ids corrupts translations.",
                   "@lingui/react/macro": "Explicit-id <Trans id=…> only — the macro pipeline is blocked on the swc plugin (packages/i18n/CLAUDE.md, THE CONVENTION). Mixing macro and explicit ids corrupts translations.",
-                  "react-hook-form": "Import useZodForm/Controller from '@raylinea/forms' — the fenced form layer (foundation-dx spec §2.2).",
-                  "@hookform/resolvers/zod": "zodResolver is wired inside @raylinea/forms' useZodForm — import that instead (foundation-dx spec §2.2).",
+                  "react-hook-form": "Import useZodForm/Controller from '@raylinea/forms' — the fenced form layer.",
+                  "@hookform/resolvers/zod": "zodResolver is wired inside @raylinea/forms' useZodForm — import that instead.",
                   "zod": "Import z from '@raylinea/forms' — the app bundler's zod is a DIFFERENT instance (dual ESM/CJS), so installFormsErrorMap's translated defaults never apply to schemas built with it. Real schemas live in @raylinea/contracts.",
                   "@tanstack/react-query": "Apps reach data only through @raylinea/data's hooks (usePaginatedList, usePagedList and the rest): a list is never a hand-wired useInfiniteQuery, and React Query imported by an app as well as by the package loads twice under Metro, splitting its context."
                 }
@@ -844,7 +844,7 @@
               "level": "error",
               "options": {
                 "deniedGlobals": {
-                  "fetch": "The wire is packages/data's, and an app that calls fetch has its own transport: no cookie mode, no timeout, no error envelope, no retry policy (ADR-0023). Use the typed client.",
+                  "fetch": "The wire is packages/data's, and an app that calls fetch has its own transport: no cookie mode, no timeout, no error envelope, no retry policy. Use the typed client.",
                   "setTimeout": "A timer in a screen is flow policy — a countdown, a retry, a beat. It lives in the packages/data hook a packages/domain reducer drives (Law 11); the screen renders what that hook returns.",
                   "setInterval": "A timer in a screen is flow policy — a countdown, a retry, a beat. It lives in the packages/data hook a packages/domain reducer drives (Law 11); the screen renders what that hook returns."
                 }
@@ -856,7 +856,7 @@
               "level": "error",
               "options": {
                 "elements": {
-                  "button": "Use Button or IconButton from @raylinea/ui. A hand-rolled button loses the design system's focus ring, loading state and 44px target (Law 5). The Pressable primitive owns the 44px floor (docs/engineering/17 §4).",
+                  "button": "Use Button or IconButton from @raylinea/ui. A hand-rolled button loses the design system's focus ring, loading state and 44px target (Law 5). The Pressable primitive owns the 44px floor.",
                   "input": "Use Input, Checkbox, Radio, Switch or OtpInput from @raylinea/ui (Law 5).",
                   "a": "Use TextAction from @raylinea/ui for text links, or next/link for navigation (Law 5).",
                   "select": "Use Select from @raylinea/ui; if it is not built yet, BUILD it there rather than inlining one here (Law 5).",
@@ -903,8 +903,8 @@
                   },
                   "node:fs": "A service reads no file of its own. Its identity — the signed token and the mTLS certificates — is read by @raylinea/env/server, the one reader both services use, so a rotation that works for one works for the other. The single exception is the boot assertion that a BUILD artifact exists, and it is excluded by path.",
                   "fs": "A service reads no file of its own. Its identity — the signed token and the mTLS certificates — is read by @raylinea/env/server, the one reader both services use. Use 'node:fs' inside @raylinea/env, never a bare specifier.",
-                  "zod/v4": "Zod 4 is banned until ts-rest ships stable Zod-4 support (docs/engineering/03 §4, spike S3). Import from 'zod' only.",
-                  "zod/v4-mini": "Zod 4 is banned until ts-rest ships stable Zod-4 support (docs/engineering/03 §4, spike S3). Import from 'zod' only.",
+                  "zod/v4": "Zod 4 is banned until ts-rest ships stable Zod-4 support. Import from 'zod' only.",
+                  "zod/v4-mini": "Zod 4 is banned until ts-rest ships stable Zod-4 support. Import from 'zod' only.",
                   "@lingui/macro": "Explicit-id <Trans id=…> only — the macro pipeline is blocked on the swc plugin (packages/i18n/CLAUDE.md, THE CONVENTION). Mixing macro and explicit ids corrupts translations.",
                   "@lingui/react/macro": "Explicit-id <Trans id=…> only — the macro pipeline is blocked on the swc plugin (packages/i18n/CLAUDE.md, THE CONVENTION). Mixing macro and explicit ids corrupts translations.",
                   "@raylinea/db": {
@@ -931,12 +931,12 @@
                     "importNames": ["useReducer"],
                     "message": "A state machine is a packages/domain reducer, driven by the packages/data hook both platforms import (Law 11). A screen or a route keeps a purely visual fact in useState and nothing more."
                   },
-                  "zod/v4": "Zod 4 is banned until ts-rest ships stable Zod-4 support (docs/engineering/03 §4, spike S3). Import from 'zod' only.",
-                  "zod/v4-mini": "Zod 4 is banned until ts-rest ships stable Zod-4 support (docs/engineering/03 §4, spike S3). Import from 'zod' only.",
+                  "zod/v4": "Zod 4 is banned until ts-rest ships stable Zod-4 support. Import from 'zod' only.",
+                  "zod/v4-mini": "Zod 4 is banned until ts-rest ships stable Zod-4 support. Import from 'zod' only.",
                   "@lingui/macro": "Explicit-id <Trans id=…> only — the macro pipeline is blocked on the swc plugin (packages/i18n/CLAUDE.md, THE CONVENTION). Mixing macro and explicit ids corrupts translations.",
                   "@lingui/react/macro": "Explicit-id <Trans id=…> only — the macro pipeline is blocked on the swc plugin (packages/i18n/CLAUDE.md, THE CONVENTION). Mixing macro and explicit ids corrupts translations.",
-                  "react-hook-form": "Import useZodForm/Controller from '@raylinea/forms' — the fenced form layer (foundation-dx spec §2.2).",
-                  "@hookform/resolvers/zod": "zodResolver is wired inside @raylinea/forms' useZodForm — import that instead (foundation-dx spec §2.2).",
+                  "react-hook-form": "Import useZodForm/Controller from '@raylinea/forms' — the fenced form layer.",
+                  "@hookform/resolvers/zod": "zodResolver is wired inside @raylinea/forms' useZodForm — import that instead.",
                   "zod": "Import z from '@raylinea/forms' — the app bundler's zod is a DIFFERENT instance (dual ESM/CJS), so installFormsErrorMap's translated defaults never apply to schemas built with it. Real schemas live in @raylinea/contracts.",
                   "@tanstack/react-query": "Apps reach data only through @raylinea/data's hooks (usePaginatedList, usePagedList and the rest): a list is never a hand-wired useInfiniteQuery, and React Query imported by an app as well as by the package loads twice under Metro, splitting its context."
                 }
@@ -972,8 +972,8 @@
               "level": "error",
               "options": {
                 "paths": {
-                  "zod/v4": "Zod 4 is banned until ts-rest ships stable Zod-4 support (docs/engineering/03 §4, spike S3). Import from 'zod' only.",
-                  "zod/v4-mini": "Zod 4 is banned until ts-rest ships stable Zod-4 support (docs/engineering/03 §4, spike S3). Import from 'zod' only.",
+                  "zod/v4": "Zod 4 is banned until ts-rest ships stable Zod-4 support. Import from 'zod' only.",
+                  "zod/v4-mini": "Zod 4 is banned until ts-rest ships stable Zod-4 support. Import from 'zod' only.",
                   "@lingui/macro": "Explicit-id <Trans id=…> only — the macro pipeline is blocked on the swc plugin (packages/i18n/CLAUDE.md, THE CONVENTION). Mixing macro and explicit ids corrupts translations.",
                   "@lingui/react/macro": "Explicit-id <Trans id=…> only — the macro pipeline is blocked on the swc plugin (packages/i18n/CLAUDE.md, THE CONVENTION). Mixing macro and explicit ids corrupts translations."
                 },

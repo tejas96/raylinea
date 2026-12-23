@@ -25,7 +25,7 @@ import type { LegBayRule, LegOutRefused } from './steel-foot';
 export { type LegAt, LINE_GAP_LEAST_M, type SteelRowLines } from './steel-edit-lines';
 
 /**
- * A person's changes to the legs of a row (`T-M05-005`): pull a line
+ * A person's changes to the legs of a row: pull a line
  * along the row, slide one foot along its rafter, put a line in, copy one, take one out. Each act
  * writes the row's lines down first (`steel-edit-lines.ts`), and is a whole new document, one Undo step
  * through the step's one commit; the same document where nothing changes.

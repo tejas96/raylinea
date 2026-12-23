@@ -58,7 +58,7 @@ export interface ProposalLinksScreen {
 const NO_DRAFT: NewLinkAsk = { contactId: null, label: '' };
 
 /**
- * A deal's named links (`SCR-M06-20`, `F5-30`): one per person, with who opened which. Copy and a
+ * A deal's named links: one per person, with who opened which. Copy and a
  * new address put the address on the clipboard; Turn off asks once and then stops the link at once.
  */
 export function useProposalLinksScreen(

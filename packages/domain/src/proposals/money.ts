@@ -32,7 +32,7 @@ import type {
 import type { ProposalMoneyLineKey } from './money-lines';
 
 /**
- * The proposal money block (`M06-34`, `M06-35`, `M06-38`, `T-M06-024`): ONE computation, on the
+ * The proposal money block: ONE computation, on the
  * server, that the builder, the document, the customer's link, the payment plan and Mark won all
  * print. Scheme-generic — the tax rule, the incentive model and who receives it are the market
  * pack's — and whole minor units throughout, so every reader agrees to the paisa.
@@ -50,32 +50,32 @@ export interface ProposalMoneyInput {
   readonly company: Pick<ProposalCompanyFacts, 'taxRegistered' | 'supplierPlace'>;
   /** What each line of the equation is called — the caller's words, in the reader's language. */
   readonly lineLabels: Readonly<Record<ProposalMoneyLineKey, string>>;
-  /** Whether the figures are still current (`F8-13`); `null` for a version's frozen record. */
+  /** Whether the figures are still current; `null` for a version's frozen record. */
   readonly freshness: Freshness | null;
 }
 
-/** The incentive a proposal carries (`M06-38`): the pack's own amount, and who it is paid to. */
+/** The incentive a proposal carries: the pack's own amount, and who it is paid to. */
 export interface ProposalIncentive {
   readonly scheme: string;
   readonly amount: MinorUnits;
   readonly paidTo: IncentiveReceiver;
 }
 
-/** The margin on a typed price (`M06-37`) — for holders of the cost grant alone. */
+/** The margin on a typed price — for holders of the cost grant alone. */
 export interface ProposalMargin {
   /** The pre-tax amount the customer pays, less our cost. Tax never counts as margin. */
   readonly amount: MinorUnits;
   /** The margin as a share of that pre-tax amount, in basis points; `null` where it is zero. */
   readonly share: number | null;
-  /** Priced below our cost: the loss is `amount`, negative (`M06-37` warns, never blocks). */
+  /** Priced below our cost: the loss is `amount`, negative (it warns, never blocks). */
   readonly belowCost: boolean;
 }
 
 export interface ProposalMoney {
   readonly currency: string;
-  /** The equation as a card prints it, line by line (`M06-35`). */
+  /** The equation as a card prints it, line by line. */
   readonly equation: ResolvedPayable<PayableLine>;
-  /** The document-level tax breakdown (`M06-34`); empty for a company with no tax registration. */
+  /** The document-level tax breakdown; empty for a company with no tax registration. */
   readonly taxes: readonly TaxComponentAmount[];
   /** What the customer pays the company before tax, after the discount. */
   readonly preTax: MinorUnits;
@@ -83,13 +83,13 @@ export interface ProposalMoney {
   readonly taxAmount: MinorUnits;
   /** What the customer pays the company — the payment plan's and the Won value's figure. */
   readonly payable: MinorUnits;
-  /** `payable ≤ 0` — read from the payable itself, so a zero price with no discount blocks too (`M06-36`). */
+  /** `payable ≤ 0` — read from the payable itself, so a zero price with no discount blocks too. */
   readonly payableAtOrBelowZero: boolean;
   /** Whether the market offers this deal an incentive at all — where step 3 shows its switch. */
   readonly incentiveOffered: boolean;
   /** `null` where none is offered or the person left the incentive path. */
   readonly incentive: ProposalIncentive | null;
-  /** What the system costs the customer once the incentive reaches them (`M06-35`). */
+  /** What the system costs the customer once the incentive reaches them. */
   readonly netCost: MinorUnits;
   /** `null` until our cost is typed. */
   readonly margin: ProposalMargin | null;
@@ -150,7 +150,7 @@ function breakdownOf(
             : minorUnits(0)
           : proportionOf(discount, { parts: line.taxableAmount, ofParts: listed.taxableAmount });
       left = minorUnits(left - share);
-      /* `M06-36`: past the price nothing is left to tax — the tax is zero, never a refund. */
+      /* Past the price nothing is left to tax — the tax is zero, never a refund. */
       return {
         taxableAmount: minorUnits(Math.max(0, line.taxableAmount - share)),
         rateBasisPoints: line.rateBasisPoints,
@@ -236,7 +236,7 @@ function equationOf(
   if (input.company.taxRegistered) {
     lines.push({ key: 'tax', label: labels.tax, amount: paid.taxAmount });
   }
-  /* `M06-35`: an incentive the CUSTOMER receives is never a line — it does not lower the payable. */
+  /* An incentive the CUSTOMER receives is never a line — it does not lower the payable. */
   if (incentive !== null && incentive.paidTo === 'company') {
     lines.push({
       key: 'incentive',
@@ -273,7 +273,7 @@ export function proposalMoney(input: ProposalMoneyInput): ProposalMoney | null {
   const perKw = perKwOf(payable, system.capacityKw);
   const figure = (amount: MinorUnits): QualifiedAmount =>
     qualifyMinorUnits(input.scheme.formats, amount, {
-      /* `F8-21`: a typed figure with no design behind it is `assumed`, and so is all it is summed into. */
+      /* A typed figure with no design behind it is `assumed`, and so is all it is summed into. */
       tier: STATED_FIGURE_TIER,
       projection: null,
       energySource: null,
@@ -308,7 +308,7 @@ export function proposalMoney(input: ProposalMoneyInput): ProposalMoney | null {
   };
 }
 
-/** The sum a version's tranche rows must reach: the payable, to the minor unit (`M11-08`). */
+/** The sum a version's tranche rows must reach: the payable, to the minor unit. */
 export function tranchesTotal(parts: readonly SchedulePart[]): MinorUnits {
   return sumMinorUnits(parts.map((part) => part.amount));
 }

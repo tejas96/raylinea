@@ -23,7 +23,7 @@ const row = (rows: readonly TeamRow[], name: string): TeamRow => {
 const owner = (name: string, over: Parameters<typeof member>[1] = {}) =>
   member(name, { roles: ['epc_owner'], ...over });
 
-describe('teamRowAct — each row’s one act, and whether it is off (AC-1, AC-22)', () => {
+describe('teamRowAct — each row’s one act, and whether it is off', () => {
   it.each([
     ['invited', 'revoke'],
     ['expired', 'invite-again'],
@@ -77,7 +77,7 @@ describe('teamRowAct — each row’s one act, and whether it is off (AC-1, AC-2
   });
 });
 
-describe('teamActOutcome — what an answer to an act means (AC-16, AC-23, AC-24, AC-25)', () => {
+describe('teamActOutcome — what an answer to an act means', () => {
   const acts: readonly TeamAct[] = ['deactivate', 'revoke', 'invite-again'];
 
   it.each(acts.flatMap((act) => [200, 201].map((status) => [act, status] as const)))(
@@ -123,7 +123,7 @@ describe('teamActOutcome — what an answer to an act means (AC-16, AC-23, AC-24
   });
 });
 
-describe('ownerLostBetween — who stopped being an EPC Owner meanwhile (AC-18)', () => {
+describe('ownerLostBetween — who stopped being an EPC Owner meanwhile', () => {
   const rajesh = owner('Rajesh Kulkarni', { userId: VIEWER });
   const meera = owner('Meera Iyer', { roles: ['epc_owner', 'design_engineer'] });
   const anil = owner('Anil Patil');
@@ -155,7 +155,7 @@ describe('ownerLostBetween — who stopped being an EPC Owner meanwhile (AC-18)'
   });
 });
 
-describe('inviteAgainOf — the send Invite again makes (AC-13)', () => {
+describe('inviteAgainOf — the send Invite again makes', () => {
   it('an expired invite gives its name, phone and presets in F2’s order', () => {
     const lapsed = invite('Rohan Gaikwad', 9, {
       status: 'expired',
@@ -204,7 +204,7 @@ describe('firstNameOf — the short name a confirm, a toast and a customer line 
   });
 });
 
-describe('teamActNote — what the person is told once an act settles (AC-16, AC-21, AC-23)', () => {
+describe('teamActNote — what the person is told once an act settles', () => {
   it.each([
     ['deactivate', 'done', { kind: 'deactivated', name: 'Anjali Kulkarni' }, true],
     ['revoke', 'done', { kind: 'revoked', name: 'Anjali Kulkarni' }, true],

@@ -12,7 +12,7 @@ import { ProjectSheetSend } from './ProjectSheetSend';
 import { useTypedDraft } from './use-typed-draft';
 
 /**
- * The installation day (`F5-68`): the date promised — today at the earliest — and what the customer
+ * The installation day: the date promised — today at the earliest — and what the customer
  * is told with it: when the crew starts, how many days, what to expect and who leads. Only the date
  * is needed to save; each other fact can be added later, and an emptied one is cleared.
  */

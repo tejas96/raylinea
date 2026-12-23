@@ -10,11 +10,11 @@ export type TrackRecordCount = CoverCount;
 
 export type BankField = keyof BankDetails;
 
-/** What a field's last commit came to (`T-M06-023`). The typed value stays in the field throughout. */
+/** What a field's last commit came to. The typed value stays in the field throughout. */
 export interface FieldSave {
   readonly kind: 'saving' | 'saved' | 'unsaved' | 'conflict' | 'refused';
   /**
-   * `refused`: why the server would not take the value itself, said at the field (`F8-36`).
+   * `refused`: why the server would not take the value itself, said at the field.
    * `saved`: what landed, where it is more than the field's own value (*Saved as the company default*).
    */
   readonly reason?: TranslatedText;
@@ -61,7 +61,7 @@ export interface FieldMark {
 }
 
 /**
- * The fields the step in view marks once Generate was asked for (`T-M06-022` DONE WHEN 2), by their
+ * The fields the step in view marks once Generate was asked for, by their
  * paths in the field set — `system.priceInclusive`.
  */
 export type FieldMarks = Readonly<Record<string, FieldMark>>;

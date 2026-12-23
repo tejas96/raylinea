@@ -27,7 +27,7 @@ const effective = (field: 'brand' | 'model') =>
   sql<string>`coalesce(${catalogImportRow.fix} ->> ${field}, ${catalogImportRow.cells} ->> ${field})`;
 
 /**
- * One import job held for a fix (`T-M01-030e`): every read and the one write run in the
+ * One import job held for a fix: every read and the one write run in the
  * transaction that locked the job's row, so two fixes queue and a new mapping waits behind one.
  */
 export interface LockedImport {

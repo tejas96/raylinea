@@ -11,7 +11,7 @@ import {
 import type { ImportSheet } from '../import/sheet';
 
 /**
- * The columns a lead import fills (`M02-18`, `M02-19`) and the words a sheet's headers name them by,
+ * The columns a lead import fills and the words a sheet's headers name them by,
  * in English, Hindi and Marathi — an old spreadsheet comes in whatever language the office kept it
  * in. The words of every language are read together, so a word both languages write is listed
  * once. The guess, the mapping and its rows are the shared import's (`import/`).
@@ -20,7 +20,7 @@ import type { ImportSheet } from '../import/sheet';
 export const LEAD_IMPORT_FIELDS = ['name', 'phone', 'city', 'segment', 'monthly_bill'] as const;
 export type LeadImportField = (typeof LEAD_IMPORT_FIELDS)[number];
 
-/** The phone is the customer's identity (`M02-02`): a row without one names nobody. */
+/** The phone is the customer's identity: a row without one names nobody. */
 const REQUIRED_FIELDS: readonly LeadImportField[] = ['phone'];
 
 /**

@@ -6,7 +6,7 @@ import { LeadSectionPanel } from './LeadSectionPanel';
 import type { LeadSectionsProps } from './LeadSections.types';
 
 /**
- * The lead's six sections as tabs (`M02-32`): one strip, each tab with its count where it has one,
+ * The lead's six sections as tabs: one strip, each tab with its count where it has one,
  * over the one panel in view, named by its tab.
  */
 export function LeadSections(props: LeadSectionsProps) {

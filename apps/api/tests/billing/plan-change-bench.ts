@@ -125,6 +125,6 @@ export function midCycle(harness: ConversionHarness, name: string, daysLeft = BO
   return harness.aPaidOwner(name, { tier: 'growth', cycle: 'monthly', paidAt });
 }
 
-/** The board's sample: 16 of 30 days left (`T-M12-003` decision 3). */
+/** The board's sample: 16 of 30 days left. */
 const BOARD_DAYS_LEFT = 16;
 const PERIOD_DAYS = 30;

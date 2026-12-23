@@ -8,7 +8,7 @@ import { type FocusEvent, type KeyboardEvent, type MouseEvent, useRef, useState 
 import { usePressAway } from '../hooks/use-press-away';
 
 /*
- * The small keyboard of a length of the steel (`T-M05-005`, `M24`): the box it is typed in, in metres or in
+ * The small keyboard of a length of the steel: the box it is typed in, in metres or in
  * feet and inches, what is typed while it is in hand, and the blue *Done* beside it on a phone.
  */
 

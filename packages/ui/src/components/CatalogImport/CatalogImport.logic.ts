@@ -24,7 +24,7 @@ import type {
 } from './CatalogImport.types';
 
 /**
- * What both halves draw from a row (`SCR-M01-17`): its card or its list line. Pure: no markup, no
+ * What both halves draw from a row: its card or its list line. Pure: no markup, no
  * data access.
  */
 

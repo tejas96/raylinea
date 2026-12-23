@@ -12,7 +12,7 @@ import {
 } from './wavefront-lines';
 
 /**
- * The wavefront as it stands at one time (`T-M05-002`, part e): rings of corners, each corner
+ * The wavefront as it stands at one time: rings of corners, each corner
  * between the side that ends at it and the side that starts at it, and what the front has left
  * behind — the points where it changed, and the edges of each side's face.
  */

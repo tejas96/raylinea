@@ -16,7 +16,7 @@ export const cameraPoseOf = (camera: Camera): CameraPose => ({
 });
 
 /**
- * Where the scene's points land on the screen in the frame being drawn (`T-M05-002`, part e).
+ * Where the scene's points land on the screen in the frame being drawn.
  * Every mark the page keeps on the model is placed through here. The camera's controls move it
  * before each frame, but its view matrix is refreshed only when the frame is drawn, so a mark
  * placed with `Vector3.project` before the draw trails the model by a frame; this reads where the

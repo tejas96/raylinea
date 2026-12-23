@@ -14,7 +14,7 @@ import { leadImportActOf, previewPartsOf } from './LeadImport.logic';
 import type { LeadImportProps } from './LeadImport.types';
 
 /**
- * What the wizard hands each part it draws, built once for both halves (`SCR-M02-05`): the halves
+ * What the wizard hands each part it draws, built once for both halves: the halves
  * differ in their room and their markup, never in what a part is told. Pure: no markup.
  */
 

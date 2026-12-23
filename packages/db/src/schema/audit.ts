@@ -11,7 +11,7 @@ export const auditActorKind = pgEnum('audit_actor_kind', AUDIT_ACTOR_KINDS);
 const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
 
 /**
- * The tenant's own append-only record of what the product performed (`F2-22`, `F2-23`): who,
+ * The tenant's own append-only record of what the product performed: who,
  * what, when — and whether the act was refused. Every entry is written inside the transaction
  * that caused it, never reconstructed afterwards.
  *
@@ -19,8 +19,8 @@ const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'd
  * DELETE exists for any role, so append-only is a privilege rather than a promise.
  *
  * `actor_ref` and `subject_ref` carry NO foreign key. An entry outlives the row it records —
- * attribution survives a deactivation forever (`F2-20`) — and a platform-staff actor holds no
- * membership in the tenant whose log they appear in (`F2-24`). It is never re-pointed: a merge
+ * attribution survives a deactivation forever — and a platform-staff actor holds no
+ * membership in the tenant whose log they appear in. It is never re-pointed: a merge
  * is itself an entry.
  */
 export const auditLogEntry = pgTable(
@@ -34,10 +34,10 @@ export const auditLogEntry = pgTable(
       .references(() => tenant.id),
     eventType: auditEventType('event_type').notNull(),
     actorKind: auditActorKind('actor_kind').notNull(),
-    /** A `user_account` id for both kinds — one identity table for every human (`F2-24`). */
+    /** A `user_account` id for both kinds — one identity table for every human. */
     actorRef: uuid('actor_ref').notNull(),
     occurredAt: instant('occurred_at').notNull(),
-    /** The act was REFUSED — the blocked guard-rail attempts F2-22's checklist names (`F2-19`). */
+    /** The act was REFUSED — the blocked guard-rail attempts the checklist names. */
     blocked: boolean('blocked').notNull(),
     subjectKind: subjectKind('subject_kind').notNull(),
     subjectRef: uuid('subject_ref').notNull(),

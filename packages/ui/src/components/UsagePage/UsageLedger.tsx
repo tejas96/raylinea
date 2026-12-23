@@ -9,7 +9,7 @@ import { UsagePlainFigure } from './UsageRegion';
 const LEDGER_PANEL_WIDTH = 504;
 
 /**
- * One meter's events (`M12-36`, decision 13): a full-height sheet at 375, `F7-21`'s side panel at
+ * One meter's events: a full-height sheet at 375, the side panel at
  * width that docks over the standing column, so the tables never reflow. It stays mounted while
  * closed so its own motion runs and its close hands the keyboard back to the opener.
  */

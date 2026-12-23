@@ -4,7 +4,7 @@ import type { CatalogStrip, CatalogTableWords } from '../CatalogItems/CatalogIte
 import type { NumberFieldWords } from '../NumberField/NumberField.types';
 
 /**
- * **Catalog settings' Rates panel** (`SCR-M01-15`, `M01-48`): the price book's version in force —
+ * **Catalog settings' Rates panel**: the price book's version in force —
  * its strip, then *Search rates* and the charge chips over its rates, grouped by how each is
  * charged at 375 and one table at 1536. Versions are immutable: browsing one is read-only, and a change is a whole new version
  * (`CatalogVersion`). Words are the caller's.
@@ -182,8 +182,8 @@ export interface CatalogVersionWords {
 }
 
 /**
- * One item the company changed, as the Rates panel's attribution table reads it at 375
- * (`SCR-M01-15` m15-d): each field's value and whether the company set it.
+ * One item the company changed, as the Rates panel's attribution table reads it at 375:
+ * each field's value and whether the company set it.
  */
 export interface CatalogAttributionRow {
   readonly id: string;

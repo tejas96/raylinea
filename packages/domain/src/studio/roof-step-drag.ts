@@ -25,7 +25,7 @@ import {
 import { roofSetFree, stuckOutBy } from './roof-sticks-out';
 
 /**
- * The roof step's drags (`T-M05-002`, part b): a corner, the + on an edge, the move and turn
+ * The roof step's drags: a corner, the + on an edge, the move and turn
  * handles, a line's end — held, dragged and let go as one change.
  */
 

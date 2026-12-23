@@ -110,7 +110,7 @@ export function TotalFoot<Row>({
   words,
 }: TotalProps<Row> & { selectable: boolean; hasActions: boolean }) {
   /* The market pack's money, read here and threaded into the model — every figure this row states
-     is the same figure, formatted the same way, as the lines above it (`F1` / `F3-20`). */
+     is the same figure, formatted the same way, as the lines above it. */
   const model = buildTotal(totalRow, rowCount, page, pageSize, renderedRows, useFormat(), words);
   const span = (selectable ? 1 : 0) + columns.length + (hasActions ? 1 : 0);
   const showNotes =

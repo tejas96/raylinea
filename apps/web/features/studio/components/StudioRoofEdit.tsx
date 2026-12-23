@@ -217,7 +217,7 @@ function RoofHandles({ facts }: { facts: RoofFacts }) {
 }
 
 /**
- * One roof's edit controls (`T-M05-002`, part b), in the top view only: the corner dots (a drag
+ * One roof's edit controls, in the top view only: the corner dots (a drag
  * moves one with the magnet, a tap picks it), the × and angle of a picked corner, the + on each
  * edge with room, and the move and turn handles — the + dots and the handles on the roof picked
  * alone, so roofs side by side stay clear. There are no tool modes: a drag anywhere else moves the

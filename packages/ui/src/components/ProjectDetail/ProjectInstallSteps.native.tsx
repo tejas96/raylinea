@@ -16,7 +16,7 @@ import { DetailCard, projectCard, projectHead } from './ProjectDetailParts.nativ
 import { installerStepsOf, isClosedProject, stepsReadOf } from './ProjectInstallSteps.logic';
 
 /**
- * A project's install steps on their own phone screen (`SCR-M08-04`): who is on the crew, how to get
+ * A project's install steps on their own phone screen: who is on the crew, how to get
  * in with its edit, then the installer's own steps — a large tick, who ticked it when, a photo each.
  */
 export function ProjectInstallSteps(props: ProjectStepsProps) {

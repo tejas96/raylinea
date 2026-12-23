@@ -3,7 +3,7 @@ import { entryMetres } from '../../src/studio/roof-entry';
 import type { RoofStepEvent } from '../../src/studio/roof-step-state';
 import { run } from './roof-step-run';
 
-/** The size card's numbers as metres or feet change in the view menu (`T-M05-002c`). */
+/** The size card's numbers as metres or feet change in the view menu. */
 
 const OPEN: RoofStepEvent = {
   kind: 'type_size',

@@ -11,7 +11,7 @@ import { deviceHintsNow } from './use-device-hints';
 export type DecodedPiece = DrawnOnPiece & { readonly bitmap?: ImageBitmap };
 
 /**
- * The web's readers of the site (`T-M05-002`, part g; `T-M05-002g`), each lane on its own Web
+ * The web's readers of the site (part g), each lane on its own Web
  * Worker, started at its first ask (the steel's, the walkways' and the wiring's, on the step before:
  * `warmSteelReader`, `warmWiringReader`) and kept, each answer matched to its ask by number. Roof reads and the line-up
  * are light and each one answers. Sunlight, the scan's fits and its mesh are heavy,
@@ -227,7 +227,7 @@ const panelLane = lane(panelPassed, () => null);
 /** The check of the placed panels, in every step: never behind a layout that takes seconds. */
 const checkLane = lane(NEWEST, () => null);
 /**
- * The steel (`T-M05-005`): a newer ask passes by an older one of its own scope that still waits, and an
+ * The steel: a newer ask passes by an older one of its own scope that still waits, and an
  * ask of the rows in sight goes ahead of a waiting ask of every row, so the first answer of a drag
  * never waits for a whole site. A failed ask is answered `MAKER_FAILED`, never the `null` of one passed by.
  */
@@ -257,13 +257,13 @@ const wiringPassed = (newer: Ask, waits: Ask): boolean => {
   const alike = now.want === then.want && now.pressed === then.pressed;
   return now.numbered !== then.numbered || alike;
 };
-/** The wiring (`T-M05-006`), on a worker of its own: a string changed by hand never waits for the steel. */
+/** The wiring, on a worker of its own: a string changed by hand never waits for the steel. */
 const wiringLane = lane(wiringPassed, () => null, { failed: () => MAKER_FAILED });
 
 /**
  * A piece the worker can read: a `data:` picture as sent, else the page decodes it — Google's
  * pictures and tiles, loaded with CORS so their pixels may be read — and hands its pixels over as
- * a bitmap, the same picture with its credit strip in pixels and box alike (`T-M05-002`).
+ * a bitmap, the same picture with its credit strip in pixels and box alike.
  */
 async function decodedOf(piece: DrawnOnPiece): Promise<DecodedPiece> {
   if (piece.image.startsWith('data:')) return piece;

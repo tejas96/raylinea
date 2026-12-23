@@ -31,7 +31,7 @@ export interface StudioDrive {
   drawRound(clientX: number, clientY: number, span: number, into: HTMLCanvasElement): void;
   /** The view's middle to a point of the model, and two steps nearer: close pins part (L32). */
   zoomInOn(at: { readonly east: number; readonly north: number; readonly height: number }): void;
-  /** The top view: everything lies flat on the ground there, the things too (`T-M05-003`). */
+  /** The top view: everything lies flat on the ground there, the things too. */
   readonly flat: boolean;
 }
 

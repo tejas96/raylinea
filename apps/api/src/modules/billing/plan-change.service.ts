@@ -19,7 +19,7 @@ import { PlanChangePreviewService, type WorkedPick } from './plan-change.preview
 type Act = { readonly actorUserId: string; readonly now: number };
 
 /**
- * The plan screen's acts on a live paid row (`SCR-M12-03`, `M12-48`, `M12-49`, `M12-12`): an
+ * The plan screen's acts on a live paid row: an
  * upgrade pays the part of its cycle left on a payment link and moves when it is paid, or at once
  * when it owes nothing; a downgrade and a cycle switch wait for the paid period's end. A trial or
  * a dead row converts through checkout, and a `past_due` row pays what it owes first.
@@ -99,8 +99,8 @@ export class PlanChangeService {
   }
 
   /**
-   * `M12-48` — the charge for the days left is paid on a payment link, whatever the row's rail:
-   * no live mandate can be moved to a new amount (`M12-57`), and a link is the rail every row
+   * The charge for the days left is paid on a payment link, whatever the row's rail:
+   * no live mandate can be moved to a new amount, and a link is the rail every row
    * has. It stops taking money at the paid period's end, so no page prices days already past.
    */
   private async upgrade(
@@ -156,7 +156,7 @@ export class PlanChangeService {
 
   private async standingOf(tenantId: string): Promise<PlanStanding> {
     const standing = await this.changes.standingOf(tenantId);
-    // Every company holds a subscription from signup (`M12-52`): none is no company of the caller's.
+    // Every company holds a subscription from signup: none is no company of the caller's.
     if (standing === null) throw new NotFoundException();
     return standing;
   }

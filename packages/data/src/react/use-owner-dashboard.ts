@@ -20,11 +20,11 @@ export interface OwnerDashboardScreen {
   /** Whether the home in force is the owner dashboard: the EPC Owner's and the Sales Manager's. */
   readonly shown: boolean;
   readonly read: Exclude<Read<OwnerDashboard>, { readonly kind: 'empty' }>;
-  /** What needs the reader, in its fixed order, with nothing waiting left out (`M13-15`). */
+  /** What needs the reader, in its fixed order, with nothing waiting left out. */
   readonly needsYou: readonly NeedsYouKind[];
-  /** Win rate on closed deals, or *too few* below the floor (`M13-27`, `M13-18`). */
+  /** Win rate on closed deals, or *too few* below the floor. */
   readonly winRate: WinRate | null;
-  /** Sets this month's company target — `null` clears it (`M13-17`). */
+  /** Sets this month's company target — `null` clears it. */
   setTarget(amount: string | null): void;
   readonly targetSaving: boolean;
   readonly targetFailed: boolean;
@@ -35,9 +35,9 @@ export interface OwnerDashboardScreen {
 }
 
 /**
- * The owner dashboard (`SCR-M13-01`): one read scoped by role, what needs the reader first, then
+ * The owner dashboard: one read scoped by role, what needs the reader first, then
  * cash, this month against the target, the pipeline and win/loss. Read-only, save the target set
- * inline (`M13-02`); a home without it reads nothing.
+ * inline; a home without it reads nothing.
  */
 export function useOwnerDashboard(): OwnerDashboardScreen {
   const repositories = useRepositories();

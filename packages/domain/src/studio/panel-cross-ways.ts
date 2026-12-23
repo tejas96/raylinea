@@ -15,7 +15,7 @@ import type { RoomBlock, RoomInput } from './panel-room-blocks';
 import { edgeShutOn, openEdgeOn } from './panel-way-edges';
 
 /**
- * The ways across a room's rows (`T-M05-004`): strips no panel stands on, so a person gets from the way
+ * The ways across a room's rows: strips no panel stands on, so a person gets from the way
  * beside one row to the next.
  */
 

@@ -14,7 +14,7 @@ import { HeroPanel } from '../HeroPanel/HeroPanel';
 import { LottieMoment } from '../LottieMoment/LottieMoment';
 import type { SetupReadyDoorWords, SetupReadyProps, SetupWallRetryProps } from './SetupReady.types';
 
-/* The board's `iconCircle`: each door's mark in a 40 circle (`SCR-M01-06`). */
+/* The board's `iconCircle`: each door's mark in a 40 circle. */
 const DOOR_CIRCLE = 40;
 
 /**
@@ -175,7 +175,7 @@ function Door({
  * Door two. While the demo is not ready the ready door still lays out, unseen and out of reach, and
  * the card's loading form — its line where the act will appear — or its error form, the title and
  * *Try again*, is drawn over it: door two keeps the ready door's size in every language, so the
- * heading and door one never move as it resolves. Until the demo can be read (`T-M01-029`), *Try
+ * heading and door one never move as it resolves. Until the demo can be read, *Try
  * again* reads the screen again.
  */
 function DemoDoorCard({

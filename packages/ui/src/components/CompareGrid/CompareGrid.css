@@ -13,7 +13,7 @@
    Column widths arrive as --hg-compare-col / --hg-compare-label from the props. Values off the 4px
    scale (10, 14, 18, 48) are the design system's own; no token carries them.
 
-   It is a heading on the page (F7-49): no frame of its own. Every cell stays opaque, since the
+   It is a heading on the page: no frame of its own. Every cell stays opaque, since the
    pinned column slides over the rest, so it paints --hg-ground — the ground that holds the grid,
    never the white by name. */
 
@@ -171,7 +171,7 @@ tr[data-zebra="true"] > .hg-compare-pin {
   color: var(--neutral-text);
 }
 
-/* A control part: the opposite of what holds it (F7-15, primitives/Ground), flat. */
+/* A control part: the opposite of what holds it (primitives/Ground), flat. */
 .hg-compare-pill[data-kind="selected"] {
   background: var(--hg-control-fill);
   color: var(--accent);
@@ -191,8 +191,8 @@ tr[data-zebra="true"] > .hg-compare-pin {
   color: var(--text-primary);
 }
 
-/* A numeric row's figures end on one right edge, so a column of them reads digit under digit
-   (`F7-09`); its named gap already sits there (`gapOf`). */
+/* A numeric row's figures end on one right edge, so a column of them reads digit under digit;
+   its named gap already sits there (`gapOf`). */
 .hg-compare-cell[data-numeric="true"] {
   text-align: right;
 }

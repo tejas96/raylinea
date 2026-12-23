@@ -20,10 +20,10 @@ import type { PaymentsFacts } from '../projects.payments-read.repository';
 import { glanceOf, type MoneyFormat, partOf, type StoodPart, stoodPartsOf } from './money';
 
 /*
- * The payments screen (`SCR-M11-02`) built from its facts: every part with its standing, the
+ * The payments screen built from its facts: every part with its standing, the
  * ledger with each reversed payment marked, and a pay request for each part that still owes —
- * exactly what it owes (`M11-25`), to the company's own UPI ID or bank (`M11-01`), in the
- * customer's language (`F3-06`).
+ * exactly what it owes, to the company's own UPI ID or bank, in the
+ * customer's language.
  */
 
 /** The customer's language where the product speaks it, else English. */
@@ -119,7 +119,7 @@ export interface PayInstrument {
 }
 
 /**
- * The instrument for what a part still owes (`M11-25`, `F5-58`): exactly that amount, to the
+ * The instrument for what a part still owes: exactly that amount, to the
  * company's own UPI ID or bank — the one arithmetic the payments screen and the customer's link
  * both show.
  */
@@ -164,7 +164,7 @@ function requestOf(part: StoodPart, input: PaymentsViewInput, format: MoneyForma
     customer: facts.head.customerName,
     part: part.facts.label,
     number: projectNumberOf(facts.head.number),
-    // What is owed, never rounded: a zero fraction is left unsaid, paise are printed (`F1-07`).
+    // What is owed, never rounded: a zero fraction is left unsaid, paise are printed.
     amount: formatMinorUnitsPlainly(pack.formats, part.standing.outstanding),
     company: input.company,
     upi: upiId === null ? null : { upiId, payee: payTo.payee, note },

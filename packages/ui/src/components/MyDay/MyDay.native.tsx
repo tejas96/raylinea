@@ -12,7 +12,7 @@ import { MyDayBand } from './MyDayBand.native';
 import { NextUp } from './NextUp.native';
 
 /**
- * My Day on the phone (`SCR-M07-01`, sample B): the next task as the hero, then overdue, today and
+ * My Day on the phone (sample B): the next task as the hero, then overdue, today and
  * this week, one column, each block rising once after the one before. The screen's scroll view
  * holds it.
  */

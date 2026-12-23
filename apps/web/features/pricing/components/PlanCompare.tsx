@@ -21,7 +21,7 @@ interface PlanCompareProps {
   source: string;
 }
 
-/** 375's comparison: two plans, each chosen by a chip strip, never a four-plan matrix (`SCR-M12-01` 11). */
+/** 375's comparison: two plans, each chosen by a chip strip, never a four-plan matrix. */
 export function PlanCompare(props: PlanCompareProps) {
   const t = useTranslate();
   const { pair, plans } = props;

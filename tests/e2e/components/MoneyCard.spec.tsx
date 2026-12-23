@@ -20,7 +20,7 @@ const money = {
   },
 };
 
-test('the card never rounds money: a paisa shows, and the card’s amounts share one form (M11-43)', async ({
+test('the card never rounds money: a paisa shows, and the card’s amounts share one form', async ({
   mount,
 }) => {
   const frame = await mount(<MoneyCardOnAProject money={money} />);

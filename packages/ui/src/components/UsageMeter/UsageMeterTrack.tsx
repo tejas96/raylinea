@@ -17,9 +17,9 @@ interface UsageMeterTrackProps {
 }
 
 /**
- * The track. M12-35 — overage accrues VISIBLY, so 100% is not the end of the scale: the track
+ * The track. Overage accrues VISIBLY, so 100% is not the end of the scale: the track
  * re-scales, the beyond-bundle portion is its own lighter segment, and the bundle line is marked.
- * The 80% warning is a TICK, not a colour change alone (BM-34).
+ * The 80% warning is a TICK, not a colour change alone.
  */
 export function UsageMeterTrack({
   scale,

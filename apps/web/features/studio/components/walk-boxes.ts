@@ -3,7 +3,7 @@ import { Quaternion, Vector3 } from 'three';
 import { sceneVectorAt } from './scene-point';
 
 /**
- * A walkway's parts as boxes in the scene (`T-M05-005`): its walking surface and the slats of a
+ * A walkway's parts as boxes in the scene: its walking surface and the slats of a
  * grating, its stringers, rails, posts and toe boards, its posts or brackets, its ladder or stairs. Each box
  * is a place, a turn and three sizes, so one instanced mesh draws every box of one colour. The scene's
  * ways are east, up and south (`-north`).

@@ -5,7 +5,7 @@ import type { Translator } from '../runtime';
 type T = Translator['t'];
 
 /**
- * A leg changed by hand (`T-M05-005`): the picked leg's acts, a pull, its section, its row's height,
+ * A leg changed by hand: the picked leg's acts, a pull, its section, its row's height,
  * legs placed and taken out. A section's letter (C, U, Z), mm, kg and a maker's table are never
  * translated; never a word that says strong, safe, enough or passed.
  */

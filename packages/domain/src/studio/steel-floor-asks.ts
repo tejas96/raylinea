@@ -1,7 +1,7 @@
 import type { RoofMaterial } from './roof-material';
 
 /**
- * What *The floor* asks of a roof (`T-M05-005`, `E32`), by what it is made of, as the roof table gives
+ * What *The floor* asks of a roof, by what it is made of, as the roof table gives
  * each: a slab's own facts — its fall and drains, its joints, where the house below ends, its
  * thickness and what is in it, its coat — only where a slab carries the steel (a concrete roof, a
  * cover or a garden laid on one); a sheet roof's purlins and ribs, a seam roof's seams, a tiled

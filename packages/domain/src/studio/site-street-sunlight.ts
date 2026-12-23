@@ -6,7 +6,7 @@ import { SUN_EYE_M, type SunBlockers } from './site-sun-blockers';
 import { type SunSample, seenFrom, sunShareOf } from './site-sunlight';
 
 /**
- * Sunlight on the street's roofs (`T-M05-002`, S2.6, H8, H11; the LiDAR board, I1, L3): the share of
+ * Sunlight on the street's roofs (S2.6, H8, H11; the LiDAR board, I1, L3): the share of
  * the year's sun each roof metre of the scan keeps, worked out by the one shade model the roofs and
  * the chart read, from an eye just over the model's own height there — on a drawn roof, its top — so
  * the street, a roof's number and the chart cannot disagree. Only a cell a building's outline or a

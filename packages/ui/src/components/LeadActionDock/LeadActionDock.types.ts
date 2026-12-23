@@ -10,7 +10,7 @@ import type { ActionReasonSentence } from '../ActionReason/ActionReason.types';
  */
 export type LeadActionDockLayout = 'dock' | 'grid';
 
-/** Call (`M02-32`): the number to dial, or why no call is offered (`M02-44`). */
+/** Call: the number to dial, or why no call is offered. */
 export type LeadDockCall =
   | { readonly kind: 'dial'; readonly phoneE164: string }
   | { readonly kind: 'blocked'; readonly reason: ActionReasonSentence };
@@ -27,7 +27,7 @@ export interface LeadDockAct {
   readonly onPress: () => void;
 }
 
-/** One R9 act the lead's standing offers (`M02-51`…`M02-56`); junk is the hero's record menu's. */
+/** One R9 act the lead's standing offers; junk is the hero's record menu's. */
 export interface LeadDockStateAct {
   readonly act: LeadStateAct;
   readonly label: TranslatedText;
@@ -44,7 +44,7 @@ export type LeadDockStateStanding =
   | { readonly kind: 'returned'; readonly act: LeadDockStanding; readonly reason: TranslatedText };
 
 /**
- * The lead's five actions (`M02-32`), Call first and biggest: on the web Call is a `tel:` link,
+ * The lead's five actions, Call first and biggest: on the web Call is a `tel:` link,
  * on the phone it opens the dialler — never a dial offer for a number that may not be called.
  * Under them the state acts the lead's standing offers.
  */

@@ -1,6 +1,6 @@
 import { modelKind, OBJECT_KEEP_CLEAR_SERVED_M, plainKind } from './object-kind-facts';
 
-/** The kinds offered On the roof, in the + list's order (`T-M05-003`). */
+/** The kinds offered On the roof, in the + list's order. */
 export const ROOF_KINDS = {
   water_tank: modelKind(
     'roof',

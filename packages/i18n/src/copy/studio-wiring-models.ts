@@ -5,7 +5,7 @@ import { sentencesOf } from './list-of';
 
 type T = Translator['t'];
 
-/** Every inverter of the catalog on this roof (`T-M05-006`, `E06`): what each would carry, or why it cannot. */
+/** Every inverter of the catalog on this roof: what each would carry, or why it cannot. */
 const MODELS = {
   title: /*i18n*/ { id: 'Inverters' },
   one: /*i18n*/ { id: 'Change inverter {nth}' },

@@ -41,7 +41,7 @@ import { marketsOf, publishIndiaPack } from '../support/market';
 import { aPlan, collectedFor, entitlementServiceOf } from './support';
 
 /**
- * The invoice PDF (`M12-44`, `M12-45`), against a migrated database: the issue hands the work to
+ * The invoice PDF, against a migrated database: the issue hands the work to
  * the outbox in its own transaction, and the workflow's two api steps write the page and keep the
  * PDF once. The render between them is the worker's (`apps/worker/tests/documents`); here a fixed
  * PDF stands in for its output. Every moment sits in 1979, a fiscal year no other suite issues in.
@@ -67,7 +67,7 @@ const A_PDF = Buffer.from('%PDF-1.7\n%stand-in for the renderer\n').toString('ba
 const A_LATER_PDF = Buffer.from('%PDF-1.7\n%rendered again, a moment later\n').toString('base64');
 const SUPPLIER = IN_PACK.tax.platformSupplier;
 
-describe.skipIf(skip)('the invoice PDF (M12-44, M12-45)', () => {
+describe.skipIf(skip)('the invoice PDF', () => {
   let pools: ReturnType<typeof openPools>;
   let companies: Company[] = [];
 

@@ -28,11 +28,11 @@ import {
 import { fieldSetOfDocument, sourceOf } from './document-fields';
 
 /**
- * The proposal document's one value set (`F5-38`, `M06-50`) as the document's parts take it: the
+ * The proposal document's one value set as the document's parts take it: the
  * wire's `ProposalDocument` read back into `packages/domain`'s snapshot, so the builder's stage,
  * the reader, the print page and the customer's link all hand `ProposalBlocks` and `ProposalPage`
  * the same thing. A figure is the server's own, relabelled with the market's format — never worked
- * out again here (`F4-04`).
+ * out again here.
  */
 
 interface Reading {
@@ -65,7 +65,7 @@ const PLAIN: Beside = { projection: null, energySource: null };
 
 /**
  * A wire figure as a screen reads it. A version's figures are a record (`freshness: null`); a
- * draft's that the server did not call current read as never compared, so none reads final (`F8-12`).
+ * draft's that the server did not call current read as never compared, so none reads final.
  */
 function figureOf(figure: MoneyFigure, read: Reading, beside: Beside = PLAIN): QualifiedAmount {
   return figureAt(read.amount(figure.amount), figure, read, beside);
@@ -87,7 +87,7 @@ function figureAt(
     const standing = like.standing === null ? {} : { standing: like.standing };
     return qualifyMinorUnits(read.formats, amount, { ...base, ...standing, projection: null });
   }
-  /* A projection is never `confirmed` (`F8-23`): the server does not send one so, and none is kept. */
+  /* A projection is never `confirmed`: the server does not send one so, and none is kept. */
   const claimed = like.standing === null || like.standing === 'confirmed' ? null : like.standing;
   return qualifyMinorUnits(read.formats, amount, {
     ...base,
@@ -136,7 +136,7 @@ function marginOf(wire: ProposalMoneyWire, read: Reading): ProposalMoney['margin
   };
 }
 
-/** The money block in domain's shape (`M06-34`, `M06-35`). */
+/** The money block in domain's shape. */
 export function proposalMoneyOf(wire: ProposalMoneyWire, formats: FormatPack): ProposalMoney {
   const read: Reading = {
     formats,
@@ -236,7 +236,7 @@ export function proposalSnapshotOf(
 
 /**
  * The draft's value set as it stands, its money `null` until a price is typed — what the cover
- * draws before step 3 (`M06-51`); every other page takes `proposalSnapshotOf`.
+ * draws before step 3; every other page takes `proposalSnapshotOf`.
  */
 export function proposalValueSetOf(
   document: ProposalDocument,
@@ -281,7 +281,7 @@ export function proposalValueSetOf(
     pages: document.pages,
     basisLine: document.basisLine,
     validityDays: document.validityDays,
-    // A language a newer server has learned reads in the source language here (`F3-05`).
+    // A language a newer server has learned reads in the source language here.
     language: uiLanguageOfTag(document.language) ?? UI_SOURCE_LOCALE,
     preparedBy: { name: document.preparedBy.name, phoneE164: document.preparedBy.phoneE164 },
   };

@@ -32,7 +32,7 @@ export interface TodoAnswer {
 }
 
 export interface ProjectBoardScreen {
-  /** The board is a door this person's presets open (`F7-48`); else the screen is not theirs. */
+  /** The board is a door this person's presets open; else the screen is not theirs. */
   readonly allowed: boolean;
   readonly read: Read<ProjectBoardView>;
   readonly choose: (stage: ProjectChainStage | null) => void;
@@ -51,7 +51,7 @@ export interface ProjectBoardScreen {
 }
 
 /**
- * The board (`SCR-M08-01`) as both screens draw it, assembled once (Law 11): every live project the
+ * The board as both screens draw it, assembled once (Law 11): every live project the
  * person reaches, *To do*, *Waiting* and the stages — `projectBoardViewOf`'s view of the one read.
  * A board with no project at all, at any stage, is empty: the first-run teaches Mark won.
  */

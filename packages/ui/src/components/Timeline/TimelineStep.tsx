@@ -2,7 +2,7 @@
    meta, the description, who did it, and any node the caller hung under it.
 
    `actor` is a free string and that is the limit of what this component claims about it; an entry
-   whose actor is not a person belongs in `ActivityStream` (M07-03). */
+   whose actor is not a person belongs in `ActivityStream`. */
 
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import type { TimelineItem } from './Timeline.types';

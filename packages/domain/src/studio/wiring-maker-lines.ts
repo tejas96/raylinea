@@ -18,7 +18,7 @@ import { type LaidLine, sameModel } from './wiring-taken';
 import type { OfferedLines } from './wiring-wants';
 
 /**
- * The AC lines of small inverters over a roof (`T-M05-006`): as few as carry the panels, as even as they go,
+ * The AC lines of small inverters over a roof: as few as carry the panels, as even as they go,
  * each walked along the rows so its cable is short. Any panel may stand on any line, so nothing is left out
  * for its length, its side or its shade.
  */

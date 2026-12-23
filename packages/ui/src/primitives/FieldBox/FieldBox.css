@@ -36,7 +36,7 @@
 /* Focus is OneOhm's: the accent edge and a 3 px accent halo at a fifth. The edge is an inset ring,
    as the verdict is — it moves nothing, and on the white page an outer ring's --surface gap would
    vanish. One edge, so focus wins it while the caret is in, even in
-   error (F7-24: focus is never removed); the error's words stay under the field and the danger ring
+   error (focus is never removed); the error's words stay under the field and the danger ring
    returns on blur. The selector outranks the verdict's, so the order of the rules cannot undo it. */
 [data-field-box][data-fb-focused],
 [data-field-box][data-fb-focused][data-fb-tone="error"] {

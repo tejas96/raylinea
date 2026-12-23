@@ -4,7 +4,7 @@ import { C_ROOF } from './roof-kernel-support';
 import { box, designOf, FACTS, kindOf, roofOf, SHED, stairOn, TERRACE } from './roof-meet-support';
 
 /**
- * Where a roof has a parapet (`T-M05-002`, part e): only where the roof is open to the sky, split
+ * Where a roof has a parapet: only where the roof is open to the sky, split
  * exactly where another roof starts; a side a person tapped keeps their choice.
  */
 const PERSON = { setBy: 'person' } as const;

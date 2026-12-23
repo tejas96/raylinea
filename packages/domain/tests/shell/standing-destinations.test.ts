@@ -8,7 +8,7 @@ import {
   type WorkDestination,
 } from '../../src/shell/standing-destinations';
 
-describe('standingDestinationsFor — each preset’s bar, as F7-48 rules it', () => {
+describe('standingDestinationsFor — each preset’s bar, as the rule sets it', () => {
   it.each([
     { preset: 'epc_owner', set: ['home', 'leads', 'projects', 'more'] },
     { preset: 'sales_manager', set: ['home', 'leads', 'proposals', 'more'] },
@@ -45,7 +45,7 @@ describe('standingDestinationsFor — each preset’s bar, as F7-48 rules it', (
   });
 });
 
-describe('a slot is never a list the preset’s own visibility calls none (F2-12, F7-48)', () => {
+describe('a slot is never a list the preset’s own visibility calls none', () => {
   it.each(ROLE_PRESETS)('%s sees every list under its thumb', (preset) => {
     const lists = standingDestinationsFor(preset).slice(1, -1) as readonly WorkDestination[];
     for (const list of lists) {

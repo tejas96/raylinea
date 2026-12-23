@@ -3,7 +3,7 @@ import { endsOnBox } from './wiring';
 import type { BoxId, StringId } from './wiring-ids';
 
 /**
- * The combiners before a central inverter (`T-M05-006`): it takes hundreds of strings on one input, so they
+ * The combiners before a central inverter: it takes hundreds of strings on one input, so they
  * come together near the panels, each with its fuse, and one thick cable goes on to it.
  */
 

@@ -9,8 +9,8 @@ import { LEAD, PROPOSAL } from './proposals-fixtures';
 import { provided, refusalWith, sell } from './proposals-origin';
 
 /**
- * A proposal's start, its share and a version's PDF through the real client (`M06-05`, `M06-48`,
- * `M06-53`, `M06-51`): one draft per ask however often it is pressed, a share that answers its
+ * A proposal's start, its share and a version's PDF through the real client:
+ * one draft per ask however often it is pressed, a share that answers its
  * words with the link in them, and a PDF nobody reads until it is asked for.
  */
 

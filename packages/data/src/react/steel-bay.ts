@@ -6,7 +6,7 @@ import type { SteelBay } from './steel-rows-moves-view';
 import type { SteelScreenOf } from './studio-pointing';
 
 /**
- * A finger on an empty bay of the steel (`T-M05-005`): the space between two lines of legs along
+ * A finger on an empty bay of the steel: the space between two lines of legs along
  * a row with no brace in it, seen on the screen between the two legs from foot to top. A tap there puts
  * a brace in that bay.
  */

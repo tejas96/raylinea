@@ -24,8 +24,8 @@ import {
 } from './support';
 
 /**
- * Generate on the wire (`T-M06-022`, `T-M06-025`, `T-M06-028`, `M06-20`, `M06-23`, `M06-36`,
- * `M06-37`, `M06-42`, `M06-44`): the one checklist, the same whichever way the person got there;
+ * Generate on the wire:
+ * the one checklist, the same whichever way the person got there;
  * a version frozen whole; a number from the company's counter that two people cannot both take.
  */
 
@@ -283,7 +283,7 @@ describe.skipIf(skip)('Generate, over HTTP against a migrated database', () => {
     expect(refused.body).toMatchObject({
       error: {
         code: 'ENTITLEMENT_BLOCKED',
-        /* "1 of 1" (`T-M06-028`): the count rides the refusal, for a reader with no billing right too. */
+        /* "1 of 1": the count rides the refusal, for a reader with no billing right too. */
         blocked: {
           reason: 'cap',
           capability: 'sell_and_deliver',

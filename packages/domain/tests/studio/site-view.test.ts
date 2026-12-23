@@ -19,7 +19,7 @@ import {
 } from '../../src/studio/site-view';
 
 /**
- * The height view's line-up and key (`T-M05-002`, part g, board G23, G7): 10 cm steps, ±3 m up and
+ * The height view's line-up and key: 10 cm steps, ±3 m up and
  * down, ±5 m each way, arrows that follow the screen; Back to automatic; the key's two ends.
  */
 
@@ -113,7 +113,7 @@ describe('the studio lines the map up by itself; the person moves on from there 
   });
 });
 
-describe('LiDAR’s view (T-M05-002, the LiDAR board: three looks, Compare, two rows)', () => {
+describe('LiDAR’s view (the LiDAR board: three looks, Compare, two rows)', () => {
   const on: LidarView = { ...LIDAR_START, on: true };
   const phone: LidarView = { ...on, rowsAtFoot: true };
   const rowsOpen: LidarView = { ...phone, rows: true };

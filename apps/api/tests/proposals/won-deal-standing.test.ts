@@ -23,7 +23,7 @@ import {
 } from './support';
 
 /**
- * A won deal's proposal is no longer open (`M06-45`, `T-M13-007`, `T-M06-019`): a later version
+ * A won deal's proposal is no longer open: a later version
  * shared on it so it can be put in force reads won — on the list, on Track — and is counted by
  * none of the owner home's "not opened", forecast or stage values, nor the list's waiting chip and
  * total, before the version is put in force and after. Once Won the link serves the project, so
@@ -96,7 +96,7 @@ describe.skipIf(skip)(
       await expectNothingOpen(deal.proposalId);
     });
 
-    it('a won deal has no collision: nothing reads live, and its proposal is not withdrawn (M06-58)', async () => {
+    it('a won deal has no collision: nothing reads live, and its proposal is not withdrawn', async () => {
       const deal = await aWonAcceptedDeal(world, team());
       const other = await aGenerated(owner(), deal.leadId);
       const detail = await owner().call<{

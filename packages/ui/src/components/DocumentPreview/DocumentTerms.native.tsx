@@ -16,8 +16,8 @@ interface DocumentTermsBandProps {
 }
 
 /**
- * The authored T&C body, read-only — rendered through `RichTextView`, the ONE read-only renderer
- * (`M06-51`), exactly as the web half does. The band around it is the document's and stays here.
+ * The authored T&C body, read-only — rendered through `RichTextView`, the ONE read-only renderer,
+ * exactly as the web half does. The band around it is the document's and stays here.
  *
  * WEB → RN MAPPING: a link is drawn as a link and is NOT tappable — `RichTextViewProps` carries no
  * press handler, and inside a `PreviewFrame` the subject is non-interactive by law.

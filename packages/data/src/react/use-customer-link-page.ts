@@ -24,10 +24,10 @@ export type LinkAct =
   | { readonly kind: 'negotiate'; readonly versionId: string; readonly words: string }
   | { readonly kind: 'decline'; readonly versionId: string; readonly reason: string | null }
   | { readonly kind: 'question'; readonly text: string }
-  /** `at` is the time the customer named; `null` asks for the next lawful moment (`F5-54`). */
+  /** `at` is the time the customer named; `null` asks for the next lawful moment. */
   | { readonly kind: 'call'; readonly at: string | null };
 
-/** Why an act on the page was not recorded; nothing partial was written (`F5-47`). */
+/** Why an act on the page was not recorded; nothing partial was written. */
 export type LinkActFailure =
   /**
    * The server did not take it — the version already took its answer, a newer one is shared, the
@@ -35,7 +35,7 @@ export type LinkActFailure =
    * and shows what stands.
    */
   | { readonly kind: 'not_taken'; readonly act: LinkActKind; readonly refusal: string }
-  /** Too many visits across every link just now (`F5-78`). */
+  /** Too many visits across every link just now. */
   | { readonly kind: 'busy'; readonly act: LinkActKind }
   | {
       readonly kind: 'failed';
@@ -49,7 +49,7 @@ export type CustomerPageRead = Exclude<Read<CustomerPage>, { readonly kind: 'emp
 export interface CustomerLinkPageOptions {
   /**
    * The kind of device the page drew on, once the page HAS drawn — `null` before. The open is sent
-   * only after it is known, so a link preview that never renders never counts (`T-F5-007`).
+   * only after it is known, so a link preview that never renders never counts.
    */
   readonly deviceClass: LinkDeviceClass | null;
   /** The page a server render already read, so the first paint needs no second read. */
@@ -57,17 +57,17 @@ export interface CustomerLinkPageOptions {
 }
 
 /**
- * The customer's one page (`SCR-F5-01`…`04`, `F5-19`): signed-out, the link's token its whole
+ * The customer's one page: signed-out, the link's token its whole
  * authority. One read answers the proposal, the progress, the solar file or why the link cannot
- * serve; every act answers the page as it now stands. An open is the product's own evidence
- * (`F5-27`): it is sent once, after the page drew for a person, and never while a company session
+ * serve; every act answers the page as it now stands. An open is the product's own evidence:
+ * it is sent once, after the page drew for a person, and never while a company session
  * is on this device — a rep opening their own link is not the customer.
  */
 export interface CustomerLinkPage {
   readonly read: CustomerPageRead;
   /**
    * Why a read that failed did: `gone` — no link has this address, so there is no company and no
-   * person to name and no retry to offer; `busy` — the ceiling across all links (`F5-78`), try
+   * person to name and no retry to offer; `busy` — the ceiling across all links, try
    * again shortly. `null` for any other failure, and whenever the page is there.
    */
   readonly unserved: 'gone' | 'busy' | null;
@@ -140,7 +140,7 @@ export function useCustomerLinkPage(
       },
       onFailed: (error, act) => {
         setFailure(linkActFailureOf(error, act.kind));
-        // After a refusal the page shows the earlier answer or the newer version (`F5-47`).
+        // After a refusal the page shows the earlier answer or the newer version.
         if (error instanceof LinkActNotTakenError)
           void queryClient.invalidateQueries({ queryKey: key });
       },

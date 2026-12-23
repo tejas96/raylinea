@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 /**
  * What a phone and a web page it shows in its web view say to each other, so the page is signed in
- * as the phone's person (`T-M05-002a`): the studio is one web page, and iOS and Android show it in
+ * as the phone's person: the studio is one web page, and iOS and Android show it in
  * their app. The phone lends the page its short-lived API token, never its session; the token
  * travels in a message, never in the page's address, and the page keeps it in memory alone.
  *
@@ -57,8 +57,8 @@ export type WebViewInsets = z.infer<typeof webViewInsetsSchema>;
  * Page → phone. `token-needed`: the page is ready, or its token lapsed — send one. `leave`: the
  * person pressed the way back; the phone goes back a screen. `site`: the person asked to change the
  * site details; the phone opens its own Site details in the studio's place. `haptic`: the phone taps
- * — a light `selection` on a snap, a close or the slider's tick, a short `impact` on a refusal
- * (`T-M05-002`, part b). `back-here`: the page takes the system back itself — the phone sends it
+ * — a light `selection` on a snap, a close or the slider's tick, a short `impact` on a refusal.
+ * `back-here`: the page takes the system back itself — the phone sends it
  * `back` and goes no further, until `back-gone` says the page stopped listening; a phone that never
  * hears it leaves the screen on back, as before. `insets-needed`: the page runs under the phone's
  * bars — send `insets`. `unsent`: whether the page holds work not saved yet (a change waiting or

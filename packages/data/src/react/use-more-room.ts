@@ -31,7 +31,7 @@ import type { CardAsks } from './use-card-asks';
 import { type LayoutRead, type LayoutWanted, layoutWanted } from './use-panel-layouts';
 
 /**
- * *Make more room?* (`T-M05-004`, S2 to S4): past the end of the slider, each way to fit more panels is
+ * *Make more room?*: past the end of the slider, each way to fit more panels is
  * laid for real, so its picture's count is what its yes places. One that gives nothing is not shown.
  */
 

@@ -10,7 +10,7 @@ const none = {
   myOverdueTasks: 0,
 };
 
-describe('needsYouKindsOf — fixed order, zeros left out (M13-15)', () => {
+describe('needsYouKindsOf — fixed order, zeros left out', () => {
   it.each([
     [none, []],
     [{ ...none, myOverdueTasks: 2, unassigned: 1 }, ['unassigned', 'my_overdue_tasks']],

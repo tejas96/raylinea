@@ -12,7 +12,7 @@ const proof = (act: string, linkLabel: string | null): SignedProposalProof => ({
   act,
 });
 
-describe('the signed-proposal row says what proves it (F5-46, T-M06-025)', () => {
+describe('the signed-proposal row says what proves it', () => {
   it.each<[string, SignedProposalProof, string | null, string]>([
     [
       'the customer’s Accept names its link',

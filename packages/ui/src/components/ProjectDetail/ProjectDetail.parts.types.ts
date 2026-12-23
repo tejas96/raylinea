@@ -57,7 +57,7 @@ export interface ProjectStepsWords extends InstallerJobWords {
 }
 
 /**
- * A project's install steps on their own screen (`SCR-M08-04`), opened from the hero's *Steps and
+ * A project's install steps on their own screen, opened from the hero's *Steps and
  * photos*: who is on the crew, how to get in with its edit, and the steps — the installer's own list,
  * each ticked with its photo — for a reader whose grant reaches the steps; read only for another.
  */

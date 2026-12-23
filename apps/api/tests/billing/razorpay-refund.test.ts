@@ -5,7 +5,7 @@ import { RazorpayBillingGateway } from '../../src/modules/billing/internal/billi
 import { silentLogger } from './support';
 
 /**
- * The IN adapter's two ways out (`M12-47`, `M12-50`) and a reactivation's later start (`M12-08`).
+ * The IN adapter's two ways out and a reactivation's later start.
  * The port promises a refund and a cancel are safe to send again: a lost answer that landed is
  * read back from the gateway, never sent twice.
  */

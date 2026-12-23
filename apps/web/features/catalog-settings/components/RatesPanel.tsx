@@ -26,7 +26,7 @@ import { VersionsSurface } from './VersionsSurface';
 type Toasts = ReturnType<typeof useToasts>;
 
 /**
- * The Rates panel on the web (`SCR-M01-15`, `M01-48`): the price book's version in force, the
+ * The Rates panel on the web: the price book's version in force, the
  * versions read-only, and a new version written whole. What it draws is `useCatalogRates`'s, the
  * phone's too.
  */

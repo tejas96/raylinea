@@ -9,7 +9,7 @@ import { passTheOwnersMark } from '../support/shell';
 import { expectTouchFloor } from '../support/touch-target';
 
 /**
- * `/leads/inbox` (`SCR-M02-02`, T-M02-002): the owner's morning triage. A face gives the newest
+ * `/leads/inbox`: the owner's morning triage. A face gives the newest
  * lead away in one tap and the next rises; the junk act bins the lead in one tap; with nothing
  * waiting, the inbox teaches what will appear and the three ways a lead arrives. A new company is
  * empty, so the leads are captured through the api inside the flow, under the owner's own session.

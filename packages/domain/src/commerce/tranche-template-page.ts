@@ -11,7 +11,7 @@ import { type AllocationVerdict, allocationVerdict, WHOLE_ALLOCATION } from './t
 import { TRANCHE_LINE_LIMIT, type TrancheTemplateDefault } from './tranche-template-defaults';
 
 /**
- * What the Payment terms page reads off its templates and its open editor (`SCR-M01-20`): the
+ * What the Payment terms page reads off its templates and its open editor: the
  * cards, the draft and each edit, the one allocation verdict the meter and *Save terms* share,
  * the refusals, what the save sends and what the preview prices. Both screens render it (Law 11).
  */
@@ -79,7 +79,7 @@ export function trancheStanding(
 export interface TrancheDraftLine {
   /** Stable across edits and reorders, for the screen's keys and the edits' aim. */
   readonly key: number;
-  /** The company's own words, as it typed them: shown as written in every language (`F3-10`). */
+  /** The company's own words, as it typed them: shown as written in every language. */
   readonly label: string;
   /** Whole basis points; `null` while the share is empty. */
   readonly share: number | null;
@@ -187,7 +187,7 @@ export function canRemoveTranche(draft: TrancheDraft): boolean {
   return draft.lines.length > 1;
 }
 
-/** The ONE verdict the meter draws and *Save terms* reads (`M01-54`); an empty share counts as none. */
+/** The ONE verdict the meter draws and *Save terms* reads; an empty share counts as none. */
 export function trancheVerdictOf(draft: TrancheDraft): AllocationVerdict {
   return allocationVerdict(draft.lines.map((line) => shareOf(line.share)));
 }
@@ -249,7 +249,7 @@ export function trancheDraftChanged(opened: TrancheDraft, draft: TrancheDraft): 
 }
 
 /**
- * The schedule the preview shows (`SCR-M01-20`, *live-customer-preview*): the saved lines until
+ * The schedule the preview shows (*live-customer-preview*): the saved lines until
  * the edit is whole, then the edit; a new template shows nothing until its first whole edit.
  */
 export function tranchePreviewLines(

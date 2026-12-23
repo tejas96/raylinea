@@ -4,7 +4,7 @@ const UNAUTHENTICATED = 401;
 
 /**
  * A sign-in another app lends a page: the phone shows a web page in its web view and hands it the
- * phone's own short-lived API token, never its session (`T-M05-002a`). `current` waits for the
+ * phone's own short-lived API token, never its session. `current` waits for the
  * first token; `renew` asks the lender for a fresh one after a 401, and is `null` when it has none.
  */
 export interface BorrowedToken {

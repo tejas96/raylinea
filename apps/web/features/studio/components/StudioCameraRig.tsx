@@ -41,7 +41,7 @@ import { sceneVectorAt } from './scene-point';
 export type { StudioDrive } from './camera-drive';
 export type { ClearGround } from './camera-limits';
 export type { SunFrame } from './camera-poses';
-// A view of the Structure step's steel takes the camera over while it stands (`T-M05-005`).
+// A view of the Structure step's steel takes the camera over while it stands.
 export { StudioSteelCameraSwap } from './StudioSteelCameras';
 
 /** How long the camera takes to fly to a new view, in seconds. */

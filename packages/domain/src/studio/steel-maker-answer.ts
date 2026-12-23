@@ -18,7 +18,7 @@ import { SPAN_SLACK_M } from './steel-maker-lines';
 import { steelSiteOf } from './steel-maker-site';
 
 /**
- * One ask of the steel, as the studio's worker lane answers it (`T-M05-005`): the steel of the
+ * One ask of the steel, as the studio's worker lane answers it: the steel of the
  * design's rows — every row, or only the rows in sight — the weight on each foot and the checker's
  * marks; for every row, the cut plan and the parts list too, the makers' own kits in it. Steel is
  * worked out, never stored.

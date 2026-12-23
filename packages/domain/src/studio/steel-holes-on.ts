@@ -5,7 +5,7 @@ import { cross3, dot3, length3, minus3, times3, unit3, type V3 } from './steel-m
 import type { SteelBarKind } from './steel-parts';
 
 /**
- * A workshop hole as it stands on a piece (`T-M05-005`, `steel-holes.ts`): where along the piece and
+ * A workshop hole as it stands on a piece (`steel-holes.ts`): where along the piece and
  * across its side, how wide, which side, and the list one piece's holes are laid in.
  */
 

@@ -74,7 +74,7 @@ export function Switch({
       accessibilityHint={described ? description : undefined}
       /* A SWITCH SAYS IT IS A SWITCH, AND SAYS WHICH WAY IT IS SET. The web half is
          `role="switch" aria-checked={checked}` on the hidden input; on touch the only other
-         channel is the track fill and the thumb's position — status by colour alone (F7-12) —
+         channel is the track fill and the thumb's position — status by colour alone —
          so the state goes through the primitive rather than being left to the tint. */
       accessibilityRole="switch"
       accessibilityState={{ checked }}

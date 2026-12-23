@@ -1,7 +1,7 @@
-/* UsagePage — the usage screen's body (`SCR-M12-04`). Each region's rows are small glass tiles in
+/* UsagePage — the usage screen's body. Each region's rows are small glass tiles in
    A's language — the glyph and the label over the figure, its bar, its lines — two to a row on a
    phone and as many as fit at width, where the 300px standing column (decision 14) holds still
-   beside them. A figure in a row of facts is mono with tabular digits (`F7-09`). */
+   beside them. A figure in a row of facts is mono with tabular digits. */
 
 .hg-usage {
   display: flex;

@@ -3,7 +3,7 @@ import { proposalListWords } from '../src/copy/proposal-after-list';
 import { createTranslator } from '../src/runtime';
 
 /**
- * How a Proposals page row names its customer (`SCR-M06-19`, `T-M05-001b`): the name; else the
+ * How a Proposals page row names its customer: the name; else the
  * lead's number in the company's grouping, so two rows with no name still read apart; else that
  * the lead holds neither yet.
  */

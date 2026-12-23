@@ -8,7 +8,7 @@ import { LEAD, PROPOSAL } from './proposals-fixtures';
 import { provided, refusal, sell } from './proposals-origin';
 
 /**
- * The lead's Proposals section through the real client (`T-M06-001`, `T-M06-031`, `M06-58`):
+ * The lead's Proposals section through the real client:
  * *Create* resumes the open draft, and the withdraw sheet closes once the server took it, or
  * stays with why.
  */

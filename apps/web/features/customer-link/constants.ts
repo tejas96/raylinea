@@ -5,7 +5,7 @@ type Glyph = ComponentProps<typeof AfterRow>['glyph'];
 
 /**
  * The mark each kind of solar-file document wears, so the customer finds a warranty or an approval
- * by its shape before its words (`F5-71`). A row this map does not name — a file the company chose
+ * by its shape before its words. A row this map does not name — a file the company chose
  * to show, or a row a newer pack adds — wears the plain document mark.
  */
 const DOCUMENT_GLYPHS: Readonly<Record<string, Glyph>> = {

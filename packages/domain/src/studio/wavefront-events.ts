@@ -19,7 +19,7 @@ import {
 } from './wavefront-state';
 
 /**
- * What happens next to the wavefront (`T-M05-002`, part e). Three things change it: a side starts
+ * What happens next to the wavefront. Three things change it: a side starts
  * a new stretch of its travel (a phase), an edge of the front shrinks to nothing (its two corners
  * meet), or a corner that points inward reaches another edge and splits the front. After each
  * change every candidate is worked out again from the front as it stands, so none goes stale.

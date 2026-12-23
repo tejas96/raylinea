@@ -1,7 +1,7 @@
 import type { NotificationChannel } from './types';
 
 /**
- * Whether a push leaves NOW (`F6-06`, `F6-13`).
+ * Whether a push leaves NOW.
  *
  * Four facts decide it and nothing else: the channels this type still delivers on for this
  * reader — which is `channelsOwed`'s answer, mute and all — the instant the push fell due, the

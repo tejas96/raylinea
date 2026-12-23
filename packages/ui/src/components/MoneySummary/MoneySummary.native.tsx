@@ -25,8 +25,8 @@ const SMALL: Record<'screen' | 'document', TextVariant> = {
 
 /**
  * **What the forty lines add up to** — the itemised equation, a payable at or below zero shown
- * with a warning (`M06-35`), and a failed reconciliation printing no price at all. Both halves
- * print the one equation the server resolved (`F4-04`), so they can never disagree.
+ * with a warning, and a failed reconciliation printing no price at all. Both halves
+ * print the one equation the server resolved, so they can never disagree.
  *
  * Print has no native equivalent, so the web half's `data-keep-together` attributes are absent
  * here; everything else — the words, the order and the rules — is identical. Same decomposition

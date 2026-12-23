@@ -16,7 +16,7 @@ import {
 } from './support';
 
 /**
- * Site details on the wire (`T-M05-001a`): the site's facts are saved on the lead that holds them,
+ * Site details on the wire: the site's facts are saved on the lead that holds them,
  * each changed one a timeline entry; roof or ground is saved on the design; only the pin is asked
  * for; and the same details sent again write nothing.
  */

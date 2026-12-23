@@ -11,7 +11,7 @@ import type { FocusAfter } from '../../primitives/FocusAfter';
 import type { NumberFieldWords } from '../NumberField/NumberField.types';
 
 /**
- * The owner dashboard's words (`SCR-M13-01`), built in `packages/i18n` (`ownerDashboardWords`).
+ * The owner dashboard's words, built in `packages/i18n` (`ownerDashboardWords`).
  * Every figure arrives already formatted; a word beside a value is one message with it.
  */
 export interface OwnerDashboardWords {
@@ -28,7 +28,7 @@ export interface OwnerDashboardWords {
   readonly lateLine: (amount: string, days: number) => TranslatedText;
   readonly blockedLine: (name: string, days: number) => TranslatedText;
   readonly waitingLine: (name: string | null, stage: LeadStage, days: number) => TranslatedText;
-  /** The oldest shared proposal nobody has opened: whose it is, and for how many days (`M13-15`). */
+  /** The oldest shared proposal nobody has opened: whose it is, and for how many days. */
   readonly unopenedLine: (name: string | null, days: number) => TranslatedText;
   readonly myTasksLine: TranslatedText;
   /** The act each item opens: Assign, Open, Review, Open My Day. */
@@ -73,7 +73,7 @@ export interface OwnerDashboardWords {
   readonly forecastStageLine: (count: number, total: string, likelihood: string) => TranslatedText;
   /** The split bar's spoken name. */
   readonly forecastBarName: TranslatedText;
-  /** "Expected, not promised. It is never added to Won." (`M13-03`). */
+  /** "Expected, not promised. It is never added to Won.". */
   readonly forecastHonest: TranslatedText;
   readonly pipelineTitle: TranslatedText;
   readonly openLeads: (count: number) => TranslatedText;
@@ -110,7 +110,7 @@ export type NeedOpen =
   | { readonly kind: 'my_overdue_tasks' };
 
 /**
- * The owner dashboard (`SCR-M13-01`, `M13-14`…`M13-20`): the hero is what needs you now — one item
+ * The owner dashboard: the hero is what needs you now — one item
  * at a time with its act, the rest one tap on — then cash (collected so far, to collect, late),
  * won so far against the inline target, the forecast's honest gap until proposals price the
  * pipeline, the pipeline by stage, and win/loss on closed deals. Read-only, save the target.
@@ -128,7 +128,7 @@ export interface OwnerDashboardProps {
   readonly assigning: boolean;
   readonly assignFailed: boolean;
   /**
-   * Opens the proposals list at a forecast stage (`T-M13-007`). Absent, a stage's row is plain
+   * Opens the proposals list at a forecast stage. Absent, a stage's row is plain
    * words: nothing is offered that opens nothing.
    */
   readonly onForecastStage?: (stage: string) => void;

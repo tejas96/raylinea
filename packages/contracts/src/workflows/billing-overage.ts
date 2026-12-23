@@ -2,10 +2,10 @@ import { z } from 'zod';
 import { defineWorkflow, type WorkflowResult } from './registry';
 
 /**
- * The overage sweep (`M12-35`): a Temporal Schedule runs this workflow every hour, and its one step
+ * The overage sweep: a Temporal Schedule runs this workflow every hour, and its one step
  * reckons each closed, settled period's overage from the usage ledger, adds each waiting add-on to
  * its mandate's next debit at the gateway, and raises the renewal link of each closed period a
- * payment link collects (`M12-11`).
+ * payment link collects.
  *
  * Its own queue: a step waits on the gateway, and must never hold back the one-minute timers. Its
  * step runs in the api; the worker holds only this sequence.

@@ -6,7 +6,7 @@ import { studioWeatherRainWords } from './studio-weather-rain';
 type T = Translator['t'];
 
 /**
- * The weather view of the Structure step (`T-M05-005`): facts of the place, never a word
+ * The weather view of the Structure step: facts of the place, never a word
  * about the steel; never strong, safe, enough or passed. A figure comes in already in the reader's
  * format with its unit (km/h, mm, °C, km, cm), and a source's name (IMD, IS 875 Part 3) as it is.
  */

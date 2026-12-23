@@ -9,7 +9,7 @@ export interface ActivityWindow {
 /**
  * THE WINDOW AND THE SERVER PAGE ARE TWO DIFFERENT EVENTS, and one reset effect used to treat them
  * as one: keying on `entries.length` alone fired on an APPEND too, snapping the window back to 25,
- * so an indefinite ladder (`SCR-M12-02`) pressed "Show more", the parent appended page 2, and the
+ * so an indefinite ladder pressed "Show more", the parent appended page 2, and the
  * same newest 25 re-rendered — the server-paging path was dead.
  *
  * Now: a narrowing (a filter) resets the window, a growth (a page arriving) raises it to cover what

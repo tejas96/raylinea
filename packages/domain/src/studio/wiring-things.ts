@@ -9,7 +9,7 @@ import { type BoxId, cableNamed, isBoxId } from './wiring-ids';
 import { type StandSize, standSizeOf } from './wiring-stand-size';
 
 /**
- * An inverter or a battery on a roof or on the ground as a thing in the way (`T-M05-006`): the maker of rows, the
+ * An inverter or a battery on a roof or on the ground as a thing in the way: the maker of rows, the
  * checks of a row, the steel, the walkways and the shade read it beside the things of the Objects step. A
  * box on a wall or in a room is in nobody's way.
  */

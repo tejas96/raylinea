@@ -7,11 +7,11 @@ import { UsageService } from './usage.service';
 
 type Meter = BillingHome['usage'][number];
 
-/** At most this many meters show on the home: the two nearest a limit (`SCR-M12-02`, D10). */
+/** At most this many meters show on the home: the two nearest a limit. */
 const METERS_SHOWN = 2;
 
 /**
- * The meters the ledger holds today (D10) — voice minutes and storage — each against what the plan
+ * The meters the ledger holds today — voice minutes and storage — each against what the plan
  * or the trial includes, nearest its limit first. A meter with no cap (a pay-as-you-go bundle of
  * 0, `unlimited`, `custom`) shows its count alone.
  */

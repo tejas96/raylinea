@@ -19,7 +19,7 @@ const styles = StyleSheet.create({
 });
 
 /**
- * The scope a tenant's brand colour reaches — the other half of `F7-07`.
+ * The scope a tenant's brand colour reaches.
  *
  * WEB → RN MAPPING: the web half writes the resolved tokens as inline custom properties, which
  * is what makes the scope airtight. RN has no custom properties, so the same resolved map is

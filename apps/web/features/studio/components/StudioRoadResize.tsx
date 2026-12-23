@@ -4,7 +4,7 @@ import { Pressable } from '@raylinea/ui';
 import { type RoadBoxSized, useRoadBoxSize } from '../hooks/use-road-box-size';
 
 /**
- * The grip that sizes one of the road view's small boxes (`T-M05-002`, part i): a dot on the corner
+ * The grip that sizes one of the road view's small boxes: a dot on the corner
  * away from where the box is held — a handle on the top edge of a phone's foot box. It stands in a
  * frame that takes the box's own place and size on the studio's grid, over the box and clear of what
  * the box cuts off, so most of its target lies outside the box: the provider's marks in the photo's

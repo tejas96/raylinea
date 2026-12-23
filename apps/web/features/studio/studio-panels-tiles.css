@@ -1,4 +1,4 @@
-/* The card's choices as pictures of the person's own roof (`T-M05-004`, S9 to S13). */
+/* The card's choices as pictures of the person's own roof. */
 .hg-panels-tiles {
   display: grid;
   grid-auto-columns: minmax(0, 1fr);

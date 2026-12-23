@@ -101,7 +101,7 @@ export function checkState(
   };
 }
 
-/** From version 2 on the clear check asks what changed (`M06-42`); once pressed empty it says so. */
+/** From version 2 on the clear check asks what changed; once pressed empty it says so. */
 function noteOf(t: Translator['t'], sheet: CheckSheet, onLog: (line: string) => void) {
   if (sheet !== 'check-note' && sheet !== 'check-note-missing') return {};
   const words = proposalCheckWords(t, { check: { kind: 'checking' }, quick: false }).changeNote(2);

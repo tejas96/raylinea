@@ -17,7 +17,7 @@ import { LeadSitePanel } from './LeadSitePanel.native';
 import { LeadTaskList } from './LeadTaskList.native';
 
 /**
- * The lead's six sections as tabs on the phone (`M02-32`): the strip scrolls sideways, each tab
+ * The lead's six sections as tabs on the phone: the strip scrolls sideways, each tab
  * with its count where it has one, and the chosen section's panel under it — the caller's timeline,
  * the site, the designs' cards, the proposals, the tasks with their acts, the files with their add.
  */

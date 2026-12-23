@@ -16,7 +16,7 @@ import { stringVoltsOf } from './wiring-string-reads';
 import { cablesOverWalks } from './wiring-walks';
 
 /**
- * *Checks* (`T-M05-006`, `E24`): each number of the wiring an engineer looks at, as values, each with
+ * *Checks*: each number of the wiring an engineer looks at, as values, each with
  * where it is from. One line a kind: the string, the input or the cable that is nearest its limit speaks
  * for the others. What is wrong stands above them (`wiringFaultsOf`).
  */

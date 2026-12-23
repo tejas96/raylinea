@@ -14,7 +14,7 @@ import {
 } from './steel-walks-site';
 
 /**
- * Each edge of a walkway as the engineer's list names it (`T-M05-005`, plan §7.6): the fall a person
+ * Each edge of a walkway as the engineer's list names it (plan §7.6): the fall a person
  * would take there, to the roof or to the ground, how far the roof's edge stands, and the wall there.
  * The same fall the checker reads (`walkFallAt`); it judges nothing.
  */

@@ -5,7 +5,7 @@
    The ghost variant reads --control-edge rather than hardcoding `none`: an inline none beats field
    mode's blanket rule, which would leave the lowest-contrast control in the system without an edge
    in sunlight. --control-edge is `none` in the base scope, and stays so. A surface bead is found
-   by its fill — the opposite of what holds it (F7-15) — with a glass light and a hairline. */
+   by its fill — the opposite of what holds it — with a glass light and a hairline. */
 
 .hg-icon-button {
   inline-size: var(--hg-icon-button-size);
@@ -30,7 +30,7 @@
 }
 
 .hg-icon-button[data-variant="surface"] {
-  /* The opposite of what holds it (F7-15): the well on the page or a sheet, white in a tile — with
+  /* The opposite of what holds it: the well on the page or a sheet, white in a tile — with
      a light on its top edge and a hairline, so a round control reads as a glass bead, not a dot. */
   background: var(--hg-control-fill);
   color: var(--text-primary);

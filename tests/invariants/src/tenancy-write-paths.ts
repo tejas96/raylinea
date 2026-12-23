@@ -24,7 +24,7 @@ export async function expectFail(p: Promise<unknown>, msg: string): Promise<void
   assert(failed, msg);
 }
 
-/** Migration 0006 — the settings tables, by their money-adjacent member (`M01-54`). */
+/** Migration 0006 — the settings tables, by their money-adjacent member. */
 export async function assertSettingsWritePath(
   sql: postgres.Sql,
   ids: { readonly tenantA: string; readonly tenantB: string; readonly templateB: string },

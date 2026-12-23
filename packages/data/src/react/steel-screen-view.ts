@@ -21,7 +21,7 @@ import type { WeatherScreen } from './weather-view';
 export type { SteelCardView, SteelShown, SteelStorm, SteelTile } from './steel-roofs-view';
 
 /**
- * What the Structure step shows (`T-M05-005`): its first card, its bar at rest, More, its notes, and
+ * What the Structure step shows: its first card, its bar at rest, More, its notes, and
  * the one line it says while it has no steel. Numbers come from the steel maker in the worker; one the
  * maker has not answered yet is `null`, and its place waits.
  */

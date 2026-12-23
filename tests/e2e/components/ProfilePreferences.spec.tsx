@@ -9,7 +9,7 @@ import { expectTouchFloor } from '../support/touch-target';
 import { ProfilePreferencesAsHeld } from './ProfilePreferences.story';
 
 /**
- * Profile & preferences at the board's two widths (`SCR-M01-11`): at 375 the phone's page — the
+ * Profile & preferences at the board's two widths: at 375 the phone's page — the
  * account tile, the languages as option cards in their own scripts, each line's source in secondary
  * text; at 1536 one column of section cards at most 760 wide, segmented controls with captions.
  * A tap applies at once; a refused save shows on its own control; Hindi and Marathi clip nothing.

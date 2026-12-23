@@ -26,9 +26,9 @@ const USER_AGENT_MAX = 500;
 const noSuchLink = () => new NotFoundException('No such link.');
 
 /**
- * The customer's side of the link (`F5-01`, `F5-21`): every route public — the token is the whole
- * authority, so none takes a session — and none ever paused by the company's billing state
- * (`F5-23`). Each network address has its share of them all (`F5-78`); past it that caller alone
+ * The customer's side of the link: every route public — the token is the whole
+ * authority, so none takes a session — and none ever paused by the company's billing state.
+ * Each network address has its share of them all; past it that caller alone
  * is asked to wait.
  */
 @Controller()
@@ -44,7 +44,7 @@ export class CustomerLinkPublicController {
 
   /**
    * The signed-in reader, if any, under whichever company: one who belongs to the link's own
-   * company is never an open (`T-F5-007`), whatever company they act under now.
+   * company is never an open, whatever company they act under now.
    */
   private async readerOf(req: Request): Promise<string | null> {
     return (await this.sessions.resolve(req))?.session.actor.userId ?? null;

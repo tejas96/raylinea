@@ -2,8 +2,8 @@ import type { Way } from './panel-rows';
 import type { ModelPoint } from './roof-scene';
 
 /**
- * A point of the model held at its place on the screen while the 3D camera turns, tilts and zooms
- * (`T-M05-002`): the camera goes round what the person pressed, and toward what they point at, never
+ * A point of the model held at its place on the screen while the 3D camera turns, tilts and zooms:
+ * the camera goes round what the person pressed, and toward what they point at, never
  * round a point of its own; a press on the sky holds the middle of the view. Pure sums: the screen's camera carries them out.
  */
 

@@ -14,7 +14,7 @@ import { type PanelAt, panelKey, panelsOfRuns, type RowsRead, runsOfPanels } fro
 import { wiringSiteOf } from './wiring-site';
 
 /**
- * A small part under a panel in shade, so its string no longer sinks to its power (`T-M05-006`). It is
+ * A small part under a panel in shade, so its string no longer sinks to its power. It is
  * offered for the shaded panels only; a brand that needs one under every panel of a string says so.
  */
 

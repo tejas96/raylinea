@@ -9,7 +9,7 @@ import {
   seesOnlyTheJob,
 } from '../../src/projects/scope';
 
-describe('projectScopeOf — which projects a person sees, from their presets alone (F2-14, F2-15)', () => {
+describe('projectScopeOf — which projects a person sees, from their presets alone', () => {
   it.each([
     [['epc_owner'], { kind: 'all' }],
     [['finance'], { kind: 'all' }],
@@ -39,7 +39,7 @@ describe('projectScopeOf — which projects a person sees, from their presets al
   });
 });
 
-describe('seesOnlyTheJob — the installer reaches the job and its photos, no paper (M08-43)', () => {
+describe('seesOnlyTheJob — the installer reaches the job and its photos, no paper', () => {
   it.each([
     { held: ['installation_team_member'], only: true },
     { held: ['installation_team_member', 'project_manager'], only: false },
@@ -62,7 +62,7 @@ describe('crewJobRank — the order an installer’s jobs come in', () => {
   });
 });
 
-describe('moneyScopeOf — no commercial figure reaches the crew (M11-56)', () => {
+describe('moneyScopeOf — no commercial figure reaches the crew', () => {
   it.each([
     ['everyone', { kind: 'all' }, { kind: 'all' }],
     ['a manager who is also crew', ['managed_by_me', 'crew_on'], ['managed_by_me']],
@@ -75,7 +75,7 @@ describe('moneyScopeOf — no commercial figure reaches the crew (M11-56)', () =
   });
 });
 
-describe('moneyScopeOf — whoever sees a project’s money may share its pay request (M11-53)', () => {
+describe('moneyScopeOf — whoever sees a project’s money may share its pay request', () => {
   /* The Money card offers Share to every reader of its figures: a preset that sees money without
      the send would be offered an act the server refuses. */
   it.each(ROLE_PRESETS)('%s', (preset) => {

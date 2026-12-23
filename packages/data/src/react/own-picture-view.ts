@@ -18,7 +18,7 @@ import {
 import type { StudioPicture } from './studio-document-state';
 
 /**
- * Your picture's view, as the studio draws it (`T-M05-002d`): the plan where it lies with its
+ * Your picture's view, as the studio draws it: the plan where it lies with its
  * handles, its unit card, where a drag of a handle leaves it, and the ground of what just landed.
  */
 

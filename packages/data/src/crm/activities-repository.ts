@@ -3,7 +3,7 @@ import type { ApiClient } from '../client/client';
 import { bodyAt } from '../errors/errors';
 
 /**
- * The timeline (`M02-35`, `T-M02-012`), newest first by the server's apply order: one lead's
+ * The timeline, newest first by the server's apply order: one lead's
  * entries, or a customer's whole stream read through the merge tombstone.
  */
 export interface ActivitiesRepository {

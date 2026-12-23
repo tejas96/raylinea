@@ -5,7 +5,7 @@ import { EditorSurface } from '@raylinea/ui';
 const en = await createTranslator('en');
 
 /**
- * `SCR-M01-18`'s *Open full size* (m18-f, d18-i) with reduced motion on: the sheet at 375 and the
+ * The *Open full size* preview with reduced motion on: the sheet at 375 and the
  * side panel at 1536 open at their end state at once — no motion the person waits through.
  */
 for (const width of [

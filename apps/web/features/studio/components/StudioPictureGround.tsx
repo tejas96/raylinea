@@ -115,7 +115,7 @@ export function StudioPictureGround({
   /** The plain ground's side under the picture, in metres: it covers the site's reach. */
   side: number;
   /**
-   * The ground plan's wide picture (`T-M05-002`): its edge fades see-through, into the wider
+   * The ground plan's wide picture: its edge fades see-through, into the wider
    * picture once it shows, else into the plain ground.
    */
   seeThrough?: boolean;

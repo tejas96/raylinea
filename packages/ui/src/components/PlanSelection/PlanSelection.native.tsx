@@ -13,7 +13,7 @@ import { PlanPlans } from './PlanPlans.native';
 import type { PlanSelectionProps } from './PlanSelection.types';
 
 /**
- * The plans on the phone (`SCR-M12-03`, the 375 frames): the strip, `Your plan`, the cycle, the
+ * The plans on the phone (the 375 frames): the strip, `Your plan`, the cycle, the
  * cards with the act at their foot, Enterprise, the source line and `Compare all plans`. The
  * phone has one column whatever `layout` says; the bar and the review sheet are the screen's.
  */

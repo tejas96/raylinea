@@ -16,7 +16,7 @@ import {
 import { useProposalFormats } from '../../shared/use-proposal-formats';
 
 /**
- * The Proposals section as `LeadSections` draws it on the phone (`T-M06-001`): none, a draft, one
+ * The Proposals section as `LeadSections` draws it on the phone: none, a draft, one
  * proposal, two with the warning, or a closed lead — and what each act does. `null` on an api built
  * before proposals, where the section draws its count alone.
  */

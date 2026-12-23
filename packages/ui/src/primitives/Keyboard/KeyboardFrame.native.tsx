@@ -26,7 +26,7 @@ interface NativeKeyboardFrameProps extends KeyboardFrameProps {
 /**
  * Room kept under the focused field's text box: the rest of its well, the gap and its hint or error
  * line, two lines in Hindi, all of which the text box does not count. Measured on the iPhone, one
- * line ends about 43 points under the text box (`SCR-M01-18` AC-19).
+ * line ends about 43 points under the text box.
  */
 const ROOM_UNDER_FIELD = theme.spacing['sp-16'];
 

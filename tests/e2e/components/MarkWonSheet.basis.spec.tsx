@@ -7,7 +7,7 @@ import { WON_BASIS, type WonCase } from '../support/proposal-after-lists';
 import { MarkWonAsDrawn } from './ProposalAfterSheets.story';
 
 /**
- * Mark won's proposal basis (`M07-62`, `T-M06-025`): an accepted version fills the value, locked,
+ * Mark won's proposal basis: an accepted version fills the value, locked,
  * with the plan's amounts; a newer version not answered, and no acceptance at all, keep the value
  * typed, say why, and state no amount for a value nobody gave.
  */

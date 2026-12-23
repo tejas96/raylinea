@@ -3,7 +3,7 @@ import { richTextParagraphs } from '../../src/commerce/rich-text';
 import { termsValidityDays } from '../../src/proposals/validity';
 import { PROPOSAL_VALIDITY_DAYS } from '../../src/proposals/vocabulary';
 
-describe('the validity a proposal’s terms state (M06-15)', () => {
+describe('the validity a proposal’s terms state', () => {
   const english = richTextParagraphs(['Valid for 30 days.', 'Payment in tranches.']);
   const hindi = richTextParagraphs(['30 दिनों के लिए मान्य।', 'किस्तों में भुगतान।']);
   const platform = [english, hindi];

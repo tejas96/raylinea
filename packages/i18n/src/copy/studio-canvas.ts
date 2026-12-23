@@ -121,7 +121,7 @@ const NO_PICTURE = {
   not_covered: CANVAS.notCovered,
 } as const satisfies Record<NoPictureReason, unknown>;
 
-/** The studio's canvas (`T-M05-002a`): its bar, step rail, picture chip, tools and states. */
+/** The studio's canvas: its bar, step rail, picture chip, tools and states. */
 export function studioCanvasWords(t: T) {
   const objects = studioObjectsWords(t);
   return {

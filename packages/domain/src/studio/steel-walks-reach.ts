@@ -18,7 +18,7 @@ import {
 } from './steel-walks-site';
 
 /**
- * Cleaning reach (`T-M05-005`): a panel is in reach when each of its corners lies within the reach of
+ * Cleaning reach: a panel is in reach when each of its corners lies within the reach of
  * a walkway's edge, or of the floor round its own row where a person may stand on it (a concrete floor,
  * never a sheet, a fragile roof or a cover). A tall frame's panels stand out of reach from the floor.
  */

@@ -9,7 +9,7 @@ import { BillingNoticeService } from './billing-notice.service';
 import { BillingNoticeCandidatesAdminRepository } from './billing-notice-candidates.admin.repository';
 
 /**
- * The billing notices (`M12-39`–`M12-42`): the dunning ladder and the trial nudges, told in the
+ * The billing notices: the dunning ladder and the trial nudges, told in the
  * app, by push and by the market's SMS text.
  *
  * A module of its own beside `BillingModule`, not inside it: the notices need `SettingsModule`

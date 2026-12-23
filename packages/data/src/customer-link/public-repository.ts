@@ -15,7 +15,7 @@ export type LinkFileDownload = ClientInferResponseBody<Routes['file'], 200>;
 export type LinkPdf = ClientInferResponseBody<Routes['pdf'], 200>['download'];
 
 /**
- * An answer the server did not record (`F5-47`): the version is no longer the one the link serves,
+ * An answer the server did not record: the version is no longer the one the link serves,
  * it already took its answer, the deal is won or closed, or the link's hourly ceiling is met.
  * Nothing partial was written; the page is read again and shows what stands.
  */
@@ -32,22 +32,22 @@ export class LinkActNotTakenError extends ApiError {
 }
 
 /**
- * The customer's side of the link (`F5`). Signed-out by design: the token is the customer's whole
- * authority (`F5-21`), no route here answers 401, and nothing but the token names the customer
- * (`F5-77`). Every act answers the page as it now stands.
+ * The customer's side of the link. Signed-out by design: the token is the customer's whole
+ * authority, no route here answers 401, and nothing but the token names the customer.
+ * Every act answers the page as it now stands.
  */
 export interface CustomerLinkPublicRepository {
   /** The proposal, the progress, the solar file, or why the link cannot serve. */
   page(token: string, signal?: AbortSignal): Promise<CustomerPage>;
-  /** One open, sent by a drawn page alone — never by a link preview (`F5-29`). */
+  /** One open, sent by a drawn page alone — never by a link preview. */
   opened(token: string, deviceClass: LinkDeviceClass): Promise<void>;
   sectionViewed(token: string, viewed: LinkSectionViewed): Promise<void>;
-  /** `versionId` is the version the page showed (`F5-47`): a newer one answers `version_not_current`. */
+  /** `versionId` is the version the page showed: a newer one answers `version_not_current`. */
   accept(token: string, versionId: string): Promise<CustomerPage>;
   negotiate(token: string, versionId: string, words: string): Promise<CustomerPage>;
   decline(token: string, versionId: string, reason: string | null): Promise<CustomerPage>;
   question(token: string, text: string): Promise<CustomerPage>;
-  /** `at` is the time the customer named; `null` asks for the next lawful moment (`F5-54`). */
+  /** `at` is the time the customer named; `null` asks for the next lawful moment. */
   callRequest(token: string, at: string | null): Promise<CustomerPage>;
   /** A short-lived link to a file the page lists. */
   file(token: string, fileId: string, signal?: AbortSignal): Promise<LinkFileDownload>;

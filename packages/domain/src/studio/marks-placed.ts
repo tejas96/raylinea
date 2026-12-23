@@ -4,7 +4,7 @@ import type { ScreenPoint } from './screen-shapes';
 export type { ScreenBox } from './screen-room';
 
 /**
- * Where the size marks on the steel stand (`T-M05-005`): by importance, never on each other, never
+ * Where the size marks on the steel stand: by importance, never on each other, never
  * under a button, never off the screen, and off another size's line and the ends of lines — but for
  * the picked part's own and the most important, which may stand on a line when no clear place is
  * left. Screen maths in pixels, with no geometry, so a phone and a laptop place the same way. The roof

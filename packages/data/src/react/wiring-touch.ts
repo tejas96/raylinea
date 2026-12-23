@@ -20,7 +20,7 @@ import { overCase, overPit } from './wiring-marks';
 import type { WiringPress } from './wiring-pressing';
 
 /**
- * What a finger meets of the wiring (`T-M05-006`), by the maths and never by the meshes: an inverter, a
+ * What a finger meets of the wiring, by the maths and never by the meshes: an inverter, a
  * board or the meter, a white dot, a panel or a cable.
  */
 

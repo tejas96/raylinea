@@ -21,7 +21,7 @@ import {
 } from './support';
 
 /**
- * A customer's contacts (`M02-34`, `M02-02`): a contact's number joins the dedupe, a number someone
+ * A customer's contacts: a contact's number joins the dedupe, a number someone
  * already holds is refused with that record's facts, exactly one primary holds by shape, and the
  * company's role labels are the three seeded at its creation and its own.
  */

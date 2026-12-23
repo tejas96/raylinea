@@ -7,18 +7,18 @@ import type { DealSegment, TenantSegment } from '../tenancy/segment';
 import type { LeadStage } from './vocabulary';
 
 /*
- * Quick add (`SCR-M02-01`, `M02-01`…`M02-06`), decided once for both screens: the four fields, the
+ * Quick add, decided once for both screens: the four fields, the
  * live number check under the phone, the refusal a number that cannot be one meets, what a save
- * sends, and the duplicate sheet a check or a save opens over the capture (`M02-08`, `M02-66`).
+ * sends, and the duplicate sheet a check or a save opens over the capture.
  */
 
 /**
- * How long the typing rests on a whole number before the live check asks (`M02-07`): one ask per
+ * How long the typing rests on a whole number before the live check asks: one ask per
  * number typed, never one per key, and short enough that the answer is in before Save is reached.
  */
 export const NUMBER_CHECK_SETTLE_MS = 300;
 
-/** The four fields as typed (`M02-01`). The phone is E.164 as the field hands it back, or `''`. */
+/** The four fields as typed. The phone is E.164 as the field hands it back, or `''`. */
 export interface QuickAddDraft {
   readonly phoneE164: string;
   readonly name: string;
@@ -34,7 +34,7 @@ const DECLARED_SEGMENT: Record<TenantSegment, DealSegment | null> = {
 
 /**
  * A fresh capture. Its type starts on the segment the company declared at onboarding, so the common
- * case is already chosen (`M02-05`, `M01-23`); a company that sells both, or has not said, starts on
+ * case is already chosen; a company that sells both, or has not said, starts on
  * none — no choice is invented for it.
  */
 export function quickAddDraftFor(declared: TenantSegment | null): QuickAddDraft {
@@ -43,9 +43,9 @@ export function quickAddDraftFor(declared: TenantSegment | null): QuickAddDraft 
 }
 
 /**
- * The number as it is stored and matched (`M02-02`), once the market's digit count is typed —
+ * The number as it is stored and matched, once the market's digit count is typed —
  * spaces, a trunk zero and the dial code normalised, never scolded — else `null`: the live check
- * fires as the number becomes whole (`M02-07`), never on a part of one.
+ * fires as the number becomes whole, never on a part of one.
  */
 export function checkableNumberOf(pack: FormatPack, phoneE164: string): string | null {
   return phoneE164 === '' ? null : phoneE164Of(pack, phoneE164);
@@ -53,7 +53,7 @@ export function checkableNumberOf(pack: FormatPack, phoneE164: string): string |
 
 /**
  * Why Save sends nothing: no number yet, or one that cannot be a number here — said at the field
- * with the shape expected, the rest of the capture kept (`M02-01`'s edge cases).
+ * with the shape expected, the rest of the capture kept.
  */
 export type PhoneRefusal =
   | { readonly kind: 'missing' }
@@ -68,7 +68,7 @@ export function phoneRefusalOf(pack: FormatPack, phoneE164: string): PhoneRefusa
 
 /**
  * What a save sends: the stored number and only the fields typed. An empty field stays a named gap
- * on the record and nothing is invented to fill it (`M02-03`). `null` while the number is refused.
+ * on the record and nothing is invented to fill it. `null` while the number is refused.
  */
 export interface QuickAddCapture {
   readonly phoneE164: string;
@@ -90,7 +90,7 @@ export function quickAddCaptureOf(pack: FormatPack, draft: QuickAddDraft): Quick
   };
 }
 
-/** The three facts every duplicate shows (`M02-08`), and the lead an act is sent against. */
+/** The three facts every duplicate shows, and the lead an act is sent against. */
 interface MatchFacts {
   readonly leadId: string;
   readonly ownerName: string | null;
@@ -113,7 +113,7 @@ export type QuickAddMatch =
   | (MatchFacts & { readonly kind: 'out_of_scope' });
 
 /**
- * The line under the phone (`M02-07`): nothing until the number is whole; a quiet *Checking…* while
+ * The line under the phone: nothing until the number is whole; a quiet *Checking…* while
  * the typing settles and the ask is out; then a new number or the record it belongs to. A check
  * that could not answer says so — the server checks again at save, so it never blocks Save.
  */
@@ -152,7 +152,7 @@ export type QuickAddSheetRecord =
   | { readonly kind: 'visible'; readonly name: string | null; readonly city: string | null }
   | { readonly kind: 'out_of_scope' };
 
-/** The duplicate sheet over the capture (`M02-08`, `M02-09`), decided for the person capturing. */
+/** The duplicate sheet over the capture, decided for the person capturing. */
 export interface QuickAddDuplicate {
   readonly match: QuickAddMatch;
   readonly record: QuickAddSheetRecord;
@@ -160,11 +160,11 @@ export interface QuickAddDuplicate {
   readonly stage: LeadStage;
   /** Milliseconds since the last contact by the caller's clock, `null` for never. */
   readonly lastContactElapsedMs: number | null;
-  /** *Open existing* opens the record in scope; outside it, it asks the owner (`M02-08`). */
+  /** *Open existing* opens the record in scope; outside it, it asks the owner. */
   readonly opens: 'record' | 'ask_owner';
   /**
    * *Keep both* needs `crm.dedupe_override`, and a record the person may see: the link it writes
-   * names that customer (`M02-12`), whom a record outside the scope never discloses.
+   * names that customer, whom a record outside the scope never discloses.
    */
   readonly canKeepBoth: boolean;
 }

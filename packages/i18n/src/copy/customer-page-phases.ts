@@ -3,10 +3,10 @@ import type { MessageRef, Translator } from '../runtime';
 import { shownAsSent } from './assembled';
 
 /**
- * The customer's page after the proposal (`SCR-F5-02`, `SCR-F5-03`) and the page of a link that
- * cannot serve (`SCR-F5-04`). No percentage and no invented date: a date nobody published reads
- * "not yet known" (`F5-66`); a payment reads as recorded by the company, never confirmed by a bank
- * (`F5-59`); the referral ask names a number and no money (`F5-72`).
+ * The customer's page after the proposal and the page of a link that
+ * cannot serve. No percentage and no invented date: a date nobody published reads
+ * "not yet known"; a payment reads as recorded by the company, never confirmed by a bank;
+ * the referral ask names a number and no money.
  */
 type T = Translator['t'];
 
@@ -96,7 +96,7 @@ interface PhaseFacts {
   readonly personName: string | null;
 }
 
-/** Why the link cannot serve, in two sentences — nothing about the proposal (`F5-25`). */
+/** Why the link cannot serve, in two sentences — nothing about the proposal. */
 export function customerOffWords(t: T, facts: PhaseFacts, reason: string) {
   const { companyName: company, personName: person } = facts;
   const named = <A extends MessageRef, B extends MessageRef>(withPerson: A, plain: B) =>
@@ -125,7 +125,7 @@ export function customerOffWords(t: T, facts: PhaseFacts, reason: string) {
   }
 }
 
-/** The busy page of an address whose company the page never learned (`F5-78`). */
+/** The busy page of an address whose company the page never learned. */
 export function customerBusyWords(t: T) {
   return { title: t(OFF.busyTitle), line: t(OFF.busyLine), retry: t(OFF.retry) };
 }
@@ -202,7 +202,7 @@ export function customerProgressWords(t: T, facts: PhaseFacts) {
 }
 export type CustomerProgressWords = ReturnType<typeof customerProgressWords>;
 
-/** The solar file's own words (`F5-70`…`F5-73`). */
+/** The solar file's own words. */
 export function customerSolarFileWords(t: T) {
   return {
     switchedOn: (date: string) => t(FILE.switchedOn, { date }),

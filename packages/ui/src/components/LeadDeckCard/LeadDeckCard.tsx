@@ -20,7 +20,7 @@ import type {
 } from './LeadDeckCard.types';
 
 /**
- * The deck (`SCR-M02-02`): the lead on the solar glass, the team under it. A lead that leaves flies
+ * The deck: the lead on the solar glass, the team under it. A lead that leaves flies
  * off over the one rising into its place, and the keyboard's focus — when it was on the deck or on
  * nothing — lands on the new lead's name, so the next decision starts where the eye already is.
  */
@@ -173,7 +173,7 @@ function Bill({
   );
 }
 
-/** How long the lead has waited against the 24 hours before its owner is told (`M02-50`). */
+/** How long the lead has waited against the 24 hours before its owner is told. */
 function AgeRing({ elapsedMs, words }: { elapsedMs: number; words: LeadDeckCardWords }) {
   return (
     <div className="hg-lead-deck-age">

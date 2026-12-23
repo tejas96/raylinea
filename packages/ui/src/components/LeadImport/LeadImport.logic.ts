@@ -6,7 +6,7 @@ import type { StatusTone } from '../StatusMark/StatusMark.types';
 import type { LeadImportProps, LeadImportRow, LeadImportWords } from './LeadImport.types';
 
 /**
- * What both halves of the wizard draw from its props (`SCR-M02-05`): each frame's act, the
+ * What both halves of the wizard draw from its props: each frame's act, the
  * preview's parts, and what a row's mark says. Pure: no markup, no data access.
  */
 

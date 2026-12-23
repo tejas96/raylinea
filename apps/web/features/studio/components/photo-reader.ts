@@ -2,7 +2,7 @@ import type { GroundPoint, PhotoReader, Rgb } from '@raylinea/domain';
 import { type CanvasTexture, type Matrix3, Vector3 } from 'three';
 
 /**
- * The picture under the roofs as the web reads it (`T-M05-002`, part e, roof looks): where it lies
+ * The picture under the roofs as the web reads it (part e, roof looks): where it lies
  * on the ground, and its colour at a set of ground points. Which roof wears it and which colour a
  * reading lands on is domain's (`roof-dress.ts`); only the pixels are this platform's.
  */
@@ -16,7 +16,7 @@ export interface RoofTopPicture {
   readonly north: number;
   /**
    * Your own picture, turned and sized where the document lays it: a cap's east and north mapped
-   * onto the texture by this matrix in place of the box (`T-M05-002d`, board 5.2).
+   * onto the texture by this matrix in place of the box.
    */
   readonly uv?: Matrix3;
 }

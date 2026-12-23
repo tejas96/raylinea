@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { absentFacts } from '../../src/commerce/effective-settings';
 import { nothingSet, seeded } from './settings-rows';
 
-describe('absentFacts — what a skip left behind, judged from the rows (M01-29)', () => {
+describe('absentFacts — what a skip left behind, judged from the rows', () => {
   const wholeBank = {
     bankName: 'b',
     accountName: 'a',
@@ -46,7 +46,7 @@ describe('absentFacts — what a skip left behind, judged from the rows (M01-29)
     expect(absentFacts(rows)).toEqual(absent);
   });
 
-  it('never judges the catalog — that is the catalog slice’s own (T-M01-027)', () => {
+  it('never judges the catalog — that is the catalog slice’s own', () => {
     expect(absentFacts(nothingSet)).not.toContain('catalog');
   });
 });

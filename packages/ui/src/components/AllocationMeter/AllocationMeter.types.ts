@@ -26,15 +26,15 @@ export type AllocationEnforcement = 'at-generate' | 'immediate' | 'none';
 
 /**
  * **Parts of a whole that must reach exactly a target, with the shortfall or the excess stated in
- * words** (`M06-13` P0 / `SCR-M06-09`, the payment-schedule step, state
+ * words** (the payment-schedule step, state
  * `allocation-incomplete-remainder`).
  *
  * **Three states, because a target is an equality.** `under` (neutral words — the rep is mid-edit),
  * `met` (named outright: "Fully allocated."), `over` (**warning, never danger** — nothing is broken
  * and nothing was refused; the block is Generate's to state, which is what `enforcement` writes).
  *
- * **The remainder is content, not a gap in a bar.** `M06-13` quotes the sentence, so the sentence
- * is rendered — "12% unallocated." / "18% over-allocated." — and a reader never has to measure a
+ * **The remainder is content, not a gap in a bar.** The sentence is rendered
+ * — "12% unallocated." / "18% over-allocated." — and a reader never has to measure a
  * picture.
  *
  * **Why it is neither existing meter.** `ProgressBar` clamps at 100, so over-allocation could not
@@ -95,12 +95,12 @@ interface AllocationMeterBase {
    * somebody meant to place. Do not widen it to make arithmetic go away.
    */
   tolerance?: number;
-  /** The rule, said once above the bar — `M06-13`'s *"Total allocation must = 100%"*. */
+  /** The rule, said once above the bar — *"Total allocation must = 100%"*. */
   targetLabel?: TranslatedText;
   /** Replaces the generated remainder sentence ("12% unallocated."). */
   remainderWords?: TranslatedText;
   /**
-   * **Where the rule bites, in words.** `at-generate` (default, `M06-13` post-R12: shown live,
+   * **Where the rule bites, in words.** `at-generate` (default, shown live,
    * enforced only at Generate) · `immediate` · `none` for a meter that blocks nothing.
    */
   enforcement?: AllocationEnforcement;
@@ -116,7 +116,7 @@ interface AllocationMeterBase {
   /**
    * `meter` (default) checks the parts against `target`, with the remainder in words. `split`
    * **reads a saved split**: one segment per part in its own chart colour and, under it, a key of
-   * each part's share and `caption` — no label row, no remainder, no rule (`SCR-M01-20`'s list of
+   * each part's share and `caption` — no label row, no remainder, no rule (the list of
    * payment terms). `label` names the section. Never `split` where the parts are being edited.
    */
   variant?: AllocationVariant;

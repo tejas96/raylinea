@@ -31,7 +31,7 @@ const MARK: Record<BillingStripMark, ReactNode> = {
 type Frame = RefObject<View | null>;
 
 /**
- * The shell's slot (`SCR-SHELL-06`), pinned above the scrolling content. The frame stays while the
+ * The shell's slot, pinned above the scrolling content. The frame stays while the
  * read swaps what it holds, so `Try again` hands the screen reader to it.
  */
 export function BillingStripSlot({ read, words, ...acts }: BillingStripSlotProps) {
@@ -61,7 +61,7 @@ export function BillingStripSlot({ read, words, ...acts }: BillingStripSlotProps
 }
 
 /**
- * `SCR-SHELL-06`'s strip: the trial's chip, or the title, its rows, the working and one act — the
+ * The strip: the trial's chip, or the title, its rows, the working and one act — the
  * act on its own line under the rows at 375 (`Banner`'s `actionBelow`).
  */
 export function BillingStrip({ strip, words, onAct, acting, failure }: BillingStripProps) {

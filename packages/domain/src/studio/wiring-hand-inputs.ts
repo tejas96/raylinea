@@ -20,7 +20,7 @@ import {
   wiringWorkOf,
 } from './wiring-work';
 
-/** A string on another input, a new string on a free place, and panels put on a string by finger (`T-M05-006`). */
+/** A string on another input, a new string on a free place, and panels put on a string by finger. */
 
 /** Why a string may not go to a place. */
 export type PlaceRefusal =

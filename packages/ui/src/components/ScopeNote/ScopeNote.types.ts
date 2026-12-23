@@ -5,10 +5,10 @@ export type ScopeNoteVariant = 'line' | 'panel';
 export type ScopeNoteAlign = 'left' | 'center';
 
 /**
- * **The act is absent, and this says whose it is.** `M12-56` / `SCR-M12-02`'s
- * `non-owner-read-only`: *"the state is visible, the acts are not; the screen says whose act it
- * is"*. Plus `SCR-M11-02`'s `reader-read-only`, `SCR-M02-06`'s `scope-blocked` and
- * `SCR-SHELL-06`'s `no-amounts-for-employees`.
+ * **The act is absent, and this says whose it is.** For a person who is not the owner, *"the
+ * state is visible, the acts are not; the screen says whose act it
+ * is"*. Also for a reader who may only read, a record outside the person's scope, and amounts an
+ * employee may not see.
  *
  * **Why this is not a disabled button.** A greyed control still advertises a capability — *"this
  * act is yours, just not yet"* — which is false for a reader on someone else's ledger and invites

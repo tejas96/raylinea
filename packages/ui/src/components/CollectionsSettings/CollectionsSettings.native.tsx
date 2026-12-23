@@ -18,7 +18,7 @@ import type { CollectionsSettingsProps } from './CollectionsSettings.types';
 type SectionProps = CollectionsSettingsProps & { readonly settings: Settings };
 
 /**
- * How customers pay the company, on the phone (`SCR-M11-04`): the UPI ID and shown name with their
+ * How customers pay the company, on the phone: the UPI ID and shown name with their
  * one save, the one-rupee test QR, the bank from the business profile, and the ways to record. Each
  * section is one `SettingsSection` card whose rows hold the parts; the screen's scroll view holds it.
  */

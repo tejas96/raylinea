@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { mounted, refusal, seededTemplates, termsOrigin } from './tranche-templates-origin';
 
 /**
- * The Payment terms page through the real client (`SCR-M01-20`): the list, one editor and its
+ * The Payment terms page through the real client: the list, one editor and its
  * one save, the three acts, and the preview the api prices. A failure keeps what was typed, a
  * second press sends nothing, and only the answer for the lines on screen is drawn.
  */

@@ -148,7 +148,7 @@ function useHeightSheet(input: {
 }
 
 /**
- * A picked leg in the Structure step (`T-M05-005`): the acts
+ * A picked leg in the Structure step: the acts
  * its pill holds, what a pull of it may do, its two sheets, and the legs a finger places; for a reader
  * who may only look, none of them.
  */

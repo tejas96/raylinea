@@ -23,7 +23,7 @@ export type Reactivated =
     };
 
 /**
- * Reactivation's half of the charge transaction (`M12-08`): a charge on a page a dead row opened
+ * Reactivation's half of the charge transaction: a charge on a page a dead row opened
  * starts a NEW `active` row with the page's plan — the old row stays as it was, and its mandate is
  * never resumed. The dead row is already held `FOR UPDATE` and no live row replaced it, so one
  * company holds one live row. The payment, the invoice, the history, the dunning clear, the

@@ -1,10 +1,10 @@
 import type { FirstRunCarry, SessionUser } from '@raylinea/domain';
 
 /**
- * The steps that follow a join, held in memory for this visit (`SCR-M01-09` ruling 17): a reload or
+ * The steps that follow a join, held in memory for this visit: a reload or
  * another device never sees them, and they belong to the person the join admitted alone, so a
  * sign-out or a switch to another account leaves nothing to show. First-Run Profile is owed until
- * its save; the carry stays until the role card's act (`SCR-M01-10`), whose heading and credit line
+ * its save; the carry stays until the role card's act, whose heading and credit line
  * draw from it before their own reads land.
  */
 export interface FirstRunHold {

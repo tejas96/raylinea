@@ -12,7 +12,7 @@ import { useTranslate } from '@raylinea/i18n/react';
 import { Button, Chip, IconButton, Input, NumberField, Select, ShellGlyph } from '@raylinea/ui';
 import type { Dispatch, SetStateAction } from 'react';
 
-/** The parts of *Add a maker* (`T-M05-005`, `R20`): its numbers, and the rows of the maker's table. */
+/** The parts of *Add a maker*: its numbers, and the rows of the maker's table. */
 
 type Said = StudioCanvasWords['steel']['roofs']['sheets']['maker'];
 

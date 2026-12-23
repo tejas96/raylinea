@@ -13,7 +13,7 @@ import type { FileContentType } from './vocabulary';
 export const FILE_MAX_BYTES = 2_000_000;
 
 /**
- * A CAD plan file is the one file larger than the ceiling (`T-M05-002d`): a house's DWG runs to
+ * A CAD plan file is the one file larger than the ceiling: a house's DWG runs to
  * many MB, it cannot be shrunk on the device, and it is read on our server alone, because its
  * reader may not ship to a device. Every other file stays under `FILE_MAX_BYTES`.
  */
@@ -23,7 +23,7 @@ export const CAD_PLAN_CONTENT_TYPES = [
   'image/vnd.dxf',
 ] as const satisfies readonly FileContentType[];
 
-/** How long an upload link works (`02-system-architecture.md` §8): one slow mobile upload. */
+/** How long an upload link works: one slow mobile upload. */
 export const FILE_UPLOAD_LINK_SECONDS = 15 * 60;
 /** How long a download link works: long enough to fetch, short enough that a leaked one dies. */
 export const FILE_DOWNLOAD_LINK_SECONDS = 5 * 60;
@@ -56,7 +56,7 @@ export interface FileSubjectRule {
 }
 
 /**
- * The spreadsheets an import takes (`M01-41`, `M02-18`): CSV and Excel. Every import's subject
+ * The spreadsheets an import takes: CSV and Excel. Every import's subject
  * names this one list, so the device's chooser and the store's rule cannot disagree.
  */
 export const SPREADSHEET_CONTENT_TYPES = [
@@ -83,7 +83,7 @@ export type FileSubjectKind = (typeof FILE_SUBJECT_KINDS)[number];
 
 /** `satisfies`, so a reader of one kind's rule sees its own capability, not the union with `self`. */
 export const FILE_SUBJECT_RULES = {
-  /** The company's own files — its logo (`M01-50`), changed only by who manages its settings. */
+  /** The company's own files — its logo, changed only by who manages its settings. */
   tenant: {
     upload: 'onboarding.manage_tenant_settings',
     read: 'member',
@@ -91,7 +91,7 @@ export const FILE_SUBJECT_RULES = {
     contentTypes: ['image/png', 'image/jpeg'],
   },
   /**
-   * The company's catalog — a supplier's price list for the import (`M01-41`), its ref the
+   * The company's catalog — a supplier's price list for the import, its ref the
    * company's own id because the file is stored before the import that reads it exists. Read by
    * the same people who manage the catalog: a price list is prices.
    */
@@ -102,7 +102,7 @@ export const FILE_SUBJECT_RULES = {
     contentTypes: SPREADSHEET_CONTENT_TYPES,
   },
   /**
-   * A person's photo in this company (`M01-14`): stored by that person alone, whatever they hold,
+   * A person's photo in this company: stored by that person alone, whatever they hold,
    * and seen by everyone they work with. Its ref is their user id.
    */
   user_account: {
@@ -112,7 +112,7 @@ export const FILE_SUBJECT_RULES = {
     contentTypes: ['image/png', 'image/jpeg'],
   },
   /**
-   * An old spreadsheet of leads for the lead import (`M02-18`), its ref the company's own id because
+   * An old spreadsheet of leads for the lead import, its ref the company's own id because
    * the file is stored before the import that reads it exists. Read by whoever may import leads: the
    * file is customers' numbers.
    */
@@ -123,7 +123,7 @@ export const FILE_SUBJECT_RULES = {
     contentTypes: SPREADSHEET_CONTENT_TYPES,
   },
   /**
-   * A customer's papers on their lead (`M02-32`) — a bill, a roof photo. Who may see the lead may
+   * A customer's papers on their lead — a bill, a roof photo. Who may see the lead may
    * read them, and who may also edit it may add one; the project won from the lead shows them too
    * (ruling 2026-11-10), so its people read them through it.
    */
@@ -134,7 +134,7 @@ export const FILE_SUBJECT_RULES = {
     contentTypes: ['image/png', 'image/jpeg', 'application/pdf'],
   },
   /**
-   * A project's documents, install photos and other files (`M08-30`, `M08-42`, ruling 2026-11-10):
+   * A project's documents, install photos and other files (ruling 2026-11-10):
    * read by whoever may see the project; stored by who may work its documents, and by its crew for
    * their own steps' photos. A phone photo is shrunk before it is declared.
    */
@@ -145,7 +145,7 @@ export const FILE_SUBJECT_RULES = {
     contentTypes: ['image/png', 'image/jpeg', 'application/pdf'],
   },
   /**
-   * A payment's receipt photo (`M11-37`): stored after the payment is saved, so a slow upload never
+   * A payment's receipt photo: stored after the payment is saved, so a slow upload never
    * holds the money back; by who may record payments, read by whoever may see the project's money.
    * Its receipt PDF hangs on the same payment, made by the platform, never uploaded.
    */
@@ -156,9 +156,9 @@ export const FILE_SUBJECT_RULES = {
     contentTypes: ['image/png', 'image/jpeg'],
   },
   /**
-   * A generated version's document (`M06-42`, `M06-51`): made by the platform at Generate and kept
+   * A generated version's document: made by the platform at Generate and kept
    * against the version, never uploaded — its module answers no to every upload. Read by whoever
-   * may see the proposal's lead; the customer reads it through their link's own file route (`F5-70`).
+   * may see the proposal's lead; the customer reads it through their link's own file route.
    */
   proposal_version: {
     upload: 'subject',
@@ -167,7 +167,7 @@ export const FILE_SUBJECT_RULES = {
     contentTypes: ['application/pdf'],
   },
   /**
-   * A design's own picture (`T-M05-002d`): the cut-out pieces of a photo, a drone map or a picture
+   * A design's own picture: the cut-out pieces of a photo, a drone map or a picture
    * page, the plan's lines, and a CAD plan read on the server. Who may see the design reads them,
    * and who may also change it adds one — the studio's own judge decides, as the CRM does for a lead.
    */

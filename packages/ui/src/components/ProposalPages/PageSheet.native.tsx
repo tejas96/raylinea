@@ -20,7 +20,7 @@ const display = theme.type.families.display;
 const mono = theme.type.families.mono;
 
 /**
- * The tenant's colour as a page may carry it (`F5-81`, `F7-07`): the mark's own pair for
+ * The tenant's colour as a page may carry it: the mark's own pair for
  * `TenantMark`, and the compliant shade for the accents. The web half writes the same tokens as
  * custom properties; a phone hands them down by context.
  */

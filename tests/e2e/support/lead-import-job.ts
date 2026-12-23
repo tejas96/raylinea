@@ -3,7 +3,7 @@ import type { LeadImport, LeadImportRowWire } from '@raylinea/contracts';
 import { checksumSha256Of, LEAD_IMPORT_COLUMNS } from '@raylinea/domain';
 
 /**
- * The lead import's server, answered in the page (`SCR-M02-05`): CI's web lane runs no object store
+ * The lead import's server, answered in the page: CI's web lane runs no object store
  * and no worker, so the file calls, the store and the import's routes answer here in the contract's
  * shapes, as the server's passes would — the file read, then judged, then run. What the passes
  * count and land is `apps/api/tests/crm/lead-import.test.ts`'s proof; this proves the screen.

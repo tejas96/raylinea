@@ -18,7 +18,7 @@ import {
 import { anchorMostMmOf } from './steel-maker-leg-foot';
 
 /**
- * Where the checker finds a bolted foot's anchors against its slab (`T-M05-005`, plan §7.4 and §7.5):
+ * Where the checker finds a bolted foot's anchors against its slab (plan §7.4 and §7.5):
  * reaching past the pack's share of the slab's thickness a person gave, or nearer the slab's edge than
  * the anchor's edge distance. Its own reading of the parts the maker made, by the maker's one rule for
  * each figure (`anchorMostMmOf`, `toRing`), so its marks and the maker's notes never differ.

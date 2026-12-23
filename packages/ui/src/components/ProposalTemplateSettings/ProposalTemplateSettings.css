@@ -1,4 +1,4 @@
-/* Proposal defaults (`SCR-M01-19`, `T-M01-030`): its own parts inside the builder's frame — the
+/* Proposal defaults: its own parts inside the builder's frame — the
    cover choices, the page rows, the wall of pages, the phone's peek and the held act. Tokens only;
    motion is transform and opacity from the motion tokens. */
 .hg-pdf-part {

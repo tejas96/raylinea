@@ -13,14 +13,14 @@ import {
 import { z } from 'zod';
 
 /**
- * PVGIS, the energy source of record (`F8-08`, `T-M06-033`): the European Commission's free
+ * PVGIS, the energy source of record: the European Commission's free
  * public service, asked with no account and no key. One point in; what 1 kWp of crystalline
  * silicon generates there each month, facing the equator at the optimal tilt, at ZERO system loss —
  * step 4's efficiency is applied once, by domain, so losses are never taken twice. Its second
- * question is what one plane of panels makes there in a year (`T-M05-004`).
+ * question is what one plane of panels makes there in a year.
  *
  * A fixed timeout and no retry: a source that does not answer in time is not waited for, and the
- * step fills from the built-in estimate with its own label (`F8-10`).
+ * step fills from the built-in estimate with its own label.
  */
 const ENDPOINT = 'https://re.jrc.ec.europa.eu/api/v5_3/PVcalc';
 

@@ -1,5 +1,5 @@
 /**
- * How each kind of thing is before a person changes it (`T-M05-003`), and the two makers the kind
+ * How each kind of thing is before a person changes it, and the two makers the kind
  * tables (`object-kinds-roof.ts`, `object-kinds-round.ts`) are written with. The numbers come from
  * the model library's `manifest.json` (built by its `_common/web_export.py`); a test checks them.
  */
@@ -16,10 +16,10 @@ export type ObjectTab = (typeof OBJECT_TABS)[number];
 export const OBJECT_FORMS = ['model', 'box', 'round', 'block'] as const;
 export type ObjectForm = (typeof OBJECT_FORMS)[number];
 
-/** The keep-clear gap a kind starts with when its model names none (`T-M05-003`, frame 11). */
+/** The keep-clear gap a kind starts with when its model names none (frame 11). */
 export const OBJECT_KEEP_CLEAR_M = 0.5;
 /**
- * The gap round a tank and a dish (`T-M05-004`): each is served from the walkway that reaches it, so
+ * The gap round a tank and a dish: each is served from the walkway that reaches it, so
  * panels may come closer to its other sides. An AC unit blows its air out and a water heater needs
  * the winter sun, so those two keep the full gap.
  */

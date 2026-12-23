@@ -3,7 +3,7 @@ import { type BuildingScanFit, buildingsOf } from '@raylinea/domain/studio-kerne
 import { describe, expect, it } from 'vitest';
 import { lidarPicksOf } from '../../src/react/lidar-picks';
 
-/** What LiDAR says of the roof whose sheet is open, against the scan (`T-M05-002`, A7, A8). */
+/** What LiDAR says of the roof whose sheet is open, against the scan. */
 const FACTS = { ...IN_FORMATS.roof, storeyHeightM: IN_FORMATS.storeyHeightM };
 const box = (west: number, south: number): Roof['corners'] => [
   { east: west, north: south },

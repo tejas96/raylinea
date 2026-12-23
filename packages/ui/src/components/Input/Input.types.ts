@@ -10,8 +10,8 @@ export type InputDensity = 'expressive' | 'functional';
 export interface InputProps {
   label?: TranslatedText;
   /**
-   * The label is spoken and not shown — a row of fields whose column already names them
-   * (`SCR-M01-15`'s version rows). The field keeps its accessible name.
+   * The label is spoken and not shown — a row of fields whose column already names them.
+   * The field keeps its accessible name.
    */
   labelSpokenOnly?: boolean;
   value?: string;
@@ -25,7 +25,7 @@ export interface InputProps {
    * so both platforms call it the same way. Ignored in `commitOnBlur` mode.
    */
   onChange?: (value: string) => void;
-  // biome-ignore lint/plugin/copy-prop-type: an example in words, or the record's own value in another language (F3-10)
+  // biome-ignore lint/plugin/copy-prop-type: an example in words, or the record's own value in another language
   placeholder?: string;
   /**
    * The DS passes this straight to the DOM `type`. Both platforms narrow it to the set that has a
@@ -48,7 +48,7 @@ export interface InputProps {
   error?: TranslatedText;
   /**
    * The confirming words — drawn under the field with the success mark, never as a ring: a
-   * success ring differs from the error ring by hue alone (`F7-12`). Replaces the helper, as an
+   * success ring differs from the error ring by hue alone. Replaces the helper, as an
    * error does; an error wins.
    */
   success?: TranslatedText;
@@ -59,7 +59,7 @@ export interface InputProps {
   leading?: ReactNode;
   trailing?: ReactNode;
   /**
-   * Commit-once mode (MS12-26 / MS3-26), opt-in: the field keeps a local draft and stops calling
+   * Commit-once mode, opt-in: the field keeps a local draft and stops calling
    * `onChange` per keystroke.
    */
   commitOnBlur?: boolean;
@@ -69,12 +69,12 @@ export interface InputProps {
    */
   onCommit?: (value: string) => void;
   /**
-   * A person replaced a derived default (`M05-72`). One treatment, rendered by `FieldOverride`:
+   * A person replaced a derived default. One treatment, rendered by `FieldOverride`:
    * marker → superseded value → reset, directly under the field and above helper/error text.
    */
   override?: FieldOverrideSpec | ReactNode;
   /**
-   * Which layer supplied this value (`SCR-M01-15`), rendered by `ValueSource`. **Mutually exclusive
+   * Which layer supplied this value, rendered by `ValueSource`. **Mutually exclusive
    * with `override`** — the field renders one or the other, never both.
    */
   attribution?: ValueSourceSpec | ValueSourceLevel | ReactNode;

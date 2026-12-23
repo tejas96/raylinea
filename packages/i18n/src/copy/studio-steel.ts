@@ -18,7 +18,7 @@ import { studioSteelWalksWords } from './studio-steel-walks';
 type T = Translator['t'];
 
 /**
- * The Structure step (`T-M05-005`): its first card, its bar at rest, and the lines it says while it
+ * The Structure step: its first card, its bar at rest, and the lines it says while it
  * has no steel. A section's name (C 70 × 40 × 15 × 2.0), mm, kg and a code's name (MNRE) are never
  * translated; never a word that says strong, safe, enough or passed.
  *

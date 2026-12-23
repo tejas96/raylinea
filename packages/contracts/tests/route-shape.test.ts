@@ -70,7 +70,7 @@ function copiesSharedRefusal(route: AppRoute, status: keyof typeof sharedRefusal
   return codes !== null && codes.length === 1 && codes[0] === shared;
 }
 
-describe('every route answers only what its contract declares (T-FPLAT-083)', () => {
+describe('every route answers only what its contract declares', () => {
   it('walks every route of the root contract', () => {
     expect(ROUTES.length).toBeGreaterThan(0);
   });

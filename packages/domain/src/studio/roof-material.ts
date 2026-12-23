@@ -1,5 +1,5 @@
 /**
- * What a roof is made of (`T-M05-002`, part e): never its shape. The list lives here, so every
+ * What a roof is made of: never its shape. The list lives here, so every
  * country sees every type; a market pack only orders them, and their names are the studio's words
  * in each language. A material picks how panels are fixed on it, and gives a new roof its first
  * shape, slope and parapet. A carport, water and a wall are surfaces, never materials.

@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { underPill } from '../../shell/styles';
 
 /**
- * The inbox acts' toasts above the pill — a bulk assign's one line (`M02-29`), a single give, and
+ * The inbox acts' toasts above the pill — a bulk assign's one line, a single give, and
  * a junk with its *Undo* (`inboxNoteToast`, the web's too) — the phone's adapter: the pill's
  * clearance over the home indicator. Each item is held by its report or note: a new item each
  * render would restart its timer.

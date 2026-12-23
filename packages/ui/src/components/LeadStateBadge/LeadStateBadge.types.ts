@@ -2,7 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { LeadLifecycleState } from '@raylinea/domain';
 
 /**
- * A lead's R9 state (`M02-49`…`M02-55`) — parked or closed — as glyph, word and tint. An active
+ * A lead's R9 state — parked or closed — as glyph, word and tint. An active
  * lead has no state and draws no badge: the caller renders this only when the lead carries one.
  */
 export interface LeadStateBadgeProps {

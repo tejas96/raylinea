@@ -45,10 +45,10 @@ import { switcherWidth } from './styles';
 import { useOpenDoor } from './use-open-tab';
 
 /**
- * The phone shell (`SCR-SHELL-01`): the person's home inside the top bar and the pill. Every fact
+ * The phone shell: the person's home inside the top bar and the pill. Every fact
  * is `useShellScreen()`'s, the web's too — the home, the switcher, the verb, the slots, the marks
  * (Law 11) — and every part is `packages/ui`'s, shared with the web; this composes. A device gone
- * offline sees the one no-connection screen instead of blocks that would wait forever (`F8-36`).
+ * offline sees the one no-connection screen instead of blocks that would wait forever.
  * A removal is checked before anything loaded, since a read in flight comes back refused once the
  * company has removed the person.
  */

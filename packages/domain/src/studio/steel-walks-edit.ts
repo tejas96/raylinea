@@ -8,7 +8,7 @@ import type { WalkDraft } from './steel-walks-drafts';
 import { alongOf, apart, lengthOf, nearestOn } from './steel-walks-site';
 
 /**
- * What a person does to the walkways (`T-M05-005`): add the ones offered or
+ * What a person does to the walkways: add the ones offered or
  * drawn, change one or all, pull an end or a corner, add a corner, split one with a piece between, join
  * two at a T, take one away; and say how often people come. Each takes the design and gives the next, one
  * Undo step; `null` where it cannot be done: no steel yet, past the most a design holds. Putting the

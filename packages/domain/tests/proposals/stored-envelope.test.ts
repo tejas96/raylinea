@@ -47,7 +47,7 @@ function aSnapshot(): ProposalVersionSnapshot {
   };
 }
 
-describe('fieldSetOf — a draft’s field set read back from its row (M06-25)', () => {
+describe('fieldSetOf — a draft’s field set read back from its row', () => {
   it('a row written today reads as it was written', () => {
     expect(fieldSetOf(stored(fieldSetEnvelopeOf(aFieldSet())))).toEqual(aFieldSet());
   });
@@ -67,7 +67,7 @@ describe('fieldSetOf — a draft’s field set read back from its row (M06-25)',
   });
 });
 
-describe('versionSnapshotOf — a version read back from its row, forever (M06-42)', () => {
+describe('versionSnapshotOf — a version read back from its row, forever', () => {
   it('a row written today reads as it was written', () => {
     expect(versionSnapshotOf(stored(versionSnapshotEnvelopeOf(aSnapshot())))).toEqual(
       stored(aSnapshot()),

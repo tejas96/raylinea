@@ -14,7 +14,7 @@ import type { SurfaceRead } from '../UnavailableNote/UnavailableNote.types';
 import type { UsageMeterWords } from '../UsageMeter/UsageMeter.types';
 
 /**
- * The billing home's body (`SCR-M12-02`): what needs the Owner, the plan, the usage, the payment
+ * The billing home's body: what needs the Owner, the plan, the usage, the payment
  * method, the latest invoices, the two record rows and the quiet cancel. Both halves draw this one
  * contract (Law 7). The apps own the shell around it, the record sheets and panels, the cancel and
  * refund asks, and every read and act. Every figure arrives formatted; nothing here computes money.
@@ -37,7 +37,7 @@ export interface BillingFact {
   readonly under: BillingValue | null;
 }
 
-/** One row of `Needs you`: SCR-M12-04's row — the name, its chip, the figure, the line under it. */
+/** One row of `Needs you`: the name, its chip, the figure, the line under it. */
 export interface BillingNeedRow {
   readonly key: string;
   readonly title: TranslatedText;
@@ -57,7 +57,7 @@ export interface BillingNeedsView {
   readonly working: { readonly label: TranslatedText; readonly parts: BillingWorkingPart[] } | null;
   /** The region's ONE act, or `null` for a person who is not the Owner. */
   readonly act: { readonly label: TranslatedText; readonly line: TranslatedText | null } | null;
-  /** Whose act it is, for a person who is not the Owner (`M12-56`). */
+  /** Whose act it is, for a person who is not the Owner. */
   readonly scope: { readonly title: TranslatedText } | null;
 }
 
@@ -88,7 +88,7 @@ export interface BillingPlanView {
   /** `What my plan includes`, opened in place. */
   readonly includes: readonly BillingFact[] | null;
   /**
-   * Whose act billing is, for a person who is not the Owner, when nothing needs the Owner (`M12-56`):
+   * Whose act billing is, for a person who is not the Owner, when nothing needs the Owner:
    * every member's page names it once — in `Needs the owner` when something does, else here.
    */
   readonly scope: { readonly title: TranslatedText } | null;
@@ -126,7 +126,7 @@ export interface BillingInvoiceRow {
   readonly chip: BillingChip;
   /** The amount, mono, on the right edge. */
   readonly amount: string;
-  /** The PDF act's spoken name; `null` while the PDF is not made (`T-M12-012d`). */
+  /** The PDF act's spoken name; `null` while the PDF is not made. */
   readonly pdfLabel: TranslatedText | null;
 }
 
@@ -213,7 +213,7 @@ export interface BillingHomeFocus {
 export interface BillingHomeProps {
   readonly ref?: Ref<BillingHomeFocus>;
   readonly words: BillingHomeWords;
-  /** The page's one read (`T-SHELL-013`): loading, failed with its retry, or ready. */
+  /** The page's one read: loading, failed with its retry, or ready. */
   readonly read: SurfaceRead;
   /** Where focus lands once `Try again` has left: the page's heading, which the screen draws. */
   readonly focusAfter: FocusAfter;
@@ -227,7 +227,7 @@ export interface BillingHomeProps {
   readonly invoices: BillingInvoicesView | null;
   /** The two record rows; the Owner's alone. */
   readonly records: boolean;
-  /** `Cancel subscription`, last and quiet; `active` rows alone (`M12-50`). */
+  /** `Cancel subscription`, last and quiet; `active` rows alone. */
   readonly cancellable: boolean;
   /** The act whose answer is awaited: it shows pending, and every other act waits. */
   readonly pending: 'need' | 'method' | null;

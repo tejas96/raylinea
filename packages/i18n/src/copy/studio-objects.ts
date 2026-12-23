@@ -7,7 +7,7 @@ import { listOf } from './list-of';
 type T = Translator['t'];
 
 /**
- * The Objects step (`T-M05-003`): its tools, the + list, the foot's notes, the picked thing's bar
+ * The Objects step: its tools, the + list, the foot's notes, the picked thing's bar
  * and sheet, and each kind's name.
  */
 const OBJECTS = {

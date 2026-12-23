@@ -1,4 +1,4 @@
-/* Company signup's step 3 (`SCR-M01-02`): the verified account, the three fields, the three values
+/* Company signup's step 3: the verified account, the three fields, the three values
    as facts while they are written, and the join steer held under them. Every value a token var(). */
 
 .hg-signup-fields,
@@ -8,7 +8,7 @@
   gap: var(--sp-5);
 }
 
-/* The verified number as a fact (`SCR-M01-02` decision 1): a chip lit in the success tint — the
+/* The verified number as a fact: a chip lit in the success tint — the
    phone, the number in mono and its status — so it never reads as one of the white fields under it. */
 .hg-signup-account {
   display: flex;
@@ -37,7 +37,7 @@
   background: color-mix(in srgb, var(--success) 16%, transparent);
 }
 
-/* The three values as facts while they are written, on the page with no surface (F7-49). */
+/* The three values as facts while they are written, on the page with no surface. */
 .hg-signup-facts {
   display: flex;
   flex-direction: column;
@@ -50,14 +50,14 @@
   gap: var(--sp-1);
 }
 
-/* The held steer: the finding, then both roads (`SCR-M01-02` decision 9). */
+/* The held steer: the finding, then both roads. */
 .hg-signup-join-footer {
   display: flex;
   flex-direction: column;
   gap: var(--sp-5);
 }
 
-/* The join steer's two roads, 12 apart on the board (`SCR-M01-02`, 375 vertical layout). */
+/* The join steer's two roads, 12 apart on the board (375 vertical layout). */
 .hg-signup-join-roads {
   display: flex;
   flex-direction: column;
@@ -67,13 +67,13 @@
 /* --bp-desktop: @media cannot read a custom property, so its value is written here. */
 @media (min-width: 968px) {
   /* The steer's finding sits over the roads under the breakpoint and in the identity half from it
-     (`SCR-M01-02` decision 21) — one of the two, never both; the frame's `.hg-door-wide-only`
+     — one of the two, never both; the frame's `.hg-door-wide-only`
      shows the other. */
   .hg-signup-narrow-only {
     display: none;
   }
 
-  /* Your name and City share the row beneath the company name (`SCR-M01-02` decision 12). */
+  /* Your name and City share the row beneath the company name. */
   .hg-signup-two-up {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

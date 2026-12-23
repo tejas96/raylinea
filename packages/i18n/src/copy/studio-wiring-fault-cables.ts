@@ -4,7 +4,7 @@ import type { WiringFigures } from './studio-wiring-figures';
 
 type T = Translator['t'];
 
-/** What is wrong with a cable (`T-M05-006`). */
+/** What is wrong with a cable. */
 export const CABLE = {
   thin: /*i18n*/ { id: 'The cable of string {string} is too thin' },
   thinGrid: /*i18n*/ { id: 'The cable to the meter is too thin' },

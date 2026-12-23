@@ -12,10 +12,10 @@ const MINT = { capability: 'customer_link.mint_customer_link' } as const;
 const REVOKE = { capability: 'customer_link.revoke_customer_link' } as const;
 
 /**
- * The deal's link manager (`SCR-M06-20`, `F5-30`). Naming, renaming and re-addressing a link is
+ * The deal's link manager. Naming, renaming and re-addressing a link is
  * the mint grant's; turning one off the revoke grant's — the sellers who share proposals, and the
- * project manager once the deal is theirs. No row of the billing matrix pauses a customer's link
- * (`F5-23`), so none pauses the acts that keep one working either.
+ * project manager once the deal is theirs. No row of the billing matrix pauses a customer's link,
+ * so none pauses the acts that keep one working either.
  */
 @Controller()
 export class CustomerLinkController {

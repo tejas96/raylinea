@@ -15,7 +15,7 @@ import { styles } from './styles';
 type Props = StaticScreenProps<{ job?: string } | undefined>;
 
 /**
- * The Lead Import Wizard on the phone (`SCR-M02-05`, the 375 frames): the same four steps as the
+ * The Lead Import Wizard on the phone (the 375 frames): the same four steps as the
  * desk, one column, the file from the system's document picker. What it draws is
  * `useLeadImportScreen`'s, the web's too; the phone's own parts are the picker and the ways back.
  * Leaving mid-run and coming back finds its progress or its report.

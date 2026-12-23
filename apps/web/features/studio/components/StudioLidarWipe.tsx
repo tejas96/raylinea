@@ -14,7 +14,7 @@ const KEEP_OFF = [
 ].join(', ');
 
 /**
- * Compare's line on the page (`T-M05-002`, the LiDAR board, frame 11; L33): across the view between
+ * Compare's line on the page (the LiDAR board, frame 11; L33): across the view between
  * the head and the foot, "Drawn" left of it and "Scan" right of it at its top, and a grip low on it
  * that the pointer drags. The row's slider is its keyboard and screen-reader control. Its place is
  * the view's one value, written by ref as a custom property, so the line and the scene's split

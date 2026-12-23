@@ -26,9 +26,9 @@ import { crewRulesOf } from './projects.service';
 export type { ProjectStep } from './projects.act-kit.repository';
 
 /**
- * The project acts (`M08-14`…`M08-46`, rulings 2026-11-10): each built with its context — who, when,
+ * The project acts (rulings 2026-11-10): each built with its context — who, when,
  * the company's pack and the manager's notice in every language — run on the locked project, and
- * answered with the project as it now stands, or refused with domain's reason (`F4-16`). A notice
+ * answered with the project as it now stands, or refused with domain's reason. A notice
  * pushes only after its write commits.
  */
 @Injectable()

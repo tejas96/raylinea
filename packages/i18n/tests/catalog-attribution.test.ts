@@ -44,7 +44,7 @@ const PLATFORM: ResolvedCatalogItemWire = {
 
 const RATE = { amount: '12500', currencyCode: 'INR', effectiveOn: '2026-10-24' } as const;
 
-/** *Why a price is what it is* (`SCR-M01-15` m15-d): one card per item the company changed. */
+/** *Why a price is what it is*: one card per item the company changed. */
 describe('the attribution table, row by row', () => {
   it('an overridden price and tax read as the company set them', async () => {
     const { t } = await createTranslator('en');

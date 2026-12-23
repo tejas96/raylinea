@@ -10,7 +10,7 @@ import { settingsRowPath } from '../settings';
 import { useInviteForm } from '../team';
 
 /**
- * The invite step of setup on the web (`SCR-M01-07`, `M01-12`), drawn by the inside group's gate
+ * The invite step of setup on the web, drawn by the inside group's gate
  * for an owner whose company still owes it. The send and the step's writes are `useSetupInvite`'s,
  * the form `useInviteForm`'s; a send that did not go out is said in this step's own toast host.
  * *Open Team* leaves setup for Team.

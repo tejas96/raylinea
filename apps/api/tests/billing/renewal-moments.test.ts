@@ -12,7 +12,7 @@ const MONTHS_PER_YEAR = 12;
 /** A short last stretch past one whole month. */
 const DAYS_PAST_A_MONTH = 10;
 
-describe('renewal moments (M12-05, M12-06, M12-11)', () => {
+describe('renewal moments', () => {
   it('a year is cut into twelve monthly windows on its anchor', () => {
     const from = at('2026-03-12T06:30:00Z');
     const to = new Date(cycleEnd(from.getTime(), 'yearly'));

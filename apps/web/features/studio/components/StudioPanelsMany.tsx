@@ -9,7 +9,7 @@ import { useSliderWords } from '../hooks/use-slider-words';
 import { boxOnDigit } from './slider-digit';
 
 /**
- * How many (`T-M05-004`, S1, §7.7): the slider first, one panel a step, with the points a person cares
+ * How many: the slider first, one panel a step, with the points a person cares
  * about under it; the small keyboard turns it into two boxes that follow each other, panels and kWp. A
  * digit typed on the slider opens the panels' box, because the slider counts panels.
  */

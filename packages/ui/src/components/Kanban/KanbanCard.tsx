@@ -55,7 +55,7 @@ interface KanbanCardBodyProps {
 
 /**
  * The card the board draws when the caller supplies no `renderCard`: title, the meta/value/owner
- * line, and the figure's tier under the figure it qualifies (`F8-01` / `F8-07`) — persistent
+ * line, and the figure's tier under the figure it qualifies — persistent
  * words on their own line, never a hover.
  */
 function KanbanCardBody({ item, column, onCardClick }: KanbanCardBodyProps) {
@@ -93,7 +93,7 @@ export interface KanbanCardProps {
 /**
  * One card's shell: the drag surface, whether its move is in flight, and the move buttons under
  * it. The card is **not** dimmed, disabled or covered while a move waits — a second move can
- * start while the first is still going (`SCR-M08-01`).
+ * start while the first is still going.
  */
 export function KanbanCard({
   item,

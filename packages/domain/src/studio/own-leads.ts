@@ -6,7 +6,7 @@ const REACH_M = 2.5;
 const BESIDE_PLACES = 1.5;
 
 /**
- * Whether two panels of one row are joined by their own leads (`T-M05-006`): they stand beside each other.
+ * Whether two panels of one row are joined by their own leads: they stand beside each other.
  * Over a place with no panel nothing holds a lead, so a cable goes along the frame there.
  */
 export function joinedByLeads(

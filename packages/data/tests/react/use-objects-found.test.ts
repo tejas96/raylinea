@@ -9,7 +9,7 @@ import { stored } from './studio-document-origin';
 import { origin } from './studio-origin';
 
 /**
- * The found things through the studio's own hook (`T-M05-003`, chunk 4), on a scan of a 9 m house
+ * The found things through the studio's own hook (chunk 4), on a scan of a 9 m house
  * with a stair room on its roof and a tank beside it: what the finder offers, and what each answer
  * does to the design.
  */

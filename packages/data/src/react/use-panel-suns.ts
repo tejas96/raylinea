@@ -6,7 +6,7 @@ import { SiteReaderContext } from './site-readers';
 import type { PanelGround } from './use-panel-design';
 
 /**
- * The sun of the rows as they stand (`T-M05-004`), worked out off the page's thread each time a row,
+ * The sun of the rows as they stand, worked out off the page's thread each time a row,
  * a thing or a roof changes. The last one stays until the new one is in, so a number on the screen
  * changes once and never goes away in between.
  */

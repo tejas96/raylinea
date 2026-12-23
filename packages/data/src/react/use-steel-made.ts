@@ -218,7 +218,7 @@ function figuresOf(
 }
 
 /**
- * The steels of the Structure step, made in the worker (`T-M05-005`): with the card shown, each steel
+ * The steels of the Structure step, made in the worker: with the card shown, each steel
  * it offers in the order given — the picks together first — one ask for a steel two keys share; with
  * steel chosen, the design's own after them unless the card asks it already (*As now*); an earlier
  * answer stands in while a key's own is made. One list, so no ask of the step passes another by.

@@ -86,7 +86,7 @@
   color: var(--text-secondary);
 }
 
-/* A stage's value under its name, where proposals price it (`M13-14`). */
+/* A stage's value under its name, where proposals price it. */
 .hg-owner-bar-note {
   display: block;
   color: var(--text-secondary);

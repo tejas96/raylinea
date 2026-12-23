@@ -11,7 +11,7 @@ import { useSettingsDrillDown } from '../settings/hooks/use-settings-drill-down'
 import { ShellPage } from '../shell/components/ShellPage';
 
 /**
- * How customers pay you behind `More` on the phone (`SCR-M11-04`): the owner sets the company's UPI
+ * How customers pay you behind `More` on the phone: the owner sets the company's UPI
  * ID once and scans the one-rupee QR with their own UPI app to test it. The bank account is the
  * business profile's, edited there. What is read and saved is `useCollectionsSettings`'s, the
  * web's too; the settings page's bar holds the title and the way back.

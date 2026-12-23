@@ -41,7 +41,7 @@ function keptBesideOf(row: EntryRow): string | null {
 }
 
 /**
- * The stored entry on the wire; a kind a newer server learned reads as its plain body (`M02-35`).
+ * The stored entry on the wire; a kind a newer server learned reads as its plain body.
  * The retry key a create kept is a column of its own, never part of the body a reader sees. A
  * customer kept beside is named as `names` allows this reader — any name stored earlier is not read.
  */
@@ -60,7 +60,7 @@ function entryOf(row: EntryRow, names: ReadonlyMap<string, string | null>): Acti
 }
 
 /**
- * The timeline's reads (`M02-35`, T-M02-012) on the runtime pool: newest first by the server's
+ * The timeline's reads on the runtime pool: newest first by the server's
  * apply order, each page counted with its own `where`.
  */
 @Injectable()

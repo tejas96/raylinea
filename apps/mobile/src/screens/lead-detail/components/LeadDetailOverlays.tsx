@@ -18,7 +18,7 @@ import { LeadProposalSheets } from './LeadProposals';
 
 /**
  * Everything that opens over the lead on the phone: the act sheet, *Mark won* — with the accepted
- * proposal as its basis where one stands, the value shown and not typed (`M07-62`) — the proposal
+ * proposal as its basis where one stands, the value shown and not typed — the proposal
  * sheets, and the assign picker. Each rises as a sheet; Android's Back closes the top one first.
  */
 export function LeadDetailOverlays({

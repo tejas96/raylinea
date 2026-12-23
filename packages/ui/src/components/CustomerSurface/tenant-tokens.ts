@@ -47,7 +47,7 @@ const DARK_WORDS_STEP = 5;
 const WALK_END = 100;
 
 /**
- * The tenant's colour lightened until it reads on a dark ground (`F5-81`, `T-F5-001`): the dark
+ * The tenant's colour lightened until it reads on a dark ground: the dark
  * scheme's counterpart of `ink`, which is the colour darkened until it reads on paper. White is
  * where the walk ends, so it always arrives.
  */
@@ -91,7 +91,7 @@ export function tenantTokens(brandColor: string | undefined): TenantTokens | nul
   const markBg = markPasses ? brand : ink;
   const markOn = markPasses ? (onBrand?.color ?? WHITE) : WHITE;
   const tint = mixWhite(brand, 92);
-  /* The dark scheme's own tint and words, derived as the light ones are (`T-F5-001`): the light
+  /* The dark scheme's own tint and words, derived as the light ones are: the light
      tint alone drew white tiles on a dark phone. `CustomerSurface.css` puts them in force there. */
   const darkCard = theme.palettes.dark.surface;
   const darkTint = mix(brand, darkCard, DARK_TINT_SHARE);

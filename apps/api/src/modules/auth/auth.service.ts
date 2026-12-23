@@ -30,7 +30,7 @@ import { codeAlreadyUsed, OtpService } from './internal/otp.service';
 import { claimsOf, lifeOf, projectionOf } from './internal/session.projection';
 import { TokenService } from './internal/token.service';
 
-/** What a refresh answers: a new token, or why this session cannot renew (`M01-07`, `S1.wrong.4`). */
+/** What a refresh answers: a new token, or why this session cannot renew (`S1.wrong.4`). */
 export type Refreshed =
   | { readonly verdict: 'renew'; readonly token: string; readonly expiresAt: number }
   | { readonly verdict: Exclude<RefreshVerdict, 'renew'> };
@@ -49,7 +49,7 @@ export interface OpenedSession {
 }
 
 /**
- * Sessions (`M01-07`) and the accounts they belong to (`M01-18`): a verified phone becomes an
+ * Sessions and the accounts they belong to: a verified phone becomes an
  * account once and a session every time; the expiry, the token life and the compare are
  * domain's, and this orders the reads and writes around them.
  */
@@ -69,7 +69,7 @@ export class AuthService {
   /**
    * A verified code opens a session. `handedOverFrom` is the session cookie the device still
    * carried: on a shared field phone the next person's sign-in ENDS the previous person's session
-   * (`F4-37`) rather than leaving it live until its own expiry, so nothing of the first user
+   * rather than leaving it live until its own expiry, so nothing of the first user
    * survives the switch on the server either.
    */
   async verifyOtp(
@@ -89,11 +89,11 @@ export class AuthService {
   }
 
   /**
-   * The provider door (`M01-02`). A login linked to an account signs in as it — the SMS lock never
-   * touches this road (`M01-04`). An unlinked login answers `LOGIN_NOT_LINKED` until the device
+   * The provider door. A login linked to an account signs in as it — the SMS lock never
+   * touches this road. An unlinked login answers `LOGIN_NOT_LINKED` until the device
    * sends the code for a phone in `link`; that code is checked by the verify rules and spent with
    * the bind, so a refused bind leaves it usable. `handedOverFrom` ends the device's last session,
-   * as a verify does (`F4-37`).
+   * as a verify does.
    */
   async signInWithProvider(
     provider: LoginProvider,
@@ -121,7 +121,7 @@ export class AuthService {
   }
 
   /**
-   * A new token from the session cookie, while the session lives (`M01-07`) — or why not. The
+   * A new token from the session cookie, while the session lives — or why not. The
    * membership is read BEFORE the session is touched: a removal is named even when the
    * deactivation's sweep never revoked this session, which is what keeps `D1` true if it failed.
    */
@@ -146,7 +146,7 @@ export class AuthService {
   /**
    * A session with no company takes the one its person now holds — made or joined on another
    * device after this one signed in, as sign-in would pick it. Without this the device stays on
-   * the company step and offers to make a second company (`M01-10`: no duplicate).
+   * the company step and offers to make a second company (no duplicate).
    */
   private async companyMadeSince(sessionId: string, userId: string, now: number) {
     const latest = await this.store.latestActiveMembership(userId);
@@ -158,21 +158,21 @@ export class AuthService {
     await this.store.revokeSession(sessionId, now);
   }
 
-  /** Every device of the actor, in one write; each dies with its token (`M01-07`). */
+  /** Every device of the actor, in one write; each dies with its token. */
   async signOutEverywhere(userId: string, now: number): Promise<void> {
     await this.store.revokeAllSessions(userId, now);
   }
 
   /**
    * Every device the person uses in THIS company, in one write; a membership they hold elsewhere
-   * keeps its sessions (`F2-20`). Each token dies with its life, as a sign-out-everywhere's does.
+   * keeps its sessions. Each token dies with its life, as a sign-out-everywhere's does.
    */
   async revokeSessionsUnder(tenantId: string, userId: string, now: number): Promise<void> {
     await this.store.revokeSessionsUnder(userId, tenantId, now);
   }
 
   /**
-   * Binds a company to a session — the signup that just created one (`M01-01`) — and mints the
+   * Binds a company to a session — the signup that just created one — and mints the
    * token that carries the new membership.
    */
   async adoptTenant(
@@ -243,7 +243,7 @@ export class AuthService {
 
   /**
    * A session for the account, in its latest company. A sent code that signed the person in to a
-   * company is that company's OTP usage (`M12-33`), metered once the session stands.
+   * company is that company's OTP usage, metered once the session stands.
    */
   private async openSession(
     account: AccountRow,

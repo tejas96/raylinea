@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { handoverMessage } from '../src/copy/project-handover';
 import { createTranslator } from '../src/runtime';
 
-/** The message a person sends at handover (`M08-46`): it never names an empty list of documents. */
+/** The message a person sends at handover: it never names an empty list of documents. */
 
 let en: Awaited<ReturnType<typeof createTranslator>>['t'];
 

@@ -2,16 +2,16 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { ReactNode } from 'react';
 
 /**
- * One notification in the centre (`SCR-SHELL-03`). Every word arrives translated: `title` and
- * `body` as the record stored them (`F6-08`), the rest from `packages/i18n`. The card knows no
+ * One notification in the centre. Every word arrives translated: `title` and
+ * `body` as the record stored them, the rest from `packages/i18n`. The card knows no
  * subject and opens nothing itself — the screen says what a tap does.
  */
 export interface NotificationCardProps {
   /** The notification's type; it picks the glyph, and a type this build does not know gets the bell. */
   type: string;
-  // biome-ignore lint/plugin/copy-prop-type: the record's words, fixed in its reader's language when the api wrote it (F6-08)
+  // biome-ignore lint/plugin/copy-prop-type: the record's words, fixed in its reader's language when the api wrote it
   title: string;
-  // biome-ignore lint/plugin/copy-prop-type: the record's words, fixed in its reader's language when the api wrote it (F6-08)
+  // biome-ignore lint/plugin/copy-prop-type: the record's words, fixed in its reader's language when the api wrote it
   body: string;
   /** When it was emitted, already on the tenant's clock — `16:12`. */
   time: string;
@@ -21,7 +21,7 @@ export interface NotificationCardProps {
   name: string;
   /** What a tap on the face does. Absent, the face is not a control. */
   onOpen?: () => void;
-  /** The one-step act, as its subject's module draws it (`F6-17`): a verb in the foot. */
+  /** The one-step act, as its subject's module draws it: a verb in the foot. */
   act?: ReactNode;
   /** The one-step act as an icon at the right edge — a call. A card carries `act` or this, not both. */
   sideAct?: ReactNode;
@@ -34,9 +34,9 @@ export interface NotificationCardProps {
 export interface NotificationAnnouncementProps {
   /** "From Raylinea · product news". */
   overline: TranslatedText;
-  // biome-ignore lint/plugin/copy-prop-type: the record's words, fixed in its reader's language when the api wrote it (F6-08)
+  // biome-ignore lint/plugin/copy-prop-type: the record's words, fixed in its reader's language when the api wrote it
   title: string;
-  // biome-ignore lint/plugin/copy-prop-type: the record's words, fixed in its reader's language when the api wrote it (F6-08)
+  // biome-ignore lint/plugin/copy-prop-type: the record's words, fixed in its reader's language when the api wrote it
   body: string;
   time: string;
   name: string;
@@ -44,10 +44,10 @@ export interface NotificationAnnouncementProps {
   act?: ReactNode;
 }
 
-/** One member of a group: its own record and its own link (`F6-12`). */
+/** One member of a group: its own record and its own link. */
 export interface NotificationMemberProps {
   id: string;
-  // biome-ignore lint/plugin/copy-prop-type: the record's words, fixed in its reader's language when the api wrote it (F6-08)
+  // biome-ignore lint/plugin/copy-prop-type: the record's words, fixed in its reader's language when the api wrote it
   title: string;
   /** The body and the time, one line — `Opened 15:48 · Nashik MIDC, Nashik`. */
   // biome-ignore lint/plugin/copy-prop-type: the record's body and its time
@@ -60,7 +60,7 @@ export interface NotificationMemberProps {
 }
 
 /**
- * Two or more of one type, on one subject kind, on one day (`F6-12`). The group is not a link —
+ * Two or more of one type, on one subject kind, on one day. The group is not a link —
  * it has no subject of its own; its members carry the links.
  */
 export interface NotificationGroupProps {
@@ -79,7 +79,7 @@ export interface NotificationGroupProps {
 }
 
 /**
- * The honest landing (`F6-16`'s edge): the reader opened an item whose subject they can no longer
+ * The honest landing: the reader opened an item whose subject they can no longer
  * see. It names nobody and no date — only that the record is out of reach, and the way back.
  */
 export interface NotificationLandingProps {
@@ -127,8 +127,8 @@ export interface NotificationListDay<T> {
 }
 
 /**
- * The centre's list (`SCR-SHELL-03`), both platforms: the days, their rows, then the tail — Show
- * older while older matches remain, else the horizon sentence (`F6-19`). Every word arrives
+ * The centre's list, both platforms: the days, their rows, then the tail — Show
+ * older while older matches remain, else the horizon sentence. Every word arrives
  * translated; the list holds only which groups are open.
  */
 export interface NotificationListProps<T> {
@@ -146,13 +146,13 @@ export interface NotificationListProps<T> {
 }
 
 /**
- * The centre's head (`SCR-SHELL-03`): one count line and, at its right end, Mark all read as a
+ * The centre's head: one count line and, at its right end, Mark all read as a
  * check-check icon — the same at both widths. The head scrolls away with the list.
  */
 export interface NotificationHeadProps {
-  /** "7 unread · 46 in the last 30 days" — a tally of the reader's records, no tier (`F8-01`). */
+  /** "7 unread · 46 in the last 30 days" — a tally of the reader's records, no tier. */
   count: TranslatedText;
-  /** "Mark all 7 unread notifications read". Absent while nothing unread is listed (`F4-27`). */
+  /** "Mark all 7 unread notifications read". Absent while nothing unread is listed. */
   markAllName?: TranslatedText;
   onMarkAll?: () => void;
   /** Mark all read is on its way; a press now sends nothing. */
@@ -160,7 +160,7 @@ export interface NotificationHeadProps {
 }
 
 /**
- * The centre's filter bar (`SCR-SHELL-03`), pinned above the list: an Unread toggle, a hairline,
+ * The centre's filter bar, pinned above the list: an Unread toggle, a hairline,
  * then one button per type group. A button is its icon; switched on it turns dark and its name
  * slides out. One group is open at a time — the bar holds no rule but that one.
  */

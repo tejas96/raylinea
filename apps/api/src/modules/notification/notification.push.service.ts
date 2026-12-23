@@ -33,16 +33,16 @@ const DRAIN_BATCH = 200;
 const OWED_TO_NOBODY: PushAttempt = { outcome: 'owed_to_nobody' };
 
 /**
- * Sending one notification's push (`F6-06`, `F6-13`).
+ * Sending one notification's push.
  *
  * Every decision belongs to `packages/domain` and this orders the reads around them: whether a
  * push is owed at all is `channelsOwed` — the mute, and the type's registered channels — and
- * whether it leaves NOW is `pushIsDue`, over the instant the quiet window let it go
- * (`T-FPLAT-018`). Nothing here re-decides either.
+ * whether it leaves NOW is `pushIsDue`, over the instant the quiet window let it go.
+ * Nothing here re-decides either.
  *
- * Push is best effort by contract (`F6-06`). A transport failure is logged and swallowed: the
+ * Push is best effort by contract. A transport failure is logged and swallowed: the
  * record is the truth, the inbox already has it, and an emit must not fail because a third party
- * did. A token the provider calls dead is deleted and never retried (`F6` §F6.2).
+ * did. A token the provider calls dead is deleted and never retried.
  *
  * It is called AFTER the emitting transaction commits, never inside it — a push sent for a row
  * that then rolled back cannot be recalled.
@@ -65,7 +65,7 @@ export class NotificationPushService {
   /**
    * The pushes of notices already committed. A push that cannot go out never turns the act that
    * raised it into a failure: a retry would find the notices written and send no push at all
-   * (`F6-06`, the record is the truth). Logged by the notice's id alone.
+   * (the record is the truth). Logged by the notice's id alone.
    */
   async deliverAfterCommit(tenantId: string, ids: readonly string[], now: Date): Promise<void> {
     for (const notificationId of ids) {

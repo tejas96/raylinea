@@ -1,7 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
- * The words of company signup's two frames off the flow (`SCR-M01-02`): the number that already
- * has an account (`M01-08`) and the request sent (`M01-09`) — authored once for both platforms
+ * The words of company signup's two frames off the flow: the number that already
+ * has an account and the request sent — authored once for both platforms
  * (Law 11). Neither frame picks a word by state; each component draws what its function returns.
  */
 import type { ExplainerPagerWords } from '@raylinea/domain';

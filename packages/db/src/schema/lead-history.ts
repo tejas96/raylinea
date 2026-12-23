@@ -16,8 +16,8 @@ const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'd
  * One move of a lead's funnel or its R9 state — domain's `LeadTransition`, a row each. `move_kind`
  * says which machine moved and only that machine's pair is set, typed by its own enum: a funnel move
  * names both stages, an R9 move the state before and after (null is active). M13's time-in-stage
- * reads the funnel rows alone, so a parking spell never counts as a stage (`M13-22`, `M13-24`); a
- * reopen is a new row, never a rewrite of the close (`M02-56`). `moved_by` is null for the sweep.
+ * reads the funnel rows alone, so a parking spell never counts as a stage; a
+ * reopen is a new row, never a rewrite of the close. `moved_by` is null for the sweep.
  *
  * Tenant-scoped, all four always, and APPEND-ONLY: SELECT and INSERT alone for `app_user`
  * (`append-only-ledgers.ts`).
@@ -53,7 +53,7 @@ export const leadStageTransition = pgTable(
 );
 
 /**
- * One assignment of a lead (`M02-30`): who gave it to whom, when, and the assignee's open count at
+ * One assignment of a lead: who gave it to whom, when, and the assignee's open count at
  * that moment; a reassignment carries its reason.
  *
  * Tenant-scoped, all four always, and APPEND-ONLY: SELECT and INSERT alone for `app_user`

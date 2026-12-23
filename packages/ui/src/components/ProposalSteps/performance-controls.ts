@@ -34,7 +34,7 @@ function monthControls(view: PerformanceStepView, shared: ProposalStepWords): St
 }
 
 /**
- * Step 4's fields under its card (`M06-10`, `T-M06-006`): the person changes the efficiency, or a
+ * Step 4's fields under its card: the person changes the efficiency, or a
  * month they know better. The twelve months are there once the step holds figures.
  */
 export function performanceControls(

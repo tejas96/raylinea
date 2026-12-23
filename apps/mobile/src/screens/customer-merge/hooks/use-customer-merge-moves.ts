@@ -7,7 +7,7 @@ import { useOpenTab } from '../../shell/use-open-tab';
 
 /**
  * Customer Merge's ways out on the phone — the platform adapter: back to the lead it was opened
- * from, the leads list, and a lead at its address through the route table a link uses (`M01-61`).
+ * from, the leads list, and a lead at its address through the route table a link uses.
  */
 export function useCustomerMergeMoves() {
   const navigation = useNavigation();

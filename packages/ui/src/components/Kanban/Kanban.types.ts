@@ -15,7 +15,7 @@ export interface KanbanCardItem {
   /** Right-aligned mono value, e.g. ₹5,12,000. */
   value?: string;
   /**
-   * **The tier on this card's figure** (`F8-01` / `F8-07`) — a bare tier or a full spec,
+   * **The tier on this card's figure** — a bare tier or a full spec,
    * rendered as persistent words on their own line under the meta/value row.
    *
    * A board card is a record carrying money, and the board is not an exception to the tier rule:
@@ -75,7 +75,7 @@ export interface KanbanProps {
    */
   renderCard?: (item: KanbanCardItem, column: KanbanColumn) => ReactNode;
   /**
-   * **This card's move is in flight** (`SCR-M08-01`'s `move-waiting-server`). Return a
+   * **This card's move is in flight**. Return a
    * `PendingActionSpec` or null; `PendingAction` renders it under the card. The card is **not**
    * dimmed, disabled or covered — it stays draggable, its move buttons stay live, and a second
    * move can start while the first is in flight.
@@ -103,8 +103,8 @@ export interface KanbanProps {
   retryLabel?: TranslatedText;
   columnWidth?: number;
   /**
-   * Own-width px below which the board becomes **one column with a stage filter** — `M08-10` (P0)
-   * / `SCR-M08-01`'s `mobile-single-column-filter`. Default 720. It used to stack: nine full-width
+   * Own-width px below which the board becomes **one column with a stage filter**. Default
+   * 720. It used to stack: nine full-width
    * columns one after another, which at the ruled 200-project volume is the whole portfolio in one
    * scroll.
    */

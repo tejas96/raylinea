@@ -20,7 +20,7 @@ import type { PresentedToken } from './customer-link.token.admin.repository';
 import { type LinkVisit, visitOf } from './customer-link.visit.repository';
 
 /*
- * What every act of a customer on their link shares (`F5-31`, `F5-78`), on the act's own
+ * What every act of a customer on their link shares, on the act's own
  * transaction: the lead held before anything is read, the reasons an act is not taken, and the
  * audit entry and notice it leaves — attributed to the link and its contact, never to a user.
  */
@@ -42,7 +42,7 @@ export type LinkActOutcome =
 /** The link's row is gone: the act answers as an unknown token does. */
 export const gone = () => ({ outcome: 'gone' }) as const;
 export const refused = (refusal: LinkActRefusal) => ({ outcome: 'refused', refusal }) as const;
-/** The customer as a timeline's actor: no account, so the entry's body names the link (`F5-31`). */
+/** The customer as a timeline's actor: no account, so the entry's body names the link. */
 export const customerActor = () => ({ kind: 'customer' }) as const;
 
 /** The link's deal, held: the lead locked first, then everything read after the lock (`crm` lock order). */
@@ -85,7 +85,7 @@ export function versionOf(visit: LinkVisit) {
 }
 
 /**
- * Why a respond act is not taken before anything is read of the proposal (`F5-21`, `F5-78`): the
+ * Why a respond act is not taken before anything is read of the proposal: the
  * link does not serve, the phase grants no answer, or the link's hourly ceiling is met. A question
  * and a call request are open in every phase; an answer only while the phase grants `respond`.
  */
@@ -95,7 +95,7 @@ export function respondRefusal(visit: LinkVisit, act: 'respond' | 'ask'): LinkAc
   return visit.respondsInWindow >= LINK_CEILINGS.respondsPerHour ? 'ceiling_met' : null;
 }
 
-/** A customer who writes in wakes a snoozed lead, so the call it raises is never hidden (`M02-51`). */
+/** A customer who writes in wakes a snoozed lead, so the call it raises is never hidden. */
 export async function wakeParked(tx: DbTransaction, locked: LockedLead, at: Date): Promise<void> {
   if (locked.lifecycle.state !== 'snoozed') return;
   await recordLeadMoves(tx, locked, wokenByCustomer(locked.lifecycle), customerActor(), at);
@@ -108,7 +108,7 @@ type CustomerAuditEvent =
   | 'customer_link.declined';
 
 /**
- * The audit entry of a customer's act (`F5-31`, `F5-79`): its actor is the link — which names its
+ * The audit entry of a customer's act: its actor is the link — which names its
  * contact — never a user. An answer's subject is the proposal it was given on; an open's, the link.
  */
 export function auditCustomerAct(
@@ -133,7 +133,7 @@ export function auditCustomerAct(
 
 /**
  * The notice of a customer's act, to whoever its registered rules name — the person the page names
- * standing as the subject's owner (`T-F5-001`), who is told whatever their own lead scope is: the
+ * standing as the subject's owner, who is told whatever their own lead scope is: the
  * customer's page already names them. `about` is the record the notice opens.
  */
 export async function notifyAbout(

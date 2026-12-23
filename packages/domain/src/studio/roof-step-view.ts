@@ -16,7 +16,7 @@ import { lineOfferOf } from './roof-step-lines';
 import type { CornerRef, RoofSaid, RoofStepState } from './roof-step-state';
 
 /**
- * What the roof step draws (`T-M05-002`, part b): the design or the preview of what is in hand,
+ * What the roof step draws: the design or the preview of what is in hand,
  * each roof's marks, the draft while drawing, and the bottom bar. A screen draws these; it decides
  * none of them.
  */
@@ -52,7 +52,7 @@ export function dragTagAt(state: RoofStepState): GroundPoint | null {
 }
 
 /**
- * The mark on the spot the magnet holds (`T-M05-002`, part e): a ring where two lines cross, a
+ * The mark on the spot the magnet holds: a ring where two lines cross, a
  * diamond on a wall's middle — on the spot while drawing, on the corner in hand while dragging one.
  */
 export function snapMarkOf(
@@ -70,7 +70,7 @@ export function snapMarkOf(
 }
 
 /**
- * Where two lines cross near the spot and the magnet has not taken it (`T-M05-002`, part e): a
+ * Where two lines cross near the spot and the magnet has not taken it: a
  * hollow ghost the person taps, or lets a dragged corner go on, to take. `null` when there is none.
  */
 export function ghostOf(
@@ -86,7 +86,7 @@ export function ghostOf(
 }
 
 /**
- * The roof whose + dots and move and turn handles show (`T-M05-002`, part b): the one a job holds,
+ * The roof whose + dots and move and turn handles show: the one a job holds,
  * or the one picked while looking — a lone roof always is. Every roof keeps its corners.
  */
 export function handlesRoofOf(state: RoofStepState, document: StudioDocument): number | null {

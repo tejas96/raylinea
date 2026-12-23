@@ -8,7 +8,7 @@ import { Pressable } from '@raylinea/ui';
 const HILL = [true, false, null] as const;
 
 /**
- * The land round the house, asked once on All facts (`T-M05-005`, `W08`, plan §5 `SteelLand`): its class
+ * The land round the house, asked once on All facts (`W08`, plan §5 `SteelLand`): its class
  * of the market's wind code, each by the code's own name and what it looks like, and whether the house
  * stands on a hill; each may be said as not known. Kept for the engineer's list, and the land a company
  * frame's signed limit compares (`E20`). The app works out no wind factor from it. Not asked where the

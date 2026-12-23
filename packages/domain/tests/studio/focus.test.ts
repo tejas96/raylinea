@@ -19,7 +19,7 @@ const FACTS: FocusFacts = {
 };
 const partsOf = (facts: Partial<FocusFacts>) => focusOf({ ...FACTS, ...facts });
 
-describe('focus mode: each job keeps only the parts it uses (T-M05-002, part b)', () => {
+describe('focus mode: each job keeps only the parts it uses', () => {
   it.each([
     // job, view, phone → the parts that differ from looking in the top view
     ['looking', 'top', true, {}],

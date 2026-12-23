@@ -1,5 +1,5 @@
 /**
- * One editor at a time (`F4-15`): the person who has the design open to edit holds its turn, and
+ * One editor at a time: the person who has the design open to edit holds its turn, and
  * every other person sees it view-only with their name. An open studio renews its turn while it
  * stays open; a turn no studio renews runs out, so a closed app or a lost phone frees the design.
  */

@@ -14,11 +14,11 @@ import { usePricing } from './use-pricing';
 /** A design ceiling as the page prints it: a power in its unit, no ceiling, or negotiated. */
 export type DesignPower = ScaledPower | 'unlimited' | 'custom';
 
-/** The three sets the comparison shows (`SCR-M12-03`'s set words). */
+/** The three sets the comparison shows. */
 export const PRICING_SETS = ['limits', 'included', 'charges'] as const;
 export type PricingSet = (typeof PRICING_SETS)[number];
 
-/** The pair a comparison opens on when no plan is the reader's own (`SCR-M12-01` decision 11). */
+/** The pair a comparison opens on when no plan is the reader's own. */
 export const PAIR_START: { readonly plan: Tier; readonly against: Tier } = {
   plan: 'growth',
   against: 'pro',
@@ -66,7 +66,7 @@ function viewOf(pricing: PublicPricingRead): PricingView {
 }
 
 /**
- * The public pricing page (`SCR-M12-01`): the price list read and every choice the page holds —
+ * The public pricing page: the price list read and every choice the page holds —
  * the cycle, the one plan whose limits stand open, the rows that open in place, and the two plans
  * a phone compares. Nothing here is sent anywhere; every choice only changes what is drawn.
  */

@@ -21,8 +21,8 @@ import {
 import { refusal } from './origin-wire';
 
 /**
- * The Lead Inbox's acts, end to end through the real client (`M02-24`, `M02-28`, `M02-29`,
- * `M02-67`): each act shows in its lead's card while the server has it and never as done; a
+ * The Lead Inbox's acts, end to end through the real client:
+ * each act shows in its lead's card while the server has it and never as done; a
  * confirmed lead leaves and the next rises; one that comes back undone stays, naming why.
  */
 describe('the inbox queue', () => {
@@ -60,7 +60,7 @@ describe('the inbox queue', () => {
     READ_RETRIES_MS + 5_000,
   );
 
-  it('the faces are exactly the people the server lists — a deactivated member is never offered (`M02-28`)', async () => {
+  it('the faces are exactly the people the server lists — a deactivated member is never offered', async () => {
     const view = await mountedInbox();
     await waitFor(() => expect(view.result.current.team.read.kind).toBe('ready'));
     const offered = view.result.current.team.people.map((person) => person.userId);
@@ -69,7 +69,7 @@ describe('the inbox queue', () => {
   });
 });
 
-describe('assign from a face — pending, then done (M02-67)', () => {
+describe('assign from a face — pending, then done', () => {
   it('shows "Assigning to" in the card until the server confirms, then the lead leaves and the next rises', async () => {
     const view = await mountedInbox();
     const release = holdWrites();
@@ -98,7 +98,7 @@ describe('assign from a face — pending, then done (M02-67)', () => {
   });
 });
 
-describe('assign — pending, then returned naming the reason (M02-67)', () => {
+describe('assign — pending, then returned naming the reason', () => {
   it('a lost race returns the lead naming who has it, and it stays until its line is cleared', async () => {
     const view = await mountedInbox();
     origin.assigns = [

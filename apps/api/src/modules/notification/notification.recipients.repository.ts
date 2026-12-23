@@ -12,7 +12,7 @@ import { and, eq } from 'drizzle-orm';
 import type { NoticeRecipient } from './notification.writes.repository';
 
 /**
- * The people a notice's subject names, for the recipient rules to read (`F6-05`): its owner, its
+ * The people a notice's subject names, for the recipient rules to read: its owner, its
  * assignee where that is someone else, and the act it waits on for the capability holders. A rule
  * whose fact is `null` matches nobody.
  */
@@ -72,7 +72,7 @@ async function activeMembersOf(tx: DbTransaction, tenantId: string): Promise<Not
 }
 
 /**
- * Who a notice of this type goes to (`F6-05`, T-FPLAT-066): every active member any of its
+ * Who a notice of this type goes to: every active member any of its
  * registered rules matches and who may read its subject, each ONCE — and the EPC Owner when no
  * one remains, so a notice never lands on nobody. Runs on the caller's transaction, beside the
  * write that earned the notice; either pool's will do, so the tenant is named in the query.

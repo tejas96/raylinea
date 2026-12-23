@@ -12,7 +12,7 @@ import { useRepositories } from './context';
 import { leadActFailureOf, useLeadDetailCache } from './lead-detail-cache';
 
 /**
- * The qualify card's saves (`M02-39`): each answer is its own edit, sent the moment it is given.
+ * The qualify card's saves: each answer is its own edit, sent the moment it is given.
  * An answer given while that question's last one is still out waits and goes after it, so the
  * later answer is the one that stands; a failed answer says so at its question and the others stay.
  */
@@ -24,7 +24,7 @@ export interface LeadQualify {
   answer(question: QualifyQuestion, value: string | null): void;
   /** Sends the answer that came back unsaved at that question again. */
   retry(question: QualifyQuestion): void;
-  /** Mark qualified (`M02-45`): a person decides; the answers only inform. */
+  /** Mark qualified: a person decides; the answers only inform. */
   readonly markQualified: {
     run(): void;
     readonly pending: boolean;

@@ -19,7 +19,7 @@ import { lockSubscription } from './charge-standing.admin.repository';
 import type { LimitsFor } from './entitlement.admin.repository';
 import { movePlan, settleScheduled } from './plan-move.admin.repository';
 
-/** A scheduled change whose paid period has ended (`M12-49`, `M12-12`). */
+/** A scheduled change whose paid period has ended. */
 export interface DueChange {
   readonly id: string;
   readonly tenantId: string;
@@ -34,7 +34,7 @@ export interface DueChange {
   readonly scheduledBy: string;
 }
 
-/** The Owner's notice that the picture under a confirmed change moved (`M12-49`). */
+/** The Owner's notice that the picture under a confirmed change moved. */
 export interface PictureMoved {
   readonly wordsIn: (language: UiLanguage) => NoticeWords;
   readonly quietHours: TenantQuietHours;

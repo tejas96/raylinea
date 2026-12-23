@@ -1,5 +1,5 @@
 /**
- * `T-M05-005` — the ranges a market's pack and a design's frame share. A frame copies these values
+ * The ranges a market's pack and a design's frame share. A frame copies these values
  * from the pack, so the pack's schema (`steel-facts-schema.ts`) bounds them by the very numbers the
  * design's schema does, and no value a pack takes is refused when a design saves it. The design's
  * own ranges, and these again, are read from `studio/steel-values.ts`.

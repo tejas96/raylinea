@@ -15,7 +15,7 @@ import { openInside } from '../../shared/open-inside';
 import { QuickAddDuplicateSheet } from './QuickAddDuplicateSheet';
 
 /**
- * *New proposal*'s "Who is it for?" on the phone (`T-M06-001`, `M06-05`): the capture quick add
+ * *New proposal*'s "Who is it for?" on the phone: the capture quick add
  * uses, as a sheet over the proposals list, so every proposal hangs on a lead. The number comes
  * first; one that is already a lead the person reaches shows that lead and *Use {name}*, and no
  * second lead is made. Closing it makes neither a lead nor a proposal; a number on a lead out of

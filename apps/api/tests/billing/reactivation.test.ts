@@ -17,7 +17,7 @@ import { ConversionHarness } from './conversion-harness';
 import { collectedFor } from './support';
 
 /**
- * Reactivation over HTTP (`M12-08`): a halted, expired or cancelled company opens a new hosted
+ * Reactivation over HTTP: a halted, expired or cancelled company opens a new hosted
  * page through `POST /billing/checkout`, and the charge that pays it starts a NEW `active` row with
  * the page's plan — the dead row and every record on it stay as they were.
  */
@@ -37,7 +37,7 @@ const MS_PER_HOUR = SECONDS_PER_HOUR * MS_PER_SECOND;
 /** The limits as the hot read hands them out, in key order. */
 const asRead = (limits: readonly Entitlement[]) => new Map(limits.map((one) => [one.key, one]));
 
-describe.skipIf(skip)('reactivation through a new hosted page (M12-08)', () => {
+describe.skipIf(skip)('reactivation through a new hosted page', () => {
   let harness: ConversionHarness;
 
   beforeAll(async () => {

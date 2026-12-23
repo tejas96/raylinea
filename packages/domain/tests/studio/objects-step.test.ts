@@ -4,7 +4,7 @@ import type { FocusFacts } from '../../src/studio/focus-parts';
 import { OBJECTS_STEP_START, objectsStepAfter } from '../../src/studio/objects-step';
 import { stepRail } from '../../src/studio/steps';
 
-/** The Objects step's own state, its place on the rail and its tools (`T-M05-003`). */
+/** The Objects step's own state, its place on the rail and its tools. */
 const placing = objectsStepAfter(OBJECTS_STEP_START, { type: 'pick_kind', kind: 'water_tank' });
 
 describe('objectsStepAfter', () => {

@@ -63,7 +63,7 @@ export function linkAct<T = CustomerPage>(
   return world.http.callAnonymously<T>('POST', `/customer-link/${token}/${act}`, body, headers);
 }
 
-/** What an answer names: the version the customer's page serves right now, by id (`F5-47`). */
+/** What an answer names: the version the customer's page serves right now, by id. */
 export async function answerOn(
   world: ProposalsWorld,
   token: string,

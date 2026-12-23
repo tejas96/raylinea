@@ -16,7 +16,7 @@ import { BillingUsage } from './BillingUsage';
 import { useNeedsFocus } from './use-needs-focus';
 
 /**
- * The billing home's body (`SCR-M12-02`). At 375 one column: what needs the Owner, the plan, the
+ * The billing home's body. At 375 one column: what needs the Owner, the plan, the
  * usage, the method, the invoices, the two records, the quiet cancel. At width two columns, 5fr /
  * 7fr — needs, plan and usage left; method, the invoice table, records and cancel right — the same
  * parts in the same order, so the column is the columns read top to bottom.
@@ -91,7 +91,7 @@ function readyParts(
 ): { left: ReactNode; right: ReactNode } {
   const { words, needs, plan, usage, method, records, cancellable, needFailure, acts } = props;
   const pending = bodyActingOf(props);
-  /* While an act's answer is out, or a PDF signs, every other way on waits (`F7-23` N5). */
+  /* While an act's answer is out, or a PDF signs, every other way on waits. */
   const when = (press: () => void) => (pending === null ? press : undefined);
   const chevron = <ShellGlyph name="chevron-right" />;
   const left = (

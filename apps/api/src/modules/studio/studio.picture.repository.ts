@@ -139,7 +139,7 @@ export async function insertParts(
 }
 
 /**
- * A design's pictures of its own (`T-M05-002d`) on the runtime pool. A read is narrowed to the
+ * A design's pictures of its own on the runtime pool. A read is narrowed to the
  * leads the reader's presets reach, as every design read is: another company's picture and one on a
  * lead out of scope answer alike, as no such picture. Adding one locks the design's lead first —
  * the one lock order a lead write takes.

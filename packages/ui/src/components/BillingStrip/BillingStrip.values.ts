@@ -6,7 +6,7 @@ export function plain(text: string): BillingValue {
   return [{ text, mono: false }];
 }
 
-/** A figure alone, in mono (`F7-09`). */
+/** A figure alone, in mono. */
 export function figure(text: string): BillingValue {
   return [{ text, mono: true }];
 }

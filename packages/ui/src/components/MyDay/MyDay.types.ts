@@ -3,7 +3,7 @@ import type { CallOutcome, MyDayBand, Read } from '@raylinea/domain';
 import type { FocusAfter } from '../../primitives/FocusAfter';
 
 /**
- * My Day's words (`SCR-M07-01`), built in `packages/i18n` (`myDayWords`). Every figure arrives
+ * My Day's words, built in `packages/i18n` (`myDayWords`). Every figure arrives
  * already formatted; a word beside a value is one message with the value in it.
  */
 export interface MyDayWords {
@@ -15,14 +15,14 @@ export interface MyDayWords {
   readonly dueOn: (day: string) => TranslatedText;
   /** What the task is: its kind, or a custom task's own words. */
   readonly task: (item: MyDayItem) => TranslatedText;
-  /** Why it exists (`M07-06`) — the rule that raised it; null for one a person added. */
+  /** Why it exists — the rule that raised it; null for one a person added. */
   readonly why: (item: MyDayItem) => TranslatedText | null;
   readonly bill: (amount: string) => TranslatedText;
   readonly band: (band: MyDayBand) => TranslatedText;
   readonly showMore: (count: number) => TranslatedText;
   readonly call: TranslatedText;
   readonly callName: (name: string) => TranslatedText;
-  /** The number is do-not-call or wrong: no call is offered (`M02-44`). */
+  /** The number is do-not-call or wrong: no call is offered. */
   readonly callOff: TranslatedText;
   readonly message: TranslatedText;
   readonly directions: TranslatedText;
@@ -59,7 +59,7 @@ export interface MyDayBandRows {
 }
 
 /**
- * My Day (`SCR-M07-01`, `M07-01`…`M07-04`): the one task to do now as the screen's hero — Call,
+ * My Day: the one task to do now as the screen's hero — Call,
  * Message and Done on it, Move to tomorrow under it — then overdue (first, red, always), today and
  * this week. A list of what to do, never a chart. Ticks and moves land at once; the screen's toast
  * offers *Undo*. After *Call* the hero asks how it went, and the answer logs the call and closes

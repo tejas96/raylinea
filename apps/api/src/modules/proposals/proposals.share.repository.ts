@@ -47,9 +47,9 @@ export type WithdrawOutcome =
 export interface ShareAsk {
   readonly channel: ShareChannel;
   readonly capturedAt: Date;
-  /** When the follow-up falls due (`M06-55`): two days after this share. */
+  /** When the follow-up falls due: two days after this share. */
   readonly followUpAt: Date;
-  /** Why the newest version may not go out, as its own pins read now (`F8-17`); `null` lets it. */
+  /** Why the newest version may not go out, as its own pins read now; `null` lets it. */
   blockedBy(stored: ProposalRecord): ProposalActRefusal | null;
 }
 
@@ -63,7 +63,7 @@ export function statusFactsOf(stored: ProposalRecord): ProposalStatusFacts {
 }
 
 /**
- * Sharing and withdrawing (`M06-45`, `M06-53`, `M06-55`, `M06-58`): each a person's act, decided by
+ * Sharing and withdrawing: each a person's act, decided by
  * domain's status machine and written with everything it sets moving — the lead's stage, the older
  * proposal it replaces, the customer's link on the first share, the follow-up task, the timeline
  * and the audit entry — in one transaction. A share is a tap, never a delivery.
@@ -106,7 +106,7 @@ export class ProposalsShareRepository {
         { tenantId, leadId: locked.leadId, customerId: locked.customerId },
         { userId: act.actorUserId, at: now },
       );
-      // A share again of a version the customer already answered chases nobody (`M06-55`).
+      // A share again of a version the customer already answered chases nobody.
       if (result.raisesTask !== null) await followUp(tx, locked, ask.followUpAt, act);
       await recordAuditEntry(
         tx,
@@ -130,7 +130,7 @@ export class ProposalsShareRepository {
     });
   }
 
-  /** A person withdraws their proposal (`M06-58`): nothing withdraws by itself, and the lead does not move. */
+  /** A person withdraws their proposal: nothing withdraws by itself, and the lead does not move. */
   withdraw(
     reader: LeadReader,
     proposalId: string,

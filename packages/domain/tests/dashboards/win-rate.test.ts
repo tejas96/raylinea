@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { winRateOf } from '../../src/dashboards/win-rate';
 
-describe('winRateOf — closed deals only, too few below five (M13-27, M13-18)', () => {
+describe('winRateOf — closed deals only, too few below five', () => {
   it.each([
     [0, 0, { kind: 'too_few', won: 0, lost: 0 }],
     [2, 2, { kind: 'too_few', won: 2, lost: 2 }],

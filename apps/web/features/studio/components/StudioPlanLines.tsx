@@ -4,7 +4,7 @@ import { Line } from '@react-three/drei';
 import { memo, useMemo } from 'react';
 
 /**
- * The plan over the ground (`T-M05-002d`, board 4.1–4.8): its lines, sharp at every zoom — the same
+ * The plan over the ground: its lines, sharp at every zoom — the same
  * width on the screen however near the camera comes — laid where the document lays it, as see-through as its card
  * says. Its closed outlines glow while the plan rests, so a tap makes the roof. A hidden plan draws
  * nothing; a plan is a drawing aid, never in 3D.

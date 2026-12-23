@@ -15,7 +15,7 @@ import { resolvedLength } from '../support/token';
 import { RoleExplainerAsHeld } from './RoleExplainer.story';
 
 /**
- * The role card's first-run life (`SCR-M01-10`, `m-first-run` … `m-stacked-end`, `d-first-run`):
+ * The role card's first-run life (`m-first-run` … `m-stacked-end`, `d-first-run`):
  * the onboarding frame held to the window, the heading, the card whose head stays while its rows
  * scroll, and one act named for the home, with its line. Each frame's picture is saved beside the
  * suite's results for the board comparison.

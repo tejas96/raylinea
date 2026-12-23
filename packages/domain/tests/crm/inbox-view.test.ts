@@ -53,7 +53,7 @@ function triage(overrides: Partial<InboxTriage<InboxLead>> = {}): InboxTriage<In
 
 const ids = (cards: readonly { lead: InboxLead }[]) => cards.map((card) => card.lead.id);
 
-describe('inboxViewOf — the queue while acts are out (M02-23, M02-67)', () => {
+describe('inboxViewOf — the queue while acts are out', () => {
   it('shows the newest lead on the deck and the rest under it, counted from the server', () => {
     const view = inboxViewOf(LISTED, COUNTS, triage(), NOW);
     expect(view.deck?.lead.id).toBe('a');
@@ -106,7 +106,7 @@ describe('inboxViewOf — the queue while acts are out (M02-23, M02-67)', () => 
     ]);
   });
 
-  it('a selection sends only the leads with no act out (M02-29)', () => {
+  it('a selection sends only the leads with no act out', () => {
     const view = inboxViewOf(
       LISTED,
       COUNTS,
@@ -139,7 +139,7 @@ describe('cursorStepped — next and previous, held at the ends', () => {
   });
 });
 
-describe('bulkAssignReportOf — each lead of a bulk assign (M02-29, M02-67)', () => {
+describe('bulkAssignReportOf — each lead of a bulk assign', () => {
   it.each([
     ['given', { leadId: 'a', outcome: 'assigned' }, null],
     ['theirs already, so it left all the same', { leadId: 'a', outcome: 'unchanged' }, null],

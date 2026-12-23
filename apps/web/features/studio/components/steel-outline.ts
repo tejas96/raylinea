@@ -1,7 +1,7 @@
 import type { SteelSize } from '@raylinea/domain';
 
 /**
- * A steel section's true outline (`T-M05-005`), in mm about its middle: x across its width, y up its
+ * A steel section's true outline, in mm about its middle: x across its width, y up its
  * height. The 3D extrudes it into a unit bar; the card draws the same outline as its picture. A C has its
  * lips, a tube its hole, an angle its two legs; an open name the app does not know is drawn as a box.
  */

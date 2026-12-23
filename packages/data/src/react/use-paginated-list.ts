@@ -17,7 +17,7 @@ interface PaginatedListOptions<TItem extends { id: string }> {
 }
 
 /**
- * ACCUMULATING pagination — RN infinite scroll, web load-more (foundation-dx spec §4.3).
+ * ACCUMULATING pagination — RN infinite scroll, web load-more.
  * Flattened `items` dedupe by id: a row inserted mid-scroll shifts pages, and without the
  * dedupe it would render twice. For numbered-pager tables use usePagedList instead.
  */
@@ -55,7 +55,7 @@ export function usePaginatedList<TItem extends { id: string }>({
     [query.data],
   );
   /* A next page is a new read, not a re-read of what is shown: when it fails the list says so and
-   *Try again* reads the list again (`F7-23` N10). */
+   *Try again* reads the list again. */
   const read: Read<readonly TItem[]> = query.isFetchNextPageError
     ? { kind: 'failed', failure: readFailureOf(query.error), retry: () => void query.refetch() }
     : mapRead(readOf(query), () => items);

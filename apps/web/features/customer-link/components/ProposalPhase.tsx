@@ -30,9 +30,9 @@ import { AnswerNote, CallNote, QuestionsCard } from './ProposalAnswer';
 import { ProposalCards, ProposalHero } from './ProposalSections';
 
 /**
- * The customer's page while it is a proposal (`SCR-F5-01`, `F5-32`): read in one sitting on a
- * phone, the price before any heavy picture has come (`F5-07`), every figure with its tier and its
- * disclosure, Accept and a question one tap away, and a named person on it throughout (`F5-55`).
+ * The customer's page while it is a proposal: read in one sitting on a
+ * phone, the price before any heavy picture has come, every figure with its tier and its
+ * disclosure, Accept and a question one tap away, and a named person on it throughout.
  */
 export function ProposalPhase({
   screen,
@@ -169,7 +169,7 @@ export function ProposalPhase({
   );
 }
 
-/** The desktop's card beside the content (`F5-43`): the price, what it nets to, and both acts. */
+/** The desktop's card beside the content: the price, what it nets to, and both acts. */
 function SideCard({
   screen,
   snapshot,

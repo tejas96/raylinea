@@ -1,7 +1,7 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 
 /**
- * `F7-43` item 1: the page never scrolls sideways at the viewport it is drawn at — neither the root
+ * The page never scrolls sideways at the viewport it is drawn at — neither the root
  * nor the body moves when asked to, as a focus or a scroll into view asks. The body clips the
  * page's leaning grid; once a style made it a scroller, a field focused in a panel slid the whole
  * app sideways while the root still measured flat.
@@ -24,7 +24,7 @@ export async function expectNoSidewaysScroll(page: Page): Promise<void> {
 }
 
 /**
- * `F7-43` item 7: none of the boxes the selector names scrolls inside itself, either way — one
+ * None of the boxes the selector names scrolls inside itself, either way — one
  * that does holds a clipped line.
  */
 export async function expectNothingClipped(page: Page, selector: string): Promise<void> {

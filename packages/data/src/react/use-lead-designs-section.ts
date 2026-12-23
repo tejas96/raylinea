@@ -55,7 +55,7 @@ export interface LeadDesignsSection {
 type Mark = { readonly designId: string; readonly recommended: boolean };
 
 /**
- * The lead's Designs section and the dock's *Create design* (`T-M05-001`). Fills
+ * The lead's Designs section and the dock's *Create design*. Fills
  * `LeadDesignsSection` for one lead; `shown` is whether the section is in view — the dock's create
  * works either way.
  */

@@ -4,10 +4,10 @@ import { PROJECT_STAGE_CHAIN, type ProjectChainStage, type ProjectStage } from '
 import { daysFrom } from './waits';
 
 /**
- * One project as both platforms draw it (`SCR-M08-02`, rulings 2026-11-10): the days it has stood
+ * One project as both platforms draw it (rulings 2026-11-10): the days it has stood
  * where it is — the hero's figure — the one next step and what moves it on, the journey with its
  * dates and who or what moved each stage, and the checklist counted. A stage the deal does not walk
- * shows as passed over, never removed (`M08-09`).
+ * shows as passed over, never removed.
  */
 
 /** The project as the detail reads it — the wire's detail, by shape. */

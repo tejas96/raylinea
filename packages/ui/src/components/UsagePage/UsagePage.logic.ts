@@ -11,7 +11,7 @@ import type {
   UsageViewWords,
 } from './UsagePage.types';
 
-/** The page, read (`SCR-M12-04`): the Owner's figures, or a person's chips and whose screen it is. */
+/** The page, read: the Owner's figures, or a person's chips and whose screen it is. */
 export function usagePageViewOf(facts: UsagePageFacts, input: UsageInput): UsagePageView {
   return facts.kind === 'owner' ? ownerView(facts.usage, input) : memberView(facts, input);
 }

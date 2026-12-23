@@ -4,7 +4,7 @@ import { assembled } from './assembled';
 
 type T = Translator['t'];
 
-/** The marks over the house in the Wiring step (`T-M05-006`, `A2`): a word or a figure each. */
+/** The marks over the house in the Wiring step: a word or a figure each. */
 const MARK = {
   panels: /*i18n*/ { id: '{count, plural, one {# panel} other {# panels}}' },
   string: /*i18n*/ {

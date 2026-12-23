@@ -6,7 +6,7 @@ import { pointInside } from './roof-shape';
 import { farFrom } from './roof-sight';
 
 /**
- * Where a sloped roof's walls meet its roof (`T-M05-002`): the walls stand inside the overhang, up
+ * Where a sloped roof's walls meet its roof: the walls stand inside the overhang, up
  * to the roof's low edge; above that edge, every side of their line rises on until it meets the
  * faces over it — a gable's end, a mansard's steep lower slope, the strip under an eave, a raised
  * eave. Split where the faces over it change, each piece's top follows its one face, so a ridge or

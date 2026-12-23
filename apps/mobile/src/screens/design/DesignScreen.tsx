@@ -14,7 +14,7 @@ type Props = StaticScreenProps<{
 }>;
 
 /**
- * One design's own page on the phone (`SCR-M05-02`): the studio (`T-M05-002a`), the web's own page
+ * One design's own page on the phone: the studio, the web's own page
  * in a web view, edge to edge inside the safe areas. A design whose site has no place yet names
  * the design and offers the phone's own Site details first.
  */

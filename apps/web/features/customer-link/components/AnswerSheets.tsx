@@ -30,9 +30,9 @@ import { SendAct } from './SendAct';
 const HOUR_DIGITS = 2;
 
 /**
- * The sheets the customer answers on (`F5-43`, `F5-52`…`F5-54`): a sheet on a phone, a dialog at
+ * The sheets the customer answers on: a sheet on a phone, a dialog at
  * the desktop's room. While an act is out its sheet is inert; a refusal is said in the sheet,
- * where the person acted, and nothing partial was written (`F5-47`).
+ * where the person acted, and nothing partial was written.
  */
 export function AnswerSheets({
   screen,

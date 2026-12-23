@@ -20,7 +20,7 @@ import type { RowStop } from './row-hand';
 import type { RowChange, RowPiece, RowStart } from './row-pieces';
 
 /**
- * One change for several rows in hand (`T-M05-004`, S31): a quarter turn round the middle of those on
+ * One change for several rows in hand: a quarter turn round the middle of those on
  * one roof, another panel for each, or all of them again beside themselves. Each change fits as a whole.
  */
 

@@ -2,13 +2,13 @@ import { z } from 'zod';
 import { uiLanguageSchema } from './locale';
 
 /**
- * Content shapes a customer document is made of, shared by the tenant's settings (`M01-51`)
- * and the builder that consumes them (`M06-15`, `M06-51`). What a tenant types is one value, shown
- * as written (`F3-10`); a body is `RichTextValue`.
+ * Content shapes a customer document is made of, shared by the tenant's settings
+ * and the builder that consumes them. What a tenant types is one value, shown
+ * as written; a body is `RichTextValue`.
  */
 
 /**
- * A market-pack label on the wire, per language — English required, the rest optional: `F3-05`'s
+ * A market-pack label on the wire, per language — English required, the rest optional: the
  * fallback in the type, exactly domain's `PerLanguage`. The record half refuses a language the
  * product has no catalog for. Platform data only — never a tenant's own words.
  */
@@ -25,7 +25,7 @@ export const packLabelSchema = perLanguage(labelSchema);
 export type PackLabelWire = z.infer<typeof packLabelSchema>;
 
 /**
- * The one document-content shape (`M06-51`): a block list, never HTML — `RichText` writes it,
+ * The one document-content shape: a block list, never HTML — `RichText` writes it,
  * `RichTextView` reads it, so a document and a link page cannot render one mark two ways.
  */
 const richTextSpanSchema = z.object({

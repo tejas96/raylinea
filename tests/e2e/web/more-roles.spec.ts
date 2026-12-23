@@ -13,7 +13,7 @@ import { freshMobile } from '../support/phone';
 import { passTheOwnersMark } from '../support/shell';
 
 /**
- * `/more/roles` (`SCR-M01-14`, `T-M01-014`): the twelve fixed roles behind `More`, each with how
+ * `/more/roles`: the twelve fixed roles behind `More`, each with how
  * many active people hold it, read from the Team roster. A new company's owner holds EPC Owner
  * alone, so that tile reads one person and every other reads zero. Assign Roles' round *Roles
  * reference* opens the same page, and its way back returns to the editor with the ticks kept.

@@ -4,9 +4,9 @@ import { useI18n } from '@raylinea/i18n/react';
 import { termsContextOf, termsEditorViewOf, termsLetterheadOf, useFormat } from '@raylinea/ui';
 
 /**
- * The open payment-terms editor as its sheet and its card draw it (`SCR-M01-20`): the one assembly
+ * The open payment-terms editor as its sheet and its card draw it: the one assembly
  * of the editor's view from `usePaymentTermsScreen`, which Payment terms and Proposal defaults both
- * mount — a plan is edited one way wherever it is opened (`T-M01-030`).
+ * mount — a plan is edited one way wherever it is opened.
  */
 export function useTermsEditor(screen: PaymentTermsScreen) {
   const { t, locale } = useI18n();

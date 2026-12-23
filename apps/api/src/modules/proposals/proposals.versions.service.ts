@@ -30,9 +30,9 @@ const pdfOfVersion = (tenantId: string, versionId: string) =>
   ({ tenantId, subjectKind: 'proposal_version', subjectRef: versionId }) as const;
 
 /**
- * A proposal's versions (`M06-42`, `M06-43`): each frozen whole at Generate and read back exactly
+ * A proposal's versions: each frozen whole at Generate and read back exactly
  * so — its document from its own snapshot, never assembled again — with what moved since the one
- * before; and its PDF, printed once from the web's own print page and then kept (`F5-38`).
+ * before; and its PDF, printed once from the web's own print page and then kept.
  */
 @Injectable()
 export class ProposalsVersionsService {
@@ -62,7 +62,7 @@ export class ProposalsVersionsService {
       (one) => one.version === version,
     );
     if (summary === undefined) throw new NotFoundException('No such version.');
-    // A version never hands out our cost or a margin, whoever reads it (`M06-09`).
+    // A version never hands out our cost or a margin, whoever reads it.
     const wire = { minorUnitDigits: pack.formats.minorUnitDigits, seesCost: false };
     return {
       ...summary,
@@ -145,7 +145,7 @@ export class ProposalsVersionsService {
     return { fileId };
   }
 
-  /** Tells the proposal's owner its version's PDF could not be made (`F5-39`). */
+  /** Tells the proposal's owner its version's PDF could not be made. */
   async failed({ tenantId, versionId }: ProposalDocumentStepInput, now: number): Promise<void> {
     const served = await this.versionRows.byId(tenantId, versionId);
     if (served === null) return;

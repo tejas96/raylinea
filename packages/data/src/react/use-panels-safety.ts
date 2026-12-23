@@ -41,7 +41,7 @@ import { useRowsKeepLess } from './use-laid-way';
 import { useRoofEdges } from './use-roof-edges';
 
 /**
- * Safety and free space (`T-M05-004`, S35, R35): the walkway's width, rails along the open edges,
+ * Safety and free space: the walkway's width, rails along the open edges,
  * lifelines, lightning rods and the areas a person keeps free. Each is put on the roof by one gesture,
  * and is one Undo step.
  */

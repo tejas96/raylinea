@@ -1,9 +1,9 @@
 /* Provenance's marks and its resolver — platform-neutral, so both halves and Charts read the same
    mark tokens. The WORDS are not here: they arrive from the consumer (`Provenance.words.ts`).
 
-   THE TIER SET IS CLOSED (F8-03). A caller's own word is prose beside the tier — `source`.
+   THE TIER SET IS CLOSED. A caller's own word is prose beside the tier — `source`.
 
-   ABSENCE CAN BE DELIBERATE. M05-52 states that the geometric access numbers carry no marker and
+   ABSENCE CAN BE DELIBERATE. The rule states that the geometric access numbers carry no marker and
    "that absence is itself required". `tier="unmarked"` renders nothing AND says so in the source,
    which is distinguishable from having forgotten. */
 
@@ -33,7 +33,7 @@ export const TIER_MARK = {
   assumed: 'text-tertiary',
 } as const satisfies Record<ProvenanceTier, ProvenanceMarkToken>;
 
-/** How far a figure can be relied on as final — the second axis (M11-42 / M06-41 / F5-59 / M05-06). */
+/** How far a figure can be relied on as final — the second axis. */
 export const STANDING_MARK = {
   confirmed: { color: 'success-text', mark: 'success' },
   provisional: { color: 'warning-text', mark: 'warning-text' },
@@ -143,7 +143,7 @@ function assumptionValue(stated: StatedAssumption, format: MarketFormat): string
 }
 
 /**
- * A projection's words (`F8-23`, `T-FPLAT-074`): the word that calls the figure a projection, then
+ * A projection's words: the word that calls the figure a projection, then
  * each assumption domain's `statedAssumptions` lists, in its order and never this label's own.
  */
 export function projectionWords(

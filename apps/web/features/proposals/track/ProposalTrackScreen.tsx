@@ -33,7 +33,7 @@ import { TrackMenu } from './TrackMenu';
 import '../shared/proposals.css';
 
 /**
- * A proposal after it is built, on the web (`SCR-M06-18`): the rep came to see what happened and do
+ * A proposal after it is built, on the web: the rep came to see what happened and do
  * the one next thing — share, call, make a version, confirm the win — and could be frustrated by a
  * screen that claims a delivery it never saw, or an act they must hunt for. What is read and sent is
  * `useProposalTrackScreen`'s, the phone's too; the web's own parts are the router, the chat opened
@@ -177,7 +177,7 @@ export function ProposalTrackScreen({
 
 type T = ReturnType<typeof useProposalFormats>['t'];
 
-/** The first send with no tax number: who may add it is offered *Add it* (`M01-24`, `M06-17`). */
+/** The first send with no tax number: who may add it is offered *Add it*. */
 function taxNumberNoticeOf(
   t: T,
   taxName: string,

@@ -21,9 +21,9 @@ import { type KeptHeights, siteHeightOf, stationHeightOf } from './weather-heigh
 import { type KeptStation, placeOf, toTenth } from './weather-source';
 
 /*
- * The lowest and highest air at a site (`T-M05-005`), and where no station near it kept the air, the
+ * The lowest and highest air at a site, and where no station near it kept the air, the
  * nearest ones farther off; each with its height and the site's, so the strings are cut for the site's
- * own coldest dawn (`T-M05-006`).
+ * own coldest dawn.
  */
 
 const DAYS_A_YEAR = 365;

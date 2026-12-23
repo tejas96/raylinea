@@ -183,7 +183,7 @@ function RailMarks({ item }: { item: RailItem }) {
           </Text>
         </View>
       )}
-      {/* F6-17: the badge counts unread from the record. A number, not a dot. */}
+      {/* The badge counts unread from the record. A number, not a dot. */}
       {showsBadge(item.badge) ? <CountBadge count={item.badge} /> : null}
     </>
   );

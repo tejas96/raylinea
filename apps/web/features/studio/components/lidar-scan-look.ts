@@ -16,7 +16,7 @@ import { CUT_AT } from './lidar-scan-cut';
 import { castDepthOf } from './sun-shadow-filter';
 
 /**
- * LiDAR's look on the scan (`T-M05-002`, the LiDAR board, frames 1–3; I2, I3): one lit standard
+ * LiDAR's look on the scan (the LiDAR board, frames 1–3; I2, I3): one lit standard
  * material whose colour is worked in the shader, on the dark stage. The ground is the straight-down
  * photo, dim; all that stands up wears the photo — the tops as taken, the walls the same photo run
  * down them, darker toward the street — and is a little see-through, so the dim photo on the ground
@@ -83,8 +83,8 @@ export interface ScanUniforms {
   /** 1 the scan is pressed flat under the drawn roofs; 0 on Compare's scan side, the scan whole. */
   readonly uCutOn: { value: number };
   /**
-   * Where the scan casts no shadow: under each found thing a person turned to cast none
-   * (`T-M05-003`), on the cut's box; `uShadeCutOn` 0 with none.
+   * Where the scan casts no shadow: under each found thing a person turned to cast none,
+   * on the cut's box; `uShadeCutOn` 0 with none.
    */
   readonly uShadeCut: { value: Texture | null };
   readonly uShadeCutOn: { value: number };
@@ -186,7 +186,7 @@ diffuseColor.rgb = base;
 diffuseColor.a = seen;`;
 
 /**
- * The photo is the photo as taken (`T-M05-002`, B5 in the ledger): what faces the sky glows with a
+ * The photo is the photo as taken (B5 in the ledger): what faces the sky glows with a
  * share of its own colour, so the sun and the sky light never darken it below the picture; the
  * walls keep the light, which gives the 3D its shape. Heights glows less, so its colours keep their
  * shading.
@@ -253,7 +253,7 @@ float shadeCutOf(vec3 local) {
 
 /**
  * The shadow the scan casts, pressed flat where a roof is drawn, as the scan is, and where a found
- * thing is turned to cast none (`T-M05-003`): the scan still shows it, its shadow is gone.
+ * thing is turned to cast none: the scan still shows it, its shadow is gone.
  */
 export function scanShadowOf(uniforms: ScanUniforms): MeshDepthMaterial {
   const material = castDepthOf({ depthPacking: RGBADepthPacking, side: DoubleSide });

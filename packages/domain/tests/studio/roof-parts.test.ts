@@ -15,8 +15,8 @@ import type { RoofSide } from '../../src/studio/roof-parts';
 import { run } from './roof-step-run';
 
 /**
- * What part e stores on a roof, read and kept by the release before any studio writes it
- * (`T-M05-002`, part e): a design a later studio saved opens whole here, and every edit this
+ * A roof's parts, read and kept by the release before any studio writes them:
+ * a design a later studio saved opens whole here, and every edit this
  * release makes leaves it one that later studio still reads.
  */
 const p = (east: number, north: number): GroundPoint => ({ east, north });

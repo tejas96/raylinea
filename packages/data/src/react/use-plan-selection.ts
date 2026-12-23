@@ -32,10 +32,10 @@ export interface PlanActFailureAt {
 }
 
 /**
- * The plans (`SCR-M12-03`) as both screens draw them, assembled once (Law 11). `plan` is `Your
- * plan`'s read — the Owner's whole home, anyone else's standing and whose act it is (`M12-56`);
+ * The plans as both screens draw them, assembled once (Law 11). `plan` is `Your
+ * plan`'s read — the Owner's whole home, anyone else's standing and whose act it is;
  * `book` is the market's price list, the plans region's read. A pick reads its preview, which
- * the review draws; every amount on it is the server's (`F4-04`).
+ * the review draws; every amount on it is the server's.
  */
 export interface PlanSelectionScreen {
   readonly owner: boolean;
@@ -52,7 +52,7 @@ export interface PlanSelectionScreen {
   closeReview(): void;
   /** The pick's preview; `loading` until a pick is made. */
   readonly preview: Read<PlanChangePreview>;
-  /** The preview a confirm found stale (`M12-49`): its rows are what the fresh one is marked against. */
+  /** The preview a confirm found stale: its rows are what the fresh one is marked against. */
   readonly changedFrom: PlanChangePreview | null;
   readonly acting: boolean;
   readonly failure: PlanActFailureAt | null;
@@ -88,7 +88,7 @@ export function usePlanSelectionScreen(adapter: PlanSelectionAdapter): PlanSelec
   const [changedFrom, setChangedFrom] = useState<PlanChangePreview | null>(null);
   const [acting, setActing] = useState(false);
   const [failure, setFailure] = useState<PlanActFailureAt | null>(null);
-  // A second press while an answer is out sends nothing (`F7-23` N5).
+  // A second press while an answer is out sends nothing.
   const inFlight = useRef(false);
   const awaitReturn = useRef<() => void>(() => undefined);
   useEffect(() => () => awaitReturn.current(), []);

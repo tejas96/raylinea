@@ -4,15 +4,15 @@ import { type PackPin, stalePinnedKeys } from '../market/staleness';
 import { marketOf, revisionOf } from '../market/version';
 
 /**
- * Whether a computed figure is still current — decided by comparison, never stored as a flag
- * (`F8-13`). An output records what it was computed from (`F8-14`); every display compares that
+ * Whether a computed figure is still current — decided by comparison, never stored as a flag.
+ * An output records what it was computed from; every display compares that
  * record with what is current now, and only that comparison can say "current".
  */
 
 /**
  * What an output can be computed from. The ORDER is the order `moved` names them in: what the
- * output was built from, then `F8-14`'s four. `tenantPriceBook` is the tenant's price-book version
- * (`M01-48`), named apart from the market pack's own `priceBook` key.
+ * output was built from, then the other four. `tenantPriceBook` is the tenant's price-book version,
+ * named apart from the market pack's own `priceBook` key.
  */
 export const PINNED_INPUTS = [
   'design',
@@ -73,7 +73,7 @@ declare const FRESHNESS: unique symbol;
 
 /**
  * Branded, so nothing outside this file can write `current` — "nothing can mark a stale output
- * fresh" (`F8-13`). Kept on one line: the brand registry reads this declaration shape.
+ * fresh". Kept on one line: the brand registry reads this declaration shape.
  */
 export type Freshness = FreshnessState & { readonly [FRESHNESS]: 'freshness' };
 
@@ -90,8 +90,8 @@ const RECOMPUTING: Freshness = minted({ kind: 'recomputing' });
 
 /**
  * Whether the output `pins` describes is current. A recompute in flight outranks the comparison
- * for its whole window (`F8-17`); an output that pinned nothing, or a pinned input with nothing
- * to compare it to, was never established as current (`F8-13`, `F8-14`).
+ * for its whole window; an output that pinned nothing, or a pinned input with nothing
+ * to compare it to, was never established as current.
  */
 export function freshnessOf(pins: InputPins, now: CurrentInputs): Freshness {
   if (now.recomputeInFlight) return RECOMPUTING;
@@ -110,7 +110,7 @@ export function freshnessOf(pins: InputPins, now: CurrentInputs): Freshness {
   return minted(moved.length === 0 ? { kind: 'current' } : { kind: 'stale', moved, movedPackKeys });
 }
 
-/** Why the document may not be sent, shared or issued — `null` only when it is current (`F8-17`). */
+/** Why the document may not be sent, shared or issued — `null` only when it is current. */
 export function issueBlockedBy(freshness: Freshness): Exclude<Freshness['kind'], 'current'> | null {
   return freshness.kind === 'current' ? null : freshness.kind;
 }

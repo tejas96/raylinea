@@ -1,6 +1,6 @@
 import type { ObjectKind, PanelFaultWhy, RoofName, StoodThing } from '@raylinea/domain';
 
-/** The question over the panels that no longer fit, as the screen draws it (`T-M05-004`, S28, G12). */
+/** The question over the panels that no longer fit, as the screen draws it. */
 export interface PanelCutView {
   readonly count: number;
   readonly why: PanelFaultWhy;

@@ -11,8 +11,8 @@ export const billingNotice = pgEnum('billing_notice', BILLING_NOTICES);
 const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
 
 /**
- * One fired notice of a subscription's dunning ladder or trial (`M12-39`, `M12-42`): the record its
- * notifications name as their subject, and what a payment clears (`M12-09`). One row per notice per
+ * One fired notice of a subscription's dunning ladder or trial: the record its
+ * notifications name as their subject, and what a payment clears. One row per notice per
  * moment it fell due: `(tenant, subscription, notice, due_at)` is the key, so a retried or overlapping
  * sweep tells a notice once.
  *
@@ -36,8 +36,8 @@ export const dunningEvent = pgTable(
     dueAt: instant('due_at').notNull(),
     firedAt: instant('fired_at').notNull(),
     /**
-     * Always `false`: no company keeps a launch price (`BM-42`). Kept, with
-     * its default, only while an api of the release before still writes it (`D396` drops it).
+     * Always `false`: no company keeps a launch price. Kept, with
+     * its default, only while an api of the release before still writes it; then drop the column.
      */
     forfeitureDisclosed: boolean('forfeiture_disclosed').notNull().default(false),
     /** When the sweep looks at this ladder again; `null` once the next notice took it over, or it ended. */

@@ -1,5 +1,5 @@
 /**
- * The ways a request ends with no answer from Raylinea's API that the client can read (`F8-36`).
+ * The ways a request ends with no answer from Raylinea's API that the client can read.
  * The server's own refusals are not here: they carry the server's code and the server's words.
  *
  * None of these knows whether the server applied a write. A connection can drop after the server

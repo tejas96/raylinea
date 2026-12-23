@@ -41,8 +41,8 @@ export interface ProjectRowAct {
 }
 
 /**
- * One project in a list (`SCR-M08-01`): its kind tile when it asks something, the customer, a line
- * of what it is, the state it carries, its days figure — the honest number, never a % (`M08-12`) —
+ * One project in a list: its kind tile when it asks something, the customer, a line
+ * of what it is, the state it carries, its days figure — the honest number, never a % —
  * and at its end its manager, its one act, or a chevron when it only opens.
  */
 export interface ProjectRowProps {

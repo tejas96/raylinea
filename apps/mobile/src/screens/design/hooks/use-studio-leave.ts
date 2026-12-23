@@ -8,7 +8,7 @@ import {
 import { useRef, useState } from 'react';
 
 /**
- * The studio's way out on the phone while its page holds unsent work (`T-M05-002`, A5): the
+ * The studio's way out on the phone while its page holds unsent work: the
  * iPhone's swipe-back is held and handed to the page, whose leave ask — the web's own — says
  * `leave` only on the person's choice. Then the held way out goes on; the studio's own way back
  * (`back`) leaves once the page has asked. A way out taken from a page over the studio (Site

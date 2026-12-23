@@ -4,9 +4,9 @@ import type { Meter, STANDING_METER } from './meters';
 import type { TierLimit } from './tiers';
 
 /**
- * What the usage ledger meters (`M12-32`, `M12-33`, `M12-37`): every billed meter but the storage
+ * What the usage ledger meters: every billed meter but the storage
  * gauge, then the cost lines the platform pays for and never bills. Storage is left out because a
- * gauge is a nightly READING, never a sum of events (`BM-20`); it has its own snapshot table.
+ * gauge is a nightly READING, never a sum of events; it has its own snapshot table.
  *
  * The cost lines are spread from their tuples; the billed list is spelled out because the ledger's
  * enum needs a literal tuple, and `EveryBilledMeterListed` makes a meter added to `METERS` and left
@@ -33,7 +33,8 @@ export const LEDGER_METERS = [...BILLED_LEDGER_METERS, ...COST_LINES] as const;
 /**
  * A meter the product no longer has, still a value of the stored `usage_meter` enum: the api of the
  * release before names it in its rollup query, and Postgres refuses a query with a value the enum
- * lacks. Nothing writes it. Dropped from the enum once this release is the one before (`D398`).
+ * lacks. Nothing writes it today. It stays in the enum: the owner brought the meter back, and the
+ * change that builds it takes it off this list.
  */
 export const RETIRED_LEDGER_METERS = ['ai_roof_detections'] as const;
 export type LedgerMeter = BilledLedgerMeter | CostLine;
@@ -54,7 +55,7 @@ export const METER_UNITS = {
   speech: 'second',
 } as const satisfies Record<LedgerMeter, string>;
 
-/** Whether a meter can ever bill: only `METERS` do. A cost line is never on a bill (`M12-37`). */
+/** Whether a meter can ever bill: only `METERS` do. A cost line is never on a bill. */
 export function isBilledMeter(meter: LedgerMeter): meter is BilledLedgerMeter {
   return (BILLED_LEDGER_METERS as readonly LedgerMeter[]).includes(meter);
 }
@@ -62,7 +63,7 @@ export function isBilledMeter(meter: LedgerMeter): meter is BilledLedgerMeter {
 /**
  * The month a ledger row is deduplicated within: `YYYY-MM` of the UTC instant it happened. Only
  * the ledger's writer calls it, from the row's own `occurredAt`, so a retried event always lands on
- * the same key and stays a no-op (`M12-32`). The instant is an ISO string in UTC (`Z`), as the
+ * the same key and stays a no-op. The instant is an ISO string in UTC (`Z`), as the
  * contracts carry every instant.
  */
 export function usagePeriodKey(occurredAtUtc: string): string {
@@ -76,7 +77,7 @@ export function usagePeriodKey(occurredAtUtc: string): string {
 export const BYTES_PER_GB = 1_000_000_000;
 
 /**
- * The storage gate (`M12-23`, `BM-20`): a new upload is refused only when the latest nightly gauge
+ * The storage gate: a new upload is refused only when the latest nightly gauge
  * is MORE than a tenth above the ceiling. The tenth is the room for a day's uploads between two
  * snapshots, so the declared file's own size is never added. A limit with no number — `unlimited`,
  * or a negotiated `custom` one — refuses nothing. Integer arithmetic: gauge × 10 > limit × 11 GB.

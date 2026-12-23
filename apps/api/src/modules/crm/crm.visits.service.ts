@@ -31,7 +31,7 @@ function slotOf(body: RescheduleVisit): VisitSlot {
 }
 
 /**
- * Booking the site visit (`M02-46`…`M02-48`, T-M02-014): date, time, surveyor and the confirmed
+ * Booking the site visit: date, time, surveyor and the confirmed
  * address, the lead moved to `survey`, and a no-show rescheduled into one successor. The visit's
  * confirmation and its one reminder are composed as text (`crm.messages.service.ts`).
  */

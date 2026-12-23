@@ -50,7 +50,7 @@ function pickAll({ screen }: Mounted) {
 
 const refused = (status: number, code: string) => ({ status, body: refusal(code) });
 
-describe('the merge waits for an explicit pick on every differing field (M02-60)', () => {
+describe('the merge waits for an explicit pick on every differing field', () => {
   it.each([
     [[], ['name', 'city', 'primary_contact'], false],
     [['name'], ['city', 'primary_contact'], false],
@@ -112,7 +112,7 @@ describe('the merge waits for an explicit pick on every differing field (M02-60)
   });
 });
 
-describe('a pair that cannot merge here is unavailable, with its reason (M02-63)', () => {
+describe('a pair that cannot merge here is unavailable, with its reason', () => {
   it.each([
     [
       'outside the list',

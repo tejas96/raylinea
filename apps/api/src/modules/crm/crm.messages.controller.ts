@@ -9,7 +9,7 @@ import { CrmMessagesService } from './crm.messages.service';
 import { readerOf } from './internal/reader';
 
 /**
- * Compose message (`SCR-M02-04`): the add-and-edit grant's. Composing writes a timeline entry, so
+ * Compose message: the add-and-edit grant's. Composing writes a timeline entry, so
  * it is a record edit in the billing matrix.
  */
 @Controller()

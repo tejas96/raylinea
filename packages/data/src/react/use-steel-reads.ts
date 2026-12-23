@@ -182,7 +182,7 @@ async function nearMadeOf(readers: SiteReaders, ask: SteelAsk) {
 }
 
 /**
- * The steels asked, made in the worker one after the other (`T-M05-005`): the first first — the
+ * The steels asked, made in the worker one after the other: the first first — the
  * picked frame, or the design's own steel — so its numbers stand while the others still come. The
  * lane passes by an ask that waits behind a newer one of its kind, so each goes once the one before
  * it is in; a newer list drops what is still coming of the older. `null` asks nothing.

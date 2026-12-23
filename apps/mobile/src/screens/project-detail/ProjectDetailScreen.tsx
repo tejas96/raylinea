@@ -9,7 +9,7 @@ import { ProjectStepsPage } from './components/ProjectStepsPage';
 type Props = StaticScreenProps<{ projectId: string; ask?: 'earlyProof' }>;
 
 /**
- * One project on the phone (`SCR-M08-02`, the 375 frames): the project manager on site or between
+ * One project on the phone (the 375 frames): the project manager on site or between
  * calls, one hand, often outdoors on a slow network — they came to move the job on, upload a
  * paper or record a wait, each in a tap or two. Everything read and sent is `useProjectScreen`'s,
  * the web's too; the phone's own parts are the pickers, the dialler and the ways back.
@@ -24,12 +24,12 @@ export function ProjectDetailScreen({ route }: Props) {
   );
 }
 
-/** A project's whole checklist (`SCR-M08-03`) at `projects/<id>/documents`, beside its other files. */
+/** A project's whole checklist at `projects/<id>/documents`, beside its other files. */
 export function ProjectDocumentsScreen({ route }: Props) {
   return <ProjectPage projectId={route.params.projectId} documents="all" ask={null} />;
 }
 
-/** A project's install steps (`SCR-M08-04`) at `projects/<id>/steps`, with the crew and how to get in. */
+/** A project's install steps at `projects/<id>/steps`, with the crew and how to get in. */
 export function ProjectStepsScreen({ route }: Props) {
   return <ProjectStepsPage projectId={route.params.projectId} />;
 }

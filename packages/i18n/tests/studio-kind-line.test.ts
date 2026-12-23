@@ -33,7 +33,7 @@ const lineOf = (roofBecame: RoofBecame, joined: KindLine['joined'] = null): Kind
   chips: [{ choice: roofBecame.is, lit: true }],
 });
 
-describe('kindLineWords — the line after a roof closes asks its kind in one line (T-M05-002)', () => {
+describe('kindLineWords — the line after a roof closes asks its kind in one line', () => {
   it.each([
     ['a storey above', became({ is: 'upper_floor', aboveM: 3 }), 'Upper floor? A storey above'],
     [

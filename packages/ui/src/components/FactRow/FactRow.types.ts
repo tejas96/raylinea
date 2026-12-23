@@ -51,7 +51,7 @@ export interface FactRowProps {
    *  one, every row in that group reserves the column, so the words keep one left edge. */
   mark?: ReactNode;
   /** Under the value, in the value's own column, in `pair`; inline at the end of the line in
-   *  `lead`. Never a ready node: a caller's element could print a fifth tier (`F8-03`). */
+   *  `lead`. Never a ready node: a caller's element could print a fifth tier. */
   provenance?: ProvenanceProps | ProvenanceTierSpec;
   /** A named absence in the value's place. Takes the place of `provenance`: passing both drops
    *  the tier and warns. */

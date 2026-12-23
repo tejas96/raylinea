@@ -6,7 +6,7 @@ import { Button, IconButton, landFocusOn, ShellGlyph, useFormat } from '@rayline
 import { type ReactNode, useRef } from 'react';
 
 /**
- * The picked thing's one small bar (`T-M05-003`, frame 10): its name and size, then Size, Settings, Turn 90°,
+ * The picked thing's one small bar (frame 10): its name and size, then Size, Settings, Turn 90°,
  * Copy, Rows, Mirror, Best spot, Lock and Delete — every act shows, nothing is in a menu, each its icon
  * alone, a full 44 px target. Inside LiDAR, Rows, Mirror and Best spot wait for its ×: their pill
  * is the foot's, and LiDAR holds the foot (owner 2026-12-11). It stands beside the thing (owner 2026-12-05: its controls open next

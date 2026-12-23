@@ -167,7 +167,7 @@ const styles = StyleSheet.create({
   },
   bars: { gap: theme.spacing['sp-2'] },
   cardBar: { height: 62 },
-  /* The tile's look is `glassTileSurface` (`F7-49`), spread first in the frame. */
+  /* The tile's look is `glassTileSurface`, spread first in the frame. */
   message: {
     borderRadius: theme.radius['r-card-functional'],
   },

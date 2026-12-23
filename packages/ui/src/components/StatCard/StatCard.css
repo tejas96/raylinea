@@ -2,10 +2,10 @@
    The tier's adjacency is fixed here and nowhere else: directly under the value, above the delta
    and above `children`.
 
-   Direction is the arrow; sentiment is the tint AND the word after it (F7-12). `neutral` is the
+   Direction is the arrow; sentiment is the tint AND the word after it. `neutral` is the
    default tint and makes no claim at all.
 
-   A stat card is a tile (F7-49): its fill, no shadow and its ground are drawn by the tiles' list
+   A stat card is a tile: its fill, no shadow and its ground are drawn by the tiles' list
    (primitives/Ground/Ground.css), so a control inside it turns white. */
 
 .hg-stat-card {

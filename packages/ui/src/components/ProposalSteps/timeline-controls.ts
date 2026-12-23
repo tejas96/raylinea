@@ -2,7 +2,7 @@ import type { TimelineStepView } from './ProposalSteps.types';
 import type { StepControl } from './step-controls';
 
 /**
- * Step 6 (`M06-12`, `T-M06-008`): each phase a row — pressed, it opens the one sheet for its name,
+ * Step 6: each phase a row — pressed, it opens the one sheet for its name,
  * sentence and duration — with move up, move down and remove at the touch floor, and no drag.
  */
 export function timelineControls(view: TimelineStepView): StepControl[] {

@@ -21,7 +21,7 @@ import { scaleTierOf } from '../../src/studio/roof-trust';
 
 import { LAID, planOf, withPlan } from './laid-plan';
 
-/** A picture of the company's own laid, turned, sized and drawn on (`T-M05-002d`). */
+/** A picture of the company's own laid, turned, sized and drawn on. */
 
 describe('turns', () => {
   it.each([

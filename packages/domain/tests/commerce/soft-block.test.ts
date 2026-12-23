@@ -10,7 +10,7 @@ import {
 /** The three phases in which a tenant has stopped paying and the block has fully landed. */
 const BLOCKED_PHASES = ['halted', 'expired', 'cancelled_post_period'] as const;
 
-describe('the soft-block law — what no phase may ever take away (BM-32, BM-36)', () => {
+describe('the soft-block law — what no phase may ever take away', () => {
   it.each([
     { capability: 'read_and_search', why: 'read everything, search and dashboards included' },
     { capability: 'export', why: 'a tenant can always leave with their data' },
@@ -18,7 +18,7 @@ describe('the soft-block law — what no phase may ever take away (BM-32, BM-36)
     { capability: 'billing_screens', why: 'reactivation is always one payment away' },
     {
       capability: 'pending_field_photo_upload',
-      why: 'BM-36 — already on the device, not a new mutation',
+      why: 'already on the device, not a new mutation',
     },
   ] as const)('$capability is available in every phase — $why', ({ capability }) => {
     expect(isAlwaysOn(capability)).toBe(true);
@@ -27,7 +27,7 @@ describe('the soft-block law — what no phase may ever take away (BM-32, BM-36)
     }
   });
 
-  it('leaves exactly five capabilities no phase can pause — four of BM-32 and BM-36’s one', () => {
+  it('leaves exactly five capabilities no phase can pause', () => {
     expect(BILLING_CAPABILITIES.filter(isAlwaysOn)).toEqual([
       'read_and_search',
       'export',
@@ -45,7 +45,7 @@ describe('the soft-block law — what no phase may ever take away (BM-32, BM-36)
   });
 });
 
-describe('the grace window — core selling runs it out, metered features do not (BM-35)', () => {
+describe('the grace window — core selling runs it out, metered features do not', () => {
   it.each([
     'create_edit_records',
     'studio_design_edit',
@@ -74,7 +74,7 @@ describe('the grace window — core selling runs it out, metered features do not
     expect(standingsIn('cancelled_post_period')).toEqual(standingsIn('halted'));
   });
 
-  it('treats trialing exactly as active — a trial is not a smaller product (BM-28)', () => {
+  it('treats trialing exactly as active — a trial is not a smaller product', () => {
     for (const capability of BILLING_CAPABILITIES) {
       expect(capabilityStanding(capability, 'trialing')).toBe(
         capabilityStanding(capability, 'active'),
@@ -83,7 +83,7 @@ describe('the grace window — core selling runs it out, metered features do not
   });
 });
 
-describe('the metered cells are the only ones bounded by an allowance (BM-35)', () => {
+describe('the metered cells are the only ones bounded by an allowance', () => {
   it('marks voice alone within_allowance', () => {
     const bounded = BILLING_CAPABILITIES.filter((capability) =>
       BILLING_PHASES.some((phase) => capabilityStanding(capability, phase) === 'within_allowance'),

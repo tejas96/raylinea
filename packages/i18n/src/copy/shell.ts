@@ -13,14 +13,14 @@ import { homeTitle } from './homes';
 import { SIGN_IN } from './sign-in';
 
 /**
- * Every word the shell shows (`SCR-SHELL-01`), authored once for both platforms (Law 11)
- * in three languages (`F3-07`). The export's frames are the source; where they name a person
+ * Every word the shell shows, authored once for both platforms (Law 11)
+ * in three languages. The export's frames are the source; where they name a person
  * the shell cannot read yet (the manager) or a control with nothing behind it ("Contact your
- * admin"), `T-SHELL-001` records the change. Values in braces are the screen's to fill.
+ * admin"), the words differ. Values in braces are the screen's to fill.
  */
 export const SHELL = {
   search: /*i18n*/ { id: 'Search' },
-  /** The web header's search box (`SCR-SHELL-02`'s words): what a search finds, never invoices (`F6-20`). */
+  /** The web header's search box: what a search finds, never invoices. */
   searchPlaceholder: /*i18n*/ { id: 'Name, phone or city' },
   /** The web rail's landmark name; a screen reader adds "navigation" itself. */
   mainNavigation: /*i18n*/ { id: 'Main' },
@@ -99,13 +99,13 @@ const DESTINATION_LABEL: Record<StandingDestination, { id: string }> = {
   more: /*i18n*/ { id: 'More' },
 };
 
-/** The update-required screen's one button, named for the store this phone updates from (`F4-36`). */
+/** The update-required screen's one button, named for the store this phone updates from. */
 const UPDATE_ON_STORE: Record<StorePlatform, { id: string }> = {
   ios: /*i18n*/ { id: 'Update on the App Store' },
   android: /*i18n*/ { id: 'Update on Google Play' },
 };
 
-/** The add action's name: the verb it performs (`F7-22`). */
+/** The add action's name: the verb it performs. */
 const VERB_LABEL: Record<CentreVerb, { id: string }> = {
   add_lead: /*i18n*/ { id: 'Add lead' },
   proposals: /*i18n*/ { id: 'Proposals' },
@@ -156,7 +156,7 @@ export function verbLabel(translate: Translator['t'], verb: CentreVerb): Transla
 }
 
 /**
- * The run's own words (`M01-16`): the counter, and the forward button, which closes the run on the
+ * The run's own words: the counter, and the forward button, which closes the run on the
  * last mark — so "Next" never offers a mark that is not there. The dismiss is always "Got it".
  */
 export function firstRunMarkLabels(
@@ -172,7 +172,7 @@ export function firstRunMarkLabels(
 }
 
 /**
- * A mark's words name its own control (`SCR-SHELL-01` Frame 7): the switcher's names the home in
+ * A mark's words name its own control: the switcher's names the home in
  * force, the add action's what it does. They are true on both platforms — the desktop's verb
  * button sits on the home only, so no mark says "every screen", and none says "tap". The action's
  * mark is listed only with a verb (`firstRunMarksFor`), so a null verb has no words.
@@ -218,7 +218,7 @@ export function accountMenuWords(translate: Translator['t'], name: string) {
 }
 
 /**
- * The home head's words (`M13-10`): the title in force, which is the switcher, and each held
+ * The home head's words: the title in force, which is the switcher, and each held
  * preset's home with its preset beside it — two presets share "My Day" — the one in force ticked.
  */
 export function homeHeadWords(
@@ -242,7 +242,7 @@ export function homeHeadWords(
 }
 
 /**
- * The home's blocks and their words (`M13-10`, `M01-17`): one for the home's own work and one per
+ * The home's blocks and their words: one for the home's own work and one per
  * composed preset, each overlined with its preset; the teaching and failing words are every block's.
  */
 export function homeBlocksWords(translate: Translator['t'], home: ComposedHome) {
@@ -273,7 +273,7 @@ export function todayLine(translate: Translator['t'], date: string): TranslatedT
 
 /**
  * The line under the home's title: which preset's home this is, and what else the person holds
- * or which preset ranks highest (`M13-10`). The other presets are listed with commas, never an
+ * or which preset ranks highest. The other presets are listed with commas, never an
  * "and": Hermes ships no list formatter, and a comma reads the same in all three languages.
  */
 export function presetLine(

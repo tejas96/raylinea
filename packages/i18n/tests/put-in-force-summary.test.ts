@@ -22,7 +22,7 @@ const preview = (paid: string, surplus: string | null) =>
     plan: [],
   }) as Parameters<ReturnType<typeof putInForceWords>['summary']>[0];
 
-describe('Put in force prints its summary column in one form, never rounded (M08-50)', () => {
+describe('Put in force prints its summary column in one form, never rounded', () => {
   it.each<[string, string, string | null, readonly string[]]>([
     [
       'a paisa in one figure keeps it in every figure',
@@ -43,7 +43,7 @@ describe('Put in force prints its summary column in one form, never rounded (M08
   });
 });
 
-describe('a version change prints its old and new amount in one form (M06-42)', () => {
+describe('a version change prints its old and new amount in one form', () => {
   it.each<[string, string, string, readonly [string, string]]>([
     [
       'a paisa on the new side keeps it on the old',

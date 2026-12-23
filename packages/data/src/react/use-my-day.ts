@@ -79,7 +79,7 @@ function bandItems(day: MyDay, band: MyDayBand): readonly MyDayItem[] {
 }
 
 /**
- * My Day (`SCR-M07-01`, `M07-01`…`M07-06`): the one task to do now in the hero, then overdue,
+ * My Day: the one task to do now in the hero, then overdue,
  * today and this week, each its first few until *Show more*. Ticking, moving and answering a call
  * land at once and refresh every CRM read; a home without My Day reads nothing.
  */

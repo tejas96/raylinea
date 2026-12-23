@@ -3,7 +3,7 @@ import { canonicalJson, type PackPayload, payloadOf } from './payload';
 import { packVersion, revisionOf } from './version';
 
 /**
- * A pack as a row holds it (`F1-11`): the market, the published ordinal, the instant, and ONE
+ * A pack as a row holds it: the market, the published ordinal, the instant, and ONE
  * payload. `market` is a plain string here because it is what the row carries; the brand and
  * the version are re-minted through their constructors when the envelope becomes a pack again,
  * which is the only place `as <Brand>` may happen (`CLAUDE.md` §8).
@@ -28,8 +28,8 @@ export function envelopeOf(pack: MarketPack, publishedAt: string): PackEnvelope 
 
 /**
  * What publishing `candidate` over its market's current envelope writes: revision 1 when the
- * market has none, the next revision when the payload differs, and nothing when it does not
- * (`F1-11`). The revision is assigned here, never read off the literal: a literal's own version
+ * market has none, the next revision when the payload differs, and nothing when it does not.
+ * The revision is assigned here, never read off the literal: a literal's own version
  * says where it was authored, the store says what was published.
  */
 export function nextEnvelope(

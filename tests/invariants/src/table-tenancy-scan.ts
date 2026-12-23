@@ -21,38 +21,38 @@ import postgres from 'postgres';
 const GLOBAL_TABLES: Record<string, string> = {
   tenant:
     'the tenant registry itself — ARMED: RLS restricts it to the caller’s own row; a new tenant ' +
-    'is written on the admin path only, because signup crosses tenancy (T-M01-025)',
+    'is written on the admin path only, because signup crosses tenancy',
   user_account:
     'the global platform account, keyed by phone — ARMED: RLS shows a row only to a tenant ' +
-    'that holds a membership on it; every write runs on the admin path (T-M01-025)',
+    'that holds a membership on it; every write runs on the admin path',
   auth_identity:
-    'a provider login linked to an account (M01-02) — unreachable, the admin path alone reads and ' +
-    'writes it before any session exists (T-M01-032)',
+    'a provider login linked to an account — unreachable, the admin path alone reads and ' +
+    'writes it before any session exists',
   otp_challenge:
     'a sign-in code keyed to a phone before any account exists — unreachable, the admin path ' +
-    'alone reads and writes it (T-M01-025)',
+    'alone reads and writes it',
   session:
     'a device session, the refresh grant — unreachable, the admin path alone; the token every ' +
-    'call carries is verified, never looked up (T-M01-025)',
+    'call carries is verified, never looked up',
   push_device:
     'the handsets a person is pushed on \u2014 unreachable, the admin path alone. A phone belongs to a ' +
     'PERSON, not a company: tenant-scoping it would give someone in two companies two rows for ' +
-    'one handset and two pushes for one notification (T-FPLAT-067)',
+    'one handset and two pushes for one notification',
   plan_price:
-    'one tier on one cycle as the gateway sells it (M12-12) — unreachable: no company owns a ' +
+    'one tier on one cycle as the gateway sells it — unreachable: no company owns a ' +
     'price; the publish command writes it and the checkout and charge paths read it, all on the ' +
-    'admin path (T-M12-007)',
+    'admin path',
   billing_gateway_event:
     'the transport dedupe of the gateway\u2019s signed messages — unreachable: a message names no ' +
-    'company until it is read, so the webhook writes it on the admin path (T-M12-007)',
+    'company until it is read, so the webhook writes it on the admin path',
   invoice_sequence:
-    'the last number of each market\u2019s invoice series in each fiscal year (M12-44) — ' +
+    'the last number of each market\u2019s invoice series in each fiscal year — ' +
     'unreachable: the series is the platform\u2019s across every company, taken in the charge ' +
-    'transaction on the admin path (T-M12-012a)',
+    'transaction on the admin path',
   credit_note_sequence:
-    'the last number of each market\u2019s credit-note series in each fiscal year (M12-47) — ' +
+    'the last number of each market\u2019s credit-note series in each fiscal year — ' +
     'unreachable: the series is the platform\u2019s across every company, taken in the refund ' +
-    'transaction on the admin path (T-M12-002)',
+    'transaction on the admin path',
   schema_migrations: 'the migration ledger; server-internal, sha256-locked by the runner',
 };
 
@@ -60,45 +60,45 @@ const GLOBAL_TABLES: Record<string, string> = {
  * Readable global reference data: no tenant_id, no RLS, SELECT held by every RLS-subject role
  * and NO write privilege — INSERT, UPDATE, DELETE and TRUNCATE all absent. Every tenant reads
  * its market's pack and none writes it; the publish command on the admin path is the only
- * writer (`F1-12`). Same rule as GLOBAL_TABLES: a reason, or the entry is a hole.
+ * writer. Same rule as GLOBAL_TABLES: a reason, or the entry is a hole.
  */
 const GLOBAL_READABLE_TABLES: Record<string, string> = {
   market_pack:
     'the market registry: the versioned unit of a market’s configuration and the source of a ' +
-    'tenant’s market (F1-01); every tenant reads it, the publish command alone writes it',
+    'tenant’s market; every tenant reads it, the publish command alone writes it',
   market_pack_version:
-    'one published, dated pack revision as ONE jsonb payload (F1-11); pinned by every priced ' +
+    'one published, dated pack revision as ONE jsonb payload; pinned by every priced ' +
     'output, superseded and never deleted, written only by the publish command',
   catalog_item:
-    'the platform master catalog (M01-33): every tenant reads its market’s slice and none ' +
-    'writes it — curation is internal platform operations on the admin path (M01-46), and a ' +
-    'platform item carries no price (T-M01-027)',
+    'the platform master catalog: every tenant reads its market’s slice and none ' +
+    'writes it — curation is internal platform operations on the admin path, and a ' +
+    'platform item carries no price',
   catalog_item_market_availability:
-    'one platform item’s availability in one market (M01-33), the join every market-scoped ' +
-    'list goes through; written only by the publish command (T-M01-027)',
+    'one platform item’s availability in one market, the join every market-scoped ' +
+    'list goes through; written only by the publish command',
   catalog_item_certification:
-    'one scheme-keyed certification held by one platform item (M01-34, F1-44): the row is the ' +
-    'claim, read by every picker and by M06’s gate, written only by the publish command (T-M01-027)',
+    'one scheme-keyed certification held by one platform item: the row is the ' +
+    'claim, read by every picker and by M06’s gate, written only by the publish command',
   energy_estimate:
-    'what the energy source of record answered for one point on the map (F8-08, T-M06-033): it ' +
+    'what the energy source of record answered for one point on the map: it ' +
     'belongs to no company and holds nothing of one; every company reads it, and only the ' +
     'server’s own fill writes it, on the admin path',
   energy_plane_yield:
-    'what the same source answered for one tilt and direction at one point (F8-08, T-M05-004): it ' +
+    'what the same source answered for one tilt and direction at one point: it ' +
     'belongs to no company and holds nothing of one; every company reads it, and only the ' +
     'server’s own fill writes it, on the admin path',
   site_weather:
     'what an outside weather source answered for a place on the map, the pin rounded to a tenth ' +
-    'of a degree (T-M05-005): it belongs to no company and holds nothing of one; every company ' +
+    'of a degree: it belongs to no company and holds nothing of one; every company ' +
     'reads it, and only the server’s own fill writes it, on the admin path',
   storm_point:
-    'one point of a cyclone’s track as IBTrACS gives it (T-M05-005): no company’s, read by every ' +
+    'one point of a cyclone’s track as IBTrACS gives it: no company’s, read by every ' +
     'company’s weather view, written only by the server’s own load, on the admin path',
   coastline:
-    'OpenStreetMap’s coast cut into cells (T-M05-005): no company’s, read by every company’s ' +
+    'OpenStreetMap’s coast cut into cells: no company’s, read by every company’s ' +
     'weather view, written only by the server’s own load, on the admin path',
   weather_table_load:
-    'when each weather table was last loaded (T-M05-005): no company’s, read by every company’s ' +
+    'when each weather table was last loaded: no company’s, read by every company’s ' +
     'weather view, written only by the server’s own load, on the admin path',
 };
 
@@ -112,38 +112,38 @@ const GLOBAL_READABLE_TABLES: Record<string, string> = {
 const GLOBAL_UNIQUES: Record<string, string> = {
   invitation_token_hash_key:
     'the hash of the secret in an invite link: the landing resolves a link before any tenant is ' +
-    'known, and the secret is 32 random bytes, so no two tenants can meet on it (T-M01-028)',
+    'known, and the secret is 32 random bytes, so no two tenants can meet on it',
   link_token_hash_key:
     'the hash of the secret in a customer link: the customer’s page resolves a link before any ' +
-    'tenant is known (F5-21), and the secret is 32 random bytes, so no two tenants can meet on it',
+    'tenant is known, and the secret is 32 random bytes, so no two tenants can meet on it',
   catalog_rate_entry_sequence_key:
-    'the rate ledger’s insertion order (M01-44), an identity column the database alone numbers: ' +
+    'the rate ledger’s insertion order, an identity column the database alone numbers: ' +
     'its uniqueness is what settles two entries on one date, and no tenant ever supplies a ' +
-    'value, so no two tenants can meet on one (T-M01-027)',
+    'value, so no two tenants can meet on one',
   subscription_payment_charge_ref_key:
-    'the gateway’s own charge reference, the one idempotency key of a collected charge (M12-09): ' +
+    'the gateway’s own charge reference, the one idempotency key of a collected charge: ' +
     'the gateway alone mints it, unique across our one platform account, and a webhook names the ' +
     'charge before any tenant is known — scoped per tenant, one charge could be recorded on two ' +
-    'companies (T-M12-006)',
+    'companies',
   billing_checkout_gateway_ref_key:
-    'the gateway\u2019s own subscription or payment-link id for a hosted checkout (M12-54): the ' +
-    'gateway alone mints it, and its message names it before any tenant is known (T-M12-007)',
+    'the gateway\u2019s own subscription or payment-link id for a hosted checkout: the ' +
+    'gateway alone mints it, and its message names it before any tenant is known',
   credit_note_number_key:
-    'the platform\u2019s credit-note number within a market (M12-47): one consecutive series ' +
+    'the platform\u2019s credit-note number within a market: one consecutive series ' +
     'across every company per fiscal year, as the tax scheme asks — scoped per tenant, two ' +
-    'companies could hold one number (T-M12-002)',
+    'companies could hold one number',
   subscription_invoice_number_key:
-    'the platform\u2019s invoice number within a market (M12-44): one consecutive series across ' +
+    'the platform\u2019s invoice number within a market: one consecutive series across ' +
     'every company per fiscal year, as the tax scheme asks — scoped per tenant, two companies ' +
-    'could hold one number (T-M12-012a)',
+    'could hold one number',
   subscription_gateway_ref_key:
     'the gateway\u2019s own subscription or payment-link id a converted subscription is collected ' +
-    'on (M12-09): the gateway alone mints it, and the reconcile and the webhook find the row by it ' +
-    'before any tenant is known (T-M12-007)',
+    'on: the gateway alone mints it, and the reconcile and the webhook find the row by it ' +
+    'before any tenant is known',
   subscription_invoice_gateway_ref_key:
-    'the gateway\u2019s own payment-link id a renewal invoice is collected on (M12-11): the gateway ' +
+    'the gateway\u2019s own payment-link id a renewal invoice is collected on: the gateway ' +
     'alone mints it, and the webhook and the reconcile find the invoice by it before any tenant is ' +
-    'known (T-M12-012c)',
+    'known',
 };
 
 function assert(cond: unknown, msg: string): asserts cond {

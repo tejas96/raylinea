@@ -4,7 +4,7 @@ import { settledBox } from '../support/layout';
 import { resolvedLength } from '../support/token';
 import { FactRowAsHeld, FactRowsAsHeld, type HeldRow } from './FactRow.story';
 
-/* `FactRow` / `FactRows` (`AC-9`): a pair while every value fits on one line in its own column,
+/* `FactRow` / `FactRows`: a pair while every value fits on one line in its own column,
    measured on the room's own box; one line that wraps (`lead`) once a value would not. The rows are
    DATA — a date, a state, a place — handed in as a screen hands them, in each reader's script. */
 

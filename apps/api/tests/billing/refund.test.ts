@@ -17,7 +17,7 @@ import { ConversionHarness, chargeRefOf, NOT_BILLING, type PaidOwner } from './c
 import { silentLogger } from './support';
 
 /**
- * The first cycle's refund over HTTP (`M12-47`): inside the window that runs through the seventh
+ * The first cycle's refund over HTTP: inside the window that runs through the seventh
  * calendar day on the company's clock, the first payment goes back to its source in full, the row
  * ends now and the invoice gets its credit note. A renewal cycle never refunds; it cancels to its
  * period end instead.
@@ -44,7 +44,7 @@ class SilentGateway extends DevelopmentBillingGateway {
 
 type RefundReply = { creditNoteNumber?: string; error?: { code: string } };
 
-describe.skipIf(skip)('the first paid cycle refunds inside its window (M12-47)', () => {
+describe.skipIf(skip)('the first paid cycle refunds inside its window', () => {
   let harness: ConversionHarness;
 
   beforeAll(async () => {

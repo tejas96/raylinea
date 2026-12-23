@@ -28,7 +28,7 @@ import {
 } from './steel-view-marks';
 
 /**
- * The walk's free height (`T-M05-005`, `P07`): a line from the floor up to the lowest steel, ticked at
+ * The walk's free height: a line from the floor up to the lowest steel, ticked at
  * both ends, and its figure. Wherever the eye walks or turns it stands at the nearest place of the
  * lowest steel in sight, far enough off to be seen whole; its figure is laid by the studio's placing
  * rule clear of the table's legs and the bars over the map.

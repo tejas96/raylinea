@@ -7,7 +7,7 @@ function minimum(text: string) {
   return parsed;
 }
 
-describe('isBelowMinimum — the server-declared minimum a phone must meet (F4-36)', () => {
+describe('isBelowMinimum — the server-declared minimum a phone must meet', () => {
   it.each([
     { sent: '1.9', floor: '1.10', below: true },
     { sent: '1.10', floor: '1.10', below: false },

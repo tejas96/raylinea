@@ -21,7 +21,7 @@ import {
 import { mounted, mountedRecords, origin, refusal, requestsTo, SALES } from './billing-origin';
 
 /**
- * Billing's page and its record lists through the real client (`SCR-M12-02`): who reads what, the
+ * Billing's page and its record lists through the real client: who reads what, the
  * one act each need takes, the two asks, every answer an act can meet, and a second press sent
  * nowhere.
  */

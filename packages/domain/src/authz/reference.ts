@@ -4,8 +4,8 @@ import type { RolePreset } from './roles';
 import { VISIBILITY_MATRIX } from './visibility';
 
 /**
- * The Roles reference (`SCR-M01-14`, `M01-21`) reads the whole matrix as one list: F2 §F2.5's tables
- * in F2's order, each table's visibility row inside it, every capability and visibility row once.
+ * The Roles reference reads the whole matrix as one list: the tables
+ * in a fixed order, each table's visibility row inside it, every capability and visibility row once.
  * The words are `packages/i18n`'s, one per row; a row missing here leaves a grant off the screen.
  */
 export const REFERENCE_ROWS = [
@@ -70,9 +70,8 @@ export const REFERENCE_ROWS = [
 export type ReferenceRow = (typeof REFERENCE_ROWS)[number];
 
 /**
- * The person's part of a scoped cell — what follows *·* after a row's words. A cell's PRD rule id
- * never reaches the screen (`D247`): the matrix keeps F2's cell verbatim, and only this vocabulary
- * drops the id.
+ * The person's part of a scoped cell — what follows *·* after a row's words. A phrase
+ * that is a note to the code never reaches the screen: this vocabulary drops it.
  */
 export const REFERENCE_SCOPES = [
   'all',
@@ -98,7 +97,7 @@ export const REFERENCE_SCOPES = [
 ] as const;
 export type ReferenceScope = (typeof REFERENCE_SCOPES)[number];
 
-/** A capability cell's phrase, read as a scope; `null` for a phrase that is only a PRD rule id. */
+/** A capability cell's phrase, read as a scope; `null` for a phrase that is only a note to the code. */
 const LIMIT_SCOPE: Readonly<Record<string, ReferenceScope | null>> = {
   All: 'all',
   all: 'all',
@@ -110,8 +109,8 @@ const LIMIT_SCOPE: Readonly<Record<string, ReferenceScope | null>> = {
   "Own projects' field workers": 'own_projects_field_workers',
   'view prices & margins': 'view_prices_margins',
   'team-scoped': 'team_scoped',
-  'coordinator, F2-07 attribution': 'coordinator',
-  'surface obeys F2-06': null,
+  'coordinator, with attribution': 'coordinator',
+  'no commercial figures': null,
 };
 
 /** A visibility cell's scope word and qualifier, read as a scope. */
@@ -171,7 +170,7 @@ function heldScope(row: ReferenceRow, preset: RolePreset): ReferenceScope | null
 }
 
 /**
- * A capability cell's phrase as a scope — `null` for a phrase that is only a PRD rule id. A phrase
+ * A capability cell's phrase as a scope — `null` for a phrase that is only a note to the code. A phrase
  * with no word here is a matrix change the screen cannot say yet, and stops the read.
  */
 export function limitScope(phrase: string): ReferenceScope | null {

@@ -15,7 +15,7 @@ import {
 
 /**
  * Assign Roles' save, end to end through the real client: every answer the origin can give a save
- * — what QA once drove by hand on three surfaces (`T-M01-013` AC-13 … AC-16, AC-25, AC-29, AC-30).
+ * — what QA once drove by hand on three surfaces.
  */
 describe('Assign Roles — every answer to a save, through the real client', () => {
   it('200: the sheet closes and the row reads the new set', async () => {
@@ -72,7 +72,7 @@ describe('Assign Roles — every answer to a save, through the real client', () 
     await waitFor(() => expect(origin.sessionReads).toBeGreaterThan(before));
   });
 
-  it('no answer, and it landed (F8-36): read back, the sheet closes as on a 200', async () => {
+  it('no answer, and it landed: read back, the sheet closes as on a 200', async () => {
     const view = await mounted();
     const vikram = origin.roster.find((m) => m.membershipId === VIKRAM.membershipId);
     origin.saves = ['drop'];
@@ -110,7 +110,7 @@ describe('Assign Roles — every answer to a save, through the real client', () 
     READ_RETRIES_MS + 5_000,
   );
 
-  it('a late answer lands only on the sheet it was sent from (AC-29)', async () => {
+  it('a late answer lands only on the sheet it was sent from', async () => {
     const view = await mounted();
     origin.saves = [{ status: 500, body: refusal('INTERNAL'), afterMs: 300 }];
     openAndTick(view, VIKRAM, FINANCE);

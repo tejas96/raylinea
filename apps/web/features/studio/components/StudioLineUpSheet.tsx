@@ -11,7 +11,7 @@ import { StudioLineUpFrame } from './StudioLineUpFrame';
 const PER_CENT = 100;
 const TENTHS = 10;
 /**
- * Line up the picture (`T-M05-002`, RFC "Line up the true-position picture in 2D", board v7 frames
+ * Line up the picture (RFC "Line up the true-position picture in 2D", board v7 frames
  * 4, 5, 8–10, 13): the studio's short sheet at the foot — the roof sheet's own, so nothing is new
  * to learn — with the photo's offset and the 10 cm cross, Compare, and Back to automatic, Match a
  * corner and Done. The lines never move; the photo moves under them. On a phone it spans the foot,

@@ -3,8 +3,8 @@
  * records on a repeat, and why that is fine.
  */
 export const noRepeatToProve: Readonly<Record<string, string>> = {
-  'PUT /catalog/items/:id': 'records every repeat — deferred D163',
-  'PUT /catalog/items/:id/override': 'records every repeat — deferred D163',
+  'PUT /catalog/items/:id': 'records every repeat, an unchanged send included',
+  'PUT /catalog/items/:id/override': 'records every repeat, an unchanged send included',
   'PUT /catalog/imports/:id/mapping': 'an import’s working state; records no entry',
   'PUT /catalog/imports/:id/rows/:rowNumber': 'an import’s working state; records no entry',
   'PUT /lead-imports/:id/mapping':

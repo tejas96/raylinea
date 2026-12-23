@@ -25,14 +25,14 @@ export interface LockedSubscription extends ChargeStanding {
   readonly planPriceId: string | null;
   /** How its plan is collected; `null` on a trial that has not paid. */
   readonly collection: CollectionKind | null;
-  /** When its mandate was told to end at its cycle because the plan changed (`M12-57`). */
+  /** When its mandate was told to end at its cycle because the plan changed. */
   readonly mandateEndingAt: number | null;
   /** The mandate or payment link it is collected on: `null` until a charge converts it. */
   readonly gatewayRef: string | null;
 }
 
 /**
- * How a subscription's plan is collected (`M12-11`): its own `collection`, else — a row an older
+ * How a subscription's plan is collected: its own `collection`, else — a row an older
  * api converted while the release rolled, which never wrote it — the rail of the checkout it was
  * converted on. `null` on a trial that has not paid.
  */

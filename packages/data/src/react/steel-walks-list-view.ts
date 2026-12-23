@@ -13,7 +13,7 @@ import type {
 } from '@raylinea/domain';
 
 /**
- * What the walkways' list shows (`T-M05-005`, `K01`): each path offered, the free paths and a big
+ * What the walkways' list shows: each path offered, the free paths and a big
  * site's kinds as one line each, and the walkways the design has, each by what it is.
  */
 

@@ -11,7 +11,7 @@ import { keepsWinterGap, type WinterGap } from './panel-winter-gap';
 import { PANELS_UP_MAX, type PanelHold, type PanelKind, type PanelRow } from './panels';
 
 /**
- * One room filled with rows of one panel model (`T-M05-004`): the tables its hold and its layout
+ * One room filled with rows of one panel model: the tables its hold and its layout
  * allow, laid by the smart fill, and handed back as the rows a design saves.
  */
 

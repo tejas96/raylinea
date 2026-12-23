@@ -12,7 +12,7 @@ import { SAID_LINE, SAID_ROWS } from './studio-steel-said';
 type T = Translator['t'];
 
 /**
- * The checker's marks in the engineer's list (`T-M05-005`, `E25`, plan §7.5): each place by its row
+ * The checker's marks in the engineer's list (`E25`, plan §7.5): each place by its row
  * (and leg), what is there, and what the rule asks — "Row 6: 4.10 m between two legs", "past 3.00 m the
  * rule asks for a sag rod". It marks what to look at; it never says a frame holds.
  */

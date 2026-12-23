@@ -18,7 +18,7 @@ export interface I18nControls {
   locale: UiLanguage;
   meta: LanguageFacts;
   /**
-   * The device's own language where the set holds it (`F3-03`), else null — which a screen needs
+   * The device's own language where the set holds it, else null — which a screen needs
    * to say where a language nobody chose came from, and `locale` cannot tell it.
    */
   device: UiLanguage | null;
@@ -46,7 +46,7 @@ export interface RaylineaI18nProviderProps {
    */
   runtime: I18nRuntime;
   /**
-   * The language this mount FOLLOWS (`F3-02`): the signed-in person's own, from the session,
+   * The language this mount FOLLOWS: the signed-in person's own, from the session,
    * or null while nobody is signed in. When it CHANGES to a language other than the active
    * one the provider switches — so "the app follows the person" is written here once, never
    * as an effect in each app root (Law 11). A value equal to the active language is a no-op,
@@ -57,7 +57,7 @@ export interface RaylineaI18nProviderProps {
    */
   follow?: UiLanguage | null;
   /**
-   * The device's own language where the set holds it (`F3-03`), else null: what the mount rests in
+   * The device's own language where the set holds it, else null: what the mount rests in
    * until a language is chosen on the door — the resting language reads it once, at mount. Null
    * or omitted, the mount rests in the language its runtime started with.
    */
@@ -75,7 +75,7 @@ export interface RaylineaI18nProviderProps {
  * here: a screen never calls `i18n.activate` itself, because a screen cannot know whether
  * the catalog it is activating has been fetched. The children never remount on a switch —
  * the catalog swaps on the same instance and Lingui re-renders what reads it — which is what
- * keeps a half-typed form intact across the change (`F3-04`).
+ * keeps a half-typed form intact across the change.
  */
 export function RaylineaI18nProvider({
   runtime,
@@ -132,7 +132,7 @@ export function RaylineaI18nProvider({
         // Nor if the person chose another language while this one loaded: the runtime kept theirs.
         if (followed.current === follow && runtime.locale === target) announce(target, 'follow');
       })
-      // The runtime keeps the language it had; nothing here is the person's to see (`F3-05`).
+      // The runtime keeps the language it had; nothing here is the person's to see.
       .catch(() => undefined);
   }, [follow, runtime, announce]);
 

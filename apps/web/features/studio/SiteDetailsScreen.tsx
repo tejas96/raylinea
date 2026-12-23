@@ -60,7 +60,7 @@ function actsOf(screen: SiteDetailsView, onCancel: () => void): SiteDetailsActs 
 }
 
 /**
- * Site details on the web (`SCR-M05-01`): for a rep who starts a design and confirms the place
+ * Site details on the web: for a rep who starts a design and confirms the place
  * first — the address the lead already holds is there, the pin is moved to the right roof, and one
  * button starts the design. What is read, decided and saved is `useSiteDetailsScreen`'s, the
  * phone's too; the web's own parts are the width, the router and the leave ask.
@@ -70,7 +70,7 @@ export function SiteDetailsScreen({
   fromProposals = false,
 }: {
   designId: string;
-  /** *With 3D design* on the Proposals page made it: Cancel returns there (`T-M05-001b`). */
+  /** *With 3D design* on the Proposals page made it: Cancel returns there. */
   fromProposals?: boolean;
 }) {
   const { locale } = useI18n();

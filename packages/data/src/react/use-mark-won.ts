@@ -38,9 +38,9 @@ export type MarkWonFailure =
   | 'failed';
 
 /**
- * *Mark won* on a lead (`M07-62`): who can manage the project, read only while the sheet
+ * *Mark won* on a lead: who can manage the project, read only while the sheet
  * is open, and the send — one key per open sheet, so a retry after a dropped answer finds the
- * project the first send made (`F4-07`). The won lead and the board read again after it lands.
+ * project the first send made. The won lead and the board read again after it lands.
  */
 export function useMarkWon(leadId: string) {
   const repositories = useRepositories();
@@ -55,7 +55,7 @@ export function useMarkWon(leadId: string) {
   /** The draft the last send carried — the field a refusal names is that draft's. */
   const lastSent = useRef<MarkWonDraft>(NO_DRAFT);
   const managers = useProjectPeople(opened ? 'manager' : null);
-  /* What the lead's proposal gives the win (`M07-62`): read each time the sheet opens. */
+  /* What the lead's proposal gives the win: read each time the sheet opens. */
   const basis = useWonBasis(leadId, opened);
   const lockedValue =
     basis.kind === 'ready' && basis.value.basis === 'accepted_version'
@@ -76,11 +76,11 @@ export function useMarkWon(leadId: string) {
       onDone: async (made) => {
         held.current = null;
         setStarted(made);
-        // The lead and the leads list read won; the owner home counts the deal (`M13-01`).
+        // The lead and the leads list read won; the owner home counts the deal.
         await queryClient.invalidateQueries({ queryKey: queryKeys.crm.all(tenantId) });
         await queryClient.invalidateQueries({ queryKey: queryKeys.dashboards.owner(tenantId) });
         await queryClient.invalidateQueries({ queryKey: queryKeys.projects.all(tenantId) });
-        // The lead's proposal now reads won, and its open tasks are closed (`M06-55`).
+        // The lead's proposal now reads won, and its open tasks are closed.
         await queryClient.invalidateQueries({ queryKey: queryKeys.proposals.all(tenantId) });
       },
       // The customer answered again since the sheet read its value: read the value they accepted.
@@ -119,7 +119,7 @@ export function useMarkWon(leadId: string) {
     managers,
     /**
      * The proposal the win stands on: an accepted version fills the value, which is then shown and
-     * never typed; otherwise the typed value and the company's default terms stand (`M07-62`).
+     * never typed; otherwise the typed value and the company's default terms stand.
      */
     basis,
     sending: send.pending,
@@ -134,7 +134,7 @@ export function useMarkWon(leadId: string) {
 }
 export type MarkWon = ReturnType<typeof useMarkWon>;
 
-/** A refused field, said under the field it names (`F4-04`). */
+/** A refused field, said under the field it names. */
 function failureOf(error: unknown, draft: MarkWonDraft): MarkWonFailure | null {
   if (error === null) return null;
   if (error instanceof MarkWonRefusedError) {

@@ -1,7 +1,7 @@
 import { LINK_CEILINGS } from '@raylinea/domain';
 
 /**
- * Whether the question and call affordances are open (`F5-52`, `F5-78`): the link serves, and its
+ * Whether the question and call affordances are open: the link serves, and its
  * shared hourly ceiling of respond acts is not met.
  */
 export function asksOpen(visit: {

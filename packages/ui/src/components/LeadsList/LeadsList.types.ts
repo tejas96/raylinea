@@ -17,7 +17,7 @@ export interface LeadsListReadWords {
   failedTitle: TranslatedText;
   failedMessage: TranslatedText;
   retry: TranslatedText;
-  /** The first run: no lead this person may see yet, and nothing narrows the list (`M02-25`). */
+  /** The first run: no lead this person may see yet, and nothing narrows the list. */
   firstRun: {
     readonly title: TranslatedText;
     readonly body: TranslatedText;
@@ -44,7 +44,7 @@ export interface LeadsListReadWords {
 }
 
 /**
- * **The Leads list's read** (`SCR-M02-03`), both platforms: the calm wait, the failure with
+ * **The Leads list's read**, both platforms: the calm wait, the failure with
  * *Try again*, the first run that teaches how a lead arrives (*Add a lead*, *Import a file*), no
  * match with *Clear filters*, or the leads — a card each, or the screen's own table where it has
  * the room — and *Show more* with its own wait. What it draws is

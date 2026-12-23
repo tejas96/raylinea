@@ -18,7 +18,7 @@ import type { SteelPartsDrawn } from './steel-drawn';
 import type { EdgesShown, WeatherFlow } from './weather-view';
 
 /**
- * The weather on the customer's own roofs (`T-M05-005`): where the roofs with panels
+ * The weather on the customer's own roofs: where the roofs with panels
  * stand, the edge strip of the market's code on each, the drains and the way the water runs to them,
  * and the longest bar of the steel. All of it worked out on the device from the roofs' true size: none
  * of it is a weather fact.

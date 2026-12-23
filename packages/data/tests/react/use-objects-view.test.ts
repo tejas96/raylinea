@@ -6,7 +6,7 @@ import { down, withATank } from './objects-tank';
 import { stored } from './studio-document-origin';
 
 /**
- * The Objects step's view tools (`T-M05-003`; owner 2026-12-05, the POC's Hide, Dims and Dist):
+ * The Objects step's view tools (owner 2026-12-05, the POC's Hide, Dims and Dist):
  * they change what the screen shows and save nothing.
  */
 describe('the view tools', () => {

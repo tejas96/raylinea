@@ -34,7 +34,7 @@ const NUMBER = '+919822041234';
 const DAY_MS = 86_400_000;
 const retry = () => {};
 
-describe('the quick add draft (M02-01, M02-05)', () => {
+describe('the quick add draft', () => {
   it.each([
     ['residential', 'residential'],
     ['ci', 'commercial'],
@@ -45,7 +45,7 @@ describe('the quick add draft (M02-01, M02-05)', () => {
   });
 });
 
-describe('the number the live check asks about (M02-02, M02-07)', () => {
+describe('the number the live check asks about', () => {
   it.each([
     ['', null],
     ['+91982204', null],
@@ -67,7 +67,7 @@ describe('the number the live check asks about (M02-02, M02-07)', () => {
   });
 });
 
-describe('what a save sends (M02-03)', () => {
+describe('what a save sends', () => {
   it('a capture with only a phone sends the number alone, invents nothing', () => {
     const draft = { ...quickAddDraftFor(null), phoneE164: '+9109822041234', name: '  ' };
     expect(quickAddCaptureOf(IN_FORMATS, draft)).toEqual({ phoneE164: NUMBER });
@@ -95,7 +95,7 @@ describe('what a save sends (M02-03)', () => {
   });
 });
 
-describe('the line under the phone (M02-07)', () => {
+describe('the line under the phone', () => {
   const loading: Read<QuickAddMatch | null> = { kind: 'loading' };
   it.each<[string, string | null, string | null, Read<QuickAddMatch | null>, NumberCheck]>([
     ['a part of a number', null, null, loading, { kind: 'none' }],
@@ -115,7 +115,7 @@ describe('the line under the phone (M02-07)', () => {
   });
 });
 
-describe('the duplicate sheet over the capture (M02-08, M02-09, M02-12)', () => {
+describe('the duplicate sheet over the capture', () => {
   const now = Date.parse(PRIYA.lastContactAt ?? '') + 4 * DAY_MS;
 
   it('a record in scope shows who it is and opens; one outside shows only the three facts and asks', () => {

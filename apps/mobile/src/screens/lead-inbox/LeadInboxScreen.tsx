@@ -12,7 +12,7 @@ import { useOpenTab } from '../shell/use-open-tab';
 import { InboxToasts } from './components/InboxToasts';
 
 /**
- * The Lead Inbox on the phone (`SCR-M02-02`, the 375 frames): the owner's morning triage, often
+ * The Lead Inbox on the phone (the 375 frames): the owner's morning triage, often
  * outdoors and one-handed. The newest lead fills the deck with the team's faces under it — one tap
  * gives, one tap bins — and Up next waits below; the picker is a sheet. What is read, acted on,
  * selected and given is `useLeadInboxScreen`'s and what it draws `LeadInbox`'s, the web's too; the

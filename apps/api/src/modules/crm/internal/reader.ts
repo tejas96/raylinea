@@ -4,7 +4,7 @@ import { rolesOf, sessionOf, tenantIdOf } from '../../../common/auth/session-con
 
 /**
  * Who reads or acts on leads: the company, the person, and the leads their presets reach
- * (`leadScopeOf`, `F2-12`…`F2-14`). Built once per request from the session.
+ * (`leadScopeOf`). Built once per request from the session.
  */
 export interface LeadReader {
   readonly tenantId: string;

@@ -7,7 +7,7 @@ import { settingsRowPath } from './constants';
 import { useSettingsList } from './hooks/use-settings-list';
 
 /**
- * The page behind `More` (`SCR-SHELL-01`, *More: the settings list*). At the shell's desktop
+ * The page behind `More` (*More: the settings list*). At the shell's desktop
  * width a person whose list stands beside settings pages goes straight to its first page, beside
  * that list — the list page would only repeat it (owner ruling), as OneOhm's Settings opens its
  * first section. The move REPLACES `/more` in the history, so Back never lands here to be sent on

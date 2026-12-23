@@ -11,7 +11,7 @@ import type { SteelTables } from './steel-tables';
 const NO_END_CLAMP: readonly string[] = ['cable', 'in_roof'];
 
 /**
- * How long the end clamps' bolts are over panels `frameMm` tall, on the rows given (`T-M05-005`): the
+ * How long the end clamps' bolts are over panels `frameMm` tall, on the rows given: the
  * maker's own rule, so what the question about the frame's height says is what Parts then lists. Each
  * length once, the shortest first; none where no end clamp holds the rows. `leadOf`: a row joined to
  * another stands on that one's frame and hand (`steelTablesOf`), so its own hold no clamp.

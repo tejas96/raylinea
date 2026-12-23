@@ -9,7 +9,7 @@ import { stored } from './studio-document-origin';
 import { aDesign, designId, mountedOver, origin } from './studio-origin';
 
 /**
- * A roof's height in 3D and a length in the box, through the real client (`T-M05-002`, part b):
+ * A roof's height in 3D and a length in the box, through the real client:
  * each height kept is one save of the whole document, checked against the contract; a refused
  * height stays in the box with its reason and is not sent; Undo puts back a height in hand first.
  */

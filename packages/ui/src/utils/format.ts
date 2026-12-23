@@ -42,13 +42,13 @@ import {
  *
  * **It implements nothing.** Every rule — the market's grouping, the compact ladder, the date
  * style, the tenant's timezone, Latin digits — lives once in `@raylinea/domain`'s `format/`
- * slice (`F3-19`: one rendering implementation per capability, product-wide). This file only
+ * slice (one rendering implementation per capability, product-wide). This file only
  * BINDS a pack to those functions so a component can call `format.money(n)` without carrying
  * the pack through every prop.
  *
  * It used to hold the implementation itself, plus its own India pack. That was written before
- * the domain slice existed and was the second copy `F3-19` forbids; the pack values moved to
- * `domain/format/pack.ts` (`F1-21`) and the maths beside them.
+ * the domain slice existed and was the second copy the rule forbids; the pack values moved to
+ * `domain/format/pack.ts` and the maths beside them.
  */
 
 export type { FormatPack, Numberish, NumberOptions };
@@ -98,21 +98,21 @@ export interface MarketFormat {
   monthYear: (value: string | Date) => string;
   /** When an event happened, by the pack's clock and zone — `16:12`. */
   clockAt: (value: string) => string;
-  /** A short length held in metres, in the reader's system — `14 cm`, `5.5 in` (`F3-23`). */
+  /** A short length held in metres, in the reader's system — `14 cm`, `5.5 in`. */
   fineLength: (metres: number, system: MeasurementSystem) => string;
-  /** A length held in metres, in the reader's system, to `digits` places (one by default) — `10 m`, `20 ft` (`F3-23`). */
+  /** A length held in metres, in the reader's system, to `digits` places (one by default) — `10 m`, `20 ft`. */
   length: (metres: number, system: MeasurementSystem, digits?: number) => string;
-  /** A roof edge's length: traced `~7.8 m`, set `8.20 m`, or `26 ft 11 in` (`T-M05-002`). */
+  /** A roof edge's length: traced `~7.8 m`, set `8.20 m`, or `26 ft 11 in`. */
   roofLength: (metres: number, system: MeasurementSystem, traced: boolean) => string;
-  /** A roof's height: `3.0 m`, `9 ft 10 in` (`T-M05-002`). */
+  /** A roof's height: `3.0 m`, `9 ft 10 in`. */
   roofHeight: (metres: number, system: MeasurementSystem) => string;
-  /** A length of the steel: `2.05 m`, `6′ 9″` (`T-M05-005`). */
+  /** A length of the steel: `2.05 m`, `6′ 9″`. */
   steelLength: (metres: number, system: MeasurementSystem) => string;
   /** An area held in square metres, whole unless `digits` asks for more: `66 m²`, `706 sq ft`. */
   area: (squareMetres: number, system: MeasurementSystem, digits?: number) => string;
   /** A volume held in cubic metres, to `digits` places (whole by default): `1.25 m³`, `44.1 cu ft`. */
   volume: (cubicMetres: number, system: MeasurementSystem, digits?: number) => string;
-  /** A roof's slope: `30°`, or `3/12 · 14°` where feet are used (`T-M05-002`). */
+  /** A roof's slope: `30°`, or `3/12 · 14°` where feet are used. */
   roofSlope: (degrees: number, system: MeasurementSystem) => string;
   /** A day's name in the reader's words, on the pack's zone — `Monday`. */
   weekday: (value: string) => string;
@@ -133,7 +133,7 @@ export interface MarketFormat {
 
 /**
  * Binds a market pack and the reader's language to the domain implementations. A market overrides
- * by supplying a pack; the language names a date's month and weekday and nothing else (`F3-22`).
+ * by supplying a pack; the language names a date's month and weekday and nothing else.
  */
 export function createFormat(
   pack: FormatPack = IN_FORMATS,
@@ -174,5 +174,5 @@ export function createFormat(
   };
 }
 
-/** The shipped default — India, the one authored pack at launch (`F1-06`). */
+/** The shipped default — India, the one authored pack at launch. */
 export const IN_FORMAT: MarketFormat = createFormat(IN_FORMATS);

@@ -41,13 +41,13 @@ import { TeamTable } from './components/TeamTable';
 import './team.css';
 
 /**
- * The Team page behind `More` on the web (`SCR-M01-12`): every person and open or run-out invite,
+ * The Team page behind `More` on the web: every person and open or run-out invite,
  * found by name and narrowed by status. Below the table's width it draws the phone's member cards;
  * at it, the quiet table with the head count. Only a person whose presets open the Team row reaches
- * it (`F7-48`). What it draws is `useTeamScreen`'s, the phone's too, and every word
+ * it. What it draws is `useTeamScreen`'s, the phone's too, and every word
  * `teamListWords`' and `teamActWords`'; the web's own parts are the width, the router and focus.
- * *Invite teammate* opens Invite Teammate as an editor over the page (`SCR-M01-07`, `T-M01-007`);
- * an active person's row opens Assign Roles (`SCR-M01-13`).
+ * *Invite teammate* opens Invite Teammate as an editor over the page;
+ * an active person's row opens Assign Roles.
  */
 export function TeamScreen() {
   const { t, locale } = useI18n();
@@ -130,7 +130,7 @@ export function TeamScreen() {
       {invite.words.inviteTeammate}
     </Button>
   );
-  /* The teaching state's own act under its words (`SCR-M01-12` m-teaching). */
+  /* The teaching state's own act under its words. */
   const inviteFirstAct = (
     <Button
       variant="primary"

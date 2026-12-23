@@ -14,8 +14,8 @@ import { skipWithoutDatabase } from '../support/fixture';
 import { dashboardOf, lastMonth, thisMonth } from './support';
 
 /**
- * The company's monthly target (`M13-17`): the EPC Owner sets and clears this month's inline; the
- * same target again writes and records nothing (`F4-07`); a Sales Manager reads it and never moves
+ * The company's monthly target: the EPC Owner sets and clears this month's inline; the
+ * same target again writes and records nothing; a Sales Manager reads it and never moves
  * it; another month is refused; another company never sees it.
  */
 

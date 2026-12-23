@@ -35,7 +35,7 @@ export interface ProposalReaderScreen {
 }
 
 /**
- * The document reader (`SCR-M06-17`, `T-M06-015`): one version's frozen pages — the newest unless
+ * The document reader: one version's frozen pages — the newest unless
  * the address names another — drawn by the same parts the customer's link and the PDF use.
  */
 export function useProposalReaderScreen(

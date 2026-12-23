@@ -6,7 +6,7 @@ import type { BillingPhase } from './soft-block';
 import { CAP_HELD_STEPS, type CapHeldStep, type UsageStepName } from './usage-steps';
 
 /**
- * `M12-53` — from this many days before a trial ends, its countdown stops being a quiet chip and
+ * From this many days before a trial ends, its countdown stops being a quiet chip and
  * becomes the strip with its act. A separate fact from `TRIAL_NUDGE_LEAD_DAYS`, the first trial
  * notice, which happens to be the same day: either could move without the other.
  */
@@ -21,7 +21,7 @@ export type BillingStripGo = 'billing_home' | 'pay_link' | 'reactivate' | 'plans
 /** Who the strip speaks to: the Owner acts and sees amounts; a manager also hears the dunning. */
 export type BillingStripAudience = 'owner' | 'manager' | 'member';
 
-/** `M12-40` — the managers the dunning strip reaches beside the Owner. */
+/** The managers the dunning strip reaches beside the Owner. */
 const DUNNING_MANAGERS: readonly RolePreset[] = ['sales_manager', 'project_manager'];
 
 export function billingStripAudienceOf(roles: readonly RolePreset[]): BillingStripAudience {
@@ -49,10 +49,10 @@ export interface BillingStripInput {
   readonly now: number;
 }
 
-/** The dunning ladder's rungs as the strip tells them: days 0–3, days 4–5, day 6 (`M12-39`). */
+/** The dunning ladder's rungs as the strip tells them: days 0–3, days 4–5, day 6. */
 export type DunningRung = 'early' | 'metered' | 'final';
 
-/** The ONE fact the shell's strip speaks: never two banners for one act (M12 §M12.4). */
+/** The ONE fact the shell's strip speaks: never two banners for one act. */
 export type BillingStripFact =
   | { readonly kind: 'none' }
   | { readonly kind: 'trial_chip'; readonly daysLeft: number }
@@ -67,7 +67,7 @@ const NONE: BillingStripFact = { kind: 'none' };
 
 /**
  * The broadest true fact speaks: a billing state before a cap, the most severe cap first. The
- * quiet trial chip is no banner, so a cap that reached its limit speaks over it (`M12-30`: at 100%
+ * quiet trial chip is no banner, so a cap that reached its limit speaks over it (at 100%
  * a banner appears); from D-7 the trial's own strip speaks.
  */
 export function billingStripFactOf(input: BillingStripInput): BillingStripFact {

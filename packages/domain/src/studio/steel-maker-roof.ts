@@ -38,7 +38,7 @@ import { FEET, railSays, railWaits, SHEETS } from './steel-maker-roof-waits';
 import { BAR_PAST_M, barMostOf, longRunOf, runsOf } from './steel-maker-run';
 
 /**
- * A row that lies on a sloped roof (`T-M05-005`): its frame by the roof's own feet — rails on hooks to
+ * A row that lies on a sloped roof: its frame by the roof's own feet — rails on hooks to
  * the rafters, on hanger bolts, on seam clamps, on flashed feet, two layers over a sheet's purlins,
  * short rails across two ribs — or one of the four more frames: rail-less brackets on the ribs, a cable
  * frame, an in-roof kit. Where the roof table says no, nothing is drawn and the row says why; where it

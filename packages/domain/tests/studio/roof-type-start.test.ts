@@ -3,7 +3,7 @@ import type { RoofStepEvent } from '../../src/studio/roof-step-state';
 import { roofAreaTier } from '../../src/studio/roof-trust';
 import { run } from './roof-step-run';
 
-/** The size card's start size is the market's: `assumed` until a person sets it (`T-M05-002c`). */
+/** The size card's start size is the market's: `assumed` until a person sets it. */
 
 const OPEN: RoofStepEvent = {
   kind: 'type_size',

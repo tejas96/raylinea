@@ -41,7 +41,7 @@ test('a new number verifies, names its company in one step and lands on home', a
 });
 
 /**
- * A number that already has an account is answered after its code verifies (`M01-08`): the frame
+ * A number that already has an account is answered after its code verifies: the frame
  * offers that account and the way to another number, and makes no second company. Two owners, so
  * each number asks for one more code after the one wait.
  */
@@ -78,7 +78,7 @@ test('a number that already has an account is offered its account, or another nu
 });
 
 /**
- * A second person types a company that already exists (`M01-09`): the steer offers both roads
+ * A second person types a company that already exists: the steer offers both roads
  * full-size. The company is made first in a browser of its own, so the two people never share a
  * session.
  */
@@ -151,7 +151,7 @@ test('a request with no answer keeps the steer, never says nothing was sent, and
 });
 
 /*
- * `F8-36`: a create with no answer may have made the company, so the step never says nothing was
+ * A create with no answer may have made the company, so the step never says nothing was
  * created. Here the first send never arrived, so Try again creates it.
  */
 test('a create with no answer says the company may have been made, and Try again lands home', async ({
@@ -183,7 +183,7 @@ const theCreate = (response: Response) =>
   response.request().method() === 'POST' && new URL(response.url()).pathname === '/tenants';
 
 /*
- * A new account is stored in the language its door showed (`F3-03`): signup never turns to
+ * A new account is stored in the language its door showed: signup never turns to
  * English behind a Hindi door, and the home opens in the language the person signed up in.
  */
 test.describe('a hi-IN browser', () => {

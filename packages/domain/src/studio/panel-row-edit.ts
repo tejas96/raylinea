@@ -18,7 +18,7 @@ import { wiringSplit } from './wiring-follow';
 import type { WiringRules } from './wiring-lengths';
 
 /**
- * A placed row changed by hand (`T-M05-004`, S23 to S25): moved, turned, longer or shorter at an end,
+ * A placed row changed by hand: moved, turned, longer or shorter at an end,
  * one panel out or in, split, copied, locked, gone. Each is one change of the design, and each leaves
  * the row a person's own (`setBy`), so a later layout can go round it.
  */
@@ -121,7 +121,7 @@ export function panelToggled(row: PanelRow, lay: RowLay, cell: number): PanelRow
 
 /**
  * The row as two, cut in its middle — or after its first `columns` columns, where a slab joint runs
- * (`T-M05-005`, `E04`) — each in its own place; the row alone where it is one column.
+ * — each in its own place; the row alone where it is one column.
  */
 export function rowSplit(
   row: PanelRow,
@@ -157,7 +157,7 @@ export function rowCopied(
 }
 
 /**
- * The row with its low edge at the height its frame asks (`T-M05-005`): a rail-less bracket's or
+ * The row with its low edge at the height its frame asks: a rail-less bracket's or
  * an in-roof kit's own, or back to its hold's own when it leaves them. The frame sets it, not a hand:
  * a later layout may move it again. The same row where nothing changes.
  */
@@ -167,7 +167,7 @@ export function rowLowSet(row: PanelRow, metres: number): PanelRow {
 }
 
 /**
- * The row held another way to its floor (`T-M05-005`): blocks or bolts, as the Structure step's
+ * The row held another way to its floor: blocks or bolts, as the Structure step's
  * feet say for a row or for all, in one change with the steel — the row's hold stays the one truth of
  * it. The same row where nothing changes.
  */

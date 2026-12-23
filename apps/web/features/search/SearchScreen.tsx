@@ -7,7 +7,7 @@ import { useInstantMove } from '../../lib/instant-move';
 import './search.css';
 
 /**
- * Search as a page (`SCR-SHELL-02`): what the top bar's search opens below the desktop width, where
+ * Search as a page: what the top bar's search opens below the desktop width, where
  * the palette has no room — the phone screen's twin, the field focused on arrival and the results
  * under it. Everything read, drawn and reopened is `useSearchScreen`'s.
  */

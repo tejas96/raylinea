@@ -14,7 +14,7 @@ import type { WiringRules } from './wiring-lengths';
 import { type StoodThing, stoodNamed } from './wiring-things';
 
 /**
- * Panels that no longer fit (`T-M05-004`, S28, G12): the roof or a thing changed after they were
+ * Panels that no longer fit: the roof or a thing changed after they were
  * placed. The studio marks them and asks; each way out is one change, and nothing goes without a yes.
  */
 export type PanelFaultWhy =

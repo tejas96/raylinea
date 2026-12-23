@@ -1,5 +1,5 @@
 /**
- * Sunlight on the whole street (`T-M05-002`, S2.6, H8, H11): each metre of the scan from the one
+ * Sunlight on the whole street (S2.6, H8, H11): each metre of the scan from the one
  * shade model the roofs and the chart read, as it fills in, band by band; `null` while Sunlight is
  * off or the street has no scan.
  */

@@ -31,7 +31,7 @@ export interface CatalogPriceDraft {
 }
 
 /**
- * The price editor's draft (`M01-37`): seeded from the item as resolved, saved as one sparse
+ * The price editor's draft: seeded from the item as resolved, saved as one sparse
  * override on a platform item — price, tax, hide and preferred together — or as a dated rate on
  * an own SKU. An empty field saves as unset: no price, or the tax falling through to the pack.
  */
@@ -108,7 +108,7 @@ class PriceNotSaved extends Error {
 
 /**
  * The typed amount when it moves the price in force, else `undefined`: an unchanged figure writes
- * no ledger entry (`M01-44`). Compared as figures — the wire's `13600.00` is the typed `13600`.
+ * no ledger entry. Compared as figures — the wire's `13600.00` is the typed `13600`.
  */
 function changedAmount(item: Item, typed: string): string | null | undefined {
   const next = typed.trim() === '' ? null : typed.trim();

@@ -28,13 +28,13 @@ import { proposalSystemStepWords } from './proposal-builder-system';
 export type { BuilderSaidFacts, BuilderSaidStep } from './proposal-builder-facts';
 
 /**
- * The step in view, in words (`T-M06-003`–`T-M06-013`): ONE function both screens call with the
+ * The step in view, in words: ONE function both screens call with the
  * step's model as `packages/data` assembled it and the document's value set, so the web and the
  * phone cannot word a step differently. Every amount is the server's figure, formatted by the caller.
  */
 type T = Translator['t'];
 
-/** A language's own name for itself; a tag this build does not know reads as sent (`F3-05`). */
+/** A language's own name for itself; a tag this build does not know reads as sent. */
 function languageName(tag: string): string {
   return Object.hasOwn(LANGUAGES, tag) ? LANGUAGES[tag as keyof typeof LANGUAGES].endonym : tag;
 }
@@ -183,7 +183,7 @@ const LABEL = {
 /**
  * Words the builder STORES on the proposal — a new payment part's name, a catalog item's warranty
  * line — written once in the reader's language when the person adds them; they are the proposal's
- * own text from then on, shown as written (`F3-10`).
+ * own text from then on, shown as written.
  */
 export function proposalBuilderLabels(t: T) {
   return {

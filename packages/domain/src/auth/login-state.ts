@@ -9,7 +9,7 @@ import { OTP_MAX_FAILED_VERIFIES, type OtpChannel } from './otp-policy';
 
 /**
  * The steps of the OTP login flow. `google-link` is a first Google sign-in confirming the number
- * its login will join (`M01-02`). `switch` is the shared-device step (`F4-37`): a different
+ * its login will join. `switch` is the shared-device step: a different
  * user verified on a device still holding another user's work, and what will be lost is named
  * before the switch completes. A device holding nothing skips it.
  */
@@ -20,11 +20,11 @@ export type SignInStep = Extract<LoginStep, 'phone' | 'google-link' | 'otp'>;
 
 /**
  * How a request for a code ended. Every refusal the wire can name has its own word, because
- * each is its own frame on the door (`SCR-M01-01`): `cooldown` is the 30 s gap, `capped` an
- * `M01-04` request cap, `locked` the 15-minute number lock, `delivery-failed` the network's
+ * each is its own frame on the door: `cooldown` is the 30 s gap, `capped` an
+ * request cap, `locked` the 15-minute number lock, `delivery-failed` the network's
  * confirmed hard failure (the cooldown is released, the caps are not), `failed` a refusal the
  * wire could not name, `unreached` a request that got no answer — the person's network or ours,
- * never told as our failure (`F8-36`). Never collapse two into one — the copy differs.
+ * never told as our failure. Never collapse two into one — the copy differs.
  */
 export type OtpRequestOutcome =
   | 'sent'

@@ -11,7 +11,7 @@ import { wiringGoneSaid } from './studio-wiring-place';
 type T = Translator['t'];
 
 /**
- * What is wrong with a wiring (`T-M05-006`), each in two lines: what it is, and what it does. `{nth}` is an
+ * What is wrong with a wiring, each in two lines: what it is, and what it does. `{nth}` is an
  * inverter's number, 0 where there is one and it needs none.
  */
 const PLACE = {

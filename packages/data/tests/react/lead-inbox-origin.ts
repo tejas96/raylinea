@@ -36,7 +36,7 @@ export const NEHA: Assignee = {
   openCount: 9,
   overdueCount: 0,
 };
-/** Deactivated: the server never lists them, so no face or picker row may offer them (`M02-28`). */
+/** Deactivated: the server never lists them, so no face or picker row may offer them. */
 export const ANJALI_DEACTIVATED = '01a40000-0000-7000-8000-000000000013';
 
 export function lead(n: number, name: string | null, hoursAgo: number): LeadSummary {

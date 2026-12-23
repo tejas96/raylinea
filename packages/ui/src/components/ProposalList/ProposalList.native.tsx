@@ -187,7 +187,7 @@ function Body(props: ProposalListProps) {
   );
 }
 
-/** The Proposals page's list, on the phone (`SCR-M06-19`, `T-M05-001b`): chips, then one card per row. */
+/** The Proposals page's list, on the phone: chips, then one card per row. */
 export function ProposalList(props: ProposalListProps) {
   const { read, words, filter } = props;
   const counts = read.kind === 'ready' ? read.value.counts : null;

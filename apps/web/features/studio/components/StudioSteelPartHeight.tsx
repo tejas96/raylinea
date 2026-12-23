@@ -216,7 +216,7 @@ function Figure({
 }
 
 /**
- * The height of a row (`T-M05-005`, `M19`): its low edge over the floor — the Panels step's own number,
+ * The height of a row: its low edge over the floor — the Panels step's own number,
  * written with its own function, so it changes in both — with a side view across the sheet's width,
  * the legs it gives, and what it does to the sun on the row behind. Under the rule's least it says the
  * least. The switch is *This row · All 11 rows*; the sheet changes the steel, so it has no ×.

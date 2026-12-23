@@ -3,7 +3,7 @@ import { type EnergySource, ESTIMATE_TOLERANCE_PERCENT, inLadderOrder } from '@r
 import type { MessageRef, Translator } from '../runtime';
 
 /**
- * The two energy source labels (`F8-08`), fixed copy. The database names and the tolerance are
+ * The two energy source labels, fixed copy. The database names and the tolerance are
  * slots, never words a translation may change: a database is a proper name, and the tolerance is
  * the fallback's documented accuracy, read from `packages/domain`.
  */

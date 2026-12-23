@@ -10,7 +10,7 @@ import {
 } from './wiring-maker-pieces';
 
 /**
- * One area of a roof for each inverter (`T-M05-006`): the panels in the order a string walks them, cut
+ * One area of a roof for each inverter: the panels in the order a string walks them, cut
  * near each inverter's even part, where its strings come out whole.
  */
 

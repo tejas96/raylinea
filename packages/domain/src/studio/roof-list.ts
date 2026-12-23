@@ -5,7 +5,7 @@ import type { RoofName } from './roof-names';
 import type { RoofKind } from './roof-parts';
 
 /**
- * Roofs, the one sheet that holds every roof (`T-M05-002`, part e): a row for each with what it is,
+ * Roofs, the one sheet that holds every roof: a row for each with what it is,
  * its name, where it sits, what it is made of and its area; what stands on a roof right under that
  * roof's row; and what still waits for a person to check. The kernel fills it
  * (`roof-list-build.ts`); a screen only draws it.

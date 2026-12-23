@@ -20,7 +20,7 @@ interface WebInputProps extends InputProps {
 /**
  * Borderless input: a well (`FieldBox`) that takes the system focus ring and an inset verdict ring.
  *
- * Opt-in commit-once mode (MS12-26 / MS3-26): with `commitOnBlur`, the field keeps a local draft and
+ * Opt-in commit-once mode: with `commitOnBlur`, the field keeps a local draft and
  * calls `onCommit` ONCE on blur or Enter — never per keystroke. Empty never commits; the field
  * restores the last committed value. Escape cancels the edit. Default behaviour is unchanged.
  *
@@ -126,7 +126,7 @@ export function Input({
         />
         {trailing}
       </div>
-      {/* One override treatment, three hosts (M05-72). Directly under the value, above helper/error. */}
+      {/* One override treatment, three hosts. Directly under the value, above helper/error. */}
       {overrideNode}
       {/* Attribution is the un-overridden case and never renders beside the override line. */}
       {overrideNode === null ? renderAttribution(attribution, { fieldName: label }) : null}

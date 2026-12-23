@@ -1,7 +1,7 @@
 import type { SystemType } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 
-/** The notices step 3 raises (`M06-30`, `T-M06-024`): a battery the system needs, a tax it cannot collect. */
+/** The notices step 3 raises: a battery the system needs, a tax it cannot collect. */
 
 type T = Translator['t'];
 
@@ -18,7 +18,7 @@ const NOTICE = {
   addIt: /*i18n*/ { id: 'Add one' },
 } as const;
 
-/** The battery notice a system type raises while it holds no battery (`M06-30`). */
+/** The battery notice a system type raises while it holds no battery. */
 export function proposalBatteryNoticeWords(t: T, systemType: SystemType) {
   const offGrid = systemType === 'off_grid';
   return {
@@ -29,7 +29,7 @@ export function proposalBatteryNoticeWords(t: T, systemType: SystemType) {
   };
 }
 
-/** The no-registration notice (`T-M06-024`): the price is the price, and the step says why. */
+/** The no-registration notice: the price is the price, and the step says why. */
 export function proposalNoTaxNoticeWords(t: T, facts: { taxName: string; owner?: string }) {
   return {
     title: t(NOTICE.noTaxTitle, { tax: facts.taxName }),

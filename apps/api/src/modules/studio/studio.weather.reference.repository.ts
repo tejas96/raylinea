@@ -21,7 +21,7 @@ export interface KeptRow {
 }
 
 /**
- * The studio's weather tables, read (`T-M05-005`). No tenant predicate, and that is correct: a place
+ * The studio's weather tables, read. No tenant predicate, and that is correct: a place
  * on the map, a cyclone's track and the coast belong to no company and hold nothing of one.
  */
 @Injectable()

@@ -40,7 +40,7 @@ export type OverrideIssued =
   | { readonly kind: 'refused'; readonly reason: string };
 
 /**
- * Support's audited acts (`M12-19`, `M12-52`): each writes its ledger row, its audit entry and what
+ * Support's audited acts: each writes its ledger row, its audit entry and what
  * it changes in one transaction, holding the company's live subscription `FOR UPDATE` first, as a
  * charge does, so a credit and a charge never interleave their recomputes.
  */
@@ -49,7 +49,7 @@ export class EntitlementOverrideAdminRepository {
   // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
   constructor(@Inject(ADMIN_DB) private readonly db: Db) {}
 
-  /** `M12-19` — a goodwill credit on one counted key, its audit entry and the recompute, together. */
+  /** A goodwill credit on one counted key, its audit entry and the recompute, together. */
   async issueCredit(
     act: StaffAct,
     credit: { readonly key: EntitlementKey; readonly amount: number },
@@ -81,7 +81,7 @@ export class EntitlementOverrideAdminRepository {
   }
 
   /**
-   * `M12-52` — the trial's one extension: its end moves by seven days, only while it is a trial
+   * The trial's one extension: its end moves by seven days, only while it is a trial
    * that has not ended, so the timers' expiry (which reads only ended trials) never meets it.
    */
   async extendTrial(act: StaffAct): Promise<OverrideIssued> {
@@ -121,7 +121,7 @@ export class EntitlementOverrideAdminRepository {
 }
 
 /**
- * `F2-24` — platform staff are an account with no membership in the company whose log the entry
+ * Platform staff are an account with no membership in the company whose log the entry
  * sits in; one of the company's own people named as staff would forge that entry.
  */
 const NOT_STAFF = 'platform staff hold no membership in the company';

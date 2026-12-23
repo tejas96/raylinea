@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { mayReachCustomer, type SignOffRecord, signOffOf } from '../../src/format/sign-off';
 
 /**
- * `F8-26` / `F8-27` / `F8-29` — a design is signed off only while a named person's latest decision
+ * A design is signed off only while a named person's latest decision
  * approved the exact version that exists now, and only then may it reach a customer. Versions are
  * design fingerprints, compared, never a stored flag.
  */
@@ -20,37 +20,37 @@ function decision(overrides: Partial<SignOffRecord> = {}): SignOffRecord {
 }
 
 describe('signOffOf', () => {
-  it('a design with no decision is awaiting and never reaches the customer (F8-26)', () => {
+  it('a design with no decision is awaiting and never reaches the customer', () => {
     const signOff = signOffOf([], REVIEWED);
     expect(signOff.kind).toBe('awaiting');
     expect(mayReachCustomer(signOff, REVIEWED)).toBe(false);
   });
 
-  it('an approval of the current version signs the design off, naming who and when (F8-26)', () => {
+  it('an approval of the current version signs the design off, naming who and when', () => {
     const approval = decision();
     const signOff = signOffOf([approval], REVIEWED);
     expect(signOff).toMatchObject({ kind: 'approved', decision: approval });
   });
 
-  it('an edit after approval leaves the design unapproved (F8-27)', () => {
+  it('an edit after approval leaves the design unapproved', () => {
     const approval = decision();
     const signOff = signOffOf([approval], EDITED);
     expect(signOff).toMatchObject({ kind: 'outdated', decision: approval });
   });
 
-  it('restoring the reviewed version restores its approval (F8-27)', () => {
+  it('restoring the reviewed version restores its approval', () => {
     const log = [decision()];
     expect(signOffOf(log, EDITED).kind).toBe('outdated');
     expect(signOffOf(log, REVIEWED).kind).toBe('approved');
   });
 
-  it('a return after an approval un-approves the same version (F8-27)', () => {
+  it('a return after an approval un-approves the same version', () => {
     const giveBack = decision({ decision: 'returned', decidedAt: 2_000 });
     const signOff = signOffOf([decision(), giveBack], REVIEWED);
     expect(signOff).toMatchObject({ kind: 'returned', decision: giveBack });
   });
 
-  it('a fresh approval after a return signs the new version off (F8-27)', () => {
+  it('a fresh approval after a return signs the new version off', () => {
     const log = [
       decision({ decision: 'returned' }),
       decision({ decidedAt: 2_000, designVersion: EDITED }),
@@ -89,7 +89,7 @@ describe('signOffOf', () => {
     { name: 'blank reviewed version', record: { designVersion: ' ' }, current: ' ' },
     { name: 'no current version', record: {}, current: '' },
   ])(
-    'an approval that names no approver or no version never approves (F8-26) — $name',
+    'an approval that names no approver or no version never approves — $name',
     ({ record, current }) => {
       const signOff = signOffOf([decision(record)], current);
       expect(signOff.kind).toBe('outdated');
@@ -101,7 +101,7 @@ describe('signOffOf', () => {
     { name: 'NaN', decidedAt: Number.NaN },
     { name: 'Infinity', decidedAt: Number.POSITIVE_INFINITY },
   ])(
-    'a decision with no readable time never approves and never hides a later return (F8-26) — $name',
+    'a decision with no readable time never approves and never hides a later return — $name',
     ({ decidedAt }) => {
       const unplaced = decision({ decidedAt });
       const giveBack = decision({ decision: 'returned', decidedAt: 2_000 });
@@ -113,7 +113,7 @@ describe('signOffOf', () => {
 });
 
 describe('mayReachCustomer', () => {
-  it('only an approval of the current version may reach the customer (F8-29)', () => {
+  it('only an approval of the current version may reach the customer', () => {
     const giveBack = decision({ decision: 'returned' });
     expect(mayReachCustomer(signOffOf([decision()], REVIEWED), REVIEWED)).toBe(true);
     expect(mayReachCustomer(signOffOf([decision()], EDITED), EDITED)).toBe(false);
@@ -121,12 +121,12 @@ describe('mayReachCustomer', () => {
     expect(mayReachCustomer(signOffOf([], REVIEWED), REVIEWED)).toBe(false);
   });
 
-  it('a sign-off read before an edit does not let the edited design reach the customer (F8-27)', () => {
+  it('a sign-off read before an edit does not let the edited design reach the customer', () => {
     const readBeforeEdit = signOffOf([decision()], REVIEWED);
     expect(mayReachCustomer(readBeforeEdit, EDITED)).toBe(false);
   });
 
-  it('a hand-written approval cannot open the gate (F8-26)', () => {
+  it('a hand-written approval cannot open the gate', () => {
     mayReachCustomer(
       // @ts-expect-error — a literal is not a `SignOff`: nothing but `signOffOf` mints `approved`.
       { kind: 'approved', decision: decision(), readAgainst: REVIEWED },

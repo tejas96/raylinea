@@ -18,10 +18,9 @@ import {
 } from './support';
 
 /**
- * A payment's receipt photo (`M11-37`): the payment is saved first and its photo is stored against
+ * A payment's receipt photo: the payment is saved first and its photo is stored against
  * it afterwards, so a slow or failed upload never holds the money back. One photo per payment,
- * stored by who may record payments and read by who may see the project's money — never the crew
- * (`M11-56`).
+ * stored by who may record payments and read by who may see the project's money — never the crew.
  */
 
 const here = aStaffedCompany('Payment Photo EPC', {
@@ -97,7 +96,7 @@ describe.skipIf(skip)('a payment’s receipt photo, stored after the payment', (
     expect((await photoOn(finance(), entryId)).status).not.toBe(HttpStatus.CREATED);
   });
 
-  it('the crew on the job may neither store nor open a payment’s photo (M11-56)', async () => {
+  it('the crew on the job may neither store nor open a payment’s photo', async () => {
     const { projectId, entryId } = await aPayment();
     await walk(owner(), projectId, ['material_ordered']);
     await acted(owner(), projectId, 'dispatch', {

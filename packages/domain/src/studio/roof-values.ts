@@ -25,7 +25,7 @@ import { parapetNow } from './roof-open-edges';
 import { reachAcrossM } from './roof-profile';
 
 /**
- * A roof's numbers as they stand (`T-M05-002`, part e): what a person stored, else the studio's
+ * A roof's numbers as they stand: what a person stored, else the studio's
  * own value — the market's, the material's or the shape's. A side's own parapet height and
  * setback follow its roof's until a person sets them.
  */

@@ -13,8 +13,8 @@ import { openPools } from '../support/fixture';
 import { bootHttp, type Http, skipWithoutHarness } from '../support/http';
 
 /**
- * A company's trial starts with the company (`M12-14`, `M12-52`), on the wire against a migrated
- * database: no billing step, no card, and one live subscription per company (`M12-04`).
+ * A company's trial starts with the company, on the wire against a migrated
+ * database: no billing step, no card, and one live subscription per company.
  *
  * The companies stay standing: every HTTP suite shares one development number, and deleting a
  * tenant races another suite's sign-in (`apps/api/CLAUDE.md` Traps).
@@ -27,7 +27,7 @@ const skip = skipWithoutHarness(
 
 const ONE_SECOND = 1000;
 
-describe.skipIf(skip)('the trial a signup starts (M12-04, M12-14, M12-52)', () => {
+describe.skipIf(skip)('the trial a signup starts', () => {
   let pools: ReturnType<typeof openPools>;
   let http: Http;
 

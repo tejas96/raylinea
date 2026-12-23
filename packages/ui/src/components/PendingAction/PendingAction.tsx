@@ -78,7 +78,7 @@ export function PendingAction(props: WebPendingActionProps) {
       )}
       <span className="hg-pending-action-words">
         {words}
-        {/* M02-24's budget, said in words rather than by the rail getting slower. */}
+        {/* The budget, said in words rather than by the rail getting slower. */}
         {shown.showsSlowNote ? <span className="hg-pending-action-slow">{slowNote}</span> : null}
       </span>
       {shown.offersActs ? (

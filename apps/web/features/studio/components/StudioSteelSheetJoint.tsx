@@ -98,7 +98,7 @@ function BoltOpen({
 }
 
 /**
- * The bolts of a joint (`T-M05-005`, `M11`, `M20`): each bolt, what it holds together and how many, the
+ * The bolts of a joint: each bolt, what it holds together and how many, the
  * clamp's torque; a tap on a bolt opens its sizes, where one too short for what it goes through is not
  * offered. *This joint · This row · All 11 rows*.
  */

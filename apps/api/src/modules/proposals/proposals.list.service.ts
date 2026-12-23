@@ -27,7 +27,7 @@ import { latestFreshness } from './proposals.track-wire';
 
 type ListRow = ProposalListRead['rows'][number];
 
-/** The newest thing that happened to a proposal, and when — the list row's one line (`M06-48`). */
+/** The newest thing that happened to a proposal, and when — the list row's one line. */
 function latestOf(row: ListRow, standing: ProposalRow['standing']): ProposalRow['latest'] {
   const at = (moment: Date | null) => (moment ?? row.updatedAt).toISOString();
   const event = (name: ProposalRow['latest']['event'], moment: Date | null) => ({
@@ -60,9 +60,9 @@ function latestOf(row: ListRow, standing: ProposalRow['standing']): ProposalRow[
 }
 
 /**
- * The proposals list (`M06-48`, `T-M06-019`): each proposal with where it stands as a word, its
+ * The proposals list: each proposal with where it stands as a word, its
  * number, its system and its price, and the newest thing that happened to it; each chip's count;
- * and what the waiting ones are worth together — a pipeline figure, never revenue (`M13-03`).
+ * and what the waiting ones are worth together — a pipeline figure, never revenue.
  */
 @Injectable()
 export class ProposalsListService {
@@ -96,7 +96,7 @@ export class ProposalsListService {
   }
 
   /**
-   * The Proposals page (`T-M05-001b`): the list's rows with each design that has no proposal yet
+   * The Proposals page: the list's rows with each design that has no proposal yet
    * between them, in the order the union paged them; `all` counts both and `3d` the designs.
    */
   async entries(
@@ -145,7 +145,7 @@ function headOf(
       closed: countOf('closed'),
     },
     waitingValue: minorUnitsToDecimal(minorUnits(waiting), digits),
-    // *New proposal* starts with a new lead: offered only to who can save one (`T-M06-032`).
+    // *New proposal* starts with a new lead: offered only to who can save one.
     canStart:
       can(reader.roles, 'crm.add_edit_leads') &&
       can(reader.roles, 'proposals.create_edit_proposals'),
@@ -201,7 +201,7 @@ function rowWire(row: ListRow, pack: MarketPack): ProposalRow {
     customerPhone: row.customerPhone,
     city: row.city,
     number: row.number === null ? null : proposalNumberOf(row.number),
-    // The version whose price the row shows: the one on the customer's link (`M06-45`).
+    // The version whose price the row shows: the one on the customer's link.
     version: row.versionOnLink,
     capacityKw: row.fieldSet.system.capacityKw,
     systemType: row.fieldSet.system.systemType,

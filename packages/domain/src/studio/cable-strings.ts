@@ -18,7 +18,7 @@ import type { StringId } from './wiring-ids';
 import { type PanelAt, panelsOfRuns } from './wiring-runs';
 
 /**
- * The cable of each string (`T-M05-006`): from its two ends to its inverter, and between two of its panels that
+ * The cable of each string: from its two ends to its inverter, and between two of its panels that
  * stand on different rows.
  */
 

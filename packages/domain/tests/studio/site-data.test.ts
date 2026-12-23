@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { heightFromFloors } from '../../src/studio/site-data';
 
-/** A roof's height from its floors (`T-M05-002`, part g): the plinth, then a storey each. */
+/** A roof's height from its floors: the plinth, then a storey each. */
 
 describe('a roof’s height from its floors', () => {
   it.each([

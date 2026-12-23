@@ -7,7 +7,7 @@ import { PlanScreen } from './plan-change-bench';
 import { collectedFor } from './support';
 
 /**
- * A trial converting from the plan screen (`M12-54`, `M12-11`): its review is the first whole
+ * A trial converting from the plan screen: its review is the first whole
  * cycle, it pays through checkout on the rail the pack's ladder names, and the charge makes its
  * plan, rail and limits the row's own. The change route refuses a trial: it has no plan to change.
  */
@@ -20,7 +20,7 @@ const skip = skipWithoutDatabase(
 const GROWTH_STORAGE_GB = 50;
 const A_MINUTE = 60_000;
 
-describe.skipIf(skip)('a trial converts from the plan screen (M12-54)', () => {
+describe.skipIf(skip)('a trial converts from the plan screen', () => {
   let harness: ConversionHarness;
   let screen: PlanScreen;
 

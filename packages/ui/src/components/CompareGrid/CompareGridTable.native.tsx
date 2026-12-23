@@ -161,8 +161,8 @@ export function CompareGridTable<Opt extends CompareOption>({
 /**
  * **The option in force says so.** The web half sets `aria-pressed` (`CompareGridTable.tsx`); the
  * primitive's `accessibilityState.selected` is the one declaration behind both, and without it the
- * chosen option read as an ordinary button and the choice was tint alone — `F7-12`. Chosen, it is a
- * control part: the opposite of what holds it (`F7-15`), flat.
+ * chosen option read as an ordinary button and the choice was tint alone. Chosen, it is a
+ * control part: the opposite of what holds it, flat.
  */
 function ChooseButton<Opt extends CompareOption>({
   option,

@@ -8,7 +8,7 @@ export interface QuickAddFormWords {
   phoneField: PhoneFieldWords;
   name: TranslatedText;
   city: TranslatedText;
-  /** The segment's field — "Type" (`M02-05`). */
+  /** The segment's field — "Type". */
   type: TranslatedText;
   segments: Readonly<Record<DealSegment, TranslatedText>>;
   save: TranslatedText;
@@ -18,14 +18,14 @@ export interface QuickAddFormWords {
   dismiss: TranslatedText;
 }
 
-/** What the live check found, with the words it says under the phone (`M02-07`). */
+/** What the live check found, with the words it says under the phone. */
 export interface QuickAddCheckLine {
   readonly kind: Exclude<NumberCheck['kind'], 'none'>;
   readonly words: TranslatedText;
 }
 
 /**
- * Quick add's four fields and Save (`SCR-M02-01`, `M02-01`): the phone first, with the market's
+ * Quick add's four fields and Save: the phone first, with the market's
  * dial code and the live check's line under it; then name, city and the type. Only the phone is
  * required, and a refused Save says why at the phone. While a save is out the fields are inert,
  * Save carries its rail and a second press sends nothing; a save that came back undone says so
@@ -48,7 +48,7 @@ export interface QuickAddFormProps {
   phoneRefusal: TranslatedText | null;
   /** Each new number lands focus on the phone — a refused Save, a capture opened again. */
   phoneFocus: number;
-  /** "Came from Priya Sharma" (`M02-16`): drawn only for a referral. */
+  /** "Came from Priya Sharma": drawn only for a referral. */
   cameFrom: TranslatedText | null;
   /** A save is out. */
   saving: boolean;
@@ -58,7 +58,7 @@ export interface QuickAddFormProps {
   onRetry: () => void;
   onDismissReturned: () => void;
   /**
-   * The number is already a lead the person reaches (`T-M06-001`, *Who is it for?*): the form shows
+   * The number is already a lead the person reaches (*Who is it for?*): the form shows
    * that lead and one act that uses it, and asks for nothing more — so no second lead is made.
    */
   knownLead?: QuickAddKnownLead | null;

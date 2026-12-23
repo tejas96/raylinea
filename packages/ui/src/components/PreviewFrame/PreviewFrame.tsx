@@ -30,7 +30,7 @@ interface WebPreviewFrameGroupProps extends PreviewFrameGroupProps {
  *   settings screen never draws a preview of its own.
  *
  * Non-interactive AND readable — deliberately not `inert`, which would take the subject out of
- * the accessibility tree, and on `SCR-M01-18` the preview is the thing being judged. The subject
+ * the accessibility tree, and on a settings screen the preview is the thing being judged. The subject
  * is made unoperable instead: `pointer-events: none` for the pointer and `tabindex="-1"` on
  * every focusable inside for the keyboard. DO NOT PUT `inert` BACK.
  */
@@ -145,7 +145,7 @@ function FrameCaption({
   );
 }
 
-/** Two subjects, one state — `SCR-M01-18`'s document and page side by side, stacking on a phone. */
+/** Two subjects, one state — the document and page side by side, stacking on a phone. */
 export function PreviewFrameGroup({
   children,
   stackBelow = 560,

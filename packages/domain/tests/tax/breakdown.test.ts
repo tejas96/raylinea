@@ -30,24 +30,21 @@ function sum(values: readonly number[]): number {
   return values.reduce((total, value) => total + value, 0);
 }
 
-describe('taxBreakdown — the one tax computation (F1-31, M11-08)', () => {
-  it('stamps the document currency once, from the pack (F1-07)', () => {
+describe('taxBreakdown — the one tax computation', () => {
+  it('stamps the document currency once, from the pack', () => {
     expect(taxBreakdown(IN_PACK, [], INTRA_STATE).currency).toBe('INR');
   });
 
   it.each([
     ['the same state', INTRA_STATE, { CGST: 9_000, SGST: 9_000 }],
     ['different states', INTER_STATE, { IGST: 18_000 }],
-  ])(
-    '₹1,000.00 at 18% between %s splits per the place-of-supply rule (F1-29)',
-    (_, place, expected) => {
-      const document = taxBreakdown(IN_PACK, [line(100_000, 1800)], place);
-      expect(byCode(document.components)).toEqual(expected);
-      expect(document.lines.map((taxed) => byCode(taxed.components))).toEqual([expected]);
-      expect(document.taxAmount).toBe(18_000);
-      expect(document.totalAmount).toBe(118_000);
-    },
-  );
+  ])('₹1,000.00 at 18% between %s splits per the place-of-supply rule', (_, place, expected) => {
+    const document = taxBreakdown(IN_PACK, [line(100_000, 1800)], place);
+    expect(byCode(document.components)).toEqual(expected);
+    expect(document.lines.map((taxed) => byCode(taxed.components))).toEqual([expected]);
+    expect(document.taxAmount).toBe(18_000);
+    expect(document.totalAmount).toBe(118_000);
+  });
 
   it.each([
     ['the same state', INTRA_STATE, { CGST: 1, SGST: 1 }, 2],
@@ -112,7 +109,7 @@ describe('taxBreakdown — the one tax computation (F1-31, M11-08)', () => {
   });
 });
 
-describe('inclusiveTaxBreakdown — a typed price is the authority (T-M06-024)', () => {
+describe('inclusiveTaxBreakdown — a typed price is the authority', () => {
   const typed = (inclusiveAmount: number, rateBasisPoints: number) => ({
     inclusiveAmount: minorUnits(inclusiveAmount),
     rateBasisPoints: basisPoints(rateBasisPoints),

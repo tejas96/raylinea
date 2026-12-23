@@ -8,7 +8,7 @@ import { expectTouchFloor } from '../support/touch-target';
 import { LeadProposalsAsDrawn } from './ProposalAfterSheets.story';
 
 /**
- * The lead's Proposals section (`T-M06-001`, `M06-25`, `M06-58`): none yet, a draft with its ring,
+ * The lead's Proposals section: none yet, a draft with its ring,
  * one proposal, two live proposals with the warning and Withdraw, and a closed lead. Withdraw opens
  * its sheet, which says what the link will say and deletes nothing.
  */
@@ -57,7 +57,7 @@ for (const width of [375, 1536]) {
     const dialog = page.getByRole('dialog', { name: sheet.title });
     await expect(dialog.getByText(sheet.hint)).toBeVisible();
     await expect(dialog.getByText(sheet.note)).toBeVisible();
-    // Made by names the maker and the day the proposal was started (`T-M06-031`).
+    // Made by names the maker and the day the proposal was started.
     await expect(dialog.getByText('Sneha Kulkarni · 14 Nov 2026', { exact: true })).toBeVisible();
     // The size is words in the UI face; only the price is a figure in mono.
     const price = FORMATS.money(second.payable ?? '');

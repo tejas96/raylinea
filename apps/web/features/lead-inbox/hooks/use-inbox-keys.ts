@@ -12,7 +12,7 @@ function typingIn(target: EventTarget | null): boolean {
 const GIVE_KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
 
 /**
- * The stage's keys on the desktop (`SCR-M02-02`): 1–9 give the deck's lead to that face, J bins
+ * The stage's keys on the desktop: 1–9 give the deck's lead to that face, J bins
  * it, ↓ and ↑ move along the queue. Off while the picker is open, while a field has the keyboard,
  * and under a modifier — the browser's own shortcuts stay its own.
  */

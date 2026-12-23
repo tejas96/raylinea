@@ -10,7 +10,7 @@ import { carriedOf, cursorOf, ReconcileAdminRepository } from './reconcile.admin
 const PAGE_SIZE = 20;
 
 /**
- * The 6-hour reconcile (`M12-09`, `M12-43`): asks the gateway what it collected on each ref a
+ * The 6-hour reconcile: asks the gateway what it collected on each ref a
  * charge can still land on, and hands every charge to the one charge path. A charge the path had
  * already recorded is the boring case; one it had not is drift, repaired, and alerted. A ref the
  * gateway does not answer for is skipped and tried at the next run.

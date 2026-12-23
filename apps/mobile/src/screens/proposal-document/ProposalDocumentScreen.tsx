@@ -39,7 +39,7 @@ function versionOf(asked: string | undefined): number | null {
 }
 
 /**
- * A proposal's document on the phone (`SCR-M06-17`, `T-M06-015`): the rep reads exactly what the
+ * A proposal's document on the phone: the rep reads exactly what the
  * customer will — the pages the link and the PDF draw — before it goes out, with Share in thumb
  * reach. One job, so it stands alone as search does: the bar with its way back and the document's
  * name, the pages, the page pill, and the dock in the pill's place, above the home indicator. What

@@ -21,10 +21,10 @@ import { RatesPanel } from './components/RatesPanel';
 import './catalog-settings.css';
 
 /**
- * Catalog settings behind `More` on the web (`SCR-M01-15`): one destination, two panels — *Items*,
+ * Catalog settings behind `More` on the web: one destination, two panels — *Items*,
  * the resolved catalog, and *Rates*, the price book — under the large title, switched by one
  * segmented control at every width. Only a person whose presets
- * open the Catalog row reaches it (`F7-48`); without the outright grant every act is absent. What
+ * open the Catalog row reaches it; without the outright grant every act is absent. What
  * it draws is `useCatalogSettingsScreen`'s, the phone's too.
  */
 export function CatalogSettingsScreen() {

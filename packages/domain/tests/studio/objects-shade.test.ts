@@ -7,7 +7,7 @@ import type { SiteObject } from '../../src/studio/site-objects';
 import { box, designOf, roofOf } from './roof-meet-support';
 
 /**
- * The things in the one shade model (`T-M05-003`, review fix): a hand-added thing casts from its
+ * The things in the one shade model (review fix): a hand-added thing casts from its
  * shade shapes on its roof's top; a found thing casts nothing of its own; a found thing turned to
  * cast none cuts the scan there; a see-through shape casts nothing.
  */

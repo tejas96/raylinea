@@ -30,15 +30,15 @@ function scopeWhere(scope: LeadScope, actorId: string, ownerId: SQL): SQL {
  * fails closed. It names `lead` unaliased, so a query applying it reads `from lead`.
  */
 /**
- * An active lead: not parked or closed, and not yet won — a won deal is a project (`M07-62`). My Day
+ * An active lead: not parked or closed, and not yet won — a won deal is a project. My Day
  * and the owner dashboard's "on your My Day" count read the same rule, so they always agree.
  */
 export const activeLead = and(isNull(lead.lifecycleState), ne(lead.stage, 'won')) as SQL;
 
 /**
- * A lead waiting for triage (`M02-23`): new, active and owned by no one. A lead someone has moved
+ * A lead waiting for triage: new, active and owned by no one. A lead someone has moved
  * on — qualified, booked for survey, won — has left triage even with no owner yet. The inbox, its
- * one-day escalation (`M02-50`) and the owner home's count read this one rule, so they agree.
+ * one-day escalation and the owner home's count read this one rule, so they agree.
  */
 export const awaitingTriage = and(
   isNull(lead.ownerUserId),
@@ -52,7 +52,7 @@ export function leadScopeWhere(scope: LeadScope, actorId: string): SQL {
 
 /**
  * The lead left the queue once, straight to the owner it has now: its one and only assignment
- * names that owner. A screen that showed it unassigned lost exactly that race (`M02-67`); a lead
+ * names that owner. A screen that showed it unassigned lost exactly that race; a lead
  * reassigned since is not what that screen showed.
  */
 const wentFromTheQueueToItsOwner = sql`(select array_agg(${leadAssignment.assignedTo}) from ${leadAssignment} where ${leadAssignment.tenantId} = ${lead.tenantId} and ${leadAssignment.leadId} = ${lead.id}) = array[${lead.ownerUserId}]`;
@@ -65,7 +65,7 @@ const onceAssignedTo = (ownerId: string) =>
  * The same predicate over the lead as the person's screen showed it, held by `seenOwnerId` — and
  * only when the lead truly was: unassigned until it went straight to its owner now, or given to
  * that owner by a `lead_assignment` row. A lead this alone reaches may answer only who holds it
- * now (`M02-67`): a manager's assign that loses the race learns who won, though the winning
+ * now: a manager's assign that loses the race learns who won, though the winning
  * assign took the lead out of the manager's scope; an owner the lead never had, or an unassigned
  * screen of a lead reassigned since, reaches nothing.
  */

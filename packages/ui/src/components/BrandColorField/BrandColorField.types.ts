@@ -83,7 +83,7 @@ export interface BrandFullVerdictWords {
 export interface BrandColorFieldWords {
   /** *Primary brand colour* — the swatches' heading and the radiogroup's name. */
   label: TranslatedText;
-  /** The `F7-07` statement — *Used on the proposal PDF and the customer link page. The Raylinea app itself is never restyled.* */
+  /** The statement — *Used on the proposal PDF and the customer link page. The Raylinea app itself is never restyled.* */
   helper: TranslatedText;
   /** *Hex* — the precise field's label. */
   hexLabel: TranslatedText;
@@ -111,7 +111,7 @@ export interface BrandColorFieldProps {
   onChange?: (hex: string) => void;
   /** Overrides `words.label`. */
   label?: TranslatedText;
-  /** Overrides `words.helper` (the `F7-07` statement). `''` draws no helper line. */
+  /** Overrides `words.helper` (the statement). `''` draws no helper line. */
   helper?: TranslatedText | '';
   /**
    * Curated starting colours. Deliberately a short list of document-safe darks rather than a
@@ -135,7 +135,7 @@ export interface BrandColorFieldProps {
   showSuggestion?: boolean;
   /**
    * `false` drops the document specimen — for a screen that shows the live `DocumentPreview`
-   * beside the field (`SCR-M01-18`). Default true.
+   * beside the field. Default true.
    */
   specimen?: boolean;
   /**
@@ -157,7 +157,7 @@ export interface BrandColorSpecimenProps {
   companyName?: string;
   /** The word at the band's end — *Proposal*. */
   kindWord: TranslatedText;
-  /** The heading set on paper — *Solar proposal*. Never a figure (`F8-01`). */
+  /** The heading set on paper — *Solar proposal*. Never a figure. */
   word: TranslatedText;
   /** The colour itself when it can be a word on paper, else its derived ink. */
   wordColour: string;
@@ -173,7 +173,7 @@ export interface BrandShortVerdictProps {
   disabled: boolean;
 }
 
-/** The three verdict tones. A word plus a glyph, never a colour alone (F7-12). */
+/** The three verdict tones. A word plus a glyph, never a colour alone. */
 export type BrandVerdictKind = 'pass' | 'warn' | 'info';
 
 /** One measured sentence about the colour, plus the channel that is not its tint. */

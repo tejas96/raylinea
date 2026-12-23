@@ -22,10 +22,10 @@ import { type PartFacts, partFactsOf } from './projects.money.repository';
 import { type EntryFacts, entriesOf } from './projects.payments-read.repository';
 
 /*
- * What the customer's link reads of a won deal's project (`F5-61`…`F5-73`): only what the company
+ * What the customer's link reads of a won deal's project: only what the company
  * published. A wait's internal note, the checklist's inner states, the crew beyond its lead and
- * every figure but the payment plan stay here (`F5-64`, `F5-69`, `M08-25`). The link holds a lead
- * and no project, so every read starts from the lead (`T-F5-006`).
+ * every figure but the payment plan stay here. The link holds a lead
+ * and no project, so every read starts from the lead.
  */
 
 /** Where the deal stands, as the link reads its phase from it. */
@@ -85,7 +85,7 @@ export interface CustomerProjectFacts {
     readonly to: ProjectStage;
     readonly enteredOn: CalendarDate;
   }[];
-  /** The open wait as published: its party, reason class and start — never its note (`M08-25`). */
+  /** The open wait as published: its party, reason class and start — never its note. */
   readonly wait: {
     readonly party: string;
     readonly reason: string;
@@ -103,8 +103,8 @@ export interface CustomerProjectFacts {
   /** The system the version in force states; `null` for a deal won with no accepted proposal. */
   readonly system: { readonly capacityKw: number | null; readonly systemType: SystemType } | null;
   /**
-   * The company's own number a referral is passed (`F5-72`): as the version in force printed it,
-   * else from where that version took it — the EPC Owner's, until the company sets its own (`M06-07`).
+   * The company's own number a referral is passed: as the version in force printed it,
+   * else from where that version took it — the EPC Owner's, until the company sets its own.
    */
   readonly companyPhoneE164: string | null;
 }
@@ -211,7 +211,7 @@ export class ProjectsCustomerRepository {
   }
 
   /**
-   * The solar file's documents (`F5-71`, `M08-46`): every DONE checklist row's files and every
+   * The solar file's documents: every DONE checklist row's files and every
    * other file the company switched on for the customer — no row invented, none shown that is
    * absent — in the order they were filed.
    */
@@ -259,7 +259,7 @@ export class ProjectsCustomerRepository {
   }
 }
 
-/** The crew's lead, whose name and number the customer is given (`F5-68`). */
+/** The crew's lead, whose name and number the customer is given. */
 export async function crewLeadOf(
   tx: DbTransaction,
   tenantId: string,

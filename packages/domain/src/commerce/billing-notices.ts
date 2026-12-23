@@ -3,9 +3,9 @@ import { METERED_PAUSE_DAY, PAST_DUE_GRACE_DAYS, type SubscriptionClock } from '
 import type { BillingState } from './states';
 
 /**
- * The billing notices (`M12-39`, `M12-42`) — the dunning ladder from a first failed charge, and
+ * The billing notices — the dunning ladder from a first failed charge, and
  * the trial nudges that reuse it. One notice per fact; each is told only while its state is true
- * (`M12-39`'s behaviour detail: the ladder is state-driven, not schedule-driven).
+ * (the ladder is state-driven, not schedule-driven).
  */
 export const BILLING_NOTICES = [
   'payment_failed',
@@ -47,10 +47,10 @@ export function ladderOf(notice: BillingNotice): NoticeLadder {
   return RULES[notice].ladder;
 }
 
-/** `M12-39` — the final warning and its one-tap pay link come on this day of the grace. */
+/** The final warning and its one-tap pay link come on this day of the grace. */
 export const FINAL_WARNING_DAY = 6;
 
-/** `M12-39` — the ladder's fixed rungs, in whole days from the first failed charge. */
+/** The ladder's fixed rungs, in whole days from the first failed charge. */
 const DUNNING_RUNGS: readonly { readonly notice: BillingNotice; readonly day: number }[] = [
   { notice: 'payment_failed', day: 0 },
   { notice: 'payment_reminder', day: 2 },
@@ -59,16 +59,16 @@ const DUNNING_RUNGS: readonly { readonly notice: BillingNotice; readonly day: nu
   { notice: 'halted', day: PAST_DUE_GRACE_DAYS },
 ];
 
-/** `M12-39` — after the halt, weekly four times. */
+/** After the halt, weekly four times. */
 const WEEKLY_WIN_BACKS = 4;
 
-/** `M12-39` — then "monthly, indefinitely": a fixed product timer of 30 days (`M12-43`). */
+/** Then "monthly, indefinitely": a fixed product timer of 30 days. */
 const MONTHLY_WIN_BACK_DAYS = 30;
 
-/** `M12-42` — the first trial nudge comes this many days before the trial ends: day 7 of 14. */
+/** The first trial nudge comes this many days before the trial ends: day 7 of 14. */
 export const TRIAL_NUDGE_LEAD_DAYS = 7;
 
-/** `M12-42` — the trial nudges, in whole days before the trial's end: day 7, day 12, day 14. */
+/** The trial nudges, in whole days before the trial's end: day 7, day 12, day 14. */
 const TRIAL_RUNGS: readonly { readonly notice: BillingNotice; readonly daysBeforeEnd: number }[] = [
   { notice: 'trial_half_way', daysBeforeEnd: TRIAL_NUDGE_LEAD_DAYS },
   { notice: 'trial_ending', daysBeforeEnd: 2 },
@@ -77,7 +77,7 @@ const TRIAL_RUNGS: readonly { readonly notice: BillingNotice; readonly daysBefor
 
 /** What the notice sweep knows about one subscription. */
 export interface NoticeClock extends SubscriptionClock {
-  /** The company holds a newer live subscription: this row's ladder has ended (`M12-08`). */
+  /** The company holds a newer live subscription: this row's ladder has ended. */
   readonly replaced: boolean;
 }
 

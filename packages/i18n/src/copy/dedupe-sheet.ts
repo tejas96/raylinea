@@ -1,5 +1,5 @@
 /**
- * The duplicate sheet's words (`packages/ui`'s `DedupeSheetWords`, `M02-08`, `M02-09`): its
+ * The duplicate sheet's words (`packages/ui`'s `DedupeSheetWords`): its
  * heading, the record and its three facts, and the three choices with one line each — chosen by
  * whether the person may open the record and whether it has an owner.
  */
@@ -47,7 +47,7 @@ const DEDUPE = {
 export interface DedupeSheetFacts {
   /** The typed number, as the screen shows a phone. */
   readonly phone: string;
-  /** Whether the person may open the record (`M02-08`); outside it, the record says nothing. */
+  /** Whether the person may open the record; outside it, the record says nothing. */
   readonly inScope: boolean;
   /** The record's name when the person may see it and it has one. */
   readonly recordName: string | null;

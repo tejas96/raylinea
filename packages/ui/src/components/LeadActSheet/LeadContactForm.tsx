@@ -15,7 +15,7 @@ import { useReportHolds } from './use-form-holds';
 type ContactForm = Extract<LeadActForm, { kind: 'contact' }>;
 
 /**
- * A contact (`M02-34`): name, number and role label — a seeded one, the company's own, or one
+ * A contact: name, number and role label — a seeded one, the company's own, or one
  * added here. A number another customer holds comes back with that record's three facts and the
  * way to Merge; nothing was saved.
  */

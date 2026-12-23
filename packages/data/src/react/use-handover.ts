@@ -9,7 +9,7 @@ import { useRepositories } from './context';
 import { recordReadOf } from './read';
 import { useTenantId } from './use-tenant-id';
 
-/** A referral named at handover (`M08-47`): the person, and the number they are reached on. */
+/** A referral named at handover: the person, and the number they are reached on. */
 export interface ReferralDraft {
   readonly name: string;
   readonly phoneE164: string;
@@ -26,7 +26,7 @@ export const PACK_LOOK_MS = 3000;
 export const PACK_LOOKS = 10;
 
 /**
- * The handover pack (`M08-46`): no file to put in one (`empty` — the server makes none), what it
+ * The handover pack: no file to put in one (`empty` — the server makes none), what it
  * will hold before the handover (`unmade`), then being made, ready to download — with the files
  * it could not read left out — late, or `unreadable`: made with no file it could read, so none.
  */
@@ -132,10 +132,10 @@ function useHandoverPack(projectId: string, files: number, open: boolean) {
 }
 
 /**
- * The handover (`SCR-M08-06`): what it checks and the message it hands over, read while the flow is
+ * The handover: what it checks and the message it hands over, read while the flow is
  * open, and the pack the server makes from the checklist once it is handed over; the act itself is
  * the project's (`useProjectScreen`'s `send({ kind: 'handover' })`). The referral ask in the same
- * flow becomes the CRM's referral lead (`M08-47`, `M02-16`).
+ * flow becomes the CRM's referral lead.
  */
 export function useHandover(projectId: string, customerId: string, open: boolean): Handover {
   const repositories = useRepositories();

@@ -27,13 +27,13 @@ export type ButtonTone = 'danger' | 'inverse';
 export interface ButtonProps {
   /**
    * The words on the button — required: a Button with only an `icon` would be an icon-only control
-   * with no accessible name, which `F7-26` makes a build failure. An icon-only control is an
+   * with no accessible name, which the rule makes a build failure. An icon-only control is an
    * `IconButton`, whose `label` is required.
    */
   children: TranslatedText;
   /**
    * The figures the words hold as `FIGURE_SLOT`s — an amount in *Pay ₹3,999.00 now* — each drawn
-   * in mono where the translation placed it (`F7-09`). The drawn runs are hidden from a screen
+   * in mono where the translation placed it. The drawn runs are hidden from a screen
    * reader, so the line it hears, figures in place, comes with them.
    */
   figures?: ButtonFigures;
@@ -42,7 +42,7 @@ export interface ButtonProps {
   size?: ButtonSize;
   disabled?: boolean;
   /**
-   * **Why it is off** — `MS4-15`'s *"when unavailable the control **STATES THE REASON**"*. It opens
+   * **Why it is off** — *"when unavailable the control **STATES THE REASON**"*. It opens
    * in the `Explainer` bubble above the pill (`ReasonExplainer`): a tap or click opens it, a second
    * one closes it, and keyboard focus or a hover (where the pointer can hover) opens it too; nothing
    * is drawn under the pill. The sentence stays the button's description for a screen reader.
@@ -97,7 +97,7 @@ export interface ButtonProps {
 /**
  * The one *Try again* every component's failed state draws. It renders only with both the act and
  * the words; it leaves with the failed state it sits in, so it names where focus lands then — the
- * part that reloads, which stays (`F7-23` N5).
+ * part that reloads, which stays.
  */
 export interface RetryButtonProps {
   onRetry?: () => void;

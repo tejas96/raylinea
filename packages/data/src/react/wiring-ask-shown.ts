@@ -2,7 +2,7 @@ import type { BoxId } from '@raylinea/domain';
 import type { InverterNamed } from './wiring-inverter-name';
 import type { PartsOffered, StringChip } from './wiring-parts-shown';
 
-/** The questions of the Wiring step as a card shows them (`T-M05-006`): each says all it changes before its yes. */
+/** The questions of the Wiring step as a card shows them: each says all it changes before its yes. */
 
 /** The batteries that go with their inverters: how many; only one alone says what it holds. */
 export type BatteriesGo =

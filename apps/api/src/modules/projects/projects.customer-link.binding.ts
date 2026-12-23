@@ -3,7 +3,7 @@ import { CustomerProjectsRegistry } from '../customer-link/customer-link.public'
 import { ProjectsCustomerService } from './projects.customer.service';
 
 /**
- * Binds this module's customer service to the customer link (`F5-19`): once a deal is won, the
+ * Binds this module's customer service to the customer link: once a deal is won, the
  * link reads its phase, its progress and its solar file from here. The link module imports
  * nothing of projects — it holds the registry this registers with — so the two never form a cycle.
  */

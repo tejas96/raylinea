@@ -5,7 +5,7 @@ import { aStaffedCompany, openStudioWorld, preset, type StudioWorld } from '../s
 import { skipWithoutDatabase } from '../support/fixture';
 
 /**
- * A person's studio picks (`T-M05-002`, part b), over HTTP: the helpers turned off and how a number
+ * A person's studio picks, over HTTP: the helpers turned off and how a number
  * is set are the person's own, kept on their account, so they come back in every session; a person
  * changes only their own; a pick the studio does not know is refused with the field it names.
  */

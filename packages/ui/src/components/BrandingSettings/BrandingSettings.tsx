@@ -20,7 +20,7 @@ type PageProps = BrandingSettingsProps & { partSwitch: FocusAfter };
 const BRANDING_WIDE_FROM = 956;
 
 /**
- * The Branding page body (`SCR-M01-18`): what the tenant's customers get, drawn from its own
+ * The Branding page body: what the tenant's customers get, drawn from its own
  * values, and the one part being edited. It measures the room the shell gives it, never the
  * window: below the pair's room it is the phone's column (the 375 frames) — the stage, its
  * switch, the part's switch and fields, the profile row, then the closing line or the sticky act

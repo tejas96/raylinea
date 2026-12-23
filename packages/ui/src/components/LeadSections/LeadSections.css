@@ -1,4 +1,4 @@
-/* LeadSections — the lead's six sections (`M02-32`): an underlined tab strip that scrolls sideways
+/* LeadSections — the lead's six sections: an underlined tab strip that scrolls sideways
    on a phone rather than wrapping, each count in mono, over one tile holding the section in view. */
 
 .hg-lead-sections {

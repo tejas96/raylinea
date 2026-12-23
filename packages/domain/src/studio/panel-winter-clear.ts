@@ -5,7 +5,7 @@ import type { PanelKind, PanelRow } from './panels';
 
 /**
  * Whether a row put down on a flat roof and the rows that stand there keep out of each other's shade at
- * midwinter (`T-M05-004`): seen from the sun neither stands before the other, at any of those hours.
+ * midwinter: seen from the sun neither stands before the other, at any of those hours.
  */
 
 interface Corner extends GroundPoint {

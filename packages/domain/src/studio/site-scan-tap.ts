@@ -14,7 +14,7 @@ import {
 } from './site-roof-reads';
 
 /**
- * What a tap in LiDAR meets on the scan where no drawn roof stands (`T-M05-002`): a scan building
+ * What a tap in LiDAR meets on the scan where no drawn roof stands: a scan building
  * a drawn roof stands on — that roof's sheet opens — or one no roof is drawn on, with its height
  * from its ground: one, where one roof plane fits the scan cleanly, else the scan's low and high in
  * it, as a sloped roof's sheet says; `null` where the scan reads no roof. `null` on a tree or the

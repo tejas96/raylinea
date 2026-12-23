@@ -4,8 +4,8 @@ import type { TaxPack } from './pack';
 const SEQUENCE_DIGITS = 6;
 
 /**
- * The statutory financial year a moment falls in, on the market's own clock (`F1-30`) — read
- * through `localDate`, the one place a zone's wall clock is asked (`F3-19`). A year that
+ * The statutory financial year a moment falls in, on the market's own clock — read
+ * through `localDate`, the one place a zone's wall clock is asked. A year that
  * opens in January is its calendar year (`2026`); any other is named by the two years it spans
  * (`2026-27`, the Indian year that opens 1 April 2026).
  */
@@ -32,7 +32,7 @@ export function invoiceNumber(fiscalYear: string, sequence: number): string {
 }
 
 /**
- * A credit note's number (`M12-47`): its own consecutive series per fiscal year, marked `CN` so it
+ * A credit note's number: its own consecutive series per fiscal year, marked `CN` so it
  * never reads as an invoice's (`CN-2026-27/000001`).
  */
 export function creditNoteNumber(fiscalYear: string, sequence: number): string {

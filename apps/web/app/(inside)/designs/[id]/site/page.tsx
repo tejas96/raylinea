@@ -2,7 +2,7 @@ import { SITE_DETAILS_FROM_PROPOSALS } from '../../../../../features/shell';
 import { SiteDetailsScreen } from '../../../../../features/studio';
 
 /**
- * Route entry for /designs/<id>/site — routing only (`SCR-M05-01`): the Site details a design starts
+ * Route entry for /designs/<id>/site — routing only: the Site details a design starts
  * with; `?from=proposals` when the Proposals page made it, so its Cancel returns there.
  */
 export default async function SiteDetailsPage({

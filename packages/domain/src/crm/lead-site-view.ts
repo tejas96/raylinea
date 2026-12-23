@@ -1,6 +1,6 @@
 import type { AreaRef } from '../format/areas';
 
-/** The lead's site as its read carries it (`M06-09`, `M06-16`): typed once, each fact a gap while null. */
+/** The lead's site as its read carries it: typed once, each fact a gap while null. */
 export interface LeadSiteFacts {
   readonly address: string | null;
   readonly area: AreaRef | null;
@@ -11,7 +11,7 @@ export interface LeadSiteFacts {
 
 /** The Site section's facts: where the system goes and what supply it meets. */
 export interface LeadSiteView extends LeadSiteFacts {
-  /** The customer confirmed the address when the visit was booked (`M02-46`). */
+  /** The customer confirmed the address when the visit was booked. */
   readonly confirmed: boolean;
 }
 

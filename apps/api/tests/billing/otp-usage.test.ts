@@ -21,8 +21,7 @@ import { bootHttp, type Http, skipWithoutHarness } from '../support/http';
 import { silentLogger } from './support';
 
 /**
- * A sign-in code is a company's OTP usage once it signs a person in to that company (`M12-33`,
- * owner ruling 2026-11-04): metered once, keyed by its challenge, never billed. A code for a person
+ * A sign-in code is a company's OTP usage once it signs a person in to that company (owner ruling 2026-11-04): metered once, keyed by its challenge, never billed. A code for a person
  * with no company is the platform's own cost and meters nothing.
  */
 
@@ -44,7 +43,7 @@ const fixture: Fixture = {
   challenges: [memberCode, lonerCode],
 };
 
-describe.skipIf(skip)('a sent sign-in code is the company’s OTP usage (M12-33)', () => {
+describe.skipIf(skip)('a sent sign-in code is the company’s OTP usage', () => {
   let pools: ReturnType<typeof openPools>;
   let http: Http;
 

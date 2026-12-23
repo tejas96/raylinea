@@ -26,7 +26,7 @@ const halted = (overrides: Partial<NoticeClock> = {}) =>
 
 const day = (n: number) => FAILED + n * MS_PER_DAY;
 
-describe('nextNotice — the dunning ladder (M12-39)', () => {
+describe('nextNotice — the dunning ladder', () => {
   it('tells each rung of the grace on its day, once', () => {
     const told: string[] = [];
     let last: number | null = null;
@@ -90,7 +90,7 @@ describe('nextNotice — the dunning ladder (M12-39)', () => {
   });
 });
 
-describe('nextNotice — the trial nudges (M12-42)', () => {
+describe('nextNotice — the trial nudges', () => {
   const ENDS = Date.UTC(2026, 3, 1, 9);
   const trial = (state: 'trialing' | 'expired', trialEndsAt = ENDS): NoticeClock => ({
     state,
@@ -130,7 +130,7 @@ describe('nextNotice — the trial nudges (M12-42)', () => {
   });
 });
 
-describe('the pack’s SMS texts (M12-40, M12-41)', () => {
+describe('the pack’s SMS texts', () => {
   it("the day-4 pack text was written for the matrix's paused set", () => {
     expect(pauseNoticeOf('past_due_metered_paused').paused).toEqual([
       'voice_agent',
@@ -146,7 +146,7 @@ describe('the pack’s SMS texts (M12-40, M12-41)', () => {
       const text = IN_BILLING_NOTICE_TEXTS[notice]?.text;
       expect(Object.keys(text ?? {}).sort(), notice).toEqual(['en', 'hi', 'mr']);
       expect(text?.en, notice).not.toMatch(/launch price/i);
-      // An api of the release before still texts this one; it must say nothing either (`D396`).
+      // An api of the release before still texts this one; it must say nothing either.
       expect(IN_BILLING_NOTICE_TEXTS[notice]?.whileProtected, notice).toBeNull();
     }
   });

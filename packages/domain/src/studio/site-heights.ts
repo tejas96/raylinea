@@ -10,7 +10,7 @@ import { sameCorners } from './roof-scene-motion';
 import type { SiteDataStamp } from './site-data';
 
 /**
- * A drawn roof stands at its real height (`T-M05-002`, part g): what the height map read inside
+ * A drawn roof stands at its real height: what the height map read inside
  * it — its top above its building's ground — set as the system's value, `derived`. A person's
  * value is never replaced; a reset hands the roof back to the data. A roof on a roof stands its
  * top less the roof under it. The data's heights stand aside where a person said the building
@@ -300,7 +300,7 @@ export type SiteFitLine = 'off' | 'unclear' | 'above' | 'below';
  * height there is not the roof's, so it is never offered. Then the map far above or below the roof,
  * with the map's height to use — where that height is one to trust: a clear read, or a flat deck's
  * level. Else an unclear read is said. How far the scan sits from a roof near it is LiDAR's to
- * show, where the two stand together (`T-M05-002g`).
+ * show, where the two stand together.
  */
 export function siteFitLineOf(fit: SiteFit | null): SiteFitLine | null {
   if (fit === null) return null;

@@ -99,7 +99,7 @@ function VersionRow(props: Ready & { version: ProposalVersionSummary; newest: bo
   );
 }
 
-/** A proposal's versions, on the phone (`SCR-M06-16`). */
+/** A proposal's versions, on the phone. */
 export function ProposalVersions(props: ProposalVersionsProps) {
   const { read, words } = props;
   if (read.kind === 'loading') {

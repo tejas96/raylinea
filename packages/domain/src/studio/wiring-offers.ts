@@ -13,7 +13,7 @@ import type { ModelRefusal, NoPlan } from './wiring-shapes';
 import { phasesOrGuess, supplyRefuses } from './wiring-supply';
 
 /**
- * Which inverter the studio offers for a roof (`T-M05-006`), and how many of it. Price never decides: who
+ * Which inverter the studio offers for a roof, and how many of it. Price never decides: who
  * may not see prices would learn their order.
  */
 

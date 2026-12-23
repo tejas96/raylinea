@@ -1,5 +1,5 @@
 /**
- * My Day's words (`MyDayWords`, `SCR-M07-01`, `M07-01`…`M07-06`): the next-up hero, the three
+ * My Day's words (`MyDayWords`): the next-up hero, the three
  * bands, each task's why, and the call's quick ask.
  */
 import type { MyDayItem } from '@raylinea/contracts';

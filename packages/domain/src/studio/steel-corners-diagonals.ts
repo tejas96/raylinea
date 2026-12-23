@@ -1,7 +1,7 @@
 import type { P2 } from './steel-maker-input';
 
 /**
- * The two diagonals of a table's legs on the leg plan (`T-M05-005`), to square it: the longest, and
+ * The two diagonals of a table's legs on the leg plan, to square it: the longest, and
  * the one across it.
  */
 

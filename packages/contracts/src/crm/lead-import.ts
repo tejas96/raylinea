@@ -18,10 +18,10 @@ import { importDuplicateChoiceSchema } from './vocabulary';
 const c = initContract();
 
 /*
- * The lead import (`M02-18`…`M02-21`, `SCR-M02-05`): the catalog import's shape and machine, lifted.
+ * The lead import: the catalog import's shape and machine, lifted.
  * A stored spreadsheet becomes a job read in the background; the wizard
  * maps its columns, the preview counts the rows and the duplicates by phone, and the run lands them
- * with one bulk choice for duplicates — skip, or log as enquiry; never keep both (`M02-20`).
+ * with one bulk choice for duplicates — skip, or log as enquiry; never keep both.
  */
 
 /** A field each column fills (`crm/lead-import-fields.ts`). */
@@ -51,7 +51,7 @@ export const leadImportMappingSchema = z
   .strict();
 export type LeadImportMappingWrite = z.infer<typeof leadImportMappingSchema>;
 
-/** Run the previewed rows with the one choice every duplicate follows (`M02-20`); skip unless said. */
+/** Run the previewed rows with the one choice every duplicate follows; skip unless said. */
 export const leadImportRunSchema = z
   .object({ duplicateChoice: importDuplicateChoiceSchema.default('skip') })
   .strict();
@@ -59,7 +59,7 @@ export type LeadImportRun = z.infer<typeof leadImportRunSchema>;
 
 /**
  * One job, the read the wizard polls. `sheets` is null until the file is read; `counts` until the
- * preview pass has judged the rows — "N rows · M duplicates by phone" (`M02-19`); `run` until it
+ * preview pass has judged the rows — "N rows · M duplicates by phone"; `run` until it
  * is run; `results` until the run completes — how many landed, were logged, skipped or rejected.
  */
 const leadImportShape = {

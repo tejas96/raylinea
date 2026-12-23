@@ -1,6 +1,6 @@
 import { MS_PER_DAY } from '../format/zone';
 /**
- * A team invitation (`M01-12`, `M01-13`): its states, how long it lives and the one cap on
+ * A team invitation: its states, how long it lives and the one cap on
  * sending, as numbers and decisions both platforms obey. Time enters as `now: number`, epoch
  * milliseconds; nothing here reads a clock or a store.
  *
@@ -17,9 +17,9 @@ export const INVITATION_STATUSES = [
 ] as const;
 export type InvitationStatus = (typeof INVITATION_STATUSES)[number];
 
-/** `M01-12` — an invitation lives seven days from the send; the Team screen derives its expiry from this. */
+/** An invitation lives seven days from the send; the Team screen derives its expiry from this. */
 export const INVITATION_EXPIRY_DAYS = 7;
-/** `M01-04` — invite sends are capped per tenant per day. */
+/** Invite sends are capped per tenant per day. */
 export const INVITATIONS_PER_TENANT_PER_DAY = 50;
 
 /** When an invitation sent at `sentAt` stops being acceptable. */
@@ -32,7 +32,7 @@ export function invitationsSince(now: number): number {
   return now - MS_PER_DAY;
 }
 
-/** Whether a tenant that sent `sentSince` invitations in the window may send another (`M01-04`). */
+/** Whether a tenant that sent `sentSince` invitations in the window may send another. */
 export function inviteCapReached(sentSince: number): boolean {
   return sentSince >= INVITATIONS_PER_TENANT_PER_DAY;
 }
@@ -49,7 +49,7 @@ export function invitationStatus(life: InvitationLife, now: number): InvitationS
 }
 
 /**
- * Where the link in the invite message lands (`M01-13`) — one path the message composer and the
+ * Where the link in the invite message lands — one path the message composer and the
  * web route share, so the two can never point at different places.
  */
 export function inviteLandingPath(token: string): string {

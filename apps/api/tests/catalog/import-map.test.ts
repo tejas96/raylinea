@@ -1,5 +1,5 @@
 /*
- * The import's mapping and its matching pass as a step (`T-M01-030d` AC-8, AC-11), against REAL
+ * The import's mapping and its matching pass as a step, against REAL
  * state: a mapping that fits its sheet hands the pass to the workflow in the job's transaction; one
  * that does not, or a job not ready for one, is refused with nothing written; a newer mapping
  * supersedes a pass still running; a retried pass writes its rows once; and only the outright

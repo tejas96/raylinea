@@ -33,7 +33,7 @@ import {
 } from './support';
 
 /**
- * Subscription invoicing, against a migrated database (`M12-09`, `M12-44`, `M12-45`): every
+ * Subscription invoicing, against a migrated database: every
  * recorded payment issues its invoice in its own transaction, numbered in one gapless series a
  * fiscal year. Every moment sits in 1971, a fiscal year no other suite issues in, so the series
  * this suite reads is its own.
@@ -60,7 +60,7 @@ const OURS = { registrationType: 'IN_GST', value: '27AAACH7409R1ZV' };
 const REGISTERED = { ...IN_PACK, tax: { ...IN_PACK.tax, platformRegistration: OURS } };
 const THEIRS = '29ABCDE1234F1Z5';
 
-describe.skipIf(skip)('subscription invoicing (M12-09, M12-44, M12-45)', () => {
+describe.skipIf(skip)('subscription invoicing', () => {
   let pools: ReturnType<typeof openPools>;
   let companies: Company[] = [];
 

@@ -12,7 +12,7 @@ import {
   stepNumberOf,
 } from '../../src/proposals/steps';
 
-describe('the eleven steps (M06-07…M06-17) and Quick mode’s four (M06-18)', () => {
+describe('the eleven steps and Quick mode’s four', () => {
   it('Quick mode presents exactly steps 1, 3, 8 and 10', () => {
     expect(presentedSteps(true).map(stepNumberOf)).toEqual([1, 3, 8, 10]);
   });
@@ -27,7 +27,7 @@ describe('the eleven steps (M06-07…M06-17) and Quick mode’s four (M06-18)', 
   });
 });
 
-describe('pagesPrinted — the cover, the price and the terms always print (T-M06-017)', () => {
+describe('pagesPrinted — the cover, the price and the terms always print', () => {
   it('every section included prints all nine, in order', () => {
     expect(pagesPrinted(PROPOSAL_SECTIONS)).toEqual(PROPOSAL_PAGES);
   });

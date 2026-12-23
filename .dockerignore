@@ -51,8 +51,7 @@ apps/mobile/android
 coverage
 *.log
 
-# Docs. The server images render none of it, and docs/ alone is a large tree of markdown.
-docs
+# Docs. The server images render none of it.
 README.md
 
 # The pinned tools a gate downloads: large, and not application code.

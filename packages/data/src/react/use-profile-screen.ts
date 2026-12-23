@@ -24,14 +24,14 @@ export interface ProfileRoleCard extends RoleCardRead {
 }
 
 /**
- * Profile & preferences (`SCR-M01-11`) as both screens draw it, assembled once (Law 11, `F7-30`):
+ * Profile & preferences as both screens draw it, assembled once:
  * the person, the preferences and where each came from, the push switches, the photo, the name and
  * photo editor and the role card.
  */
 export interface ProfileScreen {
   readonly user: SessionUser;
   readonly view: ProfilePreferencesView;
-  /** The preferences whose last save was refused; each shows on the control that made it (D219). */
+  /** The preferences whose last save was refused; each shows on the control that made it. */
   readonly refused: readonly ProfilePreference[];
   readonly push: PushPreferences;
   readonly photo: SavedPhoto;

@@ -1,4 +1,4 @@
-/** What the evening-before crew message needs before it can be composed (`F5-68`). */
+/** What the evening-before crew message needs before it can be composed. */
 export const CREW_MESSAGE_FACTS = ['start_time', 'duration', 'crew_lead', 'crew'] as const;
 export type CrewMessageFact = (typeof CREW_MESSAGE_FACTS)[number];
 

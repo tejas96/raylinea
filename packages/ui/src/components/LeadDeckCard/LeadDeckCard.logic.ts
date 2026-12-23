@@ -18,7 +18,7 @@ export function peeksOf(behind: number): number {
 
 /**
  * The age ring's fill: how far the lead is through the 24 hours before its owner is told
- * (`M02-50`) — full once past them.
+ * — full once past them.
  */
 export function ageShareOf(elapsedMs: number): number {
   return Math.min(1, Math.max(0, elapsedMs / UNASSIGNED_ESCALATES_AFTER_MS));
@@ -52,14 +52,14 @@ export function waitingLeadOf(
 }
 
 /**
- * The stage's keys as their caps read (`SCR-M02-02` desktop): the digits give to the first nine
+ * The stage's keys as their caps read (on the desktop): the digits give to the first nine
  * faces, J bins, the down arrow moves to the next lead. Key caps, not words — the same on every
  * keyboard layout the app is used with.
  */
 export const DECK_KEY_CAPS = { give: '1–9', junk: 'J' } as const;
 
 /**
- * The line an inbox act draws in its lead's card, row or tile (`M02-67`): what is being done while
+ * The line an inbox act draws in its lead's card, row or tile: what is being done while
  * the server has it; once back undone, why — with *Try again* where sending it again may land (no
  * answer came, or the server refused it), and a way to clear it always.
  */

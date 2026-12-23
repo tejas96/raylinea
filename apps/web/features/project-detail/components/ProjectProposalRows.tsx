@@ -16,7 +16,7 @@ import { openExternal } from '../../../lib/open-external';
 import { proposalVersionsPath } from '../../shell';
 
 /**
- * What a project says of its proposal on the web (`T-M06-025`, `T-F5-002`), drawn by the shared
+ * What a project says of its proposal on the web, drawn by the shared
  * `ProjectProposalSection`: the web's own parts are the router, the chat opened in a tab, the
  * clipboard, a language named by `Intl` and the toast.
  */

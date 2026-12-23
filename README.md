@@ -19,13 +19,8 @@ those before your first non-trivial change, not after.
 
 | Question | Folder |
 |---|---|
-| What does the product do? | [`docs/prd/`](docs/prd/) — **the source of truth**; every row carries its own ruling |
-| What am I building next? | [`docs/tasks/`](docs/tasks/) and [`docs/build-order.md`](docs/build-order.md) |
-| How is the repo built? | [`docs/engineering/`](docs/engineering/) — start at [`docs/README.md`](docs/README.md) |
-| Where does this new file go? | [`docs/engineering/architecture.md`](docs/engineering/architecture.md) §4 |
+| How is the repo built, and where does a new file go? | [Repo map](#repo-map), then that package's `CLAUDE.md` |
 | What are the rules? | [`CLAUDE.md`](CLAUDE.md) |
-
-`docs/engineering/` never holds product truth. Where it and `docs/prd/` disagree, `docs/prd/` wins.
 
 ## Contents
 
@@ -54,7 +49,7 @@ authoritative doc for that layer; this table is only the index.
 | `apps/api` | NestJS modular monolith — the only tenant-facing HTTP surface | [apps/api/CLAUDE.md](apps/api/CLAUDE.md) |
 | `apps/web` | Next.js App Router — pure frontend/BFF, no domain logic | [apps/web/CLAUDE.md](apps/web/CLAUDE.md) |
 | `apps/mobile` | Bare React Native (iOS + Android), no Expo — field-first app | [apps/mobile/CLAUDE.md](apps/mobile/CLAUDE.md) |
-| `apps/worker` | NestJS standalone worker — durable orchestration (Temporal, ADR-0025) + heavy compute | [apps/worker/CLAUDE.md](apps/worker/CLAUDE.md) |
+| `apps/worker` | NestJS standalone worker — durable orchestration (Temporal) + heavy compute | [apps/worker/CLAUDE.md](apps/worker/CLAUDE.md) |
 | `packages/contracts` | ts-rest + Zod API contracts — the single source of truth for the API surface | [packages/contracts/CLAUDE.md](packages/contracts/CLAUDE.md) |
 | `packages/data` | Frontend SDK — the **only** data path for web + mobile: transport, ts-rest client, repositories, session, React Query adapter | [packages/data/CLAUDE.md](packages/data/CLAUDE.md) |
 | `packages/db` | Drizzle schema + append-only SQL migrations + RLS/tenancy — `0001` is the market pack; the identity spine follows | [packages/db/CLAUDE.md](packages/db/CLAUDE.md) |
@@ -64,10 +59,7 @@ authoritative doc for that layer; this table is only the index.
 | `packages/theme` | Tokens, semantic layer and the RN theme object — GENERATED from the live design system, never hand-edited | — |
 | `packages/ui` | The design system, BOTH platforms: one folder per component as `<Name>.tsx` (web) + `<Name>.native.tsx` (RN) over one shared `<Name>.types.ts` | — |
 | `tests/invariants` | Cross-cutting invariant checks (tenancy, enum parity, schema parity, format rendering) against real state | [tests/invariants/CLAUDE.md](tests/invariants/CLAUDE.md) |
-| `<package>/tests` | Unit tests, frozen: kept, never run by a check, none added | [architecture](docs/engineering/architecture.md) |
-| `docs/` | How THIS REPO is built — architecture, tech stack, gates, ADRs | — |
-| `docs/prd/` | **What the product does** — product overview, personas, journey, 8 foundations, 13 modules, and the screens register | — |
-| `docs/tasks/` | Per-module build tasks, written to as work completes | — |
+| `<package>/tests` | Unit tests, frozen: kept, never run by a check, none added | [CLAUDE.md](CLAUDE.md) §3 |
 | `.claude/` | The review and QA agents, rules and the dev-server launch file | [CLAUDE.md](CLAUDE.md) §6 |
 
 ## Prerequisites
@@ -138,7 +130,7 @@ pnpm --filter @raylinea/web dev        # Next.js, http://localhost:3002
 pnpm --filter @raylinea/mobile start   # Metro bundler (default port 8081)
 pnpm --filter @raylinea/mobile ios     # or: android — builds + launches on a simulator
 pnpm --filter @raylinea/worker dev     # NestJS worker, no HTTP surface
-# Local Temporal stack (ADR-0025) — decisions, runbooks and proofs: infra/temporal/README.md
+# Local Temporal stack — decisions, runbooks and proofs: infra/temporal/README.md
 pnpm infra:up
 ```
 
@@ -177,8 +169,7 @@ chasing one down — not as an invitation to change it.
 `.claude/launch.json` mirrors the api/web ports for this repo's browser-preview tooling — if
 you ever change either port, update that file too.
 
-Production ports belong to the deploy config the Oracle hosting task writes
-(`docs/tasks/deferred.md` D50); no deploy config exists yet.
+Production ports belong to the deploy config the Oracle hosting work writes; no deploy config exists yet.
 
 ## Environment variables
 
@@ -351,7 +342,7 @@ every test) — CI's `quality` job runs it. See
 ## Git workflow
 
 Work starts on a branch off `main` and ends with a PR. The owner approves the plan and every commit;
-Claude then pushes and opens the PR; the owner merges. `main` is PR-only. A PR is one complete block of the build order, never half of one. Full detail:
+Claude then pushes and opens the PR; the owner merges. `main` is PR-only. A PR is one complete piece of work, never half of one. Full detail:
 [`CLAUDE.md`](CLAUDE.md) §3, §4.
 
 ## Where to find things
@@ -359,19 +350,6 @@ Claude then pushes and opens the PR; the owner merges. `main` is PR-only. A PR i
 | Doc | Covers |
 |---|---|
 | [`CLAUDE.md`](CLAUDE.md) | The constitution — rules governing every change in this repo |
-| [`docs/prd/01-product-overview.md`](docs/prd/01-product-overview.md) | Product vision, V1 scope, non-goals — and the **glossary** (EPC, tenant, market pack, tranche, provenance tier) |
-| [`docs/prd/registers/screens.md`](docs/prd/registers/screens.md) | **The screen register** — every screen, marked V1 or V2, and where every requirement lands |
-| [`docs/build-order.md`](docs/build-order.md) | Build order across modules |
-| [`docs/engineering/architecture.md`](docs/engineering/architecture.md) | **The spine** — package registry, dependency direction, platform rules (RN/Next.js), and where new code goes |
-| `docs/engineering/02-system-architecture.md` | How the system runs — request path, tenancy, background work, storage |
-| `docs/engineering/03-tech-stack.md` | Every technology choice, pinned and justified |
-| `docs/engineering/08-security-and-tenancy.md` | Security & tenancy model |
-| [`docs/engineering/17-ui-architecture-v2.md`](docs/engineering/17-ui-architecture-v2.md) | The UI layer: theme, primitives, the 122 components, and the gates that hold them |
-| [`docs/prd/foundations/F3-localization.md`](docs/prd/foundations/F3-localization.md) | i18n law (EN/HI/MR) |
-| [`docs/prd/foundations/F7-design-language.md`](docs/prd/foundations/F7-design-language.md) | Design language |
-| `docs/engineering/forward-compat.md` | What each module's first migration must satisfy so later modules aren't blocked |
-| `docs/engineering/adr/` | Why each architecture choice was made — reference only |
-| [`docs/README.md`](docs/README.md) | **The docs map** — every file under `docs/`, and whether it is pinned or live |
 | each package's `CLAUDE.md` → `## Traps` | **Troubleshooting** — the live traps where they bite, each with its fix |
 | `packages/contracts/openapi/openapi.json` | The API surface as OpenAPI 3.0.2 — emitted from the contract and gate-checked; no Swagger UI is served |
 
@@ -386,7 +364,7 @@ likely to bite a newcomer immediately.
 | `apps/api` | `pnpm dev` runs via `tsx` (esbuild) — **no decorator metadata**, so every constructor param needs an explicit `@Inject(Token)`, including framework types like `Reflector` |
 | `apps/web` | Never author business logic here — shared decisions/formatters/policy import from `@raylinea/domain`; writing one inline is the defect |
 | `apps/mobile` | Repository types are **inferred from contracts**, never hand-declared — a hand-written interface silently drifts when the contract changes |
-| `apps/worker` | Orchestration is Temporal (ADR-0025). `bullmq`/`@nestjs/bullmq` are **banned outright** (`no-bullmq`); a module never builds its own Temporal connection (`temporal-client-fenced`), and a workflow file must stay deterministic — no `node:*`, no db |
+| `apps/worker` | Orchestration is Temporal. `bullmq`/`@nestjs/bullmq` are **banned outright** (`no-bullmq`); a module never builds its own Temporal connection (`temporal-client-fenced`), and a workflow file must stay deterministic — no `node:*`, no db |
 | `packages/contracts` | Zod is pinned to 3.25.x — `zod/v4` exists in the ecosystem but is banned here (ts-rest's Zod-4 support isn't stable yet) |
 | `packages/db` | pgEnum values must hand-mirror `packages/contracts`' `z.enum`s — enforced only at runtime by `tests/invariants`, not by any import-time check |
 | `packages/domain` | Zero workspace imports, by design — importing `packages/contracts` from here would create a cycle |

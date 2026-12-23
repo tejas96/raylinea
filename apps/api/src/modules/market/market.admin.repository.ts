@@ -14,7 +14,7 @@ import { ADMIN_DB } from '../../common/db/admin.token';
 const PUBLISH_LOCK_KEY = 827_012_502;
 
 /**
- * The ONE writer of the pack tables (`F1-12`). It rides the admin pool because the pack is
+ * The ONE writer of the pack tables. It rides the admin pool because the pack is
  * platform-authored reference data that no tenant role may write: `app_user` holds SELECT
  * only, and the owner role writes through here alone, from the publish command.
  */

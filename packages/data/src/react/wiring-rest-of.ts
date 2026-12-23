@@ -18,7 +18,7 @@ import type {
   WiringScreen,
 } from './wiring-screen-view';
 
-/** The Wiring step's foot (`T-M05-006`): what stands at rest, what is in hand over it, and what Esc closes. */
+/** The Wiring step's foot: what stands at rest, what is in hand over it, and what Esc closes. */
 
 /** The panels of a design. */
 export const panelsIn = (document: StudioDocument | null): number =>

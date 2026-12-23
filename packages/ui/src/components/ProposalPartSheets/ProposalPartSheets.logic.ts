@@ -8,7 +8,7 @@ import {
 } from '@raylinea/domain';
 import type { ProposalPartPickerProps } from './ProposalPartSheets.types';
 
-/** How one of a line's print facts is typed in the edit sheet (`M06-29`). */
+/** How one of a line's print facts is typed in the edit sheet. */
 export type PartFieldKind =
   | { readonly kind: 'number'; readonly unit?: string; readonly precision: number }
   | { readonly kind: 'text' }
@@ -33,7 +33,7 @@ const choice = (key: string, values: readonly string[]): PartField => ({
 /** The supply phases an inverter may carry, as the edit sheet offers them. */
 const PHASES = ['1', '3'] as const;
 
-/** `M06-29`'s census, a kind at a time, in the order the sheet draws them. Units are never translated. */
+/** The census, a kind at a time, in the order the sheet draws them. Units are never translated. */
 const FIELDS: Readonly<Record<ComponentCategory, readonly PartField[]>> = {
   panel: [number('wattPeak', 'Wp'), choice('technology', PANEL_TECHNOLOGIES), text('warranty')],
   inverter: [
@@ -102,7 +102,7 @@ export function partPickerOptionsOf(
     key: choice.key,
     brand: choice.brand,
     line: choice.line,
-    /* The first scheme the item holds is its mark — the one a subsidy-path proposal checks (`F1-34`). */
+    /* The first scheme the item holds is its mark — the one a subsidy-path proposal checks. */
     ...(choice.schemes[0] === undefined ? {} : { mark: choice.schemes[0] }),
     picked: choice.picked,
   }));

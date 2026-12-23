@@ -13,7 +13,7 @@ const NO_FAULTS: readonly PanelFault[] = [];
 const NO_ROWS: readonly PanelRow[] = [];
 
 /**
- * The placed panels that no longer fit (`T-M05-004`, S28), checked off the page's thread after each
+ * The placed panels that no longer fit, checked off the page's thread after each
  * change, in every step. Until a check is in, the last one stands for the rows that have not changed
  * since: a mark is never left on a row a person has just put right.
  */

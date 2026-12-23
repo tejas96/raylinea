@@ -5,7 +5,7 @@ import { BillingDenial, shellBillingOf, useFormat } from '@raylinea/ui';
 import { useBillingStripAdapter } from '../use-billing-strip-adapter';
 
 /**
- * The one denial (`SCR-SHELL-06`, `M12-21`): any save the billing gate refuses, on any screen,
+ * The one denial: any save the billing gate refuses, on any screen,
  * rises as a sheet. Mounted once beside the navigator; its act is the strip's.
  */
 export function BillingDenialHost() {

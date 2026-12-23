@@ -1,4 +1,4 @@
-/* CatalogItems — Catalog settings' Items panel and the strip both panels open with (`SCR-M01-15`).
+/* CatalogItems — Catalog settings' Items panel and the strip both panels open with.
    The panel sizes itself from its own room: beside the 1536 settings list it has about 1100, on a
    phone 343 (`CATALOG_WIDE_FROM` decides which answer the markup draws). */
 

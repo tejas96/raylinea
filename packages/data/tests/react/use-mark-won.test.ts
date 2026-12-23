@@ -10,9 +10,9 @@ import { LEAD_ID, PEOPLE, PROJECT_ID, READER } from './projects-fixtures';
 import { answerNext, mountedOver, origin, readsOf, settle } from './projects-origin';
 
 /**
- * *Mark won* (`M07-62`) through the real client: who can manage the project, read only
+ * *Mark won* through the real client: who can manage the project, read only
  * while the sheet is open; the send with its retry key, so a second tap after a dropped answer
- * finds the project the first made (`F4-07`); and each refusal as the sheet says it.
+ * finds the project the first made; and each refusal as the sheet says it.
  */
 
 const DRAFT: MarkWonDraft = {
@@ -175,7 +175,7 @@ describe('Mark won — refusals as the sheet says them', () => {
       'value_not_accepted',
       { status: 422, body: leadRefused('value_not_accepted_version') },
     ],
-    // The plan's limit is told once, by the app's billing denial (`M12-21`): the sheet adds no line.
+    // The plan's limit is told once, by the app's billing denial: the sheet adds no line.
     ['403 ENTITLEMENT_BLOCKED', null, { status: 403, body: blocked }],
     [
       '400 VALIDATION_FAILED on the value',

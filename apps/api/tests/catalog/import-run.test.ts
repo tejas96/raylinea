@@ -1,5 +1,5 @@
 /*
- * The import's run (`T-M01-030f` AC-1, D2), against REAL state: a previewed job runs, its settled
+ * The import's run, against REAL state: a previewed job runs, its settled
  * rows land in the catalog — a platform match as a dated price on the tenant's override, an own SKU
  * match as a dated price on it, a new product as a SKU with its first price — every other row is
  * left out, the progress moves batch by batch, and the person who pressed import is the actor. A
@@ -174,7 +174,7 @@ describe.skipIf(skip)('running an import, against a migrated database', () => {
       [ROW.made, 'product_created'],
       [ROW.broken, 'left_out'],
     ]);
-    // A price is dated the day its step writes it (`T-M01-030f` D3), read after the steps ran.
+    // A price is dated the day its step writes it, read after the steps ran.
     const writtenDay = localDate(Date.now(), 'Asia/Kolkata');
     const [override] = await pools.admin.db
       .select()

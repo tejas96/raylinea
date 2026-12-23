@@ -12,7 +12,7 @@ import { useTenantId } from './use-tenant-id';
 export type ProposalRead = Exclude<Read<ProposalDetail>, { readonly kind: 'empty' }>;
 
 /**
- * The ONE read of a proposal (`SCR-M06-02`…`SCR-M06-19`): the builder, the check, the track screen
+ * The ONE read of a proposal: the builder, the check, the track screen
  * and the document all draw from it, so no two of them can show different facts. Every act writes
  * its own answer here (`proposal-cache.ts`), so the figures on screen are always the server's last.
  * `null` reads nothing — a route whose id has not arrived yet.

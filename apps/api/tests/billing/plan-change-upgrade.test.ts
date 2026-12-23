@@ -9,7 +9,7 @@ import { ConversionHarness, chargeRefOf } from './conversion-harness';
 import { midCycle, PlanScreen } from './plan-change-bench';
 
 /**
- * An upgrade over HTTP (`M12-48`): the review works out the part of this cycle left, the provider's
+ * An upgrade over HTTP: the review works out the part of this cycle left, the provider's
  * payment link collects it, and the charge that pays it moves the row wholly onto the higher plan
  * — its limits live at once, one `proration` invoice, the old mandate told to end at its cycle.
  */
@@ -19,14 +19,14 @@ const skip = skipWithoutDatabase(
   'An upgrade’s part-cycle charge and the limits it makes live are UNPROVEN in this run.',
 );
 
-/** The board's figure: Growth → Pro with 16 of 30 days left (`T-M12-003` decision 3). */
+/** The board's figure: Growth → Pro with 16 of 30 days left. */
 const SAMPLE_CHARGE_MINOR = 320_000;
 const SAMPLE_CHARGE = minorUnits(SAMPLE_CHARGE_MINOR);
 const SAMPLE_DAYS_LEFT = 16;
 const PRO_STORAGE_GB = 250;
 const GROWTH_STORAGE_GB = 50;
 
-describe.skipIf(skip)('an upgrade mid-cycle (M12-48)', () => {
+describe.skipIf(skip)('an upgrade mid-cycle', () => {
   let harness: ConversionHarness;
   let screen: PlanScreen;
 
@@ -95,7 +95,7 @@ describe.skipIf(skip)('an upgrade mid-cycle (M12-48)', () => {
     expect(moved).toMatchObject({ tier: 'pro', cycle: 'monthly', collection: 'mandate' });
     expect(moved?.paidPeriodEnd?.getTime()).toBe(owner.paidPeriodEnd);
     expect(await screen.limitOf(owner.company.tenantId, 'storage_gb')).toBe(PRO_STORAGE_GB);
-    // The old mandate debits its old amount no more (`M12-57`).
+    // The old mandate debits its old amount no more.
     expect(harness.gateway.endsAtCycleEnd(owner.gatewayRef)).toBe(true);
     expect(moved?.mandateEndingAt).not.toBeNull();
 

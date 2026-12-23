@@ -20,7 +20,7 @@ export async function passTheOwnersMark(page: Page, t: Translator): Promise<void
 
 /**
  * The home through the shell's own Home button, never a reload: a reload drops what the page holds,
- * the door's chosen language among it (D304), so a walk that must keep it stays one page load.
+ * the door's chosen language among it, so a walk that must keep it stays one page load.
  */
 export async function openHomeFromShell(page: Page, t: Translator): Promise<void> {
   await page

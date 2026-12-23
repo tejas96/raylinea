@@ -19,7 +19,7 @@ export interface TextareaProps {
   maxLength?: number;
   /**
    * **Which layer supplied this wording** — rendered in the declared field slot: under the field,
-   * above `helper`/`error`, so it survives a validation message appearing. `SCR-M07-09`'s
+   * above `helper`/`error`, so it survives a validation message appearing. The
    * per-language sections are the case: *"Falling back to Hindi"* is which-layer-supplied-this, not
    * free prose in `helper`. Mutually exclusive with an override line, as in `Input`.
    *

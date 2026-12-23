@@ -14,7 +14,7 @@ import { FrameField, NUMBER_LIMITS, type NumberLimit, type Typing } from './Stud
 import { FrameLengthInput } from './StudioSteelFrameLength';
 
 /**
- * The fields of a company frame's form (`T-M05-005`, `E21`, `E37`): who signed, and every limit its
+ * The fields of a company frame's form: who signed, and every limit its
  * signer named, each a field (`FrameField`).
  */
 

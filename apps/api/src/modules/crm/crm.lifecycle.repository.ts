@@ -32,7 +32,7 @@ import type { LeadReader } from './internal/reader';
 /** One lifecycle act: domain's decision on the locked lead, and what follows a decision it allows. */
 export interface LeadActPlan {
   decide(lead: LeadLifecycle, context: LeadActContext): LeadActResult;
-  /** Written in the same transaction after the moves — a wrong number's block (`M02-44`). */
+  /** Written in the same transaction after the moves — a wrong number's block. */
   readonly follows?: (tx: DbTransaction, locked: LockedLead, act: Act) => Promise<void>;
 }
 
@@ -42,7 +42,7 @@ export type LeadActOutcome =
   | { readonly outcome: 'not-found' };
 
 /**
- * The R9 acts and *Mark qualified* (`M02-45`, `M02-49`…`M02-56`) on the runtime pool: the lead is
+ * The R9 acts and *Mark qualified* on the runtime pool: the lead is
  * locked, domain decides on what it finds, and the moves, their history and their timeline entries
  * commit together — or a refusal writes nothing.
  */
@@ -67,7 +67,7 @@ export class CrmLifecycleRepository {
       if (result.kind === 'refused') return { outcome: 'refused', refusal: result.refusal };
       await recordLeadMoves(tx, locked, result, personOf(act), capturedAt);
       await plan.follows?.(tx, locked, act);
-      // A lead that closes takes its proposals off the customer's link (`M06-45`), and its open
+      // A lead that closes takes its proposals off the customer's link, and its open
       // tasks — kept as history — so no one is reminded to work a lead that is out.
       if (isClosed(result.next) && !isClosed(locked.lifecycle)) {
         await withdrawProposalsOfClosedLead(tx, locked, capturedAt);
@@ -78,11 +78,11 @@ export class CrmLifecycleRepository {
   }
 }
 
-/** Call tasks are dials; a number no one may dial has none left open (`M02-44`). */
+/** Call tasks are dials; a number no one may dial has none left open. */
 const DIAL_TASKS = ['call'] as const;
 
 /**
- * A wrong number (`M02-44`): every customer of this company holding the number — a duplicate kept
+ * A wrong number: every customer of this company holding the number — a duplicate kept
  * beside it shares it — is marked, so no lead of theirs offers a dial, and every call task still
  * open on those leads is cancelled, so none is scheduled either.
  */
@@ -123,7 +123,7 @@ export async function blockWrongNumber(
 }
 
 /**
- * A snooze to a new day on a lead already snoozed (`M02-51`): the state stands, so the funnel's
+ * A snooze to a new day on a lead already snoozed: the state stands, so the funnel's
  * history has no move to keep, but the timeline says the wake day moved and to when.
  */
 export function wakeDayMoved(wakeOn: CalendarDate) {
@@ -149,7 +149,7 @@ export function wakeDayMoved(wakeOn: CalendarDate) {
 }
 
 /**
- * A loss (`M07-63`) is audited (`F2-22`) with the loss or not at all; its open tasks are cancelled
+ * A loss is audited with the loss or not at all; its open tasks are cancelled
  * as every close's are.
  */
 export async function closeLost(tx: DbTransaction, locked: LockedLead, act: Act): Promise<void> {
@@ -160,10 +160,10 @@ export async function closeLost(tx: DbTransaction, locked: LockedLead, act: Act)
 }
 
 /**
- * A reopen (`M02-56`) with no task left open — a loss cancelled them all (`M07-63`) — leaves the
+ * A reopen with no task left open — a loss cancelled them all — leaves the
  * lead one next step: a follow-up due now for its owner, or for whoever reopened an unowned lead,
- * so the lead never sits back in the funnel with nothing to do (`M07-06`'s "the next action must
- * already exist and be owned").
+ * so the lead never sits back in the funnel with nothing to do: the next action must
+ * already exist and be owned.
  */
 export async function nextStepAfterReopen(
   tx: DbTransaction,

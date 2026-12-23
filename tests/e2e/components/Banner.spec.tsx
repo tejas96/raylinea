@@ -114,7 +114,7 @@ test('a pill has no action row and reports no form', async ({ mount }) => {
 
 test('a dismissible banner names where focus lands once it has gone', () => {
   const dismissible = (
-    // @ts-expect-error a control that removes itself names where focus lands (T-SHELL-014)
+    // @ts-expect-error a control that removes itself names where focus lands
     <Banner title={title} dismissible onDismiss={() => {}} dismissLabel={title} />
   );
   expect(dismissible).toBeTruthy();
@@ -139,7 +139,7 @@ test('the info kind draws the i glyph and no dismiss', async ({ mount, page }) =
   const drawn = await info.locator('svg').first().innerHTML();
   const glyph = await screen.locator(':scope > .hg-shell-glyph').innerHTML();
 
-  /* The design system's own "i" — never the "!" a state banner on the info tone draws (D267). */
+  /* The design system's own "i" — never the "!" a state banner on the info tone draws. */
   expect(drawn).toBe(glyph);
   await expect(info).toHaveCSS('background-color', await resolvedColour(page, '--info-bg'));
   await expect(info).toHaveCSS('color', await resolvedColour(page, '--info-text'));

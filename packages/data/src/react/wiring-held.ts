@@ -4,7 +4,7 @@ import type { PanelRowShown } from './panel-row-shown';
 import type { WiringGrip, WiringPress } from './wiring-pressing';
 import type { WiringMoves } from './wiring-screen-view';
 
-/** What a finger holds in the Wiring step until it lets go (`T-M05-006`). */
+/** What a finger holds in the Wiring step until it lets go. */
 export interface WiringHeld {
   readonly what: WiringGrip;
   readonly dragTo: (press: WiringPress) => void;

@@ -16,7 +16,7 @@ import { presetName } from './shell';
 import { SIGN_IN } from './sign-in';
 import { TEAM, TEAM_EMPTY_CHIP, type TeamRowWords, teamRowWords, teamStatusWord } from './team';
 
-/** The Team list's words, built once for both apps (`SCR-M01-12`): each screen only places them. */
+/** The Team list's words, built once for both apps: each screen only places them. */
 export interface TeamListWords {
   /** One row's words on the market's clock. */
   row(row: TeamRow): TeamRowWords;

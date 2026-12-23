@@ -2,7 +2,7 @@ import type { PlanChangePreview } from '@raylinea/contracts';
 import { at, GROWTH } from './billing-home';
 
 /**
- * Each pick's preview as `billingPlanChangeContract` shapes it (`SCR-M12-03`), for the plans flow:
+ * Each pick's preview as `billingPlanChangeContract` shapes it, for the plans flow:
  * the board's own figures — Growth monthly, 16 of 30 days left in the cycle.
  */
 const SALE = (list: string) => ({ list, taxRateBasisPoints: null, tax: null, total: list });

@@ -4,7 +4,7 @@ import { loadCatalog } from '../src/languages';
 
 /**
  * Every plural message WRITTEN in a language carries every category that language's plural rules
- * name (`F3-05`, `F3-27`) — a Hindi count with no `one` form renders the `other` sentence for one
+ * name — a Hindi count with no `one` form renders the `other` sentence for one
  * thing. A message still in English is a translation gap, which this does not judge: it falls back
  * to the source string by string. Read against the REAL compiled catalogs.
  */
@@ -52,7 +52,7 @@ async function missingForms(language: UiLanguage): Promise<{ missing: string[]; 
   return { missing, plurals };
 }
 
-describe('plural forms — every category the language names (F3-05)', () => {
+describe('plural forms — every category the language names', () => {
   it.each(UI_LANGUAGES)(
     '%s: every plural message written in it carries every category',
     async (language) => {

@@ -1,7 +1,7 @@
 import type { BatteryFault } from '@raylinea/domain';
 
 /**
- * What is wrong with a battery (`T-M05-006`), in two lines: what it is, and what puts it right. `{nth}` is the
+ * What is wrong with a battery, in two lines: what it is, and what puts it right. `{nth}` is the
  * inverter it hangs on, 0 where it needs no number.
  */
 export const BATTERY_FAULT: Readonly<

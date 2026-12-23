@@ -14,7 +14,7 @@ import type {
 } from './steel-sizes-view';
 
 /**
- * Which sizes stand on the screen now, and where (`T-M05-005`): from far one mark a row; once a
+ * Which sizes stand on the screen now, and where: from far one mark a row; once a
  * row's bays stand wide enough on the screen, each of its sizes; very close to a leg, the names at its
  * joint. The picked part's own always stand. Equal sizes of a row join and count the whole row, so a
  * phone and a laptop say the same. They are laid by the studio's one placing rule (`marks-placed.ts`).

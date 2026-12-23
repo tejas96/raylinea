@@ -8,7 +8,7 @@ import { useInviteForm } from './use-invite-form';
 /**
  * Invite Teammate in Team's life: `useTeamScreen`'s open fact and send under the shared form
  * (`useInviteForm`). A sent invite closes the editor and reads the list again; a 403 shuts it and
- * reads the team again (AC-19). The overlay returns focus to the act that opened it.
+ * reads the team again. The overlay returns focus to the act that opened it.
  */
 export function useTeamInvite(
   invite: TeamInviteEditor,

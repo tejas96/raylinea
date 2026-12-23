@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { searchHitsOf } from '../../src/search/search-hits';
 
 /**
- * The search answer as the view reads it (`F6-20`, `F6-22`): an api built before proposals reads
+ * The search answer as the view reads it: an api built before proposals reads
  * as one that found none, and a standing this build cannot word is never drawn under a wrong one.
  */
 const none = { items: [], total: 0 };

@@ -3,7 +3,7 @@ import type { StudioWeatherWords } from '@raylinea/i18n';
 import type { MarketFormat } from '@raylinea/ui';
 
 /**
- * The weather's figures as a reader reads them (`T-M05-005`): each in the reader's grouping with its
+ * The weather's figures as a reader reads them: each in the reader's grouping with its
  * unit, km/h, km, mm, °C, %, one unit a screen; a length of the roof or the steel in the reader's m or ft.
  */
 

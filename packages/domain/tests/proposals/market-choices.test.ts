@@ -6,7 +6,7 @@ import { incentiveOfferedTo, trancheDueStages } from '../../src/proposals/market
 const { formats, subsidy } = IN_PACK;
 const WITHOUT_CLAIM = PROJECT_STAGE_CHAIN.filter((stage) => stage !== 'incentive_claimed');
 
-describe('trancheDueStages — only the stages this segment’s projects visit (M06-13, T-M06-009)', () => {
+describe('trancheDueStages — only the stages this segment’s projects visit', () => {
   it.each([
     [
       'a home, which claims the incentive: the whole chain',
@@ -40,7 +40,7 @@ describe('trancheDueStages — only the stages this segment’s projects visit (
   });
 });
 
-describe('incentiveOfferedTo — the pack’s rule, there before any price (M06-38)', () => {
+describe('incentiveOfferedTo — the pack’s rule, there before any price', () => {
   it.each([
     ['a home on-grid system', 'residential', 'on_grid', true],
     ['a home hybrid system', 'residential', 'hybrid', true],

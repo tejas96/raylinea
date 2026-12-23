@@ -9,7 +9,7 @@ import { UsageNeeds, UsagePlansRow, UsageRegion } from './UsageRegion';
 import { UsageStanding } from './UsageStanding';
 
 /**
- * The usage screen's body (`SCR-M12-04`). At 375 one column: the cycle line and its one chip, then
+ * The usage screen's body. At 375 one column: the cycle line and its one chip, then
  * `Nothing used yet`, `Needs you`, the two regions' tiles, whose screen this is, and `Bigger plans`.
  * At width the tiles' lane and the standing column (decision 14); a state with no figure is ONE
  * lane. The events of one meter open over either (`UsageLedger`).
@@ -164,7 +164,7 @@ function UsageHead({ view }: { view: UsagePageView }) {
 }
 
 /**
- * Whose screen this is, for a person who is not the Owner (`M12-56`). With no card to land on,
+ * Whose screen this is, for a person who is not the Owner. With no card to land on,
  * `Try again` lands here (`landing`).
  */
 function UsageScope({

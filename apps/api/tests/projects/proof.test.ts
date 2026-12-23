@@ -16,7 +16,7 @@ import {
 } from './support';
 
 /**
- * Install ticks as proof on the wire (`M08-14`, `M08-41`…`M08-45`, ruling 2026-11-10): the first
+ * Install ticks as proof on the wire (ruling 2026-11-10): the first
  * tick moves a dispatched project into Installation and the last into Electrical metering, with no
  * one named as the mover; a tick that lands further back waits for the one tap *Proof came early*
  * asks, and that tap moves only to a stage the files on the project prove.

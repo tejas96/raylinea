@@ -24,9 +24,9 @@ export const taskProvenance = pgEnum('task_provenance', TASK_PROVENANCES);
 const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
 
 /**
- * A follow-up task (`M07-05`): an assignee, a kind, a due time and a status; overdue is derived from
+ * A follow-up task: an assignee, a kind, a due time and a status; overdue is derived from
  * the due time on an open task and never stored. An automatic task names the rule that raised it and
- * lands on a named person, never a pool (`M07-06`); a manual task names who raised it, and a custom
+ * lands on a named person, never a pool; a manual task names who raised it, and a custom
  * one carries its own words. A task may stand on a lead or alone.
  *
  * Tenant-scoped, all four always. SELECT, INSERT and UPDATE for `app_user`; a cancelled task is kept.
@@ -58,7 +58,7 @@ export const task = pgTable(
     ...creationKeyColumns(),
   },
   (table) => [
-    /** A person's open tasks by due time — the picker's overdue count reads it (`M02-28`). */
+    /** A person's open tasks by due time — the picker's overdue count reads it. */
     index('task_tenant_assignee_status_due_idx').on(
       table.tenantId,
       table.assigneeUserId,

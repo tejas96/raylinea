@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import type { FocusAfter } from '../../primitives/FocusAfter';
 import type { ProposalReaderDocument } from '../ProposalReader/ProposalReader.types';
 
-/** The one next act a standing offers (`T-M06-018`), and the second some standings add. */
+/** The one next act a standing offers, and the second some standings add. */
 export type TrackAct =
   | 'continue'
   | 'share'
@@ -61,11 +61,11 @@ export interface ProposalTrackWords {
 }
 
 /**
- * **A proposal after it is built** (`SCR-M06-18`, `T-M06-018`): a hero with its standing as a mark
+ * **A proposal after it is built**: a hero with its standing as a mark
  * and a word, one sentence that says what happened, the one next act for that standing and the
  * cover, which opens the document; under it Generated → Shared → Opened → Answered, each with its
  * time, and the line that only opens are shown; then rows for the open task, the version, the links
- * and the document. Nothing here claims a delivery (`F5-28`).
+ * and the document. Nothing here claims a delivery.
  */
 export interface ProposalTrackProps {
   readonly read: Exclude<Read<ProposalDetail>, { readonly kind: 'empty' }>;
@@ -74,7 +74,7 @@ export interface ProposalTrackProps {
   readonly shown: ProposalReaderDocument | null;
   /** The cover page, drawn by the caller (`ScaledProposalPage`) at the width `coverWidth` names. */
   readonly cover?: ReactNode;
-  /** The evening-before installation message is due on the project (`F5-68`). */
+  /** The evening-before installation message is due on the project. */
   readonly crewMessageDue: boolean;
   /** The act that is out: every act is inert until it answers. */
   readonly pending: TrackAct | null;

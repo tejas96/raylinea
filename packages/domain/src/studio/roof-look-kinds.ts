@@ -1,5 +1,5 @@
 /**
- * The words roof looks are told in (`T-M05-002`, part e, roof looks): the looks, the colours a
+ * The words roof looks are told in (part e, roof looks): the looks, the colours a
  * roof can be, a ridge's cap, what a design's flat roofs wear, and one roof's skin. They name
  * nothing else, so the document and the 3D model can both read them.
  */

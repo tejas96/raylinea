@@ -24,7 +24,7 @@ const roofOf = (height: RoofHeight | null): Roof => ({
 });
 const documentOf = (roof: Roof): StudioDocument => ({ ...EMPTY_STUDIO_DOCUMENT, roofs: [roof] });
 
-describe('the height a roof stands at (T-M05-002, Values)', () => {
+describe('the height a roof stands at', () => {
   it.each([
     [
       'none set: the market’s storey, assumed',
@@ -78,7 +78,7 @@ describe('a person sets the height, and a reset hands it back', () => {
   });
 });
 
-describe('the slider reaches a house, and grows with a taller building (T-M05-002)', () => {
+describe('the slider reaches a house, and grows with a taller building', () => {
   const FLOORS = { plinthHeightM: 0.45, storeyHeightM: 3 };
   it.each([
     // the roof stands at → the slider's top

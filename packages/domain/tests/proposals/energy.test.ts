@@ -20,7 +20,7 @@ const performance = (over: Partial<PerformanceFields> = {}): PerformanceFields =
   ...over,
 });
 
-describe('systemMonthlyKwh — the size and the efficiency, applied once (T-M06-033)', () => {
+describe('systemMonthlyKwh — the size and the efficiency, applied once', () => {
   it.each([
     ['3 kW at 80%', 3, 80, 240],
     ['1 kW at 100% is what the source answered', 1, 100, 100],

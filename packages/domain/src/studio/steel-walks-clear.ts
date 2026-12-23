@@ -11,7 +11,7 @@ import {
 } from './steel-walks-site';
 
 /**
- * Where a walkway's point stands clear (`T-M05-005`): on the roof, in from its walls, off the rows, round
+ * Where a walkway's point stands clear: on the roof, in from its walls, off the rows, round
  * tanks and hatches with a person's room, and away from what breaks under a foot. A stretch asks only what
  * passes near it, so a lane on a roof of thousands of rows reads the two rows beside it.
  */

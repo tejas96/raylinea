@@ -15,8 +15,8 @@ import { sessionProjectionSchema } from './session';
 const c = initContract();
 
 /**
- * The front door (`M01-05`): a phone and a code, never a password. Every failure here is a
- * NAMED state the sign-in screen renders honestly (`M01-03`, `M01-04`), so each is its own
+ * The front door: a phone and a code, never a password. Every failure here is a
+ * NAMED state the sign-in screen renders honestly, so each is its own
  * code rather than a base one — the wire carries the reason, the screen carries the words.
  */
 export const otpRequestSchema = z.object({
@@ -39,7 +39,7 @@ export type OtpRequestRefusal = z.infer<typeof otpRequestRefusalSchema>;
 export const otpVerifySchema = z.object({
   challengeId: uuidSchema,
   code: z.string().regex(new RegExp(`^\\d{${OTP_LENGTH}}$`), `${OTP_LENGTH} digits`),
-  /** Which platform the session opens on; the lifetime rules differ (`M01-07`). */
+  /** Which platform the session opens on; the lifetime rules differ. */
   platform: platformKindSchema,
 });
 export type OtpVerify = z.infer<typeof otpVerifySchema>;
@@ -54,7 +54,7 @@ export const otpVerifyRefusalSchema = z.enum([
 export type OtpVerifyRefusal = z.infer<typeof otpVerifyRefusalSchema>;
 
 /**
- * The provider door (`M01-02`): a convenience sign-in onto the SAME phone-identity account. A
+ * The provider door: a convenience sign-in onto the SAME phone-identity account. A
  * login already linked to an account signs straight in; one that is not answers
  * `LOGIN_NOT_LINKED`, and the device runs the phone step and sends the code back in `link` — the
  * code is checked here, by the same rules as a verify, so the bind and the code's use are one act.
@@ -109,15 +109,15 @@ export const signedOutSchema = z.object({ signedIn: z.literal(false) });
 export const refreshSchema = z.object({
   /**
    * Whether this call is foreground authenticated use. Only a foreground call restarts a mobile
-   * session's idle window; background refresh, push handling and scheduled work say `false`
-   * (`M01-07`). Web always says `true`: a browser tab is a person.
+   * session's idle window; background refresh, push handling and scheduled work say `false`.
+   * Web always says `true`: a browser tab is a person.
    */
   foreground: z.boolean(),
 });
 
 /**
- * The refresh's own refusal when the session acted for a company whose membership was DEACTIVATED
- * (`M01` edge `S1.wrong.4`). Every other refusal — signed out, signed out everywhere, expired,
+ * The refresh's own refusal when the session acted for a company whose membership was DEACTIVATED.
+ * Every other refusal — signed out, signed out everywhere, expired,
  * unknown — stays `UNAUTHENTICATED`, so a device says "your access was removed" only when it was.
  * A route code, not a base code: the api throws it through `ContractException`. The set stays
  * extensible, so a phone built before it reads it as any other 401 from the refresh — a loss.
@@ -144,7 +144,7 @@ export const AUTH_PATH_PREFIX = '/auth';
 
 /**
  * The cookie the ten-minute API token rides in. The api sets it; a phone keeps it in its jar and
- * lends the token alone to a page it shows in a web view (`T-M05-002a`), never its session.
+ * lends the token alone to a page it shows in a web view, never its session.
  */
 export const API_TOKEN_COOKIE = 'hg_token';
 
@@ -157,7 +157,7 @@ export const authContract = c.router({
       'Send a sign-in code to a phone — the send, the resend and the user-initiated voice option',
     responses: {
       200: otpChallengeSchema,
-      /** A number no authored market's allowlist covers (`F1-49`). */
+      /** A number no authored market's allowlist covers. */
       422: errorEnvelope(baseError('DOMAIN_RULE_VIOLATION')),
       429: errorEnvelope(otpRequestRefusalSchema),
       502: errorEnvelope(z.literal('OTP_DELIVERY_FAILED')),

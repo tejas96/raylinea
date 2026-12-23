@@ -46,7 +46,7 @@ services:
       timeout: 3s
       retries: 30
 
-  # The object store every file's bytes live in locally (T-FPLAT-035). RustFS speaks the S3 API
+  # The object store every file's bytes live in locally. RustFS speaks the S3 API
   # the api's one adapter speaks, so the same code reaches the production vendor with other
   # settings. MinIO no longer publishes images. The credentials are development values and the
   # bind is loopback only; a browser uploads to it directly, so it listens on the host.
@@ -67,7 +67,7 @@ services:
   # SigV4, so no S3 client image is needed. 200 made it and 409 means it already exists — both
   # done, so a second `infra:up` is a no-op; anything else is retried for thirty seconds. Then it
   # sets the bucket's one store rule: what a third party answered for a place (`kept-for-a-place/`,
-  # Google's height data, T-M05-002g) is deleted 30 days after it was kept (Solar terms §21.2).
+  # Google's height data) is deleted 30 days after it was kept (Solar terms §21.2).
   # Setting it again sets the same rule.
   object-store-bucket:
     image: curlimages/curl:8.22.0@sha256:58adaa4e8dca9c988bae2aba4ab3434a0bb2da16bbe3f92dec39ec7785166777

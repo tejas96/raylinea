@@ -13,7 +13,7 @@ export type { Repositories } from './composition';
 
 /**
  * A jar means React Native, and a phone always says which build it is and which store it updates
- * from (`F4-36`) — so the three come together or not at all, and a mobile layer without them does
+ * from — so the three come together or not at all, and a mobile layer without them does
  * not compile. Web sends none: its session is an HttpOnly cookie the browser attaches, and it
  * deploys with the api.
  */
@@ -21,7 +21,7 @@ export type DataLayerConfig = {
   baseUrl: string;
   /** The mount's language as each call leaves. Required: unwired, every new account is English. */
   language: ReaderLanguage;
-  /** What the device holds for its user (`F4-37`); nothing, until a capture feature lands. */
+  /** What the device holds for its user; nothing, until a capture feature lands. */
   heldWork?: HeldWork;
 } & (
   | {
@@ -36,9 +36,9 @@ export type DataLayerConfig = {
 export interface DataLayer {
   repositories: Repositories;
   session: SessionStore;
-  /** Whether the api has turned this build away as too old (`F4-36`); never, on the web. */
+  /** Whether the api has turned this build away as too old; never, on the web. */
   upgrade: UpgradeStore;
-  /** The latest save the billing gate refused, for the app's one denial (`M12-21`). */
+  /** The latest save the billing gate refused, for the app's one denial. */
   blocked: BlockedStore;
   /**
    * The phone's API token, fresh, to lend a page it shows in a web view — never the session, which
@@ -59,7 +59,7 @@ function cookieIn(jar: string | null, name: string): string | null {
 /**
  * Called ONCE per app, at the root. Apps never construct a repository, a client or a
  * transport themselves — they supply only what is genuinely platform-specific. Storage IS the
- * platform: a jar means React Native, and the session opens as a mobile one (`M01-07`).
+ * platform: a jar means React Native, and the session opens as a mobile one.
  */
 export function createDataLayer(config: DataLayerConfig): DataLayer {
   const { baseUrl, language, storage, heldWork } = config;

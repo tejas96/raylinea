@@ -17,7 +17,7 @@ export interface FingerAt {
 }
 
 /**
- * The stairs in the top view (`T-M05-002`, part e, board 7): the round mark where they reach the
+ * The stairs in the top view: the round mark where they reach the
  * roof and the green strip of the clear path in front of them. A drag moves the mark onto another
  * side of the stair room or a roof's edge; while held, a tag says "Outside stairs" or what the
  * magnet pulled it to. A reader sees the mark and the strip, and moves nothing.

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { studioDocumentSchema } from '../src/studio/document';
 
 /**
- * What a design keeps of its site's data (`T-M05-002`, part g), read one release before any studio
+ * What a design keeps of its site's data, read one release before any studio
  * writes it (`CLAUDE.md` §8): a document with it reads; one from before it reads as none; a value
  * past its bounds is refused field by field; a key this release does not know is still refused.
  */

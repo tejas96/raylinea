@@ -16,7 +16,7 @@ import { type ProfilePart, type ProfileRoof, profileRoof, type StandingWall } fr
 import { distance, type PlanPoint, ringArea } from './wavefront-lines';
 
 /**
- * Every roof shape on any outline (`T-M05-002`, part e): Flat, Shed, Gable and Hip, and under More
+ * Every roof shape on any outline: Flat, Shed, Gable and Hip, and under More
  * shapes sawtooth, monitor, curved, butterfly, mansard and gambrel. A shape and one slope set every
  * side; a side a person set keeps its own slope, eave height and end. A shape that cannot be built
  * on an outline falls back to the nearest that can, and at last to flat: a roof is never refused.

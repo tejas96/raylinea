@@ -16,8 +16,8 @@ import {
 } from './support';
 
 /**
- * The customer record's calling compliance (`M02-37`, V1 ruling): do-not-call and preferred
- * language, and nothing voice-only — do-not-call removes every dial offer (`M02-44`). Another
+ * The customer record's calling compliance (V1 ruling): do-not-call and preferred
+ * language, and nothing voice-only — do-not-call removes every dial offer. Another
  * customer the record names — kept beside it, or referred by it — is named only to a reader whose
  * scope reaches that customer.
  */

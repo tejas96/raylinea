@@ -37,7 +37,7 @@ function areaWords(market: LeadSiteMarket, ref: NonNullable<LeadSiteView['area']
 }
 
 /**
- * The Site section's facts beside the address (`M06-09`, `M06-16`): the district, the sanctioned
+ * The Site section's facts beside the address: the district, the sanctioned
  * load and the supply, each only once the lead holds it — a fact not known yet is left out.
  */
 export function leadSiteFactWords(

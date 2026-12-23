@@ -17,7 +17,7 @@ import type { SteelMoves } from './steel-screen-view';
 import { steelChosen } from './use-steel-made';
 
 /**
- * The line the card that changes the steel acts on (`T-M05-005`, `M18`) — the only one, or the one open
+ * The line the card that changes the steel acts on — the only one, or the one open
  * among several — and the legs apart at most set on it: one spacing for each roof's line, so *As now*,
  * *Fewer legs*, the slide and *Keep the rows I changed* on one roof never change another roof's steel.
  */

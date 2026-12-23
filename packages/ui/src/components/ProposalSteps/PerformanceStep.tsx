@@ -28,9 +28,9 @@ function FilledCard({ view }: { view: PerformanceStepView }) {
 }
 
 /**
- * Step 4 (`M06-10`, `T-M06-006`): the figures fill themselves from the source of record, and the
+ * Step 4: the figures fill themselves from the source of record, and the
  * card says where they came from and offers Reset. The person changes the efficiency, or a month
- * they know better — and a size changed since is said, never silently applied (`T-M06-033`).
+ * they know better — and a size changed since is said, never silently applied.
  */
 export function PerformanceStep({
   view,

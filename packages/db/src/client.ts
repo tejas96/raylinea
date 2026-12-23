@@ -13,7 +13,7 @@ export function createDb(databaseUrl: string, options: { max?: number } = {}) {
 }
 
 /**
- * RLS backstop plumbing (apps/api/CLAUDE.md · docs/engineering/08 §4 Layer 3): every tenant-scoped request runs in a
+ * RLS backstop plumbing (apps/api/CLAUDE.md): every tenant-scoped request runs in a
  * transaction that pins `app.tenant_id` via SET LOCAL. The repository layer is the
  * primary scoping; this setting is what the row-level policies check. Fail-closed: with
  * no setting, policies see NULL and match zero rows.
@@ -24,7 +24,7 @@ export async function ping(db: Db): Promise<void> {
 }
 
 /**
- * Refuses to let an app start on a connection that can bypass tenancy (docs/engineering/08 §4, BYPASSRLS warning).
+ * Refuses to let an app start on a connection that can bypass tenancy (BYPASSRLS warning).
  *
  * RLS silently no-ops for superusers and for any role holding BYPASSRLS — no error, no log,
  * just every tenant's rows. That failure is invisible in testing precisely because

@@ -21,8 +21,8 @@ import { useUsageAdapter } from './hooks/use-usage-adapter';
 const USAGE_LANES_FROM = theme.layout['bp-desktop'];
 
 /**
- * Usage behind `More` on the web (`SCR-M12-04`): this cycle's meters against the company's limits,
- * what needs the Owner, and one meter's events. Every person may open it (`M12-56`); a person who
+ * Usage behind `More` on the web: this cycle's meters against the company's limits,
+ * what needs the Owner, and one meter's events. Every person may open it; a person who
  * is not the Owner sees which meter is at its cap and whose screen this is. What is read is
  * `useUsageScreen`'s and what is drawn `usagePageViewOf`'s, the phone's too; this holds the web's
  * own part — the room's layout.

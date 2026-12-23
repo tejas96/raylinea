@@ -4,7 +4,7 @@ import type { RoofName } from './roof-names';
 import type { RoofBecame, RoofStepState } from './roof-step-state';
 
 /**
- * The line after a new roof closes (`T-M05-002`, part e): what it became, and its likely kinds as
+ * The line after a new roof closes: what it became, and its likely kinds as
  * chips with the one it is now first, so a wrong guess is one tap. It stays while the roof step
  * still says it, through each chip tapped, and leaves at the next act.
  */

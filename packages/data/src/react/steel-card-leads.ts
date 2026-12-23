@@ -16,7 +16,7 @@ import { steelBarOf } from './steel-shown';
 import { steelChosen } from './use-steel-made';
 
 /**
- * The card over steel that stands (`T-M05-005`, `M18`): it opens on *As now*, the steel as it is, and
+ * The card over steel that stands: it opens on *As now*, the steel as it is, and
  * offers *Fewer legs* beside it; a tile whose steel is one of those two stands once, as that lead. Pure:
  * the card's hook hands it the steels it made.
  */

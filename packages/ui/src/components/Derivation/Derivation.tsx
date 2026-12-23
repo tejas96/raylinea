@@ -19,7 +19,7 @@ interface WebDerivationProps extends DerivationProps {
  * opened: a **label**. This answers *how the number was arrived at, what it assumes, where the
  * model stops, what it leaves out* — sentences, more than one: an **argument**. They are not
  * alternatives, which is why this component has **no `tier` prop**: passing one would let a caller
- * retire a persistent label behind a disclosure, exactly what `F8-07` forbids.
+ * retire a persistent label behind a disclosure, exactly what the rule forbids.
  *
  * The trigger is a real button, announced expandable, tappable at 44px, and its content lands
  * **in the flow beneath its own row** — never a floating layer, which is a tooltip's failure mode.

@@ -16,17 +16,17 @@ export interface ShellOverlay {
 }
 
 /**
- * The shell around every inside page (`SCR-SHELL-01`) as both platforms draw it, assembled once
- * (Law 11, `F7-30`): the shell's facts, the person, the connection, the bell and its centre
- * (`SCR-SHELL-03`), the grievance note (`F1-59`), the sign-out and the search over the page.
+ * The shell around every inside page as both platforms draw it, assembled once:
+ * the shell's facts, the person, the connection, the bell and its centre,
+ * the grievance note, the sign-out and the search over the page.
  */
 export interface ShellScreen {
   readonly shell: Shell;
   /** The signed-in person, whom the account menu names. */
   readonly personName: string;
-  /** Offline, the shell shows the one no-connection screen instead of blocks that wait (`F8-36`). */
+  /** Offline, the shell shows the one no-connection screen instead of blocks that wait. */
   readonly connection: Connection;
-  /** The bell's count (`F6-17`); null while it is unknown. */
+  /** The bell's count; null while it is unknown. */
   readonly unread: number | null;
   /** The grievance contact's note, opened from the account menu and from Frame 8. */
   readonly grievance: ShellOverlay;
@@ -38,7 +38,7 @@ export interface ShellScreen {
   readonly signingOut: boolean;
   /** Signs out; a second press while one is out sends nothing. */
   signOut(): void;
-  /** The search, opened over the page in view: the web's palette (`SCR-SHELL-02`). */
+  /** The search, opened over the page in view: the web's palette. */
   readonly search: ShellOverlay;
 }
 

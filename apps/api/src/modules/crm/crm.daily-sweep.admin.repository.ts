@@ -5,7 +5,7 @@ import { and, asc, eq, notExists, sql } from 'drizzle-orm';
 import { ADMIN_DB } from '../../common/db/admin.token';
 
 /**
- * The companies the CRM's 09:00 sweep owes a run (`M02-49`), on the ADMIN pool: the
+ * The companies the CRM's 09:00 sweep owes a run, on the ADMIN pool: the
  * one read that crosses companies, naming each by id alone. Every lead it touches is touched in that
  * company's own transaction on the runtime pool (`crm.daily-sweep.repository.ts`).
  */

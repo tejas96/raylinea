@@ -9,7 +9,7 @@ import type { BoxId, CableName } from './wiring-ids';
  */
 export type FeedsAt = 'box' | 'line' | 'battery' | 'board' | 'main';
 
-/** A line of *Checks* (`T-M05-006`, `E24`), by its kind: the numbers it says (`wiringChecksOf`). */
+/** A line of *Checks*, by its kind: the numbers it says (`wiringChecksOf`). */
 export type WiringCheck =
   | { readonly kind: 'cold'; readonly air: WiringAir }
   /** The string nearest its limit, on the coldest dawn and the hottest day; what the inverter takes. */

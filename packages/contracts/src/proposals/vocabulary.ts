@@ -33,7 +33,7 @@ import { z } from 'zod';
 import { extensibleEnum } from '../common';
 
 /*
- * The proposal's closed sets on the wire (`M06`): each derived from domain's tuple, so the screen,
+ * The proposal's closed sets on the wire: each derived from domain's tuple, so the screen,
  * the store and the wire read one list. A set a RESPONSE carries and a later slice may grow — the
  * status, the tracked standing, a refusal — travels as `extensibleEnum`, and its reader keeps a
  * fallback.
@@ -43,13 +43,13 @@ export const proposalStatusSchema = z.enum(PROPOSAL_STATUSES);
 export type ProposalStatus = z.infer<typeof proposalStatusSchema>;
 export const proposalStatusReadSchema = extensibleEnum(PROPOSAL_STATUSES);
 
-/** What a screen shows of a proposal: its status read with what the customer's link saw (`M06-54`). */
+/** What a screen shows of a proposal: its status read with what the customer's link saw. */
 export const proposalStandingSchema = z.enum(PROPOSAL_STANDINGS);
 export const proposalStandingReadSchema = extensibleEnum(PROPOSAL_STANDINGS);
 
 export const proposalListFilterSchema = z.enum(PROPOSAL_LIST_FILTERS);
 export type ProposalListFilter = z.infer<typeof proposalListFilterSchema>;
-/** The Proposals page's chips: `3d`, then the list's own (`T-M05-001b`). */
+/** The Proposals page's chips: `3d`, then the list's own. */
 export const proposalEntryFilterSchema = z.enum(PROPOSAL_ENTRY_FILTERS);
 export type ProposalEntryFilter = z.infer<typeof proposalEntryFilterSchema>;
 

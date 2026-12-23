@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 /**
- * `T-M05-005` — how a market's bolted joints are made: how far a hole keeps from an edge, the plate
+ * How a market's bolted joints are made: how far a hole keeps from an edge, the plate
  * washers, the crush sleeve in a closed tube, the inner sleeve that joins two tubes, and the vent and
  * drain holes a welded tube takes before hot-dip zinc. A pack stored before these facts reads the code's
  * values (`STEEL_JOINT_FACTS`).

@@ -27,14 +27,14 @@ const attentionLeadSchema = z.object({
   leadId: uuidSchema,
   name: z.string().nullable(),
   stage: leadStageSchema,
-  /** Whole days in its current funnel stage (`M13-25`'s "in [stage] for 34 days"). */
+  /** Whole days in its current funnel stage ("in [stage] for 34 days"). */
   days: countSchema,
 });
 
 /**
- * "What needs you" (`M13-15`): each item counts what waits and names enough to act on it — leads
+ * "What needs you": each item counts what waits and names enough to act on it — leads
  * with no owner past 24 hours, parts paid late, projects blocked on the company itself, the deals
- * waiting longest in their stage, and the reader's own overdue tasks (`M13-10`'s edge case).
+ * waiting longest in their stage, and the reader's own overdue tasks.
  */
 export const needsYouSchema = z.object({
   unassigned: z.object({
@@ -61,7 +61,7 @@ export const needsYouSchema = z.object({
   waitingLongest: z.array(attentionLeadSchema).max(3),
   myOverdueTasks: countSchema,
   /**
-   * Proposals shared and not yet opened (`M13-15`): the one waiting longest is what *Open* opens,
+   * Proposals shared and not yet opened: the one waiting longest is what *Open* opens,
    * and one leaves the count at its first open. Absent on an api built before proposals.
    */
   proposalsUnopened: z
@@ -78,7 +78,7 @@ export type NeedsYou = z.infer<typeof needsYouSchema>;
 /** The weighted pipeline (`pipelineForecast`): each stage's proposals at the market's likelihood. */
 const forecastObject = z.object({
   expected: nonNegativeAmountSchema,
-  /** A figure worked out from other figures: its tier travels with it (`F8-01`). */
+  /** A figure worked out from other figures: its tier travels with it. */
   tier: provenanceTierSchema,
   /** How many open proposals stand behind it. */
   count: countSchema,
@@ -99,10 +99,10 @@ export const forecastSchema: ForecastSchema = forecastObject;
 export type Forecast = z.infer<typeof forecastSchema>;
 
 /**
- * The owner dashboard (`SCR-M13-01`, `M13-14`): one read, scoped by role — the whole company for
- * the EPC Owner, the team for a Sales Manager (`M13-07`, `M13-30`). Money is figures already
- * recorded: collections from Money due's sums (`M13-16`), won from the projects Mark won started,
- * a cancelled one never counted (`M13-04`). "This month" is so far, never projected (`M13-19`).
+ * The owner dashboard: one read, scoped by role — the whole company for
+ * the EPC Owner, the team for a Sales Manager. Money is figures already
+ * recorded: collections from Money due's sums, won from the projects Mark won started,
+ * a cancelled one never counted. "This month" is so far, never projected.
  */
 export const ownerDashboardSchema = z.object({
   scope: z.enum(['company', 'team']),
@@ -119,31 +119,31 @@ export const ownerDashboardSchema = z.object({
   won: z.object({
     thisMonth: z.object({ count: countSchema, amount: nonNegativeAmountSchema }),
     lastMonth: z.object({ count: countSchema, amount: nonNegativeAmountSchema }),
-    /** The low median of the last 90 days' won deals and how many it reads (`M13-18`). */
+    /** The low median of the last 90 days' won deals and how many it reads. */
     median: z.object({ amount: nonNegativeAmountSchema, of: countSchema }).nullable(),
   }),
-  /** The company's monthly target, `null` when none is set — never a nag (`M13-17`). */
+  /** The company's monthly target, `null` when none is set — never a nag. */
   target: z.object({ amount: nonNegativeAmountSchema }).nullable(),
   /** Whether the reader may set the company target inline. */
   canSetTarget: z.boolean(),
-  /** Open leads by funnel stage, before won (`M13-14`'s pipeline: counts until proposals price them). */
+  /** Open leads by funnel stage, before won (the pipeline: counts until proposals price them). */
   pipeline: z.array(
     z.object({
       stage: leadStageSchema,
       count: countSchema,
       /**
-       * What the stage's open proposals are worth, from the latest shared version of each
-       * (`M13-14`); `null` for a stage no proposal prices. Absent on an api built before proposals.
+       * What the stage's open proposals are worth, from the latest shared version of each;
+       * `null` for a stage no proposal prices. Absent on an api built before proposals.
        */
       value: nonNegativeAmountSchema.nullable().optional(),
     }),
   ),
   /**
-   * The forecast (`M13-03`): the weighted pipeline — expected, not promised, and never in a total
+   * The forecast: the weighted pipeline — expected, not promised, and never in a total
    * with won. Absent on an api built before proposals.
    */
   forecast: forecastSchema.optional(),
-  /** Closed deals over the last `windowDays` (`M13-23`, `M13-27`). */
+  /** Closed deals over the last `windowDays`. */
   winLoss: z.object({
     windowDays: countSchema,
     won: countSchema,
@@ -162,7 +162,7 @@ const targetAmountSchema = nonNegativeAmountSchema.refine(
   'a target is above zero; clear it instead',
 );
 
-/** Set or clear the company target for the current month (`M13-17`); `null` clears it. */
+/** Set or clear the company target for the current month; `null` clears it. */
 export const setTargetSchema = z
   .object({ month: monthSchema, amount: targetAmountSchema.nullable() })
   .strict();

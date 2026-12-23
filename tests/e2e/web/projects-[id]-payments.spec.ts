@@ -22,7 +22,7 @@ import { CUSTOMER, ownerWithProject, toastSaying } from '../support/project';
 import { packWord } from '../support/project-facts';
 
 /**
- * `/projects/<id>/payments` (`SCR-M11-02`, `SCR-M11-03`): the owner at a desk, come to see what is
+ * `/projects/<id>/payments`: the owner at a desk, come to see what is
  * due and record the money that came in. A project won from the company's default terms has its
  * parts, the first due at Won: the hero asks for exactly what that part owes, Collect opens on the
  * bank — the company has no UPI ID — and its UPI way says where to add one; once the UPI ID is
@@ -119,7 +119,7 @@ test('a record the network drops is refused in the sheet; sent again it is recor
   const save = act(sheet, SHEET.save(owed));
   await expect(save).toBeVisible();
 
-  /* `F8-36`: the save never reaches the api — the sheet stays, says so, and nothing is recorded. */
+  /* The save never reaches the api — the sheet stays, says so, and nothing is recorded. */
   const recordPath = `**/projects/${projectId}/payments`;
   await page.route(recordPath, (route) =>
     route.request().method() === 'POST' ? route.abort() : route.fallback(),

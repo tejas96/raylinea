@@ -19,7 +19,7 @@ import { bearerFor, bootHttp, type Http } from '../support/http';
 import { publishIndiaPack } from './support';
 
 /**
- * The payment terms' two new doors on the WIRE (`SCR-M01-20`, AC-5): restore and the preview
+ * The payment terms' two new doors on the WIRE: restore and the preview
  * are the settings grant's, so a Sales Executive is refused both before the handler runs, while
  * the owner is answered in the shapes the contract declares. The app boots as production boots.
  */

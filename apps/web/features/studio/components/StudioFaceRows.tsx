@@ -4,7 +4,7 @@ import { Button, Pressable } from '@raylinea/ui';
 import { NumberRow, type SheetFacts, SheetRow } from './StudioSheetRow';
 
 /**
- * An Any-shape roof's Faces row (`T-M05-002`, part e, E082, board 5.10): how far its faces are
+ * An Any-shape roof's Faces row: how far its faces are
  * drawn by hand. Faces not drawn, or drawn in part, are drawn on with one tap, in the top view; a
  * roof that stands in its faces opens the row first, where Draw again takes them away to draw anew.
  */

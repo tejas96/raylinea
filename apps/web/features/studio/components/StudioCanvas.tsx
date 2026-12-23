@@ -56,7 +56,7 @@ import { StudioScene } from './studio-scene-loading';
 const NOON_OVERHEAD = sceneLightViewOf({ azimuthDegrees: 180, elevationDegrees: 60 });
 
 /**
- * The studio's canvas (`T-M05-002a`, `T-M05-002b`): the scene on the whole screen and the thin
+ * The studio's canvas: the scene on the whole screen and the thin
  * glass parts over it — the steps with the save mark, the compass, the picture chip, the two
  * tool columns and the one bottom bar, there only with a message — and the marks on the roofs. While a roof is drawn, a tap on
  * the map places a corner and a drag still moves it; on a phone a finger held still aims with the

@@ -149,7 +149,7 @@ function CellBody<Row>({ row, column, align, cellIssue, onCellCommit, words }: C
         onCellCommit={onCellCommit}
         words={words}
       />
-      {/* This figure's own standing (`M11-42`), resolved from the caller's spec — handing React a
+      {/* This figure's own standing, resolved from the caller's spec — handing React a
           spec object as a child throws, which is what a bare `{parts.standing}` did. */}
       {renderProvenance(parts.standing, { size: 12, align })}
       {parts.issue === null ? null : (
@@ -158,7 +158,7 @@ function CellBody<Row>({ row, column, align, cellIssue, onCellCommit, words }: C
         </Text>
       )}
       {renderOverride(parts.override)}
-      {/* The column header is the field this layer supplied (`SCR-M01-15`): only the table knows
+      {/* The column header is the field this layer supplied: only the table knows
           it, so only the table can bind it. */}
       {renderAttribution(parts.attribution, { fieldName: column.label })}
     </View>

@@ -26,12 +26,12 @@ import {
 } from '../support/fixture';
 
 /**
- * The one-step join against REAL state (`M01-13`, `M01-17`): what only a database can show is
+ * The one-step join against REAL state: what only a database can show is
  * that the membership, its roles, the invitation's flip, the name and the entry are ONE
  * transaction — a failure after them leaves nothing — that a person who already holds an account
  * gains a membership and never a second account, and that a link which has run out, been
  * withdrawn or already answered admits nobody — but the person it let in, whose repeat answers as
- * the join did and writes nothing more (`F4-07`). The person's account exists before the join, as
+ * the join did and writes nothing more. The person's account exists before the join, as
  * at signup: the code they verified made it, on the front door's own path.
  */
 

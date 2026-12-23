@@ -1,5 +1,5 @@
 /**
- * One project (`SCR-M08-02`…`04`): every word its page, its checklist and its steps say, for both
+ * One project: every word its page, its checklist and its steps say, for both
  * platforms. A stage, a party, a reason, a row and a step are the market pack's words.
  */
 import type { TranslatedText } from '@raylinea/contracts';
@@ -220,7 +220,7 @@ export function projectDetailWords(t: T, word: PackWord, day: (date: string) => 
     design: t(PROJECT_DETAIL.design),
     proposal: t(PROJECT_DETAIL.proposal),
     noneLinked: t(PROJECT_DETAIL.noneLinked),
-    /** The proposal version the project runs on (`M08-50`), as the Deal card names it. */
+    /** The proposal version the project runs on, as the Deal card names it. */
     proposalLinked: (number: string, version: number) =>
       t(PROJECT_DETAIL.proposalLinked, { number, version }),
     accessNote: t(PROJECT_DETAIL.accessNote),

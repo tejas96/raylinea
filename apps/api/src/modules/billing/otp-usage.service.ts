@@ -4,10 +4,10 @@ import { OutboxDispatcher } from '../../common/temporal/outbox.dispatcher';
 import { OtpUsageRepository, type SignInCode } from './otp-usage.repository';
 
 /**
- * OTP is tracked for cost visibility and never billed (`M12-33`). A code is a company's usage once
+ * OTP is tracked for cost visibility and never billed. A code is a company's usage once
  * it signs a person in to that company: a code for a person with no company is the platform's own
  * cost, and a development number's code is never sent, so neither is metered (owner ruling
- * 2026-11-04). The usage screen reads the count (`SCR-M12-04`).
+ * 2026-11-04). The usage screen reads the count.
  */
 @Injectable()
 export class OtpUsageService {

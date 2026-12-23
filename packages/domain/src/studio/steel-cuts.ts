@@ -5,7 +5,7 @@ import { barKindOf, barSizeKey, type SizeKey, type SteelMade, sizeAt } from './s
 import type { SteelBarKind } from './steel-parts';
 
 /**
- * The bars to cut (`T-M05-005`): pieces to the millimetre, the saw's cut between them, the bar's ragged
+ * The bars to cut: pieces to the millimetre, the saw's cut between them, the bar's ragged
  * end never used. Two plans are made and the one with fewer bars wins, the first on a tie: the longest
  * piece left opens a bar and the rest of it is filled as full as it can be (a knapsack on whole
  * millimetres), equal bars cut the same way; or each piece, longest first, goes into the bar it leaves

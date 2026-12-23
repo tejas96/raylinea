@@ -15,7 +15,7 @@ import { aVisit, booked } from './lead-work';
 import { aStaffedCompany, type Caller, preset } from './support';
 
 /**
- * A lead's files on the wire (`M02-32`, ruling 2026-11-10): a file stored against the lead is put
+ * A lead's files on the wire (ruling 2026-11-10): a file stored against the lead is put
  * on it by name and listed with who added it, the same file again adds nothing, a file not
  * finished or stored for another record is refused by name, and the project won from the lead
  * lists the same rows. Who may see the lead reads them; only the add-and-edit grant adds one.

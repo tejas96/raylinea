@@ -11,7 +11,7 @@ const PREVIEW = '/billing/plan-change/preview';
 const CHANGE = '/billing/plan-change';
 
 /**
- * The plans (`SCR-M12-03`) through the real client: who reads what, a pick's preview, the one act
+ * The plans through the real client: who reads what, a pick's preview, the one act
  * each kind takes, a stale preview read again, a refused handoff said on the page, a second press
  * sent nowhere — and Billing's `Keep <plan> instead` (frame 16).
  */

@@ -15,7 +15,7 @@ import type { PlanReviewProps, PlanReviewRow, PlanReviewSection } from './PlanSe
 import type { PlanSelectionWords } from './PlanSelection.words';
 
 /**
- * The review (decision 6), the consent surface (`M12-49`): a sheet that rises from the act at 375,
+ * The review (decision 6), the consent surface: a sheet that rises from the act at 375,
  * the side panel at 1536, never parked open and empty. While the act's answer is out its button
  * shows `loading`, and close and every way out wait for it.
  */
@@ -111,7 +111,7 @@ function Section({ section, words }: { section: PlanReviewSection; words: PlanSe
     case 'money':
       return (
         <div className="hg-plans-review-group">
-          {/* A payment prints to the paisa (`F1-07`): `MoneySummary` prints minor units to the minor unit. */}
+          {/* A payment prints to the paisa: `MoneySummary` prints minor units to the minor unit. */}
           <MoneySummary
             equation={moneyOf(section)}
             words={words.moneySummary}

@@ -24,7 +24,7 @@ import {
 } from './support';
 
 /**
- * The release preview (`SCR-M01-15` s-publish, `T-M01-015` AC-17): what a publish now would carry,
+ * The release preview: what a publish now would carry,
  * against REAL state — the very lines the next publish writes, money on the tenant's day, nothing
  * written by the read, an empty preview a 200, pages that follow on, and no other tenant's changes.
  */

@@ -5,7 +5,7 @@ import { sentencesOf } from './list-of';
 
 type T = Translator['t'];
 
-/** A battery beside an inverter (`T-M05-006`, `E11`, `E33`, `E42`): what still runs when the power goes. */
+/** A battery beside an inverter: what still runs when the power goes. */
 const BATTERY = {
   open: /*i18n*/ { id: 'Battery' },
   title: /*i18n*/ { id: 'Light when the power goes' },

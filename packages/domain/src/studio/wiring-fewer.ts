@@ -28,7 +28,7 @@ function fromEnd(row: PanelRow, sunOf: SunKept): readonly (readonly number[])[] 
 }
 
 /**
- * The panels that come off a roof so that `keep` stay (`T-M05-006`, `E07`, `E08`): whole rows first, those
+ * The panels that come off a roof so that `keep` stay: whole rows first, those
  * with the least sun, then the end of one more row. Fewer rows are less steel and less work than a hole in
  * each. Off a tent they come in pairs, so one panel fewer may stay than asked.
  */

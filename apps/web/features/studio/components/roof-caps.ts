@@ -3,7 +3,7 @@ import { Vector3 } from 'three';
 import { inScene, type Triangles, type Vertex } from './roof-mesh';
 
 /**
- * The caps along a sloped roof's ridges and hips (`T-M05-002`, part e, roof looks): a folded
+ * The caps along a sloped roof's ridges and hips (part e, roof looks): a folded
  * flashing on a sheet, a half-round of tiles on a tiled roof, each in the roof's colour. A ridge
  * two faces share is capped once.
  */

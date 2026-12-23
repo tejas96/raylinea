@@ -8,7 +8,7 @@ import type { MadeLead } from './crm.new-lead.repository';
 import { lifecycleOf } from './internal/lead-lifecycle';
 
 /**
- * *New proposal*'s capture (`T-M06-001` ruling): the lead is its maker's from its first moment, in
+ * *New proposal*'s capture: the lead is its maker's from its first moment, in
  * the capture's own transaction — so a Sales Executive, whose reach is their own leads, opens the
  * builder on it at once. Recorded as any assignment is (`recordHandOver`): the trail row, the
  * timeline entry; no notice, since the new owner is the one acting.

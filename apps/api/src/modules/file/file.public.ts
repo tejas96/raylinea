@@ -1,7 +1,7 @@
 /**
- * The one files table (`T-FPLAT-035`). The service is exported whole for a module that works on a
- * stored file — an import confirms and reads its spreadsheet through `confirmed` and `readStored`
- * (`T-M01-030c`, `M02-18`), then opens it with the one spreadsheet reader; a module never reaches
+ * The one files table. The service is exported whole for a module that works on a
+ * stored file — an import confirms and reads its spreadsheet through `confirmed` and `readStored`,
+ * then opens it with the one spreadsheet reader; a module never reaches
  * the store or the repository. What a third party answered for a place is kept through the cache.
  */
 export { FileCacheService } from './file.cache.service';

@@ -12,9 +12,9 @@ import { scopeNoteWords } from './scope-note';
 import { usageMeterWords } from './usage-meter';
 
 /**
- * The billing home's words (`SCR-M12-02`). Plan names are `TIER_LABEL`'s (`BM-11`); the limits'
+ * The billing home's words. Plan names are `TIER_LABEL`'s; the limits'
  * labels are the pricing page's own (`PRICING`). A figure sits in a sentence as domain's
- * `FIGURE_SLOT`, so the reader's language places it and the screen draws it in mono (`F7-09`).
+ * `FIGURE_SLOT`, so the reader's language places it and the screen draws it in mono.
  */
 
 type T = Translator['t'];
@@ -129,11 +129,11 @@ export const BILLING_HOME = {
   colState: /*i18n*/ { id: 'Status' },
   colPdf: /*i18n*/ { id: 'PDF' },
   ownerAct: /*i18n*/ { id: 'pay or manage billing' },
-  /** The plans page's way back (`SCR-M12-03`), opened from this page. */
+  /** The plans page's way back, opened from this page. */
   backToBilling: /*i18n*/ { id: 'Back to billing' },
 } as const;
 
-/** Each state's chip word (`BM-33`); the trial's end reads as one, not as `expired`. */
+/** Each state's chip word; the trial's end reads as one, not as `expired`. */
 export const BILLING_STATE_WORD: Record<BillingState, MessageRef> = {
   trialing: BILLING_HOME.trial,
   active: /*i18n*/ { id: 'Active' },
@@ -143,7 +143,7 @@ export const BILLING_STATE_WORD: Record<BillingState, MessageRef> = {
   cancelled: /*i18n*/ { id: 'Cancelled' },
 };
 
-/** A plan's name: the same in every language (`BM-11`). */
+/** A plan's name: the same in every language. */
 function tierWord(tier: Tier): TranslatedText {
   return TIER_LABEL[tier] as TranslatedText;
 }
@@ -201,7 +201,7 @@ export function billingHomeWords(t: T) {
 }
 
 /**
- * Whose act billing is, for a person who is not the Owner (`M12-56`): *Only Mahesh Bhosale (owner)
+ * Whose act billing is, for a person who is not the Owner: *Only Mahesh Bhosale (owner)
  * can pay or manage billing.* — `null` while the owners' names are not read.
  */
 export function billingScopeWords(t: T, owners: TenantOwners | null): TranslatedText | null {

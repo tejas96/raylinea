@@ -1,5 +1,5 @@
 /**
- * The Structure step on the index (`T-M05-005`): what a screen and the api read of a design's steel. What
+ * The Structure step on the index: what a screen and the api read of a design's steel. What
  * makes the steel is on the kernel.
  */
 

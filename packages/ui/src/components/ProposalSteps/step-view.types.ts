@@ -133,7 +133,7 @@ export type ProposalStepSaid =
 
 /** What a view takes beside its model and its words: the document's value set and the blocks' words. */
 export interface StepViewParts {
-  /** A refused value's reason in words (`F8-36`); without it a refusal reads as not saved. */
+  /** A refused value's reason in words; without it a refusal reads as not saved. */
   readonly refusal?: (failure: unknown) => TranslatedText | null;
   /** The document's value set; `null` while no price is typed. */
   readonly snapshot: ProposalVersionSnapshot | null;

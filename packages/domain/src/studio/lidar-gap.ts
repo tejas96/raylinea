@@ -1,5 +1,5 @@
 /**
- * A drawn roof's height against the scan (`T-M05-002`, the LiDAR board, frame 11; L7): one rule
+ * A drawn roof's height against the scan (the LiDAR board, frame 11; L7): one rule
  * for Compare's pins and the roof's sheet, so the two never disagree.
  */
 

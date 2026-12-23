@@ -26,8 +26,8 @@ import { paymentsOf, recordPayment } from './payments-support';
 import { dayFromToday, detailOf } from './support';
 
 /**
- * A newer proposal version put in force on a won deal, on the wire (`M08-50`, `M11-14`,
- * `T-M06-025`): the lead's owner or the project's manager records that the customer agreed; what
+ * A newer proposal version put in force on a won deal, on the wire:
+ * the lead's owner or the project's manager records that the customer agreed; what
  * is paid stays with its receipts, the rest is the new version's plan to the paisa, and money
  * collected past the new total is stated as a surplus.
  */
@@ -160,10 +160,10 @@ describe.skipIf(skip)('a version put in force, over HTTP against a migrated data
     expect(money.money.total).toBe(NEW_TOTAL);
     // The live plan is numbered 1…n over the parts in force; the replaced ones are not counted.
     expect(money.parts.map((part) => part.position)).toEqual(money.parts.map((_, at) => at + 1));
-    // Every earlier receipt is still there (`M11-14`).
+    // Every earlier receipt is still there.
     expect(money.entries.filter((entry) => entry.kind === 'payment')).toHaveLength(1);
     // The earlier schedule remains viewable: its replaced parts, under the version they were, with
-    // when and by whom they were replaced (`T-M06-025`, `M11-14`).
+    // when and by whom they were replaced.
     const replaced = deal.before.parts.slice(1);
     expect(money.earlierPlans).toEqual([
       {

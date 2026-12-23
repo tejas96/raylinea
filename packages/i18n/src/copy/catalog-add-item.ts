@@ -18,7 +18,7 @@ type T = Translator['t'];
 /** Who opened the add sheet: Catalog settings, or a picker in the builder or the studio. */
 export type AddItemCaller = 'settings' | 'picker';
 
-/** The add sheet (`SCR-M01-16`), chosen once for both apps (Law 11). */
+/** The add sheet, chosen once for both apps (Law 11). */
 const WORDS = {
   overlineSettings: /*i18n*/ { id: 'Catalog settings · items' },
   spreadsheet: /*i18n*/ { id: 'Add many at once from a spreadsheet' },
@@ -123,7 +123,7 @@ export interface AddItemFacts {
   readonly caller: AddItemCaller;
   readonly schemes: readonly CertificationScheme[];
   readonly priced: boolean;
-  /** The selected item it was filled in from (`M01-39`), or `null` for a fresh form. */
+  /** The selected item it was filled in from, or `null` for a fresh form. */
   readonly copiedFrom: string | null;
 }
 

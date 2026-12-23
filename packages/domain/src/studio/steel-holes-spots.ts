@@ -25,7 +25,7 @@ import { BOLT_IN_LEG, BOLT_IN_RAFTER } from './steel-maker-legs';
 import type { SteelBarKind } from './steel-parts';
 
 /**
- * The holes each small part makes in the pieces it touches (`T-M05-005`, `steel-holes.ts`): a leg's
+ * The holes each small part makes in the pieces it touches (`steel-holes.ts`): a leg's
  * cleat plate's bolts, a cleat's, a joint plate's or an inner sleeve's, a clamp's and a bolt through a
  * panel's own hole.
  */

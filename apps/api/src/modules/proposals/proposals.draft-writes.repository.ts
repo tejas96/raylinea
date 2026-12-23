@@ -17,7 +17,7 @@ import { type LeadMoney, type LeadReader, memberNameOf } from '../crm/crm.public
 import { proposalInScope } from './proposals.facts.repository';
 
 /*
- * The pieces of a draft's writes (`T-M06-032`), each run inside the write's own transaction after
+ * The pieces of a draft's writes, each run inside the write's own transaction after
  * its lead is held: what a start finds and inserts, what a commit records, and what a reader who
  * lost the lead is told.
  */
@@ -38,7 +38,7 @@ export type CommitOutcome =
     };
 
 /**
- * A copy's field set (`M06-48`): every step as its source holds it, components included — but not
+ * A copy's field set: every step as its source holds it, components included — but not
  * what the energy source answered for the other site, nor the month figures typed for it.
  */
 export function copied(source: ProposalFieldSet): ProposalFieldSet {
@@ -55,7 +55,7 @@ export function copied(source: ProposalFieldSet): ProposalFieldSet {
   };
 }
 
-/** A retry of the same start (`F4-07`): the draft an earlier send with this key made. */
+/** A retry of the same start: the draft an earlier send with this key made. */
 export async function startedWith(
   tx: DbTransaction,
   tenantId: string,
@@ -72,7 +72,7 @@ export async function startedWith(
 }
 
 /**
- * The lead is out of the reader's reach (`M06-25`): a person who worked on this draft is told who
+ * The lead is out of the reader's reach: a person who worked on this draft is told who
  * holds the lead now, and the draft stays with the lead; anyone else reads no such proposal.
  */
 export async function movedAway(
@@ -102,7 +102,7 @@ export async function movedAway(
   };
 }
 
-/** The lead's one draft that was never generated (`T-M06-001`), if it holds one. */
+/** The lead's one draft that was never generated, if it holds one. */
 export async function openDraftOf(
   tx: DbTransaction,
   tenantId: string,
@@ -124,7 +124,7 @@ export async function openDraftOf(
 
 /**
  * What a new draft is seeded for: the lead's segment, which picks its incentive default, and its
- * customer's language, which the document is written in (`T-M06-017`) — so the company's unsaved
+ * customer's language, which the document is written in — so the company's unsaved
  * terms and phases are filled in the words the customer will read.
  */
 export interface DraftSeedFacts {
@@ -150,7 +150,7 @@ export async function seedFactsOf(
 
 /**
  * What this start begins from: the templates' fill for the lead's segment, or — for a copy — every
- * step of the proposal it names, in the mode that one was built in (`T-M06-001`, `M06-48`). `null`
+ * step of the proposal it names, in the mode that one was built in. `null`
  * when the reader cannot see the proposal to copy.
  */
 export async function beginOf(
@@ -213,7 +213,7 @@ export async function insertDraft(
 
 type Discount = ProposalFieldSet['system']['discount'];
 
-/** A discount typed or changed at step 3 is on the record with its amount (`M06-56`). */
+/** A discount typed or changed at step 3 is on the record with its amount. */
 export async function recordDiscount(
   tx: DbTransaction,
   on: { readonly tenantId: string; readonly proposalId: string },

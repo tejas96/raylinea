@@ -3,7 +3,7 @@ import type { BrandingWords } from '@raylinea/i18n';
 import { Button, Modal, SheetActions, Text } from '@raylinea/ui';
 
 /**
- * *Remove your logo?* (`SCR-M01-18` s18-q): asks before the draft drops the logo. Closable and
+ * *Remove your logo?*: asks before the draft drops the logo. Closable and
  * dismissible — keeping the logo is the safe answer, so any way out keeps it.
  */
 export function RemoveLogoConfirm({

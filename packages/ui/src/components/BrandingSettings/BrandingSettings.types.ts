@@ -58,7 +58,7 @@ export interface BrandingSettingsWords {
   readonly image: ImageWords;
 }
 
-/** The tenant's own facts the cover and the link page print — no sample value (`T-M01-029`). */
+/** The tenant's own facts the cover and the link page print — no sample value. */
 export interface BrandingDocumentFacts {
   readonly companyName: string;
   /** The stored or chosen logo, drawn on white; absent → the company name alone. */
@@ -133,7 +133,7 @@ export interface BrandingSettingsProps {
   readonly act?: BrandingAct;
 }
 
-/** The customer's link page as it will open (`SCR-M01-18`, *Link page*): the stage's and a full-size view's. */
+/** The customer's link page as it will open (*Link page*): the stage's and a full-size view's. */
 export interface BrandingLinkPageProps {
   readonly words: Pick<
     BrandingSettingsWords,

@@ -18,7 +18,7 @@ const NO_DIAL_CODE: FormatPack = {
   phone: { ...IN_FORMATS.phone, dialCode: '' },
 };
 
-describe('formatPhone — display only; storage stays E.164 (F1-49)', () => {
+describe('formatPhone — display only; storage stays E.164', () => {
   it('groups a national number the way the market reads it', () => {
     expect(formatPhone(IN_FORMATS, '+919845027746')).toBe('+91 98450 27746');
   });
@@ -71,7 +71,7 @@ describe('formatPhone — display only; storage stays E.164 (F1-49)', () => {
   });
 });
 
-describe('nationalNumber — the one derivation a display and a compliance check share (F1-37)', () => {
+describe('nationalNumber — the one derivation a display and a compliance check share', () => {
   it.each([
     ['+91 98450 27746', '9845027746', 'a formatted number carrying this market’s code'],
     ['+919845027746', '9845027746', 'the stored E.164 spelling'],
@@ -89,7 +89,7 @@ describe('nationalNumber — the one derivation a display and a compliance check
   });
 });
 
-describe('phoneDigitsMismatch — the front door answers a short or long number on the field (M01 §M01.1)', () => {
+describe('phoneDigitsMismatch — the front door answers a short or long number on the field', () => {
   const cases: readonly [string, PhoneDigitsMismatch | null, string][] = [
     ['+919820041', { typed: 7, needed: 10 }, 'seven digits typed against a ten-digit market'],
     ['982004', { typed: 6, needed: 10 }, 'a national number without its code'],

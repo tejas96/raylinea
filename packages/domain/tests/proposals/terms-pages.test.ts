@@ -30,7 +30,7 @@ const wordsOf = (terms: RichTextValue): string =>
     .split(/\s+/)
     .join(' ');
 
-describe('the terms over their pages (M06-15)', () => {
+describe('the terms over their pages', () => {
   it.each([
     ['a short text', clauses(3), 1],
     ['a two-page text', clauses(12), 2],

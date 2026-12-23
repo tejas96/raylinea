@@ -15,13 +15,13 @@ import {
 } from '../src/copy/notifications';
 import { createTranslator } from '../src/runtime';
 
-/** The notification centre's words (`SCR-SHELL-03`), chosen by the facts the screen holds. */
+/** The notification centre's words, chosen by the facts the screen holds. */
 let t: Awaited<ReturnType<typeof createTranslator>>['t'];
 beforeAll(async () => {
   t = (await createTranslator('en')).t;
 });
 
-describe('centreHeadLine — the head counts from the records (F6-17, F6-19)', () => {
+describe('centreHeadLine — the head counts from the records', () => {
   it.each([
     [
       'unread, no filter',
@@ -58,7 +58,7 @@ describe('centreDayLabel — the day over its rows, on the tenant clock', () => 
   });
 });
 
-describe('groupSentence — what a group holds (F6-12)', () => {
+describe('groupSentence — what a group holds', () => {
   it.each([
     ['proposal_opened', 1, '1 proposal opened'],
     ['proposal_opened', 3, '3 proposals opened'],
@@ -69,7 +69,7 @@ describe('groupSentence — what a group holds (F6-12)', () => {
   });
 });
 
-describe('centreHorizonLine — the centre says it is an inbox, not an archive (F6-19)', () => {
+describe('centreHorizonLine — the centre says it is an inbox, not an archive', () => {
   it('the horizon names the days the reads are bounded by', () => {
     expect(centreHorizonLine(t)).toContain(`the last ${NOTIFICATION_CENTRE_HORIZON_DAYS} days`);
     expect(centreHorizonLine(t)).toContain('an inbox, not an archive');
@@ -237,12 +237,12 @@ describe('centreHeadWords — the head both apps draw', () => {
     expect(head.markAllName).toBe(markAllName);
   });
 
-  it('nothing unread listed: Mark all read is absent, never greyed (F4-27)', () => {
+  it('nothing unread listed: Mark all read is absent, never greyed', () => {
     expect(centreHeadWords(t, { ...facts, markAllShows: false }).markAllName).toBeUndefined();
   });
 });
 
-describe('centreActToast — what an act says when it ends (F4-27)', () => {
+describe('centreActToast — what an act says when it ends', () => {
   it.each([
     [
       { kind: 'marked', count: 6 },

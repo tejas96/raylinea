@@ -16,7 +16,7 @@ import { LEAD_SPREADSHEET, leadImportRowWire } from './internal/lead-import-wire
 import type { LeadReader } from './internal/reader';
 
 /**
- * The lead import's preview (`M02-19`, `M02-20`): the pass that turns the mapped sheet into judged
+ * The lead import's preview: the pass that turns the mapped sheet into judged
  * rows — "N rows · M duplicates by phone" before anything runs — as a workflow step, and the page
  * of them the wizard shows with each duplicate's sheet facts.
  */

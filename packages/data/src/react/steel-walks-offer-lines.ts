@@ -7,7 +7,7 @@ import {
 import type { WalkOfferGroupView, WalkOfferLine, WalkOfferView } from './steel-walks-view';
 
 /**
- * The offers as lines (`T-M05-005`, `K01`): each path that builds something by itself — on a big site,
+ * The offers as lines: each path that builds something by itself — on a big site,
  * or where some are left out for room, its kind's paths on one line —, and the free paths, which build
  * nothing, on one line last. Each line has its tick.
  */

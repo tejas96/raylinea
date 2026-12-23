@@ -16,7 +16,7 @@ import { freshMobile } from '../support/phone';
 import { passTheOwnersMark } from '../support/shell';
 
 /**
- * `/add-lead` (`SCR-M02-01`, `M02-01`, `M02-06`…`M02-09`): the add action opens quick add in one
+ * `/add-lead`: the add action opens quick add in one
  * tap over the leads page; four fields, only the phone needed; the number checked as it is typed;
  * a number already here meets the duplicate sheet with exactly three choices, and closing it
  * creates nothing.

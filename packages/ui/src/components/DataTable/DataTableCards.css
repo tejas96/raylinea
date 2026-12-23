@@ -28,7 +28,7 @@
 }
 
 /* A record with no editor is a tile, drawn by `Ground.css`; one holding an editor
-   (`data-editable`) lies on the page, since a tile never holds a field (F7-49). The state fills
+   (`data-editable`) lies on the page, since a tile never holds a field. The state fills
    below stay one class and one condition, loaded after the tile rule, so they win over it. */
 .hg-dt-card {
   position: relative;

@@ -5,7 +5,7 @@ import { outlinesOf } from './panel-way-outline';
 import { ROUND_M } from './panel-work-ground';
 
 /**
- * The ground lit round a place a person asked about (`T-M05-004`, S6 to S8): one clean shape, square to the
+ * The ground lit round a place a person asked about: one clean shape, square to the
  * house. The narrow strips it runs into — between two tables, along an edge — are left out of it, for no
  * panel goes there and they make the shape hard to read.
  */

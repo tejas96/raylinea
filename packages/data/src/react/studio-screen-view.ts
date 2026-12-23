@@ -57,7 +57,7 @@ import type { SunBarMoves, SunBarState } from './use-sun-bar';
 import type { WiringDrawn } from './wiring-drawn';
 import type { WiringScreen } from './wiring-screen-view';
 
-/** The studio screen's view model (`T-M05-002`): what its hook assembles for the web and the phone. */
+/** The studio screen's view model: what its hook assembles for the web and the phone. */
 
 export interface StudioMoves
   extends RoofMoves,
@@ -115,7 +115,7 @@ export interface StudioScreen
    * draws today's sky picture for the rest of this opening.
    */
   readonly refuseGround: () => void;
-  readonly own: OwnPictureView; // Your picture and the plan (`T-M05-002d`).
+  readonly own: OwnPictureView; // Your picture and the plan.
   /** The picture the roofs were drawn on is newer now, and the note is not seen yet. */
   readonly pictureUpdated: boolean;
   /**
@@ -124,7 +124,7 @@ export interface StudioScreen
    */
   readonly skyFacts: SkyFacts | null;
   /**
-   * The site's height data and what did not answer (`T-M05-002`, part g), and the height map's
+   * The site's height data and what did not answer, and the height map's
    * read of each drawn roof — `null` until it is read, or with no map.
    */
   readonly site: {
@@ -182,19 +182,19 @@ export interface StudioScreen
   readonly road: RoadScreen;
   /** The step in hand: a part that acts by it answers for each step (`StepInHand`). */
   readonly step: StepInHand;
-  /** The Objects step: what stands on and round the roof (`T-M05-003`). */
+  /** The Objects step: what stands on and round the roof. */
   readonly objects: ObjectsScreen;
   /** What the scene draws of it, which a slide or a drag moves. */
   readonly objectsDrawn: ObjectsDrawn;
-  /** The Panels step: its picker, its card and the design's panels in one line (`T-M05-004`). */
+  /** The Panels step: its picker, its card and the design's panels in one line. */
   readonly panels: PanelsScreen;
   /** What the scene draws of it, which a roof in hand or a dragged row moves. */
   readonly panelsDrawn: PanelsDrawn;
-  /** The Structure step: its card, its bar, More and its notes (`T-M05-005`). */
+  /** The Structure step: its card, its bar, More and its notes. */
   readonly steel: SteelScreen;
   /** What the scene draws of the steel: the offer in blue glass, or the steel in zinc. */
   readonly steelDrawn: SteelDrawn;
-  /** The Wiring step: its offer, its bar and the one part over it (`T-M05-006`). */
+  /** The Wiring step: its offer, its bar and the one part over it. */
   readonly wiring: WiringScreen;
   /** What the scene draws of it, which a dragged inverter or a painted string moves. */
   readonly wiringDrawn: WiringDrawn;
@@ -204,7 +204,7 @@ export interface StudioScreen
   readonly measureDrawn: MeasureDrawn;
   /** What a person points at in 3D, and where our house stands, for the camera. */
   readonly pointing: StudioPointing;
-  /** LiDAR in the 3D view (`T-M05-002g`). */
+  /** LiDAR in the 3D view. */
   readonly lidar: LidarScreen;
   /** Where LiDAR's scan is pressed flat: by the same cut the shade numbers make. */
   readonly lidarCuts: LidarCuts;
@@ -220,18 +220,18 @@ export interface StudioScreen
   readonly editing: StudioEditing;
   readonly saving: StudioSaveState;
   /**
-   * A person's change was refused: its save would pass the api's size limit (`T-M05-003`). Until
+   * A person's change was refused: its save would pass the api's size limit. Until
    * the next change is kept, or the note is put away.
    */
   readonly designFull: boolean;
   /**
    * A change held for one question, in the step where it was made: it would take steel a person changed
-   * by hand, or lay a panel over a walkway (`T-M05-005`). `null` with none.
+   * by hand, or lay a panel over a walkway. `null` with none.
    */
   readonly steelAsk: SteelHeldAsk | null;
   /**
    * A thing put in the Objects step that a leg now stands on, or that the steel could not be made to
-   * check them (`T-M05-005`): said at that step's foot with *Look* or *Try again*, until Structure is
+   * check them: said at that step's foot with *Look* or *Try again*, until Structure is
    * opened or × is pressed. `null` with none.
    */
   readonly objectsFeet: ObjectsFeetView | null;

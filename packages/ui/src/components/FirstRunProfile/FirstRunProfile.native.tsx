@@ -21,7 +21,7 @@ const styles = StyleSheet.create({
 });
 
 /**
- * First-Run Profile in the phone's one column (`SCR-M01-09` m-normal): the heading with its ask,
+ * First-Run Profile in the phone's one column: the heading with its ask,
  * the name, the photo with the camera act — which opens the photo library (ruling 19) — and the act
  * right under the photo group, in the column, so a short screen leaves the space below it empty.
  * Nothing drags on a phone, so no photo is dropped here.

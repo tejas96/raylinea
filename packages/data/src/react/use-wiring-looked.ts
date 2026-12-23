@@ -79,7 +79,7 @@ export interface WiringLooked {
   readonly works: WiringWorks | null;
 }
 
-/** The offer or the wiring that stands, with the battery a person looks at (`T-M05-006`). */
+/** The offer or the wiring that stands, with the battery a person looks at. */
 export function useWiringLooked(input: {
   readonly document: StudioDocument | null;
   readonly offering: boolean;

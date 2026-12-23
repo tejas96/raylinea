@@ -19,7 +19,7 @@ import { panelsOf } from './panels-edit';
 import { objectSwitchOf } from './site-objects';
 
 /**
- * The sun side of a thing that needs the sun itself, a water heater (`T-M05-004`): no row offered stands
+ * The sun side of a thing that needs the sun itself, a water heater: no row offered stands
  * where its shade would reach the thing at midwinter.
  */
 

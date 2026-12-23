@@ -4,7 +4,7 @@ import { pointInside } from './roof-shape';
 import { distanceToRing, ringBox } from './site-grid';
 
 /**
- * How much of a drawn roof lies on the height map's building outlines (`T-M05-002g`): the roof
+ * How much of a drawn roof lies on the height map's building outlines: the roof
  * sampled on a half-metre grid, each sample looked for in the outlines. The scan's fit counts it at
  * each shift it tries; each roof's read counts it where the roof stands.
  */

@@ -31,7 +31,7 @@ import type { PresentedToken } from './customer-link.token.admin.repository';
 import type { LinkVisit } from './customer-link.visit.repository';
 
 /**
- * What the customer asks on their link, in any phase (`F5-52`…`F5-54`): a question, or a call. Each
+ * What the customer asks on their link, in any phase: a question, or a call. Each
  * is their own words or their own consent, kept untouched; each raises a call task on the person
  * the page names, so the reply has an owner — and the page never shows an answer.
  */
@@ -43,7 +43,7 @@ export class CustomerLinkAsksRepository {
     @Inject(CustomerProjectsRegistry) private readonly projects: CustomerProjectsRegistry,
   ) {}
 
-  /** A question (`F5-53`): the words as written, a timeline entry, a notice and a call task. */
+  /** A question: the words as written, a timeline entry, a notice and a call task. */
   question(
     token: PresentedToken,
     text: string,
@@ -97,7 +97,7 @@ export class CustomerLinkAsksRepository {
   }
 
   /**
-   * A call asked for (`F5-54`): the request is the customer's timestamped consent. A lead holds one
+   * A call asked for: the request is the customer's timestamped consent. A lead holds one
    * open call task for it — a second request moves that task — due at the time they named, or at
    * the next lawful moment.
    */
@@ -148,7 +148,7 @@ export class CustomerLinkAsksRepository {
   }
 }
 
-/** The lead's one open call task for a request: moved to the new moment, or raised (`F5-54`). */
+/** The lead's one open call task for a request: moved to the new moment, or raised. */
 async function callTask(
   tx: DbTransaction,
   visit: LinkVisit,

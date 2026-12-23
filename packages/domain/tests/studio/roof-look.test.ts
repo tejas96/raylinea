@@ -11,7 +11,7 @@ import type { RoofSwatch } from '../../src/studio/roof-look-kinds';
 import { box, roofOf } from './roof-meet-support';
 
 /**
- * A roof's look (`T-M05-002`, part e, roof looks): which roofs wear the sky photo, what an `other`
+ * A roof's look (part e, roof looks): which roofs wear the sky photo, what an `other`
  * roof looks like, when a person's colour holds, and which colour a photo's reading lands on.
  */
 const person = { setBy: 'person' } as const;

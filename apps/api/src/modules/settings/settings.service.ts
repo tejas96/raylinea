@@ -38,13 +38,13 @@ import { SettingsRepository, type TenantSettingsRead } from './settings.reposito
 export interface ProposalSettings {
   readonly inForce: EffectiveSettings;
   readonly pack: MarketPack;
-  /** The company's named payment plans, archived ones left out (`M01-54`). */
+  /** The company's named payment plans, archived ones left out. */
   readonly paymentPlans: readonly TrancheTemplate[];
   readonly coverPicture: CoverPicture | null;
 }
 
 /**
- * Tenant settings (`M01-28`, `M01-31`, `M01-50`, `M01-59`): the one resolved read, and the
+ * Tenant settings: the one resolved read, and the
  * writes to the profile, the registrations, the branding and the calendar. Every decision is
  * domain's — what a missing setting means, whether a registration reads as one, which shade
  * carries words — and this orders the reads and writes around them. A per-setting read serves
@@ -63,7 +63,7 @@ export class SettingsService {
 
   /**
    * `reader` words the platform's document defaults — catalog copy, in its reader's language until
-   * the tenant saves its own (`F3-10`). A read that shows none of them leaves it out, and the
+   * the tenant saves its own. A read that shows none of them leaves it out, and the
    * company's default language words them.
    */
   async effective(tenantId: string, reader?: UiLanguage): Promise<EffectiveSettingsWire> {
@@ -102,8 +102,8 @@ export class SettingsService {
   }
 
   /**
-   * Each registration checked against the tenant market's format before anything is written
-   * (`M01-25`): a malformed one is refused with the market's own format sentence, in the
+   * Each registration checked against the tenant market's format before anything is written:
+   * a malformed one is refused with the market's own format sentence, in the
    * reader's language, on the field that holds it.
    */
   async saveTaxRegistrations(
@@ -150,7 +150,7 @@ export class SettingsService {
   }
 
   /**
-   * What a proposal reads of the company (`T-M06-027`, `T-M06-013`): the settings in force in the
+   * What a proposal reads of the company: the settings in force in the
    * reader's words, its named payment plans, the picture new covers start with, and the pack — one
    * read, so a draft, its checklist and its document cannot resolve a setting two ways.
    */
@@ -168,7 +168,7 @@ export class SettingsService {
     };
   }
 
-  /** Every setting resolved for this tenant — one read, one rule (`M01-28`). */
+  /** Every setting resolved for this tenant — one read, one rule. */
   private async inForce(tenantId: string, reader?: UiLanguage): Promise<EffectiveSettings> {
     return this.resolved(await this.stored(tenantId), reader);
   }
@@ -198,7 +198,7 @@ export class SettingsService {
   }
 
   /**
-   * The window in force (`F6-14`): this company's own, or the market's — the hours outside its
+   * The window in force: this company's own, or the market's — the hours outside its
    * lawful calling window, which the pack already declares. `platform` says which a reader is
    * looking at, exactly as every other resolved setting does.
    */
@@ -216,8 +216,8 @@ export class SettingsService {
   }
 
   /**
-   * The window a notification's push is held against, on the company's own clock (`F6-14`,
-   * `F1-10`): the one `quietHours` serves, read for a company the caller does not belong to.
+   * The window a notification's push is held against, on the company's own clock:
+   * the one `quietHours` serves, read for a company the caller does not belong to.
    */
   async quietHoursOf(tenantId: string): Promise<TenantQuietHours> {
     const own = await this.scoped.tenant(tenantId);

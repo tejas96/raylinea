@@ -15,7 +15,7 @@ import { MONTHS_PER_YEAR } from './energy';
 import type { EmiFields, FinancialFields, MonthlyFigures } from './field-set';
 
 /**
- * A proposal's projections (`M06-11`, `M06-40`, `F8-23`): what the system saves, when it pays for
+ * A proposal's projections: what the system saves, when it pays for
  * itself, and what an EMI would be. Each is a projection — never money owed, earned or promised —
  * and travels with the assumptions it rests on. Server-only: every figure here is worked out.
  */
@@ -67,7 +67,7 @@ export function unitsOfBill(bill: MinorUnits, tariffPerKwh: MinorUnits): number 
 }
 
 /**
- * One month's saving (`T-M06-033`): the units used on site at the tariff, the rest at the export
+ * One month's saving: the units used on site at the tariff, the rest at the export
  * rate, and never more than the bill where the bill is known — a system cannot save what was never
  * being paid.
  */
@@ -112,7 +112,7 @@ function paybackYearsOf(
   return null;
 }
 
-/** What the system saves, as projections carrying their assumptions (`M06-11`, `F8-23`). */
+/** What the system saves, as projections carrying their assumptions. */
 export function proposalSavings(input: SavingsInput): ProposalSavings {
   const { tariffRise, horizonYears } = input.financials;
   const whole = (amount: number) => wholeMajorUnits(amount, input.formats.minorUnitDigits);
@@ -131,7 +131,7 @@ export function proposalSavings(input: SavingsInput): ProposalSavings {
   };
   const figure = (amount: MinorUnits): QualifiedAmount =>
     qualifyMinorUnits(input.formats, amount, {
-      /* `M06-10`, `M06-11`: a figure filled from the size and the location is `estimated`. */
+      /* A figure filled from the size and the location is `estimated`. */
       tier: 'estimated',
       projection: assumptions,
       energySource: input.source,
@@ -160,7 +160,7 @@ export interface ProposalEmi {
 }
 
 /**
- * The EMI example (`M06-40`): the payable repaid in equal monthly instalments at the typed yearly
+ * The EMI example: the payable repaid in equal monthly instalments at the typed yearly
  * rate over the typed tenure. An example, never a loan offer — a labelled projection of a typed
  * price, so its tier is the price's. `null` where there is nothing to repay or no months to repay in.
  */

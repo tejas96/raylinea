@@ -1,5 +1,5 @@
 /**
- * The ids a design gives its wiring (`T-M05-006`): short, so 20,000 strings stay small. Each is a brand: a
+ * The ids a design gives its wiring: short, so 20,000 strings stay small. Each is a brand: a
  * reader takes one through its check, and a writer through its maker. A string's and a box's id is never
  * given twice: they count on (`lastString`, `lastBox` keep the last number given), so the id of one that is
  * gone never comes back to name another. A model keeps no counter: a new one takes the lowest number free,

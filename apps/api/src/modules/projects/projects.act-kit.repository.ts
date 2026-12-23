@@ -25,7 +25,7 @@ import {
  * person's, and proof's own move — shared by the stage acts and the work beside the stage.
  */
 
-/** Why an act is refused: the project's own reasons, and a version in force's (`M08-50`). */
+/** Why an act is refused: the project's own reasons, and a version in force's. */
 export type ActRefusal = ProjectActRefusal | VersionInForceRefusal;
 
 /** What one act wrote: the notices for their push, or the reason it was refused. */

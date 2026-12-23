@@ -5,7 +5,7 @@ import { usePriceBook } from '../../src/react/use-price-book';
 import { usePriceBookDraft } from '../../src/react/use-price-book-draft';
 import { mountedOver, origin } from './catalog-origin';
 
-/** The new price-book version's draft (`M01-48`), sent through the real client. */
+/** The new price-book version's draft, sent through the real client. */
 describe('the new price-book version, through the real client', () => {
   const mounted = async () => {
     origin.book = {

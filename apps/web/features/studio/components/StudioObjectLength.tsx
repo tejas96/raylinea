@@ -3,7 +3,7 @@ import type { SteadyStudio } from '@raylinea/data/react';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { StudioGapBox } from './StudioGapBox';
 
-/** A thing's gap to a side, typed (`T-M05-003`, frames 7 and 10): the thing moves until it is that. */
+/** A thing's gap to a side, typed (frames 7 and 10): the thing moves until it is that. */
 export function StudioObjectLength({
   studio,
   words,
@@ -28,7 +28,7 @@ export function StudioObjectLength({
   );
 }
 
-/** How far the row in hand stands from what is beside it, typed (`T-M05-004`, S25). */
+/** How far the row in hand stands from what is beside it, typed. */
 export function StudioRowDistance({
   studio,
   words,

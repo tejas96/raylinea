@@ -10,10 +10,10 @@ import { REQUEST_BODY_MAX_BYTES, saveDocumentSchema } from '../src';
 import { FULL_SIDE, fullRoof, ID, ring, withRoofs } from './studio-document-support';
 
 /**
- * The things' caps leave room for the roofs (`T-M05-003`, review fix): 500 things holding all
+ * The things' caps leave room for the roofs (review fix): 500 things holding all
  * they can beside 100 full roofs are a save under the api's size limit. Roofs at their own cap
  * leave too little room for 500 full things, so the studio also refuses a change whose save would
- * pass the limit (`T-M05-003`, chunk 2).
+ * pass the limit (chunk 2).
  */
 describe('a design at every cap', () => {
   it('500 things holding all they can, with every find answered, beside 100 roofs holding all they can, are a save the api reads', () => {

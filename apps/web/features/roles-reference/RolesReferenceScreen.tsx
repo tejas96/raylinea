@@ -8,9 +8,9 @@ import { notFound, useRouter } from 'next/navigation';
 import { settingsRowPath } from '../settings';
 
 /**
- * The Roles reference behind `More` on the web (`SCR-M01-14`): the twelve roles, who holds each and
+ * The Roles reference behind `More` on the web: the twelve roles, who holds each and
  * what each can do. Only a person whose presets open the row reaches it (`useRolesReference`'s
- * `allowed`, `F7-48`); a link that names another page is not found. Opened from Assign Roles, its
+ * `allowed`); a link that names another page is not found. Opened from Assign Roles, its
  * way back returns there, where Team opens the editor again with the ticks it kept
  * (`useAssignRoles`' `resume`).
  */

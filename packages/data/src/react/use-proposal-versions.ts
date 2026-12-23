@@ -9,9 +9,9 @@ import { type MadeFileRead, useMadeFile } from './use-made-file';
 import { useTenantId } from './use-tenant-id';
 
 /**
- * A proposal's versions (`SCR-M06-16`, `M06-42`): every one, newest first, each as it was
+ * A proposal's versions: every one, newest first, each as it was
  * generated; the one opened, frozen, with what moved since the version before; and that version's
- * PDF, made on first ask and looked for again while it is made (`M06-51`).
+ * PDF, made on first ask and looked for again while it is made.
  */
 export interface ProposalVersions {
   /** Empty for a draft never generated. */
@@ -35,7 +35,7 @@ export function useProposalVersions(proposalId: string, opened: number | null): 
     queryKey: queryKeys.proposals.version(tenantId, proposalId, opened ?? 0),
     queryFn: ({ signal }) => repositories.proposals.version(proposalId, opened ?? 0, signal),
     enabled: ready && opened !== null,
-    // A version is frozen (`M06-43`): once read, it never needs reading again in this session.
+    // A version is frozen: once read, it never needs reading again in this session.
     staleTime: Number.POSITIVE_INFINITY,
   });
   const pdf = useMadeFile(

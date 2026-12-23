@@ -10,7 +10,7 @@ import { steelEyeOf } from './steel-detail';
 import type { SteelInScene } from './steel-in-scene';
 
 /**
- * The legs marked by themselves (`T-M05-005`, `E02`, `E25`): an orange ring where each stands, the same
+ * The legs marked by themselves: an orange ring where each stands, the same
  * size on the screen from near and far, and the names of the things they stand on. Marks that would
  * stand on one another are one: rings with their count, names as the first of them.
  */

@@ -121,7 +121,7 @@ const SUGGESTED: Dashboard = {
 };
 
 /**
- * The same company once proposals price its pipeline (`T-M13-007`): five open proposals, the
+ * The same company once proposals price its pipeline: five open proposals, the
  * forecast weighted by stage, a stage's value beside its count, and one shared proposal nobody
  * has opened. The figures are the approved design's.
  */

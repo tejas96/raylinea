@@ -22,19 +22,19 @@ export interface SimilarTenant {
   city: string;
 }
 
-/** Company signup, the tenant reads and role administration (`M01-01`, `M01-09`, `M01-19`, `M01-20`). */
+/** Company signup, the tenant reads and role administration. */
 export interface TenantRepository {
   create(input: CreateTenant): Promise<SessionProjection>;
   me(signal?: AbortSignal): Promise<Tenant>;
   members(query: PaginationQuery, signal?: AbortSignal): Promise<Paginated<Member>>;
-  /** My own membership's first-run coach-mark count (`M01-16`) and who last set my roles. */
+  /** My own membership's first-run coach-mark count and who last set my roles. */
   myMembership(signal?: AbortSignal): Promise<MyMembership>;
   /** Raises that count; refused with `DOMAIN_RULE_VIOLATION` below the stored one. */
   updateMyMembership(body: CoachMarks): Promise<CoachMarks>;
-  /** The company's EPC Owners by name, the first two and a count (`SCR-M01-10`). */
+  /** The company's EPC Owners by name, the first two and a count. */
   owners(signal?: AbortSignal): Promise<TenantOwners>;
   similar(companyName: string, city: string, signal?: AbortSignal): Promise<SimilarTenant[]>;
-  /** Asks the oldest company with this name and city to add me (`M01-09`); a repeat sends nothing new. */
+  /** Asks the oldest company with this name and city to add me; a repeat sends nothing new. */
   joinRequest(body: JoinRequest): Promise<RequestedCompany>;
   /** The whole set a person will hold, old → new; refused with `LAST_OWNER` when it would remove the last EPC Owner. */
   assignRoles(membershipId: string, roles: AssignRoles['roles']): Promise<Member>;

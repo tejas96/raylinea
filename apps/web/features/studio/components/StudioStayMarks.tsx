@@ -13,7 +13,7 @@ import type { MarkBox } from './row-handle-place';
 import { type ScenePoint, type StayStand, stayStands } from './stay-marks-place';
 
 /**
- * Each row a person moved, which stays while a new layout is on offer (`T-M05-004`, S29): named beside it,
+ * Each row a person moved, which stays while a new layout is on offer: named beside it,
  * so the rows themselves, one another's words and the card stay clear of it. Where a word has no room its
  * lock alone stands on the row.
  */

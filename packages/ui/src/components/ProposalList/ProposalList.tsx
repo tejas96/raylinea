@@ -53,7 +53,7 @@ function Standing({ row, words }: { row: ProposalRow; words: ProposalListProps['
   );
 }
 
-/** The corrective act of a row that is not current (`F8-18`): the builder, for a new version. */
+/** The corrective act of a row that is not current: the builder, for a new version. */
 function NewVersion({ row, words, onNewVersion }: ProposalListProps & { row: ProposalRow }) {
   if (!row.stale || onNewVersion === undefined) return null;
   return (
@@ -292,7 +292,7 @@ function Body(props: ProposalListProps) {
   );
 }
 
-/** The Proposals page's list, on the web (`SCR-M06-19`, `T-M05-001b`). */
+/** The Proposals page's list, on the web. */
 export function ProposalList(props: ProposalListProps) {
   const { read, words, filter } = props;
   const counts = read.kind === 'ready' ? read.value.counts : null;

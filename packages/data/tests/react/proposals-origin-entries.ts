@@ -50,7 +50,7 @@ async function answerDesignMade(
 }
 
 /**
- * Answers the Proposals page (`T-M05-001b`) and the lead's design create over what `held` keeps —
+ * Answers the Proposals page and the lead's design create over what `held` keeps —
  * `false` when `path` is neither. `answered` takes the sell origin's next answer: `false` when it
  * already answered.
  */

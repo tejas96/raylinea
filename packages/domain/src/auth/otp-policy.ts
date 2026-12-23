@@ -3,7 +3,7 @@ import { RESEND_SECONDS } from './login-policy';
 import { OTP_EXPIRY_SECONDS } from './otp';
 
 /**
- * The OTP anti-abuse limits (`M01-04`), product-visible and honest, as numbers and two
+ * The OTP anti-abuse limits, product-visible and honest, as numbers and two
  * decisions. The lock is on the SMS channel, never on the account. Time is `now: number`,
  * epoch milliseconds; nothing here reads a clock or a store — the caller supplies the phone's
  * recent history and receives the state to show.
@@ -11,14 +11,14 @@ import { OTP_EXPIRY_SECONDS } from './otp';
 export const OTP_CHANNELS = ['sms', 'voice'] as const;
 export type OtpChannel = (typeof OTP_CHANNELS)[number];
 
-/** `M01-04` — three requests per fifteen minutes per phone. */
+/** Three requests per fifteen minutes per phone. */
 export const OTP_REQUEST_WINDOW_MINUTES = 15;
 export const OTP_REQUESTS_PER_WINDOW = 3;
-/** `M01-04` — eight requests per day per phone. */
+/** Eight requests per day per phone. */
 export const OTP_REQUESTS_PER_DAY = 8;
-/** `M01-04` — the fifth failed verify invalidates the code. */
+/** The fifth failed verify invalidates the code. */
 export const OTP_MAX_FAILED_VERIFIES = 5;
-/** `M01-04` — three consecutive invalidations lock the phone. */
+/** Three consecutive invalidations lock the phone. */
 export const OTP_INVALIDATIONS_TO_LOCK = 3;
 export const OTP_LOCK_MINUTES = 15;
 
@@ -29,7 +29,7 @@ const MS_PER_MINUTE = 60 * MS_PER_SECOND;
 export interface OtpHistory {
   /** Every request instant in the last day, any order. */
   readonly requestedAt: readonly number[];
-  /** Whether the most recent request's delivery was a CONFIRMED hard failure (`M01-03`). */
+  /** Whether the most recent request's delivery was a CONFIRMED hard failure. */
   readonly lastDeliveryFailed: boolean;
   /** Invalidations since the last verified code, and when the latest happened. */
   readonly consecutiveInvalidations: number;
@@ -63,8 +63,8 @@ function cappedUntil(instants: readonly number[], now: number, windowMs: number,
 
 /**
  * Whether a phone may request a code now, and if not, which honest state to show. A cap
- * already reached governs over the cooldown (`M01-04`); a confirmed hard delivery failure
- * releases the cooldown and nothing else (`M01-03`).
+ * already reached governs over the cooldown; a confirmed hard delivery failure
+ * releases the cooldown and nothing else.
  */
 export function otpRequestDecision(history: OtpHistory, now: number): OtpRequestDecision {
   const lockedUntil = otpLockedUntil(history, now);

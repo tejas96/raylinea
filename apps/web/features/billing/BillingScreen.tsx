@@ -42,9 +42,9 @@ import { useBillingAdapter } from './hooks/use-billing-adapter';
 const BILLING_COLUMNS_FROM = theme.layout['bp-desktop'];
 
 /**
- * Billing behind `More` on the web (`SCR-M12-02`): what needs the Owner, the plan, the usage, the
+ * Billing behind `More` on the web: what needs the Owner, the plan, the usage, the
  * method, the invoices and the records — the record lists as sheets or side panels and the two
- * asks. Every person may open it (`M12-56`); a person who is not the Owner reads the state and
+ * asks. Every person may open it; a person who is not the Owner reads the state and
  * whose act it is. What is read and acted on is `useBillingHomeScreen`'s and what is drawn
  * `billingPageOf`'s, the phone's too; this holds the web's own parts — the room's layout, the new
  * tab, the toasts and where focus lands.

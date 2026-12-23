@@ -8,7 +8,7 @@ import type { SignedUpload } from '../ports/object-store';
 import { defineWorkflow, type TaskQueue, type WorkflowResult } from './registry';
 
 /**
- * A design's CAD plan read on our server (`T-M05-002d`): a DWG, or a DXF saved in binary, turned
+ * A design's CAD plan read on our server: a DWG, or a DXF saved in binary, turned
  * into the plan's lines the studio draws. Its reader may not ship to a device, so it runs here.
  *
  * Three steps: the api hands out where the stored plan is and where its lines go; the worker reads

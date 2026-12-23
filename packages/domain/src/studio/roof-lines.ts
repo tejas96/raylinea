@@ -7,7 +7,7 @@ import type { LineRef } from './roof-line-hand';
 import { cornerAfter, distanceToSegment, nearestOnSegment, type RoofHandles } from './roof-shape';
 
 /**
- * The lines on a roof (`T-M05-002`, M04-22, the pencil plan's 4.1 and 4.3), read back from the
+ * The lines on a roof (the pencil plan's 4.1 and 4.3), read back from the
  * faces it keeps: what a line is picked by, what a line's end slides along, and the roof a line
  * being traced lands on. The cut itself is `roof-line-cut.ts`.
  */

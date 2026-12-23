@@ -75,7 +75,7 @@ export function BrandColorField({
                 /* A SWATCH IS A RADIO, the same word the web half spells on its own button inside
                    the radiogroup — through the primitive, so the 44dp floor stays. */
                 accessibilityRole="radio"
-                /* WHICH COLOUR IS CHOSEN, said rather than ringed (F7-12): the accent border is the
+                /* WHICH COLOUR IS CHOSEN, said rather than ringed: the accent border is the
                    sighted channel and `checked` is the spoken one. `aria-checked` on the web. */
                 accessibilityState={{ checked: chosen }}
                 disabled={disabled}

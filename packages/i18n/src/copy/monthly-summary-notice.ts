@@ -2,9 +2,9 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { MessageRef, Translator } from '../runtime';
 
 /**
- * The owner's monthly summary (`M13-21`): the month just ended in four figures, written in-app on
+ * The owner's monthly summary: the month just ended in four figures, written in-app on
  * the first of the month. The api renders it in the RECIPIENT's language when it emits and stores
- * it as written (`F6-08`). Every figure arrives already formatted — money in the company's market
+ * it as written. Every figure arrives already formatted — money in the company's market
  * format, the month in the reader's words — so a word beside a value stays one message with it.
  */
 const MONTHLY_SUMMARY_NOTICE = {

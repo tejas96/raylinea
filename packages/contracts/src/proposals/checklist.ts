@@ -9,7 +9,7 @@ import { amountSchema, extensibleEnum, provenanceTierSchema } from '../common';
 import { componentCategorySchema, proposalStepSchema, systemTypeSchema } from './vocabulary';
 
 /*
- * The Generate checklist on the wire (`M06-23`, `T-M06-022`): one verdict, the same for Quick mode,
+ * The Generate checklist on the wire: one verdict, the same for Quick mode,
  * a duplicate and the full rail. A block stops Generate; a warning never does; a check whose input
  * is unknown says it was skipped and why. Each finding names its step and the fields to highlight.
  * Flat rows keyed by `check`, so a later check is a new value a reader falls back on, never a break.
@@ -59,7 +59,7 @@ export const generateBlockSchema = z.object({
   category: componentCategorySchema.optional(),
   brand: z.string().optional(),
   systemType: systemTypeSchema.optional(),
-  /** The payable that is not above zero, as it stands — a negative is shown (`M06-36`). */
+  /** The payable that is not above zero, as it stands — a negative is shown. */
   payable: amountSchema.optional(),
   /** Two-decimal percents: what the parts add up to, and what is left — negative when over. */
   allocatedPercent: z.string().optional(),
@@ -70,7 +70,7 @@ export const generateBlockSchema = z.object({
 });
 export type GenerateBlockWire = z.infer<typeof generateBlockSchema>;
 
-/** What Generate says and lets pass (`M06-37`, `M06-23`); each states both figures of its check. */
+/** What Generate says and lets pass; each states both figures of its check. */
 export const generateWarningSchema = z.object({
   ...located,
   check: extensibleEnum(WARNING_CHECKS),

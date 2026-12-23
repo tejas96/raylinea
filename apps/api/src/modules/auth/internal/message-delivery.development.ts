@@ -20,8 +20,8 @@ export class DevelopmentMessageDelivery implements MessageDelivery {
 
   /**
    * A national part ending in `0000` is turned away, the way a network confirms a hard failure —
-   * the ONE way the door's loud-failure frame can be driven before an SMS rail exists
-   * (`M01-03`). Development only: the module never binds this class in production.
+   * the ONE way the door's loud-failure frame can be driven before an SMS rail exists.
+   * Development only: the module never binds this class in production.
    */
   async send({ phoneE164, channel, message }: MessageDeliveryRequest): Promise<void> {
     if (phoneE164.endsWith(UNDELIVERABLE_SUFFIX)) {

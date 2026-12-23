@@ -4,7 +4,7 @@ import { and, count, eq, sql } from 'drizzle-orm';
 import { TENANT_DB } from '../../common/db/tenant.token';
 
 /**
- * The open proposal drafts that name a catalog item (`M01-42`, decision 15): what the archive
+ * The open proposal drafts that name a catalog item (decision 15): what the archive
  * warning counts — a draft keeps the item and its price, and archiving takes it out of pickers
  * only. Read through the company's drafts (`proposal_tenant_status_idx`), never the whole table.
  */

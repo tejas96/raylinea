@@ -12,7 +12,7 @@ import type { StandSize } from './wiring-stand-size';
 import { keptGround, onWalkway } from './wiring-things';
 import { FRONT_M, FULL_TURN, LOOK_M, wallFaceDeg } from './wiring-wall-spots';
 
-/** Where a box stands by itself, on its own stand (`T-M05-006`): near the edge of a roof, or beside the building. */
+/** Where a box stands by itself, on its own stand: near the edge of a roof, or beside the building. */
 
 /** What a place on a stand is looked for on. */
 export interface StandsOn {

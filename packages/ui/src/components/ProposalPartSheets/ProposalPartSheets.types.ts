@@ -5,7 +5,7 @@ import type { NumberFieldWords } from '../NumberField/NumberField.types';
 import type { OverlayCloseWords } from '../Sheet/OverlayClose.types';
 
 /**
- * Step 8's sheets and step 6's one sheet (`M06-27`–`M06-29`, `M06-12`, `T-M06-008`, `T-M06-010`):
+ * Step 8's sheets and step 6's one sheet:
  * pick the brands of one kind, edit what prints for one brand, add a part that is not listed, and
  * edit one timeline step. Each is a sheet with a way out, so its fields report as typed and the
  * sheet's own act commits them; none of them ever leaves the step.
@@ -62,9 +62,9 @@ export interface ProposalPartPickerProps {
   readonly onToggle: (key: string) => void;
   /** Opens the edit sheet for a picked brand. */
   readonly onEdit: (key: string) => void;
-  /** Absent for a viewer who may not add a part: the row is then not drawn (`M06-28`). */
+  /** Absent for a viewer who may not add a part: the row is then not drawn. */
   readonly onAdd?: () => void;
-  /** Why the server refused the last pick — a fourth brand; said where the person picked (`F8-36`). */
+  /** Why the server refused the last pick — a fourth brand; said where the person picked. */
   readonly refusal?: TranslatedText | null;
   /**
    * The kind's saved parts are read a page at a time: *Show more* reads the next, and draws the
@@ -105,7 +105,7 @@ export interface ProposalPartEditProps {
   readonly onDone: (line: PartEditDraft) => void;
 }
 
-/** A part typed in the flow (`M06-28`): saved to the catalog or the parts list, and picked in place. */
+/** A part typed in the flow: saved to the catalog or the parts list, and picked in place. */
 export interface PartAddDraft {
   readonly brand: string;
   readonly specification: string;
@@ -132,7 +132,7 @@ export interface PartAddWords extends OverlayCloseWords {
   /** `Save and pick it`, and where it is saved. */
   readonly save: TranslatedText;
   readonly saveLine: TranslatedText;
-  /** Why a save was refused: the part is already listed (`T-M06-034`). */
+  /** Why a save was refused: the part is already listed. */
   readonly duplicate: TranslatedText;
 }
 
@@ -147,7 +147,7 @@ export interface ProposalPartAddProps {
   /** The fields the server refused: each says so at the field, until it is typed again. */
   readonly refused?: readonly ('brand' | 'specification')[];
   readonly onSave: (part: PartAddDraft) => void;
-  /** Present only for a holder of the catalog right (`M01-39`). */
+  /** Present only for a holder of the catalog right. */
   readonly onSpreadsheet?: () => void;
 }
 
@@ -165,7 +165,7 @@ export interface PhaseSheetWords extends OverlayCloseWords {
 
 /**
  * One timeline step as the sheet edits it. A proposal's step has its length; a template's step
- * (Proposal defaults, `T-M01-030`) has none — its `durationDays` is absent and no length is asked.
+ * (Proposal defaults) has none — its `durationDays` is absent and no length is asked.
  */
 export type SheetPhase = Omit<ProposalPhase, 'durationDays'> & {
   readonly durationDays?: ProposalPhase['durationDays'];
@@ -179,7 +179,7 @@ export interface ProposalPhaseSheetProps {
   readonly phase: SheetPhase | null;
   /**
    * The step must say what happens before it is kept — a template's step prints only its name and
-   * its sentence (`SCR-M01-19`). A proposal's step may go without one.
+   * its sentence. A proposal's step may go without one.
    */
   readonly needsSentence?: boolean;
   readonly onDone: (phase: SheetPhase) => void;
@@ -207,7 +207,7 @@ export interface PaymentPartSheetWords extends OverlayCloseWords {
 }
 
 /**
- * One payment part (`M06-13`, `T-M06-009`): its name and the stage it falls due on — offered only
+ * One payment part: its name and the stage it falls due on — offered only
  * from the stages this segment's projects visit, which the caller decides.
  */
 export interface ProposalPaymentPartSheetProps {

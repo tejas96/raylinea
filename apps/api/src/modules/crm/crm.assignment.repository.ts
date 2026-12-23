@@ -16,7 +16,7 @@ import { leadLifecycleColumns, recordActivity, recordLeadMoves } from './crm.tim
 import { lifecycleColumnsOf } from './internal/lead-lifecycle';
 
 /*
- * One assignment's writes (`M02-30`, `M02-31`), on the caller's transaction: the owner, the
+ * One assignment's writes, on the caller's transaction: the owner, the
  * append-only trail with the assignee's load at that moment, the timeline entry, and the notice.
  */
 
@@ -33,7 +33,7 @@ export const assignedLeadColumns = {
 
 /**
  * Who holds a lead's calls and follow-ups: its owner, or — while it has none — the person who
- * captured it, whom its first call-back went to (`M02-15`).
+ * captured it, whom its first call-back went to.
  */
 export function taskHolderOf(target: {
   readonly ownerId: string | null;
@@ -120,9 +120,9 @@ async function howLeadReads(tx: DbTransaction, tenantId: string, leadId: string)
 }
 
 /**
- * Tells the new owner — ONE notice for everything this act gave them (`F6-12`'s storm rule): the
+ * Tells the new owner — ONE notice for everything this act gave them: the
  * lead by name when it is one, else the count. Its subject is the first lead given, so the notice
- * opens a real record (`F6-02`). Answers the notices' ids for the push after the commit.
+ * opens a real record. Answers the notices' ids for the push after the commit.
  */
 export async function noticeNewOwner(
   tx: DbTransaction,

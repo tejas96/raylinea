@@ -11,7 +11,7 @@ import { useBillingStripAdapter } from '../hooks/use-billing-strip-adapter';
 const OWN_STRIP = new Set([BILLING_PATH, BILLING_PLANS_PATH]);
 
 /**
- * `SCR-SHELL-06`'s strip in the web shell's slot: what `useBillingStrip` reads and
+ * The billing strip in the web shell's slot: what `useBillingStrip` reads and
  * `shellBillingOf` builds, the phone's too. Nothing at all with no condition.
  */
 export function ShellBillingStrip() {

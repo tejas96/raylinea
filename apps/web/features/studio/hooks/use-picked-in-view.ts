@@ -2,7 +2,7 @@
 import { type RefObject, useEffect } from 'react';
 
 /**
- * The picked one of a row that slides sideways comes whole into view (`T-M05-004`): on a phone the third
+ * The picked one of a row that slides sideways comes whole into view: on a phone the third
  * picture stands cut, and a tap on it would leave its ring and its tick off the screen. Only the row
  * slides: a pick made from below it (the steel card's spacing, `M18`) never scrolls the sheet away from
  * the finger.

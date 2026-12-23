@@ -23,13 +23,13 @@ interface WebMenuProps extends MenuProps {
 const FOCUSABLE = 'button,[href],[tabindex]:not([tabindex="-1"])';
 
 /**
- * Actions / overflow menu with real menu semantics (`MS12-12`): button → menu → menuitem roles,
+ * Actions / overflow menu with real menu semantics: button → menu → menuitem roles,
  * arrow-key navigation with wrap, Home/End, type-ahead, Escape, and focus returned to the trigger.
  *
  * A destructive item never relies on colour alone — it carries its own trash glyph, so the meaning
  * survives a colourblind reader and a greyscale print.
  *
- * `selection="single"` turns the list into a SWITCHER (`M13-10`): `menuitemradio`, `aria-checked`,
+ * `selection="single"` turns the list into a SWITCHER: `menuitemradio`, `aria-checked`,
  * a tick as the non-colour channel, and a reserved tick column so labels stay put whichever entry
  * is current. Every later picker — language, tenant, saved view — takes this rather than copying
  * whatever the shell did.

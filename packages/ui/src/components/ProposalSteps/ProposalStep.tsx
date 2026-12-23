@@ -51,9 +51,9 @@ const HERO_BLOCKS: StepHeroBlocks = {
 };
 
 /**
- * One step of the builder, by its view (`T-M06-003`–`T-M06-013`). While its read is out it draws
+ * One step of the builder, by its view. While its read is out it draws
  * the shipped loading bars, and a read that failed says so with its retry; the frame around it
- * never waits on either (`M06-22`). The phone opens steps 3, 4, 5 and 7 with the block the customer
+ * never waits on either. The phone opens steps 3, 4, 5 and 7 with the block the customer
  * will read, as the screen's one solar-glass hero; the desktop shows the document page beside the
  * step instead, so it draws none.
  */

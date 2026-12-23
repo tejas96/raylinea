@@ -11,7 +11,7 @@ import {
 } from '../notification/notification.public';
 import { lifeOf, lockedByToken } from './invitation.admin.repository';
 
-/** The notice an answer raises: its words in each language, and when its push may go (`F6-14`). */
+/** The notice an answer raises: its words in each language, and when its push may go. */
 export interface AnswerNotice {
   readonly wordsIn: (language: UiLanguage) => NoticeWords;
   readonly quietHours: TenantQuietHours;
@@ -34,8 +34,8 @@ export type ReinviteOutcome =
 
 /**
  * The invited person's two answers (`M01.2` S1.wrong.1, S1.wrong.2), on the admin pool because the
- * person holds no membership. Each answer and the notice it raises commit together (`F6-06`), and
- * each is written once: a repeat answers as the first did and tells nobody again (`F4-07`).
+ * person holds no membership. Each answer and the notice it raises commit together, and
+ * each is written once: a repeat answers as the first did and tells nobody again.
  */
 @Injectable()
 export class InvitationAnswersAdminRepository {

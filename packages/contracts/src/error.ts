@@ -36,8 +36,8 @@ export const baseErrorCodes = [
 export const baseErrorCodeSchema = z.enum(baseErrorCodes);
 
 /**
- * A retry key that already made a record for a DIFFERENT request — another body, another person
- * (`F4-07`). Nothing is written. Answered as 422 beside the route's own 422 codes, in an
+ * A retry key that already made a record for a DIFFERENT request — another body, another person.
+ * Nothing is written. Answered as 422 beside the route's own 422 codes, in an
  * `extensibleEnum` set: the create routes GAINED this code, and a closed set that grows is a
  * breaking change to every client built before it (oasdiff in CI) — so a reader keeps a fallback,
  * as the 401 set's readers do. Only a send that carries a key can meet it.
@@ -76,7 +76,7 @@ export function errorEnvelope<C extends z.ZodTypeAny>(code: C) {
 
 /**
  * A create's 422 when it raises nothing of its own: the retry key already made a record for a
- * different request (`F4-07`). Extensible, as the create routes' 422 sets are.
+ * different request. Extensible, as the create routes' 422 sets are.
  */
 export const keyReusedEnvelope = errorEnvelope(extensibleEnum([IDEMPOTENCY_KEY_REUSED]));
 
@@ -113,7 +113,7 @@ export type ErrorEnvelope = z.infer<typeof genericErrorSchema>;
 export const openErrorEnvelopeSchema = errorEnvelope(z.string());
 
 /**
- * What a refused mutation was refused for (`M12-21`, `M12-31`): the matrix row it belongs to, and
+ * What a refused mutation was refused for: the matrix row it belongs to, and
  * either the billing phase that pauses it — with the moment a `past_due` company halts, the one
  * dated fact that phase owns — or the full cap and the moment its cycle resets, if one does. What paused and
  * what still works are NOT carried: a reader derives both from the phase with `pauseNoticeOf`, so

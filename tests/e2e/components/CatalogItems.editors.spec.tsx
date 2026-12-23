@@ -11,7 +11,7 @@ import { expectNoSidewaysScroll } from '../support/layout';
 import { PriceEditorAsRead, ReleaseAsRead } from './CatalogEditors.story';
 
 /**
- * The Items panel's two sheets (`SCR-M01-15`): the price editor — no tier line under a field or a
+ * The Items panel's two sheets: the price editor — no tier line under a field or a
  * toggle (owner ruling), and *Prefer* and *Hide* as its toggles (direction A), where the phone's
  * rows hold none — and a release's before-and-after.
  */

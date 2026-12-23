@@ -14,12 +14,12 @@ import { and, asc, desc, eq, gte, inArray, sql } from 'drizzle-orm';
 import { memberNameOf } from '../crm/crm.public';
 
 /*
- * What a proposal's track screen reads beside the proposal itself (`M06-42`, `M06-53`, `M06-54`):
+ * What a proposal's track screen reads beside the proposal itself:
  * its versions, when each was shared, the lead's links and what the customer's link saw, and the
  * project the deal became — each inside the caller's tenant transaction and naming its tenant.
  */
 
-/** Every version of a proposal, newest first, as a list names it (`M06-42`). */
+/** Every version of a proposal, newest first, as a list names it. */
 export async function versionsOf(tx: DbTransaction, tenantId: string, proposalId: string) {
   return tx
     .select({
@@ -60,7 +60,7 @@ export async function versionOf(
   return row === undefined ? null : { ...row, snapshot: versionSnapshotOf(row.snapshot) };
 }
 
-/** When each version was marked shared, by its first share (`M06-53`). */
+/** When each version was marked shared, by its first share. */
 export async function sharesOf(tx: DbTransaction, tenantId: string, proposalId: string) {
   return tx
     .select({
@@ -75,7 +75,7 @@ export async function sharesOf(tx: DbTransaction, tenantId: string, proposalId: 
     .orderBy(asc(proposalShare.sharedAt), asc(proposalShare.id));
 }
 
-/** The lead's named links: how many are live, and what each is called (`F5-26`). */
+/** The lead's named links: how many are live, and what each is called. */
 export async function linksOfLead(tx: DbTransaction, tenantId: string, leadId: string) {
   const rows = await tx
     .select({ label: customerLink.label })
@@ -91,7 +91,7 @@ export async function linksOfLead(tx: DbTransaction, tenantId: string, leadId: s
   return { count: rows.length, labels: rows.map((row) => row.label) };
 }
 
-/** The project the lead's deal became, and the version it runs on (`M07-62`, `M08-50`). */
+/** The project the lead's deal became, and the version it runs on. */
 export async function projectOfLead(tx: DbTransaction, tenantId: string, leadId: string) {
   const [won] = await tx
     .select({
@@ -104,7 +104,7 @@ export async function projectOfLead(tx: DbTransaction, tenantId: string, leadId:
   return won ?? null;
 }
 
-/** What the customer's link saw of the version it serves, since that version was shared (`M06-54`). */
+/** What the customer's link saw of the version it serves, since that version was shared. */
 export interface LinkEvidence {
   readonly firstOpenedAt: Date | null;
   readonly lastOpenedAt: Date | null;
@@ -126,7 +126,7 @@ const NOTHING_SEEN: LinkEvidence = {
 };
 
 /**
- * The product's own evidence of a shared version (`F5-27`, `F5-28`): its opens, how long it was
+ * The product's own evidence of a shared version: its opens, how long it was
  * read and where longest, and which named link answered. Never a delivery: none is recorded.
  */
 export async function linkEvidenceOf(

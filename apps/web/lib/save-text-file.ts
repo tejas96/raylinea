@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Saves text the page made as a file in the browser's downloads — an export (`M13-52`). The link
+ * Saves text the page made as a file in the browser's downloads — an export. The link
  * is made, pressed and let go at once, so no object URL outlives the save.
  */
 export function saveTextFile(name: string, text: string, type: string): void {

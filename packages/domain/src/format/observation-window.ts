@@ -1,5 +1,5 @@
 /**
- * How long after an action the product watched for an outcome (`F8-32`). A metric that relates an
+ * How long after an action the product watched for an outcome. A metric that relates an
  * action to an outcome reports what it observed — the action, then the outcome within this window —
  * and never that one caused the other; the window is stated with the figure, never implied.
  */
@@ -12,5 +12,5 @@ declare const OBSERVATION_WINDOW: unique symbol;
  */
 export type ObservationWindow = number & { readonly [OBSERVATION_WINDOW]: 'days' };
 
-/** The window the automated agent's impact block states — "within 3 days" (`F8-30`). */
+/** The window the automated agent's impact block states — "within 3 days". */
 export const AGENT_CALL_WINDOW = 3 as ObservationWindow;

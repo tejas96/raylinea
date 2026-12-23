@@ -8,7 +8,7 @@ import { handleOut } from './row-handle-place';
 import { inLayer, placed, type RowMarksFacts } from './row-marks-layer';
 
 /**
- * What a hand pulls the row in hand by (`T-M05-004`, S23, S25, S26): its two ends and the knob that turns it.
+ * What a hand pulls the row in hand by: its two ends and the knob that turns it.
  * A press on one is found by what it carries (`data-row-grip`): the map's own press drags it (`rows-press.ts`).
  */
 

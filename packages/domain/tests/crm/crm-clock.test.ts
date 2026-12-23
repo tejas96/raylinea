@@ -16,7 +16,7 @@ const NEW_YORK = 'America/New_York';
 const HOUR = 60 * 60 * 1_000;
 const DAY = 24 * HOUR;
 
-describe('callBackDueAt — capture any hour, call inside the window (M02-15)', () => {
+describe('callBackDueAt — capture any hour, call inside the window', () => {
   const window = callBackWindowOf(IN_CALLING_RULES, null);
 
   it.each([
@@ -40,7 +40,7 @@ describe('callBackDueAt — capture any hour, call inside the window (M02-15)', 
     expect(callBackDueAt(Date.parse(raised), KOLKATA, window)).toBe(Date.parse(raised));
   });
 
-  it('a tenant window narrows the floor and a wider one is discarded (F1-17)', () => {
+  it('a tenant window narrows the floor and a wider one is discarded', () => {
     const raised = Date.parse('2026-11-09T04:00:00Z'); // 09:30 IST
     const narrower = callBackWindowOf(IN_CALLING_RULES, callingWindow('10:00', '18:00'));
     const wider = callBackWindowOf(IN_CALLING_RULES, callingWindow('07:00', '22:00'));
@@ -64,7 +64,7 @@ describe('callBackDueAt — capture any hour, call inside the window (M02-15)', 
   });
 });
 
-describe('wakeInstantOf — 09:00 on the tenant’s own clock (M02-49)', () => {
+describe('wakeInstantOf — 09:00 on the tenant’s own clock', () => {
   it.each([
     [KOLKATA, '2026-11-10', '2026-11-10T03:30:00Z'],
     [KOLKATA, '2027-01-01', '2027-01-01T03:30:00Z'],
@@ -79,7 +79,7 @@ describe('wakeInstantOf — 09:00 on the tenant’s own clock (M02-49)', () => {
   });
 });
 
-describe('dailySweepDue — once per local day, from 09:00 (M02-49)', () => {
+describe('dailySweepDue — once per local day, from 09:00', () => {
   it.each([
     [KOLKATA, '2026-11-09T03:29:00Z', null, false], // 08:59 IST
     [KOLKATA, '2026-11-09T03:30:00Z', null, true], // 09:00 IST
@@ -94,7 +94,7 @@ describe('dailySweepDue — once per local day, from 09:00 (M02-49)', () => {
   });
 });
 
-describe('the sweep’s two age rules (M02-50, M02-52)', () => {
+describe('the sweep’s two age rules', () => {
   const start = Date.parse('2026-10-01T05:00:00Z');
 
   it.each([
@@ -114,7 +114,7 @@ describe('the sweep’s two age rules (M02-50, M02-52)', () => {
   });
 });
 
-describe('noCallUntilOf — six calendar months on (M02-54)', () => {
+describe('noCallUntilOf — six calendar months on', () => {
   it.each([
     ['2026-11-09', '2027-05-09'],
     ['2026-06-15', '2026-12-15'],

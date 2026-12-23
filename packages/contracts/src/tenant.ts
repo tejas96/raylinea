@@ -35,7 +35,7 @@ export const companyNameSchema = z
 export const citySchema = z.string().trim().min(1).max(COMPANY_PROFILE_FIELD_CAP.city);
 export const personNameSchema = z.string().trim().min(1).max(PERSON_NAME_CAP);
 
-/** Company signup from a verified OTP (`M01-01`): exactly these three, nothing else. */
+/** Company signup from a verified OTP: exactly these three, nothing else. */
 export const createTenantSchema = z.object({
   companyName: companyNameSchema,
   ownerName: personNameSchema,
@@ -48,19 +48,19 @@ export const tenantSchema = z.object({
   id: uuidSchema,
   companyName: companyNameSchema,
   city: citySchema,
-  /** Fixed at creation from the owner's phone; never changes (`F1-07`). */
+  /** Fixed at creation from the owner's phone; never changes. */
   marketCode: marketCodeSchema,
   currencyCode: currencyCodeSchema,
   defaultLanguage: uiLanguageResponseSchema,
-  /** IANA zone — the pack's default until the tenant sets its own (`F1-10`). */
+  /** IANA zone — the pack's default until the tenant sets its own. */
   timezone: z.string().min(1),
   segment: tenantSegmentSchema.nullable(),
-  /** Declared in kWp (`M01-23`); null until the setup step that asks. */
+  /** Declared in kWp; null until the setup step that asks. */
   typicalSystemKwp: z.number().nonnegative().nullable(),
 });
 export type Tenant = z.infer<typeof tenantSchema>;
 
-/** One row of the roster (`M01-19`): who, what they hold, and whether they are still with us. */
+/** One row of the roster: who, what they hold, and whether they are still with us. */
 export const memberSchema = z.object({
   membershipId: uuidSchema,
   userId: uuidSchema,
@@ -73,7 +73,7 @@ export const memberSchema = z.object({
 export type Member = z.infer<typeof memberSchema>;
 
 /**
- * The caller's OWN membership, as the shell reads and writes it (`M01-16`). No id travels: the row
+ * The caller's OWN membership, as the shell reads and writes it. No id travels: the row
  * is the session's company and person. Roles are not repeated here — the session projection
  * carries them — and the status is `active` for every caller a member route admits.
  *
@@ -88,7 +88,7 @@ export type CoachMarks = z.infer<typeof coachMarksSchema>;
 
 /**
  * The read adds who last set the caller's roles — the inviter at the join, the owner at a role
- * change — for the role card's credit line (`SCR-M01-10` ruling 15). `null` for the founder; an
+ * change — for the role card's credit line. `null` for the founder; an
  * api from before the field answers without it, read as `null`.
  */
 export const myMembershipSchema = coachMarksSchema.extend({
@@ -97,7 +97,7 @@ export const myMembershipSchema = coachMarksSchema.extend({
 export type MyMembership = z.infer<typeof myMembershipSchema>;
 
 /**
- * The company's EPC Owners by name, for the role card's owner note (`SCR-M01-10` ruling 15): the
+ * The company's EPC Owners by name, for the role card's owner note: the
  * first two by name and how many more. Names only — any member reads it, so no phone travels.
  */
 export const tenantOwnersSchema = z.object({
@@ -107,14 +107,14 @@ export const tenantOwnersSchema = z.object({
 export type TenantOwners = z.infer<typeof tenantOwnersSchema>;
 
 /**
- * The presets a person will hold after the write — the whole set, old → new (`M01-20`), never a
- * delta. At least one (`roleSetSchema`, F2-21).
+ * The presets a person will hold after the write — the whole set, old → new, never a
+ * delta. At least one (`roleSetSchema`).
  */
 export const assignRolesSchema = z.object({ roles: roleSetSchema });
 export type AssignRoles = z.infer<typeof assignRolesSchema>;
 
 /**
- * The refusals only the tenant's guarded transitions raise (F2-19). `LAST_OWNER`: the change
+ * The refusals only the tenant's guarded transitions raise. `LAST_OWNER`: the change
  * would leave the company without an EPC Owner — and so without anyone who can manage the team,
  * which in this matrix is the same person. `OWN_ADMIN`: an owner would take away their own admin
  * rights, which only another owner may do — a role write only, so deactivation declares
@@ -132,7 +132,7 @@ export const similarTenantsQuerySchema = z.object({
   city: citySchema,
 });
 
-/** A likely-existing workspace the signup steers to (`M01-09`): enough to ask to join, no more. */
+/** A likely-existing workspace the signup steers to: enough to ask to join, no more. */
 export const similarTenantSchema = z.object({
   tenantId: uuidSchema,
   companyName: companyNameSchema,
@@ -140,7 +140,7 @@ export const similarTenantSchema = z.object({
 });
 
 /**
- * A request to be added to a company that already exists (`M01-09`). It names no company id: the
+ * A request to be added to a company that already exists. It names no company id: the
  * api matches the typed name and city again, so a request reaches only a company whose exact name
  * and city the asker typed. `name` is the asker's name as typed on the company step, carried for
  * the owner's notice and stored nowhere else.
@@ -192,7 +192,7 @@ export const tenantContract = c.router({
     responses: {
       200: myMembershipSchema,
       401: unauthenticated,
-      // The shared 403: a session with no company yet (`M01-10`).
+      // The shared 403: a session with no company yet.
       404: notFound,
     },
   },
@@ -216,7 +216,7 @@ export const tenantContract = c.router({
     responses: {
       200: tenantOwnersSchema,
       401: unauthenticated,
-      // A session with no company yet answers the shared 403 (`M01-10`).
+      // A session with no company yet answers the shared 403.
     },
   },
   members: {

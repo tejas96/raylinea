@@ -4,7 +4,7 @@ import { Button, ShellGlyph } from '@raylinea/ui';
 import type { ReactNode, Ref } from 'react';
 
 /**
- * The foot of a view of the steel (`T-M05-005`, `P04`, `P07`, `P08`): one pill, full width on a phone,
+ * The foot of a view of the steel: one pill, full width on a phone,
  * with what the view shows, its own acts, and *× Back*, the one word a view leaves by.
  */
 export function SteelViewPill({
@@ -55,7 +55,7 @@ export function SteelViewPill({
 }
 
 /**
- * Show the customer (`T-M05-005`, `P08`): a look, not a link. Every kilo, price and button of the step
+ * Show the customer: a look, not a link. Every kilo, price and button of the step
  * hides until *× Back*, nothing is saved, and the design says it is a draft until an engineer signs —
  * the sign-off is the Result step's, so here it is always a draft.
  */

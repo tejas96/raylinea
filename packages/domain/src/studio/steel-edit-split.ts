@@ -11,7 +11,7 @@ import { rowStretchOf, steelTablesOf } from './steel-tables';
 import type { WiringRules } from './wiring-lengths';
 
 /**
- * A row split where the slab under it has a joint (`T-M05-005`, `E04`): the two halves of the house
+ * A row split where the slab under it has a joint: the two halves of the house
  * move apart and back, so no bar may cross. The cut falls in the gap between two panels nearest the
  * joint, by the Panels step's own split, and the halves part so the joint lies in the gap between
  * them, the frame's split gap wide: the half the panel over the joint went to moves to its side, by

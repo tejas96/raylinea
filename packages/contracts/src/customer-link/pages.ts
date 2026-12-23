@@ -24,15 +24,15 @@ import { proposalAnswerReadSchema, systemTypeSchema } from '../proposals/vocabul
 import { calendarDateSchema } from '../tenant-settings';
 
 /*
- * The customer's one page (`F5-19`): the proposal, then the progress, then the solar file, at one
- * address — or the honest page of a link that cannot serve (`F5-25`). One read answers whichever
+ * The customer's one page: the proposal, then the progress, then the solar file, at one
+ * address — or the honest page of a link that cannot serve. One read answers whichever
  * the deal's state calls for; the page holds no state machine of its own. It carries no other
- * link's label, contact or history (`F5-30`), and nothing the company did not publish (`F5-38`).
+ * link's label, contact or history, and nothing the company did not publish.
  */
 
 const PAGE_KINDS = [...LINK_PHASES, 'off'] as const;
 
-/** The company as the customer's page dresses itself (`F5-81`): presentation, never a figure. */
+/** The company as the customer's page dresses itself: presentation, never a figure. */
 export const linkCompanySchema = z.object({
   name: z.string(),
   logoUrl: z.string().url().nullable(),
@@ -40,11 +40,11 @@ export const linkCompanySchema = z.object({
   shades: compliantShadesSchema.nullable(),
 });
 
-/** The person to call, in every phase and on every failure (`F5-55`, `F5-73`). */
+/** The person to call, in every phase and on every failure. */
 export const namedPersonSchema = z.object({ name: z.string(), phoneE164: phoneE164Schema });
 export type NamedPerson = z.infer<typeof namedPersonSchema>;
 
-/** A question the link received (`F5-53`): acknowledged, never answered here — the reply is a call. */
+/** A question the link received: acknowledged, never answered here — the reply is a call. */
 export const linkQuestionSchema = z.object({
   id: uuidSchema,
   text: z.string(),
@@ -52,11 +52,11 @@ export const linkQuestionSchema = z.object({
   state: extensibleEnum(QUESTION_STATES),
 });
 
-/** The proposal phase (`F5-32`): the latest shared version, and what the customer answered on it. */
+/** The proposal phase: the latest shared version, and what the customer answered on it. */
 export const linkProposalSchema = z.object({
   /** The customer's view of the one value set: never our cost, never the margin. */
   document: proposalDocumentSchema,
-  /** The served version's id: what an answer names, so it never lands on a newer one (`F5-47`). */
+  /** The served version's id: what an answer names, so it never lands on a newer one. */
   versionId: uuidSchema,
   /** The customer may still answer this version (scopes ∩ phase, one answer per version). */
   mayRespond: z.boolean(),
@@ -70,7 +70,7 @@ export const linkProposalSchema = z.object({
     .nullable(),
   /** The first payment the plan asks for, once the company confirms; `null` where the plan has none. */
   advance: nonNegativeAmountSchema.nullable(),
-  /** The call the customer asked for, and when it will come (`F5-54`). */
+  /** The call the customer asked for, and when it will come. */
   callRequest: z
     .object({ requestedAt: z.string().datetime(), dueAt: z.string().datetime() })
     .nullable(),
@@ -78,35 +78,35 @@ export const linkProposalSchema = z.object({
 
 const STAGE_STATES = ['done', 'current', 'waiting', 'ahead'] as const;
 
-/** One part of the payment plan as the customer reads it (`F5-57`, `F5-59`). */
+/** One part of the payment plan as the customer reads it. */
 const linkPaymentPartSchema = z.object({
   label: z.string(),
   amount: nonNegativeAmountSchema,
   state: extensibleEnum(TRANCHE_STATES),
   received: nonNegativeAmountSchema,
   outstanding: nonNegativeAmountSchema,
-  /** Receipts the company recorded — never shown as confirmed by a bank (`F5-59`). */
+  /** Receipts the company recorded — never shown as confirmed by a bank. */
   receipts: z.array(
     z.object({
       number: z.string(),
       amount: nonNegativeAmountSchema,
       receivedOn: calendarDateSchema.nullable(),
-      /** The company day the payment was taken back; its receipt then reads reversed (`M11-46`). */
+      /** The company day the payment was taken back; its receipt then reads reversed. */
       reversedOn: calendarDateSchema.nullable(),
-      /** The receipt as text, there at once; its PDF follows as a file (`M11-45`). */
+      /** The receipt as text, there at once; its PDF follows as a file. */
       text: z.string(),
       fileId: uuidSchema.nullable(),
     }),
   ),
 });
 
-/** The progress phase (`F5-61`): stages with their dates, the open wait, the day, the money. */
+/** The progress phase: stages with their dates, the open wait, the day, the money. */
 export const linkProgressSchema = z.object({
   capacityKw: z.number().positive().nullable(),
   systemType: systemTypeSchema.nullable(),
-  /** The project was cancelled after Won: the page says so honestly (`F5` §F5.3). */
+  /** The project was cancelled after Won: the page says so honestly. */
   cancelledOn: calendarDateSchema.nullable(),
-  /** The market's chain with its own labels; a stage the market skips is absent (`F5-62`). */
+  /** The market's chain with its own labels; a stage the market skips is absent. */
   stages: z.array(
     z.object({
       stage: projectStageReadSchema,
@@ -115,13 +115,13 @@ export const linkProgressSchema = z.object({
       on: calendarDateSchema.nullable(),
     }),
   ),
-  /** The open wait as published (`F5-63`, `F5-64`): never the internal note. */
+  /** The open wait as published: never the internal note. */
   wait: z
     .object({
       party: extensibleEnum(BLOCKER_PARTIES),
       reason: extensibleEnum(BLOCKER_REASONS),
       since: calendarDateSchema,
-      /** The pack's typical length, where it declares one; never a computed date (`F5-66`). */
+      /** The pack's typical length, where it declares one; never a computed date. */
       typicalDays: z.number().int().positive().nullable(),
     })
     .nullable(),
@@ -129,7 +129,7 @@ export const linkProgressSchema = z.object({
   payments: z.object({
     currencyCode: currencyCodeSchema,
     parts: z.array(linkPaymentPartSchema),
-    /** How to pay the part now due: the company's own UPI and bank, for its exact amount (`F5-58`). */
+    /** How to pay the part now due: the company's own UPI and bank, for its exact amount. */
     due: z
       .object({
         label: z.string(),
@@ -142,10 +142,10 @@ export const linkProgressSchema = z.object({
   }),
 });
 
-/** The solar file (`F5-70`…`F5-73`): the handover pack, for the life of the system. */
+/** The solar file: the handover pack, for the life of the system. */
 export const linkHandoverSchema = z.object({
   switchedOnAt: calendarDateSchema.nullable(),
-  /** The company's number the referral ask names (`F5-72`) — a number to pass on, never a credit. */
+  /** The company's number the referral ask names — a number to pass on, never a credit. */
   referTo: phoneE164Schema.nullable(),
   documents: z.array(
     z.object({
@@ -159,7 +159,7 @@ export const linkHandoverSchema = z.object({
 
 const pageShape = {
   kind: extensibleEnum(PAGE_KINDS),
-  /** The reader's language: the contact's, else the customer's, else the company's (`F5-08`). */
+  /** The reader's language: the contact's, else the customer's, else the company's. */
   language: uiLanguageResponseSchema,
   company: linkCompanySchema,
   /** `null` only where the company has no active member left to name. */
@@ -169,9 +169,9 @@ const pageShape = {
   proposal: linkProposalSchema.optional(),
   progress: linkProgressSchema.optional(),
   handover: linkHandoverSchema.optional(),
-  /** Every question this link received, in every phase (`F5-52`). Absent on an `off` page. */
+  /** Every question this link received, in every phase. Absent on an `off` page. */
   questions: z.array(linkQuestionSchema).optional(),
-  /** The question and call affordances are open (`F5-52`): the page's shared ceiling is not met. */
+  /** The question and call affordances are open: the page's shared ceiling is not met. */
   mayAsk: z.boolean(),
 };
 

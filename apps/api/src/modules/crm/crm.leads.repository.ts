@@ -48,7 +48,7 @@ export interface LeadListQueryAsked {
 
 /**
  * The state filter: no state is the open work — active and snoozed; `active` is no R9 state; any
- * other names its state. Junk is never listed (`M02-55`): only search finds it.
+ * other names its state. Junk is never listed: only search finds it.
  */
 function stateWhere(state: LeadListState | undefined): SQL | undefined {
   if (state === undefined) {
@@ -93,7 +93,7 @@ function listOrder(filters: LeadListFilters): SQL[] {
 }
 
 /**
- * The leads reads (`SCR-M02-02` … `04`) on the runtime pool, each with the tenant predicate AND the
+ * The leads reads on the runtime pool, each with the tenant predicate AND the
  * reader's scope in its `where`, and each page counted with that same `where`.
  */
 @Injectable()
@@ -150,9 +150,9 @@ export class CrmLeadsRepository {
   }
 
   /**
-   * The one triage queue (`M02-23`): unassigned active leads the reader may see, newest first,
+   * The one triage queue: unassigned active leads the reader may see, newest first,
    * with the head's counts over the same rows — of which those waiting MORE than a day, the
-   * escalation's own rule (domain's `isUnassignedOverdue`, `M02-50`).
+   * escalation's own rule (domain's `isUnassignedOverdue`).
    */
   async inbox(
     reader: LeadReader,

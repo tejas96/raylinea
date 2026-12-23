@@ -29,7 +29,7 @@ type SetProps = Pick<
 };
 
 /**
- * One part's fields (`SCR-M01-05`). A line a reader depends on — where a value came from, what was
+ * One part's fields. A line a reader depends on — where a value came from, what was
  * checked, what the part is for — is placed in the secondary ink, never as a field's quiet helper.
  */
 export function ProfileSet({

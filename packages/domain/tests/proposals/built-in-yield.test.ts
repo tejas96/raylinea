@@ -13,7 +13,7 @@ const TABLE: BuiltInYieldTable = {
   districts: { 'IN-MH': { Pune: FLAT(130) } },
 };
 
-describe('builtInMonthlyYield — the district’s row, else its region’s, else none (T-M06-033)', () => {
+describe('builtInMonthlyYield — the district’s row, else its region’s, else none', () => {
   it.each([
     ['a district the table holds', { area: 'IN-MH', district: 'Pune' }, 130, 'district'],
     [
@@ -32,7 +32,7 @@ describe('builtInMonthlyYield — the district’s row, else its region’s, els
   });
 });
 
-describe('IN_BUILT_IN_YIELD — earns its label by measurement (F8-08)', () => {
+describe('IN_BUILT_IN_YIELD — earns its label by measurement', () => {
   it('every row is twelve finite, non-negative months', () => {
     const rows = [
       ...Object.values(IN_BUILT_IN_YIELD.areas),

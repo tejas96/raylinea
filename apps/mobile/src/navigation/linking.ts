@@ -16,7 +16,7 @@ import { onPushOpened, type PushSubject, pushThatOpenedTheApp } from '../push/me
  *
  * A tapped push does NOT arrive as a URL — it hands back a data payload. `getInitialURL` and
  * `subscribe` turn its subject into the address its screen has (`subjectAddressOf`), so a push
- * reuses this same route table (`F6-02`).
+ * reuses this same route table.
  */
 const PREFIX = 'raylinea://';
 

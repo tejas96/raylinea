@@ -17,7 +17,7 @@ const TWELVE_HOUR: FormatPack = { ...IN_FORMATS, clock: '12h' };
 /** A market whose week starts Monday — the ISO answer, and NOT India's. */
 const MONDAY_FIRST: FormatPack = { ...IN_FORMATS, firstDayOfWeek: 1 };
 
-describe('formatDate — the tenant timezone, never the device (F3-22, F1-48)', () => {
+describe('formatDate — the tenant timezone, never the device', () => {
   it('renders the pack style', () => {
     expect(formatDate(IN_FORMATS, '2026-03-12T06:00:00Z', 'en')).toBe('12 Mar 2026');
   });
@@ -95,7 +95,7 @@ describe('month and weekday names', () => {
   });
 });
 
-describe('formatClockAt — when an event happened, on the tenant clock (F3-22)', () => {
+describe('formatClockAt — when an event happened, on the tenant clock', () => {
   it.each([
     ['the pack clock, 24-hour', IN_FORMATS, '2026-08-19T10:42:00Z', '16:12'],
     ['the pack clock, 12-hour', TWELVE_HOUR, '2026-08-19T10:42:00Z', '4:12 PM'],
@@ -119,7 +119,7 @@ describe('formatWeekday — the day by its name, on the tenant clock', () => {
   });
 });
 
-describe("a date's words in the reader's language, its order and digits the pack's (F3-22, F3-21)", () => {
+describe("a date's words in the reader's language, its order and digits the pack's", () => {
   const MARCH = '2026-03-12T06:00:00Z';
   const OCTOBER = '2026-10-01T06:00:00Z';
   const MONDAY = '2026-08-17T06:00:00Z';
@@ -154,7 +154,7 @@ describe("a date's words in the reader's language, its order and digits the pack
   });
 });
 
-describe('formatDayMonth — a date in this year, without the year (SCR-M01-12)', () => {
+describe('formatDayMonth — a date in this year, without the year', () => {
   it.each<[string, UiLanguage, string]>([
     ['2026-08-30T06:00:00Z', 'en', '30 Aug'],
     ['2026-09-05T06:00:00Z', 'en', '5 Sept'],

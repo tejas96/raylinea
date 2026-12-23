@@ -10,7 +10,7 @@ import type { PanelRowShown } from './panel-row-shown';
 import { rowsStanding } from './panels-shown';
 import { rowOutline } from './row-hand-drawn';
 
-/** The design's panels for the street photo (`T-M05-004`, plan §10). */
+/** The design's panels for the street photo (plan §10). */
 
 /** Past so many panels each table is drawn whole: no eye tells its panels apart on a photo. */
 const EACH_UP_TO = 400;

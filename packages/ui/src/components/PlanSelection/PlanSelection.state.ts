@@ -66,7 +66,7 @@ export interface PlanSelectionInput {
   readonly words: PlanSelectionWords;
   readonly format: MarketFormat;
   readonly now: number;
-  /** Billing's builders' input — `Your plan`'s pairs and the strip are Billing's (`SCR-M12-02`). */
+  /** Billing's builders' input — `Your plan`'s pairs and the strip are Billing's. */
   readonly billing: BillingInput;
   readonly heldTier: Tier | null;
   readonly heldCycle: BillingCycle | null;

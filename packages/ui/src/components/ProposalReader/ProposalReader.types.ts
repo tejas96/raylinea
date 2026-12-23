@@ -35,7 +35,7 @@ export interface ProposalReaderDocument {
 export type ProposalReaderAct = 'new_version' | 'pdf' | 'share';
 
 /**
- * **The proposal document, read in the app** (`SCR-M06-17`, `M06-50`): the same pages, at their
+ * **The proposal document, read in the app**: the same pages, at their
  * real ratio, that the PDF prints and the customer's link shows — one renderer, so they cannot
  * differ. Phone: the pages one under the other, a pill that says which page is in view, and a dock
  * with New version and Share. Desktop: the acts, a column of thumbnails and the pages beside it.

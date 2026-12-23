@@ -2,7 +2,7 @@ import { type UtmRaster, utmZoneOfEpsg } from '@raylinea/domain/studio-kernel';
 import { fromArrayBuffer } from 'geotiff';
 
 /**
- * A GeoTIFF of Google's height map read into its bands (`T-M05-002`, part g): each on the UTM grid
+ * A GeoTIFF of Google's height map read into its bands: each on the UTM grid
  * it is laid on, rows from the north. `getOrigin` and `getResolution` read the file's affine from
  * its tie point or its transformation alike. A file on any other grid is refused, never guessed.
  */

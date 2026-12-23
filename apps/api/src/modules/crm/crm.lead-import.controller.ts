@@ -13,7 +13,7 @@ import { readerOf } from './internal/reader';
 const IMPORT = { capability: 'crm.import_leads' } as const;
 
 /**
- * The lead import (`SCR-M02-05`): every door is `crm.import_leads` — the Owner's and the Sales
+ * The lead import: every door is `crm.import_leads` — the Owner's and the Sales
  * Manager's (`F2.M02.import-leads`). Starting, mapping and running make leads, so a halted company is
  * paused from them (`create_edit_records`); its jobs and their reports still read.
  */

@@ -22,7 +22,7 @@ const mr = await createTranslator('mr');
 const UNKNOWN_TOKEN = 'A'.repeat(43);
 
 /*
- * `SCR-F5-04`, `T-F5-004`, `T-F5-007`: an address no link has is the not-found page — it names no
+ * An address no link has is the not-found page — it names no
  * company and no person, and it records no open: the open is sent by a drawn page of a real link
  * alone.
  */
@@ -48,7 +48,7 @@ test('the customer’s page asks no search engine in and tells no other site whe
 });
 
 /*
- * The live page (`T-F5-001`, `T-M01-030`): a company that switched its Timeline page off shares a
+ * The live page: a company that switched its Timeline page off shares a
  * proposal; the customer opens the link in a browser of their own — no session — and the page shows
  * the proposal without the page the company left out; Accept asks once, and the page then says
  * what happens next. The draft is made through the api as `support/proposal.ts` starts one.
@@ -77,7 +77,7 @@ test('a shared proposal opens with no session, leaves an off page out, and takes
   const words = customerProposalWords(en.t, NOBODY);
   await expect(theirs.getByRole('button', { name: words.acts.accept }).first()).toBeVisible();
   await expect(theirs.getByRole('heading', { name: words.cards.terms })).toBeVisible();
-  // A real link's page states robots once too, and asks no engine to follow it (`F5-75`).
+  // A real link's page states robots once too, and asks no engine to follow it.
   await expect(theirs.locator('meta[name="robots"]')).toHaveAttribute(
     'content',
     'noindex, nofollow',
@@ -123,7 +123,7 @@ async function pick(page: Page, from: keyof typeof LANGUAGES, to: keyof typeof L
 }
 
 /*
- * `F5-08`: the page reads in the reader's language, and a language the reader picks is theirs for
+ * The page reads in the reader's language, and a language the reader picks is theirs for
  * the visit — English from Hindi draws English words, never loading bars for ever, and back.
  */
 test('a Hindi reader picks English and then Marathi, and the page reads in each', async ({
@@ -149,7 +149,7 @@ test('a Hindi reader picks English and then Marathi, and the page reads in each'
 });
 
 /*
- * `T-F5-001`, `F5-36`: every money and energy figure carries its tier — the hero's
+ * Every money and energy figure carries its tier — the hero's
  * price (typed: assumed) and monthly saving (estimated), and on the desktop's side card the price,
  * the subsidy line and the year's kWh with its source; payback is a duration and carries none.
  */
@@ -173,7 +173,7 @@ test('each money and energy figure on the page carries its tier', async ({ page,
   await customer.close();
 });
 
-/* `F7-23` N5: Accept leaves with its sheet and its button; focus lands on the note that says it. */
+/* Accept leaves with its sheet and its button; focus lands on the note that says it. */
 test('after Accept, focus lands on the note that says what was accepted', async ({
   page,
   browser,
@@ -199,7 +199,7 @@ test('after Accept, focus lands on the note that says what was accepted', async 
 });
 
 /*
- * `F7-23` N5: a decline and a change request leave with their sheet too, while the act that
+ * A decline and a change request leave with their sheet too, while the act that
  * opened it stays (relabelled); the sheet's own restore must not keep focus there — it lands on
  * the note that says what the customer did, at the phone's width and the desktop's.
  */

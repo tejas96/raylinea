@@ -3,7 +3,7 @@ import { inMatrixOrder, ROLE_PRESETS } from '../../src/authz/roles';
 
 const [FIRST, SECOND, THIRD] = ROLE_PRESETS;
 
-describe('inMatrixOrder — one set, one order, one row per preset (F2-25)', () => {
+describe('inMatrixOrder — one set, one order, one row per preset', () => {
   it.each([
     { typed: [], held: [] },
     { typed: [THIRD, FIRST], held: [FIRST, THIRD] },

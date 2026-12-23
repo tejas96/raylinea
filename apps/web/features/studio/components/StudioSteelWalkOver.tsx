@@ -6,7 +6,7 @@ import type { Ref } from 'react';
 import { SteelAskCard, SteelAskSaid } from './StudioSteelLost';
 
 /**
- * A panel laid over a walkway asks first (`T-M05-005`), in the step where it was laid,
+ * A panel laid over a walkway asks first, in the step where it was laid,
  * at its foot, alone: *Move the walkway* off the new glass, or *Keep the panel* and take out the
  * walkway's stretch under it; × puts the panels back. The change shows and is not saved before the
  * answer, and the two are one Undo. An answer that could not change the walkway keeps the question,

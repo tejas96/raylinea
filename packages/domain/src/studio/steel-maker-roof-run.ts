@@ -21,7 +21,7 @@ import type { RoofSide, SideGrid } from './steel-maker-roof-site';
 import { BAR_PAST_M } from './steel-maker-run';
 
 /**
- * One stretch of a table lying on a sloped roof (`T-M05-005`), as its rails and short rails read it:
+ * One stretch of a table lying on a sloped roof, as its rails and short rails read it:
  * the roof's foot, the side's grids, the spacing, and where its clamps hold the panels — two a tier
  * along the row for upright panels, at the frame's clamp share of each panel up the tilt for sideways
  * ones.

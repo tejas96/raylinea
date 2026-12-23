@@ -1,7 +1,7 @@
 import { type BarFacts, type BarView, message } from './bar-view';
 import { panelName } from './panel-name';
 
-/** What the Panels step says over the canvas (`T-M05-004`), here or in another step. */
+/** What the Panels step says over the canvas, here or in another step. */
 export function panelNotes({ studio, words }: BarFacts): BarView[] {
   // One thing at the foot at a time: over a card of the Wiring step, or its own red word, it waits.
   const { footOpen, bar } = studio.wiring;

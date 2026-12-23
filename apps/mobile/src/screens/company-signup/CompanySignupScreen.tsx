@@ -39,10 +39,9 @@ import { InsetCodeStep } from '../shared/InsetCodeStep';
 import { InsetDoor } from '../shared/InsetDoor';
 
 /**
- * Company signup (`SCR-M01-02`): the number, the code, then three fields, over the flow
- * `T-M01-036` landed. Two routes render it — the door's "Create a company account" while signed
- * out, and the company step for a verified number without a company (`M01-10`). Which panel
- * shows is `useCompanySignupScreen`'s, the web's too, over the join steer it holds (`M01-09`);
+ * Company signup: the number, the code, then three fields. Two routes render it — the door's "Create a company account" while signed
+ * out, and the company step for a verified number without a company. Which panel
+ * shows is `useCompanySignupScreen`'s, the web's too, over the join steer it holds;
  * this composes.
  */
 export function CompanySignupScreen() {
@@ -119,8 +118,8 @@ export function CompanySignupScreen() {
 }
 
 /**
- * Step 3 — the three fields over the verified number, and the one write this screen owns
- * (`M01-01`). The form holds only its fields; the write, the steer and their waits are
+ * Step 3 — the three fields over the verified number, and the one write this screen owns.
+ * The form holds only its fields; the write, the steer and their waits are
  * `useCompanySignup`'s, and every word is `companyStepWords`'. Each field is bound alone
  * (`fieldBinder`), so a keystroke re-renders one input and never this step.
  */

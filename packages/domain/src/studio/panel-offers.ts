@@ -35,7 +35,7 @@ import type { SunBlockers } from './site-sun-blockers';
 import { type SunSample, yearSunSamples } from './site-sunlight';
 
 /**
- * A whole layout offered (`T-M05-004`): every roof that takes panels filled by its own rules, the way
+ * A whole layout offered: every roof that takes panels filled by its own rules, the way
  * to each panel opened, the sun of each panel read, and the order in which they come, so a person sees
  * one finished layout and one yes.
  */

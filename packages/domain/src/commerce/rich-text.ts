@@ -1,6 +1,6 @@
 /**
- * The one document-content shape a tenant authors and a document renders (`M01-51`, `M06-15`,
- * `M06-51`): a block list, never HTML, so the proposal document and the customer link page cannot
+ * The one document-content shape a tenant authors and a document renders:
+ * a block list, never HTML, so the proposal document and the customer link page cannot
  * render the same marks differently. The design system's `RichText` editor and `RichTextView`
  * renderer read exactly this; contracts mirrors it on the wire.
  */

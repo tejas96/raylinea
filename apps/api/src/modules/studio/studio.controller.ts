@@ -21,7 +21,7 @@ const DESIGN = { capability: 'studio.create_edit_designs' } as const;
 const PRICES = { capability: 'onboarding.manage_catalog' } as const;
 
 /**
- * Designs (`T-M05-001`), their documents (`T-M05-002a`) and their own pictures (`T-M05-002d`). Reading is every member's, narrowed to the leads their presets reach
+ * Designs, their documents and their own pictures. Reading is every member's, narrowed to the leads their presets reach
  * (`F2.M02.lead-visibility`); making and changing one is the create-and-edit grant's. In the
  * billing matrix every write is the studio's own row, which pauses with the plan; reading never
  * pauses.

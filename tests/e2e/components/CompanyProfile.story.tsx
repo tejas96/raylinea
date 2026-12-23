@@ -28,7 +28,7 @@ const READERS = {
 };
 
 /**
- * A company as the two steps before leave it (`SCR-M01-05`, `m-default`): the name and the city
+ * A company as the two steps before leave it (`m-default`): the name and the city
  * from signup, the kind of business and the typical size from the step before, nothing added.
  */
 const AT_SIGNUP: CompanyProfileValues = {

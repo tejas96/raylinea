@@ -4,7 +4,7 @@ import type { PlanReviewSection } from './PlanSelection.types';
 
 /**
  * The money section as `MoneySummary`'s equation: every line and the total are the server's own
- * figures (`F4-04`) — nothing is summed here, and a total the server sent is the payable.
+ * figures — nothing is summed here, and a total the server sent is the payable.
  */
 export function moneyOf(section: Extract<PlanReviewSection, { kind: 'money' }>): ResolvedMoney {
   return {

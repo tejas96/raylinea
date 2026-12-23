@@ -11,7 +11,7 @@ import { ROWS_NAMED_MOST, rowNumbersOf } from './studio-steel-said';
 type T = Translator['t'];
 
 /**
- * The list an engineer checks (`T-M05-005`): each line a fact and, under it, where it comes
+ * The list an engineer checks: each line a fact and, under it, where it comes
  * from. A figure comes in the reader's format with its unit; a code's name, a maker's and a section's
  * are shown as written. Nothing says safe, strong, enough or passed.
  */

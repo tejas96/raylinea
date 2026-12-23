@@ -11,7 +11,7 @@ import { InverterArt, StringDot } from './StudioWiringParts';
 type ShadeAct = Parameters<WiringFacts['studio']['wiring']['moves']['shadePut']>[0];
 
 /**
- * Shade pulls a string down (`T-M05-006`, `E04`): an input of its own, on this inverter or with one more, a
+ * Shade pulls a string down: an input of its own, on this inverter or with one more, a
  * small part under each panel in shade, or it stays so.
  */
 export function StudioWiringShade({ facts, shade }: { facts: WiringFacts; shade: ShadeView }) {

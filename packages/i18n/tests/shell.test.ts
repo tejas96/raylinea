@@ -14,7 +14,7 @@ import {
 import { createTranslator } from '../src/runtime';
 
 /**
- * `M13-10` — the line under the home's title says whose home it is and what else the person
+ * The line under the home's title says whose home it is and what else the person
  * holds. `held` arrives in ladder order (`homesOf`), so its first entry is the highest preset;
  * the three here are the ladder's top three, read from domain rather than named.
  */
@@ -79,7 +79,7 @@ describe('doorTitle — a door the shell opens is titled by what it is', () => {
   });
 });
 
-describe('firstRunMarkWords — each mark names its own control, true on both platforms (M01-16)', () => {
+describe('firstRunMarkWords — each mark names its own control, true on both platforms', () => {
   it.each([
     {
       mark: 'switch-home',
@@ -106,7 +106,7 @@ describe('firstRunMarkWords — each mark names its own control, true on both pl
   });
 });
 
-describe('firstRunMarkLabels — the run reads as a count, and its last mark closes it (M01-16)', () => {
+describe('firstRunMarkLabels — the run reads as a count, and its last mark closes it', () => {
   it.each([
     {
       step: 1,
@@ -136,7 +136,7 @@ describe("todayLine — the line over the home's title", () => {
   });
 });
 
-describe('homeHeadWords — the switcher ticks the home in force (M13-10)', () => {
+describe('homeHeadWords — the switcher ticks the home in force', () => {
   it.each([
     { home: MANAGER, held: [OWNER, MANAGER], ticked: [false, true] },
     { home: OWNER, held: [OWNER], ticked: [true] },
@@ -149,7 +149,7 @@ describe('homeHeadWords — the switcher ticks the home in force (M13-10)', () =
   });
 });
 
-describe("homeBlocksWords — the home's waiting block first, then each composed one (M13-10)", () => {
+describe("homeBlocksWords — the home's waiting block first, then each composed one", () => {
   /* The ladder's fourth and fifth rungs wait for their modules; the owner dashboard's two do not. */
   const [, , , PROJECTS, MARKETING] = HOME_LADDER;
   it.each([
@@ -170,7 +170,7 @@ describe("homeBlocksWords — the home's waiting block first, then each composed
   });
 });
 
-describe('accountMenuWords — the avatar names whose account it opens (F1-59, MS12-19)', () => {
+describe('accountMenuWords — the avatar names whose account it opens', () => {
   it('names the person and the two items', async () => {
     const { t } = await createTranslator('en');
     expect(accountMenuWords(t, 'Amit Rane')).toEqual({

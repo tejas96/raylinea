@@ -4,7 +4,7 @@ import { theme } from '@raylinea/theme';
 import { Avatar, Card, IconButton, ShellGlyph, Text, useFormat } from '@raylinea/ui';
 
 /**
- * The person to call (`F5-55`, `F5-73`): on every page of the link and on every failure, a name
+ * The person to call: on every page of the link and on every failure, a name
  * and a number, one tap from a call.
  */
 export function PersonCard({

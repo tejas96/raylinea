@@ -18,7 +18,7 @@ export interface BandSpec {
   label: TranslatedText;
   tone?: BandTone;
   /**
-   * **What to do about it, where the band is a fault** — `M05-64`'s *"shorten the string"*. It lives
+   * **What to do about it, where the band is a fault** — *"shorten the string"*. It lives
    * on the band, not on the host, because a passing band carries none: rendered as a sentence in the
    * figure's own block, never a banner elsewhere on the screen.
    */
@@ -42,7 +42,7 @@ export interface BandedFigureProps {
   bound?: ReactNode;
   /**
    * `line` — figure and band in a row, inside a panel. `card` (default) — the standalone block.
-   * `box` — `M05-64`'s prominent compliance box, *"the figure an electrical inspector checks"*.
+   * `box` — the prominent compliance box, *"the figure an electrical inspector checks"*.
    */
   variant?: 'line' | 'card' | 'box';
   provenance?: ProvenanceProps | ProvenanceTierSpec;

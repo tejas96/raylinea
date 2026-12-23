@@ -11,7 +11,7 @@ import type { MarkBox } from './row-handle-place';
 import { StudioStayMarks } from './StudioStayMarks';
 
 /**
- * Round each row in hand beside the first one (`T-M05-004`, S31), all in one draw however many they are;
+ * Round each row in hand beside the first one, all in one draw however many they are;
  * the area drawn for the panels that are added (S32); and the rows a person moved, which stay while a new
  * layout is on offer (S29).
  */

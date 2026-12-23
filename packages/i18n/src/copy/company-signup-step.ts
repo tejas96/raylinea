@@ -1,7 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
- * Every word company signup's step 3 picks by what holds (`SCR-M01-02`): the plain step's frames,
- * and the join steer that takes the primary's place (`M01-09`) — authored once for both platforms
+ * Every word company signup's step 3 picks by what holds: the plain step's frames,
+ * and the join steer that takes the primary's place — authored once for both platforms
  * (Law 11). The screen says which facts hold; the step's component draws what this returns and
  * picks nothing.
  */
@@ -39,7 +39,7 @@ export interface CompanyStepWords {
   readonly block: DoorBlockWords | null;
   /** The verified number's label and chip; `null` where a block or the steer takes its place. */
   readonly account: { readonly label: TranslatedText; readonly verified: TranslatedText } | null;
-  /** Under the account on a resumed step that has nothing else to say (`M01-10`). */
+  /** Under the account on a resumed step that has nothing else to say. */
   readonly resumeLine: TranslatedText | null;
   readonly caption: TranslatedText | null;
   /** Create, creating or try again; under the steer the join road, named in full until a request fails. */

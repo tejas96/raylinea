@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { defineWorkflow, type WorkflowResult } from './registry';
 
 /**
- * The billing notices (`M12-39`, `M12-42`): a Temporal Schedule runs this workflow every minute,
+ * The billing notices: a Temporal Schedule runs this workflow every minute,
  * and its one step tells each subscription the notice of its dunning ladder or trial that has
  * fallen due — in the app, by push and by the market's SMS text.
  *

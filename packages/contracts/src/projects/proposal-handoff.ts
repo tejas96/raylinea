@@ -12,16 +12,16 @@ import { proposalTrancheSchema } from '../proposals/money';
 import { calendarDateSchema, clockTimeSchema } from '../tenant-settings';
 
 /*
- * Where a proposal meets its project (`M07-62`, `M08-50`, `M11-14`, `F5-68`): what Mark won takes
+ * Where a proposal meets its project: what Mark won takes
  * from the accepted version, the version a project runs on after a change of scope, and the
  * installation day's facts the customer is told. The server finds the accepted version from the
- * lead itself — a device never names one (`F4-04`).
+ * lead itself — a device never names one.
  */
 
 /** What Mark won opens on (`wonBasisOf`): only an acceptance of the latest shared version fills it. */
 const WON_BASES = ['accepted_version', 'newer_version_unanswered', 'no_acceptance'] as const;
 
-/** The acceptance as the sheet's proof line states it (`F5-46`): who, when and through which link. */
+/** The acceptance as the sheet's proof line states it: who, when and through which link. */
 export const acceptanceProofSchema = z.object({
   version: z.number().int().positive(),
   acceptedAt: z.string().datetime(),
@@ -43,7 +43,7 @@ const wonBasisObject = z.object({
   plan: z.array(
     proposalTrancheSchema.omit({ amount: true }).extend({ amount: amountSchema.nullable() }),
   ),
-  /** Another lead of the same customer holds a live proposal — never won twice unseen (`M06-58`). */
+  /** Another lead of the same customer holds a live proposal — never won twice unseen. */
   siblingProposal: z
     .object({ leadId: uuidSchema, proposalId: uuidSchema, number: z.string().nullable() })
     .nullable(),
@@ -57,7 +57,7 @@ export type WonBasisWire = z.infer<typeof wonBasisSchema>;
 /** A part of the plan after a version is put in force: what is paid stays, the rest is split anew. */
 const IN_FORCE_PART_STATES = ['paid', 'part_paid', 'new'] as const;
 
-/** *Put version N in force* (`M08-50`, `M11-14`), as its sheet shows it before the person confirms. */
+/** *Put version N in force*, as its sheet shows it before the person confirms. */
 const versionInForcePreviewObject = z.object({
   version: z.number().int().positive(),
   currencyCode: currencyCodeSchema,
@@ -87,7 +87,7 @@ type VersionInForcePreviewSchemaObject = typeof versionInForcePreviewObject;
 export const versionInForcePreviewSchema: VersionInForcePreviewSchema = versionInForcePreviewObject;
 export type VersionInForcePreview = z.infer<typeof versionInForcePreviewSchema>;
 
-/** The installation day as the customer is told it (`F5-68`): each fact `null` until scheduled. */
+/** The installation day as the customer is told it: each fact `null` until scheduled. */
 export const installationFactsSchema = z.object({
   on: calendarDateSchema.nullable(),
   startTime: clockTimeSchema.nullable(),

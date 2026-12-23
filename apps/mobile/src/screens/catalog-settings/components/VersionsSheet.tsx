@@ -13,7 +13,7 @@ import { useEffect } from 'react';
 import { BackHandler, View } from 'react-native';
 
 /**
- * The price book's versions on the phone (`SCR-M01-15` s-versions, s-version-open): a full sheet
+ * The price book's versions on the phone: a full sheet
  * that lists them by year and opens one read-only in place, *Back to versions* before its title.
  */
 export function VersionsSheet({ browse }: { browse: PriceBookBrowse }) {

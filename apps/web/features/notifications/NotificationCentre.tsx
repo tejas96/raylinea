@@ -34,8 +34,8 @@ interface NotificationCentreProps {
 }
 
 /**
- * The notification centre on the web (`SCR-SHELL-03`): a panel under the header, beside the page,
- * never over it — no backdrop, no scroll lock (`F4-27`, brief decision 1). It is mounted only while
+ * The notification centre on the web: a panel under the header, beside the page,
+ * never over it — no backdrop, no scroll lock (brief decision 1). It is mounted only while
  * open, so the list is read only when someone looks; the bell's count is read apart.
  */
 export function NotificationCentre({ onClose, onGoToLeads }: NotificationCentreProps) {
@@ -97,7 +97,7 @@ export function NotificationCentre({ onClose, onGoToLeads }: NotificationCentreP
             days={centreListWords(t, centre.view.days, format)}
             onOpen={async (item) => {
               if (!(await centre.markRead(item))) say(centreActToast(t, { kind: 'read-failed' }));
-              // A notification points at its record (`F6-02`): open it where it has a screen.
+              // A notification points at its record: open it where it has a screen.
               const address = centre.addressOf(item);
               if (address === null) return;
               onClose();

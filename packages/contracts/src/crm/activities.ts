@@ -36,7 +36,7 @@ import {
 const c = initContract();
 
 /*
- * The timeline (`M02-35`, `M02-36`, `T-M02-012`): one append-only stream per customer, each entry
+ * The timeline: one append-only stream per customer, each entry
  * optionally naming its lead, newest first by the server's apply order. A customer's stream reads
  * through the merge tombstone: every entry of the customer and of each customer merged into it.
  */
@@ -61,7 +61,7 @@ export const knownActivitySchema = z.discriminatedUnion('kind', [
   }),
   entryOf('note', { text: z.string() }),
   entryOf('call', { outcome: callOutcomeSchema, note: z.string().nullable() }),
-  /** What the capture typed (`M02-11`); `askedBy` is the colleague who asked the owner (`M02-08`). */
+  /** What the capture typed; `askedBy` is the colleague who asked the owner. */
   entryOf('enquiry', {
     channel: extensibleEnum(LEAD_SOURCES),
     name: z.string().nullable(),
@@ -80,7 +80,7 @@ export const knownActivitySchema = z.discriminatedUnion('kind', [
     lostReason: lostReasonSchema.nullable(),
     wakeOn: calendarDateSchema.nullable(),
   }),
-  /** The assignee's open count at that moment, and why, on a reassignment (`M02-30`). */
+  /** The assignee's open count at that moment, and why, on a reassignment. */
   entryOf('assignment', {
     from: memberRefSchema.nullable(),
     to: memberRefSchema,
@@ -104,7 +104,7 @@ export const knownActivitySchema = z.discriminatedUnion('kind', [
     referrerName: z.string().nullable(),
     referredLeadId: uuidSchema,
   }),
-  /** Text handed to the person to send themselves — no delivery is ever claimed (`M02-33`). */
+  /** Text handed to the person to send themselves — no delivery is ever claimed. */
   entryOf('message_copied', {
     templateKey: extensibleEnum(MESSAGE_TEMPLATE_KEYS),
     visitId: uuidSchema.nullable(),
@@ -116,14 +116,14 @@ export const knownActivitySchema = z.discriminatedUnion('kind', [
     kind: extensibleEnum(TASK_KINDS),
     title: z.string().nullable(),
   }),
-  /** What merged into what, and the side each differing field was taken from (`M02-61`). */
+  /** What merged into what, and the side each differing field was taken from. */
   entryOf('customer_merged', {
     survivorId: uuidSchema,
     mergedId: uuidSchema,
     choices: z.array(z.object({ field: extensibleEnum(MERGE_FIELDS), kept: mergeSideSchema })),
   }),
   /**
-   * A project's entries join its lead's stream (`M08-17`): a won deal IS the project. A move names
+   * A project's entries join its lead's stream: a won deal IS the project. A move names
    * where from (null at its creation), where to, what moved it and the proof that did.
    */
   entryOf('project_moved', {
@@ -133,7 +133,7 @@ export const knownActivitySchema = z.discriminatedUnion('kind', [
     cause: extensibleEnum(PROJECT_MOVE_CAUSES),
     proof: z.string().nullable(),
   }),
-  /** A wait started or ended (`M08-21`): who, why, since when, and how it ended. */
+  /** A wait started or ended: who, why, since when, and how it ended. */
   entryOf('project_wait', {
     projectId: uuidSchema,
     party: extensibleEnum(BLOCKER_PARTIES),
@@ -141,14 +141,14 @@ export const knownActivitySchema = z.discriminatedUnion('kind', [
     startedOn: calendarDateSchema,
     ended: extensibleEnum(BLOCKER_CLEARS).nullable(),
   }),
-  /** A checklist row's state changed, and the file that did it where one did (`M08-31`). */
+  /** A checklist row's state changed, and the file that did it where one did. */
   entryOf('project_document', {
     projectId: uuidSchema,
     row: z.string(),
     state: extensibleEnum(DOCUMENT_STATES),
     fileName: z.string().nullable(),
   }),
-  /** An install step ticked or taken back, and who did the work (`M08-42`). */
+  /** An install step ticked or taken back, and who did the work. */
   entryOf('project_step', {
     projectId: uuidSchema,
     step: z.string(),
@@ -168,7 +168,7 @@ export type KnownActivity = z.infer<typeof knownActivitySchema>;
 
 /**
  * An entry of a kind a newer server has learned: every module writes into the one stream, so a
- * reader shows it as a plain system entry rather than refusing the page (`M02-35`).
+ * reader shows it as a plain system entry rather than refusing the page.
  */
 const laterActivitySchema = z.object({
   ...entryShape,

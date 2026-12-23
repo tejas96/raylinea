@@ -36,7 +36,7 @@ export function usePaymentMoves(
         );
       },
       // iOS says whether the share was dismissed; Android always answers "shared". Either way the
-      // product cannot know the message went out, so it asks (`M11-26`).
+      // product cannot know the message went out, so it asks.
       sendMessage: (text: string, partId: string) => {
         void Share.share({ message: text }).then(
           (result) => {
@@ -103,7 +103,7 @@ function useReceiptPhotoPick(): (then: (photo: PaymentPhoto) => void) => void {
  */
 function useCollectOnArrival(screen: PaymentsScreen, partId: string | undefined) {
   const navigation = useNavigation();
-  // Only a reader who may share the request has its sheet opened for them (`M11-53`).
+  // Only a reader who may share the request has its sheet opened for them.
   const ready = screen.read.kind === 'ready' && screen.read.value.acts.share;
   useEffect(() => {
     if (partId === undefined || !ready) return;

@@ -4,7 +4,7 @@ import { tenantMembership } from './identity';
 import { tenant } from './tenant';
 
 /**
- * A person's photo in one company (`M01-14`, brief ruling 16): a membership points at one of that
+ * A person's photo in one company (brief ruling 16): a membership points at one of that
  * company's files, stored against the person's own `user_account`. Tenant-scoped, all four always.
  * Its own file because `identity.ts` cannot import `file.ts`, which imports it. The pointer names
  * no tenant in its key, so the api checks the file is this company's before it writes (`FileService.confirmed`).

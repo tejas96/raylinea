@@ -32,7 +32,7 @@ export interface MoneyDueScreen {
 }
 
 /**
- * Money due (`SCR-M11-01`, `M11-54`): every part due and unpaid that the reader may see, grouped
+ * Money due: every part due and unpaid that the reader may see, grouped
  * late, due today and part paid, each showing its first few until *Show all* — one read of the
  * largest page the api serves, and a group's own read where that page holds too few of it; past
  * the largest page a group's rest stay on the board. A home without it reads nothing.

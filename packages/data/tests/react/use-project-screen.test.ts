@@ -17,7 +17,7 @@ import {
 } from './projects-origin';
 
 /**
- * One project (`SCR-M08-02`…`04`) through the real client: the read and domain's view, each act's
+ * One project through the real client: the read and domain's view, each act's
  * route and body, the toast it leaves with its *Undo*, a refusal said in its sheet, one send at a
  * time, and a picked file stored then put in its place.
  */

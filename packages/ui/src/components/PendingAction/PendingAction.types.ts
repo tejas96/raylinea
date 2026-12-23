@@ -8,11 +8,11 @@ export type PendingActionAlign = 'left' | 'right';
 
 /**
  * **A row saying "this is being done"** — the third thing a row can say, after "done" and "not
- * done" (`M02-67` P0, `SCR-M02-02`, `SCR-M08-01`, `SCR-M02-06`).
+ * done".
  *
- * `F8-36` — the product *"does not silently queue, partially apply, or display an optimistic
+ * The product *"does not silently queue, partially apply, or display an optimistic
  * result"* — makes the gap between a tap and its confirmation a state the surface must render. The
- * treatment is **light and in-row, never a blocking overlay or a spinner wall** (`F4-27`).
+ * treatment is **light and in-row, never a blocking overlay or a spinner wall**.
  *
  * **Visibly pending AND still operable.** It adds a line and changes nothing else: no opacity, no
  * row tint, no pointer-events change, no `aria-invalid`. Hosts set `aria-busy` on the row and
@@ -29,7 +29,7 @@ interface PendingActionOwnSpec {
   /**
    * `waiting` (default) — the tap has left the device and the server has not confirmed.
    * `returned` — it came back undone. The row is already back to what it was (nothing was
-   * optimistically applied, `F8-36`), and this line says why.
+   * optimistically applied), and this line says why.
    */
   state?: PendingActionState;
   /**
@@ -40,7 +40,7 @@ interface PendingActionOwnSpec {
    */
   reason?: ReactNode;
   /**
-   * `M02-24`'s three-second budget, said in words once it is exceeded — "Taking longer than
+   * The three-second budget, said in words once it is exceeded — "Taking longer than
    * usual." The rail never changes speed to imply it: a slower animation is not a sentence.
    */
   slowNote?: ReactNode;
@@ -60,7 +60,7 @@ interface PendingActionKept {
 }
 
 /**
- * Where focus lands once the line has gone (`F7-23` N5) — cleared, or taken away with a retry. A
+ * Where focus lands once the line has gone — cleared, or taken away with a retry. A
  * retry the line outlives (the act out again, `waiting`) keeps the focus on the line.
  */
 interface PendingActionLeaving {

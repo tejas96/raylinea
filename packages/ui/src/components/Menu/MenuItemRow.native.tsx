@@ -47,7 +47,7 @@ export function MenuItemRow({ item, onSelect, radio }: MenuItemRowProps) {
          web half spells. It goes through the primitive, not around it: the 44dp floor is why this
          file composes Pressable at all, and no role turns it off. */
       accessibilityRole={radio ? 'menuitemradio' : 'menuitem'}
-      /* WHICH PRESET IS IN FORCE (M13-10), said rather than tinted. `checked` only exists in a
+      /* WHICH PRESET IS IN FORCE, said rather than tinted. `checked` only exists in a
          switcher, matching the web's `aria-checked={radio ? … : undefined}`. `disabled` is the DS
          sense, so a row that is off WITH a stated reason announces off while staying reachable —
          `inert` below is the narrower fact of leaving the walk entirely. */

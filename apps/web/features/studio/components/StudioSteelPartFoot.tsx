@@ -4,7 +4,7 @@ import { Button, ShellGlyph } from '@raylinea/ui';
 import type { ReactNode } from 'react';
 
 /**
- * The foot of a sheet of the steel (`T-M05-005`): *Undo* first, what the change did beside it, and
+ * The foot of a sheet of the steel: *Undo* first, what the change did beside it, and
  * a blue *Done* under the thumb. No ×: each change stands at once, Undo takes it back. A question's foot
  * is the same, with its own acts in Done's place.
  */

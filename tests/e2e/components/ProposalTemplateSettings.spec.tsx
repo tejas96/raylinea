@@ -11,7 +11,7 @@ import { PLAN_LINES, PLANS } from '../support/proposal-template-sample';
 import { ProposalDefaultsStory } from './ProposalTemplateSettings.story';
 
 /**
- * Proposal defaults (`SCR-M01-19`, `T-M01-030`): seven parts on the builder's frame, the page each
+ * Proposal defaults: seven parts on the builder's frame, the page each
  * feeds drawn by the document's own renderer, and the builder step's own controls as its editor.
  */
 const en = await createTranslator('en');

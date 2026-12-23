@@ -262,7 +262,7 @@ describe('moving and turning a roof', () => {
   });
 });
 
-describe('no two corners of a roof stand within 0.3 m (T-M05-002)', () => {
+describe('no two corners of a roof stand within 0.3 m', () => {
   it('a corner dragged onto its neighbour is refused, and one 0.3 m off is kept', () => {
     const design = designOf(roofOf(RECT));
     expect(cornerDragged(design, 0, 2, p(8.1, 0.15), true).fault).toBe('too_close');
@@ -270,7 +270,7 @@ describe('no two corners of a roof stand within 0.3 m (T-M05-002)', () => {
   });
 });
 
-describe('a finger on crowded dots holds the corner nearest it (T-M05-002)', () => {
+describe('a finger on crowded dots holds the corner nearest it', () => {
   it('picks the nearest corner', () => {
     const corners = [p(0, 0), p(8, 0), p(8, 0.6), p(0, 6)];
     expect(cornerNearest(corners, p(8.1, 0.5))).toBe(2);
@@ -279,7 +279,7 @@ describe('a finger on crowded dots holds the corner nearest it (T-M05-002)', () 
   });
 });
 
-describe('a + on an edge too short for a corner adds none (T-M05-002)', () => {
+describe('a + on an edge too short for a corner adds none', () => {
   it.each([
     // edge length, metres → added
     [0.59, false],

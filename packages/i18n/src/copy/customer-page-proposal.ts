@@ -4,10 +4,10 @@ import type { MessageRef, Translator } from '../runtime';
 import { shownAsSent } from './assembled';
 
 /**
- * The customer's page while it is a proposal (`SCR-F5-01`, `F5-32`), in the customer's voice and
- * the READER's language (`F5-08`). The figures and their honesty lines are the document's own
+ * The customer's page while it is a proposal, in the customer's voice and
+ * the READER's language. The figures and their honesty lines are the document's own
  * (`proposalPageWords(…).blocks`); these are the page's words around them. What the customer wrote
- * is shown as sent, never translated (`F5-53`).
+ * is shown as sent, never translated.
  */
 type T = Translator['t'];
 
@@ -110,12 +110,12 @@ export interface CustomerPageFacts {
   readonly customerName: string | null;
   /** The deal's segment: a business is called by its whole name (`customerShortNameOf`). */
   readonly customerSegment: DealSegment | null;
-  /** The named person (`F5-55`); `null` where the company has no active member left to name. */
+  /** The named person; `null` where the company has no active member left to name. */
   readonly personName: string | null;
   readonly personPhone: string | null;
 }
 
-/** Why an act was not recorded, said where the person acted (`F5-47`). */
+/** Why an act was not recorded, said where the person acted. */
 export function customerActFailureWords(
   t: T,
   failure:
@@ -137,7 +137,7 @@ function answerWords(t: T, facts: CustomerPageFacts) {
     acceptedMeta: (when: string, version: number, amount: string) =>
       t(ANSWER.acceptedMeta, { when, version, amount }),
     /**
-     * The three next steps (`F5-48`), each one whole sentence so a translation orders it its own
+     * The three next steps, each one whole sentence so a translation orders it its own
      * way. The advance is named only where the plan has one.
      */
     steps: (advance: string | null): readonly TranslatedText[] => [

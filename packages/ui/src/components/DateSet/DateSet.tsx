@@ -20,7 +20,7 @@ interface WebDateSetProps extends DateSetProps {
 }
 
 /**
- * TWO KINDS OF HOLIDAY, AND ONLY ONE OF THEM IS THE TENANT'S TO DELETE (`SCR-M07-06`). `M07-12`
+ * TWO KINDS OF HOLIDAY, AND ONLY ONE OF THEM IS THE TENANT'S TO DELETE. The rule
  * permits "narrower windows and extra holidays only, NEVER WIDER" — the tenant may add, may remove
  * their own, and may never remove a pack-supplied one.
  *

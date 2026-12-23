@@ -11,10 +11,10 @@ import { ApiError, bodyAt, bodyOrRefusalAt } from '../errors/errors';
 
 type Routes = typeof customerLinksContract;
 export type RemintLink = ClientInferRequest<Routes['remint']>['body'];
-/** A link with its address — the one moment the address crosses the wire (`F5-75`). */
+/** A link with its address — the one moment the address crosses the wire. */
 export type CustomerLinkAddress = ClientInferResponseBody<Routes['address'], 200>;
 
-/** No link can be named before the proposal is shared (`F5-20`), or the link is already off. */
+/** No link can be named before the proposal is shared, or the link is already off. */
 export class LinkActRefusedError extends ApiError {
   constructor(
     /** `not_shared`, `already_revoked`, or one a newer server has learned. */
@@ -28,7 +28,7 @@ export class LinkActRefusedError extends ApiError {
 }
 
 /**
- * A deal's named customer links as the company sees them (`F5-26`, `F5-27`, `SCR-M06-20`). A
+ * A deal's named customer links as the company sees them. A
  * link's address is never a list field: only `mint`, `address` and `remint` answer it.
  */
 export interface CustomerLinksRepository {
@@ -39,7 +39,7 @@ export interface CustomerLinksRepository {
   address(linkId: string, capturedAt: string): Promise<CustomerLinkAddress>;
   relabel(linkId: string, label: string): Promise<CustomerLink>;
   remint(linkId: string, body: RemintLink): Promise<CustomerLinkAddress>;
-  /** Turns the link off at once; there is no undo (`F5-76`). */
+  /** Turns the link off at once; there is no undo. */
   revoke(linkId: string, capturedAt: string): Promise<CustomerLink>;
 }
 

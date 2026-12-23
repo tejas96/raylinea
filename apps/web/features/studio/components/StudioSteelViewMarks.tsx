@@ -29,7 +29,7 @@ import {
 } from './steel-view-marks';
 
 /**
- * What a view of the steel writes on the roof (`T-M05-005`): the leg plan's tape lengths from its corner
+ * What a view of the steel writes on the roof: the leg plan's tape lengths from its corner
  * (`P04`) — along the wall, in from it, on past its end, a diagonal — the corner's letter, the start
  * block's star and each leg's number; and the walk's free height to the lowest steel (`P07`). The plan's
  * figures are laid by the studio's one placing rule (`steelPlanLaid`): none covers another, a bar or a

@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { defineWorkflow, type WorkflowResult } from './registry';
 
 /**
- * The held pushes (`F6-14`): a push quiet hours held back has a `push_due_at` and no
+ * The held pushes: a push quiet hours held back has a `push_due_at` and no
  * `push_sent_at`, and nothing sends it at emit. A Temporal Schedule runs this workflow every minute;
  * its one step claims the rows now due — skipping any another drain holds — and sends each once
  * through the same push port the emit uses.

@@ -97,21 +97,21 @@ export interface DropzoneProps {
   /**
    * What was captured is held on the device and uploads once there's a connection. The one place in
    * the product where anything is kept back. **Not an app-wide connection state** — for that, see
-   * `NoConnection`. The noun is `heldNoun`'s, not always "photo": `SCR-M08-03`'s checklist rows
+   * `NoConnection`. The noun is `heldNoun`'s, not always "photo": the checklist rows
    * hold PDFs.
    */
   heldOnDevice?: boolean;
   /**
-   * **How many are waiting** (`M11-37` P0 / `SCR-M11-03`: *"with its waiting count and a retry shown
-   * on the capture screen itself"*, `F4-21`). Defaults to `files.length`; pass it when the device
+   * **How many are waiting**, shown with a retry on the capture screen itself. Defaults
+   * to `files.length`; pass it when the device
    * queue is longer than the thumbnails on screen, which it usually is — a queue outlives this
    * mount. This is not a status line: photographs are the **one** thing in the product held back,
-   * `F4-21` is *"nothing captured is unrecoverable"*, and a surveyor on a roof with no signal needs
+   * the rule is *"nothing captured is unrecoverable"*, and a surveyor on a roof with no signal needs
    * to see that their eleven photos still exist. The count is a promise being kept.
    */
   heldCount?: number;
   /**
-   * **The retry `M11-37` requires, on the capture surface** — attempt the held queue now. It sits
+   * **The retry the rule requires, on the capture surface** — attempt the held queue now. It sits
    * beside the count at 44px and **keeps its label while it works** (a spinner beside the words,
    * never instead of them).
    *
@@ -137,7 +137,7 @@ export interface DropzoneProps {
   /**
    * Overrides the generated held-queue **sentence**. The count and the retry stay — literally: the
    * count is its own element above the sentence, so this cannot take the number with it. That
-   * mattered most on `SCR-M08-03`, where the generated wording was wrong for a PDF and
+   * mattered most on the document checklist, where the generated wording was wrong for a PDF and
    * `heldMessage` was the only fix.
    */
   heldMessage?: ReactNode;

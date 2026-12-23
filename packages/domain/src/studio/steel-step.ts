@@ -77,7 +77,7 @@ export * from './steel-walks';
 export * from './weather-shown';
 
 /**
- * The Structure step's own state (`T-M05-005`): what stands at its foot and what is looked at there.
+ * The Structure step's own state: what stands at its foot and what is looked at there.
  * The design's changes are `steel-edit.ts`'s; this holds only what the screen shows. With no steel
  * yet the first card stands there by itself, until × puts it aside; so one Undo of the yes
  * brings the card back, and Redo the steel.

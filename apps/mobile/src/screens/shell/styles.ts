@@ -14,7 +14,7 @@ export const pillFrameBottom = (insetBottom: number) =>
 
 /**
  * How far a screen under the pill must scroll past its last row so the pill never covers it:
- * `--bottomnav-h` is the pill and its gap, above the device's home-indicator inset (`F7-50`).
+ * `--bottomnav-h` is the pill and its gap, above the device's home-indicator inset.
  */
 export const underPill = (insetBottom: number) =>
   theme.layout['bottomnav-h'] + pillFrameBottom(insetBottom);
@@ -28,7 +28,7 @@ export const switcherWidth = (windowWidth: number) =>
 
 export const styles = StyleSheet.create({
   // The page is the canvas; the status band and the bar paint it too, so nothing that
-  // scrolls shows under the camera or the status bar (`F7-50`).
+  // scrolls shows under the camera or the status bar.
   page: {
     flex: 1,
     backgroundColor: colors.canvas,
@@ -36,7 +36,7 @@ export const styles = StyleSheet.create({
   /* The region under the pinned top paints nothing, so the page's glow runs on behind the content
      instead of stopping at a hard edge where the scroll begins. */
   region: { flex: 1 },
-  // Grows to the page, so Frame 8 centres in it (`D77`); the home's rows still start at the top.
+  // Grows to the page, so Frame 8 centres in it; the home's rows still start at the top.
   scroll: {
     flexGrow: 1,
     paddingHorizontal: theme.layout['screen-pad-mobile'],
@@ -57,8 +57,8 @@ export const styles = StyleSheet.create({
   /* The page's colour behind the head once it is held (`ShellFrame`), so the list runs under it. */
   stickyHeadHeld: { backgroundColor: colors.canvas },
   stickyHeadParts: { gap: theme.layout['tile-gap'] },
-  /* What scrolls away above the held head (`SCR-M01-12` m-default): `sp-2` under the bar, as the
-     held head keeps (owner ruling D287 over the board's `sp-1`), and `sp-4` to what follows — the
+  /* What scrolls away above the held head: `sp-2` under the bar, as the
+     held head keeps (owner ruling over the board's `sp-1`), and `sp-4` to what follows — the
      head's own `sp-2` makes up the rest when one is held, as in m-default; alone, as in m-error,
      the lead keeps all of it. A drill-down's large title shares the lead with the page's own
      lead (a switch), so the two stand `sp-4` apart. */

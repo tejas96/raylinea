@@ -5,7 +5,7 @@ import { assembled } from './assembled';
 import { addItemFieldWords } from './catalog-spec-words';
 
 /**
- * The fields a price list's column can fill (`SCR-M01-17` step 2): the product's vocabulary, which
+ * The fields a price list's column can fill: the product's vocabulary, which
  * translates, beside the file's own headers, which never do (brief decision 4). A spec is named by the
  * add sheet's own word, its unit behind it, so a person finds it by one name on the form, on a column
  * and on a row that lacks it.

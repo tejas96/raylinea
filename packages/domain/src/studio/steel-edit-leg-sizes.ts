@@ -21,7 +21,7 @@ import type { PartScope } from './steel-foot';
 import { handSidesOf, legSideOf } from './steel-hand-side';
 
 /**
- * Another section for a row's part (`T-M05-005`): a leg, a rafter, a purlin, a brace or a beam — the
+ * Another section for a row's part: a leg, a rafter, a purlin, a brace or a beam — the
  * one part, its row, or every row on its frame (the frame changes then, never each row's hand, so a
  * row nobody changed stays so); and a size a person typed.
  */

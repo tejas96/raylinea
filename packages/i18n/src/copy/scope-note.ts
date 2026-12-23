@@ -1,6 +1,6 @@
 /**
  * `ScopeNote`'s first sentence (`packages/ui`'s `ScopeNoteWords`): whose act it is, composed from
- * the holder's name and the absent acts the caller names — in three languages (`F3-07`).
+ * the holder's name and the absent acts the caller names — in three languages.
  */
 import type { TranslatedText } from '@raylinea/contracts';
 import type { Translator } from '../runtime';

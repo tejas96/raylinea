@@ -7,7 +7,7 @@ import { PROPOSAL } from './proposals-fixtures';
 import { provided, sell } from './proposals-origin';
 
 /**
- * Step 11's bank account for a holder of the settings right (`M06-17`), through the real client: it
+ * Step 11's bank account for a holder of the settings right, through the real client: it
  * is written to the business profile — the one write-point — with the rest of the profile as stored,
  * part-typed facts kept as typed, and the proposal read again so its own page shows the account.
  */

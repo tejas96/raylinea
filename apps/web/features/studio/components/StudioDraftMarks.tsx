@@ -6,7 +6,7 @@ import { pointText } from './roof-marks-place';
 import { StudioLengthLabel } from './StudioLengthLabel';
 
 /**
- * The roof being drawn (`T-M05-002`, part b), in the top view: its corners and edges with their
+ * The roof being drawn, in the top view: its corners and edges with their
  * lengths, the ghost corner, the spot under the pointer with the line to it and its live length,
  * and the first corner, which closes the shape. The lines are the marks layer's.
  */

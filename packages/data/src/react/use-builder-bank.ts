@@ -17,7 +17,7 @@ const NONE: BankDetails = {
 };
 
 /**
- * Step 11's fields for a holder of the settings right (`M06-17`): the company's bank account,
+ * Step 11's fields for a holder of the settings right: the company's bank account,
  * written to the business profile — the one write-point — so every later proposal reads it. A fact
  * commits when its field is left; the proposal is read again, so its own page shows the account.
  */

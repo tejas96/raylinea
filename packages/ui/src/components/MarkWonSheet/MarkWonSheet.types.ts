@@ -66,7 +66,7 @@ export type MarkWonSheetFailure =
   | 'failed';
 
 /**
- * *Mark won* on a lead (`M07-62`, ruling 2026-11-10): the final value in the company's currency,
+ * *Mark won* on a lead (ruling 2026-11-10): the final value in the company's currency,
  * the expected install date and the project manager — the only one picked for the person, and said
  * so — then the send, busy while it is out, its failure said where it belongs, and the moment the
  * project exists with its number and the way to it. The draft lives with the screen, so closing the
@@ -91,7 +91,7 @@ export interface MarkWonSheetProps {
   readonly onClose: () => void;
   readonly onOpenProject: () => void;
   /**
-   * What the lead's proposal gives the win (`M07-62`, `T-M06-025`): the acceptance as its proof
+   * What the lead's proposal gives the win: the acceptance as its proof
    * line, the value — locked where the customer accepted the latest shared version — and the plan
    * the project starts with. Absent on a lead with no proposal read, where the sheet is as it was.
    */
@@ -122,7 +122,7 @@ export interface MarkWonBasisView {
   readonly plan: readonly MarkWonPlanPart[];
   /** "Call Anil on … first. A person confirms a win, not a tap." */
   readonly callFirst: TranslatedText | null;
-  /** Another lead of this customer holds a live proposal (`M06-58`): never won twice unseen. */
+  /** Another lead of this customer holds a live proposal: never won twice unseen. */
   readonly sibling: TranslatedText | null;
 }
 

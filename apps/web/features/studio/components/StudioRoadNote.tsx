@@ -81,7 +81,7 @@ function saidOf(props: RoadNoteProps): Said | null {
 }
 
 /**
- * The one note the road view says (`T-M05-002`, part i; board frames 2, 4, 7 and 13 to 19), in
+ * The one note the road view says (part i; board frames 2, 4, 7 and 13 to 19), in
  * the studio's own foot note: a side with no photo, the big view's note, what a phone's search
  * found, or the hint beside the design.
  */

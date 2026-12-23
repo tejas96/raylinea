@@ -72,7 +72,7 @@
   padding: 0 14px;
   border: none;
   border-radius: var(--r-pill);
-  /* A preset is a control, not a field: the opposite of what holds it (F7-15), told from the
+  /* A preset is a control, not a field: the opposite of what holds it, told from the
      field's well by its pill shape. */
   background: var(--hg-control-fill);
   color: var(--text-secondary);

@@ -25,7 +25,7 @@ const widthOf = (word: string): number =>
   );
 
 /**
- * The points under *How many* a person cares about (`T-M05-004`, §7.7): the bill, the load, what the
+ * The points under *How many* a person cares about: the bill, the load, what the
  * power company raises by itself, the incentive's size. A point stands with its word or not at all:
  * a bare mark says nothing. `widthPx`: the slider's own room; `null` until it is measured.
  */

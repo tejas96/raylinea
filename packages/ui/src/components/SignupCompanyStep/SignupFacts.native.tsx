@@ -20,7 +20,7 @@ export function SignupFacts({ facts }: SignupFactsProps) {
 }
 
 const styles = StyleSheet.create({
-  /** On the page with no surface (`F7-49`). */
+  /** On the page with no surface. */
   facts: { marginTop: theme.spacing['sp-6'], gap: theme.spacing['sp-4'] },
   fact: { gap: theme.spacing['sp-1'] },
 });

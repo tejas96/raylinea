@@ -29,7 +29,7 @@ export interface ProjectBlock {
 }
 
 /**
- * The checklist (`SCR-M08-03`): done of all, and its rows — three still waiting with the way to all,
+ * The checklist: done of all, and its rows — three still waiting with the way to all,
  * or every row (wide, and on its own screen).
  */
 export function documentsBlockOf(

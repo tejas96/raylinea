@@ -37,7 +37,7 @@ import { useWalksViews } from './use-steel-walks-views';
 import { useWalkOffers } from './use-walk-offers';
 
 /**
- * The Structure step's walkways (`T-M05-005`): offered from More, or by
+ * The Structure step's walkways: offered from More, or by
  * themselves once with the first steel on a sheet, a cover, a fragile roof or tall frames; each one's
  * choices, drawn by hand, its ends and corners pulled; the line at the top. The roofs are read for them
  * only while they are needed.

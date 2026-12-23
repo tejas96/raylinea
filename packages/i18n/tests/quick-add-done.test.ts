@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { quickAddDoneToast } from '../src/copy/quick-add';
 import { createTranslator } from '../src/runtime';
 
-describe('quickAddDoneToast — what a finished capture leaves (SCR-M02-01)', () => {
+describe('quickAddDoneToast — what a finished capture leaves', () => {
   it.each([
     [{ kind: 'saved', leadId: 'lead-1' }, 'Lead saved', 'Open'],
     [{ kind: 'enquiry_logged', leadId: 'lead-1', name: 'Priya Sharma' }, null, null],

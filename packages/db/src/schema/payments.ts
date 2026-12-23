@@ -29,12 +29,12 @@ const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'd
 const day = (name: string) => date(name, { mode: 'string' });
 
 /**
- * One part of a project's price (`M11-09`, `M11-13`): its label, share and amount, made once when
+ * One part of a project's price: its label, share and amount, made once when
  * the schedule is made — at Mark won from the company's payment terms (ruling 2026-11-10) — and
  * never re-typed. Its state, what is still owed and since when are READ from the ledger and the
- * stage history, never stored (`M11-10`). A waiver is one change: terminal, with its reason and who
- * (`M11-49`). The other is a newer proposal version put in force, which retires the unpaid parts
- * and adds its own (`M08-50`).
+ * stage history, never stored. A waiver is one change: terminal, with its reason and who.
+ * The other is a newer proposal version put in force, which retires the unpaid parts
+ * and adds its own.
  *
  * Tenant-scoped, all four always: SELECT, INSERT and UPDATE (the waiver) for `app_user`.
  */
@@ -61,7 +61,7 @@ export const projectTranche = pgTable(
     waivedBy: uuid('waived_by').references(() => userAccount.id),
     waiveReason: text('waive_reason'),
     /**
-     * When a newer proposal version put in force replaced this unpaid part (`M08-50`, `M11-14`).
+     * When a newer proposal version put in force replaced this unpaid part.
      * A replaced part is out of the schedule and is never paid against; its row stays, so the
      * earlier schedule remains readable. Null for every part of the schedule in force.
      */
@@ -89,14 +89,14 @@ export const projectTranche = pgTable(
 );
 
 /**
- * The payments ledger (`M11-40`): every payment a person recorded and every reversal of one, never
+ * The payments ledger: every payment a person recorded and every reversal of one, never
  * edited and never deleted. A payment carries its mode, the bank's reference and its key (spaces
  * and dashes gone, so one UTR typed two ways is one payment), the day the money arrived and its
- * receipt number. Its receipt photo and its receipt PDF are files stored against it (`M11-37`), so
+ * receipt number. Its receipt photo and its receipt PDF are files stored against it, so
  * a slow photo never holds the money back and no entry is ever changed to point at one. A reversal is a negative entry pointing at the payment it
- * takes back, with its reason (`M11-46`) — at most one per payment.
+ * takes back, with its reason — at most one per payment.
  *
- * Recording carries its retry key, so a retried send finds the entry the first one made (`F4-07`).
+ * Recording carries its retry key, so a retried send finds the entry the first one made.
  *
  * Tenant-scoped, all four always, and APPEND-ONLY: SELECT and INSERT alone for `app_user`
  * (`append-only-ledgers.ts`).
@@ -195,7 +195,7 @@ export const trancheRequestShare = pgTable(
 );
 
 /**
- * How the company's customers pay it (`SCR-M11-04`): its own UPI ID and the name a UPI app shows.
+ * How the company's customers pay it: its own UPI ID and the name a UPI app shows.
  * The bank account is the business profile's, never a second copy. One row per company, changed
  * by its owner alone — a changed UPI ID sends every later payment somewhere new.
  *

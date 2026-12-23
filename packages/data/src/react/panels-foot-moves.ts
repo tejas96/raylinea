@@ -18,7 +18,7 @@ function footBack(foot: PanelsFoot, card: PanelsStepState['card']): PanelsStepEv
   return { type: 'close' };
 }
 
-/** The part on top closes, and one step back inside it or with the row in hand (`T-M05-004`). */
+/** The part on top closes, and one step back inside it or with the row in hand. */
 export function footMoves(
   { foot, hand, card }: PanelsStepState,
   here: boolean,

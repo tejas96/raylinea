@@ -19,7 +19,7 @@ import {
 } from './studio-origin';
 
 /**
- * The lead's Designs section (`T-M05-001`) through the real client: read once the section is in
+ * The lead's Designs section through the real client: read once the section is in
  * view, a design made and its Site details opened, one act at a time, a retry that makes no
  * second design, and the recommended mark drawn from the act's own answer.
  */

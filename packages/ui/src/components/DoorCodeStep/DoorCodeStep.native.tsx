@@ -120,7 +120,7 @@ function CodeTitle({ words, phone }: { words: DoorCodeStepWords; phone: string }
         </Text>
         {words.explainer === null ? null : <Explainer {...words.explainer} />}
       </View>
-      {/* The lead-in is a line of its own, sentence case, the number under it (`SCR-M01-01` code family). */}
+      {/* The lead-in is a line of its own, sentence case, the number under it. */}
       <Text variant="body-sm" color="secondary">
         {words.sub}
       </Text>
@@ -138,7 +138,7 @@ function CodeTitle({ words, phone }: { words: DoorCodeStepWords; phone: string }
 
 /**
  * The Google way a code frame keeps open: on the locked frame the sentence that says the SMS lock
- * does not close it (`M01-04`), then the control; on the taken-phone frame the control alone.
+ * does not close it, then the control; on the taken-phone frame the control alone.
  */
 function CodeGoogle({
   words,
@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
   titleText: { flexShrink: 1 },
   task: { gap: theme.spacing['sp-5'] },
   centred: { alignItems: 'center' },
-  /** The frame's way still open: the sentence, `sp-4`, then the Google control (`M01-04`). */
+  /** The frame's way still open: the sentence, `sp-4`, then the Google control. */
   google: { gap: theme.spacing['sp-4'] },
   /** Takes the free height under the task; never under `sp-6`. */
   closing: { flex: 1, minHeight: theme.spacing['sp-6'] },

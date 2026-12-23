@@ -8,13 +8,13 @@ import type { CatalogSpec } from './spec-shapes';
 import type { CatalogAvailability, CatalogProvenanceLabel, CatalogSource } from './vocabulary';
 
 /**
- * One catalog item as a tenant sees it on a date (M01-32, M01-37 — Law 11). The list and item
+ * One catalog item as a tenant sees it on a date. The list and item
  * routes, the pickers, BOM and M06's component lines all read this, and nothing else decides which
- * price, tax or flag is in force. It hands out a money figure, so it is on `./server` alone (F4-04).
+ * price, tax or flag is in force. It hands out a money figure, so it is on `./server` alone.
  * An amount keeps its entry's own currency: the one-currency law is held where an entry is written.
  */
 
-/** One dated entry of a rate ledger (M01-44): the price of one unit, in the currency's minor units. */
+/** One dated entry of a rate ledger: the price of one unit, in the currency's minor units. */
 export interface CatalogRateEntry {
   /** `null` is a cleared rate: from its date the item has no price, and the history stays. */
   readonly amount: MinorUnits | null;
@@ -27,7 +27,7 @@ export interface CatalogRateEntry {
   readonly sequence: number;
 }
 
-/** The rate in force on a date, and the entry date it names (MS4-07's effective-from). */
+/** The rate in force on a date, and the entry date it names. */
 export interface CatalogRate {
   readonly amount: MinorUnits;
   readonly currency: string;
@@ -55,7 +55,7 @@ export interface CatalogOverride {
   readonly rates: readonly CatalogRateEntry[];
 }
 
-/** A tenant's own SKU (M01-36): it resolves alone and shadows no platform item. */
+/** A tenant's own SKU: it resolves alone and shadows no platform item. */
 export interface OwnCatalogItem {
   readonly id: string;
   readonly brand: string;
@@ -68,9 +68,9 @@ export interface OwnCatalogItem {
 }
 
 interface ResolveContext {
-  /** The day the output is priced for, on the tenant's clock (F1-10). */
+  /** The day the output is priced for, on the tenant's clock. */
   readonly pricedOn: CalendarDate;
-  /** The market's tax rate for the item's kind (MS10-32); `null` until the pack authors that table. */
+  /** The market's tax rate for the item's kind; `null` until the pack authors that table. */
   readonly packTaxRate: BasisPoints | null;
   /** The schemes the market badges, in its order: `badgedSchemes(pack.certificationSchemes)`. */
   readonly badgedSchemes: readonly string[];
@@ -89,7 +89,7 @@ export interface ResolvedCatalogItem {
   readonly id: string;
   /** The tier the item itself is: its brand, model, spec and certifications come from it alone. */
   readonly source: Extract<CatalogSource, 'platform_item' | 'own_item'>;
-  /** Printed as stored, in every language (F3-08). */
+  /** Printed as stored, in every language. */
   readonly brand: string;
   readonly model: string;
   readonly spec: CatalogSpec;
@@ -98,14 +98,14 @@ export interface ResolvedCatalogItem {
   readonly availability: CatalogAvailability | null;
   /** Every scheme the item holds, badged or not — what M06's Generate gate reads. */
   readonly certifications: readonly Certification[];
-  /** The schemes it holds that the market badges, in the market's order (M01-34). */
+  /** The schemes it holds that the market badges, in the market's order. */
   readonly badges: readonly string[];
   readonly tax: Resolved<BasisPoints, TaxSource> | null;
   readonly rate: Resolved<CatalogRate, RateSource> | null;
   /** Leaves pickers only; history still resolves the item. */
   readonly hidden: boolean;
   readonly preferred: boolean;
-  /** Leaves pickers and search defaults; every existing reference still resolves (M01-42). */
+  /** Leaves pickers and search defaults; every existing reference still resolves. */
   readonly archived: boolean;
 }
 

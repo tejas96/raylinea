@@ -1,5 +1,5 @@
 /**
- * The ids a design gives its steel (`T-M05-005`): short, so 2,000 rows stay small, and one of a kind.
+ * The ids a design gives its steel: short, so 2,000 rows stay small, and one of a kind.
  * Each is a brand: a reader takes one through its check, and a writer through its maker. A row's
  * lines and purlins count on (`hand.last` keeps the last id it gave out), so a pulled line's id never
  * comes back to name another. Frames, walkways and pergolas keep no counter: a new one takes the

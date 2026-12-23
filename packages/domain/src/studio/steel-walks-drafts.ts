@@ -22,7 +22,7 @@ import {
 } from './steel-walks-site';
 
 /**
- * A walkway as the studio first lays it (`T-M05-005`): its kind's own fixing and material, the width
+ * A walkway as the studio first lays it: its kind's own fixing and material, the width
  * and the way up how often people come sets, rails on both sides and closed ends on a raised one, the
  * market's hand rails on the way in. Nothing here is saved until a person says yes.
  */

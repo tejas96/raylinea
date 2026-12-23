@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 /**
- * `T-M05-005` — how a market's fixings are sized and checked: how far an anchor set in a slab keeps from
+ * How a market's fixings are sized and checked: how far an anchor set in a slab keeps from
  * the slab's edge, the hanger bolts of rails on a sloped roof by what they are set in, how far a
  * clamp's bolt reaches past the panel's frame, and how near the sea a nylon washer goes between an
  * aluminium clamp and zinc steel. A pack stored before these facts reads the code's values

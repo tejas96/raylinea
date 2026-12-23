@@ -1,5 +1,5 @@
 /**
- * Proposal defaults' tenant (`SCR-M01-19`, `T-M01-030`), which the story and the spec both name.
+ * Proposal defaults' tenant, which the story and the spec both name.
  * Kept apart from any Playwright import: a story runs in the browser.
  */
 export const COMPANY = 'Suryodaya Solar Pvt Ltd';

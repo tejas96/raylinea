@@ -18,7 +18,7 @@ const ROOF_1: Roof = {
   height: null,
 };
 
-describe('the magnet: one switch, gentle, measured against the long side (T-M05-002, part b)', () => {
+describe('the magnet: one switch, gentle, measured against the long side', () => {
   const tilt = (degrees: number) => {
     const r = (degrees * Math.PI) / 180;
     // The third corner of a wall `degrees` off square to the first, 6 m long.

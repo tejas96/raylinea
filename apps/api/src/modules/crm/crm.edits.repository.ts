@@ -26,7 +26,7 @@ export type LeadEditOutcome =
   | { readonly outcome: 'closed' };
 
 /**
- * Lead edits (`M02-36`, `F4-16`) on the runtime pool. The lead and then its customer are locked for
+ * Lead edits on the runtime pool. The lead and then its customer are locked for
  * the edit (`lockLead`'s order), so two edits apply one after the other in the server's order —
  * never the device clock's — and the later one stands; every field an edit changes writes one
  * `field_change` entry.
@@ -39,7 +39,7 @@ export class CrmEditsRepository {
   /**
    * The fields sent, applied; `not-found` when the lead is not one the reader may act on, and
    * `closed` when it is closed and the edit sends more than do-not-call — a person can always stop
-   * the calls (`M02-44`), but a closed lead's facts wait for a reopen.
+   * the calls, but a closed lead's facts wait for a reopen.
    */
   async edit(
     reader: LeadReader,
@@ -65,7 +65,7 @@ export class CrmEditsRepository {
  * One edit applied to a lead ALREADY LOCKED on the caller's transaction (`lockLead`): the fields
  * that change are written to the lead and its customer and each is one `field_change` entry. The
  * proposal builder's commit calls this too, so a site fact typed at a step is saved the way the
- * lead's own page saves it (`T-M06-032`). `false` when the lead is not one the reader may act on.
+ * lead's own page saves it. `false` when the lead is not one the reader may act on.
  */
 export async function applyLeadEdit(
   tx: DbTransaction,
@@ -162,7 +162,7 @@ async function applyToLead(
     .where(and(eq(lead.tenantId, tenantId), eq(lead.id, leadId)));
 }
 
-/** Where the system goes and its supply (`M06-09`, `M06-16`): the site facts the edit changed. */
+/** Where the system goes and its supply: the site facts the edit changed. */
 function siteChanges(edit: LeadFieldEdit, changed: Changed) {
   return {
     ...(changed.has('siteAddress') && { siteAddress: edit.siteAddress ?? null }),
@@ -190,7 +190,7 @@ function studioSiteChanges(edit: LeadFieldEdit, changed: Changed) {
   };
 }
 
-/** The customer's facts the edit changed: name, city, language and do-not-call (`M02-37`). */
+/** The customer's facts the edit changed: name, city, language and do-not-call. */
 async function applyToCustomer(
   tx: DbTransaction,
   tenantId: string,

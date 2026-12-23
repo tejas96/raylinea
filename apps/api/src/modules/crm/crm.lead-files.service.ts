@@ -8,7 +8,7 @@ import type { LeadReader } from './internal/reader';
 const notFound = () => new NotFoundException('No such lead.');
 
 /**
- * A lead's files (`M02-32`): the customer's papers kept with the lead. A file is stored against the
+ * A lead's files: the customer's papers kept with the lead. A file is stored against the
  * lead first; one not finished uploading, or stored for another record, is refused by name.
  */
 @Injectable()

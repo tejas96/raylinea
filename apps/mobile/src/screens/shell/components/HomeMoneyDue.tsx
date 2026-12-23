@@ -7,7 +7,7 @@ import { useRef } from 'react';
 import { View } from 'react-native';
 
 /**
- * Money due on the home (`SCR-M11-01`): Finance's home — the total to collect in the hero, then the
+ * Money due on the home: Finance's home — the total to collect in the hero, then the
  * parts late, due today and part paid — and on the owner's, under the dashboard that already holds
  * the cash, the parts alone; a row opens that project's payments, and
  * *Remind* opens its collect sheet. A home without it draws nothing and reads nothing.

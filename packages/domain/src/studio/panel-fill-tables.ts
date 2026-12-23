@@ -5,7 +5,7 @@ import type { PanelRow } from './panels';
 import { PANELS_ACROSS_MAX } from './panels';
 
 /**
- * The tables the fill may lay (`T-M05-004`) and what each is worth on a stretch of free ground: its
+ * The tables the fill may lay and what each is worth on a stretch of free ground: its
  * panels, each worth the sun it gets, less what one more table costs to build.
  */
 

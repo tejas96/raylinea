@@ -8,7 +8,7 @@ const ALGORITHM = 'HS256';
 const MS_PER_SECOND = 1_000;
 
 /**
- * The API token (`M01-07`): a signed JWT carrying the session claims and nothing more, alive
+ * The API token: a signed JWT carrying the session claims and nothing more, alive
  * for `API_TOKEN_MINUTES`. Signed and verified here alone, with the one secret the environment
  * declares; rotating that secret signs every device out within one token life.
  */

@@ -4,7 +4,7 @@ import { settingsRowName, settingsWords } from '../src/copy/settings';
 import { createTranslator } from '../src/runtime';
 
 /**
- * The settings list behind `More` (`SCR-SHELL-01`, *More: the settings list*): the title, the six
+ * The settings list behind `More` (*More: the settings list*): the title, the six
  * groups in the person's words and the twelve rows, each its screen's register name shortened. The
  * Hindi and Marathi are the catalog's working words.
  */

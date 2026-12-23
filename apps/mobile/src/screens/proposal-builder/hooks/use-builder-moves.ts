@@ -14,7 +14,7 @@ export function useBuilderMoves(asked: string | undefined): {
   step: ProposalStep | null;
   intents: BuilderIntents;
   openFile: (url: string) => void;
-  /** *See plans*, at the plan's limit (`T-M06-028`). */
+  /** *See plans*, at the plan's limit. */
   toPlans: () => void;
 } {
   const navigation = useNavigation();

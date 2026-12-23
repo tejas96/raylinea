@@ -7,7 +7,7 @@ import { readerOf } from '../crm/crm.public';
 import { SearchService } from './search.service';
 
 /**
- * The global search (`SCR-SHELL-02`): every member searches, each group narrowed to what their own
+ * The global search: every member searches, each group narrowed to what their own
  * scopes let them open. A read, so it names no billing row and works in every billing state.
  */
 @Controller()

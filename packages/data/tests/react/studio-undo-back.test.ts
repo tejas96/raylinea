@@ -65,7 +65,7 @@ function run(open: Partial<StudioBackFacts>) {
 
 const ROOF: RoofStepState = { ...IDLE, roof: 1 };
 
-describe('the system back closes the top thing open first, in the one order (T-M05-002)', () => {
+describe('the system back closes the top thing open first, in the one order', () => {
   it.each([
     // what is open → handled here, what closed
     [
@@ -194,7 +194,7 @@ describe('the system back closes the top thing open first, in the one order (T-M
   });
 });
 
-describe('Undo and Redo name the change they take back or make again (T-M05-002)', () => {
+describe('Undo and Redo name the change they take back or make again', () => {
   const empty = EMPTY_STUDIO_DOCUMENT;
   const roof = {
     id: 'r',
@@ -218,7 +218,7 @@ describe('Undo and Redo name the change they take back or make again (T-M05-002)
   });
 });
 
-describe('what Undo and Redo can do now (T-M05-002)', () => {
+describe('what Undo and Redo can do now', () => {
   const one = historyAfter(historyOf(EMPTY_STUDIO_DOCUMENT), EMPTY_STUDIO_DOCUMENT);
   const none = historyOf(EMPTY_STUDIO_DOCUMENT);
   // Undo and Redo read the step's kind, and while drawing its corners and faces alone.

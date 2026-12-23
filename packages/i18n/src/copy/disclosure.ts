@@ -5,7 +5,7 @@ import { BASIS_LINE_WORD } from './document-basis';
 import { STRUCTURE_DISCLAIMER } from './structure-disclaimer';
 
 /**
- * The staleness warning (`MS9-16`). No row gives it verbatim text: this is the design system's
+ * The staleness warning. No row gives it verbatim text: this is the design system's
  * drawn line, and an edit here changes what every printed document says about its prices.
  */
 const STALENESS_LINE: MessageRef = /*i18n*/ {
@@ -14,7 +14,7 @@ const STALENESS_LINE: MessageRef = /*i18n*/ {
 
 /**
  * The line each ruled disclosure prints. The basis lines and the structure disclaimer are THEIR
- * modules' descriptors, never copies, so the PRD's verbatim text has one home.
+ * modules' descriptors, never copies, so the verbatim text has one home.
  */
 const DISCLOSURE_LINE_WORD: Record<RuledDisclosure, MessageRef> = {
   ...BASIS_LINE_WORD,
@@ -42,7 +42,7 @@ export function disclosureLead(translate: Translator['t'], kind: RuledDisclosure
 
 /**
  * Every word a disclosure prints, bound to one mount's `t` — what a root mounts
- * `DisclosureWordsProvider` with, once, beside the provenance words (`F3-12`).
+ * `DisclosureWordsProvider` with, once, beside the provenance words.
  */
 export function disclosureWords(translate: Translator['t']) {
   return {

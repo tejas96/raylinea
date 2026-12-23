@@ -16,11 +16,11 @@ import {
 import { refusal } from './origin-wire';
 
 /**
- * The Lead Inbox's acts, end to end through the real client (`M02-24`, `M02-28`, `M02-29`,
- * `M02-67`): each act shows in its lead's card while the server has it and never as done; a
+ * The Lead Inbox's acts, end to end through the real client:
+ * each act shows in its lead's card while the server has it and never as done; a
  * confirmed lead leaves and the next rises; one that comes back undone stays, naming why.
  */
-describe('bulk assign — one target for a selection (M02-29)', () => {
+describe('bulk assign — one target for a selection', () => {
   it('assigns each selected lead, shows each pending, and reports each result', async () => {
     const view = await mountedInbox();
     await waitFor(() => expect(view.result.current.team.read.kind).toBe('ready'));
@@ -64,7 +64,7 @@ describe('bulk assign — one target for a selection (M02-29)', () => {
   });
 });
 
-describe('bulk assign — each lead answers for itself (M02-29, M02-67)', () => {
+describe('bulk assign — each lead answers for itself', () => {
   it('a mixed answer: the given lead leaves, one someone else holds stays naming them, one gone stays naming that', async () => {
     const view = await mountedInbox();
     await waitFor(() => expect(view.result.current.team.read.kind).toBe('ready'));

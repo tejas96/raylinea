@@ -5,9 +5,9 @@ import type { OnboardingStep } from '../tenancy/onboarding-steps';
 import type { OtpVerifyOutcome } from './login-state';
 
 /**
- * The session as both platforms READ it — the flow view-model `architecture.md` §4 step 3 puts
- * here, beside the lifetimes `session-policy.ts` decides. The STORE that produces a snapshot is
- * `packages/data`'s (step 4: a session store is data access); these are the shapes its readers
+ * The session as both platforms READ it — the flow view-model, kept
+ * here beside the lifetimes `session-policy.ts` decides. The STORE that produces a snapshot is
+ * `packages/data`'s (a session store is data access); these are the shapes its readers
  * branch on, so a screen never learns the session's vocabulary from the layer that fetches it.
  *
  * `HeldWorkSummary` travels with `PendingSwitch` because it is part of what the switch asks the
@@ -16,7 +16,7 @@ import type { OtpVerifyOutcome } from './login-state';
  */
 
 /**
- * What a device still holds for a user that has not reached the server (`F4-37`): captured
+ * What a device still holds for a user that has not reached the server: captured
  * work waiting to upload. The sign-in flow consults it before it lets a DIFFERENT user in, so
  * the person whose work would be lost is told first. V1 holds nothing on the device — no
  * capture feature has landed — so the default answers empty; the first task that holds a
@@ -41,21 +41,21 @@ export interface SessionUser {
   id: string;
   name: string;
   phoneE164: string;
-  /** The person's own interface language (`F3-02`) — what the i18n provider follows. */
+  /** The person's own interface language — what the i18n provider follows. */
   interfaceLanguage: UiLanguage;
-  /** The person's own measurement preference (`F3-23`), seeded from the market at signup. */
+  /** The person's own measurement preference, seeded from the market at signup. */
   unitPreference: MeasurementSystem;
   /**
-   * The studio's drawing helpers the person turned off (`T-M05-002`, part b). A helper name this
+   * The studio's drawing helpers the person turned off. A helper name this
    * build does not know is kept, and turns nothing off.
    */
   studioHelpersOff: readonly string[];
-  /** Null until a company exists — the signup that resumes at the company step (`M01-10`). */
+  /** Null until a company exists — the signup that resumes at the company step. */
   tenant: { id: string; roles: readonly RolePreset[] } | null;
 }
 
 /**
- * A different user verified on a device still holding another user's work (`F4-37`): the
+ * A different user verified on a device still holding another user's work: the
  * switch waits here until the person whose work is named confirms it, and no data of the new
  * user loads before then.
  */
@@ -67,13 +67,13 @@ export interface PendingSwitch {
 
 /**
  * Which door a code is verified on. The sign-in door signs the person straight in; the signup
- * door holds a number that already has a company back as a `KnownAccount` (`M01-08`), so the
+ * door holds a number that already has a company back as a `KnownAccount`, so the
  * person chooses before anything of that account loads.
  */
 export type SignInDoor = 'sign-in' | 'signup';
 
 /**
- * The signup door verified a number that already has a company (`M01-08`): the server session is
+ * The signup door verified a number that already has a company: the server session is
  * open, but the snapshot waits here — anonymous — until the person chooses to enter that account
  * or to leave it and start again with another number. Nothing of the account loads before then.
  */
@@ -82,7 +82,7 @@ export interface KnownAccount {
 }
 
 /**
- * Why the server stopped a session this device held (`M01-07`). The SERVER names it — only it
+ * Why the server stopped a session this device held. The SERVER names it — only it
  * knows a membership was deactivated — so a device never guesses: `access-removed` only when the
  * company removed this person (`S1.wrong.4`), `signed-out` for everything else (their own sign-out,
  * "sign out everywhere", another tab, an expiry).
@@ -106,11 +106,11 @@ export interface SessionSnapshot {
   known: KnownAccount | null;
   /**
    * The boot check found a live session on this device — the person is BACK, not newly signed
-   * in — which is what a resumed signup greets (`M01-10`). False once a code verifies here.
+   * in — which is what a resumed signup greets. False once a code verifies here.
    */
   restored: boolean;
   /**
-   * The home the person switched to for THIS session (`M13-09`), or null for the ladder's. Held in
+   * The home the person switched to for THIS session, or null for the ladder's. Held in
    * memory only and gone with the session, so the next sign-in lands on the ladder's home again.
    */
   chosenHome: RolePreset | null;
@@ -122,12 +122,12 @@ export interface SessionSnapshot {
   /** Set when the server removed this person's access: held while signed in, else at the door. */
   ended: EndedAccess | null;
   /**
-   * The boot check failed for anything but a lost session (`M01-07`: a session ends only by its
+   * The boot check failed for anything but a lost session (a session ends only by its
    * own rules): still `checking`, the cookie untouched, until a retry answers.
    */
   unreachable: boolean;
   /**
-   * The person's own preferences whose last save the server refused (`SCR-M01-11`, D219): each
+   * The person's own preferences whose last save the server refused: each
    * choice stands on screen and the control that made it says so, every refused control at once.
    * Memory only; a save of that preference that lands drops it, and a sign-in or sign-out clears
    * them all.
@@ -141,7 +141,7 @@ export type ProfilePreference = 'language' | 'units' | 'studio';
 /**
  * How a code check ended, with the tries left ON THIS CODE — counted on the device, because the
  * challenge is this device's and a resend mints a new one; the server's count is the one that
- * invalidates (`T-M01-025`), this one is the one that speaks ("3 tries left on this code").
+ * invalidates, this one is the one that speaks ("3 tries left on this code").
  */
 export interface OtpVerifyResult {
   readonly outcome: OtpVerifyOutcome;

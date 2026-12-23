@@ -41,7 +41,7 @@ import { steelPartAt } from './steel-pick';
 import { rowNameOf, scopesOn } from './steel-rows-of';
 
 /**
- * The picked leg's two sheets as the step shows them (`T-M05-005`): the sections the
+ * The picked leg's two sheets as the step shows them: the sections the
  * market carries for each of the eight shapes, and the row's height read with the Panels step's own
  * numbers, so the two steps say one height.
  */

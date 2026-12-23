@@ -4,7 +4,7 @@ import { type MinorUnits, minorUnits, sumMinorUnits } from '../money/minor-units
 import type { ProjectChainStage } from '../projects/stages';
 
 /**
- * A project's schedule (`M11-08`, `M11-09`, `M11-13`): each part's amount is its share of the
+ * A project's schedule: each part's amount is its share of the
  * payable, and the minor units rounding leaves over go to the LAST part — one arithmetic, so
  * the parts always add up to the payable exactly and every reader gets the same figures.
  */

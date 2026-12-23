@@ -10,7 +10,7 @@ import {
 } from './wiring-maker-pieces';
 
 /**
- * Which part of a roof each inverter takes (`T-M05-006`), in three simple ways: one area each; a part of
+ * Which part of a roof each inverter takes, in three simple ways: one area each; a part of
  * every way the panels look, each; or each on one way only. Every inverter takes its part by its kW, so
  * a 15 kW one gets one and a half times what a 10 kW one gets.
  */

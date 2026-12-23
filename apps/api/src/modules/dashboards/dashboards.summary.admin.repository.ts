@@ -6,7 +6,7 @@ import { ADMIN_DB } from '../../common/db/admin.token';
 import { SUMMARY_TIME } from './internal/clock';
 
 /**
- * The companies owed their monthly summary (`M13-21`), on the ADMIN pool: the one read that
+ * The companies owed their monthly summary, on the ADMIN pool: the one read that
  * crosses companies, naming each by id alone. Each summary is written in that company's own
  * transaction on the runtime pool (`dashboards.summary.repository.ts`).
  */

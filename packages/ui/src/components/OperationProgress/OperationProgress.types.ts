@@ -25,7 +25,7 @@ export type OperationState = 'running' | 'done' | 'failed' | 'cancelled';
 
 /**
  * block = the bar with its words · inline = one line · **ring** = a round progress ring with the
- * count's done figure inside and its total under it (`SCR-M01-17`'s run): needs `count`.
+ * count's done figure inside and its total under it: needs `count`.
  */
 export type OperationProgressSize = 'block' | 'inline' | 'ring';
 
@@ -70,20 +70,20 @@ export interface OperationProgressProps {
    * `aria-valuenow`. A bar with an invented number on it is a claim.
    */
   value?: number | null;
-  /** "142 of 400 rows" — `M02-21`'s row-by-row import. Printed in mono, under the rail. */
+  /** "142 of 400 rows" — the row-by-row import. Printed in mono, under the rail. */
   count?: OperationCount | null;
   /** What the count counts — *rows*. */
   unit?: TranslatedText;
-  /** The stage in words (`M05-45`, `MS2-38`). A percentage says how far; only words say what. */
+  /** The stage in words. A percentage says how far; only words say what. */
   stage?: ReactNode;
   stageIndex?: number;
   stageTotal?: number;
-  /** `MS2-38`'s three narrated steps, when the caller has all of them, with a state each. */
+  /** The three narrated steps, when the caller has all of them, with a state each. */
   stages?: OperationStage[];
   state?: OperationState;
   /** The finishing sentence: the report line, the failure, or what a cancel left behind. */
   message?: ReactNode;
-  /** `M02-21`'s promise, said where the person is — "You can leave this screen; it keeps running." */
+  /** The promise, said where the person is — "You can leave this screen; it keeps running." */
   leaveNote?: ReactNode;
   onCancel?: () => void;
   cancelEffect?: CancelEffect;

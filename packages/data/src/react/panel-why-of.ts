@@ -27,7 +27,7 @@ import type { PlaceAsked } from './use-empty-place';
 import { type LayoutRead, type LayoutWanted, layoutWanted } from './use-panel-layouts';
 
 /**
- * What the one button beside a reason does (`T-M05-004`, S6 to S8): worked out for real before it is
+ * What the one button beside a reason does: worked out for real before it is
  * said, so *Lift a row over it, +3* puts exactly three panels there. The rows that stand, stay.
  */
 

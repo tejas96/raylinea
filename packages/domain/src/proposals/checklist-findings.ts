@@ -5,12 +5,12 @@ import type { ProposalStep } from './steps';
 import type { SystemType } from './system-type';
 
 /**
- * What Generate's one checklist finds (`M06-23`): a block stops Generate, a warning never does, and
+ * What Generate's one checklist finds: a block stops Generate, a warning never does, and
  * a check whose input is unknown says it was skipped and why — it never passes silently. Every
  * finding names its step and the fields to highlight there, and a warning carries both figures.
  */
 
-/** A field Generate needs filled or in range (`M06-23`(e)), as a path the builder highlights. */
+/** A field Generate needs filled or in range, as a path the builder highlights. */
 export const REQUIRED_FIELDS = [
   'deal.segment',
   'deal.area',
@@ -32,7 +32,7 @@ export const REQUIRED_FIELDS = [
 ] as const;
 export type RequiredField = (typeof REQUIRED_FIELDS)[number];
 
-/** Why a check did not run (`M06-23`): the one input it could not read. */
+/** Why a check did not run: the one input it could not read. */
 export const SKIP_REASONS = [
   'market_declares_none',
   'panel_watt_peak_unknown',
@@ -126,6 +126,6 @@ export interface GenerateVerdict {
   readonly blocks: readonly GenerateBlock[];
   readonly warnings: readonly GenerateWarning[];
   readonly skipped: readonly SkippedCheck[];
-  /** No block stands: Generate may run. Warnings never change this (`M06-37`). */
+  /** No block stands: Generate may run. Warnings never change this. */
   readonly canGenerate: boolean;
 }

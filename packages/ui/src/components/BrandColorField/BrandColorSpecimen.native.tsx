@@ -4,8 +4,8 @@ import { colors } from '../../primitives/Color/colors';
 import type { BrandColorSpecimenProps } from './BrandColorField.types';
 
 /**
- * The document context, and the ONLY thing the tenant colour paints. F7-07 makes the operator
- * application identical for every tenant, so this control writes no token and restyles nothing
+ * The document context, and the ONLY thing the tenant colour paints. The operator application is
+ * identical for every tenant, so this control writes no token and restyles nothing
  * around it — the inline colours below are the tenant's data inside a specimen. No figure.
  */
 export function BrandColorSpecimen({

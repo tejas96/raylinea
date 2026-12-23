@@ -16,7 +16,7 @@ import { type OpenGoogle, type SignIn, useSignIn } from './use-sign-in';
 export type DoorPanel =
   | {
       readonly view: 'switch';
-      /** The person who verified, and the work this device holds for the one before (`F4-37`). */
+      /** The person who verified, and the work this device holds for the one before. */
       readonly pending: PendingSwitch;
       confirm(): void;
     }
@@ -35,7 +35,7 @@ export type DoorPanel =
   | { readonly view: 'phone' };
 
 /**
- * The front door (`SCR-M01-01`) as both screens draw it, assembled once (Law 11, `F7-30`): the
+ * The front door as both screens draw it, assembled once: the
  * sign-in flow and the one panel it shows.
  */
 export interface SignInScreen {

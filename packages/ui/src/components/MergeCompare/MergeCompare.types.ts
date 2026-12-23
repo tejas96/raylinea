@@ -25,7 +25,7 @@ export interface MergeCompareOption {
   readonly from: TranslatedText;
 }
 
-/** A field the two records disagree on: the person picks one value, never guessed (`M02-60`). */
+/** A field the two records disagree on: the person picks one value, never guessed. */
 export interface MergeCompareField {
   readonly key: MergeField;
   readonly label: TranslatedText;
@@ -55,7 +55,7 @@ export interface MergeCompareWords {
 }
 
 /**
- * Customer Merge's compare (`SCR-M02-06`, `M02-60`): the two records — the one that stays marked,
+ * Customer Merge's compare: the two records — the one that stays marked,
  * the other merging in — then every field the two disagree on with both values, one picked, and a
  * line naming the fields that agree. The records keep their order whichever stays. It stacks; on
  * the web, given the room of two records side by side, each record's values stand in its column.
@@ -81,7 +81,7 @@ export interface MergeMoveRow {
 }
 
 /**
- * What a merge moves and what it leaves (`M02-63`), read before it runs: each kind of record that
+ * What a merge moves and what it leaves, read before it runs: each kind of record that
  * moves with its count — "None" for nothing — what the other record becomes, that no money
  * changes, and, where the act sits beside it, that it cannot be undone.
  */
@@ -114,7 +114,7 @@ export interface MergeDoneWords {
 }
 
 /**
- * The calm end of a merge (`SCR-M02-06`): the one hero — a tick, "Merged.", what now points where
+ * The calm end of a merge: the one hero — a tick, "Merged.", what now points where
  * and who did it when, *Open customer*, where focus lands as it appears, and the way back — then
  * what moved, counted, on its card. No confetti. The two are siblings, so the page lays them out:
  * one column on the phone, side by side where the web has the room.
@@ -126,7 +126,7 @@ export interface MergeDoneProps {
 }
 
 /**
- * The merge's act (`M02-63`): it runs only on this explicit press, sleeps until every differing
+ * The merge's act: it runs only on this explicit press, sleeps until every differing
  * field is picked, waits inert while the merge is out, and says under itself why the last press did
  * not merge — or, at rest, what is still to pick.
  */

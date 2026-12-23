@@ -1,4 +1,4 @@
-/* The studio's entry pages (`SCR-M05-01`, `SCR-M05-02`): the page column and its head. */
+/* The studio's entry pages: the page column and its head. */
 .hg-studio-page {
   display: flex;
   flex-direction: column;

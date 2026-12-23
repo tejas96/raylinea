@@ -6,7 +6,7 @@ import type { TeamActAnswer } from './team-acts';
 import type { TeamRow } from './team-roster';
 
 /**
- * What Assign Roles decides (`SCR-M01-13`, `M01-20`), once for both platforms (Law 11): which
+ * What Assign Roles decides, once for both platforms (Law 11): which
  * rows open it, which presets a sheet cannot clear, and what a save changes. The server decides
  * every write; these only read.
  */
@@ -17,8 +17,8 @@ export function opensAssignRoles(row: TeamRow): boolean {
 }
 
 /**
- * Why a held preset's row is off: the company's last EPC Owner (F2-19), or the viewer's own
- * admin rights, which only another EPC Owner may take (F2-19).
+ * Why a held preset's row is off: the company's last EPC Owner, or the viewer's own
+ * admin rights, which only another EPC Owner may take.
  */
 export type PresetLock = 'sole-owner' | 'own-admin';
 
@@ -49,7 +49,7 @@ export interface RoleChange {
   readonly lost: readonly RolePreset[];
 }
 
-/** Each in F2's order. A save that removes nothing asks nothing (`SCR-M01-13` brief). */
+/** Each in F2's order. A save that removes nothing asks nothing. */
 export function roleChange(
   before: readonly RolePreset[],
   after: readonly RolePreset[],
@@ -61,7 +61,7 @@ export function roleChange(
 }
 
 /**
- * Why *Save roles* is off: the person is no longer active, nothing is ticked (F2-21), or nothing
+ * Why *Save roles* is off: the person is no longer active, nothing is ticked, or nothing
  * changed; null when it may run. `person` is their row as last read.
  */
 export type SaveRolesOff = 'gone' | 'empty' | 'unchanged';
@@ -79,7 +79,7 @@ export function saveRolesOff(
 }
 
 /**
- * Whether a save that got no answer landed after all (F8-36): the person, read again, is active and
+ * Whether a save that got no answer landed after all: the person, read again, is active and
  * holds exactly the ticks.
  */
 export function savedAsPicked(person: TeamRow, picked: readonly RolePreset[]): boolean {
@@ -89,7 +89,7 @@ export function savedAsPicked(person: TeamRow, picked: readonly RolePreset[]): b
 /**
  * What an answer to *Save roles* means: `done` it landed · `unknown` none came, read the person
  * again before saying anything · `gone` the person is no longer active (409), or not on the team
- * (404) · `last-owner` / `own-admin` F2-19 refused it · `forbidden` the reader no longer manages the
+ * (404) · `last-owner` / `own-admin` the rule refused it · `forbidden` the reader no longer manages the
  * team · `failed` nothing changed — a 5xx, a 401 after a refused refresh, any other answer.
  */
 export type AssignRolesOutcome =
@@ -115,7 +115,7 @@ export function assignRolesOutcome(answer: TeamActAnswer): AssignRolesOutcome {
 /**
  * Why the open sheet's last save did not land, as its banner says it: `failed` nothing changed ·
  * `gone`, `last-owner`, `own-admin` as `assignRolesOutcome` · `unconfirmed` no answer came and the
- * person could not be read again either, so whether it landed is unknown (F8-36).
+ * person could not be read again either, so whether it landed is unknown.
  */
 export type AssignRolesRefusal =
   | { readonly kind: 'failed' | 'gone' | 'last-owner' | 'own-admin' }

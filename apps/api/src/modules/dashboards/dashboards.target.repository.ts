@@ -7,8 +7,8 @@ import { TENANT_DB } from '../../common/db/tenant.token';
 import { memberAct, recordAuditEntry } from '../audit/audit.public';
 
 /**
- * The company's monthly target (`M13-17`): set, changed or cleared by the EPC Owner, each change
- * audited; the same target sent again writes and records nothing (`F4-07`).
+ * The company's monthly target: set, changed or cleared by the EPC Owner, each change
+ * audited; the same target sent again writes and records nothing.
  */
 @Injectable()
 export class DashboardsTargetRepository {

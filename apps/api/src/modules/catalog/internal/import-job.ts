@@ -1,7 +1,7 @@
 import { NotFoundException } from '@nestjs/common';
 import type { CatalogImportRepository, ImportJobRow } from '../catalog.import.repository';
 
-/** The price lists an import reads are stored against the company's catalog (`T-M01-030` part a). */
+/** The price lists an import reads are stored against the company's catalog. */
 export const PRICE_LIST = 'catalog';
 
 /** The job, or the 404 a person sees for one that is not their company's — never a 403. */

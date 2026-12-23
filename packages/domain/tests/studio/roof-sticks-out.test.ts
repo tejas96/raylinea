@@ -7,7 +7,7 @@ import { box, designOf, kindOf, p, roofOf, SHED, stairOn, TERRACE } from './roof
 import { run, saidOf } from './roof-step-support';
 
 /**
- * A roof past the edge of the roof it stands on (`T-M05-002`, part e): it is never refused and
+ * A roof past the edge of the roof it stands on: it is never refused and
  * nothing jumps back; what sticks out is marked to check, and a roof dragged clear is its own roof.
  */
 const STAIR = stairOn(box(0, 0, 3, 3));

@@ -25,7 +25,7 @@ import {
 } from './support';
 
 /**
- * What the server re-checks before it records a customer's answer (`T-F5-001`; `F5-47`, `M06-45`):
+ * What the server re-checks before it records a customer's answer:
  * the version the page showed is the one the link serves now, it has no answer yet, and an Accept
  * stands only on figures still current. A refusal records nothing.
  */
@@ -67,7 +67,7 @@ describe.skipIf(skip)(
       await world.close();
     });
 
-    it('a version takes one answer: a second is refused and records nothing (F5-47, M06-45)', async () => {
+    it('a version takes one answer: a second is refused and records nothing', async () => {
       const deal = await aSharedDeal();
       const on = await answerOn(world, deal.token);
       expect((await linkAct(world, deal.token, 'accept', on)).status).toBe(HttpStatus.OK);
@@ -88,7 +88,7 @@ describe.skipIf(skip)(
       expect(await statusOf(deal.proposalId)).toBe('accepted');
     });
 
-    it('an answer on a version the link no longer serves is refused (F5-47)', async () => {
+    it('an answer on a version the link no longer serves is refused', async () => {
       const deal = await aSharedDeal();
       const stale = await linkAct(world, deal.token, 'accept', anyVersion);
       expect(stale.status).toBe(HttpStatus.UNPROCESSABLE_ENTITY);
@@ -102,7 +102,7 @@ describe.skipIf(skip)(
       ).toEqual([]);
     });
 
-    it('an Accept from a page still showing an earlier proposal is refused once another proposal is shared, and records nothing (F5-47)', async () => {
+    it('an Accept from a page still showing an earlier proposal is refused once another proposal is shared, and records nothing', async () => {
       const deal = await aSharedDeal();
       const oldPage = await answerOn(world, deal.token);
       const other = await aShared(owner(), deal.leadId);
@@ -126,7 +126,7 @@ describe.skipIf(skip)(
       ).toEqual([]);
     });
 
-    it('an Accept on figures no longer current is refused and records nothing; a decline still stands (F5-47, F8-12)', async () => {
+    it('an Accept on figures no longer current is refused and records nothing; a decline still stands', async () => {
       const deal = await aSharedDeal();
       const on = await answerOn(world, deal.token);
       // The version was computed by an engine this build no longer runs: its figures are stale.
@@ -149,7 +149,7 @@ describe.skipIf(skip)(
       expect(declined.status).toBe(HttpStatus.OK);
     });
 
-    it('a newer shared version is served at the same address and takes its own answer (F5-40, M06-45)', async () => {
+    it('a newer shared version is served at the same address and takes its own answer', async () => {
       const deal = await aSharedDeal();
       const first = await answerOn(world, deal.token);
       expect((await linkAct(world, deal.token, 'accept', first)).status).toBe(HttpStatus.OK);

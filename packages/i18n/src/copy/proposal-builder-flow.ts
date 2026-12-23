@@ -37,7 +37,7 @@ const START = {
   close: /*i18n*/ { id: 'Close' },
 } as const;
 
-/** A company fact the document leaves out while the company has not added it (`M06-17`). */
+/** A company fact the document leaves out while the company has not added it. */
 export type { MissingCompanyFact };
 
 const MISSING: Record<MissingCompanyFact, { id: string }> = {
@@ -201,14 +201,14 @@ export interface ProposalCheckWordsFacts {
   readonly plan?: { counts?: { used: number; limit: number }; resetsOn?: string };
   /** Who can change the plan, for a viewer who cannot; absent for one who can. */
   readonly planOwner?: string;
-  /** The company facts the document leaves out; said under Quick mode's summary (`T-M06-002`). */
+  /** The company facts the document leaves out; said under Quick mode's summary. */
   readonly missing?: readonly MissingCompanyFact[];
   /** Who can add them, for a viewer who cannot; absent for one who can. */
   readonly factsOwner?: string;
 }
 
 /**
- * What Quick mode hides at Generate (`T-M06-002` ruling): the steps it used the company's
+ * What Quick mode hides at Generate: the steps it used the company's
  * defaults for, and each company fact the document will leave out with who can add it.
  */
 function quickLineOf(t: T, facts: ProposalCheckWordsFacts): TranslatedText {
@@ -260,7 +260,7 @@ export function proposalCheckWords(t: T, facts: ProposalCheckWordsFacts) {
     summaryLine: (size: string) => t(CHECK.summary, { size, amount: FIGURE_SLOT }),
     summaryFacts: (pages: number, language: string, version: number) =>
       t(CHECK.facts, { pages, language, version }),
-    /** From version 2 on: the note a version carries (`M06-42`). */
+    /** From version 2 on: the note a version carries. */
     changeNote: (version: number) => ({
       label: t(CHECK.noteLabel),
       hint: t(CHECK.noteHint, { version }),

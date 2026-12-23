@@ -8,7 +8,7 @@ import { expectTouchFloor } from '../support/touch-target';
 import { ReaderAsDrawn } from './ProposalAfterShipped.story';
 
 /**
- * The document read in the app (`SCR-M06-17`, `M06-50`): every page of the version, the pill that
+ * The document read in the app: every page of the version, the pill that
  * says which page is in view, and the acts — a dock on a phone, a row and the thumbnails at width.
  */
 const en = await createTranslator('en');

@@ -4,7 +4,7 @@ import { type RefObject, useEffect, useRef } from 'react';
 import type { OwnView } from './use-own-view';
 
 /**
- * The camera as the time strip opens and closes (`T-M05-002`): opening flies it to the sun's view
+ * The camera as the time strip opens and closes: opening flies it to the sun's view
  * (`open`); closing gives the person the view they had before — or, where they moved the sun's
  * view, that one — through `close`, which is handed `null` where no view was kept and the view is
  * posed afresh.

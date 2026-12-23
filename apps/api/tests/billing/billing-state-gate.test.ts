@@ -20,7 +20,7 @@ import { aPhone, openPools } from '../support/fixture';
 import { bootHttp, type Http, skipWithoutHarness } from '../support/http';
 
 /**
- * The billing-state gate on the wire (`M12-21`–`M12-23`, `BM-35`): a company's subscription is
+ * The billing-state gate on the wire: a company's subscription is
  * moved into each phase, and the two acts the matrix can pause today — a new upload and a team
  * invite — are refused with the typed denial exactly there, while reads, export and every other
  * mutation keep working.
@@ -72,7 +72,7 @@ describe.skipIf(skip)('the billing-state gate, over HTTP against a migrated data
   const blockedBy = (reply: { status: number; body: unknown }) => {
     expect(reply.status).toBe(HttpStatus.FORBIDDEN);
     const { error } = entitlementBlockedEnvelope.parse(reply.body);
-    // `F8-34`: the words name what still works and carry no internal identifier.
+    // The words name what still works and carry no internal identifier.
     expect(error.message).toBe(PAUSED_MESSAGE);
     return error.blocked;
   };

@@ -20,7 +20,7 @@ import { leastPhase, phasesOn } from './wiring-phases';
 import type { CatalogInverter } from './wiring-shapes';
 
 /**
- * Which batteries of the catalog a person may pick for an inverter (`T-M05-006`). One that works with
+ * Which batteries of the catalog a person may pick for an inverter. One that works with
  * neither this inverter nor a hybrid of the catalog is not among them: nobody could use it.
  */
 

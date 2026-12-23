@@ -24,7 +24,7 @@ import {
 } from './support';
 
 /**
- * Who reads money and who writes (§M01.4, ruling 1A, decision 12; AC-8), against REAL state:
+ * Who reads money and who writes (ruling 1A, decision 12), against REAL state:
  * Finance reads every price and changes nothing; adding an own SKU is also the add grant's, and
  * that grant alone changes nothing else; a preset without the manage grant sees no money key at
  * all; another tenant's SKU is 404 on every route — never 403.

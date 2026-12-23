@@ -15,7 +15,7 @@ export interface UnadoptedPage {
 }
 
 /**
- * The fresh pages a renewal paid that their rows never took (`M12-57`, D387): a charge an older
+ * The fresh pages a renewal paid that their rows never took: a charge an older
  * api recorded during the roll pays the invoice and the period but leaves the row on its ended
  * mandate. The renewal sweep adopts each before it raises anything, so no row is ever asked for a
  * second page beside the one it already pays on. Across companies, so on the admin pool.

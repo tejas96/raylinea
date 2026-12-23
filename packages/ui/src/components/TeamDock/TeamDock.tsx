@@ -15,7 +15,7 @@ import type { TeamDockLayout, TeamDockProps, TeamDockWords } from './TeamDock.ty
 type DockVars = CSSProperties & Record<`--${string}`, string>;
 
 /**
- * The team under the lead (`M02-28`): one face per person, ringed by their load against the
+ * The team under the lead: one face per person, ringed by their load against the
  * busiest, with their open and overdue counts; a tap gives the lead, no confirm. While the lead's
  * act is out every face waits.
  */

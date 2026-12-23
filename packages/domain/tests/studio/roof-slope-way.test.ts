@@ -10,7 +10,7 @@ import {
 import { box, designOf, FACTS, p, roofOf, TERRACE } from './roof-meet-support';
 
 /**
- * Which way a roof slopes (`T-M05-002`, part e): a person's tap first, then a taller wall it
+ * Which way a roof slopes: a person's tap first, then a taller wall it
  * stands against, else toward the equator. The low side is a side of the roof, never an angle.
  */
 const PUNE = 18.5;

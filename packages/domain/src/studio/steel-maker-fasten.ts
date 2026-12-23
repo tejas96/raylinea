@@ -15,7 +15,7 @@ import { cleatAngleOf, innerSleeveOf } from './steel-maker-joint-parts';
 import type { FrameRun } from './steel-maker-run';
 
 /**
- * How a frame's bars are fastened (`T-M05-005`): a join of two pieces of a bar, a cleat's bolts, and a
+ * How a frame's bars are fastened: a join of two pieces of a bar, a cleat's bolts, and a
  * bolt into a bar's top, each as long as what it goes through (`steel-bolt-fit.ts`).
  */
 

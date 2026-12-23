@@ -15,7 +15,7 @@ import {
 } from '../../src/studio/site-objects';
 
 /**
- * The speed budget (`T-M05-003`, PR 1): whatever a design holds, up to 500 things, the things cost
+ * The speed budget (PR 1): whatever a design holds, up to 500 things, the things cost
  * under 150 draw calls and 300,000 triangles; the 6 trees that matter most are drawn in full and the
  * rest cast their shade only.
  */

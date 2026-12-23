@@ -49,7 +49,7 @@ interface SweepClock {
 }
 
 /**
- * The CRM's one timer for one company (`M02-49`…`M02-54`) on the runtime pool, in
+ * The CRM's one timer for one company on the runtime pool, in
  * ONE transaction: the day's claim, then each lead whose time has come — flagged dormant after
  * thirty quiet days, woken or resurfaced at 09:00 with a follow-up task, and an EPC Owner told,
  * once, of each lead left unassigned past a day. No state deletes a lead; the system acts. Every
@@ -109,7 +109,7 @@ const sweptColumns = {
   ...leadLifecycleColumns,
 };
 
-/** Thirty days with no activity on an open stage (`M02-52`). */
+/** Thirty days with no activity on an open stage. */
 function quietWhere(clock: SweepClock) {
   const quietSince = new Date(clock.now - DORMANT_AFTER_DAYS * MS_PER_DAY);
   return and(
@@ -119,12 +119,12 @@ function quietWhere(clock: SweepClock) {
   );
 }
 
-/** Snoozed leads whose wake day is today or past — a missed sweep catches up (`M02-51`). */
+/** Snoozed leads whose wake day is today or past — a missed sweep catches up. */
 function wakingWhere(clock: SweepClock) {
   return and(eq(lead.lifecycleState, 'snoozed'), lte(lead.snoozeWakeOn, clock.today));
 }
 
-/** Losses postponed to today or before (`M02-54`). */
+/** Losses postponed to today or before. */
 function resurfacingWhere(clock: SweepClock) {
   return and(eq(lead.lifecycleState, 'lost'), lte(lead.resurfaceOn, clock.today));
 }
@@ -156,7 +156,7 @@ async function lockSweptLeads(tx: DbTransaction, clock: SweepClock): Promise<SQL
   return sql`${lead.id} = any(${`{${held.map((row) => row.id).join(',')}}`}::uuid[])`;
 }
 
-/** Thirty quiet days on an open stage (`M02-52`): flagged, never deleted. */
+/** Thirty quiet days on an open stage: flagged, never deleted. */
 async function flagQuietLeads(tx: DbTransaction, clock: SweepClock, held: SQL): Promise<void> {
   const quiet = await tx
     .select(sweptColumns)
@@ -168,7 +168,7 @@ async function flagQuietLeads(tx: DbTransaction, clock: SweepClock, held: SQL): 
   }
 }
 
-/** Snoozed leads due, woken at 09:00 with a follow-up task (`M02-51`). */
+/** Snoozed leads due, woken at 09:00 with a follow-up task. */
 async function wakeDueLeads(tx: DbTransaction, clock: SweepClock, held: SQL): Promise<void> {
   const due = await tx
     .select(sweptColumns)
@@ -181,7 +181,7 @@ async function wakeDueLeads(tx: DbTransaction, clock: SweepClock, held: SQL): Pr
   }
 }
 
-/** Losses due, back at their stage with a follow-up task (`M02-54`). */
+/** Losses due, back at their stage with a follow-up task. */
 async function resurfaceDueLosses(tx: DbTransaction, clock: SweepClock, held: SQL): Promise<void> {
   const due = await tx
     .select(sweptColumns)

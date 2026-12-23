@@ -19,7 +19,7 @@ import type { LeadReader } from './internal/reader';
 
 /*
  * The two customers a merge names, as domain's `merge-plan.ts` compares them, and what would move
- * from the loser to the survivor (`M02-63`). Each read takes the caller's transaction and names its
+ * from the loser to the survivor. Each read takes the caller's transaction and names its
  * tenant in every query.
  */
 
@@ -41,8 +41,8 @@ export type MergePairRead =
 
 /**
  * Both customers, or why they cannot merge: either missing from the company is not found; either
- * already a tombstone is `already_merged`; either outside the reader's lead scope is `out_of_scope`
- * (`M02-63`). With `lock`, both are held with their leads (`lockCustomers`) before they are read,
+ * already a tombstone is `already_merged`; either outside the reader's lead scope is `out_of_scope`.
+ * With `lock`, both are held with their leads (`lockCustomers`) before they are read,
  * so two merges of one customer queue rather than both pass.
  */
 export async function mergePairOf(
@@ -121,7 +121,7 @@ async function outOfScopeOf(
 
 /**
  * Who holds a customer the reader cannot see: the owner of the lead that stands for them, by name —
- * a record outside the scope shows its owner and never its contents (`M02-08`); `null` while that
+ * a record outside the scope shows its owner and never its contents; `null` while that
  * lead waits unassigned.
  */
 async function holderOf(
@@ -139,7 +139,7 @@ async function holderOf(
   return held?.name ?? null;
 }
 
-/** What re-points from the loser, counted (`M02-63`: the confirm step says what moves). */
+/** What re-points from the loser, counted (the confirm step says what moves). */
 export async function mergeMovesOf(
   tx: DbTransaction,
   tenantId: string,
@@ -160,7 +160,7 @@ export async function mergeMovesOf(
         .from(table)
         .where(and(eq(table.tenantId, tenantId), inArray(table.leadId, leadIds)))
     )[0]?.n ?? 0;
-  // The files the lead lists (`M02-32`) — never an upload that was not put on it.
+  // The files the lead lists — never an upload that was not put on it.
   const [files] = await tx
     .select({ n: count() })
     .from(leadFile)

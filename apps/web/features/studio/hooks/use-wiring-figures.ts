@@ -24,7 +24,7 @@ const figuresOf = (format: MarketFormat, units: MeasurementSystem): WiringFigure
   ohm: (value) => format.withUnit(value, 'Ω', ONE_DIGIT),
 });
 
-/** The figures the Wiring step's words place (`T-M05-006`), in the reader's own format and system. */
+/** The figures the Wiring step's words place, in the reader's own format and system. */
 export function useWiringFigures(units: MeasurementSystem): WiringFigures {
   const format = useFormat();
   return useMemo(() => figuresOf(format, units), [format, units]);

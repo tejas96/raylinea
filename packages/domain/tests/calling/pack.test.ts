@@ -21,7 +21,7 @@ describe('callingWindow — a window closes after it opens', () => {
   });
 });
 
-describe('the IN ruleset carries voice AND messaging in the one key (F1-15, F1-17)', () => {
+describe('the IN ruleset carries voice AND messaging in the one key', () => {
   it('is the pack’s callingRules key', () => {
     expect(IN_PACK.callingRules).toBe(IN_CALLING_RULES);
   });
@@ -49,7 +49,7 @@ describe('the IN ruleset carries voice AND messaging in the one key (F1-15, F1-1
   });
 });
 
-describe('the IN voice floor — TRAI/DND (F1-36, F1-39)', () => {
+describe('the IN voice floor — TRAI/DND', () => {
   it('dials promotional traffic only inside 09:00–21:00', () => {
     expect(IN_VOICE.declared && IN_VOICE.promotionalWindow.value).toEqual(
       callingWindow('09:00', '21:00'),
@@ -73,7 +73,7 @@ describe('the IN voice floor — TRAI/DND (F1-36, F1-39)', () => {
   });
 });
 
-describe('the IN compliance routes — 140-series CLI and DLT (F1-37, F1-38)', () => {
+describe('the IN compliance routes — 140-series CLI and DLT', () => {
   it('requires the 140-series for promotional outbound and nothing for the other classes', () => {
     expect(IN_VOICE.declared && IN_VOICE.callerLineSeries.value.requiredByClass).toEqual({
       transactional: null,
@@ -94,7 +94,7 @@ describe('the IN compliance routes — 140-series CLI and DLT (F1-37, F1-38)', (
   });
 });
 
-describe('the IN messaging time law — TCCCPR (F1-62)', () => {
+describe('the IN messaging time law — TCCCPR', () => {
   it('authors an EMPTY window, so no code waits on a value', () => {
     expect(IN_CALLING_RULES.messaging.statutoryWindow.value).toBe(NO_WINDOW);
   });

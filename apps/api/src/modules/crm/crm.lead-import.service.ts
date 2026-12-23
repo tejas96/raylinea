@@ -30,7 +30,7 @@ import { CrmLeadImportRowsRepository } from './crm.lead-import-rows.repository';
 import { LEAD_SPREADSHEET, leadImportWire, MAPPING_FIELD_OF } from './internal/lead-import-wire';
 
 /**
- * The lead import (`M02-18`…`M02-21`, `SCR-M02-05`): a stored spreadsheet becomes a job handed to
+ * The lead import: a stored spreadsheet becomes a job handed to
  * the `leadImport` workflow in the same transaction and read by its step in the background; the
  * person confirms the guessed columns, and nothing is imported before the preview is seen. Every
  * route is `crm.import_leads` (Owner, Sales Manager), held at the door.
@@ -66,7 +66,7 @@ export class CrmLeadImportService {
     return this.import(tenantId, started.jobId);
   }
 
-  /** The job as it stands — leave the screen and come back, and this is what it shows (`M02-21`). */
+  /** The job as it stands — leave the screen and come back, and this is what it shows. */
   async import(tenantId: string, id: string): Promise<LeadImport> {
     const job = await this.jobOf(tenantId, id);
     const file = await this.files.confirmed(tenantId, job.fileId, LEAD_SPREADSHEET);

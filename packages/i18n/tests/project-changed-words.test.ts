@@ -5,7 +5,7 @@ import { createTranslator } from '../src/runtime';
 const formats = { word: (_kind: string, key: string) => key, day: (date: string) => date };
 const PROJECT = '018f0000-0000-7000-8000-000000000002';
 
-describe('a project change is told as the fact it is (F5-68, M02-35)', () => {
+describe('a project change is told as the fact it is', () => {
   it.each<[string, string | undefined, string]>([
     ['install_date', undefined, 'Install date changed'],
     ['install_date', 'install_start', 'Install start time changed'],

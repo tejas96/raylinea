@@ -20,7 +20,7 @@ import { studioWiringStringsWords } from './studio-wiring-strings';
 type T = Translator['t'];
 
 /**
- * The Wiring step (`T-M05-006`): its bar at rest, and what it says while there is no wiring. Never strong,
+ * The Wiring step: its bar at rest, and what it says while there is no wiring. Never strong,
  * safe or enough: an engineer checks the numbers and signs.
  *
  * One word per thing, in every wiring line (`studio-wiring-*.ts`) and its Hindi and Marathi in the

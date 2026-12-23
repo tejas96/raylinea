@@ -5,7 +5,7 @@ import { useI18n } from '@raylinea/i18n/react';
 import { SetupLanguage } from '@raylinea/ui';
 
 /**
- * The first setup step on the web (`SCR-M01-03`, `F3-03`), drawn by the inside group's gate for an
+ * The first setup step on the web, drawn by the inside group's gate for an
  * owner whose company still owes it. A tap is the provider's `setLocale`, which redraws and saves
  * at once; the way on is `useSetupLanguage`'s, and every word is `setupLanguageWords`'. This
  * composes.

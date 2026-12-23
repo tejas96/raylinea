@@ -1,10 +1,10 @@
-/* The customer's page (`SCR-F5-01`…`04`) and the printer's page: what only these pages lay out — the
+/* The customer's page and the printer's page: what only these pages lay out — the
    one-hand column and its second column at the desktop's room, the hero on the cover picture, the
    cards, the note of an answer, the bar in thumb reach. The blocks, the sheets, the buttons and the
    picture are `packages/ui`'s. Tokens only; a length is a multiple of a spacing token. */
 
 .hg-cust {
-  /* The page's main act is the company's own colour (`F5-81`), derived to pass contrast. */
+  /* The page's main act is the company's own colour, derived to pass contrast. */
   --action-primary: var(--accent);
   --action-primary-hover: var(--accent-hover);
   --action-primary-pressed: var(--accent-hover);
@@ -77,7 +77,7 @@
   min-height: calc(var(--sp-20) * 5.25);
   border-radius: var(--r-xl);
   box-shadow: var(--e3);
-  /* The page's one entrance: the hero rises once over content already drawn (`F7-51`). */
+  /* The page's one entrance: the hero rises once over content already drawn. */
   animation: hg-rise var(--dur-emphasised) var(--ease-enter) backwards;
 }
 
@@ -224,4 +224,4 @@
   }
 }
 
-/* A person who asked for less motion gets the page as it stands (`F7-51`): nothing here moves. */
+/* A person who asked for less motion gets the page as it stands: nothing here moves. */

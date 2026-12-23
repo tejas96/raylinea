@@ -14,7 +14,7 @@ import { holdLock } from '../support/held-lock';
 import { bootHttp, type Http, skipWithoutHarness } from '../support/http';
 
 /**
- * A payment template added twice is ONE template (`F4-07`), on the wire against a migrated
+ * A payment template added twice is ONE template, on the wire against a migrated
  * database: the retry key, the lock that serialises two sends of it, the refusal of a key reused
  * for another request, and the archive repeated as a retry. The key's decisions are proven pure
  * in `apps/api/tests/common/creation-key.test.ts`; what only a real transaction shows is here.
@@ -35,7 +35,7 @@ const template = (name: string): TrancheTemplateWrite => ({
   ],
 });
 
-describe.skipIf(skip)('a retried payment-template create, over HTTP (F4-07)', () => {
+describe.skipIf(skip)('a retried payment-template create, over HTTP', () => {
   let pools: ReturnType<typeof openPools>;
   let http: Http;
   let here: SessionProjection;

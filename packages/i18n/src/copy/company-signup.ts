@@ -1,9 +1,8 @@
 /**
- * Every sentence company signup says (`SCR-M01-02`, all states), authored once for both
- * platforms (Law 11) and translated in three languages (`F3-07`). The number and code steps are
+ * Every sentence company signup says (all states), authored once for both
+ * platforms (Law 11) and translated in three languages. The number and code steps are
  * the front door's (`SIGN_IN`) with these words where the doors differ; the export's frames are
- * the source, and the places the words were corrected are recorded in `T-M01-036`. The join
- * steer and the request-sent state are `T-M01-035`'s (`M01-09`).
+ * the source.
  */
 import type { CreateTenant, TranslatedText } from '@raylinea/contracts';
 import type { MessageRef, Translator } from '../runtime';
@@ -92,8 +91,8 @@ export const COMPANY_SIGNUP = {
 export type CompanySignupCopyKey = keyof typeof COMPANY_SIGNUP;
 
 /**
- * The rules signup keeps off its frames, each in the `Explainer` beside the heading it explains
- * (`SCR-M01-02` word plan): what the number buys and that nothing else is asked, when the account
+ * The rules signup keeps off its frames, each in the `Explainer` beside the heading it explains:
+ * what the number buys and that nothing else is asked, when the account
  * and the company are made, and that one number is one account.
  */
 export interface SignupExplainers {
@@ -122,7 +121,7 @@ export function signupExplainers(translate: Translator['t']): SignupExplainers {
   };
 }
 
-/** The flow's name and its three steps, in order, for the step header (`SCR-M01-02` decisions 4 and 13). */
+/** The flow's name and its three steps, in order, for the step header. */
 export interface SignupStepsWords {
   readonly label: TranslatedText;
   readonly steps: readonly [TranslatedText, TranslatedText, TranslatedText];
@@ -144,7 +143,7 @@ export function signupStepsWords(translate: Translator['t']): SignupStepsWords {
 
 /**
  * Why each company detail is needed, said on the field when it is missing — never a scold
- * (`SCR-M01-02`, the fields-invalid state). A `Record` over the contract's three fields, so a
+ * (the fields-invalid state). A `Record` over the contract's three fields, so a
  * fourth field cannot arrive without its sentence.
  */
 export const COMPANY_FIELD_NEEDED: Record<keyof CreateTenant, MessageRef> = {

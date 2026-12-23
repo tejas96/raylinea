@@ -42,17 +42,17 @@ const tenantId = () =>
     .references(() => tenant.id);
 
 /**
- * Tenant settings (`T-M01-026`): every setting's one home, one row a consumer can index, no
+ * Tenant settings: every setting's one home, one row a consumer can index, no
  * settings JSONB. A tenant that never writes any of these still works — the effective read fills
- * the platform default in domain (`M01-28`) — so absence is a state, never an error. Every table
+ * the platform default in domain — so absence is a state, never an error. Every table
  * is tenant-scoped, all four always; a one-per-tenant setting carries a unique key on `tenant_id`
  * so a save is an upsert and two rows can never disagree.
  */
 
 /**
- * The company's identity facts beyond the signup ones (`M01-24`, `M01-31`): the address, its
+ * The company's identity facts beyond the signup ones: the address, its
  * postal code, the logo's pointer, the bank details and the bank details typed half way. Company
- * name, city and the two `M01-23` declarations stay on `tenant`. One row per tenant, empty from
+ * name, city and the two declarations stay on `tenant`. One row per tenant, empty from
  * creation.
  */
 export const businessProfile = pgTable(
@@ -64,7 +64,7 @@ export const businessProfile = pgTable(
     postalCode: text('postal_code'),
     /** The stored file that is the logo; the api takes only the company's own confirmed image. */
     logoFileId: uuid('logo_file_id').references(() => file.id),
-    /** `M06-17`'s four bank facts under market-neutral names; financial (sensitive-data register). */
+    /** The four bank facts under market-neutral names; financial (sensitive-data register). */
     bankDetails: jsonb('bank_details').$type<BankDetails>(),
     /** One to three bank facts typed and not yet bank details; financial (sensitive-data register). */
     bankDetailsTyped: jsonb('bank_details_typed').$type<BankDetailsTyped>(),
@@ -75,8 +75,8 @@ export const businessProfile = pgTable(
 );
 
 /**
- * One tax registration of a type the tenant's market declares (`M01-24`, `M01-25`). The type is
- * `text` validated against `pack.tax`, never a closed enum (`F1-13`); the value is a regulated
+ * One tax registration of a type the tenant's market declares. The type is
+ * `text` validated against `pack.tax`, never a closed enum; the value is a regulated
  * identifier (sensitive-data register). Empty until the first proposal forces the prompt.
  */
 export const taxRegistration = pgTable(
@@ -94,7 +94,7 @@ export const taxRegistration = pgTable(
 );
 
 /**
- * Where setup stands (`M01-10`, `M01-29`): the step to resume at, each step's answer, and each
+ * Where setup stands: the step to resume at, each step's answer, and each
  * prompt-point's one life. One row per tenant from creation; `resume_step` is null once the
  * corridor is closed. The vocabularies and the transitions are domain's.
  */
@@ -112,7 +112,7 @@ export const onboardingProgress = pgTable(
 );
 
 /**
- * Customer-document branding only (`M01-50`, `F7-07`): the brand colour and the letterhead's
+ * Customer-document branding only: the brand colour and the letterhead's
  * text. The compliant shades are derived on every read and never stored; the logo is the profile's
  * (`business_profile.logo_file_id`) and letterhead imagery arrives with its own slice. One row per
  * tenant, absent until first saved.
@@ -132,9 +132,9 @@ export const brandingSettings = pgTable(
 );
 
 /**
- * The document defaults (`M01-51`, `M01-53`): the cover's achievements block, the section set and
+ * The document defaults: the cover's achievements block, the section set and
  * the one default T&C body. Bank details are read from the profile. One row per
- * tenant, absent until first saved; sent documents never change when it does (`F8-15`).
+ * tenant, absent until first saved; sent documents never change when it does.
  */
 export const proposalTemplateSettings = pgTable(
   'proposal_template_settings',
@@ -143,9 +143,9 @@ export const proposalTemplateSettings = pgTable(
     tenantId: tenantId(),
     cover: jsonb('cover').$type<ProposalCover>(),
     sectionsIncluded: text('sections_included').array().$type<ProposalSection[]>().notNull(),
-    /** Null while the terms are the platform's, which read in each reader's words (`F3-10`). */
+    /** Null while the terms are the platform's, which read in each reader's words. */
     defaultTerms: jsonb('default_terms').$type<RichTextValue>(),
-    /** The picture a new proposal's cover starts with (`T-M01-030`); null is the platform's first. */
+    /** The picture a new proposal's cover starts with; null is the platform's first. */
     coverPicture: jsonb('cover_picture').$type<CoverPicture>(),
     updatedAt: instant('updated_at').notNull(),
     /** Who saved it last; null on a row written before the column. */
@@ -154,13 +154,13 @@ export const proposalTemplateSettings = pgTable(
   (table) => [uniqueIndex('proposal_template_settings_tenant_key').on(table.tenantId)],
 );
 
-/** The project-timeline template (`M01-52`): ordered phases, each a name and a description. One per tenant. */
+/** The project-timeline template: ordered phases, each a name and a description. One per tenant. */
 export const timelineTemplate = pgTable(
   'timeline_template',
   {
     id: id(),
     tenantId: tenantId(),
-    /** Null while the phases are the platform's, which read in each reader's words (`F3-10`). */
+    /** Null while the phases are the platform's, which read in each reader's words. */
     phases: jsonb('phases').$type<TimelinePhase[]>(),
     updatedAt: instant('updated_at').notNull(),
     /** Who saved it last; null on a row written before the column. */
@@ -170,9 +170,9 @@ export const timelineTemplate = pgTable(
 );
 
 /**
- * A named payment-term template (`M01-54`): two seeded at creation, exactly one default — a
+ * A named payment-term template: two seeded at creation, exactly one default — a
  * partial unique key holds that — archived never deleted, and generated documents carry their own
- * snapshot (`F8-15`). `changed_at` is null while the seeded split is untouched, which is what lets
+ * snapshot. `changed_at` is null while the seeded split is untouched, which is what lets
  * the effective read call it the platform's until the tenant makes it their own.
  */
 export const trancheTemplate = pgTable(
@@ -191,7 +191,7 @@ export const trancheTemplate = pgTable(
     ...creationKeyColumns(),
   },
   (table) => [
-    /** An add retried with its key finds the template it made (`F4-07`). */
+    /** An add retried with its key finds the template it made. */
     uniqueIndex('tranche_template_tenant_creation_key')
       .on(table.tenantId, table.creationKey)
       .where(sql`${table.creationKey} is not null`),
@@ -238,8 +238,8 @@ export const trancheTemplateLine = pgTable(
 );
 
 /**
- * A tenant-added holiday (`M01-59`): narrows the calling calendar on top of the pack's floor and
- * never widens past it (`F1-17`). A DAY, no zone — its readers compare on the tenant's clock.
+ * A tenant-added holiday: narrows the calling calendar on top of the pack's floor and
+ * never widens past it. A DAY, no zone — its readers compare on the tenant's clock.
  */
 export const tenantHoliday = pgTable(
   'tenant_holiday',

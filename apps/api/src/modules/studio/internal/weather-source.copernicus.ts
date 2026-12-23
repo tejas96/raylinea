@@ -105,7 +105,7 @@ async function heightsAt(points: readonly Coordinate[]): Promise<readonly (numbe
 
 /**
  * How high a place stands, a point each 100 m, and how high each weather station does whose air is
- * carried to it (`T-M05-006`): one map for both, so a shift of the whole map is in both and cancels out.
+ * carried to it: one map for both, so a shift of the whole map is in both and cancels out.
  */
 export class CopernicusHeights implements WeatherSource {
   readonly name = 'copernicus';

@@ -11,7 +11,7 @@ import {
   waitingHomeBlocks,
 } from '../../src/shell/home';
 
-describe('homesOf — each held preset once, in ladder order (M13-10)', () => {
+describe('homesOf — each held preset once, in ladder order', () => {
   it('gives every one of the twelve presets exactly one rung', () => {
     expect(homesOf(ROLE_PRESETS)).toHaveLength(ROLE_PRESETS.length);
   });
@@ -32,7 +32,7 @@ describe('homesOf — each held preset once, in ladder order (M13-10)', () => {
   });
 });
 
-describe('homeFor — the highest-ladder held preset is the front door (M13-10)', () => {
+describe('homeFor — the highest-ladder held preset is the front door', () => {
   it.each([
     {
       held: ['survey_engineer', 'sales_executive'],
@@ -57,21 +57,21 @@ describe('homeFor — the highest-ladder held preset is the front door (M13-10)'
     {
       held: ['design_engineer'],
       home: 'design_engineer',
-      by: 'one preset: the ladder is trivial (M13-09)',
+      by: 'one preset: the ladder is trivial',
     },
-    { held: [], home: null, by: 'nothing held: no home — the guard already refused them (F2-21)' },
+    { held: [], home: null, by: 'nothing held: no home — the guard already refused them' },
   ] as const)('$held → $home ($by)', ({ held, home }) => {
     expect(homeFor(held)).toBe(home);
   });
 
-  it('answers from the set alone — order typed and repeats change nothing (F2-15)', () => {
+  it('answers from the set alone — order typed and repeats change nothing', () => {
     const typed = ['survey_engineer', 'sales_executive', 'survey_engineer'] as const;
     expect(homeFor(typed)).toBe(homeFor([...typed].reverse()));
     expect(homeFor(typed)).toBe('sales_executive');
   });
 });
 
-describe('composedHome — one home, the other held presets composed inside it (M13-10)', () => {
+describe('composedHome — one home, the other held presets composed inside it', () => {
   it.each([
     {
       held: ['survey_engineer', 'sales_executive'],
@@ -125,7 +125,7 @@ describe('composedHome — one home, the other held presets composed inside it (
   });
 });
 
-describe('the installer’s job on the home (SCR-M08-05, M08-45)', () => {
+describe('the installer’s job on the home', () => {
   it.each([
     { who: 'an installer alone', held: ['installation_team_member'], chosen: null, shows: true },
     {
@@ -146,7 +146,7 @@ describe('the installer’s job on the home (SCR-M08-05, M08-45)', () => {
   });
 });
 
-describe('Money due on the home (SCR-M11-01, M11-54)', () => {
+describe('Money due on the home', () => {
   it.each([
     { who: 'Finance', held: ['finance'], shows: true },
     { who: 'the owner', held: ['epc_owner'], shows: true },
@@ -168,7 +168,7 @@ describe('Money due on the home (SCR-M11-01, M11-54)', () => {
   });
 });
 
-describe('the owner dashboard and My Day on the home (SCR-M13-01, SCR-M07-01)', () => {
+describe('the owner dashboard and My Day on the home', () => {
   it.each([
     { who: 'the owner', held: ['epc_owner'], dashboard: true, myDay: false },
     { who: 'a sales manager', held: ['sales_manager'], dashboard: true, myDay: false },

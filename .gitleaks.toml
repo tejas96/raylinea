@@ -9,7 +9,7 @@ title = "Raylinea"
 useDefault = true
 
 [allowlist]
-description = "A permission-matrix row key is a pointer into the PRD (`rowKey: 'F2.M02.add-edit-leads'`), not a key of any kind; the generic-api-key rule reads the word Key and a long token."
+description = "A permission-matrix row key names a permission row (`rowKey: 'F2.M02.add-edit-leads'`), not a key of any kind; the generic-api-key rule reads the word Key and a long token."
 regexTarget = "line"
 regexes = [
   '''rowKey: 'F2\.[A-Z][0-9]*\.[a-z0-9-]+',''',

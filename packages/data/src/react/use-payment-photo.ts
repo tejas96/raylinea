@@ -19,7 +19,7 @@ export interface PaymentPhotoStore {
   /** The payments whose photo is being stored: each row says its photo is on its way. */
   readonly attaching: readonly string[];
   /**
-   * Stores the photo against the payment (`M11-37`). `quiet`: a photo stored right after its
+   * Stores the photo against the payment. `quiet`: a photo stored right after its
    * payment says nothing more on success — the payment's own line already spoke.
    */
   attach(entryId: string, photo: PaymentPhoto, quiet: boolean): void;
@@ -29,7 +29,7 @@ export interface PaymentPhotoStore {
 
 /**
  * A payment's receipt photo, stored against the payment once the payment is saved, so a slow or
- * failed upload never holds the money back (`M11-37`). A photo that failed is held until it is
+ * failed upload never holds the money back. A photo that failed is held until it is
  * tried again or the screen closes; the payment itself already stands.
  */
 export function usePaymentPhoto(

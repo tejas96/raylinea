@@ -1,7 +1,7 @@
 /**
  * The image frame's own words (`packages/ui`'s `ImageWords`): the two kinds of missing — never
  * alike, since nobody taking a photo is not a fetch that failed — the missing face's name with
- * the photo's own, the reference chip and its line (`M05-29`), and the photo's age.
+ * the photo's own, the reference chip and its line, and the photo's age.
  */
 import type { Translator } from '../runtime';
 

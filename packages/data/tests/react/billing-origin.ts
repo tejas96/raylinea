@@ -34,7 +34,7 @@ import { BOOK, PAGE_URL, TENANT_READ, upgradeOf } from './plan-selection-fixture
 export { refusal } from './origin-wire';
 
 /**
- * Billing (`SCR-M12-02`) end to end through the real client (`packages/data/CLAUDE.md`, Done
+ * Billing end to end through the real client (`packages/data/CLAUDE.md`, Done
  * means): the hooks, the transport and the repository against an origin that answers the session,
  * the billing reads, the three acts and the owners in the contract's shapes. The tests that import
  * this share one origin, mounted in the real provider.

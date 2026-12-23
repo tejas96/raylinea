@@ -18,7 +18,7 @@ import {
 } from './steel-maker-input';
 
 /**
- * What rests on each foot when nothing blows (`T-M05-005`): the panels from their datasheet, every bar
+ * What rests on each foot when nothing blows: the panels from their datasheet, every bar
  * and small part, each by where it stands. A load is shared between the two lines on either side of
  * it along the row, and on each line between the two legs on either side of it up the table; a line
  * whose leg at one end a hand's beam carries sends that end's share to the legs at the beam's ends.

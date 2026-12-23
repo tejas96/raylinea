@@ -47,7 +47,7 @@ const INVERTERS: readonly ComponentKind[] = ['inverter', 'micro_inverter'];
 const BATTERIES: readonly ComponentKind[] = ['battery'];
 const OPTIMISERS: readonly ComponentKind[] = ['optimiser'];
 
-/** Every inverter of the catalog, the small ones with them (`T-M05-006`). */
+/** Every inverter of the catalog, the small ones with them. */
 export const useWiringInverters = (wanted: boolean): Read<readonly InverterOffered[]> =>
   useCatalogOf(wanted, INVERTERS, inverterOfferedOf);
 

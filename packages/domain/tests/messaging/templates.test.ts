@@ -2,13 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { composeMessage } from '../../src/messaging/templates';
 
 /**
- * `F6-26` — a template's placeholders are resolved from the flow's facts, and one with no value
- * is left out cleanly: the customer never reads a raw `<date>` (`M01-55`: "every variable
+ * A template's placeholders are resolved from the flow's facts, and one with no value
+ * is left out cleanly: the customer never reads a raw `<date>` ("every variable
  * resolved or safely omitted").
  */
 const SURVEY_DONE = 'Survey done. Your proposal will reach you by <date>.';
 
-describe('composeMessage — placeholders resolved or safely omitted (F6-26)', () => {
+describe('composeMessage — placeholders resolved or safely omitted', () => {
   it.each([
     [
       'every value given',

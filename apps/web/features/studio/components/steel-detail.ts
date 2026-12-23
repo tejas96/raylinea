@@ -9,7 +9,7 @@ import {
 } from 'three';
 
 /**
- * How much of each table of steel an eye can see (`T-M05-005`, `STEEL_DRAW`): the true shape, plain
+ * How much of each table of steel an eye can see (`STEEL_DRAW`): the true shape, plain
  * boxes, or nothing. Every table in sight is plain boxes first; the nearest then take their true
  * shape while the cap lasts. Where the plain boxes of all of them pass the cap, only the tables the view
  * holds count: each shows the bars its panels lie on first, and the near ones the rest. The cap counts everything drawn — true bars, their bolts and clamps, the

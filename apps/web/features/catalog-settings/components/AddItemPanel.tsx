@@ -7,7 +7,7 @@ import { useI18n } from '@raylinea/i18n/react';
 import { CatalogItemForm } from '@raylinea/ui';
 
 /**
- * The add sheet opened from Catalog settings on the web (`SCR-M01-16`): `useAddCatalogItem` holds
+ * The add sheet opened from Catalog settings on the web: `useAddCatalogItem` holds
  * the draft and the write, `catalogAddItemWords` words it, `CatalogItemForm` draws it as the 900px
  * panel. Mounted only while open, so each opening starts on a fresh form.
  */
@@ -20,9 +20,9 @@ export function AddItemPanel({
   onSpreadsheet,
 }: {
   priced: boolean;
-  /** The kind the form opens on; a picker opens it on the kind it is picking (`M01-39`). */
+  /** The kind the form opens on; a picker opens it on the kind it is picking. */
   kind?: ComponentKind;
-  /** Who opened it: Catalog settings, or a picker adding a missing item in its own flow (`M06-28`). */
+  /** Who opened it: Catalog settings, or a picker adding a missing item in its own flow. */
   caller?: AddItemCaller;
   onClose: () => void;
   onAdded: (item: CatalogItemWire) => void;

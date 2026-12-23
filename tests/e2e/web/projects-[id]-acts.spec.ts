@@ -19,7 +19,7 @@ import {
 import { packDay, packWord } from '../support/project-facts';
 
 /**
- * `/projects/<id>`'s acts that take a sheet of their own (`SCR-M08-02`): *Dispatched* names the day
+ * `/projects/<id>`'s acts that take a sheet of their own: *Dispatched* names the day
  * the material left and its crew — none while the team has no installer — and leads on to the
  * install steps; a wait on the customer is said, reminded in their words and closed; a cancel asks
  * its reason, *Something else* its note, and nothing is deleted; and a move another person made

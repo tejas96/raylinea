@@ -13,7 +13,7 @@ import { BrandingFullSize } from './components/BrandingFullSize';
 import { useBrandingActs } from './hooks/use-branding-acts';
 
 /**
- * Branding behind `More` on the phone (`SCR-M01-18`, the 375 frames): the settings page's bar holds
+ * Branding behind `More` on the phone (the 375 frames): the settings page's bar holds
  * the title and the way back, the shared page draws the stage and the editor, and while a change is
  * held the act bar stands in the pill's place (s18-m). What it draws is `useBrandingScreen`'s, the
  * web's too; the phone's own parts are the photo library, the keyboard and the way back.

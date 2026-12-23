@@ -58,9 +58,9 @@ import { rowWire } from './internal/wire';
 import { admitWrite } from './internal/write-checks';
 
 /**
- * The import's preview (`T-M01-030d`, `M01-41`): the matching pass that turns a mapped sheet into
+ * The import's preview: the matching pass that turns a mapped sheet into
  * judged rows, run as a workflow step, and the grid's page of them. Every read is the manage grant
- * held outright, as every import route is (`T-M01-030c` decision 9).
+ * held outright, as every import route is.
  */
 @Injectable()
 export class CatalogImportPreviewService {
@@ -139,11 +139,10 @@ export class CatalogImportPreviewService {
   }
 
   /**
-   * One fix to one row (`T-M01-030e`), under the job's lock: the row's next state, then every row
+   * One fix to one row, under the job's lock: the row's next state, then every row
    * naming its product before or after the fix judged again. A row's verdict depends only on rows
    * and items of its own product, so these are the verdicts a whole new pass would give. On a
-   * completed job only a row its run left open takes a fix, and a row it wrote keeps its verdict
-   * (`T-M01-030g` decisions 2, 3).
+   * completed job only a row its run left open takes a fix, and a row it wrote keeps its verdict.
    */
   async fix(
     tenantId: string,
@@ -203,7 +202,7 @@ export class CatalogImportPreviewService {
  * own identity, since the database only narrowed to rows containing the names. The rows a run
  * wrote lead, then the rest in sheet order: the pass matches a repeated product once, on its first
  * row, so an open row naming a product the run already priced asks which is meant, and one import
- * never prices one product twice across its runs (`T-M01-030g` decision 3).
+ * never prices one product twice across its runs.
  */
 function productGroup(
   candidates: readonly StoredRow[],

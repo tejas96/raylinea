@@ -4,7 +4,7 @@ import { nearestOn, withoutLeftCorners, withSharedCorners } from './roof-polygon
 import { type PlanPoint, ringArea } from './wavefront-lines';
 
 /**
- * Roofs as flat shapes (`T-M05-002`, part e): joined, cut out of each other and laid over each
+ * Roofs as flat shapes: joined, cut out of each other and laid over each
  * other. The shape maths is a proven library's, hidden here; this file adds what the studio
  * needs round it — roofs drawn by hand whose edges are meant to meet, and do within 0.3 m.
  */

@@ -1,5 +1,5 @@
 /* StatCard's four unresolved states (web). None of them prints a figure — a placeholder number
-   presented as a real one is the exact failure F8-01 exists to prevent. `loading` puts a skeleton in
+   presented as a real one is the exact failure the rule exists to prevent. `loading` puts a skeleton in
    the value's own footprint, so nothing reflows when the figure lands; the rest are `StateBody`. */
 
 import { StateBody } from '../StateBody';

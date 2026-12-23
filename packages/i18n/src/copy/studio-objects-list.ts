@@ -5,7 +5,7 @@ import type { Translator } from '../runtime';
 type T = Translator['t'];
 
 /**
- * The Objects list by kind (`T-M05-003`): a kind's row, a thing by its kind's number and where it
+ * The Objects list by kind: a kind's row, a thing by its kind's number and where it
  * stands, the search past 12 things, and a full design's count.
  */
 const LIST = {

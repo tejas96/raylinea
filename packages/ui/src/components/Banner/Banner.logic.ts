@@ -54,7 +54,7 @@ export function useDisclaimerWarning(kind: BannerKind): void {
   useEffect(() => {
     if (kind === 'disclaimer') {
       console.warn(
-        'Banner kind="disclaimer" is superseded by <Disclosure>. M06-04 / SCR-M06-17 require the line in the reading flow at the weight of the figures it qualifies, on the customer\'s own surface — a banner is operator chrome (MS9-11), it can be capped by BannerStack, and its strip is the wrong weight. This banner is never dismissible, but move it.',
+        'Banner kind="disclaimer" is superseded by <Disclosure>. The line belongs in the reading flow at the weight of the figures it qualifies, on the customer\'s own surface — a banner is operator chrome, it can be capped by BannerStack, and its strip is the wrong weight. This banner is never dismissible, but move it.',
       );
     }
   }, [kind]);

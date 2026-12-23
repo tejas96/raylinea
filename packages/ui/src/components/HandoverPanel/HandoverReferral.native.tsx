@@ -14,7 +14,7 @@ import { referralOf } from './HandoverPanel.logic';
 import type { HandoverReferralProps } from './HandoverPanel.types';
 
 /**
- * The referral ask on the phone (`M08-47`) — the hero once handed over: a name and a mobile, added
+ * The referral ask on the phone — the hero once handed over: a name and a mobile, added
  * as a lead marked as referred by this customer — no credit, no points — or *Not now*. Once added,
  * the form gives way to the name it was added under, where the screen reader lands.
  */

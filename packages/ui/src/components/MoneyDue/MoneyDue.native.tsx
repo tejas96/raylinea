@@ -21,7 +21,7 @@ import type { MoneyDueProps } from './MoneyDue.types';
 type DueProps = MoneyDueProps & { readonly due: Due };
 
 /**
- * Money due on the phone (`SCR-M11-01`): the hero with the total to collect, the late and due-today
+ * Money due on the phone: the hero with the total to collect, the late and due-today
  * tiles and what came in this month — or, under a dashboard that holds the cash, a plain head —
  * then the groups, a card per row, each its first few until
  * *Show all*. The screen's scroll view holds it.
@@ -233,7 +233,7 @@ const styles = StyleSheet.create({
 });
 
 /**
- * A tile is a status wash with its words (`F7-12`): late on the danger pair, due on the accent's,
+ * A tile is a status wash with its words: late on the danger pair, due on the accent's,
  * part received on the success pair.
  */
 const TILE = {

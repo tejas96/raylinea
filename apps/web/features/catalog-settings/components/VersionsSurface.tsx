@@ -12,7 +12,7 @@ import {
 } from '@raylinea/ui';
 
 /**
- * The price book's versions on the web (`SCR-M01-15` d-versions, d-version-open): the list by
+ * The price book's versions on the web: the list by
  * year, then one past version read-only — *Back to versions* before its title, *Read-only* on
  * the line under it, never greyed. Beside the Rates table at 1536, a sheet below.
  */

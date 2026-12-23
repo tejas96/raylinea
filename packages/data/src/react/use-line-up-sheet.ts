@@ -50,7 +50,7 @@ function cornerNear(document: StudioDocument, at: GroundPoint, reachM: number): 
 }
 
 /**
- * Line up the picture (`T-M05-002`, RFC "Line up the true-position picture in 2D"): the chip's
+ * Line up the picture (RFC "Line up the true-position picture in 2D"): the chip's
  * word, the foot's one note, and the sheet's moves over the one line-up the photo, the scan and the
  * heights share. A drag is shown live and saved once on release; each arrow is one Undo step, and
  * arrow keys pressed close together are one; Match a corner moves the photo so two taps meet.

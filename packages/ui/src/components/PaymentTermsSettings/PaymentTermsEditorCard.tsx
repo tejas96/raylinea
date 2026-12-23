@@ -8,7 +8,7 @@ import { TERMS_PREVIEW } from './PaymentTermsSettings.logic';
 import type { PaymentTermsEditorCardProps } from './PaymentTermsSettings.view';
 
 /**
- * The editor at width (`SCR-M01-20` m20-g, m20-n10, m20-n11): a 440 card beside the cards — the
+ * The editor at width: a 440 card beside the cards — the
  * overline while changed, the name, the body, a rule and the foot. While a line's stage is picked
  * (m20-h) the picker takes the card's body, with a way back to the editor.
  */

@@ -11,7 +11,7 @@ import type { ProposalStepWords } from './ProposalSteps.words.types';
 import { FieldSaveLine, StepFacts, StepTile, stepLayout } from './StepParts.native';
 
 /**
- * Step 10 (`M06-16`, `T-M06-012`): the customer comes from the lead, locked; the site's address is
+ * Step 10: the customer comes from the lead, locked; the site's address is
  * the one field, and it is saved on the lead. The number is the server's, never typed.
  */
 export function ClientStep({ view, shared }: { view: ClientStepView; shared: ProposalStepWords }) {

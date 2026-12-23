@@ -199,7 +199,7 @@ export const noKey = {};
 
 export const ids = (items: readonly Pick<CatalogItemWire, 'id'>[]) => items.map((item) => item.id);
 
-/** The two types a price list is stored as (`T-M01-030` part a). */
+/** The two types a price list is stored as. */
 export const priceListType = {
   csv: 'text/csv',
   xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',

@@ -5,7 +5,7 @@ import { type RoofFacts, roofHasWalls } from './roof-levels';
 import { type FlatShape, joinedAll, metWith, shapeOf, shapesArea, without } from './roof-polygons';
 
 /**
- * A roof's free ground (`T-M05-002`, part e): its area, which leaves out its holes and what
+ * A roof's free ground: its area, which leaves out its holes and what
  * stands on it; the area of every roof together, every spot once as seen from above; and a sloped
  * roof's surface along its slope.
  */

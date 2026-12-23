@@ -2,8 +2,8 @@ import type { ComponentLineWire, ResolvedCatalogItemWire, SavedPart } from '@ray
 import type { SavedPartKind } from '@raylinea/domain';
 
 /**
- * What step 8's picker offers (`M06-27`, `M06-28`): a resolved catalog brand, or one of the
- * company's saved parts, each as the line a proposal keeps of it (`M06-31`). Pure: no read, no state.
+ * What step 8's picker offers: a resolved catalog brand, or one of the
+ * company's saved parts, each as the line a proposal keeps of it. Pure: no read, no state.
  */
 
 export type Line = ComponentLineWire;
@@ -16,7 +16,7 @@ export interface PartLabels {
   readonly warrantyYears: (years: number) => string;
 }
 
-/** A catalog brand, or a saved part, as the line a proposal keeps of it (`M06-31`). */
+/** A catalog brand, or a saved part, as the line a proposal keeps of it. */
 export interface Offer {
   readonly key: string;
   readonly brand: string;
@@ -56,7 +56,7 @@ export function catalogOffer(item: ResolvedCatalogItemWire, labels: PartLabels):
       brand,
       line: said(`${spec.watt} Wp`),
       schemes,
-      /* `T-M06-005`: the count follows the size — enough panels to reach it. */
+      /* The count follows the size — enough panels to reach it. */
       asLine: (kw) => ({
         ...from,
         category: 'panel',
@@ -144,14 +144,14 @@ export const keyOfLine = (line: Line): string =>
       ? `saved:${line.savedPartId}`
       : `own:${line.category}:${line.brand}`;
 
-/** What `Add a new part` types (`M06-28`). */
+/** What `Add a new part` types. */
 export interface NewPart {
   readonly brand: string;
   readonly specification: string;
   readonly warranty: string;
 }
 
-/** A panel, inverter or battery typed on the proposal: its own line (`custom`, `T-M06-026`). */
+/** A panel, inverter or battery typed on the proposal: its own line (`custom`). */
 export function typedLine(category: 'panel' | 'inverter' | 'battery', part: NewPart): Line {
   const warranty = part.warranty.trim() === '' ? null : part.warranty.trim();
   const own = {

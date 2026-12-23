@@ -44,10 +44,10 @@ const refused = (refusal: 'not_shared' | 'already_revoked') =>
 const actorOf = (act: Act): LinkActor => ({ userId: act.actorUserId, at: new Date(act.now) });
 
 /**
- * The company's side of a deal's links (`F5-26`, `F5-30`, `T-M06-020`): the list, a named link for
+ * The company's side of a deal's links: the list, a named link for
  * another contact, a rename, a new address and the kill switch — each on a lead the member reaches,
- * each change audited and on the lead's timeline. A link never mints before the deal was shared
- * (`F5-20`), and a revoke is whole and at once (`F5-76`).
+ * each change audited and on the lead's timeline. A link never mints before the deal was shared,
+ * and a revoke is whole and at once.
  */
 @Injectable()
 export class CustomerLinkRepository {
@@ -102,7 +102,7 @@ export class CustomerLinkRepository {
     });
   }
 
-  /** What an earlier send with this retry key made, if one did; taken after the key's lock (`F4-07`). */
+  /** What an earlier send with this retry key made, if one did; taken after the key's lock. */
   private async replayed(
     tx: DbTransaction,
     tenantId: string,
@@ -122,7 +122,7 @@ export class CustomerLinkRepository {
 
   /**
    * The live link a contact of this deal already holds, `null` for none, or that the contact is not
-   * this customer's. A link for someone the record does not hold is always a new one (`F5-26`).
+   * this customer's. A link for someone the record does not hold is always a new one.
    */
   private async heldBy(
     tx: DbTransaction,
@@ -210,7 +210,7 @@ export class CustomerLinkRepository {
     });
   }
 
-  /** A new address; the earlier ones keep serving unless they are turned off in the same act (`F5-22`). */
+  /** A new address; the earlier ones keep serving unless they are turned off in the same act. */
   remint(
     reader: LeadReader,
     linkId: string,
@@ -230,7 +230,7 @@ export class CustomerLinkRepository {
     });
   }
 
-  /** The kill switch (`F5-76`): the link and every address of it, at once; every other link keeps working. */
+  /** The kill switch: the link and every address of it, at once; every other link keeps working. */
   revoke(reader: LeadReader, linkId: string, act: Act): Promise<LinkOutcome<CustomerLink>> {
     const { tenantId } = reader;
     return this.db.withTenantTransaction(tenantId, async (tx) => {

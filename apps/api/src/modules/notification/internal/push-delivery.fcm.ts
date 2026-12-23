@@ -4,7 +4,7 @@ import { JWT } from 'google-auth-library';
 import { PinoLogger } from 'nestjs-pino';
 
 /**
- * The v1 push adapter: FCM over its HTTP v1 endpoint (`F6-13`).
+ * The v1 push adapter: FCM over its HTTP v1 endpoint.
  *
  * Firebase's own SDK is NOT used. What this needs is an OAuth token minted from a service account
  * and one POST per token; `firebase-admin` brings Firestore, Storage and Auth clients along for
@@ -14,9 +14,9 @@ import { PinoLogger } from 'nestjs-pino';
  * FCM carries BOTH platforms — Apple's leg is Firebase's to make, which is why this file knows
  * nothing about APNs. The iOS half of the product is the handset's, not the server's.
  *
- * Nothing here retries. Push is best effort by contract (`F6-06`) and the record is the truth, so
+ * Nothing here retries. Push is best effort by contract and the record is the truth, so
  * a transport failure is reported and the caller moves on. A token FCM calls dead comes back in
- * `deadTokens` for deletion (`F6` §F6.2).
+ * `deadTokens` for deletion.
  */
 interface ServiceAccount {
   readonly project_id: string;
@@ -87,10 +87,10 @@ export class FcmPushDelivery implements PushDelivery {
 
   /**
    * The payload. `data` carries the deep link, because a notification is a pointer to a real
-   * record and never a dead announcement (`F6-02`) — the app reads these two keys and routes.
+   * record and never a dead announcement — the app reads these two keys and routes.
    *
    * `immediate` asks both platforms to wake the device; `standard` lets them batch. The class is
-   * the type's, registered and never improvised (`F6-13`).
+   * the type's, registered and never improvised.
    */
   private envelope(message: PushMessage, token: string) {
     const urgent = message.urgency === 'immediate';

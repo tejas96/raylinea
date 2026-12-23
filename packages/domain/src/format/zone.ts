@@ -1,9 +1,9 @@
 import type { CalendarDate } from './holidays';
 
 /**
- * What a wall clock reads at an instant, in a named zone — the ONE place that asks (`F3-19`,
- * `F3-22`). It lives in the format slice with the rest of the date and time implementation
- * because `Intl` is the implementation: a second one anywhere else is the drift `F3-19` forbids,
+ * What a wall clock reads at an instant, in a named zone — the ONE place that asks.
+ * It lives in the format slice with the rest of the date and time implementation
+ * because `Intl` is the implementation: a second one anywhere else is the drift the rule forbids,
  * and the format invariant refuses it.
  *
  * Pure: the instant arrives as epoch milliseconds and no `Date` is constructed
@@ -82,8 +82,8 @@ export function nextLocalTime(from: number, minutesPastMidnight: number, timeZon
 }
 
 /**
- * The instant that zone's clock reads `minutesPastMidnight` on `date` — a booked visit's moment
- * (`M02-46`). The offset is taken at the answer, as `nextLocalTime` takes it, so a time on a
+ * The instant that zone's clock reads `minutesPastMidnight` on `date` — a booked visit's moment.
+ * The offset is taken at the answer, as `nextLocalTime` takes it, so a time on a
  * daylight-saving morning lands on that morning's offset.
  */
 export function localInstant(

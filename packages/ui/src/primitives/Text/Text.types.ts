@@ -67,7 +67,7 @@ export interface TextProps {
   live?: boolean;
   /**
    * Keep the words on ONE line, cut with an ellipsis at the end — for a NAME a bar has one line
-   * for, like the company's in the phone's top bar (`SCR-SHELL-01`). Never translated copy: a
+   * for, like the company's in the phone's top bar. Never translated copy: a
    * translation that fits in English clips in Hindi and Marathi.
    * Web: `white-space: nowrap` with `text-overflow: ellipsis`. Native: `numberOfLines={1}`.
    */
@@ -83,7 +83,7 @@ export interface TextProps {
   /**
    * Keep the words at their drawn size whatever text size the person set — only for a control, or
    * a bar's or a sheet's title, that the platforms' own versions never grow, like a tab bar's
-   * label: grown, the footer's label pushed More off the screen (D83). Its name still reaches a
+   * label: grown, the footer's label pushed More off the screen. Its name still reaches a
    * screen reader whole.
    * Native: `allowFontScaling={false}`. The web has no text size of its own to ignore.
    */

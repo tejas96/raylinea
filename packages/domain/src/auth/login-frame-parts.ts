@@ -10,13 +10,13 @@ export type FrameTone = 'danger' | 'warning';
 
 /**
  * A door block's tint: the two refusal tones, and `info` for a fact that is neither a refusal nor
- * a risk — a steer's finding (`SCR-M01-02`), an access removed (`SCR-M01-01` decision 16).
+ * a risk — a steer's finding, an access removed.
  */
 export type BlockTone = FrameTone | 'info';
 
 /**
  * How a door block is spoken when it appears: `alert` for one that answers a press, said at once;
- * `status` for a fact the page opens on, read in its place (`SCR-M01-01` decision 16).
+ * `status` for a fact the page opens on, read in its place.
  */
 export type BlockAnnouncement = 'alert' | 'status';
 
@@ -52,14 +52,14 @@ export type PrimaryLabel =
 
 export type ResendLabel = 'send-new' | 'send-sms-again';
 
-/** The caption at the foot of the frame: only what the person acts on (`F7-46`). */
+/** The caption at the foot of the frame: only what the person acts on. */
 export type FootLine = 'auth-error' | 'tries-left';
 
-/** An Explainer beside a frame's title, for a rule the frame no longer spells out (`F7-46`). */
+/** An Explainer beside a frame's title, for a rule the frame no longer spells out. */
 export type FrameExplainer = 'code-limits';
 
 /**
- * The Google control a code frame carries (`M01-02`): the way in while SMS is locked, or another
+ * The Google control a code frame carries: the way in while SMS is locked, or another
  * Google login when this one cannot be linked. It always raises the `google` press.
  */
 export type GoogleLabel = 'continue' | 'use-another';

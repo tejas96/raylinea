@@ -5,7 +5,7 @@ import type { FinderInput } from '../../src/studio/objects-found-reads';
 import type { HeightGrid } from '../../src/studio/site-data';
 
 /**
- * The finder (`T-M05-003`, chunk 4) on a made-up height map: a house 10 m square and 6 m tall at the
+ * The finder (chunk 4) on a made-up height map: a house 10 m square and 6 m tall at the
  * pin with a tank on its roof, a 14 m tree east of it, a neighbour west of it, and a tree too far to shade.
  */
 const box = (west: number, south: number, east: number, north: number): GroundPoint[] => [

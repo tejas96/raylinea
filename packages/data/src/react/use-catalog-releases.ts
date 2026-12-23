@@ -10,7 +10,7 @@ import { readOf } from './read';
 import { usePaginatedList } from './use-paginated-list';
 import { useTenantId } from './use-tenant-id';
 
-/** The append-only list of releases, newest first (`M01-43`). */
+/** The append-only list of releases, newest first. */
 export function useCatalogReleases(enabled: boolean) {
   const repositories = useRepositories();
   const tenantId = useTenantId();
@@ -35,7 +35,7 @@ export function useCatalogRelease(id: string | null) {
 }
 
 /**
- * Browsing the releases (`SCR-M01-15`): whether the view is open, the releases newest first, and
+ * Browsing the releases: whether the view is open, the releases newest first, and
  * the one opened as its before-and-after — the newest until an earlier one is chosen. Closing
  * forgets which.
  */
@@ -66,7 +66,7 @@ export function useCatalogReleasesBrowse() {
 export type CatalogReleasesBrowse = ReturnType<typeof useCatalogReleasesBrowse>;
 
 /**
- * What a publish now would carry, read while the dialog is open (`SCR-M01-15` s-publish): its
+ * What a publish now would carry, read while the dialog is open: its
  * counts over the whole changed set, and its lines a page at a time. Read afresh on every open —
  * nothing held from a closed dialog is shown — and refreshed by every act under the catalog prefix.
  */

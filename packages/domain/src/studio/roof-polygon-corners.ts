@@ -1,7 +1,7 @@
 import type { GroundPoint } from './ground';
 
 /**
- * Rings made ready for the shape library, and read back from it (`T-M05-002`, part e). Where an
+ * Rings made ready for the shape library, and read back from it. Where an
  * edge runs a last digit off another edge, or off due north or east, the library throws or leaves
  * out a shape without a word; where the two say the same corners, it does neither.
  */

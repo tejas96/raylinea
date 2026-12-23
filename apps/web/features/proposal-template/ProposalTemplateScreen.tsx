@@ -46,12 +46,12 @@ import '../../lib/focus-screen.css';
 import './proposal-template.css';
 
 /**
- * Proposal defaults behind `More` on the web (`SCR-M01-19`, `M01-51`, `M01-52`, `T-M01-030`): what
+ * Proposal defaults behind `More` on the web: what
  * every new proposal starts with, set on the builder's own parts beside the real page. A focus
  * screen — it has the whole window, with its breadcrumb back to Settings. What it draws is
  * `useProposalTemplateScreen`'s, the phone's too; the page body is `ProposalTemplateSettings`. The
  * web's own parts are the phase editor's panel, the plan editor, the image chooser, the confirms
- * and the leave guard. Only a person whose presets open the row reaches it (`F7-48`).
+ * and the leave guard. Only a person whose presets open the row reaches it.
  */
 export function ProposalTemplateScreen() {
   const { t } = useI18n();

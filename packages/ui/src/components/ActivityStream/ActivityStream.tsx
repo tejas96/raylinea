@@ -20,7 +20,7 @@ interface WebActivityStreamProps extends ActivityStreamProps {
 }
 
 /**
- * The append-only activity stream (`M02-35` / `SCR-M02-04`). It renders NO filter UI: a kind filter
+ * The append-only activity stream. It renders NO filter UI: a kind filter
  * over 13 values is a set, and `FilterSet` / `FacetChips` already ship that — so the stream ships
  * the two pure helpers that build the body and the screen mounts the panel.
  */

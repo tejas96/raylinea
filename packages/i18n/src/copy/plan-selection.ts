@@ -4,10 +4,10 @@ import type { MessageRef, Translator } from '../runtime';
 import { TIER_LABEL } from './invoice-document';
 
 /**
- * The plans screen's words (`SCR-M12-03`). Plan names are `TIER_LABEL`'s (`BM-11`); the limits'
+ * The plans screen's words. Plan names are `TIER_LABEL`'s; the limits'
  * labels, the cycle and the sets are the pricing page's own (`PRICING`); the plan region's pairs
  * are Billing's (`BILLING_HOME`). A figure sits in a sentence as domain's `FIGURE_SLOT`, so the
- * reader's language places it and the screen draws it in mono (`F7-09`).
+ * reader's language places it and the screen draws it in mono.
  */
 
 type T = Translator['t'];
@@ -131,7 +131,7 @@ export const PLAN_SELECTION = {
   enterpriseFromMonth: /*i18n*/ { id: 'From {price} / mo' },
   enterpriseFromYear: /*i18n*/ { id: 'From {price} / yr' },
   changeThisPlan: /*i18n*/ { id: 'change this plan' },
-  /** Billing's scheduled change (`SCR-M12-02` frame 16). */
+  /** Billing's scheduled change. */
   movingTo: /*i18n*/ { id: 'Moving to {plan}' },
   movingToYearly: /*i18n*/ { id: 'Moving to yearly' },
   movingToMonthly: /*i18n*/ { id: 'Moving to monthly' },
@@ -139,21 +139,21 @@ export const PLAN_SELECTION = {
   on: /*i18n*/ { id: 'On' },
   keepInstead: /*i18n*/ { id: 'Keep {plan} instead' },
   nothingUntil: /*i18n*/ { id: 'Nothing changes until {date}.' },
-  /** The in-app notice the cycle's end sends when a scheduled change met changed usage (`M12-49`). */
+  /** The in-app notice the cycle's end sends when a scheduled change met changed usage. */
   noticeTitle: /*i18n*/ { id: 'Your plan moved to {plan}' },
   noticeBody: /*i18n*/ {
     id: 'Your usage changed after you confirmed. Billing shows what the new plan blocks. Reading and exporting stay open.',
   },
 } satisfies Record<string, MessageRef>;
 
-/** A plan's name: the same in every language (`BM-11`). */
+/** A plan's name: the same in every language. */
 export function tierName(tier: Tier): TranslatedText {
   return TIER_LABEL[tier] as TranslatedText;
 }
 
 /**
  * The in-app `system` notice the cycle's end sends when a scheduled change moved the plan after
- * the usage under its preview changed (`M12-49`: the tenant is told if the picture changed).
+ * the usage under its preview changed (the tenant is told if the picture changed).
  */
 export function planChangeNoticeWords(
   t: T,
@@ -165,7 +165,7 @@ export function planChangeNoticeWords(
   };
 }
 
-/** Billing's scheduled change (`SCR-M12-02` frame 16), as `BillingHome`'s needs builder takes it. */
+/** Billing's scheduled change, as `BillingHome`'s needs builder takes it. */
 export function scheduledChangeWords(t: T) {
   return {
     movingTo: (tier: Tier) => t(PLAN_SELECTION.movingTo, { plan: tierName(tier) }),

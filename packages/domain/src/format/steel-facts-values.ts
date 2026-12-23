@@ -5,7 +5,7 @@ import { STEEL_SECTIONS } from './steel-sections';
 import { WALKWAY_RULES } from './walkway-rules';
 
 /**
- * `T-M05-005` — the start values of the steel, each group with its source (`sources`, which the app
+ * The start values of the steel, each group with its source (`sources`, which the app
  * shows). A value marked *ours, confirm* is the product's own start: no public number was found, and
  * an installer and an engineer confirm it before the Structure step ships.
  */

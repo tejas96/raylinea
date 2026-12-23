@@ -14,11 +14,11 @@ import type { ProjectMoneyProps, ProjectMoneyWords } from './ProjectMoney.types'
 
 /*
  * What the payments screen shows, worked out from what the server sent — positions, words and
- * marks, never a figure (`F4-04`): every amount drawn is one the server wrote.
+ * marks, never a figure: every amount drawn is one the server wrote.
  */
 
 /**
- * How the payments screen prints an amount: exactly, never rounded (`M11-43`), and the whole screen
+ * How the payments screen prints an amount: exactly, never rounded, and the whole screen
  * one form — a paisa in any figure keeps the fraction in all, so the parts add up to the total on sight.
  */
 export function paymentsAmountOf(payments: ProjectPayments, format: MarketFormat) {
@@ -31,7 +31,7 @@ export function paymentsAmountOf(payments: ProjectPayments, format: MarketFormat
   return (amount: string) => format.moneyPlain(amount, column);
 }
 
-/** A part's state as a mark: its tone beside its word and glyph (`F7-12`). */
+/** A part's state as a mark: its tone beside its word and glyph. */
 export const PART_TONE: Readonly<Record<string, StatusTone>> = {
   upcoming: 'neutral',
   due: 'warning',
@@ -99,8 +99,8 @@ export function partLineOf(
 }
 
 /**
- * What else a part says under its line: money that came in above it, stated and never moved
- * (`M11-36`), and who last shared its request, so nobody asks the customer twice.
+ * What else a part says under its line: money that came in above it, stated and never moved,
+ * and who last shared its request, so nobody asks the customer twice.
  */
 export function partNotesOf(
   part: ProjectPart,
@@ -238,7 +238,7 @@ export function partRowsOf(
 
 /**
  * The hero's two acts for the part due now: Collect — the QR and the message, which writes no
- * money, so it works offline — and Record, which needs the server (`M11-06`).
+ * money, so it works offline — and Record, which needs the server.
  */
 export function heroActsOf(
   props: ProjectMoneyProps & { readonly payments: ProjectPayments },
@@ -262,7 +262,7 @@ export function heroActsOf(
 }
 
 /**
- * The Money card's three amounts, never rounded (`M11-43`): one card, one form — a paisa in any of
+ * The Money card's three amounts, never rounded: one card, one form — a paisa in any of
  * them keeps the fraction in all, and whole rupees leave it unsaid.
  */
 export function moneyCardAmountsOf(money: ProjectMoneyGlance, format: MarketFormat) {
@@ -279,7 +279,7 @@ export function moneyCardAmountsOf(money: ProjectMoneyGlance, format: MarketForm
   };
 }
 
-/** A plan's amounts: one plan, one form — a paisa in any keeps the fraction in all, never rounded (`M11-43`). */
+/** A plan's amounts: one plan, one form — a paisa in any keeps the fraction in all, never rounded. */
 export function amountsOf(plan: { readonly parts: readonly { readonly amount: string }[] }) {
   return plan.parts.map((part) => part.amount);
 }

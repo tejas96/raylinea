@@ -9,7 +9,7 @@ import {
 import type { ModelPoint } from './roof-scene';
 
 /**
- * What the road view draws of the design on a street photo (`T-M05-002`, part i; board frames 8
+ * What the road view draws of the design on a street photo (part i; board frames 8
  * and 18): each roof's top edge, on the sides that face the camera — an edge on the far side would
  * be drawn across the house's own wall — and the two grips of the one edge a person drags to line
  * the house up.

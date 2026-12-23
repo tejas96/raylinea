@@ -163,7 +163,7 @@ export function chargeServiceOf(
 
 /**
  * A voice allowance of `minutes` a month on the company's stored limits, as a support credit would
- * leave it (`M12-19`): Starter bundles none, and the reckoning reads the stored limits.
+ * leave it: Starter bundles none, and the reckoning reads the stored limits.
  */
 export async function aVoiceAllowance(pools: Pools, tenantId: string, minutes: number) {
   await pools.admin.db

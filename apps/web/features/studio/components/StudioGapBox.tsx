@@ -22,8 +22,7 @@ import { keyFieldOf } from '../hooks/key-field';
 import { digitOnSlider } from './slider-digit';
 
 /**
- * The studio's box that types how far something stands from a side (`T-M05-003`, frames 7 and 10;
- * `T-M05-004`, S25), opened by a tap on its length: its head with the value, the small switch to a box
+ * The studio's box that types how far something stands from a side (frames 7 and 10, S25), opened by a tap on its length: its head with the value, the small switch to a box
  * to type and ×, the slider first with − and +, then Set. Set or Enter moves it until its gap is that
  * length, one Undo step; × or Esc keeps the old gap.
  */

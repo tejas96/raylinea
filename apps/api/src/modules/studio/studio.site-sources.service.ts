@@ -64,7 +64,7 @@ export interface CallFacts {
 }
 
 /**
- * Each source of a site's data, read through the place's kept answers (`T-M05-002`, part g): a
+ * Each source of a site's data, read through the place's kept answers: a
  * kept answer under 30 days old is served and costs nothing — the one kept for this point or call,
  * else one kept nearby that Google would answer the same; otherwise the source is asked — a billed
  * one only within the person's cap — and its answer kept and listed. A source that does not answer

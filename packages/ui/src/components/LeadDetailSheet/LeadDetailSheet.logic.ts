@@ -170,7 +170,7 @@ function contactFormOf(
 }
 
 /**
- * The record a contact's number already belongs to, with its three facts (`M02-02`) — Merge, with
+ * The record a contact's number already belongs to, with its three facts — Merge, with
  * that record as the other, only when it is in scope and the reader may merge.
  */
 function phoneTakenOf(

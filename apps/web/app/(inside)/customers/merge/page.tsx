@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { CustomerMergeScreen } from '../../../../features/customer-merge';
 
 /**
- * Route entry for /customers/merge — Customer Merge (`SCR-M02-06`); routing only. Lead Detail opens
+ * Route entry for /customers/merge — Customer Merge; routing only. Lead Detail opens
  * it with `?survivorId=<this lead's customer>`; a kept-both link adds `&loserId=<the other>`.
  */
 export default async function CustomerMergePage({

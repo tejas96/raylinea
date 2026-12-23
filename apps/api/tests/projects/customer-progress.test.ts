@@ -24,8 +24,8 @@ import { paymentsOf, recordPayment } from './payments-support';
 import { acted, actOn, aWonProject, dayFromToday, detailOf } from './support';
 
 /**
- * A won deal as its customer reads it on their link, and the installation day they are told
- * (`T-F5-002`, `T-F5-003`, `T-M11-015`; `F5-57`…`F5-73`, `M08-15`, `M08-24`…`M08-29`, `M08-39`): the
+ * A won deal as its customer reads it on their link, and the installation day they are told:
+ * the
  * stages with the market's own labels, the wait as published — never its internal note — the four
  * installation facts, the payment plan with each receipt the moment it is recorded, and the
  * evening-before message a person sends.
@@ -86,7 +86,7 @@ describe.skipIf(skip)(
       await world.close();
     });
 
-    it('the same link shows progress after Won: the deal’s own stages, the system, the plan (F5-61, F5-62)', async () => {
+    it('the same link shows progress after Won: the deal’s own stages, the system, the plan', async () => {
       const deal = await aWonDeal();
       const { page, progress } = await progressOf(deal.token);
       expect(page.kind).toBe('progress');
@@ -118,7 +118,7 @@ describe.skipIf(skip)(
       );
       const [first] = progress.payments.parts;
       expect(progress.payments.due).toMatchObject({ label: first?.label, amount: first?.amount });
-      // A company that saved neither a UPI ID nor a bank offers no instrument, and none is made up (F5-58).
+      // A company that saved neither a UPI ID nor a bank offers no instrument, and none is made up.
       expect(progress.payments.due).toMatchObject({
         upiUri: null,
         payTo: { upiId: null, bank: null },
@@ -131,7 +131,7 @@ describe.skipIf(skip)(
       });
     });
 
-    it('a stage the deal does not walk is absent, never an empty row (F5-62)', async () => {
+    it('a stage the deal does not walk is absent, never an empty row', async () => {
       const won = await aWonProject(owner(), pmId(), 'commercial');
       const progress = await service().progressOf(tenantId(), won.leadId);
       expect(progress?.stages.map((row) => row.stage)).not.toContain('incentive_claimed');
@@ -139,7 +139,7 @@ describe.skipIf(skip)(
       expect(progress).toMatchObject({ capacityKw: null, systemType: null });
     });
 
-    it('a wait reads as published — party, reason, since, the pack’s typical length — never its note (M08-24…M08-29, F5-63, F5-64)', async () => {
+    it('a wait reads as published — party, reason, since, the pack’s typical length — never its note', async () => {
       const deal = await aWonDeal();
       await acted(pm(), deal.projectId, 'wait', {
         party: 'utility',
@@ -156,7 +156,7 @@ describe.skipIf(skip)(
       });
       expect(progress.stages[0]?.state).toBe('waiting');
       expect(JSON.stringify(page)).not.toContain('Acme');
-      // A wait the pack times nothing for states no length, never an invented one (F5-66).
+      // A wait the pack times nothing for states no length, never an invented one.
       await acted(pm(), deal.projectId, 'wait/end');
       await acted(pm(), deal.projectId, 'wait', {
         party: 'customer',
@@ -170,7 +170,7 @@ describe.skipIf(skip)(
       });
     });
 
-    it('a receipt states the amount received to the paisa, never rounded (M11-41, F1-07)', async () => {
+    it('a receipt states the amount received to the paisa, never rounded', async () => {
       const deal = await aWonDeal();
       const [first] = (await paymentsOf(owner(), deal.projectId)).parts;
       if (first === undefined) throw new Error('no schedule');
@@ -183,7 +183,7 @@ describe.skipIf(skip)(
       expect(part?.receipts[0]?.text).toContain('₹1,000.50');
     });
 
-    it('a recorded payment is on the page at once, as recorded by the company (M11-45, M11-55, F5-57, F5-59)', async () => {
+    it('a recorded payment is on the page at once, as recorded by the company', async () => {
       const deal = await aWonDeal();
       const before = await paymentsOf(owner(), deal.projectId);
       const [first] = before.parts;
@@ -208,15 +208,15 @@ describe.skipIf(skip)(
       expect(part?.receipts[0]?.number).toMatch(/^RCPT-\d{4,}$/);
       expect(part?.receipts[0]?.text).toContain(part?.receipts[0]?.number ?? 'RCPT');
       expect(part?.receipts[0]?.text).not.toMatch(/confirmed by (the|your) bank/i);
-      // The later parts are not due yet: nothing is asked, and nothing else on the page changed (F5-24).
+      // The later parts are not due yet: nothing is asked, and nothing else on the page changed.
       expect(progress.payments.due).toBeNull();
       expect(progress.stages[0]?.state).toBe('current');
-      // The first receipt is the advance-receipt row's proof: nobody uploads it (M08-46).
+      // The first receipt is the advance-receipt row's proof: nobody uploads it.
       const rows = (await detailOf(pm(), deal.projectId)).body.documents;
       expect(rows.find((row) => row.row === 'advance_receipt')?.state).toBe('done');
     });
 
-    it('the installation day’s four facts are the manager’s, and reach the customer’s page (F5-68)', async () => {
+    it('the installation day’s four facts are the manager’s, and reach the customer’s page', async () => {
       const deal = await aWonDeal();
       const installerId = here.people.installer.userId;
       // A month from its day, no message is due.
@@ -270,7 +270,7 @@ describe.skipIf(skip)(
       expect((await crewMessageOf(pm(), deal.projectId)).body.text).not.toContain(DISTURBANCE);
     });
 
-    it('a cancelled project says so honestly, shows what was paid and asks for nothing (F5 §F5.3)', async () => {
+    it('a cancelled project says so honestly, shows what was paid and asks for nothing', async () => {
       const deal = await aWonDeal();
       const before = await paymentsOf(owner(), deal.projectId);
       const [first] = before.parts;

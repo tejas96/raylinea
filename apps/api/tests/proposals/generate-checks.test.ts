@@ -17,7 +17,7 @@ import {
 } from './support';
 
 /**
- * The one Generate checklist on the wire (`T-M06-022`, `M06-20`, `M06-23`, `M06-36`, `M06-37`):
+ * The one Generate checklist on the wire:
  * the same verdict whichever way the person got there; each block and each warning named for its
  * step; a check that could not run said so, never passed in silence.
  */

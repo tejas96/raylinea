@@ -3,7 +3,7 @@ import { internationalDigitsOf, phoneE164Of } from '../format/phone';
 import { asciiDigits } from '../import/text';
 
 /**
- * What one search box query asks (`F6-20`): a phone number, whole or begun, and the words of a name
+ * What one search box query asks: a phone number, whole or begun, and the words of a name
  * or a city. Read once here so the server's match and the ranking agree on what was typed.
  */
 
@@ -31,7 +31,7 @@ export interface SearchQuery {
   readonly terms: readonly string[];
   readonly phone: PhoneQuery | null;
   /**
-   * The person typed one of the words people use for a proposal (`F6-22`), so every proposal the
+   * The person typed one of the words people use for a proposal, so every proposal the
    * reader reaches answers. The word is read as a query and shown nowhere: results say Proposal.
    */
   readonly asksForProposals: boolean;
@@ -40,19 +40,19 @@ export interface SearchQuery {
 }
 
 /**
- * `F6-22`, the naming law's one exception: the words a person types for a priced offer, read as a
+ * The naming law's one exception: the words a person types for a priced offer, read as a
  * query alias only. They live in this list and nowhere else in the product.
  */
 const PROPOSAL_ALIASES: readonly string[] = [
-  // biome-ignore lint/plugin/banned-word: F6-22 — a search-query alias, never an identifier or shown copy
+  // biome-ignore lint/plugin/banned-word: a search-query alias, never an identifier or shown copy
   'quote',
-  // biome-ignore lint/plugin/banned-word: F6-22 — a search-query alias, never an identifier or shown copy
+  // biome-ignore lint/plugin/banned-word: a search-query alias, never an identifier or shown copy
   'quotes',
-  // biome-ignore lint/plugin/banned-word: F6-22 — a search-query alias, never an identifier or shown copy
+  // biome-ignore lint/plugin/banned-word: a search-query alias, never an identifier or shown copy
   'quotation',
-  // biome-ignore lint/plugin/banned-word: F6-22 — a search-query alias, never an identifier or shown copy
+  // biome-ignore lint/plugin/banned-word: a search-query alias, never an identifier or shown copy
   'quotations',
-  // biome-ignore lint/plugin/banned-word: F6-22 — a search-query alias, never an identifier or shown copy
+  // biome-ignore lint/plugin/banned-word: a search-query alias, never an identifier or shown copy
   'कोटेशन',
 ];
 

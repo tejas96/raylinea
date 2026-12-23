@@ -50,7 +50,7 @@ export interface VersionFacts extends ProposalFacts {
 }
 
 /**
- * A proposal's reads on the runtime pool (`T-M06-032`): visible exactly where its lead is, so one
+ * A proposal's reads on the runtime pool: visible exactly where its lead is, so one
  * out of the reader's scope and another company's answer alike — `null`, a 404.
  */
 @Injectable()
@@ -95,7 +95,7 @@ export class ProposalsReadRepository {
     return this.db.withTenantTransaction(tenantId, (tx) => personNamed(tx, userId));
   }
 
-  /** One version with the one before it, for its document and what moved (`M06-42`). */
+  /** One version with the one before it, for its document and what moved. */
   async version(
     reader: LeadReader,
     proposalId: string,

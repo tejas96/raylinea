@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { type EnergySource, energySourceOf } from '../../src/format/energy-source';
 
 /**
- * `F8-08`–`F8-10` — an energy figure says which data it came from, and a figure computed from
+ * An energy figure says which data it came from, and a figure computed from
  * several never reads as the source of record while any of them came from the fallback.
  */
 
@@ -16,7 +16,7 @@ describe('energySourceOf', () => {
     { sources: [ESTIMATE, ERA5] },
     { sources: [ESTIMATE] },
     { sources: [ERA5, ESTIMATE, SARAH3] },
-  ])('a figure computed from the fallback carries the fallback (F8-10)', ({ sources }) => {
+  ])('a figure computed from the fallback carries the fallback', ({ sources }) => {
     expect(energySourceOf(sources)).toEqual({ kind: 'estimate' });
   });
 
@@ -32,7 +32,7 @@ describe('energySourceOf', () => {
       databases: ['SARAH3', 'ERA5'],
     },
   ])(
-    'a figure computed from two databases names each once, in ladder order (F8-08)',
+    'a figure computed from two databases names each once, in ladder order',
     ({ sources, databases }) => {
       expect(energySourceOf(sources)).toEqual({ kind: 'record', databases });
     },
@@ -42,7 +42,7 @@ describe('energySourceOf', () => {
     expect(energySourceOf([])).toBeNull();
   });
 
-  it('a source of record names at least one database (F8-08)', () => {
+  it('a source of record names at least one database', () => {
     // @ts-expect-error — a record naming no database would print `Real · PVGIS ()`.
     const namesNothing: EnergySource = { kind: 'record', databases: [] };
     expect(namesNothing.kind).toBe('record');

@@ -3,7 +3,7 @@ import { StatusChip } from '../StatusChip';
 import { designStatusGlyph } from './DesignStatus.logic';
 import type { DesignStatusProps } from './DesignStatus.types';
 
-/** A design's status as a status chip: mark, word and tint (`F7-12`). */
+/** A design's status as a status chip: mark, word and tint. */
 export function DesignStatus({ status, label, density }: DesignStatusProps) {
   const glyph = designStatusGlyph(status);
   return (

@@ -17,7 +17,7 @@ import { panelsIn, steelBarOf } from './steel-shown';
 import { type StepSteels, steelChosen } from './use-steel-made';
 
 /**
- * What stands in the Structure step now (`T-M05-005`): the card or the bar, the one line said while
+ * What stands in the Structure step now: the card or the bar, the one line said while
  * there is no steel to show. Pure: the hook gives it the state and the answers.
  */
 

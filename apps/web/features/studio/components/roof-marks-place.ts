@@ -15,7 +15,7 @@ import { keepCurveTagsIn } from './roof-curve-tags';
 import type { ScreenOf } from './StudioRoofs';
 
 /**
- * Moves the roof marks to where the model lands now (`T-M05-002`, part b). Each mark carries its
+ * Moves the roof marks to where the model lands now. Each mark carries its
  * own place on the ground in `data-` attributes; this reads them, asks the camera where they land,
  * and sets their transform — every drawn frame, never through a render.
  */

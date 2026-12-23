@@ -7,7 +7,7 @@ import type { WiringFigures } from './studio-wiring-figures';
 
 type T = Translator['t'];
 
-/** A string in hand (`T-M05-006`, `A3`): its panels, how many fit, and the one thing that is wrong. */
+/** A string in hand: its panels, how many fit, and the one thing that is wrong. */
 const STRING = {
   name: /*i18n*/ { id: 'String {nth}' },
   input: /*i18n*/ { id: 'Input {input}' },

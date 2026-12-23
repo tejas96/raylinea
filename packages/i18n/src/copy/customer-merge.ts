@@ -1,5 +1,5 @@
 /**
- * Customer Merge's words (`SCR-M02-06`, `M02-59`…`M02-63`): every message the screen says, the
+ * Customer Merge's words: every message the screen says, the
  * words its states share — finding the other record, the waits, the calm done — and why a pair
  * cannot merge. A pair's words, chosen by its facts, are `customer-merge-pair.ts`.
  */
@@ -101,14 +101,14 @@ export const CUSTOMER_MERGE = {
   goneLine: /*i18n*/ { id: 'It may have been removed, or the link is out of date.' },
 } as const;
 
-/** Each field the compare asks a pick for, by name (`M02-60`). */
+/** Each field the compare asks a pick for, by name. */
 export const MERGE_FIELD_WORD = {
   name: /*i18n*/ { id: 'Name' },
   city: /*i18n*/ { id: 'City' },
   primary_contact: /*i18n*/ { id: 'Primary contact' },
 } as const satisfies Record<MergeField, { id: string }>;
 
-/** Each kind of record a merge moves (`M02-63`). */
+/** Each kind of record a merge moves. */
 export const MERGE_MOVE_WORD = {
   contacts: /*i18n*/ { id: 'Contacts' },
   leads: /*i18n*/ { id: 'Leads' },
@@ -167,7 +167,7 @@ export function customerMergeWords(t: T) {
   };
 }
 
-/** Why the pair cannot merge here (`M02-63`), said with who holds a record — never its name. */
+/** Why the pair cannot merge here, said with who holds a record — never its name. */
 export function customerMergeUnavailableWords(t: T, unavailable: MergeUnavailable) {
   const w = CUSTOMER_MERGE;
   const badge = t(w.unavailable);

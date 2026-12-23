@@ -4,7 +4,7 @@ import { and, asc, desc, eq, isNotNull } from 'drizzle-orm';
 import { memberNameOf } from '../crm/crm.public';
 
 /*
- * The plans a newer version put in force replaced (`T-M06-025`, `M11-14`): a replaced part keeps
+ * The plans a newer version put in force replaced: a replaced part keeps
  * its row, so the earlier schedule stays readable. One put-in-force replaces its parts at one
  * moment, so a plan is the parts that left together, under the version they belonged to.
  */

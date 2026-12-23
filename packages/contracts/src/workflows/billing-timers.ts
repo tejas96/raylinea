@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { defineWorkflow, type WorkflowResult } from './registry';
 
 /**
- * The billing timers (`M12-04`, `M12-06`, `M12-52`): a Temporal Schedule runs this workflow every
+ * The billing timers: a Temporal Schedule runs this workflow every
  * minute, and its one step moves each subscription the clock has made due — a trial past its end
  * to `expired`, a `past_due` company at day seven to `halted` — and starts the trial of a new
  * company an older api signed up without one.

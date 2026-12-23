@@ -1,5 +1,5 @@
 /**
- * The owner dashboard's rules (`M13`): read-only figures, honest at small numbers. The median is the
+ * The owner dashboard's rules: read-only figures, honest at small numbers. The median is the
  * database's (`percentile_disc`), so no money figure is worked out here.
  */
 

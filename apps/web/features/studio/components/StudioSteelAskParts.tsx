@@ -13,7 +13,7 @@ import { Chip, NumberField, ShellGlyph, Switch, useFormat } from '@raylinea/ui';
 import { useState } from 'react';
 import { StudioSteelAskNumber } from './StudioSteelAskNumber';
 
-/** The parts of a question's sheet (`T-M05-005`): each question's own numbers and choices. */
+/** The parts of a question's sheet: each question's own numbers and choices. */
 
 export type Words = StudioCanvasWords;
 export interface AskFacts {

@@ -19,7 +19,7 @@ import {
 } from '../support/fixture';
 
 /**
- * A person's photo in one company (`T-M01-009` AC-3, AC-4; `T-M01-011c` AC-13), through the service
+ * A person's photo in one company, through the service
  * over the real repositories and a migrated database: only a confirmed file of this company, stored
  * against the caller's own account, is pointed at, each company keeps its own, and the read answers
  * the one of the company asked.

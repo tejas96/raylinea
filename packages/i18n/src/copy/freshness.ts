@@ -8,7 +8,7 @@ import {
 import type { MessageRef, Translator } from '../runtime';
 
 /**
- * What a figure that is not current says beside its tier (`F8-18`). `current` has no word: the
+ * What a figure that is not current says beside its tier. `current` has no word: the
  * comparison said current, and the type refuses it before it reaches here.
  */
 export const FRESHNESS_WORD: Record<FreshnessWarning['kind'], MessageRef> = {

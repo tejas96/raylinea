@@ -4,7 +4,7 @@ import { cellLeadOf } from './DataTableCell.logic';
 import type { DataTableColumn } from './DataTableColumn.types';
 
 /**
- * **The record's kind tile before the value, and its quiet line under it** (`D268`). Both belong
+ * **The record's kind tile before the value, and its quiet line under it**. Both belong
  * to the cell, so they reach every form the cell is drawn in — the row's primary cell and the
  * card's title alike. A cell asking for neither is its value alone: no box is drawn around
  * content that is absent.

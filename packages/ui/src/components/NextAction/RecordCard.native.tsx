@@ -60,7 +60,7 @@ function nameBlock(name: string, badge: ReactNode, line: ReactNode): ReactNode {
  * feedback.
  *
  * `inline` indents every slot beside the face; `stacked` makes the face and the name a head row
- * and gives every slot the full width under it, spaced by the card's gap (`SCR-M01-12`).
+ * and gives every slot the full width under it, spaced by the card's gap.
  */
 export function RecordCard({
   name,
@@ -169,7 +169,7 @@ export function RecordCard({
     );
   }
   return (
-    /* AN ACT IN FLIGHT IS SAID, NOT ONLY DRAWN (F7-12). The web half puts `aria-busy` on the card;
+    /* AN ACT IN FLIGHT IS SAID, NOT ONLY DRAWN. The web half puts `aria-busy` on the card;
        here the card IS the target, so `busy` rides the primitive's `accessibilityState` and is
        announced beside the record's name. A card with no `onClick` has no element of its own to
        carry it — a `View` with neither `accessible` nor a role is not an accessibility element, so
@@ -231,7 +231,7 @@ function StackedWithAct({
 }
 
 const styles = StyleSheet.create({
-  /* The tile's look is `tileSurface` (`F7-49`), spread first in the frame. Inline, the body's
+  /* The tile's look is `tileSurface`, spread first in the frame. Inline, the body's
      basis is 0, so only the full-width `actions` foot ever wraps to a row of its own. */
   card: {
     position: 'relative',

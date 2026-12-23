@@ -49,7 +49,7 @@ export interface SessionSignals {
 
 /**
  * The language the mount shows right now. The api words a code message in it and stores a new
- * account in it (`F3-03`), so the door a person read is the language their account starts in.
+ * account in it, so the door a person read is the language their account starts in.
  */
 export type ReaderLanguage = () => UiLanguage;
 
@@ -65,7 +65,7 @@ type TransportConfig =
       mode: 'mobile';
       storage: TokenStorage;
       language: ReaderLanguage;
-      /** The store version this build shipped as; the api refuses one below its minimum (`F4-36`). */
+      /** The store version this build shipped as; the api refuses one below its minimum. */
       appVersion: string;
       baseUrl: string;
       session: SessionSignals;
@@ -187,7 +187,7 @@ async function sendRequest(
   });
   if (config.mode === 'mobile') {
     /* The server has answered, and may have committed: a jar that cannot be written is not "no
-       connection", and saying so would name a false reason (`F8-36`). */
+       connection", and saying so would name a false reason. */
     await absorbRotation(result.headers, config.storage).catch(() => {
       throw new InvalidResponseError();
     });
@@ -223,7 +223,7 @@ function lossOf(refused: Awaited<ReturnType<ApiFetcher>>): SessionLoss {
 }
 
 /**
- * The ten-minute API token is renewed from the session cookie (`M01-07`): a 401 on any route
+ * The ten-minute API token is renewed from the session cookie: a 401 on any route
  * but the refresh itself is answered by ONE refresh and ONE retry — the boot check
  * (`GET /auth/session`) included, which is how a restarted phone whose token has lapsed comes
  * back signed in. That is why the boot check may NOT simply skip the retry. A server render

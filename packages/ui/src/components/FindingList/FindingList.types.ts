@@ -3,14 +3,14 @@ import type { ReactNode } from 'react';
 import type { ThemeColor } from '../../primitives/Color/colors';
 import type { PendingActionSpec } from '../PendingAction/PendingAction.types';
 
-/** Three statuses, `M05-58`'s vocabulary: ready · needs attention · blocking. */
+/** The three statuses: ready · needs attention · blocking. */
 export type FindingStatus = 'ready' | 'attention' | 'blocking';
 
 export interface Finding {
   id?: string | number;
   /** The check, named — "Three panels are not on a string". */
   title: ReactNode;
-  /** **Its meaning in plain language** (`M05-58`). A check name is not a sentence. */
+  /** **Its meaning in plain language**. A check name is not a sentence. */
   meaning?: ReactNode;
   status?: FindingStatus;
   /** Overrides the status word on the row. The tone and rank stay the status's. */
@@ -19,10 +19,10 @@ export interface Finding {
   family?: ReactNode;
   /** The step that can fix it, for the composed jump label: "Fix in step 4". */
   step?: TranslatedText;
-  /** The jump. Lands on the exact step with the failing fields in `error` (`M06-23`). */
+  /** The jump. Lands on the exact step with the failing fields in `error`. */
   onJump?: () => void;
   jumpLabel?: TranslatedText;
-  /** The second, inline one-tap fix — `MS6-27`'s "Auto-string now". Omit where there is none. */
+  /** The second, inline one-tap fix — "Auto-string now". Omit where there is none. */
   fix?: { label: ReactNode; onFix?: () => void };
   /** A tick that is a server write — the inline fix in flight, rendered by `PendingAction`. */
   pending?: PendingActionSpec | ReactNode;
@@ -79,9 +79,9 @@ export interface FindingListWords {
 }
 
 /**
- * **The gate that lists every failure, counted, each with the act that fixes it.** `M06-23` (P0) /
- * `SCR-M06-02`'s `generate-failure-list`, `MS6-27` / `SCR-MS-08`'s tap-to-locate issue cards,
- * `M05-58`'s status + plain meaning + jump, `MS11-07`'s ordered items with a worst-of verdict.
+ * **The gate that lists every failure, counted, each with the act that fixes it.**
+ * It draws Generate's failure list, the tap-to-locate issue cards, the status + plain meaning +
+ * jump rows, and the ordered items with a worst-of verdict.
  *
  * **Not `BannerStack`, and the reason is structural.** That component exists to *rank and suppress*
  * — `mode="single"` is "the broadest true fact speaks", `max` caps the rest — so it cannot be the
@@ -105,7 +105,7 @@ export interface FindingListProps {
   title?: ReactNode;
   /**
    * `severity` (default) — blocking first, open items then ready ones. `given` — the caller's order
-   * kept **across the whole set**: `MS11-07`'s four *ordered* items render 1,2,3,4 with the ready
+   * kept **across the whole set**: the four *ordered* items render 1,2,3,4 with the ready
    * ones **in place**, because `given` renders one list rather than an open list and a ready list.
    */
   order?: 'severity' | 'given';

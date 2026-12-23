@@ -1,8 +1,8 @@
 import { LeadDetailScreen } from '../../../../features/lead-detail';
 
 /**
- * Route entry for /leads/<id> — routing only; the shell is this group's layout (`SCR-M02-04`).
- * `?won=1` opens it on its *Mark won* sheet: a proposal's *Confirm won* leads here (`M07-62`).
+ * Route entry for /leads/<id> — routing only; the shell is this group's layout.
+ * `?won=1` opens it on its *Mark won* sheet: a proposal's *Confirm won* leads here.
  */
 export default async function LeadDetailPage({
   params,

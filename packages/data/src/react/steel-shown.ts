@@ -19,7 +19,7 @@ import type { SteelBarView, SteelShown } from './steel-screen-view';
 import type { SteelGot } from './use-steel-reads';
 
 /**
- * The Structure step's numbers as its screens say them (`T-M05-005`): from the maker's answer for a
+ * The Structure step's numbers as its screens say them: from the maker's answer for a
  * steel, its legs, kilos and bars to buy, and its notes in their order.
  */
 

@@ -6,7 +6,7 @@ import type { CreationKey } from '../../common/creation-key';
 import { lifecycleColumnsOf, lifecycleOf } from './internal/lead-lifecycle';
 
 /*
- * The timeline's writers (`M02-35`, T-M02-012): every module that records something on a lead or a
+ * The timeline's writers: every module that records something on a lead or a
  * customer calls these ON ITS OWN TRANSACTION, so an entry commits with the change it records.
  */
 
@@ -46,7 +46,7 @@ export type StoredActivityBody<Kind extends KnownKind> = Kind extends keyof Name
 
 /**
  * Who did it: a person names their account; the system names no one; the customer, acting on their
- * link, names no account either — the entry's body names the link and its contact (`F5-31`).
+ * link, names no account either — the entry's body names the link and its contact.
  */
 export type ActivityActorRef =
   | { readonly kind: Extract<ActivityActor, 'person'>; readonly userId: string }
@@ -61,9 +61,9 @@ export type ActivityEntry = {
     readonly kind: Kind;
     readonly body: StoredActivityBody<Kind>;
     readonly actor: ActivityActorRef;
-    /** When the device captured it — shown, never what orders the stream (`F4-19`). */
+    /** When the device captured it — shown, never what orders the stream. */
     readonly capturedAt: Date;
-    /** The create's retry key, kept on the entry so a retried send finds it (`F4-07`). */
+    /** The create's retry key, kept on the entry so a retried send finds it. */
     readonly retryKey?: CreationKey | null;
   };
 }[KnownKind];
@@ -98,7 +98,7 @@ const SYSTEM: ActivityActorRef = { kind: 'system' };
 /**
  * Appends one entry in server order (`sequence`, numbered by the database) and, when the entry is
  * work on a lead, moves the lead's `last_activity_at` in the same transaction — and a dormant lead
- * returns to its stage (`M02-52`, domain's `activityRecorded`).
+ * returns to its stage (domain's `activityRecorded`).
  */
 export async function recordActivity(
   tx: DbTransaction,
@@ -127,7 +127,7 @@ export async function recordActivity(
 }
 
 /**
- * The entry an earlier send with this retry key wrote, if one did (`F4-07`). Taken after the key's
+ * The entry an earlier send with this retry key wrote, if one did. Taken after the key's
  * lock (`lockCreationKey`), so a second send of the key waits for the first to commit and finds it.
  */
 export async function activityMadeWith(
@@ -151,7 +151,7 @@ export async function activityMadeWith(
 
 /**
  * The lead was worked on just now: its quiet clock restarts and a dormant lead wakes. Exported for
- * work that writes no entry of its own — a proposal draft's commit (`M02-49`, `T-M06-032`).
+ * work that writes no entry of its own — a proposal draft's commit.
  */
 export async function leadWorkedOn(
   tx: DbTransaction,

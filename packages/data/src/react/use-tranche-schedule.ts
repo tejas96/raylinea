@@ -19,7 +19,7 @@ export interface PricedLines<Source extends string> {
 
 /**
  * The api's schedule for the lines asked. Keyed by the shares, so an older answer is never drawn
- * over a newer one. An amount never stands beside lines it was not priced for (`F4-04`): a failed
+ * over a newer one. An amount never stands beside lines it was not priced for: a failed
  * read shows the last lines priced in the same editor, with their own amounts, until the next
  * whole edit asks again under a new key. `editor` is the open editor's identity — another
  * template's schedule is never kept.

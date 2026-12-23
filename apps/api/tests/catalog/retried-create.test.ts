@@ -20,7 +20,7 @@ import {
 } from './support';
 
 /**
- * A catalog write sent twice is ONE write (`F4-07`, b8), on the wire against a migrated database:
+ * A catalog write sent twice is ONE write, on the wire against a migrated database:
  * an own SKU, a rate entry and an override's rate each sent twice with one key leave one row;
  * two sends AT ONCE wait on each other; a key reused for another body — or another item — is
  * refused with nothing written. The key's decisions are proven pure in
@@ -34,7 +34,7 @@ const skip = skipWithoutHarness(
 
 const ITEMS = '/catalog/items';
 
-describe.skipIf(skip)('a retried catalog write, over HTTP (F4-07)', () => {
+describe.skipIf(skip)('a retried catalog write, over HTTP', () => {
   let pools: ReturnType<typeof openPools>;
   let http: Http;
   let here: SessionProjection;

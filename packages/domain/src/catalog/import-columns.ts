@@ -3,8 +3,8 @@ import type { ImportCells } from '../import/mapping';
 import type { SpecPath } from './spec-shapes';
 
 /**
- * The columns an import can fill (`M01-41`), and the guess that places a sheet's headers on them in
- * any launch language (§M01.4 localisation notes). The header words are matching data no surface
+ * The columns an import can fill, and the guess that places a sheet's headers on them in
+ * any launch language. The header words are matching data no surface
  * renders, so they live here and never in `packages/i18n`; the file's own header text is data and
  * is handed back untouched.
  */

@@ -7,11 +7,11 @@ import { basisPoints } from '../../src/money/basis-points';
 import { minorUnits } from '../../src/money/minor-units';
 
 /**
- * `F8-23` — a projection travels with the assumptions it rests on and never claims to be money
+ * A projection travels with the assumptions it rests on and never claims to be money
  * owed. The label that calls it a projection is the surface's; what this layer holds is that the
  * figure cannot be built without saying whether it is one, nor without its horizon.
  */
-describe('a projection and its assumptions (F8-23)', () => {
+describe('a projection and its assumptions', () => {
   const LIFETIME = { horizonYears: 25, escalationRate: basisPoints(600) };
   const CLAIMED_OWED = {
     tier: 'derived',
@@ -35,7 +35,7 @@ describe('a projection and its assumptions (F8-23)', () => {
     { standing: undefined, energySource: null, freshness: UNCHECKED, reads: 'provisional' },
     { standing: 'reported', energySource: null, freshness: UNCHECKED, reads: 'reported' },
   ] as const)(
-    'a projection keeps the standing it claims, and reads provisional when it cannot be final (F8-23)',
+    'a projection keeps the standing it claims, and reads provisional when it cannot be final',
     ({ standing, energySource, freshness, reads }) => {
       const savings = qualifyMoney(IN_FORMATS, 1_250_000, {
         tier: 'derived',
@@ -51,7 +51,7 @@ describe('a projection and its assumptions (F8-23)', () => {
   );
 
   /* Held by the type alone — vitest does not typecheck, so this is red only under `tsc`. */
-  it('a projection cannot claim confirmed (F8-23)', () => {
+  it('a projection cannot claim confirmed', () => {
     // @ts-expect-error — a projection is never money owed, so it cannot be `confirmed`.
     const claimed = qualifyMoney(IN_FORMATS, 1_250_000, CLAIMED_OWED);
     expect(claimed.projection).not.toBeNull();

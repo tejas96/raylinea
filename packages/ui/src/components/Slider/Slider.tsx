@@ -50,7 +50,7 @@ function StepButton({ disabled, glyph, label, onPress }: StepButtonProps) {
 }
 
 /**
- * Slider with stepper buttons. The step-wide law (MS3-27): a drag reports live via `onInput`,
+ * Slider with stepper buttons. The step-wide law: a drag reports live via `onInput`,
  * commits exactly once via `onCommit` and ends via `onEnd` (`useSlide`), so one drag is one undo
  * entry. A slide that moved nothing commits nothing: a slider the keyboard only passes through (or a
  * part that opens on it) never saves its value snapped to the step. A component with a single

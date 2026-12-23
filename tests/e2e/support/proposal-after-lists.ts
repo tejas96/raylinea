@@ -82,7 +82,7 @@ export const LIST: ProposalList = {
   canStart: true,
 };
 
-/** A design with no proposal yet, made by Rahul (`T-M05-001b`). */
+/** A design with no proposal yet, made by Rahul. */
 export const DESIGN_ROW: ProposalEntryDesign = {
   kind: 'design',
   id: ID('d1'),

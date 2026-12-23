@@ -51,7 +51,7 @@ export const iso = (moment: number) => new Date(moment).toISOString();
 export const decimal = (amount: MinorUnits) =>
   minorUnitsToDecimal(amount, IN_PACK.formats.minorUnitDigits);
 
-/** Today's IN list price for a tier on a cycle, sold while the platform is not registered (`F1-29`). */
+/** Today's IN list price for a tier on a cycle, sold while the platform is not registered. */
 export function todaysSale(tier: Tier, cycle: BillingCycle) {
   const list = listedPrice(IN_PACK.priceBook, tier, cycle);
   if (list === null) throw new Error(`the IN book sells no ${tier} ${cycle}`);
@@ -70,7 +70,7 @@ export interface HomeCompany {
 }
 
 /**
- * The billing home's suites (`SCR-M12-02`): the api as it boots with today's IN prices synced, and
+ * The billing home's suites: the api as it boots with today's IN prices synced, and
  * companies whose rows a case puts in any state by hand, as the timers and charges would leave them.
  * Every company is its own and removed at `close`; numbers sit in market `ZZ`, which no series uses.
  */

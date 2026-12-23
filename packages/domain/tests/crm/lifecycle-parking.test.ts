@@ -8,7 +8,7 @@ import {
 } from '../../src/crm/lifecycle-parking';
 import { CONTEXT, leadAt, nextOf, refusalOf } from './lead-fixture';
 
-describe('snooze — a mandatory wake date after today (M02-51)', () => {
+describe('snooze — a mandatory wake date after today', () => {
   it.each([
     ['2026-11-10', null],
     ['2027-01-01', null],
@@ -47,7 +47,7 @@ describe('snooze — a mandatory wake date after today (M02-51)', () => {
   });
 });
 
-describe('wake — the 09:00 sweep returns a snoozed lead with a follow-up task (M02-51)', () => {
+describe('wake — the 09:00 sweep returns a snoozed lead with a follow-up task', () => {
   it.each([
     ['2026-11-10', null],
     ['2026-11-09', null],
@@ -86,7 +86,7 @@ describe('wakeNow — a person takes the lead back early, with no task', () => {
   });
 });
 
-describe('wokenByCustomer — a customer’s act wakes a snoozed lead as activity (M02-51, T-F5-008)', () => {
+describe('wokenByCustomer — a customer’s act wakes a snoozed lead as activity', () => {
   it('wakes before the date, cause automation, nothing raised', () => {
     expect(wokenByCustomer(leadAt({ state: 'snoozed', wakeOn: '2026-12-01' }))).toMatchObject({
       next: { state: null, wakeOn: null },
@@ -100,7 +100,7 @@ describe('wokenByCustomer — a customer’s act wakes a snoozed lead as activit
   });
 });
 
-describe('flagDormant — the sweep, on an active lead at an open stage (M02-52)', () => {
+describe('flagDormant — the sweep, on an active lead at an open stage', () => {
   it.each([
     ['new', null, null],
     ['negotiating', null, null],

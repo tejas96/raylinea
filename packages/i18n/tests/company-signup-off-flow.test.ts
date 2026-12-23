@@ -3,8 +3,8 @@ import { knownNumberWords, requestSentWords } from '../src/copy/company-signup-o
 import { createTranslator } from '../src/runtime';
 
 /**
- * The words of company signup's two frames off the flow (`SCR-M01-02`): the number that already
- * has an account (`M01-08`) and the request sent (`M01-09`). Both platforms draw what these return
+ * The words of company signup's two frames off the flow: the number that already
+ * has an account and the request sent. Both platforms draw what these return
  * and write none themselves.
  */
 describe('knownNumberWords', () => {

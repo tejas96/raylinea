@@ -37,8 +37,8 @@ export interface CatalogItemsHeard {
 }
 
 /**
- * The Items panel (`SCR-M01-15`, `SCR-M01-16`, `SCR-M01-17`) as both screens draw it, assembled
- * once (Law 11, `F7-30`): the list as the person narrowed and ordered it, its pager, every row act
+ * The Items panel as both screens draw it, assembled
+ * once: the list as the person narrowed and ordered it, its pager, every row act
  * and overlay, and the add and import panels. The item just added stands first, tinted, until the
  * view or the page changes.
  */

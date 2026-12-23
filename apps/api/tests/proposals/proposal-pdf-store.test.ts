@@ -21,7 +21,7 @@ import {
  * A version's PDF goes to the store by a signed address, never through a workflow payload
  * (`infra/temporal/README.md` §4 Payload rule): the page step signs the address, the renderer PUTs
  * the bytes, and the keep step records them only once it has read back what was printed. A PDF
- * that could not be made tells the proposal's owner (`F5-39`).
+ * that could not be made tells the proposal's owner.
  */
 
 const here = aStaffedCompany('Proposal PDF Store EPC', {

@@ -3,7 +3,7 @@ import { invoiceDocumentWorkflow, type RenderedDocument } from './invoice-docume
 import { defineWorkflow, type WorkflowResult } from './registry';
 
 /**
- * A credit note's PDF (`M12-47`), made as an invoice's is (`invoice-document.ts`): started from the
+ * A credit note's PDF, made as an invoice's is (`invoice-document.ts`): started from the
  * outbox event the refund commits with, on the invoice PDF's queue, rendered by the one renderer.
  * Its id is the CREDIT NOTE's, so a note gets one run however often its event is dispatched.
  */

@@ -14,7 +14,7 @@ import {
 import { entriesOf, publishIndiaPack, settingsServicesOf } from './support';
 
 /**
- * Bank details typed half way, against REAL state (`M06-17`, `M01-31`): the half is kept on the
+ * Bank details typed half way, against REAL state: the half is kept on the
  * profile's own read and never on what a document reads; a save that never names it keeps it;
  * whole bank details replace it; and a save equal to what is stored records nothing.
  */

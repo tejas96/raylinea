@@ -88,7 +88,7 @@ function WiringName({
 }
 
 /**
- * The Wiring step at rest (`T-M05-006`, `A2`): the inverters and their strings, the strings, the cable and
+ * The Wiring step at rest: the inverters and their strings, the strings, the cable and
  * the checks, and one blue button. A phone has its Undo beside the name. The Result step is not there yet,
  * so the button is *Done*. A person who may only look has neither.
  */

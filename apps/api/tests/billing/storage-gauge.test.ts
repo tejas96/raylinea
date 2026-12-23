@@ -17,7 +17,7 @@ import {
 import { usageServiceOf } from './support';
 
 /**
- * The nightly storage gauge (`M12-33`, `BM-20`) over the real file and ledger tables: a reading of
+ * The nightly storage gauge over the real file and ledger tables: a reading of
  * each company's confirmed files, once a night — never a counter that moves between nights.
  */
 
@@ -36,7 +36,7 @@ const PHOTO = 500;
 const NEVER_UPLOADED = 700;
 const LATE_PHOTO = 1_000;
 
-describe.skipIf(skip)('the nightly storage gauge (M12-33, BM-20)', () => {
+describe.skipIf(skip)('the nightly storage gauge', () => {
   const owner = aPerson('Gauge Owner');
   const storing = aCompany(`Gauge storing ${randomUUID()}`);
   const empty = aCompany(`Gauge empty ${randomUUID()}`);

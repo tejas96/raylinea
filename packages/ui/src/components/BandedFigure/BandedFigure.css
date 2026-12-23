@@ -1,5 +1,5 @@
 /* BandedFigure — a figure and the named band it lands in, with the remedy attached to the fault.
-   The band is a WORD, then a MARK, then a tint (F7-12) — never a tint on its own.
+   The band is a WORD, then a MARK, then a tint — never a tint on its own.
 
    The mark is measured on the tint it sits on against WCAG's 3:1 non-text floor: success 3.28 ·
    danger 3.43 · info 3.26 · neutral 3.93 pass, and --warning measures 1.99 on --warning-bg, so the
@@ -74,7 +74,7 @@
 
 /* ── the card and the inspector's box ────────────────────────────────────────── */
 
-/* Both are tiles (F7-49): their fill, no shadow and their ground are drawn by the tiles' list
+/* Both are tiles: their fill, no shadow and their ground are drawn by the tiles' list
    (primitives/Ground/Ground.css), so a control inside turns white. */
 .hg-banded {
   border-radius: var(--r-card-expressive);

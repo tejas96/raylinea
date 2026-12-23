@@ -6,7 +6,7 @@ import { RouteAccessMap } from '../../common/auth/access';
 import { CrmActivitiesService } from './crm.activities.service';
 import { readerOf } from './internal/reader';
 
-/** The timeline (`M02-35`): every member reads it through their lead scope; never gated. */
+/** The timeline: every member reads it through their lead scope; never gated. */
 @Controller()
 export class CrmActivitiesController {
   // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).

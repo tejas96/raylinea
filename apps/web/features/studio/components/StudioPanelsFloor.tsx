@@ -16,7 +16,7 @@ import {
 } from 'three';
 
 /**
- * What lies on the roofs under the panels (`T-M05-004`): the light that goes over a roof while its
+ * What lies on the roofs under the panels: the light that goes over a roof while its
  * layout is worked out, and the floor a person gets to, green, from the mark where people come up.
  */
 

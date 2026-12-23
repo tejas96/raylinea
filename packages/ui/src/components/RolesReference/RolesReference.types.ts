@@ -2,7 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { ExplainerPagerWords, Read, RolePreset, UncountedHolder } from '@raylinea/domain';
 
 /**
- * **Roles reference** (`SCR-M01-14`, `M01-21`): the twelve fixed roles as tiles with how many active
+ * **Roles reference**: the twelve fixed roles as tiles with how many active
  * people hold each, and one role's details — its holders, then what it can and cannot do — in a
  * sheet at 375 and a side panel at 1536. Read-only: nothing here changes a role. The words are the
  * caller's (`@raylinea/i18n`'s `rolesReferenceWords`), and each list is `@raylinea/domain`'s.

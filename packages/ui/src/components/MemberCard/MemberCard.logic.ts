@@ -19,7 +19,7 @@ import type {
 } from './MemberCard.types';
 
 /**
- * One list row's facts as the team row and the table draw them (`SCR-M01-12`): its status as the
+ * One list row's facts as the team row and the table draw them: its status as the
  * dot's tone, each preset in its kind's iris tone and the caller's words, and an open invite's share
  * of its seven days. Both apps call this one mapping, so the two lists cannot disagree.
  */
@@ -60,7 +60,7 @@ export interface MemberListEmpty {
 
 /**
  * The empty state a list body draws, or null: words that find no one (*Clear search*), or a Status
- * chip with nobody under it (*Show all*, owner ruling on `SCR-M01-12`).
+ * chip with nobody under it (*Show all*, an owner ruling).
  */
 export function memberListEmptyOf({
   surface,
@@ -80,7 +80,7 @@ export function memberListEmptyOf({
 }
 
 /**
- * How each act looks: its pill, its words' tone and its glyph (`SCR-M01-12`, design-system change 7).
+ * How each act looks: its pill, its words' tone and its glyph (design-system change 7).
  * Deactivate and Revoke are quiet — words and a glyph, no pill — so a list of people never reads
  * as a column of red boxes; Invite again, the one act that moves work on, keeps its fill.
  */
@@ -125,8 +125,8 @@ export function memberActOf(
 }
 
 /**
- * How each confirm look sits on its surfaces: a Team act's (`SCR-M01-12`) as a danger `sm` modal
- * with no handle; a roles removal's (`SCR-M01-13` m-confirm, d-confirm) with a handle and a `md`
+ * How each confirm look sits on its surfaces: a Team act's as a danger `sm` modal
+ * with no handle; a roles removal's with a handle and a `md`
  * modal of no tone — the boards draw it so.
  */
 export const CONFIRM_LOOK = {

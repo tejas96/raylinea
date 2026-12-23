@@ -55,10 +55,10 @@ export interface ProposalVersionsView {
 }
 
 /**
- * **A proposal's versions** (`SCR-M06-16`, `M06-42`): the change note first, in the words the
+ * **A proposal's versions**: the change note first, in the words the
  * person wrote; then only the facts that moved, each old value → new value, and one line for the
  * pages that did not change; then a row per version with its state, and Share or View — or, on a
- * won deal, *Put in force* for a newer version the customer agreed to (`M08-50`).
+ * won deal, *Put in force* for a newer version the customer agreed to.
  */
 export interface ProposalVersionsProps {
   readonly read: Exclude<Read<ProposalVersionsView>, { readonly kind: 'empty' }>;
@@ -105,7 +105,7 @@ export interface PutInForceWords {
 }
 
 /**
- * **Put a version in force** (`M08-50`, `M11-14`): before the person confirms that the customer
+ * **Put a version in force**: before the person confirms that the customer
  * agreed, the sheet shows the new total, what is already paid and stays, what is left, and the new
  * plan for what is left. Every receipt is kept; a surplus is stated, never hidden.
  */

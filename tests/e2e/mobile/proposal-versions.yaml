@@ -1,4 +1,4 @@
-# A proposal's versions (`SCR-M06-16`, `M06-42`) at `proposals/<id>/versions`: the large title and
+# A proposal's versions at `proposals/<id>/versions`: the large title and
 # the draft's line that Generate makes the first version, and the way back to the proposal.
 appId: com.raylinea.app
 ---

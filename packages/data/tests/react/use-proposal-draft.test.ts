@@ -10,7 +10,7 @@ import { PROPOSAL, proposalDetail } from './proposals-fixtures';
 import { provided, refusal, refusalWith, sell } from './proposals-origin';
 
 /**
- * The draft's saves through the real client (`M06-25`, `T-M06-023`): each field commits on the
+ * The draft's saves through the real client: each field commits on the
  * revision the last answer gave, in the order it was left; a commit that does not land keeps what
  * was typed and says so; nothing is overwritten and nothing is queued offline.
  */

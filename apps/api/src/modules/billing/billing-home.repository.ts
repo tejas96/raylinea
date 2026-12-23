@@ -30,9 +30,9 @@ export interface OpenInvoice {
 }
 
 /**
- * What the billing home reads of one company (`SCR-M12-02`), on the tenant pool: the policy and the
+ * What the billing home reads of one company, on the tenant pool: the policy and the
  * predicate both. The newest row is the company's standing — a reactivation starts a new one
- * (`M12-08`) — by `subscription_tenant_created_idx`.
+ * — by `subscription_tenant_created_idx`.
  */
 @Injectable()
 export class BillingHomeRepository {
@@ -102,7 +102,7 @@ export class BillingHomeRepository {
             eq(subscriptionPayment.subscriptionId, subscriptionId),
           ),
         )
-        // The period's own payment, never an upgrade's part-cycle charge inside it (`M12-48`),
+        // The period's own payment, never an upgrade's part-cycle charge inside it,
         // which pays through the same end: the latest end, and the first payment toward it.
         .orderBy(
           desc(subscriptionPayment.paysThrough),
@@ -115,7 +115,7 @@ export class BillingHomeRepository {
     return (latest.earlier ?? latest.occurredAt).getTime();
   }
 
-  /** The row's change waiting for its paid period's end (`M12-49`), if any. */
+  /** The row's change waiting for its paid period's end, if any. */
   async scheduledChange(
     tenantId: string,
     subscriptionId: string,
@@ -144,7 +144,7 @@ export class BillingHomeRepository {
     return change === undefined ? null : { ...change, effectiveAt: change.effectiveAt.getTime() };
   }
 
-  /** The gateway's own page for a mandate: the checkout that opened it (`M12-10`). */
+  /** The gateway's own page for a mandate: the checkout that opened it. */
   async mandatePage(tenantId: string, gatewayRef: string): Promise<string | null> {
     const [page] = await this.db.withTenantTransaction(tenantId, (tx) =>
       tx
@@ -158,7 +158,7 @@ export class BillingHomeRepository {
     return page?.hostedUrl ?? null;
   }
 
-  /** The row's newest invoice in this status that a payment link collects (`T-M12-012c`). */
+  /** The row's newest invoice in this status that a payment link collects. */
   async linkInvoice(
     tenantId: string,
     subscriptionId: string,

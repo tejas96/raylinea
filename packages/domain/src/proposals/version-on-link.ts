@@ -4,7 +4,7 @@ export interface VersionShare {
   readonly sharedAt: string | null;
 }
 
-/** What the customer's link serves and what waits behind it (`M06-45`). */
+/** What the customer's link serves and what waits behind it. */
 export interface VersionsOnLink {
   /** The version a screen shows as sent: the newest shared one, else the newest generated. */
   readonly shown: number | null;
@@ -13,7 +13,7 @@ export interface VersionsOnLink {
 }
 
 /**
- * The customer's link serves the latest SHARED version (`M06-45`): a newer one only generated is
+ * The customer's link serves the latest SHARED version: a newer one only generated is
  * invisible to them, so a screen shows the shared one and offers the newer one to share.
  */
 export function versionsOnLink(versions: readonly VersionShare[]): VersionsOnLink {

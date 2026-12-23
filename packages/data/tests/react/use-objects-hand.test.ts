@@ -7,7 +7,7 @@ import { down, withATank } from './objects-tank';
 import { stored } from './studio-document-origin';
 
 /**
- * The hand on a thing in the Objects step (`T-M05-003`, frames 7 and 10), through the studio's own
+ * The hand on a thing in the Objects step (frames 7 and 10), through the studio's own
  * hook: a press on the picked thing takes hold of it, the thing follows the drag with its lengths to
  * the two nearest sides, and one release is one save and one Undo step.
  */

@@ -1,4 +1,4 @@
-/* CatalogImport — the catalog import wizard (`SCR-M01-17`). One markup, two widths: `data-wide`
+/* CatalogImport — the catalog import wizard. One markup, two widths: `data-wide`
    is `EditorSurface`'s answer — `true` in the 960px side panel (the 1536 frames), `false` in the
    sheet (the 375 frames). Where the two boards give a part different tokens, each width is drawn
    as its board draws it. */

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { studioRoofListWords } from '../src/copy/studio-roof-list';
 import { createTranslator } from '../src/runtime';
 
-/** Roofs, where each row says where it sits (`T-M05-002`, L13). */
+/** Roofs, where each row says where it sits. */
 describe('a building that is not the main one', () => {
   it.each([
     ['en', 'Separate building'],

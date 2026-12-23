@@ -15,15 +15,15 @@ import {
 const c = initContract();
 
 /*
- * A deal's customer links, as the company sees them (`F5-26`, `F5-27`, `F5-30`, `SCR-M06-20`): one
+ * A deal's customer links, as the company sees them: one
  * named link per person, who opened which and when. The customer's page shows none of this. A link
- * is minted by the first share (`F5-20`); here a person names another for a second contact, gives
- * one a new address, or turns one off — at once, with no undo (`F5-76`).
+ * is minted by the first share; here a person names another for a second contact, gives
+ * one a new address, or turns one off — at once, with no undo.
  */
 
 const labelSchema = z.string().trim().min(1).max(80);
 
-/** One named link (`F5-26`). Its address is shown only when it is asked for: it is the key. */
+/** One named link. Its address is shown only when it is asked for: it is the key. */
 const customerLinkObject = z.object({
   id: uuidSchema,
   label: z.string(),
@@ -32,7 +32,7 @@ const customerLinkObject = z.object({
   status: extensibleEnum(LINK_STATUSES),
   mintedAt: z.string().datetime(),
   mintedBy: memberRefSchema.nullable(),
-  /** Opens attributed to this link (`F5-27`): how many, the latest, and on what kind of device. */
+  /** Opens attributed to this link: how many, the latest, and on what kind of device. */
   opens: z.number().int().nonnegative(),
   lastOpenedAt: z.string().datetime().nullable(),
   lastDeviceClass: extensibleEnum(DEVICE_CLASSES).nullable(),
@@ -75,12 +75,12 @@ export type MintLink = z.infer<typeof mintLinkSchema>;
 
 const linkActSchema = z.object({ capturedAt: capturedAtSchema }).strict();
 
-/** A new address for the same link; `revokeEarlier` kills the old one in the same act (`F5-76`). */
+/** A new address for the same link; `revokeEarlier` kills the old one in the same act. */
 export const remintLinkSchema = z
   .object({ revokeEarlier: z.boolean(), capturedAt: capturedAtSchema })
   .strict();
 
-/** No link can be named before the proposal is shared (`F5-20`), or the link is already off. */
+/** No link can be named before the proposal is shared, or the link is already off. */
 export const LINK_ACT_REFUSED = 'LINK_ACT_REFUSED' as const;
 const LINK_ACT_REFUSALS = ['not_shared', 'already_revoked'] as const;
 const refused = errorEnvelopeWithFacts(
@@ -140,7 +140,7 @@ export const customerLinksContract = c.router({
     pathParams: linkParamsSchema,
     body: remintLinkSchema,
     summary:
-      'Give the link a new address — the earlier one keeps working unless it is turned off in the same act (`F5-22`)',
+      'Give the link a new address — the earlier one keeps working unless it is turned off in the same act',
     responses: {
       200: customerLinkAddressSchema,
       401: unauthenticatedEnvelope,

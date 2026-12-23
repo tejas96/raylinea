@@ -14,9 +14,9 @@ import { ItemsPanel } from './components/ItemsPanel';
 import { RatesPanel } from './components/RatesPanel';
 
 /**
- * Catalog settings behind `More` on the phone (`SCR-M01-15`, the 375 frames): the settings page's
+ * Catalog settings behind `More` on the phone (the 375 frames): the settings page's
  * bar with its way back, the *Items* / *Rates* switch, and the panel. The settings row opens it
- * once the person's presets allow (`F7-48`); without the outright grant every act is absent. What it
+ * once the person's presets allow; without the outright grant every act is absent. What it
  * draws is `useCatalogSettingsScreen`'s, the web's too.
  */
 export function CatalogSettingsScreen() {

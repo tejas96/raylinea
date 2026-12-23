@@ -2,7 +2,7 @@ import type { StorePlatform } from '@raylinea/domain';
 import { z } from 'zod';
 
 /**
- * The phone's store version, sent on every request (`F4-36`). A request WITHOUT it is never
+ * The phone's store version, sent on every request. A request WITHOUT it is never
  * checked — the web app deploys with the api and never runs older than it, and a webhook or a
  * health check has no version to send.
  */

@@ -3,7 +3,7 @@ import type { SiteEave } from './site-data';
 import { type HeightGrid, heightAt, median } from './site-grid';
 
 /**
- * A building's eaves (`T-M05-002`, part g): the outline's edges where the height falls to the
+ * A building's eaves: the outline's edges where the height falls to the
  * ground just outside them. A tree's crown over a wall is never an eave — under it the height
  * stays up — so a tree cannot pull a drawn corner.
  */

@@ -59,7 +59,7 @@ import { UsageRepository } from './usage.repository';
 import { UsageService } from './usage.service';
 
 /**
- * The gateway billing reaches (`M12-03`). The keys bind the market's reference adapter; absent,
+ * The gateway billing reaches. The keys bind the market's reference adapter; absent,
  * the development one, so a machine and CI with no gateway account run the whole path.
  *
  * Under TEST it never binds, keys or not: a developer's `.env.local` carries test keys for
@@ -90,7 +90,7 @@ const billingGatewayProvider: Provider = {
 };
 
 /**
- * Platform billing (`M12`): the subscription lifecycle and its timers, charge truth, entitlements,
+ * Platform billing: the subscription lifecycle and its timers, charge truth, entitlements,
  * the billing-state gate on every mutation, the hosted checkout a trial converts and a dead row
  * reactivates through, the Owner's billing home, cancel and refund, the gateway's signed messages, the 6-hour
  * reconcile, the yearly renewal on a fresh payment link, the plan screen's upgrade, downgrade

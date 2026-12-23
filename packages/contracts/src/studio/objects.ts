@@ -17,7 +17,7 @@ import { uuidSchema } from '../common';
 import { groundPointSchema, setMetres, storedName } from './roof';
 
 /**
- * What stands on and round the roof on the wire (domain's `SiteObject`, `T-M05-003`). Every reader
+ * What stands on and round the roof on the wire (domain's `SiteObject`). Every reader
  * takes it one release before any studio writes it (`CLAUDE.md` §8, expand then contract): the
  * document schema is `.strict()`, so a reader from before it refuses a design that carries it.
  */

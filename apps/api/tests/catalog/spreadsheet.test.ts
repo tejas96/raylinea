@@ -1,5 +1,5 @@
 /*
- * The import's reader (`T-M01-030c` AC-10): a stored price list in, each sheet's name, counts and
+ * The import's reader: a stored price list in, each sheet's name, counts and
  * top rows out, every cell as the file wrote it — or the reason the file cannot be read. The bound
  * on what a workbook unpacks to is the one thing standing between a 2 MB upload and the serving
  * api's memory, so it is proven at its edge.

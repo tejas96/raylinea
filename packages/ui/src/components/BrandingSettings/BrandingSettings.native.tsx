@@ -17,7 +17,7 @@ import type { BrandingSettingsProps, BrandingPart as Part } from './BrandingSett
 import { BrandingStage } from './BrandingStage.native';
 
 /**
- * Branding in the phone's one column (`SCR-M01-18` at 375), inside the shell's scrolling page:
+ * Branding in the phone's one column, inside the shell's scrolling page:
  * the standing line under the bar's title, a failed save said once, the stage the customers get,
  * the editor's one part with the way to the business profile, and the line that sent proposals
  * keep their branding. A phone whose shell holds the act bar passes no `act`; given one, it ends

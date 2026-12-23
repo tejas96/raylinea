@@ -41,7 +41,7 @@ interface NativeStepperIndicatorProps {
 
 /**
  * The compact mobile bar: `‹ 3 / 9 · Panel layout ›`, with a total error count when any step has
- * one. Back is always available (M05-03), and under the default `free` mode so is Next.
+ * one. Back is always available, and under the default `free` mode so is Next.
  */
 export function StepperIndicator({
   index,
@@ -56,7 +56,7 @@ export function StepperIndicator({
     index,
     onStepClick !== undefined,
   );
-  /* The opposite of what holds it (`F7-15`): the well on the page, white inside a tile; flat. */
+  /* The opposite of what holds it: the well on the page, white inside a tile; flat. */
   const { controlFill } = useGround();
   return (
     <View style={[styles.bar, { backgroundColor: controlFill }, style]}>

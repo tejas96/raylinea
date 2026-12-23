@@ -1,4 +1,4 @@
-/* CatalogItemForm — the add sheet (`SCR-M01-16`). One markup, two widths: `data-wide` is
+/* CatalogItemForm — the add sheet. One markup, two widths: `data-wide` is
    `EditorSurface`'s answer — `true` in the 900px side panel (the 1536 frames), `false` in the full
    sheet (the 375 frames). Its parts' rules sit beside them: ItemCard, SheetAccelerator,
    SchemeSwitchRow, SpecFields, ItemFormFoot. */

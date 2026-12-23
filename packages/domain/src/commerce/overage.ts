@@ -2,7 +2,7 @@ import type { MinorUnits } from '../money/minor-units';
 import type { BilledLedgerMeter } from './usage';
 
 /**
- * Overage add-ons (`M12-35`): what a company used past its allowance in one closed paid period,
+ * Overage add-ons: what a company used past its allowance in one closed paid period,
  * billed at the book's published rate as add-ons on a later mandate debit. The money half is
  * `overage-amounts.ts`, on the server entry; this half is the vocabulary and the clock rules.
  */
@@ -55,7 +55,7 @@ export class UnbillableMeter extends Error {
 
 /**
  * A ledger total in the unit the book prices and the usage screen shows, turned once on the total
- * and rounded down: no company pays for a minute it did not finish (`M12-35`).
+ * and rounded down: no company pays for a minute it did not finish.
  */
 export function billedQuantityOf(meter: BilledLedgerMeter, ledgerTotal: number): number {
   const perBilledUnit = LEDGER_UNITS_PER_BILLED_UNIT[meter];

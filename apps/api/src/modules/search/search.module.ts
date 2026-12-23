@@ -6,7 +6,7 @@ import { SearchRepository } from './search.repository';
 import { SearchService } from './search.service';
 
 /**
- * The global search (`T-FPLAT-020`): one read over the CRM's records, the team and the catalog.
+ * The global search: one read over the CRM's records, the team and the catalog.
  * It reads each through that module's public surface — the CRM's scope predicate, the catalog's
  * list — and owns no table.
  */

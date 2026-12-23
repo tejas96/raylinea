@@ -148,7 +148,7 @@ export function StudioSaveMark({
 
 /**
  * The save mark's words, said at once in a line under the head where the person must know them to go
- * on (`T-M05-005`, `E08`): with no connection every change stays here and the work goes on, and the
+ * on: with no connection every change stays here and the work goes on, and the
  * words say so instead of waiting behind a tap on the head's cloud. The mark's box already announces the
  * offline state, so this line is not a second live region. `null` with nothing to say.
  */

@@ -8,7 +8,7 @@ import type { InviteLandingWords } from './InviteLanding.types';
 /* The board's inviter row: a 40 disc at 375, a 56 disc in the 1536 context pane. */
 const DISC = { narrow: 40, wide: 56 } as const;
 
-/** Who invited: the disc, the name and *EPC Owner · {company}* (`SCR-M01-08` m-normal, d-normal). */
+/** Who invited: the disc, the name and *EPC Owner · {company}*. */
 export function InviterRow({
   inviter,
   wide,

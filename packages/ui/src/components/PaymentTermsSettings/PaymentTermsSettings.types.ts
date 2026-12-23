@@ -8,7 +8,7 @@ import type { DocumentTranche } from '../DocumentPreview/DocumentPreview.types';
 import type { NumberFieldWords } from '../NumberField/NumberField.types';
 
 /**
- * The Payment terms page body (`SCR-M01-20`): the list of templates as cards that show their
+ * The Payment terms page body: the list of templates as cards that show their
  * split, the editor's body and foot, and the stage picker. Both halves draw this one contract
  * (Law 7). The apps own the shell, where the editor stands (a sheet at 375, a card beside the
  * list at 1536), the picker's place, the confirms and the leave ask.

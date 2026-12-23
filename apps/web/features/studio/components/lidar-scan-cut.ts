@@ -1,7 +1,7 @@
 import type { LidarCut } from '@raylinea/data/react';
 
 /**
- * LiDAR's cuts as the scan's shaders read them (`T-M05-002g`): a canvas over the scan's ground,
+ * LiDAR's cuts as the scan's shaders read them: a canvas over the scan's ground,
  * and the GLSL that reads a point of the scan on it.
  */
 

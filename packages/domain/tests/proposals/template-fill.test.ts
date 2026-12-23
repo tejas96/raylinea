@@ -57,7 +57,7 @@ function input(over: Partial<TemplateFillInput> = {}): TemplateFillInput {
   };
 }
 
-describe('newDraftFieldSet — the company’s templates, else the platform’s, read once (M06-49)', () => {
+describe('newDraftFieldSet — the company’s templates, else the platform’s, read once', () => {
   const draft = newDraftFieldSet(input());
 
   it('steps 2, 6, 7 and 9 hold the settings in force; bank details print by default', () => {
@@ -70,7 +70,7 @@ describe('newDraftFieldSet — the company’s templates, else the platform’s,
     expect(draft.bank).toEqual({ includeInProposal: true });
   });
 
-  it('nothing is pre-filled beyond that: no price, no parts, no generation (M06-02)', () => {
+  it('nothing is pre-filled beyond that: no price, no parts, no generation', () => {
     expect(draft.system).toMatchObject({
       capacityKw: null,
       systemType: 'on_grid',
@@ -147,7 +147,7 @@ describe('newDraftFieldSet — the company’s templates, else the platform’s,
   });
 });
 
-describe('the reset targets (M06-12, M06-13)', () => {
+describe('the reset targets', () => {
   it('step 6 returns to the template’s phases, with no duration stated', () => {
     expect(timelineFromTemplate(PHASES)).toEqual([{ ...PHASES[0], durationDays: null }]);
   });

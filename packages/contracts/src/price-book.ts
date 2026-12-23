@@ -25,9 +25,9 @@ import { baseError, errorEnvelope, IDEMPOTENCY_KEY_REUSED, unauthenticatedEnvelo
 const c = initContract();
 
 /**
- * The price book (`M01-48`, `T-M01-031`): a tenant's rates for everything that is not a catalog
+ * The price book: a tenant's rates for everything that is not a catalog
  * item, kept as immutable versions; the newest is the one in force. Every route is the catalog's
- * money grant's (§M01.5): a rate and a margin are money, so a reader without it gets 403 rather
+ * money grant's: a rate and a margin are money, so a reader without it gets 403 rather
  * than a list of names.
  */
 
@@ -51,7 +51,7 @@ const defaultMarginPctSchema = percentSchema.refine((pct) => {
 }, 'a default margin is at most the builder’s highest margin');
 
 /**
- * One rate: the tenant's name for it — one value, as written (`F3-10`) — how it applies, and its
+ * One rate: the tenant's name for it — one value, as written — how it applies, and its
  * amount. The basis is a set that grows (`per_kg_steel` came with the studio's steel), so a read
  * carries it open: a build from this release on leaves a basis a later release added out of every
  * list (`priceBookRatesSplit`) and sends it back as read. A build from before #528 reads the closed
@@ -119,7 +119,7 @@ export type PriceBookVersionWire = z.infer<typeof priceBookVersionSchema>;
 
 /**
  * The rate card in force: the newest version, or — before a company's first publish — no version,
- * no rates and the platform default margin (§M01.5, owner ruling 1A).
+ * no rates and the platform default margin (owner ruling 1A).
  */
 export const priceBookActiveSchema = z.object({
   version: priceBookVersionHeadSchema.nullable(),

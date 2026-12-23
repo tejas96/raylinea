@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { objectsEnterOf } from '../../src/react/objects-keys';
 import type { ObjectPicked, ObjectsMoves } from '../../src/react/objects-screen-view';
 
-/** What Enter does in the Objects step (`T-M05-003`, chunk 6): the main act of what is in hand. */
+/** What Enter does in the Objects step (chunk 6): the main act of what is in hand. */
 const moves = new Proxy({} as ObjectsMoves, { get: (_, name) => name });
 const found = (roofPart: boolean) => ({ found: true, roofPart }) as ObjectPicked;
 const placed = { found: false, roofPart: false } as ObjectPicked;

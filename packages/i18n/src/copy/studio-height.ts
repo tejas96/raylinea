@@ -10,7 +10,7 @@ import { roofNameWord } from './studio-roof-kinds';
 type T = Translator['t'];
 
 /**
- * A roof's sheet (`T-M05-002`, parts b and e): its height, the slider that changes it, Done.
+ * A roof's sheet: its height, the slider that changes it, Done.
  */
 const HEIGHT = {
   sheetDone: /*i18n*/ { id: 'Done' },

@@ -7,7 +7,7 @@ import {
 
 /**
  * The S3 adapter's links, read offline — signing is local arithmetic — and its outage bound
- * against a listener that accepts and never answers (`T-FPLAT-035` C6, C8, C13). The round trip
+ * against a listener that accepts and never answers. The round trip
  * against a real store is the QA plan's.
  */
 /** A timeout short enough to wait out, and how far past it the call may still end. */

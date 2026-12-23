@@ -19,7 +19,7 @@ import { bootHttp, type Http } from '../support/http';
 import { aRateSet, preset } from './support';
 
 /**
- * The price book's door on the WIRE (§M01.5, AC-8): every route is the catalog's money grant's, so
+ * The price book's door on the WIRE: every route is the catalog's money grant's, so
  * a preset without `onboarding.manage_catalog` in any form is refused each read before the
  * handler runs, while Finance's limited cell reads. The app boots as production boots, so the
  * guard and the declared route access are in the path.

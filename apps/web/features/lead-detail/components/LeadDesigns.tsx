@@ -5,7 +5,7 @@ import { useI18n } from '@raylinea/i18n/react';
 import { type LeadDesignsPanel, leadDesignsPanelOf, useFormat } from '@raylinea/ui';
 
 /**
- * The Designs section as `LeadSections` draws it (`T-M05-001`): the lead's design cards and their
+ * The Designs section as `LeadSections` draws it: the lead's design cards and their
  * acts, in the reader's words and on the company's clock.
  */
 export function useLeadDesignsPanel(section: LeadDesignsSection): LeadDesignsPanel {

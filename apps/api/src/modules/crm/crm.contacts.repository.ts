@@ -38,8 +38,8 @@ export type ContactOutcome<Done> = Done | ContactRefusal;
 const NOT_FOUND = { outcome: 'not-found' } as const;
 
 /**
- * A customer's contacts and the company's role labels (`M02-34`) on the runtime pool. A contact's
- * number joins the dedupe (`M02-02`), so it is saved under the same per-number lock a capture takes
+ * A customer's contacts and the company's role labels on the runtime pool. A contact's
+ * number joins the dedupe, so it is saved under the same per-number lock a capture takes
  * and refused when anyone already holds it.
  */
 @Injectable()
@@ -122,7 +122,7 @@ export class CrmContactsRepository {
   }
 
   /**
-   * The one primary contact (`M02-34`): one of this customer's contacts, or `null` for the customer
+   * The one primary contact: one of this customer's contacts, or `null` for the customer
    * themself. The same choice again writes nothing.
    */
   async setPrimary(

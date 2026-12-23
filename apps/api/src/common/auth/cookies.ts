@@ -3,7 +3,7 @@ import type { Request, Response } from 'express';
 import { ENV } from '../../config/env';
 
 /**
- * The two cookies the front door sets (`M01-07`): the session — the refresh grant, sent only
+ * The two cookies the front door sets: the session — the refresh grant, sent only
  * to `/auth` — and the API token every call carries. Both HttpOnly and SameSite=Lax; Secure
  * outside development, where the browser talks to a plain-http localhost.
  */

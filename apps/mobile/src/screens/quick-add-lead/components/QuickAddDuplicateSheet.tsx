@@ -4,7 +4,7 @@ import { useTranslate } from '@raylinea/i18n/react';
 import { DedupeSheet, useFormat } from '@raylinea/ui';
 
 /**
- * The duplicate sheet over the capture on the phone (`M02-08`, `M02-09`, `M02-66`), whether the
+ * The duplicate sheet over the capture on the phone, whether the
  * live check or the save met the number. It opens after the capture's sheet, so it stands above
  * it; closing it creates nothing and the capture is back with its typing.
  */

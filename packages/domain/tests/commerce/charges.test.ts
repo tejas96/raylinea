@@ -18,7 +18,7 @@ function standing(overrides: Partial<ChargeStanding>): ChargeStanding {
   };
 }
 
-describe('successEffect — a successful charge is entitlement truth (M12-09)', () => {
+describe('successEffect — a successful charge is entitlement truth', () => {
   it('the window only grows', () => {
     const later = PERIOD_END + 30 * MS_PER_DAY;
     expect(
@@ -153,7 +153,7 @@ describe('successEffect — a successful charge is entitlement truth (M12-09)', 
   );
 });
 
-describe('successEffect — a charge on a page a dead row opened is reactivation (M12-08)', () => {
+describe('successEffect — a charge on a page a dead row opened is reactivation', () => {
   const paysThrough = PERIOD_END + 30 * MS_PER_DAY;
   const after = ENTERED + ONE_MS;
 
@@ -204,7 +204,7 @@ describe('successEffect — a charge on a page a dead row opened is reactivation
   );
 });
 
-describe('failureMoves — a failed charge never undoes a later payment (M12-09)', () => {
+describe('failureMoves — a failed charge never undoes a later payment', () => {
   it('a newer failure moves an active company to past due', () => {
     expect(failureMoves(standing({}), { occurredAt: ENTERED + ONE_MS })).toBe('past_due');
   });

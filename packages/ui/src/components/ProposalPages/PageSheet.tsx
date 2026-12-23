@@ -10,7 +10,7 @@ import { useFittedBody } from './use-fitted-body';
 type PageVars = CSSProperties & Record<`--${string}`, string>;
 
 /**
- * The tenant's colour as the document may carry it (`F5-81`, `F7-07`): the mark's own pair, and
+ * The tenant's colour as the document may carry it: the mark's own pair, and
  * the compliant shade for the accents — never the raw colour under a word. Branding is
  * presentation; it changes no number, label or disclosure.
  */

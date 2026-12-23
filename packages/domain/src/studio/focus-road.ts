@@ -3,7 +3,7 @@ import { stripAlone } from './focus-strip';
 import type { StudioView } from './views';
 
 /**
- * The road view and the studio's parts (`T-M05-002`, part i; board frames 1 to 3 and 20 to 22):
+ * The road view and the studio's parts (part i; board frames 1 to 3 and 20 to 22):
  * where its tool shows, and what steps aside for the street photo.
  */
 

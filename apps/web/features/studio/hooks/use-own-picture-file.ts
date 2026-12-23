@@ -3,7 +3,7 @@ import type { PictureFile } from '@raylinea/data/react';
 import { READ_TAG } from '../own-picture-read-tag';
 
 /**
- * The web's half of Your picture (`T-M05-002d`): a picked file read in a worker of its own, let go
+ * The web's half of Your picture: a picked file read in a worker of its own, let go
  * the moment the person stops it or it answers.
  */
 export function pickedFileOf(

@@ -20,7 +20,7 @@ import {
 } from './internal/clock';
 import { COMPANY_REPORTS, readsCompanyWide } from './internal/reader';
 
-/** The month just ended, company-wide, as the summary states it (`M13-21`). */
+/** The month just ended, company-wide, as the summary states it. */
 export interface MonthFigures {
   readonly month: Month;
   readonly timeZone: string;
@@ -48,7 +48,7 @@ const NOT_WRITTEN: WrittenSummary = { written: false, notified: [] };
 const EVERY_LEAD = sql`true`;
 
 /**
- * The owner's monthly summary for one company (`M13-21`), in ONE transaction: the month's claim,
+ * The owner's monthly summary for one company, in ONE transaction: the month's claim,
  * then its figures and one in-app notice to each company-wide reader. The claim commits with the
  * notices, so a failed run leaves none and runs again; a second run finds it and writes nothing.
  */

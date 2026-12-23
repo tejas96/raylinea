@@ -1,4 +1,4 @@
-/** What a person holds while dragging in the roof step (`T-M05-002`, parts b and e). */
+/** What a person holds while dragging in the roof step. */
 
 /** What a person holds while dragging. */
 export type RoofGrip =

@@ -110,7 +110,7 @@ const DECEMBER = '2026-12-21';
 const JUNE = '2026-06-21';
 
 /**
- * Tilt and gaps (`T-M05-004`, S33, R26): the row in hand's numbers on their sliders. The model moves with
+ * Tilt and gaps: the row in hand's numbers on their sliders. The model moves with
  * each; *Use for all rows* gives every row the same.
  */
 export function StudioRowNumbers({

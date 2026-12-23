@@ -2,7 +2,7 @@ import type { PanelCardView, PanelsMoves } from '@raylinea/data/react';
 import type { MeasurementSystem, StudioView } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 
-/** What every page of the Panels step's card is drawn from (`T-M05-004`). */
+/** What every page of the Panels step's card is drawn from. */
 export interface CardFacts {
   readonly card: PanelCardView;
   readonly moves: PanelsMoves;

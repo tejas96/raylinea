@@ -30,7 +30,7 @@ import { inviteLinkSecret } from './invitation.message.service';
 import { InvitationRepository, type InvitationRow } from './invitation.repository';
 
 /**
- * The team invite (`M01-12`, `M01-13`): the send, the Team list, the revoke, and the invited
+ * The team invite: the send, the Team list, the revoke, and the invited
  * person's way in — the landing and the one-step join; the two answers are
  * `InvitationAnswersService`'s. Every decision about what an invite IS now is domain's; this
  * orders the reads and the writes, and hands the text to the worker's run once the send has
@@ -56,7 +56,7 @@ export class InvitationService {
   ): Promise<Invitation> {
     const route = invitationContract.create;
     const key = creationKeyOf(headers, act.actorUserId, route, body);
-    // A number no market's rail reaches is refused before anything is stored (`F1-49`).
+    // A number no market's rail reaches is refused before anything is stored.
     await this.markets.deliverablePack(body.phoneE164);
     const id = uuidv7();
     const toSend = { ...body, id, tokenHash: hashSecret(inviteLinkSecret(id)) };
@@ -117,7 +117,7 @@ export class InvitationService {
     }
   }
 
-  /** What the link shows: a live or a run-out invite; anything else lands nowhere (`M01-13`). */
+  /** What the link shows: a live or a run-out invite; anything else lands nowhere. */
   async landing(token: string, now: number): Promise<InvitationLanding> {
     const row = await this.landingRow(token, now, LANDS);
     return {
@@ -130,7 +130,7 @@ export class InvitationService {
   }
 
   /**
-   * The one-step join (`M01-13`), on the session the invite's own phone opened: the membership and
+   * The one-step join, on the session the invite's own phone opened: the membership and
    * its roles in one transaction, then the session moves to the company and the token carries it.
    */
   async accept(

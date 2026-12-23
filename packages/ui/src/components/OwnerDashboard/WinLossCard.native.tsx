@@ -8,7 +8,7 @@ import { DashBars } from './DashBars.native';
 import { type DashboardPartProps, lostBarsOf, percentOf } from './OwnerDashboard.logic';
 
 /**
- * Win and loss on closed deals on the phone (`M13-23`, `M13-27`): the rate once enough deals have
+ * Win and loss on closed deals on the phone: the rate once enough deals have
  * closed for it to mean something, else the honest counts; then why deals were lost, commonest first.
  */
 export function WinLossCard({ view, words, winRate }: DashboardPartProps) {

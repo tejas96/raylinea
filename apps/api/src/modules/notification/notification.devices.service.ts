@@ -3,7 +3,7 @@ import type { RegisterDevice } from '@raylinea/contracts';
 import { PushDeviceAdminRepository } from './notification.devices.admin.repository';
 
 /**
- * A handset registering itself, and letting go (`F6-06`, `F6-13`).
+ * A handset registering itself, and letting go.
  *
  * Both are the caller's OWN device: the token is bound to the person the session names, never to
  * one the request chose. Registering the same token twice replaces the row, so signing in again

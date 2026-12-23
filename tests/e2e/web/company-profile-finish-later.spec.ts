@@ -21,7 +21,7 @@ import { freshMobile } from '../support/phone';
 
 /**
  * The company profile reached by the step before's `Finish later`, after that step's save failed
- * (`SCR-M01-05`, *arrived-from-a-failed-save*; `M01-23`). The step before is put off, not
+ * (*arrived-from-a-failed-save*). The step before is put off, not
  * recorded, so each flow also says what the next visit asks for. The profile's own flows are
  * `company-profile.spec.ts`'s.
  */

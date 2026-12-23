@@ -27,7 +27,7 @@ import type {
 import type { OverlayCloseWords } from '../Sheet/OverlayClose.types';
 
 /**
- * Proposal defaults (`SCR-M01-19`, `T-M01-030`): what every new proposal starts with, set on the
+ * Proposal defaults: what every new proposal starts with, set on the
  * parts the builder is made of. Seven parts in one rail on the builder's own frame; the stage shows
  * the page that part feeds, drawn by the document's renderer over a sample customer; and each
  * part's editor is the builder step's own — never a second one. Both halves draw this one contract
@@ -114,7 +114,7 @@ export interface DefaultsLookView {
     /** Makes the held photo the cover again; absent while none is held. */
     onUse?(): void;
   };
-  /** The brand colour and logo, read-only: they are Branding's (`T-M01-030`). */
+  /** The brand colour and logo, read-only: they are Branding's. */
   readonly brand: StepFact & {
     onOpen(): void;
     /** The company's mark in its own colour, once the page is read: the row's swatch. */
@@ -135,7 +135,7 @@ export interface DefaultsPageRow {
   readonly page: ProposalPage;
   /** The page prints; a page with no switch always does. */
   readonly on: boolean;
-  /** The cover, the price page and the terms carry no switch (`T-M06-017`). */
+  /** The cover, the price page and the terms carry no switch. */
   readonly always: boolean;
 }
 
@@ -148,10 +148,10 @@ export interface DefaultsPagesView {
 /**
  * *Payment*: the company's named plans as chips, the one every new proposal starts with marked, and
  * that plan as the customer reads it. A plan's parts are changed in the editor Payment terms
- * already uses (`SCR-M01-20`), which checks that they add up — never typed here a second way.
+ * already uses, which checks that they add up — never typed here a second way.
  */
 /**
- * *Payment* (`T-M01-030`, `d-defaults-payment`): step 7's own part — the plans as chips, each part
+ * *Payment* (`d-defaults-payment`): step 7's own part — the plans as chips, each part
  * of the default plan a row with − and +, *Add a part* and *Reset* — over the company's default
  * plan, held on the page and sent by its one *Save*. *New plan* opens the Payment terms editor.
  */
@@ -237,7 +237,7 @@ export interface TemplatePhaseDeleteProps {
 }
 
 /**
- * What Proposal defaults opens over itself (`SCR-M01-19` m19-g, m19-n7, m19-n10, `T-M01-030`): the
+ * What Proposal defaults opens over itself: the
  * builder's own phase sheet — never a second editor — with no length asked, since a template's
  * step has none; the delete ask; and the ask before leaving a held change. Every act lands in the
  * page's draft only.

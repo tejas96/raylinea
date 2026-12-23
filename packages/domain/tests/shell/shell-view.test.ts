@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { shellViewFor } from '../../src/shell/shell-view';
 
-describe('shellViewFor — the one shell both platforms render (M13-10, F7-48)', () => {
+describe('shellViewFor — the one shell both platforms render', () => {
   it('composes the ladder’s home and lists every held home', () => {
     const shell = shellViewFor(['survey_engineer', 'sales_executive'], null);
     expect(shell.home).toEqual({ home: 'sales_executive', composed: ['survey_engineer'] });

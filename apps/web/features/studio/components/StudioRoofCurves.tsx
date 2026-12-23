@@ -14,7 +14,7 @@ type Press = (acts: PressActs) => Record<string, unknown>;
 const LENGTH_OUT = 2.5;
 
 /**
- * A roof's round sides (`T-M05-002`, the pencil plan's 4.4): each is one thing — one length at
+ * A roof's round sides (the pencil plan's 4.4): each is one thing — one length at
  * its middle (along it, ⌒; a circle's width across, ⌀), and on the roof picked one handle there:
  * drag it out, more round; in, less; onto its chord, a straight side again.
  */

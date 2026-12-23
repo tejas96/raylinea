@@ -1,7 +1,7 @@
 import type { ObjectLengthInScene } from './objects-bar-note';
 
 /**
- * Where a gap's figure stands on the screen (`T-M05-003`, frames 7 and 10): out along its line, clear
+ * Where a gap's figure stands on the screen (frames 7 and 10): out along its line, clear
  * of the thing's edge, of the first figure and of the turn knob.
  */
 

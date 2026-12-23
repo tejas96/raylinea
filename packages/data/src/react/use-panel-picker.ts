@@ -28,7 +28,7 @@ import type { PanelCatalog } from './use-panel-catalog';
 import type { LayoutRead, LayoutWanted } from './use-panel-layouts';
 
 /**
- * The picker's shelf (`T-M05-004`, S19 to S21): the panels of the catalog with the design's own one
+ * The picker's shelf: the panels of the catalog with the design's own one
  * always among them, each with how many of it *Use it* leads to: on the roofs as they are laid now, or in
  * the place of the rows in hand.
  */

@@ -16,9 +16,9 @@ import { wordsBeforeDate } from '../support/saved-line';
 import { passTheOwnersMark } from '../support/shell';
 
 /**
- * `/more/branding` (`SCR-M01-18`, `M01-50`): the owner sets the brand colour their customers see,
+ * `/more/branding`: the owner sets the brand colour their customers see,
  * saves it in one write, and a fresh read names it and who saved it; a person whose presets do not
- * open the row meets the not-found page (`F7-48`).
+ * open the row meets the not-found page.
  */
 const en = await createTranslator('en');
 const ROWS = settingsWords(en.t).rows;

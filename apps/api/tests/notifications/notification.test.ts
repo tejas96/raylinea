@@ -13,8 +13,8 @@ import { aMembership, aPerson, openPools, seed } from '../support/fixture';
 import { bootHttp, type Http, skipWithoutHarness } from '../support/http';
 
 /**
- * The notification routes on the WIRE, against a migrated database (`F6-02`, `F6-06`, `F6-07`,
- * `F6-09`): the app production boots, listening on port 0, driven with real requests — so the
+ * The notification routes on the WIRE, against a migrated database:
+ * the app production boots, listening on port 0, driven with real requests — so the
  * guard, the validation, the filter and the tenancy precondition are all in the path, which the
  * repository alone never proves. Rows are seeded through the one writer, because no module
  * emits a notification yet.
@@ -25,7 +25,7 @@ import { bootHttp, type Http, skipWithoutHarness } from '../support/http';
 
 /**
  * The tenant clock every seeded row is written against. A window with no length keeps no quiet
- * hours (`F6-14`), so seeding here never holds a push and the ordering tests read what they mean.
+ * hours, so seeding here never holds a push and the ordering tests read what they mean.
  */
 const NO_QUIET_HOURS = {
   window: { start: clockTime('00:00'), end: clockTime('00:00') },
@@ -159,7 +159,7 @@ describe.skipIf(skip)('the notification routes, over HTTP against a migrated dat
     expect(marked.body.error.code).toBe('NOT_FOUND');
   });
 
-  it('reads newest first across a page boundary, with no repeat and no gap (F6-06)', async () => {
+  it('reads newest first across a page boundary, with no repeat and no gap', async () => {
     const first = await http.call<Paginated<Notification>>(
       'GET',
       `/notifications?limit=${PAGE_OF_TWO}&page=1`,
@@ -176,7 +176,7 @@ describe.skipIf(skip)('the notification routes, over HTTP against a migrated dat
     expect(second.body.totalCount).toBe(SEEDED);
   });
 
-  it('counts the unread, and one fewer after a read (F6-06, F6-07)', async () => {
+  it('counts the unread, and one fewer after a read', async () => {
     const before = await http.call<UnreadCount>('GET', '/notifications/unread-count');
     expect(before.body).toEqual({ unreadCount: SEEDED });
 
@@ -188,14 +188,14 @@ describe.skipIf(skip)('the notification routes, over HTTP against a migrated dat
     expect(after.body).toEqual({ unreadCount: SEEDED - 1 });
   });
 
-  it('is read up only and set once — reading again returns the first moment (F6-07)', async () => {
+  it('is read up only and set once — reading again returns the first moment', async () => {
     const first = await http.call<Notification>('POST', `/notifications/${ids.newest}/read`, {});
     const again = await http.call<Notification>('POST', `/notifications/${ids.newest}/read`, {});
     expect(again.status).toBe(HttpStatus.OK);
     expect(again.body.readAt).toBe(first.body.readAt);
   });
 
-  it('lands ONE moment when two reads race (F6-07)', async () => {
+  it('lands ONE moment when two reads race', async () => {
     const [left, right] = await Promise.all([
       http.call<Notification>('POST', `/notifications/${ids.middle}/read`, {}),
       http.call<Notification>('POST', `/notifications/${ids.middle}/read`, {}),
@@ -219,7 +219,7 @@ describe.skipIf(skip)('the notification routes, over HTTP against a migrated dat
     expect(reply.body.error.details?.map((d) => d.path)).toContain('id');
   });
 
-  it('refuses a caller with no credential (F6-09 is about billing, never about the guard)', async () => {
+  it('refuses a caller with no credential (the rule is about billing, never about the guard)', async () => {
     const reply = await http.callAnonymously<{ error: { code: string } }>('GET', '/notifications');
     expect(reply.status).toBe(httpStatusFor('NO_CREDENTIAL'));
     expect(reply.body.error.code).toBe('NO_CREDENTIAL');
@@ -247,7 +247,7 @@ describe.skipIf(skip)('the notification routes, over HTTP against a migrated dat
     expect(marked.body.error.code).toBe('NOT_FOUND');
   });
 
-  it('cannot be written without a subject — never a dead announcement (F6-02)', async () => {
+  it('cannot be written without a subject — never a dead announcement', async () => {
     const refused = await refusalCode(() =>
       pools.admin.db.execute(
         sql`insert into ${notification} (id, tenant_id, recipient_user_ref, type, subject_kind,
@@ -259,7 +259,7 @@ describe.skipIf(skip)('the notification routes, over HTTP against a migrated dat
     expect(refused).toBe(NOT_NULL_VIOLATION);
   });
 
-  it('cannot be written with a type the registry has never heard of (F6-05)', async () => {
+  it('cannot be written with a type the registry has never heard of', async () => {
     const refused = await refusalCode(() =>
       pools.admin.db.execute(
         sql`insert into ${notification} (id, tenant_id, recipient_user_ref, type, subject_kind,

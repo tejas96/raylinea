@@ -1,5 +1,5 @@
 /*
- * What the weather view of the Structure step works out from the facts of a place (`T-M05-005`): the
+ * What the weather view of the Structure step works out from the facts of a place: the
  * wind in km/h and the side it mostly comes from, the code's wind bands, the litres a wet day brings to
  * a roof, and how much a bar grows from the coldest night to steel in the summer sun. Facts only:
  * never a word about the steel.

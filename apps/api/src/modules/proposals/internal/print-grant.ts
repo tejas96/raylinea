@@ -2,7 +2,7 @@ import { timingSafeEqual } from 'node:crypto';
 import { keyedSecret } from '../../../common/auth/secrets';
 
 /*
- * The grant the PDF's renderer reads a version with (`T-M06-017`): a short-lived signature over the
+ * The grant the PDF's renderer reads a version with: a short-lived signature over the
  * version's id and its own expiry, keyed on the api's token secret. The print page is public —
  * a browser with no session draws it — so the grant is what stands between a version id, which is
  * not a secret, and the document. It names no person and outlives no render.

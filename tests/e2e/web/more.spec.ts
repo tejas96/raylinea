@@ -14,7 +14,7 @@ import { freshMobile } from '../support/phone';
 import { passTheOwnersMark } from '../support/shell';
 
 /**
- * `/more` (`SCR-SHELL-01`, *More: the settings list*): on the phone's width the owner's `More`
+ * `/more` (*More: the settings list*): on the phone's width the owner's `More`
  * opens the page titled Settings with the work lists the pill has no slot for first, then the
  * twelve rows the owner's presets open, in six groups, `More` in view. At the shell's desktop width
  * the sidebar holds the work and *Settings* only, as OneOhm's does; *Settings* opens the owner's
@@ -23,7 +23,7 @@ import { passTheOwnersMark } from '../support/shell';
 const en = await createTranslator('en');
 const WORDS = settingsWords(en.t);
 const OWNER_ROWS = settingsRowsFor(['epc_owner']).flatMap((group) => group.rows);
-/** The owner's work lists More offers first on the phone (`F7-48` keeps the pill at two slots). */
+/** The owner's work lists More offers first on the phone (the rule keeps the pill at two slots). */
 const OWNER_MORE_LISTS = moreWorkLists(shellViewFor(['epc_owner'], null));
 
 test('More opens Settings: the owner’s twelve rows in six groups, More in view — or, at the desktop width, the first settings page beside them', async ({

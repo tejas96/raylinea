@@ -1,4 +1,4 @@
-/* AppShell — the header half of F7-22's sidebar-and-header shell; the phone top bar is
+/* AppShell — the header half of the sidebar-and-header shell; the phone top bar is
    MobileTopBar.css. The header's height comes from --header-h. */
 
 .hg-app-shell {
@@ -151,7 +151,7 @@
   text-overflow: ellipsis;
 }
 
-/* The global search box (F6-20) — one box, in the shell, never in the page. */
+/* The global search box — one box, in the shell, never in the page. */
 .hg-app-shell-header-search {
   flex: 1 1 320px;
   min-width: 0;

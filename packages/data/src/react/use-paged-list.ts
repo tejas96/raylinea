@@ -14,7 +14,7 @@ interface PagedListOptions<TItem> {
 }
 
 /**
- * SINGLE-PAGE pagination — web numbered-pager tables (foundation-dx spec §4.3).
+ * SINGLE-PAGE pagination — web numbered-pager tables.
  * keepPreviousData keeps the old page ready while the next loads, so page flips never flash a
  * skeleton. For infinite scroll / load-more use usePaginatedList instead.
  */

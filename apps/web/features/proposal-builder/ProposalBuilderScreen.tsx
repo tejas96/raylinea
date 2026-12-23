@@ -24,7 +24,7 @@ import { useBuilderMoves } from './hooks/use-builder-moves';
 import '../../lib/focus-screen.css';
 
 /**
- * The proposal builder on the web (`SCR-M06-02`…`SCR-M06-13`): a focus screen — no sidebar, no
+ * The proposal builder on the web: a focus screen — no sidebar, no
  * bottom bar (`lib/focus-screen.tsx`). What it draws is `ProposalBuilderView`'s over
  * `useProposalBuilderScreen` and `proposalBuilderViewSaid`, the phone's too. The web's own parts
  * are the room it measures, the catalog's panels, and the address: a step rides `?step=`, so the
@@ -46,7 +46,7 @@ export function ProposalBuilderScreen({ proposalId }: { proposalId: string }) {
   const title = useRef<FocusHandle | null>(null);
   const said = proposalBuilderViewSaid(t, screen, builderSaidFormatOf(format));
   const { read, leave } = screen;
-  /* Close and closing the tab ask first while a value is not stored (`T-M06-023`). */
+  /* Close and closing the tab ask first while a value is not stored. */
   useLeaveGuard(leave.held, leave.ask);
   const leaveWords = proposalBuilderLeaveWords(t);
   return (

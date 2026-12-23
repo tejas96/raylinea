@@ -19,7 +19,7 @@ import { tenant } from './tenant';
 const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
 
 /**
- * One installation step (`M08-41`, `M08-42`): seeded from the pack, ticked by a named person, with
+ * One installation step: seeded from the pack, ticked by a named person, with
  * an optional free-text "done by" for who did the work.
  *
  * Tenant-scoped, all four always: SELECT, INSERT and UPDATE for `app_user`.
@@ -57,7 +57,7 @@ export const projectInstallStep = pgTable(
 
 /**
  * The crew on a project (ruling 2026-11-10): picked when it is dispatched, and the installers'
- * whole reach — an installer sees the jobs naming them and nothing else (`F2-14`).
+ * whole reach — an installer sees the jobs naming them and nothing else.
  *
  * Tenant-scoped, all four always: SELECT, INSERT, UPDATE (the lead's mark) and DELETE for
  * `app_user` — a new pick replaces the crew.
@@ -78,7 +78,7 @@ export const projectCrewMember = pgTable(
     addedBy: uuid('added_by')
       .notNull()
       .references(() => userAccount.id),
-    /** The crew's lead, whose name and number the customer is given (`F5-68`): one per project. */
+    /** The crew's lead, whose name and number the customer is given: one per project. */
     isLead: boolean('is_lead').notNull().default(false),
   },
   (table) => [

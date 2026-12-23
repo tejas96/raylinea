@@ -7,7 +7,7 @@ import { StudioCheckLine } from './StudioCheckLine';
 import { StudioMapHeightFar } from './StudioMapHeightFar';
 
 /**
- * The roof sheet's one line on the height map (`T-M05-002`, part g, board G21 and G22): where its
+ * The roof sheet's one line on the height map: where its
  * read was unclear, and while the height view is on, how far the map sits above or below the
  * roof at the height in hand — with the amber dot, as every line that asks a look does.
  */

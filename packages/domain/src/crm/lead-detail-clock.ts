@@ -4,7 +4,7 @@ import { localDate, localInstant, MS_PER_DAY } from '../format/zone';
 import { calendarMonthsAfter } from './crm-clock';
 
 /**
- * The days a postponed loss can come back on, offered as one tap each (`M02-54`): a week, a month
+ * The days a postponed loss can come back on, offered as one tap each: a week, a month
  * and three months from today. A month shorter than today's day lands on its last day.
  */
 export interface LeadPostponeDays {
@@ -14,9 +14,9 @@ export interface LeadPostponeDays {
 }
 
 /**
- * The days and moments Lead Detail's acts name, on the tenant's clock (`F1-10`): a visit or a
- * call-back is booked for today or later, a snooze wakes tomorrow at the earliest (`M02-51`), and a
- * postponed loss comes back on a day after today (`M02-54`).
+ * The days and moments Lead Detail's acts name, on the tenant's clock: a visit or a
+ * call-back is booked for today or later, a snooze wakes tomorrow at the earliest, and a
+ * postponed loss comes back on a day after today.
  */
 export interface LeadActDays {
   readonly today: CalendarDate;

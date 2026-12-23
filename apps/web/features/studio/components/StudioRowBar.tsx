@@ -111,7 +111,7 @@ function actsOf({ row, moves, words, picking }: BarFacts & { picking: boolean })
 }
 
 /**
- * The row in hand at the foot (`T-M05-004`, S23, G10): how many panels, what size and tilt, how the roof
+ * The row in hand at the foot: how many panels, what size and tilt, how the roof
  * holds them, and every act a hand on the model does not do — its panels one by one, another panel, a
  * quarter turn, a copy, a split, Delete and the lock. Of several rows (S31) each act is for them all. A
  * held finger says an act's word and does nothing. On a phone the tools are away: Undo stands here.

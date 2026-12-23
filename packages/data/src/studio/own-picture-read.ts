@@ -30,7 +30,7 @@ import {
 } from '@raylinea/domain';
 
 /**
- * Your picture's reading (`T-M05-002d`), the part both platforms share: which reader a file takes,
+ * Your picture's reading, the part both platforms share: which reader a file takes,
  * where a picture first lies, how it is cut, and what a DXF or a PDF holds. A platform's reader draws
  * the pixels and encodes the pieces; every decision is made here, over domain's rules.
  */

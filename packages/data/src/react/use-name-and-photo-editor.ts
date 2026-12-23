@@ -15,7 +15,7 @@ import { useDataLayer } from './context';
 import type { ChosenPicture } from './use-company-logo';
 import { useProfileSend } from './use-profile-send';
 
-/** Profile & preferences' *Edit name* editor (`SCR-M01-11`), as both screens consume it. */
+/** Profile & preferences' *Edit name* editor, as both screens consume it. */
 export interface NameAndPhotoEditor {
   readonly isOpen: boolean;
   /** The flow; after a close it keeps what the editor last drew, so the editor can leave as it was. */

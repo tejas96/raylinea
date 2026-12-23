@@ -6,7 +6,7 @@
  * frontend bundle. `package-index-only` names it explicitly; nothing else in the tree may be
  * imported.
  *
- * `./jobs` is GONE (Track 9, ADR-0025) — BullMQ is removed and nothing replaces this file's
+ * `./jobs` is GONE (Track 9) — BullMQ is removed and nothing replaces this file's
  * former sibling. Do not add one back.
  */
 

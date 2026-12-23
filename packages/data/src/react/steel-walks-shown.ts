@@ -40,7 +40,7 @@ import type {
   WalksOffersView,
 } from './steel-walks-view';
 
-/** The views of the walkways (`T-M05-005`): the list offered, one walkway's sheet, its shape. */
+/** The views of the walkways: the list offered, one walkway's sheet, its shape. */
 
 type Walkway = SteelMarketFacts['walkway'];
 

@@ -44,11 +44,11 @@ import {
 import type { DecodedPiece } from './hooks/use-site-reader';
 
 /**
- * The site's reads off the page's thread (`T-M05-002`, part g; `T-M05-002g`): each drawn roof on
+ * The site's reads off the page's thread (part g): each drawn roof on
  * the height map, so a campus of thirty roofs never stalls a drag; each roof's sunlight, the
  * heaviest maths the studio does; where the scan sees each drawn building; the studio's own
- * line-up of the map; the scan's mesh for LiDAR; the panel maths (`T-M05-004`); the steel and the
- * walkways it offers (`T-M05-005`); and the wiring (`T-M05-006`). Each ask carries its number; its answer the
+ * line-up of the map; the scan's mesh for LiDAR; the panel maths; the steel and the
+ * walkways it offers; and the wiring. Each ask carries its number; its answer the
  * same, with the mesh's and the steel's lists handed over, never copied.
  */
 /** A read's ask with its site map named by number: the map came once, in a `site` message. */

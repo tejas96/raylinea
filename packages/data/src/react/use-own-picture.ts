@@ -19,7 +19,7 @@ import { useRepositories } from './context';
 import { linesAt } from './use-design-picture';
 
 /**
- * Your picture (`T-M05-002d`): a file the person picks, read on the device — or, for a DWG or a
+ * Your picture: a file the person picks, read on the device — or, for a DWG or a
  * binary DXF, on our server — stored with the design and laid on the ground. The device's reader is
  * the platform's (the web reads in a worker); this hook stores what it made, keeps the picture and
  * lays it as one change, so one Undo takes it off.

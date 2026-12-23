@@ -30,7 +30,7 @@ import { ProposalsVersionsRepository } from './proposals.versions.repository';
 import { ProposalsVersionsService } from './proposals.versions.service';
 
 /**
- * The energy source of record (`F8-08`). PVGIS binds everywhere but under TEST, where the memory
+ * The energy source of record. PVGIS binds everywhere but under TEST, where the memory
  * source stands in: a suite must never reach a third party, and a source that does not answer is
  * the fallback path the suite proves by default.
  */
@@ -40,7 +40,7 @@ const energySourceProvider: Provider = {
 };
 
 /**
- * Proposals (`M06`): the one commercial document on a lead — its draft, the server's figures, the
+ * Proposals: the one commercial document on a lead — its draft, the server's figures, the
  * Generate checklist, its versions and their PDF, and the share. The customer's link reaches a
  * shared version through the print service and the link registry it registers with.
  */

@@ -8,7 +8,7 @@ import type { P2 } from './steel-maker-input';
 import { gridBetween, gridOf, type SideGrid, sideMeasureOf } from './steel-maker-roof-site';
 
 /**
- * The lines a tap on a sheet roof sets, as the 3D draws them (`T-M05-005`, `R02`, `R13`, `R15`): the
+ * The lines a tap on a sheet roof sets, as the 3D draws them: the
  * purlins a line of screws gives, each along the eave at its spacing up the slope from the line
  * tapped; a rib or a lap tapped, up the slope through it, and with their spacing known the ribs or
  * laps beside it. Each line runs across its side and is cut at the side's outline. They are read in

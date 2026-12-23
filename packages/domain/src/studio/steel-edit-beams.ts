@@ -4,7 +4,7 @@ import { handWithLines } from './steel-edit-lines';
 import { type LineAt, steelHandsChanged } from './steel-edit-rows';
 
 /**
- * A beam over a thing a leg cannot stand on, changed by hand (`T-M05-005`): put in, sized, moved a line
+ * A beam over a thing a leg cannot stand on, changed by hand: put in, sized, moved a line
  * along or taken away, on its own side of a tent. One Undo step each.
  */
 

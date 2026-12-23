@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { sunRoofsAt } from '../../src/react/site-surface';
 import { box, scanned, TRACED } from './lidar-origin';
 
-/** The shade model stands each drawn roof on its building's ground (`T-M05-002`, G1). */
+/** The shade model stands each drawn roof on its building's ground. */
 const FACTS = { ...IN_FORMATS.roof, storeyHeightM: IN_FORMATS.storeyHeightM };
 const roof = {
   ...TRACED,
@@ -30,7 +30,7 @@ describe('the drawn roofs as the shade model reads them', () => {
     expect(drawn?.scene.levels[0]?.topM).toBeCloseTo(topM, 5);
   });
 
-  it('a thing on a roof casts at its roof’s straight-down place, moved with it (T-M05-003)', () => {
+  it('a thing on a roof casts at its roof’s straight-down place, moved with it', () => {
     const tank = {
       id: 't',
       kind: 'water_tank',

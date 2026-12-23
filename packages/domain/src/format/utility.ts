@@ -1,13 +1,13 @@
 /**
- * `F1-53` — the market's utility directory: the regions a site record selects from and the
+ * The market's utility directory: the regions a site record selects from and the
  * network operators serving each, plus how long that operator's own processes typically take.
  *
- * **Operator and region names are never translated** (`F3-08`), so they are plain strings rather
+ * **Operator and region names are never translated**, so they are plain strings rather
  * than `PackLabel`s: a DISCOM's name is its name in every language, and three copies of it would
  * be three chances to mistype one.
  *
  * A region with no declared operator carries an EMPTY list, not an invented entry. The
- * generic "{region} utility" a picker shows in that case is the SCREEN's (`MS1-03`, `MS1-04`) —
+ * generic "{region} utility" a picker shows in that case is the SCREEN's —
  * a composed sentence with a slot belongs to the translator, not to pack data.
  *
  * An operator's home prices are beside it (`home-tariff.ts`), where its regulator's order was read; an
@@ -29,7 +29,7 @@ export interface UtilityRegion {
 }
 
 /**
- * How long one of the operator's processes usually takes (`F1-53`). This is what makes a wait
+ * How long one of the operator's processes usually takes. This is what makes a wait
  * ATTRIBUTABLE rather than mysterious: the customer link renders "applied {date}, typically
  * {range}" against it, so a stalled project reads as the DISCOM's queue and not as the EPC's
  * silence. The range is data because it is honest to revise it; the sentence is copy.
@@ -46,14 +46,14 @@ export interface UtilityDirectory {
   readonly homeTariffs: readonly HomeTariff[];
 }
 
-/** The operators serving a region — empty where the market declares none (`F1-09`). */
+/** The operators serving a region — empty where the market declares none. */
 export function operatorsForRegion(directory: UtilityDirectory, region: string): readonly string[] {
   return directory.regions.find((declared) => declared.region === region)?.operators ?? [];
 }
 
 /**
  * The operators serving an administrative area, in the directory's order — every region that lies
- * in it, each operator once. Empty where the market declares none (`F1-09`).
+ * in it, each operator once. Empty where the market declares none.
  */
 export function operatorsForArea(directory: UtilityDirectory, area: string): readonly string[] {
   const operators = directory.regions
@@ -68,8 +68,7 @@ export function typicalWait(directory: UtilityDirectory, procedure: string): Uti
 }
 
 /**
- * India — the 37 states and union territories, and the DISCOMs serving them (`F1-53`, `MS1-03`;
- * content from the studio inventory at `Solar-App-POC`). Alphabetical, because a picker renders
+ * India — the 37 states and union territories, and the DISCOMs serving them (content from the studio inventory at `Solar-App-POC`). Alphabetical, because a picker renders
  * this order and a shuffled list reads as a different control.
  *
  * Fourteen regions carry no operator. That is the source's own state, not an omission to fill in
@@ -141,7 +140,7 @@ export const IN_UTILITIES: UtilityDirectory = {
     { region: 'West Bengal', area: 'IN-WB', operators: ['WBSEDCL', 'CESC Kolkata'] },
   ],
   /**
-   * `F1-53` names one process and one range — net-metering approval, three to six weeks — and no
+   * One process has a typical range — net-metering approval, three to six weeks — and no
    * other. The rest are unauthored rather than estimated: a wait a customer reads is a promise,
    * and an invented one turns an honest attribution into a wrong number.
    */

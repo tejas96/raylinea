@@ -1,11 +1,11 @@
 import type { OtpChannel } from '../common';
 
 /**
- * The port a platform-sent message leaves through: the sign-in code (`M01-03`) and the team
- * invite (`M01-12`), both composed from the market pack and handed here with the channel to
+ * The port a platform-sent message leaves through: the sign-in code and the team
+ * invite, both composed from the market pack and handed here with the channel to
  * carry them — SMS, or the user-initiated voice call a code may take. What carries it is an
  * adapter — the development one writes the message to the API log, the IN reference one is
- * MSG91 over registered DLT templates (`F1-43`). Nothing here retries or falls back: a failure
+ * MSG91 over registered DLT templates. Nothing here retries or falls back: a failure
  * is thrown and the caller says so, loudly.
  */
 export interface MessageDeliveryRequest {

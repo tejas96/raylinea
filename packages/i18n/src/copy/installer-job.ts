@@ -1,6 +1,6 @@
 /**
- * The installer's job (`SCR-M08-05`): today's job, how to get in, the steps with their photos —
- * and nothing commercial, ever (`M08-43`).
+ * The installer's job: today's job, how to get in, the steps with their photos —
+ * and nothing commercial, ever.
  */
 import { firstNameOf } from '@raylinea/domain';
 import type { MessageRef, Translator } from '../runtime';

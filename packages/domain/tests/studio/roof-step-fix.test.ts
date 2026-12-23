@@ -196,7 +196,7 @@ describe('the roof step: a length in the box is kept by the next act', () => {
   });
 });
 
-describe('a length that would change a set one names it by its length (T-M05-002)', () => {
+describe('a length that would change a set one names it by its length', () => {
   it('the 8 m typed on the far side holds; the bar says which', () => {
     const roof = drawn.roofs[0];
     if (roof === undefined) throw new Error('no roof');

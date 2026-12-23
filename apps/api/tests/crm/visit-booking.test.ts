@@ -18,7 +18,7 @@ import {
 } from './support';
 
 /**
- * The site-visit booking (`M02-46`, T-M02-014): the lead's record of the visit M04 takes over —
+ * The site-visit booking: the lead's record of the visit M04 takes over —
  * date and time on the company's clock, a surveyor who holds survey, the confirmed address — on
  * the timeline, with the lead at `survey` and the surveyor holding a site-visit task.
  */

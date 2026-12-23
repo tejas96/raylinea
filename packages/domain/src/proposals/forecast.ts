@@ -4,7 +4,7 @@ import { type MinorUnits, sumMinorUnits, wholeMajorUnits } from '../money/minor-
 import { FORECAST_STAGES, type ForecastStage } from './forecast-stage';
 
 /**
- * The forecast (`M13-03`, `T-M13-007`): what the open proposals are worth, weighted by how likely
+ * The forecast: what the open proposals are worth, weighted by how likely
  * each is to close. A projection — expected, not promised — and NEVER in a total with Won: a won
  * deal is not an input here, so the two cannot be summed by this function at all.
  */

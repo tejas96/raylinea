@@ -19,7 +19,7 @@ import { baseError, errorEnvelope, IDEMPOTENCY_KEY_REUSED, unauthenticatedEnvelo
 const c = initContract();
 
 /**
- * The payment-term templates (`M01-54`, `SCR-M01-20`): the tenant's named splits, the one the
+ * The payment-term templates: the tenant's named splits, the one the
  * builder starts from, and the schedule a customer would see on a sample contract. Spread into
  * `tenantSettingsContract`, so each route keeps its key, path and operation id there.
  */
@@ -45,7 +45,7 @@ export const trancheSchedulePreviewRequestSchema = z.object({
 export type TrancheSchedulePreviewRequest = z.infer<typeof trancheSchedulePreviewRequestSchema>;
 
 /**
- * The sample contract and each line's amount on it, worked out on the server (`F4-04`), in the
+ * The sample contract and each line's amount on it, worked out on the server, in the
  * tenant's currency; the amounts are in the request's order and sum to `contract`.
  */
 export const trancheSchedulePreviewSchema = z.object({

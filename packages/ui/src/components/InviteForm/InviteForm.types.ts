@@ -47,9 +47,9 @@ export interface InviteFormWords {
   rolesHeading: TranslatedText;
   /** The role list's spoken name. */
   rolesGroup: TranslatedText;
-  /** The ask beside the heading (`F7-46`): why a role is needed, and that roles can change later. */
+  /** The ask beside the heading: why a role is needed, and that roles can change later. */
   rolesAsk: ExplainerProps;
-  /** The refusal at the top of the role list when *Send invite* is pressed with none ticked (F2-21). */
+  /** The refusal at the top of the role list when *Send invite* is pressed with none ticked. */
   noRole: TranslatedText;
   /** A refusal the form draws in place of the send: its title and the line under it, if any. */
   refusal: (refusal: InviteRefusal) => {
@@ -59,8 +59,8 @@ export interface InviteFormWords {
 }
 
 /**
- * Invite Teammate's form (`SCR-M01-07`): the name, the phone, and the twelve presets as a
- * multi-select `OptionCardGroup` (owner ruling D216). The same form in both lives — the setup step
+ * Invite Teammate's form: the name, the phone, and the twelve presets as a
+ * multi-select `OptionCardGroup` (owner ruling). The same form in both lives — the setup step
  * and Team's editor; each host draws the acts around it.
  */
 export interface InviteFormProps {
@@ -82,7 +82,7 @@ export interface InviteFormProps {
   /**
    * How many times *Send invite* was pressed: each refused press brings the refusal into view again,
    * even when it was already showing and the person scrolled away from it. Web only — the phone's
-   * sheet cannot be scrolled from inside it yet (D294).
+   * sheet cannot be scrolled from inside it yet.
    */
   presses?: number;
   /**
@@ -91,7 +91,7 @@ export interface InviteFormProps {
    * puts its words on the number and keeps the roles; `cap` draws its banner alone. Null: the form.
    */
   refusal?: InviteRefusal | null;
-  /** The banner's own act — the setup step's *Open Team*; Team's editor has none (owner ruling D4 A). */
+  /** The banner's own act — the setup step's *Open Team*; Team's editor has none (owner ruling A). */
   refusalAction?: ReactNode;
   /** Where *Use a different number* sends the focus. */
   phoneRef?: Ref<FocusHandle>;
@@ -110,8 +110,8 @@ export interface InviteEditorWords extends InviteFormWords {
 }
 
 /**
- * The invite in Team's life (`SCR-M01-07` m-team, d-team): one editor over Team — a bottom sheet at
- * 375, a 480 side panel at 1536 (`F7-21`) — with *Cancel* and *Send invite* and the expiry under
+ * The invite in Team's life: one editor over Team — a bottom sheet at
+ * 375, a 480 side panel at 1536 — with *Cancel* and *Send invite* and the expiry under
  * them. Closing keeps nothing: the host resets its form.
  */
 export interface InviteEditorProps {

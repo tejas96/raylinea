@@ -13,7 +13,7 @@ import { checklistNameOf, countLineOf, rowKeyOf } from './Checklist.logic';
 import type { ChecklistProps } from './Checklist.types';
 import { ChecklistRow } from './ChecklistRow.native';
 
-/* The list is a heading on the page (`F7-49`): no fill, no shadow, no ground of its own. Each step
+/* The list is a heading on the page: no fill, no shadow, no ground of its own. Each step
    is the tile, apart from the next by space. */
 const styles = StyleSheet.create({
   shell: { flexDirection: 'column', gap: 14, padding: 22 },
@@ -36,10 +36,9 @@ interface NativeChecklistProps extends ChecklistProps {
 }
 
 /**
- * **The list a coordinator ticks off on a roof** — `M05-76` / `SCR-MS-17`, `MS11-30`, `MS11-35`,
- * `MS10-10`.
+ * **The list a coordinator ticks off on a roof.**
  *
- * **A tick is a server write, not a checkbox flip** (`F8-36`): the box holds its previous state,
+ * **A tick is a server write, not a checkbox flip**: the box holds its previous state,
  * `item.pending` names the act, the row stays operable, and only confirmed data flips it.
  * **A phase heading cannot repeat** — headings are drawn from groups, never from a change
  * detector. **Numbering is counted**, so no second count can disagree with it.

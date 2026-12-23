@@ -5,7 +5,7 @@ import { tapRefusedOf } from './studio-steel-taps';
 type T = Translator['t'];
 
 /**
- * Rain in the weather view of the Structure step (`T-M05-005`, `W05`): the wettest day on these roofs,
+ * Rain in the weather view of the Structure step: the wettest day on these roofs,
  * the drains a person set, and how to set one by a tap on the floor. A figure comes in already in the
  * reader's format with its unit (mm), and a source's name as it is.
  */

@@ -10,7 +10,7 @@ import type { RoofDayShade } from './site-sun-shown';
 import { seenFrom } from './site-sunlight';
 
 /**
- * A roof's shade on one day, read over the whole roof (`T-M05-002`, roof step S1): when any part of
+ * A roof's shade on one day, read over the whole roof (roof step S1): when any part of
  * it is in shade, and when all of it is. The roof's middle alone misses the shade a corner has for
  * hours. Every eye is the shade model's own (`roofEyeAt`) and sees by the chart's own rule
  * (`seenFrom`): the time strip's line and the sun chart's rows read the same times, and Sunlight

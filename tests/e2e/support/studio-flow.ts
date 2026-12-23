@@ -7,8 +7,7 @@ import {
 } from '@raylinea/i18n';
 
 /*
- * The studio's entry screens in words for their phone flows (`SCR-M05-01`, `SCR-M05-02`,
- * `mobile/site-details.yaml`, `mobile/design.yaml`), handed to Maestro by `mobile-cli.ts`, which
+ * The studio's entry screens in words for their phone flows (`mobile/site-details.yaml`, `mobile/design.yaml`), handed to Maestro by `mobile-cli.ts`, which
  * reads no file mid-flow — and the one roof both suites pin.
  */
 

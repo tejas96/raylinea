@@ -62,12 +62,12 @@ export function AppHeader({
           </Text>
         ) : null}
       </View>
-      {/* The global search box (F6-20) — one box, in the shell, never in the page. */}
+      {/* The global search box — one box, in the shell, never in the page. */}
       {search !== undefined ? <View style={styles.search}>{search}</View> : null}
       <View style={search !== undefined ? styles.spacerTight : styles.spacer} />
       <View style={styles.actions}>
         {actions}
-        {/* M02-21 — the tray sits before the bell: the bell says something happened while you
+        {/* The tray sits before the bell: the bell says something happened while you
             were elsewhere, the tray says something is still happening. */}
         {jobs}
         {onNotificationsClick !== undefined && notificationsLabel !== undefined ? (

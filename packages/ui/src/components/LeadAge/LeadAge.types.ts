@@ -1,7 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 
 /**
- * Where a waiting lead stands against the 24-hour escalation (`M02-50`): well inside it, in its
+ * Where a waiting lead stands against the 24-hour escalation: well inside it, in its
  * last quarter, or past it — when the owner has been told.
  */
 export type LeadAgeStanding = 'fresh' | 'nearing' | 'past';
@@ -15,8 +15,8 @@ export interface LeadAgeWords {
 }
 
 /**
- * How long a lead has waited since it was captured (`M02-24`): a triage row's age. Past 24 hours
- * it carries the warning glyph, so the escalation is visible before it fires (`M02-50`); in the
+ * How long a lead has waited since it was captured: a triage row's age. Past 24 hours
+ * it carries the warning glyph, so the escalation is visible before it fires; in the
  * last quarter before it, the clock turns to the warning ink.
  */
 export interface LeadAgeProps {

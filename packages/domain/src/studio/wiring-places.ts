@@ -11,7 +11,7 @@ import type {
 } from './wiring';
 
 /**
- * The places a design's wiring holds (`T-M05-006`), in one walk: a box on a wall, inside or on a roof
+ * The places a design's wiring holds, in one walk: a box on a wall, inside or on a roof
  * goes with its roof, as the panels do (`panel-places.ts`), and one on the ground goes as the ground does,
  * with its own place on each picture. A string names panels and never a place, so it rides with its rows.
  * A field with a new place is added to `wiringPlaced`, and to `wiringToCentimetre` where it faces a way;

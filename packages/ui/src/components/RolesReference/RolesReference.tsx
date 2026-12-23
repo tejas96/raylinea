@@ -18,7 +18,7 @@ const PANEL_RESERVE = { '--hg-roles-panel': `${ROLES_PANEL_WIDTH}px` } as CSSPro
 /**
  * The Roles reference on the web: the head, the counts' banner when they did not load, the twelve
  * tiles — two across in a narrow room, four in a wide one, three beside the open side panel — and
- * the opened role's details. Read-only: no act here changes a role (`M01-21`).
+ * the opened role's details. Read-only: no act here changes a role.
  */
 export function RolesReference({ words, read, title, back = null }: RolesReferenceProps) {
   const [open, setOpen] = useState<RolePreset | null>(null);

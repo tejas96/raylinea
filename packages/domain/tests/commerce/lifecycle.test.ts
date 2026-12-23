@@ -24,7 +24,7 @@ function clock(overrides: Partial<SubscriptionClock>): SubscriptionClock {
   };
 }
 
-describe('nextState — the one machine (M12-04, M12-07, M12-08)', () => {
+describe('nextState — the one machine', () => {
   it('moves a subscription only along the machine’s edges', () => {
     const edges = BILLING_STATES.flatMap((from) =>
       SUBSCRIPTION_CAUSES.flatMap((cause) => {

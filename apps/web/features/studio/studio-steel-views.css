@@ -1,4 +1,4 @@
-/* The Structure step's views of the steel (`T-M05-005`): Parts (`P01`, `P03`, `E35`), the leg plan
+/* The Structure step's views of the steel: Parts (`P01`, `P03`, `E35`), the leg plan
    (`P04`), how it is built (`P06`), the walk (`P07`) and what the customer sees (`P08`). */
 
 /* Parts: its title, × and totals hold still over the list, which alone scrolls, at every width. */

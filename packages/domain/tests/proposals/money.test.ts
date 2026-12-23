@@ -19,7 +19,7 @@ const money = (...args: Parameters<typeof moneyInput>) => {
   return block;
 };
 
-describe('proposalMoney — M06-35’s own case, to the paisa', () => {
+describe('proposalMoney — one case, to the paisa', () => {
   const block = money();
 
   it('₹1,75,000 before tax and ₹15,575 of tax are the ₹1,90,575 typed', () => {
@@ -58,7 +58,7 @@ describe('proposalMoney — M06-35’s own case, to the paisa', () => {
     ]);
   });
 
-  it('every figure reads assumed, a typed price with no design behind it (F8-21)', () => {
+  it('every figure reads assumed, a typed price with no design behind it', () => {
     expect(block.figures.payable).toMatchObject({ text: '₹1,90,575.00', tier: 'assumed' });
     expect(block.figures.incentive?.tier).toBe('assumed');
     expect(block.figures.netCost.text).toBe('₹1,12,575.00');
@@ -87,7 +87,7 @@ describe('proposalMoney — where the company receives the incentive, it comes o
   });
 });
 
-describe('proposalMoney — when the incentive is offered, and when it is claimed (M06-38)', () => {
+describe('proposalMoney — when the incentive is offered, and when it is claimed', () => {
   it.each([
     ['residential on-grid, claimed', {}, {}, true, 7_800_000],
     ['residential hybrid, claimed', { systemType: 'hybrid' as const }, {}, true, 7_800_000],
@@ -111,7 +111,7 @@ describe('proposalMoney — when the incentive is offered, and when it is claime
   });
 });
 
-describe('proposalMoney — a typed price is the authority (T-M06-024)', () => {
+describe('proposalMoney — a typed price is the authority', () => {
   it.each([10_000_00, 12_345_67, 19_057_500, 99_999_99, 1, 100, 33_333_33, 250_000_00])(
     'a price of %i paise adds up to exactly what was typed',
     (typed) => {
@@ -228,7 +228,7 @@ describe('proposalMoney — a discount is pre-tax, and the tax is on what the cu
   });
 });
 
-describe('proposalMoney — the payable floor reads the payable itself (M06-36)', () => {
+describe('proposalMoney — the payable floor reads the payable itself', () => {
   it.each([
     ['a ₹0 price with no discount', { priceInclusive: minorUnits(0) }, 0, true],
     [
@@ -250,7 +250,7 @@ describe('proposalMoney — the payable floor reads the payable itself (M06-36)'
   });
 });
 
-describe('proposalMoney — the margin is on the pre-tax amount (M06-37)', () => {
+describe('proposalMoney — the margin is on the pre-tax amount', () => {
   it.each([
     ['a margin', 15_000_000, 2_500_000, 1429, false],
     ['priced at cost', 17_500_000, 0, 0, false],

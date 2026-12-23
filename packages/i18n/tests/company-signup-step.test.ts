@@ -3,8 +3,8 @@ import { companyStepWords } from '../src/copy/company-signup-step';
 import { createTranslator } from '../src/runtime';
 
 /**
- * Every word company signup's step 3 picks by what holds (`SCR-M01-02`): the plain step's frames,
- * and the join steer that takes the primary's place (`M01-09`). Both platforms draw what this
+ * Every word company signup's step 3 picks by what holds: the plain step's frames,
+ * and the join steer that takes the primary's place. Both platforms draw what this
  * returns and pick nothing themselves.
  */
 describe('companyStepWords', () => {
@@ -91,7 +91,7 @@ describe('companyStepWords', () => {
     },
   );
 
-  /** The resume line belongs to a resumed step that has nothing else to say (`M01-10`). */
+  /** The resume line belongs to a resumed step that has nothing else to say. */
   it.each([
     ['as it opens', {}, null],
     ['resumed', { restored: true }, 'No company was made yet — carry on from here.'],

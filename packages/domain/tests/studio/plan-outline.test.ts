@@ -8,7 +8,7 @@ import {
 } from '../../src/studio/plan-outline';
 import { planOf, withPlan } from './laid-plan';
 
-/** A roof made from a plan's outline: its corners, a tap on it, and a snap to its lines (`T-M05-002d`). */
+/** A roof made from a plan's outline: its corners, a tap on it, and a snap to its lines. */
 
 describe('planOutlineCorners', () => {
   const plan = planOf({ scaleFrom: 'file', metresPerUnit: 0.001 });

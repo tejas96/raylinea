@@ -4,7 +4,7 @@ import type { WiringFault } from '@raylinea/domain';
 type OfBox = Extract<WiringFault, { readonly box: number }>['kind'];
 
 /**
- * The same thing wrong with three inverters or more (`T-M05-006`): one line that counts them, and what follows
+ * The same thing wrong with three inverters or more: one line that counts them, and what follows
  * from it; `null`: what is said of one of them holds for all.
  */
 export const BOXES: Readonly<Record<OfBox, readonly [{ id: string }, { id: string } | null]>> = {
