@@ -22,6 +22,22 @@
   box-shadow: inset 0 0 0 var(--hg-studio-line) var(--line-soft);
 }
 
+.hg-wiring-inputs[data-many="true"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--sp-20) * 2), 1fr));
+  gap: var(--sp-1) var(--sp-3);
+}
+
+/* Its number stands before its strings, with no tile round them. */
+.hg-wiring-inputs[data-many="true"] > .hg-wiring-input {
+  grid-template-columns: var(--sp-5) minmax(0, 1fr);
+  align-items: center;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  font-variant-numeric: tabular-nums;
+}
+
 .hg-wiring-input-name {
   font-size: var(--fs-body-sm);
   color: var(--text-secondary);
@@ -197,7 +213,7 @@
     flex: 1 1 40%;
   }
 
-  .hg-wiring-holes {
+  .hg-wiring-inputs:not([data-many="true"]) .hg-wiring-holes {
     justify-content: flex-end;
   }
 

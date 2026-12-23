@@ -13,7 +13,7 @@ import {
 } from './cable-tree';
 import { type CableWay, type StringCable, wayLengthM } from './cables';
 import type { ModelPoint } from './roof-scene';
-import { endsOnBox, type StringOnBox, type StudioWiring, type WiredString } from './wiring';
+import { endsOnBox, type StudioWiring, type WiredString } from './wiring';
 import type { StringId } from './wiring-ids';
 import { type PanelAt, panelsOfRuns } from './wiring-runs';
 
@@ -53,15 +53,22 @@ function jumpOf({ net, surfaces, rowOf }: Routing, a: PanelAt, b: PanelAt): Cabl
   return between === null ? null : wayThen(wayThen(down.way, between), wayTurned(up.way));
 }
 
-function jumpsOf(routing: Routing, panels: readonly PanelAt[]): readonly CableWay[] {
-  return panels.flatMap((panel, i): CableWay[] => {
+/** A way between two panels that follow each other; `own`: their own leads reach. */
+interface Jump {
+  readonly way: CableWay;
+  readonly own: boolean;
+}
+
+function jumpsOf(routing: Routing, panels: readonly PanelAt[], line: boolean): readonly Jump[] {
+  return panels.flatMap((panel, i): Jump[] => {
     const next = panels[i + 1];
     if (next === undefined) return [];
-    if (panel.row === next.row && leadsJoin(routing.rowOf(panel.row), panel.cell, next.cell)) {
-      return [];
-    }
+    const leads =
+      panel.row === next.row && leadsJoin(routing.rowOf(panel.row), panel.cell, next.cell);
+    // A string's panels join by their own leads there; a line of small inverters is one cable along them all.
+    if (leads && !line) return [];
     const way = jumpOf(routing, panel, next);
-    return way === null ? [] : [wayStraight(way)];
+    return way === null ? [] : [{ way: wayStraight(way), own: leads }];
   });
 }
 
@@ -106,30 +113,22 @@ function wayBeside(routing: Routing, { panel, node, way, on }: EndWay, other: Pa
   return between === null ? null : wayStraight(wayThen(wayThen(down.way, between), on));
 }
 
-/**
- * The two cables of a string to its inverter, first end and last: they run side by side all the way, so
- * lightning finds no wide loop. The end that is nearer leads, and the other one comes to it first.
- */
-function endWays(
+/** The end of a string that is nearer to where its cable goes; `null` where one of the two has no way. */
+function nearerEnd(
   routing: Routing,
   { first, last }: Pick<StringEnds, 'first' | 'last'>,
   goal: CableGoal,
   into: CableWay,
-): readonly CableWay[] | null {
+): { readonly near: EndWay; readonly isFirst: boolean } | null {
   const [one, other] = [first, last].map((panel) => endWay(routing, panel, goal, into));
   if (one == null || other == null) return null;
-  const leads = wayLengthM(one.way) <= wayLengthM(other.way);
-  const near = leads ? one : other;
-  const beside = wayBeside(routing, near, leads ? last : first);
-  if (beside === null) return null;
-  return leads ? [near.way, beside] : [beside, near.way];
+  const isFirst = wayLengthM(one.way) <= wayLengthM(other.way);
+  return { near: isFirst ? one : other, isFirst };
 }
-
-type StringHere = WiredString & { readonly to: StringOnBox };
 
 /** A string with its panels, and the roof its first panel stands on. */
 export interface StringEnds {
-  readonly string: StringHere;
+  readonly string: WiredString;
   readonly panels: readonly PanelAt[];
   readonly first: PanelAt;
   readonly last: PanelAt;
@@ -141,32 +140,45 @@ export function stringEnds(
   strings: readonly WiredString[],
 ): readonly StringEnds[] {
   return strings.flatMap((string): StringEnds[] => {
-    const { to } = string;
     // One the row does not have is read as not there, as the rest of the wiring reads it.
     const panels = panelsOfRuns(string.runs).filter(
       ({ row, cell }) => rowOf(row)?.spots.has(cell) !== false,
     );
     const [first, last] = [panels[0], panels.at(-1)];
-    if (!endsOnBox(to) || first === undefined || last === undefined) return [];
-    const roof = rowOf(first.row)?.roof ?? -1;
-    return [{ string: { ...string, to }, panels, first, last, roof }];
+    if (first === undefined || last === undefined) return [];
+    return [{ string, panels, first, last, roof: rowOf(first.row)?.roof ?? -1 }];
   });
 }
 
-/** One string's cable; `null` where it has no way. */
+const metresOf = (ways: readonly CableWay[]): number =>
+  ways.reduce((sum, way) => sum + wayLengthM(way), 0);
+
+/**
+ * One string's cable; `null` where it has no way. Its two ends run side by side all the way, so lightning finds
+ * no wide loop: the nearer end leads, and the other one comes to it first. A line of small inverters is one
+ * cable, from its last panel on and along all of them: it goes down at the end that is nearer.
+ */
 function stringCable(
   routing: Routing,
   { string, panels, first, last }: StringEnds,
   goal: CableGoal,
   into: CableWay,
 ): StringCable | null {
-  const ends = endWays(routing, { first, last }, goal, into);
-  if (ends === null) return null;
-  const jumps = jumpsOf(routing, panels);
-  const lengths = ends.map(wayLengthM);
-  const metres = [...lengths, ...jumps.map(wayLengthM)].reduce((sum, each) => sum + each, 0);
-  const longestM = Math.max(...lengths);
-  return { string: string.id, box: string.to.box, ends, jumps, metres, longestM };
+  const lead = nearerEnd(routing, { first, last }, goal, into);
+  if (lead === null) return null;
+  const { near, isFirst } = lead;
+  const { id, to } = string;
+  const all = jumpsOf(routing, panels, !endsOnBox(to));
+  const jumps = all.filter(({ own }) => !own).map(({ way }) => way);
+  if (!endsOnBox(to)) {
+    const metres = metresOf([near.way, ...all.map(({ way }) => way)]);
+    return { string: id, box: null, ends: [near.way], jumps, metres, longestM: metres };
+  }
+  const beside = wayBeside(routing, near, isFirst ? last : first);
+  if (beside === null) return null;
+  const ends = isFirst ? [near.way, beside] : [beside, near.way];
+  const longestM = Math.max(...ends.map(wayLengthM));
+  return { string: id, box: to.box, ends, jumps, metres: metresOf([...ends, ...jumps]), longestM };
 }
 
 /** The bent cables of a wiring as points of the net, by their names. */
@@ -208,16 +220,16 @@ export function cablesOnBox(
       }),
     );
     const id = surfaces.floors.find((floor) => floor.roof === roof)?.id ?? '';
-    const box = here[0]?.string.to.box;
-    const pulled = bends.get(`way:${box}:${id}`);
+    const to = here[0]?.string.to;
+    const pulled = to !== undefined && endsOnBox(to) ? bends.get(`way:${to.box}:${id}`) : undefined;
     const goal =
       pulled === undefined
         ? goalFromRoof(net, tree, net.tops.get(roof), starts)
         : goalByNodes(net, pulled, straight);
     for (const each of here) {
       const own = bends.get(`string:${each.string.id}`);
-      const to = own === undefined ? goal : goalByNodes(net, own, straight);
-      made.set(each.string.id, stringCable(routing, each, to, end.into));
+      const by = own === undefined ? goal : goalByNodes(net, own, straight);
+      made.set(each.string.id, stringCable(routing, each, by, end.into));
     }
   }
   return made;

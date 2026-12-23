@@ -3,6 +3,12 @@ import type { WiringAir } from './wiring';
 import type { CablePick } from './wiring-cable-size';
 import type { BoxId, CableName } from './wiring-ids';
 
+/**
+ * What a breaker and its cable serve: each inverter, each line of small ones, a battery, each AC board on its
+ * way to the main one, or all of it.
+ */
+export type FeedsAt = 'box' | 'line' | 'battery' | 'board' | 'main';
+
 /** A line of *Checks* (`T-M05-006`, `E24`), by its kind: the numbers it says (`wiringChecksOf`). */
 export type WiringCheck =
   | { readonly kind: 'cold'; readonly air: WiringAir }
@@ -47,6 +53,8 @@ export type WiringCheck =
       readonly kind: 'surge_dc' | 'surge_ac';
       readonly bothEnds: boolean;
       readonly pastM: number;
+      /** With no meter it stands at the AC board. */
+      readonly atMeter: boolean;
       /** A lightning rod stands on the roof: the part takes a part of a strike too. */
       readonly type: SurgeType;
     }
@@ -56,8 +64,7 @@ export type WiringCheck =
   | { readonly kind: 'dc_inside' }
   | {
       readonly kind: 'breaker';
-      /** `box`: each inverter's own; `main`: the one before the meter. */
-      readonly at: 'box' | 'main';
+      readonly at: FeedsAt;
       /** `null`: more than any breaker there is. */
       readonly breakerA: number | null;
       readonly amps: number;
@@ -67,21 +74,62 @@ export type WiringCheck =
     }
   | {
       readonly kind: 'ac_cable';
-      readonly at: 'box' | 'main';
+      readonly at: FeedsAt;
+      /** The one that loses the most. */
       readonly cable: CableName;
-      readonly pick: CablePick;
+      /** Every size there is among them, the thinnest first. */
+      readonly picks: readonly CablePick[];
       readonly breakerA: number | null;
       readonly lossPercent: number;
     }
   /** An AC cable on a hot roof: it must be of the kind made for 90 °C. */
   | { readonly kind: 'hot_cable'; readonly cable: CableName }
+  /** Where the strings of central inverters come together: how many, each string with its fuse. */
+  | {
+      readonly kind: 'combiners';
+      readonly count: number;
+      /** The most strings on one. */
+      readonly strings: number;
+      /** `null`: more than any of the list. */
+      readonly switchA: number | null;
+      /** Every size there is among their cables, the thinnest first. */
+      readonly picks: readonly CablePick[];
+    }
+  /** The cable from a battery to its inverter; `fuseA` null: past the list. */
+  | {
+      readonly kind: 'battery_cable';
+      readonly cable: CableName;
+      readonly amps: number;
+      /** The datasheet gives no amps: worked out from its kW at its lowest volts. */
+      readonly guessed: boolean;
+      readonly fuseA: number | 'inside' | null;
+      readonly pick: CablePick;
+      readonly lossPercent: number;
+      readonly mostPercent: number;
+    }
+  /** So many small parts under the panels: they win back shade, or `shutsOff`: they only cut a panel off. */
+  | {
+      readonly kind: 'parts';
+      readonly count: number;
+      readonly name: string;
+      readonly shutsOff: boolean;
+    }
+  /** Where a battery never stands; `air`: one of lead gives off gas. */
+  | { readonly kind: 'battery_place'; readonly air: boolean }
+  /** Two inverters that each hold a battery feed two parts of the house, never one. */
+  | { readonly kind: 'battery_apart'; readonly count: number }
+  /** No meter: two cloudy days empty the battery. */
+  | { readonly kind: 'cloudy' }
   | { readonly kind: 'ac_switch'; readonly count: number; readonly pastM: number }
-  | { readonly kind: 'leak'; readonly mA: number }
+  /** The power company asks for it, or, with no meter, only the people in the house need it. */
+  | { readonly kind: 'leak'; readonly mA: number; readonly byCompany: boolean }
   /** What may go out to the street: all of it, up to so many kW, or nothing. */
   | { readonly kind: 'export'; readonly kw: number | null; readonly brands: number }
   | { readonly kind: 'solar_meter' | 'lock_switch' }
   /** The phases of the site's meter; `null`: nobody told, and a check on them is not made. */
   | { readonly kind: 'phases'; readonly phases: 1 | 3 | null }
+  /** No line comes to the house, as a person said. */
+  | { readonly kind: 'no_meter' }
   /** Nobody told the load on the bill: it is not checked. */
   | { readonly kind: 'no_load' }
   /** The market's pack knows no rule of its own for a string's volts. */

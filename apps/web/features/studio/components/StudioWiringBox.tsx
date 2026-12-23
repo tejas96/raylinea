@@ -6,14 +6,23 @@ import { StringPill, WiringAct, WiringNote } from './StudioWiringParts';
 import { inverterName, notSharedSaid } from './wiring-name';
 
 /** An input as it is on the inverter: its strings, each a press, and a + where one more could come. */
-function Input({ input, facts }: { input: InputView; facts: WiringFacts }) {
+function Input({ input, facts, many }: { input: InputView; facts: WiringFacts; many: boolean }) {
   const { moves, editable } = facts.studio.wiring;
   const { string } = facts.words.wiring;
   const name = string.where(null, input.input);
   const { open } = input;
   return (
     <li className="hg-wiring-input" data-free={input.strings.length === 0}>
-      <span className="hg-wiring-input-name">{name}</span>
+      <span className="hg-wiring-input-name">
+        {many ? (
+          <>
+            <span aria-hidden="true">{facts.say.number(input.input)}</span>
+            <span className="hg-spoken-only">{name}</span>
+          </>
+        ) : (
+          name
+        )}
+      </span>
       <span className="hg-wiring-holes">
         {input.strings.map((chip) => (
           <Pressable
@@ -44,7 +53,7 @@ function Input({ input, facts }: { input: InputView; facts: WiringFacts }) {
   );
 }
 
-/** So many inputs lie in two rows of a card as wide as the others: *Done* then stays under the finger. */
+/** From more inputs than this the card is wide and each says its number alone (`E54`): *Done* stays under the finger. */
 const ONE_CARD = 6;
 
 /** One inverter (`A4`, `E45`): the panels on it against its size, its inputs as they are on the case, and its acts. */
@@ -54,6 +63,7 @@ export function StudioWiringBox({ facts, view }: { facts: WiringFacts; view: Box
   const said = words.wiring.box;
   const { box, nth, name, count, fault } = view;
   const alone = count === 1;
+  const many = view.inputs.length > ONE_CARD;
   const full = inverterName(name, words.wiring, say);
   const load = said.load(say.kw(view.panelKw), name.kw === null ? full : say.kw(name.kw));
   const wrong = fault === null ? null : words.wiring.fault.said(fault, count, say);
@@ -61,7 +71,7 @@ export function StudioWiringBox({ facts, view }: { facts: WiringFacts; view: Box
     <WiringCard
       facts={facts}
       part="box"
-      wide={view.inputs.length > ONE_CARD}
+      wide={many}
       title={nth === null ? full : said.name(nth)}
       sub={view.phase === null ? load : said.onPhase(load, view.phase)}
       onClose={moves.close}
@@ -78,6 +88,11 @@ export function StudioWiringBox({ facts, view }: { facts: WiringFacts; view: Box
               label={said.move}
               onPress={() => moves.openMove({ of: 'box', box })}
             />
+            <WiringAct
+              glyph="battery"
+              label={words.wiring.battery.open}
+              onPress={() => moves.openBattery(box)}
+            />
             {alone ? (
               <WiringAct glyph="plus" label={said.add} onPress={() => moves.count(2)} />
             ) : (
@@ -88,9 +103,9 @@ export function StudioWiringBox({ facts, view }: { facts: WiringFacts; view: Box
         act: <DoneButton facts={facts} />,
       }}
     >
-      <ul className="hg-wiring-inputs">
+      <ul className="hg-wiring-inputs" data-many={many}>
         {view.inputs.map((input) => (
-          <Input key={input.input} {...{ input, facts }} />
+          <Input key={input.input} {...{ input, facts, many }} />
         ))}
       </ul>
       {notShared === 'failed' ? <WiringFailed facts={facts} /> : null}

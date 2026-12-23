@@ -1,4 +1,11 @@
-import type { RenewFor, StringId, StudioWiring } from '@raylinea/domain';
+import {
+  type BoxId,
+  batteryAt,
+  type RenewFor,
+  type StringId,
+  type StudioWiring,
+  type WiredBattery,
+} from '@raylinea/domain';
 import type { AskedBox, WiringAskOf, WiringOn } from '@raylinea/domain/studio-kernel';
 import type { InverterOffered } from './inverter-kind-of';
 
@@ -9,6 +16,59 @@ type Facts = CountAsk['models'][number];
 export const factsOf = ({ item, brand, model, spec, filledIn }: InverterOffered): Facts => ({
   ...{ item, brand, model, spec, filledIn },
 });
+
+/** Small inverters of the catalog for the whole roof, or for the panels on no string. */
+export function linesAskOf(
+  on: WiringOn,
+  wiring: StudioWiring,
+  then: RenewFor,
+  catalog: readonly InverterOffered[],
+): WiringAskOf<'lines'> | null {
+  const model = then.to === 'small' ? catalog.find(({ key }) => key === then.key) : undefined;
+  if (then.to !== 'small' || model === undefined) return null;
+  return { ...on, wiring, model, freeOnly: then.free };
+}
+
+/** The inverters that go where fewer will stand, the last ones first: one with a battery of its own goes last. */
+function goingOf(wiring: StudioWiring, count: number): readonly BoxId[] {
+  const last = wiring.boxes.map(({ id }) => id).reverse();
+  const holds = (id: BoxId) => batteryAt(wiring, id) !== null;
+  const go = [...last.filter((id) => !holds(id)), ...last.filter(holds)];
+  return go.slice(0, Math.max(0, last.length - count));
+}
+
+/** The inverters that an act takes away. `keep`: the strings that a person made stay, and their inverters too. */
+function boxesTaken(wiring: StudioWiring, then: RenewFor, keep: boolean): readonly BoxId[] {
+  const all = wiring.boxes.map(({ id }) => id);
+  switch (then.to) {
+    case 'offer':
+      return keep ? [] : all;
+    case 'fewer':
+      return all;
+    case 'small':
+      return then.free ? [] : all;
+    case 'count':
+      return goingOf(wiring, then.count);
+    case 'model':
+      return then.one === null ? goingOf(wiring, then.count) : [];
+    case 'share':
+    case 'without':
+      return [];
+  }
+}
+
+/**
+ * The batteries that go with the inverters an act takes away: it asks a person first. The card of one
+ * inverter that goes says it itself.
+ */
+export function batteriesTaken(
+  wiring: StudioWiring | null,
+  then: RenewFor,
+  keep: boolean,
+): readonly WiredBattery[] {
+  if (wiring === null) return [];
+  return boxesTaken(wiring, then, keep).flatMap((box) => batteryAt(wiring, box) ?? []);
+}
 
 /**
  * The roof shared anew over the inverters a person asked for (`T-M05-006`): one more or one less, another
@@ -31,8 +91,14 @@ export function shareAskOf(
     ...{ ...on, wiring, models, boxes, stays, sizes: [], keep: true },
     ...more,
   });
+  const staying = (count: number) => {
+    const gone = new Set(goingOf(wiring, count));
+    return now.filter(({ was }) => was === undefined || !gone.has(was));
+  };
   switch (then.to) {
+    // Small ones are laid on lines: an ask of its own (`linesAskOf`).
     case 'fewer':
+    case 'small':
       return null;
     case 'offer':
     case 'share':
@@ -46,7 +112,7 @@ export function shareAskOf(
         { length: Math.max(0, then.count - now.length) },
         (): AskedBox => ({ model: last.model, setBy: 'system' }),
       );
-      const boxes = [...now.slice(0, then.count), ...added];
+      const boxes = [...staying(then.count), ...added];
       if (then.same === true) return ask(boxes);
       const brand = models[last.model]?.brand;
       const sizes = catalog.filter((each) => each.brand === brand);
@@ -57,10 +123,11 @@ export function shareAskOf(
       if (picked === undefined) return null;
       const model = models.length;
       const { one } = then;
+      const stay = staying(then.count);
       const boxes =
         one === null
           ? Array.from({ length: then.count }, (_, i): AskedBox => {
-              const was = now[i]?.was;
+              const was = stay[i]?.was;
               return { ...(was === undefined ? {} : { was }), model, setBy: 'person' };
             })
           : now.map(

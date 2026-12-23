@@ -13,8 +13,9 @@ import type { WiringFootShown } from './wiring-screen-view';
 import { shareAskOf } from './wiring-share-ask';
 
 /** The parts that list the catalog: for the whole roof, or for one inverter. */
-const listsModels = (foot: WiringFoot | null): boolean =>
-  foot?.kind === 'models' || foot?.kind === 'free' || foot?.kind === 'remove';
+const LISTS_MODELS: ReadonlySet<WiringFoot['kind']> = new Set([
+  ...(['models', 'free', 'remove', 'shut_off'] as const),
+]);
 
 /** What the parts at the foot ask of the maths while they stand. */
 function useFootAsks(input: {
@@ -30,7 +31,7 @@ function useFootAsks(input: {
   const kind = foot?.kind;
   const one = foot?.kind === 'models' ? foot.one : null;
   const removed = foot?.kind === 'remove' ? foot.box : null;
-  const lists = listsModels(foot);
+  const lists = foot !== null && LISTS_MODELS.has(foot.kind);
   const choicesAsk = useMemo(() => {
     if (!lists || on === null || models === null) return null;
     const at = wiring?.boxes.findIndex(({ id }) => id === one) ?? -1;
@@ -64,15 +65,17 @@ export function useWiringFoot(
   > & {
     readonly foot: WiringFoot | null;
     readonly works: WiringWorks | null;
+    /** The inverters to pick from: off the grid only those that run a house with a battery. */
+    readonly models: WiringFacts['models'];
     readonly ground: PanelGround | null;
     readonly legs: WiringLegs | null;
     readonly state: WiringStepState;
   },
 ): WiringFootShown | null {
-  const { foot, works, facts, ground, legs, state, ...rest } = input;
+  const { foot, works, facts, models, ground, legs, state, ...rest } = input;
   const wiring = rest.stands ? (works?.wiring ?? null) : null;
   const { choices, shared } = useFootAsks({
-    ...{ foot, wiring, on: facts.shareOn, ground, models: facts.models, tries: state.tries },
+    ...{ foot, wiring, on: facts.shareOn, ground, models, tries: state.tries },
   });
   const joined = useWiringJoined({
     ...{ works: foot?.kind === 'free' ? works : null, on: facts.on, legs, ground },

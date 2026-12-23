@@ -3,8 +3,8 @@ import type { GroundBox, TileView } from '@raylinea/domain';
 import { useThree } from '@react-three/fiber';
 import type CameraControlsImpl from 'camera-controls';
 import { useEffect, useState } from 'react';
-import { type Camera, MathUtils, Plane, Raycaster, Vector2, Vector3 } from 'three';
-import { fieldOfView } from '../components/camera-limits';
+import { type Camera, Plane, Raycaster, Vector2, Vector3 } from 'three';
+import { dotMetres } from '../components/camera-limits';
 
 /** The screen's four corners, in the camera's own units (−1 to 1). */
 const CORNERS = [
@@ -36,8 +36,7 @@ function groundViewOf(
     // Scene x runs east and z south.
     corners.push({ east: hit.x / scale, north: -hit.z / scale });
   }
-  const perPoint = (2 * distance * Math.tan(MathUtils.degToRad(fieldOfView() / 2))) / height;
-  return { corners, metresPerPoint: perPoint / scale, pixelRatio };
+  return { corners, metresPerPoint: dotMetres(distance, height) / scale, pixelRatio };
 }
 
 /**

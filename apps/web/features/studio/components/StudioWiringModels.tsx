@@ -11,9 +11,10 @@ import { inverterName } from './wiring-name';
 function lineOf(row: ModelRow, { facts, all, others: rest }: ListFacts): TranslatedText {
   const words = facts.words.wiring.models;
   if (!row.fits) return words.why(row.why);
-  const { count, panels, others, left, load } = row;
+  const { count, panels, others, left, load, lines } = row;
   if (load === 'over') return words.over;
   if (left > 0) return words.most(all - left, all);
+  if (lines !== null) return facts.words.wiring.small.lines(lines.count, lines.longest);
   if (rest > 0) {
     const own = words.onIt(panels[1]);
     return others === null ? own : words.both(own, words.others(others, rest));
@@ -57,7 +58,7 @@ function ModelLine({ row, ...list }: ListFacts & { row: ModelRow }) {
   );
   return (
     <WiringRow
-      lead={<InverterArt count={count} />}
+      lead={<InverterArt count={count} small={row.small === true} />}
       title={inverterName(row, words.wiring, say, count)}
       line={saidOf(row, list)}
       end={end}
@@ -78,6 +79,7 @@ export function StudioWiringModels({
   others,
   failed,
   panels,
+  added,
   onAdd,
 }: {
   facts: WiringFacts;
@@ -87,12 +89,16 @@ export function StudioWiringModels({
   failed: boolean;
   /** The panels to carry. */
   panels: number;
+  /** The one just added to the catalog: it stands first. */
+  added: string | null;
   onAdd: (() => void) | null;
 }) {
   const { studio, words } = facts;
   const { moves } = studio.wiring;
   const said = words.wiring.models;
-  const rows = models ?? [];
+  const rows = [...(models ?? [])].sort(
+    (a, b) => Number(b.key === added) - Number(a.key === added),
+  );
   return (
     <WiringCard
       facts={facts}

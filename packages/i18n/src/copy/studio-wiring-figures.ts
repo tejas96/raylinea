@@ -5,6 +5,7 @@
 export interface WiringFigures {
   readonly number: (value: number) => string;
   readonly kw: (value: number) => string;
+  readonly kwh: (value: number) => string;
   readonly amps: (value: number) => string;
   readonly percent: (value: number) => string;
   /** A percent that is only near: a whole number. */

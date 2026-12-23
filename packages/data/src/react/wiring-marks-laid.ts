@@ -5,7 +5,7 @@ import {
   type ScreenPoint,
   screenRoomOf,
 } from '@raylinea/domain';
-import type { BoxTagged, WiringMark, WiringMarkSaid } from './wiring-marks';
+import type { BoxTagged, WiringMark, WiringMarkSaid } from './wiring-mark';
 
 /**
  * Where the marks of the wiring stand on the screen (`T-M05-006`): each on its thing, never on another,
@@ -67,6 +67,7 @@ type WidthOf = (text: string) => number;
 /** A mark that lies on its own point and never steps aside. */
 const isRound = (said: WiringMarkSaid): boolean =>
   said.of === 'panel' ||
+  said.of === 'part' ||
   said.of === 'dot' ||
   (said.of === 'box' && said.number && said.boxes.length === 1);
 /** One that a person must find: it is laid over what it meets. */
@@ -169,7 +170,7 @@ interface Stood extends Standing {
 
 /**
  * The places of a tag, the best first: its point, then the others along its own thing, then over or under
- * its point where another stands on it. It never lies on a case.
+ * each of them where another stands on it. It never lies on a case.
  */
 function tagPlaces(
   { mark, from }: Standing,
@@ -200,17 +201,17 @@ function tagPlaces(
     });
   const top = under.length === 0 ? from.y : Math.min(...under.map((at) => at.y));
   const y = over ? overAt(top) : from.y;
-  const [first, ...beside] = steps.map((step): Stood => {
-    const box = boxAt({ x, y: y + step * (tagH + GAP_PX) }, wide, tagH);
-    return { mark, from, box, best: step === 0 };
-  });
-  const own = also.flatMap((at): Stood[] => {
+  const own = also.flatMap((at) => {
     const on = screenOf(at);
-    return on === null
-      ? []
-      : [{ mark: { ...mark, at }, from: on, box: boxAt(on, wide, tagH), best: false }];
+    return on === null ? [] : [{ mark: { ...mark, at }, from: on, x: on.x, y: on.y }];
   });
-  return first === undefined ? own : [first, ...own, ...beside];
+  const at = [{ mark, from, x, y }, ...own];
+  const stepped = (step: number) =>
+    at.map((one, i): Stood => {
+      const box = boxAt({ x: one.x, y: one.y + step * (tagH + GAP_PX) }, wide, tagH);
+      return { mark: one.mark, from: one.from, box, best: step === 0 && i === 0 };
+    });
+  return steps.flatMap(stepped);
 }
 
 /** Lays the marks for the view as it stands. */

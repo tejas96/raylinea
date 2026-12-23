@@ -26,8 +26,22 @@ export const StringPill = ({ chip }: { chip: StringChip }) => (
 /** So many side by side at most: past it the number says it. */
 const ARTS_MOST = 3;
 
+/** A small inverter: its panel, and the little case under it. One stands for all. */
+const SmallArt = () => (
+  <span className="hg-inverter-arts" data-count={1}>
+    <svg viewBox="0 0 50 74" className="hg-inverter-art" aria-hidden="true">
+      <rect className="hg-inverter-front" x="4" y="2" width="42" height="46" rx="3" />
+      <path className="hg-inverter-cells" d="M18 2v46M32 2v46M4 17.3h42M4 32.7h42" />
+      <path className="hg-inverter-cables" d="M25 48v6M36 63h8" />
+      <rect className="hg-inverter-case" x="14" y="54" width="22" height="18" rx="4" />
+      <circle className="hg-inverter-light" cx="30" cy="60" r="1.8" />
+    </svg>
+  </span>
+);
+
 /** An inverter as it looks on a wall: its case, its display and the cables under it. Three stand for more. */
-export function InverterArt({ count = 1 }: { count?: number }) {
+export function InverterArt({ count = 1, small = false }: { count?: number; small?: boolean }) {
+  if (small) return <SmallArt />;
   const one = (key: number) => (
     <svg key={key} viewBox="0 0 50 74" className="hg-inverter-art" aria-hidden="true">
       <path className="hg-inverter-cables" d="M12 60v6M19 60v6M26 60v6M33 60v6M39 60v8" />

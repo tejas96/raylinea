@@ -22,7 +22,7 @@ function wrongOf(view: MoveView, facts: WiringFacts): Said | null {
   const no = view.refused ?? blocked;
   if (no !== null) return { glyph: alert, title: words.no(no), tone: 'red' };
   if (gone !== null) {
-    const of = thing.of === 'meter' || thing.of === 'joins' ? thing.of : 'box';
+    const of = thing.of === 'all' || thing.of === 'board' ? 'box' : thing.of;
     return { glyph: alert, title: words.gone(of, gone), tone: 'red' };
   }
   if (rain) return { glyph: alert, title: words.rain, tone: 'red' };
@@ -44,6 +44,7 @@ function nameOf({ thing, count, nth }: MoveView, facts: WiringFacts): Translated
   if (thing.of === 'all') return what.all(count);
   if (thing.of === 'meter') return what.meter;
   if (thing.of === 'joins') return what.joins;
+  if (thing.of === 'battery') return what.battery;
   return thing.of === 'box' ? what.box(nth) : what.board(thing.board.kind);
 }
 
@@ -59,7 +60,7 @@ function headOf(view: MoveView, facts: WiringFacts): Said {
   if (thing.of === 'meter' && guess) {
     return { glyph: 'meter', title: words.meterWhere, tone: null };
   }
-  const warms = thing.of === 'box' || thing.of === 'all';
+  const warms = thing.of === 'box' || thing.of === 'all' || thing.of === 'battery';
   if (!warms) {
     return {
       glyph: isMeter(thing) ? 'meter' : 'box',
@@ -71,6 +72,9 @@ function headOf(view: MoveView, facts: WiringFacts): Said {
   return { glyph: room ? 'house' : 'sun', title, tone: full ? 'amber' : null };
 }
 
+/** What may stand in a room, or in a small one of its own. */
+const hasRoom = ({ of }: MoveView['thing']): boolean => of === 'box' || of === 'battery';
+
 /** The kind of place it stands on. A small room of its own needs air; a room of the house is no bedroom. */
 function whereOf(
   { room, thing }: MoveView,
@@ -78,8 +82,9 @@ function whereOf(
   facts: WiringFacts,
 ): TranslatedText {
   const words = facts.words.wiring.place;
-  if (!room || thing.of !== 'box') return words.on(on);
-  return on === 'ground' ? words.hut : words.bedroom;
+  if (!room || !hasRoom(thing)) return words.on(on);
+  if (on === 'ground') return words.hut;
+  return thing.of === 'battery' ? words.batteryRoom : words.bedroom;
 }
 
 /** What the line asks of the person who holds it; `null` once it hangs where they put it. */
@@ -159,7 +164,7 @@ export function StudioWiringMove({ facts, view }: { facts: WiringFacts; view: Mo
   const undo = footUndoOf(studio, words.undo, phone && studio.canUndo);
   const { thing, back, guess, blue: inBlue } = view;
   const asks = thing.of === 'meter' && guess;
-  const turns = thing.of === 'box' && view.on !== null && view.on !== 'roof';
+  const turns = hasRoom(thing) && view.on !== null && view.on !== 'roof';
   const acts = [undo !== null, turns, back && !inBlue].filter(Boolean).length;
   return (
     <section

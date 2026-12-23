@@ -5,6 +5,7 @@ import type {
   ObjectKind,
   PanelArea,
   RoofName,
+  StoodThing,
 } from '@raylinea/domain';
 
 /** One place of a roof, or the whole of it, as the Panels step speaks of it (`T-M05-004`, S2 to S8). */
@@ -14,8 +15,8 @@ export type WhyAct =
   /** Into the Roof step: its edge gap, its type, or the side to measure. */
   | { readonly kind: 'change_gap' | 'change_type' | 'measure' | 'turn_on' }
   | { readonly kind: 'move_thing' | 'change_thing' }
-  /** Into the Wiring step, with the inverter in hand. */
-  | { readonly kind: 'move_box' }
+  /** Into the Wiring step, with the inverter or the battery in hand. */
+  | { readonly kind: 'move_stood'; readonly of: StoodThing['of'] }
   /** Panels put there at once, the design's other rows as they are. */
   | { readonly kind: 'lift' | 'use_shady' | 'add_more'; readonly count: number }
   /** The card, on this roof, with as many as it holds: more than a few, so it says what they change. */

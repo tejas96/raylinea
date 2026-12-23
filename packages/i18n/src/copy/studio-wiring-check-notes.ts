@@ -1,7 +1,8 @@
 import type { TranslatedText } from '@raylinea/contracts';
-import type { WiringAir, WiringCheck } from '@raylinea/domain';
+import type { CablePick, WiringAir, WiringCheck } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import { assembled } from './assembled';
+import { sentencesOf } from './list-of';
 import type { WiringFigures } from './studio-wiring-figures';
 
 type T = Translator['t'];
@@ -38,6 +39,8 @@ const NOTE = {
   meter1: /*i18n*/ { id: 'The meter is 1-phase' },
   meter3: /*i18n*/ { id: 'The meter is 3-phase' },
   told: /*i18n*/ { id: 'As told for this site' },
+  noMeter: /*i18n*/ { id: 'No meter: no line comes to the house' },
+  noMeterWhy: /*i18n*/ { id: 'Is there a meter? Tell us here' },
   phases: /*i18n*/ { id: '1-phase or 3-phase is not known' },
   phasesWhy: /*i18n*/ { id: 'Look at the meter, then tell us here' },
   noRule: /*i18n*/ { id: 'We know no volt limit for this country' },
@@ -45,15 +48,62 @@ const NOTE = {
   heat: /*i18n*/ { id: 'Panel in the heat: we guess {percent} a degree' },
   volts: /*i18n*/ { id: 'Panel: we guess {volts} V at most' },
   sheet: /*i18n*/ { id: 'Its datasheet does not say it' },
+  combiners: /*i18n*/ {
+    id: '{count, plural, one {# combiner box} other {# combiner boxes}}, {strings, plural, one {# string} other {# strings}} at most on one',
+  },
+  combinersWhy: /*i18n*/ { id: 'A fuse for each string, a {amps} switch, {size} cable' },
+  combinersPast: /*i18n*/ { id: 'A fuse for each string, {size} cable. No switch is big enough' },
+  battery: /*i18n*/ { id: 'Battery cable {size}, {percent} lost' },
+  batteryFuse: /*i18n*/ { id: 'Fuse {fuse}, for {amps}' },
+  batteryFuseIn: /*i18n*/ { id: 'Its fuse is inside the battery. {amps} flow' },
+  batteryFuseNone: /*i18n*/ { id: 'No fuse is big enough for {amps}. An engineer splits it' },
+  batteryGuess: /*i18n*/ { id: 'We worked the current out from its kW' },
+  batteryPlace: /*i18n*/ { id: 'Where the battery never stands' },
+  batteryPlaceWhy: /*i18n*/ {
+    id: 'In a bedroom or living room, under the stairs or on the way out',
+  },
+  batteryAir: /*i18n*/ { id: 'It gives off gas: it needs fresh air' },
+  apart: /*i18n*/ {
+    id: '{count, plural, other {# batteries, each for its own part of the house}}',
+  },
+  apartWhy: /*i18n*/ { id: 'In a power cut two inverters never feed one part together' },
+  cloudy: /*i18n*/ { id: 'Two cloudy days empty the battery' },
+  cloudyWhy: /*i18n*/ { id: 'A generator helps' },
   bridge: /*i18n*/ {
     id: '{count, plural, one {# cable goes over a walkway} other {# cables go over a walkway}}',
   },
   bridgeWhy: /*i18n*/ { id: 'Put a small bridge over it, so nobody trips' },
   ground: /*i18n*/ { id: 'On the ground: 50 cm above the highest water' },
+  parts: /*i18n*/ { id: '{count, plural, one {# optimiser: {name}} other {# optimisers: {name}}}' },
+  partsWhy: /*i18n*/ { id: 'One under each panel in shade' },
+  shutParts: /*i18n*/ {
+    id: '{count, plural, one {# shut-off part: {name}} other {# shut-off parts: {name}}}',
+  },
+  shutPartsWhy: /*i18n*/ { id: 'One under each panel' },
   groundWhy: /*i18n*/ {
     id: 'Armoured cable, 60 cm deep, warning tape over it, 30 cm from other cables',
   },
 } as const;
+
+const METALS = {
+  copper: /*i18n*/ { id: '{size} copper' },
+  aluminium: /*i18n*/ { id: '{size} aluminium' },
+} as const;
+
+/**
+ * "10 mm², 16 mm² copper", or "2 × 300 mm² aluminium" side by side: a size alone may be bought in the wrong
+ * metal.
+ */
+export function sizesSaid(t: T, picks: readonly CablePick[], say: WiringFigures): TranslatedText {
+  const sizeOf = ({ mm2, sideBySide }: CablePick) =>
+    sideBySide > 1 ? `${say.number(sideBySide)} × ${say.mm2(mm2)}` : say.mm2(mm2);
+  const metals = [...new Set(picks.map(({ metal }) => metal))];
+  const said = metals.map((metal) => {
+    const sizes = picks.filter((pick) => pick.metal === metal);
+    return t(METALS[metal], { size: sizes.map(sizeOf).join(', ') });
+  });
+  return assembled(said.join(', '));
+}
 
 type NoteOf<Kind extends WiringCheck['kind']> = WiringCheck & { readonly kind: Kind };
 interface Note {
@@ -63,6 +113,7 @@ interface Note {
 
 /** The lines of these kinds, each in two: what it is, and what follows from it. */
 export const CHECK_NOTES = {
+  no_meter: (t: T): Note => ({ title: t(NOTE.noMeter), line: t(NOTE.noMeterWhy) }),
   no_load: (t: T): Note => ({ title: t(NOTE.load), line: t(NOTE.loadWhy) }),
   phases: (t: T, { phases }: NoteOf<'phases'>): Note =>
     phases === null
@@ -76,6 +127,47 @@ export const CHECK_NOTES = {
         : t(NOTE.volts, { volts: say.number(value) }),
     line: t(NOTE.sheet),
   }),
+  parts: (t: T, { count, name, shutsOff }: NoteOf<'parts'>): Note => ({
+    title: t(shutsOff ? NOTE.shutParts : NOTE.parts, { count, name }),
+    line: t(shutsOff ? NOTE.shutPartsWhy : NOTE.partsWhy),
+  }),
+  combiners: (
+    t: T,
+    { count, strings, switchA, picks }: NoteOf<'combiners'>,
+    say: WiringFigures,
+  ): Note => ({
+    title: t(NOTE.combiners, { count, strings }),
+    line:
+      switchA === null
+        ? t(NOTE.combinersPast, { size: sizesSaid(t, picks, say) })
+        : t(NOTE.combinersWhy, { amps: say.amps(switchA), size: sizesSaid(t, picks, say) }),
+  }),
+  battery_cable: (t: T, check: NoteOf<'battery_cable'>, say: WiringFigures): Note => {
+    const { fuseA, guessed, pick, lossPercent } = check;
+    const amps = say.amps(check.amps);
+    const size = sizesSaid(t, [pick], say);
+    const fuse =
+      fuseA === null
+        ? t(NOTE.batteryFuseNone, { amps })
+        : fuseA === 'inside'
+          ? t(NOTE.batteryFuseIn, { amps })
+          : t(NOTE.batteryFuse, { fuse: say.amps(fuseA), amps });
+    return {
+      title: t(NOTE.battery, { size, percent: say.percent(lossPercent) }),
+      line: guessed ? sentencesOf(t, fuse, t(NOTE.batteryGuess)) : fuse,
+    };
+  },
+  battery_place: (t: T, { air }: NoteOf<'battery_place'>): Note => ({
+    title: t(NOTE.batteryPlace),
+    line: air
+      ? sentencesOf(t, t(NOTE.batteryPlaceWhy), t(NOTE.batteryAir))
+      : t(NOTE.batteryPlaceWhy),
+  }),
+  battery_apart: (t: T, { count }: NoteOf<'battery_apart'>): Note => ({
+    title: t(NOTE.apart, { count }),
+    line: t(NOTE.apartWhy),
+  }),
+  cloudy: (t: T): Note => ({ title: t(NOTE.cloudy), line: t(NOTE.cloudyWhy) }),
   bridge: (t: T, { count }: NoteOf<'bridge'>): Note => ({
     title: t(NOTE.bridge, { count }),
     line: t(NOTE.bridgeWhy),

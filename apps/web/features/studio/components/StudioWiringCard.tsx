@@ -126,9 +126,39 @@ export interface WiringChoice<Key extends string> {
   readonly art?: ReactNode;
 }
 
+/** The card's button, where it does not simply say the way that is picked; `off`: not yet. */
+export interface WiringChoiceAct {
+  readonly label: TranslatedText;
+  readonly off: boolean;
+}
+
+/** The card's one button: it says the way that is picked, or what the card says of it. */
+const ChooseButton = ({
+  title,
+  act,
+  pending,
+  onClick,
+}: {
+  title: TranslatedText;
+  act: WiringChoiceAct | null;
+  pending: boolean;
+  onClick: () => void;
+}) => (
+  <Button
+    variant="primary"
+    size="md"
+    loading={pending}
+    disabled={act?.off === true}
+    {...{ onClick }}
+  >
+    {act?.label ?? title}
+  </Button>
+);
+
 /**
  * A question with a few ways out: the first one is picked, a press picks another, and the card's button says
  * and does the one picked. With `atOnce` none is picked for the person, and a press on a way is the answer.
+ * With `onPick` the way picked is `now`: the house shows what it would do.
  */
 export function WiringChoices<Key extends string>({
   facts,
@@ -139,7 +169,10 @@ export function WiringChoices<Key extends string>({
   note = null,
   pending = false,
   now = null,
+  act = null,
+  tools = null,
   atOnce = false,
+  onPick,
   onClose,
   onChoose,
 }: {
@@ -153,41 +186,47 @@ export function WiringChoices<Key extends string>({
   pending?: boolean;
   /** The one that is picked as the card opens; `null`: the first. */
   now?: Key | null;
+  act?: WiringChoiceAct | ((key: Key) => WiringChoiceAct | null) | null;
+  /** Acts at the foot's start. */
+  tools?: ReactNode;
   atOnce?: boolean;
+  onPick?: (key: Key) => void;
   onClose: () => void;
   onChoose: (key: Key) => void;
 }) {
   const row = useRef<HTMLDivElement>(null);
   const [asked, setAsked] = useState<Key | null>(now);
   const [first] = choices;
-  if (first === undefined) return null;
-  const picked = choices.find(({ key }) => key === asked) ?? (atOnce ? null : first);
+  const at = onPick === undefined ? asked : now;
+  // Nothing to pick from: the card says why, and its button waits.
+  const picked = choices.find(({ key }) => key === at) ?? (atOnce ? null : (first ?? null));
+  const pick = onPick ?? setAsked;
   const press = (key: Key) => {
-    setAsked(key);
+    pick(key);
     if (atOnce) onChoose(key);
   };
   const walk = radioWalk(
     row,
     choices.map(({ key }) => () => {
-      if (!atOnce) setAsked(key);
+      if (!atOnce) pick(key);
     }),
   );
   return (
     <WiringCard
       {...{ facts, part, title, onClose }}
       undo={false}
+      busy={pending && first === undefined}
       foot={{
         hint,
+        tools,
         act:
           picked === null || atOnce ? null : (
-            <Button
-              variant="primary"
-              size="md"
-              loading={pending}
+            <ChooseButton
+              title={picked.title}
+              act={typeof act === 'function' ? act(picked.key) : act}
+              pending={pending}
               onClick={() => onChoose(picked.key)}
-            >
-              {picked.title}
-            </Button>
+            />
           ),
       }}
     >
@@ -205,7 +244,7 @@ export function WiringChoices<Key extends string>({
             accessibilityRole="radio"
             disabled={atOnce && pending}
             accessibilityState={{ checked: key === picked?.key }}
-            focusGroup={{ tabbable: key === (picked ?? first).key, onKey: walk(i) }}
+            focusGroup={{ tabbable: key === (picked ?? first)?.key, onKey: walk(i) }}
             onPress={() => press(key)}
           >
             {art}

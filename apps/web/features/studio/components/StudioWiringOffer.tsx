@@ -4,9 +4,12 @@ import { Button, Pressable, ShellGlyph, type ShellGlyphName } from '@raylinea/ui
 import { useRef } from 'react';
 import { radioWalk } from '../hooks/radio-walk';
 import { StudioPanelsNotice } from './StudioPanelsNotice';
+import { AloneCard } from './StudioWiringAlone';
 import { WiringCard, type WiringFacts } from './StudioWiringCard';
 import { NoneFits, noticeOf, type OfferFacts } from './StudioWiringNone';
 import { InverterArt, WiringNote } from './StudioWiringParts';
+import { StudioWiringFew } from './StudioWiringSmall';
+import { stringsAndLines } from './StudioWiringStrings';
 import { inverterSize } from './wiring-name';
 
 /** One inverter, or so many, that carry the roof. */
@@ -31,7 +34,7 @@ function Tile({
       focusGroup={{ tabbable, onKey }}
       onPress={() => studio.wiring.moves.pick(tile.pick)}
     >
-      <InverterArt count={tile.count} />
+      <InverterArt count={tile.count} small={tile.small === true} />
       <span className="hg-wiring-said">
         <b>{inverterSize(tile, words, say, tile.count)}</b>
         <small>{tile.brand}</small>
@@ -108,10 +111,10 @@ function Tiles({ facts, offer }: OfferFacts) {
 /** The four numbers from the sun to the meter: how many panels, strings, inverters, and the meter's phases. */
 function Figures({ facts, offer, figures }: OfferFacts & { figures: OfferFigures }) {
   const { words, say, studio } = facts;
-  const { offer: said, bar, meter } = words.wiring;
+  const { offer: said, meter } = words.wiring;
   const { moves } = studio.wiring;
   const picked = offer.tiles.find((tile) => tile.picked);
-  const strings = bar.line(figures.strings, null);
+  const strings = stringsAndLines(figures.strings, figures.lines, words.wiring);
   const inverter =
     picked === undefined
       ? say.kw(figures.acKw)
@@ -128,7 +131,8 @@ function Figures({ facts, offer, figures }: OfferFacts & { figures: OfferFigures
       ['meter', phase],
     ],
   ];
-  const asks = figures.phases === null;
+  // A house no line comes to has no meter to ask about.
+  const asks = figures.phases === null && offer.alone === null;
   return (
     <Pressable
       className="hg-wiring-flow"
@@ -157,9 +161,12 @@ function Figures({ facts, offer, figures }: OfferFacts & { figures: OfferFigures
 }
 
 /** What stands at the offer's foot in small: what stays until the yes, or who signs. */
-function hintOf({ off, over, state }: OfferView, words: WiringFacts['words']['wiring']['offer']) {
+function hintOf(
+  { off, over, state, heights }: OfferView,
+  words: WiringFacts['words']['wiring']['offer'],
+) {
   // The card's look brings it in late: a small roof is done before it is read.
-  if (state === 'coming') return words.slow;
+  if (state === 'coming') return heights ? words.heights : words.slow;
   if (off > 0) return null;
   return over ? words.over : words.engineer;
 }
@@ -269,5 +276,8 @@ export function StudioWiringOffer({
       />
     );
   }
-  return offer.state === 'none' ? <NoneFits {...props} /> : <OfferCard {...props} />;
+  if (offer.state === 'few') return <StudioWiringFew facts={facts} offer={offer} />;
+  if (offer.state === 'none') return <NoneFits {...props} />;
+  const { alone } = offer;
+  return alone === null ? <OfferCard {...props} /> : <AloneCard {...{ facts, offer, alone }} />;
 }

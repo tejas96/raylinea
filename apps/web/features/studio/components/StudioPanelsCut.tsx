@@ -12,10 +12,10 @@ interface CutFacts {
   readonly phone: boolean;
 }
 
-/** The step that can change what is in the way: the thing's own, the inverter's, or the roof's. */
+/** The step that can change what is in the way: the thing's own, that of an inverter or a battery, or the roof's. */
 function ChangeIt({ cut, moves, words }: CutFacts) {
   const { panel } = words;
-  const { thing, box, roof, why } = cut;
+  const { thing, stood, roof, why } = cut;
   if (thing !== null) {
     return (
       <Button variant="secondary" size="md" onClick={() => moves.changeAt({ thing: thing.id })}>
@@ -23,10 +23,10 @@ function ChangeIt({ cut, moves, words }: CutFacts) {
       </Button>
     );
   }
-  if (box !== null) {
+  if (stood !== null) {
     return (
-      <Button variant="secondary" size="md" onClick={() => moves.changeAt({ box })}>
-        {panel.moveBox}
+      <Button variant="secondary" size="md" onClick={() => moves.changeAt({ stood })}>
+        {panel.moveStood[stood.of]}
       </Button>
     );
   }

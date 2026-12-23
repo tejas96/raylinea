@@ -35,7 +35,7 @@ function wiringHolderOf(foot: WiringFootShown | null): string | null {
 
 /** The step that can change what stands in the way of a panel. */
 const stepThatChanges = (at: ChangeAt): StepInHand => {
-  if ('box' in at) return 'wiring';
+  if ('stood' in at) return 'wiring';
   return 'roof' in at ? 'roof' : 'objects';
 };
 
@@ -71,7 +71,7 @@ export function useLaterSteps(
       if (!toStep(stepThatChanges(at))) return;
       setSentBy(from);
       if ('thing' in at) objects.screen.moves.pick(at.thing);
-      if ('box' in at) sendBox(at.box);
+      if ('stood' in at) wiring.screen.moves.openMove(at.stood);
       if ('roof' in at) input.openRoof(at);
     },
     comeBack: () => toStep(sentBy ?? 'panels'),
@@ -88,11 +88,6 @@ export function useLaterSteps(
     leadsBack: sentBy !== null && steps.step === 'wiring',
     comeBack: () => void toStep(sentBy ?? 'wiring'),
   });
-  /** An inverter in the way of a panel, opened in *Move* there. */
-  const sendBox = (box: string) => {
-    const mine = input.document?.wiring?.boxes.find(({ id }) => id === box);
-    if (mine !== undefined) wiring.screen.moves.openMove({ of: 'box', box: mine.id });
-  };
   const measure = useStudioMeasure({
     ...{ view: input.view, grids: site.grids, lineUp: site.lineUp, scene: input.scene },
     ...{ lidarOn: input.lidarOn, scan: input.scan, shown: input.shown, step: steps.step },

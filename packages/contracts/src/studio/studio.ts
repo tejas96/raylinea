@@ -211,6 +211,7 @@ export const studioContract = c.router({
     pathParams: designParamsSchema,
     summary:
       'What the height map, the building data, the far hills and the time zone say of the design’s site — and what did not answer',
+    metadata: GROWING_BODY,
     responses: { 200: siteDataSchema, 401: unauthenticatedEnvelope, 404: notFound },
   },
   sunYield: {

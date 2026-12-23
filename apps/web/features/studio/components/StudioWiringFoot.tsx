@@ -1,10 +1,16 @@
 'use client';
 import type { SteadyStudio } from '@raylinea/data/react';
 import type { StudioCanvasWords } from '@raylinea/i18n';
-import { type Ref, useState } from 'react';
+import { type Ref, useEffect, useState } from 'react';
 import { AddItemPanel, ImportPanel } from '../../catalog-settings';
 import { useSteelFootFocus } from '../hooks/use-steel-foot-focus';
 import { useWiringFigures } from '../hooks/use-wiring-figures';
+import {
+  StudioWiringBatteries,
+  StudioWiringBattery,
+  StudioWiringHybrid,
+} from './StudioWiringBattery';
+import { StudioWiringBoard } from './StudioWiringBoards';
 import { StudioWiringBox } from './StudioWiringBox';
 import { StudioWiringBoxes, StudioWiringRemove } from './StudioWiringBoxes';
 import { StudioWiringCable } from './StudioWiringCable';
@@ -21,6 +27,7 @@ import { StudioWiringMove } from './StudioWiringMove';
 import { StudioWiringNumber } from './StudioWiringNumber';
 import { StudioWiringOffer } from './StudioWiringOffer';
 import { StudioWiringShade } from './StudioWiringShade';
+import { StudioWiringShutOff } from './StudioWiringSmall';
 import { StudioWiringString } from './StudioWiringString';
 import {
   StudioWiringFree,
@@ -30,7 +37,15 @@ import {
 } from './StudioWiringStrings';
 
 /** The part that stands, by its kind. */
-function Part({ facts, onAdd }: { facts: WiringFacts; onAdd: (() => void) | null }) {
+function Part({
+  facts,
+  added,
+  onAdd,
+}: {
+  facts: WiringFacts;
+  added: string | null;
+  onAdd: (() => void) | null;
+}) {
   const { foot, panels } = facts.studio.wiring;
   switch (foot?.kind) {
     case undefined:
@@ -40,7 +55,7 @@ function Part({ facts, onAdd }: { facts: WiringFacts; onAdd: (() => void) | null
     case 'offer':
       return <StudioWiringOffer {...{ facts, onAdd, ...foot }} />;
     case 'models':
-      return <StudioWiringModels {...{ facts, onAdd, panels, ...foot }} />;
+      return <StudioWiringModels {...{ facts, onAdd, added, panels, ...foot }} />;
     case 'string':
       return <StudioWiringString key={foot.string.id} facts={facts} view={foot.string} />;
     case 'strings':
@@ -48,7 +63,7 @@ function Part({ facts, onAdd }: { facts: WiringFacts; onAdd: (() => void) | null
     case 'box':
       return <StudioWiringBox facts={facts} view={foot.box} />;
     case 'boxes':
-      return <StudioWiringBoxes facts={facts} view={foot.boxes} near={foot.near} />;
+      return <StudioWiringBoxes facts={facts} view={foot.boxes} />;
     case 'remove':
       return <StudioWiringRemove facts={facts} view={foot.remove} />;
     case 'place':
@@ -75,9 +90,36 @@ function Part({ facts, onAdd }: { facts: WiringFacts; onAdd: (() => void) | null
       return <StudioWiringPhases {...{ facts, ...foot }} />;
     case 'load':
       return <StudioWiringLoad {...{ facts, ...foot }} />;
+    case 'battery':
+      return <StudioWiringBattery facts={facts} battery={foot.battery} />;
+    case 'batteries':
+      return <StudioWiringBatteries facts={facts} batteries={foot.batteries} />;
+    case 'hybrid':
+      return <StudioWiringHybrid facts={facts} hybrid={foot.hybrid} />;
+    case 'board':
+      return <StudioWiringBoard facts={facts} board={foot.board} />;
+    case 'shut_off':
+      return <StudioWiringShutOff facts={facts} shutOff={foot.shutOff} />;
     case 'renew':
       return <StudioWiringRenew {...{ facts, ...foot }} />;
   }
+}
+
+/**
+ * An inverter just added to the catalog with *Add and select*: picked in the open list as soon as the list
+ * knows what it would carry here. One that cannot work here stays the first row, with its reason.
+ */
+function useInverterAdded({ wiring: { foot, moves } }: SteadyStudio) {
+  const [key, put] = useState<string | null>(null);
+  const models = foot?.kind === 'models' ? foot.models : null;
+  const fits = models?.some((row) => row.key === key && row.fits) === true;
+  const listed = foot?.kind === 'models';
+  useEffect(() => {
+    if (key === null) return;
+    if (fits) moves.model(key);
+    if (fits || !listed) put(null);
+  }, [key, fits, listed, moves]);
+  return { key, put };
 }
 
 /**
@@ -99,18 +141,22 @@ export function StudioWiringFoot({
   const footRef = useSteelFootFocus(given);
   const say = useWiringFigures(studio.units);
   const [adding, setAdding] = useState<'one' | 'many' | null>(null);
+  const added = useInverterAdded(studio);
   const { rights } = studio.panels;
   const facts: WiringFacts = { studio, words, phone, footRef, say };
   return (
     <>
-      <Part facts={facts} onAdd={rights.adds ? () => setAdding('one') : null} />
+      <Part facts={facts} added={added.key} onAdd={rights.adds ? () => setAdding('one') : null} />
       {adding === 'one' ? (
         <AddItemPanel
           kind="inverter"
           caller="picker"
           priced={rights.prices}
           onClose={() => setAdding(null)}
-          onAdded={() => setAdding(null)}
+          onAdded={(item) => {
+            setAdding(null);
+            added.put(item.id);
+          }}
           onSpreadsheet={() => setAdding('many')}
         />
       ) : null}

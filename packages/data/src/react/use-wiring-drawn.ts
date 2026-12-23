@@ -9,10 +9,9 @@ import {
   panelKey,
   panelsMoved,
   panelsOfRuns,
-  SMALL_CASE,
   type StudioDocument,
   type StudioWiring,
-  standSizeOf,
+  sizeOfThing,
   stringHolds,
   type WirePlace,
   type WiringCables,
@@ -80,7 +79,7 @@ function cablesDrawn(
   const open: CableName | null = foot?.kind === 'cable' ? foot.cable : null;
   const nths = new Map(read.map(({ string, nth }) => [string.id, nth]));
   const lanes = lanesOf(cables);
-  const drawnIn = (way: CableWay, joins = false) => pointsInLane(way, lanes.get(way) ?? 0, joins);
+  const drawnIn = (way: CableWay, out = false) => pointsInLane(way, lanes.get(way) ?? 0, out);
   const strings = cables.strings.flatMap(({ string, ends, jumps }) => {
     const nth = nths.get(string);
     if (nth === undefined) return [];
@@ -91,24 +90,35 @@ function cablesDrawn(
       points: drawnIn(way),
     }));
   });
-  const grid = cables.grid.flatMap(({ goes, boxes, way }) => {
-    const [box] = boxes;
-    if (box === undefined) return [];
-    const named: CableName =
-      goes === 'to_meter'
-        ? 'meter'
-        : cableNameOf({ of: goes === 'to_board' ? 'box' : 'board', box });
-    const mine = named === open;
+  const own = (cable: CableName, way: CableWay, out = false): CableDrawn => {
+    const mine = cable === open;
     const faint = picked !== null && !mine;
+    return { cable, nth: null, points: drawnIn(way, out), picked: mine, faint };
+  };
+  return [
+    ...strings,
+    ...cables.combiners.map(({ box, nth, way }) =>
+      own(cableNameOf({ of: 'combiner', box, nth }), way),
+    ),
+    ...cables.batteries.map(({ box, way }) => own(cableNameOf({ of: 'battery', joins: box }), way)),
     // A board has the one cable of an inverter: that ends in its middle.
-    return [{ cable: named, nth: null, points: drawnIn(way, true), picked: mine, faint }];
-  });
-  return [...strings, ...grid];
+    ...cables.grid.map(({ cable, way }) => own(cable, way, true)),
+  ];
 }
 
 const NO_PANELS: readonly PanelAt[] = [];
 
-/** The studio's own places for an inverter or a meter whose wall is gone: they show in blue. */
+/** Whether the wall or the roof of a thing is gone. */
+function goneOf({ faults, places, batteries }: WiringWorks, thing: InHand): boolean {
+  if (thing.of === 'box') return places.get(thing.box)?.gone === true;
+  if (thing.of === 'battery') return batteries.get(thing.joins)?.gone === true;
+  return (
+    thing.of === 'meter' &&
+    faults.some((fault) => fault.kind === 'meter_gone' && fault.of === 'meter')
+  );
+}
+
+/** The studio's own places for an inverter, a battery or a meter whose wall is gone: they show in blue. */
 function homesDrawn(
   works: WiringWorks | null,
   surfaces: CableSurfaces | null,
@@ -116,15 +126,8 @@ function homesDrawn(
   homes: readonly WirePlace[] | null,
 ): WiringDrawn['homes'] {
   if (works === null || surfaces === null || homes === null) return [];
-  if (thing?.of !== 'box' && thing?.of !== 'meter') return [];
-  const box = thing.of === 'box' ? thing.box : null;
-  const gone =
-    box === null
-      ? works.faults.some((fault) => fault.kind === 'meter_gone' && fault.of === 'meter')
-      : works.places.get(box)?.gone === true;
-  if (!gone) return [];
-  const spec = works.read.boxes.find((each) => each.box.id === box)?.model.spec;
-  const size = spec === undefined ? SMALL_CASE : standSizeOf(spec);
+  if (thing === null || thing.of === 'all' || !goneOf(works, thing)) return [];
+  const size = sizeOfThing(works.wiring, thing);
   return homes.flatMap((home) => {
     const pose = wiredPoseOf(surfaces, home, size);
     return pose === null ? [] : [{ pose, size }];
@@ -139,15 +142,18 @@ function handOf(foot: WiringFoot | null, editable: boolean): WiringDrawn['hand']
   return foot?.kind === 'string' ? 'paint' : null;
 }
 
+/** Past so many small parts a mark on each says nothing, and the picture is full of them. */
+const PARTS_MARKED = 60;
+
 /**
- * The strings with their cables, and the shaded panels of the one whose shade is in hand. Of what is carried
+ * The strings with their cables, the small parts under them, and the shaded panels of the one whose shade is in hand. Of what is carried
  * only the places are new: neither a string nor a cable is drawn again for it.
  */
 function useStringsDrawn(
   works: WiringWorks | null,
   foot: WiringFoot | null,
   shades: ReadonlyMap<string, number>,
-): Pick<WiringDrawn, 'strings' | 'cables' | 'dark'> {
+): Pick<WiringDrawn, 'strings' | 'cables' | 'dark' | 'parts'> {
   const read = works?.read.strings ?? null;
   const ways = works?.cables ?? null;
   const strings = useMemo(
@@ -163,7 +169,13 @@ function useStringsDrawn(
     const mine = read?.find(({ string }) => string.id === shaded);
     return mine?.panels.filter((panel) => shades.has(panelKey(panel))) ?? NO_PANELS;
   }, [read, shaded, shades]);
-  return { strings, cables, dark };
+  const under =
+    foot === null || foot.kind === 'shade' ? works?.wiring.optimisers?.under : undefined;
+  const parts = useMemo(() => {
+    const panels = panelsOfRuns(under ?? []);
+    return panels.length > PARTS_MARKED ? NO_PANELS : panels;
+  }, [under]);
+  return { strings, cables, dark, parts };
 }
 
 /** What the 3D draws of the Wiring step. */
@@ -186,9 +198,10 @@ export function useWiringDrawn(input: {
   readonly tooFew: boolean;
 }): WiringDrawn {
   const { here, offering, works, foot, surfaces, move, editable, document, fewer } = input;
-  const flash = useWiringFlash(here && !offering, offering ? null : (document?.wiring ?? null));
+  const stood = document?.wiring ?? null;
+  const flash = useWiringFlash(here && !offering, offering ? null : stood);
   const thing = foot?.kind === 'move' ? foot.thing : null;
-  const { strings, cables, dark } = useStringsDrawn(works, foot, input.shades);
+  const { strings, cables, dark, parts } = useStringsDrawn(works, foot, input.shades);
   const openBox = foot?.kind === 'box' || foot?.kind === 'remove' ? foot.box : null;
   const goes = foot?.kind === 'remove' ? foot.box : null;
   const boxes = useMemo(
@@ -197,8 +210,8 @@ export function useWiringDrawn(input: {
     [works, surfaces, thing, openBox, goes],
   );
   const things = useMemo(
-    () => (works === null || surfaces === null ? [] : thingsDrawn(works, surfaces, thing)),
-    [works, surfaces, thing],
+    () => (works === null || surfaces === null ? [] : thingsDrawn(works, surfaces, thing, stood)),
+    [works, surfaces, thing, stood],
   );
   const cable = foot?.kind === 'cable' && editable ? foot.cable : null;
   const dots = useMemo(
@@ -223,15 +236,20 @@ export function useWiringDrawn(input: {
     [works, surfaces, thing, places],
   );
   // The studio's own place shows alone in blue: a wall in the colour of its sun would hide it.
-  const warms = (thing?.of === 'box' || thing?.of === 'all') && homes.length === 0;
+  const warms =
+    (thing?.of === 'box' || thing?.of === 'battery' || thing?.of === 'all') && homes.length === 0;
   const walls = warms ? move.walls : null;
   // An offer is nobody's yet: its earth is only read.
   const hand = offering && earth ? null : handOf(foot, editable);
   return useMemo((): WiringDrawn => {
-    // Another step sees the inverters that stand.
-    if (!here) return boxes.length === 0 ? NO_WIRING_DRAWN : { ...NO_WIRING_DRAWN, boxes };
+    // Another step sees the inverters and the batteries that stand.
+    if (!here) {
+      const stores = things.filter((one) => one.thing.of === 'battery');
+      const none = boxes.length + stores.length === 0;
+      return none ? NO_WIRING_DRAWN : { ...NO_WIRING_DRAWN, boxes, things: stores };
+    }
     return {
-      ...{ here, strings, cables, boxes, things, off, free, homes, dots, pits, dark },
+      ...{ here, strings, cables, boxes, things, off, free, homes, dots, pits, dark, parts },
       look: offering ? 'offer' : 'wiring',
       editable,
       flash: offering ? null : flash,
@@ -251,6 +269,7 @@ export function useWiringDrawn(input: {
     dots,
     pits,
     dark,
+    parts,
     offering,
     flash,
     walls,

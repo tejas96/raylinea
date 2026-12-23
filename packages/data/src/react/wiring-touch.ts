@@ -15,8 +15,9 @@ import { panelNear } from './panel-hit';
 import type { PanelRowShown } from './panel-row-shown';
 import { pxFromLine } from './steel-pick';
 import type { CableDot, WiringDrawn } from './wiring-drawn';
-import { overCase, overPit, type WiringMarkSaid } from './wiring-marks';
-import type { WiringPress } from './wiring-screen-view';
+import type { WiringMarkSaid } from './wiring-mark';
+import { overCase, overPit } from './wiring-marks';
+import type { WiringPress } from './wiring-pressing';
 
 /**
  * What a finger meets of the wiring (`T-M05-006`), by the maths and never by the meshes: an inverter, a
@@ -127,7 +128,10 @@ function caseTouched(
 ): WiringTouch | null {
   const stands = [
     ...boxes.map(({ id, pose, size }) => ({ of: 'box' as const, box: id, pose, size })),
-    ...things.map(({ thing, pose, size }) => ({ of: 'thing' as const, thing, pose, size })),
+    // One that is only looked at is not the design's yet: nothing of it opens.
+    ...things
+      .filter(({ fresh }) => !fresh)
+      .map(({ thing, pose, size }) => ({ of: 'thing' as const, thing, pose, size })),
     ...homes.map(({ pose, size }) => ({ of: 'home' as const, pose, size })),
   ];
   const near = nearestOf(

@@ -63,6 +63,17 @@ export interface CableSize {
   /** Ohms a kilometre, one way, at the heat it works at. */
   readonly ohmKm: number;
 }
+/**
+ * A thick cable of the grid's side or of a combiner box is aluminium, as a big site buys it: copper stops
+ * at `pastMm2`. It takes the heat, and others beside it, as the copper of the same cover does.
+ */
+export interface AluminiumCable extends Sourced {
+  readonly pastMm2: number;
+  /** The thickest that an inverter's own terminal takes: two or more of a thinner size go on it instead. */
+  readonly atInverterMm2: number;
+  /** Thinnest first, each thicker than that. */
+  readonly sizes: readonly CableSize[];
+}
 /** What a cable still carries where the air is up to this hot, as a share; coolest first. */
 export interface CableHeat {
   readonly upToC: number;
@@ -72,6 +83,11 @@ export interface CableTable extends Sourced {
   /** Thinnest first. */
   readonly sizes: readonly CableSize[];
   readonly heat: readonly CableHeat[];
+  /**
+   * What each still carries with others against it on a wall, as a share: of one alone, of two, and so on;
+   * the last one also for more.
+   */
+  readonly beside: readonly number[];
   /**
    * Hotter than this, only a cable whose cover is made for 90 °C may lie there, and the shares past it
    * count on that one; `null`: the table is of such a cable already.
@@ -162,7 +178,9 @@ export interface WiringMarketFacts {
   readonly height: HeightStep;
   readonly loss: LossLimits;
   readonly dcCable: CableTable;
+  /** Copper: the grid's side up to where aluminium starts, and a battery with its hybrid. */
   readonly acCable: CableTable;
+  readonly aluminium: AluminiumCable;
   readonly fuse: FuseRule;
   readonly breaker: BreakerRule;
   readonly surge: SurgeRule;

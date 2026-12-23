@@ -31,6 +31,8 @@ export interface WiringWorks {
   readonly cables: WiringCables | null;
   readonly worked: WiringWorked | null;
   readonly places: ReadonlyMap<BoxId, BoxPlaceRead>;
+  /** The place of each battery, by what it joins. */
+  readonly batteries: ReadonlyMap<BoxId | 'ac', BoxPlaceRead>;
   readonly faults: readonly WiringFault[];
   /** The cables of this very wiring are still worked out: a metre on the screen is the one before. */
   readonly coming: boolean;
@@ -39,6 +41,7 @@ export interface WiringWorks {
 }
 
 const NO_PLACES: ReadonlyMap<BoxId, BoxPlaceRead> = new Map();
+const NO_BATTERIES: ReadonlyMap<BoxId | 'ac', BoxPlaceRead> = new Map();
 
 /** The wiring as a person reads it: the one a finger still changes is read beside the one that stands. */
 function useWiringRead(
@@ -99,28 +102,30 @@ export function useWiringWorks(input: {
     () =>
       shown === null || read === null || cables === null
         ? null
-        : wiringWorkedOf(shown, shown.wiring, read, cables, rules, supply.phases),
-    [shown, read, cables, rules, supply.phases],
+        : wiringWorkedOf(shown, shown.wiring, read, cables, rules),
+    [shown, read, cables, rules],
   );
   const places = answer?.places ?? NO_PLACES;
+  const batteries = answer?.batteries ?? NO_BATTERIES;
   const faults = useMemo(() => {
     if (shown === null || read === null) return [];
     const own = shown.wiring;
     const told = own.grid === 'none' ? undefined : (own.joins ?? own.meter);
     return wiringFaultsOf({
-      ...{ document: shown, wiring: own, read, worked, places, supply, dark: shades, rules },
+      ...{ document: shown, wiring: own, read, worked, places, batteries, supply },
+      ...{ dark: shades, rules },
       lost: coming ? null : cables,
       meterGone: !coming && told !== undefined && cables !== null && cables.stands.meter === null,
     });
-  }, [shown, read, cables, worked, places, coming, supply, shades, rules]);
+  }, [shown, read, cables, worked, places, batteries, coming, supply, shades, rules]);
   return useMemo(
     () =>
       shown === null || read === null
         ? null
         : {
-            ...{ document: shown, wiring: shown.wiring, read, cables, worked, places, faults },
-            ...{ coming, failed },
+            ...{ document: shown, wiring: shown.wiring, read, cables, worked, places, batteries },
+            ...{ faults, coming, failed },
           },
-    [shown, read, cables, worked, places, faults, coming, failed],
+    [shown, read, cables, worked, places, batteries, faults, coming, failed],
   );
 }

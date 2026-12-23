@@ -1,27 +1,15 @@
-import { floorUnder, outBy, sidesOf, times } from './cable-surfaces';
-import type { StudioDocument } from './document';
 import { type GroundPoint, meanOf } from './ground';
-import { objectsOf } from './objects-edit';
-import { meetsShape, NearIndex, type Quad, ringsMeet } from './panel-quads';
-import { thingRing } from './panel-room-blocks';
-import { between, pointInside } from './roof-shape';
 import type { WirePlace } from './wiring';
 import { BOXES_ON_BOARD, boardsOf } from './wiring-boards';
-import { lowPanels } from './wiring-box-place';
-import { plus } from './wiring-places';
 import { BOARD_ROOM_M, type StandSize } from './wiring-stand-size';
-import { keptGround, onWalkway } from './wiring-things';
+import { freeStands, type Standing } from './wiring-stands-free';
 import {
   bestWallSpot,
-  FRONT_M,
-  FULL_TURN,
   hungAt,
-  LOOK_M,
   rightAlong,
   type SpotsAsk,
   type TakenWall,
   type WallSpot,
-  wallFaceDeg,
   wallOfPlace,
   wallSpotAt,
 } from './wiring-wall-spots';
@@ -41,82 +29,11 @@ export interface Stood {
 export interface StandsAsk extends SpotsAsk {
   /** What stands already and stays: the new ones stand beside the last of them. */
   readonly stood: readonly Stood[];
+  /** How many boxes each AC board takes, in their order; 6 each where it is not told. */
+  readonly boards?: readonly number[] | undefined;
   /** The row starts `leftM` to the left of this one: with its first one there, one more only adds its end. */
   readonly from?: { readonly place: WirePlace; readonly leftM: number } | undefined;
 }
-
-const ROOF_IN_M = 0.55;
-const HALF_TURN = 180;
-
-/** What a box on its own stand is placed by: its size, what it is near, and what stands already. */
-interface OnStand {
-  readonly size: StandSize;
-  readonly near: GroundPoint;
-  readonly before: readonly GroundPoint[];
-}
-
-/** The places along the sides of the roofs, `outM` out of each, the nearest first. */
-function placesBeside(document: StudioDocument, near: GroundPoint, outM: number) {
-  return document.roofs
-    .flatMap((_, roof) => sidesOf(document, roof))
-    .flatMap((wall) =>
-      Array.from({ length: Math.max(0, Math.ceil(wall.lengthM / STEP_M) - 2) }, (_, i) => {
-        const at = outBy(plus(wall.from, times(wall.along, (i + 1) * STEP_M)), wall.out, outM);
-        return { wall, at, far: between(at, near) };
-      }),
-    )
-    .sort((a, b) => a.far - b.far);
-}
-const STEP_M = LOOK_M * 2;
-
-/** On a roof with no free wall it stands on its own stand, near the edge, with no low panel before it. */
-function onRoof(ask: StandsAsk, { size, near, before }: OnStand): WirePlace | null {
-  const { document, surfaces } = ask;
-  const floors = new Map(surfaces.floors.map((floor) => [floor.roof, floor]));
-  const panels = new Map<string, NearIndex<Quad>>();
-  const panelsOf = (roof: string): NearIndex<Quad> => {
-    const held = panels.get(roof);
-    if (held !== undefined) return held;
-    const index = new NearIndex<Quad>(FRONT_M * 2);
-    for (const quad of lowPanels(document, roof, size)) index.add(quad, quad);
-    panels.set(roof, index);
-    return index;
-  };
-  for (const { wall, at } of placesBeside(document, near, -ROOF_IN_M)) {
-    const floor = floors.get(wall.roof);
-    if (floor === undefined || floor.normalAt(wall.from).up < 1) continue;
-    const faceDeg = (wallFaceDeg(wall) + HALF_TURN) % FULL_TURN;
-    const kept = keptGround({ at, faceDeg }, size);
-    const clear =
-      pointInside(at, floor.corners) &&
-      !floor.keeps.some((ring) => pointInside(at, ring)) &&
-      floorUnder(surfaces, at)?.roof === floor.roof &&
-      before.every((other) => between(at, other) > FRONT_M) &&
-      ![...panelsOf(floor.id).near(kept)].some((quad) => ringsMeet(kept, quad)) &&
-      !onWalkway(document, { at, faceDeg }, size);
-    if (clear) return { on: 'roof', roof: floor.id, at, faceDeg, setBy: 'system' };
-  }
-  return null;
-}
-
-/** Where panels fill the roof and no wall is free it stands on the ground beside the building. */
-function onGround(ask: StandsAsk, { size, near, before }: OnStand): WirePlace | null {
-  const { document, surfaces } = ask;
-  const things = objectsOf(document).filter(({ on }) => on === undefined);
-  for (const { wall, at } of placesBeside(document, near, GROUND_OUT_M + size.deepM / 2)) {
-    const faceDeg = wallFaceDeg(wall);
-    const kept = keptGround({ at, faceDeg }, size);
-    const clear =
-      floorUnder(surfaces, at) === null &&
-      before.every((other) => between(at, other) > FRONT_M) &&
-      !surfaces.floors.some(({ corners }) => meetsShape(kept, corners)) &&
-      !things.some((thing) => meetsShape(kept, thing.outline ?? thingRing(thing, 0)));
-    if (clear) return { on: 'ground', at, faceDeg, setBy: 'system' };
-  }
-  return null;
-}
-/** A box on the ground stands this far from the wall behind it. */
-const GROUND_OUT_M = 0.3;
 
 /** The most boxes that hang in one row; more hang in a row for each board, near its own strings. */
 export const BOXES_IN_ROW = 8;
@@ -130,13 +47,24 @@ export interface Stands {
 export const middleOf = (points: readonly GroundPoint[]): GroundPoint =>
   points.length === 0 ? { east: 0, north: 0 } : meanOf(points);
 
+/** Things in the groups that share a board, by how many each takes. */
+function byBoard<Item>(items: readonly Item[], boards: readonly number[] | undefined) {
+  if (boards === undefined) return boardsOf(items);
+  let at = 0;
+  return boards.map((count) => {
+    const from = at;
+    at += count;
+    return items.slice(from, at);
+  });
+}
+
 /**
  * The room each box takes along its wall, and in it the room of the board that stands on its left: beside
  * the middle box of a group, where there is more than one group (`gridStandsOf`).
  */
-export function roomsOf(sizes: readonly StandSize[]) {
+export function roomsOf(sizes: readonly StandSize[], boards?: readonly number[]) {
   const many = sizes.length > BOXES_ON_BOARD;
-  return boardsOf(sizes).flatMap((group) =>
+  return byBoard(sizes, boards).flatMap((group) =>
     group.map(({ wideM, sideM }, i) => {
       const boardM = many && i === Math.floor((group.length - 1) / 2) ? BOARD_ROOM_M : 0;
       return { boardM, wideM: wideM + sideM + boardM };
@@ -189,7 +117,7 @@ interface InRow {
   readonly panels: readonly GroundPoint[];
 }
 
-/** All in one row beside each other, 1 to the left; `null` where no wall has the room. */
+/** All in one row beside each other, 1 to the left; `null` where no wall has the room, or one never hangs. */
 function inOneRow(
   ask: StandsAsk,
   row: readonly InRow[],
@@ -198,9 +126,11 @@ function inOneRow(
   meterM: number,
   before: TakenWall | undefined,
 ): (Stands & { readonly takes: TakenWall }) | null {
+  if (row.some(({ size }) => size.onFloor === true)) return null;
   const wideM = row.reduce((sum, { room }) => sum + room.wideM, 0) + meterM;
-  const near = middleOf(row.flatMap(({ panels }) => panels));
-  const spot = rowSpot(ask, near, wideM, taken, before);
+  const served = row.flatMap(({ panels }) => panels);
+  const looked = { ...ask, panelsEach: served.length / row.length };
+  const spot = rowSpot(looked, middleOf(served), wideM, taken, before);
   if (spot === null) return null;
   // From the left, as a person who stands before the wall sees it.
   const by = rightAlong(spot.wall);
@@ -223,7 +153,7 @@ const METER_HIGH_M = 0.36;
 interface Laying {
   readonly ask: StandsAsk;
   readonly taken: readonly TakenWall[];
-  readonly stood: readonly GroundPoint[];
+  readonly stood: readonly Standing[];
   readonly boxes: readonly WirePlace[];
   readonly hung: WirePlace | null;
   /** The row that hung last. */
@@ -255,10 +185,13 @@ function inRows(laying: Laying, row: readonly InRow[]): Laying | null {
     const left = inRows(laying, row.slice(0, half));
     return left === null ? null : inRows(left, row.slice(half));
   }
-  const stand: OnStand = { size: first.size, near: middleOf(first.panels), before: stood };
-  const place = onRoof(ask, stand) ?? onGround(ask, stand);
+  const place = freeStands(ask, first.size)({ near: middleOf(first.panels), before: stood });
   if (place === null) return null;
-  return { ...laying, stood: [...stood, place.at], boxes: [...boxes, place] };
+  return {
+    ...laying,
+    stood: [...stood, { at: place.at, wideM: first.size.wideM }],
+    boxes: [...boxes, place],
+  };
 }
 
 /**
@@ -271,7 +204,7 @@ export function standsOf(
   sizes: readonly StandSize[],
   panelsOf: readonly (readonly GroundPoint[])[],
 ): Stands | null {
-  const rooms = roomsOf(sizes);
+  const rooms = roomsOf(sizes, ask.boards);
   const all = sizes.map(
     (size, i): InRow => ({
       ...{ size, panels: panelsOf[i] ?? [] },
@@ -280,9 +213,9 @@ export function standsOf(
   );
   const start: Laying = {
     ...{ ask, taken: takenBy(ask), boxes: [], hung: null },
-    stood: ask.stood.map(({ place }) => place.at),
+    stood: ask.stood.map(({ place, wideM }) => ({ at: place.at, wideM })),
   };
-  const rows = all.length > BOXES_IN_ROW ? boardsOf(all) : all.length > 0 ? [all] : [];
+  const rows = all.length > BOXES_IN_ROW ? byBoard(all, ask.boards) : all.length > 0 ? [all] : [];
   const laid = rows.reduce<Laying | null>(
     (laying, row) => (laying === null ? null : inRows(laying, row)),
     start,

@@ -54,16 +54,25 @@ export interface BoxDrawn {
   readonly goes: boolean;
 }
 
-/** A board, the main panel, a case of the power company's or the meter. */
+/** A battery, a board, the main panel, a case of the power company's or the meter. */
 export interface ThingDrawn {
   readonly key: string;
-  readonly what: 'ac' | 'main' | 'meter' | 'joins' | CompanyCase;
+  readonly what: 'battery' | 'dc' | 'ac' | 'main' | 'meter' | 'joins' | CompanyCase;
   readonly thing: InHand;
   readonly pose: WiredPose;
   readonly size: StandSize;
   /** The studio's guess of the meter. */
   readonly guess: boolean;
+  /** What its tag tells of it: what a battery holds, or how many inverters end at one of several boards. */
+  readonly holds:
+    | { readonly kwh: number | null }
+    | { readonly nth: number; readonly boxes: number }
+    | null;
   readonly picked: boolean;
+  /** Only looked at: a battery, and what comes with it, that the design does not have yet. */
+  readonly fresh: boolean;
+  /** Of a battery: how bad the worst is that is wrong with it. */
+  readonly tone: BoxDrawn['tone'];
 }
 
 export interface WiringDrawn {
@@ -79,6 +88,8 @@ export interface WiringDrawn {
   readonly free: readonly PanelAt[];
   /** Panels in shade for much of the day, while the card about them stands. */
   readonly dark: readonly PanelAt[];
+  /** The panels with a small part under them, while no string is in hand; of very many none is marked. */
+  readonly parts: readonly PanelAt[];
   /** Panels that come off with the yes: of an offer for fewer, or of a change that asks. */
   readonly off: readonly PanelAt[];
   /** Panels that changed their string just now; `id` is new for each change. */
@@ -90,7 +101,7 @@ export interface WiringDrawn {
   /** Where the finger holds a thing that cannot be there; in another step, an inverter that something was put over. */
   readonly no: {
     readonly at: ModelPoint;
-    readonly why: NonNullable<MoveView['refused']> | 'box_here';
+    readonly why: NonNullable<MoveView['refused']> | 'box_here' | 'battery_here';
   } | null;
   readonly dots: readonly CableDot[];
   /** The earth pits with their green wires, while their card stands. */
@@ -105,6 +116,7 @@ export const NO_WIRING_DRAWN: WiringDrawn = {
   ...{ here: false, look: 'wiring', strings: [], cables: [], boxes: [], things: [], free: [] },
   ...{
     dark: [],
+    parts: [],
     off: [],
     flash: null,
     walls: null,

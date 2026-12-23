@@ -12,6 +12,9 @@ const FOV_DEGREES = 30;
 export function fieldOfView(): number {
   return FOV_DEGREES;
 }
+/** The metres that one dot of a screen `heightPx` high covers, so far before the camera. */
+export const dotMetres = (distance: number, heightPx: number): number =>
+  (2 * Math.tan((FOV_DEGREES / 2) * RADIANS) * distance) / heightPx;
 
 /**
  * How far the studio's camera may come and go over its picture (`T-M05-002a`): out until the

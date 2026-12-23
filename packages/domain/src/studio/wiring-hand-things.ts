@@ -9,12 +9,14 @@ import {
   type WirePlace,
   type WiringAir,
 } from './wiring';
+import { batteryAt, batterySet } from './wiring-battery';
 import { bendsFollowed } from './wiring-bends';
 import { boardName } from './wiring-boards';
 import { factSet } from './wiring-facts-edit';
 import type { BoxId, CableName, ModelId, StringId } from './wiring-ids';
 import type { WiringRules } from './wiring-lengths';
 import { type PanelAt, panelKey, panelsOfRuns, rowsRead, runsOfPanels } from './wiring-runs';
+import type { StoodThing } from './wiring-things';
 import { wiringTidied } from './wiring-tidied';
 
 /**
@@ -25,7 +27,7 @@ import { wiringTidied } from './wiring-tidied';
 
 /** A thing of the wiring that a finger moves. */
 export type WiredThing =
-  | { readonly of: 'box'; readonly box: BoxId }
+  | StoodThing
   | { readonly of: 'meter' }
   /** The main electrical panel, where solar joins. */
   | { readonly of: 'joins' }
@@ -51,6 +53,8 @@ export function placeGiven(wiring: StudioWiring, thing: WiredThing): WirePlace |
   switch (thing.of) {
     case 'box':
       return wiring.boxes.find(({ id }) => id === thing.box)?.place ?? null;
+    case 'battery':
+      return batteryAt(wiring, thing.joins)?.place ?? null;
     case 'board': {
       const name = boardName(thing.board);
       return wiring.boards?.find((each) => boardName(each) === name)?.place ?? null;
@@ -86,6 +90,12 @@ export function thingMoved(
       const boards = withOne(wiring.boards, board, boardName, boardName(board));
       const moved = { ...wiring, boards };
       return was === null ? moved : bendsFollowed(moved, thing, was.at, place.at);
+    }
+    case 'battery': {
+      const was = batteryAt(wiring, thing.joins);
+      if (was === null) return wiring;
+      const moved = batterySet(wiring, thing.joins, { ...was, place });
+      return bendsFollowed(moved, thing, was.place.at, place.at);
     }
     default: {
       const was = wiring.boxes.find(({ id }) => id === thing.box);

@@ -17,7 +17,14 @@ import { sceneVectorAt } from './scene-point';
 import { cameraPoseOf, type SceneScreen, screenOfFrame } from './scene-screen';
 import { boxLeastMOf, type SteelEye, steelEyeOf } from './steel-detail';
 import type { SteelMarksHandle } from './steel-marks-tap';
-import { barMatrixOf, plainBarOf, rowMiddlesOf, spotMatrixOf, spotShapesOf } from './steel-meshes';
+import {
+  barMatrixOf,
+  boxDropOf,
+  plainBarOf,
+  rowMiddlesOf,
+  spotMatrixOf,
+  spotShapesOf,
+} from './steel-meshes';
 
 /**
  * The picked part in the studio blue (`T-M05-005`, `M06`), a little wider than its own bar so it shows
@@ -44,7 +51,9 @@ const untouched = () => null;
 export function pickedBarMatrix(made: SteelPartsDrawn, bar: number, leastM = 0): Matrix4 {
   const section = made.sizes[made.bars.size[bar] as number];
   const across = (millimetres: number) => Math.max(millimetres / MM_PER_M, leastM) * GROW + ROUND_M;
-  return barMatrixOf(made, bar, across(section?.b ?? THIN_MM), across(section?.h ?? THIN_MM));
+  const { b, h } = section ?? { b: THIN_MM, h: THIN_MM };
+  const dropM = boxDropOf(h / MM_PER_M, leastM);
+  return barMatrixOf(made, bar, across(b), across(h), new Matrix4(), dropM);
 }
 
 /** A table's least width from this eye: its plain box's. */

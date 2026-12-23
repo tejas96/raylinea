@@ -3,12 +3,13 @@ import { lineThrough, type Quad, ringsMeet } from './panel-quads';
 import { besideThing, thingBox } from './panel-thing-box';
 import type { SetMetres } from './roof-parts';
 import { objectSwitchOf, type SiteObject } from './site-objects';
-import type { StudioWiring, WiredBox, WirePlace } from './wiring';
-import type { BoxId } from './wiring-ids';
+import type { WirePlace } from './wiring';
+import { batterySizeOf } from './wiring-battery';
+import { type BoxId, cableNamed, isBoxId } from './wiring-ids';
 import { type StandSize, standSizeOf } from './wiring-stand-size';
 
 /**
- * An inverter on a roof or on the ground as a thing in the way (`T-M05-006`): the maker of rows, the
+ * An inverter or a battery on a roof or on the ground as a thing in the way (`T-M05-006`): the maker of rows, the
  * checks of a row, the steel, the walkways and the shade read it beside the things of the Objects step. A
  * box on a wall or in a room is in nobody's way.
  */
@@ -22,9 +23,27 @@ export const BOX_FRONT_M = 1;
 /** A row over it leaves room for a person who stands before it. */
 const OVER_LEAST_M = 1.8;
 
+/** An inverter, or a battery by what it joins. */
+export type StoodThing =
+  | { readonly of: 'box'; readonly box: BoxId }
+  | { readonly of: 'battery'; readonly joins: BoxId | 'ac' };
+
+/** The one name it has among all things that stand on a roof. */
+const nameOfStood = (thing: StoodThing): string =>
+  thing.of === 'box' ? thing.box : `battery:${thing.joins}`;
+
+/** The inverter or the battery of such a name; `null` for the name of anything else. */
+export function stoodNamed(name: string): StoodThing | null {
+  if (isBoxId(name)) return { of: 'box', box: name };
+  const named = cableNamed(name);
+  return named?.of === 'battery' ? named : null;
+}
+
 /** A box that stands, as the readers of things meet it. */
 export interface BoxThing {
-  readonly id: BoxId;
+  /** One name for all things: an inverter's id, `battery:b1`. */
+  readonly id: string;
+  readonly thing: StoodThing;
   /** The roof it stands on, by id; `null` on the ground. */
   readonly on: string | null;
   /** Its true shape, with the stand under it and the cover over it. */
@@ -74,13 +93,11 @@ export const freeOver = (size: StandSize): number =>
 
 const own = (metres: number): SetMetres => ({ metres, setBy: 'system' });
 
-function thingOf({ id, place }: WiredBox, wiring: Pick<StudioWiring, 'models'>, model: string) {
+function thingOf(thing: StoodThing, place: WirePlace, size: StandSize): BoxThing | null {
   if (place.on !== 'roof' && place.on !== 'ground') return null;
   // One in a small room has walls round it.
   if (place.on === 'ground' && place.room === true) return null;
-  const spec = wiring.models.find((each) => each.id === model)?.spec;
-  if (spec === undefined) return null;
-  const size = standSizeOf(spec);
+  const id = nameOfStood(thing);
   const { wideM, deepM, sideM } = size;
   const body: SiteObject = {
     ...{ id, kind: 'other_box', at: place.at, turnDeg: place.faceDeg },
@@ -88,13 +105,23 @@ function thingOf({ id, place }: WiredBox, wiring: Pick<StudioWiring, 'models'>, 
     ...(place.on === 'roof' ? { on: place.roof } : {}),
   };
   const on = place.on === 'roof' ? place.roof : null;
-  return { id, on, body, kept: keptGround(place, size), overM: freeOver(size) };
+  return { id, thing, on, body, kept: keptGround(place, size), overM: freeOver(size) };
 }
 
-/** The inverters of a design that stand on a roof or on the ground. */
+/** The inverters and the batteries of a design that stand on a roof or on the ground. */
 export function boxThingsOf({ wiring }: Pick<StudioDocument, 'wiring'>): readonly BoxThing[] {
   if (wiring === undefined) return [];
-  return wiring.boxes.flatMap((box) => thingOf(box, wiring, box.model) ?? []);
+  const specs = new Map(wiring.models.map(({ id, spec }) => [id, spec]));
+  const boxes = wiring.boxes.flatMap(({ id, model, place }) => {
+    const spec = specs.get(model);
+    if (spec === undefined) return [];
+    return thingOf({ of: 'box', box: id }, place, standSizeOf(spec)) ?? [];
+  });
+  const batteries = (wiring.batteries ?? []).flatMap((battery) => {
+    const joins = battery.joins === 'ac' ? battery.joins : battery.joins.box;
+    return thingOf({ of: 'battery', joins }, battery.place, batterySizeOf(battery)) ?? [];
+  });
+  return [...boxes, ...batteries];
 }
 
 /**
@@ -119,11 +146,11 @@ export const boxThingsOn = (
   roof: string,
 ): readonly BoxThing[] => boxThingsOf(document).filter(({ on }) => on === roof);
 
-/** Something that a person put over an inverter, or an inverter put under it. */
+/** Something that a person put over an inverter or a battery, or one of them put under it. */
 export type OnBox =
-  | { readonly box: BoxId; readonly what: 'thing'; readonly id: string }
+  | { readonly thing: StoodThing; readonly what: 'thing'; readonly id: string }
   /** `nth`: its place in the design's list of walkways, from 0. */
-  | { readonly box: BoxId; readonly what: 'walkway'; readonly nth: number };
+  | { readonly thing: StoodThing; readonly what: 'walkway'; readonly nth: number };
 
 /** The walkways that cross a ring, by their place in the design's list; `ringBy` is that ring wider by so many metres. */
 export const walksThrough = (
@@ -165,17 +192,17 @@ export function onBoxesOf(document: StudioDocument): readonly OnBox[] {
     const before = groundBeforeWall(place, standSizeOf(spec));
     return things
       .filter((each) => each.on !== place.roof && ringsMeet(before, thingBox(each, 0)))
-      .map((each): OnBox => ({ box: id, what: 'thing', id: each.id }));
+      .map((each): OnBox => ({ thing: { of: 'box', box: id }, what: 'thing', id: each.id }));
   });
-  const onFloors = boxThingsOf(document).flatMap(({ id, on, body }): readonly OnBox[] => {
+  const onFloors = boxThingsOf(document).flatMap(({ thing, on, body }): readonly OnBox[] => {
     const ring = thingBox(body, 0);
     const mine = things.filter(
       (each) => (each.on ?? null) === on && ringsMeet(ring, thingBox(each, 0)),
     );
     const walks = walksThrough(document, (metres) => thingBox(body, metres))
       .filter((nth) => document.steel?.walks[nth]?.on === on)
-      .map((nth): OnBox => ({ box: id, what: 'walkway', nth }));
-    return [...mine.map((each): OnBox => ({ box: id, what: 'thing', id: each.id })), ...walks];
+      .map((nth): OnBox => ({ thing, what: 'walkway', nth }));
+    return [...mine.map((each): OnBox => ({ thing, what: 'thing', id: each.id })), ...walks];
   });
   return [...onFloors, ...beforeWalls];
 }

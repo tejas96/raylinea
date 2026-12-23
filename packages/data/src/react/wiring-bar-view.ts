@@ -1,4 +1,6 @@
 import {
+  linesBeside,
+  type RenewFor,
   type StringId,
   type StringRead,
   type StudioWiring,
@@ -8,7 +10,7 @@ import {
 } from '@raylinea/domain';
 import type { WiringWorks } from './use-wiring-works';
 import { faultShown, faultsShown } from './wiring-fault-shown';
-import { inverterNamed } from './wiring-offer-view';
+import { oneModelOf } from './wiring-inverter-name';
 import type { FaultShown, StringChip, StringWhere } from './wiring-parts-shown';
 import type { WiringBarView } from './wiring-screen-view';
 
@@ -16,16 +18,26 @@ import type { WiringBarView } from './wiring-screen-view';
 const metresOf = ({ cables }: WiringWorks): number | null =>
   cables === null ? null : cables.strings.reduce((sum, { metres }) => sum + metres, 0);
 
+/** The small inverters of a wiring with their lines; `null` with none. */
+function smallIn({ read }: WiringWorks): WiringBarView['small'] {
+  const lines = read.strings.filter(({ line }) => line !== null);
+  if (lines.length === 0) return null;
+  return {
+    units: lines.reduce((sum, { line }) => sum + (line?.units ?? 0), 0),
+    lines: lines.length,
+    longest: Math.max(...lines.map(({ panels }) => panels.length)),
+  };
+}
+
 export function wiringBarOf(works: WiringWorks): WiringBarView {
   const { wiring, read } = works;
   const faults = faultsShown(works);
-  const [first] = wiring.models;
-  const one = wiring.models.length === 1 && first !== undefined ? inverterNamed(first) : null;
   return {
-    inverter: one,
+    inverter: oneModelOf(wiring),
     count: wiring.boxes.length,
-    acKw: read.acKw,
-    strings: read.strings.length,
+    acKw: read.boxes.reduce((sum, { spec }) => sum + (spec?.acKw ?? 0), 0),
+    strings: read.strings.filter(({ line }) => line === null).length,
+    small: smallIn(works),
     metres: metresOf(works),
     coming: works.coming,
     free: read.free.length,
@@ -41,11 +53,12 @@ export function chipOf({ string, nth, panels, faults }: StringRead): StringChip 
   return { id: string.id, nth, panels: panels.length, fault, tone };
 }
 
-/** Where a string ends; with one inverter nobody asks on which. */
-export const whereOf = ({ boxes }: WiringRead, { box, input }: StringRead): StringWhere => ({
-  box: boxes.length > 1 ? box : null,
-  input: input + 1,
-});
+/** Where a string ends; with one inverter nobody asks on which. `null` for a line of small ones. */
+export const whereOf = (
+  { boxes }: WiringRead,
+  { box, input, line }: StringRead,
+): StringWhere | null =>
+  line === null ? { box: boxes.length > 1 ? box : null, input: input + 1 } : null;
 
 /** The chips of some strings, by their numbers. */
 export const chipsOf = ({ strings }: WiringRead, nths: readonly number[]): readonly StringChip[] =>
@@ -54,9 +67,18 @@ export const chipsOf = ({ strings }: WiringRead, nths: readonly number[]): reado
     return string === undefined ? [] : [chipOf(string)];
   });
 
-/** The strings a person made or changed: a new share of the roof asks before it takes them. */
-export const handStrings = (wiring: StudioWiring | null): readonly StringId[] =>
-  wiring?.strings.flatMap(({ id, setBy }) => (setBy === 'person' ? [id] : [])) ?? [];
+/**
+ * The strings a person made or changed that an act would take: it asks first. Lines of small inverters beside
+ * others stay through a share of the roof, so only what lays everything anew asks about those.
+ */
+export function handTaken(wiring: StudioWiring | null, then: RenewFor): readonly StringId[] {
+  if (wiring === null) return [];
+  const beside = new Set(ANEW.has(then.to) ? [] : linesBeside(wiring).map(({ id }) => id));
+  return wiring.strings.flatMap(({ id, setBy }) =>
+    setBy === 'person' && !beside.has(id) ? [id] : [],
+  );
+}
+const ANEW: ReadonlySet<RenewFor['to']> = new Set(['offer', 'fewer', 'small']);
 
 /** The worst fault that names an inverter, by its number. */
 export function faultOfBox(faults: readonly WiringFault[], nth: number): FaultShown | null {

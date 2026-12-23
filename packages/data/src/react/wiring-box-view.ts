@@ -14,9 +14,10 @@ import type { WiringCounted } from '@raylinea/domain/studio-kernel';
 import type { InverterOffered } from './inverter-kind-of';
 import type { WiringWorks } from './use-wiring-works';
 import { chipsOf, faultOfBox } from './wiring-bar-view';
+import { boardlessOf, boardRowsOf } from './wiring-boards-view';
 import { faultsShown } from './wiring-fault-shown';
+import { inverterNamed, oneModelOf } from './wiring-inverter-name';
 import { typedIn } from './wiring-number-view';
-import { inverterNamed } from './wiring-offer-view';
 import type {
   BoxCardView,
   BoxesNote,
@@ -130,9 +131,15 @@ export function boxesViewOf(
   const boxesIn = read.boxes.length;
   const count = counted.aim ?? boxesIn;
   const most = counted.now?.most ?? null;
-  const [model] = wiring.models;
-  const one = wiring.models.length === 1 && model !== undefined ? inverterNamed(model) : null;
-  const kw = one?.kw ?? (boxesIn === 0 ? 0 : read.acKw / boxesIn);
+  const one = oneModelOf(wiring);
+  const acKw = read.boxes.reduce((sum, { spec }) => sum + (spec?.acKw ?? 0), 0);
+  const kw = one?.kw ?? (boxesIn === 0 ? 0 : acKw / boxesIn);
+  // What small inverters carry beside these stays with them.
+  const beside = read.strings.reduce(
+    (sum, { line, panels }) => (line === null ? sum : sum + panels.length),
+    0,
+  );
+  const panelKw = read.panels === 0 ? 0 : read.panelKw * (1 - beside / read.panels);
   const band = rules.bandPercent;
   const slides = boxesIn > BOX_PICTURES_MOST && band !== null && kw > 0;
   const boxes = read.boxes.map(
@@ -143,19 +150,19 @@ export function boxesViewOf(
     }),
   );
   return {
-    ...{ name: one, count, boxes, acKw: read.acKw, stops: stopsOf(count, read.boxes) },
+    ...{ name: one, count, boxes, acKw, stops: stopsOf(count, read.boxes) },
     panelKw: read.boxes.reduce((sum, load) => sum + load.panelKw, 0),
     less: count > 1,
     more: most === null || count < most ? true : { most, least: counted.now?.least ?? 0 },
     slider: slides
       ? {
-          from: Math.min(count, Math.max(1, Math.ceil((read.panelKw * PERCENT) / (kw * band.to)))),
+          from: Math.min(count, Math.max(1, Math.ceil((panelKw * PERCENT) / (kw * band.to)))),
           // Past the end that is worth its money, + still goes on; never past the most this roof feeds.
           to: Math.max(
             count,
             Math.min(
               most ?? Number.POSITIVE_INFINITY,
-              Math.max(count + 1, Math.floor((read.panelKw * PERCENT) / (kw * BIT_BIG_PERCENT))),
+              Math.max(count + 1, Math.floor((panelKw * PERCENT) / (kw * BIT_BIG_PERCENT))),
             ),
           ),
           typed: typedIn(count, [1, Math.max(count, most ?? count)], ''),
@@ -163,6 +170,10 @@ export function boxesViewOf(
       : null,
     working: counted.working,
     note: noteOf(works, counted.last, models),
+    boards:
+      boxesIn > BOX_PICTURES_MOST
+        ? { rows: boardRowsOf(works, rules), boardless: boardlessOf(works, rules) }
+        : null,
   };
 }
 

@@ -2,8 +2,8 @@
 import type { StringCardView, StringCell } from '@raylinea/data/react';
 import { Button, IconButton, ShellGlyph } from '@raylinea/ui';
 import { stringTintStyle } from '../constants';
-import { DoneButton, WiringCard, type WiringFacts } from './StudioWiringCard';
-import { StringDot, StringPill, WiringNote } from './StudioWiringParts';
+import { DoneButton, WiringCard, type WiringCardFoot, type WiringFacts } from './StudioWiringCard';
+import { StringDot, StringPill, WiringAct, WiringNote } from './StudioWiringParts';
 
 /**
  * A string's panels as a row of cells: full in its colour, empty where more fit, amber where the inverter
@@ -36,7 +36,7 @@ function wrongOf(view: StringCardView, facts: WiringFacts) {
   if ((fault === 'breaks' || fault === 'over_limit') && span !== null && volts !== null)
     return wrong.long(volts.coldV, span.stopV, span.stop, say);
   if (fault === 'stops' && span !== null) return wrong.short(span.least);
-  if (fault === 'unequal')
+  if (fault === 'unequal' && where !== null)
     return wrong.unequal(
       twins.map(({ nth }) => nth),
       where.input,
@@ -60,7 +60,7 @@ function wrongOf(view: StringCardView, facts: WiringFacts) {
 function Count({ facts, view }: { facts: WiringFacts; view: StringCardView }) {
   const { moves, editable } = facts.studio.wiring;
   const words = facts.words.wiring.string;
-  const { cells, nth, span, panels, free, only } = view;
+  const { cells, nth, span, panels, free, only, line } = view;
   const count = words.panelsFree(panels, free);
   // It could be longer, but no panel is free and no string beside it can miss one.
   const alone = editable && !only && !view.more && span !== null && panels < span.most;
@@ -83,6 +83,9 @@ function Count({ facts, view }: { facts: WiringFacts; view: StringCardView }) {
         <span aria-live="polite">{count}</span>
         {span === null ? null : (
           <span>{alone ? words.noneGives : words.fit(span.least, span.most)}</span>
+        )}
+        {line === null || line.most === null ? null : (
+          <span>{facts.words.wiring.small.lineMost(line.most)}</span>
         )}
       </div>
     </div>
@@ -137,14 +140,37 @@ function All({ facts, view }: { facts: WiringFacts; view: StringCardView }) {
   );
 }
 
+/** The card's foot: its optimisers come off here, and one quiet line while nothing is wrong. */
+function footOf(view: StringCardView, facts: WiringFacts, quiet: boolean): WiringCardFoot {
+  const { moves, editable } = facts.studio.wiring;
+  const { string: said, part } = facts.words.wiring;
+  const hint = quiet && !(view.only && view.free === 0) ? said.hint : null;
+  return {
+    tools:
+      editable && view.optimisers > 0 ? (
+        <WiringAct glyph="unplug" label={part.take} onPress={() => moves.partsOff(view.id)} />
+      ) : null,
+    hint: view.ends === null ? hint : said.endsAt(view.ends),
+    act: <Acts {...{ facts, view }} />,
+  };
+}
+
+/** What the title does not say: the small inverters of a line, or the optimisers of a string. */
+function subOf({ line, optimisers }: StringCardView, { words }: WiringFacts) {
+  const { small, part } = words.wiring;
+  if (line !== null) return small.count(line.units);
+  return optimisers > 0 ? part.count(optimisers) : null;
+}
+
 /**
  * The string in hand (`A3`): its panels as cells with − and + — twins step together — and the one thing that
  * is wrong with its one-tap way out. A finger on the roof adds panels while it is open.
  */
 export function StudioWiringString({ facts, view }: { facts: WiringFacts; view: StringCardView }) {
   const { moves, editable } = facts.studio.wiring;
-  const said = facts.words.wiring.string;
-  const at = said.where(view.where.box, view.where.input);
+  const { string: said, small } = facts.words.wiring;
+  const { where, to, line } = view;
+  const at = where === null ? null : said.where(where.box, where.input);
   const wrong = wrongOf(view, facts);
   const quiet = wrong === null && view.all === null && editable;
   return (
@@ -152,18 +178,15 @@ export function StudioWiringString({ facts, view }: { facts: WiringFacts; view: 
       facts={facts}
       part="string"
       lead={<StringDot nth={view.nth} size="lg" />}
-      title={said.name(view.nth)}
-      link={{ label: at, said: said.openWhere(at), onPress: () => moves.openBox(view.to) }}
+      title={line === null ? said.name(view.nth) : small.line(view.nth)}
+      sub={subOf(view, facts)}
+      link={
+        at === null || to === null
+          ? null
+          : { label: at, said: said.openWhere(at), onPress: () => moves.openBox(to) }
+      }
       onClose={moves.close}
-      foot={{
-        hint:
-          view.ends !== null
-            ? said.endsAt(view.ends)
-            : quiet && !(view.only && view.free === 0)
-              ? said.hint
-              : null,
-        act: <Acts {...{ facts, view }} />,
-      }}
+      foot={footOf(view, facts, quiet)}
     >
       {/* What comes and goes stands over − and +, so they stay under the finger. */}
       {wrong === null || view.tone === null ? null : (

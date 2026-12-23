@@ -73,6 +73,7 @@ const REMOVE = {
   },
   noPower: /*i18n*/ { id: 'They make no power' },
   bent: /*i18n*/ { id: 'The cable that you bent goes too' },
+  batteryAway: /*i18n*/ { id: 'If you take it away, its battery goes too' },
   away: /*i18n*/ { id: 'Take it away' },
   shareOne: /*i18n*/ { id: 'Share it over' },
   shareMany: /*i18n*/ { id: 'Share over the others' },
@@ -150,6 +151,8 @@ export function studioWiringBoxesWords(t: T) {
       noPlace: (count: number) => t(REMOVE.noPlace, { count }),
       noPower: t(REMOVE.noPower),
       bent: t(REMOVE.bent),
+      /** One bigger inverter in its place keeps the battery. */
+      batteryAway: t(REMOVE.batteryAway),
       away: t(REMOVE.away),
       shareIt: (others: number) => t(others === 1 ? REMOVE.shareOne : REMOVE.shareMany),
       bigger: (kw: string) => t(REMOVE.bigger, { kw }),

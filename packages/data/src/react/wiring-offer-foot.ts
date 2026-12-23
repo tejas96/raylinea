@@ -8,12 +8,17 @@ export function offerFootOf(
   offering: boolean,
   supply: SupplySaving,
   from: Parameters<typeof offerViewOf>[0] & {
-    readonly state: Pick<WiringStepState, 'phaseLater'>;
+    readonly state: Pick<WiringStepState, 'phaseAsk'>;
+    readonly offGrid: boolean;
     readonly onePhaseMostKw: number | null;
   },
 ): WiringFootShown | null {
   if (!offering) return null;
-  const asksMeter = from.phases === null && !from.state.phaseLater && !from.over;
+  const { phases, state, over, offGrid } = from;
+  const { phaseAsk } = state;
+  // Over a wiring that stands it is asked only where a person presses for it.
+  const asks = phaseAsk === 'asked' || (phaseAsk === 'first' && !over);
+  const asksMeter = phases === null && asks && !offGrid;
   const { pending, failure } = supply;
   if (asksMeter) return { kind: 'meter', now: null, inOffer: true, pending, failure };
   const offer = offerViewOf(from);

@@ -1,5 +1,6 @@
 'use client';
-import type { FreeView, PlaceView, StringChip, StringRow } from '@raylinea/data/react';
+import type { TranslatedText } from '@raylinea/contracts';
+import type { FreeView, PlaceView, RenewView, StringChip, StringRow } from '@raylinea/data/react';
 import { Button, Pressable, ShellGlyph } from '@raylinea/ui';
 import {
   WiringCard,
@@ -8,14 +9,15 @@ import {
   type WiringFacts,
   WiringFailed,
 } from './StudioWiringCard';
-import { StringDot, StringPill, WiringNote, WiringRow } from './StudioWiringParts';
+import { StringDot, StringPill, WiringAct, WiringNote, WiringRow } from './StudioWiringParts';
+import { batteriesSaid } from './wiring-name';
 
 /** A string in the list of all: its panels, where it ends and its cable; a press opens it and the view goes to it. */
 function StringLine({ row, facts }: { row: StringRow; facts: WiringFacts }) {
   const { say } = facts;
-  const { string } = facts.words.wiring;
-  const { tone } = row;
-  const at = string.where(row.where.box, row.where.input);
+  const { string, small } = facts.words.wiring;
+  const { tone, where } = row;
+  const at = where === null ? small.line(row.nth) : string.where(where.box, where.input);
   return (
     <WiringRow
       lead={<StringDot nth={row.nth} size="lg" />}
@@ -34,29 +36,53 @@ function StringLine({ row, facts }: { row: StringRow; facts: WiringFacts }) {
   );
 }
 
+/** "3 strings", "6 lines" of small inverters, or both of them. */
+export function stringsAndLines(
+  strings: number,
+  lines: number,
+  { bar, small }: WiringFacts['words']['wiring'],
+): TranslatedText {
+  if (lines === 0) return bar.line(strings, null);
+  return strings === 0
+    ? small.plain(lines)
+    : small.both(bar.line(strings, null), small.plain(lines));
+}
+
 /** Every string, the ones that need a look first (`E39`); its foot asks for a new wiring. */
 export function StudioWiringStrings({
   facts,
   strings,
   free,
+  small,
 }: {
   facts: WiringFacts;
   strings: readonly StringRow[];
   free: number;
+  /** Small inverters alone stand: with no inverter to open, their battery opens from here. */
+  small: boolean;
 }) {
   const { moves, editable } = facts.studio.wiring;
   const words = facts.words.wiring;
   const all = strings.reduce((sum, { panels }) => sum + panels, 0);
+  const lines = strings.filter(({ where }) => where === null).length;
+  const own = strings.length - lines;
   return (
     <WiringCard
       facts={facts}
       part="strings"
-      title={words.bar.line(strings.length, null)}
-      sub={free > 0 ? words.bar.free(free) : words.string.list.allOn(all)}
+      title={stringsAndLines(own, lines, words)}
+      sub={free > 0 ? words.bar.free(free) : words.string.list.allOn(all, { strings: own, lines })}
       onClose={moves.close}
       foot={
         editable
           ? {
+              tools: small ? (
+                <WiringAct
+                  glyph="battery"
+                  label={words.battery.open}
+                  onPress={() => moves.openBattery(null)}
+                />
+              ) : null,
               act: (
                 <Button variant="secondary" size="md" onClick={moves.renew}>
                   {words.offer.renew.newWiring}
@@ -93,42 +119,66 @@ export function StudioWiringRenew({
   facts,
   strings,
   stay,
-}: {
-  facts: WiringFacts;
-  strings: readonly StringChip[];
-  /** They may stay; an offer with fewer panels keeps none. */
-  stay: boolean;
-}) {
+  batteries,
+}: { facts: WiringFacts } & RenewView) {
   const { moves } = facts.studio.wiring;
   const { renew } = facts.words.wiring.offer;
+  const own = strings.length;
+  const all = batteriesSaid(batteries.all, facts);
+  if (!stay || own === 0) {
+    return (
+      <WiringCard
+        facts={facts}
+        part="renew"
+        title={own === 0 ? renew.battery(all) : renew.title(own)}
+        undo={false}
+        onClose={moves.close}
+        foot={{
+          act: (
+            <Button variant="primary" size="md" onClick={() => moves.renewKeep(false)}>
+              {own === 0 ? renew.goOn : renew.all}
+            </Button>
+          ),
+        }}
+      >
+        <WiringNote
+          tone="info"
+          glyph="undo"
+          title={own === 0 ? renew.back : renew.allWhy(all)}
+          line={null}
+        />
+      </WiringCard>
+    );
+  }
   const choices: readonly WiringChoice<'keep' | 'all'>[] = [
     {
       key: 'keep',
-      title: renew.keep(strings.length),
-      line: renew.keepWhy,
+      title: renew.keep(own),
+      line: renew.keepWhy(batteriesSaid(batteries.keep, facts)),
       art: <StringDots strings={strings} />,
     },
-    { key: 'all', title: renew.all, line: renew.allWhy },
+    { key: 'all', title: renew.all, line: renew.allWhy(all) },
   ];
   return (
     <WiringChoices
       facts={facts}
-      choices={stay ? choices : choices.slice(1)}
+      choices={choices}
       part="renew"
-      title={renew.title(strings.length)}
+      title={renew.title(own)}
       onClose={moves.close}
       onChoose={(key) => moves.renewKeep(key === 'keep')}
     />
   );
 }
 
-type FreeWay = 'join' | 'more' | 'bigger' | 'leave' | 'away';
+type FreeWay = 'join' | 'more' | 'bigger' | 'small' | 'leave' | 'away';
 
 /** The ways that put free panels to work, or leave them, the best one first. */
 function waysOf(free: FreeView, facts: WiringFacts): readonly WiringChoice<FreeWay>[] {
   const { say } = facts;
   const { free: words } = facts.words.wiring.string;
-  const { join, one, bigger, panels, all, count, stay, stayKw } = free;
+  const { small: under } = facts.words.wiring;
+  const { join, one, bigger, small, panels, all, count, stay, stayKw } = free;
   const ways: WiringChoice<FreeWay>[] = [];
   if (join !== null) {
     const more = join.moreM === null ? null : say.metres(join.moreM);
@@ -142,9 +192,10 @@ function waysOf(free: FreeView, facts: WiringFacts): readonly WiringChoice<FreeW
     const size = bigger.kw === null ? bigger.model : say.kw(bigger.kw);
     ways.push({ key: 'bigger', title: words.bigger, line: words.biggerWhy(size, all) });
   }
+  if (small !== null) ways.push({ key: 'small', title: under.name, line: under.free });
   ways.push({ key: 'leave', title: words.leave(panels), line: words.leaveWhy(panels) });
   // Taking panels off the roof is not offered where another inverter puts them to work, and never picked before.
-  if (stay > 0 && (join !== null || (one === null && bigger === null))) {
+  if (stay > 0 && (join !== null || (one === null && bigger === null && small === null))) {
     ways.push({
       key: 'away',
       title: words.away(panels),
@@ -166,6 +217,7 @@ export function StudioWiringFree({ facts, free }: { facts: WiringFacts; free: Fr
       choices={waysOf(free, facts)}
       pending={free.working}
       note={free.failed ? <WiringFailed facts={facts} /> : null}
+      act={(key) => (key === 'small' ? { label: words.small.use, off: false } : null)}
       onClose={moves.close}
       onChoose={moves.freePut}
     />

@@ -19,6 +19,8 @@ import type {
   WiringNumber,
   WiringPhase,
 } from '@raylinea/domain';
+import type { BoardRow, BoxRow } from './wiring-boards-shown';
+import type { InverterNamed } from './wiring-inverter-name';
 
 /**
  * What each part over the bar of the Wiring step shows (`T-M05-006`), as values: the page says the words. A
@@ -55,8 +57,11 @@ export interface StringWhere {
 export type StringCell = 'on' | 'room' | 'least' | 'waits' | 'breaks';
 
 export interface StringCardView extends StringChip {
-  readonly where: StringWhere;
-  readonly to: BoxId;
+  /** `null` for a line of small inverters: it ends at the AC board. */
+  readonly where: StringWhere | null;
+  readonly to: BoxId | null;
+  /** Of a line: the small inverters on it, and the most panels it takes. */
+  readonly line: { readonly units: number; readonly most: number | null } | null;
   readonly cells: readonly StringCell[];
   /** How many fit; `null` while a datasheet does not say. */
   readonly span: Omit<StringSpan, 'volts'> | null;
@@ -74,6 +79,8 @@ export interface StringCardView extends StringChip {
    * the maker picks the ends that need the least cable.
    */
   readonly ends: { readonly plus: number; readonly minus: number } | null;
+  /** So many of its panels have an optimiser. */
+  readonly optimisers: number;
   /** Opened by its name from a list, and not on the house where it lies. */
   readonly listed: boolean;
   readonly less: boolean;
@@ -81,7 +88,8 @@ export interface StringCardView extends StringChip {
 }
 
 export interface StringRow extends StringChip {
-  readonly where: StringWhere;
+  /** `null` for a line of small inverters. */
+  readonly where: StringWhere | null;
   readonly metres: number | null;
 }
 
@@ -131,6 +139,19 @@ export interface BoxesView {
   } | null;
   readonly working: boolean;
   readonly note: BoxesNote | null;
+  /** With too many for a picture of each: the boards they end at; else `null`. */
+  readonly boards: {
+    readonly rows: readonly BoardRow[];
+    /** The ones that stand at a transformer of their own, so no board takes them. */
+    readonly boardless: readonly BoxRow[];
+  } | null;
+}
+
+/** A part of the catalog under each of some panels. */
+export interface PartsOffered {
+  readonly count: number;
+  readonly brand: string;
+  readonly model: string;
 }
 
 /** An input of an inverter, as its card draws it. */
@@ -183,8 +204,8 @@ export interface CableCardView {
   readonly cable: CableName;
   readonly string: StringChip | null;
   readonly where: StringWhere | null;
-  /** Of a cable of the grid's side: where it goes. */
-  readonly to: 'meter' | 'board' | null;
+  /** Of a cable that is no string's: where it goes, or that it is a battery's. */
+  readonly to: 'meter' | 'board' | 'inverter' | 'battery' | null;
   readonly metres: number | null;
   readonly lossPercent: number | null;
   readonly sizes: readonly CableSizeView[];
@@ -262,11 +283,4 @@ export interface NumberView {
 /** A fault in a list, and whether a press on it leads to where a person puts it right. */
 export interface FaultRow extends FaultShown {
   readonly leads: boolean;
-}
-
-/** An inverter's name as a person reads it, and its kW. */
-export interface InverterNamed {
-  readonly brand: string;
-  readonly model: string;
-  readonly kw: number | null;
 }

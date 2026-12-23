@@ -7,19 +7,31 @@ import type {
   InHand,
   OfferPick,
   PanelAt,
-  ScreenPoint,
-  SightAt,
   StringId,
   StringOnBox,
   Touched,
   WiringCheck,
   WiringNumber,
 } from '@raylinea/domain';
-import type { SteelScreenOf } from './studio-pointing';
 import type { SupplySaving } from './use-supply-save';
 import type { WiringChanged } from './use-wiring-changed';
-import type { FreeView, LoadView, PhasesView, RemoveView, ShadeView } from './wiring-ask-shown';
-import type { WiringMarkSaid } from './wiring-marks';
+import type {
+  FreeView,
+  LoadView,
+  PhasesView,
+  RemoveView,
+  RenewView,
+  ShadeView,
+  ShutOffView,
+} from './wiring-ask-shown';
+import type {
+  BatteriesView,
+  BatteryCardView,
+  BatteryTile,
+  HybridView,
+} from './wiring-battery-shown';
+import type { BoardView } from './wiring-boards-shown';
+import type { InverterNamed } from './wiring-inverter-name';
 import type { ModelRow, OfferView } from './wiring-offer-shown';
 import type {
   BoxCardView,
@@ -27,7 +39,6 @@ import type {
   CableCardView,
   FaultRow,
   FaultShown,
-  InverterNamed,
   MoveView,
   NumberView,
   PlaceView,
@@ -35,6 +46,7 @@ import type {
   StringChip,
   StringRow,
 } from './wiring-parts-shown';
+import type { WiringPressing } from './wiring-pressing';
 
 /**
  * What the Wiring step shows (`T-M05-006`), as values: the offer, the bar at rest, and the one part that
@@ -46,7 +58,14 @@ export interface WiringBarView {
   readonly inverter: InverterNamed | null;
   readonly count: number;
   readonly acKw: number;
+  /** Without the lines of small inverters, which `small` counts. */
   readonly strings: number;
+  /** The small inverters under the panels, with their AC lines and the most panels on one. */
+  readonly small: {
+    readonly units: number;
+    readonly lines: number;
+    readonly longest: number;
+  } | null;
   readonly metres: number | null;
   readonly coming: boolean;
   /** Panels on no string, that nobody chose to leave out. */
@@ -67,7 +86,9 @@ export type WiringSaid =
   /** A wiring stands, and followed the panels while another step was in hand (`E05`). */
   | ({ readonly kind: 'changed' } & WiringChanged)
   /** The weather station or the catalog has other numbers now. */
-  | ({ readonly kind: 'news' } & WiringNewsRead);
+  | ({ readonly kind: 'news' } & WiringNewsRead)
+  /** The panels in shade of a string have a part under them since just now (`E13`). */
+  | { readonly kind: 'parts'; readonly count: number; readonly string: StringChip };
 
 /** A check, and whether a press on it leads this person anywhere. */
 export interface CheckRow {
@@ -97,7 +118,13 @@ export type WiringFootShown =
       readonly failed: boolean;
     }
   | { readonly kind: 'string'; readonly string: StringCardView }
-  | { readonly kind: 'strings'; readonly strings: readonly StringRow[]; readonly free: number }
+  /** `small`: small inverters alone stand, so a battery goes to the AC board beside their lines. */
+  | {
+      readonly kind: 'strings';
+      readonly strings: readonly StringRow[];
+      readonly free: number;
+      readonly small: boolean;
+    }
   | { readonly kind: 'box'; readonly box: BoxCardView }
   | { readonly kind: 'boxes'; readonly boxes: BoxesView; readonly near: BoxId | null }
   | { readonly kind: 'remove'; readonly remove: RemoveView }
@@ -107,6 +134,11 @@ export type WiringFootShown =
   | { readonly kind: 'number'; readonly number: NumberView }
   | { readonly kind: 'free'; readonly free: FreeView }
   | { readonly kind: 'shade'; readonly shade: ShadeView }
+  | { readonly kind: 'battery'; readonly battery: BatteryCardView }
+  | { readonly kind: 'batteries'; readonly batteries: BatteriesView }
+  | { readonly kind: 'hybrid'; readonly hybrid: HybridView }
+  | { readonly kind: 'board'; readonly board: BoardView }
+  | { readonly kind: 'shut_off'; readonly shutOff: ShutOffView }
   /** `count`: so many inverters stand, so one alone is not numbered. */
   | { readonly kind: 'faults'; readonly faults: readonly FaultRow[]; readonly count: number }
   | {
@@ -129,12 +161,11 @@ export type WiringFootShown =
       readonly kind: 'load';
       readonly load: LoadView;
     } & SupplySaving)
-  /** `stay`: the strings made by hand may stay; an offer with fewer panels keeps none. */
-  | { readonly kind: 'renew'; readonly strings: readonly StringChip[]; readonly stay: boolean };
+  | ({ readonly kind: 'renew' } & RenewView);
 
 export interface WiringMoves {
   readonly choose: () => void;
-  /** *Got it*: what the panels did to the strings was read. */
+  /** *OK*: what the panels did to the strings was read. */
   readonly seen: () => void;
   /** The numbers of now taken over: one Undo step. ×: the wiring keeps its own. */
   readonly useNews: () => void;
@@ -146,7 +177,6 @@ export interface WiringMoves {
   /** The yes: one Undo step. */
   readonly use: () => void;
   readonly phase: (phases: 1 | 3) => void;
-  readonly phaseLater: () => void;
   readonly phaseAsk: () => void;
   readonly toRoof: () => void;
   readonly toPanels: () => void;
@@ -166,6 +196,22 @@ export interface WiringMoves {
   readonly openMove: (thing: InHand) => void;
   readonly openNumber: (number: WiringNumber) => void;
   readonly openRemove: (box: BoxId) => void;
+  /** The battery of an inverter; `null`: of small inverters alone. */
+  readonly openBattery: (box: BoxId | null) => void;
+  /** Every battery of the catalog that can be used here. */
+  readonly openBatteries: () => void;
+  /** The inverters of one board, from 0. */
+  readonly openBoard: (board: number) => void;
+  /** A battery looked at: the house shows it, and nothing is saved. */
+  readonly battery: (tile: Pick<BatteryTile, 'pick' | 'fits'> | 'none') => void;
+  /** The yes for the battery looked at, or for none. */
+  readonly batteryUse: () => void;
+  /** Whether a line comes to the house. */
+  readonly offGrid: (offGrid: boolean) => void;
+  /** A part under every panel that shuts it off, or small inverters, which do it themselves. */
+  readonly shutOff: (how: 'parts' | 'small') => void;
+  /** The parts under the panels of a string come off. */
+  readonly partsOff: (string: StringId) => void;
   /** What puts a fault right: the part of the step where a person does it. */
   readonly openFault: (shown: FaultShown) => void;
   /** The part a check is about: the number it stands on, its string, its cable. */
@@ -186,9 +232,9 @@ export interface WiringMoves {
   readonly take: (string: StringId) => void;
   readonly makeHere: () => void;
   readonly remove: (how: 'share' | 'away' | 'bigger') => void;
-  readonly freePut: (how: 'join' | 'more' | 'bigger' | 'leave' | 'away') => void;
-  /** The shade on a string: more inverters, or it stays so. */
-  readonly shadePut: (how: 'own' | 'more' | 'leave') => void;
+  readonly freePut: (how: 'join' | 'more' | 'bigger' | 'small' | 'leave' | 'away') => void;
+  /** The shade on a string: a free input of its inverter, a part under each panel in shade, more inverters, or it stays so. */
+  readonly shadePut: (how: 'own' | 'parts' | 'more' | 'leave') => void;
   readonly cableSize: (mm2: number | null) => void;
   readonly cableBend: (points: readonly CablePoint[]) => void;
   readonly cableNext: (by: 1 | -1) => void;
@@ -216,29 +262,6 @@ export interface WiringMoves {
   /** The way back (Esc, the phone's back): closes what is open; `false` with nothing open. */
   readonly back: () => boolean;
   readonly leave: () => void;
-}
-
-/** What a press takes in hand: a stroke over panels, a bend of a cable, a thing, or an earth pit. */
-export type WiringGrip = 'paint' | 'dot' | 'carry' | 'dig';
-
-/** A finger on the house while the step is in hand (`use-wiring-press.ts`). */
-export interface WiringPressing {
-  /**
-   * What the press takes in hand, and how far its middle lies from the finger; `null` where the press is
-   * the camera's.
-   */
-  readonly grab: (
-    press: WiringPress,
-  ) => { readonly what: WiringGrip; readonly off: ScreenPoint } | null;
-  readonly dragTo: (press: WiringPress) => void;
-  /** The finger let go: one Undo step. A press that never moved is a tap on what it took. */
-  readonly drop: (moved: boolean) => void;
-  /** The press was taken away: all as it was. */
-  readonly putBack: () => void;
-  /** `true` while the step takes each tap on the house. */
-  readonly tapAt: (press: WiringPress) => boolean;
-  /** What a press of the mouse would do there. */
-  readonly over: (press: WiringPress) => 'open' | 'hold' | null;
 }
 
 export interface WiringScreen {
@@ -270,18 +293,4 @@ export interface WiringNewsRead {
   readonly hot: { readonly nowC: number; readonly wasC: number } | null;
   /** So many of its inverters' datasheets have other numbers. */
   readonly sheets: number;
-}
-
-/** A press on the house as the page saw it. */
-export interface WiringPress {
-  readonly sight: SightAt;
-  /** The sights half a finger round it; none of a mouse. */
-  readonly near: readonly SightAt[];
-  /** Where a point of the house falls on the screen now. */
-  readonly screenOf: SteelScreenOf;
-  readonly at: ScreenPoint;
-  /** The top view, where all lies on the map. */
-  readonly flat: boolean;
-  /** The tag under it, over the house. */
-  readonly tag: WiringMarkSaid | null;
 }

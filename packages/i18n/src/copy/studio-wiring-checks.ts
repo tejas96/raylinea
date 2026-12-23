@@ -1,7 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { WiringCheck } from '@raylinea/domain';
-import type { Translator } from '../runtime';
-import { airFrom, CHECK_NOTES } from './studio-wiring-check-notes';
+import type { MessageRef, Translator } from '../runtime';
+import { airFrom, CHECK_NOTES, sizesSaid } from './studio-wiring-check-notes';
 import type { WiringFigures } from './studio-wiring-figures';
 
 type T = Translator['t'];
@@ -61,20 +61,23 @@ const AC = {
   breaker: /*i18n*/ {
     id: '{count, plural, one {AC breaker {amps}, {poles} poles} other {# AC breakers {amps}, {poles} poles}}',
   },
-  main: /*i18n*/ { id: 'Main AC breaker {amps}' },
+  main: /*i18n*/ {
+    id: '{count, plural, one {Main AC breaker {amps}, {poles} poles} other {# main AC breakers {amps}, {poles} poles}}',
+  },
   breakerWhy: /*i18n*/ { id: '{times} × {flows}, the next size up' },
   tooBig: /*i18n*/ { id: 'No breaker is big enough' },
   tooBigWhy: /*i18n*/ { id: '{amps} flow here. The engineer splits it' },
   cable: /*i18n*/ { id: 'AC cable {size}, {percent} lost' },
-  cableSide: /*i18n*/ { id: 'AC cable {count, number} × {size}, {percent} lost' },
   cableWhy: /*i18n*/ { id: 'It carries more than the {amps} breaker' },
   hot: /*i18n*/ { id: 'AC cable on the roof: with XLPE cover, made for 90 °C' },
   hotWhy: /*i18n*/ { id: 'A roof in the sun is too hot for a cable with PVC cover' },
   switch: /*i18n*/ { id: 'AC switch beside the inverter' },
   switchWhy: /*i18n*/ { id: 'Its breaker is more than {length} away' },
   leak: /*i18n*/ { id: 'Leak switch (RCCB) {size}' },
+  leakWhy: /*i18n*/ { id: 'It guards people from a shock' },
   surge: /*i18n*/ { id: 'AC surge part (SPD) at the meter' },
   surgeBoth: /*i18n*/ { id: 'AC surge parts (SPD) at the inverter and at the meter' },
+  surgeAlone: /*i18n*/ { id: 'AC surge part (SPD) at the AC board' },
   exportAll: /*i18n*/ { id: 'Goes to the grid: all of it' },
   exportAllWhy: /*i18n*/ { id: 'The power company sets no limit here' },
   exportSome: /*i18n*/ { id: 'Goes to the grid: {kw} at most' },
@@ -126,6 +129,10 @@ const pair = (title: TranslatedText, line: TranslatedText): CheckSaid => ({ titl
 
 type OfKind<Kind extends WiringCheck['kind']> = WiringCheck & { readonly kind: Kind };
 
+/** Where the surge parts of the grid's side stand; a house with no meter has them at its board. */
+const surgeAcOf = ({ bothEnds, atMeter }: OfKind<'surge_ac'>) =>
+  atMeter ? (bothEnds ? AC.surgeBoth : AC.surge) : AC.surgeAlone;
+
 /** A surge part: why both ends of its way carry one, or that a lightning rod asks for the stronger type. */
 function surgeWhy(
   t: T,
@@ -141,22 +148,45 @@ const switchSaid = (t: T, { beside }: OfKind<'dc_switch'>): CheckSaid =>
     ? pair(t(DC.switchBeside, { count: beside }), t(DC.switchBesideWhy))
     : pair(t(DC.switchIn), t(FROM.sheet));
 
+/** The breaker and the cable of each thing that feeds the grid's side, and of the last way to the meter. */
+const FEEDS: Readonly<
+  Record<OfKind<'breaker'>['at'], { readonly breaker: MessageRef; readonly cable: MessageRef }>
+> = {
+  box: { breaker: AC.breaker, cable: AC.cable },
+  line: {
+    breaker: /*i18n*/ {
+      id: '{count, plural, one {Small inverters: AC breaker {amps}, {poles} poles} other {Small inverters: # AC breakers {amps}, {poles} poles}}',
+    },
+    cable: /*i18n*/ { id: 'Small inverters: AC cable {size}, {percent} lost' },
+  },
+  battery: {
+    breaker: /*i18n*/ { id: 'Battery: AC breaker {amps}, {poles} poles' },
+    cable: /*i18n*/ { id: 'Battery: AC cable {size}, {percent} lost' },
+  },
+  board: {
+    breaker: /*i18n*/ {
+      id: '{count, plural, one {Breaker boxes: AC breaker {amps}, {poles} poles} other {Breaker boxes: # AC breakers {amps}, {poles} poles}}',
+    },
+    cable: /*i18n*/ { id: 'Breaker boxes: AC cable {size}, {percent} lost' },
+  },
+  main: { breaker: AC.main, cable: /*i18n*/ { id: 'Main AC cable {size}, {percent} lost' } },
+};
+
 function breakerSaid(t: T, check: OfKind<'breaker'>, say: WiringFigures): CheckSaid {
   const { at, breakerA, amps, times, count, phases } = check;
   if (breakerA === null) return pair(t(AC.tooBig), t(AC.tooBigWhy, { amps: say.amps(amps) }));
   const size = say.amps(breakerA);
-  const title =
-    at === 'main'
-      ? t(AC.main, { amps: size })
-      : t(AC.breaker, { amps: size, count, poles: phases === 3 ? 4 : 2 });
-  return pair(title, t(AC.breakerWhy, { times: say.number(times), flows: say.amps(amps) }));
+  const title = FEEDS[at].breaker;
+  return pair(
+    t(title, { amps: size, count, poles: phases === 3 ? 4 : 2 }),
+    t(AC.breakerWhy, { times: say.number(times), flows: say.amps(amps) }),
+  );
 }
 
 function acCableSaid(t: T, check: OfKind<'ac_cable'>, say: WiringFigures): CheckSaid {
-  const { pick, lossPercent, breakerA } = check;
-  const at = { size: say.mm2(pick.mm2), percent: say.percent(lossPercent) };
+  const { at, picks, lossPercent, breakerA } = check;
   return pair(
-    pick.sideBySide > 1 ? t(AC.cableSide, { ...at, count: pick.sideBySide }) : t(AC.cable, at),
+    t(FEEDS[at].cable, { size: sizesSaid(t, picks, say), percent: say.percent(lossPercent) }),
     breakerA === null ? t(AC.tooBig) : t(AC.cableWhy, { amps: say.amps(breakerA) }),
   );
 }
@@ -213,16 +243,16 @@ const SAID: Say = {
     ),
   surge_dc: (t, check, say) =>
     pair(t(check.bothEnds ? DC.surge : DC.surgeOne), surgeWhy(t, check, say)),
-  surge_ac: (t, check, say) =>
-    pair(t(check.bothEnds ? AC.surgeBoth : AC.surge), surgeWhy(t, check, say)),
+  surge_ac: (t, check, say) => pair(t(surgeAcOf(check)), surgeWhy(t, check, say)),
   dc_switch: (t, check) => switchSaid(t, check),
   dc_inside: (t) => pair(t(DC.switchInside), t(DC.switchInsideWhy)),
   breaker: (t, check, say) => breakerSaid(t, check, say),
   ac_cable: (t, check, say) => acCableSaid(t, check, say),
-  hot_cable: (t) => pair(t(AC.hot), t(AC.hotWhy)),
   ac_switch: (t, { pastM }, say) =>
     pair(t(AC.switch), t(AC.switchWhy, { length: say.metres(pastM) })),
-  leak: (t, { mA }, say) => pair(t(AC.leak, { size: `${say.number(mA)} mA` }), t(FROM.company)),
+  leak: (t, { mA, byCompany }, say) =>
+    pair(t(AC.leak, { size: `${say.number(mA)} mA` }), t(byCompany ? FROM.company : AC.leakWhy)),
+  hot_cable: (t) => pair(t(AC.hot), t(AC.hotWhy)),
   export: (t, check, say) => exportSaid(t, check, say),
   solar_meter: (t) => pair(t(AC.solarMeter), t(FROM.company)),
   lock_switch: (t) => pair(t(AC.lock), t(FROM.company)),

@@ -1,5 +1,7 @@
 import type { ModelLine, ModelRefusal, NoOffer, OfferPick } from '@raylinea/domain';
-import type { FaultShown, InverterNamed } from './wiring-parts-shown';
+import type { AloneView } from './wiring-battery-shown';
+import type { InverterNamed } from './wiring-inverter-name';
+import type { FaultShown } from './wiring-parts-shown';
 
 /** What the offer of the Wiring step shows (`T-M05-006`), as values: the page says the words. */
 
@@ -32,6 +34,8 @@ export type ModelRow = InverterNamed & {
         readonly left: number;
         /** How well they are filled. */
         readonly load: Extract<ModelLine, { readonly count: number }>['load'];
+        /** Of small ones: their AC lines, and the most panels on one; `null` for others. */
+        readonly lines: { readonly count: number; readonly longest: number } | null;
       }
     | { readonly fits: false; readonly why: ModelRefusal }
   );
@@ -40,6 +44,8 @@ export type ModelRow = InverterNamed & {
 export interface OfferFigures {
   readonly panelKw: number;
   readonly strings: number;
+  /** AC lines of small inverters. */
+  readonly lines: number;
   readonly acKw: number;
   /** `null`: nobody told which meter it is, and the offer guesses. */
   readonly phases: 1 | 3 | null;
@@ -49,6 +55,8 @@ export type OfferState =
   /** The first answer is not in: the card is a skeleton. */
   | 'coming'
   | 'offered'
+  /** Too few panels for a string: small inverters carry them, one under each (`E21`). */
+  | 'few'
   /** Nothing of the catalog can be offered: `none` says why. */
   | 'none'
   | 'failed'
@@ -59,6 +67,8 @@ export interface OfferView {
   readonly state: OfferState;
   /** What stands is of the ask before: the numbers are quiet and the yes waits. */
   readonly working: boolean;
+  /** It waits for the heights around the house, and not for the strings. */
+  readonly heights: boolean;
   readonly panels: number;
   /** Panels that come off with the yes: an offer for fewer. */
   readonly off: number;
@@ -74,6 +84,8 @@ export interface OfferView {
   readonly note: FaultShown | null;
   /** A press on it opens where a person puts it right before the yes. */
   readonly noteOpens: boolean;
+  /** No line comes to the house: which battery runs it (`E42`). */
+  readonly alone: AloneView | null;
   readonly none: {
     readonly why: NoOffer;
     /** The fewest panels an inverter needs, for `too_few`; else 0. */
@@ -81,5 +93,7 @@ export interface OfferView {
     /** They face one way, as a string asks. */
     readonly oneWay: boolean;
     readonly near: readonly ModelRow[];
+    /** So many panels hang on one small inverter of the offer; 1 without that offer. */
+    readonly each: number;
   } | null;
 }

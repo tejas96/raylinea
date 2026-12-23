@@ -11,6 +11,7 @@ import { objectKindOf, type SiteObject } from './site-objects';
 import { steelSplit } from './steel-follow';
 import { wiringSplit } from './wiring-follow';
 import type { WiringRules } from './wiring-lengths';
+import { type StoodThing, stoodNamed } from './wiring-things';
 
 /**
  * Panels that no longer fit (`T-M05-004`, S28, G12): the roof or a thing changed after they were
@@ -32,7 +33,9 @@ export type PanelFaultWhy =
   /** On a lightning rod. */
   | 'rod'
   /** On an inverter, or on the place before it. */
-  | 'box';
+  | 'box'
+  /** On a battery, or on the place before it. */
+  | 'battery';
 
 export interface PanelFault {
   readonly row: string;
@@ -67,8 +70,8 @@ export interface PanelsCut {
   readonly why: PanelFaultWhy;
   /** The one thing that is, by id; `null` for any other reason. */
   readonly thing: string | null;
-  /** The inverter that is, by id. */
-  readonly box: string | null;
+  /** The inverter or the battery that is. */
+  readonly stood: StoodThing | null;
   /** Not all of them have that one reason. */
   readonly mixed: boolean;
 }
@@ -80,6 +83,7 @@ const WHY_ORDER: readonly PanelFaultWhy[] = [
   'edge',
   'thing',
   'box',
+  'battery',
   'rod',
   'free',
   'row',
@@ -113,7 +117,7 @@ export function panelsCutOf(
     roofs: [...new Set(rows.filter((row) => cut.has(row.id)).map((row) => row.on))],
     why,
     thing: why === 'thing' ? by : null,
-    box: why === 'box' ? by : null,
+    stood: by === null ? null : stoodNamed(by),
     mixed: counted.size > 1,
   };
 }

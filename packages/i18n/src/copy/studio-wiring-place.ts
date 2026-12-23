@@ -16,11 +16,14 @@ const WHAT = {
   solarMeter: /*i18n*/ { id: 'The solar meter' },
   lock: /*i18n*/ { id: 'The switch the power company can lock' },
   controller: /*i18n*/ { id: 'The controller' },
+  battery: /*i18n*/ { id: 'The battery' },
+  backup: /*i18n*/ { id: 'The backup switch' },
+  combiner: /*i18n*/ { id: 'The combiner box' },
 } as const;
 
 const BOARD: Readonly<Record<string, (typeof WHAT)[keyof typeof WHAT]>> = {
   ...{ main: WHAT.main, solar_meter: WHAT.solarMeter, lock_switch: WHAT.lock },
-  controller: WHAT.controller,
+  ...{ controller: WHAT.controller, backup: WHAT.backup, dc: WHAT.combiner },
 };
 
 const ON = {
@@ -38,6 +41,9 @@ const SUN = {
   none: /*i18n*/ { id: 'No sun' },
   room: /*i18n*/ { id: 'Inside a room: no sun' },
   bedroom: /*i18n*/ { id: 'Not in a bedroom or living room' },
+  battery: /*i18n*/ {
+    id: 'Never in a bedroom or living room, under the stairs or on the way out',
+  },
   hut: /*i18n*/ { id: 'In a small room. It needs fresh air' },
   working: /*i18n*/ { id: 'Working out the sun' },
 } as const;
@@ -56,6 +62,7 @@ const NO = {
   allStay: /*i18n*/ { id: 'They stay at their last good place' },
   /** In another step, over what a person put there. */
   box_here: /*i18n*/ { id: 'The inverter stands here' },
+  battery_here: /*i18n*/ { id: 'The battery stands here' },
 } as const;
 
 const WARN = {
@@ -72,6 +79,10 @@ const GONE = {
   box: {
     wall: /*i18n*/ { id: 'The wall of the inverter is gone' },
     roof: /*i18n*/ { id: 'The roof under the inverter is gone' },
+  },
+  battery: {
+    wall: /*i18n*/ { id: 'The wall of the battery is gone' },
+    roof: /*i18n*/ { id: 'The roof under the battery is gone' },
   },
   meter: {
     wall: /*i18n*/ { id: 'The wall of the meter is gone' },
@@ -127,12 +138,24 @@ const CABLE = {
   toMeterLost: /*i18n*/ { id: 'Cable to the meter, {percent} lost' },
   toBoard: /*i18n*/ { id: 'Cable to the breaker box' },
   toBoardLost: /*i18n*/ { id: 'Cable to the breaker box, {percent} lost' },
+  toBattery: /*i18n*/ { id: 'Cable to the battery' },
+  toBatteryLost: /*i18n*/ { id: 'Cable to the battery, {percent} lost' },
+  toInverter: /*i18n*/ { id: 'Cable to the inverter' },
+  toInverterLost: /*i18n*/ { id: 'Cable to the inverter, {percent} lost' },
   lost: /*i18n*/ { id: '{percent} lost' },
   cannot: /*i18n*/ { id: 'Too thin for the current' },
   bend: /*i18n*/ { id: 'Pull a white dot to bend the cable.' },
   bent: /*i18n*/ { id: 'You bent this cable' },
   next: /*i18n*/ { id: 'Next cable' },
   last: /*i18n*/ { id: 'Cable before' },
+} as const;
+
+/** Where a cable ends that is no string's, without its loss and with it. */
+const ENDS = {
+  meter: [CABLE.toMeter, CABLE.toMeterLost],
+  board: [CABLE.toBoard, CABLE.toBoardLost],
+  battery: [CABLE.toBattery, CABLE.toBatteryLost],
+  inverter: [CABLE.toInverter, CABLE.toInverterLost],
 } as const;
 
 /** A number on its slider, and what it does (`E63`, `E16`). */
@@ -170,6 +193,7 @@ export function studioWiringPlaceWords(t: T) {
       /** By its kind; a kind of a later release reads as a breaker box. */
       board: (kind: string) => t(BOARD[kind] ?? WHAT.board),
       joins: t(WHAT.joins),
+      battery: t(WHAT.battery),
     },
     on: (on: keyof typeof ON) => t(ON[on]),
     /** The sun a day where it stands, `full` for most of the day; `null` while it is worked out. */
@@ -181,6 +205,8 @@ export function studioWiringPlaceWords(t: T) {
       return t(full ? SUN.full : SUN.hours, { count });
     },
     bedroom: t(SUN.bedroom),
+    /** A battery holds more than an inverter: what a room may not be. */
+    batteryRoom: t(SUN.battery),
     hut: t(SUN.hut),
     no: (why: Exclude<keyof typeof NO, 'stays' | 'allStay'>) => t(NO[why]),
     stays: (all: boolean) => t(all ? NO.allStay : NO.stays),
@@ -224,9 +250,9 @@ export function studioWiringPlaceWords(t: T) {
       title: (length: string | null): TranslatedText =>
         length === null ? t(CABLE.coming) : t(CABLE.title, { length }),
       /** Where a cable of the grid's side goes; `percent` `null` until it is worked out. */
-      to: (to: 'meter' | 'board', percent: string | null): TranslatedText => {
-        if (percent === null) return t(to === 'meter' ? CABLE.toMeter : CABLE.toBoard);
-        return t(to === 'meter' ? CABLE.toMeterLost : CABLE.toBoardLost, { percent });
+      to: (to: keyof typeof ENDS, percent: string | null): TranslatedText => {
+        const [plain, lost] = ENDS[to];
+        return percent === null ? t(plain) : t(lost, { percent });
       },
       lost: (percent: string) => t(CABLE.lost, { percent }),
       cannot: t(CABLE.cannot),

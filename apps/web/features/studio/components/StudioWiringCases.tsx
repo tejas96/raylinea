@@ -144,6 +144,9 @@ export const StudioWiringCases = memo(function StudioWiringCases({
   const { solid, flat: plain, glass, goes } = useCaseMaterials(palette);
   const real = flat ? plain : solid;
   const offered = look === 'offer';
+  // The meter is on the house already: an offer never draws it as something new.
+  const isGlass = ({ what, fresh }: WiringDrawn['things'][number]) =>
+    fresh || (offered && what !== 'meter');
   return (
     <group name="wiring-cases">
       {boxes.map((box) => (
@@ -161,9 +164,8 @@ export const StudioWiringCases = memo(function StudioWiringCases({
           key={thing.key}
           kind={thing.what}
           stands={thing}
-          // The meter is on the house already: an offer never draws it as something new.
-          material={offered && thing.what !== 'meter' ? glass : real}
-          glass={offered && thing.what !== 'meter'}
+          material={isGlass(thing) ? glass : real}
+          glass={isGlass(thing)}
           {...{ flat, palette }}
         />
       ))}

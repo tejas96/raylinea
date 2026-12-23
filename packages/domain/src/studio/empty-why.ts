@@ -1,5 +1,6 @@
 import type { GroundPoint } from './ground';
 import type { GroundShape, RoofTakesNone, RowDraft } from './panel-layout';
+import type { StoodThing } from './wiring-things';
 
 /**
  * Why one place on a roof is empty (`T-M05-004`, S6 to S8), as plain values: what keeps panels off it,
@@ -38,8 +39,8 @@ export type EmptyReason =
   | { readonly kind: 'shed'; readonly roof: string }
   | { readonly kind: 'free'; readonly area: string }
   | { readonly kind: 'rod'; readonly rod: string }
-  /** An inverter stands there, by its id. */
-  | { readonly kind: 'box'; readonly box: string }
+  /** An inverter or a battery stands there. */
+  | { readonly kind: StoodThing['of']; readonly stood: StoodThing }
   /** A person walks here: between two rows, or on a way across them. */
   | { readonly kind: 'walk' }
   /** The strip behind a row, kept free of its winter shade. */

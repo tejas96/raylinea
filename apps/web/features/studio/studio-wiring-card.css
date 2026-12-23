@@ -34,7 +34,7 @@
   font-weight: var(--fw-medium);
 }
 
-.hg-wiring-card[data-part="wiring-string"] .hg-wiring-names {
+.hg-wiring-card[data-part="wiring-string"] .hg-wiring-names:has(+ .hg-wiring-link) {
   flex: none;
 }
 

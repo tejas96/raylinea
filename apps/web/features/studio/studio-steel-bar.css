@@ -122,6 +122,10 @@
   padding-inline: var(--sp-3) var(--sp-1);
 }
 
+.hg-steel-said > svg {
+  flex: none;
+}
+
 .hg-steel-said-line {
   flex: 1 1 auto;
   min-inline-size: 0;

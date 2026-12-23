@@ -1,5 +1,6 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { Translator } from '../runtime';
+import { sentencesOf } from './list-of';
 
 type T = Translator['t'];
 
@@ -22,6 +23,9 @@ const OFFER = {
   use: /*i18n*/ { id: 'Use this wiring' },
   /** Said once a first offer takes longer than a moment. */
   slow: /*i18n*/ { id: 'We are making the strings. A big site takes some seconds.' },
+  heights: /*i18n*/ {
+    id: 'We are reading the heights and the sun around the house. It can take some seconds.',
+  },
   /** The four numbers, from the sun to the meter: open where each comes from. */
   figures: /*i18n*/ {
     id: '{panels} of panels, {strings}, {inverter} of inverter, {phase}. See where each number is from',
@@ -65,6 +69,7 @@ const NONE = {
   },
   addAnother: /*i18n*/ { id: 'Add another inverter' },
   takeCount: /*i18n*/ { id: 'Use {count, number}' },
+  takeSize: /*i18n*/ { id: 'Use {size}' },
   takePanels: /*i18n*/ { id: '{count, plural, one {Use # panel} other {Use # panels}}' },
   onePhase: /*i18n*/ { id: 'A 1-phase meter is too small for this roof' },
   noPlace: /*i18n*/ { id: 'We found no place for the inverter' },
@@ -84,6 +89,12 @@ const RENEW = {
   all: /*i18n*/ { id: 'Make all new' },
   allWhy: /*i18n*/ { id: 'Undo brings yours back' },
   newWiring: /*i18n*/ { id: 'New wiring' },
+  battery: /*i18n*/ {
+    id: '{count, plural, one {The battery goes too} other {# batteries go too}}',
+  },
+  batteryOf: /*i18n*/ { id: 'The {kwh} battery goes too' },
+  goOn: /*i18n*/ { id: 'Continue' },
+  back: /*i18n*/ { id: 'Undo brings it all back' },
 } as const;
 
 /** Why a tile of the offer stands there. */
@@ -95,6 +106,13 @@ const WHY = {
   picked: OFFER.picked,
 } as const;
 
+/** Batteries that go with their inverters; `kwh`: what the only one holds. */
+type BatteriesSaid = { readonly count: number; readonly kwh: string | null };
+const batteriesSaid = (t: T, { count, kwh }: BatteriesSaid): TranslatedText =>
+  kwh === null ? t(RENEW.battery, { count }) : t(RENEW.batteryOf, { kwh });
+const withBattery = (t: T, line: TranslatedText, batteries: BatteriesSaid): TranslatedText =>
+  batteries.count === 0 ? line : sentencesOf(t, line, batteriesSaid(t, batteries));
+
 export function studioWiringOfferWords(t: T) {
   return {
     title: (panels: number) => t(OFFER.title, { count: panels }),
@@ -105,6 +123,7 @@ export function studioWiringOfferWords(t: T) {
     over: t(OFFER.over),
     bare: t(OFFER.bare),
     slow: t(OFFER.slow),
+    heights: t(OFFER.heights),
     /** What an offer for fewer panels takes off, said before its yes. */
     fewer: (count: number) => t(OFFER.fewer, { count }),
     use: t(OFFER.use),
@@ -139,6 +158,7 @@ export function studioWiringOfferWords(t: T) {
     addAnother: t(NONE.addAnother),
     /** "Use 3": so many of it carry the roof. */
     takeCount: (count: number) => t(NONE.takeCount, { count }),
+    takeSize: (size: string) => t(NONE.takeSize, { size }),
     takePanels: (count: number) => t(NONE.takePanels, { count }),
     onePhase: t(NONE.onePhase),
     noPlace: t(NONE.noPlace),
@@ -149,9 +169,13 @@ export function studioWiringOfferWords(t: T) {
     renew: {
       title: (count: number) => t(RENEW.title, { count }),
       keep: (count: number) => t(RENEW.keep, { count }),
-      keepWhy: t(RENEW.keepWhy),
+      /** Each says it where a battery goes with its inverter. */
+      keepWhy: (batteries: BatteriesSaid) => withBattery(t, t(RENEW.keepWhy), batteries),
       all: t(RENEW.all),
-      allWhy: t(RENEW.allWhy),
+      allWhy: (batteries: BatteriesSaid) => withBattery(t, t(RENEW.allWhy), batteries),
+      battery: (batteries: BatteriesSaid) => batteriesSaid(t, batteries),
+      goOn: t(RENEW.goOn),
+      back: t(RENEW.back),
       newWiring: t(RENEW.newWiring),
     },
   };

@@ -146,12 +146,17 @@ function noteMessages(facts: BarFacts): BarView[] {
   const full = { tone: 'warning', line: words.designFull, onClose: moves.closeFull } as const;
   if (studio.designFull && studio.step !== 'objects') notes.push(message('design-full', full));
   if (studio.boxInWay !== null) {
-    const { box, what } = studio.boxInWay;
+    const { thing, what } = studio.boxInWay;
+    const { moves } = studio.panels;
+    const battery = thing.of === 'battery';
     notes.push(
       message('box-in-way', {
         tone: 'error',
-        line: words.panel.onBox(what),
-        act: { label: words.panel.moveBox, onPress: () => studio.panels.moves.changeAt({ box }) },
+        line: battery ? words.panel.onBattery(what) : words.panel.onBox(what),
+        act: {
+          label: words.panel.moveStood[thing.of],
+          onPress: () => moves.changeAt({ stood: thing }),
+        },
         closable: false,
       }),
     );

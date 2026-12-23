@@ -1,7 +1,19 @@
-import { type CableName, cableNamed, stringCableOptions, type WiringRules } from '@raylinea/domain';
+import {
+  type CableName,
+  type CableNamed,
+  cableNamed,
+  stringCableOptions,
+  type WiringRules,
+} from '@raylinea/domain';
 import type { WiringWorks } from './use-wiring-works';
 import { chipOf, whereOf } from './wiring-bar-view';
 import type { CableCardView } from './wiring-parts-shown';
+
+/** Where a cable that is no string's goes: the card names it by that. */
+function goesTo({ of }: CableNamed): CableCardView['to'] {
+  if (of === 'meter' || of === 'battery') return of;
+  return of === 'combiner' ? 'inverter' : 'board';
+}
 
 /** The card of one cable: its metres, what it loses, and the sizes there are; `null` for one that is gone. */
 export function cableCardOf(
@@ -30,11 +42,16 @@ export function cableCardOf(
             })),
     };
   }
-  const part = worked?.grid.find((each) => each.cable === cable);
+  const part =
+    named.of === 'combiner'
+      ? worked?.combiners.find(({ box, nth }) => box === named.box && nth === named.nth)
+      : named.of === 'battery' && named.joins !== 'ac'
+        ? worked?.batteries.find(({ box }) => box === named.joins)
+        : worked?.grid.find((each) => each.cable === cable);
   return {
     ...own,
     ...{ string: null, where: null, of: 0, sizes: [] },
-    to: cable === 'meter' ? 'meter' : 'board',
+    to: goesTo(named),
     metres: part?.metres ?? null,
     lossPercent: part?.lossPercent ?? null,
   };

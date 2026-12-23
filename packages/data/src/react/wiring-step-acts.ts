@@ -1,7 +1,10 @@
 import {
   type BoxId,
   boxTakenAway,
+  optimisersOff,
+  optimisersSet,
   type RenewFor,
+  rowsRead,
   type StringId,
   type StudioDocument,
   type StudioWiring,
@@ -10,10 +13,13 @@ import {
   type WiringFoot,
 } from '@raylinea/domain';
 import type { useSupplySave } from './use-supply-save';
+import type { WiringPartRead } from './use-wiring-optimisers';
 import type { WiringShare } from './use-wiring-share';
+import { handTaken } from './wiring-bar-view';
 import { type WiringActs, wiringChange } from './wiring-now';
 import type { ModelRow } from './wiring-offer-shown';
 import type { WiringFootShown, WiringMoves } from './wiring-screen-view';
+import { batteriesTaken } from './wiring-share-ask';
 
 type StepActs = Pick<
   WiringMoves,
@@ -23,7 +29,6 @@ type StepActs = Pick<
   | 'pick'
   | 'use'
   | 'phase'
-  | 'phaseLater'
   | 'phaseAsk'
   | 'retry'
   | 'close'
@@ -37,11 +42,19 @@ type StepActs = Pick<
   | 'renewKeep'
   | 'leave'
   | 'shadePut'
-> & { readonly freeShare: (how: 'more' | 'bigger') => void };
+  | 'shutOff'
+  | 'partsOff'
+> & { readonly freeShare: (how: 'more' | 'bigger' | 'small') => void };
 
-/** The one in use is kept as it stands: of all of them, only where there is no second size to replace. */
-const staysAsIs = (row: ModelRow, one: BoxId | null, wiring: StudioWiring | null): boolean =>
-  row.fits && row.inUse && (one !== null || wiring?.models.length === 1);
+/**
+ * The one in use is kept as it stands: of all of them, only where there is no second size to replace. Small
+ * ones that stand beside an inverter never take its place by a press on their own row.
+ */
+function staysAsIs(row: ModelRow, one: BoxId | null, wiring: StudioWiring | null): boolean {
+  if (!row.fits || !row.inUse || wiring === null) return false;
+  const beside = row.lines !== null && wiring.boxes.length > 0;
+  return one !== null || beside || wiring.models.length === 1;
+}
 
 /**
  * The acts of the offer and of a new share of the roof (`T-M05-006`). Strings a person made themself are
@@ -58,18 +71,19 @@ export function wiringStepActs(input: {
   readonly offering: boolean;
   readonly share: WiringShare;
   readonly supply: ReturnType<typeof useSupplySave>;
-  /** The strings a person made or changed. */
-  readonly hand: readonly StringId[];
+  /** The part of the catalog for the panels that the card at the foot is about. */
+  readonly part: WiringPartRead;
   readonly foot: WiringFootShown | null;
   /** The same part as the step holds it: × closes it. */
   readonly top: WiringFoot | null;
-  readonly weatherAgain: (() => void) | null;
-  readonly modelsAgain: (() => void) | null;
+  /** What *Try again* reads once more: each that failed. */
+  readonly again: readonly ((() => void) | null)[];
   readonly letGo: () => void;
 }): StepActs {
-  const { acts, document, fewer, laid, offering, share, supply, hand, foot, letGo } = input;
+  const { acts, document, fewer, laid, offering, share, supply, foot, letGo } = input;
   const { dispatch, commit, state, rules } = acts;
-  const boxes = document?.wiring?.boxes ?? [];
+  const wiring = document?.wiring ?? null;
+  const boxes = wiring?.boxes ?? [];
   const run = (then: RenewFor, stays: readonly StringId[]) => {
     // A new offer keeps nothing; with strings that stay, the inverters stay too.
     if (then.to === 'fewer' || (then.to === 'offer' && stays.length === 0)) {
@@ -77,11 +91,13 @@ export function wiringStepActs(input: {
       share.forget();
       dispatch({ type: 'renew' });
       if (then.to === 'fewer') dispatch({ type: 'fewer', panels: then.panels });
+      else if (then.onMeter) dispatch({ type: 'off_grid', offGrid: false });
     } else share.run(then.to === 'offer' ? { to: 'share' } : then, stays);
   };
   const asked = (then: RenewFor) => {
-    if (hand.length > 0) dispatch({ type: 'over', foot: { kind: 'renew', then } });
-    else run(then, []);
+    if (handTaken(wiring, then).length > 0 || batteriesTaken(wiring, then, false).length > 0) {
+      dispatch({ type: 'over', foot: { kind: 'renew', then } });
+    } else run(then, []);
   };
   const model = (key: string, count: number, one: BoxId | null) =>
     asked({ to: 'model', key, count, one });
@@ -91,6 +107,22 @@ export function wiringStepActs(input: {
     else asked({ to: 'fewer', panels });
   };
   const over = state.feet.at(-1);
+  /** Another model of the list for the whole roof, or for one inverter of several. */
+  const changeTo = (row: ModelRow & { readonly fits: true }, one: BoxId | null) => {
+    const { key, count, lines } = row;
+    dispatch({ type: 'close' });
+    if (staysAsIs(row, one, wiring)) return;
+    if (lines !== null) asked({ to: 'small', key, free: false });
+    else model(key, one === null ? count : 1, one);
+  };
+  /** The part found goes under its panels. */
+  const partPut = (): boolean => {
+    const { found } = input.part;
+    if (found === null) return false;
+    return wiringChange(acts, (wiring, { panels }) =>
+      optimisersSet(wiring, found.part, found.panels, rowsRead(panels?.rows ?? [])),
+    );
+  };
   return {
     choose: () => dispatch({ type: 'choose' }),
     renew: () => asked({ to: 'offer' }),
@@ -107,14 +139,17 @@ export function wiringStepActs(input: {
       if (done) dispatch({ type: 'taken' });
     },
     phase: (phases) => {
-      if (foot?.kind === 'meter' && foot.now === phases) dispatch({ type: 'close' });
-      else supply.tell({ supplyPhase: phases === 1 ? 'single' : 'three' });
+      const now = foot?.kind === 'meter' ? foot.now : null;
+      // Told of a house that was wired without one: its wiring is offered anew, for that meter.
+      const joins = !offering && wiring?.grid === 'none';
+      const after = joins ? () => asked({ to: 'offer', onMeter: true }) : null;
+      if (now !== phases) supply.tell({ supplyPhase: phases === 1 ? 'single' : 'three' }, after);
+      else if (after === null) dispatch({ type: 'close' });
+      else after();
     },
-    phaseLater: () => dispatch({ type: 'phase_later' }),
     phaseAsk: () => dispatch({ type: 'phase_asked' }),
     retry: () => {
-      input.weatherAgain?.();
-      input.modelsAgain?.();
+      for (const read of input.again) read?.();
       share.again();
       dispatch({ type: 'retry' });
     },
@@ -122,9 +157,11 @@ export function wiringStepActs(input: {
       letGo();
       share.forget();
       supply.forget();
-      // In the offer's own place there is nothing under it: the offer closes with it.
-      const inOffer = foot?.kind === 'phases' && foot.inOffer;
-      dispatch(inOffer ? { type: 'offer_closed' } : { type: 'close', foot: input.top });
+      // In the offer's own place there is nothing under it: the offer closes with it, or guesses the meter.
+      const { top } = input;
+      if (top === null && foot?.kind === 'meter') dispatch({ type: 'phase_later' });
+      else if (foot?.kind === 'phases' && foot.inOffer) dispatch({ type: 'offer_closed' });
+      else dispatch({ type: 'close', foot: top });
     },
     count: (count) => {
       // From the card of the only one: the card of all shows both, and says which size fits the two.
@@ -136,15 +173,9 @@ export function wiringStepActs(input: {
     model: (key) => {
       if (foot?.kind !== 'models' || over?.kind !== 'models') return;
       const row = foot.models?.find((each) => each.key === key);
-      if (row === undefined || !row.fits) return;
-      if (offering) {
-        dispatch({ type: 'pick', pick: { key, count: row.count } });
-        return;
-      }
-      dispatch({ type: 'close' });
-      if (!staysAsIs(row, over.one, document?.wiring ?? null)) {
-        model(key, over.one === null ? row.count : 1, over.one);
-      }
+      if (row?.fits !== true) return;
+      if (offering) dispatch({ type: 'pick', pick: { key, count: row.count } });
+      else changeTo(row, over.one);
     },
     remove: (how) => {
       if (foot?.kind !== 'remove') return;
@@ -160,18 +191,40 @@ export function wiringStepActs(input: {
     shadePut: (how) => {
       if (foot?.kind !== 'shade') return;
       const { string, more } = foot.shade;
+      if (how === 'parts') {
+        if (partPut()) dispatch({ type: 'won', string: string.id });
+        return;
+      }
       dispatch({ type: 'close' });
       if (how === 'more' && more !== null) asked({ to: 'count', count: more.count });
       else if (how === 'own') {
         wiringChange(acts, (wiring, now) => stringAlone(now, wiring, string.id, rules));
       } else wiringChange(acts, (wiring) => shadeLeft(wiring, string.id));
     },
+    partsOff: (string) => {
+      wiringChange(acts, (wiring, { panels }) => {
+        const its = wiring.strings.filter(({ id }) => id === string);
+        return optimisersOff(wiring, its, rowsRead(panels?.rows ?? []));
+      });
+    },
+    shutOff: (how) => {
+      if (foot?.kind !== 'shut_off') return;
+      const { small } = foot.shutOff;
+      if (how === 'parts') {
+        if (partPut()) dispatch({ type: 'rest' });
+      } else if (small !== null) {
+        dispatch({ type: 'close' });
+        asked({ to: 'small', key: small, free: false });
+      }
+    },
     freeShare: (how) => {
       if (foot?.kind !== 'free') return;
-      const { bigger } = foot.free;
+      const { bigger, small } = foot.free;
       dispatch({ type: 'close' });
+      // Every string stays as it is, so nobody is asked about the ones made by hand.
+      if (how === 'small' && small !== null) run({ to: 'small', key: small, free: true }, []);
       if (how === 'more') asked({ to: 'count', count: boxes.length + 1, same: true });
-      else if (bigger !== null) model(bigger.key, bigger.count, null);
+      if (how === 'bigger' && bigger !== null) model(bigger.key, bigger.count, null);
     },
     fitPhases: (how) => {
       if (how === 'three') supply.tell({ supplyPhase: 'three' });
@@ -187,7 +240,7 @@ export function wiringStepActs(input: {
     renewKeep: (keep) => {
       if (over?.kind !== 'renew') return;
       dispatch({ type: 'close' });
-      run(over.then, keep ? hand : []);
+      run(over.then, keep ? handTaken(wiring, over.then) : []);
     },
     leave: () => {
       letGo();

@@ -1,28 +1,42 @@
 import {
+  batteryAt,
   cableEndsOf,
   cableNamed,
   cableServes,
   endsOnBox,
+  type InHand,
   type StudioWiring,
   type WiringFoot,
 } from '@raylinea/domain';
+
+/** Whether a thing in hand still stands: a battery takes its switch for a power cut with it. */
+function thingThere(thing: InHand, wiring: StudioWiring): boolean {
+  if (thing.of === 'box') return wiring.boxes.some(({ id }) => id === thing.box);
+  if (thing.of === 'battery') return batteryAt(wiring, thing.joins) !== null;
+  return thing.of !== 'board' || thing.board.kind !== 'backup' || Boolean(wiring.batteries?.length);
+}
 
 /** Whether what a part at the foot is about is still in the wiring: an Undo may have taken it away. */
 export function stillThere(foot: WiringFoot, wiring: StudioWiring): boolean {
   const boxThere = (id: string | null) => id === null || wiring.boxes.some((box) => box.id === id);
   switch (foot.kind) {
     case 'string':
+      return wiring.strings.some(({ id }) => id === foot.string);
+    // On a line each panel works alone: no shade of one pulls the others down.
     case 'shade':
       return wiring.strings.some(({ id, to }) => id === foot.string && endsOnBox(to));
     case 'box':
     case 'remove':
+    case 'battery':
+    case 'batteries':
+    case 'hybrid':
       return boxThere(foot.box);
     case 'models':
       return boxThere(foot.one);
     case 'place':
       return boxThere(foot.to.box);
     case 'move':
-      return foot.thing.of !== 'box' || boxThere(foot.thing.box);
+      return thingThere(foot.thing, wiring);
     case 'number':
       return foot.number.of !== 'inside' || boxThere(foot.number.box);
     case 'cable': {
@@ -41,6 +55,7 @@ export function stillThere(foot: WiringFoot, wiring: StudioWiring): boolean {
 export const overOffer = (foot: WiringFoot): boolean =>
   OFFERS.has(foot.kind) ||
   (foot.kind === 'number' && foot.number.of === 'cold') ||
+  (foot.kind === 'batteries' && foot.box === null) ||
   (foot.kind === 'move' && foot.thing.of === 'meter');
 const OFFERS: ReadonlySet<WiringFoot['kind']> = new Set([
   ...(['models', 'checks', 'earth', 'load', 'meter', 'phases'] as const),
@@ -50,7 +65,7 @@ const OFFERS: ReadonlySet<WiringFoot['kind']> = new Set([
 const readable = ({ kind }: WiringFoot): boolean => READS.has(kind);
 const READS: ReadonlySet<WiringFoot['kind']> = new Set([
   ...(['string', 'strings', 'box', 'boxes'] as const),
-  ...(['cable', 'checks', 'earth', 'faults'] as const),
+  ...(['cable', 'checks', 'earth', 'faults', 'board'] as const),
 ]);
 
 /** Whether a part may stand now, for this person: over an offer, and where they may only look, fewer do. */

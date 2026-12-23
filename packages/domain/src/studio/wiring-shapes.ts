@@ -16,7 +16,12 @@ export type NoPlan = 'no_box' | 'no_length' | 'too_few' | 'too_many';
 export type NotLaid = NoPlan | 'no_place' | 'full';
 
 /** Why a model is not for this roof. */
-export type ModelRefusal = SupplyRefusal | NoPlan | 'no_sheet';
+export type ModelRefusal =
+  | SupplyRefusal
+  | NoPlan
+  | 'no_sheet'
+  /** A small inverter works only on the power company's line, and there is none. */
+  | 'needs_grid';
 
 /** An inverter of the company's catalog; `key` is what the page knows it by. */
 export interface CatalogInverter extends Omit<InverterModel, 'id'> {
@@ -46,6 +51,15 @@ export type ModelLine =
       readonly left: number;
       /** How well they are filled: right, bigger than the roof needs, short of its power, or past the datasheet. */
       readonly load: 'right' | 'big' | 'full' | 'over';
+    }
+  /** Small ones, one under each panel or each few: how many, on how many lines. */
+  | {
+      readonly key: string;
+      readonly units: number;
+      readonly lines: number;
+      /** The most panels on one line. */
+      readonly longest: number;
+      readonly left: number;
     }
   | { readonly key: string; readonly why: ModelRefusal };
 

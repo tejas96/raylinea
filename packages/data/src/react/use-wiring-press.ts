@@ -23,13 +23,9 @@ import { pointOf, pointsWith } from './wiring-dots';
 import type { CableDot, WiringDrawn } from './wiring-drawn';
 import { footOpens } from './wiring-foot-of';
 import { type WiringHeld as Held, paintHeld } from './wiring-held';
-import type { WiringMarkSaid } from './wiring-marks';
-import type {
-  WiringFootShown,
-  WiringMoves,
-  WiringPress,
-  WiringPressing,
-} from './wiring-screen-view';
+import type { WiringMarkSaid } from './wiring-mark';
+import type { WiringPress, WiringPressing } from './wiring-pressing';
+import type { WiringFootShown, WiringMoves } from './wiring-screen-view';
 import { middleSeen, type WiringTouch, wiringTouchOf } from './wiring-touch';
 
 /** The part of the step a tap on a thing or a cable opens; `null` for a panel, which its string decides. */

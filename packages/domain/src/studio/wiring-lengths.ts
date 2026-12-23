@@ -79,6 +79,23 @@ export interface StringSpan {
   readonly stopV: number;
   /** Above this many the inverter itself breaks. */
   readonly breaks: number;
+  /** Optimisers that hold the whole string at one voltage, whatever its length. */
+  readonly heldV?: number;
+}
+
+/**
+ * The amps and the volts a string works at; `null` while the datasheet does not say. Its volts are those of the
+ * hottest day; held at one voltage by its optimisers, its amps follow from the watts of its panels.
+ */
+export function worksAt(
+  { watt, impA }: Pick<PanelFacts, 'watt' | 'impA'>,
+  { volts, heldV }: Pick<StringSpan, 'volts' | 'heldV'>,
+  count: number,
+): { readonly amps: number; readonly volts: number } | null {
+  if (heldV !== undefined) {
+    return watt === null ? null : { amps: (watt * count) / heldV, volts: heldV };
+  }
+  return impA === null ? null : { amps: impA, volts: volts.hotV * count };
 }
 
 /** The facts of a box that a string's length is worked out by. A small inverter is never one. */

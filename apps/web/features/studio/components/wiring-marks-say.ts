@@ -25,6 +25,17 @@ function boxText(
   return all > 1 || kw === null ? marks.one(first.nth, kw) : kw;
 }
 
+/** "Meter"; "5 kWh" of a battery; "Board 1: 20 inverters" of one of a big site's boards. */
+function thingText(
+  { what, guess, holds }: Extract<WiringMarkSaid, { readonly of: 'thing' }>,
+  { marks, big }: Words,
+  say: WiringFigures,
+): string {
+  if (holds === null) return marks.thing(what, guess);
+  if ('kwh' in holds) return holds.kwh === null ? marks.thing(what, false) : say.kwh(holds.kwh);
+  return big.tag(holds.nth, holds.boxes);
+}
+
 /** The words of a mark. A phone's string tag has its count alone: its circle says which string it is. */
 export const wiringMarkSay =
   (words: Words, say: WiringFigures, phone: boolean) =>
@@ -42,7 +53,7 @@ export const wiringMarkSay =
         return said.inside && name !== '' ? marks.inside(name) : name;
       }
       case 'thing':
-        return marks.thing(said.what, said.guess);
+        return thingText(said, words, say);
       case 'pit':
         return place.earth.pit(said.earthed);
       case 'sun':
@@ -51,6 +62,7 @@ export const wiringMarkSay =
         return place.no(said.why);
       case 'shade':
         return words.shade.tag;
+      case 'part':
       case 'dot':
         return '';
     }
@@ -58,11 +70,13 @@ export const wiringMarkSay =
 
 const GLYPHS: Partial<Record<WiringMarkSaid['of'], ShellGlyphName>> = {
   ...{ free: 'unplug', box: 'inverter', sun: 'sun', no: 'alert-triangle', pit: 'bolt' },
+  part: 'gauge',
 };
 
 /** Its picture; a string's is its own circle with its number. */
 export function wiringMarkGlyph(said: WiringMarkSaid): ShellGlyphName | null {
   if (said.of === 'thing') {
+    if (said.what === 'battery') return 'battery';
     return said.what === 'meter' || said.what === 'solar_meter' ? 'meter' : 'box';
   }
   // A number alone lies on its own case: that is its picture.
@@ -95,11 +109,20 @@ export function wiringMarkAct(
         press: () => (alone ? moves.openBox(first.id) : moves.openInverters(first?.id ?? null)),
       };
     }
-    case 'thing':
+    case 'thing': {
+      const { holds } = said;
+      // One of many boards opens with its inverters: which ones it holds is what a person looks for.
+      if (holds !== null && 'nth' in holds) {
+        const label = marks.open(thingText(said, words, say));
+        return { label, press: () => moves.openBoard(holds.nth - 1) };
+      }
+      const { thing } = said;
+      if (thing === null) return null;
       return {
         label: marks.move(marks.thing(said.what, false)),
-        press: () => moves.openMove(said.thing),
+        press: () => moves.openMove(thing),
       };
+    }
     default:
       return null;
   }

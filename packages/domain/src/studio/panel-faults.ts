@@ -198,7 +198,7 @@ function faultOf(
   if (thing !== null) return { why: 'thing', with: thing };
   const lowM = placed.row.low.metres + OVERLAP_M;
   const box = read.boxes.find(({ kept, overM }) => lowM < overM && ringsMeet(quad, kept));
-  if (box !== undefined) return { why: 'box', with: box.id };
+  if (box !== undefined) return { why: box.thing.of, with: box.id };
   const rod = read.rods.find(({ ring }) => ringsMeet(quad, ring));
   if (rod !== undefined) return { why: 'rod', with: rod.id };
   const area = read.free.find((each) => meetsShape(quad, each.corners));

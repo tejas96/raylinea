@@ -1,12 +1,12 @@
 'use client';
 import type { History, RenewFor, StringId, StudioDocument, StudioWiring } from '@raylinea/domain';
-import type { WiringCounted, WiringOn } from '@raylinea/domain/studio-kernel';
+import type { WiringAskOf, WiringCounted, WiringOn } from '@raylinea/domain/studio-kernel';
 import { useContext, useRef, useState } from 'react';
 import type { InverterOffered } from './inverter-kind-of';
 import type { PanelsCommit } from './panels-commit';
-import { SiteReaderContext } from './site-readers';
+import { type MakerFailed, SiteReaderContext, type SiteWiringReader } from './site-readers';
 import type { PanelGround } from './use-panel-design';
-import { shareAskOf } from './wiring-share-ask';
+import { linesAskOf, shareAskOf } from './wiring-share-ask';
 
 /** A new share of the roof that a person asked for, laid off the page's thread and then saved as one change. */
 export interface WiringShare {
@@ -25,6 +25,29 @@ export interface WiringShare {
   /** The person went on: what the last one said is not said again. */
   readonly forget: () => void;
 }
+
+/** What the maths says of a press: the roof shared over inverters, or small ones laid on their lines. */
+function askedOf(
+  reader: SiteWiringReader,
+  ground: PanelGround,
+  { ask, lines }: { readonly ask: CountAsk | null; readonly lines: LinesAsk | null },
+): Promise<WiringCounted | MakerFailed | null> {
+  if (ask !== null) return reader('count', { ...ground, ask, pressed: true });
+  if (lines === null) return Promise.resolve(null);
+  return reader('lines', { ...ground, ask: lines, pressed: true }).then((answer) =>
+    answer === null || 'failed' in answer ? answer : { ...NOT_COUNTED, answer },
+  );
+}
+/** Lines of small inverters say nothing of how many inverters the roof feeds. */
+const NOT_COUNTED: Omit<WiringCounted, 'answer'> = {
+  most: 0,
+  least: 0,
+  swapped: null,
+  better: null,
+};
+
+type CountAsk = WiringAskOf<'count'>;
+type LinesAsk = WiringAskOf<'lines'>;
 
 export function useWiringShare(input: {
   readonly ground: PanelGround | null;
@@ -53,9 +76,10 @@ export function useWiringShare(input: {
     if (from?.wiring === undefined || on === null || ground === null) return failed;
     // The press waited, and the panels changed meanwhile: it was pressed for other rows than these.
     if (on.rows !== from.panels?.rows) return failed;
-    const ask = shareAskOf(on, from.wiring, then, stays, models ?? []);
-    if (ask === null) return failed;
-    const counted = await reader('count', { ...ground, ask, pressed: true });
+    const counted = await askedOf(reader, ground, {
+      ask: shareAskOf(on, from.wiring, then, stays, models ?? []),
+      lines: linesAskOf(on, from.wiring, then, models ?? []),
+    });
     if (counted === null || 'failed' in counted) return failed;
     const { answer } = counted;
     if (!answer.ok) return { counted, wiring: from.wiring };

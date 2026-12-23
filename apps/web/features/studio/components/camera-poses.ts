@@ -4,7 +4,7 @@ import type { GroundBox, StudioView } from '@raylinea/domain';
 import { sunViewOf, VIEW_TILT_3D, VIEW_TILT_LOWEST, VIEW_TILT_PANELS } from '@raylinea/domain';
 import CameraControlsImpl from 'camera-controls';
 import { MathUtils } from 'three';
-import { fieldOfView, seenPerMetre } from './camera-limits';
+import { dotMetres, fieldOfView, seenPerMetre } from './camera-limits';
 
 /**
  * The studio camera's poses (`T-M05-002a`): the tilt and turn of each view, which hand does what in
@@ -158,7 +158,7 @@ function topsDistance(
   tilt: number,
 ): number {
   const { east, north, upM } = fitMiddle(fit);
-  const perPixel = (2 * Math.tan((fieldOfView() / 2) * RADIANS)) / size.height;
+  const perPixel = dotMetres(1, size.height);
   const half = (px: number) => (Math.max(CLOSE_ROOM_PX, px) / 2 - TOPS_ROOM_PX) * perPixel;
   const across = half(size.width - free.start - free.end);
   const along = half(size.height - free.top - free.bottom);

@@ -4,7 +4,8 @@ import type { PanelKind, PanelRow } from './panels';
 import type { InverterModel, StudioWiring, WirePlace, WiringAir } from './wiring';
 import type { HomeOf } from './wiring-homes';
 import type { BoxId, StringId } from './wiring-ids';
-import type { AskedBox, LayAnswer, WiringLaid } from './wiring-lay';
+import type { LayAnswer, WiringLaid } from './wiring-lay';
+import type { AskedBox } from './wiring-lay-places';
 import type { WiringRules } from './wiring-lengths';
 import type { BoxPlaceRead } from './wiring-place-read';
 import type { CatalogInverter, ModelLine, NoOffer, WallHours } from './wiring-shapes';
@@ -23,6 +24,8 @@ export interface WiringOn {
   readonly air: WiringAir;
   /** What the site's meter has; `null` while nobody told. */
   readonly phases: 1 | 3 | null;
+  /** The site has no meter: a battery runs it. */
+  readonly offGrid: boolean;
   /** Panels in shade for much of the day, by key; none while their sun is not known. */
   readonly dark: readonly string[];
   readonly rules: WiringRules;
@@ -38,6 +41,12 @@ export interface OfferedWiring extends WiringLaid {
   readonly standsAlone: boolean;
 }
 
+/** A small inverter of the catalog laid over a design. */
+export interface OfferedLines extends WiringLaid {
+  readonly key: string;
+  readonly units: number;
+}
+
 export interface WiringOffered {
   readonly best: OfferedWiring | null;
   readonly spare: OfferedWiring | null;
@@ -51,6 +60,8 @@ export interface WiringOffered {
     readonly oneWay: boolean;
     /** The nearest ones, for the card that says what would solve it. */
     readonly near: readonly ModelLine[];
+    /** Small inverters under the panels, which need no string; `null` with none in the catalog that suits. */
+    readonly small: OfferedLines | null;
   } | null;
 }
 
@@ -66,10 +77,12 @@ export interface WiringCounted {
   readonly better: string | null;
 }
 
-/** The cables, and what each inverter's place is like. */
+/** The cables, and what the place of each inverter and of each battery is like. */
 export interface WiringRouted {
   readonly cables: WiringCables;
   readonly places: ReadonlyMap<BoxId, BoxPlaceRead>;
+  /** By what the battery joins. */
+  readonly batteries: ReadonlyMap<BoxId | 'ac', BoxPlaceRead>;
 }
 
 /** Every ask by its name, with its answer. */
@@ -97,6 +110,11 @@ export interface WiringWants {
       readonly one: number | null;
     };
     readonly answer: readonly ModelLine[];
+  };
+  /** One small inverter under every panel, or only under those on no string. */
+  readonly lines: {
+    readonly ask: { readonly model: CatalogInverter; readonly freeOnly: boolean };
+    readonly answer: LayAnswer;
   };
   readonly cables: {
     readonly ask: {

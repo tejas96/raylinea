@@ -17,8 +17,9 @@ import type { CatalogItemFormProps, CatalogItemFormWords } from './CatalogItemFo
 
 type ListCell = Extract<SpecCell, { as: 'choice' }>;
 
-/** The MPPT window's track: 0 to 1,500 V, where a ground plant's inverter ends, in steps of 10. */
-export const MPPT_WINDOW = { min: 0, max: 1500, step: 10 } as const;
+/** The MPPT window's track: 0 to 1,500 V, where a ground plant's inverter ends. A datasheet's own number is typed
+ * to the volt. */
+export const MPPT_WINDOW = { min: 0, max: 1500, step: 1 } as const;
 
 /** What the body shows above the item card: the pre-fill's banner, else the spreadsheet tile. */
 export function bodyHeadOf(props: CatalogItemFormProps) {

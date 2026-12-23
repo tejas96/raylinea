@@ -186,7 +186,8 @@ function actOf(input: Input, base: Base): WhyNow {
     case 'thing':
       return liftOver(input, base);
     case 'box':
-      return said(base, { kind: 'move_box' });
+    case 'battery':
+      return said(base, { kind: 'move_stood', of: reason.kind });
     case 'shade':
       return shadeToo(input, base);
     case 'winter':
