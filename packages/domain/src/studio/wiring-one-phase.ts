@@ -12,10 +12,11 @@ const PANELS_MOST = 2;
  * once. `false` where that is not sure yet, and where the catalog has no 1-phase inverter: the maker says why.
  */
 export function tooBigForOnePhase(
-  { phases, rows, kinds }: Pick<WiringOn, 'phases' | 'rows' | 'kinds'>,
+  { phases, offGrid, rows, kinds }: Pick<WiringOn, 'phases' | 'offGrid' | 'rows' | 'kinds'>,
   models: readonly CatalogInverter[],
 ): boolean {
-  if (phases !== 1) return false;
+  // A house no line comes to has no meter that says how much it takes.
+  if (offGrid || phases !== 1) return false;
   const single = models.flatMap(({ spec }) =>
     spec.kind === 'inverter' && spec.phases === 1 ? [spec.acKw ?? 0] : [],
   );

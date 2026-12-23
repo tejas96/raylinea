@@ -16,7 +16,7 @@ import type { PanelRowShown } from './panel-row-shown';
 import { pxFromLine } from './steel-pick';
 import type { CableDot, WiringDrawn } from './wiring-drawn';
 import { overCase, overPit, type WiringMarkSaid } from './wiring-marks';
-import type { WiringPress } from './wiring-screen-view';
+import type { WiringPress } from './wiring-pressing';
 
 /**
  * What a finger meets of the wiring (`T-M05-006`), by the maths and never by the meshes: an inverter, a

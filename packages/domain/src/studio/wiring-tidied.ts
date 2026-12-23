@@ -9,11 +9,13 @@ import {
   WIRING_RUNS_MAX,
   WIRING_STRING_RUNS_MAX,
   WIRING_STRINGS_MAX,
+  type WiredOptimisers,
   type WiredString,
   type WiringPhase,
 } from './wiring';
+import { worksWith } from './wiring-battery';
 import { bendKept, cableEndsOf } from './wiring-bends';
-import { boardKept, boardName } from './wiring-boards';
+import { boardKept, boardName, boxBoardsOf } from './wiring-boards';
 import type { BoxId, ModelId } from './wiring-ids';
 import type { WiringRules } from './wiring-lengths';
 import { wiringRecut } from './wiring-rejoin';
@@ -102,13 +104,25 @@ function kept<Item>(
 const strungIn = (strings: readonly WiredString[]): ReadonlySet<string> =>
   new Set(strings.flatMap(({ runs }) => panelsOfRuns(runs).map(panelKey)));
 
-/** The parts that name panels beside the strings: an optimiser only under a strung one, a panel left out only off them. */
+/** Whether an optimiser wins power back on a string: one of an inverter whose make it works with. */
+function worksOn({ models, boxes }: StudioWiring, { spec }: WiredOptimisers) {
+  const brands = new Map(models.map(({ id, brand }) => [id, brand]));
+  const on = new Map(boxes.map(({ id, model }) => [id, brands.get(model) ?? '']));
+  return ({ to }: WiredString): boolean =>
+    endsOnBox(to) && worksWith(spec.worksWith, on.get(to.box) ?? '');
+}
+
+/**
+ * The parts that name panels beside the strings: an optimiser only under a panel whose string it works on,
+ * a panel left out only off them.
+ */
 function panelPartsKept(
-  { optimisers, leftOut }: StudioWiring,
+  wiring: StudioWiring,
   strings: readonly WiredString[],
   { rows }: Stands,
   { drop }: Tidying,
 ): Pick<StudioWiring, 'optimisers' | 'leftOut'> {
+  const { optimisers, leftOut } = wiring;
   if (optimisers === undefined && leftOut === undefined) return {};
   const strung = strungIn(strings);
   /** The runs that stand; none where nothing is left of them. */
@@ -118,7 +132,9 @@ function panelPartsKept(
     if (now !== runs || now.length === 0) drop();
     return now.length === 0 ? undefined : now;
   };
-  const under = left(optimisers?.under, (panel) => strung.has(panelKey(panel)));
+  const wins =
+    optimisers === undefined ? strung : strungIn(strings.filter(worksOn(wiring, optimisers)));
+  const under = left(optimisers?.under, (panel) => wins.has(panelKey(panel)));
   const out = left(leftOut, (panel) => !strung.has(panelKey(panel)));
   return {
     ...(optimisers === undefined || under === undefined
@@ -176,7 +192,12 @@ function phasesKept(wiring: StudioWiring, { drop }: Tidying): StudioWiring {
 export const pitName = ({ of, box }: EarthPit, i: number): string => `${of}|${box ?? i}`;
 
 /** The wiring without what names a thing that is gone, and the inputs that lost a panel by it. */
-function wiringKept(document: StudioDocument, held: StudioWiring, tidy: Tidying) {
+function wiringKept(
+  document: StudioDocument,
+  held: StudioWiring,
+  { facts }: WiringRules,
+  tidy: Tidying,
+) {
   const wiring = phasesKept(held, tidy);
   const stands: Stands = {
     rows: rowsRead(document.panels?.rows ?? []),
@@ -201,10 +222,14 @@ function wiringKept(document: StudioDocument, held: StudioWiring, tidy: Tidying)
   };
   // Read off what is left: a battery that went takes its cable, and the last line its board.
   const ends = cableEndsOf(next);
-  const board = kept(boards, (one) => boardKept(one, wiring.boxes, ends.hasLines), boardName, tidy);
+  const groups =
+    boards === undefined && bends === undefined
+      ? { ac: [], main: [] }
+      : boxBoardsOf(wiring, facts.supply);
+  const board = kept(boards, (one) => boardKept(one, groups, ends.hasLines), boardName, tidy);
   const bent = kept(
     bends,
-    (one) => bendKept(one, next, ends, stands.roofs),
+    (one) => bendKept(one, groups, ends, stands.roofs),
     ({ cable }) => cable,
     tidy,
   );
@@ -239,10 +264,10 @@ export function wiringTidied(document: StudioDocument, rules: WiringRules): Stud
   const { wiring } = document;
   if (wiring === undefined) return document;
   const tidy = tidying();
-  const { next, lost } = wiringKept(document, wiring, tidy);
+  const { next, lost } = wiringKept(document, wiring, rules, tidy);
   if (!tidy.dropped()) return document;
   const cut = wiringRecut({ ...document, wiring: next }, lost, rules);
   // The cut left a panel over: what lay under it goes with it.
   if (lost.length === 0 || cut.wiring === undefined) return cut;
-  return { ...cut, wiring: wiringKept(cut, cut.wiring, tidying()).next };
+  return { ...cut, wiring: wiringKept(cut, cut.wiring, rules, tidying()).next };
 }

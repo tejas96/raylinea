@@ -2,12 +2,16 @@ import type { WiringCables } from './cables';
 import type { SurgeType } from './device-sheets';
 import type { StudioDocument } from './document';
 import type { StudioWiring } from './wiring';
-import type { WiringCheck } from './wiring-check-kinds';
+import type { FeedsAt, WiringCheck } from './wiring-check-kinds';
 import type { WiringSupply } from './wiring-faults';
-import { cableNameOf } from './wiring-ids';
+import { cableNameOf, type SourceId } from './wiring-ids';
 import type { WiringRules } from './wiring-lengths';
+import { linesOf } from './wiring-lines';
 import { fuseFrom, type WiringWorked } from './wiring-protect';
-import { inputAmpsOf, stringVoltsOf, type WiringRead } from './wiring-reads';
+import type { GridPart } from './wiring-protect-grid';
+import { inputAmpsOf, type WiringRead } from './wiring-reads';
+import { acSourcesOf } from './wiring-sources';
+import { stringVoltsOf } from './wiring-string-reads';
 import { cablesOverWalks } from './wiring-walks';
 
 /**
@@ -143,33 +147,50 @@ function dcChecks(ask: ChecksAsk, worked: WiringWorked) {
   return lines;
 }
 
-/** The lines of the grid's side, once the cables are known. */
-function acChecks({ read, rules }: ChecksAsk, worked: WiringWorked): readonly WiringCheck[] {
-  const { grid, boxes, rod, amps } = worked;
-  const { breaker, surge, leakSwitch, powerCompany } = rules.facts;
-  const [own] = grid
-    .filter(({ goes }) => goes === 'to_board')
-    .sort((a, b) => b.amps - a.amps || b.lossPercent - a.lossPercent);
-  const main = grid.find(({ goes }) => goes === 'to_meter');
+/** Each breaker with its cable: the largest of the inverters', of the lines' and of the battery's, then the main one. */
+function feedChecks({ wiring, rules }: ChecksAsk, worked: WiringWorked): readonly WiringCheck[] {
+  const { grid, combiners, batteries, amps } = worked;
+  const { breaker, supply } = rules.facts;
+  const sources = acSourcesOf(wiring, supply);
+  const lineIds = new Set<SourceId>(linesOf(wiring).map(({ string }) => string.id));
+  const atOf = ([id]: GridPart['from']): FeedsAt =>
+    id === 'ac' ? 'battery' : id !== undefined && lineIds.has(id) ? 'line' : 'box';
+  const feeds = grid.filter(({ goes }) => goes === 'to_board');
   const lines: WiringCheck[] = [];
-  const add = (at: 'box' | 'main', part: typeof own, count: number) => {
+  const add = (at: FeedsAt, parts: readonly GridPart[], count: number) => {
+    const [part] = [...parts].sort((a, b) => b.amps - a.amps || b.lossPercent - a.lossPercent);
     if (part === undefined) return;
-    const { cable, breakerA, pick, lossPercent, boxes: on } = part;
+    const { cable, breakerA, pick, lossPercent, from } = part;
+    const mine = sources.filter(({ id }) => from.includes(id));
     // One that gives 1 phase needs 2 poles, also on a 3-phase meter; several share its three phases.
-    const three = read.boxes.some(
-      ({ spec, box }) =>
-        on.includes(box.id) && (spec?.phases === 3 || (on.length > 1 && box.phase !== undefined)),
+    const three = mine.some(
+      ({ phases, phase }) => phases === 3 || (mine.length > 1 && phase !== undefined),
     );
-    const phases = three ? 3 : 1;
     const its = { at, breakerA };
     const flows = at === 'main' ? amps : part.amps;
-    lines.push({ kind: 'breaker', ...its, amps: flows, times: breaker.times, count, phases });
+    lines.push({
+      ...{ kind: 'breaker', ...its, amps: flows, times: breaker.times, count },
+      phases: three ? 3 : 1,
+    });
     lines.push({ kind: 'ac_cable', ...its, cable, pick, lossPercent });
   };
-  add('box', own, read.boxes.length);
-  if (read.boxes.length > 1) add('main', main, 1);
-  const hot = grid.find(({ hotKind }) => hotKind);
+  for (const at of ['box', 'line', 'battery'] as const) {
+    const mine = feeds.filter(({ from }) => atOf(from) === at);
+    add(at, mine, mine.length);
+  }
+  const main = grid.filter(({ goes }) => goes === 'to_meter');
+  if (feeds.length > 1) add('main', main, 1);
+  const hot = [...grid, ...combiners, ...batteries].find(({ hotKind }) => hotKind);
   if (hot !== undefined) lines.push({ kind: 'hot_cable', cable: hot.cable });
+  return lines;
+}
+
+/** The lines of the grid's side, once the cables are known. */
+function acChecks(ask: ChecksAsk, worked: WiringWorked): readonly WiringCheck[] {
+  const { read, wiring, rules } = ask;
+  const { boxes, rod } = worked;
+  const { breaker, surge, leakSwitch, powerCompany } = rules.facts;
+  const lines: WiringCheck[] = [...feedChecks(ask, worked)];
   const far = boxes.filter(({ acSwitch }) => acSwitch).length;
   if (far > 0) lines.push({ kind: 'ac_switch', count: far, pastM: breaker.switchPastM });
   if (leakSwitch !== null) lines.push({ kind: 'leak', mA: leakSwitch.mA });
@@ -177,6 +198,7 @@ function acChecks({ read, rules }: ChecksAsk, worked: WiringWorked): readonly Wi
     ...{ kind: 'surge_ac', type: rod ? 'type_1_2' : 'type_2', pastM: surge.bothEndsPastM },
     bothEnds: boxes.some(({ surgeAcBoth }) => surgeAcBoth),
   });
+  if (wiring.grid === 'none') return lines;
   if (powerCompany.solarMeter) lines.push({ kind: 'solar_meter' });
   if (powerCompany.lockSwitch) lines.push({ kind: 'lock_switch' });
   const { relayAboveKva } = powerCompany;
@@ -186,14 +208,49 @@ function acChecks({ read, rules }: ChecksAsk, worked: WiringWorked): readonly Wi
   return lines;
 }
 
+/** The combiners of central inverters: the one with the most strings speaks for all. */
+function combinerChecks(worked: WiringWorked | null): readonly WiringCheck[] {
+  const [top] = [...(worked?.combiners ?? [])].sort((a, b) => b.amps - a.amps);
+  if (worked === null || top === undefined) return [];
+  const { strings, switchA, pick } = top;
+  return [{ kind: 'combiners', count: worked.combiners.length, strings, switchA, pick }];
+}
+
+/** What the batteries ask for: the one with the thickest cable speaks for all. */
+function batteryChecks(
+  { wiring: { batteries = [] }, rules }: ChecksAsk,
+  worked: WiringWorked | null,
+): readonly WiringCheck[] {
+  if (batteries.length === 0) return [];
+  const [top] = [...(worked?.batteries ?? [])].sort((a, b) => b.amps - a.amps);
+  const lines: WiringCheck[] = [];
+  if (top !== undefined) {
+    const { box, amps, guessed, fuseA, pick, lossPercent } = top;
+    const cable = cableNameOf({ of: 'battery', joins: box });
+    lines.push({
+      ...{ kind: 'battery_cable', cable, amps, guessed, fuseA, pick, lossPercent },
+      mostPercent: rules.facts.loss.batteryPercent,
+    });
+  }
+  lines.push({
+    kind: 'battery_place',
+    air: batteries.some(({ spec }) => spec.chemistry === 'lead_acid'),
+  });
+  const onBoxes = batteries.filter(({ joins }) => joins !== 'ac').length;
+  if (onBoxes > 1) lines.push({ kind: 'battery_apart', count: onBoxes });
+  return lines;
+}
+
 /** Every line of the list, in the order the power goes: from the panels to the street, and the earth last. */
 export function wiringChecksOf(ask: ChecksAsk): readonly WiringCheck[] {
   const { wiring, read, worked, saltKm, rules } = ask;
+  const offGrid = wiring.grid === 'none';
   const { earth } = rules.facts;
   const untold = wiring.boxes.filter(
     ({ place }) => place.on === 'inside' && place.insideM === undefined,
   );
   const [first] = untold;
+  const feedsNothing = read.boxes.length === 0 && linesOf(wiring).length === 0;
   const lines: readonly (WiringCheck | null)[] = [
     { kind: 'cold', air: wiring.air },
     voltsCheck(ask),
@@ -201,13 +258,17 @@ export function wiringChecksOf(ask: ChecksAsk): readonly WiringCheck[] {
     rules.facts.dcLimitV.building === null ? { kind: 'no_rule' } : null,
     inputCheck(ask),
     ...(worked === null ? [] : [...dcChecks(ask, worked), ...acChecks(ask, worked)]),
-    {
-      ...{ kind: 'export', kw: wiring.exportKw ?? null },
-      brands: new Set(wiring.models.map(({ brand }) => brand)).size,
-    },
+    ...combinerChecks(worked),
+    ...batteryChecks(ask, worked),
+    offGrid
+      ? { kind: 'cloudy' }
+      : {
+          ...{ kind: 'export', kw: wiring.exportKw ?? null },
+          brands: new Set(wiring.models.map(({ brand }) => brand)).size,
+        },
     ...supplyChecks(ask),
-    { kind: 'breaker_strength' },
-    wiring.grid === 'none' ? null : { kind: 'joins', own: wiring.joins !== undefined },
+    offGrid ? null : { kind: 'breaker_strength' },
+    offGrid ? null : { kind: 'joins', own: wiring.joins !== undefined },
     wiring.joins === undefined ? null : { kind: 'panel_bars' },
     { kind: 'diesel', has: wiring.diesel ?? null },
     first === undefined ? null : { kind: 'inside_metres', count: untold.length, box: first.id },
@@ -218,10 +279,16 @@ export function wiringChecksOf(ask: ChecksAsk): readonly WiringCheck[] {
       : {
           ...{ kind: 'earth', pits: earth.pits, mostOhm: earth.mostOhm },
           ...{ mm2: worked.earthMm2, rod: worked.rod },
-          boxMm2: Math.max(0, ...worked.boxes.map(({ earthMm2 }) => earthMm2)),
+          boxMm2: Math.max(
+            0,
+            ...worked.boxes.map(({ earthMm2 }) => earthMm2),
+            ...worked.grid
+              .filter(({ goes }) => goes === 'to_board')
+              .map(({ pick }) => Math.min(pick.mm2, earth.boxWireMostMm2)),
+          ),
         },
   ];
   return lines.flatMap((line) =>
-    line === null || (read.boxes.length === 0 && line.kind !== 'cold') ? [] : [line],
+    line === null || (feedsNothing && line.kind !== 'cold') ? [] : [line],
   );
 }

@@ -13,6 +13,7 @@ const WHOLE_FROM_M = 10;
 const figuresOf = (format: MarketFormat, units: MeasurementSystem): WiringFigures => ({
   number: (value) => format.number(value, { maximumFractionDigits: value < WHOLE_FROM_M ? 2 : 0 }),
   kw: (value) => format.withUnit(value, 'kW', ONE_DIGIT),
+  kwh: (value) => format.withUnit(value, 'kWh', ONE_DIGIT),
   amps: (value) => format.withUnit(value, 'A', ONE_DIGIT),
   percent: (value) => format.withUnit(value, '%', TO_A_TENTH),
   about: (value) => format.withUnit(Math.max(1, Math.round(value)), '%'),

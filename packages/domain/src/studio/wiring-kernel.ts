@@ -3,14 +3,16 @@
  * inverters stand, and the ways of the cables. The kernel's entry hands it on whole.
  */
 
+export { combinerStandsOf } from './cable-combiners';
 export { type CableSurfaces, cableSurfacesOf } from './cable-surfaces';
 export { wiringAnswerOf } from './wiring-answer';
-export { companyCasesOf, gridStandsOf } from './wiring-board-stands';
-export { type PlacedThing, placeReadOf, placeUnder, stillInside } from './wiring-box-place';
+export { gridStandsOf } from './wiring-board-stands';
+export { placeReadOf, placeUnder, stillInside } from './wiring-box-place';
 export { earthPitsOf } from './wiring-earth';
 export { type WiringGround, wiringGroundOf } from './wiring-ground';
 export type { HomeOf } from './wiring-homes';
-export type { AskedBox, LayAnswer, WiringLaid } from './wiring-lay';
+export type { LayAnswer, WiringLaid } from './wiring-lay';
+export type { AskedBox } from './wiring-lay-places';
 export { tooBigForOnePhase } from './wiring-one-phase';
 export { wiredPoseOf } from './wiring-pose';
 export { rowUnder } from './wiring-row-place';

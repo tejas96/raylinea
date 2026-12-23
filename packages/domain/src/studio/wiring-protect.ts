@@ -14,14 +14,13 @@ import {
 } from './wiring-cable-size';
 import type { BoxId, StringId } from './wiring-ids';
 import { stringFuseOf, type WiringRules } from './wiring-lengths';
-import {
-  ampsTogether,
-  type CableState,
-  type GridPart,
-  gridPartsOf,
-  SPARE_TIMES,
-} from './wiring-protect-grid';
-import type { BoxLoad, StringRead, WiringRead } from './wiring-reads';
+import { onOneWire } from './wiring-phases';
+import { type BatteryWork, batteriesWorked } from './wiring-protect-battery';
+import { type CombinerWork, combinersWorked } from './wiring-protect-combiner';
+import { type CableState, type GridPart, gridPartsOf, SPARE_TIMES } from './wiring-protect-grid';
+import type { BoxLoad, WiringRead } from './wiring-reads';
+import { acSourcesOf, ampsTogether } from './wiring-sources';
+import type { StringRead } from './wiring-string-reads';
 
 /**
  * What keeps a wiring safe (`T-M05-006`): the size of each cable and what it loses, the fuses, the
@@ -68,7 +67,9 @@ export interface WiringWorked {
   readonly strings: readonly StringWork[];
   readonly boxes: readonly BoxWork[];
   readonly grid: readonly GridPart[];
-  /** All inverters together, on the phase that carries the most. */
+  readonly batteries: readonly BatteryWork[];
+  readonly combiners: readonly CombinerWork[];
+  /** All that give to the grid's side together, on the phase that carries the most. */
   readonly amps: number;
   /** A lightning rod stands on a roof: thicker earth wire, and stronger surge parts. */
   readonly rod: boolean;
@@ -190,11 +191,12 @@ function boxWorked(
   grid: readonly GridPart[],
   facts: WiringMarketFacts,
 ): BoxWork {
-  const way = grid.filter(({ boxes }) => boxes.includes(box.id));
+  const way = grid.filter(({ from }) => from.includes(box.id));
   const toBoard = way.find(({ goes }) => goes === 'to_board');
   const acWayM = way.reduce((sum, { metres }) => sum + metres / SPARE_TIMES, 0);
   const mine = worked.filter((each) => strings.includes(each.nth));
   const { bothEndsPastM } = facts.surge;
+  const { boxWireMostMm2 } = facts.earth;
   return {
     box: box.id,
     nth,
@@ -205,16 +207,10 @@ function boxWorked(
     dcSwitch: spec?.dcSwitch !== 'yes',
     insideSwitch: box.place.on === 'inside',
     acSwitch: (toBoard?.metres ?? 0) / SPARE_TIMES > facts.breaker.switchPastM,
-    earthMm2: Math.min(toBoard?.pick.mm2 ?? 0, facts.earth.boxWireMostMm2),
+    // One at its own transformer has no cable of ours: the thickest wire of the rule.
+    earthMm2: Math.min(toBoard?.pick.mm2 ?? boxWireMostMm2, boxWireMostMm2),
   };
 }
-
-/** On a meter of 1 phase all give into the one wire, whatever phase each was put on for another meter. */
-const onOneWire = (loads: readonly BoxLoad[]): readonly BoxLoad[] =>
-  loads.map((load) => {
-    const { phase: _none, ...box } = load.box;
-    return { ...load, box };
-  });
 
 /** Every cable's size, every fuse, breaker, switch and earth wire of a wiring, once its cables are known. */
 export function wiringWorkedOf(
@@ -227,14 +223,15 @@ export function wiringWorkedOf(
   phases: 1 | 3 | null,
 ): WiringWorked {
   const { facts } = rules;
-  const loads = phases === 1 ? onOneWire(read.boxes) : read.boxes;
+  const supplied = phases === 1 ? onOneWire(wiring) : wiring;
   const strings = stringsWorked(document, wiring, read, cables, rules);
-  const grid = gridPartsOf(wiring, loads, cables.grid, facts);
+  const grid = gridPartsOf(supplied, cables, facts);
+  const combiners = combinersWorked(document, wiring, read.strings, cables, strings, facts);
   const rod = rodsOf(document).length > 0;
   return {
-    ...{ strings, grid, rod },
-    boxes: loads.map((load) => boxWorked(load, strings, grid, facts)),
-    amps: ampsTogether(loads, facts.supply),
+    ...{ strings, grid, rod, combiners, batteries: batteriesWorked(supplied, cables, facts) },
+    boxes: read.boxes.map((load) => boxWorked(load, strings, grid, facts)),
+    amps: ampsTogether(acSourcesOf(supplied, facts.supply)),
     earthMm2: rod ? facts.earth.wireWithRodMm2 : facts.earth.wireMm2,
   };
 }

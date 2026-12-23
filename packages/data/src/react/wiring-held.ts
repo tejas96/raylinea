@@ -1,7 +1,8 @@
 import { type PanelAt, panelKey } from '@raylinea/domain';
 import { panelNear } from './panel-hit';
 import type { PanelRowShown } from './panel-row-shown';
-import type { WiringGrip, WiringMoves, WiringPress } from './wiring-screen-view';
+import type { WiringGrip, WiringPress } from './wiring-pressing';
+import type { WiringMoves } from './wiring-screen-view';
 
 /** What a finger holds in the Wiring step until it lets go (`T-M05-006`). */
 export interface WiringHeld {

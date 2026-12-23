@@ -1,10 +1,13 @@
 import {
   BOX_FRONT_M,
+  type BoxId,
   type BoxLoad,
+  batteryAt,
   cableNameOf,
   FULL_SUN_HOURS,
   type InHand,
   madeForOutside,
+  placeGiven,
   type StudioWiring,
   thingPutBack,
   type WirePlace,
@@ -20,7 +23,7 @@ type CablesOfIt = Pick<MoveView, 'metres' | 'lossPercent' | 'loses' | 'thickest'
 const NO_CABLES: CablesOfIt = { metres: null, lossPercent: null, loses: false, thickest: false };
 
 /** The metres of the cables that hang on the thing in hand, and the most any of them loses. */
-function cablesOf({ wiring, cables, worked, faults }: WiringWorks, thing: InHand): CablesOfIt {
+function cablesOf({ cables, worked, faults }: WiringWorks, thing: InHand): CablesOfIt {
   if (cables === null || worked === null) return NO_CABLES;
   const most = new Set(
     faults.flatMap((each) => (each.kind === 'loses' && each.thickest ? [each.cable] : [])),
@@ -36,17 +39,27 @@ function cablesOf({ wiring, cables, worked, faults }: WiringWorks, thing: InHand
       thickest: works.some(({ string }) => most.has(cableNameOf({ of: 'string', string }))),
     };
   }
+  if (thing.of === 'battery') {
+    const own =
+      thing.joins === 'ac'
+        ? worked.grid.find(({ cable }) => cable === 'battery:ac')
+        : worked.batteries.find(({ box }) => box === thing.joins);
+    if (own === undefined) return NO_CABLES;
+    const { metres, lossPercent, state } = own;
+    return { metres, lossPercent, loses: state === 'loses', thickest: false };
+  }
   // From the inverters to the meter, and what is lost on the longest of the ways there.
   const { grid } = worked;
-  if (wiring.boxes.length === 0 || grid.length === 0) return NO_CABLES;
-  const lost = wiring.boxes.map(({ id }) =>
+  if (grid.length === 0) return NO_CABLES;
+  const sources = grid.flatMap(({ goes, from }) => (goes === 'to_meter' ? from : []));
+  const lost = [...new Set(sources)].map((id) =>
     grid
-      .filter(({ boxes }) => boxes.includes(id))
+      .filter(({ from }) => from.includes(id))
       .reduce((sum, { lossPercent }) => sum + lossPercent, 0),
   );
   return {
     metres: grid.reduce((sum, { metres }) => sum + metres, 0),
-    lossPercent: Math.max(...lost),
+    lossPercent: lost.length === 0 ? null : Math.max(...lost),
     loses: grid.some(({ state }) => state === 'loses'),
     thickest: grid.some(({ cable }) => most.has(cable)),
   };
@@ -67,12 +80,32 @@ function goesBack({ wiring }: WiringWorks, thing: InHand, held: Held): boolean {
   if (!anew && takenBack(opened, wiring) !== null) return true;
   if (thing.of === 'board' || thing.of === 'joins') return thingPutBack(wiring, thing) !== null;
   const places =
-    thing.of === 'meter'
-      ? [wiring.meter]
+    thing.of === 'meter' || thing.of === 'battery'
+      ? [placeGiven(wiring, thing)]
       : wiring.boxes
           .filter(({ id }) => thing.of === 'all' || id === thing.box)
           .map(({ place }) => place);
   return (anew || homes !== null) && places.some((place) => place?.setBy === 'person');
+}
+
+/** What the place of a battery does to it: the inside of a house has no sun and no rain. */
+function batteryStands(
+  { wiring, batteries }: WiringWorks,
+  joins: BoxId | 'ac',
+  place: WirePlace | null,
+  room: boolean,
+  held: Held,
+) {
+  const read = batteries.get(joins);
+  const hours = room ? 0 : (held.hoursAt(place) ?? read?.hours ?? null);
+  const lost = place?.on === 'roof' ? 'roof' : 'wall';
+  return {
+    warns: read?.warns ?? [],
+    tip: read?.tip ?? null,
+    gone: read?.gone === true ? lost : null,
+    rain: !room && !madeForOutside(batteryAt(wiring, joins)?.spec ?? null),
+    ...{ hours, full: hours !== null && Math.round(hours) > FULL_SUN_HOURS },
+  } as const;
 }
 
 /** What the place of an inverter does to it: of the meter or a board only whether it is gone. */
@@ -84,6 +117,9 @@ function standsWell(
   held: Held,
 ): Pick<MoveView, 'room' | 'warns' | 'tip' | 'gone' | 'rain' | 'hours' | 'full'> {
   const room = place?.on === 'inside' || (place?.on === 'ground' && place.room === true);
+  if (thing.of === 'battery') {
+    return { room, ...batteryStands(works, thing.joins, place, room, held) };
+  }
   if (load === undefined) {
     const none = { warns: [], tip: null, rain: false, hours: null, full: false };
     return { room, ...none, gone: goneOf(works, thing) };
@@ -107,8 +143,20 @@ function leftBends(before: StudioWiring | null, now: StudioWiring): boolean {
   return (before?.bends ?? []).some(({ cable, points }) => points.length > (bent.get(cable) ?? 0));
 }
 
-/** What stands where the inverter in hand stands already; of all of them, where any of them does. */
-function blockedBy({ faults }: WiringWorks, load: BoxLoad | undefined, all: boolean) {
+/** What stands where the thing in hand stands already; of all the inverters, where any of them does. */
+function blockedBy(
+  { faults, batteries }: WiringWorks,
+  thing: InHand,
+  load: BoxLoad | undefined,
+): MoveView['blocked'] {
+  if (thing.of === 'battery') {
+    const { joins } = thing;
+    const over = faults.some(
+      (each) => each.kind === 'battery' && each.joins === joins && each.fault === 'blocked',
+    );
+    return batteries.get(joins)?.refused ?? (over ? 'walkway' : null);
+  }
+  const all = thing.of === 'all';
   const fault = faults.find((each) => each.kind === 'blocked' && (all || each.box === load?.nth));
   return fault?.kind === 'blocked' ? fault.why : null;
 }
@@ -130,7 +178,7 @@ export function moveViewOf(
     count: works.read.boxes.length,
     on: place?.on ?? null,
     refused: held.no?.why ?? null,
-    ...{ blocked: blockedBy(works, load, thing.of === 'all'), walkM: BOX_FRONT_M },
+    ...{ blocked: blockedBy(works, thing, load), walkM: BOX_FRONT_M },
     ...well,
     blue: well.gone !== null && held.homes !== null && thing.of !== 'all',
     ...cablesOf(works, thing),

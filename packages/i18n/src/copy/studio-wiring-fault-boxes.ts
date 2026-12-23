@@ -60,3 +60,20 @@ export const BOXES: Readonly<Record<OfBox, readonly [{ id: string }, { id: strin
     /*i18n*/ { id: 'Most current for a short circuit. The datasheet says it' },
   ],
 };
+
+/** What every inverter has in the same way. */
+export const ALL: Partial<Record<WiringFault['kind'], { id: string }>> = {
+  full: /*i18n*/ { id: 'A lot of panels for these inverters' },
+  big: /*i18n*/ { id: 'These inverters are a bit big' },
+  too_big: /*i18n*/ { id: 'These inverters are too big for this roof' },
+  three_phase: /*i18n*/ { id: 'These inverters need a 3-phase meter' },
+  one_phase: /*i18n*/ { id: 'These inverters give 1 phase' },
+  other_volts: /*i18n*/ { id: 'These inverters do not give the volts of the street' },
+};
+
+/** What follows from it, said of them all. */
+export const ALL_WHY: Partial<Record<WiringFault['kind'], { id: string }>> = {
+  full: /*i18n*/ { id: 'They work, but they hold power back at noon' },
+  big: /*i18n*/ { id: 'They work, but they cost more' },
+  too_big: /*i18n*/ { id: 'They work, but they cost more' },
+};

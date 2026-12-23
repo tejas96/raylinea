@@ -1,5 +1,6 @@
 import {
   type BoxId,
+  batteryAt,
   cableNameOf,
   countedKw,
   endsOnBox,
@@ -12,17 +13,17 @@ import {
   type StringId,
   type StudioWiring,
   type SunKept,
-  type WiringRules,
 } from '@raylinea/domain';
 import type { WiringCounted } from '@raylinea/domain/studio-kernel';
 import type { InverterOffered } from './inverter-kind-of';
 import type { WiringFacts } from './use-wiring-facts';
 import type { JoinedRead } from './use-wiring-joined';
+import type { WiringPartRead } from './use-wiring-optimisers';
 import type { WiringWorks } from './use-wiring-works';
 import type { FreeView, LoadView, PhasesView, RemoveView, ShadeView } from './wiring-ask-shown';
 import { chipOf, chipsOf } from './wiring-bar-view';
-import { inverterNamed } from './wiring-offer-view';
-import type { InverterNamed } from './wiring-parts-shown';
+import { type InverterNamed, inverterNamed } from './wiring-inverter-name';
+import type { PartsOffered } from './wiring-parts-shown';
 
 /** The questions of the step that change more than one thing: each says all it changes before its yes. */
 
@@ -44,7 +45,7 @@ export function biggerOf(
   // The one that stands may take them all with new strings; it is not a bigger one.
   const stands = Math.max(0, ...read.boxes.map(({ model }) => inverterNamed(model).kw ?? 0));
   for (const line of lines ?? []) {
-    if ('why' in line || line.count !== 1 || line.left > 0 || line.load !== 'right') continue;
+    if (!('count' in line) || line.count !== 1 || line.left > 0 || line.load !== 'right') continue;
     const model = models.find(({ key }) => key === line.key);
     if (model === undefined) continue;
     const named = inverterNamed(model);
@@ -52,6 +53,10 @@ export function biggerOf(
   }
   return null;
 }
+
+/** A small inverter that takes every panel of the roof, the first of the list. */
+export const smallOf = (lines: readonly ModelLine[] | null): string | null =>
+  lines?.find((line) => 'units' in line && line.left === 0)?.key ?? null;
 
 /** How many panels one of the others would have, the fewest and the most; `null` where they cannot. */
 function afterOf(counted: WiringCounted | null): readonly [number, number] | null {
@@ -74,6 +79,12 @@ function eachAlone({ strings }: StudioWiring, shades: ReadonlyMap<string, number
   });
 }
 
+/** The part found for some panels, as its card names it. */
+export const partsOffered = ({ found }: WiringPartRead): PartsOffered | null =>
+  found === null
+    ? null
+    : { count: found.panels.length, brand: found.part.brand, model: found.part.model };
+
 /**
  * The shade on a string, and what to do about it: a free input of its inverter, else inverters enough that it
  * stands on an input of its own, where it shares one now; `null` once nothing pulls it down any more.
@@ -81,19 +92,26 @@ function eachAlone({ strings }: StudioWiring, shades: ReadonlyMap<string, number
 export function shadeViewOf(
   { document, read, faults, wiring }: WiringWorks,
   id: StringId,
-  shades: ReadonlyMap<string, number>,
+  { shades, rules }: Pick<WiringFacts, 'shades' | 'rules'>,
   more: Shared,
-  rules: WiringRules,
+  part: WiringPartRead,
 ): ShadeView | null {
   const mine = read.strings.find(({ string }) => string.id === id);
   const fault = faults.find((each) => each.kind === 'shaded' && each.string === mine?.nth);
   if (mine === undefined || fault?.kind !== 'shaded') return null;
-  const card = { string: chipOf(mine), panels: fault.panels, lessPercent: fault.lessPercent };
+  const card = {
+    ...{ string: chipOf(mine), panels: fault.panels, lessPercent: fault.lessPercent },
+    parts: partsOffered(part),
+  };
   const input = ownInputOf(document, wiring, id, rules);
   if (input !== null) {
     return { ...card, own: input + 1, more: null, working: false, failed: false };
   }
-  const own = { ...card, own: null, working: more.working, failed: more.failed };
+  const own = {
+    ...{ ...card, own: null },
+    working: more.working || part.working,
+    failed: more.failed || part.failed,
+  };
   const answer = more.counted?.answer;
   if (eachAlone(wiring, shades) || !answer?.ok) return { ...own, more: null };
   const { wiring: laid, plan } = answer.laid;
@@ -125,7 +143,7 @@ export function removeViewOf(
   const after = afterOf(shared.counted);
   return {
     ...{ box, nth: load.nth, panels: load.panels, others: read.boxes.length - 1, after },
-    bent: bentOn(works, box),
+    ...{ bent: bentOn(works, box), battery: batteryAt(works.wiring, box) !== null },
     bigger: after === null ? bigger : null,
     ...{ working: shared.working, failed: shared.failed },
   };
@@ -138,6 +156,7 @@ export function freeViewOf(
   /** The roof shared over one inverter more. */
   more: Shared,
   bigger: Bigger,
+  small: string | null,
 ): FreeView {
   const { read } = works;
   const mine = read.strings.find(({ string }) => string.id === joined?.string);
@@ -152,7 +171,7 @@ export function freeViewOf(
     join: chip === undefined ? null : { ...chip, moreM: joined?.moreM ?? null },
     count: read.boxes.length,
     one: more.counted?.answer.ok && more.counted.answer.laid.plan.left.length === 0 ? 'more' : null,
-    bigger,
+    ...{ bigger, small },
     ...{ working: asked.working, failed: asked.failed },
   };
 }

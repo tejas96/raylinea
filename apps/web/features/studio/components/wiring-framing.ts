@@ -57,6 +57,7 @@ const LOOKS: {
   readonly [K in Kind]?: 'near' | 'move' | 'cable' | 'string' | 'free' | 'pits' | 'roof';
 } = {
   ...{ box: 'near', boxes: 'near', remove: 'near', move: 'move', cable: 'cable' },
+  ...{ battery: 'near', batteries: 'near', hybrid: 'near', board: 'near' },
   ...{ string: 'string', free: 'free', place: 'roof', earth: 'pits' },
 };
 
@@ -70,6 +71,7 @@ export const looksNear = ({ kind }: WiringFootShown): boolean => LOOKS[kind] ===
 export const boxOf = (foot: WiringFootShown): string | null => {
   if (foot.kind === 'remove') return foot.remove.box;
   if (foot.kind === 'boxes') return foot.near;
+  if (foot.kind === 'board') return foot.board.near;
   return foot.kind === 'box' ? foot.box.box : null;
 };
 
@@ -97,10 +99,12 @@ const OVER_ROOFS: Facing = { turn: null, tilt: LOOK.roof.tiltDeg * RADIANS };
 
 /** The inverters of a card, close, from before the one it is about, else the first. */
 function nearFrame({ wiringDrawn: { boxes } }: StudioScreen, foot: WiringFootShown): Frame | null {
-  const one = boxOf(foot);
-  const first = one === null ? boxes[0] : boxes.find(({ id }) => id === one);
+  const board = foot.kind === 'board' ? new Set(foot.board.boxes.map(({ box }) => box)) : null;
+  const mine = board === null ? boxes : boxes.filter(({ id }) => board.has(id));
+  const one = foot.kind === 'battery' ? foot.battery.box : boxOf(foot);
+  const first = one === null ? mine[0] : mine.find(({ id }) => id === one);
   if (first === undefined) return null;
-  const shown = foot.kind === 'boxes' ? boxes : [first];
+  const shown = one === null || foot.kind === 'boxes' || board !== null ? mine : [first];
   const { middle, faceDeg } = first.pose;
   const together = shown
     .map(({ pose }) => pose.middle)

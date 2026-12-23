@@ -1,12 +1,15 @@
 import {
   filledCells,
+  optimisedPanels,
+  panelKey,
+  type StringId,
   type StudioDocument,
   type WiringFoot,
   type WiringStepState,
 } from '@raylinea/domain';
 import type { WiringChanged } from './use-wiring-changed';
 import type { WiringWorks } from './use-wiring-works';
-import { wiringBarOf } from './wiring-bar-view';
+import { chipOf, wiringBarOf } from './wiring-bar-view';
 import { faultsShown } from './wiring-fault-shown';
 import type {
   WiringFootShown,
@@ -33,12 +36,23 @@ function saidOf(
   { wired, offering, editable }: RestAt,
   changed: WiringChanged | null,
   news: WiringNewsRead | null,
+  won: Extract<WiringSaid, { readonly kind: 'parts' }> | null,
 ): WiringSaid | null {
   if (panels === 0) return { kind: 'no_panels' };
   if (offering) return null;
+  if (wired && won !== null) return won;
   if (wired && changed !== null) return { kind: 'changed', ...changed };
   if (wired) return news === null ? null : { kind: 'news', ...news };
   return { kind: 'none', panels, choose: editable };
+}
+
+/** The parts under a string's panels, said once after they went there; `null` where an Undo took them. */
+function wonOf(works: WiringWorks | null, won: StringId | null) {
+  const mine = works?.read.strings.find(({ string }) => string.id === won);
+  if (works === null || mine === undefined) return null;
+  const under = optimisedPanels(works.wiring);
+  const count = mine.panels.filter((panel) => under.has(panelKey(panel))).length;
+  return count === 0 ? null : { kind: 'parts' as const, count, string: chipOf(mine) };
 }
 
 /** What the step list marks: strings the studio changed, and what holds the way on; a warning waits in the step. */
@@ -53,6 +67,8 @@ export function restOf(
     readonly panels: number;
     readonly changed: WiringChanged | null;
     readonly news: WiringNewsRead | null;
+    /** The string that got parts under its panels just now. */
+    readonly won: StringId | null;
   },
   foot: WiringFootShown | null,
 ): Pick<WiringScreen, 'bar' | 'said' | 'toCheck'> {
@@ -60,7 +76,7 @@ export function restOf(
   const bar = here && wired && panels > 0 && foot === null && works !== null;
   return {
     bar: bar ? wiringBarOf(works) : null,
-    said: here ? saidOf(panels, at, changed, news) : null,
+    said: here ? saidOf(panels, at, changed, news, wonOf(works, at.won)) : null,
     toCheck:
       offering || works === null || panels === 0
         ? 0

@@ -5,6 +5,12 @@ import { type Ref, useState } from 'react';
 import { AddItemPanel, ImportPanel } from '../../catalog-settings';
 import { useSteelFootFocus } from '../hooks/use-steel-foot-focus';
 import { useWiringFigures } from '../hooks/use-wiring-figures';
+import {
+  StudioWiringBatteries,
+  StudioWiringBattery,
+  StudioWiringHybrid,
+} from './StudioWiringBattery';
+import { StudioWiringBoard } from './StudioWiringBoards';
 import { StudioWiringBox } from './StudioWiringBox';
 import { StudioWiringBoxes, StudioWiringRemove } from './StudioWiringBoxes';
 import { StudioWiringCable } from './StudioWiringCable';
@@ -21,6 +27,7 @@ import { StudioWiringMove } from './StudioWiringMove';
 import { StudioWiringNumber } from './StudioWiringNumber';
 import { StudioWiringOffer } from './StudioWiringOffer';
 import { StudioWiringShade } from './StudioWiringShade';
+import { StudioWiringShutOff } from './StudioWiringSmall';
 import { StudioWiringString } from './StudioWiringString';
 import {
   StudioWiringFree,
@@ -48,7 +55,7 @@ function Part({ facts, onAdd }: { facts: WiringFacts; onAdd: (() => void) | null
     case 'box':
       return <StudioWiringBox facts={facts} view={foot.box} />;
     case 'boxes':
-      return <StudioWiringBoxes facts={facts} view={foot.boxes} near={foot.near} />;
+      return <StudioWiringBoxes facts={facts} view={foot.boxes} />;
     case 'remove':
       return <StudioWiringRemove facts={facts} view={foot.remove} />;
     case 'place':
@@ -75,6 +82,16 @@ function Part({ facts, onAdd }: { facts: WiringFacts; onAdd: (() => void) | null
       return <StudioWiringPhases {...{ facts, ...foot }} />;
     case 'load':
       return <StudioWiringLoad {...{ facts, ...foot }} />;
+    case 'battery':
+      return <StudioWiringBattery facts={facts} battery={foot.battery} />;
+    case 'batteries':
+      return <StudioWiringBatteries facts={facts} batteries={foot.batteries} />;
+    case 'hybrid':
+      return <StudioWiringHybrid facts={facts} hybrid={foot.hybrid} />;
+    case 'board':
+      return <StudioWiringBoard facts={facts} board={foot.board} />;
+    case 'shut_off':
+      return <StudioWiringShutOff facts={facts} shutOff={foot.shutOff} />;
     case 'renew':
       return <StudioWiringRenew {...{ facts, ...foot }} />;
   }

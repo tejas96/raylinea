@@ -2,6 +2,8 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { Translator } from '../runtime';
 import { assembled } from './assembled';
 import { listOf, sentencesOf } from './list-of';
+import { studioWiringBatteryWords } from './studio-wiring-battery';
+import { studioWiringBigWords } from './studio-wiring-big';
 import { studioWiringBoxesWords } from './studio-wiring-boxes';
 import { studioWiringChecksWords } from './studio-wiring-checks';
 import { studioWiringFaultWords } from './studio-wiring-faults';
@@ -11,6 +13,7 @@ import { studioWiringModelsWords } from './studio-wiring-models';
 import { studioWiringOfferWords } from './studio-wiring-offer';
 import { studioWiringPlaceWords } from './studio-wiring-place';
 import { studioWiringShadeWords } from './studio-wiring-shade';
+import { studioWiringPartWords, studioWiringSmallWords } from './studio-wiring-small';
 import { studioWiringStringsWords } from './studio-wiring-strings';
 
 type T = Translator['t'];
@@ -133,7 +136,7 @@ export function studioWiringWords(t: T) {
           : assembled(`${strings(count)} · ${t(BAR.cable, { length })}`),
       free,
       /** "3 strings · You can look, not change": for a person who may only look, or while another edits. */
-      looks: (count: number): TranslatedText => assembled(`${strings(count)} · ${t(BAR.lookOnly)}`),
+      looks: (held: TranslatedText): TranslatedText => assembled(`${held} · ${t(BAR.lookOnly)}`),
       /** "2 inverters, 25 kW": inverters of different size have no one name. */
       mixed: (count: number, kw: string) => t(BAR.mixed, { count, kw }),
       /** "2 × Sungrow 10 kW": figures and a name, the same in every language. */
@@ -227,6 +230,10 @@ export function studioWiringWords(t: T) {
     checks: studioWiringChecksWords(t),
     shade: studioWiringShadeWords(t),
     marks: studioWiringMarksWords(t),
+    battery: studioWiringBatteryWords(t),
+    small: studioWiringSmallWords(t),
+    part: studioWiringPartWords(t),
+    big: studioWiringBigWords(t),
   };
 }
 

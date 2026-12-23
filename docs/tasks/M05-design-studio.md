@@ -456,7 +456,7 @@ DONE WHEN — chunk 9, every state, everywhere: each picture of the page beside 
 
 ### T-M05-006 · The Wiring step — strings, inverters and cable for the panels as they stand, offered in one card and changed by a finger
 **Type:** screen · **Tier:** P0
-**Status:** planned
+**Status:** built
 **PRD rows:** F8-25 (P0), F8-26 (P0) (an estimate and a picture; an engineer signs), M01-34 (P0) and M01-45 (P0) (inverters, batteries, small inverters and optimisers in the catalog), M06-27 (P0) and M06-30 (P0) (the inverter and the battery in a proposal), M04-07 (P0) (the ten-minute path) — no row of its own in `docs/prd`
 **DESIGN:** SCR-M05-06
 **Why:** a sales person at the customer's table, or a design engineer at a desk, gets a wiring that works, with the right inverter, in two taps, and keeps it when a panel moves later.
@@ -482,13 +482,16 @@ DONE WHEN — chunk 9, every state, everywhere: each picture of the page beside 
 | 2f | what follows the other steps | every act of the Roof, Panels and Structure steps on the running app, with the one question where a string a hand made would break | built |
 | 2g | checks and earth | each number opens its source; the main breaker and the meter cable for 1, 5 and 8 inverters match a sum by hand | built |
 | 2h | every state | each board beside its running screen at 375 and 1280: dark, field, Hindi, Marathi, keyboard alone, less motion, no internet, view only | built |
-| 3a | battery and hybrid | the battery moves as a box does; its cable and fuse match a sum by hand; a battery that does not fit is never shown | planned |
-| 3b | small inverters and optimisers | 40 small inverters make 6 lines; a brand of one fixed voltage uses its own rule | planned |
-| 3c | big sites | 40 roofs with 114 inverters; central boxes, combiners, one main board a transformer group; 10,000 panels open in 3 s | planned |
+| 3a | battery and hybrid | the battery moves as a box does; its cable and fuse match a sum by hand; a battery that does not fit is never shown | built |
+| 3b | small inverters and optimisers | 40 small inverters make 6 lines; a brand of one fixed voltage uses its own rule | built |
+| 3c | big sites | 40 roofs with 114 inverters; central boxes, combiners, one main board a transformer group; 10,000 panels open in 3 s | built |
 
 #### Notes this step leaves for later work
-- **The Result step** counts what this step works out and never works it out again: each string with its panels, metres, size and loss; inverters, batteries, boards and switches; AC, battery and earth cable in metres, with the metres inside a room that a person typed; connectors; warning labels; bridges over a walkway; the lightning rod's wire; pipe, tray, clips and trench; every breaker, fuse, surge part and earth pit with its rule; stands, covers and footings; the export controller; and the values an engineer confirms, each with a `source` in `packages/domain/src/format/wiring-facts-values.ts` that says so.
-- **Ground mount:** ground counts as fenced, with the higher DC limit, only when a person says so; until its task asks that, every place counts as a building.
+- **The Result step** counts what this step works out and never works it out again: each string with its panels, metres, size and loss; inverters, batteries, boards and switches; small inverters with their lines, and the part under each panel; combiners and main boards; AC, battery and earth cable in metres, with the metres inside a room that a person typed; connectors; warning labels; bridges over a walkway; the lightning rod's wire; pipe, tray, clips and trench; every breaker, fuse, surge part and earth pit with its rule; stands, covers and footings; the export controller; and the values an engineer confirms, each with a `source` in `packages/domain/src/format/wiring-facts-values.ts` that says so.
+- **Ground mount:**
+  - Ground counts as fenced, with the higher DC limit (27 panels a string, not 18), only when a person says so; until its task asks that, every place counts as a building.
+  - A big site is many parts of about 6 MW, each with a `wiring` of its own, unchanged: its ids, its limits (2,000 inverters, 20,000 strings) and its checks count inside one design. A part ends at its own transformer (one main board a group, `transformerMostKva` of the pack), so no string and no low-voltage cable leaves its part.
+  - Its task adds the parts, the high-voltage line between the transformers (an engineer draws it), and a central inverter on a pad of its own. The string maker needs no change: it takes rows and inverters, and does not know if they stand on a roof.
 - **The datasheet of an item** (its link and the day it was read) stands beside it in `apps/api/src/modules/catalog/internal/in-platform-items.json`. A screen that opens it (part 2g) sends it with the item.
 
 **Not in this task:** printing or exporting anything (the Result step); a proposal's inverter section (`T-M06-021`, parked).

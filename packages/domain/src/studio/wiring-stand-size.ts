@@ -1,4 +1,4 @@
-import type { InverterFacts } from './wiring';
+import type { InverterFacts, WirePlace } from './wiring';
 
 /** What the things of a wiring measure (`T-M05-006`). */
 
@@ -10,6 +10,14 @@ export interface StandSize {
   readonly sideM: number;
   readonly aboveM: number;
   readonly belowM: number;
+  /** It stands on the floor, before a wall too: a battery, or a box too heavy to hang. */
+  readonly onFloor?: true;
+}
+
+/** A thing of the wiring that stands somewhere already. */
+export interface PlacedThing {
+  readonly place: WirePlace;
+  readonly size: StandSize;
 }
 
 const MM = 1000;
@@ -22,13 +30,18 @@ const SIDE_M = 0.3;
 const ABOVE_M = 0.5;
 const BELOW_M = 0.5;
 
+/** The most that a wall of a house is asked to hold. */
+const WALL_MOST_KG = 150;
+
 /** What an inverter takes on a wall, from its datasheet; ours where it is silent. */
 export function standSizeOf(spec: InverterFacts): StandSize {
   const metres = (mm: number | null | undefined, or: number) => (mm == null ? or : mm / MM);
   if (spec.kind !== 'inverter')
     return { ...SIZE_ELSE, sideM: SIDE_M, aboveM: ABOVE_M, belowM: BELOW_M };
   const other = (spec.acKw ?? 0) >= BIG_FROM_KW ? BIG_ELSE : SIZE_ELSE;
+  const heavy = spec.sort === 'central' || (spec.weightKg ?? 0) > WALL_MOST_KG;
   return {
+    ...(heavy ? { onFloor: true } : {}),
     wideM: metres(spec.widthMm, other.wideM),
     highM: metres(spec.heightMm, other.highM),
     deepM: metres(spec.depthMm, other.deepM),
@@ -51,6 +64,12 @@ export const growsPast = (size: StandSize, had: StandSize): boolean =>
 
 /** The room beside a box where the AC board of its group stands. */
 export const BOARD_ROOM_M = 0.5;
+
+/** The case where up to 24 strings of a central inverter come together, on its own stand. */
+export const COMBINER_CASE: StandSize = {
+  ...{ wideM: 0.75, highM: 0.7, deepM: 0.25 },
+  ...{ sideM: 0.2, aboveM: 0.1, belowM: 0.3 },
+};
 
 /** A board, a switch or the meter: a small case. */
 export const SMALL_CASE: StandSize = {

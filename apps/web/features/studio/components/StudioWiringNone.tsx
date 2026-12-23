@@ -93,6 +93,12 @@ export function noticeOf({ facts, offer, onAdd }: OfferFacts): {
     const act = { label: said.typeIt, onPress: () => moves.openNumber({ of: 'cold' }) };
     return { title: said.noAir, line: said.noAirWhy, act };
   }
+  if (offer.alone !== null && offer.none?.why === 'no_model') {
+    const { back, none, noneWhy } = facts.words.wiring.battery.alone;
+    const act = { label: back, onPress: () => moves.offGrid(false) };
+    return { title: none, line: noneWhy, act };
+  }
+  if (offer.state === 'few') return null;
   switch (offer.none?.why) {
     case 'no_model': {
       const act = onAdd === null ? null : { label: said.addYours, onPress: onAdd };

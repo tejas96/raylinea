@@ -25,6 +25,11 @@ const CUT = {
   raiseShort: /*i18n*/ { id: 'Raise the row' },
   move: /*i18n*/ { id: 'Move the {thing}' },
   moveBox: /*i18n*/ { id: 'Move the inverter' },
+  moveBattery: /*i18n*/ { id: 'Move the battery' },
+  onBattery: /*i18n*/ {
+    id: 'In the way of the battery: {thing}. Move it, or move the battery',
+  },
+  walkOnBattery: /*i18n*/ { id: 'The walkway goes through the battery. Move one of them' },
   onBox: /*i18n*/ { id: 'In the way of the inverter: {thing}. Move it, or move the inverter' },
   walkOnBox: /*i18n*/ { id: 'A walkway goes through the inverter. Move one of the two' },
   look: /*i18n*/ { id: 'Show' },
@@ -72,7 +77,12 @@ export function studioPanelsCutWords(t: T, kindName: (kind: ObjectKind) => Trans
     cutMove: (thing: ObjectKind) => t(CUT.move, { thing: nameInLine(kindName(thing)) }),
     /** An inverter in the way: moved in the Wiring step. */
     moveBox: t(CUT.moveBox),
+    moveBattery: t(CUT.moveBattery),
     /** In the Objects or the Structure step: what a person put over an inverter. */
+    onBattery: (what: ObjectKind | 'walkway'): TranslatedText =>
+      what === 'walkway'
+        ? t(CUT.walkOnBattery)
+        : t(CUT.onBattery, { thing: nameInLine(kindName(what)) }),
     onBox: (what: ObjectKind | 'walkway'): TranslatedText =>
       what === 'walkway' ? t(CUT.walkOnBox) : t(CUT.onBox, { thing: nameInLine(kindName(what)) }),
     cutLook: t(CUT.look),

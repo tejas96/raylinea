@@ -1,25 +1,21 @@
 'use client';
 import {
-  BOXES_ON_BOARD,
-  type BoxId,
   type BoxPlaceRead,
-  type GridStands,
   type InHand,
+  othersPlaced,
   placeGiven,
+  placeOfThing,
   SMALL_CASE,
-  type StandSize,
   type StudioWiring,
-  standSizeOf,
+  sizeOfThing,
   type Touched,
   thingMoved,
-  type WiredThing,
   type WirePlace,
 } from '@raylinea/domain';
 import {
   type CableSurfaces,
-  companyCasesOf,
+  combinerStandsOf,
   gridStandsOf,
-  type PlacedThing,
   placeReadOf,
   placeUnder,
   rowUnder,
@@ -36,55 +32,8 @@ import type { MoveOpened } from './wiring-move-back';
 import type { MoveView } from './wiring-parts-shown';
 
 /** Where a thing of the wiring stands on the screen; the studio's own place for a board nobody moved. */
-export function standsAt({ wiring, cables }: WiringWorks, thing: InHand): WirePlace | null {
-  switch (thing.of) {
-    case 'all':
-      return wiring.boxes[0]?.place ?? null;
-    case 'box':
-      return wiring.boxes.find(({ id }) => id === thing.box)?.place ?? null;
-    case 'meter':
-      return wiring.meter ?? cables?.stands.meter ?? null;
-    case 'joins':
-      // The house's own panel is where a person says it is: nothing stands for it before.
-      return wiring.joins ?? null;
-    case 'board':
-      return cables === null ? null : boardAt(cables.stands, wiring, thing.board);
-  }
-}
-
-/** Where one board stands among those of a wiring. */
-function boardAt(
-  stands: GridStands,
-  { boxes }: StudioWiring,
-  board: Extract<WiredThing, { readonly of: 'board' }>['board'],
-): WirePlace | null {
-  if (board.kind === 'main') return stands.main;
-  if (board.kind !== 'ac') {
-    return stands.company.find(({ kind }) => kind === board.kind)?.place ?? null;
-  }
-  const nth = boxes.findIndex(({ id }) => id === board.boxes[0]);
-  return stands.boards[Math.floor(Math.max(0, nth) / BOXES_ON_BOARD)] ?? null;
-}
-
-const sizeOf = ({ wiring }: WiringWorks, box: BoxId): StandSize => {
-  const model = wiring.boxes.find(({ id }) => id === box)?.model;
-  const spec = wiring.models.find(({ id }) => id === model)?.spec;
-  return spec === undefined ? SMALL_CASE : standSizeOf(spec);
-};
-
-/** All else that stands already: a thing in hand may not go where one of them is. */
-function othersOf(works: WiringWorks, thing: InHand): readonly PlacedThing[] {
-  const { wiring } = works;
-  if (thing.of === 'all') return [];
-  const boxes = wiring.boxes
-    .filter(({ id }) => thing.of !== 'box' || thing.box !== id)
-    .map(({ id, place }): PlacedThing => ({ place, size: sizeOf(works, id) }));
-  const small = (['meter', 'joins'] as const).flatMap((of) => {
-    const place = of === thing.of ? undefined : wiring[of];
-    return place === undefined ? [] : [{ place, size: SMALL_CASE }];
-  });
-  return [...boxes, ...small];
-}
+export const standsAt = ({ wiring, cables }: WiringWorks, thing: InHand): WirePlace | null =>
+  thing.of === 'all' ? (wiring.boxes[0]?.place ?? null) : placeOfThing(wiring, cables, thing);
 
 /** Why a row of inverters cannot be there: what is under the finger, else that the others find no room. */
 const refusedOfRow = (reads: readonly Pick<BoxPlaceRead, 'refused'>[]): MoveView['refused'] =>
@@ -107,7 +56,7 @@ function heldUnder(
   const was = standsAt(works, thing);
   const from: WirePlace = was ?? { on: 'ground', at: at.at, faceDeg: 0, setBy: 'person' };
   if (thing.of === 'all') {
-    const sizes = before.boxes.map(({ id }) => sizeOf(works, id));
+    const sizes = before.boxes.map(({ id }) => sizeOfThing(before, { of: 'box', box: id }));
     const places = rowUnder(surfaces, at, sizes, from).map((place, i) =>
       stillInside(place, before.boxes[i]?.place ?? place),
     );
@@ -128,12 +77,12 @@ function heldUnder(
       warns: [...new Set(reads.flatMap(({ warns }) => warns))],
     };
   }
-  const size = thing.of === 'box' ? sizeOf(works, thing.box) : SMALL_CASE;
+  const size = sizeOfThing(before, thing);
   const place = stillInside(
     placeUnder(surfaces, at, size, from),
     placeGiven(before, thing) ?? from,
   );
-  const read = placeReadOf(document, surfaces, { place, size }, othersOf(works, thing));
+  const read = placeReadOf(document, surfaces, { place, size }, othersPlaced(works.wiring, thing));
   return { ...read, wiring: thingMoved(before, thing, place, stood) };
 }
 
@@ -146,12 +95,18 @@ const NEAR_M = 0.1;
 
 type HomesOf = WiringAskOf<'homes'>['of'];
 const sameHeld = (a: HomesOf, b: HomesOf): boolean =>
-  typeof a === 'object' && typeof b === 'object' ? a.box === b.box : a === b;
+  typeof a === 'object' && typeof b === 'object'
+    ? JSON.stringify(a) === JSON.stringify(b)
+    : a === b;
 
 /** Whether the thing in hand stands where it cannot be, or its wall, its roof or its room is gone. */
 const standsBad = ({ faults, read }: WiringWorks, thing: InHand): boolean =>
   faults.some((fault) => {
     if (fault.kind === 'meter_gone') return fault.of === thing.of;
+    if (fault.kind === 'battery') {
+      const bad = fault.fault === 'gone' || fault.fault === 'blocked';
+      return bad && thing.of === 'battery' && fault.joins === thing.joins;
+    }
     if (fault.kind !== 'blocked' && fault.kind !== 'gone') return false;
     return (
       thing.of === 'all' ||
@@ -190,6 +145,7 @@ export function useWiringMove(input: {
   readonly offering: boolean;
 }) {
   const { thing, works, wiring, surfaces, ground, on, tries, offering } = input;
+  const document = works?.document ?? null;
   const anew = offering && thing?.of === 'meter';
   const [no, setNo] = useState<{
     readonly why: NonNullable<MoveView['refused']>;
@@ -199,8 +155,8 @@ export function useWiringMove(input: {
   const homesAsk = useMemo(() => {
     if (thing === null || on === null || wiring === null || anew) return null;
     if (thing.of === 'joins' || thing.of === 'board') return null;
-    const of = thing.of === 'box' ? { box: thing.box } : thing.of;
-    return { ...on, wiring, of };
+    if (thing.of === 'battery') return { ...on, wiring, of: { battery: thing.joins } };
+    return { ...on, wiring, of: thing.of === 'box' ? { box: thing.box } : thing.of };
   }, [thing, on, wiring, anew]);
   const homes = useWiringAsk('homes', ground, homesAsk, tries);
   const wallsAsk = useMemo(
@@ -212,11 +168,13 @@ export function useWiringMove(input: {
   // A board nobody moved is not in the design: where it stood says which bends its cables leave behind.
   const homeOf = useCallback(
     (of: StudioWiring): WirePlace | null => {
-      if (thing?.of !== 'board' || surfaces === null || on === null) return null;
-      const stands = gridStandsOf(of, surfaces, companyCasesOf(on.rules.facts, of));
-      return boardAt(stands, of, thing.board);
+      if (thing?.of !== 'board' || surfaces === null || on === null || document === null)
+        return null;
+      const stands = gridStandsOf(document, of, surfaces, on.rules.facts);
+      const combinerStands = combinerStandsOf(document, of, surfaces);
+      return placeOfThing(of, { stands, combinerStands }, thing);
     },
-    [thing, surfaces, on],
+    [thing, document, surfaces, on],
   );
   const stood = useMemo(() => (wiring === null ? null : homeOf(wiring)), [wiring, homeOf]);
   // While the thing moves, the place found for it before still is its own: *Put it back* never comes and goes.

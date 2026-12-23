@@ -35,7 +35,7 @@ function wiringHolderOf(foot: WiringFootShown | null): string | null {
 
 /** The step that can change what stands in the way of a panel. */
 const stepThatChanges = (at: ChangeAt): StepInHand => {
-  if ('box' in at) return 'wiring';
+  if ('box' in at || 'battery' in at) return 'wiring';
   return 'roof' in at ? 'roof' : 'objects';
 };
 
@@ -72,6 +72,7 @@ export function useLaterSteps(
       setSentBy(from);
       if ('thing' in at) objects.screen.moves.pick(at.thing);
       if ('box' in at) sendBox(at.box);
+      if ('battery' in at) sendBattery(at.battery);
       if ('roof' in at) input.openRoof(at);
     },
     comeBack: () => toStep(sentBy ?? 'panels'),
@@ -92,6 +93,17 @@ export function useLaterSteps(
   const sendBox = (box: string) => {
     const mine = input.document?.wiring?.boxes.find(({ id }) => id === box);
     if (mine !== undefined) wiring.screen.moves.openMove({ of: 'box', box: mine.id });
+  };
+  /** A battery in the way of a panel, the same. */
+  const sendBattery = (joins: string) => {
+    const mine = input.document?.wiring?.batteries?.find(({ joins: on }) =>
+      on === 'ac' ? joins === 'ac' : on.box === joins,
+    );
+    if (mine !== undefined)
+      wiring.screen.moves.openMove({
+        of: 'battery',
+        joins: mine.joins === 'ac' ? 'ac' : mine.joins.box,
+      });
   };
   const measure = useStudioMeasure({
     ...{ view: input.view, grids: site.grids, lineUp: site.lineUp, scene: input.scene },

@@ -1,10 +1,4 @@
-import {
-  type BoxId,
-  type CableWay,
-  laneApartM,
-  type ModelPoint,
-  type WiringCables,
-} from '@raylinea/domain';
+import { type CableWay, laneApartM, type ModelPoint, type WiringCables } from '@raylinea/domain';
 
 /**
  * Cables that go to one inverter share the studio's path (`T-M05-006`, board `A4`). On a wall they hang side
@@ -19,16 +13,17 @@ type Lanes = ReadonlyMap<CableWay, number>;
 
 /** How far each way lies from the path, by the way itself: its strings in turn, then the grid's side. */
 export function lanesOf({ strings, grid }: Pick<WiringCables, 'strings' | 'grid'>): Lanes {
-  const byBox = new Map<BoxId, { readonly way: CableWay; readonly sign: 1 | -1 }[]>();
-  const put = (box: BoxId, way: CableWay, sign: 1 | -1) => {
+  const byBox = new Map<string, { readonly way: CableWay; readonly sign: 1 | -1 }[]>();
+  const put = (box: string, way: CableWay, sign: 1 | -1) => {
     const known = byBox.get(box);
     if (known === undefined) byBox.set(box, [{ way, sign }]);
     else known.push({ way, sign });
   };
-  for (const { box, ends } of strings) for (const way of ends) put(box, way, 1);
+  // The lines of small inverters all end at their board.
+  for (const { box, ends } of strings) for (const way of ends) put(box ?? 'lines', way, 1);
   // The grid's side goes out of the inverter, so its left is a string's right.
-  for (const { goes, boxes, way } of grid) {
-    const [box] = boxes;
+  for (const { goes, from, way } of grid) {
+    const [box] = from;
     if (goes === 'to_board' && box !== undefined) put(box, way, -1);
   }
   const lanes = new Map<CableWay, number>();

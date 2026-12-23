@@ -3,6 +3,9 @@ import type { WiringAir } from './wiring';
 import type { CablePick } from './wiring-cable-size';
 import type { BoxId, CableName } from './wiring-ids';
 
+/** What a breaker and its cable serve: each inverter, each line of small ones, a battery, or all of it. */
+export type FeedsAt = 'box' | 'line' | 'battery' | 'main';
+
 /** A line of *Checks* (`T-M05-006`, `E24`), by its kind: the numbers it says (`wiringChecksOf`). */
 export type WiringCheck =
   | { readonly kind: 'cold'; readonly air: WiringAir }
@@ -56,8 +59,7 @@ export type WiringCheck =
   | { readonly kind: 'dc_inside' }
   | {
       readonly kind: 'breaker';
-      /** `box`: each inverter's own; `main`: the one before the meter. */
-      readonly at: 'box' | 'main';
+      readonly at: FeedsAt;
       /** `null`: more than any breaker there is. */
       readonly breakerA: number | null;
       readonly amps: number;
@@ -67,7 +69,7 @@ export type WiringCheck =
     }
   | {
       readonly kind: 'ac_cable';
-      readonly at: 'box' | 'main';
+      readonly at: FeedsAt;
       readonly cable: CableName;
       readonly pick: CablePick;
       readonly breakerA: number | null;
@@ -75,6 +77,34 @@ export type WiringCheck =
     }
   /** An AC cable on a hot roof: it must be of the kind made for 90 °C. */
   | { readonly kind: 'hot_cable'; readonly cable: CableName }
+  /** Where the strings of central inverters come together: how many, each string with its fuse. */
+  | {
+      readonly kind: 'combiners';
+      readonly count: number;
+      /** The most strings on one. */
+      readonly strings: number;
+      /** `null`: more than any of the list. */
+      readonly switchA: number | null;
+      readonly pick: CablePick;
+    }
+  /** The cable from a battery to its inverter, the thinnest margin first; `fuseA` null: past the list. */
+  | {
+      readonly kind: 'battery_cable';
+      readonly cable: CableName;
+      readonly amps: number;
+      /** The datasheet gives no amps: worked out from its kW at its lowest volts. */
+      readonly guessed: boolean;
+      readonly fuseA: number | 'inside' | null;
+      readonly pick: CablePick;
+      readonly lossPercent: number;
+      readonly mostPercent: number;
+    }
+  /** Where a battery never stands; `air`: one of lead gives off gas. */
+  | { readonly kind: 'battery_place'; readonly air: boolean }
+  /** Two inverters that each hold a battery feed two parts of the house, never one. */
+  | { readonly kind: 'battery_apart'; readonly count: number }
+  /** No meter: two cloudy days empty the battery. */
+  | { readonly kind: 'cloudy' }
   | { readonly kind: 'ac_switch'; readonly count: number; readonly pastM: number }
   | { readonly kind: 'leak'; readonly mA: number }
   /** What may go out to the street: all of it, up to so many kW, or nothing. */

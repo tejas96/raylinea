@@ -1,4 +1,5 @@
 import type { WiringAir } from './wiring';
+import { isCentral } from './wiring-combiners';
 import {
   BIT_BIG_PERCENT,
   type BoxFacts,
@@ -28,6 +29,8 @@ export interface OffersAsk {
   readonly models: readonly OfferedModel[];
   /** What the site's meter has; `null` while it is not known. */
   readonly phases: 1 | 3 | null;
+  /** No meter: the inverter makes the house's own supply, so any phases and volts may stand. */
+  readonly offGrid: boolean;
   readonly air: Pick<WiringAir, 'coldC' | 'hotC'>;
   readonly rules: WiringRules;
   readonly spots?: readonly WiringSpot[];
@@ -136,14 +139,15 @@ const inOrderBig = (a: WiringOffer, b: WiringOffer): number =>
 
 /** Models by how they stand to the supply: those that may join it, and why the others may not. */
 function modelsHere(ask: OffersAsk) {
-  const { panels, models, rules } = ask;
+  const { panels, models, rules, offGrid } = ask;
   const { supply } = rules.facts;
   const kw = kwOfPanels(panels);
   const phases = phasesOrGuess(ask.phases, kw, supply);
   const weighed: Weighed[] = [];
   const refused = new Map<string, ModelRefusal>();
   for (const model of models) {
-    const found = supplyRefuses(model.spec, { phases, kw }, supply) ?? weighedModel(model, ask);
+    const refusal = offGrid ? null : supplyRefuses(model.spec, { phases, kw }, supply);
+    const found = refusal ?? weighedModel(model, ask);
     if (typeof found === 'string') refused.set(model.key, found);
     else weighed.push(found);
   }
@@ -173,8 +177,12 @@ export function fewestPanelsOf(ask: OffersAsk): FewestPanels | null {
 /** A percent is rounded before it is weighed: this much less is as good. */
 const ROUNDS = 0.5;
 
+/** A central inverter is offered by itself only from this many kW of panels: a smaller roof has the wall for others. */
+const CENTRAL_FROM_KW = 500;
+
 /** The models that are tried for the offer: on a big site only those nearest in kW. */
-function triedFor({ panels }: OffersAsk, weighed: readonly Weighed[], kw: number) {
+function triedFor({ panels }: OffersAsk, all: readonly Weighed[], kw: number) {
+  const weighed = all.filter(({ model }) => kw >= CENTRAL_FROM_KW || !isCentral(model.spec));
   const byCount = [...weighed].sort((a, b) => a.likely - b.likely);
   if (panels.count < BIG_SITE) return byCount;
   const need = (kw * PERCENT) / BEST_PERCENT;

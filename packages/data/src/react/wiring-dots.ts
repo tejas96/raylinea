@@ -56,18 +56,20 @@ function alongOf(way: CableWay, { at }: CablePoint): Along {
 }
 
 /** The way of a cable a person may bend: a string's plus end, or a cable of the grid's side. */
-export function wayInHand({ cables, wiring }: WiringWorks, cable: CableName): CableWay | null {
+export function wayInHand({ cables }: WiringWorks, cable: CableName): CableWay | null {
   const named = cableNamed(cable);
   if (named === null || cables === null) return null;
   if (named.of === 'string') {
     return cables.strings.find(({ string }) => string === named.string)?.ends[0] ?? null;
   }
-  const goes = named.of === 'box' ? 'to_board' : named.of === 'board' ? 'to_main' : 'to_meter';
-  const box = 'box' in named ? named.box : wiring.boxes[0]?.id;
-  return (
-    cables.grid.find((each) => each.goes === goes && box !== undefined && each.boxes.includes(box))
-      ?.way ?? null
-  );
+  const { grid, combiners, batteries } = cables;
+  const own =
+    named.of === 'combiner'
+      ? combiners.find(({ box, nth }) => box === named.box && nth === named.nth)
+      : named.of === 'battery' && named.joins !== 'ac'
+        ? batteries.find(({ box }) => box === named.joins)
+        : grid.find((each) => each.cable === cable);
+  return own?.way ?? null;
 }
 
 /** The dots of the cable in hand: each point it was bent to, and the middle of each long piece. */

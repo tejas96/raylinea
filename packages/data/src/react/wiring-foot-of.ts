@@ -12,10 +12,15 @@ export function stillThere(foot: WiringFoot, wiring: StudioWiring): boolean {
   const boxThere = (id: string | null) => id === null || wiring.boxes.some((box) => box.id === id);
   switch (foot.kind) {
     case 'string':
+      return wiring.strings.some(({ id }) => id === foot.string);
+    // On a line each panel works alone: no shade of one pulls the others down.
     case 'shade':
       return wiring.strings.some(({ id, to }) => id === foot.string && endsOnBox(to));
     case 'box':
     case 'remove':
+    case 'battery':
+    case 'batteries':
+    case 'hybrid':
       return boxThere(foot.box);
     case 'models':
       return boxThere(foot.one);
@@ -41,6 +46,7 @@ export function stillThere(foot: WiringFoot, wiring: StudioWiring): boolean {
 export const overOffer = (foot: WiringFoot): boolean =>
   OFFERS.has(foot.kind) ||
   (foot.kind === 'number' && foot.number.of === 'cold') ||
+  (foot.kind === 'batteries' && foot.box === null) ||
   (foot.kind === 'move' && foot.thing.of === 'meter');
 const OFFERS: ReadonlySet<WiringFoot['kind']> = new Set([
   ...(['models', 'checks', 'earth', 'load', 'meter', 'phases'] as const),
@@ -50,7 +56,7 @@ const OFFERS: ReadonlySet<WiringFoot['kind']> = new Set([
 const readable = ({ kind }: WiringFoot): boolean => READS.has(kind);
 const READS: ReadonlySet<WiringFoot['kind']> = new Set([
   ...(['string', 'strings', 'box', 'boxes'] as const),
-  ...(['cable', 'checks', 'earth', 'faults'] as const),
+  ...(['cable', 'checks', 'earth', 'faults', 'board'] as const),
 ]);
 
 /** Whether a part may stand now, for this person: over an offer, and where they may only look, fewer do. */

@@ -1,6 +1,6 @@
-import type { CableName } from './wiring-ids';
+import type { BoxId, CableName } from './wiring-ids';
 import type { NoPlace } from './wiring-place-read';
-import { type StringFault, stringHolds } from './wiring-reads';
+import { type StringFault, stringHolds } from './wiring-string-reads';
 
 /**
  * What can be wrong with a wiring (`T-M05-006`), the worst first. A red one holds *Next*: it breaks
@@ -8,6 +8,20 @@ import { type StringFault, stringHolds } from './wiring-reads';
  */
 
 export type FaultTone = 'red' | 'amber';
+
+/** What is wrong with a battery, the worst first. All but the last hold *Next*. */
+export const BATTERY_FAULTS = [
+  /** Its wall or its roof is gone. */
+  'gone',
+  /** Something stands over it, or it cannot stand there. */
+  'blocked',
+  /** It does not work with this inverter. */
+  'no_fit',
+  /** Made for inside, and it stands in the rain. */
+  'indoors',
+  'in_sun',
+] as const;
+export type BatteryFault = (typeof BATTERY_FAULTS)[number];
 
 /** A fault with the numbers its line says; a string or an inverter is named by its place in the list, from 1. */
 export type WiringFault =
@@ -30,6 +44,15 @@ export type WiringFault =
   | { readonly kind: 'blocked'; readonly box: number; readonly why: NoPlace | 'walkway' }
   /** Made for inside, and it stands in the rain. */
   | { readonly kind: 'indoors'; readonly box: number }
+  /** By what it joins: an inverter, from 1, or `null` on the AC side. */
+  | {
+      readonly kind: 'battery';
+      readonly on: number | null;
+      readonly joins: BoxId | 'ac';
+      readonly fault: BatteryFault;
+    }
+  /** The site has no meter and no battery: nothing holds the house up at night. */
+  | { readonly kind: 'no_battery' }
   /** More panel kW than its datasheet allows. */
   | {
       readonly kind: 'over_panels';
@@ -86,6 +109,8 @@ export const FAULT_KINDS: readonly FaultKind[] = [
   'meter_gone',
   'string',
   'blocked',
+  'battery',
+  'no_battery',
   'indoors',
   'three_phase',
   'one_phase',
@@ -115,5 +140,6 @@ const REDS: ReadonlySet<FaultKind> = new Set(FAULT_KINDS.slice(0, FAULT_KINDS.in
 
 export const faultTone = (fault: WiringFault): FaultTone => {
   if (fault.kind === 'string') return stringHolds(fault.fault) ? 'red' : 'amber';
+  if (fault.kind === 'battery') return fault.fault === 'in_sun' ? 'amber' : 'red';
   return REDS.has(fault.kind) ? 'red' : 'amber';
 };

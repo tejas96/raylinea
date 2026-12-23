@@ -42,6 +42,14 @@ export const STRING: Readonly<Record<StringFault, readonly [{ id: string }, { id
     /*i18n*/ { id: 'String {string} gives more than its input takes' },
     /*i18n*/ { id: 'A little power is lost at noon' },
   ],
+  line_full: [
+    /*i18n*/ { id: 'Line {string} has too many panels' },
+    /*i18n*/ { id: 'Its cable cannot carry them. Move some to another line' },
+  ],
+  small_no_fit: [
+    /*i18n*/ { id: 'The panels of line {string} do not fit its small inverters' },
+    /*i18n*/ { id: 'Pick another small inverter' },
+  ],
 };
 
 /** Some panels of a string stand in shade for much of the day (`E04`). */
@@ -69,6 +77,10 @@ export const STRINGS: Readonly<Record<StringFault | 'loses' | 'shaded', { id: st
   two_ways: /*i18n*/ { id: '{count, number} strings have panels that face two ways' },
   waits: /*i18n*/ { id: '{count, number} strings are a bit long' },
   clips: /*i18n*/ { id: '{count, number} strings give more than their input takes' },
+  line_full: /*i18n*/ { id: '{count, number} lines have too many panels' },
+  small_no_fit: /*i18n*/ {
+    id: 'The panels of {count, number} lines do not fit their small inverters',
+  },
   loses: /*i18n*/ { id: '{count, number} strings lose too much in the cable' },
 };
 

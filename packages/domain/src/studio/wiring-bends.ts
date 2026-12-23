@@ -1,7 +1,8 @@
 import type { GroundPoint } from './ground';
 import { type CableHand, endsOnBox, type StudioWiring, type WiredBoard } from './wiring';
-import { boardNow, boardsOf } from './wiring-boards';
+import { type BoardGroups, boardNow, boardsOf } from './wiring-boards';
 import { type BoxId, type CableNamed, cableNamed, cableNameOf, type StringId } from './wiring-ids';
+import { linesOf } from './wiring-lines';
 
 /** The cables a person bent (`T-M05-006`), each kept while what it serves is there. */
 
@@ -40,12 +41,12 @@ export function cableServes(cable: CableNamed, ends: CableEnds): boolean {
 /** A cable by what it serves now: a board's goes by the board's first inverter; `null` where that is gone. */
 function cableNow(
   cable: CableNamed,
-  { boxes }: StudioWiring,
+  groups: BoardGroups,
   ends: CableEnds,
   roofs: ReadonlySet<string>,
 ): CableNamed | null {
   if (cable.of === 'board') {
-    const first = boardNow(boxes, cable.box)?.[0]?.id;
+    const first = boardNow(groups.ac, cable.box)?.[0]?.id;
     return first === undefined ? null : { of: 'board', box: first };
   }
   if (cable.of === 'way' && !roofs.has(cable.roof)) return null;
@@ -55,12 +56,12 @@ function cableNow(
 /** A cable a person bent, as what it serves is now; `null` where that is gone, or no change is left on it. */
 export function bendKept(
   bend: CableHand,
-  wiring: StudioWiring,
+  groups: BoardGroups,
   ends: CableEnds,
   roofs: ReadonlySet<string>,
 ): CableHand | null {
   const cable = cableNamed(bend.cable);
-  const serves = cable === null ? null : cableNow(cable, wiring, ends, roofs);
+  const serves = cable === null ? null : cableNow(cable, groups, ends, roofs);
   if (serves === null) return null;
   const points = bend.points.filter(({ roof }) => roof === null || roofs.has(roof));
   if (points.length === 0 && bend.mm2 === undefined) return null;
@@ -73,7 +74,8 @@ export function bendKept(
 /** A thing cables end at: an inverter, a board, or where solar joins. */
 type MovedThing =
   | { readonly of: 'box'; readonly box: BoxId }
-  | { readonly of: 'board'; readonly board: Pick<WiredBoard, 'kind' | 'boxes'> }
+  | { readonly of: 'battery'; readonly joins: BoxId | 'ac' }
+  | { readonly of: 'board'; readonly board: Omit<WiredBoard, 'place'> }
   | { readonly of: 'joins' };
 
 /** The boards that the last cable goes through; a controller has only a thin wire of its own. */
@@ -83,13 +85,42 @@ const ON_LAST_WAY: ReadonlySet<WiredBoard['kind']> = new Set([
 
 /** Whether a cable of the grid's side begins or ends at a board; `many`: the AC boards end at a main one. */
 function onBoard(
-  { kind, boxes }: Pick<WiredBoard, 'kind' | 'boxes'>,
+  { kind, boxes, nth }: Omit<WiredBoard, 'place'>,
   cable: CableNamed,
   many: boolean,
 ): boolean {
+  if (kind === 'dc') {
+    return cable.of === 'combiner' && cable.nth === nth && boxes.includes(cable.box);
+  }
   if (cable.of === 'meter') return ON_LAST_WAY.has(kind) || (kind === 'ac' && !many);
-  if (kind === 'main') return cable.of === 'board';
+  if (kind === 'main') {
+    return cable.of === 'lines' || (cable.of === 'board' && boxes.includes(cable.box));
+  }
+  if (cable.of === 'lines') return kind === 'ac' && cable.nth === nth;
   return kind === 'ac' && (cable.of === 'box' || cable.of === 'board') && boxes.includes(cable.box);
+}
+
+/** Whether a cable begins or ends at a thing. */
+function leadsTo(wiring: StudioWiring, thing: MovedThing, cable: CableNamed): boolean {
+  const { strings, boxes } = wiring;
+  switch (thing.of) {
+    case 'joins':
+      return cable.of === 'meter';
+    case 'board':
+      return onBoard(
+        thing.board,
+        cable,
+        boardsOf(boxes).length + boardsOf(linesOf(wiring)).length > 1,
+      );
+    case 'battery':
+      return cable.of === 'battery' && cable.joins === thing.joins;
+    default: {
+      if (cable.of === 'battery') return cable.joins === thing.box;
+      if (cable.of !== 'string') return 'box' in cable && cable.box === thing.box;
+      const to = strings.find(({ id }) => id === cable.string)?.to;
+      return to !== undefined && endsOnBox(to) && to.box === thing.box;
+    }
+  }
 }
 
 /** A bend that is this much farther from the thing than before is no longer on the cable's way to it. */
@@ -107,24 +138,12 @@ export function bendsFollowed(
 ): StudioWiring {
   const { bends, ...rest } = wiring;
   if (bends === undefined) return wiring;
-  const ownStrings = new Set(
-    wiring.strings
-      .filter((each) => thing.of === 'box' && endsOnBox(each.to) && each.to.box === thing.box)
-      .map(({ id }) => id),
-  );
-  const many = boardsOf(wiring.boxes).length > 1;
-  const leadsTo = (cable: CableNamed | null): boolean => {
-    if (cable === null) return false;
-    if (thing.of === 'joins') return cable.of === 'meter';
-    if (thing.of === 'board') return onBoard(thing.board, cable, many);
-    if (cable.of === 'string') return ownStrings.has(cable.string);
-    return 'box' in cable && cable.box === thing.box;
-  };
   const farther = ({ at }: CableHand['points'][number]) =>
     Math.hypot(at.east - to.east, at.north - to.north) -
     Math.hypot(at.east - from.east, at.north - from.north);
   const left = bends.flatMap((bend): readonly CableHand[] => {
-    if (!leadsTo(cableNamed(bend.cable))) return [bend];
+    const cable = cableNamed(bend.cable);
+    if (cable === null || !leadsTo(wiring, thing, cable)) return [bend];
     const points = bend.points.filter((point) => farther(point) <= LEFT_BEHIND_M);
     if (points.length === bend.points.length) return [bend];
     return points.length === 0 && bend.mm2 === undefined ? [] : [{ ...bend, points }];

@@ -79,6 +79,8 @@ export interface StringSpan {
   readonly stopV: number;
   /** Above this many the inverter itself breaks. */
   readonly breaks: number;
+  /** Optimisers that hold the whole string at one voltage, whatever its length. */
+  readonly heldV?: number;
 }
 
 /** The facts of a box that a string's length is worked out by. A small inverter is never one. */

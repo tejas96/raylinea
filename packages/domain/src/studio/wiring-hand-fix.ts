@@ -1,18 +1,26 @@
 import type { StudioDocument } from './document';
-import { endsOnBox, type StringOnBox, type StudioWiring, type WiredString } from './wiring';
+import {
+  endsOnBox,
+  type StringOnBox,
+  type StringOnLine,
+  type StudioWiring,
+  type WiredString,
+} from './wiring';
 import {
   byPerson,
   fedTo,
   lengthsWith,
   longestOf,
   type Pair,
+  type PairSpan,
   pairOf,
   pairsBeside,
   relaid,
 } from './wiring-hand-step';
 import type { StringId } from './wiring-ids';
 import { freeInputsOf } from './wiring-join';
-import type { StringSpan, WiringRules } from './wiring-lengths';
+import type { WiringRules } from './wiring-lengths';
+import { leastPhase, phasesOn } from './wiring-phases';
 import type { PanelAt } from './wiring-runs';
 import {
   inputFitOf,
@@ -48,7 +56,7 @@ export interface StringFixed {
 }
 
 /** The lengths a pair may have, the nearest to what it has now first. */
-function lengthsNear({ least, most }: StringSpan, now: number): readonly number[] {
+function lengthsNear({ least, most }: PairSpan, now: number): readonly number[] {
   return Array.from({ length: most - least + 1 }, (_, i) => least + i).sort(
     (a, b) => Math.abs(a - now) - Math.abs(b - now) || b - a,
   );
@@ -87,7 +95,7 @@ function inParts(work: WiringWork, me: WiredString, to: StringOnBox): readonly n
 function madeEven(
   work: WiringWork,
   me: WiredString,
-  mine: Pair & { readonly span: StringSpan },
+  mine: Pair & { readonly span: PairSpan },
   free: readonly PanelAt[],
 ): number | null {
   const { least, most } = mine.span;
@@ -108,7 +116,7 @@ const heldOn = (work: WiringWork, { strings }: Pair): number =>
   strings.reduce((sum, string) => sum + panelsOn(work, string).length, 0);
 
 /** Every string of one input as long as the shortest: what is over stands free. `null` where that is too short. */
-function cutShort(work: WiringWork, { strings }: Pair, { least, most }: StringSpan): number | null {
+function cutShort(work: WiringWork, { strings }: Pair, { least, most }: PairSpan): number | null {
   const shortest = Math.min(...strings.map((string) => panelsOn(work, string).length));
   const length = Math.min(shortest, most);
   if (length < least) return null;
@@ -116,6 +124,43 @@ function cutShort(work: WiringWork, { strings }: Pair, { least, most }: StringSp
     stringSet(work, string, panelsOn(work, string).slice(0, length));
   }
   return length;
+}
+
+/** The same line's end, on the phase that carries the least as the work stands. */
+const onLeast = (work: WiringWork, to: StringOnLine): StringOnLine =>
+  to.phase === undefined ? to : { ...to, phase: leastPhase(phasesOn(wiringOfWork(work))) };
+
+/**
+ * A line with too many small inverters: the lines beside it take what is over, else a new line does.
+ * `null` where it has no more than it takes.
+ */
+function lineFixed(
+  work: WiringWork,
+  me: WiredString,
+  to: StringOnLine,
+  mine: Pair,
+): StringFixed | null {
+  const most = mine.span?.most ?? mine.length;
+  if (mine.length <= most) return null;
+  const next = lengthsWith(work, mine, pairsBeside(work, me), most);
+  if (next !== null) {
+    relaid(work, next);
+    byPerson(work, me.id);
+    return {
+      fix: { to: 'length', length: most, strings: 1, off: 0 },
+      wiring: wiringOfWork(work),
+    };
+  }
+  const panels = panelsOn(work, me);
+  const lengths: number[] = [];
+  for (let at = 0; at < panels.length; at += most) {
+    const line = panels.slice(at, at + most);
+    const id = at === 0 ? me : stringAdded(work, onLeast(work, to));
+    if (id === null) return null;
+    stringSet(work, id, line);
+    lengths.push(line.length);
+  }
+  return { fix: { to: 'parts', lengths }, wiring: wiringOfWork(work) };
 }
 
 /**
@@ -131,8 +176,9 @@ export function stringFixed(
 ): StringFixed | null {
   const work = wiringWorkOf(document, wiring, rules);
   const me = work.strings.get(id);
-  if (me === undefined || !endsOnBox(me.to)) return null;
+  if (me === undefined) return null;
   const mine = pairOf(work, me);
+  if (!endsOnBox(me.to)) return lineFixed(work, me, me.to, mine);
   const { span } = mine;
   if (span === null || span.most < span.least) return null;
   const same = mine.strings.every((string) => panelsOn(work, string).length === mine.length);

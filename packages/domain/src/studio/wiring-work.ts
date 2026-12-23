@@ -1,6 +1,7 @@
 import type { StudioDocument } from './document';
 import {
   endsOnBox,
+  type OptimiserFacts,
   type StringOnBox,
   type StudioWiring,
   WIRING_STRINGS_MAX,
@@ -56,6 +57,23 @@ function ownRuleOf({ optimisers }: StudioWiring): ReadonlySet<string> {
   const { fixedV, minInString, maxInString } = optimisers.spec;
   const own = [fixedV, minInString, maxInString].some((fact) => fact != null);
   return new Set(own ? panelsOfRuns(optimisers.under).map(panelKey) : []);
+}
+
+/** How many panels a string may have by the rule of its optimisers: their datasheet's, not the panels' volts. */
+function spanByRule(
+  { fixedV, minInString, maxInString, maxStringKw }: OptimiserFacts,
+  watt: number | null,
+  span: StringSpan,
+): StringSpan {
+  const byKw =
+    maxStringKw == null || watt === null || watt <= 0
+      ? Number.POSITIVE_INFINITY
+      : Math.floor((maxStringKw * W_PER_KW) / watt);
+  const most = Math.min(maxInString ?? (fixedV == null ? span.most : byKw), byKw);
+  return {
+    ...{ ...span, least: minInString ?? span.least, most, never: most, breaks: most },
+    ...(fixedV == null ? {} : { heldV: fixedV }),
+  };
 }
 
 const W_PER_KW = 1000;
@@ -157,7 +175,7 @@ export const stringMoved = (work: WiringWork, string: WiredString, to: StringOnB
   held(work, { ...string, to });
 
 /** A new string of the app's on an input, with no panel yet; `null` where the design holds no more. */
-export function stringAdded(work: WiringWork, to: StringOnBox): WiredString | null {
+export function stringAdded(work: WiringWork, to: WiredString['to']): WiredString | null {
   const id = stringIdOf(work.lastString + 1);
   if (id === null || work.strings.size >= WIRING_STRINGS_MAX) return null;
   work.lastString += 1;
@@ -217,5 +235,10 @@ export function inputFitOf(work: WiringWork, to: StringOnBox, panel: PanelAt): I
   const input = found.inputs[to.input];
   const span = stringSpanOf(kind.spec, row.hold, found.spec, work.wiring.air, work.rules);
   if (input === undefined || span === null) return null;
-  return { span, room: stringsOnInput(input, kind.spec, work.rules) };
+  const { optimisers } = work.wiring;
+  const own = optimisers !== undefined && work.ownRule.has(panelKey(panel));
+  return {
+    span: own ? spanByRule(optimisers.spec, kind.spec.watt, span) : span,
+    room: stringsOnInput(input, kind.spec, work.rules),
+  };
 }

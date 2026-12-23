@@ -40,10 +40,13 @@ export type WiringMarkSaid =
       readonly what: ThingDrawn['what'];
       readonly thing: InHand;
       readonly guess: boolean;
+      readonly holds: ThingDrawn['holds'];
     }
   | { readonly of: 'dot'; readonly nth: number }
   | { readonly of: 'pit'; readonly earthed: Earthed }
   | { readonly of: 'sun'; readonly hours: number }
+  /** On each panel with a small part under it. */
+  | { readonly of: 'part' }
   /** Over the first panel in shade, while the card about them stands. */
   | { readonly of: 'shade' }
   | { readonly of: 'no'; readonly why: NonNullable<WiringDrawn['no']>['why'] };
@@ -135,6 +138,15 @@ const numberMarks = ({ strings }: WiringDrawn, spots: Spots): readonly Laid[] =>
     )
     .sort((a, b) => Number(b.said.end) - Number(a.said.end));
 
+/** A small round mark on each panel that has a part of its own under it. */
+const partMarks = ({ parts }: WiringDrawn, spots: Spots): readonly Laid[] =>
+  parts.flatMap((panel) => {
+    const key = panelKey(panel);
+    const spot = spots.get(key);
+    if (spot === undefined) return [];
+    return [{ ...BARE, key: `part:${key}`, said: { of: 'part' }, at: overPanel(spot, NUMBER_M) }];
+  });
+
 /** One amber tag for all of `panels`, at the first of them and over them all. */
 function amberMark(
   panels: WiringDrawn['free'],
@@ -193,19 +205,26 @@ function sunMarks({ walls, boxes }: WiringDrawn): readonly Laid[] {
     }));
 }
 
-const isMeter = ({ what }: ThingDrawn): boolean => what === 'meter';
+/** Which name has the room where they stand side by side: the meter's, then that of the switch for a power cut. */
+const FIRST_NAMED: readonly ThingDrawn['what'][] = ['meter', 'backup'];
+const namedAt = ({ what }: ThingDrawn): number => {
+  const at = FIRST_NAMED.indexOf(what);
+  return at < 0 ? FIRST_NAMED.length : at;
+};
 
 /** The meter of an offer or of a move, and what is in hand itself, say their name from far; the rest from near. */
 const thingMarks = ({ things, look, hand }: WiringDrawn): readonly Laid[] =>
-  // Where one name has room, it is the meter's: all the others stand beside it.
-  [...things.filter(isMeter), ...things.filter((one) => !isMeter(one))].map((stands) => {
-    const { key, what, thing, guess, picked, size } = stands;
-    const far = picked || (what === 'meter' && (look === 'offer' || hand === 'carry'));
-    return {
-      ...{ ...BARE, key, at: overCase(stands), picked, nearM: far ? null : size.highM },
-      said: { of: 'thing', what, thing, guess: guess && look === 'offer' },
-    };
-  });
+  [...things]
+    .sort((a, b) => namedAt(a) - namedAt(b))
+    .map((stands) => {
+      const { key, what, thing, guess, holds, picked, size } = stands;
+      const far =
+        picked || holds !== null || (what === 'meter' && (look === 'offer' || hand === 'carry'));
+      return {
+        ...{ ...BARE, key, at: overCase(stands), picked, nearM: far ? null : size.highM },
+        said: { of: 'thing', what, thing, holds, guess: guess && look === 'offer' },
+      };
+    });
 
 /** The part of the step a press on a mark opens; `null` for one that only says something. */
 function footOfMark(said: WiringMarkSaid, offered: boolean): WiringFoot | null {
@@ -217,7 +236,9 @@ function footOfMark(said: WiringMarkSaid, offered: boolean): WiringFoot | null {
     case 'box':
       return offered ? { kind: 'models', one: null } : { kind: 'boxes' };
     case 'thing':
-      return { kind: 'move', thing: said.thing };
+      return said.holds !== null && 'nth' in said.holds
+        ? { kind: 'board', board: said.holds.nth - 1 }
+        : { kind: 'move', thing: said.thing };
     default:
       return null;
   }
@@ -263,7 +284,9 @@ function marksLaid(drawn: WiringDrawn, spots: Spots): readonly Laid[] {
     // Panels in shade say so once; the string they are on then needs no numbers.
     ...(dark.length > 0 ? amberMark(dark, spots, { of: 'shade' }) : numberMarks(drawn, spots)),
     ...(hand === 'carry' ? [] : amberMark(free, spots, { of: 'free', panels: free.length })),
-    ...(rests && look === 'wiring' ? stringMarks(drawn, spots) : []),
+    ...(rests && look === 'wiring'
+      ? [...stringMarks(drawn, spots), ...partMarks(drawn, spots)]
+      : []),
     ...things.filter(({ nearM }) => nearM !== null),
     ...sunMarks(drawn),
   ];

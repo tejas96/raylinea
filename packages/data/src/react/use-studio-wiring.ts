@@ -26,13 +26,14 @@ import { useWiringChanged } from './use-wiring-changed';
 import { useWiringDrawn } from './use-wiring-drawn';
 import { useWiringFacts, type WiringFacts } from './use-wiring-facts';
 import { useWiringFoot } from './use-wiring-foot';
+import { useWiringLooked } from './use-wiring-looked';
 import { useWiringMove } from './use-wiring-move';
 import { useWiringNews } from './use-wiring-news';
-import { offeredWiring, useWiringOffer, type WiringOfferRead } from './use-wiring-offer';
+import { useWiringPart } from './use-wiring-optimisers';
 import { useWiringPress } from './use-wiring-press';
 import { useWiringShare, type WiringShare } from './use-wiring-share';
-import { useWiringWorks, type WiringWorks } from './use-wiring-works';
-import { handStrings } from './wiring-bar-view';
+import { wiringBatteryActs } from './wiring-battery-acts';
+import { aloneViewOf } from './wiring-battery-view';
 import type { WiringDrawn } from './wiring-drawn';
 import { wiringFootOf } from './wiring-foot-of';
 import type { WiringLegs } from './wiring-legs';
@@ -113,28 +114,6 @@ const notSharedOf = ({ last }: WiringShare): WiringScreen['notShared'] => {
   return last.answer.ok ? null : 'refused';
 };
 
-/** The wiring on the screen: what a finger still changes, the offer looked at, or the design's own. */
-function useWiringShown(input: {
-  readonly document: StudioDocument | null;
-  readonly offering: boolean;
-  readonly offer: WiringOfferRead;
-  readonly facts: WiringFacts;
-  readonly held: StudioWiring | null;
-  readonly ground: PanelGround | null;
-  readonly legs: WiringLegs | null;
-  readonly state: WiringStepState;
-}): { readonly settled: StudioWiring | null; readonly works: WiringWorks | null } {
-  const { document, offering, offer, facts, held, ground, legs, state } = input;
-  const settled = offering ? offeredWiring(offer) : (document?.wiring ?? null);
-  const works = useWiringWorks({
-    document: offering ? (facts.fewer ?? document) : document,
-    ...{ wiring: settled, held },
-    ...{ ground, legs, on: facts.on, supply: facts.supply, shades: facts.shades },
-    ...{ rules: facts.rules, tries: state.tries },
-  });
-  return { settled, works };
-}
-
 /** What of the wiring the step in hand shows. */
 function shownIn(
   { steps, document, editable: may, lidarOn }: WiringInput,
@@ -173,12 +152,13 @@ export function useStudioWiring(input: WiringInput): {
   const facts = useWiringFacts({
     ...{ designId, formats, opened, document, scene, pin, here, offering, ground, state, plain },
   });
-  const { rules, models } = facts;
-  const offer = useWiringOffer({ ground, on: facts.offerOn, models, state });
-  const { settled, works } = useWiringShown({
-    ...{ document, offering, offer, facts, held, ground, legs, state },
-  });
+  const { rules } = facts;
   const foot = inHere ? footOf(state, offering, document?.wiring ?? null, editable) : null;
+  const looked = useWiringLooked({
+    ...{ document, offering, facts, foot, held, ground, legs, state },
+  });
+  const { models, modelsAgain, offer, laid, battery, settled, works, alone } = looked;
+  const part = useWiringPart({ foot, works, document, shades: facts.shades, rules });
   const inHand = inHandOf(foot);
   const commit = panelsCommitOf(input, 'wiring');
   const share = useWiringShare({
@@ -193,23 +173,17 @@ export function useStudioWiring(input: WiringInput): {
     ...{ here, editable, wiring: document?.wiring ?? null, air: facts.airOurs, models, commit },
   });
   const over = useWiringFoot({
-    ...{ foot, works, facts, ground, legs, state, share, move, supply, stands: !offering },
-    ...{ units: input.units, editable, dragged: held !== null },
+    ...{ foot, works, facts, models, ground, legs, state, share, move, supply, stands: !offering },
+    ...{ units: input.units, editable, dragged: held !== null, battery, part },
   });
   useWiringIn3d(input, here, inHand.thing !== null);
   const atFoot =
     over ??
     offerFootOf(offering, supply, {
-      ...{
-        state,
-        over: wired,
-        bare,
-        air: facts.air,
-        models,
-        modelsFailed: facts.modelsAgain !== null,
-      },
+      ...{ state, over: wired, bare, air: facts.air, models, modelsFailed: modelsAgain !== null },
       ...{ offer, works, phases: facts.supply.phases },
       onePhaseMostKw: rules?.facts.supply.onePhaseUnderKw ?? null,
+      ...{ offGrid: facts.offGrid, alone: alone ? aloneViewOf(battery) : null },
       panels: panelsIn(facts.fewer ?? document),
       off: facts.fewer === null ? 0 : panelsIn(document) - panelsIn(facts.fewer),
     });
@@ -221,11 +195,10 @@ export function useStudioWiring(input: WiringInput): {
   };
   const own = freeActs(acts, works?.read.free ?? [], facts.groundUnder);
   const { freeShare, ...steps } = wiringStepActs({
-    ...{ acts, document, fewer: facts.fewer, offering, share, supply },
+    ...{ acts, document, fewer: facts.fewer, offering, share, supply, part },
     ...{ foot: atFoot, top: foot, letGo },
-    laid: offer.coming ? null : offeredWiring(offer),
-    hand: handStrings(document?.wiring ?? null),
-    ...{ weatherAgain: facts.weatherAgain, modelsAgain: facts.modelsAgain },
+    laid,
+    again: [facts.weatherAgain, modelsAgain, battery.again, part.again],
   });
   const rest = () => {
     letGo();
@@ -261,7 +234,9 @@ export function useStudioWiring(input: WiringInput): {
       save: savedOf(offering, works?.wiring ?? null, acts),
       now: () => (offering ? undefined : acts.latest.current?.present.wiring),
     }),
-    freePut: (how) => (how === 'more' || how === 'bigger' ? freeShare(how) : own[how]()),
+    ...wiringBatteryActs({ ...acts, document, offering, foot, read: battery }),
+    freePut: (how) =>
+      how === 'more' || how === 'bigger' || how === 'small' ? freeShare(how) : own[how](),
     ...{ ...input.leads, seen, useNews: news.use, passNews: news.pass, rest },
     back: () => {
       const way = backOf(state, foot, input.leadsBack);
@@ -287,7 +262,7 @@ export function useStudioWiring(input: WiringInput): {
     ...restOf(
       {
         ...{ here, wired, offering, editable, works, panels: panelsIn(document) },
-        ...{ changed, news: news.news },
+        ...{ changed, news: news.news, won: state.won },
       },
       atFoot,
     ),

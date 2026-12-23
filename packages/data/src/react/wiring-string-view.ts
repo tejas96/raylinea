@@ -1,4 +1,7 @@
 import {
+  endsOnBox,
+  optimisedPanels,
+  panelKey,
   type StringRead,
   type StudioWiring,
   stringFixed,
@@ -12,8 +15,15 @@ import { chipOf, chipsOf, whereOf } from './wiring-bar-view';
 import type { StringCardView, StringCell, StringRow } from './wiring-parts-shown';
 
 /** The row of cells: the panels it has, the ones that would still fit, and which of them are too few or too many. */
-function cellsOf({ span, panels }: StringRead): readonly StringCell[] {
+function cellsOf({ span, panels, line }: StringRead): readonly StringCell[] {
   const count = panels.length;
+  if (line !== null) {
+    const most = line.most ?? count;
+    return Array.from({ length: Math.max(count, most) }, (_, i): StringCell => {
+      if (i >= count) return 'room';
+      return i >= most ? 'breaks' : 'on';
+    });
+  }
   if (span === null) return panels.map(() => 'on');
   const breaks = Math.min(span.never, span.breaks);
   return Array.from({ length: Math.max(count, span.most) }, (_, i): StringCell => {
@@ -60,19 +70,26 @@ export function stringCardOf(
 ): StringCardView | null {
   const { document, wiring, read } = works;
   const mine = read.strings.find(({ string }) => string.id === id);
-  if (mine === undefined || !('box' in mine.string.to)) return null;
+  if (mine === undefined) return null;
   const step = (by: 1 | -1) =>
     stringStepped(document, wiring, mine.string.id, by, read.free, rules) !== null;
-  const { box } = mine.string.to;
+  const { to } = mine.string;
+  const box = endsOnBox(to) ? to.box : null;
+  const { line } = mine;
+  // Parts that a market asks for under every panel stay: without them the roof would not shut off.
+  const wins = (wiring.optimisers?.spec.does ?? 'optimise') === 'optimise';
+  const partsUnder = optimisedPanels(wiring);
   return {
     ...chipOf(mine),
     where: whereOf(read, mine),
     to: box,
+    line: line === null ? null : { units: line.units, most: line.most },
     cells: cellsOf(mine),
     span: mine.span,
     volts: stringVoltsOf(mine),
     twins: chipsOf(read, mine.twins),
     free: read.free.length,
+    optimisers: wins ? mine.panels.filter((panel) => partsUnder.has(panelKey(panel))).length : 0,
     only: read.strings.length === 1,
     all: allAfter(before, works),
     fix:
@@ -80,7 +97,7 @@ export function stringCardOf(
         ? (stringFixed(document, wiring, mine.string.id, read.free, rules)?.fix ?? null)
         : null,
     // Opened from *Checks*: an engineer reads its ends too.
-    ends: under === 'checks' ? endsOf(mine) : null,
+    ends: under === 'checks' && line === null ? endsOf(mine) : null,
     listed: met !== true && (under === 'checks' || under === 'strings'),
     ...{ less: step(-1), more: step(1) },
   };

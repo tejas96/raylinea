@@ -1,10 +1,14 @@
 import {
-  boardName,
-  boardsOf,
+  batteryAt,
   faultTone,
   type InHand,
-  SMALL_CASE,
+  type StoodThing,
+  type StudioWiring,
+  sameThing,
+  sizeOfThing,
   standSizeOf,
+  type WiredBoard,
+  type WiredThing,
   type WirePlace,
 } from '@raylinea/domain';
 import { type CableSurfaces, wiredPoseOf } from '@raylinea/domain/studio-kernel';
@@ -38,47 +42,87 @@ export function boxesDrawn(
   });
 }
 
-/** An inverter marked in another step: over its case, so what stops there or stands on it is seen. */
-export const boxHere = (box: BoxDrawn | undefined): WiringDrawn['no'] =>
-  box === undefined
-    ? null
-    : { why: 'box_here', at: { ...box.pose.middle, up: box.pose.middle.up + box.size.highM } };
+/** An inverter or a battery marked in another step: over its case, so what stops there or stands on it is seen. */
+export function thingHere(
+  { boxes, things }: Pick<WiringDrawn, 'boxes' | 'things'>,
+  at: StoodThing | { readonly of: 'box'; readonly box: string },
+): WiringDrawn['no'] {
+  const stands =
+    at.of === 'box'
+      ? boxes.find(({ id }) => id === at.box)
+      : things.find(({ thing }) => thing.of === 'battery' && thing.joins === at.joins);
+  if (stands === undefined) return null;
+  const { middle } = stands.pose;
+  const why = at.of === 'box' ? 'box_here' : 'battery_here';
+  return { why, at: { ...middle, up: middle.up + stands.size.highM } };
+}
 
-/** Whether a thing of the grid's side is the one in hand. */
-const isHeld = (hand: InHand | null, thing: InHand): boolean =>
-  hand?.of === 'board' && thing.of === 'board'
-    ? boardName(hand.board) === boardName(thing.board)
-    : hand?.of === thing.of;
+/** A battery the design does not have, and the switch that comes with its first one. */
+function isFresh(stood: StudioWiring | null, wiring: StudioWiring, thing: WiredThing): boolean {
+  if (stood === null || stood === wiring) return false;
+  if (thing.of === 'board') return thing.board.kind === 'backup' && !stood.batteries?.length;
+  if (thing.of !== 'battery') return false;
+  const [now, was] = [batteryAt(wiring, thing.joins), batteryAt(stood, thing.joins)];
+  return was === null || was.model !== now?.model || was.count !== now.count;
+}
 
 /** The boards, the main panel and the meter, where they stand. */
 export function thingsDrawn(
   { wiring, cables }: WiringWorks,
   surfaces: CableSurfaces,
   hand: InHand | null,
+  /** The wiring of the design itself: a battery looked at stands in `wiring` alone. */
+  stood: StudioWiring | null,
 ): readonly ThingDrawn[] {
   if (cables === null) return [];
-  const { boards, main, company } = cables.stands;
+  const { boards, mains, company } = cables.stands;
   const one = (
     what: ThingDrawn['what'],
     key: string,
-    thing: InHand,
+    thing: WiredThing,
     place: WirePlace | null | undefined,
+    holds: ThingDrawn['holds'] = null,
   ): readonly ThingDrawn[] => {
-    const pose = place == null ? null : wiredPoseOf(surfaces, place, SMALL_CASE);
+    const size = sizeOfThing(wiring, thing);
+    const pose = place == null ? null : wiredPoseOf(surfaces, place, size);
     if (pose === null) return [];
     const guess = what === 'meter' && wiring.meter?.setBy !== 'person';
-    return [{ key, what, thing, pose, size: SMALL_CASE, guess, picked: isHeld(hand, thing) }];
+    const picked = hand !== null && hand.of !== 'all' && sameThing(hand, thing);
+    const fresh = isFresh(stood, wiring, thing);
+    return [{ key, what, thing, pose, size, guess, holds, picked, fresh }];
   };
-  const groups = boardsOf(wiring.boxes).map((boxes) => boxes.map(({ id }) => id));
-  const all = wiring.boxes.map(({ id }) => id);
+  const board = (own: Omit<WiredBoard, 'place'>): WiredThing => ({ of: 'board', board: own });
+  // The boards of the list (`wiring-boards-view.ts`), by the same number: the main ones where there are more.
+  const serving = (all: readonly { readonly board: Omit<WiredBoard, 'place'> }[]) =>
+    all.filter(({ board: { boxes } }) => boxes.length > 0).length;
+  const listed = serving(mains) > 1 ? 'main' : serving(boards) > 1 ? 'ac' : null;
+  const of = (
+    each: { readonly board: Omit<WiredBoard, 'place'> },
+    i: number,
+  ): ThingDrawn['holds'] =>
+    each.board.boxes.length === 0 ? null : { nth: i + 1, boxes: each.board.boxes.length };
   return [
-    ...groups.flatMap((boxes, i) =>
-      one('ac', `ac:${i}`, { of: 'board', board: { kind: 'ac', boxes } }, boards[i]),
+    ...(wiring.batteries ?? []).flatMap(({ joins, spec, count, place }) => {
+      const on = joins === 'ac' ? joins : joins.box;
+      const holds = { kwh: spec.usableKwh == null ? null : spec.usableKwh * count };
+      return one('battery', `battery:${on}`, { of: 'battery', joins: on }, place, holds);
+    }),
+    ...cables.combinerStands.flatMap(({ box, nth, place }) =>
+      one('dc', `dc:${box}:${nth}`, board({ kind: 'dc', boxes: [box], nth }), place),
     ),
-    ...one('main', 'main', { of: 'board', board: { kind: 'main', boxes: all } }, main),
-    ...company.flatMap(({ kind, place }) =>
-      one(kind, kind, { of: 'board', board: { kind, boxes: [] } }, place),
+    ...boards.flatMap((each, i) =>
+      one('ac', `ac:${i}`, board(each.board), each.place, listed === 'ac' ? of(each, i) : null),
     ),
+    ...mains.flatMap((each, i) =>
+      one(
+        'main',
+        `main:${i}`,
+        board(each.board),
+        each.place,
+        listed === 'main' ? of(each, i) : null,
+      ),
+    ),
+    ...company.flatMap(({ kind, place }) => one(kind, kind, board({ kind, boxes: [] }), place)),
     ...one('joins', 'joins', { of: 'joins' }, wiring.joins),
     ...one('meter', 'meter', { of: 'meter' }, wiring.meter),
   ];

@@ -1,7 +1,8 @@
 import type { StudioDocument } from './document';
-import { endsOnBox, type StudioWiring, type WiredString } from './wiring';
+import { endsOnBox, type StringOnLine, type StudioWiring, type WiredString } from './wiring';
 import type { StringId } from './wiring-ids';
 import type { StringSpan, WiringRules } from './wiring-lengths';
+import { isSmall, mostOnLine } from './wiring-lines';
 import { type PanelAt, panelKey } from './wiring-runs';
 import { lengthOfWalk, spotsApart, withPanel } from './wiring-site';
 import {
@@ -21,23 +22,37 @@ import {
  * one piece. Where none has room, the panel stands free.
  */
 
-/** Strings that must be of one length: those on one input. */
+/** Strings that must be of one length: those on one input; a line of small inverters stands alone. */
 export interface Pair {
   readonly strings: readonly WiredString[];
   readonly length: number;
-  readonly span: StringSpan | null;
+  readonly span: PairSpan | null;
 }
+export type PairSpan = Pick<StringSpan, 'least' | 'most' | 'never'>;
 
 export function pairOf(work: WiringWork, string: WiredString): Pair {
-  const strings = endsOnBox(string.to) ? stringsAt(work, string.to) : [string];
   const panels = panelsOn(work, string);
+  if (!endsOnBox(string.to)) {
+    const most = lineMost(work, string.to);
+    return { strings: [string], length: panels.length, span: { least: 1, most, never: most } };
+  }
+  const strings = stringsAt(work, string.to);
   const [first] = panels;
-  const fit =
-    first === undefined || !endsOnBox(string.to) ? null : inputFitOf(work, string.to, first);
+  const fit = first === undefined ? null : inputFitOf(work, string.to, first);
   return { strings, length: panels.length, span: fit?.span ?? null };
 }
 
-/** The other inputs whose panels may go on this string, those of its own inverter first. */
+/** The most panels on a line: all, while the datasheet does not say. */
+function lineMost({ wiring }: WiringWork, { line }: StringOnLine): number {
+  const spec = wiring.models.find(({ id }) => id === line)?.spec;
+  const most = spec !== undefined && isSmall(spec) ? mostOnLine(spec) : null;
+  return most ?? Number.POSITIVE_INFINITY;
+}
+
+/**
+ * The other inputs whose panels may go on this string, those of its own inverter first; for a line of
+ * small inverters the other lines of that model.
+ */
 export function pairsBeside(work: WiringWork, me: WiredString): readonly Pair[] {
   const [like] = panelsOn(work, me);
   const all = [...work.strings.values()];
@@ -47,15 +62,21 @@ export function pairsBeside(work: WiringWork, me: WiredString): readonly Pair[] 
   const pairs = new Map<string, Pair>();
   for (const string of round) {
     const [first] = panelsOn(work, string);
-    if (like === undefined || first === undefined || !endsOnBox(string.to)) continue;
-    const key = inputKey(string.to);
-    if (endsOnBox(me.to) && key === inputKey(me.to)) continue;
+    if (like === undefined || first === undefined || !sameSort(string.to, me.to)) continue;
+    const key = keyOf(string);
+    if (key === keyOf(me)) continue;
     if (!pairs.has(key) && work.site.alike(like, first)) pairs.set(key, pairOf(work, string));
   }
   const own = ({ strings: [one] }: Pair) =>
     one !== undefined && endsOnBox(one.to) && endsOnBox(me.to) && one.to.box === me.to.box ? 0 : 1;
   return [...pairs.values()].sort((a, b) => own(a) - own(b));
 }
+
+/** What a string shares its length with: its input, or nothing on a line. */
+const keyOf = ({ id, to }: WiredString): string => (endsOnBox(to) ? inputKey(to) : id);
+
+const sameSort = (a: WiredString['to'], b: WiredString['to']): boolean =>
+  endsOnBox(a) ? endsOnBox(b) : !endsOnBox(b) && a.line === b.line;
 
 /** How far a pair may go: it never leaves what fits for the sake of another string. */
 const least = ({ span }: Pair): number => span?.least ?? 1;
@@ -227,7 +248,7 @@ export function stringStepped(
 ): StudioWiring | null {
   const work = wiringWorkOf(document, wiring, rules);
   const me = work.strings.get(id);
-  if (me === undefined || !endsOnBox(me.to)) return null;
+  if (me === undefined) return null;
   const mine = pairOf(work, me);
   const length = mine.length + by;
   const top = mine.span?.never ?? Number.POSITIVE_INFINITY;

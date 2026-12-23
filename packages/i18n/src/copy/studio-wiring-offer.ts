@@ -1,5 +1,6 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { Translator } from '../runtime';
+import { sentencesOf } from './list-of';
 
 type T = Translator['t'];
 
@@ -84,6 +85,11 @@ const RENEW = {
   all: /*i18n*/ { id: 'Make all new' },
   allWhy: /*i18n*/ { id: 'Undo brings yours back' },
   newWiring: /*i18n*/ { id: 'New wiring' },
+  battery: /*i18n*/ {
+    id: '{count, plural, one {The battery goes too} other {# batteries go too}}',
+  },
+  goOn: /*i18n*/ { id: 'Continue' },
+  back: /*i18n*/ { id: 'Undo brings it all back' },
 } as const;
 
 /** Why a tile of the offer stands there. */
@@ -94,6 +100,9 @@ const WHY = {
   most: OFFER.most,
   picked: OFFER.picked,
 } as const;
+
+const withBattery = (t: T, line: TranslatedText, count: number): TranslatedText =>
+  count === 0 ? line : sentencesOf(t, line, t(RENEW.battery, { count }));
 
 export function studioWiringOfferWords(t: T) {
   return {
@@ -149,9 +158,13 @@ export function studioWiringOfferWords(t: T) {
     renew: {
       title: (count: number) => t(RENEW.title, { count }),
       keep: (count: number) => t(RENEW.keep, { count }),
-      keepWhy: t(RENEW.keepWhy),
+      /** Each says it where a battery goes with its inverter. */
+      keepWhy: (batteries: number) => withBattery(t, t(RENEW.keepWhy), batteries),
       all: t(RENEW.all),
-      allWhy: t(RENEW.allWhy),
+      allWhy: (batteries: number) => withBattery(t, t(RENEW.allWhy), batteries),
+      battery: (count: number) => t(RENEW.battery, { count }),
+      goOn: t(RENEW.goOn),
+      back: t(RENEW.back),
       newWiring: t(RENEW.newWiring),
     },
   };

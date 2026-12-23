@@ -1,7 +1,10 @@
 import {
   type BoxId,
+  batteryAt,
   cableNameOf,
   type StringId,
+  type StudioWiring,
+  type WiredBox,
   type WiringCheck,
   type WiringFault,
   type WiringFoot,
@@ -29,9 +32,49 @@ export function footOfFault({ fault, many }: FaultShown, works: WiringWorks): Wi
     : one;
 }
 
+/** What puts a fault of one inverter right: another place, another share of the roof, or its number. */
+function footOfBoxFault(
+  { kind }: Extract<WiringFault, { readonly box: number }>,
+  { id: box, model }: WiredBox,
+  { read }: WiringWorks,
+): WiringFoot {
+  switch (kind) {
+    case 'gone':
+    case 'blocked':
+    case 'indoors':
+    case 'in_sun':
+    case 'way_out':
+    case 'walk':
+      return { kind: 'move', thing: { of: 'box', box } };
+    // No other share of the roof helps: the list has the ones that fit this site first.
+    case 'one_phase':
+    case 'other_volts':
+      return { kind: 'models', one: null };
+    case 'three_phase':
+      return { kind: 'phases' };
+    case 'guessed':
+      return { kind: 'number', number: { of: 'fact', model, path: SHORT_CIRCUIT } };
+    default:
+      return read.boxes.length > 1 ? { kind: 'boxes' } : { kind: 'box', box };
+  }
+}
+
+function footOfBattery(
+  { joins, fault }: Extract<WiringFault, { readonly kind: 'battery' }>,
+  wiring: StudioWiring,
+): WiringFoot {
+  if (fault !== 'no_fit') return { kind: 'move', thing: { of: 'battery', joins } };
+  // No place helps one that does not go with what stands: its card has the ones that do.
+  const without = wiring.boxes.find(({ id }) => batteryAt(wiring, id) === null);
+  return { kind: 'battery', box: joins === 'ac' ? (without?.id ?? null) : joins, pick: null };
+}
+
 function footOfOne(fault: WiringFault, works: WiringWorks): WiringFoot | null {
-  const { wiring, read } = works;
-  const box = 'box' in fault ? wiring.boxes[fault.box - 1] : undefined;
+  const { wiring } = works;
+  if ('box' in fault) {
+    const box = wiring.boxes[fault.box - 1];
+    return box === undefined ? null : footOfBoxFault(fault, box, works);
+  }
   const string =
     'string' in fault && fault.string !== null ? wiring.strings[fault.string - 1] : undefined;
   switch (fault.kind) {
@@ -39,27 +82,8 @@ function footOfOne(fault: WiringFault, works: WiringWorks): WiringFoot | null {
       return string === undefined ? null : { kind: 'string', string: string.id };
     case 'shaded':
       return string === undefined ? null : { kind: 'shade', string: string.id };
-    case 'gone':
-    case 'blocked':
-    case 'indoors':
-    case 'in_sun':
-    case 'way_out':
-    case 'walk':
-      return box === undefined ? null : { kind: 'move', thing: { of: 'box', box: box.id } };
-    case 'over_panels':
-    case 'full':
-    case 'empty':
-    case 'big':
-    case 'too_big':
     case 'phase_gap':
-      return read.boxes.length > 1 || box === undefined
-        ? { kind: 'boxes' }
-        : { kind: 'box', box: box.id };
-    // No other share of the roof helps: the list has the ones that fit this site first.
-    case 'one_phase':
-    case 'other_volts':
-      return { kind: 'models', one: null };
-    case 'three_phase':
+      return { kind: wiring.boxes.some(({ phase }) => phase !== undefined) ? 'boxes' : 'strings' };
     case 'one_phase_meter':
       return { kind: 'phases' };
     case 'thin_cable':
@@ -73,13 +97,15 @@ function footOfOne(fault: WiringFault, works: WiringWorks): WiringFoot | null {
       return { kind: 'free' };
     case 'cold_guess':
       return { kind: 'number', number: { of: 'cold' } };
-    case 'guessed':
-      return box === undefined
-        ? null
-        : { kind: 'number', number: { of: 'fact', model: box.model, path: SHORT_CIRCUIT } };
     case 'over_load':
       return { kind: 'load' };
+    case 'battery':
+      return footOfBattery(fault, wiring);
+    // Off the grid nothing runs without one: the first inverter gets it.
+    case 'no_battery':
+      return { kind: 'battery', box: wiring.boxes[0]?.id ?? null, pick: null };
     case 'shut_off':
+      return { kind: 'shut_off' };
     case 'transformer':
       return null;
   }
@@ -149,6 +175,9 @@ type OpenActs = Pick<
   | 'openMove'
   | 'openNumber'
   | 'openRemove'
+  | 'openBattery'
+  | 'openBatteries'
+  | 'openBoard'
   | 'openFault'
   | 'openCheck'
   | 'openFaults'
@@ -204,7 +233,9 @@ export function wiringOpenActs(input: {
     openInverters: (near) => {
       const [first] = boxes;
       if (offering) others();
-      else if (boxes.length === 1 && first !== undefined) open({ kind: 'box', box: first.id });
+      // Small inverters alone have no card: the list shows what else could stand here, or their lines.
+      else if (first === undefined) editable ? others() : open({ kind: 'strings' });
+      else if (boxes.length === 1) open({ kind: 'box', box: first.id });
       else open({ kind: 'boxes', ...(near === null ? {} : { near }) });
     },
     openStrings: () => open({ kind: 'strings' }),
@@ -221,6 +252,14 @@ export function wiringOpenActs(input: {
     openMove: (thing) => over({ kind: 'move', thing }),
     openNumber: (number) => over({ kind: 'number', number }),
     openRemove: (box) => over({ kind: 'remove', box }),
+    openBattery: (box) => over({ kind: 'battery', box, pick: null }),
+    openBatteries: () => {
+      if (offering) over({ kind: 'batteries', box: null, pick: null });
+      else if (now?.kind === 'battery' || now?.kind === 'hybrid') {
+        over({ kind: 'batteries', box: now.box, pick: now.pick });
+      }
+    },
+    openBoard: (board) => over({ kind: 'board', board }),
     openFault: (shown) => {
       if (works === null) return;
       const foot = (offering ? footOfOffered : footOfFault)(shown, works);

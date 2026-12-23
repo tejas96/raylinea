@@ -13,7 +13,7 @@ import type { PanelsScreen } from './panels-screen-view';
 import { NO_PANELS_DRAWN, rowsStanding } from './panels-shown';
 import type { SteelHeldAsk, SteelStringsAsk } from './steel-held-ask';
 import { NO_WIRING_DRAWN, type StringDrawn, type WiringDrawn } from './wiring-drawn';
-import { boxHere } from './wiring-things-drawn';
+import { thingHere } from './wiring-things-drawn';
 
 const NO_PANELS: readonly PanelAt[] = [];
 
@@ -47,18 +47,20 @@ export function useWiringLost(
   wiring: WiringDrawn,
   scene: RoofScene,
   { row, cutBox }: Pick<PanelsScreen, 'row' | 'cutBox'>,
-  /** The inverter that a thing or a walkway of the step in hand stands over. */
+  /** The inverter or the battery that a thing or a walkway of the step in hand stands over. */
   inWay: BoxInWay | null,
 ): { readonly panelsDrawn: PanelsDrawn; readonly wiringDrawn: WiringDrawn } {
   const held = ask?.kind === 'strings' ? ask : null;
   const rows = useMemo(() => rowsStanding(held?.before ?? null, scene), [held, scene]);
-  const { boxes } = wiring;
+  const { boxes, things } = wiring;
   // A row that stops before an inverter: the inverter says that it stands there, small as it is from above.
-  const met = row?.stop?.why === 'box' ? row.stop.with : (cutBox ?? inWay?.box ?? null);
+  const met = row?.stop?.why === 'box' ? row.stop.with : cutBox;
+  const over = inWay?.thing ?? null;
   const stands = useMemo(() => {
-    const no = met === null ? null : boxHere(boxes.find(({ id }) => id === met));
+    const at = met === null ? over : ({ of: 'box', box: met } as const);
+    const no = at === null ? null : thingHere({ boxes, things }, at);
     return no === null || wiring.here ? wiring : { ...wiring, no };
-  }, [met, boxes, wiring]);
+  }, [met, over, boxes, things, wiring]);
   const asked = useMemo(() => {
     if (held === null) return null;
     const strings = stringsBefore(held);

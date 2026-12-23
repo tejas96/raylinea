@@ -1,16 +1,16 @@
 import {
-  type BoxId,
   type ObjectKind,
   objectKindOf,
   objectsOf,
   onBoxesOf,
   type StepInHand,
+  type StoodThing,
   type StudioDocument,
 } from '@raylinea/domain';
 
-/** What a person put over an inverter in the step in hand (`T-M05-006`, `E61`): said there, in red. */
+/** What a person put over an inverter or a battery in the step in hand (`T-M05-006`, `E61`): said there, in red. */
 export interface BoxInWay {
-  readonly box: BoxId;
+  readonly thing: StoodThing;
   readonly what: ObjectKind | 'walkway';
 }
 
@@ -20,7 +20,7 @@ export function boxInWayOf(document: StudioDocument | null, step: StepInHand): B
   const made = step === 'objects' ? 'thing' : 'walkway';
   const on = onBoxesOf(document).find(({ what }) => what === made);
   if (on === undefined) return null;
-  if (on.what === 'walkway') return { box: on.box, what: 'walkway' };
+  if (on.what === 'walkway') return { thing: on.thing, what: 'walkway' };
   const thing = objectsOf(document).find(({ id }) => id === on.id);
-  return thing === undefined ? null : { box: on.box, what: objectKindOf(thing.kind) };
+  return thing === undefined ? null : { thing: on.thing, what: objectKindOf(thing.kind) };
 }

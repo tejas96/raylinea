@@ -21,6 +21,9 @@ const MARK = {
   solarMeter: /*i18n*/ { id: 'Solar meter' },
   lock: /*i18n*/ { id: 'Lock switch' },
   controller: /*i18n*/ { id: 'Controller' },
+  battery: /*i18n*/ { id: 'Battery' },
+  backup: /*i18n*/ { id: 'Backup switch' },
+  combiner: /*i18n*/ { id: 'Combiner box' },
   looks: /*i18n*/ { id: '{string}. It needs a look' },
   inside: /*i18n*/ { id: '{inverter} goes inside' },
   inverters: /*i18n*/ { id: '{count, plural, one {# inverter} other {# inverters}}' },
@@ -32,6 +35,7 @@ const MARK = {
 const THING = {
   ...{ meter: MARK.meter, ac: MARK.board, main: MARK.main, joins: MARK.joins },
   ...{ solar_meter: MARK.solarMeter, lock_switch: MARK.lock, controller: MARK.controller },
+  ...{ battery: MARK.battery, backup: MARK.backup, dc: MARK.combiner },
 } as const;
 
 export function studioWiringMarksWords(t: T) {

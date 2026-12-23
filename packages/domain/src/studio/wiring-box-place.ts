@@ -13,7 +13,7 @@ import type { WirePlace } from './wiring';
 import type { NoPlace, PlaceRead, PlaceTip, PlaceWarn } from './wiring-place-read';
 import { plus } from './wiring-places';
 import type { CableWall } from './wiring-shapes';
-import type { StandSize } from './wiring-stand-size';
+import type { PlacedThing, StandSize } from './wiring-stand-size';
 import { BOX_FRONT_M, freeOver, groundBeforeWall, groundOfBox, keptGround } from './wiring-things';
 import {
   FULL_TURN,
@@ -73,6 +73,9 @@ export function placeUnder(
     const spot = plus(wall.from, times(wall.along, alongM));
     const place = { roof: wall.id, at: spot, faceDeg: wallFaceDeg(wall), upM: HANGS_LEAST_M };
     const hung = floorOfHung(surfaces, { on: 'wall', ...place, setBy: 'person' });
+    if (size.onFloor === true) {
+      return { on: 'wall', ...place, upM: size.highM / 2, setBy: 'person' };
+    }
     const up = clamped(upM - (hung?.floorM ?? 0), HANGS_LEAST_M, HANGS_MOST_M);
     return { on: 'wall', ...place, upM: up, setBy: 'person' };
   }
@@ -124,12 +127,6 @@ function standingOn(
     .filter(({ place }) => place.on === 'roof' || place.on === 'ground')
     .map(({ place, size }): Standing => ({ why: 'thing', ring: groundOfBox(place, size) }));
   return [...things, ...boxes];
-}
-
-/** A thing of the wiring that stands somewhere already. */
-export interface PlacedThing {
-  readonly place: WirePlace;
-  readonly size: StandSize;
 }
 
 /** The panels of a roof that are too low for a thing to stand under them, or for a person to work before it. */
@@ -234,9 +231,14 @@ export function placeGone(surfaces: CableSurfaces, place: WirePlace): boolean {
   return wallOfPlace(surfaces, place) === null;
 }
 
+/** Whether a thing stands on a roof under panels: no sun comes there. */
+export const standsUnder = (document: StudioDocument, { place, size }: PlacedThing): boolean =>
+  place.on === 'roof' && underPanels(document, place, size);
+
 /** What a person should know of a good place; `null` with nothing to say. */
-function tipOf(document: StudioDocument, { place, size }: PlacedThing): PlaceTip | null {
-  if (place.on === 'roof') return underPanels(document, place, size) ? 'under_panels' : null;
+function tipOf(document: StudioDocument, thing: PlacedThing): PlaceTip | null {
+  const { place } = thing;
+  if (place.on === 'roof') return standsUnder(document, thing) ? 'under_panels' : null;
   if (place.on === 'ground') return place.room === true ? null : 'water';
   if (place.on === 'inside') return null;
   const roof = document.roofs.find(({ id }) => id === place.roof);

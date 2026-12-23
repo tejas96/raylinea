@@ -1,27 +1,35 @@
 import type { WiringMarketFacts } from '../format/wiring-facts';
 import { type CableSurfaces, dot, times } from './cable-surfaces';
 import { COMPANY_CASES, type CompanyCase, type GridStands } from './cables';
-import type { GroundPoint } from './ground';
+import type { StudioDocument } from './document';
+import { type GroundPoint, meanOf } from './ground';
 import { between } from './roof-shape';
 import {
   endsOnBox,
   type StudioWiring,
   type WiredBoard,
   type WiredBox,
+  type WiredString,
   type WirePlace,
 } from './wiring';
-import { boardsOf } from './wiring-boards';
+import { batteryAt, batterySizeOf } from './wiring-battery';
+import { boardName } from './wiring-boards';
 import { placeGone } from './wiring-box-place';
+import type { BoxId, SourceId } from './wiring-ids';
 import { cablesOfBox, cablesReachM } from './wiring-lanes';
 import { minus, plus } from './wiring-places';
+import { panelsOfRuns } from './wiring-runs';
+import { wiringSiteOf } from './wiring-site';
+import { type AcBoard, acBoardsOf, mainBoardsOf } from './wiring-sources';
 import { BOARD_ROOM_M, SMALL_CASE, standSizeOf } from './wiring-stand-size';
+import { freeStands, type StandsOn } from './wiring-stands-free';
 import { wallOfPlace } from './wiring-wall-spots';
 
 /**
  * Where the boards of the grid's side stand (`T-M05-006`). One AC board alone stands beside the meter.
- * With more, each stands beside the middle one of its boxes, and a main board beside the meter. The
- * power company's own meter and switch stand on the meter's other side. What a person moved stays
- * where they put it.
+ * With more, each stands beside the middle one of its boxes, and a main board beside the meter; on a site
+ * past one transformer each main board stands beside its own inverters. The power company's own meter and
+ * switch stand on the meter's other side. What a person moved stays where they put it.
  */
 
 const RADIANS = Math.PI / 180;
@@ -61,14 +69,23 @@ interface InTheWay {
   readonly wideM: number;
 }
 
-/** Every inverter with the cables that come down beside it: no small case hangs before them. */
-const boxesInTheWay = ({ boxes, models, strings }: StudioWiring): readonly InTheWay[] =>
-  boxes.map(({ id, model, place }) => {
-    const spec = models.find((each) => each.id === model)?.spec;
-    const mine = strings.filter(({ to }) => endsOnBox(to) && to.box === id).length;
-    const { wideM } = spec === undefined ? SMALL_CASE : standSizeOf(spec);
-    return { place, wideM: wideM + 2 * cablesReachM(cablesOfBox(mine)) };
-  });
+const small = (place: WirePlace): InTheWay => ({ place, wideM: SMALL_CASE.wideM });
+
+/** What stands along the walls: each inverter with the cables that come down beside it, and each battery. */
+function inTheWay({ boxes, models, strings, batteries = [] }: StudioWiring): readonly InTheWay[] {
+  const onBox = new Map<BoxId, number>();
+  for (const { to } of strings) if (endsOnBox(to)) onBox.set(to.box, (onBox.get(to.box) ?? 0) + 1);
+  return [
+    ...boxes.map(({ id, model, place }): InTheWay => {
+      const spec = models.find((each) => each.id === model)?.spec;
+      const { wideM } = spec === undefined ? SMALL_CASE : standSizeOf(spec);
+      return { place, wideM: wideM + 2 * cablesReachM(cablesOfBox(onBox.get(id) ?? 0)) };
+    }),
+    ...batteries.map(
+      (battery): InTheWay => ({ place: battery.place, wideM: batterySizeOf(battery).wideM }),
+    ),
+  ];
+}
 
 const clearOf =
   (taken: readonly InTheWay[], gapM: number) =>
@@ -123,24 +140,20 @@ const CASE_GAP_M = 0.1;
 const CASE_STEP_M = 0.42;
 const CASE_TRIES = 12;
 
-/** The cases the power company asks for, each where a person put it or beside where solar joins. */
+/** The cases beside where solar joins, each where a person put it or at the nearest free place. */
 function companyStands(
   wiring: StudioWiring,
   surfaces: CableSurfaces,
-  { boards, main, meter }: Omit<GridStands, 'company'>,
+  { boards, mains, meter }: Omit<GridStands, 'company'>,
+  towards: GroundPoint,
   asked: readonly CompanyCase[],
 ): GridStands['company'] {
-  const [first] = wiring.boxes;
-  if (meter === null || first === undefined) return [];
-  const small = (place: WirePlace): InTheWay => ({ place, wideM: SMALL_CASE.wideM });
-  const taken = [
-    ...boxesInTheWay(wiring),
-    ...[...boards, main, meter].flatMap((place) => (place === null ? [] : [small(place)])),
-  ];
+  if (meter === null) return [];
+  const cases = [...[...boards, ...mains].map(({ place }) => place), meter];
+  const taken = [...inTheWay(wiring), ...cases.flatMap((place) => (place ? [small(place)] : []))];
   return asked.flatMap((kind) => {
     const place =
-      movedTo(wiring, surfaces, kind, undefined) ??
-      freeBeside(surfaces, meter, first.place.at, taken);
+      movedTo(wiring, surfaces, { kind, boxes: [] }) ?? freeBeside(surfaces, meter, towards, taken);
     if (place === null) return [];
     taken.push(small(place));
     return [{ kind, place }];
@@ -148,17 +161,19 @@ function companyStands(
 }
 
 /**
- * The cases the power company of a market asks for, and a controller where solar power may not go out
- * freely: the company lets only some of it out, or a generator stands on the site.
+ * The cases the power company of a market asks for; the switch that cuts the house off the street in a
+ * power cut, where a battery on the AC side has none inside; and a controller where solar power may not go
+ * out freely: the company lets only some of it out, or a generator stands on the site.
  */
-export function companyCasesOf(
+function companyCasesOf(
   { powerCompany }: WiringMarketFacts,
-  { exportKw, diesel }: Pick<StudioWiring, 'exportKw' | 'diesel'>,
+  wiring: Pick<StudioWiring, 'exportKw' | 'diesel' | 'batteries'>,
 ): readonly CompanyCase[] {
   const asked: Readonly<Record<CompanyCase, boolean>> = {
     solar_meter: powerCompany.solarMeter,
     lock_switch: powerCompany.lockSwitch,
-    controller: exportKw !== undefined || diesel === true,
+    backup: batteryAt(wiring, 'ac')?.spec.backupSwitch === 'separate',
+    controller: wiring.exportKw !== undefined || wiring.diesel === true,
   };
   return COMPANY_CASES.filter((kind) => asked[kind]);
 }
@@ -167,36 +182,76 @@ export function companyCasesOf(
 function movedTo(
   { boards }: StudioWiring,
   surfaces: CableSurfaces,
-  kind: WiredBoard['kind'],
-  first: WiredBox | undefined,
+  board: Omit<WiredBoard, 'place'>,
 ): WirePlace | undefined {
-  const own = boards?.find(
-    (board) => board.kind === kind && (kind !== 'ac' || board.boxes[0] === first?.id),
-  );
+  const name = boardName(board);
+  const own = boards?.find((each) => boardName(each) === name);
   return own === undefined || placeGone(surfaces, own.place) ? undefined : own.place;
+}
+
+/**
+ * Where a board of small inverters only stands: at the edge nearest to where its lines start, as the
+ * combiners of a central inverter do.
+ */
+function linesStand(ask: StandsOn, { strings }: StudioWiring, taken: readonly InTheWay[]) {
+  const { spot } = wiringSiteOf(ask.document);
+  const free = freeStands(ask, SMALL_CASE);
+  const byId = new Map<SourceId, WiredString>(strings.map((string) => [string.id, string]));
+  return (from: readonly SourceId[]): WirePlace | null => {
+    const starts = from.flatMap((id) => {
+      const [first] = panelsOfRuns(byId.get(id)?.runs ?? []);
+      return first === undefined ? [] : [spot(first)];
+    });
+    const before = taken.map(({ place, wideM }) => ({ at: place.at, wideM }));
+    return free({ near: meanOf(starts), before });
+  };
 }
 
 /** Every board of the grid's side, and the place where the solar power joins the house while it is there. */
 export function gridStandsOf(
+  document: StudioDocument,
   wiring: StudioWiring,
   surfaces: CableSurfaces,
-  asked: readonly CompanyCase[],
+  facts: WiringMarketFacts,
 ): GridStands {
   const told = wiring.grid === 'none' ? null : (wiring.joins ?? wiring.meter ?? null);
   const meter = told === null || placeGone(surfaces, told) ? null : told;
-  const groups = boardsOf(wiring.boxes);
+  const list = acBoardsOf(wiring, facts.supply);
   const [first] = wiring.boxes;
-  if (first === undefined) return { boards: [], main: null, company: [], meter };
-  const nearMeter =
-    meter === null ? null : besideMeter(surfaces, meter, first.place.at, boxesInTheWay(wiring));
-  const alone = groups.length === 1 && nearMeter !== null;
-  const boards = groups.flatMap((boxes) => {
-    const middle = boxes[Math.floor((boxes.length - 1) / 2)] ?? first;
-    const own = alone ? nearMeter : besideBox(wiring, surfaces, middle);
-    return movedTo(wiring, surfaces, 'ac', boxes[0]) ?? own ?? middle.place;
+  const towards = first?.place.at ?? meter?.at;
+  if (list.length === 0 || towards === undefined) {
+    return { boards: [], mains: [], company: [], meter };
+  }
+  const taken: InTheWay[] = [...inTheWay(wiring)];
+  const nearMeter = meter === null ? null : besideMeter(surfaces, meter, towards, taken);
+  // Every place a person gave a board is taken before the studio stands the others.
+  const moved = list.map(({ board }) => movedTo(wiring, surfaces, board));
+  taken.push(...moved.flatMap((place) => (place === undefined ? [] : [small(place)])));
+  const byLines = linesStand({ document, surfaces }, wiring, taken);
+  const ownOf = ({ board: { boxes }, from }: AcBoard): WirePlace | null => {
+    if (list.length === 1 && nearMeter !== null) return nearMeter;
+    const middle = wiring.boxes.find(({ id }) => id === boxes[Math.floor((boxes.length - 1) / 2)]);
+    if (middle !== undefined) return besideBox(wiring, surfaces, middle) ?? middle.place;
+    return byLines(from);
+  };
+  const places = list.map((each, i) => {
+    if (moved[i] !== undefined) return moved[i];
+    const place = ownOf(each);
+    if (place !== null) taken.push(small(place));
+    return place;
   });
-  const main =
-    groups.length > 1 ? (movedTo(wiring, surfaces, 'main', undefined) ?? nearMeter) : null;
-  const stands = { boards, main, meter };
-  return { ...stands, company: companyStands(wiring, surfaces, stands, asked) };
+  const boards = list.map((each, i) => ({ ...each, place: places[i] ?? null }));
+  const groups = mainBoardsOf(list);
+  const mains = groups.map((board, nth) => {
+    const own = movedTo(wiring, surfaces, board);
+    if (own !== undefined) return { board, place: own };
+    if (groups.length === 1 && nearMeter !== null) return { board, place: nearMeter };
+    const mine = boards.filter(({ main }) => main === nth);
+    const beside = mine[Math.floor((mine.length - 1) / 2)]?.place ?? null;
+    const near = beside && freeBeside(surfaces, beside, towards, taken);
+    return { board, place: near ?? beside };
+  });
+  const stands = { boards, mains, meter };
+  const asked = companyCasesOf(facts, wiring);
+  return { ...stands, company: companyStands(wiring, surfaces, stands, towards, asked) };
 }

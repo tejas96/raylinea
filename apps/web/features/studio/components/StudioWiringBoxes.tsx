@@ -4,10 +4,11 @@ import type { WiringFault } from '@raylinea/domain';
 import { sliderWords } from '@raylinea/i18n';
 import { useTranslate } from '@raylinea/i18n/react';
 import { Button, IconButton, ShellGlyph, Slider } from '@raylinea/ui';
-import { useEffect, useRef, useState } from 'react';
-import { BoxPicture, StringDots } from './StudioWiringBoxTile';
+import { useState } from 'react';
+import { WiringBoards } from './StudioWiringBoards';
+import { BoxPicture } from './StudioWiringBoxTile';
 import { DoneButton, WiringCard, type WiringFacts, WiringFailed } from './StudioWiringCard';
-import { InverterArt, WiringAct, WiringNote, WiringRow } from './StudioWiringParts';
+import { WiringAct, WiringNote } from './StudioWiringParts';
 import { WiringTyped } from './StudioWiringTyped';
 import { inverterName, inverterSize } from './wiring-name';
 
@@ -116,30 +117,23 @@ function Pictures({ view, facts }: { view: BoxesView; facts: WiringFacts }) {
   );
 }
 
-/** How many, from nine up: one number on its slider or typed, and every inverter in a list. */
+/** How many, from nine up: one number on its slider or typed, and in a list the boards, then each
+ * inverter that is on none. */
 function Many({
   view,
   facts,
   slider,
-  near,
 }: {
   view: BoxesView;
   facts: WiringFacts;
-  /** The inverter that was touched: the list opens on it. */
-  near: string | null;
   slider: NonNullable<BoxesView['slider']>;
 }) {
   const t = useTranslate();
-  const { studio, words, say } = facts;
+  const { studio, words } = facts;
   const { moves, editable } = studio.wiring;
   const said = words.wiring;
   const [held, setHeld] = useState<number | null>(null);
   const { count } = view;
-  const list = useRef<HTMLUListElement>(null);
-  const at = view.boxes.findIndex(({ box }) => box === near);
-  useEffect(() => {
-    if (at > 0) list.current?.children[at]?.scrollIntoView({ block: 'center' });
-  }, [at]);
   return (
     <>
       {editable ? (
@@ -168,24 +162,7 @@ function Many({
           />
         </WiringTyped>
       ) : null}
-      <ul ref={list} className="hg-wiring-list">
-        {view.boxes.map((tile) => (
-          <WiringRow
-            key={tile.box}
-            lead={<InverterArt />}
-            title={said.box.name(tile.nth)}
-            line={said.box.row(tile.kw === null ? null : say.kw(tile.kw), tile.panels)}
-            tone={tile.fault?.tone ?? null}
-            end={
-              <>
-                <StringDots strings={tile.strings} />
-                <ShellGlyph name="chevron-right" size="sm" tone="current" />
-              </>
-            }
-            onPress={() => moves.openBox(tile.box)}
-          />
-        ))}
-      </ul>
+      {view.boards === null ? null : <WiringBoards boards={view.boards} facts={facts} />}
     </>
   );
 }
@@ -206,15 +183,7 @@ function KeepSize({ note, facts }: { note: BoxesView['note']; facts: WiringFacts
  * All inverters in one card (`E46`, `E47`, `E50`): − and + give one less or one more and share the roof again
  * at once, and each press is one Undo. The app picks the size that fits the number, and says so.
  */
-export function StudioWiringBoxes({
-  facts,
-  view,
-  near,
-}: {
-  facts: WiringFacts;
-  view: BoxesView;
-  near: string | null;
-}) {
+export function StudioWiringBoxes({ facts, view }: { facts: WiringFacts; view: BoxesView }) {
   const { studio, words, say } = facts;
   const { moves, editable } = studio.wiring;
   const said = words.wiring.box;
@@ -261,11 +230,7 @@ export function StudioWiringBoxes({
         <Note {...{ note, view, facts }} />
       )}
       {most === null ? null : <WiringNote tone="info" title={most} line={null} />}
-      {slider === null ? (
-        <Pictures {...{ view, facts }} />
-      ) : (
-        <Many {...{ view, facts, slider, near }} />
-      )}
+      {slider === null ? <Pictures {...{ view, facts }} /> : <Many {...{ view, facts, slider }} />}
     </WiringCard>
   );
 }
@@ -328,6 +293,14 @@ export function StudioWiringRemove({ facts, view }: { facts: WiringFacts; view: 
     >
       <WhereTo {...{ view, facts }} />
       {view.bent ? <WiringNote tone="info" glyph="cable" title={said.bent} line={null} /> : null}
+      {view.battery ? (
+        <WiringNote
+          tone="info"
+          glyph="battery"
+          title={facts.words.wiring.offer.renew.battery(1)}
+          line={null}
+        />
+      ) : null}
     </WiringCard>
   );
 }

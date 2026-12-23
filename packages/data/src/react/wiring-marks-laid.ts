@@ -67,6 +67,7 @@ type WidthOf = (text: string) => number;
 /** A mark that lies on its own point and never steps aside. */
 const isRound = (said: WiringMarkSaid): boolean =>
   said.of === 'panel' ||
+  said.of === 'part' ||
   said.of === 'dot' ||
   (said.of === 'box' && said.number && said.boxes.length === 1);
 /** One that a person must find: it is laid over what it meets. */

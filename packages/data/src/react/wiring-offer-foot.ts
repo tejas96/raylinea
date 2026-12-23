@@ -9,11 +9,13 @@ export function offerFootOf(
   supply: SupplySaving,
   from: Parameters<typeof offerViewOf>[0] & {
     readonly state: Pick<WiringStepState, 'phaseLater'>;
+    readonly offGrid: boolean;
     readonly onePhaseMostKw: number | null;
   },
 ): WiringFootShown | null {
   if (!offering) return null;
-  const asksMeter = from.phases === null && !from.state.phaseLater && !from.over;
+  const { phases, state, over, offGrid } = from;
+  const asksMeter = phases === null && !state.phaseLater && !over && !offGrid;
   const { pending, failure } = supply;
   if (asksMeter) return { kind: 'meter', now: null, inOffer: true, pending, failure };
   const offer = offerViewOf(from);

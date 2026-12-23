@@ -28,8 +28,8 @@ import { usePanelSuns } from './use-panel-suns';
 import { useSiteWeather } from './use-site-weather';
 import { seaKmOf } from './use-steel-rows';
 import { supplyPhaseOf } from './use-supply-save';
+import { useWiringInverters } from './use-wiring-catalog';
 import { useWiringFewer } from './use-wiring-fewer';
-import { useWiringInverters } from './use-wiring-inverters';
 import { airTyped, type WiringAirRead, wiringAirRead } from './wiring-air-read';
 
 const NO_ROWS: readonly PanelRow[] = [];
@@ -48,6 +48,8 @@ export interface WiringFacts {
   readonly models: readonly InverterOffered[] | null;
   /** The list of inverters could not be read; a call asks for it again. */
   readonly modelsAgain: (() => void) | null;
+  /** The offer is for a house that no line comes to. */
+  readonly offGrid: boolean;
   /** What a new offer is made on; `null` while its air is not known. */
   readonly offerOn: WiringOn | null;
   /** What the cables, the walls and the places are worked out on: none of them reads the shade. */
@@ -159,6 +161,8 @@ export function useWiringFacts(input: {
     [own, offering, read, state.air],
   );
   const { meter } = state;
+  const alone = wiring?.grid === 'none';
+  const offGrid = state.offGrid ?? alone;
   const known = air.kind === 'known' ? air.air : null;
   const offerOn = useMemo(
     (): WiringOn | null =>
@@ -172,15 +176,19 @@ export function useWiringFacts(input: {
             phases,
             dark,
             rules,
+            offGrid,
           },
-    [known, offering, rows, kinds, wiring, meter, phases, dark, rules],
+    [known, offering, rows, kinds, wiring, meter, phases, dark, rules, offGrid],
   );
   const on = useMemo(
     (): WiringOn | null =>
       known === null || !here
         ? null
-        : { rows, kinds, wiring: null, air: known, phases, dark: NO_DARK, rules },
-    [known, here, rows, kinds, phases, rules],
+        : {
+            ...{ rows, kinds, wiring: null, air: known, phases, dark: NO_DARK, rules },
+            offGrid: offering ? offGrid : alone,
+          },
+    [known, here, rows, kinds, phases, rules, offering, offGrid, alone],
   );
   const shareOn = useMemo(() => (on === null ? null : { ...on, dark }), [on, dark]);
   const surfaces = useMemo(
@@ -196,6 +204,7 @@ export function useWiringFacts(input: {
       weatherAgain: site.failed,
       supply,
       models,
+      offGrid,
       offerOn,
       on,
       shareOn,

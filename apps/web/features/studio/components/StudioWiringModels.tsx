@@ -11,9 +11,10 @@ import { inverterName } from './wiring-name';
 function lineOf(row: ModelRow, { facts, all, others: rest }: ListFacts): TranslatedText {
   const words = facts.words.wiring.models;
   if (!row.fits) return words.why(row.why);
-  const { count, panels, others, left, load } = row;
+  const { count, panels, others, left, load, lines } = row;
   if (load === 'over') return words.over;
   if (left > 0) return words.most(all - left, all);
+  if (lines !== null) return facts.words.wiring.small.lines(lines.count, lines.longest);
   if (rest > 0) {
     const own = words.onIt(panels[1]);
     return others === null ? own : words.both(own, words.others(others, rest));

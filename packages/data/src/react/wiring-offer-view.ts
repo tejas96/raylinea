@@ -1,28 +1,25 @@
-import type { ModelLine, OfferPick, WiringFault } from '@raylinea/domain';
-import type { OfferedWiring } from '@raylinea/domain/studio-kernel';
+import {
+  isSmall,
+  lineShape,
+  type ModelLine,
+  type OfferPick,
+  type WiringFault,
+} from '@raylinea/domain';
+import type { OfferedWiring, WiringOffered } from '@raylinea/domain/studio-kernel';
 import type { InverterOffered } from './inverter-kind-of';
 import type { WiringOfferRead } from './use-wiring-offer';
 import type { WiringWorks } from './use-wiring-works';
 import type { WiringAirRead } from './wiring-air-read';
+import type { AloneView } from './wiring-battery-shown';
 import { faultShown } from './wiring-fault-shown';
-import type { ModelRow, OfferTile, OfferView, OfferWhy } from './wiring-offer-shown';
+import { inverterNamed } from './wiring-inverter-name';
+import type { ModelRow, OfferFigures, OfferTile, OfferView, OfferWhy } from './wiring-offer-shown';
 import { footOfOffered } from './wiring-open-acts';
-import type { InverterNamed } from './wiring-parts-shown';
-
-/** An inverter's name and its kW; a catalog's one and a design's one read alike. */
-export const inverterNamed = ({
-  brand,
-  model,
-  spec,
-}: Pick<InverterOffered, 'brand' | 'model' | 'spec'>): InverterNamed => ({
-  ...{ brand, model },
-  kw: ('acKw' in spec ? spec.acKw : null) ?? null,
-});
 
 /** The models a list has first: what stands of each, or `null` for one that is only offered. */
 export type ModelsInUse = ReadonlyMap<
   string,
-  Pick<Extract<ModelRow, { fits: true }>, 'count' | 'panels' | 'others'> | null
+  Pick<Extract<ModelRow, { fits: true }>, 'count' | 'panels' | 'others' | 'lines'> | null
 >;
 const NONE_IN_USE: ModelsInUse = new Map();
 
@@ -62,8 +59,14 @@ function modelRowOf(
     ...{ key: line.key, stock: model.stock, inUse, picked: false, twin: false },
   };
   if ('why' in line) return { ...named, fits: false, why: line.why };
+  if ('units' in line) {
+    const { units, longest, left } = line;
+    const lines = { count: line.lines, longest };
+    const all = { count: units, panels: [1, 1] as const, others: null, load: 'right' as const };
+    return { ...named, fits: true, ...all, left, lines };
+  }
   const { count, panels, others, left, load } = line;
-  return { ...named, fits: true, count, panels, others, left, load };
+  return { ...named, fits: true, count, panels, others, left, load, lines: null };
 }
 
 const samePick = (a: OfferPick, b: OfferPick): boolean =>
@@ -82,9 +85,14 @@ function tilesOf(
       ? []
       : [{ ...inverterNamed(model), pick: at, count, why, picked: samePick(at, pick) }];
   };
-  const { best = null, spare = null } = offered ?? {};
+  const { best = null, spare = null, none = null } = offered ?? {};
+  const small = none?.small ?? null;
   const first =
-    best === null ? [] : tile(best.key, best.count, 'best', best.inBand ? 'best' : 'nearest');
+    best !== null
+      ? tile(best.key, best.count, 'best', best.inBand ? 'best' : 'nearest')
+      : small !== null
+        ? tile(small.key, small.units, 'best', 'best')
+        : [];
   const second = spare === null ? [] : tile(spare.key, spare.count, 'spare', spareWhy(spare));
   if (typeof pick === 'string') return [...first, ...second];
   // One picked from the list takes the second tile's place, so the best stays beside it.
@@ -116,20 +124,48 @@ const SAID_BEFORE: ReadonlySet<WiringFault['kind']> = new Set([
   ...(['transformer', 'shut_off', 'full'] as const),
 ]);
 
-const figuresOf = ({ read }: WiringWorks, phases: 1 | 3 | null): OfferView['figures'] => ({
-  ...{ panelKw: read.panelKw, strings: read.strings.length, acKw: read.acKw, phases },
-});
+/** The four numbers of the wiring looked at. */
+function figuresOf(works: WiringWorks | null, phases: 1 | 3 | null): OfferFigures | null {
+  if (works === null) return null;
+  const { strings, panelKw, acKw } = works.read;
+  const lines = strings.filter(({ line }) => line !== null).length;
+  return { panelKw, strings: strings.length - lines, lines, acKw, phases };
+}
 
-/** Why there is nothing to say yes to; `null` where there is, or will be. */
+/** The one thing to know before the yes, and whether a press on it leads anywhere. */
+function noteBefore(works: WiringWorks | null): Pick<OfferView, 'note' | 'noteOpens'> {
+  const said = works?.faults.find(({ kind }) => SAID_BEFORE.has(kind));
+  if (works === null || said === undefined) return { note: null, noteOpens: false };
+  const note = faultShown(said);
+  return { note, noteOpens: footOfOffered(note, works) !== null };
+}
+
+/** Why there is nothing of strings to say yes to; `null` where there is, or will be. Small ones may still do. */
 function noneOf(
-  { offered, pick, refused }: WiringOfferRead,
+  { offered, laid, pick, refused }: WiringOfferRead,
   models: readonly InverterOffered[],
-): OfferView['none'] {
-  if (refused !== null) return { why: refused, least: 0, oneWay: false, near: [] };
-  const none = offered?.none ?? null;
+): Pick<OfferView, 'state' | 'none'> | null {
+  if (refused !== null) {
+    return { state: 'none', none: { why: refused, least: 0, oneWay: false, near: [], each: 1 } };
+  }
+  if (!offered?.none) return null;
+  const { small, near, ...none } = offered.none;
   // Of the nearest a person may take one all the same; a meter that must change is asked for first.
-  if (none === null || (typeof pick === 'object' && none.why !== 'one_phase')) return null;
-  return { ...none, near: modelRowsOf(none.near, models, NONE_IN_USE) };
+  const own = typeof pick === 'object' && (small === null || laid !== null);
+  if (own && none.why !== 'one_phase') return null;
+  return {
+    state: small === null ? 'none' : 'few',
+    none: { ...none, near: modelRowsOf(near, models, NONE_IN_USE), each: eachOf(small, models) },
+  };
+}
+
+/** So many panels hang on one small inverter of an offer. */
+function eachOf(
+  small: NonNullable<WiringOffered['none']>['small'],
+  models: readonly InverterOffered[],
+): number {
+  const spec = models.find(({ key }) => key === small?.key)?.spec;
+  return spec !== undefined && isSmall(spec) ? (lineShape(spec)?.unit ?? 1) : 1;
 }
 
 export function offerViewOf(input: {
@@ -143,21 +179,23 @@ export function offerViewOf(input: {
   readonly offer: WiringOfferRead;
   readonly works: WiringWorks | null;
   readonly phases: 1 | 3 | null;
+  /** The battery of a house no line comes to; `null` for any other. */
+  readonly alone: AloneView | null;
 }): OfferView {
-  const { panels, off, over, bare, air, models, offer, works, phases } = input;
+  const { panels, off, over, bare, air, models, offer, works, phases, alone } = input;
   const shown = models ?? [];
   const tiles = tilesOf(offer, shown);
   const base = { panels, off, over, bare, tiles, all: models?.length ?? null };
   const wiring = offer.laid === null ? null : works;
-  const figures = wiring && figuresOf(wiring, phases);
-  const said = wiring?.faults.find(({ kind }) => SAID_BEFORE.has(kind)) ?? null;
-  const note = said === null ? null : faultShown(said);
-  const noteOpens = wiring !== null && note !== null && footOfOffered(note, wiring) !== null;
-  const working = offer.coming || air.kind === 'coming' || models === null;
-  const nothing = { ...base, working, figures, note, noteOpens, none: null };
+  const { note, noteOpens } = noteBefore(wiring);
+  const figures = figuresOf(wiring, phases);
+  const coming = offer.coming || air.kind === 'coming' || models === null;
+  // Its battery is still brought to its place.
+  const working = coming || (offer.laid !== null && alone?.room === 'coming' && !alone.failed);
+  const nothing = { ...base, working, figures, note, noteOpens, alone, none: null };
   if (offer.failed || input.modelsFailed) return { ...nothing, state: 'failed', working: false };
   if (air.kind === 'unknown') return { ...nothing, state: 'no_air', working: false };
   const none = noneOf(offer, shown);
-  if (none !== null) return { ...nothing, state: 'none', none };
+  if (none !== null) return { ...nothing, ...none };
   return { ...nothing, state: offer.laid === null ? 'coming' : 'offered' };
 }

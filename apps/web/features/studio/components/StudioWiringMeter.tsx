@@ -1,6 +1,6 @@
 'use client';
 import type { LoadView, PhasesView, SiteSaveFailure } from '@raylinea/data/react';
-import { useFormat } from '@raylinea/ui';
+import { Button, useFormat } from '@raylinea/ui';
 import { type WiringChoice, WiringChoices, type WiringFacts } from './StudioWiringCard';
 import { WiringNote } from './StudioWiringParts';
 
@@ -53,14 +53,20 @@ export function StudioWiringMeter({
   failure: SiteSaveFailure | null;
 }) {
   const { moves } = facts.studio.wiring;
-  const { meter } = facts.words.wiring;
+  const { meter, battery } = facts.words.wiring;
   const choices: readonly WiringChoice<'one' | 'three'>[] = [
     { key: 'one', title: meter.one, line: meter.oneWires, art: <WiresArt live={1} /> },
     { key: 'three', title: meter.three, line: meter.threeWires, art: <WiresArt live={3} /> },
   ];
+  // Only an offer asks it so: a wiring that stands on a line keeps it until another one is offered.
+  const tools = inOffer ? (
+    <Button variant="ghost" size="md" disabled={pending} onClick={() => moves.offGrid(true)}>
+      {battery.alone.noMeter}
+    </Button>
+  ) : null;
   return (
     <WiringChoices
-      {...{ facts, choices, pending }}
+      {...{ facts, choices, pending, tools }}
       atOnce
       now={now === null ? null : now === 1 ? 'one' : 'three'}
       part="meter"

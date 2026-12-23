@@ -16,7 +16,7 @@ import {
   type WiringRules,
 } from '@raylinea/domain';
 import type { WiringWorks } from './use-wiring-works';
-import { inverterNamed } from './wiring-offer-view';
+import { inverterNamed } from './wiring-inverter-name';
 import type { NumberView } from './wiring-parts-shown';
 
 /** The ends of each slider; what is typed may go past them, up to what a design holds. */

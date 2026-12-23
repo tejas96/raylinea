@@ -1,5 +1,6 @@
 import type { BoxId } from '@raylinea/domain';
-import type { InverterNamed, StringChip } from './wiring-parts-shown';
+import type { InverterNamed } from './wiring-inverter-name';
+import type { PartsOffered, StringChip } from './wiring-parts-shown';
 
 /** The questions of the Wiring step as a card shows them (`T-M05-006`): each says all it changes before its yes. */
 
@@ -12,11 +13,23 @@ export interface RemoveView {
   readonly others: number;
   /** A cable that a person bent goes with it. */
   readonly bent: boolean;
+  /** So does the battery on it. */
+  readonly battery: boolean;
   /** One bigger inverter that takes all, where the others cannot. */
   readonly bigger: (InverterNamed & { readonly key: string }) | null;
   readonly working: boolean;
   /** Whether the others can take them could not be worked out. */
   readonly failed: boolean;
+}
+
+/** A new share of the roof takes what a person made themself: they say first what stays. */
+export interface RenewView {
+  /** The strings they made or changed. */
+  readonly strings: readonly StringChip[];
+  /** They may stay; an offer with fewer panels keeps none. */
+  readonly stay: boolean;
+  /** How many batteries go with their inverters: where those strings stay, and where all is made new. */
+  readonly batteries: { readonly keep: number; readonly all: number };
 }
 
 /** A string that some of its panels pull down, for shade falls on them. */
@@ -31,8 +44,22 @@ export interface ShadeView {
   /** So many inverters give it an input of its own; `null`: it has one or could have one, none would,
    * or nobody knows yet. */
   readonly more: { readonly count: number; readonly kw: number | null } | null;
+  /** A small part under each panel in shade; `null`: none of the catalog fits there. */
+  readonly parts: PartsOffered | null;
   readonly working: boolean;
-  /** Whether one inverter more gives it that could not be worked out. */
+  /** The catalog, or whether one inverter more gives it an input, could not be read. */
+  readonly failed: boolean;
+}
+
+/** Each panel must shut off on the roof here, and none does (`shutOff`, the market's own). */
+export interface ShutOffView {
+  readonly parts: PartsOffered | null;
+  /** So many parts of another model stand there now, and go for these. */
+  readonly swaps: number;
+  /** A small inverter that takes every panel, by its key: each shuts its own panel off. */
+  readonly small: string | null;
+  readonly working: boolean;
+  /** The catalog, or what of it fits here, could not be read. */
   readonly failed: boolean;
 }
 
@@ -48,6 +75,8 @@ export interface FreeView {
   readonly count: number;
   readonly one: 'more' | null;
   readonly bigger: (InverterNamed & { readonly key: string; readonly count: number }) | null;
+  /** A small inverter that works with every one of them, by its key. */
+  readonly small: string | null;
   readonly working: boolean;
   /** What its first way costs could not be worked out: the cable of *Join it*, else one inverter more. */
   readonly failed: boolean;

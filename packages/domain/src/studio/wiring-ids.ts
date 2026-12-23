@@ -18,6 +18,9 @@ declare const WIRED_MODEL: unique symbol;
 /** An inverter model the design names, `m1` to `m8`. */
 export type ModelId = string & { readonly [WIRED_MODEL]: true };
 
+/** What gives power to the grid's side: an inverter, a line of small ones, or the battery there. */
+export type SourceId = BoxId | StringId | 'ac';
+
 /** The most ids of one kind a design ever gives out. */
 export const WIRING_IDS_MAX = 9_999_999;
 const STRING_ID = /^s[1-9]\d{0,6}$/;

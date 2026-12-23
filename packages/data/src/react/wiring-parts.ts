@@ -1,27 +1,37 @@
 import {
   type BoxId,
+  endsOnBox,
+  isSmall,
   type MeasurementSystem,
   type ModelLine,
+  optimisedPanels,
   type StudioWiring,
+  samePart,
   type WiringFoot,
   wiringChecksOf,
 } from '@raylinea/domain';
 import type { WiringCounted } from '@raylinea/domain/studio-kernel';
 import type { SupplySaving } from './use-supply-save';
+import type { WiringBatteryRead } from './use-wiring-battery';
 import type { WiringFacts } from './use-wiring-facts';
 import type { JoinedRead } from './use-wiring-joined';
 import type { useWiringMove } from './use-wiring-move';
+import type { WiringPartRead } from './use-wiring-optimisers';
 import type { WiringShare } from './use-wiring-share';
 import type { WiringWorks } from './use-wiring-works';
 import {
   biggerOf,
   freeViewOf,
   loadViewOf,
+  partsOffered,
   phasesViewOf,
   removeViewOf,
   shadeViewOf,
+  smallOf,
 } from './wiring-ask-views';
-import { chipsOf, handStrings } from './wiring-bar-view';
+import { chipsOf, handTaken } from './wiring-bar-view';
+import { batteriesViewOf, batteryCardOf, hybridViewOf } from './wiring-battery-view';
+import { boardNear, boardViewOf } from './wiring-boards-view';
 import { boxCardOf, boxesViewOf, placeViewOf } from './wiring-box-view';
 import { cableCardOf } from './wiring-cable-view';
 import { faultsShown } from './wiring-fault-shown';
@@ -31,6 +41,7 @@ import { numberViewOf } from './wiring-number-view';
 import { type ModelsInUse, modelRowsOf } from './wiring-offer-view';
 import { footOfCheck, footOfFault, footOfOffered } from './wiring-open-acts';
 import type { CheckRow, WiringFootShown } from './wiring-screen-view';
+import { batteriesTaken } from './wiring-share-ask';
 import { stringCardOf, stringRowsOf } from './wiring-string-view';
 
 /** Where the sliders of the air start when no station says it: a person then moves them. */
@@ -63,6 +74,8 @@ export interface PartsFrom {
   readonly before: StudioWiring | null;
   /** A finger holds something of the wiring: what stands on the screen is not saved yet. */
   readonly dragged: boolean;
+  readonly battery: WiringBatteryRead;
+  readonly part: WiringPartRead;
   /** What the part on top was opened from; `null`: from the house or the bar. */
   readonly under: WiringFoot['kind'] | null;
 }
@@ -93,12 +106,14 @@ const PARTS: PartOf = {
     const string = stringCardOf(works, foot, facts.rules, before, under);
     return string === null ? null : { kind: 'string', string };
   },
-  shade: (foot, { works, facts, shared }) => {
-    const shade = shadeViewOf(works, foot.string, facts.shades, shared, facts.rules);
+  shade: (foot, from) => {
+    const { works, facts, shared, part } = from;
+    const shade = shadeViewOf(works, foot.string, facts, shared, part);
     return shade === null ? null : { kind: 'shade', shade };
   },
   strings: (_foot, { works }) => ({
     ...{ kind: 'strings', strings: stringRowsOf(works), free: works.read.free.length },
+    small: works.wiring.boxes.length === 0,
   }),
   box: (foot, { works, facts }) => {
     const box = boxCardOf(works, foot.box, facts);
@@ -108,7 +123,9 @@ const PARTS: PartOf = {
     const { last, working, aim } = share;
     const counted = { now: shared.counted, last, working, aim };
     const boxes = boxesViewOf(works, facts.rules, counted, facts.models ?? []);
-    return { kind: 'boxes', boxes, near };
+    // Of a big site a person who touched some inverters looks for those, not for the list of boards.
+    const board = near && boxes.boards && boardNear(works, near, facts.rules);
+    return board === null ? { kind: 'boxes', boxes, near } : { kind: 'board', board };
   },
   remove: (foot, from) => {
     const remove = removeViewOf(from.works, foot.box, from.shared, biggest(from));
@@ -130,7 +147,13 @@ const PARTS: PartOf = {
       ? null
       : {
           kind: 'free',
-          free: freeViewOf(from.works, from.joined, from.shared, biggest(from)),
+          free: freeViewOf(
+            from.works,
+            from.joined,
+            from.shared,
+            biggest(from),
+            smallOf(from.choices),
+          ),
         },
   faults: (_foot, from) =>
     from.works.faults.length === 0 ? null : { kind: 'faults', ...faultRowsOf(from) },
@@ -160,10 +183,37 @@ const PARTS: PartOf = {
     const load = loadViewOf(works, facts);
     return load === null ? null : { kind: 'load', load, ...supply };
   },
+  battery: (foot, { works, facts, battery }) => {
+    const card = batteryCardOf(works, battery, foot, facts.supply.phases ?? 3);
+    return card === null ? null : { kind: 'battery', battery: card };
+  },
+  batteries: ({ pick }, { battery }) => ({
+    ...{ kind: 'batteries', batteries: batteriesViewOf(battery, pick) },
+  }),
+  hybrid: (foot, { works, facts, battery }) => {
+    const hybrid = hybridViewOf(works, battery, foot.box, facts.models ?? []);
+    return hybrid === null ? null : { kind: 'hybrid', hybrid };
+  },
+  board: (foot, { works, facts }) => {
+    const board = boardViewOf(works, foot.board, facts.rules);
+    return board === null ? null : { kind: 'board', board };
+  },
+  shut_off: (_foot, { works, part, choices, choicesFailed }) => {
+    const failed = part.failed || choicesFailed;
+    const working = !failed && (part.working || choices === null);
+    const shutOff = {
+      ...{ parts: partsOffered(part), small: smallOf(choices), working, failed },
+      swaps: swappedBy(works.wiring, part),
+    };
+    return { kind: 'shut_off', shutOff };
+  },
   renew: ({ then }, { works }) => {
-    const hand = new Set(handStrings(works.wiring));
+    const hand = new Set(handTaken(works.wiring, then));
     const nths = works.read.strings.flatMap((each) => (hand.has(each.string.id) ? [each.nth] : []));
-    return { kind: 'renew', strings: chipsOf(works.read, nths), stay: then.to !== 'fewer' };
+    const stay = then.to !== 'fewer' && then.to !== 'small' && works.wiring.boxes.length > 0;
+    const goes = (keep: boolean) => batteriesTaken(works.wiring, then, keep);
+    const batteries = { keep: goes(true), all: goes(false) };
+    return { kind: 'renew', strings: chipsOf(works.read, nths), stay, batteries };
   },
 };
 
@@ -171,6 +221,26 @@ const spanOf = (panels: readonly number[]): readonly [number, number] => [
   Math.min(...panels),
   Math.max(...panels),
 ];
+
+/** How many parts of another model stand under panels, which the part found takes the place of. */
+const swappedBy = (wiring: StudioWiring, { found }: WiringPartRead): number =>
+  found === null || wiring.optimisers === undefined || samePart(wiring.optimisers, found.part)
+    ? 0
+    : optimisedPanels(wiring).size;
+
+/** The small inverters that stand, by their model: how many of each. */
+const smallInUse = ({ wiring, read }: WiringWorks, stands: boolean): readonly ModelInUse[] =>
+  wiring.models.flatMap(({ id, item, spec }): readonly ModelInUse[] => {
+    if (item === null || !isSmall(spec)) return [];
+    const its = read.strings.filter(({ string: { to } }) => !endsOnBox(to) && to.line === id);
+    const count = its.reduce((sum, { line }) => sum + (line?.units ?? 0), 0);
+    const lines = {
+      count: its.length,
+      longest: Math.max(0, ...its.map(({ panels }) => panels.length)),
+    };
+    return [[item, stands ? { count, lines, panels: [1, 1], others: null } : null]];
+  });
+type ModelInUse = [string, ModelsInUse extends ReadonlyMap<string, infer Stands> ? Stands : never];
 
 /** The models the list has first: of one inverter its own, else those of all. */
 function modelsInUse(works: WiringWorks | null, one: number | null, stands: boolean): ModelsInUse {
@@ -180,12 +250,12 @@ function modelsInUse(works: WiringWorks | null, one: number | null, stands: bool
   const others = rest.length === 0 ? null : spanOf(rest);
   const items = new Set(mine.flatMap(({ model }) => model.item ?? []));
   // Of two sizes each row says what its own inverters carry.
-  return new Map(
-    [...items].map((item) => {
-      const its = mine.flatMap(({ model, panels }) => (model.item === item ? [panels] : []));
-      return [item, stands ? { count: its.length, panels: spanOf(its), others } : null];
-    }),
-  );
+  const used = [...items].map((item): ModelInUse => {
+    const its = mine.flatMap(({ model, panels }) => (model.item === item ? [panels] : []));
+    const mineOf = { count: its.length, lines: null, panels: spanOf(its), others };
+    return [item, stands ? mineOf : null];
+  });
+  return new Map([...used, ...(works === null || one !== null ? [] : smallInUse(works, stands))]);
 }
 
 /** The list of models: for one of several inverters, or for all of them. */

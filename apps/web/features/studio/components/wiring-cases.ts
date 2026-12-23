@@ -12,8 +12,8 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 /**
- * The shape of an inverter, of a board, of the main panel and of the meter (`T-M05-006`, boards `A2`,
- * `E32`): one mesh each, its colours in its corners. Each is made at its true size with its face to +z.
+ * The shape of an inverter, a battery, a board, the main panel and the meter (`T-M05-006`, boards `A2`,
+ * `E11`, `E32`): one mesh each, its colours in its corners. Each is made at its true size with its face to +z.
  */
 
 type Case = 'inverter' | 'inside' | ThingDrawn['what'];
@@ -65,6 +65,14 @@ const METER = {
   body: { as: 'round', token: 'scene-meter-case', w: 1, h: 1, d: 1 },
   window: WINDOW,
   screen: { as: 'box', token: 'scene-meter-screen', y: 0.18, z: 0.54, w: 0.6, h: 0.17, d: 0.04 },
+} as const satisfies Record<string, Piece>;
+
+/** A battery on the floor or on its wall: a white case in two parts, with a green light on each. */
+const BATTERY = {
+  body: { as: 'round', token: 'scene-box-case', w: 1, h: 1, d: 1 },
+  seam: { as: 'box', token: 'scene-board-window', z: 0.49, w: 0.98, h: 0.008, d: 0.04 },
+  upper: { as: 'box', token: 'scene-clear', y: 0.36, z: 0.5, w: 0.46, h: 0.012, d: 0.03 },
+  lower: { as: 'box', token: 'scene-clear', y: -0.12, z: 0.5, w: 0.46, h: 0.012, d: 0.03 },
 } as const satisfies Record<string, Piece>;
 
 /** The switch the power company can lock: its handle in the place of a window. */
@@ -126,6 +134,7 @@ export function caseShapeOf(kind: Case, size: Size, palette: ThemePalette): Buff
   if (kind === 'meter' || kind === 'solar_meter') {
     return joined(piecesOf(Object.values(METER), size, palette));
   }
+  if (kind === 'battery') return joined(piecesOf(Object.values(BATTERY), size, palette));
   if (kind === 'lock_switch') return joined(piecesOf(Object.values(SWITCH), size, palette));
   if (kind !== 'inverter') return joined(piecesOf(Object.values(BOARD), size, palette));
   const { from, step, count, down, wide, high } = GLANDS;

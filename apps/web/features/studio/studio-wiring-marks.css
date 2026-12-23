@@ -83,6 +83,11 @@
   pointer-events: none;
 }
 
+/* A small part under a panel (`E13`): a round picture alone, quieter than the names. */
+.hg-wiring-mark[data-of="part"] {
+  box-shadow: none;
+}
+
 /* A white dot bends the cable: the one thing on it to pull. */
 .hg-wiring-mark[data-of="dot"] {
   border: var(--sp-1) solid var(--accent);

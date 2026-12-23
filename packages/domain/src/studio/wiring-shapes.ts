@@ -47,6 +47,15 @@ export type ModelLine =
       /** How well they are filled: right, bigger than the roof needs, short of its power, or past the datasheet. */
       readonly load: 'right' | 'big' | 'full' | 'over';
     }
+  /** Small ones, one under each panel or each few: how many, on how many lines. */
+  | {
+      readonly key: string;
+      readonly units: number;
+      readonly lines: number;
+      /** The most panels on one line. */
+      readonly longest: number;
+      readonly left: number;
+    }
   | { readonly key: string; readonly why: ModelRefusal };
 
 /** One side of a roof's walls, seen from outside. */

@@ -1,7 +1,10 @@
 import type { ResolvedCatalogItemWire } from '@raylinea/contracts';
 import {
+  type BatteryFacts,
+  type CatalogBattery,
   type CatalogInverter,
-  type InverterFacts,
+  type CatalogOptimiser,
+  type OptimiserFacts,
   WIRING_FACT_MAX,
   WIRING_FACT_MIN,
 } from '@raylinea/domain';
@@ -24,18 +27,38 @@ function held(fact: unknown): unknown {
   return group.some(([, value]) => value === null) ? null : Object.fromEntries(group);
 }
 
-/** A catalog item as an inverter to pick; `null` for any other kind, and for one nobody may buy any more. */
+/** What a design keeps of an item, whatever its kind. */
+const namedOf = ({ id, brand, model }: ResolvedCatalogItemWire) => ({
+  ...{ key: id, item: id, brand, model },
+});
+
+/** Its sheet, but for the years it is warranted, each fact held within what a design may keep. */
+function sheetOf({ spec }: ResolvedCatalogItemWire): unknown {
+  const { warrantyYears: _warranty, ...sheet } = spec;
+  return held(sheet);
+}
+
+/** A battery of the catalog; `null` for any other kind, and for one nobody may buy any more. */
+export const batteryOfferedOf = (item: ResolvedCatalogItemWire): CatalogBattery | null =>
+  item.spec.kind !== 'battery' || item.availability === 'discontinued'
+    ? null
+    : { ...namedOf(item), spec: sheetOf(item) as BatteryFacts };
+
+/** A part under a panel; `null` for any other kind, and for one nobody may buy any more. */
+export const optimiserOfferedOf = (item: ResolvedCatalogItemWire): CatalogOptimiser | null =>
+  item.spec.kind !== 'optimiser' || item.availability === 'discontinued'
+    ? null
+    : { ...namedOf(item), spec: sheetOf(item) as OptimiserFacts };
+
+/** An inverter to pick, a small one too; `null` for any other kind, and for one nobody may buy any more. */
 export function inverterOfferedOf(item: ResolvedCatalogItemWire): InverterOffered | null {
   const { spec, availability } = item;
-  if (spec.kind !== 'inverter' || availability === 'discontinued') return null;
-  const { warrantyYears: _warranty, ...sheet } = spec;
+  if (spec.kind !== 'inverter' && spec.kind !== 'micro_inverter') return null;
+  if (availability === 'discontinued') return null;
   return {
-    key: item.id,
-    item: item.id,
-    brand: item.brand,
-    model: item.model,
-    // Every fact of the sheet by its own name, each held within what a design may keep.
-    spec: held(sheet) as InverterFacts,
+    ...namedOf(item),
+    // Every fact of the sheet by its own name.
+    spec: sheetOf(item) as InverterOffered['spec'],
     filledIn: [],
     stock: availability === null || availability === 'available' ? null : availability,
     preferred: item.preferred,

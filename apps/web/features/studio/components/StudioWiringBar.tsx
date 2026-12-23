@@ -6,6 +6,7 @@ import { useWiringFigures } from '../hooks/use-wiring-figures';
 import { BarPlace, BarSaid } from './StudioBarPlace';
 import { footUndoOf, StudioFootUndo } from './StudioFootUndo';
 import { Working } from './StudioSteelTile';
+import { stringsAndLines } from './StudioWiringStrings';
 import { inverterName, notSharedSaid } from './wiring-name';
 
 interface BarFacts {
@@ -16,15 +17,19 @@ interface BarFacts {
   readonly onLeave: () => void;
 }
 
-/** The inverters in a word: "Sungrow 20 kW", "2 × Sungrow 10 kW", or how many of different size there are. */
-const nameOf = (
-  { inverter, count, acKw }: WiringBarView,
+/** The inverters in a word: "Sungrow 20 kW", "2 × Sungrow 10 kW", "40 small inverters", or how many of different size. */
+function nameOf(
+  { inverter, count, acKw, small }: WiringBarView,
   words: StudioCanvasWords['wiring'],
   say: WiringFigures,
-) =>
-  inverter === null
-    ? words.bar.mixed(count, say.kw(acKw))
-    : inverterName(inverter, words, say, count);
+) {
+  if (small !== null && count === 0) return words.small.count(small.units);
+  const name =
+    inverter === null
+      ? words.bar.mixed(count, say.kw(acKw))
+      : inverterName(inverter, words, say, count);
+  return small === null ? name : words.small.both(name, words.small.count(small.units));
+}
 
 /** What comes under the name: the strings and their cable, else what a person should know first. */
 function lineOf(
@@ -36,8 +41,11 @@ function lineOf(
   if (notShared !== null) return notSharedSaid(notShared, words);
   if (bar.failed) return words.bar.cablesFailed;
   if (bar.free > 0) return words.bar.free(bar.free);
-  if (!editable) return words.bar.looks(bar.strings);
-  return words.bar.line(bar.strings, bar.metres === null ? null : say.metres(bar.metres));
+  if (!editable) return words.bar.looks(stringsAndLines(bar.strings, bar.small?.lines ?? 0, words));
+  const { small, strings, metres } = bar;
+  if (small !== null && strings === 0) return words.small.lines(small.lines, small.longest);
+  const line = words.bar.line(strings, metres === null ? null : say.metres(metres));
+  return small === null ? line : words.small.both(line, words.small.plain(small.lines));
 }
 
 /** The inverters and their strings in two lines; a press opens their card. */
@@ -95,7 +103,9 @@ function WiringBar({
 }) {
   const { studio, words, phone, onLeave } = facts;
   const { moves, editable, notShared } = studio.wiring;
-  const { bar: said } = words.wiring;
+  const { bar: said, small } = words.wiring;
+  // A small inverter hangs on its own panel: no cable of the design leads to it.
+  const lines = bar.small !== null && bar.strings === 0;
   return (
     <span className="hg-steel-bar hg-wiring-bar" data-phone={phone}>
       <WiringName {...{ bar, facts, say }} />
@@ -109,8 +119,14 @@ function WiringBar({
         />
       ) : null}
       <span className="hg-steel-places">
-        <BarPlace glyph="string" label={said.strings} onPress={moves.openStrings} />
-        <BarPlace glyph="cable" label={said.cable} onPress={() => moves.openCable(null)} />
+        <BarPlace
+          glyph="string"
+          label={lines ? small.button : said.strings}
+          onPress={moves.openStrings}
+        />
+        {lines ? null : (
+          <BarPlace glyph="cable" label={said.cable} onPress={() => moves.openCable(null)} />
+        )}
         <BarPlace
           glyph="list-number"
           label={said.checks}
@@ -179,7 +195,7 @@ function NoWiring({
   said,
   facts,
 }: {
-  said: Exclude<WiringSaid, { readonly kind: 'changed' | 'news' }>;
+  said: Extract<WiringSaid, { readonly kind: 'no_panels' | 'none' }>;
   facts: BarFacts;
 }) {
   const { studio, words, phone } = facts;
@@ -238,6 +254,35 @@ function Changed({
   );
 }
 
+/** The panels in shade of a string have a part under them since just now (`E13`): what that won, once. */
+function Won({
+  said,
+  facts,
+}: {
+  said: Extract<WiringSaid, { readonly kind: 'parts' }>;
+  facts: BarFacts;
+}) {
+  const { studio, words, phone } = facts;
+  const { moves, editable } = studio.wiring;
+  const { part, changed } = words.wiring;
+  const undo = footUndoOf(studio, words.undo, phone && editable && studio.canUndo);
+  return (
+    <BarSaid
+      glyph={<ShellGlyph name="check" size="md" tone="current" />}
+      line={part.won(said.count, said.string.nth)}
+      under={part.wonWhy}
+      acts={
+        <>
+          {undo === null ? null : <StudioFootUndo undo={undo} />}
+          <Button variant="primary" size="md" onClick={moves.rest}>
+            {changed.ok}
+          </Button>
+        </>
+      }
+    />
+  );
+}
+
 /** The weather station or the catalog has other numbers now: they are taken over on a yes alone. */
 function News({
   said,
@@ -281,6 +326,7 @@ export function StudioWiringBar(facts: BarFacts) {
   if (footOpen) return null;
   if (bar?.red != null) return <RedBar {...{ bar, facts, say }} />;
   if (said?.kind === 'changed') return <Changed {...{ said, facts }} />;
+  if (said?.kind === 'parts') return <Won {...{ said, facts }} />;
   if (said?.kind === 'news') return <News {...{ said, facts, say }} />;
   if (bar !== null) return <WiringBar {...{ bar, facts, say }} />;
   return said === null ? null : <NoWiring {...{ said, facts }} />;

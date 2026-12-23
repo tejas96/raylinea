@@ -107,6 +107,8 @@ export type ChangeAt =
   | { readonly roof: string; readonly side?: number; readonly number?: RoofNumber }
   | { readonly thing: string }
   | { readonly box: string }
+  /** A battery, by the inverter it joins or `'ac'`. */
+  | { readonly battery: string }
   | { readonly step: 'objects' };
 
 export interface PanelsMoves {

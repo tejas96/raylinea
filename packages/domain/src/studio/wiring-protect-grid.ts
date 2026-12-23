@@ -1,6 +1,7 @@
-import type { SupplyRules, WiringMarketFacts } from '../format/wiring-facts';
-import type { GridCable } from './cables';
-import { type StudioWiring, WIRING_PHASES, type WiringPhase } from './wiring';
+import type { WiringMarketFacts } from '../format/wiring-facts';
+import { type GridCable, type WiringCables, wayLengthM } from './cables';
+import type { StudioWiring } from './wiring';
+import { batteryAt } from './wiring-battery';
 import {
   breakerOf,
   type CablePick,
@@ -12,8 +13,8 @@ import {
   percentPerOhm,
   thicker,
 } from './wiring-cable-size';
-import { type BoxId, type CableName, cableNameOf } from './wiring-ids';
-import type { BoxLoad } from './wiring-reads';
+import { type CableName, cableNameOf, type SourceId } from './wiring-ids';
+import { type AcSource, acSourcesOf, ampsTogether, supplyVolts } from './wiring-sources';
 
 /**
  * The grid's side of a wiring (`T-M05-006`): the amps of each inverter and of several together, the
@@ -28,7 +29,8 @@ export type CableState = 'good' | 'loses' | 'cannot';
 export interface GridPart {
   readonly cable: CableName;
   readonly goes: GridCable['goes'];
-  readonly boxes: readonly BoxId[];
+  /** Everything whose power it carries. */
+  readonly from: readonly SourceId[];
   /** With the spare that is bought. */
   readonly metres: number;
   /** The most that flows, on the phase that carries the most. */
@@ -42,56 +44,20 @@ export interface GridPart {
   readonly state: CableState;
 }
 
-const W_PER_KW = 1000;
 const ROOT_3 = Math.sqrt(3);
 /** Bought for each metre of way: the ends, and what is cut off. */
 export const SPARE_TIMES = 1.1;
 const HAIR = 1e-9;
 
-/** The volts an inverter gives into: its own, or the supply's of its phases. */
-const voltsOf = ({ spec }: Pick<BoxLoad, 'spec'>, { shapes }: SupplyRules): number => {
-  const phases = spec?.phases ?? 3;
-  return (
-    spec?.acV ?? shapes.find((shape) => shape.phases === phases)?.volts ?? shapes[0]?.volts ?? 1
-  );
-};
-
-/** The volts between two phases of the supply: what several inverters on three phases give into. */
-const threePhaseVolts = (loads: readonly BoxLoad[], supply: SupplyRules): number => {
-  const one = loads.find(({ spec }) => spec?.phases === 3);
-  return one !== undefined ? voltsOf(one, supply) : voltsOf({ spec: null }, supply);
-};
-
-/** The largest amps an inverter gives; from its kW where the datasheet does not say. */
-export function boxAmps(box: Pick<BoxLoad, 'spec'>, supply: SupplyRules): number {
-  const { spec } = box;
-  if (spec === null) return 0;
-  const watt = (spec.acKw ?? 0) * W_PER_KW;
-  return spec.maxAcA ?? watt / (voltsOf(box, supply) * (spec.phases === 1 ? 1 : ROOT_3));
-}
-
-/** The amps of several inverters on one cable: added for each phase, and the largest phase counts. */
-export function ampsTogether(boxes: readonly BoxLoad[], supply: SupplyRules): number {
-  const on = new Map<WiringPhase, number>(WIRING_PHASES.map((phase) => [phase, 0]));
-  for (const load of boxes) {
-    const amps = boxAmps(load, supply);
-    const { phase } = load.box;
-    for (const each of phase === undefined ? WIRING_PHASES : [phase]) {
-      on.set(each, (on.get(each) ?? 0) + amps);
-    }
-  }
-  return Math.max(...on.values());
-}
-
-const nameOf = ({ goes, boxes: [first] }: GridCable): CableName =>
-  goes === 'to_meter' || first === undefined
-    ? 'meter'
-    : cableNameOf({ of: goes === 'to_board' ? 'box' : 'board', box: first });
+/**
+ * What a part is asked by: the metres of its way, with no spare, and how many of them carry all its amps.
+ * Each small inverter on a line adds its own, so under the panels a line loses half as much.
+ */
+type PartWay = Omit<GridCable, 'way'> & { readonly lossM: number };
 
 /** A part of the way while its cable is chosen. */
 interface PartAt {
-  readonly part: GridCable;
-  readonly name: CableName;
+  readonly part: PartWay;
   readonly amps: number;
   readonly breakerA: number | null;
   readonly work: CableWork;
@@ -99,22 +65,22 @@ interface PartAt {
   pick: CablePick;
 }
 
-/** The whole way of a box: every part its power goes through. */
-const wayOf = (parts: readonly PartAt[], box: BoxId) =>
-  parts.filter(({ part }) => part.boxes.includes(box));
+/** The whole way of one source: every part its power goes through. */
+const wayOf = (parts: readonly PartAt[], source: SourceId) =>
+  parts.filter(({ part }) => part.from.includes(source));
 
 /**
- * Takes the next size, one part at a time, where a box's whole way loses too much: the part that loses
+ * Takes the next size, one part at a time, where the whole way of a source loses too much: the part that loses
  * the most first. A size a person picked stays.
  */
 function thickened(
   parts: readonly PartAt[],
-  boxes: readonly BoxId[],
+  sources: readonly AcSource[],
   facts: WiringMarketFacts,
 ): void {
   const lossOf = ({ pick, work }: PartAt) => lossPercent(facts.acCable, pick, work);
-  for (const box of boxes) {
-    const way = wayOf(parts, box);
+  for (const { id } of sources) {
+    const way = wayOf(parts, id);
     for (;;) {
       const sum = way.reduce((total, part) => total + lossOf(part), 0);
       if (sum <= facts.loss.acPercent + HAIR) break;
@@ -128,67 +94,82 @@ function thickened(
   }
 }
 
-const onRoof = ({ goes }: GridCable, loads: readonly BoxLoad[]): boolean =>
-  goes !== 'to_meter' && loads.some(({ box }) => box.place.on === 'roof');
+/** Whether a part starts on a roof: at an inverter that stands there, or under the panels. */
+function onRoof(wiring: StudioWiring, { goes, from }: PartWay): boolean {
+  if (goes === 'to_meter') return false;
+  return from.some((id) => {
+    const thing =
+      id === 'ac' ? batteryAt(wiring, 'ac') : wiring.boxes.find((each) => each.id === id);
+    return thing == null || thing.place.on === 'roof';
+  });
+}
 
-/** Every part of the grid's side, with its breaker and its cable. */
+/** A part before its breaker and its cable are chosen; `picked`: the size a person picked for it. */
+function partAt(
+  wiring: StudioWiring,
+  part: PartWay,
+  mine: readonly AcSource[],
+  picked: number | undefined,
+  facts: WiringMarketFacts,
+): PartAt {
+  const amps = ampsTogether(mine);
+  const breakerA = breakerOf(facts.breaker, amps);
+  const [first] = mine;
+  // One of 1 phase alone, or all of them on a meter of 1 phase: there and back on two wires.
+  const alone =
+    mine.every(({ phases, phase }) => phases === 1 && phase === undefined) ||
+    (mine.length === 1 && first?.phases === 1);
+  const three = mine.find(({ phases }) => phases === 3)?.volts ?? supplyVolts(3, facts.supply);
+  const volts = alone && first !== undefined ? first.volts : three;
+  const work: CableWork = {
+    carryA: breakerA ?? amps * facts.breaker.times,
+    // It lies on a hot roof only where it starts at something there; else on walls and in the ground.
+    heatC: wiring.air.hotC + (onRoof(wiring, part) ? facts.strings.riseFrameC : 0),
+    percentPerOhm: percentPerOhm(amps, volts) * (alone ? 1 : ROOT_3),
+    metres: part.lossM * SPARE_TIMES * (alone ? 2 : 1),
+  };
+  const own = cableFor(facts.acCable, work) ?? { mm2: 0, sideBySide: 1 };
+  const pick = picked === undefined ? own : { mm2: picked, sideBySide: 1 };
+  return { part, amps, breakerA, work, pick, byHand: picked !== undefined };
+}
+
+/** Every part of the grid's side, the lines of small inverters among them, with its breaker and its cable. */
 export function gridPartsOf(
-  wiring: Pick<StudioWiring, 'bends' | 'air'>,
-  loads: readonly BoxLoad[],
-  grid: readonly GridCable[],
+  wiring: StudioWiring,
+  { grid, strings }: Pick<WiringCables, 'grid' | 'strings'>,
   facts: WiringMarketFacts,
 ): readonly GridPart[] {
-  const byId = new Map(loads.map((load) => [load.box.id, load]));
+  const sources = acSourcesOf(wiring, facts.supply);
   const picked = new Map((wiring.bends ?? []).map(({ cable, mm2 }) => [cable, mm2]));
-  const parts = grid.map((part): PartAt => {
-    const mine = part.boxes.flatMap((id) => byId.get(id) ?? []);
-    const amps = ampsTogether(mine, facts.supply);
-    const breakerA = breakerOf(facts.breaker, amps);
-    const onePhase = mine.every(({ spec, box }) => spec?.phases === 1 && box.phase === undefined);
-    const alone = onePhase || (mine.length === 1 && mine[0]?.spec?.phases === 1);
-    const [first] = mine;
-    const volts =
-      alone && first !== undefined
-        ? voltsOf(first, facts.supply)
-        : threePhaseVolts(mine, facts.supply);
-    const work: CableWork = {
-      carryA: breakerA ?? amps * facts.breaker.times,
-      // It lies on a hot roof only where it starts at an inverter there; else on walls and in the ground.
-      heatC: wiring.air.hotC + (onRoof(part, mine) ? facts.strings.riseFrameC : 0),
-      percentPerOhm: percentPerOhm(amps, volts) * (alone ? 1 : ROOT_3),
-      metres: part.metres * SPARE_TIMES * (alone ? 2 : 1),
-    };
-    const name = nameOf(part);
-    const mm2 = picked.get(name);
-    const own = cableFor(facts.acCable, work) ?? { mm2: 0, sideBySide: 1 };
-    const pick = mm2 === undefined ? own : { mm2, sideBySide: 1 };
-    return { ...{ part, name, amps, breakerA, work, pick }, byHand: mm2 !== undefined };
+  const lines = strings.flatMap(({ string, box, metres, ends: [down] }): PartWay[] => {
+    if (box !== null || down === undefined) return [];
+    const downM = wayLengthM(down);
+    const cable = cableNameOf({ of: 'string', string });
+    return [{ cable, goes: 'to_board', from: [string], metres, lossM: (metres + downM) / 2 }];
   });
-  thickened(
-    parts,
-    loads.map(({ box }) => box.id),
-    facts,
-  );
+  const ways = grid.map((part): PartWay => ({ ...part, lossM: part.metres }));
+  const parts = [...lines, ...ways].map((part) => {
+    const mine = sources.filter(({ id }) => part.from.includes(id));
+    return partAt(wiring, part, mine, picked.get(part.cable), facts);
+  });
+  thickened(parts, sources, facts);
+  const lossOf = ({ pick, work }: PartAt) => lossPercent(facts.acCable, pick, work);
   const lossOfWay = new Map(
-    loads.map(({ box }) => [
-      box.id,
-      wayOf(parts, box.id).reduce(
-        (sum, { pick, work }) => sum + lossPercent(facts.acCable, pick, work),
-        0,
-      ),
-    ]),
+    sources.map(({ id }) => [id, wayOf(parts, id).reduce((sum, part) => sum + lossOf(part), 0)]),
   );
-  return parts.map(({ part, name, amps, breakerA, work, pick }): GridPart => {
-    const most = Math.max(0, ...part.boxes.map((id) => lossOfWay.get(id) ?? 0));
+  return parts.map((each): GridPart => {
+    const { part, amps, breakerA, work, pick } = each;
+    const { cable, goes, from } = part;
+    const most = Math.max(0, ...from.map((id) => lossOfWay.get(id) ?? 0));
     const state = !carriesIt(facts.acCable, pick, work)
       ? 'cannot'
       : most > facts.loss.acPercent + HAIR
         ? 'loses'
         : 'good';
     return {
-      ...{ cable: name, goes: part.goes, boxes: part.boxes, amps, breakerA, pick, state },
+      ...{ cable, goes, from, amps, breakerA, pick, state },
       metres: part.metres * SPARE_TIMES,
-      lossPercent: lossPercent(facts.acCable, pick, work),
+      lossPercent: lossOf(each),
       hotKind: needsHotKind(facts.acCable, work.heatC),
     };
   });
