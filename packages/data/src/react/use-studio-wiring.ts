@@ -78,7 +78,7 @@ export interface WiringInput {
   readonly comeBack: () => void;
 }
 
-/** The steps that show the inverters where they stand: they cast their shade, and a row or a thing may meet one. */
+/** The steps that show the inverters and batteries where they stand: they cast their shade, and a row or a thing may meet one. */
 const BOXES_SHOW: ReadonlySet<StepsInHand['step']> = new Set(['objects', 'panels', 'structure']);
 
 /** Into the step, and with a thing in hand, the view is 3D: a wall has no width from above. */
@@ -188,7 +188,10 @@ export function useStudioWiring(input: WiringInput): {
       off: facts.fewer === null ? 0 : panelsIn(document) - panelsIn(facts.fewer),
     });
 
-  const acts: WiringActs = { latest, state, dispatch, commit, rules };
+  const acts: WiringActs = {
+    ...{ latest, state, dispatch, commit, rules },
+    phases: facts.supply.phases,
+  };
   const letGo = () => {
     setHeld(null);
     move.letGo();
@@ -239,7 +242,7 @@ export function useStudioWiring(input: WiringInput): {
       how === 'more' || how === 'bigger' || how === 'small' ? freeShare(how) : own[how](),
     ...{ ...input.leads, seen, useNews: news.use, passNews: news.pass, rest },
     back: () => {
-      const way = backOf(state, foot, input.leadsBack);
+      const way = backOf(state, foot, atFoot, input.leadsBack);
       if (way === 'offer') dispatch({ type: 'offer_closed' });
       else if (way === 'rest') rest();
       else if (way === 'close') steps.close();

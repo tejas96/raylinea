@@ -165,7 +165,7 @@ export type WiringFootShown =
 
 export interface WiringMoves {
   readonly choose: () => void;
-  /** *Got it*: what the panels did to the strings was read. */
+  /** *OK*: what the panels did to the strings was read. */
   readonly seen: () => void;
   /** The numbers of now taken over: one Undo step. ×: the wiring keeps its own. */
   readonly useNews: () => void;
@@ -177,7 +177,6 @@ export interface WiringMoves {
   /** The yes: one Undo step. */
   readonly use: () => void;
   readonly phase: (phases: 1 | 3) => void;
-  readonly phaseLater: () => void;
   readonly phaseAsk: () => void;
   readonly toRoof: () => void;
   readonly toPanels: () => void;
@@ -204,7 +203,7 @@ export interface WiringMoves {
   /** The inverters of one board, from 0. */
   readonly openBoard: (board: number) => void;
   /** A battery looked at: the house shows it, and nothing is saved. */
-  readonly battery: (tile: Pick<BatteryTile, 'pick' | 'needs'> | 'none') => void;
+  readonly battery: (tile: Pick<BatteryTile, 'pick' | 'fits'> | 'none') => void;
   /** The yes for the battery looked at, or for none. */
   readonly batteryUse: () => void;
   /** Whether a line comes to the house. */

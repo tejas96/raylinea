@@ -1,4 +1,4 @@
-import type { ObjectKind, PanelFaultWhy, RoofName } from '@raylinea/domain';
+import type { ObjectKind, PanelFaultWhy, RoofName, StoodThing } from '@raylinea/domain';
 
 /** The question over the panels that no longer fit, as the screen draws it (`T-M05-004`, S28, G12). */
 export interface PanelCutView {
@@ -6,8 +6,8 @@ export interface PanelCutView {
   readonly why: PanelFaultWhy;
   /** The one thing that stands in their place. */
   readonly thing: { readonly id: string; readonly kind: ObjectKind } | null;
-  /** The inverter that stands in their place, by id. */
-  readonly box: string | null;
+  /** The inverter or the battery that stands in their place. */
+  readonly stood: StoodThing | null;
   /** The roof they stand on, with its name where the design has others; `null` where they stand on more than one. */
   readonly roof: { readonly id: string; readonly name: RoofName | null } | null;
   readonly mixed: boolean;

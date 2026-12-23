@@ -456,7 +456,7 @@ DONE WHEN — chunk 9, every state, everywhere: each picture of the page beside 
 
 ### T-M05-006 · The Wiring step — strings, inverters and cable for the panels as they stand, offered in one card and changed by a finger
 **Type:** screen · **Tier:** P0
-**Status:** built
+**Status:** planned
 **PRD rows:** F8-25 (P0), F8-26 (P0) (an estimate and a picture; an engineer signs), M01-34 (P0) and M01-45 (P0) (inverters, batteries, small inverters and optimisers in the catalog), M06-27 (P0) and M06-30 (P0) (the inverter and the battery in a proposal), M04-07 (P0) (the ten-minute path) — no row of its own in `docs/prd`
 **DESIGN:** SCR-M05-06
 **Why:** a sales person at the customer's table, or a design engineer at a desk, gets a wiring that works, with the right inverter, in two taps, and keeps it when a panel moves later.

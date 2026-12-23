@@ -32,10 +32,10 @@ export function wiringBatteryActs(
         dispatch({ type: 'over', foot: { kind: 'battery', box, pick: 'none' } });
         return;
       }
-      const { pick, needs } = tile;
+      const { pick, fits } = tile;
       // The list goes with a pick from it: its × would lead back to it.
       if (card.kind === 'batteries') dispatch({ type: 'close' });
-      const swaps = needs && box !== null;
+      const swaps = fits === 'with_hybrid' && box !== null;
       dispatch({
         type: 'over',
         foot: swaps ? { kind: 'hybrid', box, pick } : { kind: 'battery', box, pick },
@@ -50,8 +50,10 @@ export function wiringBatteryActs(
       }
       if (draft === null) return;
       // It is of the wiring it was looked at on: a change since then makes a new one first.
-      const done = wiringChange(acts, (wiring, now) =>
-        wiring === document?.wiring && now.panels === document.panels ? draft : null,
+      const done = wiringChange(acts, (_wiring, now) =>
+        document !== null && now.wiring === document.wiring && now.panels === document.panels
+          ? draft
+          : null,
       );
       if (done) dispatch({ type: 'rest' });
     },

@@ -39,6 +39,15 @@ const SHUT_AS_M = 80;
 const ON_ROOF_M = 25;
 /** A metre to the meter counts for more than one to the panels: its cable is the thick one. */
 const TO_METER = 1.5;
+/**
+ * With more panels than this on one inverter its many copper strings cost more a metre than the one
+ * aluminium cable to the meter, down to twice as much.
+ */
+const FEW_PANELS = 90;
+const LEAST_TO_METER = 0.5;
+
+const meterCounts = ({ panelsEach = 0 }: SpotsAsk): number =>
+  Math.max(LEAST_TO_METER, (TO_METER * FEW_PANELS) / Math.max(panelsEach, FEW_PANELS));
 /** A place names the nearest wall of its roof, up to this far. */
 const WALL_NEAR_M = 0.6;
 /** What lies under a place of a wall is looked at this far out of it. */
@@ -70,6 +79,8 @@ export interface SpotsAsk {
   readonly sunOn: (wall: CableWall, alongM: number, floorM: number) => WallSun;
   /** Where the meter stands; `null` while nobody told. */
   readonly meter: GroundPoint | null;
+  /** How many panels each inverter looked at serves; not told: few. */
+  readonly panelsEach?: number | undefined;
 }
 
 /** The height of the floor before a wall, where a person can stand on it; `null` where none is. */
@@ -131,18 +142,15 @@ function spotOn(ask: SpotsAsk, { wall, alongM, wayM }: Middle, wideM: number): W
 }
 
 /** The middles of all places along a wall for a row `wideM` long. */
-function middlesOn(
-  { meter }: SpotsAsk,
-  wall: CableWall,
-  wideM: number,
-  near: GroundPoint,
-): Middle[] {
+function middlesOn(ask: SpotsAsk, wall: CableWall, wideM: number, near: GroundPoint): Middle[] {
+  const { meter } = ask;
   const room = wall.lengthM - wideM - 2 * CORNER_M;
   if (room < 0) return [];
+  const counts = meterCounts(ask);
   return Array.from({ length: Math.ceil(room / LOOK_M) + 1 }, (_, i) => {
     const alongM = CORNER_M + Math.min(i * LOOK_M, room) + wideM / 2;
     const at = plus(wall.from, times(wall.along, alongM));
-    const toMeter = meter === null ? 0 : between(at, meter) * TO_METER;
+    const toMeter = meter === null ? 0 : between(at, meter) * counts;
     return { wall, alongM, wayM: between(at, near) + toMeter };
   });
 }
@@ -175,13 +183,15 @@ export function wallSpotAt(
 }
 
 /** The walls with the least way each can cost, the shortest first. */
-function wallsByWay({ surfaces, meter }: SpotsAsk, near: GroundPoint) {
+function wallsByWay(ask: SpotsAsk, near: GroundPoint) {
+  const { surfaces, meter } = ask;
+  const counts = meterCounts(ask);
   const farM = (at: GroundPoint, { from, to }: CableWall) =>
     between(nearestOnSegment(at, from, to), at);
   return surfaces.walls
     .map((wall) => ({
       wall,
-      leastM: farM(near, wall) + (meter === null ? 0 : farM(meter, wall) * TO_METER),
+      leastM: farM(near, wall) + (meter === null ? 0 : farM(meter, wall) * counts),
     }))
     .sort((a, b) => a.leastM - b.leastM);
 }

@@ -10,6 +10,7 @@ import { steelPoints } from './steel-places';
 import { steelKeptInStep, steelRiding, steelSizedWith } from './steel-ride';
 import { steelTidied } from './steel-tidied';
 import type { WiringRules } from './wiring-lengths';
+import { onMeter } from './wiring-phases';
 import { wiringPoints } from './wiring-places';
 import { wiringRiding, wiringSizedWith } from './wiring-ride';
 import { wiringTidied } from './wiring-tidied';
@@ -27,6 +28,13 @@ export function withRiders(before: StudioDocument, after: StudioDocument): Studi
   );
 }
 
+/** The design with its wiring as the site's meter makes it: what stays keeps the phase it is shown on. */
+function withMeter(document: StudioDocument, phases: 1 | 3 | null): StudioDocument {
+  if (document.wiring === undefined) return document;
+  const wiring = onMeter(document.wiring, phases);
+  return wiring === document.wiring ? document : { ...document, wiring };
+}
+
 /**
  * A new step of the history with what stands on each roof gone with it, counted from the state shown
  * when the change was made. An Undo or a Redo hands back a state as it was saved, and is left as it is.
@@ -35,13 +43,13 @@ export function historyWithRiders(
   before: History<StudioDocument> | null,
   next: History<StudioDocument>,
   rules: WiringRules,
+  /** The phases of the site's meter; `null` while nobody told them. */
+  phases: 1 | 3 | null,
 ): History<StudioDocument> {
   if (before === null) return next;
   if (next.present === before.past.at(-1) || next.present === before.future[0]) return next;
-  const present = wiringTidied(
-    steelTidied(panelsTidied(withRiders(before.present, next.present))),
-    rules,
-  );
+  const ridden = steelTidied(panelsTidied(withRiders(before.present, next.present)));
+  const present = wiringTidied(withMeter(ridden, phases), rules);
   return present === next.present ? next : { ...next, present };
 }
 

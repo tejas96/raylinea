@@ -116,9 +116,11 @@ export function wiringMarkAct(
         const label = marks.open(thingText(said, words, say));
         return { label, press: () => moves.openBoard(holds.nth - 1) };
       }
+      const { thing } = said;
+      if (thing === null) return null;
       return {
         label: marks.move(marks.thing(said.what, false)),
-        press: () => moves.openMove(said.thing),
+        press: () => moves.openMove(thing),
       };
     }
     default:

@@ -79,7 +79,7 @@ function cablesDrawn(
   const open: CableName | null = foot?.kind === 'cable' ? foot.cable : null;
   const nths = new Map(read.map(({ string, nth }) => [string.id, nth]));
   const lanes = lanesOf(cables);
-  const drawnIn = (way: CableWay, joins = false) => pointsInLane(way, lanes.get(way) ?? 0, joins);
+  const drawnIn = (way: CableWay, out = false) => pointsInLane(way, lanes.get(way) ?? 0, out);
   const strings = cables.strings.flatMap(({ string, ends, jumps }) => {
     const nth = nths.get(string);
     if (nth === undefined) return [];
@@ -90,10 +90,10 @@ function cablesDrawn(
       points: drawnIn(way),
     }));
   });
-  const own = (cable: CableName, way: CableWay, joins = false): CableDrawn => {
+  const own = (cable: CableName, way: CableWay, out = false): CableDrawn => {
     const mine = cable === open;
     const faint = picked !== null && !mine;
-    return { cable, nth: null, points: drawnIn(way, joins), picked: mine, faint };
+    return { cable, nth: null, points: drawnIn(way, out), picked: mine, faint };
   };
   return [
     ...strings,
@@ -242,8 +242,12 @@ export function useWiringDrawn(input: {
   // An offer is nobody's yet: its earth is only read.
   const hand = offering && earth ? null : handOf(foot, editable);
   return useMemo((): WiringDrawn => {
-    // Another step sees the inverters that stand.
-    if (!here) return boxes.length === 0 ? NO_WIRING_DRAWN : { ...NO_WIRING_DRAWN, boxes };
+    // Another step sees the inverters and the batteries that stand.
+    if (!here) {
+      const stores = things.filter((one) => one.thing.of === 'battery');
+      const none = boxes.length + stores.length === 0;
+      return none ? NO_WIRING_DRAWN : { ...NO_WIRING_DRAWN, boxes, things: stores };
+    }
     return {
       ...{ here, strings, cables, boxes, things, off, free, homes, dots, pits, dark, parts },
       look: offering ? 'offer' : 'wiring',

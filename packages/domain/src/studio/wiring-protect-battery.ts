@@ -8,9 +8,12 @@ import {
   type CableWork,
   cableFor,
   carriesIt,
+  copperOf,
+  losesTooMuch,
   lossPercent,
   needsHotKind,
   percentPerOhm,
+  pickOf,
 } from './wiring-cable-size';
 import { type BoxId, type CableName, cableNameOf } from './wiring-ids';
 import { type CableState, SPARE_TIMES } from './wiring-protect-grid';
@@ -40,7 +43,6 @@ export interface BatteryWork {
 }
 
 const W_PER_KW = 1000;
-const HAIR = 1e-9;
 
 /** The largest amps on a battery's cable: what all its units push, and never more than the port takes. */
 function batteryAmps(
@@ -83,16 +85,16 @@ function workedOf(
   };
   const name = cableNameOf({ of: 'battery', joins: box });
   const mm2 = wiring.bends?.find(({ cable }) => cable === name)?.mm2;
-  const pick =
-    mm2 === undefined ? cableFor(acCable, work, loss.batteryPercent) : { mm2, sideBySide: 1 };
+  const list = copperOf(acCable);
+  const pick = mm2 === undefined ? cableFor(list, work, loss.batteryPercent) : pickOf(list, mm2);
   if (pick === null) return null;
-  const lost = lossPercent(acCable, pick, work);
-  const good = lost <= loss.batteryPercent + HAIR ? 'good' : 'loses';
+  const lost = lossPercent(list, pick, work);
+  const good = losesTooMuch(lost, loss.batteryPercent) ? 'loses' : 'good';
   return {
     ...{ box, amps, guessed, metres, pick, lossPercent: lost },
     fuseA: battery.spec.dcBreaker === 'yes' ? 'inside' : size,
-    ...{ cable: name, hotKind: needsHotKind(acCable, work.heatC) },
-    state: carriesIt(acCable, pick, work) ? good : 'cannot',
+    ...{ cable: name, hotKind: needsHotKind(list, work.heatC) },
+    state: carriesIt(list, pick, work) ? good : 'cannot',
   };
 }
 

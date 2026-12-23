@@ -3,7 +3,14 @@ import { type LayAnswer, type LayAsk, panelsToLay, wiringLaidOf } from './wiring
 import type { AskedBox } from './wiring-lay-places';
 import { isSmall, lineShape, type SmallFacts, smallTakes, unitsUnder } from './wiring-lines';
 import type { PlacedPanel, RoofPanels } from './wiring-maker-groups';
-import { gapOnceShared, lineKw, NOTHING_ON, type OnPhases, sunOn } from './wiring-phases';
+import {
+  gapOnceShared,
+  isOnePhase,
+  lineKw,
+  NOTHING_ON,
+  type OnPhases,
+  sunOn,
+} from './wiring-phases';
 import type { CatalogInverter } from './wiring-shapes';
 import { siteKw, wiringSiteOf } from './wiring-site';
 import { phasesOrGuess } from './wiring-supply';
@@ -116,7 +123,7 @@ export type LinesAsk = Omit<LayAsk, 'models' | 'boxes' | 'stays'> & {
 };
 
 /** What the lines are cut for: with the meter not known, for the one such a roof needs. */
-const onMeter = ({ air, rules, phases, document }: LinesAsk) => ({
+const cutFor = ({ air, rules, phases, document }: LinesAsk) => ({
   ...{ air, rules },
   phases: phasesOrGuess(phases, siteKw(document), rules.facts.supply),
 });
@@ -141,7 +148,7 @@ export function smallPlanOf(
   const loads = (lines: readonly PlacedPanel[][]) =>
     lines.map((line) => lineKw(spec, unitsUnder(spec, line)));
   const even =
-    phases === 3 && (spec.phases ?? 1) === 1
+    phases === 3 && isOnePhase(spec)
       ? {
           gapKw: (lines: readonly PlacedPanel[][]) => gapOnceShared(loads(lines), stands),
           mostKw: supply.phaseGapMostKw,
@@ -175,7 +182,7 @@ export function linesLaidOf(
   const stays = kept?.strings ?? [];
   const site = wiringSiteOf(document);
   const plan = isSmall(facts.spec)
-    ? smallPlanOf(panelsToLay(ask, site, stays), facts.spec, onMeter(ask), kept && sunOn(kept))
+    ? smallPlanOf(panelsToLay(ask, site, stays), facts.spec, cutFor(ask), kept && sunOn(kept))
     : null;
   if (plan === null) return { ok: false, why: 'no_length' };
   const lay: LayAsk = { document, ...rest, models, boxes, stays: stays.map(({ id }) => id) };
@@ -194,7 +201,7 @@ export function smallOfferOf(
 ): OfferedLines | null {
   const site = wiringSiteOf(ask.document);
   const panels = panelsToLay(ask, site);
-  const on = onMeter(ask);
+  const on = cutFor(ask);
   const [best] = models
     .flatMap((model) => {
       const plan = isSmall(model.spec) ? smallPlanOf(panels, model.spec, on) : null;

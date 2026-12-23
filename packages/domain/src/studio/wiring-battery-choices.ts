@@ -1,8 +1,16 @@
-import type { BatteryFacts, InverterModel, StudioWiring, WiredBattery, WirePlace } from './wiring';
+import type {
+  BatteryFacts,
+  InverterModel,
+  StudioWiring,
+  WiredBattery,
+  WirePlace,
+  WiringPhase,
+} from './wiring';
 import {
   type Backup,
   backupOf,
   batteryAt,
+  batteryHoldsKwh,
   batteryRefuses,
   batterySet,
   onAcSide,
@@ -68,6 +76,25 @@ export const runsAlone = (
       backupOf({ spec, count: 1 }, model, { phases, solarKw: 0 }) !== null,
   );
 
+/**
+ * Whether another model may take the place of the inverters that stand: their batteries work on it, and in a
+ * house that no line comes to it runs with one. A battery on the AC side works beside any.
+ */
+export const keepsBatteries = (
+  { batteries = [], grid }: Pick<StudioWiring, 'batteries' | 'grid'>,
+  model: Pick<InverterModel, 'brand' | 'spec'>,
+  phases: 1 | 3,
+): boolean => {
+  const { spec: facts } = model;
+  const runs = facts.kind === 'inverter' && facts.battery != null && (facts.backupKw ?? 0) > 0;
+  return (
+    (grid !== 'none' || runs) &&
+    batteries.every(
+      ({ joins, spec }) => joins === 'ac' || batteryRefuses(spec, model, phases) === null,
+    )
+  );
+};
+
 /** What so many units give beside an inverter. */
 export function batteryOffered(
   { key, spec }: CatalogBattery,
@@ -77,7 +104,7 @@ export function batteryOffered(
 ): BatteryOffer {
   return {
     ...{ key, count },
-    kwh: spec.usableKwh == null ? null : spec.usableKwh * count,
+    kwh: batteryHoldsKwh({ spec, count }),
     backup: backupOf({ spec, count }, hybrid ?? box, { phases, solarKw }),
     hybrid: hybrid?.key ?? null,
   };
@@ -116,6 +143,10 @@ export function batteryTwice(offer: BatteryOffer, ask: BatteriesAsk): BatteryOff
   return batteryOffered(battery, count, hybrid, ask);
 }
 
+/** The phase that carries the least beside the battery that goes. */
+const freePhase = (wiring: StudioWiring): WiringPhase =>
+  leastPhase(phasesOn(batterySet(wiring, 'ac', null)));
+
 /** So many units of a battery as the design keeps them: on the inverter's port, or on the grid's side. */
 export function batteryWired(
   wiring: StudioWiring,
@@ -128,8 +159,8 @@ export function batteryWired(
   place: WirePlace,
 ): WiredBattery {
   const ac = box === null || onAcSide(battery.spec);
-  const phase =
-    ac && phases === 3 && battery.spec.phases === 1 ? leastPhase(phasesOn(wiring)) : undefined;
+  const onOne = ac && phases === 3 && battery.spec.phases === 1;
+  const phase = onOne ? (batteryAt(wiring, 'ac')?.phase ?? freePhase(wiring)) : undefined;
   return {
     ...battery,
     ...{ count, joins: ac ? 'ac' : { box }, place, setBy: 'person' },

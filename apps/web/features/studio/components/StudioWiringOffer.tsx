@@ -4,7 +4,7 @@ import { Button, Pressable, ShellGlyph, type ShellGlyphName } from '@raylinea/ui
 import { useRef } from 'react';
 import { radioWalk } from '../hooks/radio-walk';
 import { StudioPanelsNotice } from './StudioPanelsNotice';
-import { AloneCard } from './StudioWiringBattery';
+import { AloneCard } from './StudioWiringAlone';
 import { WiringCard, type WiringFacts } from './StudioWiringCard';
 import { NoneFits, noticeOf, type OfferFacts } from './StudioWiringNone';
 import { InverterArt, WiringNote } from './StudioWiringParts';
@@ -34,7 +34,7 @@ function Tile({
       focusGroup={{ tabbable, onKey }}
       onPress={() => studio.wiring.moves.pick(tile.pick)}
     >
-      <InverterArt count={tile.count} />
+      <InverterArt count={tile.count} small={tile.small === true} />
       <span className="hg-wiring-said">
         <b>{inverterSize(tile, words, say, tile.count)}</b>
         <small>{tile.brand}</small>
@@ -161,9 +161,12 @@ function Figures({ facts, offer, figures }: OfferFacts & { figures: OfferFigures
 }
 
 /** What stands at the offer's foot in small: what stays until the yes, or who signs. */
-function hintOf({ off, over, state }: OfferView, words: WiringFacts['words']['wiring']['offer']) {
+function hintOf(
+  { off, over, state, heights }: OfferView,
+  words: WiringFacts['words']['wiring']['offer'],
+) {
   // The card's look brings it in late: a small roof is done before it is read.
-  if (state === 'coming') return words.slow;
+  if (state === 'coming') return heights ? words.heights : words.slow;
   if (off > 0) return null;
   return over ? words.over : words.engineer;
 }

@@ -33,6 +33,17 @@ export interface PlacesAsk {
   readonly rules: WiringRules;
 }
 
+/** The batteries that stay: the one on the grid's side, and that of each inverter that keeps its name. */
+const batteriesOf = (
+  wiring: StudioDocument['wiring'],
+  boxes: readonly AskedBox[],
+): readonly PlacedThing[] =>
+  (wiring?.batteries ?? []).flatMap((battery) => {
+    const { joins, place } = battery;
+    const stays = joins === 'ac' || boxes.some(({ was }) => was === joins.box);
+    return stays ? [{ place, size: batterySizeOf(battery) }] : [];
+  });
+
 /**
  * The place each inverter keeps: the one a person gave it, or its own where all that stand stay. One of its
  * model stays there, whatever is wrong with it; a bigger one only where it has room too, or the studio
@@ -52,7 +63,11 @@ function ownPlaces(
     const size = standSizeOf(spec);
     return { place: box.place, size, grows: growsPast(size, standSizeOf(had)) };
   });
-  const kept: PlacedThing[] = asked.flatMap((one) => (one === undefined || one.grows ? [] : [one]));
+  const batteries = batteriesOf(document.wiring, boxes);
+  const kept: PlacedThing[] = [
+    ...asked.flatMap((one) => (one === undefined || one.grows ? [] : [one])),
+    ...batteries,
+  ];
   return asked.map((one) => {
     if (one === undefined || !one.grows) return one;
     if (placeReadOf(document, surfaces, one, kept).refused !== null) return undefined;
@@ -61,24 +76,17 @@ function ownPlaces(
   });
 }
 
-/** What stands already and stays: the boxes a person moved, and the meter. */
+/** What stands already and stays: the boxes a person moved, the batteries and the meter. */
 function stoodOf(
-  { document: { wiring } }: PlacesAsk,
+  { document: { wiring }, boxes }: PlacesAsk,
   own: readonly (PlacedThing | undefined)[],
 ): readonly Stood[] {
   if (wiring === undefined) return [];
-  const moved = own.flatMap((one) =>
-    one === undefined ? [] : [{ place: one.place, wideM: one.size.wideM + one.size.sideM }],
-  );
+  const stays = [...own.flatMap((one) => one ?? []), ...batteriesOf(wiring, boxes)];
   const meter = wiring.joins ?? wiring.meter;
-  const batteries = (wiring.batteries ?? []).map((battery) => {
-    const { wideM, sideM } = batterySizeOf(battery);
-    return { place: battery.place, wideM: wideM + sideM };
-  });
   return [
     ...(meter === undefined ? [] : [{ place: meter, wideM: METER_ROOM_M }]),
-    ...moved,
-    ...batteries,
+    ...stays.map(({ place, size }) => ({ place, wideM: size.wideM + size.sideM })),
   ];
 }
 

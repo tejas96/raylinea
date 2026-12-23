@@ -29,8 +29,9 @@ export const uuidSchema = z.string().uuid();
 export const REQUEST_BODY_MAX_BYTES = 2 * 1_048_576;
 
 /**
- * The mark (`metadata`) of a route whose body grows with what a person makes: a big design takes far
- * longer on a slow phone line than any other request, so the client waits longer before it gives up.
+ * The mark (`metadata`) of a route whose body grows with what a person makes, or with the size of the
+ * site: a big design, or a height map of some MB that its source needs seconds for, takes far longer on a
+ * slow phone line than any other request, so the client waits longer before it gives up.
  */
 export const GROWING_BODY = { body: 'grows' } as const;
 export const bodyGrows = (route: { readonly metadata?: unknown }): boolean =>

@@ -9,11 +9,15 @@ import {
   type CableWork,
   cableFor,
   carriesIt,
+  losesTooMuch,
   lossPercent,
   needsHotKind,
   percentPerOhm,
+  pickOf,
+  thickList,
 } from './wiring-cable-size';
 import { type BoxId, type CableName, cableNameOf } from './wiring-ids';
+import { worksAt } from './wiring-lengths';
 import { type CableState, SPARE_TIMES } from './wiring-protect-grid';
 import type { StringRead } from './wiring-string-reads';
 
@@ -37,27 +41,29 @@ export interface CombinerWork {
   readonly state: CableState;
 }
 
-const HAIR = 1e-9;
-
 /** What a string does on its own way: its number and what its cable loses. */
 interface OwnWay {
   readonly string: string;
   readonly lossPercent: number;
 }
 
-/** What the strings of a combiner give together, and at which volts; `null` while a datasheet does not say. */
+/**
+ * What the strings of a combiner give together, and at which volts; `null` while a datasheet does not say.
+ * `mostA`: in a short circuit, or at work where optimisers make that more.
+ */
 function givenBy(
   first: StringRead | undefined,
   panel: PanelFacts | undefined,
   count: number,
-): { readonly shortA: number; readonly workA: number; readonly volts: number } | null {
+): { readonly mostA: number; readonly workA: number; readonly volts: number } | null {
   const span = first?.span ?? null;
-  if (first === undefined || span === null || panel?.iscA == null || panel.impA == null)
-    return null;
+  if (first === undefined || span === null || panel?.iscA == null) return null;
+  const at = worksAt(panel, span, first.panels.length);
+  if (at === null) return null;
   return {
-    shortA: panel.iscA * count,
-    workA: panel.impA * count,
-    volts: span.heldV ?? span.volts.hotV * first.panels.length,
+    mostA: Math.max(panel.iscA, at.amps) * count,
+    workA: at.amps * count,
+    volts: at.volts,
   };
 }
 
@@ -68,9 +74,11 @@ export function combinersWorked(
   reads: readonly StringRead[],
   { combiners, combinerStands }: Pick<WiringCables, 'combiners' | 'combinerStands'>,
   own: readonly OwnWay[],
-  { acCable, breaker, loss, strings: heat }: WiringMarketFacts,
+  facts: WiringMarketFacts,
 ): readonly CombinerWork[] {
   if (combiners.length === 0) return [];
+  const { breaker, loss, strings: heat } = facts;
+  const list = thickList(facts);
   const kinds = new Map((panels?.kinds ?? []).map(({ id, spec }) => [id, spec]));
   const rows = new Map((panels?.rows ?? []).map(({ id, kind }) => [id, kinds.get(kind)]));
   const byId = new Map(reads.map((read) => [read.string.id as string, read]));
@@ -88,10 +96,10 @@ export function combinersWorked(
     const first = byId.get(mine[0] ?? '');
     const given = givenBy(first, rows.get(first?.panels[0]?.row ?? ''), mine.length);
     if (given === null) return [];
-    const switchA = breakerOf(breaker, given.shortA);
+    const switchA = breakerOf(breaker, given.mostA);
     const metres = wayM * 2 * SPARE_TIMES;
     const work: CableWork = {
-      carryA: switchA ?? given.shortA * breaker.times,
+      carryA: switchA ?? given.mostA * breaker.times,
       heatC: wiring.air.hotC + heat.riseFrameC,
       percentPerOhm: percentPerOhm(given.workA, given.volts),
       metres,
@@ -99,15 +107,15 @@ export function combinersWorked(
     const mostOwn = Math.max(0, ...mine.map((id) => lossOf.get(id) ?? 0));
     const left = Math.max(loss.dcPercent - mostOwn, loss.dcPercent * LEAST_SHARE);
     const mm2 = picked.get(name);
-    const pick = mm2 === undefined ? cableFor(acCable, work, left) : { mm2, sideBySide: 1 };
+    const pick = mm2 === undefined ? cableFor(list, work, left, BESIDE_MOST) : pickOf(list, mm2);
     if (pick === null) return [];
-    const lost = lossPercent(acCable, pick, work);
+    const lost = lossPercent(list, pick, work);
     return [
       {
-        ...{ box, nth, amps: given.shortA, switchA, metres, pick },
+        ...{ box, nth, amps: given.mostA, switchA, metres, pick },
         ...{ lossPercent: lost, strings: mine.length },
-        ...{ cable: name, hotKind: needsHotKind(acCable, work.heatC) },
-        state: stateOf(carriesIt(acCable, pick, work), lost <= left + HAIR),
+        ...{ cable: name, hotKind: needsHotKind(list, work.heatC) },
+        state: stateOf(carriesIt(list, pick, work), !losesTooMuch(lost, left)),
       },
     ];
   });
@@ -118,3 +126,5 @@ const stateOf = (carries: boolean, right: boolean): CableState =>
 
 /** Where the strings lose nearly all of it themselves, the thick cable may still lose this share. */
 const LEAST_SHARE = 0.25;
+/** On a site of this size a few cables in one trench are everyday work. */
+const BESIDE_MOST = 4;

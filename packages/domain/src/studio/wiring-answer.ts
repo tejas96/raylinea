@@ -2,35 +2,21 @@ import type { CableLegs } from './cable-panels';
 import { wiringCablesOf } from './cable-router';
 import { outBy } from './cable-surfaces';
 import type { StudioDocument } from './document';
-import type { StudioWiring, WirePlace } from './wiring';
+import type { StudioWiring } from './wiring';
 import { choicesOf, countOf, documentOf, offersOf } from './wiring-answer-make';
 import { batterySizeOf } from './wiring-battery';
-import { placeGone, placeReadOf, standsUnder } from './wiring-box-place';
-import type { WiringGround } from './wiring-ground';
+import { placeGone, placeReadOf } from './wiring-box-place';
+import { sunHoursOf, type WiringGround } from './wiring-ground';
 import { homesOf } from './wiring-homes';
 import type { BoxId } from './wiring-ids';
 import { linesLaidOf } from './wiring-maker-lines';
 import type { BoxPlaceRead } from './wiring-place-read';
 import type { WallHours } from './wiring-shapes';
 import { type PlacedThing, standSizeOf } from './wiring-stand-size';
-import { floorOfHung, wallFootAt } from './wiring-wall-spots';
+import { wallFootAt } from './wiring-wall-spots';
 import type { WiringAskOf, WiringRouted, WiringWant, WiringWants } from './wiring-wants';
 
 /** What the wiring's worker answers (`T-M05-006`), over a design made ready once (`wiringGroundOf`). */
-
-/** How high a thing on its own stand is looked at. */
-const STAND_EYE_M = 1;
-
-/** The hours of sun a place gets a day; none inside a room. */
-function hoursAt({ surfaces, sunOn, openSun }: WiringGround, place: WirePlace): number {
-  if (place.on === 'inside' || (place.on === 'ground' && place.room === true)) return 0;
-  if (place.on === 'wall') {
-    const hung = floorOfHung(surfaces, place);
-    return hung === null ? 0 : sunOn(hung.wall, hung.alongM, hung.floorM).hours;
-  }
-  const floor = place.on === 'roof' ? surfaces.floors.find(({ id }) => id === place.roof) : null;
-  return openSun(place.at, (floor?.upAt(place.at) ?? 0) + STAND_EYE_M, floor?.roof ?? null);
-}
 
 function cablesOf(ground: WiringGround, ask: WiringAskOf<'cables'>): WiringRouted {
   const { wiring, legs, rules } = ask;
@@ -65,8 +51,7 @@ function placesOf(
     const others = all.filter((each) => each !== thing);
     const read = placeReadOf(document, surfaces, thing, others);
     const gone = placeGone(surfaces, thing.place);
-    // The hours are of the open roof: under panels their shade is what counts.
-    const hours = standsUnder(document, thing) ? 0 : hoursAt(ground, thing.place);
+    const hours = sunHoursOf(ground, document, thing);
     return { ...read, gone, hours };
   };
   return {

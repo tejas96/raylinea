@@ -4,6 +4,7 @@ import {
   type RenewFor,
   type StringId,
   type StudioWiring,
+  type WiredBattery,
 } from '@raylinea/domain';
 import type { AskedBox, WiringAskOf, WiringOn } from '@raylinea/domain/studio-kernel';
 import type { InverterOffered } from './inverter-kind-of';
@@ -28,43 +29,45 @@ export function linesAskOf(
   return { ...on, wiring, model, freeOnly: then.free };
 }
 
-const holdsBattery = (wiring: StudioWiring, box: BoxId): boolean => batteryAt(wiring, box) !== null;
+/** The inverters that go where fewer will stand, the last ones first: one with a battery of its own goes last. */
+function goingOf(wiring: StudioWiring, count: number): readonly BoxId[] {
+  const last = wiring.boxes.map(({ id }) => id).reverse();
+  const holds = (id: BoxId) => batteryAt(wiring, id) !== null;
+  const go = [...last.filter((id) => !holds(id)), ...last.filter(holds)];
+  return go.slice(0, Math.max(0, last.length - count));
+}
 
-/**
- * How many batteries go with the inverters that an act takes away: it asks a person first. `keep`: the strings
- * they made stay. The card of one that goes says it itself.
- */
-export function batteriesTaken(wiring: StudioWiring | null, then: RenewFor, keep: boolean): number {
-  if (wiring === null) return 0;
-  const held = wiring.boxes.filter(({ id }) => holdsBattery(wiring, id)).length;
+/** The inverters that an act takes away. `keep`: the strings that a person made stay, and their inverters too. */
+function boxesTaken(wiring: StudioWiring, then: RenewFor, keep: boolean): readonly BoxId[] {
+  const all = wiring.boxes.map(({ id }) => id);
   switch (then.to) {
     case 'offer':
-      return keep ? 0 : held;
+      return keep ? [] : all;
     case 'fewer':
-      return held;
+      return all;
     case 'small':
-      return then.free ? 0 : held;
+      return then.free ? [] : all;
     case 'count':
-      return Math.max(0, held - then.count);
+      return goingOf(wiring, then.count);
     case 'model':
-      return then.one === null ? Math.max(0, held - then.count) : 0;
+      return then.one === null ? goingOf(wiring, then.count) : [];
     case 'share':
     case 'without':
-      return 0;
+      return [];
   }
 }
 
-/** The inverters that stay where fewer will stand: one with a battery of its own goes last. */
-function stayingOf(
-  wiring: StudioWiring,
-  now: readonly AskedBox[],
-  count: number,
-): readonly AskedBox[] {
-  const holds = ({ was }: AskedBox) => was !== undefined && holdsBattery(wiring, was);
-  const last = [...now].reverse();
-  const go = [...last.filter((box) => !holds(box)), ...last.filter(holds)];
-  const gone = new Set(go.slice(0, Math.max(0, now.length - count)));
-  return now.filter((box) => !gone.has(box));
+/**
+ * The batteries that go with the inverters an act takes away: it asks a person first. The card of one
+ * inverter that goes says it itself.
+ */
+export function batteriesTaken(
+  wiring: StudioWiring | null,
+  then: RenewFor,
+  keep: boolean,
+): readonly WiredBattery[] {
+  if (wiring === null) return [];
+  return boxesTaken(wiring, then, keep).flatMap((box) => batteryAt(wiring, box) ?? []);
 }
 
 /**
@@ -88,6 +91,10 @@ export function shareAskOf(
     ...{ ...on, wiring, models, boxes, stays, sizes: [], keep: true },
     ...more,
   });
+  const staying = (count: number) => {
+    const gone = new Set(goingOf(wiring, count));
+    return now.filter(({ was }) => was === undefined || !gone.has(was));
+  };
   switch (then.to) {
     // Small ones are laid on lines: an ask of its own (`linesAskOf`).
     case 'fewer':
@@ -105,7 +112,7 @@ export function shareAskOf(
         { length: Math.max(0, then.count - now.length) },
         (): AskedBox => ({ model: last.model, setBy: 'system' }),
       );
-      const boxes = [...stayingOf(wiring, now, then.count), ...added];
+      const boxes = [...staying(then.count), ...added];
       if (then.same === true) return ask(boxes);
       const brand = models[last.model]?.brand;
       const sizes = catalog.filter((each) => each.brand === brand);
@@ -116,11 +123,11 @@ export function shareAskOf(
       if (picked === undefined) return null;
       const model = models.length;
       const { one } = then;
-      const staying = stayingOf(wiring, now, then.count);
+      const stay = staying(then.count);
       const boxes =
         one === null
           ? Array.from({ length: then.count }, (_, i): AskedBox => {
-              const was = staying[i]?.was;
+              const was = stay[i]?.was;
               return { ...(was === undefined ? {} : { was }), model, setBy: 'person' };
             })
           : now.map(

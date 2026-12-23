@@ -6,7 +6,6 @@ import type {
   BatteryCardView,
   BatteryTile,
   HybridView,
-  OfferView,
 } from '@raylinea/data/react';
 import { ShellGlyph } from '@raylinea/ui';
 import {
@@ -17,7 +16,6 @@ import {
   type WiringFacts,
 } from './StudioWiringCard';
 import { WiringAct, WiringNote, WiringRow } from './StudioWiringParts';
-import { inverterName } from './wiring-name';
 
 type Facts = { readonly facts: WiringFacts };
 
@@ -27,22 +25,27 @@ const sizeOf = ({ kwh, model }: BatteryTile, { say }: WiringFacts): string =>
 
 /** What still runs with it in a power cut. */
 function runsOf(
-  { backup, kwh }: BatteryTile,
+  { backup, kwh, fits }: BatteryTile,
   { say, words }: WiringFacts,
-  { same, alone }: { readonly same: boolean; readonly alone: boolean },
+  { same, offGrid }: { readonly same: boolean; readonly offGrid: boolean },
 ): TranslatedText {
   const said = words.wiring.battery;
-  if (backup === null) return kwh === null ? said.noSize : said.noBackup;
-  return said.runs(backup, same, alone ? say.kw(backup.kw) : null);
+  if (backup === null) {
+    if (fits === 'no') return said.refused;
+    if (fits === 'with_hybrid') return said.needs;
+    return kwh === null ? said.noSize : said.noBackup(offGrid);
+  }
+  // Off the grid nothing else feeds the house: the kW it gives is told too.
+  return said.runs(backup, same, offGrid ? say.kw(backup.kw) : null);
 }
 
-const keyOf = ({ pick }: BatteryTile): string => `${pick.key}:${pick.count}`;
+export const batteryKey = ({ pick }: BatteryTile): string => `${pick.key}:${pick.count}`;
 
 /** Each battery, or so many of one: its size, and what they do when the power goes. */
-function choicesOf(
+export function batteryChoices(
   tiles: readonly BatteryTile[],
   facts: WiringFacts,
-  alone: boolean,
+  offGrid: boolean,
 ): readonly WiringChoice<string>[] {
   const [first] = tiles;
   // Of two different ones a person must know which is which.
@@ -50,15 +53,19 @@ function choicesOf(
   return tiles.map((tile) => {
     const size = sizeOf(tile, facts);
     return {
-      key: keyOf(tile),
-      title: facts.words.wiring.bar.many(1, named ? `${tile.brand} ${size}` : size),
-      line: runsOf(tile, facts, { same: tile !== first && first?.backup != null, alone }),
+      key: batteryKey(tile),
+      title: facts.words.wiring.bar.many(1, named ? `${tile.brand} ${size}` : size, facts.say),
+      line: runsOf(tile, facts, { same: tile !== first && first?.backup != null, offGrid }),
     };
   });
 }
 
 /** Why the yes cannot be pressed yet, or that the battery could not be worked out. */
-function RoomNote({ facts, room, failed }: Facts & Pick<BatteryCardView, 'room' | 'failed'>) {
+export function RoomNote({
+  facts,
+  room,
+  failed,
+}: Facts & Pick<BatteryCardView, 'room' | 'failed'>) {
   const { battery } = facts.words.wiring;
   if (failed) {
     return (
@@ -94,7 +101,8 @@ function batteryAct({ facts, battery }: Facts & { battery: BatteryCardView }): W
   return {
     label: has ? said.change(size) : said.add(size),
     // Nothing to say yes to: the one that stands is picked, or no place is found for it yet.
-    off: (has && picked === tiles[0]) || (!picked.needs && room !== 'found'),
+    // One that needs another inverter goes on to the card that asks for it.
+    off: picked.fits !== 'with_hybrid' && ((has && picked === tiles[0]) || room !== 'found'),
   };
 }
 
@@ -111,22 +119,31 @@ export function StudioWiringBattery({ facts, battery }: Facts & { battery: Batte
   const said = words.wiring.battery;
   const { tiles, without, room, failed, coming } = battery;
   const picked = without ? undefined : tiles.find((tile) => tile.picked);
-  const none: WiringChoice<string> = { key: 'none', title: said.none, line: said.dark };
+  const none: WiringChoice<string> = {
+    key: 'none',
+    title: said.none,
+    line: battery.offGrid ? said.alone.dark : said.dark,
+  };
   return (
     <WiringChoices
       facts={facts}
       part="battery"
-      title={said.title(battery.nth)}
-      choices={[none, ...choicesOf(tiles, facts, false)]}
-      now={without ? 'none' : picked === undefined ? null : keyOf(picked)}
+      title={battery.offGrid ? said.alone.runs : said.title(battery.nth)}
+      choices={[none, ...batteryChoices(tiles, facts, battery.offGrid)]}
+      now={without ? 'none' : picked === undefined ? null : batteryKey(picked)}
       onPick={(key) => {
-        const tile = tiles.find((each) => keyOf(each) === key);
+        const tile = tiles.find((each) => batteryKey(each) === key);
         moves.battery(tile ?? 'none');
       }}
       hint={
-        picked === undefined
+        // The inverter goes where the battery needs another one: the next card says so.
+        picked === undefined || picked.fits !== 'here'
           ? null
-          : said.hint(staysOf(battery, facts), picked.backup?.sunOff === true, battery.brings)
+          : said.hint(staysOf(battery, facts), {
+              sunOff: picked.backup?.sunOff === true,
+              brings: battery.brings,
+              alone: battery.offGrid,
+            })
       }
       note={
         <>
@@ -144,7 +161,7 @@ export function StudioWiringBattery({ facts, battery }: Facts & { battery: Batte
           (picked !== undefined &&
             // The one that stands is not placed again.
             !(battery.has && picked === tiles[0]) &&
-            !picked.needs &&
+            picked.fits === 'here' &&
             room === 'coming'))
       }
       onClose={moves.close}
@@ -170,10 +187,14 @@ export function StudioWiringBatteries({ facts, batteries }: Facts & { batteries:
       <ul className="hg-wiring-list">
         {(batteries.rows ?? []).map((tile) => (
           <WiringRow
-            key={keyOf(tile)}
+            key={batteryKey(tile)}
             lead={<ShellGlyph name="battery" size="lg" tone="current" />}
-            title={words.wiring.bar.many(1, `${tile.brand} ${sizeOf(tile, facts)}`)}
-            line={tile.needs ? said.needs : runsOf(tile, facts, { same: false, alone: false })}
+            title={words.wiring.bar.many(1, `${tile.brand} ${sizeOf(tile, facts)}`, facts.say)}
+            line={
+              tile.fits === 'with_hybrid'
+                ? said.needs
+                : runsOf(tile, facts, { same: false, offGrid: batteries.offGrid })
+            }
             end={tile.picked ? <ShellGlyph name="check" size="md" tone="current" /> : null}
             onPress={() => studio.wiring.moves.battery(tile)}
           />
@@ -201,7 +222,14 @@ export function StudioWiringHybrid({ facts, hybrid }: Facts & { hybrid: HybridVi
       line: inverterKw === null ? null : said.otherWhy(say.kw(inverterKw)),
     });
   }
-  const stays = panels === null || strings === null ? null : said.stay(panels, strings);
+  const stays =
+    panels === null || strings === null
+      ? null
+      : said.stay(
+          { panels, strings, keeps: hybrid.keeps, beside: hybrid.beside },
+          inverterKw === null ? null : say.kw(inverterKw),
+        );
+  const working = panels === null || room === 'coming';
   return (
     <WiringChoices
       facts={facts}
@@ -210,6 +238,7 @@ export function StudioWiringHybrid({ facts, hybrid }: Facts & { hybrid: HybridVi
       choices={choices}
       hint={refused ? said.refused : stays}
       note={<RoomNote {...{ facts, room, failed }} />}
+      pending={working && !failed && !refused}
       act={(key) =>
         key === 'use'
           ? { label: said.use, off: refused || panels === null || room !== 'found' }
@@ -217,72 +246,6 @@ export function StudioWiringHybrid({ facts, hybrid }: Facts & { hybrid: HybridVi
       }
       onClose={moves.close}
       onChoose={(key) => (key === 'use' ? moves.batteryUse() : moves.openBatteries())}
-    />
-  );
-}
-
-/** The batteries of an offer with no meter (`E42`): how long each holds the house, and what it gives at most. */
-function aloneChoices(alone: AloneView, facts: WiringFacts) {
-  const { moves } = facts.studio.wiring;
-  const { none, noneWhy } = facts.words.wiring.battery.alone;
-  const picked = alone.tiles.find((tile) => tile.picked);
-  const nothing = !alone.coming && !alone.failed && alone.tiles.length === 0;
-  return {
-    choices: choicesOf(alone.tiles, facts, true),
-    now: picked === undefined ? null : keyOf(picked),
-    onPick: (key: string) => {
-      const tile = alone.tiles.find((each) => keyOf(each) === key);
-      if (tile !== undefined) moves.battery(tile);
-    },
-    note: nothing ? (
-      <WiringNote tone="amber" title={none} line={noneWhy} />
-    ) : (
-      <RoomNote facts={facts} room={alone.room} failed={alone.failed} />
-    ),
-  };
-}
-
-/** No line comes to the house (`E42`): which battery runs it, and the wiring that fills it. */
-export function AloneCard({
-  facts,
-  offer,
-  alone,
-}: Facts & { readonly offer: OfferView; readonly alone: AloneView }) {
-  const { studio, words, say } = facts;
-  const { moves } = studio.wiring;
-  const { battery, offer: said, bar, marks } = words.wiring;
-  const { figures } = offer;
-  const picked = offer.tiles.find((tile) => tile.picked);
-  const tiles = aloneChoices(alone, facts);
-  return (
-    <WiringChoices
-      facts={facts}
-      part="alone"
-      title={battery.alone.title}
-      {...tiles}
-      hint={
-        figures === null || picked === undefined
-          ? null
-          : battery.alone.hint(
-              inverterName(picked, words.wiring, say, picked.count),
-              marks.panels(offer.panels),
-              bar.line(figures.strings, null),
-            )
-      }
-      tools={
-        <>
-          <WiringAct
-            glyph="meter"
-            label={battery.alone.back}
-            onPress={() => moves.offGrid(false)}
-          />
-          <AllBatteries facts={facts} of={alone} />
-        </>
-      }
-      act={{ label: said.use, off: offer.state !== 'offered' || alone.room !== 'found' }}
-      pending={offer.working}
-      onClose={moves.closeOffer}
-      onChoose={moves.use}
     />
   );
 }

@@ -1,3 +1,4 @@
+import type { StudioDocument } from './document';
 import type { BatteryFacts, InverterModel, StudioWiring, WiredBattery } from './wiring';
 import type { BoxId } from './wiring-ids';
 import type { StandSize } from './wiring-stand-size';
@@ -119,6 +120,13 @@ export function batterySizeOf({ spec, count }: Pick<WiredBattery, 'spec' | 'coun
   };
 }
 
+/** What all its units hold together, in kWh; `null` where the datasheet is silent. */
+export const batteryHoldsKwh = ({
+  spec,
+  count,
+}: Pick<WiredBattery, 'spec' | 'count'>): number | null =>
+  spec.usableKwh == null ? null : spec.usableKwh * count;
+
 /** The battery of an inverter, or the one on the AC side. */
 export const batteryAt = (
   { batteries = [] }: Pick<StudioWiring, 'batteries'>,
@@ -139,10 +147,18 @@ export function batterySet(
   return now.length === 0 ? rest : { ...rest, batteries: now };
 }
 
-/** An offer is of new inverters: the battery of an old one goes with it, one on the grid's side stays. */
-export function withoutTheirs(wiring: StudioWiring): StudioWiring {
-  const { batteries, ...rest } = wiring;
-  if (batteries === undefined) return wiring;
+/**
+ * An offer is of new inverters: the battery of an old one goes with it, one on the grid's side stays. For a
+ * house that no line comes to, that one goes too, with the meter it stood beside.
+ */
+export function withoutTheirs(document: StudioDocument, offGrid: boolean): StudioDocument {
+  const { wiring } = document;
+  if (wiring === undefined) return document;
+  const { batteries: _theirs, ...rest } = wiring;
+  if (offGrid) {
+    const { meter: _meter, joins: _joins, ...alone } = rest;
+    return { ...document, wiring: alone };
+  }
   const onGrid = batteryAt(wiring, 'ac');
-  return onGrid === null ? rest : { ...rest, batteries: [onGrid] };
+  return { ...document, wiring: onGrid === null ? rest : { ...rest, batteries: [onGrid] } };
 }

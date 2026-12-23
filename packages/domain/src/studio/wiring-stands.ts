@@ -128,8 +128,9 @@ function inOneRow(
 ): (Stands & { readonly takes: TakenWall }) | null {
   if (row.some(({ size }) => size.onFloor === true)) return null;
   const wideM = row.reduce((sum, { room }) => sum + room.wideM, 0) + meterM;
-  const near = middleOf(row.flatMap(({ panels }) => panels));
-  const spot = rowSpot(ask, near, wideM, taken, before);
+  const served = row.flatMap(({ panels }) => panels);
+  const looked = { ...ask, panelsEach: served.length / row.length };
+  const spot = rowSpot(looked, middleOf(served), wideM, taken, before);
   if (spot === null) return null;
   // From the left, as a person who stands before the wall sees it.
   const by = rightAlong(spot.wall);

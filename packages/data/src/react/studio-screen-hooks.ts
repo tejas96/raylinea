@@ -283,6 +283,7 @@ export type * from './wiring-boards-shown';
 export type * from './wiring-drawn';
 export type { InverterNamed } from './wiring-inverter-name';
 export * from './wiring-look-at';
+export type { BoxTagged, WiringMark, WiringMarkSaid } from './wiring-mark';
 export * from './wiring-marks';
 export * from './wiring-marks-laid';
 export type * from './wiring-offer-shown';

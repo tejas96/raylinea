@@ -36,7 +36,7 @@ export function StudioWiringShade({ facts, shade }: { facts: WiringFacts; shade:
   if (own === null && more !== null && more.kw !== null) {
     choices.push({
       key: 'more',
-      title: bar.many(more.count, say.kw(more.kw)),
+      title: bar.many(more.count, say.kw(more.kw), say),
       line: words.own,
       art: <InverterArt count={more.count} />,
     });

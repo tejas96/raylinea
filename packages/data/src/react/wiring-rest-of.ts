@@ -96,7 +96,14 @@ export const inHandOf = (foot: WiringFoot | null) => ({
 });
 
 /** What Esc and the phone's back do: a new offer closes, a part closes, or the way leads back. */
-export function backOf(state: WiringStepState, foot: WiringFoot | null, leadsBack: boolean) {
+export function backOf(
+  state: WiringStepState,
+  foot: WiringFoot | null,
+  shown: WiringFootShown | null,
+  leadsBack: boolean,
+) {
+  // The meter's question in the offer's place: the way back is what its × does, the offer itself.
+  if (foot === null && shown?.kind === 'meter') return 'close';
   if (foot === null) return state.renewing ? 'offer' : null;
   return state.feet.length === 1 && leadsBack ? 'rest' : 'close';
 }

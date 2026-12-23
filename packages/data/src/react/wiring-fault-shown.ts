@@ -1,4 +1,4 @@
-import { type FaultKind, faultTone, type WiringFault } from '@raylinea/domain';
+import { cableNamed, type FaultKind, faultTone, type WiringFault } from '@raylinea/domain';
 import type { WiringWorks } from './use-wiring-works';
 import type { FaultShown } from './wiring-parts-shown';
 
@@ -10,14 +10,16 @@ export const faultShown = (fault: WiringFault): FaultShown => ({
   many: 1,
 });
 
-/** What strings may have in the same way, or inverters; `null` for a fault of anything else. */
+/** What strings may have in the same way, inverters, or combiner boxes; `null` for a fault of anything else. */
 const likeOf = (fault: WiringFault): string | null => {
   if ('box' in fault) return fault.kind;
   if (fault.kind === 'string') return fault.fault;
   if (fault.kind === 'shaded') return fault.kind;
-  return fault.kind === 'loses' && fault.string !== null ? fault.kind : null;
+  if (fault.kind !== 'loses') return null;
+  if (fault.string !== null) return fault.kind;
+  return cableNamed(fault.cable)?.of === 'combiner' ? 'combiner_loses' : null;
 };
-/** So many strings with one fault are one line, and so are so many inverters. */
+/** So many strings with one fault are one line, and so are so many inverters or combiner boxes. */
 const LIKE_FROM = 3;
 
 /** What every inverter may have in the same way: it is one thing to look at then, not one for each. */

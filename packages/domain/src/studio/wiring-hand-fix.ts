@@ -20,7 +20,7 @@ import {
 import type { StringId } from './wiring-ids';
 import { freeInputsOf } from './wiring-join';
 import type { WiringRules } from './wiring-lengths';
-import { leastPhase, phasesOn } from './wiring-phases';
+import { leastPhase, sunOn } from './wiring-phases';
 import type { PanelAt } from './wiring-runs';
 import {
   inputFitOf,
@@ -126,9 +126,9 @@ function cutShort(work: WiringWork, { strings }: Pair, { least, most }: PairSpan
   return length;
 }
 
-/** The same line's end, on the phase that carries the least as the work stands. */
+/** The same line's end, on the phase that gets the least sun power as the work stands. */
 const onLeast = (work: WiringWork, to: StringOnLine): StringOnLine =>
-  to.phase === undefined ? to : { ...to, phase: leastPhase(phasesOn(wiringOfWork(work))) };
+  to.phase === undefined ? to : { ...to, phase: leastPhase(sunOn(wiringOfWork(work))) };
 
 /**
  * A line with too many small inverters: the lines beside it take what is over, else a new line does.

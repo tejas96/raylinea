@@ -1,5 +1,5 @@
 import type { TranslatedText } from '@raylinea/contracts';
-import type { WiringAir, WiringCheck } from '@raylinea/domain';
+import type { CablePick, WiringAir, WiringCheck } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import { assembled } from './assembled';
 import { sentencesOf } from './list-of';
@@ -39,6 +39,8 @@ const NOTE = {
   meter1: /*i18n*/ { id: 'The meter is 1-phase' },
   meter3: /*i18n*/ { id: 'The meter is 3-phase' },
   told: /*i18n*/ { id: 'As told for this site' },
+  noMeter: /*i18n*/ { id: 'No meter: no line comes to the house' },
+  noMeterWhy: /*i18n*/ { id: 'Is there a meter? Tell us here' },
   phases: /*i18n*/ { id: '1-phase or 3-phase is not known' },
   phasesWhy: /*i18n*/ { id: 'Look at the meter, then tell us here' },
   noRule: /*i18n*/ { id: 'We know no volt limit for this country' },
@@ -72,10 +74,36 @@ const NOTE = {
   },
   bridgeWhy: /*i18n*/ { id: 'Put a small bridge over it, so nobody trips' },
   ground: /*i18n*/ { id: 'On the ground: 50 cm above the highest water' },
+  parts: /*i18n*/ { id: '{count, plural, one {# optimiser: {name}} other {# optimisers: {name}}}' },
+  partsWhy: /*i18n*/ { id: 'One under each panel in shade' },
+  shutParts: /*i18n*/ {
+    id: '{count, plural, one {# shut-off part: {name}} other {# shut-off parts: {name}}}',
+  },
+  shutPartsWhy: /*i18n*/ { id: 'One under each panel' },
   groundWhy: /*i18n*/ {
     id: 'Armoured cable, 60 cm deep, warning tape over it, 30 cm from other cables',
   },
 } as const;
+
+const METALS = {
+  copper: /*i18n*/ { id: '{size} copper' },
+  aluminium: /*i18n*/ { id: '{size} aluminium' },
+} as const;
+
+/**
+ * "10 mm², 16 mm² copper", or "2 × 300 mm² aluminium" side by side: a size alone may be bought in the wrong
+ * metal.
+ */
+export function sizesSaid(t: T, picks: readonly CablePick[], say: WiringFigures): TranslatedText {
+  const sizeOf = ({ mm2, sideBySide }: CablePick) =>
+    sideBySide > 1 ? `${say.number(sideBySide)} × ${say.mm2(mm2)}` : say.mm2(mm2);
+  const metals = [...new Set(picks.map(({ metal }) => metal))];
+  const said = metals.map((metal) => {
+    const sizes = picks.filter((pick) => pick.metal === metal);
+    return t(METALS[metal], { size: sizes.map(sizeOf).join(', ') });
+  });
+  return assembled(said.join(', '));
+}
 
 type NoteOf<Kind extends WiringCheck['kind']> = WiringCheck & { readonly kind: Kind };
 interface Note {
@@ -85,6 +113,7 @@ interface Note {
 
 /** The lines of these kinds, each in two: what it is, and what follows from it. */
 export const CHECK_NOTES = {
+  no_meter: (t: T): Note => ({ title: t(NOTE.noMeter), line: t(NOTE.noMeterWhy) }),
   no_load: (t: T): Note => ({ title: t(NOTE.load), line: t(NOTE.loadWhy) }),
   phases: (t: T, { phases }: NoteOf<'phases'>): Note =>
     phases === null
@@ -98,22 +127,25 @@ export const CHECK_NOTES = {
         : t(NOTE.volts, { volts: say.number(value) }),
     line: t(NOTE.sheet),
   }),
+  parts: (t: T, { count, name, shutsOff }: NoteOf<'parts'>): Note => ({
+    title: t(shutsOff ? NOTE.shutParts : NOTE.parts, { count, name }),
+    line: t(shutsOff ? NOTE.shutPartsWhy : NOTE.partsWhy),
+  }),
   combiners: (
     t: T,
-    { count, strings, switchA, pick }: NoteOf<'combiners'>,
+    { count, strings, switchA, picks }: NoteOf<'combiners'>,
     say: WiringFigures,
   ): Note => ({
     title: t(NOTE.combiners, { count, strings }),
     line:
       switchA === null
-        ? t(NOTE.combinersPast, { size: say.mm2(pick.mm2) })
-        : t(NOTE.combinersWhy, { amps: say.amps(switchA), size: say.mm2(pick.mm2) }),
+        ? t(NOTE.combinersPast, { size: sizesSaid(t, picks, say) })
+        : t(NOTE.combinersWhy, { amps: say.amps(switchA), size: sizesSaid(t, picks, say) }),
   }),
   battery_cable: (t: T, check: NoteOf<'battery_cable'>, say: WiringFigures): Note => {
     const { fuseA, guessed, pick, lossPercent } = check;
     const amps = say.amps(check.amps);
-    const size =
-      pick.sideBySide > 1 ? `${pick.sideBySide} × ${say.mm2(pick.mm2)}` : say.mm2(pick.mm2);
+    const size = sizesSaid(t, [pick], say);
     const fuse =
       fuseA === null
         ? t(NOTE.batteryFuseNone, { amps })

@@ -102,8 +102,8 @@ export function useWiringWorks(input: {
     () =>
       shown === null || read === null || cables === null
         ? null
-        : wiringWorkedOf(shown, shown.wiring, read, cables, rules, supply.phases),
-    [shown, read, cables, rules, supply.phases],
+        : wiringWorkedOf(shown, shown.wiring, read, cables, rules),
+    [shown, read, cables, rules],
   );
   const places = answer?.places ?? NO_PLACES;
   const batteries = answer?.batteries ?? NO_BATTERIES;

@@ -2,6 +2,7 @@ import {
   endsSwapped,
   freeJoined,
   type GroundUnderRow,
+  onMeter,
   type PanelAt,
   panelsLeftOut,
   panelsTakenOut,
@@ -57,7 +58,14 @@ export function wiringStringActs(
         acts.hold(null);
         return;
       }
-      const next = stringPainted(document, document.wiring, inHand, panels, on, rules);
+      const next = stringPainted(
+        document,
+        onMeter(document.wiring, acts.phases),
+        inHand,
+        panels,
+        on,
+        rules,
+      );
       acts.hold(done ? null : next);
       if (done) wiringChange(acts, () => next);
     },

@@ -10,6 +10,7 @@ import {
   WiringFailed,
 } from './StudioWiringCard';
 import { StringDot, StringPill, WiringAct, WiringNote, WiringRow } from './StudioWiringParts';
+import { batteriesSaid } from './wiring-name';
 
 /** A string in the list of all: its panels, where it ends and its cable; a press opens it and the view goes to it. */
 function StringLine({ row, facts }: { row: StringRow; facts: WiringFacts }) {
@@ -64,12 +65,13 @@ export function StudioWiringStrings({
   const words = facts.words.wiring;
   const all = strings.reduce((sum, { panels }) => sum + panels, 0);
   const lines = strings.filter(({ where }) => where === null).length;
+  const own = strings.length - lines;
   return (
     <WiringCard
       facts={facts}
       part="strings"
-      title={stringsAndLines(strings.length - lines, lines, words)}
-      sub={free > 0 ? words.bar.free(free) : words.string.list.allOn(all)}
+      title={stringsAndLines(own, lines, words)}
+      sub={free > 0 ? words.bar.free(free) : words.string.list.allOn(all, { strings: own, lines })}
       onClose={moves.close}
       foot={
         editable
@@ -122,23 +124,47 @@ export function StudioWiringRenew({
   const { moves } = facts.studio.wiring;
   const { renew } = facts.words.wiring.offer;
   const own = strings.length;
+  const all = batteriesSaid(batteries.all, facts);
+  if (!stay || own === 0) {
+    return (
+      <WiringCard
+        facts={facts}
+        part="renew"
+        title={own === 0 ? renew.battery(all) : renew.title(own)}
+        undo={false}
+        onClose={moves.close}
+        foot={{
+          act: (
+            <Button variant="primary" size="md" onClick={() => moves.renewKeep(false)}>
+              {own === 0 ? renew.goOn : renew.all}
+            </Button>
+          ),
+        }}
+      >
+        <WiringNote
+          tone="info"
+          glyph="undo"
+          title={own === 0 ? renew.back : renew.allWhy(all)}
+          line={null}
+        />
+      </WiringCard>
+    );
+  }
   const choices: readonly WiringChoice<'keep' | 'all'>[] = [
     {
       key: 'keep',
       title: renew.keep(own),
-      line: renew.keepWhy(batteries.keep),
+      line: renew.keepWhy(batteriesSaid(batteries.keep, facts)),
       art: <StringDots strings={strings} />,
     },
-    own === 0
-      ? { key: 'all', title: renew.goOn, line: renew.back }
-      : { key: 'all', title: renew.all, line: renew.allWhy(batteries.all) },
+    { key: 'all', title: renew.all, line: renew.allWhy(all) },
   ];
   return (
     <WiringChoices
       facts={facts}
-      choices={stay && own > 0 ? choices : choices.slice(1)}
+      choices={choices}
       part="renew"
-      title={own === 0 ? renew.battery(batteries.all) : renew.title(own)}
+      title={renew.title(own)}
       onClose={moves.close}
       onChoose={(key) => moves.renewKeep(key === 'keep')}
     />
@@ -191,6 +217,7 @@ export function StudioWiringFree({ facts, free }: { facts: WiringFacts; free: Fr
       choices={waysOf(free, facts)}
       pending={free.working}
       note={free.failed ? <WiringFailed facts={facts} /> : null}
+      act={(key) => (key === 'small' ? { label: words.small.use, off: false } : null)}
       onClose={moves.close}
       onChoose={moves.freePut}
     />

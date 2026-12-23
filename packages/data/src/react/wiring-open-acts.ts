@@ -27,6 +27,8 @@ export function footOfFault({ fault, many }: FaultShown, works: WiringWorks): Wi
   if (many === 1 || one === null) return one;
   // Of many the list says which: of the strings those that need a look first, of the inverters each its own.
   if (one.kind === 'move' || one.kind === 'box') return { kind: 'boxes' };
+  // Of combiner boxes no list tells: the first of them opens, and the line then counts one less.
+  if (one.kind === 'cable' && 'string' in fault && fault.string === null) return one;
   return one.kind === 'string' || one.kind === 'shade' || one.kind === 'cable'
     ? { kind: 'strings' }
     : one;
@@ -146,6 +148,7 @@ export function footOfCheck(check: WiringCheck, { wiring }: WiringWorks): Wiring
     case 'earth':
       return { kind: check.kind };
     case 'phases':
+    case 'no_meter':
       return { kind: 'meter' };
     case 'joins':
       return { kind: 'move', thing: { of: 'joins' } };

@@ -1,7 +1,7 @@
 import { type StudioScreen, type WiringFootShown, wiringPointsOf } from '@raylinea/data/react';
-import type { ModelPoint } from '@raylinea/domain';
-import { MathUtils } from 'three';
+import type { GroundPoint, ModelPoint } from '@raylinea/domain';
 import type { Facing, GroundBox } from './camera-poses';
+import { before, faceOf, houseFacing, overRoofs } from './wiring-facing';
 
 /** What the Wiring step asks the camera to look at (`T-M05-006`, boards `A1` to `A6`). */
 export interface WiringFrame {
@@ -24,20 +24,12 @@ export const noFrame: Frame = {
   named: false,
 };
 
-const RADIANS = MathUtils.DEG2RAD;
-/** From before a wall, and from the side of the house an inverter stands at: how far to its side, how far down. */
-const LOOK = {
-  near: { asideDeg: 14, tiltDeg: 76 },
-  house: { asideDeg: 42, tiltDeg: 48 },
-  move: { asideDeg: 24, tiltDeg: 58 },
-  roof: { asideDeg: 0, tiltDeg: 42 },
-} as const;
-/** Panels lean more to one side than to another from this on: about 5 degrees of tilt. */
-const LEANS = 0.1;
 /** The wall shown each side of an inverter, over its middle for its tag, and under it for its cables. */
 const WALL_ROOM_M = 1.3;
 const WALL_OVER_M = 0.6;
 const WALL_UNDER_M = 0.9;
+/** The ground shown before a battery, so its foot stands clear of the card. */
+const FLOOR_ROOM_M = 0.4;
 /** Inverters farther than this from the first are not in one look with it. */
 const TOGETHER_M = 8;
 /** The wall shown round the place in blue: enough of the house to know where it is. */
@@ -61,11 +53,15 @@ const LOOKS: {
   ...{ string: 'string', free: 'free', place: 'roof', earth: 'pits' },
 };
 
+/** What a card looks at: an offer off the grid is about its battery, and not about the house. */
+const lookOf = (foot: WiringFootShown) =>
+  foot.kind === 'offer' && foot.offer.alone !== null ? 'near' : LOOKS[foot.kind];
+
 /** The card has something of its own to look at. */
-export const looksAtOne = ({ kind }: WiringFootShown): boolean => LOOKS[kind] !== undefined;
+export const looksAtOne = (foot: WiringFootShown): boolean => lookOf(foot) !== undefined;
 
 /** The card is about inverters, seen close from before their wall. */
-export const looksNear = ({ kind }: WiringFootShown): boolean => LOOKS[kind] === 'near';
+export const looksNear = (foot: WiringFootShown): boolean => lookOf(foot) === 'near';
 
 /** The inverter a card is about, or of all of them the one that was touched; `null` for none in particular. */
 export const boxOf = (foot: WiringFootShown): string | null => {
@@ -74,6 +70,11 @@ export const boxOf = (foot: WiringFootShown): string | null => {
   if (foot.kind === 'board') return foot.board.near;
   return foot.kind === 'box' ? foot.box.box : null;
 };
+
+/** The cards that a battery is part of: what they ask about it must be in view. */
+const BATTERY_CARDS: ReadonlySet<Kind> = new Set([
+  ...(['battery', 'batteries', 'hybrid', 'remove', 'offer'] as const),
+]);
 
 /** The least and the most of some numbers, however many: a big site has more panels than a call takes. */
 const spanOf = (all: readonly number[]): readonly [number, number] =>
@@ -88,79 +89,54 @@ const boxRound = (at: readonly Pick<ModelPoint, 'east' | 'north'>[], room: numbe
   return { west: west - room, east: east + room, south: south - room, north: north + room };
 };
 
-/** From before a face that looks `faceDeg`, a little to its side; `side` -1 is its other side. */
-const before = (faceDeg: number, look: keyof typeof LOOK, side: 1 | -1 = 1): Facing => ({
-  turn: Math.PI - (faceDeg - side * LOOK[look].asideDeg) * RADIANS,
-  tilt: LOOK[look].tiltDeg * RADIANS,
-});
-
-/** The roofs seen from above, from the side the person looks from. */
-const OVER_ROOFS: Facing = { turn: null, tilt: LOOK.roof.tiltDeg * RADIANS };
+/** Whether two things are in one look. */
+const nearTo = (one: GroundPoint, other: GroundPoint): boolean =>
+  Math.hypot(one.east - other.east, one.north - other.north) < TOGETHER_M;
 
 /** The inverters of a card, close, from before the one it is about, else the first. */
-function nearFrame({ wiringDrawn: { boxes } }: StudioScreen, foot: WiringFootShown): Frame | null {
+function nearFrame(
+  { wiringDrawn: { boxes, things } }: StudioScreen,
+  foot: WiringFootShown,
+): Frame | null {
   const board = foot.kind === 'board' ? new Set(foot.board.boxes.map(({ box }) => box)) : null;
   const mine = board === null ? boxes : boxes.filter(({ id }) => board.has(id));
   const one = foot.kind === 'battery' ? foot.battery.box : boxOf(foot);
-  const first = one === null ? mine[0] : mine.find(({ id }) => id === one);
+  const stores = BATTERY_CARDS.has(foot.kind)
+    ? things.flatMap((each) =>
+        each.thing.of === 'battery' ? [{ ...each, joins: each.thing.joins }] : [],
+      )
+    : [];
+  // One on the grid's side stays where an inverter goes, and one of the inverter's own port comes before it.
+  const onGrid =
+    foot.kind === 'remove' || stores.some(({ joins }) => joins === one)
+      ? undefined
+      : stores.find(({ joins }) => joins === 'ac');
+  const box = one === null ? mine[0] : mine.find(({ id }) => id === one);
+  // It may stand by the meter, far from every inverter: it is what the card is about.
+  const first =
+    onGrid !== undefined && (box === undefined || !nearTo(box.pose.middle, onGrid.pose.middle))
+      ? onGrid
+      : box;
   if (first === undefined) return null;
-  const shown = one === null || foot.kind === 'boxes' || board !== null ? mine : [first];
+  const all = one === null || foot.kind === 'boxes' || board !== null;
+  const shown = all ? mine : mine.filter(({ id }) => id === one);
   const { middle, faceDeg } = first.pose;
-  const together = shown
-    .map(({ pose }) => pose.middle)
-    .filter((at) => Math.hypot(at.east - middle.east, at.north - middle.north) < TOGETHER_M);
+  // A card that is about a battery too shows it whole, where it stands near its inverter.
+  const batteries = stores.flatMap(({ joins, pose, size }) =>
+    (joins === 'ac' ? onGrid !== undefined : shown.some(({ id }) => id === joins))
+      ? [{ ...pose.middle, up: pose.middle.up - size.highM / 2 - FLOOR_ROOM_M }]
+      : [],
+  );
+  const together = [...shown.map(({ pose }) => pose.middle), ...batteries].filter((at) =>
+    nearTo(at, middle),
+  );
+  const footM = Math.min(middle.up - WALL_UNDER_M, ...together.map(({ up }) => up));
+  const topM = middle.up + WALL_OVER_M;
   return {
-    ...{ box: boxRound(together, WALL_ROOM_M), upM: middle.up + WALL_OVER_M },
-    dropM: WALL_OVER_M + WALL_UNDER_M,
+    ...{ box: boxRound(together, WALL_ROOM_M), upM: topM, dropM: topM - footM },
     facing: before(faceDeg, 'near'),
     ...{ whole: false, named: false },
   };
-}
-
-/** The bearing the thing in hand looks to, or the first inverter; `null` with none. */
-function faceOf({ wiringDrawn: { boxes, things } }: StudioScreen): number | null {
-  const at = [...boxes, ...things].find(({ picked }) => picked) ?? boxes[0] ?? things[0];
-  return at === undefined || at.pose.inside ? null : at.pose.faceDeg;
-}
-
-/** How wide the roofs stand on the screen, looked at with this turn. */
-function acrossOf(studio: StudioScreen, turn: number): number {
-  const corners = studio.shown?.roofs.flatMap((roof) => roof.corners) ?? [];
-  const across = corners.map(({ east, north }) => east * Math.cos(turn) + north * Math.sin(turn));
-  return across.length === 0 ? 0 : Math.max(...across) - Math.min(...across);
-}
-
-/** How far the panels lean to a person who looks with this turn: 0 for flat ones, and for tents. */
-function leanOf({ panelsDrawn }: StudioScreen, turn: number): number {
-  let [lean, count] = [0, 0];
-  for (const { model } of panelsDrawn.rows) {
-    for (const { side } of model.panels) {
-      const out = model.sides[side]?.normal;
-      if (out === undefined) continue;
-      // The person stands opposite to the way they look.
-      lean += out.east * Math.sin(turn) - out.north * Math.cos(turn);
-      count += 1;
-    }
-  }
-  return count === 0 ? 0 : lean / count;
-}
-
-/**
- * From the corner beside the inverter, so its wall and the panels show in one look: of the wall's two
- * corners, the one the panels lean to, for from the other they are thin lines. Where they lean to none, the
- * one that lays the roofs' long side across a wide window, and up a phone's.
- */
-function houseFacing(studio: StudioScreen): Facing | null {
-  const face = faceOf(studio);
-  if (face === null) return null;
-  const [one, other] = [before(face, 'house', 1), before(face, 'house', -1)];
-  const leans = leanOf(studio, one.turn ?? 0) - leanOf(studio, other.turn ?? 0);
-  if (Math.abs(leans) > LEANS) {
-    return leans > 0 ? one : other;
-  }
-  const wider = acrossOf(studio, one.turn ?? 0) - acrossOf(studio, other.turn ?? 0);
-  const wide = window.innerWidth > window.innerHeight;
-  return wider >= 0 === wide ? one : other;
 }
 
 /**
@@ -168,10 +144,13 @@ function houseFacing(studio: StudioScreen): Facing | null {
  * the empty roof round them, and never the way to a gate far off.
  */
 export function houseFrame(studio: StudioScreen): Frame {
+  const { boxes, things } = studio.wiringDrawn;
   const points = wiringPointsOf(studio.wiringDrawn, studio.panelsDrawn.rows, 'all');
   const { west, east, south, north } = boxRound(points, METER_NEAR_M);
-  // Read off the design: it is drawn only with the cables, after the house has been framed.
-  const at = studio.document?.wiring?.meter?.at;
+  // The lines of small inverters end at it, and an offer's is not saved yet. Else it is read off the design:
+  // it is drawn only with the cables, after the house has been framed.
+  const drawn = boxes.length > 0 ? undefined : things.find(({ thing }) => thing.of === 'meter');
+  const at = drawn?.pose.middle ?? studio.document?.wiring?.meter?.at;
   const near =
     at !== undefined && at.east > west && at.east < east && at.north > south && at.north < north;
   const meters = near ? [{ ...at, up: 0 }] : [];
@@ -220,12 +199,12 @@ export function frameOf(
   fromNear: boolean,
 ): Frame | null {
   const { wiringDrawn, panelsDrawn } = studio;
-  const look = LOOKS[foot.kind];
+  const look = lookOf(foot);
   const face = faceOf(studio);
   const points = (what: 'string' | 'free' | 'cable') =>
     wiringPointsOf(wiringDrawn, panelsDrawn.rows, what);
   // Seen from before a wall nothing of a roof shows: the camera goes up over it first.
-  const over = fromNear ? OVER_ROOFS : null;
+  const over = fromNear ? overRoofs : null;
   switch (look) {
     case 'near':
       return nearFrame(studio, foot);
@@ -252,7 +231,7 @@ export function frameOf(
       return pointsFrame(
         wiringDrawn.pits.map(({ at }) => ({ ...at, up: 0 })),
         PITS_ROOM_M,
-        OVER_ROOFS,
+        overRoofs,
       );
     case 'roof':
       return houseFrame(studio);

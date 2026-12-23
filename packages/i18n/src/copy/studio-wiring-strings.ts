@@ -54,6 +54,10 @@ const LIST = {
   allOn: /*i18n*/ {
     id: '{count, plural, one {The # panel is on a string} other {All # panels are on a string}}',
   },
+  allOnLine: /*i18n*/ {
+    id: '{count, plural, one {The # panel is on a line} other {All # panels are on a line}}',
+  },
+  allOnBoth: /*i18n*/ { id: 'All {count, number} panels are on a string or a line' },
   cable: /*i18n*/ { id: '{where} · {length} of cable' },
 } as const;
 
@@ -195,7 +199,9 @@ export function studioWiringStringsWords(t: T) {
     /** Strings that changed too and have no room in the line. */
     andMore: (count: number) => t(STRING.andMore, { count }),
     list: {
-      allOn: (count: number) => t(LIST.allOn, { count }),
+      /** `strings` and `lines`: how many of each the wiring has. */
+      allOn: (count: number, { strings, lines }: Readonly<Record<'strings' | 'lines', number>>) =>
+        t(lines === 0 ? LIST.allOn : strings === 0 ? LIST.allOnLine : LIST.allOnBoth, { count }),
       /** "Input 1 · 66 m of cable"; `length` `null` while the cables are worked out. */
       row: (at: TranslatedText, length: string | null): TranslatedText =>
         length === null ? at : t(LIST.cable, { where: at, length }),

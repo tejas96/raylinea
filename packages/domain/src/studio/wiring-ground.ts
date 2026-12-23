@@ -7,9 +7,11 @@ import type { RoofScene } from './roof-scene';
 import { roofSceneOf } from './roof-scene-build';
 import { heightAt } from './site-grid';
 import { layerAt, skylineAt, sunPassOf } from './site-skyline';
+import { standsUnder } from './wiring-box-place';
 import { plus } from './wiring-places';
 import type { CableWall } from './wiring-shapes';
-import { FRONT_M, HANGS_M, type WallSun } from './wiring-wall-spots';
+import type { PlacedThing } from './wiring-stand-size';
+import { FRONT_M, floorOfHung, HANGS_M, type WallSun } from './wiring-wall-spots';
 
 /**
  * The ground a wiring is laid on (`T-M05-006`): the design's walls, tops and shade, made ready once from
@@ -86,4 +88,24 @@ export function wiringGroundOf({ input, samples }: OfferWork): WiringGround {
         ? document
         : { ...document, panels: { ...document.panels, rows, kinds } },
   };
+}
+
+/** How high a thing on its own stand is looked at. */
+const STAND_EYE_M = 1;
+
+/** The hours of sun a thing gets a day where it stands; none in a room, and none under panels. */
+export function sunHoursOf(
+  { surfaces, sunOn, openSun }: WiringGround,
+  document: StudioDocument,
+  thing: PlacedThing,
+): number {
+  const { place } = thing;
+  if (place.on === 'inside' || (place.on === 'ground' && place.room === true)) return 0;
+  if (place.on === 'wall') {
+    const hung = floorOfHung(surfaces, place);
+    return hung === null ? 0 : sunOn(hung.wall, hung.alongM, hung.floorM).hours;
+  }
+  if (standsUnder(document, thing)) return 0;
+  const floor = place.on === 'roof' ? surfaces.floors.find(({ id }) => id === place.roof) : null;
+  return openSun(place.at, (floor?.upAt(place.at) ?? 0) + STAND_EYE_M, floor?.roof ?? null);
 }

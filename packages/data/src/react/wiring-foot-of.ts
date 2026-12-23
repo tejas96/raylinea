@@ -1,11 +1,20 @@
 import {
+  batteryAt,
   cableEndsOf,
   cableNamed,
   cableServes,
   endsOnBox,
+  type InHand,
   type StudioWiring,
   type WiringFoot,
 } from '@raylinea/domain';
+
+/** Whether a thing in hand still stands: a battery takes its switch for a power cut with it. */
+function thingThere(thing: InHand, wiring: StudioWiring): boolean {
+  if (thing.of === 'box') return wiring.boxes.some(({ id }) => id === thing.box);
+  if (thing.of === 'battery') return batteryAt(wiring, thing.joins) !== null;
+  return thing.of !== 'board' || thing.board.kind !== 'backup' || Boolean(wiring.batteries?.length);
+}
 
 /** Whether what a part at the foot is about is still in the wiring: an Undo may have taken it away. */
 export function stillThere(foot: WiringFoot, wiring: StudioWiring): boolean {
@@ -27,7 +36,7 @@ export function stillThere(foot: WiringFoot, wiring: StudioWiring): boolean {
     case 'place':
       return boxThere(foot.to.box);
     case 'move':
-      return foot.thing.of !== 'box' || boxThere(foot.thing.box);
+      return thingThere(foot.thing, wiring);
     case 'number':
       return foot.number.of !== 'inside' || boxThere(foot.number.box);
     case 'cable': {

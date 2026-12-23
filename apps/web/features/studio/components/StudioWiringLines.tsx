@@ -1,12 +1,17 @@
 'use client';
-import { useThree } from '@react-three/fiber';
+import { type RootState, useFrame, useThree } from '@react-three/fiber';
 import { memo, useEffect, useMemo } from 'react';
+import { Vector3 } from 'three';
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
 import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js';
+import { dotMetres } from './camera-limits';
 import type { LineSet } from './wiring-lines';
 
-/** Every line of one kind as one mesh (`T-M05-006`): as wide on the screen from far as from near. */
+/**
+ * Every line of one kind as one mesh (`T-M05-006`): as wide on the screen from far as from near, until they
+ * would fill a big roof.
+ */
 
 interface LineLook {
   /** How wide on the screen; `inM`: how wide on the house, so from near it is as thick as its pipe. */
@@ -18,7 +23,28 @@ interface LineLook {
   readonly colour?: string;
 }
 
+type Seen = Pick<RootState, 'camera' | 'size'>;
+
 const untouched = () => null;
+
+/**
+ * A dot of a line's width is never more than this on the house, in metres: from far the lines of a big roof
+ * get thinner, or they cover all of its panels. A house is never seen from so far.
+ */
+const DOT_M = 0.14;
+const LEAST_PX = 1;
+const middle = new Vector3();
+
+/** How many dots wide a line of `wide` is drawn, by how far the camera stands from the middle of its lines. */
+function wideFrom(wide: number, mesh: LineSegments2, { camera, size }: Seen): number {
+  if (mesh.geometry.boundingSphere === null) mesh.geometry.computeBoundingSphere();
+  if (mesh.geometry.boundingSphere === null) return wide;
+  const far = camera.position.distanceTo(
+    mesh.localToWorld(middle.copy(mesh.geometry.boundingSphere.center)),
+  );
+  return Math.min(wide, Math.max(LEAST_PX, (wide * DOT_M) / dotMetres(far, size.height)));
+}
+
 /** One dot of the screen nearer: more than that shines through a thin wall from behind, seen from far. */
 const NEARER = { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -8 } as const;
 
@@ -54,6 +80,9 @@ export const WiringLines = memo(function WiringLines({
     made.raycast = untouched;
     return made;
   }, [lines, wide, inM, opacity, order, colour]);
+  useFrame((seen) => {
+    if (mesh !== null && !inM) mesh.material.linewidth = wideFrom(wide, mesh, seen);
+  });
   useEffect(() => {
     invalidate();
     return () => {

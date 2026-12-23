@@ -23,7 +23,9 @@ export function orderAlongWalls(
     0,
   );
   const at = sizes.map((size, i) => {
-    const spot = bestWallSpot(ask, middleOf(panelsOf[i] ?? []), size.wideM + size.sideM, []);
+    const panels = panelsOf[i] ?? [];
+    const looked = { ...ask, panelsEach: panels.length };
+    const spot = bestWallSpot(looked, middleOf(panels), size.wideM + size.sideM, []);
     if (spot === null) return { i, wall: walls.length, alongM: 0 };
     const wall = (walls.indexOf(spot.wall) - first + walls.length) % walls.length;
     return { i, wall, alongM: rightAlong(spot.wall) * spot.alongM };

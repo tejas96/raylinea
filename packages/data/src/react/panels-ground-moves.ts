@@ -18,9 +18,9 @@ import type { PlaceAsked } from './use-empty-place';
 import type { PanelWays } from './use-panel-ways';
 import { LEVEL, type PanelsPlace, shutOn, takesOf } from './use-panels-place';
 
-/** The step where what stands in the way is changed: a thing's, or the inverter's. */
+/** The step where what stands in the way is changed: a thing's, or that of an inverter or a battery. */
 function inTheWay(reason: EmptyReason): readonly ChangeAt[] {
-  if (reason.kind === 'box') return [{ box: reason.box }];
+  if ('stood' in reason) return [{ stood: reason.stood }];
   return 'thing' in reason ? [{ thing: reason.thing }] : [];
 }
 
@@ -101,7 +101,7 @@ export function placeGroundMoves(context: {
         return changeAt({ roof: on, ...(reason.kind === 'photo' ? { side: reason.side } : {}) });
       case 'move_thing':
       case 'change_thing':
-      case 'move_box':
+      case 'move_stood':
         return inTheWay(reason).forEach(changeAt);
       case 'turn_on':
         return reason.kind === 'side_off' ? openLaying(on, { sidesOff: reason.others }) : undefined;

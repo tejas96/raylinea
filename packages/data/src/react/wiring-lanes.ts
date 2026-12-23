@@ -77,33 +77,48 @@ function cornerOf(before: ModelPoint, after: ModelPoint): ModelPoint {
   };
 }
 
-/** A way's points in its lane, `acrossM` from the path; `joins`: at its end it is back on the path itself. */
-export function pointsInLane(
-  { from, pieces }: CableWay,
-  acrossM: number,
-  joins = false,
-): readonly ModelPoint[] {
-  const points = [from, ...pieces.map(({ to }) => to)];
-  if (acrossM === 0) return points;
-  // A piece that stands straight out of its surface has no side of its own: it goes on as the one before.
+/**
+ * The side of each piece the lane lies on, told from the inverter: there the ways lie beside each other, and
+ * told from its far end, one that turned back on the roof would come down in another's lane.
+ */
+function sidesOf(
+  { pieces }: CableWay,
+  points: readonly ModelPoint[],
+  out: boolean,
+): readonly (ModelPoint | null)[] {
+  const sides = pieces.map(({ to, flat }, i) => acrossPiece(points[i] ?? to, to, flat));
+  const fromBox = (each: readonly (ModelPoint | null)[]) => (out ? each : [...each].reverse());
   let last: ModelPoint | null = null;
   let hand = 1;
-  const sides = pieces.map(({ to, flat }, i) => {
-    const side = acrossPiece(points[i] ?? from, to, flat);
-    if (side === null) return last;
-    if (last !== null && along(last, side) * hand < TURN_BACK) hand = -hand;
-    last = { east: side.east * hand, north: side.north * hand, up: side.up * hand };
-    return last;
-  });
+  return fromBox(
+    fromBox(sides).map((side) => {
+      // A piece that stands straight out of its surface has no side of its own: it goes on as its neighbour.
+      if (side === null) return last;
+      if (last !== null && along(last, side) * hand < TURN_BACK) hand = -hand;
+      last = { east: side.east * hand, north: side.north * hand, up: side.up * hand };
+      return last;
+    }),
+  );
+}
+
+/**
+ * A way's points in its lane, `acrossM` from the path. One of the grid's side goes `out` of the inverter, and
+ * at its end it is back on the path itself.
+ */
+export function pointsInLane(way: CableWay, acrossM: number, out = false): readonly ModelPoint[] {
+  const { from, pieces } = way;
+  const points = [from, ...pieces.map(({ to }) => to)];
+  if (acrossM === 0) return points;
+  const sides = sidesOf(way, points, out);
   const first = sides.find((side) => side !== null);
   if (first === undefined) return points;
   const end = points.length - 1;
   return points.map((at, i) => {
-    if (joins && i === end) return at;
+    if (out && i === end) return at;
     const before = sides[i - 1] ?? sides[i] ?? first;
     const flat = pieces[i - 1]?.flat ?? pieces[i]?.flat;
-    // The last piece of one that joins lies on the path: only the piece before it is still in its lane.
-    const after = joins && i === end - 1 ? null : sides[i];
+    // The last piece of that one lies on the path: only the piece before it is still in its lane.
+    const after = out && i === end - 1 ? null : sides[i];
     const corner = cornerOf(before, after ?? before);
     const side = flat === undefined ? corner : onEdge(corner, flat, pieces[i]?.flat ?? flat);
     return {

@@ -20,7 +20,8 @@ export type WiringNumber =
 
 /** What a new share of the roof was asked for: it waits while a person says what of their own work stays. */
 export type RenewFor =
-  | { readonly to: 'offer' }
+  /** `onMeter`: a house that was wired without one has a meter after all. */
+  | { readonly to: 'offer'; readonly onMeter?: true }
   | { readonly to: 'share' }
   /** So many inverters, of the size that fits the number; `same`: one more of the ones that stand. */
   | { readonly to: 'count'; readonly count: number; readonly same?: true }
@@ -112,8 +113,11 @@ export interface WiringStepState {
   readonly offGrid: boolean | null;
   /** The battery looked at on an offer off the grid; `null`: the studio's own. */
   readonly battery: BatteryPick | null;
-  /** × on the meter's question: the offer guesses its phases, and its last number asks again. */
-  readonly phaseLater: boolean;
+  /**
+   * The meter's question: `first` stands by itself before the first wiring; × makes it `later`, and the
+   * offer guesses its phases; a press on the offer's last number makes it `asked`.
+   */
+  readonly phaseAsk: 'first' | 'later' | 'asked';
   /** The string that got a part under its panels in shade just now: the bar says it once. */
   readonly won: StringId | null;
   /** How many times *Try again* was pressed: each asks the maker anew. */
@@ -132,7 +136,7 @@ export const WIRING_STEP_START: WiringStepState = {
   fewer: null,
   offGrid: null,
   battery: null,
-  phaseLater: false,
+  phaseAsk: 'first',
   won: null,
   tries: 0,
   last: null,
@@ -214,7 +218,8 @@ export function wiringStepAfter(state: WiringStepState, event: WiringStepEvent):
       return { ...state, ...CLOSED, declined: false };
     case 'renew':
       // The meter told on an offer before is that offer's: this one starts from where it stands.
-      return { ...state, ...CLOSED, renewing: true, meter: null };
+      // So is the question of the meter: it is asked again only where a person presses for it.
+      return { ...state, ...CLOSED, renewing: true, meter: null, phaseAsk: 'first' };
     case 'fewer':
       return { ...state, ...CLOSED, declined: false, renewing: true, fewer: event.panels };
     case 'offer_closed':
@@ -228,13 +233,13 @@ export function wiringStepAfter(state: WiringStepState, event: WiringStepEvent):
     case 'meter':
       return { ...state, meter: event.place };
     case 'phase_later':
-      return { ...state, phaseLater: true };
+      return { ...state, phaseAsk: 'later' };
     case 'off_grid':
       return { ...state, feet: [], pick: 'best', offGrid: event.offGrid, battery: null };
     case 'battery':
       return { ...state, feet: [], battery: event.pick };
     case 'phase_asked':
-      return { ...state, phaseLater: false };
+      return { ...state, phaseAsk: 'asked' };
     case 'won':
       return { ...state, feet: [], won: event.string };
     case 'supply_told':

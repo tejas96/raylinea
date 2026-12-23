@@ -102,8 +102,16 @@ function basisOf(upWay: Vector3, along: Vector3): boolean {
 }
 
 /**
+ * How far a plain box of at least `leastM` goes down, so it grows below its bar only: seen from far, the
+ * thick steel of a big roof would else come through the panels that lie on it.
+ */
+export const boxDropOf = (heightM: number, leastM: number): number =>
+  Math.max(leastM - heightM, 0) / 2;
+
+/**
  * Bar `i`: its section across `x` (width) and `y` (height), its length along `z`. `widthM` and
- * `heightM` scale a plain box to the section's size; a true section keeps its own (1).
+ * `heightM` scale a plain box to the section's size; a true section keeps its own (1). `dropM` lets one
+ * drawn thicker than its bar down by so much.
  */
 export function barMatrixOf(
   parts: SteelPartsDrawn,
@@ -111,6 +119,7 @@ export function barMatrixOf(
   widthM = 1,
   heightM = 1,
   out = new Matrix4(),
+  dropM = 0,
 ): Matrix4 {
   const { bars } = parts;
   scene(bars.from, i, from);
@@ -118,6 +127,7 @@ export function barMatrixOf(
   const run = to.clone().sub(from);
   const long = run.length();
   basisOf(scene(bars.up, i, new Vector3()), run);
+  from.addScaledVector(up, -dropM);
   return out
     .makeBasis(side.multiplyScalar(widthM), up.multiplyScalar(heightM), way.multiplyScalar(long))
     .setPosition(from);

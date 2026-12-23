@@ -33,7 +33,7 @@ export * from './wiring-lines';
 export * from './wiring-lost';
 export * from './wiring-news';
 export * from './wiring-optimisers';
-export { acKwOf } from './wiring-phases';
+export { acKwOf, onMeter } from './wiring-phases';
 export * from './wiring-place-read';
 export { wiringToCentimetre } from './wiring-places';
 export * from './wiring-protect';

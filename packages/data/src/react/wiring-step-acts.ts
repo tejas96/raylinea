@@ -29,7 +29,6 @@ type StepActs = Pick<
   | 'pick'
   | 'use'
   | 'phase'
-  | 'phaseLater'
   | 'phaseAsk'
   | 'retry'
   | 'close'
@@ -92,10 +91,11 @@ export function wiringStepActs(input: {
       share.forget();
       dispatch({ type: 'renew' });
       if (then.to === 'fewer') dispatch({ type: 'fewer', panels: then.panels });
+      else if (then.onMeter) dispatch({ type: 'off_grid', offGrid: false });
     } else share.run(then.to === 'offer' ? { to: 'share' } : then, stays);
   };
   const asked = (then: RenewFor) => {
-    if (handTaken(wiring, then).length > 0 || batteriesTaken(wiring, then, false) > 0) {
+    if (handTaken(wiring, then).length > 0 || batteriesTaken(wiring, then, false).length > 0) {
       dispatch({ type: 'over', foot: { kind: 'renew', then } });
     } else run(then, []);
   };
@@ -139,10 +139,14 @@ export function wiringStepActs(input: {
       if (done) dispatch({ type: 'taken' });
     },
     phase: (phases) => {
-      if (foot?.kind === 'meter' && foot.now === phases) dispatch({ type: 'close' });
-      else supply.tell({ supplyPhase: phases === 1 ? 'single' : 'three' });
+      const now = foot?.kind === 'meter' ? foot.now : null;
+      // Told of a house that was wired without one: its wiring is offered anew, for that meter.
+      const joins = !offering && wiring?.grid === 'none';
+      const after = joins ? () => asked({ to: 'offer', onMeter: true }) : null;
+      if (now !== phases) supply.tell({ supplyPhase: phases === 1 ? 'single' : 'three' }, after);
+      else if (after === null) dispatch({ type: 'close' });
+      else after();
     },
-    phaseLater: () => dispatch({ type: 'phase_later' }),
     phaseAsk: () => dispatch({ type: 'phase_asked' }),
     retry: () => {
       for (const read of input.again) read?.();
@@ -153,9 +157,11 @@ export function wiringStepActs(input: {
       letGo();
       share.forget();
       supply.forget();
-      // In the offer's own place there is nothing under it: the offer closes with it.
-      const inOffer = foot?.kind === 'phases' && foot.inOffer;
-      dispatch(inOffer ? { type: 'offer_closed' } : { type: 'close', foot: input.top });
+      // In the offer's own place there is nothing under it: the offer closes with it, or guesses the meter.
+      const { top } = input;
+      if (top === null && foot?.kind === 'meter') dispatch({ type: 'phase_later' });
+      else if (foot?.kind === 'phases' && foot.inOffer) dispatch({ type: 'offer_closed' });
+      else dispatch({ type: 'close', foot: top });
     },
     count: (count) => {
       // From the card of the only one: the card of all shows both, and says which size fits the two.

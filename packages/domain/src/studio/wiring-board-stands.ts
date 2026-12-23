@@ -21,7 +21,7 @@ import { minus, plus } from './wiring-places';
 import { panelsOfRuns } from './wiring-runs';
 import { wiringSiteOf } from './wiring-site';
 import { type AcBoard, acBoardsOf, mainBoardsOf } from './wiring-sources';
-import { BOARD_ROOM_M, SMALL_CASE, standSizeOf } from './wiring-stand-size';
+import { BOARD_ROOM_M, SMALL_CASE, type StandSize, standSizeOf } from './wiring-stand-size';
 import { freeStands, type StandsOn } from './wiring-stands-free';
 import { wallOfPlace } from './wiring-wall-spots';
 
@@ -71,20 +71,33 @@ interface InTheWay {
 
 const small = (place: WirePlace): InTheWay => ({ place, wideM: SMALL_CASE.wideM });
 
-/** What stands along the walls: each inverter with the cables that come down beside it, and each battery. */
-function inTheWay({ boxes, models, strings, batteries = [] }: StudioWiring): readonly InTheWay[] {
-  const onBox = new Map<BoxId, number>();
-  for (const { to } of strings) if (endsOnBox(to)) onBox.set(to.box, (onBox.get(to.box) ?? 0) + 1);
+const sizeOf = ({ models }: Pick<StudioWiring, 'models'>, { model }: WiredBox): StandSize => {
+  const spec = models.find(({ id }) => id === model)?.spec;
+  return spec === undefined ? SMALL_CASE : standSizeOf(spec);
+};
+
+/** Each inverter, with what its cables take beside it, and each battery. */
+function casesOf(wiring: StudioWiring, cablesM: (box: BoxId) => number): readonly InTheWay[] {
   return [
-    ...boxes.map(({ id, model, place }): InTheWay => {
-      const spec = models.find((each) => each.id === model)?.spec;
-      const { wideM } = spec === undefined ? SMALL_CASE : standSizeOf(spec);
-      return { place, wideM: wideM + 2 * cablesReachM(cablesOfBox(onBox.get(id) ?? 0)) };
-    }),
-    ...batteries.map(
+    ...wiring.boxes.map(
+      (box): InTheWay => ({
+        place: box.place,
+        wideM: sizeOf(wiring, box).wideM + cablesM(box.id),
+      }),
+    ),
+    ...(wiring.batteries ?? []).map(
       (battery): InTheWay => ({ place: battery.place, wideM: batterySizeOf(battery).wideM }),
     ),
   ];
+}
+
+/** What stands along the walls: each inverter with the cables that come down beside it, and each battery. */
+function inTheWay(wiring: StudioWiring): readonly InTheWay[] {
+  const onBox = new Map<BoxId, number>();
+  for (const { to } of wiring.strings) {
+    if (endsOnBox(to)) onBox.set(to.box, (onBox.get(to.box) ?? 0) + 1);
+  }
+  return casesOf(wiring, (box) => 2 * cablesReachM(cablesOfBox(onBox.get(box) ?? 0)));
 }
 
 const clearOf =
@@ -109,20 +122,31 @@ function besideMeter(
   return clear.find((place) => onItsWall(surfaces, place)) ?? firstOn(surfaces, places);
 }
 
-/** Beside a box, clear of the free space it needs. */
+/**
+ * Beside a box, clear of the free space it needs. In a row that left no room for a board, as one with no meter
+ * near it, the board stands at the nearest free place along the wall.
+ */
 function besideBox(
-  { models }: StudioWiring,
+  wiring: StudioWiring,
   surfaces: CableSurfaces,
   box: WiredBox,
+  taken: readonly InTheWay[],
 ): WirePlace | null {
-  const spec = models.find(({ id }) => id === box.model)?.spec;
-  if (spec === undefined) return null;
-  const { wideM, sideM } = standSizeOf(spec);
+  const { wideM, sideM } = sizeOf(wiring, box);
   const byM = (wideM + sideM + BOARD_ROOM_M) / 2;
-  return firstOn(surfaces, [besideOf(box.place, byM), besideOf(box.place, -byM)]);
+  const places = [besideOf(box.place, byM), besideOf(box.place, -byM)];
+  const clear = clearOf(
+    casesOf(wiring, () => 0).filter(({ place }) => place !== box.place),
+    0,
+  );
+  return (
+    places.find((place) => clear(place) && onItsWall(surfaces, place)) ??
+    freeBeside(surfaces, box.place, box.place.at, taken) ??
+    firstOn(surfaces, places)
+  );
 }
 
-/** The nearest free place beside the meter for one more small case, the side away from the inverters first. */
+/** The nearest free place beside the meter, or a box, for one more small case: away from the inverters first. */
 function freeBeside(
   surfaces: CableSurfaces,
   meter: WirePlace,
@@ -231,7 +255,7 @@ export function gridStandsOf(
   const ownOf = ({ board: { boxes }, from }: AcBoard): WirePlace | null => {
     if (list.length === 1 && nearMeter !== null) return nearMeter;
     const middle = wiring.boxes.find(({ id }) => id === boxes[Math.floor((boxes.length - 1) / 2)]);
-    if (middle !== undefined) return besideBox(wiring, surfaces, middle) ?? middle.place;
+    if (middle !== undefined) return besideBox(wiring, surfaces, middle, taken) ?? middle.place;
     return byLines(from);
   };
   const places = list.map((each, i) => {

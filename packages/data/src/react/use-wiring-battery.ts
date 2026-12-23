@@ -25,7 +25,7 @@ import type { PanelGround } from './use-panel-design';
 import { useWiringAsk } from './use-wiring-ask';
 import { useWiringBatteries } from './use-wiring-catalog';
 import { handTaken } from './wiring-bar-view';
-import { type BatteryRoom, samePick, standingPick } from './wiring-battery-shown';
+import { type BatteryRoom, samePick, specOf, standingPick } from './wiring-battery-shown';
 import { shareAskOf } from './wiring-share-ask';
 
 /** The batteries of the catalog for one inverter, and the wiring with the one a person looks at. */
@@ -42,6 +42,8 @@ export interface WiringBatteryRead {
   readonly room: BatteryRoom;
   /** The wiring that it joins: the one that stands, or the one with the inverter it needs. */
   readonly base: StudioWiring | null;
+  /** The wiring as it is without what is looked at. */
+  readonly stood: StudioWiring | null;
   /** The battery that is there now. */
   readonly has: WiredBattery | null;
   /** The panels cannot go on the inverter that the battery needs. */
@@ -69,11 +71,6 @@ export function batteryLookedOf(foot: WiringFoot | null): BatteryLooked | null {
   return { box: foot.box, pick: foot.pick, leastHours: 0, swaps: foot.kind === 'hybrid' };
 }
 
-const specOf = ({ boxes, models }: StudioWiring, id: BoxId) => {
-  const model = boxes.find((box) => box.id === id)?.model;
-  return models.find((each) => each.id === model) ?? null;
-};
-
 /** Where the thing stands that a battery goes beside: its inverter, or what the lines of small ones end at. */
 const besideOf = (
   { boxes, joins, meter }: StudioWiring,
@@ -93,7 +90,7 @@ function hybridsOf(
   });
 }
 
-/** The offer a person looks at: the one pressed, else the studio's own. */
+/** The offer a person looks at: the one pressed, else the one that stands, else the studio's own. */
 function lookedAt(
   { pick, swaps }: BatteryLooked,
   ask: BatteriesAsk,
@@ -101,16 +98,17 @@ function lookedAt(
   has: WiredBattery | null,
 ): BatteryOffer | null {
   if (pick === 'none') return null;
-  // The one that stands stays as it is, with its own place.
-  if (has !== null && (pick === null || samePick(pick, standingPick(has)))) return null;
-  // Nobody pressed yet: the studio's own is looked at.
-  if (pick === null) return offers[0] ?? null;
-  const battery = ask.batteries.find(({ key }) => key === pick.key);
+  const stands = has === null ? null : standingPick(has);
+  // Nobody pressed yet: the one that stands is looked at, else the studio's own.
+  const at = pick ?? stands;
+  if (at === null) return offers[0] ?? null;
+  const needs = offers.find(({ key }) => key === at.key)?.hybrid ?? null;
+  // One that stands and works stays as it is, with its own place.
+  if (stands !== null && needs === null && !swaps && samePick(at, stands)) return null;
+  const battery = ask.batteries.find(({ key }) => key === at.key);
   if (battery === undefined) return null;
-  const needs = offers.find(({ key }) => key === pick.key)?.hybrid ?? null;
-  const hybrid =
-    swaps || needs !== null ? (ask.hybrids.find(({ key }) => key === needs) ?? null) : null;
-  return batteryOffered(battery, pick.count, hybrid, ask);
+  const hybrid = needs === null ? null : ask.hybrids.find(({ key }) => key === needs);
+  return batteryOffered(battery, at.count, hybrid ?? null, ask);
 }
 
 interface AskedOn {
@@ -271,7 +269,7 @@ export function useWiringBattery(input: BatteryInput): WiringBatteryRead {
   );
   return {
     ...{ batteries, offers, looked: picked, draft: none ?? at.draft, room: at.room },
-    ...{ base, has },
+    ...{ base, has, stood: wiring },
     own: [offers?.[0], twice].flatMap((offer) => offer ?? []),
     ...{ refused: swap.refused, failed: failed || swap.failed || at.failed, again },
   };

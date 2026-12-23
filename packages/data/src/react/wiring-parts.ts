@@ -26,10 +26,10 @@ import {
   partsOffered,
   phasesViewOf,
   removeViewOf,
+  renewViewOf,
   shadeViewOf,
   smallOf,
 } from './wiring-ask-views';
-import { chipsOf, handTaken } from './wiring-bar-view';
 import { batteriesViewOf, batteryCardOf, hybridViewOf } from './wiring-battery-view';
 import { boardNear, boardViewOf } from './wiring-boards-view';
 import { boxCardOf, boxesViewOf, placeViewOf } from './wiring-box-view';
@@ -41,7 +41,6 @@ import { numberViewOf } from './wiring-number-view';
 import { type ModelsInUse, modelRowsOf } from './wiring-offer-view';
 import { footOfCheck, footOfFault, footOfOffered } from './wiring-open-acts';
 import type { CheckRow, WiringFootShown } from './wiring-screen-view';
-import { batteriesTaken } from './wiring-share-ask';
 import { stringCardOf, stringRowsOf } from './wiring-string-view';
 
 /** Where the sliders of the air start when no station says it: a person then moves them. */
@@ -88,7 +87,7 @@ type PartOf = {
 };
 
 const biggest = ({ works, choices, facts }: PartsFrom) =>
-  biggerOf(choices, facts.models ?? [], works);
+  biggerOf(choices, facts.models ?? [], works, facts.supply.phases);
 
 /** Every fault with where a press on it leads, for this person now. */
 function faultRowsOf({ works, stands, editable }: PartsFrom) {
@@ -120,6 +119,8 @@ const PARTS: PartOf = {
     return box === null ? null : { kind: 'box', box };
   },
   boxes: ({ near = null }, { works, facts, shared, share }) => {
+    // Small ones took their place: each line has a card of its own.
+    if (works.wiring.boxes.length === 0) return null;
     const { last, working, aim } = share;
     const counted = { now: shared.counted, last, working, aim };
     const boxes = boxesViewOf(works, facts.rules, counted, facts.models ?? []);
@@ -172,8 +173,10 @@ const PARTS: PartOf = {
   },
   diesel: (_foot, { works }) => ({ kind: 'diesel', has: works.wiring.diesel ?? null }),
   earth: (_foot, { facts }) => ({ kind: 'earth', pits: facts.rules.facts.earth.pits }),
-  meter: (_foot, { facts, supply }) => ({
-    ...{ kind: 'meter', now: facts.supply.phases, inOffer: false, ...supply },
+  meter: (_foot, { facts, supply, stands }) => ({
+    // With no line to the house none of the two is the house's now.
+    ...{ kind: 'meter', now: facts.offGrid ? null : facts.supply.phases, inOffer: !stands },
+    ...supply,
   }),
   phases: (_foot, { works, facts, supply }) => {
     const phases = phasesViewOf(works, facts);
@@ -187,11 +190,11 @@ const PARTS: PartOf = {
     const card = batteryCardOf(works, battery, foot, facts.supply.phases ?? 3);
     return card === null ? null : { kind: 'battery', battery: card };
   },
-  batteries: ({ pick }, { battery }) => ({
-    ...{ kind: 'batteries', batteries: batteriesViewOf(battery, pick) },
+  batteries: ({ pick }, { battery, facts }) => ({
+    ...{ kind: 'batteries', batteries: batteriesViewOf(battery, pick, facts.offGrid) },
   }),
-  hybrid: (foot, { works, facts, battery }) => {
-    const hybrid = hybridViewOf(works, battery, foot.box, facts.models ?? []);
+  hybrid: (foot, { facts, battery }) => {
+    const hybrid = hybridViewOf(battery, foot.box, facts.models ?? []);
     return hybrid === null ? null : { kind: 'hybrid', hybrid };
   },
   board: (foot, { works, facts }) => {
@@ -207,14 +210,7 @@ const PARTS: PartOf = {
     };
     return { kind: 'shut_off', shutOff };
   },
-  renew: ({ then }, { works }) => {
-    const hand = new Set(handTaken(works.wiring, then));
-    const nths = works.read.strings.flatMap((each) => (hand.has(each.string.id) ? [each.nth] : []));
-    const stay = then.to !== 'fewer' && then.to !== 'small' && works.wiring.boxes.length > 0;
-    const goes = (keep: boolean) => batteriesTaken(works.wiring, then, keep);
-    const batteries = { keep: goes(true), all: goes(false) };
-    return { kind: 'renew', strings: chipsOf(works.read, nths), stay, batteries };
-  },
+  renew: ({ then }, { works }) => ({ kind: 'renew', ...renewViewOf(works, then) }),
 };
 
 const spanOf = (panels: readonly number[]): readonly [number, number] => [

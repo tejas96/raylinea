@@ -1,6 +1,7 @@
 'use client';
 import {
   NIGHT_HOURS,
+  onMeter,
   type StudioDocument,
   type StudioWiring,
   type WiringFoot,
@@ -89,12 +90,16 @@ export function useWiringLooked(input: {
   readonly legs: WiringLegs | null;
   readonly state: WiringStepState;
 }): WiringLooked {
-  const { document, offering, facts, foot, held, ground, legs, state } = input;
+  const { document, offering, facts, foot, ground, legs, state } = input;
   const phases = facts.supply.phases ?? PHASES_ELSE;
   const alone = offering && facts.offGrid;
   const { models, again } = useOfferedModels(facts.models, alone, phases);
   const offer = useWiringOffer({ ground, on: facts.offerOn, models, state });
-  const stands = offering ? offeredWiring(offer) : (document?.wiring ?? null);
+  const own = document?.wiring ?? null;
+  const told = facts.supply.phases;
+  const stood = useMemo(() => own && onMeter(own, told), [own, told]);
+  const held = useMemo(() => input.held && onMeter(input.held, told), [input.held, told]);
+  const stands = offering ? offeredWiring(offer) : stood;
   const looked = useMemo(
     () => (offering ? aloneLookedOf(alone, stands, state.battery) : batteryLookedOf(foot)),
     [offering, alone, stands, state.battery, foot],

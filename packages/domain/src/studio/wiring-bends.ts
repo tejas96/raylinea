@@ -80,7 +80,7 @@ type MovedThing =
 
 /** The boards that the last cable goes through; a controller has only a thin wire of its own. */
 const ON_LAST_WAY: ReadonlySet<WiredBoard['kind']> = new Set([
-  ...(['main', 'solar_meter', 'lock_switch'] as const),
+  ...(['main', 'solar_meter', 'lock_switch', 'backup'] as const),
 ]);
 
 /** Whether a cable of the grid's side begins or ends at a board; `many`: the AC boards end at a main one. */

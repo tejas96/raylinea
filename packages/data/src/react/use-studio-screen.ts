@@ -88,7 +88,7 @@ export function useStudioScreen(designId: string, formats: FormatPack): StudioSc
   );
   const editable = editing.kind === 'editor' && saving.kind !== 'saved-first';
 
-  const changes = useStudioChanges(editable, latest, setHistory, queue, facts, wiringRules);
+  const changes = useStudioChanges(editable, latest, setHistory, queue, facts, wiringRules, opened);
   const { change, system, full, setFull, closeFull, steelAsk } = changes;
 
   const document = history?.present ?? null;

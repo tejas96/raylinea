@@ -45,7 +45,7 @@ function Box({ row, facts }: { row: BoxRow; facts: WiringFacts }) {
   const { string, big } = facts.words.wiring;
   return (
     <WiringRow
-      lead={<span className="hg-wiring-box-nth">{row.nth}</span>}
+      lead={<span className="hg-wiring-nth">{row.nth}</span>}
       title={string.panels(row.panels)}
       line={big.strings(row.strings, row.span)}
       tone={row.tone}
@@ -57,7 +57,7 @@ function Box({ row, facts }: { row: BoxRow; facts: WiringFacts }) {
 
 /** The inverters of one board, each with its panels and the numbers of its strings. */
 export function StudioWiringBoard({ facts, board }: { facts: WiringFacts; board: BoardView }) {
-  const { big } = facts.words.wiring;
+  const { big, marks } = facts.words.wiring;
   const list = useRef<HTMLUListElement>(null);
   const at = board.boxes.findIndex(({ box }) => box === board.near);
   useEffect(() => {
@@ -67,7 +67,8 @@ export function StudioWiringBoard({ facts, board }: { facts: WiringFacts; board:
     <WiringCard
       facts={facts}
       part="board"
-      title={big.title(board.nth, board.boxes.length)}
+      title={big.board(board.nth)}
+      sub={marks.inverters(board.boxes.length)}
       undo={false}
       onClose={facts.studio.wiring.moves.close}
       foot={{ act: <DoneButton facts={facts} /> }}

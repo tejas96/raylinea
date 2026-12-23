@@ -10,7 +10,7 @@ import { BoxPicture } from './StudioWiringBoxTile';
 import { DoneButton, WiringCard, type WiringFacts, WiringFailed } from './StudioWiringCard';
 import { WiringAct, WiringNote } from './StudioWiringParts';
 import { WiringTyped } from './StudioWiringTyped';
-import { inverterName, inverterSize } from './wiring-name';
+import { batteriesSaid, inverterName, inverterSize } from './wiring-name';
 
 /** The site's meter or its bill does not allow it: no other number of inverters helps. */
 const ofSite = ({ kind }: WiringFault): boolean =>
@@ -261,7 +261,7 @@ function WhereTo({ view, facts }: { view: RemoveView; facts: WiringFacts }) {
 export function StudioWiringRemove({ facts, view }: { facts: WiringFacts; view: RemoveView }) {
   const { moves } = facts.studio.wiring;
   const said = facts.words.wiring.box.away;
-  const { nth, others, working, failed } = view;
+  const { nth, others, working, failed, after, bigger, battery } = view;
   const best = bestOf(view, facts);
   return (
     <WiringCard
@@ -293,11 +293,15 @@ export function StudioWiringRemove({ facts, view }: { facts: WiringFacts; view: 
     >
       <WhereTo {...{ view, facts }} />
       {view.bent ? <WiringNote tone="info" glyph="cable" title={said.bent} line={null} /> : null}
-      {view.battery ? (
+      {battery.count > 0 ? (
         <WiringNote
           tone="info"
           glyph="battery"
-          title={facts.words.wiring.offer.renew.battery(1)}
+          title={
+            after === null && bigger !== null
+              ? said.batteryAway
+              : facts.words.wiring.offer.renew.battery(batteriesSaid(battery, facts))
+          }
           line={null}
         />
       ) : null}

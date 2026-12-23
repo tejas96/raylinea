@@ -3,6 +3,7 @@ import type { StudioScreen, WiringFootShown } from '@raylinea/data/react';
 import { useMemo, useState } from 'react';
 import type { GroundBox, SceneFit } from '../components/camera-poses';
 import type { FrameKept, Reveal } from '../components/camera-reveal';
+import { hidesIts } from '../components/wiring-facing';
 import {
   boxOf,
   type Frame,
@@ -20,6 +21,8 @@ import { type OwnView, useMovedSince } from './use-own-view';
 const SAME_SIDE = 0.1;
 /** An inverter that the app puts this much farther stands at another place. */
 const STEPPED_M = 0.5;
+/** What stands this much farther out than the house was framed is out of the picture. */
+const OUT_M = 2;
 
 /** What names a card's own place: a string with more panels is the same one, a cable the next one. */
 function keyOf({ wiring: { foot }, wiringDrawn }: StudioScreen): string | null {
@@ -42,17 +45,22 @@ interface Held {
   readonly frame: WiringFrame | null;
   /** The house from the inverter's side: as the step came in hand, and as it went to another wall. */
   readonly house: WiringFrame | null;
-  /** The last card stood close to a wall. */
-  readonly near: boolean;
+  /** The card whose wall the view still stands close to; `null` once the house was framed. */
+  readonly near: string | null;
   /** The thing in hand stands at the studio's own place for it. */
   readonly home: boolean;
+  /** The wiring as the house was last looked at. */
+  readonly drawn: StudioScreen['wiringDrawn'] | null;
 }
 
-const NOTHING: Held = { key: null, frame: null, house: null, near: false, home: false };
+const NOTHING: Held = {
+  ...{ key: null, frame: null, house: null, near: null, home: false },
+  drawn: null,
+};
 
 /** The inverters of an open card got another place: other ones, or their cable came later. */
 function stepped({ near, frame }: Held, studio: StudioScreen, foot: WiringFootShown): boolean {
-  const [was, now] = [frame?.box, near ? frameOf(studio, foot, true)?.box : null];
+  const [was, now] = [frame?.box, near === null ? null : frameOf(studio, foot, true)?.box];
   if (!was || !now) return false;
   const far = (one: number, other: number) => Math.abs(one - other) > STEPPED_M;
   const across = far(now.west, was.west) || far(now.east, was.east);
@@ -66,42 +74,97 @@ function heldOfCard(held: Held, studio: StudioScreen, foot: WiringFootShown, key
   if (held.key === key && (held.home || !home) && !stepped(held, studio, foot)) {
     return held.home === home ? held : { ...held, home };
   }
-  const found = frameOf(studio, foot, held.near);
+  const found = frameOf(studio, foot, held.near !== null);
   if (found === null) return held;
-  const near = looksNear(foot);
+  const near = looksNear(foot) ? key : null;
   return { ...held, key, frame: { ask: {}, ...found }, near, home };
 }
 
-/** The inverter that the card was about went away with it: its wall has nothing to show. */
-const wentAway = ({ key }: Held, { wiringDrawn: { boxes } }: StudioScreen): boolean =>
-  key?.startsWith('remove:') === true && !boxes.some(({ id }) => key === `remove:${id}`);
+/** The cards of inverters: of one by its id, or of all of them. */
+const OF_INVERTERS: ReadonlySet<string> = new Set(['box', 'boxes', 'board', 'remove']);
+
+/** The inverters a card was about are gone: its wall has nothing more to show. */
+function wentAway(card: string | null, { wiringDrawn: { boxes } }: StudioScreen): boolean {
+  const [kind = '', box] = card?.split(':') ?? [];
+  if (!OF_INVERTERS.has(kind)) return false;
+  return box === undefined ? boxes.length === 0 : !boxes.some(({ id }) => id === box);
+}
+
+/**
+ * The house is seen from another side than it was framed from: from another wall's, or from the other corner
+ * of the same wall, where the inverter went out of sight behind the house.
+ */
+function isTurned({ house }: Held, { facing: now }: Frame, studio: StudioScreen): boolean {
+  const was = house?.facing;
+  if (!was || !now || was.turn === null || now.turn === null || was.turn === now.turn) return false;
+  if (Math.cos(now.turn - was.turn) <= SAME_SIDE) return true;
+  return hidesIts(studio, was) && !hidesIts(studio, now);
+}
+
+/** Something of the wiring stands out of the house as it was framed. */
+function isOut({ house }: Held, { box: now }: Frame): boolean {
+  const was = house?.box ?? null;
+  if (was === null || now === null) return false;
+  const wide = now.west < was.west - OUT_M || now.east > was.east + OUT_M;
+  return wide || now.south < was.south - OUT_M || now.north > was.north + OUT_M;
+}
+
+const heldAnew = (held: Held, { wiringDrawn: drawn }: StudioScreen, now: Frame): Held => {
+  const house = { ask: {}, ...now };
+  return { ...held, key: null, home: false, near: null, frame: house, house, drawn };
+};
 
 /** The house once its card closed: from the inverter's new side where it went to another wall, or went away. */
 function heldClosed(held: Held, studio: StudioScreen): Held {
-  // The view still stands close to that wall until the house or another card is framed.
-  const closed = { ...held, key: null, home: false };
-  const [was, now] = [held.house?.facing?.turn ?? null, houseFrame(studio)];
-  const turn = now.facing?.turn ?? null;
-  const turned = was !== null && turn !== null && Math.cos(turn - was) <= SAME_SIDE;
-  if (!turned && !wentAway(held, studio)) return closed;
-  const house = { ask: {}, ...now };
-  return { ...closed, near: false, frame: house, house };
+  const now = houseFrame(studio);
+  if (isTurned(held, now, studio) || held.key === 'offer' || wentAway(held.near, studio)) {
+    return heldAnew(held, studio, now);
+  }
+  // The view still stands close to that wall until the house or another card is framed. What a person put
+  // farther out by hand is where they look already.
+  const house = held.house === null ? null : { ...held.house, box: now.box };
+  return { ...held, key: null, home: false, house, drawn: studio.wiringDrawn };
+}
+
+/**
+ * With no card over the house another offer or *Undo* moves what stands: it is framed anew where that went to
+ * another wall, or out of the picture.
+ */
+function heldBare(held: Held, studio: StudioScreen): Held {
+  if (held.drawn === studio.wiringDrawn || !isSeen(studio)) return held;
+  const now = houseFrame(studio);
+  if (isTurned(held, now, studio) || isOut(held, now)) return heldAnew(held, studio, now);
+  return { ...held, drawn: studio.wiringDrawn };
+}
+
+/**
+ * The wiring is drawn: its inverters are; where small ones stand alone, its lines, and of an offer the meter
+ * too, which says from which side the house is seen.
+ */
+function isSeen({ wiringDrawn: { boxes, strings, things }, wiring, document }: StudioScreen) {
+  if (boxes.length > 0) return true;
+  if (wiring.foot?.kind === 'offer') {
+    return wiring.foot.offer.figures?.strings === 0 && things.length > 0;
+  }
+  return strings.length > 0 && document?.wiring?.boxes.length === 0;
 }
 
 /** What is held next, `held` itself where nothing changes. */
 function heldNext(held: Held, studio: StudioScreen): Held {
-  const { step, view, wiring, wiringDrawn } = studio;
+  const { step, view, wiring } = studio;
   if (step !== 'wiring') return held.frame === null ? held : NOTHING;
   if (view === 'top') return held;
   const { foot } = wiring;
   const key = keyOf(studio);
   if (key !== null && foot !== null) return heldOfCard(held, studio, foot, key);
   // The house itself, once: as the first offer or the saved wiring comes to be seen.
-  if (held.house === null && wiringDrawn.boxes.length > 0) {
-    const house = { ask: {}, ...houseFrame(studio) };
-    return { ...NOTHING, frame: house, house };
+  if (held.house === null && isSeen(studio)) {
+    return heldAnew(NOTHING, studio, houseFrame(studio));
   }
-  return held.key === null ? held : heldClosed(held, studio);
+  // Another card may have come between: the inverter went away in that one.
+  const stays = held.key === null && (foot !== null || !wentAway(held.near, studio));
+  if (!stays) return heldClosed(held, studio);
+  return foot === null || foot.kind === 'offer' ? heldBare(held, studio) : held;
 }
 
 /** The step's frames as the canvas takes them. */
@@ -186,6 +249,13 @@ export function useWiringThingReveal({
 }
 const REST = { key: null, reveal: null };
 
+/** The cards over the wiring, and the step's frame as the first of them opened. */
+interface Opened {
+  readonly which: 'one' | null;
+  readonly goes: WiringFrame | null;
+}
+const NONE_OPENED: Opened = { which: null, goes: null };
+
 /** An offer takes the wiring's own place at the foot: the house is framed for it, and again after it. */
 const isOffer = (foot: WiringFootShown): boolean =>
   'inOffer' in foot ? foot.inOffer : foot.kind === 'offer';
@@ -205,6 +275,9 @@ export function useWiringViewKept(
   const which = over ? 'one' : null;
   const part = useMemo(() => (which === null ? null : { which }), [which]);
   const moved = useMovedSince(ownView, which);
-  // The inverter went to another wall: the house from there is what comes next.
-  return useCardKept(part, studio.step !== 'wiring' || goes === house || moved());
+  const [opened, setOpened] = useState<Opened>(NONE_OPENED);
+  if (which !== opened.which) setOpened({ which, goes: which === null ? opened.goes : goes });
+  // The inverter went to another wall meanwhile: the house from there is what comes next.
+  const turned = goes === house && goes !== opened.goes;
+  return useCardKept(part, studio.step !== 'wiring' || turned || moved());
 }

@@ -67,6 +67,8 @@ export interface OfferView {
   readonly state: OfferState;
   /** What stands is of the ask before: the numbers are quiet and the yes waits. */
   readonly working: boolean;
+  /** It waits for the heights around the house, and not for the strings. */
+  readonly heights: boolean;
   readonly panels: number;
   /** Panels that come off with the yes: an offer for fewer. */
   readonly off: number;

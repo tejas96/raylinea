@@ -1,4 +1,4 @@
-import type { CableTable, WiringMarketFacts } from './wiring-facts';
+import type { AluminiumCable, CableTable, WiringMarketFacts } from './wiring-facts';
 
 /**
  * The values of the wiring's market facts (`wiring-facts.ts`): the code's own, which a pack stored
@@ -7,6 +7,9 @@ import type { CableTable, WiringMarketFacts } from './wiring-facts';
  */
 
 const OURS = 'Our own working value. An engineer confirms it.';
+
+/** Cables that touch, in one layer on a wall (IEC 60364-5-52, table B.52.17): past nine nothing changes. */
+const BESIDE = [1, 0.85, 0.79, 0.75, 0.73, 0.72, 0.72, 0.71, 0.7];
 
 /**
  * Solar cable H1Z2Z2-K, plus and minus side by side on a surface. Its ohms are the 20 °C ones of the same
@@ -25,6 +28,7 @@ const DC_CABLE: CableTable = {
     { upToC: 80, share: 0.84 },
     { upToC: 90, share: 0.75 },
   ],
+  beside: BESIDE,
   hotKindPastC: null,
   source: 'EN 50618, as a cable maker lists it (AEI Cables, H1Z2Z2-K, December 2020).',
 };
@@ -58,9 +62,27 @@ const AC_CABLE: CableTable = {
     { upToC: 80, share: 0.5 },
     { upToC: 85, share: 0.35 },
   ],
+  beside: BESIDE,
   hotKindPastC: 60,
   source:
-    'IEC 60364-5-52, tables B.52.4 and B.52.14, on a wall. PVC carries nothing much past 60 °C: from there the shares are of a cable with XLPE cover (tables B.52.5 and B.52.14), which carries at least this much. The paper is paid: an engineer confirms.',
+    'IEC 60364-5-52, tables B.52.4, B.52.14 and B.52.17, on a wall. PVC carries nothing much past 60 °C: from there the shares are of a cable with XLPE cover (tables B.52.5 and B.52.14), which carries at least this much. The paper is paid: an engineer confirms.',
+};
+
+/** Aluminium cable with PVC, laid as the copper one. Ohms at 70 °C (IEC 60228, 1.2 times). */
+const ALUMINIUM: AluminiumCable = {
+  pastMm2: 35,
+  atInverterMm2: 240,
+  sizes: [
+    { mm2: 70, amps: 140, ohmKm: 0.532 },
+    { mm2: 95, amps: 170, ohmKm: 0.384 },
+    { mm2: 120, amps: 197, ohmKm: 0.304 },
+    { mm2: 150, amps: 227, ohmKm: 0.248 },
+    { mm2: 185, amps: 259, ohmKm: 0.197 },
+    { mm2: 240, amps: 305, ohmKm: 0.15 },
+    { mm2: 300, amps: 351, ohmKm: 0.12 },
+  ],
+  source:
+    'IEC 60364-5-52, table B.52.4, on a wall. KEI lists the same ohms and a little more amps for its 3.5 core armoured cable in air. Where aluminium starts is our own. Sungrow SG125CX-P2 datasheet: an AC cable of 240 mm² at most. An engineer confirms.',
 };
 
 /** What a pack stored before these facts reads, and any market with none of its own. */
@@ -86,6 +108,7 @@ export const WIRING_FACTS_DEFAULT: WiringMarketFacts = {
   loss: { dcPercent: 2, acPercent: 2, batteryPercent: 1, source: OURS },
   dcCable: DC_CABLE,
   acCable: AC_CABLE,
+  aluminium: ALUMINIUM,
   fuse: {
     leastTimes: 1.5,
     mostTimes: 2.4,

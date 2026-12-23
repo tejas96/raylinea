@@ -14,6 +14,7 @@ import {
   mostOnBox,
   panelShortAmpsOf,
   type WiringRules,
+  worksAt,
 } from './wiring-lengths';
 import { acKwOf } from './wiring-phases';
 import { type PanelAt, panelKey, panelsOfRuns } from './wiring-runs';
@@ -176,10 +177,13 @@ export function inputAmpsOf(
   const rows = new Map((document.panels?.rows ?? []).map(({ id, kind }) => [id, kind]));
   let [workA, shortA] = [0, 0];
   for (const nth of strings) {
-    const first = read.strings[nth - 1]?.panels[0];
+    const string = read.strings[nth - 1];
+    const first = string?.panels[0];
     const spec = kinds.get(rows.get(first?.row ?? '') ?? '');
     if (spec === undefined) continue;
-    workA += spec.impA ?? 0;
+    const span = string?.span ?? null;
+    const at = span === null ? null : worksAt(spec, span, string?.panels.length ?? 0);
+    workA += at?.amps ?? spec.impA ?? 0;
     shortA += panelShortAmpsOf(spec, rules) ?? 0;
   }
   return { workA, shortA };

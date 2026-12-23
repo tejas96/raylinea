@@ -58,7 +58,7 @@ function ModelLine({ row, ...list }: ListFacts & { row: ModelRow }) {
   );
   return (
     <WiringRow
-      lead={<InverterArt count={count} />}
+      lead={<InverterArt count={count} small={row.small === true} />}
       title={inverterName(row, words.wiring, say, count)}
       line={saidOf(row, list)}
       end={end}
@@ -79,6 +79,7 @@ export function StudioWiringModels({
   others,
   failed,
   panels,
+  added,
   onAdd,
 }: {
   facts: WiringFacts;
@@ -88,12 +89,16 @@ export function StudioWiringModels({
   failed: boolean;
   /** The panels to carry. */
   panels: number;
+  /** The one just added to the catalog: it stands first. */
+  added: string | null;
   onAdd: (() => void) | null;
 }) {
   const { studio, words } = facts;
   const { moves } = studio.wiring;
   const said = words.wiring.models;
-  const rows = models ?? [];
+  const rows = [...(models ?? [])].sort(
+    (a, b) => Number(b.key === added) - Number(a.key === added),
+  );
   return (
     <WiringCard
       facts={facts}

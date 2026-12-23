@@ -22,7 +22,7 @@ import {
   stringIdOf,
 } from './wiring-ids';
 import { isSmall, unitsUnder } from './wiring-lines';
-import { lineKw, onOneWire, phasesShared, sunOn } from './wiring-phases';
+import { isOnePhase, lineKw, onMeter, phasesShared, sunOn } from './wiring-phases';
 import { type PanelAt, type RowsRead, rowsRead, runsOfPanels } from './wiring-runs';
 
 /**
@@ -73,7 +73,7 @@ export interface TakenOffer {
 
 /** The kW of an inverter or of a line on the one phase it takes; `null` for one of 3 phases. */
 const onePhaseKw = (spec: InverterModel['spec'] | undefined, units: number): number | null => {
-  if (spec === undefined || (spec.phases ?? 1) !== 1) return null;
+  if (spec === undefined || !isOnePhase(spec)) return null;
   return isSmall(spec) ? lineKw(spec, units) : (spec.acKw ?? 0);
 };
 
@@ -235,6 +235,6 @@ export function wiringTaken(
     lastString: fresh.last,
     air: offer.air,
   };
-  // What stays lets go of its phase too, where the site has only one.
-  return offer.offGrid || offer.phases !== 3 ? onOneWire(taken) : taken;
+  // What stays, and a battery on the grid's side, is on the phases of this meter too.
+  return onMeter(taken, offer.phases);
 }

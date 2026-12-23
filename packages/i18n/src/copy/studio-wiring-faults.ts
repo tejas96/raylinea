@@ -3,6 +3,7 @@ import type { WiringFault } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import { BATTERY_FAULT } from './studio-wiring-fault-battery';
 import { ALL, ALL_WHY, BOXES } from './studio-wiring-fault-boxes';
+import { CABLE, cableSaid } from './studio-wiring-fault-cables';
 import { SHADE, STRING, STRINGS, STRINGS_WHY } from './studio-wiring-fault-strings';
 import type { WiringFigures } from './studio-wiring-figures';
 import { wiringGoneSaid } from './studio-wiring-place';
@@ -25,6 +26,8 @@ const PLACE = {
     id: '{nth, plural, =0 {A panel stands over the inverter} other {A panel stands over inverter #}}',
   },
   panelWhy: /*i18n*/ { id: 'Move the inverter, or move the panel' },
+  store: /*i18n*/ { id: 'A panel stands over the battery' },
+  storeWhy: /*i18n*/ { id: 'Move the battery, or move the panel' },
   thing: /*i18n*/ {
     id: '{nth, plural, =0 {Something stands where the inverter is} other {Something stands where inverter # is}}',
   },
@@ -97,20 +100,6 @@ const LOAD = {
   guessedWhy: /*i18n*/ { id: 'We guess {amps}. Its datasheet says the real one' },
 } as const;
 
-const CABLE = {
-  thin: /*i18n*/ { id: 'The cable of string {string} is too thin' },
-  thinGrid: /*i18n*/ { id: 'The cable to the meter is too thin' },
-  thinWhy: /*i18n*/ { id: 'It cannot carry the current' },
-  loses: /*i18n*/ { id: 'The cable of string {string} loses {percent}' },
-  losesGrid: /*i18n*/ { id: 'The cable to the meter loses {percent}' },
-  losesWhy: /*i18n*/ { id: 'A thicker cable loses less' },
-  thickest: /*i18n*/ { id: 'No cable is thicker. Move the inverter nearer' },
-  noWay: /*i18n*/ { id: 'The cable of string {string} finds no way' },
-  noWayWhy: /*i18n*/ { id: 'Move the inverter, or bend the cable' },
-  noWayGrid: /*i18n*/ { id: 'The cable to the meter finds no way' },
-  noWayGridWhy: /*i18n*/ { id: 'Move the inverter, or the meter' },
-} as const;
-
 const SITE = {
   onePhase: /*i18n*/ { id: 'Too big for a 1-phase meter' },
   onePhaseWhy: /*i18n*/ { id: 'It takes less than {most}. You have {kw}' },
@@ -149,20 +138,11 @@ type OfKind<Kind extends WiringFault['kind']> = WiringFault & { readonly kind: K
 export const panelOverBox = (t: T, nth: number): FaultSaid =>
   pair(t(PLACE.panel, { nth }), t(PLACE.panelWhy));
 
+/** The same over a battery. */
+export const panelOverBattery = (t: T): FaultSaid => pair(t(PLACE.store), t(PLACE.storeWhy));
+
 const blockedSaid = (t: T, { why }: OfKind<'blocked'>, nth: number): FaultSaid =>
   why === 'panel' ? panelOverBox(t, nth) : pair(t(PLACE[why], { nth }), t(PLACE.moveIt));
-
-function cableSaid(t: T, fault: OfKind<'thin_cable' | 'loses'>, say: WiringFigures): FaultSaid {
-  const { string } = fault;
-  if (fault.kind === 'thin_cable') {
-    const title = string === null ? t(CABLE.thinGrid) : t(CABLE.thin, { string });
-    return pair(title, t(CABLE.thinWhy));
-  }
-  const percent = say.percent(fault.lossPercent);
-  const title =
-    string === null ? t(CABLE.losesGrid, { percent }) : t(CABLE.loses, { string, percent });
-  return pair(title, t(fault.thickest ? CABLE.thickest : CABLE.losesWhy));
-}
 
 const coldSaid = (t: T, { coldC, km }: OfKind<'cold_guess'>, say: WiringFigures): FaultSaid =>
   pair(
@@ -248,11 +228,14 @@ function numberOf(fault: WiringFault): number {
   return fault.kind === 'battery' ? (fault.on ?? 0) : 0;
 }
 
-/** So many strings, or inverters, with the same fault: one line that counts them. */
+/** So many strings, inverters or combiner boxes with the same fault: one line that counts them. */
 function manySaid(t: T, fault: WiringFault, count: number, one: FaultSaid): FaultSaid {
   if ('box' in fault) {
     const [title, line] = BOXES[fault.kind];
     return pair(t(title, { count }), line === null ? one.line : t(line));
+  }
+  if (fault.kind === 'loses' && fault.string === null) {
+    return pair(t(CABLE.losesCombiners, { count }), one.line);
   }
   const like = fault.kind === 'string' ? fault.fault : fault.kind;
   if (!isLike(like)) return one;

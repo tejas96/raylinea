@@ -240,7 +240,7 @@ function Changed({
   return (
     <BarSaid
       glyph={<ShellGlyph name="string" size="md" tone="current" />}
-      line={changed.line(said.strings, said.panels, said.gone)}
+      line={changed.line(said, said.lines ? 'lines' : 'strings')}
       under={changed.why}
       acts={
         <>

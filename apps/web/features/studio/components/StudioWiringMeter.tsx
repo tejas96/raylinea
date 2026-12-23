@@ -73,7 +73,7 @@ export function StudioWiringMeter({
       title={meter.which}
       hint={meter.bill}
       note={<NotSaved {...{ facts, failure }} />}
-      onClose={inOffer ? moves.phaseLater : moves.close}
+      onClose={moves.close}
       onChoose={(key) => moves.phase(PHASES[key])}
     />
   );

@@ -1,6 +1,6 @@
 import type { ScreenPoint, SightAt } from '@raylinea/domain';
 import type { SteelScreenOf } from './studio-pointing';
-import type { WiringMarkSaid } from './wiring-marks';
+import type { WiringMarkSaid } from './wiring-mark';
 
 /** A press on the house as the page saw it. */
 export interface WiringPress {

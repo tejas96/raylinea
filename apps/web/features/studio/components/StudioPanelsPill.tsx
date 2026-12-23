@@ -139,11 +139,11 @@ function TotalPill({ studio, words, phone }: PillFacts) {
   );
 }
 
-/** Panels that no longer fit wait for an answer; one over an inverter names it, with the way to move that. */
+/** Panels that no longer fit wait for an answer; one over an inverter or a battery names it, with the way to move that. */
 function CutPill({ studio, words }: Omit<PillFacts, 'phone'>) {
-  const { moves, cutCount, cutBox } = studio.panels;
+  const { moves, cutCount, cutStood } = studio.panels;
   const { panel } = words;
-  if (cutBox === null) {
+  if (cutStood === null) {
     return (
       <AskPill
         line={panel.cutTitle(cutCount)}
@@ -158,12 +158,12 @@ function CutPill({ studio, words }: Omit<PillFacts, 'phone'>) {
   return (
     <BarSaid
       glyph={<ShellGlyph name="alert-triangle" size="md" tone="current" />}
-      line={panel.cutOnBox.title}
-      under={panel.cutOnBox.line}
+      line={panel.cutOn[cutStood.of].title}
+      under={panel.cutOn[cutStood.of].line}
       tone="danger"
       acts={
-        <Button variant="primary" size="md" onClick={() => moves.changeAt({ box: cutBox })}>
-          {panel.moveBox}
+        <Button variant="primary" size="md" onClick={() => moves.changeAt({ stood: cutStood })}>
+          {panel.moveStood[cutStood.of]}
         </Button>
       }
     />

@@ -5,6 +5,7 @@ import { type RowCost, type RowLooks, showsLying, showsTrue, showsWhole } from '
 import {
   angleCleatOf,
   barMatrixOf,
+  boxDropOf,
   cleatMatrixOf,
   plainBarOf,
   sectionBarOf,
@@ -169,7 +170,7 @@ function fillBars(
       const least = looks.leastM[row] ?? 0;
       meshes.plain.setMatrixAt(
         plain++,
-        barMatrixOf(parts, i, Math.max(b, least), Math.max(h, least), matrix),
+        barMatrixOf(parts, i, Math.max(b, least), Math.max(h, least), matrix, boxDropOf(h, least)),
       );
     }
   }

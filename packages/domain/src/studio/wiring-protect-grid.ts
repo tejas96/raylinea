@@ -4,14 +4,18 @@ import type { StudioWiring } from './wiring';
 import { batteryAt } from './wiring-battery';
 import {
   breakerOf,
+  type CableList,
   type CablePick,
   type CableWork,
   cableFor,
   carriesIt,
+  losesTooMuch,
   lossPercent,
   needsHotKind,
   percentPerOhm,
+  pickOf,
   thicker,
+  thickList,
 } from './wiring-cable-size';
 import { type CableName, cableNameOf, type SourceId } from './wiring-ids';
 import { type AcSource, acSourcesOf, ampsTogether, supplyVolts } from './wiring-sources';
@@ -39,6 +43,8 @@ export interface GridPart {
   readonly breakerA: number | null;
   readonly pick: CablePick;
   readonly lossPercent: number;
+  /** What the whole way to where solar joins loses, of the source that loses the most on it. */
+  readonly wayLossPercent: number;
   /** It lies where only a cable made for 90 °C may lie. */
   readonly hotKind: boolean;
   readonly state: CableState;
@@ -61,6 +67,11 @@ interface PartAt {
   readonly amps: number;
   readonly breakerA: number | null;
   readonly work: CableWork;
+  /** The cables it is chosen from. */
+  readonly list: CableList;
+  /** The most side by side: to lose less, up to twice as many as carry it. */
+  readonly besideMost: number;
+  /** A size a person picked stays. */
   readonly byHand: boolean;
   pick: CablePick;
 }
@@ -71,27 +82,45 @@ const wayOf = (parts: readonly PartAt[], source: SourceId) =>
 
 /**
  * Takes the next size, one part at a time, where the whole way of a source loses too much: the part that loses
- * the most first. A size a person picked stays.
+ * the most first.
  */
 function thickened(
   parts: readonly PartAt[],
   sources: readonly AcSource[],
-  facts: WiringMarketFacts,
+  mostPercent: number,
 ): void {
-  const lossOf = ({ pick, work }: PartAt) => lossPercent(facts.acCable, pick, work);
+  const lossOf = ({ list, pick, work }: PartAt) => lossPercent(list, pick, work);
   for (const { id } of sources) {
     const way = wayOf(parts, id);
-    for (;;) {
-      const sum = way.reduce((total, part) => total + lossOf(part), 0);
-      if (sum <= facts.loss.acPercent + HAIR) break;
+    while (way.reduce((total, part) => total + lossOf(part), 0) > mostPercent + HAIR) {
       const [worst] = way
-        .filter(({ byHand, pick }) => !byHand && thicker(facts.acCable, pick) !== null)
-        .sort((a, b) => lossOf(b) - lossOf(a));
-      const next = worst === undefined ? null : thicker(facts.acCable, worst.pick);
-      if (worst === undefined || next === null) break;
-      worst.pick = next;
+        .flatMap((part) => {
+          const next = part.byHand ? null : thicker(part.list, part.pick, part.besideMost);
+          return next === null ? [] : [{ part, next }];
+        })
+        .sort((a, b) => lossOf(b.part) - lossOf(a.part));
+      if (worst === undefined) break;
+      worst.part.pick = worst.next;
     }
   }
+}
+
+/**
+ * What the ways lose: the most on each part, and the parts at fault. Of a way that still loses too much
+ * that is the one that loses the most of it, not the short ones.
+ */
+function waysLost(parts: readonly PartAt[], sources: readonly AcSource[], mostPercent: number) {
+  const lossOf = ({ list, pick, work }: PartAt) => lossPercent(list, pick, work);
+  const most = new Map<PartAt, number>();
+  const losers = new Set<PartAt>();
+  for (const { id } of sources) {
+    const way = wayOf(parts, id);
+    const sum = way.reduce((total, part) => total + lossOf(part), 0);
+    for (const part of way) most.set(part, Math.max(sum, most.get(part) ?? 0));
+    const [worst] = [...way].sort((a, b) => lossOf(b) - lossOf(a));
+    if (worst !== undefined && losesTooMuch(sum, mostPercent)) losers.add(worst);
+  }
+  return { most, losers };
 }
 
 /** Whether a part starts on a roof: at an inverter that stands there, or under the panels. */
@@ -103,6 +132,10 @@ function onRoof(wiring: StudioWiring, { goes, from }: PartWay): boolean {
     return thing == null || thing.place.on === 'roof';
   });
 }
+
+/** The cables a part is chosen from: none that is too thick for an inverter's terminal goes on one. */
+export const partList = (goes: GridCable['goes'], facts: WiringMarketFacts): CableList =>
+  thickList(facts, goes === 'to_board' ? facts.aluminium.atInverterMm2 : undefined);
 
 /** A part before its breaker and its cable are chosen; `picked`: the size a person picked for it. */
 function partAt(
@@ -128,9 +161,11 @@ function partAt(
     percentPerOhm: percentPerOhm(amps, volts) * (alone ? 1 : ROOT_3),
     metres: part.lossM * SPARE_TIMES * (alone ? 2 : 1),
   };
-  const own = cableFor(facts.acCable, work) ?? { mm2: 0, sideBySide: 1 };
-  const pick = picked === undefined ? own : { mm2: picked, sideBySide: 1 };
-  return { part, amps, breakerA, work, pick, byHand: picked !== undefined };
+  const list = partList(part.goes, facts);
+  const pick = (picked === undefined ? cableFor(list, work) : null) ?? pickOf(list, picked ?? 0);
+  // A terminal takes no more of them than it must, but for a second one.
+  const besideMost = part.goes === 'to_board' ? Math.max(2, pick.sideBySide) : pick.sideBySide * 2;
+  return { part, amps, breakerA, work, list, pick, besideMost, byHand: picked !== undefined };
 }
 
 /** Every part of the grid's side, the lines of small inverters among them, with its breaker and its cable. */
@@ -152,25 +187,18 @@ export function gridPartsOf(
     const mine = sources.filter(({ id }) => part.from.includes(id));
     return partAt(wiring, part, mine, picked.get(part.cable), facts);
   });
-  thickened(parts, sources, facts);
-  const lossOf = ({ pick, work }: PartAt) => lossPercent(facts.acCable, pick, work);
-  const lossOfWay = new Map(
-    sources.map(({ id }) => [id, wayOf(parts, id).reduce((sum, part) => sum + lossOf(part), 0)]),
-  );
+  thickened(parts, sources, facts.loss.acPercent);
+  const { most, losers } = waysLost(parts, sources, facts.loss.acPercent);
   return parts.map((each): GridPart => {
-    const { part, amps, breakerA, work, pick } = each;
+    const { part, amps, breakerA, work, list, pick } = each;
     const { cable, goes, from } = part;
-    const most = Math.max(0, ...from.map((id) => lossOfWay.get(id) ?? 0));
-    const state = !carriesIt(facts.acCable, pick, work)
-      ? 'cannot'
-      : most > facts.loss.acPercent + HAIR
-        ? 'loses'
-        : 'good';
+    const state = !carriesIt(list, pick, work) ? 'cannot' : losers.has(each) ? 'loses' : 'good';
     return {
       ...{ cable, goes, from, amps, breakerA, pick, state },
       metres: part.metres * SPARE_TIMES,
-      lossPercent: lossOf(each),
-      hotKind: needsHotKind(facts.acCable, work.heatC),
+      lossPercent: lossPercent(list, pick, work),
+      wayLossPercent: most.get(each) ?? 0,
+      hotKind: needsHotKind(list, work.heatC),
     };
   });
 }

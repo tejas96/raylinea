@@ -20,6 +20,7 @@ import { type EmptyAsk, type Found, found, type Read, usableShapes } from './pan
 import { roomUnder } from './panel-work-room';
 import { shapeOf, shared, without } from './roof-polygons';
 import { objectKeepClearOf } from './site-objects';
+import { stoodNamed } from './wiring-things';
 
 /**
  * Why is this empty (`T-M05-004`, S6 to S8, G13)? One place of a roof, read against what keeps panels
@@ -49,6 +50,12 @@ function sideOff({ work, asked, rooms, room, roof }: Read): Found | null {
   return found({ kind: 'side_off', percent, others }, [
     { outer: face?.corners ?? roof.corners, holes: face?.holes ?? [] },
   ]);
+}
+
+/** An inverter or a battery stands there. */
+function boxStands(name: string, ground: Found['ground']): Found | null {
+  const stood = stoodNamed(name);
+  return stood === null ? null : found({ kind: stood.of, stood }, ground);
 }
 
 /** What stands there, or is kept free there: the smallest piece of ground where two lie over each other. */
@@ -87,7 +94,7 @@ function standsThere({ work, asked, room }: Read): Found | null {
     case 'free':
       return found({ kind: 'free', area: id }, ground);
     case 'box':
-      return found({ kind: 'box', box: id }, ground);
+      return boxStands(id, ground);
     case 'rod':
       return found({ kind: 'rod', rod: id }, ground);
     case 'cross_way':

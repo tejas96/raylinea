@@ -3,6 +3,8 @@ import {
   type BatteryPick,
   type BoxId,
   backupOf,
+  batteryHoldsKwh,
+  batteryRefuses,
   type CatalogBattery,
   type InverterModel,
   onAcSide,
@@ -20,6 +22,7 @@ import {
   type BatteryTile,
   type HybridView,
   samePick,
+  specOf,
   standingPick,
 } from './wiring-battery-shown';
 import { inverterNamed } from './wiring-inverter-name';
@@ -36,7 +39,8 @@ function tileOf(
   const { key, count, kwh, backup, hybrid } = offer;
   return {
     ...{ pick: { key, count }, brand: battery.brand, model: battery.model, kwh, backup },
-    ...{ needs: hybrid !== null, picked: looked !== null && samePick(looked, offer) },
+    fits: hybrid === null ? 'here' : 'with_hybrid',
+    picked: looked !== null && samePick(looked, offer),
   };
 }
 
@@ -50,13 +54,19 @@ function standingTile(
   battery: WiredBattery,
   box: InverterModel | null,
   site: { readonly phases: 1 | 3; readonly solarKw: number },
+  offers: WiringBatteryRead['offers'],
   picked: boolean,
 ): BatteryTile {
   const { brand, model, spec, count } = battery;
+  const pick = standingPick(battery);
+  const refused = batteryRefuses(spec, box, site.phases) !== null;
+  const swaps = offers?.find(({ key }) => key === pick.key)?.hybrid != null;
   return {
-    ...{ pick: standingPick(battery), brand, model, picked, needs: false },
-    kwh: spec.usableKwh == null ? null : spec.usableKwh * count,
-    backup: backupOf({ spec, count }, box, site),
+    ...{ pick, brand, model, picked },
+    fits: !refused ? 'here' : swaps ? 'with_hybrid' : 'no',
+    kwh: batteryHoldsKwh({ spec, count }),
+    // It runs nothing beside an inverter that cannot hold it.
+    backup: refused ? null : backupOf({ spec, count }, box, site),
   };
 }
 /** Beside *No battery* so many stand: the others are in the list. */
@@ -80,7 +90,7 @@ function tilesSeen(battery: WiringBatteryRead, stands: BatteryTile | null): read
 
 /** What still runs in a power cut, and with which battery (`E11`). */
 export function batteryCardOf(
-  { read }: WiringWorks,
+  { read, wiring }: WiringWorks,
   battery: WiringBatteryRead,
   { box, pick }: { readonly box: BoxId | null; readonly pick: BatteryPick | 'none' | null },
   phases: 1 | 3,
@@ -89,11 +99,12 @@ export function batteryCardOf(
   if (load === undefined) return null;
   const { has, looked, offers, batteries } = battery;
   // Nothing else is looked at: the one that stands is the one picked.
-  const stays = pick !== 'none' && looked === null;
+  const stays =
+    pick !== 'none' && (looked === null || (has !== null && samePick(looked, standingPick(has))));
   const site = { phases, solarKw: read.acKw };
   const tiles = tilesSeen(
     battery,
-    has === null ? null : standingTile(has, load?.model ?? null, site, stays),
+    has === null ? null : standingTile(has, load?.model ?? null, site, offers, stays),
   );
   const spec = batteries?.find(({ key }) => key === looked?.key)?.spec;
   return {
@@ -102,7 +113,7 @@ export function batteryCardOf(
     ...{ has: has !== null, all: offers?.length ?? 0, coming: offers === null },
     without: pick === 'none' || (pick === null && has === null && looked === null),
     brings: spec !== undefined && onAcSide(spec) && spec.backupSwitch === 'separate',
-    ...{ room: battery.room, failed: battery.failed },
+    ...{ room: battery.room, failed: battery.failed, offGrid: wiring.grid === 'none' },
   };
 }
 
@@ -110,12 +121,16 @@ export function batteryCardOf(
 export function batteriesViewOf(
   battery: WiringBatteryRead,
   pick: BatteryPick | 'none' | null,
+  offGrid: boolean,
 ): BatteriesView {
   const { offers, looked, has, failed } = battery;
   const stands = pick === 'none' || has === null ? null : standingPick(has);
   const at = (looked ?? stands)?.key;
   const rows = offers === null ? null : tilesOf(offers, battery);
-  return { rows: rows?.map((row) => ({ ...row, picked: row.pick.key === at })) ?? null, failed };
+  return {
+    rows: rows?.map((row) => ({ ...row, picked: row.pick.key === at })) ?? null,
+    ...{ failed, offGrid },
+  };
 }
 
 /** The panels and the strings of one inverter. */
@@ -125,23 +140,29 @@ function carriedBy({ strings }: StudioWiring, box: BoxId) {
   return { panels, strings: mine.length };
 }
 
+/** What the inverter that stands there gives, in kW; `null`: none stands, or its datasheet is silent. */
+function standsKwOf(wiring: StudioWiring | null, box: BoxId): number | null {
+  const model = wiring === null ? null : specOf(wiring, box);
+  return model === null ? null : inverterNamed(model).kw;
+}
+
 /** A battery that needs another inverter (`E33`); `null` once it does not. */
 export function hybridViewOf(
-  { read }: WiringWorks,
   battery: WiringBatteryRead,
   box: BoxId,
   models: readonly InverterOffered[],
 ): HybridView | null {
-  const { looked, offers, batteries, base, refused, room, failed } = battery;
+  const { looked, offers, batteries, base, stood, refused, room, failed } = battery;
   const hybrid = models.find(({ key }) => key === looked?.hybrid);
   const tile = looked === null ? null : tileOf(looked, batteries ?? [], looked);
   if (hybrid === undefined || tile === null) return null;
-  const load = read.boxes.find((each) => each.box.id === box);
   const carries = base === null ? null : carriedBy(base, box);
   return {
-    ...{ battery: tile, hybrid: inverterNamed(hybrid), inverterKw: load?.spec?.acKw ?? null },
+    ...{ battery: tile, hybrid: inverterNamed(hybrid), inverterKw: standsKwOf(stood, box) },
     other: offers?.some((offer) => offer.hybrid === null) ?? false,
     ...{ panels: carries?.panels ?? null, strings: carries?.strings ?? null },
+    keeps: stood !== null && carriedBy(stood, box).panels === carries?.panels,
+    beside: (stood?.boxes.length ?? 0) > 1,
     ...{ refused, room, failed },
   };
 }

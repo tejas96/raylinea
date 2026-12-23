@@ -71,6 +71,8 @@ export interface ThingDrawn {
   readonly picked: boolean;
   /** Only looked at: a battery, and what comes with it, that the design does not have yet. */
   readonly fresh: boolean;
+  /** Of a battery: how bad the worst is that is wrong with it. */
+  readonly tone: BoxDrawn['tone'];
 }
 
 export interface WiringDrawn {

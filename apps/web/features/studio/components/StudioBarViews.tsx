@@ -153,12 +153,10 @@ function noteMessages(facts: BarFacts): BarView[] {
       message('box-in-way', {
         tone: 'error',
         line: battery ? words.panel.onBattery(what) : words.panel.onBox(what),
-        act: battery
-          ? {
-              label: words.panel.moveBattery,
-              onPress: () => moves.changeAt({ battery: thing.joins }),
-            }
-          : { label: words.panel.moveBox, onPress: () => moves.changeAt({ box: thing.box }) },
+        act: {
+          label: words.panel.moveStood[thing.of],
+          onPress: () => moves.changeAt({ stood: thing }),
+        },
         closable: false,
       }),
     );

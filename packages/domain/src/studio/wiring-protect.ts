@@ -9,17 +9,18 @@ import {
   type CableWork,
   cableFor,
   carriesIt,
+  copperOf,
+  losesTooMuch,
   lossPercent,
   percentPerOhm,
+  pickOf,
 } from './wiring-cable-size';
 import type { BoxId, StringId } from './wiring-ids';
-import { stringFuseOf, type WiringRules } from './wiring-lengths';
-import { onOneWire } from './wiring-phases';
+import { stringFuseOf, type WiringRules, worksAt } from './wiring-lengths';
 import { type BatteryWork, batteriesWorked } from './wiring-protect-battery';
 import { type CombinerWork, combinersWorked } from './wiring-protect-combiner';
 import { type CableState, type GridPart, gridPartsOf, SPARE_TIMES } from './wiring-protect-grid';
 import type { BoxLoad, WiringRead } from './wiring-reads';
-import { acSourcesOf, ampsTogether } from './wiring-sources';
 import type { StringRead } from './wiring-string-reads';
 
 /**
@@ -69,8 +70,6 @@ export interface WiringWorked {
   readonly grid: readonly GridPart[];
   readonly batteries: readonly BatteryWork[];
   readonly combiners: readonly CombinerWork[];
-  /** All that give to the grid's side together, on the phase that carries the most. */
-  readonly amps: number;
   /** A lightning rod stands on a roof: thicker earth wire, and stronger surge parts. */
   readonly rod: boolean;
   readonly earthMm2: number;
@@ -98,8 +97,9 @@ function stringWork(
   { air }: StudioWiring,
   rules: WiringRules,
 ): { readonly work: CableWork; readonly fuseA: number | null } | null {
-  if (panel === undefined || span === null || panel.iscA === null || panel.impA === null)
-    return null;
+  if (panel === undefined || span === null || panel.iscA === null) return null;
+  const at = worksAt(panel, span, panels.length);
+  if (at === null) return null;
   const { facts } = rules;
   const fuseA =
     twins.length >= (fuseFrom(panel, rules) ?? Number.POSITIVE_INFINITY)
@@ -108,9 +108,9 @@ function stringWork(
   return {
     fuseA,
     work: {
-      carryA: Math.max(panel.iscA * facts.breaker.times, fuseA ?? 0),
+      carryA: Math.max(Math.max(panel.iscA, at.amps) * facts.breaker.times, fuseA ?? 0),
       heatC: air.hotC + facts.strings.riseFrameC,
-      percentPerOhm: percentPerOhm(panel.impA, span.volts.hotV * panels.length),
+      percentPerOhm: percentPerOhm(at.amps, at.volts),
       metres: cable.metres * SPARE_TIMES,
     },
   };
@@ -122,8 +122,9 @@ export function stringCableState(
   work: CableWork,
   { dcCable, loss }: WiringMarketFacts,
 ): CableState {
-  if (!carriesIt(dcCable, pick, work)) return 'cannot';
-  return lossPercent(dcCable, pick, work) > loss.dcPercent + HAIR ? 'loses' : 'good';
+  const list = copperOf(dcCable);
+  if (!carriesIt(list, pick, work)) return 'cannot';
+  return losesTooMuch(lossPercent(list, pick, work), loss.dcPercent) ? 'loses' : 'good';
 }
 
 /** A size a person may pick for a string's cable, with what it loses then. */
@@ -137,17 +138,19 @@ export interface CableOption {
 export const stringCableOptions = (
   { work }: Pick<StringWork, 'work'>,
   { facts }: WiringRules,
-): readonly CableOption[] =>
-  facts.dcCable.sizes
+): readonly CableOption[] => {
+  const list = copperOf(facts.dcCable);
+  return list.sizes
     .map(({ mm2 }) => {
-      const pick = { mm2, sideBySide: 1 };
+      const pick = pickOf(list, mm2);
       return {
         mm2,
-        lossPercent: lossPercent(facts.dcCable, pick, work),
+        lossPercent: lossPercent(list, pick, work),
         state: stringCableState(pick, work, facts),
       };
     })
     .filter(({ state }) => state !== 'cannot');
+};
 
 function stringsWorked(
   document: StudioDocument,
@@ -161,6 +164,7 @@ function stringsWorked(
   const byId = new Map(cables.strings.map((cable) => [cable.string, cable]));
   const picked = new Map((wiring.bends ?? []).map(({ cable, mm2 }) => [cable, mm2]));
   const { dcCable, loss } = rules.facts;
+  const list = copperOf(dcCable);
   return read.strings.flatMap((each): StringWork[] => {
     const { id } = each.string;
     const cable = byId.get(id);
@@ -169,15 +173,15 @@ function stringsWorked(
     if (cable === undefined || need === null) return [];
     const { work, fuseA } = need;
     const mm2 = picked.get(`string:${id}`);
-    const own = cableFor(dcCable, work, loss.dcPercent);
-    const pick = mm2 === undefined ? own : { mm2, sideBySide: 1 };
+    const own = cableFor(list, work, loss.dcPercent);
+    const pick = mm2 === undefined ? own : pickOf(list, mm2);
     if (pick === null) return [];
     return [
       {
         ...{ string: id, nth: each.nth, fuseA, pick, work },
         metres: work.metres,
         wayM: cable.longestM,
-        lossPercent: lossPercent(dcCable, pick, work),
+        lossPercent: lossPercent(list, pick, work),
         state: stringCableState(pick, work, rules.facts),
       },
     ];
@@ -212,26 +216,25 @@ function boxWorked(
   };
 }
 
-/** Every cable's size, every fuse, breaker, switch and earth wire of a wiring, once its cables are known. */
+/**
+ * Every cable's size, every fuse, breaker, switch and earth wire of a wiring, once its cables are known;
+ * `wiring`: as its meter makes it (`onMeter`).
+ */
 export function wiringWorkedOf(
   document: StudioDocument,
   wiring: StudioWiring,
   read: WiringRead,
   cables: WiringCables,
   rules: WiringRules,
-  /** The phases of the meter; `null` while nobody told them. */
-  phases: 1 | 3 | null,
 ): WiringWorked {
   const { facts } = rules;
-  const supplied = phases === 1 ? onOneWire(wiring) : wiring;
   const strings = stringsWorked(document, wiring, read, cables, rules);
-  const grid = gridPartsOf(supplied, cables, facts);
+  const grid = gridPartsOf(wiring, cables, facts);
   const combiners = combinersWorked(document, wiring, read.strings, cables, strings, facts);
   const rod = rodsOf(document).length > 0;
   return {
-    ...{ strings, grid, rod, combiners, batteries: batteriesWorked(supplied, cables, facts) },
+    ...{ strings, grid, rod, combiners, batteries: batteriesWorked(wiring, cables, facts) },
     boxes: read.boxes.map((load) => boxWorked(load, strings, grid, facts)),
-    amps: ampsTogether(acSourcesOf(supplied, facts.supply)),
     earthMm2: rod ? facts.earth.wireWithRodMm2 : facts.earth.wireMm2,
   };
 }

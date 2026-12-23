@@ -10,6 +10,8 @@ export interface WiringChanged {
   readonly panels: number | null;
   /** How many went: no panel is left of them. */
   readonly gone: number;
+  /** Small inverters alone stand: they are lines, and not strings. */
+  readonly lines: boolean;
 }
 
 const lengthsOf = (wiring: StudioWiring): ReadonlyMap<string, number> =>
@@ -29,10 +31,11 @@ function changedOf(before: StudioWiring, now: StudioWiring): WiringChanged | nul
     strings: changed.map(({ nth }) => nth),
     panels: same && gone === 0 ? first.panels : null,
     gone,
+    lines: now.boxes.length === 0,
   };
 }
 
-/** What the wiring was as the step was left, against what it is on the next visit: said until *Got it*, or a change here. */
+/** What the wiring was as the step was left, against what it is on the next visit: said until *OK*, or a change here. */
 export function useWiringChanged(
   here: boolean,
   wiring: StudioWiring | null,

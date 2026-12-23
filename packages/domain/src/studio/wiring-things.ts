@@ -5,7 +5,7 @@ import type { SetMetres } from './roof-parts';
 import { objectSwitchOf, type SiteObject } from './site-objects';
 import type { WirePlace } from './wiring';
 import { batterySizeOf } from './wiring-battery';
-import type { BoxId } from './wiring-ids';
+import { type BoxId, cableNamed, isBoxId } from './wiring-ids';
 import { type StandSize, standSizeOf } from './wiring-stand-size';
 
 /**
@@ -27,6 +27,17 @@ const OVER_LEAST_M = 1.8;
 export type StoodThing =
   | { readonly of: 'box'; readonly box: BoxId }
   | { readonly of: 'battery'; readonly joins: BoxId | 'ac' };
+
+/** The one name it has among all things that stand on a roof. */
+const nameOfStood = (thing: StoodThing): string =>
+  thing.of === 'box' ? thing.box : `battery:${thing.joins}`;
+
+/** The inverter or the battery of such a name; `null` for the name of anything else. */
+export function stoodNamed(name: string): StoodThing | null {
+  if (isBoxId(name)) return { of: 'box', box: name };
+  const named = cableNamed(name);
+  return named?.of === 'battery' ? named : null;
+}
 
 /** A box that stands, as the readers of things meet it. */
 export interface BoxThing {
@@ -86,7 +97,7 @@ function thingOf(thing: StoodThing, place: WirePlace, size: StandSize): BoxThing
   if (place.on !== 'roof' && place.on !== 'ground') return null;
   // One in a small room has walls round it.
   if (place.on === 'ground' && place.room === true) return null;
-  const id = thing.of === 'box' ? thing.box : `battery:${thing.joins}`;
+  const id = nameOfStood(thing);
   const { wideM, deepM, sideM } = size;
   const body: SiteObject = {
     ...{ id, kind: 'other_box', at: place.at, turnDeg: place.faceDeg },

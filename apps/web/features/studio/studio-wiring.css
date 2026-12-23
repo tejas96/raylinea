@@ -1,8 +1,9 @@
 /* The small parts the Wiring step's cards share (`T-M05-006`): a string's dot, an inverter's picture, a note
    and a row. */
 
-/* A string's number on its own colour. */
-.hg-string-dot {
+/* A string's number on its own colour; an inverter's on ink. */
+.hg-string-dot,
+.hg-wiring-nth {
   display: inline-grid;
   flex: none;
   place-items: center;
@@ -15,6 +16,14 @@
   font-weight: var(--fw-semibold);
   font-variant-numeric: tabular-nums;
   line-height: 1;
+}
+
+.hg-wiring-nth {
+  inline-size: calc(var(--sp-6) + var(--sp-1));
+  block-size: calc(var(--sp-6) + var(--sp-1));
+  background: var(--text-primary);
+  color: var(--text-inverse);
+  font-size: var(--fs-body-sm);
 }
 
 .hg-string-dot[data-size="sm"] {
@@ -93,6 +102,12 @@
 
 .hg-inverter-light {
   fill: var(--success);
+}
+
+.hg-inverter-cells {
+  fill: none;
+  stroke: var(--scene-box-screen);
+  stroke-width: 1;
 }
 
 .hg-inverter-cables {

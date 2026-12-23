@@ -1,3 +1,4 @@
+import type { DesignDetail } from '@raylinea/contracts';
 import {
   type GroundPoint,
   type History,
@@ -24,6 +25,7 @@ import type { DesignChange } from './panels-commit';
 import { type SteelGuard, useSteelHeld } from './steel-held';
 import type { StudioPicture } from './studio-document-state';
 import { fitsSave } from './studio-document-wire';
+import { sitePhasesOf } from './use-supply-save';
 
 /**
  * The camera's view picked (`T-M05-002`, part a): a view that waits for a roof is not taken,
@@ -113,6 +115,8 @@ export function changeOf(
   facts: RoofFacts,
   /** What the strings on the panels are cut by. */
   rules: WiringRules,
+  /** The phases of the site's meter; `null` while nobody told them. */
+  phases: 1 | 3 | null,
   /** The steel's guard (`steel-held.ts`): new rows take steel; steel a hand changed is asked of first. */
   steel?: SteelGuard,
 ): DesignChange {
@@ -123,7 +127,7 @@ export function changeOf(
     // place on a picture switched to, in the same step too.
     const ridden = historyWithObjectPlaces(
       latest.current,
-      historyWithRiders(latest.current, historyWithPlacesKept(latest.current, next), rules),
+      historyWithRiders(latest.current, historyWithPlacesKept(latest.current, next), rules, phases),
       facts,
     );
     const guarded = steel?.check(latest.current, ridden, asks) ?? { kind: 'go', history: ridden };
@@ -153,13 +157,15 @@ export function useStudioChanges(
   queue: { readonly put: (document: StudioDocument) => void },
   facts: RoofFacts,
   rules: WiringRules,
+  opened: DesignDetail | null,
 ) {
+  const phases = sitePhasesOf(opened?.site ?? null);
   // A change refused for the save's size: the bar says so until the next change is kept, or ×.
   const [full, setFull] = useState(false);
   const { guard, ask } = useSteelHeld(latest, setHistory, queue, rules);
   const change = useMemo(
-    () => changeOf(editable, latest, setHistory, queue, setFull, facts, rules, guard),
-    [editable, latest, setHistory, queue, facts, rules, guard],
+    () => changeOf(editable, latest, setHistory, queue, setFull, facts, rules, phases, guard),
+    [editable, latest, setHistory, queue, facts, rules, phases, guard],
   );
   const system = useMemo(
     () => systemChangeOf(editable, setHistory, queue, guard),

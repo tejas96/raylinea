@@ -22,14 +22,15 @@ export function StudioWiringFew({ facts, offer }: { facts: WiringFacts; offer: O
   const { small, offer: said } = words.wiring;
   const big = bigOf(offer);
   const { least, each } = offer.none ?? { least: 0, each: 1 };
+  const size = big === null ? null : inverterSize(big, words.wiring, say, big.count);
   const choices: WiringChoice<Few>[] = [
     { key: 'small', title: small.name, line: small.under(each) },
-    ...(big === null
+    ...(big === null || size === null
       ? []
       : [
           {
             key: `big:${big.key}` as const,
-            title: inverterSize(big, words.wiring, say, big.count),
+            title: size,
             line: small.big(offer.panels),
           },
         ]),
@@ -42,7 +43,11 @@ export function StudioWiringFew({ facts, offer }: { facts: WiringFacts; offer: O
       title={said.tooFew(offer.panels, least)}
       choices={choices}
       pending={offer.working}
-      act={(key) => (key === 'small' ? { label: small.use, off: false } : null)}
+      act={(key) => {
+        if (key === 'small') return { label: small.use, off: false };
+        const label = key === 'more' || size === null ? said.addPanels : said.takeSize(size);
+        return { label, off: false };
+      }}
       onClose={moves.closeOffer}
       onChoose={(key) => {
         if (key === 'small') moves.use();
@@ -74,7 +79,7 @@ export function StudioWiringShutOff({
       key: 'small',
       title: small.name,
       line: part.shut.small,
-      art: <InverterArt />,
+      art: <InverterArt small />,
     });
   }
   return (

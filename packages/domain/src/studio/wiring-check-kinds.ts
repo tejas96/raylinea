@@ -3,8 +3,11 @@ import type { WiringAir } from './wiring';
 import type { CablePick } from './wiring-cable-size';
 import type { BoxId, CableName } from './wiring-ids';
 
-/** What a breaker and its cable serve: each inverter, each line of small ones, a battery, or all of it. */
-export type FeedsAt = 'box' | 'line' | 'battery' | 'main';
+/**
+ * What a breaker and its cable serve: each inverter, each line of small ones, a battery, each AC board on its
+ * way to the main one, or all of it.
+ */
+export type FeedsAt = 'box' | 'line' | 'battery' | 'board' | 'main';
 
 /** A line of *Checks* (`T-M05-006`, `E24`), by its kind: the numbers it says (`wiringChecksOf`). */
 export type WiringCheck =
@@ -50,6 +53,8 @@ export type WiringCheck =
       readonly kind: 'surge_dc' | 'surge_ac';
       readonly bothEnds: boolean;
       readonly pastM: number;
+      /** With no meter it stands at the AC board. */
+      readonly atMeter: boolean;
       /** A lightning rod stands on the roof: the part takes a part of a strike too. */
       readonly type: SurgeType;
     }
@@ -70,8 +75,10 @@ export type WiringCheck =
   | {
       readonly kind: 'ac_cable';
       readonly at: FeedsAt;
+      /** The one that loses the most. */
       readonly cable: CableName;
-      readonly pick: CablePick;
+      /** Every size there is among them, the thinnest first. */
+      readonly picks: readonly CablePick[];
       readonly breakerA: number | null;
       readonly lossPercent: number;
     }
@@ -85,9 +92,10 @@ export type WiringCheck =
       readonly strings: number;
       /** `null`: more than any of the list. */
       readonly switchA: number | null;
-      readonly pick: CablePick;
+      /** Every size there is among their cables, the thinnest first. */
+      readonly picks: readonly CablePick[];
     }
-  /** The cable from a battery to its inverter, the thinnest margin first; `fuseA` null: past the list. */
+  /** The cable from a battery to its inverter; `fuseA` null: past the list. */
   | {
       readonly kind: 'battery_cable';
       readonly cable: CableName;
@@ -99,6 +107,13 @@ export type WiringCheck =
       readonly lossPercent: number;
       readonly mostPercent: number;
     }
+  /** So many small parts under the panels: they win back shade, or `shutsOff`: they only cut a panel off. */
+  | {
+      readonly kind: 'parts';
+      readonly count: number;
+      readonly name: string;
+      readonly shutsOff: boolean;
+    }
   /** Where a battery never stands; `air`: one of lead gives off gas. */
   | { readonly kind: 'battery_place'; readonly air: boolean }
   /** Two inverters that each hold a battery feed two parts of the house, never one. */
@@ -106,12 +121,15 @@ export type WiringCheck =
   /** No meter: two cloudy days empty the battery. */
   | { readonly kind: 'cloudy' }
   | { readonly kind: 'ac_switch'; readonly count: number; readonly pastM: number }
-  | { readonly kind: 'leak'; readonly mA: number }
+  /** The power company asks for it, or, with no meter, only the people in the house need it. */
+  | { readonly kind: 'leak'; readonly mA: number; readonly byCompany: boolean }
   /** What may go out to the street: all of it, up to so many kW, or nothing. */
   | { readonly kind: 'export'; readonly kw: number | null; readonly brands: number }
   | { readonly kind: 'solar_meter' | 'lock_switch' }
   /** The phases of the site's meter; `null`: nobody told, and a check on them is not made. */
   | { readonly kind: 'phases'; readonly phases: 1 | 3 | null }
+  /** No line comes to the house, as a person said. */
+  | { readonly kind: 'no_meter' }
   /** Nobody told the load on the bill: it is not checked. */
   | { readonly kind: 'no_load' }
   /** The market's pack knows no rule of its own for a string's volts. */

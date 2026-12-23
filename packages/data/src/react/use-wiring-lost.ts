@@ -5,6 +5,7 @@ import {
   panelsOfRuns,
   type RoofScene,
   type StudioDocument,
+  stoodNamed,
 } from '@raylinea/domain';
 import { useMemo } from 'react';
 import type { BoxInWay } from './box-in-way';
@@ -39,25 +40,25 @@ const stringsBefore = ({ before }: SteelStringsAsk): readonly StringDrawn[] =>
 /**
  * What the scene draws while a change asks about strings made by hand (`T-M05-006`, board `E41`), in the step
  * where it was made: the panels as they stand before it, each string in its colour, and the panels it would
- * take off in red. A row that an inverter stops, and what stands over one, mark that inverter.
+ * take off in red. A row that an inverter or a battery stops, and what stands over one, mark it.
  */
 export function useWiringLost(
   ask: SteelHeldAsk | null,
   panels: PanelsDrawn,
   wiring: WiringDrawn,
   scene: RoofScene,
-  { row, cutBox }: Pick<PanelsScreen, 'row' | 'cutBox'>,
+  { row, cutStood }: Pick<PanelsScreen, 'row' | 'cutStood'>,
   /** The inverter or the battery that a thing or a walkway of the step in hand stands over. */
   inWay: BoxInWay | null,
 ): { readonly panelsDrawn: PanelsDrawn; readonly wiringDrawn: WiringDrawn } {
   const held = ask?.kind === 'strings' ? ask : null;
   const rows = useMemo(() => rowsStanding(held?.before ?? null, scene), [held, scene]);
   const { boxes, things } = wiring;
-  // A row that stops before an inverter: the inverter says that it stands there, small as it is from above.
-  const met = row?.stop?.why === 'box' ? row.stop.with : cutBox;
-  const over = inWay?.thing ?? null;
+  // A row that stops before one of them: it says that it stands there, small as it is from above.
+  const met = row?.stop?.with ?? null;
+  const over = cutStood ?? inWay?.thing ?? null;
   const stands = useMemo(() => {
-    const at = met === null ? over : ({ of: 'box', box: met } as const);
+    const at = (met === null ? null : stoodNamed(met)) ?? over;
     const no = at === null ? null : thingHere({ boxes, things }, at);
     return no === null || wiring.here ? wiring : { ...wiring, no };
   }, [met, over, boxes, things, wiring]);

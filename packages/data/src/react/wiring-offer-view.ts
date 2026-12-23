@@ -192,7 +192,16 @@ export function offerViewOf(input: {
   const coming = offer.coming || air.kind === 'coming' || models === null;
   // Its battery is still brought to its place.
   const working = coming || (offer.laid !== null && alone?.room === 'coming' && !alone.failed);
-  const nothing = { ...base, working, figures, note, noteOpens, alone, none: null };
+  const nothing = {
+    ...base,
+    working,
+    heights: offer.heights,
+    figures,
+    note,
+    noteOpens,
+    alone,
+    none: null,
+  };
   if (offer.failed || input.modelsFailed) return { ...nothing, state: 'failed', working: false };
   if (air.kind === 'unknown') return { ...nothing, state: 'no_air', working: false };
   const none = noneOf(offer, shown);

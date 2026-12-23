@@ -28,24 +28,27 @@ const sizes = z
   .max(60)
   .refine((list) => climbing(list, (size) => size), 'Sizes are listed from the smallest.');
 
+const cables = z
+  .array(z.object({ mm2, amps, ohmKm: z.number().positive().max(100) }))
+  .min(1)
+  .max(40)
+  .refine((list) => climbing(list, (size) => size.mm2), 'Cables are listed from the thinnest.');
+
 const cableTable = (from: WiringMarketFacts['dcCable']) =>
   z
     .object({
-      sizes: z
-        .array(z.object({ mm2, amps, ohmKm: z.number().positive().max(100) }))
-        .min(1)
-        .max(40)
-        .refine(
-          (list) => climbing(list, (size) => size.mm2),
-          'Cables are listed from the thinnest.',
-        )
-        .default([...from.sizes]),
+      sizes: cables.default([...from.sizes]),
       heat: z
         .array(z.object({ upToC: degrees, share }))
         .min(1)
         .max(20)
         .refine((list) => climbing(list, (step) => step.upToC), 'Heat is listed from the coolest.')
         .default([...from.heat]),
+      beside: z
+        .array(share)
+        .min(1)
+        .max(20)
+        .default([...from.beside]),
       hotKindPastC: degrees.nullable().default(from.hotKindPastC),
       source: source(from.source),
     })
@@ -95,6 +98,18 @@ const shape = {
     .default({}),
   dcCable: cableTable(D.dcCable),
   acCable: cableTable(D.acCable),
+  aluminium: z
+    .object({
+      pastMm2: mm2.default(D.aluminium.pastMm2),
+      atInverterMm2: mm2.default(D.aluminium.atInverterMm2),
+      sizes: cables.default([...D.aluminium.sizes]),
+      source: source(D.aluminium.source),
+    })
+    .refine(
+      ({ pastMm2, sizes: [first] }) => first !== undefined && first.mm2 > pastMm2,
+      'Aluminium starts where copper stops.',
+    )
+    .default({}),
   fuse: z
     .object({
       leastTimes: times.default(D.fuse.leastTimes),

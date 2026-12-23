@@ -1,8 +1,8 @@
-import type { CableTable } from '../format/wiring-facts';
 import type { WiringCables } from './cables';
 import type { StudioDocument } from './document';
 import type { StudioWiring, WiredBox, WiringAir } from './wiring';
 import { batteryFaults, inRoom, madeForOutside } from './wiring-battery-faults';
+import { type CableList, copperOf, thickList } from './wiring-cable-size';
 import { FAULT_KINDS, faultTone, type WiringFault } from './wiring-fault-kinds';
 import { type BoxId, type CableName, cableNameOf } from './wiring-ids';
 import { BIT_BIG_PERCENT, mostOnBox, type WiringRules } from './wiring-lengths';
@@ -10,6 +10,7 @@ import { allShutOff, optimisedPanels } from './wiring-optimisers';
 import { phaseGapKw } from './wiring-phases';
 import { type BoxPlaceRead, type NoPlace, SUNNY_HOURS } from './wiring-place-read';
 import type { StringWork, WiringWorked } from './wiring-protect';
+import { partList } from './wiring-protect-grid';
 import type { BoxLoad, WiringRead } from './wiring-reads';
 import { panelKey } from './wiring-runs';
 import { STRING_FAULTS, stringVoltsOf } from './wiring-string-reads';
@@ -148,7 +149,7 @@ function cableFaults({ worked, rules }: FaultsAsk): readonly WiringFault[] {
   const faultOf = (
     { cable, string }: { readonly cable: CableName; readonly string: number | null },
     { state, lossPercent, pick }: Pick<StringWork, 'state' | 'lossPercent' | 'pick'>,
-    { sizes }: CableTable,
+    { sizes }: Pick<CableList, 'sizes'>,
   ): readonly WiringFault[] => {
     if (state === 'good') return [];
     if (state === 'cannot') return [{ kind: 'thin_cable', cable, string }];
@@ -157,20 +158,28 @@ function cableFaults({ worked, rules }: FaultsAsk): readonly WiringFault[] {
   };
   const strings = worked.strings.flatMap((work) => {
     const cable = cableNameOf({ of: 'string', string: work.string });
-    return faultOf({ cable, string: work.nth }, work, dcCable);
+    return faultOf({ cable, string: work.nth }, work, copperOf(dcCable));
   });
   const batteries = worked.batteries.flatMap((work) => {
     const cable = cableNameOf({ of: 'battery', joins: work.box });
-    return faultOf({ cable, string: null }, work, acCable);
+    return faultOf({ cable, string: null }, work, copperOf(acCable));
   });
   const combiners = worked.combiners.flatMap((work) => {
     const cable = cableNameOf({ of: 'combiner', box: work.box, nth: work.nth });
-    return faultOf({ cable, string: null }, work, acCable);
+    return faultOf({ cable, string: null }, work, thickList(rules.facts));
   });
   // Past the largest breaker an engineer groups the inverters by transformer: no cable is at fault.
-  const grid = worked.grid.flatMap((part) =>
-    part.breakerA === null ? [] : faultOf({ cable: part.cable, string: null }, part, acCable),
-  );
+  const known = worked.grid.filter(({ breakerA }) => breakerA !== null);
+  // A loss is said of the whole way to where solar joins, so once: of the way that loses the most.
+  const [worst] = known
+    .filter(({ state }) => state === 'loses')
+    .sort((a, b) => b.wayLossPercent - a.wayLossPercent);
+  const grid = known.flatMap((part) => {
+    if (part.state === 'loses' && part !== worst) return [];
+    const { cable, state, pick, wayLossPercent: lossPercent } = part;
+    const list = partList(part.goes, rules.facts);
+    return faultOf({ cable, string: null }, { state, pick, lossPercent }, list);
+  });
   return [...strings, ...combiners, ...grid, ...batteries];
 }
 
@@ -197,10 +206,6 @@ function meterFaults({ wiring, lost, meterGone }: FaultsAsk): readonly WiringFau
   return lost?.gridLost === true ? [{ kind: 'no_way', string: null }] : [];
 }
 
-/** On a 1-phase meter all give into the one wire, whatever phase each was put on before. */
-const gapOn = (phases: 1 | 3 | null, wiring: StudioWiring): number =>
-  phases === 1 ? 0 : phaseGapKw(wiring);
-
 /** What is wrong with the site as a whole. */
 function siteFaults(ask: FaultsAsk): readonly WiringFault[] {
   const { read, wiring, supply, rules, document } = ask;
@@ -209,7 +214,7 @@ function siteFaults(ask: FaultsAsk): readonly WiringFault[] {
   const { loadKw, phases } = supply;
   const kw = countedKw(read, rules);
   const last = powerCompany.lastPanelMayPass ? lastPanelKw(document) : 0;
-  const gap = gapOn(phases, wiring);
+  const gap = phaseGapKw(wiring);
   const out: WiringFault[] = [];
   if (free.length > 0) out.push({ kind: 'free', panels: free.length });
   if (shutOff.eachPanel && !allShutOff(wiring)) out.push({ kind: 'shut_off' });

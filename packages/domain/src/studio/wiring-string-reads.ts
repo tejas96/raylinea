@@ -1,5 +1,5 @@
 import { endsOnBox, type StringOnLine, type WiredString } from './wiring';
-import type { StringSpan } from './wiring-lengths';
+import { type StringSpan, worksAt } from './wiring-lengths';
 import { isSmall, mostOnLine, smallTakes, unitsUnder } from './wiring-lines';
 import type { PanelAt } from './wiring-runs';
 import { SAME_WAY_DEG, turnBetween, type WiringSite, wayOfPanel } from './wiring-site';
@@ -143,7 +143,8 @@ export function stringFaultsOf(
   const same = sameAll(work, panels);
   const count = panels.length;
   const span = fit?.span ?? null;
-  const amps = (kind?.impA ?? 0) * twins.length;
+  const at = kind === undefined || span === null ? null : worksAt(kind, span, count);
+  const amps = (at?.amps ?? kind?.impA ?? 0) * twins.length;
   const likes = twins.flatMap((twin) => panelsOn(work, twin).slice(0, 1));
   const beside = sameAll(work, [first, ...likes]);
   const is: Record<StringFault, boolean> = {

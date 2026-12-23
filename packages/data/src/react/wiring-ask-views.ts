@@ -1,18 +1,22 @@
 import {
   type BoxId,
   batteryAt,
+  batteryHoldsKwh,
   cableNameOf,
   countedKw,
   endsOnBox,
+  keepsBatteries,
   type ModelLine,
   ownInputOf,
   panelKey,
   panelsComingOff,
   panelsOfRuns,
   panelsUnder,
+  type RenewFor,
   type StringId,
   type StudioWiring,
   type SunKept,
+  type WiredBattery,
 } from '@raylinea/domain';
 import type { WiringCounted } from '@raylinea/domain/studio-kernel';
 import type { InverterOffered } from './inverter-kind-of';
@@ -20,10 +24,19 @@ import type { WiringFacts } from './use-wiring-facts';
 import type { JoinedRead } from './use-wiring-joined';
 import type { WiringPartRead } from './use-wiring-optimisers';
 import type { WiringWorks } from './use-wiring-works';
-import type { FreeView, LoadView, PhasesView, RemoveView, ShadeView } from './wiring-ask-shown';
-import { chipOf, chipsOf } from './wiring-bar-view';
+import type {
+  BatteriesGo,
+  FreeView,
+  LoadView,
+  PhasesView,
+  RemoveView,
+  RenewView,
+  ShadeView,
+} from './wiring-ask-shown';
+import { chipOf, chipsOf, handTaken } from './wiring-bar-view';
 import { type InverterNamed, inverterNamed } from './wiring-inverter-name';
 import type { PartsOffered } from './wiring-parts-shown';
+import { batteriesTaken } from './wiring-share-ask';
 
 /** The questions of the step that change more than one thing: each says all it changes before its yes. */
 
@@ -40,14 +53,15 @@ type Bigger = (InverterNamed & { readonly key: string; readonly count: number })
 export function biggerOf(
   lines: readonly ModelLine[] | null,
   models: readonly InverterOffered[],
-  { read }: WiringWorks,
+  { read, wiring }: WiringWorks,
+  phases: 1 | 3 | null,
 ): Bigger {
   // The one that stands may take them all with new strings; it is not a bigger one.
   const stands = Math.max(0, ...read.boxes.map(({ model }) => inverterNamed(model).kw ?? 0));
   for (const line of lines ?? []) {
     if (!('count' in line) || line.count !== 1 || line.left > 0 || line.load !== 'right') continue;
     const model = models.find(({ key }) => key === line.key);
-    if (model === undefined) continue;
+    if (model === undefined || !keepsBatteries(wiring, model, phases ?? 3)) continue;
     const named = inverterNamed(model);
     if ((named.kw ?? 0) > stands) return { ...named, key: line.key, count: 1 };
   }
@@ -131,6 +145,13 @@ function bentOn({ wiring, read }: WiringWorks, box: BoxId): boolean {
   return (wiring.bends ?? []).some(({ cable, points }) => points.length > 0 && cables.has(cable));
 }
 
+/** The batteries that go, as a card says them. */
+function batteriesGo(batteries: readonly WiredBattery[]): BatteriesGo {
+  const [only, ...others] = batteries;
+  const one = only !== undefined && others.length === 0;
+  return one ? { count: 1, kwh: batteryHoldsKwh(only) } : { count: batteries.length, kwh: null };
+}
+
 export function removeViewOf(
   works: WiringWorks,
   box: BoxId,
@@ -141,11 +162,25 @@ export function removeViewOf(
   const load = read.boxes.find((each) => each.box.id === box);
   if (load === undefined) return null;
   const after = afterOf(shared.counted);
+  const battery = batteryAt(works.wiring, box);
   return {
     ...{ box, nth: load.nth, panels: load.panels, others: read.boxes.length - 1, after },
-    ...{ bent: bentOn(works, box), battery: batteryAt(works.wiring, box) !== null },
+    ...{ bent: bentOn(works, box), battery: batteriesGo(battery === null ? [] : [battery]) },
     bigger: after === null ? bigger : null,
     ...{ working: shared.working, failed: shared.failed },
+  };
+}
+
+/** What a person made themself that a new share takes: they say first what stays. */
+export function renewViewOf({ wiring, read }: WiringWorks, then: RenewFor): RenewView {
+  const hand = new Set(handTaken(wiring, then));
+  const nths = read.strings.flatMap((each) => (hand.has(each.string.id) ? [each.nth] : []));
+  const anew = then.to === 'fewer' || then.to === 'small' || (then.to === 'offer' && then.onMeter);
+  const goes = (keep: boolean) => batteriesGo(batteriesTaken(wiring, then, keep));
+  return {
+    strings: chipsOf(read, nths),
+    stay: !anew && wiring.boxes.length > 0,
+    batteries: { keep: goes(true), all: goes(false) },
   };
 }
 

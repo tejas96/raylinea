@@ -4,6 +4,11 @@ import type { PartsOffered, StringChip } from './wiring-parts-shown';
 
 /** The questions of the Wiring step as a card shows them (`T-M05-006`): each says all it changes before its yes. */
 
+/** The batteries that go with their inverters: how many; only one alone says what it holds. */
+export type BatteriesGo =
+  | { readonly count: 1; readonly kwh: number | null }
+  | { readonly count: number; readonly kwh: null };
+
 export interface RemoveView {
   readonly box: BoxId;
   readonly nth: number;
@@ -14,7 +19,7 @@ export interface RemoveView {
   /** A cable that a person bent goes with it. */
   readonly bent: boolean;
   /** So does the battery on it. */
-  readonly battery: boolean;
+  readonly battery: BatteriesGo;
   /** One bigger inverter that takes all, where the others cannot. */
   readonly bigger: (InverterNamed & { readonly key: string }) | null;
   readonly working: boolean;
@@ -28,8 +33,8 @@ export interface RenewView {
   readonly strings: readonly StringChip[];
   /** They may stay; an offer with fewer panels keeps none. */
   readonly stay: boolean;
-  /** How many batteries go with their inverters: where those strings stay, and where all is made new. */
-  readonly batteries: { readonly keep: number; readonly all: number };
+  /** The batteries that go with their inverters: where those strings stay, and where all is made new. */
+  readonly batteries: { readonly keep: BatteriesGo; readonly all: BatteriesGo };
 }
 
 /** A string that some of its panels pull down, for shade falls on them. */

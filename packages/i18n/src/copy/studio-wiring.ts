@@ -7,6 +7,7 @@ import { studioWiringBigWords } from './studio-wiring-big';
 import { studioWiringBoxesWords } from './studio-wiring-boxes';
 import { studioWiringChecksWords } from './studio-wiring-checks';
 import { studioWiringFaultWords } from './studio-wiring-faults';
+import type { WiringFigures } from './studio-wiring-figures';
 import { studioWiringMarksWords } from './studio-wiring-marks';
 import { studioWiringMeterWords } from './studio-wiring-meter';
 import { studioWiringModelsWords } from './studio-wiring-models';
@@ -64,18 +65,33 @@ const SAID = {
   toPanels: /*i18n*/ { id: 'Go to Panels' },
 } as const;
 
-/** The strings followed the panels while another step was in hand. */
+/** The strings, or the lines of small inverters, followed the panels while another step was in hand. */
 const CHANGED = {
-  one: /*i18n*/ {
-    id: '{panels, plural, one {String {nth} has # panel now} other {String {nth} has # panels now}}',
+  strings: {
+    one: /*i18n*/ {
+      id: '{panels, plural, one {String {nth} has # panel now} other {String {nth} has # panels now}}',
+    },
+    same: /*i18n*/ {
+      id: '{panels, plural, one {Strings {names} have # panel now} other {Strings {names} have # panels now}}',
+    },
+    many: /*i18n*/ { id: '{count, plural, one {# string changed} other {# strings changed}}' },
+    gone: /*i18n*/ { id: '{gone, plural, one {# string is gone} other {# strings are gone}}' },
+    both: /*i18n*/ {
+      id: '{count, plural, one {# string changed} other {# strings changed}}, {gone} gone',
+    },
   },
-  same: /*i18n*/ {
-    id: '{panels, plural, one {Strings {names} have # panel now} other {Strings {names} have # panels now}}',
-  },
-  many: /*i18n*/ { id: '{count, plural, one {# string changed} other {# strings changed}}' },
-  gone: /*i18n*/ { id: '{gone, plural, one {# string is gone} other {# strings are gone}}' },
-  both: /*i18n*/ {
-    id: '{count, plural, one {# string changed} other {# strings changed}}, {gone} gone',
+  lines: {
+    one: /*i18n*/ {
+      id: '{panels, plural, one {Line {nth} has # panel now} other {Line {nth} has # panels now}}',
+    },
+    same: /*i18n*/ {
+      id: '{panels, plural, one {Lines {names} have # panel now} other {Lines {names} have # panels now}}',
+    },
+    many: /*i18n*/ { id: '{count, plural, one {# line changed} other {# lines changed}}' },
+    gone: /*i18n*/ { id: '{gone, plural, one {# line is gone} other {# lines are gone}}' },
+    both: /*i18n*/ {
+      id: '{count, plural, one {# line changed} other {# lines changed}}, {gone} gone',
+    },
   },
   why: /*i18n*/ { id: 'They follow your panels. Undo puts them back' },
   ok: /*i18n*/ { id: 'OK' },
@@ -123,6 +139,13 @@ const LOST = {
   take: /*i18n*/ { id: '{count, plural, one {Take it away} other {Take them away}}' },
 } as const;
 
+/** By their place in the list, from 1; the panels on each now, where they are the same; and how many went. */
+export interface StringsChanged {
+  readonly strings: readonly number[];
+  readonly panels: number | null;
+  readonly gone: number;
+}
+
 /** The Wiring step's words, one group of the studio canvas's (`studioCanvasWords`). */
 export function studioWiringWords(t: T) {
   const strings = (count: number) => t(BAR.strings, { count });
@@ -140,8 +163,8 @@ export function studioWiringWords(t: T) {
       /** "2 inverters, 25 kW": inverters of different size have no one name. */
       mixed: (count: number, kw: string) => t(BAR.mixed, { count, kw }),
       /** "2 × Sungrow 10 kW": figures and a name, the same in every language. */
-      many: (count: number, name: string): TranslatedText =>
-        assembled(count > 1 ? `${count} × ${name}` : name),
+      many: (count: number, name: string, say: WiringFigures): TranslatedText =>
+        assembled(count > 1 ? `${say.number(count)} × ${name}` : name),
       open: (inverter: string) => t(BAR.open, { inverter }),
       strings: t(BAR.strings_),
       cable: t(BAR.cable_),
@@ -163,14 +186,18 @@ export function studioWiringWords(t: T) {
     },
     changed: {
       /** "Strings 1 and 2 have 14 panels now"; how many changed, and how many went, where that is not all. */
-      line: (strings: readonly number[], panels: number | null, gone: number): TranslatedText => {
+      line: (
+        { strings, panels, gone }: StringsChanged,
+        as: 'strings' | 'lines',
+      ): TranslatedText => {
         const [nth] = strings;
         const count = strings.length;
-        if (nth === undefined) return t(CHANGED.gone, { gone });
-        if (gone > 0) return t(CHANGED.both, { count, gone });
-        if (panels === null) return t(CHANGED.many, { count });
-        if (strings.length === 1) return t(CHANGED.one, { nth, panels });
-        return t(CHANGED.same, {
+        const said = CHANGED[as];
+        if (nth === undefined) return t(said.gone, { gone });
+        if (gone > 0) return t(said.both, { count, gone });
+        if (panels === null) return t(said.many, { count });
+        if (strings.length === 1) return t(said.one, { nth, panels });
+        return t(said.same, {
           names: listOf(
             t,
             strings.map((each) => assembled(String(each))),

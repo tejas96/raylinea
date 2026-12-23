@@ -30,6 +30,8 @@ export interface WiringOfferRead {
   /** Why the one picked from the list could not be laid. */
   readonly refused: PickRefusal | null;
   readonly coming: boolean;
+  /** The heights and the sun around the house are still read: no string is made before them. */
+  readonly heights: boolean;
   readonly failed: boolean;
 }
 
@@ -87,6 +89,16 @@ function lookedAt(
   return lookedAt('best', null, offered);
 }
 
+/** One picked in the list that the studio offers too is that offer: it never stands beside itself. */
+function offeredPick(pick: OfferPick, offered: WiringOffered | null): OfferPick {
+  if (typeof pick === 'string' || offered === null) return pick;
+  const { best, spare, none } = offered;
+  const isIt = (one: { readonly key: string; readonly count: number } | null) =>
+    one !== null && one.key === pick.key && one.count === pick.count;
+  if (isIt(best) || none?.small?.key === pick.key) return 'best';
+  return isIt(spare) ? 'spare' : pick;
+}
+
 interface OfferInput {
   readonly ground: PanelGround | null;
   /** What the offer is worked out on; `null` while none is asked. */
@@ -104,20 +116,21 @@ export function useWiringOffer(input: OfferInput): WiringOfferRead {
   // No strings are made for a meter that must change first: the question comes at once.
   const tooBig = useMemo(() => ask !== null && tooBigForOnePhase(ask, ask.models), [ask]);
   const offers = useWiringAsk('offers', ground, tooBig ? null : ask, state.tries);
-  const picked = usePickedWiring(input);
   const offered = tooBig ? ONE_PHASE : offers.answer;
+  const wanted = offeredPick(state.pick, offered);
+  const picked = usePickedWiring(input, wanted);
   // One that is not in the catalog any more is asked of nobody.
-  const pick = picked.asked || typeof state.pick === 'string' ? state.pick : 'best';
+  const pick = picked.asked || typeof wanted === 'string' ? wanted : 'best';
   return {
     ...{ offered, ...lookedAt(pick, picked.answer, offered) },
     coming: offers.coming || picked.coming,
+    heights: ground === null,
     failed: offers.failed || picked.failed,
   };
 }
 
 /** The wiring with the inverter a person picked in the list, in place of the offered one. */
-function usePickedWiring({ ground, on, models, state }: OfferInput) {
-  const { pick } = state;
+function usePickedWiring({ ground, on, models, state }: OfferInput, pick: OfferPick) {
   const model = useMemo(
     () => (typeof pick === 'string' ? null : (models?.find(({ key }) => key === pick.key) ?? null)),
     [pick, models],

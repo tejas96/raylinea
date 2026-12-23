@@ -1,6 +1,7 @@
 import type { StudioDocument } from './document';
 import type { InverterModel } from './wiring';
 import { withoutTheirs } from './wiring-battery';
+import { keepsBatteries } from './wiring-battery-choices';
 import { placeGone } from './wiring-box-place';
 import type { WiringGround } from './wiring-ground';
 import { besideOf, type LayAsk, panelsToLay, wiringLaidOf, wiringShared } from './wiring-lay';
@@ -20,6 +21,7 @@ import {
   wiringOffersOf,
 } from './wiring-offers';
 import { ON_ONE_PHASE } from './wiring-one-phase';
+import { onMeter } from './wiring-phases';
 import type { CatalogInverter, ModelLine } from './wiring-shapes';
 import { siteKw, wiringSiteOf } from './wiring-site';
 import { phasesOrGuess, supplyRefuses } from './wiring-supply';
@@ -30,13 +32,15 @@ import type { WiringAskOf, WiringCounted, WiringOffered, WiringOn } from './wiri
  * inverters, and what each model of the catalog would carry.
  */
 
-/** The design with the rows and the wiring of an ask on it. */
+/** The design with the rows and the wiring of an ask on it, as the site's meter makes it, else the likely one. */
 export const documentOf = (
   ground: WiringGround,
-  { rows, kinds, wiring }: WiringOn,
+  { rows, kinds, wiring, phases, rules }: WiringOn,
 ): StudioDocument => {
   const { wiring: _before, ...document } = ground.withRows(rows, kinds);
-  return wiring === null ? document : { ...document, wiring };
+  if (wiring === null) return document;
+  const likely = phasesOrGuess(phases, siteKw(document), rules.facts.supply);
+  return { ...document, wiring: onMeter(wiring, likely) };
 };
 
 const offeredOf = ({ key, spec }: CatalogInverter): OfferedModel[] =>
@@ -64,7 +68,7 @@ function loadOf(boxes: WiringPlan['boxes']): Extract<ModelLine, { count: number 
 /** The offers of a catalog, each as a whole wiring that stands where the studio would put it. */
 export function offersOf(ground: WiringGround, ask: WiringAskOf<'offers'>): WiringOffered {
   const { models, air, rules, dark, offGrid } = ask;
-  const document = documentOf(ground, ask);
+  const document = withoutTheirs(documentOf(ground, ask), offGrid);
   const site = wiringSiteOf(document);
   const panels = panelsToLay({ document, dark }, site);
   const offers: OffersAsk = {
@@ -100,11 +104,7 @@ export function offersOf(ground: WiringGround, ask: WiringAskOf<'offers'>): Wiri
     );
     // A plan of the maker fails only for want of a place, or past what a design holds.
     return answer.ok
-      ? {
-          ...answer.laid,
-          wiring: withoutTheirs(answer.laid.wiring),
-          ...{ key, count, inBand, standsAlone },
-        }
+      ? { ...answer.laid, ...{ key, count, inBand, standsAlone } }
       : { failed: answer.why === 'full' ? ('full' as const) : ('no_place' as const) };
   };
   const [first, second] = [laidOf(best), laidOf(spare)];
@@ -199,7 +199,8 @@ export function countOf(ground: WiringGround, ask: WiringAskOf<'count'>): Wiring
     const { spec } = size;
     if (box === null || spec.kind !== 'inverter' || size.item === now?.item) return [];
     const joins = offGrid || supplyRefuses(spec, site, rules.facts.supply) === null;
-    return joins ? [{ size, box }] : [];
+    const keeps = ask.wiring === null || keepsBatteries(ask.wiring, size, site.phases);
+    return joins && keeps ? [{ size, box }] : [];
   });
   const free = !keep && used.length === 1 && stays.length === 0;
   const own = !free || boxes.some(({ setBy }) => setBy === 'person');
@@ -281,7 +282,8 @@ function smallLine(
   ask: Pick<WiringAskOf<'choices'>, 'air' | 'rules' | 'offGrid'> & { readonly phases: 1 | 3 },
 ): readonly ModelLine[] {
   if (!isSmall(spec)) return [];
-  const plan = ask.offGrid ? null : smallPlanOf(panels, spec, ask);
+  if (ask.offGrid) return [{ key, why: 'needs_grid' }];
+  const plan = smallPlanOf(panels, spec, ask);
   if (plan === null) return [{ key, why: 'no_length' }];
   const { lines, left, units } = plan;
   const longest = Math.max(...lines.map((line) => line.length));

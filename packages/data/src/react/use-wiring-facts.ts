@@ -7,7 +7,6 @@ import {
   type GroundUnderRow,
   type PanelKind,
   type PanelRow,
-  PHASE_COUNT,
   type RoofScene,
   type StudioDocument,
   type StudioWiring,
@@ -27,7 +26,7 @@ import type { PanelGround } from './use-panel-design';
 import { usePanelSuns } from './use-panel-suns';
 import { useSiteWeather } from './use-site-weather';
 import { seaKmOf } from './use-steel-rows';
-import { supplyPhaseOf } from './use-supply-save';
+import { sitePhasesOf } from './use-supply-save';
 import { useWiringInverters } from './use-wiring-catalog';
 import { useWiringFewer } from './use-wiring-fewer';
 import { airTyped, type WiringAirRead, wiringAirRead } from './wiring-air-read';
@@ -84,8 +83,7 @@ const toldBefore = (
 
 /** What the lead says of the site's supply. */
 function useSupply(opened: DesignDetail | null): WiringFacts['supply'] {
-  const phase = supplyPhaseOf(opened?.site ?? null);
-  const phases = phase === null ? null : PHASE_COUNT[phase];
+  const phases = sitePhasesOf(opened?.site ?? null);
   const loadKw = opened?.site.sanctionedLoadKw ?? null;
   return useMemo(() => ({ phases, loadKw }), [phases, loadKw]);
 }

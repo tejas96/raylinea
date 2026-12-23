@@ -21,12 +21,16 @@ const BATTERY = {
   most: /*i18n*/ { id: '{kw} at most' },
   onePhase: /*i18n*/ { id: 'One phase of the house has light' },
   noBackup: /*i18n*/ { id: 'It saves power for the night. In a power cut the house is dark' },
+  noBackupAlone: /*i18n*/ { id: 'It cannot run the house by itself' },
   noSize: /*i18n*/ { id: 'Its datasheet does not say how much it holds' },
   needs: /*i18n*/ { id: 'It needs another inverter' },
+  refused: /*i18n*/ { id: 'It does not work here' },
   stays: /*i18n*/ { id: 'Your {kw} inverter stays.' },
   sunOff: /*i18n*/ { id: 'In a power cut it is off.' },
+  offAlone: /*i18n*/ { id: 'It is too big for this battery: it stays off.' },
   smallStay: /*i18n*/ { id: 'Your small inverters stay.' },
   smallOff: /*i18n*/ { id: 'In a power cut they are off.' },
+  smallOffAlone: /*i18n*/ { id: 'They are too big for this battery: they stay off.' },
   brings: /*i18n*/ { id: 'A backup switch comes with the battery.' },
   add: /*i18n*/ { id: 'Add {kwh}' },
   change: /*i18n*/ { id: 'Use {kwh}' },
@@ -50,6 +54,13 @@ const HYBRID = {
   stay: /*i18n*/ {
     id: '{panels, plural, one {# panel stays} other {# panels stay}} on {strings, plural, one {# string} other {# strings}}.',
   },
+  takes: /*i18n*/ {
+    id: '{panels, plural, one {It gets # panel} other {It gets # panels}} on {strings, plural, one {# string} other {# strings}}.',
+  },
+  shares: /*i18n*/ {
+    id: '{panels, plural, one {It gets # panel} other {It gets # panels}} on {strings, plural, one {# string} other {# strings}}, and the strings of the other inverters change.',
+  },
+  goes: /*i18n*/ { id: 'It takes the place of your {kw} inverter' },
   refused: /*i18n*/ { id: 'Your panels do not fit on this inverter.' },
   use: /*i18n*/ { id: 'Use the hybrid' },
 } as const;
@@ -58,6 +69,8 @@ const HYBRID = {
 const ALONE = {
   noMeter: /*i18n*/ { id: 'No meter here' },
   title: /*i18n*/ { id: 'No meter: a battery runs the house' },
+  runs: /*i18n*/ { id: 'A battery runs the house' },
+  dark: /*i18n*/ { id: 'The house is dark at night' },
   hint: /*i18n*/ { id: '{inverter}: {panels} on {strings}.' },
   back: /*i18n*/ { id: 'There is a meter' },
   none: /*i18n*/ { id: 'Nothing in your catalog works without a meter' },
@@ -71,6 +84,14 @@ export interface BackupSaid {
 
 /** What stays beside a battery: an inverter by its kW, or small ones; `null` where its datasheet has no kW. */
 type BatteryStays = { readonly kw: string } | 'small' | null;
+
+/** What the new inverter carries. */
+export interface HybridTakes {
+  readonly panels: number;
+  readonly strings: number;
+  readonly keeps: boolean;
+  readonly beside: boolean;
+}
 
 export function studioWiringBatteryWords(t: T) {
   /** What still runs: the first tile names it, the next says "the same"; `most`: the kW it gives, off the grid. */
@@ -89,14 +110,22 @@ export function studioWiringBatteryWords(t: T) {
     none: t(BATTERY.none),
     dark: t(BATTERY.dark),
     runs,
-    noBackup: t(BATTERY.noBackup),
+    /** `alone`: no line comes to the house. */
+    noBackup: (alone: boolean) => t(alone ? BATTERY.noBackupAlone : BATTERY.noBackup),
     noSize: t(BATTERY.noSize),
     needs: t(BATTERY.needs),
+    refused: t(BATTERY.refused),
     /** "Your 20 kW inverter stays. In a power cut it is off. A backup switch comes with the battery." */
-    hint: (stays: BatteryStays, sunOff: boolean, brings: boolean): TranslatedText => {
+    hint: (
+      stays: BatteryStays,
+      { sunOff, brings, alone }: Readonly<Record<'sunOff' | 'brings' | 'alone', boolean>>,
+    ): TranslatedText => {
       const small = stays === 'small';
       const beside = small ? [t(BATTERY.smallStay)] : stays && [t(BATTERY.stays, { kw: stays.kw })];
-      const off = sunOff && beside !== null ? [t(small ? BATTERY.smallOff : BATTERY.sunOff)] : [];
+      const [one, many] = alone
+        ? [BATTERY.offAlone, BATTERY.smallOffAlone]
+        : [BATTERY.sunOff, BATTERY.smallOff];
+      const off = sunOff && beside !== null ? [t(small ? many : one)] : [];
       return assembled(
         [...(beside ?? []), ...off, ...(brings ? [t(BATTERY.brings)] : [])].join(' '),
       );
@@ -116,13 +145,23 @@ export function studioWiringBatteryWords(t: T) {
       holds: (kw: string | null) => (kw === null ? t(HYBRID.holdsDark) : t(HYBRID.holds, { kw })),
       other: t(HYBRID.other),
       otherWhy: (kw: string) => t(HYBRID.otherWhy, { kw }),
-      stay: (panels: number, strings: number) => t(HYBRID.stay, { panels, strings }),
+      /** `kw`: the inverter that goes; `keeps`: its panels stay as they are, else others may change too. */
+      stay: (
+        { panels, strings, keeps, beside }: HybridTakes,
+        kw: string | null,
+      ): TranslatedText => {
+        const line = keeps ? HYBRID.stay : beside ? HYBRID.shares : HYBRID.takes;
+        const stay = t(line, { panels, strings });
+        return kw === null ? stay : sentencesOf(t, t(HYBRID.goes, { kw }), stay);
+      },
       refused: t(HYBRID.refused),
       use: t(HYBRID.use),
     },
     alone: {
       noMeter: t(ALONE.noMeter),
       title: t(ALONE.title),
+      runs: t(ALONE.runs),
+      dark: t(ALONE.dark),
       hint: (inverter: string, panels: string, strings: string) =>
         t(ALONE.hint, { inverter, panels, strings }),
       back: t(ALONE.back),
