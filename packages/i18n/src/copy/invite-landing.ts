@@ -195,7 +195,7 @@ function inviteHead(
   invite: InviteFacts | null,
 ): Pick<InviteLandingWords, 'inviter' | 'title' | 'facts'> {
   if (invite === null) return { inviter: null, title: null, facts: null };
-  // Only the founder's preset may invite (`F2.M01.manage-team`), so the label is its name (brief decision 3, D217).
+  // Only the founder's preset may invite (`F2.M01.manage-team`), so the label is its name (brief decision 3).
   const role = presetName(translate, FOUNDER_ROLE);
   return {
     inviter: {

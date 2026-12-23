@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
  * The four things a long-form explanation can be, plus `note`.
  *
  * - `formula` — the *formula in words*.
- * - `assumption` — the "nominal — engineer to confirm".
+ * - `assumption` — "nominal — engineer to confirm".
  * - `boundary` — the model boundary, *stated in the surface that uses it*.
  * - `exclusion` — what the figure leaves out.
  */

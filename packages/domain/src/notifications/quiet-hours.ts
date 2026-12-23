@@ -36,7 +36,7 @@ const ALWAYS_AUDIBLE: QuietWindow = { start: clockTime('00:00'), end: clockTime(
 /**
  * The market's default: the hours OUTSIDE its lawful calling window.
  *
- * Derived rather than authored, and the reason is this:
+ * Derived rather than authored:
  * agent calls run in the market's lawful calling window, so the window a market already declares
  * IS its statement of when a person may be contacted. A second number beside it could only
  * disagree with it.

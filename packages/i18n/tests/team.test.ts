@@ -226,7 +226,7 @@ describe('teamActWords — the row acts’ confirms, refusal and toasts', () => 
   });
 });
 
-describe('teamActWords.spoken — a row act heard with its person (D291)', () => {
+describe('teamActWords.spoken — a row act heard with its person', () => {
   it.each([
     ['deactivate', 'Deactivate Anjali Kulkarni'],
     ['revoke', 'Revoke invite for Anjali Kulkarni'],

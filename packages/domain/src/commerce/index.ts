@@ -7,7 +7,7 @@
  * swallow has to be written down to stay swallowed.
  *
  * These are NOT a market-pack key. A pack key is a market FACT that varies per market; these are
- * the structure every market prices against, which is what makes the rule true — launching a
+ * the structure every market prices against, which is why launching a
  * market adds price rows and changes no product code. The numbers live in that market's price
  * book, and the lifecycle, the ledger and the entitlement gates live in billing.
  *

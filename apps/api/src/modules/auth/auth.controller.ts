@@ -59,7 +59,7 @@ export class AuthController {
     refresh: 'session-cookie',
     signOut: 'session',
     signOutEverywhere: 'session',
-    // Public so a signed-out visitor is answered, not refused (`D104`); the handler resolves.
+    // Public so a signed-out visitor is answered, not refused; the handler resolves.
     session: 'public',
   })
   handler(@Req() req: Request) {

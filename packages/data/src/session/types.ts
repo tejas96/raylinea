@@ -105,7 +105,7 @@ export interface SessionStore {
    * The person chose a language: the snapshot moves at once and the choice is
    * persisted through `PATCH /users/me`. Resolves true once the server holds it. A failed
    * persist keeps the choice for this mount — the server's value wins at the next sign-in —
-   * because a switch that waits on a round trip, or undoes itself, is the failure.
+   * because a switch that waits on a round trip, or undoes itself, is the failure to avoid.
    */
   setInterfaceLanguage(next: UiLanguage): Promise<boolean>;
   /**

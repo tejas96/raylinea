@@ -45,7 +45,7 @@ const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'd
  * rendered in, so nothing re-translates when a reader switches language later.
  *
  * The grants are SELECT, INSERT and UPDATE on `read_at` ALONE. No role may change any other
- * column, and the writer sets `read_at` only where it is still null — so the up-only and
+ * column, and the writer sets `read_at` only where it is still null — so up-only and
  * set-once is a privilege plus a predicate rather than a discipline the code keeps. The push
  * marker and the horizon purge cross companies and are the admin path's alone.
  */

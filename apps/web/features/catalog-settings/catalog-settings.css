@@ -6,7 +6,7 @@
   max-width: calc(var(--form-max) * 0.75);
 }
 
-/* An overlay's foot: *Cancel* and the act side by side, the act the wider (the design sheet
+/* An overlay's foot: *Cancel* and the act side by side, the act the wider (the sheet
    and panel feet); the publish foot stacks its consequence line above them. */
 .hg-catalog-foot {
   display: flex;

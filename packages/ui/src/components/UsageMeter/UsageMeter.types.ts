@@ -3,7 +3,7 @@ import type { ShellGlyphName } from '../AppShell/AppShell.types';
 import type { ProvenanceStanding, ProvenanceTierSpec } from '../Provenance/Provenance.types';
 import type { SurfaceState } from '../UnavailableNote/UnavailableNote.types';
 
-/** The billing situations the design sits inside, plus the ordinary case. */
+/** The billing situations the Usage screen sits inside, plus the ordinary case. */
 export type UsageBillingState =
   | 'ok'
   | 'overage-accruing'
@@ -78,7 +78,7 @@ export interface UsageMeterProps {
    *
    * **A non-finite or missing value renders as unresolved**, whatever the caller passed — the
    * label, a shimmer in the figure's footprint and the period, and no numeral. There is no default
-   * of 0, because a zero presented as a rollup is the failure the design names.
+   * of 0, because a zero presented as a rollup is the failure this prevents.
    */
   value?: number;
   /**

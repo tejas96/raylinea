@@ -95,7 +95,7 @@ export function DataTable<Row = Record<string, unknown>>(props: NativeDataTableP
   /* The table-wide statement, resolved: a caller may write a bare tier or a whole spec, and
      neither is a React child until `renderProvenance` has made one. */
   const tableProvenance = renderProvenance(provenance, { size: 12 });
-  /* The link, in the shape RN has one: there is no `aria-labelledby`, so both forms carry the
+  /* The caption names the table, in the shape RN has for it: there is no `aria-labelledby`, so both forms carry the
      caption's WORDS as their own accessible name rather than pointing at the node that holds them. */
   const labelledBy = captionTextOf(caption, continued, words);
   /* A quiet table's caption names it for a screen reader only: the grid already carries its words. */

@@ -70,7 +70,7 @@ describe('stage and blocker labels — what a user reads for a machine value', (
   });
 });
 
-describe('skippable stages (per the rule)', () => {
+describe('skippable stages', () => {
   it('names incentive_claimed and nothing else', () => {
     expect(IN.skippableStages).toEqual(['incentive_claimed']);
   });

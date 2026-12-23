@@ -102,8 +102,8 @@ export interface DropzoneProps {
    */
   heldOnDevice?: boolean;
   /**
-   * **How many are waiting** (the design: *"with its waiting count and a retry shown
-   * on the capture screen itself"*). Defaults to `files.length`; pass it when the device
+   * **How many are waiting**, shown with a retry on the capture screen itself. Defaults
+   * to `files.length`; pass it when the device
    * queue is longer than the thumbnails on screen, which it usually is — a queue outlives this
    * mount. This is not a status line: photographs are the **one** thing in the product held back,
    * the rule is *"nothing captured is unrecoverable"*, and a surveyor on a roof with no signal needs
@@ -137,7 +137,7 @@ export interface DropzoneProps {
   /**
    * Overrides the generated held-queue **sentence**. The count and the retry stay — literally: the
    * count is its own element above the sentence, so this cannot take the number with it. That
-   * mattered most on the design, where the generated wording was wrong for a PDF and
+   * mattered most on the document checklist, where the generated wording was wrong for a PDF and
    * `heldMessage` was the only fix.
    */
   heldMessage?: ReactNode;

@@ -37,7 +37,7 @@ export interface BillingFact {
   readonly under: BillingValue | null;
 }
 
-/** One row of `Needs you`: the row — the name, its chip, the figure, the line under it. */
+/** One row of `Needs you`: the name, its chip, the figure, the line under it. */
 export interface BillingNeedRow {
   readonly key: string;
   readonly title: TranslatedText;

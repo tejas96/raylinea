@@ -73,7 +73,7 @@ export interface TierCapacity {
   /**
    * (a) The single-design ceiling, in kW — the industry's own ladder, adopted so a buyer compares
    * rung for rung. A billing entitlement enforced at the save and generate boundaries, never a
-   * clamp inside the design engine and never a mid-edit interruption (mechanics billing/the studio).
+   * clamp inside the design engine and never a mid-edit interruption (the mechanics are billing's and the studio's).
    */
   readonly designCeilingKw: TierLimit;
   /** (b) What may be created per billing cycle, counted over the tenant's own anchor window. */

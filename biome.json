@@ -824,8 +824,8 @@
                   "zod/v4-mini": "Zod 4 is banned until ts-rest ships stable Zod-4 support. Import from 'zod' only.",
                   "@lingui/macro": "Explicit-id <Trans id=…> only — the macro pipeline is blocked on the swc plugin (packages/i18n/CLAUDE.md, THE CONVENTION). Mixing macro and explicit ids corrupts translations.",
                   "@lingui/react/macro": "Explicit-id <Trans id=…> only — the macro pipeline is blocked on the swc plugin (packages/i18n/CLAUDE.md, THE CONVENTION). Mixing macro and explicit ids corrupts translations.",
-                  "react-hook-form": "Import useZodForm/Controller from '@raylinea/forms' — the fenced form layer (foundation-dx spec §2.2).",
-                  "@hookform/resolvers/zod": "zodResolver is wired inside @raylinea/forms' useZodForm — import that instead (foundation-dx spec §2.2).",
+                  "react-hook-form": "Import useZodForm/Controller from '@raylinea/forms' — the fenced form layer.",
+                  "@hookform/resolvers/zod": "zodResolver is wired inside @raylinea/forms' useZodForm — import that instead.",
                   "zod": "Import z from '@raylinea/forms' — the app bundler's zod is a DIFFERENT instance (dual ESM/CJS), so installFormsErrorMap's translated defaults never apply to schemas built with it. Real schemas live in @raylinea/contracts.",
                   "@tanstack/react-query": "Apps reach data only through @raylinea/data's hooks (usePaginatedList, usePagedList and the rest): a list is never a hand-wired useInfiniteQuery, and React Query imported by an app as well as by the package loads twice under Metro, splitting its context."
                 }
@@ -935,8 +935,8 @@
                   "zod/v4-mini": "Zod 4 is banned until ts-rest ships stable Zod-4 support. Import from 'zod' only.",
                   "@lingui/macro": "Explicit-id <Trans id=…> only — the macro pipeline is blocked on the swc plugin (packages/i18n/CLAUDE.md, THE CONVENTION). Mixing macro and explicit ids corrupts translations.",
                   "@lingui/react/macro": "Explicit-id <Trans id=…> only — the macro pipeline is blocked on the swc plugin (packages/i18n/CLAUDE.md, THE CONVENTION). Mixing macro and explicit ids corrupts translations.",
-                  "react-hook-form": "Import useZodForm/Controller from '@raylinea/forms' — the fenced form layer (foundation-dx spec §2.2).",
-                  "@hookform/resolvers/zod": "zodResolver is wired inside @raylinea/forms' useZodForm — import that instead (foundation-dx spec §2.2).",
+                  "react-hook-form": "Import useZodForm/Controller from '@raylinea/forms' — the fenced form layer.",
+                  "@hookform/resolvers/zod": "zodResolver is wired inside @raylinea/forms' useZodForm — import that instead.",
                   "zod": "Import z from '@raylinea/forms' — the app bundler's zod is a DIFFERENT instance (dual ESM/CJS), so installFormsErrorMap's translated defaults never apply to schemas built with it. Real schemas live in @raylinea/contracts.",
                   "@tanstack/react-query": "Apps reach data only through @raylinea/data's hooks (usePaginatedList, usePagedList and the rest): a list is never a hand-wired useInfiniteQuery, and React Query imported by an app as well as by the package loads twice under Metro, splitting its context."
                 }

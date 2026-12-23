@@ -47,7 +47,7 @@ export function useRailItems(
   // A press lights its item at once; the page it opens is loaded before the press.
   const pathname = useShownPath();
   const destinations = shell.destinations ?? [];
-  // The sidebar has room for every list a slot's grant reads; the pill keeps the two.
+  // The sidebar has room for every list a slot's grant reads; the pill keeps two.
   const sidebarLists: readonly StandingDestination[] = [
     ...destinations.filter((d) => d === 'home'),
     ...sidebar.lists(destinations),

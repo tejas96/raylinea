@@ -45,7 +45,7 @@ export interface ReorderListProps<T = unknown> {
   /** Per-row veto. A row that can't be deleted has **no** delete button, not a dead one. */
   canDelete?: (item: T, index: number) => boolean;
   /**
-   * **A row protected by law** (the design: *"none forced — except 'asks to stop',
+   * **A row protected by law** (*"none forced — except 'asks to stop',
    * which is the statutory opt-out and cannot be removed"*). Returns a `ComplianceFloor` spec or node
    * — the row renders it as a permanent line and loses its delete button. `canDelete` vetoes silently;
    * this row's whole point is that the reason is sayable, and that it is a **floor**, not a preference

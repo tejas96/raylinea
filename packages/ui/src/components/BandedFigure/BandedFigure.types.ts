@@ -18,7 +18,7 @@ export interface BandSpec {
   label: TranslatedText;
   tone?: BandTone;
   /**
-   * **What to do about it, where the band is a fault** — the *"shorten the string"*. It lives
+   * **What to do about it, where the band is a fault** — *"shorten the string"*. It lives
    * on the band, not on the host, because a passing band carries none: rendered as a sentence in the
    * figure's own block, never a banner elsewhere on the screen.
    */

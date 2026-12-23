@@ -1,6 +1,6 @@
 /**
  * A design's rated power in the unit a reader says it in: kW below a megawatt, MW from one up
- * (the rule speaks the ladder in kW; the pricing page prints `5 MW`). The unit is a symbol and
+ * (the plan ladder is held in kW; the pricing page prints `5 MW`). The unit is a symbol and
  * never translated. A fraction of a megawatt keeps its kW, so no figure is rounded away.
  */
 export type PowerUnit = 'kW' | 'MW';

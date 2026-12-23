@@ -12,7 +12,7 @@ import { IN_PACK } from '../../src/market/pack';
 
 /**
  * An output records what it was computed from, and whether it is current is
- * decided by comparing that record with what is current now, never by a flag. The rule — a
+ * decided by comparing that record with what is current now, never by a flag. A
  * recompute in flight holds the output provisional and blocks issue for the whole window.
  */
 

@@ -53,7 +53,7 @@ export function forecastLikelihoodOf(
 export const IN_PROPOSAL_FACTS: ProposalMarketFacts = {
   /** The design's Check warns when the panels sit more than 10 % from the system size. */
   panelCapacityTolerance: basisPoints(1000),
-  /** A DC-to-AC ratio of 0.8 to 1.3: the example — 3.47 kW of panels on a 5 kW inverter — sits outside it. */
+  /** A DC-to-AC ratio of 0.8 to 1.3: 3.47 kW of panels on a 5 kW inverter sits outside it. */
   inverterBandPercent: { from: 80, to: 130 },
   /** The design's EMI example: 9.5 % a year over 60 months. */
   emiExample: { tenureYears: 5, rate: basisPoints(950) },

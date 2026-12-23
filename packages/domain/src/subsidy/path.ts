@@ -22,7 +22,7 @@ export interface IncentiveProject {
 
 /**
  * Whether this market's incentive reaches this segment at all. The checklist's subsidy
- * row is seeded on this answer and omitted on its negation (commercial only; projects seed it).
+ * row is seeded on this answer and omitted on its negation (a commercial deal in India); the projects module seeds it.
  */
 export function isSubsidyAvailable(subsidy: SubsidyPack, segment: DealSegment): boolean {
   return subsidy.offered && subsidy.eligibility.segments.includes(segment);
@@ -37,7 +37,7 @@ export function incentiveCapKw(subsidy: SubsidyPack): number | null {
 }
 
 /**
- * The scheme keys every component on a subsidy-path output must carry. proposals
+ * The scheme keys every component on a subsidy-path output must carry. The proposals module
  * fails the output naming the component and the scheme; a market declaring
  * no subsidy requires nothing, so the gate is dead there rather than absent.
  */
@@ -47,7 +47,7 @@ export function requiredSubsidySchemes(subsidy: SubsidyPack): readonly string[] 
 
 /**
  * The schemes a component on a subsidy-path output does not hold. Empty
- * means it passes. proposals' Generate gate fails the output naming the component and these
+ * means it passes. The proposals Generate gate fails the output naming the component and these
  * schemes; the DECISION is here, so no module carries the rule.
  *
  * A market declaring no subsidy demands nothing, so every component passes there by

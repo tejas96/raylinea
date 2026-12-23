@@ -85,7 +85,7 @@ export type LeadActForm =
       readonly start: Partial<LeadVisitDraft>;
       /** The first day a visit can be on — today on the tenant's clock. */
       readonly firstDay: ISODate;
-      /** Who can survey (`D15`): the read, and each person as an option. */
+      /** Who can survey: the read, and each person as an option. */
       readonly surveyors: { readonly read: SurfaceRead; readonly options: readonly SelectOption[] };
       readonly words: LeadVisitWords;
       readonly onSend: (visit: LeadVisitDraft) => void;

@@ -156,7 +156,7 @@ export class BillingHomeService {
   /** Today's price for the row's tier and cycle, sold; `null` when the book sells none. */
   /**
    * The next bill on an `active` row. A mandate debits the amount it was approved for, its own
-   * plan price (D392); a payment link is raised at today's book.
+   * plan price; a payment link is raised at today's book.
    */
   private async nextBillOf(
     pack: MarketPack,

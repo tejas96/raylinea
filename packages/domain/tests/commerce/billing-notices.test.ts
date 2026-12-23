@@ -146,7 +146,7 @@ describe('the pack’s SMS texts', () => {
       const text = IN_BILLING_NOTICE_TEXTS[notice]?.text;
       expect(Object.keys(text ?? {}).sort(), notice).toEqual(['en', 'hi', 'mr']);
       expect(text?.en, notice).not.toMatch(/launch price/i);
-      // An api of the release before still texts this one; it must say nothing either (`D396`).
+      // An api of the release before still texts this one; it must say nothing either.
       expect(IN_BILLING_NOTICE_TEXTS[notice]?.whileProtected, notice).toBeNull();
     }
   });

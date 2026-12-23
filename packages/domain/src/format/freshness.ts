@@ -11,7 +11,7 @@ import { marketOf, revisionOf } from '../market/version';
 
 /**
  * What an output can be computed from. The ORDER is the order `moved` names them in: what the
- * output was built from, then the four. `tenantPriceBook` is the tenant's price-book version,
+ * output was built from, then the other four. `tenantPriceBook` is the tenant's price-book version,
  * named apart from the market pack's own `priceBook` key.
  */
 export const PINNED_INPUTS = [

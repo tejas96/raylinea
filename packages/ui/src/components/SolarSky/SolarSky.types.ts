@@ -1,5 +1,5 @@
 /**
- * The door's living sky (the design and every door after it): a rooftop solar system under the
+ * The door's living sky (sign in and every door after it): a rooftop solar system under the
  * sun's path. Panels land on the roof one by one, the sun rises along its arc into the place it
  * holds at this hour on the device, the cells catch its light and energy runs to the home and the
  * grid; after sunset a moon, the stars and lit windows take over. It is art and carries no

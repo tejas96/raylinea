@@ -208,8 +208,8 @@ describe.skipIf(skip)('the append-only audit log, against a migrated database', 
 
   /**
    * Platform staff reading this company's data: an account holding no membership here,
-   * recorded under the company whose log it is. The read path itself has no surface yet —
-   * the rule owns it — so the ENTRY is what this file proves.
+   * recorded under the company whose log it is. The read path itself has no surface yet,
+   * so the ENTRY is what this file proves.
    */
   function staffRead() {
     return {

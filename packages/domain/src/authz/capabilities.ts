@@ -22,7 +22,7 @@ import { SURVEY_ROWS } from './survey';
  * that module's first slice (Law 9) and joins the union the moment it does; the union is never
  * widened by a screen or a handler.
  *
- * Rows are phrased as ACTS, never as CRUD on entities (journey L1440–1441). "Manage
+ * Rows are phrased as ACTS, never as CRUD on entities. "Manage
  * team and roles" is a row; "update users" is not.
  */
 export const CAPABILITY_MATRIX = {

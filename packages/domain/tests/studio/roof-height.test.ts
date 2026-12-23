@@ -24,7 +24,7 @@ const roofOf = (height: RoofHeight | null): Roof => ({
 });
 const documentOf = (roof: Roof): StudioDocument => ({ ...EMPTY_STUDIO_DOCUMENT, roofs: [roof] });
 
-describe('the height a roof stands at (Values)', () => {
+describe('the height a roof stands at', () => {
   it.each([
     [
       'none set: the market’s storey, assumed',

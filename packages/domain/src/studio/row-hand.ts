@@ -1,7 +1,7 @@
 import type { PanelFaultWhy } from './panels-cut';
 
 /**
- * The row a person has in hand in the Panels step, or several (S31): which,
+ * The row a person has in hand in the Panels step, or several: which,
  * what the hand does with them, and why it last stopped. The row itself, as it is dragged, is the hook's.
  */
 

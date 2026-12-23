@@ -9,7 +9,7 @@ import type { TierLimit } from './tiers';
  * what already exists and exporting never pause at any point — those are the soft-block law's,
  * not this file's.
  *
- * The numbers are here and the SCREEN is billing's. The rule makes the disclosure law rather than
+ * The numbers are here and the SCREEN is billing's. Disclosure is law rather than
  * polish: the screen shows exactly the rollups the product enforces and bills from, same numbers,
  * no smoothing. Nothing here may be rounded for display on its way to a tenant.
  */

@@ -27,8 +27,8 @@ export interface HandDesign {
 }
 
 /**
- * A row ready to be changed by hand, alone or with the others picked with it
- * (S31): the roofs, the things and the rows that stay are read once, so each move after costs the rows
+ * A row ready to be changed by hand, alone or with the others picked with it:
+ * the roofs, the things and the rows that stay are read once, so each move after costs the rows
  * in hand alone.
  */
 export interface HandReady {

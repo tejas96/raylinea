@@ -4,8 +4,8 @@ import { createTranslator } from '../src/runtime';
 
 /**
  * The statement every structure-bearing output carries. A ruling fixes its content, not its
- * text; the English below is the wording ruled at the `/start`, copied from the ticket
- * and NOT from the catalog, so a catalog id that drifts from the ruling fails here.
+ * text; the English below is the ruled wording, copied from the ruling and NOT
+ * from the catalog, so a catalog id that drifts from the ruling fails here.
  */
 const RULED =
   'This is a material estimate and a visual model, not a structural check. An engineer must verify the structure.';

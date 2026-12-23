@@ -5,8 +5,8 @@ import { attemptFailureMessageId } from '../src/copy/api-error';
 import { createTranslator } from '../src/runtime';
 
 /**
- * The words for an attempt the server gave no readable answer to, as ruled at
- * the `/start`, in each language. Copied from the ticket and NOT from the catalog, so a
+ * The words for an attempt the server gave no readable answer to, as ruled, in each language.
+ * Copied from the ruling and NOT from the catalog, so a
  * catalog entry that drifts from the ruling — a translation that says the save failed — fails here.
  */
 const EN_CHECK = 'If you were saving, check whether it saved before trying again.';

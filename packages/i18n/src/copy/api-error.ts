@@ -8,7 +8,7 @@ import type {
 import type { TransportFailure } from '@raylinea/domain';
 
 /**
- * The ONE definition of base error-code copy (foundation-dx spec §3.2), swept by the
+ * The ONE definition of base error-code copy, swept by the
  * Lingui extractor (lingui.config.js). Record over the contracts enum: a new base code
  * fails compile HERE, once, for both platforms. Pure data — NO React and NO @lingui/react
  * import: the platform wrappers render `<Trans id={apiErrorMessageId(code)} />` with their
@@ -44,7 +44,7 @@ const COPY: Record<BaseErrorCode, { id: string }> = {
 };
 
 /**
- * Route codes that carry user-facing words — the guard-rail explanations are translated.
+ * Route codes that carry user-facing words — the guard-rail explanations, translated.
  * A `Record` over each contract's own code enum, so a route code without copy fails compile
  * here, once, for both platforms.
  */

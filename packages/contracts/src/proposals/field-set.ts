@@ -73,7 +73,7 @@ const emiFieldsSchema = z.object({
 });
 
 const systemFieldsSchema = z.object({
-  /** Any positive capacity is stored; the step's typed entry holds the range. */
+  /** Any positive capacity is stored; the step's typed entry holds the allowed range. */
   capacityKw: z.number().positive().nullable(),
   systemType: systemTypeSchema,
   battery: batteryFieldsSchema.nullable(),

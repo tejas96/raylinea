@@ -67,7 +67,7 @@ export interface ProposalMargin {
   readonly amount: MinorUnits;
   /** The margin as a share of that pre-tax amount, in basis points; `null` where it is zero. */
   readonly share: number | null;
-  /** Priced below our cost: the loss is `amount`, negative (the rule warns, never blocks). */
+  /** Priced below our cost: the loss is `amount`, negative (it warns, never blocks). */
   readonly belowCost: boolean;
 }
 

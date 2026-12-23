@@ -7,7 +7,7 @@
  * workspace, so it cannot reach the contract's `UiLanguage`. Contracts derives `z.enum` from this
  * tuple the way it already does for `ROLE_PRESETS`, and re-exports it, so no consumer moved.
  *
- * Per-USER, not per-tenant (`D25`), and distinct from the tenant's MARKET: a Marathi-reading user
+ * Per-USER, not per-tenant, and distinct from the tenant's MARKET: a Marathi-reading user
  * in an Indian tenant still reads INR in lakh/crore grouping. Never derive one from the other.
  *
  * Adding a language is ONE entry below plus its catalog. `pnpm check:all` refuses it until the language is ready:

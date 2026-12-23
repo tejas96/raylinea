@@ -1,5 +1,5 @@
 /**
- * What each stage of the chain says beyond its label (decision 1): a short
+ * What each stage of the chain says beyond its label: a short
  * form for the stage picker, and the *when* sentence a payment schedule prints under a tranche.
  * The LABEL is the pack's (`stageLabel`); these are the words the pack does not hold. A
  * `Record` over domain's chain, so a new stage fails to compile here. A sentence names no scheme:

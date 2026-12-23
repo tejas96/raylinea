@@ -7,7 +7,7 @@ import { resolvedColour, resolvedFont } from '../support/token';
 
 /**
  * A real tenant's cover (`sample={false}`): it prints only what it is passed, its
- * words take the ink the server derives from the brand colour (`compliantShades`, D250), a cover
+ * words take the ink the server derives from the brand colour (`compliantShades`), a cover
  * with no logo carries the company name alone, and the tax number and the phone print in the mono
  * face with tabular figures.
  */

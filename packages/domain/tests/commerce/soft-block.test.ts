@@ -18,7 +18,7 @@ describe('the soft-block law — what no phase may ever take away', () => {
     { capability: 'billing_screens', why: 'reactivation is always one payment away' },
     {
       capability: 'pending_field_photo_upload',
-      why: 'the rule — already on the device, not a new mutation',
+      why: 'already on the device, not a new mutation',
     },
   ] as const)('$capability is available in every phase — $why', ({ capability }) => {
     expect(isAlwaysOn(capability)).toBe(true);
@@ -27,7 +27,7 @@ describe('the soft-block law — what no phase may ever take away', () => {
     }
   });
 
-  it('leaves exactly five capabilities no phase can pause — four of the one', () => {
+  it('leaves exactly five capabilities no phase can pause', () => {
     expect(BILLING_CAPABILITIES.filter(isAlwaysOn)).toEqual([
       'read_and_search',
       'export',

@@ -2,7 +2,7 @@
    for a tag, a facet or a filter token, which is something a record HAS.
 
    It renders THROUGH StatusMark rather than drawing its own pill:
-   label plus mark, never colour alone — is that primitive's law, and a component that re-implements
+   label plus mark, never colour alone, is that primitive's law, and a component that re-implements
    it is the defect the primitive exists to prevent. Density is the only thing added on top, and it
    rides a class into StatusChip.css so no inline style is needed. */
 

@@ -4,7 +4,7 @@ import { PROVENANCE_TIERS } from '../../src/format/qualified';
 
 /**
  * Which honesty line a document carries is read off two facts: whether a design
- * stands behind it, and how that design's roof was captured. The rule — a document with no design
+ * stands behind it, and how that design's roof was captured. A document with no design
  * holds only heuristic figures. LITERAL answers, so a reorder of the tier tuple cannot move them.
  */
 describe('basisLineOf', () => {

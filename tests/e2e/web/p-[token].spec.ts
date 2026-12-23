@@ -173,7 +173,7 @@ test('each money and energy figure on the page carries its tier', async ({ page,
   await customer.close();
 });
 
-/* The rule N5: Accept leaves with its sheet and its button; focus lands on the note that says it. */
+/* Accept leaves with its sheet and its button; focus lands on the note that says it. */
 test('after Accept, focus lands on the note that says what was accepted', async ({
   page,
   browser,
@@ -199,7 +199,7 @@ test('after Accept, focus lands on the note that says what was accepted', async 
 });
 
 /*
- * The rule N5: a decline and a change request leave with their sheet too, while the act that
+ * A decline and a change request leave with their sheet too, while the act that
  * opened it stays (relabelled); the sheet's own restore must not keep focus there — it lands on
  * the note that says what the customer did, at the phone's width and the desktop's.
  */

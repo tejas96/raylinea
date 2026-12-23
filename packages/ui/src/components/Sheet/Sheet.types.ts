@@ -75,7 +75,7 @@ interface SheetOwnProps extends OverlayCloseWords {
   dragToDismiss?: boolean;
   /**
    * `false`: the body does not scroll — its content bounds itself and scrolls its own part, so a
-   * head inside it stays in view (`m-reopened`). Default `true`.
+   * head inside it stays in view. Default `true`.
    */
   bodyScrolls?: boolean;
   /** Sticky footer. Gets a luminance fade above it, never a divider line. */

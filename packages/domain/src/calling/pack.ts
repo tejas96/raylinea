@@ -25,7 +25,7 @@ export type PlatformMessageKind = (typeof PLATFORM_MESSAGE_KINDS)[number];
  * **What is NOT here, and why.** The four hard floors — never claims to be human · never
  * denies being AI when asked · instant human handoff on request · full transcription to the
  * timeline — are non-negotiable PRODUCT LAW, not pack data: a field for one would imply a market
- * could author it away. The "a customer who declines recording is still served" is the same
+ * could author it away. That a customer who declines recording is still served is the same
  * class. Lane 2 honours the market's holiday calendar, which is `pack.formats` data
  * and lands later; it is not restated here (one fact, one key).
  */

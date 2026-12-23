@@ -195,7 +195,7 @@ test('a chosen facet is the ink outline with its tick; the others keep the hairl
   );
 });
 
-test('the search field and the chosen chip each take focus through their handle (D286)', async ({
+test('the search field and the chosen chip each take focus through their handle', async ({
   mount,
   page,
 }) => {

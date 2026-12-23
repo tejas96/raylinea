@@ -163,7 +163,7 @@ export type MergeWriteTable = (typeof MERGE_WRITE_SET)[number];
  * must never write. A lead's monthly bill rides `lead`, which the merge writes, so the
  * merge sets only a lead's customer and the api's test reads the bill back unchanged. The proposal's
  * two tables — the draft with its price, discount and payment shares, and its versions' frozen
- * money — are in it too.
+ * money — are in the list too.
  */
 export const MONEY_TABLES = [
   'billing_checkout',

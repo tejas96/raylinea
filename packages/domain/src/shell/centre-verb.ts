@@ -24,7 +24,7 @@ export const CENTRE_VERB_REQUIRES = {
 /**
  * The verb follows the HOME IN FORCE, so the key is the preset whose
  * home is showing — the ladder's top preset or the switcher's choice, never the set
- * of held presets. A cell is a ruling or `null`: `null` is a home with no act named yet,
+ * of held presets. A cell is a verb or `null`: `null` is a home with no act named yet,
  * filled by that home's own change when it lands (Law 9) — never a default and never a guess.
  * Every preset is written out, so a thirteenth is a compile error here, not a quiet `undefined`.
  * The owner's centre opens the proposals list, where a proposal is started; the owner's

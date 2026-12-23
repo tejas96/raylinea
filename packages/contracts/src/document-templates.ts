@@ -50,7 +50,7 @@ export type Branding = z.infer<typeof brandingSchema>;
 
 /**
  * The Branding page's save: the colour, the letterhead and the logo commit as one.
- * The logo is the business profile's one stored value (`D237`) — absent keeps it, `null` clears
+ * The logo is the business profile's one stored value — absent keeps it, `null` clears
  * it — so the profile's own page and this one never disagree.
  */
 export const brandingSaveSchema = brandingWriteSchema.extend({
@@ -136,7 +136,7 @@ export const timelineTemplateReadSchema = timelineTemplateSchema.extend({
 });
 export type TimelineTemplateRead = z.infer<typeof timelineTemplateReadSchema>;
 
-/** The stage a tranche falls due on: the chain, never the terminal. */
+/** The stage a tranche falls due on: one of the chain's, never `cancelled`. */
 export const projectChainStageSchema = z.enum(PROJECT_STAGE_CHAIN);
 export type ProjectChainStage = z.infer<typeof projectChainStageSchema>;
 

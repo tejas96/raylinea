@@ -52,7 +52,7 @@ describe('signInWords — a request or a check with no answer names both sides',
 });
 
 /**
- * The signup door's ask beside the code step's title (the design *What the code does*): it stands
+ * The signup door's ask beside the code step's title: it stands
  * where the frame carries no rule of its own, and a limit frame keeps its own.
  */
 describe('signInWords — the door’s ask beside the title', () => {

@@ -1,6 +1,6 @@
 /**
  * What the product can tell someone. This vocabulary is COMPLETE from day one and
- * forward-compatible — the row says so in its own words — which is the one place Law 9's
+ * forward-compatible, which is the one place Law 9's
  * grow-with-the-slice is overridden, and deliberately: the registry beside it is what stops the
  * first module that needs a notification from inventing a private one.
  *
@@ -30,7 +30,7 @@ export const NOTIFICATION_TYPES = [
   'project_moved',
   /** The owner's month in four figures, on the first morning of the next. */
   'monthly_summary',
-  /** What the customer did on their link (notifications' event matrix): raised to the deal's people. */
+  /** What the customer did on their link: raised to the deal's people. */
   'proposal_accepted',
   'proposal_declined',
   'negotiation_requested',
@@ -65,7 +65,7 @@ export type NotificationUrgency = (typeof NOTIFICATION_URGENCIES)[number];
 
 /**
  * Who a type is addressed to, in KIND. Turning one of these plus a record into actual
- * people is the scope resolution, which is a different row and a different slice — this
+ * people is scope resolution, which is done elsewhere — this
  * says only which relationship to the subject the recipient stands in.
  */
 export const NOTIFICATION_RECIPIENT_RULES = [
@@ -82,9 +82,9 @@ export type NotificationRecipientRule = (typeof NOTIFICATION_RECIPIENT_RULES)[nu
 
 /**
  * The five groups a person may mute push for and the notification centre filters by.
- * notifications never enumerates them; the raising module is the only grouping it offers, so
+ * The raising module is the only grouping there is, so
  * these ARE that grouping, named for the work rather than for a module id. One taxonomy, not
- * two: the grouping is not a vocabulary at all — records group by type and subject within
+ * two: grouping within the list is not a vocabulary at all — records group by type and subject within
  * a day, and whether a type groups is its urgency.
  *
  * A type does not carry its group. The group is derived from what RAISES the type
@@ -117,7 +117,7 @@ export type PushPlatform = (typeof PUSH_PLATFORMS)[number];
 
 /**
  * What raises a notification — named for the work it does, never for a document id. A type
- * belongs to exactly one of these, and that is the only grouping notifications itself offers.
+ * belongs to exactly one of these, and that is the only grouping a type has.
  */
 export const NOTIFICATION_SOURCES = [
   'crm',

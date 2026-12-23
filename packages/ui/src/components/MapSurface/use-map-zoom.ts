@@ -15,7 +15,7 @@ interface MapZoomInput {
   minZoom: number;
   maxZoom: number;
   firstPinZoom?: number;
-  /** Whether a pin exists at all — the first transition to true is what the rule hangs on. */
+  /** Whether a pin exists at all — the first transition to true is what the first-pin zoom hangs on. */
   hasPin: boolean;
   onZoomChange?: MapSurfaceProps['onZoomChange'];
   onZoomIn?: () => void;

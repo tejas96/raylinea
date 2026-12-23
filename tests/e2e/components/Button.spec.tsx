@@ -24,10 +24,7 @@ test('a medium secondary button on the page is white inside a strong hairline on
   expect(box?.height).toBeGreaterThanOrEqual(MIN_TOUCH_TARGET);
 });
 
-test('a secondary button in a tile is the same white ringed button (D14 B)', async ({
-  mount,
-  page,
-}) => {
+test('a secondary button in a tile is the same white ringed button', async ({ mount, page }) => {
   const card = await mount(
     <Card>
       <Button variant="secondary">{tryAgain}</Button>
@@ -121,7 +118,7 @@ test('a danger secondary pill keeps the white raised pill and says its words in 
   await expect(button).toHaveCSS('color', await resolvedColour(page, '--danger-text'));
 });
 
-test('a disabled button with a reason stays reachable, says off, and draws no line under it (D264)', async ({
+test('a disabled button with a reason stays reachable, says off, and draws no line under it', async ({
   mount,
   page,
 }) => {

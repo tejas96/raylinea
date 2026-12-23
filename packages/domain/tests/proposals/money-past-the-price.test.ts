@@ -20,7 +20,7 @@ const moneyWith = (amount: number, battery: typeof BATTERY | null = null) => {
 };
 
 /*
- * The rule and the step-3 ruling on the discount's base: tax is worked out on the price the
+ * The discount's base: tax is worked out on the price the
  * customer pays, so a discount past the price leaves nothing to tax — the tax is zero, never a
  * refund — and the payable states the negative so Generate can block on it.
  */

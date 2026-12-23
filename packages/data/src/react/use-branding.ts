@@ -89,10 +89,10 @@ function wireOf(write: BrandingDraftWrite): BrandingSave {
 class LogoNotSaved extends Error {}
 
 /**
- * The reads and its one save. Nothing is written before the act; a chosen logo is held
+ * The Branding page's reads and its one save. Nothing is written before the act; a chosen logo is held
  * on the device, stored at the act, and sent with the branding in ONE write, which the api lands
  * in one transaction. The answer replaces the branding held here and the profile's logo, so the
- * Business profile page shows the same logo without a read (`D237`).
+ * Business profile page shows the same logo without a read.
  */
 export function useBranding(): BrandingPage {
   const { user } = useSession();

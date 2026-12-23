@@ -23,7 +23,7 @@ export const PROFILE_PREFERENCES_LOADING: readonly LoadingBarSize[] = [
   'panel',
 ];
 
-/** A switch's name, and its refusal while its last write was refused (D219). */
+/** A switch's name, and its refusal while its last write was refused. */
 export function pushSwitchWords(
   words: ProfilePreferencesWords,
   refused: readonly NotificationTypeGroup[],

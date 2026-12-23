@@ -4,7 +4,7 @@ import { type UseFormProps, type UseFormReturn, useForm } from 'react-hook-form'
 import type { z } from 'zod';
 
 /**
- * The one way a screen builds a form (foundation-dx spec §2): the CONTRACT's schema — or
+ * The one way a screen builds a form: the CONTRACT's schema — or
  * a .pick()/.omit() of it — drives value types AND validation, so client and server
  * validate the same fact. `mode: 'onTouched'`: errors appear on blur, not per keystroke.
  */

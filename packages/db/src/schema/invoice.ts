@@ -284,7 +284,7 @@ export const overageAddOn = pgTable(
     paymentId: uuid('payment_id')
       .notNull()
       .references(() => subscriptionPayment.id),
-    // A retired value stays in the enum for the release before; nothing writes it (`D398`).
+    // A retired value stays in the enum for the release before; nothing writes it.
     meter: usageMeter('meter').notNull().$type<LedgerMeter>(),
     windowFrom: instant('window_from').notNull(),
     windowTo: instant('window_to').notNull(),

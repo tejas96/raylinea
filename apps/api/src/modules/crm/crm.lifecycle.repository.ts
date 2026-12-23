@@ -162,8 +162,8 @@ export async function closeLost(tx: DbTransaction, locked: LockedLead, act: Act)
 /**
  * A reopen with no task left open — a loss cancelled them all — leaves the
  * lead one next step: a follow-up due now for its owner, or for whoever reopened an unowned lead,
- * so the lead never sits back in the funnel with nothing to do (the "the next action must
- * already exist and be owned").
+ * so the lead never sits back in the funnel with nothing to do: the next action must
+ * already exist and be owned.
  */
 export async function nextStepAfterReopen(
   tx: DbTransaction,

@@ -60,7 +60,7 @@ export interface InviteFormWords {
 
 /**
  * Invite Teammate's form: the name, the phone, and the twelve presets as a
- * multi-select `OptionCardGroup` (owner ruling D216). The same form in both lives — the setup step
+ * multi-select `OptionCardGroup` (owner ruling). The same form in both lives — the setup step
  * and Team's editor; each host draws the acts around it.
  */
 export interface InviteFormProps {
@@ -82,7 +82,7 @@ export interface InviteFormProps {
   /**
    * How many times *Send invite* was pressed: each refused press brings the refusal into view again,
    * even when it was already showing and the person scrolled away from it. Web only — the phone's
-   * sheet cannot be scrolled from inside it yet (D294).
+   * sheet cannot be scrolled from inside it yet.
    */
   presses?: number;
   /**
@@ -91,7 +91,7 @@ export interface InviteFormProps {
    * puts its words on the number and keeps the roles; `cap` draws its banner alone. Null: the form.
    */
   refusal?: InviteRefusal | null;
-  /** The banner's own act — the setup step's *Open Team*; Team's editor has none (owner ruling D4 A). */
+  /** The banner's own act — the setup step's *Open Team*; Team's editor has none (owner ruling A). */
   refusalAction?: ReactNode;
   /** Where *Use a different number* sends the focus. */
   phoneRef?: Ref<FocusHandle>;

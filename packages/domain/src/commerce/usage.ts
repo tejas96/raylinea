@@ -33,7 +33,8 @@ export const LEDGER_METERS = [...BILLED_LEDGER_METERS, ...COST_LINES] as const;
 /**
  * A meter the product no longer has, still a value of the stored `usage_meter` enum: the api of the
  * release before names it in its rollup query, and Postgres refuses a query with a value the enum
- * lacks. Nothing writes it. Dropped from the enum once this release is the one before (`D398`).
+ * lacks. Nothing writes it today. It stays in the enum: the owner brought the meter back, and the
+ * change that builds it takes it off this list.
  */
 export const RETIRED_LEDGER_METERS = ['ai_roof_detections'] as const;
 export type LedgerMeter = BilledLedgerMeter | CostLine;

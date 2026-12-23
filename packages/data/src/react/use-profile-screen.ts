@@ -31,7 +31,7 @@ export interface ProfileRoleCard extends RoleCardRead {
 export interface ProfileScreen {
   readonly user: SessionUser;
   readonly view: ProfilePreferencesView;
-  /** The preferences whose last save was refused; each shows on the control that made it (D219). */
+  /** The preferences whose last save was refused; each shows on the control that made it. */
   readonly refused: readonly ProfilePreference[];
   readonly push: PushPreferences;
   readonly photo: SavedPhoto;

@@ -16,7 +16,7 @@ import {
 /**
  * A save that takes presets away, end to end through the real client: it asks
  * first, writes once on the confirm, hands the screen its undo, and the undo writes the old set back
- * once — the rule … the rule.
+ * once.
  */
 function openAndClearDesign(view: View) {
   act(() => view.result.current.editor.openerOf(rowOf(view, VIKRAM.membershipId))?.());

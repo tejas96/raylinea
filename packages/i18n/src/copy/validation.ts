@@ -1,5 +1,5 @@
 /**
- * Translated copy for zod's DEFAULT validation messages (foundation-dx spec §2.4). Same
+ * Translated copy for zod's DEFAULT validation messages. Same
  * pattern as api-error.ts: pure data, extractor-swept via the leading i18n annotations,
  * no React. Schema-AUTHORED messages (e.g. the E.164 hint) are never overridden — they
  * stay English until the owning module authors copy; this map only replaces the bare

@@ -40,7 +40,7 @@ export function useEndFirstRun(): () => void {
 }
 
 /**
- * The flow, `null` when nothing is owed (a reload, a typed address, an account that had
+ * The first-run profile's flow, `null` when nothing is owed (a reload, a typed address, an account that had
  * its own name): the screen then goes home. The reducer decides; `useProfileSend` sends the name,
  * then the photo, and this hook hands the person on with `onDone` once the step ends.
  */

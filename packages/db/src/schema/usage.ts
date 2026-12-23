@@ -51,7 +51,7 @@ export const usageEvent = pgTable(
     tenantId: uuid('tenant_id')
       .notNull()
       .references(() => tenant.id),
-    // A retired value stays in the enum for the release before; nothing writes it (`D398`).
+    // A retired value stays in the enum for the release before; nothing writes it.
     meter: usageMeter('meter').notNull().$type<LedgerMeter>(),
     quantity: bigint('quantity', { mode: 'number' }).notNull(),
     billable: boolean('billable').notNull(),

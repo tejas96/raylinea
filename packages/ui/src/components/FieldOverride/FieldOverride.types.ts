@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 /**
  * `overridden` — a person replaced the derived default. `stale` — the derived default has moved on
- * since they did (the *"changes appearance when the design has moved on"*). `none` renders nothing.
+ * since they did (*"changes appearance when the design has moved on"*). `none` renders nothing.
  */
 export type FieldOverrideState = 'none' | 'overridden' | 'stale';
 

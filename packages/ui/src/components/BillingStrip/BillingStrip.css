@@ -11,7 +11,7 @@
 }
 
 /* The shell's slot in the content column, pinned above the scroll. The board caps it at 1080px, a
-   width the design system holds no token for yet (D406), so it takes the content's. */
+   width the design system holds no token for yet, so it takes the content's. */
 .hg-billing-strip-slot {
   flex-shrink: 0;
   padding: var(--sp-3) var(--screen-pad-mobile);

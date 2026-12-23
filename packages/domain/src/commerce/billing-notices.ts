@@ -5,7 +5,7 @@ import type { BillingState } from './states';
 /**
  * The billing notices — the dunning ladder from a first failed charge, and
  * the trial nudges that reuse it. One notice per fact; each is told only while its state is true
- * (the behaviour detail: the ladder is state-driven, not schedule-driven).
+ * (the ladder is state-driven, not schedule-driven).
  */
 export const BILLING_NOTICES = [
   'payment_failed',

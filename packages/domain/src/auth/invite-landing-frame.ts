@@ -57,7 +57,7 @@ export interface InviteLandingFrame {
   readonly kind: InviteLandingFrameKind;
   /** The door's code frame on the invite's number; `null` where the landing takes no code. */
   readonly code: LoginFrame | null;
-  /** The code field as drawn: held read-only while a failed join waits for Try again (`D232`). */
+  /** The code field as drawn: held read-only while a failed join waits for Try again. */
   readonly codeField: CodeField;
   readonly primary: InvitePrimary | null;
   /** No code this page owns yet: Join is drawn and waits for the resend. */

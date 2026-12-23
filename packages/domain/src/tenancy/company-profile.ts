@@ -128,7 +128,7 @@ export interface CompanyProfileSave {
 /**
  * What a save writes. Bank details are written whole, or as the half that is typed, never both. A
  * malformed registration is left out and stops nothing — the api would refuse the whole list for
- * it, and the rule keeps the way on open. A size that is no declaration is written as none, so what
+ * it, and the way on stays open. A size that is no declaration is written as none, so what
  * is stored stands as the screen says it. The step is `completed` once a part of this screen's own
  * holds a fact — a logo, or a bank fact typed half way, is one — and `skipped` while none does.
  * The logo is not sent here: `companyProfileSaveOf` names one a save stored.

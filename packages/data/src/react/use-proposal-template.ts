@@ -117,7 +117,7 @@ interface Sent {
 }
 
 /**
- * The reads and its one *Save template*. Each record is sent only while it differs from
+ * The proposal template page's reads and its one *Save template*. Each record is sent only while it differs from
  * what is held as saved, and its answer replaces what is held at once — so when the template lands
  * and the timeline does not, the next save sends the timeline alone. `defaults` are the platform's
  * terms and phases in the reader's words (`documentDefaults`): a part holding them is Raylinea's.

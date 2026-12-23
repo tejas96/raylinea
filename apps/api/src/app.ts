@@ -54,7 +54,7 @@ export async function createApp(): Promise<INestApplication> {
   const minimumClientVersion = readMinimumClientVersion(ENV);
   if (minimumClientVersion !== null) app.use(refuseClientsBelow(minimumClientVersion, edgeLogger));
   // The gateway signs its message's exact bytes, so that one route keeps them raw; a parsed and
-  // re-serialised body would never verify (webhooks). Every other route
+  // re-serialised body would never verify. Every other route
   // keeps the parsed body, because the raw parser marks the body read and `json` then skips it.
   app.use(
     billingContract.gatewayEvents.path,

@@ -3,7 +3,7 @@ import type { RolePreset } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 
 /**
- * What each preset can do, in one line (shared with the design word for word). The
+ * What each preset can do, in one line (shared with Assign Roles word for word). The
  * EPC Owner's line says *company settings*, never *tenant settings*.
  */
 const PRESET_LINE: Record<RolePreset, { id: string }> = {

@@ -26,8 +26,8 @@ export interface NextActionProps {
    */
   origin?: ActorClassSpec;
   /**
-   * **The rep corrected the agent, and both readings stay visible** — the
-   * `rep-corrected`. That is a superseded value, so it takes the system's one superseded-value
+   * **The rep corrected the agent, and both readings stay visible.** That
+   * is a superseded value, so it takes the system's one superseded-value
    * treatment: a `FieldOverride` spec, rendered under `origin`.
    */
   correction?: FieldOverrideSpec;

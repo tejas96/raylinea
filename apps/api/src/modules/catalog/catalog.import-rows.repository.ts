@@ -230,7 +230,7 @@ export interface ShownOn {
 
 /**
  * The item whose rate a row shows: the one it matched, else the one item its name named — so a
- * left-out row's report reads the price its product held (D129). Several candidates name none.
+ * left-out row's report reads the price its product held. Several candidates name none.
  */
 function pricedItemOf(row: StoredRow): RatedItem | null {
   if (row.catalogItemId !== null) return { source: 'platform_item', id: row.catalogItemId };

@@ -15,7 +15,7 @@ import type { Meter } from './meters';
  *
  * Absorbed lines are still MEASURED internally for cost visibility — that measurement is billing's
  * ledger, and it never reaches a tenant's bill. Fair-use enforcement, if ever exercised, follows
- * `§04.5`'s soft-block law rather than a silent degradation.
+ * the soft-block law rather than a silent degradation.
  *
  * The `satisfies` is the enforcement, not the comment: `Exclude<…, Meter>` drops any name that is
  * also a meter from the member type, so moving a line from absorbed to billed stops this file

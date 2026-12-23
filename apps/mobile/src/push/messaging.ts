@@ -17,7 +17,7 @@ import { Platform } from 'react-native';
  * token, when a push is owed, what it says — is the server's; nothing here decides.
  *
  * Android 13+ and iOS both require an explicit grant. A refusal is a legitimate answer and not an
- * error: the rule makes the record the truth, so a person who says no still has a full inbox.
+ * error: the record is the truth, so a person who says no still has a full inbox.
  *
  * NOTHING HERE MAY THROW. Push is best effort by contract, and an app that dies because push
  * failed contradicts the law it implements — a person with no notifications must still have
@@ -29,7 +29,7 @@ import { Platform } from 'react-native';
 
 /**
  * Notifee needs a channel on Android before anything can be displayed. One channel, named for
- * what it carries; per-type channels would be a second grouping vocabulary beside the rule's.
+ * what it carries; per-type channels would be a second grouping vocabulary beside the notification type groups.
  */
 const ANDROID_CHANNEL = 'raylinea-work';
 

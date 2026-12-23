@@ -9,7 +9,7 @@ import type { DataTableColumn } from './DataTableColumn.types';
    the native block all read this, so the sum, its scope and its reconciliation sentence cannot
    diverge between the forms the same table takes.
 
-   the design: "BOM total ↔ proposal price — reconciles under the locked invariants… A DISAGREEMENT
+   The rule: "BOM total ↔ proposal price — reconciles under the locked invariants… A DISAGREEMENT
    IS A DEFECT, NOT A DISPLAY DIFFERENCE." */
 
 export interface TotalModel {

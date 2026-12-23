@@ -29,8 +29,8 @@
 /* THE PAGE BOX. `@page` is the one piece of print geometry no element can set: it is document-level,
    it does not cascade from a subtree, and without it the browser chooses BOTH paper size and paper
    margins. A .hg-sheet sized to A4 then lands inside a smaller printable area and either shrinks or
-   breaks — the exact outcome the measure-then-emit architecture exists to prevent, and the
-   "paper size consistent across every sheet" has nowhere else to live.
+   breaks — the exact outcome the measure-then-emit architecture exists to prevent, and "paper size
+   consistent across every sheet" has nowhere else to live.
 
    This is the DEFAULT, so a page that renders sheets without declaring paper still prints on the paper
    this system's geometry assumes (A4 at 96dpi = 794×1123px, which is what --page-w-a4 above says).

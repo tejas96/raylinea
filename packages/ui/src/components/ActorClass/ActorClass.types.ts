@@ -26,7 +26,7 @@ export interface ActorClassProps {
    * it, `words.createdBy`.
    */
   verb?: TranslatedText;
-  /** The rule's own name, as the company wrote it — the "a rep always sees WHY a task exists". */
+  /** The rule's own name, as the company wrote it, so "a rep always sees WHY a task exists". */
   rule?: string;
   size?: number;
   color?: ThemeColor;

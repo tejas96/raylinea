@@ -6,7 +6,7 @@ import { formatNumber } from '../../src/format/number';
 import { type FormatPack, IN_FORMATS } from '../../src/format/pack';
 
 /**
- * The acceptance line: a reader who switches interface language re-reads the
+ * A reader who switches interface language re-reads the
  * same amount and measurement CHARACTER-IDENTICAL, and the same date with only its month and
  * weekday names in their own words. Only those words change.
  *

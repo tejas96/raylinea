@@ -33,8 +33,8 @@ export type AllocationEnforcement = 'at-generate' | 'immediate' | 'none';
  * `met` (named outright: "Fully allocated."), `over` (**warning, never danger** — nothing is broken
  * and nothing was refused; the block is Generate's to state, which is what `enforcement` writes).
  *
- * **The remainder is content, not a gap in a bar.** The rule quotes the sentence, so the sentence
- * is rendered — "12% unallocated." / "18% over-allocated." — and a reader never has to measure a
+ * **The remainder is content, not a gap in a bar.** The sentence is rendered
+ * — "12% unallocated." / "18% over-allocated." — and a reader never has to measure a
  * picture.
  *
  * **Why it is neither existing meter.** `ProgressBar` clamps at 100, so over-allocation could not
@@ -95,7 +95,7 @@ interface AllocationMeterBase {
    * somebody meant to place. Do not widen it to make arithmetic go away.
    */
   tolerance?: number;
-  /** The rule, said once above the bar — the *"Total allocation must = 100%"*. */
+  /** The rule, said once above the bar — *"Total allocation must = 100%"*. */
   targetLabel?: TranslatedText;
   /** Replaces the generated remainder sentence ("12% unallocated."). */
   remainderWords?: TranslatedText;

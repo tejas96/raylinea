@@ -49,7 +49,7 @@ export class PushDeviceAdminRepository {
   }
 
   /**
-   * Deletes tokens the provider called dead. Notifications is explicit that nothing retries one:
+   * Deletes tokens the provider called dead. Nothing retries one:
    * the app is gone or the device was reset, and the inbox loses nothing when a push does.
    */
   async forgetDead(tokens: readonly string[]): Promise<void> {

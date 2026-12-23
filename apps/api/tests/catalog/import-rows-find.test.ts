@@ -2,7 +2,7 @@
  * What the import wizard reads off a job's rows, against REAL state: several outcomes
  * or results at once, a search over cell values, another company's job answered 404, the items a
  * row's name named and the row a repeat points at, and a left-out row priced by the one product it
- * named (D129).
+ * named.
  */
 
 import { NotFoundException } from '@nestjs/common';

@@ -12,8 +12,8 @@ export interface SetupReady {
   /** The company's name, read back; its failure is the wall, held up while *Try again* is out. */
   readonly company: Read<string>;
   /**
-   * The demo door. `unavailable` until the demo lead can be read (its change adds the read with
-   * M02's lead), when this becomes that read's state.
+   * The demo door. `unavailable` until the demo lead can be read,
+   * when this becomes that read's state.
    */
   readonly demo: DemoDoor;
   /** The company is being read again after *Try again*. */
@@ -31,7 +31,7 @@ export interface SetupReady {
 }
 
 /**
- * The reads and its one write. The company is read under the shell's key, so
+ * The *You're ready* step's reads and its one write. The company is read under the shell's key, so
  * the home that follows reuses the answer; the recorded progress replaces the one `useLanding`
  * holds, which is what takes the screen away.
  */

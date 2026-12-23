@@ -267,7 +267,7 @@ export function createSessionStore(config: {
     /**
      * Optimistic on purpose: the snapshot moves first and the server catches up. A
      * failed persist leaves the choice standing — the server's value wins at the next sign-in —
-     * because a switch that waits on a round trip, or undoes itself, is the failure the rule names.
+     * because a switch that waits on a round trip, or undoes itself, is the failure to avoid.
      */
     async setInterfaceLanguage(next) {
       const user = snapshot.user;

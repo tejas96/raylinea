@@ -89,10 +89,10 @@
 }
 
 .hg-button[data-variant="secondary"] {
-  /* RAISED, AS THE DESIGN SYSTEM'S BUTTON IS (owner ruling D14 B): white at --e2 on every
+  /* RAISED, AS THE DESIGN SYSTEM'S BUTTON IS (owner ruling): white at --e2 on every
      ground — the page, a sheet, a tile — so it reads by its lift, never by a ground it must be
      told. It is told from a field by its lift and its centred words, never the field's well. */
-  /* biome-ignore lint/plugin/raw-white-css: control — the secondary is white on every ground (D14 B) */
+  /* biome-ignore lint/plugin/raw-white-css: control — the secondary is white on every ground */
   background: var(--surface);
   color: var(--text-primary);
   box-shadow:

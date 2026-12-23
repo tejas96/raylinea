@@ -6,7 +6,7 @@ import { createTranslator } from '../src/runtime';
 /**
  * The lines a `Disclosure` prints. The English below is copied from the
  * rulings, NOT from the catalog, so a line that drifts fails here. The staleness
- * line and the four leads are the design system's drawn words, ruled at the `/start`.
+ * line and the four leads are the design system's drawn words, as ruled.
  */
 const LINE = {
   'indicative-basis':

@@ -5,8 +5,8 @@
  *
  * Authored ahead of the machine because a payment tranche falls due on a stage and a
  * settings row validates against the CHAIN, never against one market's labels: the pack labels
- * only the stages a market names differently (`format/vocabulary.ts`), and the rule
- * fixes two of these nine for India.
+ * only the stages a market names differently (`format/vocabulary.ts`), and India
+ * has its own words for two of these nine.
  */
 export const PROJECT_STAGE_CHAIN = [
   'won',

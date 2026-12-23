@@ -8,7 +8,7 @@ import { type MinorUnits, minorUnits } from '../money/minor-units';
  * product stores and renders percentages, a components breakdown and tenant registrations; the
  * scheme's own words (`GST`, `CGST`, `IN_GST`, `998434`) appear only as VALUES here, never as a
  * field, a column or a line of copy anywhere else. `tax/breakdown.ts` is the maths that reads
- * this; billing reads it for the platform invoice, the studio/proposals/payments for the tenant's money path,
+ * this; billing reads it for the platform invoice, the studio, proposals and payments for the tenant's money path,
  * onboarding for registration capture, and `pack.data-rights` for the retention period.
  */
 
@@ -67,7 +67,7 @@ export interface TaxRegistrationType {
   /** The value a stored registration validates against — `IN_GST`. Text, never a closed enum. */
   readonly type: string;
   /**
-   * RegExp source of a well-formed value; the rule explains a malformed one against it. Source
+   * RegExp source of a well-formed value; a malformed one is explained against it. Source
    * text rather than a RegExp, because a pack is data that will be stored.
    */
   readonly pattern: string;

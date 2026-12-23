@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
   /**
    * The switch takes the row's free width: the phone's `SegmentedControl` splits its width into
    * equal segments and has no fit-to-its-words width, so at its content width its words break a
-   * letter a line (`D360`).
+   * letter a line.
    */
   switchHolder: { flexGrow: 1 },
 });

@@ -47,7 +47,7 @@ export interface StatCardProps {
   /** Use the pack's compact form — "4.52 lakh" under the IN pack. */
   compact?: boolean;
   /**
-   * **The figure is absent, and this names what is missing** — the named gaps. Rendered by
+   * **The figure is absent, and this names what is missing** — a named gap. Rendered by
    * `NamedGap` in the value's own footprint on an otherwise **ready** card, which is a different
    * statement from an `empty` read. A gap **suppresses the delta and the provenance slot**: a delta
    * of an absent value is arithmetic on nothing, and a tier answers *how a figure was arrived at*,
@@ -79,7 +79,7 @@ export interface StatCardProps {
    * and above `children`. A spec object or a bare tier.
    */
   provenance?: ProvenanceProps | ProvenanceTierSpec;
-  /** Makes the whole card a button — the tappable preview counts on the design. */
+  /** Makes the whole card a button — tappable preview counts. */
   onClick?: () => void;
   ariaLabel?: TranslatedText;
   /**

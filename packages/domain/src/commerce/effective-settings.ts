@@ -205,7 +205,7 @@ export interface EffectiveSettingsInput {
 /**
  * The facts a skip left absent, judged from the rows alone: the profile until an address or a
  * registration exists, the bank details until they exist, the payment terms until any template is
- * the tenant's own. The catalog's absence is the to judge, so it is never absent here.
+ * the tenant's own. The catalog's absence is not judged here, so it is never absent here.
  */
 export function absentFacts(settings: TenantSettings): readonly PromptPointFact[] {
   const absent: PromptPointFact[] = [];

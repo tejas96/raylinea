@@ -43,7 +43,7 @@
   gains a `verified` field.
 - **A ruleset item declares `floor()` or `tenantDefault()`** (`calling/`), so an unclassified one
   is a compile error rather than a silent default-to-editable. A time of day is
-  `ClockTime`, minutes past midnight, carrying no zone — the rule puts every comparison on the
+  `ClockTime`, minutes past midnight, carrying no zone — every comparison is on the
   TENANT's clock and the caller holding the tenant applies it. `packages/ui`'s `TimeField` keeps
   its own parser: that one reads what a person types, not what the platform authors.
 - A pack label is a `PackLabel`: `en` required, other languages optional (an unauthored Hindi

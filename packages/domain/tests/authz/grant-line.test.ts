@@ -39,7 +39,7 @@ function whatTheyHold(roles: readonly RolePreset[]): string {
 const covers = (other: RolePreset, preset: RolePreset) =>
   whatTheyHold([other, preset]) === whatTheyHold([other]);
 
-describe('the rule — the grant line speaks for exactly what the held presets hold', {
+describe('the grant line speaks for exactly what the held presets hold', {
   timeout: 120_000,
 }, () => {
   const combinations = everyCombination();

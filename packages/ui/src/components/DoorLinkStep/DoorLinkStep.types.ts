@@ -44,7 +44,7 @@ export interface DoorLinkStepProps {
   story?: DoorStory;
   /**
    * The door's language control. It is page chrome from the door's breakpoint only: under it, and
-   * on the phone, the header row holds the way back alone (the design "375 vertical layout"), so
+   * on the phone, the header row holds the way back alone, so
    * the native half reads none.
    */
   language: ReactNode;

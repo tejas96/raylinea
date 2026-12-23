@@ -99,7 +99,7 @@ export interface DocumentSection<Row = unknown> {
   /** `both` (default) · `customer` · `internal` — the audience variants of the same pages. */
   audience?: SectionAudience;
   /**
-   * The details that *"save but **will not print**"*. A screen-only section renders in
+   * For details that *"save but **will not print**"*. A screen-only section renders in
    * the **annotation band beside the sheets**, never on one: content that vanishes on paper cannot
    * sit inside a sheet whose whole claim is that screen and paper are identical.
    */

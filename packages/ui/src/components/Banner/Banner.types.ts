@@ -55,8 +55,8 @@ interface BannerOwnProps {
   /**
    * Opt-in only. **Ignored for eight kinds** — `validation`, `data-integrity`, `below-cost`, the
    * billing/lifecycle three, `state`, `dunning` and `cap`, `info`, and the superseded `disclaimer`.
-   * None of them stops being true because a user tapped the cross, and the banner is
-   * the **guaranteed way back** — a dismissible way back is not one.
+   * None of them stops being true because a user tapped the cross, and the billing banner is the
+   * **guaranteed way back** — a dismissible way back is not one.
    */
   dismissible?: boolean;
   /** Override the kind's tone. Rarely right. */

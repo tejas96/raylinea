@@ -70,7 +70,7 @@ function HeroFacts({ facts }: { facts: readonly BillingFact[] }) {
 }
 
 /**
- * The `Your plan`, the page's one hero: the name and its few facts beside the ring of days
+ * `Your plan`, the page's one hero: the name and its few facts beside the ring of days
  * left, the next bill's working, the one way to change it, and what it includes. The ring speaks
  * the days left, so its fact is not printed twice.
  */

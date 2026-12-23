@@ -27,7 +27,7 @@ const attentionLeadSchema = z.object({
   leadId: uuidSchema,
   name: z.string().nullable(),
   stage: leadStageSchema,
-  /** Whole days in its current funnel stage (the "in [stage] for 34 days"). */
+  /** Whole days in its current funnel stage ("in [stage] for 34 days"). */
   days: countSchema,
 });
 

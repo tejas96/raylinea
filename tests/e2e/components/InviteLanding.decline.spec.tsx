@@ -9,7 +9,7 @@ import { expectTouchFloor } from '../support/touch-target';
 import { InviteLandingAt } from './InviteLanding.story';
 
 /**
- * The invite landing's decline (the design declined-notifies-owner): the control on the live
+ * The invite landing's decline: the control on the live
  * invite, the confirm that only its two acts close — a sheet at 375, a danger dialog at 1536 —
  * a decline that did not go through (brief ruling 19), and `m-declined`.
  */

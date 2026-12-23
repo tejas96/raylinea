@@ -226,8 +226,8 @@ describe('companyFacts', () => {
 });
 
 /**
- * The join steer's primary, and the failure it carries after a request that did not land
- * (the design request-failed, request-not-reached): the steer stays whole, and the join
+ * The join steer's primary, and the failure it carries after a request that did not land (it
+ * failed, or it was not reached): the steer stays whole, and the join
  * road asks again.
  */
 describe('joinSteerWords', () => {

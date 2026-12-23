@@ -140,7 +140,7 @@ export const IN_UTILITIES: UtilityDirectory = {
     { region: 'West Bengal', area: 'IN-WB', operators: ['WBSEDCL', 'CESC Kolkata'] },
   ],
   /**
-   * The rule names one process and one range — net-metering approval, three to six weeks — and no
+   * One process has a typical range — net-metering approval, three to six weeks — and no
    * other. The rest are unauthored rather than estimated: a wait a customer reads is a promise,
    * and an invented one turns an honest attribution into a wrong number.
    */

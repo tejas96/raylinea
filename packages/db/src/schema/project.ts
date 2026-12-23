@@ -77,7 +77,7 @@ export const project = pgTable(
       .references(() => userAccount.id),
     /** Who owned the lead when it was won — the seller's read-only scope. */
     soldBy: uuid('sold_by').references(() => userAccount.id),
-    /** The promise; past it before Installation, the project asks its manager. */
+    /** The promised install date; past it before Installation, the project asks its manager. */
     expectedInstallOn: day('expected_install_on'),
     /** The final value, in the company currency's minor unit. */
     finalValueMinor: bigint('final_value_minor', { mode: 'number' }).notNull(),

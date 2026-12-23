@@ -42,7 +42,7 @@ export interface ButtonProps {
   size?: ButtonSize;
   disabled?: boolean;
   /**
-   * **Why it is off** — the *"when unavailable the control **STATES THE REASON**"*. It opens
+   * **Why it is off** — *"when unavailable the control **STATES THE REASON**"*. It opens
    * in the `Explainer` bubble above the pill (`ReasonExplainer`): a tap or click opens it, a second
    * one closes it, and keyboard focus or a hover (where the pointer can hover) opens it too; nothing
    * is drawn under the pill. The sentence stays the button's description for a screen reader.

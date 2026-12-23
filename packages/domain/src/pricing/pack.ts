@@ -62,7 +62,7 @@ export interface TierBookRow {
  * The worst-case cost of serving ONE unit of a meter in this market — the figure the ≥40%
  * overage floor is measured against, and the reason a rate can be judged rather than trusted.
  *
- * There is deliberately no `verified` field. The rule carries the caution verbatim: no COGS figure
+ * There is deliberately no `verified` field. No COGS figure
  * in this suite is verified, and the floor is computed against the WORST case precisely because
  * the estimates are not. A flag that cannot be written cannot be rendered as a claim.
  *
@@ -95,7 +95,7 @@ export interface UnitRate {
 /**
  * One channel's rate, and the unit it actually bills. An OPEN SET validated against the pack:
  * the channels a market carries are that market's, so they are VALUES here and no
- * closed channel enumeration is baked into the product. The rule asks for the unit by name,
+ * closed channel enumeration is baked into the product. The unit is stated by name,
  * because an upstream that prices by conversation is not billing the same thing as one that
  * prices by message.
  */
@@ -142,7 +142,7 @@ export interface TrialCaps {
 
 /**
  * One rung of a competitor's published pricing, at the capacity it serves. The capacity is what
- * makes the comparison honest: the rule prices under the incumbents **at equivalent capacity**,
+ * makes the comparison honest: the book prices under the incumbents **at equivalent capacity**,
  * so a rung without one cannot be compared against.
  */
 export interface BenchmarkRung {
@@ -192,7 +192,7 @@ export interface PriceBookPack {
   readonly salesContact?: string;
   /**
    * Read by nothing: no company keeps a signed-up price. A book still carries it because
-   * an api of the release before requires it in every pack it parses (`D396`).
+   * an api of the release before requires it in every pack it parses.
    */
   readonly priceProtectionMonths?: number;
 }

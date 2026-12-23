@@ -67,7 +67,7 @@ export interface LeadDetailSheetScreen {
     readonly sendFailure: LeadActFailure | null;
     send(act: LeadSheetAct): void;
   };
-  /** Who can survey (`D15`), read once the visit sheet opens. */
+  /** Who can survey, read once the visit sheet opens. */
   readonly surveyors: Read<readonly LeadMember[]>;
   /** Books the visit — or, with one booked, reschedules it as a no-show. */
   sendVisit(visit: LeadVisitDraft): void;

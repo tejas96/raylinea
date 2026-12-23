@@ -9,7 +9,7 @@ import type { CatalogSpec } from '../../src/catalog/specs';
 import { IN_FORMATS } from '../../src/format/pack';
 
 /*
- * What a row's name matched, kept on the rows that do not write (D129), the earlier row a repeat
+ * What a row's name matched, kept on the rows that do not write, the earlier row a repeat
  * points back to, and several candidates narrowed by the kind the row names.
  */
 
@@ -80,7 +80,7 @@ describe('matchImportRows — what a row named', () => {
     ).toEqual(repeats);
   });
 
-  it('a row left out still names the product its name matched (D129)', () => {
+  it('a row left out still names the product its name matched', () => {
     expect(matchImportRows([row(priced('Waaree', 'WS-545'), true)], CATALOG)).toEqual([
       { outcome: 'left_out', named: [{ source: 'platform_item', id: 'p-waaree' }] },
     ]);

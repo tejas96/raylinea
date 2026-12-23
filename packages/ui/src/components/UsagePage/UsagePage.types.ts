@@ -207,7 +207,7 @@ export interface UsagePageWords {
 }
 
 export interface UsagePageActs {
-  /** `Bigger plans` / `Pick a plan` — the one way to a bigger plan, the design (decision 8). */
+  /** `Bigger plans` / `Pick a plan` — the one way to a bigger plan. */
   onPlans(): void;
   onLedger(meter: UsageEventMeter): void;
   onCloseLedger(): void;

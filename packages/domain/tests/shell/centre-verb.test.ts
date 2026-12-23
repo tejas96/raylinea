@@ -28,7 +28,7 @@ describe('centreVerbFor — the verb follows the home in force', () => {
     {
       home: 'sales_executive',
       verb: 'add_lead',
-      by: 'the design decision 6 — "Add lead" on My Day',
+      by: 'the home in force — "Add lead" on My Day',
     },
     {
       home: 'survey_engineer',

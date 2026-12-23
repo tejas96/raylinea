@@ -119,7 +119,7 @@ export function ShellFrame({
             contentContainerStyle={[
               styles.scroll,
               // With no pill the page is Frame 8, centred in the whole region: the home's top gap
-              // would push it 16 below the middle (`D77`).
+              // would push it 16 below the middle.
               footPadding(pill, foot !== undefined, insets.bottom),
               stickyHead === undefined && lead === undefined ? null : styles.listRhythm,
               pad === 'functional' ? styles.functionalPad : null,

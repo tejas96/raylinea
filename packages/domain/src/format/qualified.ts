@@ -11,7 +11,7 @@ import type { ProjectionAssumptions } from './projection';
  * obtained together or not at all.
  *
  * **Why this is a value and not a prop.** A tier passed beside an amount is a tier a narrow
- * screen can leave out, and the rule names that exact temptation: compact notation and small
+ * screen can leave out, and the temptation is real: compact notation and small
  * screens are where a qualifier gets dropped "for space". Here the amount cannot be produced
  * without its tier, and compacting rewrites only the figure — so the layout gives way and the
  * content does not.
@@ -89,7 +89,7 @@ interface ProjectionQualifier extends QualifierBase {
 }
 
 interface QualifierBase {
-  /** Exactly one, always — the rule has no default and no absent case for a quantity. */
+  /** Exactly one, always — there is no default and no absent case for a quantity. */
   readonly tier: ProvenanceTier;
   /** The words that must travel with the figure — `"Excludes subsidy"`. */
   readonly disclosure?: string;
@@ -190,7 +190,7 @@ export function qualifyMinorUnits(
  * The compact figure, carrying the SAME obligations the full rendering carried.
  *
  * It takes a qualified amount rather than a raw number on purpose: compacting is the one place
- * the rule says a qualifier gets lost, so the only way to reach the compact form is through a
+ * a qualifier gets lost, so the only way to reach the compact form is through a
  * value that already has one.
  */
 export function compactQualified(pack: FormatPack, amount: QualifiedAmount): QualifiedAmount {

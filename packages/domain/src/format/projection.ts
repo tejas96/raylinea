@@ -13,7 +13,7 @@ export type ProjectionAssumption = (typeof PROJECTION_ASSUMPTIONS)[number];
 
 /**
  * The fixed assumptions a projection travels with. The horizon is required: every projection
- * the rule names runs over one, and one resting on nothing stated is not labelled honestly. Rates
+ * runs over one, and one resting on nothing stated is not labelled honestly. Rates
  * are `BasisPoints` and the incentive `MinorUnits`, the brands the money path already reads, so a
  * bare `6` cannot stand where `600` is due.
  */

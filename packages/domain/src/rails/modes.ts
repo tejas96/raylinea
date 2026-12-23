@@ -4,13 +4,13 @@ import type { PaymentMode, PaymentRailsPack } from './pack';
  * The tenant-collections side of `pack.payment-rails`: what a tenant may record a
  * customer's payment as.
  *
- * payments owns the payment ledger and writes the record; this answers whether the market permits
+ * The payments module owns the payment ledger and writes the record; this answers whether the market permits
  * the mode and whether the mode is offerable right now.
  */
 
 /**
  * The market's declaration for a payment mode, or `null` where the market declares none — the
- * open-set validation the rule asks for, the same shape the mandate vocabulary is read through.
+ * open-set validation, the same shape the mandate vocabulary is read through.
  */
 export function paymentMode(rails: PaymentRailsPack, mode: string): PaymentMode | null {
   return rails.paymentModes.find((declared) => declared.mode === mode) ?? null;

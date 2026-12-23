@@ -9,7 +9,7 @@ export const WORK_DESTINATIONS = ['leads', 'proposals', 'projects', 'people', 'c
 export type WorkDestination = (typeof WORK_DESTINATIONS)[number];
 
 /**
- * The visibility domain each list is read through. The lattice has no proposals domain —
+ * The visibility domain each list is read through. There is no proposals domain —
  * a proposal is seen with its lead — and `tests/shell/standing-destinations.test.ts` holds that
  * no preset is handed a slot whose list its own visibility calls `none`.
  */
@@ -33,7 +33,7 @@ export type StandingDestinationSet =
 export type StandingDestination = StandingDestinationSet[number];
 
 /**
- * The table, cell for cell. The key is the preset the ladder ranks highest, never
+ * Each preset's bar, cell for cell. The key is the preset the ladder ranks highest, never
  * the home in force: the slots follow the PERSON, so switching homes
  * never moves one. Every preset is written out.
  */

@@ -179,7 +179,7 @@ export const contact = pgTable(
 
 /**
  * Two customers kept apart on purpose despite one number: only *Keep both* writes one,
- * with its mandatory reason, and a merge resolves it (never leads).
+ * with its mandatory reason, and a merge resolves it. It links customers, never leads.
  *
  * Tenant-scoped, all four always. SELECT, INSERT and UPDATE for `app_user`; never deleted.
  */

@@ -2,8 +2,8 @@ import type { RolePreset, TranslatedText } from '@raylinea/contracts';
 import type { Translator } from '../runtime';
 
 /**
- * The title of each preset's home (twelve), spelled as ruled
- * names the screen — the words the success dwell says ("Taking you to My Day") and the shell's
+ * The title of each preset's home, one for each of the twelve. It names the screen — the words
+ * the success dwell says ("Taking you to My Day") and the shell's
  * switcher lists. Authored ONCE here so no screen types a second spelling; the Sales Manager's
  * home is the owner dashboard team-scoped, so it carries that screen's name.
  */

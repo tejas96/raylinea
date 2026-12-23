@@ -60,7 +60,7 @@ export interface MemberListEmpty {
 
 /**
  * The empty state a list body draws, or null: words that find no one (*Clear search*), or a Status
- * chip with nobody under it (*Show all*, owner ruling on the design).
+ * chip with nobody under it (*Show all*, an owner ruling).
  */
 export function memberListEmptyOf({
   surface,

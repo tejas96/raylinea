@@ -15,7 +15,7 @@ const glyph = (destination: StandingDestination, inView: boolean) =>
   });
 
 /**
- * The pill's items, in the order: Home, the first list, the action, the second
+ * The pill's items, in order: Home, the first list, the action, the second
  * list, More — no action slot for a preset with no verb. The slots follow the person and
  * the verb the home in force; this only names, draws and wires them. A destination
  * opens its tab, so a second tap on the tab already open does nothing; the action runs the page's

@@ -8,7 +8,7 @@ import type { ProvenanceProps, ProvenanceTierSpec } from '../Provenance';
 import type { ValueSourceSpec } from '../ValueSource';
 
 /**
- * **The record's kind, as a tile before its name** (`D268`): the
+ * **The record's kind, as a tile before its name**: the
  * glyph on the hue's iris wash, the rule `Avatar` and `Badge` already draw a kind with. The table
  * draws the tile — its size, radius and tint — so a caller names the kind and never a colour.
  */
@@ -42,7 +42,7 @@ export interface DataTableColumn<Row = Record<string, unknown>> {
   sortValue?: (row: Row) => string | number;
   render?: (row: Row) => ReactNode;
   /**
-   * **A tile before the value** — the record's kind (`D268`). The row stays one line: the tile
+   * **A tile before the value** — the record's kind. The row stays one line: the tile
    * sits beside the value and its `sub` line, never above them. Return null for a record with no
    * kind, and no empty box is drawn. It travels with the cell, so the card shows it beside the
    * title as the row shows it beside the name.
@@ -50,7 +50,7 @@ export interface DataTableColumn<Row = Record<string, unknown>> {
   leading?: (row: Row) => DataTableLeading | null;
   /**
    * **A quiet line under the value** — the catalogue's "Panel · 545 Wp" with its datasheet mark
-   * (`D268`): caption face, secondary ink, regular weight under a bold name, its parts in one row
+   *: caption face, secondary ink, regular weight under a bold name, its parts in one row
    * that wraps. A null or absent answer draws nothing.
    */
   sub?: (row: Row) => ReactNode;
@@ -58,12 +58,12 @@ export interface DataTableColumn<Row = Record<string, unknown>> {
    * Provenance for this column's numbers — rendered as a **visible word** in the header and in the
    * stacked card, with the dot as a second channel only. Takes a bare tier or a full
    * spec. **A column whose tier matches the table-wide `provenance` does not repeat it** — the one
-   * legitimate compression of the rule, because the fact is still on screen, stated once.
+   * way a figure may go without its own label, because the fact is still on screen, stated once.
    */
   provenance?: ProvenanceProps | ProvenanceTierSpec;
   /**
-   * **This row's figure, in this column, has its own standing** — the per-record resolver the rule
-   * needs: money the tenant's account confirmed and money a person says arrived are visibly
+   * **This row's figure, in this column, has its own standing** — a per-record resolver: money
+   * the tenant's account confirmed and money a person says arrived are visibly
    * different things, **on every surface**. `provenance` above is column-**wide** and lands in the
    * header; a column-wide `standing` would brand all forty rows.
    *
@@ -104,8 +104,8 @@ export interface DataTableColumn<Row = Record<string, unknown>> {
    */
   attribution?: (row: Row) => ValueSourceSpec | null;
   /**
-   * **This row has no value for this column, and the cell says what is missing** — the
-   * named gaps. Return the sentence ("No city yet") or `null` where the value is present. Never an
+   * **This row has no value for this column, and the cell says what is missing** — a named gap.
+   * Return the sentence ("No city yet") or `null` where the value is present. Never an
    * em-dash: "—" says *nothing here*, and these rows require the product to say **what**.
    *
    * A gap **suppresses `override` and `attribution`** — nothing was superseded, and no layer

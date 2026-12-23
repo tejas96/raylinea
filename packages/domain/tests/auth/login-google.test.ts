@@ -5,7 +5,7 @@ import { loginReducer } from '../../src/auth/login-reducer';
 import { INITIAL_LOGIN_STATE, type LoginState } from '../../src/auth/login-state';
 import { IN_FORMATS } from '../../src/format/pack';
 
-/** The Google door's moves through the one sign-in flow (the design Google frames). */
+/** The Google door's moves through the one sign-in flow. */
 const NOW = Date.UTC(2026, 8, 10, 9, 0, 0);
 const PHONE = '+919845027746';
 const CODE = '123456';

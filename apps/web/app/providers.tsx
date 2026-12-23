@@ -25,7 +25,7 @@ import { inPhoneWebView, tokenFromPhone } from '../lib/web-view-host';
 
 /**
  * App-wide providers: the shared data layer (transport, repositories, session) plus the
- * Lingui catalog (per-USER language, D25 — switching re-renders immediately).
+ * Lingui catalog (per-USER language — switching re-renders immediately).
  * No `storage`: the browser owns the session cookie (see TokenStorage in @raylinea/data).
  */
 export function Providers({ children }: { children: ReactNode }) {

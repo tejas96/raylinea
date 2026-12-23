@@ -85,7 +85,7 @@ const PAUSED: CapabilityStanding = 'paused';
 export const STATE_CAPABILITY_MATRIX: Readonly<
   Record<BillingCapability, Readonly<Record<BillingPhase, CapabilityStanding>>>
 > = {
-  /* "Read everything, search, dashboards" — the first of the teeth. */
+  /* "Read everything, search, dashboards". */
   read_and_search: {
     trialing: AVAILABLE,
     active: AVAILABLE,

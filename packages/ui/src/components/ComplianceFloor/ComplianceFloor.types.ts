@@ -12,7 +12,7 @@ import type { ReactNode } from 'react';
  *   the owner, not Raylinea. Rendering either of the other two would tell the owner *"not yet"* or
  *   *"not yours"* where the truth is *"not ever, and here is the floor"*.
  *
- * The two rows it exists for: the design — *"none forced — except 'asks to stop',
+ * The two rows it exists for: *"none forced — except 'asks to stop',
  * which is the statutory opt-out and cannot be removed"*, with `floor-blocked-save`: *"deleting
  * 'asks to stop' refuses the save with the floor named"* — and *"narrower windows and
  * extra holidays only, never wider"*.

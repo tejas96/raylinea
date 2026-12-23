@@ -289,7 +289,7 @@ function catalogRowOf<Failure>(
   };
 }
 
-/** The leads list with a query applied (the design takes `q`), as both apps address it. */
+/** The leads list with a query applied (the list takes `q`), as both apps address it. */
 function leadsListOn(query: string): string {
   return `${DOOR_SEGMENT.leads}?q=${encodeURIComponent(query.trim())}`;
 }

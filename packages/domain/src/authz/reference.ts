@@ -5,7 +5,7 @@ import { VISIBILITY_MATRIX } from './visibility';
 
 /**
  * The Roles reference reads the whole matrix as one list: the tables
- * in F2's order, each table's visibility row inside it, every capability and visibility row once.
+ * in a fixed order, each table's visibility row inside it, every capability and visibility row once.
  * The words are `packages/i18n`'s, one per row; a row missing here leaves a grant off the screen.
  */
 export const REFERENCE_ROWS = [
@@ -71,7 +71,7 @@ export type ReferenceRow = (typeof REFERENCE_ROWS)[number];
 
 /**
  * The person's part of a scoped cell — what follows *·* after a row's words. A phrase
- * that is a note to the code never reaches the screen (`D247`): this vocabulary drops it.
+ * that is a note to the code never reaches the screen: this vocabulary drops it.
  */
 export const REFERENCE_SCOPES = [
   'all',
@@ -110,7 +110,7 @@ const LIMIT_SCOPE: Readonly<Record<string, ReferenceScope | null>> = {
   'view prices & margins': 'view_prices_margins',
   'team-scoped': 'team_scoped',
   'coordinator, with attribution': 'coordinator',
-  'own surface only': null,
+  'no commercial figures': null,
 };
 
 /** A visibility cell's scope word and qualifier, read as a scope. */

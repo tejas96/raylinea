@@ -38,7 +38,7 @@ function covers(coverage: FamilyCoverage, codePoint: number): boolean {
  * The line, split into the fewest runs that give every character a face that draws it.
  *
  * The runs put the line back exactly as it came — never a character dropped, reordered or
- * substituted, which is what the rule forbids working around. A character NO bundled face covers
+ * substituted. A character NO bundled face covers
  * stays in the run beside it: a joiner decides whether two consonants draw as one conjunct, and
  * a run cut at it breaks the conjunct.
  */

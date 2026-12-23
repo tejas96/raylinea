@@ -20,7 +20,7 @@ import {
  *
  * Nothing else participates. No per-person flag ("to know what someone can do, you
  * look at their roles — one source of truth"), no tenant-shaped role, no object- or
- * field-level rule (§5). That is what keeps "what can this person do?" a one-line answer.
+ * field-level rule. That is what keeps "what can this person do?" a one-line answer.
  *
  * PURE on purpose: no clock, no database, no session. The API resolves the current
  * membership and passes the roles in; this decides. That separation is what lets the
@@ -77,7 +77,7 @@ export function visibilityIn(
 }
 
 /**
- * The SET of held presets, in matrix order (the rule fixes it): every answer here is a function of
+ * The SET of held presets, in matrix order (`ROLE_PRESETS` fixes it): every answer here is a function of
  * the set alone, so the order a caller assembled the roles in — a database row, a token
  * claim, a chip list — can never show through.
  */

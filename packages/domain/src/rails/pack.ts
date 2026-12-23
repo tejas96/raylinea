@@ -32,7 +32,7 @@ export const TIER_BANDS = ['self_serve', 'enterprise'] as const;
 export type TierBand = (typeof TIER_BANDS)[number];
 
 /**
- * How often a subscription is collected. Declared here because the rule keys the ladder
+ * How often a subscription is collected. Declared here because the ladder is keyed
  * on it and this is the first slice that reads one (Law 9); `pack.price-book` prices these same
  * two cycles and imports this vocabulary rather than spelling it a second time.
  */
@@ -108,7 +108,7 @@ export interface PaymentMode {
  * is the requirement, and a market names who serves it in v1. The port each capability is
  * expressed as belongs to sales; this is the market's half — who, not how.
  *
- * The four the rule enumerates, and no fifth invented here.
+ * Exactly four, and no fifth invented here.
  */
 export const RAIL_CAPABILITIES = [
   'subscription_billing',
@@ -184,11 +184,11 @@ const UPI_REQUEST_LIMIT = minorUnits(10_000_000);
  */
 export const IN_PAYMENT_RAILS: PaymentRailsPack = {
   /**
-   * The two validated types. e-NACH is NOT among them: the row places it on the
-   * Enterprise/invoice route, and the rule bands Enterprise onto an invoice, so e-NACH is a rail
+   * The two validated types. e-NACH is NOT among them: it belongs to the
+   * Enterprise/invoice route, and Enterprise is banded onto an invoice, so e-NACH is a rail
    * an Enterprise invoice is settled on — the aggregator's business — and never a standing
-   * authority this product establishes. Authoring it as a mandate type would build a route no
-   * row asks for.
+   * authority this product establishes. Authoring it as a mandate type would build a route
+   * nothing asks for.
    */
   mandateTypes: [
     { type: 'upi_autopay', perDebitCap: UPI_AUTOPAY_PER_DEBIT_CAP, label: { en: 'UPI AutoPay' } },
@@ -206,7 +206,7 @@ export const IN_PAYMENT_RAILS: PaymentRailsPack = {
        */
       yearly: { collection: 'invoice' },
     },
-    /** Enterprise is invoiced in either cycle; the rule sells it on an annual contract. */
+    /** Enterprise is invoiced in either cycle; it is sold on an annual contract. */
     enterprise: { monthly: { collection: 'invoice' }, yearly: { collection: 'invoice' } },
   },
   /**

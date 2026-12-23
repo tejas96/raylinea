@@ -42,7 +42,7 @@ import {
  */
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
-/* By the shell's own rule, never by spelling: which presets open the projects door is the rule's. */
+/* By the shell's own rule, never by spelling which presets open the projects door. */
 const opensProjects = (role: RolePreset) => offersDoor(shellViewFor([role], null), 'projects');
 function presetWhere(test: (role: RolePreset) => boolean): RolePreset {
   const found = ROLE_PRESETS.find(test);

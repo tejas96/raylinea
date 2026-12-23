@@ -44,14 +44,14 @@ export const BANNER_KINDS: Record<BannerKind, BannerKindMeta> = {
  * The original three: an unfixed validation error blocks a send, a data-integrity problem corrupts
  * records downstream, and a below-cost quote loses money.
  *
- * THE BILLING KINDS. The design renders its banner *"whenever the tenant is in a trial
- * countdown, a post-expiry soft block, past_due grace, cap-ladder or halted state"*, and the rule
- * makes that banner THE GUARANTEED WAY BACK. A dismissible way back is not one: a tenant in a soft
+ * THE BILLING KINDS. The app shows its billing banner *"whenever the tenant is in a trial
+ * countdown, a post-expiry soft block, past_due grace, cap-ladder or halted state"*, and that
+ * banner is THE GUARANTEED WAY BACK. A dismissible way back is not one: a tenant in a soft
  * block who taps the cross has dismissed the only control that ends the block. So `state`,
  * `dunning` and `cap` join the list.
  *
  * `info` joins it: a plain statement of what is on screen — "view only" — stays as long as it is
- * true (`D267`).
+ * true.
  *
  * `disclaimer` joins it too, and separately moves out of this component altogether — see
  * `Disclosure`. It stays never-dismissible so an un-migrated caller still renders a true statement.

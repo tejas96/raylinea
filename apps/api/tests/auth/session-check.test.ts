@@ -5,7 +5,7 @@ import { skipWithoutDatabase } from '../support/fixture';
 import { bootHttp, type Http } from '../support/http';
 
 /**
- * The boot check, on the WIRE (`D104`): a visitor carrying no credential is answered "signed out"
+ * The boot check, on the WIRE: a visitor carrying no credential is answered "signed out"
  * with a 200, so a signed-out page logs no error; a credential that did not work is still a 401,
  * because it is worth one refresh; a live session answers its projection.
  */

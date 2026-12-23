@@ -103,8 +103,8 @@ export interface KanbanProps {
   retryLabel?: TranslatedText;
   columnWidth?: number;
   /**
-   * Own-width px below which the board becomes **one column with a stage filter**
-   * / the `mobile-single-column-filter`. Default 720. It used to stack: nine full-width
+   * Own-width px below which the board becomes **one column with a stage filter**. Default
+   * 720. It used to stack: nine full-width
    * columns one after another, which at the ruled 200-project volume is the whole portfolio in one
    * scroll.
    */

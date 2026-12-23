@@ -102,7 +102,7 @@ export function FindingListRow({ finding, words, onJump, jumpLabel }: FindingLis
                   {jumpName}
                 </Button>
               )}
-              {/* The "Auto-string now". Optional by design: most findings have no such act. */}
+              {/* The second, inline one-tap fix — "Auto-string now". Optional by design: most findings have no such act. */}
               {finding.fix === undefined ? null : (
                 <Pressable onPress={finding.fix.onFix} style={styles.fix}>
                   <Text variant="body" style={styles.fixWords}>

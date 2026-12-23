@@ -13,7 +13,7 @@ import { type SettingsLastSave, type SettingsStanding, standingOf } from '../ten
 /** The longest a letterhead's parts may be — the wire's own bounds (`contracts/document-templates.ts`). */
 export const LETTERHEAD_LIMITS = { tagline: 120, line: 200, lines: 6 } as const;
 
-/** What the page reads: the branding as stored, and the profile's logo (`D237`). */
+/** What the page reads: the branding as stored, and the profile's logo. */
 export interface BrandingSaved extends BrandingSettings {
   readonly logoFileId: string | null;
 }

@@ -1,8 +1,8 @@
 /* Transcript's clock and its language sentence — platform-neutral, so both halves say the same
    thing about the same call.
 
-   THE LANGUAGE LABEL IS PER TRANSCRIPT, NOT PER TURN. The rule fixes the language per call and
-   Transcripts must stay in the call's language, LABELLED. No row permits a mid-call
+   THE LANGUAGE LABEL IS PER TRANSCRIPT, NOT PER TURN. The rule fixes the language per call, and
+   transcripts must stay in the call's language, LABELLED. No row permits a mid-call
    switch — and a recording can still contain one, which is why the label may not assert one
    language falsely. It therefore states the whole shape of what happened, in words:
      one language     "In Hindi"

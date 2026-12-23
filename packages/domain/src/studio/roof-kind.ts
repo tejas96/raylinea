@@ -9,7 +9,7 @@ import {
 } from './roof-parts';
 
 /**
- * Reading what part e stores on a roof. Every reader here is forgiving, so a
+ * Reading what is stored on a roof. Every reader here is forgiving, so a
  * design saved by any open studio still opens whole: a kind this build does not know is a building,
  * a link to a roof that is gone means standing on the ground, and a side list that does not match
  * the corners means no side has anything of its own.

@@ -1,14 +1,14 @@
 import type { ProvenanceTier } from './qualified';
 
 /**
- * What a document must say about itself (`F8.4`): the line that names its basis and the tiers its
+ * What a document must say about itself: the line that names its basis and the tiers its
  * figures may carry. The words are `@raylinea/i18n`'s; this decides which apply, once, for the
  * document, the customer link and every export. A projection's assumptions are `projection.ts`'s.
  */
 
 /**
  * The two basis lines; a document carries at most one. `indicative-basis` is the line for a
- * document with no design; `remote-survey` is the for a design whose roof nobody measured on
+ * document with no design; `remote-survey` is the line for a design whose roof nobody measured on
  * site. The names are the design system's `Disclosure` kinds, so a document passes `basisLineOf`'s
  * answer straight to the component.
  */

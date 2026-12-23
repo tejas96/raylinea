@@ -214,7 +214,7 @@ test('an amount keeps the mono face', async ({ mount, page }) => {
   await expect(input).toHaveCSS('text-align', 'start');
 });
 
-/* The column on the design labels its shares once; each row's field is named by `ariaLabel`. */
+/* The payment terms column labels its shares once; each row's field is named by `ariaLabel`. */
 const SHARE_NAME = paymentTermsWords(en.t).shareOf('Second instalment');
 
 test('an ariaLabel names the field', async ({ mount }) => {

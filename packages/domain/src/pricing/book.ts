@@ -46,7 +46,7 @@ export function isSellable(book: PriceBookPack, meter: Meter): boolean {
 /**
  * What a TRIAL may do. Every tier capability, bounded by the book's caps and by nothing
  * else: the thing being evaluated is the thing being bought, so a trial is never a smaller
- * product. The rule settles the tension out loud — the caps bound the platform's spend, and
+ * product. The caps bound the platform's spend, and
  * capability is never withdrawn to bound it.
  *
  * The design ceiling is the highest sold tier's, read from the book on every call, so it moves

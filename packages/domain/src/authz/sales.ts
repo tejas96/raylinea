@@ -23,7 +23,7 @@ export const SALES_ROWS = {
       marketing: DENIED,
     },
   },
-  // Hand a lead to the voice agent on demand (D17's second trigger path)
+  // Hand a lead to the voice agent on demand
   'sales.hand_lead_to_agent': {
     rowKey: 'F2.M07.hand-lead-to-agent',
     grants: {

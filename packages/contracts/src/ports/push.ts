@@ -29,7 +29,7 @@ export interface PushMessage {
 export interface PushOutcome {
   /**
    * Tokens the provider reported as no longer valid — an uninstalled app, a reset device. The
-   * caller DELETES these; notifications is explicit that nothing retries a dead token.
+   * caller DELETES these; nothing retries a dead token.
    */
   readonly deadTokens: readonly string[];
 }

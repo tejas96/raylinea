@@ -8,7 +8,7 @@ import { freshMobile } from '../support/phone';
 const en = await createTranslator('en');
 
 /*
- * The design `m-not-found` (D87): an address no route serves says so in the reader's language and
+ * An address no route serves says so in the reader's language and
  * offers one way home — sign in when signed out, the home when signed in; inside the shell, a door
  * the shell does not offer says the same within the shell.
  */

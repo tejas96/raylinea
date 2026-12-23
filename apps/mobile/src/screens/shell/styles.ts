@@ -36,7 +36,7 @@ export const styles = StyleSheet.create({
   /* The region under the pinned top paints nothing, so the page's glow runs on behind the content
      instead of stopping at a hard edge where the scroll begins. */
   region: { flex: 1 },
-  // Grows to the page, so Frame 8 centres in it (`D77`); the home's rows still start at the top.
+  // Grows to the page, so Frame 8 centres in it; the home's rows still start at the top.
   scroll: {
     flexGrow: 1,
     paddingHorizontal: theme.layout['screen-pad-mobile'],
@@ -58,7 +58,7 @@ export const styles = StyleSheet.create({
   stickyHeadHeld: { backgroundColor: colors.canvas },
   stickyHeadParts: { gap: theme.layout['tile-gap'] },
   /* What scrolls away above the held head: `sp-2` under the bar, as the
-     held head keeps (owner ruling D287 over the board's `sp-1`), and `sp-4` to what follows — the
+     held head keeps (owner ruling over the board's `sp-1`), and `sp-4` to what follows — the
      head's own `sp-2` makes up the rest when one is held, as in m-default; alone, as in m-error,
      the lead keeps all of it. A drill-down's large title shares the lead with the page's own
      lead (a switch), so the two stand `sp-4` apart. */

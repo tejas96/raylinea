@@ -28,7 +28,7 @@ const SALES_EXECUTIVE_LIMITS: readonly RoleCardLineKey[] = [
 
 const lineOf = (key: RoleCardLineKey) => ROLE_CARD_LINES.find((line) => line.key === key);
 
-describe('the design — the Sales Executive alone reads the board', () => {
+describe('the Sales Executive alone reads the board', () => {
   const card = roleCard(['sales_executive']);
 
   it('seven grants and six limits, in the board order', () => {

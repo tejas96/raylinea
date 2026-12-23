@@ -2,7 +2,7 @@
 
    The only colours this file cannot express as tokens are the tenant's own hex values, which are
    DATA and land inline on the swatches and the specimen. Nothing here writes a token, and nothing
-   here restyles an ancestor: the rule makes the operator app identical for every tenant. */
+   here restyles an ancestor: the operator app is identical for every tenant. */
 
 .hg-brand-color {
   display: flex;

@@ -37,7 +37,7 @@ export const dunningEvent = pgTable(
     firedAt: instant('fired_at').notNull(),
     /**
      * Always `false`: no company keeps a launch price. Kept, with
-     * its default, only while an api of the release before still writes it (`D396` drops it).
+     * its default, only while an api of the release before still writes it; then drop the column.
      */
     forfeitureDisclosed: boolean('forfeiture_disclosed').notNull().default(false),
     /** When the sweep looks at this ladder again; `null` once the next notice took it over, or it ended. */

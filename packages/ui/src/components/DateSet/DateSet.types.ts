@@ -6,7 +6,7 @@ import type {
 } from '../ComplianceFloor/ComplianceFloor.types';
 import type { CalendarWords, ISODate, MarketFormat } from '../DatePicker/DatePicker.types';
 
-/** Where the date came from. **Data, not a display choice** — the rule supplies the pack half. */
+/** Where the date came from. **Data, not a display choice** — the market pack supplies the `pack` half. */
 export type DateOrigin = 'pack' | 'tenant';
 
 export interface DateSetEntry {

@@ -1,5 +1,5 @@
 /* Provenance — the persistent, legible content that sits beside a number and says how much to
-   trust it. The rule puts a tier on every user-visible number; the rule says exactly how it may appear:
+   trust it. Every user-visible number carries a tier, and it may appear only like this:
 
      "…renders as persistent, legible content beside the number it qualifies — not as a tooltip,
       not as a hover state, not as a colour difference alone, not as a footnote."

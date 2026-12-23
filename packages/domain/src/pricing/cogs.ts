@@ -8,7 +8,7 @@ import type { MeterOverage, PriceBookPack, WorstCaseCogs } from './pack';
  * not a thin margin: it loses money on every unit past the bundle, which is the single failure a
  * metered product must never be able to author.
  *
- * the rule is why the floor is measured against the WORST case rather than an expected one — no
+ * The floor is measured against the WORST case rather than an expected one because no
  * COGS figure in this suite is verified, so the margin absorbs the estimate's error.
  */
 

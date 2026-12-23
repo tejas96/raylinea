@@ -20,7 +20,7 @@ import {
 /**
  * Whether this group may be muted at all.
  *
- * the rule withholds "audit-relevant billing/compliance events for the Owner". It names a CLASS
+ * The Owner cannot mute audit-relevant billing and compliance events. That names a CLASS
  * and not its members, and every billing row in the matrix addresses the Owner — so the group is
  * the list, and no hand-kept set of types can fall out of step with it.
  */

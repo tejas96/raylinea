@@ -16,7 +16,7 @@ import {
 } from './support';
 
 /**
- * D387, the rule — a row whose mandate a plan change ended renews through a fresh hosted page on
+ * A row whose mandate a plan change ended renews through a fresh hosted page on
  * its plan's rail, at the moment the link rows renew: a monthly self-serve plan on a NEW mandate
  * the Owner approves, never a second live one. Once paid, the row is collected on that page.
  * A row whose mandate still collects is never asked for one.

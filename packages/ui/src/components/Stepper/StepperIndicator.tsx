@@ -43,8 +43,8 @@ interface StepperIndicatorProps {
 
 /**
  * The compact mobile bar: `‹ 3 / 9 · Panel layout ›`, with a total error count when any step has
- * one. Back is always available, and under the default `free` mode so is Next — the
- * "Back/Next always navigate". Under `reachability="entered"` Next only enters a started step.
+ * one. Back is always available, and under the default `free` mode so is Next: "Back/Next always
+ * navigate". Under `reachability="entered"` Next only enters a started step.
  */
 export function StepperIndicator({
   className,

@@ -49,7 +49,7 @@ export interface BillingStripAdapter {
 }
 
 /**
- * The design as both shells draw it, assembled once (Law 11): the strip's read, its one act,
+ * The billing strip as both shells draw it, assembled once (Law 11): the strip's read, its one act,
  * and the latest save the billing gate refused. Everyone reads the standing and the cap signals;
  * the Owner reads the home in the standing's place, and the counts only while a cap holds.
  */

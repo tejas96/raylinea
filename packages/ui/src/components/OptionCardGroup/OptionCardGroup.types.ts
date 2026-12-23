@@ -7,8 +7,8 @@ export interface OptionCardItem {
   title: TranslatedText;
   /**
    * BCP-47 tag for this option's own text, when it differs from the page's. A screen reader
-   * running in English speaks मराठी under English pronunciation rules, which fails the accessible
-   * name at the one point the rule cares about — on the picker whose whole job is naming languages
+   * running in English speaks मराठी under English pronunciation rules, which spoils the accessible
+   * name where it matters most — on the picker whose whole job is naming languages
    * in their own words. Omitted, the option inherits the document's language, which is correct
    * everywhere else.
    */
@@ -47,7 +47,7 @@ export interface OptionCardItem {
 
 /**
  * `single` (the default) picks one: a radiogroup, one tab stop, arrow keys move the pick. `multiple`
- * picks any number (owner ruling D216): a group of checkboxes, each its own
+ * picks any number (owner ruling): a group of checkboxes, each its own
  * tab stop, Space toggles one, and the mark is a square with a tick instead of a dot.
  */
 export type OptionCardGroupMode = 'single' | 'multiple';

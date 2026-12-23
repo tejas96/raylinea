@@ -8,8 +8,7 @@ import type { RolePreset } from './roles';
 
 /**
  * Each domain's ladder, narrowest first: leads Own ⊂ Team ⊂ All; projects Own ⊂ Team ⊂
- * Portfolio ⊂ All — the rule names the rungs that differ from leads, and the Team cell for
- * Sales Manager is the fourth; field work Own ⊂ Team ⊂ All; people and money Own ⊂ All;
+ * Portfolio ⊂ All — Team is there for Sales Manager's cell; field work Own ⊂ Team ⊂ All; people and money Own ⊂ All;
  * campaigns has All alone, its one narrower cell being a read of results carried as a
  * qualifier. Widest wins INSIDE a domain and a wide scope in one domain never widens another.
  */
@@ -23,7 +22,7 @@ export const DOMAIN_LADDERS: Readonly<Record<VisibilityDomain, readonly LadderSc
 };
 
 /**
- * The visibility rows the rule fixes, by domain. `money` has no fixed row: the rule names the domain
+ * The fixed visibility rows, by domain. `money` has no fixed row: the domain is named
  * and no table carries its cells, so it stays ABSENT until the payments slice appends one —
  * absent resolves to none, never to a guess.
  */

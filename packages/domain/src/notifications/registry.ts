@@ -9,7 +9,7 @@ import type {
 
 /**
  * What registering a type fixes: who raises it, who receives it, where it is delivered
- * and how soon. No grouping class — the rule groups records by type and subject within a day, and
+ * and how soon. No grouping class — records group by type and subject within a day, and
  * whether a type groups at all is its urgency, so a column for it would be a second vocabulary
  * that can only drift from the first.
  */
@@ -78,7 +78,7 @@ export const NOTIFICATION_REGISTRY: Record<NotificationType, NotificationRegistr
     channels: ['in_app', 'push'],
     urgency: 'standard',
   },
-  /** Money came in on a project (notifications payments row): its manager hears who recorded what. */
+  /** Money came in on a project: its manager hears who recorded what. */
   payment_recorded: {
     raisedBy: 'payments',
     recipients: ['subject_owner'],

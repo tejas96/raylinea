@@ -121,9 +121,9 @@ export interface FormatPack {
   readonly otpDestinationDialCodes: readonly string[];
   /** What a user reads for a canonical machine value. */
   readonly vocabulary: DisplayVocabulary;
-  /** The project document rows; projects seeds and states them. */
+  /** The project document rows; the projects module seeds and states them. */
   readonly documentChecklist: readonly ChecklistRow[];
-  /** The standard installation steps; projects seeds and ticks them (`install-steps.ts`). */
+  /** The standard installation steps; the projects module seeds and ticks them (`install-steps.ts`). */
   readonly installSteps: readonly InstallStepRow[];
   /** Regions, their network operators, and how long the operator's queue runs. */
   readonly utilities: UtilityDirectory;
@@ -174,7 +174,7 @@ export function withLatinDigits(tag: string): string {
 export const IN_FORMATS: FormatPack = {
   id: IN_MARKET,
   name: { en: 'India', hi: 'भारत', mr: 'भारत' },
-  /** `en-IN` groups `4,52,471`; the `latn` pin holds the rule whatever tag a pack is authored with. */
+  /** `en-IN` groups `4,52,471`; the `latn` pin keeps Latin digits whatever tag a pack is authored with. */
   locale: withLatinDigits('en-IN'),
   currency: 'INR',
   currencySymbol: '₹',
@@ -199,9 +199,9 @@ export const IN_FORMATS: FormatPack = {
   /** Metric. */
   measurementSystem: 'metric',
   /**
-   * India declares NONE. TCCCPR states no holiday rule and no row names a
+   * India declares NONE. TCCCPR states no holiday rule and names no
    * date, so every IN holiday is the tenant's own working calendar. An authored
-   * empty value in the sense, never a missing one.
+   * empty value, never a missing one.
    */
   holidayCalendar: [],
   /** `+91` by default; another country code is a pack revision, not a release. */

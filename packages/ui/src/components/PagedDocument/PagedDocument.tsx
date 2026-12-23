@@ -1,6 +1,6 @@
 /* PagedDocument — THE PAGE MODEL, AND IT IS ONE CUT CONSUMED BY TWO RENDERINGS.
 
-   the rule makes the preview "exactly what the customer will see" and the design asks for
+   The preview is "exactly what the customer will see", and the design asks for
    "multi-page pagination — PIXEL-FOR-CONTENT IDENTICAL to what the customer's rendering will
    show". Letting the browser fragment a long flow cannot promise that: the app never learns the
    page COUNT, so numbering can only be a CSS counter nothing can read, and a conditional page

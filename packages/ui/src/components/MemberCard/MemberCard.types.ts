@@ -147,7 +147,7 @@ export interface MemberActProps {
   offReason?: TranslatedText;
   /** The act's write is out. */
   busy?: boolean;
-  /** What a screen reader hears — the act's words, then the person (D291). */
+  /** What a screen reader hears — the act's words, then the person. */
   spokenName: TranslatedText;
   onPress: () => void;
   /** Lets the caller send focus back to this act when a confirm it opened closes. */

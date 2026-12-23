@@ -3,8 +3,7 @@ import { createTranslator, SIGN_IN, teamActWords } from '@raylinea/i18n';
 import { Button } from '@raylinea/ui';
 import type { ReactElement } from 'react';
 
-/* A disabled act's reason opens in the Explainer bubble, the act itself its trigger (D264,
-   design-system changes 5 and 6). The bubble is the one non-modal dialog the reason names. The act
+/* A disabled act's reason opens in the Explainer bubble, the act itself its trigger (design-system changes 5 and 6). The bubble is the one non-modal dialog the reason names. The act
    is `aria-disabled`, which Playwright refuses to click, while a person's tap still lands on it, so
    each click on it is forced. */
 const en = await createTranslator('en');

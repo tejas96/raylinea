@@ -187,7 +187,7 @@ describe('an unrenderable amount carries no figure and still carries its tier', 
 });
 
 /**
- * Money that is not established as current never reads final. The rule — only the
+ * Money that is not established as current never reads final. Only the
  * comparison establishes it: stale, mid-recompute and never compared all read provisional.
  */
 describe('money and its freshness', () => {

@@ -8,7 +8,7 @@
  * Every IN holiday is the tenant's own working calendar. The accepted consequence is
  * stated rather than compensated for: a tenant that configures nothing is dialled on 15 August.
  *
- * An empty calendar is an AUTHORED value, not a missing one — the same posture the rule takes to
+ * An empty calendar is an AUTHORED value, not a missing one — the same posture as
  * the IN messaging window — so nothing downstream waits on it.
  */
 

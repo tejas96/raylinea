@@ -45,7 +45,7 @@ export interface ProfilePreferencesWords {
     readonly about: { readonly label: TranslatedText; readonly line: TranslatedText };
     readonly whyBilling: { readonly label: TranslatedText; readonly line: TranslatedText };
     readonly groups: Readonly<Record<NotificationTypeGroup, TranslatedText>>;
-    /** Under a switch whose last write was refused (D219). */
+    /** Under a switch whose last write was refused. */
     readonly notSaved: TranslatedText;
   };
   /** The loading bars' name while the push read is out. */

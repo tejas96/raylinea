@@ -139,7 +139,7 @@ test('the info kind draws the i glyph and no dismiss', async ({ mount, page }) =
   const drawn = await info.locator('svg').first().innerHTML();
   const glyph = await screen.locator(':scope > .hg-shell-glyph').innerHTML();
 
-  /* The design system's own "i" — never the "!" a state banner on the info tone draws (D267). */
+  /* The design system's own "i" — never the "!" a state banner on the info tone draws. */
   expect(drawn).toBe(glyph);
   await expect(info).toHaveCSS('background-color', await resolvedColour(page, '--info-bg'));
   await expect(info).toHaveCSS('color', await resolvedColour(page, '--info-text'));

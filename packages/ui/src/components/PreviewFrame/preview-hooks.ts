@@ -6,7 +6,7 @@ const FOCUSABLE =
 
 /**
  * NOT `inert` — see PreviewFrame.tsx. `inert` removes the subtree from the ACCESSIBILITY TREE,
- * and on the design the preview is what the person is judging. Unoperable but readable:
+ * and on a settings screen the preview is what the person is judging. Unoperable but readable:
  * `pointer-events: none` above, `tabindex="-1"` here, re-applied as the subject redraws — a
  * subject changes as the settings change, so the observer keeps the two in step.
  *

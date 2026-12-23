@@ -210,7 +210,7 @@ test('a flagged stacked record keeps its warning fill', async ({ mount, page }) 
   );
 });
 
-test.describe('rowOpens: only the rows it allows open (D242)', () => {
+test.describe('rowOpens: only the rows it allows open', () => {
   const label = en.t(SIGN_IN.mobileNumber);
   const act = en.t(SIGN_IN.changeNumber);
 

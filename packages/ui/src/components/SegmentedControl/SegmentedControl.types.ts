@@ -8,7 +8,7 @@ export interface SegmentedOption {
   label: TranslatedText;
   /**
    * BCP-47 tag for this segment's own words when they differ from the page's — a language
-   * picker's हिन्दी read under English rules fails the accessible name. Omitted, the segment
+   * picker's हिन्दी read under English rules is a wrong accessible name. Omitted, the segment
    * inherits the document's language.
    */
   lang?: string;
@@ -60,8 +60,8 @@ export interface SegmentedControlProps {
   ariaLabel?: TranslatedText;
   /**
    * **The caller's validation failure** — danger ring on the pill container, danger words under
-   * it, `aria-invalid` on the group, described rather than announced. The rule kills the
-   * Next-disabled rule, so this highlight is the only validation rendering the eleven-step builder
+   * it, `aria-invalid` on the group, described rather than announced. Next is never disabled, so
+   * this highlight is the only validation rendering the eleven-step builder
    * has. Same axis as `Input.error`, and nothing to do with `option.disabled`, which is about one
    * segment being unavailable.
    *

@@ -14,7 +14,7 @@ import type { TierCapacity, TierLimit } from './tiers';
  *
  * CAPACITY only. The rule grants the immediate path to caps and bundle growth and says nothing
  * about a price cut, so nothing here reads a price — inventing that rule would be this package
- * writing law the document does not carry.
+ * inventing policy.
  *
  * A change is generous only when EVERY limit grew or held. One rung taken away makes the whole
  * change wait, because a tenant does not experience a book revision one field at a time.

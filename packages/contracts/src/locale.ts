@@ -16,7 +16,7 @@ import { extensibleEnum } from './common';
  * configuration from these exports, and a `lingui.config.js` reaching into a grab-bag of
  * pagination and money schemas to find a locale list is how a second list gets written instead.
  *
- * Per-USER, not per-tenant (D25). Distinct from the tenant's MARKET, which decides currency
+ * Per-USER, not per-tenant. Distinct from the tenant's MARKET, which decides currency
  * grouping, tax scheme and paperwork — a Marathi-reading user in an Indian tenant still
  * sees INR in lakh/crore grouping. Never derive one from the other.
  *

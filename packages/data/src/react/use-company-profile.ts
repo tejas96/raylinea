@@ -93,7 +93,7 @@ interface Draft {
 const ASKED_ONCE = { staleTime: Number.POSITIVE_INFINITY, networkMode: 'always' } as const;
 
 /**
- * The reads and its way on. The tax rules are the api's own pack, so the field's live
+ * The company profile's reads and its way on. The tax rules are the api's own pack, so the field's live
  * check and the api's check of the save cannot disagree. Nothing is written before the
  * act; each write replaces its record whole, so a save that failed half way is sent again whole.
  * The step's answer replaces the progress `useLanding` holds, which is what moves the person on.
@@ -181,7 +181,7 @@ export function useCompanyProfile(
       const writes = companyProfileSaveOf(sent.values, sent.stored, sent.tax, logoStoredNow);
       const saved = await repositories.settings.saveBusinessProfile(writes.profile);
       queryClient.setQueryData(profileKey, saved);
-      // Branding reads the same logo (`D237`): its page asks again rather than show the old one.
+      // Branding reads the same logo: its page asks again rather than show the old one.
       void queryClient.invalidateQueries({ queryKey: queryKeys.settings.branding(tenantId) });
       // The shell's company, which the home and *You're ready* name, takes the saved name at once.
       queryClient.setQueryData<Tenant>(queryKeys.shell.tenant(tenantId), (held) =>

@@ -3,8 +3,7 @@ import type { ApiClient } from '../client/client';
 import { normalizeClientError, toApiError } from '../errors/errors';
 
 /**
- * ALL data access goes through a repository interface (forward-compat register, `mobile`
- * row). A different data source can be swapped in behind this same interface — a
+ * ALL data access goes through a repository interface. A different data source can be swapped in behind this same interface — a
  * data-layer change only. No React, no React Query, no ts-rest type escapes here.
  */
 export interface HealthRepository {

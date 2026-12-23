@@ -27,7 +27,7 @@ export function collectionRoute(
 
 /**
  * The market's declaration for a mandate type, or `null` where the market declares none — which
- * IS the open-set validation the rule asks for: a type the pack does not declare is not a valid
+ * IS the open-set validation: a type the pack does not declare is not a valid
  * type in that market, and no closed enumeration decides it.
  */
 export function mandateType(rails: PaymentRailsPack, type: string): MandateType | null {

@@ -55,13 +55,13 @@ export function checklistForDeal(
 }
 
 /**
- * India's rows, in the order the rule states them, with the DISCOM feasibility approval and the
+ * India's rows, in a fixed order, with the DISCOM feasibility approval and the
  * electrical inspector's (CEIG) approval added by owner ruling 2026-11-10 — each marked *Not
- * needed* with its reason where it does not apply (projects renders this order; a checklist whose
+ * needed* with its reason where it does not apply (the projects module renders this order; a checklist whose
  * rows arrive shuffled reads as a different document).
  *
  * Keys stay market-neutral where a neutral word exists — `utility_approval` labelled "DISCOM
- * approval", the same shape the rule gives the stages — so a second market re-labels rather than
+ * approval", the same shape as the stages — so a second market re-labels rather than
  * re-keys. `DISCOM` is a name and stays as written in every language; the words around it
  * are translated, as the DISCOM inspection stage is.
  */

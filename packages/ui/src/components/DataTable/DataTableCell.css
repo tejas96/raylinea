@@ -15,7 +15,7 @@
   align-items: flex-end;
 }
 
-/* ── the kind tile before the value and the quiet line under it (D268) ──────── */
+/* ── the kind tile before the value and the quiet line under it ──────── */
 
 /* Tile, then the value over its line: one row of the table, the tile never above the name. */
 .hg-dt-lead {

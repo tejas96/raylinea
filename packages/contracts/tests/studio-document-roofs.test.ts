@@ -13,7 +13,7 @@ import {
 } from './studio-document-support';
 
 /**
- * What part e stores on a roof, read one release before any studio writes
+ * What the studio stores on a roof, read one release before any studio writes
  * it: a design that carries the new fields reads back as sent, so a studio of this release saves
  * them as it found them; a design from before them carries none; a link in a ring is never stored;
  * and a link to a roof that is gone, or a side list that no longer matches, is kept and forgiven.

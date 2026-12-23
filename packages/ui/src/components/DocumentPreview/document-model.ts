@@ -161,7 +161,7 @@ export function resolveDocument(
 
   const hex = normaliseHexColour(brandColor) ?? FALLBACK_BRAND;
   /* One answer for every word the brand colours — the walk the server runs on save and
-     `CustomerSurface` reads — so the preview and the saved document cannot differ (D250). */
+     `CustomerSurface` reads — so the preview and the saved document cannot differ. */
   const shades = compliantShades(hex);
   const bandOk = bestTextOn(hex)?.passes === true;
 

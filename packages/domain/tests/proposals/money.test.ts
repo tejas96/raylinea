@@ -19,7 +19,7 @@ const money = (...args: Parameters<typeof moneyInput>) => {
   return block;
 };
 
-describe('proposalMoney — the case, to the paisa', () => {
+describe('proposalMoney — one case, to the paisa', () => {
   const block = money();
 
   it('₹1,75,000 before tax and ₹15,575 of tax are the ₹1,90,575 typed', () => {

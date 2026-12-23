@@ -11,7 +11,7 @@ export const PREVIEW_CONTRACT_VALUE = 420_000;
 
 /**
  * Each tranche's amount on a contract, in the order of the shares. The real schedule at Won
- * places its remainder by the rule; the sample needs none, because it divides exactly.
+ * places its remainder by its own rule; the sample needs none, because it divides exactly.
  */
 export function previewTrancheAmounts(
   total: MinorUnits,

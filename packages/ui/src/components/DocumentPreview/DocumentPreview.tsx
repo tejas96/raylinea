@@ -56,7 +56,7 @@ function sheetVars(
  * The customer-facing document, drawn with the tenant's brand — the subject a settings screen's
  * `PreviewFrame` hosts.
  *
- * It is ONE OF THE TWO SURFACES the rule brands, not the boundary of tenant branding; the other
+ * It is ONE OF THE TWO SURFACES that carry the tenant's brand, not the boundary of tenant branding; the other
  * is the customer-link page, scoped by `CustomerSurface`. What both have in common is that the
  * operator application is never restyled.
  *

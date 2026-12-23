@@ -29,12 +29,12 @@ export interface AccordionItem {
    */
   total?: ReactNode;
   /**
-   * Marks the header carries — `Badge`, `StatusChip`, a compliance `ChipGroup`. The rule needs a label
-   * **plus** a mark, and a string slot cannot hold one. Rendered through `MarkRow`, so several marks
+   * Marks the header carries — `Badge`, `StatusChip`, a compliance `ChipGroup`. A status needs a
+   * label **plus** a mark, and a string slot cannot hold one. Rendered through `MarkRow`, so several marks
    * stay separately readable.
    */
   marks?: ReactNode | ReactNode[];
-  /** A header action — the "Refresh from design". A **sibling** of the toggle, never inside it. */
+  /** A header action — "Refresh from design". A **sibling** of the toggle, never inside it. */
   action?: ReactNode;
   state?: AccordionItemState;
   /** How many things in an `errors` section need fixing — the count the caller's `stateLabel` says. */

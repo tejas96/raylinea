@@ -121,8 +121,8 @@
   font-weight: var(--fw-bold);
 }
 
-/* The offset is a real 44px seek target while the recording is playable — the "aim at a
-   moment in a call", reached from the words rather than a 4px scrubber. */
+/* The offset is a real 44px seek target while the recording is playable — "aim at a moment in a
+   call", reached from the words rather than a 4px scrubber. */
 .hg-pressable.hg-transcript-seek {
   width: 44px;
   flex-shrink: 0;

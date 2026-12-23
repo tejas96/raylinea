@@ -57,7 +57,7 @@ export interface ChecklistProps {
   /** The list's own words — its loading and region names, its counts, its row names. */
   words: ChecklistWords;
   /**
-   * `screen` (default) · `document` — the Print: pen tick boxes, no toggle affordance,
+   * `screen` (default) · `document` — the printed list: pen tick boxes, no toggle affordance,
    * the progress line and the attribution of what is already done still printed as content.
    */
   surface?: 'screen' | 'document';

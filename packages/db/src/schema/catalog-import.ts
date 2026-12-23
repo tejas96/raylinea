@@ -166,7 +166,7 @@ export const catalogImportRow = pgTable(
     /**
      * The items the row's brand and model named, whatever its outcome: the one it matched, the one
      * a question is about, or the candidates it asks between. What a question names and what a
-     * left-out row's *Price before* reads (D129); empty on a row judged before this was kept.
+     * left-out row's *Price before* reads; empty on a row judged before this was kept.
      */
     namedItems: jsonb('named_items').$type<readonly ImportNamedItem[]>().notNull().default([]),
     /** On a `repeated_in_file` row, the sheet row number of the earlier row naming its product. */

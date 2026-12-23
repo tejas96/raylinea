@@ -1,4 +1,4 @@
-/* Menu — the "actions menu (open · duplicate · delete) with correct menu semantics".
+/* Menu — an "actions menu (open · duplicate · delete) with correct menu semantics".
    Real roles, arrow-key navigation with wrap, Home/End, Escape, type-ahead, and focus returned to
    the trigger on close. A destructive item carries its own glyph, so the meaning survives
    greyscale and a colourblind reader. */

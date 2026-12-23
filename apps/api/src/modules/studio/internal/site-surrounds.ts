@@ -1,7 +1,7 @@
 import type { Coordinate } from '@raylinea/domain';
 
 /**
- * The two free sources part g's site data reads beside the height map:
+ * The two free sources a design's site data reads beside the height map:
  * PVGIS's far hills and sky light round a site, and the building outlines where Google holds no
  * height map. Each
  * REJECTS when it does not answer in time; neither is ever retried inside a request.

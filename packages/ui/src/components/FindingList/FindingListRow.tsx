@@ -71,7 +71,7 @@ export function FindingListRow({ finding, words, onJump, jumpLabel }: FindingLis
                 {jumpName}
               </Button>
             )}
-            {/* The second, inline one-tap fix — the "Auto-string now". Optional by design:
+            {/* The second, inline one-tap fix — "Auto-string now". Optional by design:
                 most findings have no such act, and inventing one promises a fix that isn't there. */}
             {finding.fix === undefined ? null : (
               <Pressable className="hg-finding-fix" onPress={finding.fix.onFix}>

@@ -76,7 +76,7 @@ describe('the page’s named words', () => {
   });
 });
 
-describe('every stage’s words (decision 1)', () => {
+describe('every stage’s words', () => {
   it('gives every chain stage a short form and a sentence, in Hindi too', () => {
     const english = stageWords(en);
     const hindi = stageWords(hi);

@@ -61,7 +61,7 @@ export const PROJECTS_ROWS = {
       design_engineer: DENIED,
       project_manager: limited('coordinator, with attribution'),
       field_technician: DENIED,
-      installation_team_member: limited('own surface only'),
+      installation_team_member: limited('no commercial figures'),
       hr_admin: DENIED,
       finance: DENIED,
       operations: DENIED,

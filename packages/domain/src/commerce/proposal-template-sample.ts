@@ -17,8 +17,8 @@ import type { TimelinePhase } from './timeline-template-defaults';
 /**
  * The sample deal Proposal defaults draws the company's own defaults over: a 3 kW
  * home system, so the stage shows the real pages a customer gets rather than a drawing of them.
- * AUTHORED, never computed: every amount below is written as it stands, the way the worked
- * case states it, because no device works out a money figure. The payment plan therefore
+ * AUTHORED, never computed: every amount below is written as it stands,
+ * because no device works out a money figure. The payment plan therefore
  * prints its shares and no amounts — those are the server's, on a real proposal. Its customer's
  * name and place are the reader's words and arrive with the company's own facts.
  */

@@ -11,7 +11,7 @@ type Meter = BillingHome['usage'][number];
 const METERS_SHOWN = 2;
 
 /**
- * The meters the ledger holds today (D10) — voice minutes and storage — each against what the plan
+ * The meters the ledger holds today — voice minutes and storage — each against what the plan
  * or the trial includes, nearest its limit first. A meter with no cap (a pay-as-you-go bundle of
  * 0, `unlimited`, `custom`) shows its count alone.
  */

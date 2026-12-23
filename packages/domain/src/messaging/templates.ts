@@ -24,7 +24,7 @@ export interface ComposedMessage {
   readonly omitted: readonly string[];
 }
 
-/** `<date>`, as the rule writes it: a name in angle brackets. `<3 kWp>` is text, not a placeholder. */
+/** A placeholder is a name in angle brackets, as in `<date>`. `<3 kWp>` is text, not a placeholder. */
 const PLACEHOLDER = /<([a-z][A-Za-z]*)>/g;
 
 /**

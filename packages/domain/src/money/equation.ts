@@ -7,12 +7,12 @@ import { type MinorUnits, minorUnits, sumMinorUnits } from './minor-units';
  * says the company receives it; where the customer does — India — it never lowers the payable and
  * the caller shows it beside the total as information (`proposals/money.ts` decides, from the pack).
  *
- * The row fixes three things a display might be tempted to soften. A payable driven to zero or
+ * The equation fixes three things a display might be tempted to soften. A payable driven to zero or
  * below is REPORTED — the card warns with the negative figure, and the block belongs to Generate.
  * A line whose amount has not resolved is `unresolved`, never counted as zero: no
  * figure without a resolved value. And two figures that must agree, agree only when they are
- * EQUAL — whole minor units leave no rounding to allow for, so one paisa apart is the defect
- * the design names, not a display difference.
+ * EQUAL — whole minor units leave no rounding to allow for, so one paisa apart is a defect,
+ * not a display difference.
  */
 
 export type EquationSign = 'add' | 'deduct';

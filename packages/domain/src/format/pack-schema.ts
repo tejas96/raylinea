@@ -141,7 +141,7 @@ export const FORMAT_PACK_SCHEMA: z.ZodType<FormatPack, z.ZodTypeDef, unknown> = 
     stages: z.array(stageLabel),
     skippableStages: z.array(z.string()),
     blockerParties: z.array(partyLabel),
-    /** A pack stored before projects declares no reasons: it reads as none until the next revision. */
+    /** A pack stored before the projects module declares no reasons: it reads as none until the next revision. */
     blockerReasons: z.array(reasonLabel).default([]),
     paymentModes: z.array(modeLabel),
   }),
@@ -154,7 +154,7 @@ export const FORMAT_PACK_SCHEMA: z.ZodType<FormatPack, z.ZodTypeDef, unknown> = 
       madeBy: z.enum(CHECKLIST_ROW_MAKERS).optional(),
     }),
   ),
-  /** A pack stored before projects declares no steps: it reads as none until the next revision. */
+  /** A pack stored before the projects module declares no steps: it reads as none until the next revision. */
   installSteps: z.array(z.object({ step: z.string(), label: packLabel })).default([]),
   utilities: z.object({
     regions: z.array(

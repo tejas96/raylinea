@@ -46,7 +46,7 @@ function MoreTile({ tile, facts }: { tile: MoreRoomTile; facts: MoreFacts }) {
 }
 
 /**
- * Make more room?: past the end of the slider, each way to fit more panels as a
+ * *Make more room?* — past the end of the slider, each way to fit more panels as a
  * picture of the person's own roof, with what it gives. Its yes places exactly what its picture shows;
  * measuring the roof places nothing, it opens the side to measure.
  */

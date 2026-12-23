@@ -198,7 +198,7 @@ export const tenantMembership = pgTable(
 /**
  * One preset stacked onto one membership: a person's grants OR across
  * their rows, and stacking is the only way to widen access. Rows are replaced only through the
- * guarded role-set transition, which judges the rule inside the same transaction; migration 0003
+ * guarded role-set transition, which judges the lock-out guard rails inside the same transaction; migration 0003
  * grants that path INSERT and DELETE under the policy. Tenant-scoped, all four always.
  */
 export const membershipRole = pgTable(

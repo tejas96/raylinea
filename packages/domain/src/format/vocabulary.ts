@@ -2,13 +2,12 @@ import type { PackLabel } from './languages';
 
 /**
  * The display vocabularies half of `pack.formats`: what a user READS for a canonical
- * machine value. The machines themselves keep market-neutral value names everywhere;
- * projects owns the project chain, payments the payment ledger, and neither carries a label.
+ * machine value. The machines themselves keep market-neutral value names everywhere: the
+ * projects module owns the project chain, payments the payment ledger, and neither carries a label.
  *
- * **Every key here is an open-set string, and that is deliberate.** The rule validates market
- * vocabularies against the pack rather than baking one market's set into a `pg` enum or a union,
- * and projects' stage machine is not authored yet (Law 9) — a closed union would either invent it
- * or block this key on it. A reader returns `null` for an undeclared key rather than guessing.
+ * **Every key here is an open-set string, and that is deliberate.** Market
+ * vocabularies are validated against the pack, so one market's set is never baked into a `pg` enum
+ * or a union. A reader returns `null` for an undeclared key rather than guessing.
  *
  * A label is per language (`PackLabel`) and lives on the pack, not in `packages/i18n`, so a label
  * change stays a pack revision
@@ -89,8 +88,8 @@ export function isSkippableStage(vocabulary: DisplayVocabulary, stage: string): 
 
 /**
  * India. Every stage of projects' chain is labelled, because a payment tranche falls due on
- * one and the Payment terms page names it; the rule fixes two of the nine, and the
- * other seven take neutral words. The blocker party is a fixed name.
+ * one and the Payment terms page names it; two of the nine carry India's own words, and the
+ * other seven take neutral ones. The blocker parties are the four of `projects/vocabulary.ts`.
  *
  * `DISCOM` is an operator-class name in the never-translated set, so its stage and its
  * party carry `en` alone: "DISCOM inspection" reads the same in Marathi, and three identical

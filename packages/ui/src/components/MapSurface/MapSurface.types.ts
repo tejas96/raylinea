@@ -56,7 +56,7 @@ export interface MapPin {
 export interface MapPlacementSpec {
   /**
    * `auto` (default) — a coarse pointer **adds** tap-to-place and pin drag. `pointer`, `touch`, or
-   * `both` to force. **No mode ever removes the fixed-pin reading**, because the rule is additive:
+   * `both` to force. **No mode ever removes the fixed-pin reading**, because touch is additive:
    * pointer *keeps* drag-map-under-fixed-pin, touch *adds* the other two.
    */
   input?: 'auto' | 'pointer' | 'touch' | 'both';
@@ -192,7 +192,7 @@ export interface MapSurfaceProps {
   pin?: MapPin | null;
   /** Turns the surface into a placement surface. A string is shorthand for `{ }`. */
   placement?: MapPlacementSpec | 'fixed-pin' | null;
-  /** A tap on the surface (touch) — the "pin jumps". */
+  /** A tap on the surface (touch): the pin jumps there. */
   onPlace?: (e: MapPlaceEvent) => void;
   /** The pin dragged directly (touch). */
   onPinMove?: (e: MapPlaceEvent) => void;
@@ -202,7 +202,7 @@ export interface MapSurfaceProps {
   maxZoom?: number;
   /** **The zoom level, out** — the one channel every level change travels through. */
   onZoomChange?: (zoom: number, info: { reason: MapZoomReason }) => void;
-  /** The *zoom 20 on first pin*, announced through `onZoomChange` when a first pin appears. */
+  /** The zoom a first pin takes, announced through `onZoomChange` when a first pin appears. */
   firstPinZoom?: number;
   showZoomLevel?: boolean;
   /**
@@ -211,8 +211,8 @@ export interface MapSurfaceProps {
    */
   imagery?: MapImagerySpec | TranslatedText | null;
   /**
-   * Node pinned to the bottom of the surface — an address card, a playback scrubber, the
-   * Confirm Location. It sits **above** the placement layer: a placement layer stacked over it made
+   * Node pinned to the bottom of the surface — an address card, a playback scrubber, the Confirm
+   * Location button. It sits **above** the placement layer: a placement layer stacked over it made
    * the one button that consumes the pending pin untappable on touch — the tap re-placed the pin
    * instead. Anything a finger must reach goes here, not under it.
    */

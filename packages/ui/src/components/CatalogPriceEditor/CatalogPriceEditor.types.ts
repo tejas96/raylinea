@@ -19,7 +19,7 @@ export interface CatalogPriceEditorProps {
   onTaxPct: (taxPct: string) => void;
   /** The tax is the tenant's own (it shows *Edited*); unset falls through to the pack. */
   taxOverridden: boolean;
-  /** The pack's category rate is unauthored (`D241`): the gap and the lock note are drawn. */
+  /** The pack's category rate is unauthored: the gap and the lock note are drawn. */
   packRateMissing: boolean;
   /**
    * A platform item's two picker states, drawn as *Prefer* and *Hide* (direction A) and saved with

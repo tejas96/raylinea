@@ -1,8 +1,9 @@
 /* NumberField — typed dimensions in the display unit, committed ONCE on blur or Enter.
 
    The box is a well, and the FieldBox primitive owns its ground, radius and rings — the danger ring
-   and the focus ring are two channels there, so a focused field in error shows both (the rule jumps
-   to a step with SEVERAL failing fields and the keyboard user has to see which holds the caret). */
+   and the focus ring are two channels there, so a focused field in error shows both (a failed
+   Generate jumps to a step
+   with SEVERAL failing fields and the keyboard user has to see which holds the caret). */
 
 .hg-number-field-label {
   display: block;

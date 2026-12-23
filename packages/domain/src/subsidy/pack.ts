@@ -100,9 +100,9 @@ export type SubsidyPack = NoSubsidy | SubsidyModel;
  * ₹78,000 headline: ₹30,000 × 2 kW plus ₹18,000 × 1 kW, with the fourth kW and every kW after
  * it earning nothing. Values in paise, the currency's minor unit.
  *
- * `regionalTopUps` is authored EMPTY. The rule names a state dimension and the suite carries no
+ * `regionalTopUps` is authored EMPTY. The model has a state dimension and the suite carries no
  * state's figures, so the axis exists and grants nothing until a state's own ladder is authored
- * as the pack-data update the rule makes it.
+ * as a pack-data update.
  */
 export const IN_SUBSIDY: SubsidyModel = {
   offered: true,

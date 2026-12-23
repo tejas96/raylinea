@@ -111,7 +111,7 @@ test('each row carries its one act, and the only EPC Owner’s own Deactivate is
   await expect(own).toHaveAccessibleDescription(acts.onlyOwner);
 });
 
-test('an active row opens the person; an invite does not, and a row act runs its act (D242)', async ({
+test('an active row opens the person; an invite does not, and a row act runs its act', async ({
   mount,
   page,
 }) => {

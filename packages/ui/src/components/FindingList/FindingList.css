@@ -1,7 +1,7 @@
 /* FindingList — THE GATE THAT MUST LIST EVERY FAILURE, which is why it is not a BannerStack.
 
-   The generate-failure-list, the tap-to-locate issue cards, the
-   status + plain meaning + jump, the ordered items with a worst-of verdict.
+   It draws Generate's failure list, the tap-to-locate issue cards, the status + plain meaning +
+   jump rows, and the ordered items with a worst-of verdict.
 
    THE COUNT IS THE WHOLE AND IS NOT A PROP — it is derived from `findings` every render, so
    "Fix 5 issues to share" cannot disagree with the list beneath it. The only fold is `readyMode`,

@@ -27,7 +27,7 @@ import { type PackVersion, packVersion } from './version';
  * the tenant's own values, its timezone above all, are substituted by the caller
  * and never written back.
  *
- * No published date here. The "dated" belongs to the publication record, which the
+ * No published date here. The date belongs to the publication record, which the
  * storage slice adds when a pack can be published at all; an authored, unlaunched pack has no
  * such date, and inventing one would put a false fact on every output that pinned it.
  */

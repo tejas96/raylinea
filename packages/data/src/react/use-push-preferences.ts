@@ -21,7 +21,7 @@ export interface PushPreferences {
    * page draws its loading or error frame until the rows arrive.
    */
   readonly read: Read<readonly PushSwitch[]>;
-  /** The groups whose last write was refused: each shows *Not saved* on its own switch (D219). */
+  /** The groups whose last write was refused: each shows *Not saved* on its own switch. */
   readonly refused: readonly NotificationTypeGroup[];
   /** A switch was tapped: push for that group flips, applied as it is touched. */
   flip(group: NotificationTypeGroup): void;

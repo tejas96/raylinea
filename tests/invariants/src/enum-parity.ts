@@ -119,7 +119,7 @@ const MAPPED: Record<string, { options: readonly string[]; contract: string }> =
     contract: 'overageAddOnStatusSchema',
   },
   usage_meter: {
-    // The stored enum keeps a retired meter no message carries (`RETIRED_LEDGER_METERS`, D398).
+    // The stored enum keeps a retired meter no message carries (`RETIRED_LEDGER_METERS`).
     options: [...usageRecordWorkflow.input.shape.meter.options, ...RETIRED_LEDGER_METERS],
     contract: 'usageRecordWorkflow.input.meter + RETIRED_LEDGER_METERS',
   },

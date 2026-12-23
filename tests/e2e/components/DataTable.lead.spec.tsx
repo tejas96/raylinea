@@ -5,13 +5,13 @@ import { resolvedColour, resolvedLength } from '../support/token';
 import { MIN_TOUCH_TARGET } from '../support/touch-target';
 import { KindTable, PagedList } from './DataTable.story';
 
-/** `D268`: the kind tile and quiet line a primary cell carries, and `Pagination` on its own. */
+/** The kind tile and quiet line a primary cell carries, and `Pagination` on its own. */
 const en = await createTranslator('en');
 const label = en.t(SIGN_IN.mobileNumber);
 const value = en.t(SIGN_IN.changeNumber);
 const issue = en.t(SIGN_IN.wrongError);
 
-test.describe('a kind tile and a quiet line on the primary cell (D268)', () => {
+test.describe('a kind tile and a quiet line on the primary cell', () => {
   /** The grid row at 1536 and the stacked card at 375 — the cell carries both into each form. */
   const FORMS = [
     { stacked: false, width: 1536 },

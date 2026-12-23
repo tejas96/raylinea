@@ -26,8 +26,8 @@ import {
 } from './support';
 
 /**
- * The proposals a person finds (the lead's section the rule; the
- * catalog's open-draft count the rule): the list holds the proposals of the leads its reader may
+ * The proposals a person finds, the lead's section and the
+ * catalog's open-draft count: the list holds the proposals of the leads its reader may
  * see, each chip's count and what the waiting ones are worth; the lead says where each of its own
  * stands; and an item named by an open draft says so before it is archived.
  */

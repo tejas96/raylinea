@@ -10,7 +10,7 @@ import type { Benchmark, PriceBookPack, TierBookRow, WorstCaseCogs } from './pac
  * benchmarks are recorded with their provenance so a competitor repricing stales the book
  * instead of silently invalidating it.
  *
- * Which rail collects which cycle is NOT here. The rule points at the IN mandate ladder, and that
+ * Which rail collects which cycle is NOT here. That is the IN mandate ladder, and the
  * ladder is `pack.payment-rails`' — read it through `tierBand()`. Restating a route
  * here would give one collection two homes.
  */
@@ -24,7 +24,7 @@ const PRO_MONTHLY = minorUnits(999_900);
 
 /**
  * ₹99,999, and NOT the ₹99,990 that ten months of `PRO_MONTHLY` would give. The source's
- * own book carries the ₹9 difference and it is carried as-is: the pay-ten-get-twelve is the
+ * own book carries the ₹9 difference and it is carried as-is: pay-ten-get-twelve is the
  * SIZING principle, and the authored row is the price. Correcting it here would be this suite
  * inventing a price the owner did not set.
  */
@@ -227,6 +227,6 @@ export const IN_PRICE_BOOK: PriceBookPack = {
   benchmarks: [RESLINK, ARKA],
   /* Where Enterprise's conversation opens: the owner's address. */
   salesContact: 'tejas96patil@gmail.com',
-  /* Unread; kept for the api of the release before, which requires it (`D396`). */
+  /* Unread; delete once no running api requires it. */
   priceProtectionMonths: 24,
 };

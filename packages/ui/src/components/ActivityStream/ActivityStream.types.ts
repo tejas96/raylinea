@@ -113,7 +113,7 @@ export interface ActivityStreamProps {
   onLoadMore?: () => void;
   loadingMore?: boolean;
   /**
-   * The `timeline-filtered`. It changes the empty sentence: a filtered stream with no
+   * The stream is filtered. It changes the empty sentence: a filtered stream with no
    * matches says *the filters* are narrow, not that the record has no activity, and its action clears
    * the filters rather than offering to add anything.
    */

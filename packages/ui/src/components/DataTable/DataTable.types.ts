@@ -133,7 +133,7 @@ interface DataTableBaseProps<Row> {
   onCellCommit?: (row: Row, columnKey: string, value: string | number) => void;
   /** Trailing node on a flagged row's line — "Skip this row", "Use platform product". */
   rowIssueAction?: (row: Row) => ReactNode;
-  /** The line above the rows — the "N rows · M match · K new · E need attention". */
+  /** The line above the rows — "N rows · M match · K new · E need attention". */
   summary?: ReactNode;
   /**
    * **Required:** what this draws always comes from a read. `failed` draws the error with its
@@ -175,7 +175,8 @@ interface DataTableBaseProps<Row> {
   /**
    * One provenance statement for the whole table — "all figures: derived · PVGIS". **Columns that
    * agree with it stop repeating it**; a column that differs always states its own. This is the
-   * only legitimate compression of the rule, because the fact is still on screen, stated once.
+   * only way a figure may go without its own label, because
+   * the fact is still on screen, stated once.
    */
   provenance?: DataTableProvenanceSpec;
   /**
@@ -242,7 +243,7 @@ export interface PageRange {
 }
 
 /**
- * **The pager, on its own** (`D268`): the readout and the two steps `DataTable` draws under its
+ * **The pager, on its own**: the readout and the two steps `DataTable` draws under its
  * records, for a list of records that is not a `DataTable`. Each step
  * is a 44px target and is disabled at its end.
  */

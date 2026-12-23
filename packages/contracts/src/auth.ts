@@ -116,8 +116,8 @@ export const refreshSchema = z.object({
 });
 
 /**
- * The refresh's own refusal when the session acted for a company whose membership was DEACTIVATED
- * (onboarding edge `S1.wrong.4`). Every other refusal — signed out, signed out everywhere, expired,
+ * The refresh's own refusal when the session acted for a company whose membership was DEACTIVATED.
+ * Every other refusal — signed out, signed out everywhere, expired,
  * unknown — stays `UNAUTHENTICATED`, so a device says "your access was removed" only when it was.
  * A route code, not a base code: the api throws it through `ContractException`. The set stays
  * extensible, so a phone built before it reads it as any other 401 from the refresh — a loss.

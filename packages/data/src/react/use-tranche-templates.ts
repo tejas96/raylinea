@@ -115,7 +115,7 @@ const ASKED_ONCE = { staleTime: Number.POSITIVE_INFINITY, networkMode: 'always' 
 const CONFLICT = 409;
 
 /**
- * The reads, its editor and its five acts. A write's answer replaces the template in
+ * The payment terms page's reads, its editor and its five acts. A write's answer replaces the template in
  * the list at once, and the list is read again for what the answer does not carry — the saved line,
  * and the default that stepped down. `standard` is the default split in the reader's words
  * (`documentDefaults`), which names a new template's first tranche.

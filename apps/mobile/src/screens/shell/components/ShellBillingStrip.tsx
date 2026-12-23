@@ -13,7 +13,7 @@ function drawsOwnStrip(route: { name: string; params?: object }): boolean {
 }
 
 /**
- * The strip, pinned between the top bar and the scrolling content: what
+ * The billing strip, pinned between the top bar and the scrolling content: what
  * `useBillingStrip` reads and `shellBillingOf` builds, the web's too. Nothing at all — no slot —
  * with no condition.
  */

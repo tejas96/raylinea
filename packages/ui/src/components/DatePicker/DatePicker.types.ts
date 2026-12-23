@@ -95,7 +95,7 @@ export interface CalendarProps {
   max?: ISODate;
   /**
    * Keyed by ISO date: attendance, leave, holidays, scheduled surveys. **Display only** — a marker
-   * cannot be added to or removed from, and its `label` is a tooltip, which the rule sets out for
+   * cannot be added to or removed from, and its `label` is a tooltip, which is not allowed for
    * provenance. A set the tenant edits is `mode="set"`.
    */
   markers?: Record<string, DayMarker>;

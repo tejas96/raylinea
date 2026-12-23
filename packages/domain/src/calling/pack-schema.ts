@@ -22,7 +22,7 @@ const window = minted(
   ({ opens, closes }) => callingWindow(clockTimeHhmm(opens), clockTimeHhmm(closes)),
 );
 
-/** One notice's SMS text; `whileProtected` stays an unread `null` until `D396` drops it. */
+/** One notice's SMS text; `whileProtected` stays an unread `null`; delete the key once no running api requires it. */
 const billingNoticeText = z.object({
   text: packLabel,
   whileProtected: packLabel.nullable().optional(),

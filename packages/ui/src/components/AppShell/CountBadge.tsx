@@ -11,7 +11,7 @@ interface WebCountBadgeProps extends CountBadgeProps {
 
 /**
  * The unread count. A NUMERAL, not a red dot: a dot is the mark with the word removed — it can't
- * match the list it stands for, and it fails the rule on the surface every other screen copies.
+ * match the list it stands for, and it rests on colour alone, on the surface every other screen copies.
  * Renders nothing at zero; over `max` it reads "99+".
  *
  * TWO OBLIGATIONS THE FIRST VERSION BROKE. A numeral is WORDS, so it takes a `-text` colour on a

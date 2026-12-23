@@ -42,7 +42,7 @@ interface NoticeText {
   body: TranslatedText;
 }
 
-/** A part fell due (notifications `payment_due`): who it is, which part, and what to collect. */
+/** A part fell due (the `payment_due` notification): who it is, which part, and what to collect. */
 export function paymentDueNotice(
   t: Translator['t'],
   due: { readonly name: string; readonly part: string; readonly amount: string },

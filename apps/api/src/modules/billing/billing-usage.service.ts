@@ -138,7 +138,7 @@ export class BillingUsageService {
       0;
     const usedMinutes = billedQuantityOf('voice_minutes', seconds);
     const voiceLimit = limits.get('voice_minutes') ?? null;
-    // Only a live paid company is collected from, so only it shows what it owes (D395).
+    // Only a live paid company is collected from, so only it shows what it owes.
     const extra = facts.state === 'active' ? extraChargesOf(pack, voiceLimit, seconds) : null;
     const step = onTrial
       ? await this.trialVoiceStep(tenantId, window, { usedMinutes, voiceLimit }, cycle, now)

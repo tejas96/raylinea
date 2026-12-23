@@ -1,5 +1,5 @@
 /**
- * projects' closed, market-neutral sets. Readonly tuples, so contracts derives each `z.enum` and the
+ * The projects module's closed, market-neutral sets. Readonly tuples, so contracts derives each `z.enum` and the
  * migration mirrors each pgEnum from this one list (invariant `enum-parity`). What a user reads for
  * a party or a reason is the market pack's (`format/vocabulary.ts`).
  */

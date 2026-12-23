@@ -84,8 +84,7 @@ export function usageScale(
 }
 
 /**
- * One sentence, stated plainly, carrying the whole billing situation in words. The rule — the meter
- * REPORTS, it never alarms: overage is info because it is expected, billable behaviour rather than
+ * One sentence, stated plainly, carrying the whole billing situation in words. The meter REPORTS, it never alarms: overage is info because it is expected, billable behaviour rather than
  * a fault, and a paused meter puts the severity in the words rather than in a shout.
  */
 export function usageStatusLine(

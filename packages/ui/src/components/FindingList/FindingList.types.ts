@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import type { ThemeColor } from '../../primitives/Color/colors';
 import type { PendingActionSpec } from '../PendingAction/PendingAction.types';
 
-/** Three statuses, the vocabulary: ready · needs attention · blocking. */
+/** The three statuses: ready · needs attention · blocking. */
 export type FindingStatus = 'ready' | 'attention' | 'blocking';
 
 export interface Finding {
@@ -22,7 +22,7 @@ export interface Finding {
   /** The jump. Lands on the exact step with the failing fields in `error`. */
   onJump?: () => void;
   jumpLabel?: TranslatedText;
-  /** The second, inline one-tap fix — the "Auto-string now". Omit where there is none. */
+  /** The second, inline one-tap fix — "Auto-string now". Omit where there is none. */
   fix?: { label: ReactNode; onFix?: () => void };
   /** A tick that is a server write — the inline fix in flight, rendered by `PendingAction`. */
   pending?: PendingActionSpec | ReactNode;
@@ -80,8 +80,8 @@ export interface FindingListWords {
 
 /**
  * **The gate that lists every failure, counted, each with the act that fixes it.**
- * The `generate-failure-list`, the tap-to-locate issue cards,
- * the status + plain meaning + jump, the ordered items with a worst-of verdict.
+ * It draws Generate's failure list, the tap-to-locate issue cards, the status + plain meaning +
+ * jump rows, and the ordered items with a worst-of verdict.
  *
  * **Not `BannerStack`, and the reason is structural.** That component exists to *rank and suppress*
  * — `mode="single"` is "the broadest true fact speaks", `max` caps the rest — so it cannot be the
