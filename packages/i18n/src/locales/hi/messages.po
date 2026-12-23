@@ -1737,6 +1737,11 @@ msgid "{count, plural, one {Fix # thing first} other {Fix # things first}}"
 msgstr "{count, plural, one {पहले # चीज़ ठीक करें} other {पहले # चीज़ें ठीक करें}}"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-import-rows.ts:95
+msgid "{count, plural, one {Fix this spec} other {Fix these specs}} in your file, or leave this row out."
+msgstr "अपनी फ़ाइल में {count, plural, one {यह स्पेसिफ़िकेशन} other {ये स्पेसिफ़िकेशन}} ठीक करें, या इस पंक्ति को छोड़ दें।"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-place.ts:38
 msgid "{count, plural, one {Full sun: # hour a day} other {Full sun: # hours a day}}"
 msgstr "{count, plural, one {पूरी धूप: दिन में # घंटा} other {पूरी धूप: दिन में # घंटे}}"
@@ -2750,6 +2755,21 @@ msgstr "{field} कम से कम {other} होना चाहिए।"
 #: src/copy/catalog-add-item-fields.ts:16
 msgid "{field} must be more than {other}."
 msgstr "{field}, {other} से ज़्यादा होना चाहिए।"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-import-rows.ts:112
+msgid "{field}: {file} in your file, {catalog} in the catalog"
+msgstr "{field}: आपकी फ़ाइल में {file}, कैटलॉग में {catalog}"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-import-rows.ts:137
+msgid "{field}: your file said {file}; the product we carry is {catalog}. Nothing was changed for this item."
+msgstr "{field}: आपकी फ़ाइल में {file} था; हमारे प्रोडक्ट में {catalog} है। इस आइटम के लिए कुछ नहीं बदला गया।"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-import-rows.ts:71
+msgid "{field}: your file says {file}; the product we carry is {catalog} — which is right?"
+msgstr "{field}: आपकी फ़ाइल में {file} है; हमारे प्रोडक्ट में {catalog} है — कौन-सा सही है?"
 
 #. js-lingui-explicit-id
 #: src/copy/number-field.ts:25
@@ -5659,6 +5679,11 @@ msgid "{source}. Two sources agree on {agree} of 100 hours."
 msgstr "{source}। दो स्रोत 100 में से {agree} घंटों पर सहमत हैं।"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-import-rows.ts:103
+msgid "{spec} “{text}”"
+msgstr "{spec} “{text}”"
+
+#. js-lingui-explicit-id
 #: src/copy/project-next.ts:59
 #: src/copy/project-next.ts:60
 msgid "{stage}"
@@ -5973,7 +5998,7 @@ msgid "{value} / yr"
 msgstr "{value} / साल"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:123
+#: src/copy/catalog-import-rows.ts:163
 msgid "{value} chosen — ready to import."
 msgstr "{value} चुना गया — इम्पोर्ट के लिए तैयार।"
 
@@ -7547,11 +7572,6 @@ msgid "AC cable on the roof: with XLPE cover, made for 90 °C"
 msgstr "छत पर AC केबल: XLPE कवर वाली, 90 °C के लिए बनी"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:30
-msgid "AC output (kW)"
-msgstr "AC आउटपुट (kW)"
-
-#. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:24
 msgid "AC power"
 msgstr "AC पावर"
@@ -8815,7 +8835,7 @@ msgid "Answered"
 msgstr "उत्तर दिया गया"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:121
+#: src/copy/catalog-import-rows.ts:161
 msgid "Answered — ready to import."
 msgstr "जवाब दिया — इम्पोर्ट के लिए तैयार।"
 
@@ -9670,11 +9690,6 @@ msgid "Battery cable {size}, {percent} lost"
 msgstr "बैटरी केबल {size}, {percent} नुक़सान"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:41
-msgid "Battery chemistry"
-msgstr "बैटरी केमिस्ट्री"
-
-#. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:58
 msgid "Battery high voltage"
 msgstr "बैटरी ऊपरी वोल्टेज"
@@ -9846,11 +9861,6 @@ msgstr "बाइफ़ेशियल"
 #: src/copy/catalog-spec-words.ts:21
 msgid "Bifaciality"
 msgstr "बाइफेशियलिटी"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:27
-msgid "Bifaciality (%)"
-msgstr "बाइफ़ेशियलिटी (%)"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-system.ts:26
@@ -10226,7 +10236,7 @@ msgstr "राफ्टर पर ब्रैकेट"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-add-item.ts:32
-#: src/copy/catalog-import-fields.ts:14
+#: src/copy/catalog-import-fields.ts:15
 #: src/copy/proposal-builder-sheets.ts:189
 msgid "Brand"
 msgstr "ब्रांड"
@@ -10780,6 +10790,11 @@ msgid "Cannot be reached: {thing}"
 msgstr "यहाँ तक पहुँच नहीं: {thing}"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-import-rows.ts:102
+msgid "Cannot be used: {specs}"
+msgstr "इस्तेमाल नहीं हो सकता: {specs}"
+
+#. js-lingui-explicit-id
 #: src/copy/usage-meter.ts:30
 msgid "Cap reached. {days, plural, one {# day} other {# days}} of grace left before new creations pause."
 msgstr "सीमा पूरी हुई। नया बनाना रुकने से पहले छूट के {days, plural, one {# दिन} other {# दिन}} बाकी।"
@@ -10873,7 +10888,6 @@ msgid "Cell chemistry"
 msgstr "सेल केमिस्ट्री"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:18
 #: src/copy/catalog-spec-words.ts:10
 msgid "Cell technology"
 msgstr "सेल तकनीक"
@@ -12230,11 +12244,6 @@ msgid "Continuous power"
 msgstr "लगातार पावर"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:42
-msgid "Continuous power (kW)"
-msgstr "लगातार पावर (kW)"
-
-#. js-lingui-explicit-id
 #: src/copy/studio-wiring-marks.ts:23
 msgid "Controller"
 msgstr "कंट्रोलर"
@@ -12924,11 +12933,6 @@ msgid "Current"
 msgstr "मौजूदा"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:24
-msgid "Current at max power (A)"
-msgstr "अधिकतम पावर पर करंट (A)"
-
-#. js-lingui-explicit-id
 #: src/copy/option-card-group.ts:6
 msgid "Current plan"
 msgstr "मौजूदा प्लान"
@@ -13089,7 +13093,6 @@ msgid "Cycle"
 msgstr "चक्र"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:43
 #: src/copy/catalog-spec-words.ts:37
 msgid "Cycle life"
 msgstr "साइकिल लाइफ़"
@@ -13429,11 +13432,6 @@ msgstr "डेमो"
 #: src/copy/studio-objects.ts:76
 msgid "Depth"
 msgstr "गहराई"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:44
-msgid "Depth (mm)"
-msgstr "गहराई (mm)"
 
 #. js-lingui-explicit-id
 #: src/copy/provenance.ts:14
@@ -14473,11 +14471,6 @@ msgstr "लागू कीमत"
 #: src/copy/catalog-spec-words.ts:27
 msgid "Efficiency"
 msgstr "दक्षता"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:38
-msgid "Efficiency (%)"
-msgstr "दक्षता (%)"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-objects.ts:136
@@ -16752,11 +16745,6 @@ msgid "Height"
 msgstr "ऊँचाई"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:45
-msgid "Height (mm)"
-msgstr "ऊँचाई (mm)"
-
-#. js-lingui-explicit-id
 #: src/copy/studio-measure.ts:23
 msgid "Height {height}"
 msgstr "ऊँचाई {height}"
@@ -17022,11 +17010,6 @@ msgstr "ये {count} छिपाएँ"
 #: src/copy/catalog-add-item.ts:50
 msgid "High"
 msgstr "ऊपरी"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:37
-msgid "Highest DC voltage (V)"
-msgstr "अधिकतम DC वोल्टेज (V)"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:70
@@ -19033,14 +19016,14 @@ msgstr "किलो प्रति वर्ग मीटर"
 
 #. js-lingui-explicit-id
 #: src/copy/activity-stream.ts:29
-#: src/copy/catalog-import-fields.ts:13
+#: src/copy/catalog-import-fields.ts:14
 #: src/copy/catalog-import.ts:93
 #: src/copy/studio-steel-walks-one.ts:93
 msgid "Kind"
 msgstr "प्रकार"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:122
+#: src/copy/catalog-import-rows.ts:162
 msgid "Kind set to {value} — ready to import."
 msgstr "प्रकार {value} तय किया — इम्पोर्ट के लिए तैयार।"
 
@@ -19425,7 +19408,7 @@ msgid "Left out"
 msgstr "छोड़ा गया"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:125
+#: src/copy/catalog-import-rows.ts:165
 msgid "Left out — nothing changes for this item."
 msgstr "छोड़ दिया — इस आइटम के लिए कुछ नहीं बदलेगा।"
 
@@ -19513,11 +19496,6 @@ msgstr "वॉकवे के नीचे के पाये: साइज़
 #: src/copy/studio-steel-rows.ts:66
 msgid "Length"
 msgstr "लंबाई"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:19
-msgid "Length (mm)"
-msgstr "लंबाई (mm)"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-measure.ts:20
@@ -21266,6 +21244,11 @@ msgid "Missing something I need"
 msgstr "मुझे जो चाहिए वह नहीं है"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-import-rows.ts:101
+msgid "Missing: {specs}"
+msgstr "फ़ाइल में नहीं: {specs}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-rows.ts:32
 msgid "MNRE 3.7, a small gap for air"
 msgstr "MNRE 3.7, हवा के लिए छोटी जगह"
@@ -21292,7 +21275,7 @@ msgid "Model"
 msgstr "मॉडल"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:15
+#: src/copy/catalog-import-fields.ts:16
 msgid "Model / SKU"
 msgstr "मॉडल / SKU"
 
@@ -22001,34 +21984,14 @@ msgid "Moving to yearly"
 msgstr "सालाना पर जा रहे हैं"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:32
-msgid "MPPT count"
-msgstr "MPPT की संख्या"
-
-#. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:32
 msgid "MPPT high voltage"
 msgstr "MPPT ऊपरी वोल्टेज"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:35
-msgid "MPPT highest current (A)"
-msgstr "MPPT का अधिकतम करंट (A)"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:34
-msgid "MPPT highest voltage (V)"
-msgstr "MPPT का अधिकतम वोल्टेज (V)"
-
-#. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:31
 msgid "MPPT low voltage"
 msgstr "MPPT निचला वोल्टेज"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:33
-msgid "MPPT lowest voltage (V)"
-msgstr "MPPT का न्यूनतम वोल्टेज (V)"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:30
@@ -23985,11 +23948,6 @@ msgstr "पता नहीं कि लोग यहाँ कहाँ से
 #: src/copy/catalog-spec-words.ts:34
 msgid "Nominal voltage"
 msgstr "नॉमिनल वोल्टेज"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:40
-msgid "Nominal voltage (V)"
-msgstr "नॉमिनल वोल्टेज (V)"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-editor.ts:71
@@ -26074,11 +26032,6 @@ msgid "Open this proposal"
 msgstr "यह प्रस्ताव खोलें"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:21
-msgid "Open-circuit voltage (V)"
-msgstr "ओपन-सर्किट वोल्टेज (V)"
-
-#. js-lingui-explicit-id
 #: src/copy/proposal-after-standing.ts:13
 #: src/copy/proposal-after-track-rows.ts:46
 msgid "Opened"
@@ -27239,11 +27192,6 @@ msgid "PDF · {files, plural, one {# file} other {# files}} · made when you han
 msgstr "PDF · {files, plural, one {# फ़ाइल} other {# फ़ाइलें}} · सौंपते समय बनता है"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:17
-msgid "Peak power (Wp)"
-msgstr "पीक पावर (Wp)"
-
-#. js-lingui-explicit-id
 #: src/copy/search.ts:67
 #: src/copy/shell.ts:97
 msgid "People"
@@ -27355,7 +27303,6 @@ msgid "phases"
 msgstr "चरण"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:31
 #: src/copy/catalog-spec-words.ts:25
 #: src/copy/proposal-builder-sheets.ts:113
 msgid "Phases"
@@ -28035,11 +27982,6 @@ msgid "Power line tower"
 msgstr "बिजली लाइन टावर"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:26
-msgid "Power temperature coefficient (%/°C)"
-msgstr "पावर तापमान गुणांक (%/°C)"
-
-#. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:44
 msgid "Prefer"
 msgstr "पसंदीदा बनाएँ"
@@ -28168,7 +28110,7 @@ msgid "Price overrides"
 msgstr "कीमत ओवरराइड"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:16
+#: src/copy/catalog-import-fields.ts:17
 msgid "Price per unit"
 msgstr "प्रति यूनिट कीमत"
 
@@ -28178,7 +28120,7 @@ msgid "Price saved"
 msgstr "कीमत सेव हुई"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:120
+#: src/copy/catalog-import-rows.ts:160
 msgid "Price set to {value} — ready to import."
 msgstr "कीमत {value} तय की — इम्पोर्ट के लिए तैयार।"
 
@@ -28993,19 +28935,9 @@ msgid "Rate name"
 msgstr "दर का नाम"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:46
-msgid "Rated AC output (W)"
-msgstr "रेटेड AC आउटपुट (W)"
-
-#. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:38
 msgid "Rated AC power"
 msgstr "रेटेड AC पावर"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:47
-msgid "Rated input (W)"
-msgstr "रेटेड इनपुट (W)"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:39
@@ -30304,7 +30236,7 @@ msgid "Row {number}"
 msgstr "पंक्ति {number}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:35
+#: src/copy/catalog-import-rows.ts:50
 #: src/copy/catalog-import.ts:43
 #: src/copy/lead-import-rows.ts:25
 #: src/copy/lead-import.ts:50
@@ -30312,47 +30244,47 @@ msgid "Row {row}"
 msgstr "पंक्ति {row}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:29
+#: src/copy/catalog-import-rows.ts:44
 msgid "Row {row} · matched to {product}"
 msgstr "पंक्ति {row} · {product} से मिलाई गई"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:30
+#: src/copy/catalog-import-rows.ts:45
 msgid "Row {row} · matched to your {product}"
 msgstr "पंक्ति {row} · आपके {product} से मिलाई गई"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:33
+#: src/copy/catalog-import-rows.ts:48
 msgid "Row {row} · matches {product}"
 msgstr "पंक्ति {row} · {product} से मेल खाती है"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:31
+#: src/copy/catalog-import-rows.ts:46
 msgid "Row {row} · no match — it becomes your own SKU"
 msgstr "पंक्ति {row} · कोई मेल नहीं — यह आपका अपना SKU बनेगा"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:32
+#: src/copy/catalog-import-rows.ts:47
 msgid "Row {row} · no match — not created"
 msgstr "पंक्ति {row} · कोई मेल नहीं — नहीं बनाया गया"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:34
+#: src/copy/catalog-import-rows.ts:49
 msgid "Row {row} · several products match"
 msgstr "पंक्ति {row} · कई प्रोडक्ट मेल खाते हैं"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:103
+#: src/copy/catalog-import-rows.ts:143
 msgid "Row {row} had the same item at {price}. Nothing was changed for this item."
 msgstr "पंक्ति {row} में यही आइटम {price} पर था। इस आइटम के लिए कुछ नहीं बदला गया।"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:71
+#: src/copy/catalog-import-rows.ts:86
 msgid "Row {row} has the same item — which price is right?"
 msgstr "पंक्ति {row} में भी यही आइटम है — कौन-सी कीमत सही है?"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:60
+#: src/copy/catalog-import-rows.ts:75
 msgid "Row {row} has the same item at {price} — which price is right?"
 msgstr "पंक्ति {row} में यही आइटम {price} पर है — कौन-सी कीमत सही है?"
 
@@ -31531,12 +31463,12 @@ msgid "Setup steps"
 msgstr "सेटअप के कदम"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:59
+#: src/copy/catalog-import-rows.ts:74
 msgid "Several products we carry match this row — which one is it?"
 msgstr "हमारे कई प्रोडक्ट इस पंक्ति से मेल खाते हैं — यह कौन-सा है?"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:100
+#: src/copy/catalog-import-rows.ts:140
 msgid "Several products we carry matched this row. Nothing was created."
 msgstr "हमारे कई प्रोडक्ट इस पंक्ति से मेल खाए। कुछ नहीं बनाया गया।"
 
@@ -31776,11 +31708,6 @@ msgstr "छोटी रेल"
 #: src/copy/studio-steel-walks-one.ts:59
 msgid "Short rails on the crests"
 msgstr "क्रेस्ट पर छोटी रेल"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:23
-msgid "Short-circuit current (A)"
-msgstr "शॉर्ट-सर्किट करंट (A)"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-length.ts:23
@@ -32533,22 +32460,22 @@ msgid "Some sides are set on their own. Tap a side in 3D to change it."
 msgstr "कुछ तरफ़ अलग से सेट हैं। बदलने के लिए 3D में किसी तरफ़ पर टैप करें।"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:94
+#: src/copy/catalog-import-rows.ts:134
 msgid "Some specs of this new product did not read. Nothing was created."
 msgstr "इस नए प्रोडक्ट के कुछ स्पेसिफ़िकेशन पढ़े नहीं जा सके। कुछ नहीं बनाया गया।"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:53
+#: src/copy/catalog-import-rows.ts:68
 msgid "Some specs of this new product do not read — fix them in your file, or leave it out."
 msgstr "इस नए प्रोडक्ट के कुछ स्पेसिफ़िकेशन पढ़े नहीं जा रहे — उन्हें अपनी फ़ाइल में ठीक करें, या इसे छोड़ दें।"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:91
+#: src/copy/catalog-import-rows.ts:131
 msgid "Some specs of this new product were missing. Nothing was created."
 msgstr "इस नए प्रोडक्ट के कुछ स्पेसिफ़िकेशन नहीं थे। कुछ नहीं बनाया गया।"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:50
+#: src/copy/catalog-import-rows.ts:65
 msgid "Some specs this new product needs are missing — fix them in your file, or leave it out."
 msgstr "इस नए प्रोडक्ट के लिए ज़रूरी कुछ स्पेसिफ़िकेशन नहीं हैं — उन्हें अपनी फ़ाइल में ठीक करें, या इसे छोड़ दें।"
 
@@ -33377,7 +33304,6 @@ msgid "Strings on one input stay equal"
 msgstr "एक इनपुट की स्ट्रिंग बराबर रहती हैं"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:36
 #: src/copy/catalog-spec-words.ts:29
 msgid "Strings per MPPT"
 msgstr "प्रति MPPT स्ट्रिंग"
@@ -36223,7 +36149,7 @@ msgid "The price book didn't load."
 msgstr "प्राइस बुक लोड नहीं हुई।"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:81
+#: src/copy/catalog-import-rows.ts:121
 msgid "The price cell was empty. Nothing was changed for this item."
 msgstr "कीमत वाला सेल खाली था। इस आइटम के लिए कुछ नहीं बदला गया।"
 
@@ -36233,12 +36159,12 @@ msgid "The price is {amount}"
 msgstr "कीमत {amount} है"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:44
+#: src/copy/catalog-import-rows.ts:59
 msgid "The price is empty — what does it cost you?"
 msgstr "कीमत खाली है — यह आपको कितने में पड़ता है?"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:67
+#: src/copy/catalog-import-rows.ts:82
 msgid "The price is empty — what does one {unit} cost you?"
 msgstr "कीमत खाली है — एक {unit} आपको कितने में पड़ता है?"
 
@@ -36258,37 +36184,37 @@ msgid "The price must be above zero"
 msgstr "कीमत शून्य से ज़्यादा होनी चाहिए"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:82
+#: src/copy/catalog-import-rows.ts:122
 msgid "The price read “{text}” — not a number. Nothing was changed for this item."
 msgstr "कीमत में “{text}” लिखा था — यह संख्या नहीं है। इस आइटम के लिए कुछ नहीं बदला गया।"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:85
+#: src/copy/catalog-import-rows.ts:125
 msgid "The price read {text} — below zero. Nothing was changed for this item."
 msgstr "कीमत {text} थी — शून्य से कम। इस आइटम के लिए कुछ नहीं बदला गया।"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:88
+#: src/copy/catalog-import-rows.ts:128
 msgid "The price read {text} — finer than your currency allows. Nothing was changed for this item."
 msgstr "कीमत {text} थी — आपकी मुद्रा में इतना छोटा हिस्सा नहीं होता। इस आइटम के लिए कुछ नहीं बदला गया।"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:45
+#: src/copy/catalog-import-rows.ts:60
 msgid "The price reads “{text}” — what does it cost you?"
 msgstr "कीमत में “{text}” लिखा है — यह आपको कितने में पड़ता है?"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:68
+#: src/copy/catalog-import-rows.ts:83
 msgid "The price reads “{text}” — what does one {unit} cost you?"
 msgstr "कीमत में “{text}” लिखा है — एक {unit} आपको कितने में पड़ता है?"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:46
+#: src/copy/catalog-import-rows.ts:61
 msgid "The price reads {text} — below zero. What does it cost you?"
 msgstr "कीमत {text} है — शून्य से कम। यह आपको कितने में पड़ता है?"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:47
+#: src/copy/catalog-import-rows.ts:62
 msgid "The price reads {text} — finer than your currency allows. What does it cost you?"
 msgstr "कीमत {text} है — आपकी मुद्रा में इतना छोटा हिस्सा नहीं होता। यह आपको कितने में पड़ता है?"
 
@@ -36428,7 +36354,7 @@ msgid "The row in front shades it in winter."
 msgstr "सर्दियों में आगे की कतार इस पर छाया डालती है।"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:77
+#: src/copy/catalog-import-rows.ts:117
 msgid "The row named no brand or model. Nothing was created."
 msgstr "पंक्ति में कोई ब्रांड या मॉडल नहीं था। कुछ नहीं बनाया गया।"
 
@@ -37825,6 +37751,11 @@ msgid "This needs {needs} frames. A design keeps {most} at most: put a roof you 
 msgstr "इसके लिए {needs} फ़्रेम चाहिए। एक डिज़ाइन में ज़्यादा से ज़्यादा {most} फ़्रेम रहते हैं: जो छत आपने बदली है, उसे वापस “जैसा अभी है” पर रखें।"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-import-rows.ts:98
+msgid "This new product needed {count, plural, one {this spec} other {these specs}}. Nothing was created."
+msgstr "इस नए प्रोडक्ट के लिए {count, plural, one {यह स्पेसिफ़िकेशन ज़रूरी था} other {ये स्पेसिफ़िकेशन ज़रूरी थे}}। कुछ नहीं बनाया गया।"
+
+#. js-lingui-explicit-id
 #: src/copy/invite.ts:65
 msgid "This number already has an invite waiting"
 msgstr "इस नंबर का आमंत्रण पहले से बाकी है"
@@ -37956,7 +37887,7 @@ msgid "This plan is sold through our team. Talk to sales."
 msgstr "यह प्लान हमारी टीम के ज़रिए बिकता है। सेल्स से बात करें।"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:109
+#: src/copy/catalog-import-rows.ts:149
 msgid "This product changed in your catalog after the preview, so the row was not written."
 msgstr "प्रीव्यू के बाद आपके कैटलॉग में यह प्रोडक्ट बदल गया, इसलिए यह पंक्ति सहेजी नहीं गई।"
 
@@ -38072,7 +38003,7 @@ msgid "This row is locked."
 msgstr "यह कतार लॉक है।"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:40
+#: src/copy/catalog-import-rows.ts:55
 msgid "This row names no brand or model — fix it in your file, or leave it out."
 msgstr "इस पंक्ति में कोई ब्रांड या मॉडल नहीं है — इसे अपनी फ़ाइल में ठीक करें, या छोड़ दें।"
 
@@ -38082,7 +38013,7 @@ msgid "This row shades the solar water heater in winter."
 msgstr "सर्दियों में यह कतार सोलर वॉटर हीटर पर छाया डालती है।"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:124
+#: src/copy/catalog-import-rows.ts:164
 msgid "This row’s price is used — ready to import."
 msgstr "इस पंक्ति की कीमत ली गई — इम्पोर्ट के लिए तैयार।"
 
@@ -39561,11 +39492,6 @@ msgid "Usable energy"
 msgstr "उपयोगी ऊर्जा"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:39
-msgid "Usable energy (kWh)"
-msgstr "उपयोगी ऊर्जा (kWh)"
-
-#. js-lingui-explicit-id
 #: src/copy/settings.ts:52
 msgid "Usage"
 msgstr "उपयोग"
@@ -40179,16 +40105,6 @@ msgid "Voice minutes a month"
 msgstr "हर महीने वॉइस मिनट"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:22
-msgid "Voltage at max power (V)"
-msgstr "अधिकतम पावर पर वोल्टेज (V)"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:25
-msgid "Voltage temperature coefficient (%/°C)"
-msgstr "वोल्टेज तापमान गुणांक (%/°C)"
-
-#. js-lingui-explicit-id
 #: src/copy/studio-panels-row.ts:97
 #: src/copy/studio-sun.ts:46
 #: src/copy/studio-weather.ts:69
@@ -40409,11 +40325,6 @@ msgid "Warranty"
 msgstr "वारंटी"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:28
-msgid "Warranty (years)"
-msgstr "वारंटी (वर्ष)"
-
-#. js-lingui-explicit-id
 #: src/copy/field-override.ts:12
 msgid "was"
 msgstr "पहले"
@@ -40514,7 +40425,7 @@ msgid "We cannot check it. Look at the power bill"
 msgstr "हम इसकी जाँच नहीं कर सकते। बिजली का बिल देखें"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:43
+#: src/copy/catalog-import-rows.ts:58
 msgid "We cannot tell what kind of item this is — what is it?"
 msgstr "हम नहीं बता सकते कि यह किस प्रकार का आइटम है — यह क्या है?"
 
@@ -40570,7 +40481,7 @@ msgid "We could not sign you in"
 msgstr "हम आपको साइन इन नहीं कर सके"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:78
+#: src/copy/catalog-import-rows.ts:118
 msgid "We could not tell what kind of item this was. Nothing was created."
 msgstr "हम नहीं बता सके कि यह किस प्रकार का आइटम था। कुछ नहीं बनाया गया।"
 
@@ -40780,11 +40691,6 @@ msgstr "हर हफ़्ते"
 #: src/copy/studio-steel-parts.ts:124
 msgid "Weight"
 msgstr "वज़न"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:29
-msgid "Weight (kg)"
-msgstr "वज़न (kg)"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-legs.ts:53
@@ -41701,11 +41607,6 @@ msgid "Width"
 msgstr "चौड़ाई"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:20
-msgid "Width (mm)"
-msgstr "चौड़ाई (mm)"
-
-#. js-lingui-explicit-id
 #: src/copy/studio-steel-legs.ts:49
 msgid "Width, mm"
 msgstr "चौड़ाई, mm"
@@ -42324,7 +42225,7 @@ msgid "You keep this place free."
 msgstr "आपने यह जगह खाली रखी है।"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:115
+#: src/copy/catalog-import-rows.ts:155
 msgid "You left this row out. Nothing was changed for this item."
 msgstr "आपने यह पंक्ति छोड़ दी। इस आइटम के लिए कुछ नहीं बदला गया।"
 
@@ -42526,7 +42427,7 @@ msgid "Your campaigns are one switch away."
 msgstr "आपके कैंपेन बस एक स्विच दूर हैं।"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:112
+#: src/copy/catalog-import-rows.ts:152
 msgid "Your catalog could not be reached, so the row was not written."
 msgstr "आपके कैटलॉग तक नहीं पहुँच सके, इसलिए पंक्ति सहेजी नहीं गई।"
 
@@ -42791,14 +42692,14 @@ msgid "Your engineer says this roof carries no weights"
 msgstr "आपके इंजीनियर कहते हैं यह छत वज़न नहीं उठाती"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:97
-msgid "Your file said {file}; the product we carry is {catalog}. Nothing was changed for this item."
-msgstr "आपकी फ़ाइल में {file} था; हमारे प्रोडक्ट में {catalog} है। इस आइटम के लिए कुछ नहीं बदला गया।"
+#: src/copy/catalog-import-rows.ts:109
+msgid "Your file and the product we carry did not agree. Nothing was changed for this item."
+msgstr "आपकी फ़ाइल और हमारे प्रोडक्ट में फ़र्क था। इस आइटम के लिए कुछ नहीं बदला गया।"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:56
-msgid "Your file says {file}; the product we carry is {catalog} — which is right?"
-msgstr "आपकी फ़ाइल में {file} है; हमारे प्रोडक्ट में {catalog} है — कौन-सा सही है?"
+#: src/copy/catalog-import-rows.ts:108
+msgid "Your file and the product we carry do not agree — which is right?"
+msgstr "आपकी फ़ाइल और हमारे प्रोडक्ट में फ़र्क है — कौन-सा सही है?"
 
 #. js-lingui-explicit-id
 #: src/copy/price-book.ts:55

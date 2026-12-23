@@ -1,64 +1,60 @@
-import type { CatalogSpec, SpecPath } from './spec-shapes';
+import type { SpecPath } from './spec-shapes';
+import type { ComponentKind } from './vocabulary';
 
 /**
  * A gate between two fields, filed on the one that must be the larger: it `exceeds` the other, or
  * is `atLeast` it, where an equal value passes.
  */
-interface FieldOrder {
-  readonly field: SpecPath;
+interface FieldOrder<Path extends SpecPath = SpecPath> {
+  readonly field: Path;
   readonly rule: 'exceeds' | 'atLeast';
-  readonly than: SpecPath;
-  readonly holds: boolean;
+  readonly than: Path;
 }
 
-/** A gate over two facts that may both be left out: it holds until both are told. */
-const order = (
-  [field, larger]: readonly [SpecPath, number | undefined],
-  rule: FieldOrder['rule'],
-  [than, smaller]: readonly [SpecPath, number | undefined],
-): FieldOrder => ({
-  field,
-  rule,
-  than,
-  holds:
-    larger === undefined ||
-    smaller === undefined ||
-    (rule === 'exceeds' ? larger > smaller : larger >= smaller),
-});
+const ORDERS: { readonly [Kind in ComponentKind]: readonly FieldOrder<SpecPath<Kind>>[] } = {
+  panel: [
+    { field: 'lengthMm', rule: 'exceeds', than: 'widthMm' },
+    { field: 'vocV', rule: 'exceeds', than: 'vmpV' },
+    { field: 'iscA', rule: 'exceeds', than: 'impA' },
+  ],
+  inverter: [
+    { field: 'mppt.maxV', rule: 'exceeds', than: 'mppt.minV' },
+    { field: 'maxDcV', rule: 'atLeast', than: 'mppt.maxV' },
+    { field: 'fullPowerMaxV', rule: 'exceeds', than: 'fullPowerMinV' },
+    // With none of them big, they are the `mppt` themselves.
+    { field: 'mppt.count', rule: 'exceeds', than: 'smallInputs.count' },
+    { field: 'battery.maxV', rule: 'exceeds', than: 'battery.minV' },
+  ],
+  battery: [{ field: 'maxV', rule: 'exceeds', than: 'minV' }],
+  micro_inverter: [
+    { field: 'maxV', rule: 'exceeds', than: 'minV' },
+    { field: 'maxPanelW', rule: 'atLeast', than: 'minPanelW' },
+  ],
+  optimiser: [
+    { field: 'maxV', rule: 'exceeds', than: 'minV' },
+    { field: 'maxInString', rule: 'atLeast', than: 'minInString' },
+  ],
+};
 
-export function fieldOrders(spec: CatalogSpec): readonly FieldOrder[] {
-  switch (spec.kind) {
-    case 'panel':
-      return [
-        order(['lengthMm', spec.lengthMm], 'exceeds', ['widthMm', spec.widthMm]),
-        order(['vocV', spec.vocV], 'exceeds', ['vmpV', spec.vmpV]),
-        order(['iscA', spec.iscA], 'exceeds', ['impA', spec.impA]),
-      ];
-    case 'inverter': {
-      const { mppt, smallInputs, battery } = spec;
-      return [
-        order(['mppt.maxV', mppt.maxV], 'exceeds', ['mppt.minV', mppt.minV]),
-        order(['maxDcV', spec.maxDcV], 'atLeast', ['mppt.maxV', mppt.maxV]),
-        order(['fullPowerMaxV', spec.fullPowerMaxV], 'exceeds', [
-          'fullPowerMinV',
-          spec.fullPowerMinV,
-        ]),
-        // With none of them big, they are the `mppt` themselves.
-        order(['mppt.count', mppt.count], 'exceeds', ['smallInputs.count', smallInputs?.count]),
-        order(['battery.maxV', battery?.maxV], 'exceeds', ['battery.minV', battery?.minV]),
-      ];
-    }
-    case 'battery':
-      return [order(['maxV', spec.maxV], 'exceeds', ['minV', spec.minV])];
-    case 'micro_inverter':
-      return [
-        order(['maxV', spec.maxV], 'exceeds', ['minV', spec.minV]),
-        order(['maxPanelW', spec.maxPanelW], 'atLeast', ['minPanelW', spec.minPanelW]),
-      ];
-    case 'optimiser':
-      return [
-        order(['maxV', spec.maxV], 'exceeds', ['minV', spec.minV]),
-        order(['maxInString', spec.maxInString], 'atLeast', ['minInString', spec.minInString]),
-      ];
-  }
+/** What a spec says at a dotted path; `undefined` where it says nothing. */
+export function specValueAt(spec: unknown, path: string): unknown {
+  return path.split('.').reduce<unknown>((value, key) => {
+    if (value === null || typeof value !== 'object') return undefined;
+    return Object.entries(value).find(([name]) => name === key)?.[1];
+  }, spec);
+}
+
+const isQuantity = (value: unknown): value is number => typeof value === 'number' && value > 0;
+
+/**
+ * The orders a spec breaks, also one not read whole: an order holds until both its facts are told.
+ * A value that is no quantity fails its own gate, and says nothing of the other field.
+ */
+export function brokenOrders(spec: { readonly kind: ComponentKind }): readonly FieldOrder[] {
+  return ORDERS[spec.kind].filter(({ field, rule, than }) => {
+    const larger = specValueAt(spec, field);
+    const smaller = specValueAt(spec, than);
+    if (!isQuantity(larger) || !isQuantity(smaller)) return false;
+    return rule === 'exceeds' ? larger <= smaller : larger < smaller;
+  });
 }

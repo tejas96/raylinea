@@ -123,6 +123,7 @@ export { importProductNames, namesOneOf } from './import-text';
 export type {
   ImportContinueGate,
   ImportFixAct,
+  ImportSpecsToFix,
   ImportWizardEvent,
   ImportWizardFrame,
   ImportWizardStep,
@@ -141,6 +142,7 @@ export {
   importFixAct,
   importListStep,
   importReadyCount,
+  importSpecsToFix,
   importStepGate,
   importWizardFrame,
   importWizardGoesBack,
@@ -227,6 +229,7 @@ export {
 } from './settings-view';
 export type { SpecFieldGroup, SpecGroup } from './spec-groups';
 export { optionalGroupsOf, SPEC_GROUPS } from './spec-groups';
+export { specValueAt } from './spec-orders';
 export type {
   CatalogSpec,
   ChoiceSpecPath,

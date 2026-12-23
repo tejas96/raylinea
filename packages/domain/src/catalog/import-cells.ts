@@ -12,6 +12,7 @@ import type {
   YesNo,
 } from '../studio/device-sheets';
 import type { CatalogImportAttentionReason } from './import';
+import { brokenOrders } from './spec-orders';
 import type { CatalogSpec } from './spec-shapes';
 import { parseCatalogSpec, SPEC_FIELDS, type SpecField } from './specs';
 import type { ComponentKind, PanelTechnology } from './vocabulary';
@@ -207,13 +208,6 @@ export function readSpecValue(field: SpecField, cell: string): unknown {
   return readInUnit(field, cell.replace(/^\s*ip/i, '')) ?? cell;
 }
 
-export function specValueAt(spec: CatalogSpec, path: string): unknown {
-  return path.split('.').reduce<unknown>((value, key) => {
-    if (value === null || typeof value !== 'object') return undefined;
-    return Object.entries(value).find(([name]) => name === key)?.[1];
-  }, spec);
-}
-
 /** Whether a field path is the path asked about, or inside it, and its cell holds something. */
 function isFilledUnder(
   fieldPath: string,
@@ -236,7 +230,7 @@ export function readImportSpec(
   kind: ComponentKind,
   cells: Readonly<Partial<Record<string, string>>>,
 ): ImportSpec {
-  const raw: Record<string, unknown> = { kind };
+  const raw: { readonly kind: ComponentKind; [key: string]: unknown } = { kind };
   for (const field of SPEC_FIELDS[kind]) {
     const cell = cells[field.path];
     if (isBlank(cell)) continue;
@@ -256,9 +250,13 @@ export function readImportSpec(
   if (parsed.ok) return parsed;
   const blank = (path: string) =>
     !SPEC_FIELDS[kind].some((field) => isFilledUnder(field.path, path, cells));
+  // The envelope stops at a missing field and never reaches its orders, so they are asked here: the
+  // row then names all there is to fix. Of two values that clash either may be the wrong one.
+  const clashing = brokenOrders(raw).flatMap(({ field, than }) => [field, than]);
+  const failed = parsed.failedFields.filter((path) => !blank(path));
   return {
     ok: false,
     missing: parsed.failedFields.filter(blank),
-    invalid: parsed.failedFields.filter((path) => !blank(path)),
+    invalid: [...new Set([...failed, ...clashing])],
   };
 }

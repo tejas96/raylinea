@@ -81,6 +81,11 @@
   text-wrap: pretty;
 }
 
+/* What the file says of a bad value is the file's own text, of any length. */
+.hg-import-specs {
+  overflow-wrap: anywhere;
+}
+
 .hg-import-fix,
 .hg-import-fix-acts {
   display: flex;

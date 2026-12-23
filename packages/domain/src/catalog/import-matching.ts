@@ -6,11 +6,11 @@ import {
   readImportPrice,
   readImportSpec,
   readSpecValue,
-  specValueAt,
 } from './import-cells';
 import type { CatalogImportCells, CatalogImportField } from './import-columns';
 import { identityOf, productNameOf } from './import-text';
 import type { CatalogItemSource } from './settings-view';
+import { specValueAt } from './spec-orders';
 import type { CatalogSpec } from './spec-shapes';
 import { SPEC_FIELDS } from './specs';
 import { COMPONENT_KINDS } from './vocabulary';

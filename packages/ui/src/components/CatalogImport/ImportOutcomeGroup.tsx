@@ -10,6 +10,7 @@ import { StatusChip } from '../StatusChip';
 import { type ImportListRowView, listRowOf } from './CatalogImport.logic';
 import type { CatalogImportWords, ImportGroupId, ImportRowList } from './CatalogImport.types';
 import { groupSampleOf, type ImportSampleItem, rowsOf } from './CatalogImport.view';
+import { SpecLines } from './ImportFixCard';
 import './ImportOutcomeGroup.css';
 
 type Phase = 'preview' | 'report';
@@ -182,6 +183,7 @@ function OutcomeRow({
           {view.reason}
         </span>
       )}
+      <SpecLines specs={view.specs} />
     </>
   );
   const chip = <StatusChip label={view.chip.label} tone={view.chip.tone} density="functional" />;
