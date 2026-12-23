@@ -6,11 +6,13 @@ import type {
 } from '@raylinea/contracts';
 import type {
   CatalogImportAttentionReason,
+  CatalogImportCells,
   CatalogImportField,
   CatalogImportMapping,
   CatalogImportRowFailure,
   ComponentKind,
   ImportContinueGate,
+  ImportSpecsToFix,
   ImportWizardFrame,
   Read,
 } from '@raylinea/domain';
@@ -139,15 +141,15 @@ export interface ImportRowWordsFacts {
   /** The one item it named, by brand and model; `null` where it named none or several. */
   // biome-ignore lint/plugin/copy-prop-type: a fact of the file's row
   readonly named: string | null;
-  /** The field that disagrees, and both values, on a spec conflict. */
-  readonly conflict: {
-    // biome-ignore lint/plugin/copy-prop-type: the field's name, or its key where the catalog names none
+  /** Each field that disagrees, and both values, on a spec conflict. */
+  readonly conflicts: readonly {
+    // biome-ignore lint/plugin/copy-prop-type: the field's path, which the words name
     readonly field: string;
     // biome-ignore lint/plugin/copy-prop-type: a fact of the file's row
     readonly file: string;
     // biome-ignore lint/plugin/copy-prop-type: a fact of the catalog's item
     readonly catalog: string;
-  } | null;
+  }[];
   /** The price cell as the file wrote it. */
   // biome-ignore lint/plugin/copy-prop-type: a fact of the file's row
   readonly priceText: string;
@@ -157,6 +159,10 @@ export interface ImportRowWordsFacts {
   /** *one metre* · *one piece*: what a unit of the row is, or `null` where the file says none. */
   // biome-ignore lint/plugin/copy-prop-type: a unit as the file writes it
   readonly unit: string | null;
+  /** The specs a new product waits for; `null` on a row that names none this build knows. */
+  readonly specs: ImportSpecsToFix | null;
+  /** The row's cells, the person's fix over the file's: what a spec that cannot be used reads. */
+  readonly cells: CatalogImportCells;
 }
 
 /**
@@ -204,6 +210,8 @@ export interface CatalogImportWords
     reason: CatalogImportAttentionReason,
     facts: ImportRowWordsFacts,
   ) => TranslatedText;
+  /** Under a question or a reason: what is missing, cannot be used or disagrees, by name. */
+  readonly specLines: (facts: ImportRowWordsFacts) => readonly TranslatedText[];
   readonly yourPrice: TranslatedText;
   readonly setPrice: TranslatedText;
   readonly leaveOut: TranslatedText;

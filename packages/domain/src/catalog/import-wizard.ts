@@ -9,6 +9,8 @@ import {
 } from './import';
 import { CATALOG_IMPORT_COLUMNS, type CatalogImportField } from './import-columns';
 import { importColumnsProblem } from './import-mapping';
+import type { SpecPath } from './spec-shapes';
+import { SPEC_FIELDS, specFieldNamed } from './specs';
 
 /*
  * The import wizard's flow (`SCR-M01-17`, `M01-41`), authored once for the web panel and the phone
@@ -230,6 +232,46 @@ export function firstAttentionReason(
       attention.some((entry) => entry.reason === reason),
     ) ?? null
   );
+}
+
+/** The specs that keep a new product out, as a card and a report name them. */
+export interface ImportSpecsToFix {
+  readonly missing: readonly SpecPath[];
+  /** Filled, but with a value the spec does not take, or one that clashes with another spec's. */
+  readonly unusable: readonly SpecPath[];
+  /** A reason names a spec this build does not know: the lists are not the whole of it. */
+  readonly more: boolean;
+}
+
+/** A spec by its path — or, where a whole group is blank, each spec the group needs. */
+function specsAt(path: string): readonly SpecPath[] {
+  const named = specFieldNamed(path);
+  if (named !== null) return [named.path];
+  return Object.values(SPEC_FIELDS)
+    .flat()
+    .filter((field) => field.required && field.path.startsWith(`${path}.`))
+    .map((field) => field.path);
+}
+
+/**
+ * What the file must put right before the row can make its product, both reasons at once: neither is
+ * answered on the card, so told one at a time they cost the person two trips to the file. `null` on
+ * a row that names no spec this build knows.
+ */
+export function importSpecsToFix(
+  attention: readonly {
+    readonly reason: CatalogImportAttentionReason;
+    readonly fields: readonly string[];
+  }[],
+): ImportSpecsToFix | null {
+  const named = (reason: CatalogImportAttentionReason) =>
+    attention.flatMap((entry) => (entry.reason === reason ? entry.fields : []));
+  const paths = { missing: named('spec_missing'), unusable: named('spec_invalid') };
+  const missing = paths.missing.flatMap(specsAt);
+  const unusable = paths.unusable.flatMap(specsAt);
+  if (missing.length === 0 && unusable.length === 0) return null;
+  const more = [...paths.missing, ...paths.unusable].some((path) => specsAt(path).length === 0);
+  return { missing, unusable, more };
 }
 
 /** The act a question's card offers in place; `none` asks, and only *Leave out* answers. */

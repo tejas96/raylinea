@@ -144,7 +144,7 @@ const map = <K extends string>(keys: readonly K[], word: (key: K) => TranslatedT
 
 /**
  * Every fixed word of the import wizard, and the sentences built from its facts. The row words —
- * a question, a report reason, what a fix set — are `catalogImportRowWords`.
+ * a question, the specs it names, a report reason, what a fix set — are `catalogImportRowWords`.
  */
 export function catalogImportWordsBase(t: T) {
   const steps = [t(WORDS.file), t(WORDS.columns), t(WORDS.preview), t(WORDS.report)] as const;

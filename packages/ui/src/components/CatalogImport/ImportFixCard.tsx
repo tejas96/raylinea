@@ -1,3 +1,4 @@
+import type { TranslatedText } from '@raylinea/contracts';
 import { COMPONENT_KINDS } from '@raylinea/domain';
 import { type ReactNode, useState } from 'react';
 import { Text } from '../../primitives/Text/Text';
@@ -39,9 +40,19 @@ export function ImportFixCard({
       <Text variant="caption" color="warning" className="hg-import-question">
         {card.question}
       </Text>
+      <SpecLines specs={card.specs} />
       <FixAct card={card} words={words} />
     </article>
   );
+}
+
+/** The specs a question or a reason is about, by name. */
+export function SpecLines({ specs }: { specs: readonly TranslatedText[] }) {
+  return specs.map((line) => (
+    <Text key={line} variant="caption" className="hg-import-specs">
+      {line}
+    </Text>
+  ));
 }
 
 function FixAct({ card, words }: { card: ImportCardView; words: CatalogImportWords }) {

@@ -18,7 +18,7 @@ import {
   SURGE_TYPES,
   YES_NO,
 } from '../studio/device-sheets';
-import { fieldOrders } from './spec-orders';
+import { brokenOrders } from './spec-orders';
 import type { CatalogSpec, PanelSpec, SpecPath } from './spec-shapes';
 import { type ComponentKind, PANEL_TECHNOLOGIES } from './vocabulary';
 
@@ -201,12 +201,11 @@ export const catalogSpecSchema: z.ZodType<CatalogSpec, z.ZodTypeDef, unknown> = 
     OPTIMISER_ENVELOPE,
   ])
   .superRefine((spec, ctx) => {
-    for (const gate of fieldOrders(spec)) {
-      if (gate.holds) continue;
+    for (const { field, rule, than } of brokenOrders(spec)) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        path: gate.field.split('.'),
-        params: { [gate.rule]: gate.than },
+        path: field.split('.'),
+        params: { [rule]: than },
       });
     }
   });

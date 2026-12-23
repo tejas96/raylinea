@@ -1737,6 +1737,11 @@ msgid "{count, plural, one {Fix # thing first} other {Fix # things first}}"
 msgstr "{count, plural, one {Fix # thing first} other {Fix # things first}}"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-import-rows.ts:95
+msgid "{count, plural, one {Fix this spec} other {Fix these specs}} in your file, or leave this row out."
+msgstr "{count, plural, one {Fix this spec} other {Fix these specs}} in your file, or leave this row out."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-place.ts:38
 msgid "{count, plural, one {Full sun: # hour a day} other {Full sun: # hours a day}}"
 msgstr "{count, plural, one {Full sun: # hour a day} other {Full sun: # hours a day}}"
@@ -2750,6 +2755,21 @@ msgstr "{field} must be at least {other}."
 #: src/copy/catalog-add-item-fields.ts:16
 msgid "{field} must be more than {other}."
 msgstr "{field} must be more than {other}."
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-import-rows.ts:112
+msgid "{field}: {file} in your file, {catalog} in the catalog"
+msgstr "{field}: {file} in your file, {catalog} in the catalog"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-import-rows.ts:137
+msgid "{field}: your file said {file}; the product we carry is {catalog}. Nothing was changed for this item."
+msgstr "{field}: your file said {file}; the product we carry is {catalog}. Nothing was changed for this item."
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-import-rows.ts:71
+msgid "{field}: your file says {file}; the product we carry is {catalog} — which is right?"
+msgstr "{field}: your file says {file}; the product we carry is {catalog} — which is right?"
 
 #. js-lingui-explicit-id
 #: src/copy/number-field.ts:25
@@ -5659,6 +5679,11 @@ msgid "{source}. Two sources agree on {agree} of 100 hours."
 msgstr "{source}. Two sources agree on {agree} of 100 hours."
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-import-rows.ts:103
+msgid "{spec} “{text}”"
+msgstr "{spec} “{text}”"
+
+#. js-lingui-explicit-id
 #: src/copy/project-next.ts:59
 #: src/copy/project-next.ts:60
 msgid "{stage}"
@@ -5973,7 +5998,7 @@ msgid "{value} / yr"
 msgstr "{value} / yr"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:123
+#: src/copy/catalog-import-rows.ts:163
 msgid "{value} chosen — ready to import."
 msgstr "{value} chosen — ready to import."
 
@@ -7547,11 +7572,6 @@ msgid "AC cable on the roof: with XLPE cover, made for 90 °C"
 msgstr "AC cable on the roof: with XLPE cover, made for 90 °C"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:30
-msgid "AC output (kW)"
-msgstr "AC output (kW)"
-
-#. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:24
 msgid "AC power"
 msgstr "AC power"
@@ -8815,7 +8835,7 @@ msgid "Answered"
 msgstr "Answered"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:121
+#: src/copy/catalog-import-rows.ts:161
 msgid "Answered — ready to import."
 msgstr "Answered — ready to import."
 
@@ -9670,11 +9690,6 @@ msgid "Battery cable {size}, {percent} lost"
 msgstr "Battery cable {size}, {percent} lost"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:41
-msgid "Battery chemistry"
-msgstr "Battery chemistry"
-
-#. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:58
 msgid "Battery high voltage"
 msgstr "Battery high voltage"
@@ -9846,11 +9861,6 @@ msgstr "Bifacial"
 #: src/copy/catalog-spec-words.ts:21
 msgid "Bifaciality"
 msgstr "Bifaciality"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:27
-msgid "Bifaciality (%)"
-msgstr "Bifaciality (%)"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-system.ts:26
@@ -10226,7 +10236,7 @@ msgstr "Brackets to the rafters"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-add-item.ts:32
-#: src/copy/catalog-import-fields.ts:14
+#: src/copy/catalog-import-fields.ts:15
 #: src/copy/proposal-builder-sheets.ts:189
 msgid "Brand"
 msgstr "Brand"
@@ -10780,6 +10790,11 @@ msgid "Cannot be reached: {thing}"
 msgstr "Cannot be reached: {thing}"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-import-rows.ts:102
+msgid "Cannot be used: {specs}"
+msgstr "Cannot be used: {specs}"
+
+#. js-lingui-explicit-id
 #: src/copy/usage-meter.ts:30
 msgid "Cap reached. {days, plural, one {# day} other {# days}} of grace left before new creations pause."
 msgstr "Cap reached. {days, plural, one {# day} other {# days}} of grace left before new creations pause."
@@ -10873,7 +10888,6 @@ msgid "Cell chemistry"
 msgstr "Cell chemistry"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:18
 #: src/copy/catalog-spec-words.ts:10
 msgid "Cell technology"
 msgstr "Cell technology"
@@ -12230,11 +12244,6 @@ msgid "Continuous power"
 msgstr "Continuous power"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:42
-msgid "Continuous power (kW)"
-msgstr "Continuous power (kW)"
-
-#. js-lingui-explicit-id
 #: src/copy/studio-wiring-marks.ts:23
 msgid "Controller"
 msgstr "Controller"
@@ -12924,11 +12933,6 @@ msgid "Current"
 msgstr "Current"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:24
-msgid "Current at max power (A)"
-msgstr "Current at max power (A)"
-
-#. js-lingui-explicit-id
 #: src/copy/option-card-group.ts:6
 msgid "Current plan"
 msgstr "Current plan"
@@ -13089,7 +13093,6 @@ msgid "Cycle"
 msgstr "Cycle"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:43
 #: src/copy/catalog-spec-words.ts:37
 msgid "Cycle life"
 msgstr "Cycle life"
@@ -13429,11 +13432,6 @@ msgstr "Demo"
 #: src/copy/studio-objects.ts:76
 msgid "Depth"
 msgstr "Depth"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:44
-msgid "Depth (mm)"
-msgstr "Depth (mm)"
 
 #. js-lingui-explicit-id
 #: src/copy/provenance.ts:14
@@ -14473,11 +14471,6 @@ msgstr "Effective price"
 #: src/copy/catalog-spec-words.ts:27
 msgid "Efficiency"
 msgstr "Efficiency"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:38
-msgid "Efficiency (%)"
-msgstr "Efficiency (%)"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-objects.ts:136
@@ -16752,11 +16745,6 @@ msgid "Height"
 msgstr "Height"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:45
-msgid "Height (mm)"
-msgstr "Height (mm)"
-
-#. js-lingui-explicit-id
 #: src/copy/studio-measure.ts:23
 msgid "Height {height}"
 msgstr "Height {height}"
@@ -17022,11 +17010,6 @@ msgstr "Hide these {count}"
 #: src/copy/catalog-add-item.ts:50
 msgid "High"
 msgstr "High"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:37
-msgid "Highest DC voltage (V)"
-msgstr "Highest DC voltage (V)"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:70
@@ -19033,14 +19016,14 @@ msgstr "Kilos a square metre"
 
 #. js-lingui-explicit-id
 #: src/copy/activity-stream.ts:29
-#: src/copy/catalog-import-fields.ts:13
+#: src/copy/catalog-import-fields.ts:14
 #: src/copy/catalog-import.ts:93
 #: src/copy/studio-steel-walks-one.ts:93
 msgid "Kind"
 msgstr "Kind"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:122
+#: src/copy/catalog-import-rows.ts:162
 msgid "Kind set to {value} — ready to import."
 msgstr "Kind set to {value} — ready to import."
 
@@ -19425,7 +19408,7 @@ msgid "Left out"
 msgstr "Left out"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:125
+#: src/copy/catalog-import-rows.ts:165
 msgid "Left out — nothing changes for this item."
 msgstr "Left out — nothing changes for this item."
 
@@ -19513,11 +19496,6 @@ msgstr "Legs under the walkway: size not from {code}. An engineer sizes them."
 #: src/copy/studio-steel-rows.ts:66
 msgid "Length"
 msgstr "Length"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:19
-msgid "Length (mm)"
-msgstr "Length (mm)"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-measure.ts:20
@@ -21266,6 +21244,11 @@ msgid "Missing something I need"
 msgstr "Missing something I need"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-import-rows.ts:101
+msgid "Missing: {specs}"
+msgstr "Missing: {specs}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-rows.ts:32
 msgid "MNRE 3.7, a small gap for air"
 msgstr "MNRE 3.7, a small gap for air"
@@ -21292,7 +21275,7 @@ msgid "Model"
 msgstr "Model"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:15
+#: src/copy/catalog-import-fields.ts:16
 msgid "Model / SKU"
 msgstr "Model / SKU"
 
@@ -22001,34 +21984,14 @@ msgid "Moving to yearly"
 msgstr "Moving to yearly"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:32
-msgid "MPPT count"
-msgstr "MPPT count"
-
-#. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:32
 msgid "MPPT high voltage"
 msgstr "MPPT high voltage"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:35
-msgid "MPPT highest current (A)"
-msgstr "MPPT highest current (A)"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:34
-msgid "MPPT highest voltage (V)"
-msgstr "MPPT highest voltage (V)"
-
-#. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:31
 msgid "MPPT low voltage"
 msgstr "MPPT low voltage"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:33
-msgid "MPPT lowest voltage (V)"
-msgstr "MPPT lowest voltage (V)"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:30
@@ -23985,11 +23948,6 @@ msgstr "Nobody knows where people come up on {roof}."
 #: src/copy/catalog-spec-words.ts:34
 msgid "Nominal voltage"
 msgstr "Nominal voltage"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:40
-msgid "Nominal voltage (V)"
-msgstr "Nominal voltage (V)"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-editor.ts:71
@@ -26074,11 +26032,6 @@ msgid "Open this proposal"
 msgstr "Open this proposal"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:21
-msgid "Open-circuit voltage (V)"
-msgstr "Open-circuit voltage (V)"
-
-#. js-lingui-explicit-id
 #: src/copy/proposal-after-standing.ts:13
 #: src/copy/proposal-after-track-rows.ts:46
 msgid "Opened"
@@ -27239,11 +27192,6 @@ msgid "PDF · {files, plural, one {# file} other {# files}} · made when you han
 msgstr "PDF · {files, plural, one {# file} other {# files}} · made when you hand over"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:17
-msgid "Peak power (Wp)"
-msgstr "Peak power (Wp)"
-
-#. js-lingui-explicit-id
 #: src/copy/search.ts:67
 #: src/copy/shell.ts:97
 msgid "People"
@@ -27355,7 +27303,6 @@ msgid "phases"
 msgstr "phases"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:31
 #: src/copy/catalog-spec-words.ts:25
 #: src/copy/proposal-builder-sheets.ts:113
 msgid "Phases"
@@ -28035,11 +27982,6 @@ msgid "Power line tower"
 msgstr "Power line tower"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:26
-msgid "Power temperature coefficient (%/°C)"
-msgstr "Power temperature coefficient (%/°C)"
-
-#. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:44
 msgid "Prefer"
 msgstr "Prefer"
@@ -28168,7 +28110,7 @@ msgid "Price overrides"
 msgstr "Price overrides"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:16
+#: src/copy/catalog-import-fields.ts:17
 msgid "Price per unit"
 msgstr "Price per unit"
 
@@ -28178,7 +28120,7 @@ msgid "Price saved"
 msgstr "Price saved"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:120
+#: src/copy/catalog-import-rows.ts:160
 msgid "Price set to {value} — ready to import."
 msgstr "Price set to {value} — ready to import."
 
@@ -28993,19 +28935,9 @@ msgid "Rate name"
 msgstr "Rate name"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:46
-msgid "Rated AC output (W)"
-msgstr "Rated AC output (W)"
-
-#. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:38
 msgid "Rated AC power"
 msgstr "Rated AC power"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:47
-msgid "Rated input (W)"
-msgstr "Rated input (W)"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:39
@@ -30304,7 +30236,7 @@ msgid "Row {number}"
 msgstr "Row {number}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:35
+#: src/copy/catalog-import-rows.ts:50
 #: src/copy/catalog-import.ts:43
 #: src/copy/lead-import-rows.ts:25
 #: src/copy/lead-import.ts:50
@@ -30312,47 +30244,47 @@ msgid "Row {row}"
 msgstr "Row {row}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:29
+#: src/copy/catalog-import-rows.ts:44
 msgid "Row {row} · matched to {product}"
 msgstr "Row {row} · matched to {product}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:30
+#: src/copy/catalog-import-rows.ts:45
 msgid "Row {row} · matched to your {product}"
 msgstr "Row {row} · matched to your {product}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:33
+#: src/copy/catalog-import-rows.ts:48
 msgid "Row {row} · matches {product}"
 msgstr "Row {row} · matches {product}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:31
+#: src/copy/catalog-import-rows.ts:46
 msgid "Row {row} · no match — it becomes your own SKU"
 msgstr "Row {row} · no match — it becomes your own SKU"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:32
+#: src/copy/catalog-import-rows.ts:47
 msgid "Row {row} · no match — not created"
 msgstr "Row {row} · no match — not created"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:34
+#: src/copy/catalog-import-rows.ts:49
 msgid "Row {row} · several products match"
 msgstr "Row {row} · several products match"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:103
+#: src/copy/catalog-import-rows.ts:143
 msgid "Row {row} had the same item at {price}. Nothing was changed for this item."
 msgstr "Row {row} had the same item at {price}. Nothing was changed for this item."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:71
+#: src/copy/catalog-import-rows.ts:86
 msgid "Row {row} has the same item — which price is right?"
 msgstr "Row {row} has the same item — which price is right?"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:60
+#: src/copy/catalog-import-rows.ts:75
 msgid "Row {row} has the same item at {price} — which price is right?"
 msgstr "Row {row} has the same item at {price} — which price is right?"
 
@@ -31531,12 +31463,12 @@ msgid "Setup steps"
 msgstr "Setup steps"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:59
+#: src/copy/catalog-import-rows.ts:74
 msgid "Several products we carry match this row — which one is it?"
 msgstr "Several products we carry match this row — which one is it?"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:100
+#: src/copy/catalog-import-rows.ts:140
 msgid "Several products we carry matched this row. Nothing was created."
 msgstr "Several products we carry matched this row. Nothing was created."
 
@@ -31776,11 +31708,6 @@ msgstr "Short rails"
 #: src/copy/studio-steel-walks-one.ts:59
 msgid "Short rails on the crests"
 msgstr "Short rails on the crests"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:23
-msgid "Short-circuit current (A)"
-msgstr "Short-circuit current (A)"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-length.ts:23
@@ -32533,22 +32460,22 @@ msgid "Some sides are set on their own. Tap a side in 3D to change it."
 msgstr "Some sides are set on their own. Tap a side in 3D to change it."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:94
+#: src/copy/catalog-import-rows.ts:134
 msgid "Some specs of this new product did not read. Nothing was created."
 msgstr "Some specs of this new product did not read. Nothing was created."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:53
+#: src/copy/catalog-import-rows.ts:68
 msgid "Some specs of this new product do not read — fix them in your file, or leave it out."
 msgstr "Some specs of this new product do not read — fix them in your file, or leave it out."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:91
+#: src/copy/catalog-import-rows.ts:131
 msgid "Some specs of this new product were missing. Nothing was created."
 msgstr "Some specs of this new product were missing. Nothing was created."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:50
+#: src/copy/catalog-import-rows.ts:65
 msgid "Some specs this new product needs are missing — fix them in your file, or leave it out."
 msgstr "Some specs this new product needs are missing — fix them in your file, or leave it out."
 
@@ -33377,7 +33304,6 @@ msgid "Strings on one input stay equal"
 msgstr "Strings on one input stay equal"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:36
 #: src/copy/catalog-spec-words.ts:29
 msgid "Strings per MPPT"
 msgstr "Strings per MPPT"
@@ -36223,7 +36149,7 @@ msgid "The price book didn't load."
 msgstr "The price book didn't load."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:81
+#: src/copy/catalog-import-rows.ts:121
 msgid "The price cell was empty. Nothing was changed for this item."
 msgstr "The price cell was empty. Nothing was changed for this item."
 
@@ -36233,12 +36159,12 @@ msgid "The price is {amount}"
 msgstr "The price is {amount}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:44
+#: src/copy/catalog-import-rows.ts:59
 msgid "The price is empty — what does it cost you?"
 msgstr "The price is empty — what does it cost you?"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:67
+#: src/copy/catalog-import-rows.ts:82
 msgid "The price is empty — what does one {unit} cost you?"
 msgstr "The price is empty — what does one {unit} cost you?"
 
@@ -36258,37 +36184,37 @@ msgid "The price must be above zero"
 msgstr "The price must be above zero"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:82
+#: src/copy/catalog-import-rows.ts:122
 msgid "The price read “{text}” — not a number. Nothing was changed for this item."
 msgstr "The price read “{text}” — not a number. Nothing was changed for this item."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:85
+#: src/copy/catalog-import-rows.ts:125
 msgid "The price read {text} — below zero. Nothing was changed for this item."
 msgstr "The price read {text} — below zero. Nothing was changed for this item."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:88
+#: src/copy/catalog-import-rows.ts:128
 msgid "The price read {text} — finer than your currency allows. Nothing was changed for this item."
 msgstr "The price read {text} — finer than your currency allows. Nothing was changed for this item."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:45
+#: src/copy/catalog-import-rows.ts:60
 msgid "The price reads “{text}” — what does it cost you?"
 msgstr "The price reads “{text}” — what does it cost you?"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:68
+#: src/copy/catalog-import-rows.ts:83
 msgid "The price reads “{text}” — what does one {unit} cost you?"
 msgstr "The price reads “{text}” — what does one {unit} cost you?"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:46
+#: src/copy/catalog-import-rows.ts:61
 msgid "The price reads {text} — below zero. What does it cost you?"
 msgstr "The price reads {text} — below zero. What does it cost you?"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:47
+#: src/copy/catalog-import-rows.ts:62
 msgid "The price reads {text} — finer than your currency allows. What does it cost you?"
 msgstr "The price reads {text} — finer than your currency allows. What does it cost you?"
 
@@ -36428,7 +36354,7 @@ msgid "The row in front shades it in winter."
 msgstr "The row in front shades it in winter."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:77
+#: src/copy/catalog-import-rows.ts:117
 msgid "The row named no brand or model. Nothing was created."
 msgstr "The row named no brand or model. Nothing was created."
 
@@ -37825,6 +37751,11 @@ msgid "This needs {needs} frames. A design keeps {most} at most: put a roof you 
 msgstr "This needs {needs} frames. A design keeps {most} at most: put a roof you changed back on “As now”."
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-import-rows.ts:98
+msgid "This new product needed {count, plural, one {this spec} other {these specs}}. Nothing was created."
+msgstr "This new product needed {count, plural, one {this spec} other {these specs}}. Nothing was created."
+
+#. js-lingui-explicit-id
 #: src/copy/invite.ts:65
 msgid "This number already has an invite waiting"
 msgstr "This number already has an invite waiting"
@@ -37956,7 +37887,7 @@ msgid "This plan is sold through our team. Talk to sales."
 msgstr "This plan is sold through our team. Talk to sales."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:109
+#: src/copy/catalog-import-rows.ts:149
 msgid "This product changed in your catalog after the preview, so the row was not written."
 msgstr "This product changed in your catalog after the preview, so the row was not written."
 
@@ -38072,7 +38003,7 @@ msgid "This row is locked."
 msgstr "This row is locked."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:40
+#: src/copy/catalog-import-rows.ts:55
 msgid "This row names no brand or model — fix it in your file, or leave it out."
 msgstr "This row names no brand or model — fix it in your file, or leave it out."
 
@@ -38082,7 +38013,7 @@ msgid "This row shades the solar water heater in winter."
 msgstr "This row shades the solar water heater in winter."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:124
+#: src/copy/catalog-import-rows.ts:164
 msgid "This row’s price is used — ready to import."
 msgstr "This row’s price is used — ready to import."
 
@@ -39561,11 +39492,6 @@ msgid "Usable energy"
 msgstr "Usable energy"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:39
-msgid "Usable energy (kWh)"
-msgstr "Usable energy (kWh)"
-
-#. js-lingui-explicit-id
 #: src/copy/settings.ts:52
 msgid "Usage"
 msgstr "Usage"
@@ -40179,16 +40105,6 @@ msgid "Voice minutes a month"
 msgstr "Voice minutes a month"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:22
-msgid "Voltage at max power (V)"
-msgstr "Voltage at max power (V)"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:25
-msgid "Voltage temperature coefficient (%/°C)"
-msgstr "Voltage temperature coefficient (%/°C)"
-
-#. js-lingui-explicit-id
 #: src/copy/studio-panels-row.ts:97
 #: src/copy/studio-sun.ts:46
 #: src/copy/studio-weather.ts:69
@@ -40409,11 +40325,6 @@ msgid "Warranty"
 msgstr "Warranty"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:28
-msgid "Warranty (years)"
-msgstr "Warranty (years)"
-
-#. js-lingui-explicit-id
 #: src/copy/field-override.ts:12
 msgid "was"
 msgstr "was"
@@ -40514,7 +40425,7 @@ msgid "We cannot check it. Look at the power bill"
 msgstr "We cannot check it. Look at the power bill"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:43
+#: src/copy/catalog-import-rows.ts:58
 msgid "We cannot tell what kind of item this is — what is it?"
 msgstr "We cannot tell what kind of item this is — what is it?"
 
@@ -40570,7 +40481,7 @@ msgid "We could not sign you in"
 msgstr "We could not sign you in"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:78
+#: src/copy/catalog-import-rows.ts:118
 msgid "We could not tell what kind of item this was. Nothing was created."
 msgstr "We could not tell what kind of item this was. Nothing was created."
 
@@ -40780,11 +40691,6 @@ msgstr "Weekly"
 #: src/copy/studio-steel-parts.ts:124
 msgid "Weight"
 msgstr "Weight"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:29
-msgid "Weight (kg)"
-msgstr "Weight (kg)"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-legs.ts:53
@@ -41701,11 +41607,6 @@ msgid "Width"
 msgstr "Width"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:20
-msgid "Width (mm)"
-msgstr "Width (mm)"
-
-#. js-lingui-explicit-id
 #: src/copy/studio-steel-legs.ts:49
 msgid "Width, mm"
 msgstr "Width, mm"
@@ -42324,7 +42225,7 @@ msgid "You keep this place free."
 msgstr "You keep this place free."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:115
+#: src/copy/catalog-import-rows.ts:155
 msgid "You left this row out. Nothing was changed for this item."
 msgstr "You left this row out. Nothing was changed for this item."
 
@@ -42526,7 +42427,7 @@ msgid "Your campaigns are one switch away."
 msgstr "Your campaigns are one switch away."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:112
+#: src/copy/catalog-import-rows.ts:152
 msgid "Your catalog could not be reached, so the row was not written."
 msgstr "Your catalog could not be reached, so the row was not written."
 
@@ -42791,14 +42692,14 @@ msgid "Your engineer says this roof carries no weights"
 msgstr "Your engineer says this roof carries no weights"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:97
-msgid "Your file said {file}; the product we carry is {catalog}. Nothing was changed for this item."
-msgstr "Your file said {file}; the product we carry is {catalog}. Nothing was changed for this item."
+#: src/copy/catalog-import-rows.ts:109
+msgid "Your file and the product we carry did not agree. Nothing was changed for this item."
+msgstr "Your file and the product we carry did not agree. Nothing was changed for this item."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:56
-msgid "Your file says {file}; the product we carry is {catalog} — which is right?"
-msgstr "Your file says {file}; the product we carry is {catalog} — which is right?"
+#: src/copy/catalog-import-rows.ts:108
+msgid "Your file and the product we carry do not agree — which is right?"
+msgstr "Your file and the product we carry do not agree — which is right?"
 
 #. js-lingui-explicit-id
 #: src/copy/price-book.ts:55

@@ -12,6 +12,8 @@ import {
   type ImportFixChoice,
   importFixAct,
   importFixRequest,
+  importSpecsToFix,
+  specValueAt,
 } from '@raylinea/domain';
 import type { ImportFormats } from '../Import/Import.types';
 import type { StatusTone } from '../StatusMark/StatusMark.types';
@@ -55,35 +57,23 @@ export function productOf(row: CatalogImportRowWire): string {
 const namedName = (item: { readonly brand: string; readonly model: string }) =>
   `${item.brand} ${item.model}`;
 
-function specAt(spec: unknown, path: string): unknown {
-  return path.split('.').reduce<unknown>((value, key) => {
-    if (value === null || typeof value !== 'object') return undefined;
-    return (value as Record<string, unknown>)[key];
-  }, spec);
-}
-
 /** What the row's question or reason names. */
-export function rowFacts(
-  row: CatalogImportRowWire,
-  words: CatalogImportWords,
-  formats: ImportFormats,
-): ImportRowWordsFacts {
+export function rowFacts(row: CatalogImportRowWire, formats: ImportFormats): ImportRowWordsFacts {
   const cells = cellsOf(row);
   const [only, ...more] = row.named;
   const named = only !== undefined && more.length === 0 ? only : null;
   const conflict = row.attention.find((entry) => entry.reason === 'spec_conflict');
-  const field = conflict?.fields[0];
   return {
     product: productOf(row),
     named: named === null ? null : namedName(named),
-    conflict:
-      field === undefined || named === null
-        ? null
-        : {
-            field: words.fields[field as keyof CatalogImportWords['fields']] ?? field,
+    conflicts:
+      conflict === undefined || named === null
+        ? []
+        : conflict.fields.map((field) => ({
+            field,
             file: cells[field as keyof CatalogImportCells] ?? '',
-            catalog: String(specAt(named.spec, field) ?? ''),
-          },
+            catalog: String(specValueAt(named.spec, field) ?? ''),
+          })),
     priceText: cells.rate ?? '',
     repeat:
       row.repeats === null
@@ -93,6 +83,8 @@ export function rowFacts(
             price: row.repeats.filePrice === null ? null : formats.money(row.repeats.filePrice),
           },
     unit: null,
+    specs: importSpecsToFix(reasonsOf(row)),
+    cells,
   };
 }
 
@@ -102,6 +94,8 @@ export interface ImportCardView {
   readonly title: string;
   readonly sub: string;
   readonly question: string;
+  /** The specs the question is about, in lines; empty while the price is asked, which comes first. */
+  readonly specs: readonly TranslatedText[];
   readonly act: ImportFixAct;
   // biome-ignore lint/plugin/copy-prop-type: an item's name and kind, or a kind's word
   readonly options: readonly { readonly value: string; readonly label: string }[];
@@ -118,7 +112,7 @@ export function cardOf(
 ): ImportCardView {
   const { words } = props;
   const reason = firstAttentionReason(reasonsOf(row)) ?? 'brand_or_model_missing';
-  const facts = rowFacts(row, words, formats);
+  const facts = rowFacts(row, formats);
   const act = importFixAct(reason, stateOf(props.job) ?? 'previewed');
   const several = row.named.length > 1;
   const options =
@@ -135,6 +129,7 @@ export function cardOf(
     title: facts.product,
     sub: words.rowSub(row.rowNumber, facts.named, several ? 'several' : 'matches'),
     question: words.question(reason, facts),
+    specs: act === 'price' ? [] : words.specLines(facts),
     act,
     options,
     busy: props.busy(row.rowNumber) || (row.repeats !== null && props.busy(row.repeats.rowNumber)),
@@ -168,6 +163,8 @@ export interface ImportListRowView {
   readonly title: string;
   readonly sub: string;
   readonly reason: TranslatedText | null;
+  /** The specs that kept the row out, in lines, also where its price is told as the first reason. */
+  readonly specs: readonly TranslatedText[];
   readonly reasonTone: 'danger' | 'warning' | null;
   readonly chip: { readonly label: TranslatedText; readonly tone: StatusTone };
   /** The price before, formatted; `null` draws *No price*. */
@@ -213,7 +210,7 @@ export function listRowOf(
   formats: ImportFormats,
   phase: 'preview' | 'report',
 ): ImportListRowView {
-  const facts = rowFacts(row, words, formats);
+  const facts = rowFacts(row, formats);
   const money = (amount: string | null | undefined) =>
     amount === null || amount === undefined ? null : formats.money(amount);
   const base = {
@@ -224,13 +221,15 @@ export function listRowOf(
   };
   if (phase === 'preview') {
     const was = money(row.catalogPrice?.amount);
-    return { ...base, reason: null, reasonTone: null, was, now: money(row.filePrice) };
+    return { ...base, reason: null, specs: [], reasonTone: null, was, now: money(row.filePrice) };
   }
   const tone = REASON_TONE[row.result ?? ''] ?? null;
   const attention = firstAttentionReason(reasonsOf(row));
+  const failure = failureOf(row);
   return {
     ...base,
-    reason: tone === null ? null : words.reason({ ...facts, attention, failure: failureOf(row) }),
+    reason: tone === null ? null : words.reason({ ...facts, attention, failure }),
+    specs: tone === null || failure !== null ? [] : words.specLines(facts),
     reasonTone: tone,
     was: money(row.priceBefore?.amount),
     now: money(row.priceApplied?.amount),
