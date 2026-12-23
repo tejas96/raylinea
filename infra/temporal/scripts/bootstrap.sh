@@ -53,8 +53,8 @@ for _ in $(seq 1 40); do
 done
 
 say "namespace: $NAMESPACE (retention $RETENTION)"
-# The operator identity is the only one that may do this — probe-authorization.sh shows the
-# api identity being refused the same call.
+# The operator identity is the only one that may do this; the api identity is
+# refused the same call.
 #
 # The token goes in `--grpc-meta authorization=…`. TEMPORAL_AUTH_TOKEN is NOT read by CLI
 # 1.6.1: with it set and nothing else, every call fails "Request unauthorized." and looks

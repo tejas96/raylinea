@@ -729,8 +729,7 @@
         "packages/db/src/migrate.ts",
         "tests/invariants/**",
         "**/*.config.{js,ts,mjs,cjs}",
-        "**/scripts/**",
-        "infra/temporal/spike/**"
+        "**/scripts/**"
       ],
       "linter": {
         "rules": {
@@ -754,7 +753,6 @@
       "includes": [
         "packages/env/src/server.ts",
         "apps/web/lib/env.ts",
-        "infra/temporal/spike/**",
         "vitest.config.mts",
         "tests/e2e/playwright.config.ts"
       ],

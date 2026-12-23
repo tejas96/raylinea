@@ -5,8 +5,6 @@ The api and worker run against local Docker Postgres; deploys come later.
 ## Temporal
 
 The local orchestration stack, its decisions and its runbooks: `infra/temporal/README.md`.
-The reviewed — and **undeployed** — production candidate: `infra/temporal/deploy/README.md`.
-Nothing exists for it yet; creating it is an owner-approved operation.
 
 ## Hosting
 

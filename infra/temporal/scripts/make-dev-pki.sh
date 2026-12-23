@@ -2,22 +2,17 @@
 # Development PKI for the local Temporal stack. DEVELOPMENT ONLY.
 #
 # It mints, into infra/temporal/pki/ (gitignored, never committed):
-#   ca/            the current development CA
-#   ca-next/       a SECOND CA, so certificate rotation can be rehearsed with an overlap
-#                  window rather than described. Rotation is the drill that always fails in
-#                  production because nobody ran it while both CAs were trusted at once.
+#   ca/            the development CA
 #   server/        the frontend's certificate — SANs matter: the client verifies the server
 #                  name, so a missing SAN is the failure this file exists to prevent
 #   client-api/    the API's identity
 #   client-worker/ the worker's identity
 #   client-operator/ the operator's identity
-#   client-rogue/  signed by an UNTRUSTED CA — proves the trust chain is actually checked
-#   client-next/   signed by ca-next — proves the overlap window works
 #   jwt/           an RS256 keypair and its JWKS, because mTLS proves WHO, not WHAT-MAY.
 #
 # Certificate authentication is NOT authorization. That is the whole reason the JWT material
 # is here beside the certificates: a valid certificate with an insufficient token must be
-# refused, and `probe-authorization.sh` proves it.
+# refused.
 set -euo pipefail
 cd "$(dirname "$0")/.." || exit 1
 
@@ -30,7 +25,7 @@ DAYS=825            # under the 825-day browser/most-toolchain ceiling; dev mate
 # all present.
 mkdir -p "$PKI"
 find "$PKI" -mindepth 1 -delete
-mkdir -p "$PKI"/{ca,ca-next,ca-rogue,server,server-next,client-api,client-worker,client-operator,client-rogue,client-next,jwt}
+mkdir -p "$PKI"/{ca,server,client-api,client-worker,client-operator,jwt}
 
 make_ca () {  # make_ca <dir> <common-name>
   openssl req -x509 -newkey rsa:2048 -nodes -sha256 -days "$DAYS" \
@@ -60,29 +55,19 @@ make_cert () {
   rm -f "$dir/tls.csr" "$dir/ext.cnf"
 }
 
-make_ca "$PKI/ca"       "Raylinea Development CA"
-make_ca "$PKI/ca-next"  "Raylinea Development CA (next)"
-make_ca "$PKI/ca-rogue" "Untrusted CA"
+make_ca "$PKI/ca" "Raylinea Development CA"
 
 # The server is reached as `temporal` inside the compose network and as `localhost` from the
-# host. Both names must be SANs or the client's server-name verification fails — and it
-# should fail, which is exactly why the rogue client below exists to prove the check is on.
+# host. Both names must be SANs or the client's server-name verification fails.
 make_cert "$PKI/server" "temporal" "$PKI/ca" "DNS:temporal,DNS:localhost,IP:127.0.0.1"
-# The SAME server identity, signed by the NEXT CA. Rotation needs it, and the reason is easy
-# to miss: the server verifies its OWN certificate on the internode path, so dropping the old
-# CA from the trust bundle while the server still presents an old-CA certificate breaks the
-# cluster internally — every client is refused, including ones holding new-CA certificates.
-make_cert "$PKI/server-next" "temporal" "$PKI/ca-next" "DNS:temporal,DNS:localhost,IP:127.0.0.1"
 
 make_cert "$PKI/client-api"      "api"      "$PKI/ca"
 make_cert "$PKI/client-worker"   "worker"   "$PKI/ca"
 make_cert "$PKI/client-operator" "operator" "$PKI/ca"
-make_cert "$PKI/client-next"     "api"      "$PKI/ca-next"
-make_cert "$PKI/client-rogue"    "api"      "$PKI/ca-rogue"
 
-# Both CAs concatenated: what the server trusts DURING a rotation overlap. Rotation is
-# 1) trust both, 2) move clients, 3) drop the old — and step 1 is this file.
-cat "$PKI/ca/ca.pem" "$PKI/ca-next/ca.pem" > "$PKI/ca-bundle.pem"
+# The trust bundle the server and every client read. One CA locally; a rotation adds the next
+# CA here first (README §7).
+cp "$PKI/ca/ca.pem" "$PKI/ca-bundle.pem"
 
 # ── JWT material ────────────────────────────────────────────────────────────────────
 # RS256, because Temporal's default key provider fetches a JWKS over HTTP and verifies
@@ -99,5 +84,3 @@ echo "  server SANs      $(openssl x509 -in "$PKI/server/tls.pem" -noout -ext su
 for id in api worker operator; do
   echo "  client-$id$(printf '%*s' $((9 - ${#id})) '')CN=$(openssl x509 -in "$PKI/client-$id/tls.pem" -noout -subject | sed 's/.*CN=//')"
 done
-echo "  rogue client     signed by an UNTRUSTED CA (rejection probe)"
-echo "  next client      signed by ca-next (rotation-overlap probe)"

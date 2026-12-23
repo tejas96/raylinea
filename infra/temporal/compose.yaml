@@ -1,8 +1,8 @@
 # The production-like local Temporal stack.
 #
 # Every image the STACK UNDER TEST runs is pinned BY DIGEST, not by tag. A tag is a moving
-# pointer — `1.30.6` was rebuilt under us once — and a spike proven against an image nobody can
-# re-fetch has proven nothing. The `jwks` helper below is the exception and stays a tag: it
+# pointer — `1.30.6` was rebuilt under us once — and a behaviour measured on an image nobody can
+# re-fetch proves nothing. The `jwks` helper below is the exception and stays a tag: it
 # serves one static file to this stack, is not the thing being proven, and nothing about the
 # proof changes if its nginx moves.
 #
@@ -18,7 +18,7 @@
 
 # No `name:` here. ../compose.yaml's `include:` merges these services into the `raylinea`
 # project and ignores any name this file declares — one that said otherwise would be a
-# lie, and the project name is exactly what the probe scripts resolve against.
+# lie.
 
 services:
   # Serves the JWKS the server fetches to verify identity tokens. In production this is the
@@ -35,9 +35,7 @@ services:
       retries: 20
 
   temporal:
-    # Overridable ONLY so scripts/probe-upgrade.sh can rehearse a one-minor move without
-    # editing this file. The default is the pinned digest; nothing else sets it.
-    image: ${TEMPORAL_SERVER_IMAGE:-temporalio/server:1.30.6@sha256:c8ade0075f9d9da43c206de2b255c80be49db384045bd1ff76bd58d0f408a314}
+    image: temporalio/server:1.30.6@sha256:c8ade0075f9d9da43c206de2b255c80be49db384045bd1ff76bd58d0f408a314
     container_name: raylinea-temporal
     depends_on:
       postgres: { condition: service_healthy }
@@ -99,7 +97,7 @@ services:
 # must be an IP — a hostname is rejected outright ("ringpop config malformed `broadcastAddress`
 # param: temporal") — and because the explicit-config path does no ${VAR} expansion, the
 # server image's own TEMPORAL_BROADCAST_ADDRESS computation cannot reach the file. Deployed, the
-# equivalent is the machine's stable private address, which the release step renders in.
+# equivalent is the machine's stable private address.
 networks:
   default:
     ipam:

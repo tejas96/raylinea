@@ -27,8 +27,7 @@ import { aRecordingTemporal } from '../support/temporal';
  * with the change that writes it or not at all, and a dispatcher that dies between the start and
  * its mark starts the SAME workflow id when it retries — never a second one. Only Temporal's own
  * client is replaced, by a recorder under the real gateway: the api tests run with no Temporal
- * reachable, and joining a run by its id is the server's half, proven in
- * `infra/temporal/spike/probe-durable-handoff.mjs`.
+ * reachable, and joining a run by its id is the server's half.
  */
 
 const company = aCompany('Outbox Handoff EPC');

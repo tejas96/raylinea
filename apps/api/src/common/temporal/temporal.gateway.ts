@@ -35,8 +35,8 @@ export class TemporalGateway {
    * Starts a workflow, or attaches to the one already started under the same id.
    *
    * Called from a retryable dispatcher, so a second attempt for the SAME durable event must never
-   * be a second run. `USE_EXISTING` joins a run still in flight (proven in
-   * `infra/temporal/spike/probe-durable-handoff.mjs`); it says nothing about a run that has already
+   * be a second run. `USE_EXISTING` joins a run still in flight
+   * (`infra/temporal/README.md` §5); it says nothing about a run that has already
    * FINISHED, which Temporal would start afresh — so `REJECT_DUPLICATE` refuses that, and the
    * refusal is read as "already started", the answer a retry wants. A definition that
    * `startsAgainAfterFailure` lets a FAILED run's id start afresh: a person asking again.

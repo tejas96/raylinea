@@ -445,8 +445,8 @@ module.exports = {
         'A workflow file is REPLAYED from history every time a worker picks it up, so anything ' +
         'that could answer differently on a second run corrupts it. `*.workflows.ts` may ' +
         'therefore import only @temporalio/workflow and pure types — no Node builtin, no Nest, ' +
-        'no database, no HTTP client, no env. This is the IMPORT half; the replay gate ' +
-        '(infra/temporal/spike/probe-replay.mjs) catches logic the import graph cannot see. ' +
+        'no database, no HTTP client, no env. This is the IMPORT half; no check ' +
+        'replays a recorded history, so logic the import graph cannot see is for review. ' +
         'The activity TYPES are imported type-only from a types-file that has no runtime graph, ' +
         'which is why *.activities.types.ts is the seam and *.activities.ts is not.',
       from: { path: '\\.workflows\\.ts$' },
