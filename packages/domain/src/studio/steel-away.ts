@@ -1,6 +1,6 @@
 import type { StudioDocument } from './document';
 import type { History } from './history';
-import type { PanelRow } from './panels';
+import type { PanelRow, StudioPanels } from './panels';
 import { panelsOf } from './panels-edit';
 import {
   laidByOther,
@@ -15,7 +15,7 @@ import {
   type SteelRow,
   type StudioSteel,
 } from './steel';
-import { steelRowNumberOf, steelTablesOf } from './steel-tables';
+import { steelRowNumberOf, steelTablesOf, tableLeadsOf } from './steel-tables';
 
 /**
  * What changed under the steel while the Structure step was away (`T-M05-005`). Each row
@@ -80,7 +80,8 @@ export function steelAwayNumbered(document: StudioDocument, away: SteelAway): St
     past += 1;
     return past;
   };
-  const numbers = (ids: readonly string[]) => ids.map(numberOf);
+  // Two rows of one table share its number: said once.
+  const numbers = (ids: readonly string[]) => [...new Set(ids.map(numberOf))];
   return {
     fresh: numbers(away.fresh),
     kept: numbers(away.kept),
@@ -168,19 +169,29 @@ export function steelAwayOf(document: StudioDocument): SteelAway {
     : { fresh, kept, older, gone };
 }
 
-/** New steel rows for panel rows `wanted` keeps that have none: each on its roof and hold's frame. */
+/**
+ * New steel rows for panel rows `wanted` keeps that have none: each on its roof and hold's frame, or on
+ * the frame of the row it joins in one table.
+ */
 function rowsFramed(
   steel: StudioSteel,
-  rows: readonly PanelRow[],
+  { rows, kinds }: Pick<StudioPanels, 'rows' | 'kinds'>,
   wanted: (row: PanelRow) => boolean,
   laid: (row: PanelRow) => SteelLaid,
 ): SteelRow[] {
-  const has = new Set(steel.rows.map((row) => row.row));
+  const own = new Map(steel.rows.map((row) => [row.row, row.frame]));
+  const bare = rows.filter((row) => !own.has(row.id) && wanted(row));
+  if (bare.length === 0) return [];
   const frameFor = framesByPlace(steel, rows);
+  const added = new Set(bare);
+  const leadOf = tableLeadsOf(
+    rows.filter((row) => own.has(row.id) || added.has(row)),
+    kinds,
+  );
   const room = Math.max(0, STEEL_ROWS_MAX - steel.rows.length);
-  return rows
+  return bare
     .flatMap((row): SteelRow[] => {
-      const frame = has.has(row.id) || !wanted(row) ? null : frameFor(row);
+      const frame = own.get(leadOf.get(row.id) ?? '') ?? frameFor(row);
       return frame === null ? [] : [{ row: row.id, frame, laid: laid(row) }];
     })
     .slice(0, room);
@@ -197,7 +208,8 @@ type SeenWrites = (id: string, row: PanelRow | undefined) => boolean;
 function steelAwaySeen(document: StudioDocument, writes: SeenWrites): StudioDocument {
   const steel = steelOf(document);
   if (steel === null) return document;
-  const { rows, kinds } = panelsOf(document);
+  const panels = panelsOf(document);
+  const { rows, kinds } = panels;
   const specOf = new Map(kinds.map((kind) => [kind.id, kind.spec]));
   const byId = new Map(rows.map((row) => [row.id, row]));
   const sumOf = (row: PanelRow) => laidOf(row, specOf.get(row.kind));
@@ -214,7 +226,7 @@ function steelAwaySeen(document: StudioDocument, writes: SeenWrites): StudioDocu
     changed = true;
     return [{ ...own, laid }];
   });
-  const added = rowsFramed({ ...steel, rows: kept }, rows, (row) => writes(row.id, row), sumOf);
+  const added = rowsFramed({ ...steel, rows: kept }, panels, (row) => writes(row.id, row), sumOf);
   if (!changed && added.length === 0) return document;
   return { ...document, steel: { ...steel, rows: [...kept, ...added] } };
 }
@@ -255,7 +267,7 @@ export function steelFramedNew(before: StudioDocument, after: StudioDocument): S
   const was = new Set(panelsOf(before).rows.map((row) => row.id));
   const added = rowsFramed(
     steel,
-    panelsOf(after).rows,
+    panelsOf(after),
     (row) => !was.has(row.id),
     () => STEEL_LAID_NEW,
   );
@@ -315,15 +327,20 @@ export function steelMarkedHere(before: StudioDocument, after: StudioDocument): 
   const rowAfter = new Map(now.rows.map((row) => [row.id, row]));
   const steelBefore = before.steel?.rows ?? [];
   const hadSteel = new Set(steelBefore.map((own) => own.row));
+  const hadHand = new Set(steelBefore.flatMap((own) => (own.hand === undefined ? [] : [own.row])));
   const cutFrom = new Map(steelBefore.map((own) => [own.laid, own.row]));
+  /** The panel row a steel row's panels came from: itself, or the row it was cut from. */
+  const cameFrom = (own: SteelRow) =>
+    rowBefore.get(hadSteel.has(own.row) ? own.row : (cutFrom.get(own.laid) ?? ''));
+  /** Its sum then; `null` where it had no hand's change: a move before took nothing of the part it has now. */
+  const sumWas = (from: PanelRow) => (hadHand.has(from.id) ? sumOf(from) : null);
   let changed = false;
   const rows = steel.rows.map((own) => {
-    if (own.hand === undefined) return own;
-    const row = rowAfter.get(own.row);
-    const fromId = hadSteel.has(own.row) ? own.row : cutFrom.get(own.laid);
-    const from = fromId === undefined ? undefined : rowBefore.get(fromId);
-    if (row === undefined || from === undefined || row === from) return own;
-    const laid = laidFollowed(own.laid, sumOf(from), sumOf(row));
+    const row = own.hand === undefined ? undefined : rowAfter.get(own.row);
+    const from = row === undefined ? undefined : cameFrom(own);
+    if (row === undefined || from === undefined) return own;
+    if (row === from && hadHand.has(from.id)) return own;
+    const laid = laidFollowed(own.laid, sumWas(from), sumOf(row));
     if (laid === null) return own;
     changed = true;
     return { ...own, laid };

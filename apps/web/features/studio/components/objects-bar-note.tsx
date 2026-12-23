@@ -50,10 +50,26 @@ function feetCandidate(
       };
 }
 
+/** *Old solar panels* beside what the finder says: it places them, as they lie too flat to be found. */
+const oldPanelsChip = ({ objects }: SteadyStudio, words: StudioCanvasWords) => (
+  <Button variant="secondary" size="sm" onClick={() => objects.moves.pickKind('old_panels')}>
+    {words.objectKind('old_panels')}
+  </Button>
+);
+
+/** What the finder never sees, and the button that places it: a row of its own under what it found. */
+const flatRow = (studio: SteadyStudio, words: StudioCanvasWords) => (
+  <span className="hg-objects-flat">
+    <span>{words.objectsFlat}</span>
+    {oldPanelsChip(studio, words)}
+  </span>
+);
+
 /**
  * The Objects step's one note at the foot (`T-M05-003`, frames 1, 3, 5, 17, 18): what was found,
  * with Add all and Check one by one; the thing being checked, with Keep, Remove and Change kind; a
- * found stair room, with Go to Roof; nothing found, or no height data, said once; the design full.
+ * found stair room, with Go to Roof; nothing found, or no height data, said once; old
+ * solar panels asked for beside each, as the finder never sees them; the design full.
  * A reader gets the words alone (`barMessagesOf`).
  */
 export function objectsCandidate(
@@ -71,9 +87,12 @@ export function objectsCandidate(
         line: words.objectsFound(note.counts),
         act: { label: words.objectsAddAll, onPress: moves.addAll },
         chips: (
-          <Button variant="secondary" size="sm" onClick={moves.checkOneByOne}>
-            {words.objectsCheckOne}
-          </Button>
+          <>
+            <Button variant="secondary" size="sm" onClick={moves.checkOneByOne}>
+              {words.objectsCheckOne}
+            </Button>
+            {note.flat ? flatRow(studio, words) : null}
+          </>
         ),
         onClose: moves.closeNote,
       };
@@ -118,9 +137,21 @@ export function objectsCandidate(
         onClose: () => moves.pick(null),
       };
     case 'nothing_found':
-      return { tone: 'info', line: words.objectsNothing, onClose: moves.closeNote };
+      return {
+        tone: 'info',
+        line: words.objectsNothing,
+        ...(note.flat ? { chips: flatRow(studio, words), fades: false } : {}),
+        onClose: moves.closeNote,
+      };
     case 'no_height_data':
-      return { tone: 'info', line: words.objectsNoData, fades: false, onClose: moves.closeNote };
+      return {
+        tone: 'info',
+        line: words.objectsNoData,
+        // With no height data nothing at all is seen, so the flat things are not named apart.
+        ...(note.flat ? { chips: oldPanelsChip(studio, words) } : {}),
+        fades: false,
+        onClose: moves.closeNote,
+      };
     case 'full':
       return { tone: 'warning', line: words.objectsFull, onClose: moves.closeNote };
     case 'placing':

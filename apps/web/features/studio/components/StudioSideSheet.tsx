@@ -39,6 +39,7 @@ export function StudioSideRows({ facts, side }: { facts: SheetFacts; side: SideS
           shown={side.parapetHeight}
           label={words.rowNumber('parapet_height')}
           waits={side.heightWaits}
+          asksRight={side.heightWaits}
           onSide
         />
       )}

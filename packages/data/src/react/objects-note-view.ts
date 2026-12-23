@@ -1,9 +1,14 @@
 import type { ObjectFoundGroup, ObjectKind } from '@raylinea/domain';
 
+/** `flat`: old solar panels lie too flat to be found and none is on the design, so the person is asked. */
+interface FlatAsked {
+  readonly flat: boolean;
+}
+
 /** What the foot's one note says in this step. */
 export type ObjectsNote =
   /** Found things wait as glass: Add all, Check one by one. */
-  | { readonly kind: 'found'; readonly counts: FoundCounts }
+  | ({ readonly kind: 'found'; readonly counts: FoundCounts } & FlatAsked)
   /** Check one by one: which, of how many, how tall, and why it needs a look. */
   | {
       readonly kind: 'checking';
@@ -22,8 +27,8 @@ export type ObjectsNote =
       readonly widthM: number;
       readonly heightM: number;
     }
-  | { readonly kind: 'nothing_found' }
-  | { readonly kind: 'no_height_data' }
+  | ({ readonly kind: 'nothing_found' } & FlatAsked)
+  | ({ readonly kind: 'no_height_data' } & FlatAsked)
   /** A kind is picked: the next tap places it. */
   | { readonly kind: 'placing'; readonly what: ObjectKind }
   /** The design holds all it can: the add was refused. */

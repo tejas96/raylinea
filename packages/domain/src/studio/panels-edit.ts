@@ -175,7 +175,7 @@ export function rowsAdded(
     const of = copyOf[i];
     return of === undefined ? [] : [{ row: row.id, of }];
   });
-  return steelCopied({ ...named, panels: { ...panels, rows: next } }, copies);
+  return steelCopied(document, { ...named, panels: { ...panels, rows: next } }, copies);
 }
 
 /** The design with some of its rows moved: each stands where its own id says. */

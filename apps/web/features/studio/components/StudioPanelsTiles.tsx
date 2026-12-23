@@ -64,7 +64,9 @@ function LieMakes({
       </span>
     );
   }
-  const [before = '', after = ''] = words.countOf(format.number(laid.fits)).split(FIGURE_SLOT);
+  const [before = '', after = ''] = words
+    .countOf(laid.count, format.number(laid.fits))
+    .split(FIGURE_SLOT);
   return (
     <span className="hg-panels-tile-line">
       {laid.count === laid.fits ? (

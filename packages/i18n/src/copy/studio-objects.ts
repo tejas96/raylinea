@@ -37,6 +37,8 @@ const OBJECTS = {
   noData: /*i18n*/ {
     id: 'This place has no height data, so nothing can be found. Add things with +.',
   },
+  /** The finder sees only what stands up: a line on its own, after what it found. */
+  flat: /*i18n*/ { id: 'Flat things are not seen.' },
   placing: /*i18n*/ { id: 'Tap where the {kind} stands' },
   placeKind: /*i18n*/ { id: 'Place the {kind}' },
   addBuilding: /*i18n*/ { id: 'Add this building · {height}' },
@@ -210,6 +212,8 @@ export function studioObjectsWords(t: T) {
     objectsToRoof: t(OBJECTS.toRoof),
     objectsNothing: t(OBJECTS.nothing),
     objectsNoData: t(OBJECTS.noData),
+    /** The finder never sees what lies flat: old solar panels. */
+    objectsFlat: t(OBJECTS.flat),
     objectsPlacing: (kind: ObjectKind) => t(OBJECTS.placing, { kind: kindInLine(kind) }),
     objectsPlaceKind: (kind: ObjectKind) => t(OBJECTS.placeKind, { kind: kindInLine(kind) }),
     /** A neighbour over a scan building (frame 9): its block, at its height from the scan. */

@@ -34,10 +34,12 @@ export interface WalkOffers {
   /** The paths found that the design has no room for, by group. */
   readonly out: Readonly<Partial<Record<WalkOfferGroup, number>>>;
   readonly look: WalkOffersLook;
-  /** Panels on the roofs offered, in reach of the first walkway with what is there, and of them all. */
+}
+
+/** The site's panels, and those that lie in reach of walkways or of the floor round their own row. */
+export interface WalksReach {
   readonly panels: number;
-  readonly inFirst: number;
-  readonly inAll: number;
+  readonly inReach: number;
 }
 
 export interface WalkAsk {

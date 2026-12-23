@@ -1,5 +1,7 @@
 import type { PanelHold } from './panels';
 import type { SteelFloor } from './steel';
+import type { SteelFault } from './steel-checked';
+import { type SteelMarked, steelMarkedOf } from './steel-marked-worst';
 import type { SteelSaidNote } from './steel-notes-said';
 import type { RoofAsked } from './steel-said';
 
@@ -61,8 +63,8 @@ export type SteelCardNote =
   | { readonly kind: 'coat' }
   /** Block feet start tied into the slab: a cyclone passed near, or the code's wind is this high. */
   | { readonly kind: 'cyclones'; readonly why: SteelTiedWhy }
-  /** How many places the checker marked on the steel (`E25`): the engineer's list names each. */
-  | { readonly kind: 'marked'; readonly count: number }
+  /** The worst place the checker marked on the steel, and how many more: the engineer's list names each (`E25`). */
+  | ({ readonly kind: 'marked' } & SteelMarked)
   /** What the maker said of its tables (`steel-notes-said.ts`). */
   | SteelSaidNote;
 
@@ -104,11 +106,15 @@ export interface SteelNotesInput {
   readonly tied?: SteelTiedWhy;
   /** What the maker said of its tables, as lines (`steelSaidOf`). */
   readonly said: readonly SteelSaidNote[];
-  /** Places the checker marked on the steel. */
-  readonly marked: number;
+  /** What the checker marked on the steel. */
+  readonly faults: readonly SteelFault[];
 }
 
-const rank = (note: SteelCardNote): number => STEEL_NOTE_ORDER.indexOf(note.kind);
+/** A note's place among the notes; too little head room hurts a person, so it stands before all but asbestos. */
+const rank = (note: SteelCardNote): number =>
+  note.kind === 'marked' && note.worst.kind === 'head_room'
+    ? STEEL_NOTE_ORDER.indexOf('no_drill')
+    : STEEL_NOTE_ORDER.indexOf(note.kind);
 
 /** A note's own key among the notes: its kind, and for the maker's lines what they say. */
 export function steelNoteKeyOf(note: SteelCardNote): string {
@@ -212,7 +218,8 @@ export function steelNotesOf(input: SteelNotesInput): readonly SteelCardNote[] {
   if (input.notMade > 0) notes.push({ kind: 'not_made', rows: input.notMade });
   if (level) notes.push({ kind: 'floor_level' });
   if (coatUnknown) notes.push({ kind: 'coat' });
-  if (input.marked > 0) notes.push({ kind: 'marked', count: input.marked });
+  const marked = steelMarkedOf(input.faults, input.said);
+  if (marked !== null) notes.push({ kind: 'marked', ...marked });
   // A slab's thickness the maker waits on says the slab note's own words once.
   const slab = slabUnknown.size > 0;
   notes.push(

@@ -207,10 +207,11 @@ export function rowReplaced(
   const next = rows.flatMap((row) => (row.id === id ? by : [row]));
   if (next.length > PANEL_ROWS_MAX) return null;
   const pieces = rowPiecesOf(parent, by, lay);
-  const replaced = wiringSplit(withRows(document, next), [{ parent, pieces }], rules);
+  const cuts = [{ parent, pieces }];
+  const replaced = wiringSplit(withRows(document, next), cuts, rules);
   const [only, ...more] = by;
   const whole = only?.id === id && only.across === parent.across && more.length === 0;
-  return whole ? replaced : steelSplit(replaced, parent, pieces);
+  return whole ? replaced : steelSplit(document, replaced, cuts);
 }
 
 /**

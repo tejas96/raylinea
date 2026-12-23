@@ -14,7 +14,7 @@ export {
   onLowFrame,
   roofMaterialLike,
 } from './panel-holds';
-export { rowModelOf } from './panel-model';
+export { PANEL_THICK_M, rowModelOf } from './panel-model';
 export {
   type OfferInput,
   type OfferWork,

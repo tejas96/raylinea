@@ -3,7 +3,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { SheetRowKey, SteadyStudio } from '@raylinea/data/react';
 import type { MeasurementSystem, RoofNumber, RoofNumberShown } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
-import { Pressable, ShellGlyph, useFormat } from '@raylinea/ui';
+import { Button, Pressable, ShellGlyph, useFormat } from '@raylinea/ui';
 import type { ReactNode } from 'react';
 import { NumberHead, StudioSheetNumber } from './StudioSheetNumber';
 import { numberShownBy } from './sheet-number-shown';
@@ -113,7 +113,10 @@ function RowLine({
   );
 }
 
-/** A number's row: its slider (or box) and its reset, set on the roof or, on a side, the side. */
+/**
+ * A number's row: its slider (or box) and its reset, set on the roof or, on a side, the side. A guess that
+ * waits (`asksRight`) takes one tap where it is right as it stands: it is then a person's.
+ */
 export function NumberRow({
   facts,
   shown,
@@ -121,6 +124,7 @@ export function NumberRow({
   onSide = false,
   onFace = false,
   waits = false,
+  asksRight = false,
 }: {
   facts: SheetFacts;
   shown: RoofNumberShown;
@@ -129,6 +133,7 @@ export function NumberRow({
   /** A face drawn by hand's own slope: its reset goes back to the roof's. */
   onFace?: boolean;
   waits?: boolean;
+  asksRight?: boolean;
 }) {
   const { studio, units, words } = facts;
   const { moves } = studio;
@@ -166,6 +171,18 @@ export function NumberRow({
         onSet={(value) => moves.setNumber(key, value)}
         onReset={() => moves.resetNumber(key)}
       />
+      {asksRight ? (
+        <span className="hg-sheet-right">
+          <Button
+            variant="secondary"
+            size="md"
+            icon={<ShellGlyph name="check" size="sm" />}
+            onClick={() => moves.setNumber(key, shown.value)}
+          >
+            {words.numberRight(text(shown))}
+          </Button>
+        </span>
+      ) : null}
     </SheetRow>
   );
 }

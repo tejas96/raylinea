@@ -24,12 +24,13 @@ import { type PanelSunMap, panelSunMapOf } from './panel-sun-map';
 import { sunSidesOn } from './panel-sun-side';
 import { tightOf } from './panel-tight';
 import { panelWayOf } from './panel-way';
-import { edgeShutOn, openEdgeOn, wallUncheckedOn, waysOnto } from './panel-way-edges';
+import { edgeShutOn, openEdgeOn, waysOnto } from './panel-way-edges';
 import { cellsWalked, walkedBeside } from './panel-way-floor';
 import { stayingNear } from './panel-way-near';
 import { type WinterGap, winterGapOf } from './panel-winter-gap';
 import { roomWithin } from './panel-work-ground';
 import type { PanelKind } from './panels';
+import { wallUncheckedOn } from './roof-wall-check';
 import type { SunBlockers } from './site-sun-blockers';
 import { type SunSample, yearSunSamples } from './site-sunlight';
 

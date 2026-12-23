@@ -1,5 +1,5 @@
 import type { TranslatedText } from '@raylinea/contracts';
-import type { WalkOffersLook, WalkWhy } from '@raylinea/domain';
+import type { WalkOffersLook, WalksReach, WalkWhy } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import { studioSteelWalkOneWords } from './studio-steel-walks-one';
 
@@ -20,7 +20,7 @@ const TITLE: Readonly<Record<WalkOffersLook, { id: string }>> = {
   tall: /*i18n*/ { id: 'Add a way to clean it?' },
 };
 
-const NOTE: Readonly<Record<WalkOffersLook, { id: string }>> = {
+const NOTE: Readonly<Record<Exclude<WalkOffersLook, 'tall'>, { id: string }>> = {
   floor: /*i18n*/ { id: 'Legs and things keep off every path.' },
   sheet: /*i18n*/ { id: 'No one may step on the sheet or the panels.' },
   tiles: /*i18n*/ { id: 'No one may step on the tiles or the panels.' },
@@ -30,10 +30,16 @@ const NOTE: Readonly<Record<WalkOffersLook, { id: string }>> = {
   fragile: /*i18n*/ {
     id: 'Crawling boards and a lifeline for work off the staging, never the sheet.',
   },
-  tall: /*i18n*/ {
-    id: '{inFirst} of {panels} panels lie within {reach} of the first walkway (a start value). Your engineer sees each part.',
-  },
 };
+/** A tall roof's note counts its panels in reach: some, or all. */
+const REACH = {
+  some: /*i18n*/ {
+    id: '{inReach} of {panels} panels lie within {reach} of these walkways or the floor (a start value). Your engineer sees each part.',
+  },
+  all: /*i18n*/ {
+    id: 'All {panels} panels lie within {reach} of these walkways or the floor (a start value). Your engineer sees each part.',
+  },
+} as const;
 
 const OFFER = {
   failed: /*i18n*/ { id: 'Walkways could not be worked out.' },
@@ -174,8 +180,13 @@ export function studioSteelWalksWords(t: T) {
      */
     title: (look: WalkOffersLook, laid: boolean) =>
       t(look === 'tall' && laid ? TITLE.floor : TITLE[look]),
-    note: (look: WalkOffersLook, reach: { inFirst: number; panels: number; reach: string }) =>
-      t(NOTE[look], reach),
+    /** The sheet's note: on a tall roof, how many panels its walkways bring in reach, once counted. */
+    note: (look: WalkOffersLook, counted: WalksReach | null, reach: string) => {
+      if (look !== 'tall') return t(NOTE[look]);
+      if (counted === null) return null;
+      const { inReach, panels } = counted;
+      return t(inReach === panels ? REACH.all : REACH.some, { inReach, panels, reach });
+    },
     paths: (count: number, wayIn: boolean) =>
       wayIn ? t(OFFER.wayInAnd, { more: count - 1 }) : t(OFFER.paths, { count }),
     failed: t(OFFER.failed),

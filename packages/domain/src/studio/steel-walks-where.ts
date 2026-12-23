@@ -1,3 +1,4 @@
+import type { GroundPoint } from './ground';
 import type { SteelWalk } from './steel-ground';
 import type { WalkId } from './steel-ids';
 import type { LaneRoom } from './steel-walks-clear';
@@ -37,6 +38,14 @@ const TWO_SIDED: ReadonlySet<string> = new Set([
 export const walkAlongRidge = (why: WalkWhy | null, roof: WalkRoof | undefined): boolean =>
   why === 'behind' && roof !== undefined && TWO_SIDED.has(roof.shape);
 
+/** The place people come up on a roof that stands nearest a point, within a walkway's reach of it. */
+function upNear(site: WalkSite, on: string, at: GroundPoint): WalkSite['ups'][number] | undefined {
+  const [near] = site.ups
+    .filter((one) => one.on === on && apart(one.at, at) <= WALK_MEETS_M)
+    .sort((a, b) => apart(a.at, at) - apart(b.at, at));
+  return near;
+}
+
 /**
  * Where each walkway runs, by its id, as it was offered: a floor walkway that starts where people come
  * up is that way in; any other lies along the first lane of its roof it runs beside, as the offer took
@@ -57,9 +66,7 @@ export function walkPlacesOf(
   for (const walk of walks) {
     const [first] = walk.line;
     const up =
-      walk.heightM === undefined && first !== undefined
-        ? site.ups.find((one) => one.on === walk.on && apart(one.at, first) <= WALK_MEETS_M)
-        : undefined;
+      walk.heightM === undefined && first !== undefined ? upNear(site, walk.on, first) : undefined;
     if (up !== undefined) {
       places.set(walk.id, { why: 'way_in', rows: [], door: up.door, ridge: false });
       continue;

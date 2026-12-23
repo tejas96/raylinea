@@ -7,6 +7,7 @@ import type {
   WalkOfferGroup,
   WalkOffersLook,
   WalkStart,
+  WalksReach,
   WalkWhere,
   WalkWhy,
 } from '@raylinea/domain';
@@ -83,10 +84,11 @@ export interface WalksOffersView {
   readonly ticked: number;
   /** The most walkways a design keeps: what the line of those left out says. */
   readonly most: number;
-  /** Panels of the rows, in reach of the first walkway, and of all ticked; the reach, a start value. */
-  readonly panels: number;
-  readonly inFirst: number;
-  readonly inAll: number;
+  /**
+   * The rows' panels and those in reach of the walkways laid and ticked, or of the floor, where the sheet
+   * says it (a tall roof), else `null`; the reach, a start value.
+   */
+  readonly reach: WalksReach | null;
   readonly reachM: number;
   /** How often people come; `null` until asked. */
   readonly use: SteelUse | null;

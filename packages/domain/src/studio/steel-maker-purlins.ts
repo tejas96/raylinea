@@ -71,8 +71,30 @@ export function purlinsOf(ask: SteelRowAsk, bands: readonly SteelBand[], run: St
         clamps.push(...[...new Set(ends)].map((s) => ({ s, band, tier })));
     }
   }
-  if (hand !== undefined) bars.push(...hand.map(({ at, id }) => ({ s: at, ...run, id })));
-  return { bars: bars.sort((p, q) => p.s - q.s), clamps };
+  const gapM = Math.max(0, ...bands.map((band) => band.gapM));
+  const lines =
+    hand === undefined
+      ? joinedBars(bars, gapM)
+      : hand.map(({ at, id }): RunBar => ({ s: at, x0: run.x0, x1: run.x1, id }));
+  return { bars: lines.sort((p, q) => p.s - q.s), clamps };
+}
+
+/** Purlins this near each other, up the table or along it, meet. */
+const MEET_M = 0.01;
+
+/** The purlins of rows side by side in one line, a panel gap apart, made one bar. */
+function joinedBars(bars: readonly RunBar[], gapM: number): RunBar[] {
+  const joined: RunBar[] = [];
+  const nearM = gapM + MEET_M;
+  for (const bar of [...bars].sort((p, q) => p.x0 - q.x0)) {
+    const at = joined.findIndex(
+      (one) => Math.abs(one.s - bar.s) < MEET_M && bar.x0 <= one.x1 + nearM,
+    );
+    const one = joined[at];
+    if (one === undefined) joined.push(bar);
+    else joined[at] = { ...one, x1: Math.max(one.x1, bar.x1) };
+  }
+  return joined;
 }
 
 /**

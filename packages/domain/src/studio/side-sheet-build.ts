@@ -5,12 +5,12 @@ import { gableEnds } from './roof-forms';
 import { roofKindOf, roofSidesOf } from './roof-kind';
 import { type RoofFacts, roofShapeNow, roofSloped } from './roof-levels';
 import type { RoofShape } from './roof-material';
-import { PARAPET_CHECK_ABOVE_M } from './roof-numbers';
 import type { EdgeStretch } from './roof-open-edges';
 import { nameOf, ONE_WAY } from './roof-sheet-build';
 import type { SideRole, SideSheetRows, SideWallWhy } from './roof-sheet-rows';
 import { formPicksOf, glassSideOf, lowSideOf, sideBearing } from './roof-slope-way';
 import { roofNumberOf } from './roof-values';
+import { wallWaitsOn } from './roof-wall-check';
 import type { RoofsWorked } from './roof-worked';
 
 /**
@@ -117,7 +117,7 @@ export function sideSheetRowsOf(
   const role = roofKindOf(roof) === 'hole' ? null : roleOf(document, index, side, facts, latitude);
   const low = role?.kind === 'low' && role.is ? lowSideOf(document, index, facts, latitude) : null;
   const bearing = sideBearing(roof.corners, side);
-  const heightWaits = parapetHeight !== null && parapetHeight.value > PARAPET_CHECK_ABOVE_M;
+  const heightWaits = wallWaitsOn({ document, facts, worked }, index, side);
   return {
     roof: index,
     side,

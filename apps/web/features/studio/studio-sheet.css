@@ -209,6 +209,11 @@
   display: flex;
 }
 
+.hg-sheet-right {
+  display: flex;
+  padding-top: var(--sp-1);
+}
+
 .hg-sheet-reset > .hg-button[data-variant="ghost"] {
   padding-inline: var(--sp-1);
   text-decoration: underline;

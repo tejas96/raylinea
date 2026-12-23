@@ -81,8 +81,8 @@ export type SteelNote =
   | { readonly kind: 'purlins_old'; readonly was: number; readonly tiers: number }
   /** A hand's join of a purlin too near the bar's end, or off it: the bar is joined where it may be. */
   | { readonly kind: 'join_off'; readonly purlin: PartId; readonly at: number }
-  /** The back row of a table of two ways has a frame or a hand of its own, which this table does not use. */
-  | { readonly kind: 'back_own'; readonly row: string; readonly what: 'frame' | 'hand' }
+  /** A row joined to a table's first one has a frame or a hand of its own, which this table does not use. */
+  | { readonly kind: 'joined_own'; readonly row: string; readonly what: 'frame' | 'hand' }
   /** The longest piece people can carry up is shorter than the shortest piece: bars are cut at that. */
   | { readonly kind: 'carry_short'; readonly m: number }
   /** The maker failed on this table: it has no steel, and the other tables stand; `why`, its error's words. */

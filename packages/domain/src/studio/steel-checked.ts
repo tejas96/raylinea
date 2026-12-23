@@ -116,6 +116,12 @@ export type SteelFault =
 
 export type SteelFaultKind = SteelFault['kind'];
 
+/** A fault of a table: a walkway's faults stand on its own sheet. */
+export type SteelRowFault = Extract<SteelFault, { readonly row: number }>;
+
+/** A fault the engineer's list names by itself: the rows' low edges stand together on their own note. */
+export type SteelListedFault = Exclude<SteelRowFault, { readonly kind: 'low_edge' }>;
+
 /** The parts the checker reads as feet: a plate, a mat, a base rail's end, and a roof's own small feet. */
 export type SteelFootPart =
   | 'plate'

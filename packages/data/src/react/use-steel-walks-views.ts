@@ -19,6 +19,7 @@ import type { WalksPage } from './steel-walks-page';
 import { offersViewOf, oneViewOf, shapeViewOf } from './steel-walks-shown';
 import { drawnDraftOf, walkRoomOf, walkWheresOf } from './steel-walks-snap';
 import { NO_WALKS_DRAWN, type WalksSheet } from './steel-walks-view';
+import { useWalksReach } from './use-walks-reach';
 
 /**
  * What the walkways show (`T-M05-005`): the list offered, one walkway's sheet, its shape, a walkway
@@ -67,6 +68,11 @@ export function useWalksViews(input: {
     () => (site === null || !named ? null : walkWheresOf(walks, site, walkRoomOf(facts, use))),
     [site, named, walks, facts, use],
   );
+  const reach = useWalksReach(
+    sheet?.kind === 'offers' ? offers : null,
+    { site, walks, reachM: facts.cleaningReachM },
+    page.unticked,
+  );
   const offersView = useMemo(
     () =>
       offers === null || site === null || where === null || sheet?.kind !== 'offers'
@@ -81,6 +87,7 @@ export function useWalksViews(input: {
             first,
             walks,
             where,
+            reach,
             refreshing: !fresh,
             failed,
           }),
@@ -95,6 +102,7 @@ export function useWalksViews(input: {
       page.raised,
       first,
       walks,
+      reach,
       fresh,
       failed,
     ],

@@ -16,18 +16,13 @@ import {
 import { blocksJoined, type RowFall } from './steel-maker-blocks';
 import { floorAt } from './steel-maker-floor';
 import { frameSteel, NOTHING, type TableMade } from './steel-maker-frame';
-import {
-  MAKER_FRAMES,
-  readyIn,
-  type SteelMakerSite,
-  type SteelRowAsk,
-  type SteelSite,
-} from './steel-maker-input';
+import type { SteelMakerSite, SteelRowAsk, SteelSite } from './steel-maker-input';
 import { lowSteel } from './steel-maker-low';
 import { pergolaSteel } from './steel-maker-pergola';
 import { steelPiecesOf } from './steel-maker-pieces';
 import { roofSteel } from './steel-maker-roof';
 import { type RoofPlans, roofPlansOf } from './steel-maker-roof-plans';
+import { tableMakerOf } from './steel-maker-which';
 
 /**
  * The steel of every table asked (`T-M05-005`), each by the maker of its hold: a tilted frame on legs,
@@ -42,26 +37,21 @@ import { type RoofPlans, roofPlansOf } from './steel-maker-roof-plans';
 /** A table no maker of this build makes. */
 const NOT_MADE: TableMade = { ...NOTHING, notes: [{ kind: 'not_made' }] };
 
-/** The maker of a table, by its frame where that decides, else by how its row is held. */
+/** A table's steel, by the maker that makes it (`tableMakerOf`). */
 function tableSteel(
   pieces: SteelPieces,
   site: SteelMakerSite,
   ask: SteelRowAsk,
   plans: RoofPlans,
 ): TableMade {
-  if (ask.hold === 'walk_under' && ask.frame.ready === 'pergola')
-    return pergolaSteel(pieces, site, ask, plans.pergolas);
-  // A cable frame holds a low frame on a cover as well as a row lying on a sloped roof; rail-less and
-  // in-roof say so themselves where a row does not lie on a roof they take.
-  if (readyIn(MAKER_FRAMES, ask.frame.ready)) return roofSteel(pieces, site, ask, plans);
-  switch (ask.hold) {
-    case 'blocks':
-    case 'bolted':
-    case 'walk_under':
+  switch (tableMakerOf(ask.hold, ask.frame.ready)) {
+    case 'pergola':
+      return pergolaSteel(pieces, site, ask, plans.pergolas);
+    case 'frame':
       return frameSteel(pieces, site, ask);
-    case 'weights':
+    case 'low':
       return lowSteel(pieces, site, ask);
-    case 'flat_on':
+    case 'roof':
       return roofSteel(pieces, site, ask, plans);
     default:
       return NOT_MADE;

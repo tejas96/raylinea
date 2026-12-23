@@ -32,7 +32,7 @@ export interface SteelLost {
    */
   readonly pairs: number;
   readonly why: SteelLostWhy;
-  /** One row changed with panels left under it: how many panels it has now; `null` otherwise. */
+  /** One row changed with panels left under it: how many panels its table has now; `null` otherwise. */
   readonly panels: number | null;
   /** The rows with steel the change leaves as they were. */
   readonly others: number;
@@ -67,6 +67,17 @@ const pairsOf = (hand: SteelHand | undefined): number =>
 
 const panelCount = (row: PanelRow) => row.across * row.up - row.out.length;
 
+/** The panels of the table a row stands in, as All steel counts them. */
+function panelsAt(document: StudioDocument, steel: StudioSteel, id: string): number {
+  const { leadOf, joined } = steelTablesOf(document, steel);
+  const lead = leadOf.get(id) ?? id;
+  const ids = new Set([lead, ...(joined.get(lead) ?? []).map((row) => row.id)]);
+  return panelsOf(document).rows.reduce(
+    (sum, row) => (ids.has(row.id) ? sum + panelCount(row) : sum),
+    0,
+  );
+}
+
 /** Why the rows went, every one of them gone: their roof deleted, the roof laid again, or deleted. */
 function goneWhy(before: StudioDocument, after: StudioDocument, rows: readonly PanelRow[]) {
   const roofs = new Set(after.roofs.map((roof) => roof.id));
@@ -91,34 +102,52 @@ function lostRowsOf(
   );
   const sumOf = (row: PanelRow) => laidOf(row, specOf.get(row.kind));
   const steelAfter = new Map(now.rows.map((row) => [row.row, row]));
-  const hadSteel = new Set(was.rows.map((row) => row.row));
-  // Pieces a row was cut into: new rows that carry a hand.
+  const handBefore = new Map(was.rows.map((row) => [row.row, row.hand]));
+  // The rows a hand's changes went to: a piece of its row, or a row that left its table.
   const pieces = now.rows.filter(
-    (row) => !hadSteel.has(row.row) && row.hand !== undefined && rowAfter.has(row.row),
+    (row) =>
+      row.hand !== undefined && handBefore.get(row.row) === undefined && rowAfter.has(row.row),
   );
   const taken = new Set<string>();
+  const leadWas = steelTablesOf(before, was).leadOf;
+  const leadNow = steelTablesOf(after, now).leadOf;
+  /** A row that stood before took over the hand of its own table alone. */
+  const ofTable = (own: SteelRow, piece: SteelRow) =>
+    !rowBefore.has(piece.row) || (leadWas.get(piece.row) ?? piece.row) === own.row;
+  /** Whether a hand that was in use is kept on a row where another row's is: a row joined to that one. */
+  const outOfUse = (own: SteelRow, kept: SteelRow) =>
+    !leadWas.has(own.row) && leadNow.has(kept.row);
   /** What keeps a hand row's steel after the change: the row itself and its pieces; `null` when unchanged. */
   const keptOf = (own: SteelRow): SteelRow[] | null => {
     const row = rowBefore.get(own.row);
     const stands = rowAfter.get(own.row);
-    // A row whose panels did not change keeps its hand as it is.
-    if (row === undefined || (stands !== undefined && sumOf(stands) === sumOf(row))) return null;
     const same = stands === undefined ? undefined : steelAfter.get(own.row);
-    const free = pieces.filter((piece) => !taken.has(piece.row) && piece.frame === own.frame);
+    // A row whose panels did not change keeps its hand as it is, but where a row left its table or
+    // another row's legs now hold it.
+    const stood = stands !== undefined && row !== undefined && sumOf(stands) === sumOf(row);
+    if (row === undefined || (stood && same?.hand === own.hand && !outOfUse(own, own))) return null;
+    const free = pieces.filter(
+      (piece) => !taken.has(piece.row) && piece.frame === own.frame && ofTable(own, piece),
+    );
     for (const piece of free) taken.add(piece.row);
     return [...(same === undefined ? [] : [same]), ...free];
   };
   const lost: SteelRow[] = [];
   const into: string[] = [];
+  let pairs = 0;
   for (const own of was.rows) {
     const placed = placedOf(own.hand);
     const kept = placed === 0 ? null : keptOf(own);
-    if (kept === null || kept.reduce((sum, each) => sum + placedOf(each.hand), 0) >= placed)
-      continue;
+    if (kept === null) continue;
+    const used = kept.filter((each) => !outOfUse(own, each));
+    if (used.reduce((sum, each) => sum + placedOf(each.hand), 0) >= placed) continue;
     lost.push(own);
     into.push(...kept.map((each) => each.row));
+    // A row still there says all its pairs; one that is gone, those no other row took over.
+    const passed = rowAfter.has(own.row) ? [] : used;
+    pairs += pairsOf(own.hand) - passed.reduce((sum, each) => sum + pairsOf(each.hand), 0);
   }
-  return { lost, into, rowBefore, rowAfter };
+  return { lost, into, pairs, rowBefore, rowAfter };
 }
 
 /**
@@ -131,20 +160,20 @@ export function steelLostOf(before: StudioDocument, after: StudioDocument): Stee
   const now = after.steel;
   if (was === undefined || now === undefined) return null;
   if (before.panels === after.panels && before.roofs === after.roofs) return null;
-  const { lost, into, rowBefore, rowAfter } = lostRowsOf(before, after, was, now);
-  const tables = steelTablesOf(before, was);
+  if (was.rows.every((row) => placedOf(row.hand) === 0)) return null;
+  const { lost, into, pairs, rowBefore, rowAfter } = lostRowsOf(before, after, was, now);
   if (lost.length === 0) return null;
+  const tables = steelTablesOf(before, was);
   const lostRows = lost.flatMap((own) => rowBefore.get(own.row) ?? []);
   const standing = lostRows.filter((row) => rowAfter.has(row.id));
   const [only] = standing;
   const intoSet = new Set(into);
   return {
     rows: lost.map((own) => own.row),
-    numbers: lost.flatMap((own) => steelRowNumberOf(tables, own.row) ?? []),
-    pairs: lost.reduce((sum, own) => sum + pairsOf(own.hand), 0),
+    numbers: [...new Set(lost.flatMap((own) => steelRowNumberOf(tables, own.row) ?? []))],
+    pairs,
     why: standing.length > 0 ? 'changed' : goneWhy(before, after, lostRows),
-    panels:
-      lost.length === 1 && only !== undefined ? panelCount(rowAfter.get(only.id) ?? only) : null,
+    panels: lost.length === 1 && only !== undefined ? panelsAt(after, now, only.id) : null,
     others: now.rows.filter((own) => rowAfter.has(own.row) && !intoSet.has(own.row)).length,
     into,
   };
@@ -152,8 +181,9 @@ export function steelLostOf(before: StudioDocument, after: StudioDocument): Stee
 
 /**
  * The design as the change left it, the question answered: *Keep my legs* keeps what still has a panel
- * over it, *Make it new* (`fresh`) gives the rows back to the maker. Either way their steel is in step
- * with their panels again, and the steel of rows that are gone goes with them.
+ * over it, *Make it new* (`fresh`) gives the rows back to the maker; a delete has no such choice, so what
+ * another row of the table took over stays. Either way their steel is in step with their panels again, and
+ * the steel of rows that are gone goes with them.
  */
 export function steelLostAnswered(
   document: StudioDocument,
@@ -172,7 +202,7 @@ export function steelLostAnswered(
     if (row === undefined) return asked.has(own.row) ? [] : [own];
     if (!into.has(own.row)) return [own];
     const laid = laidOf(row, specOf.get(row.kind));
-    if (!fresh) return [{ ...own, laid }];
+    if (!fresh || lost.why !== 'changed') return [{ ...own, laid }];
     const { hand: _hand, ...plain } = own;
     return [{ ...plain, laid }];
   });

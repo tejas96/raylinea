@@ -182,7 +182,7 @@ export interface SteelRowAsk {
   readonly hand: SteelHand | null;
   /** The side of its roof the table lies on, as the 3D model draws it; `null` on a flat roof. */
   readonly face: SceneFace | null;
-  /** What the table says before any maker: the back row's own frame or hand, which it does not use. */
+  /** What the table says before any maker: another row's own frame or hand, which it does not use. */
   readonly notes?: readonly SteelNote[];
 }
 

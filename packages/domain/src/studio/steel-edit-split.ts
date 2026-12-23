@@ -1,10 +1,13 @@
 import type { StudioDocument } from './document';
 import type { GroundPoint } from './ground';
 import { rowMovedTo, rowReplaced, rowSplit } from './panel-row-edit';
-import type { RowLay } from './panel-rows';
+import { panelSizeOf, type RowLay, rowLayOf } from './panel-rows';
 import type { PanelRow } from './panels';
-import { rowsMoved } from './panels-edit';
+import { panelsOf, rowsMoved } from './panels-edit';
+import type { SteelRow } from './steel';
 import { steelRelaid } from './steel-edit';
+import { handsCarried, type RowFrom } from './steel-follow-hand';
+import { rowStretchOf, steelTablesOf } from './steel-tables';
 import type { WiringRules } from './wiring-lengths';
 
 /**
@@ -51,7 +54,7 @@ const firstNear = (row: Pick<PanelRow, 'across'>, lay: RowLay, atM: number): num
  * The cut in the gap between two panels nearest `atM`, metres along the row: the gap alone stands
  * clear, so the halves part evenly about it (a heat gap at a bar's join).
  */
-export function rowCutNear(row: Pick<PanelRow, 'across'>, lay: RowLay, atM: number): RowCut {
+function rowCutNear(row: Pick<PanelRow, 'across'>, lay: RowLay, atM: number): RowCut {
   const first = firstNear(row, lay, atM);
   const middle = first * pitchOf(lay) - lay.gapM / 2;
   return { first, fromM: middle, toM: middle };
@@ -137,6 +140,76 @@ export function steelSplitAtJoint(
     rowsMoved(split, moved),
     moved.map((piece) => piece.id),
   );
+}
+
+/**
+ * How much wider than a panel gap a heat gap is at least: rows a panel gap apart have their bars in one
+ * piece, and each half's saved place is rounded to the centimetre.
+ */
+const HEAT_PAST_M = 0.025;
+
+/**
+ * How far a half of a row behind may start before its front half: the first legs then still stand under
+ * the front row, whose first panel edge a saved leg is measured from.
+ */
+const BACK_BEFORE_M = 0.45;
+
+/**
+ * A heat gap in a table's long bars, `atM` metres from its leading row's first panel edge: each of its
+ * rows two panels wide or more that runs over that place split at its own panel gap nearest it, the
+ * halves `apartM` apart, or more where a panel gap is near it. The cuts are one change: what a hand
+ * placed goes to the halves once all of them stand. The same design where no row runs over it; `null`
+ * past the rows a design holds.
+ */
+export function steelTableSplitAt(
+  document: StudioDocument,
+  { lead, atM }: { readonly lead: string; readonly atM: number },
+  { newId, apartM }: { readonly newId: () => string; readonly apartM: number },
+  rules: WiringRules,
+): StudioDocument | null {
+  const { rows, kinds } = panelsOf(document);
+  const first = rows.find((row) => row.id === lead);
+  if (first === undefined || document.steel === undefined) return document;
+  const joined = steelTablesOf(document, document.steel).joined.get(lead) ?? [];
+  let placeM = rowStretchOf(first, kinds).fromM + atM;
+  const from = new Map<string, RowFrom>();
+  let now: StudioDocument | null = document;
+  for (const row of [first, ...joined]) {
+    const { fromM, longM } = rowStretchOf(row, kinds);
+    const own = placeM - fromM;
+    const spec = kinds.find((kind) => kind.id === row.kind)?.spec;
+    const size = spec === undefined ? null : panelSizeOf(spec, row.way);
+    if (now === null || size === null || row.across < 2 || own <= 0 || own >= longM) continue;
+    const lay = rowLayOf(row, size);
+    const wideM = Math.max(apartM, lay.gapM + HEAT_PAST_M);
+    const front = row.way === first.way;
+    const cut = rowCutNear(row, lay, front ? own : own + pitchOf(lay) / 2 - BACK_BEFORE_M);
+    // The rows behind are cut where the front line was, not where the bars' join stood.
+    if (front) placeM = fromM + cut.first * pitchOf(lay);
+    const id = newId();
+    now = steelSplitAtJoint(now, row, lay, id, cut, wideM, rules);
+    from.set(row.id, { row, column: 0 }).set(id, { row, column: cut.first });
+  }
+  return now === null ? null : handsShared(document, now, from);
+}
+
+/**
+ * The design with a table's rows cut, each hand as it stood before the first cut given to the halves:
+ * shared after each cut alone, a half's part would wait on a row that a later cut joins again.
+ */
+function handsShared(
+  before: StudioDocument,
+  after: StudioDocument,
+  from: ReadonlyMap<string, RowFrom>,
+): StudioDocument {
+  if (after.steel === undefined || from.size === 0) return after;
+  const was = new Map(before.steel?.rows.map((own) => [own.row, own.hand]));
+  const rows = after.steel.rows.map((own): SteelRow => {
+    const { hand: _hand, ...plain } = own;
+    const hand = was.get(from.get(own.row)?.row.id ?? own.row);
+    return hand === undefined ? plain : { ...plain, hand };
+  });
+  return handsCarried(before, { ...after, steel: { ...after.steel, rows } }, from);
 }
 
 /** How deep a slab bolt goes: its own length, at most this share of the slab. */

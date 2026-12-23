@@ -134,14 +134,14 @@ function waysOf(ground: RowGround, turnDeg: number, tiltDeg: number) {
   };
 }
 
-/** How deep `tiers` panels stand up the tilt, their gaps with them. */
-const deepOf = (tiers: number, size: PanelSize, gapM: number) =>
-  tiers * size.upM + (tiers - 1) * gapM;
+/** How far `count` panels in a line reach, the gaps between them with them. */
+export const panelsLongOf = (count: number, sideM: number, gapM: number): number =>
+  count * sideM + (count - 1) * gapM;
 
 /** A row laid out on its surface. */
 export function rowLayOf(row: Laid, size: PanelSize, ground: RowGround = LEVEL_GROUND): RowLay {
   const gapM = row.gap.metres;
-  const deep = deepOf(row.up, size, gapM);
+  const deep = panelsLongOf(row.up, size.upM, gapM);
   const tiltDeg = row.tilt.degrees;
   const first = waysOf(ground, row.turnDeg, tiltDeg);
   const flat = deep * Math.cos(tiltDeg * RADIANS);
@@ -163,7 +163,7 @@ export function rowLayOf(row: Laid, size: PanelSize, ground: RowGround = LEVEL_G
     across: row.across,
     tiers: row.up,
     sides,
-    wideM: row.across * size.alongM + (row.across - 1) * gapM,
+    wideM: panelsLongOf(row.across, size.alongM, gapM),
     deepM: seen,
     riseM: deep * Math.sin(tiltDeg * RADIANS),
   };

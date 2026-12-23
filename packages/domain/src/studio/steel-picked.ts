@@ -32,6 +32,7 @@ import {
   readyFrameOf,
 } from './steel-ready';
 import { frameLowM, roofFrameOf } from './steel-ready-roofs';
+import { tableLeadsOf } from './steel-tables';
 
 /**
  * The steel a yes on the card writes (`T-M05-005`): each line's rows on its picked frame,
@@ -235,13 +236,24 @@ export function steelPickedOf(
     return frame === null ? [] : [{ ...own, frame: frame.id }];
   };
   const reached = new Set<string>();
-  const steelRows = picks.flatMap(({ line, ready }) =>
-    line.rows.flatMap((id): SteelRow[] => {
+  const picked = new Set(picks.flatMap(({ line }) => line.rows));
+  // A row joined to another in one table stands on that one's frame: none is made for it alone.
+  const leadOf = tableLeadsOf(
+    rows.filter((row) => picked.has(row.id)),
+    kinds,
+  );
+  const frameOn = ({ line, ready }: CardPick, row: PanelRow): SteelFrame | null => {
+    const lead = leadOf.get(row.id);
+    const by = lead !== undefined && line.rows.includes(lead) ? (byId.get(lead) ?? row) : row;
+    const kind = rowFrameOf(line, ready, by);
+    return kind === null ? null : frameFor(kind, by);
+  };
+  const steelRows = picks.flatMap((pick) =>
+    pick.line.rows.flatMap((id): SteelRow[] => {
       reached.add(id);
       if (kept.has(id)) return keptRow(id);
       const row = byId.get(id);
-      const kind = row === undefined ? null : rowFrameOf(line, ready, row);
-      const frame = row === undefined || kind === null ? null : frameFor(kind, row);
+      const frame = row === undefined ? null : frameOn(pick, row);
       if (row === undefined || frame === null) return [];
       const panel = kinds.find((each) => each.id === row.kind)?.spec;
       const hand = standing.get(row.id)?.hand;

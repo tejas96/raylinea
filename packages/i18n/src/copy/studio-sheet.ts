@@ -48,6 +48,7 @@ const SHEET = {
   measuredOutside: /*i18n*/ { id: 'Outside the parapet' },
   measuredInside: /*i18n*/ { id: 'Inside the parapet' },
   checkOnSite: /*i18n*/ { id: 'Check it on site.' },
+  numberRight: /*i18n*/ { id: '{value} is right' },
   floorG: /*i18n*/ { id: 'G' },
   floorUp: /*i18n*/ { id: 'G+{floor}' },
   heightOnFloor: /*i18n*/ { id: '{height} · {floor}' },
@@ -198,6 +199,8 @@ export function studioSheetWords(t: T) {
     measured: (to: LengthsMeasured) =>
       t(to === 'outside' ? SHEET.measuredOutside : SHEET.measuredInside),
     checkOnSite: t(SHEET.checkOnSite),
+    /** The studio's guess for a number, said to be right as it stands: "1.00 m is right". */
+    numberRight: (value: string) => t(SHEET.numberRight, { value }),
     /** A floor under the height slider: G, G+1, … */
     floor: (floor: number) => (floor === 0 ? t(SHEET.floorG) : t(SHEET.floorUp, { floor })),
     /** A height on a floor: "3.0 m · G"; the height already formatted. */

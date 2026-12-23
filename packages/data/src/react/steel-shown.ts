@@ -163,7 +163,7 @@ export function steelFiguresOf(
     notMade: counts.notMade + panelRows.length - rows.length,
     ...(tied === null ? {} : { tied }),
     said: steelSaidOf(got.made.rows, (row) => roofOf.get(row), steelRowsByEngineer(document)),
-    marked: got.faults.length,
+    faults: got.faults,
   });
   const tables = got.made.rows.map((table) => table.rows);
   return { legs, rails, kg, bars, notes, kit: kitOf(got), tables };

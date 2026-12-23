@@ -85,6 +85,7 @@ function OffersSheet({ offers, ...facts }: WalksFacts & { offers: WalksOffersVie
   const title = own.title(offers.look, offers.walks.length > 0);
   const reach = format.steelLength(offers.reachM, facts.units);
   const raised = offers.raised;
+  const note = own.note(offers.look, offers.reach, reach);
   const warn = offers.look === 'sheet' || offers.look === 'tiles' || offers.look === 'fragile';
   return (
     <section
@@ -159,12 +160,12 @@ function OffersSheet({ offers, ...facts }: WalksFacts & { offers: WalksOffersVie
               </>
             )}
           </ul>
-          <p className="hg-walks-note" data-warn={warn}>
-            {warn ? <ShellGlyph name="alert-triangle" size="sm" tone="current" /> : null}
-            <span>
-              {own.note(offers.look, { inFirst: offers.inFirst, panels: offers.panels, reach })}
-            </span>
-          </p>
+          {note === null ? null : (
+            <p className="hg-walks-note" data-warn={warn}>
+              {warn ? <ShellGlyph name="alert-triangle" size="sm" tone="current" /> : null}
+              <span>{note}</span>
+            </p>
+          )}
           {offers.noRule ? <p className="hg-walks-note">{own.noRule}</p> : null}
         </div>
         <div className="hg-panels-foot">

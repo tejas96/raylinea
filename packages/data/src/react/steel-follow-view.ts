@@ -1,8 +1,8 @@
 import type {
   EngineerList,
   SteelAwayNumbers,
-  SteelFault,
   SteelFrameId,
+  SteelListedFault,
   SteelUse,
   SteelWalk,
   WalkwayRule,
@@ -75,13 +75,10 @@ export type EngineerLookAt =
   | { readonly kind: 'roofs' };
 
 /**
- * A mark of the checker as the list names it (`E25`): the fault, its row's number and its leg's along
- * the row (each from 1; `null` where it names no leg), and the panel rows a tap flies to.
+ * A mark of the checker as the list names it (`E25`): the fault, and the panel rows a tap flies to.
  */
 export interface EngineerFault {
-  readonly fault: SteelFault;
-  readonly row: number;
-  readonly leg: number | null;
+  readonly fault: SteelListedFault;
   readonly rows: readonly string[];
 }
 

@@ -8,7 +8,7 @@ import { type RoofFacts, roofHasWalls, roofOwnHeightM, roofShapeNow } from './ro
 import type { RoofCheck, RoofRow } from './roof-list';
 import { type RoofShape, shapePickOf } from './roof-material';
 import { roofNameOf } from './roof-names';
-import { type NumberAt, PARAPET_CHECK_ABOVE_M, type RoofNumber } from './roof-numbers';
+import type { NumberAt, RoofNumber } from './roof-numbers';
 import { type EdgeStretch, parapetNow } from './roof-open-edges';
 import type { RoofKind } from './roof-parts';
 import {
@@ -23,6 +23,7 @@ import { glassSideOf, lowSideOf, sideBearing } from './roof-slope-way';
 import { stairsRowOf } from './roof-stairs-row';
 import { STICKS_OUT_MIN_M, sticksOutM } from './roof-sticks-out';
 import { roofNumberOf } from './roof-values';
+import { wallWaitsOn } from './roof-wall-check';
 import type { RoofsWorked } from './roof-worked';
 
 /**
@@ -141,16 +142,14 @@ function slopeRowOf(
 }
 
 /** The parapet's row and everything about its wall; `null` for a roof with no walls of its own. */
-function parapetRowOf(
-  row: RowFacts,
-  edges: readonly (readonly EdgeStretch[])[],
-): RoofSheetRows['parapet'] {
-  const { document, roof, facts } = row;
+function parapetRowOf(row: RowFacts, worked: RoofsWorked): RoofSheetRows['parapet'] {
+  const { document, index, roof, facts } = row;
   if (!roofHasWalls(roof)) return null;
   const parapet = parapetNow(document, roof, facts);
   const height = numberOf(row, 'parapet_height');
   const thickness = numberOf(row, 'thickness');
   if (height === null || thickness === null) return null;
+  const edges = worked.edges[index] ?? [];
   const walls = edges.some((side) => side.some((stretch) => stretch.wall));
   return {
     allRound: parapet.allRound,
@@ -161,7 +160,7 @@ function parapetRowOf(
     height,
     thickness: parapet.build === 'railing' ? null : thickness,
     measured: parapet.lengthsMeasured,
-    waits: walls && height.value > PARAPET_CHECK_ABOVE_M,
+    waits: wallWaitsOn({ document, facts, worked }, index),
   };
 }
 
@@ -203,7 +202,7 @@ export function roofChecksOf(
     kind: kindRowOf(at),
     material: !hole && roof.material?.confirmed !== true,
     slope: built === null ? null : slopeRowOf(at, built),
-    parapet: parapetRowOf(at, worked.edges[index] ?? []),
+    parapet: parapetRowOf(at, worked),
     crossings: roofCrossingsOf(document, index, facts).length,
   });
 }
@@ -226,7 +225,7 @@ export function roofSheetRowsOf(
   const hole = roofKindOf(roof) === 'hole';
   const kind = kindRowOf(at);
   const slope = built === null ? null : slopeRowOf(at, built);
-  const parapet = parapetRowOf(at, worked.edges[index] ?? []);
+  const parapet = parapetRowOf(at, worked);
   const extras = built === null ? [] : (EXTRAS[shape] ?? []).map((key) => numberOf(at, key));
   const materialWaits = row.material !== null && !row.material.confirmed;
   const crossings = roofCrossingsOf(document, index, facts);

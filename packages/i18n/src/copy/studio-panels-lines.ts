@@ -36,6 +36,12 @@ const LINE = {
     id: 'Over {kw}\u00a0kW. The power company must check first, up to {days} days.',
   },
   checkShort: /*i18n*/ { id: 'Over {kw}\u00a0kW: the power company checks first' },
+  checkLoad: /*i18n*/ {
+    id: '{kw}\u00a0kW on a {load}\u00a0kW connection. The power company must check first, up to {days} days.',
+  },
+  checkLoadShort: /*i18n*/ {
+    id: '{kw}\u00a0kW on a {load}\u00a0kW connection: the power company checks first',
+  },
   nowhereShort: /*i18n*/ { id: 'No {mark} mark in your catalog' },
   noMark: /*i18n*/ { id: 'This panel has no {mark} mark. Net metering needs one.' },
   noIncentive: /*i18n*/ { id: 'No {mark} mark. The subsidy asks for one.' },
@@ -95,6 +101,21 @@ export function panelLineWord(
   return lineWithFigures(t, unmarked, line as LineWithFigures, figures, short);
 }
 
+/** A size the power company checks first: with the connection it is too big for, where that is known. */
+function powerCheckSaid(
+  t: T,
+  { upToKw, days, over }: Extract<PanelLineSaid, { kind: 'power_check' }>,
+  { number }: LineFigures,
+  short: boolean,
+): TranslatedText {
+  if (over === null) return t(short ? LINE.checkShort : LINE.check, { kw: number(upToKw), days });
+  return t(short ? LINE.checkLoadShort : LINE.checkLoad, {
+    kw: number(over.kw),
+    load: number(over.loadKw),
+    days,
+  });
+}
+
 /** The strings of the rows that go; where some stay, no new wiring is offered for the new panels. */
 function stringsSaid(
   t: T,
@@ -127,10 +148,7 @@ function lineWithFigures(
         material: roofMaterialWord(t, line.material),
       });
     case 'power_check':
-      return t(short ? LINE.checkShort : LINE.check, {
-        kw: figures.number(line.upToKw),
-        days: line.days,
-      });
+      return powerCheckSaid(t, line, figures, short);
     case 'no_mark':
       if (!line.nowhere) return t(LINE.noMark, { mark: line.mark });
       return short ? t(LINE.nowhereShort, { mark: line.mark }) : unmarked(line.mark, figures.date);

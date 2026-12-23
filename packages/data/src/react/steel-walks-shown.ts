@@ -17,6 +17,7 @@ import {
   type WalkOffer,
   type WalkOffers,
   type WalkSite,
+  type WalksReach,
   type WalkWhere,
   walkAlongRidge,
   walkKindsOf,
@@ -114,6 +115,8 @@ export function offersViewOf(input: {
   readonly walks: readonly SteelWalk[];
   /** Where each of `walks` runs (`walkWheresOf`). */
   readonly where: (walk: SteelWalk) => WalkWhere;
+  /** What the walkways laid and ticked bring in reach (`useWalksReach`). */
+  readonly reach: WalksReach | null;
   /** The list is of a moment before: it stands, but nothing is added from it. */
   readonly refreshing: boolean;
   /** The newer list could not be worked out: *Try again*; `null` otherwise. */
@@ -124,6 +127,7 @@ export function offersViewOf(input: {
   const anyRaised = offers.offers.some((offer) => offer.draft.heightM !== undefined);
   const views = offers.offers.map((offer) => offerViewOf(offer, site, facts.walkway, unticked));
   const lines = offerLinesOf(offers, views);
+  const ticked = offers.offers.filter((offer) => !unticked.has(offer.key));
   const out = Object.values(offers.out).reduce((sum, n) => sum + (n ?? 0), 0);
   return {
     look: offers.look,
@@ -131,11 +135,9 @@ export function offersViewOf(input: {
     lines,
     found: views.length + out,
     wayIn: views.some((view) => view.why === 'way_in'),
-    ticked: views.filter((view) => view.ticked).length,
+    ticked: ticked.length,
     most: STEEL_WALKS_MAX,
-    panels: offers.panels,
-    inFirst: offers.inFirst,
-    inAll: offers.inAll,
+    reach: input.reach,
     reachM: facts.cleaningReachM,
     use: use ?? null,
     start,

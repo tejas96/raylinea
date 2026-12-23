@@ -19,6 +19,7 @@ export {
   steelMarksOf,
   stockOf,
 } from './steel-cuts';
+export { endClampBoltsOf } from './steel-end-clamps';
 export {
   type SteelCheckInput,
   type SteelFault,
@@ -78,3 +79,4 @@ export { KEEP_IN_M, SPAN_SLACK_M, stationsOf } from './steel-maker-lines';
 export { steelPiecesOf } from './steel-maker-pieces';
 export { placeOf } from './steel-maker-run';
 export { steelSiteOf } from './steel-maker-site';
+export { steelTablesOf } from './steel-tables';

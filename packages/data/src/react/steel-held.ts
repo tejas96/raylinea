@@ -1,6 +1,7 @@
 'use client';
 import {
   type History,
+  handsCarried,
   historyEveryState,
   type StudioDocument,
   steelFramedNew,
@@ -102,8 +103,10 @@ export function steelGuarded(
     return { kind: 'go', history: next };
   }
   if (held !== null) return { kind: 'wait' };
+  // What a hand changed goes with its row where the row left its table.
+  const carried = handsCarried(before.present, steelFramedNew(before.present, next.present));
   // A row this page changed is marked so, so the step's note never says an older app took its steel.
-  const framed = steelMarkedHere(before.present, steelFramedNew(before.present, next.present));
+  const framed = steelMarkedHere(before.present, carried);
   const shown = framed === next.present ? next : { ...next, present: framed };
   const ask = questionOf(before.present, shown.present, rules) ?? asks ?? null;
   return ask === null
