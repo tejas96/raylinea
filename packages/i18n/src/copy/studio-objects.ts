@@ -51,7 +51,7 @@ const OBJECTS = {
   gapClose: /*i18n*/ { id: 'Close, and keep the old gap' },
   full: /*i18n*/ { id: 'This design is full. Remove a thing to add another.' },
   designFull: /*i18n*/ {
-    id: 'This design is full, so that change was not kept. Remove some panels, a roof or a thing to make room.',
+    id: 'This design is full. Put the rest in a second design on this lead.',
   },
   size: /*i18n*/ { id: 'Size' },
   settings: /*i18n*/ { id: 'Settings' },

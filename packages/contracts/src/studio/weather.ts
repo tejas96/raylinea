@@ -37,6 +37,16 @@ const needsDistrict = z.object({ needsDistrict: z.literal(true) });
  */
 const noneWithin = z.object({ none: z.literal(true), withinKm: z.number().positive() });
 
+const metresUp = z.number().nullable().optional();
+/** The air of one station, and how high that station stands above the sea, in metres. */
+const airStation = z.object({
+  lowC: z.number(),
+  highC: z.number(),
+  station: z.string(),
+  km,
+  heightM: metresUp,
+});
+
 const fact = <K extends string, V extends z.ZodTypeAny>(key: K, value: V) =>
   z.object({ key: z.literal(key), value: value.nullable(), ...said });
 
@@ -102,14 +112,20 @@ export const weatherFactSchema = z.discriminatedUnion('key', [
     'rain_hour',
     z.object({ mm: z.number().nonnegative(), years: z.number().positive(), source: z.string() }),
   ),
-  /** The lowest and highest air of one station with a long record. */
-  fact(
-    'heat',
-    z.union([
-      z.object({ lowC: z.number(), highC: z.number(), station: z.string(), km }),
-      noneWithin,
-    ]),
-  ),
+  /**
+   * The lowest and highest air of one station with a long record. The heights and the far stations are
+   * read by the Wiring step (`T-M05-006`); an api from before them sends none.
+   */
+  fact('heat', z.union([airStation, noneWithin])).extend({
+    /** How high the site stands above the sea, in metres; `null` where it is not known. */
+    siteM: metresUp,
+    /**
+     * Where `value` names no air: the nearest stations that kept it, up to
+     * `WEATHER_FAR_STATION_REACH_KM` away, each with who measured it. Empty where there is
+     * none; absent while the search for them has not answered.
+     */
+    far: z.array(airStation.extend({ source: z.string().min(1) })).optional(),
+  }),
   /**
    * The deepest snow a station measured; `none` where the air never fell under
    * `WEATHER_NO_SNOW_ABOVE_C`.

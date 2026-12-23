@@ -23,8 +23,11 @@ or {
     includes "SteelLaid",
     includes "SteelLaidNow",
     includes "PlateKey",
-    includes "RoofLineKey"
+    includes "RoofLineKey",
+    includes "StringId",
+    includes "BoxId",
+    includes "ModelId"
   },
-  $type <: r"(?s)(?:MarketCode|PackVersion|Freshness|SignOff|ObservationWindow|MinorUnits|BasisPoints|ClockTime|SteelFrameId|PartId|WalkId|PergolaId|SizeKey|FootKey|BoltKey|SteelLaid|SteelLaidNow|PlateKey|RoofLineKey)\b.*",
+  $type <: r"(?s)(?:MarketCode|PackVersion|Freshness|SignOff|ObservationWindow|MinorUnits|BasisPoints|ClockTime|SteelFrameId|PartId|WalkId|PergolaId|SizeKey|FootKey|BoltKey|SteelLaid|SteelLaidNow|PlateKey|RoofLineKey|StringId|BoxId|ModelId)\b.*",
   register_diagnostic(span=$cast, message="A brand is never obtained by a cast — call its constructor in packages/domain instead.")
 }

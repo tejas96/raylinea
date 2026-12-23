@@ -1,20 +1,15 @@
 import {
-  BATTERY_CHEMISTRIES,
   type CertificationScheme,
   COMPONENT_KINDS,
   type ComponentKind,
-  optionalPathsOf,
-  PANEL_TECHNOLOGIES,
+  optionalGroupsOf,
   SPEC_FIELDS,
 } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import { NO_WORDS } from './assembled';
-import {
-  type AddItemFieldWords,
-  addItemFieldWords,
-  addItemPhaseWords,
-} from './catalog-add-item-fields';
-import { catalogChemistryOption, catalogKind, catalogTechnology } from './catalog-settings';
+import { specChoices } from './catalog-choice-words';
+import { catalogKind } from './catalog-settings';
+import { type AddItemFieldWords, addItemFieldWords, specGroupWords } from './catalog-spec-words';
 import { numberFieldWords } from './number-field';
 import { SELECT } from './select';
 
@@ -42,6 +37,7 @@ const WORDS = {
   copied: /*i18n*/ { id: 'Copied from the selected item.' },
   modelCopied: /*i18n*/ { id: 'Copied — rename it if your variant differs.' },
   filledFrom: /*i18n*/ { id: 'Filled in from {name}' },
+  notKnown: /*i18n*/ { id: 'Not known' },
   addOptional: /*i18n*/ { id: 'Add optional values' },
   optional: /*i18n*/ { id: 'Optional' },
   optionalAbout: /*i18n*/ { id: 'About the optional values' },
@@ -139,19 +135,17 @@ function specWords(t: T, kind: ComponentKind) {
   const fields: Readonly<Record<string, AddItemFieldWords>> = Object.fromEntries(
     SPEC_FIELDS[kind].map((field) => [field.path, addItemFieldWords(t, field.path)]),
   );
-  const labelOf = (path: string) => fields[path]?.label ?? addItemFieldWords(t, path).label;
+  const groups = optionalGroupsOf(kind);
+  const [only, ...more] = groups;
+  const heads = specGroupWords(t);
   return {
     fields,
     technologyPlaceholder: t(WORDS.technologyPlaceholder),
-    technologies: PANEL_TECHNOLOGIES.map((value) => ({
-      value,
-      label: catalogTechnology(t, value),
-    })),
-    chemistries: BATTERY_CHEMISTRIES.map((value) => ({
-      value,
-      label: catalogChemistryOption(t, value),
-    })),
-    phases: addItemPhaseWords(t),
+    choices: Object.fromEntries(
+      SPEC_FIELDS[kind].map((field) => [field.path, specChoices(t, field)]),
+    ),
+    notKnown: t(WORDS.notKnown),
+    groups: heads,
     mpptWindow: t(WORDS.mpptWindow),
     low: t(WORDS.low),
     high: t(WORDS.high),
@@ -166,9 +160,15 @@ function specWords(t: T, kind: ComponentKind) {
           }
         : null,
     requiredLabels: unique(
-      SPEC_FIELDS[kind].filter((field) => field.required).map((field) => labelOf(field.path)),
+      SPEC_FIELDS[kind]
+        .filter((field) => field.required)
+        .map((field) => addItemFieldWords(t, field.path).label),
     ),
-    optionalLabels: unique(optionalPathsOf(kind).map(labelOf)),
+    // One group's facts by name; more than one, by the heads they stand under.
+    optionalLabels:
+      only !== undefined && more.length === 0
+        ? only.fields.map((field) => addItemFieldWords(t, field.path).label)
+        : groups.map(({ group }) => heads[group]),
   };
 }
 

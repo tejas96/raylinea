@@ -1,6 +1,9 @@
 import type { StudioDocument } from './document';
 import type { PanelFacts, PanelKind } from './panels';
 import { panelsOf } from './panels-edit';
+import { endsOnBox } from './wiring';
+import type { WiringRules } from './wiring-lengths';
+import { wiringRecut } from './wiring-recut';
 
 /**
  * A panel of the design beside what the catalog says of it now (`T-M05-004`, G16): a design never changes
@@ -28,6 +31,8 @@ const FACTS = [
   'clampToMm',
   'clampShortSide',
   'holeSpacingMm',
+  'maxSystemV',
+  'maxFuseA',
 ] as const satisfies readonly (keyof PanelFacts)[];
 
 /** The design's copy with the catalog's numbers, what a person filled in here kept. */
@@ -39,25 +44,41 @@ function kindNow(kind: PanelKind, now: PanelNow): PanelKind {
   return { ...kind, marks: now.marks, spec: { ...now.spec, ...kept } };
 }
 
-/** The catalog has other numbers for this panel than the design's copy. */
+/**
+ * The catalog has other numbers for this panel than the design's copy. A fact missing from the copy (not
+ * there at all, not `null`) is no news:
+ * it was added after the design was saved, and nothing the person sees of the panel changes by it.
+ */
 export function kindIsOld(kind: PanelKind, now: PanelNow): boolean {
   const next = kindNow(kind, now);
   const marks = (some: readonly string[]) => [...some].sort().join();
   return (
     marks(next.marks) !== marks(kind.marks) ||
-    FACTS.some((fact) => (next.spec[fact] ?? null) !== (kind.spec[fact] ?? null))
+    FACTS.some(
+      (fact) =>
+        kind.spec[fact] !== undefined && (next.spec[fact] ?? null) !== (kind.spec[fact] ?? null),
+    )
   );
 }
 
-/** The design with the catalog's numbers for some of its panels, by their id in the design. */
+/**
+ * The design with the catalog's numbers for some of its panels, by their id in the design. Their volts may
+ * be others, so the strings of these panels are cut again where they no longer fit.
+ */
 export function kindsRenewed(
   document: StudioDocument,
   now: ReadonlyMap<string, PanelNow>,
+  rules: WiringRules,
 ): StudioDocument {
   const panels = panelsOf(document);
   const kinds = panels.kinds.map((kind) => {
     const next = now.get(kind.id);
     return next === undefined ? kind : kindNow(kind, next);
   });
-  return { ...document, panels: { ...panels, kinds } };
+  const renewed = { ...document, panels: { ...panels, kinds } };
+  const rows = new Set(panels.rows.filter(({ kind }) => now.has(kind)).map(({ id }) => id));
+  const touched = (document.wiring?.strings ?? []).flatMap(({ to, runs }) =>
+    endsOnBox(to) && runs.some(({ row }) => rows.has(row)) ? [to] : [],
+  );
+  return wiringRecut(renewed, touched, rules);
 }

@@ -1,6 +1,7 @@
 import type { MeasurementSystem } from '../format/pack';
-import type { PictureChoice, PictureStamp, StudioDocument } from './document';
+import type { PictureStamp, StudioDocument } from './document';
 import type { GroundPoint } from './ground';
+import type { PictureChoice } from './pictures';
 import type { DragResult } from './roof-check';
 import type { DraftRefusal } from './roof-draw';
 import type { LengthEntry, LengthInHand } from './roof-entry';

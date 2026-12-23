@@ -3,6 +3,7 @@ import { type GroundPoint, savedPoint } from './ground';
 import {
   PANEL_WAYS_UP_MAX,
   PANELS_OUT_READ_MAX,
+  type PanelFacts,
   type PanelKind,
   type PanelRow,
   type PanelSetup,
@@ -40,12 +41,21 @@ export function panelsReadable(document: StudioDocument): boolean {
   return out <= PANELS_OUT_READ_MAX && safety.waysUp.length <= PANEL_WAYS_UP_MAX;
 }
 
-/** The same panel: from the same catalog item, with the same facts. */
-const sameKind = (a: PanelKind, b: PanelKind): boolean =>
-  a.item === b.item &&
-  a.brand === b.brand &&
-  a.model === b.model &&
-  JSON.stringify(a.spec) === JSON.stringify(b.spec);
+/**
+ * The same panel: from the same catalog item, with the same facts. A fact missing from one of them (not
+ * there at all, not `null`) is no difference: it was added to the spec after that copy was saved, and a second model of one panel would
+ * never share a string with it.
+ */
+function sameKind(a: PanelKind, b: PanelKind): boolean {
+  if (a.item !== b.item || a.brand !== b.brand || a.model !== b.model) return false;
+  const facts = [
+    ...new Set([...Object.keys(a.spec), ...Object.keys(b.spec)]),
+  ] as (keyof PanelFacts)[];
+  return facts.every((fact) => {
+    const [one, other] = [a.spec[fact], b.spec[fact]];
+    return one === undefined || other === undefined || one === other;
+  });
+}
 
 /** The design's own copy of a panel, where it already holds it. */
 export const kindHeld = (document: StudioDocument, kind: PanelKind): PanelKind | null =>

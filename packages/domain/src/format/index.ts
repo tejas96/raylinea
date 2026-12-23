@@ -239,6 +239,13 @@ export {
 } from './vocabulary';
 export { LADDER_GUARD_ISO, ladderGuardOf } from './walkway-rules';
 export {
+  type CableTable,
+  LOAD_COUNTED,
+  type LoadCounted,
+  type StringFacts,
+  type WiringMarketFacts,
+} from './wiring-facts';
+export {
   calendarDayAfter,
   localDate,
   localInstant,

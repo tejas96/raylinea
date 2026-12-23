@@ -17,6 +17,7 @@ import {
   type StudioDocument,
   type StudioView,
   type ViewPlace,
+  type WiringRules,
 } from '@raylinea/domain';
 import { useMemo, useState } from 'react';
 import type { DesignChange } from './panels-commit';
@@ -107,9 +108,11 @@ export function changeOf(
   latest: { readonly current: History<StudioDocument> | null },
   setHistory: (next: History<StudioDocument>) => void,
   queue: { readonly put: (document: StudioDocument) => void },
-  /** Told whether the design is full: a change whose save would pass the api's size limit. */
+  /** Told whether the design is full: a change whose save would pass the studio's size limit (`fitsSave`). */
   full: (on: boolean) => void,
   facts: RoofFacts,
+  /** What the strings on the panels are cut by. */
+  rules: WiringRules,
   /** The steel's guard (`steel-held.ts`): new rows take steel; steel a hand changed is asked of first. */
   steel?: SteelGuard,
 ): DesignChange {
@@ -120,15 +123,16 @@ export function changeOf(
     // place on a picture switched to, in the same step too.
     const ridden = historyWithObjectPlaces(
       latest.current,
-      historyWithRiders(latest.current, historyWithPlacesKept(latest.current, next)),
+      historyWithRiders(latest.current, historyWithPlacesKept(latest.current, next), rules),
       facts,
     );
     const guarded = steel?.check(latest.current, ridden, asks) ?? { kind: 'go', history: ridden };
     if (guarded.kind === 'wait') return false;
     const kept = guarded.kind === 'held' ? guarded.held.shown : guarded.history;
-    // Roofs and things each fit at their caps, but not both at once: a change whose save would pass
-    // the api's size limit is refused here, for every step, and the bar says the design is full.
-    if (!fitsSave(kept.present)) {
+    // Roofs and things each fit at their caps, but not both at once: a change whose save would pass the
+    // studio's size limit is refused here, for every step, and the bar says the design is full; one that
+    // makes a full design smaller is kept.
+    if (!fitsSave(kept.present, latest.current)) {
       full(true);
       return false;
     }
@@ -149,13 +153,14 @@ export function useStudioChanges(
   setHistory: (next: History<StudioDocument>) => void,
   queue: { readonly put: (document: StudioDocument) => void },
   facts: RoofFacts,
+  rules: WiringRules,
 ) {
   // A change refused for the save's size: the bar says so until the next change is kept, or ×.
   const [full, setFull] = useState(false);
   const { guard, ask } = useSteelHeld(latest, setHistory, queue);
   const change = useMemo(
-    () => changeOf(editable, latest, setHistory, queue, setFull, facts, guard),
-    [editable, latest, setHistory, queue, facts, guard],
+    () => changeOf(editable, latest, setHistory, queue, setFull, facts, rules, guard),
+    [editable, latest, setHistory, queue, facts, rules, guard],
   );
   const system = useMemo(
     () => systemChangeOf(editable, setHistory, queue, guard),

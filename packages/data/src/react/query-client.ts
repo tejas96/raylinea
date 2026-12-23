@@ -10,8 +10,9 @@ const MAX_QUERY_RETRIES = 2;
  * be refused again, a validation failure was re-submitted, and a user who navigated away had
  * their cancelled request re-issued. Only a transient failure is worth repeating, and only a
  * read: `DataError.retryable` is set at construction by the layer that knows which it is
- * (network, timeout, 5xx — never cancellation, never a declared 4xx). Mutations never retry,
- * because this layer cannot know whether the first attempt reached the server.
+ * (network, timeout, 5xx — never cancellation, never a declared 4xx, never the long timeout of a
+ * route whose body grows). Mutations never retry, because this layer cannot know whether the
+ * first attempt reached the server.
  */
 function queryRetryPolicy(failureCount: number, error: unknown): boolean {
   return failureCount < MAX_QUERY_RETRIES && error instanceof DataError && error.retryable;

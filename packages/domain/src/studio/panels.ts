@@ -86,6 +86,12 @@ export interface PanelFacts {
    * bolts are sized by it. A design from before it has none: a person types it once on the card.
    */
   readonly frameMm?: number | null;
+  /**
+   * The most volts it may stand in a string, and the largest fuse its string may have (`T-M05-006`). A
+   * design from before the wiring has neither: not known, and a careful guess stands in.
+   */
+  readonly maxSystemV?: number | null;
+  readonly maxFuseA?: number | null;
 }
 
 /**

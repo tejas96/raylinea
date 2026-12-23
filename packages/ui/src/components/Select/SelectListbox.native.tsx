@@ -1,6 +1,6 @@
 import { theme } from '@raylinea/theme';
-import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { type ReactNode, useRef } from 'react';
+import { type LayoutChangeEvent, ScrollView, StyleSheet, View } from 'react-native';
 import { colors } from '../../primitives/Color/colors';
 import { Pressable } from '../../primitives/Pressable/Pressable.native';
 import { Text } from '../../primitives/Text/Text.native';
@@ -8,6 +8,7 @@ import { TONE } from '../../primitives/Tone/tone.native';
 import { renderActionReason } from '../ActionReason/ActionReason.native';
 import { ShellGlyph } from '../AppShell/ShellGlyph.native';
 import type { SelectOption } from './Select.types';
+import { middleOf } from './select-options';
 
 interface NativeSelectListboxProps {
   activeIndex: number;
@@ -30,17 +31,25 @@ export function SelectListbox({
   options,
   value,
 }: NativeSelectListboxProps) {
+  const list = useRef<ScrollView>(null);
+  // The picked option is in view as the list opens, whatever the list's length.
+  const showPicked = ({ nativeEvent: { layout } }: LayoutChangeEvent) =>
+    list.current?.scrollTo({
+      y: middleOf(layout.y, layout.height, maxHeight),
+      animated: false,
+    });
   return (
     /* The web half's popup is a `<ul role="listbox">`. RN HAS NO `listbox`: its `Role` union
        (ViewAccessibility.d.ts) carries `list` and `option` and nothing between them, so `list` is
        the nearest true word and the one the stacked DataTable uses for the same shape. It is a
        CONTAINER role, so it goes on the scroller — never on a row's press target, whose semantics
        belong to the `Pressable` primitive. */
-    <ScrollView role="list" style={{ maxHeight }} contentContainerStyle={styles.content}>
+    <ScrollView ref={list} role="list" style={{ maxHeight }} contentContainerStyle={styles.content}>
       {options.map((option, index) => (
         <OptionRow
           key={option.value}
           active={index === activeIndex}
+          onLayout={index === activeIndex ? showPicked : undefined}
           onPress={() => onCommit(index)}
           option={option}
           selected={option.value === value}
@@ -52,6 +61,7 @@ export function SelectListbox({
 
 interface OptionRowProps {
   active: boolean;
+  onLayout: ((event: LayoutChangeEvent) => void) | undefined;
   onPress: () => void;
   option: SelectOption;
   selected: boolean;
@@ -72,12 +82,12 @@ interface OptionRowProps {
  * word inside `role="listbox"`, so it sits on the row rather than on the press target — the same
  * split `DataTableCard.native` uses for `listitem` inside a list.
  */
-function OptionRow({ active, onPress, option, selected }: OptionRowProps) {
+function OptionRow({ active, onLayout, onPress, option, selected }: OptionRowProps) {
   const disabled = option.disabled === true;
   const reason: ReactNode = disabled ? renderActionReason(option.disabledReason) : null;
   const hasReason = reason !== null;
   return (
-    <View role="option">
+    <View role="option" onLayout={onLayout}>
       <Pressable
         accessibilityLabel={option.label}
         accessibilityState={{ disabled, selected }}

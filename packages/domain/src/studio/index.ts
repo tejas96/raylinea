@@ -17,12 +17,8 @@ export {
   EMPTY_STUDIO_DOCUMENT,
   lengthHeld,
   type NoPictureReason,
-  PICTURE_CHOICES,
-  PICTURE_PLACES,
   PICTURE_SCALE_MAX,
   PICTURE_SCALE_MIN,
-  type PictureChoice,
-  type PicturePlace,
   type PictureStamp,
   pictureNewerThanDrawn,
   pictureUpdatedOver,
@@ -36,7 +32,6 @@ export {
   type ShownPicture,
   SKY_PICTURE_GAPS,
   SKY_PICTURE_SOURCES,
-  SKY_PICTURE_VIEWS,
   type SkyPictureGap,
   type SkyPictureRead,
   type SkyPictureSource,
@@ -86,6 +81,13 @@ export * from './panels-index';
 export * from './pdf-page-pick';
 export * from './picture-lean';
 export * from './picture-places';
+export {
+  PICTURE_CHOICES,
+  PICTURE_PLACES,
+  type PictureChoice,
+  type PicturePlace,
+  SKY_PICTURE_VIEWS,
+} from './pictures';
 export * from './plan-lines';
 export * from './plan-outline';
 export { planSizedByLength, roofsOnPlan } from './plan-sizing';
@@ -272,12 +274,7 @@ export * from './site-view';
 export * from './sky-ground';
 export * from './sky-ground-tiles';
 export { boxWithoutStrip, creditStripOf } from './sky-picture-credit';
-export * from './steel';
-export * from './steel-edit';
-export { steelToCentimetre } from './steel-places';
-export * from './steel-ready';
-export * from './steel-ready-roofs';
-export * from './steel-step';
+export * from './steel-index';
 export { changeStepOf, type StepWalks, undoRedoIn } from './step-history';
 export * from './steps';
 export { STUDIO_CHANGES, type StudioChange, studioChangeOf } from './studio-change';
@@ -298,3 +295,4 @@ export { edgeDepthAhead, groundReachPerMetre, type ViewSpread } from './view-rea
 export * from './views';
 export * from './vocabulary';
 export * from './weather';
+export * from './wiring-index';

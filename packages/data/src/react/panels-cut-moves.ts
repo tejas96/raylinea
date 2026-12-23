@@ -3,16 +3,16 @@ import {
   type PanelsStepEvent,
   panelsTakenOut,
   rowsRaised,
-  type StudioDocument,
 } from '@raylinea/domain';
 import { aKey } from '../client/creation-key';
+import type { PanelsCommit } from './panels-commit';
 import type { PanelsMoves } from './panels-screen-view';
 import type { CutAsks, CutNow } from './use-panel-cut';
 
 /** The ways out for panels that no longer fit (`T-M05-004`, S28): each is one change, one Undo step. */
 export function cutMoves(context: {
   readonly dispatch: (event: PanelsStepEvent) => void;
-  readonly commit: (make: (now: StudioDocument) => StudioDocument | null) => boolean;
+  readonly commit: PanelsCommit;
   readonly faults: readonly PanelFault[];
   readonly asks: CutAsks;
   readonly now: CutNow | null;
@@ -23,12 +23,13 @@ export function cutMoves(context: {
   };
   return {
     openCut: () => dispatch({ type: 'open_cut' }),
-    takeOut: () => done(commit((at) => panelsTakenOut(at, faults, asks.groundUnder, aKey))),
+    takeOut: () =>
+      done(commit((at, rules) => panelsTakenOut(at, faults, asks.groundUnder, aKey, rules))),
     placeElsewhere: () => {
       const kind = asks.wanted?.kind.id;
       if (now === null || kind === undefined || now.elsewhere.length === 0) return;
       const more = now.elsewhere.map((row) => ({ ...row, id: aKey(), kind }));
-      done(commit((at) => panelsTakenOut(at, faults, asks.groundUnder, aKey, more)));
+      done(commit((at, rules) => panelsTakenOut(at, faults, asks.groundUnder, aKey, rules, more)));
     },
     raiseRows: () => {
       const { cut, raiseTo } = asks;

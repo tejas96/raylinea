@@ -1,5 +1,6 @@
 import { type ProvenanceTier, weakestTier } from '../format/qualified';
-import type { PictureChoice, Roof, RoofEdgeTrust, StudioDocument } from './document';
+import type { Roof, RoofEdgeTrust, StudioDocument } from './document';
+import type { PictureChoice } from './pictures';
 import { onPicture } from './roof-length';
 
 /**

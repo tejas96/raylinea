@@ -1,5 +1,6 @@
 import type { Certification, CertificationScheme } from '../certification/pack';
-import { type CatalogSpec, catalogSpecSchema, SPEC_FIELDS } from './specs';
+import type { CatalogSpec, SpecPath } from './spec-shapes';
+import { catalogSpecSchema, SPEC_FIELDS } from './specs';
 import type { ComponentKind } from './vocabulary';
 
 /**
@@ -43,7 +44,7 @@ export interface ItemFieldFailure {
   readonly path: string;
   readonly issue: ItemFieldIssue;
   /** The spec path it is compared with, on an order gate. */
-  readonly than?: string;
+  readonly than?: SpecPath;
 }
 
 /** The create body as `POST /catalog/items` takes it (`ownCatalogItemCreateSchema`). */
@@ -151,7 +152,7 @@ export function draftIsDirty(draft: ItemDraft, opened: ItemDraft): boolean {
 }
 
 /** The kind's optional spec paths, in the envelope's order. */
-export function optionalPathsOf(kind: ComponentKind): readonly string[] {
+export function optionalPathsOf(kind: ComponentKind): readonly SpecPath[] {
   return SPEC_FIELDS[kind].filter((field) => !field.required).map((field) => field.path);
 }
 
@@ -163,10 +164,12 @@ export function optionalFolded(draft: ItemDraft): boolean {
   );
 }
 
+/** The spec as typed. A needed block with nothing typed is there and empty, so each of its fields is said. */
 function rawSpecOf(draft: ItemDraft): Record<string, unknown> {
   const raw: Record<string, unknown> = { kind: draft.kind };
+  const optional = new Set<string>(optionalPathsOf(draft.kind));
   for (const [path, value] of Object.entries(draft.spec)) {
-    if (!isSet(value)) continue;
+    if (!isSet(value) && optional.has(path)) continue;
     const keys = path.split('.');
     const leaf = keys.pop() as string;
     let at = raw;
@@ -174,7 +177,7 @@ function rawSpecOf(draft: ItemDraft): Record<string, unknown> {
       at[key] ??= {};
       at = at[key] as Record<string, unknown>;
     }
-    at[leaf] = value;
+    if (isSet(value)) at[leaf] = value;
   }
   return raw;
 }
@@ -184,10 +187,11 @@ function specFailures(draft: ItemDraft): { spec?: CatalogSpec; failures: ItemFie
   if (parsed.success) return { spec: parsed.data, failures: [] };
   const failures = parsed.error.issues.map((issue): ItemFieldFailure => {
     const path = `spec.${issue.path.join('.')}`;
-    const order = issue.code === 'custom' ? (issue.params as Record<string, string>) : undefined;
+    const order = issue.code === 'custom' ? (issue.params as Record<string, SpecPath>) : undefined;
     if (order?.exceeds !== undefined) return { path, issue: 'exceeds', than: order.exceeds };
     if (order?.atLeast !== undefined) return { path, issue: 'atLeast', than: order.atLeast };
-    const unset = issue.code === 'invalid_type' && issue.received === 'undefined';
+    // A choice of two left open is refused as neither of them, so the draft itself says what is unset.
+    const unset = !isSet(draft.spec[issue.path.join('.')] ?? null);
     return { path, issue: unset ? 'required' : 'invalid' };
   });
   return { failures };

@@ -6,6 +6,18 @@
 
 /** A station's records count up to this far from the pin: farther, its weather is another place's. */
 export const WEATHER_STATION_REACH_KM = 60;
+/**
+ * With no air measured within that, the nearest stations are named up to this far: a string is cut for
+ * the coldest dawn, so a careful guess is worth more there than no number (`T-M05-006`).
+ */
+export const WEATHER_FAR_STATION_REACH_KM = 600;
+/**
+ * The shortest record whose lowest and highest are shown as the place's, and so whose lowest can say "no
+ * snow". A shorter one says nothing.
+ */
+export const WEATHER_LEAST_AIR_YEARS = 10;
+/** How many far stations are named, the nearest first. */
+export const WEATHER_FAR_STATIONS = 3;
 /** Cyclones that passed within this of the pin are named. */
 export const WEATHER_CYCLONE_REACH_KM = 100;
 /** The first year cyclones are named from: the satellite years, when every basin's tracks are whole. */

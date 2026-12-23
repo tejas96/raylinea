@@ -39,7 +39,6 @@ export {
 export * from './copy/card';
 export type { AddItemCaller, AddItemFacts, CatalogAddItemWords } from './copy/catalog-add-item';
 export { catalogAddItemWords, catalogItemAddedToast } from './copy/catalog-add-item';
-export type { AddItemFieldWords } from './copy/catalog-add-item-fields';
 export { catalogItemFailuresOf, catalogItemFailureWords } from './copy/catalog-add-item-fields';
 export { catalogAttributionRowOf, catalogAttributionWords } from './copy/catalog-attribution';
 export { CATALOG_EDITOR, releaseChangeWord } from './copy/catalog-editor';
@@ -50,6 +49,7 @@ export type { ImportRowSubKind, ImportRowWordsFacts } from './copy/catalog-impor
 export { catalogImportRowWords, catalogImportWords } from './copy/catalog-import-rows';
 export * from './copy/catalog-settings';
 export { type CatalogSpecCell, catalogSpecCells } from './copy/catalog-spec-cells';
+export type { AddItemFieldWords } from './copy/catalog-spec-words';
 export * from './copy/catalog-views';
 export type { CatalogListFacts, CatalogRowFacts } from './copy/catalog-words';
 export {

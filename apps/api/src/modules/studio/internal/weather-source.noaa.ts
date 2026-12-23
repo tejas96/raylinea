@@ -47,7 +47,12 @@ const BOX_DIGITS = 3;
 /** Results a page of the station search: GSOD gives one a station-year, so a box holds thousands. */
 const SEARCH_PAGE = 1000;
 const YEAR_MS = 31_557_600_000;
-/** A station's whole record is up to 5 MB, which NOAA's service takes about 15 s to send. */
+/** NOAA counts no more results of one search than this, however many there are. */
+const SEARCH_MOST = 10_000;
+/**
+ * A station's whole record, up to 5 MB, or a search of a wide box: NOAA takes 1 s, and on a slow day more
+ * than a minute.
+ */
 const READ_TIMEOUT_MS = 120_000;
 
 const searchSchema = z.object({
@@ -70,7 +75,7 @@ const DAY = /^\d{4}-\d{2}-\d{2}$/;
 type Kind = 'gust' | 'rainDay' | 'low' | 'high' | 'snow';
 
 /** One NOAA dataset: how its stations and days are asked, and how a day's columns read. */
-interface Dataset {
+export interface Dataset {
   readonly id: string;
   readonly source: StationSource;
   readonly columns: string;
@@ -115,7 +120,7 @@ const GSOD: Dataset = {
 };
 
 /** GHCN-Daily: weather offices' daily records, to this week, one search result a station. */
-const GHCN: Dataset = {
+export const dailyStations: Dataset = {
   id: 'daily-summaries',
   source: 'NOAA GHCN-Daily',
   columns: 'WSFG,TMAX,TMIN,PRCP,SNWD',
@@ -133,7 +138,7 @@ const GHCN: Dataset = {
   }),
 };
 
-interface Found {
+export interface Found {
   readonly id: string;
   readonly name: string;
   readonly latitude: number;
@@ -141,6 +146,105 @@ interface Found {
   readonly years: number;
   /** How many of the dataset's columns it holds: a weather office's station holds them all. */
   readonly columns: number;
+  /** How far from the place it stands. */
+  readonly km: number;
+}
+
+/** Every result of the station search `reachKm` round a place, page by page. */
+async function searched(
+  dataset: Dataset,
+  place: Place,
+  reachKm: number,
+  today: string,
+): Promise<Result[]> {
+  const box = boxRound(place, reachKm);
+  const bbox = [box.north, box.west, box.south, box.east]
+    .map((degrees) => degrees.toFixed(BOX_DIGITS))
+    .join(',');
+  const results: Result[] = [];
+  let count = Number.POSITIVE_INFINITY;
+  while (results.length < count) {
+    const query = new URLSearchParams({
+      dataset: dataset.id,
+      bbox,
+      startDate: '1800-01-01T00:00:00',
+      endDate: `${today}T23:59:59`,
+      limit: String(SEARCH_PAGE),
+      offset: String(results.length),
+    });
+    const page = searchSchema.parse(
+      await (await askOf(`${SEARCH}?${query}`, READ_TIMEOUT_MS)).json(),
+    );
+    results.push(...page.results);
+    count = page.count;
+    // A list cut short is no answer: it would be kept for a year as all the stations there are.
+    const short = page.results.length === 0 && results.length < count;
+    if (short || count >= SEARCH_MOST) {
+      throw new Error(`NOAA named ${results.length} of ${count} stations' years in its search.`);
+    }
+  }
+  return results;
+}
+
+/** The dataset's stations within `reachKm` of a place, in no order. */
+export async function stationsFound(
+  dataset: Dataset,
+  place: Place,
+  reachKm: number,
+  today: string,
+): Promise<Found[]> {
+  const byId = new Map<string, Omit<Found, 'km'>>();
+  const wanted = new Set(dataset.columns.split(','));
+  for (const result of await searched(dataset, place, reachKm, today)) {
+    const [longitude, latitude] = result.location.coordinates;
+    const columns = result.dataTypes.filter((type) => wanted.has(type.id)).length;
+    for (const { id, name } of result.stations) {
+      const years = (byId.get(id)?.years ?? 0) + dataset.yearsOf(result);
+      byId.set(id, { id, name, latitude, longitude, years, columns });
+    }
+  }
+  return [...byId.values()]
+    .map((station) => ({ ...station, km: distanceKm(place, station) }))
+    .filter((station) => station.km <= reachKm);
+}
+
+/** One station's whole record, read for its strongest gust, wettest day, air and snow. */
+export async function stationRead(
+  dataset: Dataset,
+  station: Found,
+  today: string,
+): Promise<KeptStation> {
+  const query = new URLSearchParams({
+    dataset: dataset.id,
+    stations: station.id,
+    dataTypes: dataset.columns,
+    startDate: '1800-01-01',
+    endDate: today,
+    format: 'json',
+    ...dataset.units,
+  });
+  const rows = daysSchema.parse(await (await askOf(`${DATA}?${query}`, READ_TIMEOUT_MS)).json());
+  const days = rows.flatMap((row) => {
+    // A row with no day is no record of one.
+    if (row.DATE === undefined || !DAY.test(row.DATE)) return [];
+    const read = dataset.read(row);
+    // A depth on a day whose lowest air stayed above `WEATHER_NO_SNOW_ABOVE_C` is a broken row.
+    const warm = read.low !== null && read.low > WEATHER_NO_SNOW_ABOVE_C;
+    return [{ day: row.DATE, ...read, snow: warm ? null : read.snow }];
+  });
+  const of = (kind: Kind) => days.map((on) => ({ day: on.day, value: on[kind] }));
+  return {
+    source: dataset.source,
+    name: station.name,
+    latitude: station.latitude,
+    longitude: station.longitude,
+    airDays: days.filter((on) => on.low !== null && on.high !== null).length,
+    gust: backedRecordOf(of('gust'), 'most', backedHigh),
+    rainDay: backedRecordOf(of('rainDay'), 'most', backedHigh),
+    low: backedRecordOf(of('low'), 'least', backedAir),
+    high: backedRecordOf(of('high'), 'most', backedAir),
+    snow: recordOf(of('snow'), 'most', steadySnow),
+  };
 }
 
 /**
@@ -157,9 +261,9 @@ export class NoaaWeather implements WeatherSource {
     const today = dayOf(now);
     // One ask at a time: the service holds the process to five outside asks at once.
     const value: KeptStations = { read: [], unread: [] };
-    for (const dataset of [GSOD, GHCN]) {
+    for (const dataset of [GSOD, dailyStations]) {
       const near = await this.near(dataset, place, today);
-      const read = (station: Found) => this.read(dataset, station, today);
+      const read = (station: Found) => stationRead(dataset, station, today);
       const kept = await stationsRead(dataset.source, near, STATIONS_A_DATASET, read, this.skipped);
       value.read.push(...kept.read);
       value.unread.push(...kept.unread);
@@ -167,89 +271,17 @@ export class NoaaWeather implements WeatherSource {
     return { fact: 'stations', value };
   }
 
-  /** Every result of the station search in the box, page by page. */
-  private async search(dataset: Dataset, box: string, today: string): Promise<Result[]> {
-    const results: Result[] = [];
-    let count = Number.POSITIVE_INFINITY;
-    while (results.length < count) {
-      const query = new URLSearchParams({
-        dataset: dataset.id,
-        bbox: box,
-        startDate: '1800-01-01T00:00:00',
-        endDate: `${today}T23:59:59`,
-        limit: String(SEARCH_PAGE),
-        offset: String(results.length),
-      });
-      const page = searchSchema.parse(await (await askOf(`${SEARCH}?${query}`)).json());
-      if (page.results.length === 0) break;
-      results.push(...page.results);
-      count = page.count;
-    }
-    return results;
-  }
-
   /**
    * The dataset's stations within reach of the place, best first: the long-kept ones that hold the
    * most of what is read — a rain gauge alone holds no air — nearest first, then the short-lived.
    */
   private async near(dataset: Dataset, place: Place, today: string): Promise<Found[]> {
-    const box = boxRound(place, pastPlace(WEATHER_STATION_REACH_KM));
-    const bbox = [box.north, box.west, box.south, box.east]
-      .map((degrees) => degrees.toFixed(BOX_DIGITS))
-      .join(',');
-    const byId = new Map<string, Found>();
-    const wanted = new Set(dataset.columns.split(','));
-    for (const result of await this.search(dataset, bbox, today)) {
-      const [longitude, latitude] = result.location.coordinates;
-      const columns = result.dataTypes.filter((type) => wanted.has(type.id)).length;
-      for (const { id, name } of result.stations) {
-        const years = (byId.get(id)?.years ?? 0) + dataset.yearsOf(result);
-        byId.set(id, { id, name, latitude, longitude, years, columns });
-      }
-    }
-    const within = [...byId.values()]
-      .map((station) => ({ ...station, km: distanceKm(place, station) }))
-      .filter((station) => station.km <= pastPlace(WEATHER_STATION_REACH_KM));
+    const within = await stationsFound(dataset, place, pastPlace(WEATHER_STATION_REACH_KM), today);
     const long = within.filter((station) => station.years >= LONG_YEARS);
     const short = within.filter((station) => station.years < LONG_YEARS);
     return [
       ...long.sort((a, b) => b.columns - a.columns || a.km - b.km),
       ...short.sort((a, b) => b.years - a.years),
     ];
-  }
-
-  /** One station's whole record, read for its strongest gust, wettest day, air and snow. */
-  private async read(dataset: Dataset, station: Found, today: string): Promise<KeptStation> {
-    const query = new URLSearchParams({
-      dataset: dataset.id,
-      stations: station.id,
-      dataTypes: dataset.columns,
-      startDate: '1800-01-01',
-      endDate: today,
-      format: 'json',
-      ...dataset.units,
-    });
-    const rows = daysSchema.parse(await (await askOf(`${DATA}?${query}`, READ_TIMEOUT_MS)).json());
-    const days = rows.flatMap((row) => {
-      // A row with no day is no record of one.
-      if (row.DATE === undefined || !DAY.test(row.DATE)) return [];
-      const read = dataset.read(row);
-      // A depth on a day whose lowest air stayed above `WEATHER_NO_SNOW_ABOVE_C` is a broken row.
-      const warm = read.low !== null && read.low > WEATHER_NO_SNOW_ABOVE_C;
-      return [{ day: row.DATE, ...read, snow: warm ? null : read.snow }];
-    });
-    const of = (kind: Kind) => days.map((on) => ({ day: on.day, value: on[kind] }));
-    return {
-      source: dataset.source,
-      name: station.name,
-      latitude: station.latitude,
-      longitude: station.longitude,
-      airDays: days.filter((on) => on.low !== null && on.high !== null).length,
-      gust: backedRecordOf(of('gust'), 'most', backedHigh),
-      rainDay: backedRecordOf(of('rainDay'), 'most', backedHigh),
-      low: backedRecordOf(of('low'), 'least', backedAir),
-      high: backedRecordOf(of('high'), 'most', backedAir),
-      snow: recordOf(of('snow'), 'most', steadySnow),
-    };
   }
 }

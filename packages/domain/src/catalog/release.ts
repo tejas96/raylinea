@@ -4,7 +4,8 @@ import { isCalendarDate } from '../format/holidays';
 import { canonicalJson } from '../market/payload';
 import { minorUnits } from '../money/minor-units';
 import type { CatalogRate } from './resolve';
-import { type CatalogSpec, catalogSpecSchema } from './specs';
+import type { CatalogSpec } from './spec-shapes';
+import { catalogSpecSchema } from './specs';
 
 /**
  * A catalog release's lines (M01-43): what one publish says about one item, as a before and an

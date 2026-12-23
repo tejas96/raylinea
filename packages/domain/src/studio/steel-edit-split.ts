@@ -5,6 +5,7 @@ import type { RowLay } from './panel-rows';
 import type { PanelRow } from './panels';
 import { rowsMoved } from './panels-edit';
 import { steelRelaid } from './steel-edit';
+import type { WiringRules } from './wiring-lengths';
 
 /**
  * A row split where the slab under it has a joint (`T-M05-005`, `E04`): the two halves of the house
@@ -112,10 +113,11 @@ export function steelSplitAtJoint(
   newId: string,
   cut: RowCut,
   apartM: number,
+  rules: WiringRules,
 ): StudioDocument | null {
   const pieces = rowSplit(row, lay, newId, cut.first);
   if (pieces.length < 2) return document;
-  const split = rowReplaced(document, row.id, pieces, lay);
+  const split = rowReplaced(document, row.id, pieces, lay, rules);
   if (split === null) return null;
   const { u } = axisOf(row, lay);
   // The first half's last panel edge and the second half's first, as the row stood.

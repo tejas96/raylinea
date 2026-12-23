@@ -1,9 +1,13 @@
 import {
+  type FormatPack,
   type History,
   historyAfter,
   panelsReadable,
   type StudioDocument,
   steelReadable,
+  type WiringRules,
+  wiringReadable,
+  wiringRulesOf,
 } from '@raylinea/domain';
 import type { SteelBayQuestion } from './steel-held';
 
@@ -11,11 +15,12 @@ import type { SteelBayQuestion } from './steel-held';
  * One change of the design; `false` where nothing was written: refused (a reader, the save's size, a
  * limit, a question still waiting) or nothing to do. `make` gives the design after it: `null` refuses it
  * as past a limit, and only then does the person hear the design is full; with nothing to do it gives
- * the design as it is, and nothing is said. `asks`: a question the step asks
- * of the change itself — it is shown, and saved only with its answer (`steel-held.ts`).
+ * the design as it is, and nothing is said. `rules`: what the strings on the panels are cut by, for a
+ * change that takes a panel, adds one or numbers them anew (`T-M05-006`). `asks`: a question the step
+ * asks of the change itself — it is shown, and saved only with its answer (`steel-held.ts`).
  */
 export type PanelsCommit = (
-  make: (now: StudioDocument) => StudioDocument | null,
+  make: (now: StudioDocument, rules: WiringRules) => StudioDocument | null,
   asks?: SteelBayQuestion,
 ) => boolean;
 
@@ -44,6 +49,7 @@ export const panelsCommitOf =
     context: {
       readonly latest: { readonly current: History<StudioDocument> | null };
       readonly change: DesignChange;
+      readonly formats: Pick<FormatPack, 'wiring' | 'proposal'>;
       /** A change past a limit of the design: it is full. */
       readonly setFull: (full: boolean) => void;
     },
@@ -52,8 +58,10 @@ export const panelsCommitOf =
   (make, asks) => {
     const at = context.latest.current;
     if (at === null) return false;
-    const made = make(at.present);
-    const next = made !== null && panelsReadable(made) && steelReadable(made) ? made : null;
+    const made = make(at.present, wiringRulesOf(context.formats));
+    const reads =
+      made !== null && panelsReadable(made) && steelReadable(made) && wiringReadable(made);
+    const next = reads ? made : null;
     context.setFull(next === null);
     if (next === null || next === at.present) return false;
     return sameSeen(at.present, next, part) || context.change(historyAfter(at, next), asks);

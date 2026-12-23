@@ -16,8 +16,9 @@
 - **Every failure leaves this package as a `DataError`.** A repository normalises in its own
   `catch`; raw `ZodError`s and ts-rest classes never reach a screen.
 - **Retry is `DataError.retryable`, not a count**, set where the failure is classified:
-  network, timeout and 5xx yes (max 2, reads only); cancellation and a declared 4xx no. Mutations
-  never retry. Never re-add a bare `retry: N`.
+  network, timeout and 5xx yes (max 2, reads only); cancellation, a declared 4xx and the timeout of a
+  route whose body grows (`bodyGrows`: it already waited a minute) no. Mutations never retry. Never
+  re-add a bare `retry: N`.
 - **Read methods take an `AbortSignal` and forward it.** A repository that ignores it makes
   cancellation a lie all the way up.
 - `server` mode forwards only `cookie`, `authorization` and `REQUEST_ID_HEADER` (`src/transport/transport.ts`),

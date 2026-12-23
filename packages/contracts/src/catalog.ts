@@ -203,7 +203,8 @@ export const catalogContract = c.router({
     path: '/catalog/items/:id',
     pathParams: itemParams,
     body: ownCatalogItemWriteSchema,
-    summary: 'Replace an own SKU’s brand, model, specs, claims and preference',
+    summary:
+      'Replace an own SKU’s brand, model, claims, preference and every spec fact the body names; a fact it leaves out keeps its value',
     responses: {
       200: catalogItemSchema,
       ...guarded,

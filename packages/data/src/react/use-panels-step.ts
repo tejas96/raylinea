@@ -175,7 +175,7 @@ export function usePanelsStep(input: PanelsInput): {
   });
 
   const pickerView = pickerViewOf(picking, shelf, layouts.of);
-  const commit = panelsCommitOf({ latest, change: input.change, setFull: input.setFull });
+  const commit = panelsCommitOf(input);
   const place = placeMoves({
     ...{ state, dispatch, latest, commit, asks, card, panel: own, scene },
   });

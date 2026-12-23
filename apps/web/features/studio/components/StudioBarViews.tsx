@@ -4,7 +4,7 @@ import type { RoofBar, StepInHand } from '@raylinea/domain';
 import { type BarFacts, type BarView, message } from './bar-view';
 import { lineUpNote } from './line-up-bar-message';
 import { objectsCandidate } from './objects-bar-note';
-import { panelName } from './panel-name';
+import { panelNews, panelNotes } from './panels-bar-notes';
 import { roofsMoment } from './roof-bar-status';
 import { roofWordsShown } from './roof-words-shown';
 import { StudioKindChips } from './StudioKindChips';
@@ -123,61 +123,6 @@ function startMessage(facts: BarFacts, editor: boolean): BarView | null {
   });
 }
 
-/** What the Panels step says over the canvas (`T-M05-004`), here or in another step. */
-function panelNotes({ studio, words, format }: BarFacts): BarView[] {
-  const notes: BarView[] = [];
-  // A change here left placed panels with no place: said here, and answered in their own step.
-  const { cutNote, cutCount, moves: panels } = studio.panels;
-  if (cutNote) {
-    notes.push(
-      message('panels-cut', {
-        tone: 'warning',
-        line: words.panel.cutTitle(cutCount),
-        act: { label: words.panel.cutLook, onPress: panels.comeBack },
-        onClose: panels.cutSeen,
-        fades: false,
-      }),
-    );
-  }
-  // The catalog moved on since this design took its copy: said once, and taken over on a yes alone.
-  const { news } = studio.panels;
-  if (news !== null && studio.step === 'panels') {
-    const name = panelName(format, news.brand, news.watt);
-    notes.push(
-      message('panels-news', {
-        tone: 'warning',
-        line: words.panel.news(news.what, name),
-        ...(news.what === 'numbers'
-          ? { act: { label: words.panel.newsUse, onPress: panels.useNews } }
-          : {}),
-        onClose: panels.newsSeen,
-        fades: false,
-      }),
-    );
-  }
-  // Why the row in hand went no further, and the one way to have it there all the same.
-  const { row, rowMoves } = studio.panels;
-  const stop = row?.stop ?? null;
-  const many = (row?.rows ?? 0) > 1;
-  if (stop !== null) {
-    notes.push(
-      message('row-stop', {
-        tone: 'warning',
-        line: words.panel.rowStop(stop.why, stop.kind, stop.opens, many),
-        ...(stop.raises
-          ? { act: { label: words.panel.rowRaise, onPress: rowMoves.raiseOver } }
-          : {}),
-        onClose: rowMoves.stopSeen,
-      }),
-    );
-  }
-  // It stays where it was put: what it does to the customer's hot water is said once.
-  if (row?.shadesHeater === true) {
-    notes.push(message('row-heater', { tone: 'warning', line: words.panel.rowShadesHeater(many) }));
-  }
-  return notes;
-}
-
 /** The notes that were over the canvas: someone saved first, the lead is closed, a newer picture. */
 function noteMessages(facts: BarFacts): BarView[] {
   const { studio, words, format } = facts;
@@ -221,7 +166,8 @@ function noteMessages(facts: BarFacts): BarView[] {
       }),
     );
   }
-  return notes;
+  // The last: of two that matter as much the first shows, so what a person just did is said before it.
+  return [...notes, ...panelNews(facts)];
 }
 
 /** A reader who may not change the design, or focus mode's words alone: nothing to press. */

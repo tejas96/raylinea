@@ -2,7 +2,6 @@ import {
   lengthHeld,
   PICTURE_SCALE_MAX,
   PICTURE_SCALE_MIN,
-  type PictureChoice,
   type Roof,
   type RoofEdgeTrust,
   type SetEdgeTrust,
@@ -11,6 +10,7 @@ import {
 import type { GroundPoint } from './ground';
 import { PICTURE_METRES_PER_UNIT_MAX, PICTURE_METRES_PER_UNIT_MIN } from './own-picture';
 import { placesShownOf, shiftsStepped } from './picture-places';
+import type { PictureChoice } from './pictures';
 import { type EditResult, faultOf, roofAt, withRoof } from './roof-check';
 import { SQUARE_EXACT_DEGREES } from './roof-draw';
 import { edgeToCentimetre } from './roof-length-centimetre';

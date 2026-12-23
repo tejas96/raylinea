@@ -1,7 +1,15 @@
 import { type GroundPoint, savedPoint } from './ground';
 import { liesOnSlope } from './panel-holds';
 import { rowEndPulled, rowTierLess, rowTurnedTo } from './panel-row-edit';
-import { cellPlace, columnOf, panelSizeOf, type RowLay, rowCorners, rowLayOf } from './panel-rows';
+import {
+  cellPlace,
+  columnOf,
+  filledCells,
+  panelSizeOf,
+  type RowLay,
+  rowCorners,
+  rowLayOf,
+} from './panel-rows';
 import { rowSurfaceOf } from './panel-stand';
 import type { RowsSet } from './panel-work-numbers';
 import type { HandReady } from './panel-work-ready';
@@ -9,6 +17,7 @@ import type { PanelRow } from './panels';
 import type { PanelFault } from './panels-cut';
 import { panelsOf } from './panels-edit';
 import type { RowStop } from './row-hand';
+import type { RowChange, RowPiece, RowStart } from './row-pieces';
 
 /**
  * One change for several rows in hand (`T-M05-004`, S31): a quarter turn round the middle of those on
@@ -49,39 +58,69 @@ function turnedRound(row: PanelRow, { east, north }: GroundPoint): PanelRow {
   };
 }
 
+/** Rows changed together, and what each of them became: their strings go by it (`rowsRemade`). */
+export interface RowsDrawn extends RowsSet {
+  readonly changes: readonly RowChange[];
+}
+
+/** The row as it was: where every piece that lost nothing starts. */
+const WHOLE: RowStart = { column: 0, tier: 0 };
+/** A row that gave its first tier, or so many of its first columns, starts that much further in. */
+const pieceFrom = (row: PanelRow, start: Partial<RowStart> = {}): RowPiece => ({
+  ...WHOLE,
+  ...start,
+  row,
+});
+
+/** Whether the first or the last tier has no panel left that fits: the places out of it do not count. */
+function tierGone(row: PanelRow, lay: RowLay, cells: readonly number[]): boolean {
+  const gone = new Set(cells);
+  const filled = filledCells(row);
+  return [0, row.up - 1].some((tier) => {
+    const held = filled.filter((cell) => cellPlace(lay, cell).tier === tier);
+    return held.length > 0 && held.every((cell) => gone.has(cell));
+  });
+}
+
 /**
- * A row with some of its panels that do not fit gone; `null` where no shorter one would fit either. One
- * that stands out on both sides gives one column, or one tier, and keeps its middle.
+ * A row with some of its panels that do not fit gone, and how much of its start went with them; `null`
+ * where no shorter one would fit either. One that stands out on both sides gives one column, or one tier,
+ * and keeps its middle.
  */
-function without(row: PanelRow, lay: RowLay, cells: readonly number[]): PanelRow | null {
+function without(row: PanelRow, lay: RowLay, cells: readonly number[]): RowPiece | null {
   const places = cells.map((cell) => {
     const { tier } = cellPlace(lay, cell);
     return { tier, column: columnOf(row, lay, cell) };
   });
   const columns = new Set(places.map(({ column }) => column));
   const last = row.across - 1;
-  if (columns.size > last) {
+  if (columns.size > last || tierGone(row, lay, cells)) {
     if (row.up === 1) return null;
     const tiers = new Set(places.map(({ tier }) => tier));
     const front = tiers.has(0);
     const less = rowTierLess(row, lay, front ? 'front' : 'back');
-    return front && tiers.has(row.up - 1) ? { ...less, at: row.at } : less;
+    const placed = front && tiers.has(row.up - 1) ? { ...less, at: row.at } : less;
+    return pieceFrom(placed, front && less !== row ? { tier: 1 } : {});
   }
   if (columns.has(0) && columns.has(last)) {
-    return { ...rowEndPulled(row, lay, 'last', -1), at: row.at };
+    return pieceFrom({ ...rowEndPulled(row, lay, 'last', -1), at: row.at });
   }
   const fromFirst = Math.max(...columns) + 1;
   const fromLast = row.across - Math.min(...columns);
   return fromFirst < fromLast
-    ? rowEndPulled(row, lay, 'first', -fromFirst)
-    : rowEndPulled(row, lay, 'last', -fromLast);
+    ? pieceFrom(rowEndPulled(row, lay, 'first', -fromFirst), { column: fromFirst })
+    : pieceFrom(rowEndPulled(row, lay, 'last', -fromLast));
 }
 
 /** Rows are drawn in this many times at most; one that still does not fit then stays as it was. */
 const ROUNDS = 12;
 
 /** The rows that do not fit, each drawn in once; of two that meet, one gives way. */
-function givenWay(ready: HandReady, rows: readonly PanelRow[], faults: readonly PanelFault[]) {
+function givenWay(
+  ready: HandReady,
+  pieces: readonly RowPiece[],
+  faults: readonly PanelFault[],
+): readonly RowPiece[] {
   const was = new Map(allOf(ready).map((row) => [row.id, row]));
   const given = new Set<string>();
   const cellsOf = new Map<string, number[]>();
@@ -90,34 +129,53 @@ function givenWay(ready: HandReady, rows: readonly PanelRow[], faults: readonly 
     given.add(fault.row);
     cellsOf.set(fault.row, [...(cellsOf.get(fault.row) ?? []), fault.cell]);
   }
-  return rows.map((row) => {
+  return pieces.map((piece) => {
+    const { row, column, tier } = piece;
     const cells = cellsOf.get(row.id);
     const lay = cells === undefined ? null : layOf(ready, row);
-    if (cells === undefined || lay === null) return row;
-    return without(row, lay, cells) ?? was.get(row.id) ?? row;
+    if (cells === undefined || lay === null) return piece;
+    const less = without(row, lay, cells);
+    if (less === null) return { ...WHOLE, row: was.get(row.id) ?? row };
+    return { row: less.row, column: column + less.column, tier: tier + less.tier };
   });
+}
+
+/** The rows that changed, each beside the row it was. */
+function drawnOf(ready: HandReady, pieces: readonly RowPiece[], stop: RowStop | null): RowsDrawn {
+  const was = new Map(allOf(ready).map((row) => [row.id, row]));
+  const changes = pieces.flatMap((piece): readonly RowChange[] => {
+    const parent = was.get(piece.row.id);
+    return parent === undefined ? [] : [{ parent, pieces: [piece] }];
+  });
+  return { rows: pieces.map(({ row }) => row), stop, changes };
 }
 
 /**
  * Rows as they are asked for, each drawn in until it fits; one that never does stays as it was. `stop`:
  * why not all of them are as asked.
  */
-function drawnIn(ready: HandReady, wanted: readonly PanelRow[]): RowsSet {
+function drawnIn(ready: HandReady, wanted: readonly PanelRow[]): RowsDrawn {
   const was = new Set(allOf(ready));
-  let rows = wanted;
+  let pieces: readonly RowPiece[] = wanted.map((row) => ({ ...WHOLE, row }));
   let stop: RowStop | null = null;
   for (let round = 0; round < ROUNDS; round++) {
-    const faults = ready.faultsOf(rows);
+    const faults = ready.faultsOf(pieces.map(({ row }) => row));
     const [first] = faults;
-    if (first === undefined) return { rows: rows.filter((row) => !was.has(row)), stop };
+    if (first === undefined) {
+      return drawnOf(
+        ready,
+        pieces.filter(({ row }) => !was.has(row)),
+        stop,
+      );
+    }
     stop ??= { why: first.why, with: first.with ?? null };
-    rows = givenWay(ready, rows, faults);
+    pieces = givenWay(ready, pieces, faults);
   }
-  return { rows: [], stop };
+  return drawnOf(ready, [], stop);
 }
 
 /** Every row in hand with another panel, which the design already names; each as long as it fits. */
-export const rowsWithKind = (ready: HandReady, kind: string): RowsSet =>
+export const rowsWithKind = (ready: HandReady, kind: string): RowsDrawn =>
   drawnIn(
     ready,
     allOf(ready).map((row) => ({ ...row, kind, setBy: 'person' })),
@@ -127,7 +185,7 @@ export const rowsWithKind = (ready: HandReady, kind: string): RowsSet =>
  * The rows a quarter turn round: on a flat roof together, round the middle of those on it; on a sloped
  * side each row's panels the other way up, as long as they fit.
  */
-export function rowsQuartered(ready: HandReady): RowsSet {
+export function rowsQuartered(ready: HandReady): RowsDrawn {
   const { scene, design } = ready;
   const sloped = (row: PanelRow) => {
     const roof = design.document.roofs.findIndex(({ id }) => id === row.on);
@@ -160,7 +218,8 @@ export function rowsQuartered(ready: HandReady): RowsSet {
     return middle === undefined ? row : turnedRound(row, middle);
   });
   const stop = ready.stopsAll(turned);
-  return { rows: stop === null ? turned : [], stop };
+  const pieces = stop === null ? turned.map((row) => ({ ...WHOLE, row })) : [];
+  return drawnOf(ready, pieces, stop);
 }
 
 /** How far a copy looks for a free place, in rows. */

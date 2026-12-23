@@ -68,7 +68,7 @@ export function usePanelNews(input: {
     moves: {
       newsSeen: () => setSeen(key),
       useNews: () => {
-        commit((at: StudioDocument) => kindsRenewed(at, found.now));
+        commit((at: StudioDocument, rules) => kindsRenewed(at, found.now, rules));
       },
     },
   };

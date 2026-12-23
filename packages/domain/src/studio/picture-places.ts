@@ -1,15 +1,10 @@
-import {
-  PICTURE_PLACES,
-  type PictureChoice,
-  type PicturePlace,
-  type Roof,
-  type RoofShifts,
-  type StudioDocument,
-} from './document';
+import type { Roof, RoofShifts, StudioDocument } from './document';
 import type { GroundPoint } from './ground';
 import { type PanelsMove, panelsPlaced } from './panel-places';
+import { PICTURE_PLACES, type PictureChoice, type PicturePlace } from './pictures';
 import { roofPlaced, roofToCentimetre } from './roof-move';
 import { steelPlaced } from './steel-places';
+import { wiringPlaced } from './wiring-places';
 
 /**
  * Each roof keeps one shape and its own place on each picture (RFC "Lines go with the picture").
@@ -78,13 +73,15 @@ export function roofsOn(document: StudioDocument, place: PicturePlace): readonly
 }
 
 /**
- * The design with each roof at its place on `place`, its panels and the steel's places with it: an
- * older state read beside the one shown. The things stand where `objectsAtPlaces` reads them.
+ * The design with each roof at its place on `place`, its panels, the steel's places and the inverters on
+ * it with it: an older state read beside the one shown. The things stand where `objectsAtPlaces` reads
+ * them, and what the wiring has on the ground stays.
  */
 export function documentOn(document: StudioDocument, place: PicturePlace): StudioDocument {
   const roofs = roofsOn(document, place);
-  const { panels, steel } = document;
-  if ((panels === undefined && steel === undefined) || place === placesShownOf(document)) {
+  const { panels, steel, wiring } = document;
+  const bare = panels === undefined && steel === undefined && wiring === undefined;
+  if (bare || place === placesShownOf(document)) {
     return { ...document, roofs };
   }
   const shifts = new Map(
@@ -100,6 +97,7 @@ export function documentOn(document: StudioDocument, place: PicturePlace): Studi
     roofs,
     ...(panels === undefined ? {} : { panels: panelsPlaced(panels, moveOn) }),
     ...(steel === undefined ? {} : { steel: steelPlaced(steel, panels?.rows ?? [], moveOn) }),
+    ...(wiring === undefined ? {} : { wiring: wiringPlaced(wiring, { roof: moveOn }) }),
   };
 }
 

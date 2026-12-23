@@ -11,7 +11,8 @@ import {
 import type { CatalogImportCells, CatalogImportField } from './import-columns';
 import { identityOf, productNameOf } from './import-text';
 import type { CatalogItemSource } from './settings-view';
-import { type CatalogSpec, SPEC_FIELDS } from './specs';
+import type { CatalogSpec } from './spec-shapes';
+import { SPEC_FIELDS } from './specs';
 import { COMPONENT_KINDS } from './vocabulary';
 
 /**
@@ -89,14 +90,18 @@ function byIdentity(entries: readonly ImportCatalogEntry[]): Map<string, ImportC
   return index;
 }
 
-/** The spec fields whose cells say something other than the matched item's spec. */
+/**
+ * The spec fields whose cells say something other than the matched item's spec. A fact the item does not
+ * hold is no conflict: the match brings a price, never a spec.
+ */
 function conflictingFields(row: CatalogImportRowInput, spec: CatalogSpec): string[] {
   const kindCell = row.cells.kind;
   const kindDiffers =
     !isBlank(kindCell) && readComponentKind(kindCell, COMPONENT_KINDS) !== spec.kind;
   const fields = SPEC_FIELDS[spec.kind].filter((field) => {
     const cell = row.cells[field.path as CatalogImportField];
-    return !isBlank(cell) && readSpecValue(field, cell) !== specValueAt(spec, field.path);
+    const held = specValueAt(spec, field.path);
+    return !isBlank(cell) && held !== undefined && readSpecValue(field, cell) !== held;
   });
   return [...(kindDiffers ? ['kind'] : []), ...fields.map((field) => field.path)];
 }

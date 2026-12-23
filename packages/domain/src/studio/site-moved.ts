@@ -1,15 +1,17 @@
 import type { Coordinate } from '../format/areas';
-import { EMPTY_STUDIO_DOCUMENT, type PicturePlace, type StudioDocument } from './document';
+import { EMPTY_STUDIO_DOCUMENT, type StudioDocument } from './document';
 import { type GroundPoint, groundOf } from './ground';
 import { objectShiftsStepped } from './object-places';
 import { panelsPlaced } from './panel-places';
 import { panelsCleared, panelsHoldPlace } from './panels-ride';
 import { placesShownOf, shiftsStepped, straightDownShown } from './picture-places';
+import type { PicturePlace } from './pictures';
 import { pastReach } from './roof-check';
 import { roofPlaced } from './roof-move';
 import { ridersPastReach } from './roof-riders';
 import { steelPlaced } from './steel-places';
 import { steelCleared, steelHoldsPlace, steelKeptInStep } from './steel-ride';
+import { shiftsAfterSteps, wiringPlaced } from './wiring-places';
 
 /**
  * How far the pin may move and still be the same site, in metres: a fix onto the right house. The
@@ -51,7 +53,7 @@ function drawingMovedBy(document: StudioDocument, shift: GroundPoint): StudioDoc
     at: stepped(object.at),
     ...(object.outline === undefined ? {} : { outline: object.outline.map(stepped) }),
   }));
-  // So do the panels on them, every roof's by the same step, and the steel's places.
+  // So do the panels on them, every roof's by the same step, the steel's places and the inverters'.
   const panels =
     document.panels === undefined
       ? undefined
@@ -60,9 +62,24 @@ function drawingMovedBy(document: StudioDocument, shift: GroundPoint): StudioDoc
     document.steel === undefined
       ? undefined
       : steelPlaced(document.steel, panels?.rows ?? [], () => ({ place: stepped, turnDeg: 0 }));
+  // A shift points from the place on screen, gone back by `shown`; each picture goes by its own step.
+  const past = (place: PicturePlace): GroundPoint => ({
+    east: stepOf(place).east - shown.east,
+    north: stepOf(place).north - shown.north,
+  });
+  const wiring =
+    document.wiring === undefined
+      ? undefined
+      : wiringPlaced(document.wiring, {
+          roof: () => ({ place: stepped, turnDeg: 0 }),
+          ground: ({ at, shiftBy }) => ({
+            at: stepped(at),
+            shiftBy: shiftsAfterSteps(shiftBy, past),
+          }),
+        });
   if (
     roofs.some((roof) => roof.corners.some(pastReach)) ||
-    ridersPastReach({ objects, panels, steel })
+    ridersPastReach({ objects, panels, steel, wiring })
   ) {
     return null;
   }
@@ -75,30 +92,21 @@ function drawingMovedBy(document: StudioDocument, shift: GroundPoint): StudioDoc
     ...(objects === undefined ? {} : { objects }),
     ...(panels === undefined ? {} : { panels }),
     ...(steel === undefined ? {} : { steel }),
+    ...(wiring === undefined ? {} : { wiring }),
     // Each picture's places go back by its own step: a new `shiftBy`, so they are not kept.
     ...(document.shiftBy === undefined
       ? {}
       : {
-          // A shift points from the roofs on screen, gone back by `shown`; each picture by its own.
           shiftBy: shiftsStepped(
             document,
             placesShownOf(document),
-            (_, place) => ({
-              east: stepOf(place).east - shown.east,
-              north: stepOf(place).north - shown.north,
-            }),
+            (_, place) => past(place),
             (place) => document.shiftBy?.[place] !== undefined,
           ),
         }),
-    // A thing's shift points from its place on screen, gone back by `shown`; each picture by its own.
     ...(document.objectShiftBy === undefined
       ? {}
-      : {
-          objectShiftBy: objectShiftsStepped(document, (place) => ({
-            east: stepOf(place).east - shown.east,
-            north: stepOf(place).north - shown.north,
-          })).objectShiftBy,
-        }),
+      : { objectShiftBy: objectShiftsStepped(document, past).objectShiftBy }),
     ...(ownPicture == null ? {} : { ownPicture: { ...ownPicture, at: back(ownPicture.at) } }),
     ...(plan == null ? {} : { plan: { ...plan, at: back(plan.at) } }),
   });
@@ -108,7 +116,8 @@ function drawingMovedBy(document: StudioDocument, shift: GroundPoint): StudioDoc
  * Another site: nothing of the old place stays — its roofs and what they set on the picture, the
  * photo and plan laid on it, the stairs question passed over and the site's answers (the building
  * changed, the map's line-up, the floors), which would else turn the new site's heights off or lay
- * its scan off its roofs. A picked sky, straight-down or bare picture, how flat roofs wear, the
+ * its scan off its roofs. The wiring goes whole: its air is the old place's, and a string of no panel is
+ * none. A picked sky, straight-down or bare picture, how flat roofs wear, the
  * design's main panel and its steel frames stay: they are the person's choices, not facts of the
  * place; their own photo was the old place's.
  */
@@ -122,14 +131,15 @@ const drawingCleared = (document: StudioDocument): StudioDocument => ({
 });
 
 /**
- * A design holds something of its place: a roof, a thing, panels, steel, a laid photo or plan, or the
- * site's answers.
+ * A design holds something of its place: a roof, a thing, panels, steel, wiring, a laid photo or plan, or
+ * the site's answers.
  */
 const holdsPlace = (document: StudioDocument) =>
   document.roofs.length > 0 ||
   (document.objects?.length ?? 0) > 0 ||
   panelsHoldPlace(document) ||
   steelHoldsPlace(document) ||
+  document.wiring !== undefined ||
   document.ownPicture != null ||
   document.plan != null ||
   document.site !== undefined ||

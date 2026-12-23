@@ -1,8 +1,8 @@
 import type { TranslatedText } from '@raylinea/contracts';
-import type { CatalogSpec, ComponentKind } from '@raylinea/domain';
+import type { CatalogSpec, ComponentKind, SpecPath } from '@raylinea/domain';
 import type { Translator } from '../runtime';
-import { addItemFieldWords, addItemPhaseWords } from './catalog-add-item-fields';
-import { catalogChemistryOption, catalogTechnology } from './catalog-settings';
+import { specChoiceWord } from './catalog-choice-words';
+import { addItemFieldWords } from './catalog-spec-words';
 
 type T = Translator['t'];
 
@@ -17,7 +17,7 @@ export interface CatalogSpecCell {
  * first, then what string sizing and the customer's questions need. An optional fact the item does
  * not carry draws no cell.
  */
-const CELLS: { readonly [Kind in ComponentKind]: readonly string[] } = {
+const CELLS: { readonly [Kind in ComponentKind]: readonly SpecPath<Kind>[] } = {
   panel: ['watt', 'technology', 'vocV', 'iscA', 'warrantyYears', 'weightKg'],
   inverter: ['acKw', 'phases', 'mppt.count', 'maxDcV', 'efficiencyPct', 'warrantyYears'],
   battery: ['usableKwh', 'chemistry', 'powerKw', 'cycleLife', 'warrantyYears', 'weightKg'],
@@ -33,13 +33,8 @@ function valueAt(spec: CatalogSpec, path: string): unknown {
   return (spec as unknown as Readonly<Record<string, unknown>>)[path];
 }
 
-function wordOf(t: T, path: string, value: number, number: (n: number) => string) {
+function wordOf(t: T, path: SpecPath, value: number, number: (n: number) => string) {
   if (path === 'warrantyYears') return t(WARRANTY, { count: value });
-  if (path === 'phases') {
-    return (
-      addItemPhaseWords(t).find((phase) => phase.value === String(value))?.label ?? number(value)
-    );
-  }
   const { unit } = addItemFieldWords(t, path);
   if (unit === null) return number(value);
   /* A percentage sits against its figure; every other symbol stands a space apart. */
@@ -57,14 +52,11 @@ export function catalogSpecCells(
   number: (value: number) => string,
 ): readonly CatalogSpecCell[] {
   return CELLS[spec.kind].flatMap((path) => {
-    const label = addItemFieldWords(t, path).label;
-    if (path === 'technology' && spec.kind === 'panel') {
-      return [{ label, value: catalogTechnology(t, spec.technology) }];
-    }
-    if (path === 'chemistry' && spec.kind === 'battery') {
-      return [{ label, value: catalogChemistryOption(t, spec.chemistry) }];
-    }
     const value = valueAt(spec, path);
-    return typeof value === 'number' ? [{ label, value: wordOf(t, path, value, number) }] : [];
+    if (typeof value !== 'number' && typeof value !== 'string') return [];
+    const { label } = addItemFieldWords(t, path);
+    const chosen = specChoiceWord(t, path, value);
+    if (chosen !== null) return [{ label, value: chosen }];
+    return [{ label, value: typeof value === 'string' ? value : wordOf(t, path, value, number) }];
   });
 }

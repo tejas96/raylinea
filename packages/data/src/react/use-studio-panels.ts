@@ -71,7 +71,7 @@ export function useStudioPanels(input: {
     ...{ stands, shown: onScreen, flat: input.view === 'top', pin: input.pin },
     ...{ document, latest: input.latest, change: input.change, setFull: input.setFull },
     ...{ here, editable: input.editable && !input.lidarOn },
-    ...{ ground, scene, sun, facts: formats.panels, roofFacts: input.facts },
+    ...{ ground, scene, sun, formats, facts: formats.panels, roofFacts: input.facts },
     subject: opened?.subject ?? null,
     loadKw: opened?.site.sanctionedLoadKw ?? null,
     ...{ southern: latitude < 0, faults, leadsBack: input.leadsBack },

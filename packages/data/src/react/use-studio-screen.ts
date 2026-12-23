@@ -70,7 +70,7 @@ export function useStudioScreen(designId: string, formats: FormatPack): StudioSc
   const canEdit = opened?.canEdit === true;
 
   const opening = useStudioDocument(designId, ready, formats);
-  const { documentQuery, history, latest, setHistory, saving, queue, facts } = opening;
+  const { documentQuery, history, latest, setHistory, saving, queue, facts, wiringRules } = opening;
   const [pictureSeen, setPictureSeen] = useState(false);
   const [view, setView] = useState<StudioView>(OPENING_VIEW);
   const units = session.user?.unitPreference ?? 'metric';
@@ -87,7 +87,7 @@ export function useStudioScreen(designId: string, formats: FormatPack): StudioSc
   );
   const editable = editing.kind === 'editor' && saving.kind !== 'saved-first';
 
-  const changes = useStudioChanges(editable, latest, setHistory, queue, facts);
+  const changes = useStudioChanges(editable, latest, setHistory, queue, facts, wiringRules);
   const { change, system, full, setFull, closeFull, steelAsk } = changes;
 
   const document = history?.present ?? null;

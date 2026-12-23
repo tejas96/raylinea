@@ -164,7 +164,7 @@ export function usePanelsSun(input: {
     sunBelow: (percent) => dispatch({ type: 'sun_to', to: { below: Math.round(percent) } }),
     removeShady: () => {
       if (going.length === 0) return;
-      input.commit((now) => panelsTakenOut(now, going, groundUnder, aKey));
+      input.commit((now, rules) => panelsTakenOut(now, going, groundUnder, aKey, rules));
       dispatch({ type: 'sun_to', to: { spot: null } });
     },
   };

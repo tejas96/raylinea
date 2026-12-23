@@ -1,5 +1,6 @@
 import { type HeaderWords, type ImportColumnGuess, importColumnGuesser } from '../import/columns';
 import type { ImportCells } from '../import/mapping';
+import type { SpecPath } from './spec-shapes';
 
 /**
  * The columns an import can fill (`M01-41`), and the guess that places a sheet's headers on them in
@@ -8,49 +9,8 @@ import type { ImportCells } from '../import/mapping';
  * is handed back untouched.
  */
 
-/**
- * The item's identity and price, then every field a kind's spec envelope declares (`specs.ts`), by
- * its dotted path. `import-columns.test.ts` holds this list to the envelopes, so a spec field the
- * import cannot fill is a red test, not a new product that can never be created.
- */
-export const CATALOG_IMPORT_FIELDS = [
-  'kind',
-  'brand',
-  'model',
-  'rate',
-  'watt',
-  'technology',
-  'lengthMm',
-  'widthMm',
-  'vocV',
-  'vmpV',
-  'iscA',
-  'impA',
-  'tempCoeffVocPct',
-  'tempCoeffPmaxPct',
-  'bifacialityPct',
-  'warrantyYears',
-  'weightKg',
-  'acKw',
-  'phases',
-  'mppt.count',
-  'mppt.minV',
-  'mppt.maxV',
-  'mppt.maxCurrentA',
-  'mppt.stringsPerMppt',
-  'maxDcV',
-  'efficiencyPct',
-  'usableKwh',
-  'nominalV',
-  'chemistry',
-  'powerKw',
-  'cycleLife',
-  'depthMm',
-  'heightMm',
-  'ratedAcW',
-  'ratedInputW',
-] as const;
-export type CatalogImportField = (typeof CATALOG_IMPORT_FIELDS)[number];
+/** The item's identity and price, then every fact a kind's spec may carry, by its dotted path. */
+export type CatalogImportField = 'kind' | 'brand' | 'model' | 'rate' | SpecPath;
 
 /** One row's cells by the field each fills, as text — the file's, or the person's fix over it. */
 export type CatalogImportCells = ImportCells<CatalogImportField>;
@@ -63,7 +23,8 @@ export type CatalogImportCells = ImportCells<CatalogImportField>;
  */
 const ENGLISH_ONLY = (...en: string[]): HeaderWords => ({ en });
 
-export const HEADER_WORDS: Readonly<Record<CatalogImportField, HeaderWords>> = {
+/** In the order the columns step lists them. A fact with no entry here does not compile. */
+const HEADER_WORDS: Readonly<Record<CatalogImportField, HeaderWords>> = {
   kind: {
     en: ['kind', 'category', 'product type', 'item type', 'component'],
     hi: ['प्रकार', 'श्रेणी'],
@@ -131,7 +92,67 @@ export const HEADER_WORDS: Readonly<Record<CatalogImportField, HeaderWords>> = {
   heightMm: { en: ['height'], hi: ['ऊंचाई', 'ऊँचाई'], mr: ['उंची'] },
   ratedAcW: ENGLISH_ONLY('rated ac w', 'micro inverter power'),
   ratedInputW: ENGLISH_ONLY('rated input', 'input power'),
+  maxSystemV: ENGLISH_ONLY('max system voltage', 'maximum system voltage', 'system voltage'),
+  maxFuseA: ENGLISH_ONLY('max series fuse', 'maximum series fuse rating', 'series fuse rating'),
+  'mppt.maxShortCircuitA': ENGLISH_ONLY(
+    'max short circuit current per mppt',
+    'mppt short circuit current',
+    'max input short circuit current',
+  ),
+  sort: ENGLISH_ONLY('inverter type'),
+  'smallInputs.count': ENGLISH_ONLY('smaller mppts', 'small mppt count'),
+  'smallInputs.stringsPerMppt': ENGLISH_ONLY('strings per small mppt'),
+  'smallInputs.maxCurrentA': ENGLISH_ONLY('small mppt max current'),
+  'smallInputs.maxShortCircuitA': ENGLISH_ONLY('small mppt short circuit current'),
+  startV: ENGLISH_ONLY('start up voltage', 'startup voltage', 'start voltage'),
+  fullPowerMinV: ENGLISH_ONLY('full power min voltage', 'full load mppt voltage min'),
+  fullPowerMaxV: ENGLISH_ONLY('full power max voltage', 'full load mppt voltage max'),
+  maxPanelKw: ENGLISH_ONLY('max pv power', 'max dc power', 'max pv array power', 'max panel power'),
+  maxAcA: ENGLISH_ONLY('max ac current', 'max output current'),
+  acV: ENGLISH_ONLY('ac voltage', 'nominal ac voltage', 'grid voltage'),
+  dcSwitch: ENGLISH_ONLY('dc switch', 'dc isolator'),
+  surgeDc: ENGLISH_ONLY('dc spd', 'dc surge protection'),
+  surgeAc: ENGLISH_ONLY('ac spd', 'ac surge protection'),
+  'battery.minV': ENGLISH_ONLY('battery min voltage', 'battery port min voltage'),
+  'battery.maxV': ENGLISH_ONLY('battery max voltage', 'battery port max voltage'),
+  'battery.maxA': ENGLISH_ONLY('battery max current', 'max battery current'),
+  'battery.maxKw': ENGLISH_ONLY('battery port power', 'max battery power'),
+  backupKw: ENGLISH_ONLY('backup power', 'eps power'),
+  sideBySideBackup: ENGLISH_ONLY('parallel backup'),
+  'clearance.aboveMm': ENGLISH_ONLY('clearance above'),
+  'clearance.belowMm': ENGLISH_ONLY('clearance below'),
+  'clearance.sideMm': ENGLISH_ONLY('clearance sides', 'side clearance'),
+  'clearance.frontMm': ENGLISH_ONLY('clearance front', 'front clearance'),
+  ip: ENGLISH_ONLY('ip', 'ip rating', 'ip class', 'ingress protection'),
+  outdoor: ENGLISH_ONLY('outdoor', 'outdoor use'),
+  minV: ENGLISH_ONLY('min voltage', 'minimum voltage'),
+  maxV: ENGLISH_ONLY('max voltage', 'maximum voltage'),
+  maxA: ENGLISH_ONLY('max current', 'maximum current'),
+  maxModules: ENGLISH_ONLY('max modules', 'max batteries in parallel'),
+  side: ENGLISH_ONLY('coupling', 'battery coupling'),
+  worksWith: ENGLISH_ONLY('works with', 'compatible inverters', 'compatible brands'),
+  backupSwitch: ENGLISH_ONLY('backup switch', 'transfer switch'),
+  maxSolarKw: ENGLISH_ONLY('max solar inverter', 'max pv inverter in backup'),
+  dcBreaker: ENGLISH_ONLY('dc breaker', 'battery breaker'),
+  panels: ENGLISH_ONLY('panels per unit', 'modules per unit'),
+  minPanelW: ENGLISH_ONLY('min panel power', 'min module power'),
+  maxPanelW: ENGLISH_ONLY('max panel watt', 'max module power'),
+  maxDcA: ENGLISH_ONLY('max dc current'),
+  maxShortCircuitA: ENGLISH_ONLY('max short circuit current'),
+  maxOnLine: ENGLISH_ONLY('max units per branch', 'max units per ac branch'),
+  does: ENGLISH_ONLY('optimiser type', 'optimizer type'),
+  everyPanel: ENGLISH_ONLY('needed on every panel'),
+  fixedV: ENGLISH_ONLY('fixed string voltage'),
+  minInString: ENGLISH_ONLY('min string length', 'minimum string length'),
+  maxInString: ENGLISH_ONLY('max string length', 'maximum string length'),
+  maxStringKw: ENGLISH_ONLY('max power per string', 'max string power'),
 };
+
+/** Every field a column can fill, `kind` first; the first is named so the list is never empty. */
+export const CATALOG_IMPORT_FIELDS: readonly [CatalogImportField, ...CatalogImportField[]] = [
+  'kind',
+  ...(Object.keys(HEADER_WORDS) as CatalogImportField[]).filter((field) => field !== 'kind'),
+];
 
 /** The catalog's guesses: its fields placed by their header words (`import/columns`). */
 export const CATALOG_IMPORT_COLUMNS = importColumnGuesser(CATALOG_IMPORT_FIELDS, HEADER_WORDS);

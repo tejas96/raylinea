@@ -47,6 +47,18 @@
   color: var(--text-secondary);
 }
 
+/* A group stands further from the one above than its head from its own fields. */
+.hg-item-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.hg-item-group > .hg-item-optional-title {
+  margin-top: var(--sp-2);
+}
+
 /* The pre-fill's wait: nine bars of a field's height on the spec grid, the last across both. */
 .hg-loading-bars.hg-item-spec-loading {
   display: grid;

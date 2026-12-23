@@ -1,10 +1,12 @@
-import { PICTURE_PLACES, type PicturePlace, type StudioDocument } from './document';
+import type { StudioDocument } from './document';
 import { type GroundPoint, toCentimetre } from './ground';
 import type { History } from './history';
 import { leanedBack, pictureLeanOf } from './picture-lean';
 import { NO_SHIFT, placesShownOf, roofShiftOn } from './picture-places';
+import { PICTURE_PLACES, type PicturePlace } from './pictures';
 import { type RoofFacts, roofTopsM } from './roof-levels';
 import type { SiteObject } from './site-objects';
+import { wiringSwitched } from './wiring-ride';
 
 /**
  * Each thing a person put on the ground keeps its own place on each picture, as a roof does
@@ -232,7 +234,8 @@ export function objectPlacesTidied(document: StudioDocument): StudioDocument {
 
 /**
  * The design after a change, its ground things at their places: moved to the picture switched to,
- * and their shifts kept only where they mean something. The same design when neither applies.
+ * and their shifts kept only where they mean something. What the wiring has on the ground goes with them,
+ * each to its own place there. The same design when neither applies.
  */
 export function objectPlacesAfter(
   before: StudioDocument,
@@ -240,7 +243,16 @@ export function objectPlacesAfter(
   facts: RoofFacts,
 ): StudioDocument {
   if (placesShownOf(before) === placesShownOf(after)) return objectPlacesTidied(after);
-  return objectsSwitched(ownPlacesOf(before, after), after, facts);
+  const read = ownPlacesOf(before, after);
+  const switched = objectsSwitched(read, after, facts);
+  if (after.wiring === undefined) return switched;
+  const to = placesShownOf(after);
+  return wiringSwitched(switched, {
+    from: placesShownOf(read),
+    to,
+    opened: (place) => read.shiftBy?.[place] !== undefined,
+    guess: groundGuessOn(read, to, facts)(0),
+  });
 }
 
 /**

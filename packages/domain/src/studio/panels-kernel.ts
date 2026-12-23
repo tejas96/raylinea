@@ -92,7 +92,12 @@ export {
   rowPulledAt,
 } from './panel-work-hand';
 export { rowsKeepWay } from './panel-work-lines';
-export { rowsCopyFree, rowsQuartered, rowsWithKind } from './panel-work-many';
+export {
+  type RowsDrawn,
+  rowsCopyFree,
+  rowsQuartered,
+  rowsWithKind,
+} from './panel-work-many';
 export {
   type RowsSet,
   rowNumbersOf,

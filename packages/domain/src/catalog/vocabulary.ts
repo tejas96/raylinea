@@ -3,10 +3,7 @@
  * them as pgEnums (`T-M01-027`), so a member added here is added to both in the same change.
  */
 
-/**
- * What a catalog item is. Micro-inverters and optimisers are ordinary members (`M01-45`); v1 holds
- * them as items only, with no electrical model behind them (M05's recorded non-goal).
- */
+/** What a catalog item is. Micro-inverters and optimisers are ordinary members (`M01-45`). */
 export const COMPONENT_KINDS = [
   'panel',
   'inverter',
@@ -54,7 +51,3 @@ export const PANEL_TECHNOLOGIES = [
   'thin_film',
 ] as const;
 export type PanelTechnology = (typeof PANEL_TECHNOLOGIES)[number];
-
-/** `custom` carries the person's own words beside it (`M06-30`): a chemistry no member names. */
-export const BATTERY_CHEMISTRIES = ['lfp', 'nmc', 'lead_acid', 'custom'] as const;
-export type BatteryChemistry = (typeof BATTERY_CHEMISTRIES)[number];

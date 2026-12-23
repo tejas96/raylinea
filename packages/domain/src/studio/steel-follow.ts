@@ -1,7 +1,8 @@
 import { MM_PER_M } from '../format/measurement';
 import type { StudioDocument } from './document';
-import { panelSizeOf, type RowLay, rowLayOf } from './panel-rows';
+import { panelSizeOf, rowLayOf } from './panel-rows';
 import type { PanelRow } from './panels';
+import { type RowPiece, rowPitchM } from './row-pieces';
 import {
   laidInStep,
   laidOf,
@@ -25,47 +26,10 @@ import { handChangedOn } from './steel-hand-side';
  * (`steelSplitAtJoint`): its pieces are never named.
  */
 
-/** A piece of a row, and where its first panel edge stood along the row it was cut from, in metres. */
-export interface RowPiece {
-  readonly row: PanelRow;
-  readonly fromM: number;
-}
-
 /** A line standing on a piece's edge is still on it. */
 const EDGE_M = 1e-6;
 /** A place along a row, measured again, kept to the millimetre. */
 const toMm = (metres: number) => Math.round(metres * MM_PER_M) / MM_PER_M;
-
-/**
- * Where a piece's first panel edge stood along the row it was cut from: a piece stands where its own
- * columns stood, so its middle tells which they were (`rowStretch`).
- */
-export function pieceFromM(parent: PanelRow, piece: PanelRow, lay: RowLay): number {
-  const pitch = lay.size.alongM + lay.gapM;
-  const along = lay.sides[0]?.along;
-  const flat = along === undefined ? 0 : along.east ** 2 + along.north ** 2;
-  if (along === undefined || flat === 0 || pitch <= 0) return 0;
-  const by =
-    ((piece.at.east - parent.at.east) * along.east +
-      (piece.at.north - parent.at.north) * along.north) /
-    flat;
-  return Math.round(by / pitch + (parent.across - piece.across) / 2) * pitch;
-}
-
-/**
- * Each row in a row's place as a piece of it, on `lay`, the row's own. A piece that kept the row's id
- * and its columns was moved or turned whole: it starts where the row started, however far it went.
- */
-export function rowPiecesOf(
-  parent: PanelRow,
-  rows: readonly PanelRow[],
-  lay: RowLay,
-): readonly RowPiece[] {
-  return rows.map((row) => ({
-    row,
-    fromM: row.id === parent.id && row.across === parent.across ? 0 : pieceFromM(parent, row, lay),
-  }));
-}
 
 /** A piece's stretch of the row it was cut from, in metres along it, and the lines standing on it. */
 interface Cut {
@@ -136,8 +100,11 @@ export function steelSplit(
   if (steel === undefined || before === undefined || pieces.length === 0) return document;
   const spec = panels?.kinds.find((kind) => kind.id === parent.kind)?.spec;
   const { hand, ...plain } = before;
-  const cuts = pieces.map(({ row, fromM }): Cut => {
+  const own = spec === undefined ? null : panelSizeOf(spec, parent.way);
+  const pitch = own === null ? 0 : rowPitchM(rowLayOf(parent, own));
+  const cuts = pieces.map(({ row, column }): Cut => {
     const size = spec === undefined ? null : panelSizeOf(spec, row.way);
+    const fromM = column * pitch;
     // A panel of no known size: every line from the piece's first edge on stays.
     const lengthM = size === null ? Number.POSITIVE_INFINITY : rowLayOf(row, size).wideM;
     const lines = new Set(

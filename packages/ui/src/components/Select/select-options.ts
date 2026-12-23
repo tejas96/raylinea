@@ -26,6 +26,11 @@ export function openingIndex(options: readonly SelectOption[], value: string | u
   );
 }
 
+/** How far a list scrolls for the option at `top` to stand in its middle; the list stops at its ends. */
+export function middleOf(top: number, height: number, listHeight: number): number {
+  return Math.max(0, top - (listHeight - height) / 2);
+}
+
 /** The option a commit at `index` takes, or none: a disabled option refuses the commit. */
 export function committableOption(
   options: readonly SelectOption[],

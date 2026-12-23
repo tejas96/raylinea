@@ -1,6 +1,7 @@
 import type { GroundPoint } from './ground';
 import type { LaidPicture, LaidPlan } from './own-picture';
 import type { StudioPanels } from './panels';
+import type { PictureChoice, PicturePlace } from './pictures';
 import type { FlatRoofWear } from './roof-look-kinds';
 import type {
   RoofColourSet,
@@ -18,6 +19,7 @@ import type {
 import type { SiteDataKept } from './site-data';
 import type { SiteObject } from './site-objects';
 import type { StudioSteel } from './steel';
+import type { StudioWiring } from './wiring';
 
 /**
  * The design document: everything a person makes in the studio, stored whole, one per design. It
@@ -28,34 +30,9 @@ import type { StudioSteel } from './steel';
 /** The document's shape version. A reader meets only the versions it knows how to read. */
 export const STUDIO_DOCUMENT_SCHEMA = 1 as const;
 
-/**
- * The pictures a roof can be drawn on: the sky picture a map service gives, the company's own
- * photo, drone map or plan, or none — a roof then has its typed size alone.
- */
-export const PICTURE_CHOICES = ['sky', 'own', 'none'] as const;
-export type PictureChoice = (typeof PICTURE_CHOICES)[number];
-
 /** Google's sky picture, or the straight-down picture from Google's height data (part g). */
 export const SKY_PICTURE_SOURCES = ['google', 'google_solar'] as const;
 export type SkyPictureSource = (typeof SKY_PICTURE_SOURCES)[number];
-
-/**
- * The views of the sky picture besides the sky picture itself: Google's straight-down picture from
- * the site's height data, where a tall wall stands where it is (part g). The screen asks the sky
- * picture route for it by name.
- */
-export const SKY_PICTURE_VIEWS = ['straight_down'] as const;
-
-/**
- * The pictures that keep each roof's own place (RFC "Lines go with the picture"): the sky picture,
- * its straight-down view and the company's own. A roof's shape is one on every picture; only its
- * place may differ. No picture keeps no place of its own.
- */
-export const PICTURE_PLACES = ['sky', ...SKY_PICTURE_VIEWS, 'own'] as const satisfies readonly (
-  | PictureChoice
-  | (typeof SKY_PICTURE_VIEWS)[number]
-)[];
-export type PicturePlace = (typeof PICTURE_PLACES)[number];
 
 /** Each roof's shift from its place in `roofs`, by roof id; a roof with none is not shifted. */
 export type RoofShifts = Readonly<Record<string, GroundPoint>>;
@@ -239,6 +216,8 @@ export interface StudioDocument {
   readonly panels?: StudioPanels;
   /** The steel under its panels (`T-M05-005`). Absent: no steel yet. */
   readonly steel?: StudioSteel;
+  /** Its strings, inverters and cables (`T-M05-006`). Absent: no wiring yet. */
+  readonly wiring?: StudioWiring;
 }
 
 /** A design no one has changed yet. */
