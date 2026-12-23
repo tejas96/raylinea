@@ -9,7 +9,7 @@ import type { StudioScreen } from './studio-screen-view';
  * camera that frames its top; the pencil over the map moves the draft and its guides; a dragged
  * corner moves its roof and what is drawn of it, a dragged inverter the wiring; the sun's time moves the sun; the roof's edge
  * dragged on the street photo moves the road view. Every other field
- * keeps its very object through the move (`tests/react/studio-each-move`, `studio-held-values`).
+ * keeps its very object through the move.
  */
 export const STUDIO_MOVE_FIELDS = {
   held: [
