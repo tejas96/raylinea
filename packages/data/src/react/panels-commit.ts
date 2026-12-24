@@ -27,8 +27,8 @@ export type PanelsCommit = (
 /** A person's change of the whole design, with the question the step asks of it itself, if any. */
 export type DesignChange = (next: History<StudioDocument>, asks?: SteelBayQuestion) => boolean;
 
-/** The part of the design a step changes: the panels, the steel, or the wiring. */
-type StepPart = 'panels' | 'steel' | 'wiring';
+/** The part of the design a step changes: the panels, the steel, the wiring, or what a person changed of the BOM. */
+type StepPart = 'panels' | 'steel' | 'wiring' | 'bom';
 
 /**
  * The part as a person sees it: who set a number changes nothing on the screen. Of the wiring it does: a
@@ -47,7 +47,7 @@ const sameSeen = (was: StudioDocument, next: StudioDocument, part: StepPart): bo
 
 /**
  * Each yes, each release of a hand is one change, one Undo step: the
- * Panels step's, and with `part` the Structure step's.
+ * Panels step's, and with `part` another step's.
  */
 export const panelsCommitOf =
   (

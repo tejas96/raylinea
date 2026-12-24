@@ -41,6 +41,21 @@ export function useSameFields<T extends object>(value: T): T {
   return useMemo(() => value, Object.values(value));
 }
 
+/** The design, the same object while only what a person changed of its BOM changes: no step before reads it. */
+export function useBesideBom(document: StudioDocument | null): StudioDocument | null {
+  const [steady, setSteady] = useState(document);
+  const same =
+    document !== null &&
+    steady !== null &&
+    [...new Set([...Object.keys(document), ...Object.keys(steady)])].every(
+      (key) =>
+        key === 'bom' ||
+        document[key as keyof StudioDocument] === steady[key as keyof StudioDocument],
+    );
+  if (!same && steady !== document) setSteady(document);
+  return same ? steady : document;
+}
+
 /**
  * The design, the same object while only its strings and its cables change: the house and its panels read
  * neither, so a press in the Wiring step builds none of them again.

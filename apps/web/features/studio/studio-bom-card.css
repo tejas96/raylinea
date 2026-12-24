@@ -1,0 +1,204 @@
+/* What stands over the list of the BOM: a line's card, or an item to add. Beside the list on a laptop; on a
+   phone, on all of it. */
+.hg-bom-card {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  /* biome-ignore lint/plugin/raw-white-css: fields are read on it, over a table: solid */
+  background: var(--surface);
+  outline: none;
+}
+
+@media (width >= 968px) {
+  .hg-bom-card {
+    inset-block: var(--sp-2);
+    inset-inline: auto var(--sp-2);
+    inline-size: min(52ch, 50%);
+    border-radius: var(--r-lg);
+    box-shadow:
+      0 0 0 var(--hg-studio-line) var(--line-soft),
+      var(--e3);
+  }
+}
+
+.hg-bom-card > .hg-bom-head {
+  padding: var(--sp-4) var(--sp-4) var(--sp-1) var(--sp-5);
+}
+
+/* Close under the name, whose line is as tall as the buttons beside it. */
+.hg-bom-head > .hg-bom-spec {
+  flex-basis: 100%;
+  margin: calc(-1 * var(--sp-3)) 0 0;
+  font-size: var(--fs-body-sm);
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.hg-bom-fields {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--sp-4);
+  min-block-size: 0;
+  padding: var(--sp-3) var(--sp-5) var(--sp-5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.hg-bom-fields p {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.hg-bom-fields p > b {
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+
+.hg-bom-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+/* What is said of a field stands close under it. */
+.hg-bom-field > :is(p, .hg-bom-differ, .hg-bom-moved) {
+  margin-block-start: calc(-1 * var(--sp-2));
+}
+
+.hg-bom-field > .hg-segmented-control {
+  inline-size: 100%;
+}
+
+/* The short fields stand two and two; one left over takes the line. A unit is a short word, a group a long one. */
+.hg-bom-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4) var(--sp-3);
+}
+
+.hg-bom-two[data-of="unit"] {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+
+.hg-bom-two > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+/* The drawings say another thing than what is bought. */
+.hg-bom-differ {
+  display: flex;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-md);
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.hg-bom-differ > svg {
+  flex: none;
+}
+
+.hg-bom-differ > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  min-inline-size: 0;
+}
+
+.hg-bom-fields .hg-bom-differ p {
+  color: var(--text-primary);
+}
+
+.hg-bom-moved {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.hg-bom-sums {
+  margin: 0;
+  padding: 0 var(--sp-4);
+  border-radius: var(--r-md);
+  background: var(--fill);
+  font-size: var(--fs-body-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.hg-bom-sums > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-block: var(--sp-3);
+}
+
+.hg-bom-sums > div + div {
+  border-block-start: var(--hg-studio-line) solid var(--line-soft);
+}
+
+.hg-bom-sums small {
+  display: block;
+  font-size: var(--fs-caption);
+  color: var(--text-secondary);
+}
+
+.hg-bom-sums dd {
+  margin: 0;
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+}
+
+.hg-bom-moved > p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3) var(--sp-5);
+}
+
+.hg-bom-there {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  min-block-size: var(--touch-min);
+  margin-block-start: calc(-1 * var(--sp-2));
+  font-size: var(--fs-body-sm);
+  color: var(--text-secondary);
+}
+
+.hg-studio :is(.hg-bom-differ, .hg-bom-there) .hg-button {
+  --hg-studio-act: var(--touch-min);
+
+  block-size: var(--touch-min);
+}
+
+.hg-bom-card-foot {
+  display: flex;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-5) var(--sp-4);
+  border-block-start: var(--hg-studio-line) solid var(--line-soft);
+}
+
+.hg-bom-card-foot > .hg-button:first-child {
+  flex: none;
+}
+
+@media (width < 968px) {
+  .hg-bom-card > .hg-bom-head {
+    padding: var(--sp-3) var(--sp-4) 0;
+  }
+
+  .hg-bom-fields {
+    padding: var(--sp-3) var(--sp-4) var(--sp-4);
+  }
+
+  .hg-bom-card-foot {
+    padding: var(--sp-3) var(--sp-4);
+  }
+}

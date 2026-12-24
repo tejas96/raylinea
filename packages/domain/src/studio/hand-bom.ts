@@ -106,10 +106,14 @@ export interface BomSeen {
   readonly only?: true;
 }
 
+/** A size of cable, with the metal the market sells it in. */
+export interface CableSizeAsked {
+  readonly mm2: number;
+  readonly metal: CableMetal;
+}
+
 /** Bought in this size, whatever the drawings show. */
-export type BomSize =
-  | { readonly mm2: number; readonly metal: CableMetal }
-  | { readonly section: SteelSize };
+export type BomSize = CableSizeAsked | { readonly section: SteelSize };
 
 /** What a person said in words of a line, or of an item of their own. */
 export interface BomWords {
@@ -158,3 +162,28 @@ export interface BomHand {
   readonly changes?: readonly BomChange[];
   readonly own?: readonly BomOwn[];
 }
+
+/** What a person does to one line of the BOM (`bom-acts.ts`). */
+export type BomAct =
+  /** The order as the screen counts it: in rolls where it is ordered in rolls. */
+  | { readonly do: 'order'; readonly to: number }
+  | { readonly do: 'wastage'; readonly to: number }
+  | { readonly do: 'size'; readonly to: BomSize }
+  | { readonly do: 'metal'; readonly to: 'steel' | 'aluminium' }
+  | { readonly do: 'kg'; readonly to: number }
+  /** What a line of the design is ordered in; `null`: the design's unit. */
+  | { readonly do: 'unit'; readonly to: NonNullable<BomChange['unit']> | null }
+  /** What an own item is counted in. */
+  | { readonly do: 'own_unit'; readonly to: string }
+  /** An empty word gives the design's back. */
+  | { readonly do: 'words'; readonly to: Pick<BomWords, 'name' | 'spec' | 'make' | 'note'> }
+  | { readonly do: 'group'; readonly to: BomGroupName }
+  | { readonly do: 'off'; readonly to: boolean }
+  /** Back to what the design needs. */
+  | { readonly do: 'use' }
+  /** The design moved: the order stays what it was. A line the design dropped becomes an own item. */
+  | { readonly do: 'keep' }
+  /** The design moved: what stands there now is right. */
+  | { readonly do: 'accept' }
+  /** An own item goes; a line of the design stays in the list with its tick off. */
+  | { readonly do: 'remove' };

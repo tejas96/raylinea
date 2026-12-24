@@ -21,7 +21,7 @@ import { roofOpenerOf } from './roof-opener';
 import { closingOf, lineActsOf, roofPlaceMoves } from './roof-place-moves';
 import type { RoofModelSeen } from './roof-scene-view';
 import { roofViewIn } from './roof-step-view-of';
-import { useBesideWiring, useSameData } from './same-data';
+import { useBesideBom, useBesideWiring, useSameData } from './same-data';
 import { arrivalOf, framedWithCard, useSizeCardOpens } from './size-card';
 import { useStableMoves } from './stable-moves';
 import {
@@ -92,7 +92,7 @@ export function useStudioScreen(designId: string, formats: FormatPack): StudioSc
   const changes = useStudioChanges(editable, latest, setHistory, queue, facts, wiringRules, opened);
   const { change, system, full, setFull, closeFull, steelAsk } = changes;
 
-  const document = history?.present ?? null;
+  const document = useBesideBom(history?.present ?? null);
   const { sky, picture } = useStudioPicture(designId, document, opening);
   /** The views and the rail wait for a roof that stands. */
   const roofClosed = (document?.roofs.length ?? 0) > 0;
@@ -184,7 +184,7 @@ export function useStudioScreen(designId: string, formats: FormatPack): StudioSc
     {
       ...{ designId, formats, opened, document, latest, change, editable, site, pin, shown, facts },
       ...{ units, designFull: full, setFull, closeFull, scene: model.scene, steps, lidarAct, view },
-      ...{ system, toRoof: draw, asking: steelAsk !== null },
+      ...{ history, system, toRoof: draw, asking: steelAsk !== null },
       ...{ sunOpen: sun.view.sunBar.view !== null, lidarOn: lidarView.on, scan: lidar.screen.scan },
       ...{ see: (to) => see(to), roofsWaiting: model.roofList.waiting },
       roofStep: () => ({ act, panel, sheet, keepLength: roof.keepLength }),

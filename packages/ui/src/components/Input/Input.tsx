@@ -45,6 +45,7 @@ export function Input({
   trailing = null,
   commitOnBlur = false,
   onCommit,
+  onClear,
   focusRequest,
   selectOnFocus = false,
   override,
@@ -62,6 +63,7 @@ export function Input({
     commitOnBlur,
     onCommit,
     onChange,
+    onClear,
   );
 
   const note = inputNote({ error, success, helper });

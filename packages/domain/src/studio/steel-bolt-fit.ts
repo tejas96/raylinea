@@ -1,4 +1,4 @@
-import type { SteelSection } from '../format/steel-facts';
+import { METAL_KG_M3, type SteelSection } from '../format/steel-facts';
 import type { SteelJointFacts } from '../format/steel-joint-facts';
 import type { SteelBolt } from './steel';
 
@@ -111,8 +111,7 @@ export interface BoltFit {
   readonly kg: number;
 }
 
-/** Steel weighs this much a cubic metre, kg; a cubic metre is this many cubic mm. */
-const STEEL_KG_M3 = 7_850;
+/** A cubic metre is this many cubic mm. */
 const MM3_PER_M3 = 1e9;
 const roundArea = (mm: number) => (Math.PI / 4) * mm * mm;
 
@@ -131,7 +130,7 @@ function fitKgOf(
     fit.washer === null
       ? 0
       : fit.washer.n * (fit.washer.mm[0] ** 2 - roundArea(holeMmOf({ d }))) * fit.washer.mm[1];
-  return ((sleeves + washers) * STEEL_KG_M3) / MM3_PER_M3;
+  return ((sleeves + washers) * METAL_KG_M3.steel) / MM3_PER_M3;
 }
 
 /** A bolt as the maker fastened it at one part: its size, length, count, finish and torque, and its fit there. */

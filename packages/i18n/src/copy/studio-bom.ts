@@ -3,13 +3,14 @@ import type {
   BomGroupName,
   BomLeft,
   BomLeftKind,
-  BomLine,
-  BomName,
+  BomOption,
   BomPartName,
-  BomUnit,
+  ShownLine,
 } from '@raylinea/domain';
 import type { MessageRef, Translator } from '../runtime';
 import { assembled, shownAsSent } from './assembled';
+import { studioBomChangeWords } from './studio-bom-card';
+import { bomOptionSaid, bomUnitSaid } from './studio-bom-items';
 import { type BomFigures, bomSpecSaid } from './studio-bom-spec';
 import type { StudioSteelWords } from './studio-steel';
 
@@ -29,6 +30,8 @@ const HEAD = {
   wastage: /*i18n*/ { id: 'Wastage' },
   order: /*i18n*/ { id: 'Order qty' },
   unit: /*i18n*/ { id: 'Unit' },
+  make: /*i18n*/ { id: 'Make' },
+  note: /*i18n*/ { id: 'Note' },
   counting: /*i18n*/ { id: 'Counting…' },
   walkway: /*i18n*/ { id: 'Walkway: {part}' },
   none: /*i18n*/ { id: 'None' },
@@ -43,18 +46,8 @@ const GROUP: Readonly<Record<BomGroupName, MessageRef>> = {
   protection: /*i18n*/ { id: 'Protection and safety' },
   civil: /*i18n*/ { id: 'Civil and site work' },
   monitoring: /*i18n*/ { id: 'Monitoring and SCADA' },
-  consumables: /*i18n*/ { id: 'Consumables' },
+  consumables: /*i18n*/ { id: 'Miscellaneous and consumables' },
   services: /*i18n*/ { id: 'Services' },
-};
-
-const UNIT: Readonly<Record<Exclude<BomUnit, 'm'>, MessageRef>> = {
-  nos: /*i18n*/ { id: 'nos' },
-  bars: /*i18n*/ { id: '{count, plural, one {bar} other {bars}}' },
-  sets: /*i18n*/ { id: '{count, plural, one {set} other {sets}}' },
-  pairs: /*i18n*/ { id: '{count, plural, one {pair} other {pairs}}' },
-  bags: /*i18n*/ { id: '{count, plural, one {bag} other {bags}}' },
-  lot: /*i18n*/ { id: 'lot' },
-  job: /*i18n*/ { id: 'job' },
 };
 
 /** Each part by its trade name, with its size where it has one. A bar is its section alone, and the market names the two boxes. */
@@ -157,8 +150,37 @@ const LEFT: Readonly<Record<BomLeftKind, MessageRef>> = {
   },
 };
 
+type SpecLine = Pick<ShownLine, 'name' | 'words' | 'spec' | 'own'>;
+
 /** The words of the BOM, a group of the studio canvas's; `steel`: the names its parts have in Parts. */
 export function studioBomWords(t: T, steel: StudioSteelWords) {
+  const nameSaid = (
+    name: NonNullable<ShownLine['name']>,
+    { names }: BomFigures,
+  ): TranslatedText => {
+    if (name.of === 'model') return shownAsSent(name.name);
+    if (name.of === 'option') return bomOptionSaid(t, name.option, names);
+    if (name.of === 'steel') return steel.parts.part(name.part);
+    if (name.of === 'walkway') return t(HEAD.walkway, { part: steel.parts.walkPart(name.part) });
+    if (name.part === 'bar' || name.part === 'bar_long') return assembled(name.size);
+    if (name.part === 'dcdb') return assembled(names.dcBox);
+    if (name.part === 'acdb') return assembled(names.acBox);
+    return t(PART[name.part], { ...names, ...name });
+  };
+  const nameOf = ({ name, words }: Pick<ShownLine, 'name' | 'words'>, say: BomFigures) => {
+    if (words.name !== undefined) return shownAsSent(words.name);
+    return name === null ? t(HEAD.item) : nameSaid(name, say);
+  };
+  /** The facts of a line, by the design. */
+  const specSaid = ({ name, spec, own }: SpecLine, say: BomFigures): TranslatedText | null => {
+    if (spec !== null) return bomSpecSaid(t, spec, say, steel);
+    // A spare panel is called by its model: the line under it says what it is for.
+    if (own?.option !== undefined && name !== null && name.of !== 'option') {
+      return bomOptionSaid(t, own.option, say.names);
+    }
+    const line = name?.of === 'part' && own === null ? LINE[name.part] : undefined;
+    return line === undefined ? null : t(line, { ...say.names });
+  };
   return {
     title: t(HEAD.title),
     items: (count: number) => t(HEAD.items, { count }),
@@ -168,31 +190,31 @@ export function studioBomWords(t: T, steel: StudioSteelWords) {
       wastage: t(HEAD.wastage),
       order: t(HEAD.order),
       unit: t(HEAD.unit),
+      make: t(HEAD.make),
+      note: t(HEAD.note),
     },
     counting: t(HEAD.counting),
     /** What a screen reader says for the dash of a line with no wastage. */
     none: t(HEAD.none),
     group: (group: BomGroupName) => t(GROUP[group]),
-    /** `count`: how many are ordered; "1 set", "2 sets". */
-    unit: (unit: BomUnit, count: number): TranslatedText =>
-      unit === 'm' ? assembled('m') : t(UNIT[unit], { count }),
-    name: (name: BomName, { names }: BomFigures): TranslatedText => {
-      if (name.of === 'model') return shownAsSent(name.name);
-      if (name.of === 'steel') return steel.parts.part(name.part);
-      if (name.of === 'walkway') {
-        return t(HEAD.walkway, { part: steel.parts.walkPart(name.part) });
-      }
-      if (name.part === 'bar' || name.part === 'bar_long') return assembled(name.size);
-      if (name.part === 'dcdb') return assembled(names.dcBox);
-      if (name.part === 'acdb') return assembled(names.acBox);
-      return t(PART[name.part], { ...names, ...name });
-    },
+    unit: (unit: string, count: number) => bomUnitSaid(t, unit, count),
+    option: (option: BomOption, { names }: BomFigures) => bomOptionSaid(t, option, names),
+    /** A line by the name a person typed, else by the one the design gives it in the size that is bought. */
+    name: (line: Pick<ShownLine, 'name' | 'words'>, say: BomFigures) => nameOf(line, say),
+    /** The name and the facts of the design itself, whatever was typed over them. */
+    drawnName: ({ name }: Pick<ShownLine, 'name'>, say: BomFigures) =>
+      name === null ? null : nameSaid(name, say),
+    drawnSpec: (line: SpecLine, say: BomFigures) => specSaid(line, say),
     /** The grey line under a name; `null` with nothing to say. */
-    spec: ({ name, spec }: Pick<BomLine, 'name' | 'spec'>, say: BomFigures) => {
-      if (spec !== null) return bomSpecSaid(t, spec, say, steel);
-      const line = name.of === 'part' ? LINE[name.part] : undefined;
-      return line === undefined ? null : t(line, { ...say.names });
+    spec: (line: SpecLine, say: BomFigures): TranslatedText | null => {
+      const said = [
+        // Under a typed name the real one starts the line, so an old word never hides a new size.
+        line.words.name === undefined || line.name === null ? null : nameSaid(line.name, say),
+        line.words.spec ?? specSaid(line, say),
+      ].filter((each) => each !== null);
+      return said.length === 0 ? null : assembled(said.join(', '));
     },
+    change: studioBomChangeWords(t),
     left: ({ kind, count }: BomLeft) => t(LEFT[kind], { count }),
   };
 }

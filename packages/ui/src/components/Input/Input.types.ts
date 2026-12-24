@@ -69,6 +69,11 @@ export interface InputProps {
    */
   onCommit?: (value: string) => void;
   /**
+   * The person emptied a field that held words, in commit-once mode — a typed name taken away. Without
+   * it an empty draft restores the last value, as `NumberField` does.
+   */
+  onClear?: () => void;
+  /**
    * A person replaced a derived default. One treatment, rendered by `FieldOverride`:
    * marker → superseded value → reset, directly under the field and above helper/error text.
    */

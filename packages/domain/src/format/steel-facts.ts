@@ -33,6 +33,8 @@ export const STEEL_SHAPES = [
 ] as const;
 export const STEEL_MATS = ['steel', 'aluminium'] as const;
 export type SteelMat = (typeof STEEL_MATS)[number];
+/** What a cubic metre of each weighs, in kilos. */
+export const METAL_KG_M3: Readonly<Record<SteelMat, number>> = { steel: 7_850, aluminium: 2_700 };
 /** Hot-dip zinc after cutting, or ZAM sheet cut after its coat. */
 export const STEEL_COATS = ['hot_dip', 'zam'] as const;
 export type SteelCoat = (typeof STEEL_COATS)[number];

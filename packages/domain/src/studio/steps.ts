@@ -33,7 +33,8 @@ export interface StepPlace {
 
 /**
  * The steps a person works in: the roof, what stands on and round it, the panels, the steel under them,
- * the wiring to the meter, then the result, which only reads the steps before it.
+ * the wiring to the meter, then the result, which reads the steps before it and holds what a person changed
+ * of its BOM.
  * A place that acts by the step in hand answers for each of them in a
  * `Record<StepInHand, …>`, so a new step does not build until every place has its answer.
  */
@@ -74,7 +75,10 @@ export interface StepWork {
   readonly strings: number;
 }
 
-/** Whether the design holds what a step makes. A roof may stand with nothing on it, and the result makes nothing. */
+/**
+ * Whether the design holds what a step makes. A roof may stand with nothing on it, and the result makes
+ * nothing that another step waits for.
+ */
 const madeIn = (step: StudioStep, { roofs, panelRows, steelRows, strings }: StepWork): boolean => {
   if (step === 'site') return true;
   if (step === 'panels') return panelRows > 0;

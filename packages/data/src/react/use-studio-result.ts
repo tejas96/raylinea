@@ -1,19 +1,24 @@
 'use client';
 import {
   BOM_LEFT_STEP,
+  type Bom,
   COUNTED_STEPS,
   type CountedStep,
+  type FormatPack,
   type StepInHand,
   type StudioDocument,
 } from '@raylinea/domain';
 import { bomOf } from '@raylinea/domain/studio-kernel';
 import { useDeferredValue, useMemo, useState } from 'react';
 import { designSizeOf } from './design-size-of';
+import { panelsCommitOf } from './panels-commit';
 import type { BomShown, CustomerLook, ResultNote, ResultScreen } from './result-screen-view';
 import { useSameFields } from './same-data';
 import { useStableMoves } from './stable-moves';
+import { legOffersOf } from './steel-leg-sheets-of';
 import type { SteelCounted } from './steel-read-of';
 import type { StepRead } from './step-read';
+import { useBomChanges } from './use-bom-changes';
 import type { PanelSuns } from './use-panel-suns';
 import type { SunYieldRead } from './use-sun-yield';
 import type { WiringCounted } from './wiring-counted';
@@ -44,13 +49,8 @@ function notesOf(reads: Reads, unfit: number): readonly ResultNote[] {
   ];
 }
 
-/** The BOM as its window shows it, counted behind the window that opens. */
-function useBomShown(
-  open: boolean,
-  document: StudioDocument | null,
-  reads: Reads,
-  notes: readonly ResultNote[],
-): BomShown | null {
+/** The BOM of the design as it stands, counted behind the window that opens. */
+function useBomCounted(open: boolean, document: StudioDocument | null, reads: Reads) {
   // The window stands first; the count comes a moment after it.
   const counts = useDeferredValue(open);
   const { structure: steel, wiring } = reads;
@@ -68,19 +68,26 @@ function useBomShown(
   }, [counts, document, steel, wiring]);
   const coming =
     (steel.kind === 'made' && steel.coming) || (wiring.kind === 'made' && wiring.coming);
-  return useMemo(() => {
-    if (!open) return null;
-    const left = COUNTED_STEPS.flatMap((step): ResultNote[] => {
-      const own = bom?.left.filter(({ kind }) => BOM_LEFT_STEP[kind] === step) ?? [];
-      return own.length === 0 ? [] : [{ kind: 'left', step, left: own }];
-    });
-    return { bom, coming, notes: [...notes, ...left] };
-  }, [open, bom, coming, notes]);
+  const done = useMemo(
+    () =>
+      new Set(COUNTED_STEPS.filter((step) => ({ structure: steel, wiring })[step].kind === 'made')),
+    [steel, wiring],
+  );
+  return { bom, coming, done, wired: wiring.kind === 'made' ? wiring.value.wired : null };
 }
+
+/** The notes over the BOM: the steps' own, and what they hold that no line counts. */
+const listNotesOf = (notes: readonly ResultNote[], bom: Bom | null): readonly ResultNote[] => [
+  ...notes,
+  ...COUNTED_STEPS.flatMap((step): ResultNote[] => {
+    const own = bom?.left.filter(({ kind }) => BOM_LEFT_STEP[kind] === step) ?? [];
+    return own.length === 0 ? [] : [{ kind: 'left', step, left: own }];
+  }),
+];
 
 /**
  * The Result step as the studio holds it: the size of the design, the BOM counted from what the steps
- * before worked out, and what the customer sees. No act of it changes the design.
+ * before worked out, what a person changes of it, and what the customer sees.
  */
 export function useStudioResult(
   input: Reads & {
@@ -92,9 +99,10 @@ export function useStudioResult(
     readonly unfit: number;
     readonly customer: CustomerLook;
     readonly toStep: (step: StepInHand) => boolean;
-  },
+  } & Pick<Parameters<typeof useBomChanges>[0], 'history' | 'latest' | 'editable'> &
+    Parameters<typeof panelsCommitOf>[0] & { readonly formats: FormatPack },
 ): ResultScreen {
-  const { step, document, suns, sun, structure, wiring, unfit, customer } = input;
+  const { step, document, suns, sun, structure, wiring, unfit, customer, formats } = input;
   const here = step === 'result';
   const [bomOpen, setBomOpen] = useState(false);
   const size = useMemo(() => designSizeOf(document, suns, sun), [document, suns, sun]);
@@ -103,20 +111,41 @@ export function useStudioResult(
     () => (here && has ? notesOf({ structure, wiring }, unfit) : []),
     [here, has, structure, wiring, unfit],
   );
-  const list = useBomShown(here && has && bomOpen, document, { structure, wiring }, notes);
+  const open = here && has && bomOpen;
+  const { coming, ...counted } = useBomCounted(open, document, { structure, wiring });
+  const sections = useMemo(() => legOffersOf(formats.steel), [formats.steel]);
+  const bom = useBomChanges({
+    ...{ ...counted, open, coming, sections },
+    ...{ history: input.history, latest: input.latest, editable: input.editable },
+    commit: panelsCommitOf(input, 'bom'),
+  });
+  const listNotes = useMemo(() => listNotesOf(notes, counted.bom), [notes, counted.bom]);
+  const held = useSameFields(bom.held);
+  const list = useMemo(
+    (): BomShown | null => (open ? { ...held, coming, notes: listNotes } : null),
+    [open, held, coming, listNotes],
+  );
+  const bomActs = useStableMoves(bom.moves);
+  const closeBom = () => {
+    setBomOpen(false);
+    bom.closeIt();
+  };
   const footOpen = customer.open || list !== null;
   const moves = useStableMoves<ResultScreen['moves']>({
-    openBom: () => setBomOpen(true),
-    closeBom: () => setBomOpen(false),
+    openBom: () => {
+      setBomOpen(true);
+      bom.openIt();
+    },
+    closeBom,
     toStep: (next) => void input.toStep(next),
-    leave: () => setBomOpen(false),
+    leave: closeBom,
     back: () => {
       if (customer.open) customer.close();
-      else setBomOpen(false);
+      else if (!bom.back()) closeBom();
       return footOpen;
     },
   });
   return useSameFields<ResultScreen>({
-    ...{ here, size, note: notes[0] ?? null, list, customer, footOpen, moves },
+    ...{ here, size, note: notes[0] ?? null, list, bomActs, customer, footOpen, moves },
   });
 }

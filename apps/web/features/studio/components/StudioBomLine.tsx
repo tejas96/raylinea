@@ -1,64 +1,145 @@
 'use client';
-import type { BomLine } from '@raylinea/domain';
+import type { BomMoves } from '@raylinea/data/react';
+import type { ShownLine } from '@raylinea/domain';
 import type { BomFigures, StudioCanvasWords } from '@raylinea/i18n';
-import { Text } from '@raylinea/ui';
+import { Badge, Checkbox, Pressable, Text } from '@raylinea/ui';
+import type { MouseEvent } from 'react';
 
-type BomWords = StudioCanvasWords['bom'];
+export type BomWords = StudioCanvasWords['bom'];
 
-interface LineFacts {
-  readonly line: BomLine;
+/** What every line and every group of the window reads. */
+export interface BomFacts {
   readonly words: BomWords;
   readonly say: BomFigures;
+  /** The person may change it: a tick, and a card behind each line. */
+  readonly may: boolean;
+  readonly acts: Pick<BomMoves, 'act' | 'openLine' | 'startAdd' | 'addOption'>;
 }
 
-/** What it is called, over the facts that a buyer compares. */
+interface LineFacts extends BomFacts {
+  readonly line: ShownLine;
+}
+
+/** What it is called, how it is not as the design has it, and the facts that a buyer compares. */
 function Named({ line, words, say }: LineFacts) {
   const spec = words.spec(line, say);
   return (
     <>
-      <span className="hg-bom-name">{words.name(line.name, say)}</span>
+      <span className="hg-bom-titled">
+        <span className="hg-bom-name">{words.name(line, say)}</span>
+        {line.labels.map((label) => {
+          const { said, tone } = words.change.label(label, say);
+          return (
+            <Badge key={label.kind} tone={tone} density="functional">
+              {said}
+            </Badge>
+          );
+        })}
+      </span>
       {spec === null ? null : <small>{spec}</small>}
+    </>
+  );
+}
+
+/** The name, which opens the line's card for a person who may change it. */
+function Opener(facts: LineFacts) {
+  const { line, may, acts } = facts;
+  if (!may) return <Named {...facts} />;
+  return (
+    <Pressable className="hg-bom-open" onPress={() => acts.openLine(line.key)}>
+      <Named {...facts} />
+    </Pressable>
+  );
+}
+
+/** Its tick: off, it stays in the list and is not bought. A line the design dropped has a question, no tick. */
+function Tick({ line, words, say, may, acts }: LineFacts) {
+  if (!may || line.from === 'gone') return null;
+  return (
+    <Checkbox
+      ariaLabel={words.change.include(words.name(line, say))}
+      checked={!line.words.off}
+      onChange={(on) => acts.act({ do: 'off', to: !on }, line.key)}
+    />
+  );
+}
+
+/** A figure of the table; a dash where there is none, which a screen reader hears as a word. */
+function Figure({ said, none }: { said: string | null; none: string }) {
+  if (said !== null && said !== '') return said;
+  return (
+    <>
+      <span aria-hidden="true">–</span>
+      <Text spokenOnly>{none}</Text>
     </>
   );
 }
 
 /** A line of the BOM as a row of the laptop's table. */
 export function BomRow(facts: LineFacts) {
-  const { line, words, say } = facts;
+  const { line, words, say, may, acts } = facts;
+  const { none } = words;
+  const onClick = ({ target }: MouseEvent) => {
+    const control = target instanceof Element && target.closest('button, input, label') !== null;
+    if (!control) acts.openLine(line.key);
+  };
   return (
-    <tr>
-      <td />
+    <tr
+      data-line={line.key}
+      data-off={!line.counts}
+      data-may={may}
+      onClick={may ? onClick : undefined}
+    >
+      <td>
+        <Tick {...facts} />
+      </td>
       <th scope="row">
-        <Named {...facts} />
+        <Opener {...facts} />
       </th>
-      <td data-of="count">{say.number(line.qty)}</td>
       <td data-of="count">
-        {line.wastage > 0 ? (
-          say.number(line.wastage)
-        ) : (
-          <>
-            <span aria-hidden="true">–</span>
-            <Text spokenOnly>{words.none}</Text>
-          </>
-        )}
+        <Figure said={line.qty === null ? null : say.number(line.qty)} none={none} />
+      </td>
+      <td data-of="count">
+        <Figure said={line.wastage ? say.number(line.wastage) : null} none={none} />
       </td>
       <td data-of="order">{say.number(line.order)}</td>
       <td>{words.unit(line.unit, line.order)}</td>
+      <td data-of="word">
+        <Figure said={line.make} none={none} />
+      </td>
+      <td data-of="word">
+        <Figure said={line.words.note ?? null} none={none} />
+      </td>
     </tr>
   );
+}
+
+/** "79 + 8 + 30 = ", before what is ordered: what the drawing needs, what is cut away, what a person adds. */
+function sumOf({ qty, wastage, base, order, holds }: ShownLine, { number }: BomFigures): string {
+  if (qty === null || holds !== null) return '';
+  const extra = order - base;
+  const parts = [
+    ...(wastage ? [` + ${number(wastage)}`] : []),
+    ...(extra === 0 ? [] : [extra > 0 ? ` + ${number(extra)}` : ` − ${number(-extra)}`]),
+  ];
+  return parts.length === 0 ? '' : `${number(qty)}${parts.join('')} = `;
 }
 
 /** The same line on a phone, one block: "86 + 9 = 95 m" where more is bought than the drawing needs. */
 export function BomItem(facts: LineFacts) {
   const { line, words, say } = facts;
-  const sum = line.wastage > 0 ? `${say.number(line.qty)} + ${say.number(line.wastage)} = ` : '';
+  const said = [line.words.make, line.words.note].filter((word) => word !== undefined).join(', ');
   return (
-    <li className="hg-bom-item">
-      <Named {...facts} />
-      <span className="hg-bom-sum">
-        {sum}
-        {say.number(line.order)} {words.unit(line.unit, line.order)}
-      </span>
+    <li className="hg-bom-item" data-line={line.key} data-off={!line.counts} data-may={facts.may}>
+      <Tick {...facts} />
+      <div>
+        <Opener {...facts} />
+        <span className="hg-bom-sum">
+          {sumOf(line, say)}
+          {say.number(line.order)} {words.unit(line.unit, line.order)}
+        </span>
+        {said === '' ? null : <small>{said}</small>}
+      </div>
     </li>
   );
 }

@@ -28,7 +28,7 @@ import { changeOf, leadLinesOf } from './steel-change-of';
 import { actedLineOf, changeSpanMoves, changeSpansOf } from './steel-change-span';
 import type { SteelDrawn } from './steel-drawn';
 import { steelOfferMoves } from './steel-offer-moves';
-import type { SteelOwnSaid } from './steel-own-said';
+import { ownAnswerOf, type SteelOwnSaid } from './steel-own-said';
 import type { SteelCardView, SteelPlace, SteelScreen, SteelStorm } from './steel-screen-view';
 import { STEEL_PLACES } from './steel-screen-view';
 import {
@@ -51,7 +51,7 @@ import { useCardSource, useSteelCard } from './use-steel-card';
 import { useSteelFlash } from './use-steel-flash';
 import { useSteelFloorDrawn } from './use-steel-floor-drawn';
 import { useSteelLegs } from './use-steel-legs';
-import { type StepSteels, steelChosen, useSteelMade } from './use-steel-made';
+import { steelChosen, useSteelMade } from './use-steel-made';
 import { useSteelRoofs } from './use-steel-roofs';
 import { useSteelRows } from './use-steel-rows';
 import { useStepSizes } from './use-steel-sizes';
@@ -120,12 +120,6 @@ function placeOpened(dispatch: (event: SteelStepEvent) => void, place: SteelPlac
   if (place === 'sizes') dispatch({ type: 'sizes' });
   else if (place === 'weather') dispatch({ type: 'open_weather' });
   else dispatch({ type: 'open_view', view: place });
-}
-
-/** The design's own steel as the maker made it, `null` while the card stands or it is not in; and whether the maker failed on it. */
-function ownAnswerOf(steels: StepSteels, cardShown: boolean) {
-  const got = cardShown ? undefined : steels.answers.get(STANDING);
-  return got === 'failed' ? { ownGot: null, failed: true } : { ownGot: got ?? null, failed: false };
 }
 
 /** The frame looked at on the card: the open line's pick, else the first line's. */
@@ -305,6 +299,10 @@ export function useSteelStep(input: SteelInput): {
     ...{ taps: roofs.taps, split: hand.split, document, scene: input.scene, floor: floorDrawn },
     frame: cardShown ? lookedOf(card) : chosenOf(document, steel),
   });
-  const read = { answer: ownGot, coming, failed, notes: own?.notes ?? NO_NOTES };
-  return { screen, drawn, own: { ...read, walks: walks.counted, loads: walks.loads } };
+  // The Result step counts from it: a new object at every draw would count the whole design again.
+  const ownSaid = useSameFields<SteelOwnSaid>({
+    ...{ answer: ownGot, coming, failed, notes: own?.notes ?? NO_NOTES },
+    ...{ walks: walks.counted, loads: walks.loads },
+  });
+  return { screen, drawn, own: ownSaid };
 }
