@@ -15,7 +15,7 @@ const HUES: Readonly<Record<LightField['hue'], string>> = {
 };
 
 /**
- * Slow light in the logo's colours, absolutely filling its parent. Each field drifts on the UI
+ * Slow light in the brand's colours, absolutely filling its parent. Each field drifts on the UI
  * thread (native driver, transform only) on its own long cycle and stops when reduced motion is on
  * or the app leaves the front.
  */

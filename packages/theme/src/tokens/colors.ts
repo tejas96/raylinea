@@ -6,6 +6,7 @@
  * Text tokens clear WCAG AA (4.5:1) on every surface they land on; marks clear 3:1. The pairs and
  * their floors are `contrast.ts`, measured in every mode by `build.ts`.
  */
+import { LOGO_DARK, LOGO_LIGHT, LOGO_TOKENS } from './brand';
 import { DAYLIGHT, SCENE_TOKENS } from './scene';
 export const COLOR_TOKENS = [
   // The ladder: page → card → raised control, each one brighter than what holds it.
@@ -39,7 +40,9 @@ export const COLOR_TOKENS = [
   'nav-active',
   'on-nav-active',
   'nav-active-mark',
-  // The logo's colours.
+  // The logo and the app icon (`brand.ts`).
+  ...LOGO_TOKENS,
+  // The brand's light (`brand.ts`).
   'brand-green',
   'brand-teal',
   'brand-blue',
@@ -129,6 +132,7 @@ export const LIGHT: ThemePalette = {
   'nav-active': '#14171A',
   'on-nav-active': '#F5F6F8',
   'nav-active-mark': '#F5F6F8',
+  ...LOGO_LIGHT,
   'brand-green': '#56BD39',
   'brand-teal': '#21998C',
   'brand-blue': '#0078B9',
@@ -212,6 +216,7 @@ export const DARK: ThemePalette = {
   'nav-active': '#10283A',
   'on-nav-active': '#A6D8F4',
   'nav-active-mark': '#5BB8EC',
+  ...LOGO_DARK,
   'brand-green': '#56BD39',
   'brand-teal': '#21998C',
   'brand-blue': '#0078B9',

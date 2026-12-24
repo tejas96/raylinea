@@ -1,6 +1,6 @@
 /**
  * The one loop allowed to run on: slow light in the
- * logo's colours drifting behind a door. It is atmosphere and never
+ * brand's colours drifting behind a door. It is atmosphere and never
  * carries information; it pauses off-screen and in the background, stops under reduced motion and
  * is gone in field mode.
  *

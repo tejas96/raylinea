@@ -6,7 +6,8 @@
 app/(<group>)/<route>/page.tsx  routing ONLY — reads params, renders one screen; the
                        group is the gate: (door) signed-out only · (open) anyone · (inside) signed in
                        with a company — its layout.tsx mounts the session gate once
-app/                   layout · providers · not-found · globals.css
+app/                   layout · providers · not-found · globals.css · the tab's and the home screen's
+                       icons (`icon.svg`, `icon1.png`, `apple-icon.png`)
 features/<capability>/ <Name>Screen.tsx composes · components/ one per component ·
                        hooks/use-<thing>.ts the platform adapter only (DOM, router, clipboard) ·
                        <screen>.css token var() only · constants.ts · types.ts ·

@@ -1,1 +1,1 @@
-export { CustomerPageRoute } from './CustomerPageRoute';
+export { CustomerPageRoute, customerPageMetadata } from './CustomerPageRoute';

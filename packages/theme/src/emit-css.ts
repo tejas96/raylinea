@@ -89,7 +89,7 @@ function elevation(levels: Readonly<Record<ElevationLevel, readonly Shadow[]>>):
   );
 }
 
-/** The soft logo-colour glow at the top of the page, and the lit glass of the one hero. */
+/** The soft brand-colour glow at the top of the page, and the lit glass of the one hero. */
 function glows(scheme: 'light' | 'dark'): Declarations {
   const a = scheme === 'light' ? [0.1, 0.09, 0.07] : [0.14, 0.08, 0.1];
   const h = scheme === 'light' ? [0.22, 0.24, 0.16] : [0.34, 0.42, 0.34];
@@ -152,8 +152,6 @@ function rootDeclarations(): Declarations {
     ...palette(LIGHT),
     ...aliases,
     'gradient-brand': `linear-gradient(90deg,${BRAND.green},${BRAND.teal},${BRAND.blue})`,
-    /* The logo mark's disc: the same three colours on the diagonal the logo draws. */
-    'gradient-mark': `linear-gradient(160deg,${BRAND.green},${BRAND.teal} 50%,${BRAND.blue})`,
     ...glows('light'),
     ...type,
     ...sizes,

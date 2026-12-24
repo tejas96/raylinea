@@ -26,7 +26,7 @@
   animation: hg-progress-in var(--dur-data) var(--ease-enter) backwards;
 }
 
-/* The logo gradient spans the share that shows, end to end, at any value. */
+/* The brand gradient spans the share that shows, end to end, at any value. */
 .hg-progress-bar-fill[data-gradient="true"] {
   background-color: transparent;
   background-image: var(--gradient-brand);

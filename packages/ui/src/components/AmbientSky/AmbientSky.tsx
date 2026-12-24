@@ -6,7 +6,7 @@ import { useAmbientRun } from './use-ambient-run';
 type CssVars = CSSProperties & Record<`--${string}`, string>;
 
 /**
- * Slow light in the logo's colours, absolutely filling a relative parent. Each field drifts on its
+ * Slow light in the brand's colours, absolutely filling a relative parent. Each field drifts on its
  * own long cycle (`--amb-drift`), out of step with the others, and every one pauses together when
  * the box leaves the screen, the tab goes to the background or reduced motion is on.
  */

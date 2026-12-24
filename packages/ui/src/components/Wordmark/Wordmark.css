@@ -1,44 +1,33 @@
-/* Wordmark — the identity. Raylinea has no logo mark, so the wordmark IS the mark: Geist
-   Bold, tightly tracked (--tr-display is the system's own −0.03em), with the iridescence
-   carried by "linea" only. The gradient fills type here and nowhere else; everywhere else it
-   is atmosphere (bloom, glow, icon wash) and never a button, row, chip or field.
-   `--hg-wordmark-size` / `--hg-logo-tile-*` are per-instance numbers set by the component. */
+/* Wordmark — the identity: the logo's sign and name (`Wordmark.shapes.ts`), and the app icon as a
+   tile. The colours are the logo's own tokens; nothing else is drawn in them but the start
+   screen's loading line. */
 
-.hg-wordmark {
-  display: inline-block;
-  font-family: var(--font-sans);
-  font-weight: var(--fw-semibold);
-  font-size: var(--hg-wordmark-size);
-  letter-spacing: var(--tr-display);
-  line-height: 1;
-  white-space: nowrap;
-  color: var(--text-primary);
-}
-
-.hg-wordmark[data-tone="onDark"] {
-  color: var(--text-inverse);
-}
-
-/* The one gradient in the system — never re-mixed, always the token. */
-.hg-wordmark-tail {
-  background: var(--gradient-brand);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
+.hg-wordmark,
 .hg-logo-tile {
-  display: grid;
-  place-items: center;
+  display: block;
   flex-shrink: 0;
-  width: var(--hg-logo-tile-size);
-  height: var(--hg-logo-tile-size);
-  border-radius: var(--hg-logo-tile-radius);
-  background: var(--gradient-mark);
-  color: var(--text-inverse);
 }
-.hg-product-mark {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-3);
+
+.hg-logo-line {
+  fill: none;
+  stroke: var(--logo-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hg-logo-name {
+  fill: var(--logo-ink);
+  fill-rule: evenodd;
+}
+
+.hg-logo-sun {
+  fill: var(--logo-sun);
+}
+
+.hg-logo-ground {
+  fill: var(--logo-tile);
+}
+
+.hg-logo-tile .hg-logo-line {
+  stroke: var(--on-logo-tile);
 }

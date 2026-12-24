@@ -2,7 +2,7 @@ import { type CSSProperties, type RefObject, useLayoutEffect, useRef } from 'rea
 import { classNames } from '../../primitives/class-names';
 import { Text } from '../../primitives/Text/Text';
 import { SolarSky } from '../SolarSky';
-import { ProductMark } from '../Wordmark';
+import { Wordmark } from '../Wordmark/Wordmark';
 import type { DoorFrameProps } from './DoorFrame.types';
 
 interface WebDoorFrameProps extends DoorFrameProps {
@@ -58,7 +58,7 @@ export function DoorFrame({
         )}
       </div>
       <header className="hg-door-header">
-        <ProductMark />
+        <Wordmark size={24} />
         <div className="hg-door-trailing">{trailing}</div>
       </header>
       <div className="hg-door-page">
