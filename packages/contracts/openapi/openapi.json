@@ -276860,7 +276860,7 @@
                                       "n",
                                       "of"
                                     ],
-                                    "additionalProperties": false
+                                    "additionalProperties": true
                                   },
                                   "size": {
                                     "oneOf": [
@@ -276885,7 +276885,7 @@
                                           "mm2",
                                           "metal"
                                         ],
-                                        "additionalProperties": false
+                                        "additionalProperties": true
                                       },
                                       {
                                         "type": "object",
@@ -276958,7 +276958,7 @@
                                         "required": [
                                           "section"
                                         ],
-                                        "additionalProperties": false
+                                        "additionalProperties": true
                                       }
                                     ]
                                   },
@@ -276993,7 +276993,7 @@
                                       "name",
                                       "holds"
                                     ],
-                                    "additionalProperties": false
+                                    "additionalProperties": true
                                   },
                                   "group": {
                                     "type": "string",
@@ -287242,7 +287242,7 @@
                                     "n",
                                     "of"
                                   ],
-                                  "additionalProperties": false
+                                  "additionalProperties": true
                                 },
                                 "size": {
                                   "oneOf": [
@@ -287267,7 +287267,7 @@
                                         "mm2",
                                         "metal"
                                       ],
-                                      "additionalProperties": false
+                                      "additionalProperties": true
                                     },
                                     {
                                       "type": "object",
@@ -287340,7 +287340,7 @@
                                       "required": [
                                         "section"
                                       ],
-                                      "additionalProperties": false
+                                      "additionalProperties": true
                                     }
                                   ]
                                 },
@@ -287375,7 +287375,7 @@
                                     "name",
                                     "holds"
                                   ],
-                                  "additionalProperties": false
+                                  "additionalProperties": true
                                 },
                                 "group": {
                                   "type": "string",

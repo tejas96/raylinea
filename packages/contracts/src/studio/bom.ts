@@ -69,7 +69,7 @@ const changeShape = {
   extra: whole.min(-BOM_ORDER_MAX).max(BOM_ORDER_MAX).optional(),
   wastage: z
     .object({ n: whole.min(0).max(BOM_ORDER_MAX), of: whole.min(1).max(BOM_ORDER_MAX) })
-    .strict()
+    .passthrough()
     .optional(),
   size: z
     .union([
@@ -78,15 +78,15 @@ const changeShape = {
           mm2: z.number().positive().max(WIRING_CABLE_MAX_MM2),
           metal: z.enum(CABLE_METALS),
         })
-        .strict(),
-      z.object({ section: steelSizeSchema }).strict(),
+        .passthrough(),
+      z.object({ section: steelSizeSchema }).passthrough(),
     ])
     .optional(),
   metal: z.literal('aluminium').optional(),
   kgEach: z.number().positive().max(BOM_BAR_KG_MAX).optional(),
   unit: z
     .object({ name: word(BOM_UNIT_MAX), holds: z.number().positive().max(BOM_HOLDS_MAX) })
-    .strict()
+    .passthrough()
     .optional(),
   group: storedName.optional(),
   ...wordsShape,
