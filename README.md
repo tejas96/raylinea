@@ -59,8 +59,9 @@ authoritative doc for that layer; this table is only the index.
 | `packages/theme` | Tokens, semantic layer and the RN theme object — GENERATED from the live design system, never hand-edited | — |
 | `packages/ui` | The design system, BOTH platforms: one folder per component as `<Name>.tsx` (web) + `<Name>.native.tsx` (RN) over one shared `<Name>.types.ts` | — |
 | `tests/invariants` | Cross-cutting invariant checks (tenancy, enum parity, schema parity, format rendering) against real state | [tests/invariants/CLAUDE.md](tests/invariants/CLAUDE.md) |
-| `<package>/tests` | Unit tests, frozen: kept, never run by a check, none added | [CLAUDE.md](CLAUDE.md) §3 |
-| `.claude/` | The review and QA agents, rules and the dev-server launch file | [CLAUDE.md](CLAUDE.md) §6 |
+| `tests/qa-seed` | Makes the QA companies live QA signs in as; how to run the app for QA | [tests/qa-seed/CLAUDE.md](tests/qa-seed/CLAUDE.md) |
+| `<package>/tests` | Tests of the api, the worker, `domain` and `contracts`, frozen: kept, never run by a check, none added | [CLAUDE.md](CLAUDE.md) §3 |
+| `.claude/` | The output hook, the settings and the dev-server launch file | [CLAUDE.md](CLAUDE.md) §6 |
 
 ## Prerequisites
 
@@ -141,8 +142,8 @@ is. A launch configuration that finds its port busy refuses to start and says so
 the listener and never moves to another port (`next dev` would otherwise drift to 3003). A stale or
 foreign listener on 3002, 8084 or 8081 is freed on purpose, by you, with the `clean-dev-ports`
 launch configuration in `.claude/launch.json` — the one command allowed to stop them. The launch
-configurations append their output to `.qa/api.log`, `.qa/web.log` and `.qa/metro.log` and never
-truncate them.
+configurations write their output to `.qa/api.log`, `.qa/web.log` and `.qa/metro.log`; each start
+begins its file again.
 
 `apps/web`'s dev-server port is a **literal** in `apps/web/package.json` (`next dev --port
 3002`), not read from `.env` — Next.js's CLI has no environment-variable equivalent for its

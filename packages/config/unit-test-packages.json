@@ -1,22 +1,9 @@
 {
   "comment": "The layers a unit test may live in, written ONCE. The test runner collects from here, and dependency-cruiser's `no-tests-outside-the-tests-tree` rule fences tests by it. The tests here are frozen: kept, never run by a check, none added (`CLAUDE.md` §3).",
-  "packages": [
-    "packages/theme",
-    "packages/domain",
-    "packages/contracts",
-    "packages/forms",
-    "packages/data",
-    "packages/i18n",
-    "apps/api",
-    "apps/worker"
-  ],
+  "packages": ["packages/domain", "packages/contracts", "apps/api", "apps/worker"],
   "coverage": [
     "packages/domain/src/**/*.ts",
     "packages/contracts/src/**/*.ts",
-    "packages/forms/src/**/*.ts",
-    "packages/data/src/**/*.ts",
-    "packages/data/src/**/*.tsx",
-    "packages/i18n/src/runtime.ts",
     "apps/api/src/**/*.ts",
     "apps/worker/src/**/*.ts"
   ]

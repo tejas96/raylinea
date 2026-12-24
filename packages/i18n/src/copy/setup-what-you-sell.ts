@@ -50,7 +50,7 @@ export const SETUP_WHAT_YOU_SELL = {
 
 /**
  * What an EPC sells, as a person reads it. A closed vocabulary: no translation may give two kinds
- * one word — held by the registry in `closed-vocabularies.ts`.
+ * one word; no check holds it.
  */
 export const TENANT_SEGMENT_WORD: Record<TenantSegment, MessageRef> = {
   residential: /*i18n*/ { id: 'Residential' },

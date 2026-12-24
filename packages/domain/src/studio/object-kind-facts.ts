@@ -1,7 +1,7 @@
 /**
  * How each kind of thing is before a person changes it, and the two makers the kind
  * tables (`object-kinds-roof.ts`, `object-kinds-round.ts`) are written with. The numbers come from
- * the model library's `manifest.json` (built by its `_common/web_export.py`); a test checks them.
+ * the model library's `manifest.json` (built by its `_common/web_export.py`); no check compares them.
  */
 
 /** Where a kind is offered in the + list: on the roof, near the roof, or on the ground. */

@@ -1,9 +1,0 @@
-# Catalog: what the company sells, opened from settings and closed back to it.
-appId: com.raylinea.app
----
-- runFlow:
-    file: steps/open-setting.yaml
-    env:
-      ROW: ${ROW_CATALOG}
-- assertVisible: "(.*, )?${ROW_CATALOG}"
-- tapOn: ${BACK_TO_SETTINGS}

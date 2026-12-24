@@ -23,9 +23,6 @@ export * from './components/AppShell';
 export * from './components/AssignPicker';
 export * from './components/AssignRoles';
 export * from './components/Avatar';
-// Named as well as starred: the component tests read only the names an entry lists by name
-// (`tests/e2e/support/hues.ts`).
-export { CATEGORY_HUES } from './components/Avatar';
 export * from './components/BandedFigure';
 export * from './components/Banner';
 export * from './components/BillingDenial';

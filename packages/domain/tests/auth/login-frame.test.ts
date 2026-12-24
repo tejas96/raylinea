@@ -109,7 +109,7 @@ describe('loginFrame — what each frame offers', () => {
     });
   });
 
-  it('the locked frame carries the Google control (the lock is SMS only; its sentence is sign-in-google.test.ts)', () => {
+  it('the locked frame carries the Google control (the lock is SMS only)', () => {
     expect(signInFrame(otp({ request: 'locked' })).google).toBe('continue');
   });
 

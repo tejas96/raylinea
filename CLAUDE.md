@@ -59,9 +59,9 @@ The plan names, for each new route, who may call it and what each other role get
 also names its other-company 404. Each is checked against the running api before a screen uses
 the route.
 
-**No tests are written or run.** No unit test, api test, web spec, component test or phone flow is
-added, and no check runs the ones in the repo. Test files are not type-checked either, so a change never edits one to keep
-it working. Proof is the running app.
+**No tests are written or run.** The web and the phone app have none. The api, worker,
+`domain` and `contracts` tests are kept, but none is added and no check runs them. Test files are
+not type-checked either, so a change never edits one to keep it working. Proof is the running app.
 
 **A PR is complete:** every point of the approved plan is met and proven on the running app
 before it opens; `/pr-review-toolkit:review-pr` has reviewed the change, and every finding is fixed
@@ -85,7 +85,7 @@ delete the git-ignored `dist/` or `apps/web/.next`, then `pnpm turbo build --for
   `raylinea_test` is rebuilt, §5), never touch a product volume, and leave what they left as found
   — their dev servers, devices, browser tabs, and a dirty tree on another branch (never switch it)
   — except an `api`, `web` or `worker` started from `.claude/launch.json`, stopped as
-  `tests/e2e/CLAUDE.md` *Running the app for QA* says.
+  `tests/qa-seed/CLAUDE.md` *Running the app for QA* says.
 
 Everything else is decided in the session, with one reason written in the plan. Schema or API work
 a later module owns (Law 9) is named in the PR's *Notes*, never built here.

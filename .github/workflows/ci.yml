@@ -104,27 +104,11 @@ jobs:
           --health-retries 10
     env:
       # The lane connects as the roles production connects as (infra/postgres/init/01-roles.sql):
-      # app_runtime is neither superuser nor BYPASSRLS, so row-level security is REAL here and the
-      # api's boot-time precondition passes rather than being skipped; app_admin migrates and seeds.
+      # app_runtime is neither superuser nor BYPASSRLS, so row-level security is REAL here;
+      # app_admin migrates.
       # The container's own superuser is used ONCE, by the step that creates those roles.
       DATABASE_URL: postgres://app_runtime:app_runtime@localhost:5432/raylinea_ci
       DATABASE_ADMIN_URL: postgres://app_admin:app_admin@localhost:5432/raylinea_ci
-      # The api's boot validates every key; none of these reaches a socket or a file unless a
-      # workflow is started, which no test in this lane does (the channel opens on first use).
-      TEMPORAL_ADDRESS: 127.0.0.1:1
-      TEMPORAL_NAMESPACE: raylinea
-      TEMPORAL_TLS_CA_FILE: /dev/null
-      TEMPORAL_TLS_CERT_FILE: /dev/null
-      TEMPORAL_TLS_KEY_FILE: /dev/null
-      TEMPORAL_AUTH_TOKEN_FILE: /dev/null
-      # The development number whose code is fixed, so a test signs in through the front door.
-      DEV_OTP_PHONES: "+919999999999"
-      DEV_OTP_CODE: "000000"
-      # A CI-only signing secret for the api's token; nothing outside this workflow ever
-      # verifies a token signed with it. Declared in turbo.json's `env` list where a task reads it.
-      AUTH_TOKEN_SECRET: ci-only-token-signing-secret-raylinea-quality-lane-0001
-      # A CI-only invite-link key; no link made with it leaves this workflow.
-      INVITE_LINK_SECRET: ci-only-invite-link-secret-raylinea-quality-lane-0001
     steps:
       - uses: actions/checkout@v4
         with:
@@ -204,9 +188,8 @@ jobs:
         # `main`/`types`, which point at dist/ — so before anything is built the edge does not
         # exist and every rule aimed at a dist-shipping package reports clean.
         run: pnpm check:all
-      # No native splash-colour freshness gate: the splash artifacts are FROZEN (see the $comment
-      # in SplashCanvas.colorset/Contents.json) and the gate returns when packages/theme re-emits
-      # them. Never gate on `pnpm --filter <pkg> build` for a package that can be deleted: pnpm
+      # No splash-colour gate: `SplashCanvas.colorset` is kept equal to `--canvas` by hand (its
+      # `$comment` says so). Never gate on `pnpm --filter <pkg> build` for a package that can be deleted: pnpm
       # exits 0 on an unmatched filter, so the step regenerates nothing, `git status` is clean,
       # and the gate passes green while proving nothing. A gate that cannot run is worse than no
       # gate: it reports success forever.
@@ -244,7 +227,7 @@ jobs:
         # android bundle covers the whole graph.
         run: pnpm bundle
 
-  # The android job builds the debug app and nothing more: no test or phone flow runs on it. A
+  # The android job builds the debug app and nothing more: nothing runs on it. A
   # debug APK holds no JavaScript, so it is kept against its native inputs and a run that changed
   # none of them skips the 20-minute build. It runs on main as well as the pull request: a cache
   # written on a pull request stays with that pull request, so main warms it for the next one.

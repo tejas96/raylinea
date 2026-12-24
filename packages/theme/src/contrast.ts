@@ -3,8 +3,8 @@ import { STRING_COLOURS } from './tokens/scene';
 
 /**
  * The WCAG 2.x contrast pairs the interface draws, each with the floor its role must keep. Floors
- * are set at the level a role needs, never at a measured value. `tests/contrast.test.ts` measures
- * every pair in light, dark and field mode, and a planted bad pair fails it.
+ * are set at the level a role needs, never at a measured value. `build.ts` measures
+ * every pair in light, dark and field mode, and a pair below its floor fails the build.
  *
  * The maths is `packages/domain`'s `branding/contrast.ts` written out a second time, because this
  * package depends on nothing in the workspace. A change to WCAG's constants is a change to both.

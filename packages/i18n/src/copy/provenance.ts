@@ -6,8 +6,7 @@ import { freshnessLabel } from './freshness';
 
 /**
  * The four tiers' words. The identity stays the English token; only the display is
- * translated, and no translation may give two tiers one word — held by the registry in
- * `closed-vocabularies.ts`.
+ * translated, and no translation may give two tiers one word; no check holds it.
  */
 export const PROVENANCE_TIER_WORD: Record<ProvenanceTier, MessageRef> = {
   measured: /*i18n*/ { id: 'Measured' },

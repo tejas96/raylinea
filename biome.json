@@ -124,14 +124,6 @@
       ]
     },
     {
-      "path": "./packages/config/biome/settled-box.grit",
-      "includes": [
-        "**/tests/e2e/**/*.{ts,tsx}",
-        "!**/tests/e2e/support/layout.ts",
-        "!**/node_modules/**"
-      ]
-    },
-    {
       "path": "./packages/config/biome/raw-colour.grit",
       "includes": [
         "**/apps/mobile/src/**/*.{ts,tsx,mts,cts,jsx}",
@@ -753,7 +745,7 @@
         "packages/env/src/server.ts",
         "apps/web/lib/env.ts",
         "vitest.config.mts",
-        "tests/e2e/playwright.config.ts"
+        "tests/qa-seed/playwright.config.ts"
       ],
       "linter": {
         "rules": {
