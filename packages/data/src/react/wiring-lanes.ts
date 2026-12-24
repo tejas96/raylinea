@@ -1,4 +1,10 @@
-import { type CableWay, laneApartM, type ModelPoint, type WiringCables } from '@raylinea/domain';
+import {
+  type CableWay,
+  type EarthWire,
+  laneApartM,
+  type ModelPoint,
+  type WiringCables,
+} from '@raylinea/domain';
 
 /**
  * Cables that go to one inverter share the studio's path. On a wall they hang side
@@ -10,10 +16,14 @@ import { type CableWay, laneApartM, type ModelPoint, type WiringCables } from '@
 const TURN_BACK = -0.5;
 
 type Lanes = ReadonlyMap<CableWay, number>;
+interface InLane {
+  readonly way: CableWay;
+  readonly sign: 1 | -1;
+}
 
 /** How far each way lies from the path, by the way itself: its strings in turn, then the grid's side. */
 export function lanesOf({ strings, grid }: Pick<WiringCables, 'strings' | 'grid'>): Lanes {
-  const byBox = new Map<string, { readonly way: CableWay; readonly sign: 1 | -1 }[]>();
+  const byBox = new Map<string, InLane[]>();
   const put = (box: string, way: CableWay, sign: 1 | -1) => {
     const known = byBox.get(box);
     if (known === undefined) byBox.set(box, [{ way, sign }]);
@@ -26,8 +36,24 @@ export function lanesOf({ strings, grid }: Pick<WiringCables, 'strings' | 'grid'
     const [box] = from;
     if (goes === 'to_board' && box !== undefined) put(box, way, -1);
   }
+  return sideBySide(byBox);
+}
+
+/** The earth wires: those that end at one pit, or at one end of a frame, lie side by side there. */
+export function earthLanesOf(wires: readonly EarthWire[]): Lanes {
+  const byEnd = new Map<string, InLane[]>();
+  for (const { way } of wires) {
+    const { east, north } = way.pieces.at(-1)?.to ?? way.from;
+    const end = `${east.toFixed(2)}:${north.toFixed(2)}`;
+    byEnd.set(end, [...(byEnd.get(end) ?? []), { way, sign: 1 }]);
+  }
+  return sideBySide(byEnd);
+}
+
+/** A lane for each way of a group, about the path they share. */
+function sideBySide(groups: ReadonlyMap<string, readonly InLane[]>): Lanes {
   const lanes = new Map<CableWay, number>();
-  for (const ways of byBox.values()) {
+  for (const ways of groups.values()) {
     const apartM = laneApartM(ways.length);
     for (const [i, { way, sign }] of ways.entries()) {
       lanes.set(way, sign * (i - (ways.length - 1) / 2) * apartM);

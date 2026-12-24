@@ -2,7 +2,7 @@ import type {
   BoxId,
   CableName,
   CablePoint,
-  EarthPitStands,
+  EarthWork,
   GroundPoint,
   InHand,
   OfferPick,
@@ -31,6 +31,7 @@ import type {
   HybridView,
 } from './wiring-battery-shown';
 import type { BoardView } from './wiring-boards-shown';
+import type { PitDrawn } from './wiring-drawn';
 import type { InverterNamed } from './wiring-inverter-name';
 import type { ModelRow, OfferView } from './wiring-offer-shown';
 import type {
@@ -149,8 +150,7 @@ export type WiringFootShown =
     }
   /** `has` null: nobody told yet. */
   | { readonly kind: 'diesel'; readonly has: boolean | null }
-  /** How many pits stand. */
-  | { readonly kind: 'earth'; readonly pits: number }
+  | { readonly kind: 'earth'; readonly earth: EarthWork }
   | ({
       readonly kind: 'phases';
       readonly phases: PhasesView;
@@ -252,7 +252,7 @@ export interface WiringMoves {
   readonly setNumber: (value: number) => void;
   readonly numberBack: () => void;
   /** An earth pit dragged to another place on the ground. */
-  readonly movePit: (pit: EarthPitStands, at: GroundPoint) => void;
+  readonly movePit: (pit: PitDrawn, at: GroundPoint) => void;
   /** Whether a diesel set stands on the site. */
   readonly diesel: (has: boolean) => void;
   readonly swapEnds: (string: StringId) => void;

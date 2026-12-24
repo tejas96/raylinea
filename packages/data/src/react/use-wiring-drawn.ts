@@ -18,7 +18,7 @@ import {
   type WiringFoot,
   type WiringRead,
 } from '@raylinea/domain';
-import { type CableSurfaces, earthPitsOf, wiredPoseOf } from '@raylinea/domain/studio-kernel';
+import { type CableSurfaces, wiredPoseOf } from '@raylinea/domain/studio-kernel';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { panelsIn, panelsOff } from './use-wiring-lost';
 import type { useWiringMove } from './use-wiring-move';
@@ -28,10 +28,11 @@ import {
   type CableDrawn,
   type DrawnTone,
   NO_WIRING_DRAWN,
+  type PitDrawn,
   type StringDrawn,
   type WiringDrawn,
 } from './wiring-drawn';
-import { lanesOf, pointsInLane } from './wiring-lanes';
+import { earthLanesOf, lanesOf, pointsInLane } from './wiring-lanes';
 import { boxesDrawn, thingsDrawn } from './wiring-things-drawn';
 
 /** The panels that changed their string since the wiring before: they flash once. */
@@ -69,7 +70,7 @@ function stringsDrawn(
   });
 }
 
-/** Every cable by the name a tap opens; the grid's side steps back while a string is in hand. */
+/** Every cable by the name a tap opens; the others step back while a string is in hand, all of them while the earth is. */
 function cablesDrawn(
   cables: WiringCables,
   read: WiringRead['strings'],
@@ -77,6 +78,7 @@ function cablesDrawn(
 ): readonly CableDrawn[] {
   const picked = stringOf(foot);
   const open: CableName | null = foot?.kind === 'cable' ? foot.cable : null;
+  const back = picked !== null || foot?.kind === 'earth';
   const nths = new Map(read.map(({ string, nth }) => [string.id, nth]));
   const lanes = lanesOf(cables);
   const drawnIn = (way: CableWay, out = false) => pointsInLane(way, lanes.get(way) ?? 0, out);
@@ -86,13 +88,13 @@ function cablesDrawn(
     const cable = cableNameOf({ of: 'string', string });
     const mine = string === picked;
     return [...ends, ...jumps].map((way) => ({
-      ...{ cable, nth, picked: mine, faint: picked !== null && !mine },
+      ...{ cable, nth, picked: mine, faint: back && !mine },
       points: drawnIn(way),
     }));
   });
   const own = (cable: CableName, way: CableWay, out = false): CableDrawn => {
     const mine = cable === open;
-    const faint = picked !== null && !mine;
+    const faint = back && !mine;
     return { cable, nth: null, points: drawnIn(way, out), picked: mine, faint };
   };
   return [
@@ -104,6 +106,31 @@ function cablesDrawn(
     // A board has the one cable of an inverter: that ends in its middle.
     ...cables.grid.map(({ cable, way }) => own(cable, way, true)),
   ];
+}
+
+const NO_PITS: readonly PitDrawn[] = [];
+const NO_WIRES: WiringDrawn['earth'] = [];
+
+/** The pits and the green wires, while their card stands. A pit in hand is where the finger holds it: its wires follow. */
+function useEarthDrawn(works: WiringWorks | null, shown: boolean) {
+  const earth = shown ? (works?.cables?.earth ?? null) : null;
+  const moved = works?.wiring.pits;
+  const pits = useMemo(() => {
+    if (earth === null) return NO_PITS;
+    return earth.pits.map(({ of, at }): PitDrawn => {
+      const kept = (moved ?? []).findIndex((pit) => pit.of === of && pit.box === undefined);
+      return { of, at: moved?.[kept]?.at ?? at, kept: kept < 0 ? null : kept };
+    });
+  }, [earth, moved]);
+  const wires = useMemo(() => {
+    if (earth === null) return NO_WIRES;
+    const lanes = earthLanesOf(earth.wires);
+    // The two of a lightning rod part on their way: their sides are told from the rod, where they lie together.
+    return earth.wires.map(({ part, way }) =>
+      pointsInLane(way, lanes.get(way) ?? 0, part === 'lightning'),
+    );
+  }, [earth]);
+  return { pits, wires };
 }
 
 const NO_PANELS: readonly PanelAt[] = [];
@@ -192,8 +219,6 @@ export function useWiringDrawn(input: {
   readonly fewer: StudioDocument | null;
   /** The panels in shade for much of the day. */
   readonly shades: ReadonlyMap<string, number>;
-  /** How many earth pits the market asks for. */
-  readonly pits: number;
   /** No inverter takes these panels: all of them are on no string. */
   readonly tooFew: boolean;
 }): WiringDrawn {
@@ -219,13 +244,7 @@ export function useWiringDrawn(input: {
     [works, cable],
   );
   const earth = foot?.kind === 'earth';
-  const pits = useMemo(
-    () =>
-      works === null || surfaces === null || !earth
-        ? []
-        : earthPitsOf({ ...works, surfaces, count: input.pits }),
-    [works, surfaces, earth, input.pits],
-  );
+  const { pits, wires } = useEarthDrawn(works, earth);
   const off = useMemo(() => panelsOff(document, fewer), [document, fewer]);
   const { tooFew } = input;
   const left = works?.read.free ?? NO_PANELS;
@@ -250,6 +269,7 @@ export function useWiringDrawn(input: {
     }
     return {
       ...{ here, strings, cables, boxes, things, off, free, homes, dots, pits, dark, parts },
+      earth: wires,
       look: offering ? 'offer' : 'wiring',
       editable,
       flash: offering ? null : flash,
@@ -268,6 +288,7 @@ export function useWiringDrawn(input: {
     homes,
     dots,
     pits,
+    wires,
     dark,
     parts,
     offering,

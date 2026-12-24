@@ -8,7 +8,7 @@ export { type CableSurfaces, cableSurfacesOf } from './cable-surfaces';
 export { wiringAnswerOf } from './wiring-answer';
 export { gridStandsOf } from './wiring-board-stands';
 export { placeReadOf, placeUnder, stillInside } from './wiring-box-place';
-export { earthPitsOf } from './wiring-earth';
+export type { EarthFrame } from './wiring-earth-frames';
 export { type WiringGround, wiringGroundOf } from './wiring-ground';
 export type { HomeOf } from './wiring-homes';
 export type { LayAnswer, WiringLaid } from './wiring-lay';

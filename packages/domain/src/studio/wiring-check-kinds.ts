@@ -79,6 +79,8 @@ export type WiringCheck =
       readonly cable: CableName;
       /** Every size there is among them, the thinnest first. */
       readonly picks: readonly CablePick[];
+      /** One of them carries less than its breaker lets through: a size that a person picked. */
+      readonly thin: boolean;
       readonly breakerA: number | null;
       readonly lossPercent: number;
     }

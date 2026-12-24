@@ -157,7 +157,10 @@ function runSteel(
   return made;
 }
 
-/** Two earth points a table, at its first and its last leg (ours, confirm). */
+/**
+ * Two earth points a stretch of steel, at its first and its last leg, the one after the other (ours,
+ * confirm): past an empty place of the table no bar carries the earth on.
+ */
 function earths(pieces: SteelPieces, made: readonly LineMade[]) {
   const ends = [made[0]?.legs[0], made.at(-1)?.legs.at(-1)];
   for (const leg of ends) if (leg !== undefined) pieces.spot('earth', leg.base, UP, UP);
@@ -188,7 +191,7 @@ function sidesSteel(
     legs: 0,
   };
   const firstSide: { lines: RunLine[]; first: number }[] = [];
-  const all: LineMade[] = [];
+  const stretches: LineMade[][] = [];
   const wide = sideWideOf(ask.sides[0]?.bands ?? []);
   tableRunsOf(ask).forEach((runs, k) => {
     runs.forEach((one, r) => {
@@ -206,7 +209,7 @@ function sidesSteel(
       out.legs += made.reduce((sum, line) => sum + line.legs.length, 0);
       if (k > 0) return;
       firstSide.push({ lines, first });
-      all.push(...made);
+      stretches.push(made);
       lines.forEach((line, i) => {
         out.lines.push(line.x);
         out.ids.push(line.id);
@@ -217,7 +220,7 @@ function sidesSteel(
     });
   });
   pieces.tentSide(0);
-  earths(pieces, all);
+  for (const made of stretches) earths(pieces, made);
   return out;
 }
 

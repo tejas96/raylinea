@@ -1,6 +1,6 @@
 'use client';
 import type { CheckRow, FaultRow } from '@raylinea/data/react';
-import type { WiringCheck } from '@raylinea/domain';
+import type { EarthWork, WiringCheck } from '@raylinea/domain';
 import { Button, ShellGlyph, type ShellGlyphName } from '@raylinea/ui';
 import type { ReactNode } from 'react';
 import { BarSaid } from './StudioBarPlace';
@@ -165,24 +165,34 @@ export function StudioWiringDiesel({ facts, has }: { facts: WiringFacts; has: bo
   );
 }
 
-/** The earth pits (`E27`): each has its name on the picture, and a pit is dragged on the ground. */
-export function StudioWiringEarth({ facts, pits }: { facts: WiringFacts; pits: number }) {
-  const { words, studio, phone, footRef } = facts;
+/**
+ * The earthing (`E27`): how many pits, and the wire of all of it. Each pit has its name on the picture, and
+ * is dragged on the ground.
+ */
+export function StudioWiringEarth({
+  facts,
+  earth: { pits, allM, lost },
+}: {
+  facts: WiringFacts;
+  earth: EarthWork;
+}) {
+  const { words, studio, phone, footRef, say } = facts;
   const { moves, editable } = studio.wiring;
   const said = words.wiring.place.earth;
-  const title = said.title(pits);
+  const title = said.title(pits, say.metres(allM));
   const undo = footUndoOf(studio, words.undo, phone && editable && studio.canUndo);
   return (
     <section
       ref={footRef}
       className="hg-studio-glass hg-studio-bar hg-wiring-move"
       data-part="wiring-earth"
+      data-tone={lost > 0 ? 'amber' : undefined}
       aria-label={title}
     >
       <BarSaid
-        glyph={<ShellGlyph name="pin" size="md" tone="current" />}
+        glyph={<ShellGlyph name={lost > 0 ? 'alert-triangle' : 'pin'} size="md" tone="current" />}
         line={title}
-        under={editable ? said.how : null}
+        under={lost > 0 ? said.lost(lost) : editable ? said.how : null}
         acts={
           <>
             {undo === null ? null : <StudioFootUndo undo={undo} />}

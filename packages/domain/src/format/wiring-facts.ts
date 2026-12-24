@@ -84,7 +84,7 @@ export interface CableTable extends Sourced {
   readonly sizes: readonly CableSize[];
   readonly heat: readonly CableHeat[];
   /**
-   * What each still carries with others against it on a wall, as a share: of one alone, of two, and so on;
+   * What each still carries with others against it in one layer, as a share: of one alone, of two, and so on;
    * the last one also for more.
    */
   readonly beside: readonly number[];

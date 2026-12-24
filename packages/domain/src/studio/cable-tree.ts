@@ -14,6 +14,8 @@ export interface CableTree {
   readonly far: Float64Array;
   /** The point before each on its way back to `from`; -1 at `from` and where there is none. */
   readonly back: Int32Array;
+  /** The point it ended at (`until`); `null` where it went on over all it may. */
+  readonly ended: number | null;
 }
 
 /** A turn counts as this many metres, so a cable runs straight where two ways are as long. */
@@ -80,22 +82,39 @@ const STRAIGHT = 0.999;
 
 /** Where a search may go and when it ends. */
 export interface SearchOnly {
-  /** It ends once it reached this point. */
-  readonly until?: number;
+  /** It ends once it reached this point, or the first one that this says yes to. */
+  readonly until?: number | ((node: number) => boolean);
+  /** Once it reached this one: the points it goes on from as from its start, this one among them; none for most. */
+  readonly startsAt?: (node: number, tree: Pick<CableTree, 'far' | 'back'>) => readonly number[];
+  /** What a step costs more than its own. */
+  readonly more?: (from: number, to: number) => number;
   /** Only the points from the first up to the second. */
   readonly within?: { readonly first: number; readonly end: number };
 }
+
+const NONE: readonly number[] = [];
+const endsWhere = ({ until }: SearchOnly): ((node: number) => boolean) =>
+  typeof until === 'function' ? until : (node) => node === until;
 
 /** One search from a point. */
 export function cableTreeOf(net: CableNet, from: number, only: SearchOnly = {}): CableTree {
   const far = new Float64Array(net.spots.length).fill(Number.POSITIVE_INFINITY);
   const back = new Int32Array(net.spots.length).fill(-1);
   const open = new NearestFirst();
-  far[from] = 0;
-  open.add(from, 0);
+  const start = (node: number) => {
+    far[node] = 0;
+    back[node] = -1;
+    open.add(node, 0);
+  };
+  const ends = endsWhere(only);
+  start(from);
   for (let next = open.take(); next !== null; next = open.take()) {
-    if (next.node === only.until) break;
+    if (ends(next.node)) return { from, far, back, ended: next.node };
     if (next.cost > (far[next.node] ?? 0)) continue;
+    const starts = only.startsAt?.(next.node, { far, back }) ?? NONE;
+    starts.forEach(start);
+    // It goes on from them, this one among them.
+    if (starts.length > 0) continue;
     for (const [to, cost] of onFrom(net, back, next, only)) {
       if (cost >= (far[to] ?? 0) - SAME) continue;
       far[to] = cost;
@@ -103,7 +122,7 @@ export function cableTreeOf(net: CableNet, from: number, only: SearchOnly = {}):
       open.add(to, cost);
     }
   }
-  return { from, far, back };
+  return { from, far, back, ended: null };
 }
 
 /** Where a search goes on from a point, with what each costs from its start. */
@@ -119,7 +138,8 @@ function* onFrom(
   for (const link of net.links[node] ?? []) {
     const there = net.spots[link.to];
     if (there === undefined || outOf(only, link.to)) continue;
-    yield [link.to, cost + link.cost + (turnsAt(before, here, there) ? TURN_M : 0)];
+    const more = only.more?.(node, link.to) ?? 0;
+    yield [link.to, cost + link.cost + more + (turnsAt(before, here, there) ? TURN_M : 0)];
   }
 }
 
@@ -134,8 +154,19 @@ const linkTo = (net: CableNet, node: number, to: number): CableLink | undefined 
       undefined,
     );
 
+/** The point a way began at: the search's own start, or one it went on from. */
+export function startOf({ back }: Pick<CableTree, 'back'>, node: number): number {
+  let at = node;
+  for (let to = back[at] ?? -1; to >= 0; to = back[at] ?? -1) at = to;
+  return at;
+}
+
 /** The way from a point of the net to where its search began; `null` where there is none. */
-export function wayBack(net: CableNet, { far, back }: CableTree, node: number): CableWay | null {
+export function wayBack(
+  net: CableNet,
+  { far, back }: Pick<CableTree, 'far' | 'back'>,
+  node: number,
+): CableWay | null {
   const from = net.spots[node];
   if (from === undefined || !Number.isFinite(far[node] ?? Number.POSITIVE_INFINITY)) return null;
   const pieces: CablePiece[] = [];

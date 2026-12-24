@@ -153,7 +153,10 @@ function railsOf(run: RoofRun, shortOnly: boolean, curved: boolean) {
   return sideways ? twoLayersAcross(run) : oneLayerAlong(run);
 }
 
-/** Two earth points a table, at its first and its last panel on the roof: the rails carry the earth. */
+/**
+ * Two earth points a stretch of rails, at its first and its last panel on the roof, the one after the other:
+ * the rails carry the earth.
+ */
 function earths(pieces: SteelPieces, ask: SteelRowAsk, band: SteelBand, x0: number, x1: number) {
   const side = ask.sides[0];
   if (side === undefined) return;

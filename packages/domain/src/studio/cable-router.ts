@@ -13,6 +13,8 @@ import type { RoofScene } from './roof-scene';
 import { endsOnBox, type StudioWiring, type WirePlace } from './wiring';
 import { batterySizeOf } from './wiring-battery';
 import { gridStandsOf } from './wiring-board-stands';
+import { type EarthedCase, earthOf } from './wiring-earth';
+import type { EarthFrame } from './wiring-earth-frames';
 import type { BoxId, StringId } from './wiring-ids';
 import { cablesOfBox } from './wiring-lanes';
 import { COMBINER_CASE, SMALL_CASE, type StandSize, standSizeOf } from './wiring-stand-size';
@@ -28,6 +30,7 @@ export interface CablesAsk {
   readonly wiring: StudioWiring;
   readonly scene: RoofScene;
   readonly legs: CableLegs;
+  readonly frames: readonly EarthFrame[];
   readonly facts: WiringMarketFacts;
 }
 
@@ -122,9 +125,28 @@ function boxEnds(
   return { boxes: ends, batteries: stored };
 }
 
+/** Every case of ours that stands and has a point in the net; the power company's own meter is theirs. */
+function earthedCases(
+  { boxes, batteries = [] }: StudioWiring,
+  { boards, mains, company }: GridStands,
+  ends: GridEnds,
+): readonly EarthedCase[] {
+  const cased = (place: WirePlace, end: CableEnd | null | undefined): EarthedCase[] =>
+    end == null ? [] : [{ at: place.at, end, insideM: metresInside(place) }];
+  return [
+    ...boxes.flatMap(({ id, place }) => cased(place, ends.boxes.get(id))),
+    ...batteries.flatMap(({ joins, place }) =>
+      cased(place, ends.batteries.get(joins === 'ac' ? joins : joins.box)),
+    ),
+    ...[...boards, ...mains, ...company].flatMap(({ place }) =>
+      place === null ? [] : cased(place, ends.put(place)),
+    ),
+  ];
+}
+
 /** The cables of a wiring over the surfaces of its design. */
 export function wiringCablesOf(ask: CablesAsk): WiringCables {
-  const { document, wiring, scene, legs, facts } = ask;
+  const { document, wiring, scene, legs, frames, facts } = ask;
   const surfaces = cableSurfacesOf(document, scene);
   const net = cableNetOf(surfaces);
   const routing: Routing = { net, surfaces, rowOf: cableRowsOf(document, scene, net, legs) };
@@ -144,7 +166,7 @@ export function wiringCablesOf(ask: CablesAsk): WiringCables {
   const combiners = combinerStands.map(({ place }) =>
     place === null ? null : endAt(place, COMBINER_CASE),
   );
-  return {
+  const cables = {
     // Every point stands now: each search sees them all.
     ...stringCables(
       routing,
@@ -164,4 +186,13 @@ export function wiringCablesOf(ask: CablesAsk): WiringCables {
     batteries: batteryCables(net, wiring, ends, bends),
     stands,
   };
+  // Last of all: a pit and the end of a frame are new points of the net, and no other cable goes by them.
+  const earth = earthOf({
+    ...{ document, wiring, net, surfaces, onGround, frames, rowOf: routing.rowOf },
+    cases: earthedCases(wiring, stands, ends),
+    combiners: combiners.flatMap((end) => end ?? []),
+    begins: cables.strings[0]?.ends[0]?.from ?? null,
+    count: facts.earth.pits,
+  });
+  return { ...cables, earth };
 }

@@ -262,7 +262,7 @@ export function wiringChecksOf(ask: ChecksAsk): readonly WiringCheck[] {
     worked === null
       ? null
       : {
-          ...{ kind: 'earth', pits: earth.pits, mostOhm: earth.mostOhm },
+          ...{ kind: 'earth', pits: worked.earth.pits, mostOhm: earth.mostOhm },
           ...{ mm2: worked.earthMm2, rod: worked.rod },
           boxMm2: Math.max(
             0,

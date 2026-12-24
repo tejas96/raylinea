@@ -88,7 +88,7 @@ export function useWiringWorks(input: {
   );
   const read = useWiringRead(input, wiring);
   const made = useMemo(
-    () => (on === null || wiring === null || legs === null ? null : { ...on, wiring, legs }),
+    () => (on === null || wiring === null || legs === null ? null : { ...on, wiring, ...legs }),
     [on, wiring, legs],
   );
   // While the steel is made again the cables stand as they were worked out last.

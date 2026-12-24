@@ -1,6 +1,7 @@
 import type { ModelPoint } from './roof-scene';
 import type { WiredBoard, WirePlace } from './wiring';
 import type { BoxId, CableName, SourceId, StringId } from './wiring-ids';
+import type { EarthPitStands } from './wiring-shapes';
 import type { AcBoard } from './wiring-sources';
 
 /**
@@ -101,6 +102,24 @@ export interface CombinerCable {
   readonly metres: number;
 }
 
+/** What the earth wires are for: the frames, our own cases, the lightning rods, and from pit to pit. */
+export type EarthPart = 'frames' | 'boxes' | 'lightning' | 'joint';
+
+/** One earth wire, from what it earths to the frame or the pit it ends at. */
+export interface EarthWire {
+  readonly part: EarthPart;
+  readonly way: CableWay;
+  readonly metres: number;
+}
+
+export interface WiringEarth {
+  /** The pits that stand: none for what the design does not have. */
+  readonly pits: readonly EarthPitStands[];
+  readonly wires: readonly EarthWire[];
+  /** Frames, cases and rods with no way to a pit. */
+  readonly lost: number;
+}
+
 export interface WiringCables {
   readonly stands: GridStands;
   readonly combinerStands: readonly CombinerStand[];
@@ -112,4 +131,5 @@ export interface WiringCables {
   readonly lost: readonly StringId[];
   /** A cable of the grid's side whose two ends stand finds no way. */
   readonly gridLost: boolean;
+  readonly earth: WiringEarth;
 }
