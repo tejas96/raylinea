@@ -4,6 +4,7 @@ import {
   type Coordinate,
   type FormatPack,
   type History,
+  type PanelFault,
   type PanelKind,
   type PanelRow,
   type RoofFacts,
@@ -25,6 +26,7 @@ import { type SunYieldRead, useSunYield } from './use-sun-yield';
 
 const NO_ROWS: readonly PanelRow[] = [];
 const NO_KINDS: readonly PanelKind[] = [];
+const NO_FAULTS: readonly PanelFault[] = [];
 const panelRowsOf = (document: StudioDocument | null) => document?.panels?.rows ?? NO_ROWS;
 const panelKindsOf = (document: StudioDocument | null) => document?.panels?.kinds ?? NO_KINDS;
 
@@ -118,18 +120,20 @@ export function useStudioPanels(input: {
     () => rowsHeldStanding(stands, rowsHeld, { design: document, shown: onScreen }, scene),
     [stands, rowsHeld, document, onScreen, scene],
   );
+  // A customer is shown no fault: the panels that no longer fit look as the others do.
+  const marked = input.customer ? NO_FAULTS : faults;
   // biome-ignore lint/correctness/useExhaustiveDependencies: each part of the offer by itself: the row in hand changes with every move
   const steady = useMemo(
-    () => panelsDrawnOf(onScreen, scene, standing, offered, inHand, faults),
+    () => panelsDrawnOf(onScreen, scene, standing, offered, inHand, marked),
     [
       ...[onScreen, scene, standing, card, kind, roofs, ways, goes, cut, place, adds, safety],
-      ...[beside, area, sunny, stays, inHand, faults],
+      ...[beside, area, sunny, stays, inHand, marked],
     ],
   );
   const drawn = useMemo((): PanelsDrawn => {
     if (hand === null) return { ...steady, hand };
-    const [row = hand.row] = withCuts([hand.row], faults);
+    const [row = hand.row] = withCuts([hand.row], marked);
     return { ...steady, hand: { ...hand, row } };
-  }, [steady, hand, faults]);
+  }, [steady, hand, marked]);
   return { screen, drawn, ground, suns, sun };
 }

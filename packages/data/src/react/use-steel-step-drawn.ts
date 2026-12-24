@@ -102,6 +102,8 @@ export function useSteelStepDrawn(input: {
   readonly here: boolean;
   /** Another step draws the design's own steel under the panels: Wiring. */
   readonly shown: boolean;
+  /** What the customer sees is open: no row is lit as one an engineer draws. */
+  readonly customer: boolean;
   readonly steels: Pick<StepSteels, 'drawn' | 'near'>;
   readonly frame: CardFrame | null;
   readonly cardShown: boolean;
@@ -116,7 +118,8 @@ export function useSteelStepDrawn(input: {
     readonly fall: readonly SteelFallDrawn[];
   };
 }): Omit<SteelDrawn, 'weather' | 'lit' | 'marked'> {
-  const { here, shown, frame, cardShown, walks, acts, split, document, scene, floor } = input;
+  const { here, shown, customer, frame, cardShown, walks, acts, split, document, scene, floor } =
+    input;
   const { drawn, near } = input.steels;
   const zones = useMemo(
     () => (acts?.kind === 'purlin' ? { row: acts.row, zones: acts.zones } : null),
@@ -130,7 +133,10 @@ export function useSteelStepDrawn(input: {
   );
   const byEngineer = document?.steel?.byEngineer;
   const panels = document?.panels;
-  const marked = useMemo(() => byEngineerStanding(byEngineer, panels), [byEngineer, panels]);
+  const marked = useMemo(
+    () => (customer ? NO_ROWS : byEngineerStanding(byEngineer, panels)),
+    [customer, byEngineer, panels],
+  );
   return useMemo(
     () => ({
       ...steelDrawnOf({ here, shown }, { drawn, near }, frame, cardShown, marked),

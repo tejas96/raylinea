@@ -300,7 +300,8 @@ export function useSteelStep(input: SteelInput): {
     flash,
   });
   const drawn = useSteelStepDrawn({
-    ...{ here, shown: input.shown, steels, cardShown, walks: walks.drawn, acts: hand.acts },
+    ...{ here, shown: input.shown, customer: input.customer, steels, cardShown },
+    ...{ walks: walks.drawn, acts: hand.acts },
     ...{ taps: roofs.taps, split: hand.split, document, scene: input.scene, floor: floorDrawn },
     frame: cardShown ? lookedOf(card) : chosenOf(document, steel),
   });
