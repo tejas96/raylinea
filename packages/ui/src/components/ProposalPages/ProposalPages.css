@@ -160,7 +160,7 @@
   background: color-mix(in srgb, var(--text-primary) 14%, transparent);
 }
 .hg-pp[data-tone="deep"] .hg-pb-bill-after {
-  /* biome-ignore lint/plugin/raw-white-css: the deep page's light marks — white mixed into the logo's colours, on its dark ground */
+  /* biome-ignore lint/plugin/raw-white-css: the deep page's light marks — white mixed into the brand's colours, on its dark ground */
   background: linear-gradient(
     90deg,
     color-mix(in srgb, var(--brand-green) 50%, var(--text-inverse)),

@@ -119,7 +119,7 @@ export interface MobileTopBarProps {
   notificationsLabel: TranslatedText;
   /** The bell's whole name with its count — "Notifications, 3 unread" — for a bell with a count. */
   notificationsName?: TranslatedText;
-  /** The product mark. Defaults to the 32 `LogoTile`. */
+  /** The brand. Defaults to the logo (`Wordmark`). */
   brand?: ReactNode;
   /** Opens the global search door on the phone. */
   onSearchClick?: () => void;

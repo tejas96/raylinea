@@ -100,6 +100,18 @@ export const DECLARED_PAIRS: readonly DeclaredPair[] = [
   { fg: 'text-inverse', bg: 'accent', role: 'a label on an accent control fill', floor: 4.5 },
   { fg: 'text-inverse', bg: 'accent-hover', role: 'a label on a hovered accent', floor: 4.5 },
   { fg: 'on-ink', bg: 'ink', role: 'a tooltip', floor: 7 },
+  { fg: 'logo-ink', bg: 'surface', role: "the logo's line and name on a card", floor: 4.5 },
+  { fg: 'logo-ink', bg: 'canvas', role: "the logo's line and name on the page", floor: 4.5 },
+  ...(['surface', 'canvas', 'canvas-sunken'] as const).map((bg) => ({
+    fg: 'logo-sun' as const,
+    bg,
+    role: `the logo's sun and the start screen's line on --${bg} (non-text)`,
+    floor: 2,
+    restriction:
+      'WCAG 1.4.11 exempts a logo, and the start screen speaks its wait; never a mark a user must read',
+  })),
+  { fg: 'on-logo-tile', bg: 'logo-tile', role: "the app icon's line (non-text)", floor: 3 },
+  { fg: 'logo-sun', bg: 'logo-tile', role: "the app icon's sun (non-text)", floor: 3 },
   { fg: 'on-nav-active', bg: 'nav-active', role: 'the sidebar item in view', floor: 7 },
   {
     fg: 'nav-active-mark',

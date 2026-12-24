@@ -4,8 +4,8 @@ import type { MenuItem } from '../Menu/Menu.types';
 
 /**
  * **The one hero a screen has: solar glass**. The card colour lit from the top
- * right by the logo's green and teal, a faint PV-cell grid where the light falls (so words on the
- * left stay clean), and a 2 px logo-gradient line along its top. In dark it is the deep ocean.
+ * right by the brand's green and teal, a faint PV-cell grid where the light falls (so words on the
+ * left stay clean), and a 2 px brand-gradient line along its top. In dark it is the deep ocean.
  * It holds what the screen is about — a plan, a release, a month's money — and nothing else.
  */
 export interface HeroPanelProps {

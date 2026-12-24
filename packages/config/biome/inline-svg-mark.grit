@@ -2,7 +2,7 @@
 // no <path>, <circle>, <rect>, <line>, <polyline>, <polygon> or <ellipse> (web or react-native-svg),
 // so every icon keeps the one ladder and the one stroke. The files that draw computed shapes rather
 // than icons — charts, rings, the QR code's modules, the map's vectors, the empty scenes, the
-// brand's gradient art, the icon module's own factory — are left out by biome.json's `includes`;
+// logo, the brand's gradient art, the icon module's own factory — are left out by biome.json's `includes`;
 // `inline-glyph` still refuses path data there. It cannot see a mark imported under another name
 // (`import { Path as P }`).
 or {

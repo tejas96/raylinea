@@ -1,7 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 
 /**
- * The moments that matter, each one small original animation in the logo's colours, played once:
+ * The moments that matter, each one small original animation in the brand's colours, played once:
  * - `success` an action confirmed (a payment recorded, a step done) · `saved` the quicker confirm of
  *   one saved value (a price, a field)
  * - `celebrate` a milestone (you're ready, setup complete) · `sunrise` the door's welcome and a

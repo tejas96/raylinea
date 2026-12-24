@@ -1,7 +1,18 @@
 import { readCustomerPage } from '@raylinea/data/server';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { cache } from 'react';
 import { API_URL } from '../../lib/env';
 import { CustomerPageScreen } from './CustomerPageScreen';
+
+/** One read for one request: the tab's name and the page share it. */
+const readOnce = cache((token: string) => readCustomerPage(API_URL, token));
+
+/** The tab and a messenger's link preview carry the solar company's name, as the page's head does. */
+export async function customerPageMetadata(token: string): Promise<Metadata> {
+  const first = await readOnce(token);
+  return first.kind === 'page' ? { title: first.page.company.name } : {};
+}
 
 /**
  * The customer's page, read on the server first: the price and the answer controls are in
@@ -14,7 +25,7 @@ import { CustomerPageScreen } from './CustomerPageScreen';
  * metadata line would state robots twice there.
  */
 export async function CustomerPageRoute({ token }: { token: string }) {
-  const first = await readCustomerPage(API_URL, token);
+  const first = await readOnce(token);
   if (first.kind === 'gone') notFound();
   // A second link keeps this page mounted with new params: keyed by the token, it starts afresh.
   return (

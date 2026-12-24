@@ -25,11 +25,17 @@
   padding: var(--sp-4) var(--screen-pad-mobile);
 }
 
+/* The logo gives way first: at 320 the acts keep their size and the side padding holds. */
 .hg-pricing-header__mark {
-  flex-shrink: 0;
+  min-width: 0;
+}
+
+.hg-pricing-header__mark > svg {
+  max-width: 100%;
 }
 
 .hg-pricing-header__acts {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: var(--sp-1);

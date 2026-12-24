@@ -33,6 +33,9 @@ import { Platform } from 'react-native';
  */
 const ANDROID_CHANNEL = 'raylinea-work';
 
+/** The status bar's icon, `res/drawable`; Android draws its shape alone, in one colour. */
+const ANDROID_ICON = 'ic_notification';
+
 /** Asks once. Returns false when the person declined, or when the platform declined for them. */
 export async function askToPush(): Promise<boolean> {
   try {
@@ -82,10 +85,16 @@ export async function showInForeground(title: string, body: string): Promise<voi
     await notifee.displayNotification({
       title,
       body,
-      android: { channelId: ANDROID_CHANNEL, pressAction: { id: 'default' } },
+      android: {
+        channelId: ANDROID_CHANNEL,
+        smallIcon: ANDROID_ICON,
+        pressAction: { id: 'default' },
+      },
     });
-  } catch {
-    /* The record is the truth; a notification we could not draw loses nothing. */
+  } catch (error) {
+    /* The record is the truth; a notification we could not draw loses nothing. A dev build says so:
+       nothing else checks that `ANDROID_ICON` names a real file. */
+    if (__DEV__) console.warn('A notification was not drawn', error);
   }
 }
 

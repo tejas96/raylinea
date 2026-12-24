@@ -9,7 +9,7 @@ import { useKeyboardUp } from '../../primitives/Keyboard/use-keyboard.native';
    `./<Name>`, which tsc's bundler resolution reads as the WEB half even in the native project.
    Metro resolves both spellings to the same module, so this is the same import, correctly typed. */
 import { SolarSky } from '../SolarSky/SolarSky.native';
-import { ProductMark } from '../Wordmark/Wordmark.native';
+import { Wordmark } from '../Wordmark/Wordmark.native';
 import { DOOR_BOUNDED_MIN_HEIGHT, DoorBottomInset, DoorTopInset } from './DoorFrame.logic';
 import type { DoorFrameProps } from './DoorFrame.types';
 
@@ -17,7 +17,7 @@ import type { DoorFrameProps } from './DoorFrame.types';
 const SKY_SHARE = { door: 0.4, band: 0.2 } as const;
 
 /**
- * The living sky with the wordmark and the trailing control over it, then the column as a glass
+ * The living sky with the logo and the trailing control over it, then the column as a glass
  * sheet riding up over the sky's foot; the sky scrolls away with the column. One column, so `lead`
  * and then `identity` are drawn above the task and `taskMeasure` and `story` name nothing here. `column` places the identity: deep puts it `sp-8`
  * under the step header and near `sp-4`. `footer` stays under the scrolling column; `bounded`
@@ -81,7 +81,7 @@ export function DoorFrame({
         <View style={{ height: skyHeight }}>
           <SolarSky framing={sky} />
           <View style={[styles.header, { paddingTop: topInset + theme.spacing['sp-2'] }]}>
-            <ProductMark />
+            <Wordmark size={24} />
             {trailing}
           </View>
         </View>

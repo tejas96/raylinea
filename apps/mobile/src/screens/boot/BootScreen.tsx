@@ -4,7 +4,7 @@ import { useTranslate } from '@raylinea/i18n/react';
 import { BootSplash, NoConnection } from '@raylinea/ui';
 
 /**
- * While the session resolves: the wordmark and the breathing sun (`BootSplash`). A boot check with
+ * While the session resolves: the logo over a loading line (`BootSplash`). A boot check with
  * no answer keeps the session and asks again.
  */
 export function BootScreen() {

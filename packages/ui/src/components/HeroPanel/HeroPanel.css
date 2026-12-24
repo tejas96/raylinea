@@ -1,5 +1,5 @@
 /* HeroPanel — solar glass. The light is the theme's `--panel-glow` (light and dark); the cell grid
-   shows only where the light falls, masked away to the left; the top line is the logo gradient. */
+   shows only where the light falls, masked away to the left; the top line is the brand gradient. */
 .hg-hero {
   /* A mask reads only alpha: the grid and the sweep show where the light falls, fading to the left. */
   --hg-hero-light: radial-gradient(

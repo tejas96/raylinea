@@ -38,8 +38,8 @@ export function BootSplash({ label }: BootSplashProps) {
     >
       <Animated.View style={[styles.mark, { opacity: shown }]}>
         <Wordmark size={30} />
-        {/* As wide as the wordmark's lead, two points thin: a line, never a bar. */}
-        <IndeterminateRail width={theme.spacing['sp-24']} thickness={2} gradient />
+        {/* Shorter than the logo, two points thin: a line, never a bar. */}
+        <IndeterminateRail width={theme.spacing['sp-24']} thickness={2} tone={colors['logo-sun']} />
       </Animated.View>
     </View>
   );

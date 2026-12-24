@@ -78,7 +78,6 @@ export function MobileTopBar({
         </View>
       ) : (
         <View style={styles.identity}>
-          {/* The name is the brand: the wordmark, never the sun tile. */}
           <View style={styles.slot}>
             {brand ?? <Wordmark size={theme.type.roles.h3.fontSize} />}
           </View>

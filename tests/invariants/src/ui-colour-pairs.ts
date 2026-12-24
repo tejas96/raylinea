@@ -30,11 +30,10 @@ const NOT_ONE_COLOUR = new Map([
   ['hg-doc-band-text', "the ink chosen for the tenant's colour by the same engine"],
   ['tenant-mark', "the tenant's colour on its monogram — the same engine"],
   ['tenant-mark-on', "the ink chosen for the tenant's colour — the same engine"],
-  ['gradient-brand', 'the wordmark — a logotype, which WCAG 1.4.3 exempts'],
-  ['gradient-mark', 'the logo mark — a logotype, which WCAG 1.4.3 exempts'],
+  ['gradient-brand', 'the brand light on a line, a bar, a disc or a ring — no words sit on it'],
   [
     'panel-glow',
-    'the solar-glass hero: --panel to --panel-deep under the logo light; its words are on-panel pairs, measured at both ends',
+    'the solar-glass hero: --panel to --panel-deep under the brand light; its words are on-panel pairs, measured at both ends',
   ],
   [
     'glass',

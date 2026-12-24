@@ -585,7 +585,8 @@
         "!**/packages/ui/src/components/AppShell/ShellGlyph.icons.ts",
         "!**/packages/ui/src/components/AppShell/ShellGlyph.shapes.ts",
         "!**/packages/ui/src/components/SolarSky/SolarSky.shapes.ts",
-        "!**/packages/ui/src/components/EmptyScene/EmptyScene.shapes.ts"
+        "!**/packages/ui/src/components/EmptyScene/EmptyScene.shapes.ts",
+        "!**/packages/ui/src/components/Wordmark/Wordmark.shapes.ts"
       ]
     },
     {
@@ -604,6 +605,7 @@
         "!**/packages/ui/src/components/QRCode/QRCode.native.tsx",
         "!**/packages/ui/src/components/MapSurface/MapVectors.tsx",
         "!**/packages/ui/src/components/MapSurface/MapVectors.native.tsx",
+        "!**/packages/ui/src/components/Wordmark/Wordmark.tsx",
         "!**/packages/ui/src/components/Wordmark/Wordmark.native.tsx",
         "!**/packages/ui/src/components/HeroPanel/HeroPanel.native.tsx",
         "!**/packages/ui/src/components/BrandBloom/BrandBloom.native.tsx",
