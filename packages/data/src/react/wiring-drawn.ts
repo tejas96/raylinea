@@ -75,6 +75,11 @@ export interface ThingDrawn {
   readonly tone: BoxDrawn['tone'];
 }
 
+/** An earth pit; `kept`: its place in the wiring's own list, `null` while nobody moved it. */
+export interface PitDrawn extends EarthPitStands {
+  readonly kept: number | null;
+}
+
 export interface WiringDrawn {
   /** The Wiring step is in hand, or another step asks about its strings. */
   readonly here: boolean;
@@ -104,8 +109,9 @@ export interface WiringDrawn {
     readonly why: NonNullable<MoveView['refused']> | 'box_here' | 'battery_here';
   } | null;
   readonly dots: readonly CableDot[];
-  /** The earth pits with their green wires, while their card stands. */
-  readonly pits: readonly EarthPitStands[];
+  /** The earth pits, and the green wires to them and between them, while their card stands. */
+  readonly pits: readonly PitDrawn[];
+  readonly earth: readonly (readonly ModelPoint[])[];
   /** What a finger does on the house: it paints panels onto a string, carries a thing, or an earth pit. */
   readonly hand: 'paint' | 'carry' | 'dig' | null;
   /** A person may change the design: what only changes it does not open for one who may not. */
@@ -124,6 +130,7 @@ export const NO_WIRING_DRAWN: WiringDrawn = {
     no: null,
     dots: [],
     pits: [],
+    earth: [],
     hand: null,
   },
   editable: false,

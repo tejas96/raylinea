@@ -2,6 +2,7 @@ import type { WiringCables } from './cables';
 import type { PanelLeg } from './panel-row-model';
 import type { PanelKind, PanelRow } from './panels';
 import type { InverterModel, StudioWiring, WirePlace, WiringAir } from './wiring';
+import type { EarthFrame } from './wiring-earth-frames';
 import type { HomeOf } from './wiring-homes';
 import type { BoxId, StringId } from './wiring-ids';
 import type { LayAnswer, WiringLaid } from './wiring-lay';
@@ -121,6 +122,8 @@ export interface WiringWants {
       readonly wiring: StudioWiring;
       /** The legs the Structure step made, by row; none where the steel is not made. */
       readonly legs: Readonly<Record<string, readonly PanelLeg[]>>;
+      /** Its frames, each one piece for the earth; none for a row whose steel it does not tell. */
+      readonly frames: readonly EarthFrame[];
     };
     readonly answer: WiringRouted;
   };

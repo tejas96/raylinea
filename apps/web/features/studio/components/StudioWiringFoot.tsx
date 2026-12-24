@@ -85,7 +85,7 @@ function Part({
     case 'diesel':
       return <StudioWiringDiesel facts={facts} has={foot.has} />;
     case 'earth':
-      return <StudioWiringEarth facts={facts} pits={foot.pits} />;
+      return <StudioWiringEarth facts={facts} earth={foot.earth} />;
     case 'phases':
       return <StudioWiringPhases {...{ facts, ...foot }} />;
     case 'load':

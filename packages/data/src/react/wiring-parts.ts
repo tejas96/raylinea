@@ -172,7 +172,7 @@ const PARTS: PartOf = {
     return { kind: 'checks', checks, ...faultRowsOf(from) };
   },
   diesel: (_foot, { works }) => ({ kind: 'diesel', has: works.wiring.diesel ?? null }),
-  earth: (_foot, { facts }) => ({ kind: 'earth', pits: facts.rules.facts.earth.pits }),
+  earth: (_foot, { works: { worked } }) => worked && { kind: 'earth', earth: worked.earth },
   meter: (_foot, { facts, supply, stands }) => ({
     // With no line to the house none of the two is the house's now.
     ...{ kind: 'meter', now: facts.offGrid ? null : facts.supply.phases, inOffer: !stands },

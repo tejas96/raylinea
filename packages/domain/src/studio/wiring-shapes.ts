@@ -1,4 +1,3 @@
-import type { CableWay } from './cables';
 import type { GroundPoint } from './ground';
 import type { ModelPoint } from './roof-scene';
 import type { InverterModel } from './wiring';
@@ -106,11 +105,8 @@ export interface WiredPose {
 export const EARTHED = ['inverter', 'panels', 'lightning'] as const;
 export type Earthed = (typeof EARTHED)[number];
 
+/** A pit in the ground, and what it is there for. */
 export interface EarthPitStands {
   readonly of: Earthed;
-  /** Its place in the wiring's own list; `null` while nobody moved it. */
-  readonly kept: number | null;
   readonly at: GroundPoint;
-  /** Its green wire, from what it earths; `null` where nothing leads there. */
-  readonly way: CableWay | null;
 }

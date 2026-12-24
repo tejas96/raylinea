@@ -37,7 +37,7 @@ export function useWiringJoined(input: {
     [document, wiring, read, on],
   );
   const ask = useMemo(
-    () => (joined && on && legs ? { ...on, wiring: joined.wiring, legs } : null),
+    () => (joined && on && legs ? { ...on, wiring: joined.wiring, ...legs } : null),
     [joined, on, legs],
   );
   const then = useWiringAsk('cables', ground, ask, tries);

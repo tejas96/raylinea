@@ -2,6 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { WiringCheck } from '@raylinea/domain';
 import type { MessageRef, Translator } from '../runtime';
 import { airFrom, CHECK_NOTES, sizesSaid } from './studio-wiring-check-notes';
+import { CABLE } from './studio-wiring-fault-cables';
 import type { WiringFigures } from './studio-wiring-figures';
 
 type T = Translator['t'];
@@ -184,11 +185,13 @@ function breakerSaid(t: T, check: OfKind<'breaker'>, say: WiringFigures): CheckS
 }
 
 function acCableSaid(t: T, check: OfKind<'ac_cable'>, say: WiringFigures): CheckSaid {
-  const { at, picks, lossPercent, breakerA } = check;
-  return pair(
-    t(FEEDS[at].cable, { size: sizesSaid(t, picks, say), percent: say.percent(lossPercent) }),
-    breakerA === null ? t(AC.tooBig) : t(AC.cableWhy, { amps: say.amps(breakerA) }),
-  );
+  const { at, picks, thin, lossPercent, breakerA } = check;
+  const title = t(FEEDS[at].cable, {
+    size: sizesSaid(t, picks, say),
+    percent: say.percent(lossPercent),
+  });
+  if (breakerA === null) return pair(title, t(AC.tooBig));
+  return pair(title, thin ? t(CABLE.thinWhy) : t(AC.cableWhy, { amps: say.amps(breakerA) }));
 }
 
 function exportSaid(t: T, { kw, brands }: OfKind<'export'>, say: WiringFigures): CheckSaid {

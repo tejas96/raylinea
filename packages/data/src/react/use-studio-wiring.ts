@@ -253,7 +253,7 @@ export function useStudioWiring(input: WiringInput): {
     shades: facts.shades,
     ...{ here: wires, offering, works, foot, surfaces: facts.surfaces },
     ...{ move, editable, document },
-    ...{ fewer: facts.fewer, pits: rules.facts.earth.pits },
+    fewer: facts.fewer,
     tooFew: offering && offer.offered?.none?.why === 'too_few',
   });
   const press = useWiringPress({

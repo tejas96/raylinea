@@ -36,12 +36,11 @@ const TOGETHER_M = 8;
 const HOME_ROOM_M = 4;
 /** The wall and the ground round a thing in hand: far enough to carry it to, near enough to take hold of. */
 const MOVE_ROOM_M = 10;
-/** The ground shown round all of it, round a string's panels, and round the earth pits. */
+/** The ground shown round all of it, and round a string's panels. */
 const HOUSE_ROOM_M = 2;
 /** A meter this near to the panels and the inverters is in one look with them. */
 const METER_NEAR_M = 15;
 const PANELS_ROOM_M = 2.5;
-const PITS_ROOM_M = 2.5;
 
 type Kind = WiringFootShown['kind'];
 /** What each card looks at; a card that is not here leaves the house as it is framed for the step. */
@@ -139,13 +138,16 @@ function nearFrame(
   };
 }
 
+const allPoints = ({ wiringDrawn, panelsDrawn }: StudioScreen) =>
+  wiringPointsOf(wiringDrawn, panelsDrawn.rows, 'all');
+
 /**
  * Every panel and every inverter, with the meter where it is near them: on a wide roof with few panels, not
  * the empty roof round them, and never the way to a gate far off.
  */
 export function houseFrame(studio: StudioScreen): Frame {
   const { boxes, things } = studio.wiringDrawn;
-  const points = wiringPointsOf(studio.wiringDrawn, studio.panelsDrawn.rows, 'all');
+  const points = allPoints(studio);
   const { west, east, south, north } = boxRound(points, METER_NEAR_M);
   // The lines of small inverters end at it, and an offer's is not saved yet. Else it is read off the design:
   // it is drawn only with the cables, after the house has been framed.
@@ -228,9 +230,10 @@ export function frameOf(
       return found && { ...found, named: foot.kind === 'string' && foot.string.listed };
     }
     case 'pits':
+      // The wires run from every frame down to the pits: all of it, or the pits alone say nothing.
       return pointsFrame(
-        wiringDrawn.pits.map(({ at }) => ({ ...at, up: 0 })),
-        PITS_ROOM_M,
+        [...allPoints(studio), ...wiringDrawn.pits.map(({ at }) => ({ ...at, up: 0 }))],
+        HOUSE_ROOM_M,
         overRoofs,
       );
     case 'roof':

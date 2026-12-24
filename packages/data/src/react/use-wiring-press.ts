@@ -2,7 +2,6 @@
 import {
   type CablePoint,
   cableHandSet,
-  type EarthPitStands,
   type GroundPoint,
   type InHand,
   type PanelAt,
@@ -20,7 +19,7 @@ import { useRef } from 'react';
 import type { PanelRowShown } from './panel-row-shown';
 import { useStableMoves } from './stable-moves';
 import { pointOf, pointsWith } from './wiring-dots';
-import type { CableDot, WiringDrawn } from './wiring-drawn';
+import type { CableDot, PitDrawn, WiringDrawn } from './wiring-drawn';
 import { footOpens } from './wiring-foot-of';
 import { type WiringHeld as Held, paintHeld } from './wiring-held';
 import type { WiringMarkSaid } from './wiring-mark';
@@ -133,7 +132,7 @@ export function useWiringPress(input: {
   };
 
   /** A pit is dug in the ground: over a roof it stays where it was last. */
-  const grabPit = (pit: EarthPitStands): Held | null => {
+  const grabPit = (pit: PitDrawn): Held | null => {
     const wiring = document?.wiring;
     if (wiring === undefined) return null;
     let to: GroundPoint | null = null;

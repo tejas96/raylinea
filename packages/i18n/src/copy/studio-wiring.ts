@@ -35,7 +35,7 @@ type T = Translator['t'];
  * | meter          | मीटर                                 | मीटर                                  |
  * | power company  | बिजली कंपनी                            | वीज कंपनी                              |
  * | coldest dawn   | सबसे ठंडी सुबह                          | सर्वात थंड पहाट                         |
- * | earth pit      | अर्थ पिट                               | अर्थ पिट                                |
+ * | earth pit      | अर्थिंग पिट                             | अर्थिंग पिट                              |
  */
 const BAR = {
   strings: /*i18n*/ { id: '{count, plural, one {# string} other {# strings}}' },

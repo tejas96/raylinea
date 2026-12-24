@@ -75,23 +75,14 @@ export function cableLinesOf(
   );
 }
 
-/** The green wires to the earth pits. */
+/** The green wires of the earthing. */
 export const earthLinesOf = (
-  pits: WiringDrawn['pits'],
+  earth: WiringDrawn['earth'],
   palette: ThemePalette,
   flat: boolean,
 ): LineSet =>
   linesOf(
-    pits.flatMap(({ way }) =>
-      way === null
-        ? []
-        : [
-            {
-              points: [way.from, ...way.pieces.map(({ to }) => to)],
-              colour: rgbOf(palette['scene-wire-earth']),
-            },
-          ],
-    ),
+    earth.map((points) => ({ points, colour: rgbOf(palette['scene-wire-earth']) })),
     flat ? FLAT_M.cable : null,
   );
 

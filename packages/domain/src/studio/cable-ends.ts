@@ -125,7 +125,8 @@ const upStand = (at: GroundPoint, floorM: number, flat: ModelPoint): CableWay =>
   pieces: [{ to: raised(at, floorM + STAND_M), flat }],
 });
 
-const FRONT: ModelPoint = { east: 0, north: -1, up: 0 };
+/** Before a thing with no wall behind it. */
+export const FRONT: ModelPoint = { east: 0, north: -1, up: 0 };
 
 /** Joins a thing of the wiring to the net; `null` where its wall or its roof is gone. */
 export function cableEndOf(

@@ -19,12 +19,12 @@ import type { WiringAskOf, WiringRouted, WiringWant, WiringWants } from './wirin
 /** What the wiring's worker answers, over a design made ready once (`wiringGroundOf`). */
 
 function cablesOf(ground: WiringGround, ask: WiringAskOf<'cables'>): WiringRouted {
-  const { wiring, legs, rules } = ask;
+  const { wiring, legs, frames, rules } = ask;
   const steel: CableLegs = new Map(Object.entries(legs));
   const document = documentOf(ground, ask);
   return {
     cables: wiringCablesOf({
-      ...{ document, wiring, scene: ground.scene, legs: steel, facts: rules.facts },
+      ...{ document, wiring, scene: ground.scene, legs: steel, frames, facts: rules.facts },
     }),
     ...placesOf(ground, document, wiring),
   };

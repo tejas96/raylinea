@@ -176,8 +176,13 @@ const NUMBER = {
 } as const;
 
 const EARTH = {
-  title: /*i18n*/ { id: '{count, plural, one {# earth pit} other {# earth pits}}' },
+  title: /*i18n*/ {
+    id: '{count, plural, one {# earth pit · {length} of wire} other {# earth pits · {length} of wire}}',
+  },
   how: /*i18n*/ { id: 'Drag a pit to move it' },
+  lost: /*i18n*/ {
+    id: '{count, plural, one {# part has no way to earth} other {# parts have no way to earth}}',
+  },
   panels: /*i18n*/ { id: 'Panels' },
   inverter: /*i18n*/ { id: 'Inverter' },
   lightning: /*i18n*/ { id: 'Lightning rod' },
@@ -276,7 +281,8 @@ export function studioWiringPlaceWords(t: T) {
       engineer: t(NUMBER.engineer),
     },
     earth: {
-      title: (count: number) => t(EARTH.title, { count }),
+      title: (count: number, length: string) => t(EARTH.title, { count, length }),
+      lost: (count: number) => t(EARTH.lost, { count }),
       how: t(EARTH.how),
       pit: (of: 'panels' | 'inverter' | 'lightning') => t(EARTH[of]),
     },

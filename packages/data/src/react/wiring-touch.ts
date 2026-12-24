@@ -1,7 +1,6 @@
 import type {
   BoxId,
   CableName,
-  EarthPitStands,
   GroundPoint,
   InHand,
   ModelPoint,
@@ -14,7 +13,7 @@ import type {
 import { panelNear } from './panel-hit';
 import type { PanelRowShown } from './panel-row-shown';
 import { pxFromLine } from './steel-pick';
-import type { CableDot, WiringDrawn } from './wiring-drawn';
+import type { CableDot, PitDrawn, WiringDrawn } from './wiring-drawn';
 import type { WiringMarkSaid } from './wiring-mark';
 import { overCase, overPit } from './wiring-marks';
 import type { WiringPress } from './wiring-pressing';
@@ -26,7 +25,7 @@ import type { WiringPress } from './wiring-pressing';
 
 export type WiringTouch =
   | { readonly of: 'dot'; readonly dot: CableDot; readonly middle: ScreenPoint }
-  | { readonly of: 'pit'; readonly pit: EarthPitStands; readonly middle: ScreenPoint }
+  | { readonly of: 'pit'; readonly pit: PitDrawn; readonly middle: ScreenPoint }
   | { readonly of: 'box'; readonly box: BoxId; readonly middle: ScreenPoint }
   | { readonly of: 'thing'; readonly thing: InHand; readonly middle: ScreenPoint }
   | { readonly of: 'home' }
@@ -191,7 +190,7 @@ export const middleSeen = (press: WiringPress, { middle }: WiredPose): ScreenPoi
 /** What it is, its middle, and the top its tag stands over. */
 type Named = readonly [
   (
-    | { readonly of: 'pit'; readonly pit: EarthPitStands }
+    | { readonly of: 'pit'; readonly pit: PitDrawn }
     | { readonly of: 'box'; readonly box: BoxId }
     | { readonly of: 'thing'; readonly thing: InHand }
   ),

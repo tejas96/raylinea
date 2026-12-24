@@ -8,7 +8,10 @@ import type { AluminiumCable, CableTable, WiringMarketFacts } from './wiring-fac
 
 const OURS = 'Our own working value. An engineer confirms it.';
 
-/** Cables that touch, in one layer on a wall (IEC 60364-5-52, table B.52.17): past nine nothing changes. */
+/**
+ * Cables that touch, in one layer on a wall (IEC 60364-5-52, table B.52.17): past nine nothing changes. A
+ * cable in a pipe has its own, and the pipes lie in one layer.
+ */
 const BESIDE = [1, 0.85, 0.79, 0.75, 0.73, 0.72, 0.72, 0.71, 0.7];
 
 /**
@@ -33,23 +36,26 @@ const DC_CABLE: CableTable = {
   source: 'EN 50618, as a cable maker lists it (AEI Cables, H1Z2Z2-K, December 2020).',
 };
 
-/** Copper cable with PVC, three wires that carry, fixed on a wall. Ohms at 70 °C (IEC 60228, 1.196 times). */
+/**
+ * Copper cable with PVC, three wires that carry, in a pipe on a wall (way B2 of the paper). Ohms at 70 °C
+ * (IEC 60228, 1.196 times).
+ */
 const AC_CABLE: CableTable = {
   sizes: [
-    { mm2: 4, amps: 32, ohmKm: 5.52 },
-    { mm2: 6, amps: 41, ohmKm: 3.69 },
-    { mm2: 10, amps: 57, ohmKm: 2.19 },
-    { mm2: 16, amps: 76, ohmKm: 1.38 },
-    { mm2: 25, amps: 96, ohmKm: 0.87 },
-    { mm2: 35, amps: 119, ohmKm: 0.627 },
-    { mm2: 50, amps: 144, ohmKm: 0.463 },
-    { mm2: 70, amps: 184, ohmKm: 0.321 },
-    { mm2: 95, amps: 223, ohmKm: 0.231 },
-    { mm2: 120, amps: 259, ohmKm: 0.183 },
-    { mm2: 150, amps: 299, ohmKm: 0.148 },
-    { mm2: 185, amps: 341, ohmKm: 0.119 },
-    { mm2: 240, amps: 403, ohmKm: 0.09 },
-    { mm2: 300, amps: 464, ohmKm: 0.072 },
+    { mm2: 4, amps: 27, ohmKm: 5.52 },
+    { mm2: 6, amps: 34, ohmKm: 3.69 },
+    { mm2: 10, amps: 46, ohmKm: 2.19 },
+    { mm2: 16, amps: 62, ohmKm: 1.38 },
+    { mm2: 25, amps: 80, ohmKm: 0.87 },
+    { mm2: 35, amps: 99, ohmKm: 0.627 },
+    { mm2: 50, amps: 118, ohmKm: 0.463 },
+    { mm2: 70, amps: 149, ohmKm: 0.321 },
+    { mm2: 95, amps: 179, ohmKm: 0.231 },
+    { mm2: 120, amps: 206, ohmKm: 0.183 },
+    { mm2: 150, amps: 225, ohmKm: 0.148 },
+    { mm2: 185, amps: 255, ohmKm: 0.119 },
+    { mm2: 240, amps: 297, ohmKm: 0.09 },
+    { mm2: 300, amps: 339, ohmKm: 0.072 },
   ],
   heat: [
     { upToC: 30, share: 1 },
@@ -65,7 +71,7 @@ const AC_CABLE: CableTable = {
   beside: BESIDE,
   hotKindPastC: 60,
   source:
-    'IEC 60364-5-52, tables B.52.4, B.52.14 and B.52.17, on a wall. PVC carries nothing much past 60 °C: from there the shares are of a cable with XLPE cover (tables B.52.5 and B.52.14), which carries at least this much. The paper is paid: an engineer confirms.',
+    'IEC 60364-5-52, tables B.52.4 (way B2, in a pipe) and B.52.14; B.52.17 for pipes side by side, one cable in each. Past 60 °C the shares are of a cable with XLPE cover (tables B.52.5 and B.52.14), which carries at least this much. IS 732:2019 lists the same amps. The paper is paid: an engineer confirms.',
 };
 
 /** Aluminium cable with PVC, laid as the copper one. Ohms at 70 °C (IEC 60228, 1.2 times). */
@@ -73,16 +79,16 @@ const ALUMINIUM: AluminiumCable = {
   pastMm2: 35,
   atInverterMm2: 240,
   sizes: [
-    { mm2: 70, amps: 140, ohmKm: 0.532 },
-    { mm2: 95, amps: 170, ohmKm: 0.384 },
-    { mm2: 120, amps: 197, ohmKm: 0.304 },
-    { mm2: 150, amps: 227, ohmKm: 0.248 },
-    { mm2: 185, amps: 259, ohmKm: 0.197 },
-    { mm2: 240, amps: 305, ohmKm: 0.15 },
-    { mm2: 300, amps: 351, ohmKm: 0.12 },
+    { mm2: 70, amps: 116, ohmKm: 0.532 },
+    { mm2: 95, amps: 139, ohmKm: 0.384 },
+    { mm2: 120, amps: 160, ohmKm: 0.304 },
+    { mm2: 150, amps: 176, ohmKm: 0.248 },
+    { mm2: 185, amps: 199, ohmKm: 0.197 },
+    { mm2: 240, amps: 232, ohmKm: 0.15 },
+    { mm2: 300, amps: 265, ohmKm: 0.12 },
   ],
   source:
-    'IEC 60364-5-52, table B.52.4, on a wall. KEI lists the same ohms and a little more amps for its 3.5 core armoured cable in air. Where aluminium starts is our own. Sungrow SG125CX-P2 datasheet: an AC cable of 240 mm² at most. An engineer confirms.',
+    'IEC 60364-5-52, table B.52.4 (way B2, in a pipe); IS 732:2019 lists the same amps, and KEI the same ohms. Where aluminium starts is our own. Sungrow SG125CX-P2 datasheet: an AC cable of 240 mm² at most. An engineer confirms.',
 };
 
 /** What a pack stored before these facts reads, and any market with none of its own. */

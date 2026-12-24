@@ -87,7 +87,8 @@ export function feedChecks(
       const { cable, lossPercent } = worst;
       const { times } = breaker;
       lines.push({ kind: 'breaker', at, breakerA, amps, times, count: own.length, phases });
-      lines.push({ kind: 'ac_cable', at, cable, picks: sizesOf(own), breakerA, lossPercent });
+      const thin = own.some(({ state }) => state === 'cannot');
+      lines.push({ kind: 'ac_cable', at, cable, picks: sizesOf(own), thin, breakerA, lossPercent });
     }
   };
   for (const at of ['box', 'line', 'battery'] as const) {

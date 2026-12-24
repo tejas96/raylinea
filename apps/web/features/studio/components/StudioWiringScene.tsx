@@ -199,7 +199,7 @@ function Walls({
   );
 }
 
-/** The cables, those that step back as thin lines, and the green wires to the earth pits. */
+/** The cables, those that step back as thin lines, the earth pits and their green wires. */
 function Cables({
   drawn,
   flat,
@@ -209,7 +209,7 @@ function Cables({
   flat: boolean;
   palette: ThemePalette;
 }) {
-  const { cables, look, pits } = drawn;
+  const { cables, look, pits, earth: wires } = drawn;
   const near = useMemo(
     () => cableLinesOf({ look, cables: cables.filter(({ faint }) => !faint) }, palette, flat),
     [cables, look, palette, flat],
@@ -218,7 +218,7 @@ function Cables({
     () => cableLinesOf({ look, cables: cables.filter(({ faint }) => faint) }, palette, flat),
     [cables, look, palette, flat],
   );
-  const earth = useMemo(() => earthLinesOf(pits, palette, flat), [pits, palette, flat]);
+  const earth = useMemo(() => earthLinesOf(wires, palette, flat), [wires, palette, flat]);
   const under = {
     ...{ wide: CABLE_PX.under, opacity: UNDER_OPACITY.cable, order: LINE_ORDER.under },
     colour: palette['scene-wire-under'],

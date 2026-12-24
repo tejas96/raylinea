@@ -134,8 +134,8 @@ function gridFrame(corners: readonly GroundPoint[]) {
   return { along, across, u, v, wideM: Math.max(...us) - u, deepM: Math.max(...vs) - v };
 }
 
-/** A straight line over a floor meets nothing that stands on it. */
-function clearOver({ keeps }: CableFloor, a: GroundPoint, b: GroundPoint): boolean {
+/** A line of about one step of the points over a floor meets nothing that stands on it. */
+export function clearOver({ keeps }: CableFloor, a: GroundPoint, b: GroundPoint): boolean {
   if (keeps.length === 0) return true;
   return [0.25, 0.5, 0.75, 1].every((share) => {
     const at = plus(a, times(minus(b, a), share));
@@ -158,13 +158,39 @@ function gridOf(floor: CableFloor): Omit<FloorGrid, 'nodes' | 'first' | 'end'> |
   return { floor, ...ways, from, inM, stepM: Math.max(du, dv), wide, deep };
 }
 
-/** Joins a point of a roof to the one before it, where nothing stands between. */
+/** Where the roof folds between two points of it, at a ridge or in a valley; `null` where both are on one face. */
+function foldOf(
+  a: ModelPoint,
+  b: ModelPoint,
+  { flatA, flatB }: { readonly flatA: ModelPoint; readonly flatB: ModelPoint },
+): ModelPoint | null {
+  const by = minus(b, a);
+  const rise = (flat: ModelPoint) => -dot(by, flat) / flat.up;
+  const [riseA, riseB] = [rise(flatA), rise(flatB)];
+  // The two faces are as high as each other there; one face has no such place.
+  const share = (b.up - riseB - a.up) / (riseA - riseB);
+  if (!(share > 0 && share < 1)) return null;
+  return raised(plus(a, times(by, share)), a.up + riseA * share);
+}
+
+/** Joins a point of a roof to the one before it, where nothing stands between; over a ridge it goes with the roof. */
 function joinTop(net: CableNet, floor: CableFloor, node: number, other: number | undefined): void {
   const [a, b] = [net.spots[node], net.spots[other ?? -1]];
   if (a === undefined || b === undefined || other === undefined) return;
   if (!clearOver(floor, a, b)) return;
   const beside = [a, b].every((at) => nearEdge(at, floor.corners) < floor.edgeInM + EDGE_ROOM_M);
-  join(net, node, other, floor.normalAt(a), { times: beside ? BESIDE_EDGE : 1 });
+  const [flatA, flatB] = [floor.normalAt(a), floor.normalAt(b)];
+  const fold = foldOf(a, b, { flatA, flatB });
+  const over =
+    fold === null
+      ? {}
+      : {
+          pieces: [
+            { to: fold, flat: flatA },
+            { to: b, flat: flatB },
+          ],
+        };
+  join(net, node, other, flatA, { ...over, times: beside ? BESIDE_EDGE : 1 });
 }
 
 /** The points over one roof's top, each joined to its neighbours. */
@@ -190,10 +216,19 @@ export function addFloor(net: CableNet, floor: CableFloor): void {
   net.tops.set(floor.roof, { ...grid, nodes, first, end: net.spots.length });
 }
 
-/** The nearest point of a roof's top to a place, with a clear line to it. */
-export function nearestTop(net: CableNet, roof: number, at: GroundPoint): number | null {
-  const grid = net.tops.get(roof);
-  if (grid === undefined) return null;
+/**
+ * The nearest point of a roof's top to a place, with a clear line to it. `own`: the floor as the thing at
+ * that place sees it, without what is kept clear for that thing itself.
+ */
+export function nearestTop(
+  net: CableNet,
+  roof: number,
+  at: GroundPoint,
+  own?: CableFloor,
+): number | null {
+  const top = net.tops.get(roof);
+  if (top === undefined) return null;
+  const grid = { ...top, floor: own ?? top.floor };
   const by = minus(at, grid.from);
   const unit = (way: GroundPoint) => dot(by, way) / dot(way, way);
   const [ci, cj] = [Math.round(unit(grid.along)), Math.round(unit(grid.across))];
