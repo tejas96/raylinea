@@ -276731,6 +276731,430 @@
                             "air"
                           ],
                           "additionalProperties": true
+                        },
+                        "bom": {
+                          "type": "object",
+                          "properties": {
+                            "changes": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "key": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 500
+                                  },
+                                  "seen": {
+                                    "type": "object",
+                                    "properties": {
+                                      "group": {
+                                        "type": "string",
+                                        "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                      },
+                                      "part": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 500
+                                      },
+                                      "name": {
+                                        "oneOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "of": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "model"
+                                                ]
+                                              },
+                                              "name": {
+                                                "type": "string",
+                                                "minLength": 1,
+                                                "maxLength": 500
+                                              }
+                                            },
+                                            "required": [
+                                              "of",
+                                              "name"
+                                            ],
+                                            "additionalProperties": true
+                                          },
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "of": {
+                                                "type": "string",
+                                                "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                              },
+                                              "part": {
+                                                "type": "string",
+                                                "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                              },
+                                              "size": {
+                                                "type": "string",
+                                                "minLength": 1,
+                                                "maxLength": 120
+                                              },
+                                              "cores": {
+                                                "type": "number",
+                                                "enum": [
+                                                  2,
+                                                  4
+                                                ]
+                                              }
+                                            },
+                                            "required": [
+                                              "of",
+                                              "part"
+                                            ],
+                                            "additionalProperties": true
+                                          }
+                                        ]
+                                      },
+                                      "unit": {
+                                        "type": "string",
+                                        "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                      },
+                                      "order": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 10000000
+                                      },
+                                      "only": {
+                                        "type": "boolean",
+                                        "enum": [
+                                          true
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "group",
+                                      "part",
+                                      "name",
+                                      "unit",
+                                      "order"
+                                    ],
+                                    "additionalProperties": true
+                                  },
+                                  "extra": {
+                                    "type": "integer",
+                                    "minimum": -10000000,
+                                    "maximum": 10000000
+                                  },
+                                  "wastage": {
+                                    "type": "object",
+                                    "properties": {
+                                      "n": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 10000000
+                                      },
+                                      "of": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 10000000
+                                      }
+                                    },
+                                    "required": [
+                                      "n",
+                                      "of"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "size": {
+                                    "oneOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "mm2": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "exclusiveMinimum": 0,
+                                            "maximum": 1000
+                                          },
+                                          "metal": {
+                                            "type": "string",
+                                            "enum": [
+                                              "copper",
+                                              "aluminium"
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "mm2",
+                                          "metal"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "section": {
+                                            "type": "object",
+                                            "properties": {
+                                              "shape": {
+                                                "type": "string",
+                                                "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                              },
+                                              "h": {
+                                                "type": "number",
+                                                "minimum": 10,
+                                                "maximum": 400
+                                              },
+                                              "b": {
+                                                "type": "number",
+                                                "minimum": 10,
+                                                "maximum": 400
+                                              },
+                                              "t": {
+                                                "type": "number",
+                                                "minimum": 0.5,
+                                                "maximum": 20
+                                              },
+                                              "lip": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 60
+                                              },
+                                              "kgM": {
+                                                "type": "number",
+                                                "minimum": 0.1,
+                                                "maximum": 80
+                                              },
+                                              "mat": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "steel",
+                                                  "aluminium"
+                                                ]
+                                              },
+                                              "grade": {
+                                                "type": "string",
+                                                "minLength": 1,
+                                                "maxLength": 40
+                                              },
+                                              "setBy": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "system",
+                                                  "person"
+                                                ]
+                                              }
+                                            },
+                                            "required": [
+                                              "shape",
+                                              "h",
+                                              "b",
+                                              "t",
+                                              "kgM",
+                                              "mat",
+                                              "grade",
+                                              "setBy"
+                                            ],
+                                            "additionalProperties": true
+                                          }
+                                        },
+                                        "required": [
+                                          "section"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    ]
+                                  },
+                                  "metal": {
+                                    "type": "string",
+                                    "enum": [
+                                      "aluminium"
+                                    ]
+                                  },
+                                  "kgEach": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "exclusiveMinimum": 0,
+                                    "maximum": 10000
+                                  },
+                                  "unit": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 20
+                                      },
+                                      "holds": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "exclusiveMinimum": 0,
+                                        "maximum": 100000
+                                      }
+                                    },
+                                    "required": [
+                                      "name",
+                                      "holds"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "group": {
+                                    "type": "string",
+                                    "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 120
+                                  },
+                                  "spec": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 300
+                                  },
+                                  "make": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 60
+                                  },
+                                  "note": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 300
+                                  },
+                                  "off": {
+                                    "type": "boolean",
+                                    "enum": [
+                                      true
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "key",
+                                  "seen"
+                                ],
+                                "additionalProperties": true
+                              },
+                              "maxItems": 300
+                            },
+                            "own": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "format": "uuid"
+                                  },
+                                  "group": {
+                                    "type": "string",
+                                    "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                  },
+                                  "option": {
+                                    "type": "string",
+                                    "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                  },
+                                  "named": {
+                                    "oneOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "of": {
+                                            "type": "string",
+                                            "enum": [
+                                              "model"
+                                            ]
+                                          },
+                                          "name": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 500
+                                          }
+                                        },
+                                        "required": [
+                                          "of",
+                                          "name"
+                                        ],
+                                        "additionalProperties": true
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "of": {
+                                            "type": "string",
+                                            "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                          },
+                                          "part": {
+                                            "type": "string",
+                                            "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                          },
+                                          "size": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 120
+                                          },
+                                          "cores": {
+                                            "type": "number",
+                                            "enum": [
+                                              2,
+                                              4
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "of",
+                                          "part"
+                                        ],
+                                        "additionalProperties": true
+                                      }
+                                    ]
+                                  },
+                                  "order": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 10000000
+                                  },
+                                  "unit": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 20
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 120
+                                  },
+                                  "spec": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 300
+                                  },
+                                  "make": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 60
+                                  },
+                                  "note": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 300
+                                  },
+                                  "off": {
+                                    "type": "boolean",
+                                    "enum": [
+                                      true
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "group",
+                                  "order",
+                                  "unit"
+                                ],
+                                "additionalProperties": true
+                              },
+                              "maxItems": 200
+                            }
+                          },
+                          "additionalProperties": true
                         }
                       },
                       "required": [
@@ -286688,6 +287112,430 @@
                           "lastBox",
                           "air"
                         ],
+                        "additionalProperties": true
+                      },
+                      "bom": {
+                        "type": "object",
+                        "properties": {
+                          "changes": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "key": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 500
+                                },
+                                "seen": {
+                                  "type": "object",
+                                  "properties": {
+                                    "group": {
+                                      "type": "string",
+                                      "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                    },
+                                    "part": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 500
+                                    },
+                                    "name": {
+                                      "oneOf": [
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "of": {
+                                              "type": "string",
+                                              "enum": [
+                                                "model"
+                                              ]
+                                            },
+                                            "name": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 500
+                                            }
+                                          },
+                                          "required": [
+                                            "of",
+                                            "name"
+                                          ],
+                                          "additionalProperties": true
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "of": {
+                                              "type": "string",
+                                              "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                            },
+                                            "part": {
+                                              "type": "string",
+                                              "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                            },
+                                            "size": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 120
+                                            },
+                                            "cores": {
+                                              "type": "number",
+                                              "enum": [
+                                                2,
+                                                4
+                                              ]
+                                            }
+                                          },
+                                          "required": [
+                                            "of",
+                                            "part"
+                                          ],
+                                          "additionalProperties": true
+                                        }
+                                      ]
+                                    },
+                                    "unit": {
+                                      "type": "string",
+                                      "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                    },
+                                    "order": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 10000000
+                                    },
+                                    "only": {
+                                      "type": "boolean",
+                                      "enum": [
+                                        true
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "group",
+                                    "part",
+                                    "name",
+                                    "unit",
+                                    "order"
+                                  ],
+                                  "additionalProperties": true
+                                },
+                                "extra": {
+                                  "type": "integer",
+                                  "minimum": -10000000,
+                                  "maximum": 10000000
+                                },
+                                "wastage": {
+                                  "type": "object",
+                                  "properties": {
+                                    "n": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 10000000
+                                    },
+                                    "of": {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 10000000
+                                    }
+                                  },
+                                  "required": [
+                                    "n",
+                                    "of"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "size": {
+                                  "oneOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "mm2": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 1000
+                                        },
+                                        "metal": {
+                                          "type": "string",
+                                          "enum": [
+                                            "copper",
+                                            "aluminium"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "mm2",
+                                        "metal"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "section": {
+                                          "type": "object",
+                                          "properties": {
+                                            "shape": {
+                                              "type": "string",
+                                              "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                            },
+                                            "h": {
+                                              "type": "number",
+                                              "minimum": 10,
+                                              "maximum": 400
+                                            },
+                                            "b": {
+                                              "type": "number",
+                                              "minimum": 10,
+                                              "maximum": 400
+                                            },
+                                            "t": {
+                                              "type": "number",
+                                              "minimum": 0.5,
+                                              "maximum": 20
+                                            },
+                                            "lip": {
+                                              "type": "number",
+                                              "minimum": 0,
+                                              "maximum": 60
+                                            },
+                                            "kgM": {
+                                              "type": "number",
+                                              "minimum": 0.1,
+                                              "maximum": 80
+                                            },
+                                            "mat": {
+                                              "type": "string",
+                                              "enum": [
+                                                "steel",
+                                                "aluminium"
+                                              ]
+                                            },
+                                            "grade": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 40
+                                            },
+                                            "setBy": {
+                                              "type": "string",
+                                              "enum": [
+                                                "system",
+                                                "person"
+                                              ]
+                                            }
+                                          },
+                                          "required": [
+                                            "shape",
+                                            "h",
+                                            "b",
+                                            "t",
+                                            "kgM",
+                                            "mat",
+                                            "grade",
+                                            "setBy"
+                                          ],
+                                          "additionalProperties": true
+                                        }
+                                      },
+                                      "required": [
+                                        "section"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  ]
+                                },
+                                "metal": {
+                                  "type": "string",
+                                  "enum": [
+                                    "aluminium"
+                                  ]
+                                },
+                                "kgEach": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": 0,
+                                  "maximum": 10000
+                                },
+                                "unit": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 20
+                                    },
+                                    "holds": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 100000
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "holds"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "group": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 120
+                                },
+                                "spec": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 300
+                                },
+                                "make": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 60
+                                },
+                                "note": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 300
+                                },
+                                "off": {
+                                  "type": "boolean",
+                                  "enum": [
+                                    true
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "key",
+                                "seen"
+                              ],
+                              "additionalProperties": true
+                            },
+                            "maxItems": 300
+                          },
+                          "own": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "format": "uuid"
+                                },
+                                "group": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                },
+                                "option": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                },
+                                "named": {
+                                  "oneOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "of": {
+                                          "type": "string",
+                                          "enum": [
+                                            "model"
+                                          ]
+                                        },
+                                        "name": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 500
+                                        }
+                                      },
+                                      "required": [
+                                        "of",
+                                        "name"
+                                      ],
+                                      "additionalProperties": true
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "of": {
+                                          "type": "string",
+                                          "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                        },
+                                        "part": {
+                                          "type": "string",
+                                          "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                        },
+                                        "size": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 120
+                                        },
+                                        "cores": {
+                                          "type": "number",
+                                          "enum": [
+                                            2,
+                                            4
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "of",
+                                        "part"
+                                      ],
+                                      "additionalProperties": true
+                                    }
+                                  ]
+                                },
+                                "order": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 10000000
+                                },
+                                "unit": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 20
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 120
+                                },
+                                "spec": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 300
+                                },
+                                "make": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 60
+                                },
+                                "note": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 300
+                                },
+                                "off": {
+                                  "type": "boolean",
+                                  "enum": [
+                                    true
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "group",
+                                "order",
+                                "unit"
+                              ],
+                              "additionalProperties": true
+                            },
+                            "maxItems": 200
+                          }
+                        },
                         "additionalProperties": true
                       }
                     },

@@ -21,6 +21,7 @@ import {
 import { z } from 'zod';
 import { extensibleEnum, memberRefSchema, uuidSchema } from '../common';
 import { errorEnvelopeWithFacts } from '../error';
+import { bomHandSchema } from './bom';
 import { objectsSettledSchema, siteObjectsSchema } from './objects';
 import { studioPanelsSchema } from './panels';
 import { cornersIn, groundPointSchema, roofLinkFaults, roofSchema } from './roof';
@@ -133,6 +134,9 @@ export const studioDocumentSchema = z
     // The strings, the inverters and the cables: read one release before a studio writes
     // them (`CLAUDE.md` §8). Absent: no wiring yet.
     wiring: studioWiringSchema.optional(),
+    // What a person changed of the BOM: read one release before a studio writes it
+    // (`CLAUDE.md` §8). Absent: nothing.
+    bom: bomHandSchema.optional(),
   })
   .strict()
   .refine((document) => cornersIn(document.roofs) <= CORNERS_READ_MAX, {

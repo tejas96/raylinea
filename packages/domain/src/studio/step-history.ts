@@ -26,6 +26,7 @@ const PART_STEP: Readonly<Record<keyof StudioDocument, StudioStep>> = {
   panels: 'panels',
   steel: 'structure',
   wiring: 'wiring',
+  bom: 'result',
 };
 
 /** The parts in the steps' order: the earliest step's first. */

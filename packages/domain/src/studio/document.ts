@@ -1,4 +1,5 @@
 import type { GroundPoint } from './ground';
+import type { BomHand } from './hand-bom';
 import type { LaidPicture, LaidPlan } from './own-picture';
 import type { StudioPanels } from './panels';
 import type { PictureChoice, PicturePlace } from './pictures';
@@ -218,6 +219,8 @@ export interface StudioDocument {
   readonly steel?: StudioSteel;
   /** Its strings, inverters and cables. Absent: no wiring yet. */
   readonly wiring?: StudioWiring;
+  /** What a person changed of its BOM. Absent: nothing. No step before the Result step reads it. */
+  readonly bom?: BomHand;
 }
 
 /** A design no one has changed yet. */

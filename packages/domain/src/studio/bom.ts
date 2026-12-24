@@ -1,9 +1,9 @@
 import type { SteelCoat } from '../format/steel-facts';
+import type { SurgeAsked } from './device-sheets';
 import type { SteelPartName } from './steel-parts';
 import type { WalkPartName } from './steel-walks-count';
 import type { StudioStep } from './steps';
 import type { BreakerKind, CableMetal } from './wiring-cable-size';
-import type { SurgeAsked } from './wiring-protect';
 
 /**
  * The bill of materials (BOM) of a design: everything to buy for it, in ten groups, with what is bought
