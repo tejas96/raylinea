@@ -73,7 +73,7 @@ export function ResultBomNote({ note, words, moves }: NoteFacts) {
     <div className="hg-result-note" data-tone={toneOf(note)} role="status">
       <ShellGlyph name={STEP_GLYPH[note.step]} size="md" tone="current" />
       <span className="hg-result-note-said" data-lines={lines.length > 1}>
-        {title === null ? null : <b>{title}</b>}
+        {title === null ? null : <b>{title}</b>}{' '}
         {lines.map((line) => (
           <span key={line}>{line}</span>
         ))}

@@ -83,7 +83,8 @@ export function useCanvasFrame(
   const wiringThing = useWiringThingReveal(studio);
   const wiringKept = useWiringViewKept(studio, wiring, ownView);
   const { inPanels, whole, inRows } = rowsStepOf(studio.step);
-  const panelsOpen = footHolder === 'panels';
+  // The BOM covers the house, so nothing is framed for it.
+  const panelsOpen = footHolder === 'panels' && studio.result.list === null;
   const onOne = keepsOne(studio);
   const aimM = aimHeightOf(studio, later, inRows);
   const wayUp = useWayUpReveal(studio.panels, aimM, free.bottom);
@@ -235,7 +236,6 @@ function cardAt(
   holder: FootHolder,
 ): string | null {
   if (result.customer.open) return holder === 'panels' ? 'customer' : REST;
-  // The BOM covers the house, which stays where it is under it.
   if (step === 'result') return REST;
   if (step === 'structure') return steelCardAt(steel, holder);
   if (step === 'wiring') return holder === 'panels' ? wiringCardAt(wiring.foot) : REST;

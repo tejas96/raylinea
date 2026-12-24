@@ -3,7 +3,9 @@ import { panelName } from './panel-name';
 
 /** What the Panels step says over the canvas, here or in another step. */
 export function panelNotes({ studio, words }: BarFacts): BarView[] {
-  // One thing at the foot at a time: over a card of the Wiring step, or its own red word, it waits.
+  // One thing at the foot at a time: over a card of the Wiring step, its own red word, the BOM or what the
+  // customer sees, it waits.
+  if (studio.result.footOpen) return [];
   const { footOpen, bar } = studio.wiring;
   if (studio.step === 'wiring' && (footOpen || (bar !== null && bar.red !== null))) return [];
   const notes: BarView[] = [];

@@ -28,6 +28,8 @@
 
 /* Only the lines scroll: the title over them and the count under them stay in sight. */
 .hg-bom-body {
+  /* Words said only aloud are placed in it, never in the studio, which they would make taller. */
+  position: relative;
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -43,17 +45,6 @@
 .hg-bom-body > .hg-result-note {
   flex: none;
   padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-4);
-}
-
-.hg-bom-body > .hg-result-note .hg-result-note-said {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: var(--sp-1);
-}
-
-/* Several parts left out: a line each. */
-.hg-bom-body > .hg-result-note .hg-result-note-said[data-lines="true"] {
-  flex-direction: column;
 }
 
 .hg-result-note-said > b {
@@ -143,7 +134,7 @@
   box-sizing: border-box;
   inline-size: 100%;
   min-block-size: var(--touch-min);
-  padding: var(--sp-1) var(--sp-3) var(--sp-1) var(--sp-2);
+  padding: var(--sp-1) var(--sp-3);
   border-radius: var(--r-md);
   background: var(--fill);
   color: var(--text-primary);
@@ -225,10 +216,6 @@
 
   .hg-bom-body > .hg-result-note {
     padding: var(--sp-3);
-  }
-
-  .hg-bom-group {
-    padding-inline-start: var(--sp-3);
   }
 
   .hg-bom-group-said {

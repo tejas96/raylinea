@@ -110,9 +110,9 @@ function roomIn(
 export function useChromeRoom(
   /**
    * Which part holds the foot (the bar, or a panel in its place), and what stands over it: each new
-   * value measures again.
+   * value measures again. `null`: something covers the map, and the room stays as it was.
    */
-  holder: string,
+  holder: string | null,
   frame: RefObject<HTMLDivElement | null>,
 ): {
   readonly top: RefObject<HTMLDivElement | null>;
@@ -138,6 +138,7 @@ export function useChromeRoom(
   const [room, setRoom] = useState<ChromeRoom>(NONE);
   // biome-ignore lint/correctness/useExhaustiveDependencies: a new holder of the foot, or a new node of it, is a new node to watch
   useEffect(() => {
+    if (holder === null) return;
     // Each part's resting place in the frame's layout, never its box on the screen: a panel still
     // sliding up as it opens would read short.
     const measure = () => {
