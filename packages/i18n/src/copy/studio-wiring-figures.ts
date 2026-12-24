@@ -25,6 +25,8 @@ export interface WiringFigures {
   readonly names: MarketNames;
   readonly number: (value: number) => string;
   readonly kw: (value: number) => string;
+  /** The size of panels: an inverter's is `kw`. */
+  readonly kwp: (value: number) => string;
   readonly kwh: (value: number) => string;
   readonly amps: (value: number) => string;
   readonly percent: (value: number) => string;

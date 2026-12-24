@@ -199,7 +199,7 @@ export function StudioWiringBoxes({ facts, view }: { facts: WiringFacts; view: B
       facts={facts}
       part="boxes"
       title={title}
-      sub={stops === null ? said.load(say.kw(view.panelKw), say.kw(view.acKw)) : said.stops(stops)}
+      sub={stops === null ? said.load(say.kwp(view.panelKw), say.kw(view.acKw)) : said.stops(stops)}
       busy={view.working}
       onClose={moves.close}
       foot={{

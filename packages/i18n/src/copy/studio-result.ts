@@ -33,6 +33,12 @@ const CUSTOMER = {
 const NOTE = {
   faults: /*i18n*/ { id: '{count, plural, one {# fault in {step}} other {# faults in {step}}}' },
   notDone: /*i18n*/ { id: 'The {step} step is not done.' },
+  unfit: /*i18n*/ {
+    id: '{count, plural, one {# panel no longer fits.} other {# panels no longer fit.}}',
+  },
+  counted: /*i18n*/ {
+    id: '{count, plural, one {This list still counts it.} other {This list still counts them.}}',
+  },
 } as const;
 
 /** What the BOM leaves out while a step is not done. */
@@ -64,6 +70,9 @@ export function studioResultWords(t: T) {
     note: {
       faults: (count: number, which: CountedStep) => t(NOTE.faults, { count, step: step(which) }),
       notDone: (which: CountedStep) => t(NOTE.notDone, { step: step(which) }),
+      unfit: (count: number) => t(NOTE.unfit, { count }),
+      /** What the BOM does with the panels that no longer fit. */
+      counted: (count: number) => t(NOTE.counted, { count }),
       missing: (which: CountedStep) => t(MISSING[which]),
       failed: (which: CountedStep) => t(FAILED[which]),
     },

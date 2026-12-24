@@ -123,7 +123,7 @@ function Figures({ facts, offer, figures }: OfferFacts & { figures: OfferFigures
     figures.phases === null ? said.phaseMaybe : figures.phases === 1 ? meter.one : meter.three;
   const pairs: readonly (readonly (readonly [ShellGlyphName, string])[])[] = [
     [
-      ['sun', say.kw(figures.panelKw)],
+      ['sun', say.kwp(figures.panelKw)],
       ['string', strings],
     ],
     [
@@ -137,7 +137,7 @@ function Figures({ facts, offer, figures }: OfferFacts & { figures: OfferFigures
     <Pressable
       className="hg-wiring-flow"
       accessibilityLabel={said.figures(
-        { panels: say.kw(figures.panelKw), strings, inverter },
+        { panels: say.kwp(figures.panelKw), strings, inverter },
         asks ? null : phase,
       )}
       accessibilityState={{ busy: offer.working }}

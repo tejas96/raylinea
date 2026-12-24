@@ -65,7 +65,7 @@ export function StudioWiringBox({ facts, view }: { facts: WiringFacts; view: Box
   const alone = count === 1;
   const many = view.inputs.length > ONE_CARD;
   const full = inverterName(name, words.wiring, say);
-  const load = said.load(say.kw(view.panelKw), name.kw === null ? full : say.kw(name.kw));
+  const load = said.load(say.kwp(view.panelKw), name.kw === null ? full : say.kw(name.kw));
   const wrong = fault === null ? null : words.wiring.fault.said(fault, count, say);
   return (
     <WiringCard

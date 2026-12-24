@@ -31,16 +31,22 @@ const SPEC = {
   copper: /*i18n*/ { id: 'Copper' },
   aluminium: /*i18n*/ { id: 'Aluminium' },
   maker: /*i18n*/ { id: 'By {brand}' },
+  atPanels: /*i18n*/ { id: 'at the panels' },
+  atInverter: /*i18n*/ { id: 'beside the inverter' },
+  atMeter: /*i18n*/ { id: 'at the meter' },
 } as const;
 const METAL: Readonly<Record<CableMetal, MessageRef>> = {
   copper: SPEC.copper,
   aluminium: SPEC.aluminium,
 };
 /** As the trade writes them on the box. */
-const SPD: Readonly<Record<SurgeAsked, string>> = {
-  type_1_2: 'SPD Type 1+2',
-  type_2: 'SPD Type 2',
-};
+const SPD_TYPE: Readonly<Record<SurgeAsked, string>> = { type_1_2: 'Type 1+2', type_2: 'Type 2' };
+const spdSaid = (surge: SurgeAsked): string => `SPD ${SPD_TYPE[surge]}`;
+const SURGE_AT = {
+  panels: SPEC.atPanels,
+  inverter: SPEC.atInverter,
+  meter: SPEC.atMeter,
+} as const;
 const COAT: Readonly<Record<SteelCoat, string>> = { hot_dip: 'HDG', zam: 'ZAM' };
 
 /** How the BOM gets its figures: in the reader's own format, each with its unit, which is never translated. */
@@ -120,7 +126,7 @@ const FACTS: {
   cable: (t, { metal, xlpe }) => [t(METAL[metal]), xlpe ? 'XLPE' : null],
   dcdb: (t, { isolators, surge, fuseA }, say) => [
     known(isolators, (count) => t(SPEC.isolators, { count })),
-    SPD[surge],
+    spdSaid(surge),
     known(fuseA, (each) => t(SPEC.fuse, { amps: say.of(each, 'A') })),
   ],
   combiner: (t, { strings, switchA }, say) => [
@@ -131,12 +137,13 @@ const FACTS: {
     ...breakers.map((each) => breakerSaid(each, say)),
     known(out, (each) => t(SPEC.out, { breaker: breakerSaid(each, say) })),
     known(leakMa, (each) => `RCCB ${say.of(each, 'mA')}`),
-    SPD[surge],
+    spdSaid(surge),
   ],
   switch: (t, { amps, poles }, say) => [
     known(amps, (each) => say.of(each, 'A')),
     t(SPEC.poles, { poles }),
   ],
+  surge: (t, { surge, at }) => [SPD_TYPE[surge], t(SURGE_AT[at])],
   bag: (t, { kg }, say) => [t(SPEC.bag, { kg: say.of(kg, 'kg') })],
   weight: (t, { kgEach }, say) => [t(SPEC.weight, { kg: say.of(kgEach, 'kg') })],
 };

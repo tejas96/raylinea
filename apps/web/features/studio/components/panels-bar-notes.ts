@@ -9,9 +9,10 @@ export function panelNotes({ studio, words }: BarFacts): BarView[] {
   const { footOpen, bar } = studio.wiring;
   if (studio.step === 'wiring' && (footOpen || (bar !== null && bar.red !== null))) return [];
   const notes: BarView[] = [];
-  // A change here left placed panels with no place: said here, and answered in their own step.
+  // A change here left placed panels with no place: said here, and answered in their own step. The Result
+  // step's own card says it as long as they stand.
   const { cutNote, cutCount, moves: panels } = studio.panels;
-  if (cutNote) {
+  if (cutNote && studio.step !== 'result') {
     notes.push(
       message('panels-cut', {
         tone: 'warning',

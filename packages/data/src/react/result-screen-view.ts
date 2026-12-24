@@ -23,6 +23,8 @@ export interface DesignSize {
 
 /** What a person must know of a step before they trust the count. */
 export type ResultNote =
+  /** Panels that no longer fit where they stand: they are counted all the same. */
+  | { readonly kind: 'unfit'; readonly step: 'panels'; readonly count: number }
   /** The Wiring step holds its way on for these. */
   | { readonly kind: 'faults'; readonly step: 'wiring'; readonly count: number }
   | { readonly kind: 'failed'; readonly step: CountedStep; readonly retry: () => void }

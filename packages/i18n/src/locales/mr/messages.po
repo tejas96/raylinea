@@ -1222,6 +1222,11 @@ msgid "{count, plural, one {# panel is too few for your inverters} other {# pane
 msgstr "{count, plural, one {तुमच्या इन्व्हर्टरसाठी # पॅनेल कमी आहे} other {तुमच्या इन्व्हर्टरसाठी # पॅनेल कमी आहेत}}"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-result.ts:36
+msgid "{count, plural, one {# panel no longer fits.} other {# panels no longer fit.}}"
+msgstr "{count, plural, one {# पॅनेल आता बसत नाही.} other {# पॅनेल आता बसत नाहीत.}}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-panels-cut.ts:12
 msgid "{count, plural, one {# panel no longer fits} other {# panels no longer fit}}"
 msgstr "{count, plural, one {# पॅनेल आता बसत नाही} other {# पॅनेल आता बसत नाहीत}}"
@@ -1607,7 +1612,7 @@ msgid "{count, plural, one {# thing to know} other {# things to know}}"
 msgstr "{count, plural, one {माहिती असावी अशी # गोष्ट} other {माहिती असाव्यात अशा # गोष्टी}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-wiring-faults.ts:213
+#: src/copy/studio-wiring-faults.ts:216
 #: src/copy/studio-wiring.ts:51
 msgid "{count, plural, one {# thing to look at} other {# things to look at}}"
 msgstr "{count, plural, one {# गोष्ट पाहायची आहे} other {# गोष्टी पाहायच्या आहेत}}"
@@ -1970,47 +1975,47 @@ msgid "{count, plural, one {No wind shield at the high edge of # row} other {No 
 msgstr "{count, plural, one {# रांगेच्या उंच कडेवर वाऱ्याची ढाल नाही} other {# रांगांच्या उंच कडेवर वाऱ्याची ढाल नाही}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:133
+#: src/copy/studio-bom.ts:137
 msgid "{count, plural, one {Not counted: # block with no weight in its table} other {Not counted: # blocks with no weight in their table}}"
 msgstr "{count, plural, one {मोजले नाही: # ब्लॉक, ज्याचे वजन तक्त्यात नाही} other {मोजले नाही: # ब्लॉक, ज्यांचे वजन तक्त्यात नाही}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:148
+#: src/copy/studio-bom.ts:152
 msgid "{count, plural, one {Not counted: # breaker or fuse that your engineer must choose} other {Not counted: # breakers or fuses that your engineer must choose}}"
 msgstr "{count, plural, one {मोजले नाही: # ब्रेकर किंवा फ्यूज, जो तुमच्या इंजिनिअरने निवडायचा आहे} other {मोजले नाही: # ब्रेकर किंवा फ्यूज, जे तुमच्या इंजिनिअरने निवडायचे आहेत}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:142
+#: src/copy/studio-bom.ts:146
 msgid "{count, plural, one {Not counted: # cable that has no way} other {Not counted: # cables that have no way}}"
 msgstr "{count, plural, one {मोजले नाही: # केबल, जिला मार्ग नाही} other {मोजले नाही: # केबल, ज्यांना मार्ग नाही}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:139
+#: src/copy/studio-bom.ts:143
 msgid "{count, plural, one {Not counted: # cable with no size, the datasheet does not say its current} other {Not counted: # cables with no size, the datasheet does not say their current}}"
 msgstr "{count, plural, one {मोजले नाही: साइज नसलेली # केबल, डेटाशीटमध्ये करंट लिहिलेला नाही} other {मोजले नाही: साइज नसलेली # केबल, डेटाशीटमध्ये करंट लिहिलेला नाही}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:145
+#: src/copy/studio-bom.ts:149
 msgid "{count, plural, one {Not counted: # earthing cable that has no way} other {Not counted: # earthing cables that have no way}}"
 msgstr "{count, plural, one {मोजले नाही: # अर्थिंग केबल, जिला मार्ग नाही} other {मोजले नाही: # अर्थिंग केबल, ज्यांना मार्ग नाही}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:127
+#: src/copy/studio-bom.ts:131
 msgid "{count, plural, one {Not counted: # row with no steel} other {Not counted: # rows with no steel}}"
 msgstr "{count, plural, one {मोजले नाही: # रांग, जिला स्टील नाही} other {मोजले नाही: # रांगा, ज्यांना स्टील नाही}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:130
+#: src/copy/studio-bom.ts:134
 msgid "{count, plural, one {Not counted: # table that your engineer draws} other {Not counted: # tables that your engineer draws}}"
 msgstr "{count, plural, one {मोजले नाही: # टेबल, जे तुमचे इंजिनिअर काढतात} other {मोजले नाही: # टेबल, जी तुमचे इंजिनिअर काढतात}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:136
+#: src/copy/studio-bom.ts:140
 msgid "{count, plural, one {Not counted: nylon washer for # clamp, the distance to the sea is not known} other {Not counted: nylon washers for # clamps, the distance to the sea is not known}}"
 msgstr "{count, plural, one {मोजले नाही: # क्लॅम्पचा नायलॉन वॉशर, समुद्राचे अंतर माहीत नाही} other {मोजले नाही: # क्लॅम्पचे नायलॉन वॉशर, समुद्राचे अंतर माहीत नाही}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:151
+#: src/copy/studio-bom.ts:155
 msgid "{count, plural, one {Not counted: the cable inside # room} other {Not counted: the cable inside # rooms}}"
 msgstr "{count, plural, one {मोजली नाही: # खोलीतली केबल} other {मोजली नाही: # खोल्यांतली केबल}}"
 
@@ -2312,6 +2317,11 @@ msgstr "{count, plural, one {पॅनेल बदलले: रांग {rows
 #: src/copy/studio-wiring-battery.ts:18
 msgid "{count, plural, one {The same, about # hour} other {The same, about # hours}}"
 msgstr "{count, plural, one {तेच, सुमारे # तास} other {तेच, सुमारे # तास}}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-result.ts:39
+msgid "{count, plural, one {This list still counts it.} other {This list still counts them.}}"
+msgstr "{count, plural, one {ही यादी ते अजूनही मोजते.} other {ही यादी ती अजूनही मोजते.}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-frames.ts:44
@@ -7709,7 +7719,7 @@ msgid "AC cable {size}, {percent} lost"
 msgstr "AC केबल {size}, {percent} तोटा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:88
+#: src/copy/studio-bom.ts:91
 msgid "AC cable gland"
 msgstr "AC केबल ग्लँड"
 
@@ -7719,17 +7729,17 @@ msgid "AC cable on the roof: with XLPE cover, made for 90 °C"
 msgstr "छतावरील AC केबल: XLPE आवरणाची, 90 °C साठी बनवलेली"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:80
+#: src/copy/studio-bom.ts:82
 msgid "AC cable, {cores}-core {size}"
 msgstr "AC केबल, {cores}-कोअर {size}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:82
+#: src/copy/studio-bom.ts:85
 msgid "AC isolator"
 msgstr "AC आयसोलेटर"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:83
+#: src/copy/studio-bom.ts:86
 #: src/copy/studio-wiring-checks.ts:89
 #: src/copy/studio-wiring-marks.ts:23
 msgid "AC isolator (lockable)"
@@ -7741,7 +7751,7 @@ msgid "AC isolator beside the inverter"
 msgstr "इन्व्हर्टरजवळ AC आयसोलेटर"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:89
+#: src/copy/studio-bom.ts:92
 msgid "AC lug {size}"
 msgstr "AC लग {size}"
 
@@ -7759,6 +7769,11 @@ msgstr "AC शीट"
 #: src/copy/studio-bom.ts:42
 msgid "AC side"
 msgstr "AC बाजू"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom.ts:84
+msgid "AC SPD"
+msgstr "AC SPD"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-checks.ts:81
@@ -9560,6 +9575,16 @@ msgid "At the cap, a 7-day grace, then new ones pause."
 msgstr "मर्यादेवर, 7 दिवस सवलत, मग नवीन तयार करणे थांबेल."
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-spec.ts:36
+msgid "at the meter"
+msgstr "मीटरजवळ"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-spec.ts:34
+msgid "at the panels"
+msgstr "पॅनेलजवळ"
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-builder-steps-rest.ts:83
 msgid "At Won, this becomes the project’s payment plan. Nobody types it again."
 msgstr "डील जिंकल्यावर हीच प्रोजेक्टची पेमेंट योजना होते. कोणालाही ती पुन्हा लिहावी लागत नाही."
@@ -9869,17 +9894,17 @@ msgid "Battery cable {size}, {percent} lost"
 msgstr "बॅटरी केबल {size}, {percent} तोटा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:78
+#: src/copy/studio-bom.ts:80
 msgid "Battery cable {size}, black"
 msgstr "बॅटरी केबल {size}, काळी"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:77
+#: src/copy/studio-bom.ts:79
 msgid "Battery cable {size}, red"
 msgstr "बॅटरी केबल {size}, लाल"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:79
+#: src/copy/studio-bom.ts:81
 msgid "Battery fuse {size}"
 msgstr "बॅटरी फ्यूज {size}"
 
@@ -10014,6 +10039,11 @@ msgstr "गोल बाजू वाकवा"
 #: src/copy/studio-roof-list.ts:39
 msgid "Beside {roof}"
 msgstr "{roof} च्या शेजारी"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-spec.ts:35
+msgid "beside the inverter"
+msgstr "इन्व्हर्टरजवळ"
 
 #. js-lingui-explicit-id
 #: src/copy/compare-grid.ts:24
@@ -10326,7 +10356,7 @@ msgid "Bonding agent"
 msgstr "बॉन्डिंग एजंट"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:100
+#: src/copy/studio-bom.ts:103
 msgid "Bonding grout"
 msgstr "बाँडिंग ग्राउट"
 
@@ -10684,7 +10714,7 @@ msgid "Cable inside the room"
 msgstr "खोलीतली केबल"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:103
+#: src/copy/studio-bom.ts:106
 msgid "Cable ties, ferrules, cable tags"
 msgstr "केबल टाय, फेरूल, केबल टॅग"
 
@@ -10729,7 +10759,7 @@ msgid "Cable to the meter, {percent} lost"
 msgstr "मीटरपर्यंत केबल, {percent} नुकसान"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:73
+#: src/copy/studio-bom.ts:75
 msgid "Cable tray with cover"
 msgstr "झाकणासह केबल ट्रे"
 
@@ -10765,7 +10795,7 @@ msgid "Cables or hollows in the slab: no bolts"
 msgstr "स्लॅबमध्ये केबल किंवा पोकळ्या: बोल्ट नाहीत"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-result.ts:41
+#: src/copy/studio-result.ts:47
 msgid "Cables, boards and earthing are not in this list."
 msgstr "केबल, बोर्ड आणि अर्थिंग या यादीत नाहीत."
 
@@ -11371,7 +11401,7 @@ msgid "Changed your mind, or it is not the same company?"
 msgstr "विचार बदलला, किंवा ही तीच कंपनी नाही?"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:85
+#: src/copy/studio-bom.ts:88
 #: src/copy/studio-wiring-marks.ts:26
 msgid "Changeover switch"
 msgstr "चेंजओव्हर स्विच"
@@ -12190,18 +12220,18 @@ msgid "Columns left out are named here, never dropped quietly."
 msgstr "वगळलेले कॉलम इथे नोंदवले आहेत, शांतपणे काढले जात नाहीत."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:74
+#: src/copy/studio-bom.ts:76
 #: src/copy/studio-wiring-marks.ts:27
 msgid "Combiner box (SCB)"
 msgstr "कंबाइनर बॉक्स (SCB)"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:76
+#: src/copy/studio-bom.ts:78
 msgid "Combiner box cable {size}, black"
 msgstr "कंबाइनर बॉक्सची केबल {size}, काळी"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:75
+#: src/copy/studio-bom.ts:77
 msgid "Combiner box cable {size}, red"
 msgstr "कंबाइनर बॉक्सची केबल {size}, लाल"
 
@@ -12337,13 +12367,13 @@ msgid "Concrete tile"
 msgstr "काँक्रीट कौल"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:71
-#: src/copy/studio-bom.ts:96
+#: src/copy/studio-bom.ts:73
+#: src/copy/studio-bom.ts:99
 msgid "Conduit {size}"
 msgstr "कंड्युट {size}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:72
+#: src/copy/studio-bom.ts:74
 msgid "Conduit saddle {size}"
 msgstr "कंड्युट सॅडल {size}"
 
@@ -12546,7 +12576,7 @@ msgid "Copper"
 msgstr "कॉपर"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:114
+#: src/copy/studio-bom.ts:118
 msgid "Copper, green"
 msgstr "कॉपर, हिरवी"
 
@@ -13395,7 +13425,7 @@ msgid "Cyclones within {km}"
 msgstr "{km} च्या आत चक्रीवादळे"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:99
+#: src/copy/studio-bom.ts:102
 msgid "Danger plate"
 msgstr "धोक्याची प्लेट"
 
@@ -13496,9 +13526,14 @@ msgid "DC cable {size}, red"
 msgstr "DC केबल {size}, लाल"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:69
+#: src/copy/studio-bom.ts:71
 msgid "DC cable gland"
 msgstr "DC केबल ग्लँड"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom.ts:70
+msgid "DC isolator"
+msgstr "DC आयसोलेटर"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-checks.ts:50
@@ -13506,12 +13541,12 @@ msgid "DC isolator: in the inverter"
 msgstr "DC आयसोलेटर: इन्व्हर्टरच्या आत"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:119
+#: src/copy/studio-bom.ts:123
 msgid "DC live, {acBox}, two supplies, fire crew"
 msgstr "DC चालू आहे, {acBox}, दोन सप्लाय, फायर टीम"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:70
+#: src/copy/studio-bom.ts:72
 msgid "DC lug {size}"
 msgstr "DC लग {size}"
 
@@ -13519,6 +13554,11 @@ msgstr "DC लग {size}"
 #: src/copy/studio-bom.ts:41
 msgid "DC side"
 msgstr "DC बाजू"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom.ts:69
+msgid "DC SPD"
+msgstr "DC SPD"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:55
@@ -14025,7 +14065,7 @@ msgid "Does a string need a fuse?"
 msgstr "स्ट्रिंगला फ्यूज हवा का?"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:111
+#: src/copy/studio-bom.ts:115
 msgid "Does not break in the sun (UV-proof)"
 msgstr "उन्हात खराब होत नाही (UV-प्रूफ)"
 
@@ -14135,7 +14175,7 @@ msgid "Down beside the rows, {length}"
 msgstr "रांगांच्या शेजारून खाली, {length}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:116
+#: src/copy/studio-bom.ts:120
 msgid "Down conductor of the LA, with saddles"
 msgstr "LA पासून जमिनीपर्यंतची पट्टी, सॅडलसह"
 
@@ -14580,17 +14620,17 @@ msgid "Earth points"
 msgstr "अर्थ पॉइंट"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:91
+#: src/copy/studio-bom.ts:94
 msgid "Earthing cable {size}"
 msgstr "अर्थिंग केबल {size}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:90
+#: src/copy/studio-bom.ts:93
 msgid "Earthing kit"
 msgstr "अर्थिंग किट"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:92
+#: src/copy/studio-bom.ts:95
 msgid "Earthing lug {size}"
 msgstr "अर्थिंग लग {size}"
 
@@ -14816,7 +14856,7 @@ msgid "Electrical work and metering"
 msgstr "इलेक्ट्रिकल काम आणि मीटरिंग"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:113
+#: src/copy/studio-bom.ts:117
 msgid "Electrode, backfill, pit cover"
 msgstr "इलेक्ट्रोड, बॅकफिल, पिटचे झाकण"
 
@@ -15996,7 +16036,7 @@ msgid "For the engineer names each one, orange on the steel."
 msgstr "\"इंजिनिअरसाठी\" प्रत्येकाचे नाव सांगते, स्टीलवर केशरी."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:117
+#: src/copy/studio-bom.ts:121
 msgid "For the GI strip of the LA"
 msgstr "LA च्या GI स्ट्रिपसाठी"
 
@@ -16195,7 +16235,7 @@ msgid "From Raylinea · product news"
 msgstr "Raylinea कडून · प्रॉडक्ट बातमी"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:112
+#: src/copy/studio-bom.ts:116
 msgid "From the {powerCompany}"
 msgstr "{powerCompany} कडून"
 
@@ -16504,7 +16544,7 @@ msgid "Generation by month, highest in {month}"
 msgstr "महिन्यानुसार वीजनिर्मिती, सर्वाधिक {month} मध्ये"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:84
+#: src/copy/studio-bom.ts:87
 #: src/copy/studio-wiring-checks.ts:88
 #: src/copy/studio-wiring-marks.ts:22
 msgid "Generation meter"
@@ -16541,7 +16581,7 @@ msgid "GI steel"
 msgstr "GI स्टील"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:95
+#: src/copy/studio-bom.ts:98
 msgid "GI strip {size}"
 msgstr "GI स्ट्रिप {size}"
 
@@ -18255,7 +18295,7 @@ msgid "Installation"
 msgstr "इन्स्टॉलेशन"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:104
+#: src/copy/studio-bom.ts:107
 msgid "Installation and commissioning"
 msgstr "इन्स्टॉलेशन आणि कमिशनिंग"
 
@@ -19452,7 +19492,7 @@ msgid "Lab paper number"
 msgstr "लॅब अहवाल क्रमांक"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:122
+#: src/copy/studio-bom.ts:126
 msgid "Labour, for the whole job"
 msgstr "मजुरी, संपूर्ण कामासाठी"
 
@@ -20024,7 +20064,7 @@ msgid "Lightest"
 msgstr "सर्वात हलके"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:94
+#: src/copy/studio-bom.ts:97
 #: src/copy/studio-objects.ts:122
 #: src/copy/studio-panels-safety.ts:31
 #: src/copy/studio-steel-row-acts.ts:45
@@ -20733,7 +20773,7 @@ msgid "Longer than a {most} bar: bought at its own length, or an engineer joins 
 msgstr "{most} बारपेक्षा लांब: याच लांबीत विकत घ्या, किंवा इंजिनिअर तो जोडतात"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:109
+#: src/copy/studio-bom.ts:112
 msgid "Longer than a bar: bought at its own length"
 msgstr "बारपेक्षा लांब: त्याच्याच लांबीत विकत घ्यायचे"
 
@@ -20960,7 +21000,7 @@ msgid "Main"
 msgstr "मुख्य"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:81
+#: src/copy/studio-bom.ts:83
 msgid "Main {acBox}"
 msgstr "मुख्य {acBox}"
 
@@ -22741,7 +22781,7 @@ msgid "Net cost {amount}"
 msgstr "निव्वळ खर्च {amount}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:87
+#: src/copy/studio-bom.ts:90
 msgid "Net meter"
 msgstr "नेट मीटर"
 
@@ -24376,7 +24416,7 @@ msgid "Nominal voltage"
 msgstr "नॉमिनल व्होल्टेज"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:101
+#: src/copy/studio-bom.ts:104
 msgid "Non-shrink grout"
 msgstr "नॉन-श्रिंक ग्राउट"
 
@@ -25855,7 +25895,7 @@ msgid "On the floor"
 msgstr "फरशीवर"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:118
+#: src/copy/studio-bom.ts:122
 msgid "On the GI strip of the LA"
 msgstr "LA च्या GI स्ट्रिपवर"
 
@@ -25978,7 +26018,7 @@ msgid "One family, two records. Nothing changes until you merge."
 msgstr "एक कुटुंब, दोन नोंदी. विलीन करेपर्यंत काहीही बदलत नाही."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:115
+#: src/copy/studio-bom.ts:119
 msgid "One for each panel"
 msgstr "प्रत्येक पॅनेलसाठी एक"
 
@@ -26023,7 +26063,7 @@ msgid "One link the customer opens, reads and accepts"
 msgstr "एक लिंक जी ग्राहक उघडतो, वाचतो आणि स्वीकारतो"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:121
+#: src/copy/studio-bom.ts:125
 msgid "One lot for the site"
 msgstr "साइटसाठी एक लॉट"
 
@@ -27014,7 +27054,7 @@ msgid "Panel"
 msgstr "पॅनेल"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:93
+#: src/copy/studio-bom.ts:96
 msgid "Panel earthing jumper"
 msgstr "पॅनेल अर्थिंग जंपर"
 
@@ -29858,7 +29898,7 @@ msgid "Rectangle"
 msgstr "आयताकृती"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-wiring-faults.ts:214
+#: src/copy/studio-wiring-faults.ts:217
 msgid "Red holds Done. The others do not."
 msgstr "लाल “झाले” ला रोखते. बाकीचे नाही."
 
@@ -30958,7 +30998,7 @@ msgid "Same hue, darkened to {ratio}:1."
 msgstr "तोच रंग, {ratio}:1 पर्यंत गडद."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:110
+#: src/copy/studio-bom.ts:113
 msgid "Same make as on the panel"
 msgstr "पॅनेलवर आहे त्याच कंपनीचा"
 
@@ -33473,7 +33513,7 @@ msgid "Steel tools"
 msgstr "स्टीलची साधने"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-result.ts:40
+#: src/copy/studio-result.ts:46
 msgid "Steel, blocks and bolts are not in this list."
 msgstr "स्टील, ब्लॉक आणि बोल्ट या यादीत नाहीत."
 
@@ -34837,7 +34877,7 @@ msgid "Test it with {amount}"
 msgstr "{amount} ने तपासा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:97
+#: src/copy/studio-bom.ts:100
 msgid "Test link"
 msgstr "टेस्ट लिंक"
 
@@ -39652,7 +39692,7 @@ msgid "Under {least}: the rule asks at least {least}. Your engineer sees this ro
 msgstr "{least} पेक्षा कमी: नियम किमान {least} मागतो. तुमच्या इंजिनिअरला ही रांग एका यादीत दिसेल."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:120
+#: src/copy/studio-bom.ts:124
 msgid "Under the base plates"
 msgstr "बेस प्लेटखाली"
 
@@ -40862,7 +40902,7 @@ msgid "Wants changes"
 msgstr "बदल हवे आहेत"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:98
+#: src/copy/studio-bom.ts:101
 msgid "Warning labels"
 msgstr "सूचना लेबल"
 
@@ -41000,12 +41040,12 @@ msgid "We could not confirm the company"
 msgstr "कंपनी तयार झाल्याची खात्री झाली नाही"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-result.ts:45
+#: src/copy/studio-result.ts:51
 msgid "We could not count the cables"
 msgstr "केबल मोजता आल्या नाहीत"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-result.ts:44
+#: src/copy/studio-result.ts:50
 msgid "We could not count the steel"
 msgstr "स्टील मोजता आले नाही"
 
@@ -41906,6 +41946,11 @@ msgid "Where the battery never stands"
 msgstr "बॅटरी कुठे कधीही ठेवत नाहीत"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom.ts:114
+msgid "Where the cable enters the house"
+msgstr "केबल घरात येते तिथे"
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-defaults-words.ts:119
 msgid "Where the customer pays"
 msgstr "ग्राहकाने पैसे कुठे भरायचे"
@@ -42168,7 +42213,7 @@ msgid "Why? You do not have to say."
 msgstr "का? सांगणे आवश्यक नाही."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:102
+#: src/copy/studio-bom.ts:105
 msgid "Wi-Fi data logger"
 msgstr "Wi-Fi डेटा लॉगर"
 
@@ -42700,7 +42745,7 @@ msgid "You can give them back at any time."
 msgstr "तुम्ही त्या कधीही परत देऊ शकता."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-wiring-faults.ts:215
+#: src/copy/studio-wiring-faults.ts:218
 msgid "You can go on with these."
 msgstr "यांच्यासह तुम्ही पुढे जाऊ शकता."
 
@@ -43990,7 +44035,7 @@ msgid "Z or C, angle, channel or wood: each takes its own screw or bolt."
 msgstr "Z किंवा C, अँगल, चॅनेल किंवा लाकूड: प्रत्येकाचा स्वतःचा स्क्रू किंवा बोल्ट."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:86
+#: src/copy/studio-bom.ts:89
 #: src/copy/studio-wiring-marks.ts:24
 msgid "Zero-export device"
 msgstr "झिरो-एक्सपोर्ट डिव्हाइस"

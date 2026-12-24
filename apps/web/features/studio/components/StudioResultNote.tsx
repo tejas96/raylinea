@@ -1,11 +1,11 @@
 'use client';
 import type { ResultNote, ResultScreen } from '@raylinea/data/react';
-import type { CountedStep } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, Pressable, ShellGlyph, type ShellGlyphName } from '@raylinea/ui';
 
 /** The step a note speaks of, as its glyph. */
-const STEP_GLYPH: Readonly<Record<CountedStep, ShellGlyphName>> = {
+const STEP_GLYPH: Readonly<Record<ResultNote['step'], ShellGlyphName>> = {
+  panels: 'solar-panel',
   structure: 'hammer',
   wiring: 'cable',
 };
@@ -18,6 +18,8 @@ const toneOf = ({ kind }: ResultNote) =>
 function saidOf(note: ResultNote, words: StudioCanvasWords) {
   const { note: said } = words.result;
   switch (note.kind) {
+    case 'unfit':
+      return { title: said.unfit(note.count), lines: [said.counted(note.count)] };
     case 'faults':
       return { title: said.faults(note.count, note.step), lines: [] };
     case 'failed':

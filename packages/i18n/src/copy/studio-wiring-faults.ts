@@ -172,7 +172,10 @@ const SAID: Say = {
   no_battery: (t) => pair(t(SITE.noBattery), t(SITE.noBatteryWhy)),
   indoors: (t, _fault, nth) => pair(t(PLACE.indoors, { nth }), t(PLACE.indoorsWhy)),
   over_panels: (t, { panelKw, mostKw }, nth, say) =>
-    pair(t(LOAD.over, { nth }), t(LOAD.overWhy, { panels: say.kw(panelKw), most: say.kw(mostKw) })),
+    pair(
+      t(LOAD.over, { nth }),
+      t(LOAD.overWhy, { panels: say.kwp(panelKw), most: say.kwp(mostKw) }),
+    ),
   three_phase: (t, _fault, nth) => pair(t(LOAD.three, { nth }), t(LOAD.threeWhy)),
   one_phase: (t, { underKw }, nth, say) =>
     pair(t(LOAD.single, { nth }), t(LOAD.singleWhy, { kw: say.kw(underKw) })),

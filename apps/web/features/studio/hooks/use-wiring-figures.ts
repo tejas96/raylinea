@@ -19,6 +19,7 @@ const figuresOf = (
   names,
   number: (value) => format.number(value, { maximumFractionDigits: value < WHOLE_FROM_M ? 2 : 0 }),
   kw: (value) => format.withUnit(value, 'kW', ONE_DIGIT),
+  kwp: (value) => format.withUnit(value, 'kWp', ONE_DIGIT),
   kwh: (value) => format.withUnit(value, 'kWh', ONE_DIGIT),
   amps: (value) => format.withUnit(value, 'A', ONE_DIGIT),
   percent: (value) => format.withUnit(value, '%', TO_A_TENTH),

@@ -1,5 +1,5 @@
 import type { BomBreaker, BomSpec } from './bom';
-import { ENDS_A_CABLE, type WiredAsk } from './bom-dc';
+import { ENDS_A_CABLE, surgeInside, type WiredAsk } from './bom-dc';
 import {
   type Counted,
   CUT_SPARE,
@@ -41,10 +41,33 @@ function phasedParts({ wiring, worked, facts }: WiredAsk): readonly Phased[] {
   }));
 }
 
-const cablesBought = (parts: readonly Phased[]): readonly Counted[] =>
-  parts.flatMap(({ part: { pick, metres, hotKind }, phases }): readonly Counted[] => {
+/** What each case of the power company is bought as, and whether the solar's whole power goes through it. */
+const COMPANY: Readonly<
+  Record<CompanyCase, { readonly part: Parameters<typeof partNamed>[0]; readonly through: boolean }>
+> = {
+  solar_meter: { part: 'generation_meter', through: true },
+  lock_switch: { part: 'lock_isolator', through: true },
+  backup: { part: 'changeover', through: true },
+  controller: { part: 'export_device', through: false },
+};
+
+/**
+ * How many pieces a cable is laid in: one more for each thing that stands in its way, the isolator beside
+ * an inverter or a case of the power company.
+ */
+function piecesOf({ cables, worked }: WiredAsk, { goes, from }: GridPart): number {
+  if (goes === 'to_meter') {
+    return 1 + cables.stands.company.filter(({ kind }) => COMPANY[kind].through).length;
+  }
+  const beside = worked.boxes.some(({ box, acSwitch }) => acSwitch && from.includes(box));
+  return goes === 'to_board' && beside ? 2 : 1;
+}
+
+const cablesBought = (ask: WiredAsk, parts: readonly Phased[]): readonly Counted[] =>
+  parts.flatMap(({ part, phases }): readonly Counted[] => {
+    const { pick, metres, hotKind } = part;
     const { mm2, metal, sideBySide } = pick;
-    const [cores, ends] = [CORES[phases], ENDS_A_CABLE * sideBySide];
+    const [cores, ends] = [CORES[phases], ENDS_A_CABLE * sideBySide * piecesOf(ask, part)];
     return [
       {
         ...{ group: 'ac', key: 'ac_cable' },
@@ -124,15 +147,30 @@ function boardsBought(ask: WiredAsk, parts: readonly Phased[]): readonly Counted
   ];
 }
 
-/** What each case of the power company is bought as, and whether the solar's whole power goes through it. */
-const COMPANY: Readonly<
-  Record<CompanyCase, { readonly part: Parameters<typeof partNamed>[0]; readonly through: boolean }>
-> = {
-  solar_meter: { part: 'generation_meter', through: true },
-  lock_switch: { part: 'lock_isolator', through: true },
-  backup: { part: 'changeover', through: true },
-  controller: { part: 'export_device', through: false },
-};
+/**
+ * The SPDs at the ends of a long way that no ACDB stands at: each ACDB holds one. Past a long way to the
+ * meter one stands there; and beside an inverter with none inside, unless its ACDB is near and the meter far.
+ */
+function surgeBought({ read, worked, facts, wiring }: WiredAsk): readonly Counted[] {
+  const past = ({ metres }: GridPart) => metres / SPARE_TIMES > facts.surge.bothEndsPastM;
+  const both = new Set(worked.boxes.flatMap(({ box, surgeAcBoth }) => (surgeAcBoth ? box : [])));
+  const farMeter =
+    both.size > 0 &&
+    wiring.grid !== 'none' &&
+    worked.grid.some((part) => part.goes === 'to_meter' && past(part));
+  const beside = read.boxes.filter(({ box, spec }) => {
+    if (!both.has(box.id) || surgeInside(spec?.surgeAc)) return false;
+    const toBoard = worked.grid.find(
+      (part) => part.goes === 'to_board' && part.from.includes(box.id),
+    );
+    return !farMeter || (toBoard !== undefined && past(toBoard));
+  });
+  const one = (at: 'inverter' | 'meter', amount: number, rank: number): Counted => ({
+    ...{ group: 'ac', key: 'ac_spd', name: partNamed('ac_spd'), amount, rank },
+    spec: { kind: 'surge', surge: surgeAskedOf(worked), at },
+  });
+  return [one('inverter', beside.length, 0), one('meter', farMeter ? 1 : 0, 1)];
+}
 
 /** The isolators beside the inverters, the power company's cases that stand, and its own meter. */
 function casesBought(
@@ -173,9 +211,10 @@ function casesBought(
 export function acBought(ask: WiredAsk): readonly Counted[] {
   const parts = phasedParts(ask);
   return [
-    ...cablesBought(parts),
+    ...cablesBought(ask, parts),
     ...pipesOf('ac', pipedAc(ask), ask.facts.conduit),
     ...boardsBought(ask, parts),
+    ...surgeBought(ask),
     ...casesBought(ask, parts),
   ];
 }

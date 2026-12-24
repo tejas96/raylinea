@@ -59,11 +59,14 @@ export const BOM_PLAIN_PARTS = [
   'lifeline',
   'mc4',
   'dcdb',
+  'dc_spd',
+  'dc_isolator',
   'dc_gland',
   'tray',
   'combiner',
   'acdb',
   'main_acdb',
+  'ac_spd',
   'ac_isolator',
   'lock_isolator',
   'generation_meter',
@@ -162,6 +165,12 @@ export type BomSpec =
       readonly surge: SurgeAsked;
     }
   | { readonly kind: 'switch'; readonly amps: number | null; readonly poles: 2 | 4 }
+  /** An SPD by itself, at the end of a cable where no box holds one. */
+  | {
+      readonly kind: 'surge';
+      readonly surge: SurgeAsked;
+      readonly at: 'panels' | 'inverter' | 'meter';
+    }
   | { readonly kind: 'bag'; readonly kg: number }
   /** Every weight block of a maker's table is asked against the wind by an engineer. */
   | { readonly kind: 'weight'; readonly kgEach: number };

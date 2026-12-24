@@ -23,8 +23,8 @@ interface Reads extends Readonly<Record<CountedStep, StepRead<unknown>>> {
   readonly wiring: StepRead<WiringCounted>;
 }
 
-/** What each step before says of itself, the most serious first: faults, a step that failed, one not done, panels left over. */
-function notesOf(reads: Reads): readonly ResultNote[] {
+/** What each step before says of itself, the most serious first: panels that no longer fit, faults, a step that failed, one not done, panels left over. */
+function notesOf(reads: Reads, unfit: number): readonly ResultNote[] {
   const wired = reads.wiring.kind === 'made' ? reads.wiring.value : null;
   const failed = COUNTED_STEPS.flatMap((step): ResultNote[] => {
     const read: StepRead<unknown> = reads[step];
@@ -35,7 +35,13 @@ function notesOf(reads: Reads): readonly ResultNote[] {
   );
   const of = (kind: 'faults' | 'free', count: number): readonly ResultNote[] =>
     count > 0 ? [{ kind, step: 'wiring', count }] : [];
-  return [...of('faults', wired?.red ?? 0), ...failed, ...notDone, ...of('free', wired?.free ?? 0)];
+  return [
+    ...(unfit > 0 ? [{ kind: 'unfit', step: 'panels', count: unfit } as const] : []),
+    ...of('faults', wired?.red ?? 0),
+    ...failed,
+    ...notDone,
+    ...of('free', wired?.free ?? 0),
+  ];
 }
 
 /** The BOM as its window shows it, counted behind the window that opens. */
@@ -82,18 +88,20 @@ export function useStudioResult(
     readonly document: StudioDocument | null;
     readonly suns: PanelSuns;
     readonly sun: SunYieldRead;
+    /** The panels that no longer fit where they stand. */
+    readonly unfit: number;
     readonly customer: CustomerLook;
     readonly toStep: (step: StepInHand) => boolean;
   },
 ): ResultScreen {
-  const { step, document, suns, sun, structure, wiring, customer } = input;
+  const { step, document, suns, sun, structure, wiring, unfit, customer } = input;
   const here = step === 'result';
   const [bomOpen, setBomOpen] = useState(false);
   const size = useMemo(() => designSizeOf(document, suns, sun), [document, suns, sun]);
   const has = size.panels > 0;
   const notes = useMemo(
-    () => (here && has ? notesOf({ structure, wiring }) : []),
-    [here, has, structure, wiring],
+    () => (here && has ? notesOf({ structure, wiring }, unfit) : []),
+    [here, has, structure, wiring, unfit],
   );
   const list = useBomShown(here && has && bomOpen, document, { structure, wiring }, notes);
   const footOpen = customer.open || list !== null;
