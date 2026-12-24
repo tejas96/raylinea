@@ -4,6 +4,8 @@ import {
   type Coordinate,
   type FormatPack,
   type History,
+  type PanelKind,
+  type PanelRow,
   type RoofFacts,
   type RoofScene,
   type StudioDocument,
@@ -16,9 +18,15 @@ import type { ChangeAt, PanelsScreen } from './panels-screen-view';
 import { panelsDrawnOf, rowsHeldStanding, rowsStanding, withCuts } from './panels-shown';
 import { usePanelCheck } from './use-panel-check';
 import { type PanelGround, usePanelDesign } from './use-panel-design';
+import { type PanelSuns, usePanelSuns } from './use-panel-suns';
 import { usePanelsStep } from './use-panels-step';
 import type { StepsInHand } from './use-step-in-hand';
-import { useSunYield } from './use-sun-yield';
+import { type SunYieldRead, useSunYield } from './use-sun-yield';
+
+const NO_ROWS: readonly PanelRow[] = [];
+const NO_KINDS: readonly PanelKind[] = [];
+const panelRowsOf = (document: StudioDocument | null) => document?.panels?.rows ?? NO_ROWS;
+const panelKindsOf = (document: StudioDocument | null) => document?.panels?.kinds ?? NO_KINDS;
 
 /**
  * The Panels step as the studio holds it: the sun of the place, the design as the panel
@@ -49,11 +57,16 @@ export function useStudioPanels(input: {
   readonly leadsBack: boolean;
   readonly changeAt: (at: ChangeAt) => void;
   readonly comeBack: () => void;
+  /** What the customer sees is open: it says what the panels give in a year. */
+  readonly customer: boolean;
 }): {
   readonly screen: PanelsScreen;
   readonly drawn: PanelsDrawn;
   /** What the panels' layout stands on, from the Panels step on; `null` while it is read. */
   readonly ground: PanelGround | null;
+  /** The sun of the rows as they stand, and the year of a kilowatt at the place. */
+  readonly suns: PanelSuns;
+  readonly sun: SunYieldRead;
 } {
   const { document, shown, scene, formats, steps, opened } = input;
   const here = steps.step === 'panels';
@@ -66,6 +79,9 @@ export function useStudioPanels(input: {
     ...{ here: grounded, document, facts: input.facts, formats, pin: input.pin, site: input.site },
     sun,
   });
+  // One ask for every step that reads it. The Structure step reads it only in what the customer sees.
+  const lit = steps.step !== 'structure' || input.customer;
+  const suns = usePanelSuns(lit ? ground : null, panelRowsOf(document), panelKindsOf(document));
   const latitude = input.pin?.latitude ?? 0;
   const faults = usePanelCheck({ document, facts: input.facts, panel: formats.panels, latitude });
   const { withPanels } = steps;
@@ -75,7 +91,7 @@ export function useStudioPanels(input: {
     ...{ stands, shown: onScreen, flat: input.view === 'top', pin: input.pin },
     ...{ document, latest: input.latest, change: input.change, setFull: input.setFull },
     ...{ here, editable: input.editable && !input.lidarOn, asking: input.asking },
-    ...{ ground, scene, sun, formats, facts: formats.panels, roofFacts: input.facts },
+    ...{ ground, scene, sun, suns, formats, facts: formats.panels, roofFacts: input.facts },
     subject: opened?.subject ?? null,
     loadKw: opened?.site.sanctionedLoadKw ?? null,
     ...{ southern: latitude < 0, faults, leadsBack: input.leadsBack },
@@ -95,7 +111,7 @@ export function useStudioPanels(input: {
     safety,
     beside,
     area,
-    sun: lit,
+    sun: sunny,
   } = offered;
   const inHand = hand?.row.id ?? null;
   const standing = useMemo(
@@ -107,7 +123,7 @@ export function useStudioPanels(input: {
     () => panelsDrawnOf(onScreen, scene, standing, offered, inHand, faults),
     [
       ...[onScreen, scene, standing, card, kind, roofs, ways, goes, cut, place, adds, safety],
-      ...[beside, area, lit, stays, inHand, faults],
+      ...[beside, area, sunny, stays, inHand, faults],
     ],
   );
   const drawn = useMemo((): PanelsDrawn => {
@@ -115,5 +131,5 @@ export function useStudioPanels(input: {
     const [row = hand.row] = withCuts([hand.row], faults);
     return { ...steady, hand: { ...hand, row } };
   }, [steady, hand, faults]);
-  return { screen, drawn, ground };
+  return { screen, drawn, ground, suns, sun };
 }

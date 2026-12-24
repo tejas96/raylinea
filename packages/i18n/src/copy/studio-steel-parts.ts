@@ -47,8 +47,8 @@ const PART: Readonly<Record<SteelPartName, { id: string }>> = {
   leg_cleat: /*i18n*/ {
     id: '{form, select, one {Cleat plate, leg to rafter} other {Cleat plates, leg to rafter}}',
   },
-  cleat: /*i18n*/ { id: 'Angle cleats' },
-  joint_plate: /*i18n*/ { id: 'Joint plates' },
+  cleat: /*i18n*/ { id: 'Cleat angles' },
+  joint_plate: /*i18n*/ { id: 'Splice plates' },
   sleeve: /*i18n*/ { id: 'Inner sleeves, tube to tube' },
   beam_joint: /*i18n*/ { id: 'Joints on the beams: post to beam, beam to purlin' },
   kit: /*i18n*/ { id: "From the maker's table" },
@@ -136,7 +136,6 @@ const PARTS = {
   failed: /*i18n*/ { id: 'Could not get the price' },
   notTyped: /*i18n*/ { id: "From your frame maker's table or your engineer" },
   byEngineer: /*i18n*/ { id: '{rows}: from your engineer' },
-  result: /*i18n*/ { id: 'The bars to cut and the papers: in the Result step.' },
   making: /*i18n*/ { id: 'Counting the parts…' },
   walks: /*i18n*/ { id: 'Walkways' },
   walk: /*i18n*/ { id: 'Walkway {number}' },
@@ -168,7 +167,6 @@ export function studioSteelPartsWords(t: T) {
     /** "Rows 3 and 5: from your engineer": rows an engineer draws the frame for, no kg and no price. */
     byEngineer: (rows: readonly number[]) => t(PARTS.byEngineer, { rows: saidRowsOf(t, rows) }),
     disclaimer: t(STRUCTURE_DISCLAIMER_SHORT),
-    result: t(PARTS.result),
     making: t(PARTS.making),
     walks: t(PARTS.walks),
     walk: (number: number) => t(PARTS.walk, { number }),

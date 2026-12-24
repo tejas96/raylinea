@@ -267,12 +267,8 @@
   color: var(--text-inverse);
 }
 
-/* A view takes the parts it does not use away: the walk and the build their tools; the customer
-   everything but its own foot (no kilo, price or button but × Back). */
-.hg-studio:has([data-part="steel-walk"], [data-part="steel-build"], [data-part="steel-customer"])
-> .hg-studio-tools,
-.hg-studio:has([data-part="steel-customer"])
-  > :is(.hg-studio-canvas-head, .hg-studio-head-shade, .hg-steel-marks) {
+/* A view takes the parts it does not use away: the walk and the build their tools. */
+.hg-studio:has([data-part="steel-walk"], [data-part="steel-build"]) > .hg-studio-tools {
   display: none;
 }
 

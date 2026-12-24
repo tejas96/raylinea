@@ -177,8 +177,6 @@ export type StructureFoot =
   | { readonly kind: 'build' }
   /** A walk under the panels. */
   | { readonly kind: 'walk' }
-  /** What the customer sees: no kilos, no price, no buttons. */
-  | { readonly kind: 'customer' }
   | { readonly kind: 'weather' }
   /** The floor: its fall, drains, joints, thickness and coat; `from` the notes its *Set it* was pressed on. */
   | { readonly kind: 'floor'; readonly from: NotesFoot | null }
@@ -229,13 +227,10 @@ export const steelPartUnder = (foot: StructureFoot | null): SteelPick | null =>
   foot?.kind === 'part' ? foot.pick : null;
 
 /** The views of the steel a person opens and leaves: each stands alone at the foot. */
-export type SteelViewKind = Extract<
-  StructureFootKind,
-  'parts' | 'plan' | 'build' | 'walk' | 'customer'
->;
+export type SteelViewKind = Extract<StructureFootKind, 'parts' | 'plan' | 'build' | 'walk'>;
 
-/** The views that hold the 3D as their own: the leg plan, how it is built, the walk, the customer's look. */
-const SCENE_VIEWS: readonly StructureFootKind[] = ['plan', 'build', 'walk', 'customer'];
+/** The views that hold the 3D as their own: the leg plan, how it is built, the walk. */
+const SCENE_VIEWS: readonly StructureFootKind[] = ['plan', 'build', 'walk'];
 
 /** A view holds the 3D: a tap there is the view's, and picks no part of the steel. */
 export const steelViewHoldsScene = (foot: StructureFoot | null): boolean =>

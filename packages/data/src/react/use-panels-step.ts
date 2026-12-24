@@ -42,7 +42,6 @@ import { usePanelLayouts } from './use-panel-layouts';
 import { usePanelNews } from './use-panel-news';
 import { pickerViewOf, usePickerShelf } from './use-panel-picker';
 import { usePanelRights } from './use-panel-rights';
-import { usePanelSuns } from './use-panel-suns';
 import { useAddAsked, usePanelsAdd } from './use-panels-add';
 import { cardWaits, useCutSeen, usePanelsOpening } from './use-panels-opening';
 import { usePanelsAround, usePlaceAsked, useWhyWants } from './use-panels-place';
@@ -60,7 +59,7 @@ export function usePanelsStep(input: PanelsInput): {
   readonly screen: PanelsScreen;
   readonly offer: PanelsOnOffer;
 } {
-  const { document, latest, here, editable, subject, ground, scene, sun, facts } = input;
+  const { document, latest, here, editable, subject, ground, scene, sun, suns, facts } = input;
   const [state, dispatch] = useReducer(panelsStepAfter, PANELS_STEP_START);
   const rows = document?.panels?.rows ?? NO_ROWS;
   const kinds = document?.panels?.kinds ?? NO_KINDS;
@@ -69,7 +68,6 @@ export function usePanelsStep(input: PanelsInput): {
   const catalog = usePanelCatalog({ open: here, filter, marksFirst });
   const { own, setChosen } = useOwnPanel(document, catalog, state);
 
-  const suns = usePanelSuns(here ? ground : null, rows, kinds);
   const standing = useMemo(
     () =>
       standingOf({

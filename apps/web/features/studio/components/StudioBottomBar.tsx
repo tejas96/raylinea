@@ -42,7 +42,6 @@ export const StudioBottomBar = memo(function StudioBottomBar({
   phone,
   holder,
   onAway,
-  onLeave,
 }: {
   /** The foot the camera measures; `null` while a panel holds the foot (a roof's sheet, Roofs, the picker). */
   barRef: Ref<HTMLDivElement> | null;
@@ -69,14 +68,12 @@ export const StudioBottomBar = memo(function StudioBottomBar({
   holder: FootHolder;
   /** Where focus goes once a message is closed: the map. */
   onAway: () => void;
-  /** Out of the studio, back to the lead's designs, saved: a step's *Done*. */
-  onLeave: () => void;
 }) {
   const format = useFormat();
   const { bar } = studio;
   const sheet = holder !== 'bar';
   const lidarNote = lidarNoteShown(studio, holder);
-  const pill = sheet ? null : pillOf(studio, words, part, phone, onLeave);
+  const pill = sheet ? null : pillOf(studio, words, part, phone);
   // The size card holds Place roof while the phone's keyboard covers the foot: nothing shows there.
   const typing = pill === null && bar?.kind === 'typing';
   // A job holds the foot — its pill, the size card, or a panel (a roof's sheet, Roofs, the picker).

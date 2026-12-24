@@ -34,6 +34,13 @@ const cables = z
   .max(40)
   .refine((list) => climbing(list, (size) => size.mm2), 'Cables are listed from the thinnest.');
 
+const pipeMm = z.number().positive().max(1_000);
+const pipes = z
+  .array(z.object({ toMm2: mm2, mm: pipeMm, holds: z.number().int().min(1).max(100) }))
+  .min(1)
+  .max(20)
+  .refine((list) => climbing(list, (pipe) => pipe.toMm2), 'Pipes are listed from the smallest.');
+
 const cableTable = (from: WiringMarketFacts['dcCable']) =>
   z
     .object({
@@ -171,6 +178,21 @@ const shape = {
       lockSwitch: z.boolean().default(D.powerCompany.lockSwitch),
       relayAboveKva: kw.nullable().default(D.powerCompany.relayAboveKva),
       source: source(D.powerCompany.source),
+    })
+    .default({}),
+  conduit: z
+    .object({
+      dc: pipes.default([...D.conduit.dc]),
+      ac: pipes.default([...D.conduit.ac]),
+      strapMm: pipeMm.default(D.conduit.strapMm),
+      heldEveryM: z.number().min(0.05).max(10).default(D.conduit.heldEveryM),
+      source: source(D.conduit.source),
+    })
+    .default({}),
+  boxNames: z
+    .object({
+      dc: packLabel.default({ ...D.boxNames.dc }),
+      ac: packLabel.default({ ...D.boxNames.ac }),
     })
     .default({}),
 };

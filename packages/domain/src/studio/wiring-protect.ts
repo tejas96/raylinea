@@ -1,5 +1,5 @@
 import type { WiringMarketFacts } from '../format/wiring-facts';
-import type { EarthPart, StringCable, WiringCables, WiringEarth } from './cables';
+import type { StringCable, WiringCables } from './cables';
 import type { StudioDocument } from './document';
 import type { PanelFacts } from './panels';
 import { rodsOf } from './panels-safety';
@@ -19,6 +19,7 @@ import type { BoxId, StringId } from './wiring-ids';
 import { stringFuseOf, type WiringRules, worksAt } from './wiring-lengths';
 import { type BatteryWork, batteriesWorked } from './wiring-protect-battery';
 import { type CombinerWork, combinersWorked } from './wiring-protect-combiner';
+import { type EarthWork, earthWorked } from './wiring-protect-earth';
 import { type CableState, type GridPart, gridPartsOf, SPARE_TIMES } from './wiring-protect-grid';
 import type { BoxLoad, WiringRead } from './wiring-reads';
 import type { StringRead } from './wiring-string-reads';
@@ -74,17 +75,6 @@ export interface WiringWorked {
   readonly rod: boolean;
   readonly earthMm2: number;
   readonly earth: EarthWork;
-}
-
-/** The earthing as it is bought and said. */
-export interface EarthWork {
-  /** How many pits stand. */
-  readonly pits: number;
-  /** The metres of its wires, with the spare every cable has. */
-  readonly metres: Readonly<Record<EarthPart, number>>;
-  readonly allM: number;
-  /** Frames, cases and rods with no way to a pit. */
-  readonly lost: number;
 }
 
 const HAIR = 1e-9;
@@ -228,17 +218,6 @@ function boxWorked(
   };
 }
 
-const earthWorked = ({ pits, wires, lost }: WiringEarth): EarthWork => {
-  const metresOf = (part: EarthPart) =>
-    wires.reduce((sum, wire) => sum + (wire.part === part ? wire.metres : 0), 0) * SPARE_TIMES;
-  const [frames, boxes] = [metresOf('frames'), metresOf('boxes')];
-  const [lightning, joint] = [metresOf('lightning'), metresOf('joint')];
-  return {
-    ...{ pits: pits.length, lost, metres: { frames, boxes, lightning, joint } },
-    allM: frames + boxes + lightning + joint,
-  };
-};
-
 /**
  * Every cable's size, every fuse, breaker, switch and earth wire of a wiring, once its cables are known;
  * `wiring`: as its meter makes it (`onMeter`).
@@ -254,11 +233,13 @@ export function wiringWorkedOf(
   const strings = stringsWorked(document, wiring, read, cables, rules);
   const grid = gridPartsOf(wiring, cables, facts);
   const combiners = combinersWorked(document, wiring, read.strings, cables, strings, facts);
+  const batteries = batteriesWorked(wiring, cables, facts);
   const rod = rodsOf(document).length > 0;
+  const earthMm2 = rod ? facts.earth.wireWithRodMm2 : facts.earth.wireMm2;
+  const picks = [...grid, ...batteries, ...combiners];
   return {
-    ...{ strings, grid, rod, combiners, batteries: batteriesWorked(wiring, cables, facts) },
+    ...{ strings, grid, rod, combiners, batteries, earthMm2 },
     boxes: read.boxes.map((load) => boxWorked(load, strings, grid, facts)),
-    earthMm2: rod ? facts.earth.wireWithRodMm2 : facts.earth.wireMm2,
-    earth: earthWorked(cables.earth),
+    earth: earthWorked(cables.earth, earthMm2, picks, facts.earth),
   };
 }

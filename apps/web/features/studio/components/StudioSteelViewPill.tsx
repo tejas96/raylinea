@@ -53,28 +53,3 @@ export function SteelViewPill({
     </section>
   );
 }
-
-/**
- * Show the customer: a look, not a link. Every kilo, price and button of the step
- * hides until *× Back*, nothing is saved, and the design says it is a draft until an engineer signs —
- * the sign-off is the Result step's, so here it is always a draft.
- */
-export function StudioSteelCustomer({
-  words,
-  onBack,
-  footRef,
-}: {
-  words: StudioCanvasWords;
-  onBack: () => void;
-  footRef: Ref<HTMLElement> | null;
-}) {
-  const own = words.steel.views.customer;
-  return (
-    <SteelViewPill
-      part="steel-customer"
-      title={own.title}
-      line={own.draft}
-      {...{ words, onBack, footRef }}
-    />
-  );
-}

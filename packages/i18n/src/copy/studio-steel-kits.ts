@@ -88,7 +88,7 @@ export const FEET_THING = {
   joint: /*i18n*/ { id: 'a slab joint' },
   walk: /*i18n*/ { id: 'a walkway' },
   free: /*i18n*/ { id: 'a place kept free of panels' },
-  safety: /*i18n*/ { id: 'a rail, a lifeline or a lightning rod' },
+  safety: /*i18n*/ { id: 'a rail, a lifeline or an LA' },
   thing: /*i18n*/ { id: 'a thing on the roof' },
   /** A thing of the Objects step by its kind's name: "the water tank". */
   named: /*i18n*/ { id: 'the {thing}' },

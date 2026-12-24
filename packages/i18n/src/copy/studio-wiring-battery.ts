@@ -31,7 +31,7 @@ const BATTERY = {
   smallStay: /*i18n*/ { id: 'Your small inverters stay.' },
   smallOff: /*i18n*/ { id: 'In a power cut they are off.' },
   smallOffAlone: /*i18n*/ { id: 'They are too big for this battery: they stay off.' },
-  brings: /*i18n*/ { id: 'A backup switch comes with the battery.' },
+  brings: /*i18n*/ { id: 'A changeover switch comes with the battery.' },
   add: /*i18n*/ { id: 'Add {kwh}' },
   change: /*i18n*/ { id: 'Use {kwh}' },
   addPlain: /*i18n*/ { id: 'Add the battery' },
@@ -115,7 +115,7 @@ export function studioWiringBatteryWords(t: T) {
     noSize: t(BATTERY.noSize),
     needs: t(BATTERY.needs),
     refused: t(BATTERY.refused),
-    /** "Your 20 kW inverter stays. In a power cut it is off. A backup switch comes with the battery." */
+    /** "Your 20 kW inverter stays. In a power cut it is off. A changeover switch comes with the battery." */
     hint: (
       stays: BatteryStays,
       { sunOff, brings, alone }: Readonly<Record<'sunOff' | 'brings' | 'alone', boolean>>,

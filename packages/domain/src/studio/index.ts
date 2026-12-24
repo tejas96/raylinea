@@ -1,3 +1,4 @@
+export * from './bom';
 export { equatorBearing } from './compass';
 export {
   COORDINATE_FAULTS,

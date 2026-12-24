@@ -1,12 +1,12 @@
 import {
   STEEL_BUILD_JOINTS,
   type SteelBuildStep,
+  type SteelPartLine,
   type SteelPartName,
   steelBoltName,
 } from '@raylinea/domain';
-import type { SteelList } from '@raylinea/domain/studio-kernel';
-import { sleeveSize, washerSize } from './steel-joint-sizes';
-import type { SteelBuildView, SteelPartLine } from './steel-views-view';
+import { type SteelList, sleeveSize, washerSize } from '@raylinea/domain/studio-kernel';
+import type { SteelBuildView } from './steel-views-view';
 
 /**
  * What a step of how it is built puts on its joints: the bolts, plate washers and crush

@@ -7,7 +7,7 @@ import { feedChecks, sizesOf } from './wiring-checks-feeds';
 import type { WiringSupply } from './wiring-faults';
 import { cableNameOf } from './wiring-ids';
 import type { WiringRules } from './wiring-lengths';
-import { linesOf } from './wiring-lines';
+import { linesOf, unitsUnder } from './wiring-lines';
 import { fuseFrom, type WiringWorked } from './wiring-protect';
 import type { BatteryWork } from './wiring-protect-battery';
 import { inputAmpsOf, type WiringRead } from './wiring-reads';
@@ -212,14 +212,14 @@ function batteryChecks(
   return lines;
 }
 
-/** The small parts under the panels, by their name: what the engineer orders. */
+/** The small parts under the panels, by their name and how many units: what the engineer orders. */
 function partsCheck({ optimisers }: StudioWiring): WiringCheck | null {
   if (optimisers === undefined) return null;
   const { brand, model, spec, under } = optimisers;
   const shutsOff = (spec.does ?? 'optimise') !== 'optimise';
   return {
     kind: 'parts',
-    count: panelsOfRuns(under).length,
+    count: unitsUnder(spec, panelsOfRuns(under)),
     name: `${brand} ${model}`,
     shutsOff,
   };

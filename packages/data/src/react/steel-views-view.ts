@@ -5,7 +5,7 @@ import type {
   SteelBuildStep,
   SteelBuildTight,
   SteelPartGroup,
-  SteelPartName,
+  SteelPartLine,
   SteelViewKind,
   SteelWalkFloor,
   WalkPartName,
@@ -15,20 +15,10 @@ import type { SteelPartsDrawn } from './steel-drawn';
 
 /**
  * The views of the Structure step's steel: Parts, the leg plan as a view on the 3D, how it
- * is built, the walk under the panels, and what the customer sees. Each stands alone at the foot and
+ * is built and the walk under the panels. Each stands alone at the foot and
  * leaves by its own word; none of them prints or saves anything but the two acts named here (a row
  * raised from the walk, a tape start tapped on the plan), each one Undo step.
  */
-
-/** One line of Parts: a part, its size as the trade writes it, and how many. */
-export interface SteelPartLine {
-  readonly part: SteelPartName;
-  /** Never translated: `C 70 × 40 × 15 × 2.0`, `150 × 150 × 5`, `M12 × 300`; `null` with none. */
-  readonly size: string | null;
-  /** How many, or how much in `unit`; `null`: not known here, for the frame maker or the engineer to give. */
-  readonly count: number | null;
-  readonly unit: 'm' | 'm²' | 'm³' | 'L' | null;
-}
 
 /** A walkway's part as Parts lists it: how many, or how long in metres, or its kilos. */
 export interface SteelWalkPartLine {
@@ -208,7 +198,7 @@ export interface SteelViewsScreen {
   readonly plan: SteelPlanView | null;
   readonly build: SteelBuildView | null;
   readonly walk: SteelWalkView | null;
-  /** Show the customer: every kilo, price and button hides until × Back. */
+  /** What the customer sees is open over the step (`useCustomerLook`): no mark of the steel, and no tap on it. */
   readonly customer: boolean;
   /** Some table stands on legs a person can walk among: the walk is offered under More. */
   readonly walkable: boolean;

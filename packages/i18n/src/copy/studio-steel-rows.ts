@@ -45,7 +45,7 @@ const SCOPE = {
 /** What a joint holds together, as its bolt's line says it. */
 const JOINT: Readonly<Record<SteelJoint, { id: string }>> = {
   leg_rafter: /*i18n*/ { id: 'Cleat plate, leg to rafter' },
-  rafter_purlin: /*i18n*/ { id: 'Angle cleat, rafter to purlin' },
+  rafter_purlin: /*i18n*/ { id: 'Cleat angle, rafter to purlin' },
   brace: /*i18n*/ { id: 'Brace to leg' },
   clamp: /*i18n*/ { id: 'Clamp to purlin' },
   panel_bolt: /*i18n*/ { id: 'Panel to purlin' },

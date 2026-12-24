@@ -1,14 +1,15 @@
 'use client';
 import type { SiteWeatherWire } from '@raylinea/contracts';
-import type {
-  Coordinate,
-  FormatPack,
-  History,
-  RoofFacts,
-  RoofScene,
-  StepInHand,
-  StudioDocument,
-  StudioView,
+import {
+  type Coordinate,
+  type FormatPack,
+  type History,
+  type RoofFacts,
+  type RoofScene,
+  type StepInHand,
+  type StudioDocument,
+  type StudioView,
+  showsSteel,
 } from '@raylinea/domain';
 import type { SteelAnswer } from '@raylinea/domain/studio-kernel';
 import { useMemo } from 'react';
@@ -16,10 +17,12 @@ import { type DesignChange, panelsCommitOf } from './panels-commit';
 import { useSameData } from './same-data';
 import type { SteelDrawn, SteelMarkedDrawn } from './steel-drawn';
 import { steelFaultsMarked, steelStuckMarked } from './steel-marked';
+import { type SteelCounted, steelReadOf } from './steel-read-of';
 import type { SteelStorm } from './steel-roofs-view';
 import { footHolds, type SteelScreen } from './steel-screen-view';
 import { steelFootHeldOf } from './steel-step-shown';
 import { steelStormMissingOf, steelTiedOf } from './steel-tied';
+import type { StepRead } from './step-read';
 import type { PanelGround } from './use-panel-design';
 import { useSiteWeather } from './use-site-weather';
 import { useSteelAround } from './use-steel-around';
@@ -54,6 +57,8 @@ export function useStudioSteel(input: {
   readonly view: StudioView;
   readonly see: (view: StudioView) => void;
   readonly toStep: (step: StepInHand) => boolean;
+  /** What the customer sees is open. */
+  readonly customer: boolean;
   /** What the Panels step's layout stands on, for the card's turned count (`R19`). */
   readonly ground: PanelGround | null;
 }): {
@@ -61,13 +66,15 @@ export function useStudioSteel(input: {
   readonly drawn: SteelDrawn;
   /** The legs of the design's own steel, by row, for the Wiring step's cables; `null` while it is made. */
   readonly legs: WiringLegs | null;
+  /** The design's own steel for the Result step. */
+  readonly read: StepRead<SteelCounted>;
 } {
   const here = input.steps.step === 'structure';
   // On the Panels step the steel the first card offers is made ahead (`useSteelStep`): the weather its
   // feet start from is read there too, so the card's steel and the one made ahead are one.
   const ahead = input.steps.step === 'panels';
-  // The Wiring step draws the steel that stands, and its cables go down a leg.
-  const shown = input.steps.step === 'wiring';
+  // The Wiring step draws the steel that stands, and its cables go down a leg; the Result step counts it.
+  const shown = !here && showsSteel(input.steps.step);
   const site = useSiteWeather(input.designId, here || ahead || shown, input.pin);
   const editable = input.editable && !input.lidarOn;
   const weatherNow = site.read.kind === 'ready' ? site.read.value : null;
@@ -147,7 +154,13 @@ export function useStudioSteel(input: {
   const own = steel.own.answer?.made ?? null;
   const { coming } = steel.own;
   const legs = useMemo(() => (coming ? null : wiringLegsOf(own)), [coming, own]);
-  return { screen, drawn, legs };
+  const seaKm = seaKmOf(weatherNow);
+  const { retry } = stepMoves;
+  const read = useMemo(
+    () => steelReadOf(input.document, steel.own, input.formats, seaKm, retry),
+    [input.document, steel.own, input.formats, seaKm, retry],
+  );
+  return { screen, drawn, legs, read };
 }
 
 const NO_MARKED: SteelMarkedDrawn = { bars: [], spots: [], feet: [] };

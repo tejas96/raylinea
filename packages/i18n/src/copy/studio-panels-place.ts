@@ -80,8 +80,8 @@ const WHY = {
     /*i18n*/ { id: 'You keep this place free.' },
   ],
   rod: [
-    /*i18n*/ { id: 'Empty, because a lightning rod stands here.' },
-    /*i18n*/ { id: 'A lightning rod stands here.' },
+    /*i18n*/ { id: 'Empty, because an LA stands here.' },
+    /*i18n*/ { id: 'An LA stands here.' },
   ],
   box: [
     /*i18n*/ { id: 'Empty, because the inverter stands here.' },

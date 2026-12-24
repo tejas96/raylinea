@@ -47,6 +47,15 @@ export {
 export { castAnchorsOf } from './steel-list-feet';
 export { type SteelFixingLine, type SteelFixings, steelFixingName } from './steel-list-fixings';
 export {
+  BAR_PART,
+  type PartsSaid,
+  SPOT_PART,
+  type SteelAnswered,
+  sleeveSize,
+  steelPartLinesOf,
+  washerSize,
+} from './steel-list-lines';
+export {
   type SteelMadeOn,
   steelTablesSame,
   tableKgOf,

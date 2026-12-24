@@ -7,6 +7,8 @@ export interface SteelOwnSaid {
   readonly answer: SteelAnswer | null;
   /** It is still made, or made anew after a change. */
   readonly coming: boolean;
+  /** The maker failed on it. */
+  readonly failed: boolean;
   readonly notes: readonly SteelCardNote[];
   /** Each walkway's count, by its number. */
   readonly walks: readonly WalkCounted[];

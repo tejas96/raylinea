@@ -60,7 +60,7 @@ export const SAID_LINE = {
     id: 'no angle of your steel holds the purlins by their middle line, so an engineer draws the purlin to rafter joints',
   },
   tilted: /*i18n*/ {
-    id: 'the long bars lie at the panels’ tilt, so no flat plate fits the legs: an engineer draws that joint, an angle cleat or a bent plate',
+    id: 'the long bars lie at the panels’ tilt, so no flat plate fits the legs: an engineer draws that joint, a cleat angle or a bent plate',
   },
   sideOff: /*i18n*/ { id: 'a side of the roof gets no steel from this frame' },
   noSize: /*i18n*/ { id: 'your frame names no size for the {part}' },

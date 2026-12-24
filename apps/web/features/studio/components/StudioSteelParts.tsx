@@ -1,12 +1,7 @@
 'use client';
 import type { TranslatedText } from '@raylinea/contracts';
-import type {
-  SteelPartLine,
-  SteelPartsView,
-  SteelPrice,
-  SteelWalkPartLine,
-} from '@raylinea/data/react';
-import type { MeasurementSystem } from '@raylinea/domain';
+import type { SteelPartsView, SteelPrice, SteelWalkPartLine } from '@raylinea/data/react';
+import type { MeasurementSystem, SteelPartLine } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, IconButton, ShellGlyph, useFormat } from '@raylinea/ui';
 import type { Ref } from 'react';
@@ -238,7 +233,7 @@ function Figures({
 
 /**
  * Parts: the kilos, the whole bars to buy and what is left over, every
- * part by its group with its size and count, and the civil quantities the Result step prices. The price
+ * part by its group with its size and count, and the civil quantities. The price
  * stands only for a reader with the right to see it; with no connection every count stays and only the
  * price says so. × closes it.
  */
@@ -307,9 +302,7 @@ export function StudioSteelParts({
         </div>
       )}
       {/* Pinned at the sheet's foot under the list that scrolls: a person who opens Parts reads it. */}
-      <p className="hg-panels-line hg-steel-disclaimer">
-        {own.disclaimer} {own.result}
-      </p>
+      <p className="hg-panels-line hg-steel-disclaimer">{own.disclaimer}</p>
     </section>
   );
 }

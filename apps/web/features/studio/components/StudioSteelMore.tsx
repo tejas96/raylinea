@@ -9,7 +9,7 @@ import { WaitingCount, Working } from './StudioSteelTile';
 
 export type MoreStudio = Pick<
   StudioScreen,
-  'steel' | 'canRedo' | 'moves' | 'measure' | 'editing' | 'panels'
+  'steel' | 'canRedo' | 'moves' | 'measure' | 'editing' | 'panels' | 'result'
 >;
 
 /** On an upright phone More holds the foot as a sheet; a laptop opens it over its button (`M21`). */
@@ -184,7 +184,11 @@ function MoreList({
           glyph="people"
           name={views.customer}
           what={views.customerWhat}
-          onPress={() => steel.views.moves.open('customer')}
+          onPress={() => {
+            // One part at the foot at a time: More closes, then the customer's card opens.
+            steel.moves.close();
+            studio.result.customer.show();
+          }}
         />
         {phone ? (
           <MoreItem

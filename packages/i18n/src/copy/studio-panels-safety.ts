@@ -28,7 +28,7 @@ const SAFETY = {
 const NAME: Readonly<Record<SafetyKind, { id: string }>> = {
   rail: /*i18n*/ { id: 'Safety rail' },
   lifeline: /*i18n*/ { id: 'Lifeline' },
-  rod: /*i18n*/ { id: 'Lightning rod' },
+  rod: /*i18n*/ { id: 'Lightning arrestor (LA)' },
   area: /*i18n*/ { id: 'No panels here' },
 };
 

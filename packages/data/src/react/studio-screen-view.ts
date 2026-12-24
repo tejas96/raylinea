@@ -34,6 +34,7 @@ import type { ObjectsFeetView } from './objects-feet-view';
 import type { ObjectsDrawn, ObjectsScreen } from './objects-screen-view';
 import type { PanelsDrawn } from './panels-drawn';
 import type { PanelsScreen } from './panels-screen-view';
+import type { ResultScreen } from './result-screen-view';
 import type { RoadScreen } from './road-screen-view';
 import type { RoofModelShown } from './roof-model-shown';
 import type { RoofSheetRowMoves, RoofSheetRowsState } from './roof-sheet-rows-view';
@@ -198,6 +199,8 @@ export interface StudioScreen
   readonly wiring: WiringScreen;
   /** What the scene draws of it, which a dragged inverter or a painted string moves. */
   readonly wiringDrawn: WiringDrawn;
+  /** The Result step: its first screen, the BOM, and what the customer sees. */
+  readonly result: ResultScreen;
   /** Measure, in every step and view (owner 2026-12-11): its pill and its moves. */
   readonly measure: MeasureScreen;
   /** What the scene draws of Measure: its points, and the point a mouse aims at. */

@@ -65,7 +65,7 @@ export function StudioWiringCable({ facts, view }: { facts: WiringFacts; view: C
   const { string, where, to, metres, lossPercent, sizes, bent, sized, of } = view;
   const title = said.title(metres === null ? null : say.metres(metres));
   const lost = lossPercent === null ? null : say.percent(lossPercent);
-  const way = to === null ? null : said.to(to, lost);
+  const way = to === null ? null : said.to(to, lost, say);
   const row = useRef<HTMLDivElement>(null);
   const walk = radioWalk(
     row,

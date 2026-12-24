@@ -19,7 +19,9 @@ import type { PanelRowShown } from './panel-row-shown';
 import { type DesignChange, panelsCommitOf } from './panels-commit';
 import { useSameFields } from './same-data';
 import { useStableMoves } from './stable-moves';
+import type { StepRead } from './step-read';
 import type { PanelGround } from './use-panel-design';
+import type { PanelSuns } from './use-panel-suns';
 import type { StepsInHand } from './use-step-in-hand';
 import { useSupplySave } from './use-supply-save';
 import { useWiringChanged } from './use-wiring-changed';
@@ -34,6 +36,7 @@ import { useWiringPress } from './use-wiring-press';
 import { useWiringShare, type WiringShare } from './use-wiring-share';
 import { wiringBatteryActs } from './wiring-battery-acts';
 import { aloneViewOf } from './wiring-battery-view';
+import { type WiringCounted, wiringReadFor } from './wiring-counted';
 import type { WiringDrawn } from './wiring-drawn';
 import { wiringFootOf } from './wiring-foot-of';
 import type { WiringLegs } from './wiring-legs';
@@ -67,6 +70,7 @@ export interface WiringInput {
   readonly see: (view: StudioView) => void;
   /** What the panels stand on. */
   readonly ground: PanelGround | null;
+  readonly suns: PanelSuns;
   /** The legs of the steel, for the cables that go down one; `null` while it is made. */
   readonly legs: WiringLegs | null;
   /** The rows of panels as the scene draws them: a finger finds a panel on them. */
@@ -79,7 +83,12 @@ export interface WiringInput {
 }
 
 /** The steps that show the inverters and batteries where they stand: they cast their shade, and a row or a thing may meet one. */
-const BOXES_SHOW: ReadonlySet<StepsInHand['step']> = new Set(['objects', 'panels', 'structure']);
+const BOXES_SHOW: ReadonlySet<StepsInHand['step']> = new Set([
+  'objects',
+  'panels',
+  'structure',
+  'result',
+]);
 
 /** Into the step, and with a thing in hand, the view is 3D: a wall has no width from above. */
 function useWiringIn3d(
@@ -129,7 +138,8 @@ function shownIn(
   const inHere = wires && !lidarOn;
   const offering = inHere && editable && (state.renewing || ((!wired || bare) && !state.declined));
   const plain = wired && BOXES_SHOW.has(steps.step);
-  return { here, editable, wired, plain, wires, inHere, offering };
+  const shown = wired && steps.step === 'result';
+  return { here, editable, wired, plain, shown, wires, inHere, offering };
 }
 
 /**
@@ -140,6 +150,8 @@ function shownIn(
 export function useStudioWiring(input: WiringInput): {
   readonly screen: WiringScreen;
   readonly drawn: WiringDrawn;
+  /** The wiring that stands, for the Result step. */
+  readonly read: StepRead<WiringCounted>;
 } {
   const { designId, opened, document, latest, scene, pin, ground, legs, formats } = input;
   const [state, dispatch] = useReducer(wiringStepAfter, WIRING_STEP_START);
@@ -148,9 +160,11 @@ export function useStudioWiring(input: WiringInput): {
     input.steps.step === 'wiring',
     document?.wiring ?? null,
   );
-  const { here, editable, wired, plain, wires, inHere, offering } = shownIn(input, state, bare);
+  const at = shownIn(input, state, bare);
+  const { here, editable, wired, shown, wires, inHere, offering } = at;
   const facts = useWiringFacts({
-    ...{ designId, formats, opened, document, scene, pin, here, offering, ground, state, plain },
+    ...{ designId, formats, opened, document, scene, pin, here, offering, state, shown },
+    ...{ suns: input.suns, plain: at.plain },
   });
   const { rules } = facts;
   const foot = inHere ? footOf(state, offering, document?.wiring ?? null, editable) : null;
@@ -251,7 +265,7 @@ export function useStudioWiring(input: WiringInput): {
   });
   const drawn = useWiringDrawn({
     shades: facts.shades,
-    ...{ here: wires, offering, works, foot, surfaces: facts.surfaces },
+    ...{ here: wires, shown, offering, works, foot, surfaces: facts.surfaces },
     ...{ move, editable, document },
     fewer: facts.fewer,
     tooFew: offering && offer.offered?.none?.why === 'too_few',
@@ -271,5 +285,11 @@ export function useStudioWiring(input: WiringInput): {
     ),
     ...{ leadsBack: input.leadsBack, notShared: notSharedOf(share) },
   });
-  return useMemo(() => ({ screen, drawn }), [screen, drawn]);
+  const { retry } = moves;
+  const { facts: market } = rules;
+  const read = useMemo(
+    () => wiringReadFor(shown ? works : null, wired, market, retry),
+    [shown, works, wired, market, retry],
+  );
+  return useMemo(() => ({ screen, drawn, read }), [screen, drawn, read]);
 }

@@ -91,6 +91,29 @@ const ALUMINIUM: AluminiumCable = {
     'IEC 60364-5-52, table B.52.4 (way B2, in a pipe); IS 732:2019 lists the same amps, and KEI the same ohms. Where aluminium starts is our own. Sungrow SG125CX-P2 datasheet: an AC cable of 240 mm² at most. An engineer confirms.',
 };
 
+/**
+ * Pipes with bends, by the numbers of the electrical paper of Tata Memorial Centre, pages 45 and 46. Its
+ * table is for single wires of IS 694: a solar cable is a little thicker, and one cable of four cores has no
+ * row in it, so an engineer confirms. A tray past them is the product's own pick.
+ */
+const CONDUIT: WiringMarketFacts['conduit'] = {
+  dc: [
+    { toMm2: 6, mm: 25, holds: 4 },
+    { toMm2: 25, mm: 32, holds: 2 },
+    { toMm2: 35, mm: 40, holds: 2 },
+  ],
+  ac: [
+    { toMm2: 6, mm: 25, holds: 1 },
+    { toMm2: 10, mm: 32, holds: 1 },
+    { toMm2: 16, mm: 40, holds: 1 },
+    { toMm2: 35, mm: 50, holds: 1 },
+  ],
+  strapMm: 32,
+  heldEveryM: 0.5,
+  source:
+    'Electrical paper of Tata Memorial Centre, pages 45 and 46, for single IS 694 wires. MNRE manual 9.11 for the saddles. An engineer confirms.',
+};
+
 /** What a pack stored before these facts reads, and any market with none of its own. */
 export const WIRING_FACTS_DEFAULT: WiringMarketFacts = {
   dcLimitV: { building: null, fencedGround: null, source: 'No rule is known for this country.' },
@@ -162,6 +185,8 @@ export const WIRING_FACTS_DEFAULT: WiringMarketFacts = {
     relayAboveKva: null,
     source: 'No rule is known for this country.',
   },
+  conduit: CONDUIT,
+  boxNames: { dc: { en: 'DCDB' }, ac: { en: 'ACDB' } },
 };
 
 /** The ministry's draft quality manual for small roofs (20 September 2022). */
@@ -203,6 +228,7 @@ export const IN_WIRING_FACTS: WiringMarketFacts = {
   },
   powerCompany: {
     ...WIRING_FACTS_DEFAULT.powerCompany,
+    name: { en: 'DISCOM' },
     counts: 'panels',
     lastPanelMayPass: true,
     solarMeter: true,

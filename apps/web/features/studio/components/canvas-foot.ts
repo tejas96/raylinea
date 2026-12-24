@@ -36,6 +36,7 @@ export function studioOpenNow(studio: StudioScreen, phone: boolean) {
           walkLineAtFoot(studio.steel, phone) ||
           awayAtFoot(studio.steel, phone))) ||
       (studio.step === 'wiring' && studio.wiring.footOpen) ||
+      studio.result.footOpen ||
       // A held question — steel or strings changed by hand, a panel over a walkway, or a leg taken out past the
       // bay rule — holds the foot in any step (`E33`).
       studio.steelAsk !== null,
@@ -71,6 +72,7 @@ export function footRoomKey(studio: StudioScreen, holder: FootHolder): string {
   if (studio.panels.besideOpen) return `${holder}:beside`;
   // The cards of the Wiring step differ in height, and each one frames the house over itself.
   const { foot } = studio.wiring;
+  if (studio.result.customer.open) return `${holder}:customer`;
   if (studio.step === 'wiring' && foot !== null) return `${holder}:${foot.kind}`;
   return card === null ? holder : `${holder}:${card}`;
 }

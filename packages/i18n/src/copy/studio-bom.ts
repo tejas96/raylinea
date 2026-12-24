@@ -1,0 +1,195 @@
+import type { TranslatedText } from '@raylinea/contracts';
+import type {
+  BomGroupName,
+  BomLeft,
+  BomLeftKind,
+  BomLine,
+  BomName,
+  BomPartName,
+  BomUnit,
+} from '@raylinea/domain';
+import type { MessageRef, Translator } from '../runtime';
+import { assembled, shownAsSent } from './assembled';
+import { type BomFigures, bomSpecSaid } from './studio-bom-spec';
+import type { StudioSteelWords } from './studio-steel';
+
+type T = Translator['t'];
+
+/**
+ * The BOM in the Result step: its ten groups, the trade's own name of each thing, and the facts under it.
+ * A size, a section, a unit of electricity and a trade mark on a paper (MCB, SPD, 4P, HDG) are never
+ * translated. A steel part and a walkway part keep the name they have in Parts.
+ */
+
+const HEAD = {
+  title: /*i18n*/ { id: 'BOM' },
+  items: /*i18n*/ { id: '{count, plural, one {# item} other {# items}}' },
+  item: /*i18n*/ { id: 'Item' },
+  qty: /*i18n*/ { id: 'Qty' },
+  wastage: /*i18n*/ { id: 'Wastage' },
+  order: /*i18n*/ { id: 'Order qty' },
+  unit: /*i18n*/ { id: 'Unit' },
+  counting: /*i18n*/ { id: 'Counting…' },
+  walkway: /*i18n*/ { id: 'Walkway: {part}' },
+  none: /*i18n*/ { id: 'None' },
+} as const;
+
+const GROUP: Readonly<Record<BomGroupName, MessageRef>> = {
+  panels: /*i18n*/ { id: 'Solar panels' },
+  inverters: /*i18n*/ { id: 'Inverters' },
+  mms: /*i18n*/ { id: 'Mounting structure (MMS)' },
+  dc: /*i18n*/ { id: 'DC side' },
+  ac: /*i18n*/ { id: 'AC side' },
+  protection: /*i18n*/ { id: 'Protection and safety' },
+  civil: /*i18n*/ { id: 'Civil and site work' },
+  monitoring: /*i18n*/ { id: 'Monitoring and SCADA' },
+  consumables: /*i18n*/ { id: 'Consumables' },
+  services: /*i18n*/ { id: 'Services' },
+};
+
+const UNIT: Readonly<Record<Exclude<BomUnit, 'm' | 'kg' | 'm2'>, MessageRef>> = {
+  nos: /*i18n*/ { id: 'nos' },
+  bars: /*i18n*/ { id: '{count, plural, one {bar} other {bars}}' },
+  sets: /*i18n*/ { id: '{count, plural, one {set} other {sets}}' },
+  pairs: /*i18n*/ { id: '{count, plural, one {pair} other {pairs}}' },
+  bags: /*i18n*/ { id: '{count, plural, one {bag} other {bags}}' },
+  lot: /*i18n*/ { id: 'lot' },
+  job: /*i18n*/ { id: 'job' },
+};
+const SYMBOL = { m: 'm', kg: 'kg', m2: 'm²' } as const;
+
+/** Each part by its trade name, with its size where it has one. A bar is its section alone, and the market names the two boxes. */
+const PART: Readonly<
+  Record<Exclude<BomPartName, 'bar' | 'bar_long' | 'dcdb' | 'acdb'>, MessageRef>
+> = {
+  safety_rail: /*i18n*/ { id: 'Safety rail' },
+  lifeline: /*i18n*/ { id: 'Lifeline' },
+  dc_red: /*i18n*/ { id: 'DC cable {size}, red' },
+  dc_black: /*i18n*/ { id: 'DC cable {size}, black' },
+  mc4: /*i18n*/ { id: 'MC4 connector' },
+  dc_gland: /*i18n*/ { id: 'DC cable gland' },
+  dc_lug: /*i18n*/ { id: 'DC lug {size}' },
+  conduit: /*i18n*/ { id: 'Conduit {size}' },
+  saddle: /*i18n*/ { id: 'Conduit saddle {size}' },
+  tray: /*i18n*/ { id: 'Cable tray with cover' },
+  combiner: /*i18n*/ { id: 'Combiner box (SCB)' },
+  combiner_red: /*i18n*/ { id: 'Combiner box cable {size}, red' },
+  combiner_black: /*i18n*/ { id: 'Combiner box cable {size}, black' },
+  battery_red: /*i18n*/ { id: 'Battery cable {size}, red' },
+  battery_black: /*i18n*/ { id: 'Battery cable {size}, black' },
+  battery_fuse: /*i18n*/ { id: 'Battery fuse {size}' },
+  ac_cable: /*i18n*/ { id: 'AC cable, {cores}-core {size}' },
+  main_acdb: /*i18n*/ { id: 'Main {acBox}' },
+  ac_isolator: /*i18n*/ { id: 'AC isolator' },
+  lock_isolator: /*i18n*/ { id: 'AC isolator (lockable)' },
+  generation_meter: /*i18n*/ { id: 'Generation meter' },
+  changeover: /*i18n*/ { id: 'Changeover switch' },
+  export_device: /*i18n*/ { id: 'Zero-export device' },
+  net_meter: /*i18n*/ { id: 'Net meter' },
+  ac_gland: /*i18n*/ { id: 'AC cable gland' },
+  ac_lug: /*i18n*/ { id: 'AC lug {size}' },
+  earthing_kit: /*i18n*/ { id: 'Earthing kit' },
+  earthing_cable: /*i18n*/ { id: 'Earthing cable {size}' },
+  earthing_lug: /*i18n*/ { id: 'Earthing lug {size}' },
+  jumper: /*i18n*/ { id: 'Panel earthing jumper' },
+  arrestor: /*i18n*/ { id: 'Lightning arrestor (LA)' },
+  gi_strip: /*i18n*/ { id: 'GI strip 25 × 3 mm' },
+  strip_conduit: /*i18n*/ { id: 'Conduit {size}' },
+  test_link: /*i18n*/ { id: 'Test link' },
+  labels: /*i18n*/ { id: 'Warning labels' },
+  danger_plate: /*i18n*/ { id: 'Danger plate' },
+  bonding_grout: /*i18n*/ { id: 'Bonding grout' },
+  plate_grout: /*i18n*/ { id: 'Non-shrink grout' },
+  data_logger: /*i18n*/ { id: 'Wi-Fi data logger' },
+  small_things: /*i18n*/ { id: 'Cable ties, ferrules, cable tags' },
+  installation: /*i18n*/ { id: 'Installation and commissioning' },
+};
+
+/** What a part is for, or is made of, where no fact of the design says it. */
+const LINE: Readonly<Partial<Record<BomPartName, MessageRef>>> = {
+  bar_long: /*i18n*/ { id: 'Longer than a bar: bought at its own length' },
+  mc4: /*i18n*/ { id: 'Same make as on the panel' },
+  conduit: /*i18n*/ { id: 'Does not break in the sun (UV-proof)' },
+  net_meter: /*i18n*/ { id: 'From the {powerCompany}' },
+  earthing_kit: /*i18n*/ { id: 'Electrode, backfill, pit cover' },
+  earthing_cable: /*i18n*/ { id: 'Copper, green' },
+  jumper: /*i18n*/ { id: 'One for each panel' },
+  gi_strip: /*i18n*/ { id: 'Down conductor of the LA, with saddles' },
+  strip_conduit: /*i18n*/ { id: 'For the GI strip of the LA' },
+  test_link: /*i18n*/ { id: 'On the GI strip of the LA' },
+  labels: /*i18n*/ { id: 'DC live, {acBox}, two supplies, fire crew' },
+  bonding_grout: /*i18n*/ { id: '25 kg bag, under each block' },
+  plate_grout: /*i18n*/ { id: 'Under the base plates' },
+  small_things: /*i18n*/ { id: 'One lot for the site' },
+  installation: /*i18n*/ { id: 'Labour, for the whole job' },
+};
+
+/** What a step holds and no line counts; each says what is missing, and that it is not in the list. */
+const LEFT: Readonly<Record<BomLeftKind, MessageRef>> = {
+  by_engineer: /*i18n*/ {
+    id: '{count, plural, one {Not counted: # table that your engineer draws} other {Not counted: # tables that your engineer draws}}',
+  },
+  no_weight: /*i18n*/ {
+    id: '{count, plural, one {Not counted: # block with no weight in its table} other {Not counted: # blocks with no weight in their table}}',
+  },
+  no_size: /*i18n*/ {
+    id: '{count, plural, one {Not counted: # cable with no size, the datasheet does not say its current} other {Not counted: # cables with no size, the datasheet does not say their current}}',
+  },
+  no_way: /*i18n*/ {
+    id: '{count, plural, one {Not counted: # cable that has no way} other {Not counted: # cables that have no way}}',
+  },
+  no_earth: /*i18n*/ {
+    id: '{count, plural, one {Not counted: # earthing cable that has no way} other {Not counted: # earthing cables that have no way}}',
+  },
+  no_breaker: /*i18n*/ {
+    id: '{count, plural, one {Not counted: # breaker or fuse that your engineer must choose} other {Not counted: # breakers or fuses that your engineer must choose}}',
+  },
+  in_room: /*i18n*/ {
+    id: '{count, plural, one {Not counted: the cable inside # room} other {Not counted: the cable inside # rooms}}',
+  },
+};
+
+/** The words of the BOM, a group of the studio canvas's; `steel`: the names its parts have in Parts. */
+export function studioBomWords(t: T, steel: StudioSteelWords) {
+  return {
+    title: t(HEAD.title),
+    items: (count: number) => t(HEAD.items, { count }),
+    head: {
+      item: t(HEAD.item),
+      qty: t(HEAD.qty),
+      wastage: t(HEAD.wastage),
+      order: t(HEAD.order),
+      unit: t(HEAD.unit),
+    },
+    counting: t(HEAD.counting),
+    /** What a screen reader says for the dash of a line with no wastage. */
+    none: t(HEAD.none),
+    group: (group: BomGroupName) => t(GROUP[group]),
+    /** `count`: how many are ordered; "1 set", "2 sets". */
+    unit: (unit: BomUnit, count: number): TranslatedText =>
+      unit === 'm' || unit === 'kg' || unit === 'm2'
+        ? assembled(SYMBOL[unit])
+        : t(UNIT[unit], { count }),
+    name: (name: BomName, { names }: BomFigures): TranslatedText => {
+      if (name.of === 'model') return shownAsSent(name.name);
+      if (name.of === 'steel') return steel.parts.part(name.part);
+      if (name.of === 'walkway') {
+        return t(HEAD.walkway, { part: steel.parts.walkPart(name.part) });
+      }
+      const { part, size, cores } = name;
+      if (part === 'bar' || part === 'bar_long') return assembled(size ?? '');
+      if (part === 'dcdb') return assembled(names.dcBox);
+      if (part === 'acdb') return assembled(names.acBox);
+      return t(PART[part], { ...names, size, cores });
+    },
+    /** The grey line under a name; `null` with nothing to say. */
+    spec: ({ name, spec }: Pick<BomLine, 'name' | 'spec'>, say: BomFigures) => {
+      if (spec !== null) return bomSpecSaid(t, spec, say, steel);
+      const line = name.of === 'part' ? LINE[name.part] : undefined;
+      return line === undefined ? null : t(line, { ...say.names });
+    },
+    left: ({ kind, count }: BomLeft) => t(LEFT[kind], { count }),
+  };
+}
+
+export type StudioBomWords = ReturnType<typeof studioBomWords>;

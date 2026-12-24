@@ -56,7 +56,7 @@ function wonOf(works: WiringWorks | null, won: StringId | null) {
 }
 
 /** What the step list marks: strings the studio changed, and what holds the way on; a warning waits in the step. */
-const redOf = (works: WiringWorks): number =>
+export const redOf = (works: WiringWorks): number =>
   faultsShown(works).filter(({ tone }) => tone === 'red').length;
 
 /** What stands while no part is open: the bar, the line without a wiring, and what waits for a look. */

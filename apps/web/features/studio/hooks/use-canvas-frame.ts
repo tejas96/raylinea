@@ -185,8 +185,8 @@ const rowKindOf = (row: RowFrame | null): CameraAsk =>
   row !== null && row.reveal === null ? 'goes' : 'room';
 
 /**
- * The steps that frame the panels: the Panels step, and the Structure and the Wiring step, which frame
- * the whole building down to its foot, for its steel and the cables on its walls.
+ * The steps that frame the panels: the Panels step, and each step that lives in 3D, which frames the whole
+ * building down to its foot, for its steel and what stands on its walls.
  */
 function rowsStepOf(step: StudioScreen['step']) {
   const inPanels = step === 'panels';
@@ -231,14 +231,21 @@ const heldViewOf = (
  * stands in the bar's place and is neither.
  */
 function cardAt(
-  { step, panels, steel, wiring, road }: StudioScreen,
+  { step, panels, steel, wiring, result, road }: StudioScreen,
   holder: FootHolder,
 ): string | null {
+  if (result.customer.open) return holder === 'panels' ? 'customer' : REST;
+  // The BOM covers the house, which stays where it is under it.
+  if (step === 'result') return REST;
   if (step === 'structure') return steelCardAt(steel, holder);
   if (step === 'wiring') return holder === 'panels' ? wiringCardAt(wiring.foot) : REST;
   if (step !== 'panels') return null;
   if (holder === 'bar') return road.view.open === 'closed' ? REST : null;
-  if (holder !== 'panels') return null;
+  return holder === 'panels' ? panelsCardAt(panels) : null;
+}
+
+/** The card of the Panels step, one with pages of its own, or one line about the roof. */
+function panelsCardAt(panels: StudioScreen['panels']): string | null {
   if (panels.card !== null) return 'card';
   if (panels.sun !== null) return 'sun';
   const { picker, cut, safety, list, add, row } = panels;
@@ -276,8 +283,7 @@ function aimHeightOf(studio: StudioScreen, later: boolean, close: boolean): numb
 
 /**
  * How far the lowest roof's top lies under the tallest one's; from straight above nothing shows of it.
- * The Structure and the Wiring step frame the whole building, down to its foot: the camera looks half
- * way up it.
+ * A step that lives in 3D frames the whole building, down to its foot: the camera looks half way up it.
  */
 function dropOf({ view, scene, step }: StudioScreen): number {
   const tops = scene.levels.map((level) => level.topM);

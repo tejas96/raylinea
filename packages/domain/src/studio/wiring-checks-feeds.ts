@@ -1,5 +1,5 @@
 import type { StudioWiring } from './wiring';
-import { breakerOf, type CablePick } from './wiring-cable-size';
+import { breakerKindOf, breakerOf, type CablePick } from './wiring-cable-size';
 import type { FeedsAt, WiringCheck } from './wiring-check-kinds';
 import type { SourceId } from './wiring-ids';
 import type { WiringRules } from './wiring-lengths';
@@ -9,7 +9,7 @@ import type { GridPart } from './wiring-protect-grid';
 import { type AcSource, acBoardsOf, acSourcesOf, ampsTogether } from './wiring-sources';
 
 /** One that gives 1 phase needs 2 poles, also on a 3-phase meter; several share its three phases. */
-const phasesOn = (sources: readonly AcSource[]): 1 | 3 =>
+export const phasesOn = (sources: readonly AcSource[]): 1 | 3 =>
   sources.some(({ phases, phase }) => phases === 3 || (sources.length > 1 && phase !== undefined))
     ? 3
     : 1;
@@ -75,6 +75,8 @@ export function feedChecks(
   const feeds = grid.filter(({ goes }) => goes === 'to_board');
   const goesTo = (to: GridPart['goes']) => grid.filter(({ goes }) => goes === to);
   const lines: WiringCheck[] = [];
+  const sized = (amps: number | null) =>
+    amps === null ? null : { amps, kind: breakerKindOf(breaker, amps) };
   const add = (at: FeedsAt, parts: readonly GridPart[]) => {
     const all = parts.map((part) => {
       const phases = phasesOn(sources.filter(({ id }) => part.from.includes(id)));
@@ -86,7 +88,15 @@ export function feedChecks(
       const worst = own.reduce((a, b) => (b.lossPercent > a.lossPercent ? b : a), most.part);
       const { cable, lossPercent } = worst;
       const { times } = breaker;
-      lines.push({ kind: 'breaker', at, breakerA, amps, times, count: own.length, phases });
+      lines.push({
+        kind: 'breaker',
+        at,
+        breaker: sized(breakerA),
+        amps,
+        times,
+        count: own.length,
+        phases,
+      });
       const thin = own.some(({ state }) => state === 'cannot');
       lines.push({ kind: 'ac_cable', at, cable, picks: sizesOf(own), thin, breakerA, lossPercent });
     }
@@ -104,7 +114,9 @@ export function feedChecks(
     return { amps, breakerA: breakerOf(breaker, amps), phases: phasesOn(mine) };
   });
   for (const { most, all } of alikeOf(bare)) {
-    lines.push({ kind: 'breaker', at: 'main', ...most, times: breaker.times, count: all.length });
+    const { amps, phases, breakerA } = most;
+    const own = { breaker: sized(breakerA), times: breaker.times, count: all.length };
+    lines.push({ kind: 'breaker', at: 'main', amps, phases, ...own });
   }
   const hot = [...grid, ...combiners, ...batteries].find(({ hotKind }) => hotKind);
   if (hot !== undefined) lines.push({ kind: 'hot_cable', cable: hot.cable });

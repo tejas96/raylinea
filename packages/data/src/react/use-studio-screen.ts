@@ -17,6 +17,7 @@ import { useMemo, useReducer, useRef, useState } from 'react';
 import { lidarScanWaits } from './lidar-view';
 import { planOutlinesOf } from './own-picture-view';
 import { drawnStampOf } from './plain-sky';
+import { roofOpenerOf } from './roof-opener';
 import { closingOf, lineActsOf, roofPlaceMoves } from './roof-place-moves';
 import type { RoofModelSeen } from './roof-scene-view';
 import { roofViewIn } from './roof-step-view-of';
@@ -179,20 +180,17 @@ export function useStudioScreen(designId: string, formats: FormatPack): StudioSc
   const here = roadViewHasPlace(view, lidarView.on);
   const road = useRoadView({ document, latest, change, editable, here, picture, pin, site, model });
   const draw = drawOf(sheet, toView, lidarAct, roof.moves);
-  const { objects, panels, steel, wiring, measure, toStep, rail, ...later } = useLaterSteps({
-    ...{ designId, formats, opened, document, latest, change, editable, site, pin, shown, facts },
-    ...{ units, designFull: full, setFull, closeFull, scene: model.scene, steps, lidarAct, view },
-    ...{ system, toRoof: draw, asking: steelAsk !== null },
-    ...{ sunOpen: sun.view.sunBar.view !== null, lidarOn: lidarView.on, scan: lidar.screen.scan },
-    ...{ see: (to) => see(to), roofsWaiting: model.roofList.waiting },
-    roofStep: () => ({ act, panel, sheet, keepLength: roof.keepLength }),
-    openRoof: ({ roof: id, side, number }) => {
-      const index = latest.current?.present.roofs.findIndex((each) => each.id === id) ?? -1;
-      if (side !== undefined) roof.moves.pickLength(index, side);
-      else if (number !== undefined) sheet.openNumber(index, number);
-      else sheet.moves.openRoof(index);
+  const { objects, panels, steel, wiring, result, measure, toStep, rail, ...later } = useLaterSteps(
+    {
+      ...{ designId, formats, opened, document, latest, change, editable, site, pin, shown, facts },
+      ...{ units, designFull: full, setFull, closeFull, scene: model.scene, steps, lidarAct, view },
+      ...{ system, toRoof: draw, asking: steelAsk !== null },
+      ...{ sunOpen: sun.view.sunBar.view !== null, lidarOn: lidarView.on, scan: lidar.screen.scan },
+      ...{ see: (to) => see(to), roofsWaiting: model.roofList.waiting },
+      roofStep: () => ({ act, panel, sheet, keepLength: roof.keepLength }),
+      openRoof: roofOpenerOf({ latest, roof: roof.moves, sheet }),
     },
-  });
+  );
   const numbers = roof.numbersNow(roofSheet, sheet.state.sheetPart, later.numberHolder);
   const skyFacts = useMemo(() => skyFactsOf(opening.plainSky.read), [opening.plainSky.read]);
   const place = roofPlaceMoves({ latest, step, act, facts });
@@ -264,7 +262,7 @@ export function useStudioScreen(designId: string, formats: FormatPack): StudioSc
     road,
     step: steps.step,
     ...{ objects: objects.screen, objectsDrawn: objects.drawn },
-    ...{ panels: panels.screen, wiring: wiring.screen, ...asked },
+    ...{ panels: panels.screen, wiring: wiring.screen, result, ...asked },
     ...{ steel: steel.screen, steelDrawn: steel.drawn },
     ...{ measure: measure.screen, measureDrawn: measure.drawn, lidar: lidar.screen },
     lidarCuts: useLidarCuts(shown, model.scene, site, objects.drawn, lidar.screen),

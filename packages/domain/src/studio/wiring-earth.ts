@@ -31,6 +31,7 @@ import {
   nearestOf,
   wiresTo,
 } from './wiring-earth-frames';
+import type { CableName } from './wiring-ids';
 import { plus } from './wiring-places';
 import { type CableWall, EARTHED, type Earthed, type EarthPitStands } from './wiring-shapes';
 
@@ -54,6 +55,8 @@ export interface EarthedCase {
   readonly end: CableEnd;
   /** Metres of its wire inside its room. */
   readonly insideM: number;
+  /** The cable that leaves it, whose size its wire follows; `null` where none of ours does. */
+  readonly cable: CableName | null;
 }
 
 export interface EarthAsk {
@@ -67,7 +70,7 @@ export interface EarthAsk {
   /** The inverters, the batteries, and the boards and cases of the AC side. */
   readonly cases: readonly EarthedCase[];
   /** The DC boxes out at the panels. */
-  readonly combiners: readonly CableEnd[];
+  readonly combiners: readonly { readonly end: CableEnd; readonly cable: CableName }[];
   /** Where the first string begins: the frames' pit is dug near there. */
   readonly begins: GroundPoint | null;
   /** The points of the net on the ground: a new one sees them. */
@@ -202,6 +205,7 @@ function combinerWays(
 /** The wires of one thing; none: it finds no way to a pit. */
 interface Laid {
   readonly part: EarthPart;
+  readonly cable?: CableName | null;
   readonly ways: readonly CableWay[];
   readonly insideM?: number;
 }
@@ -209,21 +213,21 @@ interface Laid {
 /** The two wires of each case, side by side to its pit. */
 function caseWires(net: CableNet, pit: number, cases: readonly EarthedCase[]): readonly Laid[] {
   const tree = cableTreeOf(net, pit);
-  return cases.map(({ end, insideM }) => {
+  return cases.map(({ end, insideM, cable }) => {
     const on = wayBack(net, tree, end.node);
     const way = on === null ? null : wayThen(wayTurned(end.into), on);
-    return { part: 'boxes', ways: way === null ? [] : [way, way], insideM };
+    return { part: 'boxes', cable, ways: way === null ? [] : [way, way], insideM };
   });
 }
 
 /** Shorter than this it is no wire: two frames that stand on one leg. */
 const TOUCH_M = 0.05;
 
-function wiresOf({ part, ways, insideM = 0 }: Laid): readonly EarthWire[] {
+function wiresOf({ part, cable = null, ways, insideM = 0 }: Laid): readonly EarthWire[] {
   return ways.flatMap((each) => {
     const way = wayStraight(each);
     const metres = wayLengthM(way) + insideM;
-    return metres < TOUCH_M ? [] : [{ part, way, metres }];
+    return metres < TOUCH_M ? [] : [{ part, cable, way, metres }];
   });
 }
 
@@ -236,7 +240,7 @@ function nearWhat(
   const none = frames.length + combiners.length === 0;
   return {
     inverter: cases[0]?.at ?? null,
-    panels: none ? null : (begins ?? joint ?? combiners[0]?.into.from ?? null),
+    panels: none ? null : (begins ?? joint ?? combiners[0]?.end.into.from ?? null),
     lightning: rodsOf(document)[0] ?? null,
   };
 }
@@ -263,7 +267,9 @@ export function earthOf(ask: EarthAsk): WiringEarth {
   ]);
   const joined = frameWires(net, frames, down);
   const laid: readonly Laid[] = [
-    ...combiners.map((end): Laid => ({ part: 'boxes', ways: combinerWays(net, end, ground) })),
+    ...combiners.map(
+      ({ end, cable }): Laid => ({ part: 'boxes', cable, ways: combinerWays(net, end, ground) }),
+    ),
     ...caseWires(net, down.second, cases),
     ...rodWays(net, pitOf('lightning'), rods).map((ways): Laid => ({ part: 'lightning', ways })),
   ];

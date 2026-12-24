@@ -1,0 +1,81 @@
+import type { TranslatedText } from '@raylinea/contracts';
+import { FIGURE_SLOT, type StudioStep } from '@raylinea/domain';
+import type { MessageRef, Translator } from '../runtime';
+import { wordsAroundFigure } from './assembled';
+import { STEP_NAME } from './studio-step-names';
+
+type T = Translator['t'];
+
+/** The steps whose work the Result step counts. */
+type CountedStep = Extract<StudioStep, 'structure' | 'wiring'>;
+
+/**
+ * The Result step: how big the design is, what it gives in a year, what the customer sees of it, and the one
+ * line that says what is not done. In front of a customer: no fault, no price and no kilo.
+ */
+const RESULT = {
+  panels: /*i18n*/ { id: '{count, plural, one {# panel} other {# panels}}' },
+  year: /*i18n*/ { id: '{figure} kWh a year' },
+  coming: /*i18n*/ { id: 'Working out the kWh' },
+  unknown: /*i18n*/ { id: 'The sun of this place is not known' },
+  offline: /*i18n*/ { id: 'The kWh need the internet' },
+  yearFailed: /*i18n*/ { id: 'We could not get the kWh' },
+  none: /*i18n*/ { id: 'No panels yet' },
+  noneWhy: /*i18n*/ { id: 'The result comes from your panels' },
+  goTo: /*i18n*/ { id: 'Go to {step}' },
+  tools: /*i18n*/ { id: 'Result tools' },
+} as const;
+
+const CUSTOMER = {
+  show: /*i18n*/ { id: 'Show the customer' },
+  title: /*i18n*/ { id: 'Your solar roof' },
+  about: /*i18n*/ { id: 'about {figure}' },
+  draft: /*i18n*/ { id: 'Draft. An engineer checks it before we build.' },
+} as const;
+
+const NOTE = {
+  faults: /*i18n*/ { id: '{count, plural, one {# fault in {step}} other {# faults in {step}}}' },
+  notDone: /*i18n*/ { id: 'The {step} step is not done.' },
+} as const;
+
+/** What the BOM leaves out while a step is not done. */
+const MISSING: Readonly<Record<CountedStep, MessageRef>> = {
+  structure: /*i18n*/ { id: 'Steel, blocks and bolts are not in this list.' },
+  wiring: /*i18n*/ { id: 'Cables, boards and earthing are not in this list.' },
+};
+const FAILED: Readonly<Record<CountedStep, MessageRef>> = {
+  structure: /*i18n*/ { id: 'We could not count the steel' },
+  wiring: /*i18n*/ { id: 'We could not count the cables' },
+};
+
+/** The Result step's words, a group of the studio canvas's. */
+export function studioResultWords(t: T) {
+  const step = (which: StudioStep) => t(STEP_NAME[which]);
+  return {
+    panels: (count: number) => t(RESULT.panels, { count }),
+    /** "kWh a year": the words of the year's figure, which stands large over them. */
+    year: wordsAroundFigure(t(RESULT.year, { figure: FIGURE_SLOT })),
+    coming: t(RESULT.coming),
+    unknown: t(RESULT.unknown),
+    offline: t(RESULT.offline),
+    yearFailed: t(RESULT.yearFailed),
+    none: t(RESULT.none),
+    noneWhy: t(RESULT.noneWhy),
+    /** "Go to Wiring": the way back to the step a line speaks of. */
+    goTo: (which: StudioStep) => t(RESULT.goTo, { step: step(which) }),
+    tools: t(RESULT.tools),
+    note: {
+      faults: (count: number, which: CountedStep) => t(NOTE.faults, { count, step: step(which) }),
+      notDone: (which: CountedStep) => t(NOTE.notDone, { step: step(which) }),
+      missing: (which: CountedStep) => t(MISSING[which]),
+      failed: (which: CountedStep) => t(FAILED[which]),
+    },
+    customer: {
+      show: t(CUSTOMER.show),
+      title: t(CUSTOMER.title),
+      /** "about 32,100", over "kWh a year": a customer reads it as what comes, not as a promise. */
+      about: (figure: string): TranslatedText => t(CUSTOMER.about, { figure }),
+      draft: t(CUSTOMER.draft),
+    },
+  };
+}

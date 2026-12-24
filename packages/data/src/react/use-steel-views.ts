@@ -15,14 +15,15 @@ import {
   steelTapeStarted,
   steelTapSnapped,
 } from '@raylinea/domain';
-import { steelFixingName } from '@raylinea/domain/studio-kernel';
+import { steelFixingName, steelPartLinesOf } from '@raylinea/domain/studio-kernel';
 import { useEffect, useMemo, useState } from 'react';
 import type { PanelsCommit } from './panels-commit';
 import { useStableMoves } from './stable-moves';
 import { buildDrawnOf, buildStepsOf, steelBuildOf } from './steel-build-of';
 import { STANDING } from './steel-card-keys';
 import { steelGroundOf, steelPlanOf } from './steel-ground-of';
-import { steelPartLinesOf, steelPartsOf } from './steel-parts-of';
+import { steelPartsOf } from './steel-parts-of';
+import { partsSaidOf } from './steel-read-of';
 import { panelsIn } from './steel-shown';
 import type { SteelViewDrawn, SteelViewsScreen } from './steel-views-view';
 import { steelWalkPartsOf } from './steel-walk-parts-of';
@@ -37,7 +38,7 @@ const PLAY_STEP_MS = 3_000;
 
 /**
  * The views of the Structure step's steel: Parts with its price for a reader who may see
- * it, the leg plan, how it is built, the walk under the panels and what the customer sees — each read
+ * it, the leg plan, how it is built and the walk under the panels — each read
  * from the design's own steel as the maker answered it for every row. Only the view open is worked out.
  */
 export function useSteelViews(input: {
@@ -50,6 +51,8 @@ export function useSteelViews(input: {
   readonly formats: FormatPack;
   readonly latitude: number;
   readonly editable: boolean;
+  /** What the customer sees is open over the step: the panels stand solid, and a tap is not the steel's. */
+  readonly customer: boolean;
   /** One change of the design's steel, and of its panels: each one Undo step. */
   readonly commitSteel: PanelsCommit;
   readonly commitPanels: PanelsCommit;
@@ -57,7 +60,7 @@ export function useSteelViews(input: {
   readonly walks: readonly WalkCounted[];
   /** How far the sea is, km; `null`: not known. */
   readonly seaKm: number | null;
-}): { readonly views: SteelViewsScreen; readonly open: boolean } {
+}): { readonly views: SteelViewsScreen } {
   const { document, foot, formats, editable } = input;
   const kind = foot?.kind ?? null;
   const steel = document?.steel ?? null;
@@ -79,11 +82,8 @@ export function useSteelViews(input: {
   // Whoever the price route admits sees the price, by the route's own rule: finance's view-only too.
   const roles = useSession().user?.tenant?.roles;
   const prices = useMemo(() => can(roles ?? [], 'onboarding.manage_catalog'), [roles]);
-  const concrete = formats.steel.foot.block.concrete;
-  const weld = formats.steel.weld;
-  const seaWasherKm = formats.steel.fixingSizes.seaWasherKm;
-  const nearSea = input.seaKm !== null && input.seaKm <= seaWasherKm;
-  const said = useMemo(() => ({ concrete, weld, nearSea }), [concrete, weld, nearSea]);
+  const { weld } = formats.steel;
+  const said = useMemo(() => partsSaidOf(formats.steel, input.seaKm), [formats, input.seaKm]);
   const byEngineer = document?.steel?.byEngineer;
   const panels = document?.panels;
   const marked = useMemo(() => byEngineerStanding(byEngineer, panels), [byEngineer, panels]);
@@ -230,7 +230,9 @@ export function useSteelViews(input: {
   });
 
   const walkable = answer?.made.rows.some((row) => row.legs > 0 && row.lowestM !== null) ?? false;
+  const { customer } = input;
   const drawn = useMemo((): SteelViewDrawn | null => {
+    if (customer) return { panels: 'solid', build: null, camera: null, plan: null };
     switch (kind) {
       case 'plan':
         return planned === null
@@ -247,12 +249,10 @@ export function useSteelViews(input: {
             };
       case 'walk':
         return { panels: 'solid', build: null, camera: walkStart?.camera ?? null, plan: null };
-      case 'customer':
-        return { panels: 'solid', build: null, camera: null, plan: null };
       default:
         return null;
     }
-  }, [kind, planned, buildDrawn, build, walkStart]);
+  }, [customer, kind, planned, buildDrawn, build, walkStart]);
 
   const views = useMemo(
     (): SteelViewsScreen => ({
@@ -260,18 +260,12 @@ export function useSteelViews(input: {
       plan: planned?.plan ?? null,
       build,
       walk,
-      customer: kind === 'customer',
+      customer,
       walkable,
       drawn,
       moves,
     }),
-    [parts, planned, build, walk, kind, walkable, drawn, moves],
+    [parts, planned, build, walk, customer, walkable, drawn, moves],
   );
-  const open =
-    kind === 'parts' ||
-    kind === 'plan' ||
-    kind === 'build' ||
-    kind === 'walk' ||
-    kind === 'customer';
-  return { views, open };
+  return { views };
 }

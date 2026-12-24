@@ -107,6 +107,7 @@ const TAPS = {
   panels: null,
   structure: null,
   wiring: null,
+  result: null,
 } as const satisfies Record<StepInHand, LidarMoment['taps']>;
 
 export function useLidar(input: LidarInput): {

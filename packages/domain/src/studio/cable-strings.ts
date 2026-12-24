@@ -37,11 +37,20 @@ const nearTo =
     return at === undefined ? Number.POSITIVE_INFINITY : farBetween(at, spot);
   };
 
+/** A cable's way, and the part of it that lies off the frames, as the net has it; `null`: it stays on one. */
+interface Laid {
+  readonly way: CableWay;
+  readonly off: CableWay | null;
+}
+
 /** The way between two panels of different rows: down a leg, over the roof and up again. */
-function jumpOf({ net, surfaces, rowOf }: Routing, a: PanelAt, b: PanelAt): CableWay | null {
+function jumpOf({ net, surfaces, rowOf }: Routing, a: PanelAt, b: PanelAt): Laid | null {
   const [one, other] = [rowOf(a.row), rowOf(b.row)];
   if (one === null || other === null) return null;
-  if (one === other) return alongRow(one, a.cell, b.cell);
+  if (one === other) {
+    const way = alongRow(one, a.cell, b.cell);
+    return way === null ? null : { way, off: null };
+  }
   const to = other.spots.get(b.cell);
   if (to === undefined) return null;
   const down = panelDown(net, surfaces, one, a, nearTo(net, to));
@@ -50,12 +59,12 @@ function jumpOf({ net, surfaces, rowOf }: Routing, a: PanelAt, b: PanelAt): Cabl
   const up = panelDown(net, surfaces, other, b, nearTo(net, start));
   if (up === null) return null;
   const between = wayBack(net, cableTreeOf(net, up.node, { until: down.node }), down.node);
-  return between === null ? null : wayThen(wayThen(down.way, between), wayTurned(up.way));
+  if (between === null) return null;
+  return { way: wayThen(wayThen(down.way, between), wayTurned(up.way)), off: between };
 }
 
 /** A way between two panels that follow each other; `own`: their own leads reach. */
-interface Jump {
-  readonly way: CableWay;
+interface Jump extends Laid {
   readonly own: boolean;
 }
 
@@ -67,8 +76,8 @@ function jumpsOf(routing: Routing, panels: readonly PanelAt[], line: boolean): r
       panel.row === next.row && leadsJoin(routing.rowOf(panel.row), panel.cell, next.cell);
     // A string's panels join by their own leads there; a line of small inverters is one cable along them all.
     if (leads && !line) return [];
-    const way = jumpOf(routing, panel, next);
-    return way === null ? [] : [{ way: wayStraight(way), own: leads }];
+    const jump = jumpOf(routing, panel, next);
+    return jump === null ? [] : [{ ...jump, way: wayStraight(jump.way), own: leads }];
   });
 }
 
@@ -98,19 +107,24 @@ function endWay(
 }
 
 /** The way of a string's other end: to the end that leads, along the row or over the roof, and on beside it. */
-function wayBeside(routing: Routing, { panel, node, way, on }: EndWay, other: PanelAt) {
+function wayBeside(
+  routing: Routing,
+  { panel, node, way, on }: EndWay,
+  other: PanelAt,
+): Laid | null {
   const { net, surfaces, rowOf } = routing;
   const row = rowOf(other.row);
   if (row === null) return null;
   if (row === rowOf(panel.row)) {
     const along = other.cell === panel.cell ? null : alongRow(row, other.cell, panel.cell);
-    return along === null ? way : wayStraight(wayThen(along, way));
+    return { way: along === null ? way : wayStraight(wayThen(along, way)), off: null };
   }
   const spot = net.spots[node];
   const down = spot === undefined ? null : panelDown(net, surfaces, row, other, nearTo(net, spot));
   if (down === null) return null;
   const between = wayBack(net, cableTreeOf(net, node, { until: down.node }), down.node);
-  return between === null ? null : wayStraight(wayThen(wayThen(down.way, between), on));
+  if (between === null) return null;
+  return { way: wayStraight(wayThen(wayThen(down.way, between), on)), off: between };
 }
 
 /** The end of a string that is nearer to where its cable goes; `null` where one of the two has no way. */
@@ -150,6 +164,12 @@ export function stringEnds(
   });
 }
 
+/** A string's cable, and its ways off the frames. */
+export interface StringLaid {
+  readonly cable: StringCable;
+  readonly off: readonly CableWay[];
+}
+
 const metresOf = (ways: readonly CableWay[]): number =>
   ways.reduce((sum, way) => sum + wayLengthM(way), 0);
 
@@ -163,22 +183,29 @@ function stringCable(
   { string, panels, first, last }: StringEnds,
   goal: CableGoal,
   into: CableWay,
-): StringCable | null {
+): StringLaid | null {
   const lead = nearerEnd(routing, { first, last }, goal, into);
   if (lead === null) return null;
   const { near, isFirst } = lead;
   const { id, to } = string;
   const all = jumpsOf(routing, panels, !endsOnBox(to));
   const jumps = all.filter(({ own }) => !own).map(({ way }) => way);
+  const over = all.flatMap(({ off }) => off ?? []);
   if (!endsOnBox(to)) {
     const metres = metresOf([near.way, ...all.map(({ way }) => way)]);
-    return { string: id, box: null, ends: [near.way], jumps, metres, longestM: metres };
+    const cable = { string: id, box: null, ends: [near.way], jumps, metres, longestM: metres };
+    return { cable, off: [near.on, ...over] };
   }
   const beside = wayBeside(routing, near, isFirst ? last : first);
   if (beside === null) return null;
-  const ends = isFirst ? [near.way, beside] : [beside, near.way];
+  const ends = isFirst ? [near.way, beside.way] : [beside.way, near.way];
   const longestM = Math.max(...ends.map(wayLengthM));
-  return { string: id, box: to.box, ends, jumps, metres: metresOf([...ends, ...jumps]), longestM };
+  const metres = metresOf([...ends, ...jumps]);
+  return {
+    cable: { string: id, box: to.box, ends, jumps, metres, longestM },
+    // Both its cables take the way on from the end that leads.
+    off: [near.on, near.on, ...(beside.off === null ? [] : [beside.off]), ...over],
+  };
 }
 
 /** The bent cables of a wiring as points of the net, by their names. */
@@ -206,9 +233,9 @@ export function cablesOnBox(
   routing: Routing,
   ends: readonly StringEnds[],
   { end, tree, bends }: BoxRoute,
-): ReadonlyMap<StringId, StringCable | null> {
+): ReadonlyMap<StringId, StringLaid | null> {
   const { net, surfaces, rowOf } = routing;
-  const made = new Map<StringId, StringCable | null>();
+  const made = new Map<StringId, StringLaid | null>();
   const straight = goalOf(net, tree);
   for (const roof of new Set(ends.map((each) => each.roof))) {
     const here = ends.filter((each) => each.roof === roof);

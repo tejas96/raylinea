@@ -47,6 +47,15 @@ export interface StringCable {
 }
 
 /**
+ * A stretch the cables of strings lie along together once they left the frames: over the roof and down the
+ * wall. A string stands once for each of its cables there.
+ */
+export interface CableStretch {
+  readonly cables: readonly StringId[];
+  readonly metres: number;
+}
+
+/**
  * What stands between the breaker box and where solar joins, in the order the power goes: what the power
  * company asks for, and the switch that cuts the house off the street in a power cut (`backup`). The
  * controller that holds solar power back stands beside them and carries none of it.
@@ -108,6 +117,8 @@ export type EarthPart = 'frames' | 'boxes' | 'lightning' | 'joint';
 /** One earth wire, from what it earths to the frame or the pit it ends at. */
 export interface EarthWire {
   readonly part: EarthPart;
+  /** The cable of the case it earths, whose size it follows; `null` for one with none, and for all else. */
+  readonly cable: CableName | null;
   readonly way: CableWay;
   readonly metres: number;
 }
@@ -125,6 +136,7 @@ export interface WiringCables {
   readonly combinerStands: readonly CombinerStand[];
   readonly combiners: readonly CombinerCable[];
   readonly strings: readonly StringCable[];
+  readonly stretches: readonly CableStretch[];
   readonly grid: readonly GridCable[];
   readonly batteries: readonly BatteryCable[];
   /** Strings with no way to their inverter: its place is gone, or nothing leads there. */

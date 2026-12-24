@@ -31,8 +31,9 @@ function thingText(
   { marks, big }: Words,
   say: WiringFigures,
 ): string {
-  if (holds === null) return marks.thing(what, guess);
-  if ('kwh' in holds) return holds.kwh === null ? marks.thing(what, false) : say.kwh(holds.kwh);
+  if (holds === null) return marks.thing(what, guess, say);
+  if ('kwh' in holds)
+    return holds.kwh === null ? marks.thing(what, false, say) : say.kwh(holds.kwh);
   return big.tag(holds.nth, holds.boxes);
 }
 
@@ -119,7 +120,7 @@ export function wiringMarkAct(
       const { thing } = said;
       if (thing === null) return null;
       return {
-        label: marks.move(marks.thing(said.what, false)),
+        label: marks.move(marks.thing(said.what, false, say)),
         press: () => moves.openMove(thing),
       };
     }

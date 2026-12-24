@@ -4,10 +4,11 @@ import { type CableEnd, cableEndOf } from './cable-ends';
 import { batteryCables, type GridEnds, gridCables, metresInside } from './cable-grid';
 import { cableNetOf } from './cable-ground';
 import { type CableLegs, cableRowsOf } from './cable-panels';
+import { type OffFrames, stretchesOf } from './cable-stretches';
 import { bendsOf, cablesOnBox, type Routing, type StringEnds, stringEnds } from './cable-strings';
 import { cableSurfacesOf } from './cable-surfaces';
 import { cableTreeOf } from './cable-tree';
-import type { GridStands, StringCable, WiringCables } from './cables';
+import type { CableStretch, GridStands, StringCable, WiringCables } from './cables';
 import type { StudioDocument } from './document';
 import type { RoofScene } from './roof-scene';
 import { endsOnBox, type StudioWiring, type WirePlace } from './wiring';
@@ -15,7 +16,7 @@ import { batterySizeOf } from './wiring-battery';
 import { gridStandsOf } from './wiring-board-stands';
 import { type EarthedCase, earthOf } from './wiring-earth';
 import type { EarthFrame } from './wiring-earth-frames';
-import type { BoxId, StringId } from './wiring-ids';
+import { type BoxId, type CableName, cableNameOf, type StringId } from './wiring-ids';
 import { cablesOfBox } from './wiring-lanes';
 import { COMBINER_CASE, SMALL_CASE, type StandSize, standSizeOf } from './wiring-stand-size';
 
@@ -50,15 +51,22 @@ function stringCables(
   { boxes, strings }: Pick<StudioWiring, 'boxes' | 'strings'>,
   { ends: endOf, boards, combiners }: StringGoals,
   bends: ReadonlyMap<string, readonly number[]>,
-): Pick<WiringCables, 'strings' | 'lost'> {
+): Pick<WiringCables, 'strings' | 'stretches' | 'lost'> {
   const ends = stringEnds(routing, strings);
-  const made = new Map<StringId, StringCable | null>();
+  const made = new Map<StringId, StringCable>();
+  const off: OffFrames[] = [];
+  const rooms: CableStretch[] = [];
   const route = (own: readonly StringEnds[], end: CableEnd | null | undefined, inM: number) => {
     if (end == null || own.length === 0) return;
     const tree = cableTreeOf(routing.net, end.node);
-    for (const [string, cable] of cablesOnBox(routing, own, { end, tree, bends })) {
-      made.set(string, cable === null ? null : withRoom(cable, inM));
+    const inside: StringId[] = [];
+    for (const [string, laid] of cablesOnBox(routing, own, { end, tree, bends })) {
+      if (laid === null) continue;
+      made.set(string, withRoom(laid.cable, inM));
+      off.push({ string, ways: laid.off });
+      inside.push(string, string);
     }
+    if (inM > 0 && inside.length > 0) rooms.push({ cables: inside, metres: inM });
   };
   const central = new Set(combiners.map(({ box }) => box));
   for (const { strings: ids, end } of combiners) {
@@ -81,7 +89,8 @@ function stringCables(
   }
   return {
     strings: ends.flatMap(({ string }) => made.get(string.id) ?? []),
-    lost: ends.flatMap(({ string }) => (made.get(string.id) == null ? [string.id] : [])),
+    stretches: [...stretchesOf(off), ...rooms],
+    lost: ends.flatMap(({ string }) => (made.has(string.id) ? [] : [string.id])),
   };
 }
 
@@ -125,21 +134,37 @@ function boxEnds(
   return { boxes: ends, batteries: stored };
 }
 
-/** Every case of ours that stands and has a point in the net; the power company's own meter is theirs. */
+/**
+ * Every case of ours that stands and has a point in the net, with the cable that leaves it; the power
+ * company's own meter is theirs.
+ */
 function earthedCases(
   { boxes, batteries = [] }: StudioWiring,
   { boards, mains, company }: GridStands,
   ends: GridEnds,
 ): readonly EarthedCase[] {
-  const cased = (place: WirePlace, end: CableEnd | null | undefined): EarthedCase[] =>
-    end == null ? [] : [{ at: place.at, end, insideM: metresInside(place) }];
+  const cased = (
+    place: WirePlace,
+    end: CableEnd | null | undefined,
+    cable: CableName,
+  ): EarthedCase[] =>
+    end == null ? [] : [{ at: place.at, end, insideM: metresInside(place), cable }];
+  // One board alone sends its power on by the last way.
+  const alone = mains.length === 0;
+  const boarded = [
+    ...boards.map(({ place, cable }) => ({ place, cable: alone ? ('meter' as const) : cable })),
+    ...[...mains, ...company].map(({ place }) => ({ place, cable: 'meter' as const })),
+  ];
   return [
-    ...boxes.flatMap(({ id, place }) => cased(place, ends.boxes.get(id))),
-    ...batteries.flatMap(({ joins, place }) =>
-      cased(place, ends.batteries.get(joins === 'ac' ? joins : joins.box)),
+    ...boxes.flatMap(({ id, place }) =>
+      cased(place, ends.boxes.get(id), cableNameOf({ of: 'box', box: id })),
     ),
-    ...[...boards, ...mains, ...company].flatMap(({ place }) =>
-      place === null ? [] : cased(place, ends.put(place)),
+    ...batteries.flatMap(({ joins, place }) => {
+      const to = joins === 'ac' ? joins : joins.box;
+      return cased(place, ends.batteries.get(to), cableNameOf({ of: 'battery', joins: to }));
+    }),
+    ...boarded.flatMap(({ place, cable }) =>
+      place === null ? [] : cased(place, ends.put(place), cable),
     ),
   ];
 }
@@ -190,7 +215,10 @@ export function wiringCablesOf(ask: CablesAsk): WiringCables {
   const earth = earthOf({
     ...{ document, wiring, net, surfaces, onGround, frames, rowOf: routing.rowOf },
     cases: earthedCases(wiring, stands, ends),
-    combiners: combiners.flatMap((end) => end ?? []),
+    combiners: combinerStands.flatMap(({ box, nth }, i) => {
+      const end = combiners[i];
+      return end == null ? [] : [{ end, cable: cableNameOf({ of: 'combiner', box, nth }) }];
+    }),
     begins: cables.strings[0]?.ends[0]?.from ?? null,
     count: facts.earth.pits,
   });

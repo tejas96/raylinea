@@ -1,0 +1,72 @@
+/* What the customer sees: the house, the compass and the zoom stay; every tool and word of the step goes. */
+.hg-panels-card.hg-customer {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--sp-6);
+  inline-size: auto;
+  max-inline-size: 100%;
+  padding: var(--sp-3) var(--sp-6) var(--sp-3) var(--sp-3);
+}
+
+.hg-customer > .hg-icon-button {
+  order: -1;
+}
+
+.hg-customer-draft {
+  max-inline-size: 26ch;
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.hg-studio:has(> [data-part="customer"])
+  > :is(.hg-studio-tools[data-side="left"], .hg-steel-marks, .hg-studio-marks, .hg-studio-bar) {
+  display: none;
+}
+
+.hg-studio:has(> [data-part="customer"])
+  > .hg-studio-canvas-head
+  > :not(.hg-studio-head-end, .hg-studio-head-steps) {
+  display: none;
+}
+
+/* The compass keeps its corner, so the parts beside it leave their room. */
+.hg-studio:has(> [data-part="customer"])
+:is(.hg-studio-head-steps, .hg-studio-head-end > .hg-studio-head-part) {
+  visibility: hidden;
+}
+
+@media (width < 968px) {
+  .hg-panels-card.hg-customer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--sp-2) var(--sp-3);
+    inline-size: 100%;
+    padding: var(--sp-4);
+  }
+
+  .hg-customer > .hg-icon-button {
+    order: 0;
+    grid-row: 1;
+    grid-column: 2;
+    inline-size: var(--touch-min);
+    block-size: var(--touch-min);
+  }
+
+  .hg-customer-draft {
+    grid-column: 1 / -1;
+    max-inline-size: none;
+  }
+}
+
+/* A phone on its side: the card stands at the right, and the house keeps the rest. */
+@media (width < 968px) and (orientation: landscape) {
+  .hg-studio .hg-panels-card.hg-customer {
+    --hg-room: end;
+
+    justify-self: end;
+    inline-size: min(100%, calc(var(--sp-4) * 22));
+  }
+}

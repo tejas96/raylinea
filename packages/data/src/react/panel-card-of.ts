@@ -10,6 +10,7 @@ import {
   type PanelMarketFacts,
   type PanelNeed,
   type PanelRow,
+  type PanelsYear,
   panelLinesOf,
   panelsOf,
   type RoofFacts,
@@ -31,7 +32,6 @@ import type { CardKept } from './card-kept';
 import type { NothingFits, PanelsCover, PanelsMade, RoofWithNone } from './panel-card-view';
 import type { PanelOffered } from './panel-kind-of';
 import type { RoofToLay } from './panels-asks';
-import type { Standing } from './panels-total';
 import type { PanelCatalog } from './use-panel-catalog';
 
 /** What the card says of the layout it offers: its need, its lines, its one line of what the roof is made of. */
@@ -55,7 +55,7 @@ export const countedOf = (
   layout: PanelLayout,
   watt: number,
   kwhPerPanel: number | null,
-  standing: Standing,
+  standing: PanelsYear,
 ): CountedLayout => ({
   fits: layout.order.length,
   watt,

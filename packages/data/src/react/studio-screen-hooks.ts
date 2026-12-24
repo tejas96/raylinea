@@ -75,6 +75,7 @@ export type {
   RoofSunDrawn,
   SunMoves,
 } from './panels-sun-view';
+export type * from './result-screen-view';
 export { type RoadSight, roadCameraOnDesign, useRoadSight } from './road-frame';
 export type {
   RoadDraw,

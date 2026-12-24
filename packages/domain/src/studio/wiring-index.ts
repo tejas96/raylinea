@@ -39,6 +39,7 @@ export { wiringToCentimetre } from './wiring-places';
 export * from './wiring-protect';
 export type { BatteryWork } from './wiring-protect-battery';
 export type { CombinerWork } from './wiring-protect-combiner';
+export type { EarthWork } from './wiring-protect-earth';
 export type { CableState, GridPart } from './wiring-protect-grid';
 export * from './wiring-reads';
 export { wiringRecut } from './wiring-rejoin';

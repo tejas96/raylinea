@@ -1,16 +1,16 @@
 /* The pill that says the design's panels in one line, or asks one thing of them. */
-/* The pill at rest: which panel, how many, what size — and the Structure step's bar, which stands in
+/* The pill at rest: which panel, how many, what size — and the later steps' bars, which stand in
    its place. On a wide screen it stands on the tools' own line; a phone has no room there, so it
    stands over them. */
 @media (width >= 968px) {
-  .hg-studio-bar:has(.hg-panels-pill, .hg-row-bar, .hg-steel-bar) {
+  .hg-studio-bar:has(.hg-panels-pill, .hg-row-bar, .hg-steel-bar, .hg-result) {
     grid-row: 2 / -1;
     align-self: end;
   }
 
   /* The tools and the bar share the foot's line: the bar stands in the middle until the tools need its
      room, then it moves over for them. On a narrow window the tools wrap above themselves. */
-  .hg-studio:has(> .hg-studio-bar :is(.hg-panels-pill, .hg-row-bar, .hg-steel-bar)) {
+  .hg-studio:has(> .hg-studio-bar :is(.hg-panels-pill, .hg-row-bar, .hg-steel-bar, .hg-result)) {
     grid-template-columns: auto 1fr auto minmax(0, 1fr) auto;
 
     > .hg-studio-tools[data-side="row"] {
@@ -25,7 +25,7 @@
       grid-column: 5;
     }
 
-    > .hg-studio-bar:has(.hg-panels-pill, .hg-row-bar, .hg-steel-bar) {
+    > .hg-studio-bar:has(.hg-panels-pill, .hg-row-bar, .hg-steel-bar, .hg-result) {
       grid-column: 3;
       max-inline-size: none;
     }

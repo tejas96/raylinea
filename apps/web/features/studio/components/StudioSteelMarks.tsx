@@ -122,7 +122,7 @@ export function StudioSteelMarks({
 }) {
   const { steel, units } = studio;
   // A view of the steel (the walk, the leg plan, what the customer sees) has its own marks and taps.
-  const view = steel.here && !steelViewOpen(steel.foot) ? steel.sizes : null;
+  const view = steel.here && !steelViewOpen(steel) ? steel.sizes : null;
   const phone = desktop === false;
   const format = useFormat();
   const layer = useRef<HTMLDivElement>(null);
@@ -215,7 +215,7 @@ export function StudioSteelMarks({
         const { steel: now, steelDrawn, view: shown } = latest.current.studio;
         const { screen } = seen.current;
         const root = layer.current;
-        const busy = !now.here || steelViewOpen(now.foot) || shown !== '3d';
+        const busy = !now.here || steelViewOpen(now) || shown !== '3d';
         const nothing = steelDrawn.made === null && steelDrawn.rods.length === 0;
         if (busy || nothing || screen === null || root === null) return false;
         // An offer stands open: a thumb on the steel never throws it away, nor picks a part of it.

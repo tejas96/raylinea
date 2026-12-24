@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
 import { queryKeys } from '../cache/keys';
 import { useRepositories } from './context';
-import { failedBefore, useRead } from './read';
+import { failedBefore, pausedWithNoValue, useRead } from './read';
 import { useTenantId } from './use-tenant-id';
 
 /**
@@ -21,6 +21,11 @@ export interface SunYieldRead {
   readonly coming: boolean;
   /** No answer at all yet, good or bad: the one wait a layout takes. */
   readonly first: boolean;
+  /** There is no answer, and none comes by itself: the device is offline, or the server did not answer. */
+  readonly stuck:
+    | { readonly kind: 'offline' }
+    | { readonly kind: 'failed'; readonly retry: () => void }
+    | null;
 }
 
 export function useSunYield(designId: string, wanted: boolean): SunYieldRead {
@@ -50,5 +55,10 @@ export function useSunYield(designId: string, wanted: boolean): SunYieldRead {
   // Nothing has answered yet, nor failed: a layout waits for this alone, never for a retry.
   // The same answer while nothing in it changes: what is worked out from it is worked out once.
   const first = wanted && read.kind === 'loading' && !failedBefore(query);
-  return useMemo(() => ({ value, coming, first }), [value, coming, first]);
+  const offline = wanted && pausedWithNoValue(query);
+  const stuck = useMemo((): SunYieldRead['stuck'] => {
+    if (offline) return { kind: 'offline' };
+    return failed && !coming ? { kind: 'failed', retry: () => void refetch() } : null;
+  }, [offline, failed, coming, refetch]);
+  return useMemo(() => ({ value, coming, first, stuck }), [value, coming, first, stuck]);
 }

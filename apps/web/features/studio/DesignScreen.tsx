@@ -102,6 +102,9 @@ import './studio-road.css';
 import './studio-road-marks.css';
 import './studio-road-size.css';
 import './studio-road-sun.css';
+import './studio-result.css';
+import './studio-bom.css';
+import './studio-customer.css';
 
 /**
  * One design's own page: the studio. It opens on the site in the flat
@@ -137,7 +140,8 @@ function DesignStudio({
   const format = useFormat();
   const studio = useStudioScreen(designId, format.pack);
   // Each maker's worker loads in the step before its own, so its first answer waits only for its maths.
-  const steelNext = studio.step === 'panels' || studio.step === 'structure';
+  // The Result step counts what both made.
+  const steelNext = studio.step === 'panels' || livesIn3d(studio.step);
   const wiringNext = livesIn3d(studio.step);
   useEffect(() => {
     if (steelNext) warmSteelReader();

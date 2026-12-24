@@ -4,12 +4,13 @@ import type { RefObject } from 'react';
 import type { StudioDrive } from '../components/StudioCameraRig';
 import { lidarShown } from '../components/StudioLidar';
 import type { RoofMarksHandle } from '../components/StudioRoofs';
+import { livesIn3d } from '../constants';
 
 /**
  * A tap on the map that no mark took: the plan's, or a length's, in the top view; in 3D the roof
- * it lands on. In the Structure step a tap no steel, walkway or tap on the floor took is the step's
- * still, as the Panels and Objects steps keep theirs: a roof's sheet is the Roof step's, and one
- * opened here would hold the foot with nothing of the step to show or close it.
+ * it lands on. In a step that lives in 3D a tap that nothing of the step took is the step's still, as the
+ * Panels and Objects steps keep theirs: a roof's sheet is the Roof step's, and one opened here would hold the
+ * foot with nothing of the step to show or close it. The Result step takes none: its house is only looked at.
  */
 export function useMapTap(
   studio: StudioScreen,
@@ -20,7 +21,7 @@ export function useMapTap(
   const { moves, view } = studio;
   return (x: number, y: number) => {
     studio.lidar.moves.why(false);
-    if (studio.step === 'structure') {
+    if (livesIn3d(studio.step)) {
       blurField();
       return;
     }

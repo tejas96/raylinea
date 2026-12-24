@@ -1,6 +1,6 @@
 import type { SurgeType } from './device-sheets';
 import type { WiringAir } from './wiring';
-import type { CablePick } from './wiring-cable-size';
+import type { BreakerKind, CablePick } from './wiring-cable-size';
 import type { BoxId, CableName } from './wiring-ids';
 
 /**
@@ -66,7 +66,7 @@ export type WiringCheck =
       readonly kind: 'breaker';
       readonly at: FeedsAt;
       /** `null`: more than any breaker there is. */
-      readonly breakerA: number | null;
+      readonly breaker: { readonly amps: number; readonly kind: BreakerKind } | null;
       readonly amps: number;
       readonly times: number;
       readonly count: number;
