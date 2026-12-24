@@ -237,3 +237,15 @@
     inline-size: min(100%, calc(var(--sp-4) * 22));
   }
 }
+
+/* The iPhone's swipe-back starts at this edge, and closes the BOM or what the customer sees: the strip
+   lies over the map and under the cards, so the same finger never turns the map. */
+:root[data-phone-insets] .hg-studio:has(> :is([data-part="bom"], [data-part="customer"]))::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: var(--sp-6);
+  pointer-events: auto;
+  touch-action: none;
+}

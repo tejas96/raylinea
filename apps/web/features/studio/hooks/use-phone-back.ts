@@ -24,20 +24,20 @@ export function usePhoneBack(onBack: () => void): void {
 }
 
 /**
- * Inside the phone app's web view, the phone hears whether the studio holds unsent work, and holds
- * its swipe-back while it does: a swipe then comes here as `onLeaveAsk`, the page's own leave ask.
+ * Inside the phone app's web view, the phone holds its swipe-back while `held`: a swipe then comes
+ * here as `onSwipe`, for the page to close what stands over the studio or to ask before it leaves.
  */
-export function usePhoneUnsent(unsent: boolean, onLeaveAsk: () => void): void {
-  const ask = () => onLeaveAsk();
-  const askNow = useRef(ask);
+export function usePhoneSwipe(held: boolean, onSwipe: () => void): void {
+  const swipe = () => onSwipe();
+  const swipeNow = useRef(swipe);
   useInsertionEffect(() => {
-    askNow.current = ask;
+    swipeNow.current = swipe;
   });
   useEffect(() => {
-    if (inPhoneWebView()) unsentToPhone(unsent);
-  }, [unsent]);
+    if (inPhoneWebView()) unsentToPhone(held);
+  }, [held]);
   useEffect(() => {
     if (!inPhoneWebView()) return;
-    return leaveAskFromPhone(() => askNow.current());
+    return leaveAskFromPhone(() => swipeNow.current());
   }, []);
 }
