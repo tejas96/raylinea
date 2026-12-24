@@ -1,15 +1,15 @@
 'use client';
-import { BOM_LEFT_STEP, type StepInHand, type StudioDocument } from '@raylinea/domain';
+import {
+  BOM_LEFT_STEP,
+  COUNTED_STEPS,
+  type CountedStep,
+  type StepInHand,
+  type StudioDocument,
+} from '@raylinea/domain';
 import { bomOf } from '@raylinea/domain/studio-kernel';
 import { useDeferredValue, useMemo, useState } from 'react';
 import { designSizeOf } from './design-size-of';
-import type {
-  BomShown,
-  CountedStep,
-  CustomerLook,
-  ResultNote,
-  ResultScreen,
-} from './result-screen-view';
+import type { BomShown, CustomerLook, ResultNote, ResultScreen } from './result-screen-view';
 import { useSameFields } from './same-data';
 import { useStableMoves } from './stable-moves';
 import type { SteelCounted } from './steel-read-of';
@@ -18,31 +18,25 @@ import type { PanelSuns } from './use-panel-suns';
 import type { SunYieldRead } from './use-sun-yield';
 import type { WiringCounted } from './wiring-counted';
 
-interface Reads {
-  readonly steel: StepRead<SteelCounted>;
+interface Reads extends Readonly<Record<CountedStep, StepRead<unknown>>> {
+  readonly structure: StepRead<SteelCounted>;
   readonly wiring: StepRead<WiringCounted>;
 }
 
-/** What each step before says of itself, the most serious first: faults, then a step not done, then panels left over. */
-function notesOf({ steel, wiring }: Reads): readonly ResultNote[] {
-  const wired = wiring.kind === 'made' ? wiring.value : null;
-  const not = (step: CountedStep, read: StepRead<unknown>): readonly ResultNote[] => {
-    if (read.kind === 'failed') return [{ kind: 'failed', step, retry: read.retry }];
-    return read.kind === 'none' ? [{ kind: 'not_done', step }] : [];
-  };
-  return [
-    ...(wired !== null && wired.red > 0
-      ? [{ kind: 'faults', step: 'wiring', count: wired.red } as const]
-      : []),
-    ...not('structure', steel),
-    ...not('wiring', wiring),
-    ...(wired !== null && wired.free > 0
-      ? [{ kind: 'free', step: 'wiring', count: wired.free } as const]
-      : []),
-  ];
+/** What each step before says of itself, the most serious first: faults, a step that failed, one not done, panels left over. */
+function notesOf(reads: Reads): readonly ResultNote[] {
+  const wired = reads.wiring.kind === 'made' ? reads.wiring.value : null;
+  const failed = COUNTED_STEPS.flatMap((step): ResultNote[] => {
+    const read: StepRead<unknown> = reads[step];
+    return read.kind === 'failed' ? [{ kind: 'failed', step, retry: read.retry }] : [];
+  });
+  const notDone = COUNTED_STEPS.flatMap((step): ResultNote[] =>
+    reads[step].kind === 'none' ? [{ kind: 'not_done', step }] : [],
+  );
+  const of = (kind: 'faults' | 'free', count: number): readonly ResultNote[] =>
+    count > 0 ? [{ kind, step: 'wiring', count }] : [];
+  return [...of('faults', wired?.red ?? 0), ...failed, ...notDone, ...of('free', wired?.free ?? 0)];
 }
-
-const COUNTED_STEPS: readonly CountedStep[] = ['structure', 'wiring'];
 
 /** The BOM as its window shows it, counted behind the window that opens. */
 function useBomShown(
@@ -53,7 +47,7 @@ function useBomShown(
 ): BomShown | null {
   // The window stands first; the count comes a moment after it.
   const counts = useDeferredValue(open);
-  const { steel, wiring } = reads;
+  const { structure: steel, wiring } = reads;
   const bom = useMemo(() => {
     const waits = steel.kind === 'making' || wiring.kind === 'making';
     if (!counts || document === null || waits) return null;
@@ -92,16 +86,16 @@ export function useStudioResult(
     readonly toStep: (step: StepInHand) => boolean;
   },
 ): ResultScreen {
-  const { step, document, suns, sun, steel, wiring, customer } = input;
+  const { step, document, suns, sun, structure, wiring, customer } = input;
   const here = step === 'result';
   const [bomOpen, setBomOpen] = useState(false);
   const size = useMemo(() => designSizeOf(document, suns, sun), [document, suns, sun]);
   const has = size.panels > 0;
   const notes = useMemo(
-    () => (here && has ? notesOf({ steel, wiring }) : []),
-    [here, has, steel, wiring],
+    () => (here && has ? notesOf({ structure, wiring }) : []),
+    [here, has, structure, wiring],
   );
-  const list = useBomShown(here && has && bomOpen, document, { steel, wiring }, notes);
+  const list = useBomShown(here && has && bomOpen, document, { structure, wiring }, notes);
   const footOpen = customer.open || list !== null;
   const moves = useStableMoves<ResultScreen['moves']>({
     openBom: () => setBomOpen(true),

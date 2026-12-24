@@ -121,7 +121,7 @@ export function StudioSteelMarks({
   desktop: boolean | null;
 }) {
   const { steel, units } = studio;
-  // A view of the steel (the walk, the leg plan, what the customer sees) has its own marks and taps.
+  // A view of the steel, and what the customer sees, hides the step's own marks and taps.
   const view = steel.here && !steelViewOpen(steel) ? steel.sizes : null;
   const phone = desktop === false;
   const format = useFormat();

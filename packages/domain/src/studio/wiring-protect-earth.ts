@@ -12,15 +12,15 @@ export interface EarthWork {
   /** The metres of its wires, with the spare every cable has. */
   readonly metres: Readonly<Record<EarthPart, number>>;
   readonly allM: number;
-  /** The green cables to buy, the thinnest first, with how many of each: the strips of the rods are none. */
+  /** The green cables to buy, the thinnest first, with how many of each: the GI strips of the LAs are none. */
   readonly cables: readonly {
     readonly mm2: number;
     readonly metres: number;
     readonly count: number;
   }[];
-  /** The ways down from the lightning rods. */
+  /** The ways down from the LAs. */
   readonly down: number;
-  /** Frames, cases and rods with no way to a pit. */
+  /** Frames, cases and LAs with no way to a pit. */
   readonly lost: number;
 }
 
@@ -30,17 +30,22 @@ interface EarthedCable {
   readonly pick: CablePick;
 }
 
+/** A case's earthing cable is as thick as the AC cable that leaves it, up to the rule's most; one with no cable of ours takes the most. */
+export const caseEarthMm2 = (
+  mm2: number | undefined,
+  { boxWireMostMm2 }: Pick<WiringMarketFacts['earth'], 'boxWireMostMm2'>,
+): number => Math.min(mm2 ?? boxWireMostMm2, boxWireMostMm2);
+
 /** The green cables by their size: each case's as thick as the cable that leaves it, up to the rule's most. */
 function earthCables(
   wires: WiringEarth['wires'],
   framesMm2: number,
   picks: readonly EarthedCable[],
-  { boxWireMostMm2 }: WiringMarketFacts['earth'],
+  rule: WiringMarketFacts['earth'],
 ): EarthWork['cables'] {
   const by = new Map(picks.map(({ cable, pick }) => [cable, pick.mm2]));
-  // One at its own transformer has no cable of ours: the thickest wire of the rule.
   const ofCase = ({ cable }: EarthWire) =>
-    Math.min((cable === null ? undefined : by.get(cable)) ?? boxWireMostMm2, boxWireMostMm2);
+    caseEarthMm2(cable === null ? undefined : by.get(cable), rule);
   const thickest = wires.reduce(
     (most, wire) => (wire.part === 'boxes' ? Math.max(most, ofCase(wire)) : most),
     framesMm2,

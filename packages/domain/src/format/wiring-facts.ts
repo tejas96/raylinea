@@ -188,7 +188,7 @@ export interface ConduitRule extends Sourced {
   readonly ac: readonly ConduitSize[];
   /** The pipe of the strip that brings the lightning down, mm. */
   readonly strapMm: number;
-  /** A saddle holds a pipe, and a clip a cable, each so many metres. */
+  /** A saddle holds a pipe each so many metres. */
   readonly heldEveryM: number;
 }
 

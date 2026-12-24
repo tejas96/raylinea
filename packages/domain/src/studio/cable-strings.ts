@@ -68,8 +68,13 @@ interface Jump extends Laid {
   readonly own: boolean;
 }
 
-function jumpsOf(routing: Routing, panels: readonly PanelAt[], line: boolean): readonly Jump[] {
-  return panels.flatMap((panel, i): Jump[] => {
+/** The ways between a string's panels, `null` for one that finds none. */
+function jumpsOf(
+  routing: Routing,
+  panels: readonly PanelAt[],
+  line: boolean,
+): readonly (Jump | null)[] {
+  return panels.flatMap((panel, i): (Jump | null)[] => {
     const next = panels[i + 1];
     if (next === undefined) return [];
     const leads =
@@ -77,7 +82,7 @@ function jumpsOf(routing: Routing, panels: readonly PanelAt[], line: boolean): r
     // A string's panels join by their own leads there; a line of small inverters is one cable along them all.
     if (leads && !line) return [];
     const jump = jumpOf(routing, panel, next);
-    return jump === null ? [] : [{ ...jump, way: wayStraight(jump.way), own: leads }];
+    return [jump === null ? null : { ...jump, way: wayStraight(jump.way), own: leads }];
   });
 }
 
@@ -188,13 +193,15 @@ function stringCable(
   if (lead === null) return null;
   const { near, isFirst } = lead;
   const { id, to } = string;
-  const all = jumpsOf(routing, panels, !endsOnBox(to));
+  const between = jumpsOf(routing, panels, !endsOnBox(to));
+  const all = between.filter((jump) => jump !== null);
+  const jumpsLost = between.length - all.length;
   const jumps = all.filter(({ own }) => !own).map(({ way }) => way);
   const over = all.flatMap(({ off }) => off ?? []);
   if (!endsOnBox(to)) {
     const metres = metresOf([near.way, ...all.map(({ way }) => way)]);
-    const cable = { string: id, box: null, ends: [near.way], jumps, metres, longestM: metres };
-    return { cable, off: [near.on, ...over] };
+    const cable = { string: id, box: null, ends: [near.way], jumps, jumpsLost };
+    return { cable: { ...cable, metres, longestM: metres }, off: [near.on, ...over] };
   }
   const beside = wayBeside(routing, near, isFirst ? last : first);
   if (beside === null) return null;
@@ -202,7 +209,7 @@ function stringCable(
   const longestM = Math.max(...ends.map(wayLengthM));
   const metres = metresOf([...ends, ...jumps]);
   return {
-    cable: { string: id, box: to.box, ends, jumps, metres, longestM },
+    cable: { string: id, box: to.box, ends, jumps, jumpsLost, metres, longestM },
     // Both its cables take the way on from the end that leads.
     off: [near.on, near.on, ...(beside.off === null ? [] : [beside.off]), ...over],
   };

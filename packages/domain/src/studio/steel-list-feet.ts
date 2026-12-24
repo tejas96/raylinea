@@ -14,7 +14,7 @@ import {
 
 /**
  * The feet of the parts list: base plates, the J-bolts cast in a block and the anchors
- * in a slab, and the civil quantities the Result step's civil group prices — concrete, bonding agent,
+ * in a slab, and the civil quantities — concrete, bonding agent,
  * grout under a bolted plate, shuttering, a tied block's bars.
  */
 
@@ -25,16 +25,23 @@ const BAR_COVER_M = 0.05;
 /** Feet cast on a block or a cap on a column stub, their J-bolts in its concrete. */
 export const CAST_FEET: readonly string[] = ['block', 'tied', 'raised', 'cap'];
 
+/** One bar that ties a block to the slab, both in mm. */
+export interface SteelTieBar {
+  readonly dMm: number;
+  readonly longMm: number;
+}
+
 export interface SteelCivil {
   readonly blocks: number;
   readonly concreteM3: number;
   readonly bondingM2: number;
   readonly groutL: number;
   readonly shutteringM2: number;
-  readonly tieBars: { readonly n: number; readonly m: number; readonly dMm: number } | null;
+  /** The bars glued into the slab under the tied blocks, by the length each one is cut to. */
+  readonly tieBars: readonly (SteelTieBar & { readonly n: number })[];
 }
 
-type Civil = { -readonly [K in keyof SteelCivil]: SteelCivil[K] };
+type Civil = { -readonly [K in Exclude<keyof SteelCivil, 'tieBars'>]: SteelCivil[K] };
 
 /** A tally of things by a key, each with how many. */
 export interface Tally<Thing> {
@@ -64,7 +71,7 @@ export const boltKey = (bolt: SteelBolt, joint: string) =>
  * counted among the blocks that stand on the floor. A garden's raised block stands on the garden's
  * waterproofing, never bonded to it.
  */
-function blockCivil(civil: Civil, foot: SteelFoot, long: number) {
+function blockCivil(civil: Civil, ties: Tally<SteelTieBar>, foot: SteelFoot, long: number) {
   const [wide, high] = [foot.sizeMm[1] / MM_PER_M, foot.sizeMm[2] / MM_PER_M];
   if (foot.kind !== 'cap') civil.blocks += 1;
   civil.concreteM3 += long * wide * high;
@@ -72,25 +79,22 @@ function blockCivil(civil: Civil, foot: SteelFoot, long: number) {
   civil.shutteringM2 += 2 * (long + wide) * high;
   if (foot.kind !== 'tied' || foot.bars === undefined) return;
   const n = foot.bars.n * Math.max(1, Math.round(long / (foot.sizeMm[0] / MM_PER_M)));
-  const ties = civil.tieBars ?? { n: 0, m: 0, dMm: foot.bars.dMm };
-  civil.tieBars = {
-    n: ties.n + n,
-    m: ties.m + n * (foot.bars.deepMm / MM_PER_M + high - BAR_COVER_M),
-    dMm: foot.bars.dMm,
-  };
+  const { dMm, deepMm } = foot.bars;
+  const longMm = Math.round(deepMm + (high - BAR_COVER_M) * MM_PER_M);
+  ties.add(`${dMm}|${longMm}`, { dMm, longMm }, n);
 }
 
 const [PLATE, BLOCK, CAP, ANCHOR] = (['plate', 'block', 'cap', 'anchor'] as const).map(spotCodeOf);
 
 /** Plates and blocks: each plate by its sides, the grout under a bolted one, a block's civil work. */
-function platesOf(made: SteelMade, civil: Civil) {
+function platesOf(made: SteelMade, civil: Civil, ties: Tally<SteelTieBar>) {
   const byFoot = new Map<FootKey, number>();
   for (let i = 0; i < made.spots.count; i++) {
     const kind = made.spots.kind[i] as number;
     const key = spotFootKey(made.spots, i);
     const foot = footAt(made, key);
     if (key === null || foot === undefined) continue;
-    if (kind === BLOCK || kind === CAP) blockCivil(civil, foot, made.spots.long[i] as number);
+    if (kind === BLOCK || kind === CAP) blockCivil(civil, ties, foot, made.spots.long[i] as number);
     if (kind === PLATE) byFoot.set(key, (byFoot.get(key) ?? 0) + 1);
   }
   // Two feet of one plate are one line: the plate is what is bought, and what holds it down.
@@ -151,7 +155,8 @@ export function feetOf(made: SteelMade) {
     bondingM2: 0,
     groutL: 0,
     shutteringM2: 0,
-    tieBars: null,
   };
-  return { plates: platesOf(made, civil), anchors: anchorsOf(made), civil };
+  const ties = tally<SteelTieBar>();
+  const plates = platesOf(made, civil, ties);
+  return { plates, anchors: anchorsOf(made), civil: { ...civil, tieBars: ties.list() } };
 }

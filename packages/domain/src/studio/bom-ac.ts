@@ -1,11 +1,21 @@
 import type { BomBreaker, BomSpec } from './bom';
-import { smallPart, surgeOf, type WiredAsk } from './bom-dc';
-import { type Counted, CUT_SPARE, mm2Named, type Piped, partNamed, pipesOf } from './bom-lines';
+import { ENDS_A_CABLE, type WiredAsk } from './bom-dc';
+import {
+  type Counted,
+  CUT_SPARE,
+  mm2Named,
+  type Piped,
+  partNamed,
+  pipesOf,
+  smallPart,
+  smallSized,
+} from './bom-lines';
 import type { CompanyCase } from './cables';
 import { breakerKindOf } from './wiring-cable-size';
-import { phasesOn } from './wiring-checks-feeds';
+import { phasesOn, polesOf } from './wiring-checks-feeds';
 import type { SourceId } from './wiring-ids';
 import { linesOf } from './wiring-lines';
+import { surgeAskedOf } from './wiring-protect';
 import { type GridPart, SPARE_TIMES } from './wiring-protect-grid';
 import { acSourcesOf } from './wiring-sources';
 
@@ -14,7 +24,6 @@ import { acSourcesOf } from './wiring-sources';
  * power company asks for.
  */
 
-const ENDS_A_CABLE = 2;
 /** The wires of a cable: three phases with their neutral, or one with it. */
 const CORES = { 1: 2, 3: 4 } as const;
 
@@ -38,12 +47,13 @@ const cablesBought = (parts: readonly Phased[]): readonly Counted[] =>
     const [cores, ends] = [CORES[phases], ENDS_A_CABLE * sideBySide];
     return [
       {
-        ...{ group: 'ac', key: 'ac_cable', name: partNamed('ac_cable', mm2Named(mm2), cores) },
+        ...{ group: 'ac', key: 'ac_cable' },
+        name: { of: 'part', part: 'ac_cable', size: mm2Named(mm2), cores },
         spec: { kind: 'cable', metal, xlpe: hotKind },
         ...{ amount: (metres / SPARE_TIMES) * sideBySide, spare: CUT_SPARE, unit: 'm', rank: mm2 },
       },
       smallPart('ac', 'ac_gland', ends),
-      smallPart('ac', 'ac_lug', ends * cores, mm2),
+      smallSized('ac', 'ac_lug', mm2, ends * cores),
     ];
   });
 
@@ -59,7 +69,8 @@ function pipedAc({ wiring, cables, worked }: WiredAsk): readonly Piped[] {
   return worked.grid.map(({ from, pick, metres }) => {
     const [only] = from;
     const line = from.length === 1 && only !== undefined ? offM.get(only) : undefined;
-    return { mm2: pick.mm2, cables: pick.sideBySide, metres: line ?? metres / SPARE_TIMES };
+    const mm2 = Array<number>(pick.sideBySide).fill(pick.mm2);
+    return { mm2, metres: line ?? metres / SPARE_TIMES };
   });
 }
 
@@ -71,7 +82,7 @@ function breakersOf(parts: readonly Phased[], { facts }: WiredAsk): readonly Bom
   for (const { part, phases } of parts) {
     const { breakerA: amps } = part;
     if (amps === null) continue;
-    const poles = phases === 3 ? 4 : 2;
+    const poles = polesOf(phases);
     const key = `${amps}|${poles}`;
     const count = (sizes.get(key)?.count ?? 0) + 1;
     sizes.set(key, { count, kind: breakerKindOf(facts.breaker, amps), amps, poles });
@@ -82,7 +93,7 @@ function breakersOf(parts: readonly Phased[], { facts }: WiredAsk): readonly Bom
 /** The ACDBs that stand, and the main ones they end at. */
 function boardsBought(ask: WiredAsk, parts: readonly Phased[]): readonly Counted[] {
   const { boards, mains } = ask.cables.stands;
-  const surge = surgeOf(ask.worked);
+  const surge = surgeAskedOf(ask.worked);
   const leakMa = ask.facts.leakSwitch?.mA ?? null;
   const leaves = (cable: string) =>
     breakersOf(
@@ -132,10 +143,7 @@ function casesBought(
   const switchOf = (phased: Phased | undefined): Counted['spec'] =>
     phased === undefined
       ? null
-      : {
-          ...{ kind: 'switch', amps: phased.part.breakerA },
-          poles: phased.phases === 3 ? 4 : 2,
-        };
+      : { kind: 'switch', amps: phased.part.breakerA, poles: polesOf(phased.phases) };
   const beside = worked.boxes.flatMap(({ box, acSwitch }): Counted[] => {
     const own = parts.find(({ part }) => part.goes === 'to_board' && part.from.includes(box));
     return acSwitch

@@ -49,7 +49,7 @@ export function usePanelSuns(
       return;
     }
     wish += 1;
-    setSuns((was) => ({ ...was, coming: true }));
+    setSuns((was) => ({ ...was, coming: true, failed: false }));
     void reader.suns({ ...ground, wish, rows, kinds }).then((found) => {
       // A newer ask has its own answer on the way.
       if (asked.current !== ask) return;

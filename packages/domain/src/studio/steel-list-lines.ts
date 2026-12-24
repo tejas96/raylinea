@@ -115,7 +115,7 @@ function linesOf() {
 }
 
 /**
- * A small part's size: a cleat's angle and length, a joint plate's or an inner sleeve's section and
+ * A small part's size: a cleat's angle and length, a splice plate's or an inner sleeve's section and
  * length, a leg's cleat plate's sides, a block's sides and concrete.
  */
 function spotSize(
@@ -208,7 +208,7 @@ function listedLines({ list }: SteelAnswered, said: PartsSaid, lines: Lines) {
   for (const one of list.bolts) lines.add('bolt', steelBoltName(one.bolt), one.n);
   for (const one of list.washers) lines.add('plate_washer', washerSize(one), one.n);
   for (const one of list.sleeves) lines.add('crush_sleeve', sleeveSize(one), one.n);
-  if (said.nearSea) lines.add('nylon_washer', null, list.fixings.zincClamps);
+  if (said.nearSea === true) lines.add('nylon_washer', null, list.fixings.zincClamps);
 }
 
 /** The whole bars to buy by their section, and each piece longer than a bar at its own length. */
@@ -234,20 +234,19 @@ function measuredLines({ list }: SteelAnswered, concrete: string, lines: Lines) 
   lines.add('bonding', null, civil.bondingM2, 'm²');
   lines.add('grout', null, civil.groutL, 'L');
   lines.add('shuttering', null, civil.shutteringM2, 'm²');
-  const ties = civil.tieBars;
   // A bar's cut is said in mm, as every cut of the steel is, in either unit.
-  if (ties !== null)
-    lines.add('tie_bars', `Ø${ties.dMm}, ${Math.round(ties.m * MM_PER_M)} mm`, ties.n);
+  for (const { dMm, longMm, n } of civil.tieBars) lines.add('tie_bars', `Ø${dMm}, ${longMm} mm`, n);
 }
 
 /**
  * What Parts writes from the pack as it stands — the blocks' concrete and the base plate's weld — and
- * whether the sea is nearer than the pack's distance for a nylon washer (`seaWasherKm`).
+ * whether the sea is nearer than the pack's distance for a nylon washer (`seaWasherKm`), `null` while that
+ * is not known.
  */
 export interface PartsSaid {
   readonly concrete: string;
   readonly weld: string;
-  readonly nearSea: boolean;
+  readonly nearSea: boolean | null;
 }
 
 /** Every part the maker made, by its line. */

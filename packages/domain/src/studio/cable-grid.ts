@@ -7,6 +7,7 @@ import {
   type CableWay,
   type GridCable,
   type GridStands,
+  type LostCable,
   wayLengthM,
 } from './cables';
 import type { StudioWiring, WirePlace } from './wiring';
@@ -62,19 +63,19 @@ function ownCables(
 ): readonly {
   readonly cable: CableName;
   readonly id: SourceId;
-  readonly end: CableEnd;
+  /** `null`: its place is gone. */
+  readonly end: CableEnd | null;
   readonly insideM: number;
 }[] {
   const own = wiring.boxes.flatMap(({ id, place }) => {
-    const end = boxes.get(id);
-    if (end === undefined || !from.includes(id)) return [];
+    if (!from.includes(id)) return [];
+    const end = boxes.get(id) ?? null;
     return [{ cable: cableNameOf({ of: 'box', box: id }), id, end, insideM: metresInside(place) }];
   });
-  const battery = batteries.get('ac');
-  if (battery === undefined || !from.includes('ac')) return own;
+  if (!from.includes('ac')) return own;
   const insideM = metresInside(batteryAt(wiring, 'ac')?.place);
   const cable = cableNameOf({ of: 'battery', joins: 'ac' });
-  return [...own, { cable, id: 'ac', end: battery, insideM }];
+  return [...own, { cable, id: 'ac', end: batteries.get('ac') ?? null, insideM }];
 }
 
 /**
@@ -87,20 +88,23 @@ export function gridCables(
   stands: GridStands,
   ends: GridEnds,
   bends: ReadonlyMap<string, readonly number[]>,
-): { readonly grid: readonly GridCable[]; readonly gridLost: boolean } {
+): { readonly grid: readonly GridCable[]; readonly gridLost: readonly LostCable[] } {
   const put = (place: WirePlace | null | undefined) => (place == null ? null : ends.put(place));
   const mains = stands.mains.map(({ place }) => put(place));
   const made: GridCable[] = [];
-  let gridLost = false;
+  const gridLost: LostCable[] = [];
   const run = (
     cable: Pick<GridCable, 'cable' | 'goes' | 'from'>,
     /** From the first to the last, through what stands between. */
     stops: readonly (CableEnd | null | undefined)[],
     insideM = 0,
   ) => {
-    if (!stops.every((end) => end != null)) return;
+    if (!stops.every((end) => end != null)) {
+      gridLost.push({ cable: cable.cable, why: 'no_end' });
+      return;
+    }
     const way = wayThrough(net, stops, bends.get(cable.cable) ?? []);
-    if (way === null) gridLost = true;
+    if (way === null) gridLost.push({ cable: cable.cable, why: 'no_way' });
     else made.push({ ...cable, way, metres: wayLengthM(way) + insideM });
   };
   for (const board of stands.boards) {
@@ -111,7 +115,8 @@ export function gridCables(
     const { cable, from, main } = board;
     if (mains.length > 0) run({ cable, goes: 'to_main', from }, [at, mains[main]]);
   }
-  if (mains.length <= 1) {
+  // With no line to the house there is no way to a meter.
+  if (mains.length <= 1 && stands.boards.length > 0 && wiring.grid !== 'none') {
     const through = stands.company
       .filter(({ kind }) => kind !== 'controller')
       .flatMap(({ place }) => put(place) ?? []);

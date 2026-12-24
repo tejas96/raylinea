@@ -118,7 +118,7 @@ export function useWiringFacts(input: {
   /** The sun of the rows as they stand, asked once for the whole studio. */
   readonly suns: PanelSuns;
   readonly state: WiringStepState;
-  /** Another step shows the inverters that stand, and nothing more of the wiring. */
+  /** Another step shows the inverters and batteries that stand; the Result step the other cases too (`shown`). */
   readonly plain: boolean;
 }): WiringFacts {
   const { designId, formats, opened, document, scene, pin, here, offering, suns, state } = input;

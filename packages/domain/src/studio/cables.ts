@@ -40,6 +40,8 @@ export interface StringCable {
   readonly ends: readonly CableWay[];
   /** Between two of its panels that stand on different rows. */
   readonly jumps: readonly CableWay[];
+  /** Those of them that find no way: in none of its metres. */
+  readonly jumpsLost: number;
   /** The metres of its plus and minus cable together, with no spare. */
   readonly metres: number;
   /** The metres of one way, the longer one: what the surge rule asks. */
@@ -56,14 +58,14 @@ export interface CableStretch {
 }
 
 /**
- * What stands between the breaker box and where solar joins, in the order the power goes: what the power
+ * What stands between the ACDB and where solar joins, in the order the power goes: what the power
  * company asks for, and the switch that cuts the house off the street in a power cut (`backup`). The
- * controller that holds solar power back stands beside them and carries none of it.
+ * zero-export device that holds solar power back stands beside them and carries none of it.
  */
 export const COMPANY_CASES = ['solar_meter', 'lock_switch', 'backup', 'controller'] as const;
 export type CompanyCase = (typeof COMPANY_CASES)[number];
 
-/** Where each AC board, each main board, the power company's own cases and the meter stand. */
+/** Where each ACDB, each main one, the power company's own cases and the meter stand. */
 export interface GridStands {
   /** The AC boards; `null` where one has no place yet. */
   readonly boards: readonly (AcBoard & { readonly place: WirePlace | null })[];
@@ -85,6 +87,12 @@ export interface GridCable {
   readonly goes: 'to_board' | 'to_main' | 'to_meter';
   readonly way: CableWay;
   readonly metres: number;
+}
+
+/** A cable of the grid's side that is not made: nothing leads from one end to the other, or an end has no place. */
+export interface LostCable {
+  readonly cable: CableName;
+  readonly why: 'no_way' | 'no_end';
 }
 
 /** The cable of a battery to its hybrid; one on the AC side goes to its AC board (`grid`). */
@@ -111,7 +119,7 @@ export interface CombinerCable {
   readonly metres: number;
 }
 
-/** What the earth wires are for: the frames, our own cases, the lightning rods, and from pit to pit. */
+/** What the earth wires are for: the frames, our own cases, the LAs, and from pit to pit. */
 export type EarthPart = 'frames' | 'boxes' | 'lightning' | 'joint';
 
 /** One earth wire, from what it earths to the frame or the pit it ends at. */
@@ -127,7 +135,7 @@ export interface WiringEarth {
   /** The pits that stand: none for what the design does not have. */
   readonly pits: readonly EarthPitStands[];
   readonly wires: readonly EarthWire[];
-  /** Frames, cases and rods with no way to a pit. */
+  /** Frames, cases and LAs with no way to a pit. */
   readonly lost: number;
 }
 
@@ -141,7 +149,7 @@ export interface WiringCables {
   readonly batteries: readonly BatteryCable[];
   /** Strings with no way to their inverter: its place is gone, or nothing leads there. */
   readonly lost: readonly StringId[];
-  /** A cable of the grid's side whose two ends stand finds no way. */
-  readonly gridLost: boolean;
+  /** The cables of the grid's side that are not made. */
+  readonly gridLost: readonly LostCable[];
   readonly earth: WiringEarth;
 }

@@ -95,7 +95,7 @@ export function useLaterSteps(
   });
   const result = useStudioResult({
     ...{ step: steps.step, document: input.document, suns: panels.suns, sun: panels.sun },
-    ...{ steel: steel.read, wiring: wiring.read, customer: look },
+    ...{ structure: steel.read, wiring: wiring.read, customer: look },
     toStep: (next) => toStep(next),
   });
   const measure = useStudioMeasure({

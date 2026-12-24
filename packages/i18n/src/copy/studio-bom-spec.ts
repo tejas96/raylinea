@@ -1,5 +1,5 @@
 import type { TranslatedText } from '@raylinea/contracts';
-import type { BomBreaker, BomSpec, CableMetal, SteelCoat } from '@raylinea/domain';
+import type { BomBreaker, BomSpec, CableMetal, SteelCoat, SurgeAsked } from '@raylinea/domain';
 import type { MessageRef, Translator } from '../runtime';
 import { assembled } from './assembled';
 import type { StudioSteelWords } from './studio-steel';
@@ -27,6 +27,7 @@ const SPEC = {
   out: /*i18n*/ { id: 'main {breaker}' },
   poles: /*i18n*/ { id: '{poles}-pole' },
   weight: /*i18n*/ { id: '{kg} each. Not checked against wind lift' },
+  bag: /*i18n*/ { id: '{kg} bag, under each block' },
   copper: /*i18n*/ { id: 'Copper' },
   aluminium: /*i18n*/ { id: 'Aluminium' },
   maker: /*i18n*/ { id: 'By {brand}' },
@@ -34,6 +35,11 @@ const SPEC = {
 const METAL: Readonly<Record<CableMetal, MessageRef>> = {
   copper: SPEC.copper,
   aluminium: SPEC.aluminium,
+};
+/** As the trade writes them on the box. */
+const SPD: Readonly<Record<SurgeAsked, string>> = {
+  type_1_2: 'SPD Type 1+2',
+  type_2: 'SPD Type 2',
 };
 const COAT: Readonly<Record<SteelCoat, string>> = { hot_dip: 'HDG', zam: 'ZAM' };
 
@@ -60,6 +66,10 @@ type Facts = readonly (string | null)[];
 const known = <V>(value: V | null, said: (value: V) => string): string | null =>
   value === null ? null : said(value);
 
+/** A name after the first one of a list: its first letter small, but for one that is all capitals. */
+const inList = (name: string): string =>
+  /^\p{Lu}\p{Ll}/u.test(name) ? name.charAt(0).toLowerCase() + name.slice(1) : name;
+
 const FACTS: {
   readonly [Kind in BomSpec['kind']]: (
     t: T,
@@ -75,6 +85,7 @@ const FACTS: {
       const power = say.of(each, 'W');
       return bifacial ? t(SPEC.bifacial, { watt: power }) : power;
     }),
+    // A length on a datasheet is written to the millimetre.
     lengthMm === null || widthMm === null
       ? null
       : `${say.number(lengthMm / 1000)} × ${say.of(widthMm / 1000, 'm', 3)}`,
@@ -101,15 +112,15 @@ const FACTS: {
     known(kw, (each) => say.of(each, 'kW', 1)),
   ],
   bar: (t, { uses, grade, coat, barM, kg }, say, steel) => [
-    ...uses.map((part) => steel.parts.part(part)),
+    ...uses.map((part, at) => (at === 0 ? steel.parts.part(part) : inList(steel.parts.part(part)))),
     grade,
     known(coat, (each) => COAT[each]),
-    t(SPEC.bars, { bar: say.of(barM, 'm', 1), kg: say.of(kg, 'kg') }),
+    t(SPEC.bars, { bar: say.of(barM, 'm', 1), kg: say.of(kg, 'kg', 0) }),
   ],
   cable: (t, { metal, xlpe }) => [t(METAL[metal]), xlpe ? 'XLPE' : null],
   dcdb: (t, { isolators, surge, fuseA }, say) => [
-    t(SPEC.isolators, { count: isolators }),
-    `SPD Type ${surge}`,
+    known(isolators, (count) => t(SPEC.isolators, { count })),
+    SPD[surge],
     known(fuseA, (each) => t(SPEC.fuse, { amps: say.of(each, 'A') })),
   ],
   combiner: (t, { strings, switchA }, say) => [
@@ -120,12 +131,13 @@ const FACTS: {
     ...breakers.map((each) => breakerSaid(each, say)),
     known(out, (each) => t(SPEC.out, { breaker: breakerSaid(each, say) })),
     known(leakMa, (each) => `RCCB ${say.of(each, 'mA')}`),
-    `SPD Type ${surge}`,
+    SPD[surge],
   ],
   switch: (t, { amps, poles }, say) => [
     known(amps, (each) => say.of(each, 'A')),
     t(SPEC.poles, { poles }),
   ],
+  bag: (t, { kg }, say) => [t(SPEC.bag, { kg: say.of(kg, 'kg') })],
   weight: (t, { kgEach }, say) => [t(SPEC.weight, { kg: say.of(kgEach, 'kg') })],
 };
 

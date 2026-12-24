@@ -19,9 +19,8 @@ import { speed } from './weather-units';
 /**
  * More → *For the engineer*: the list to check, in groups — the checker's marks
  * first, orange on the steel while it is open — each line a fact and
- * where it comes from, and a tap on it flies to its place. It says nothing is safe or enough; who signs,
- * and printing or sending the papers, are the Result step's (every print and export lives there), so
- * this view only shows the list, with the disclaimer at its foot.
+ * where it comes from, and a tap on it flies to its place. It says nothing is safe or enough, and
+ * nothing is signed, printed or sent here: this view only shows the list, with the disclaimer at its foot.
  */
 
 /** A limit's figure in the reader's format; `null` where the frame's source names none. */

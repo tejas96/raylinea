@@ -130,11 +130,11 @@ const pair = (title: TranslatedText, line: TranslatedText): CheckSaid => ({ titl
 
 type OfKind<Kind extends WiringCheck['kind']> = WiringCheck & { readonly kind: Kind };
 
-/** Where the surge parts of the grid's side stand; a house with no meter has them at its board. */
+/** Where the SPDs of the grid's side stand; a house with no meter has them at its board. */
 const surgeAcOf = ({ bothEnds, atMeter }: OfKind<'surge_ac'>) =>
   atMeter ? (bothEnds ? AC.surgeBoth : AC.surge) : AC.surgeAlone;
 
-/** A surge part: why both ends of its way carry one, or that a lightning rod asks for the stronger type. */
+/** An SPD: why both ends of its way carry one, or that an LA asks for the stronger type. */
 function surgeWhy(
   t: T,
   { bothEnds, pastM, type }: OfKind<'surge_dc' | 'surge_ac'>,
@@ -174,12 +174,12 @@ const FEEDS: Readonly<
 };
 
 function breakerSaid(t: T, check: OfKind<'breaker'>, say: WiringFigures): CheckSaid {
-  const { at, breaker, amps, times, count, phases } = check;
+  const { at, breaker, amps, times, count, poles } = check;
   if (breaker === null) return pair(t(AC.tooBig), t(AC.tooBigWhy, { amps: say.amps(amps) }));
   return pair(
     t(FEEDS[at].breaker, {
       ...{ breaker: `${BREAKER_NAME[breaker.kind]} ${say.amps(breaker.amps)}`, count },
-      ...{ poles: phases === 3 ? 4 : 2, box: say.names.acBox },
+      ...{ poles, box: say.names.acBox },
     }),
     t(AC.breakerWhy, { times: say.number(times), flows: say.amps(amps) }),
   );

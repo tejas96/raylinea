@@ -55,7 +55,7 @@ function wonOf(works: WiringWorks | null, won: StringId | null) {
   return count === 0 ? null : { kind: 'parts' as const, count, string: chipOf(mine) };
 }
 
-/** What the step list marks: strings the studio changed, and what holds the way on; a warning waits in the step. */
+/** The red faults: what holds the way on. A warning waits in the step. */
 export const redOf = (works: WiringWorks): number =>
   faultsShown(works).filter(({ tone }) => tone === 'red').length;
 

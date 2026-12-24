@@ -32,8 +32,8 @@ import type { WeatherSaid } from './weather-view';
 /**
  * The engineer's list in the Structure step: the design's frames, their sources and
  * limits, the start values nobody changed, every note the maker raised, the facts of the place from the
- * weather route, and the weight on the feet with no wind counted. It only shows: who signs, and the
- * papers, are the Result step's.
+ * weather route, and the weight on the feet with no wind counted. It only shows: nothing is
+ * signed, printed or sent here.
  */
 
 const COMING = { kind: 'coming', value: null, said: null } as const;

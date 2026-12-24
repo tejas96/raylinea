@@ -5,7 +5,8 @@ import {
   type BomGroupName,
   type BomLine,
   type BomName,
-  type BomPartName,
+  type BomPlainPart,
+  type BomSizedPart,
   type BomSpec,
   type BomUnit,
 } from './bom';
@@ -45,12 +46,13 @@ export interface Counted {
   readonly rank?: number;
 }
 
-/** A part of our own list, by its size. */
-export const partNamed = (
-  part: BomPartName,
-  size: string | null = null,
-  cores: number | null = null,
-): BomName => ({ of: 'part', part, size, cores });
+/** A part of our own list, by itself or by its size. */
+export const partNamed = (part: BomPlainPart): BomName => ({ of: 'part', part });
+export const sizedPart = (part: BomSizedPart, size: string): BomName => ({
+  of: 'part',
+  part,
+  size,
+});
 
 /** A size of cable as the trade writes it. */
 export const mm2Named = (mm2: number): string => `${mm2} mm²`;
@@ -100,14 +102,31 @@ export function bomGroupsOf(all: readonly Counted[]): readonly BomGroup[] {
   });
 }
 
-/** Cables in pipes: so many of one thickness lie along so many metres. */
+/** Things that are counted by the piece and may fall. */
+export const smallPart = (group: BomGroupName, part: BomPlainPart, amount: number): Counted => ({
+  ...{ group, key: part, name: partNamed(part), amount, spare: SMALL_SPARE },
+});
+/** The same, for a cable of one size. */
+export const smallSized = (
+  group: BomGroupName,
+  part: BomSizedPart,
+  mm2: number,
+  amount: number,
+): Counted => ({
+  ...{ group, key: part, name: sizedPart(part, mm2Named(mm2)), amount },
+  ...{ spare: SMALL_SPARE, rank: mm2 },
+});
+
+/** Cables along so many metres, each by its thickness: they lie together in what holds them. */
 export interface Piped {
-  readonly mm2: number;
-  readonly cables: number;
+  readonly mm2: readonly number[];
   readonly metres: number;
 }
 
-/** The pipes some cables lie in, with a saddle each half metre; those too thick for one lie in one tray. */
+/**
+ * The pipes some cables lie in, with their saddles. Cables of two thicknesses that take one pipe share it;
+ * those too thick for any lie in one tray.
+ */
 export function pipesOf(
   group: 'dc' | 'ac',
   piped: readonly Piped[],
@@ -115,12 +134,18 @@ export function pipesOf(
 ): readonly Counted[] {
   const metres = new Map<number, number>();
   let trayM = 0;
-  for (const { mm2, cables, metres: longM } of piped) {
-    const pipe = rule[group].find((size: ConduitSize) => size.toMm2 >= mm2);
-    if (pipe === undefined) trayM += longM;
-    else {
-      const pipes = Math.ceil(cables / pipe.holds);
-      metres.set(pipe.mm, (metres.get(pipe.mm) ?? 0) + pipes * longM);
+  for (const { mm2, metres: longM } of piped) {
+    const inPipe = new Map<ConduitSize | undefined, number>();
+    for (const each of mm2) {
+      const pipe = rule[group].find(({ toMm2 }) => toMm2 >= each);
+      inPipe.set(pipe, (inPipe.get(pipe) ?? 0) + 1);
+    }
+    for (const [pipe, cables] of inPipe) {
+      if (pipe === undefined) trayM += longM;
+      else {
+        const pipes = Math.ceil(cables / pipe.holds);
+        metres.set(pipe.mm, (metres.get(pipe.mm) ?? 0) + pipes * longM);
+      }
     }
   }
   const pipes = [...metres].flatMap(([mm, longM]) =>
@@ -145,14 +170,14 @@ export const pipeOf = (
     {
       group,
       key: part,
-      name: partNamed(part, size),
+      name: sizedPart(part, size),
       amount: metres,
       spare: CUT_SPARE,
       unit: 'm',
       rank,
     },
     {
-      ...{ group, key: `${part}_saddle`, name: partNamed('saddle', size), rank },
+      ...{ group, key: `${part}_saddle`, name: sizedPart('saddle', size), rank },
       ...{ amount: metres === 0 ? 0 : Math.ceil(metres / heldEveryM), spare: SMALL_SPARE },
     },
   ];

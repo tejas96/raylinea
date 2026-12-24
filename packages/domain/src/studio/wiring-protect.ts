@@ -1,5 +1,6 @@
 import type { WiringMarketFacts } from '../format/wiring-facts';
 import type { StringCable, WiringCables } from './cables';
+import type { SurgeType } from './device-sheets';
 import type { StudioDocument } from './document';
 import type { PanelFacts } from './panels';
 import { rodsOf } from './panels-safety';
@@ -19,14 +20,14 @@ import type { BoxId, StringId } from './wiring-ids';
 import { stringFuseOf, type WiringRules, worksAt } from './wiring-lengths';
 import { type BatteryWork, batteriesWorked } from './wiring-protect-battery';
 import { type CombinerWork, combinersWorked } from './wiring-protect-combiner';
-import { type EarthWork, earthWorked } from './wiring-protect-earth';
+import { caseEarthMm2, type EarthWork, earthWorked } from './wiring-protect-earth';
 import { type CableState, type GridPart, gridPartsOf, SPARE_TIMES } from './wiring-protect-grid';
 import type { BoxLoad, WiringRead } from './wiring-reads';
 import type { StringRead } from './wiring-string-reads';
 
 /**
  * What keeps a wiring safe: the size of each cable and what it loses, the fuses, the
- * breakers, the surge parts, the switches and the earth, each by the market's own rule.
+ * breakers, the SPDs, the switches and the earth, each by the market's own rule.
  */
 
 /** A string's cable and its fuse. */
@@ -37,8 +38,9 @@ export interface StringWork {
   readonly metres: number;
   /** The longer one of its two ways. */
   readonly wayM: number;
-  /** `null`: it needs none. */
+  /** `null`: it needs none, or none of the market's sizes fits (`needsFuse`). */
   readonly fuseA: number | null;
+  readonly needsFuse: boolean;
   readonly pick: CablePick;
   readonly lossPercent: number;
   readonly state: CableState;
@@ -71,13 +73,18 @@ export interface WiringWorked {
   readonly grid: readonly GridPart[];
   readonly batteries: readonly BatteryWork[];
   readonly combiners: readonly CombinerWork[];
-  /** A lightning rod stands on a roof: thicker earth wire, and stronger surge parts. */
+  /** An LA stands on a roof: thicker earthing cable, and stronger SPDs. */
   readonly rod: boolean;
   readonly earthMm2: number;
   readonly earth: EarthWork;
 }
 
 const HAIR = 1e-9;
+
+/** The type of SPD that a design asks for: an LA on a roof brings the strike itself down beside the cables. */
+export type SurgeAsked = Extract<SurgeType, 'type_1_2' | 'type_2'>;
+export const surgeAskedOf = ({ rod }: Pick<WiringWorked, 'rod'>): SurgeAsked =>
+  rod ? 'type_1_2' : 'type_2';
 
 /**
  * From how many strings on an input each needs a fuse: the others can then push more into one than its
@@ -98,17 +105,15 @@ function stringWork(
   cable: StringCable,
   { air }: StudioWiring,
   rules: WiringRules,
-): { readonly work: CableWork; readonly fuseA: number | null } | null {
+): Pick<StringWork, 'work' | 'fuseA' | 'needsFuse'> | null {
   if (panel === undefined || span === null || panel.iscA === null) return null;
   const at = worksAt(panel, span, panels.length);
   if (at === null) return null;
   const { facts } = rules;
-  const fuseA =
-    twins.length >= (fuseFrom(panel, rules) ?? Number.POSITIVE_INFINITY)
-      ? stringFuseOf(panel, rules)
-      : null;
+  const needsFuse = twins.length >= (fuseFrom(panel, rules) ?? Number.POSITIVE_INFINITY);
+  const fuseA = needsFuse ? stringFuseOf(panel, rules) : null;
   return {
-    fuseA,
+    ...{ fuseA, needsFuse },
     work: {
       carryA: Math.max(Math.max(panel.iscA, at.amps) * facts.breaker.times, fuseA ?? 0),
       heatC: air.hotC + facts.strings.riseFrameC,
@@ -173,14 +178,14 @@ function stringsWorked(
     const panel = rows.get(each.panels[0]?.row ?? '');
     const need = cable === undefined ? null : stringWork(each, panel, cable, wiring, rules);
     if (cable === undefined || need === null) return [];
-    const { work, fuseA } = need;
+    const { work, fuseA, needsFuse } = need;
     const mm2 = picked.get(`string:${id}`);
     const own = cableFor(list, work, loss.dcPercent);
     const pick = mm2 === undefined ? own : pickOf(list, mm2);
     if (pick === null) return [];
     return [
       {
-        ...{ string: id, nth: each.nth, fuseA, pick, work },
+        ...{ string: id, nth: each.nth, fuseA, needsFuse, pick, work },
         metres: work.metres,
         wayM: cable.longestM,
         lossPercent: lossPercent(list, pick, work),
@@ -202,7 +207,6 @@ function boxWorked(
   const acWayM = way.reduce((sum, { metres }) => sum + metres / SPARE_TIMES, 0);
   const mine = worked.filter((each) => strings.includes(each.nth));
   const { bothEndsPastM } = facts.surge;
-  const { boxWireMostMm2 } = facts.earth;
   return {
     box: box.id,
     nth,
@@ -213,8 +217,7 @@ function boxWorked(
     dcSwitch: spec?.dcSwitch !== 'yes',
     insideSwitch: box.place.on === 'inside',
     acSwitch: (toBoard?.metres ?? 0) / SPARE_TIMES > facts.breaker.switchPastM,
-    // One at its own transformer has no cable of ours: the thickest wire of the rule.
-    earthMm2: Math.min(toBoard?.pick.mm2 ?? boxWireMostMm2, boxWireMostMm2),
+    earthMm2: caseEarthMm2(toBoard?.pick.mm2, facts.earth),
   };
 }
 

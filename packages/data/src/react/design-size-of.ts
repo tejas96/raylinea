@@ -6,7 +6,9 @@ import type { SunYieldRead } from './use-sun-yield';
 
 /** What the year says, by what it waits for: the place's sun first, then the shade on each panel. */
 function yearOf(kwh: number | null, suns: PanelSuns, sun: SunYieldRead): YearSaid {
-  if (kwh !== null) return { kind: 'known', kwh: kwhShown(kwh), coming: suns.coming };
+  // Shade that could not be worked out again is that of an older design: its kWh are not this one's.
+  if (kwh !== null && !suns.failed)
+    return { kind: 'known', kwh: kwhShown(kwh), coming: suns.coming };
   if (sun.stuck !== null) return sun.stuck;
   if (sun.value === null || sun.value.kwhPerKwp === null) {
     return { kind: sun.value === null || sun.coming ? 'coming' : 'unknown' };

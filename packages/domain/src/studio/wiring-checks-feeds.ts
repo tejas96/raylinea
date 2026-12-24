@@ -14,6 +14,9 @@ export const phasesOn = (sources: readonly AcSource[]): 1 | 3 =>
     ? 3
     : 1;
 
+/** The poles of a breaker or a switch: every wire of its cable is cut, the neutral too. */
+export const polesOf = (phases: 1 | 3): 2 | 4 => (phases === 3 ? 4 : 2);
+
 /** What a breaker is chosen by. */
 interface Broken {
   readonly amps: number;
@@ -95,7 +98,7 @@ export function feedChecks(
         amps,
         times,
         count: own.length,
-        phases,
+        poles: polesOf(phases),
       });
       const thin = own.some(({ state }) => state === 'cannot');
       lines.push({ kind: 'ac_cable', at, cable, picks: sizesOf(own), thin, breakerA, lossPercent });
@@ -116,7 +119,7 @@ export function feedChecks(
   for (const { most, all } of alikeOf(bare)) {
     const { amps, phases, breakerA } = most;
     const own = { breaker: sized(breakerA), times: breaker.times, count: all.length };
-    lines.push({ kind: 'breaker', at: 'main', amps, phases, ...own });
+    lines.push({ kind: 'breaker', at: 'main', amps, poles: polesOf(phases), ...own });
   }
   const hot = [...grid, ...combiners, ...batteries].find(({ hotKind }) => hotKind);
   if (hot !== undefined) lines.push({ kind: 'hot_cable', cable: hot.cable });

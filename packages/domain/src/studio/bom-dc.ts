@@ -1,5 +1,4 @@
 import type { WiringMarketFacts } from '../format/wiring-facts';
-import type { BomGroupName, BomSurge } from './bom';
 import {
   type Counted,
   CUT_SPARE,
@@ -7,12 +6,14 @@ import {
   type Piped,
   partNamed,
   pipesOf,
-  SMALL_SPARE,
+  sizedPart,
+  smallPart,
+  smallSized,
 } from './bom-lines';
 import { type StringCable, type WiringCables, wayLengthM } from './cables';
 import type { StudioWiring } from './wiring';
 import type { StringId } from './wiring-ids';
-import type { StringWork, WiringWorked } from './wiring-protect';
+import { type StringWork, surgeAskedOf, type WiringWorked } from './wiring-protect';
 import { SPARE_TIMES } from './wiring-protect-grid';
 import type { BoxLoad, WiringRead } from './wiring-reads';
 
@@ -33,22 +34,9 @@ export interface WiredAsk {
 /** The glands and lugs of a string's two cables, in and out of its DC box, and at a combiner; and of any one cable: ours, confirm. */
 const ENDS_A_STRING = 4;
 const ENDS_ON_COMBINER = 2;
-const ENDS_A_CABLE = 2;
+export const ENDS_A_CABLE = 2;
 /** Connectors: at both ends of a string, and one for each cable between two rows. */
 const PAIRS_A_STRING = 2;
-
-export const surgeOf = ({ rod }: Pick<WiringWorked, 'rod'>): BomSurge => (rod ? '1+2' : '2');
-
-/** Things that are counted by the piece and may fall. */
-export const smallPart = (
-  group: BomGroupName,
-  part: Parameters<typeof partNamed>[0],
-  amount: number,
-  mm2: number | null = null,
-): Counted => ({
-  ...{ group, key: part, name: partNamed(part, mm2 === null ? null : mm2Named(mm2)) },
-  ...{ amount, spare: SMALL_SPARE, rank: mm2 ?? 0 },
-});
 
 /** The red and the black cable of one string: its two ways, half of what lies between its rows, and its room. */
 function redAndBlack({ ends, jumps, metres }: StringCable): readonly [number, number] {
@@ -70,23 +58,23 @@ const pairOf = (
   metres: readonly [number, number],
 ): readonly Counted[] =>
   parts.map((part, i) => ({
-    ...{ group: 'dc', key: part, name: partNamed(part, mm2Named(mm2)), rank: mm2 },
+    ...{ group: 'dc', key: part, name: sizedPart(part, mm2Named(mm2)), rank: mm2 },
     ...{ spec: spec ?? null, amount: metres[i] ?? 0, spare: CUT_SPARE, unit: 'm' },
   }));
 
 /**
- * Whether a DC box stands before an inverter: not where its datasheet has the isolator and the surge part
+ * Whether a DC box stands before an inverter: not where its datasheet has the isolator and the SPD
  * inside and no string needs a fuse (MNRE 6.1). A datasheet that says nothing keeps the box.
  */
 function boxStands({ spec }: BoxLoad, strings: readonly StringWork[]): boolean {
-  if (strings.some(({ fuseA }) => fuseA !== null)) return true;
+  if (strings.some(({ needsFuse }) => needsFuse)) return true;
   const surge = spec?.surgeDc ?? 'none';
   return spec?.dcSwitch !== 'yes' || surge === 'none' || surge === 'type_3';
 }
 
 /** The DC box of each inverter that has one, and the strings that go through it. */
-export function dcBoxesOf({ read, worked }: Pick<WiredAsk, 'read' | 'worked'>) {
-  const combined = new Set(worked.combiners.map(({ box }) => box));
+export function dcBoxesOf({ read, cables, worked }: WiredAsk) {
+  const combined = new Set(cables.combinerStands.map(({ box }) => box));
   return read.boxes.flatMap((load) => {
     if (combined.has(load.box.id) || load.strings.length === 0) return [];
     const strings = worked.strings.filter(({ nth }) => load.strings.includes(nth));
@@ -96,12 +84,14 @@ export function dcBoxesOf({ read, worked }: Pick<WiredAsk, 'read' | 'worked'>) {
 
 function dcdbsOf(ask: WiredAsk): readonly Counted[] {
   return dcBoxesOf(ask).map(({ load, strings }) => {
-    const isolators = load.inputs.filter((input) => input.strings.length > 0).length;
+    const { inputs } = load;
+    const used = inputs.filter((input) => input.strings.length > 0).length;
+    const isolators = inputs.length === 0 ? null : used;
     const fuses = strings.flatMap(({ fuseA }) => fuseA ?? []);
     const fuseA = fuses.length === 0 ? null : Math.max(...fuses);
     return {
       ...{ group: 'dc', key: 'dcdb', name: partNamed('dcdb'), amount: 1 },
-      spec: { kind: 'dcdb', isolators, surge: surgeOf(ask.worked), fuseA },
+      spec: { kind: 'dcdb', isolators, surge: surgeAskedOf(ask.worked), fuseA },
     };
   });
 }
@@ -125,7 +115,7 @@ function stringsBought(ask: WiredAsk): readonly Counted[] {
       ...pairOf(['dc_red', 'dc_black'], pick.mm2, spec, redAndBlack(cable)),
       { ...smallPart('dc', 'mc4', pairs), unit: 'pairs' },
       smallPart('dc', 'dc_gland', ends),
-      smallPart('dc', 'dc_lug', ends, pick.mm2),
+      smallSized('dc', 'dc_lug', pick.mm2, ends),
     ];
   });
 }
@@ -143,7 +133,7 @@ const combinersBought = ({ worked }: WiredAsk): readonly Counted[] =>
       },
       ...pairOf(['combiner_red', 'combiner_black'], pick.mm2, spec, [oneM, oneM]),
       smallPart('dc', 'dc_gland', ends),
-      smallPart('dc', 'dc_lug', ends, pick.mm2),
+      smallSized('dc', 'dc_lug', pick.mm2, ends),
     ];
   });
 
@@ -155,7 +145,7 @@ const batteriesBought = ({ worked }: WiredAsk): readonly Counted[] =>
     const fuse: Counted | null =
       typeof fuseA === 'number'
         ? {
-            ...{ group: 'dc', key: 'battery_fuse', name: partNamed('battery_fuse', `${fuseA} A`) },
+            ...{ group: 'dc', key: 'battery_fuse', name: sizedPart('battery_fuse', `${fuseA} A`) },
             ...{ amount: 1, rank: fuseA },
           }
         : null;
@@ -168,17 +158,13 @@ const batteriesBought = ({ worked }: WiredAsk): readonly Counted[] =>
 /** Everything of the panels' side that lies in a pipe: a stretch the strings share is there once. */
 function pipedDc({ cables, worked }: WiredAsk): readonly Piped[] {
   const mm2Of = new Map(worked.strings.map(({ string, pick }) => [string, pick.mm2]));
-  const shared = cables.stretches.flatMap(({ cables: ids, metres }): Piped[] => {
-    const by = new Map<number, number>();
-    for (const id of ids) {
-      const mm2 = mm2Of.get(id);
-      if (mm2 !== undefined) by.set(mm2, (by.get(mm2) ?? 0) + 1);
-    }
-    return [...by].map(([mm2, count]) => ({ mm2, cables: count, metres }));
-  });
+  const shared = cables.stretches.map(
+    ({ cables: ids, metres }): Piped => ({ mm2: ids.flatMap((id) => mm2Of.get(id) ?? []), metres }),
+  );
   const thick = [...worked.combiners, ...worked.batteries].map(
     ({ pick, metres }): Piped => ({
-      ...{ mm2: pick.mm2, cables: 2 * pick.sideBySide, metres: metres / SPARE_TIMES / 2 },
+      mm2: Array<number>(2 * pick.sideBySide).fill(pick.mm2),
+      metres: metres / SPARE_TIMES / 2,
     }),
   );
   return [...shared, ...thick];

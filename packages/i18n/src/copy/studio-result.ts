@@ -1,13 +1,10 @@
 import type { TranslatedText } from '@raylinea/contracts';
-import { FIGURE_SLOT, type StudioStep } from '@raylinea/domain';
+import { type CountedStep, FIGURE_SLOT, type StudioStep } from '@raylinea/domain';
 import type { MessageRef, Translator } from '../runtime';
 import { wordsAroundFigure } from './assembled';
 import { STEP_NAME } from './studio-step-names';
 
 type T = Translator['t'];
-
-/** The steps whose work the Result step counts. */
-type CountedStep = Extract<StudioStep, 'structure' | 'wiring'>;
 
 /**
  * The Result step: how big the design is, what it gives in a year, what the customer sees of it, and the one

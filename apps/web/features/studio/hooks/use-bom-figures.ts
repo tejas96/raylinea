@@ -4,7 +4,7 @@ import { useFormat } from '@raylinea/ui';
 import { useMemo } from 'react';
 import { useMarketNames } from './use-market-names';
 
-/** A length on a datasheet is written to the millimetre; a power, a voltage and a current to a tenth. */
+/** A power, a voltage and a current on a datasheet are written to a tenth. */
 const DIGITS = 1;
 
 /** The figures the BOM's words place, in the reader's own format, with the market's own names. */

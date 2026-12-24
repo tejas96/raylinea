@@ -1,5 +1,6 @@
 'use client';
-import type { CountedStep, ResultNote, ResultScreen } from '@raylinea/data/react';
+import type { ResultNote, ResultScreen } from '@raylinea/data/react';
+import type { CountedStep } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, Pressable, ShellGlyph, type ShellGlyphName } from '@raylinea/ui';
 

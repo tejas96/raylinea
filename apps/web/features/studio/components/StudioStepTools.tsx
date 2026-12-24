@@ -76,7 +76,7 @@ function PhonePill({ studio, parts, editable, canRedo, words, onRedo }: StepTool
 
 /**
  * The left bar of the steps that live in 3D, its tools with their words: the Structure step's (`M02`), and
- * the Wiring and the Result step's, which only measure and undo. A phone has none, so nothing covers the
+ * the Wiring and the Result step's, which only measure, undo and redo. A phone has none, so nothing covers the
  * foot: the Structure step's tools stand under More, the Wiring step, which has no More, has one small pill
  * at the top, and the Result step's stand over its card.
  */

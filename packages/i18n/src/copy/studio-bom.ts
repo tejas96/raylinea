@@ -47,7 +47,7 @@ const GROUP: Readonly<Record<BomGroupName, MessageRef>> = {
   services: /*i18n*/ { id: 'Services' },
 };
 
-const UNIT: Readonly<Record<Exclude<BomUnit, 'm' | 'kg' | 'm2'>, MessageRef>> = {
+const UNIT: Readonly<Record<Exclude<BomUnit, 'm'>, MessageRef>> = {
   nos: /*i18n*/ { id: 'nos' },
   bars: /*i18n*/ { id: '{count, plural, one {bar} other {bars}}' },
   sets: /*i18n*/ { id: '{count, plural, one {set} other {sets}}' },
@@ -56,7 +56,6 @@ const UNIT: Readonly<Record<Exclude<BomUnit, 'm' | 'kg' | 'm2'>, MessageRef>> = 
   lot: /*i18n*/ { id: 'lot' },
   job: /*i18n*/ { id: 'job' },
 };
-const SYMBOL = { m: 'm', kg: 'kg', m2: 'm²' } as const;
 
 /** Each part by its trade name, with its size where it has one. A bar is its section alone, and the market names the two boxes. */
 const PART: Readonly<
@@ -93,7 +92,7 @@ const PART: Readonly<
   earthing_lug: /*i18n*/ { id: 'Earthing lug {size}' },
   jumper: /*i18n*/ { id: 'Panel earthing jumper' },
   arrestor: /*i18n*/ { id: 'Lightning arrestor (LA)' },
-  gi_strip: /*i18n*/ { id: 'GI strip 25 × 3 mm' },
+  gi_strip: /*i18n*/ { id: 'GI strip {size}' },
   strip_conduit: /*i18n*/ { id: 'Conduit {size}' },
   test_link: /*i18n*/ { id: 'Test link' },
   labels: /*i18n*/ { id: 'Warning labels' },
@@ -118,7 +117,6 @@ const LINE: Readonly<Partial<Record<BomPartName, MessageRef>>> = {
   strip_conduit: /*i18n*/ { id: 'For the GI strip of the LA' },
   test_link: /*i18n*/ { id: 'On the GI strip of the LA' },
   labels: /*i18n*/ { id: 'DC live, {acBox}, two supplies, fire crew' },
-  bonding_grout: /*i18n*/ { id: '25 kg bag, under each block' },
   plate_grout: /*i18n*/ { id: 'Under the base plates' },
   small_things: /*i18n*/ { id: 'One lot for the site' },
   installation: /*i18n*/ { id: 'Labour, for the whole job' },
@@ -126,11 +124,17 @@ const LINE: Readonly<Partial<Record<BomPartName, MessageRef>>> = {
 
 /** What a step holds and no line counts; each says what is missing, and that it is not in the list. */
 const LEFT: Readonly<Record<BomLeftKind, MessageRef>> = {
+  no_steel: /*i18n*/ {
+    id: '{count, plural, one {Not counted: # row with no steel} other {Not counted: # rows with no steel}}',
+  },
   by_engineer: /*i18n*/ {
     id: '{count, plural, one {Not counted: # table that your engineer draws} other {Not counted: # tables that your engineer draws}}',
   },
   no_weight: /*i18n*/ {
     id: '{count, plural, one {Not counted: # block with no weight in its table} other {Not counted: # blocks with no weight in their table}}',
+  },
+  no_sea: /*i18n*/ {
+    id: '{count, plural, one {Not counted: nylon washer for # clamp, the distance to the sea is not known} other {Not counted: nylon washers for # clamps, the distance to the sea is not known}}',
   },
   no_size: /*i18n*/ {
     id: '{count, plural, one {Not counted: # cable with no size, the datasheet does not say its current} other {Not counted: # cables with no size, the datasheet does not say their current}}',
@@ -167,20 +171,17 @@ export function studioBomWords(t: T, steel: StudioSteelWords) {
     group: (group: BomGroupName) => t(GROUP[group]),
     /** `count`: how many are ordered; "1 set", "2 sets". */
     unit: (unit: BomUnit, count: number): TranslatedText =>
-      unit === 'm' || unit === 'kg' || unit === 'm2'
-        ? assembled(SYMBOL[unit])
-        : t(UNIT[unit], { count }),
+      unit === 'm' ? assembled('m') : t(UNIT[unit], { count }),
     name: (name: BomName, { names }: BomFigures): TranslatedText => {
       if (name.of === 'model') return shownAsSent(name.name);
       if (name.of === 'steel') return steel.parts.part(name.part);
       if (name.of === 'walkway') {
         return t(HEAD.walkway, { part: steel.parts.walkPart(name.part) });
       }
-      const { part, size, cores } = name;
-      if (part === 'bar' || part === 'bar_long') return assembled(size ?? '');
-      if (part === 'dcdb') return assembled(names.dcBox);
-      if (part === 'acdb') return assembled(names.acBox);
-      return t(PART[part], { ...names, size, cores });
+      if (name.part === 'bar' || name.part === 'bar_long') return assembled(name.size);
+      if (name.part === 'dcdb') return assembled(names.dcBox);
+      if (name.part === 'acdb') return assembled(names.acBox);
+      return t(PART[name.part], { ...names, ...name });
     },
     /** The grey line under a name; `null` with nothing to say. */
     spec: ({ name, spec }: Pick<BomLine, 'name' | 'spec'>, say: BomFigures) => {

@@ -52,7 +52,7 @@ const ACT = {
   rodWire: /*i18n*/ { id: 'GI strip of the LA' },
   rodFar: /*i18n*/ { id: 'on its own foot, {length} from the row, with its own pit' },
   rodOwn: /*i18n*/ { id: 'on its own foot, with its own pit' },
-  /** More's line under *Lightning rod* (`M21`). */
+  /** More's line under *Lightning arrestor (LA)* (`M21`). */
   rodWhat: /*i18n*/ { id: 'its own foot and earth' },
   rodHeight: /*i18n*/ { id: 'Height of the rod' },
   joint: /*i18n*/ { id: 'Joint' },
@@ -88,7 +88,7 @@ export function studioSteelRowActsWords(t: T) {
       t(ACT.beamSaid, { section, count, bolt }),
     beamFree: t(ACT.beamFree),
     rod: t(ACT.rod),
-    /** "Lightning rod 2": `n` is the rod's number among the design's rods, `null` for the only one. */
+    /** "LA 2": `n` is the rod's number among the design's rods, `null` for the only one. */
     rodName: (n: number | null) => (n === null ? t(ACT.rod) : t(ACT.rodOf, { n })),
     /** "Rod 2, 9′ 10″": `length` already in the reader's units. */
     rodMark: (n: number | null, length: string) =>

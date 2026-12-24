@@ -203,7 +203,8 @@ function meterFaults({ wiring, lost, meterGone }: FaultsAsk): readonly WiringFau
   if (meterGone && place !== undefined) {
     return [{ kind: 'meter_gone', of, from: place.on === 'roof' ? 'roof' : 'wall' }];
   }
-  return lost?.gridLost === true ? [{ kind: 'no_way', string: null }] : [];
+  const noWay = lost?.gridLost.some(({ why }) => why === 'no_way') === true;
+  return noWay ? [{ kind: 'no_way', string: null }] : [];
 }
 
 /** What is wrong with the site as a whole. */

@@ -1,7 +1,9 @@
 import type { SteelCoat } from '../format/steel-facts';
 import type { SteelPartName } from './steel-parts';
 import type { WalkPartName } from './steel-walks-count';
+import type { StudioStep } from './steps';
 import type { BreakerKind, CableMetal } from './wiring-cable-size';
+import type { SurgeAsked } from './wiring-protect';
 
 /**
  * The bill of materials (BOM) of a design: everything to buy for it, in ten groups, with what is bought
@@ -24,40 +26,42 @@ export const BOM_GROUPS = [
 export type BomGroupName = (typeof BOM_GROUPS)[number];
 
 /** What a line is counted in. */
-export type BomUnit =
-  | 'nos'
-  | 'm'
-  | 'bars'
-  | 'sets'
-  | 'pairs'
-  | 'bags'
-  | 'lot'
-  | 'job'
-  | 'kg'
-  | 'm2';
+export type BomUnit = 'nos' | 'm' | 'bars' | 'sets' | 'pairs' | 'bags' | 'lot' | 'job';
 
-/** The parts no other step has a name for. The steel's and the walkways' keep the names they have there. */
-export const BOM_PARTS = [
+/**
+ * The parts no other step has a name for; the steel's and the walkways' keep the names they have there.
+ * These are named with their size.
+ */
+export const BOM_SIZED_PARTS = [
   'bar',
   'bar_long',
-  'safety_rail',
-  'lifeline',
   'dc_red',
   'dc_black',
-  'mc4',
-  'dcdb',
-  'dc_gland',
   'dc_lug',
   'conduit',
   'saddle',
-  'tray',
-  'combiner',
   'combiner_red',
   'combiner_black',
   'battery_red',
   'battery_black',
   'battery_fuse',
-  'ac_cable',
+  'ac_lug',
+  'earthing_cable',
+  'earthing_lug',
+  'gi_strip',
+  'strip_conduit',
+] as const;
+export type BomSizedPart = (typeof BOM_SIZED_PARTS)[number];
+
+/** And these by themselves. */
+export const BOM_PLAIN_PARTS = [
+  'safety_rail',
+  'lifeline',
+  'mc4',
+  'dcdb',
+  'dc_gland',
+  'tray',
+  'combiner',
   'acdb',
   'main_acdb',
   'ac_isolator',
@@ -67,14 +71,9 @@ export const BOM_PARTS = [
   'export_device',
   'net_meter',
   'ac_gland',
-  'ac_lug',
   'earthing_kit',
-  'earthing_cable',
-  'earthing_lug',
   'jumper',
   'arrestor',
-  'gi_strip',
-  'strip_conduit',
   'test_link',
   'labels',
   'danger_plate',
@@ -84,7 +83,8 @@ export const BOM_PARTS = [
   'small_things',
   'installation',
 ] as const;
-export type BomPartName = (typeof BOM_PARTS)[number];
+export type BomPlainPart = (typeof BOM_PLAIN_PARTS)[number];
+export type BomPartName = BomSizedPart | BomPlainPart | 'ac_cable';
 
 /** What a line is called. */
 export type BomName =
@@ -92,16 +92,15 @@ export type BomName =
   | { readonly of: 'model'; readonly name: string }
   | { readonly of: 'steel'; readonly part: SteelPartName }
   | { readonly of: 'walkway'; readonly part: WalkPartName }
-  /** `size`: as the trade writes it, never translated; `cores`: of an AC cable. */
+  | { readonly of: 'part'; readonly part: BomPlainPart }
+  /** `size`: as the trade writes it, never translated. */
+  | { readonly of: 'part'; readonly part: BomSizedPart; readonly size: string }
   | {
       readonly of: 'part';
-      readonly part: BomPartName;
-      readonly size: string | null;
-      readonly cores: number | null;
+      readonly part: 'ac_cable';
+      readonly size: string;
+      readonly cores: 2 | 4;
     };
-
-/** A surge part's type, as the trade writes it. */
-export type BomSurge = '1+2' | '2';
 
 /** Breakers of one size in a box. */
 export interface BomBreaker {
@@ -148,8 +147,9 @@ export type BomSpec =
   | { readonly kind: 'cable'; readonly metal: CableMetal; readonly xlpe: boolean }
   | {
       readonly kind: 'dcdb';
-      readonly isolators: number;
-      readonly surge: BomSurge;
+      /** `null`: the inverter's datasheet names no input. */
+      readonly isolators: number | null;
+      readonly surge: SurgeAsked;
       readonly fuseA: number | null;
     }
   | { readonly kind: 'combiner'; readonly strings: number; readonly switchA: number | null }
@@ -159,9 +159,10 @@ export type BomSpec =
       /** The one its power leaves by. */
       readonly out: BomBreaker | null;
       readonly leakMa: number | null;
-      readonly surge: BomSurge;
+      readonly surge: SurgeAsked;
     }
   | { readonly kind: 'switch'; readonly amps: number | null; readonly poles: 2 | 4 }
+  | { readonly kind: 'bag'; readonly kg: number }
   /** Every weight block of a maker's table is asked against the wind by an engineer. */
   | { readonly kind: 'weight'; readonly kgEach: number };
 
@@ -179,16 +180,22 @@ export interface BomLine {
   readonly unit: BomUnit;
 }
 
+/** The steps whose work a BOM counts, and that may be left out of it. */
+export const COUNTED_STEPS = ['structure', 'wiring'] as const satisfies readonly StudioStep[];
+export type CountedStep = (typeof COUNTED_STEPS)[number];
+
 /** What the design has and no line counts, and the step it is made right in. */
 export const BOM_LEFT_STEP = {
+  no_steel: 'structure',
   by_engineer: 'structure',
   no_weight: 'structure',
+  no_sea: 'structure',
   no_size: 'wiring',
   no_way: 'wiring',
   no_earth: 'wiring',
   no_breaker: 'wiring',
   in_room: 'wiring',
-} as const satisfies Readonly<Record<string, 'structure' | 'wiring'>>;
+} as const satisfies Readonly<Record<string, CountedStep>>;
 export type BomLeftKind = keyof typeof BOM_LEFT_STEP;
 
 export interface BomLeft {

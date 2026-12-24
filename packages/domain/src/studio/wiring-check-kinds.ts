@@ -70,7 +70,7 @@ export type WiringCheck =
       readonly amps: number;
       readonly times: number;
       readonly count: number;
-      readonly phases: 1 | 3;
+      readonly poles: 2 | 4;
     }
   | {
       readonly kind: 'ac_cable';

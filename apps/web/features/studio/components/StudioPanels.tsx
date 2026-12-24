@@ -55,7 +55,7 @@ export const StudioPanels = memo(function StudioPanels({
   wiring: PanelsInScene['wiring'];
   drawn: PanelsDrawn;
   /**
-   * A view of the steel: the panels solid (the walk, the customer) or gone until the build reaches them,
+   * A view of the steel, or what the customer sees: the panels solid, or gone until the build reaches them,
    * and how it is built, the steps done in zinc under the one lit.
    */
   views: SteelInScene;

@@ -1,11 +1,20 @@
 import type { Bom, BomLeft, BomSpec } from './bom';
 import { acBought } from './bom-ac';
-import { dcBought, dcBoxesOf, smallPart, type WiredAsk } from './bom-dc';
-import { bomGroupsOf, type Counted, CUT_SPARE, mm2Named, partNamed, pipeOf } from './bom-lines';
-import { linesBought, steelBought, walksBought } from './bom-steel';
+import { dcBought, dcBoxesOf, type WiredAsk } from './bom-dc';
+import {
+  bomGroupsOf,
+  type Counted,
+  CUT_SPARE,
+  mm2Named,
+  partNamed,
+  pipeOf,
+  sizedPart,
+  smallPart,
+  smallSized,
+} from './bom-lines';
+import { linesBought, type SteelAsk, steelBought, walksBought } from './bom-steel';
 import type { StudioDocument } from './document';
 import { panelsIn } from './panel-rows';
-import type { PartsSaid, SteelAnswered } from './steel-list-lines';
 import type { WalkCount } from './steel-walks-count';
 import { isSmall, linesOf, unitsOf, unitsUnder } from './wiring-lines';
 import { SPARE_TIMES } from './wiring-protect-grid';
@@ -19,12 +28,7 @@ import { panelsOfRuns } from './wiring-runs';
 export interface BomAsk {
   readonly document: StudioDocument;
   /** The steel of every row; `null`: the design has none, or it is not worked out yet. */
-  readonly steel: {
-    readonly answer: SteelAnswered;
-    readonly said: PartsSaid;
-    /** The tables whose frame an engineer draws. */
-    readonly byEngineer: number;
-  } | null;
+  readonly steel: SteelAsk | null;
   /** The walkways, counted; and the screw that holds their short rails, as the trade writes it. */
   readonly walks: readonly WalkCount[];
   readonly screw: string | null;
@@ -102,6 +106,8 @@ function devicesBought({ wiring }: WiredAsk): readonly Counted[] {
 
 /** A lug at each end of a green wire: ours, confirm. */
 const LUGS_A_WIRE = 2;
+/** The way down of an LA, as the trade writes it. */
+const GI_STRIP = '25 × 3 mm';
 
 /** The earthing, the strip of the lightning arrestors, and the plates that warn. */
 function guardsBought(ask: WiredAsk): readonly Counted[] {
@@ -127,12 +133,12 @@ function guardsBought(ask: WiredAsk): readonly Counted[] {
     ...earth.cables.flatMap(({ mm2, metres, count }): readonly Counted[] => [
       {
         ...{ group: protection, key: 'earthing_cable', rank: mm2, unit: 'm', spare: CUT_SPARE },
-        ...{ name: partNamed('earthing_cable', mm2Named(mm2)), amount: metres / SPARE_TIMES },
+        ...{ name: sizedPart('earthing_cable', mm2Named(mm2)), amount: metres / SPARE_TIMES },
       },
-      smallPart(protection, 'earthing_lug', count * LUGS_A_WIRE, mm2),
+      smallSized(protection, 'earthing_lug', mm2, count * LUGS_A_WIRE),
     ]),
     {
-      ...{ group: protection, key: 'gi_strip', name: partNamed('gi_strip') },
+      ...{ group: protection, key: 'gi_strip', name: sizedPart('gi_strip', GI_STRIP) },
       ...{ amount: stripM, spare: CUT_SPARE, unit: 'm' },
     },
     ...pipeOf(protection, 'strip_conduit', conduit.strapMm, stripM, conduit.heldEveryM),
@@ -175,15 +181,23 @@ const loggersBought = ({ wiring }: WiredAsk): readonly Counted[] => {
   }));
 };
 
+/** The inverters and batteries in a room whose cable there nobody told; a battery beside its inverter has none. */
+function untoldInside({ boxes, batteries = [] }: WiredAsk['wiring']): number {
+  const untold = ({ place }: Pick<(typeof boxes)[number], 'place'>) =>
+    place.on === 'inside' && place.insideM === undefined;
+  const alone = batteries.filter(({ joins }) => {
+    const own = joins === 'ac' ? undefined : boxes.find(({ id }) => id === joins.box);
+    return own?.place.on !== 'inside';
+  });
+  return [...boxes, ...alone].filter(untold).length;
+}
+
 /** What the wiring holds and no line counts. */
 function wiringLeft({ wiring, cables, worked }: WiredAsk): readonly BomLeft[] {
   const { stands, combinerStands, combiners, batteries } = cables;
   const onBox = cables.strings.filter(({ box }) => box !== null).length;
   const onPort = (wiring.batteries ?? []).filter(({ joins }) => joins !== 'ac').length;
-  const noMeter = wiring.grid !== 'none' && stands.meter === null;
-  const boxesOn = new Set(wiring.boxes.map(({ id }) => id));
-  const drawn = worked.grid.filter(({ goes }) => goes === 'to_board').length;
-  const given = drawn > 0 || boxesOn.size > 0;
+  const jumpsLost = cables.strings.reduce((sum, each) => sum + each.jumpsLost, 0);
   return [
     {
       kind: 'no_size',
@@ -199,34 +213,27 @@ function wiringLeft({ wiring, cables, worked }: WiredAsk): readonly BomLeft[] {
         cables.lost.length +
         (combinerStands.length - combiners.length) +
         (onPort - batteries.length) +
-        (cables.gridLost ? 1 : 0) +
-        (given && noMeter ? 1 : 0),
+        cables.gridLost.length +
+        jumpsLost,
     },
     { kind: 'no_earth', count: worked.earth.lost },
     {
       kind: 'no_breaker',
       count:
+        worked.strings.filter(({ needsFuse, fuseA }) => needsFuse && fuseA === null).length +
         worked.grid.filter(({ breakerA }) => breakerA === null).length +
         worked.combiners.filter(({ switchA }) => switchA === null).length +
         worked.batteries.filter(({ fuseA }) => fuseA === null).length +
         // Past one transformer an engineer places each main board's own.
         (stands.mains.length > 1 ? stands.mains.length : 0),
     },
-    {
-      kind: 'in_room',
-      count: wiring.boxes.filter(
-        ({ place }) => place.on === 'inside' && place.insideM === undefined,
-      ).length,
-    },
+    { kind: 'in_room', count: untoldInside(wiring) },
   ];
 }
 
 /** The BOM of a design as far as its steps are done. */
 export function bomOf({ document, steel, walks, screw, wired }: BomAsk): Bom {
-  const made =
-    steel === null
-      ? null
-      : steelBought(steel.answer, document.steel?.frames ?? [], steel.said, steel.byEngineer);
+  const made = steel === null ? null : steelBought(steel, document.steel?.frames ?? []);
   const groups = bomGroupsOf([
     ...panelsBought(document),
     ...(made?.lines ?? []),

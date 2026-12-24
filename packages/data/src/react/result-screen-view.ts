@@ -1,4 +1,4 @@
-import type { Bom, BomLeft, StepInHand } from '@raylinea/domain';
+import type { Bom, BomLeft, CountedStep, StepInHand } from '@raylinea/domain';
 
 /**
  * The Result step as the studio shows it: how big the design is, what it gives in a year, what the customer
@@ -21,17 +21,14 @@ export interface DesignSize {
   readonly year: YearSaid;
 }
 
-/** The steps whose work the BOM counts, and that may be left out of it. */
-export type CountedStep = Extract<StepInHand, 'structure' | 'wiring'>;
-
 /** What a person must know of a step before they trust the count. */
 export type ResultNote =
   /** The Wiring step holds its way on for these. */
-  | { readonly kind: 'faults'; readonly step: CountedStep; readonly count: number }
+  | { readonly kind: 'faults'; readonly step: 'wiring'; readonly count: number }
   | { readonly kind: 'failed'; readonly step: CountedStep; readonly retry: () => void }
   | { readonly kind: 'not_done'; readonly step: CountedStep }
   /** Panels on no string. */
-  | { readonly kind: 'free'; readonly step: CountedStep; readonly count: number }
+  | { readonly kind: 'free'; readonly step: 'wiring'; readonly count: number }
   /** What the step holds and no line of the BOM counts. */
   | { readonly kind: 'left'; readonly step: CountedStep; readonly left: readonly BomLeft[] };
 
@@ -52,7 +49,7 @@ export interface CustomerLook {
 
 export interface ResultScreen {
   readonly here: boolean;
-  /** Worked out in the Result step, and while the customer looks. */
+  /** Worked out in every step; the first screen and the customer's card show it. */
   readonly size: DesignSize;
   /** The one line over the first screen: the most serious; `null` with nothing to say. */
   readonly note: ResultNote | null;

@@ -16,8 +16,8 @@ import { type CardFrame, frameNamedBy, frameRaftersNamed, isOwnSizesSource } fro
 /**
  * The list an engineer checks: each line one fact and where it comes from — the
  * frames and the source of their sizes, every start value nobody changed, every note the maker raised,
- * the facts of the place, the weight on the feet. It judges nothing: never safe, never enough. Who
- * signs, and the papers, are the Result step's; this list only shows.
+ * the facts of the place, the weight on the feet. It judges nothing: never safe, never enough.
+ * Nothing is signed, printed or sent from it.
  */
 
 /** A start value of the product's own or the pack's that a person left as it came: ours, confirm. */

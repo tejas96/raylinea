@@ -203,7 +203,7 @@ export function objectNumberReset(
   });
 }
 
-/** A switch a person set: kept with who set it, so an off shows at the Result step. */
+/** A switch a person set: kept with who set it. */
 export function objectSwitched(
   document: StudioDocument,
   id: string,
