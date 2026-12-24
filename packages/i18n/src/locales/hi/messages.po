@@ -1972,17 +1972,17 @@ msgstr "{count, plural, one {# पंक्ति के ऊँचे किन�
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:133
 msgid "{count, plural, one {Not counted: # block with no weight in its table} other {Not counted: # blocks with no weight in their table}}"
-msgstr "{count, plural, one {गिनती में नहीं: # ब्लॉक, जिसका वज़न तालिका में नहीं है} other {गिनती में नहीं: # ब्लॉक, जिसका वज़न तालिका में नहीं है}}"
+msgstr "{count, plural, one {गिनती में नहीं: # ब्लॉक, जिसका वज़न तालिका में नहीं है} other {गिनती में नहीं: # ब्लॉक, जिनका वज़न तालिका में नहीं है}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:148
 msgid "{count, plural, one {Not counted: # breaker or fuse that your engineer must choose} other {Not counted: # breakers or fuses that your engineer must choose}}"
-msgstr "{count, plural, one {गिनती में नहीं: # ब्रेकर या फ़्यूज़, जो आपके इंजीनियर को चुनना है} other {गिनती में नहीं: # ब्रेकर या फ़्यूज़, जो आपके इंजीनियर को चुनना है}}"
+msgstr "{count, plural, one {गिनती में नहीं: # ब्रेकर या फ़्यूज़, जो आपके इंजीनियर को चुनना है} other {गिनती में नहीं: # ब्रेकर या फ़्यूज़, जो आपके इंजीनियर को चुनने हैं}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:142
 msgid "{count, plural, one {Not counted: # cable that has no way} other {Not counted: # cables that have no way}}"
-msgstr "{count, plural, one {गिनती में नहीं: # केबल, जिसका रास्ता नहीं है} other {गिनती में नहीं: # केबल, जिसका रास्ता नहीं है}}"
+msgstr "{count, plural, one {गिनती में नहीं: # केबल, जिसका रास्ता नहीं है} other {गिनती में नहीं: # केबल, जिनका रास्ता नहीं है}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:139
@@ -1992,7 +1992,7 @@ msgstr "{count, plural, one {गिनती में नहीं: बिन�
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:145
 msgid "{count, plural, one {Not counted: # earthing cable that has no way} other {Not counted: # earthing cables that have no way}}"
-msgstr "{count, plural, one {गिनती में नहीं: # अर्थिंग केबल, जिसका रास्ता नहीं है} other {गिनती में नहीं: # अर्थिंग केबल, जिसका रास्ता नहीं है}}"
+msgstr "{count, plural, one {गिनती में नहीं: # अर्थिंग केबल, जिसका रास्ता नहीं है} other {गिनती में नहीं: # अर्थिंग केबल, जिनका रास्ता नहीं है}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:127
@@ -2002,7 +2002,7 @@ msgstr "{count, plural, one {गिनती में नहीं: # पंक
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:130
 msgid "{count, plural, one {Not counted: # table that your engineer draws} other {Not counted: # tables that your engineer draws}}"
-msgstr "{count, plural, one {गिनती में नहीं: # टेबल, जिसे आपके इंजीनियर बनाते हैं} other {गिनती में नहीं: # टेबल, जिसे आपके इंजीनियर बनाते हैं}}"
+msgstr "{count, plural, one {गिनती में नहीं: # टेबल, जिसे आपके इंजीनियर बनाते हैं} other {गिनती में नहीं: # टेबल, जिन्हें आपके इंजीनियर बनाते हैं}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:136
@@ -17177,7 +17177,7 @@ msgstr "नक़्शे की ऊँचाई"
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-row-acts.ts:57
 msgid "Height of the rod"
-msgstr "तड़ित चालक की ऊँचाई"
+msgstr "LA की ऊँचाई"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-row.ts:54
@@ -30530,12 +30530,12 @@ msgstr "चट्टानें"
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-row-acts.ts:50
 msgid "Rod {n}, {length}"
-msgstr "चालक {n}, {length}"
+msgstr "LA {n}, {length}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-row-acts.ts:49
 msgid "Rod, {length}"
-msgstr "चालक, {length}"
+msgstr "LA, {length}"
 
 #. js-lingui-explicit-id
 #: src/copy/lead-detail-sheets.ts:108
@@ -34538,7 +34538,7 @@ msgstr "मीटर जहाँ है वहाँ टैप करें"
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-safety.ts:45
 msgid "Tap the place where the rod stands."
-msgstr "जहाँ तड़ित चालक लगेगा वहाँ टैप करें।"
+msgstr "जहाँ LA लगेगा, वहाँ टैप करें।"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-card.ts:144
@@ -34638,7 +34638,7 @@ msgstr "जहाँ नकल लगानी है वहाँ टैप क
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-safety.ts:46
 msgid "Tap where the rod stands"
-msgstr "चालक की जगह पर टैप करें"
+msgstr "LA की जगह पर टैप करें"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-lidar.ts:58

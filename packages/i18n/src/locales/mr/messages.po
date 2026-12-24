@@ -1972,17 +1972,17 @@ msgstr "{count, plural, one {# रांगेच्या उंच कडे�
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:133
 msgid "{count, plural, one {Not counted: # block with no weight in its table} other {Not counted: # blocks with no weight in their table}}"
-msgstr "{count, plural, one {मोजले नाही: # ब्लॉक, ज्याचे वजन तक्त्यात नाही} other {मोजले नाहीत: # ब्लॉक, ज्यांचे वजन तक्त्यात नाही}}"
+msgstr "{count, plural, one {मोजले नाही: # ब्लॉक, ज्याचे वजन तक्त्यात नाही} other {मोजले नाही: # ब्लॉक, ज्यांचे वजन तक्त्यात नाही}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:148
 msgid "{count, plural, one {Not counted: # breaker or fuse that your engineer must choose} other {Not counted: # breakers or fuses that your engineer must choose}}"
-msgstr "{count, plural, one {मोजले नाही: # ब्रेकर किंवा फ्यूज, जो तुमच्या इंजिनिअरने निवडायचा आहे} other {मोजले नाही: # ब्रेकर किंवा फ्यूज, जो तुमच्या इंजिनिअरने निवडायचा आहे}}"
+msgstr "{count, plural, one {मोजले नाही: # ब्रेकर किंवा फ्यूज, जो तुमच्या इंजिनिअरने निवडायचा आहे} other {मोजले नाही: # ब्रेकर किंवा फ्यूज, जे तुमच्या इंजिनिअरने निवडायचे आहेत}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:142
 msgid "{count, plural, one {Not counted: # cable that has no way} other {Not counted: # cables that have no way}}"
-msgstr "{count, plural, one {मोजले नाही: # केबल, जिला मार्ग नाही} other {मोजले नाही: # केबल, जिला मार्ग नाही}}"
+msgstr "{count, plural, one {मोजले नाही: # केबल, जिला मार्ग नाही} other {मोजले नाही: # केबल, ज्यांना मार्ग नाही}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:139
@@ -1992,7 +1992,7 @@ msgstr "{count, plural, one {मोजले नाही: साइज नस�
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:145
 msgid "{count, plural, one {Not counted: # earthing cable that has no way} other {Not counted: # earthing cables that have no way}}"
-msgstr "{count, plural, one {मोजले नाही: # अर्थिंग केबल, जिला मार्ग नाही} other {मोजले नाही: # अर्थिंग केबल, जिला मार्ग नाही}}"
+msgstr "{count, plural, one {मोजले नाही: # अर्थिंग केबल, जिला मार्ग नाही} other {मोजले नाही: # अर्थिंग केबल, ज्यांना मार्ग नाही}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:127
@@ -2002,7 +2002,7 @@ msgstr "{count, plural, one {मोजले नाही: # रांग, ज�
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:130
 msgid "{count, plural, one {Not counted: # table that your engineer draws} other {Not counted: # tables that your engineer draws}}"
-msgstr "{count, plural, one {मोजले नाही: # टेबल, जे तुमचे इंजिनिअर काढतात} other {मोजले नाही: # टेबल, जे तुमचे इंजिनिअर काढतात}}"
+msgstr "{count, plural, one {मोजले नाही: # टेबल, जे तुमचे इंजिनिअर काढतात} other {मोजले नाही: # टेबल, जी तुमचे इंजिनिअर काढतात}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:136
@@ -17177,7 +17177,7 @@ msgstr "नकाशाची उंची"
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-row-acts.ts:57
 msgid "Height of the rod"
-msgstr "वीजरोधकाची उंची"
+msgstr "LA ची उंची"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-row.ts:54
@@ -30530,12 +30530,12 @@ msgstr "खडक"
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-row-acts.ts:50
 msgid "Rod {n}, {length}"
-msgstr "वीजरोधक {n}, {length}"
+msgstr "LA {n}, {length}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-row-acts.ts:49
 msgid "Rod, {length}"
-msgstr "वीजरोधक, {length}"
+msgstr "LA, {length}"
 
 #. js-lingui-explicit-id
 #: src/copy/lead-detail-sheets.ts:108
@@ -34538,7 +34538,7 @@ msgstr "मीटर जिथे आहे तिथे टॅप करा"
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-safety.ts:45
 msgid "Tap the place where the rod stands."
-msgstr "वीजरोधक जिथे असेल तिथे टॅप करा."
+msgstr "LA जिथे असेल तिथे टॅप करा."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-card.ts:144
@@ -34638,7 +34638,7 @@ msgstr "प्रत जिथे लावायची तिथे टॅप �
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-safety.ts:46
 msgid "Tap where the rod stands"
-msgstr "वीजरोधकाच्या जागी टॅप करा"
+msgstr "LA च्या जागी टॅप करा"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-lidar.ts:58
