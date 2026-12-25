@@ -126,7 +126,8 @@ export function boxThingsOf({ wiring }: Pick<StudioDocument, 'wiring'>): readonl
 
 /**
  * Whether two states of a design are one to what reads of its wiring only the inverters that stand in
- * the way: the shade and the steel are then not made again for a string that changed.
+ * the way: the shade and the steel are then not made again for a string that changed, or for a line of the
+ * BOM, which none of them reads.
  */
 export function sameBesideWiring(
   a: StudioDocument,
@@ -134,7 +135,7 @@ export function sameBesideWiring(
   but: readonly (keyof StudioDocument)[] = [],
 ): boolean {
   if (a === b) return true;
-  const left = new Set<keyof StudioDocument>(['wiring', ...but]);
+  const left = new Set<keyof StudioDocument>(['wiring', 'bom', ...but]);
   const keys = new Set([...Object.keys(a), ...Object.keys(b)]) as Set<keyof StudioDocument>;
   if ([...keys].some((key) => !left.has(key) && a[key] !== b[key])) return false;
   return a.wiring === b.wiring || JSON.stringify(boxThingsOf(a)) === JSON.stringify(boxThingsOf(b));

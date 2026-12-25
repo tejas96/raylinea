@@ -1,4 +1,3 @@
-export * from './bom';
 export { equatorBearing } from './compass';
 export {
   COORDINATE_FAULTS,
@@ -92,6 +91,7 @@ export {
 export * from './plan-lines';
 export * from './plan-outline';
 export { planSizedByLength, roofsOnPlan } from './plan-sizing';
+export * from './result-index';
 export * from './road-camera';
 export * from './road-outline';
 export * from './road-panels';

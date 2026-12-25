@@ -18,6 +18,7 @@ export type {
   OptimiserJob,
   OptimiserSpec,
   SmallInputs,
+  SurgeAsked,
   SurgeType,
   YesNo,
 } from '../studio/device-sheets';

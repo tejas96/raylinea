@@ -1,6 +1,6 @@
 import type { WiringMarketFacts } from '../format/wiring-facts';
 import type { StringCable, WiringCables } from './cables';
-import type { SurgeType } from './device-sheets';
+import type { SurgeAsked } from './device-sheets';
 import type { StudioDocument } from './document';
 import type { PanelFacts } from './panels';
 import { rodsOf } from './panels-safety';
@@ -81,8 +81,6 @@ export interface WiringWorked {
 
 const HAIR = 1e-9;
 
-/** The type of SPD that a design asks for: an LA on a roof brings the strike itself down beside the cables. */
-export type SurgeAsked = Extract<SurgeType, 'type_1_2' | 'type_2'>;
 export const surgeAskedOf = ({ rod }: Pick<WiringWorked, 'rod'>): SurgeAsked =>
   rod ? 'type_1_2' : 'type_2';
 

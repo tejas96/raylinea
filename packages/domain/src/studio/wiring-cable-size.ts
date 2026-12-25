@@ -11,7 +11,8 @@ const HAIR = 1e-9;
 /** The most equal cables laid side by side as one: so many carry the largest breaker of a big site. */
 const SIDE_BY_SIDE_MOST = 40;
 
-export type CableMetal = 'copper' | 'aluminium';
+export const CABLE_METALS = ['copper', 'aluminium'] as const;
+export type CableMetal = (typeof CABLE_METALS)[number];
 
 /** A cable as it is bought: its size, its metal, and how many lie side by side as one. */
 export interface CablePick {
