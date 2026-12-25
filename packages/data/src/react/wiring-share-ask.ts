@@ -1,6 +1,7 @@
 import {
   type BoxId,
   batteryAt,
+  endsOnBox,
   type RenewFor,
   type StringId,
   type StudioWiring,
@@ -8,6 +9,7 @@ import {
 } from '@raylinea/domain';
 import type { AskedBox, WiringAskOf, WiringOn } from '@raylinea/domain/studio-kernel';
 import type { InverterOffered } from './inverter-kind-of';
+import { handTaken } from './wiring-bar-view';
 
 type CountAsk = WiringAskOf<'count'>;
 type Facts = CountAsk['models'][number];
@@ -29,17 +31,41 @@ export function linesAskOf(
   return { ...on, wiring, model, freeOnly: then.free };
 }
 
-/** The inverters that go where fewer will stand, the last ones first: one with a battery of its own goes last. */
-function goingOf(wiring: StudioWiring, count: number): readonly BoxId[] {
+/**
+ * The inverters that go where fewer will stand, the last ones first: one that holds nothing of the person's
+ * goes before one with a string in `stays`, and one with a battery of its own goes last.
+ */
+function goingOf(
+  wiring: StudioWiring,
+  count: number,
+  stays: readonly StringId[],
+): readonly BoxId[] {
+  const wanted = new Set(stays);
+  const strung = new Set(
+    wiring.strings.flatMap(({ id, to }) => (wanted.has(id) && endsOnBox(to) ? [to.box] : [])),
+  );
+  const holds = (id: BoxId) => (batteryAt(wiring, id) === null ? 0 : 2) + (strung.has(id) ? 1 : 0);
   const last = wiring.boxes.map(({ id }) => id).reverse();
-  const holds = (id: BoxId) => batteryAt(wiring, id) !== null;
-  const go = [...last.filter((id) => !holds(id)), ...last.filter(holds)];
+  const go = [...last].sort((a, b) => holds(a) - holds(b));
   return go.slice(0, Math.max(0, last.length - count));
+}
+
+/** The strings a person made that may stay through an act: those whose inverter it does not take away. */
+export function handStaying(wiring: StudioWiring | null, then: RenewFor): readonly StringId[] {
+  if (wiring === null) return [];
+  const hand = handTaken(wiring, then);
+  const gone = new Set(then.to === 'without' ? [then.box] : boxesTaken(wiring, then, true));
+  const on = new Map(wiring.strings.map(({ id, to }) => [id, endsOnBox(to) ? to.box : null]));
+  return hand.filter((id) => {
+    const box = on.get(id) ?? null;
+    return box === null || !gone.has(box);
+  });
 }
 
 /** The inverters that an act takes away. `keep`: the strings that a person made stay, and their inverters too. */
 function boxesTaken(wiring: StudioWiring, then: RenewFor, keep: boolean): readonly BoxId[] {
   const all = wiring.boxes.map(({ id }) => id);
+  const stays = keep ? handTaken(wiring, then) : [];
   switch (then.to) {
     case 'offer':
       return keep ? [] : all;
@@ -48,9 +74,9 @@ function boxesTaken(wiring: StudioWiring, then: RenewFor, keep: boolean): readon
     case 'small':
       return then.free ? [] : all;
     case 'count':
-      return goingOf(wiring, then.count);
+      return goingOf(wiring, then.count, stays);
     case 'model':
-      return then.one === null ? goingOf(wiring, then.count) : [];
+      return then.one === null ? goingOf(wiring, then.count, stays) : [];
     case 'share':
     case 'without':
       return [];
@@ -92,7 +118,7 @@ export function shareAskOf(
     ...more,
   });
   const staying = (count: number) => {
-    const gone = new Set(goingOf(wiring, count));
+    const gone = new Set(goingOf(wiring, count, stays));
     return now.filter(({ was }) => was === undefined || !gone.has(was));
   };
   switch (then.to) {

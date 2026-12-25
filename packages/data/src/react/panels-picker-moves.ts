@@ -4,8 +4,8 @@ import {
   NO_PANEL_FILTER,
   type PanelsStepEvent,
   type PanelsStepState,
-  panelsInRows,
   type RowStop,
+  rowStopSaid,
   rowsRemade,
   wantKept,
 } from '@raylinea/domain';
@@ -99,24 +99,20 @@ function givePanel(
 ): void {
   const fresh = panelKindFrom(panel, aKey());
   let stop: RowStop | null = null;
-  commit((now, rules) => {
+  const kept = commit((now, rules) => {
     const kind = kindHeld(now, fresh) ?? fresh;
     const named = kindNamed(now, kind);
     const ready =
       named === null ? null : handReadyOf({ ...design, document: named }, id, state.hand?.others);
     if (named === null) return null;
     if (ready === null) return now;
-    const { rows, changes } = rowsWithKind(ready, kind.id);
-    const before = panelsInRows([ready.row, ...ready.others]);
-    const kept = [ready.row, ...ready.others].filter((row) =>
-      rows.every((each) => each.id !== row.id),
-    );
+    const { rows, changes, stop: less } = rowsWithKind(ready, kind.id);
     if (rows.length === 0) {
       stop = { why: 'no_room', with: null };
       return now;
     }
-    if (panelsInRows([...rows, ...kept]) < before) stop = { why: 'fewer', with: null };
+    stop = less;
     return rowsRemade(named, changes, rules);
   });
-  dispatch({ type: 'row_stop', stop });
+  dispatch({ type: 'row_stop', stop: rowStopSaid(stop, kept) });
 }

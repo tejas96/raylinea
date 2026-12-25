@@ -27,6 +27,7 @@ import { useSteelFrames } from './use-steel-frames';
 export function useSteelAround(input: {
   readonly here: boolean;
   readonly document: StudioDocument | null;
+  readonly asking: boolean;
   readonly latest: { readonly current: History<StudioDocument> | null };
   readonly system: (next: History<StudioDocument>) => void;
   readonly editable: boolean;

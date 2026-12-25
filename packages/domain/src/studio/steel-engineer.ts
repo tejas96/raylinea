@@ -1,5 +1,6 @@
 import type { StudioDocument } from './document';
 import { roofMaterialLike, roofOnSlab } from './panel-holds';
+import type { PanelRow } from './panels';
 import { panelsOf } from './panels-edit';
 import type { RoofMaterial } from './roof-material';
 import type { SteelFrame, SteelFrameId, SteelLimits, SteelReady, StudioSteel } from './steel';
@@ -11,6 +12,7 @@ import { handSidesOf } from './steel-hand-side';
 import type { SteelCardNote } from './steel-notes';
 import { frameMaterialOf, rowsOnFrames } from './steel-own-frames';
 import { type CardFrame, frameNamedBy, frameRaftersNamed, isOwnSizesSource } from './steel-ready';
+import { steelTablesOf, tablesCount } from './steel-tables';
 
 /**
  * The list an engineer checks: each line one fact and where it comes from — the
@@ -177,15 +179,18 @@ function rowNotes(
     const frame = frames.find((each) => each.id === row.frame);
     return (row.hand?.shield ?? frame?.shield) === false;
   });
+  const tables = steel === undefined ? null : steelTablesOf(document, steel);
+  const counted = (ids: readonly string[]) => (tables === null ? 0 : tablesCount(tables, ids));
+  const idsOf = (some: readonly PanelRow[]) => some.map(({ id }) => id);
   return [
     ...(least !== null && low.length > 0
-      ? [{ kind: 'low_edge', rows: low.length, leastM: least, named } as const]
+      ? [{ kind: 'low_edge', rows: counted(idsOf(low)), leastM: least, named } as const]
       : []),
     ...(under.length > 0
-      ? [{ kind: 'walk_under', rows: under.length, freeM: input.walkUnderFreeM } as const]
+      ? [{ kind: 'walk_under', rows: counted(idsOf(under)), freeM: input.walkUnderFreeM } as const]
       : []),
     ...(input.shieldAsked && unshielded.length > 0
-      ? [{ kind: 'shield', rows: unshielded.length } as const]
+      ? [{ kind: 'shield', rows: counted(unshielded.map(({ row }) => row)) } as const]
       : []),
   ];
 }

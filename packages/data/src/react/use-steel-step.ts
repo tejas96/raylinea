@@ -252,7 +252,7 @@ export function useSteelStep(input: SteelInput): {
   const floorDrawn = useSteelFloorDrawn(here, document, input.scene, foot);
   const hand = useSteelRows({
     ...{ here, state, dispatch, cardShown, answers: steels.answers, document, editable, commit },
-    ...{ latest: input.latest, facts: formats.steel, scene: input.scene, heat: input.heat },
+    ...{ latest: input.latest, formats, scene: input.scene, heat: input.heat },
     roofFacts: input.facts,
     ...{ tied, storm: stormSaid },
     ...{ walksLater: walks.screen.later, rods: floorDrawn.rods, acted },
@@ -266,6 +266,7 @@ export function useSteelStep(input: SteelInput): {
       source: () => source,
       hasSteel: () => steelChosen(latest()),
       asNow: () => card?.change?.lead === 'now',
+      given: () => back,
       yesOpen: () => card?.yesState === 'open',
       cardAlone: () => cardShown && state.foot === null,
       // The first walkway offer stands by itself at the foot: the way back is its *Not now*.

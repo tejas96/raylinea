@@ -13,7 +13,7 @@ import type {
   SightAt,
   StoodThing,
 } from '@raylinea/domain';
-import type { PanelCardView } from './panel-card-view';
+import type { PanelCardView, PanelWayPick } from './panel-card-view';
 import type { PanelCutView } from './panel-cut-view';
 import type { PanelOffered } from './panel-kind-of';
 import type { ShutView, WayView, WhyView } from './panel-place-view';
@@ -139,8 +139,8 @@ export interface PanelsMoves {
   readonly pickLie: (lie: PanelLie) => void;
   /** How the flat roofs hold their panels: each where its material allows it. */
   readonly pickHold: (hold: KnownHold) => void;
-  /** Upright or sideways, on every sloped roof. */
-  readonly pickWay: (way: 'upright' | 'sideways') => void;
+  /** Upright, sideways or whichever fits the most, on every sloped roof. */
+  readonly pickWay: (way: PanelWayPick) => void;
   /** Panels go on the shady places too, on every roof of the card. */
   readonly useShady: () => void;
   /** A side of a sloped roof turned on or off; the last one on stays on. */

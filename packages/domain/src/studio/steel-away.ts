@@ -12,7 +12,7 @@ import {
   type SteelRow,
 } from './steel';
 import { framesByPlace, rowsFramed, steelOf } from './steel-rows-framed';
-import { steelRowNumberOf, steelTablesOf } from './steel-tables';
+import { tableNumbersOf } from './steel-tables';
 
 /**
  * What changed under the steel while the Structure step was away. Each row
@@ -52,7 +52,7 @@ export const NO_STEEL_AWAY: SteelAway = { fresh: [], kept: [], older: [], gone: 
 
 /**
  * What the note names, by each row's number as All steel says it — its table's place among the steel's
- * tables, from 1 (`steelRowNumberOf`), the steel as the note's answer writes it, so a row new since the
+ * tables, from 1 (`tableNumbersOf`), the steel as the note's answer writes it, so a row new since the
  * yes takes the number it will stand at — rows gone counted.
  */
 export interface SteelAwayNumbers {
@@ -68,17 +68,11 @@ export interface SteelAwayNumbers {
  * every table, so no two rows share a number.
  */
 export function steelAwayNumbered(document: StudioDocument, away: SteelAway): SteelAwayNumbers {
-  const seen = steelAwaySeen(document, () => true);
-  const tables = seen.steel === undefined ? null : steelTablesOf(seen, seen.steel);
-  let past = tables?.leads.length ?? 0;
-  const numberOf = (id: string) => {
-    const number = tables === null ? null : steelRowNumberOf(tables, id);
-    if (number !== null) return number;
-    past += 1;
-    return past;
-  };
+  const numberOf = tableNumbersOf(steelAwaySeen(document, () => true));
   // Two rows of one table share its number: said once.
-  const numbers = (ids: readonly string[]) => [...new Set(ids.map(numberOf))];
+  const numbers = (ids: readonly string[]) => [
+    ...new Set(ids.flatMap((id) => numberOf.get(id) ?? [])),
+  ];
   return {
     fresh: numbers(away.fresh),
     kept: numbers(away.kept),
@@ -108,11 +102,13 @@ function awayListOf(mine: SteelRow, now: SteelLaidNow): 'fresh' | 'kept' | 'olde
   return read === 'here' ? 'kept' : 'older';
 }
 
-/** What changed while the step was away; nothing for a design with no steel chosen yet. */
+/** What changed while the step was away; nothing for a design with no steel chosen yet, or with no panels. */
 export function steelAwayOf(document: StudioDocument): SteelAway {
   const steel = steelOf(document);
   if (steel === null) return NO_STEEL_AWAY;
   const { rows, kinds } = panelsOf(document);
+  // With no panels left the step itself says to put them first.
+  if (rows.length === 0) return NO_STEEL_AWAY;
   const specOf = new Map(kinds.map((kind) => [kind.id, kind.spec]));
   const own = new Map(steel.rows.map((row) => [row.row, row]));
   const frameFor = framesByPlace(steel, rows);

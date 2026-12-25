@@ -7,7 +7,6 @@ import {
   type PanelWant,
   pairedCount,
   panelStartOf,
-  panelsInRows,
   panelsOf,
   type RoofOffer,
   type RowDraft,
@@ -30,7 +29,7 @@ import {
 } from './panel-card-of';
 import { planOf } from './panel-card-plan';
 import { groundsOf, picturesOf, sideTilesOf } from './panel-card-tiles';
-import type { PanelCardView } from './panel-card-view';
+import type { PanelCardView, PanelWayPick } from './panel-card-view';
 import { changeOf } from './panel-change-of';
 import type { RoofChoices, RoofToLay } from './panels-asks';
 import type { CardAsks } from './use-card-asks';
@@ -58,11 +57,8 @@ type LayoutOf = (wanted: LayoutWanted) => LayoutRead;
 /** How many panels the need comes to on the picked layout; `null` while it is not known yet. */
 export function cardStartOf(input: CardInput, asks: CardAsks, layoutOf: LayoutOf) {
   const { card } = input.state;
-  // Rows that stand there already say how many, but where another panel asks the need again.
-  const standing =
-    input.document === null
-      ? null
-      : wantStanding(panelsOf(input.document), card.on, card.changes === 'panel');
+  // Rows that stand there already say how many.
+  const standing = input.document === null ? null : wantStanding(panelsOf(input.document), card.on);
   if (standing !== null && card.changes !== null) return standing;
   const [picked] = asks.lies;
   const layout = picked === undefined ? 'coming' : layoutOf(picked.wanted);
@@ -122,7 +118,6 @@ function choicesIn(
   input: CardInput,
   asks: CardAsks,
   { reads, layout, countOn, count, perPanel }: Counted,
-  rows: readonly RowDraft[],
 ): Pick<PanelCardView, 'pictures' | 'lieFlat' | 'sides' | 'holds' | 'ways'> {
   const framed = asks.roofs.filter(({ hold }) => hold !== null && hold !== 'flat_on');
   const { document, scene } = input;
@@ -156,7 +151,7 @@ function choicesIn(
   return {
     ...none,
     sides: sideTilesOf({ layout, count, kind, document, scene }),
-    ways: asks.roofs.some(({ sloped }) => sloped) ? wayMost(asks, rows) : null,
+    ways: asks.roofs.some(({ sloped }) => sloped) ? { now: wayChosen(asks) } : null,
   };
 }
 
@@ -208,10 +203,16 @@ export function cardOf(
     plan: planOf(document, input.scene),
     change: changeOf({
       ...{ card: state.card, document, scene: input.scene, asks, panel },
-      next: layout === null ? null : { rows, groundOf: groundsOf(layout), count, kwp: figures.kwp },
+      next:
+        layout === null
+          ? null
+          : {
+              ...{ rows, groundOf: groundsOf(layout), count, kwp: figures.kwp },
+              fits: counted.fits,
+            },
     }),
     sunNorth: input.southern,
-    ...choicesIn(input, asks, counted, rows),
+    ...choicesIn(input, asks, counted),
     ...figures,
     lines,
     noWayUp: roofNamesOf(
@@ -245,10 +246,12 @@ function holdsShown(framed: readonly RoofToLay[]): PanelCardView['holds'] {
   return { now: first.hold, options: [...new Set(options)], flat: false };
 }
 
-/** Upright or sideways on a sloped roof: a person's choice, else what most of its panels are. */
-function wayMost(asks: CardAsks, rows: readonly RowDraft[]): 'upright' | 'sideways' {
-  const chosen = asks.asks.find((ask) => ask.way !== undefined)?.way;
-  if (chosen !== undefined) return chosen === 'sideways' ? 'sideways' : 'upright';
-  const of = (way: string) => panelsInRows(rows.filter((row) => row.way === way));
-  return of('sideways') > of('upright') ? 'sideways' : 'upright';
+/** The way a person chose for the sloped roofs, *Best fit* while nobody did; `null` where the roofs differ. */
+function wayChosen({ asks, roofs }: CardAsks): PanelWayPick | null {
+  const sloped = new Set(roofs.flatMap(({ roof, sloped: is }) => (is ? [roof.id] : [])));
+  const ways = new Set(asks.flatMap(({ on, way }) => (sloped.has(on) ? [way ?? 'best'] : [])));
+  const [way, ...others] = ways;
+  if (way === undefined || others.length > 0) return null;
+  if (way === 'upright') return 'upright';
+  return way === 'sideways' ? 'sideways' : 'best';
 }

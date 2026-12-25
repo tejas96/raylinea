@@ -9,6 +9,7 @@ import {
 } from '@raylinea/domain';
 import {
   type HandReady,
+  numberMovesMany,
   rowNumbersOf,
   rowsMadeAlike,
   rowsNumberHeld,
@@ -46,7 +47,7 @@ export function useRowNumbers(
   const { shown: held, now, set } = useHeldNow<NumberHeld>();
   const open = hand?.mode === 'numbers';
   const forAll = hand?.forAll === true;
-  const many = forAll || (hand?.others.length ?? 0) > 0;
+  const many = ready !== null && numberMovesMany(ready, forAll);
   const view = useMemo((): RowNumbersView | null => {
     if (!open || ready === null) return null;
     const rows = held?.rows ?? [];
@@ -85,7 +86,7 @@ export function useRowNumbers(
   const moves: RowNumberMoves = {
     slideNumber: (key, value) => {
       if (!free || ready === null) return;
-      // Several rows are checked once, on the release: while it slides they only move.
+      // Several rows, or a table of several, are checked once, on the release: while it slides they only move.
       const next = many
         ? { rows: rowsNumberHeld(ready, key, value, forAll), stop: null }
         : rowsNumberSet(ready, key, value, false);

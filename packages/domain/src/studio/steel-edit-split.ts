@@ -27,6 +27,11 @@ export interface RowCut {
   readonly toM: number;
 }
 
+/** Which half of a split row makes the room for the gap: each its own part of it, or one of them alone. */
+export type SplitBy = 'both' | 'first' | 'second';
+/** In the order they are tried. */
+export const SPLIT_BY: readonly SplitBy[] = ['both', 'first', 'second'];
+
 /** A slab joint's cut, with where it crosses the row's middle line and the row's way along itself. */
 export interface SlabJointCut extends RowCut {
   readonly at: GroundPoint;
@@ -106,8 +111,10 @@ export function slabJointCutOf(
 /**
  * *Split it*: the row as two at `cut.first` columns, by the Panels step's split — each half takes its
  * own steel — then each half moved only as far as the gap needs, so the stretch the cut names stands in
- * it with half of `apartM` clear each side, its steel in step with it. The same design where the cut
- * leaves no two halves (a row one panel wide, a half with no panel); `null` past the rows a design holds.
+ * it with half of `apartM` clear each side, its steel in step with it. `by`: with one half giving way
+ * alone, the gap is as wide and the other half stands nearer the stretch, at most at its edge. The same
+ * design where the cut leaves no two halves (a row one panel wide, a half with no panel); `null` past the
+ * rows a design holds.
  */
 export function steelSplitAtJoint(
   document: StudioDocument,
@@ -117,6 +124,7 @@ export function steelSplitAtJoint(
   cut: RowCut,
   apartM: number,
   rules: WiringRules,
+  by: SplitBy = 'both',
 ): StudioDocument | null {
   const pieces = rowSplit(row, lay, newId, cut.first);
   if (pieces.length < 2) return document;
@@ -127,9 +135,10 @@ export function steelSplitAtJoint(
   const end = cut.first * pitchOf(lay) - lay.gapM;
   const start = cut.first * pitchOf(lay);
   const clear = apartM / 2;
-  const ways = [Math.min(0, cut.fromM - clear - end), Math.max(0, cut.toM + clear - start)];
+  const [back, on] = [Math.min(0, cut.fromM - clear - end), Math.max(0, cut.toM + clear - start)];
+  const over = { both: 0, first: -Math.min(on, clear), second: Math.min(-back, clear) }[by];
   const moved = pieces.map((piece, i) => {
-    const way = ways[i] ?? 0;
+    const way = (i === 0 ? back : on) + over;
     return rowMovedTo(piece, {
       east: piece.at.east + u.east * way,
       north: piece.at.north + u.north * way,
@@ -166,6 +175,7 @@ export function steelTableSplitAt(
   { lead, atM }: { readonly lead: string; readonly atM: number },
   { newId, apartM }: { readonly newId: () => string; readonly apartM: number },
   rules: WiringRules,
+  by: SplitBy = 'both',
 ): StudioDocument | null {
   const { rows, kinds } = panelsOf(document);
   const first = rows.find((row) => row.id === lead);
@@ -187,7 +197,7 @@ export function steelTableSplitAt(
     // The rows behind are cut where the front line was, not where the bars' join stood.
     if (front) placeM = fromM + cut.first * pitchOf(lay);
     const id = newId();
-    now = steelSplitAtJoint(now, row, lay, id, cut, wideM, rules);
+    now = steelSplitAtJoint(now, row, lay, id, cut, wideM, rules, by);
     from.set(row.id, { row, column: 0 }).set(id, { row, column: cut.first });
   }
   return now === null ? null : handsShared(document, now, from);

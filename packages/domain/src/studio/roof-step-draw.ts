@@ -16,6 +16,7 @@ import { draftSpot } from './roof-snap-spot';
 import {
   type DraftLeft,
   idle,
+  type RoofStepEvent,
   type RoofStepOutcome,
   type RoofStepState,
   stay,
@@ -122,9 +123,12 @@ export function tapped(
   );
   if (tap.kind === 'same') return stay(state);
   if (tap.kind === 'refused') return stay({ ...state, refused: tap.refusal });
-  // A new corner after the trash: the wiped corners are behind it, and Undo no longer brings them.
+  // A new corner after the trash: the wiped corners are behind it, and Undo no longer brings them. A
+  // shape begun anew is the person's own, no longer the thing's.
+  const { thing, ...own } = state;
   return stay({
-    ...state,
+    ...own,
+    ...(thing === undefined || state.corners.length === 0 ? {} : { thing }),
     corners: tap.corners,
     pointer: null,
     spot: null,
@@ -134,15 +138,15 @@ export function tapped(
 }
 
 /**
- * A fresh drawing: no corners yet, the magnet as picked. `faces`: the roof whose next face is
- * drawn by hand; a face is never drawn on the bare grid's whole metres.
+ * A drawing from these corners, none for a fresh one, the magnet as picked. `faces`: the roof whose next
+ * face is drawn by hand; a face is never drawn on the bare grid's whole metres.
  */
 export function drawing(
   magnet: boolean,
   corners: readonly GroundPoint[] = [],
   grid = false,
   faces?: number,
-): RoofStepState {
+): Drawing {
   return {
     kind: 'drawing',
     corners,
@@ -195,38 +199,66 @@ export function onGrid(
   };
 }
 
-/** Stop drawing: the corners go, and the one Undo after takes them up again. */
-export function stopped(state: RoofStepState): RoofStepOutcome {
-  // Lines left loose go with the drawing, and come back with it.
-  const loose = state.kind === 'drawing' ? (state.lines?.loose.length ?? 0) : 0;
-  if (state.kind !== 'drawing' || (state.corners.length === 0 && loose === 0)) {
-    return stay(idle(null, roofHeld(state)));
-  }
-  const left: DraftLeft = {
-    corners: state.corners,
-    magnet: state.magnet,
-    grid: state.grid ?? false,
-    ...(state.faces === undefined ? {} : { faces: state.faces }),
-    ...(state.lines === undefined || loose === 0 ? {} : { lines: state.lines }),
-  };
-  return stay({ kind: 'idle', roof: null, picked: null, said: null, left });
+/**
+ * The pencil, or a roof drawn from given corners. After a drawing stopped with corners placed, the pencil
+ * starts anew with that one behind it: Undo still takes it up again, until the next corner.
+ */
+export function drawn(
+  state: RoofStepState,
+  { magnet, grid, corners, thing }: Extract<RoofStepEvent, { kind: 'draw' }>,
+): RoofStepOutcome {
+  if (state.kind === 'drawing' && corners === undefined) return stay(state);
+  const from = thing === undefined ? {} : { thing };
+  return stay({ ...drawing(magnet, corners, grid), ...from, wiped: behindOf(state) });
 }
 
-/** Undo while drawing, or just after stopping: the last corner goes, or what was wiped comes back. */
+/** The drawing Undo would take up again: the one in hand, else the one it wiped or that stopped before it. */
+function behindOf(state: RoofStepState): DraftLeft | null {
+  if (state.kind === 'idle') return state.left ?? null;
+  if (state.kind !== 'drawing') return null;
+  const loose = state.lines?.loose.length ?? 0;
+  return state.corners.length === 0 && loose === 0 ? state.wiped : draftLeftOf(state);
+}
+
+/** What a drawing leaves for Undo: its corners, and the lines that wait loose with them. */
+function draftLeftOf(state: Drawing): DraftLeft {
+  const { corners, magnet, grid = false, faces, lines, thing } = state;
+  return {
+    ...{ corners, magnet, grid },
+    ...(faces === undefined ? {} : { faces }),
+    ...(lines === undefined || lines.loose.length === 0 ? {} : { lines }),
+    ...(thing === undefined ? {} : { thing }),
+  };
+}
+
+/** The trash while drawing: every corner goes, drawing goes on, and Undo brings them back. */
+export const wiped = (state: Drawing): RoofStepState =>
+  state.corners.length < 2
+    ? state
+    : { ...state, corners: [], wiped: draftLeftOf(state), spot: null, refused: null };
+
+/**
+ * Stop drawing: the corners go, and Undo takes them up again, which the bar says; with none placed yet, the
+ * drawing behind it. Lines left loose go with the drawing, and come back with it. A thing it was drawn from
+ * stands as it did.
+ */
+export function stopped(state: RoofStepState): RoofStepOutcome {
+  const left = state.kind === 'drawing' ? behindOf(state) : null;
+  if (left === null) return stay(idle(null, roofHeld(state)));
+  const said = { kind: 'drawing_stopped' } as const;
+  return stay({ kind: 'idle', roof: null, picked: null, said, left });
+}
+
+/** Undo while drawing, or just after stopping: the last corner goes, or what was wiped or stopped comes back. */
 export function cornerUndone(state: RoofStepState): RoofStepOutcome {
   if (state.kind === 'idle' && state.left) {
-    const back = drawing(
-      state.left.magnet,
-      state.left.corners,
-      state.left.grid ?? false,
-      state.left.faces,
-    );
-    const lines = state.left.lines;
-    return stay(lines === undefined || back.kind !== 'drawing' ? back : { ...back, lines });
+    return stay({ ...drawing(state.left.magnet), ...state.left });
   }
   if (state.kind !== 'drawing') return stay(state);
   if (state.corners.length === 0 && state.wiped !== null) {
-    return stay({ ...state, corners: state.wiped, wiped: null, refused: null });
+    // It goes on with the magnet as it is now.
+    const { magnet } = state;
+    return stay({ ...state, ...state.wiped, magnet, wiped: null, refused: null });
   }
   return stay({ ...state, corners: state.corners.slice(0, -1), refused: null, undone: true });
 }

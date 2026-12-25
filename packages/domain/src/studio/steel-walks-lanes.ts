@@ -158,7 +158,7 @@ export function rowLanesOf(
       Math.min(...laid.map((l) => l.u[0])),
       Math.max(...laid.map((l) => l.u[1])),
     ] as const;
-    const numbers = rows.map((row) => row.number).sort((p, q) => p - q);
+    const numbers = [...new Set(rows.map((row) => row.number))].sort((p, q) => p - q);
     const tall = rows.some((row) => row.tall);
     for (const pu of [us[0] - off, us[1] + off]) {
       push({ why: 'beside', rows: numbers, freeM: null, tall }, at(pu, vs[0]), at(pu, vs[1]));

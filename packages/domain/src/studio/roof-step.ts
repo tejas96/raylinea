@@ -8,12 +8,13 @@ import { copied, deleted } from './roof-step-copy';
 import { dragged, grabbed, placeSaid, released } from './roof-step-drag';
 import {
   cornerUndone,
-  drawing,
+  drawn,
   drawTargetsOf,
   roofHeld,
   spotAt,
   stopped,
   tapped,
+  wiped,
 } from './roof-step-draw';
 import { faceClosed, facesDrawn } from './roof-step-faces';
 import {
@@ -82,10 +83,7 @@ function inState<K extends RoofStepState['kind']>(
 }
 
 const ON: Handlers = {
-  draw: (state, { magnet, grid, corners }) =>
-    state.kind === 'drawing' && corners === undefined
-      ? stay(state)
-      : stay(drawing(magnet, corners ?? [], grid ?? false)),
+  draw: drawn,
   draw_faces: facesDrawn,
   type_size: typingOpened,
   type_entry: (state, event) => inState(state, 'typing', (typing) => typingEntered(typing, event)),
@@ -107,12 +105,7 @@ const ON: Handlers = {
       return stay({ ...held, magnet, spot: spotAt({ ...held, magnet }, pointer, targets) });
     });
   },
-  wipe: (state) =>
-    inState(state, 'drawing', (held) =>
-      held.corners.length < 2
-        ? stay(held)
-        : stay({ ...held, corners: [], wiped: held.corners, spot: null, refused: null }),
-    ),
+  wipe: (state) => inState(state, 'drawing', (held) => stay(wiped(held))),
   delete_roof: deleted,
   make: kindMade,
   join: joinedIn,

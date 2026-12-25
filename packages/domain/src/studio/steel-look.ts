@@ -2,6 +2,7 @@ import type { Roof, StudioDocument } from './document';
 import { roofTakesPanels, rowsHeldWrong } from './panel-held';
 import { roofMaterialLike } from './panel-holds';
 import { isKnownHold, type KnownHold } from './panel-layout';
+import type { PanelRow } from './panels';
 import { panelsOf } from './panels-edit';
 import type { RoofFacts } from './roof-levels';
 import type { FootKind, SteelFrame, SteelRow, StudioSteel } from './steel';
@@ -13,7 +14,7 @@ import { type SteelLookNote, steelNotesToLook } from './steel-notes';
 import type { SteelGround } from './steel-ready';
 import { readyFramesFor } from './steel-ready-roofs';
 import { steelOf } from './steel-rows-framed';
-import { steelTablesOf } from './steel-tables';
+import { steelTablesOf, tablesCount } from './steel-tables';
 
 /**
  * What the design itself says is still to put right under steel that stands, with no maker asked: rows
@@ -73,23 +74,31 @@ export function steelUnweighed(document: StudioDocument, steel: StudioSteel): bo
   return steelRowsStanding({ ...document, steel }).some((row) => waits.has(row.frame));
 }
 
-/** The rows with steel held in a way their roof does not take, one note a hold. */
-function holdNotes(document: StudioDocument, facts: RoofFacts): SteelLookNote[] {
+/** The tables with rows held in a way their roof does not take, one note a hold. */
+function holdNotes(
+  document: StudioDocument,
+  steel: StudioSteel,
+  facts: RoofFacts,
+): SteelLookNote[] {
   const standing = new Set(steelRowsStanding(document).map((row) => row.row));
-  const wrong = new Map<KnownHold, string[]>();
+  const wrong = new Map<KnownHold, PanelRow[]>();
   for (const row of rowsHeldWrong(document, facts)) {
     if (!standing.has(row.id)) continue;
-    wrong.set(row.hold, [...(wrong.get(row.hold) ?? []), row.on]);
+    wrong.set(row.hold, [...(wrong.get(row.hold) ?? []), row]);
   }
   if (wrong.size === 0) return [];
   const framed = roofsFramed(document, facts);
-  return [...wrong].map(([hold, roofs]) => {
-    const roof = roofs.find((on) => framed.has(on));
+  const tables = steelTablesOf(document, steel);
+  return [...wrong].map(([hold, rows]) => {
+    const roof = rows.find(({ on }) => framed.has(on))?.on;
     return {
       kind: 'hold',
       hold,
-      rows: roofs.length,
-      roof: roof ?? (roofs[0] as string),
+      rows: tablesCount(
+        tables,
+        rows.map(({ id }) => id),
+      ),
+      roof: roof ?? (rows[0] as PanelRow).on,
       fits: roof !== undefined,
     };
   });
@@ -99,7 +108,7 @@ function holdNotes(document: StudioDocument, facts: RoofFacts): SteelLookNote[] 
 export function steelLooksOf(document: StudioDocument, facts: RoofFacts): readonly SteelLookNote[] {
   const steel = steelOf(document);
   if (steel === null) return [];
-  const notes = holdNotes(document, facts);
+  const notes = holdNotes(document, steel, facts);
   if (steelUnweighed(document, steel)) notes.push({ kind: 'weights' });
   const bare = rowsBare(document, steel).filter((row) => isKnownHold(row.hold));
   if (bare.length === 0) return notes;

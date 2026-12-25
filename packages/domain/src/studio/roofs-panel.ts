@@ -53,13 +53,8 @@ export type RoofsPanelEvent =
   | { readonly kind: 'roofs' }
   /** ×, Esc, a tap outside, the phone's back: what is open closes, back to the sheet under it. */
   | { readonly kind: 'close' }
-  /** Everything closes: an act that must show on the model, or a roof's sheet taking the place. */
+  /** Everything closes: an act that must show on the model or say itself at the foot, or a roof's sheet taking the place. */
   | { readonly kind: 'close_all' }
-  /**
-   * A roof deleted from the list: the list stays open while roofs are `left`, so they can be
-   * deleted one after another; with none left it closes.
-   */
-  | { readonly kind: 'deleted'; readonly left: number }
   /** What the roof is made of, tapped in its sheet: the picker opens over it. */
   | { readonly kind: 'material'; readonly roof: number }
   | { readonly kind: 'mode'; readonly mode: PickerMode }
@@ -78,10 +73,6 @@ export function roofsPanelAfter(state: RoofsPanel, event: RoofsPanelEvent): Roof
     case 'close':
     case 'close_all':
       return ROOFS_PANEL_START;
-    case 'deleted':
-      return state.open === 'roofs' && event.left > 0
-        ? { open: 'roofs', lit: null }
-        : ROOFS_PANEL_START;
     case 'material':
       return {
         open: 'picker',

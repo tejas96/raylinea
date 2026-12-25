@@ -3,6 +3,7 @@ import type { PictureStamp, StudioDocument } from './document';
 import type { GroundPoint } from './ground';
 import type { PictureChoice } from './pictures';
 import type { DragResult } from './roof-check';
+import type { DraftLeft } from './roof-draft-left';
 import type { DraftRefusal } from './roof-draw';
 import type { LengthEntry, LengthInHand } from './roof-entry';
 import type { RoofGrip } from './roof-grip';
@@ -18,6 +19,7 @@ import type { TypedSize } from './roof-type';
 import type { StudioStep } from './steps';
 import type { StudioChange } from './studio-change';
 
+export type { DraftLeft } from './roof-draft-left';
 export type { RoofGrip } from './roof-grip';
 export type { LineEndMover, LineRef, LinesInHand } from './roof-line-hand';
 export type { RoofApart, RoofBecame, RoofPlacing, RoofSaid } from './roof-said';
@@ -58,8 +60,8 @@ export type RoofStepState =
       readonly refused: DraftRefusal | null;
       /** The magnet guides the next corner: the person's pick, and off while Alt is held. */
       readonly magnet: boolean;
-      /** The corners the trash wiped: Undo brings them back, until the next corner. */
-      readonly wiped: readonly GroundPoint[] | null;
+      /** What the trash wiped, or a drawing stopped before this one: Undo brings it back, until the next corner. */
+      readonly wiped: DraftLeft | null;
       /**
        * Undo has taken a corner off in this drawing: its place in the tools stays until the drawing
        * ends, dim with nothing left to take, so the tool above never slides under the finger.
@@ -72,6 +74,8 @@ export type RoofStepState =
        * and pull to its outline and the faces drawn before; it closes into a face of the roof.
        */
       readonly faces?: number;
+      /** The thing of the Objects step this roof is drawn from, by id: it goes only as the roof closes. */
+      readonly thing?: string;
       /** How near a spot must come to snap, in metres: the screen's reach as last told. */
       readonly reach?: number;
       /** Lines traced on a roof this time; absent until the first is finished. */
@@ -103,17 +107,6 @@ export type RoofStepState =
       readonly lineEnd?: LineEndMover;
     };
 
-/** A drawing stopped with corners placed: what Undo takes up again. */
-export interface DraftLeft {
-  readonly corners: readonly GroundPoint[];
-  readonly magnet: boolean;
-  readonly grid?: boolean;
-  /** The roof whose face was drawn. */
-  readonly faces?: number;
-  /** The lines that waited loose. */
-  readonly lines?: LinesInHand;
-}
-
 export const ROOF_STEP_START: RoofStepState = {
   kind: 'idle',
   roof: null,
@@ -128,9 +121,11 @@ export type RoofStepEvent =
       readonly grid?: boolean;
       /**
        * A drawing that starts with these corners, ready for Close shape: a stair or lift room the
-       * Objects step found, its outline from the scan (owner ruling).
+       * Objects step found, its outline from the scan (owner ruling), or a thing made a roof.
        */
       readonly corners?: readonly GroundPoint[];
+      /** The thing made a roof, by id. */
+      readonly thing?: string;
     }
   /** Draw the faces of an Any-shape roof by hand: the next face of roof `roof` starts. */
   | { readonly kind: 'draw_faces'; readonly roof: number; readonly magnet: boolean }

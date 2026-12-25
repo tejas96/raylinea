@@ -18,6 +18,7 @@ export function SiteMapScreen({ whole = false }: { whole?: boolean }) {
       {GOOGLE_MAPS_KEY === undefined || host.point === null ? null : (
         <SiteMapTiles
           pin={host.point}
+          shown={host.shown}
           onMove={host.moved}
           onFailed={host.failed}
           mapKey={GOOGLE_MAPS_KEY}

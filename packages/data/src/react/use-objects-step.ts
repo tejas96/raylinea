@@ -72,7 +72,7 @@ export interface ObjectsInput {
   readonly groundAt: GroundReader;
   /** Into the Roof step, drawing a roof — from these corners, ready for Close shape, if any. */
   /** `false` when the Roof step could not start drawing (a sheet that would not close). */
-  readonly toRoof: (corners: readonly GroundPoint[] | null) => boolean;
+  readonly toRoof: (corners: readonly GroundPoint[] | null, thing?: string) => boolean;
   /** A change was refused for the save's size: the design is full; and that note put away. */
   readonly designFull: boolean;
   readonly closeFull: () => void;

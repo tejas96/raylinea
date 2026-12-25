@@ -36,7 +36,7 @@ export function SiteMapTiles({
   whole = false,
 }: {
   pin: Coordinate;
-  /** Counts the times the map is told the pin again though the pin did not change (a refused move). */
+  /** Counts the times the map is told the pin: it goes back to it even where the pin did not change. */
   shown?: number;
   onMove: (point: Coordinate) => void;
   onFailed: () => void;

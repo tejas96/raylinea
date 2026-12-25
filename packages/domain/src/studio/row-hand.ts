@@ -30,11 +30,20 @@ export interface RowShade {
 }
 
 /** Why a row went no further: what stands there, by id. */
-export interface RowStop {
-  /** `no_room`: no free place for what was asked; `fewer`: not all of its panels fit there. */
-  readonly why: PanelFaultWhy | 'locked' | 'no_room' | 'fewer';
-  readonly with: string | null;
-}
+export type RowStop =
+  /** `no_room`: no free place for what was asked. */
+  | { readonly why: PanelFaultWhy | 'locked' | 'no_room'; readonly with: string | null }
+  /** The rows in hand lost panels that do not fit there: so many are `left` of the `of` they held. */
+  | {
+      readonly why: 'fewer';
+      readonly with: null;
+      readonly left: number;
+      readonly of: number;
+    };
+
+/** What is said of a change that was tried: panels are lost only where it was kept. */
+export const rowStopSaid = (stop: RowStop | null, kept: boolean): RowStop | null =>
+  stop?.why === 'fewer' && !kept ? null : stop;
 
 export interface RowHand {
   /** The row picked, by id. */

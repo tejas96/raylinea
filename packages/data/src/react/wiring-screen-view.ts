@@ -277,8 +277,8 @@ export interface WiringScreen {
   readonly said: WiringSaid | null;
   /** What waits for a person's look: the amber dot in the step list. */
   readonly toCheck: number;
-  /** A press for a new share of the roof came to nothing: it cannot be, or it could not be worked out. */
-  readonly notShared: 'refused' | 'failed' | null;
+  /** A press for a new share of the roof came to nothing: it cannot be, it could not be worked out, or it is the one that stands. */
+  readonly notShared: 'refused' | 'failed' | 'same' | null;
   /** The step that sent a person here to move an inverter: *Done* leads back to it. */
   readonly leadsBack: boolean;
   readonly moves: WiringMoves;

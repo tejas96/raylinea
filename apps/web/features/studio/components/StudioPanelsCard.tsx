@@ -95,13 +95,13 @@ function Holds({ card, moves, words }: CardFacts) {
   );
 }
 
-/** Upright or along the roof, on sloped roofs. */
+/** Whichever way fits the most, upright, or along the roof, on sloped roofs. */
 function Ways({ card, moves, words }: CardFacts) {
   if (card.ways === null) return null;
-  const ways = ['upright', 'sideways'] as const;
+  const ways = ['best', 'upright', 'sideways'] as const;
   return (
     <SegmentedControl
-      value={card.ways}
+      value={card.ways.now ?? ''}
       ariaLabel={words.panel.wayHow}
       options={ways.map((way) => ({ value: way, label: words.panel.way(way) }))}
       onChange={(value) => {
@@ -164,9 +164,12 @@ function CardHead({ card, words, view, onView, moves, phone }: CardFacts) {
   );
 }
 
-/** The yes: how many panels it places. It rests until the layout is there, and says no more than it does. */
+/**
+ * The yes: how many panels it places. It rests until the layout is there and while every row stays, and says
+ * no more than it does.
+ */
 function PlaceButton({ card, moves, words }: CardFacts) {
-  const waits = card.status !== 'laid' || card.count === 0;
+  const waits = card.status !== 'laid' || card.count === 0 || card.change?.rests != null;
   const from = card.change?.from ?? 0;
   const label: TranslatedText =
     from > 0 && !waits
@@ -177,6 +180,20 @@ function PlaceButton({ card, moves, words }: CardFacts) {
       {label}
     </Button>
   );
+}
+
+/** The one line beside what the panels make: why the yes rests, before what is only good to know. */
+function FirstLine({ card, moves, words, phone, units }: CardFacts) {
+  const rests = card.change?.rests ?? null;
+  if (rests !== null)
+    return (
+      <span className="hg-panels-said-line">
+        <ShellGlyph name="info" size="sm" tone="secondary" />
+        <span className="hg-panels-line">{words.panel.layoutRests(rests)}</span>
+      </span>
+    );
+  if (card.lines.length === 0) return null;
+  return <CardLine {...{ card, moves, words: words.panel, phone, units }} />;
 }
 
 /** The offer: its head, its pictures, how the roof holds it, and how many. */
@@ -217,7 +234,7 @@ function OfferPage({
 function CardFoot({ lines, tucked, ...facts }: CardFacts & { lines: boolean; tucked: boolean }) {
   const { card, moves, words, phone, units } = facts;
   const said = { card, moves, words: words.panel, phone, units };
-  const line = lines || tucked || card.lines.length === 0 ? null : <CardLine {...said} />;
+  const line = lines || tucked ? null : <FirstLine {...facts} />;
   // A phone has no room for what they do for the customer beside More room, nor beside the rows' switch,
   // where it stands with what they make; no screen has it for the words beside the switch, so they stand
   // over it and the card keeps its height.

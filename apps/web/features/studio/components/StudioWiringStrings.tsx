@@ -10,7 +10,7 @@ import {
   WiringFailed,
 } from './StudioWiringCard';
 import { StringDot, StringPill, WiringAct, WiringNote, WiringRow } from './StudioWiringParts';
-import { batteriesSaid } from './wiring-name';
+import { batteriesSaid, notSharedSaid } from './wiring-name';
 
 /** A string in the list of all: its panels, where it ends and its cable; a press opens it and the view goes to it. */
 function StringLine({ row, facts }: { row: StringRow; facts: WiringFacts }) {
@@ -61,7 +61,7 @@ export function StudioWiringStrings({
   /** Small inverters alone stand: with no inverter to open, their battery opens from here. */
   small: boolean;
 }) {
-  const { moves, editable } = facts.studio.wiring;
+  const { moves, editable, notShared } = facts.studio.wiring;
   const words = facts.words.wiring;
   const all = strings.reduce((sum, { panels }) => sum + panels, 0);
   const lines = strings.filter(({ where }) => where === null).length;
@@ -92,6 +92,10 @@ export function StudioWiringStrings({
           : null
       }
     >
+      {notShared === 'failed' ? <WiringFailed facts={facts} /> : null}
+      {notShared === null || notShared === 'failed' ? null : (
+        <WiringNote tone="info" title={notSharedSaid(notShared, words)} line={null} />
+      )}
       <ul className="hg-wiring-list">
         {strings.map((row) => (
           <StringLine key={row.id} {...{ row, facts }} />
@@ -125,7 +129,7 @@ export function StudioWiringRenew({
   const { renew } = facts.words.wiring.offer;
   const own = strings.length;
   const all = batteriesSaid(batteries.all, facts);
-  if (!stay || own === 0) {
+  if (stay.length === 0) {
     return (
       <WiringCard
         facts={facts}
@@ -153,9 +157,9 @@ export function StudioWiringRenew({
   const choices: readonly WiringChoice<'keep' | 'all'>[] = [
     {
       key: 'keep',
-      title: renew.keep(own),
-      line: renew.keepWhy(batteriesSaid(batteries.keep, facts)),
-      art: <StringDots strings={strings} />,
+      title: renew.keep(stay.length),
+      line: renew.keepWhy(batteriesSaid(batteries.keep, facts), own - stay.length),
+      art: <StringDots strings={stay} />,
     },
     { key: 'all', title: renew.all, line: renew.allWhy(all) },
   ];

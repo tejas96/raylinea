@@ -10,6 +10,7 @@ import type {
 } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import { shownAsSent } from './assembled';
+import { listOf } from './list-of';
 
 type T = Translator['t'];
 
@@ -55,6 +56,13 @@ const KIND = {
   joinedWith: /*i18n*/ { id: 'Joined with {roof}' },
   copied: /*i18n*/ { id: 'Copy of {roof} · drag it onto its house' },
   deleted: /*i18n*/ { id: '{name} deleted · Undo brings it back' },
+  /* `what`: a list, "Upper floor, 9 panels, steel and wiring". */
+  deletedWith: /*i18n*/ { id: '{name} deleted with {what} · Undo brings it back' },
+  goneRoofs: /*i18n*/ { id: '{count, plural, one {# roof on it} other {# roofs on it}}' },
+  gonePanels: /*i18n*/ { id: '{count, plural, one {# panel} other {# panels}}' },
+  goneThings: /*i18n*/ { id: '{count, plural, one {# object} other {# objects}}' },
+  goneSteel: /*i18n*/ { id: 'steel' },
+  goneWiring: /*i18n*/ { id: 'wiring' },
   sticksOut: /*i18n*/ { id: '{name} sticks out · to check' },
   sticksOutBy: /*i18n*/ { id: 'Sticks out {length} · to check' },
   wallsOn: /*i18n*/ {
@@ -185,10 +193,33 @@ function becameLine(t: T, became: RoofBecame, height: (metres: number) => string
   return roofBecameStatus(t, became, height) ?? roofBecameTitle(t, became);
 }
 
+/** A roof deleted, with all that went with it: a roof on it by its name, more than one by their count. */
+function deletedLine(
+  t: T,
+  { was, gone }: Extract<RoofSaid, { kind: 'roof_deleted' }>,
+): TranslatedText {
+  const name = roofNameWord(t, was);
+  const [first, ...more] = gone.roofs;
+  const roofs =
+    first === undefined || more.length > 0
+      ? t(KIND.goneRoofs, { count: gone.roofs.length })
+      : roofNameWord(t, first);
+  const what = [
+    ...(first === undefined ? [] : [roofs]),
+    ...(gone.panels === 0 ? [] : [t(KIND.gonePanels, { count: gone.panels })]),
+    ...(gone.things === 0 ? [] : [t(KIND.goneThings, { count: gone.things })]),
+    ...(gone.steel ? [t(KIND.goneSteel)] : []),
+    ...(gone.wiring ? [t(KIND.goneWiring)] : []),
+  ];
+  return what.length === 0
+    ? t(KIND.deleted, { name })
+    : t(KIND.deletedWith, { name, what: listOf(t, what) });
+}
+
 /**
  * What the roof step says of a roof among the others, as one line: what it became, the kind a
- * person made it, the roof it joined, its copy, or what was deleted by name. `null` for any other
- * line, and for a roof closed or deleted with no word on its place.
+ * person made it, the roof it joined, its copy, or what was deleted. `null` for any other line, and
+ * for a roof closed with no word on its place.
  */
 export function roofPlaceLine(
   t: T,
@@ -208,7 +239,7 @@ export function roofPlaceLine(
     case 'copied':
       return t(KIND.copied, { roof: roofNameWord(t, said.of) });
     case 'roof_deleted':
-      return said.was === undefined ? null : t(KIND.deleted, { name: roofNameWord(t, said.was) });
+      return deletedLine(t, said);
     case 'sticks_out':
       return t(KIND.sticksOut, { name: roofNameWord(t, said.name) });
     case 'side_wall':

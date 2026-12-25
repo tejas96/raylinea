@@ -43,6 +43,8 @@ export function useStudioSteel(input: {
   readonly designId: string;
   readonly formats: FormatPack;
   readonly document: StudioDocument | null;
+  /** A change is held for a question: what it shows may still be taken back. */
+  readonly asking: boolean;
   readonly latest: { readonly current: History<StudioDocument> | null };
   readonly change: DesignChange;
   /** A quiet write: shown, saved for an editor, never an Undo step. */
@@ -122,7 +124,8 @@ export function useStudioSteel(input: {
   });
   const around = useSteelAround({
     ...{ here, editable, site, own: steel.own, foot: steel.screen.foot, moves: steel.screen.moves },
-    ...{ document: input.document, latest: input.latest, system: input.system },
+    ...{ document: input.document, asking: input.asking, latest: input.latest },
+    system: input.system,
     ...{ formats: input.formats, scene: input.scene, facts: input.facts },
     commit: panelsCommitOf(input, 'steel'),
   });

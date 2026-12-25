@@ -85,24 +85,25 @@ export function drawOf(
   lidarAct: (event: LidarEvent) => void,
   moves: {
     readonly draw: () => void;
-    readonly drawFrom: (corners: readonly GroundPoint[]) => void;
+    readonly drawFrom: (corners: readonly GroundPoint[], thing?: string) => boolean;
   },
-): (corners?: readonly GroundPoint[] | null) => boolean {
-  return (corners) => {
+): (corners?: readonly GroundPoint[] | null, thing?: string) => boolean {
+  return (corners, thing) => {
     // A sheet that will not close keeps the drawing from starting: `false`.
     if (!sheet.moves.done()) return false;
+    // Only a list of corners starts from them: a press handed in (an event) draws as the pencil. Refused
+    // while the picture is on its way, the view stays as it is.
+    if (!Array.isArray(corners)) moves.draw();
+    else if (!moves.drawFrom(corners, thing)) return false;
     lidarAct({ kind: 'off' });
     setView('top');
-    // Only a list of corners starts from them: a press handed in (an event) draws as the pencil.
-    if (Array.isArray(corners)) moves.drawFrom(corners);
-    else moves.draw();
     return true;
   };
 }
 
 /**
  * A person's change: shown and saved, refused where the reader may not edit; held unsaved where it
- * asks a question first, the step's own too (`asks`). A roof moved whole moves on the picture on screen
+ * asks a question first, the step's own too (`said`). A roof moved whole moves on the picture on screen
  * alone (RFC "Lines go with the picture").
  */
 export function changeOf(
@@ -120,7 +121,7 @@ export function changeOf(
   /** The steel's guard (`steel-held.ts`): new rows take steel; steel a hand changed is asked of first. */
   steel?: SteelGuard,
 ): DesignChange {
-  return (next, asks) => {
+  return (next, said) => {
     if (!editable || next === latest.current) return false;
     // What stands on a roof — a thing, a row of panels — rides with it in the same step,
     // so one Undo brings both back; a thing on the ground goes to its
@@ -130,7 +131,7 @@ export function changeOf(
       historyWithRiders(latest.current, historyWithPlacesKept(latest.current, next), rules, phases),
       facts,
     );
-    const guarded = steel?.check(latest.current, ridden, asks) ?? { kind: 'go', history: ridden };
+    const guarded = steel?.check(latest.current, ridden, said) ?? { kind: 'go', history: ridden };
     if (guarded.kind === 'wait') return false;
     const kept = guarded.kind === 'held' ? guarded.held.shown : guarded.history;
     // Roofs, things, rows and wiring each fit at their caps, but not all at once: a change whose save would
@@ -174,6 +175,9 @@ export function useStudioChanges(
   return { change, system, full, setFull, closeFull: () => setFull(false), steelAsk: ask };
 }
 
+/** Writes a system value in; `saves`, on when left out: `false` only shows it. */
+export type SystemChange = (next: History<StudioDocument>, saves?: boolean) => void;
+
 /**
  * A system value written in — the system's place on the scan: shown, and for an editor saved in one
  * quiet write; never an Undo step, and never saved for a reader. While a held question waits — steel
@@ -185,12 +189,12 @@ export function systemChangeOf(
   setHistory: (next: History<StudioDocument>) => void,
   queue: { readonly put: (document: StudioDocument) => void },
   steel?: Pick<SteelGuard, 'ride'>,
-): (next: History<StudioDocument>) => void {
-  return (next) => {
+): SystemChange {
+  return (next, saves = true) => {
     // Asked before the screen moves on: the question stands while the screen shows its change.
     const held = steel?.ride(next) === true;
     setHistory(next);
-    if (!held && editable) queue.put(next.present);
+    if (!held && editable && saves) queue.put(next.present);
   };
 }
 

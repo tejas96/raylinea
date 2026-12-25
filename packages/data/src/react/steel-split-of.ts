@@ -8,13 +8,15 @@ import {
   type RowLay,
   ringBox,
   rowLayOf,
+  type SplitBy,
   type SteelStepEvent,
   type SteelStepState,
   type StudioDocument,
   slabJointCutOf,
   steelSplitAtJoint,
+  type WiringRules,
 } from '@raylinea/domain';
-import { roofOnSlab } from '@raylinea/domain/studio-kernel';
+import { type FaultInput, roofOnSlab, splitRoomed } from '@raylinea/domain/studio-kernel';
 import { aKey } from '../client/creation-key';
 import type { PanelsCommit } from './panels-commit';
 import type { SteelTapsDrawn } from './steel-drawn';
@@ -96,10 +98,30 @@ function boxOf(
   return ringBox([...corners, name]);
 }
 
+/** What says whether a panel of a split row still fits. */
+export type SplitRoom = Omit<FaultInput, 'document'>;
+
+/** The design with the offered split, one of its halves or both giving way. */
+function splitMade(
+  document: StudioDocument,
+  offer: Pick<SteelSplitView, 'row' | 'cut' | 'apartM'>,
+  newId: string,
+  rules: WiringRules,
+  by: SplitBy,
+): StudioDocument | null {
+  const row = document.panels?.rows.find((one) => one.id === offer.row);
+  const spec = document.panels?.kinds.find((kind) => kind.id === row?.kind)?.spec;
+  const size = spec === undefined || row === undefined ? null : panelSizeOf(spec, row.way);
+  if (row === undefined || size === null) return document;
+  const lay = rowLayOf(row, size);
+  return steelSplitAtJoint(document, row, lay, newId, offer.cut, offer.apartM, rules, by);
+}
+
 /** The first row with steel a marked slab joint crosses, not said to be elsewhere. */
 export function splitOf(
   { document, made, facts }: RowsSource,
   notHere: readonly string[],
+  { room, rules }: { readonly room: SplitRoom; readonly rules: WiringRules },
 ): SteelSplitView | null {
   const steel = document?.steel;
   if (document === null || steel === undefined || made === null) return null;
@@ -115,14 +137,22 @@ export function splitOf(
     const label = nameAt(row, lay, joint, cut.at);
     // With no frame to read its spacing, two panels each way.
     const reachM = frame?.spanM.metres ?? 2 * (lay.size.alongM + lay.gapM);
-    return {
-      key: found.key,
+    const offer = {
       row: row.id,
+      cut: { first: cut.first, fromM: cut.fromM, toM: cut.toM },
+      apartM: frame?.rules.splitGapM ?? facts.rules.splitGapM,
+    };
+    const roomed = splitRoomed(document, room, (by) =>
+      splitMade(document, offer, `${row.id}:split`, rules, by),
+    );
+    return {
+      ...offer,
+      key: found.key,
+      by: roomed?.by ?? 'both',
+      off: roomed?.off ?? 0,
       name: rowNameOf(table),
       first: cut.first,
       second: row.across - cut.first,
-      cut: { first: cut.first, fromM: cut.fromM, toM: cut.toM },
-      apartM: frame?.rules.splitGapM ?? facts.rules.splitGapM,
       roof: row.on,
       joint,
       at: cut.at,
@@ -144,23 +174,18 @@ export function steelSplitMoves(context: {
   readonly commit: PanelsCommit;
   readonly editable: boolean;
   readonly source: () => RowsSource;
+  /** The split asked for now, by the sheet that asks it. */
+  readonly offered: () => SteelSplitView | null;
 }): Pick<SteelRowsMoves, 'split' | 'notHere'> {
-  const { state } = context;
   return {
     split: () => {
       if (!context.editable) return;
-      const offer = splitOf(context.source(), state.notHere);
-      context.commit((now, rules) => {
-        const row = now.panels?.rows.find((one) => one.id === offer?.row);
-        const spec = now.panels?.kinds.find((kind) => kind.id === row?.kind)?.spec;
-        const size = spec === undefined || row === undefined ? null : panelSizeOf(spec, row.way);
-        if (offer === null || row === undefined || size === null) return now;
-        const lay = rowLayOf(row, size);
-        return steelSplitAtJoint(now, row, lay, aKey(), offer.cut, offer.apartM, rules);
-      });
+      const offer = context.offered();
+      if (offer === null) return;
+      context.commit((now, rules) => splitMade(now, offer, aKey(), rules, offer.by));
     },
     notHere: () => {
-      const offer = splitOf(context.source(), state.notHere);
+      const offer = context.offered();
       if (offer !== null) context.dispatch({ type: 'not_here', key: offer.key });
     },
   };
@@ -179,9 +204,11 @@ export function steelSplitDrawnOf(
   if (roof < 0) return null;
   const up = (at: GroundPoint): ModelPoint => ({ ...at, up: floorUpAt(scene, roof, at) });
   const half = split.apartM / 2;
+  // With one half giving way alone the gap lies on its side of the joint.
+  const over = { both: 0, first: -half, second: half }[split.by];
   const side = (way: number) => ({
-    east: split.at.east + split.along.east * half * way,
-    north: split.at.north + split.along.north * half * way,
+    east: split.at.east + split.along.east * (half * way + over),
+    north: split.at.north + split.along.north * (half * way + over),
   });
   const lines = split.joint.flatMap((p, i) => {
     const next = split.joint[i + 1];

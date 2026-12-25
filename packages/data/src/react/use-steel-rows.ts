@@ -2,15 +2,17 @@
 import type { SiteWeatherWire } from '@raylinea/contracts';
 import type {
   CardLine,
+  FormatPack,
   History,
   RoofFacts,
   RoofScene,
-  SteelMarketFacts,
   SteelStepEvent,
   SteelStepState,
   SteelTiedWhy,
   StudioDocument,
 } from '@raylinea/domain';
+import { wiringRulesOf } from '@raylinea/domain';
+import { steelTablesOf } from '@raylinea/domain/studio-kernel';
 import { useMemo, useState } from 'react';
 import type { PanelsCommit } from './panels-commit';
 import { useSameData } from './same-data';
@@ -33,7 +35,7 @@ import type { SteelStormSaid } from './steel-roofs-view';
 import { steelRowMoves } from './steel-row-moves';
 import { rowSheetOf, rowsListOf, slopeOf } from './steel-rows-of';
 import type { SteelRowsScreen } from './steel-rows-view';
-import { splitOf, steelSplitMoves } from './steel-split-of';
+import { type SplitRoom, splitOf, steelSplitMoves } from './steel-split-of';
 import type { StepSteels } from './use-steel-made';
 import { weatherFactsOf } from './weather-shown';
 
@@ -65,7 +67,8 @@ function moreOf(document: StudioDocument | null) {
   return {
     slopeRoof: document?.panels?.rows.find((one) => one.id === lead)?.on ?? null,
     rod: firstRodOf(document) !== null,
-    rowsCount: rows.length,
+    rowsCount:
+      document?.steel === undefined ? 0 : steelTablesOf(document, document.steel).leads.length,
   };
 }
 
@@ -92,7 +95,7 @@ export function useSteelRows(input: {
   readonly latest: { readonly current: History<StudioDocument> | null };
   readonly editable: boolean;
   readonly commit: PanelsCommit;
-  readonly facts: SteelMarketFacts;
+  readonly formats: FormatPack;
   readonly roofFacts: RoofFacts;
   /** The roofs as the 3D draws them: a table's rows are laid on them. */
   readonly scene: RoofScene;
@@ -110,19 +113,34 @@ export function useSteelRows(input: {
    */
   readonly acted: ActedLine | null;
 }): SteelRowsScreen {
-  const { here, state, document, facts, scene, answers } = input;
+  const { here, state, document, formats, scene, answers } = input;
+  const facts = formats.steel;
+  // What a row split in two is tried with: how its strings are cut, and what a panel needs round it.
+  const rules = useMemo(() => wiringRulesOf(formats), [formats]);
   const [lit, setLit] = useState<number | null>(null);
   const made = ownMadeOf(answers, input.cardShown);
   const foot = here ? state.foot : null;
   const source = useMemo(() => ({ document, made, facts, scene }), [document, made, facts, scene]);
   const picked = foot?.kind === 'row' ? state.picked : null;
   const row = useSameData(useMemo(() => rowSheetOf(source, foot, picked), [source, foot, picked]));
-  const joint = useSameData(jointOf(source, foot));
-  const feet = useSameData(feetOf(source, foot, { tied: input.tied, storm: input.storm }));
+  const joint = useSameData(useMemo(() => jointOf(source, foot), [source, foot]));
+  const { tied, storm } = input;
+  const feet = useSameData(
+    useMemo(() => feetOf(source, foot, { tied, storm }), [source, foot, tied, storm]),
+  );
   const rows = useSameData(rowsListOf(source, foot, state.picked, lit, input.walksLater));
   const slope = useSameData(slopeOf(source, foot));
   const rest = here && foot === null && input.editable && made !== null;
-  const split = useSameData(rest ? splitOf(source, state.notHere) : null);
+  const room = useMemo(
+    (): SplitRoom => ({ facts: input.roofFacts, panel: formats.panels, scene }),
+    [input.roofFacts, formats, scene],
+  );
+  const split = useSameData(
+    useMemo(
+      () => (rest ? splitOf(source, state.notHere, { room, rules }) : null),
+      [rest, source, state.notHere, room, rules],
+    ),
+  );
   const { heat, roofFacts } = input;
   const rodFloor = useMemo(
     () => openRodFloorOf(document, roofFacts, foot),
@@ -148,16 +166,16 @@ export function useSteelRows(input: {
   const sourceNow = () => ({ document: input.latest.current?.present ?? null, made, facts, scene });
   const moves = useStableMoves({
     ...steelRowMoves({ ...context, source: sourceNow, rodFloor }),
-    ...steelSplitMoves({ ...context, source: sourceNow }),
+    ...steelSplitMoves({ ...context, source: sourceNow, offered: () => split }),
     ...steelManyMoves({ ...context, source: sourceNow }),
-    ...steelPartExtraMoves({ ...context, source: sourceNow }),
+    ...steelPartExtraMoves({ ...context, source: sourceNow, room: () => room }),
     ...steelRailMoves({ ...context, rails: () => rails, facts }),
   });
   const inHand = useMemo(
     () => steelInHandOf(made, document, foot, state.picked, lit),
     [made, document, foot, state.picked, lit],
   );
-  const { slopeRoof, rod, rowsCount } = useSameData(moreOf(document));
+  const { slopeRoof, rod, rowsCount } = useMemo(() => moreOf(document), [document]);
   const cardLine = input.acted?.line ?? null;
   const changed = useMemo(() => changedOn(document, cardLine), [document, cardLine]);
   const keep = cardLine === null || !(cardLine.key in state.takeBack);

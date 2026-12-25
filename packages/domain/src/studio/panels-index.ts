@@ -17,6 +17,7 @@ export * from './panel-row-model';
 export * from './panel-rows';
 export * from './panel-rows-cut';
 export * from './panel-size';
+export { rowsRaised, tablesAmong, withTables } from './panel-tables';
 export * from './panels';
 export * from './panels-add';
 export * from './panels-cut';

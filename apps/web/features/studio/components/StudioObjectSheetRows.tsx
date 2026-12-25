@@ -152,7 +152,7 @@ export function StandsLine({
   objects: ObjectsScreen;
   units: MeasurementSystem;
   words: StudioCanvasWords;
-  /** Make it a roof, with the focus moved on: the sheet goes with the thing. */
+  /** Make it a roof, with the focus moved on: the sheet closes. */
   onMakeRoof: () => void;
 }) {
   const format = useFormat();

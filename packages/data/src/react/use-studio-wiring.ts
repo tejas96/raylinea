@@ -58,6 +58,8 @@ export interface WiringInput {
   readonly units: MeasurementSystem;
   readonly opened: DesignDetail | null;
   readonly document: StudioDocument | null;
+  /** A change is held for a question: what it shows may still be taken back. */
+  readonly asking: boolean;
   readonly latest: { readonly current: History<StudioDocument> | null };
   readonly change: DesignChange;
   readonly setFull: (full: boolean) => void;
@@ -119,7 +121,7 @@ const airNowOf = ({ air }: WiringFacts, state: WiringStepState) =>
 
 /** What the last press for a new share came to, where it changed nothing. */
 const notSharedOf = ({ last }: WiringShare): WiringScreen['notShared'] => {
-  if (last === null || last === 'failed') return last;
+  if (last === null || typeof last === 'string') return last;
   return last.answer.ok ? null : 'refused';
 };
 
@@ -159,6 +161,7 @@ export function useStudioWiring(input: WiringInput): {
   const { changed, bare, seen } = useWiringChanged(
     input.steps.step === 'wiring',
     document?.wiring ?? null,
+    input.asking,
   );
   const at = shownIn(input, state, bare);
   const { here, editable, wired, shown, wires, inHere, offering } = at;

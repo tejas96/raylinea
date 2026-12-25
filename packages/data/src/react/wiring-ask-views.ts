@@ -36,7 +36,7 @@ import type {
 import { chipOf, chipsOf, handTaken } from './wiring-bar-view';
 import { type InverterNamed, inverterNamed } from './wiring-inverter-name';
 import type { PartsOffered } from './wiring-parts-shown';
-import { batteriesTaken } from './wiring-share-ask';
+import { batteriesTaken, handStaying } from './wiring-share-ask';
 
 /** The questions of the step that change more than one thing: each says all it changes before its yes. */
 
@@ -173,13 +173,16 @@ export function removeViewOf(
 
 /** What a person made themself that a new share takes: they say first what stays. */
 export function renewViewOf({ wiring, read }: WiringWorks, then: RenewFor): RenewView {
-  const hand = new Set(handTaken(wiring, then));
-  const nths = read.strings.flatMap((each) => (hand.has(each.string.id) ? [each.nth] : []));
+  const chips = (ids: readonly StringId[]) => {
+    const hand = new Set(ids);
+    const nths = read.strings.flatMap((each) => (hand.has(each.string.id) ? [each.nth] : []));
+    return chipsOf(read, nths);
+  };
   const anew = then.to === 'fewer' || then.to === 'small' || (then.to === 'offer' && then.onMeter);
   const goes = (keep: boolean) => batteriesGo(batteriesTaken(wiring, then, keep));
   return {
-    strings: chipsOf(read, nths),
-    stay: !anew && wiring.boxes.length > 0,
+    strings: chips(handTaken(wiring, then)),
+    stay: anew || wiring.boxes.length === 0 ? [] : chips(handStaying(wiring, then)),
     batteries: { keep: goes(true), all: goes(false) },
   };
 }

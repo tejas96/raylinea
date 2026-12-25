@@ -20,6 +20,7 @@ import {
   rowsTakenOut,
   type StudioDocument,
   takenOutCount,
+  withTables,
 } from '@raylinea/domain';
 import { panelFaultsOf, type RoofAsk } from '@raylinea/domain/studio-kernel';
 import { useMemo } from 'react';
@@ -68,7 +69,9 @@ function raisedTo(input: CutInput, cut: PanelsCut): number | null {
   const lowM = lowOver(document, cut.thing, panel);
   if (lowM === null) return null;
   const raised = rowsRaised(document, cut.rows, lowM);
-  const left = panelFaultsOf({ document: raised, facts, panel, scene }, cut.rows);
+  // Its whole table goes up with a row, so all of it must fit there.
+  const whole = withTables(document, cut.rows);
+  const left = panelFaultsOf({ document: raised, facts, panel, scene }, whole);
   return left.length === 0 ? lowM : null;
 }
 

@@ -16,8 +16,7 @@ import {
   objectSized,
   objectSwitched,
   objectsAdded,
-  objectsRemoved,
-  objectsSettled,
+  objectTaken,
   objectTurned,
   objectTyped,
   resizedBy,
@@ -53,7 +52,7 @@ export interface ThingContext {
   readonly shown: readonly ObjectShown[];
   /** Into the Roof step, drawing a roof from these corners, ready for Close shape. */
   /** `false` when the Roof step could not start drawing (a sheet that would not close). */
-  readonly toRoof: (corners: readonly GroundPoint[] | null) => boolean;
+  readonly toRoof: (corners: readonly GroundPoint[] | null, thing?: string) => boolean;
 }
 
 export function thingMoves(context: ThingContext) {
@@ -93,10 +92,7 @@ export function thingMoves(context: ThingContext) {
       }
       const object = pickedObject();
       if (object === null) return;
-      const without = objectsRemoved(doc, [object.id]);
-      // A found thing a person removed never comes back when the scan is read again.
-      const next = object.found === undefined ? without : objectsSettled(without, [object.found]);
-      if (commit(next)) dispatch({ type: 'pick', pick: null });
+      if (commit(objectTaken(doc, object.id))) dispatch({ type: 'pick', pick: null });
     },
     openSheet: () => dispatch({ type: 'open_sheet' }),
     openSettings: () => dispatch({ type: 'open_settings' }),
@@ -128,21 +124,17 @@ export function thingMoves(context: ThingContext) {
     setShape: (shape: ObjectShape) =>
       withPicked((doc, object) => objectShaped(doc, object.id, shape)),
     makeRoof: (): boolean => {
-      const doc = present();
       const object = pickedObject();
       const thing = context.shown.find((each) => each.ring === 'picked');
-      if (doc === null || object === null || thing === undefined || thing.outline !== null) {
-        return false;
-      }
+      if (object === null || thing === undefined || thing.outline !== null) return false;
       const frame = {
         at: thing.at,
         width: thing.width,
         depth: thing.depth,
         turnDeg: thing.turnDeg,
       };
-      // The drawing starts first: a thing is never taken away for a roof that cannot be drawn.
-      if (!context.toRoof(thingOutline(frame, thing.roundInPlan))) return false;
-      if (!commit(objectsRemoved(doc, [object.id]))) return false;
+      // The thing stands until the roof closes: a drawing stopped takes nothing away.
+      if (!context.toRoof(thingOutline(frame, thing.roundInPlan), object.id)) return false;
       dispatch({ type: 'pick', pick: null });
       return true;
     },

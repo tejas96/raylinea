@@ -22,6 +22,15 @@ export interface SteelBayQuestion {
   readonly rule: LegBayRule;
 }
 
+/** Rows changed by hand that the card's yes gave up (*Keep the rows I changed* off): it asks of them no more. */
+export interface SteelRowsGiven {
+  readonly kind: 'given';
+  readonly rows: ReadonlySet<string>;
+}
+
+/** What a step says of its own change: a question it asks of it, or what its yes gave up already. */
+export type SteelChangeSaid = SteelBayQuestion | SteelRowsGiven;
+
 /**
  * What a held change asks: steel a hand changed would go, glass now lies over a walkway (`failed`:
  * an answer could not change the walkway), strings made by hand would break, or the step's own question.

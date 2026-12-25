@@ -112,6 +112,7 @@ export {
 export type { EmptyAsk } from './panel-work-read';
 export { type HandDesign, type HandReady, handReadyOf } from './panel-work-ready';
 export { type RoofSunMap, roofSunAt, roofSunMapsOf } from './panel-work-roof-sun';
+export { numberMovesMany } from './panel-work-tables';
 export { emptyPlaceOf } from './panel-work-why';
 export { type RailStand, railStandsOf } from './rail-stand';
 export { rodFloorOf, rodFootOf, rodsOverPanels } from './rod-stand';

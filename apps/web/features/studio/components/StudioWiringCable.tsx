@@ -56,7 +56,7 @@ function Size({
 
 /**
  * One cable (`A5`): its metres, the sizes there are with their loss, and how to bend it. ‹ and › go to the
- * cable of the next string. One size is picked for all strings: they come off one drum.
+ * cable of the next string.
  */
 export function StudioWiringCable({ facts, view }: { facts: WiringFacts; view: CableCardView }) {
   const { studio, words, say } = facts;

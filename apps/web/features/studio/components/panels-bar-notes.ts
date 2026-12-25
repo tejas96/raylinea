@@ -31,7 +31,7 @@ export function panelNotes({ studio, words }: BarFacts): BarView[] {
     notes.push(
       message('row-stop', {
         tone: 'warning',
-        line: words.panel.rowStop(stop.why, stop.kind, stop.opens, many),
+        line: words.panel.rowStop(stop, many),
         ...(stop.raises
           ? { act: { label: words.panel.rowRaise, onPress: rowMoves.raiseOver } }
           : {}),

@@ -24,6 +24,13 @@ export interface CardChange {
   } | null;
   /** The rows a person changed here: how many panels they hold, and whether they stay. */
   readonly keeps: { readonly on: boolean; readonly count: number } | null;
+  /**
+   * Another layout with nothing to change: every row stays as it is and none is new, for a person `locked`
+   * them all or keeps those they changed (`kept`). `null` where something changes.
+   */
+  readonly rests: 'locked' | 'kept' | null;
+  /** Another panel, and not as many of them fit as stand there now: how many do; else `null`. */
+  readonly fitsOnly: number | null;
   /** Another panel: what stands now, and what would. */
   readonly now: ChangeSide;
   readonly next: ChangeSide | null;

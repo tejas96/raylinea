@@ -9,23 +9,24 @@ import {
   wiringReadable,
   wiringRulesOf,
 } from '@raylinea/domain';
-import type { SteelBayQuestion } from './steel-held-ask';
+import type { SteelChangeSaid } from './steel-held-ask';
 
 /**
  * One change of the design; `false` where nothing was written: refused (a reader, the save's size, a
  * limit, a question still waiting) or nothing to do. `make` gives the design after it: `null` refuses it
  * as past a limit, and only then does the person hear the design is full; with nothing to do it gives
  * the design as it is, and nothing is said. `rules`: what the strings on the panels are cut by, for a
- * change that takes a panel, adds one or numbers them anew. `asks`: a question the step
- * asks of the change itself — it is shown, and saved only with its answer (`steel-held.ts`).
+ * change that takes a panel, adds one or numbers them anew. `said`: what the
+ * step says of the change itself (`steel-held.ts`) — a question it asks, shown and saved only with its
+ * answer, or the hand's changes its yes gave up.
  */
 export type PanelsCommit = (
   make: (now: StudioDocument, rules: WiringRules) => StudioDocument | null,
-  asks?: SteelBayQuestion,
+  said?: SteelChangeSaid,
 ) => boolean;
 
-/** A person's change of the whole design, with the question the step asks of it itself, if any. */
-export type DesignChange = (next: History<StudioDocument>, asks?: SteelBayQuestion) => boolean;
+/** A person's change of the whole design, with what the step says of it itself, if anything. */
+export type DesignChange = (next: History<StudioDocument>, said?: SteelChangeSaid) => boolean;
 
 /** The part of the design a step changes: the panels, the steel, the wiring, or what a person changed of the BOM. */
 type StepPart = 'panels' | 'steel' | 'wiring' | 'bom';
@@ -60,7 +61,7 @@ export const panelsCommitOf =
     },
     part: StepPart = 'panels',
   ): PanelsCommit =>
-  (make, asks) => {
+  (make, said) => {
     const at = context.latest.current;
     if (at === null) return false;
     const made = make(at.present, wiringRulesOf(context.formats));
@@ -69,5 +70,5 @@ export const panelsCommitOf =
     const next = reads ? made : null;
     context.setFull(next === null);
     if (next === null || next === at.present) return false;
-    return sameSeen(at.present, next, part) || context.change(historyAfter(at, next), asks);
+    return sameSeen(at.present, next, part) || context.change(historyAfter(at, next), said);
   };

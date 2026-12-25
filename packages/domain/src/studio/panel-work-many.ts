@@ -6,6 +6,7 @@ import {
   columnOf,
   filledCells,
   panelSizeOf,
+  panelsInRows,
   type RowLay,
   rowCorners,
   rowLayOf,
@@ -150,9 +151,20 @@ function drawnOf(ready: HandReady, pieces: readonly RowPiece[], stop: RowStop | 
   return { rows: pieces.map(({ row }) => row), stop, changes };
 }
 
+/** Rows drawn in lost panels: how many are left says it, before what stood in their way. */
+function lessOf(
+  ready: HandReady,
+  pieces: readonly RowPiece[],
+  stop: RowStop | null,
+): RowStop | null {
+  const of = panelsInRows(allOf(ready));
+  const left = panelsInRows(pieces.map(({ row }) => row));
+  return left < of ? { why: 'fewer', with: null, left, of } : stop;
+}
+
 /**
  * Rows as they are asked for, each drawn in until it fits; one that never does stays as it was. `stop`:
- * why not all of them are as asked.
+ * why not all of them are as asked, or how many of their panels are left.
  */
 function drawnIn(ready: HandReady, wanted: readonly PanelRow[]): RowsDrawn {
   const was = new Set(allOf(ready));
@@ -165,7 +177,7 @@ function drawnIn(ready: HandReady, wanted: readonly PanelRow[]): RowsDrawn {
       return drawnOf(
         ready,
         pieces.filter(({ row }) => !was.has(row)),
-        stop,
+        lessOf(ready, pieces, stop),
       );
     }
     stop ??= { why: first.why, with: first.with ?? null };

@@ -125,7 +125,9 @@ export function StudioPanelsChange({
         <Side side={change.next} is="next" {...{ card, words }} />
       </div>
       <div className="hg-panels-foot">
-        <span className="hg-panels-line">{words.panel.panelBrings(change.mixed)}</span>
+        <span className="hg-panels-line">
+          {words.panel.panelBrings(change.mixed, change.fitsOnly).join(' ')}
+        </span>
         <span className="hg-panels-acts">
           <Button variant="secondary" size="md" onClick={moves.keepPanel}>
             {words.panel.changeNo}

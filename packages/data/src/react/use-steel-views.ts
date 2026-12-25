@@ -14,6 +14,7 @@ import {
   steelRelaid,
   steelTapeStarted,
   steelTapSnapped,
+  withTables,
 } from '@raylinea/domain';
 import { steelFixingName, steelPartLinesOf } from '@raylinea/domain/studio-kernel';
 import { useEffect, useMemo, useState } from 'react';
@@ -225,7 +226,10 @@ export function useSteelViews(input: {
       if (by === null || lead === undefined) return;
       // The panels and their steel in one change: the raised rows never read as changed while away.
       input.commitPanels((now) =>
-        steelRelaid(rowsRaised(now, new Set(rows), lead.low.metres + by), rows),
+        steelRelaid(
+          rowsRaised(now, new Set(rows), lead.low.metres + by),
+          withTables(now, new Set(rows)),
+        ),
       );
     },
   });

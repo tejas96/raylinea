@@ -5,6 +5,7 @@ import type {
   GroundPoint,
   RoofName,
   RowCut,
+  SplitBy,
   SteelBolt,
   SteelJoint,
   SteelPick,
@@ -145,6 +146,10 @@ export interface SteelSplitView {
   /** Where the halves part, and the stretch of the joint the gap between them holds. */
   readonly cut: RowCut;
   readonly apartM: number;
+  /** Which half gives way, so that every panel fits, or as many as can. */
+  readonly by: SplitBy;
+  /** Panels that then have no place all the same. */
+  readonly off: number;
   /** Its roof, the joint as marked there, where it crosses the row's middle line, the row's way. */
   readonly roof: string;
   readonly joint: readonly GroundPoint[];

@@ -86,6 +86,10 @@ const RENEW = {
   },
   keep: /*i18n*/ { id: 'Keep my {count, number}' },
   keepWhy: /*i18n*/ { id: 'Only the other panels get new strings' },
+  /* Strings made by hand on an inverter that goes. */
+  keepGone: /*i18n*/ {
+    id: '{count, plural, one {# of them goes with its inverter} other {# of them go with their inverters}}',
+  },
   all: /*i18n*/ { id: 'Make all new' },
   allWhy: /*i18n*/ { id: 'Undo brings yours back' },
   newWiring: /*i18n*/ { id: 'New wiring' },
@@ -169,8 +173,12 @@ export function studioWiringOfferWords(t: T) {
     renew: {
       title: (count: number) => t(RENEW.title, { count }),
       keep: (count: number) => t(RENEW.keep, { count }),
-      /** Each says it where a battery goes with its inverter. */
-      keepWhy: (batteries: BatteriesSaid) => withBattery(t, t(RENEW.keepWhy), batteries),
+      /** Each says it where a battery goes with its inverter; `gone`: the strings that go with theirs. */
+      keepWhy: (batteries: BatteriesSaid, gone: number) => {
+        const line = t(RENEW.keepWhy);
+        const said = gone === 0 ? line : sentencesOf(t, line, t(RENEW.keepGone, { count: gone }));
+        return withBattery(t, said, batteries);
+      },
       all: t(RENEW.all),
       allWhy: (batteries: BatteriesSaid) => withBattery(t, t(RENEW.allWhy), batteries),
       battery: (batteries: BatteriesSaid) => batteriesSaid(t, batteries),

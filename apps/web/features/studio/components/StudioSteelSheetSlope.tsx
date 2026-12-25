@@ -106,7 +106,10 @@ export function StudioSteelSheetSplit({
   return (
     <StudioPanelsNotice
       title={own.title(split.name)}
-      lines={[own.why(format.steelLength(split.apartM, studio.units))]}
+      lines={[
+        own.why(format.steelLength(split.apartM, studio.units)),
+        ...(split.off > 0 ? [own.off(split.off)] : []),
+      ]}
       words={words}
       footRef={footRef}
       onClose={moves.notHere}

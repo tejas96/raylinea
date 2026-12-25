@@ -44,6 +44,7 @@ export type { CableState, GridPart } from './wiring-protect-grid';
 export * from './wiring-reads';
 export { wiringRecut } from './wiring-rejoin';
 export * from './wiring-runs';
+export { sameWiring } from './wiring-same';
 export { ownInputOf, stringAlone } from './wiring-shade-input';
 export * from './wiring-shapes';
 export * from './wiring-sources';

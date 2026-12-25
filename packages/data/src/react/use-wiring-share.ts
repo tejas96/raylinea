@@ -1,5 +1,12 @@
 'use client';
-import type { History, RenewFor, StringId, StudioDocument, StudioWiring } from '@raylinea/domain';
+import {
+  type History,
+  type RenewFor,
+  type StringId,
+  type StudioDocument,
+  type StudioWiring,
+  sameWiring,
+} from '@raylinea/domain';
 import type { WiringAskOf, WiringCounted, WiringOn } from '@raylinea/domain/studio-kernel';
 import { useContext, useRef, useState } from 'react';
 import type { InverterOffered } from './inverter-kind-of';
@@ -18,9 +25,9 @@ export interface WiringShare {
   /**
    * What the last one said, while the wiring it gave is the one that stands; `failed`: nothing changed,
    * for the maths failed, another press passed it by, or the design changed meanwhile; `again` presses
-   * once more.
+   * once more; `same`: it came out as the wiring that stands, which stays.
    */
-  readonly last: WiringCounted | 'failed' | null;
+  readonly last: WiringCounted | 'failed' | 'same' | null;
   readonly again: () => void;
   /** The person went on: what the last one said is not said again. */
   readonly forget: () => void;
@@ -38,6 +45,16 @@ function askedOf(
     answer === null || 'failed' in answer ? answer : { ...NOT_COUNTED, answer },
   );
 }
+/** What an answer lays over the wiring that stands; no `wiring` where it was refused, or came out the same. */
+function laidOver(counted: WiringCounted, stands: StudioWiring) {
+  const { answer } = counted;
+  if (!answer.ok) return { said: counted, wiring: null };
+  const { wiring } = answer.laid;
+  return sameWiring(stands, wiring)
+    ? { said: 'same' as const, wiring: null }
+    : { said: counted, wiring };
+}
+
 /** Lines of small inverters say nothing of how many inverters the roof feeds. */
 const NOT_COUNTED: Omit<WiringCounted, 'answer'> = {
   most: 0,
@@ -65,7 +82,7 @@ export function useWiringShare(input: {
   const line = useRef<Promise<void>>(Promise.resolve());
   const [aim, setAim] = useState<{ readonly count: number | null } | null>(null);
   const [said, setSaid] = useState<{
-    readonly counted: WiringCounted | 'failed';
+    readonly counted: WiringCounted | 'failed' | 'same';
     readonly wiring: StudioWiring | undefined;
     readonly press: { readonly then: RenewFor; readonly stays: readonly StringId[] };
   } | null>(null);
@@ -81,9 +98,8 @@ export function useWiringShare(input: {
       lines: linesAskOf(on, from.wiring, then, models ?? []),
     });
     if (counted === null || 'failed' in counted) return failed;
-    const { answer } = counted;
-    if (!answer.ok) return { counted, wiring: from.wiring };
-    const { wiring } = answer.laid;
+    const { said: rests, wiring } = laidOver(counted, from.wiring);
+    if (wiring === null) return { counted: rests, wiring: from.wiring };
     let stands: StudioWiring | undefined = wiring;
     commit((now) => {
       if (now.wiring === from.wiring && now.panels === from.panels) return { ...now, wiring };

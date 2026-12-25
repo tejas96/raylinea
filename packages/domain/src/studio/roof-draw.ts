@@ -17,7 +17,7 @@ import { draftSpot } from './roof-snap-spot';
 /**
  * Drawing a new roof in the top view: each tap places a corner, snapped to
  * what is near; a tap on the first corner or Close shape closes it. The draft is the corners placed
- * so far; it is never saved, and Cancel or Esc drops it.
+ * so far; it is never saved. Cancel or Esc stops it, and Undo takes it up again.
  */
 
 /** A corner whose angle is this near square counts as square: the ghost corner, a length's slide. */

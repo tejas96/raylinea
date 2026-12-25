@@ -5,6 +5,7 @@ import {
   historyEveryState,
   type StudioDocument,
   steelFramedNew,
+  steelHandsTakenBackOn,
   steelLostAnswered,
   steelMarkedHere,
   type WalksCovered,
@@ -16,7 +17,7 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import {
   askOf,
   questionOf,
-  type SteelBayQuestion,
+  type SteelChangeSaid,
   type SteelHeldAsk,
   type SteelHeldQuestion,
 } from './steel-held-ask';
@@ -58,11 +59,11 @@ export type SteelGuarded =
   | { readonly kind: 'wait' };
 
 export interface SteelGuard {
-  /** `asks`: the question the step asks of its own change, where the change asks nothing else. */
+  /** `said`: what the step says of its own change; its question, where the change asks nothing else. */
   readonly check: (
     before: History<StudioDocument> | null,
     next: History<StudioDocument>,
-    asks?: SteelBayQuestion,
+    said?: SteelChangeSaid,
   ) => SteelGuarded;
   readonly hold: (held: SteelHeld) => void;
   /**
@@ -78,7 +79,7 @@ const undone = (before: History<StudioDocument>, next: History<StudioDocument>) 
 
 /**
  * What becomes of `next`, made on `before`, while `held` waits for its answer or not. `unasked` is the
- * last held change put away with no answer: it was never saved. `asks`: the step's own question.
+ * last held change put away with no answer: it was never saved. `said`: what the step says of its change.
  */
 export function steelGuarded(
   held: SteelHeld | null,
@@ -86,7 +87,7 @@ export function steelGuarded(
   next: History<StudioDocument>,
   unasked: SteelHeld | null,
   rules: WiringRules,
-  asks?: SteelBayQuestion,
+  said?: SteelChangeSaid,
 ): SteelGuarded {
   if (before === null) return { kind: 'go', history: next };
   if (undone(before, next)) {
@@ -102,13 +103,29 @@ export function steelGuarded(
       return { kind: 'held', held: { ask: unasked.ask, before, shown: next } };
     return { kind: 'go', history: next };
   }
-  if (held !== null) return { kind: 'wait' };
+  return held !== null ? { kind: 'wait' } : changeGuarded(before, next, rules, said);
+}
+
+/** What becomes of a change with no question waiting: kept, or held for its own. */
+function changeGuarded(
+  before: History<StudioDocument>,
+  next: History<StudioDocument>,
+  rules: WiringRules,
+  said: SteelChangeSaid | undefined,
+): SteelGuarded {
+  // What the yes gave up itself is neither kept nor asked of.
+  const given = said?.kind === 'given' ? said.rows : null;
+  const was =
+    given === null
+      ? before.present
+      : steelHandsTakenBackOn(before.present, (row) => given.has(row));
   // What a hand changed goes with its row where the row left its table.
-  const carried = handsCarried(before.present, steelFramedNew(before.present, next.present));
+  const carried = handsCarried(was, steelFramedNew(was, next.present));
   // A row this page changed is marked so, so the step's note never says an older app took its steel.
   const framed = steelMarkedHere(before.present, carried);
   const shown = framed === next.present ? next : { ...next, present: framed };
-  const ask = questionOf(before.present, shown.present, rules) ?? asks ?? null;
+  const own = said?.kind === 'bay' ? said : null;
+  const ask = questionOf(was, shown.present, rules) ?? own;
   return ask === null
     ? { kind: 'go', history: shown }
     : { kind: 'held', held: { ask, before, shown } };
@@ -199,9 +216,9 @@ export function useSteelHeld(
   }, [latest, put]);
   const guard = useMemo(
     (): SteelGuard => ({
-      check: (before, next, asks) => {
+      check: (before, next, said) => {
         const asked = waiting();
-        const guarded = steelGuarded(asked, before, next, unasked.current, rules, asks);
+        const guarded = steelGuarded(asked, before, next, unasked.current, rules, said);
         // Past a waiting question only an Undo goes: the question goes with it.
         if (asked !== null && guarded.kind !== 'held' && guarded.kind !== 'wait') put(null);
         return guarded;

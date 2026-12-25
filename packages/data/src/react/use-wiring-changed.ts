@@ -39,6 +39,8 @@ function changedOf(before: StudioWiring, now: StudioWiring): WiringChanged | nul
 export function useWiringChanged(
   here: boolean,
   wiring: StudioWiring | null,
+  /** A change is held for a question: its strings have not changed before the answer. */
+  asking: boolean,
 ): {
   readonly changed: WiringChanged | null;
   /** No string was left as the step was opened: the panels were laid anew, and a new wiring is offered. */
@@ -53,10 +55,10 @@ export function useWiringChanged(
   // Away from the step it counts on; in it, a change by hand here ends what was said.
   const changed = useMemo(
     () =>
-      wiring !== null && left !== null && (!here || came === wiring)
+      wiring !== null && left !== null && !asking && (!here || came === wiring)
         ? changedOf(left, wiring)
         : null,
-    [here, wiring, left, came],
+    [here, wiring, left, came, asking],
   );
   const bare = here && wiring !== null && came === wiring && wiring.strings.length === 0;
   return { changed, bare, seen: () => setAt({ here, left: wiring, came: wiring }) };

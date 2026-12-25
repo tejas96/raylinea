@@ -17,14 +17,14 @@ import type { RowNumberMoves, RowNumbersView } from './row-numbers-view';
 /** What a press holds: the row itself, its turn knob, or one of its ends. */
 export type RowGrip = 'move' | 'turn' | RowEnd;
 
-export interface RowStopShown extends RowStop {
+export type RowStopShown = RowStop & {
   /** The thing that stands there. */
   readonly kind: ObjectKind | null;
   /** The thing opens to the sky: nothing ever stands over it. */
   readonly opens: boolean;
   /** The row can go over it. */
   readonly raises: boolean;
-}
+};
 
 /** The bar's facts. */
 export interface RowInBar {

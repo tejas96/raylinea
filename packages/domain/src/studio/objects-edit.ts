@@ -99,6 +99,13 @@ export function objectsRemoved(document: StudioDocument, ids: readonly string[])
   );
 }
 
+/** The design without a thing a person took away: a found one never comes back when the scan is read again. */
+export function objectTaken(document: StudioDocument, id: string): StudioDocument {
+  const found = objectsOf(document).find((object) => object.id === id)?.found;
+  const without = objectsRemoved(document, [id]);
+  return found === undefined ? without : objectsSettled(without, [found]);
+}
+
 /** A thing moved to a new place, on the roof under it or on the ground. */
 export function objectMoved(
   document: StudioDocument,

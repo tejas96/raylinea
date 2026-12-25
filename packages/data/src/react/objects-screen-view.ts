@@ -175,9 +175,9 @@ export interface ObjectsMoves {
   /** Show or hide the roofs' edge lengths (the POC's Dims). */
   readonly toggleLengths: () => void;
   /**
-   * The picked thing becomes a roof on its top (the POC's Convert to rooftop platform): it goes,
-   * one Undo step, and the Roof step opens with its outline ready to close; `false` when it was
-   * refused (a reader, the design full) and nothing changed.
+   * The picked thing becomes a roof on its top (the POC's Convert to rooftop platform): the Roof step
+   * opens with its outline ready to close, and the thing goes as the roof closes, one Undo step;
+   * `false` where no drawing could start.
    */
   readonly makeRoof: () => boolean;
   /** The picked thing made a box or round: one Undo step. */

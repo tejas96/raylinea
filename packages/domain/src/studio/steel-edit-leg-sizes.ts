@@ -8,7 +8,6 @@ import {
   type SteelPart,
   type SteelRow,
   type SteelSize,
-  type StudioSteel,
 } from './steel';
 import {
   type LegAt,
@@ -17,8 +16,10 @@ import {
   rowHandChanged,
   type SteelRowLines,
 } from './steel-edit-lines';
+import { steelFollowsFrame } from './steel-edit-rows';
 import type { PartScope } from './steel-foot';
 import { handSidesOf, legSideOf } from './steel-hand-side';
+import { steelTablesOf } from './steel-tables';
 
 /**
  * Another section for a row's part: a leg, a rafter, a purlin, a brace or a beam — the
@@ -106,16 +107,23 @@ const ownSized = (row: SteelRow, part: SizedPart): boolean =>
   row.hand !== undefined &&
   handSidesOf(row.hand).some((side) => side.sizes?.some((one) => one.part === part) === true);
 
-/** The rows on a row's frame, and how many of them keep a part of their own (*1 keeps yours*). */
-export function partRowsOf(steel: StudioSteel | undefined, row: string, part: SizedPart) {
-  const frame = steel?.rows.find((one) => one.row === row)?.frame;
-  const on = steel?.rows.filter((one) => one.frame === frame) ?? [];
-  return { rows: on.length, keep: on.filter((one) => ownSized(one, part)).length };
+/** The tables on a row's frame, and how many others keep a part of their own (*1 keeps yours*). */
+export function partRowsOf(document: StudioDocument | null, row: string, part: SizedPart) {
+  const steel = document?.steel;
+  if (document === null || steel === undefined) return { rows: 0, keep: 0 };
+  const frame = steel.rows.find((one) => one.row === row)?.frame;
+  const leads = new Set(steelTablesOf(document, steel).leads);
+  const on = steel.rows.filter((one) => one.frame === frame && leads.has(one.row));
+  return {
+    rows: on.length,
+    keep: on.filter((one) => one.row !== row && ownSized(one, part)).length,
+  };
 }
 
 /**
  * A part of every row on a row's frame (*All 11 rows*): the frame changes, never each row's hand, so
- * a row nobody changed stays so, and one with a size of its own keeps it.
+ * a row nobody changed stays so, and one with a size of its own keeps it — but `row`, the one in hand,
+ * which goes with the others.
  */
 export function steelPartSizedAll(
   document: StudioDocument,
@@ -129,7 +137,7 @@ export function steelPartSizedAll(
   const frames = steel.frames.map((one) =>
     one.id === frame ? { ...one, parts: { ...one.parts, [part]: size } } : one,
   );
-  return { ...document, steel: { ...steel, frames } };
+  return steelFollowsFrame({ ...document, steel: { ...steel, frames } }, row, { sized: part });
 }
 
 /** A section a person typed (*Your own size*): four numbers and its weight a metre; `null` outside a reader's ranges. */

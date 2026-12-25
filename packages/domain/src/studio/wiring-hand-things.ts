@@ -178,7 +178,7 @@ export function cableHandSet(
   return now.length === 0 ? rest : { ...rest, bends: now };
 }
 
-/** Which cables one size is picked for: all strings share one, since a person buys one drum. */
+/** One size picked for several cables: every cable of a line of the BOM. */
 export const cablesSized = (
   wiring: StudioWiring,
   cables: readonly CableName[],

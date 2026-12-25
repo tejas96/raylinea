@@ -12,6 +12,7 @@ import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, ShellGlyph, useFormat } from '@raylinea/ui';
 import { StudioSteelNumber } from './StudioSteelNumber';
 import type { TileLead } from './StudioSteelTile';
+import { holdsWord } from './steel-holds-word';
 
 type Change = NonNullable<SteelCardView['change']>;
 
@@ -39,7 +40,7 @@ export function useChangeLeads(
   const { now, fewer } = change;
   const asNow: TileLead = {
     key: 'now',
-    name: said.asNow,
+    name: now.anew === null ? said.asNow : said.anew,
     frame: now.frame,
     figures: now,
     picked: change.shown === 'now',
@@ -47,7 +48,8 @@ export function useChangeLeads(
     waits: false,
     lightest: change.lightest === 'now',
     pick: () => moves.cardNow(null),
-    spoken: (kg, holds) => said.asNowSaid(kg, holds ?? ''),
+    spoken: (kg, holds) =>
+      now.anew === null ? said.asNowSaid(kg, holds ?? '') : said.anewSaid(kg, holds ?? ''),
   };
   if (fewer === null) return [asNow];
   return [
@@ -64,6 +66,29 @@ export function useChangeLeads(
       pick: () => moves.cardNow(fewer.metres),
     },
   ];
+}
+
+/** What stands now, said once where the first tile is that frame made new: "Now: 768 kg, 22 legs". */
+export function ChangeStands({
+  change,
+  words,
+}: {
+  change: Change;
+  words: StudioCanvasWords['steel'];
+}) {
+  const format = useFormat();
+  const { anew, frame } = change.now;
+  const stands = anew?.stands ?? null;
+  const holds = stands === null ? null : holdsWord(stands, frame, words);
+  if (stands?.kg == null || holds === null) return null;
+  return (
+    <div className="hg-steel-notes-row">
+      <ShellGlyph name="info" size="md" />
+      <span className="hg-steel-notes-said">
+        <span>{words.card.change.stands(format.withUnit(Math.round(stands.kg), 'kg'), holds)}</span>
+      </span>
+    </div>
+  );
 }
 
 /**

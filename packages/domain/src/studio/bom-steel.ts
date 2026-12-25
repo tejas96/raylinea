@@ -196,7 +196,7 @@ export interface SteelAsk {
   readonly said: PartsSaid;
   /** The tables whose frame an engineer draws. */
   readonly byEngineer: number;
-  /** The rows of panels with no steel. */
+  /** The rows of panels with no steel, the rows of one table as one. */
   readonly bareRows: number;
 }
 

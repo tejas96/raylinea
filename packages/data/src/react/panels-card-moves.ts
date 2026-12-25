@@ -60,7 +60,8 @@ export function cardMoves(context: {
     pickWay: (way) =>
       choose(
         sloped.map(({ roof }) => roof.id),
-        { way },
+        // Nobody's choice again: it goes over the one the design keeps.
+        { way: way === 'best' ? undefined : way },
       ),
     useShady: () =>
       choose(
