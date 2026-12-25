@@ -48,6 +48,7 @@ authoritative doc for that layer; this table is only the index.
 |---|---|---|
 | `apps/api` | NestJS modular monolith — the only tenant-facing HTTP surface | [apps/api/CLAUDE.md](apps/api/CLAUDE.md) |
 | `apps/web` | Next.js App Router — pure frontend/BFF, no domain logic | [apps/web/CLAUDE.md](apps/web/CLAUDE.md) |
+| `apps/site` | Standalone public Next.js website with its own design and no backend | [apps/site/CLAUDE.md](apps/site/CLAUDE.md) |
 | `apps/mobile` | Bare React Native (iOS + Android), no Expo — field-first app | [apps/mobile/CLAUDE.md](apps/mobile/CLAUDE.md) |
 | `apps/worker` | NestJS standalone worker — durable orchestration (Temporal) + heavy compute | [apps/worker/CLAUDE.md](apps/worker/CLAUDE.md) |
 | `packages/contracts` | ts-rest + Zod API contracts — the single source of truth for the API surface | [packages/contracts/CLAUDE.md](packages/contracts/CLAUDE.md) |
@@ -128,6 +129,7 @@ pnpm infra:token                        # the Temporal token lives 12 hours — 
                                         # api or worker (.claude/launch.json does this for you)
 pnpm --filter @raylinea/api dev        # NestJS, tsx watch, http://localhost:8084
 pnpm --filter @raylinea/web dev        # Next.js, http://localhost:3002
+pnpm --filter @raylinea/site dev       # Public website, http://localhost:3003
 pnpm --filter @raylinea/mobile start   # Metro bundler (default port 8081)
 pnpm --filter @raylinea/mobile ios     # or: android — builds + launches on a simulator
 pnpm --filter @raylinea/worker dev     # NestJS worker, no HTTP surface
@@ -163,6 +165,7 @@ chasing one down — not as an invitation to change it.
 |---|---|---|
 | `apps/api` | `8084` | `packages/env/src/schema/api.ts` (`API_PORT`, default `8084`) |
 | `apps/web` | `3002` | `apps/web/package.json` (`next dev/start --port 3002`) |
+| `apps/site` | `3003` | `apps/site/package.json` (`next dev/start --port 3003`) |
 | `apps/mobile` | `8081` | Metro's default, through the React Native CLI |
 | Postgres (local dev) | `5544` | `infra/compose.yaml` (`raylinea-pg-local`) |
 | Temporal (local dev) | `7233` | `infra/temporal/compose.yaml`, bound to `127.0.0.1` |
@@ -254,7 +257,8 @@ change showing up" confusion. Read it once.
    }
    ```
    `@raylinea/config` is the shared tsconfig presets package — every package needs it as a
-   devDependency. Use exact versions everywhere (`.npmrc` sets `save-prefix=`, so no `^`/`~`).
+   devDependency except the isolated `apps/site`, which owns its tsconfig.
+   Use exact versions everywhere (`.npmrc` sets `save-prefix=`, so no `^`/`~`).
 3. Add a `turbo.json` in the new package declaring its **boundaries tag**:
    ```jsonc
    { "$schema": "https://turborepo.com/schema.json", "extends": ["//"], "tags": ["<tag>"] }
