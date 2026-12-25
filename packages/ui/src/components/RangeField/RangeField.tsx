@@ -1,17 +1,17 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, SyntheticEvent } from 'react';
 import { classNames } from '../../primitives/class-names';
 import { RangeEndBox } from './RangeEndBox';
 import {
+  boxWindows,
   formatEnd,
-  pinnedPair,
+  freerEnd,
   rangeIsAny,
   rangeReadout,
-  reportRange,
-  resolveRange,
   roundToStep,
   thumbName,
 } from './RangeField.logic';
-import type { RangeFieldProps, RangeValue } from './RangeField.types';
+import type { RangeFieldProps } from './RangeField.types';
+import { useRangePair } from './use-range-pair';
 
 interface WebRangeFieldProps extends RangeFieldProps {
   className?: string;
@@ -39,24 +39,35 @@ export function RangeField({
   error,
   format,
   boxes = true,
+  ends = 'pinned',
   boxLabels,
   disabled = false,
   anyLabel,
   className,
   style,
 }: WebRangeFieldProps) {
-  const [lo, hi] = resolveRange(value, min, max);
+  const { pair, set, drag } = useRangePair({ value, min, max, step, ends, onInput, onCommit });
+  const [lo, hi] = pair;
   const span = max - min || 1;
-  const loPct = ((lo - min) / span) * 100;
-  const hiPct = ((hi - min) / span) * 100;
-  const isAny = rangeIsAny([lo, hi], min, max);
+  const windows = boxWindows(pair, { min, max }, ends);
+  const percentAt = (at: number) => Math.min(100, Math.max(0, ((at - min) / span) * 100));
+  const loPct = percentAt(lo);
+  const hiPct = percentAt(hi);
+  const isAny = rangeIsAny(pair, min, max);
   const shown = rangeReadout({ lo, hi, min, max, anyLabel, unit, format });
 
-  const set = (next: RangeValue, live: boolean) => reportRange(next, live, { onInput, onCommit });
-  const dragLo = (v: number, live: boolean) =>
-    set(pinnedPair('lo', roundToStep(v, step), [lo, hi]), live);
-  const dragHi = (v: number, live: boolean) =>
-    set(pinnedPair('hi', roundToStep(v, step), [lo, hi]), live);
+  const thumb = (end: 'lo' | 'hi') => {
+    const move = (live: boolean) => (e: SyntheticEvent<HTMLInputElement>) =>
+      drag(end, roundToStep(Number(e.currentTarget.value), step), live);
+    const land = move(false);
+    return {
+      onChange: move(true),
+      onPointerUp: land,
+      onPointerCancel: land,
+      onKeyUp: land,
+      onBlur: land,
+    };
+  };
 
   return (
     <div className={classNames('hg-range', className)} style={style}>
@@ -78,6 +89,7 @@ export function RangeField({
         />
         <input
           className="hg-range-input"
+          data-on-top={freerEnd(pair, min, max) === 'lo'}
           type="range"
           min={min}
           max={max}
@@ -86,10 +98,7 @@ export function RangeField({
           disabled={disabled}
           aria-label={thumbName(label, boxLabels[0])}
           aria-valuetext={formatEnd(lo, format, unit)}
-          onChange={(e) => dragLo(Number(e.target.value), true)}
-          onPointerUp={(e) => dragLo(Number(e.currentTarget.value), false)}
-          onKeyUp={(e) => dragLo(Number(e.currentTarget.value), false)}
-          onBlur={(e) => dragLo(Number(e.currentTarget.value), false)}
+          {...thumb('lo')}
         />
         <input
           className="hg-range-input"
@@ -101,10 +110,7 @@ export function RangeField({
           disabled={disabled}
           aria-label={thumbName(label, boxLabels[1])}
           aria-valuetext={formatEnd(hi, format, unit)}
-          onChange={(e) => dragHi(Number(e.target.value), true)}
-          onPointerUp={(e) => dragHi(Number(e.currentTarget.value), false)}
-          onKeyUp={(e) => dragHi(Number(e.currentTarget.value), false)}
-          onBlur={(e) => dragHi(Number(e.currentTarget.value), false)}
+          {...thumb('hi')}
         />
       </div>
       {boxes ? (
@@ -112,8 +118,7 @@ export function RangeField({
           <RangeEndBox
             label={boxLabels[0]}
             value={lo}
-            min={min}
-            max={hi}
+            {...windows.lo}
             step={step}
             unit={unit}
             disabled={disabled}
@@ -125,8 +130,7 @@ export function RangeField({
           <RangeEndBox
             label={boxLabels[1]}
             value={hi}
-            min={lo}
-            max={max}
+            {...windows.hi}
             step={step}
             unit={unit}
             disabled={disabled}

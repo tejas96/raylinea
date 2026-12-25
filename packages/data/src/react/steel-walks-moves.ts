@@ -11,6 +11,7 @@ import {
   walksChanged,
   walksJoined,
 } from '@raylinea/domain';
+import { walkOwnOf } from './steel-own-size';
 import {
   changedBy,
   edgeChanged,
@@ -202,11 +203,13 @@ export function walksMovesOf(c: WalksMovesContext): WalksMoves {
       if (site !== null) change((walk) => kindChanged(walk, kind, site, c.facts));
     },
     made: (made) => change((walk) => ({ ...walk, made })),
-    own: ({ name, kgM2, widthM }) =>
-      change((walk) => ({
-        ...widthChanged(walk, widthM),
-        made: { own: name.trim().slice(0, 60), kgM2 },
-      })),
+    own: (typed) => {
+      const own = walkOwnOf(typed);
+      if (own.wrong !== null) return own.wrong;
+      const { name, kgM2, widthM } = own;
+      change((walk) => ({ ...widthChanged(walk, widthM), made: { own: name, kgM2 } }));
+      return null;
+    },
     width: (metres) => change((walk) => widthChanged(walk, metres)),
     height: (metres) => change((walk) => heightChanged(walk, metres, c.facts)),
     fix: (fix) => change((walk) => fixChanged(walk, fix)),

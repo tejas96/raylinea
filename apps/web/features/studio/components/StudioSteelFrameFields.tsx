@@ -10,6 +10,7 @@ import {
 import { datePickerWords, numberFieldWords, type StudioCanvasWords } from '@raylinea/i18n';
 import { useTranslate } from '@raylinea/i18n/react';
 import { type CalendarValue, DatePicker, Input, NumberField, Select } from '@raylinea/ui';
+import { typedRefused } from '../hooks/use-done-keeps';
 import { FrameField, NUMBER_LIMITS, type NumberLimit, type Typing } from './StudioSteelFrameField';
 import { FrameLengthInput } from './StudioSteelFrameLength';
 
@@ -50,12 +51,15 @@ function limitSet(limits: SteelLimits, key: NumberLimit, value: number | null): 
 export function LimitFields({
   limits,
   setLimits,
+  onWrong,
   typing,
   words,
   units,
 }: {
   limits: SteelLimits;
   setLimits: (change: (now: SteelLimits) => SteelLimits) => void;
+  /** A length's field holds a text that is none (`true`), or no longer does. */
+  onWrong: (key: NumberLimit, wrong: boolean) => void;
   typing: Typing;
   words: StudioCanvasWords;
   units: MeasurementSystem;
@@ -71,10 +75,14 @@ export function LimitFields({
       {NUMBER_LIMITS.map((key) => {
         const value = shownOf(limits, key);
         const set = (next: number | null) => setLimits((now) => limitSet(now, key, next));
-        // A length is set as it is typed, so Esc puts back the one it had; a number keeps a draft.
-        const kept = isLength(key) ? { value: value ?? null, set } : undefined;
         return (
-          <FrameField key={key} field={key} label={said.field(key)} typing={typing} kept={kept}>
+          <FrameField
+            key={key}
+            field={key}
+            label={said.field(key)}
+            typing={typing}
+            takesBack={isLength(key)}
+          >
             {isLength(key) ? (
               <FrameLengthInput
                 label={said.field(key)}
@@ -83,6 +91,7 @@ export function LimitFields({
                 units={units}
                 words={words}
                 onSet={set}
+                onWrong={(wrong) => onWrong(key, wrong)}
               />
             ) : (
               <NumberField
@@ -95,6 +104,8 @@ export function LimitFields({
                 unit={UNIT[key]}
                 density="functional"
                 steppers={false}
+                outOfRange="refuse"
+                onRefused={typedRefused}
                 onCommit={set}
                 onClear={() => set(null)}
               />

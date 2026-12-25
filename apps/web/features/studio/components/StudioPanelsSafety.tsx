@@ -7,7 +7,7 @@ import type {
   SafetyMoves,
   SafetyView,
 } from '@raylinea/data/react';
-import { objectGapTyped } from '@raylinea/data/react';
+import { sliderLengthTyped } from '@raylinea/data/react';
 import { type MeasurementSystem, SAFETY_KINDS, type SafetyKind } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import {
@@ -91,7 +91,7 @@ function LengthLine({
       name={name}
       text={(metres) => format.roofLength(metres, units, false)}
       slide={length}
-      typed={objectGapTyped(length.value, units)}
+      typed={sliderLengthTyped(length, units)}
       {...{ entry, words, onSlide, onKeep, onSet }}
     />
   );

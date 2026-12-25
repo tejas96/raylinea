@@ -1,3 +1,4 @@
+import { lossMeant } from '../format/digits';
 import type { PanelFacts } from './panels';
 
 /** The panel picker's own state: its page, its filter and what is picked on it. */
@@ -34,6 +35,11 @@ export const PANEL_NUMBER_ENDS: Readonly<
   weightKg: { min: 1, max: 100, decimals: 1 },
   warrantyYears: { min: 1, max: 50, decimals: 0 },
 };
+
+/** A number as its box means it: a loss per degree typed without its minus is read with it. */
+export function panelNumberMeant(number: PanelNumber, typed: number): number {
+  return PANEL_NUMBER_ENDS[number].max < 0 ? lossMeant(typed) : typed;
+}
 
 /** What the picker keeps of the catalog's panels; a filter that is off leaves them all. */
 export interface PanelFilter {

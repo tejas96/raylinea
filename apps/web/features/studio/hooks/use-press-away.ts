@@ -65,3 +65,37 @@ export function usePressAway(
     return () => document.removeEventListener('pointerdown', pressed, true);
   }, [open, part, keep, closesOnly]);
 }
+
+/**
+ * A box being typed in, left by a press outside it (a platform adapter): a finger on a control never moves
+ * the focus itself. A press on a button leaves the box with its click, just before the button hears it: a
+ * box left as the finger lands may change its card, and the button is no longer under the finger. Any
+ * other press leaves it at once.
+ */
+export function usePressLeaves(
+  box: RefObject<HTMLElement | null>,
+  typing: boolean,
+  /** Told what was pressed. */
+  onLeave: (at: Element) => void,
+): void {
+  const leaveNow = useRef(onLeave);
+  useInsertionEffect(() => {
+    leaveNow.current = onLeave;
+  });
+  useEffect(() => {
+    if (!typing) return;
+    const leaves = (onButton: boolean) => (event: Event) => {
+      const at = event.target;
+      if (!(at instanceof Element) || box.current?.contains(at)) return;
+      if ((at.closest('button') !== null) === onButton) leaveNow.current(at);
+    };
+    const pressed = leaves(false);
+    const clicked = leaves(true);
+    document.addEventListener('pointerdown', pressed, true);
+    document.addEventListener('click', clicked, true);
+    return () => {
+      document.removeEventListener('pointerdown', pressed, true);
+      document.removeEventListener('click', clicked, true);
+    };
+  }, [box, typing]);
+}

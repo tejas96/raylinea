@@ -205,11 +205,11 @@
 }
 
 @media (hover: none) {
-  :is(.hg-steel-number, .hg-steel-ask-number) .hg-steel-number-range {
+  .hg-steel-number-range:has(+ .hg-steel-number-range-short) {
     display: none;
   }
 
-  :is(.hg-steel-number, .hg-steel-ask-number) .hg-steel-number-range-short {
+  .hg-steel-number-range + .hg-steel-number-range-short {
     display: block;
   }
 }
@@ -220,6 +220,19 @@
   display: none;
   flex: none;
   --hg-studio-act: var(--touch-min);
+}
+
+.hg-studio[data-keyboard="true"] .hg-steel-number-typed:focus-within > .hg-steel-typed-done {
+  display: flex;
+}
+
+/* A roof's sheet (board A6) and a number of the Wiring step have their own *Done* in view right under
+   the box: one is enough. */
+.hg-studio
+  :is(.hg-roof-sheet:has(> .hg-roof-sheet-acts), .hg-wiring-number)
+  .hg-steel-number-typed:focus-within
+  > .hg-steel-typed-done {
+  display: none;
 }
 
 /* The phone's keyboard is up over a steel number being typed (`M24`): its sheet or card
@@ -266,9 +279,5 @@
 
   .hg-steel-number-range-short {
     display: block;
-  }
-
-  .hg-steel-typed-done {
-    display: flex;
   }
 }

@@ -187,8 +187,8 @@ type Say = {
 };
 
 const SAID: Say = {
-  cold: (t, { air }, say) =>
-    pair(t(DC.cold, { temperature: say.celsius(air.coldC) }), airFrom(t, air, say)),
+  cold: (t, { air, ours }, say) =>
+    pair(t(DC.cold, { temperature: say.celsius(air.coldC) }), airFrom(t, air, ours, say)),
   volts: (t, { string, coldV, hotV, fromV, toV, waits }, say) =>
     pair(
       t(DC.volts, { string, cold: say.number(coldV), hot: say.number(hotV) }),

@@ -149,7 +149,8 @@ export function StudioRowNumbers({
           <ShellGlyph name="close" size="md" />
         </IconButton>
       </div>
-      <div className="hg-row-numbers">
+      {/* Another row's numbers are new: no typing in hand goes with the one before. */}
+      <div key={row.id} className="hg-row-numbers">
         {numbers.numbers.map((number) => (
           <StudioNumberLine
             key={number.key}

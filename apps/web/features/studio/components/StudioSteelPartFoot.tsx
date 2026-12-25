@@ -2,6 +2,7 @@
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, ShellGlyph } from '@raylinea/ui';
 import type { ReactNode } from 'react';
+import { StudioDone } from './StudioDone';
 
 /**
  * The foot of a sheet of the steel: *Undo* first, what the change did beside it, and
@@ -51,11 +52,7 @@ export function StudioSteelPartFoot({
       {said}
       <span className="hg-panels-acts">
         {extra}
-        {onDone === null ? null : (
-          <Button variant="primary" size="md" onClick={onDone}>
-            {words.steel.done}
-          </Button>
-        )}
+        {onDone === null ? null : <StudioDone label={words.steel.done} onDone={onDone} />}
       </span>
     </div>
   );

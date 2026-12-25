@@ -11,6 +11,7 @@ import { numberFieldWords } from '@raylinea/i18n';
 import { useTranslate } from '@raylinea/i18n/react';
 import { Button, Chip, IconButton, Input, NumberField, Select, ShellGlyph } from '@raylinea/ui';
 import type { Dispatch, SetStateAction } from 'react';
+import { typedRefused } from '../hooks/use-done-keeps';
 
 /** The parts of *Add a maker*: its numbers, and the rows of the maker's table. */
 
@@ -78,6 +79,8 @@ export function Field({
       max={max}
       step={1}
       density="functional"
+      outOfRange="refuse"
+      onRefused={typedRefused}
       words={numberFieldWords(t)}
       onCommit={onSet}
     />

@@ -1,4 +1,5 @@
 import type { StudioWiring } from './wiring';
+import { dawnPassed } from './wiring-air';
 import { batteryHoldsKwh } from './wiring-battery';
 import { aloneOf } from './wiring-battery-faults';
 import type { ChecksAsk, WiringCheck } from './wiring-check-kinds';
@@ -229,7 +230,11 @@ export function wiringChecksOf(ask: ChecksAsk): readonly WiringCheck[] {
   const [first] = untold;
   const feedsNothing = read.boxes.length === 0 && linesOf(wiring).length === 0;
   const lines: readonly (WiringCheck | null)[] = [
-    { kind: 'cold', air: wiring.air },
+    {
+      ...{ kind: 'cold', air: wiring.air },
+      // Only a dawn a person typed is compared: one a station gave may differ from the station's of today.
+      ours: wiring.air.from === 'typed' ? dawnPassed(wiring.air.coldC, ask.airOurs) : null,
+    },
     voltsCheck(ask),
     ...panelGuesses(ask),
     rules.facts.dcLimitV.building === null ? { kind: 'no_rule' } : null,

@@ -5,6 +5,7 @@ import {
   type ComponentKind,
   declaredSchemesOf,
   draftIsDirty,
+  failuresAfter,
   type ItemDraft,
   type ItemDraftEvent,
   type ItemFieldFailure,
@@ -13,6 +14,7 @@ import {
   judgeItemDraft,
   type OwnItemCreateBody,
   type Read,
+  windowFailures,
 } from '@raylinea/domain';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
@@ -145,7 +147,14 @@ export function useAddCatalogItem(options: AddCatalogItemOptions) {
     await create.run(judged.body);
   }, [create.run, state.draft, schemes, priced]);
 
-  const change = useCallback((event: ItemDraftEvent) => dispatch(event), []);
+  const change = useCallback((event: ItemDraftEvent) => {
+    dispatch(event);
+    setFailures((now) => failuresAfter(now, event));
+  }, []);
+  const shown = useMemo(
+    () => [...failures, ...windowFailures(state.draft)],
+    [failures, state.draft],
+  );
   const dismissReturned = useCallback(() => setReturned(false), []);
   const dirty = draftIsDirty(state.draft, state.opened);
   /** Cancel, close, Esc or the backdrop: nothing typed leaves at once; anything typed asks first. */
@@ -161,7 +170,7 @@ export function useAddCatalogItem(options: AddCatalogItemOptions) {
   return {
     /** The selected item's name, for *Filled in from …*; `null` for a fresh form. */
     copiedFrom: selected.data ? `${selected.data.brand} ${selected.data.model}` : null,
-    failures,
+    failures: shown,
     /** The confirm is open, and each way in and out of the sheet, as the add sheet names them. */
     confirming,
     form: {

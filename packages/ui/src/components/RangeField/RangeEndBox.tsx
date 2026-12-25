@@ -15,7 +15,7 @@ export function RangeEndBox({
   onCommit,
 }: RangeEndBoxProps) {
   const id = useId();
-  const { draft, setDraft, focus, setFocus, commit } = useEndDraft({
+  const { draft, setDraft, focus, setFocus, commit, cancel } = useEndDraft({
     value,
     min,
     max,
@@ -49,7 +49,7 @@ export function RangeEndBox({
               e.preventDefault();
               commit();
             } else if (e.key === 'Escape') {
-              setDraft(String(value));
+              cancel();
               e.currentTarget.blur();
             }
           }}

@@ -34,6 +34,8 @@ export interface NumberDraftOptions {
   unit?: string;
   outOfRange: OutOfRangeMode;
   correctionMessage?: TranslatedText;
+  onRefused?: () => void;
+  readAs?: (typed: number) => number;
   commits: NumberFieldCommits;
   words: NumberFieldWords;
   wholeDigits?: number;
@@ -110,10 +112,19 @@ export function useNumberFieldDraft(opts: NumberDraftOptions): NumberDraftState 
     }
   }, [restingText, focus, keepsDraft, setDraft]);
 
-  const clearNotes = () => {
+  const clearNotes = useCallback(() => {
     setCorrection(null);
     setRefusal(null);
-  };
+  }, []);
+
+  /* A note is about the figure this field sent or refused. A figure that comes from outside — a
+     reset beside the field, Undo — takes its place, and the note goes with it. Texts are compared:
+     a gap sent in inches comes back a hair off as a number and the same to read. */
+  const sentText = useRef<string | null>(null);
+  const valueText = plainText(value);
+  useEffect(() => {
+    if (valueText !== sentText.current) clearNotes();
+  }, [valueText, clearNotes]);
 
   const restore = () => {
     setDraft(plainText(value));
@@ -141,6 +152,7 @@ export function useNumberFieldDraft(opts: NumberDraftOptions): NumberDraftState 
       setDraft(plainText(value));
       setCorrection(null);
       setRefusal(outcome.constraint);
+      opts.onRefused?.();
       return;
     }
     setRefusal(null);
@@ -148,6 +160,7 @@ export function useNumberFieldDraft(opts: NumberDraftOptions): NumberDraftState 
     shownAtFocus.current = null;
     if (!pastLimit(outcome.value)) setDraft(plainText(outcome.value));
     setCorrection(outcome.correction);
+    sentText.current = plainText(outcome.value);
     if (outcome.value !== value) onCommit?.(outcome.value);
   };
 
@@ -158,7 +171,7 @@ export function useNumberFieldDraft(opts: NumberDraftOptions): NumberDraftState 
 
   const type = (typed: string) => {
     const previous = latestDraft.current;
-    const edited = typedFigureOf(typed, opts.min === undefined || opts.min < 0);
+    const edited = typedFigureOf(typed);
     const next =
       opts.wholeDigits === undefined
         ? edited
@@ -177,6 +190,12 @@ export function useNumberFieldDraft(opts: NumberDraftOptions): NumberDraftState 
   };
 
   const nudge = (direction: 1 | -1) => {
+    // A step from a figure the field refuses would cut it to an end: it is refused, as at a commit.
+    const typed = commitDraft({ ...opts, draft: latestDraft.current });
+    if (typed.kind === 'refuse') {
+      commit();
+      return;
+    }
     const next = nudgeValue({ ...opts, draft, direction });
     shownAtFocus.current = null;
     setDraft(plainText(next));
@@ -233,6 +252,8 @@ export function useNumberField(props: NumberFieldProps): {
     unit,
     outOfRange = 'clamp',
     correctionMessage,
+    onRefused,
+    readAs,
     commits,
     words,
     steppers,
@@ -255,6 +276,8 @@ export function useNumberField(props: NumberFieldProps): {
     unit,
     outOfRange,
     correctionMessage,
+    onRefused,
+    readAs,
     commits: commits ?? formCommits,
     words,
     wholeDigits,

@@ -75,6 +75,8 @@ export interface PanelPicker {
   /** The picked panel's numbers the datasheet lacks, and those a person filled in here. */
   readonly missing: readonly PanelNumber[];
   readonly filled: readonly PanelNumber[];
+  /** A number as its box means it: a loss per degree typed without its minus is read with it. */
+  readonly meant: (number: PanelNumber, typed: number) => number;
 }
 
 /** The design's panels in one line: the pill at the foot. */

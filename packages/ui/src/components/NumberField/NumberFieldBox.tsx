@@ -47,6 +47,8 @@ export interface NumberFieldBoxProps {
   /** `NumberFieldProps.plain`. */
   plain: boolean;
   disabled: boolean;
+  /** It takes a figure below zero: an iPhone's decimal keys have no minus. */
+  signed: boolean;
   /** Refusal or error — the inset danger ring, which the focus ring is drawn ON TOP of. */
   danger: boolean;
   label?: TranslatedText;
@@ -69,6 +71,7 @@ export function NumberFieldBox({
   hero,
   plain,
   disabled,
+  signed,
   danger,
   label,
   ariaLabel,
@@ -119,7 +122,7 @@ export function NumberFieldBox({
         className="hg-number-field-input"
         data-steppers={steppers}
         data-currency={currency}
-        inputMode="decimal"
+        inputMode={signed ? 'text' : 'decimal'}
         placeholder={plain ? EMPTY_PLAIN_FIGURE : undefined}
         value={draft.draft}
         disabled={disabled}

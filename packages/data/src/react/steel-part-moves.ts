@@ -5,7 +5,6 @@ import {
   legBayRuleOf,
   legOutRefusedOf,
   MM_PER_M,
-  ownLegSizeOf,
   type RoofScene,
   rowsMoved,
   type SteelMarketFacts,
@@ -35,6 +34,7 @@ import { linesIn, runAt, tableAxisOf } from './steel-leg-of';
 import { legPlaceOf, placedPick } from './steel-leg-place';
 import { heightReadyOf, type legOffersOf } from './steel-leg-sheets-of';
 import type { SteelLegMoves, SteelLegPull } from './steel-legs-view';
+import { ownSizeOf } from './steel-own-size';
 import { steelPartSized } from './steel-part-sized';
 
 /**
@@ -114,7 +114,7 @@ export function steelPartMoves(context: PartMovesContext): SteelLegMoves {
     setScope: (scope) => dispatch({ type: 'scope', scope }),
     setSize,
     setOwnSize: (typed) => {
-      const size = ownLegSizeOf(typed, context.offers.like[typed.shape]);
+      const size = ownSizeOf(typed, context.offers.like[typed.shape]);
       if (size === null) return false;
       setSize(size);
       return true;

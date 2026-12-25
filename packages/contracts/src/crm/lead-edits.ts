@@ -1,4 +1,4 @@
-import { SITE_NAME_MAX, SUPPLY_PHASES } from '@raylinea/domain';
+import { SITE_LOAD_MAX_KW, SITE_NAME_MAX, SUPPLY_PHASES } from '@raylinea/domain';
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
 import { geoPointSchema } from '../common';
@@ -44,7 +44,7 @@ export const leadFieldsSchema = z.object({
   area: z
     .object({ area: z.string().min(1).max(12), district: z.string().min(1).max(120).nullable() })
     .nullable(),
-  sanctionedLoadKw: z.number().positive().max(100000).nullable(),
+  sanctionedLoadKw: z.number().positive().max(SITE_LOAD_MAX_KW).nullable(),
   supplyPhase: z.enum(SUPPLY_PHASES).nullable(),
   /** What the studio's Site details adds: the site's name, the roof's exact point, the operator. */
   siteName: z.string().trim().min(1).max(SITE_NAME_MAX).nullable(),

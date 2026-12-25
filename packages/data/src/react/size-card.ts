@@ -133,6 +133,7 @@ function sizeCardOf(
     widthM,
     pair: size.pair,
     placeable: result.kind === 'ready',
+    half: halfPair && result.kind === 'empty' && size.pair?.trim() !== '',
     refusal,
     preview: drawable
       ? previewOf(typedCorners(size.place, document.roofs, lengthM, widthM), size.set)
@@ -227,8 +228,9 @@ export function objectsHolderOf(objects: ObjectsStepState | null): string | null
  * Slider or box, for the one thing open that holds a number: every number opens on
  * its slider; the box is picked on demand and holds only while what holds the number stays open —
  * a roof's sheet, a side's or a face's, a length's box, the size card, a thing's sheet or its gap's
- * box in the Objects step, a row's distance in the Panels step, a number card in the Wiring step. Once
- * something else holds the number, or nothing does, the pick is gone. It is never kept on the account.
+ * box in the Objects step, a row's distance or numbers, the safety cards or the sun's limit in the
+ * Panels step, a number card in the Wiring step. Once something else holds the number, or nothing
+ * does, the pick is gone. It is never kept on the account.
  */
 export function useNumberEntry(roofStep: RoofStepState) {
   const [held, setHeld] = useState<{ readonly holder: string; readonly entry: NumberEntry } | null>(

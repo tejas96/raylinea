@@ -3,6 +3,7 @@ import {
   COMPONENT_KINDS,
   type ComponentKind,
   optionalGroupsOf,
+  type PanelPowerOff,
   SPEC_FIELDS,
 } from '@raylinea/domain';
 import type { Translator } from '../runtime';
@@ -38,6 +39,9 @@ const WORDS = {
   modelCopied: /*i18n*/ { id: 'Copied — rename it if your variant differs.' },
   filledFrom: /*i18n*/ { id: 'Filled in from {name}' },
   notKnown: /*i18n*/ { id: 'Not known' },
+  powerOff: /*i18n*/ {
+    id: '{volts, number} V × {amps, number} A is {makes, number} W, not {given, number} W. Check the datasheet.',
+  },
   addOptional: /*i18n*/ { id: 'Add optional values' },
   optional: /*i18n*/ { id: 'Optional' },
   optionalAbout: /*i18n*/ { id: 'About the optional values' },
@@ -149,6 +153,8 @@ function specWords(t: T, kind: ComponentKind) {
     mpptWindow: t(WORDS.mpptWindow),
     low: t(WORDS.low),
     high: t(WORDS.high),
+    /** The volts and amps at full power do not make the watts: said, and it still saves. */
+    powerOff: (off: PanelPowerOff) => t(WORDS.powerOff, { ...off }),
     addOptional: t(WORDS.addOptional),
     optional: t(WORDS.optional),
     optionalAsk:

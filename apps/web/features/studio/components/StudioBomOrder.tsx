@@ -3,6 +3,7 @@ import { BOM_ORDER_MAX, type BomAct, type ShownLine } from '@raylinea/domain';
 import { type BomFigures, numberFieldWords } from '@raylinea/i18n';
 import { useTranslate } from '@raylinea/i18n/react';
 import { NumberField, Pressable } from '@raylinea/ui';
+import { typedRefused } from '../hooks/use-done-keeps';
 import type { BomWords } from './StudioBomLine';
 
 export interface FieldFacts {
@@ -107,6 +108,8 @@ export function BomOrderField(facts: FieldFacts) {
         step={1}
         precision={line.own === null ? 0 : OWN_DECIMALS}
         unit={words.unit(line.unit, line.order)}
+        outOfRange="refuse"
+        onRefused={typedRefused}
         words={numberFieldWords(t)}
         onCommit={(to) => act({ do: 'order', to })}
       />

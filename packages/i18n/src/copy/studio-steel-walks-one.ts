@@ -1,5 +1,13 @@
 import type { TranslatedText } from '@raylinea/contracts';
-import type { WalkFix, WalkKindName, WalkMadeName, WalkMisfit, WalkWhere } from '@raylinea/domain';
+import {
+  STEEL_KG_M2,
+  STEEL_WALK_WIDTH_M,
+  type WalkFix,
+  type WalkKindName,
+  type WalkMadeName,
+  type WalkMisfit,
+  type WalkWhere,
+} from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import { studioSteelWalkShapeWords } from './studio-steel-walk-shape';
 
@@ -98,6 +106,9 @@ const ONE = {
   ownKg: /*i18n*/ { id: 'Kilos a square metre' },
   ownWidth: /*i18n*/ { id: 'Its width, m' },
   ownUse: /*i18n*/ { id: 'Use it' },
+  ownNameWrong: /*i18n*/ { id: 'Type its name.' },
+  ownKgWrong: /*i18n*/ { id: 'Type its kilos as a number from {min} to {max}.' },
+  ownWidthWrong: /*i18n*/ { id: 'Type its width as a number from {min} to {max} m.' },
   width: /*i18n*/ { id: 'Width' },
   rare: /*i18n*/ { id: 'Rare use' },
   often: /*i18n*/ { id: 'Often' },
@@ -199,6 +210,12 @@ export function studioSteelWalkOneWords(t: T) {
       ownKg: t(ONE.ownKg),
       ownWidth: t(ONE.ownWidth),
       ownUse: t(ONE.ownUse),
+      /** Why a grating of their own is not used yet: the box that is wrong and what it takes. */
+      ownWrong: {
+        name: t(ONE.ownNameWrong),
+        kgM2: t(ONE.ownKgWrong, { ...STEEL_KG_M2 }),
+        widthM: t(ONE.ownWidthWrong, { ...STEEL_WALK_WIDTH_M }),
+      },
       width: t(ONE.width),
       rare: t(ONE.rare),
       often: t(ONE.often),

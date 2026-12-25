@@ -1,4 +1,5 @@
 import type { TranslatedText } from '@raylinea/contracts';
+import { readFigure, westernDigits } from '@raylinea/domain';
 import type { MarketFormat } from '../../utils/format';
 /**
  * NumberField's commit rules, once, for both platforms.
@@ -41,10 +42,10 @@ export function displayNumber(value: number | undefined, precision?: number): st
   return precision === undefined ? String(value) : String(Number(value.toFixed(precision)));
 }
 
-/** The spoken representation of a bound: "0.3 m", "2500". */
+/** The spoken representation of a bound: "0.3 m", "90°", "2500". A figure never parts from its unit. */
 export function formatBound(value: number, currency: boolean, unit?: string): string {
-  if (currency) return String(value);
-  return unit === undefined ? String(value) : `${value} ${unit}`;
+  if (currency || unit === undefined) return String(value);
+  return unit === '°' ? `${value}°` : `${value}\u00a0${unit}`;
 }
 
 /** "12 can't be recorded — the amount has to be 1 or more": the component owns the constraint and stops there. */
@@ -74,6 +75,8 @@ export interface NumberCommitInput {
   unit?: string;
   outOfRange: OutOfRangeMode;
   correctionMessage?: TranslatedText;
+  /** `NumberFieldProps.readAs`. */
+  readAs?: (typed: number) => number;
   words: Pick<NumberFieldWords, 'roundedUp' | 'capped' | 'refused'>;
 }
 
@@ -91,28 +94,29 @@ function correctionFor(
  * The figure a draft holds — the whole draft or nothing (`NaN`): grouping a person typed or kept
  * from the resting money text ("1,50,000", a space, a no-break space) is dropped first, and then
  * every character must be part of the number. `parseFloat` read "30,00,0000" as 30 and saved a
- * figure never typed. The editing draft is always a plain `.`-decimal number, so a comma is never
- * a decimal mark here.
+ * figure never typed. In a money field a comma always groups; elsewhere it may be the decimal mark
+ * (`readFigure`).
  */
-export function draftFigureOf(draft: string): number {
+export function draftFigureOf(draft: string, currency: boolean): number {
+  if (!currency) return readFigure(draft) ?? Number.NaN;
   const plain = draft.replace(/[,\s\u00a0\u202f]/g, '');
   return plain === '' ? Number.NaN : Number(plain);
 }
 
 /**
- * What a figure field keeps of what was typed: digits, grouping, one point, and a leading minus
- * only where the field takes a figure below zero. A letter or a second point is not taken, so the
- * box never holds a draft that can only be refused.
+ * What a figure field keeps of what was typed: digits — those of a Hindi or Marathi keyboard too, as
+ * 0 to 9 —, grouping, one point, and a leading minus. A letter or a second point is not taken. The
+ * minus is, in every field: one that takes no figure below zero refuses −5, and never reads it as 5.
  */
-export function typedFigureOf(edited: string, takesNegative: boolean): string {
+export function typedFigureOf(edited: string): string {
   let pointSeen = false;
   let kept = '';
-  for (const character of edited) {
+  for (const character of westernDigits(edited)) {
     if (/[0-9,\s\u00a0\u202f]/.test(character)) kept += character;
     else if (character === '.' && !pointSeen) {
       pointSeen = true;
       kept += character;
-    } else if (character === '-' && takesNegative && kept === '') kept += character;
+    } else if (character === '-' && kept === '') kept += character;
   }
   return kept;
 }
@@ -158,9 +162,10 @@ export function draftWithinWholeDigits(
 
 /** The whole of blur/Enter, as a decision the platform half only has to render. */
 export function commitDraft(input: NumberCommitInput): NumberCommit {
-  const { draft, min, max, precision, outOfRange } = input;
-  const n = draftFigureOf(draft);
-  if (draft.trim() === '' || !Number.isFinite(n)) return { kind: 'restore' };
+  const { draft, min, max, precision, outOfRange, currency, readAs } = input;
+  const typed = draftFigureOf(draft, currency);
+  if (draft.trim() === '' || !Number.isFinite(typed)) return { kind: 'restore' };
+  const n = readAs === undefined ? typed : readAs(typed);
 
   const below = min !== undefined && n < min;
   const above = max !== undefined && n > max;
@@ -198,9 +203,10 @@ export function nudgeValue(opts: {
   min?: number;
   max?: number;
   precision?: number;
+  currency: boolean;
 }): number {
-  const { draft, value, direction, step, min, max, precision } = opts;
-  const base = draftFigureOf(draft);
+  const { draft, value, direction, step, min, max, precision, currency } = opts;
+  const base = draftFigureOf(draft, currency);
   let v = (Number.isFinite(base) ? base : (value ?? 0)) + direction * step;
   if (min !== undefined) v = Math.max(min, v);
   if (max !== undefined) v = Math.min(max, v);

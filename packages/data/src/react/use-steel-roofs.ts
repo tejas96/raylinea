@@ -1,17 +1,11 @@
 'use client';
 import {
-  type CardLine,
-  cardLinesOf,
   floorAsksOf,
   floorOn,
   type History,
-  lineBlocked,
-  type PanelRow,
   type RoofScene,
-  ribsShownOf,
   roofMaterialNow,
   roofNameOf,
-  STEEL_PANEL_FRAME_START_MM,
   type SteelStepEvent,
   type SteelStepState,
   type StepInHand,
@@ -19,28 +13,22 @@ import {
   steelAskStartsOf,
   steelUnusualOf,
 } from '@raylinea/domain';
-import {
-  endClampBoltsOf,
-  raiseOf,
-  type SteelAnswer,
-  steelTablesOf,
-} from '@raylinea/domain/studio-kernel';
+import { raiseOf, type SteelAnswer } from '@raylinea/domain/studio-kernel';
 import { useMemo, useState } from 'react';
 import type { PanelsCommit } from './panels-commit';
 import { useSameData, useSameFields } from './same-data';
 import { useStableMoves } from './stable-moves';
-import { type CardSource, cardFactsOf, cardSteelOf } from './steel-card-steels';
+import { steelAskOf } from './steel-ask-of';
+import type { CardSource } from './steel-card-steels';
 import type { SteelTapsDrawn } from './steel-drawn';
 import { steelFeetOf } from './steel-feet-of';
 import { steelRoofMoves } from './steel-roof-moves';
 import type {
-  SteelAskView,
   SteelFloorView,
   SteelPergolaView,
   SteelRibsView,
   SteelRoofsScreen,
 } from './steel-roofs-view';
-import { type SteelTapsShown, steelTapsAskedOf } from './steel-taps-drawn';
 import type { SteelMakers } from './use-steel-makers';
 import { useSteelTaps } from './use-steel-taps';
 
@@ -48,59 +36,6 @@ import { useSteelTaps } from './use-steel-taps';
  * The card's questions and the sheets of the steel chosen: what each question shows and starts at, the floor of one roof at a time, the legs that met a
  * thing, a pergola's head room and the rail-less points with no rib, with their acts.
  */
-
-const NOT_ASKED = { view: null, shown: null } as const;
-
-/**
- * The end clamps' bolts of a line's rows at any frame height, on the steel the card shows — or the
- * design's own, with nothing picked; `null` where no end clamp holds them.
- */
-function clampBoltsOf(
-  document: StudioDocument,
-  source: CardSource,
-  lines: readonly CardLine[],
-  picks: SteelStepState['picks'],
-  rows: readonly PanelRow[],
-): SteelAskView['clampBolts'] {
-  const steel = cardSteelOf(document, source, lines, picks, false);
-  if (steel === null) return null;
-  const { leadOf } = steelTablesOf(document, steel);
-  const boltsAt = (mm: number) => endClampBoltsOf(steel, rows, mm, source.formats.steel, leadOf);
-  return boltsAt(STEEL_PANEL_FRAME_START_MM).length === 0 ? null : boltsAt;
-}
-
-/**
- * A question the card asked, as its sheet shows it, and what it shows on its line's roofs of a tap
- * that answers it; both `null` with none.
- */
-function askedOf(
-  foot: SteelStepState['foot'],
-  document: StudioDocument | null,
-  source: CardSource,
-  picks: SteelStepState['picks'],
-): { readonly view: SteelAskView | null; readonly shown: SteelTapsShown | null } {
-  if (foot?.kind !== 'ask' || document === null) return NOT_ASKED;
-  const facts = source.formats.steel;
-  const lines = cardLinesOf(document, cardFactsOf(source, document));
-  const line = lines.find((each) => each.key === foot.line);
-  const first = line?.roofs[0];
-  if (line === undefined || first === undefined) return NOT_ASKED;
-  const rows = document.panels?.rows.filter((row) => line.rows.includes(row.id)) ?? [];
-  const spec = document.panels?.kinds.find((kind) => kind.id === rows[0]?.kind)?.spec;
-  const floor = floorOn(document, line.roofIds[0] ?? '') ?? null;
-  const starts = steelAskStartsOf(facts, line.material);
-  const view: SteelAskView = {
-    ...{ ask: foot.ask, line: line.key, material: line.material, floor, starts },
-    roof: roofNameOf(document, first),
-    clamp: { fromMm: spec?.clampFromMm ?? null, toMm: spec?.clampToMm ?? null },
-    frameMm: spec?.frameMm ?? null,
-    unusual: steelUnusualOf(floor, line.material, spec?.frameMm ?? null),
-    clampBolts: foot.ask === 'frame_mm' ? clampBoltsOf(document, source, lines, picks, rows) : null,
-    blocks: lineBlocked(line),
-    shown: ribsShownOf(foot.ask, floor, starts),
-  };
-  return { view, shown: steelTapsAskedOf(foot.ask, line.roofIds) };
-}
 
 /** The rail-less points with no rib, and the slide of each row that lands the most. */
 function ribsOf(answer: SteelAnswer | null) {
@@ -169,7 +104,7 @@ export function useSteelRoofs(input: {
   const [floorPick, setFloorPick] = useState<string | null>(null);
 
   const { view: ask, shown: tapsShown } = useMemo(
-    () => askedOf(foot, document, source, state.picks),
+    () => steelAskOf(foot, document, source, state.picks),
     [foot, document, source, state.picks],
   );
 

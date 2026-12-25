@@ -40,6 +40,7 @@ export {
   monthNames,
   weekdayNames,
 } from './datetime';
+export { westernDigits } from './digits';
 export {
   BASIS_LINES,
   type BasisLine,
@@ -124,6 +125,7 @@ export {
   type Numberish,
   type NumberOptions,
   parseNumber,
+  readFigure,
 } from './number';
 export { AGENT_CALL_WINDOW, type ObservationWindow } from './observation-window';
 export type {

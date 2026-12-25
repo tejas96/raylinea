@@ -100,7 +100,7 @@ export type TentSide = 0 | 1;
  * with no maker can still follow the row (`steel-follow.ts`).
  */
 export interface SteelHand extends SteelHandLists {
-  /** This row's own "at most" and how far its bars pass the last leg; only while `lines` is absent. */
+  /** This row's own "at most" and how far its panels pass the last leg; only while `lines` is absent. */
   readonly spanM?: SetMetres;
   readonly endM?: SetMetres;
   /** In order along the row. */

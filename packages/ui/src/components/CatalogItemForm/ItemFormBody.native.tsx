@@ -29,7 +29,7 @@ interface BodyProps {
 
 /**
  * The add sheet's body (the 375 frames), top to bottom: the pre-fill's banner or the
- * spreadsheet tile, *What this form needs* while nothing is typed, then the item, its
+ * spreadsheet tile with *What this form needs*, then the item, its
  * specification, its certification and — for a person who may write one — its price.
  */
 export function ItemFormBody({ props }: BodyProps) {

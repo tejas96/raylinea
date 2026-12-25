@@ -1,3 +1,4 @@
+import { decimalPoints, westernDigits } from '../format/digits';
 import { feetAndInches, LENGTH_STEP, metresOfFeetAndInches } from '../format/measurement';
 import type { MeasurementSystem } from '../format/pack';
 import type { SetEdgeTrust, StudioDocument } from './document';
@@ -63,29 +64,24 @@ const FEET_INCHES = /^(\d+(?:\.\d+)?)\s*(?:'|′|ft)\s*(?:(\d+(?:\.\d+)?)\s*(?:"
 /** A length and a width in one box: 13.2x8.6 — x, X, × or *, with spaces or m around. */
 const PAIR = /^\s*((?:\d+(?:\.\d*)?|\.\d+))\s*m?\s*[xX×*]\s*((?:\d+(?:\.\d*)?|\.\d+))\s*m?\s*$/;
 
-/** A pair on its way: digits, a point, a separator, as far as they are typed (`13.2x`). */
+/** A pair on its way: digits, a point, a separator, as far as they are typed (`13.2x`); or two numbers
+    with only a space between, which still want their `x`. */
 const PAIR_ON_ITS_WAY =
-  /^\s*(?:\d+(?:\.\d*)?|\.\d*)?\s*m?\s*(?:[xX×*]\s*(?:\d+(?:\.\d*)?|\.\d*)?\s*)?$/;
+  /^\s*(?:\d+(?:\.\d*)?|\.\d*)?\s*m?\s*(?:(?:[xX×*]|\s)\s*(?:\d+(?:\.\d*)?|\.\d*)?\s*m?\s*)?$/;
 
-/** Devanagari digits, as a Hindi or Marathi keyboard types them. */
-const DEVANAGARI_ZERO = 0x0966;
-const DEVANAGARI_DIGIT = /[\u0966-\u096F]/g;
-/** A decimal comma: one or two digits after it. Three would group thousands, which no length has. */
-const DECIMAL_COMMA = /(\d),(\d{1,2})(?!\d)/g;
 const INCHES_IN_A_FOOT = 12;
 
+/** A decimal comma whose digits are still to come: `1,` is on its way as `1.` is, never refused. */
+const COMMA_ON_ITS_WAY = /(^|\d),$/;
+
 /** What was typed, as the readers below take it: Western digits, and a point for a decimal comma. */
-function asTyped(text: string): string {
-  return text
-    .replace(DEVANAGARI_DIGIT, (digit) =>
-      String((digit.codePointAt(0) ?? DEVANAGARI_ZERO) - DEVANAGARI_ZERO),
-    )
-    .replace(DECIMAL_COMMA, '$1.$2');
+function figureAsTyped(text: string): string {
+  return decimalPoints(westernDigits(text)).replace(COMMA_ON_ITS_WAY, '$1.');
 }
 
 /** Whether one box's text is still on its way to a pair: it waits, never refused, as it is typed. */
 export function pairOnItsWay(text: string): boolean {
-  return pairOf(text) === null && PAIR_ON_ITS_WAY.test(asTyped(text));
+  return pairOf(text) === null && PAIR_ON_ITS_WAY.test(figureAsTyped(text));
 }
 
 function plain(text: string): number | null {
@@ -99,8 +95,9 @@ function inchesOf(text: string): number | null {
 }
 
 /**
- * What a box holds: nothing yet, a length in metres, or something that is not a length — letters,
- * a second point, `1e3` — which is refused with its reason, never read as part of a number.
+ * What a box holds: nothing yet (a first point alone too), a length in metres, or something that is
+ * not a length — letters, a second point, `1e3` — which is refused with its reason, never read as
+ * part of a number.
  */
 export type EntryRead =
   | { readonly kind: 'empty' }
@@ -121,14 +118,14 @@ function feetBoxRead(feetText: string, inchesText: string | undefined): EntryRea
 }
 
 export function entryRead(entry: LengthEntry, system: MeasurementSystem): EntryRead {
-  const main = asTyped(entry.main.trim());
+  const main = figureAsTyped(entry.main.trim());
   if (system === 'metric') {
-    if (main === '') return { kind: 'empty' };
+    if (main === '' || main === '.') return { kind: 'empty' };
     const metres = plain(main);
     return metres === null ? { kind: 'bad' } : { kind: 'metres', metres };
   }
-  const inchesText = asTyped(entry.inches.trim());
-  if (main === '' && inchesText === '') return { kind: 'empty' };
+  const inchesText = figureAsTyped(entry.inches.trim());
+  if ((main === '' || main === '.') && inchesText === '') return { kind: 'empty' };
   const both = FEET_INCHES.exec(main);
   if (both !== null) return feetBoxRead(both[1] as string, both[2]);
   const feet = main === '' ? 0 : plain(main);
@@ -156,7 +153,7 @@ const METRES_TYPED = /^(.*?)\s*m$/i;
  * `6.75` alike. A decimal comma is a point. `null` while it holds no length.
  */
 export function lengthTypedOf(text: string, system: MeasurementSystem): number | null {
-  const typed = asTyped(text.trim());
+  const typed = figureAsTyped(text.trim());
   if (typed === '') return null;
   if (system === 'metric') return plain(METRES_TYPED.exec(typed)?.[1] ?? typed);
   const spaced = FEET_SPACE_INCHES.exec(typed);
@@ -174,7 +171,7 @@ export function lengthTypedOf(text: string, system: MeasurementSystem): number |
  * boxes would hold them; `null` when the box is not two numbers.
  */
 export function pairOf(text: string): readonly [string, string] | null {
-  const pair = PAIR.exec(asTyped(text));
+  const pair = PAIR.exec(figureAsTyped(text));
   return pair === null ? null : [pair[1] as string, pair[2] as string];
 }
 
@@ -226,7 +223,10 @@ export function sizingResult(
   system: MeasurementSystem,
 ): { readonly kind: 'empty' } | EditResult {
   const metres = handMetres(hand, system);
-  if (metres === null) return { kind: 'empty' };
+  if (metres === null) {
+    const { kind } = entryRead(hand.entry, system);
+    return kind === 'bad' ? { kind: 'refused', refusal: 'not_a_number' } : { kind: 'empty' };
+  }
   const trust: SetEdgeTrust = hand.entry.measured ? 'measured' : 'typed';
   if (lengthSizesPlan(hand)) {
     return planSizedByLength(hand.base, hand.planRoofs ?? [], hand.roof, hand.edge, metres, trust);

@@ -13,6 +13,7 @@ import { useTranslate } from '@raylinea/i18n/react';
 import { Button, Input, NumberField } from '@raylinea/ui';
 import { useState } from 'react';
 import { useBomCardFocus } from '../hooks/use-bom-card-focus';
+import { typedRefused, useDoneKeeps } from '../hooks/use-done-keeps';
 import type { OverListFacts } from './StudioBomCard';
 import { BomToolsAt } from './StudioBomTools';
 import { BomGroupField, BomUnitField, OWN_UNITS } from './StudioBomWords';
@@ -53,6 +54,12 @@ export function StudioBomAdd({
   const adds =
     there?.unit === unit &&
     (there.from === 'own' || (there.from === 'design' && Number.isInteger(order)));
+  // An order past what a list holds is refused with its reason, and *Add* waits for it.
+  const done = useDoneKeeps(onAdd);
+  const addTo = useDoneKeeps(() => {
+    // The number the press kept may be one the design cannot take: the button goes, and nothing is added.
+    if (there !== undefined && adds) acts.addTo(there.key, order, said);
+  });
   const field = (key: keyof typeof more, maxLength: number) => (
     <Input
       label={card[key]}
@@ -82,11 +89,7 @@ export function StudioBomAdd({
           <div className="hg-bom-there" role="status">
             <span>{add.there}</span>
             {adds ? (
-              <Button
-                variant="secondary"
-                size="md"
-                onClick={() => acts.addTo(there.key, order, said)}
-              >
+              <Button variant="secondary" size="md" onClick={addTo}>
                 {add.addTo}
               </Button>
             ) : null}
@@ -100,7 +103,8 @@ export function StudioBomAdd({
           step={1}
           precision={2}
           unit={words.bom.unit(unit, order)}
-          commits="as-typed"
+          outOfRange="refuse"
+          onRefused={typedRefused}
           words={numberFieldWords(t)}
           onCommit={setOrder}
         />
@@ -129,7 +133,7 @@ export function StudioBomAdd({
         <Button variant="secondary" onClick={acts.closeCard}>
           {add.cancel}
         </Button>
-        <Button variant="primary" fullWidth onClick={onAdd}>
+        <Button variant="primary" fullWidth onClick={done}>
           {add.add}
         </Button>
       </div>

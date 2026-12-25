@@ -14,6 +14,7 @@ import { numberFieldWords, type StudioCanvasWords } from '@raylinea/i18n';
 import { useTranslate } from '@raylinea/i18n/react';
 import { Button, Input, NumberField, Select, ShellGlyph } from '@raylinea/ui';
 import { useState } from 'react';
+import { typedRefused } from '../hooks/use-done-keeps';
 import type { BomWords } from './StudioBomLine';
 import type { FieldFacts } from './StudioBomOrder';
 
@@ -121,6 +122,7 @@ export function BomPackField({
           {...(holds === null ? {} : { value: holds })}
           min={0.01}
           outOfRange="refuse"
+          onRefused={typedRefused}
           max={BOM_HOLDS_MAX}
           precision={2}
           steppers={false}

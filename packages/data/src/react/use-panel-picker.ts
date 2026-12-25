@@ -8,6 +8,7 @@ import {
   type PanelPickerState,
   type PanelsStepState,
   panelFiltersOn,
+  panelNumberMeant,
   panelsInRows,
   panelsOf,
   rowsInHand,
@@ -203,6 +204,7 @@ export function pickerViewOf(
     technologies: technologiesOf(shelf),
     missing: card === null ? [] : PANEL_NUMBERS.filter((fact) => card.spec[fact] === null),
     filled: Object.keys(input.state.filled[card?.key ?? ''] ?? {}) as PanelNumber[],
+    meant: panelNumberMeant,
   };
 }
 

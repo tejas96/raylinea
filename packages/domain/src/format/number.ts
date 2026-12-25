@@ -1,3 +1,4 @@
+import { decimalPoints, westernDigits } from './digits';
 import type { FormatPack } from './pack';
 
 /**
@@ -14,6 +15,19 @@ export type Numberish = number | string | null | undefined;
 /** A blank, a null or a non-number renders as nothing — never as `NaN` on a customer's screen. */
 export function isRenderableNumber(value: Numberish): value is number | string {
   return value !== null && value !== undefined && value !== '' && !Number.isNaN(Number(value));
+}
+
+const GROUPING = /[,\s\u00a0\u202f]/g;
+
+/**
+ * A figure as a person types it, money left out: the digits of any keyboard the app speaks, a lone
+ * comma as the decimal mark where it can be one (`decimalPoints`: `4,5` is 4.5, never 45), every other
+ * comma and space as grouping. The whole text is the figure, or it is `null`: nothing is read out of its middle.
+ */
+export function readFigure(typed: string): number | null {
+  const plain = decimalPoints(westernDigits(typed).trim()).replace(GROUPING, '');
+  const figure = Number(plain);
+  return plain === '' || !Number.isFinite(figure) ? null : figure;
 }
 
 export interface NumberOptions {

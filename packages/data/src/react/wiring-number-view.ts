@@ -1,13 +1,15 @@
 import {
   type BoxId,
+  dawnMostC,
+  dawnPassed,
   type FactPath,
   lengthTyped,
   type MeasurementSystem,
   type ModelId,
-  type RoofNumberTyped,
+  type NumberTyped,
   type StringSpan,
+  shortCircuitFar,
   WIRING_AIR_LEAST_C,
-  WIRING_AIR_MOST_C,
   WIRING_EXPORT_MAX_KW,
   WIRING_FACT_MAX,
   WIRING_INSIDE_MAX_M,
@@ -36,9 +38,14 @@ export const typedIn = (
   value: number,
   [min, max]: readonly [number, number],
   unit: string,
-): RoofNumberTyped => ({ ...{ value, min, max, unit }, step: 1, back: (typed) => typed });
+): NumberTyped => ({
+  of: 'figure',
+  ...{ value, min, max, unit },
+  step: 1,
+  back: (typed) => typed,
+});
 
-type Base = Pick<NumberView, 'step' | 'path' | 'name' | 'span' | 'air' | 'open'>;
+type Base = Pick<NumberView, 'step' | 'path' | 'name' | 'span' | 'air' | 'open' | 'far' | 'under'>;
 type Slid = Omit<NumberView, 'number' | keyof Base> & Partial<Base>;
 
 /** The air the strings are cut for, and the station's own. */
@@ -47,11 +54,14 @@ interface AirKnown {
   readonly ours: WiringAir | null;
 }
 
-function coldSlid({ now, ours }: AirKnown, start: number): Slid {
-  const value = now?.coldC ?? start;
+function coldSlid({ now, ours }: AirKnown, start: NumberFrom['start']): Slid {
+  const value = now?.coldC ?? start.coldC;
+  const { hotC } = ours ?? now ?? start;
+  const most = dawnMostC({ hotC });
   return {
-    ...{ ...COLD, value, ours: ours?.coldC ?? null, open: now === null },
-    typed: typedIn(value, [WIRING_AIR_LEAST_C, WIRING_AIR_MOST_C], '°C'),
+    ...{ from: COLD.from, to: Math.min(COLD.to, most), value, open: now === null },
+    ...{ ours: ours?.coldC ?? null, far: dawnPassed(value, ours), under: hotC },
+    typed: typedIn(value, [WIRING_AIR_LEAST_C, most], '°C'),
   };
 }
 
@@ -85,6 +95,7 @@ function factSlid(
   const typed = typedIn(value, [1, WIRING_FACT_MAX], 'A');
   return {
     ...{ from: AMPS.from, to, typed, value, ours, path, name: inverterNamed(model) },
+    far: shortCircuitFar(value, ours) ? ours : null,
     open: !model.filledIn.includes(path),
   };
 }
@@ -93,7 +104,7 @@ interface NumberFrom {
   readonly works: WiringWorks | null;
   readonly air: AirKnown;
   /** Where the slider of the air stands while no station says it. */
-  readonly start: Pick<WiringAir, 'coldC'>;
+  readonly start: Pick<WiringAir, 'coldC' | 'hotC'>;
   readonly units: MeasurementSystem;
   readonly rules: WiringRules;
 }
@@ -102,7 +113,7 @@ function slidOf(
   number: WiringNumber,
   { works, air, start, units, rules }: NumberFrom,
 ): Slid | null {
-  if (number.of === 'cold') return coldSlid(air, start.coldC);
+  if (number.of === 'cold') return coldSlid(air, start);
   if (works === null) return null;
   if (number.of === 'export') return exportSlid(works);
   return number.of === 'inside'
@@ -116,6 +127,9 @@ export function numberViewOf(number: WiringNumber, from: NumberFrom): NumberView
   if (slid === null) return null;
   const { works, air } = from;
   const span = works === null ? null : spanOf(works.read.strings.map((each) => each.span));
-  const base: Base = { step: 1, path: null, name: null, span, air: air.now, open: false };
+  const base: Base = {
+    ...{ step: 1, path: null, name: null, span, air: air.now, open: false },
+    ...{ far: null, under: null },
+  };
   return { number, ...base, ...slid };
 }

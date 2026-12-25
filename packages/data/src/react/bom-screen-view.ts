@@ -10,7 +10,8 @@ import type {
   ShownLine,
   StudioStep,
 } from '@raylinea/domain';
-import type { SteelOwnSize, SteelSizeOffer } from './steel-legs-view';
+import type { SteelSizeOffer } from './steel-legs-view';
+import type { SteelOwnSize } from './steel-own-size';
 
 /**
  * What a person does in the BOM's window: a line opened as its card, an item of their own, the list with only

@@ -1,5 +1,6 @@
-import { optionalFolded, optionalGroupsOf } from '@raylinea/domain';
+import { optionalFolded, optionalGroupsOf, panelPowerOff } from '@raylinea/domain';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
+import { Banner } from '../Banner/Banner';
 import { Button } from '../Button/Button';
 import { Explainer } from '../Explainer/Explainer';
 import { Input } from '../Input/Input';
@@ -13,8 +14,8 @@ import {
   figureFieldOf,
   type SpecCellFacts,
   textFieldOf,
-  windowFieldOf,
 } from './CatalogItemForm.logic';
+import { windowFieldOf } from './CatalogItemForm.window';
 import './SpecFields.css';
 import type { SpecFieldsProps, WideProps } from './CatalogItemForm.parts.types';
 
@@ -28,6 +29,7 @@ type CellProps = SpecCellFacts & { cell: SpecCell };
  */
 export function SpecFields(props: SpecFieldsProps & WideProps) {
   const layout = SPEC_LAYOUT[props.draft.kind];
+  const off = panelPowerOff(props.draft);
   const rows = props.wide ? layout.wide : layout.narrow;
   return (
     <div className="hg-item-spec">
@@ -42,6 +44,9 @@ export function SpecFields(props: SpecFieldsProps & WideProps) {
           ))}
         </div>
       ))}
+      {off === null ? null : (
+        <Banner kind="review-needed" title={props.words.powerOff(off)} density="functional" />
+      )}
       <OptionalValues {...props} />
     </div>
   );

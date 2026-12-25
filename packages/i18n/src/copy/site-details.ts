@@ -61,6 +61,7 @@ const SITE = {
   load: /*i18n*/ { id: 'Sanctioned load' },
   loadUnit: /*i18n*/ { id: 'kW' },
   loadLater: /*i18n*/ { id: 'You can add it later. The Wiring step needs it.' },
+  loadWrong: /*i18n*/ { id: 'Type a load above 0, up to {most} kW, or leave it empty.' },
   nextRoof: /*i18n*/ { id: 'Next: you draw the roof.' },
   nextLand: /*i18n*/ { id: 'Next: you draw the land boundary.' },
   needsLocation: /*i18n*/ { id: 'Set the location first.' },
@@ -158,6 +159,7 @@ export function siteDetailsWords(
     load: t(SITE.load),
     loadUnit: t(SITE.loadUnit),
     loadLater: t(SITE.loadLater),
+    loadWrong: (most: string) => t(SITE.loadWrong, { most }),
     next: started
       ? { roof: t(drawingStays ? SITE.nextAgainStays : SITE.nextAgain), ground: t(SITE.nextAgain) }
       : { roof: t(SITE.nextRoof), ground: t(SITE.nextLand) },

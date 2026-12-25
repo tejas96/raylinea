@@ -38,7 +38,11 @@ function tops(scene: RoofScene) {
 const EDGE_M = 1e-3;
 
 /** Where the line crosses a ring's side, as its share from `from` to `to`; each crossing. */
-function crossings(from: GroundPoint, to: GroundPoint, ring: readonly GroundPoint[]): number[] {
+export function ringCrossings(
+  from: GroundPoint,
+  to: GroundPoint,
+  ring: readonly GroundPoint[],
+): number[] {
   const de = to.east - from.east;
   const dn = to.north - from.north;
   return ring.flatMap((a, i) => {
@@ -61,7 +65,7 @@ function wallMet(scene: RoofScene, line: Sight): number {
   let met = 0;
   for (const prism of scene.prisms) {
     if (prism.part !== 'body' && prism.part !== 'parapet') continue;
-    for (const t of crossings(line.from, line.to, prism.outer)) {
+    for (const t of ringCrossings(line.from, line.to, prism.outer)) {
       const up = line.from.up + (line.to.up - line.from.up) * t;
       if (up > prism.footM && up < prism.topM - EDGE_M) met = Math.max(met, up);
     }

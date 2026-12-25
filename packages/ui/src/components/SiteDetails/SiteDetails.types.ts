@@ -111,6 +111,8 @@ export interface SiteDetailsWords {
   readonly load: TranslatedText;
   readonly loadUnit: TranslatedText;
   readonly loadLater: TranslatedText;
+  /** Why the load keeps the save back: "Type a load above 0, up to 1,00,000 kW, or leave it empty." */
+  readonly loadWrong: (most: string) => TranslatedText;
   /** The bar: what comes next, or why the design cannot start yet. */
   readonly next: Readonly<Record<DesignMount, TranslatedText>>;
   readonly needsLocation: TranslatedText;

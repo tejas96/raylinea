@@ -3,6 +3,7 @@ import type {
   CertificationScheme,
   ItemDraft,
   ItemDraftEvent,
+  PanelPowerOff,
   Read,
   SpecGroup,
 } from '@raylinea/domain';
@@ -122,7 +123,9 @@ export interface CatalogItemFormWords {
   readonly returned: TranslatedText;
   readonly tryAgain: TranslatedText;
   readonly dismiss: TranslatedText;
-  /** The Empty state's *What this form needs*. */
+  /** A panel's volts and amps do not make its watts: a warning, and the item still saves. */
+  readonly powerOff: (off: PanelPowerOff) => TranslatedText;
+  /** *What this form needs*, over a form that opened with nothing filled in. */
   readonly needs: {
     readonly label: TranslatedText;
     readonly needed: TranslatedText;

@@ -3,6 +3,7 @@ import { STEEL_SPAN_M } from '../format/steel-ranges';
 import type { KnownHold } from './panel-layout';
 import type { SteelFrame } from './steel';
 import { cutMmOf } from './steel-cuts';
+import { TO_MM_M } from './steel-edit';
 import { anchorFaults } from './steel-faults-anchors';
 import { feetFaults, openingFaults, railFaults } from './steel-faults-feet';
 import type { SteelCheckInput, SteelFault } from './steel-faults-kinds';
@@ -101,7 +102,8 @@ function endFaults(row: SteelRowMade, ask: SteelRowAsk, out: SteelFault[]) {
       [last, run.x1 - last.x],
     ] as const;
     for (const [end, m] of ends)
-      if (m > most + 1e-6) out.push({ kind: 'end_hang', row: row.index, line: end.line, m, most });
+      if (m > most + TO_MM_M)
+        out.push({ kind: 'end_hang', row: row.index, line: end.line, m, most });
   }
 }
 
@@ -129,7 +131,7 @@ function rafterFaults(
     for (let k = 1; k < sorted.length; k++) {
       const d = minus3(sorted[k] as V3, sorted[k - 1] as V3);
       const m = length3(minus3(d, times3(first.a, dot3(d, first.a))));
-      if (m > most + 1e-6) out.push({ kind: 'rafter_span', row: row.index, line, m, most });
+      if (m > most + TO_MM_M) out.push({ kind: 'rafter_span', row: row.index, line, m, most });
     }
   }
 }
@@ -148,7 +150,7 @@ function tableFaults(
     frame.limits.spanM ??
     (pergola === undefined ? rowSpanOf(ask) + input.spanSlackM : frame.rules.sagRodM);
   for (const m of row.spans)
-    if (m > most + 1e-6) out.push({ kind: 'span', row: row.index, m, most });
+    if (m > most + TO_MM_M) out.push({ kind: 'span', row: row.index, m, most });
   if ((ON_LEGS as ReadonlySet<string>).has(ask.hold) && !readyIn(NO_LEG_LINES, frame.ready)) {
     endFaults(row, ask, out);
     rafterFaults(input, row, ask, out);

@@ -9,7 +9,7 @@ type NumberStudio = Pick<StudioScreen, 'steel' | 'units' | 'moves' | 'canUndo' |
 
 /**
  * A row's own number, opened by a tap on its mark: its legs apart at most, or
- * how far its bars pass the last leg. A sheet that changes the steel has no ×: each change stands at
+ * how far its panels pass the last leg. A sheet that changes the steel has no ×: each change stands at
  * once, *Undo* takes it back, *Done* closes. With the phone's keyboard up it shrinks to the box alone.
  */
 export function StudioSteelRowNumber({

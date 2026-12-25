@@ -94,6 +94,11 @@ const ASK = {
   clampFrom: /*i18n*/ { id: 'From' },
   clampTo: /*i18n*/ { id: 'To' },
   clampWhere: /*i18n*/ { id: 'From the panel’s corner, as its manual gives it.' },
+  clampCrossed: /*i18n*/ { id: 'To must be more than From.' },
+  clampAlone: /*i18n*/ { id: 'Type both ends: From and To.' },
+  clampPastMiddle: /*i18n*/ {
+    id: 'Past the middle of the panel, {length} from its corner. Check the manual.',
+  },
   frame: /*i18n*/ { id: 'Frame height' },
   frameClamp: /*i18n*/ { id: 'End clamp {clamp}, bolt {bolt}' },
   unusual: /*i18n*/ { id: 'Unusual here. Check it on site.' },
@@ -171,6 +176,9 @@ export function studioSteelSheetsWords(t: T) {
     clampFrom: t(ASK.clampFrom),
     clampTo: t(ASK.clampTo),
     clampWhere: t(ASK.clampWhere),
+    clampCrossed: t(ASK.clampCrossed),
+    clampAlone: t(ASK.clampAlone),
+    clampPastMiddle: (length: string) => t(ASK.clampPastMiddle, { length }),
     frame: t(ASK.frame),
     frameWhere: t(ASK.frameWhere),
     /** What a frame height makes of the steel: "End clamp 40 mm, bolt 70 mm". */

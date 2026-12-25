@@ -4,6 +4,7 @@ import type { GroundPoint } from '@raylinea/domain';
 import { type MouseEvent, type PointerEvent, type RefObject, useRef } from 'react';
 import type { StudioDrive } from '../components/StudioCameraRig';
 import { pointerScaleAt, pressMoved } from '../snap-reach';
+import { boxLeft } from './use-done-keeps';
 
 export interface PressActs {
   /** Told where on the ground the drag took hold: where the pointer went down, however fast it left. */
@@ -49,7 +50,11 @@ export function useRoofPress(
       // The holder keeps the pointer, so a quick drag never leaves the small mark behind.
       event.currentTarget.setPointerCapture(event.pointerId);
       press.current = { x: event.clientX, y: event.clientY, dragging: acts.dragAtOnce === true };
-      if (acts.dragAtOnce) acts.onDragStart?.(groundOf(event));
+      if (!acts.dragAtOnce) return;
+      // It takes the design in hand before the press leaves a box by itself: the box is left first, or
+      // the drag would put the number typed there back.
+      boxLeft();
+      acts.onDragStart?.(groundOf(event));
     },
     onPointerMove: (event: PointerEvent<HTMLElement>) => {
       const held = press.current;

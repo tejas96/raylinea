@@ -5,6 +5,7 @@ import { type BomFigures, numberFieldWords, type StudioCanvasWords } from '@rayl
 import { useTranslate } from '@raylinea/i18n/react';
 import { Button, Checkbox, NumberField } from '@raylinea/ui';
 import { useBomCardFocus } from '../hooks/use-bom-card-focus';
+import { typedRefused, useDoneKeeps } from '../hooks/use-done-keeps';
 import { BomOrderField, type FieldFacts } from './StudioBomOrder';
 import { BomSizeFields } from './StudioBomSizes';
 import { type BomTools, BomToolsAt } from './StudioBomTools';
@@ -61,6 +62,7 @@ function Spare({ card, line, words, act }: FieldFacts & { card: BomCard }) {
         value={card.sizes.kgEach}
         min={0.01}
         outOfRange="refuse"
+        onRefused={typedRefused}
         max={BOM_BAR_KG_MAX}
         precision={2}
         steppers={false}
@@ -78,6 +80,8 @@ function Spare({ card, line, words, act }: FieldFacts & { card: BomCard }) {
       max={BOM_ORDER_MAX}
       precision={0}
       steppers={false}
+      outOfRange="refuse"
+      onRefused={typedRefused}
       unit={words.unit(unit, line.wastage)}
       words={numberFieldWords(t)}
       onCommit={(to) => act({ do: 'wastage', to })}
@@ -163,6 +167,7 @@ function Foot({
   act,
 }: Pick<OverListFacts, 'acts' | 'words' | 'list'> & Pick<FieldFacts, 'act'> & { card: BomCard }) {
   const { card: said } = words.bom.change;
+  const done = useDoneKeeps(acts.doneCard);
   if (line.from === 'gone') {
     return (
       <>
@@ -188,7 +193,7 @@ function Foot({
       >
         {off ? said.putBack : said.remove}
       </Button>
-      <Button variant="primary" fullWidth onClick={acts.doneCard}>
+      <Button variant="primary" fullWidth onClick={done}>
         {said.done}
       </Button>
     </>

@@ -74,6 +74,8 @@ export function SliderTrack({
     <View
       ref={trackRef}
       style={styles.track}
+      // A touch on the thumb is the track's own: `locationX` is measured from the view that is touched.
+      pointerEvents="box-only"
       accessible
       accessibilityRole="adjustable"
       accessibilityLabel={label}

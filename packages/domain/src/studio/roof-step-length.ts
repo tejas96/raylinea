@@ -80,7 +80,7 @@ export function lengthStepped(
 /**
  * Set, Enter or a tap outside keeps the length in the box: before a tap, another length or a grab
  * goes on, a length the person changed is kept first — or the box stays open, asking or saying why
- * it cannot. One left as it opened is let go.
+ * it cannot. One left as it opened, or emptied, is let go.
  */
 export function thenKept(
   state: RoofStepState,
@@ -89,8 +89,10 @@ export function thenKept(
   next: (state: RoofStepState, document: StudioDocument) => RoofStepOutcome,
 ): RoofStepOutcome {
   if (state.kind !== 'sizing') return next(state, document);
-  // Opened and left as it was: only Set says this is the edge's true length.
-  if (handUntouched(state, system)) return next(idle(null, state.roof), document);
+  // Opened and left as it was, or emptied: only Set says this is the edge's true length.
+  if (handUntouched(state, system) || sizingResult(state, system).kind === 'empty') {
+    return next(idle(null, state.roof), document);
+  }
   const kept = lengthKept(state, system);
   if (kept.state.kind === 'sizing') return kept;
   const after = next(kept.state, kept.commit ?? document);

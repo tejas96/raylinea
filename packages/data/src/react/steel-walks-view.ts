@@ -19,6 +19,7 @@ import type {
   WalkStairs,
   WalkWhere,
 } from '@raylinea/domain';
+import type { WalkOwnTyped, WalkOwnWrong } from './steel-own-size';
 import type { SteelLengthView } from './steel-sizes-view';
 import type { WalksLine } from './steel-walks-line';
 import type { WalkBuilt, WalkSaidAs, WalksOffersView } from './steel-walks-list-view';
@@ -144,11 +145,8 @@ export interface WalksMoves {
   readonly pick: (walk: WalkId) => void;
   readonly kind: (kind: WalkKindName) => void;
   readonly made: (made: WalkMadeName) => void;
-  readonly own: (own: {
-    readonly name: string;
-    readonly kgM2: number;
-    readonly widthM: number;
-  }) => void;
+  /** A grating of their own; the box that is wrong, `null` once it is used. */
+  readonly own: (typed: WalkOwnTyped) => WalkOwnWrong | null;
   readonly width: (metres: number) => void;
   readonly height: (metres: number) => void;
   readonly fix: (fix: WalkFix) => void;

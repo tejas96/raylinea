@@ -2,8 +2,9 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import { type SteelBarActs, steelLengthTypingOf } from '@raylinea/data/react';
 import type { StudioCanvasWords } from '@raylinea/i18n';
-import { Button, IconButton, ShellGlyph, type ShellGlyphName, useFormat } from '@raylinea/ui';
+import { IconButton, ShellGlyph, type ShellGlyphName, useFormat } from '@raylinea/ui';
 import { type ReactNode, type Ref, useState } from 'react';
+import { StudioDone } from './StudioDone';
 import { steelLookSaid } from './StudioSteelLook';
 import { StudioSteelNumber } from './StudioSteelNumber';
 import { SteelPartAct } from './StudioSteelPart';
@@ -79,9 +80,7 @@ function RodPill({
             <ShellGlyph name="undo" size="md" />
           </IconButton>
         ) : null}
-        <Button variant="primary" size="md" onClick={studio.steel.moves.close}>
-          {words.steel.done}
-        </Button>
+        <StudioDone label={words.steel.done} onDone={studio.steel.moves.close} />
       </span>
     </section>
   );

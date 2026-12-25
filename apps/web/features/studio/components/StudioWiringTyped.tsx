@@ -1,10 +1,9 @@
 'use client';
 import type { TranslatedText } from '@raylinea/contracts';
-import type { RoofNumberTyped } from '@raylinea/domain';
-import { numberFieldWords } from '@raylinea/i18n';
-import { useTranslate } from '@raylinea/i18n/react';
-import { IconButton, NumberField, ShellGlyph } from '@raylinea/ui';
+import type { NumberTyped } from '@raylinea/domain';
+import { IconButton, ShellGlyph } from '@raylinea/ui';
 import { type ReactNode, useState } from 'react';
+import { StudioTypedBox } from './StudioTypedBox';
 import type { WiringFacts } from './StudioWiringCard';
 import { boxOnDigit } from './slider-digit';
 
@@ -17,6 +16,8 @@ export function WiringTyped({
   name,
   shown,
   typed,
+  why = null,
+  precision,
   children,
   onSet,
 }: {
@@ -24,11 +25,14 @@ export function WiringTyped({
   name: TranslatedText;
   /** The value as it reads now, in its unit; it moves with the slider. */
   shown: string;
-  typed: RoofNumberTyped;
+  typed: NumberTyped;
+  /** Why a number past its ends is refused, said after the ends. */
+  why?: TranslatedText | null;
+  /** Places after the point the box keeps: 0 for a count. */
+  precision?: number;
   children: ReactNode;
   onSet: (value: number) => void;
 }) {
-  const t = useTranslate();
   const { studio, words } = facts;
   const boxed = studio.numberEntry === 'box';
   // Each turn to typing gives the box the focus; one opened by a digit starts with that digit.
@@ -36,6 +40,8 @@ export function WiringTyped({
     times: 0,
     digit: null,
   });
+  // Back on the slider the ask is over: the next box to open starts with no old digit.
+  if (!boxed && started.times !== 0) setStarted({ times: 0, digit: null });
   const open = (digit: string | null) => {
     studio.moves.chooseNumberEntry('box');
     setStarted(({ times }) => ({ times: times + 1, digit }));
@@ -54,19 +60,12 @@ export function WiringTyped({
         </IconButton>
       </div>
       {boxed ? (
-        <NumberField
-          label={name}
-          labelSpokenOnly
-          value={typed.value}
-          min={typed.min}
-          max={typed.max}
-          step={typed.step}
-          unit={typed.unit}
-          density="functional"
-          words={numberFieldWords(t)}
-          {...(started.times === 0 ? {} : { focusRequest: started.times })}
-          {...(started.digit === null ? {} : { startDraft: started.digit })}
-          onCommit={(value) => onSet(typed.back(value))}
+        <StudioTypedBox
+          {...{ name, typed, why, precision, onSet }}
+          marks={words.steel.marks}
+          focus={started.times}
+          start={started.digit}
+          onClose={() => studio.moves.chooseNumberEntry('slider')}
         />
       ) : (
         children

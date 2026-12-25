@@ -1,7 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import { theme } from '@raylinea/theme';
 import { useRef } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { Platform, StyleSheet, TextInput, View } from 'react-native';
 import { colors } from '../../primitives/Color/colors';
 import { FIELD_BOX_EDGE, fieldBox, fieldBoxText } from '../../primitives/FieldBox/FieldBox.native';
 import { GroundProvider, useGround } from '../../primitives/Ground/Ground.native';
@@ -101,6 +101,12 @@ const styles = StyleSheet.create({
   unitHug: { paddingRight: 0, marginBottom: 7 },
 });
 
+/** The keys a figure is typed on: with a minus where it may stand below zero, which iOS has on its punctuation keys alone. */
+function keysOf(signed: boolean) {
+  if (!signed) return 'decimal-pad';
+  return Platform.OS === 'ios' ? 'numbers-and-punctuation' : 'numeric';
+}
+
 export interface NumberFieldBoxProps {
   draft: NumberDraftState;
   steppers: boolean;
@@ -110,6 +116,8 @@ export interface NumberFieldBoxProps {
   /** `NumberFieldProps.plain`. */
   plain: boolean;
   disabled: boolean;
+  /** It takes a figure below zero: the decimal pad has no minus. */
+  signed: boolean;
   /** Refusal or error — the danger edge; while focused the edge is the focus ring instead. */
   danger: boolean;
   /** The field's accessible name — its `label`, or its `ariaLabel` when no label is drawn. */
@@ -206,6 +214,7 @@ export function NumberFieldBox({
   hero,
   plain,
   disabled,
+  signed,
   danger,
   name,
   unit,
@@ -254,7 +263,7 @@ export function NumberFieldBox({
               hug ? styles.inputHug : null,
               fieldBoxText(disabled),
             ]}
-            keyboardType="decimal-pad"
+            keyboardType={keysOf(signed)}
             multiline={false}
             numberOfLines={1}
             placeholder={plain ? EMPTY_PLAIN_FIGURE : undefined}

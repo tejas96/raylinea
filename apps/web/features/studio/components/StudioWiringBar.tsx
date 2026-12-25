@@ -165,7 +165,7 @@ function RedBar({ bar, facts, say }: { bar: WiringBarView; facts: BarFacts; say:
       acts={
         <>
           {undo === null ? null : <StudioFootUndo undo={undo} />}
-          {bar.faults > 1 ? (
+          {bar.listed ? (
             <Button variant="ghost" size="md" onClick={moves.openFaults}>
               {words.wiring.bar.toLook(bar.faults)}
             </Button>

@@ -1,8 +1,8 @@
 'use client';
 import {
   type EditRefusal,
-  entryMetres,
   entryOf,
+  entryRead,
   type History,
   historyAfter,
   type LengthEntry,
@@ -28,13 +28,13 @@ export interface RoofSheetMoves {
    * closes. A tap never changes the roof. `beside`: the same line of sight a finger's half-width to the side.
    */
   tapRoof(at: SightAt, beside: SightAt): void;
-  /** × or Esc: the sheet closes; a height still in hand goes, as the length box's × does. */
+  /** × or Esc: the sheet closes. A height typed inside the limits is kept; any other text goes. */
   closeRoof(): void;
   /** The slider moved: the walls follow; nothing is kept yet. */
   slideHeight(metres: number): void;
   /** A height typed in the box, in the reader's units; a box with no number keeps none. */
   typeHeight(entry: LengthEntry): void;
-  /** The slider let go, or Enter: the height in hand is kept as one change. */
+  /** The slider let go, Enter, or the box left: the height in hand is kept as one change. */
   keepHeight(): void;
   /** The height in hand kept, the sheet left open: `false` when it is refused and stays. */
   keep(): boolean;
@@ -47,7 +47,10 @@ export interface RoofSheetMoves {
   takeMapHeight(roof: number): void;
   /** Done: the height in hand is kept and the sheet closes; `false` when it is refused and stays. */
   done(): boolean;
-  /** Undo with a height in hand puts that back first; `true` when there was one. */
+  /**
+   * Undo or Esc with a height in hand, or a text in its box, takes that back first; `true` when there
+   * was one.
+   */
   dropHeight(): boolean;
 }
 
@@ -104,6 +107,8 @@ export function useRoofSheet({
   const hand = useRef<number | null>(null);
   // The height in hand was typed: kept unless it is the same to the centimetre.
   const handTyped = useRef(false);
+  // The box holds a text that is no number: nothing is kept while it stands there.
+  const noNumber = useRef(false);
   const setInHand = useCallback((metres: number | null) => {
     hand.current = metres;
     setInHandShown(metres);
@@ -129,8 +134,11 @@ export function useRoofSheet({
   useEffect(() => {
     if (!gone) return;
     // A height in hand went with its roof: it never follows the sheet to another one.
+    noNumber.current = false;
+    handTyped.current = false;
     setInHand(null);
     setTyped(null);
+    setRefusal(null);
     setOpen(null);
   }, [gone, setInHand]);
 
@@ -145,6 +153,7 @@ export function useRoofSheet({
     return index < 0 ? null : index;
   };
   const hold = (metres: number | null, entry: LengthEntry | null = null) => {
+    noNumber.current = false;
     hand.current = metres;
     handTyped.current = entry !== null;
     setInHand(metres);
@@ -160,6 +169,10 @@ export function useRoofSheet({
     if (index === null) {
       hold(null);
       return true;
+    }
+    if (noNumber.current) {
+      setRefusal('not_a_number');
+      return false;
     }
     const start = startOf(at.present, index);
     const kept = roofHeightKept(at.present, index, hand.current, start, handTyped.current);
@@ -178,6 +191,7 @@ export function useRoofSheet({
     setOpen({ id });
   };
   const close = () => {
+    if (handTyped.current) keep();
     hold(null);
     setOpen(null);
   };
@@ -207,10 +221,19 @@ export function useRoofSheet({
       },
       typeHeight: (entry) => {
         if (!editable || roof === null) return;
-        const metres = entryMetres(entry, units);
+        const read = entryRead(entry, units);
+        if (read.kind === 'bad') {
+          // The roof stands at the last height that read as one; the box keeps the text, and says why.
+          hold(hand.current, entry);
+          noNumber.current = true;
+          setRefusal('not_a_number');
+          return;
+        }
+        const metres = read.kind === 'metres' ? read.metres : null;
         hold(metres, entry);
         // Typed past a tower's height: it says so as it is typed, and is never drawn. A height
-        // typed short is said at Done, since every height is short while its first digit is typed.
+        // typed short is said as it is kept (Enter, the box left, Done), since every height is short
+        // while its first digit is typed.
         const refusal = metres === null ? null : roofHeightRefusal(metres);
         if (refusal === 'too_long') setRefusal(refusal);
       },
@@ -238,7 +261,7 @@ export function useRoofSheet({
         return true;
       },
       dropHeight: () => {
-        if (hand.current === null) return false;
+        if (hand.current === null && !handTyped.current) return false;
         hold(null);
         return true;
       },

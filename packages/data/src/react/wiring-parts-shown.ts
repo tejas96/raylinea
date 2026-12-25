@@ -6,8 +6,8 @@ import type {
   FaultTone,
   InHand,
   NotLaid,
+  NumberTyped,
   PlaceRefusal,
-  RoofNumberTyped,
   StringFault,
   StringFix,
   StringId,
@@ -140,7 +140,7 @@ export interface BoxesView {
   readonly slider: {
     readonly from: number;
     readonly to: number;
-    readonly typed: RoofNumberTyped;
+    readonly typed: NumberTyped;
   } | null;
   readonly working: boolean;
   readonly note: BoxesNote | null;
@@ -272,7 +272,7 @@ export interface NumberView {
   readonly from: number;
   readonly to: number;
   /** Its box: in the reader's units, past the slider's ends, up to what a design holds. */
-  readonly typed: RoofNumberTyped;
+  readonly typed: NumberTyped;
   readonly step: number;
   /** What the studio says; `null`: it has no number of its own. */
   readonly ours: number | null;
@@ -283,6 +283,10 @@ export interface NumberView {
   /** The panels that fit a string with it. */
   readonly span: readonly [number, number] | null;
   readonly air: WiringAir | null;
+  /** Our own number, where the one typed is so far from it that it is said; else `null`. */
+  readonly far: number | null;
+  /** The hottest day here, which a coldest dawn stays under, °C; `null` for any other number. */
+  readonly under: number | null;
 }
 
 /** A fault in a list, and whether a press on it leads to where a person puts it right. */

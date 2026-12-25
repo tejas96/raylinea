@@ -84,6 +84,16 @@ const KEEP = {
   done: /*i18n*/ { id: 'Done' },
 } as const;
 
+/** What a frame still waits for before it can be kept, the first of them said over its button. */
+export type FrameWaits = 'name' | 'by' | 'number' | 'on' | 'wrong';
+const WAITS: Readonly<Record<FrameWaits, { id: string }>> = {
+  name: /*i18n*/ { id: 'Give the frame a name.' },
+  by: /*i18n*/ { id: 'Type who signed.' },
+  number: /*i18n*/ { id: 'Type their number.' },
+  on: /*i18n*/ { id: 'Pick the date.' },
+  wrong: /*i18n*/ { id: 'Put the red field right.' },
+};
+
 /** Each limit's name on the frame's sheet, and its short name in the fields. */
 const LIMIT: Readonly<Record<OwnLimitKey, { id: string }>> = {
   panelLongM: /*i18n*/ { id: 'Panel length' },
@@ -170,6 +180,7 @@ export function studioSteelFramesWords(t: T) {
       save: t(KEEP.save),
       next: t(KEEP.next),
       done: t(KEEP.done),
+      waits: (what: FrameWaits) => t(WAITS[what]),
     },
   };
 }
