@@ -1,0 +1,186 @@
+/* The scene holds the screen while the first scroll starts the day. */
+.stage {
+  height: 200svh;
+  background: #05070b;
+}
+
+/* The time of day in the picture sets light or dark here, not the theme of the page. */
+.hero {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  color-scheme: light;
+  color: var(--foreground);
+  transition: color 0.7s;
+}
+.hero[data-night="true"] {
+  color-scheme: dark;
+}
+.hero[data-full="true"] {
+  color-scheme: light;
+}
+.hero[data-still="true"] {
+  background: #fff;
+}
+.hero [data-appears] {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 1s,
+    color 0.7s;
+}
+.hero[data-shown="true"] [data-appears] {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* When the code of the page never arrives, the words show without the scene. */
+.hero:not([data-live="true"]) [data-appears] {
+  animation: appear 1s 9s forwards;
+}
+@keyframes appear {
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.hero[data-still="true"] > .canvas {
+  display: none;
+}
+.still img {
+  position: absolute;
+  inset: 20% 0 0;
+  width: 100%;
+  height: 80%;
+  object-fit: cover;
+  object-position: bottom;
+  mask-image: linear-gradient(transparent, #000 30%);
+}
+
+.words {
+  position: absolute;
+  z-index: 1;
+  top: clamp(84px, 11.5svh, 124px);
+  right: 0;
+  left: 0;
+  padding: 0 18px;
+  text-align: center;
+  pointer-events: none;
+}
+.words > p:last-child {
+  margin-top: 14px;
+  font-size: clamp(16px, 1.35vw, 20px);
+  opacity: 0.8;
+}
+.titles,
+.title {
+  font-size: clamp(38px, min(6vw, 9.6svh), 92px);
+  white-space: pre-line;
+}
+.titles {
+  display: grid;
+}
+.titles span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(16px);
+  transition:
+    opacity 0.35s,
+    transform 0.35s ease-in,
+    filter 0.35s;
+}
+.titles span[data-on="true"] {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  transition:
+    opacity 0.7s 0.2s,
+    transform 0.9s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.7s 0.2s;
+}
+:is(.titles, .title):is(:lang(hi), :lang(mr)) {
+  font-size: clamp(30px, min(4.4vw, 7svh), 68px);
+  line-height: 1.25;
+}
+
+.dock {
+  position: absolute;
+  z-index: 3;
+  right: clamp(14px, 4vw, 52px);
+  bottom: clamp(14px, 3svh, 30px);
+  left: clamp(14px, 4vw, 52px);
+}
+/* The house and its title stay under the campus, which grows over them. */
+.house {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+}
+.house > :is(button, .dock) {
+  pointer-events: auto;
+}
+.hero[data-still="true"] .house {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .hero {
+    min-height: 480px;
+  }
+  .words {
+    top: clamp(76px, calc(11.2svh + 13px), 124px);
+    padding: 0 5vw;
+  }
+  .words > p:last-child {
+    max-width: 30ch;
+    margin: 10px auto 0;
+    font-size: clamp(14px, 3.9vw, 18px);
+    text-wrap: balance;
+  }
+  .titles,
+  .title {
+    font-size: clamp(29px, min(9.8vw, 5.2svh), 62px);
+  }
+  :is(.titles, .title):is(:lang(hi), :lang(mr)) {
+    font-size: clamp(22px, min(7.2vw, 3.7svh), 46px);
+  }
+  .dock {
+    right: 4vw;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 4vw;
+  }
+}
+
+/* A phone on its side. */
+@media (max-height: 500px) {
+  .hero {
+    min-height: 0;
+  }
+  .words {
+    top: 58px;
+  }
+  .words > p:last-child {
+    display: none;
+  }
+  .titles,
+  .title,
+  :is(.titles, .title):is(:lang(hi), :lang(mr)) {
+    font-size: 9svh;
+    white-space: normal;
+  }
+  .dock {
+    bottom: 10px;
+  }
+}

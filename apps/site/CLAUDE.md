@@ -1,8 +1,8 @@
 # Raylinea public website
 
 The public website started from the official `create-next-app@15.5.21` empty App Router template.
-It needs no login, API, database or environment file. The root page only says Hello World
-until design approval.
+It needs no login, API, database or environment file. The home page shows the hero.
+The rest of the site waits for its design.
 
 Keep the site's design, colors, copy, components, assets and TypeScript settings local.
 Do not import from other apps or workspace packages, including shared configuration.
@@ -47,8 +47,8 @@ passes 4.5:1 on every surface.
 Use neutral primary actions and prices. Reserve the original orange for the sun and selected
 handles with a contrasting edge. Match the white hero to the card surface in light mode.
 Use the existing next-themes provider for System, Light and Dark. Keep the URL theme-free.
-Use `components.json` for shadcn's Base UI style. Add primitives and named Lucide icons
-with their first approved consumer. Review the generated imports, utilities and dependencies
+Use `components.json` for shadcn's Base UI style. Add primitives with their first
+approved consumer. An icon is a small inline `svg` beside its button. Review the generated imports, utilities and dependencies
 inside this site. Keep simple feedback in CSS. Measure additional client bytes before adopting
 Animate UI and Motion. Respect reduced motion in JavaScript as well as CSS.
 
@@ -58,6 +58,25 @@ Inherit the stack in `app/typography.css`. English page titles use Geist Sans Re
 Section titles and body text use SF Pro on Apple devices and Inter elsewhere.
 Devanagari text uses Noto Sans Devanagari. All web fonts ship with the site.
 Set the correct language on translated content for assistive technology.
+
+## The hero
+
+`app/_sections/hero/` holds two scenes. `residential/` and `commercial/` are plain TypeScript that
+draws, `scene/` is what both share, and the React files beside them hold the buttons and words.
+A scene writes positions and numbers to the page itself, so React renders only when a state changes.
+Drawing is full of places, times and strengths, so `biome.json` lets these three folders write plain
+numbers. The React files still name theirs.
+
+- Pictures live in `public/scenes/v1/`, one set for wide screens and one for tall ones. The browser
+  keeps them for a year. A changed picture goes into a new folder, `v2`, with `scene/files.ts`.
+- `measured/*.json` are the places of the roofs and panels in those pictures. Blender makes them
+  together with the pictures. Change both or none.
+- The header is one dark bar in the day and at night. `menu-pages.ts` lists what its panels show;
+  the pictures are in `public/menu/v1/`. At 920 px wide or less, or 500 px high or less, the menu and the languages open from one button.
+- The picture sets light or dark in the hero, not the theme of the page. A part with its own
+  `color-scheme` also takes `data-tone`, or its colours stay with the page.
+- When the house cannot run, `still.webp` shows. When the campus cannot load, the house stays and
+  a message says so. Keep both working.
 
 ## Adding a screen
 

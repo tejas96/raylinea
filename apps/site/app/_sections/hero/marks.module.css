@@ -1,0 +1,133 @@
+.sun {
+  position: absolute;
+  z-index: 3;
+  top: -38px;
+  left: -38px;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  visibility: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+.sun:active {
+  cursor: grabbing;
+}
+.sun:focus-visible {
+  outline-offset: -8px;
+}
+[data-free="true"]:not([data-still="true"]) .sun {
+  visibility: visible;
+}
+.hint {
+  position: absolute;
+  z-index: 3;
+  top: 34px;
+  left: 0;
+  color-scheme: light;
+  color: var(--foreground);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.hint > span {
+  display: block;
+  padding: 7px 13px;
+  transform: translateX(-50%);
+}
+.tag {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  padding: 7px 13px 7px 27px;
+  border-radius: 99px;
+  color-scheme: light;
+  color: var(--foreground);
+  background: var(--card);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+}
+.tag::before {
+  position: absolute;
+  top: 50%;
+  left: 11px;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: var(--mark, var(--info));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mark, var(--info)) 22%, transparent);
+  content: "";
+}
+
+.start {
+  position: absolute;
+  z-index: 3;
+  bottom: clamp(20px, 4svh, 40px);
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-left: -28px;
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.6s,
+    visibility 0.6s;
+}
+.start[data-on="true"] {
+  opacity: 1;
+  visibility: visible;
+}
+.start svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 6px rgb(0 0 0 / 60%));
+  animation: nod 1.8s ease-in-out infinite;
+}
+@keyframes nod {
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+@media (max-width: 720px) {
+  .hint {
+    top: 27px;
+    font-size: 13px;
+  }
+  .hint > span {
+    padding: 6px 11px;
+  }
+  .tag {
+    padding: 6px 11px 6px 25px;
+    font-size: 13px;
+  }
+  .start {
+    bottom: 126px;
+  }
+}
+@media (max-height: 500px) {
+  .hint {
+    top: 24px;
+  }
+  .start {
+    bottom: 4px;
+  }
+}

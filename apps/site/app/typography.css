@@ -22,7 +22,7 @@
     font-family: var(--font-body);
   }
 
-  h1:lang(en) {
+  :is(h1, .page-title):lang(en) {
     font-family: "Geist Variable", var(--font-body);
     font-weight: 400;
     letter-spacing: -0.065em;
@@ -35,7 +35,7 @@
     line-height: 1.1;
   }
 
-  :is(h1, h2, h3, h4, h5, h6, span):is(:lang(hi), :lang(mr)) {
+  :is(h1, h2, h3, h4, h5, h6, span, .page-title):is(:lang(hi), :lang(mr)) {
     font-family: var(--font-body);
     letter-spacing: normal;
     line-height: 1.4;

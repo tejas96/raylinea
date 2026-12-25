@@ -1,16 +1,88 @@
 {
-  "locale": { "label": "English", "dir": "ltr", "status": "published" },
+  "locale": {
+    "label": "English",
+    "dir": "ltr",
+    "status": "published"
+  },
   "messages": {
     "Accessibility": {
-      "language": "Language",
       "appearance": "Appearance",
       "skip": "Skip to content"
     },
     "Home": {
-      "greeting": "Hello World",
       "title": "Raylinea",
       "description": "Design solar systems in 3D on your phone. Check roof shadows, place panels and create drawings, material lists and customer proposals from one design.",
       "imageAlt": "Raylinea logo"
+    },
+    "Hero": {
+      "titles": {
+        "start": "Design it. Sell it.\nBuild it.",
+        "shade": "See every shadow\nbefore you build.",
+        "proposal": "From first roof\nto final proposal.",
+        "campus": "Every obstacle, found.\nEvery panel, placed."
+      },
+      "line": "The 3D design software for solar EPC companies.",
+      "header": {
+        "menu": "Menu",
+        "trial": "Start free trial",
+        "studio": "Studio",
+        "groundMount": "Ground mount",
+        "plants": "Operations",
+        "pricing": "Pricing",
+        "projects": "Projects",
+        "soon": "Soon",
+        "language": "Language"
+      },
+      "scenes": {
+        "label": "Kind of project",
+        "residential": "Residential",
+        "commercial": "Commercial",
+        "failed": "This scene did not load. Try again."
+      },
+      "house": {
+        "picture": "A black house by the water with solar panels on its roof",
+        "start": "Start the day",
+        "time": "Time of day",
+        "drag": "Drag the sun",
+        "power": "Power now",
+        "design": "Example: {count} panels, {size} kW",
+        "emptyDesign": "Example design",
+        "steps": "Steps of a design",
+        "scan": "Scan",
+        "sun": "Sun",
+        "panels": "Panels",
+        "wiring": "Wiring",
+        "tree": "Tree shade",
+        "chimney": "Chimney shade",
+        "loss": "Shade: {percent}% less power"
+      },
+      "campus": {
+        "picture": "Four industrial buildings by a lake with solar panels on their roofs",
+        "line": "Scan line",
+        "drag": "Drag the scan",
+        "power": "System size",
+        "design": "Example: {count} panels, 4 roofs",
+        "emptyDesign": "Example design",
+        "roof": "{height} m high · {count} panels",
+        "views": "View",
+        "lidar": "LiDAR",
+        "both": "Both",
+        "built": "Built",
+        "again": "Play again"
+      },
+      "pages": {
+        "studio": "3D studio",
+        "studioLine": "Roof, shade, panels and wiring",
+        "papers": "BOM and drawings",
+        "papersLine": "SLD, layout and bill of materials",
+        "proposals": "Proposals",
+        "proposalsLine": "A link your customer can open",
+        "crm": "CRM",
+        "crmLine": "Leads, visits and jobs",
+        "residentialLine": "Homes and villas",
+        "commercialLine": "Factories and offices",
+        "groundLine": "Solar on land"
+      }
     }
   }
 }
