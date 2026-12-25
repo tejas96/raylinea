@@ -53,6 +53,8 @@ export type WiringFault =
     }
   /** The site has no meter and no battery: nothing holds the house up at night. */
   | { readonly kind: 'no_battery' }
+  /** No meter, and the panels fill the batteries in less than an hour of full sun: the rest is lost. */
+  | { readonly kind: 'small_battery'; readonly panelKw: number; readonly kwh: number }
   /** More panel kW than its datasheet allows. */
   | {
       readonly kind: 'over_panels';
@@ -121,6 +123,7 @@ export const FAULT_KINDS: readonly FaultKind[] = [
   'free',
   'one_phase_meter',
   'over_load',
+  'small_battery',
   'empty',
   'full',
   'cold_guess',

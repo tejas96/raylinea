@@ -19,6 +19,7 @@ import {
   walkPlacesOf,
   walkStartOf,
 } from '@raylinea/domain';
+import { walkUpFactsOf } from './steel-walks-changes';
 
 /**
  * Where a tap of *Draw your own* lands: on the middle of a gap between rows
@@ -110,8 +111,10 @@ export function drawnDraftOf(input: {
   readonly points: readonly GroundPoint[];
   readonly facts: SteelMarketFacts;
   readonly use: SteelUse | undefined;
+  /** The walkways the design has: its stairs keep off them. */
+  readonly walks: readonly SteelWalk[];
 }): WalkDraft | null {
-  const { site, on, points, facts, use } = input;
+  const { site, on, points, facts, use, walks } = input;
   const roof = site.roofs.find((one) => one.id === on);
   if (roof === undefined) return null;
   const fits = walkKindsOf(roof, site.rows, facts.rules.headRoomM);
@@ -125,7 +128,8 @@ export function drawnDraftOf(input: {
   );
   const kind = walkKindFirst(fits, tall !== undefined);
   const start = walkStartOf(use, facts.walkway);
-  return walkDraftOf({ site, walkway: facts.walkway, use }, roof, points, kind, {
+  const read = { ...walkUpFactsOf(site, facts, walks), walkway: facts.walkway, use };
+  return walkDraftOf(read, roof, points, kind, {
     widthM: start.widthM,
     lowM: tall?.lowM ?? null,
     wayIn: null,

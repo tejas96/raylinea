@@ -1,4 +1,9 @@
-import { rodRoomOf, type StructureFoot, type StudioDocument } from '@raylinea/domain';
+import {
+  type RodFloor,
+  rodRoomOf,
+  type StructureFoot,
+  type StudioDocument,
+} from '@raylinea/domain';
 import { flat3, pointOf, type V3 } from '@raylinea/domain/studio-kernel';
 import { partTargetOf } from './steel-acts-of';
 import type { RodFoot } from './steel-drawn';
@@ -35,12 +40,13 @@ function barPullOf(source: RowsSource, foot: StructureFoot | null): SteelPartPul
 
 /**
  * The drag of the rod open at the foot: along its nearest row's way or across it, on its roof's floor,
- * and each way only as far as its roof's edge, so the rod is never let go off its roof.
+ * and each way only as far as its walls and its roof's edge, so the rod is never let go in or past them.
  */
 function rodPullOf(
   document: StudioDocument | null,
   foot: StructureFoot | null,
   rods: readonly RodFoot[],
+  floor: RodFloor,
 ): SteelPartPull | null {
   if (foot?.kind !== 'rod' || document === null) return null;
   const rod = rods.find((one) => one.id === foot.id);
@@ -56,7 +62,7 @@ function rodPullOf(
   const across: V3 = [Math.sin(r), Math.cos(r), 0];
   const top: V3 = [rod.foot[0], rod.foot[1], rod.foot[2] + rod.heightM];
   const ways = [along, across].map((way) => {
-    const [back, on] = rodRoomOf(document, rod.id, { east: way[0], north: way[1] });
+    const [back, on] = rodRoomOf(document, rod.id, { east: way[0], north: way[1] }, floor);
     return { way, back, on };
   });
   return { kind: 'rod', at: rod.foot, top, ways };
@@ -67,6 +73,7 @@ export function steelPartPullOf(
   source: RowsSource,
   foot: StructureFoot | null,
   rods: readonly RodFoot[],
+  floor: RodFloor,
 ): SteelPartPull | null {
-  return barPullOf(source, foot) ?? rodPullOf(source.document, foot, rods);
+  return barPullOf(source, foot) ?? rodPullOf(source.document, foot, rods, floor);
 }

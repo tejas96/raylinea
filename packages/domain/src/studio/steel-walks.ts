@@ -26,5 +26,7 @@ export {
   type WalkStand,
   type WalkThing,
   type WalkUp,
+  walkRunsInto,
 } from './steel-walks-site';
+export * from './steel-walks-up';
 export * from './steel-walks-where';

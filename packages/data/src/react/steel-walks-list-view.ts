@@ -8,6 +8,7 @@ import type {
   WalkOffersLook,
   WalkStart,
   WalksReach,
+  WalkToRight,
   WalkWhere,
   WalkWhy,
 } from '@raylinea/domain';
@@ -42,6 +43,8 @@ export interface WalkOfferView {
   readonly fix: WalkFix;
   /** Seen beside a two-sided roof's ridge: the top path. */
   readonly ridge: boolean;
+  /** Stairs were asked and have no room at either end: a ladder is offered. */
+  readonly noStairs: boolean;
 }
 
 /**
@@ -60,6 +63,8 @@ export interface WalkOfferGroupView {
   readonly between: boolean;
   /** The narrowest free width between rows, where it is under a busy walkway's width. */
   readonly narrowM: number | null;
+  /** How many of them get a ladder where stairs were asked: no room at either end. */
+  readonly noStairs: number;
   /** Each one it holds is ticked. */
   readonly ticked: boolean;
   /** Its first offer, whose kind's line it says; `null` where none fits. */
@@ -97,7 +102,7 @@ export interface WalksOffersView {
   readonly raised: { readonly rails: boolean; readonly up: 'stairs' | 'ladder' } | null;
   /** The market names no walkway rule: "Check your country's rule". */
   readonly noRule: boolean;
-  /** Nothing to offer: every row is in reach. */
+  /** No walkway left to offer; how many panels are in reach is `reach`'s to say. */
   readonly none: boolean;
   /** The design takes no more walkways: none can be drawn. */
   readonly full: boolean;
@@ -117,6 +122,8 @@ export interface WalkListed {
   readonly said: WalkSaidAs;
   /** Where it runs, as it was offered. */
   readonly where: WalkWhere;
+  /** What is to put right on it: its line says the first, and how many more. */
+  readonly faults: readonly WalkToRight[];
 }
 
 /** A walkway's kind as it is named: a path on the floor by what is built on it, rails or a lifeline. */

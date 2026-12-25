@@ -1,5 +1,5 @@
 'use client';
-import type { SteelRoofMoves, SteelScreen } from '@raylinea/data/react';
+import type { SteelRoofMoves, SteelScreen, SteelStormSaid } from '@raylinea/data/react';
 import type {
   MeasurementSystem,
   SteelCardNote,
@@ -9,8 +9,9 @@ import type {
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, ShellGlyph, type ShellGlyphName } from '@raylinea/ui';
 import type { Ref } from 'react';
+import { StormSaid } from './StudioSteelCardChange';
 import { Working } from './StudioSteelTile';
-import { useNoteLine } from './steel-note-line';
+import { useNoteLine, useNoteWhy } from './steel-note-line';
 
 /** What the notes do: *Done*, and the engineer's list for the checker's marks. */
 type NotesMoves = Pick<SteelScreen['moves'], 'close' | 'openOwn'>;
@@ -18,6 +19,10 @@ type NotesMoves = Pick<SteelScreen['moves'], 'close' | 'openOwn'>;
 /** One glyph, one meaning, for each kind of note. */
 const NOTE_GLYPH: Readonly<Record<SteelNoteKind, ShellGlyphName>> = {
   no_drill: 'blocked',
+  hold: 'house',
+  slab_has: 'blocked',
+  weights: 'scales',
+  no_steel: 'hammer',
   beams: 'columns',
   tall: 'steps',
   slab: 'ruler',
@@ -36,7 +41,8 @@ const NOTE_GLYPH: Readonly<Record<SteelNoteKind, ShellGlyphName>> = {
 };
 
 /**
- * *Set it* beside a note a person answers: the floor's sheet, or the question of the beams below;
+ * The button of a note a person answers: *Set it* for the floor's sheet or the question of the beams
+ * below, *Choose a frame* for the card, *Change the feet* for theirs;
  * *Show* beside the checker's marks: the engineer's list, orange on the steel. Nothing for a note that
  * only says something, or for a reader who may not change the design.
  */
@@ -57,7 +63,12 @@ function SetIt({
   words: StudioCanvasWords;
 }) {
   const show = note.kind === 'marked';
-  if (!show && (!editable || set === null)) return null;
+  const label = show
+    ? words.steel.roofs.sheets.feet.show
+    : set === null
+      ? null
+      : words.steel.noteSet[set];
+  if (label === null || (!show && !editable)) return null;
   return (
     <span className="hg-steel-note-set">
       <Button
@@ -65,7 +76,7 @@ function SetIt({
         size="sm"
         onClick={show ? () => moves.openOwn('engineer') : () => roofs.setNote(note)}
       >
-        {show ? words.steel.roofs.sheets.feet.show : words.steel.noteSetIt}
+        {label}
       </Button>
     </span>
   );
@@ -73,8 +84,9 @@ function SetIt({
 
 /**
  * Every note of the steel, the most serious first: what the app took as true, and
- * one plain line on what each means. A note a person answers has *Set it*, which opens the place it is
- * set and comes back here; a note that only says something has none. *Done* closes them; the card or
+ * one plain line on what each means. A note a person answers has a button to the place it is set: the
+ * floor's sheet and the questions come back here, the card and the feet's sheet do not; a note that only
+ * says something has none. A storm fact not in stands over them, with *Try again* where it was not read. *Done* closes them; the card or
  * More comes back. While their steel is made again its last notes stand, the quiet ring by the title;
  * with none yet the title waits in grey, never "0 notes".
  */
@@ -83,6 +95,7 @@ export function StudioSteelNotes({
   keys,
   sets,
   coming,
+  storm,
   moves,
   roofs,
   editable,
@@ -97,7 +110,8 @@ export function StudioSteelNotes({
   sets: readonly (SteelNoteAnswer | null)[];
   /** Their steel is worked out again. */
   coming: boolean;
-  moves: NotesMoves;
+  storm: SteelStormSaid | null;
+  moves: NotesMoves & Pick<SteelScreen['moves'], 'weatherAgain'>;
   roofs: SteelRoofMoves;
   /** The reader may change the design: only then is a note set from here. */
   editable: boolean;
@@ -106,6 +120,7 @@ export function StudioSteelNotes({
   footRef: Ref<HTMLElement> | null;
 }) {
   const lineOf = useNoteLine(words.steel, units);
+  const whyOf = useNoteWhy(words.steel, units);
   const waiting = coming && notes.length === 0;
   const title = words.steel.notesTitle(notes.length);
   return (
@@ -127,13 +142,23 @@ export function StudioSteelNotes({
             {coming ? <Working /> : null}
           </span>
         </div>
+        {storm === null ? null : (
+          <div className="hg-steel-hand-line hg-steel-hand-storm" role="status">
+            <StormSaid storm={storm} words={words.steel} />
+            {storm.kind === 'failed' ? (
+              <Button variant="ghost" size="sm" onClick={moves.weatherAgain}>
+                {words.steel.retry}
+              </Button>
+            ) : null}
+          </div>
+        )}
         <ul className="hg-steel-notes">
           {notes.map((note, i) => (
             <li key={keys[i]} className="hg-steel-note">
               <ShellGlyph name={NOTE_GLYPH[note.kind]} size="md" tone="current" />
               <span className="hg-steel-note-said">
                 <span className="hg-steel-note-line">{lineOf(note)}</span>
-                <span className="hg-panels-line">{words.steel.noteWhy(note)}</span>
+                <span className="hg-panels-line">{whyOf(note)}</span>
               </span>
               <SetIt
                 note={note}

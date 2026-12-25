@@ -80,7 +80,8 @@ export function useStudioSteel(input: {
   const weatherNow = site.read.kind === 'ready' ? site.read.value : null;
   const tieFrom = input.formats.steel.tieFromWindMs;
   const tiedNow = steelTiedOf(weatherNow, tieFrom);
-  const tiedKey = tiedNow === null ? '' : tiedNow.kind === 'wind' ? `w${tiedNow.kmh}` : 's';
+  const tiedKey =
+    tiedNow === null ? '' : tiedNow.kind === 'wind' ? `w${tiedNow.lowKmh}-${tiedNow.highKmh}` : 's';
   // biome-ignore lint/correctness/useExhaustiveDependencies: the key is the fact's whole data
   const tied = useMemo(() => tiedNow, [tiedKey]);
   const heatNow = heatCOf(weatherNow);
@@ -98,7 +99,7 @@ export function useStudioSteel(input: {
     shown,
     editable,
     latitude: input.pin?.latitude ?? 0,
-    windKmh: site.codeWindKmh,
+    codeWind: site.codeWind,
     tied,
     storm,
     heat,

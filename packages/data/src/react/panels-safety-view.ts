@@ -39,6 +39,8 @@ export interface SafetyItemView {
   /** How long a rail or a lifeline is. */
   readonly metres: number | null;
   readonly areaM2: number | null;
+  /** A rod: how far its top stands over the highest panel of its roof, below 0 when lower; `null`: none. */
+  readonly overM: number | null;
 }
 
 export interface SafetyMoves {
@@ -69,7 +71,9 @@ export interface SafetyDrawn {
     readonly kind: 'rail' | 'lifeline';
     readonly from: ModelPoint;
     readonly to: ModelPoint;
+    /** How high its top stands over the roof's floor, and the wall it stands on; 0 with none. */
     readonly heightM: number;
+    readonly wallM: number;
     readonly picked: boolean;
   }[];
   readonly rods: readonly {

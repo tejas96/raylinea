@@ -1,6 +1,6 @@
 'use client';
 import type { SiteWeatherWire } from '@raylinea/contracts';
-import { type Coordinate, codeWindKmhOf, type Read } from '@raylinea/domain';
+import { type CodeWindRange, type Coordinate, codeWindOf, type Read } from '@raylinea/domain';
 import { useQuery } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { queryKeys } from '../cache/keys';
@@ -24,17 +24,16 @@ const waitOf = (asks: number): number =>
 const waitedOf = (asks: number): number =>
   Array.from({ length: asks }, (_, i) => waitOf(i)).reduce((sum, ms) => sum + ms, 0);
 
-/** The code's wind of the place, each band in km/h; `null` where it is not known here (no district, no code). */
-function codeWindOf(weather: SiteWeatherWire | null): readonly number[] | null {
+/** The code's wind of the place; `null` where it is not known here (no district, no code). */
+function codeWindIn(weather: SiteWeatherWire | null): CodeWindRange | null {
   const fact = weather?.facts.find((each) => each.key === 'code_wind');
   if (fact?.key !== 'code_wind' || fact.value === null || !('bands' in fact.value)) return null;
-  const bands = codeWindKmhOf(fact.value.bands);
-  return bands.length === 0 ? null : bands;
+  return codeWindOf(fact.value.bands);
 }
 
 /** The site's weather as the Structure step reads it. */
 export interface SiteWeatherRead {
-  readonly codeWindKmh: readonly number[] | null;
+  readonly codeWind: CodeWindRange | null;
   /**
    * The answer. Its `asking` turns false once the page stops asking, so a fact still missing then is
    * not known rather than coming — unless the last ask again failed (`failed`): then it stays asking,
@@ -106,9 +105,9 @@ export function useSiteWeather(
     return { kind: 'ready', value: { ...value, asking: false } };
   }, [read, value, lastAsk, stillAsking, again]);
   const failed = read.kind === 'failed' || askFailed ? again : null;
-  const codeWind = codeWindOf(value);
-  const key = codeWind?.join(',') ?? '';
-  // biome-ignore lint/correctness/useExhaustiveDependencies: the key is the bands' whole data
-  const codeWindKmh = useMemo(() => codeWind, [key]);
-  return useMemo(() => ({ codeWindKmh, read: weather, failed }), [codeWindKmh, weather, failed]);
+  const codeWindNow = codeWindIn(value);
+  const [lowKmh, highKmh] = [codeWindNow?.lowKmh, codeWindNow?.highKmh];
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the two speeds are the range's whole data
+  const codeWind = useMemo(() => codeWindNow, [lowKmh, highKmh]);
+  return useMemo(() => ({ codeWind, read: weather, failed }), [codeWind, weather, failed]);
 }

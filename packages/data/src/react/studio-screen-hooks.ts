@@ -112,6 +112,7 @@ export type {
   RowStopShown,
 } from './row-hand-view';
 export { type RowNumbersView, rowNumberTyped } from './row-numbers-view';
+export type { RowsHeldView } from './rows-held-view';
 export {
   type SceneShadowMap,
   sceneShadowBoxOf,

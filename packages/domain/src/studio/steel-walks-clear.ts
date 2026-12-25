@@ -3,6 +3,7 @@ import { distanceToSegment, pointInside, segmentsCross } from './roof-shape';
 import {
   nearOf,
   offRing,
+  samplesOf,
   sidesOf,
   stretchesApart,
   stretchOffRing,
@@ -90,3 +91,15 @@ export function clearNear(
   const here = { ...roof, fragile };
   return (at) => clearAt(at, here, { rows, things }, room);
 }
+
+const SAMPLE_M = 0.5;
+
+/** A line lies on its roof, each point of it at least `inM` in from the walls. */
+export const lineOnRoof = (line: readonly GroundPoint[], roof: WalkRoof, inM: number): boolean =>
+  samplesOf(line, SAMPLE_M).every(
+    (at) =>
+      pointInside(at, roof.ring) &&
+      sidesOf(roof.ring).every(
+        ([a, b], side) => distanceToSegment(at, a, b) - (roof.wallIn[side] ?? 0) >= inM,
+      ),
+  );

@@ -123,6 +123,21 @@ function startMessage(facts: BarFacts, editor: boolean): BarView | null {
   });
 }
 
+/** Panels their roof does not hold, said in the Roof step: *Look at the frames* opens Structure. */
+function heldNotes({ studio, words }: BarFacts): BarView[] {
+  if (studio.rowsHeld === null) return [];
+  const { hold, panels, look, seen } = studio.rowsHeld;
+  const said = words.steel.ask.held;
+  return [
+    message('rows-held', {
+      tone: 'warning',
+      line: said.panels(hold, panels),
+      act: { label: said.look, onPress: look },
+      onClose: seen,
+    }),
+  ];
+}
+
 /** The notes that were over the canvas: someone saved first, the lead is closed, a newer picture. */
 function noteMessages(facts: BarFacts): BarView[] {
   const { studio, words, format } = facts;
@@ -161,7 +176,7 @@ function noteMessages(facts: BarFacts): BarView[] {
       }),
     );
   }
-  notes.push(...panelNotes(facts));
+  notes.push(...heldNotes(facts), ...panelNotes(facts));
   if (studio.pictureUpdated) {
     // Closing it is the Checked it held.
     notes.push(

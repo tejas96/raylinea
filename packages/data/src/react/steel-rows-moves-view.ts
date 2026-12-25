@@ -11,6 +11,16 @@ import {
   type TentSide,
 } from '@raylinea/domain';
 
+/** The switch pinned above *Undo* and *Done*: its choices, the one on, and the rows *All* reaches. */
+export interface SteelScopeView {
+  readonly scopes: readonly PartScope[];
+  readonly on: PartScope;
+  /** How many rows *All rows* changes. */
+  readonly rows: number;
+  /** Rows with a change of their own that *All rows* leaves as it is: "1 keeps yours". */
+  readonly keep: number;
+}
+
 /** An empty bay of a table: the space between two lines of legs along the row, with no brace in it. */
 export interface SteelBay {
   readonly table: number;

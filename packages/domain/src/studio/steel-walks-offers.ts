@@ -10,7 +10,13 @@ import {
   walkOffersLookOf,
 } from './steel-walks-asked';
 import type { LaneRoom } from './steel-walks-clear';
-import { systemMetres, walkDraftOf, walkLanesOf, walkStandOf } from './steel-walks-drafts';
+import {
+  systemMetres,
+  walkDraftOf,
+  walkLanesOf,
+  walkStandOf,
+  walkUpsAsked,
+} from './steel-walks-drafts';
 import { walksRoomOf } from './steel-walks-edit';
 import {
   type WalkKindName,
@@ -102,6 +108,12 @@ function roofAskOf(ask: WalkAsk, roof: WalkRoof, floors: WalkFloors): RoofAsk | 
   return { ask, roof, site, lanes, room, floors, offer };
 }
 
+type StoodOn = Pick<SteelWalk, 'kind' | 'on' | 'line' | 'widthM'>;
+
+/** Where people stand to clean: an inspection walkway under the panels is for looking, and brings none in reach. */
+const standsOf = (walks: readonly StoodOn[]): WalkStand[] =>
+  walks.filter((walk) => walk.kind !== 'under').map(walkStandOf);
+
 /** A floor to stand on: only the narrow gaps between rows are kept free. */
 const floorPicks = ({ lanes, offer }: RoofAsk): WalkOffer[] =>
   lanes
@@ -137,6 +149,13 @@ function reachPicks(
     left = left.filter((lane) => lane !== best.lane);
   }
   return picked;
+}
+
+/** The walkways picked on a roof, the stairs of each clear of the others. */
+function upsApart(ask: WalkAsk, picked: readonly WalkOffer[]): WalkOffer[] {
+  const drafts = picked.map((one) => one.draft);
+  const asked = walkUpsAsked(drafts, walkStartOf(ask.use, ask.walkway).up, ask);
+  return picked.map((one, i) => ({ ...one, draft: asked[i] ?? one.draft }));
 }
 
 /**
@@ -229,15 +248,16 @@ function outOf(left: readonly WalkOffer[]): WalkOffers['out'] {
  * reach; the rest counted, so the sheet says why they are left out.
  */
 export function walkOffersOf(ask: WalkAsk): WalkOffers {
-  const stands: WalkStand[] = ask.walks.map(walkStandOf);
+  const stands = standsOf(ask.walks);
   const floors = walkFloorsOf(ask.site);
   const roofs = ask.site.roofs.filter((roof) => ask.site.rows.some((row) => row.on === roof.id));
   const found = roofs.flatMap((roof) => {
     const roofAsk = roofAskOf(ask, roof, floors);
     if (roofAsk === null) return [];
     const tall = roofAsk.site.rows.some((row) => row.tall);
-    const picked =
+    const picks =
       walkFloorStands(roof) && !tall ? floorPicks(roofAsk) : reachPicks(roofAsk, stands);
+    const picked = upsApart(ask, picks);
     return [...wayInPicks(roofAsk, picked), ...picked];
   });
   // The room takes them in rank; those it takes stand in the order they were found, row by row.
@@ -255,10 +275,10 @@ export function walkOffersOf(ask: WalkAsk): WalkOffers {
 /** What the walkways given bring in reach; `floors`: the site's, worked out once for every count. */
 export function walksReachOf(
   site: WalkSite,
-  walks: readonly Pick<SteelWalk, 'on' | 'line' | 'widthM'>[],
+  walks: readonly StoodOn[],
   reachM: number,
   floors: WalkFloors,
 ): WalksReach {
-  const rows = walkReachOf(site, walks.map(walkStandOf), reachM, floors);
+  const rows = walkReachOf(site, standsOf(walks), reachM, floors);
   return { panels: rows.reduce((sum, row) => sum + row.panels, 0), inReach: panelsInReach(rows) };
 }

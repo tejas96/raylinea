@@ -6,6 +6,7 @@ import {
   legOutRefusedOf,
   MM_PER_M,
   ownLegSizeOf,
+  type RoofScene,
   rowsMoved,
   type SteelMarketFacts,
   type SteelPick,
@@ -52,6 +53,8 @@ export interface PartMovesContext {
   /** The design as it stands now. */
   readonly document: () => StudioDocument | null;
   readonly facts: SteelMarketFacts;
+  /** The roofs as the 3D draws them. */
+  readonly scene: RoofScene;
   readonly offers: ReturnType<typeof legOffersOf>;
   /** The roofs as the feet meet them, worked out once while legs are placed. */
   readonly site: () => SteelSite | null;
@@ -95,9 +98,9 @@ export function steelPartMoves(context: PartMovesContext): SteelLegMoves {
     const foot = state.foot;
     if (!context.editable || foot?.kind !== 'leg' || made === null) return;
     const own = { ...size, setBy: 'person' as const };
-    const { facts } = context;
+    const { scene } = context;
     context.commit((now) =>
-      steelPartSized(now, { made, pick: foot.pick, scope: foot.scope, size: own, facts }),
+      steelPartSized(now, { made, pick: foot.pick, scope: foot.scope, size: own, scene }),
     );
   };
   return {

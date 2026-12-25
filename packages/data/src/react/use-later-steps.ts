@@ -10,6 +10,7 @@ import { measureClears } from './studio-views';
 import { useCustomerLook } from './use-customer-look';
 import { useObjectsFeet } from './use-objects-feet';
 import { usePointing } from './use-pointing';
+import { useRowsHeld } from './use-rows-held';
 import { type StepsInHand, stepTaken } from './use-step-in-hand';
 import { useStudioMeasure } from './use-studio-measure';
 import { useStudioObjects } from './use-studio-objects';
@@ -95,11 +96,16 @@ export function useLaterSteps(
     leadsBack: sentBy !== null && steps.step === 'wiring',
     comeBack: () => void toStep(sentBy ?? 'wiring'),
   });
+  // Panels a roof made of something else no longer holds: said in the Roof step and over the result.
+  const held = useRowsHeld({
+    ...{ here: steps.step === 'roof', document: input.document, facts: input.facts },
+    look: () => void toStep('structure'),
+  });
   const result = useStudioResult({
     ...input,
     ...{ step: steps.step, suns: panels.suns, sun: panels.sun },
     ...{ structure: steel.read, wiring: wiring.read, customer: look },
-    unfit: panels.screen.cutCount,
+    ...{ unfit: panels.screen.cutCount, heldWrong: held.rows, steelToCheck: steel.screen.toCheck },
     toStep: (next) => toStep(next),
   });
   const measure = useStudioMeasure({
@@ -175,8 +181,8 @@ export function useLaterSteps(
   }, [steps.rail, steps.step, cutCount, roofsWaiting, steelCheck, wiringCheck]);
   return {
     ...{ objects, panels, steel, wiring, result, measure, pointing, toStep, rail },
-    /** The legs a thing put in the Objects step now stands under, and what stands over an inverter. */
-    said: { objectsFeet: feet.view, boxInWay: inWay },
+    /** The legs a thing put in the Objects step now stands under, panels their roof does not hold, and what stands over an inverter. */
+    said: { objectsFeet: feet.view, rowsHeld: held.view, boxInWay: inWay },
     /** The step's own part stands at the foot: the Panels, the Structure, the Wiring or the Result step's. */
     footOpen:
       panels.screen.footOpen || steel.screen.footOpen || wiring.screen.footOpen || result.footOpen,

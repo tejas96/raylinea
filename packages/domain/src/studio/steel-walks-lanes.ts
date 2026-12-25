@@ -168,7 +168,7 @@ export function rowLanesOf(
 }
 
 /** Whether a straight stretch stands clear all along. */
-const stretchClear = (
+export const stretchClear = (
   a: GroundPoint,
   b: GroundPoint,
   roof: WalkRoof,

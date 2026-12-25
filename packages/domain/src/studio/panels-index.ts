@@ -6,6 +6,7 @@
 export * from './empty-why';
 export * from './panel-card';
 export * from './panel-energy';
+export { rowsHeldWrong } from './panel-held';
 export { risesOver, tallIn } from './panel-holds';
 export * from './panel-kept';
 export * from './panel-layout';

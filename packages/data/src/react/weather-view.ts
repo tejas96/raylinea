@@ -1,6 +1,6 @@
 import type { WeatherFact, WeatherFactKey } from '@raylinea/contracts';
 import type {
-  CodeWindBand,
+  CodeWind,
   ModelPoint,
   PackLabel,
   Read,
@@ -71,14 +71,12 @@ export interface WindShown {
 /** The code's wind. */
 export type CodeWindShown =
   | { readonly kind: 'coming' }
-  | {
+  | ({
       readonly kind: 'bands';
-      /** The band over most of the district first. */
-      readonly bands: readonly CodeWindBand[];
       readonly code: string;
       readonly years: number;
       readonly said: WeatherSaid;
-    }
+    } & CodeWind)
   /** The site has no district set: one link to the site's details. */
   | { readonly kind: 'district' }
   /** The market's code has no row for this district. */

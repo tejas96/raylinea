@@ -1,6 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { WindWay } from '@raylinea/domain';
 import type { Translator } from '../runtime';
+import { studioCodeWindWords } from './studio-code-wind';
 import { studioWeatherRainWords } from './studio-weather-rain';
 
 type T = Translator['t'];
@@ -78,13 +79,10 @@ const STORM = {
   },
   noCyclone: /*i18n*/ { id: 'No cyclone came within {km} since {year}.' },
   cyclonesUnknown: /*i18n*/ { id: 'Cyclones near here are not known yet.' },
-  anySide: /*i18n*/ { id: '{wind}, from any side' },
   codeGust: /*i18n*/ {
-    id: 'The gust to expect about once in {years} years, in {code}, on {share} of this district.',
+    id: 'The gust to expect about once in {years} years, from any side, in {code}.',
   },
   codeBand: /*i18n*/ { id: '{share} of the district has {wind}.' },
-  codeHere: /*i18n*/ { id: 'The code wind here: {wind}, from {code}.' },
-  picks: /*i18n*/ { id: 'Your engineer picks.' },
   either: /*i18n*/ { id: '{low} or {high}' },
   district: /*i18n*/ { id: "Set the site's district" },
   districtWhy: /*i18n*/ { id: 'The code wind and the earthquake zone are read by district.' },
@@ -131,7 +129,6 @@ const SNOW = {
 const ALL = {
   title: /*i18n*/ { id: 'Weather here' },
   sub: /*i18n*/ { id: 'Facts, not a check of the steel. As of {day}' },
-  codeWind: /*i18n*/ { id: 'The code wind here' },
   usualWind: /*i18n*/ { id: 'Usual wind' },
   cyclones: /*i18n*/ { id: 'Cyclones within {km}' },
   gust: /*i18n*/ { id: 'Strongest gust' },
@@ -184,6 +181,7 @@ export function studioWeatherWords(t: T) {
     notRead: t(VIEW.notRead),
     none: t(VIEW.none),
     showSource: (fact: string) => t(VIEW.showSource, { fact }),
+    codeWind: studioCodeWindWords(t),
     wind: {
       mostly: (side: WindWay) => t(WIND.mostly, { way: way(side) }),
       from: (side: WindWay) => t(WIND.from, { way: way(side) }),
@@ -210,12 +208,8 @@ export function studioWeatherWords(t: T) {
       more: (count: number, km: string, year: number) => t(STORM.more, { count, km, year }),
       noCyclone: (km: string, year: number) => t(STORM.noCyclone, { km, year }),
       cyclonesUnknown: t(STORM.cyclonesUnknown),
-      anySide: (wind: string) => t(STORM.anySide, { wind }),
-      codeGust: (years: number, code: string, share: string) =>
-        t(STORM.codeGust, { years, code, share }),
+      codeGust: (years: number, code: string) => t(STORM.codeGust, { years, code }),
       codeBand: (share: string, wind: string) => t(STORM.codeBand, { share, wind }),
-      codeHere: (code: string, wind: string) => t(STORM.codeHere, { code, wind }),
-      picks: t(STORM.picks),
       either: (low: string, high: string) => t(STORM.either, { low, high }),
       district: t(STORM.district),
       districtWhy: t(STORM.districtWhy),
@@ -256,7 +250,6 @@ export function studioWeatherWords(t: T) {
     all: {
       title: t(ALL.title),
       sub: (day: string) => t(ALL.sub, { day }),
-      codeWind: t(ALL.codeWind),
       usualWind: t(ALL.usualWind),
       cyclones: (km: string) => t(ALL.cyclones, { km }),
       gust: t(ALL.gust),

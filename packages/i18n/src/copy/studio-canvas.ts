@@ -30,6 +30,7 @@ import { studioWeatherWords } from './studio-weather';
 import { studioWiringWords } from './studio-wiring';
 
 export type { BomFigures } from './studio-bom-spec';
+export type { CodeWindFigures } from './studio-code-wind';
 export type { NoteFigures } from './studio-steel-said';
 export { type StudioWeatherWords, studioWeatherWords } from './studio-weather';
 export type { StudioWiringWords } from './studio-wiring';

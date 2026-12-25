@@ -1,5 +1,6 @@
 import type {
   CardFrame,
+  CodeWindRange,
   ReadKind,
   ReadyAsk,
   ReadyNone,
@@ -205,8 +206,8 @@ export interface SteelCardView {
   readonly first: SteelCardAsk | null;
   /** The code its start sizes come from (`MNRE 318/17/2024`); `null`: the app's own sizes. */
   readonly code: string | null;
-  /** The code's wind of the place, in km/h, each band; `null` where it is not known here. */
-  readonly windKmh: readonly number[] | null;
+  /** The code's wind of the place; `null` where it is not known here. */
+  readonly codeWind: CodeWindRange | null;
   /** Block feet start tied into the slab, and why. */
   readonly tied: SteelTiedWhy | null;
   /**

@@ -1,21 +1,18 @@
 import type { StudioDocument } from './document';
 import type { History } from './history';
-import type { PanelRow, StudioPanels } from './panels';
+import type { PanelRow } from './panels';
 import { panelsOf } from './panels-edit';
 import {
   laidByOther,
   laidFollowed,
   laidOf,
   laidRead,
-  STEEL_LAID_NEW,
-  STEEL_ROWS_MAX,
-  type SteelFrameId,
   type SteelLaid,
   type SteelLaidNow,
   type SteelRow,
-  type StudioSteel,
 } from './steel';
-import { steelRowNumberOf, steelTablesOf, tableLeadsOf } from './steel-tables';
+import { framesByPlace, rowsFramed, steelOf } from './steel-rows-framed';
+import { steelRowNumberOf, steelTablesOf } from './steel-tables';
 
 /**
  * What changed under the steel while the Structure step was away. Each row
@@ -94,33 +91,6 @@ export function steelAwayNumbered(document: StudioDocument, away: SteelAway): St
 export const steelAwayCount = ({ fresh, kept, older, gone }: SteelAway): number =>
   fresh.length + kept.length + older.length + gone.length;
 
-/** The key rows share a frame by on one roof: the roof and how the row is held. */
-const placeKey = (row: Pick<PanelRow, 'on' | 'hold'>) => `${row.on}|${row.hold}`;
-
-/**
- * The frame a row with no steel takes on each roof and hold: the one most rows there stand on. A roof
- * or a hold with no steel on it gives none: its rows are left as they are (an asbestos roof, a hold no
- * maker of this build makes).
- */
-function framesByPlace(steel: StudioSteel, rows: readonly PanelRow[]) {
-  const byId = new Map(rows.map((row) => [row.id, row]));
-  const counts = new Map<string, Map<SteelFrameId, number>>();
-  for (const own of steel.rows) {
-    const row = byId.get(own.row);
-    if (row === undefined) continue;
-    const key = placeKey(row);
-    const frames = counts.get(key) ?? new Map<SteelFrameId, number>();
-    frames.set(own.frame, (frames.get(own.frame) ?? 0) + 1);
-    counts.set(key, frames);
-  }
-  const most = new Map<string, SteelFrameId>();
-  for (const [key, frames] of counts) {
-    const [first] = [...frames.entries()].sort((a, b) => b[1] - a[1]);
-    if (first !== undefined) most.set(key, first[0]);
-  }
-  return (row: PanelRow): SteelFrameId | null => most.get(placeKey(row)) ?? null;
-}
-
 /**
  * The design's steel rows whose panel row stands: a row whose panels are gone is kept only for the note
  * to name, never counted, drawn or listed.
@@ -129,10 +99,6 @@ export function steelRowsStanding(document: StudioDocument): readonly SteelRow[]
   const standing = new Set(panelsOf(document).rows.map((row) => row.id));
   return (document.steel?.rows ?? []).filter((row) => standing.has(row.row));
 }
-
-/** The design's steel; `null` while it has no rows (none chosen, or only answers kept). */
-const steelOf = (document: StudioDocument): StudioSteel | null =>
-  document.steel === undefined || document.steel.rows.length === 0 ? null : document.steel;
 
 /** The list of the note a row with steel goes in, by its sum against `now`; `null`: it names nothing. */
 function awayListOf(mine: SteelRow, now: SteelLaidNow): 'fresh' | 'kept' | 'older' | null {
@@ -169,34 +135,6 @@ export function steelAwayOf(document: StudioDocument): SteelAway {
     : { fresh, kept, older, gone };
 }
 
-/**
- * New steel rows for panel rows `wanted` keeps that have none: each on its roof and hold's frame, or on
- * the frame of the row it joins in one table.
- */
-function rowsFramed(
-  steel: StudioSteel,
-  { rows, kinds }: Pick<StudioPanels, 'rows' | 'kinds'>,
-  wanted: (row: PanelRow) => boolean,
-  laid: (row: PanelRow) => SteelLaid,
-): SteelRow[] {
-  const own = new Map(steel.rows.map((row) => [row.row, row.frame]));
-  const bare = rows.filter((row) => !own.has(row.id) && wanted(row));
-  if (bare.length === 0) return [];
-  const frameFor = framesByPlace(steel, rows);
-  const added = new Set(bare);
-  const leadOf = tableLeadsOf(
-    rows.filter((row) => own.has(row.id) || added.has(row)),
-    kinds,
-  );
-  const room = Math.max(0, STEEL_ROWS_MAX - steel.rows.length);
-  return bare
-    .flatMap((row): SteelRow[] => {
-      const frame = own.get(leadOf.get(row.id) ?? '') ?? frameFor(row);
-      return frame === null ? [] : [{ row: row.id, frame, laid: laid(row) }];
-    })
-    .slice(0, room);
-}
-
 /** Whether a row of a state may be written as seen: its id, and its panel row there (none: gone). */
 type SeenWrites = (id: string, row: PanelRow | undefined) => boolean;
 
@@ -226,7 +164,12 @@ function steelAwaySeen(document: StudioDocument, writes: SeenWrites): StudioDocu
     changed = true;
     return [{ ...own, laid }];
   });
-  const added = rowsFramed({ ...steel, rows: kept }, panels, (row) => writes(row.id, row), sumOf);
+  const standing = { ...steel, rows: kept };
+  const added = rowsFramed(standing, panels, {
+    wanted: (row) => writes(row.id, row),
+    laid: sumOf,
+    frameFor: framesByPlace(standing, rows),
+  });
   if (!changed && added.length === 0) return document;
   return { ...document, steel: { ...steel, rows: [...kept, ...added] } };
 }
@@ -253,27 +196,6 @@ export function steelAwaySeenEvery(history: History<StudioDocument>): History<St
   const writes: SeenWrites = (id, row) => named.has(id) && rowsNow.get(id) === row;
   const other = (state: StudioDocument) => steelAwaySeen(state, writes);
   return { ...history, past: history.past.map(other), present, future: history.future.map(other) };
-}
-
-/**
- * The design after a change with each panel row it added given steel at once, on the frame its roof's
- * rows stand on (a new row after the yes): a sum no panels give, so the Structure step names it
- * once. Rows that were there before the change are left to the step's note. The same design with
- * nothing to add, or no steel chosen.
- */
-export function steelFramedNew(before: StudioDocument, after: StudioDocument): StudioDocument {
-  const steel = steelOf(after);
-  if (steel === null || before.panels === after.panels) return after;
-  const was = new Set(panelsOf(before).rows.map((row) => row.id));
-  const added = rowsFramed(
-    steel,
-    panelsOf(after),
-    (row) => !was.has(row.id),
-    () => STEEL_LAID_NEW,
-  );
-  return added.length === 0
-    ? after
-    : { ...after, steel: { ...steel, rows: [...steel.rows, ...added] } };
 }
 
 /**

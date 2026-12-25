@@ -16,6 +16,7 @@ import {
 import {
   bandWind,
   celsius,
+  codeWindFigures,
   growth,
   km,
   length,
@@ -114,18 +115,25 @@ function gustLine(say: Say, screen: WeatherScreen): string | null {
   );
 }
 
-/** The code's wind as a title and its lines: every band with its share, and that the engineer picks. */
-function codeSaid(say: Say, code: CodeWindShown): { title: string; lines: string[] } | null {
-  const { storm } = say.words;
-  if (code.kind !== 'bands') return null;
-  const [first, ...others] = code.bands;
-  if (first === undefined) return null;
+/** A band with this share, in %, covers the whole district. */
+const WHOLE = 100;
+
+/** The code's wind as a title and its lines: which speed the app uses, and each band with its share, left out where one speed covers the whole district. */
+function codeSaid(
+  say: Say,
+  code: Extract<CodeWindShown, { kind: 'bands' }>,
+): { title: string; lines: string[] } {
+  const { storm, codeWind } = say.words;
+  const wind = codeWindFigures(say.format, code);
+  const uses = codeWind.uses(wind);
+  const whole = uses === null && code.bands.every((band) => band.share >= WHOLE);
+  const bands = whole ? [] : code.bands;
   return {
-    title: storm.anySide(bandWind(say, first.kmh)),
+    title: codeWind.said(wind),
     lines: [
-      storm.codeGust(code.years, code.code, percent(say, first.share)),
-      ...others.map((band) => storm.codeBand(percent(say, band.share), bandWind(say, band.kmh))),
-      storm.picks,
+      ...(uses === null ? [] : [uses]),
+      storm.codeGust(code.years, code.code),
+      ...bands.map((band) => storm.codeBand(percent(say, band.share), bandWind(say, band.kmh))),
     ],
   };
 }
@@ -137,13 +145,10 @@ function cycloneSaid(
   nearest: CycloneShown,
   tail: readonly string[],
 ): Partial<WeatherCaption> & { readonly title: string } {
-  const { storm } = say.words;
+  const { storm, codeWind } = say.words;
   const code = screen.codeWind;
-  const band = code.kind === 'bands' ? code.bands[0] : undefined;
   const codeLine =
-    band === undefined || code.kind !== 'bands'
-      ? []
-      : [storm.codeHere(code.code, bandWind(say, band.kmh))];
+    code.kind === 'bands' ? [codeWind.sentence(codeWindFigures(say.format, code))] : [];
   const wind = nearest.kmh === null ? null : speed(say, nearest.kmh);
   return {
     title: storm.cyclone(nearest.name, km(say, nearest.km)),
@@ -162,8 +167,8 @@ function codeOrWhy(
   tail: readonly string[],
 ): Partial<WeatherCaption> & { readonly title: string } {
   const { storm } = say.words;
-  const shown = codeSaid(say, code);
-  if (shown !== null && code.kind === 'bands') {
+  if (code.kind === 'bands') {
+    const shown = codeSaid(say, code);
     return { title: shown.title, lines: [...shown.lines, ...tail], said: code.said };
   }
   if (code.kind === 'district') {

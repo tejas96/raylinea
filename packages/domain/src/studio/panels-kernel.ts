@@ -13,6 +13,7 @@ export {
   lowOf,
   onLowFrame,
   roofMaterialLike,
+  roofOnSlab,
 } from './panel-holds';
 export { PANEL_THICK_M, rowModelOf } from './panel-model';
 export {
@@ -52,6 +53,7 @@ export { panelWayOf } from './panel-way';
 export {
   openStretchesOn,
   type RoofStretch,
+  skyEdgesOn,
   type WayUp,
   walledStretchesOn,
   waysOnto,
@@ -111,3 +113,5 @@ export type { EmptyAsk } from './panel-work-read';
 export { type HandDesign, type HandReady, handReadyOf } from './panel-work-ready';
 export { type RoofSunMap, roofSunAt, roofSunMapsOf } from './panel-work-roof-sun';
 export { emptyPlaceOf } from './panel-work-why';
+export { type RailStand, railStandsOf } from './rail-stand';
+export { rodFloorOf, rodFootOf, rodsOverPanels } from './rod-stand';

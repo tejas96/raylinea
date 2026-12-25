@@ -2,7 +2,7 @@ import type { PanelMarketFacts } from '../format/panel-facts';
 import { sameContent } from '../format/same-content';
 import type { SteelMarketFacts } from '../format/steel-facts';
 import type { StudioDocument } from './document';
-import { lowOf, roofMaterialLike } from './panel-holds';
+import { lowOf } from './panel-holds';
 import { PANEL_HOLDS } from './panel-layout';
 import { rowHeldOn, rowLowSet } from './panel-row-edit';
 import type { PanelRow } from './panels';
@@ -22,6 +22,7 @@ import {
 import { byEngineerRelaid } from './steel-by-engineer';
 import { type CardLine, rowFrameOf, rowHoldOnFrame } from './steel-card';
 import { toMm } from './steel-edit';
+import { steelGroundUnder } from './steel-look';
 import {
   CARD_FRAMES,
   type CardFrame,
@@ -30,6 +31,7 @@ import {
   type LegFrame,
   type RoofFrame,
   readyFrameOf,
+  type SteelGround,
 } from './steel-ready';
 import { frameLowM, roofFrameOf } from './steel-ready-roofs';
 import { tableLeadsOf } from './steel-tables';
@@ -113,21 +115,22 @@ export function steelSame(a: StudioSteel, b: StudioSteel): boolean {
 
 /**
  * One frame of a kind for rows of one hold and height; `null` where the pack or the maker lacks a part.
- * `garden`: the rows stand on a roof garden, on raised blocks; `span`: the legs apart at most set on
- * their roof's line of the card, `null` with none.
+ * `ground`: what the rows' feet stand on; a slab nothing is drilled into takes plain blocks, never tied.
+ * `span`: the legs apart at most set on their roof's line of the card, `null` with none.
  */
 function frameMade(
   ready: CardFrame,
   row: PanelRow,
   facts: SteelMarketFacts,
   id: SteelFrame['id'],
-  kits: PickKits & { readonly garden: boolean; readonly span: number | null },
+  kits: PickKits & { readonly ground: SteelGround; readonly span: number | null },
 ): SteelFrame | null {
   if (frameOnLegs(ready)) {
     const band = ready === 'weights' ? 0 : heightBandOf(facts, row.low.metres);
-    const made = readyFrameOf(ready, facts, row.hold, band, id, kits.garden);
+    const made = readyFrameOf(ready, facts, row.hold, band, id, kits.ground);
     const frame = spaced(made, kits.span);
-    if (frame === null || !kits.tied || frame.foot.kind !== 'block') return frame;
+    const ties = kits.tied && kits.ground !== 'undrilled';
+    if (frame === null || !ties || frame.foot.kind !== 'block') return frame;
     return { ...frame, foot: { ...frame.foot, kind: 'tied', bars: facts.foot.tiedBars } };
   }
   // A cable frame or an in-roof kit is a maker's system: with none typed there is nothing to lay out.
@@ -137,22 +140,22 @@ function frameMade(
     ...(kits.cable === null ? {} : { cable: kits.cable }),
     ...(kits.inRoof === null ? {} : { inRoof: kits.inRoof }),
     lowM: row.low.metres,
+    ground: kits.ground,
   });
 }
 
 /**
- * The key rows share a frame by: its kind, the hold, the height band a frame on legs reads, whether it
- * stands on a roof garden, and the legs apart at most set on its roof's line, so two roofs set apart
- * never share one.
+ * The key rows share a frame by: its kind, the hold, the height band a frame on legs reads, what its feet
+ * stand on, and the legs apart at most set on its roof's line, so two roofs set apart never share one.
  */
 function keyOf(
   ready: CardFrame,
   row: PanelRow,
   facts: SteelMarketFacts,
-  at: { readonly garden: boolean; readonly span: number | null },
+  at: { readonly ground: SteelGround; readonly span: number | null },
 ): string {
   const band = frameOnLegs(ready) || ready === 'pergola' ? heightBandOf(facts, row.low.metres) : 0;
-  return `${ready}|${row.hold}|${band}|${at.garden}|${at.span ?? ''}`;
+  return `${ready}|${row.hold}|${band}|${at.ground}|${at.span ?? ''}`;
 }
 
 /** A steel past the frames a design keeps: how many it needs, and the most (`STEEL_FRAMES_MAX`). */
@@ -189,11 +192,8 @@ export function steelPickedOf(
   const { rows, kinds } = panelsOf(document);
   const byId = new Map(rows.map((row) => [row.id, row]));
   const standing = new Map((document.steel?.rows ?? []).map((row) => [row.row, row]));
-  const floors = document.steel?.floors;
-  const gardens = new Set(
-    document.roofs
-      .filter((roof) => roofMaterialLike(roof, floors) === 'roof_garden')
-      .map((roof) => roof.id),
+  const grounds = new Map(
+    document.roofs.map((roof) => [roof.id, steelGroundUnder(document, roof)]),
   );
   const frames: SteelFrame[] = [];
   const made = new Map<string, SteelFrame | null>();
@@ -212,9 +212,9 @@ export function steelPickedOf(
   };
   /** The legs apart at most set on a row's roof's line of the card; `null` with none. */
   const spanOf = (row: string): number | null => kits.spans?.get(row) ?? null;
-  /** A row's frame of a kind: made once a kind, hold, band, garden and spacing. */
+  /** A row's frame of a kind: made once a kind, hold, band, ground and spacing. */
   const frameFor = (kind: CardFrame, row: PanelRow): SteelFrame | null => {
-    const at = { garden: gardens.has(row.on), span: spanOf(row.id) };
+    const at = { ground: grounds.get(row.on) ?? 'any', span: spanOf(row.id) };
     return frameAdded(keyOf(kind, row, facts, at), (id) =>
       frameMade(kind, row, facts, id, { ...kits, ...at }),
     );

@@ -41,6 +41,7 @@ const WALKS = {
   },
   edgeWall: /*i18n*/ { id: '{edge} from the roof’s edge, a wall {wall} high' },
   edgeOpen: /*i18n*/ { id: '{edge} from the roof’s edge, no wall' },
+  edgeNone: /*i18n*/ { id: 'No open edge on this roof' },
   grating: /*i18n*/ { id: 'Grating {depth} deep' },
   gratingMore: /*i18n*/ { id: 'Its mesh and slip resistance: the grating maker’s sheet' },
 } as const;
@@ -67,11 +68,13 @@ export function studioSteelEngineerWalksWords(t: T) {
     anchorMore: t(WALKS.anchorMore),
     earth: t(WALKS.earth),
     earthFrom: t(WALKS.earthFrom),
-    /** An edge's fall and how far the roof's edge and its wall stand; figures already in the reader's units. */
+    /** An edge's fall and how far the roof's edge and its wall stand, no edge where none is open; figures already in the reader's units. */
     edge: (side: WalkEdgeSide, fall: string, ground: boolean) =>
       t(WALKS.edge, { side, fall, ground: ground ? 'yes' : 'no' }),
-    edgeWhere: (edge: string, wall: string | null) =>
-      wall === null ? t(WALKS.edgeOpen, { edge }) : t(WALKS.edgeWall, { edge, wall }),
+    edgeWhere: (edge: string | null, wall: string | null) => {
+      if (edge === null) return t(WALKS.edgeNone);
+      return wall === null ? t(WALKS.edgeOpen, { edge }) : t(WALKS.edgeWall, { edge, wall });
+    },
     grating: (depth: string) => t(WALKS.grating, { depth }),
     gratingMore: t(WALKS.gratingMore),
   };

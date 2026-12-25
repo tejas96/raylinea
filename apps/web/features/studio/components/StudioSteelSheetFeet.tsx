@@ -1,7 +1,12 @@
 'use client';
 import type { TranslatedText } from '@raylinea/contracts';
 import { STEEL_FEET_CHOICES, type SteelFeetChoice, type SteelFeetView } from '@raylinea/data/react';
-import { type MeasurementSystem, STEEL_SLAB_MM } from '@raylinea/domain';
+import {
+  type MeasurementSystem,
+  STEEL_SLAB_MM,
+  type SteelStormNote,
+  type SteelTiedWhy,
+} from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, SegmentedControl, ShellGlyph, Switch, useFormat } from '@raylinea/ui';
 import type { Ref } from 'react';
@@ -10,7 +15,7 @@ import { StormSaid } from './StudioSteelCardChange';
 import type { Marks } from './StudioSteelLengthBox';
 import { OwnFoot } from './StudioSteelSheetFeetOwn';
 import { SheetChoice, type SheetStudio, StudioSteelSheetFrame } from './StudioSteelSheetFrame';
-import { speed } from './weather-units';
+import { useNoteLine, useNoteWhy } from './steel-note-line';
 
 /** The slab's picture: its room, its margins (the plate and its bolts' heads above), in its own units. */
 const VIEW = { w: 320, h: 104, over: 20, foot: 8, edge: 4 } as const;
@@ -121,8 +126,11 @@ function Blocks({
         ))}
       </div>
       <p className="hg-steel-hand-line">
-        {words.blocksSay} {words.tiedSay(feet.tiedBars)}
+        {words.blocksSay}
+        {/* On a slab nothing is drilled into, tying is no answer: plain blocks never speak of it. */}
+        {feet.undrilled === null || kind === 'tied' ? ` ${words.tiedSay(feet.tiedBars)}` : null}
       </p>
+      {feet.shared ? <p className="hg-steel-hand-line">{words.shared}</p> : null}
     </>
   );
 }
@@ -193,6 +201,56 @@ function Slab({
   );
 }
 
+/** How the feet of the kind shown stand where the wind is high; `null` for feet that are no block. */
+function windNoteOf(feet: SteelFeetView, why: SteelTiedWhy): SteelStormNote | null {
+  if (feet.kind !== 'block' && feet.kind !== 'tied') return null;
+  const { undrilled, count } = feet;
+  const [plain, tied] = feet.kind === 'block' ? [count.feet, 0] : [0, count.feet];
+  return { kind: 'cyclones', why, plain, tied, canTie: undrilled === null, start: false };
+}
+
+/** What the feet shown stand on that a person must know: a slab nothing is drilled into, the wind, a storm fact not read. */
+function FeetSaid({
+  feet,
+  studio,
+  words,
+}: {
+  feet: SteelFeetView;
+  studio: SheetStudio;
+  words: StudioCanvasWords;
+}) {
+  const lineOf = useNoteLine(words.steel, studio.units);
+  const whyOf = useNoteWhy(words.steel, studio.units);
+  // The notes' own line, of the feet of this kind: "High wind here: 12 blocks are not tied to the slab".
+  const wind = feet.tied === null ? null : windNoteOf(feet, feet.tied);
+  return (
+    <>
+      {feet.undrilled !== null && feet.drills ? (
+        <p className="hg-steel-hand-line" data-warn="true">
+          <ShellGlyph name="alert-triangle" size="sm" tone="current" />
+          {words.steel.rows.feet.undrilled[feet.undrilled]}
+        </p>
+      ) : null}
+      {wind === null ? null : <p className="hg-steel-hand-line">{lineOf(wind)}</p>}
+      {wind === null || wind.plain === 0 ? null : (
+        <p className="hg-steel-hand-line">{whyOf(wind)}</p>
+      )}
+      {/* A plain start for want of a storm fact says which, as the card does: not read, with
+       *Try again*, so the person need not go back to the card to ask again. */}
+      {feet.storm === null || feet.tied !== null || feet.kind === 'bolt' ? null : (
+        <div className="hg-steel-hand-line hg-steel-hand-storm" role="status">
+          <StormSaid storm={feet.storm} words={words.steel} />
+          {feet.storm.kind === 'failed' ? (
+            <Button variant="ghost" size="sm" onClick={studio.steel.moves.weatherAgain}>
+              {words.steel.retry}
+            </Button>
+          ) : null}
+        </div>
+      )}
+    </>
+  );
+}
+
 /** The line beside *Undo*: the blocks and their weight on the roof, or the feet on bolts. */
 function useCountSaid(
   feet: SteelFeetView,
@@ -224,17 +282,11 @@ export function StudioSteelSheetFeet({
   words: StudioCanvasWords;
   footRef: Ref<HTMLElement> | null;
 }) {
-  const format = useFormat();
   const own = words.steel.rows.feet;
   const { moves } = studio.steel.hand;
   const editable = studio.editing.kind === 'editor';
   const kind = STEEL_FEET_CHOICES.find((one) => one === feet.kind) ?? null;
   const said = useCountSaid(feet, kind, own, studio.units);
-  // The card's own line for it: "Cyclones passed near here: feet start tied to the slab".
-  const why = feet.tied;
-  const wind = why?.kind === 'wind' ? speed({ format }, why.kmh) : '';
-  const tied =
-    why === null ? null : words.steel.noteLine({ kind: 'cyclones', why }, { figure: wind });
   const onSlab = feet.choices.length > 0;
   const title = own.title;
   return (
@@ -260,19 +312,7 @@ export function StudioSteelSheetFeet({
       ) : (
         <OwnFoot feet={feet} studio={studio} words={words} />
       )}
-      {tied === null || kind === 'bolt' ? null : <p className="hg-steel-hand-line">{tied}</p>}
-      {/* A plain start for want of a storm fact says which, as the card does: not read, with
-       *Try again*, so the person need not go back to the card to ask again. */}
-      {feet.storm === null || tied !== null || kind === 'bolt' ? null : (
-        <div className="hg-steel-hand-line hg-steel-hand-storm" role="status">
-          <StormSaid storm={feet.storm} words={words.steel} />
-          {feet.storm.kind === 'failed' ? (
-            <Button variant="ghost" size="sm" onClick={studio.steel.moves.weatherAgain}>
-              {words.steel.retry}
-            </Button>
-          ) : null}
-        </div>
-      )}
+      <FeetSaid feet={feet} studio={studio} words={words} />
       {kind === 'block' || kind === 'tied' ? (
         <Blocks feet={feet} kind={kind} title={title} studio={studio} words={own} />
       ) : null}

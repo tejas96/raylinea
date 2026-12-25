@@ -133,6 +133,28 @@ export const walledStretchesOn = (input: EdgesInput, index: number): readonly Ro
     (edge) => edge.state === 'under' || (edge.state !== 'shared' && wallStops(input, edge)),
   );
 
+/**
+ * The stretches of a roof's edge open to the sky, each with the height of the roof's own wall there over
+ * its floor, 0 with none: where a roof as high or higher stands there is no edge to fall from.
+ */
+export function skyEdgesOn(
+  input: Pick<RoomInput, 'document' | 'facts' | 'worked'>,
+  index: number,
+): readonly (Pick<RoofStretch, 'from' | 'to'> & { readonly wallM: number })[] {
+  const { corners } = input.document.roofs[index] as Roof;
+  return sidesMet(input, index).flatMap((side, at) => {
+    const from = corners[at] as GroundPoint;
+    const to = corners[(at + 1) % corners.length] as GroundPoint;
+    return side
+      .filter((edge) => edge.other === null)
+      .map((edge) => ({
+        from: between(from, to, edge.from),
+        to: between(from, to, edge.to),
+        wallM: edge.wall ? edge.metres : 0,
+      }));
+  });
+}
+
 /** Whether an edge of the roof is open to a fall somewhere. */
 export const openEdgeOn = (input: RoomInput, index: number): boolean =>
   openStretchesOn(input, index).length > 0;

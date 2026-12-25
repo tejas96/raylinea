@@ -5,7 +5,6 @@ import {
   type SteelWalk,
   type StudioDocument,
   steelUseSet,
-  type WalkDraft,
   type WalkId,
   walkNearestOn,
   walksAdded,
@@ -22,6 +21,7 @@ import {
   lifelineSet,
   startApplied,
   upChanged,
+  walkUpFactsOf,
   widthChanged,
 } from './steel-walks-changes';
 import {
@@ -65,6 +65,14 @@ export function walksMovesOf(c: WalksMovesContext): WalksMoves {
     if (sheetWalk === null) return;
     c.commit((now) => changedBy(now, sheetWalk, c.page.all, make));
   };
+  const upFacts = (walk: SteelWalk) =>
+    c.site === null
+      ? null
+      : walkUpFactsOf(
+          c.site,
+          c.facts,
+          walks.filter((other) => other.id !== walk.id),
+        );
   const toSheet = (sheet: WalksSheet | null) =>
     c.set((page) => ({
       ...page,
@@ -109,27 +117,9 @@ export function walksMovesOf(c: WalksMovesContext): WalksMoves {
         return { ...page, unticked };
       }),
     addTicked: () => {
-      const { rails, up } = c.page.raised;
       const drafts = c.offered
         .filter((one) => !c.page.unticked.has(one.key))
-        .map(({ draft }): WalkDraft => {
-          if (draft.heightM === undefined) return draft;
-          const edges = rails
-            ? draft.edges
-            : ({
-                ...draft.edges,
-                left: 'none',
-                right: 'none',
-                start: 'none',
-                end: 'none',
-                toe: { left: false, right: false },
-              } as const);
-          return {
-            ...draft,
-            edges,
-            ...(draft.up === undefined || up === null ? {} : { up: { ...draft.up, kind: up } }),
-          };
-        });
+        .map((one) => one.draft);
       if (drafts.length === 0) return;
       if (!c.commit((now) => walksAdded(now, drafts)?.document ?? null)) return;
       // From More the list stays, the walkways just added at its top; the first offer is done.
@@ -143,9 +133,10 @@ export function walksMovesOf(c: WalksMovesContext): WalksMoves {
     setUse: (use: SteelUse) =>
       c.commit((now) => {
         const told = steelUseSet(now, use);
-        return told === null
-          ? null
-          : walksChanged(told, (walk) => startApplied(walk, c.facts, use));
+        return walksChanged(told, (walk) => {
+          const up = upFacts(walk);
+          return up === null ? walk : startApplied(walk, c.facts, use, up);
+        });
       }),
     draw: () => {
       c.set((page) => ({ ...page, sheet: { kind: 'draw' }, draft: null }));
@@ -208,7 +199,7 @@ export function walksMovesOf(c: WalksMovesContext): WalksMoves {
     pick: (walk) => toSheet({ kind: 'one', walk }),
     kind: (kind) => {
       const site = c.site;
-      if (site !== null) change((walk) => kindChanged(walk, kind, site));
+      if (site !== null) change((walk) => kindChanged(walk, kind, site, c.facts));
     },
     made: (made) => change((walk) => ({ ...walk, made })),
     own: ({ name, kgM2, widthM }) =>
@@ -242,11 +233,11 @@ export function walksMovesOf(c: WalksMovesContext): WalksMoves {
           ? endChanged(endChanged(walk, 'start', closed), 'end', closed)
           : endChanged(walk, end, closed),
       ),
-    up: (kind) => {
-      const roofUp = (walk: SteelWalk) =>
-        c.site?.roofs.find((roof) => roof.id === walk.on)?.upM ?? 0;
-      change((walk) => upChanged(walk, kind, c.facts, roofUp(walk)));
-    },
+    up: (kind) =>
+      change((walk) => {
+        const up = upFacts(walk);
+        return up === null ? walk : upChanged(walk, kind, up);
+      }),
     all: (all) => c.set((page) => ({ ...page, all })),
     shape: () => {
       if (sheetWalk !== null) toSheet({ kind: 'shape', walk: sheetWalk });

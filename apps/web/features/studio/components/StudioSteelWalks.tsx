@@ -117,7 +117,7 @@ function OffersSheet({ offers, ...facts }: WalksFacts & { offers: WalksOffersVie
           )}
           <ListedRows walks={offers.walks} facts={facts} />
           <UseAsk offers={offers} facts={facts} />
-          {offers.none ? <p className="hg-panels-line">{own.none}</p> : null}
+          {offers.none ? <p className="hg-panels-line">{own.none(offers.reach)}</p> : null}
           <ul className="hg-walks-offers">
             {offers.lines.map((line) =>
               line.kind === 'one' ? (

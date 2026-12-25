@@ -10,9 +10,9 @@ const STEP_GLYPH: Readonly<Record<ResultNote['step'], ShellGlyphName>> = {
   wiring: 'cable',
 };
 
-/** A step not done, or a part left out, is a fact of the list; anything else is wrong, and is put right. */
-const toneOf = ({ kind }: ResultNote) =>
-  kind === 'not_done' || kind === 'left' ? 'info' : 'warning';
+/** Facts of the design: a step not done, a part left out, no meter. Anything else is wrong, and is put right. */
+const FACTS: ReadonlySet<ResultNote['kind']> = new Set(['not_done', 'left', 'no_meter']);
+const toneOf = ({ kind }: ResultNote) => (FACTS.has(kind) ? 'info' : 'warning');
 
 /** What a note says: its title, and the lines after it. A part left out has its lines alone. */
 function saidOf(note: ResultNote, words: StudioCanvasWords) {
@@ -20,10 +20,16 @@ function saidOf(note: ResultNote, words: StudioCanvasWords) {
   switch (note.kind) {
     case 'unfit':
       return { title: said.unfit(note.count), lines: [said.counted(note.count)] };
+    case 'hold':
+      return { title: said.hold(note.count), lines: [] };
+    case 'to_check':
+      return { title: said.toCheck(note.count, note.step), lines: [] };
     case 'faults':
       return { title: said.faults(note.count, note.step), lines: [] };
     case 'failed':
       return { title: said.failed(note.step), lines: [] };
+    case 'no_meter':
+      return { title: said.noMeter, lines: [] };
     case 'not_done':
       return { title: said.notDone(note.step), lines: [said.missing(note.step)] };
     case 'free':

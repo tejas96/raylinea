@@ -64,7 +64,7 @@ function alongWay(way: readonly [number, number, number], over: readonly [number
 
 /**
  * The drag as far as the finger is: the way chosen once it has gone `chosen` far, inside that way's
- * reach — a rod stops at its roof's edge while the finger goes on.
+ * reach — a rod stops at a wall or its roof's edge while the finger goes on.
  */
 function draggedTo(now: PartPullHeld, from: GroundPoint, at: GroundPoint, chosen: boolean) {
   const { facts } = now;

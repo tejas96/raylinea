@@ -1,4 +1,5 @@
 import {
+  panelsIn,
   rowNumberOf,
   type SetMetres,
   STEEL_ROW_NUMBER_RANGE,
@@ -62,7 +63,7 @@ export function steelNumberOf(
   return {
     table: foot.row,
     number: foot.number,
-    panels: row === undefined ? 0 : row.across * row.up - row.out.length,
+    panels: row === undefined ? 0 : panelsIn(row),
     ...steelLengthOf(foot.number, set, auto),
   };
 }

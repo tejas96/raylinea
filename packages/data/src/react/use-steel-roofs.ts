@@ -150,6 +150,8 @@ export function useSteelRoofs(input: {
   readonly makers: SteelMakers;
   /** The design's own steel as the maker made it; `null` while it is not in or the card stands. */
   readonly own: SteelAnswer | null;
+  /** The same, the card shown over it or not. */
+  readonly standing: SteelAnswer | null;
   /** Nothing stands over the bar: the legs' line may take the foot. */
   readonly atRest: boolean;
   readonly commitSteel: PanelsCommit;
@@ -267,6 +269,7 @@ export function useSteelRoofs(input: {
       floorRoof: floor?.roof ?? null,
       setFloorRoof: setFloorPick,
       own: () => own,
+      standing: () => input.standing,
       raise: () =>
         raiseM === null || raiseM <= 0 || headM === null
           ? null

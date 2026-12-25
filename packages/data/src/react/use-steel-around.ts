@@ -52,15 +52,15 @@ export function useSteelAround(input: {
   const { here, document, foot, own, moves, formats, scene, facts, site } = input;
   const follow = useSteelFollow({ ...input, answer: own.answer });
   const framesOpen = here && foot?.kind === 'frames';
-  const windKmh = site.codeWindKmh;
+  const codeWind = site.codeWind;
   const rule = formats.steel.edgeStrip;
   // This roof's facts are worked out while the frames' sheet is open: the edge strip reads the roofs.
   const roofHere = useMemo(
     () =>
       framesOpen && document !== null
-        ? roofHereOf({ document, scene, facts, rule, windKmh })
+        ? roofHereOf({ document, scene, facts, rule, codeWind })
         : NO_HERE,
-    [framesOpen, document, scene, facts, rule, windKmh],
+    [framesOpen, document, scene, facts, rule, codeWind],
   );
   const frames = useSteelFrames({
     open: framesOpen,

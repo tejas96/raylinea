@@ -2,6 +2,7 @@ import type { PanelMarketFacts } from '../format/panel-facts';
 import type { Roof, StudioDocument } from './document';
 import type { GroundPoint } from './ground';
 import { objectsOf } from './objects-edit';
+import { roofTakesPanels } from './panel-held';
 import {
   liesIn,
   meetsShape,
@@ -26,8 +27,7 @@ import { thingBox } from './panel-thing-box';
 import type { PanelRow } from './panels';
 import { keepsItsSky, type PanelFault, type PanelFaultWhy } from './panels-cut';
 import { planeOf } from './roof-cuts';
-import { type RoofFacts, roofMaterialNow, roofShapeNow } from './roof-levels';
-import { materialTakesPanels } from './roof-material';
+import type { RoofFacts } from './roof-levels';
 import type { RoofScene } from './roof-scene';
 import { setbackLines } from './roof-setback';
 import { objectKeepClearOf, objectShapeOf, objectSwitchOf, type SiteObject } from './site-objects';
@@ -99,9 +99,8 @@ export const gapBox = (object: SiteObject): Quad => thingBox(object, objectKeepC
 
 function roofRead(input: FaultInput, index: number, roof: Roof): RoofRead {
   const { document, facts, scene } = input;
-  const shape = roofShapeNow(roof, facts);
   return {
-    holds: materialTakesPanels(roofMaterialNow(roof)) && shape !== 'dome',
+    holds: roofTakesPanels(roof, facts),
     outline: roof.corners,
     inside: setbackLines(document, index, facts),
     sides: scene.faces

@@ -12,14 +12,8 @@ import {
   walkStartOf,
 } from './steel-walks-kinds';
 import type { WalkLane } from './steel-walks-lanes';
-import { walkGuardOf } from './steel-walks-rules';
-import {
-  apart,
-  type WalkRoof,
-  type WalkSite,
-  type WalkStand,
-  type WalkUp,
-} from './steel-walks-site';
+import type { WalkRoof, WalkStand, WalkUp } from './steel-walks-site';
+import { type WalkUpFacts, walkUpFor, walkUpMade } from './steel-walks-up';
 
 /**
  * A walkway as the studio first lays it: its kind's own fixing and material, the width
@@ -31,8 +25,7 @@ import {
 export type WalkDraft = Omit<SteelWalk, 'id'>;
 
 /** What a walkway's draft reads of the design and the market. */
-export interface WalkDraftFacts {
-  readonly site: WalkSite;
+export interface WalkDraftFacts extends WalkUpFacts {
   readonly walkway: SteelMarketFacts['walkway'];
   readonly use: SteelUse | undefined;
 }
@@ -59,7 +52,10 @@ const floorDown = (metres: number) => Math.max(0, Math.floor(metres / STEP_M) * 
 export const walkHeightUnder = (lowM: number | null): number =>
   floorDown((lowM ?? UNDER_LOW_M) - UNDER_LOW_M);
 
-export function walkLookOf(roof: WalkRoof, tall: boolean): WalkOffersLook {
+export function walkLookOf(
+  roof: Pick<WalkRoof, 'material' | 'slopeDeg'>,
+  tall: boolean,
+): WalkOffersLook {
   if (tall) return 'tall';
   if (walkRoofFragile(roof)) return 'fragile';
   if (walkFloorStands(roof)) return 'floor';
@@ -71,9 +67,12 @@ export function walkLookOf(roof: WalkRoof, tall: boolean): WalkOffersLook {
 const OPEN = { left: 'none', right: 'none', start: 'none', end: 'none' } as const;
 const NO_TOE = { left: false, right: false } as const;
 
-/** A raised walkway's rails on both sides and closed ends, toe boards; the way in's hand rails; else none. */
-function edgesOf(raised: boolean, handRails: boolean): WalkDraft['edges'] {
-  if (raised)
+/**
+ * The edges a kind starts with: a raised walkway's rails on both sides and closed ends, toe boards; a
+ * staging's rails on both sides; the way in's hand rails; else none.
+ */
+export function walkEdgesFirst(kind: string, handRails: boolean): WalkDraft['edges'] {
+  if (walkRaised(kind))
     return {
       left: 'rail',
       right: 'rail',
@@ -81,42 +80,47 @@ function edgesOf(raised: boolean, handRails: boolean): WalkDraft['edges'] {
       end: 'rail',
       toe: { left: true, right: true },
     };
-  return handRails
+  return handRails || kind === 'staging'
     ? { ...OPEN, left: 'rail', right: 'rail', toe: NO_TOE }
     : { ...OPEN, toe: NO_TOE };
 }
 
-/** The end of a line nearer the roof's door, else its first. */
-function endNear(line: readonly GroundPoint[], door: GroundPoint | undefined): GroundPoint {
-  const first = line[0] as GroundPoint;
-  const last = line[line.length - 1] as GroundPoint;
-  return door === undefined || apart(first, door) <= apart(last, door) ? first : last;
-}
-
 /**
- * A walkway's way up: a raised one's stairs or ladder at the end nearer the door, with its gate; the way
- * in's own start — its door, or the ladder at a way up a person marked; none for the others.
+ * A walkway's way up: a raised one's stairs, where they have room, or ladder at the end nearer the door,
+ * with its gate; the way in's own start — its door, or the ladder at a way up a person marked; none for
+ * the others.
  */
 function upOf(
   facts: WalkDraftFacts,
   roof: WalkRoof,
-  line: readonly GroundPoint[],
-  heightM: number | null,
+  walk: Pick<WalkDraft, 'on' | 'line' | 'widthM' | 'heightM'>,
   wayIn: WalkUp | null,
 ): WalkDraft['up'] {
-  const { walkway } = facts;
-  if (heightM !== null) {
+  if (walk.heightM !== undefined) {
     const ups = facts.site.ups.filter((up) => up.on === roof.id);
     const door = ups.find((up) => up.door) ?? ups[0];
-    const kind = walkStartOf(facts.use, walkway).up;
-    const guard = walkGuardOf(heightM, walkway.rule, walkway.build);
-    return { kind, at: endNear(line, door?.at), guard, gate: true };
+    const near = door?.at ?? (walk.line[0] as GroundPoint);
+    return walkUpFor(walk, walkStartOf(facts.use, facts.walkway).up, near, facts);
   }
   if (wayIn === null) return undefined;
-  if (wayIn.door) return { kind: 'door', at: wayIn.at, guard: 'none', gate: false };
-  const guard = walkGuardOf(roof.upM, walkway.rule, walkway.build);
-  return { kind: 'ladder', at: wayIn.at, guard, gate: false };
+  const climb = { climbM: roof.upM, raised: false };
+  return walkUpMade(wayIn.door ? 'door' : 'ladder', wayIn.at, climb, facts.walkway);
 }
+
+/**
+ * Walkways offered together with the way up asked for: each raised one's stairs or ladder keeps off the
+ * others too.
+ */
+export const walkUpsAsked = (
+  drafts: readonly WalkDraft[],
+  kind: 'stairs' | 'ladder',
+  facts: WalkUpFacts,
+): readonly WalkDraft[] =>
+  drafts.map((draft) => {
+    if (draft.heightM === undefined || draft.up === undefined) return draft;
+    const walks = [...facts.walks, ...drafts.filter((other) => other !== draft)];
+    return { ...draft, up: walkUpFor(draft, kind, draft.up.at, { ...facts, walks }) };
+  });
 
 /** A walkway's draft along a line, each part as its kind starts. */
 export function walkDraftOf(
@@ -131,21 +135,21 @@ export function walkDraftOf(
     readonly wayIn: WalkUp | null;
   },
 ): WalkDraft {
-  const raised = walkRaised(kind);
-  const heightM = raised ? walkHeightUnder(extra.lowM) : null;
-  const widthM = systemMetres(extra.widthM);
-  const legsNear = walkCarriersOf({ on: roof.id, line, widthM }, facts.site.legs).length > 0;
-  const handRails = extra.wayIn !== null && facts.walkway.rule?.wayIn?.rails === true;
-  const up = upOf(facts, roof, line, heightM, extra.wayIn);
-  return {
+  const place = {
     on: roof.id,
     line,
+    widthM: systemMetres(extra.widthM),
+    ...(walkRaised(kind) ? { heightM: systemMetres(walkHeightUnder(extra.lowM)) } : {}),
+  };
+  const legsNear = walkCarriersOf(place, facts.site.legs).length > 0;
+  const handRails = extra.wayIn !== null && facts.walkway.rule?.wayIn?.rails === true;
+  const up = upOf(facts, roof, place, extra.wayIn);
+  return {
+    ...place,
     kind,
     made: walkMadeFirst(kind),
-    widthM,
-    ...(heightM === null ? {} : { heightM: systemMetres(heightM) }),
     fix: walkFixFirst(kind, legsNear),
-    edges: edgesOf(raised, handRails),
+    edges: walkEdgesFirst(kind, handRails),
     ...(up === undefined ? {} : { up }),
   };
 }

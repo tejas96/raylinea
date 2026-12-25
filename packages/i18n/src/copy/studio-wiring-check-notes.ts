@@ -67,7 +67,11 @@ const NOTE = {
     id: '{count, plural, other {# batteries, each for its own part of the house}}',
   },
   apartWhy: /*i18n*/ { id: 'In a power cut two inverters never feed one part together' },
-  cloudy: /*i18n*/ { id: 'Two cloudy days empty the battery' },
+  cloudy: /*i18n*/ {
+    id: '{hours, plural, one {With no sun the battery runs the house about # hour} other {With no sun the battery runs the house about # hours}}',
+  },
+  cloudyLoad: /*i18n*/ { id: 'With lights, fans and a fridge (1 kW)' },
+  cloudyBare: /*i18n*/ { id: 'On cloudy days the battery can run empty' },
   cloudyWhy: /*i18n*/ { id: 'A generator helps' },
   bridge: /*i18n*/ {
     id: '{count, plural, one {# cable goes over a walkway} other {# cables go over a walkway}}',
@@ -167,7 +171,13 @@ export const CHECK_NOTES = {
     title: t(NOTE.apart, { count }),
     line: t(NOTE.apartWhy),
   }),
-  cloudy: (t: T): Note => ({ title: t(NOTE.cloudy), line: t(NOTE.cloudyWhy) }),
+  cloudy: (t: T, { hours }: NoteOf<'cloudy'>): Note =>
+    hours === null
+      ? { title: t(NOTE.cloudyBare), line: t(NOTE.cloudyWhy) }
+      : {
+          title: t(NOTE.cloudy, { hours }),
+          line: sentencesOf(t, t(NOTE.cloudyLoad), t(NOTE.cloudyWhy)),
+        },
   bridge: (t: T, { count }: NoteOf<'bridge'>): Note => ({
     title: t(NOTE.bridge, { count }),
     line: t(NOTE.bridgeWhy),

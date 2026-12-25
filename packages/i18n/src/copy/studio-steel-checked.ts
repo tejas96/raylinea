@@ -2,7 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import {
   STEEL_CLASH_SAID,
   type SteelListedFault,
-  type SteelRowFault,
+  type SteelMarkedFault,
   steelFaultLegOf,
 } from '@raylinea/domain';
 import type { Translator } from '../runtime';
@@ -35,7 +35,6 @@ const FACT = {
   lowEdge: /*i18n*/ { id: 'low edge {m}' },
   legShort: /*i18n*/ { id: 'a leg {m} long' },
   pieceLong: /*i18n*/ { id: 'a piece {m} long' },
-  hold: /*i18n*/ { id: 'held in a way this roof does not allow' },
   anchorDeep: /*i18n*/ { id: 'its feet’s anchors reach {m} into the slab' },
   anchorEdge: /*i18n*/ { id: 'an anchor stands {m} from the slab’s edge' },
 } as const;
@@ -54,7 +53,6 @@ const RULE = {
     id: 'Longer than a {most} bar: bought at its own length, or an engineer joins it',
   },
   pieceCarry: /*i18n*/ { id: 'Longer than people carry up, {most}' },
-  hold: /*i18n*/ { id: 'The roof’s table does not take this hold' },
   anchorDeep: /*i18n*/ { id: 'An anchor reaches at most {most} into this slab' },
   anchorEdge: /*i18n*/ { id: 'An anchor keeps at least {most} from the slab’s edge' },
 } as const;
@@ -63,7 +61,7 @@ const RULE = {
 export type CheckedFigures = Readonly<Record<'m' | 'most' | 'sag', string>>;
 
 /** What is at the place. */
-function factOf(t: T, fault: SteelRowFault, f: Pick<CheckedFigures, 'm'>): TranslatedText {
+function factOf(t: T, fault: SteelMarkedFault, f: Pick<CheckedFigures, 'm'>): TranslatedText {
   switch (fault.kind) {
     case 'foot':
       return t(FACT.foot, { thing: t(FEET_THING[STEEL_CLASH_SAID[fault.why]]) });
@@ -93,8 +91,6 @@ function factOf(t: T, fault: SteelRowFault, f: Pick<CheckedFigures, 'm'>): Trans
       return t(FACT.anchorEdge, { m: f.m });
     case 'low_edge':
       return t(FACT.lowEdge, { m: f.m });
-    case 'hold':
-      return t(FACT.hold);
   }
 }
 
@@ -126,15 +122,13 @@ function ruleOf(t: T, fault: SteelListedFault, f: CheckedFigures, past: boolean)
       return t(RULE.anchorDeep, { most: f.most });
     case 'anchor_edge':
       return t(RULE.anchorEdge, { most: f.most });
-    case 'hold':
-      return t(RULE.hold);
   }
 }
 
 /** A mark's line: "Row 6: 4.10 m between two legs", "Row 3, leg 2: its foot stands on a pipe". */
 export function markedLine(
   t: T,
-  fault: SteelRowFault,
+  fault: SteelMarkedFault,
   figures: Pick<CheckedFigures, 'm'>,
 ): TranslatedText {
   const row = fault.row + 1;

@@ -15,7 +15,7 @@ export function steelPartsOf(
   answer: SteelAnswered,
   said: PartsSaid,
   marked: ReadonlySet<string>,
-): Omit<SteelPartsView, 'price' | 'walks'> {
+): Omit<SteelPartsView, 'price' | 'walks' | 'unweighed'> {
   const { list, cuts } = answer;
   const lines = steelPartLinesOf(answer, said);
   const groups: SteelPartsGroup[] = STEEL_PART_GROUPS.flatMap((group) => {

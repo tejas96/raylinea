@@ -6,6 +6,7 @@ import { panelSizeOf, panelsInRows, panelsLongOf } from './panel-rows';
 import type { PanelHold, PanelKind } from './panels';
 import { roofMaterialNow } from './roof-levels';
 import { isRoofMaterial, type RoofMaterial, type RoofMounting } from './roof-material';
+import { floorIsSlab } from './steel-floor-asks';
 import type { SteelFloor } from './steel-ground';
 
 /**
@@ -42,6 +43,16 @@ export function roofMaterialLike(
   const like = (mine.find((floor) => floor.side === undefined) ?? mine[0])?.like;
   return like !== undefined && isRoofMaterial(like) ? like : own;
 }
+
+/**
+ * Whether a roof's floor is a slab, as `roofMaterialLike` reads it. What a person said of a slab — its
+ * fall, drains, joints and where the house below ends — stays kept when the roof becomes one of sheets
+ * or tiles, and counts there for nothing.
+ */
+export const roofOnSlab = (
+  roof: Roof,
+  floors: readonly Pick<SteelFloor, 'on' | 'side' | 'like'>[] | undefined,
+): boolean => floorIsSlab(roofMaterialLike(roof, floors));
 
 /**
  * The ways a roof may hold its panels, the first one its start, by its mounting family and its

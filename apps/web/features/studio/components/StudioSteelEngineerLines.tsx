@@ -114,6 +114,20 @@ function noteFigures(
           .join(', '),
         bolt: `M${note.d}`,
       };
+    case 'rods':
+      return {
+        rods: note.rods
+          .map(({ heightM, overM }, i) =>
+            words.steel.follow.engineer.rod(
+              i + 1,
+              format.steelLength(heightM, units),
+              overM === null
+                ? null
+                : { length: format.steelLength(Math.abs(overM), units), lower: overM < 0 },
+            ),
+          )
+          .join('. '),
+      };
     case 'soil':
       return {
         depth: format.withUnit(note.mm, 'mm'),
@@ -145,17 +159,19 @@ export function EngineerNotes({
   return (
     <EngineerGroup head={said.group.notes}>
       {notes.map(({ note, key }) => {
-        if (isCardNote(note))
+        if (isCardNote(note)) {
+          const figures = noteFiguresOf(note, format, units);
           return (
             <EngineerLine
               key={key}
               glyph="note"
-              fact={words.steel.noteLine(note, noteFiguresOf(note, format, units))}
-              more={words.steel.noteWhy(note)}
+              fact={words.steel.noteLine(note, figures)}
+              more={words.steel.noteWhy(note, figures)}
               from={said.noteFrom(note.kind)}
               onLook={lookOf(engineer)}
             />
           );
+        }
         const [fact = '', from = ''] = said.note(note, noteFigures(note, words, format, units));
         return (
           <EngineerLine key={key} glyph="note" fact={fact} from={from} onLook={lookOf(engineer)} />

@@ -1,5 +1,6 @@
 'use client';
 import {
+  type CodeWindRange,
   type Coordinate,
   type FormatPack,
   type History,
@@ -12,7 +13,6 @@ import {
   type SteelTiedWhy,
   type StepInHand,
   type StudioDocument,
-  type StudioSteel,
   type StudioView,
   steelAskStartsOf,
   steelStepAfter,
@@ -33,8 +33,8 @@ import type { SteelCardView, SteelPlace, SteelScreen, SteelStorm } from './steel
 import { STEEL_PLACES } from './steel-screen-view';
 import {
   barOf,
-  cardFrameOf,
   cardOf,
+  chosenOf,
   notesShownOf,
   steelCardShown,
   steelNowOf,
@@ -56,6 +56,7 @@ import { useSteelRoofs } from './use-steel-roofs';
 import { useSteelRows } from './use-steel-rows';
 import { useStepSizes } from './use-steel-sizes';
 import { useSteelStepDrawn } from './use-steel-step-drawn';
+import { useSteelToCheck } from './use-steel-to-check';
 import { useSteelTurn } from './use-steel-turn';
 import { useSteelViews } from './use-steel-views';
 import { useSteelWalks } from './use-steel-walks';
@@ -86,8 +87,8 @@ export interface SteelInput {
   readonly view: StudioView;
   readonly see: (view: StudioView) => void;
   readonly toStep: (step: StepInHand) => boolean;
-  /** The code's wind of the place, each band in km/h; `null` where the site's weather does not say it. */
-  readonly windKmh: readonly number[] | null;
+  /** The code's wind of the place; `null` where the site's weather does not say it. */
+  readonly codeWind: CodeWindRange | null;
   /** Block feet start tied into the slab, and why; `null`: they start plain. */
   readonly tied: SteelTiedWhy | null;
   /**
@@ -126,10 +127,6 @@ function placeOpened(dispatch: (event: SteelStepEvent) => void, place: SteelPlac
 const lookedOf = (card: SteelCardView | null) =>
   card?.open?.picked ?? card?.lines[0]?.picked ?? null;
 
-/** The frame a design's steel was chosen as; `null` with none chosen. */
-const chosenOf = (document: StudioDocument | null, steel: StudioSteel | null) =>
-  steel === null || !steelChosen(document) ? null : cardFrameOf(steel);
-
 /** The Structure step: its view, what the 3D draws, and its acts. The yes is one Undo step. */
 export function useSteelStep(input: SteelInput): {
   readonly screen: Omit<SteelScreen, SteelAround>;
@@ -153,7 +150,7 @@ export function useSteelStep(input: SteelInput): {
   const offers = useAheadOffers(ahead, offered.offers);
   const owns = useCardOwns({
     ...{ document, offered, picks: offered.picks, scene: input.scene, facts: input.facts },
-    ...{ rule: formats.steel.edgeStrip, windKmh: input.windKmh },
+    ...{ rule: formats.steel.edgeStrip, codeWind: input.codeWind },
   });
   const { lines } = offered;
   const steels = useSteelMade({ ...input, here: wants.made, offers, lines, tries: state.tries });
@@ -188,7 +185,7 @@ export function useSteelStep(input: SteelInput): {
       lines: offered.lines,
       ...owns,
       open: state.line,
-      windKmh: input.windKmh,
+      codeWind: input.codeWind,
       tied,
       storm: stormSaid,
       starts,
@@ -209,14 +206,17 @@ export function useSteelStep(input: SteelInput): {
   const { card } = turned;
   const bar = useSameData(here ? barOf(shown) : null);
   const foot = here ? state.foot : null;
-  const notes = useSameData(notesShownOf(foot, steels));
+  const notes = useSameData(notesShownOf(foot, steels, tied === null ? stormSaid : null));
   const coming = steels.coming.has(STANDING);
   const noted = { notes: own?.notes.length ?? 0, coming };
   const more = useSameData(foot?.kind === 'more' ? noted : null);
-  const hasPanels = (document?.panels?.rows.length ?? 0) > 0;
   const commit = panelsCommitOf(input, 'steel');
   const latest = () => input.latest.current?.present ?? null;
   const { ownGot, failed } = ownAnswerOf(steels, cardShown);
+  const toCheck = useSteelToCheck({
+    ...{ document, facts: input.facts, own, declined },
+    failed: failed || said?.kind === 'failed',
+  });
   const flash = useSteelFlash(here, ownGot, steels.fresh, document);
   const walks = useSteelWalks({
     ...{ here, shown: input.shown, editable, foot, dispatch, document, commit, cardShown },
@@ -239,7 +239,7 @@ export function useSteelStep(input: SteelInput): {
     ...{ here, state, dispatch, document, latest, editable, source, makers },
     history: input.latest,
     scene: input.scene,
-    own: ownGot,
+    ...{ own: ownGot, standing: ownAnswerOf(steels, false).ownGot },
     atRest: here && foot === null && !cardShown && steelChosen(document),
     commitSteel: commit,
     commitPanels: panelsCommitOf(input, 'panels'),
@@ -247,12 +247,14 @@ export function useSteelStep(input: SteelInput): {
   });
   const legs = useSteelLegs({
     ...{ here, state, dispatch, editable, commit, document, latest: input.latest, formats },
-    ...{ facts: input.facts, pin: input.pin, figures: own, answer: ownGot },
+    ...{ facts: input.facts, scene: input.scene, pin: input.pin, figures: own, answer: ownGot },
   });
   const floorDrawn = useSteelFloorDrawn(here, document, input.scene, foot);
   const hand = useSteelRows({
     ...{ here, state, dispatch, cardShown, answers: steels.answers, document, editable, commit },
-    ...{ latest: input.latest, facts: formats.steel, tied, storm: stormSaid, heat: input.heat },
+    ...{ latest: input.latest, facts: formats.steel, scene: input.scene, heat: input.heat },
+    roofFacts: input.facts,
+    ...{ tied, storm: stormSaid },
     ...{ walksLater: walks.screen.later, rods: floorDrawn.rods, acted },
   });
   const moves = useStableMoves({
@@ -283,12 +285,10 @@ export function useSteelStep(input: SteelInput): {
   const screen = useSameFields<Omit<SteelScreen, SteelAround>>({
     here,
     ...{ foot, card, bar, more, notes, said, editable, moves },
-    // No steel chosen after ×, or steel that could not be made: either waits for a look.
-    toCheck: (hasPanels && !steelChosen(document) && declined) || said?.kind === 'failed' ? 1 : 0,
+    toCheck: toCheck + walks.screen.toLook,
     places: STEEL_PLACES,
     ...{ sizesOn: sized.on, sizes: sized.sizes, number: sized.number, views },
-    roofs: roofs.roofs,
-    walks: walks.screen,
+    ...{ roofs: roofs.roofs, walks: walks.screen },
     legs,
     hand,
     flash,

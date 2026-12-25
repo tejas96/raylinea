@@ -1,6 +1,8 @@
 import {
+  type RoofFacts,
   type StructureFoot,
   type StudioDocument,
+  steelLooksOf,
   type WalkLookSite,
   type WalkOffers,
   walkLookAsks,
@@ -23,6 +25,7 @@ export interface WalksAt {
   readonly editable: boolean;
   readonly foot: StructureFoot | null;
   readonly document: StudioDocument | null;
+  readonly facts: RoofFacts;
   /** The card stands: nothing else is offered over it. */
   readonly cardShown: boolean;
 }
@@ -61,15 +64,20 @@ export function walksWaitOn(site: WalkLookSite | null): boolean {
   });
 }
 
-/** The gates: the first offer is asked at rest, to a person who may change it, over steel with no walkway. */
+/** The gates: the first offer is asked at rest, to a person who may change it, over steel its roofs hold, with no walkway. */
 export function walksGatesOf(at: WalksAt, page: WalksPage) {
-  const { here, shown, editable, document } = at;
+  const { here, editable, document, facts } = at;
   const steel = document?.steel;
   const footOpen = here && at.foot?.kind === 'walks';
   const atRest = here && at.foot === null && !at.cardShown;
   const putOff = page.declined || steel?.walkLater === true;
   const anyWalk = (steel?.walks.length ?? 0) > 0;
-  const firstAsked = atRest && editable && steel !== undefined && !anyWalk && !putOff;
+  // Rows their roof does not hold get another frame first, where it takes one: the offer would lay paths by
+  // legs that go, and a walkway's own line would stand over the frames. Its fault still counts in More.
+  const held =
+    document === null ||
+    !steelLooksOf(document, facts).some((note) => note.kind === 'hold' && note.fits);
+  const firstAsked = atRest && editable && steel !== undefined && !anyWalk && !putOff && held;
   const later = putOff && !anyWalk;
   // The roofs are read for the rows a put-off offer waits at only while All steel stands open.
   const rowsOpen = here && at.foot?.kind === 'rows';
@@ -77,9 +85,11 @@ export function walksGatesOf(at: WalksAt, page: WalksPage) {
     footOpen,
     atRest,
     firstAsked,
-    // The whole site, panels and legs with it, while the walkways' foot is open or a walkway stands;
-    // to ask the first offer or keep a put-off one, only how the roofs ask for walkways.
-    needed: footOpen ? steel !== undefined : (here || shown) && anyWalk,
+    held,
+    // The whole site, panels and legs with it, while the walkways' foot is open, and in every step while
+    // a walkway stands, so a rod or a row moved into it there counts at once; to ask the first offer or
+    // keep a put-off one, only how the roofs ask for walkways.
+    needed: footOpen ? steel !== undefined : anyWalk,
     looked: here && steel !== undefined && (firstAsked || (later && rowsOpen)),
     sheetOffers: footOpen && page.sheet?.kind === 'offers',
     later,

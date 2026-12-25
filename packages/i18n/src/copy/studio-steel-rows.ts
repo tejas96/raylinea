@@ -85,6 +85,7 @@ const FEET = {
   tiedSay: /*i18n*/ {
     id: '{count, plural, one {Tied blocks also take # bar glued into the slab; the engineer sets it.} other {Tied blocks also take # bars glued into the slab; the engineer sets them.}}',
   },
+  shared: /*i18n*/ { id: 'This leg shares one block with the leg beside it.' },
   depth: /*i18n*/ {
     id: 'The bolt goes {depth} deep here, {share} of the slab. Your engineer decides.',
   },
@@ -94,6 +95,8 @@ const FEET = {
   cables: /*i18n*/ { id: 'Cables or hollows in it?' },
   cablesWhy: /*i18n*/ { id: 'then blocks, never bolts' },
   useBlocks: /*i18n*/ { id: 'Use blocks' },
+  cabled: /*i18n*/ { id: 'This slab has cables or hollows. Do not drill it. Use blocks.' },
+  stone: /*i18n*/ { id: 'This slab is of stone. Do not drill it. Use blocks.' },
   blocksCount: /*i18n*/ {
     id: '{count, plural, one {# block, {kg} on the roof} other {# blocks, {kg} on the roof}}',
   },
@@ -209,6 +212,7 @@ export function studioSteelRowsWords(t: T) {
       kind: { block: t(FEET.block), tied: t(FEET.tied), bolt: t(FEET.bolt) },
       blocksSay: t(FEET.blocksSay),
       tiedSay: (count: number) => t(FEET.tiedSay, { count }),
+      shared: t(FEET.shared),
       depth: (depth: string, share: string) => t(FEET.depth, { depth, share }),
       slab: t(FEET.slab),
       thickness: t(FEET.thickness),
@@ -216,6 +220,7 @@ export function studioSteelRowsWords(t: T) {
       cables: t(FEET.cables),
       cablesWhy: t(FEET.cablesWhy),
       useBlocks: t(FEET.useBlocks),
+      undrilled: { cabled: t(FEET.cabled), stone: t(FEET.stone) },
       blocksCount: (count: number, kg: string) => t(FEET.blocksCount, { count, kg }),
       boltsCount: (count: number, longer: string) => t(FEET.boltsCount, { count, longer }),
       slabPicture: (slab: string, depth: string) => t(FEET.slabPicture, { slab, depth }),

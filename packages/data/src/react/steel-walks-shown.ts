@@ -17,6 +17,7 @@ import {
   type WalkOffer,
   type WalkOffers,
   type WalkSite,
+  type WalkStart,
   type WalksReach,
   type WalkWhere,
   walkAlongRidge,
@@ -27,6 +28,8 @@ import {
   walkSplitAt,
   walkStartOf,
   walksRoomOf,
+  walkToRight,
+  walkUpOf,
 } from '@raylinea/domain';
 import { steelLengthIn } from './steel-length-typing';
 import { offerLinesOf } from './steel-walks-offer-lines';
@@ -54,6 +57,7 @@ function offerViewOf(
   site: WalkSite,
   walkway: Walkway,
   unticked: ReadonlySet<string>,
+  up: WalkStart['up'],
 ): WalkOfferView {
   const { draft } = offer;
   const roof = site.roofs.find((one) => one.id === draft.on);
@@ -75,6 +79,7 @@ function offerViewOf(
     heightM: draft.heightM?.metres ?? null,
     fix: draft.fix as WalkOfferView['fix'],
     ridge: walkAlongRidge(offer.why, roof),
+    noStairs: up === 'stairs' && draft.heightM !== undefined && draft.up?.kind === 'ladder',
   };
 }
 
@@ -115,6 +120,8 @@ export function offersViewOf(input: {
   readonly walks: readonly SteelWalk[];
   /** Where each of `walks` runs (`walkWheresOf`). */
   readonly where: (walk: SteelWalk) => WalkWhere;
+  /** The faults of `walks` (`walkFaultsOf`). */
+  readonly faults: readonly WalkFault[];
   /** What the walkways laid and ticked bring in reach (`useWalksReach`). */
   readonly reach: WalksReach | null;
   /** The list is of a moment before: it stands, but nothing is added from it. */
@@ -125,7 +132,8 @@ export function offersViewOf(input: {
   const { offers, site, facts, unticked, use } = input;
   const start = walkStartOf(use, facts.walkway);
   const anyRaised = offers.offers.some((offer) => offer.draft.heightM !== undefined);
-  const views = offers.offers.map((offer) => offerViewOf(offer, site, facts.walkway, unticked));
+  const up = input.raised.up ?? start.up;
+  const views = offers.offers.map((offer) => offerViewOf(offer, site, facts.walkway, unticked, up));
   const lines = offerLinesOf(offers, views);
   const ticked = offers.offers.filter((offer) => !unticked.has(offer.key));
   const out = Object.values(offers.out).reduce((sum, n) => sum + (n ?? 0), 0);
@@ -141,7 +149,7 @@ export function offersViewOf(input: {
     reachM: facts.cleaningReachM,
     use: use ?? null,
     start,
-    raised: anyRaised ? { rails: input.raised.rails, up: input.raised.up ?? start.up } : null,
+    raised: anyRaised ? { rails: input.raised.rails, up } : null,
     noRule: facts.walkway.rule === null,
     none: lines.length === 0,
     full: walksRoomOf(input.walks) === 0,
@@ -155,6 +163,7 @@ export function offersViewOf(input: {
           number: walkNumberOf(walk.id),
           said: walkSaidOf(walk),
           where: input.where(walk),
+          faults: input.faults.filter(walkToRight).filter((fault) => fault.walk === walk.id),
         })),
   };
 }
@@ -182,6 +191,7 @@ export function oneViewOf(input: {
   const parts = WALK_KIND_PARTS[kind] ?? WALK_KIND_PARTS.path;
   const slopeDeg = roof?.slopeDeg ?? 0;
   const rule = facts.walkway.rule;
+  const up = walkUpOf(walk);
   return {
     id: walk.id,
     number: walkNumberOf(walk.id),
@@ -211,10 +221,7 @@ export function oneViewOf(input: {
       left: sideGuarded(walk, -1, site.guards),
       right: sideGuarded(walk, 1, site.guards),
     },
-    up:
-      walk.up === undefined
-        ? null
-        : { kind: walk.up.kind, guard: walk.up.guard, gate: walk.up.gate },
+    up: up === null ? null : { kind: up.kind, guard: up.guard, gate: up.gate },
     guardFrom: rule === null ? null : ladderGuardOf(rule),
     where: input.where,
     count: input.count,

@@ -7,7 +7,6 @@ import { walkFloorStands, walkRoofFragile } from './steel-walks-kinds';
 import { walkFallAt, walkRailAsked } from './steel-walks-rules';
 import {
   alongOf,
-  apart,
   lengthOf,
   moved,
   nearestOn,
@@ -18,12 +17,15 @@ import {
   WALK_MEETS_M,
   type WalkRoof,
   type WalkSite,
+  walkRunsInto,
 } from './steel-walks-site';
+import { walkEndOf, walkStairsEndOf, walkStairsOff, walkUpComes } from './steel-walks-up';
 
 /**
  * The checker's walkway faults: a raised walkway under the glass or with less head room
- * than the market's, a stringer past its span, an edge with no rail where the rule asks one, a walkway over
- * a fragile sheet that is not a staging, one with no way up, loose pads in the windy strip. Each stands
+ * than the market's, one that runs into a lightning rod, a stringer past its span, an edge with no rail where the rule asks one, a walkway over
+ * a fragile sheet that is not a staging, one with no way up, stairs that end off the roof or run into
+ * something, an inspection walkway with no frame over it, loose pads in the windy strip. Each stands
  * beside the walkway; none stops a person. It never judges strength.
  */
 
@@ -31,6 +33,8 @@ export type WalkSide = 'left' | 'right' | 'start' | 'end';
 
 export type WalkFault =
   | { readonly kind: 'under_glass'; readonly walk: WalkId; readonly row: number }
+  /** It runs into a lightning rod, by its number; `null`: the design's only one. */
+  | { readonly kind: 'rod_in'; readonly walk: WalkId; readonly rod: number | null }
   | {
       readonly kind: 'head_room';
       readonly walk: WalkId;
@@ -52,13 +56,28 @@ export type WalkFault =
   | { readonly kind: 'no_rule'; readonly walk: WalkId; readonly fallM: number }
   | { readonly kind: 'fragile'; readonly walk: WalkId }
   | { readonly kind: 'no_way_up'; readonly walk: WalkId }
+  /** Its stairs end past the roof or in its wall, or run into something; and whether its other end has room. */
+  | {
+      readonly kind: 'stairs_off';
+      readonly walk: WalkId;
+      readonly outside: boolean;
+      readonly otherEnd: boolean;
+    }
+  /** An inspection walkway with no row over it to hang from. */
+  | { readonly kind: 'nothing_over'; readonly walk: WalkId }
   | { readonly kind: 'loose_in_strip'; readonly walk: WalkId };
+
+/** A fault a person puts right; a market with no rule leaves nothing to. */
+export type WalkToRight = Exclude<WalkFault, { readonly kind: 'no_rule' }>;
+export const walkToRight = (fault: WalkFault): fault is WalkToRight => fault.kind !== 'no_rule';
 
 export interface WalkFaultFacts {
   readonly site: WalkSite;
   readonly rule: WalkwayRule | null;
   readonly build: WalkwayBuild;
   readonly headRoomM: number;
+  /** A person's room round a tank or a hatch. */
+  readonly clearM: number;
 }
 
 /** A fall under this asks nothing of any rule. */
@@ -104,7 +123,7 @@ function reachingUp(walks: readonly SteelWalk[], site: WalkSite): ReadonlySet<Wa
     walks
       .filter(
         (walk) =>
-          walk.up !== undefined ||
+          walkUpComes(walk, site) ||
           (standing.has(walk.on) && walk.heightM === undefined) ||
           site.ups.some(
             (up) => up.on === walk.on && nearestOn(walk.line, up.at).off <= WALK_MEETS_M,
@@ -171,9 +190,10 @@ function edgeFaults(
   if (walk.heightM !== undefined && walk.heightM.metres > 0) {
     const first = walk.line[0] as GroundPoint;
     const last = walk.line[walk.line.length - 1] as GroundPoint;
+    const up = walk.up === undefined ? null : walkEndOf(walk.line, walk.up.at).at;
     // An end that meets its way up or another walkway is open to it, not a fall.
     const met = (at: GroundPoint) =>
-      (walk.up !== undefined && apart(walk.up.at, at) <= WALK_MEETS_M) ||
+      at === up ||
       walks.some(
         (other) =>
           other.id !== walk.id &&
@@ -200,11 +220,20 @@ function headFaults(walk: SteelWalk, roof: WalkRoof, facts: WalkFaultFacts): Wal
       .filter((row) => row.lowM - height < facts.headRoomM)
       .map((row) => ({ kind: 'under_glass', walk: walk.id, row: row.number }));
   }
+  if (over.length === 0) return [{ kind: 'nothing_over', walk: walk.id }];
   const least = Math.min(...over.map((row) => row.lowM - height));
-  return Number.isFinite(least) && least < facts.headRoomM
+  return least < facts.headRoomM
     ? [{ kind: 'head_room', walk: walk.id, headM: least, leastM: facts.headRoomM }]
     : [];
 }
+
+/** The lightning rods a walkway runs into. */
+const rodFaults = (walk: SteelWalk, site: WalkSite): WalkFault[] =>
+  site.things.flatMap(({ on, ring, rod }) =>
+    rod !== undefined && on === walk.on && walkRunsInto(walk, ring)
+      ? [{ kind: 'rod_in', walk: walk.id, rod }]
+      : [],
+  );
 
 /** Within the fragile keep of a fragile sheet or a skylight, and not a staging or hook bolts round the purlins. */
 function fragileNear(walk: SteelWalk, roof: WalkRoof, keepM: number): boolean {
@@ -222,6 +251,22 @@ function looseInStrip(walk: SteelWalk, roof: WalkRoof): boolean {
   return samplesOf(walk.line, SAMPLE_M).some((at) =>
     sidesOf(roof.ring).some(([a, b]) => nearestOn([a, b], at).off < roof.stripM + half),
   );
+}
+
+/** A raised walkway's stairs that do not come down clear on the roof. */
+function stairsFaults(
+  walk: SteelWalk,
+  walks: readonly SteelWalk[],
+  facts: WalkFaultFacts,
+): WalkFault[] {
+  if (walk.up?.kind !== 'stairs' || walk.heightM === undefined) return [];
+  const { rule, build, ...read } = facts;
+  const others = walks.filter((other) => other.id !== walk.id);
+  const given = { ...read, walkway: { rule, build }, walks: others };
+  const off = walkStairsOff(walk, walk.up.at, given);
+  if (off === null) return [];
+  const otherEnd = walkStairsEndOf(walk, walk.up.at, given) !== null;
+  return [{ kind: 'stairs_off', walk: walk.id, outside: off === 'outside', otherEnd }];
 }
 
 /** Every fault of the design's walkways, each beside its walkway. */
@@ -242,7 +287,9 @@ export function walkFaultsOf(
         : []),
       ...edgeFaults(walk, walks, facts),
       ...headFaults(walk, roof, facts),
+      ...rodFaults(walk, site),
       ...(up.has(walk.id) ? [] : [{ kind: 'no_way_up', walk: walk.id } as const]),
+      ...stairsFaults(walk, walks, facts),
       ...(spanM > build.stringerSpanM
         ? [{ kind: 'span', walk: walk.id, spanM, mostM: build.stringerSpanM } as const]
         : []),

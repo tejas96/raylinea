@@ -1,5 +1,6 @@
 import { MM_PER_M } from '../format/measurement';
 import type { SteelFault } from './steel-faults-kinds';
+import { footDrills } from './steel-floor-asks';
 import {
   footAt,
   placeKeyOf,
@@ -15,13 +16,14 @@ import {
   type SteelRowAsk,
   toRing,
 } from './steel-maker-input';
-import { anchorMostMmOf } from './steel-maker-leg-foot';
+import { anchorMostMmOf, slabCabledOn } from './steel-maker-leg-foot';
 
 /**
- * Where the checker finds a bolted foot's anchors against its slab (plan §7.4 and §7.5):
- * reaching past the pack's share of the slab's thickness a person gave, or nearer the slab's edge than
- * the anchor's edge distance. Its own reading of the parts the maker made, by the maker's one rule for
- * each figure (`anchorMostMmOf`, `toRing`), so its marks and the maker's notes never differ.
+ * Where the checker finds a foot against its slab: drilled into one with cables
+ * or hollows; a bolted foot's anchors reaching past the pack's share of the slab's thickness a person
+ * gave, or nearer the slab's edge than the anchor's edge distance. Its own reading of the parts the
+ * maker made, by the maker's one rule for each figure (`anchorMostMmOf`, `toRing`), so its marks and the
+ * maker's notes never differ.
  */
 
 /** A table's bolted feet, by their place (`placeKeyOf`), each with its anchors' depth, mm. */
@@ -67,7 +69,20 @@ function nearEdge(
   return near;
 }
 
-/** A table's bolted feet: anchors deeper than the slab's share (once a table), or near its edge (each foot). */
+/** A table's feet that go into its slab: under a leg, and the hanger bolts of a sloped slab's rails. */
+function drilledOf(made: SteelMade, row: SteelRowMade) {
+  const { spots } = made;
+  const drilled = { legs: 0, hangers: 0 };
+  for (let i = row.spots[0]; i < row.spots[1]; i++) {
+    const kind = spotKindOf(spots.kind[i] as number);
+    if (kind === 'hanger') drilled.hangers += 1;
+    else if (kind === 'plate' && footDrills(footAt(made, spotFootKey(spots, i))?.kind))
+      drilled.legs += 1;
+  }
+  return drilled;
+}
+
+/** A table's feet against its slab: drilled where cables or hollows are, too deep, or near its edge. */
 export function anchorFaults(
   made: SteelMade,
   site: SteelMakerSite,
@@ -76,8 +91,14 @@ export function anchorFaults(
   out: SteelFault[],
 ) {
   const roof = site.roofs[ask.roof];
+  if (roof === undefined) return;
+  if (slabCabledOn(roof)) {
+    const { legs, hangers } = drilledOf(made, row);
+    const feet = legs + hangers;
+    if (feet > 0) out.push({ kind: 'slab_has', row: row.index, feet, cast: hangers === 0 });
+  }
   const bolted = boltedOf(made, row);
-  if (roof === undefined || bolted.size === 0) return;
+  if (bolted.size === 0) return;
   const mostMm = anchorMostMmOf(roof, site.slabDepthShare);
   const deepest = Math.max(...bolted.values());
   if (mostMm !== null && deepest > mostMm)

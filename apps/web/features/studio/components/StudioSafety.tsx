@@ -64,8 +64,11 @@ function barBetween(from: Vector3, to: Vector3, thick: number): Matrix4 {
   return new Matrix4().compose(middle, turn, new Vector3(along.length(), thick, thick));
 }
 
-/** The solid parts of a rail or a lifeline: its posts, and what runs between them. */
-function partsOf({ kind, from, to, heightM }: LineDrawn): readonly Matrix4[] {
+/**
+ * The solid parts of a rail or a lifeline: its posts, from the wall's top where a rail stands on one, and
+ * what runs between them. On a wall as high as the rail only its top bar shows, laid on the wall.
+ */
+function partsOf({ kind, from, to, heightM, wallM }: LineDrawn): readonly Matrix4[] {
   const length = Math.hypot(to.east - from.east, to.north - from.north);
   const at = (share: number, high: number) =>
     new Vector3(
@@ -74,16 +77,19 @@ function partsOf({ kind, from, to, heightM }: LineDrawn): readonly Matrix4[] {
       -(from.north + (to.north - from.north) * share),
     );
   const spans = kind === 'rail' ? Math.max(1, Math.round(length / POST_EVERY_M)) : 1;
-  const posts = Array.from({ length: spans + 1 }, (_, i) =>
-    barBetween(at(i / spans, 0), at(i / spans, heightM), POST_M),
-  );
-  const runs = kind === 'rail' ? BARS : [1];
+  const topM = Math.max(heightM, wallM);
+  const posts =
+    topM === wallM
+      ? []
+      : Array.from({ length: spans + 1 }, (_, i) =>
+          barBetween(at(i / spans, wallM), at(i / spans, topM), POST_M),
+        );
+  const highs = (kind === 'rail' ? BARS : [1])
+    .map((share) => topM * share)
+    .filter((high) => high >= wallM);
   const thick = kind === 'rail' ? BAR_M : ROPE_M;
   if (length < BAR_M) return posts;
-  return [
-    ...posts,
-    ...runs.map((share) => barBetween(at(0, heightM * share), at(1, heightM * share), thick)),
-  ];
+  return [...posts, ...highs.map((high) => barBetween(at(0, high), at(1, high), thick))];
 }
 
 const Solid = memo(function Solid({

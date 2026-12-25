@@ -4,6 +4,7 @@ import {
   handSidesOf,
   type PartScope,
   partScopesShown,
+  type RoofScene,
   roofNameOf,
   rowsWithLines,
   STEEL_FALL_IN,
@@ -16,19 +17,22 @@ import {
 } from '@raylinea/domain';
 import {
   legEndCode,
+  purlinCountsOf,
   type SteelMade,
+  type SteelRowAsk,
+  type SteelRowMade,
+  steelAsksOf,
   tableRailsOf,
   tablesKgOf,
 } from '@raylinea/domain/studio-kernel';
 import { legsOf } from './steel-legs-of';
 import { apartOf, rowEndsOf } from './steel-marks-of';
 import { steelLengthOf, steelRowAt } from './steel-number-of';
-import type { SteelBracesWay } from './steel-rows-moves-view';
+import type { SteelBracesWay, SteelScopeView } from './steel-rows-moves-view';
 import type {
   SteelRowLine,
   SteelRowSheetView,
   SteelRowsView,
-  SteelScopeView,
   SteelSlopeView,
 } from './steel-rows-view';
 import { shownOf } from './steel-shown';
@@ -43,16 +47,28 @@ export interface RowsSource {
   readonly document: StudioDocument | null;
   readonly made: SteelMade | null;
   readonly facts: SteelMarketFacts;
+  /** The roofs as the 3D draws them: a table's rows are laid on them (`tableAsksOf`). */
+  readonly scene: RoofScene;
+}
+
+/** The tables these rows lead as the maker reads them, by the row: each with every row it joins. */
+export function tableAsksOf(
+  { document, scene }: Pick<RowsSource, 'document' | 'scene'>,
+  leads: readonly string[],
+): ReadonlyMap<string, SteelRowAsk> {
+  const steel = document?.steel;
+  if (document === null || steel === undefined) return new Map();
+  return new Map(steelAsksOf(document, scene, steel, leads).map((ask) => [ask.rows[0] ?? '', ask]));
 }
 
 /** A row's number as the list says it: its table's place, from 1. */
 export const rowNameOf = (table: number): number => table + 1;
 
-/** The panels a row holds. */
-const rowPanels = (document: StudioDocument | null, row: string | undefined): number => {
-  const panel = document?.panels?.rows.find((one) => one.id === row);
-  return panel === undefined ? 0 : filledCells(panel).length;
-};
+/** The panels a table holds, in every row it joins. */
+const tablePanels = (document: StudioDocument | null, { rows }: SteelRowMade): number =>
+  (document?.panels?.rows ?? [])
+    .filter((one) => rows.includes(one.id))
+    .reduce((sum, one) => sum + filledCells(one).length, 0);
 
 /**
  * The switch of a sheet: what *All rows* reaches — shown only where it reaches more than the one
@@ -88,27 +104,21 @@ function bracesOf(frame: SteelFrame, hand: SteelHand | undefined): SteelBracesWa
   return (near === far ? near : null) ?? 'rule';
 }
 
-/** How many tiers of panels a row stands in. */
-const tiersOf = (document: StudioDocument | null, row: string): number =>
-  document?.panels?.rows.find((one) => one.id === row)?.up ?? 1;
-
-/** Purlins under each panel, on one side of a row: its hand's, counted under its tiers, else the frame's. */
-function purlinsOn(frame: SteelFrame, hand: SteelHand | undefined, tiers: number) {
-  const each =
-    hand?.purlins === undefined ? frame.purlins : hand.purlins.length / Math.max(1, tiers);
-  return STEEL_PURLIN_COUNTS.reduce((best, count) =>
-    Math.abs(count - each) < Math.abs(best - each) ? count : best,
-  );
-}
-
-/** Purlins under each panel, both of a tent's counts where its sides differ; and the counts beside. */
-function purlinsOf(frame: SteelFrame, hand: SteelHand | undefined, tiers: number) {
+/**
+ * Purlins under each panel: the frame's count, or — where a hand placed the table's — what stands under
+ * each tier of every row it joins, each count once; and whether one fewer or one more may stand.
+ */
+function purlinsOf(source: RowsSource, row: string, frame: SteelFrame, hand?: SteelHand) {
   if (frame.parts.purlin === null) return null;
-  const sides = hand === undefined ? [hand] : handSidesOf(hand);
-  const each = [...new Set(sides.map((side) => purlinsOn(frame, side, tiers)))];
+  const placed = hand && handSidesOf(hand).some((side) => side.purlins !== undefined);
+  const ask = placed ? tableAsksOf(source, [row]).get(row) : undefined;
+  const each = ask === undefined ? [frame.purlins] : [...new Set(purlinCountsOf(ask))];
   const most = Math.max(...each);
-  const [first, last] = [STEEL_PURLIN_COUNTS[0], STEEL_PURLIN_COUNTS.at(-1)];
-  return { each, fewer: most !== first, more: most !== last };
+  return {
+    each,
+    fewer: most > Math.min(...STEEL_PURLIN_COUNTS),
+    more: most < Math.max(...STEEL_PURLIN_COUNTS),
+  };
 }
 
 /** A row's spacing and ends as its sheet shows them: every frame's for all, else its own hand's. */
@@ -134,10 +144,11 @@ function linesAsked(
 
 /** A row's sheet, or the rows picked in All steel (every number the first one's). */
 export function rowSheetOf(
-  { document, made }: RowsSource,
+  source: RowsSource,
   foot: StructureFoot | null,
   picked: readonly number[] | null,
 ): SteelRowSheetView | null {
+  const { document, made } = source;
   if (foot?.kind !== 'row' || made === null) return null;
   const table = picked?.[0] ?? foot.row;
   const at = steelRowAt(document, made, table);
@@ -153,12 +164,12 @@ export function rowSheetOf(
   return {
     table,
     name: rowNameOf(table),
-    panels: rowPanels(document, own.row),
+    panels: tablePanels(document, row),
     picked: picked?.length ?? null,
     span: steelLengthOf('span', span, apart ?? frame.spanM.metres),
     apart: apart === null ? null : { pairs: row.lines.length, apartM: apart },
     end: steelLengthOf('end', end, rowEndsOf(made, table)[0] ?? 0),
-    purlins: purlinsOf(frame, hand, tiersOf(document, own.row)),
+    purlins: purlinsOf(source, own.row, frame, hand),
     braces: bracesOf(frame, hand),
     shield: hand?.shield ?? frame.shield,
     lines,
@@ -189,7 +200,7 @@ export function rowsListOf(
     const line: SteelRowLine = {
       table,
       name: rowNameOf(table),
-      panels: row.rows.reduce((sum, id) => sum + rowPanels(document, id), 0),
+      panels: tablePanels(document, row),
       legs: row.legs,
       rails: tableRailsOf(made, row),
       ready: frames.get(row.frame)?.ready ?? null,

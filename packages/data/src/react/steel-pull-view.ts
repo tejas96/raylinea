@@ -14,7 +14,7 @@ export interface SteelPullWay {
  * — a purlin's bars in the maker's lists, a join's small part, a rod's top (a finger anywhere on it,
  * from its foot up, takes it) —, a point on it whose height the floor under the finger is read at, and
  * the ways it goes — a purlin up its panel, a join along the row, a rod along the row or across it,
- * each as far as it may (a rod: to its roof's edge).
+ * each as far as it may (a rod: to a wall or its roof's edge).
  */
 export type SteelPartPull = {
   readonly at: WorldPoint;

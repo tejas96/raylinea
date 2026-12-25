@@ -1,5 +1,7 @@
 import { MM_PER_M } from '../format/measurement';
 import type { SteelSize } from './steel';
+import { castBoltMadeOf } from './steel-bolt-fit';
+import { CAST_FEET } from './steel-list-feet';
 import {
   dot3,
   flat3,
@@ -30,7 +32,8 @@ import { placeOf } from './steel-maker-run';
 /**
  * A pergola's posts: each on its front or back line, its foot moved in from past the
  * roof's edge until it stands clear of the parapet's inner face and of what stands on the roof, its
- * plate and its anchors round it (`footAnchors`), its size, foot and bolts a person's where they set them.
+ * plate and its anchors round it (`footAnchors`) — on a cast block where its foot is one — its size, foot
+ * and bolts a person's where they set them.
  */
 
 /** A post moves in from the outer face, and off what it meets, in steps this long, at most this far. */
@@ -85,7 +88,10 @@ export function post(
   const inward = at.end === 'front' ? away : times3(away, -1);
   const place = placeOf(null, at.end);
   const foot = footFor(frame, hand, place);
-  const half = foot.plateMm[0] / MM_PER_M / 2 + footClearOf(frame);
+  // Cast on a block, the plate stands on its top and the block is what must stand clear.
+  const cast = CAST_FEET.includes(foot.kind);
+  const lift = cast ? foot.sizeMm[2] / MM_PER_M : 0;
+  const half = (cast ? foot.sizeMm : foot.plateMm)[0] / MM_PER_M / 2 + footClearOf(frame);
   const head = placeOn(table, at.x, at.s, run.hBeam);
   const floorZ = floorAt(roof, table.deck, head[0], head[1]);
   const moved = footIn(roof, [head[0], head[1], floorZ], inward, half);
@@ -95,18 +101,24 @@ export function post(
   const upPlan = Math.hypot(table.u[0], table.u[1]) || 1;
   const ds = dot3(minus3(moved.at, [head[0], head[1], floorZ]), away) / upPlan;
   const top = raised3(placeOn(table, at.x, at.s + ds, run.hBeam), -run.beamH / 2);
-  const base = raised3(moved.at, foot.plateMm[2] / MM_PER_M);
+  const on = raised3(moved.at, lift);
+  const base = raised3(on, foot.plateMm[2] / MM_PER_M);
   const size = sizeFor(frame, hand, 'leg', place) ?? run.leg;
   pieces.bar('leg', size, base, top, table.a, at.line, end);
-  pieces.spot('plate', moved.at, UP, flat3(table.a), {
-    ...spot,
-    key: pieces.footKey(foot),
-    long: foot.plateMm[0] / MM_PER_M,
-  });
+  const key = pieces.footKey(foot);
+  const along = flat3(table.a);
+  pieces.spot('plate', on, UP, along, { ...spot, key, long: foot.plateMm[0] / MM_PER_M });
+  if (cast)
+    pieces.spot('block', moved.at, UP, along, {
+      ...spot,
+      key,
+      long: foot.sizeMm[0] / MM_PER_M,
+    });
   const anchor = boltFor(frame, hand, 'anchor', place);
-  const where = { at: moved.at, along: flat3(table.a), across: away };
+  const fitted = cast ? castBoltMadeOf(anchor, run.joints) : anchor;
+  const where = { at: on, along, across: away };
   const check = { roof, joints: run.joints, ...run.anchorRule, notes };
-  footAnchors(pieces, where, foot, anchor, { ...spot, bolt: pieces.boltKey(anchor) }, check);
+  footAnchors(pieces, where, foot, anchor, { ...spot, bolt: pieces.boltKey(fitted) }, check);
   const made = { x: at.x, top, floor: floorZ, size, line: at.line };
   return { by: moved.by, over: top[2] - floorZ, made };
 }

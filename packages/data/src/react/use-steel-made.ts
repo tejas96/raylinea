@@ -194,21 +194,24 @@ function figuresOf(
     readonly steel: StudioSteel | null;
     readonly offers: ReadonlyMap<SteelKey, StudioSteel> | null;
     readonly tied: SteelTiedWhy | null;
+    readonly facts: RoofFacts;
   },
   { answers, showed }: Pick<Answered, 'answers' | 'showed'>,
 ): Pick<StepSteels, 'tiles' | 'own' | 'before'> {
-  const { document, steel, offers, tied } = of;
+  const { document, steel, offers, tied, facts } = of;
   const tiles = new Map<SteelKey, SteelFigures | null>();
   const before = new Map<SteelKey, SteelFigures>();
   if (document === null) return { tiles, own: null, before };
   const offered = (key: SteelKey, got: SteelGot) => {
     const one = offers?.get(key);
-    return one === undefined ? null : steelFiguresOf(got, document, one, tied);
+    if (one === undefined) return null;
+    return steelFiguresOf(got, document, one, { tied, facts, stands: one === steel });
   };
   let own: SteelFigures | null = null;
   for (const [key, got] of answers) {
     if (key !== STANDING) tiles.set(key, offered(key, got));
-    else own = steel === null ? null : steelFiguresOf(got, document, steel, tied);
+    else if (steel !== null)
+      own = steelFiguresOf(got, document, steel, { tied, facts, stands: true });
   }
   for (const [key, got] of showed) {
     const shown = offered(key, got);
@@ -253,8 +256,8 @@ export function useSteelMade(input: {
     [asked.under, made, fresh, older, named],
   );
   const figures = useMemo(
-    () => figuresOf({ document, steel, offers, tied }, { answers, showed }),
-    [answers, showed, document, steel, offers, tied],
+    () => figuresOf({ document, steel, offers, tied, facts }, { answers, showed }),
+    [answers, showed, document, steel, offers, tied, facts],
   );
   return {
     ...{ offers, answers, drawn, near, coming, fresh },

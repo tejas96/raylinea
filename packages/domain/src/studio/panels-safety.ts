@@ -1,5 +1,6 @@
 import type { StudioDocument } from './document';
 import { type GroundPoint, savedPoint } from './ground';
+import { insideRings } from './panel-quads';
 import {
   PANEL_AREAS_MAX,
   PANEL_LINES_MAX,
@@ -9,6 +10,7 @@ import {
 } from './panels';
 import { panelsOf } from './panels-edit';
 import { cornerAfter, pointInside } from './roof-shape';
+import { outlineNearest } from './steel-taps';
 
 /**
  * Safety and free space: the way's least width, rails, lifelines, lightning rods and
@@ -118,20 +120,39 @@ export function rodMovedTo(document: StudioDocument, id: string, at: GroundPoint
 }
 
 /**
- * A rod moved keeps this far inside its roof's edge: a place on the edge itself reads as off the roof,
+ * A rod moved keeps this far inside its floor's edge: a place on the edge itself reads as off the floor,
  * and the save keeps a place to the centimetre, which may carry it up to 7 mm nearer.
  */
 const ROD_EDGE_M = 0.02;
 
+/** The floor a rod's foot fits on, clear of its roof's walls, as rings (`rodFloorOf`, the kernel's). */
+export type RodFloor = readonly (readonly GroundPoint[])[];
+
+/** Where a rod asked at a place stands: there, or at the nearest place of its floor where a wall stands there. */
+export function rodPlaceOn(floor: RodFloor, at: GroundPoint): GroundPoint {
+  if (insideRings(at, floor)) return at;
+  const offOf = (to: GroundPoint) => Math.hypot(to.east - at.east, to.north - at.north);
+  const [edge] = floor.map((ring) => outlineNearest(ring, at)).sort((a, b) => offOf(a) - offOf(b));
+  const off = edge === undefined ? 0 : offOf(edge);
+  if (edge === undefined || off === 0) return at;
+  const go = (off + ROD_EDGE_M) / off;
+  return {
+    east: at.east + (edge.east - at.east) * go,
+    north: at.north + (edge.north - at.north) * go,
+  };
+}
+
 /**
  * How far a rod may go back (≤ 0) and on (≥ 0) along a way, in whole centimetres as the save keeps a
- * place, and still stand on its roof (`E24`): a drag stops at the roof's edge, never past it. `[0, 0]`
+ * place, and still stand on its floor (`E24`): a drag stops at the wall or the roof's edge, never past
+ * it. A rod that stands in a wall may go anywhere on its roof: its move puts it on the floor. `[0, 0]`
  * where it is gone or already off.
  */
 export function rodRoomOf(
   document: StudioDocument,
   id: string,
   way: GroundPoint,
+  floor: RodFloor,
 ): readonly [number, number] {
   const on = rodOnRoof(document, id);
   const long = Math.hypot(way.east, way.north);
@@ -141,18 +162,19 @@ export function rodRoomOf(
   let back = Number.NEGATIVE_INFINITY;
   let ahead = Number.POSITIVE_INFINITY;
   // Where the way's line crosses each edge: `s` along the way, `t` along the edge.
-  on.corners.forEach((a, i) => {
-    const b = cornerAfter(on.corners, i);
-    const [ee, en] = [b.east - a.east, b.north - a.north];
-    const cross = we * en - wn * ee;
-    if (cross === 0) return;
-    const [de, dn] = [a.east - at.east, a.north - at.north];
-    const s = (de * en - dn * ee) / cross;
-    const t = (de * wn - dn * we) / cross;
-    if (t < 0 || t > 1) return;
-    if (s > 0) ahead = Math.min(ahead, s);
-    else back = Math.max(back, s);
-  });
+  for (const ring of insideRings(at, floor) ? floor : [on.corners])
+    ring.forEach((a, i) => {
+      const b = cornerAfter(ring, i);
+      const [ee, en] = [b.east - a.east, b.north - a.north];
+      const cross = we * en - wn * ee;
+      if (cross === 0) return;
+      const [de, dn] = [a.east - at.east, a.north - at.north];
+      const s = (de * en - dn * ee) / cross;
+      const t = (de * wn - dn * we) / cross;
+      if (t < 0 || t > 1) return;
+      if (s > 0) ahead = Math.min(ahead, s);
+      else back = Math.max(back, s);
+    });
   return [
     Math.min(0, Math.ceil((back + ROD_EDGE_M) * CM) / CM),
     Math.max(0, Math.floor((ahead - ROD_EDGE_M) * CM) / CM),
@@ -160,18 +182,23 @@ export function rodRoomOf(
 }
 
 /**
- * A rod moved by this much — an arrow's nudge or a drag let go —, as far as its roof lets it: at the
+ * A rod moved by this much — an arrow's nudge or a drag let go —, as far as its floor lets it: at the
  * edge it stops there. The same document where it cannot go that way at all.
  */
-export function rodMovedBy(document: StudioDocument, id: string, by: GroundPoint): StudioDocument {
+export function rodMovedBy(
+  document: StudioDocument,
+  id: string,
+  by: GroundPoint,
+  floor: RodFloor,
+): StudioDocument {
   const on = rodOnRoof(document, id);
   const long = Math.hypot(by.east, by.north);
   if (on === null || long === 0) return document;
-  const go = Math.min(long, rodRoomOf(document, id, by)[1]);
+  const go = Math.min(long, rodRoomOf(document, id, by, floor)[1]);
   if (go <= 0) return document;
   const { at } = on.rod;
   const to = { east: at.east + (by.east / long) * go, north: at.north + (by.north / long) * go };
-  return rodMovedTo(document, id, to);
+  return rodMovedTo(document, id, rodPlaceOn(floor, to));
 }
 
 /** A rail, a lifeline or a rod at another height. */

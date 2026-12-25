@@ -16,6 +16,7 @@ import type {
   WalkKindName,
   WalkMadeName,
   WalkSplitRefusal,
+  WalkStairs,
   WalkWhere,
 } from '@raylinea/domain';
 import type { SteelLengthView } from './steel-sizes-view';
@@ -198,9 +199,12 @@ export interface WalkDrawn {
   /** Where it is carried, under the walking surface: its own posts reach `downM` to the floor; a bracket on a leg, 0. */
   readonly posts: readonly { readonly at: ModelPoint; readonly downM: number }[];
   readonly up: {
-    readonly kind: (typeof WALK_UPS)[number];
+    /** Its top, at the walkway's end, and the way out past that end, seen from above. */
     readonly at: ModelPoint;
+    readonly out: { readonly east: number; readonly north: number };
     readonly downM: number;
+    /** Its stairs' steps; `null` for a ladder. */
+    readonly stairs: WalkStairs | null;
     readonly cage: boolean;
   } | null;
   readonly picked: boolean;
@@ -239,6 +243,8 @@ export interface WalksScreen {
   readonly line: WalksLine | null;
   /** The walkways the design has. */
   readonly count: number;
+  /** Those with a fault to put right. */
+  readonly toLook: number;
   /** The walkway offer put off with *Not now* waits in All steel: said once at its head. */
   readonly later: boolean;
   readonly editable: boolean;

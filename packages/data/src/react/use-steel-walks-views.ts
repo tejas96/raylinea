@@ -12,6 +12,7 @@ import {
   type WalkOffers,
   type WalkSite,
   walkLengthOf,
+  walkToRight,
 } from '@raylinea/domain';
 import { useMemo } from 'react';
 import { walksDrawnOf } from './steel-walks-drawn';
@@ -20,6 +21,10 @@ import { offersViewOf, oneViewOf, shapeViewOf } from './steel-walks-shown';
 import { drawnDraftOf, walkRoomOf, walkWheresOf } from './steel-walks-snap';
 import { NO_WALKS_DRAWN, type WalksSheet } from './steel-walks-view';
 import { useWalksReach } from './use-walks-reach';
+
+/** How many walkways have a fault to put right. */
+export const walksToLook = (faults: readonly WalkFault[]): number =>
+  new Set(faults.filter(walkToRight).map(({ walk }) => walk)).size;
 
 /**
  * What the walkways show: the list offered, one walkway's sheet, its shape, a walkway
@@ -87,6 +92,7 @@ export function useWalksViews(input: {
             first,
             walks,
             where,
+            faults,
             reach,
             refreshing: !fresh,
             failed,
@@ -102,6 +108,7 @@ export function useWalksViews(input: {
       page.raised,
       first,
       walks,
+      faults,
       reach,
       fresh,
       failed,
@@ -154,9 +161,9 @@ export function useWalksViews(input: {
     const made =
       draft === null || site === null || points.length < 2
         ? null
-        : drawnDraftOf({ site, on: draft.on, points, facts, use });
+        : drawnDraftOf({ site, on: draft.on, points, facts, use, walks });
     return made === null ? ticked : [...ticked, { key: DRAWING_KEY, draft: made }];
-  }, [ticked, sheet, draft, site, facts, use]);
+  }, [ticked, sheet, draft, site, facts, use, walks]);
   const drawn = useMemo(() => {
     if (!input.drawn || document === null || site === null) return NO_WALKS_DRAWN;
     const shaping =

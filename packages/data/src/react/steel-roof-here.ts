@@ -1,4 +1,5 @@
 import {
+  type CodeWindRange,
   type EdgeStripRule,
   MM_PER_M,
   msOfKmh,
@@ -26,8 +27,8 @@ export function roofHereOf(input: {
   readonly facts: RoofFacts;
   /** The market's edge strip; `null`: its code names none. */
   readonly rule: EdgeStripRule | null;
-  /** The code's wind of the place, each band in km/h; `null` where not known. */
-  readonly windKmh: readonly number[] | null;
+  /** The code's wind of the place; `null` where not known. */
+  readonly codeWind: CodeWindRange | null;
 }): RoofHere {
   const { document, scene } = input;
   const steel = document.steel;
@@ -53,14 +54,13 @@ export function roofHereOf(input: {
   );
   const panelRoofs = roofsWithPanels(document);
   const edges = weatherEdgesOf(document, scene, input.facts, input.rule, panelRoofs).shown;
-  const wind = most(input.windKmh ?? []);
   return {
     panelLongM: most(longs),
     edgeStrip: edges?.inStrip ?? null,
     lowM: most(rows.map((row) => row.low.metres)),
     spanM: most(spans),
     tiltDeg: most(rows.map((row) => row.tilt.degrees)),
-    windMs: wind === null ? null : msOfKmh(wind),
+    windMs: input.codeWind === null ? null : msOfKmh(input.codeWind.highKmh),
     houseM: most(tops),
     ground: steel?.land?.terrain ?? null,
   };

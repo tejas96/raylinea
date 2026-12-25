@@ -25,12 +25,15 @@ function MoreItem({
   name,
   what,
   disabled = false,
+  toLook = 0,
   onPress,
 }: {
   glyph: ShellGlyphName;
   name: string;
   what: string;
   disabled?: boolean;
+  /** How many of them have something to put right. */
+  toLook?: number;
   onPress: () => void;
 }) {
   return (
@@ -40,6 +43,7 @@ function MoreItem({
         <b>{name}</b>
         <span>{what}</span>
       </span>
+      {toLook > 0 ? <WaitingCount count={toLook} coming={false} /> : null}
       <ShellGlyph name="chevron-right" size="md" tone="current" />
     </Pressable>
   );
@@ -103,6 +107,7 @@ function ChangeGroup({
         glyph="walkway"
         name={words.steel.walks.more.walks}
         what={words.steel.walks.more.walksWhat}
+        toLook={steel.walks.toLook}
         onPress={steel.walks.moves.open}
       />
       <MoreItem glyph="rod" name={handWords.act.rod} what={handWords.act.rodWhat} onPress={rod} />

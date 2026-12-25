@@ -28,8 +28,19 @@ interface Reads extends Readonly<Record<CountedStep, StepRead<unknown>>> {
   readonly wiring: StepRead<WiringCounted>;
 }
 
-/** What each step before says of itself, the most serious first: panels that no longer fit, faults, a step that failed, one not done, panels left over. */
-function notesOf(reads: Reads, unfit: number): readonly ResultNote[] {
+/** Whether the design's wiring has no meter. */
+const noMeterOf = (wiring: Reads['wiring']): boolean =>
+  wiring.kind === 'made' && wiring.value.wired.wiring.grid === 'none';
+
+/** What each step before says of itself, the most serious first: panels that no longer fit, rows their roof does not hold, what Structure has to check, faults, a step that failed, one not done, panels left over, a house with no meter. */
+function notesOf(
+  reads: Reads,
+  {
+    unfit,
+    held,
+    steelToCheck,
+  }: { readonly unfit: number; readonly held: number; readonly steelToCheck: number },
+): readonly ResultNote[] {
   const wired = reads.wiring.kind === 'made' ? reads.wiring.value : null;
   const failed = COUNTED_STEPS.flatMap((step): ResultNote[] => {
     const read: StepRead<unknown> = reads[step];
@@ -38,14 +49,19 @@ function notesOf(reads: Reads, unfit: number): readonly ResultNote[] {
   const notDone = COUNTED_STEPS.flatMap((step): ResultNote[] =>
     reads[step].kind === 'none' ? [{ kind: 'not_done', step }] : [],
   );
-  const of = (kind: 'faults' | 'free', count: number): readonly ResultNote[] =>
+  const wiring = (kind: 'faults' | 'free', count: number): readonly ResultNote[] =>
     count > 0 ? [{ kind, step: 'wiring', count }] : [];
+  // Rows held wrong have their own line, which leads to the same step.
+  const steel = held === 0 && reads.structure.kind === 'made' ? steelToCheck : 0;
   return [
     ...(unfit > 0 ? [{ kind: 'unfit', step: 'panels', count: unfit } as const] : []),
-    ...of('faults', wired?.red ?? 0),
+    ...(held > 0 ? [{ kind: 'hold', step: 'structure', count: held } as const] : []),
+    ...(steel > 0 ? [{ kind: 'to_check', step: 'structure', count: steel } as const] : []),
+    ...wiring('faults', wired?.red ?? 0),
     ...failed,
     ...notDone,
-    ...of('free', wired?.free ?? 0),
+    ...wiring('free', wired?.free ?? 0),
+    ...(noMeterOf(reads.wiring) ? [{ kind: 'no_meter', step: 'wiring' } as const] : []),
   ];
 }
 
@@ -97,19 +113,36 @@ export function useStudioResult(
     readonly sun: SunYieldRead;
     /** The panels that no longer fit where they stand. */
     readonly unfit: number;
+    /** The rows held in a way their roof does not take. */
+    readonly heldWrong: number;
+    /** What the Structure step has to put right. */
+    readonly steelToCheck: number;
     readonly customer: CustomerLook;
     readonly toStep: (step: StepInHand) => boolean;
   } & Pick<Parameters<typeof useBomChanges>[0], 'history' | 'latest' | 'editable'> &
     Parameters<typeof panelsCommitOf>[0] & { readonly formats: FormatPack },
 ): ResultScreen {
-  const { step, document, suns, sun, structure, wiring, unfit, customer, formats } = input;
+  const {
+    step,
+    document,
+    suns,
+    sun,
+    structure,
+    wiring,
+    unfit,
+    heldWrong,
+    steelToCheck,
+    customer,
+    formats,
+  } = input;
   const here = step === 'result';
   const [bomOpen, setBomOpen] = useState(false);
   const size = useMemo(() => designSizeOf(document, suns, sun), [document, suns, sun]);
   const has = size.panels > 0;
   const notes = useMemo(
-    () => (here && has ? notesOf({ structure, wiring }, unfit) : []),
-    [here, has, structure, wiring, unfit],
+    () =>
+      here && has ? notesOf({ structure, wiring }, { unfit, held: heldWrong, steelToCheck }) : [],
+    [here, has, structure, wiring, unfit, heldWrong, steelToCheck],
   );
   const open = here && has && bomOpen;
   const { coming, ...counted } = useBomCounted(open, document, { structure, wiring });
@@ -146,6 +179,16 @@ export function useStudioResult(
     },
   });
   return useSameFields<ResultScreen>({
-    ...{ here, size, note: notes[0] ?? null, list, bomActs, customer, footOpen, moves },
+    ...{
+      here,
+      size,
+      noMeter: noMeterOf(wiring),
+      note: notes[0] ?? null,
+      list,
+      bomActs,
+      customer,
+      footOpen,
+      moves,
+    },
   });
 }

@@ -32,9 +32,14 @@ const CUSTOMER = {
 
 const NOTE = {
   faults: /*i18n*/ { id: '{count, plural, one {# fault in {step}} other {# faults in {step}}}' },
+  toCheck: /*i18n*/ { id: '{count, number} to check in {step}' },
   notDone: /*i18n*/ { id: 'The {step} step is not done.' },
+  noMeter: /*i18n*/ { id: 'No meter: power that is not used or stored is lost.' },
   unfit: /*i18n*/ {
     id: '{count, plural, one {# panel no longer fits.} other {# panels no longer fit.}}',
+  },
+  hold: /*i18n*/ {
+    id: '{count, plural, one {# row is held in a way its roof cannot take} other {# rows are held in a way their roof cannot take}}',
   },
   counted: /*i18n*/ {
     id: '{count, plural, one {This list still counts it.} other {This list still counts them.}}',
@@ -69,8 +74,11 @@ export function studioResultWords(t: T) {
     tools: t(RESULT.tools),
     note: {
       faults: (count: number, which: CountedStep) => t(NOTE.faults, { count, step: step(which) }),
+      toCheck: (count: number, which: CountedStep) => t(NOTE.toCheck, { count, step: step(which) }),
       notDone: (which: CountedStep) => t(NOTE.notDone, { step: step(which) }),
+      noMeter: t(NOTE.noMeter),
       unfit: (count: number) => t(NOTE.unfit, { count }),
+      hold: (count: number) => t(NOTE.hold, { count }),
       /** What the BOM does with the panels that no longer fit. */
       counted: (count: number) => t(NOTE.counted, { count }),
       missing: (which: CountedStep) => t(MISSING[which]),

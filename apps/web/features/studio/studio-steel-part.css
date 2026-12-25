@@ -35,6 +35,10 @@
   white-space: nowrap;
 }
 
+.hg-steel-picked-said > small[data-warn="true"] {
+  color: var(--warning-text);
+}
+
 /* A pull past the row's spacing: one line, the warning glyph first (`M07`). */
 .hg-steel-picked[data-said="true"] {
   justify-content: flex-start;

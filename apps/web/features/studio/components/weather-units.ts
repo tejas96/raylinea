@@ -1,5 +1,5 @@
-import type { MeasurementSystem } from '@raylinea/domain';
-import type { StudioWeatherWords } from '@raylinea/i18n';
+import type { CodeWindRange, MeasurementSystem } from '@raylinea/domain';
+import type { CodeWindFigures, StudioWeatherWords } from '@raylinea/i18n';
 import type { MarketFormat } from '@raylinea/ui';
 
 /**
@@ -25,6 +25,15 @@ export const km = ({ format }: Say, value: number): string => format.withUnit(va
 export const mm = ({ format }: Say, value: number): string => format.withUnit(value, 'mm');
 export const celsius = ({ format }: Say, value: number): string => format.withUnit(value, '°C');
 export const percent = ({ format }: Say, value: number): string => format.withUnit(value, '%');
+
+/** The code's wind of the district as its words take it: its lowest and its highest, or its one speed. */
+export function codeWindFigures(
+  format: MarketFormat,
+  { lowKmh, highKmh }: CodeWindRange,
+): CodeWindFigures {
+  const high = speed({ format }, highKmh);
+  return lowKmh === highKmh ? { high } : { low: format.number(lowKmh), high };
+}
 
 /** One speed of the code, or the two the source joins: "140 or 158 km/h". */
 export function bandWind(say: Say, speeds: readonly number[]): string {

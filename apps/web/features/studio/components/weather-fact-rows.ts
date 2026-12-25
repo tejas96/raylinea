@@ -8,7 +8,7 @@ import type {
 import { WEATHER_CYCLONE_REACH_KM, WEATHER_QUAKE_REACH_KM, type WindWay } from '@raylinea/domain';
 import type { StudioWeatherWords } from '@raylinea/i18n';
 import type { ShellGlyphName } from '@raylinea/ui';
-import { bandWind, celsius, km, mm, type Say, speed, windSpeeds } from './weather-units';
+import { celsius, codeWindFigures, km, mm, type Say, speed, windSpeeds } from './weather-units';
 
 /** One fact of the list: its glyph, its name, its source under it, its number at the end. */
 export interface FactRow {
@@ -68,7 +68,7 @@ export function rowsOf(
     read: WeatherRead<K>,
     show: (value: WeatherValue<K>) => string,
   ): string => (read.kind === 'known' ? show(read.value) : unknown);
-  const band = codeWind.kind === 'bands' ? codeWind.bands[0] : undefined;
+  const code = codeWind.kind === 'bands' ? codeWindFigures(format, codeWind) : null;
   const absent = codeAbsent(words, codeWind);
   const zone = facts.quake_zone;
   const zoneValue = zone.kind === 'known' && 'zones' in zone.value ? zone.value : null;
@@ -89,10 +89,12 @@ export function rowsOf(
     row(
       'code_wind',
       'wind',
-      words.all.codeWind,
+      words.codeWind.name,
       facts.code_wind,
-      band === undefined ? unknown : bandWind(say, band.kmh),
-      codeWind.kind === 'bands' ? codeWind.code : absent,
+      code === null ? unknown : words.codeWind.wind(code),
+      codeWind.kind === 'bands' && code !== null
+        ? [codeWind.code, words.codeWind.uses(code)].filter((one) => one !== null).join('. ')
+        : absent,
     ),
     row(
       'wind_rose',

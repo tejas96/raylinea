@@ -19,8 +19,6 @@ export type EngineerNote =
     }
   /** Rows people walk under: the free height under the beams. */
   | { readonly kind: 'walk_under'; readonly rows: number; readonly freeM: number | null }
-  /** A frame on weights with no weight from a maker's table yet. */
-  | { readonly kind: 'weights' }
   /** Rail-less brackets on a sheet: its thickness and its ribs. */
   | { readonly kind: 'railless'; readonly sheetMm: number; readonly ribMm: number }
   /** A cable frame's pull, and what takes it. */
@@ -47,6 +45,8 @@ export type EngineerNote =
       readonly bolts: number;
       readonly d: number;
     }
+  /** The lightning rods: each one's height, and how it stands to the panels. */
+  | { readonly kind: 'rods'; readonly rods: readonly EngineerRod[] }
   /** Walkways: their loads and anchors. */
   | { readonly kind: 'walks'; readonly count: number }
   /**
@@ -84,6 +84,15 @@ export const engineerNoteIsCard = (note: EngineerNote): note is SteelCardNote =>
 /** A note of the list by its own key among the notes: a card note's, else its kind. */
 export const engineerNoteKeyOf = (note: EngineerNote): string =>
   engineerNoteIsCard(note) ? steelNoteKeyOf(note) : note.kind;
+
+/**
+ * A lightning rod as the list names it, in the design's order: its height, and how far its top stands
+ * over the highest panel of its roof, below 0 when lower (`null`: no panel there).
+ */
+export interface EngineerRod {
+  readonly heightM: number;
+  readonly overM: number | null;
+}
 
 /** A leg as the list names it: its row's number and its own along the row, each from 1. */
 export interface EngineerLeg {

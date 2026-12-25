@@ -27,6 +27,7 @@ import {
 import { barCodeOf, legEndOf, type SteelAnswer } from '@raylinea/domain/studio-kernel';
 import type { PanelsCommit } from './panels-commit';
 import { type CardSource, cardFactsOf } from './steel-card-steels';
+import { drilledPickOf } from './steel-joints-of';
 import type { SteelRoofMoves } from './steel-roofs-view';
 import type { SteelMakers } from './use-steel-makers';
 
@@ -56,6 +57,8 @@ export interface RoofMovesContext {
   readonly setFloorRoof: (roof: string) => void;
   /** The design's own steel as the maker made it; `null` while it is not in. */
   readonly own: () => SteelAnswer | null;
+  /** The same, the card shown over it or not: its *As now* has the notes of the steel that stands. */
+  readonly standing: () => SteelAnswer | null;
   /** The rows under a pergola and the raise its head room asks; the rows to slide onto the ribs. */
   readonly raise: () => { readonly rows: ReadonlySet<string>; readonly toM: number } | null;
   readonly slides: () => ReadonlyMap<string, number>;
@@ -103,6 +106,7 @@ const materialOn = (document: StudioDocument, line: CardLine, type: RoofMaterial
 /** The roof a note a person answers is about: an asked fact's first roof, else its first row's. */
 function noteRoofOf(document: StudioDocument, note: SteelCardNote): string | undefined {
   if (note.kind === 'asked') return note.roofs[0];
+  if (note.kind === 'hold' || note.kind === 'no_steel') return note.roof;
   return steelNoteIsSet(note.kind)
     ? steelNoteRows(note.kind, noteRowsOf(document))[0]?.roof
     : undefined;
@@ -115,6 +119,42 @@ function firstNote<Kind extends 'moved' | 'stuck'>(answer: SteelAnswer | null, k
     if (note !== undefined) return { table, note: note as Extract<typeof note, { kind: Kind }> };
   }
   return null;
+}
+
+/** The feet's sheet on a foot that goes into a slab with cables, over the feet its note counts. */
+function drilledOpened({ dispatch, standing, document }: RoofMovesContext) {
+  const drilled = drilledPickOf(standing(), document());
+  if (drilled === null) return;
+  dispatch({ type: 'open_feet', pick: drilled.pick, fromPart: false });
+  dispatch({ type: 'scope', scope: drilled.scope });
+}
+
+/** The question a note is answered by, of those with neither a sheet nor the card. */
+const ASK_OF = { frame: 'frame_mm', beams: 'beams' } as const;
+
+/** The place a note is answered, opened on the roof it is about. */
+function noteSet(context: RoofMovesContext, note: SteelCardNote) {
+  const { dispatch } = context;
+  const document = context.document();
+  const set = steelNoteSetOf(note);
+  if (document === null || set === null) return;
+  if (set === 'feet') return drilledOpened(context);
+  const roof = noteRoofOf(document, note);
+  if (roof === undefined) return;
+  if (set === 'floor') {
+    context.setFloorRoof(roof);
+    dispatch({ type: 'open_floor' });
+    return;
+  }
+  const lines = cardLinesOf(document, cardFactsOf(context.source(), document));
+  const line = lines.find((each) => each.roofIds.includes(roof));
+  if (line === undefined) return;
+  if (set === 'card') {
+    dispatch({ type: 'open_card' });
+    dispatch({ type: 'open_line', line: line.key });
+    return;
+  }
+  dispatch({ type: 'open_ask', line: line.key, ask: ASK_OF[set] });
 }
 
 export function steelRoofMoves(context: RoofMovesContext): SteelRoofMoves {
@@ -204,22 +244,7 @@ export function steelRoofMoves(context: RoofMovesContext): SteelRoofMoves {
       });
     },
     openFloor: () => dispatch({ type: 'open_floor' }),
-    setNote: (note) => {
-      const document = context.document();
-      if (document === null) return;
-      const set = steelNoteSetOf(note);
-      const roof = noteRoofOf(document, note);
-      if (set === null || roof === undefined) return;
-      if (set === 'floor') {
-        context.setFloorRoof(roof);
-        dispatch({ type: 'open_floor' });
-        return;
-      }
-      const lines = cardLinesOf(document, cardFactsOf(context.source(), document));
-      const line = lines.find((each) => each.roofIds.includes(roof));
-      const ask = set === 'frame' ? 'frame_mm' : 'beams';
-      if (line !== undefined) dispatch({ type: 'open_ask', line: line.key, ask });
-    },
+    setNote: (note) => noteSet(context, note),
     floorRoof: (roof) => context.setFloorRoof(roof),
     floorSaid: (said) => {
       if (context.floorRoof !== null) sayOn([context.floorRoof], said);

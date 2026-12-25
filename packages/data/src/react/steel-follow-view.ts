@@ -1,8 +1,10 @@
 import type {
+  CodeWindRange,
   EngineerList,
   SteelAwayNumbers,
   SteelFrameId,
   SteelListedFault,
+  SteelTiedWhy,
   SteelUse,
   SteelWalk,
   WalkwayRule,
@@ -33,12 +35,10 @@ export interface SteelFollowScreen {
 }
 
 export interface EngineerPlace {
-  /** The code's wind bands in km/h, its code and the edition of its table. */
-  readonly codeWind: PlaceFact<{
-    readonly kmh: readonly number[];
-    readonly code: string;
-    readonly version: string | null;
-  }>;
+  /** The code's wind, its code and the edition of its table. */
+  readonly codeWind: PlaceFact<
+    CodeWindRange & { readonly code: string; readonly version: string | null }
+  >;
   /** Cyclones within 100 km, the nearest first. */
   readonly cyclones: PlaceFact<{
     readonly count: number;
@@ -62,8 +62,11 @@ export interface EngineerPlace {
     readonly terrain: string | null;
     readonly hill: boolean | null;
   } | null;
-  /** Storm country: cyclones passed near, or the code's wind is past the pack's tied-feet wind (SELCO's line). */
-  readonly storms: boolean;
+  /**
+   * Why SELCO's guide asks for low frames here: cyclones passed near, or the code's wind is past the
+   * pack's tied-feet wind; `null` where neither is so, or neither is known.
+   */
+  readonly storms: SteelTiedWhy | null;
 }
 
 /** Where a line of the engineer's list flies to (`E25`): a frame's rows, a walkway, or the roofs. */

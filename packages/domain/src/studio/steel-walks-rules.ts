@@ -3,7 +3,7 @@ import { ladderGuardOf } from '../format/walkway-rules';
 import type { GroundPoint } from './ground';
 import { distanceToSegment } from './roof-shape';
 import type { WALK_GUARDS } from './steel-ground';
-import { sidesOf, type WalkRoof } from './steel-walks-site';
+import type { WalkRoof } from './steel-walks-site';
 
 /**
  * The market's rules for a walkway's edges and its way up: when a rail is asked,
@@ -68,11 +68,6 @@ export function walkSlopeOf(
   };
 }
 
-/** The open edges of a roof: sides with no wall as high as a rail. */
-function openSides(roof: WalkRoof, railM: number) {
-  return sidesOf(roof.ring).filter((_, side) => (roof.walls[side] ?? 0) < railM);
-}
-
 /**
  * The fall beside a point of a walkway standing `heightM` over the floor: to the floor, or to the ground
  * where the point is nearer an open edge than the market's distance (the rule's, else `edgeNearM`).
@@ -85,10 +80,12 @@ export function walkFallAt(
   rule: WalkwayRule | null,
   build: Pick<WalkwayBuild, 'edgeNearM'>,
 ): { readonly fallM: number; readonly toGround: boolean; readonly edgeM: number | null } {
-  // A wall as high as the rule's least rail stops the fall; with no rule, the commonest least, 0.9 m.
-  const railM = rule?.topRailM.least ?? FALLBACK_RAIL_M;
-  const edgeM = openSides(roof, railM).reduce<number | null>((least, [a, b]) => {
-    const far = distanceToSegment(at, a, b);
+  // A wall stops the fall where it stands as high as the rule's least rail over where the person stands;
+  // with no rule, the commonest least, 0.9 m.
+  const stopsM = heightM + (rule?.topRailM.least ?? FALLBACK_RAIL_M);
+  const edgeM = roof.edges.reduce<number | null>((least, { from, to, wallM }) => {
+    if (wallM >= stopsM) return least;
+    const far = distanceToSegment(at, from, to);
     return least === null || far < least ? far : least;
   }, null);
   const nearM = rule?.edgeFallToGroundM ?? rule?.railNearEdgeM ?? build.edgeNearM;

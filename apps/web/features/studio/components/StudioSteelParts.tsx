@@ -130,11 +130,20 @@ function PartsWalks({
 }
 
 /** One figure: big, with what it is under it. */
-function Figure({ value, said }: { value: string; said: string }) {
+function Figure({
+  value,
+  said,
+  more = null,
+}: {
+  value: string;
+  said: string;
+  more?: string | null;
+}) {
   return (
     <span className="hg-steel-figure">
       <b>{value}</b>
       <span>{said}</span>
+      {more === null ? null : <span>{more}</span>}
     </span>
   );
 }
@@ -208,17 +217,24 @@ function Figures({
   words,
   units,
   again,
+  unweighed,
 }: {
   parts: SteelPartsView;
   words: PartsWords;
   units: MeasurementSystem;
   again: TranslatedText;
+  /** Said under the kilos where they leave out weights nobody gave. */
+  unweighed: TranslatedText;
 }) {
   const format = useFormat();
   const bar = stockLength(format, parts.barM, units);
   return (
     <div className="hg-steel-figures" data-priced={parts.price !== null}>
-      <Figure value={format.withUnit(Math.round(parts.kg), 'kg')} said={words.inFrames} />
+      <Figure
+        value={format.withUnit(Math.round(parts.kg), 'kg')}
+        said={words.inFrames}
+        more={parts.unweighed ? unweighed : null}
+      />
       <Figure value={format.number(parts.bars)} said={words.barsOf(parts.bars, bar)} />
       <Figure
         value={`${format.number(Math.round(parts.leftOver * PERCENT))} %`}
@@ -274,7 +290,13 @@ export function StudioSteelParts({
             <span className="hg-panels-line">{own.making}</span>
           </div>
         ) : (
-          <Figures parts={parts} words={own} units={units} again={words.steel.retry} />
+          <Figures
+            parts={parts}
+            words={own}
+            units={units}
+            again={words.steel.retry}
+            unweighed={words.steel.unweighed}
+          />
         )}
       </div>
       {parts === null ? null : (

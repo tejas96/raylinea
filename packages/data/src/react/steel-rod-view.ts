@@ -9,7 +9,11 @@ export interface SteelRodActs {
   readonly id: string;
   readonly height: SteelLengthView;
   readonly fromRowM: number | null;
+  /** How far its top stands over the highest panel of its roof, below 0 when lower; `null`: no panel. */
+  readonly overM: number | null;
   readonly n: number | null;
-  /** Which ways an arrow still moves it: none past its roof's edge, where the arrow stands off. */
+  /** The number of a walkway that runs into it; `null`: none does. */
+  readonly walk: number | null;
+  /** Which ways an arrow still moves it: none into a wall or past its roof's edge, where the arrow stands off. */
   readonly free: Readonly<Record<'north' | 'south' | 'east' | 'west', boolean>>;
 }

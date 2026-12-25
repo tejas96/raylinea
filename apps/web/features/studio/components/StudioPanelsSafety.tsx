@@ -208,13 +208,16 @@ export function StudioPanelsItem({ item, ...facts }: SafetyFacts & { item: Safet
   const { safetyMoves, moves, words, units, footRef } = facts;
   const format = useFormat();
   const { panel } = words;
-  const { height, metres, areaM2 } = item;
+  const { height, metres, areaM2, overM } = item;
+  const lower = overM !== null && overM < 0;
   const said =
     metres !== null
       ? panel.safetyLong(format.roofLength(metres, units, false))
       : areaM2 !== null
         ? format.area(areaM2, units)
-        : null;
+        : overM !== null
+          ? words.steel.rows.act.rodOver(format.steelLength(Math.abs(overM), units), lower)
+          : null;
   return (
     <section
       ref={footRef}
@@ -225,7 +228,11 @@ export function StudioPanelsItem({ item, ...facts }: SafetyFacts & { item: Safet
       <div className="hg-panels-head">
         <span className="hg-panels-names">
           <span className="hg-panels-title">{panel.safetyName(item.item.kind)}</span>
-          {said === null ? null : <span className="hg-panels-line">{said}</span>}
+          {said === null ? null : (
+            <span className="hg-panels-line" data-warn={lower}>
+              {said}
+            </span>
+          )}
         </span>
         <IconButton label={panel.safetyDelete} variant="ghost" onClick={safetyMoves.removeItem}>
           <ShellGlyph name="trash" size="md" />

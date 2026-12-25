@@ -7,9 +7,10 @@ import type { ChangeActs } from './StudioSteelCard';
 /**
  * The two acts of the card over steel that stands: *Keep the 2 rows I changed*
  * (none when no row was changed by hand) — on, the new steel keeps each row's own changes; off, the
- * yes takes them back — and *No steel*, which one Undo brings back. *No steel* stands beside the yes;
- * the switch in the foot on a laptop and over it on a phone. `null` while the card offers the first
- * steel, or for a reader who may not change it.
+ * yes takes them back — and *No steel*, which one Undo brings back: of the roof open, or of every roof
+ * with none open; off on a roof that has none. *No steel* stands beside the yes; the switch in the foot
+ * on a laptop and over it on a phone. `null` while the card offers the first steel, or for a reader who
+ * may not change it.
  */
 export function steelChangeActs({
   hand,
@@ -35,7 +36,7 @@ export function steelChangeActs({
         </span>
       ),
     drop: (
-      <Button variant="ghost" size="md" onClick={moves.noSteel}>
+      <Button variant="ghost" size="md" disabled={!change.stands} onClick={moves.noSteel}>
         {own.noSteel}
       </Button>
     ),

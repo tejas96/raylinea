@@ -1,17 +1,17 @@
 'use client';
 import type { SiteWeatherWire } from '@raylinea/contracts';
 import {
-  codeWindKmhOf,
+  codeWindOf,
   engineerListOf,
   engineerNoteKeyOf,
   type FormatPack,
-  kmhOf,
   type RoofFacts,
   type RoofScene,
   type SteelCardNote,
   type StudioDocument,
+  steelFaultNamed,
 } from '@raylinea/domain';
-import type { SteelAnswer } from '@raylinea/domain/studio-kernel';
+import { rodsOverPanels, type SteelAnswer } from '@raylinea/domain/studio-kernel';
 import { useMemo, useState } from 'react';
 import { useSameData } from './same-data';
 import { capLegsOf, cleatsOf } from './steel-engineer-made';
@@ -22,6 +22,7 @@ import type {
   EngineerPlace,
   EngineerScreen,
 } from './steel-follow-view';
+import { steelTiedOf } from './steel-tied';
 import { walkNumberOf } from './steel-walks-shown';
 import type { WalkCounted } from './steel-walks-view';
 import type { SiteWeatherRead } from './use-site-weather';
@@ -46,7 +47,7 @@ const unknownOf = (fact: { readonly kind: string; readonly said: WeatherSaid | n
 interface PlaceSaid {
   readonly factory: boolean | null;
   readonly land: EngineerPlace['land'];
-  /** From this code wind, as from a cyclone near, the place is storm country (the pack's `tieFromWindMs`). */
+  /** From this code wind the place is a high wind district (the pack's `tieFromWindMs`); a cyclone near makes it storm country. */
   readonly stormWindMs: number;
 }
 
@@ -54,26 +55,25 @@ interface PlaceSaid {
 function placeOf(wire: SiteWeatherWire | null, said: PlaceSaid): EngineerPlace {
   const facts = weatherFactsOf(wire);
   const { code_wind: wind, cyclones, sea_km: sea, quake_zone: quake } = facts;
-  const windKmh =
-    wind.kind === 'known' && 'bands' in wind.value ? codeWindKmhOf(wind.value.bands) : [];
-  const storms =
-    (cyclones.kind === 'known' && cyclones.value.length > 0) ||
-    windKmh.some((kmh) => kmh >= kmhOf(said.stormWindMs));
+  const known =
+    wind.kind === 'known' && 'bands' in wind.value ? { ...wind, value: wind.value } : null;
+  const range = known === null ? null : codeWindOf(known.value.bands);
   return {
     land: said.land,
-    storms,
+    storms: steelTiedOf(wire, said.stormWindMs),
     codeWind:
-      wind.kind === 'known' && 'bands' in wind.value
-        ? {
+      known === null || range === null
+        ? unknownOf(wind)
+        : {
             kind: 'known',
             value: {
-              kmh: codeWindKmhOf(wind.value.bands),
-              code: wind.value.code,
+              lowKmh: range.lowKmh,
+              highKmh: range.highKmh,
+              code: known.value.code,
               version: codeVersionOf(wire, 'code_wind'),
             },
-            said: wind.said,
-          }
-        : unknownOf(wind),
+            said: known.said,
+          },
     cyclones:
       cyclones.kind === 'known'
         ? {
@@ -123,11 +123,11 @@ function weightOf(
   };
 }
 
-/** The checker's marks the list names, row by row; a row's low edge stands on its own note. */
+/** The checker's marks the list names, row by row; a mark with a note of its own is left to it. */
 function faultsOf(answer: SteelAnswer | null): readonly EngineerFault[] {
   if (answer === null) return [];
   return answer.faults.flatMap((fault): EngineerFault[] => {
-    if (!('row' in fault) || fault.kind === 'low_edge') return [];
+    if (!steelFaultNamed(fault) || fault.kind === 'low_edge') return [];
     const rows = answer.made.rows[fault.row]?.rows ?? [];
     return [{ fault, rows }];
   });
@@ -195,6 +195,12 @@ export function useSteelEngineer(input: {
 }): EngineerScreen | null {
   const { open, document, formats, weather, answer, notes } = input;
   const facts = formats.steel;
+  const rods = useMemo(() => {
+    const own = open && document !== null ? (document.panels?.safety.rods ?? []) : [];
+    if (document === null || own.length === 0) return [];
+    const over = rodsOverPanels(document, input.scene, own);
+    return own.map(({ height }, i) => ({ heightM: height.metres, overM: over[i] ?? null }));
+  }, [open, document, input.scene]);
   const list = useSameData(
     open && document !== null
       ? engineerListOf(document, {
@@ -203,6 +209,7 @@ export function useSteelEngineer(input: {
           walkUnderFreeM: facts.rules.walkUnderFreeM ?? null,
           caps: capLegsOf(answer),
           cleats: cleatsOf(answer),
+          rods,
           soilKgM2Per10Cm: facts.soilKgM2Per10Cm,
           tables: answer?.made.rows.map((table) => table.rows) ?? [],
         })

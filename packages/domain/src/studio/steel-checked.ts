@@ -2,7 +2,7 @@ import type { WalkId } from './steel';
 import type { SteelClash } from './steel-said';
 
 /**
- * What the steel's checker marks (plan §7.5), one kind of fault each: types only, on the
+ * What the steel's checker marks, one kind of fault each: types and their names only, on the
  * index, so the engineer's list names each without reaching the checker (`steel-faults.ts`). A foot's
  * part is one of the maker's own kinds of small part, or a plate, a mat or a base rail's end.
  */
@@ -112,6 +112,16 @@ export type SteelFault =
       readonly mm: number;
       readonly leastMm: number;
     }
+  /**
+   * A table's feet that go into a slab with cables or hollows: bolted, tied, or a slope's hanger bolts.
+   * `cast`: each stands under a leg, so a block can take its place.
+   */
+  | {
+      readonly kind: 'slab_has';
+      readonly row: number;
+      readonly feet: number;
+      readonly cast: boolean;
+    }
   | SteelWalkFault;
 
 export type SteelFaultKind = SteelFault['kind'];
@@ -119,8 +129,18 @@ export type SteelFaultKind = SteelFault['kind'];
 /** A fault of a table: a walkway's faults stand on its own sheet. */
 export type SteelRowFault = Extract<SteelFault, { readonly row: number }>;
 
+/** The marks with a note of their own; the note of the worst places may name any other. */
+export const STEEL_FAULTS_NOTED = [
+  'hold',
+  'slab_has',
+] as const satisfies readonly SteelRowFault['kind'][];
+export type SteelMarkedFault = Exclude<
+  SteelRowFault,
+  { readonly kind: (typeof STEEL_FAULTS_NOTED)[number] }
+>;
+
 /** A fault the engineer's list names by itself: the rows' low edges stand together on their own note. */
-export type SteelListedFault = Exclude<SteelRowFault, { readonly kind: 'low_edge' }>;
+export type SteelListedFault = Exclude<SteelMarkedFault, { readonly kind: 'low_edge' }>;
 
 /** The parts the checker reads as feet: a plate, a mat, a base rail's end, and a roof's own small feet. */
 export type SteelFootPart =

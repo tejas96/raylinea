@@ -1,14 +1,10 @@
 import type { Roof } from './document';
-import { holdsFor, roofMaterialLike } from './panel-holds';
+import { roofHoldsNow } from './panel-held';
+import { roofMaterialLike } from './panel-holds';
 import type { KnownHold } from './panel-layout';
 import type { PanelRow } from './panels';
 import { roofShapeNow } from './roof-levels';
-import {
-  isRoofFixedLike,
-  materialMounting,
-  materialSlopeDeg,
-  type RoofMaterial,
-} from './roof-material';
+import { materialSlopeDeg, type RoofMaterial } from './roof-material';
 import { LEG_FRAMES } from './steel-ready';
 import { lyingOffers } from './steel-ready-lying';
 import {
@@ -145,18 +141,14 @@ export function readyFramesFor(
   facts: ReadyRoofFacts,
 ): ReadyRoof {
   // `other` reads as the material a person said it is like, as the panels read it.
-  const material = roofMaterialLike(roof, facts.floor === undefined ? undefined : [facts.floor]);
+  const floors = facts.floor === undefined ? undefined : [facts.floor];
+  const material = roofMaterialLike(roof, floors);
   if (material === 'other') return { offers: [], none: null, ask: 'like', strays: [] };
   const shape = roofShapeNow(roof, facts.roofFacts);
   const word = shape === 'dome' ? 'no_panels' : (NONE[material] ?? null);
   if (word !== null) return { offers: [], none: word, ask: null, strays: [] };
   const sloped = shape !== 'flat';
-  const like = roof.material?.fixedLike;
-  const mounting = materialMounting(
-    material,
-    like !== undefined && isRoofFixedLike(like) ? like : null,
-  );
-  const allowed = holdsFor(mounting, sloped, material);
+  const allowed = roofHoldsNow(roof, facts.roofFacts, floors);
   const own = rows.filter((row) => row.on === roof.id);
   const held = allowed.filter((hold) => own.some((row) => row.hold === hold));
   const seen: Seen = {

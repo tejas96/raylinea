@@ -171,8 +171,18 @@ export function steelBoltOf(
 }
 
 /**
- * The foot of a hold: a block, a plate bolted to the slab (larger when tall), or a mat under weight. On
- * a roof garden every foot is a raised block standing on the slab, its top `raisedAboveSoilMm` over the
+ * What a frame's feet stand on, as far as it changes them: a roof garden, a slab nothing is drilled into
+ * (`slabUndrilled`), or any other floor.
+ */
+export type SteelGround = 'garden' | 'undrilled' | 'any';
+
+/** Whether a hold's feet are cast with their J-bolts in them: blocks, and any foot of a frame on legs that may not be drilled. */
+const castFeet = (hold: PanelHold, ground: SteelGround): boolean =>
+  hold === 'blocks' || ground === 'garden' || (ground === 'undrilled' && hold !== 'weights');
+
+/**
+ * The foot of a hold: a block, a plate bolted to the slab (larger when tall), or a mat under weight; a
+ * slab nothing is drilled into takes a block where another takes a bolted plate. On a roof garden every foot is a raised block standing on the slab, its top `raisedAboveSoilMm` over the
  * soil with the plate on it in the dry, its J-bolts cast in it: nothing goes through the garden's
  * waterproofing. Its height here is the block's start; the maker sets its height to the soil's depth
  * plus `raisedAboveSoilMm`.
@@ -181,24 +191,24 @@ export function steelFootOf(
   facts: SteelMarketFacts,
   hold: PanelHold,
   band: SteelHeightBand,
-  garden = false,
+  ground: SteelGround = 'any',
 ): SteelFoot {
   const { block, bolt } = facts.foot;
   const plate = hold === 'walk_under' ? bolt.tallPlateMm : bolt.plateMm;
   const plateMm = [plate[0], plate[1], band.plateMm] as const;
   const anchorMm = facts.bolts.anchor.long;
-  if (garden) {
+  if (ground === 'garden') {
     const aboveSoilMm = facts.foot.raisedAboveSoilMm;
     return { kind: 'raised', sizeMm: block.sizeMm, anchorMm, plateMm, aboveSoilMm };
   }
-  if (hold === 'blocks') return { kind: 'block', sizeMm: block.sizeMm, anchorMm, plateMm };
+  if (castFeet(hold, ground)) return { kind: 'block', sizeMm: block.sizeMm, anchorMm, plateMm };
   if (hold === 'weights') return { kind: 'mat', sizeMm: plate, anchorMm: 0, plateMm };
   return { kind: 'bolt', sizeMm: plate, anchorMm: bolt.anchor.long, plateMm };
 }
 
 /**
  * A frame of a ready kind for rows of one hold and one band; `null` where the pack lacks a size.
- * `garden`: its rows stand on a roof garden, on raised blocks (`steelFootOf`).
+ * `ground`: what its rows' feet stand on (`steelFootOf`).
  */
 export function readyFrameOf(
   ready: BandFrame,
@@ -206,7 +216,7 @@ export function readyFrameOf(
   hold: PanelHold,
   band: number,
   id: SteelFrame['id'],
-  garden = false,
+  ground: SteelGround = 'any',
 ): SteelFrame | null {
   const heights = facts.bands[band];
   if (heights === undefined) return null;
@@ -215,7 +225,7 @@ export function readyFrameOf(
   if (parts === null) return null;
   const metres = (value: number) => ({ metres: value, ...SYSTEM });
   // J-bolts cast in a block, or anchors set in the slab under a bolted plate.
-  const anchor = hold === 'blocks' || garden ? facts.bolts.anchor : facts.foot.bolt.anchor;
+  const anchor = castFeet(hold, ground) ? facts.bolts.anchor : facts.foot.bolt.anchor;
   const aluminium = parts.rail?.mat === 'aluminium';
   // An aluminium frame's posts take an SS-304 bolt as a panel's own do (MNRE: SS-304 on aluminium), one a joint.
   const post = aluminium ? { ...facts.bolts.panel_bolt, n: 1 } : facts.bolts.leg_rafter;
@@ -238,7 +248,7 @@ export function readyFrameOf(
     purlins: 2,
     clampShare: { share: facts.clamp.share, ...SYSTEM },
     shield: facts.shield,
-    foot: steelFootOf(facts, hold, heights, garden),
+    foot: steelFootOf(facts, hold, heights, ground),
     ballast: null,
     rail: null,
     slots: facts.slots,

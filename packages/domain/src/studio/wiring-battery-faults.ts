@@ -1,6 +1,6 @@
 import type { StudioDocument } from './document';
 import type { BatteryFacts, StudioWiring, WiredBattery, WiredBox } from './wiring';
-import { backupOf, batteryRefuses } from './wiring-battery';
+import { type Backup, backupOf, batteryHoldsKwh, batteryRefuses } from './wiring-battery';
 import { BATTERY_FAULTS, type BatteryFault, type WiringFault } from './wiring-fault-kinds';
 import type { BoxId } from './wiring-ids';
 import { type BoxPlaceRead, SUNNY_HOURS } from './wiring-place-read';
@@ -51,23 +51,48 @@ function batteryFault(
   return BATTERY_FAULTS.find((fault) => is[fault]) ?? null;
 }
 
-/** Whether a house off the grid has no battery that gives it power by itself. */
-function goesDark({ wiring, read, supply }: BatteryFaultsAsk): boolean {
-  const { batteries = [], grid, boxes, strings } = wiring;
-  if (grid !== 'none' || (boxes.length === 0 && strings.length === 0)) return false;
-  return batteries.every((battery) => {
-    const { joins } = battery;
-    const at = joins === 'ac' ? null : read.boxes.find(({ box }) => box.id === joins.box);
-    return (
-      backupOf(battery, at?.model ?? null, { phases: supply.phases ?? 3, solarKw: 0 }) === null
-    );
-  });
+/** What a battery does with no line to the house; `null`: it gives no power by itself. */
+export function aloneOf(battery: WiredBattery, read: Pick<WiringRead, 'boxes'>): Backup | null {
+  const { joins } = battery;
+  const at = joins === 'ac' ? null : read.boxes.find(({ box }) => box.id === joins.box);
+  // Whether it gives power, and for how long, hangs on neither the phases nor the sun.
+  return backupOf(battery, at?.model ?? null, { phases: 3, solarKw: 0 });
 }
 
-/** What is wrong with the batteries, and with a house off the grid that none of them feeds. */
+/** What holds up a house that no line comes to: each inverter whose battery does, and `ac` for one on the AC side. */
+export const houseHoldersOf = (
+  { batteries = [] }: Pick<StudioWiring, 'batteries'>,
+  read: Pick<WiringRead, 'boxes'>,
+): ReadonlySet<BoxId | 'ac'> =>
+  new Set(
+    batteries
+      .filter((battery) => aloneOf(battery, read) !== null)
+      .map(({ joins }) => (joins === 'ac' ? joins : joins.box)),
+  );
+
+/** Of the panels' full power, a battery that takes less than this many hours is far too small (ours, confirm). */
+const SUN_LEAST_HOURS = 1;
+
+/** What is wrong with a house off the grid: nothing holds it up, or its battery is far too small for its panels. */
+function offGridFaults({ wiring, read }: BatteryFaultsAsk): readonly WiringFault[] {
+  const { batteries = [], grid, boxes, strings } = wiring;
+  if (grid !== 'none' || (boxes.length === 0 && strings.length === 0)) return [];
+  if (houseHoldersOf(wiring, read).size === 0) return [{ kind: 'no_battery' }];
+  const { panelKw } = read;
+  let kwh = 0;
+  for (const battery of batteries) {
+    const holds = batteryHoldsKwh(battery);
+    // A silent datasheet tells nothing.
+    if (holds === null) return [];
+    kwh += holds;
+  }
+  return kwh < panelKw * SUN_LEAST_HOURS ? [{ kind: 'small_battery', panelKw, kwh }] : [];
+}
+
+/** What is wrong with the batteries, and with a house off the grid that they do not feed, or hardly. */
 export function batteryFaults(ask: BatteryFaultsAsk): readonly WiringFault[] {
   const { batteries = [] } = ask.wiring;
-  const none: readonly WiringFault[] = goesDark(ask) ? [{ kind: 'no_battery' }] : [];
+  const none = offGridFaults(ask);
   if (batteries.length === 0) return none;
   const overWalks = new Set(
     onBoxesOf(ask.document).flatMap(({ thing, what }) =>

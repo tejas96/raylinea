@@ -33,6 +33,21 @@ export function steelRemoved(document: StudioDocument): StudioDocument {
   return rest;
 }
 
+/** No steel under `rows`: every other row keeps its own; with no row left whose panels stand, the design has none. */
+export function steelRemovedUnder(
+  document: StudioDocument,
+  rows: readonly string[],
+): StudioDocument {
+  const { steel } = document;
+  if (steel === undefined) return document;
+  const kept = steel.rows.filter((own) => !rows.includes(own.row));
+  const standing = new Set(panelsOf(document).rows.map((row) => row.id));
+  if (!kept.some((own) => standing.has(own.row))) return steelRemoved(document);
+  return kept.length === steel.rows.length
+    ? document
+    : { ...document, steel: { ...steel, rows: kept } };
+}
+
 /** How many rows of the design have steel. */
 export const steelRowCount = (document: StudioDocument | null): number =>
   document?.steel?.rows.length ?? 0;

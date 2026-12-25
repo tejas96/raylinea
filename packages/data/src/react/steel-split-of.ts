@@ -14,6 +14,7 @@ import {
   slabJointCutOf,
   steelSplitAtJoint,
 } from '@raylinea/domain';
+import { roofOnSlab } from '@raylinea/domain/studio-kernel';
 import { aKey } from '../client/creation-key';
 import type { PanelsCommit } from './panels-commit';
 import type { SteelTapsDrawn } from './steel-drawn';
@@ -39,7 +40,10 @@ function rowCutOf(document: StudioDocument, row: PanelRow, notHere: readonly str
   const spec = document.panels?.kinds.find((kind) => kind.id === row.kind)?.spec;
   const size = spec === undefined ? null : panelSizeOf(spec, row.way);
   const floor = document.steel?.floors.find((one) => one.on === row.on && one.side === undefined);
-  if (size === null) return null;
+  const roof = document.roofs.find((one) => one.id === row.on);
+  // A roof made of sheets now has no slab to part: the joint marked before stays kept and is not asked.
+  const slab = roof !== undefined && roofOnSlab(roof, document.steel?.floors);
+  if (size === null || !slab) return null;
   const lay = rowLayOf(row, size);
   for (const [i, joint] of (floor?.joints ?? []).entries()) {
     const key = `${row.id}|${row.on}|${i}`;

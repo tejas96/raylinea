@@ -31,29 +31,57 @@ export interface ClampLine {
   readonly tier: number;
 }
 
-/** Where the purlins of one tier hold its panels: the one rule a hand's purlins are written by too. */
-const tierPurlins = (ask: SteelRowAsk, band: SteelBand, tier: number): number[] =>
-  purlinsUnderTier(
-    ask.frame,
-    band.size,
-    band.holeSpacingM,
-    tierLowOf(band, tier),
-    ask.frame.purlins,
+/** Where `n` purlins of one tier hold its panels: the one rule a hand's purlins are written by too. */
+const tierPurlins = (ask: SteelRowAsk, band: SteelBand, tier: number, n: number): number[] =>
+  purlinsUnderTier(ask.frame, band.size, band.holeSpacingM, tierLowOf(band, tier), n);
+
+/** The purlins under one tier, lowest first: a hand's, where it placed them under the tier, else its own. */
+function tierUnder(ask: SteelRowAsk, band: SteelBand, tier: number): Pick<RunBar, 's' | 'id'>[] {
+  const hand = ask.hand?.purlins;
+  if (hand === undefined)
+    return tierPurlins(ask, band, tier, ask.frame.purlins).map((s) => ({ s, id: null }));
+  const low = tierLowOf(band, tier);
+  return hand
+    .map(({ at, id }) => ({ s: at, id }))
+    .filter(({ s }) => s >= low && s <= low + band.size.upM)
+    .sort((p, q) => p.s - q.s);
+}
+
+/** What `read` gives for each tier of each band, in order. */
+const eachTier = <Got>(
+  bands: readonly SteelBand[] | undefined,
+  read: (band: SteelBand, tier: number) => Got,
+): Got[] =>
+  (bands ?? []).flatMap((band) =>
+    Array.from({ length: band.tiers }, (_, tier) => read(band, tier)),
   );
 
-/** The purlins under one tier: a hand's, where it placed them under the tier, else the tier's own. */
-function tierUnder(ask: SteelRowAsk, band: SteelBand, tier: number): number[] {
-  const hand = ask.hand?.purlins;
-  if (hand === undefined) return tierPurlins(ask, band, tier);
-  const low = tierLowOf(band, tier);
-  return hand.map(({ at }) => at).filter((s) => s >= low && s <= low + band.size.upM);
+/**
+ * Where a table's purlins stand up it from its low edge, `n` under each tier of every row it joins: what
+ * a hand writes down. One place where two rows ask the same.
+ */
+export function purlinPlacesOf(ask: SteelRowAsk, n: number = ask.frame.purlins): number[] {
+  const places = eachTier(ask.sides[0]?.bands, (band, tier) => tierPurlins(ask, band, tier, n));
+  return places
+    .flat()
+    .sort((p, q) => p - q)
+    .filter((s, i, all) => i === 0 || s - (all[i - 1] as number) >= MEET_M);
 }
+
+/** How many purlins stand under each tier of a table, side by side. */
+export const purlinCountsOf = (ask: SteelRowAsk): number[] =>
+  ask.sides.flatMap(({ bands }, k) => {
+    const own = askOnSide(ask, k);
+    return eachTier(bands, (band, tier) => tierUnder(own, band, tier).length);
+  });
 
 type Stretch = { readonly x0: number; readonly x1: number };
 
-/** Purlins and the lines their clamps stand on: a hand's places, or each tier's own. */
+/**
+ * Purlins and the lines their clamps stand on: a hand's places, or each tier's own. Each runs under the
+ * panels it holds; one a hand placed under no panel of the table runs the whole run.
+ */
 export function purlinsOf(ask: SteelRowAsk, bands: readonly SteelBand[], run: Stretch) {
-  const hand = ask.hand?.purlins;
   const clamps: ClampLine[] = [];
   const bars: RunBar[] = [];
   for (const band of bands) {
@@ -64,19 +92,23 @@ export function purlinsOf(ask: SteelRowAsk, bands: readonly SteelBand[], run: St
     };
     for (let tier = 0; tier < band.tiers; tier++) {
       const under = tierUnder(ask, band, tier);
-      if (hand === undefined) bars.push(...under.map((s) => ({ s, ...along, id: null })));
+      bars.push(...under.map((one) => ({ ...one, ...along })));
       // Clamps hold a tier on its outer purlins.
-      const ends = under.length === 0 ? [] : [under[0] as number, under.at(-1) as number];
+      const ends = under.length === 0 ? [] : [under[0]?.s as number, under.at(-1)?.s as number];
       if (ask.frame.hold === 'clamps')
         clamps.push(...[...new Set(ends)].map((s) => ({ s, band, tier })));
     }
   }
   const gapM = Math.max(0, ...bands.map((band) => band.gapM));
-  const lines =
-    hand === undefined
-      ? joinedBars(bars, gapM)
-      : hand.map(({ at, id }): RunBar => ({ s: at, x0: run.x0, x1: run.x1, id }));
-  return { bars: lines.sort((p, q) => p.s - q.s), clamps };
+  const holding = new Set(
+    eachTier(ask.sides[0]?.bands, (band, tier) =>
+      tierUnder(ask, band, tier).map(({ id }) => id),
+    ).flat(),
+  );
+  const free = (ask.hand?.purlins ?? [])
+    .filter(({ id }) => !holding.has(id))
+    .map(({ at, id }): RunBar => ({ s: at, x0: run.x0, x1: run.x1, id }));
+  return { bars: [...joinedBars(bars, gapM), ...free].sort((p, q) => p.s - q.s), clamps };
 }
 
 /** Purlins this near each other, up the table or along it, meet. */
@@ -88,7 +120,7 @@ function joinedBars(bars: readonly RunBar[], gapM: number): RunBar[] {
   const nearM = gapM + MEET_M;
   for (const bar of [...bars].sort((p, q) => p.x0 - q.x0)) {
     const at = joined.findIndex(
-      (one) => Math.abs(one.s - bar.s) < MEET_M && bar.x0 <= one.x1 + nearM,
+      (one) => one.id === bar.id && Math.abs(one.s - bar.s) < MEET_M && bar.x0 <= one.x1 + nearM,
     );
     const one = joined[at];
     if (one === undefined) joined.push(bar);

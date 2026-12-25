@@ -95,9 +95,10 @@ export function useSteelViews(input: {
   const { walks } = input;
   const screw = steelFixingName('screw', formats.steel.fixings.screw);
   const walkParts = useMemo(() => steelWalkPartsOf(walks, screw), [walks, screw]);
+  const unweighed = input.steels.own?.unweighed ?? false;
   const parts = useMemo(
-    () => (partsBase === null ? null : { ...partsBase, walks: walkParts, price }),
-    [partsBase, walkParts, price],
+    () => (partsBase === null ? null : { ...partsBase, unweighed, walks: walkParts, price }),
+    [partsBase, unweighed, walkParts, price],
   );
 
   const { facts, latitude } = input;

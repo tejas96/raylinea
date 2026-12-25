@@ -1,13 +1,12 @@
 import type { StudioDocument } from './document';
-import { roofMaterialLike } from './panel-holds';
+import { roofMaterialLike, roofOnSlab } from './panel-holds';
 import { panelsOf } from './panels-edit';
 import type { RoofMaterial } from './roof-material';
 import type { SteelFrame, SteelFrameId, SteelLimits, SteelReady, StudioSteel } from './steel';
 import { SOIL_START_MM, STUB_START_MM } from './steel-ask-starts';
 import { steelRowsStanding } from './steel-away';
 import { floorOn } from './steel-card';
-import type { EngineerLeg, EngineerNote } from './steel-engineer-notes';
-import { floorIsSlab } from './steel-floor-asks';
+import type { EngineerLeg, EngineerNote, EngineerRod } from './steel-engineer-notes';
 import { handSidesOf } from './steel-hand-side';
 import type { SteelCardNote } from './steel-notes';
 import { frameMaterialOf, rowsOnFrames } from './steel-own-frames';
@@ -107,6 +106,8 @@ export interface EngineerInput {
   readonly caps: readonly EngineerLeg[];
   /** The legs' cleat plates as the maker made them, the bolts of one joint and their size; `null`: none. */
   readonly cleats: Omit<Extract<EngineerNote, { kind: 'cleats' }>, 'kind'> | null;
+  /** The lightning rods put up with the panels. */
+  readonly rods: readonly EngineerRod[];
   /** Wet soil on a roof garden, kilos on a square metre for each 10 cm of it (the pack's). */
   readonly soilKgM2Per10Cm: number;
   /**
@@ -140,7 +141,7 @@ function startsOf(frames: readonly SteelFrame[], document: StudioDocument): Engi
     panelsOf(document).rows.flatMap((row) => (onSteel.has(row.id) ? [row.on] : [])),
   );
   const slabs = document.roofs
-    .filter((roof) => steelRoofs.has(roof.id) && floorIsSlab(roofMaterialLike(roof, steel?.floors)))
+    .filter((roof) => steelRoofs.has(roof.id) && roofOnSlab(roof, steel?.floors))
     .map((roof) => floorOn(document, roof.id));
   const has: Record<EngineerStart, boolean> = {
     sizes: !handed('sizes') && frames.some((frame) => Object.values(frame.parts).some(system)),
@@ -198,11 +199,9 @@ const raisedFeet = (frames: readonly SteelFrame[], document: StudioDocument): bo
       handSidesOf(hand).some((side) => side.feet?.some((one) => one.foot.kind === 'raised')),
   );
 
-/** The notes a frame's own kind raises: weights, rail-less, a cable's pull, an in-roof kit, a pergola. */
+/** The notes a frame's own kind raises: rail-less, a cable's pull, an in-roof kit, a pergola. */
 function kindNotes(frames: readonly SteelFrame[], document: StudioDocument): EngineerNote[] {
   const notes: EngineerNote[] = [];
-  if (frames.some((frame) => frame.ready === 'weights' && frame.ballast === null))
-    notes.push({ kind: 'weights' });
   const railless = frames.find((frame) => frame.railless !== undefined)?.railless;
   if (railless !== undefined) {
     const { sheetLeastMm, ribMostMm } = railless;
@@ -252,7 +251,7 @@ function capsNote(document: StudioDocument, legs: readonly EngineerLeg[]): Engin
   return { kind: 'caps', legs, stubMm: [long, wide], said: floor !== undefined };
 }
 
-/** The notes of what stands round the steel: walkways, column-stub caps, a coat made good by others. */
+/** The notes of what stands round the steel: lightning rods, walkways, column-stub caps, a coat made good by others. */
 function roundNotes(document: StudioDocument, input: EngineerInput): EngineerNote[] {
   const steel = document.steel;
   const walks = steel?.walks.length ?? 0;
@@ -263,6 +262,7 @@ function roundNotes(document: StudioDocument, input: EngineerInput): EngineerNot
   );
   return [
     ...(input.cleats === null ? [] : [{ kind: 'cleats', ...input.cleats } as const]),
+    ...(input.rods.length > 0 ? [{ kind: 'rods', rods: input.rods } as const] : []),
     ...(walks > 0 ? [{ kind: 'walks', count: walks } as const] : []),
     ...(caps === null ? [] : [caps]),
     ...(soil === null ? [] : [soil]),

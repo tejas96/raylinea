@@ -48,6 +48,8 @@ export const PANEL_WAY_MAX_M = 5;
 export const PANEL_ROD_MAX_M = 20;
 /** The least a person sets a lightning rod to, on a slider or typed: a shorter mast guards nothing (ours, confirm). */
 export const PANEL_ROD_LEAST_M = 1;
+/** Where a lightning rod's slider ends, in every step that sets it. */
+export const PANEL_ROD_SLIDE_M = 10;
 export const PANEL_LINE_MAX_M = 5;
 export const PANELS_WANTED_MAX = 100_000;
 export const PANELS_ASKED_KWP_MAX = 100_000;

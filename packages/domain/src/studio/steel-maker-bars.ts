@@ -153,14 +153,17 @@ function purlins(
   const xs = lines.map((line) => line.x);
   const spots = joinSpots(xs, xs);
   const used: number[] = [];
+  /** Each purlin's joins by hand that none of its bars takes. */
+  const off = new Map<PartId, readonly number[]>();
   for (const bar of run.bars) {
     const [from, to] = [bar.x0 - BAR_PAST_M, bar.x1 + BAR_PAST_M];
     const forced = joinsOf(run, bar.id);
     const kept = joinsKept(from, to, forced, run.least);
-    // A join one side cannot take, the other cannot either: said once, as side 0 measures it.
-    if (bar.id !== null && run.side === 0)
-      for (const at of forced.filter((x) => !kept.includes(x)))
-        notes.push({ kind: 'join_off', purlin: bar.id, at });
+    if (bar.id !== null)
+      off.set(
+        bar.id,
+        (off.get(bar.id) ?? forced).filter((x) => !kept.includes(x)),
+      );
     const cuts = barCuts(from, to, spots, run.barM, used, kept, run.least);
     const purlinBar = { s: bar.s, h: -sizeH(purlin) / 2, kind: 'purlin', size: purlin } as const;
     barRun(pieces, run, purlinBar, cuts, notes);
@@ -179,6 +182,10 @@ function purlins(
         });
     });
   }
+  // A join one side cannot take, the other cannot either: said once, as side 0 measures it.
+  if (run.side === 0)
+    for (const [purlin, joins] of off)
+      for (const at of joins) notes.push({ kind: 'join_off', purlin, at });
   if (frame.hold === 'bolts') panelBolts(pieces, run);
   else for (const line of run.clamps) clampsOn(pieces, run, line);
 }

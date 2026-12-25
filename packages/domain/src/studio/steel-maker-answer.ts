@@ -1,8 +1,7 @@
 import type { SteelMarketFacts } from '../format/steel-facts';
 import type { StudioDocument } from './document';
-import { holdsFor } from './panel-holds';
-import { roofMountingOf } from './panel-room';
-import { type RoofFacts, roofSloped } from './roof-levels';
+import { roofHoldsNow } from './panel-held';
+import type { RoofFacts } from './roof-levels';
 import { roofSceneOf } from './roof-scene-build';
 import { roofsWorked } from './roof-worked';
 import type { StudioSteel } from './steel';
@@ -86,8 +85,7 @@ export function steelAnswerOf(ask: SteelAsk): SteelAnswer {
   const { feet, tables } = steelFeetOf(made, asks);
   const holdsOf = (roof: number) => {
     const own = document.roofs[roof];
-    const material = site.roofs[roof]?.material ?? 'other';
-    return own === undefined ? [] : holdsFor(roofMountingOf(own), roofSloped(own, facts), material);
+    return own === undefined ? [] : roofHoldsNow(own, facts, steel.floors);
   };
   const faults = steelFaultsOf({ made, site, asks, spanSlackM: SPAN_SLACK_M, holdsOf });
   if (ask.rows !== undefined)
