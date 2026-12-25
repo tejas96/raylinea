@@ -67,6 +67,11 @@
           "allow": ["forms", "config"]
         }
       },
+      "app-site": {
+        "dependencies": {
+          "allow": []
+        }
+      },
       "app-web": {
         "dependencies": {
           "allow": [
