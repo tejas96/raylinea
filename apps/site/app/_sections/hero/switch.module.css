@@ -1,0 +1,106 @@
+.switch {
+  position: absolute;
+  z-index: 3;
+  top: 40%;
+  left: clamp(18px, 4vw, 52px);
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  color-scheme: light;
+  color: var(--foreground);
+}
+.scene {
+  --size: 34px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--size);
+  padding: 2px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 50%);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 18%);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+/* The finger gets more room than the eye sees. */
+.scene::after {
+  position: absolute;
+  inset: -5px -6px;
+  content: "";
+}
+.scene img {
+  flex: none;
+  width: calc(var(--size) - 4px);
+  height: calc(var(--size) - 4px);
+  border-radius: 50%;
+  opacity: 0.82;
+  transition: opacity 0.3s;
+}
+.scene > span {
+  overflow: hidden;
+}
+.name {
+  display: block;
+  padding: 0 11px 0 8px;
+  white-space: nowrap;
+}
+.scene:is([aria-pressed="true"], :hover) {
+  background: #fff;
+}
+.scene:is([aria-pressed="true"], :hover) img {
+  opacity: 1;
+}
+.scene[aria-busy="true"] img {
+  animation: wait 0.9s ease-in-out infinite alternate;
+}
+@keyframes wait {
+  to {
+    opacity: 0.35;
+  }
+}
+.message {
+  max-width: 200px;
+  font-size: 13px;
+}
+.message:not(:empty) {
+  padding: 7px 13px;
+  border-radius: 14px;
+  background: var(--card);
+}
+
+@media (max-width: 720px) {
+  .switch {
+    top: 30%;
+    left: 4vw;
+    gap: 12px;
+  }
+  .scene {
+    --size: 32px;
+  }
+  .scene::after {
+    inset: -6px;
+  }
+}
+@media (max-width: 720px) and (max-height: 660px) {
+  .switch {
+    top: 35%;
+    gap: 10px;
+  }
+  .scene {
+    --size: 28px;
+    font-size: 12px;
+  }
+  .scene::after {
+    inset: -5px -8px;
+  }
+}
+@media (max-height: 500px) {
+  .switch {
+    top: 32%;
+  }
+  .scene {
+    --size: 30px;
+  }
+}

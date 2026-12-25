@@ -1,0 +1,86 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 208px);
+  gap: 10px;
+}
+.card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 294px;
+  overflow: hidden;
+  border-radius: 16px;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+.card:disabled {
+  cursor: default;
+}
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.card:not(:disabled):hover img {
+  transform: scale(1.05);
+}
+.cardText {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  gap: 1px;
+  padding: 56px 14px 13px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 78%));
+}
+.cardText span {
+  font-size: 13px;
+  opacity: 0.85;
+}
+.soon {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  right: 10px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: rgb(0 0 0 / 62%);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.cardText b {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Three narrow cards side by side on a phone. */
+.cards[data-small="true"] {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+[data-small="true"] .card {
+  height: 132px;
+}
+[data-small="true"] .cardText {
+  padding: 40px 9px 9px;
+}
+[data-small="true"] .cardText b {
+  font-size: 13px;
+}
+[data-small="true"] .cardText span {
+  display: none;
+}
+[data-small="true"] .soon {
+  top: 6px;
+  right: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card img {
+    transition: none;
+  }
+}

@@ -1,12 +1,88 @@
 {
-  "locale": { "label": "हिन्दी", "dir": "ltr", "status": "published" },
+  "locale": {
+    "label": "हिन्दी",
+    "dir": "ltr",
+    "status": "published"
+  },
   "messages": {
-    "Accessibility": { "language": "भाषा", "appearance": "थीम", "skip": "मुख्य सामग्री पर जाएँ" },
+    "Accessibility": {
+      "appearance": "थीम",
+      "skip": "मुख्य सामग्री पर जाएँ"
+    },
     "Home": {
-      "greeting": "नमस्ते दुनिया",
       "title": "Raylinea",
       "description": "फ़ोन पर 3D में सोलर सिस्टम डिज़ाइन करें। छत पर छाया देखें, पैनल लगाएँ और उसी डिज़ाइन से ड्रॉइंग, सामग्री की सूची और ग्राहक के लिए प्रस्ताव बनाएँ।",
       "imageAlt": "Raylinea का लोगो"
+    },
+    "Hero": {
+      "titles": {
+        "start": "डिज़ाइन करें। बेचें।\nबनाएँ।",
+        "shade": "बनाने से पहले\nहर छाया देखें।",
+        "proposal": "पहली छत से\nफ़ाइनल प्रस्ताव तक।",
+        "campus": "हर रुकावट मिली।\nहर पैनल लगा।"
+      },
+      "line": "सोलर EPC कंपनियों के लिए 3D डिज़ाइन सॉफ़्टवेयर।",
+      "header": {
+        "menu": "मेन्यू",
+        "trial": "मुफ़्त ट्रायल शुरू करें",
+        "studio": "स्टूडियो",
+        "groundMount": "ग्राउंड माउंट",
+        "plants": "ऑपरेशन",
+        "pricing": "कीमत",
+        "projects": "प्रोजेक्ट",
+        "soon": "जल्द",
+        "language": "भाषा"
+      },
+      "scenes": {
+        "label": "प्रोजेक्ट का प्रकार",
+        "residential": "रेज़िडेंशियल",
+        "commercial": "कमर्शियल",
+        "failed": "यह सीन नहीं खुला। फिर कोशिश करें।"
+      },
+      "house": {
+        "picture": "पानी के पास काला घर, जिसकी छत पर सोलर पैनल हैं",
+        "start": "दिन शुरू करें",
+        "time": "दिन का समय",
+        "drag": "सूरज को खींचें",
+        "power": "अभी की पावर",
+        "design": "उदाहरण: {count} पैनल, {size} kW",
+        "emptyDesign": "उदाहरण डिज़ाइन",
+        "steps": "डिज़ाइन के चरण",
+        "scan": "स्कैन",
+        "sun": "धूप",
+        "panels": "पैनल",
+        "wiring": "वायरिंग",
+        "tree": "पेड़ की छाया",
+        "chimney": "चिमनी की छाया",
+        "loss": "छाया: {percent}% कम पावर"
+      },
+      "campus": {
+        "picture": "झील के पास चार औद्योगिक इमारतें, जिनकी छतों पर सोलर पैनल हैं",
+        "line": "स्कैन लाइन",
+        "drag": "स्कैन को खींचें",
+        "power": "सिस्टम साइज़",
+        "design": "उदाहरण: {count} पैनल, 4 छतें",
+        "emptyDesign": "उदाहरण डिज़ाइन",
+        "roof": "{height} m ऊँची · {count} पैनल",
+        "views": "दृश्य",
+        "lidar": "LiDAR",
+        "both": "दोनों",
+        "built": "तैयार",
+        "again": "फिर चलाएँ"
+      },
+      "pages": {
+        "studio": "3D स्टूडियो",
+        "studioLine": "छत, छाया, पैनल और वायरिंग",
+        "papers": "BOM और ड्रॉइंग",
+        "papersLine": "SLD, लेआउट और सामान की सूची",
+        "proposals": "प्रस्ताव",
+        "proposalsLine": "लिंक, जो आपका ग्राहक खोल सके",
+        "crm": "CRM",
+        "crmLine": "लीड, विज़िट और काम",
+        "residentialLine": "घर और विला",
+        "commercialLine": "फ़ैक्टरी और दफ़्तर",
+        "groundLine": "ज़मीन पर सोलर"
+      }
     }
   }
 }
