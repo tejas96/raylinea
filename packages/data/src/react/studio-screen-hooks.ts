@@ -22,6 +22,7 @@ export type {
   ObjectLengthShown,
   ObjectPicked,
   ObjectShown,
+  ObjectStands,
   ObjectsDrawn,
   ObjectsMoves,
   ObjectsScreen,

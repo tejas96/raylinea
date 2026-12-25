@@ -228,12 +228,12 @@ const ROOF_WORDS = /\b(roof|terrace)\b/i;
 const PLAN_WORDS = /\bplan\b/i;
 const WORD = /\S+/g;
 
-/** What a PDF page holds, for the pick: its lines and walls, its words, its largest picture. */
+/** What a PDF page holds, for the pick: its lines and walls, its words, its pictures. */
 export function pdfPageOf(
   page: number,
   lines: readonly PlanLine[],
   text: string,
-  pictureShare: number,
+  pictures: Pick<PdfPage['count'], 'pictureShare' | 'picturesShare'>,
   diagonal: number,
 ): PdfPage {
   const drawn = planLinesDrawnOf(lines, PLAN_LINES_MAX);
@@ -252,7 +252,7 @@ export function pdfPageOf(
       closedLines: kept.filter((line) => line.closed).length,
       longLines: walls.length,
       words: text.match(WORD)?.length ?? 0,
-      pictureShare,
+      ...pictures,
       namesRoof: ROOF_WORDS.test(text),
       namesPlan: PLAN_WORDS.test(text),
     },

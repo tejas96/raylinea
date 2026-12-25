@@ -14,6 +14,7 @@ import type {
   ObjectSwitch,
   ObjectsStepState,
   ObjectTab,
+  RoofName,
   SetMetres,
   SightAt,
   ThingFrame,
@@ -224,20 +225,19 @@ export interface ObjectsMoves {
 }
 
 /**
- * What the 3D scene draws of the step, which moves with the model (a roof's height in hand): its
- * own fields of the studio, so the step's view stays one object through a slide.
- */
-/**
- * Where the picked thing stands (the POC's Height info): on a roof or the ground, its base over the
- * ground, and its top.
+ * Where the thing in hand stands (the POC's Height info), the copy waiting to be placed or the picked
+ * one: its roof, or `null` on the ground, its base over the ground, and its top.
  */
 export interface ObjectStands {
-  readonly onRoof: boolean;
+  readonly roof: RoofName | null;
   readonly baseM: number;
   readonly topM: number;
 }
 
-/** Measure as the plan draws it (the POC's Dist): its points, and the length between two. */
+/**
+ * What the 3D scene draws of the step, which moves with the model (a roof's height in hand): its
+ * own fields of the studio, so the step's view stays one object through a slide.
+ */
 export interface ObjectsDrawn {
   readonly shown: readonly ObjectShown[];
   /** Where the scan's shade is cut in 3D: each found thing turned to cast none. */
@@ -263,7 +263,7 @@ export interface ObjectsScreen {
   /** The + list's kinds in the tab in hand, the last used first. */
   readonly kinds: readonly ObjectKind[];
   readonly picked: ObjectPicked | null;
-  /** Where the picked thing stands; `null` with nothing picked. */
+  /** Where the thing in hand stands; `null` with none. */
   readonly stands: ObjectStands | null;
   readonly note: ObjectsNote | null;
   readonly rows: ObjectRows;

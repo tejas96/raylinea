@@ -1,5 +1,5 @@
 import type { StudioDocument } from './document';
-
+import { foundThingsLinedUp } from './found-things';
 import type { GroundPoint } from './ground';
 import { LINE_UP_LIFT_MAX_M, LINE_UP_STEP_M, type SiteLineUp } from './site-data';
 
@@ -139,10 +139,7 @@ const clamp = (metres: number, max: number) => Math.max(-max, Math.min(max, toSt
  * The line-up in force: the person's, else the studio's own (`automatic`, from the straight-down
  * picture's edges), else none — the map where the data laid it.
  */
-export function lineUpOf(
-  document: StudioDocument,
-  automatic: SiteLineUp | null = null,
-): SiteLineUp {
+export function lineUpOf(document: StudioDocument, automatic: SiteLineUp | null): SiteLineUp {
   return document.site?.lineUp ?? automatic ?? NO_LINE_UP;
 }
 
@@ -155,7 +152,7 @@ export function linedUp<P extends GroundPoint>(point: P, lineUp: SiteLineUp): P 
 export function lineUpLifted(
   document: StudioDocument,
   lift: number,
-  automatic: SiteLineUp | null = null,
+  automatic: SiteLineUp | null,
 ): StudioDocument {
   const now = lineUpOf(document, automatic);
   return withLineUp(document, { ...now, lift: clamp(lift, LINE_UP_LIFT_MAX_M) }, automatic);
@@ -169,7 +166,7 @@ export function lineUpLifted(
 export function lineUpNudged(
   document: StudioDocument,
   way: GroundPoint,
-  automatic: SiteLineUp | null = null,
+  automatic: SiteLineUp | null,
   steps = 1,
 ): StudioDocument {
   const now = lineUpOf(document, automatic);
@@ -193,7 +190,7 @@ export function lineUpNudged(
 export function lineUpDragged(
   document: StudioDocument,
   to: GroundPoint,
-  automatic: SiteLineUp | null = null,
+  automatic: SiteLineUp | null,
 ): StudioDocument {
   const now = lineUpOf(document, automatic);
   return withLineUp(
@@ -207,14 +204,17 @@ export function lineUpDragged(
   );
 }
 
-/** Back to automatic: the person's line-up goes. */
-export function lineUpCleared(document: StudioDocument): StudioDocument {
+/** Back to automatic: the person's line-up goes, and what was found on the map follows it. */
+export function lineUpCleared(
+  document: StudioDocument,
+  automatic: SiteLineUp | null,
+): StudioDocument {
   if (document.site?.lineUp === undefined) return document;
-  const { lineUp: _gone, ...site } = document.site;
-  return { ...document, site };
+  const { lineUp: was, ...site } = document.site;
+  return { ...foundThingsLinedUp(document, was, automatic ?? NO_LINE_UP), site };
 }
 
-/** A line-up back where the studio lays the map by itself is no line-up of the person's. */
+/** The map lined up as said, and what was found on it with it. A line-up back where the studio lays the map by itself is no line-up of the person's. */
 function withLineUp(
   document: StudioDocument,
   lineUp: SiteLineUp,
@@ -224,14 +224,16 @@ function withLineUp(
   const near = (a: number, b: number) => Math.abs(a - b) < LINE_UP_STEP_M / 2;
   const still =
     near(lineUp.east, own.east) && near(lineUp.north, own.north) && near(lineUp.lift, own.lift);
-  if (still) return lineUpCleared(document);
+  if (still) return lineUpCleared(document, automatic);
   const was = document.site?.lineUp;
   const same =
     was !== undefined &&
     near(was.east, lineUp.east) &&
     near(was.north, lineUp.north) &&
     near(was.lift, lineUp.lift);
-  return same ? document : { ...document, site: { ...document.site, lineUp } };
+  if (same) return document;
+  const things = foundThingsLinedUp(document, lineUpOf(document, automatic), lineUp);
+  return { ...things, site: { ...document.site, lineUp } };
 }
 
 /** The key's two ends: the low and the high of the map near the roofs, in metres above the ground. */

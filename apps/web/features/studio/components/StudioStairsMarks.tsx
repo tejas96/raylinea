@@ -27,6 +27,7 @@ export function StudioStairsMarks({
   words,
   press,
   fingerAt,
+  shows,
   placeAgain,
 }: {
   studio: SunlessStudio;
@@ -34,6 +35,8 @@ export function StudioStairsMarks({
   press: ReturnType<typeof useRoofPress>;
   /** The ground under a point of the screen, and a finger's half-width to its side. */
   fingerAt: (clientX: number, clientY: number) => FingerAt;
+  /** Focus mode: false in a job whose taps and drags land on the roof itself. */
+  shows: boolean;
   /** Lays the marks again where the camera last put them: a glide's step moves only its mark. */
   placeAgain: () => void;
 }) {
@@ -42,7 +45,7 @@ export function StudioStairsMarks({
   const still = useReducedMotion();
   // Moved from the row, or by Undo, the mark glides there; a drag holds it where the hand is.
   const at = studio.stairs?.at ?? NOWHERE;
-  const drawn = studio.stairs !== null && studio.view === 'top';
+  const drawn = shows && studio.stairs !== null && studio.view === 'top';
   useGlide(holder, at, { glide: !still && !studio.stairsHeld, drawn, moved: placeAgain });
   const { stairs, stairsLanding: landing, stairsHeld: held } = studio;
   // The stairs are the top view's, as the setback line is.

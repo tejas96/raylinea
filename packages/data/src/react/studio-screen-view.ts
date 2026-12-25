@@ -9,8 +9,7 @@ import type {
   RoofDayShade,
   RoofName,
   RoofSunlight,
-  SiteFit,
-  SiteFitLine,
+  SiteFitSaid,
   SiteLineUp,
   SiteReads,
   SiteSay,
@@ -172,11 +171,8 @@ export interface StudioScreen
     readonly showStraightDown: (on: boolean) => void;
     readonly setFloors: (floorsAbove: number) => void;
     readonly heightOf: (design: StudioDocument, index: number) => number | null;
-    /** The one line the open sheet says of the map (board G21, G22); `null` when it says none. */
-    readonly fitOf: (
-      roof: number,
-      metres: number,
-    ) => (SiteFit & { readonly line: SiteFitLine }) | null;
+    /** The one line the open sheet says of the map; `null` when it says none. */
+    readonly fitOf: (roof: number, metres: number) => SiteFitSaid | null;
   };
   /** Line up the picture: the straight-down picture under the roofs in 2D. */
   readonly lineUp: LineUpScreen;

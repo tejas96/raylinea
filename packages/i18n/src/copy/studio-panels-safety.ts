@@ -21,6 +21,7 @@ const SAFETY = {
   railWall: /*i18n*/ { id: 'This edge has a wall.' },
   addRail: /*i18n*/ { id: 'Add a rail' },
   setWall: /*i18n*/ { id: 'Set its height' },
+  seeHeight: /*i18n*/ { id: 'Check the height' },
   long: /*i18n*/ { id: '{length} long' },
   standing: /*i18n*/ { id: '{count, number} on the roof' },
 } as const;
@@ -70,8 +71,9 @@ export function studioPanelsSafetyWords(t: T) {
     railNone: t(SAFETY.railNone),
     railWall: t(SAFETY.railWall),
     addRail: t(SAFETY.addRail),
-    /** Beside *Check the wall at the edge*. */
+    /** Beside the line that asks to check the wall. */
     setWall: t(SAFETY.setWall),
+    seeHeight: t(SAFETY.seeHeight),
     safetyLong: (length: string) => t(SAFETY.long, { length }),
     safetyStanding: (count: number) => t(SAFETY.standing, { count }),
   };

@@ -263,7 +263,7 @@ export * from './site';
 export * from './site-data';
 export * from './site-form';
 export * from './site-heights';
-export { type DrawingsAfterPinMove, drawingsAfterPinMove, PIN_FIX_REACH_M } from './site-moved';
+export * from './site-moved';
 export * from './site-objects';
 export * from './site-say';
 export * from './site-shadow-box';

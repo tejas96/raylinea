@@ -2,6 +2,7 @@
 import {
   type Coordinate,
   type FoundObject,
+  findsLeft,
   type GroundPoint,
   type History,
   historyAfter,
@@ -106,7 +107,8 @@ export function useObjectsStep(input: ObjectsInput): {
   const offered = useMemo(() => {
     const finds = offeredOf(document, found);
     if (bump === null || finds.some((thing) => thing.key === bump.key)) return finds;
-    return objects.some((object) => object.found === bump.key) ? finds : [...finds, bump];
+    const added = objects.flatMap(({ found: key }) => key ?? []);
+    return [...finds, ...findsLeft([bump], added)];
   }, [document, found, bump, objects]);
 
   // A thing taken away by Undo, or by a roof that went, is no longer picked.
@@ -229,7 +231,7 @@ export function useObjectsStep(input: ObjectsInput): {
   const aimed = state.job?.kind === 'placing' && hover !== null;
   const aimedBlockM = aimed ? (hover?.block?.height ?? null) : null;
   const groups = useMemo(() => objectGroupsOf(document), [document]);
-  const stands = useMemo(() => standsOf(shown), [shown]);
+  const stands = useMemo(() => standsOf(shown, document), [shown, document]);
   const parts = {
     here,
     groups,

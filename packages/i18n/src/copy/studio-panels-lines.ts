@@ -11,6 +11,8 @@ const LINE = {
   openEdgeShort: /*i18n*/ { id: 'No safe wall at the edge' },
   checkWall: /*i18n*/ { id: 'Check the parapet height on site.' },
   checkWallShort: /*i18n*/ { id: 'Check the parapet height' },
+  checkHeight: /*i18n*/ { id: 'The roof’s height may be off, and with it the shade.' },
+  checkHeightShort: /*i18n*/ { id: 'Roof height may be off' },
   shut: /*i18n*/ {
     id: '{count, plural, one {# panel cannot be reached.} other {# panels cannot be reached.}}',
   },
@@ -64,6 +66,9 @@ const LINE = {
   wayUp: /*i18n*/ { id: 'Show where people come up' },
 } as const;
 
+/** A roof's height is in doubt, and with it its shade. */
+export const roofHeightOffWord = (t: T): TranslatedText => t(LINE.checkHeight);
+
 /** The figures a line holds: the market's own numbers, and when a panel's cells need a mark too. */
 export interface LineFigures {
   readonly number: (value: number) => string;
@@ -79,6 +84,7 @@ export const panelsShutWord = (t: T, count: number): TranslatedText => t(LINE.sh
 const PLAIN = {
   open_edge: [LINE.openEdge, LINE.openEdgeShort],
   check_wall: [LINE.checkWall, LINE.checkWallShort],
+  check_height: [LINE.checkHeight, LINE.checkHeightShort],
   lifeline: [LINE.lifeline, LINE.lifeline],
   ladder: [LINE.ladder, LINE.ladder],
   flat_rain: [LINE.flatRain, LINE.flatRain],

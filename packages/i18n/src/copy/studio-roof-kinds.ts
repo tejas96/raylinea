@@ -48,7 +48,6 @@ const KIND = {
   aboveOnPosts: /*i18n*/ { id: '{height} above {roof} · on posts' },
   partlyOver: /*i18n*/ { id: 'Partly over {roof}' },
   overBothArms: /*i18n*/ { id: 'Over both arms' },
-  storeyAbove: /*i18n*/ { id: 'A storey above' },
   /* A status that waits for a look on site. */
   checked: /*i18n*/ { id: '{facts} · to check' },
 
@@ -145,7 +144,6 @@ function roofBecameFacts(
   if (became.across) return said(t(KIND.overBothArms), true);
   if (became.place === 'partly_over') return said(t(KIND.partlyOver, { roof }), true);
   if (became.aboveM === null) return null;
-  if (became.is === 'upper_floor') return said(t(KIND.storeyAbove), true);
   const facts = { height: height(became.aboveM), roof };
   return said(t(became.is === 'open_shed' ? KIND.aboveOnPosts : KIND.above, facts), true);
 }
@@ -168,7 +166,7 @@ export function roofBecameStatus(
   return facts.check ? t(KIND.checked, { facts: facts.words }) : facts.words;
 }
 
-/** The kind a closed roof seems to be, asked in one line: "Upper floor? A storey above". */
+/** The kind a closed roof seems to be, asked in one line: "Upper floor? 3.0 m above Roof 1". */
 function roofAskedLine(
   t: T,
   became: RoofBecame,

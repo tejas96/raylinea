@@ -41,7 +41,7 @@ const LOOKING_TOP: JobParts = {
   layers: 'shown',
   zoom: 'shown',
   compass: 'shown',
-  otherHandles: 'picked',
+  roofHandles: 'picked',
   lengthLabels: 'all',
   bottomBar: 'main',
   lidar: 'shown',
@@ -63,7 +63,7 @@ const IN_A_JOB: Record<
     wipe: 'shown',
     layers: 'hidden',
     zoom: 'hidden',
-    otherHandles: 'hidden',
+    roofHandles: 'held',
     lengthLabels: 'draft',
     bottomBar: 'drawing',
   },
@@ -77,7 +77,7 @@ const IN_A_JOB: Record<
     redo: 'hidden',
     layers: 'hidden',
     zoom: 'hidden',
-    otherHandles: 'hidden',
+    roofHandles: 'held',
     bottomBar: 'status',
   },
   moving: {
@@ -90,7 +90,7 @@ const IN_A_JOB: Record<
     redo: 'hidden',
     layers: 'hidden',
     zoom: 'hidden',
-    otherHandles: 'hidden',
+    roofHandles: 'held',
     bottomBar: 'status',
   },
   sizing: {
@@ -103,7 +103,7 @@ const IN_A_JOB: Record<
     redo: 'hidden',
     layers: 'hidden',
     zoom: 'hidden',
-    otherHandles: 'hidden',
+    roofHandles: 'held',
     // The bar's status line stays on every screen: a refused step says why there.
     bottomBar: 'status',
   },
@@ -118,7 +118,7 @@ const IN_A_JOB: Record<
     undo: 'hidden',
     redo: 'hidden',
     layers: 'hidden',
-    otherHandles: 'hidden',
+    roofHandles: 'held',
     // The rectangle's own lengths show; the other roofs' would crowd it at a shared wall.
     lengthLabels: 'draft',
     bottomBar: 'drawing',
@@ -129,7 +129,7 @@ const IN_A_JOB: Record<
   picture: {
     stepSwitcher: 'mark',
     pictureChip: 'thumb',
-    otherHandles: 'hidden',
+    roofHandles: 'hidden',
     bottomBar: 'drawing',
   },
 };
@@ -142,7 +142,7 @@ const IN_3D: Partial<FocusParts> = {
   stepSwitcher: 'mark',
   pictureChip: 'hidden',
   magnet: 'hidden',
-  otherHandles: 'hidden',
+  roofHandles: 'hidden',
   lengthLabels: 'hidden',
 };
 
@@ -160,7 +160,7 @@ const WITH_LIDAR: Partial<FocusParts> = {
   magnet: 'hidden',
   wipe: 'hidden',
   layers: 'hidden',
-  otherHandles: 'hidden',
+  roofHandles: 'hidden',
   lengthLabels: 'hidden',
   bottomBar: 'hidden',
   lidar: 'hidden',
@@ -171,7 +171,7 @@ const EDIT_PARTS: Partial<FocusParts> = {
   wipe: 'hidden',
   undo: 'hidden',
   redo: 'hidden',
-  otherHandles: 'hidden',
+  roofHandles: 'held',
 };
 
 /** The jobs a reader may open too: they only show. */

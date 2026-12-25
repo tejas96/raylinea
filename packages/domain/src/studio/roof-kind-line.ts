@@ -1,7 +1,8 @@
 import type { StudioDocument } from './document';
+import { type RoofFacts, saidAboveM } from './roof-levels';
 import type { MeetChoice } from './roof-meeting';
 import type { RoofName } from './roof-names';
-import type { RoofBecame, RoofStepState } from './roof-step-state';
+import type { RoofBecame, RoofSaid, RoofStepState } from './roof-step-state';
 
 /**
  * The line after a new roof closes: what it became, and its likely kinds as
@@ -16,6 +17,23 @@ export interface KindLine {
   readonly joined: RoofName | null;
   /** The chips in the order shown: the lit one first. */
   readonly chips: readonly { readonly choice: MeetChoice; readonly lit: boolean }[];
+}
+
+/**
+ * What was said as a roof took its place, with how far it stands above the roof under it now: the map
+ * may have read its height since it closed, or a person changed it.
+ */
+export function roofSaidNow(
+  said: RoofSaid | null,
+  document: StudioDocument,
+  facts: RoofFacts,
+): RoofSaid | null {
+  if (said?.kind !== 'closed' && said?.kind !== 'cut') return said;
+  const { became } = said;
+  const roof = became === undefined ? undefined : document.roofs[became.roof];
+  if (became === undefined || roof === undefined || roof.id !== became.id) return said;
+  const aboveM = saidAboveM(document, roof, facts);
+  return aboveM === became.aboveM ? said : { ...said, became: { ...became, aboveM } };
 }
 
 function lineOf(roof: number, became: RoofBecame, joined: RoofName | null): KindLine {

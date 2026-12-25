@@ -27,6 +27,8 @@ export interface CardInput {
   readonly catalog: PanelCatalog;
   readonly marksFirst: readonly string[];
   readonly sun: SunYieldRead;
+  /** The roofs whose height is in doubt, each with the one to put right (`heightsInDoubtOf`); `null` until the map has read them. */
+  readonly heightsInDoubt: ReadonlyMap<string, string> | null;
   /** The site lies south of the equator. */
   readonly southern: boolean;
 }

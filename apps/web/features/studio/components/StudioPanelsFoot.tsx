@@ -69,7 +69,10 @@ function NoFit({ fits, ...facts }: FootFacts & { fits: NothingFits }) {
     return (
       <StudioPanelsNotice
         title={panel.noFitShade}
-        lines={[panel.noFitShadeWhy(format.pack.panels.shadeLimitPercent)]}
+        lines={[
+          panel.noFitShadeWhy(format.pack.panels.shadeLimitPercent),
+          ...(fits.heightInDoubt ? [panel.heightMayBeOff] : []),
+        ]}
         words={words}
         footRef={footRef}
         onClose={studio.panels.moves.close}

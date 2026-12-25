@@ -162,7 +162,7 @@ export function StandsLine({
   return (
     <div className="hg-studio-object-stands">
       <p className="hg-studio-object-stands-line">
-        {words.objectStands(stands.onRoof, metres(stands.baseM), metres(stands.topM))}
+        {words.objectStands(stands.roof !== null, metres(stands.baseM), metres(stands.topM))}
       </p>
       {/* A neighbour's block (its shape the scan's) is not a top to stand panels on. */}
       {picked.shape !== null ? (

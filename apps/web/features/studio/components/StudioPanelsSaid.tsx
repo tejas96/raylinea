@@ -75,6 +75,15 @@ const seeParapet = (
   if (roof !== undefined) changeAt({ roof, number: 'parapet_height' });
 };
 
+/** The roof whose height is in doubt, opened: its sheet says how to put it right; the card waits meanwhile. */
+const seeHeight = (
+  { roofs }: Extract<PanelLineSaid, { kind: 'check_height' }>,
+  { changeAt }: PanelsMoves,
+): void => {
+  const [roof] = roofs;
+  if (roof !== undefined) changeAt({ roof });
+};
+
 /** The card's one line: the most serious, and how many more wait behind it. */
 export function CardLine({ card, moves, words, phone, units }: SaidFacts) {
   const wordsOf = useLineWords({ words, units });
@@ -101,6 +110,11 @@ export function CardLine({ card, moves, words, phone, units }: SaidFacts) {
       {line.kind === 'check_wall' ? (
         <Pressable className="hg-panels-link" onPress={() => seeParapet(line, moves)}>
           {words.setWall}
+        </Pressable>
+      ) : null}
+      {line.kind === 'check_height' ? (
+        <Pressable className="hg-panels-link" onPress={() => seeHeight(line, moves)}>
+          {words.seeHeight}
         </Pressable>
       ) : null}
       {others.length === 0 ? null : (
@@ -166,6 +180,11 @@ export function CardLines({
             {line.kind === 'check_wall' ? (
               <Button variant="secondary" size="sm" onClick={() => seeParapet(line, moves)}>
                 {words.setWall}
+              </Button>
+            ) : null}
+            {line.kind === 'check_height' ? (
+              <Button variant="secondary" size="sm" onClick={() => seeHeight(line, moves)}>
+                {words.seeHeight}
               </Button>
             ) : null}
           </li>

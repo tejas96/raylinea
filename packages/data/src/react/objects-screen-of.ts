@@ -1,5 +1,6 @@
 import {
   type FoundObject,
+  findsLeft,
   type GroundPoint,
   type Guide,
   OBJECT_KIND_FACTS,
@@ -98,11 +99,10 @@ export function offeredOf(
   found: FoundRead,
 ): readonly FoundObject[] {
   if (document === null || found.kind !== 'ready') return [];
-  const answered = new Set([
+  return findsLeft(found.value, [
     ...(document.objectsSettled ?? []),
     ...objectsOf(document).flatMap((object) => (object.found === undefined ? [] : [object.found])),
   ]);
-  return found.value.filter((thing) => !answered.has(thing.key));
 }
 
 export const derived = (metres: number): SetMetres => ({

@@ -16,8 +16,10 @@ import {
 export type RoofFit =
   | {
       readonly kind: 'roof';
-      /** A flat roof's deck, or a sloped roof's eave: metres above its ground. */
+      /** Its low edge as the map reads it — a flat deck's level, a slope's eave: metres above its ground. */
       readonly heightM: number;
+      /** The middle of its cells: the level it stands at where it is drawn flat, whatever the map reads. */
+      readonly deckM: number;
       readonly slopeDeg: number;
       /** The compass bearing it slopes down toward; `null` for a flat roof. */
       readonly facingDeg: number | null;
@@ -87,6 +89,10 @@ export function mainGroupOf(heights: readonly number[]): { low: number; high: nu
   return { low: main[0] as number, high: main[main.length - 1] as number };
 }
 
+/** The middle of some cells, above the ground. */
+const levelOf = (cells: readonly GridCell[], groundM: number): number =>
+  toCm(Math.max(0, median(cells.map((cell) => cell.height)) - groundM));
+
 /** A flat roof's fit: the middle of its deck cells, the bumps on the plane left out. */
 function flatFit(
   cells: readonly GridCell[],
@@ -95,10 +101,11 @@ function flatFit(
   clear: boolean,
 ): RoofFit {
   const deck = cells.filter((cell) => cell.height - planeHeightAt(plane, cell) <= BUMP_M);
-  const heights = (deck.length >= PLANE_CELLS_MIN ? deck : cells).map((cell) => cell.height);
+  const heightM = levelOf(deck.length >= PLANE_CELLS_MIN ? deck : cells, groundM);
   return {
     kind: 'roof',
-    heightM: toCm(Math.max(0, median(heights) - groundM)),
+    heightM,
+    deckM: heightM,
     slopeDeg: 0,
     facingDeg: null,
     rmseM: toCm(plane.rmseM),
@@ -109,6 +116,7 @@ function flatFit(
 /** A sloped roof's fit: its slope and facing, its height the plane at its lowest corner. */
 function slopedFit(
   corners: readonly GroundPoint[],
+  cells: readonly GridCell[],
   plane: PlaneFit,
   groundM: number,
   clear: boolean,
@@ -118,6 +126,7 @@ function slopedFit(
   return {
     kind: 'roof',
     heightM: toCm(Math.max(0, eave - groundM)),
+    deckM: levelOf(cells, groundM),
     slopeDeg: toTenth(planeSlopeDeg(plane)),
     facingDeg: facing === null ? null : Math.round(facing) % TURN,
     rmseM: toCm(plane.rmseM),
@@ -132,15 +141,19 @@ function slopedFit(
  * lowest corner. A plane the map does not read clearly over parts at different heights — a tower
  * and its annex, a roof and the trees over it — is read on its main part alone: sloped only where
  * that part is a clean slope, else flat at its deck. Unclear, it is still the best value there is,
- * and says so.
+ * and says so. `counts` leaves out the cells that are not this roof's — beside its building, where it
+ * stands partly off it — unless too few are left to read.
  */
 export function roofFitOf(
   grid: HeightGrid,
   corners: readonly GroundPoint[],
   groundM: number,
+  counts: (cell: GridCell) => boolean = () => true,
 ): RoofFit | null {
   const inset = cellsInside(grid, corners, EDGE_INSET_M);
-  const cells = inset.length >= PLANE_CELLS_MIN ? inset : cellsInside(grid, corners);
+  const inside = inset.length >= PLANE_CELLS_MIN ? inset : cellsInside(grid, corners);
+  const counted = inside.filter(counts);
+  const cells = counted.length >= PLANE_CELLS_MIN ? counted : inside;
   if (cells.length < PLANE_CELLS_MIN) return null;
   if (median(cells.map((cell) => cell.height)) - groundM < BUILDING_MIN_M) {
     return { kind: 'no_building' };
@@ -156,7 +169,7 @@ export function roofFitOf(
     const cleanSlope =
       partPlane.rmseM < FIT_CLEAR_RMSE_M && planeSlopeDeg(partPlane) >= FLAT_SLOPE_MAX_DEG;
     return cleanSlope
-      ? slopedFit(corners, partPlane, groundM, clear)
+      ? slopedFit(corners, part, partPlane, groundM, clear)
       : flatFit(
           part,
           { ...partPlane, eastRise: 0, northRise: 0, height: median(part.map((c) => c.height)) },
@@ -166,7 +179,7 @@ export function roofFitOf(
   }
   return planeSlopeDeg(whole) < FLAT_SLOPE_MAX_DEG
     ? flatFit(cells, whole, groundM, clear)
-    : slopedFit(corners, whole, groundM, clear);
+    : slopedFit(corners, cells, whole, groundM, clear);
 }
 
 /**

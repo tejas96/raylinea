@@ -37,8 +37,8 @@ export type RoofStepState =
   | {
       readonly kind: 'idle';
       /**
-       * The roof picked while looking — tapped, or the last one changed: its + dots and handles
-       * show, and the other roofs keep only their corners. `null` after a tap on open ground.
+       * The roof picked while looking — tapped, or the last one changed: its dots and handles
+       * show, and no other roof's. `null` after a tap on open ground.
        */
       readonly roof: number | null;
       readonly picked: CornerRef | null;
@@ -163,7 +163,7 @@ export type RoofStepEvent =
   /** The trash while drawing: every corner goes, and drawing goes on. */
   | { readonly kind: 'wipe' }
   /** Delete: the picked roof, or the roof of a row, goes with what stands on it, as one change. */
-  | { readonly kind: 'delete_roof'; readonly roof?: number }
+  | { readonly kind: 'delete_roof'; readonly roof?: number; readonly facts: RoofFacts }
   /** `reach`, on each spot told: how near it must come to snap, in metres, at the view's zoom. */
   | {
       readonly kind: 'hover';
@@ -216,6 +216,7 @@ export type RoofStepEvent =
       readonly roof: number;
       readonly with: number;
       readonly outline: readonly GroundPoint[];
+      readonly facts: RoofFacts;
     }
   /** Cut to edge: the new roof takes the corners the kernel cut it back to, and is placed again. */
   | {

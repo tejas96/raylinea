@@ -26,11 +26,16 @@ import { pictureOf, piecesOf, type StudioPicture } from './studio-document-state
 const isSkyPictureGap = (gap: string): gap is SkyPictureGap =>
   (SKY_PICTURE_GAPS as readonly string[]).includes(gap);
 
-/** The sky picture as domain's rule reads it: a failed read is a provider that did not answer. */
-function skyReadOf(read: Read<SkyPictureWire>): SkyPictureRead {
+/**
+ * The sky picture as domain's rule reads it: a failed read is a provider that did not answer. A
+ * straight-down photo asked for before the site data it is read from has answered (`photoWaits`) is
+ * still on its way when it comes back as none.
+ */
+function skyReadOf(read: Read<SkyPictureWire>, photoWaits: boolean): SkyPictureRead {
   if (read.kind === 'failed') return { kind: 'none', gap: 'not_answered' };
   if (read.kind !== 'ready') return { kind: 'loading' };
   if (read.value.kind === 'none') {
+    if (photoWaits) return { kind: 'loading' };
     const { gap } = read.value;
     // A reason a newer api learned reads as the provider not answering: the studio still opens.
     return { kind: 'none', gap: isSkyPictureGap(gap) ? gap : 'not_answered' };
@@ -105,10 +110,12 @@ export function useStudioPicture(
     /** The ground plan the sky picture is drawn from, as the ground lays it; `null` on the fallback. */
     readonly ground: SkyGroundLaid | null;
   },
+  /** The straight-down photo shows and the site data it is read from has not answered yet. */
+  photoWaits: boolean,
 ): { readonly sky: SkyPictureRead; readonly picture: StudioPicture } {
   const { skyRead, ground } = reads;
   const plainSky = reads.plainSky.read;
-  const sky = useMemo(() => skyReadOf(skyRead), [skyRead]);
+  const sky = useMemo(() => skyReadOf(skyRead, photoWaits), [skyRead, photoWaits]);
   const laid = document?.ownPicture ?? null;
   const read = useDesignPicture(designId, laid?.pictureId ?? null);
   const choice = document?.picture ?? null;

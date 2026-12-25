@@ -117,6 +117,8 @@ export function linesOf(input: {
   readonly standingKw: number;
   /** The rows that stay on these roofs. */
   readonly kept: CardKept;
+  /** The roofs whose height is in doubt, each with the one to put right; `null` until the map has read them. */
+  readonly heightsInDoubt: ReadonlyMap<string, string> | null;
 }): readonly PanelLineSaid[] {
   const { layout, count, panel, need, facts, document, rows } = input;
   const used = usedOf(layout, count);
@@ -135,6 +137,7 @@ export function linesOf(input: {
     panel: facts,
     openEdge: used.some((roof) => roof.openEdge),
     wallUnchecked: used.filter((roof) => roof.wallUnchecked && !roof.openEdge).map(({ on }) => on),
+    heightInDoubt: [...new Set(used.flatMap(({ on }) => input.heightsInDoubt?.get(on) ?? []))],
     shut: used.reduce((sum, roof) => sum + roof.shut, 0),
     tall: tallIn(rows, {
       facts,
@@ -242,6 +245,7 @@ export function noneOf(
 export function nothingFitsOn(
   layout: PanelLayout | null,
   document: StudioDocument,
+  heightsInDoubt: ReadonlyMap<string, string> | null,
 ): NothingFits | null {
   if (layout === null || layout.order.length > 0) return null;
   const shadeFirst = [...layout.roofs].sort(
@@ -252,7 +256,8 @@ export function nothingFitsOn(
       document,
       document.roofs.findIndex((roof) => roof.id === on),
     );
-    if (tight !== null && name !== null) return { ...tight, roof: on, name };
+    if (tight === null || name === null) continue;
+    return { ...tight, roof: on, name, heightInDoubt: heightsInDoubt?.has(on) ?? false };
   }
   return null;
 }

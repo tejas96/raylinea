@@ -38,7 +38,7 @@ export function useMapTap(
     const beside = besideAt(x, y, 0);
     if (spot !== null && moves.tapStairs(spot, beside)) return;
     // The plan takes the tap next: an outline makes its roof.
-    if (spot !== null && studio.ownMoves.tapPlan(spot)) return;
+    if (spot !== null && studio.ownMoves.tapPlan(spot, beside)) return;
     roofMarks.current?.revealAt(x, y);
   };
 }

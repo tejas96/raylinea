@@ -1,6 +1,7 @@
 import {
   type LidarGap,
   type LidarStatus,
+  levelAsDrawn,
   lidarGapOf,
   lidarStatusOf,
   type RoofFacts,
@@ -24,10 +25,10 @@ import type { LidarSheet } from './lidar-view';
  * against the scan: its building, which Move and a drag take whole, and the facts its sheet says.
  */
 
-/** The scan's top for a roof, as the fit read it clearly; `null` where it reads no roof, or unclearly. */
+/** The scan's level for a flat roof, as the fit read it clearly; `null` where it reads no roof, or unclearly. */
 export function scanTopOf(fit: BuildingScanFit | null, id: string | undefined): number | null {
   const read = id === undefined ? undefined : fit?.reads[id];
-  return read?.kind === 'roof' && read.clear ? read.heightM : null;
+  return read?.kind === 'roof' && read.clear ? levelAsDrawn(read, false) : null;
 }
 
 export interface LidarPicks {
@@ -56,6 +57,7 @@ function warnedOf(
   roofs: StudioDocument['roofs'],
   buildings: readonly DrawnBuilding[],
   fits: readonly BuildingScanFit[] | null,
+  facts: RoofFacts,
   heightOf: (index: number) => number,
 ): number[] {
   if (fits === null) return [];
@@ -63,13 +65,14 @@ function warnedOf(
     const fit = fits[i];
     if (fit === undefined) return [];
     return building.roofs.filter((index) => {
-      const read = fit.reads[roofs[index]?.id ?? ''];
+      const roof = roofs[index];
+      const read = fit.reads[roof?.id ?? ''];
       if (fit.beyondReach || read?.kind !== 'roof' || !read.clear) return true;
       // A height the system set from this read is the read's own: never far. Else the sheets' own
       // rule (`siteFarLineOf`), so the pin's mark and the sheet's line never disagree.
       return (
-        roofs[index]?.height?.setBy === 'person' &&
-        siteFarLineOf(readFitOf(read, heightOf(index))) !== null
+        roof?.height?.setBy === 'person' &&
+        siteFarLineOf(readFitOf(read, heightOf(index), !roofIsFlat(roof, facts))) !== null
       );
     });
   });
@@ -143,7 +146,7 @@ export function lidarPicksOf(input: {
 }): LidarPicks {
   const { document, buildings, fits, sheetRoof: index } = input;
   const roofs = document?.roofs ?? [];
-  const warned = warnedOf(roofs, buildings, fits, input.heightOf);
+  const warned = warnedOf(roofs, buildings, fits, input.facts, input.heightOf);
   const gaps = gapsOf(roofs, buildings, fits, input.facts, input.heightOf);
   const one =
     index === null ? undefined : buildings.find((building) => building.members.includes(index));
@@ -180,7 +183,7 @@ export function lidarPicksOf(input: {
       flat,
       heightM,
       range,
-      scanM: read?.kind === 'roof' ? read.heightM : null,
+      scanM: read?.kind === 'roof' ? levelAsDrawn(read, !flat) : null,
       status: statusOf(index, oneFit, fits !== null, roofs, flat, heightM),
       mine,
     },
