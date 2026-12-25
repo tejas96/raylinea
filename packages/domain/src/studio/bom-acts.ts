@@ -196,13 +196,21 @@ function handOf(hand: BomHand, changes: readonly BomChange[], own: readonly BomO
   };
 }
 
-/** What a person keeps of a line the design dropped, as an item of their own. */
-function keptItem({ name, spec, group, order, unit, words }: ShownLine, id: string): BomOwn {
+/**
+ * What a person keeps of a line the design dropped, as an item of their own: in the line's own unit, for an
+ * own item does not say how long a roll is.
+ */
+function keptItem(gone: Extract<ShownLine, { readonly from: 'gone' }>, id: string): BomOwn {
+  const { name, spec, group, words, holds, ownUnit } = gone;
   const named =
     name === null || name.of === 'option' ? {} : { named: storedNameOf({ name, spec }) };
   // Beside a size in its name, what is still said of a line is its metal.
   const metal = spec?.kind === 'size' && name !== null && 'size' in name ? { spec: spec.size } : {};
-  return { id, group, order, unit, ...named, ...metal, ...words };
+  const counted =
+    holds === null
+      ? { order: gone.order, unit: gone.unit }
+      : { order: inRange(gone.order * holds), unit: ownUnit };
+  return { id, group, ...counted, ...named, ...metal, ...words };
 }
 
 function actedOn(hand: BomHand, shown: ShownLine, act: BomAct, newId: () => string): BomHand {

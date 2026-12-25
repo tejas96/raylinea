@@ -1,5 +1,5 @@
 import type { BomBreaker, BomSpec } from './bom';
-import { ENDS_A_CABLE, surgeInside, type WiredAsk } from './bom-dc';
+import { ENDS_A_CABLE, type WiredAsk } from './bom-dc';
 import {
   type Counted,
   CUT_SPARE,
@@ -13,6 +13,7 @@ import {
 import type { CompanyCase } from './cables';
 import { breakerKindOf } from './wiring-cable-size';
 import { phasesOn, polesOf } from './wiring-checks-feeds';
+import { companyCasesOf, surgeInside } from './wiring-guards';
 import type { SourceId } from './wiring-ids';
 import { linesOf } from './wiring-lines';
 import { surgeAskedOf } from './wiring-protect';
@@ -55,9 +56,9 @@ const COMPANY: Readonly<
  * How many pieces a cable is laid in: one more for each thing that stands in its way, the isolator beside
  * an inverter or a case of the power company.
  */
-function piecesOf({ cables, worked }: WiredAsk, { goes, from }: GridPart): number {
+function piecesOf({ wiring, worked, facts }: WiredAsk, { goes, from }: GridPart): number {
   if (goes === 'to_meter') {
-    return 1 + cables.stands.company.filter(({ kind }) => COMPANY[kind].through).length;
+    return 1 + companyCasesOf(facts, wiring).filter((kind) => COMPANY[kind].through).length;
   }
   const beside = worked.boxes.some(({ box, acSwitch }) => acSwitch && from.includes(box));
   return goes === 'to_board' && beside ? 2 : 1;
@@ -149,17 +150,18 @@ function boardsBought(ask: WiredAsk, parts: readonly Phased[]): readonly Counted
 
 /**
  * The SPDs at the ends of a long way that no ACDB stands at: each ACDB holds one. Past a long way to the
- * meter one stands there; and beside an inverter with none inside, unless its ACDB is near and the meter far.
+ * meter one stands there; and beside an inverter whose own is not enough, unless its ACDB is near and the meter far.
  */
 function surgeBought({ read, worked, facts, wiring }: WiredAsk): readonly Counted[] {
   const past = ({ metres }: GridPart) => metres / SPARE_TIMES > facts.surge.bothEndsPastM;
   const both = new Set(worked.boxes.flatMap(({ box, surgeAcBoth }) => (surgeAcBoth ? box : [])));
+  const surge = surgeAskedOf(worked);
   const farMeter =
     both.size > 0 &&
     wiring.grid !== 'none' &&
     worked.grid.some((part) => part.goes === 'to_meter' && past(part));
   const beside = read.boxes.filter(({ box, spec }) => {
-    if (!both.has(box.id) || surgeInside(spec?.surgeAc)) return false;
+    if (!both.has(box.id) || surgeInside(spec?.surgeAc, surge)) return false;
     const toBoard = worked.grid.find(
       (part) => part.goes === 'to_board' && part.from.includes(box.id),
     );
@@ -167,14 +169,17 @@ function surgeBought({ read, worked, facts, wiring }: WiredAsk): readonly Counte
   });
   const one = (at: 'inverter' | 'meter', amount: number, rank: number): Counted => ({
     ...{ group: 'ac', part: 'ac_spd', name: partNamed('ac_spd'), amount, rank },
-    spec: { kind: 'surge', surge: surgeAskedOf(worked), at },
+    spec: { kind: 'surge', surge, at },
   });
   return [one('inverter', beside.length, 0), one('meter', farMeter ? 1 : 0, 1)];
 }
 
-/** The isolators beside the inverters, the power company's cases that stand, and its own meter. */
+/**
+ * The isolators beside the inverters, the cases the power company asks for, and its own meter: also with no
+ * meter on the picture yet, or no free place for a case beside it.
+ */
 function casesBought(
-  { cables, worked, wiring }: WiredAsk,
+  { worked, wiring, facts }: WiredAsk,
   parts: readonly Phased[],
 ): readonly Counted[] {
   const last = parts.find(({ part }) => part.goes === 'to_meter');
@@ -193,17 +198,20 @@ function casesBought(
         ]
       : [];
   });
-  const { company, meter } = cables.stands;
-  const asked = company.map(({ kind }): Counted => {
+  const asked = companyCasesOf(facts, wiring).map((kind): Counted => {
     const { part, through } = COMPANY[kind];
     const spec = through ? switchOf(last) : null;
     return { group: 'ac', part, name: partNamed(part), spec, amount: 1 };
   });
-  const net = wiring.grid !== 'none' && meter !== null ? 1 : 0;
   return [
     ...beside,
     ...asked,
-    { group: 'ac', part: 'net_meter', name: partNamed('net_meter'), amount: net },
+    {
+      group: 'ac',
+      part: 'net_meter',
+      name: partNamed('net_meter'),
+      amount: wiring.grid === 'none' ? 0 : 1,
+    },
   ];
 }
 

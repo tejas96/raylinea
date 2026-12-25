@@ -166,6 +166,18 @@ function rowCounted(
     if (barKindOf(made.bars.kind[i] as number) === 'short_rail') out.pads += 1;
 }
 
+/** The roof feet of the rows with no screw or bolt counted: a purlin of no known kind, or a membrane's posts. */
+export const feetUnfixed = (made: SteelMade): number =>
+  made.rows.reduce((sum, { spots: [from, to] }) => {
+    let feet = 0;
+    for (let i = from; i < to; i++) {
+      const kind = spotKindOf(made.spots.kind[i] as number);
+      if (kind !== null && isFixing(kind)) return sum;
+      if (kind === 'roof_foot') feet += 1;
+    }
+    return sum + feet;
+  }, 0);
+
 /** Every fixing of the steel by its kind and size, the seals under them, the hangers and the clamps on zinc. */
 export function fixingsOf(made: SteelMade, asks: readonly SteelRowAsk[], site: Site): SteelFixings {
   const out: Counted = { fixings: new Map(), hangers: tally(), washers: 0, pads: 0, zincClamps: 0 };

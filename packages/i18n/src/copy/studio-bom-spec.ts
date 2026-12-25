@@ -129,8 +129,9 @@ const FACTS: {
     spdSaid(surge),
     known(fuseA, (each) => t(SPEC.fuse, { amps: say.of(each, 'A') })),
   ],
-  combiner: (t, { strings, switchA }, say) => [
+  combiner: (t, { strings, surge, switchA }, say) => [
     t(SPEC.strings, { count: strings }),
+    spdSaid(surge),
     known(switchA, (each) => t(SPEC.switch, { amps: say.of(each, 'A') })),
   ],
   acdb: (t, { breakers, out, leakMa, surge }, say) => [

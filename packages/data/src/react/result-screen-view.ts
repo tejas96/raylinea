@@ -34,7 +34,8 @@ export type ResultNote =
   /** The Wiring step holds its way on for these. */
   | { readonly kind: 'faults'; readonly step: 'wiring'; readonly count: number }
   | { readonly kind: 'failed'; readonly step: CountedStep; readonly retry: () => void }
-  | { readonly kind: 'not_done'; readonly step: CountedStep }
+  /** `also`: neither of the two is done, said in one line. */
+  | { readonly kind: 'not_done'; readonly step: CountedStep; readonly also?: CountedStep }
   /** No line comes to the house: the year's kWh is what the panels can make, not what it uses. */
   | { readonly kind: 'no_meter'; readonly step: 'wiring' }
   /** Panels on no string. */

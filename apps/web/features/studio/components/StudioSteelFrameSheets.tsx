@@ -126,6 +126,7 @@ export function StudioSteelPergola({
           )}
         </div>
       )}
+      {pergola.rain === 'sheet' ? <p className="hg-steel-ask-quiet">{own.sheetBy}</p> : null}
       <p className="hg-steel-ask-quiet">{own.beams}</p>
     </Sheet>
   );

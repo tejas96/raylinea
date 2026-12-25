@@ -18,6 +18,7 @@ const CHECK_GLYPH: Readonly<Record<WiringCheck['kind'], ShellGlyphName>> = {
   dc_cable: 'cable',
   surge_dc: 'bolt',
   surge_ac: 'bolt',
+  dc_box: 'box',
   dc_switch: 'box',
   dc_inside: 'house',
   breaker: 'box',

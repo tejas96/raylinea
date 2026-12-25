@@ -39,8 +39,8 @@ function barNameOf(bar: SteelBarView, words: StudioCanvasWords['steel']) {
 
 /** What the kilos leave out: beside them on a laptop, on a line of its own on a phone. */
 const lessSaid = (bar: SteelBarView, words: StudioCanvasWords['steel']) =>
-  bar.unweighed && bar.kg !== null ? (
-    <span className="hg-steel-bar-unweighed">{words.unweighed}</span>
+  bar.unweighed !== null && bar.kg !== null ? (
+    <span className="hg-steel-bar-unweighed">{words.unweighed[bar.unweighed]}</span>
   ) : null;
 
 /** The steel in one line: its name (a press brings the card again), legs, kilos and bars to buy. */

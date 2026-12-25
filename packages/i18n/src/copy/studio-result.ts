@@ -34,6 +34,7 @@ const NOTE = {
   faults: /*i18n*/ { id: '{count, plural, one {# fault in {step}} other {# faults in {step}}}' },
   toCheck: /*i18n*/ { id: '{count, number} to check in {step}' },
   notDone: /*i18n*/ { id: 'The {step} step is not done.' },
+  notDoneBoth: /*i18n*/ { id: 'The {first} and {second} steps are not done.' },
   noMeter: /*i18n*/ { id: 'No meter: power that is not used or stored is lost.' },
   unfit: /*i18n*/ {
     id: '{count, plural, one {# panel no longer fits.} other {# panels no longer fit.}}',
@@ -75,7 +76,11 @@ export function studioResultWords(t: T) {
     note: {
       faults: (count: number, which: CountedStep) => t(NOTE.faults, { count, step: step(which) }),
       toCheck: (count: number, which: CountedStep) => t(NOTE.toCheck, { count, step: step(which) }),
-      notDone: (which: CountedStep) => t(NOTE.notDone, { step: step(which) }),
+      /** `also`: the second step that is not done, named in the same line. */
+      notDone: (which: CountedStep, also?: CountedStep) =>
+        also === undefined
+          ? t(NOTE.notDone, { step: step(which) })
+          : t(NOTE.notDoneBoth, { first: step(which), second: step(also) }),
       noMeter: t(NOTE.noMeter),
       unfit: (count: number) => t(NOTE.unfit, { count }),
       hold: (count: number) => t(NOTE.hold, { count }),

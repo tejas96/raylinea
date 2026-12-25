@@ -2,6 +2,7 @@ import {
   type CardFrame,
   type CardLine,
   frameOnLegs,
+  type SteelUnweighed,
   type StudioDocument,
   type StudioSteel,
 } from '@raylinea/domain';
@@ -61,8 +62,8 @@ interface LeadsShown {
   readonly fewerSize: SteelShown | null;
   /** The rows shown stand on legs: *Fewer legs* moves some. */
   readonly onLegs: boolean;
-  /** The rows shown are held by weights nobody gave, on either lead: *Fewer legs* keeps the frame. */
-  readonly unweighed: boolean;
+  /** What the kilos of the rows shown leave out, on either lead: *Fewer legs* keeps the frame. */
+  readonly unweighed: SteelUnweighed | null;
 }
 
 /**

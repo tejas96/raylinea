@@ -127,6 +127,8 @@ export interface SteelList {
   readonly shield: { readonly m: number; readonly screws: number };
   readonly rodM: number;
   readonly clips: number;
+  /** The pergola tables that a sheet keeps dry: no source sizes it, so its engineer gives it. */
+  readonly rainSheets: number;
   readonly civil: SteelCivil;
   /** Each weights frame's blocks as typed from a maker's table or the engineer; `null`: not typed yet. */
   readonly ballast: readonly {
@@ -291,6 +293,7 @@ export function steelListOf(
     shield: { m: bars.shieldM, screws: shieldLines * SHIELD_SCREWS_A_LINE },
     rodM: bars.rodM,
     clips: clipsOf(asks),
+    rainSheets: asks.filter(({ frame }) => frame.pergola?.rain === 'sheet').length,
     ballast: frames
       .filter(
         (frame) => frame.ready === 'weights' && made.rows.some((row) => row.frame === frame.id),

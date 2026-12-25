@@ -9,6 +9,7 @@ import {
   type SteelCardNote,
   type SteelFrame,
   type SteelTiedWhy,
+  type SteelUnweighed,
   type StudioDocument,
   type StudioSteel,
   steelLooksOf,
@@ -51,8 +52,8 @@ export interface SteelFigures {
   readonly kit: SteelKitsMade | null;
   /** Each table's panel rows, by its place in the answer: a note's row numbers name them (`rows - 1`). */
   readonly tables: readonly (readonly string[])[];
-  /** A frame of it is held by weights nobody gave: its kilos leave them out. */
-  readonly unweighed: boolean;
+  /** What its kilos leave out, as nobody gave it; `null`: nothing. */
+  readonly unweighed: SteelUnweighed | null;
 }
 
 const CABLE = barCodeOf('cable');

@@ -125,6 +125,7 @@ const PARTS = {
     'tray',
     'gutter',
     'downpipe',
+    'rain_sheet',
   ],
   civil: ['concrete', 'bonding', 'grout', 'shuttering', 'tie_bars'],
 } as const satisfies Readonly<Record<SteelPartGroup, readonly string[]>>;

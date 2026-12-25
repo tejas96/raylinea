@@ -1,4 +1,5 @@
 import { MM_PER_M } from '../format/measurement';
+import type { SteelSize } from './steel-frame';
 import type { SteelList } from './steel-list';
 import {
   NO_KEY,
@@ -115,6 +116,17 @@ function linesOf() {
 }
 
 /**
+ * The section and the length of a part cut from a bar. Under an aluminium rail the maker knows no angle, only
+ * the rail that its cleat holds: of that one the length alone is true.
+ */
+function cutSize(size: SteelSize | undefined, kind: 'cleat' | 'splice' | 'sleeve'): string | null {
+  if (size === undefined) return null;
+  const long = `${Math.round((kind === 'cleat' ? CLEAT_M : JOIN_PLATE_M) * MM_PER_M)} mm`;
+  const rail = kind === 'cleat' && size.mat === 'aluminium';
+  return rail ? long : `${steelSectionName(size)}, ${long}`;
+}
+
+/**
  * A small part's size: a cleat's angle and length, a splice plate's or an inner sleeve's section and
  * length, a leg's cleat plate's sides, a block's sides and concrete.
  */
@@ -125,10 +137,7 @@ function spotSize(
   concrete: string,
 ): string | null {
   if (kind === 'cleat' || kind === 'splice' || kind === 'sleeve') {
-    const size = made.sizes[key];
-    if (size === undefined) return null;
-    const long = Math.round((kind === 'cleat' ? CLEAT_M : JOIN_PLATE_M) * MM_PER_M);
-    return `${steelSectionName(size)}, ${long} mm`;
+    return cutSize(made.sizes[key], kind);
   }
   if (kind === 'leg_cleat') {
     const plate = made.plates[key];
@@ -228,6 +237,7 @@ function measuredLines({ list }: SteelAnswered, concrete: string, lines: Lines) 
   lines.add('shield', null, list.shield.m, 'm');
   lines.add('shield_screw', null, list.shield.screws);
   lines.add('clip', null, list.clips);
+  if (list.rainSheets > 0) lines.add('rain_sheet', null, null);
   lines.add('rod', null, list.rodM, 'm');
   const { civil } = list;
   lines.add('concrete', concrete, civil.concreteM3, 'm³');

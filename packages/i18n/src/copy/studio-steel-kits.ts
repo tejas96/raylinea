@@ -106,6 +106,7 @@ const PERGOLA = {
   head: /*i18n*/ { id: 'Head room {value}' },
   asked: /*i18n*/ { id: 'it asks {value}' },
   raise: /*i18n*/ { id: 'Raise {value}' },
+  sheetBy: /*i18n*/ { id: 'Rain sheet: an engineer gives it. It is not drawn or counted.' },
   beams: /*i18n*/ {
     id: 'Beams: an engineer sizes them. Posts stand over the slab’s beams, inside the parapet.',
   },
@@ -222,6 +223,7 @@ export function studioSteelKitsWords(t: T) {
       head: (value: string) => t(PERGOLA.head, { value }),
       asked: (value: string) => t(PERGOLA.asked, { value }),
       raise: (value: string) => t(PERGOLA.raise, { value }),
+      sheetBy: t(PERGOLA.sheetBy),
       beams: t(PERGOLA.beams),
     },
     noRib: {

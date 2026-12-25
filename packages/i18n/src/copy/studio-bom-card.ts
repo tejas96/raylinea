@@ -21,6 +21,7 @@ const LABEL = {
   metal: /*i18n*/ { id: 'Drawings show steel' },
   moved: /*i18n*/ { id: 'Design was {was}, is {is}' },
   gone: /*i18n*/ { id: 'Not in the design now' },
+  again: /*i18n*/ { id: 'The design has it again' },
   off: /*i18n*/ { id: 'Not in the total' },
 } as const;
 
@@ -109,6 +110,7 @@ const TONE: Readonly<Record<BomLabel['kind'], BomLabelTone>> = {
   model: 'warning',
   moved: 'warning',
   gone: 'warning',
+  again: 'warning',
   off: 'neutral',
 };
 
@@ -161,7 +163,7 @@ export function studioBomChangeWords(t: T) {
     include: (item: string) => t(include, { item }),
     addTo: (group: string) => t(addTo, { group }),
     redrawn: (count: number) => t(redrawn, { count }),
-    /** What an Undo took back: the first item by its name, and how many more. */
+    /** What an Undo took back: the first item as the list calls it, and how many more. */
     undone: (items: readonly string[], step: StudioStep): TranslatedText => {
       const [first, ...others] = items;
       if (first === undefined) return t(undoneIn, { step: t(STEP_NAME[step]) });

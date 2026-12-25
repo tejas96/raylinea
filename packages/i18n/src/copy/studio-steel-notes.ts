@@ -1,5 +1,10 @@
 import type { TranslatedText } from '@raylinea/contracts';
-import type { SteelCardNote, SteelNoteAnswer, SteelStormNote } from '@raylinea/domain';
+import type {
+  SteelCardNote,
+  SteelNoteAnswer,
+  SteelStormNote,
+  SteelUnweighed,
+} from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import { type CodeWindFigures, codeWindSentence, codeWindSpeeds } from './studio-code-wind';
 import { markedLine } from './studio-steel-checked';
@@ -22,7 +27,9 @@ const NOTE = {
   slabHasAsk: /*i18n*/ { id: 'Do not drill it. Ask your engineer.' },
   weights: /*i18n*/ { id: 'No weights yet: this frame does not hold without them' },
   weightsWhy: /*i18n*/ { id: 'The maker’s table or your engineer gives them.' },
-  unweighed: /*i18n*/ { id: 'weights not counted' },
+  unweighedWeights: /*i18n*/ { id: 'weights not counted' },
+  unweighedBeams: /*i18n*/ { id: 'beams not counted' },
+  unweighedBoth: /*i18n*/ { id: 'weights and beams not counted' },
   noSteel: /*i18n*/ {
     id: '{count, plural, one {# row has no steel} other {# rows have no steel}}',
   },
@@ -208,8 +215,12 @@ export function studioSteelNotesWords(t: T) {
      */
     noteLine: (note: SteelCardNote, figures: NoteFigures) => noteLine(t, note, figures),
     noteWhy: (note: SteelCardNote, figures: NoteFigures) => noteWhy(t, note, figures),
-    /** Beside the kilos of a frame whose weights nobody gave. */
-    unweighed: t(NOTE.unweighed),
+    /** Beside the kilos: what they leave out, as nobody gave it. */
+    unweighed: {
+      weights: t(NOTE.unweighedWeights),
+      beams: t(NOTE.unweighedBeams),
+      both: t(NOTE.unweighedBoth),
+    } satisfies Readonly<Record<SteelUnweighed, TranslatedText>>,
     notesTitle: (count: number) => t(NOTE.title, { count }),
     notesMore: (count: number) => t(NOTE.more, { count }),
     notesTook: t(NOTE.took),

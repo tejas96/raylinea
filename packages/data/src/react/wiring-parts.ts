@@ -164,7 +164,8 @@ const PARTS: PartOf = {
     const { saltKm, supply, rules } = facts;
     const { editable, stands } = from;
     const checks = wiringChecksOf({
-      ...{ document, wiring, read, worked, cables, saltKm, supply, rules },
+      ...{ document, wiring, read, saltKm, supply, rules },
+      made: cables === null || worked === null ? null : { cables, worked },
     }).map((check): CheckRow => {
       const leads = footOfCheck(check, works);
       return { check, leads: leads !== null && footOpens(leads, { stands, editable }) };

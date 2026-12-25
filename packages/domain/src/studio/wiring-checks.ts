@@ -1,17 +1,15 @@
-import type { WiringCables } from './cables';
-import type { StudioDocument } from './document';
 import type { StudioWiring } from './wiring';
 import { batteryHoldsKwh } from './wiring-battery';
 import { aloneOf } from './wiring-battery-faults';
-import type { WiringCheck } from './wiring-check-kinds';
+import type { ChecksAsk, WiringCheck } from './wiring-check-kinds';
 import { feedChecks, sizesOf } from './wiring-checks-feeds';
-import type { WiringSupply } from './wiring-faults';
+import { acSurgeCheck, dcGuardChecks } from './wiring-checks-guards';
+import { companyCasesOf } from './wiring-guards';
 import { cableNameOf } from './wiring-ids';
-import type { WiringRules } from './wiring-lengths';
 import { linesOf, unitsUnder } from './wiring-lines';
-import { fuseFrom, surgeAskedOf, type WiringWorked } from './wiring-protect';
+import { fuseFrom, type WiringWorked } from './wiring-protect';
 import type { BatteryWork } from './wiring-protect-battery';
-import { inputAmpsOf, type WiringRead } from './wiring-reads';
+import { inputAmpsOf } from './wiring-reads';
 import { panelsOfRuns } from './wiring-runs';
 import { stringVoltsOf } from './wiring-string-reads';
 import { cablesOverWalks } from './wiring-walks';
@@ -22,17 +20,7 @@ import { cablesOverWalks } from './wiring-walks';
  * for the others. What is wrong stands above them (`wiringFaultsOf`).
  */
 
-export interface ChecksAsk {
-  readonly document: StudioDocument;
-  readonly wiring: StudioWiring;
-  readonly read: WiringRead;
-  readonly worked: WiringWorked | null;
-  /** How far the sea is, where it is near enough to eat metal; `null`: it is not, or not known. */
-  readonly saltKm: number | null;
-  readonly supply: WiringSupply;
-  readonly cables: WiringCables | null;
-  readonly rules: WiringRules;
-}
+type ChecksMade = NonNullable<ChecksAsk['made']>;
 
 /** What the datasheets of the panels in use leave out, each with the number taken for it. */
 function panelGuesses({ document, rules }: ChecksAsk): readonly WiringCheck[] {
@@ -50,8 +38,8 @@ function panelGuesses({ document, rules }: ChecksAsk): readonly WiringCheck[] {
 }
 
 /** What the place of the inverters and the cables' ways ask for. */
-function placeChecks({ document, wiring, cables }: ChecksAsk): readonly WiringCheck[] {
-  const count = cables === null ? 0 : cablesOverWalks(document, cables);
+function placeChecks({ document, wiring, made }: ChecksAsk): readonly WiringCheck[] {
+  const count = made === null ? 0 : cablesOverWalks(document, made.cables);
   const ground = wiring.boxes.some(({ place }) => place.on === 'ground');
   return [
     ...(count > 0 ? [{ kind: 'bridge', count } as const] : []),
@@ -123,10 +111,11 @@ function fuseCheck({ document, read, rules }: ChecksAsk, { strings }: WiringWork
 }
 
 /** The lines of the panels' side, once the cables are known. */
-function dcChecks(ask: ChecksAsk, worked: WiringWorked) {
+function dcChecks(ask: ChecksAsk, made: ChecksMade) {
   const { rules } = ask;
-  const { strings, boxes } = worked;
-  const { loss, surge } = rules.facts;
+  const { worked } = made;
+  const { strings } = worked;
+  const { loss } = rules.facts;
   const [worst] = [...strings].sort((a, b) => b.lossPercent - a.lossPercent);
   if (worst === undefined) return [];
   const lines: WiringCheck[] = [
@@ -138,41 +127,29 @@ function dcChecks(ask: ChecksAsk, worked: WiringWorked) {
       lossPercent: worst.lossPercent,
       mostPercent: loss.dcPercent,
     },
-    {
-      ...{
-        kind: 'surge_dc',
-        type: surgeAskedOf(worked),
-        pastM: surge.bothEndsPastM,
-        atMeter: false,
-      },
-      bothEnds: boxes.some(({ surgeDcBoth }) => surgeDcBoth),
-    },
-    { kind: 'dc_switch', beside: boxes.filter(({ dcSwitch }) => dcSwitch).length },
-    ...(boxes.some(({ insideSwitch }) => insideSwitch) ? [{ kind: 'dc_inside' } as const] : []),
+    ...dcGuardChecks(ask, made),
   ];
   return lines;
 }
 
 /** The lines of the grid's side, once the cables are known. */
-function acChecks(ask: ChecksAsk, worked: WiringWorked): readonly WiringCheck[] {
+function acChecks(ask: ChecksAsk, made: ChecksMade): readonly WiringCheck[] {
   const { read, wiring, rules } = ask;
+  const { worked } = made;
   const { boxes } = worked;
-  const { breaker, surge, leakSwitch, powerCompany } = rules.facts;
+  const { breaker, leakSwitch, powerCompany } = rules.facts;
   const lines: WiringCheck[] = [...feedChecks(ask, worked)];
   const far = boxes.filter(({ acSwitch }) => acSwitch).length;
   if (far > 0) lines.push({ kind: 'ac_switch', count: far, pastM: breaker.switchPastM });
-  lines.push({
-    ...{ kind: 'surge_ac', type: surgeAskedOf(worked), pastM: surge.bothEndsPastM },
-    bothEnds: boxes.some(({ surgeAcBoth }) => surgeAcBoth),
-    atMeter: wiring.grid !== 'none',
-  });
+  lines.push(acSurgeCheck(ask, made));
   if (leakSwitch !== null) {
     lines.push({ kind: 'leak', mA: leakSwitch.mA, byCompany: wiring.grid !== 'none' });
   }
   // The rest is the power company's.
   if (wiring.grid === 'none') return lines;
-  if (powerCompany.solarMeter) lines.push({ kind: 'solar_meter' });
-  if (powerCompany.lockSwitch) lines.push({ kind: 'lock_switch' });
+  const cases = companyCasesOf(rules.facts, wiring);
+  if (cases.includes('solar_meter')) lines.push({ kind: 'solar_meter' });
+  if (cases.includes('lock_switch')) lines.push({ kind: 'lock_switch' });
   const { relayAboveKva } = powerCompany;
   if (relayAboveKva !== null && read.acKw > relayAboveKva) {
     lines.push({ kind: 'relay', aboveKva: relayAboveKva });
@@ -242,7 +219,8 @@ function partsCheck({ optimisers }: StudioWiring): WiringCheck | null {
 
 /** Every line of the list, in the order the power goes: from the panels to the street, and the earth last. */
 export function wiringChecksOf(ask: ChecksAsk): readonly WiringCheck[] {
-  const { wiring, read, worked, saltKm, rules } = ask;
+  const { wiring, read, made, saltKm, rules } = ask;
+  const worked = made?.worked ?? null;
   const offGrid = wiring.grid === 'none';
   const { earth } = rules.facts;
   const untold = wiring.boxes.filter(
@@ -257,7 +235,7 @@ export function wiringChecksOf(ask: ChecksAsk): readonly WiringCheck[] {
     rules.facts.dcLimitV.building === null ? { kind: 'no_rule' } : null,
     inputCheck(ask),
     partsCheck(wiring),
-    ...(worked === null ? [] : [...dcChecks(ask, worked), ...acChecks(ask, worked)]),
+    ...(made === null ? [] : [...dcChecks(ask, made), ...acChecks(ask, made)]),
     ...combinerChecks(worked),
     ...batteryChecks(ask, worked),
     offGrid

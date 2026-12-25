@@ -58,6 +58,7 @@ export const STEEL_BUILD_PARTS: Readonly<Record<SteelBuildStep, readonly SteelPa
     'nylon_washer',
     'earth',
     'tray',
+    'rain_sheet',
     'gutter',
     'downpipe',
     'edge_flashing',
