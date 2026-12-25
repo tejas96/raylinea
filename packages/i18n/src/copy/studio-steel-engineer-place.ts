@@ -1,3 +1,4 @@
+import type { SteelTiedWhy } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 
 type T = Translator['t'];
@@ -9,7 +10,6 @@ type T = Translator['t'];
  */
 
 const PLACE = {
-  codeWind: /*i18n*/ { id: 'The code wind here: {wind}' },
   codeWindFrom: /*i18n*/ { id: '{code}, table of {version}' },
   cyclones: /*i18n*/ {
     id: '{count, plural, =0 {No cyclone passed within 100 km} one {# cyclone passed within 100 km} other {# cyclones passed within 100 km}}',
@@ -31,9 +31,9 @@ const PLACE = {
   landFrom: /*i18n*/ { id: '{code}: what you said in Weather' },
   landNotKnown: /*i18n*/ { id: 'not known' },
   storms: /*i18n*/ { id: 'Storm country: SELCO’s guide asks for low frames' },
-  stormsFrom: /*i18n*/ {
-    id: 'SELCO Foundation’s guide: cyclones passed near, or the code’s wind is high',
-  },
+  stormsFrom: /*i18n*/ { id: 'SELCO Foundation’s guide: cyclones passed near' },
+  highWind: /*i18n*/ { id: 'High wind district: SELCO’s guide asks for low frames' },
+  highWindFrom: /*i18n*/ { id: 'SELCO Foundation’s guide: the code’s wind is high' },
   codeKnown: /*i18n*/ { id: 'Not known for this place' },
   coming: /*i18n*/ { id: 'Not read yet' },
   weatherFailed: /*i18n*/ { id: 'The weather of the place could not be read.' },
@@ -46,7 +46,6 @@ const PLACE = {
 
 export function studioSteelEngineerPlaceWords(t: T) {
   return {
-    codeWind: (wind: string) => t(PLACE.codeWind, { wind }),
     codeWindFrom: (code: string, version: string) => t(PLACE.codeWindFrom, { code, version }),
     cyclones: (count: number) => t(PLACE.cyclones, { count }),
     nearest: (name: string, km: string, day: string) => t(PLACE.nearest, { name, km, day }),
@@ -70,8 +69,10 @@ export function studioSteelEngineerPlaceWords(t: T) {
         hill: hill === null ? 'other' : hill ? 'yes' : 'no',
       }),
     landFrom: (code: string) => t(PLACE.landFrom, { code }),
-    storms: t(PLACE.storms),
-    stormsFrom: t(PLACE.stormsFrom),
+    /** Low frames asked for, and why: cyclones passed near, or the code's wind alone. */
+    storms: (why: SteelTiedWhy['kind']) => t(why === 'storms' ? PLACE.storms : PLACE.highWind),
+    stormsFrom: (why: SteelTiedWhy['kind']) =>
+      t(why === 'storms' ? PLACE.stormsFrom : PLACE.highWindFrom),
     notKnownHere: t(PLACE.codeKnown),
     /** A fact of the place still asked, or asked again after it could not be read. */
     coming: t(PLACE.coming),

@@ -1,5 +1,4 @@
 import {
-  floorIsSlab,
   floorOn,
   type RoofScene,
   type SightAt,
@@ -9,7 +8,7 @@ import {
   type StudioDocument,
   steelTapSnapped,
 } from '@raylinea/domain';
-import { roofMaterialLike, steelTapped } from '@raylinea/domain/studio-kernel';
+import { roofOnSlab, steelTapped } from '@raylinea/domain/studio-kernel';
 import type { PanelsCommit } from './panels-commit';
 import { roofTapped } from './steel-walks-page';
 
@@ -22,7 +21,7 @@ import { roofTapped } from './steel-walks-page';
 /** Whether a roof of the design takes a drain: its floor is a slab. */
 const takesDrains = (document: StudioDocument, roof: number): boolean => {
   const one = document.roofs[roof];
-  return one !== undefined && floorIsSlab(roofMaterialLike(one, document.steel?.floors));
+  return one !== undefined && roofOnSlab(one, document.steel?.floors);
 };
 
 /** Whether any of these roofs takes a drain, so a tap on the floor sets one. */

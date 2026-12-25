@@ -1,6 +1,8 @@
 import type { WiringCables } from './cables';
 import type { StudioDocument } from './document';
 import type { StudioWiring } from './wiring';
+import { batteryHoldsKwh } from './wiring-battery';
+import { aloneOf } from './wiring-battery-faults';
 import type { WiringCheck } from './wiring-check-kinds';
 import { feedChecks, sizesOf } from './wiring-checks-feeds';
 import type { WiringSupply } from './wiring-faults';
@@ -187,6 +189,16 @@ function combinerChecks(worked: WiringWorked | null): readonly WiringCheck[] {
   return [{ kind: 'combiners', count: worked.combiners.length, strings, switchA, picks }];
 }
 
+/** How long all batteries run the house with no sun; `null` where none does, or the datasheet of one that does is silent. */
+function hoursAlone({ wiring: { batteries = [] }, read }: ChecksAsk): number | null {
+  const runs = batteries.flatMap((each) => {
+    const alone = aloneOf(each, read);
+    return alone === null ? [] : [{ hours: alone.hours, kwh: batteryHoldsKwh(each) }];
+  });
+  if (runs.length === 0 || runs.some(({ kwh }) => kwh === null)) return null;
+  return runs.reduce((sum, { hours }) => sum + hours, 0);
+}
+
 /** What the batteries ask for: a line for each fuse and size of cable. */
 function batteryChecks(
   { wiring: { batteries = [] }, rules }: ChecksAsk,
@@ -249,7 +261,7 @@ export function wiringChecksOf(ask: ChecksAsk): readonly WiringCheck[] {
     ...combinerChecks(worked),
     ...batteryChecks(ask, worked),
     offGrid
-      ? { kind: 'cloudy' }
+      ? { kind: 'cloudy', hours: hoursAlone(ask) }
       : {
           ...{ kind: 'export', kw: wiring.exportKw ?? null },
           brands: new Set(wiring.models.map(({ brand }) => brand)).size,

@@ -9,7 +9,7 @@ import type { WalksFacts } from './walks-facts';
 /**
  * One walkway's choices: its kind — only those that fit this roof, the rest behind
  * *Other kinds* with their reason —, what it is made of, its width and height, each edge on its own, its way
- * up, what holds it, and its faults. Each change stands at once and is one Undo; *This walkway · All
+ * up and what holds it, under its faults. Each change stands at once and is one Undo; *This walkway · All
  * walkways* stays pinned above *Undo* and *Done*, and starts on this walkway each time.
  */
 
@@ -139,6 +139,13 @@ function SlopeAndLegs({ one, facts }: { one: WalkOneView; facts: WalksFacts }) {
   );
 }
 
+/** A fault by its kind, and by its side, its row or its rod where a walkway may have more than one. */
+const faultKeyOf = (fault: WalkOneView['faults'][number]): string => {
+  if (fault.kind === 'no_rail') return `no_rail:${fault.side}`;
+  if (fault.kind === 'under_glass') return `under_glass:${fault.row}`;
+  return fault.kind === 'rod_in' ? `rod_in:${fault.rod}` : fault.kind;
+};
+
 export function StudioSteelWalkOne({ one, ...facts }: WalksFacts & { one: WalkOneView }) {
   const { walks, words, footRef } = facts;
   const own = words.steel.walks;
@@ -170,6 +177,13 @@ export function StudioSteelWalkOne({ one, ...facts }: WalksFacts & { one: WalkOn
           </span>
         </div>
         <div className="hg-walks-scroll">
+          {one.faults.length === 0 ? null : (
+            <ul className="hg-walks-faults">
+              {one.faults.map((fault) => (
+                <FaultLine key={faultKeyOf(fault)} fault={fault} facts={facts} />
+              ))}
+            </ul>
+          )}
           <KindChoice one={one} facts={facts} />
           <MadeChoice one={one} facts={facts} />
           <WalkNumber
@@ -206,17 +220,6 @@ export function StudioSteelWalkOne({ one, ...facts }: WalksFacts & { one: WalkOn
           )}
           <EdgesAndUp one={one} facts={facts} />
           <SlopeAndLegs one={one} facts={facts} />
-          {one.faults.length === 0 ? null : (
-            <ul className="hg-walks-faults">
-              {one.faults.map((fault) => (
-                <FaultLine
-                  key={`${fault.kind}:${'side' in fault ? fault.side : ''}`}
-                  fault={fault}
-                  facts={facts}
-                />
-              ))}
-            </ul>
-          )}
           <span className="hg-walks-links">
             <Button variant="ghost" size="sm" onClick={moves.shape}>
               {own.one.path}

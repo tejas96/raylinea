@@ -19,6 +19,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { PanelsCommit } from './panels-commit';
 import { useSameData, useSameFields } from './same-data';
 import { useStableMoves } from './stable-moves';
+import { offersAskedOf, walkUpFactsOf } from './steel-walks-changes';
 import {
   firstOfferShown,
   firstOfferStands,
@@ -33,7 +34,7 @@ import { walkNumberOf } from './steel-walks-shown';
 import { walkLoadsOf, walkLookSiteOf, walkSiteOf } from './steel-walks-site-of';
 import { drawnDraftOf, snapOf } from './steel-walks-snap';
 import type { WalkCounted, WalksDrawn, WalksScreen, WalksSheet } from './steel-walks-view';
-import { useWalksViews } from './use-steel-walks-views';
+import { useWalksViews, walksToLook } from './use-steel-walks-views';
 import { useWalkOffers } from './use-walk-offers';
 
 /**
@@ -48,7 +49,6 @@ export interface WalksInput extends WalksAt {
   readonly commit: PanelsCommit;
   /** A quiet write: the first offer put off is kept, never an Undo step. */
   readonly keep: WalksMovesContext['keep'];
-  readonly facts: RoofFacts;
   readonly formats: FormatPack;
   readonly scene: RoofScene;
   readonly latitude: number;
@@ -84,6 +84,7 @@ function useWalkChecks(
       rule,
       build,
       headRoomM: facts.rules.headRoomM,
+      clearM: facts.clearM.person,
     });
   }, [site, walks, counts, facts]);
   return { counts, faults };
@@ -114,11 +115,11 @@ function useWalkLook(
   facts: RoofFacts,
   steelFacts: FormatPack['steel'],
 ): WalkLookSite | null {
-  return useMemo(() => {
-    if (document === null) return null;
-    const { edgeStrip, walkway } = steelFacts;
-    return walkLookSiteOf({ document, facts, edgeStrip, tallLowM: walkway.build.tallLowM });
-  }, [document, facts, steelFacts]);
+  const { tallLowM } = steelFacts.walkway.build;
+  return useMemo(
+    () => (document === null ? null : walkLookSiteOf({ document, facts, tallLowM })),
+    [document, facts, tallLowM],
+  );
 }
 
 /**
@@ -181,7 +182,9 @@ function useWalkMoves(c: {
       },
       keep: input.keep,
       drawnDraft: (on, points) =>
-        site === null ? null : drawnDraftOf({ site, on, points, facts, use }),
+        site === null
+          ? null
+          : drawnDraftOf({ site, on, points, facts, use, walks: document?.steel?.walks ?? [] }),
       snapped: (on, at, before) => snap?.(on, at, before) ?? at,
     }),
   );
@@ -201,7 +204,7 @@ export function useSteelWalks(input: WalksInput): {
   const [page, setPage] = useState<WalksPage>(WALKS_PAGE_START);
   const walks = document?.steel?.walks ?? NO_WALKS;
   const gates = walksGatesOf(input, page);
-  const { footOpen, atRest, firstAsked } = gates;
+  const { footOpen, atRest, firstAsked, held } = gates;
   // The foot opened from More starts at the list, or at the walkway a tap picked; it closes with it.
   useEffect(() => {
     setPage((now) => ({
@@ -211,11 +214,18 @@ export function useSteelWalks(input: WalksInput): {
     }));
   }, [footOpen]);
   const read = useWalkReads(input, gates);
-  const { look, site, offers, fresh, failed } = read;
+  const { look, site, offers: found, fresh, failed } = read;
+  const offers = useMemo(
+    () =>
+      found === null || site === null
+        ? found
+        : offersAskedOf(found, page.raised, walkUpFactsOf(site, steelFacts, walks)),
+    [found, site, page.raised, steelFacts, walks],
+  );
   const firstShown = firstOfferShown(firstAsked, read, look);
   const sheet: WalksSheet | null = footOpen ? page.sheet : firstShown ? { kind: 'offers' } : null;
   const { counts, faults } = useWalkChecks(site, document, steelFacts);
-  const lineOf = atRest && !firstShown;
+  const lineOf = atRest && held && !firstShown;
   const line = useSameData(
     lineOf ? walksLineOf(walks, faults, steelFacts.bandsSource, page.hidden) : null,
   );
@@ -251,6 +261,7 @@ export function useSteelWalks(input: WalksInput): {
     drawing: views.drawing,
     line,
     count: walks.length,
+    toLook: walksToLook(faults),
     later,
     editable,
     moves,

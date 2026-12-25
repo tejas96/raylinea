@@ -1,10 +1,12 @@
 import {
   type BoltTo,
   isSteelPurlinCount,
+  type RodFloor,
   type RowsTo,
   rodMovedBy,
   rowsWithLines,
   STEEL_FALL_IN,
+  STEEL_PURLIN_COUNTS,
   type SteelFrame,
   type SteelJoint,
   type SteelStepEvent,
@@ -29,6 +31,7 @@ import {
   steelShieldSet,
   steelSpacedAgain,
 } from '@raylinea/domain';
+import { purlinPlacesOf } from '@raylinea/domain/studio-kernel';
 import type { PanelsCommit } from './panels-commit';
 import { joinDropFor, type PartTarget, partTargetOf } from './steel-acts-of';
 import { boltChosen } from './steel-joint-bolts';
@@ -38,7 +41,7 @@ import { pickSideOf } from './steel-pick';
 import { rowOpened } from './steel-rails-of';
 import { firstRodOf } from './steel-rod-of';
 import type { SteelRowsMoves } from './steel-rows-moves-view';
-import { type RowsSource, rowSheetOf } from './steel-rows-of';
+import { type RowsSource, rowSheetOf, tableAsksOf } from './steel-rows-of';
 
 /**
  * The acts of the changes by hand to a row, a joint, a leg's feet, the floor's fall and a picked part
@@ -57,6 +60,8 @@ export function steelRowMoves(context: {
   readonly editable: boolean;
   /** The design now, the steel its sheets were read off, and the market's facts. */
   readonly source: () => RowsSource;
+  /** The floor the open lightning rod may move on. */
+  readonly rodFloor: RodFloor;
   /** All steel's lit row. */
   readonly light: (table: number | null) => void;
 }): Omit<
@@ -140,8 +145,14 @@ export function steelRowMoves(context: {
       commit((now, source) => {
         const to = rowsTo(source);
         const sheet = rowSheetOf(source, foot, foot?.kind === 'row' ? state.picked : null);
-        const n = Math.max(0, ...(sheet?.purlins?.each ?? [])) + by;
-        return to === null || !isSteelPurlinCount(n) ? now : steelPurlinsSet(now, to, n);
+        const most = Math.max(0, ...(sheet?.purlins?.each ?? []));
+        const n = Math.min(most + by, Math.max(...STEEL_PURLIN_COUNTS));
+        if (to === null || !isSteelPurlinCount(n)) return now;
+        const asks = tableAsksOf({ ...source, document: now }, to === 'all' ? [] : to);
+        return steelPurlinsSet(now, to, n, (row) => {
+          const ask = asks.get(row);
+          return ask === undefined ? null : purlinPlacesOf(ask, n);
+        });
       }),
     braces: (way) =>
       commit((now, source) => {
@@ -252,7 +263,9 @@ export function steelRowMoves(context: {
         target.kind === 'beam' ? steelBeamDropped(now, target.row, target.beam) : now,
       ),
     rodBy: (east, north) =>
-      commit((now) => (rodId === null ? now : rodMovedBy(now, rodId, { east, north }))),
+      commit((now) =>
+        rodId === null ? now : rodMovedBy(now, rodId, { east, north }, context.rodFloor),
+      ),
     rodHeight: (metres) =>
       commit((now) =>
         rodId === null ? now : safetyHeightSet(now, { kind: 'rod', id: rodId }, metres),

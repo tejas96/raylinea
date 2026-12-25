@@ -66,6 +66,8 @@ export type SteelPrice =
 export interface SteelPartsView {
   /** Steel and aluminium in the frames, small parts in. */
   readonly kg: number;
+  /** A frame of it is held by weights nobody gave: the kilos leave them out. */
+  readonly unweighed: boolean;
   /** Whole bars to buy, their length, and how much of them is left over, 0–1. */
   readonly bars: number;
   readonly barM: number;

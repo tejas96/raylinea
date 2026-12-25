@@ -7,8 +7,9 @@ import { CustomerFigures } from './StudioResultFigures';
 
 /**
  * *Show the customer*, from the Structure and from the Result step: the finished house, its two figures, and
- * that it is a draft until an engineer checks it. A look, not a link: every tool, fault, kilo and price of
- * the step hides until ×, and nothing is saved.
+ * that it is a draft until an engineer checks it; of a house with no meter, that not all of the year's
+ * power is used. A look, not a link: every tool, fault, kilo and price of the step hides until ×, and
+ * nothing is saved.
  */
 export function StudioCustomerCard({
   result,
@@ -19,7 +20,7 @@ export function StudioCustomerCard({
   words: StudioCanvasWords;
   footRef: Ref<HTMLElement> | null;
 }) {
-  const { customer } = words.result;
+  const { customer, note } = words.result;
   return (
     <section
       ref={footRef}
@@ -28,7 +29,10 @@ export function StudioCustomerCard({
       aria-label={customer.title}
     >
       <CustomerFigures size={result.size} words={words.result} />
-      <p className="hg-customer-draft">{customer.draft}</p>
+      <p className="hg-customer-draft">
+        {result.noMeter ? `${note.noMeter} ` : null}
+        {customer.draft}
+      </p>
       <IconButton label={words.closeCard} onClick={result.customer.close}>
         <ShellGlyph name="close" size="md" />
       </IconButton>

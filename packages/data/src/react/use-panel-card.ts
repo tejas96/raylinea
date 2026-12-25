@@ -7,6 +7,7 @@ import {
   type PanelWant,
   pairedCount,
   panelStartOf,
+  panelsInRows,
   panelsOf,
   type RoofOffer,
   type RowDraft,
@@ -247,9 +248,6 @@ function holdsShown(framed: readonly RoofToLay[]): PanelCardView['holds'] {
 function wayMost(asks: CardAsks, rows: readonly RowDraft[]): 'upright' | 'sideways' {
   const chosen = asks.asks.find((ask) => ask.way !== undefined)?.way;
   if (chosen !== undefined) return chosen === 'sideways' ? 'sideways' : 'upright';
-  const of = (way: string) =>
-    rows
-      .filter((row) => row.way === way)
-      .reduce((sum, row) => sum + row.across * row.up - row.out.length, 0);
+  const of = (way: string) => panelsInRows(rows.filter((row) => row.way === way));
   return of('sideways') > of('upright') ? 'sideways' : 'upright';
 }

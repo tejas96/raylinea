@@ -4,17 +4,23 @@ import {
   frameNamedBy,
   frameRaftersNamed,
   isOwnSizesSource,
+  panelsInRows,
+  type RoofFacts,
   type SteelCardNote,
   type SteelFrame,
   type SteelTiedWhy,
   type StudioDocument,
   type StudioSteel,
+  steelLooksOf,
   steelNotesOf,
   steelRowsByEngineer,
+  steelRowsNoFrame,
   steelSaidOf,
+  steelUnweighed,
 } from '@raylinea/domain';
 import { barCodeOf, type SteelAnswer, tableRailsOf } from '@raylinea/domain/studio-kernel';
 import type { SteelKitCounted } from './steel-card-view';
+import { blockFeetOf } from './steel-feet-count';
 import type { SteelBarView, SteelShown } from './steel-screen-view';
 import type { SteelGot } from './use-steel-reads';
 
@@ -40,6 +46,8 @@ export interface SteelFigures {
   readonly kit: SteelKitsMade | null;
   /** Each table's panel rows, by its place in the answer: a note's row numbers name them (`rows - 1`). */
   readonly tables: readonly (readonly string[])[];
+  /** A frame of it is held by weights nobody gave: its kilos leave them out. */
+  readonly unweighed: boolean;
 }
 
 const CABLE = barCodeOf('cable');
@@ -131,19 +139,31 @@ function legNotes(answer: SteelAnswer) {
   return { moved, stuck };
 }
 
-/** The rows of panels with no steel: a hand took it off, or the maker found no way to make it. */
-export function bareRowsOf(
-  { made }: Pick<SteelAnswer, 'made'>,
-  document: StudioDocument,
-  steel: StudioSteel,
-): number {
-  const notMade = made.rows.reduce(
+/** The rows on a frame the maker found no way to make. */
+const rowsNotMade = ({ made }: Pick<SteelAnswer, 'made'>): number =>
+  made.rows.reduce(
     (sum, { notes, rows }) =>
       notes.reduce((of, { kind }) => (kind === 'not_made' ? of + rows.length : of), sum),
     0,
   );
+
+/** The rows of panels with no steel: none was given, a hand took it off, or the maker could not make it. */
+export function bareRowsOf(
+  answer: Pick<SteelAnswer, 'made'>,
+  document: StudioDocument,
+  steel: StudioSteel,
+): number {
   const rows = document.panels?.rows ?? [];
-  return notMade + rows.length - rowsWithSteel(document, steel).length;
+  return rowsNotMade(answer) + rows.length - rowsWithSteel(document, steel).length;
+}
+
+/** What the figures read beside the maker's answer. */
+export interface FiguresFrom {
+  /** Block feet start tied, and why: the notes say how they stand. */
+  readonly tied: SteelTiedWhy | null;
+  readonly facts: RoofFacts;
+  /** The steel is the design's own, not one on offer: only then is what it leaves to put right said. */
+  readonly stands: boolean;
 }
 
 /** The figures of a steel the maker answered; `null` while it has not, or failed. */
@@ -151,8 +171,7 @@ export function steelFiguresOf(
   got: SteelGot | undefined,
   document: StudioDocument,
   steel: StudioSteel,
-  /** Block feet start tied, and why: the card says it among the notes. */
-  tied: SteelTiedWhy | null = null,
+  { tied, facts, stands }: FiguresFrom,
 ): SteelFigures | null {
   if (got === undefined || got === 'failed') return null;
   const { list } = got;
@@ -173,18 +192,23 @@ export function steelFiguresOf(
     },
     moved: counts.moved,
     stuck: counts.stuck,
-    notMade: bareRowsOf(got, document, steel),
+    // A row with no steel whose roof takes a frame has its own note: only one that takes none is here.
+    notMade: rowsNotMade(got) + steelRowsNoFrame(document, steel, facts),
+    looks: stands ? steelLooksOf(document, facts) : [],
+    stands,
     ...(tied === null ? {} : { tied }),
+    blockFeet: blockFeetOf(got.made, document),
     said: steelSaidOf(got.made.rows, (row) => roofOf.get(row), steelRowsByEngineer(document)),
     faults: got.faults,
   });
   const tables = got.made.rows.map((table) => table.rows);
-  return { legs, rails, kg, bars, notes, kit: kitOf(got), tables };
+  const unweighed = steelUnweighed(document, steel);
+  return { legs, rails, kg, bars, notes, kit: kitOf(got), tables, unweighed };
 }
 
 /** How many panels the design holds. */
 export const panelsIn = (document: StudioDocument): number =>
-  (document.panels?.rows ?? []).reduce((sum, row) => sum + row.across * row.up - row.out.length, 0);
+  panelsInRows(document.panels?.rows ?? []);
 
 /** The section a frame is pictured by: its legs', else its rails'. */
 export function shownOf(frame: SteelFrame | undefined): SteelShown | null {
@@ -249,5 +273,6 @@ export function steelBarOf(
     barM: steel.frames[0]?.barM.metres ?? 0,
     coming,
     notes: figures?.notes.length ?? 0,
+    unweighed: steelUnweighed(document, steel),
   };
 }

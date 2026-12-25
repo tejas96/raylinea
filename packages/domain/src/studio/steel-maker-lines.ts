@@ -221,14 +221,16 @@ interface Near {
 }
 
 /**
- * Whether a line may stand at `x`: inside its run, both its spans in the rule, an end line's hang in
- * the rule too, and its feet clear.
+ * Whether a line may stand at `x`: inside its run, both its spans in the rule, its feet clear of the
+ * lines beside it, an end line's hang in the rule too, and its feet clear of what stands there.
  */
 function standsAt(run: FrameRun, line: RunLine, x: number, near: Near) {
   const most = run.span + SPAN_SLACK_M;
+  const least = 2 * run.half - 1e-6;
   const { prev, next, hang } = near;
   if (x < run.x0 + KEEP_IN_M || x > run.x1 - KEEP_IN_M) return false;
   if ((prev !== null && x - prev > most) || (next !== null && next - x > most)) return false;
+  if ((prev !== null && x - prev < least) || (next !== null && next - x < least)) return false;
   if ((prev === null && x - run.x0 > hang + 1e-6) || (next === null && run.x1 - x > hang + 1e-6))
     return false;
   return lineClash(run, line, x) === null;

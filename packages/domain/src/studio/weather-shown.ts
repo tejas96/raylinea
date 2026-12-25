@@ -82,21 +82,34 @@ export interface CodeWindBand {
   readonly share: number;
 }
 
-/** The code's wind bands in km/h, the band that covers most of the district first. */
-export function codeWindBandsOf(
-  bands: readonly { readonly ms: readonly number[]; readonly share: number }[],
-): CodeWindBand[] {
-  return bands
+/** The least and the highest speed the code names for a district, km/h: one alone names both. */
+export interface CodeWindRange {
+  readonly lowKmh: number;
+  readonly highKmh: number;
+}
+
+/** The code's wind of a district: its range, and each band, the band of most of the district first. */
+export interface CodeWind extends CodeWindRange {
+  readonly bands: readonly CodeWindBand[];
+}
+
+/**
+ * The code's wind of a district as every screen says it; `null` where the code names no speed. The app
+ * works with the highest (`highKmh`).
+ */
+export function codeWindOf(
+  given: readonly { readonly ms: readonly number[]; readonly share: number }[],
+): CodeWind | null {
+  const bands = given
     .map((band) => ({
       kmh: [...new Set(band.ms.map(kmhOf))].sort((a, b) => a - b),
       share: band.share,
     }))
     .sort((a, b) => b.share - a.share);
+  const speeds = bands.flatMap((band) => band.kmh);
+  if (speeds.length === 0) return null;
+  return { lowKmh: Math.min(...speeds), highKmh: Math.max(...speeds), bands };
 }
-
-/** Every speed of the code's wind bands in km/h, once each, the least first: one line says them all. */
-export const codeWindKmhOf = (bands: readonly { readonly ms: readonly number[] }[]): number[] =>
-  [...new Set(bands.flatMap((band) => band.ms).map(kmhOf))].sort((a, b) => a - b);
 
 /** A metre of steel grows this many mm for each degree it warms (IS 800: 12 millionths of its length). */
 export const STEEL_GROWS_MM_A_METRE = 0.012;

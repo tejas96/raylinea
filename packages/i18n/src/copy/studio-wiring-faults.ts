@@ -114,6 +114,10 @@ const SITE = {
   loadWhy: /*i18n*/ { id: 'Ask for more, or use fewer panels' },
   noBattery: /*i18n*/ { id: 'Nothing gives power at night' },
   noBatteryWhy: /*i18n*/ { id: 'Add a battery, or say that there is a meter' },
+  smallBattery: /*i18n*/ { id: 'The battery is too small for this much sun' },
+  smallBatteryWhy: /*i18n*/ {
+    id: '{panels} of panels, {battery} of battery. What is not used or stored is lost',
+  },
   shutOff: /*i18n*/ { id: 'Each panel needs a shut-off part here' },
   shutOffWhy: /*i18n*/ { id: 'It goes under the panel, on the roof' },
   transformer: /*i18n*/ { id: 'Above {kw} the line is high voltage' },
@@ -170,6 +174,11 @@ const SAID: Say = {
   battery: (t, { fault }, nth) =>
     pair(t(BATTERY_FAULT[fault][0], { nth }), t(BATTERY_FAULT[fault][1])),
   no_battery: (t) => pair(t(SITE.noBattery), t(SITE.noBatteryWhy)),
+  small_battery: (t, { panelKw, kwh }, _nth, say) =>
+    pair(
+      t(SITE.smallBattery),
+      t(SITE.smallBatteryWhy, { panels: say.kwp(panelKw), battery: say.kwh(kwh) }),
+    ),
   indoors: (t, _fault, nth) => pair(t(PLACE.indoors, { nth }), t(PLACE.indoorsWhy)),
   over_panels: (t, { panelKw, mostKw }, nth, say) =>
     pair(

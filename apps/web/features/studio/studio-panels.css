@@ -89,6 +89,10 @@
   text-wrap: pretty;
 }
 
+.hg-panels-line[data-warn="true"] {
+  color: var(--warning-text);
+}
+
 /* The foot of a card: what a person may add at its start, its acts at its end. */
 .hg-panels-foot {
   display: flex;

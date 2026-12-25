@@ -1,7 +1,7 @@
 import { MM_PER_M } from '../format/measurement';
 import type { SteelMarketFacts } from '../format/steel-facts';
 import type { SteelCable, SteelFrame, SteelFrameId, SteelInRoof, SteelRailless } from './steel';
-import { heightBandOf, OWN_SIZES_SOURCE, readyFrameOf } from './steel-ready';
+import { heightBandOf, OWN_SIZES_SOURCE, readyFrameOf, type SteelGround } from './steel-ready';
 import type { RoofFrame } from './steel-ready-words';
 
 /**
@@ -37,8 +37,13 @@ export const railStartM = (ready: string, rules: SteelMarketFacts['rules']): num
   AT_HOOKS.has(ready) ? rules.hookM : rules.railFootM;
 
 /** The frame of a pergola: the walk-under frame's sizes for its height, its span and overhang. */
-function pergolaOf(facts: SteelMarketFacts, id: SteelFrameId, lowM: number): SteelFrame | null {
-  const base = readyFrameOf('channel', facts, 'walk_under', heightBandOf(facts, lowM), id);
+function pergolaOf(
+  facts: SteelMarketFacts,
+  id: SteelFrameId,
+  lowM: number,
+  ground: SteelGround | undefined,
+): SteelFrame | null {
+  const base = readyFrameOf('channel', facts, 'walk_under', heightBandOf(facts, lowM), id, ground);
   if (base === null) return null;
   const metres = (value: number) => ({ metres: value, ...SYSTEM });
   return {
@@ -60,10 +65,15 @@ export function roofFrameOf(
   ready: RoofFrame,
   facts: SteelMarketFacts,
   id: SteelFrameId,
-  kits: { readonly cable?: SteelCable; readonly inRoof?: SteelInRoof; readonly lowM?: number } = {},
+  kits: {
+    readonly cable?: SteelCable;
+    readonly inRoof?: SteelInRoof;
+    readonly lowM?: number;
+    readonly ground?: SteelGround;
+  } = {},
 ): SteelFrame | null {
   if (ready === 'pergola')
-    return pergolaOf(facts, id, kits.lowM ?? facts.rules.headRoomM + PERGOLA_OVER_M);
+    return pergolaOf(facts, id, kits.lowM ?? facts.rules.headRoomM + PERGOLA_OVER_M, kits.ground);
   const base = readyFrameOf('channel', facts, 'flat_on', 0, id);
   const key = ready === 'short_rail' ? 'rail60' : 'rail36x48';
   const section = facts.sections.find((one) => one.key === key);

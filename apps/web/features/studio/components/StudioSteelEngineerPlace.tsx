@@ -4,7 +4,7 @@ import { WEATHER_CYCLONE_REACH_KM } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, ShellGlyph, useFormat } from '@raylinea/ui';
 import { EngineerGroup, EngineerLine, lookOf } from './StudioSteelEngineerLines';
-import { speed } from './weather-units';
+import { codeWindFigures } from './weather-units';
 
 /** The quake zones where loose weights can slide: IS 1893's two highest. */
 const HIGH_ZONES: ReadonlySet<string> = new Set(['IV', 'V']);
@@ -35,7 +35,7 @@ export function EngineerPlace({
 }) {
   const format = useFormat();
   const said = words.steel.follow.engineer;
-  const { codeWind, cyclones, sea, quake, factory, land } = engineer.place;
+  const { codeWind, cyclones, sea, quake, factory, land, storms } = engineer.place;
   // Loose weights can slide where the zone is high (IS 1893's IV and V): the list says so with its method.
   const loose =
     engineer.weights &&
@@ -47,7 +47,6 @@ export function EngineerPlace({
       ? said.notKnownHere
       : said.factFrom(fact.said.source, format.date(fact.said.at));
   };
-  const kmh = (value: number) => speed({ format }, Math.round(value));
   const km = (value: number) => format.withUnit(Math.round(value), 'km');
   const zinc = engineer.zincUm === null ? said.notKnown : format.withUnit(engineer.zincUm, 'µm');
   const nearest = cyclones.value?.nearest ?? null;
@@ -71,8 +70,8 @@ export function EngineerPlace({
       )}
       <EngineerLine
         glyph="wind"
-        fact={factOf(codeWind, said, named.codeWind, (wind) =>
-          said.codeWind(wind.kmh.map(kmh).join(', ')),
+        fact={factOf(codeWind, said, words.weather.codeWind.name, (wind) =>
+          words.weather.codeWind.sentence(codeWindFigures(format, wind)),
         )}
         from={
           codeWind.kind !== 'known'
@@ -131,9 +130,14 @@ export function EngineerPlace({
         from={quake.kind === 'known' ? said.quakeFrom(quake.value.code, loose) : read(quake)}
         onLook={look}
       />
-      {engineer.place.storms ? (
-        <EngineerLine glyph="tornado" fact={said.storms} from={said.stormsFrom} onLook={look} />
-      ) : null}
+      {storms === null ? null : (
+        <EngineerLine
+          glyph={storms.kind === 'storms' ? 'tornado' : 'wind'}
+          fact={said.storms(storms.kind)}
+          from={said.stormsFrom(storms.kind)}
+          onLook={look}
+        />
+      )}
     </EngineerGroup>
   );
 }

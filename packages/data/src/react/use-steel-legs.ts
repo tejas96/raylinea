@@ -5,6 +5,7 @@ import {
   type History,
   legBayRuleOf,
   type RoofFacts,
+  type RoofScene,
   type SteelPick,
   type SteelStepEvent,
   type SteelStepState,
@@ -47,6 +48,8 @@ export interface LegsInput {
   readonly answer: SteelAnswer | null;
   readonly formats: FormatPack;
   readonly facts: RoofFacts;
+  /** The roofs as the 3D draws them. */
+  readonly scene: RoofScene;
   readonly pin: Coordinate | null;
   /** The design's own steel's figures: its kilos now, for what a sheet changed. */
   readonly figures: { readonly kg: number } | null;
@@ -184,7 +187,7 @@ export function useSteelLegs(input: LegsInput): SteelLegsScreen {
   const moves = useStableMoves(
     steelPartMoves({
       ...{ state, dispatch: input.dispatch, commit: input.commit, editable, made, offers, pull },
-      facts: formats.steel,
+      ...{ facts: formats.steel, scene: input.scene },
       kgNow: input.figures?.kg ?? null,
       document: () => input.latest.current?.present ?? null,
       design: () => designOf(input.latest.current?.present ?? null),

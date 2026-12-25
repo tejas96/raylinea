@@ -67,8 +67,6 @@ const NOTE = {
   },
   walkUnderFree: /*i18n*/ { id: 'Free height asked under the beams: {free}' },
   walkUnderOwn: /*i18n*/ { id: 'The free height under the beams is the engineer’s' },
-  weights: /*i18n*/ { id: 'Weights from the maker’s table or the engineer' },
-  weightsFrom: /*i18n*/ { id: 'No weight is laid out until one of them gives it' },
   railless: /*i18n*/ { id: 'Rail-less brackets on the sheet' },
   raillessFrom: /*i18n*/ { id: 'Sheet at least {sheet}, ribs up to {rib}: the bracket maker’s' },
   cable: /*i18n*/ { id: '{maker}: the cables’ pull' },
@@ -92,6 +90,10 @@ const NOTE = {
   cleatsFrom: /*i18n*/ {
     id: 'Raylinea’s own joint: the plate, its holes and its bolts, to confirm',
   },
+  rodOver: /*i18n*/ { id: 'LA {n}: {height}, {length} over the highest panel' },
+  rodUnder: /*i18n*/ { id: 'LA {n}: {height}, {length} lower than the highest panel' },
+  rodAlone: /*i18n*/ { id: 'LA {n}: {height}' },
+  rodsFrom: /*i18n*/ { id: 'What it protects: your engineer says' },
   walks: /*i18n*/ {
     id: '{count, plural, one {# walkway: its load and anchors} other {# walkways: their loads and anchors}}',
   },
@@ -117,6 +119,12 @@ const NOTE = {
 
 /** What raised each of the card's notes, in plain words: what the design says, or does not say yet. */
 const NOTE_FROM: Readonly<Record<SteelCardNote['kind'], { id: string }>> = {
+  hold: /*i18n*/ { id: 'What the roof is made of, and how its rows are held' },
+  slab_has: /*i18n*/ { id: 'What you said of the slab' },
+  weights: /*i18n*/ {
+    id: 'None is laid out until the maker’s table or the engineer gives it',
+  },
+  no_steel: /*i18n*/ { id: 'Rows with no frame chosen' },
   beams: /*i18n*/ { id: 'Tall rows on a slab with no beams marked' },
   tall: /*i18n*/ { id: 'The rows’ height in Panels' },
   slab: /*i18n*/ { id: 'Bolts in a slab whose thickness is not given' },
@@ -182,8 +190,6 @@ function noteSaid(t: T, note: ExtraNote, said: Readonly<Record<string, string>>)
         t(NOTE.walkUnder, { count: note.rows }),
         said.free === undefined ? t(NOTE.walkUnderOwn) : t(NOTE.walkUnderFree, { free: said.free }),
       ];
-    case 'weights':
-      return [t(NOTE.weights), t(NOTE.weightsFrom)];
     case 'railless':
       return [
         t(NOTE.railless),
@@ -207,6 +213,8 @@ function noteSaid(t: T, note: ExtraNote, said: Readonly<Record<string, string>>)
         t(NOTE.cleats, { count: note.bolts, plates: said.plates ?? '', bolt: said.bolt ?? '' }),
         t(NOTE.cleatsFrom),
       ];
+    case 'rods':
+      return [assembled(said.rods ?? ''), t(NOTE.rodsFrom)];
     case 'walks':
       return [t(NOTE.walks, { count: note.count }), t(NOTE.walksFrom)];
     case 'caps':
@@ -257,6 +265,15 @@ export function studioSteelEngineerWords(t: T) {
       ),
     /** An extra note's title and source, its figures in `said` by the note's own names. */
     note: (note: ExtraNote, said: Readonly<Record<string, string>> = {}) => noteSaid(t, note, said),
+    /** A lightning rod of the list, its figures in the reader's units; `over`: `null` with no panel there. */
+    rod: (
+      n: number,
+      height: string,
+      over: { readonly length: string; readonly lower: boolean } | null,
+    ) =>
+      over === null
+        ? t(NOTE.rodAlone, { n, height })
+        : t(over.lower ? NOTE.rodUnder : NOTE.rodOver, { n, height, length: over.length }),
     /** What raised a card note, in plain words. */
     noteFrom: (kind: SteelCardNote['kind']) => t(NOTE_FROM[kind]),
     notKnown: t(LIST.noneUnknown),

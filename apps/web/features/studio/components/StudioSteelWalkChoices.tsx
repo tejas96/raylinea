@@ -158,13 +158,12 @@ export function MadeChoice({ one, facts }: { one: WalkOneView; facts: WalksFacts
   );
 }
 
-/** One fault, in plain words, with the one act that answers it where there is one. */
-export function FaultLine({ fault, facts }: { fault: WalkFault; facts: WalksFacts }) {
+/** A walkway's fault in plain words, as its sheet and its line in the list both say it. */
+export function useFaultSaid({ words, units }: Pick<WalksFacts, 'words' | 'units'>) {
   const format = useFormat();
-  const own = facts.words.steel.walks;
-  const metres = (value: number) => format.steelLength(value, facts.units);
-  const { moves } = facts.walks;
-  const line = (() => {
+  const own = words.steel.walks;
+  const metres = (value: number) => format.steelLength(value, units);
+  return (fault: WalkFault): TranslatedText => {
     switch (fault.kind) {
       case 'no_rail': {
         const clause = fault.source.split(/[,;]/)[0]?.trim() ?? fault.source;
@@ -177,16 +176,29 @@ export function FaultLine({ fault, facts }: { fault: WalkFault; facts: WalksFact
         return own.fault.fragile(metres(2));
       case 'under_glass':
         return own.fault.underGlass(fault.row);
+      case 'rod_in':
+        return own.fault.rodIn(words.steel.rows.act.rodName(fault.rod));
       case 'head_room':
         return own.fault.headRoom(metres(fault.headM), metres(fault.leastM));
       case 'span':
         return own.fault.span(metres(fault.spanM), metres(fault.mostM));
       case 'no_way_up':
         return own.fault.noWayUp;
+      case 'stairs_off':
+        return own.fault.stairs(fault.outside);
+      case 'nothing_over':
+        return own.fault.nothingOver;
       case 'loose_in_strip':
         return own.fault.loose;
     }
-  })();
+  };
+}
+
+/** One fault, in plain words, with the one act that answers it where there is one. */
+export function FaultLine({ fault, facts }: { fault: WalkFault; facts: WalksFacts }) {
+  const own = facts.words.steel.walks;
+  const { moves } = facts.walks;
+  const line = useFaultSaid(facts)(fault);
   const rail = fault.kind === 'no_rail' ? fault.side : null;
   return (
     <li className="hg-walks-fault">
@@ -203,6 +215,15 @@ export function FaultLine({ fault, facts }: { fault: WalkFault; facts: WalksFact
           {own.line.addRail}
         </Button>
       )}
+      {fault.kind === 'stairs_off' ? (
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => moves.up(fault.otherEnd ? 'stairs' : 'ladder')}
+        >
+          {own.fault.stairsAct(fault.otherEnd)}
+        </Button>
+      ) : null}
     </li>
   );
 }

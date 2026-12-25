@@ -30,6 +30,7 @@ function groupOf(
     lengthM: held.reduce((sum, { view }) => sum + view.lengthM, 0),
     between: held.length > 0 && held.every(({ view }) => view.why === 'between'),
     narrowM: narrow.length === 0 ? null : Math.min(...narrow),
+    noStairs: held.filter(({ view }) => view.noStairs).length,
     ticked: held.length > 0 && held.every(({ view }) => view.ticked),
     first: held[0]?.view ?? null,
   };

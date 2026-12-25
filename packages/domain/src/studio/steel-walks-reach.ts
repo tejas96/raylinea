@@ -1,5 +1,5 @@
 import { boxShared, type GroundPoint, ringBox } from './ground';
-import { distanceToSegment, pointInside } from './roof-shape';
+import { pointInside } from './roof-shape';
 import { walkFloorStands } from './steel-walks-kinds';
 import {
   minus,
@@ -116,17 +116,3 @@ export function walkReachOf(
 /** Panels in reach, in all. */
 export const panelsInReach = (reach: readonly RowReach[]): number =>
   reach.reduce((sum, row) => sum + row.inReach, 0);
-
-/** A walkway's line lies in no thing and on its roof: each point of it this far inside, at least. */
-export function lineOnRoof(line: readonly GroundPoint[], roof: WalkRoof, inM: number): boolean {
-  return samplesOf(line, FLOOR_STEP_M).every(
-    (at) => pointInside(at, roof.ring) && offRingInside(at, roof) >= inM,
-  );
-}
-/** How far a point inside a roof stands from its nearest side, less that side's wall. */
-function offRingInside(at: GroundPoint, roof: WalkRoof): number {
-  return sidesOf(roof.ring).reduce((least, [a, b], side) => {
-    const far = distanceToSegment(at, a, b) - (roof.wallIn[side] ?? 0);
-    return Math.min(least, far);
-  }, Number.POSITIVE_INFINITY);
-}

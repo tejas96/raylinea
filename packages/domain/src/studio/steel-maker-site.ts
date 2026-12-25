@@ -1,7 +1,7 @@
 import type { Roof, StudioDocument } from './document';
 import type { GroundPoint } from './ground';
 import { objectsOf } from './objects-edit';
-import { roofMaterialLike } from './panel-holds';
+import { roofMaterialLike, roofOnSlab } from './panel-holds';
 import { thingRing } from './panel-room-blocks';
 import type { PanelArea } from './panels';
 import { OPENS_UP } from './panels-cut';
@@ -33,7 +33,7 @@ const DRAIN_HALF_M = 0.1;
 /** A safety rail's or a lifeline's post, as wide as a foot keeps off its line. */
 const SAFETY_POST_HALF_M = 0.1;
 /** A lightning rod's own foot. */
-const ROD_FOOT_HALF_M = 0.15;
+export const ROD_FOOT_HALF_M = 0.15;
 /** A slab joint: the block may not sit across it. */
 const JOINT_HALF_M = 0;
 
@@ -99,7 +99,12 @@ function fallFor(floor: SteelFloor | undefined, ring: readonly P2[]): SteelFall 
 }
 
 /** How far each side's wall stands in from it: the parapet's thickness where a wall stands. */
-function sidesIn(document: StudioDocument, index: number, roof: Roof, facts: RoofFacts): number[] {
+export function sidesIn(
+  document: StudioDocument,
+  index: number,
+  roof: Roof,
+  facts: RoofFacts,
+): number[] {
   const inM = parapetInM(parapetNow(document, roof, facts));
   return edgesOf(document, index, facts).map((stretches) =>
     stretches.some((stretch) => stretch.wall) ? inM : 0,
@@ -117,6 +122,7 @@ function roofSite(
   const things = objectsOf(document).filter((object) => object.on === roof.id);
   const panels = document.panels;
   const floor = floorOf(steel, roof);
+  const slab = roofOnSlab(roof, steel?.floors) ? floor : undefined;
   const material = roofMaterialLike(roof, steel?.floors);
   const keepFree = (panels?.keepFree ?? []).filter((free: PanelArea) => free.on === roof.id);
   const safety = panels?.safety;
@@ -135,12 +141,12 @@ function roofSite(
         .filter((rod) => rod.on === roof.id)
         .map((rod) => line('safety', [rod.at], ROD_FOOT_HALF_M)),
       ...walks.map((walk) => line('walk', walk.line, walk.widthM.metres / 2)),
-      ...floorOffs(floor),
+      ...floorOffs(slab),
     ],
     stubs: things
       .filter((object) => objectKindOf(object.kind) === 'column_stub')
       .map((object) => ({ id: object.id, ring: thingRing(object, 0).map(p2) })),
-    fall: fallFor(floor, ring),
+    fall: fallFor(slab, ring),
     beams:
       floor?.beams === undefined
         ? null

@@ -24,6 +24,9 @@ export type PanelLie = (typeof PANEL_LIES)[number];
 /** The holds this studio knows, as a design stores them. */
 export const PANEL_HOLDS = ['blocks', 'bolted', 'walk_under', 'weights', 'flat_on'] as const;
 export type KnownHold = (typeof PANEL_HOLDS)[number];
+/** Whether this studio knows a hold; a later release may have written another. */
+export const isKnownHold = (hold: string): hold is KnownHold =>
+  (PANEL_HOLDS as readonly string[]).includes(hold);
 
 /** Why a roof holds no panel at all. */
 export type RoofTakesNone =

@@ -16,6 +16,7 @@ import {
   useLoadMore,
 } from '@raylinea/ui';
 import { useState } from 'react';
+import { useFaultSaid } from './StudioSteelWalkChoices';
 import type { WalksFacts } from './walks-facts';
 
 /**
@@ -101,6 +102,7 @@ export function OfferRow({ offer, facts }: { offer: WalkOfferView; facts: WalksF
       <span className="hg-walks-offer-said">
         <b>{title}</b>
         <span className="hg-panels-line">{what}</span>
+        {offer.noStairs ? <span className="hg-panels-line">{own.noStairs}</span> : null}
       </span>
       <Checkbox
         checked={offer.ticked}
@@ -148,6 +150,9 @@ export function GroupRow({
       <span className="hg-walks-offer-said">
         <b>{title}</b>
         {what === null ? null : <span className="hg-panels-line">{what}</span>}
+        {group.noStairs > 0 ? (
+          <span className="hg-panels-line">{own.noStairsAt(group.noStairs)}</span>
+        ) : null}
         {group.out > 0 ? (
           <span className="hg-panels-line">{own.leftOut(group.out, most)}</span>
         ) : null}
@@ -163,21 +168,30 @@ export function GroupRow({
   );
 }
 
-/** A walkway the design has: its number and where it runs; a press opens its own sheet (`K02`). */
+/** A walkway the design has: its number, where it runs and what is wrong with it first; a press opens its own sheet (`K02`). */
 function ListedRow({ walk, facts }: { walk: WalkListed; facts: WalksFacts }) {
   const own = facts.words.steel.walks;
+  const said = useFaultSaid(facts);
   const title = own.one.title(walk.number);
+  const [fault, ...more] = walk.faults;
   return (
     <li className="hg-walks-offer">
       <Pressable
         className="hg-walks-listed"
-        accessibilityLabel={title}
+        accessibilityLabel={fault === undefined ? title : `${title}, ${said(fault)}`}
         onPress={() => facts.walks.moves.pick(walk.id)}
       >
         <ShellGlyph name="walkway" size="md" tone="current" />
         <span className="hg-walks-offer-said">
           <b>{title}</b>
           <span className="hg-panels-line">{own.one.where(walk.said, walk.where)}</span>
+          {fault === undefined ? null : (
+            <span className="hg-walks-fault">
+              <ShellGlyph name="alert-triangle" size="sm" tone="current" />
+              <span>{said(fault)}</span>
+              {more.length === 0 ? null : <b>+{more.length}</b>}
+            </span>
+          )}
         </span>
         <ShellGlyph name="chevron-right" size="md" tone="current" />
       </Pressable>

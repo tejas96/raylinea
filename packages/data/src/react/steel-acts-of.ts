@@ -5,7 +5,6 @@ import {
   type LineAt,
   type PanelRow,
   type PurlinsAt,
-  purlinPlacesOf,
   type SteelFrame,
   type SteelHand,
   type SteelPick,
@@ -23,6 +22,7 @@ import {
   minus3,
   plus3,
   pointOf,
+  purlinPlacesOf,
   type SteelMade,
   spotCodeOf,
   times3,
@@ -32,7 +32,7 @@ import {
 import { frontOf, legsOf } from './steel-legs-of';
 import { steelRowAt } from './steel-number-of';
 import { steelPartAt } from './steel-pick';
-import type { RowsSource } from './steel-rows-of';
+import { type RowsSource, tableAsksOf } from './steel-rows-of';
 
 /**
  * What a picked part that is no leg offers, and what its acts change: a purlin's place up the panels, a brace's bay or line, a long bar's join along the
@@ -126,22 +126,19 @@ export type PartTarget =
       readonly ids: readonly string[];
     };
 
-/** The purlins of a row as they stand: a hand's, else as its frame lays them. */
-function purlinsOfRow(
-  { document }: RowsSource,
-  row: PanelRow,
-  frame: SteelFrame,
-  hand: PurlinsHand,
-) {
-  if (hand !== undefined) return [...hand].map((one) => one.at).sort((a, b) => a - b);
-  const spec = document?.panels?.kinds.find((kind) => kind.id === row.kind)?.spec;
-  return purlinPlacesOf(frame, row, spec);
+/** The purlins of a table as they stand, under every row it joins: a hand's, else as its frame lays them. */
+function purlinsOfTable(source: PartsSource, lead: string, hand: SteelHand | undefined) {
+  if (hand?.purlins !== undefined) return hand.purlins.map((one) => one.at).sort((a, b) => a - b);
+  const ask = tableAsksOf(source, [lead]).get(lead);
+  return ask === undefined ? null : purlinPlacesOf(ask);
 }
-type PurlinsHand = readonly { readonly at: number }[] | undefined;
+
+/** What a picked part is read off: the design, its made steel, and the roofs its rows are laid on. */
+type PartsSource = Omit<RowsSource, 'facts'>;
 
 /** A picked part as its acts read it: the steel, the part's place in its list, its row and frame. */
 interface Picked {
-  readonly source: RowsSource;
+  readonly source: PartsSource;
   readonly made: SteelMade;
   readonly pick: SteelPick;
   readonly at: number;
@@ -163,7 +160,7 @@ const upOf = (up: { readonly from: V3; readonly u: V3 } | null, point: V3) =>
 function purlinTarget(picked: Picked, join: boolean): PartTarget | null {
   const { made, pick, at, row, frame, side, hand } = picked;
   const found = purlinGroupsOf(made, pick.row, side);
-  const places = purlinsOfRow(picked.source, row, frame, hand?.purlins);
+  const places = purlinsOfTable(picked.source, row.id, hand);
   if (found === null || places === null || places.length !== found.groups.length) return null;
   const { ways, groups } = found;
   const point = join ? pointOf(made.spots.at, at) : middleOf(made, at);
@@ -277,7 +274,7 @@ function beamTarget(picked: Picked): PartTarget | null {
 }
 
 /** What a picked part's acts change; `null` for a part with no act of these. */
-export function partTargetOf(source: RowsSource, pick: SteelPick): PartTarget | null {
+export function partTargetOf(source: PartsSource, pick: SteelPick): PartTarget | null {
   const { document, made } = source;
   if (made === null || document === null) return null;
   const at = steelPartAt(made, pick);

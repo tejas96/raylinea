@@ -6,6 +6,7 @@ import {
   type LegEnd,
   type PartId,
   rafterLongOf,
+  STEEL_PURLINS_MAX,
   type SteelBolt,
   type SteelFoot,
   type SteelHand,
@@ -168,7 +169,7 @@ export function steelFootSet(
   });
 }
 
-/** A row's purlins, metres up from its low edge, as they stand: a hand's, else the frame's (`purlinPlacesOf`). */
+/** A table's purlins, metres up from its low edge, as they stand: a hand's, else the frame's (`purlinPlacesOf`). */
 export interface PurlinsAt {
   readonly row: string;
   readonly places: readonly number[];
@@ -228,7 +229,7 @@ export const steelPurlinAdded = (document: StudioDocument, at: PurlinsAt, index:
     const one = purlins[index];
     if (one === undefined) return null;
     const id = idsFrom(hand)();
-    if (id === null) return 'full';
+    if (id === null || purlins.length >= STEEL_PURLINS_MAX) return 'full';
     const up = purlins[index + 1];
     const down = purlins[index - 1];
     const place = up !== undefined ? (one.at + up.at) / 2 : one.at + (one.at - (down?.at ?? 0)) / 2;

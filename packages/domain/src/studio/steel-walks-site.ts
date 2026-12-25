@@ -12,8 +12,15 @@ export interface WalkRoof {
   readonly id: string;
   /** Its outline, seen from above. */
   readonly ring: readonly GroundPoint[];
-  /** For each side: the height of the wall that stands along it, over the floor; 0 where it is open. */
-  readonly walls: readonly number[];
+  /**
+   * The stretches of its edge open to the sky, each with the height of the wall there over the floor, 0
+   * with none: a stretch where a roof as high or higher stands is no edge to fall from.
+   */
+  readonly edges: readonly {
+    readonly from: GroundPoint;
+    readonly to: GroundPoint;
+    readonly wallM: number;
+  }[];
   /** For each side: how far its wall's inner face stands in from the outline. */
   readonly wallIn: readonly number[];
   readonly material: RoofMaterial;
@@ -43,10 +50,12 @@ export interface WalkRow {
   readonly panels: readonly (readonly GroundPoint[])[];
 }
 
-/** What stands on a roof that a walkway keeps off: a tank, a hatch, a vent. */
+/** What stands on a roof that a walkway keeps off: a tank, a hatch, a vent, a lightning rod. */
 export interface WalkThing {
   readonly on: string;
   readonly ring: readonly GroundPoint[];
+  /** A lightning rod: its number among the design's rods, `null` for the only one. */
+  readonly rod?: number | null;
 }
 
 /** A place people come up: the roof's door, or one a person marked in the Panels step. */
@@ -74,7 +83,7 @@ export interface WalkGuard {
 
 /** What says how a site's walkways are offered: its roofs, and the roof and height of each row. */
 export interface WalkLookSite {
-  readonly roofs: readonly WalkRoof[];
+  readonly roofs: readonly Pick<WalkRoof, 'id' | 'material' | 'slopeDeg'>[];
   readonly rows: readonly Pick<WalkRow, 'on' | 'tall'>[];
 }
 
@@ -211,6 +220,16 @@ export function stretchOffRing(
     Number.POSITIVE_INFINITY,
   );
 }
+
+/** Whether a walkway runs into what covers this ring of its roof. */
+export const walkRunsInto = (
+  walk: { readonly line: readonly GroundPoint[]; readonly widthM: { readonly metres: number } },
+  ring: readonly GroundPoint[],
+): boolean =>
+  walk.line.some((to, i) => {
+    const from = walk.line[i - 1];
+    return from !== undefined && stretchOffRing(from, to, ring) < walk.widthM.metres / 2;
+  });
 
 /** A ring's sides, each from its corner to the next. */
 export const sidesOf = (

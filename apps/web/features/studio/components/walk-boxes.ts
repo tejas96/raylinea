@@ -1,4 +1,5 @@
 import type { WalkDrawn } from '@raylinea/data/react';
+import type { WalkStairs } from '@raylinea/domain';
 import { Quaternion, Vector3 } from 'three';
 import { sceneVectorAt } from './scene-point';
 
@@ -33,8 +34,6 @@ const PAD_GAP_M = 0.06;
 const BRACKET_M = 0.18;
 const RUNG_EVERY_M = 0.3;
 const LADDER_WIDE_M = 0.45;
-const STAIR_RISE_M = 0.18;
-const STAIR_GOING_M = 0.25;
 const CAGE_FROM_M = 2.2;
 const CAGE_EVERY_M = 0.7;
 const CAGE_WIDE_M = 0.7;
@@ -42,6 +41,8 @@ const CAGE_WIDE_M = 0.7;
 const MIDDLE = 0.5;
 /** A box thinner or shorter than this is not drawn. */
 const THINNEST_M = 1e-3;
+
+type Up = NonNullable<WalkDrawn['up']>;
 
 const X = new Vector3(1, 0, 0);
 const scene = (at: { east: number; north: number; up: number }) =>
@@ -172,19 +173,17 @@ function stringersOf(walk: WalkDrawn, a: Vector3, b: Vector3, out: WalkBox[]) {
   }
 }
 
-/** The flat ways along a walkway's first stretch and across it. */
-function waysOf(walk: WalkDrawn) {
-  const [first, second] = walk.line;
-  const along =
-    first === undefined || second === undefined
-      ? new Vector3(1, 0, 0)
-      : scene(second).sub(scene(first)).setY(0).normalize();
-  return { along, across: new Vector3(-along.z, 0, along.x) };
+/** The flat ways out past the end a way up stands at, and across it. */
+function waysOf(up: Up) {
+  const away = sceneVectorAt(up.out.east, up.out.north, 0);
+  return { away, across: new Vector3(-away.z, 0, away.x) };
 }
 
 /** A ladder up from its foot, its rungs, and past the guard height a cage of hoops. */
-function ladderOf(foot: Vector3, downM: number, cage: boolean, walk: WalkDrawn, out: WalkBox[]) {
-  const { along, across } = waysOf(walk);
+function ladderOf(up: Up, out: WalkBox[]) {
+  const { downM, cage } = up;
+  const { away, across } = waysOf(up);
+  const foot = scene(up.at).add(new Vector3(0, -downM, 0));
   const half = across.clone().multiplyScalar(LADDER_WIDE_M / 2);
   for (const sign of [1, -1])
     out.push(post(foot.clone().addScaledVector(half, sign), downM + 1, POST_M, true));
@@ -197,7 +196,7 @@ function ladderOf(foot: Vector3, downM: number, cage: boolean, walk: WalkDrawn, 
     bar(at.clone().sub(half), at.clone().add(half));
   }
   if (!cage) return;
-  const back = along.clone().multiplyScalar(-CAGE_WIDE_M);
+  const back = away.clone().multiplyScalar(CAGE_WIDE_M);
   for (let m = CAGE_FROM_M; m < downM + 1; m += CAGE_EVERY_M) {
     const at = foot.clone().add(new Vector3(0, m, 0));
     bar(at.clone().sub(half), at.clone().sub(half).add(back));
@@ -207,20 +206,21 @@ function ladderOf(foot: Vector3, downM: number, cage: boolean, walk: WalkDrawn, 
 }
 
 /** Stairs down away from the walkway, a tread for each rise, between two stringers. */
-function stairsOf(top: Vector3, downM: number, walk: WalkDrawn, out: WalkBox[]) {
-  const { along, across } = waysOf(walk);
-  const steps = Math.max(1, Math.round(downM / STAIR_RISE_M));
-  const rise = downM / steps;
+function stairsOf(up: Up, stairs: WalkStairs, walk: WalkDrawn, out: WalkBox[]) {
+  const { downM } = up;
+  const { away, across } = waysOf(up);
+  const { steps, riseM, goingM, runM } = stairs;
+  const top = scene(up.at);
   for (let i = 0; i < steps; i++) {
     const at = top
       .clone()
-      .addScaledVector(along, -(i + 1) * STAIR_GOING_M)
-      .add(new Vector3(0, -(i + 1) * rise, 0));
+      .addScaledVector(away, (i + 1) * goingM)
+      .add(new Vector3(0, -(i + 1) * riseM, 0));
     const side = across.clone().multiplyScalar(walk.widthM / 2);
     const tread = between(
       at.clone().sub(side),
       at.clone().add(side),
-      STAIR_GOING_M,
+      goingM,
       DECK_M.grating,
       false,
     );
@@ -228,7 +228,7 @@ function stairsOf(top: Vector3, downM: number, walk: WalkDrawn, out: WalkBox[]) 
   }
   const low = top
     .clone()
-    .addScaledVector(along, -steps * STAIR_GOING_M)
+    .addScaledVector(away, runM)
     .add(new Vector3(0, -downM, 0));
   for (const sign of [1, -1]) {
     const off = across.clone().multiplyScalar((sign * walk.widthM) / 2);
@@ -247,10 +247,8 @@ function stairsOf(top: Vector3, downM: number, walk: WalkDrawn, out: WalkBox[]) 
 function upOf(walk: WalkDrawn, out: WalkBox[]) {
   const up = walk.up;
   if (up === null || up.downM <= 0) return;
-  const top = scene(up.at);
-  if (up.kind === 'ladder')
-    ladderOf(top.clone().add(new Vector3(0, -up.downM, 0)), up.downM, up.cage, walk, out);
-  else stairsOf(top, up.downM, walk, out);
+  if (up.stairs === null) ladderOf(up, out);
+  else stairsOf(up, up.stairs, walk, out);
 }
 
 /** Every box of one walkway. */

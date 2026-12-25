@@ -3,6 +3,8 @@ import type { SiteWeatherWire } from '@raylinea/contracts';
 import type {
   CardLine,
   History,
+  RoofFacts,
+  RoofScene,
   SteelMarketFacts,
   SteelStepEvent,
   SteelStepState,
@@ -26,7 +28,7 @@ import { steelPartExtraMoves } from './steel-part-extra-moves';
 import { steelPartPullOf } from './steel-part-pull';
 import { steelRailMoves } from './steel-rail-moves';
 import { steelRailsOf } from './steel-rails-of';
-import { firstRodOf, rodActsOf } from './steel-rod-of';
+import { firstRodOf, openRodFloorOf, rodActsOf } from './steel-rod-of';
 import type { SteelStormSaid } from './steel-roofs-view';
 import { steelRowMoves } from './steel-row-moves';
 import { rowSheetOf, rowsListOf, slopeOf } from './steel-rows-of';
@@ -91,6 +93,9 @@ export function useSteelRows(input: {
   readonly editable: boolean;
   readonly commit: PanelsCommit;
   readonly facts: SteelMarketFacts;
+  readonly roofFacts: RoofFacts;
+  /** The roofs as the 3D draws them: a table's rows are laid on them. */
+  readonly scene: RoofScene;
   readonly tied: SteelTiedWhy | null;
   /** The storm facts a plain start lacks, said on the feet's sheet as on the card. */
   readonly storm: SteelStormSaid | null;
@@ -105,31 +110,44 @@ export function useSteelRows(input: {
    */
   readonly acted: ActedLine | null;
 }): SteelRowsScreen {
-  const { here, state, document, facts, answers } = input;
+  const { here, state, document, facts, scene, answers } = input;
   const [lit, setLit] = useState<number | null>(null);
   const made = ownMadeOf(answers, input.cardShown);
   const foot = here ? state.foot : null;
-  const source = useMemo(() => ({ document, made, facts }), [document, made, facts]);
-  const row = useSameData(rowSheetOf(source, foot, foot?.kind === 'row' ? state.picked : null));
+  const source = useMemo(() => ({ document, made, facts, scene }), [document, made, facts, scene]);
+  const picked = foot?.kind === 'row' ? state.picked : null;
+  const row = useSameData(useMemo(() => rowSheetOf(source, foot, picked), [source, foot, picked]));
   const joint = useSameData(jointOf(source, foot));
   const feet = useSameData(feetOf(source, foot, { tied: input.tied, storm: input.storm }));
   const rows = useSameData(rowsListOf(source, foot, state.picked, lit, input.walksLater));
   const slope = useSameData(slopeOf(source, foot));
   const rest = here && foot === null && input.editable && made !== null;
   const split = useSameData(rest ? splitOf(source, state.notHere) : null);
-  const acts = useSameData(partActsOf(source, foot, input.heat) ?? rodActsOf(document, foot));
+  const { heat, roofFacts } = input;
+  const rodFloor = useMemo(
+    () => openRodFloorOf(document, roofFacts, foot),
+    [document, roofFacts, foot],
+  );
+  const acts = useSameData(
+    useMemo(
+      () => partActsOf(source, foot, heat) ?? rodActsOf(source, foot, rodFloor),
+      [source, foot, heat, rodFloor],
+    ),
+  );
   const rails = useSameData(steelRailsOf(document, made, foot, facts.edgeStrip));
-  const pull = useSameData(input.editable ? steelPartPullOf(source, foot, input.rods) : null);
+  const pull = useSameData(
+    input.editable ? steelPartPullOf(source, foot, input.rods, rodFloor) : null,
+  );
   const open =
     [row, joint, feet, rows, slope, split, rails].some((one) => one !== null) ||
     foot?.kind === 'rod';
   const context = {
     ...{ state, dispatch: input.dispatch, commit: input.commit, editable: input.editable },
-    ...{ light: setLit, cardLine: input.acted?.line.key ?? null },
+    ...{ light: setLit, cardLine: input.acted?.line ?? null },
   };
-  const sourceNow = () => ({ document: input.latest.current?.present ?? null, made, facts });
+  const sourceNow = () => ({ document: input.latest.current?.present ?? null, made, facts, scene });
   const moves = useStableMoves({
-    ...steelRowMoves({ ...context, source: sourceNow }),
+    ...steelRowMoves({ ...context, source: sourceNow, rodFloor }),
     ...steelSplitMoves({ ...context, source: sourceNow }),
     ...steelManyMoves({ ...context, source: sourceNow }),
     ...steelPartExtraMoves({ ...context, source: sourceNow }),
@@ -143,9 +161,13 @@ export function useSteelRows(input: {
   const cardLine = input.acted?.line ?? null;
   const changed = useMemo(() => changedOn(document, cardLine), [document, cardLine]);
   const keep = cardLine === null || !(cardLine.key in state.takeBack);
+  // A roof with no steel of its own has none to take off.
+  const stands =
+    cardLine === null ||
+    document?.steel?.rows.some((own) => cardLine.rows.includes(own.row)) === true;
   const change = useMemo(
-    () => (foot?.kind === 'card' && rowsCount > 0 ? { changed, keep } : null),
-    [foot?.kind, rowsCount, changed, keep],
+    () => (foot?.kind === 'card' && rowsCount > 0 ? { changed, keep, stands } : null),
+    [foot?.kind, rowsCount, changed, keep, stands],
   );
   return useMemo(
     () => ({

@@ -3,6 +3,7 @@ import {
   type BoxId,
   type BoxLoad,
   endsOnBox,
+  houseHoldersOf,
   placeHasUse,
   placesFor,
   type StringOnBox,
@@ -62,9 +63,21 @@ export function boxCardOf(
   };
 }
 
-/** Two that carry as many panels each leave half; else only the other one is sure to work on. */
-function stopsOf(count: number, boxes: readonly { readonly panels: number }[]): StopsLeft | null {
-  if (count !== 2) return count < 2 ? null : 'others';
+/**
+ * Two that carry as many panels each leave half; else only the other one is sure to work on. In a house that
+ * no line comes to an inverter works on only beside one that holds it up.
+ */
+function stopsOf(count: number, { read, wiring }: WiringWorks): StopsLeft | null {
+  if (count < 2) return null;
+  const { boxes } = read;
+  if (wiring.grid === 'none') {
+    const holders = houseHoldersOf(wiring, read);
+    const [first, ...more] = boxes.filter(({ box }) => holders.has(box.id));
+    const allHold = holders.has('ac') || more.length + 1 === boxes.length;
+    if (first !== undefined && more.length === 0 && !allHold) return { only: first.nth };
+    if (!allHold) return null;
+  }
+  if (count > 2) return 'others';
   const panels = boxes.map((box) => box.panels);
   return Math.min(...panels) >= Math.max(...panels) * EVEN_SHARE ? 'half' : 'other';
 }
@@ -150,7 +163,7 @@ export function boxesViewOf(
     }),
   );
   return {
-    ...{ name: one, count, boxes, acKw, stops: stopsOf(count, read.boxes) },
+    ...{ name: one, count, boxes, acKw, stops: stopsOf(count, works) },
     panelKw: read.boxes.reduce((sum, load) => sum + load.panelKw, 0),
     less: count > 1,
     more: most === null || count < most ? true : { most, least: counted.now?.least ?? 0 },

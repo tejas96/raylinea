@@ -33,9 +33,17 @@ const FAULT = {
   underGlass: /*i18n*/ {
     id: 'Under the panels of row {row}: a raised walkway stands outside their edge.',
   },
+  rodIn: /*i18n*/ { id: '{rod} stands in this walkway. Move one of them.' },
   headRoom: /*i18n*/ { id: 'Only {head} head room: {least} asked.' },
   span: /*i18n*/ { id: 'The stringers span {span}: {most} at most. Give it its own posts.' },
   noWayUp: /*i18n*/ { id: 'No way up reaches it.' },
+  stairsOutside: /*i18n*/ { id: 'The stairs end outside the roof.' },
+  stairsBlocked: /*i18n*/ { id: 'Something stands in the way of the stairs.' },
+  otherEnd: /*i18n*/ { id: 'Use the other end' },
+  useLadder: /*i18n*/ { id: 'Use a ladder' },
+  nothingOver: /*i18n*/ {
+    id: 'Nothing over it to hang from. Put it under a frame, or choose Raised grating.',
+  },
   loose: /*i18n*/ {
     id: 'Loose pads in the windy edge strip: only welded, taped or bonded pads stand there.',
   },
@@ -76,9 +84,15 @@ export function studioSteelWalkShapeWords(t: T) {
       noRule: (fall: string) => t(FAULT.noRule, { fall }),
       fragile: (keep: string) => t(FAULT.fragile, { keep }),
       underGlass: (row: number) => t(FAULT.underGlass, { row }),
+      /** `rod`: its name, "LA 2". */
+      rodIn: (rod: string) => t(FAULT.rodIn, { rod }),
       headRoom: (head: string, least: string) => t(FAULT.headRoom, { head, least }),
       span: (span: string, most: string) => t(FAULT.span, { span, most }),
       noWayUp: t(FAULT.noWayUp),
+      stairs: (outside: boolean) => t(outside ? FAULT.stairsOutside : FAULT.stairsBlocked),
+      /** The act that answers it: the stairs moved to the end with room, or a ladder where neither has any. */
+      stairsAct: (otherEnd: boolean) => t(otherEnd ? FAULT.otherEnd : FAULT.useLadder),
+      nothingOver: t(FAULT.nothingOver),
       loose: t(FAULT.loose),
     },
     shape: {

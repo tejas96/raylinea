@@ -121,6 +121,15 @@ export function TileBody({
     line = <TileLine kg={false} holds={words.card.change.noneYet} coming={coming} before={false} />;
   else if (shown.waits)
     line = holds === null ? null : <span className="hg-steel-tile-line">{holds}</span>;
+  else if (figures.unweighed && figures.kg !== null)
+    line = (
+      <>
+        {line}
+        <span className="hg-steel-tile-says" data-tone="warns">
+          {words.unweighed}
+        </span>
+      </>
+    );
   return (
     <>
       <SteelTileArt size={figures.size} frame={frame} />
@@ -151,7 +160,8 @@ export function useTileSaid(words: Words) {
     const kg = kgSaid(figures.kg);
     if (kg === null || kg === false || figures.made === 'coming') return name;
     const holds = holdsWord(figures, frame, words);
-    return spoken === undefined ? words.pickNamed(name, kg, holds) : spoken(kg, holds);
+    const weighed = figures.unweighed ? `${kg}, ${words.unweighed}` : kg;
+    return spoken === undefined ? words.pickNamed(name, weighed, holds) : spoken(weighed, holds);
   };
 }
 

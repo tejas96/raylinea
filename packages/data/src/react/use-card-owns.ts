@@ -1,6 +1,7 @@
 'use client';
 import type {
   CardFrame,
+  CodeWindRange,
   EdgeStripRule,
   RoofFacts,
   RoofLineKey,
@@ -33,18 +34,18 @@ export function useCardOwns(input: {
   readonly facts: RoofFacts;
   /** The market's edge strip; absent or `null`: its code names none. */
   readonly rule: EdgeStripRule | null | undefined;
-  readonly windKmh: readonly number[] | null;
+  readonly codeWind: CodeWindRange | null;
 }): CardOwnsShown {
-  const { document, offered, picks, scene, facts, rule, windKmh } = input;
+  const { document, offered, picks, scene, facts, rule, codeWind } = input;
   const { owns, owned, offers } = offered;
   const shown = useMemo(() => {
     if (document === null || owns.length === 0) return [];
     const hereOf = (steel: StudioSteel) =>
-      roofHereOf({ document: { ...document, steel }, scene, facts, rule: rule ?? null, windKmh });
+      roofHereOf({ document: { ...document, steel }, scene, facts, rule: rule ?? null, codeWind });
     return owns.map((each) =>
       ownShownOf(each, hereOf, offers?.get(ownKey(each.line.key, each.own.id))),
     );
-  }, [document, owns, offers, scene, facts, rule, windKmh]);
+  }, [document, owns, offers, scene, facts, rule, codeWind]);
   const made = useMemo(() => picksWithOwns(picks, owned), [picks, owned]);
   const ownPicked = useMemo(
     () => Object.fromEntries(owned.map((each) => [each.line.key, each.own.id])),

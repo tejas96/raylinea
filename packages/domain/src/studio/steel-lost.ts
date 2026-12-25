@@ -1,4 +1,5 @@
 import type { StudioDocument } from './document';
+import { panelsInRows } from './panel-rows';
 import type { PanelRow } from './panels';
 import { panelsOf } from './panels-edit';
 import { laidOf, type SteelHand, type SteelRow, type StudioSteel } from './steel';
@@ -65,17 +66,12 @@ function placedOn(hand: SteelHand): number {
 const pairsOf = (hand: SteelHand | undefined): number =>
   (hand?.lines ?? []).filter((line) => line.hand === true).length;
 
-const panelCount = (row: PanelRow) => row.across * row.up - row.out.length;
-
 /** The panels of the table a row stands in, as All steel counts them. */
 function panelsAt(document: StudioDocument, steel: StudioSteel, id: string): number {
   const { leadOf, joined } = steelTablesOf(document, steel);
   const lead = leadOf.get(id) ?? id;
   const ids = new Set([lead, ...(joined.get(lead) ?? []).map((row) => row.id)]);
-  return panelsOf(document).rows.reduce(
-    (sum, row) => (ids.has(row.id) ? sum + panelCount(row) : sum),
-    0,
-  );
+  return panelsInRows(panelsOf(document).rows.filter((row) => ids.has(row.id)));
 }
 
 /** Why the rows went, every one of them gone: their roof deleted, the roof laid again, or deleted. */

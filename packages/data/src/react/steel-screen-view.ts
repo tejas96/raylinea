@@ -10,7 +10,12 @@ import type {
 import type { EngineerScreen, SteelFollowScreen } from './steel-follow-view';
 import type { FramesScreen } from './steel-frames-view';
 import type { SteelLegsScreen } from './steel-legs-view';
-import type { SteelCardView, SteelRoofsScreen, SteelShown } from './steel-roofs-view';
+import type {
+  SteelCardView,
+  SteelRoofsScreen,
+  SteelShown,
+  SteelStormSaid,
+} from './steel-roofs-view';
 import type { SteelRowsScreen } from './steel-rows-view';
 import type { SteelNumberView, SteelSizesMoves, SteelSizesView } from './steel-sizes-view';
 import type { SteelViewsScreen } from './steel-views-view';
@@ -41,6 +46,8 @@ export interface SteelBarView extends SteelFrameNamed {
   readonly coming: boolean;
   /** Notes that wait under More. */
   readonly notes: number;
+  /** A frame of it is held by weights nobody gave: its kilos leave them out, and say so. */
+  readonly unweighed: boolean;
 }
 
 /** The notes as their sheet shows them: while their steel is made again, its last notes, `coming`. */
@@ -48,6 +55,8 @@ export interface SteelNotesShown {
   readonly notes: readonly SteelCardNote[];
   /** Their steel is worked out again: the notes stand, the quiet ring beside them. */
   readonly coming: boolean;
+  /** Blocks stand plain because a storm fact is not in: said as the card says it. */
+  readonly storm: SteelStormSaid | null;
 }
 
 /** What the step says while it has no steel to show. */
@@ -90,16 +99,17 @@ export type SteelFootHeld =
   | { readonly kind: 'card'; readonly card: SteelCardView }
   | { readonly kind: 'more' }
   /**
-   * Every note, each with its own key (`keys`) and where a person answers it (`sets`: the floor's sheet,
-   * the beams' question; `null`: it only says something) — one a person answers has its *Set it* (`M22`).
+   * Every note, each with its own key (`keys`) and where a person answers it (`sets`, which names its
+   * button; `null`: it only says something, and has none).
    */
   | {
       readonly kind: 'notes';
       readonly notes: readonly SteelCardNote[];
       readonly keys: readonly string[];
       readonly sets: readonly (SteelNoteAnswer | null)[];
-      /** Their steel is worked out again (`SteelNotesShown`). */
+      /** Their steel is worked out again, and the storm fact not in (`SteelNotesShown`). */
       readonly coming: boolean;
+      readonly storm: SteelStormSaid | null;
     }
   /** Parts, the leg plan, how it is built, the walk: `views` says which. */
   | { readonly kind: 'view' }

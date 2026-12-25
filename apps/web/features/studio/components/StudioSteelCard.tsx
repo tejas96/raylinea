@@ -20,7 +20,7 @@ import { StudioSteelTiles } from './StudioSteelTiles';
 import { StudioSteelTurn } from './StudioSteelTurn';
 import { useNoteLine } from './steel-note-line';
 import { yesWord } from './steel-yes-word';
-import { speed } from './weather-units';
+import { codeWindFigures } from './weather-units';
 
 interface CardFacts {
   readonly card: SteelCardView;
@@ -92,8 +92,7 @@ function SourceLine({ card, words, phone }: Pick<CardFacts, 'card' | 'words' | '
   if (card.yes?.kind === 'turn') {
     return <span className="hg-steel-source">{words.steel.roofs.turnNone}</span>;
   }
-  const wind =
-    card.windKmh === null ? null : card.windKmh.map((kmh) => speed({ format }, kmh)).join(', ');
+  const wind = card.codeWind === null ? null : codeWindFigures(format, card.codeWind);
   // A phone says the code by its first word (MNRE), the laptop by its whole name.
   const code =
     card.code === null ? null : phone ? (card.code.split(' ')[0] ?? card.code) : card.code;

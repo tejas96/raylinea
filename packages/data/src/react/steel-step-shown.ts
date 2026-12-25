@@ -12,6 +12,7 @@ import {
 import { PICKED, STANDING, type SteelKey } from './steel-card-keys';
 import { type CardGiven, steelCardOf } from './steel-card-of';
 import { cardSizedOf } from './steel-card-tiles';
+import type { SteelStormSaid } from './steel-roofs-view';
 import type { SteelFootHeld, SteelNotesShown, SteelSaid, SteelScreen } from './steel-screen-view';
 import { panelsIn, steelBarOf } from './steel-shown';
 import { type StepSteels, steelChosen } from './use-steel-made';
@@ -139,6 +140,7 @@ function openHeld(screen: HeldFrom, foot: StructureFoot): SteelFootHeld | null {
             keys: notes.notes.map(steelNoteKeyOf),
             sets: notes.notes.map(steelNoteSetOf),
             coming: notes.coming,
+            storm: notes.storm,
           };
     // A picked part's pill stands in the bar's own place: it holds no foot.
     case 'part':
@@ -254,12 +256,15 @@ export function barOf({ document, steels, said, cardShown }: StepShown) {
 export function notesShownOf(
   foot: StructureFoot | null,
   steels: StepSteels,
+  storm: SteelStormSaid | null,
 ): SteelNotesShown | null {
   if (foot?.kind !== 'notes') return null;
   const key = foot.from === 'card' ? PICKED : STANDING;
   const figures =
     key === PICKED ? (steels.tiles.get(PICKED) ?? steels.before.get(PICKED)) : steels.own;
-  return { notes: figures?.notes ?? [], coming: steels.coming.has(key) };
+  const notes = figures?.notes ?? [];
+  const blocks = notes.some(({ kind }) => kind === 'blocks');
+  return { notes, coming: steels.coming.has(key), storm: blocks ? storm : null };
 }
 
 /** The card's frame a design's steel was chosen as: the frame most of its first rows stand on. */
@@ -267,3 +272,7 @@ export function cardFrameOf(steel: StudioSteel): CardFrame | null {
   const ready = steel.frames[0]?.ready;
   return CARD_FRAMES.find((kind) => kind === ready) ?? null;
 }
+
+/** The frame a design's steel was chosen as; `null` with none chosen. */
+export const chosenOf = (document: StudioDocument | null, steel: StudioSteel | null) =>
+  steel === null || !steelChosen(document) ? null : cardFrameOf(steel);

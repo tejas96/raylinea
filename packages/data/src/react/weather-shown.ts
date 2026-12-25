@@ -1,7 +1,7 @@
 import type { SiteWeatherWire, WeatherFact, WeatherFactKey } from '@raylinea/contracts';
 import {
   barGrowthMm,
-  codeWindBandsOf,
+  codeWindOf,
   kmhOf,
   rainLitresOf,
   steelInSunC,
@@ -121,9 +121,11 @@ export function codeWindShownOf(
   }
   const { value, said } = read;
   if (!('bands' in value)) return { kind: 'district' };
+  const code = codeWindOf(value.bands);
+  if (code === null) return { kind: 'district_unknown' };
   return {
     kind: 'bands',
-    bands: codeWindBandsOf(value.bands),
+    ...code,
     code: value.code,
     years: value.years,
     said,

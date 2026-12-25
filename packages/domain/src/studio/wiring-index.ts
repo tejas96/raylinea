@@ -10,7 +10,7 @@ export * from './wiring';
 export * from './wiring-air';
 export * from './wiring-battery';
 export * from './wiring-battery-choices';
-export { madeForOutside } from './wiring-battery-faults';
+export { houseHoldersOf, madeForOutside } from './wiring-battery-faults';
 export { cableEndsOf, cableServes } from './wiring-bends';
 export * from './wiring-boards';
 export * from './wiring-cable-size';

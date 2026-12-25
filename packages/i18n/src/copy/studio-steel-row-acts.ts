@@ -52,6 +52,12 @@ const ACT = {
   rodWire: /*i18n*/ { id: 'GI strip of the LA' },
   rodFar: /*i18n*/ { id: 'on its own foot, {length} from the row, with its own pit' },
   rodOwn: /*i18n*/ { id: 'on its own foot, with its own pit' },
+  /** How its top stands to the highest panel of its roof. Lower, that panel is not protected; higher, what the rod protects is never said. */
+  rodOver: /*i18n*/ { id: '{length} over the highest panel' },
+  rodUnder: /*i18n*/ {
+    id: '{length} lower than the highest panel: it does not protect that panel',
+  },
+  rodWalk: /*i18n*/ { id: 'It stands in walkway {n}. Move one of them.' },
   /** More's line under *Lightning arrestor (LA)* (`M21`). */
   rodWhat: /*i18n*/ { id: 'its own foot and earth' },
   rodHeight: /*i18n*/ { id: 'Height of the rod' },
@@ -96,6 +102,10 @@ export function studioSteelRowActsWords(t: T) {
     rodWire: t(ACT.rodWire),
     rodSaid: (length: string | null) =>
       length === null ? t(ACT.rodOwn) : t(ACT.rodFar, { length }),
+    /** "0.34 m lower than the highest panel": `length` in the reader's units, `lower` where it stands under them. */
+    rodOver: (length: string, lower: boolean) => t(lower ? ACT.rodUnder : ACT.rodOver, { length }),
+    /** The walkway that runs into it, by its number. */
+    rodWalk: (n: number) => t(ACT.rodWalk, { n }),
     rodWhat: t(ACT.rodWhat),
     rodHeight: t(ACT.rodHeight),
     /** A purlin's *Joint*: the bolts that hold it to a rafter. */

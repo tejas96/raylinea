@@ -1,7 +1,7 @@
 import {
   boltDepthMm,
   concreteKgOf,
-  type FootKind,
+  footDrills,
   MM_PER_M,
   PART_SCOPES,
   type SteelFloor,
@@ -9,6 +9,8 @@ import {
   type SteelPick,
   type SteelStepEvent,
   type StructureFoot,
+  type StudioDocument,
+  slabUndrilled,
   steelAskStartsOf,
 } from '@raylinea/domain';
 import {
@@ -16,14 +18,18 @@ import {
   FOOT_SPOT_KINDS,
   placeKeyOf,
   ROOF_RAIL_BARS,
+  roofMaterialLike,
+  type SteelAnswer,
   type SteelMade,
+  type SteelRowMade,
   type SteelSpotKind,
   spotCodeOf,
   spotKindOf,
 } from '@raylinea/domain/studio-kernel';
+import { blockM3, feetCountOf } from './steel-feet-count';
 import { SPOT_JOINT } from './steel-joint-bolts';
 import { steelRowAt } from './steel-number-of';
-import { steelPartAt } from './steel-pick';
+import { steelPartAt, steelPickOfSpot } from './steel-pick';
 import { STEEL_FEET_CHOICES, type SteelFeetChoice } from './steel-rows-moves-view';
 import { type RowsSource, scopeOf, scopesOn } from './steel-rows-of';
 import type { SteelFeetView } from './steel-rows-view';
@@ -65,28 +71,23 @@ function footAt(made: SteelMade, pick: SteelPick): SteelFoot | null {
   return null;
 }
 
-/** A block's concrete, in m³, from its sides in mm. */
-const blockM3 = (mm: readonly number[]) =>
-  ((mm[0] ?? 0) * (mm[1] ?? 0) * (mm[2] ?? 0)) / MM_PER_M ** 3;
+const BLOCK = spotCodeOf('block');
 
-/** How many feet of a kind the steel stands on, and the blocks' (or caps') weight on the roof. */
-function countOf(made: SteelMade, kind: FootKind) {
-  const blocks = new Set([spotCodeOf('block'), spotCodeOf('cap')]);
-  const plate = spotCodeOf('plate');
-  let feet = 0;
-  let m3 = 0;
-  for (let i = 0; i < made.spots.count; i++) {
-    const code = made.spots.kind[i] as number;
-    const foot = made.feet[made.spots.key[i] as number];
-    if (foot === undefined || foot.kind !== kind || (!blocks.has(code) && code !== plate)) continue;
-    if (code === plate && kind !== 'bolt') continue;
-    feet += 1;
-    const long = made.spots.long[i] as number;
-    if (blocks.has(code))
-      m3 += blockM3([long > 0 ? long * MM_PER_M : foot.sizeMm[0], foot.sizeMm[1], foot.sizeMm[2]]);
-  }
-  // Summed as m³ and weighed once, as the card's blocks note weighs them: one figure in both.
-  return { feet, kg: kind === 'bolt' ? null : concreteKgOf(m3) };
+/**
+ * Whether the block under a picked leg is one with the leg's beside it: blocks that would touch are cast
+ * as the first of them, longer, and the others have none of their own.
+ */
+function blockShared(made: SteelMade, pick: SteelPick, foot: SteelFoot): boolean {
+  const at = steelPartAt(made, pick);
+  const row = made.rows[pick.row];
+  if (at === null || row === undefined || (foot.kind !== 'block' && foot.kind !== 'tied'))
+    return false;
+  const { spots } = made;
+  const place = placeKeyOf(pick.part === 'bar' ? made.bars : spots, at);
+  for (let i = row.spots[0]; i < row.spots[1]; i++)
+    if (spots.kind[i] === BLOCK && placeKeyOf(spots, i) === place)
+      return Math.round((spots.long[i] as number) * MM_PER_M) > foot.sizeMm[0];
+  return true;
 }
 
 /** The column stub under a cap: its sides as the floor says them, and the start; `null`: no cap. */
@@ -109,7 +110,8 @@ export function feetOf(
   const now = footAt(made, foot.pick);
   const at = steelRowAt(document, made, foot.pick.row);
   const roof = document.panels?.rows.find((row) => row.id === at?.own.row)?.on;
-  if (now === null || roof === undefined) return null;
+  const under = document.roofs.find((one) => one.id === roof);
+  if (now === null || roof === undefined || under === undefined) return null;
   const onSlab = (STEEL_FEET_CHOICES as readonly string[]).includes(now.kind);
   const floor = document.steel?.floors.find((one) => one.on === roof && one.side === undefined);
   const starts = steelAskStartsOf(facts, null);
@@ -124,6 +126,7 @@ export function feetOf(
       kg: concreteKgOf(blockM3(mm)),
       on: now.kind !== 'bolt' && mm.every((side, i) => side === now.sizeMm[i]),
     })),
+    shared: blockShared(made, foot.pick, now),
     tiedBars: now.bars?.n ?? facts.foot.tiedBars.n,
     slab:
       now.kind === 'bolt'
@@ -136,11 +139,13 @@ export function feetOf(
             sharePct: Math.round(share * PERCENT),
           }
         : null,
+    drills: footDrills(now.kind),
+    undrilled: slabUndrilled(roofMaterialLike(under, document.steel?.floors), floor),
     stub: stubOf(now, floor, starts.stubMm),
     aboveSoilMm: now.kind === 'raised' ? (now.aboveSoilMm ?? null) : null,
     roof,
     count: {
-      ...countOf(made, now.kind),
+      ...feetCountOf(made, now.kind),
       longerM: now.kind === 'bolt' ? (facts.foot.block.sizeMm[2] ?? 0) / MM_PER_M : 0,
     },
     ...start,
@@ -172,6 +177,46 @@ export function footChosen(
 /** The foot standing under the part the feet sheet was opened on. */
 export const footUnder = (made: SteelMade | null, foot: StructureFoot | null): SteelFoot | null =>
   made === null || foot?.kind !== 'feet' ? null : footAt(made, foot.pick);
+
+/** A table's feet that are drilled into its slab and stand on the feet's sheet, each with its kind. */
+function drilledIn(made: SteelMade, table: SteelRowMade) {
+  const out: { readonly kind: string; readonly pick: SteelPick }[] = [];
+  for (let i = table.spots[0]; i < table.spots[1]; i++) {
+    const kind = made.feet[made.spots.key[i] as number]?.kind;
+    const pick = steelPickOfSpot(made, i);
+    if (footDrills(kind) && spotSheetOf(pick) === 'feet') out.push({ kind, pick });
+  }
+  return out;
+}
+
+/**
+ * The foot the sheet opens on for the feet that go into a slab with cables or hollows, and what it
+ * reaches: every row; or this foot alone once only feet a hand set are left, as *All rows* keeps those.
+ */
+export function drilledPickOf(
+  answer: SteelAnswer | null,
+  document: StudioDocument | null,
+): { readonly pick: SteelPick; readonly scope: 'all' | 'part' } | null {
+  const steel = document?.steel;
+  if (answer === null || steel === undefined) return null;
+  const { made, faults } = answer;
+  const drilled = faults.flatMap((fault) => {
+    const table = fault.kind === 'slab_has' ? made.rows[fault.row] : undefined;
+    if (table === undefined) return [];
+    const own = steel.rows.find((row) => row.row === table.rows[0]);
+    const frame = steel.frames.find((one) => one.id === own?.frame);
+    return drilledIn(made, table).map(({ kind, pick }) => ({
+      pick,
+      framed: kind === frame?.foot.kind,
+    }));
+  });
+  const [first] = drilled;
+  const framed = drilled.find((one) => one.framed);
+  if (first === undefined) return null;
+  return framed === undefined
+    ? { pick: first.pick, scope: 'part' }
+    : { pick: framed.pick, scope: 'all' };
+}
 
 /**
  * What a finger on a part opens: a small part of a joint its bolts, one under a leg its feet, a rail its

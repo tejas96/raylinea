@@ -18,7 +18,7 @@ import type { Ref } from 'react';
 import { type FootUndo, StudioFootUndo } from './StudioFootUndo';
 import { AskRow } from './StudioSteelAskRow';
 import { CardSaid } from './StudioSteelCardChange';
-import { useNoteLine } from './steel-note-line';
+import { useNoteLine, useNoteWhy } from './steel-note-line';
 import { yesWord } from './steel-yes-word';
 
 interface KitFacts {
@@ -105,13 +105,14 @@ function KitNotes({
   units,
 }: Pick<KitFacts, 'kit' | 'roofs' | 'words' | 'units'>) {
   const lineOf = useNoteLine(words.steel, units);
+  const whyOf = useNoteWhy(words.steel, units);
   const maker = words.steel.roofs.sheets.maker;
   return kit.notes.map(({ note, key, act, draw }) => (
     <div key={key} className="hg-steel-ask-row hg-steel-kit-note" role="note">
       <ShellGlyph name="alert-triangle" size="md" tone="current" />
       <span className="hg-steel-more-said">
         <b>{lineOf(note)}</b>
-        <span>{words.steel.noteWhy(note)}</span>
+        <span>{whyOf(note)}</span>
         {act === null ? null : (
           <span className="hg-steel-kit-acts">
             <Button variant="ghost" size="sm" onClick={roofs.toPanels}>

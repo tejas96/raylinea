@@ -3,7 +3,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import { type SteelBarActs, steelLengthTypingOf } from '@raylinea/data/react';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, IconButton, ShellGlyph, type ShellGlyphName, useFormat } from '@raylinea/ui';
-import { type Ref, useState } from 'react';
+import { type ReactNode, type Ref, useState } from 'react';
 import { steelLookSaid } from './StudioSteelLook';
 import { StudioSteelNumber } from './StudioSteelNumber';
 import { SteelPartAct } from './StudioSteelPart';
@@ -19,6 +19,7 @@ type RodPage = 'pill' | 'height' | 'move';
 function RodPill({
   title,
   sub,
+  over,
   studio,
   words,
   footRef,
@@ -26,6 +27,7 @@ function RodPill({
 }: {
   title: TranslatedText;
   sub: TranslatedText;
+  over: ReactNode;
   studio: SheetStudio;
   words: StudioCanvasWords;
   footRef: Ref<HTMLElement> | null;
@@ -47,6 +49,7 @@ function RodPill({
         <span className="hg-steel-picked-said">
           <b>{title}</b>
           <small>{sub}</small>
+          {over}
         </span>
       </span>
       {editable ? (
@@ -115,8 +118,22 @@ export function StudioSteelSheetRod({
   const far = rod.fromRowM === null ? null : format.steelLength(rod.fromRowM, studio.units);
   const title = own.rodName(rod.n);
   const sub = own.rodSaid(far);
-  if (on === 'pill') return <RodPill onPage={open} {...{ title, sub, studio, words, footRef }} />;
-  // A nudge goes as far as the roof's edge; at the edge its arrow stands off.
+  const overSaid =
+    rod.overM === null
+      ? null
+      : own.rodOver(format.steelLength(Math.abs(rod.overM), studio.units), rod.overM < 0);
+  const lower = rod.overM !== null && rod.overM < 0;
+  const inWalk = rod.walk === null ? null : own.rodWalk(rod.walk);
+  if (on === 'pill') {
+    const over = (
+      <>
+        {overSaid === null ? null : <small data-warn={lower}>{overSaid}</small>}
+        {inWalk === null ? null : <small data-warn={true}>{inWalk}</small>}
+      </>
+    );
+    return <RodPill onPage={open} {...{ title, sub, over, studio, words, footRef }} />;
+  }
+  // A nudge goes as far as a wall or the roof's edge; there its arrow stands off.
   const nudges: readonly [ShellGlyphName, TranslatedText, number, number, boolean][] = [
     ['chevron-up', own.north, 0, NUDGE_M, rod.free.north],
     ['arrow-down', own.south, 0, -NUDGE_M, rod.free.south],
@@ -132,6 +149,16 @@ export function StudioSteelSheetRod({
       back={{ label: words.back, onPress: () => open('pill') }}
       {...{ studio, words, footRef }}
     >
+      {overSaid === null ? null : (
+        <p className="hg-steel-hand-line" data-warn={lower}>
+          {overSaid}
+        </p>
+      )}
+      {inWalk === null ? null : (
+        <p className="hg-steel-hand-line" data-warn={true}>
+          {inWalk}
+        </p>
+      )}
       {on === 'height' ? (
         <StudioSteelNumber
           name={own.rodHeight}

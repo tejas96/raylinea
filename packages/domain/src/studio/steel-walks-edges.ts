@@ -8,13 +8,12 @@ import {
   moved,
   nearestOn,
   rightOf,
-  sidesOf,
   type WalkRoof,
   type WalkSite,
 } from './steel-walks-site';
 
 /**
- * Each edge of a walkway as the engineer's list names it (plan §7.6): the fall a person
+ * Each edge of a walkway as the engineer's list names it: the fall a person
  * would take there, to the roof or to the ground, how far the roof's edge stands, and the wall there.
  * The same fall the checker reads (`walkFallAt`); it judges nothing.
  */
@@ -25,8 +24,8 @@ export interface WalkEdgeFall {
   readonly side: WalkEdgeSide;
   readonly fallM: number;
   readonly toGround: boolean;
-  /** How far the nearest roof edge stands from it. */
-  readonly edgeM: number;
+  /** How far the nearest roof edge stands from it; `null` where roofs as high or higher stand all round. */
+  readonly edgeM: number | null;
   /** The wall along that edge over the floor; 0 where it is open. */
   readonly wallM: number;
 }
@@ -35,13 +34,13 @@ const SAMPLE_M = 0.5;
 /** A fall this small is no fall: a walkway on the floor. */
 const NO_FALL_M = 0.05;
 
-/** The nearest side of the roof to a point: how far, and the wall standing along it. */
-function nearestEdge(roof: WalkRoof, at: GroundPoint) {
-  let best = { edgeM: Number.POSITIVE_INFINITY, wallM: 0 };
-  sidesOf(roof.ring).forEach(([a, b], side) => {
-    const off = nearestOn([a, b], at).off;
-    if (off < best.edgeM) best = { edgeM: off, wallM: roof.walls[side] ?? 0 };
-  });
+/** The nearest edge of the roof to a point: how far, and the wall standing along it. */
+function nearestEdge(roof: WalkRoof, at: GroundPoint): Pick<WalkEdgeFall, 'edgeM' | 'wallM'> {
+  let best: { edgeM: number | null; wallM: number } = { edgeM: null, wallM: 0 };
+  for (const { from, to, wallM } of roof.edges) {
+    const edgeM = nearestOn([from, to], at).off;
+    if (best.edgeM === null || edgeM < best.edgeM) best = { edgeM, wallM };
+  }
   return best;
 }
 

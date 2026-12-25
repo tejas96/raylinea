@@ -1,7 +1,7 @@
 import {
   type LegAt,
   type PartScope,
-  type SteelMarketFacts,
+  type RoofScene,
   type SteelPick,
   type SteelSize,
   type StudioDocument,
@@ -29,7 +29,7 @@ export function steelPartSized(
     readonly pick: SteelPick;
     readonly scope: PartScope;
     readonly size: SteelSize;
-    readonly facts: SteelMarketFacts;
+    readonly scene: RoofScene;
   },
 ): StudioDocument {
   const { made, pick, size } = input;
@@ -39,7 +39,7 @@ export function steelPartSized(
   const scope = sizedScopeOf(part, input.scope);
   const row = axis.laid.row;
   if (part === 'beam') {
-    const target = partTargetOf({ document, made, facts: input.facts }, pick);
+    const target = partTargetOf({ document, made, scene: input.scene }, pick);
     if (scope === 'row') return steelBeamsSized(document, row, size);
     return target?.kind === 'beam'
       ? steelBeamSized(document, target.row, target.beam, size)
@@ -48,7 +48,7 @@ export function steelPartSized(
   if (scope === 'all') return steelPartSizedAll(document, row, part, size);
   if (scope === 'row' || part === 'purlin' || made.rows[pick.row]?.handLines !== true)
     return steelPartSizedRow(document, row, part, size);
-  const line = lineOfPick(document, made, pick, input.facts);
+  const line = lineOfPick({ document, made, scene: input.scene }, pick);
   if (line === null) return document;
   const side = pickSideOf(made, pick);
   const at: LegAt = { line, end: pick.end ?? 'front', mid: pick.mid, side };
@@ -56,13 +56,8 @@ export function steelPartSized(
 }
 
 /** The line a picked part stands on: its own, or for a brace in a bay, the bay's first line. */
-function lineOfPick(
-  document: StudioDocument,
-  made: SteelMade,
-  pick: SteelPick,
-  facts: SteelMarketFacts,
-): number | null {
+function lineOfPick(source: Parameters<typeof partTargetOf>[0], pick: SteelPick): number | null {
   if (pick.line !== null) return pick.line;
-  const target = partTargetOf({ document, made, facts }, pick);
+  const target = partTargetOf(source, pick);
   return target?.kind === 'brace' ? target.at.line : null;
 }

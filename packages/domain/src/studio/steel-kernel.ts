@@ -86,6 +86,7 @@ export { CLEAT_M, JOIN_PLATE_M } from './steel-maker-joins';
 export { BOLT_IN_LEG, BOLT_IN_RAFTER } from './steel-maker-legs';
 export { KEEP_IN_M, SPAN_SLACK_M, stationsOf } from './steel-maker-lines';
 export { steelPiecesOf } from './steel-maker-pieces';
+export { purlinCountsOf, purlinPlacesOf } from './steel-maker-purlins';
 export { placeOf } from './steel-maker-run';
 export { steelSiteOf } from './steel-maker-site';
 export { steelTablesOf } from './steel-tables';

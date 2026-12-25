@@ -86,6 +86,8 @@ interface LeadsShown {
   readonly fewerSize: SteelShown | null;
   /** The rows shown stand on legs: *Fewer legs* moves some. */
   readonly onLegs: boolean;
+  /** The rows shown are held by weights nobody gave, on either lead: *Fewer legs* keeps the frame. */
+  readonly unweighed: boolean;
 }
 
 /**
@@ -121,6 +123,7 @@ function leadsShownOf(
       fewer: leadOn(steels, FEWER, null),
       fewerSize: shownOf(fewerSteel?.frames[0]),
       onLegs: true,
+      unweighed: bar.unweighed,
     };
   }
   const bar = steelBarOf(document, steelOnLine(steel, line), null, false);
@@ -134,6 +137,7 @@ function leadsShownOf(
     fewer: leadOn(steels, FEWER, line),
     fewerSize: respaced?.size ?? null,
     onLegs: bar.frame !== null && frameOnLegs(bar.frame),
+    unweighed: bar.unweighed,
   };
 }
 
@@ -147,6 +151,7 @@ function leadTileOf(steels: StepSteels, shown: LeadsShown, lead: SteelLead): Ste
     kg: own.shown?.kg ?? null,
     legs: own.shown?.legs ?? null,
     rails: own.shown?.rails ?? null,
+    unweighed: shown.unweighed,
     made,
     before: made === 'coming' && own.before,
   };

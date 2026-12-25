@@ -9,6 +9,8 @@ export interface SteelTileFigures {
   readonly kg: number | null;
   readonly legs: number | null;
   readonly rails: number | null;
+  /** Held by weights nobody gave: its kilos leave them out, and say so. */
+  readonly unweighed: boolean;
   /**
    * `in`: its own answer is in. `coming`: it is not yet, so a figure shown is the one it showed before
    * — for the same steel, or its own before its steel changed — and a quiet working mark sits on it;

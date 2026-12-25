@@ -71,6 +71,13 @@ function footOfBattery(
   return { kind: 'battery', box: joins === 'ac' ? (without?.id ?? null) : joins, pick: null };
 }
 
+/** Where the batteries of a house off the grid are set: at the first there is, else on the first inverter. */
+function batteryBoxOf({ batteries, boxes }: StudioWiring): BoxId | null {
+  const joins = batteries?.[0]?.joins;
+  if (joins === 'ac') return null;
+  return joins?.box ?? boxes[0]?.id ?? null;
+}
+
 function footOfOne(fault: WiringFault, works: WiringWorks): WiringFoot | null {
   const { wiring } = works;
   if ('box' in fault) {
@@ -103,9 +110,9 @@ function footOfOne(fault: WiringFault, works: WiringWorks): WiringFoot | null {
       return { kind: 'load' };
     case 'battery':
       return footOfBattery(fault, wiring);
-    // Off the grid nothing runs without one: the first inverter gets it.
     case 'no_battery':
-      return { kind: 'battery', box: wiring.boxes[0]?.id ?? null, pick: null };
+    case 'small_battery':
+      return { kind: 'battery', box: batteryBoxOf(wiring), pick: null };
     case 'shut_off':
       return { kind: 'shut_off' };
     case 'transformer':

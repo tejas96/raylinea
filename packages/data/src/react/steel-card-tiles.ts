@@ -126,6 +126,7 @@ export function figuresOn(input: CardTilesInput, key: SteelKey | null): SteelTil
     kg: figures?.kg ?? null,
     legs: figures?.legs ?? null,
     rails: figures?.rails ?? null,
+    unweighed: figures?.unweighed ?? false,
     made,
     before: made === 'coming' && was !== null,
   };

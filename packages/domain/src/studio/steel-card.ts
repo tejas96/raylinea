@@ -1,6 +1,6 @@
 import type { StudioDocument } from './document';
 import { roofMaterialLike } from './panel-holds';
-import { type KnownHold, PANEL_HOLDS } from './panel-layout';
+import { isKnownHold, type KnownHold } from './panel-layout';
 import { filledCells } from './panel-rows';
 import { kwOfPanels } from './panel-size';
 import type { PanelHold, PanelRow } from './panels';
@@ -118,9 +118,6 @@ export const offerAgainstRules = (offer: Pick<CardOffer, 'says'>): boolean =>
 /** A floor a person spoke of: the roof's own, never one side's. */
 export const floorOn = (document: StudioDocument, roof: string): SteelFloor | undefined =>
   document.steel?.floors.find((floor) => floor.on === roof && floor.side === undefined);
-
-const isKnownHold = (hold: PanelHold): hold is KnownHold =>
-  (PANEL_HOLDS as readonly string[]).includes(hold);
 
 interface Draft {
   readonly material: RoofMaterial;

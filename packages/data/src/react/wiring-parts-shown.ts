@@ -103,8 +103,11 @@ export interface BoxTile {
   readonly fault: FaultShown | null;
 }
 
-/** What still works where one of several stops: half, the other one, or the others. */
-export type StopsLeft = 'half' | 'other' | 'others';
+/**
+ * What still works where one of several stops: half, the other one, or the others. `only`: no line comes to
+ * the house, and with this one, from 1, all of them stop.
+ */
+export type StopsLeft = 'half' | 'other' | 'others' | { readonly only: number };
 
 /** The one line over − and +: what the press did, or what would be better. */
 export type BoxesNote =

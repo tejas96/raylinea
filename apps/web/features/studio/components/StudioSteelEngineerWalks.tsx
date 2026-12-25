@@ -101,7 +101,10 @@ function EngineerWalk({
           key={edge.side}
           glyph="arrow-down"
           fact={said.edge(edge.side, length(edge.fallM), edge.toGround)}
-          from={said.edgeWhere(length(edge.edgeM), edge.wallM > 0 ? length(edge.wallM) : null)}
+          from={said.edgeWhere(
+            edge.edgeM === null ? null : length(edge.edgeM),
+            edge.wallM > 0 ? length(edge.wallM) : null,
+          )}
           onLook={flyTo}
         />
       ))}

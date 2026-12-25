@@ -2,6 +2,7 @@ import { MM_PER_M } from '../format/measurement';
 import type { LegEnd, SteelBolt, SteelFoot } from './steel';
 import { SOIL_START_MM, STUB_START_MM } from './steel-ask-starts';
 import { holeMmOf } from './steel-bolt-fit';
+import { slabCabled } from './steel-floor-asks';
 import { CAST_FEET } from './steel-list-feet';
 import {
   dot3,
@@ -34,7 +35,7 @@ import type { FrameRun } from './steel-maker-run';
  * the slab's edge and reaches no deeper than the pack's share of the slab, and the worst of each is said.
  */
 
-/** A column stub this near a foot is offered as the foot (plan §7.1 rule 10). */
+/** A column stub this near a foot is offered as the foot. */
 const STUB_NEAR_M = 0.3;
 
 /** What a person said of a roof's floor: its own, else its first side's. */
@@ -49,6 +50,10 @@ export function anchorMostMmOf(roof: SteelRoofSite | undefined, share: number): 
   const slab = roofFloorOf(roof)?.slabMm?.value;
   return slab === undefined ? null : Math.round(slab * share);
 }
+
+/** `slabCabled`, of a roof as the maker reads it. */
+export const slabCabledOn = (roof: SteelRoofSite): boolean =>
+  slabCabled(roof.material, roofFloorOf(roof));
 
 /**
  * A raised block on a roof garden: it stands on the slab and rises through the soil — its depth as the

@@ -27,10 +27,16 @@ export interface DesignSize {
 export type ResultNote =
   /** Panels that no longer fit where they stand: they are counted all the same. */
   | { readonly kind: 'unfit'; readonly step: 'panels'; readonly count: number }
+  /** Rows held in a way their roof does not take: put right in the Structure step, where the roof takes a frame at all. */
+  | { readonly kind: 'hold'; readonly step: 'structure'; readonly count: number }
+  /** What the Structure step's own dot counts: faults, and what nobody has said yet. */
+  | { readonly kind: 'to_check'; readonly step: 'structure'; readonly count: number }
   /** The Wiring step holds its way on for these. */
   | { readonly kind: 'faults'; readonly step: 'wiring'; readonly count: number }
   | { readonly kind: 'failed'; readonly step: CountedStep; readonly retry: () => void }
   | { readonly kind: 'not_done'; readonly step: CountedStep }
+  /** No line comes to the house: the year's kWh is what the panels can make, not what it uses. */
+  | { readonly kind: 'no_meter'; readonly step: 'wiring' }
   /** Panels on no string. */
   | { readonly kind: 'free'; readonly step: 'wiring'; readonly count: number }
   /** What the step holds and no line of the BOM counts. */
@@ -53,6 +59,8 @@ export interface ResultScreen {
   readonly here: boolean;
   /** Worked out in every step; the first screen and the customer's card show it. */
   readonly size: DesignSize;
+  /** The house has no meter: power it does not use or store is lost, which the customer's card says too. */
+  readonly noMeter: boolean;
   /** The one line over the first screen: the most serious; `null` with nothing to say. */
   readonly note: ResultNote | null;
   /** The BOM stands open; `null`: it is closed. */

@@ -1,4 +1,5 @@
 import type { RoofMaterial } from './roof-material';
+import { slabHangs } from './steel-floor-asks';
 import type { SteelNote } from './steel-maker';
 import type { SteelMakerSite, SteelRoofSite, SteelRowAsk } from './steel-maker-input';
 import type { RoofFoot } from './steel-maker-roof-run';
@@ -40,8 +41,6 @@ export const FEET: Partial<Record<RoofMaterial, RoofFoot>> = {
 
 /** The metal sheets a short rail is screwed into, across two of its crests. */
 export const SHEETS: ReadonlySet<RoofMaterial> = new Set(['trapezoidal_sheet', 'corrugated_gi']);
-/** Hanger bolts set in a slab: its thickness is asked first, and a bolt reaches at most its share. */
-const IN_SLAB: ReadonlySet<RoofMaterial> = new Set(['rcc', 'tiles_on_rcc']);
 
 /** Why a material holds no rail. */
 function noneOf(material: RoofMaterial): RoofNone {
@@ -96,8 +95,7 @@ function railAsks(
     return floor?.solidBoard === 'no'
       ? { kind: 'no_frame', why: 'no_board', material }
       : { kind: 'asks', fact: 'solid_board' };
-  if (IN_SLAB.has(material) && floor?.slabMm === undefined)
-    return { kind: 'asks', fact: 'slab_mm' };
+  if (slabHangs(material) && floor?.slabMm === undefined) return { kind: 'asks', fact: 'slab_mm' };
   if (material === 'tiles_on_rcc' && floor?.tileMm === undefined)
     return { kind: 'asks', fact: 'tile_mm' };
   if (!shortOnly || !SHEETS.has(material)) return null;
@@ -127,7 +125,7 @@ export function railSays(
   const notes: SteelNote[] = [];
   if (roof.material === 'membrane') notes.push({ kind: 'roofer' });
   const slab = side.floor?.slabMm?.value;
-  if (IN_SLAB.has(roof.material) && slab !== undefined) {
+  if (slabHangs(roof.material) && slab !== undefined) {
     const mostMm = site.slabDepthShare * slab;
     const mm = ask.frame.foot.anchorMm;
     if (mm > mostMm + 1e-6) notes.push({ kind: 'bolt_deep', mm, mostMm });

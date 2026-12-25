@@ -1,6 +1,7 @@
 import {
   type CardFrame,
   type CardLine,
+  type CodeWindRange,
   kwpShown,
   lineBlocked,
   lineKwpOf,
@@ -102,7 +103,7 @@ export interface CardInput extends CardTilesInput {
   readonly lines: readonly CardLine[];
   /** The line a person opened; one line stands open by itself. */
   readonly open: RoofLineKey | null;
-  readonly windKmh: readonly number[] | null;
+  readonly codeWind: CodeWindRange | null;
   readonly tied: SteelTiedWhy | null;
   readonly storm: SteelStormSaid | null;
   readonly starts: SteelAskStarts;
@@ -304,7 +305,7 @@ export function steelCardOf(input: CardInput): SteelCardView | null {
     notesComing: input.coming.has(written) && (input.figures.get(written) ?? null) === null,
     first,
     code: codeOf(writes),
-    windKmh: input.windKmh,
+    codeWind: input.codeWind,
     tied: input.tied,
     storm: input.storm,
     yes,

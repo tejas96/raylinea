@@ -10,12 +10,17 @@ import {
   type WalkId,
   type WalkLeg,
   type WalkMadeName,
+  type WalkRoof,
   type WalkSite,
   walkAlongOf,
   walkCarriersOf,
+  walkEndOf,
   walkLengthOf,
   walkNearestOn,
   walkRailHeightOf,
+  walkStairsBeside,
+  walkStairsOf,
+  walkUpOf,
 } from '@raylinea/domain';
 import { floorUpAt } from './steel-walks-site-of';
 import type { WalkDrawn, WalksDrawn } from './steel-walks-view';
@@ -80,6 +85,31 @@ function postsOf(
   });
 }
 
+/** Its ladder or stairs, down from the end they stand at; none for a roof door, or stairs inside the building. */
+function upDrawnOf(
+  walk: WalkDraft,
+  line: readonly ModelPoint[],
+  floor: readonly number[],
+  roof: WalkRoof | undefined,
+): WalkDrawn['up'] {
+  const up = walkUpOf(walk);
+  if (up === null || up.kind === 'door') return null;
+  const { at, out, last } = walkEndOf(walk.line, up.at);
+  const i = last ? line.length - 1 : 0;
+  // A raised walkway's way up comes down to its roof; one at a sheet roof's eave, to the ground.
+  const raised = walk.heightM !== undefined;
+  if (!raised && up.kind === 'stairs' && !walkStairsBeside(walk.line, up.at, roof?.ring ?? []))
+    return null;
+  const downM = walk.heightM?.metres ?? roof?.upM ?? 0;
+  return {
+    at: { ...at, up: (raised ? line[i]?.up : floor[i]) ?? 0 },
+    out,
+    downM,
+    stairs: up.kind === 'stairs' ? walkStairsOf(downM) : null,
+    cage: up.guard === 'cage',
+  };
+}
+
 function drawnOf(
   walk: WalkDraft,
   id: string,
@@ -96,9 +126,6 @@ function drawnOf(
   const own = (side: 1 | -1, edge: string) => edge === 'rail' && !sideGuarded(walk, side, guards);
   const rule = f.facts.walkway.rule;
   const railM = walkRailHeightOf(walk.heightM?.metres ?? 0, rule) ?? RAIL_START_M;
-  const roofUp = f.site.roofs.find((one) => one.id === walk.on)?.upM ?? 0;
-  const up = walk.up;
-  const upAt = up === undefined ? null : walkNearestOn(walk.line, up.at);
   return {
     id,
     look: kind,
@@ -116,19 +143,12 @@ function drawnOf(
       heightM: railM,
     },
     posts: postsOf(walk, line, floor, f),
-    up:
-      up === undefined || upAt === null || up.kind === 'door'
-        ? null
-        : {
-            kind: up.kind,
-            at: {
-              ...upAt.at,
-              up: walk.heightM === undefined ? (floor[0] ?? 0) : (line[0]?.up ?? 0),
-            },
-            // A raised walkway's stairs come down to its roof; a ladder at a sheet roof's eave, to the ground.
-            downM: walk.heightM?.metres ?? roofUp,
-            cage: up.guard === 'cage',
-          },
+    up: upDrawnOf(
+      walk,
+      line,
+      floor,
+      f.site.roofs.find((one) => one.id === walk.on),
+    ),
     ...look,
   };
 }

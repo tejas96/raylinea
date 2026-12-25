@@ -182,8 +182,8 @@ export interface SteelRoofMoves {
   readonly makersAgain: () => void;
   readonly openFloor: () => void;
   /**
-   * A note's *Set it* (`M22`): the floor's sheet on the first roof the note is about, or the question
-   * of the beams below on its line; closing it goes back to the notes.
+   * A note's button: opens the place it is answered (`steelNoteSetOf`). The floor's sheet and a question
+   * go back to the notes once closed; the card and the feet's sheet do not.
    */
   readonly setNote: (note: SteelCardNote) => void;
   readonly floorRoof: (roof: string) => void;

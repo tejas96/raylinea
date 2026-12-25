@@ -85,6 +85,7 @@ export function StudioSteelFoot({
           keys={held.keys}
           sets={held.sets}
           coming={held.coming}
+          storm={held.storm}
           roofs={steel.roofs.moves}
           editable={steel.editable}
           {...{ moves, words, units, footRef }}

@@ -69,9 +69,9 @@ interface Marked {
 }
 const noneMarked = (): Marked => ({ bars: new Set(), spots: new Set(), feet: [] });
 
-const FEET: ReadonlySet<number> = new Set((['plate', 'anchor'] as const).map(spotCodeOf));
+const FEET: ReadonlySet<number> = new Set((['plate', 'anchor', 'hanger'] as const).map(spotCodeOf));
 
-/** A table's feet: every plate and anchor of it. */
+/** A table's feet: every plate, anchor and hanger bolt of it. */
 function feetPlace(made: Made, table: number, out: Marked) {
   const row = made.rows[table];
   if (row === undefined) return;
@@ -87,6 +87,7 @@ function faultPlace(made: Made, fault: SteelFault, out: Marked) {
     case 'anchor_edge':
       return legPlace(made, fault.row, fault, out);
     case 'anchor_deep':
+    case 'slab_has':
       return feetPlace(made, fault.row, out);
     case 'end_hang':
     case 'rafter_span':

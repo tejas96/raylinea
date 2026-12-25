@@ -37,6 +37,12 @@ function barNameOf(bar: SteelBarView, words: StudioCanvasWords['steel']) {
   return words.barName(frameKindNamed({ ...bar, frame: bar.frame }, words), bar.others);
 }
 
+/** What the kilos leave out: beside them on a laptop, on a line of its own on a phone. */
+const lessSaid = (bar: SteelBarView, words: StudioCanvasWords['steel']) =>
+  bar.unweighed && bar.kg !== null ? (
+    <span className="hg-steel-bar-unweighed">{words.unweighed}</span>
+  ) : null;
+
 /** The steel in one line: its name (a press brings the card again), legs, kilos and bars to buy. */
 function SteelSaid({ bar, facts }: { bar: SteelBarView; facts: BarFacts }) {
   const format = useFormat();
@@ -52,6 +58,7 @@ function SteelSaid({ bar, facts }: { bar: SteelBarView; facts: BarFacts }) {
   const holds = holdsWord(bar, bar.frame, words.steel);
   const figure = (shown: string | null, short = false) =>
     shown === null ? <span className="hg-panel-bone" data-short={short} /> : <span>{shown}</span>;
+  const less = lessSaid(bar, words.steel);
   return (
     <>
       {studio.editing.kind === 'editor' && name !== null ? (
@@ -84,6 +91,7 @@ function SteelSaid({ bar, facts }: { bar: SteelBarView; facts: BarFacts }) {
             {bar.coming ? <Working /> : null}
           </span>
         )}
+        {phone ? null : less}
         {phone
           ? null
           : figure(
@@ -92,6 +100,7 @@ function SteelSaid({ bar, facts }: { bar: SteelBarView; facts: BarFacts }) {
                 : words.steel.bars(bar.bars, stockLength(format, bar.barM, studio.units)),
             )}
       </span>
+      {phone ? less : null}
     </>
   );
 }

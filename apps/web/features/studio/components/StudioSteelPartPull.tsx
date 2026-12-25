@@ -84,7 +84,7 @@ function pullMatrices(blue: Blue, pull: LegPullHeld): Matrix4[] {
 
 /** A join dragged is drawn as a small block this wide where it would stand. */
 const JOIN_M = 0.08;
-/** A rod's guide runs this far either way at most, and never past its roof's edge (`rodRoomOf`). */
+/** A rod's guide runs this far either way at most, and never into a wall or past its roof's edge (`rodRoomOf`). */
 const ROD_GUIDE_M = 3;
 
 /**

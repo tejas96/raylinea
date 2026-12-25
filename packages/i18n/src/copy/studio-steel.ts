@@ -1,6 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { CardFrame, LegFrame, RoofMaterial } from '@raylinea/domain';
 import type { Translator } from '../runtime';
+import { type CodeWindFigures, codeWindSentence } from './studio-code-wind';
 import { studioSteelAskWords } from './studio-steel-ask';
 import { studioSteelCardWords } from './studio-steel-card';
 import { studioSteelFollowWords } from './studio-steel-follow';
@@ -62,14 +63,16 @@ const CARD = {
     id: 'Start sizes: {code}, which names no wind speed. Your engineer checks it and signs before you build.',
   },
   sizesCodeWind: /*i18n*/ {
-    id: 'Start sizes: {code}, which names no wind speed. The code wind here: {wind}. Your engineer checks it and signs before you build.',
+    id: 'Start sizes: {code}, which names no wind speed. {wind} Your engineer checks it and signs before you build.',
   },
   sizesCodeShort: /*i18n*/ {
     id: 'Sizes: {code}, which names no wind speed. Your engineer checks.',
   },
   sizesCodeWindShort: /*i18n*/ {
-    id: 'Sizes: {code}, which names no wind speed. Code wind here: {wind}. Your engineer checks.',
+    id: 'Sizes: {code}, which names no wind speed. {wind} Your engineer checks.',
   },
+  /** The district has more than one speed: its sentence already names the engineer. */
+  sizesCodeWindsShort: /*i18n*/ { id: 'Sizes: {code}, which names no wind speed. {wind}' },
   sizesOwn: /*i18n*/ {
     id: "Start sizes: Raylinea's own, not a code. Your engineer checks it and signs before you build.",
   },
@@ -120,10 +123,16 @@ const SAID = {
 /** The Structure step's words, one group of the studio canvas's (`studioCanvasWords`). */
 export function studioSteelWords(t: T) {
   /** The line under the frames: where the start sizes come from, and the code's wind where it is known. */
-  const sizes = (code: string | null, wind: string | null, short: boolean): TranslatedText => {
+  const sizes = (
+    code: string | null,
+    codeWind: CodeWindFigures | null,
+    short: boolean,
+  ): TranslatedText => {
     if (code === null) return t(short ? CARD.sizesOwnShort : CARD.sizesOwn);
-    if (wind === null) return t(short ? CARD.sizesCodeShort : CARD.sizesCode, { code });
-    return t(short ? CARD.sizesCodeWindShort : CARD.sizesCodeWind, { code, wind });
+    if (codeWind === null) return t(short ? CARD.sizesCodeShort : CARD.sizesCode, { code });
+    const wind = codeWindSentence(t, codeWind);
+    const phone = codeWind.low === undefined ? CARD.sizesCodeWindShort : CARD.sizesCodeWindsShort;
+    return t(short ? phone : CARD.sizesCodeWind, { code, wind });
   };
   const legs = (count: number) => t(CARD.legs, { count });
   const roofs = studioSteelRoofsWords(t);

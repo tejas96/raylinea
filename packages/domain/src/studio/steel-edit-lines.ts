@@ -41,7 +41,7 @@ export interface LegAt {
   readonly side: TentSide;
 }
 
-/** Two lines never stand nearer than this: their blocks would be one. */
+/** The nearest a hand may put two lines; nearer than a block's length, their blocks are cast as one. */
 export const LINE_GAP_LEAST_M = 0.1;
 const LETTERS = 26;
 const A = 'a'.charCodeAt(0);

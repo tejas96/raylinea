@@ -1,4 +1,6 @@
 import type { RoofMaterial } from './roof-material';
+import type { FOOT_KINDS, FootKind } from './steel-frame';
+import type { SteelFloor } from './steel-ground';
 
 /**
  * What *The floor* asks of a roof, by what it is made of, as the roof table gives
@@ -47,3 +49,28 @@ export const floorAsksOf = (material: RoofMaterial): readonly FloorAsk[] => FLOO
 /** Whether the roof's floor is a slab: drains, joints, thickness and coat are asked of it. */
 export const floorIsSlab = (material: RoofMaterial): boolean =>
   FLOOR_ASKS[material].includes('slab');
+
+/** Whether a person said the roof's slab has cables or hollows in it: nothing may be drilled into it. */
+export const slabCabled = (
+  material: RoofMaterial,
+  floor: Pick<SteelFloor, 'slabHas'> | undefined,
+): boolean => floorIsSlab(material) && floor?.slabHas !== undefined;
+
+/** Why nothing is drilled into a roof's slab: cables or hollows in it, or it is of stone; `null`: it may be. */
+export type SlabUndrilled = 'cabled' | 'stone';
+export const slabUndrilled = (
+  material: RoofMaterial,
+  floor: Pick<SteelFloor, 'slabHas'> | undefined,
+): SlabUndrilled | null => {
+  if (slabCabled(material, floor)) return 'cabled';
+  return material === 'stone_slab' ? 'stone' : null;
+};
+
+/** The feet that are drilled into the slab they stand on: a plate's anchors, a tied block's bars. */
+const DRILLED: ReadonlySet<FootKind> = new Set<(typeof FOOT_KINDS)[number]>(['bolt', 'tied']);
+export const footDrills = (kind: FootKind | undefined): kind is FootKind =>
+  kind !== undefined && DRILLED.has(kind);
+
+/** The slabs whose slope holds its rails on hanger bolts: its thickness is asked first, and a bolt reaches at most its share. */
+const HANGS: ReadonlySet<RoofMaterial> = new Set(['rcc', 'tiles_on_rcc']);
+export const slabHangs = (material: RoofMaterial): boolean => HANGS.has(material);

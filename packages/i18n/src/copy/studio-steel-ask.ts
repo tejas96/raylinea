@@ -3,6 +3,7 @@ import type { Translator } from '../runtime';
 import { assembled } from './assembled';
 import { nameInLine } from './in-line';
 import { listOf } from './list-of';
+import { studioSteelHoldsWords } from './studio-steel-holds';
 
 type T = Translator['t'];
 
@@ -66,5 +67,7 @@ export function studioSteelAskWords(t: T) {
       /** "Could not check the legs near the water tank": `thing` by its name. */
       failed: (thing: TranslatedText) => t(FEET.failed, { thing: nameInLine(thing) }),
     },
+    /** Panels their roof does not hold, said in the Roof step. */
+    held: studioSteelHoldsWords(t),
   };
 }

@@ -120,8 +120,8 @@ export type WiringCheck =
   | { readonly kind: 'battery_place'; readonly air: boolean }
   /** Two inverters that each hold a battery feed two parts of the house, never one. */
   | { readonly kind: 'battery_apart'; readonly count: number }
-  /** No meter: two cloudy days empty the battery. */
-  | { readonly kind: 'cloudy' }
+  /** No meter: how long the batteries run the house with no sun, at a load of 1 kW; `null`: not known. */
+  | { readonly kind: 'cloudy'; readonly hours: number | null }
   | { readonly kind: 'ac_switch'; readonly count: number; readonly pastM: number }
   /** The power company asks for it, or, with no meter, only the people in the house need it. */
   | { readonly kind: 'leak'; readonly mA: number; readonly byCompany: boolean }

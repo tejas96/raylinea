@@ -8,6 +8,7 @@ import {
   panelCorners,
   panelSizeOf,
   pointInside,
+  type Roof,
   type RoofFacts,
   type RoofScene,
   rowCorners,
@@ -29,10 +30,11 @@ import {
 } from '@raylinea/domain';
 import {
   edgeStripWidthOf,
-  parapetNow,
   type RoofsWorked,
+  rodFootOf,
   type SteelMade,
   type SteelRoofSite,
+  skyEdgesOn,
   steelSiteOf,
   waysOnto,
 } from '@raylinea/domain/studio-kernel';
@@ -40,18 +42,24 @@ import { legsOf } from './steel-legs-of';
 
 /**
  * The design's roofs as a walkway meets them, built once while the walkways are open:
- * each roof's outline, walls, material and slope from the steel maker's own reading of it, its rows seen
+ * each roof's outline, open edges, material and slope from the steel maker's own reading of it, its rows seen
  * from above with every panel, what stands on it, where people come up, and the legs of its steel.
  */
 
 const toGround = ([east, north]: readonly [number, number]): GroundPoint => ({ east, north });
 
-function roofsOf(input: LookInput, sites: readonly SteelRoofSite[]): WalkRoof[] {
-  const { document, facts } = input;
+/** What a roof is and how it leans, as the ways a walkway may lie on it are read. */
+const lookOf = (roof: Roof, site: SteelRoofSite) => ({
+  id: roof.id,
+  material: site.material,
+  slopeDeg: site.shape === 'flat' ? 0 : (roof.slope?.degrees ?? 0),
+});
+
+function roofsOf(input: SiteInput, sites: readonly SteelRoofSite[]): WalkRoof[] {
+  const { document } = input;
   const objects = objectsOf(document);
   return document.roofs.map((roof, index): WalkRoof => {
     const site = sites[index] as SteelRoofSite;
-    const parapet = parapetNow(document, roof, facts);
     // A skylight in the roof breaks under a foot as the sheet itself does.
     const skylights = site.keepOff
       .filter(
@@ -62,13 +70,11 @@ function roofsOf(input: LookInput, sites: readonly SteelRoofSite[]): WalkRoof[] 
       .map((off) => off.ring.map(toGround));
     const drawn = site.floors.flatMap((floor) => floor.fragile ?? []);
     return {
-      id: roof.id,
+      ...lookOf(roof, site),
       ring: site.ring.map(toGround),
-      walls: site.sideIn.map((inM) => (inM > 0 ? parapet.metres : 0)),
+      edges: skyEdgesOn(input, index),
       wallIn: site.sideIn,
-      material: site.material,
       shape: site.shape,
-      slopeDeg: site.shape === 'flat' ? 0 : (roof.slope?.degrees ?? 0),
       upM: site.wallM,
       fragile: [...drawn, ...skylights],
       // The windy strip along the roof's own sides, as the steel's zones read it.
@@ -110,13 +116,21 @@ function rowsOf({ document, tallLowM }: SiteInput): WalkRow[] {
 
 /** What stands on each roof that a walkway keeps off: things, a person's free areas, rods. */
 function thingsOf(document: StudioDocument, sites: readonly SteelRoofSite[]): WalkThing[] {
+  const rods = document.panels?.safety.rods ?? [];
   return sites.flatMap((site, index) => {
     const on = document.roofs[index]?.id;
     if (on === undefined) return [];
     return site.keepOff
       .filter((off) => off.why === 'thing' || off.why === 'opening' || off.why === 'keep_free')
       .filter((off) => off.apart === undefined)
-      .map((off) => ({ on, ring: off.ring.map(toGround) }));
+      .map((off): WalkThing => ({ on, ring: off.ring.map(toGround) }))
+      .concat(
+        rods.flatMap((rod, i) =>
+          rod.on === on
+            ? [{ on, ring: rodFootOf(rod.at), rod: rods.length > 1 ? i + 1 : null }]
+            : [],
+        ),
+      );
   });
 }
 
@@ -181,26 +195,26 @@ export function walkLoadsOf(
 interface LookInput {
   readonly document: StudioDocument;
   readonly facts: RoofFacts;
-  readonly edgeStrip: EdgeStripRule | null;
   readonly tallLowM: WalkwayBuild['tallLowM'];
 }
 
 interface SiteInput extends LookInput {
+  readonly edgeStrip: EdgeStripRule | null;
   readonly worked: RoofsWorked;
   readonly made: SteelMade | null;
 }
 
 /**
- * The roofs and each row's roof and height alone: enough to say how the walkways are offered, without
- * the panels, the legs and the ways up a whole site reads.
+ * What each roof is and each row's roof and height alone: enough to say how the walkways are offered,
+ * without the edges, the panels, the legs and the ways up a whole site reads.
  */
 export function walkLookSiteOf(input: LookInput): WalkLookSite {
-  const sites = steelSiteOf(input.document, input.facts, input.document.steel).roofs;
-  const rows = rowsLaidOf(input.document).map(({ row }) => ({
-    on: row.on,
-    tall: tallOf(row, input.tallLowM),
-  }));
-  return { roofs: roofsOf(input, sites), rows };
+  const { document, facts, tallLowM } = input;
+  const sites = steelSiteOf(document, facts, document.steel).roofs;
+  return {
+    roofs: document.roofs.map((roof, index) => lookOf(roof, sites[index] as SteelRoofSite)),
+    rows: rowsLaidOf(document).map(({ row }) => ({ on: row.on, tall: tallOf(row, tallLowM) })),
+  };
 }
 
 export function walkSiteOf(input: SiteInput): WalkSite {

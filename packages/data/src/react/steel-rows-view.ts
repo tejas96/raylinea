@@ -1,25 +1,20 @@
 import type {
   BoltSize,
   CleatSide,
-  FootKind,
   GroundBox,
   GroundPoint,
-  PartScope,
   RoofName,
   RowCut,
   SteelBolt,
-  SteelFloor,
   SteelJoint,
   SteelPick,
-  SteelPurlinCount,
   SteelReady,
-  SteelTiedWhy,
 } from '@raylinea/domain';
+import type { SteelFeetView } from './steel-feet-view';
 import type { SteelPartPull } from './steel-pull-view';
 import type { SteelRailMoves, SteelRailsView } from './steel-rails-view';
 import type { SteelRodActs } from './steel-rod-view';
-import type { SteelStormSaid } from './steel-roofs-view';
-import type { SteelBracesWay, SteelFeetChoice, SteelRowsMoves } from './steel-rows-moves-view';
+import type { SteelBracesWay, SteelRowsMoves, SteelScopeView } from './steel-rows-moves-view';
 import type { SteelLengthView, SteelShown } from './steel-sizes-view';
 
 /**
@@ -29,16 +24,7 @@ import type { SteelLengthView, SteelShown } from './steel-sizes-view';
  * writes them in the reader's units.
  */
 
-/** The switch pinned above *Undo* and *Done*: its choices, the one on, and the rows *All* reaches. */
-export interface SteelScopeView {
-  readonly scopes: readonly PartScope[];
-  readonly on: PartScope;
-  /** How many rows *All rows* changes. */
-  readonly rows: number;
-  /** Rows with a change of their own that *All rows* leaves as it is: "1 keeps yours". */
-  readonly keep: number;
-}
-
+export type { SteelBlockChoice, SteelFeetView } from './steel-feet-view';
 export type { SteelPartPull, SteelPullWay } from './steel-pull-view';
 export type { SteelLengthView } from './steel-sizes-view';
 
@@ -55,11 +41,11 @@ export interface SteelRowSheetView {
   readonly apart: { readonly pairs: number; readonly apartM: number } | null;
   readonly end: SteelLengthView;
   /**
-   * Purlins under each panel, both counts where a tent's sides differ, and whether one fewer or one more
-   * may stand; `null` for a row with none.
+   * Purlins under each panel, each count once where its tiers or a tent's sides differ, and whether one
+   * fewer or one more may stand; `null` for a row with none.
    */
   readonly purlins: {
-    readonly each: readonly SteelPurlinCount[];
+    readonly each: readonly number[];
     readonly fewer: boolean;
     readonly more: boolean;
   } | null;
@@ -99,45 +85,6 @@ export interface SteelJointView {
   /** A clamp's bolt is tightened to this, the one value the panel makers share; `null`: not at this joint. */
   readonly clampNm: number | null;
   readonly open: SteelBoltOpen | null;
-  readonly scope: SteelScopeView;
-}
-
-/** A block size offered, mm, with its own weight. */
-export interface SteelBlockChoice {
-  readonly mm: readonly [number, number, number];
-  readonly kg: number;
-  readonly on: boolean;
-}
-
-/** What a leg stands on, bolts and the slab. */
-export interface SteelFeetView {
-  readonly kind: FootKind;
-  /** The three feet of a slab; empty where the leg stands on another floor (a mat, a roof's own foot). */
-  readonly choices: readonly SteelFeetChoice[];
-  readonly blocks: readonly SteelBlockChoice[];
-  /** Bars a tied block takes into the slab. */
-  readonly tiedBars: number;
-  /** The slab the bolts go into, on bolts: its thickness (`null`: not said), the start, and the bolt's depth. */
-  readonly slab: {
-    readonly mm: number | null;
-    readonly startMm: number;
-    readonly has: NonNullable<SteelFloor['slabHas']> | null;
-    readonly depthMm: number;
-    readonly anchorMm: number;
-    readonly sharePct: number;
-  } | null;
-  /** A cap on a column stub: the stub's long and wide sides as said (`null`: the start stands). */
-  readonly stub: { readonly sides: readonly (number | null)[]; readonly startMm: number } | null;
-  /** A garden's raised block: how far it rises over the soil; `null` for any other foot. */
-  readonly aboveSoilMm: number | null;
-  /** Its roof, by id: the slab is said of its floor. */
-  readonly roof: string;
-  /** Blocks on the roof and their weight; on bolts, how many and how much longer the legs are. */
-  readonly count: { readonly feet: number; readonly kg: number | null; readonly longerM: number };
-  /** Feet start tied, and why. */
-  readonly tied: SteelTiedWhy | null;
-  /** Feet start plain because a storm fact is not in: said as the card says it. */
-  readonly storm: SteelStormSaid | null;
   readonly scope: SteelScopeView;
 }
 
@@ -305,10 +252,14 @@ export interface SteelRowsScreen {
   readonly rowsCount: number;
   /**
    * The card opened on steel that stands: the rows a hand changed on the roof it acts on, whether the
-   * yes keeps them (none with several roofs and none open), and *No steel*; `null` while the card
-   * offers the first steel.
+   * yes keeps them (none with several roofs and none open), and whether steel stands there for *No
+   * steel* to take off; `null` while the card offers the first steel.
    */
-  readonly change: { readonly changed: number; readonly keep: boolean } | null;
+  readonly change: {
+    readonly changed: number;
+    readonly keep: boolean;
+    readonly stands: boolean;
+  } | null;
   /**
    * What is in hand: the picked part, what an open sheet changes, All steel's lit and picked rows — the
    * 3D draws them in blue — and the part or row the camera keeps in view.

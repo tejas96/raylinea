@@ -1,10 +1,8 @@
 'use client';
 import {
   areaAdded,
-  type GroundPoint,
   linesAdded,
   objectSpotAt,
-  PANEL_ROD_LEAST_M,
   type PanelMarketFacts,
   type PanelsStepEvent,
   type PanelsStepState,
@@ -12,9 +10,8 @@ import {
   type RoofFacts,
   type RoofScene,
   rodAdded,
-  roofArea,
+  rodPlaceOn,
   SAFETY_KINDS,
-  type SafetyItem,
   type SafetyKind,
   type SightAt,
   type StudioDocument,
@@ -22,18 +19,24 @@ import {
   safetyRemoved,
   wayWidthSet,
 } from '@raylinea/domain';
-import { type RoofStretch, wayOf } from '@raylinea/domain/studio-kernel';
+import {
+  type RoofStretch,
+  railStandsOf,
+  rodFloorOf,
+  rodsOverPanels,
+  wayOf,
+} from '@raylinea/domain/studio-kernel';
 import { useMemo } from 'react';
 import { aKey } from '../client/creation-key';
 import { useHeldNow } from './objects-hand-moves';
 import type { PanelsCommit } from './panels-commit';
 import { safetyDrawnOf } from './panels-safety-drawn';
+import { lengthOf, safetyItemOf } from './panels-safety-item';
 import { areaRing, itemNear } from './panels-safety-near';
 import type {
   LengthOnSlider,
   SafetyDrawView,
   SafetyHeld,
-  SafetyItemView,
   SafetyMoves,
   SafetyView,
 } from './panels-safety-view';
@@ -47,10 +50,8 @@ import { useRoofEdges } from './use-roof-edges';
  */
 
 const WAY = { max: 1.5, step: 0.05 } as const;
-/** What each starts at and its slider's ends, in metres. */
-const ROD = { start: 3, min: PANEL_ROD_LEAST_M, max: 10, step: 0.5 } as const;
-const LINE = { max: 2, step: 0.05 } as const;
-const LIFELINE_MIN_M = 0.5;
+/** A lightning rod starts this high. */
+const ROD_START_M = 3;
 /** A line or an area shorter than this is a tap that slipped. */
 const LEAST_M = 0.4;
 
@@ -79,37 +80,6 @@ const countsOf = (document: StudioDocument): Readonly<Record<SafetyKind, number>
     area: keepFree.length,
   };
 };
-
-const lengthOf = ({ from, to }: { readonly from: GroundPoint; readonly to: GroundPoint }) =>
-  Math.hypot(to.east - from.east, to.north - from.north);
-
-/** The picked one as its card shows it; `null` once it is gone. */
-function itemViewOf(
-  item: SafetyItem,
-  document: StudioDocument,
-  panel: PanelMarketFacts,
-  held: number | null,
-): SafetyItemView | null {
-  const { safety, keepFree } = panelsOf(document);
-  const none = { item, height: null, metres: null, areaM2: null };
-  if (item.kind === 'area') {
-    const area = keepFree.find(({ id }) => id === item.id);
-    return area === undefined ? null : { ...none, areaM2: roofArea(area.corners) };
-  }
-  if (item.kind === 'rod') {
-    const rod = safety.rods.find(({ id }) => id === item.id);
-    if (rod === undefined) return null;
-    const { min, max, step } = ROD;
-    const value = held ?? rod.height.metres;
-    return { ...none, height: { value, min, max: Math.max(max, value), step } };
-  }
-  const line = safety.lines.find(({ id }) => id === item.id);
-  if (line === undefined) return null;
-  const value = held ?? line.height?.metres ?? panel.fallWallM;
-  const min = item.kind === 'rail' ? panel.fallWallM : LIFELINE_MIN_M;
-  const height = { value, min: Math.min(min, value), max: Math.max(LINE.max, value) };
-  return { ...none, height: { ...height, step: LINE.step }, metres: lengthOf(line) };
-}
 
 export function usePanelsSafety(input: SafetyInput) {
   const { state, document, shown, scene, panel, editable, dispatch, commit } = input;
@@ -150,23 +120,39 @@ export function usePanelsSafety(input: SafetyInput) {
     const { what, onWall } = foot;
     return { what, onWall, open: open.length, count: countsOf(document)[what] };
   }, [foot, document, open]);
+  // Read off every row of its roof once, not at each step of its slider.
+  const rodOverM = useMemo(() => {
+    const id = foot?.kind === 'item' && foot.item.kind === 'rod' ? foot.item.id : null;
+    if (id === null || document === null) return null;
+    const rods = panelsOf(document).safety.rods.filter((rod) => rod.id === id);
+    return rodsOverPanels(document, scene, rods)[0] ?? null;
+  }, [foot, document, scene]);
   const item = useMemo(
     () =>
       foot?.kind === 'item' && document !== null
-        ? itemViewOf(foot.item, document, panel, height.shown)
+        ? safetyItemOf(foot.item, document, panel, height.shown, rodOverM)
         : null,
-    [foot, document, panel, height.shown],
+    [foot, document, panel, height.shown, rodOverM],
   );
   const picked = item?.item.id ?? null;
+  const { facts } = input;
+  const stands = useMemo(
+    () => (shown === null ? [] : railStandsOf(shown, facts, panelsOf(shown).safety.lines)),
+    [shown, facts],
+  );
+  const openStands = useMemo(() => {
+    const at = shown === null ? [] : railStandsOf(shown, facts, open);
+    return at.map((stand, i) => ({ ...stand, on: open[i]?.on ?? '' }));
+  }, [shown, facts, open]);
   const drawn = useMemo(
     () =>
       safetyDrawnOf({
-        ...{ shown, scene, panel, open, picked },
+        ...{ shown, scene, panel, stands, open: openStands, picked },
         height: height.shown,
         held: drawing.shown,
         what: foot?.kind === 'draw' ? foot.what : null,
       }),
-    [shown, scene, panel, open, picked, height.shown, drawing.shown, foot],
+    [shown, scene, panel, stands, openStands, picked, height.shown, drawing.shown, foot],
   );
 
   const spotOf = (sight: SightAt) => {
@@ -239,7 +225,9 @@ export function usePanelsSafety(input: SafetyInput) {
       const spot = spotOf(sight);
       if (!editable || foot?.kind !== 'draw' || spot === null || document === null) return;
       if (foot.what === 'rod') {
-        commit((at) => rodAdded(at, { ...spot, id: aKey(), metres: ROD.start }));
+        // A tap on a wall puts it on the floor beside the wall.
+        const at = rodPlaceOn(rodFloorOf(document, input.facts, spot.on), spot.at);
+        commit((now) => rodAdded(now, { on: spot.on, at, id: aKey(), metres: ROD_START_M }));
         return;
       }
       if (foot.what !== 'rail') return;

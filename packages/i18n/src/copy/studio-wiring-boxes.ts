@@ -36,6 +36,8 @@ const STOPS = {
   other: /*i18n*/ { id: 'If one stops, the other still works' },
   others: /*i18n*/ { id: 'If one stops, the others still work' },
 } as const;
+/** With no meter, the one that all the others need. */
+const STOPS_ALL = /*i18n*/ { id: 'If inverter {nth} stops, the house has no power' };
 
 /** The one line over − and +. */
 const NOTE = {
@@ -125,7 +127,8 @@ export function studioWiringBoxesWords(t: T) {
     row: (kw: string | null, panels: number) =>
       kw === null ? t(BOX.rowBare, { panels }) : t(BOX.row, { kw, panels }),
     number: t(BOX.number),
-    stops: (stops: keyof typeof STOPS) => t(STOPS[stops]),
+    stops: (stops: keyof typeof STOPS | { readonly only: number }) =>
+      typeof stops === 'string' ? t(STOPS[stops]) : t(STOPS_ALL, { nth: stops.only }),
     note: {
       swapped: (to: TranslatedText, from: TranslatedText) => t(NOTE.swapped, { to, from }),
       keep: (kw: string) => t(NOTE.keep, { kw }),

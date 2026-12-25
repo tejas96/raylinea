@@ -73,7 +73,7 @@ const OFFER = {
     id: '{count, plural, one {# of them is left out} other {# of them are left out}}: a design keeps at most {most} walkways.',
   },
   brings: /*i18n*/ {
-    id: '{count, plural, one {Raised grating: brings # more panel in reach} other {Raised grating: brings the other # panels in reach}}',
+    id: '{count, plural, one {Raised grating: brings # more panel in reach} other {Raised grating: brings # more panels in reach}}',
   },
   rails: /*i18n*/ { id: 'Rails on both sides, ends closed' },
   railsWhat: /*i18n*/ { id: 'Toe boards, a gate at the way up' },
@@ -81,8 +81,14 @@ const OFFER = {
   ladder: /*i18n*/ { id: 'A ladder up' },
   stairsWhy: /*i18n*/ { id: 'People clean monthly or more' },
   ladderWhy: /*i18n*/ { id: 'People clean less than monthly' },
+  noStairs: /*i18n*/ { id: 'No room for stairs here, so a ladder.' },
+  noStairsAt: /*i18n*/ { id: 'No room for stairs at {count} of them, so a ladder there.' },
   noRule: /*i18n*/ { id: "Check your country's rule: none is named here for walkways." },
-  none: /*i18n*/ { id: 'Every panel is in reach. Draw your own if you want one.' },
+  none: /*i18n*/ { id: 'No more walkways to offer.' },
+  noneAll: /*i18n*/ { id: 'Every panel is in reach. Draw your own if you want one.' },
+  noneSome: /*i18n*/ {
+    id: '{panels, plural, one {No more walkways to offer. {off} of # panel is not in reach. Draw your own.} other {No more walkways to offer. {off} of # panels are not in reach. Draw your own.}}',
+  },
   draw: /*i18n*/ { id: 'Draw your own' },
   notNow: /*i18n*/ { id: 'Not now' },
   addOne: /*i18n*/ { id: 'Add it' },
@@ -208,8 +214,15 @@ export function studioSteelWalksWords(t: T) {
     railsWhat: t(OFFER.railsWhat),
     up: (stairs: boolean) => t(stairs ? OFFER.stairs : OFFER.ladder),
     upWhy: (stairs: boolean) => t(stairs ? OFFER.stairsWhy : OFFER.ladderWhy),
+    noStairs: t(OFFER.noStairs),
+    noStairsAt: (count: number) => t(OFFER.noStairsAt, { count }),
     noRule: t(OFFER.noRule),
-    none: t(OFFER.none),
+    /** Nothing left to offer, by the panels counted in reach; `null`: this roof counts none. */
+    none: (counted: WalksReach | null) => {
+      if (counted === null) return t(OFFER.none);
+      const off = counted.panels - counted.inReach;
+      return off === 0 ? t(OFFER.noneAll) : t(OFFER.noneSome, { off, panels: counted.panels });
+    },
     draw: t(OFFER.draw),
     notNow: t(OFFER.notNow),
     add: (count: number, look: WalkOffersLook): TranslatedText => {

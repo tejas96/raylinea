@@ -200,14 +200,21 @@ export interface WiringOffers {
   readonly kw: number;
 }
 
+/**
+ * Whether more inverters are offered beside the best: on a site big enough, with a meter. Without one the
+ * battery stands on the first inverter alone, so the house is dark once that one stops.
+ */
+const wantsSpare = (kw: number, { offGrid }: OffersAsk): boolean => kw >= SPARE_FROM_KW && !offGrid;
+
 /** The first of some offers, and the first with more inverters that holds its own when one stops. */
 function pickedOf(
   offers: readonly WiringOffer[],
   kw: number,
+  ask: OffersAsk,
 ): Pick<WiringOffers, 'best' | 'spare'> {
   const [best = null] = offers;
   const spare =
-    best === null || kw < SPARE_FROM_KW
+    best === null || !wantsSpare(kw, ask)
       ? undefined
       : offers.find((offer) => offer.count > best.count && offer.standsAlone);
   return { best, spare: spare ?? null };
@@ -218,9 +225,9 @@ function offersFrom(models: readonly Weighed[], ask: OffersAsk, kw: number) {
   const right: WiringOffer[] = [];
   const big: WiringOffer[] = [];
   for (const weighed of models) {
-    const { best, spare } = pickedOf([...right].sort(inOrder), kw);
+    const { best, spare } = pickedOf([...right].sort(inOrder), kw, ask);
     // Every model from here on needs more inverters than both: none comes before them.
-    const enough = kw < SPARE_FROM_KW ? best : spare;
+    const enough = wantsSpare(kw, ask) ? spare : best;
     if (best?.plan.left.length === 0 && enough !== null && weighed.likely - 1 > enough.count) break;
     const offers = offersOfModel(weighed, ask.panels);
     if (typeof offers === 'string') continue;
@@ -241,11 +248,11 @@ export function wiringOffersOf(ask: OffersAsk): WiringOffers {
     return offersFrom(triedFor(ask, models, kw), ask, kw);
   };
   const same = of(true);
-  if (same.right.length > 0) return { ...pickedOf(same.right, kw), phases, kw };
+  if (same.right.length > 0) return { ...pickedOf(same.right, kw, ask), phases, kw };
   const others = of(false);
   const offers =
     others.right.length > 0 ? others.right : [...same.big, ...others.big].sort(inOrderBig);
-  return { ...pickedOf(offers, kw), phases, kw };
+  return { ...pickedOf(offers, kw, ask), phases, kw };
 }
 
 /** The number of one model that suits the roof best: inside its band, else what its datasheet allows. */

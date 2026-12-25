@@ -40,6 +40,7 @@ import type { RoofModelShown } from './roof-model-shown';
 import type { RoofSheetRowMoves, RoofSheetRowsState } from './roof-sheet-rows-view';
 import type { RoofMoves, RoofPlaceMoves, RoofStepView } from './roof-step-view';
 import type { RoofsPanelMoves, RoofsPanelView } from './roofs-panel-view';
+import type { RowsHeldView } from './rows-held-view';
 import type { HeightLayer } from './site-layer';
 import type { SteelDrawn } from './steel-drawn';
 import type { SteelHeldAsk } from './steel-held-ask';
@@ -238,6 +239,11 @@ export interface StudioScreen
    * opened or × is pressed. `null` with none.
    */
   readonly objectsFeet: ObjectsFeetView | null;
+  /**
+   * Panels held in a way their roof does not take, said at the Roof step's foot with *Look at the frames*
+   * while they stand so, or until × is pressed. `null` with none.
+   */
+  readonly rowsHeld: RowsHeldView | null;
   /** What a person put over an inverter in this step: red, until one of the two moves. */
   readonly boxInWay: BoxInWay | null;
   /** A change waits, not sent: no connection, or the api did not save it. Leaving loses it. */

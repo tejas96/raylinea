@@ -1,9 +1,10 @@
 import {
-  type RoofLineKey,
+  type CardLine,
   type SteelStepEvent,
   type SteelStepState,
   steelHandsTakenBack,
   steelRemoved,
+  steelRemovedUnder,
 } from '@raylinea/domain';
 import type { PanelsCommit } from './panels-commit';
 import { rowOpened, steelRailPickOf } from './steel-rails-of';
@@ -21,8 +22,8 @@ export function steelManyMoves(context: {
   readonly commit: PanelsCommit;
   readonly editable: boolean;
   readonly light: (table: number | null) => void;
-  /** The key of the line the card that changes the steel acts on; `null` with several and none open. */
-  readonly cardLine: RoofLineKey | null;
+  /** The line the card that changes the steel acts on, with its panel rows; `null` with several and none open. */
+  readonly cardLine: Pick<CardLine, 'key' | 'rows'> | null;
   /** The design now and the steel its list was read off: a row on the roof's rails has no legs. */
   readonly source: () => RowsSource;
 }): Pick<
@@ -49,11 +50,16 @@ export function steelManyMoves(context: {
       if (context.editable) context.commit(steelHandsTakenBack);
     },
     keepOwn: (keep) => {
-      if (context.cardLine !== null) dispatch({ type: 'keep_own', keep, line: context.cardLine });
+      if (context.cardLine !== null)
+        dispatch({ type: 'keep_own', keep, line: context.cardLine.key });
     },
-    // One Undo brings the steel back.
+    // On one roof's frames only that roof's rows lose it. One Undo brings the steel back.
     noSteel: () => {
-      if (context.editable) context.commit(steelRemoved);
+      const { cardLine } = context;
+      if (!context.editable) return;
+      context.commit((now) =>
+        cardLine === null ? steelRemoved(now) : steelRemovedUnder(now, cardLine.rows),
+      );
     },
   };
 }

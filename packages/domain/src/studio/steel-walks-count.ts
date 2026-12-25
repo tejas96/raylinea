@@ -14,6 +14,7 @@ import {
   type WalkGuard,
   type WalkLeg,
 } from './steel-walks-site';
+import { walkUpOf } from './steel-walks-up';
 
 /**
  * What a walkway is built of, counted: metres, grating panels in their stock length,
@@ -221,11 +222,11 @@ function railsOf(walk: SteelWalk, facts: WalkCountFacts, metres: number) {
 function upsOf(walk: SteelWalk) {
   const pieces = (piece: string) =>
     (walk.joins ?? []).filter((join) => join.piece === piece).length;
-  const up = walk.up?.kind;
+  const up = walkUpOf(walk);
   return {
-    gates: walk.up?.gate === true ? 1 : 0,
-    ladders: (up === 'ladder' ? 1 : 0) + pieces('ladder'),
-    stairs: (up === 'stairs' ? 1 : 0) + pieces('stairs'),
+    gates: up?.gate === true ? 1 : 0,
+    ladders: (up?.kind === 'ladder' ? 1 : 0) + pieces('ladder'),
+    stairs: (up?.kind === 'stairs' ? 1 : 0) + pieces('stairs'),
     bridges: pieces('bridge'),
     stepPieces: pieces('step'),
   };
