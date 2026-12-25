@@ -7,9 +7,8 @@ import { StudioCheckLine } from './StudioCheckLine';
 import { StudioMapHeightFar } from './StudioMapHeightFar';
 
 /**
- * The roof sheet's one line on the height map: where its
- * read was unclear, and while the height view is on, how far the map sits above or below the
- * roof at the height in hand — with the amber dot, as every line that asks a look does.
+ * The roof sheet's one line on the height map where its read was unclear, with the amber dot, as
+ * every line that asks a look has.
  */
 export function StudioSheetFit({
   studio,

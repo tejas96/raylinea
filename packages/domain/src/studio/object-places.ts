@@ -133,7 +133,7 @@ export function objectShiftKept(
 }
 
 /** A thing moved whole by a step, kept to the centimetre where it is stored. */
-function thingStepped(object: SiteObject, step: GroundPoint, stored = true): SiteObject {
+export function thingStepped(object: SiteObject, step: GroundPoint, stored = true): SiteObject {
   if (step.east === 0 && step.north === 0) return object;
   const by = (p: GroundPoint) => {
     const to = { east: p.east + step.east, north: p.north + step.north };

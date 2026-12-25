@@ -38,10 +38,10 @@ function historyKey(
 /**
  * The desktop's roof keys, in the Roof step with nothing in hand: R opens or closes Roofs for anyone once a roof
  * stands; for an editor D draws another roof in one press, and Delete removes the roof picked in
- * the top view, with what stands on it.
+ * the top view, with what stands on it. While the picture is lined up or a corner matched, none.
  */
 function roofKey(event: KeyboardEvent, studio: StudioScreen): void {
-  if (studio.step !== 'roof') return;
+  if (studio.step !== 'roof' || studio.lineUp.sheet.open) return;
   if (studio.roofStep.kind !== 'idle' || event.metaKey || event.ctrlKey || event.altKey) return;
   const key = event.key.toLowerCase();
   if (key === 'r' && studio.roofList.rows.length > 0) {

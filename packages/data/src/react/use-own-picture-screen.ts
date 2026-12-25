@@ -267,9 +267,11 @@ export function useOwnPictureScreen(input: {
         setPlanSnap(snapped);
         return snapped?.point ?? spot;
       },
-      tapPlan: (spot) => {
+      tapPlan: (spot, beside) => {
         if (plan === null || !input.editable) return false;
-        const tap = planTapAt(plan.laid, plan.lines, plan.picked, spot);
+        const reach =
+          beside === null ? 0 : Math.hypot(beside.east - spot.east, beside.north - spot.north);
+        const tap = planTapAt(plan.laid, plan.lines, plan.picked, spot, reach);
         if (tap.kind === 'pick') setPlanPicked(true);
         if (tap.kind === 'put_down') {
           slides.drop();

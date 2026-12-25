@@ -28,7 +28,7 @@ const MEASURING: Partial<FocusParts> = {
   wipe: 'hidden',
   undo: 'hidden',
   redo: 'hidden',
-  otherHandles: 'hidden',
+  roofHandles: 'hidden',
   lengthLabels: 'hidden',
   // The pill stands in its own slot at the foot, in LiDAR too.
   bottomBar: 'hidden',

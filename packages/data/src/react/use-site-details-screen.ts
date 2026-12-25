@@ -6,6 +6,7 @@ import {
   type FormatPack,
   operatorsForArea,
   packLabel,
+  pinFixed,
   pinText,
   type Read,
   readCoordinatePair,
@@ -61,6 +62,8 @@ export interface SiteDetailsShown {
    * save goes back to the design, and so does Cancel.
    */
   readonly started: boolean;
+  /** The pin stands where the design keeps what is drawn, on its house (`pinFixed`). */
+  readonly drawingStays: boolean;
 }
 
 /** The design read — never empty — or `unavailable` when it answered 404. */
@@ -278,6 +281,7 @@ function readOf(
   const answer = recordReadOf(query);
   if (answer.kind !== 'ready') return answer;
   if (form === null) return { kind: 'loading' };
+  const { pin: kept } = answer.value.site;
   return {
     kind: 'ready',
     value: {
@@ -292,6 +296,7 @@ function readOf(
       pin: form.pin === null ? null : pinText(form.pin),
       pinMoved: sitePinMoved(form),
       started,
+      drawingStays: kept !== null && form.pin !== null && pinFixed(kept, form.pin),
     },
   };
 }

@@ -27,7 +27,9 @@ const PICTURE = {
     id: 'This plan has too many lines. Save its roof floor alone and pick it again.',
   },
   refusedElsewhere: /*i18n*/ { id: 'This map is {distance} km from the pin.' },
-  refusedNoPlan: /*i18n*/ { id: 'This file has no plan in it.' },
+  refusedNoPlan: /*i18n*/ {
+    id: 'No plan found in this file. Save the plan as a picture and pick it again.',
+  },
   refusedNoConnection: /*i18n*/ { id: 'No connection. The file was not kept.' },
   northTitle: /*i18n*/ { id: 'North' },
   turn: /*i18n*/ { id: 'Turn' },

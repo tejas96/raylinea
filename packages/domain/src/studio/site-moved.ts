@@ -1,5 +1,6 @@
 import type { Coordinate } from '../format/areas';
 import { EMPTY_STUDIO_DOCUMENT, type StudioDocument } from './document';
+import { foundKeyMoved } from './found-things';
 import { type GroundPoint, groundOf } from './ground';
 import { objectShiftsStepped } from './object-places';
 import { panelsPlaced } from './panel-places';
@@ -47,12 +48,19 @@ function drawingMovedBy(document: StudioDocument, shift: GroundPoint): StudioDoc
   const shown = stepOf(placesShownOf(document));
   const stepped = (c: GroundPoint) => ({ east: c.east - shown.east, north: c.north - shown.north });
   const roofs = document.roofs.map((roof) => roofPlaced(roof, stepped));
-  // What stands on and round the roofs lies in the roofs' places: it goes back with them.
-  const objects = document.objects?.map((object) => ({
-    ...object,
-    at: stepped(object.at),
-    ...(object.outline === undefined ? {} : { outline: object.outline.map(stepped) }),
-  }));
+  // What stands on and round the roofs lies in the roofs' places: it goes back with them. What was
+  // found on the map keeps the map's true metres off a roof, and its key is counted from the new pin.
+  const onMap = (c: GroundPoint) => ({ east: c.east - shift.east, north: c.north - shift.north });
+  const objects = document.objects?.map((object) => {
+    const step = object.found !== undefined && object.on === undefined ? onMap : stepped;
+    return {
+      ...object,
+      at: step(object.at),
+      ...(object.outline === undefined ? {} : { outline: object.outline.map(step) }),
+      ...(object.found === undefined ? {} : { found: foundKeyMoved(object.found, shift) }),
+    };
+  });
+  const settled = document.objectsSettled?.map((key) => foundKeyMoved(key, shift));
   // So do the panels on them, every roof's by the same step, the steel's places and the inverters'.
   const panels =
     document.panels === undefined
@@ -90,6 +98,7 @@ function drawingMovedBy(document: StudioDocument, shift: GroundPoint): StudioDoc
     ...document,
     roofs,
     ...(objects === undefined ? {} : { objects }),
+    ...(settled === undefined ? {} : { objectsSettled: settled }),
     ...(panels === undefined ? {} : { panels }),
     ...(steel === undefined ? {} : { steel }),
     ...(wiring === undefined ? {} : { wiring }),
@@ -145,6 +154,12 @@ const holdsPlace = (document: StudioDocument) =>
   document.site !== undefined ||
   document.stairsSkipped === true;
 
+/** Whether a pin moved this far is still a fix of the same site's: what is drawn stays on its house. */
+export function pinFixed(before: Coordinate, after: Coordinate): boolean {
+  const { east, north } = groundOf(before, after);
+  return Math.hypot(east, north) <= PIN_FIX_REACH_M;
+}
+
 /**
  * The drawings of every design of a site, after its pin moved from `before` to `after`. A first pin
  * or the same pin changes nothing. A fix keeps each roof, laid photo and plan on its house. A move
@@ -161,8 +176,8 @@ export function drawingsAfterPinMove(
   if (before === null || samePin(before, after) || !documents.some(holdsPlace)) {
     return { kind: 'done', documents: documents.map(() => null) };
   }
-  const shift = groundOf(before, after);
-  if (Math.hypot(shift.east, shift.north) <= PIN_FIX_REACH_M) {
+  if (pinFixed(before, after)) {
+    const shift = groundOf(before, after);
     const moved = documents.map((d) => (holdsPlace(d) ? drawingMovedBy(d, shift) : null));
     const lost = documents.some((d, i) => drawnOn(d) && moved[i] === null);
     if (!lost) return { kind: 'done', documents: moved };

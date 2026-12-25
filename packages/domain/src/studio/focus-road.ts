@@ -69,7 +69,7 @@ export const ROAD_BIG: Partial<FocusParts> = {
   layers: 'hidden',
   zoom: 'hidden',
   compass: 'hidden',
-  otherHandles: 'hidden',
+  roofHandles: 'hidden',
   lengthLabels: 'hidden',
   bottomBar: 'hidden',
   lidar: 'hidden',

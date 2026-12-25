@@ -1,4 +1,4 @@
-import type { ObjectsStepEvent } from '@raylinea/domain';
+import { type ObjectsStepEvent, roofNameOf, type StudioDocument } from '@raylinea/domain';
 import type { ObjectShown, ObjectStands } from './objects-screen-view';
 
 /**
@@ -12,9 +12,17 @@ export function viewMoves({ dispatch }: { dispatch: (event: ObjectsStepEvent) =>
   };
 }
 
-/** Where the picked thing stands as the scene draws it: its base over the ground, and its top. */
-export function standsOf(shown: readonly ObjectShown[]): ObjectStands | null {
-  const thing = shown.find((each) => each.ring === 'picked');
-  if (thing === undefined) return null;
-  return { onRoof: thing.roof !== null, baseM: thing.footM, topM: thing.footM + thing.height };
+/**
+ * Where the copy waiting to be placed stands, else the picked thing, as the scene draws it: its roof,
+ * its base over the ground, and its top.
+ */
+export function standsOf(
+  shown: readonly ObjectShown[],
+  document: StudioDocument | null,
+): ObjectStands | null {
+  const thing =
+    shown.find((each) => each.id === 'ghost') ?? shown.find((each) => each.ring === 'picked');
+  if (thing === undefined || document === null) return null;
+  const roof = thing.roof === null ? null : roofNameOf(document, thing.roof);
+  return { roof, baseM: thing.footM, topM: thing.footM + thing.height };
 }

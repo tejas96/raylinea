@@ -1,4 +1,6 @@
 import type { GroundPoint } from './ground';
+import type { RoofScene } from './roof-scene';
+import { cornerAfter, pointInside } from './roof-shape';
 import { type Guide, guideOf } from './roof-snap';
 
 /**
@@ -61,10 +63,18 @@ export function objectReach(box: ObjectBox, way: GroundPoint): number {
   );
 }
 
-/** The foot of the square from `p` to a side; `null` where it falls past the side's ends. */
+/** The sides of a ring of corners. */
+export const ringSides = (corners: readonly GroundPoint[]): readonly ObjectSide[] =>
+  corners.map((from, i) => ({ from, to: cornerAfter(corners, i) }));
+
+/**
+ * The foot of the square from `p` to a side; `null` where it falls past the side's ends, or the side is
+ * a point.
+ */
 function footOn(side: ObjectSide, p: GroundPoint): GroundPoint | null {
   const de = side.to.east - side.from.east;
   const dn = side.to.north - side.from.north;
+  if (Math.hypot(de, dn) < SIDE_MIN_M) return null;
   const t =
     ((p.east - side.from.east) * de + (p.north - side.from.north) * dn) / (de * de + dn * dn);
   if (t < 0 || t > 1) return null;
@@ -76,9 +86,6 @@ function footOn(side: ObjectSide, p: GroundPoint): GroundPoint | null {
  * it (the square falls past its ends) or its middle lies on it.
  */
 function lengthTo(box: ObjectBox, side: ObjectSide, index: number): ObjectSideLength | null {
-  if (Math.hypot(side.to.east - side.from.east, side.to.north - side.from.north) < SIDE_MIN_M) {
-    return null;
-  }
   const to = footOn(side, box.at);
   if (to === null) return null;
   const far = Math.hypot(to.east - box.at.east, to.north - box.at.north);
@@ -155,4 +162,47 @@ export function objectPulled(
     );
   }
   return { at, guides };
+}
+
+/** A hair past a wall's face, in metres: clear of the wall, on the roof. */
+const PAST_FACE_M = 0.01;
+/** Walls met at a corner, one after the other, before a spot is left where it is. */
+const WALLS_CROSSED_MAX = 4;
+
+/** The nearest spot of a side's line to `at`, a hair past it; `null` where `at` is not beside the side. */
+function pastSide(side: ObjectSide, at: GroundPoint) {
+  const foot = footOn(side, at);
+  const far = foot === null ? 0 : Math.hypot(foot.east - at.east, foot.north - at.north);
+  if (foot === null || far === 0) return null;
+  const by = (far + PAST_FACE_M) / far;
+  return {
+    far,
+    at: {
+      east: at.east + (foot.east - at.east) * by,
+      north: at.north + (foot.north - at.north) * by,
+    },
+  };
+}
+
+/**
+ * A spot over a parapet of `roof`, brought to that wall's face on the roof's side, so the pull reads the
+ * roof's room and not the wall's thickness; any other spot as it is.
+ */
+export function offParapets(scene: RoofScene, roof: number, spot: GroundPoint): GroundPoint {
+  const own = scene.prisms.filter((prism) => prism.roof === roof);
+  const walls = own.filter((prism) => prism.part === 'parapet');
+  const decks = own.filter((prism) => prism.part === 'body');
+  const onDeck = (at: GroundPoint) => decks.some((deck) => pointInside(at, deck.outer));
+  let at = spot;
+  for (let crossed = 0; crossed < WALLS_CROSSED_MAX; crossed++) {
+    const wall = walls.find((each) => pointInside(at, each.outer));
+    if (wall === undefined) return at;
+    const [next] = ringSides(wall.outer)
+      .flatMap((side) => pastSide(side, at) ?? [])
+      .filter((face) => onDeck(face.at))
+      .sort((a, b) => a.far - b.far);
+    if (next === undefined) return spot;
+    at = next.at;
+  }
+  return spot;
 }

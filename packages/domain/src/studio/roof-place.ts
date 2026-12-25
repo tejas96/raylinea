@@ -1,6 +1,6 @@
 import type { Roof, StudioDocument } from './document';
-import { belongsTo, roofKindOf, standsOn } from './roof-kind';
-import { type RoofFacts, roofOwnHeightM } from './roof-levels';
+import { belongsTo, roofKindOf } from './roof-kind';
+import { heightCountedAgain, type RoofFacts, saidAboveM } from './roof-levels';
 import { firstSheetMaterial, type RoofMaterial } from './roof-material';
 import type { RoofMeeting } from './roof-meeting';
 import { roofNameOf } from './roof-names';
@@ -96,7 +96,8 @@ export function roofPlaced(
  * A roof made into another kind by a person — a chip on the line after it closes, or the What it
  * is row of its sheet. The kind it already is, picked, makes the studio's guess the person's. It keeps the roof it lay on: a stair room made a hole is cut in that roof,
  * a hole made a stair room stands on it, and a building stands on the ground. A height and a
- * material the studio gave go back to the new kind's own; a person's stay.
+ * material the studio gave go back to the new kind's own; a person's stay, the height counted from
+ * what the roof stands on now.
  */
 export function roofMadeInto(
   document: StudioDocument,
@@ -118,18 +119,19 @@ export function roofMadeInto(
   const like = document.roofs.find((other) => other.id === under);
   const kept = unplaced(roof);
   const material = kept.material ?? startMaterial(kind, like, facts);
-  const made: Roof = {
+  const placed: Roof = {
     ...kept,
-    height: roof.height?.setBy === 'person' ? roof.height : null,
+    height: null,
     kind: { is: kind, setBy: 'person' },
     ...linksFor(kind, under, roof.on === undefined ? under : roof.partOf),
     ...(material === undefined ? {} : { material }),
   };
+  const byPerson = roof.height?.setBy === 'person';
+  const made = byPerson
+    ? { ...placed, height: heightCountedAgain(document, roof, placed, facts) }
+    : placed;
   return { ...document, roofs: document.roofs.map((each, i) => (i === index ? made : each)) };
 }
-
-/** The kinds whose height is counted from the roof they stand on, and said on the line. */
-const SAID_ABOVE: readonly RoofKind[] = ['stair_room', 'upper_floor', 'open_shed'];
 
 /**
  * What the line says of a roof in its place: what it is called, the roof it goes with or meets,
@@ -144,12 +146,11 @@ export function becameFacts(
   const roof = document.roofs[index] as Roof;
   const kind = roofKindOf(roof);
   const owner = belongsTo(document, roof) ?? meets;
-  const stands = SAID_ABOVE.includes(kind) && standsOn(document, roof) !== null;
   return {
     is: kind,
     name: roofNameOf(document, index) ?? { kind: 'roof', number: index + 1 },
     beside: owner === null ? null : roofNameOf(document, owner),
-    aboveM: stands ? roofOwnHeightM(document, roof, facts) : null,
+    aboveM: saidAboveM(document, roof, facts),
   };
 }
 

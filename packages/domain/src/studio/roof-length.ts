@@ -41,10 +41,18 @@ export function onPicture(roof: Roof): boolean {
   return roof.tracedOn !== 'none';
 }
 
+/** Every side's length is the plan's own, from the outline the roof was made of. */
+export const lengthsOfPlan = (roof: Roof): boolean => roof.edges.every((trust) => trust === 'plan');
+
+/** Whether a roof stretches with picture `on` when a length sizes it: traced there, off the picture. */
+const stretches = (roof: Roof, on: PictureChoice): boolean =>
+  roof.tracedOn === on && !lengthsOfPlan(roof);
+
 /**
  * Whether a picture keeps an unsized scale and no length of a roof traced on it is typed or
- * measured yet: the next one set on such a roof sizes the picture and every roof traced on it. Only
- * a picture of the company's own while its size is our guess is unsized. The sky
+ * measured yet: the next one set on such a roof, but one made of a plan's outline, sizes the picture
+ * and every roof traced on it. Only a picture of the company's own while its size is our guess is
+ * unsized. The sky
  * picture comes at the map's own scale, true like the scan and the straight-down picture it lines
  * up with: a length set on it sets that edge alone (owner ruling). A drone map's own scale is true
  * too, and a picture once sized stays sized, though the length that sized it is split or deleted.
@@ -63,12 +71,13 @@ export function lengthIsFirst(document: StudioDocument, on: PictureChoice): bool
 /**
  * Whether a length set on this roof now would size its picture: a picture roof, the first, and on
  * the picture it was traced on, showing. The straight-down picture is in true metres; on any other
- * picture the roof stands where that picture has it, so a length there sizes nothing.
+ * picture the roof stands where that picture has it, so a length there sizes nothing. Nor does one on a
+ * roof made of a plan's outline: its sides are the plan's own lengths, never read off the picture.
  */
 export function lengthSizesPicture(document: StudioDocument, roofIndex: number): boolean {
   const roof = document.roofs[roofIndex];
   if (roof === undefined || placesShownOf(document) !== roof.tracedOn) return false;
-  return onPicture(roof) && lengthIsFirst(document, roof.tracedOn);
+  return !lengthsOfPlan(roof) && onPicture(roof) && lengthIsFirst(document, roof.tracedOn);
 }
 
 /** Whether a typed length is far enough off the traced one to ask once before it is used. */
@@ -163,9 +172,10 @@ function firstLengthSet(
   const on = roofAt(document, roofIndex).tracedOn;
   const sized = pictureSized(document, on, k);
   if (sized === null) return { kind: 'refused', refusal: 'scale_out_of_range' };
-  // Only the roofs traced on that picture stretch with it: a typed or grid roof is in true metres.
+  // Only the roofs traced on that picture stretch with it: a typed, a grid or a plan's roof is in
+  // true metres.
   const roofs = document.roofs.map((r, i) => {
-    const placed = r.tracedOn === on ? roofPlaced(r, (corner) => scaledAboutPin(corner, k)) : r;
+    const placed = stretches(r, on) ? roofPlaced(r, (corner) => scaledAboutPin(corner, k)) : r;
     if (i !== roofIndex) return placed;
     const corners = edgeToCentimetre(r.corners, placed.corners, set.edge, set.metres);
     // The lines on it follow its corners to the centimetre the length is kept to.
@@ -182,7 +192,7 @@ function firstLengthSet(
     }),
   );
   // What stands on that picture stretches with it: its ground things, and what is on its roofs.
-  const traced = new Set(roofs.filter((roof) => roof.tracedOn === on).map((roof) => roof.id));
+  const traced = new Set(roofs.filter((roof) => stretches(roof, on)).map((roof) => roof.id));
   const stretched = ridersSizedWith(
     { ...sized, roofs },
     traced,

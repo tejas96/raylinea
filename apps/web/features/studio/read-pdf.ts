@@ -11,6 +11,7 @@ import {
   type PDFDocumentProxy,
   type PDFPageProxy,
 } from 'pdfjs-dist/legacy/build/pdf.mjs';
+import { pdfInWorker } from './pdf-in-worker';
 import { laidAsPhoto } from './read-photo';
 
 /**
@@ -95,34 +96,69 @@ function matrixAfter(fn: number, args: unknown[], ctm: Matrix, stack: Matrix[]):
   return null;
 }
 
-/** A page's drawn paths in page points, y up, and the share of it its largest picture covers. */
+/** The steps that paint a picture: a photo's, one held in the page itself, or a scan's in black and white. */
+const PICTURES = new Set<number>([
+  OPS.paintImageXObject,
+  OPS.paintInlineImageXObject,
+  OPS.paintImageMaskXObject,
+]);
+
+/** The pictures pdf.js could not decode, by its own ids: it draws each as nothing, with no error. */
+async function unreadPictures(page: PDFPageProxy, ids: readonly string[]) {
+  const unread = new Set<string>();
+  const read = (id: string) =>
+    new Promise<void>((done) => {
+      const answered = (data: unknown) => {
+        if (data === null) unread.add(id);
+        done();
+      };
+      const pool = id.startsWith('g_') ? page.commonObjs : page.objs;
+      pool.get(id, answered, () => answered(null));
+    });
+  await Promise.all(ids.map(read));
+  return unread;
+}
+
+/** A page's drawn paths in page points, y up, and the share of it its pictures cover. */
 async function pageDrawing(page: PDFPageProxy) {
   const ops = await page.getOperatorList();
+  const pictureIds = ops.fnArray.flatMap((fn, i) =>
+    fn === OPS.paintImageXObject ? [(ops.argsArray[i] as [string])[0]] : [],
+  );
+  const unread = await unreadPictures(page, pictureIds);
   const lines: Line[] = [];
   let pictureShare = 0;
+  let picturesShare = 0;
   const [, , width = 1, height = 1] = page.view;
   const stack: Matrix[] = [];
   let ctm = IDENTITY;
   ops.fnArray.forEach((fn, i) => {
     const args = ops.argsArray[i] as unknown[];
     const moved = matrixAfter(fn, args, ctm, stack);
-    if (moved !== null) ctm = moved;
-    else if (fn === OPS.paintImageXObject || fn === OPS.paintInlineImageXObject) {
-      const share = Math.abs(ctm[0] * ctm[3] - ctm[1] * ctm[2]) / (width * height);
+    if (moved !== null) {
+      ctm = moved;
+      return;
+    }
+    if (fn === OPS.paintImageXObject && unread.has(args[0] as string)) return;
+    if (PICTURES.has(fn)) {
+      const share = Math.min(1, Math.abs(ctm[0] * ctm[3] - ctm[1] * ctm[2]) / (width * height));
       pictureShare = Math.max(pictureShare, share);
-    } else if (fn === OPS.constructPath) {
+      picturesShare = Math.min(1, picturesShare + share);
+    }
+    if (fn === OPS.constructPath) {
       const data = (args[1] as ArrayLike<number>[] | undefined)?.[0];
       if (data !== undefined) lines.push(...pathLines(data, ctm));
     }
   });
-  return { lines, pictureShare };
+  return { lines, pictures: { pictureShare, picturesShare } };
 }
 
 async function opened(file: Blob): Promise<PDFDocumentProxy | DeviceRead> {
   // pdf.js's own parser, run in this worker: its own worker would be a worker inside a worker.
   await import('pdfjs-dist/legacy/build/pdf.worker.min.mjs');
   try {
-    return await getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+    const data = new Uint8Array(await file.arrayBuffer());
+    return await getDocument({ data, ...pdfInWorker() }).promise;
   } catch (error) {
     const locked = error instanceof Error && error.name === 'PasswordException';
     return { kind: 'refused', refusal: locked ? 'password' : 'broken' };
@@ -151,11 +187,11 @@ export async function readPdf(file: Blob): Promise<DeviceRead> {
   const pages: PdfPage[] = [];
   for (let n = 1; n <= document.numPages; n++) {
     const page = await document.getPage(n);
-    const { lines, pictureShare } = await pageDrawing(page);
+    const { lines, pictures } = await pageDrawing(page);
     const items = (await page.getTextContent()).items;
     const text = items.map((item) => ('str' in item ? item.str : '')).join(' ');
     const [, , width = 1, height = 1] = page.view;
-    pages.push(pdfPageOf(n, lines, text, pictureShare, Math.hypot(width, height)));
+    pages.push(pdfPageOf(n, lines, text, pictures, Math.hypot(width, height)));
   }
   const plan = pdfPlan(pages);
   if (plan.kind !== 'picture') return plan;

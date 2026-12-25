@@ -12,7 +12,12 @@ import {
 import type { Translator } from '../runtime';
 import { assembled } from './assembled';
 import { nameInLine } from './in-line';
-import { type LineFigures, panelLineWord, panelsShutWord } from './studio-panels-lines';
+import {
+  type LineFigures,
+  panelLineWord,
+  panelsShutWord,
+  roofHeightOffWord,
+} from './studio-panels-lines';
 import { roofNameWord } from './studio-roof-kinds';
 import { roofMaterialWord } from './studio-roof-list';
 
@@ -230,6 +235,7 @@ export function studioPanelsCardWords(
     },
     noFitShade: t(CARD.noFitShade),
     noFitShadeWhy: (percent: number) => t(CARD.noFitShadeWhy, { percent }),
+    heightMayBeOff: roofHeightOffWord(t),
     useShady: t(CARD.useShady),
     changeInRoof: t(CARD.changeInRoof),
     changeInObjects: t(CARD.changeInObjects),

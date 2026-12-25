@@ -1,7 +1,7 @@
 import { lengthHeld, type RoofEdgeTrust, type StudioDocument } from './document';
 import type { GroundPoint } from './ground';
 import { roofCurvesOf } from './roof-curves';
-import { lengthIsFirst, onPicture } from './roof-length';
+import { lengthIsFirst, lengthsOfPlan, onPicture } from './roof-length';
 import { type CurveView, cornersShownOf, curveViewOf, sidesWith } from './roof-round';
 import { cornerAfter, edgeLengths, roofMiddle } from './roof-shape';
 
@@ -38,9 +38,9 @@ export function roofMarksOf(document: StudioDocument): readonly RoofMarksView[] 
     const lengths = edgeLengths(roof.corners);
     const longest = lengths.indexOf(Math.max(...lengths));
     // Type it first: on a picture roof, the length that will size the picture; on a typed or grid
-    // roof, its longest while none of its own is set.
+    // roof, its longest while none of its own is set. A plan's outline came with its lengths.
     const pulses = onPicture(roof)
-      ? lengthIsFirst(document, roof.tracedOn)
+      ? lengthIsFirst(document, roof.tracedOn) && !lengthsOfPlan(roof)
       : !roof.edges.some(lengthHeld);
     const curves = roofCurvesOf(roof);
     const sides = new Set(curves.flatMap((curve) => sidesWith(roof, curve.from)));

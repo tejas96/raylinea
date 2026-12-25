@@ -1,6 +1,6 @@
 import type { RoofMarketFacts } from '../format/roof-facts';
 import type { Roof, StudioDocument } from './document';
-import { groundRoofHeightM } from './roof-height';
+import { groundRoofHeightM, ROOF_HEIGHT_MAX_M, ROOF_HEIGHT_MIN_M } from './roof-height';
 import { roofKindOf, roofPlaceOf, standsOn } from './roof-kind';
 import {
   materialStart,
@@ -10,6 +10,7 @@ import {
   type RoofShape,
   roofMaterialOf,
 } from './roof-material';
+import type { RoofKind } from './roof-parts';
 
 /**
  * How high each roof stands, and what it is like where nothing is stored.
@@ -53,6 +54,15 @@ export function roofOwnHeightM(document: StudioDocument, roof: Roof, facts: Roof
   return groundRoofHeightM({ storeyHeightM: facts.storeyHeightM, roof: facts });
 }
 
+/** The kinds whose height is counted from the roof they stand on, and said. */
+const SAID_ABOVE: readonly RoofKind[] = ['stair_room', 'upper_floor', 'open_shed'];
+
+/** How far a roof stands above the roof under it, for the kinds that say so; else `null`. */
+export function saidAboveM(document: StudioDocument, roof: Roof, facts: RoofFacts): number | null {
+  const says = SAID_ABOVE.includes(roofKindOf(roof)) && standsOn(document, roof) !== null;
+  return says ? roofOwnHeightM(document, roof, facts) : null;
+}
+
 /** No chain of roofs standing on roofs is longer: a guard against links stored in a ring. */
 const DEEPEST = 64;
 
@@ -73,6 +83,28 @@ export function roofFloorM(document: StudioDocument, index: number, facts: RoofF
   if (roof === undefined || roofKindOf(roof) !== 'hole') return total;
   const part = roofPlaceOf(document, roof.partOf);
   return part < 0 ? 0 : Math.max(roofFloorM(document, part, facts) - facts.storeyHeightM, 0);
+}
+
+/**
+ * A roof's height once it stands on something else (`now`), counted from there, so its top stays where
+ * it was, up to the highest a roof may stand; none where that leaves no height, and the roof stands as
+ * its kind does. `document` holds what it stood on and what it stands on.
+ */
+export function heightCountedAgain(
+  document: StudioDocument,
+  was: Roof,
+  now: Roof,
+  facts: RoofFacts,
+): Roof['height'] {
+  const { height } = was;
+  if (height === null) return null;
+  const baseOf = (roof: Roof) => {
+    const under = standsOn(document, roof);
+    return under === null ? 0 : roofFloorM(document, under, facts);
+  };
+  const metres = Math.round((height.metres + baseOf(was) - baseOf(now)) * 100) / 100;
+  if (metres < ROOF_HEIGHT_MIN_M) return null;
+  return { ...height, metres: Math.min(metres, ROOF_HEIGHT_MAX_M) };
 }
 
 /** The height a roof stands at where none is set: its kind's first height. */

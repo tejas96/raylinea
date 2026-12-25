@@ -1,10 +1,11 @@
 import { cornerRoom, ROOFS_MAX, type Roof, type StudioDocument } from './document';
 import type { GroundPoint } from './ground';
+import { withoutRoof } from './roof-gone';
 import { roofWithItsParts } from './roof-kind';
 import { roofPlaced } from './roof-move';
 import { roofNameOf } from './roof-names';
 import { roofsOverlap } from './roof-shape';
-import { pickedRoofOf, withoutRoof } from './roof-step-draw';
+import { pickedRoofOf } from './roof-step-draw';
 import {
   idle,
   type RoofStepEvent,
@@ -112,5 +113,8 @@ export function deleted(
   const roof = event.roof ?? pickedRoofOf(state, document);
   const was = roof === null ? null : roofNameOf(document, roof);
   if (roof === null || was === null) return stay(state);
-  return { state: idle({ kind: 'roof_deleted', was }, null), commit: withoutRoof(document, roof) };
+  return {
+    state: idle({ kind: 'roof_deleted', was }, null),
+    commit: withoutRoof(document, roof, event.facts),
+  };
 }

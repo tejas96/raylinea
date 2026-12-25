@@ -1,5 +1,5 @@
 'use client';
-import type { SiteDataWire } from '@raylinea/contracts';
+import type { SiteDataWire, SkyPictureWire } from '@raylinea/contracts';
 import {
   HEIGHT_DATA_QUALITIES,
   type HeightDataQuality,
@@ -61,6 +61,8 @@ export function useSiteData(input: {
   reads: SiteReads | null;
   /** The reads were made at the roofs' shapes and the line-up as they stand now. */
   readsCurrent: boolean;
+  /** The site data has answered: a straight-down photo that is none is none, no more on its way. */
+  photoSettled: boolean;
   retry: () => void;
   shape: readonly RoofShape[];
 } {
@@ -77,20 +79,29 @@ export function useSiteData(input: {
     placeholderData: keepPreviousData,
   });
   const data = query.data;
-  // A scan that came back wider or narrower — a roof drawn past the last — takes a new photo: the
-  // straight-down photo is cut to the scan's edge from the stored roofs, as this answer was.
+  // The straight-down photo is read from the scan the api kept, cut to its edge from the stored
+  // roofs. A place asked for the first time, or whose scan grew old, has none kept until this answer: a
+  // photo asked for beside it came back as none, and is asked for again. So is one whose scan came
+  // back wider or narrower — a roof drawn past the last.
   const queryClient = useQueryClient();
   const shown = data === undefined ? null : shownOf(data);
   const shownBefore = useRef<string | null>(null);
+  const [photoSettled, setPhotoSettled] = useState(false);
+  const read = useRead(query);
+  const answered = read.kind !== 'loading';
   useEffect(() => {
-    if (shown === null) return;
-    if (shownBefore.current !== null && shownBefore.current !== shown) {
-      void queryClient.invalidateQueries({
-        queryKey: [...queryKeys.studio.design(tenantId, input.designId), 'sky-picture', true],
-      });
+    if (shown !== null) {
+      const photoKey = queryKeys.studio.skyPicture(tenantId, input.designId, true);
+      if (shownBefore.current !== null && shownBefore.current !== shown) {
+        void queryClient.invalidateQueries({ queryKey: photoKey });
+      } else if (shownBefore.current === null) {
+        const photo = queryClient.getQueryData<SkyPictureWire>(photoKey);
+        if (photo?.kind !== 'picture') void queryClient.resetQueries({ queryKey: photoKey });
+      }
+      shownBefore.current = shown;
     }
-    shownBefore.current = shown;
-  }, [shown, queryClient, tenantId, input.designId]);
+    if (answered) setPhotoSettled(true);
+  }, [shown, answered, queryClient, tenantId, input.designId]);
   const [reads, setReads] = useState<SiteReads | null>(null);
   // What the reads were made at — the shapes and the line-up — beside them: reads at an old line-up
   // stand until the new ones come, and are known for what they are.
@@ -123,11 +134,10 @@ export function useSiteData(input: {
       live = false;
     };
   }, [data, shapeKey, lineUpKey, reader]);
-  const read = useRead(query);
   const { refetch } = query;
   const readsCurrent = readAt === `${shapeKey}|${lineUpKey}`;
   return useMemo(
-    () => ({ read, reads, readsCurrent, retry: () => void refetch(), shape }),
-    [read, reads, readsCurrent, refetch, shape],
+    () => ({ read, reads, readsCurrent, photoSettled, retry: () => void refetch(), shape }),
+    [read, reads, readsCurrent, photoSettled, refetch, shape],
   );
 }

@@ -157,7 +157,7 @@ export function SiteDetailsScreen({ route }: Props) {
             saving={screen.saving}
             failure={screen.failure === null ? null : page.saveFailed(screen.failure)}
             acts={actsOf(screen, ways.cancel)}
-            words={siteDetailsWords(t, shown.started)}
+            words={siteDetailsWords(t, shown)}
           />
         )}
       </View>

@@ -104,6 +104,8 @@ export type PanelLineSaid =
   | { readonly kind: 'open_edge' }
   /** The roofs whose wall nobody confirmed, by id. */
   | { readonly kind: 'check_wall'; readonly roofs: readonly string[] }
+  /** The roofs to put right, by id: the panels stand on them, or over them, at a height in doubt. */
+  | { readonly kind: 'check_height'; readonly roofs: readonly string[] }
   | { readonly kind: 'shut'; readonly count: number }
   /** Panels on a tall frame: how many, and how high the highest stands. */
   | { readonly kind: 'engineer'; readonly count: number; readonly lowM: number }
@@ -142,6 +144,7 @@ export interface PanelLineFacts {
   readonly panel: PanelMarketFacts;
   readonly openEdge: boolean;
   readonly wallUnchecked: readonly string[];
+  readonly heightInDoubt: readonly string[];
   readonly shut: number;
   /** What stands on a tall frame: an engineer signs it, and cleaning it needs a ladder. */
   readonly tall: { readonly count: number; readonly lowM: number } | null;
@@ -179,9 +182,17 @@ function powerLine({ kw, need, panel }: PanelLineFacts): PanelLineSaid | null {
 type Lines = readonly (PanelLineSaid | null)[];
 
 /** What may hurt a person or the roof: the first lines of the card. */
-const safetyLines = ({ openEdge, wallUnchecked, shut, tall, fragile }: PanelLineFacts): Lines => [
+const safetyLines = ({
+  openEdge,
+  wallUnchecked,
+  heightInDoubt,
+  shut,
+  tall,
+  fragile,
+}: PanelLineFacts): Lines => [
   openEdge ? { kind: 'open_edge' } : null,
   wallUnchecked.length > 0 ? { kind: 'check_wall', roofs: wallUnchecked } : null,
+  heightInDoubt.length > 0 ? { kind: 'check_height', roofs: heightInDoubt } : null,
   shut > 0 ? { kind: 'shut', count: shut } : null,
   tall === null ? null : { kind: 'engineer', ...tall },
   fragile === null ? null : { kind: 'fragile', material: fragile },

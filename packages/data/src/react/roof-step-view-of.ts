@@ -23,6 +23,7 @@ import {
   roofHeightOf,
   roofLinesOf,
   roofMarksOf,
+  roofSaidNow,
   roofStartHeightM,
   roundOfferOf,
   type StepInHand,
@@ -86,9 +87,21 @@ function roundOfferIn(step: RoofStepState, document: StudioDocument | null): num
   return roof === undefined || roundOfferOf(roof) === null ? null : step.roof;
 }
 
+/** The step with what it said last read against the design as it stands now. */
+function stepSaidNow(
+  step: RoofStepState,
+  document: StudioDocument | null,
+  facts: RoofFacts,
+): RoofStepState {
+  if (step.kind !== 'idle' || document === null) return step;
+  const said = roofSaidNow(step.said, document, facts);
+  return said === step.said ? step : { ...step, said };
+}
+
 /** The roof step's view, built from what it is built from alone: the same facts, the same view. */
 export function roofStepViewOf(at: RoofStepViewFacts): Omit<RoofStepView, keyof ShownParts> {
-  const { roofStep, shown, document, startHeightM, picked, helpersRefused } = at;
+  const { shown, document, startHeightM, picked, helpersRefused } = at;
+  const roofStep = stepSaidNow(at.roofStep, document, at.facts);
   const { noPicture, units, sizing, numberEntry } = at;
   return {
     roofStep,

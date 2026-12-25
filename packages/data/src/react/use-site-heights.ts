@@ -22,8 +22,8 @@ import {
   type SiteDataSource,
   type SiteLineUp,
   type StudioDocument,
-  siteFitLineOf,
   siteFitOf,
+  siteFitSaidOf,
   siteHeightOf,
   siteSayOf,
   sunFigureOf,
@@ -200,7 +200,6 @@ export function useSiteHeights(input: {
     return {
       ...site,
       say,
-      /** "Has the building changed?": the person's yes or no for the data of this date. */
       /** A floors chip: G, G+1, G+2 or G+3 on every roof on the ground. */
       setFloors: (floorsAbove: number) => edit((now) => floorsSet(now, floorsAbove, facts)),
       /** The data's own height for a roof, which Reset brings back; `null` with none. */
@@ -209,8 +208,7 @@ export function useSiteHeights(input: {
       /** What the open sheet says of the map, for roof `roof` standing at `metres`. */
       fitOf: (roof: number, metres: number) => {
         const fit = document === null ? null : siteFitOf(document, roof, metres, site.reads, facts);
-        const line = siteFitLineOf(fit);
-        return fit === null || line === null ? null : { ...fit, line };
+        return siteFitSaidOf(fit);
       },
       /**
        * The roofs the map reads off their buildings, by id: a line-up would bring them on. `null`
@@ -252,7 +250,9 @@ export function useSiteHeights(input: {
         edit((now) => lineUpNudged(now, way, automatic, steps)),
       dragMap: (to: { east: number; north: number }) =>
         edit((now) => lineUpDragged(now, to, automatic)),
-      mapBack: () => edit(lineUpCleared),
+      mapBack: () => edit((now) => lineUpCleared(now, automatic)),
+      /** The straight-down photo shows, and the site data it is read from has not answered yet. */
+      photoWaits: straightDown && !site.photoSettled,
       /** Google's straight-down picture shows; it is a sky picture of Google's. */
       straightDown,
       /** Google gave a straight-down picture for the site: the one a line-up is made on. */

@@ -66,8 +66,10 @@ export interface OwnPictureMoves {
   /**
    * A tap on the ground in the top view, for the plan (board 4.3): an outline makes its roof, a tap
    * on the plan picks it, one off a picked plan puts it down. `false`: the plan let the tap through.
+   * `beside`: the ground a finger's half-width to its side, so a tap on an outline's line makes its
+   * roof; `null`: no reach.
    */
-  tapPlan(spot: GroundPoint): boolean;
+  tapPlan(spot: GroundPoint, beside: GroundPoint | null): boolean;
   /**
    * A spot drawn with the magnet on, onto the plan's nearest corner or line within the magnet's
    * reach (board 4.6); as it was with none near. Its tag names what it lies on.

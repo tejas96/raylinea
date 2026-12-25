@@ -1,3 +1,4 @@
+import { foundKeyOf } from './found-things';
 import { houseMask } from './objects-found-house';
 import {
   at,
@@ -14,7 +15,7 @@ import {
 } from './objects-found-reads';
 import { pointInside } from './roof-shape';
 import type { HeightGrid } from './site-data';
-import { type FoundObject, foundKeyOf, type ObjectKind } from './site-objects';
+import type { FoundObject, ObjectKind } from './site-objects';
 
 /** The finder's trees and bushes (`objects-found.ts`). */
 

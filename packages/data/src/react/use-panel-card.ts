@@ -193,6 +193,7 @@ export function cardOf(
           ...{ panel, need, facts, document, roofFacts, kind: asks.kind },
           ...{ standingKw: besideOf(input, asks).kw, kept: asks.kept },
           ...{ catalog: input.catalog, marksFirst: input.marksFirst },
+          heightsInDoubt: input.heightsInDoubt,
         });
   const view: PanelCardView = {
     page: shown === null ? 'offer' : 'more',
@@ -203,7 +204,7 @@ export function cardOf(
     made: madeOf(held, roofFacts, layout),
     none: noneOf(layout, document),
     noRoof: held.length === 0,
-    nothingFits: nothingFitsOn(layout, document),
+    nothingFits: nothingFitsOn(layout, document, input.heightsInDoubt),
     plan: planOf(document, input.scene),
     change: changeOf({
       ...{ card: state.card, document, scene: input.scene, asks, panel },

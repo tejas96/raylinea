@@ -1,6 +1,7 @@
 import {
   type GroundPoint,
   type History,
+  type KindLine,
   kindLineOf,
   materialForSite,
   type RoofFacts,
@@ -17,6 +18,7 @@ import {
   holeFitOf,
   meetingOf,
   meetingOfRoof,
+  outlineJoined,
   roofCutToEdge,
   roofLineEndMoved,
   roofLineFinished,
@@ -78,13 +80,12 @@ export function lineActsOf(
 
 type Act = (event: RoofStepEvent) => void;
 
-/** Join: the new roof and the roof it meets at its own height, on the one outline they make. */
-function join(design: StudioDocument, roof: number, facts: RoofFacts, act: Act) {
-  const corners = design.roofs[roof]?.corners ?? [];
-  const { joined, joinWith } = meetingOfRoof(design, roof, corners, facts);
-  if (joined !== null && joinWith !== null) {
-    act({ kind: 'join', roof, with: joinWith, outline: joined });
-  }
+/** Join: the new roof and the roof its line offers, on the one outline they make. */
+function join(design: StudioDocument, line: KindLine, facts: RoofFacts, act: Act) {
+  const { roof, became } = line;
+  if (became.joinWith === null) return;
+  const outline = outlineJoined(design, design.roofs[roof]?.corners ?? [], became.joinWith);
+  if (outline !== null) act({ kind: 'join', roof, with: became.joinWith, outline, facts });
 }
 
 /** Cut to edge: the new roof trimmed to the others' edge, and placed again by how it meets them now. */
@@ -117,7 +118,7 @@ export function roofPlaceMoves({
       }
       // Join and Cut to edge act on a roof that stands by itself: a joined one is parted first.
       if (line.joined !== null) return;
-      if (choice === 'join') join(design, line.roof, facts, act);
+      if (choice === 'join') join(design, line, facts, act);
       else cut(design, line.roof, facts, act);
     },
     pickRoof: (index) => {
@@ -133,6 +134,6 @@ export function roofPlaceMoves({
       // One new name for the copy and for each roof that goes with it.
       act({ kind: 'copy_roof', roof, ids: design.roofs.map(() => aKey()) });
     },
-    deleteRoofAt: (roof) => act({ kind: 'delete_roof', roof }),
+    deleteRoofAt: (roof) => act({ kind: 'delete_roof', roof, facts }),
   };
 }

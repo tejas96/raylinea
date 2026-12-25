@@ -1,6 +1,5 @@
 import {
   fullSpanOf,
-  type GroundPoint,
   type GuideSpan,
   lengthTyped,
   type MeasurementSystem,
@@ -13,8 +12,10 @@ import {
   objectPulled,
   objectSideLengths,
   objectSpotAt,
+  offParapets,
   type RoofNumberTyped,
   type RoofScene,
+  ringSides,
 } from '@raylinea/domain';
 import type { HoverSpot } from './objects-screen-of';
 import type { ObjectLengthShown, ObjectShown } from './objects-screen-view';
@@ -27,10 +28,6 @@ import type { ObjectLengthShown, ObjectShown } from './objects-screen-view';
 
 /** No length to draw: one list for every render. */
 const NO_LENGTHS: readonly ObjectLengthShown[] = [];
-
-/** The sides of a ring of corners. */
-const ringSides = (corners: readonly GroundPoint[]): ObjectSide[] =>
-  corners.map((from, i) => ({ from, to: corners[(i + 1) % corners.length] as GroundPoint }));
 
 /**
  * What a thing on `roof` measures to: the roof's own edges and holes, and each of its walls' faces;
@@ -71,7 +68,8 @@ export function objectLengthsOf(
 
 /**
  * A spot pulled flush to the walls and edges within `reachM` (`objectPulled`), still on the roof or
- * the ground it was read on; where the pull would take it off that, it stays as read.
+ * the ground it was read on; where the pull would take it off that, it stays as read. A spot over a
+ * roof's parapet is pulled from that wall's inner face.
  */
 export function spotPulled(
   scene: RoofScene,
@@ -80,7 +78,8 @@ export function spotPulled(
   reachM: number,
 ): HoverSpot {
   const read = { ...spot.at, roof: spot.roof, up: spot.upM, guides: [] };
-  const pull = objectPulled({ ...box, at: spot.at }, objectSidesOf(scene, spot.roof), reachM);
+  const at = spot.roof === null ? spot.at : offParapets(scene, spot.roof, spot.at);
+  const pull = objectPulled({ ...box, at }, objectSidesOf(scene, spot.roof), reachM);
   if (pull.guides.length === 0) return read;
   const there = objectSpotAt(scene, () => pull.at);
   if (there === null || there.roof !== spot.roof) return read;

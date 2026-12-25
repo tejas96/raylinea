@@ -13,8 +13,8 @@ import {
   percentile,
   ringBox,
 } from './site-grid';
-import type { RoofDataRead } from './site-heights';
-import { outlinesOf, shareOnOutlines } from './site-outline-cover';
+import { partlyOnBuilding, type RoofDataRead } from './site-heights';
+import { liesOnOutlines, outlinesOf, shareOnOutlines } from './site-outline-cover';
 import { EDGE_INSET_M, roofFitOf } from './site-roof-fit';
 import type { SunBlockers } from './site-sun-blockers';
 import type { RoofSunlight } from './site-sun-shown';
@@ -162,7 +162,10 @@ const RANGE_CELLS_MIN = 8;
 const RANGE_LOW = 0.1;
 const RANGE_HIGH = 0.9;
 
-/** Each roof's read, by roof id; a roof the map does not reach reads nothing. */
+/**
+ * Each roof's read, by roof id; a roof the map does not reach reads nothing. One partly off the map's
+ * buildings is read on them alone: the trees and the ground beside its building are not the roof.
+ */
 export function roofDataReadsOf(
   roofs: readonly Pick<Roof, 'id' | 'corners'>[],
   site: SiteGrids,
@@ -180,7 +183,13 @@ export function roofDataReadsOf(
     const middle = roofMiddle(corners);
     const grid = gridAt(site, middle);
     if (grid === null) continue;
-    const fit = roofFitOf(grid, corners, groundAt(site, grid, corners, middle) - shift.lift);
+    const onBuilding = shareOnOutlines(corners, outlines, EDGE_INSET_M);
+    const fit = roofFitOf(
+      grid,
+      corners,
+      groundAt(site, grid, corners, middle) - shift.lift,
+      partlyOnBuilding(onBuilding) ? (cell) => liesOnOutlines(cell, outlines) : undefined,
+    );
     if (fit === null) continue;
     reads[roof.id] =
       fit.kind === 'no_building'
@@ -188,10 +197,11 @@ export function roofDataReadsOf(
         : {
             kind: 'roof',
             heightM: fit.heightM,
+            deckM: fit.deckM,
             slopeDeg: fit.slopeDeg,
             facingDeg: fit.facingDeg,
             clear: fit.clear,
-            onBuilding: shareOnOutlines(corners, outlines, EDGE_INSET_M),
+            onBuilding,
           };
   }
   return reads;

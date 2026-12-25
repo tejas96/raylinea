@@ -1,4 +1,4 @@
-import type { SiteFarLine } from './site-heights';
+import type { SiteFarLine } from './site-say';
 import type { CalendarDay } from './site-sun';
 import type { SunClock } from './site-sun-bar';
 import type { SunPosition } from './sun';

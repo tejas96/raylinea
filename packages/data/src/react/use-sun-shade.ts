@@ -5,12 +5,10 @@ import {
   type Coordinate,
   type Read,
   type RoofDayShade,
-  type SiteFit,
-  type SiteFitLine,
+  type SiteFitSaid,
   type StudioDocument,
   type SunShadeFar,
   type SunShadeShown,
-  siteFarLineOf,
   sunChartRoofOf,
   sunShadeShownOf,
 } from '@raylinea/domain';
@@ -30,10 +28,7 @@ export function useSunShade(input: {
   readonly site: {
     readonly read: Read<SiteDataWire>;
     readonly sunShadeOf: (roof: number, on: CalendarDay) => RoofDayShade | null;
-    readonly fitOf: (
-      roof: number,
-      metres: number,
-    ) => (SiteFit & { readonly line: SiteFitLine }) | null;
+    readonly fitOf: (roof: number, metres: number) => SiteFitSaid | null;
   };
   /** Each roof's height as it stands. */
   readonly heights: readonly { readonly metres: number }[];
@@ -58,10 +53,9 @@ export function useSunShade(input: {
   const standsM = input.heights[sunChartRoof]?.metres;
   const sunShadeFar = useMemo(() => {
     const fit = standsM === undefined ? null : fitOf(sunChartRoof, standsM);
-    const line = siteFarLineOf(fit);
-    return fit === null || line === null
+    return fit === null || fit.off || fit.line === 'unclear'
       ? null
-      : { roof: sunChartRoof, line, mapM: fit.mapM, byM: fit.byM };
+      : { roof: sunChartRoof, line: fit.line, mapM: fit.mapM, byM: fit.byM };
   }, [fitOf, sunChartRoof, standsM]);
   const heightFar = sunShadeFar?.line ?? null;
   const sunShade = useMemo(() => {
