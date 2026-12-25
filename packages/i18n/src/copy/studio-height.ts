@@ -5,6 +5,7 @@ import {
   type RoofName,
 } from '@raylinea/domain';
 import type { Translator } from '../runtime';
+import { ONLY_NUMBERS } from './only-numbers';
 import { roofNameWord } from './studio-roof-kinds';
 
 type T = Translator['t'];
@@ -27,9 +28,11 @@ export function studioHeightWords(t: T) {
     sheetDone: t(HEIGHT.sheetDone),
     sheetClose: t(HEIGHT.sheetClose),
     /** Why a typed height is not kept: its limit already formatted by `heightOf`. */
-    heightRefusal: (refusal: EditRefusal, heightOf: (metres: number) => string) =>
-      refusal === 'too_long'
+    heightRefusal: (refusal: EditRefusal, heightOf: (metres: number) => string) => {
+      if (refusal === 'not_a_number') return t(ONLY_NUMBERS);
+      return refusal === 'too_long'
         ? t(HEIGHT.heightHigh, { height: heightOf(ROOF_HEIGHT_MAX_M) })
-        : t(HEIGHT.heightLow, { height: heightOf(ROOF_HEIGHT_MIN_M) }),
+        : t(HEIGHT.heightLow, { height: heightOf(ROOF_HEIGHT_MIN_M) });
+    },
   };
 }

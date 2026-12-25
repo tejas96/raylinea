@@ -1,4 +1,3 @@
-import { METRES_PER_FOOT } from '../format/measurement';
 import type { MeasurementSystem } from '../format/pack';
 import { ROOF_HEIGHT_MAX_M } from './roof-height';
 import {
@@ -166,7 +165,10 @@ export const SIDE_FIELD = {
 export const isSideNumber = (key: RoofNumber): key is SideNumber =>
   (SIDE_NUMBERS as readonly RoofNumber[]).includes(key);
 
-/** A value kept to its step's grain between the ends typing allows: nothing is refused. */
+/**
+ * A value kept to its step's grain between the ends typing allows. A slide is held there; a number
+ * typed past them never comes here: its box refuses it, with the ends.
+ */
 export function roofNumberHeld(key: RoofNumber, value: number): number {
   const { typed, slide, unit } = ROOF_NUMBER_SPECS[key];
   const grain = unit === 'metres' ? 0.01 : slide.step;
@@ -174,51 +176,51 @@ export function roofNumberHeld(key: RoofNumber, value: number): number {
   return Math.round(Math.round(clamped / grain) * grain * 100) / 100;
 }
 
-/** A number as its box takes it: in the reader's units, with its ends, and back to what is stored. */
-export interface RoofNumberTyped {
+/** A length as its box takes it: held in metres, written and read in the reader's units. */
+export interface LengthTyped {
+  readonly of: 'length';
+  readonly metres: number;
+  readonly min: number;
+  readonly max: number;
+  readonly units: MeasurementSystem;
+}
+
+/** Any other number as its box takes it: with its ends and its unit, and back to what is stored. */
+export interface FigureTyped {
+  readonly of: 'figure';
   readonly value: number;
   readonly min: number;
   readonly max: number;
   readonly step: number;
   /** The unit beside the box: never a word, so never translated. */
   readonly unit: string;
-  /** A typed number, back in the unit the roof stores. */
+  /** A typed number, back in the unit it is stored in. */
   back(typed: number): number;
 }
+
+/** A number of the studio as its box takes it. */
+export type NumberTyped = LengthTyped | FigureTyped;
 
 const PERCENT = 100;
 const keep = (value: number) => Math.round(value * PERCENT) / PERCENT;
 
-/** A length as its box takes it: in metres, or in feet where feet are used, with its ends. */
-export function lengthTyped(
+/** A length as its box takes it, with its ends in metres. */
+export const lengthTyped = (
   metres: number,
-  ends: { readonly min: number; readonly max: number },
-  system: MeasurementSystem,
-): RoofNumberTyped {
-  const feet = system === 'imperial';
-  const by = feet ? 1 / METRES_PER_FOOT : 1;
-  return {
-    value: keep(metres * by),
-    min: keep(ends.min * by),
-    max: keep(ends.max * by),
-    step: feet ? 0.1 : 0.01,
-    unit: feet ? 'ft' : 'm',
-    back: (value) => value / by,
-  };
-}
+  { min, max }: { readonly min: number; readonly max: number },
+  units: MeasurementSystem,
+): LengthTyped => ({ of: 'length', metres, min, max, units });
 
 /**
- * The box a number is typed in: a length in metres, or in feet where feet are used; a slope in
- * degrees; a valley's place as a share in per cent; a count as it is.
+ * The box a number is typed in: a length in the reader's units; a slope in degrees; a valley's place
+ * as a share in per cent; a count as it is.
  */
-export function roofNumberTyped(
-  shown: RoofNumberShown,
-  system: MeasurementSystem,
-): RoofNumberTyped {
+export function roofNumberTyped(shown: RoofNumberShown, system: MeasurementSystem): NumberTyped {
   const { unit, typed, slide } = shown;
   if (unit === 'metres') return lengthTyped(shown.value, typed, system);
   if (unit === 'share') {
     return {
+      of: 'figure',
       value: keep(shown.value * PERCENT),
       min: typed.min * PERCENT,
       max: typed.max * PERCENT,
@@ -228,6 +230,7 @@ export function roofNumberTyped(
     };
   }
   return {
+    of: 'figure',
     value: shown.value,
     min: typed.min,
     max: typed.max,

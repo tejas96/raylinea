@@ -8,7 +8,6 @@ import {
   type StudioWiring,
   samePart,
   type WiringFoot,
-  wiringChecksOf,
 } from '@raylinea/domain';
 import type { WiringCounted } from '@raylinea/domain/studio-kernel';
 import type { SupplySaving } from './use-supply-save';
@@ -34,13 +33,11 @@ import { batteriesViewOf, batteryCardOf, hybridViewOf } from './wiring-battery-v
 import { boardNear, boardViewOf } from './wiring-boards-view';
 import { boxCardOf, boxesViewOf, placeViewOf } from './wiring-box-view';
 import { cableCardOf } from './wiring-cable-view';
-import { faultsShown } from './wiring-fault-shown';
-import { footOpens } from './wiring-foot-of';
+import { checkRowsOf, faultRowsOf, typedAirOf } from './wiring-list-rows';
 import { moveViewOf } from './wiring-move-view';
 import { numberViewOf } from './wiring-number-view';
 import { type ModelsInUse, modelRowsOf } from './wiring-offer-view';
-import { footOfCheck, footOfFault, footOfOffered } from './wiring-open-acts';
-import type { CheckRow, WiringFootShown } from './wiring-screen-view';
+import type { WiringFootShown } from './wiring-screen-view';
 import { stringCardOf, stringRowsOf } from './wiring-string-view';
 
 /** Where the sliders of the air start when no station says it: a person then moves them. */
@@ -88,16 +85,6 @@ type PartOf = {
 
 const biggest = ({ works, choices, facts }: PartsFrom) =>
   biggerOf(choices, facts.models ?? [], works, facts.supply.phases);
-
-/** Every fault with where a press on it leads, for this person now. */
-function faultRowsOf({ works, stands, editable }: PartsFrom) {
-  const leads = stands ? footOfFault : footOfOffered;
-  const faults = faultsShown(works).map((shown) => ({
-    ...shown,
-    leads: editable && leads(shown, works) !== null,
-  }));
-  return { faults, count: works.wiring.boxes.length };
-}
 
 /** Each part of the step, by its kind: `null` where there is nothing left for it to say. */
 const PARTS: PartOf = {
@@ -157,21 +144,12 @@ const PARTS: PartOf = {
           ),
         },
   faults: (_foot, from) =>
-    from.works.faults.length === 0 ? null : { kind: 'faults', ...faultRowsOf(from) },
-  checks: (_foot, from) => {
-    const { works, facts } = from;
-    const { document, wiring, read, worked, cables } = works;
-    const { saltKm, supply, rules } = facts;
-    const { editable, stands } = from;
-    const checks = wiringChecksOf({
-      ...{ document, wiring, read, saltKm, supply, rules },
-      made: cables === null || worked === null ? null : { cables, worked },
-    }).map((check): CheckRow => {
-      const leads = footOfCheck(check, works);
-      return { check, leads: leads !== null && footOpens(leads, { stands, editable }) };
-    });
-    return { kind: 'checks', checks, ...faultRowsOf(from) };
-  },
+    from.works.faults.length === 0
+      ? null
+      : { kind: 'faults', checks: typedAirOf(from), ...faultRowsOf(from) },
+  checks: (_foot, from) => ({
+    ...{ kind: 'checks', checks: checkRowsOf(from), ...faultRowsOf(from) },
+  }),
   diesel: (_foot, { works }) => ({ kind: 'diesel', has: works.wiring.diesel ?? null }),
   earth: (_foot, { works: { worked } }) => worked && { kind: 'earth', earth: worked.earth },
   meter: (_foot, { facts, supply, stands }) => ({

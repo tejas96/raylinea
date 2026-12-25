@@ -23,7 +23,7 @@ interface Asked {
 }
 
 /**
- * A row's sheet: its legs apart at most, how far its bars pass the last
+ * A row's sheet: its legs apart at most, how far its panels pass the last
  * leg, its purlins, its braces and the wind shield at its top edge (on for Indian subsidy jobs); for
  * this row, all rows, or each row picked in All steel. A row whose legs were placed by hand asks once
  * before a new spacing: *Space them again* or *Keep my legs*.

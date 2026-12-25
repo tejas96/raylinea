@@ -55,14 +55,15 @@ export interface FieldKept<Value> {
 /**
  * A field: on a phone a tap shrinks the sheet to it, with its *Next* or *Done* beside it. Esc in it
  * takes back what was typed there since it was entered, and leaves the form open: a field set as it
- * is typed is put back by `kept`; a draft the field holds itself (a length out of range) is taken back
- * there. In a `kept` field with nothing typed, Esc goes on to the form.
+ * is typed is put back by `kept`; one that `takesBack` its typing itself (a length) has done so when the
+ * Esc comes here. In either, an Esc with nothing typed goes on to the form.
  */
 export function FrameField<Value>({
   field,
   label,
   typing,
   kept,
+  takesBack = false,
   hint = null,
   children,
 }: {
@@ -70,6 +71,8 @@ export function FrameField<Value>({
   label: string;
   typing: Typing;
   kept?: FieldKept<Value>;
+  /** The field takes its own typing back on Esc, and hands on one with nothing typed. */
+  takesBack?: boolean;
   hint?: string | null;
   children: ReactNode;
 }) {
@@ -90,7 +93,7 @@ export function FrameField<Value>({
         if (!typing.holder.current?.contains(event.relatedTarget as Node | null)) typing.set(null);
       }}
       onKeyDown={(event) => {
-        if (event.key !== 'Escape') return;
+        if (event.key !== 'Escape' || takesBack) return;
         const back = was.current;
         // Nothing typed here to take back: the Esc is the form's.
         if (kept !== undefined && (back === null || Object.is(back.value, kept.value))) return;

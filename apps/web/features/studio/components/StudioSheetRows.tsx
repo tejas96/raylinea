@@ -74,6 +74,15 @@ function SlopeRows({ facts, rows }: { facts: SheetFacts; rows: RoofSheetRows }) 
   );
 }
 
+/** Under an edge gap that leaves no ground a panel fits on. */
+export function GapLeavesNone({ words }: Pick<SheetFacts, 'words'>) {
+  return (
+    <p className="hg-sheet-line" data-waits="true" role="status">
+      {words.gapLeavesNone}
+    </p>
+  );
+}
+
 type ParapetRow = NonNullable<RoofSheetRows['parapet']>;
 
 /**
@@ -272,6 +281,7 @@ export function StudioSheetRows({
       {rows.setback === null ? null : (
         <NumberRow facts={facts} shown={rows.setback} label={words.rowNumber('setback')} />
       )}
+      {rows.gapLeavesNone ? <GapLeavesNone words={words} /> : null}
       {parapet === null ? null : <ParapetRows facts={facts} parapet={parapet} />}
       <StudioStairsRow facts={facts} room={rows.roof} row={rows.stairs} />
     </>

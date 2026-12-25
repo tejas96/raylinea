@@ -11,8 +11,9 @@ export type RangeValue = [number, number];
  * `onCommit` once when it ends; the boxes commit on blur or Enter only and restore the last good
  * value when emptied.
  *
- * **The ends cannot cross.** A thumb dragged past its partner pins rather than swapping, because a
- * swap loses which handle the user is holding; a typed value past the other end is clamped to it.
+ * **The thumbs cannot cross.** A thumb dragged past its partner pins rather than swapping, because a
+ * swap loses which handle the user is holding. A typed value past the other end is clamped to it, or
+ * kept as typed where the caller judges the pair (`ends`).
  */
 export interface RangeFieldProps {
   /** `[lo, hi]`, or `null` for the whole span — which is what an untouched filter dimension is. */
@@ -37,6 +38,12 @@ export interface RangeFieldProps {
   format?: (value: number) => string;
   /** The two typed boxes under the track. Keep them: a gloved thumb drags, a keyboard types. */
   boxes?: boolean;
+  /**
+   * What a box does with a number past the other end or past the track: `pinned` (the default, a
+   * filter's) clamps it, to the step; `free` (a form's) keeps every figure as typed, one below the track
+   * or between two steps too, and the caller says in `error` what is wrong.
+   */
+  ends?: 'pinned' | 'free';
   /** The two ends' names — *From*, *To* — on the boxes and in each thumb's accessible name. */
   boxLabels: [TranslatedText, TranslatedText];
   disabled?: boolean;
@@ -49,7 +56,7 @@ export interface RangeFieldProps {
 export interface RangeEndBoxProps {
   label: TranslatedText;
   value: number;
-  /** This end's own window — the other end is the bound it may not cross. */
+  /** This end's own window: the other end is the bound it may not cross, unless the ends are `free`. */
   min: number;
   max: number;
   step: number;

@@ -3,7 +3,7 @@ import {
   OBJECT_KIND_FACTS,
   type ObjectsStepEvent,
   type ObjectsStepState,
-  objectGapSet,
+  objectGapKept,
   objectMoved,
   objectOfKind,
   objectPlanSize,
@@ -21,9 +21,9 @@ import {
 import { useCallback, useRef, useState } from 'react';
 import { aKey } from '../client/creation-key';
 import { hitOf } from './objects-hits';
-import { spotPulled } from './objects-lengths';
+import { boxOf, spotPulled } from './objects-lengths';
 import { type DragSpot, type HoverSpot, objectOfFound } from './objects-screen-of';
-import type { ObjectLengthShown, ObjectShown } from './objects-screen-view';
+import type { GapStop, ObjectLengthShown, ObjectShown } from './objects-screen-view';
 import { type GroundShift, shiftsOf } from './objects-shifts';
 import type { PointerScale } from './roof-step-view';
 import type { BuildingReader } from './use-found-objects';
@@ -177,21 +177,28 @@ export function handMoves(context: HandContext) {
       const length = context.lengths.find((each) => each.side === side);
       if (length !== undefined) dispatch({ type: 'open_length', side, metres: length.metres });
     },
-    /** A gap typed: the copy waiting, or the thing picked, moves until its gap is that length. */
-    setLength: (metres: number) => {
+    /**
+     * A gap typed: the copy waiting, or the thing picked, moves until its gap is that length, and the
+     * box closes. A gap the roof has no room for moves nothing: the box stays open and says the most.
+     */
+    setLength: (metres: number): GapStop | null => {
       const document = present();
       const length = lengthOpen();
       const thing = shown.find((each) => each.id === 'ghost') ?? pickedThing(shown);
-      if (document === null || length === undefined || thing === undefined || thing.locked) return;
-      const spot = objectSpotAt(scene, straightDown(objectGapSet(thing.at, length, metres)));
+      if (document === null || length === undefined || thing === undefined || thing.locked) {
+        return null;
+      }
+      const kept = objectGapKept(scene, { box: boxOf(thing), roof: thing.roof }, length, metres);
+      if (kept.kind === 'past_roof') return { mostM: kept.mostM };
+      const { spot } = kept;
       dispatch({ type: 'close_panel' });
-      if (spot === null) return;
       if (thing.id === 'ghost') {
         context.setHover({ ...spot.at, roof: spot.roof, up: spot.upM, guides: [] });
-        return;
+        return null;
       }
       const where = placeOf(document, spot.at, spot.roof, thing.id);
       commit(keptThere(objectMoved(document, thing.id, where), thing.id, where));
+      return null;
     },
     grab: (sight: SightAt): boolean => {
       const pick = state.picked;

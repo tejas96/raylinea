@@ -74,6 +74,8 @@ export function useRoofSheetRows({
 }): {
   state: RoofSheetRowsState;
   moves: RoofSheetRowMoves;
+  /** The number turned to typing is kept: the digit that opened its box is over. */
+  endStart(): void;
   /** A tap on the model: what shows over `at`, the roof it opened, and the row it scrolls to. */
   showOn(at: number, part: SheetPart, row?: SheetRowKey | null, focus?: boolean): void;
 } {
@@ -139,6 +141,7 @@ export function useRoofSheetRows({
     [startedHere],
   );
   return {
+    endStart: () => setStarted(null),
     showOn: (at, next, row = null, focus = false) => {
       keep();
       setStarted(null);

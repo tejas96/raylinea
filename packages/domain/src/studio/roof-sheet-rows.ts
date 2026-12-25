@@ -120,6 +120,8 @@ export interface RoofSheetRows {
   /** How far a sloped roof runs past its walls. */
   readonly overhang: RoofNumberShown | null;
   readonly setback: RoofNumberShown | null;
+  /** Its edge gaps leave no ground a panel fits on (`gapLeavesNone`): said under the gap, never locked. */
+  readonly gapLeavesNone: boolean;
   /**
    * The roof's one parapet setting and everything about its wall, shown under its switch while a
    * wall stands; `null` for a roof with no walls of its own.
@@ -184,6 +186,8 @@ export interface SideSheetRows {
   /** Its own parapet height, following the roof's until set; `null` where it has no wall. */
   readonly parapetHeight: RoofNumberShown | null;
   readonly setback: RoofNumberShown;
+  /** The roof's gaps, this side's own with them, leave no ground a panel fits on. */
+  readonly gapLeavesNone: boolean;
   /** Its own overhang on a sloped roof, following the roof's until set; `null` where it has none. */
   readonly overhang: RoofNumberShown | null;
   /**

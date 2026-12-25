@@ -142,7 +142,11 @@ export function useStudioScreenMoves(parts: StudioMovesParts): StudioMoves {
       lidar.screen.moves.rows(false);
       sun.moves.openSun();
     },
-    chooseNumberEntry: numbers.chooseNumberEntry,
+    chooseNumberEntry: (entry) => {
+      // Back on the slider no box holds the height typed: it is kept, or a text that is none goes with it.
+      if (entry === 'slider' && !sheet.moves.keep()) sheet.moves.dropHeight();
+      numbers.chooseNumberEntry(entry);
+    },
     pickPicture: pickPictureOf(latest, change),
     ...undoRedo,
     drawFaces: faces.drawFaces,

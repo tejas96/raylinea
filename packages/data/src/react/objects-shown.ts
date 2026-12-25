@@ -6,6 +6,7 @@ import {
   type ObjectDrawn,
   type ObjectNumber,
   type ObjectsStepState,
+  objectDepthShare,
   objectDrawPlanOf,
   objectFactsOf,
   objectFootAt,
@@ -21,7 +22,13 @@ import {
   type SiteObject,
   type StudioDocument,
 } from '@raylinea/domain';
-import { type DragSpot, type HeldNumber, type HoverSpot, heldSize } from './objects-screen-of';
+import {
+  type DragSpot,
+  depthOf,
+  type HeldNumber,
+  type HoverSpot,
+  heldSize,
+} from './objects-screen-of';
 import type { ObjectShown } from './objects-screen-view';
 import { type GroundShift, shiftsOf } from './objects-shifts';
 
@@ -65,7 +72,7 @@ function placedShown(object: SiteObject, context: PlacedContext): ObjectShown {
   const inHand = isPicked ? held : null;
   const size = (number: ObjectNumber, set: number) => heldSize(inHand, number, set);
   const width = size('width', object.width.metres);
-  const depth = size('depth', facts.form === 'round' ? object.width.metres : object.depth.metres);
+  const depth = size('depth', depthOf(object, width));
   // A handle held moves the thing's middle as it resizes it: the corner across holds.
   const shownAt =
     inHand?.number === 'size'
@@ -76,6 +83,7 @@ function placedShown(object: SiteObject, context: PlacedContext): ObjectShown {
     kind: objectKindOf(object.kind),
     form: facts.form,
     roundInPlan: objectShapeOf(object) === 'round',
+    depthShare: objectDepthShare(object),
     turnable: objectTurnable(object),
     locked: object.locked === true,
     model: facts.model,
@@ -136,6 +144,7 @@ function foundShown(
     kind: thing.kind,
     form: facts.form,
     roundInPlan: objectRoundInPlan(thing.kind),
+    depthShare: objectDepthShare(thing),
     turnable: false,
     locked: false,
     model: facts.model,
@@ -168,6 +177,7 @@ function ghostShown(state: ObjectsStepState, hover: HoverSpot | null): ObjectSho
     kind: job.what,
     form: facts.form,
     roundInPlan: objectRoundInPlan(job.what),
+    depthShare: objectDepthShare({ kind: job.what }),
     turnable: false,
     locked: false,
     model: facts.model,

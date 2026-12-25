@@ -9,7 +9,10 @@ import type {
   SteelSize,
   TentSide,
 } from '@raylinea/domain';
+import type { SteelOwnSize } from './steel-own-size';
 import type { SteelLengthView, WorldPoint } from './steel-sizes-view';
+
+export type { SteelOwnSize, WalkOwnTyped, WalkOwnWrong } from './steel-own-size';
 
 /**
  * A picked leg as the Structure step hands it to the page: the acts its pill holds, what a pull of it may do, its two sheets, and the legs a
@@ -148,16 +151,6 @@ export interface SteelHeightSheet {
   readonly scopes: readonly PartScope[];
   /** The rows *All* changes: every one held and standing as this one does. */
   readonly rows: number;
-}
-
-/** A size a person typed (*Your own size*): four numbers in mm and the weight a metre. */
-export interface SteelOwnSize {
-  readonly shape: LegShape;
-  readonly h: number;
-  readonly b: number;
-  readonly t: number;
-  readonly lip: number | null;
-  readonly kgM: number;
 }
 
 /** The acts on a picked leg: each change one Undo step through the step's commit. */

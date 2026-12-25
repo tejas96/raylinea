@@ -1,4 +1,6 @@
 import type { AreaRef, Coordinate } from '../format/areas';
+import { westernDigits } from '../format/digits';
+import { readFigure } from '../format/number';
 import type { SupplyPhase } from '../format/supply-phase';
 import type { UtilityDirectory } from '../format/utility';
 import {
@@ -54,6 +56,11 @@ export interface SiteForm {
   readonly supplyPhase: SupplyPhase | null;
   /** The sanctioned load as typed, in kW. */
   readonly sanctionedLoad: string;
+  /**
+   * How many saves have read it and found no load a site can have: its field says so from the first until
+   * it is typed again, and takes the focus at each. 0 with nothing wrong.
+   */
+  readonly loadFaults: number;
 }
 
 export type SiteFormEvent =
@@ -73,16 +80,16 @@ export type SiteFormEvent =
   | { readonly kind: 'area-picked'; readonly area: string | null }
   | { readonly kind: 'operator-picked'; readonly operator: string | null }
   | { readonly kind: 'phase-picked'; readonly phase: SupplyPhase }
-  | { readonly kind: 'load-typed'; readonly load: string };
+  | { readonly kind: 'load-typed'; readonly load: string }
+  /** The load is read as the site is saved: one that is no load keeps the save back. */
+  | { readonly kind: 'load-read' };
 
-const LOAD_TYPED = /[^0-9.]/g;
-const LOAD_MAX_KW = 100_000;
+const NO_FIGURE = /[^0-9.,\s-]/g;
+/** The most a site's sanctioned load holds, in kW. */
+export const SITE_LOAD_MAX_KW = 100_000;
 
-/** A load as it is typed: digits and the first point. A second point would read as no load at all. */
-function loadTyped(typed: string): string {
-  const [whole = '', ...parts] = typed.replace(LOAD_TYPED, '').split('.');
-  return parts.length === 0 ? whole : `${whole}.${parts.join('')}`;
-}
+/** A load as it is typed: what a figure is written with, and nothing else; it is read at the save. */
+const loadTyped = (typed: string): string => westernDigits(typed).replace(NO_FIGURE, '');
 
 const pinTexts = (pin: Coordinate) => ({
   latitude: pinPartText(pin.latitude),
@@ -111,6 +118,7 @@ export function siteFormOf(
     utilityOperator: site.utilityOperator,
     supplyPhase: site.supplyPhase,
     sanctionedLoad: site.sanctionedLoadKw === null ? '' : String(site.sanctionedLoadKw),
+    loadFaults: 0,
   };
 }
 
@@ -222,7 +230,12 @@ export function siteFormStep(
     case 'phase-picked':
       return { ...form, supplyPhase: event.phase };
     case 'load-typed':
-      return { ...form, sanctionedLoad: loadTyped(event.load) };
+      return { ...form, sanctionedLoad: loadTyped(event.load), loadFaults: 0 };
+    case 'load-read':
+      return {
+        ...form,
+        loadFaults: loadOf(form.sanctionedLoad) === 'fault' ? form.loadFaults + 1 : 0,
+      };
   }
 }
 
@@ -245,6 +258,7 @@ const REBASE_GROUPS = [
 const REBASE_CARRIES: Partial<Record<keyof SiteForm, readonly (keyof SiteForm)[]>> = {
   address: ['placed', 'fault', 'area', 'utilityOperator', 'areaFromPlace'],
   area: ['areaFromPlace'],
+  sanctionedLoad: ['loadFaults'],
 };
 
 const sameValue = (left: unknown, right: unknown): boolean =>
@@ -274,21 +288,24 @@ export function sitePinMoved(form: SiteForm): boolean {
   return pin.latitude !== placed.latitude || pin.longitude !== placed.longitude;
 }
 
-/** The typed load as a figure: a number above zero that a site can hold, else none given. */
-function loadOf(typed: string): number | null {
-  const load = Number(typed);
-  return typed.trim() !== '' && Number.isFinite(load) && load > 0 && load <= LOAD_MAX_KW
-    ? load
-    : null;
+/** The typed load as a figure: none given, one a site can hold, or a text that is no such load. */
+function loadOf(typed: string): number | null | 'fault' {
+  if (typed.trim() === '') return null;
+  const load = readFigure(typed);
+  return load !== null && load > 0 && load <= SITE_LOAD_MAX_KW ? load : 'fault';
 }
 
 const typedOrNone = (text: string): string | null => (text.trim() === '' ? null : text.trim());
 
-/** What the form saves, or `null` while it has no pin — the save a design cannot start without. */
+/**
+ * What the form saves, or `null` while it has no pin — the save a design cannot start without — or
+ * holds a load that is none: the load saved before is never wiped by a slip of a key.
+ */
 export function siteSaveOf(
   form: SiteForm,
 ): (StudioSite & { readonly pin: Coordinate; readonly mount: DesignMount }) | null {
-  if (form.pin === null) return null;
+  const load = loadOf(form.sanctionedLoad);
+  if (form.pin === null || load === 'fault') return null;
   return {
     name: typedOrNone(form.name),
     address: typedOrNone(form.address),
@@ -296,7 +313,7 @@ export function siteSaveOf(
     area: form.area,
     utilityOperator: form.utilityOperator,
     supplyPhase: form.supplyPhase,
-    sanctionedLoadKw: loadOf(form.sanctionedLoad),
+    sanctionedLoadKw: load,
     mount: form.mount,
   };
 }

@@ -11,7 +11,6 @@ import {
   type CountedStep,
   changeStepOf,
   type History,
-  ownLegSizeOf,
   type ShownBom,
   type StudioDocument,
 } from '@raylinea/domain';
@@ -31,6 +30,7 @@ import { aKey } from '../client/creation-key';
 import { changedFrom, lineIn, linesApart, type SectionOffers, sizesOf } from './bom-lines-of';
 import type { BomCard, BomHeld, BomMoves, BomUndone } from './bom-screen-view';
 import type { PanelsCommit } from './panels-commit';
+import { ownSizeOf } from './steel-own-size';
 
 /** What a person does to the BOM while its window stands open, each act one step of Undo. */
 
@@ -232,7 +232,7 @@ export function useBomChanges(input: Input): {
       },
       act,
       ownSection: (typed) => {
-        const size = ownLegSizeOf(typed, sections.like[typed.shape]);
+        const size = ownSizeOf(typed, sections.like[typed.shape]);
         if (size !== null) actHere({ do: 'size', to: { section: size } });
         return size !== null;
       },

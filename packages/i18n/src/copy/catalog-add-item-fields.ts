@@ -10,22 +10,22 @@ const FAILED = {
   tooLong: /*i18n*/ { id: 'Up to 120 characters.' },
   positive: /*i18n*/ { id: 'Must be more than 0.' },
   belowZero: /*i18n*/ { id: 'Must be below 0.' },
-  belowHundred: /*i18n*/ { id: 'Must be below 100.' },
+  belowHundred: /*i18n*/ { id: 'Must be more than 0 and below 100.' },
   upToHundred: /*i18n*/ { id: 'Must be more than 0 and at most 100.' },
   whole: /*i18n*/ { id: 'Must be a whole number above 0.' },
   exceeds: /*i18n*/ { id: '{field} must be more than {other}.' },
   atLeast: /*i18n*/ { id: '{field} must be at least {other}.' },
+  range: /*i18n*/ { id: '{field} must be from {min, number} to {max, number} {unit}.' },
   reference: /*i18n*/ { id: 'Enter the {scheme} list reference, or switch it off.' },
 } as const;
 
 const POSITIVE_ONE_HUNDRED = new Set(['bifacialityPct']);
-const BELOW_ZERO = new Set(['tempCoeffVocPct', 'tempCoeffPmaxPct']);
 const BELOW_ONE_HUNDRED = new Set(['efficiencyPct']);
 
 function invalidWords(t: T, field: string): TranslatedText {
   const spec = specFieldNamed(field);
   if (field === 'brand' || field === 'model' || spec?.text) return t(FAILED.tooLong);
-  if (BELOW_ZERO.has(field)) return t(FAILED.belowZero);
+  if (spec?.belowZero) return t(FAILED.belowZero);
   if (BELOW_ONE_HUNDRED.has(field)) return t(FAILED.belowHundred);
   if (POSITIVE_ONE_HUNDRED.has(field)) return t(FAILED.upToHundred);
   if (spec?.whole) return t(FAILED.whole);
@@ -43,6 +43,12 @@ export function catalogItemFailureWords(t: T, failure: ItemFieldFailure): Transl
       return t(FAILED.needed);
     case 'invalid':
       return invalidWords(t, field);
+    case 'range': {
+      const named = specFieldNamed(field);
+      if (named === null || failure.ends === undefined) return invalidWords(t, field);
+      const { label, unit } = addItemFieldWords(t, named.path);
+      return t(FAILED.range, { field: label, ...failure.ends, unit: unit ?? '' });
+    }
     case 'exceeds':
     case 'atLeast': {
       const larger = specFieldNamed(field);

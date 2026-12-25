@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { commitEnd } from './RangeField.logic';
 import type { RangeEndBoxProps } from './RangeField.types';
 
 /**
- * One end's draft, committed once: while the box is not focused it follows `value`; a commit snaps
- * the draft to the step inside the end's window and reports only a changed value, and an empty or
- * garbage draft restores the last good one.
+ * One end's draft, committed once: while the box is not focused it follows `value`; a commit brings the
+ * draft into the end's window (`commitEnd`) and reports only a changed value, and an empty or garbage
+ * draft restores the last good one. `cancel` takes the typing back: the blur after it commits nothing.
  */
 export function useEndDraft({
   value,
@@ -14,15 +14,23 @@ export function useEndDraft({
   step,
   onCommit,
 }: Pick<RangeEndBoxProps, 'value' | 'min' | 'max' | 'step' | 'onCommit'>) {
-  const [draft, setDraft] = useState(String(value));
+  const [draft, showDraft] = useState(String(value));
+  /* The draft as last set, ahead of the render: Escape puts the old figure back and blurs in one act. */
+  const latest = useRef(draft);
+  const setDraft = (next: string) => {
+    latest.current = next;
+    showDraft(next);
+  };
   const [focus, setFocus] = useState(false);
 
   useEffect(() => {
-    if (!focus) setDraft(String(value));
+    if (focus) return;
+    latest.current = String(value);
+    showDraft(String(value));
   }, [value, focus]);
 
   const commit = () => {
-    const next = commitEnd(draft, min, max, step);
+    const next = commitEnd(latest.current, min, max, step);
     if (next === null) {
       setDraft(String(value));
       return;
@@ -31,5 +39,7 @@ export function useEndDraft({
     if (next !== value) onCommit(next);
   };
 
-  return { draft, setDraft, focus, setFocus, commit };
+  const cancel = () => setDraft(String(value));
+
+  return { draft, setDraft, focus, setFocus, commit, cancel };
 }

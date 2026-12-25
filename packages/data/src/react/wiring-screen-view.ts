@@ -3,6 +3,7 @@ import type {
   CableName,
   CablePoint,
   EarthWork,
+  FaultTone,
   GroundPoint,
   InHand,
   OfferPick,
@@ -75,6 +76,8 @@ export interface WiringBarView {
   readonly red: FaultShown | null;
   /** All that is wrong, red and amber. */
   readonly faults: number;
+  /** The list says more than the worst fault alone: another fault, or the air a person typed. */
+  readonly listed: boolean;
   /** The cables could not be worked out. */
   readonly failed: boolean;
 }
@@ -93,6 +96,8 @@ export type WiringSaid =
 
 /** A check, and whether a press on it leads this person anywhere. */
 export interface CheckRow {
+  /** Amber where the number is one to look at again; `null`: as it should be. */
+  readonly tone: FaultTone | null;
   readonly check: WiringCheck;
   readonly leads: boolean;
 }
@@ -141,9 +146,9 @@ export type WiringFootShown =
   | { readonly kind: 'board'; readonly board: BoardView }
   | { readonly kind: 'shut_off'; readonly shutOff: ShutOffView }
   /** `count`: so many inverters stand, so one alone is not numbered. */
-  | { readonly kind: 'faults'; readonly faults: readonly FaultRow[]; readonly count: number }
   | {
-      readonly kind: 'checks';
+      /** In `faults` the checks are only the air a person typed: it may be what made a string too long. */
+      readonly kind: 'faults' | 'checks';
       readonly checks: readonly CheckRow[];
       readonly faults: readonly FaultRow[];
       readonly count: number;

@@ -1,7 +1,12 @@
 'use client';
 import type { TranslatedText } from '@raylinea/contracts';
-import { type SteelLengthView, steelLengthTypingOf, type WalkOneView } from '@raylinea/data/react';
-import { STEEL_KG_M2, STEEL_WALK_WIDTH_M, type WalkFault } from '@raylinea/domain';
+import {
+  type SteelLengthView,
+  steelLengthTypingOf,
+  type WalkOneView,
+  type WalkOwnWrong,
+} from '@raylinea/data/react';
+import { STEEL_NAME_MAX, type WalkFault } from '@raylinea/domain';
 import { Button, Chip, Input, Pressable, ShellGlyph, useFormat } from '@raylinea/ui';
 import { useState } from 'react';
 import { StudioSteelNumber } from './StudioSteelNumber';
@@ -92,19 +97,19 @@ export function KindChoice({ one, facts }: { one: WalkOneView; facts: WalksFacts
 export function MadeChoice({ one, facts }: { one: WalkOneView; facts: WalksFacts }) {
   const own = facts.words.steel.walks;
   const [form, setForm] = useState(false);
-  const [name, setName] = useState('');
-  const [kg, setKg] = useState('');
-  const [width, setWidth] = useState(String(one.widthM));
+  const [typed, setTyped] = useState({ name: '', kgM2: '', widthM: String(one.widthM) });
+  const [wrong, setWrong] = useState<WalkOwnWrong | null>(null);
   const isOwn = typeof one.made === 'object';
   if (one.kind === 'path') return null;
-  const kgM2 = Number.parseFloat(kg.replace(',', '.'));
-  const widthM = Number.parseFloat(width.replace(',', '.'));
-  const ready =
-    name.trim().length > 0 &&
-    kgM2 > 0 &&
-    kgM2 <= STEEL_KG_M2.max &&
-    widthM >= STEEL_WALK_WIDTH_M.min &&
-    widthM <= STEEL_WALK_WIDTH_M.max;
+  const box = (key: WalkOwnWrong) => ({
+    value: typed[key],
+    ...(wrong === key ? { error: own.one.ownWrong[key] } : {}),
+    density: 'functional' as const,
+    onChange: (text: string) => {
+      setTyped((now) => ({ ...now, [key]: text }));
+      setWrong(null);
+    },
+  });
   return (
     <div className="hg-walks-group">
       <span className="hg-walks-label">{own.one.made}</span>
@@ -120,34 +125,16 @@ export function MadeChoice({ one, facts }: { one: WalkOneView; facts: WalksFacts
       </span>
       {form ? (
         <span className="hg-walks-own">
-          <Input
-            label={own.one.ownName}
-            value={name}
-            onChange={setName}
-            maxLength={60}
-            density="functional"
-          />
-          <Input
-            label={own.one.ownKg}
-            type="decimal"
-            value={kg}
-            onChange={setKg}
-            density="functional"
-          />
-          <Input
-            label={own.one.ownWidth}
-            type="decimal"
-            value={width}
-            onChange={setWidth}
-            density="functional"
-          />
+          <Input label={own.one.ownName} maxLength={STEEL_NAME_MAX} {...box('name')} />
+          <Input label={own.one.ownKg} type="decimal" {...box('kgM2')} />
+          <Input label={own.one.ownWidth} type="decimal" {...box('widthM')} />
           <Button
             variant="secondary"
             size="md"
-            disabled={!ready}
             onClick={() => {
-              facts.walks.moves.own({ name, kgM2, widthM });
-              setForm(false);
+              const box = facts.walks.moves.own(typed);
+              setWrong(box);
+              if (box === null) setForm(false);
             }}
           >
             {own.one.ownUse}

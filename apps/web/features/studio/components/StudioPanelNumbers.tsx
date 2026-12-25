@@ -12,9 +12,10 @@ import { numberFieldWords } from '@raylinea/i18n';
 import { useTranslate } from '@raylinea/i18n/react';
 import { Button, IconButton, NumberField, ShellGlyph, useFormat } from '@raylinea/ui';
 import type { ReactNode } from 'react';
+import { typedRefused, useDoneKeeps } from '../hooks/use-done-keeps';
 import { panelName } from './panel-name';
 import { StudioPanelArt } from './StudioPanelArt';
-import { type PickerFacts, PickerUse } from './StudioPanelUse';
+import { type PickerFacts, PickerUnsized, PickerUse } from './StudioPanelUse';
 
 type PickedFacts = PickerFacts & {
   readonly picked: PanelCard;
@@ -109,6 +110,7 @@ export function StudioPanelNumbers(facts: PickedFacts) {
           )}
         </dl>
       </div>
+      <PickerUnsized {...facts} />
       <div className="hg-panels-foot">
         {picker.missing.length + picker.filled.length === 0 ? null : (
           <Button
@@ -144,11 +146,12 @@ function PanelMeasured({ spec, units }: { spec: PanelCard['spec']; units: Measur
 
 /**
  * The numbers the datasheet lacks, to type from it: each a box with its unit, kept on this design's
- * own copy of the panel and never on the catalog.
+ * own copy of the panel and never on the catalog. One no panel has is refused, and *Done* waits for it.
  */
 export function StudioPanelFill(facts: PickedFacts) {
   const { picked, picker, moves, words } = facts;
   const t = useTranslate();
+  const done = useDoneKeeps(() => moves.pickerPage('numbers'));
   const asked = PANEL_NUMBERS.filter(
     (fact) => picker.missing.includes(fact) || picker.filled.includes(fact),
   );
@@ -159,6 +162,7 @@ export function StudioPanelFill(facts: PickedFacts) {
         {asked.map((fact) => {
           const { min, max, decimals } = PANEL_NUMBER_ENDS[fact];
           const value = picked.spec[fact];
+          const unit = UNIT[fact];
           return (
             <NumberField
               key={fact}
@@ -168,9 +172,12 @@ export function StudioPanelFill(facts: PickedFacts) {
               max={max}
               step={10 ** -decimals}
               precision={decimals}
-              unit={UNIT[fact] ?? ''}
+              {...(unit === undefined ? {} : { unit })}
               density="functional"
               steppers={false}
+              outOfRange="refuse"
+              readAs={(typed) => picker.meant(fact, typed)}
+              onRefused={typedRefused}
               words={numberFieldWords(t)}
               onCommit={(typed) => moves.fillFact(fact, typed)}
               onClear={() => moves.fillFact(fact, null)}
@@ -180,7 +187,7 @@ export function StudioPanelFill(facts: PickedFacts) {
       </div>
       <div className="hg-panels-foot">
         <span className="hg-panels-acts">
-          <Button variant="primary" size="md" onClick={() => moves.pickerPage('numbers')}>
+          <Button variant="primary" size="md" onClick={done}>
             {words.filledDone}
           </Button>
         </span>

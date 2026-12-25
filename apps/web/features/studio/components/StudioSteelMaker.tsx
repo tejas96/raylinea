@@ -4,6 +4,7 @@ import { STEEL_MAKER_FRAMES, STEEL_NAME_MAX, type SteelMakerFrame } from '@rayli
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, IconButton, Input, SegmentedControl, ShellGlyph } from '@raylinea/ui';
 import { type Ref, useState } from 'react';
+import { useDoneKeeps } from '../hooks/use-done-keeps';
 import {
   Field,
   MakerParts,
@@ -88,6 +89,7 @@ export function StudioSteelMaker({
           },
     );
   };
+  const done = useDoneKeeps(keep);
   return (
     <section
       ref={footRef}
@@ -221,7 +223,7 @@ export function StudioSteelMaker({
               variant="primary"
               size="md"
               disabled={!addable || maker === '' || partsOf(rows).length === 0 || adding}
-              onClick={keep}
+              onClick={done}
             >
               {said.keep}
             </Button>

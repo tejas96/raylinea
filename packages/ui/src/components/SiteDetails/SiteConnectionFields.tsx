@@ -1,5 +1,7 @@
+import { SITE_LOAD_MAX_KW } from '@raylinea/domain';
 import { Text } from '../../primitives/Text/Text';
 import { Input } from '../Input/Input';
+import { useFormat } from '../MarketProvider/market-context';
 import { SegmentedControl } from '../SegmentedControl/SegmentedControl';
 import { Select } from '../Select/Select';
 import {
@@ -23,6 +25,7 @@ export function SiteConnectionFields({
   acts,
   words,
 }: SiteConnectionFieldsProps) {
+  const format = useFormat();
   const operator = operatorFieldOf(form, areas, operators, words);
   return (
     <>
@@ -71,6 +74,8 @@ export function SiteConnectionFields({
         }
         disabled={saving}
         helper={form.sanctionedLoad === '' ? words.loadLater : undefined}
+        {...(form.loadFaults > 0 && { error: words.loadWrong(format.number(SITE_LOAD_MAX_KW)) })}
+        focusRequest={form.loadFaults}
         onChange={acts.onLoad}
       />
     </>

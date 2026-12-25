@@ -1,7 +1,9 @@
+import { SITE_LOAD_MAX_KW } from '@raylinea/domain';
 import { theme } from '@raylinea/theme';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '../../primitives/Text/Text.native';
 import { Input } from '../Input/Input.native';
+import { useFormat } from '../MarketProvider/market-context';
 import { SegmentedControl } from '../SegmentedControl/SegmentedControl.native';
 import { Select } from '../Select/Select.native';
 import {
@@ -26,6 +28,7 @@ export function SiteConnectionFields({
   acts,
   words,
 }: SiteConnectionFieldsProps) {
+  const format = useFormat();
   const operator = operatorFieldOf(form, areas, operators, words);
   const wide = room === 'wide';
   const cell = wide ? styles.cell : undefined;
@@ -83,6 +86,8 @@ export function SiteConnectionFields({
           }
           disabled={saving}
           helper={form.sanctionedLoad === '' ? words.loadLater : undefined}
+          {...(form.loadFaults > 0 && { error: words.loadWrong(format.number(SITE_LOAD_MAX_KW)) })}
+          focusRequest={form.loadFaults}
           onChange={acts.onLoad}
           style={cell}
         />

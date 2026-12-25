@@ -12,7 +12,7 @@ import type {
   YesNo,
 } from '../studio/device-sheets';
 import type { CatalogImportAttentionReason } from './import';
-import { brokenOrders } from './spec-orders';
+import { brokenOrders, sidesPastEnds } from './spec-orders';
 import type { CatalogSpec } from './spec-shapes';
 import { parseCatalogSpec, SPEC_FIELDS, type SpecField } from './specs';
 import type { ComponentKind, PanelTechnology } from './vocabulary';
@@ -225,7 +225,7 @@ export type ImportSpec =
       readonly invalid: readonly string[];
     };
 
-/** A kind's whole envelope from a row's cells, held by the same gates as the single form. */
+/** A kind's whole envelope from a row's cells, held by the add form's own gates, a panel's side ends (`sidesPastEnds`) too. */
 export function readImportSpec(
   kind: ComponentKind,
   cells: Readonly<Partial<Record<string, string>>>,
@@ -247,7 +247,8 @@ export function readImportSpec(
     }
   }
   const parsed = parseCatalogSpec(raw);
-  if (parsed.ok) return parsed;
+  const past = sidesPastEnds(raw);
+  if (parsed.ok) return past.length === 0 ? parsed : { ok: false, missing: [], invalid: past };
   const blank = (path: string) =>
     !SPEC_FIELDS[kind].some((field) => isFilledUnder(field.path, path, cells));
   // The envelope stops at a missing field and never reaches its orders, so they are asked here: the
@@ -257,6 +258,6 @@ export function readImportSpec(
   return {
     ok: false,
     missing: parsed.failedFields.filter(blank),
-    invalid: [...new Set([...failed, ...clashing])],
+    invalid: [...new Set([...failed, ...clashing, ...past])],
   };
 }

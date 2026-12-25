@@ -42,6 +42,7 @@ const SHEET = {
   apartMany: /*i18n*/ { id: 'Some sides are set on their own. Tap a side in 3D to change it.' },
   parapetNone: /*i18n*/ { id: 'None' },
   setback: /*i18n*/ { id: 'Edge gap' },
+  gapLeavesNone: /*i18n*/ { id: 'No panel fits inside this gap.' },
   thickness: /*i18n*/ { id: 'Thickness' },
   built: /*i18n*/ { id: 'Built as' },
   measuredTitle: /*i18n*/ { id: 'The lengths are measured' },
@@ -181,6 +182,7 @@ export function studioSheetWords(t: T) {
     /** A number's row name; a mansard's or a gambrel's slope is its lower one. */
     rowNumber: (key: RoofNumber, lower = false) =>
       lower && key === 'slope' ? t(SHEET.lowerSlope) : t(NUMBER[key]),
+    gapLeavesNone: t(SHEET.gapLeavesNone),
     rowParapet: t(SHEET.parapet),
     parapetAllRound: t(SHEET.parapetAllRound),
     /** The parapet row's value: All round, None, or "3 of 4 sides" once a side is set apart. */

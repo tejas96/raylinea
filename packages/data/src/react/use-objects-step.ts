@@ -143,8 +143,8 @@ export function useObjectsStep(input: ObjectsInput): {
   );
   const lengths = useMemo(() => objectLengthsOf(shown, scene), [shown, scene]);
   const picked = useMemo(
-    () => pickedOf(state.picked, objects, offered, held),
-    [state.picked, objects, offered, held],
+    () => pickedOf(state.picked, objects, offered, held, document?.roofs ?? []),
+    [state.picked, objects, offered, held, document?.roofs],
   );
 
   /**

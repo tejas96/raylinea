@@ -5,6 +5,7 @@ import { numberFieldWords, type StudioCanvasWords } from '@raylinea/i18n';
 import { useTranslate } from '@raylinea/i18n/react';
 import { Button, NumberField, SegmentedControl, Select, ShellGlyph } from '@raylinea/ui';
 import { useState } from 'react';
+import { typedRefused } from '../hooks/use-done-keeps';
 import type { FieldFacts } from './StudioBomOrder';
 import { OwnSize } from './StudioSteelOwnSize';
 import { Working } from './StudioSteelTile';
@@ -51,6 +52,7 @@ function CableSizes({ sizes, words, say, act }: FieldFacts & { sizes: Cable }) {
           value={now.mm2}
           min={0.5}
           outOfRange="refuse"
+          onRefused={typedRefused}
           max={WIRING_CABLE_MAX_MM2}
           precision={1}
           steppers={false}

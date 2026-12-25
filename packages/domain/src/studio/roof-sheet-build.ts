@@ -1,5 +1,7 @@
+import { MM_PER_M } from '../format/measurement';
 import { compassOf } from './compass';
 import type { Roof, StudioDocument } from './document';
+import { PANEL_SIDE_MIN_MM } from './panels';
 import { checksOf } from './roof-checks';
 import { roofCrossingsOf } from './roof-crossings';
 import { handFacesDrawn, handFacesKept } from './roof-hand-faces';
@@ -25,6 +27,7 @@ import { STICKS_OUT_MIN_M, sticksOutM } from './roof-sticks-out';
 import { roofNumberOf } from './roof-values';
 import { wallWaitsOn } from './roof-wall-check';
 import type { RoofsWorked } from './roof-worked';
+import { roofSidesOf as groundSidesOf } from './roof-zones';
 
 /**
  * A roof's sheet and a side's sheet from the design and what the kernel worked out of it.
@@ -61,6 +64,16 @@ export interface HeightSlide {
 
 export const nameOf = (document: StudioDocument, index: number) =>
   roofNameOf(document, index) ?? { kind: 'roof' as const, number: index + 1 };
+
+/** The narrowest ground any panel lies on, in metres. */
+const LEAST_GROUND_M = PANEL_SIDE_MIN_MM / MM_PER_M;
+
+/** Inside roof `index`'s edge gaps no ground is left that the smallest panel lies on. */
+export const gapLeavesNone = ({ setbacks }: RoofsWorked, index: number): boolean =>
+  (setbacks[index] ?? []).every(
+    (ring) =>
+      groundSidesOf(ring.map(({ east, north }) => [east, north] as const)).shortM < LEAST_GROUND_M,
+  );
 
 /** The ways a sloped roof's faces look, the biggest face first, each way once. */
 function wayOf(built: NonNullable<RoofsWorked['built'][number]>): SlopeWay {
@@ -244,6 +257,7 @@ export function roofSheetRowsOf(
     extras: extras.filter((each) => each !== null),
     overhang: built === null ? null : numberOf(at, 'overhang'),
     setback: hole ? null : numberOf(at, 'setback'),
+    gapLeavesNone: !hole && gapLeavesNone(worked, index),
     parapet,
     crossings,
     stairs: roofKindOf(roof) === 'stair_room' ? stairsRowOf(document, index, facts, worked) : null,

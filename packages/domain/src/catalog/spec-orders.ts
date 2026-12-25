@@ -1,3 +1,4 @@
+import { PANEL_SIDE_MAX_MM, PANEL_SIDE_MIN_MM } from '../studio/panels';
 import type { SpecPath } from './spec-shapes';
 import type { ComponentKind } from './vocabulary';
 
@@ -56,5 +57,20 @@ export function brokenOrders(spec: { readonly kind: ComponentKind }): readonly F
     const smaller = specValueAt(spec, than);
     if (!isQuantity(larger) || !isQuantity(smaller)) return false;
     return rule === 'exceeds' ? larger <= smaller : larger < smaller;
+  });
+}
+
+/** A panel's side, from the first length a design lays to the last: past them it could never be used. */
+export const PANEL_SIDE_ENDS = { min: PANEL_SIDE_MIN_MM, max: PANEL_SIDE_MAX_MM };
+const PANEL_SIDES = ['lengthMm', 'widthMm'] as const;
+
+/** The sides of a panel no design can lay. One of 0 or less, or not told, fails its own gate. */
+export function sidesPastEnds(spec: {
+  readonly kind: ComponentKind;
+}): readonly (typeof PANEL_SIDES)[number][] {
+  if (spec.kind !== 'panel') return [];
+  return PANEL_SIDES.filter((side) => {
+    const mm = specValueAt(spec, side);
+    return isQuantity(mm) && (mm < PANEL_SIDE_ENDS.min || mm > PANEL_SIDE_ENDS.max);
   });
 }

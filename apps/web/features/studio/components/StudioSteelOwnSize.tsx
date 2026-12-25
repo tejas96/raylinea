@@ -23,7 +23,6 @@ export function OwnSize({
   const [wrong, setWrong] = useState(false);
   const pipe = shape === 'pipe';
   const lipped = LIPPED.includes(shape);
-  const read = (text: string) => Number(text.replace(',', '.'));
   const field = (key: keyof typeof typed, label: TranslatedText) => (
     <Input
       key={key}
@@ -31,7 +30,10 @@ export function OwnSize({
       type="decimal"
       density="functional"
       value={typed[key]}
-      onChange={(value) => setTyped((now) => ({ ...now, [key]: value }))}
+      onChange={(value) => {
+        setTyped((now) => ({ ...now, [key]: value }));
+        setWrong(false);
+      }}
     />
   );
   return (
@@ -47,14 +49,11 @@ export function OwnSize({
           variant="secondary"
           size="md"
           onClick={() => {
-            const h = read(typed.h);
             const used = onUse({
+              ...typed,
               shape,
-              h,
-              b: pipe ? h : read(typed.b),
-              t: read(typed.t),
-              lip: lipped ? read(typed.lip) : null,
-              kgM: read(typed.kgM),
+              b: pipe ? null : typed.b,
+              lip: lipped ? typed.lip : null,
             });
             setWrong(!used);
           }}

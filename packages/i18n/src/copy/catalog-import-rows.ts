@@ -66,7 +66,7 @@ const ASK: Record<CatalogImportAttentionReason, { id: string }> = {
     id: 'Some specs this new product needs are missing — fix them in your file, or leave it out.',
   },
   spec_invalid: /*i18n*/ {
-    id: 'Some specs of this new product do not read — fix them in your file, or leave it out.',
+    id: 'Some specs of this new product do not read or cannot be right — fix them in your file, or leave it out.',
   },
   spec_conflict: /*i18n*/ {
     id: '{field}: your file says {file}; the product we carry is {catalog} — which is right?',
@@ -132,7 +132,7 @@ const REASON: Record<CatalogImportAttentionReason, { id: string }> = {
     id: 'Some specs of this new product were missing. Nothing was created.',
   },
   spec_invalid: /*i18n*/ {
-    id: 'Some specs of this new product did not read. Nothing was created.',
+    id: 'Some specs of this new product did not read or cannot be right. Nothing was created.',
   },
   spec_conflict: /*i18n*/ {
     id: '{field}: your file said {file}; the product we carry is {catalog}. Nothing was changed for this item.',

@@ -1,7 +1,7 @@
 import {
   lengthTyped,
   type MeasurementSystem,
-  type RoofNumberTyped,
+  type NumberTyped,
   type RowNumber,
   type RowNumberShown,
   type RowShade,
@@ -38,16 +38,19 @@ export interface RowNumberMoves {
 const MM_PER_M = 1_000;
 const INCHES_PER_M = 1 / 0.0254;
 
-/** A number as its box takes it: degrees, metres or feet, and the small gap in millimetres or inches. */
+/** A number as its box takes it: degrees, a length, and the small gap in millimetres or inches. */
 export function rowNumberTyped(
   { key, value, min, max, step }: RowNumberShown,
   units: MeasurementSystem,
-): RoofNumberTyped {
-  if (key === 'tilt') return { ...{ value, min, max, step }, unit: '°', back: (typed) => typed };
+): NumberTyped {
+  if (key === 'tilt') {
+    return { of: 'figure', ...{ value, min, max, step }, unit: '°', back: (typed) => typed };
+  }
   if (key !== 'gap') return lengthTyped(value, { min, max }, units);
   const per = units === 'imperial' ? INCHES_PER_M : MM_PER_M;
   const shown = (metres: number) => Math.round(metres * per * 10) / 10;
   return {
+    of: 'figure',
     ...{ value: shown(value), min: shown(min), max: shown(max) },
     step: units === 'imperial' ? 0.1 : step * per,
     unit: units === 'imperial' ? 'in' : 'mm',

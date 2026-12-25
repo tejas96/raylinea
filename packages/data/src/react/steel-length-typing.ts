@@ -10,7 +10,7 @@ import {
 import type { SteelLengthView } from './steel-sizes-view';
 
 /**
- * How a person types a length of the steel: the box's words for a length,
+ * How a person types a length of the studio: the box's words for a length,
  * what the box reads — metres, or in feet `6 9`, `6'9` and `6.75` alike, a comma a point — and the
  * step of − and +: 5 cm, or an inch.
  */

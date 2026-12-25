@@ -13,6 +13,7 @@ const FROM = {
   far: /*i18n*/ { id: 'Our guess. The nearest weather station is {km} away' },
   guess: /*i18n*/ { id: 'Our guess. No weather station is near' },
   typed: /*i18n*/ { id: 'You typed it' },
+  typedWarm: /*i18n*/ { id: 'You typed it. The weather station says {temperature}' },
   measured: /*i18n*/ { id: 'It measured {temperature}' },
   height: /*i18n*/ { id: 'How high it stands is not known' },
 } as const;
@@ -21,8 +22,11 @@ const FROM = {
 export function airFrom(
   t: T,
   { coldC, from, station }: WiringAir,
+  /** Our own dawn, where the one typed is much warmer; else `null`. */
+  ours: number | null,
   say: WiringFigures,
 ): TranslatedText {
+  if (ours !== null) return t(FROM.typedWarm, { temperature: say.celsius(ours) });
   if (from === 'typed') return t(FROM.typed);
   if (station === null) return t(FROM.guess);
   const place = t(from === 'station' ? FROM.station : FROM.far, { km: say.km(station.km) });

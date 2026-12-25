@@ -1,18 +1,12 @@
 import { theme } from '@raylinea/theme';
-import { useCallback } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '../../primitives/Text/Text.native';
 import { RangeEndBox } from './RangeEndBox.native';
-import {
-  pinnedPair,
-  rangeIsAny,
-  rangeReadout,
-  reportRange,
-  resolveRange,
-} from './RangeField.logic';
-import type { RangeFieldProps, RangeValue } from './RangeField.types';
+import { boxWindows, rangeIsAny, rangeReadout } from './RangeField.logic';
+import type { RangeFieldProps } from './RangeField.types';
 import { RangeTrack } from './RangeTrack.native';
+import { useRangePair } from './use-range-pair';
 
 interface NativeRangeFieldProps extends RangeFieldProps {
   style?: StyleProp<ViewStyle>;
@@ -62,22 +56,17 @@ export function RangeField({
   error,
   format,
   boxes = true,
+  ends = 'pinned',
   boxLabels,
   disabled = false,
   anyLabel,
   style,
 }: NativeRangeFieldProps) {
-  const [lo, hi] = resolveRange(value, min, max);
-  const isAny = rangeIsAny([lo, hi], min, max);
+  const { pair, set, drag } = useRangePair({ value, min, max, step, ends, onInput, onCommit });
+  const [lo, hi] = pair;
+  const isAny = rangeIsAny(pair, min, max);
   const shown = rangeReadout({ lo, hi, min, max, anyLabel, unit, format });
-
-  const set = (next: RangeValue, live: boolean) => reportRange(next, live, { onInput, onCommit });
-
-  const onDrag = useCallback(
-    (end: 'lo' | 'hi', next: number, live: boolean) =>
-      reportRange(pinnedPair(end, next, [lo, hi]), live, { onInput, onCommit }),
-    [lo, hi, onInput, onCommit],
-  );
+  const windows = boxWindows(pair, { min, max }, ends);
 
   return (
     <View style={style}>
@@ -104,15 +93,14 @@ export function RangeField({
         endLabels={boxLabels}
         unit={unit}
         format={format}
-        onDrag={onDrag}
+        onDrag={drag}
       />
       {boxes ? (
         <View style={styles.boxes}>
           <RangeEndBox
             label={boxLabels[0]}
             value={lo}
-            min={min}
-            max={hi}
+            {...windows.lo}
             step={step}
             unit={unit}
             disabled={disabled}
@@ -126,8 +114,7 @@ export function RangeField({
           <RangeEndBox
             label={boxLabels[1]}
             value={hi}
-            min={lo}
-            max={max}
+            {...windows.hi}
             step={step}
             unit={unit}
             disabled={disabled}

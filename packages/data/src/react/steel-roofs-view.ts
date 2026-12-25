@@ -55,8 +55,15 @@ export interface SteelAskView {
   /** What was said of the roof's floor so far. */
   readonly floor: SteelFloor | null;
   readonly starts: SteelAskStarts;
-  /** The panel's clamp range from its manual, where its facts carry it. */
-  readonly clamp: { readonly fromMm: number | null; readonly toMm: number | null };
+  /**
+   * The panel's clamp range from its manual, where its facts carry it, and how far the middle of its
+   * long side is from its corner: a range past it is said.
+   */
+  readonly clamp: {
+    readonly fromMm: number | null;
+    readonly toMm: number | null;
+    readonly middleMm: number | null;
+  };
   /** The panel's frame height from its datasheet, mm; `null`: not said. */
   readonly frameMm: number | null;
   /**

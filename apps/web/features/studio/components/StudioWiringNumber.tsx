@@ -5,7 +5,8 @@ import { sliderWords } from '@raylinea/i18n';
 import { useTranslate } from '@raylinea/i18n/react';
 import { Button, Slider } from '@raylinea/ui';
 import { useState } from 'react';
-import { DoneButton, WiringCard, type WiringFacts } from './StudioWiringCard';
+import { StudioDone } from './StudioDone';
+import { WiringCard, type WiringFacts } from './StudioWiringCard';
 import { WiringNote } from './StudioWiringParts';
 import { WiringTyped } from './StudioWiringTyped';
 import { inverterName } from './wiring-name';
@@ -40,6 +41,7 @@ function NumberActs({ facts, view }: { facts: WiringFacts; view: NumberView }) {
   const { moves } = studio.wiring;
   const { number, value, ours, open } = view;
   const { place } = words.wiring;
+  const guess = open && number.of === 'fact';
   const takes = () => {
     moves.setNumber(value);
     moves.close();
@@ -51,14 +53,30 @@ function NumberActs({ facts, view }: { facts: WiringFacts; view: NumberView }) {
           {place.back}
         </Button>
       ) : null}
-      {open ? (
-        <Button variant="primary" size="md" onClick={number.of === 'fact' ? moves.close : takes}>
-          {number.of === 'fact' ? place.number.useGuess : words.steel.done}
-        </Button>
-      ) : (
-        <DoneButton facts={facts} />
-      )}
+      {/* One button before and after a number is typed: its press keeps the number, and then says it no more. */}
+      <StudioDone
+        label={guess ? place.number.useGuess : words.steel.done}
+        onDone={open ? (guess ? moves.close : takes) : moves.rest}
+      />
     </>
+  );
+}
+
+/** The number typed is far from ours, and what that does: said, never put back by itself. */
+function FarNote({
+  facts: { words, say },
+  number,
+  far,
+}: {
+  facts: WiringFacts;
+  number: NumberView['number'];
+  far: number;
+}) {
+  const said = words.wiring.place.number;
+  return number.of === 'cold' ? (
+    <WiringNote tone="amber" title={said.dawnWarm(say.celsius(far))} line={said.dawnWarmWhy} />
+  ) : (
+    <WiringNote tone="amber" title={said.farGuess(say.amps(far))} line={said.farGuessWhy} />
   );
 }
 
@@ -72,7 +90,7 @@ export function StudioWiringNumber({ facts, view }: { facts: WiringFacts; view: 
   const { studio, words, say } = facts;
   const { moves } = studio.wiring;
   const said = words.wiring.place.number;
-  const { number, value, from, to, step, ours, typed, name, air, open } = view;
+  const { number, value, from, to, step, ours, typed, name, air, open, far, under } = view;
   const [held, setHeld] = useState<number | null>(null);
   const text = textOf(view, facts);
   const title = said[number.of];
@@ -96,6 +114,7 @@ export function StudioWiringNumber({ facts, view }: { facts: WiringFacts; view: 
         name={title}
         shown={text(held ?? value)}
         typed={typed}
+        why={under === null ? null : said.dawnUnder(say.celsius(under))}
         onSet={moves.setNumber}
       >
         <Slider
@@ -117,6 +136,7 @@ export function StudioWiringNumber({ facts, view }: { facts: WiringFacts; view: 
         />
       </WiringTyped>
       {does === null ? null : <span className="hg-panels-line">{does}</span>}
+      {far === null ? null : <FarNote {...{ facts, number, far }} />}
       {km === null ? null : <WiringNote tone="info" title={said.station(say.km(km))} line={null} />}
       {guess && ours !== null ? (
         <WiringNote tone="info" title={said.guess(say.amps(ours))} line={null} />

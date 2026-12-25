@@ -1,4 +1,4 @@
-import { LINK_TEXT_LIMIT } from '@raylinea/domain';
+import { LINK_TEXT_LIMIT, SITE_LOAD_MAX_KW } from '@raylinea/domain';
 import { z } from 'zod';
 import { extensibleEnum, uuidSchema } from '../common';
 import { capturedAtSchema, memberRefSchema, monthlyBillWriteSchema } from '../crm/schemas';
@@ -78,7 +78,7 @@ export const proposalDealEditSchema = z
     monthlyBill: monthlyBillWriteSchema.nullable(),
     area: areaRefSchema.nullable(),
     siteAddress: z.string().trim().min(1).max(500).nullable(),
-    sanctionedLoadKw: z.number().positive().max(100000).nullable(),
+    sanctionedLoadKw: z.number().positive().max(SITE_LOAD_MAX_KW).nullable(),
     supplyPhase: supplyPhaseSchema.nullable(),
   })
   .partial()

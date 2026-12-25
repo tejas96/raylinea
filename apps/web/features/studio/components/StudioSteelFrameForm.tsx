@@ -4,31 +4,39 @@ import { type MeasurementSystem, STEEL_NAME_MAX, type SteelLimits } from '@rayli
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, IconButton, Input, ShellGlyph } from '@raylinea/ui';
 import { type Ref, useRef, useState } from 'react';
-import { FrameField, NUMBER_LIMITS, type Typing } from './StudioSteelFrameField';
+import { useDoneKeeps } from '../hooks/use-done-keeps';
+import { FrameField, NUMBER_LIMITS, type NumberLimit, type Typing } from './StudioSteelFrameField';
 import { LimitFields, SignerFields } from './StudioSteelFrameFields';
 
 /** A field a phone types in alone. */
 type Typed = NonNullable<Typing['on']>;
 
-/**
- * A company frame's name, who signed it and up to what: typed from the engineer's
- * paper, every limit a field of its own, never a chip. Who may not approve designs keeps the frame with
- * no signer, and the sheet says an approver adds who signed. On a phone a tap on a field shrinks the
- * sheet to that one field over the keyboard, with *Next*, then *Done* after the last (`E37`).
- */
+/** What a frame may wait for before it can be kept, as the words name it. */
+type FrameWaits = Parameters<StudioCanvasWords['steel']['follow']['frames']['keep']['waits']>[0];
 
 /**
- * Who signed, as typed: the three together, `null` with none typed, or `half` while some wait for the
- * rest. Only an approver says who signed.
+ * Who signed, as typed: the three together, `signed: null` with none typed, or what the rest still
+ * waits for. Only an approver says who signed.
  */
-function signerOf(approver: boolean, by: string, number: string, on: string | null) {
-  const typed = [by.trim(), number.trim(), on ?? ''];
-  if (!approver || typed.every((one) => one === '')) return null;
-  if (on === null || typed.some((one) => one === '')) return 'half';
-  return { by: by.trim(), number: number.trim(), on };
+function signerOf(approver: boolean, typedBy: string, typedNumber: string, on: string | null) {
+  const by = typedBy.trim();
+  const number = typedNumber.trim();
+  if (!approver || (by === '' && number === '' && on === null)) return { signed: null };
+  if (by === '') return { waits: 'by' } as const;
+  if (number === '') return { waits: 'number' } as const;
+  return on === null ? ({ waits: 'on' } as const) : { signed: { by, number, on } };
 }
 
-/** Why the last send did not save, in words; `null` with nothing to say. */
+/** The first thing the frame waits for before it can be kept; `null` once it can. */
+function waitsFor(
+  name: string,
+  signer: ReturnType<typeof signerOf>,
+  wrong: readonly NumberLimit[],
+): FrameWaits | null {
+  if (name.trim() === '') return 'name';
+  return signer.waits ?? (wrong.length === 0 ? null : 'wrong');
+}
+
 /** What the last send met, in words; `null` with nothing to say. Every sheet of the frames says it. */
 export function framesSaidOf(
   said: FramesScreen['said'],
@@ -52,6 +60,12 @@ export function framesSaidOf(
   }
 }
 
+/**
+ * A company frame's name, who signed it and up to what: typed from the engineer's
+ * paper, every limit a field of its own, never a chip. Who may not approve designs keeps the frame with
+ * no signer, and the sheet says an approver adds who signed. On a phone a tap on a field shrinks the
+ * sheet to that one field over the keyboard, with *Next*, then *Done* after the last (`E37`).
+ */
 export function StudioSteelFrameForm({
   frames,
   words,
@@ -83,11 +97,15 @@ export function StudioSteelFrameForm({
   const [number, setNumber] = useState(start.signed?.number ?? '');
   const [on, setOn] = useState<string | null>(start.signed?.on ?? null);
   const [limits, setLimits] = useState<SteelLimits>(start.limits);
+  // The limits whose field holds a text that is no length: the frame waits for them.
+  const [wrong, setWrong] = useState<readonly NumberLimit[]>([]);
+  const onWrong = (key: NumberLimit, is: boolean) =>
+    setWrong((now) => [...now.filter((each) => each !== key), ...(is ? [key] : [])]);
   const [typed, setTyped] = useState<Typed | null>(null);
   const holder = useRef<HTMLDivElement>(null);
   const signer = signerOf(approver, by, number, on);
-  const signed = signer === 'half' ? null : signer;
-  const ready = name.trim() !== '' && signer !== 'half' && !frames.sending;
+  const signed = signer.signed ?? null;
+  const waits = waitsFor(name, signer, wrong);
   const order: readonly Typed[] = [
     ...(named ? (['name'] as const) : []),
     ...(approver ? (['by', 'number'] as const) : []),
@@ -108,6 +126,7 @@ export function StudioSteelFrameForm({
       signed,
       limits: signed === null ? limits : { ...limits, source: 'engineer' },
     });
+  const done = useDoneKeeps(send);
   const refused = framesSaidOf(frames.said, said);
   return (
     <section
@@ -143,7 +162,7 @@ export function StudioSteelFrameForm({
             <p className="hg-steel-frame-said">{said.approverAdds}</p>
           )}
           <h3 className="hg-steel-more-head">{keep.limits}</h3>
-          <LimitFields {...{ limits, setLimits, typing, words, units }} />
+          <LimitFields {...{ limits, setLimits, onWrong, typing, words, units }} />
           {refused === null ? null : (
             <p className="hg-steel-frame-said" data-warn="true" role="alert">
               {refused}
@@ -151,11 +170,18 @@ export function StudioSteelFrameForm({
           )}
         </div>
         <div className="hg-panels-foot">
+          {/* Why the frame cannot be kept yet: the first thing it waits for. */}
+          {waits === null ? null : <p className="hg-steel-frame-said">{keep.waits(waits)}</p>}
           <span className="hg-panels-acts">
             <Button variant="ghost" size="md" onClick={frames.moves.back}>
               {keep.notNow}
             </Button>
-            <Button variant="primary" size="md" disabled={!ready} onClick={send}>
+            <Button
+              variant="primary"
+              size="md"
+              disabled={waits !== null || frames.sending}
+              onClick={done}
+            >
               {named ? keep.keep : keep.save}
             </Button>
           </span>

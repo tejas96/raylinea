@@ -10,6 +10,7 @@ import {
 } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import { shownAsSent } from './assembled';
+import { ONLY_NUMBERS } from './only-numbers';
 import { studioFacesWords } from './studio-faces';
 import { historyLine, historyWaitsLine } from './studio-history';
 import { drawRefusalOf, studioRoofDrawWords } from './studio-roof-draw';
@@ -98,6 +99,8 @@ function editRefusalLine(
   held: number | null = null,
 ): TranslatedText {
   switch (refusal) {
+    case 'not_a_number':
+      return t(ONLY_NUMBERS);
     case 'would_cross':
       return t(ROOF.editCross);
     case 'too_far':

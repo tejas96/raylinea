@@ -3,15 +3,9 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { SheetRowKey, SteadyStudio, StudioScreen } from '@raylinea/data/react';
 import type { RoofSheetRows, RoofSheetView } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
-import {
-  Button,
-  type FocusAfter,
-  IconButton,
-  landFocusOn,
-  ShellGlyph,
-  useFormat,
-} from '@raylinea/ui';
+import { type FocusAfter, IconButton, landFocusOn, ShellGlyph, useFormat } from '@raylinea/ui';
 import { type KeyboardEvent, type Ref, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { StudioDone } from './StudioDone';
 import { StudioFaceRows } from './StudioFaceRows';
 import { SheetMapFar, StudioSheetFit } from './StudioSheetFit';
 import type { SheetFacts } from './StudioSheetRow';
@@ -75,7 +69,8 @@ export function StudioRoofSheet({
     landFocusOn(map);
   };
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== 'Escape') return;
+    // A box had the Esc: it took its typing back, or went back to its slider.
+    if (event.key !== 'Escape' || event.defaultPrevented) return;
     event.stopPropagation();
     // Esc goes back one sheet, as the phone's back does; on the roof's own sheet it closes.
     if (part.kind !== 'roof') moves.backToRoof();
@@ -257,18 +252,16 @@ function SheetFoot({
         </IconButton>
       ) : null}
       {studio.panels.leadsBack ? (
-        <Button variant="primary" size="md" onClick={() => onDone(studio.panels.moves.comeBack)}>
-          {words.panel.backToPanels}
-        </Button>
+        <StudioDone
+          label={words.panel.backToPanels}
+          onDone={() => onDone(studio.panels.moves.comeBack)}
+        />
       ) : (
-        <Button
-          variant="primary"
-          size="md"
-          onClick={() => onDone()}
+        <StudioDone
+          label={words.sheetDone}
           icon={<ShellGlyph name="check" size="sm" />}
-        >
-          {words.sheetDone}
-        </Button>
+          onDone={() => onDone()}
+        />
       )}
     </div>
   );

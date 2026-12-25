@@ -12,6 +12,8 @@ import type { Guide, RoofSnap } from './roof-snap';
 
 /** Why a change is not made. */
 export type EditRefusal =
+  /** What was typed is no number: letters, a minus, a second point. */
+  | 'not_a_number'
   | 'too_short'
   | 'too_long'
   | 'would_cross'

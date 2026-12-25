@@ -82,6 +82,7 @@ export function NumberField(props: WebNumberFieldProps) {
         hero={hero}
         plain={plain}
         disabled={disabled}
+        signed={props.min !== undefined && props.min < 0}
         danger={danger}
         label={label}
         ariaLabel={label === undefined ? ariaLabel : undefined}

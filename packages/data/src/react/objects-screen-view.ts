@@ -36,6 +36,8 @@ export interface ObjectShown {
   readonly form: ObjectForm;
   /** It lies as a circle in the flat top view (`objectRoundInPlan`): a crown, a round tank. */
   readonly roundInPlan: boolean;
+  /** A round thing's depth for each metre of its width (`objectDepthShare`); `null` with two sides. */
+  readonly depthShare: number | null;
   /** A person may turn it (`objectTurnable`); a find and the copy waiting for a tap may not. */
   readonly turnable: boolean;
   /** A person locked it: no drag, no handle and no knob on the map. */
@@ -68,6 +70,11 @@ export interface ObjectShown {
   readonly casts: boolean;
 }
 
+/** Why a typed gap moved nothing: the roof ends before it. `mostM`: the most there is room for, `null` with none to name. */
+export interface GapStop {
+  readonly mostM: number | null;
+}
+
 /** A length to a side as the scene draws it: on the plan, at the thing's foot (`objects-lengths.ts`). */
 export interface ObjectLengthShown extends ObjectSideLength {
   readonly upM: number;
@@ -85,8 +92,10 @@ export interface ObjectPicked {
   readonly locked: boolean;
   /** Its shape in plan (the POC's Shape): a person's, else its kind's; `null` where the scan sets it. */
   readonly shape: ObjectShape | null;
-  /** A round thing has one width. */
+  /** A round thing has one width (`objectDepthShare`). */
   readonly round: boolean;
+  /** It is bigger than the roof it stands on (`objectOverRoof`): said, never locked. */
+  readonly overRoof: boolean;
   readonly width: SetMetres;
   readonly depth: SetMetres;
   readonly height: SetMetres;
@@ -149,8 +158,11 @@ export interface ObjectsMoves {
   readonly placeHere: () => void;
   /** A tap on a length: its box opens, to type the gap to that side. */
   readonly openLength: (side: number) => void;
-  /** The gap typed: the thing moves until its gap to that side is this length, one Undo step. */
-  readonly setLength: (metres: number) => void;
+  /**
+   * The gap typed: the thing moves until its gap to that side is this length, one Undo step, and `null`
+   * comes back. One its roof has no room for moves nothing, and what stopped it comes back.
+   */
+  readonly setLength: (metres: number) => GapStop | null;
   readonly pick: (id: string | null) => void;
   /**
    * A press on the picked thing takes hold of it, to drag (frame 10): `true` when it did, and the

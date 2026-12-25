@@ -56,7 +56,7 @@ const OTHER = {
 /** A row's two numbers by one name each, on its mark and on its row's sheet alike. */
 export const STEEL_ROW_NUMBER: Readonly<Record<SteelRowNumber, { id: string }>> = {
   span: /*i18n*/ { id: 'Legs apart, at most' },
-  end: /*i18n*/ { id: 'Bar past the last leg' },
+  end: /*i18n*/ { id: 'Panels past the last leg' },
 };
 const TYPED = {
   panels: /*i18n*/ {

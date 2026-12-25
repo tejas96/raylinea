@@ -8,6 +8,7 @@ import {
 } from '@raylinea/domain';
 import { Button, IconButton, Input, ShellGlyph, useFormat } from '@raylinea/ui';
 import { type ReactNode, type Ref, useState } from 'react';
+import { StudioDone } from './StudioDone';
 import {
   type AskFacts,
   Beams,
@@ -139,20 +140,14 @@ export function StudioSteelAsk({
     if (ask.ask === 'frame_mm' && ask.frameMm === null) moves.frameMm(STEEL_PANEL_FRAME_START_MM);
     onClose();
   };
-  let act: ReactNode = (
-    <Button variant="primary" size="md" onClick={done}>
-      {words.steel.done}
-    </Button>
-  );
+  let act: ReactNode = <StudioDone label={words.steel.done} onDone={done} />;
   if (ask.ask === 'beams') {
     act = (
       <>
         <Button variant="ghost" size="md" onClick={onClose}>
           {said.beamsUnknown}
         </Button>
-        <Button variant="primary" size="md" onClick={() => moves.openTap('beams')}>
-          {words.steel.taps.start('beams')}
-        </Button>
+        <StudioDone label={words.steel.taps.start('beams')} onDone={() => moves.openTap('beams')} />
       </>
     );
   }

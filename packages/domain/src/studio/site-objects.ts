@@ -155,6 +155,22 @@ export function objectFactsOf(object: Pick<SiteObject, 'kind' | 'shape'>): Objec
 export const objectKindShape = (kind: ObjectKind): ObjectShape =>
   objectRoundInPlan(kind) ? 'round' : 'box';
 
+/** How much longer a round kind's own one side may be than the other and still be one width: ours. */
+const ONE_WIDTH_SHARE = 1.2;
+
+/**
+ * A round thing's depth for each metre of its width: one number is its width across, and its depth
+ * follows in its model's own proportion. `null` where its two sides are its own: a box, or a kind
+ * round in plan whose own size is long one way (a pond, a street light, a pole with its wire).
+ */
+export function objectDepthShare(object: Pick<SiteObject, 'kind' | 'shape'>): number | null {
+  const { form, size } = objectFactsOf(object);
+  if (form === 'round') return 1;
+  if (objectShapeOf(object) !== 'round') return null;
+  const [short, long] = [Math.min(size.width, size.depth), Math.max(size.width, size.depth)];
+  return long <= short * ONE_WIDTH_SHARE ? size.depth / size.width : null;
+}
+
 /** A thing's shape in plan: a person's, else its kind's. */
 export const objectShapeOf = (object: Pick<SiteObject, 'kind' | 'shape'>): ObjectShape =>
   object.shape ?? objectKindShape(objectKindOf(object.kind));

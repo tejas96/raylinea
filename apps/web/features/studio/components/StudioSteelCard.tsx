@@ -10,6 +10,7 @@ import type { MeasurementSystem } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, IconButton, Pressable, ShellGlyph, useFormat } from '@raylinea/ui';
 import { type ReactNode, type Ref, useEffect, useState } from 'react';
+import { useDoneKeeps } from '../hooks/use-done-keeps';
 import { type FootUndo, StudioFootUndo } from './StudioFootUndo';
 import { AskRow } from './StudioSteelAskRow';
 import {
@@ -180,6 +181,7 @@ export function CardFoot({
 }) {
   const turn = card.yes?.kind === 'turn';
   const change = useChangeYes(card.change, words.steel);
+  const yes = useDoneKeeps(turn ? moves.turnRows : moves.use);
   const lead =
     hand === null ? (
       <SourceLine card={card} words={words} phone={phone} />
@@ -194,12 +196,7 @@ export function CardFoot({
         {hand?.drop}
         {/* While the steel it saves is worked out, the yes holds a quiet ring in place of its words: it
             never says legs of a steel not made yet, and a press sends nothing. */}
-        <Button
-          variant="primary"
-          size="md"
-          {...yesButtonOf(card.yesState)}
-          onClick={turn ? moves.turnRows : moves.use}
-        >
+        <Button variant="primary" size="md" {...yesButtonOf(card.yesState)} onClick={yes}>
           {turn ? yesWord(card.yes, words) : (change ?? yesWord(card.yes, words))}
         </Button>
       </span>
