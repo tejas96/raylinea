@@ -1,5 +1,8 @@
 {
   "$schema": "https://turborepo.com/schema.json",
   "extends": ["//"],
-  "tags": ["app-site"]
+  "tags": ["app-site"],
+  "tasks": {
+    "build": { "outputs": ["out/**", ".next/**", "!.next/cache/**"] }
+  }
 }

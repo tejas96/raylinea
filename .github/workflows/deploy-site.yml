@@ -1,0 +1,66 @@
+name: Deploy site
+
+# A push to main that changes the public website puts it live. The server pulls the image itself
+# (infra/server), so no server key lives here and its SSH stays closed.
+# To go back, revert the commit on main.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/site/**'
+      - '!**.md'
+      - '.github/workflows/deploy-site.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+env:
+  IMAGE: ghcr.io/tejas96/raylinea-site
+
+jobs:
+  deploy:
+    # A manual run can name any branch. Only main goes live.
+    if: github.ref == 'refs/heads/main'
+    # The server is ARM, so the image is built and tried on ARM.
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --filter @raylinea/site
+      - run: pnpm --filter @raylinea/site build
+      - run: docker build --build-arg RELEASE="$GITHUB_SHA" --tag "$IMAGE:$GITHUB_SHA" --tag "$IMAGE:live" apps/site
+      - name: Try the image before it goes live
+        run: |
+          docker run --detach --publish 8080:8080 --read-only "$IMAGE:live"
+          for path in / /hi /mr; do
+            curl --fail --silent --show-error --output /dev/null --retry 10 --retry-delay 1 --retry-all-errors "http://localhost:8080$path"
+          done
+      - name: Publish
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin <<<"$TOKEN"
+          docker push "$IMAGE:$GITHUB_SHA"
+          docker push "$IMAGE:live"
+      - name: Wait until raylinea.com serves this commit
+        run: |
+          for _ in $(seq 30); do
+            if curl --silent --head --max-time 10 https://raylinea.com/ | grep -qi "^x-release: $GITHUB_SHA"; then
+              echo 'live'
+              exit 0
+            fi
+            sleep 10
+          done
+          echo '::error::raylinea.com does not serve this commit after 5 minutes. Read the server log: journalctl -u raylinea-site'
+          exit 1

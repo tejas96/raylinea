@@ -165,7 +165,7 @@ chasing one down — not as an invitation to change it.
 |---|---|---|
 | `apps/api` | `8084` | `packages/env/src/schema/api.ts` (`API_PORT`, default `8084`) |
 | `apps/web` | `3002` | `apps/web/package.json` (`next dev/start --port 3002`) |
-| `apps/site` | `3003` | `apps/site/package.json` (`next dev/start --port 3003`) |
+| `apps/site` | `3003` | `apps/site/package.json` (`next dev --port 3003`) |
 | `apps/mobile` | `8081` | Metro's default, through the React Native CLI |
 | Postgres (local dev) | `5544` | `infra/compose.yaml` (`raylinea-pg-local`) |
 | Temporal (local dev) | `7233` | `infra/temporal/compose.yaml`, bound to `127.0.0.1` |
@@ -173,7 +173,7 @@ chasing one down — not as an invitation to change it.
 `.claude/launch.json` mirrors the api/web ports for this repo's browser-preview tooling — if
 you ever change either port, update that file too.
 
-Production ports belong to the deploy config the Oracle hosting work writes; no deploy config exists yet.
+The production server's ports are in `infra/server/compose.yaml`. Only the public website is there.
 
 ## Environment variables
 

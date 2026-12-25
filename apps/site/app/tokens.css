@@ -10,7 +10,7 @@
   --foreground: light-dark(#131313, #f2f1ec);
   --card: light-dark(#fff, #252420);
   --muted: light-dark(#efeee9, #33322d);
-  --muted-foreground: light-dark(#6b6b6b, #b8b5ab);
+  --muted-foreground: light-dark(#696969, #b8b5ab);
   --primary: light-dark(#161515, #f2f1ec);
   --primary-foreground: light-dark(#fff, #171614);
   --secondary: light-dark(#eae9e7, #3c3b35);

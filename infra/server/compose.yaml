@@ -1,0 +1,27 @@
+# What runs on the production server, in /opt/raylinea. How to set it up: infra/README.md.
+name: raylinea-prod
+
+services:
+  caddy:
+    image: caddy:2.11.4-alpine@sha256:6aeddd44c3078b0f9a35206472a11420648a79c184603ef95957d0a20044cb2b
+    restart: unless-stopped
+    ports: ['80:80', '443:443']
+    volumes:
+      # The folder, not the file: an editor replaces a file, and a file mount would keep the old one.
+      - ./caddy:/etc/caddy:ro
+      # Certificates and their keys. Losing them asks Let's Encrypt again, and it has a weekly limit.
+      - caddy-data:/data
+
+  site:
+    image: ghcr.io/tejas96/raylinea-site:live
+    restart: unless-stopped
+    read_only: true
+    mem_limit: 128m
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:8080/']
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  caddy-data:

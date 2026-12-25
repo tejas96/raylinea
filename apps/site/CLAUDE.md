@@ -1,7 +1,7 @@
 # Raylinea public website
 
 The public website started from the official `create-next-app@15.5.21` empty App Router template.
-It needs no login, API, database or environment file. The root page is intentionally empty
+It needs no login, API, database or environment file. The root page only says Hello World
 until design approval.
 
 Keep the site's design, colors, copy, components, assets and TypeScript settings local.
@@ -20,9 +20,9 @@ in `app/`. Keep canonical URLs on individual pages so each route points to itsel
 
 - English starts at `/` in `app/(default)`. The `app/[locale]` entries serve the same content
   for every other published pack. Keep the slugs identical. Use `routing/links.ts` for the
-  catalog, valid anchors and query rules. The Next server uses `middleware.ts` to normalize
-  language casing before a case-insensitive filesystem can reuse the wrong cached page.
-  Preserve the query during redirects and verify equivalent rules on a static host. Pass a locale returned by `languages(page)` to
+  catalog, valid anchors and query rules. `Caddyfile` fixes a published language's casing
+  and the trailing slash in one redirect and keeps the query. It imports the locale rules that
+  `app/redirects.caddy` writes from the packs, so a new language needs no Caddy change. Pass a locale returned by `languages(page)` to
   `href`. Use real links and keep only approved public selections on language changes.
   Push deliberate changes once, restore on Back and keep drag state local until release.
 - Copy `i18n/messages/en.json` to a canonical locale filename, translate the values, set the native
@@ -33,7 +33,7 @@ in `app/`. Keep canonical URLs on individual pages so each route points to itsel
   language and pass only the labels needed by client controls. Keep the English message
   keys and ICU arguments consistent. A new file requires a build or dev server restart.
 - Add approved page entries in both route trees, using the same content and `pageMetadata`.
-  An empty shell stays non-indexable. A release requires both a ready page and a verified
+  A placeholder stays non-indexable. A release requires both a ready page and a verified
   production origin in `routing/release.json`. Keep approvedOrigin null for all previews.
   Check the actual host for 404 status, canonical paths, case handling, redirects and XML
   language alternates before going live. Recheck dependency advisories before release.
@@ -42,6 +42,8 @@ in `app/`. Keep canonical URLs on individual pages so each route points to itsel
 
 Use `app/tokens.css` for both palettes, sizing, spacing, radii, shadows and motion.
 Error text uses `destructive-foreground`; `destructive` is for icons, borders and fills.
+Light `muted-foreground` is one step darker than the design system's grey, so small text
+passes 4.5:1 on every surface.
 Use neutral primary actions and prices. Reserve the original orange for the sun and selected
 handles with a contrasting edge. Match the white hero to the card surface in light mode.
 Use the existing next-themes provider for System, Light and Dark. Keep the URL theme-free.
@@ -85,3 +87,15 @@ Use consistent easing, spacing and visual depth. Give press, selection, expansio
 
 Use the `site` configuration in `.claude/launch.json` or run `pnpm --filter @raylinea/site dev`
 from the repository root. Reuse http://localhost:3003 when the site is already running.
+The dev server does not read `Caddyfile`. To check redirects, headers and the 404 page, build
+and run the image that goes live:
+
+```bash
+pnpm --filter @raylinea/site build && docker build --tag raylinea-site apps/site && docker run --rm --publish 127.0.0.1:3003:8080 raylinea-site
+```
+
+## Going live
+
+The build is plain files (`output: 'export'`), so no route may need a server. A merge to `main`
+that changes this folder runs `.github/workflows/deploy-site.yml`, and `infra/README.md` says
+how the server takes the image.

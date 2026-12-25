@@ -311,6 +311,7 @@
         "**/apps/**/*.{ts,tsx}",
         "**/packages/ui/src/**/*.{ts,tsx}",
         "**/packages/data/src/**/*.{ts,tsx}",
+        "!**/apps/site/**",
         "!**/node_modules/**",
         "!**/.next/**",
         "!**/ios/**",

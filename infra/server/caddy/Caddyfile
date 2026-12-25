@@ -1,0 +1,24 @@
+# The one Caddy that owns ports 80 and 443 on the server. It holds every domain's certificate and
+# passes each domain to its own container, so a website deploy never touches the product.
+{
+	# Oracle's network rules open TCP only. HTTP/3 needs UDP.
+	servers {
+		protocols h1 h2
+	}
+}
+
+raylinea.com {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+		-Via
+	}
+	reverse_proxy site:8080 {
+		# A deploy replaces the container. Hold a request for that moment, never answer 502.
+		lb_try_duration 10s
+	}
+}
+
+www.raylinea.com {
+	redir https://raylinea.com{uri} 308
+}
