@@ -102,6 +102,8 @@ export interface RoofWithNone {
 export interface NothingFits extends RoofTight {
   readonly roof: string;
   readonly name: RoofName;
+  /** Its height is in doubt, and with it the shade read there; said only where shade leaves no panel. */
+  readonly heightInDoubt: boolean;
 }
 
 export interface PanelCardView {

@@ -80,6 +80,7 @@ export function usePanelsStep(input: PanelsInput): {
     standing,
     ...{ state, document, scene, facts, subject, catalog, marksFirst, sun },
     ...{ roofFacts: input.roofFacts, loadKw: input.loadKw, panel: own, southern: input.southern },
+    heightsInDoubt: input.heightsInDoubt,
   };
   const design = useHandDesign(input.roofFacts, facts, input.pin);
   const asks = useCardAsks({ ...cardInput, suns, design });

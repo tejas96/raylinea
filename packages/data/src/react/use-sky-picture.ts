@@ -3,6 +3,7 @@ import type { SkyGround, SkyPictureWire } from '@raylinea/contracts';
 import type { Read } from '@raylinea/domain';
 import { useQuery } from '@tanstack/react-query';
 import { useCallback, useMemo, useState } from 'react';
+import { queryKeys } from '../cache/keys';
 import { useRepositories } from './context';
 import { usePlainSky } from './plain-sky';
 import { useRead } from './read';
@@ -42,7 +43,7 @@ export function useSkyPicture(
   const refuseGround = useCallback(() => setRefused(true), []);
   const choice = groundChoiceOf(groundRead, refused);
   const plainSkyQuery = useQuery({
-    queryKey: [...designKey, 'sky-picture', false],
+    queryKey: queryKeys.studio.skyPicture(tenantId, designId, false),
     queryFn: ({ signal }) => repositories.studio.skyPicture(designId, signal),
     enabled: enabled && choice === 'fallback',
     staleTime: Number.POSITIVE_INFINITY,
@@ -50,7 +51,7 @@ export function useSkyPicture(
   });
   const fallbackRead = useRead(plainSkyQuery);
   const straightQuery = useQuery({
-    queryKey: [...designKey, 'sky-picture', true],
+    queryKey: queryKeys.studio.skyPicture(tenantId, designId, true),
     queryFn: ({ signal }) => repositories.studio.skyPicture(designId, signal, 'straight_down'),
     enabled: enabled && straightDown,
     staleTime: Number.POSITIVE_INFINITY,

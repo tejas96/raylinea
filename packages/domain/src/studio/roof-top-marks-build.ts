@@ -3,8 +3,8 @@ import type { GroundPoint } from './ground';
 import { handFacesOf } from './roof-built';
 import type { BuiltFace } from './roof-faces';
 import { handFacesDrawn, handFacesKept } from './roof-hand-faces';
-import { roofKindOf, standsOn } from './roof-kind';
-import { type RoofFacts, roofOwnHeightM, roofShapeNow } from './roof-levels';
+import { roofKindOf } from './roof-kind';
+import { type RoofFacts, roofShapeNow, saidAboveM } from './roof-levels';
 import { roofNameOf } from './roof-names';
 import { parapetNow } from './roof-open-edges';
 import { lowSideOf } from './roof-slope-way';
@@ -38,9 +38,6 @@ function slopeOf(face: BuiltFace): { from: GroundPoint; to: GroundPoint } {
     to: { east: middle.east + down.east * half, north: middle.north + down.north * half },
   };
 }
-
-/** The kinds that stand on another roof and say their height on it. */
-const SAYS_ABOVE = ['stair_room', 'upper_floor', 'open_shed'];
 
 /** A one-way roof's low side against a taller roof's wall: the middle of that side, and the roof. */
 function lowAgainstOf(
@@ -103,12 +100,11 @@ function markOf(
   // the roof stands in them; once they cover it they are what the kernel built.
   const kept = roofShapeNow(roof, facts) === 'any' ? handFacesKept(roof) : [];
   const hand = handFacesOf(roof, kept, facts);
-  const stands = SAYS_ABOVE.includes(kind) && standsOn(document, roof) !== null;
   return {
     kind,
     name: roofNameOf(document, index) ?? { kind: 'roof', number: index + 1 },
     sides,
-    aboveM: stands ? roofOwnHeightM(document, roof, facts) : null,
+    aboveM: saidAboveM(document, roof, facts),
     sticksOutM: out.metres,
     sticksOutAt: out.at,
     faces: hand.map((face) => face.corners.map(({ east, north }) => ({ east, north }))),

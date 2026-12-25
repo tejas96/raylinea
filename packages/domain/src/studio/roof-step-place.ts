@@ -1,16 +1,17 @@
 import type { Roof, StudioDocument } from './document';
 import type { GroundPoint } from './ground';
 import { draftClose } from './roof-draw';
+import { withoutRoof } from './roof-gone';
 import { belongsTo, roofKindOf } from './roof-kind';
-import type { HoleFitter } from './roof-meeting';
+import type { RoofFacts } from './roof-levels';
 import { roofNameOf } from './roof-names';
 import { becameFacts, placedAt, roofMadeInto } from './roof-place';
 import { reshaped } from './roof-reshape';
-import { withoutRoof } from './roof-step-draw';
 import {
   idle,
   type RoofApart,
   type RoofBecame,
+  type RoofPlacing,
   type RoofSaid,
   type RoofStepEvent,
   type RoofStepOutcome,
@@ -55,7 +56,7 @@ function becameOf(
 function holeFitted(
   document: StudioDocument,
   index: number,
-  fitHole: HoleFitter,
+  { fitHole, facts }: Pick<RoofPlacing, 'fitHole' | 'facts'>,
   picked: boolean,
 ): { readonly document: StudioDocument; readonly notched: number | null } {
   const hole = document.roofs[index];
@@ -78,7 +79,7 @@ function holeFitted(
   }
   const cut = reshaped(roof, fit.outline, [roof, hole]);
   const withCut = { ...document, roofs: document.roofs.map((r) => (r === roof ? cut : r)) };
-  const commit = withoutRoof(withCut, index);
+  const commit = withoutRoof(withCut, index, facts);
   return { document: commit, notched: commit.roofs.findIndex((r) => r.id === roof.id) };
 }
 
@@ -89,11 +90,11 @@ function holeFitted(
 function asFitted(
   outcome: RoofStepOutcome,
   index: number,
-  fitHole: HoleFitter,
+  placing: Pick<RoofPlacing, 'fitHole' | 'facts'>,
   picked: boolean,
 ): RoofStepOutcome {
   if (outcome.commit === null) return outcome;
-  const fitted = holeFitted(outcome.commit, index, fitHole, picked);
+  const fitted = holeFitted(outcome.commit, index, placing, picked);
   if (fitted.notched === null) return { ...outcome, commit: fitted.document };
   const roof = fitted.notched;
   const name = roofNameOf(fitted.document, roof) ?? { kind: 'roof', number: roof + 1 };
@@ -111,13 +112,14 @@ function joinedAs(
   met: number,
   outline: readonly GroundPoint[],
   became: RoofBecame | null,
+  facts: RoofFacts,
 ): RoofStepOutcome {
   const fresh = document.roofs[roof] as Roof;
   const target = document.roofs[met] as Roof;
   const one = reshaped(target, outline, [target, fresh]);
   const withOne = { ...document, roofs: document.roofs.map((r, i) => (i === met ? one : r)) };
   const joined = met > roof ? met - 1 : met;
-  const commit = withoutRoof(withOne, roof);
+  const commit = withoutRoof(withOne, roof, facts);
   const name = roofNameOf(commit, joined) ?? { kind: 'roof', number: joined + 1 };
   const apart: RoofApart | undefined =
     became === null ? undefined : { fresh, met: target, became, joined: one };
@@ -151,10 +153,10 @@ export function closed(
   const placed = placedAt(document, close.roof, index, { ...rest, meeting });
   const commit = { ...stamped, roofs: [...document.roofs, placed.roof] };
   if (meeting.joinFirst && meeting.joined !== null && meeting.joinWith !== null) {
-    return joinedAs(commit, index, meeting.joinWith, meeting.joined, placed.became);
+    return joinedAs(commit, index, meeting.joinWith, meeting.joined, placed.became, rest.facts);
   }
   const outcome = { state: idle({ kind: 'closed', became: placed.became }, index), commit };
-  return asFitted(outcome, index, rest.fitHole, false);
+  return asFitted(outcome, index, rest, false);
 }
 
 /** A kind's chip on a joined roof: the two stand apart again, and the new one is that kind. */
@@ -173,7 +175,7 @@ function parted(
     kind: 'closed',
     became: { ...became, ...now, roof: index, joinWith: joined.roof },
   };
-  return asFitted({ state: idle(said, index), commit: made }, index, event.fitHole, true);
+  return asFitted({ state: idle(said, index), commit: made }, index, event, true);
 }
 
 /** A kind picked: on the line after a close its chip lights and the line stays; from a sheet it is said. */
@@ -198,7 +200,7 @@ export function kindMade(
     became === null
       ? { kind: 'made', roof: event.roof, is: now.is, name: now.name }
       : { kind: 'closed', became: { ...became, ...now, beside: now.beside ?? became.beside } };
-  return asFitted({ state: idle(said, event.roof), commit: made }, event.roof, event.fitHole, true);
+  return asFitted({ state: idle(said, event.roof), commit: made }, event.roof, event, true);
 }
 
 /** Join: the new roof and the roof it met become one, and the line's chips can still part them. */
@@ -212,7 +214,7 @@ export function joinedIn(
   if (fresh === undefined || target === undefined || event.roof === event.with) return stay(state);
   const became = becameOf(state, event.roof, document);
   if (became === 'stale') return lineGone(state);
-  return joinedAs(document, event.roof, event.with, event.outline, became);
+  return joinedAs(document, event.roof, event.with, event.outline, became, event.facts);
 }
 
 /** Cut to edge: the new roof on the corners it was cut back to, placed again by how it now meets the others. */
@@ -231,5 +233,5 @@ export function cutBack(
     state: idle({ kind: 'cut', became: placed.became }, event.roof),
     commit: { ...document, roofs },
   };
-  return asFitted(outcome, event.roof, event.placing.fitHole, false);
+  return asFitted(outcome, event.roof, event.placing, false);
 }

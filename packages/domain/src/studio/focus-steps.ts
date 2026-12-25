@@ -16,7 +16,7 @@ const OBJECTS_STEP: Partial<FocusParts> = {
   roofs: 'hidden',
   magnet: 'hidden',
   wipe: 'hidden',
-  otherHandles: 'hidden',
+  roofHandles: 'held',
   lengthLabels: 'hidden',
   road: 'hidden',
   roadSun: 'hidden',
@@ -33,7 +33,7 @@ const PANELS_STEP: Partial<FocusParts> = {
   roofs: 'hidden',
   magnet: 'hidden',
   wipe: 'hidden',
-  otherHandles: 'hidden',
+  roofHandles: 'held',
   lengthLabels: 'hidden',
 };
 

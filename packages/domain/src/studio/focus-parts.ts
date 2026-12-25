@@ -37,9 +37,12 @@ export interface FocusParts {
   readonly zoom: 'shown' | 'hidden';
   /** The north arrow. */
   readonly compass: 'shown' | 'hidden';
-  /** The corner dots, + dots and handles of the roofs not being changed: the picked roof's only. */
-  readonly otherHandles: 'picked' | 'hidden';
-  /** Which length labels show: all, the draft's, every one live, or none. */
+  /**
+   * The roofs' corner dots, + dots and handles, and the stairs mark. `picked`: the picked roof's, and a
+   * lone roof's. `held`: only the roof the job has in hand. The stairs mark shows in both. `hidden`: no
+   * roof's and no stairs mark, so a tap or a drag there is the job's own.
+   */
+  readonly roofHandles: 'picked' | 'held' | 'hidden';
   /**
    * The roofs' lengths: all (the picked roof's from the picture), only the draft's, none, or —
    * the Objects step's Dims — every edge of every roof, to read.

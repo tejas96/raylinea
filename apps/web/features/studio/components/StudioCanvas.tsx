@@ -196,7 +196,7 @@ export function StudioCanvas({
           words={words}
           aiming={aim !== null}
           lengths={parts.lengthLabels}
-          handles={parts.otherHandles}
+          handles={parts.roofHandles}
           drive={drive}
           fingerAt={fingerAt}
           onAim={aimAt}

@@ -23,7 +23,10 @@ export interface RoofMeeting {
   /** The roof it stands on — the highest under it — and the one it belongs to: the one it covers most. */
   readonly on: number | null;
   readonly partOf: number | null;
-  /** The roof Join would join it with; `null` when it meets none at its own height. */
+  /**
+   * The roof Join would join it with, where the two make one outline: a level one first, else one that
+   * stands by itself, at any height; `null` with none.
+   */
   readonly joinWith: number | null;
   /** The one outline Join makes of the new roof and `joinWith`; `null` where it joins none. */
   readonly joined: readonly GroundPoint[] | null;
@@ -31,8 +34,8 @@ export interface RoofMeeting {
   readonly across: boolean;
   /**
    * The roof the new one starts like — made of the same thing, with the same shape: the roof it
-   * lies on, or the level neighbour it meets; `null` for a roof apart, which starts as the market's
-   * first roof does.
+   * lies on, the neighbour Join would take, or else the first it meets; `null` for a roof apart,
+   * which starts as the market's first roof does.
    */
   readonly startsLike: number | null;
   /**

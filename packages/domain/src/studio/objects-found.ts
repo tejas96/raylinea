@@ -1,3 +1,4 @@
+import { foundKeyOf } from './found-things';
 import type { GroundPoint } from './ground';
 import { oneEach, runsOff } from './objects-found-bump-checks';
 import {
@@ -16,7 +17,7 @@ import {
 import { treesOf } from './objects-found-trees';
 import { pointInside } from './roof-shape';
 import type { HeightGrid, SiteBuilding } from './site-data';
-import { type FoundObject, foundKeyOf, type ObjectKind, objectTypeByHeight } from './site-objects';
+import { type FoundObject, type ObjectKind, objectTypeByHeight } from './site-objects';
 
 /**
  * The finder (chunk 4): the things that can shade the roof, read from the site data

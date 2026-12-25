@@ -128,6 +128,7 @@ export {
   HOLE_MAX_M2,
   HOLE_SIDE_MAX_M,
   meetingOf,
+  outlineJoined,
   STAIR_ROOM_MAX_M2,
 } from './studio/roof-meet';
 export { meetingOfRoof, roofCutToEdge } from './studio/roof-meet-standing';

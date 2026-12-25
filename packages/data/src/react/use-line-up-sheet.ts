@@ -95,7 +95,8 @@ export function useLineUpSheet(input: {
     lineUpAppliesTo(document);
   const status = applies ? lineUpStatusOf(document, site.automaticRead) : null;
   const hasRoof = (document?.roofs.length ?? 0) > 0;
-  const canAdjust = applies && editor && hasRoof;
+  // The move is counted from where the studio laid the photo: it waits until that is known.
+  const canAdjust = applies && editor && hasRoof && status !== 'pending';
   // An editor may line up the roofs not drawn on the photo, from any view, where there is a photo
   // to line up on: the sheet waits for the top.
   const mayLineUp = editor && hasRoof && lineUpAppliesTo(document) && site.hasStraightDown;

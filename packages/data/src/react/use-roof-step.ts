@@ -210,7 +210,7 @@ export function useRoofStep({
       act({ kind: 'magnet', magnet: !next && (askedOn.current ?? picked) });
     },
     wipe: () => act({ kind: 'wipe' }),
-    deleteRoof: () => act({ kind: 'delete_roof' }),
+    deleteRoof: () => act({ kind: 'delete_roof', facts }),
     ...pointerMoves(act, step, () => closeWith(false), units),
     close,
     closeAsDrawn: () => closeWith(false),

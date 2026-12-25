@@ -4,10 +4,11 @@
  * the 3D model's shape. The geometry behind them is the kernel's (`../studio-kernel.ts`).
  */
 export * from './compass';
+export { findsLeft } from './found-things';
 export * from './roof-curves';
 export * from './roof-dress';
 export * from './roof-kind';
-export { type KindLine, kindLineOf } from './roof-kind-line';
+export { type KindLine, kindLineOf, roofSaidNow } from './roof-kind-line';
 export {
   type RoofFacts,
   roofFactsOf,

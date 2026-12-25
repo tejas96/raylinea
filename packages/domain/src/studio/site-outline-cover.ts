@@ -47,6 +47,21 @@ export function samplesOf(roofs: readonly Pick<Roof, 'corners'>[]): GroundPoint[
   return points;
 }
 
+/** Whether a spot lies on one of the outlines. */
+export function liesOnOutlines(
+  { east, north }: GroundPoint,
+  outlines: readonly Outline[],
+): boolean {
+  return outlines.some(
+    (outline) =>
+      east >= outline.west &&
+      east <= outline.east &&
+      north >= outline.south &&
+      north <= outline.north &&
+      pointInside({ east, north }, outline.ring),
+  );
+}
+
 /** How many of the points, moved by `shift`, fall on the outlines. */
 export function coverAt(
   points: readonly GroundPoint[],
@@ -55,21 +70,8 @@ export function coverAt(
 ): number {
   let count = 0;
   for (const point of points) {
-    const east = point.east + shift.east;
-    const north = point.north + shift.north;
-    for (const outline of outlines) {
-      if (
-        east < outline.west ||
-        east > outline.east ||
-        north < outline.south ||
-        north > outline.north
-      )
-        continue;
-      if (pointInside({ east, north }, outline.ring)) {
-        count += 1;
-        break;
-      }
-    }
+    const moved = { east: point.east + shift.east, north: point.north + shift.north };
+    if (liesOnOutlines(moved, outlines)) count += 1;
   }
   return count;
 }

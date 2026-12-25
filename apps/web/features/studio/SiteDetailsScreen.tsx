@@ -204,7 +204,7 @@ function SiteDetailsForm({
       saving={screen.saving}
       failure={screen.failure === null ? null : page.saveFailed(screen.failure)}
       acts={actsOf(screen, onCancel)}
-      words={siteDetailsWords(t, shown.started)}
+      words={siteDetailsWords(t, shown)}
     />
   );
 }

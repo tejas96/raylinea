@@ -1,7 +1,7 @@
 'use client';
 import type { TranslatedText } from '@raylinea/contracts';
 import type { StudioScreen, SunlessStudio } from '@raylinea/data/react';
-import type { MeasurementSystem, StudioView } from '@raylinea/domain';
+import type { FocusParts, MeasurementSystem, StudioView } from '@raylinea/domain';
 import type { RoofWordsShown, StudioCanvasWords } from '@raylinea/i18n';
 import { type FocusAfter, useFormat } from '@raylinea/ui';
 import {
@@ -129,23 +129,25 @@ function RoofLines({ studio, drawing }: { studio: SunlessStudio; drawing: boolea
   );
 }
 
-/** What the marks lie on: on the bare grid a side is ink, with no picture to stand out from. */
 /** The roofs' lengths are drawn: the Roof step's, or every edge to read (the Objects step's Dims). */
 const LENGTHS_DRAWN: ReadonlySet<string> = new Set(['all', 'read']);
 
+/** What the marks lie on: on the bare grid a side is ink, with no picture to stand out from. */
 const groundOf = (studio: SunlessStudio) => (studio.picture.kind === 'none' ? 'grid' : 'picture');
 
 /**
  * Which roofs show their corners and handles, for a person who may change the design: the one roof
  * of a design while looking, and with more roofs only the picked one; in a job, the roof it holds.
- * While a roof is drawn, or the plan is picked and its own handles take the drags, none.
+ * While a roof is drawn, or the plan is picked and its own handles take the drags, none; none either in a
+ * job whose taps and drags land on the roof itself (Match a corner, Line up the picture, Measure).
  */
-function editsShown(studio: SunlessStudio, handles: 'picked' | 'hidden') {
+function editsShown(studio: SunlessStudio, handles: FocusParts['roofHandles']) {
   const off =
+    handles === 'hidden' ||
     studio.editing.kind !== 'editor' ||
     studio.roofStep.kind === 'drawing' ||
     studio.own.plan?.picked === true;
-  const alone = studio.roofMarks.length === 1 && handles !== 'hidden';
+  const alone = studio.roofMarks.length === 1 && handles === 'picked';
   return (index: number) => !off && (alone || index === studio.handlesRoof);
 }
 
@@ -176,10 +178,10 @@ export const StudioRoofMarks = memo(function StudioRoofMarks({
   words: StudioCanvasWords;
   /** A finger aims a corner: its loupe shows the live length and the tag, so the page does not. */
   aiming: boolean;
-  /** Focus mode: the roofs' lengths show, or only the draft's while drawing, or none. */
-  lengths: 'all' | 'draft' | 'hidden' | 'read';
-  /** Focus mode: every roof's corners and handles, or only the roof the job holds. */
-  handles: 'picked' | 'hidden';
+  /** Focus mode: which of the roofs' lengths show. */
+  lengths: FocusParts['lengthLabels'];
+  /** Focus mode: whose corners and handles show, and the stairs mark with them. */
+  handles: FocusParts['roofHandles'];
   /** The camera, which tells a drag on a mark where on the ground it is. */
   drive: RefObject<StudioDrive | null>;
   /** The ground under a point of the screen, and a finger's half-width to its side: a drag's reach. */
@@ -303,6 +305,7 @@ export const StudioRoofMarks = memo(function StudioRoofMarks({
         words={words}
         press={press}
         fingerAt={fingerAt}
+        shows={handles !== 'hidden'}
         placeAgain={() => {
           if (lastPlace.current !== null) place(lastPlace.current);
         }}

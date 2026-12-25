@@ -201,7 +201,7 @@ export function lineUpMatched(
   document: StudioDocument,
   onPhoto: GroundPoint,
   onLines: GroundPoint,
-  automatic: SiteLineUp | null = null,
+  automatic: SiteLineUp | null,
 ): StudioDocument {
   const now = lineUpOf(document, automatic);
   return lineUpDragged(

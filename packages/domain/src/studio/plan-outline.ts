@@ -124,7 +124,8 @@ export type PlanTap =
 /**
  * A tap at a spot of the ground, for a plan as it lies. Picked, a tap off it puts it down. Resting
  * and unlocked, a tap inside a closed outline makes that roof — the smallest outline holding the
- * spot, so a room inside the house is its own — and a tap elsewhere on it picks it. A locked or
+ * spot, so a room inside the house is its own — and so does a tap in none but within `reachM` of an
+ * outline's line, a finger's half-width: the nearest one's. A tap elsewhere on it picks it. A locked or
  * hidden plan lets every tap through to the roof under it.
  */
 export function planTapAt(
@@ -140,13 +141,13 @@ export function planTapAt(
   },
   picked: boolean,
   spot: GroundPoint,
+  reachM: number,
 ): PlanTap {
   if (plan.locked || plan.hidden) return { kind: 'none' };
   const at = groundOnLaid(plan, spot);
   const { west, south, east, north } = lines.extent;
   const onIt = at.x >= west && at.x <= east && at.y >= south && at.y <= north;
   if (picked) return onIt ? { kind: 'none' } : { kind: 'put_down' };
-  if (!onIt) return { kind: 'none' };
   let best: { line: number; area: number } | null = null;
   lines.lines.forEach((line, index) => {
     if (!line.closed) return;
@@ -156,7 +157,23 @@ export function planTapAt(
     if (best === null || area < best.area) best = { line: index, area };
   });
   const found = best as { line: number; area: number } | null;
-  return found === null ? { kind: 'pick' } : { kind: 'outline', line: found.line };
+  const line = found?.line ?? outlineNear(lines.lines, at, reachM / plan.metresPerUnit);
+  if (line !== null) return { kind: 'outline', line };
+  return { kind: onIt ? 'pick' : 'none' };
+}
+
+/** The closed outline whose line is nearest a spot of the plan within `reach` of its units; `null` with none. */
+function outlineNear(
+  lines: Lines,
+  at: { readonly x: number; readonly y: number },
+  reach: number,
+): number | null {
+  let best: { readonly line: number; readonly d: number } | null = null;
+  lines.forEach((line, index) => {
+    const near = line.closed ? nearestLine([line], at, best?.d ?? reach) : null;
+    if (near !== null && (best === null || near.d < best.d)) best = { line: index, d: near.d };
+  });
+  return (best as { readonly line: number } | null)?.line ?? null;
 }
 
 function pointsOf(points: readonly number[]): GroundPoint[] {

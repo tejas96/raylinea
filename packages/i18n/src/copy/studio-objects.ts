@@ -89,6 +89,7 @@ const OBJECTS = {
   mirrorOffRoof: /*i18n*/ { id: 'Its mirror would stand off the roof. Tap another line.' },
   mirrorOnRoof: /*i18n*/ { id: 'Its mirror would stand on a roof. Tap another line.' },
   sizeWideTall: /*i18n*/ { id: '{width} wide · {height} tall' },
+  sizeWideTallAt: /*i18n*/ { id: '{where} · {width} wide · {height} tall' },
   place: /*i18n*/ { id: 'Place' },
   moveHere: /*i18n*/ { id: 'Move it here' },
   bestNone: /*i18n*/ { id: 'It already stands where it shades the roof least.' },
@@ -271,8 +272,11 @@ export function studioObjectsWords(t: T) {
     /** Mirror refused a tap: its copy would not stand where the thing does. */
     objectsMirrorRefused: (offRoof: boolean): TranslatedText =>
       t(offRoof ? OBJECTS.mirrorOffRoof : OBJECTS.mirrorOnRoof),
-    /** The picked thing's bar: what its two numbers are. */
-    objectWideTall: (width: string, height: string) => t(OBJECTS.sizeWideTall, { width, height }),
+    /** The picked thing's bar: where it stands, and what its two numbers are. */
+    objectWideTall: (where: string | null, width: string, height: string) =>
+      where === null
+        ? t(OBJECTS.sizeWideTall, { width, height })
+        : t(OBJECTS.sizeWideTallAt, { where, width, height }),
     objectsPlace: t(OBJECTS.place),
     objectsMoveHere: t(OBJECTS.moveHere),
     objectsBestNone: t(OBJECTS.bestNone),

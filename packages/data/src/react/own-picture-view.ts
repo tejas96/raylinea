@@ -5,7 +5,7 @@ import {
   type LaidPicture,
   type LaidPlan,
   laidOnGround,
-  lengthIsFirst,
+  lengthSizesPicture,
   METRES_PER_PLAN_UNIT,
   type OwnPictureSay,
   PLAN_UNITS,
@@ -88,7 +88,10 @@ export function ownSayOf(
     return 'drone_in_place';
   }
   if (!roofsOnOwn) return null;
-  if (scale === 'guess') return lengthIsFirst(document, 'own') ? 'set_one_length' : null;
+  if (scale === 'guess') {
+    const sizes = document.roofs.some((_, index) => lengthSizesPicture(document, index));
+    return sizes ? 'set_one_length' : null;
+  }
   return scale === 'person' ? 'photo_to_size' : null;
 }
 

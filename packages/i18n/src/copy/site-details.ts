@@ -67,6 +67,9 @@ const SITE = {
   cancel: /*i18n*/ { id: 'Cancel' },
   start: /*i18n*/ { id: 'Start design' },
   saveBack: /*i18n*/ { id: 'Save and open the design' },
+  nextAgainStays: /*i18n*/ {
+    id: 'The design opens again at this place. What you drew stays on the house.',
+  },
   nextAgain: /*i18n*/ { id: 'The design opens again at this place.' },
   saveFailed: /*i18n*/ { id: 'That did not save. Check the connection and try again.' },
   leadClosed: /*i18n*/ { id: 'This lead is closed. Reopen it to change its designs.' },
@@ -96,9 +99,13 @@ const SITE = {
 
 /**
  * Every word the Site details form says. `started`: the design already opened once,
- * so the form is a change to its site — its button saves and goes back to the design.
+ * so the form is a change to its site — its button saves and goes back to the design. `drawingStays`:
+ * the pin is near enough its old place that what is drawn stays on the house.
  */
-export function siteDetailsWords(t: T, started: boolean) {
+export function siteDetailsWords(
+  t: T,
+  { started, drawingStays }: { readonly started: boolean; readonly drawingStays: boolean },
+) {
   return {
     name: t(SITE.name),
     mount: t(SITE.mount),
@@ -152,7 +159,7 @@ export function siteDetailsWords(t: T, started: boolean) {
     loadUnit: t(SITE.loadUnit),
     loadLater: t(SITE.loadLater),
     next: started
-      ? { roof: t(SITE.nextAgain), ground: t(SITE.nextAgain) }
+      ? { roof: t(drawingStays ? SITE.nextAgainStays : SITE.nextAgain), ground: t(SITE.nextAgain) }
       : { roof: t(SITE.nextRoof), ground: t(SITE.nextLand) },
     needsLocation: t(SITE.needsLocation),
     cancel: t(SITE.cancel),

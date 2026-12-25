@@ -51,6 +51,9 @@ export const queryKeys = {
       ['studio', tenantId, 'lead', leadId] as const,
     design: (tenantId: string, designId: string) =>
       ['studio', tenantId, 'design', designId] as const,
+    /** A design's sky picture, or the straight-down photo in its place. */
+    skyPicture: (tenantId: string, designId: string, straightDown: boolean) =>
+      ['studio', tenantId, 'design', designId, 'sky-picture', straightDown] as const,
     placeSuggestions: (tenantId: string, query: string) =>
       ['studio', tenantId, 'places', query] as const,
   },

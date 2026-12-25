@@ -1,12 +1,12 @@
 'use client';
-import type { ObjectsScreen } from '@raylinea/data/react';
+import type { ObjectStands, ObjectsScreen } from '@raylinea/data/react';
 import type { MeasurementSystem, ObjectKind } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, IconButton, landFocusOn, ShellGlyph, useFormat } from '@raylinea/ui';
 import { type ReactNode, useRef } from 'react';
 
 /**
- * The picked thing's one small bar (frame 10): its name and size, then Size, Settings, Turn 90°,
+ * The picked thing's one small bar (frame 10): its name, where it stands and its size, then Size, Settings, Turn 90°,
  * Copy, Rows, Mirror, Best spot, Lock and Delete — every act shows, nothing is in a menu, each its icon
  * alone, a full 44 px target. Inside LiDAR, Rows, Mirror and Best spot wait for its ×: their pill
  * is the foot's, and LiDAR holds the foot (owner 2026-12-11). It stands beside the thing (owner 2026-12-05: its controls open next
@@ -39,7 +39,9 @@ export function StudioObjectBar({
     return <PlacingPill objects={objects} what={state.job.what} units={units} words={words} />;
   }
   if (picked === null) return null;
+  const { stands } = objects;
   const size = words.objectWideTall(
+    stands === null ? null : placeWord(stands, words),
     format.roofHeight(picked.width.metres, units),
     format.roofHeight(picked.height.metres, units),
   );
@@ -139,7 +141,14 @@ export function StudioObjectBar({
   );
 }
 
-/** The slim pill and its one act (frame 7): the copy waiting is placed where it stands. */
+/** Where a thing stands, in a word: from above, a roof's edge and the ground below it look alike. */
+const placeWord = ({ roof }: ObjectStands, words: StudioCanvasWords) =>
+  roof === null ? words.objectsOnGround : words.sheetRoof(roof);
+
+/**
+ * The slim pill and its one act (frame 7): the copy waiting is placed where it stands, which the pill
+ * says; a neighbour's block stands on the ground alone.
+ */
 function PlacingPill({
   objects,
   what,
@@ -152,12 +161,15 @@ function PlacingPill({
   words: StudioCanvasWords;
 }) {
   const format = useFormat();
-  const { moves, aimed, aimedBlockM } = objects;
+  const { moves, aimed, aimedBlockM, stands } = objects;
   return (
     <fieldset className="hg-studio-object-bar" aria-label={words.objectsPlacing(what)}>
       <IconButton label={words.objectClose} onClick={moves.stop}>
         <ShellGlyph name="close" size="md" />
       </IconButton>
+      {aimed && aimedBlockM === null && stands !== null ? (
+        <span className="hg-studio-object-bar-name">{placeWord(stands, words)}</span>
+      ) : null}
       <Button
         variant="primary"
         size="sm"

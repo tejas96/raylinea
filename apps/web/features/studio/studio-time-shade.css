@@ -210,7 +210,6 @@ button.hg-time-shade-line::before {
 /* The height map far above or below the roof (D3): the warning mark, the words, the way to take
    the map's height — the mark and the act keep their size, the words wrap. */
 .hg-map-far {
-  align-items: flex-start;
   color: var(--warning-text);
 }
 

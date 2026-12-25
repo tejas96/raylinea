@@ -4,6 +4,7 @@ import {
   type Coordinate,
   type FormatPack,
   type History,
+  heightsInDoubtOf,
   type PanelFault,
   type PanelKind,
   type PanelRow,
@@ -52,7 +53,10 @@ export function useStudioPanels(input: {
   readonly lidarOn: boolean;
   readonly scene: RoofScene;
   readonly facts: RoofFacts;
-  readonly site: Parameters<typeof usePanelDesign>[0]['site'];
+  readonly site: Parameters<typeof usePanelDesign>[0]['site'] & {
+    /** The roofs the map reads off their buildings, by id; `null` until it has read them. */
+    readonly roofsOff: readonly string[] | null;
+  };
   readonly pin: Coordinate | null;
   readonly steps: StepsInHand;
   readonly view: StudioView;
@@ -89,6 +93,11 @@ export function useStudioPanels(input: {
   const { withPanels } = steps;
   const onScreen = withPanels ? shown : null;
   const stands = useMemo(() => rowsStanding(onScreen, scene), [onScreen, scene]);
+  const { roofsOff } = input.site;
+  const heightsInDoubt = useMemo(
+    () => (document === null || roofsOff === null ? null : heightsInDoubtOf(document, roofsOff)),
+    [document, roofsOff],
+  );
   const { screen, offer } = usePanelsStep({
     ...{ stands, shown: onScreen, flat: input.view === 'top', pin: input.pin },
     ...{ document, latest: input.latest, change: input.change, setFull: input.setFull },
@@ -97,6 +106,7 @@ export function useStudioPanels(input: {
     subject: opened?.subject ?? null,
     loadKw: opened?.site.sanctionedLoadKw ?? null,
     ...{ southern: latitude < 0, faults, leadsBack: input.leadsBack },
+    heightsInDoubt,
     ...{ changeAt: input.changeAt, comeBack: input.comeBack },
   });
   const { hand, rowsHeld, ...offered } = offer;

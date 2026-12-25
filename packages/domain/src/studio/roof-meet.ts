@@ -80,6 +80,9 @@ function oversOf(document: StudioDocument, corners: readonly GroundPoint[]): Ove
   });
 }
 
+/** A roof that stands on no other and is part of none. */
+const byItself = (roof: Roof) => roof.on === undefined && roof.partOf === undefined;
+
 /** The roofs a new outline meets along an edge, with none of its ground over them. */
 function besideOf(document: StudioDocument, corners: readonly GroundPoint[]): number[] {
   return document.roofs.flatMap((roof, index) => {
@@ -115,7 +118,23 @@ const apart = (corners: readonly GroundPoint[]): RoofMeeting => ({
   toCheck: false,
 });
 
-/** A new roof beside others: its own building, and Join where it meets one at its own height. */
+/** The one outline a roof on `corners` makes with the roof at `index`; `null` where they make none. */
+export function outlineJoined(
+  document: StudioDocument,
+  corners: readonly GroundPoint[],
+  index: number,
+): readonly GroundPoint[] | null {
+  const other = document.roofs[index];
+  return other === undefined
+    ? null
+    : oneOutline(joined([shapeOf(corners)], [shapeOf(other.corners)]));
+}
+
+/**
+ * A new roof beside others: its own building, and Join where it makes one outline with one. The one at
+ * the height a new roof starts at comes first; else one that stands by itself, at any height: the new
+ * roof's own is not read yet, so only the person knows whether the two are one.
+ */
 function besideMeeting(
   document: StudioDocument,
   corners: readonly GroundPoint[],
@@ -125,16 +144,12 @@ function besideMeeting(
 ): RoofMeeting {
   // A new roof on the ground stands a plinth and a storey up until its height is read.
   const own = groundRoofHeightM({ storeyHeightM: facts.storeyHeightM, roof: facts });
-  // Join is for a neighbour at the new roof's height whose outline makes one outline with it.
-  const outlineWith = (index: number) =>
-    oneOutline(joined([shapeOf(corners)], [shapeOf((document.roofs[index] as Roof).corners)]));
-  const level = beside.find(
-    (index) =>
-      Math.abs(roofFloorM(document, index, facts) - own) < LEVEL_M && outlineWith(index) !== null,
-  );
+  const joins = beside.filter((index) => outlineJoined(document, corners, index) !== null);
+  const level = joins.find((index) => Math.abs(roofFloorM(document, index, facts) - own) < LEVEL_M);
+  const met = level ?? joins.find((index) => byItself(document.roofs[index] as Roof));
   const neighbour = level === undefined ? undefined : document.roofs[level];
-  // Two sloped roofs of one material side by side would cut through each other: joined is the
-  // likely truth. A roof just drawn starts like this neighbour, so it is what the neighbour is; a
+  // Two sloped roofs of one material side by side at one height would cut through each other: joined is
+  // the likely truth. A roof just drawn starts like this neighbour, so it is what the neighbour is; a
   // roof that already says what it is made of and how it is shaped is taken at its word.
   const alike =
     neighbour !== undefined &&
@@ -142,14 +157,14 @@ function besideMeeting(
       (roofSloped(as, facts) && roofMaterialNow(as) === roofMaterialNow(neighbour)));
   const joinFirst = neighbour !== undefined && alike && roofSloped(neighbour, facts);
   const choices: MeetChoice[] = ['building', 'open_shed'];
-  if (level !== undefined) choices.splice(joinFirst ? 0 : 1, 0, 'join');
-  const startsLike = level ?? beside[0] ?? null;
+  if (met !== undefined) choices.splice(joinFirst ? 0 : 1, 0, 'join');
+  const startsLike = met ?? beside[0] ?? null;
   return {
     ...apart(corners),
     place: 'beside',
     choices,
-    joinWith: level ?? null,
-    joined: level === undefined ? null : outlineWith(level),
+    joinWith: met ?? null,
+    joined: met === undefined ? null : outlineJoined(document, corners, met),
     startsLike,
     joinFirst,
   };

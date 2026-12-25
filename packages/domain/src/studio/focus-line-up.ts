@@ -3,14 +3,15 @@
  * board v7); the rest of the parts are the looking ones (`focus.ts`).
  */
 export const LINE_UP_JOBS = {
-  // Line up the picture (board v7, frames 4–10): the chip, the compass, Undo and zoom stay; every
-  // roof mark steps aside, so a drag always moves the photo and a tap never picks a roof.
+  // Line up the picture (board v7, frames 4–10): the chip, the compass, Undo and zoom stay; the
+  // roofs' handles and the stairs mark step aside, so a drag always moves the photo; the roofs' lines
+  // stay, to line it up to.
   lining_up: {
     pencil: 'hidden',
     roofs: 'hidden',
     magnet: 'hidden',
     layers: 'hidden',
-    otherHandles: 'hidden',
+    roofHandles: 'hidden',
     lengthLabels: 'hidden',
     bottomBar: 'hidden',
   },
@@ -23,7 +24,7 @@ export const LINE_UP_JOBS = {
     redo: 'hidden',
     layers: 'hidden',
     zoom: 'hidden',
-    otherHandles: 'hidden',
+    roofHandles: 'hidden',
     lengthLabels: 'hidden',
   },
 } as const;

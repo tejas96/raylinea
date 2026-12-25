@@ -93,7 +93,6 @@ export function useStudioScreen(designId: string, formats: FormatPack): StudioSc
   const { change, system, full, setFull, closeFull, steelAsk } = changes;
 
   const document = useBesideBom(history?.present ?? null);
-  const { sky, picture } = useStudioPicture(designId, document, opening);
   /** The views and the rail wait for a roof that stands. */
   const roofClosed = (document?.roofs.length ?? 0) > 0;
   const views = useMemo(() => viewsOffered(roofClosed), [roofClosed]);
@@ -103,6 +102,7 @@ export function useStudioScreen(designId: string, formats: FormatPack): StudioSc
   const site = useSiteHeights({
     ...{ ...opening, designId, ready, facts, change, pin, editable, steps, lidarView },
   });
+  const { sky, picture } = useStudioPicture(designId, document, opening, site.photoWaits);
   const stamp = drawnStampOf(stampOf(picture), opening.plainSky.stamp, document, site.automatic);
   const own = useOwnPictureScreen({ designId, document, picture, latest, change, editable, stamp });
   const lineUp = useLineUpSheet({ ...opening, document, change, editing, picture, view, site });
@@ -180,6 +180,7 @@ export function useStudioScreen(designId: string, formats: FormatPack): StudioSc
   const here = roadViewHasPlace(view, lidarView.on);
   const road = useRoadView({ document, latest, change, editable, here, picture, pin, site, model });
   const draw = drawOf(sheet, toView, lidarAct, roof.moves);
+  const place = roofPlaceMoves({ latest, step, act, facts });
   const { objects, panels, steel, wiring, result, measure, toStep, rail, ...later } = useLaterSteps(
     {
       ...{ designId, formats, opened, document, latest, change, editable, site, pin, shown, facts },
@@ -188,12 +189,11 @@ export function useStudioScreen(designId: string, formats: FormatPack): StudioSc
       ...{ sunOpen: sun.view.sunBar.view !== null, lidarOn: lidarView.on, scan: lidar.screen.scan },
       ...{ see: (to) => see(to), roofsWaiting: model.roofList.waiting },
       roofStep: () => ({ act, panel, sheet, keepLength: roof.keepLength }),
-      openRoof: roofOpenerOf({ latest, roof: roof.moves, sheet }),
+      openRoof: roofOpenerOf({ latest, roof: roof.moves, place, sheet }),
     },
   );
   const numbers = roof.numbersNow(roofSheet, sheet.state.sheetPart, later.numberHolder);
   const skyFacts = useMemo(() => skyFactsOf(opening.plainSky.read), [opening.plainSky.read]);
-  const place = roofPlaceMoves({ latest, step, act, facts });
   const faces = studioFacesMoves({
     ...{ latest, change, editable, step, act, closeSheet: sheet.moves.done, sheet: roofSheet },
     ...{ toTop: () => toView('top'), startFaces: roof.startFaces, here: steps.step },

@@ -166,11 +166,12 @@ export function pillOf(
 
 /**
  * *Back to Panels*, alone at the foot of the step that was opened from there, with no job in hand. The marks
- * on the map keep clear of it (`useClearOfBack`).
+ * on the map keep clear of it (`useClearOfBack`). While Line up the picture or Match a corner is open,
+ * it has the foot.
  */
-function backPillOf(studio: SteadyStudio, words: StudioCanvasWords): ReactNode {
-  const { leadsBack, moves } = studio.panels;
-  return leadsBack ? (
+function backPillOf({ panels, lineUp }: SteadyStudio, words: StudioCanvasWords): ReactNode {
+  const { leadsBack, moves } = panels;
+  return leadsBack && !lineUp.sheet.open ? (
     <span data-back-pill>
       <Button variant="primary" size="md" onClick={moves.comeBack}>
         {words.panel.backToPanels}

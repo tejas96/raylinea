@@ -7,7 +7,7 @@ import type {
 } from '@raylinea/contracts';
 import { checksumSha256Of, FILE_UPLOAD_LINK_SECONDS } from '@raylinea/domain';
 import type { ApiClient } from '../client/client';
-import { createCreationKeys } from '../client/creation-key';
+import { type CreationKeys, createCreationKeys } from '../client/creation-key';
 import {
   DataError,
   NetworkError,
@@ -32,7 +32,8 @@ export interface FileToStore
 export interface FileRepository {
   /**
    * Declares the file, sends its bytes straight to the store and confirms them. The same file sent
-   * again after a failure carries the same key, so it resumes the row the first send made.
+   * again after a failure carries the same key, so it resumes the row the first send made. An equal
+   * file sent while the first is on its way is a file of its own: a plan's two blank pieces.
    */
   store(file: FileToStore): Promise<StoredFile>;
   /** A short-lived link to a confirmed file. */
@@ -40,25 +41,29 @@ export interface FileRepository {
 }
 
 export function createFileRepository(api: ApiClient): FileRepository {
-  const creationKeys = createCreationKeys();
+  const keysFor = fileKeys();
   return {
     async store({ bytes, ...subject }) {
+      const body = {
+        ...subject,
+        byteSize: bytes.byteLength,
+        checksumSha256: checksumSha256Of(bytes),
+      };
+      const { keys, ended } = keysFor(JSON.stringify(body));
+      let stored = false;
       try {
-        const body = {
-          ...subject,
-          byteSize: bytes.byteLength,
-          checksumSha256: checksumSha256Of(bytes),
-        };
-        const declared = await api.file.declare({ body, headers: creationKeys.headersFor(body) });
+        const declared = await api.file.declare({ body, headers: keys.headersFor(body) });
         if (declared.status !== 201) throw toApiError(declared);
         const { file, upload } = declared.body;
         if (upload !== null) await sendToStore(upload, bytes);
         const confirmed = await api.file.complete({ params: { id: file.id } });
         if (confirmed.status !== 200) throw toApiError(confirmed);
-        creationKeys.settle();
+        stored = true;
         return confirmed.body;
       } catch (error) {
         throw normalizeClientError(error);
+      } finally {
+        ended(stored);
       }
     },
     async downloadUrl(id, signal) {
@@ -70,6 +75,27 @@ export function createFileRepository(api: ApiClient): FileRepository {
         throw normalizeClientError(error);
       }
     },
+  };
+}
+
+/**
+ * The creation key of each file, by what it declares: held from its first send until it is stored, so
+ * each of the pieces sent side by side resumes its own row. An equal file sent while the first is on
+ * its way takes a key of its own, held by nobody.
+ */
+function fileKeys() {
+  const held = new Map<string, CreationKeys>();
+  const sending = new Set<string>();
+  return (sent: string) => {
+    if (sending.has(sent)) return { keys: createCreationKeys(), ended: () => {} };
+    const keys = held.get(sent) ?? createCreationKeys();
+    held.set(sent, keys);
+    sending.add(sent);
+    const ended = (stored: boolean) => {
+      sending.delete(sent);
+      if (stored) held.delete(sent);
+    };
+    return { keys, ended };
   };
 }
 

@@ -101,7 +101,7 @@ export function useLidarScan(input: {
   const fitting = input.fitting && scan === 'in';
   // The straight-down photo: the sky picture route's, the same read the picture panel shows.
   const photoQuery = useQuery({
-    queryKey: [...queryKeys.studio.design(tenantId, input.designId), 'sky-picture', true],
+    queryKey: queryKeys.studio.skyPicture(tenantId, input.designId, true),
     queryFn: ({ signal }) =>
       repositories.studio.skyPicture(input.designId, signal, 'straight_down'),
     enabled: tenantId !== '' && live,
