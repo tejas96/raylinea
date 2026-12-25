@@ -1,9 +1,14 @@
 import type { Metadata } from 'next';
-import type { ReactNode } from 'react';
 
-export const metadata: Metadata = { title: 'Raylinea' };
+export const metadata: Metadata = {
+  title: 'Raylinea',
+};
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html lang="en">
       <body>{children}</body>
