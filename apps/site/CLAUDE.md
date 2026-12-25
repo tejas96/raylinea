@@ -25,7 +25,7 @@ in `app/`. Keep canonical URLs on individual pages so each route points to itsel
   Preserve the query during redirects and verify equivalent rules on a static host. Pass a locale returned by `languages(page)` to
   `href`. Use real links and keep only approved public selections on language changes.
   Push deliberate changes once, restore on Back and keep drag state local until release.
-- Copy `messages/en.json` to a canonical locale filename, translate the values, set the native
+- Copy `i18n/messages/en.json` to a canonical locale filename, translate the values, set the native
   label and direction, then rebuild. Draft packs stay private. Set status to `published` after
   review. A pack may list unavailable non-home page keys in `locale.unavailable` and omit
   their message groups. Check new scripts, long labels and RTL in both themes.

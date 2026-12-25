@@ -3,8 +3,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { notFound } from 'next/navigation';
 import { createTranslator } from 'next-intl';
-import english from '../messages/en.json';
 import { defaultLocale, type Page, pages } from '../routing/links';
+import english from './messages/en.json';
 import { type Messages, object, validateMessages } from './validate';
 
 type Pack = {
@@ -16,7 +16,9 @@ type Pack = {
 };
 
 function readPack(file: string, code: string): Pack | undefined {
-  const data: unknown = JSON.parse(readFileSync(join(process.cwd(), 'messages', file), 'utf8'));
+  const data: unknown = JSON.parse(
+    readFileSync(join(process.cwd(), 'i18n', 'messages', file), 'utf8'),
+  );
   if (!object(data) || !object(data.locale)) throw new Error('Missing locale header');
   const { label, dir, status, unavailable = [] } = data.locale;
   if (typeof label !== 'string' || !label.trim() || (dir !== 'ltr' && dir !== 'rtl')) {
@@ -58,7 +60,7 @@ function discover() {
     }
     paths.add(slug);
   }
-  const files = readdirSync(join(process.cwd(), 'messages'))
+  const files = readdirSync(join(process.cwd(), 'i18n', 'messages'))
     .filter((file) => file.endsWith('.json'))
     .sort();
   for (const file of files) {

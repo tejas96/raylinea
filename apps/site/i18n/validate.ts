@@ -1,5 +1,5 @@
 import { type MessageFormatElement, parse, TYPE } from '@formatjs/icu-messageformat-parser';
-import type english from '../messages/en.json';
+import type english from './messages/en.json';
 
 export type Messages = typeof english.messages;
 
