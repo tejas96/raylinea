@@ -154,6 +154,7 @@ export function feetOf(
       scopesOn(made, foot.pick.row, PART_SCOPES),
       foot.scope,
       (hand) => hand.feet !== undefined,
+      made.rows[foot.pick.row]?.rows[0],
     ),
   };
 }

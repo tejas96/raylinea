@@ -32,6 +32,8 @@ import type { SteelFollowScreen } from './steel-follow-view';
 export function useSteelFollow(input: {
   readonly here: boolean;
   readonly document: StudioDocument | null;
+  /** A change is held for a question: its rows are not gone before the answer, so nothing is counted. */
+  readonly asking: boolean;
   readonly editable: boolean;
   readonly latest: { readonly current: History<StudioDocument> | null };
   /** A quiet write: shown, saved for an editor, never an Undo step. */
@@ -40,10 +42,10 @@ export function useSteelFollow(input: {
   /** The design's own steel, as the maker answered it: the rows lit are drawn from it. */
   readonly answer: SteelAnswer | null;
 }): { readonly screen: SteelFollowScreen; readonly lit: SteelPartsDrawn | null } {
-  const { here, document, foot, answer } = input;
+  const { here, document, asking, foot, answer } = input;
   const away = useMemo(
-    () => (document === null ? NO_STEEL_AWAY : steelAwayOf(document)),
-    [document],
+    () => (document === null || asking ? NO_STEEL_AWAY : steelAwayOf(document)),
+    [document, asking],
   );
   const count = steelAwayCount(away);
   // A reader's × puts the note away for this opening only: nothing is saved for them.

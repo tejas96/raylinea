@@ -14,6 +14,7 @@ import {
   type StudioDocument,
   steelSectionName,
   steelSizeOf,
+  tablesAmong,
 } from '@raylinea/domain';
 import {
   barKindOf,
@@ -110,7 +111,7 @@ export function shapeSheetOf(input: {
   const lead = made.rows[pick.row]?.rows[0];
   if (part === null || bar === null || lead === undefined) return null;
   const size = made.sizes[barSizeKey(made.bars, bar)] ?? null;
-  const { rows, keep } = partRowsOf(input.document?.steel, lead, part);
+  const { rows, keep } = partRowsOf(input.document, lead, part);
   const { kgFrom, kgNow } = input;
   const shown = partScopesShown(
     scopesOn(made, pick.row, SIZED_SCOPES[part]),
@@ -210,9 +211,10 @@ export function heightSheetOf(input: {
     const leg = legs.find((one) => one.end === end);
     return leg === undefined ? null : (made.bars.long[leg.bar] ?? 0);
   };
-  const rows = panelsOf(ready.design.document).rows;
-  const all = rowsNumberHeld(ready, 'low', metres, true);
-  const shown = partScopesShown(HEIGHT_SCOPES, scope, all.length);
+  const { document } = ready.design;
+  const { rows } = panelsOf(document);
+  const all = tablesAmong(document, rowsNumberHeld(ready, 'low', metres, true));
+  const shown = partScopesShown(HEIGHT_SCOPES, scope, all);
   const shade = rowsShadeOf(ready, rows, shown.on === 'all');
   return {
     number: rowNameOf(pick.row),
@@ -228,7 +230,7 @@ export function heightSheetOf(input: {
         : figureOf(made, axis, { line: pick.line, side }, metres, row.tilt.degrees),
     scope: shown.on === 'all' ? 'all' : 'row',
     scopes: shown.scopes,
-    rows: all.length,
+    rows: all,
     shaded: shade?.rows ?? null,
   };
 }

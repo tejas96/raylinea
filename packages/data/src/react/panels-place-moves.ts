@@ -52,10 +52,15 @@ function setupOf(
   const roof = asks.roofs.find((one) => one.roof.id === on);
   const count = rows.filter((row) => row.on === on).reduce((sum, row) => sum + panelsIn(row), 0);
   const { want } = state.card;
-  const byPerson = want?.from === 'person' || want?.from === 'typed';
-  const { none: _none, lie: _lie, ...kept } = chosen;
+  // With the number untouched, it is still that person's who set it before.
+  const byPerson =
+    want == null
+      ? before?.want.setBy === 'person'
+      : want.from === 'person' || want.from === 'typed';
+  const { none: _none, lie: _lie, way, ...kept } = chosen;
   return {
     ...kept,
+    ...(way === undefined ? {} : { way }),
     on,
     kind,
     hold: roof?.hold ?? 'blocks',
@@ -68,6 +73,8 @@ function setupOf(
 function laidOf(document: StudioDocument, context: PlaceContext): PanelsLaid | null {
   const { card, panel, asks, state } = context;
   if (card === null || card.count === 0 || panel === null) return null;
+  // Every row stays and none on offer is new: there is nothing to change. *More room* has its own rows.
+  if (card.view.page === 'offer' && card.view.change?.rests != null) return null;
   const own = panelKindFrom(panel, aKey());
   const kind: PanelKind = kindHeld(document, own) ?? own;
   // A person's row with the new panel in its place is still that row.

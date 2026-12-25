@@ -130,7 +130,7 @@ const RADIANS = Math.PI / 180;
 const MEET_M = 0.05;
 
 /** A row's panels from its middle: how far they reach along it, and up their tilt; `null` for a panel gone. */
-function reachOf({ kind, way, across, up, gap }: RowDraft, kinds: readonly PanelKind[]) {
+export function rowReachOf({ kind, way, across, up, gap }: RowDraft, kinds: readonly PanelKind[]) {
   const spec = kinds.find(({ id }) => id === kind)?.spec;
   const size = spec === undefined ? null : panelSizeOf(spec, way);
   if (size === null) return null;
@@ -142,7 +142,7 @@ function reachOf({ kind, way, across, up, gap }: RowDraft, kinds: readonly Panel
 
 /** A row as the one behind: its reach, and the way it looks and tilts, worked out once for every front. */
 function backOf(row: RowDraft, kinds: readonly PanelKind[]) {
-  const reach = reachOf(row, kinds);
+  const reach = rowReachOf(row, kinds);
   if (reach === null) return null;
   const turn = row.turnDeg * RADIANS;
   return {
@@ -166,7 +166,7 @@ function besideOf(
   if (each.on !== row.on || each.way === row.way) return 0;
   if (Math.abs(each.turnDeg - row.turnDeg) > 0.1 || each.tilt.degrees !== row.tilt.degrees)
     return 0;
-  const front = reachOf(each, kinds);
+  const front = rowReachOf(each, kinds);
   if (front === null) return 0;
   const east = each.at.east - row.at.east;
   const north = each.at.north - row.at.north;

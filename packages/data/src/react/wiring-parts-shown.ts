@@ -121,6 +121,8 @@ export type BoxesNote =
   | { readonly kind: 'refused'; readonly why: NotLaid }
   /** The press could not be worked out. */
   | { readonly kind: 'failed' }
+  /** The share came out as the wiring that stands. */
+  | { readonly kind: 'same' }
   | { readonly kind: 'fault'; readonly fault: FaultShown };
 
 export interface BoxesView {

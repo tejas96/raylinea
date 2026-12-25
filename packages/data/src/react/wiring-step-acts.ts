@@ -19,7 +19,7 @@ import { handTaken } from './wiring-bar-view';
 import { type WiringActs, wiringChange } from './wiring-now';
 import type { ModelRow } from './wiring-offer-shown';
 import type { WiringFootShown, WiringMoves } from './wiring-screen-view';
-import { batteriesTaken } from './wiring-share-ask';
+import { batteriesTaken, handStaying } from './wiring-share-ask';
 
 type StepActs = Pick<
   WiringMoves,
@@ -240,7 +240,7 @@ export function wiringStepActs(input: {
     renewKeep: (keep) => {
       if (over?.kind !== 'renew') return;
       dispatch({ type: 'close' });
-      run(over.then, keep ? handTaken(wiring, over.then) : []);
+      run(over.then, keep ? handStaying(wiring, over.then) : []);
     },
     leave: () => {
       letGo();

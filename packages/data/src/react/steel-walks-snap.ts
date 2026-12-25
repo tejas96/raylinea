@@ -138,17 +138,14 @@ export function drawnDraftOf(input: {
 
 /** The rows a walkway runs beside, by number, the first two. */
 function rowsBeside(site: WalkSite, on: string, line: readonly GroundPoint[]): readonly number[] {
-  return site.rows
-    .filter(
-      (row) =>
-        row.on === on &&
-        row.ring.some((p) =>
-          line.some((at) => Math.hypot(p.east - at.east, p.north - at.north) <= NEAR_ROW_M),
-        ),
-    )
-    .map((row) => row.number)
-    .sort((a, b) => a - b)
-    .slice(0, 2);
+  const beside = site.rows.filter(
+    (row) =>
+      row.on === on &&
+      row.ring.some((p) =>
+        line.some((at) => Math.hypot(p.east - at.east, p.north - at.north) <= NEAR_ROW_M),
+      ),
+  );
+  return [...new Set(beside.map((row) => row.number))].sort((a, b) => a - b).slice(0, 2);
 }
 
 /**

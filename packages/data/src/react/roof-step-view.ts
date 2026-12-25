@@ -42,9 +42,10 @@ export interface RoofMoves {
   draw(): void;
   /**
    * Draw a roof from these corners, ready for Close shape: a stair or lift room the Objects step
-   * found, its outline from the scan (owner ruling).
+   * found, its outline from the scan (owner ruling), or `thing`, by id, made a roof. `false` while the
+   * picture is on its way: nothing is drawn yet.
    */
-  drawFrom(corners: readonly GroundPoint[]): void;
+  drawFrom(corners: readonly GroundPoint[], thing?: string): boolean;
   /** The magnet turned on or off: the pick follows the person to every device. */
   toggleMagnet(): void;
   /** Alt held or let go on a desktop: the magnet rests while it is held. */

@@ -1,5 +1,6 @@
 import type { Roof, StudioDocument } from './document';
 import type { GroundPoint } from './ground';
+import { objectTaken } from './objects-edit';
 import { draftClose } from './roof-draw';
 import { withoutRoof } from './roof-gone';
 import { belongsTo, roofKindOf } from './roof-kind';
@@ -127,17 +128,29 @@ function joinedAs(
   return { state: idle(said, joined), commit };
 }
 
-/**
- * A closed roof stands at once, placed by how it meets the roofs already standing: only this roof
- * is placed. Where two sloped roofs of one material would cut through each other, it joins the
- * roof it meets by itself, and its chips can part them.
- */
+/** A shape closed: its roof stands, and a thing it was drawn from goes, in one change. */
 export function closed(
   state: RoofStepState,
   event: Event<'close'>,
   document: StudioDocument,
 ): RoofStepOutcome {
   if (state.kind !== 'drawing') return stay(state);
+  const outcome = roofClosed(state, event, document);
+  const { commit } = outcome;
+  if (commit === null || state.thing === undefined) return outcome;
+  return { ...outcome, commit: objectTaken(commit, state.thing) };
+}
+
+/**
+ * A closed roof stands at once, placed by how it meets the roofs already standing: only this roof
+ * is placed. Where two sloped roofs of one material would cut through each other, it joins the
+ * roof it meets by itself, and its chips can part them.
+ */
+function roofClosed(
+  state: Extract<RoofStepState, { kind: 'drawing' }>,
+  event: Event<'close'>,
+  document: StudioDocument,
+): RoofStepOutcome {
   const close = draftClose(state.corners, document.roofs, event.id, event.tracedOn, event.ghost);
   if (close.kind === 'refused') return stay({ ...state, refused: close.refusal });
   // The first roof keeps the picture it was drawn on.

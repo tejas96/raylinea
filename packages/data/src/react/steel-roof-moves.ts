@@ -23,6 +23,7 @@ import {
   steelRelaid,
   steelSizeOf,
   tentSideOf,
+  withTables,
 } from '@raylinea/domain';
 import { barCodeOf, legEndOf, type SteelAnswer } from '@raylinea/domain/studio-kernel';
 import type { PanelsCommit } from './panels-commit';
@@ -255,7 +256,7 @@ export function steelRoofMoves(context: RoofMovesContext): SteelRoofMoves {
       const raise = context.raise();
       if (raise !== null)
         void context.commitPanels((now) =>
-          steelRelaid(rowsRaised(now, raise.rows, raise.toM), raise.rows),
+          steelRelaid(rowsRaised(now, raise.rows, raise.toM), withTables(now, raise.rows)),
         );
     },
     fitRibs: () => {

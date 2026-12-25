@@ -31,8 +31,8 @@ export interface RemoveView {
 export interface RenewView {
   /** The strings they made or changed. */
   readonly strings: readonly StringChip[];
-  /** They may stay; an offer with fewer panels keeps none. */
-  readonly stay: boolean;
+  /** Those of them that may stay: not one whose inverter goes, and none in an offer with fewer panels. */
+  readonly stay: readonly StringChip[];
   /** The batteries that go with their inverters: where those strings stay, and where all is made new. */
   readonly batteries: { readonly keep: BatteriesGo; readonly all: BatteriesGo };
 }

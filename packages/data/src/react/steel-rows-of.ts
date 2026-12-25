@@ -22,6 +22,7 @@ import {
   type SteelRowAsk,
   type SteelRowMade,
   steelAsksOf,
+  steelTablesOf,
   tableRailsOf,
   tablesKgOf,
 } from '@raylinea/domain/studio-kernel';
@@ -71,18 +72,23 @@ const tablePanels = (document: StudioDocument | null, { rows }: SteelRowMade): n
     .reduce((sum, one) => sum + filledCells(one).length, 0);
 
 /**
- * The switch of a sheet: what *All rows* reaches — shown only where it reaches more than the one
- * row — and the rows that keep their own.
+ * The switch of a sheet: how many tables *All rows* reaches — shown only where it reaches more than the
+ * one — and those that keep their own.
  */
 export function scopeOf(
   document: StudioDocument | null,
   scopes: readonly PartScope[],
   on: PartScope,
   own: (hand: SteelHand) => boolean,
+  /** The row in hand: *All rows* changes it too, whatever it had of its own. */
+  inHand: string | undefined,
 ): SteelScopeView {
-  const rows = document?.steel?.rows ?? [];
-  const keep = rows.filter((row) => row.hand && handSidesOf(row.hand).some(own)).length;
-  return { ...partScopesShown(scopes, on, rows.length), rows: rows.length, keep };
+  const steel = document?.steel;
+  const leads = document && steel ? new Set(steelTablesOf(document, steel).leads) : new Set();
+  const keep = (steel?.rows ?? []).filter(
+    ({ row, hand }) => row !== inHand && leads.has(row) && hand && handSidesOf(hand).some(own),
+  ).length;
+  return { ...partScopesShown(scopes, on, leads.size), rows: leads.size, keep };
 }
 
 /**
@@ -160,7 +166,13 @@ export function rowSheetOf(
   const hand = all ? undefined : own.hand;
   const { span, end } = numbersOf(frame, hand, all);
   const apart = apartOf(row);
-  const scope = scopeOf(document, ['row', 'all'], foot.scope, (one) => one.spanM !== undefined);
+  const scope = scopeOf(
+    document,
+    ['row', 'all'],
+    foot.scope,
+    (one) => one.spanM !== undefined,
+    own.row,
+  );
   return {
     table,
     name: rowNameOf(table),

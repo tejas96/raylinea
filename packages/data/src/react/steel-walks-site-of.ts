@@ -15,6 +15,7 @@ import {
   rowLayOf,
   type SteelWalk,
   type StudioDocument,
+  tableNumbersOf,
   type WalkCount,
   type WalkGuard,
   type WalkId,
@@ -87,10 +88,13 @@ function roofsOf(input: SiteInput, sites: readonly SteelRoofSite[]): WalkRoof[] 
 function rowsLaidOf(document: StudioDocument) {
   const panels = document.panels;
   if (panels === undefined) return [];
+  const numbers = tableNumbersOf(document);
   return panels.rows.flatMap((row, i) => {
     const kind = panels.kinds.find((one) => one.id === row.kind);
     const size = kind === undefined ? null : panelSizeOf(kind.spec, row.way);
-    return size === null ? [] : [{ row, number: i + 1, lay: rowLayOf(row, size) }];
+    return size === null
+      ? []
+      : [{ row, number: numbers.get(row.id) ?? i + 1, lay: rowLayOf(row, size) }];
   });
 }
 

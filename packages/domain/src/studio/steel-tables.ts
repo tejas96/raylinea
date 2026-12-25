@@ -7,8 +7,9 @@ import type { SteelHand, StudioSteel } from './steel';
 /**
  * The steel's tables: each row with steel is a table, but rows that stand as one table of
  * two ways (`tableFrontsOf`) are one, a row of its front line leading. The maker makes them in the order
- * of `steel.rows`, and a row's number — as All steel, the notes, the leg plan, a row's sheets and the
- * question before its steel is lost all say it — is its table's place among them, from 1.
+ * of the roofs, and on a roof in the order of its panel rows, whatever frame they stand on, so a row's
+ * number — as All steel, the notes, the leg plan, a row's sheets and the question before its steel is lost
+ * all say it: its table's place among them, from 1 — stays the same when its frame changes.
  */
 
 type Fronts = ReadonlyMap<PanelRow, readonly TableFront<PanelRow>[]>;
@@ -190,12 +191,39 @@ export function steelTablesOf(document: StudioDocument, steel: StudioSteel): Ste
     if (row === undefined || frame === undefined || kind === undefined) return false;
     return frames.has(frame) && roofs.has(row.on) && panelSizeOf(kind.spec, row.way) !== null;
   };
-  const leads = [...new Set(steel.rows.map((row) => leadOf.get(row.row) ?? row.row))];
-  return { leads: leads.filter(made), joined, leadOf };
+  const roofAt = new Map(document.roofs.map((roof, at) => [roof.id, at]));
+  const placeOf = new Map(rows.map((row, at) => [row.id, { roof: roofAt.get(row.on) ?? 0, at }]));
+  const ofRow = (id: string) => placeOf.get(id) ?? { roof: 0, at: 0 };
+  const leads = [...new Set(steel.rows.map((row) => leadOf.get(row.row) ?? row.row))]
+    .filter(made)
+    .map((id) => ({ id, ...ofRow(id) }))
+    .sort((a, b) => a.roof - b.roof || a.at - b.at)
+    .map(({ id }) => id);
+  return { leads, joined, leadOf };
 }
 
 /** A row's number among the steel's tables, from 1; `null` where it stands in none. */
 export function steelRowNumberOf(tables: SteelTables, row: string): number | null {
   const at = tables.leads.indexOf(tables.leadOf.get(row) ?? row);
   return at < 0 ? null : at + 1;
+}
+
+/** How many tables these rows are: the rows of one table count once. */
+export const tablesCount = (tables: SteelTables, rows: readonly string[]): number =>
+  new Set(rows.map((row) => tables.leadOf.get(row) ?? row)).size;
+
+/**
+ * The number of every panel row, by its id, as the studio says it: its table's among the steel's, and
+ * past them all, one each, the rows in none, so no two of them share a number.
+ */
+export function tableNumbersOf(document: StudioDocument): ReadonlyMap<string, number> {
+  const tables = document.steel === undefined ? null : steelTablesOf(document, document.steel);
+  let past = tables?.leads.length ?? 0;
+  return new Map(
+    (document.panels?.rows ?? []).map(({ id }) => {
+      const number = tables === null ? null : steelRowNumberOf(tables, id);
+      if (number === null) past += 1;
+      return [id, number ?? past];
+    }),
+  );
 }

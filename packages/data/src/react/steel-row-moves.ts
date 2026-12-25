@@ -1,9 +1,9 @@
 import {
   type BoltTo,
+  type HandPart,
   isSteelPurlinCount,
   type RodFloor,
   type RowsTo,
-  rodMovedBy,
   rowsWithLines,
   STEEL_FALL_IN,
   STEEL_PURLIN_COUNTS,
@@ -12,14 +12,13 @@ import {
   type SteelStepEvent,
   type SteelStepState,
   type StudioDocument,
-  safetyHeightSet,
-  safetyRemoved,
   steelBeamDropped,
   steelBeamMoved,
   steelBoltSet,
   steelBraceSet,
   steelBracesSet,
   steelFloorsSaid,
+  steelFollowsFrame,
   steelFootSet,
   steelHoldSet,
   steelJoinsSet,
@@ -39,7 +38,7 @@ import { footChosen, footUnder } from './steel-joints-of';
 import { steelRowAt } from './steel-number-of';
 import { pickSideOf } from './steel-pick';
 import { rowOpened } from './steel-rails-of';
-import { firstRodOf } from './steel-rod-of';
+import { steelRodMoves } from './steel-rod-moves';
 import type { SteelRowsMoves } from './steel-rows-moves-view';
 import { type RowsSource, rowSheetOf, tableAsksOf } from './steel-rows-of';
 
@@ -109,6 +108,18 @@ export function steelRowMoves(context: {
     if (line === null) return { rows: [lead], side };
     return { at: { row: lead, lines: table.lines, line, end, mid, side } };
   };
+  /** Under *All rows* the row in hand goes with the others, whatever it had of its own for the part. */
+  const inHandToo = (
+    next: StudioDocument | null,
+    to: RowsTo | BoltTo,
+    source: RowsSource,
+    part: HandPart,
+  ) => {
+    if (to !== 'all' || next === null) return next;
+    const table = foot?.kind === 'row' ? foot.row : foot && 'pick' in foot ? foot.pick?.row : null;
+    const lead = table == null ? undefined : leadOf(source, table);
+    return lead === undefined ? next : steelFollowsFrame(next, lead, part);
+  };
   /** A frame's spacing as its pack starts it: legs people walk under stand wider apart. */
   const spanStart = (document: StudioDocument, source: RowsSource) => (frame: SteelFrame) => {
     const ids = new Set(
@@ -129,7 +140,6 @@ export function steelRowMoves(context: {
     if (target === null) return;
     if (commit((now) => make(now, target)) && gone) dispatch({ type: 'close' });
   };
-  const rodId = foot?.kind === 'rod' ? foot.id : null;
 
   return {
     openRow: (table, fromList) => dispatch(rowOpened(context.source().made, table, fromList)),
@@ -139,7 +149,8 @@ export function steelRowMoves(context: {
         const to = rowsTo(source);
         if (to === null) return now;
         const spaced = again ? steelSpacedAgain(now, rowsWithLines(now, to)) : now;
-        return steelNumberSet(spaced, to, number, metres, spanStart(now, source));
+        const next = steelNumberSet(spaced, to, number, metres, spanStart(now, source));
+        return inHandToo(next, to, source, number === 'span' ? 'spanM' : 'endM');
       }),
     purlins: (by) =>
       commit((now, source) => {
@@ -149,20 +160,23 @@ export function steelRowMoves(context: {
         const n = Math.min(most + by, Math.max(...STEEL_PURLIN_COUNTS));
         if (to === null || !isSteelPurlinCount(n)) return now;
         const asks = tableAsksOf({ ...source, document: now }, to === 'all' ? [] : to);
-        return steelPurlinsSet(now, to, n, (row) => {
+        const next = steelPurlinsSet(now, to, n, (row) => {
           const ask = asks.get(row);
           return ask === undefined ? null : purlinPlacesOf(ask, n);
         });
+        return inHandToo(next, to, source, 'purlins');
       }),
     braces: (way) =>
       commit((now, source) => {
         const to = rowsTo(source);
-        return to === null ? now : steelBracesSet(now, to, way === 'rule' ? null : way);
+        if (to === null) return now;
+        const next = steelBracesSet(now, to, way === 'rule' ? null : way);
+        return inHandToo(next, to, source, 'braces');
       }),
     shield: (on) =>
       commit((now, source) => {
         const to = rowsTo(source);
-        return to === null ? now : steelShieldSet(now, to, on);
+        return to === null ? now : inHandToo(steelShieldSet(now, to, on), to, source, 'shield');
       }),
     openBolt: (joint, side) =>
       dispatch({ type: 'open_bolt', joint, ...(side === undefined ? {} : { side }) }),
@@ -172,7 +186,8 @@ export function steelRowMoves(context: {
         const row = foot?.kind === 'joint' ? foot.pick.row : -1;
         const frame = steelRowAt(source.document, source.made, row)?.frame;
         if (to === null || frame === undefined) return now;
-        return steelBoltSet(now, to, joint, boltChosen(source.facts, joint, frame, size));
+        const next = steelBoltSet(now, to, joint, boltChosen(source.facts, joint, frame, size));
+        return inHandToo(next, to, source, { joint });
       }),
     foot: (choice, blockMm) =>
       commit((now, source) => {
@@ -181,7 +196,7 @@ export function steelRowMoves(context: {
         if (to === null || under === null) return now;
         const next = footChosen(source.facts, under, choice, blockMm);
         const hold = to !== 'all' && 'at' in to ? null : choice === 'bolt' ? 'bolted' : 'blocks';
-        return steelFootSet(now, to, next, hold);
+        return inHandToo(steelFootSet(now, to, next, hold), to, source, 'feet');
       }),
     slab: (mm, has) =>
       commit((now, source) => {
@@ -262,26 +277,13 @@ export function steelRowMoves(context: {
       onPart(true, (now, target) =>
         target.kind === 'beam' ? steelBeamDropped(now, target.row, target.beam) : now,
       ),
-    rodBy: (east, north) =>
-      commit((now) =>
-        rodId === null ? now : rodMovedBy(now, rodId, { east, north }, context.rodFloor),
-      ),
-    rodHeight: (metres) =>
-      commit((now) =>
-        rodId === null ? now : safetyHeightSet(now, { kind: 'rod', id: rodId }, metres),
-      ),
-    rodDrop: () => {
-      const id = rodId;
-      if (id !== null && commit((now) => safetyRemoved(now, { kind: 'rod', id })))
-        dispatch({ type: 'close' });
-    },
     holdPanels: (hold) => commit((now) => steelHoldSet(now, hold)),
     openJointOf: (pick) => dispatch({ type: 'open_joint', pick, fromPart: true }),
     openFeetOf: (pick) => dispatch({ type: 'open_feet', pick, fromPart: true }),
-    openRod: (picked) => {
-      const id = picked ?? firstRodOf(context.source().document);
-      if (id !== null) dispatch({ type: 'open_rod', id });
-    },
+    ...steelRodMoves({
+      ...{ state, dispatch, commit, rodFloor: context.rodFloor },
+      document: () => context.source().document,
+    }),
   };
 }
 

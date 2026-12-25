@@ -18,7 +18,12 @@ import {
   steelSaidOf,
   steelUnweighed,
 } from '@raylinea/domain';
-import { barCodeOf, type SteelAnswer, tableRailsOf } from '@raylinea/domain/studio-kernel';
+import {
+  barCodeOf,
+  type SteelAnswer,
+  steelTablesOf,
+  tableRailsOf,
+} from '@raylinea/domain/studio-kernel';
 import type { SteelKitCounted } from './steel-card-view';
 import { blockFeetOf } from './steel-feet-count';
 import type { SteelBarView, SteelShown } from './steel-screen-view';
@@ -115,14 +120,20 @@ export function kitCountedOf(
   return kits.length === 0 ? null : { lines, ...partsOf(kits) };
 }
 
-/** The rows of the design with steel, each with its frame, roof, hold and low edge: none gone with its panels. */
+/** The rows of the design with steel, each with its table, frame, roof, hold and low edge: none gone with its panels. */
 function rowsWithSteel(document: StudioDocument, steel: StudioSteel) {
   const rows = new Map((document.panels?.rows ?? []).map((row) => [row.id, row]));
+  const { leadOf } = steelTablesOf(document, steel);
   return steel.rows.flatMap((own) => {
     const row = rows.get(own.row);
     return row === undefined
       ? []
-      : [{ frame: own.frame, roof: row.on, hold: row.hold, lowM: row.low.metres }];
+      : [
+          {
+            ...{ table: leadOf.get(own.row) ?? own.row, frame: own.frame },
+            ...{ roof: row.on, hold: row.hold, lowM: row.low.metres },
+          },
+        ];
   });
 }
 
@@ -139,22 +150,18 @@ function legNotes(answer: SteelAnswer) {
   return { moved, stuck };
 }
 
-/** The rows on a frame the maker found no way to make. */
-const rowsNotMade = ({ made }: Pick<SteelAnswer, 'made'>): number =>
-  made.rows.reduce(
-    (sum, { notes, rows }) =>
-      notes.reduce((of, { kind }) => (kind === 'not_made' ? of + rows.length : of), sum),
-    0,
-  );
+/** The tables the maker found no way to make. */
+const tablesNotMade = ({ made }: Pick<SteelAnswer, 'made'>): number =>
+  made.rows.filter(({ notes }) => notes.some(({ kind }) => kind === 'not_made')).length;
 
-/** The rows of panels with no steel: none was given, a hand took it off, or the maker could not make it. */
+/** The tables the maker could not make, and the rows of panels with no steel: none given, or taken off. */
 export function bareRowsOf(
   answer: Pick<SteelAnswer, 'made'>,
   document: StudioDocument,
   steel: StudioSteel,
 ): number {
   const rows = document.panels?.rows ?? [];
-  return rowsNotMade(answer) + rows.length - rowsWithSteel(document, steel).length;
+  return tablesNotMade(answer) + rows.length - rowsWithSteel(document, steel).length;
 }
 
 /** What the figures read beside the maker's answer. */
@@ -193,7 +200,7 @@ export function steelFiguresOf(
     moved: counts.moved,
     stuck: counts.stuck,
     // A row with no steel whose roof takes a frame has its own note: only one that takes none is here.
-    notMade: rowsNotMade(got) + steelRowsNoFrame(document, steel, facts),
+    notMade: tablesNotMade(got) + steelRowsNoFrame(document, steel, facts),
     looks: stands ? steelLooksOf(document, facts) : [],
     stands,
     ...(tied === null ? {} : { tied }),

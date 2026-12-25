@@ -1,6 +1,6 @@
 import { cornerRoom, ROOFS_MAX, type Roof, type StudioDocument } from './document';
 import type { GroundPoint } from './ground';
-import { withoutRoof } from './roof-gone';
+import { roofGoneWith, withoutRoof } from './roof-gone';
 import { roofWithItsParts } from './roof-kind';
 import { roofPlaced } from './roof-move';
 import { roofNameOf } from './roof-names';
@@ -114,7 +114,7 @@ export function deleted(
   const was = roof === null ? null : roofNameOf(document, roof);
   if (roof === null || was === null) return stay(state);
   return {
-    state: idle({ kind: 'roof_deleted', was }, null),
+    state: idle({ kind: 'roof_deleted', was, gone: roofGoneWith(document, roof) }, null),
     commit: withoutRoof(document, roof, event.facts),
   };
 }

@@ -22,14 +22,18 @@ function say(message: SiteMapSaid): void {
 export interface SiteMapHost {
   /** The point the host asked the map to show; `null` until its first message. */
   readonly point: GeoPoint | null;
+  /** How many times the host asked: the same point again still moves the map back to it. */
+  readonly shown: number;
   /** The map came to rest at a new centre. */
   moved(point: GeoPoint): void;
   /** The map did not load. */
   failed(): void;
 }
 
-/** The point the host last asked for. The page has one map, so one value holds it. */
-let shown: GeoPoint | null = null;
+/** What the host last asked for. The page has one map, so one value holds it. */
+type Asked = Pick<SiteMapHost, 'point' | 'shown'>;
+const NOT_ASKED: Asked = { point: null, shown: 0 };
+let asked = NOT_ASKED;
 
 /**
  * Listens for the host's messages. Android's web view delivers a message on the document, iOS's on
@@ -39,7 +43,7 @@ function listen(changed: () => void): () => void {
   const heard = (event: Event) => {
     const show = readSiteMapMessage(siteMapShowSchema, (event as MessageEvent).data);
     if (show === null) return;
-    shown = show.point;
+    asked = { point: show.point, shown: asked.shown + 1 };
     changed();
   };
   window.addEventListener('message', heard);
@@ -56,10 +60,10 @@ function listen(changed: () => void): () => void {
  * map to draw, and the host is told so at once: nothing failed, and a retry would not help.
  */
 export function useSiteMapHost(drawable: boolean): SiteMapHost {
-  const point = useSyncExternalStore(
+  const { point, shown } = useSyncExternalStore(
     listen,
-    () => shown,
-    () => null,
+    () => asked,
+    () => NOT_ASKED,
   );
   // Said after the listener above is on: the host answers `ready` with the point.
   useEffect(() => {
@@ -67,6 +71,7 @@ export function useSiteMapHost(drawable: boolean): SiteMapHost {
   }, [drawable]);
   return {
     point,
+    shown,
     moved: (at) => say({ v: SITE_MAP_BRIDGE_VERSION, kind: 'moved', point: at }),
     failed: () => say({ v: SITE_MAP_BRIDGE_VERSION, kind: 'failed' }),
   };

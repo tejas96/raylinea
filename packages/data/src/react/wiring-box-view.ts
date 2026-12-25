@@ -86,14 +86,14 @@ const EVEN_SHARE = 0.9;
 /** What the last press of − or + did beside the number itself; else what is wrong with one of them. */
 function noteOf(
   works: WiringWorks,
-  counted: WiringCounted | 'failed' | null,
+  counted: WiringCounted | 'failed' | 'same' | null,
   models: readonly InverterOffered[],
 ): BoxesNote | null {
   const named = (key: string | null | undefined) => {
     const model = models.find((one) => one.key === key);
     return model === undefined ? null : { key: model.key, name: inverterNamed(model) };
   };
-  if (counted === 'failed') return { kind: 'failed' };
+  if (typeof counted === 'string') return { kind: counted };
   if (counted !== null && !counted.answer.ok) return { kind: 'refused', why: counted.answer.why };
   // What cannot be speaks first, then what the site does not allow, then what would only be cheaper.
   const faults = faultsShown(works).filter((each) => BOX_FAULTS.has(each.fault.kind));
@@ -132,7 +132,7 @@ export function boxesViewOf(
     /** What a share over so many inverters says: the most this roof feeds. */
     readonly now: WiringCounted | null;
     /** The last press of − or +, while its wiring is the one that stands. */
-    readonly last: WiringCounted | 'failed' | null;
+    readonly last: WiringCounted | 'failed' | 'same' | null;
     readonly working: boolean;
     /** The number pressed last, while its share is worked out. */
     readonly aim: number | null;

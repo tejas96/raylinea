@@ -38,6 +38,18 @@ function mostOf(rows: readonly PanelRow[], kinds: readonly PanelKind[]): PanelOf
   return most === undefined || most.count === 0 ? null : panelOfDesign(most.kind);
 }
 
+/** Why a new layout would change nothing: every row there stays, and no new one is on offer; `null` with none there. */
+function restsOf(
+  here: readonly PanelRow[],
+  { kept }: CardAsks,
+  rows: readonly RowDraft[],
+): CardChange['rests'] {
+  if (here.length === 0) return null;
+  const stays = new Set<RowDraft>(kept.stays);
+  if (!here.every((row) => stays.has(row)) || !rows.every((row) => stays.has(row))) return null;
+  return here.every((row) => row.locked === true) ? 'locked' : 'kept';
+}
+
 export function changeOf(input: {
   readonly card: PanelsStepState['card'];
   readonly document: StudioDocument;
@@ -50,6 +62,8 @@ export function changeOf(input: {
     readonly groundOf: (row: RowDraft) => RowGround;
     readonly count: number;
     readonly kwp: number;
+    /** So many fit there. */
+    readonly fits: number;
   } | null;
 }): CardChange | null {
   const { card, document, scene, asks, panel, next } = input;
@@ -80,6 +94,8 @@ export function changeOf(input: {
     ...{ what: card.changes, from },
     roofs: options.length < 2 ? null : { on: card.on, options },
     keeps: asks.kept.own === 0 ? null : { on: card.keep, count: asks.kept.own },
+    rests: card.changes === 'layout' && next !== null ? restsOf(here, asks, next.rows) : null,
+    fitsOnly: card.changes === 'panel' && next !== null && next.fits < from ? next.fits : null,
     now: {
       ...{ panel: mostOf(here, kinds), count: from, kwp: kwpShown(kwOf(here, kinds)) },
       panels: quads(rows),

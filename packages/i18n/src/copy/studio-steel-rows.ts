@@ -159,6 +159,9 @@ const SPLIT = {
   why: /*i18n*/ {
     id: 'The two halves of the house move apart and back. No bar may cross. The two rows stand {apart} apart there.',
   },
+  off: /*i18n*/ {
+    id: '{count, plural, one {Then # panel no longer fits.} other {Then # panels no longer fit.}}',
+  },
   notHere: /*i18n*/ { id: 'The joint is not here' },
   split: /*i18n*/ { id: 'Split it: {first} + {second}' },
 } as const;
@@ -268,6 +271,8 @@ export function studioSteelRowsWords(t: T) {
     split: {
       title: (number: number) => t(SPLIT.title, { number }),
       why: (apart: string) => t(SPLIT.why, { apart }),
+      /** Panels that have no place once the row is split. */
+      off: (count: number) => t(SPLIT.off, { count }),
       notHere: t(SPLIT.notHere),
       split: (first: number, second: number) => t(SPLIT.split, { first, second }),
     },

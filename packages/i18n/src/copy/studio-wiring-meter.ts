@@ -13,6 +13,8 @@ const METER = {
   three: /*i18n*/ { id: '3-phase' },
   threeWires: /*i18n*/ { id: '4 wires come in' },
   bill: /*i18n*/ { id: 'It is on the electricity bill. We ask it once.' },
+  meterAll: /*i18n*/ { id: 'This changes the customer’s meter for all their designs.' },
+  loadAll: /*i18n*/ { id: 'This changes the customer’s load for all their designs.' },
 } as const;
 
 /** Why the site's save did not land, and what to do then. */
@@ -58,7 +60,10 @@ export function studioWiringMeterWords(t: T) {
     oneWires: t(METER.oneWires),
     three: t(METER.three),
     threeWires: t(METER.threeWires),
-    bill: t(METER.bill),
+    /** Where the meter is read. `known`: it is answered already, so another answer is a change of the customer's own. */
+    bill: (known: boolean): TranslatedText =>
+      known ? assembled(`${t(METER.bill)} ${t(METER.meterAll)}`) : t(METER.bill),
+    meterAll: t(METER.meterAll),
     notSaved: (why: keyof typeof NOT_SAVED) => t(NOT_SAVED[why]),
     phases: {
       title: (kw: string) => t(PHASES.title, { kw }),
@@ -70,10 +75,13 @@ export function studioWiringMeterWords(t: T) {
     load: {
       title: (load: string, kw: string) => t(LOAD.title, { load, kw }),
       ask: (kw: string) => t(LOAD.ask, { kw }),
-      /** `lastPasses`: fewer panels may still add up to a little more than the bill allows. */
+      /**
+       * What the company counts, and that the load is the customer's own. `lastPasses`: fewer panels may
+       * still add up to a little more than the bill allows.
+       */
       counted: (counts: LoadCounted, lastPasses: boolean): TranslatedText => {
-        const said = t(COUNTED[counts]);
-        return lastPasses && counts !== 'inverter' ? assembled(`${said} ${t(LOAD.last)}`) : said;
+        const last = lastPasses && counts !== 'inverter' ? [t(LOAD.last)] : [];
+        return assembled([t(COUNTED[counts]), ...last, t(METER.loadAll)].join(' '));
       },
     },
   };

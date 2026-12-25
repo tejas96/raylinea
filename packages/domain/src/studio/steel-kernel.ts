@@ -89,4 +89,5 @@ export { steelPiecesOf } from './steel-maker-pieces';
 export { purlinCountsOf, purlinPlacesOf } from './steel-maker-purlins';
 export { placeOf } from './steel-maker-run';
 export { steelSiteOf } from './steel-maker-site';
+export { splitRoomed } from './steel-split-room';
 export { steelTablesOf } from './steel-tables';

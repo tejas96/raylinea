@@ -12,7 +12,13 @@ import { Button, IconButton, Pressable, ShellGlyph, useFormat } from '@raylinea/
 import { type ReactNode, type Ref, useEffect, useState } from 'react';
 import { type FootUndo, StudioFootUndo } from './StudioFootUndo';
 import { AskRow } from './StudioSteelAskRow';
-import { CardSaid, ChangeSpan, useChangeLeads, useChangeYes } from './StudioSteelCardChange';
+import {
+  CardSaid,
+  ChangeSpan,
+  ChangeStands,
+  useChangeLeads,
+  useChangeYes,
+} from './StudioSteelCardChange';
 import { StudioSteelKit } from './StudioSteelKit';
 import { roofsWord, StudioSteelLines, StudioSteelNone } from './StudioSteelLines';
 import { Working } from './StudioSteelTile';
@@ -304,6 +310,7 @@ export function StudioSteelCard({
         {changing !== null && facts.phone ? change?.keep : null}
         <StudioSteelTurn card={card} moves={moves} words={words.steel} />
         <div className="hg-steel-card-rows">
+          {changing === null ? null : <ChangeStands change={changing} words={words.steel} />}
           <CardSaid card={card} moves={moves} roofs={roofs} words={words.steel} />
           <AskRow card={card} roofs={roofs} words={words} units={units} />
           <NotesRow card={card} moves={moves} words={words} units={units} />

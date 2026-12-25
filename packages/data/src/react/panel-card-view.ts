@@ -106,6 +106,9 @@ export interface NothingFits extends RoofTight {
   readonly heightInDoubt: boolean;
 }
 
+/** How the panels lie on a sloped roof, as its switch offers it; `best`: nobody chose, so the layout may mix both. */
+export type PanelWayPick = 'best' | 'upright' | 'sideways';
+
 export interface PanelCardView {
   readonly page: 'offer' | 'more';
   /** Every line of the page stands in its pictures' place. */
@@ -141,8 +144,11 @@ export interface PanelCardView {
     readonly options: readonly KnownHold[];
     readonly flat: boolean;
   } | null;
-  /** Upright or along the roof, on sloped roofs; `null` on flat ones, and before a layout. */
-  readonly ways: 'upright' | 'sideways' | null;
+  /**
+   * Upright, along the roof, or whichever fits the most, on sloped roofs; `null` on flat ones, and before a
+   * layout. `now`: `null` where the roofs differ: a way was chosen for one and not the same for the next.
+   */
+  readonly ways: { readonly now: PanelWayPick | null } | null;
   /** The rows that stand there and what the card changes of them; `null` for the first ones. */
   readonly change: CardChange | null;
   readonly count: number;

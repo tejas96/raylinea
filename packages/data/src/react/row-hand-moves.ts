@@ -11,6 +11,7 @@ import {
   rowMovedTo,
   rowReplaced,
   rowSplit,
+  rowStopSaid,
   rowsAdded,
   rowsGone,
   rowsLetGo,
@@ -78,8 +79,8 @@ export function rowHandMoves(context: HandContext): {
     rows.length > 0 && commit((now) => rowsMoved(now, rows));
   /** A change that fits, kept; one that does not, refused with its reason. */
   const keepSet = ({ changes, stop }: RowsDrawn): void => {
-    says(stop);
-    if (changes.length > 0) commit((now, rules) => rowsRemade(now, changes, rules));
+    const kept = changes.length > 0 && commit((now, rules) => rowsRemade(now, changes, rules));
+    says(rowStopSaid(stop, kept));
   };
   /** Nothing is done to a row a person locked, but to free it. */
   const open = (act: (at: HandReady) => void): void => {

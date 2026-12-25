@@ -1,7 +1,6 @@
 import type { PanelMarketFacts } from '../format/panel-facts';
 import type { StudioDocument } from './document';
 import { objectsOf } from './objects-edit';
-import { holdAt } from './panel-holds';
 import { type PanelSize, panelSizeOf, panelsIn, type RowGround, rowLayOf } from './panel-rows';
 import { rowsWithout } from './panel-rows-cut';
 import type { PanelRow, StudioPanels } from './panels';
@@ -211,19 +210,4 @@ export function lowOver(
   if (object === undefined || keepsItsSky(object)) return null;
   const lowM = Math.ceil((object.height.metres + facts.overLidM) * CM) / CM;
   return lowM <= facts.walkUnderMaxM ? lowM : null;
-}
-
-/** *Raise the row over it*: these rows with their low edge at a height. */
-export function rowsRaised(
-  document: StudioDocument,
-  rows: ReadonlySet<string>,
-  lowM: number,
-): StudioDocument {
-  const panels = panelsOf(document);
-  const raised = panels.rows.map((row) =>
-    rows.has(row.id) && row.low.metres < lowM
-      ? { ...row, hold: holdAt(row.hold, lowM), low: { metres: lowM, setBy: 'person' as const } }
-      : row,
-  );
-  return { ...document, panels: { ...panels, rows: raised } };
 }

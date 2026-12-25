@@ -143,20 +143,26 @@ export const concreteKgOf = (m3: number): number => Math.round(m3 * CONCRETE_KG_
 /** Over this free height under the panels an engineer draws the frame. */
 export const TALL_FRAME_M = 2;
 
+/** A row of panels as the notes read it. */
+interface NoteRow {
+  readonly roof: string;
+  readonly hold: PanelHold;
+  readonly lowM: number;
+}
+
 /** What the notes are worked out from: the rows with steel, what a person said of the floors, the steel made. */
 export interface SteelNotesInput {
-  readonly rows: readonly {
-    readonly roof: string;
-    readonly hold: PanelHold;
-    readonly lowM: number;
-  }[];
+  readonly rows: readonly (NoteRow & {
+    /** The row that leads its table (`steelTablesOf`): the rows of one table are said as one. */
+    readonly table: string;
+  })[];
   readonly floors: readonly SteelFloor[];
   /** Blocks the steel stands on, and their concrete. */
   readonly blocks: { readonly count: number; readonly concreteM3: number };
   /** Lines of legs the maker moved off a thing, and legs with no free place. */
   readonly moved: number;
   readonly stuck: number;
-  /** Rows of the design no maker of this build makes. */
+  /** Tables of the design no maker of this build makes, and rows whose roof takes no frame. */
   readonly notMade: number;
   /** What the design's own steel leaves to put right (`steelLooksOf`); none for a steel on offer. */
   readonly looks: readonly SteelLookNote[];
@@ -189,8 +195,6 @@ export function steelNoteKeyOf(note: SteelCardNote): string {
   }
   return note.kind;
 }
-
-type NoteRow = SteelNotesInput['rows'][number];
 
 /** A row an engineer draws: walked under, or standing over 2 m. */
 const tallRow = (row: NoteRow): boolean => row.hold === 'walk_under' || row.lowM > TALL_FRAME_M;
@@ -252,17 +256,12 @@ const OPEN_ON: Readonly<
 };
 
 /** The rows a note a person answers is about, in the design's order: its *Set it* opens the first. */
-export function steelNoteRows(
+export function steelNoteRows<Row extends NoteRow>(
   kind: SteelNoteSet,
-  input: Pick<SteelNotesInput, 'rows' | 'floors'>,
-): readonly NoteRow[] {
-  const open = OPEN_ON[kind];
-  return input.rows.filter((row) =>
-    open(
-      row,
-      input.floors.find((floor) => floor.on === row.roof),
-    ),
-  );
+  input: { readonly rows: readonly Row[]; readonly floors: readonly SteelFloor[] },
+): readonly Row[] {
+  const floorOf = (row: Row) => input.floors.find((floor) => floor.on === row.roof);
+  return input.rows.filter((row) => OPEN_ON[kind](row, floorOf(row)));
 }
 
 /**
@@ -284,6 +283,10 @@ function stormNote({ tied, blockFeet, stands }: SteelNotesInput): SteelCardNote[
   return [{ kind: 'cyclones', why: tied, ...blockFeet, start: !stands }];
 }
 
+/** How many tables these rows are. */
+const tablesIn = (rows: SteelNotesInput['rows']): number =>
+  new Set(rows.map(({ table }) => table)).size;
+
 /** Every note of the steel, the most serious first. */
 export function steelNotesOf(input: SteelNotesInput): readonly SteelCardNote[] {
   const { rows, blocks } = input;
@@ -297,8 +300,8 @@ export function steelNotesOf(input: SteelNotesInput): readonly SteelCardNote[] {
     ...(input.stands ? drilledNotes(input.faults) : []),
     ...stormNote(input),
   ];
-  if (beamsUnknown.length > 0) notes.push({ kind: 'beams', rows: beamsUnknown.length });
-  if (tall.length > 0) notes.push({ kind: 'tall', rows: tall.length });
+  if (beamsUnknown.length > 0) notes.push({ kind: 'beams', rows: tablesIn(beamsUnknown) });
+  if (tall.length > 0) notes.push({ kind: 'tall', rows: tablesIn(tall) });
   if (slabUnknown.size > 0) notes.push({ kind: 'slab', roofs: slabUnknown.size });
   if (blocks.count > 0) {
     notes.push({ kind: 'blocks', count: blocks.count, kg: concreteKgOf(blocks.concreteM3) });

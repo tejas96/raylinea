@@ -34,4 +34,7 @@ export const batteriesSaid = (
 export const notSharedSaid = (
   why: NonNullable<WiringScreen['notShared']>,
   { box }: StudioCanvasWords['wiring'],
-): TranslatedText => (why === 'failed' ? box.note.failed : box.note.noMore);
+): TranslatedText => {
+  if (why === 'same') return box.note.same;
+  return why === 'failed' ? box.note.failed : box.note.noMore;
+};

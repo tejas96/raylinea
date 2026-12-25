@@ -27,6 +27,8 @@ export function steelOfferMoves(context: {
    * the card shows for it.
    */
   readonly asNow: () => boolean;
+  /** The rows *Keep the rows I changed* is off on: the yes gives up what a hand changed there. */
+  readonly given: () => ReadonlySet<string>;
   /** The yes is open on the card as drawn (`SteelCardView.yesState`, after the turn's own rule). */
   readonly yesOpen: () => boolean;
   /** The card stands by itself: the design has no steel yet, and × did not put it aside. */
@@ -47,12 +49,13 @@ export function steelOfferMoves(context: {
       if (!context.yesOpen()) return;
       const source = context.source();
       // Worked out again from the newest design, as the card's own steel is: what it showed, it writes.
+      const said = { kind: 'given', rows: context.given() } as const;
       const used = context.commit((now) => {
         const lines = cardLinesOf(now, cardFactsOf(source, now));
         const steel = cardSteelOf(now, source, lines, state.picks, context.asNow());
         if (steel === null) return null;
         return steelPickUsed(now, steel, source.formats.panels, lines);
-      });
+      }, said);
       if (used) dispatch({ type: 'used' });
     },
     closeCard,

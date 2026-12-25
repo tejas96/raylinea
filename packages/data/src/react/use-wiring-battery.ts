@@ -24,9 +24,8 @@ import type { InverterOffered } from './inverter-kind-of';
 import type { PanelGround } from './use-panel-design';
 import { useWiringAsk } from './use-wiring-ask';
 import { useWiringBatteries } from './use-wiring-catalog';
-import { handTaken } from './wiring-bar-view';
 import { type BatteryRoom, samePick, specOf, standingPick } from './wiring-battery-shown';
-import { shareAskOf } from './wiring-share-ask';
+import { handStaying, shareAskOf } from './wiring-share-ask';
 
 /** The batteries of the catalog for one inverter, and the wiring with the one a person looks at. */
 export interface WiringBatteryRead {
@@ -136,7 +135,7 @@ function useHybridSwap({
     if (hybrid === null || box === null || on === null || wiring === null) return null;
     const one = wiring.boxes.length > 1 ? box : null;
     const then = { to: 'model', key: hybrid, count: 1, one } as const;
-    return shareAskOf(on, wiring, then, handTaken(wiring, then), models ?? []);
+    return shareAskOf(on, wiring, then, handStaying(wiring, then), models ?? []);
   }, [hybrid, box, on, wiring, models]);
   const { answer, coming, failed } = useWiringAsk('count', ground, ask, tries);
   // The answer before this one is of another inverter.

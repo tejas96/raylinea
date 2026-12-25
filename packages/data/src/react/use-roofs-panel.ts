@@ -116,7 +116,8 @@ export function useRoofsPanel({
         copyRoof(roof);
       },
       deleteRow: (roof) => {
-        send({ kind: 'deleted', left: Math.max(0, (document?.roofs.length ?? 0) - 1) });
+        // The line at the foot names all that went, with its Undo beside it.
+        send({ kind: 'close_all' });
         deleteRoof(roof);
       },
     },

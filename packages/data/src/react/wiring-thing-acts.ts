@@ -5,7 +5,6 @@ import {
   cableHandSet,
   cableNamed,
   cableNameOf,
-  cablesSized,
   dieselSet,
   exportSet,
   factTyped,
@@ -57,12 +56,8 @@ export function wiringThingActs(
   };
   return {
     cableSize: (mm2) => {
-      if (cable === null) return;
-      wiringChange(acts, (wiring) => {
-        const strings = wiring.strings.map(({ id }) => cableNameOf({ of: 'string', string: id }));
-        // One drum is bought for all strings, so one size is picked for all of them.
-        return cablesSized(wiring, cableNamed(cable)?.of === 'string' ? strings : [cable], mm2);
-      });
+      // The size is of the cable the card names; one size for them all is picked on its line of the BOM.
+      if (cable !== null) wiringChange(acts, (wiring) => cableHandSet(wiring, cable, { mm2 }));
     },
     cableBend: (points) => {
       if (cable !== null) wiringChange(acts, (wiring) => cableHandSet(wiring, cable, { points }));

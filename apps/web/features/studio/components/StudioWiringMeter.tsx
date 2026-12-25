@@ -71,7 +71,7 @@ export function StudioWiringMeter({
       now={now === null ? null : now === 1 ? 'one' : 'three'}
       part="meter"
       title={meter.which}
-      hint={meter.bill}
+      hint={meter.bill(now !== null)}
       note={<NotSaved {...{ facts, failure }} />}
       onClose={moves.close}
       onChoose={(key) => moves.phase(PHASES[key])}
@@ -108,6 +108,7 @@ export function StudioWiringPhases({
       {...{ facts, choices, pending }}
       part="phases"
       title={meter.phases.title(facts.say.kw(mostKw))}
+      hint={meter.meterAll}
       note={<NotSaved {...{ facts, failure }} />}
       onClose={moves.close}
       onChoose={moves.fitPhases}

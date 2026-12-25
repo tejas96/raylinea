@@ -17,11 +17,11 @@ import type { RoofMaterial } from './roof-material';
 
 /** A roof's choices made on the card, over what its setup holds. */
 export type RoofChoice = Partial<
-  Pick<
-    PanelSetup,
-    'hold' | 'lie' | 'way' | 'shady' | 'closer' | 'over' | 'levelWith' | 'sidesOff' | 'none'
-  >
->;
+  Pick<PanelSetup, 'hold' | 'lie' | 'shady' | 'closer' | 'over' | 'levelWith' | 'sidesOff' | 'none'>
+> & {
+  /** `undefined`: whichever way fits the most again, where the design keeps a choice. */
+  readonly way?: PanelSetup['way'] | undefined;
+};
 
 /** How many panels are wanted, and what the number came from: that says what a new panel does to it. */
 export type PanelWant =

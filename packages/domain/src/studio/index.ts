@@ -167,6 +167,7 @@ export {
 } from './roof-move';
 export { penCrossOf, penCrossSpansOf } from './roof-pen-cross';
 export { historyWithRiders, withRiders } from './roof-riders';
+export type * from './roof-said';
 export {
   between,
   CORNER_GAP_M,
@@ -203,11 +204,7 @@ export { gripCorner, roofStepAfter } from './roof-step';
 export {
   type CornerRef,
   ROOF_STEP_START,
-  type RoofApart,
-  type RoofBecame,
   type RoofGrip,
-  type RoofPlacing,
-  type RoofSaid,
   type RoofStepEvent,
   type RoofStepOutcome,
   type RoofStepState,

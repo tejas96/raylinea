@@ -40,6 +40,10 @@ const CHANGE = {
   titleOn: /*i18n*/ { id: '{roof} · Change the steel?' },
   asNow: /*i18n*/ { id: 'As now' },
   asNowSaid: /*i18n*/ { id: 'Keep the steel as now: {kg}, {legs}' },
+  /* The rows changed by hand are let go: the frame stays, its steel is made again. */
+  anew: /*i18n*/ { id: 'Same frame, made new' },
+  anewSaid: /*i18n*/ { id: 'Make the steel new on the same frame: {kg}, {legs}' },
+  stands: /*i18n*/ { id: 'Now: {kg}, {legs}' },
   noneYet: /*i18n*/ { id: 'No steel yet' },
   noneYetSaid: /*i18n*/ { id: 'As now: no steel yet' },
   legs: /*i18n*/ {
@@ -89,6 +93,10 @@ export function studioSteelCardWords(t: T) {
       asNow: t(CHANGE.asNow),
       /** A screen reader's *As now*: `kg` and `legs` already in the reader's words. */
       asNowSaid: (kg: string, legs: string) => t(CHANGE.asNowSaid, { kg, legs }),
+      /** *As now* with the rows changed by hand let go, and what stands there now. */
+      anew: t(CHANGE.anew),
+      anewSaid: (kg: string, legs: string) => t(CHANGE.anewSaid, { kg, legs }),
+      stands: (kg: string, legs: string) => t(CHANGE.stands, { kg, legs }),
       /** *As now* on a roof that has no steel. */
       noneYet: t(CHANGE.noneYet),
       noneYetSaid: t(CHANGE.noneYetSaid),

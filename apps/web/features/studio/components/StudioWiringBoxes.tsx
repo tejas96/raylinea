@@ -72,6 +72,7 @@ function Note({ note, view, facts }: { note: BoxesNote; view: BoxesView; facts: 
   if (note.kind === 'refused') {
     return <WiringNote tone="amber" title={said.noMore} line={said.noMoreWhy} />;
   }
+  if (note.kind === 'same') return <WiringNote tone="info" title={said.same} line={null} />;
   if (note.kind === 'failed') return <WiringFailed facts={facts} />;
   const { tone } = note.fault;
   const { title, line } = words.wiring.fault.said(note.fault, view.boxes.length, say);

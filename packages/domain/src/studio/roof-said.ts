@@ -1,6 +1,8 @@
 import type { Roof } from './document';
 import type { GroundPoint } from './ground';
 import type { EditRefusal } from './roof-check';
+import type { RoofGoneWith } from './roof-gone';
+
 import type { RoofFacts } from './roof-levels';
 import type { RoofMaterial } from './roof-material';
 import type { HoleFitter, MeetChoice, RoofMeeting, RoofPlace } from './roof-meeting';
@@ -101,8 +103,10 @@ export type RoofSaid =
       /** What the roof is called; absent, it is said by its place in the design. */
       readonly name?: RoofName;
     }
+  /** A drawing stopped with corners placed or lines left loose; Undo takes it up again. */
+  | { readonly kind: 'drawing_stopped' }
   /** A roof deleted, with what stood on it; Undo brings it back. `was`: what it was called. */
-  | { readonly kind: 'roof_deleted'; readonly was?: RoofName }
+  | { readonly kind: 'roof_deleted'; readonly was: RoofName; readonly gone: RoofGoneWith }
   /** A typed roof placed (part c): on the sky picture it is dragged onto the house next. */
   | {
       readonly kind: 'placed';

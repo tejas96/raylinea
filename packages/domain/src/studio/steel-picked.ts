@@ -310,7 +310,8 @@ export function steelRowsHeld(
 
 /**
  * The design with the chosen steel, in one change: its rows as the steel holds them (`steelRowsHeld`),
- * each row's sum taken again after it.
+ * each row's sum taken again after it. Rows held as they were stay the very same rows: the yes changed
+ * the steel alone.
  */
 export function steelPickUsed(
   document: StudioDocument,
@@ -331,7 +332,7 @@ export function steelPickUsed(
   const byEngineer = byEngineerRelaid(steel.byEngineer, panels.rows, rows, kinds);
   return {
     ...document,
-    panels: { ...panels, rows },
+    ...(held === document ? {} : { panels: { ...panels, rows } }),
     steel: { ...steel, rows: relaid, ...(byEngineer === undefined ? {} : { byEngineer }) },
   };
 }

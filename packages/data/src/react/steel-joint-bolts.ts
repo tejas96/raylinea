@@ -190,8 +190,12 @@ export function jointOf(
     bolts,
     clampNm: clamp?.bolt.torqueNm ?? null,
     open,
-    scope: scopeOf(document, scopesOn(made, foot.pick.row, PART_SCOPES), foot.scope, (hand) =>
-      (hand.bolts ?? []).some((one) => one.joint === (foot.bolt ?? one.joint)),
+    scope: scopeOf(
+      document,
+      scopesOn(made, foot.pick.row, PART_SCOPES),
+      foot.scope,
+      (hand) => (hand.bolts ?? []).some((one) => one.joint === (foot.bolt ?? one.joint)),
+      made.rows[foot.pick.row]?.rows[0],
     ),
   };
 }

@@ -19,6 +19,9 @@ const CHANGE = {
   moved: /*i18n*/ { id: 'Moved by you' },
   mixed: /*i18n*/ { id: 'Two panels in one design.' },
   again: /*i18n*/ { id: 'The rows are placed again.' },
+  fitsFewer: /*i18n*/ { id: 'Only {count, number} of these fit here.' },
+  kept: /*i18n*/ { id: 'All your rows are kept. Turn this off to see other layouts.' },
+  locked: /*i18n*/ { id: 'These rows are locked.' },
   now: /*i18n*/ { id: 'Now: {panel}' },
   next: /*i18n*/ { id: 'New: {panel}' },
   numbers: /*i18n*/ { id: 'Your catalog has newer numbers for {panel}.' },
@@ -39,8 +42,16 @@ export function studioPanelsChangeWords(t: T) {
     changeYes: t(CHANGE.yes),
     changeNo: t(CHANGE.no),
     movedByYou: t(CHANGE.moved),
-    /** What another panel brings: a second model in the design, else new rows. */
-    panelBrings: (mixed: boolean) => t(mixed ? CHANGE.mixed : CHANGE.again),
+    /** What another panel brings: fewer panels, a second model in the design; with neither, new rows. */
+    panelBrings: (mixed: boolean, only: number | null): readonly TranslatedText[] => {
+      const news = [
+        ...(only === null ? [] : [t(CHANGE.fitsFewer, { count: only })]),
+        ...(mixed ? [t(CHANGE.mixed)] : []),
+      ];
+      return news.length === 0 ? [t(CHANGE.again)] : news;
+    },
+    /** Why another layout changes nothing: every row there stays. */
+    layoutRests: (why: 'locked' | 'kept') => t(CHANGE[why]),
     changeSide: (side: 'now' | 'next', panel: string) => t(CHANGE[side], { panel }),
     news: (what: 'numbers' | 'ended', panel: string) => t(CHANGE[what], { panel }),
     newsUse: t(CHANGE.use),

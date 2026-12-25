@@ -71,6 +71,7 @@ export { steelFramedNew } from './steel-rows-framed';
 export type * from './steel-said';
 export * from './steel-section-name';
 export { type CardLinePick, linesPickedOf } from './steel-step-roofs';
+export { tableNumbersOf } from './steel-tables';
 export * from './steel-tape';
 export * from './steel-taps';
 export * from './steel-usual';

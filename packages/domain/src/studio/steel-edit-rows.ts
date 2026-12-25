@@ -11,6 +11,8 @@ import {
   type SteelBracesWord,
   type SteelFrame,
   type SteelHand,
+  type SteelJoint,
+  type SteelPart,
   type TentSide,
 } from './steel';
 import { handEmpty, handWasOf, steelRowNumberSet, toMm, withHand } from './steel-edit';
@@ -75,6 +77,46 @@ export function steelHandsChanged(
   });
   return changed ? { ...document, steel: { ...steel, rows: next } } : document;
 }
+
+/** One thing a hand may say for its row in place of the frame: a number, a word, a joint's bolts, a part's size. */
+export type HandPart =
+  | 'spanM'
+  | 'endM'
+  | 'braces'
+  | 'shield'
+  | 'purlins'
+  | 'feet'
+  | { readonly joint: SteelJoint }
+  | { readonly sized: SteelPart };
+
+/** A hand that says nothing of a part any more, not even an empty list; `null` where it said nothing of it. */
+function withoutPart(hand: SteelHand, part: HandPart): SteelHand | null {
+  if (typeof part === 'string') {
+    if (hand[part] === undefined) return null;
+    const { [part]: _gone, ...rest } = hand;
+    return rest;
+  }
+  if ('joint' in part) {
+    const { bolts = [], ...rest } = hand;
+    const left = bolts.filter((one) => one.joint !== part.joint);
+    if (left.length === bolts.length) return null;
+    return left.length === 0 ? rest : { ...rest, bolts: left };
+  }
+  const { sizes = [], ...rest } = hand;
+  const left = sizes.filter((one) => one.part !== part.sized);
+  if (left.length === sizes.length) return null;
+  return left.length === 0 ? rest : { ...rest, sizes: left };
+}
+
+/**
+ * The row in hand under *All rows*: what it had of its own for the part goes, so it follows its frame with
+ * the others. A row that is not in hand keeps its own.
+ */
+export const steelFollowsFrame = (
+  document: StudioDocument,
+  row: string,
+  part: HandPart,
+): StudioDocument => steelHandsChanged(document, [row], (hand) => withoutPart(hand, part), null);
 
 /** The design with every frame as `change` makes it; the same document where none changes. */
 export function steelFramesChanged(

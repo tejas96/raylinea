@@ -100,7 +100,7 @@ export function useStudioScreen(designId: string, formats: FormatPack): StudioSc
   const [lidarView, lidarAct] = useReducer(lidarViewAfter, LIDAR_START); // this opening's
   const steps = useStepInHand(document);
   const site = useSiteHeights({
-    ...{ ...opening, designId, ready, facts, change, pin, editable, steps, lidarView },
+    ...{ ...opening, designId, ready, facts, change, system, pin, editable, steps, lidarView },
   });
   const { sky, picture } = useStudioPicture(designId, document, opening, site.photoWaits);
   const stamp = drawnStampOf(stampOf(picture), opening.plainSky.stamp, document, site.automatic);
@@ -216,7 +216,7 @@ export function useStudioScreen(designId: string, formats: FormatPack): StudioSc
     ...{ roof, sheet, place, panel, stairs, sun, numbers, latest, change, faces, undoRedo, lidar },
     ...{ session, documentQuery, queue, see, draw, step, act, roofSheet, road, closeFull },
     ...{ setPictureSeen, picturesOpen, setPicturesOpen, lineUp, view, own },
-    ...{ steps, toStep, stepBack: later.stepBack, tripBack: later.tripBack },
+    ...{ steps, toStep, stepBack: later.stepBack, tripBack: later.tripBack, steelAsk },
     panelsOpen: later.footOpen || steelAsk !== null,
     measure: measure.screen,
   });

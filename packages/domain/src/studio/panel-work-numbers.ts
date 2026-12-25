@@ -5,16 +5,24 @@ import { highestLowOf, holdAt, liesOnSlope, risesOver } from './panel-holds';
 import { startHoldOf } from './panel-room';
 import { rowSurfaceOf } from './panel-stand';
 import { laidIn, shadesHeater } from './panel-sun-side';
+import { rowTablesIn } from './panel-tables';
 import { winterShadeOf } from './panel-winter-gap';
-import {
-  movesFrom,
-  passes,
-  type RowInLine,
-  rowsInLine,
-  rowsShifted,
-  sameLine,
-} from './panel-work-lines';
+import { movesFrom, passes, rowsInLine, rowsShifted } from './panel-work-lines';
 import type { HandReady } from './panel-work-ready';
+import {
+  cm,
+  eachChanged,
+  inLine,
+  leadLowFor,
+  movedToGap,
+  nextTo,
+  numberMovesMany,
+  overLeadOf,
+  person,
+  SLACK_M,
+  tablesInLine,
+  withMates,
+} from './panel-work-tables';
 import type { PanelRow } from './panels';
 import { panelsOf } from './panels-edit';
 import type { RowNumber, RowNumberShown, RowShade, RowStop } from './row-hand';
@@ -30,35 +38,6 @@ const LOW_MIN_M = 0.05;
 const GAP_MAX_M = 0.1;
 const BETWEEN_MAX_M = 5;
 const STEP = { tilt: 1, low: 0.05, lowLying: 0.01, between: 0.05, gap: 0.005 } as const;
-
-/** A row's place on the lines of the row in hand. */
-function inLine(ready: HandReady, rows: readonly PanelRow[]): readonly RowInLine[] {
-  const { row, design } = ready;
-  const like = rows.filter((each) => each.on === row.on && sameLine(each.turnDeg, row.turnDeg));
-  return rowsInLine(like, panelsOf(design.document).kinds, fillFrame(row.turnDeg));
-}
-
-/** The row the gap is read to: the one behind it, which it shades, else the one in front; `null` with none. */
-function nextTo(ready: HandReady, row: PanelRow) {
-  const { document } = ready.design;
-  const others = panelsOf(document).rows.filter((each) => each.id !== row.id);
-  const lined = inLine(ready, [...others, row]);
-  const own = lined.find((each) => each.row.id === row.id);
-  if (own === undefined) return null;
-  const near = lined.filter((each) => each !== own && passes(each, own));
-  const ahead = near
-    .map((each) => own.front - each.front - each.deepM)
-    .filter((gap) => gap >= -SLACK_M);
-  const behind = near
-    .map((each) => each.front - own.front - own.deepM)
-    .filter((gap) => gap >= -SLACK_M);
-  if (behind.length > 0) return { gapM: Math.max(0, Math.min(...behind)), way: -1 } as const;
-  if (ahead.length > 0) return { gapM: Math.max(0, Math.min(...ahead)), way: 1 } as const;
-  return null;
-}
-const SLACK_M = 0.02;
-
-const cm = (metres: number) => Math.round(metres * 100) / 100;
 
 /**
  * The row at another height: too tall for its blocks it is bolted down, and low again it stands on blocks
@@ -82,6 +61,8 @@ export function rowNumbersOf(ready: HandReady, row: PanelRow): readonly RowNumbe
   const { sloped, design } = ready;
   const next = sloped ? null : nextTo(ready, row);
   const low = row.low.metres;
+  // Of a table's row behind, the slider goes as far as the front of its table may.
+  const upM = overLeadOf(ready);
   const tilt = row.tilt.degrees;
   const numbers: (RowNumberShown | null)[] = [
     sloped
@@ -90,8 +71,8 @@ export function rowNumbersOf(ready: HandReady, row: PanelRow): readonly RowNumbe
     {
       key: 'low',
       value: low,
-      min: Math.min(LOW_MIN_M, low),
-      max: Math.max(highestLowOf(row.hold, design.panel), low),
+      min: Math.min(LOW_MIN_M + upM, low),
+      max: Math.max(highestLowOf(row.hold, design.panel) + upM, low),
       step: row.hold === 'flat_on' ? STEP.lowLying : STEP.low,
     },
     next === null
@@ -114,8 +95,6 @@ export function rowNumbersOf(ready: HandReady, row: PanelRow): readonly RowNumbe
   return numbers.filter((number) => number !== null);
 }
 
-const person = { setBy: 'person' } as const;
-
 /** A row with one of its own numbers changed, its middle where it was. */
 function withNumber(
   ready: HandReady,
@@ -127,18 +106,6 @@ function withNumber(
   const metres = { metres: Math.round(value * 1000) / 1000, ...person };
   if (key !== 'low') return { ...row, ...person, gap: metres };
   return atHeight(ready, row, metres);
-}
-
-/** The row in hand with a number changed, wherever that brings it. */
-function changedAlone(ready: HandReady, key: RowNumber, value: number): PanelRow {
-  const { row } = ready;
-  if (key !== 'between') return withNumber(ready, row, key, value);
-  const next = nextTo(ready, row);
-  if (next === null) return row;
-  const { back } = fillFrame(row.turnDeg);
-  const by = (value - next.gapM) * next.way;
-  const at = { east: row.at.east + back.east * by, north: row.at.north + back.north * by };
-  return { ...row, ...person, at: { east: cm(at.east), north: cm(at.north) } };
 }
 
 /**
@@ -159,16 +126,22 @@ function likeRows(ready: HandReady, forAll: boolean): readonly PanelRow[] {
   });
 }
 
-/** Every such row with the number changed: each roof's rows at one gap, round its middle one. */
+/** Every such row with the number changed, its table with it: each roof's rows at one gap, round its middle one. */
 function changedAll(
   ready: HandReady,
   key: RowNumber,
   value: number,
   forAll: boolean,
 ): readonly PanelRow[] {
-  const rows = likeRows(ready, forAll);
-  if (key !== 'between') return rows.map((row) => withNumber(ready, row, key, value));
-  const { kinds } = panelsOf(ready.design.document);
+  const alone = !forAll && ready.others.length === 0;
+  const rows = withMates(ready, alone ? [ready.row] : likeRows(ready, forAll));
+  if (key !== 'between') {
+    const to = key === 'low' ? leadLowFor(ready, value) : value;
+    return eachChanged(ready, rows, (row) => withNumber(ready, row, key, to));
+  }
+  if (alone) return movedToGap(ready, value);
+  const panels = panelsOf(ready.design.document);
+  const { kinds } = panels;
   const groups = new Map<string, PanelRow[]>();
   for (const row of rows) {
     const line = Math.round(row.turnDeg % 180);
@@ -177,9 +150,17 @@ function changedAll(
   }
   return [...groups.values()].flatMap((group) => {
     const frame = fillFrame(group[0]?.turnDeg ?? 0);
-    const lined = rowsInLine(group, kinds, frame);
+    const lined = tablesInLine(rowsInLine(group, kinds, frame), rowTablesIn(panels));
     const stays = Math.floor((lined.length - 1) / 2);
-    return rowsShifted(lined, movesFrom(lined, stays, value, true), frame);
+    const moves = movesFrom(lined, stays, value, true);
+    return lined.flatMap((table, i) => {
+      const own = table.rows.map((row) => ({ ...table, row }));
+      return rowsShifted(
+        own,
+        own.map(() => moves[i] as number),
+        frame,
+      );
+    });
   });
 }
 
@@ -204,10 +185,8 @@ export function rowsNumberSet(
   value: number,
   forAll: boolean,
 ): RowsSet {
-  const many = forAll || ready.others.length > 0;
-  const changed = (to: number) =>
-    many ? changedAll(ready, key, to, forAll) : [changedAlone(ready, key, to)];
-  const stopOf = many
+  const changed = (to: number) => changedAll(ready, key, to, forAll);
+  const stopOf = numberMovesMany(ready, forAll)
     ? stopOfAll(ready)
     : ([row]: readonly PanelRow[]) => ready.stops(row as PanelRow);
   const wanted = changed(value);
@@ -228,14 +207,19 @@ export function rowsNumberSet(
 
 /** Every row like the one in hand with its tilt, its height and its panels' gap; none where not all fit. */
 export function rowsMadeAlike(ready: HandReady): RowsSet {
-  const { tilt, low, gap } = ready.row;
-  const rows = likeRows(ready, true).filter(
-    (row) =>
-      row.tilt.degrees !== tilt.degrees ||
-      row.low.metres !== low.metres ||
-      row.gap.metres !== gap.metres,
-  );
-  const alike = rows.map((row) => atHeight(ready, { ...row, tilt, gap }, low));
+  const { tilt, gap } = ready.row;
+  const low = { ...ready.row.low, metres: leadLowFor(ready, ready.row.low.metres) };
+  const byId = new Map(panelsOf(ready.design.document).rows.map((row) => [row.id, row]));
+  const alike = eachChanged(ready, withMates(ready, likeRows(ready, true)), (row) =>
+    atHeight(ready, { ...row, tilt, gap }, low),
+  ).filter((row) => {
+    const was = byId.get(row.id);
+    return (
+      row.tilt.degrees !== was?.tilt.degrees ||
+      row.low.metres !== was.low.metres ||
+      row.gap.metres !== was.gap.metres
+    );
+  });
   const stop = alike.length === 0 ? null : stopOfAll(ready)(alike);
   return { rows: stop === null ? alike : [], stop };
 }
@@ -276,7 +260,8 @@ export function rowsShadeOf(
 ): (RowShade & { readonly heater: boolean }) | null {
   const { design, sloped, row } = ready;
   if (sloped) return null;
-  const own = [row, ...ready.others, ...(forAll ? likeRows(ready, true) : [])];
+  // Each table whole: the row at its back is the one that shades the next.
+  const own = withMates(ready, [row, ...ready.others, ...(forAll ? likeRows(ready, true) : [])]);
   const ids = new Set(own.map(({ id }) => id));
   const asked = rows.filter(({ id }) => ids.has(id));
   const hand = laidIn(design.document, asked);

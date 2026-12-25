@@ -32,6 +32,7 @@ import {
 import { useContext, useEffect, useMemo, useState } from 'react';
 import { SiteReaderContext } from './site-readers';
 import type { StudioSaveState } from './studio-save-queue';
+import type { SystemChange } from './studio-views';
 import { useAutomaticLineUp } from './use-automatic-line-up';
 import { useRoofsOff } from './use-roofs-off';
 import { useSiteData } from './use-site-data';
@@ -51,13 +52,12 @@ export function useSiteHeights(input: {
   readonly ready: boolean;
   readonly history: History<StudioDocument> | null;
   readonly latest: { current: History<StudioDocument> | null };
-  readonly setHistory: (next: History<StudioDocument>) => void;
   readonly saving: StudioSaveState;
-  /** The one queue that saves each change. */
-  readonly queue: { readonly put: (document: StudioDocument) => void };
   readonly facts: RoofFacts;
   /** A person's change, saved; refused where the reader may not edit. */
   readonly change: (next: History<StudioDocument>) => void;
+  /** The data's own write, which rides on a change that waits for its answer (`systemChangeOf`). */
+  readonly system: SystemChange;
   /** The design as this opening read it. */
   readonly documentQuery: { readonly data?: { readonly document: StudioDocument } };
   readonly straightDown: boolean;
@@ -79,7 +79,7 @@ export function useSiteHeights(input: {
    */
   readonly steps: Pick<StepsInHand, 'withThings'>;
 }) {
-  const { history, latest, setHistory, facts } = input;
+  const { history, latest, system, facts } = input;
   const readers = useContext(SiteReaderContext);
   const document = history?.present ?? null;
   const [straight, setStraight] = useState<{
@@ -117,11 +117,10 @@ export function useSiteHeights(input: {
     if (history === null) return;
     const next = historyWithSiteHeights(history, site.reads, facts);
     if (next === history) return;
-    setHistory(next);
     const changedHere = history.past.length > 0 || history.future.length > 0; // an Undo or Redo step
     const moved = next.present !== history.present && changedHere;
-    if (input.editable && site.readsCurrent && moved) input.queue.put(next.present);
-  }, [history, site.reads, site.readsCurrent, facts, setHistory, input.editable, input.queue]);
+    system(next, site.readsCurrent && moved);
+  }, [history, site.reads, site.readsCurrent, facts, system]);
   const data = site.read.kind === 'ready' ? site.read.value : null;
   // Moved with the map by the line-up in force, as the roofs' reads are.
   const lineUp = useMemo(

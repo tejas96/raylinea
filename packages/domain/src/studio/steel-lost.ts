@@ -178,8 +178,8 @@ export function steelLostOf(before: StudioDocument, after: StudioDocument): Stee
 /**
  * The design as the change left it, the question answered: *Keep my legs* keeps what still has a panel
  * over it, *Make it new* (`fresh`) gives the rows back to the maker; a delete has no such choice, so what
- * another row of the table took over stays. Either way their steel is in step with their panels again, and
- * the steel of rows that are gone goes with them.
+ * another row of the table took over stays. Either way their steel is in step with their panels again; the
+ * steel of a row that is gone stays aside, for the Structure step's note to name (`steelAwayOf`).
  */
 export function steelLostAnswered(
   document: StudioDocument,
@@ -192,11 +192,9 @@ export function steelLostAnswered(
   const specOf = new Map(kinds.map((kind) => [kind.id, kind.spec]));
   const byId = new Map(rows.map((row) => [row.id, row]));
   const into = new Set(lost.into);
-  const asked = new Set(lost.rows);
   const kept = steel.rows.flatMap((own): SteelRow[] => {
     const row = byId.get(own.row);
-    if (row === undefined) return asked.has(own.row) ? [] : [own];
-    if (!into.has(own.row)) return [own];
+    if (row === undefined || !into.has(own.row)) return [own];
     const laid = laidOf(row, specOf.get(row.kind));
     if (!fresh || lost.why !== 'changed') return [{ ...own, laid }];
     const { hand: _hand, ...plain } = own;

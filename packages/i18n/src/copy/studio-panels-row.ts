@@ -1,5 +1,5 @@
 import type { TranslatedText } from '@raylinea/contracts';
-import type { CompassWay, KnownHold, ObjectKind, RowNumber } from '@raylinea/domain';
+import type { CompassWay, KnownHold, ObjectKind, RowNumber, RowStop } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import { assembled } from './assembled';
 import { nameInLine } from './in-line';
@@ -66,7 +66,7 @@ const STOP = {
   opens: /*i18n*/ { id: 'The row stops here. This must open to the sky: {thing}.' },
   locked: /*i18n*/ { id: 'This row is locked.' },
   no_room: /*i18n*/ { id: 'There is no free place for it on this roof.' },
-  fewer: /*i18n*/ { id: 'Fewer of these panels fit in this place.' },
+  fewer: /*i18n*/ { id: 'Only {left} of {of} panels fit here · Undo brings them back' },
 } as const;
 
 /** The same of several rows in hand. */
@@ -144,15 +144,14 @@ export function studioPanelsRowWords(t: T, kindName: (kind: ObjectKind) => Trans
     rowsShade: (count: number, gap: string) => t(ROW.shades, { count, gap }),
     rowShadesHeater: (many: boolean) => t(many ? ROW.heaterMany : ROW.heater),
     rowStop: (
-      why: keyof typeof STOP,
-      thing: ObjectKind | null,
-      opens: boolean,
+      said: RowStop & { readonly kind: ObjectKind | null; readonly opens: boolean },
       many: boolean,
     ): TranslatedText => {
       const stop = many ? STOP_MANY : STOP;
-      if (why !== 'thing' && why !== 'opens') return t(stop[why]);
-      if (thing === null) return t(stop.row);
-      return t(opens ? stop.opens : stop.thing, { thing: nameInLine(kindName(thing)) });
+      if (said.why === 'fewer') return t(stop.fewer, { left: said.left, of: said.of });
+      if (said.why !== 'thing') return t(stop[said.why]);
+      if (said.kind === null) return t(stop.row);
+      return t(said.opens ? stop.opens : stop.thing, { thing: nameInLine(kindName(said.kind)) });
     },
   };
 }

@@ -50,7 +50,7 @@ export function useStudioObjects(input: {
   readonly sunOpen: boolean;
   /** Into the Roof step, drawing a roof — from these corners, ready for Close shape, if any. */
   /** `false` when the Roof step could not start drawing (a sheet that would not close). */
-  readonly toRoof: (corners: readonly GroundPoint[] | null) => boolean;
+  readonly toRoof: (corners: readonly GroundPoint[] | null, thing?: string) => boolean;
   /** The step a person is in (`useStepInHand`), which the studio's shade model reads too. */
   readonly steps: StepsInHand;
   /** LiDAR's view: a phone's rows give the foot to this step's note (`useRowsGiveWay`). */
@@ -96,8 +96,8 @@ export function useStudioObjects(input: {
     bumpAt,
     buildingAt,
     groundAt,
-    toRoof: (corners) => {
-      if (!input.toRoof(corners)) return false;
+    toRoof: (corners, thing) => {
+      if (!input.toRoof(corners, thing)) return false;
       input.steps.setInHand('roof');
       return true;
     },

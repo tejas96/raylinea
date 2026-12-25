@@ -56,14 +56,10 @@ export function layoutBeside(layout: PanelLayout, kept: readonly KeptRow[]): Pan
 
 /**
  * How many panels a card opens with on roofs that hold some already: as many as stand there, or the
- * size typed for the design while it still gives that number. `null`: none stands there, or the number
- * came from the need and another panel is to be laid, so it is worked out again.
+ * size typed for the design while it still gives that number. Another panel starts from the same: the size
+ * where it was typed, else the number. `null`: none stands there.
  */
-export function wantStanding(
-  panels: StudioPanels,
-  on: string | null,
-  otherPanel: boolean,
-): PanelWant | null {
+export function wantStanding(panels: StudioPanels, on: string | null): PanelWant | null {
   const here = ({ on: roof }: { readonly on: string }) => on === null || roof === on;
   const rows = panels.rows.filter(here);
   const count = panelsInRows(rows);
@@ -76,8 +72,5 @@ export function wantStanding(
     const tents = rows.some((row) => row.form === 'tent');
     if (apart <= (tents ? 1 : 0)) return { from: 'typed', kwp: askedKwp };
   }
-  const setups = panels.setups.filter((setup) => here(setup) && setup.none !== true);
-  const laid = setups.reduce((sum, { want }) => sum + want.count, 0);
-  const byNeed = setups.every(({ want }) => want.setBy === 'system') && laid === count;
-  return otherPanel && byNeed && !rows.some(rowIsOwn) ? null : { from: 'person', count };
+  return { from: 'person', count };
 }

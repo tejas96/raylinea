@@ -5,11 +5,13 @@ import {
   steelTableSplitAt,
   type WiringRules,
 } from '@raylinea/domain';
+import { splitRoomed } from '@raylinea/domain/studio-kernel';
 import { aKey } from '../client/creation-key';
 import type { PanelsCommit } from './panels-commit';
 import { partTargetOf } from './steel-acts-of';
 import type { SteelRowsMoves } from './steel-rows-moves-view';
 import type { RowsSource } from './steel-rows-of';
+import type { SplitRoom } from './steel-split-of';
 
 /**
  * Two acts on the steel a tap or a picked join makes: a brace put in an empty
@@ -22,6 +24,8 @@ export function steelPartExtraMoves(context: {
   readonly commit: PanelsCommit;
   readonly editable: boolean;
   readonly source: () => RowsSource;
+  /** What says whether a panel still fits: a table's halves give way where there is room. */
+  readonly room: () => SplitRoom;
 }): Pick<SteelRowsMoves, 'braceAt' | 'heatGap'> {
   const change = (
     make: (now: StudioDocument, source: RowsSource, rules: WiringRules) => StudioDocument | null,
@@ -49,12 +53,11 @@ export function steelPartExtraMoves(context: {
         const target = foot?.kind === 'part' ? partTargetOf(source, foot.pick) : null;
         if (target?.kind !== 'join') return now;
         const gapM = source.facts.heatGap.gapMm / 1_000;
-        return steelTableSplitAt(
-          now,
-          { lead: target.at.row, atM: target.joins[target.index] ?? 0 },
-          { newId: aKey, apartM: gapM },
-          rules,
+        const at = { lead: target.at.row, atM: target.joins[target.index] ?? 0 };
+        const split = splitRoomed(now, context.room(), (by) =>
+          steelTableSplitAt(now, at, { newId: aKey, apartM: gapM }, rules, by),
         );
+        return split === null ? null : split.document;
       }),
   };
 }

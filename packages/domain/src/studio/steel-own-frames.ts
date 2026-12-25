@@ -11,6 +11,7 @@ import {
 } from './steel';
 import { steelRowsStanding } from './steel-away';
 import { LEG_FRAMES } from './steel-ready';
+import { steelTablesOf, tablesCount } from './steel-tables';
 
 /**
  * A company's own frames in a design: a frame kept once for every design
@@ -112,14 +113,17 @@ export function limitLinesOf(limits: SteelLimits, here: RoofHere): readonly Limi
   });
 }
 
-/** How many rows stand on each of the design's frames: a row whose panels are gone stands on none. */
+/**
+ * How many rows of steel stand on each of the design's frames, the rows of one table as one: a row whose
+ * panels are gone stands on none.
+ */
 export function rowsOnFrames(document: StudioDocument): ReadonlyMap<SteelFrameId, number> {
   const frames = document.steel?.frames ?? [];
-  const counts = new Map<SteelFrameId, number>(frames.map((frame) => [frame.id, 0]));
-  for (const row of steelRowsStanding(document)) {
-    counts.set(row.frame, (counts.get(row.frame) ?? 0) + 1);
-  }
-  return counts;
+  const tables = document.steel === undefined ? null : steelTablesOf(document, document.steel);
+  const standing = steelRowsStanding(document);
+  const on = (id: SteelFrameId) =>
+    standing.flatMap(({ frame, row }) => (frame === id ? [row] : []));
+  return new Map(frames.map(({ id }) => [id, tables === null ? 0 : tablesCount(tables, on(id))]));
 }
 
 /**

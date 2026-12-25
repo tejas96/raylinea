@@ -14,6 +14,7 @@ import type { OwnPictureMoves, OwnPictureView } from './own-picture-screen-view'
 import type { RoadScreen } from './road-screen-view';
 import type { roofPlaceMoves } from './roof-place-moves';
 import { useStableMoves } from './stable-moves';
+import type { SteelHeldAsk } from './steel-held-ask';
 import type { useStudioDocument } from './studio-document-state';
 import type { studioFacesMoves } from './studio-faces-moves';
 import { footHolderOf, studioOpenOf } from './studio-on-top';
@@ -86,6 +87,8 @@ export interface StudioMovesParts {
   readonly tripBack: () => boolean;
   /** Something of the Panels step stands open at the foot. */
   readonly panelsOpen: boolean;
+  /** A change that waits for its answer: it stands over all else, and the way back is its ×. */
+  readonly steelAsk: Pick<SteelHeldAsk, 'back'> | null;
   /** Measure: while it runs the way back closes it first. */
   readonly measure: Pick<MeasureScreen, 'on' | 'moves'>;
 }
@@ -163,6 +166,10 @@ export function useStudioScreenMoves(parts: StudioMovesParts): StudioMoves {
     draw,
     showPictures: setPicturesOpen,
     back: () => {
+      if (parts.steelAsk !== null) {
+        parts.steelAsk.back();
+        return true;
+      }
       const open = openOf(parts, jobIn(parts.steps.step, step.current));
       // The step's own panel, job and pick stand over LiDAR, under the strip's own parts.
       if (!open.measuring && !stripOnTop(open) && parts.stepBack()) return true;

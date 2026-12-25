@@ -28,7 +28,7 @@ type T = Translator['t'];
 /** The roof step's words: drawing, the bar, the snaps, the length box, the marks. */
 const ROOF = {
   deleteRoof: /*i18n*/ { id: 'Delete roof' },
-  roofDeleted: /*i18n*/ { id: 'Roof deleted. Undo brings it back.' },
+  drawingStopped: /*i18n*/ { id: 'Drawing stopped · Undo brings it back' },
 
   roofClosed: /*i18n*/ {
     id: 'Height {height} is the usual storey here. Drag a corner to fix the shape.',
@@ -189,8 +189,10 @@ function roofSaidLine(t: T, said: RoofSaid, shown: RoofWordsShown): TranslatedTe
     case 'roof_picked':
       // The picked roof is ringed on the model, and Roofs and its sheet name it.
       return null;
+    case 'drawing_stopped':
+      return t(ROOF.drawingStopped);
     case 'roof_deleted':
-      return roofPlaceLine(t, said, shown.heightOf) ?? t(ROOF.roofDeleted);
+      return roofPlaceLine(t, said, shown.heightOf);
     case 'went_back':
       if (said.fault === 'too_far') return t(ROOF.wentBackFar, { reach: shown.reach });
       if (said.fault === 'too_close') return t(ROOF.wentBackClose);

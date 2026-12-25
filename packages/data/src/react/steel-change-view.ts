@@ -48,7 +48,17 @@ export interface SteelChangeView {
    * The steel as it stands: its frame, and its figures (`null` while the maker works; `failed` where it
    * could not make it, so *As now* says so and the other frames stay to pick).
    */
-  readonly now: SteelTileFigures & { readonly frame: CardFrame | null };
+  readonly now: SteelTileFigures & {
+    readonly frame: CardFrame | null;
+    /**
+     * Rows shown here lose what a hand changed on them, so the yes makes the same frame new and the tile
+     * says that steel, beside what `stands` there now (`null` until it is made). `null` where no row loses
+     * any.
+     */
+    readonly anew: {
+      readonly stands: Pick<SteelTileFigures, 'kg' | 'legs' | 'rails'> | null;
+    } | null;
+  };
   /**
    * The lead whose steel the yes writes: `now`, the steel as it stands as the yes keeps it — picked, or
    * where only spacings are set and they move no leg on any table; `fewer`, *Fewer legs*, never while it

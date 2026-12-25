@@ -226,7 +226,7 @@ export type RoofBar =
       readonly face: number | null;
       /** The trash shows: two corners or more, which one Undo would not clear. */
       readonly canWipe: boolean;
-      /** Undo has a corner to take off, or the wiped corners to bring back. */
+      /** Undo has a corner to take off, or a wiped or stopped drawing to bring back. */
       readonly canUndo: boolean;
       /** Follow is offered, naming the roof (or face) it follows: the slim pill's second act. */
       readonly follow: SnapOwner | null;
@@ -272,11 +272,7 @@ function drawingBarOf(
     canClose: view.canClose,
     magnet: state.magnet,
     // A face has no size to type, nor a line: the hint and its Type the size are a roof's alone.
-    hint:
-      state.faces === undefined &&
-      state.lines === undefined &&
-      state.corners.length === 0 &&
-      state.wiped === null,
+    hint: state.faces === undefined && state.lines === undefined && state.corners.length === 0,
     face: faceNumberOf(state, document),
     canWipe: state.corners.length >= 2,
     canUndo: state.corners.length > 0 || state.wiped !== null || loose > 0,

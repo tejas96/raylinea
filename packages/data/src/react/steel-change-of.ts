@@ -5,23 +5,19 @@ import {
   type StudioDocument,
   type StudioSteel,
 } from '@raylinea/domain';
-import {
-  type SteelMadeOn,
-  steelTablesSame,
-  tableKgOf,
-  tableRailsOf,
-} from '@raylinea/domain/studio-kernel';
+import { type SteelMadeOn, steelTablesSame } from '@raylinea/domain/studio-kernel';
 import { FEWER, NOW, PICKED, STANDING } from './steel-card-keys';
 import { type CardLeads, steelOnLine } from './steel-card-leads';
 import { madeOf } from './steel-card-tiles';
+import { anewOf, givenUpOf } from './steel-change-anew';
 import { type ActedLine, actedHereOf, changeSpanOf } from './steel-change-span';
 import type { SteelChangeMade, SteelLead } from './steel-change-view';
 import type { SteelTileFigures } from './steel-figures-view';
+import { type LeadFigures, lineShareOf } from './steel-line-share';
 import type { SteelChangeYes, SteelFewerView } from './steel-roofs-view';
-import { type SteelFigures, shownOf, steelBarOf } from './steel-shown';
+import { shownOf, steelBarOf } from './steel-shown';
 import type { SteelShown } from './steel-sizes-view';
 import { type StepSteels, steelChosen } from './use-steel-made';
-import type { SteelGot } from './use-steel-reads';
 
 /**
  * The card over steel that stands as its screen says it: the steel as it is, its two
@@ -42,27 +38,6 @@ function legsAreOf(
   const { them, us } = legs;
   if (them === null || us === null) return 'same';
   return them < us ? 'fewer' : them > us ? 'more' : 'same';
-}
-
-/** What a tile of the two leads weighs. */
-type LeadFigures = Pick<SteelFigures, 'kg' | 'legs' | 'rails'>;
-
-/**
- * A line's own share of a made steel: the tables of its rows, their kilos as they are — never each
- * rounded among every roof's tables (`tablesKgOf`), so another roof's change never moves this roof's
- * figure by a kilo, and a roof's share reads as its own steel alone does.
- */
-function lineShareOf(got: SteelGot | undefined, line: CardLine): LeadFigures | null {
-  if (got === undefined || got === 'failed') return null;
-  const rows = new Set(line.rows);
-  const share = { kg: 0, legs: 0, rails: 0 };
-  for (const table of got.made.rows) {
-    if (!table.rows.some((row) => rows.has(row))) continue;
-    share.kg += tableKgOf(got.made, table);
-    share.legs += table.legs;
-    share.rails += tableRailsOf(got.made, table);
-  }
-  return share;
 }
 
 /** A lead's figures: its own once in (`made`), what its tile says meanwhile, and whether that is old. */
@@ -335,9 +310,13 @@ export function changeOf(
   const fewer = fewerViewOf(steels, leads, { metres: here.fewerM, spanM, same }, shown);
   const lead = asNow ? 'now' : leadShown(leads.lead, fewer);
   const lines = linesShown(leads, lead, card.acted?.line ?? null, fewer);
-  const back = steel.rows.filter((row) => row.hand !== undefined && card.back.has(row.row)).length;
+  const back = givenUpOf(steel, card.back).length;
   return {
-    now: { ...leadTileOf(steels, shown, 'now'), frame: shown.named.frame },
+    now: {
+      ...leadTileOf(steels, shown, 'now'),
+      frame: shown.named.frame,
+      anew: anewOf(steels, givenUpOf(steel, card.back), card.line),
+    },
     lead,
     shown: card.line === null ? lead : (lines[card.line.key] ?? null),
     lines,
