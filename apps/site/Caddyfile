@@ -1,0 +1,49 @@
+# Serves out/ inside the website's own container. HTTPS and the domain belong to the server's
+# Caddy (infra/server/caddy/Caddyfile).
+{
+	admin off
+	auto_https off
+	persist_config off
+	storage_clean_interval off
+}
+
+# Caddy drops the headers of a page when it answers with an error, so both routes import these.
+(headers) {
+	header {
+		X-Release {$RELEASE}
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		?Cache-Control "public, max-age=0, must-revalidate"
+		-Server
+	}
+}
+
+:8080 {
+	root * /srv
+	encode zstd gzip
+
+	import headers
+	# These names change with their content. Only a file that exists: a cached 404 would last a year.
+	@hashed {
+		path /_next/static/*
+		file
+	}
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+	header /opengraph-image Content-Type image/png
+
+	# A published locale's casing and trailing slash, from the language packs.
+	import /srv/redirects.caddy
+	# Plain names only, so the target can never start a link to another host.
+	@slash path_regexp ^((?:/[A-Za-z0-9_-]+)+)/+$
+	redir @slash {re.slash.1}{http.request.orig_uri.prefixed_query} 308
+
+	try_files {path} {path}.html
+	file_server {
+		hide /srv/redirects.caddy
+	}
+	handle_errors {
+		import headers
+		rewrite * /404.html
+		file_server
+	}
+}

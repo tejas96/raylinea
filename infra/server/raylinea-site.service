@@ -1,0 +1,16 @@
+[Unit]
+Description=Pull the newest public website image and run it
+After=docker.service network-online.target
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+# A oneshot has no limit of its own, and a pull that hangs would stop every later one.
+TimeoutStartSec=5min
+User=deploy
+WorkingDirectory=/opt/raylinea
+ExecStart=/usr/bin/docker compose pull --quiet site
+ExecStart=/usr/bin/docker compose up --detach --no-deps site
+# The image that lost its tag. An image in use, or one with a tag, stays.
+ExecStart=/usr/bin/docker image prune --force

@@ -8,6 +8,12 @@ import releaseSetting from './release.json';
 const release = releaseSetting.approvedOrigin === site.url;
 const origin = new URL(site.url);
 
+// Open Graph asks for a territory, so a pack without one gets its most likely, as hi gives hi_IN.
+function openGraphLocale(code: string) {
+  const { language, region } = new Intl.Locale(code).maximize();
+  return region ? `${language}_${region}` : language;
+}
+
 function absolute(locale: string, page: Page) {
   return new URL(href(locale, pages[page]), origin).href;
 }
@@ -38,7 +44,18 @@ export function pageMetadata(locale: string, page: Page): Metadata {
     description,
     robots: { index, follow: index },
     alternates: { canonical },
-    openGraph: { type: 'website', siteName: site.name, title, description, url: canonical, images },
+    openGraph: {
+      type: 'website',
+      siteName: site.name,
+      locale: openGraphLocale(locale),
+      alternateLocale: languages(page)
+        .filter(({ code }) => code !== locale)
+        .map(({ code }) => openGraphLocale(code)),
+      title,
+      description,
+      url: canonical,
+      images,
+    },
     twitter: { card: 'summary_large_image', title, description, images },
   };
 }

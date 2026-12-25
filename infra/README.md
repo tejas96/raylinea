@@ -8,7 +8,40 @@ The local orchestration stack, its decisions and its runbooks: `infra/temporal/R
 
 ## Hosting
 
-Nothing is deployed. Hosting moves to Oracle Cloud; its deploy config comes with that task.
+One Oracle Cloud server, `raylinea-prod-01` (ARM, Ubuntu 24.04), runs `infra/server/compose.yaml`
+from `/opt/raylinea`. Only the public website is on it; the api, web and worker come later.
+
+- **One Caddy owns ports 80 and 443.** It holds the certificates and passes each domain to its own
+  container. The product joins as another container and another block in `server/caddy/Caddyfile`.
+- **The website goes live on a merge to `main`.** `.github/workflows/deploy-site.yml` pushes
+  `ghcr.io/tejas96/raylinea-site:live`. The server's `raylinea-site.timer` pulls it within a
+  minute. SSH stays closed and GitHub holds no server key.
+- **To go back,** revert the commit on `main`. In a hurry, re-run the last good run of that
+  workflow (GitHub keeps it for 30 days), then revert, or the next merge brings the fault back.
+- **`infra/server` does not deploy itself.** After a change there, copy it to the server.
+
+First set-up, in this order:
+
+1. Merge. The workflow makes the image, then its live check fails: no server answers yet.
+2. Point `raylinea.com` at the server. Let's Encrypt limits failed tries, so DNS comes first.
+3. Copy and start, as below.
+4. Re-run the workflow. Its live check must pass.
+
+Open an Oracle Bastion session that forwards port 2222 to the server. From the repository root,
+copy what is inside the folder. `deploy` owns `/opt/raylinea`:
+
+```bash
+rsync -a -e 'ssh -p 2222 -i ~/.ssh/raylinea_oracle' infra/server/ deploy@localhost:/opt/raylinea/
+```
+
+Then on the server, as `ubuntu`:
+
+```bash
+sudo cp /opt/raylinea/raylinea-site.* /etc/systemd/system/ && sudo systemctl daemon-reload
+sudo docker compose --project-directory /opt/raylinea up --detach
+sudo docker compose --project-directory /opt/raylinea exec caddy caddy reload --config /etc/caddy/Caddyfile
+sudo systemctl enable --now raylinea-site.timer
+```
 
 ## Local dev
 

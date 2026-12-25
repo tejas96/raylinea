@@ -69,7 +69,7 @@ function discover() {
       if (
         Intl.getCanonicalLocales(code)[0] !== code ||
         reserved.has(code) ||
-        [...paths].some((path) => path.split('/')[0] === code)
+        [...paths].some((path) => path.split('/')[0] === code.toLowerCase())
       ) {
         throw new Error('Use a canonical, unreserved locale code');
       }
