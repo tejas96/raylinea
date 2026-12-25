@@ -22,8 +22,7 @@ import { type CableSurfaces, cableSurfacesOf, type WiringOn } from '@raylinea/do
 import { useMemo } from 'react';
 import type { InverterOffered } from './inverter-kind-of';
 import { useGroundUnder } from './use-ground-under';
-import type { PanelGround } from './use-panel-design';
-import { usePanelSuns } from './use-panel-suns';
+import type { PanelSuns } from './use-panel-suns';
 import { useSiteWeather } from './use-site-weather';
 import { seaKmOf } from './use-steel-rows';
 import { sitePhasesOf } from './use-supply-save';
@@ -112,15 +111,19 @@ export function useWiringFacts(input: {
   readonly scene: RoofScene;
   readonly pin: Coordinate | null;
   readonly here: boolean;
+  /** The Result step reads the wiring that stands: it is worked out as in this step, and nothing is asked of the server. */
+  readonly shown: boolean;
   /** An offer stands. */
   readonly offering: boolean;
-  readonly ground: PanelGround | null;
+  /** The sun of the rows as they stand, asked once for the whole studio. */
+  readonly suns: PanelSuns;
   readonly state: WiringStepState;
-  /** Another step shows the inverters that stand, and nothing more of the wiring. */
+  /** Another step shows the inverters and batteries that stand; the Result step the other cases too (`shown`). */
   readonly plain: boolean;
 }): WiringFacts {
-  const { designId, formats, opened, document, scene, pin, here, offering, ground, state } = input;
+  const { designId, formats, opened, document, scene, pin, here, offering, suns, state } = input;
   const seen = here || input.plain;
+  const reads = here || input.shown;
   const rules = useMemo(() => wiringRulesOf(formats), [formats]);
   const site = useSiteWeather(designId, here, pin);
   const wire = site.read.kind === 'ready' ? site.read.value : null;
@@ -132,7 +135,6 @@ export function useWiringFacts(input: {
   const models = inverters.kind === 'ready' ? inverters.value : null;
 
   const kinds = document?.panels?.kinds ?? NO_KINDS;
-  const suns = usePanelSuns(here ? ground : null, document?.panels?.rows ?? NO_ROWS, kinds);
   const groundUnder = useGroundUnder(document, scene);
   const sunOf = useMemo(
     (): SunKept =>
@@ -180,13 +182,13 @@ export function useWiringFacts(input: {
   );
   const on = useMemo(
     (): WiringOn | null =>
-      known === null || !here
+      known === null || !reads
         ? null
         : {
             ...{ rows, kinds, wiring: null, air: known, phases, dark: NO_DARK, rules },
             offGrid: offering ? offGrid : alone,
           },
-    [known, here, rows, kinds, phases, rules, offering, offGrid, alone],
+    [known, reads, rows, kinds, phases, rules, offering, offGrid, alone],
   );
   const shareOn = useMemo(() => (on === null ? null : { ...on, dark }), [on, dark]);
   const surfaces = useMemo(

@@ -48,14 +48,15 @@ export function siteToPhone(): void {
   ask({ v: WEB_VIEW_BRIDGE_VERSION, kind: 'site' });
 }
 
-/** Whether the page holds work not saved yet: while it does, the phone holds its swipe-back. */
+/** Whether the page holds the phone's swipe-back: over work not saved yet, or something open to close first. */
 export function unsentToPhone(unsent: boolean): void {
   ask({ v: WEB_VIEW_BRIDGE_VERSION, kind: 'unsent', unsent });
 }
 
 /**
- * The phone's swipe-back while the page holds unsent work: `onAsk` asks whether to leave, and says
- * `leave` only when the person chooses to. Returns the way to stop listening.
+ * The phone's swipe-back while the page holds it (`unsentToPhone`): `onAsk` closes what is open, or
+ * asks whether to leave and says `leave` only when the person chooses to. Returns the way to stop
+ * listening.
  */
 export function leaveAskFromPhone(onAsk: () => void): () => void {
   const heard = (event: Event) => {

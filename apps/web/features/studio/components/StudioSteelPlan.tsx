@@ -8,8 +8,7 @@ import { SteelViewPill } from './StudioSteelViewPill';
 /**
  * The leg plan's foot: which row the 3D looks straight down on and the corner its
  * tape starts from, the other rows one at a time, and *× Back*. Where no two walls meet near a row, it
- * asks for two taps on the roof instead: the tape's start, then its way. Nothing is printed here; the
- * papers are the Result step's.
+ * asks for two taps on the roof instead: the tape's start, then its way. Nothing is printed here.
  */
 export function StudioSteelPlan({
   plan,

@@ -1,0 +1,71 @@
+import type { Bom, BomLeft, CountedStep, StepInHand } from '@raylinea/domain';
+
+/**
+ * The Result step as the studio shows it: how big the design is, what it gives in a year, what the customer
+ * sees of it, and the BOM. It only reads the steps before it, and saves nothing.
+ */
+
+/** What the panels give in a year, or why that is not said: never a zero for a figure that is not known. */
+export type YearSaid =
+  /** `coming`: a change since is still worked out. */
+  | { readonly kind: 'known'; readonly kwh: number; readonly coming: boolean }
+  | { readonly kind: 'coming' }
+  /** No source knows the sun of this place. */
+  | { readonly kind: 'unknown' }
+  | { readonly kind: 'offline' }
+  | { readonly kind: 'failed'; readonly retry: () => void };
+
+export interface DesignSize {
+  readonly panels: number;
+  readonly kwp: number;
+  readonly year: YearSaid;
+}
+
+/** What a person must know of a step before they trust the count. */
+export type ResultNote =
+  /** Panels that no longer fit where they stand: they are counted all the same. */
+  | { readonly kind: 'unfit'; readonly step: 'panels'; readonly count: number }
+  /** The Wiring step holds its way on for these. */
+  | { readonly kind: 'faults'; readonly step: 'wiring'; readonly count: number }
+  | { readonly kind: 'failed'; readonly step: CountedStep; readonly retry: () => void }
+  | { readonly kind: 'not_done'; readonly step: CountedStep }
+  /** Panels on no string. */
+  | { readonly kind: 'free'; readonly step: 'wiring'; readonly count: number }
+  /** What the step holds and no line of the BOM counts. */
+  | { readonly kind: 'left'; readonly step: CountedStep; readonly left: readonly BomLeft[] };
+
+export interface BomShown {
+  /** `null` until each step before it has answered: a short list would read as a full one. */
+  readonly bom: Bom | null;
+  /** A change since is still counted. */
+  readonly coming: boolean;
+  readonly notes: readonly ResultNote[];
+}
+
+/** What the customer sees, from the Structure and from the Result step: a look, never a link. */
+export interface CustomerLook {
+  readonly open: boolean;
+  readonly show: () => void;
+  readonly close: () => void;
+}
+
+export interface ResultScreen {
+  readonly here: boolean;
+  /** Worked out in every step; the first screen and the customer's card show it. */
+  readonly size: DesignSize;
+  /** The one line over the first screen: the most serious; `null` with nothing to say. */
+  readonly note: ResultNote | null;
+  /** The BOM stands open; `null`: it is closed. */
+  readonly list: BomShown | null;
+  readonly customer: CustomerLook;
+  /** The BOM, or what the customer sees, holds the foot. */
+  readonly footOpen: boolean;
+  readonly moves: {
+    readonly openBom: () => void;
+    readonly closeBom: () => void;
+    readonly toStep: (step: StepInHand) => void;
+    readonly leave: () => void;
+    /** What is open closes; `false` with nothing open. */
+    readonly back: () => boolean;
+  };
+}

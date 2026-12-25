@@ -1,7 +1,7 @@
 /**
  * What Parts names: every part of the steel a yard, a workshop or a site buys, each in
  * the group it is read under. A part stands as one line for each size it comes in. The civil group's
- * quantities are priced in the Result step, never here.
+ * quantities carry no price.
  */
 
 /**
@@ -139,3 +139,13 @@ export const STEEL_PART_NAMES: readonly SteelPartName[] = STEEL_PART_GROUPS.flat
 export const steelPartGroupOf = (part: SteelPartName): SteelPartGroup =>
   STEEL_PART_GROUPS.find((group) => (PARTS[group] as readonly SteelPartName[]).includes(part)) ??
   'more';
+
+/** One line of what the steel takes: a part, its size as the trade writes it, and how many. */
+export interface SteelPartLine {
+  readonly part: SteelPartName;
+  /** Never translated: `C 70 × 40 × 15 × 2.0`, `150 × 150 × 5`, `M12 × 300`; `null` with none. */
+  readonly size: string | null;
+  /** How many, or how much in `unit`; `null`: not known here, for the frame maker or the engineer to give. */
+  readonly count: number | null;
+  readonly unit: 'm' | 'm²' | 'm³' | 'L' | null;
+}

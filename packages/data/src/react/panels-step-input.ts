@@ -12,6 +12,7 @@ import type {
 import type { PanelRowShown } from './panel-row-shown';
 import type { ChangeAt } from './panels-screen-view';
 import type { PanelGround } from './use-panel-design';
+import type { PanelSuns } from './use-panel-suns';
 import type { SunYieldRead } from './use-sun-yield';
 
 /** What the Panels step reads of the studio it stands in. */
@@ -43,6 +44,8 @@ export interface PanelsInput {
   /** The design as the panel maths reads it; `null` while what it stands on is still read. */
   readonly ground: PanelGround | null;
   readonly sun: SunYieldRead;
+  /** The sun of the rows as they stand. */
+  readonly suns: PanelSuns;
   /** The site lies south of the equator. */
   readonly southern: boolean;
   /** The placed panels that no longer fit (`usePanelCheck`). */

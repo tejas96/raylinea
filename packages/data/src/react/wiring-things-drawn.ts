@@ -138,3 +138,29 @@ export function thingsDrawn(
     ...one('meter', 'meter', { of: 'meter' }, wiring.meter),
   ];
 }
+
+/** Whether the wall or the roof of a thing is gone. */
+function goneOf({ faults, places, batteries }: WiringWorks, thing: InHand): boolean {
+  if (thing.of === 'box') return places.get(thing.box)?.gone === true;
+  if (thing.of === 'battery') return batteries.get(thing.joins)?.gone === true;
+  return (
+    thing.of === 'meter' &&
+    faults.some((fault) => fault.kind === 'meter_gone' && fault.of === 'meter')
+  );
+}
+
+/** The studio's own places for an inverter, a battery or a meter whose wall is gone: they show in blue. */
+export function homesDrawn(
+  works: WiringWorks | null,
+  surfaces: CableSurfaces | null,
+  thing: InHand | null,
+  homes: readonly WirePlace[] | null,
+): WiringDrawn['homes'] {
+  if (works === null || surfaces === null || homes === null) return [];
+  if (thing === null || thing.of === 'all' || !goneOf(works, thing)) return [];
+  const size = sizeOfThing(works.wiring, thing);
+  return homes.flatMap((home) => {
+    const pose = wiredPoseOf(surfaces, home, size);
+    return pose === null ? [] : [{ pose, size }];
+  });
+}

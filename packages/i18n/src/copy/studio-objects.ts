@@ -119,7 +119,7 @@ const KINDS = {
   roof_hatch: /*i18n*/ { id: 'Roof hatch' },
   mobile_tower: /*i18n*/ { id: 'Mobile tower' },
   column_stub: /*i18n*/ { id: 'Column stub' },
-  lightning_arrester: /*i18n*/ { id: 'Lightning arrester' },
+  lightning_arrester: /*i18n*/ { id: 'Lightning arrestor (LA)' },
   old_panels: /*i18n*/ { id: 'Old solar panels' },
   tin_shed: /*i18n*/ { id: 'Tin shed' },
   flag_pole: /*i18n*/ { id: 'Flag pole' },

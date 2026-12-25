@@ -196,7 +196,7 @@ export const StudioCanvasHead = memo(function StudioCanvasHead({
           {studio.step === 'structure' ? (
             <StudioSteelHeadLines studio={studio} words={words} phone={phone} />
           ) : null}
-          {studio.step === 'wiring' ? (
+          {studio.step === 'wiring' || studio.step === 'result' ? (
             <StudioSaveLine editing={studio.editing} saving={studio.saving} words={words} />
           ) : null}
           <LidarHint studio={studio} words={words} />
@@ -240,6 +240,7 @@ function HeadLengthBox({ studio, words }: { studio: SteadyStudio; words: StudioC
     panels: () => <StudioRowDistance studio={studio} words={words} />,
     structure: () => null,
     wiring: () => null,
+    result: () => null,
   };
   return box[studio.step]();
 }

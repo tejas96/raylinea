@@ -11,6 +11,7 @@ import {
 } from 'react';
 import type { StudioDrive } from '../components/StudioCameraRig';
 import type { WiringMarksHandle } from '../components/wiring-marks-handle';
+import { livesIn3d } from '../constants';
 import { pointerScaleAt, pressMoved } from '../snap-reach';
 import { type Finger, replayDown } from './finger-replay';
 import { keyFieldOf, keysOwnedAt } from './key-field';
@@ -207,9 +208,9 @@ export function useDrawPress(
     const scale = pointerScaleAt(drive.current, x, y, touch);
     if (!drawing && studio.panels.moves.tapAt(sightThrough(drive, x, y), near(), scale)) return;
     if (!drawing) onTapAt(x, y);
-    // In 3D a tap is the roofs' own (their sheet): the ground under it is not what was tapped. The
-    // Structure step picks no roof in either view (`useMapTap`).
-    const at = studio.view === 'top' && studio.step !== 'structure' ? groundAt(x, y) : null;
+    // In 3D a tap is the roofs' own (their sheet): the ground under it is not what was tapped. A step
+    // that lives in 3D picks no roof in either view (`useMapTap`).
+    const at = studio.view === 'top' && !livesIn3d(studio.step) ? groundAt(x, y) : null;
     if (at !== null) moves.tap(at, scale);
   };
   const onPointerUp = (event: PointerEvent<HTMLDivElement>) => {

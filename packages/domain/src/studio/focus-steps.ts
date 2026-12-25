@@ -117,6 +117,8 @@ const STEP_PARTS: Readonly<
   panels: panelsStepParts,
   structure: structureStepParts,
   wiring: wiringStepParts,
+  // The same 3D view; a phone's tools stand over the step's own card.
+  result: structureStepParts,
 };
 
 /** The parts of the step in hand; the roof's where none is said. */

@@ -8,6 +8,7 @@ import { roofWordsShown } from './roof-words-shown';
 import { objectsPillOf } from './StudioObjectPill';
 import { StudioPanelsPill } from './StudioPanelsPill';
 import { picturePillOf } from './StudioPicturePills';
+import { StudioResultBar } from './StudioResultBar';
 import { StudioPickPill, StudioRowBar } from './StudioRowBar';
 import { StudioSteelBar } from './StudioSteelBar';
 import { StudioWiringBar } from './StudioWiringBar';
@@ -126,8 +127,6 @@ export function pillOf(
   words: StudioCanvasWords,
   part: FocusParts['bottomBar'],
   phone: boolean,
-  /** Out of the studio, back to the lead's designs, saved. */
-  onLeave: () => void,
 ): ReactNode {
   if (part === 'hidden') return null;
   const pill: Readonly<Record<StepInHand, () => ReactNode>> = {
@@ -158,7 +157,9 @@ export function pillOf(
     // The steel in one line, or what the step says while it has none.
     structure: () => <StudioSteelBar {...{ studio, words, phone }} />,
     // The wiring in one line, or what it waits for.
-    wiring: () => <StudioWiringBar {...{ studio, words, phone, onLeave }} />,
+    wiring: () => <StudioWiringBar {...{ studio, words, phone }} />,
+    // How big the design is and what it gives, with the BOM and what the customer sees.
+    result: () => <StudioResultBar {...{ studio, words, phone }} />,
   };
   return pill[studio.step]() ?? (part === 'main' ? backPillOf(studio, words) : null);
 }

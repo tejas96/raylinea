@@ -20,6 +20,6 @@ export function stringTintStyle(nth: number): CSSProperties {
   return { '--hg-string': `var(--${token})` } as CSSProperties;
 }
 
-/** The steps that live in 3D and look at the whole building: its steel under the panels, its cables down a wall. */
+/** The steps that live in 3D and look at the whole building: its steel under the panels, its cables down a wall, and the finished house. */
 export const livesIn3d = (step: StudioScreen['step']): boolean =>
-  step === 'structure' || step === 'wiring';
+  step === 'structure' || step === 'wiring' || step === 'result';

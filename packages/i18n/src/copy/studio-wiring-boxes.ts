@@ -103,9 +103,9 @@ export function studioWiringBoxesWords(t: T) {
   return {
     name: (nth: number) => t(BOX.name, { nth }),
     count: (count: number) => t(BOX.count, { count }),
-    /** "23.4 kW of panels on 20 kW": never a percent, which reads as overloaded. */
+    /** "23.4 kWp of panels on 20 kW": never a percent, which reads as overloaded. */
     load: (panels: string, inverter: string) => t(BOX.load, { panels, inverter }),
-    /** "5 kW of panels on 5 kW, on phase 1": an inverter of 1 phase on a 3-phase meter. */
+    /** "5 kWp of panels on 5 kW, on phase 1": an inverter of 1 phase on a 3-phase meter. */
     onPhase: (load: TranslatedText, phase: number) => t(BOX.onPhase, { load, phase }),
     change: t(BOX.change),
     changeAll: t(BOX.changeAll),

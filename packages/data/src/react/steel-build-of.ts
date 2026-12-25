@@ -5,13 +5,16 @@ import {
   STEEL_BUILD_STEPS,
   type SteelBarKind,
   type SteelBuildStep,
+  type SteelPartLine,
   type SteelPartName,
 } from '@raylinea/domain';
 import {
+  BAR_PART,
   barKindOf,
   castAnchorsOf,
   pointOf,
-  type SteelAnswer,
+  SPOT_PART,
+  type SteelAnswered,
   type SteelMade,
   type SteelSpotKind,
   sizeAt,
@@ -19,8 +22,7 @@ import {
 } from '@raylinea/domain/studio-kernel';
 import { buildJointsOf, jointPartsOf } from './steel-build-joints';
 import type { FloatList, SteelPartsDrawn, WholeList } from './steel-drawn';
-import { BAR_PART, SPOT_PART } from './steel-parts-of';
-import type { SteelBuildView, SteelPartLine } from './steel-views-view';
+import type { SteelBuildView } from './steel-views-view';
 
 /**
  * How the steel is built, as the 3D shows it: each step of the order of work lights
@@ -28,8 +30,6 @@ import type { SteelBuildView, SteelPartLine } from './steel-views-view';
  * so the two never differ — and says what it tightens with the torque of the pack's table. A step
  * with no part on this roof is left out.
  */
-
-type Answered = Extract<SteelAnswer, { scope: 'all' }>;
 
 /** The step each line of Parts goes up in. */
 const PART_STEP = new Map<SteelPartName, SteelBuildStep>(
@@ -232,7 +232,7 @@ export function buildDrawnOf(made: SteelMade, step: SteelBuildStep) {
 }
 
 /** How the purlins the answer lists lie: by each one's section (`purlinSidesOf`). */
-function purlinsOf({ list, made }: Answered): PurlinSides | null {
+function purlinsOf({ list, made }: SteelAnswered): PurlinSides | null {
   const shapes = list.pieces.flatMap((piece) => {
     const shape = piece.kind === 'purlin' ? sizeAt(made, piece.size)?.shape : undefined;
     return shape === undefined ? [] : [shape];
@@ -242,7 +242,7 @@ function purlinsOf({ list, made }: Answered): PurlinSides | null {
 
 /** One step of how it is built: its parts from the lines of Parts (`lines`), bolts and torques. */
 export function steelBuildOf(
-  answer: Answered,
+  answer: SteelAnswered,
   lines: readonly SteelPartLine[],
   steps: readonly SteelBuildStep[],
   at: number,

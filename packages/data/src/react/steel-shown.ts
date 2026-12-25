@@ -122,15 +122,28 @@ function rowsWithSteel(document: StudioDocument, steel: StudioSteel) {
 function legNotes(answer: SteelAnswer) {
   let moved = 0;
   let stuck = 0;
-  let notMade = 0;
   for (const table of answer.made.rows) {
     for (const note of table.notes) {
       if (note.kind === 'moved') moved += 1;
       else if (note.kind === 'stuck') stuck += note.legs;
-      else if (note.kind === 'not_made') notMade += table.rows.length;
     }
   }
-  return { moved, stuck, notMade };
+  return { moved, stuck };
+}
+
+/** The rows of panels with no steel: a hand took it off, or the maker found no way to make it. */
+export function bareRowsOf(
+  { made }: Pick<SteelAnswer, 'made'>,
+  document: StudioDocument,
+  steel: StudioSteel,
+): number {
+  const notMade = made.rows.reduce(
+    (sum, { notes, rows }) =>
+      notes.reduce((of, { kind }) => (kind === 'not_made' ? of + rows.length : of), sum),
+    0,
+  );
+  const rows = document.panels?.rows ?? [];
+  return notMade + rows.length - rowsWithSteel(document, steel).length;
 }
 
 /** The figures of a steel the maker answered; `null` while it has not, or failed. */
@@ -160,7 +173,7 @@ export function steelFiguresOf(
     },
     moved: counts.moved,
     stuck: counts.stuck,
-    notMade: counts.notMade + panelRows.length - rows.length,
+    notMade: bareRowsOf(got, document, steel),
     ...(tied === null ? {} : { tied }),
     said: steelSaidOf(got.made.rows, (row) => roofOf.get(row), steelRowsByEngineer(document)),
     faults: got.faults,

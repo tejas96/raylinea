@@ -4,21 +4,18 @@ import {
   type CableWay,
   cableNamed,
   cableNameOf,
-  type InHand,
   type PanelAt,
   panelKey,
   panelsMoved,
   panelsOfRuns,
   type StudioDocument,
   type StudioWiring,
-  sizeOfThing,
   stringHolds,
-  type WirePlace,
   type WiringCables,
   type WiringFoot,
   type WiringRead,
 } from '@raylinea/domain';
-import { type CableSurfaces, wiredPoseOf } from '@raylinea/domain/studio-kernel';
+import type { CableSurfaces } from '@raylinea/domain/studio-kernel';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { panelsIn, panelsOff } from './use-wiring-lost';
 import type { useWiringMove } from './use-wiring-move';
@@ -33,7 +30,7 @@ import {
   type WiringDrawn,
 } from './wiring-drawn';
 import { earthLanesOf, lanesOf, pointsInLane } from './wiring-lanes';
-import { boxesDrawn, thingsDrawn } from './wiring-things-drawn';
+import { boxesDrawn, homesDrawn, thingsDrawn } from './wiring-things-drawn';
 
 /** The panels that changed their string since the wiring before: they flash once. */
 function useWiringFlash(here: boolean, wiring: StudioWiring | null): WiringDrawn['flash'] {
@@ -135,32 +132,6 @@ function useEarthDrawn(works: WiringWorks | null, shown: boolean) {
 
 const NO_PANELS: readonly PanelAt[] = [];
 
-/** Whether the wall or the roof of a thing is gone. */
-function goneOf({ faults, places, batteries }: WiringWorks, thing: InHand): boolean {
-  if (thing.of === 'box') return places.get(thing.box)?.gone === true;
-  if (thing.of === 'battery') return batteries.get(thing.joins)?.gone === true;
-  return (
-    thing.of === 'meter' &&
-    faults.some((fault) => fault.kind === 'meter_gone' && fault.of === 'meter')
-  );
-}
-
-/** The studio's own places for an inverter, a battery or a meter whose wall is gone: they show in blue. */
-function homesDrawn(
-  works: WiringWorks | null,
-  surfaces: CableSurfaces | null,
-  thing: InHand | null,
-  homes: readonly WirePlace[] | null,
-): WiringDrawn['homes'] {
-  if (works === null || surfaces === null || homes === null) return [];
-  if (thing === null || thing.of === 'all' || !goneOf(works, thing)) return [];
-  const size = sizeOfThing(works.wiring, thing);
-  return homes.flatMap((home) => {
-    const pose = wiredPoseOf(surfaces, home, size);
-    return pose === null ? [] : [{ pose, size }];
-  });
-}
-
 /** What a finger does on the house while a part of the step stands. */
 function handOf(foot: WiringFoot | null, editable: boolean): WiringDrawn['hand'] {
   if (!editable) return null;
@@ -208,6 +179,8 @@ function useStringsDrawn(
 /** What the 3D draws of the Wiring step. */
 export function useWiringDrawn(input: {
   readonly here: boolean;
+  /** The Result step: every case that stands, and no string, cable or tag. */
+  readonly shown: boolean;
   readonly offering: boolean;
   readonly works: WiringWorks | null;
   readonly foot: WiringFoot | null;
@@ -222,7 +195,7 @@ export function useWiringDrawn(input: {
   /** No inverter takes these panels: all of them are on no string. */
   readonly tooFew: boolean;
 }): WiringDrawn {
-  const { here, offering, works, foot, surfaces, move, editable, document, fewer } = input;
+  const { here, shown, offering, works, foot, surfaces, move, editable, document, fewer } = input;
   const stood = document?.wiring ?? null;
   const flash = useWiringFlash(here && !offering, offering ? null : stood);
   const thing = foot?.kind === 'move' ? foot.thing : null;
@@ -261,9 +234,9 @@ export function useWiringDrawn(input: {
   // An offer is nobody's yet: its earth is only read.
   const hand = offering && earth ? null : handOf(foot, editable);
   return useMemo((): WiringDrawn => {
-    // Another step sees the inverters and the batteries that stand.
+    // Another step sees the inverters and the batteries that stand, and the Result step the other cases too.
     if (!here) {
-      const stores = things.filter((one) => one.thing.of === 'battery');
+      const stores = shown ? things : things.filter((one) => one.thing.of === 'battery');
       const none = boxes.length + stores.length === 0;
       return none ? NO_WIRING_DRAWN : { ...NO_WIRING_DRAWN, boxes, things: stores };
     }
@@ -279,6 +252,7 @@ export function useWiringDrawn(input: {
     };
   }, [
     here,
+    shown,
     strings,
     cables,
     boxes,

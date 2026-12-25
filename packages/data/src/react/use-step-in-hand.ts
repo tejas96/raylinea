@@ -29,21 +29,21 @@ export interface StepsInHand {
  * so a step never shows a later step's work.
  */
 export function useStepInHand(document: StudioDocument | null): StepsInHand {
-  const roofClosed = (document?.roofs.length ?? 0) > 0;
+  const roofs = document?.roofs.length ?? 0;
+  const panelRows = document === null ? 0 : panelsOf(document).rows.length;
+  const steelRows = document === null ? 0 : steelRowCount(document);
+  const strings = document?.wiring?.strings.length ?? 0;
   const [inHand, setInHand] = useState<StepInHand | null>(null);
   // Once, as the design is first read: no later change takes a person to another step.
   if (inHand === null && document !== null) {
-    setInHand(
-      openingStep({
-        panelRows: panelsOf(document).rows.length,
-        steelRows: steelRowCount(document),
-        strings: document.wiring?.strings.length ?? 0,
-      }),
-    );
+    setInHand(openingStep({ panelRows, steelRows, strings }));
   }
   // With every roof gone nothing else has a place to stand on: the Roof step is in hand.
-  const step: StepInHand = roofClosed ? (inHand ?? 'roof') : 'roof';
-  const rail = useMemo(() => stepRail(roofClosed, step), [roofClosed, step]);
+  const step: StepInHand = roofs > 0 ? (inHand ?? 'roof') : 'roof';
+  const rail = useMemo(
+    () => stepRail({ roofs, panelRows, steelRows, strings }, step),
+    [roofs, panelRows, steelRows, strings, step],
+  );
   return {
     ...{ step, setInHand, rail },
     withThings: stepShows(step, 'objects'),
@@ -51,7 +51,7 @@ export function useStepInHand(document: StudioDocument | null): StepsInHand {
   };
 }
 
-/** The view a step starts in: the top view, where 3D waits to be asked; the steel and the wiring live in 3D. */
+/** The view a step starts in: the top view, where 3D waits to be asked; the steel, the wiring and the result live in 3D. */
 export const startViewOf = (step: StepInHand): StudioView => (showsSteel(step) ? '3d' : 'top');
 
 /**

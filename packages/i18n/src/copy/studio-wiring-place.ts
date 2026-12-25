@@ -1,6 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { Translator } from '../runtime';
 import { sentencesOf } from './list-of';
+import type { WiringFigures } from './studio-wiring-figures';
 
 type T = Translator['t'];
 
@@ -10,15 +11,15 @@ const WHAT = {
   nth: /*i18n*/ { id: 'Inverter {nth}' },
   all: /*i18n*/ { id: 'All {count, number}' },
   meter: /*i18n*/ { id: 'The meter' },
-  board: /*i18n*/ { id: 'The breaker box' },
-  main: /*i18n*/ { id: 'The main breaker box' },
+  board: /*i18n*/ { id: 'The {box}' },
+  main: /*i18n*/ { id: 'The main {box}' },
   joins: /*i18n*/ { id: 'The main electrical panel' },
-  solarMeter: /*i18n*/ { id: 'The solar meter' },
-  lock: /*i18n*/ { id: 'The switch the power company can lock' },
-  controller: /*i18n*/ { id: 'The controller' },
+  solarMeter: /*i18n*/ { id: 'The generation meter' },
+  lock: /*i18n*/ { id: 'The AC isolator (lockable)' },
+  controller: /*i18n*/ { id: 'The zero-export device' },
   battery: /*i18n*/ { id: 'The battery' },
-  backup: /*i18n*/ { id: 'The backup switch' },
-  combiner: /*i18n*/ { id: 'The combiner box' },
+  backup: /*i18n*/ { id: 'The changeover switch' },
+  combiner: /*i18n*/ { id: 'The combiner box (SCB)' },
 } as const;
 
 const BOARD: Readonly<Record<string, (typeof WHAT)[keyof typeof WHAT]>> = {
@@ -136,8 +137,8 @@ const CABLE = {
   coming: /*i18n*/ { id: 'Working out the cable' },
   toMeter: /*i18n*/ { id: 'Cable to the meter' },
   toMeterLost: /*i18n*/ { id: 'Cable to the meter, {percent} lost' },
-  toBoard: /*i18n*/ { id: 'Cable to the breaker box' },
-  toBoardLost: /*i18n*/ { id: 'Cable to the breaker box, {percent} lost' },
+  toBoard: /*i18n*/ { id: 'Cable to the {box}' },
+  toBoardLost: /*i18n*/ { id: 'Cable to the {box}, {percent} lost' },
   toBattery: /*i18n*/ { id: 'Cable to the battery' },
   toBatteryLost: /*i18n*/ { id: 'Cable to the battery, {percent} lost' },
   toInverter: /*i18n*/ { id: 'Cable to the inverter' },
@@ -177,7 +178,7 @@ const NUMBER = {
 
 const EARTH = {
   title: /*i18n*/ {
-    id: '{count, plural, one {# earth pit · {length} of wire} other {# earth pits · {length} of wire}}',
+    id: '{count, plural, one {# earth pit · {length} of earthing} other {# earth pits · {length} of earthing}}',
   },
   how: /*i18n*/ { id: 'Drag a pit to move it' },
   lost: /*i18n*/ {
@@ -185,7 +186,7 @@ const EARTH = {
   },
   panels: /*i18n*/ { id: 'Panels' },
   inverter: /*i18n*/ { id: 'Inverter' },
-  lightning: /*i18n*/ { id: 'Lightning rod' },
+  lightning: /*i18n*/ { id: 'Lightning arrestor (LA)' },
 } as const;
 
 export function studioWiringPlaceWords(t: T) {
@@ -195,8 +196,9 @@ export function studioWiringPlaceWords(t: T) {
         nth === null ? t(WHAT.box) : t(WHAT.nth, { nth }),
       all: (count: number) => t(WHAT.all, { count }),
       meter: t(WHAT.meter),
-      /** By its kind; a kind of a later release reads as a breaker box. */
-      board: (kind: string) => t(BOARD[kind] ?? WHAT.board),
+      /** By its kind; a kind of a later release reads as an AC box. */
+      board: (kind: string, say: WiringFigures) =>
+        t(BOARD[kind] ?? WHAT.board, { box: say.names.acBox }),
       joins: t(WHAT.joins),
       battery: t(WHAT.battery),
     },
@@ -255,9 +257,10 @@ export function studioWiringPlaceWords(t: T) {
       title: (length: string | null): TranslatedText =>
         length === null ? t(CABLE.coming) : t(CABLE.title, { length }),
       /** Where a cable of the grid's side goes; `percent` `null` until it is worked out. */
-      to: (to: keyof typeof ENDS, percent: string | null): TranslatedText => {
+      to: (to: keyof typeof ENDS, percent: string | null, say: WiringFigures): TranslatedText => {
         const [plain, lost] = ENDS[to];
-        return percent === null ? t(plain) : t(lost, { percent });
+        const { acBox: box } = say.names;
+        return percent === null ? t(plain, { box }) : t(lost, { box, percent });
       },
       lost: (percent: string) => t(CABLE.lost, { percent }),
       cannot: t(CABLE.cannot),

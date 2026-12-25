@@ -3,7 +3,7 @@ import type { WiringCheck } from '@raylinea/domain';
 import type { MessageRef, Translator } from '../runtime';
 import { airFrom, CHECK_NOTES, sizesSaid } from './studio-wiring-check-notes';
 import { CABLE } from './studio-wiring-fault-cables';
-import type { WiringFigures } from './studio-wiring-figures';
+import { BREAKER_NAME, type WiringFigures } from './studio-wiring-figures';
 
 type T = Translator['t'];
 
@@ -42,17 +42,17 @@ const DC = {
   },
   cable: /*i18n*/ { id: 'DC cable {size}, {percent} lost' },
   cableWhy: /*i18n*/ { id: 'Our rule: {percent} or less' },
-  surge: /*i18n*/ { id: 'Surge parts (SPD) at both ends of the DC cable' },
-  surgeOne: /*i18n*/ { id: 'Surge part (SPD) at the inverter, DC side' },
+  surge: /*i18n*/ { id: 'SPD at both ends of the DC cable' },
+  surgeOne: /*i18n*/ { id: 'SPD at the inverter, DC side' },
   far: /*i18n*/ { id: 'The way is longer than {length}' },
   near: /*i18n*/ { id: 'The way is shorter than {length}' },
-  rod: /*i18n*/ { id: 'Type 1 and 2, because a lightning rod stands here' },
-  switchIn: /*i18n*/ { id: 'DC switch: in the inverter' },
+  rod: /*i18n*/ { id: 'Type 1 and 2, because an LA stands here' },
+  switchIn: /*i18n*/ { id: 'DC isolator: in the inverter' },
   switchBeside: /*i18n*/ {
-    id: '{count, plural, one {DC switch beside the inverter} other {DC switch beside # inverters}}',
+    id: '{count, plural, one {DC isolator beside the inverter} other {DC isolator beside # inverters}}',
   },
   switchBesideWhy: /*i18n*/ { id: 'Its datasheet names none inside it' },
-  switchInside: /*i18n*/ { id: 'One more DC switch where the cable enters the house' },
+  switchInside: /*i18n*/ { id: 'One more DC isolator where the cable enters the house' },
   switchInsideWhy: /*i18n*/ {
     id: 'From there a metal pipe marked “Solar DC”, the shortest way',
   },
@@ -60,10 +60,10 @@ const DC = {
 
 const AC = {
   breaker: /*i18n*/ {
-    id: '{count, plural, one {AC breaker {amps}, {poles} poles} other {# AC breakers {amps}, {poles} poles}}',
+    id: '{count, plural, one {{breaker}, {poles} poles} other {# × {breaker}, {poles} poles}}',
   },
   main: /*i18n*/ {
-    id: '{count, plural, one {Main AC breaker {amps}, {poles} poles} other {# main AC breakers {amps}, {poles} poles}}',
+    id: '{count, plural, one {Main {breaker}, {poles} poles} other {# × main {breaker}, {poles} poles}}',
   },
   breakerWhy: /*i18n*/ { id: '{times} × {flows}, the next size up' },
   tooBig: /*i18n*/ { id: 'No breaker is big enough' },
@@ -72,21 +72,21 @@ const AC = {
   cableWhy: /*i18n*/ { id: 'It carries more than the {amps} breaker' },
   hot: /*i18n*/ { id: 'AC cable on the roof: with XLPE cover, made for 90 °C' },
   hotWhy: /*i18n*/ { id: 'A roof in the sun is too hot for a cable with PVC cover' },
-  switch: /*i18n*/ { id: 'AC switch beside the inverter' },
+  switch: /*i18n*/ { id: 'AC isolator beside the inverter' },
   switchWhy: /*i18n*/ { id: 'Its breaker is more than {length} away' },
-  leak: /*i18n*/ { id: 'Leak switch (RCCB) {size}' },
+  leak: /*i18n*/ { id: 'RCCB {size}' },
   leakWhy: /*i18n*/ { id: 'It guards people from a shock' },
-  surge: /*i18n*/ { id: 'AC surge part (SPD) at the meter' },
-  surgeBoth: /*i18n*/ { id: 'AC surge parts (SPD) at the inverter and at the meter' },
-  surgeAlone: /*i18n*/ { id: 'AC surge part (SPD) at the AC board' },
+  surge: /*i18n*/ { id: 'AC SPD at the meter' },
+  surgeBoth: /*i18n*/ { id: 'AC SPD at the inverter and at the meter' },
+  surgeAlone: /*i18n*/ { id: 'AC SPD at the {box}' },
   exportAll: /*i18n*/ { id: 'Goes to the grid: all of it' },
   exportAllWhy: /*i18n*/ { id: 'The power company sets no limit here' },
   exportSome: /*i18n*/ { id: 'Goes to the grid: {kw} at most' },
-  exportWhy: /*i18n*/ { id: 'One controller and one meter at the grid hold the rest back' },
+  exportWhy: /*i18n*/ { id: 'One zero-export device and one meter at the grid hold the rest back' },
   exportOff: /*i18n*/ { id: 'Goes to the grid: nothing' },
-  exportMix: /*i18n*/ { id: 'One controller must hold back inverters of two makers' },
-  solarMeter: /*i18n*/ { id: 'A meter for the solar power' },
-  lock: /*i18n*/ { id: 'A switch the power company can lock' },
+  exportMix: /*i18n*/ { id: 'One zero-export device must hold back inverters of two makers' },
+  solarMeter: /*i18n*/ { id: 'Generation meter' },
+  lock: /*i18n*/ { id: 'AC isolator (lockable)' },
   relay: /*i18n*/ { id: 'A relay that cuts the plant off' },
   relayWhy: /*i18n*/ { id: 'The power company asks for it above {kva} kVA' },
 } as const;
@@ -96,7 +96,7 @@ const REST = {
     id: '{count, plural, one {Earth: # pit, panels {size} wire} other {Earth: # pits, panels {size} wire}}',
   },
   earthWhy: /*i18n*/ { id: 'Each under {ohm}, inverter wire {size}' },
-  earthRod: /*i18n*/ { id: 'Thicker, because a lightning rod stands here' },
+  earthRod: /*i18n*/ { id: 'Thicker, because an LA stands here' },
   strength: /*i18n*/ { id: 'How strong each breaker must be is not known' },
   strengthWhy: /*i18n*/ { id: 'Ask the power company for the short circuit current here' },
   joinsMeter: /*i18n*/ { id: 'Solar joins at the meter' },
@@ -108,11 +108,11 @@ const REST = {
   barsWhy: /*i18n*/ { id: 'An engineer looks at its bars' },
   dieselAsk: /*i18n*/ { id: 'Is there a diesel generator?' },
   dieselAskWhy: /*i18n*/ { id: 'Sun power must not push into it' },
-  dieselYes: /*i18n*/ { id: 'Diesel generator: a controller holds the sun power back' },
+  dieselYes: /*i18n*/ { id: 'Diesel generator: a zero-export device holds the sun power back' },
   dieselNo: /*i18n*/ { id: 'No diesel generator' },
   yes: /*i18n*/ { id: 'Yes' },
   no: /*i18n*/ { id: 'No' },
-  yesWhy: /*i18n*/ { id: 'We add a controller, so sun power never pushes into it' },
+  yesWhy: /*i18n*/ { id: 'We add a zero-export device, so sun power never pushes into it' },
   noWhy: /*i18n*/ { id: 'Nothing to add' },
   inside: /*i18n*/ {
     id: '{count, plural, one {The cable inside # room is not counted} other {The cable inside # rooms is not counted}}',
@@ -130,11 +130,11 @@ const pair = (title: TranslatedText, line: TranslatedText): CheckSaid => ({ titl
 
 type OfKind<Kind extends WiringCheck['kind']> = WiringCheck & { readonly kind: Kind };
 
-/** Where the surge parts of the grid's side stand; a house with no meter has them at its board. */
+/** Where the SPDs of the grid's side stand; a house with no meter has them at its board. */
 const surgeAcOf = ({ bothEnds, atMeter }: OfKind<'surge_ac'>) =>
   atMeter ? (bothEnds ? AC.surgeBoth : AC.surge) : AC.surgeAlone;
 
-/** A surge part: why both ends of its way carry one, or that a lightning rod asks for the stronger type. */
+/** An SPD: why both ends of its way carry one, or that an LA asks for the stronger type. */
 function surgeWhy(
   t: T,
   { bothEnds, pastM, type }: OfKind<'surge_dc' | 'surge_ac'>,
@@ -156,30 +156,31 @@ const FEEDS: Readonly<
   box: { breaker: AC.breaker, cable: AC.cable },
   line: {
     breaker: /*i18n*/ {
-      id: '{count, plural, one {Small inverters: AC breaker {amps}, {poles} poles} other {Small inverters: # AC breakers {amps}, {poles} poles}}',
+      id: '{count, plural, one {Small inverters: {breaker}, {poles} poles} other {Small inverters: # × {breaker}, {poles} poles}}',
     },
     cable: /*i18n*/ { id: 'Small inverters: AC cable {size}, {percent} lost' },
   },
   battery: {
-    breaker: /*i18n*/ { id: 'Battery: AC breaker {amps}, {poles} poles' },
+    breaker: /*i18n*/ { id: 'Battery: {breaker}, {poles} poles' },
     cable: /*i18n*/ { id: 'Battery: AC cable {size}, {percent} lost' },
   },
   board: {
     breaker: /*i18n*/ {
-      id: '{count, plural, one {Breaker boxes: AC breaker {amps}, {poles} poles} other {Breaker boxes: # AC breakers {amps}, {poles} poles}}',
+      id: '{count, plural, one {{box}: {breaker}, {poles} poles} other {{box}: # × {breaker}, {poles} poles}}',
     },
-    cable: /*i18n*/ { id: 'Breaker boxes: AC cable {size}, {percent} lost' },
+    cable: /*i18n*/ { id: '{box}: AC cable {size}, {percent} lost' },
   },
   main: { breaker: AC.main, cable: /*i18n*/ { id: 'Main AC cable {size}, {percent} lost' } },
 };
 
 function breakerSaid(t: T, check: OfKind<'breaker'>, say: WiringFigures): CheckSaid {
-  const { at, breakerA, amps, times, count, phases } = check;
-  if (breakerA === null) return pair(t(AC.tooBig), t(AC.tooBigWhy, { amps: say.amps(amps) }));
-  const size = say.amps(breakerA);
-  const title = FEEDS[at].breaker;
+  const { at, breaker, amps, times, count, poles } = check;
+  if (breaker === null) return pair(t(AC.tooBig), t(AC.tooBigWhy, { amps: say.amps(amps) }));
   return pair(
-    t(title, { amps: size, count, poles: phases === 3 ? 4 : 2 }),
+    t(FEEDS[at].breaker, {
+      ...{ breaker: `${BREAKER_NAME[breaker.kind]} ${say.amps(breaker.amps)}`, count },
+      ...{ poles, box: say.names.acBox },
+    }),
     t(AC.breakerWhy, { times: say.number(times), flows: say.amps(amps) }),
   );
 }
@@ -188,7 +189,7 @@ function acCableSaid(t: T, check: OfKind<'ac_cable'>, say: WiringFigures): Check
   const { at, picks, thin, lossPercent, breakerA } = check;
   const title = t(FEEDS[at].cable, {
     size: sizesSaid(t, picks, say),
-    percent: say.percent(lossPercent),
+    ...{ percent: say.percent(lossPercent), box: say.names.acBox },
   });
   if (breakerA === null) return pair(title, t(AC.tooBig));
   return pair(title, thin ? t(CABLE.thinWhy) : t(AC.cableWhy, { amps: say.amps(breakerA) }));
@@ -246,7 +247,8 @@ const SAID: Say = {
     ),
   surge_dc: (t, check, say) =>
     pair(t(check.bothEnds ? DC.surge : DC.surgeOne), surgeWhy(t, check, say)),
-  surge_ac: (t, check, say) => pair(t(surgeAcOf(check)), surgeWhy(t, check, say)),
+  surge_ac: (t, check, say) =>
+    pair(t(surgeAcOf(check), { box: say.names.acBox }), surgeWhy(t, check, say)),
   dc_switch: (t, check) => switchSaid(t, check),
   dc_inside: (t) => pair(t(DC.switchInside), t(DC.switchInsideWhy)),
   breaker: (t, check, say) => breakerSaid(t, check, say),

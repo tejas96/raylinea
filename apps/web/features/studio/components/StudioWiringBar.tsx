@@ -10,11 +10,9 @@ import { stringsAndLines } from './StudioWiringStrings';
 import { inverterName, notSharedSaid } from './wiring-name';
 
 interface BarFacts {
-  readonly studio: Pick<SteadyStudio, 'wiring' | 'canUndo' | 'moves' | 'units'>;
+  readonly studio: Pick<SteadyStudio, 'wiring' | 'result' | 'canUndo' | 'moves' | 'units'>;
   readonly words: StudioCanvasWords;
   readonly phone: boolean;
-  /** *Done*: back to the lead's designs, saved. */
-  readonly onLeave: () => void;
 }
 
 /** The inverters in a word: "Sungrow 20 kW", "2 × Sungrow 10 kW", "40 small inverters", or how many of different size. */
@@ -89,8 +87,8 @@ function WiringName({
 
 /**
  * The Wiring step at rest: the inverters and their strings, the strings, the cable and
- * the checks, and one blue button. A phone has its Undo beside the name. The Result step is not there yet,
- * so the button is *Done*. A person who may only look has neither.
+ * the checks, and one blue button, on to the Result step. A phone has its Undo beside the name; a person who
+ * may only look has none.
  */
 function WiringBar({
   bar,
@@ -101,7 +99,7 @@ function WiringBar({
   facts: BarFacts;
   say: WiringFigures;
 }) {
-  const { studio, words, phone, onLeave } = facts;
+  const { studio, words, phone } = facts;
   const { moves, editable, notShared } = studio.wiring;
   const { bar: said, small } = words.wiring;
   // A small inverter hangs on its own panel: no cable of the design leads to it.
@@ -135,18 +133,16 @@ function WiringBar({
           onPress={moves.openChecks}
         />
       </span>
-      {editable ? (
-        <span className="hg-steel-next">
-          {bar.failed || notShared === 'failed' ? (
-            <Button variant="ghost" size="md" onClick={moves.retry}>
-              {words.tryAgain}
-            </Button>
-          ) : null}
-          <Button variant="primary" size="md" onClick={onLeave}>
-            {words.steel.done}
+      <span className="hg-steel-next">
+        {editable && (bar.failed || notShared === 'failed') ? (
+          <Button variant="ghost" size="md" onClick={moves.retry}>
+            {words.tryAgain}
           </Button>
-        </span>
-      ) : null}
+        ) : null}
+        <Button variant="primary" size="md" onClick={() => studio.result.moves.toStep('result')}>
+          {words.wiring.next(words.step('result'))}
+        </Button>
+      </span>
     </span>
   );
 }

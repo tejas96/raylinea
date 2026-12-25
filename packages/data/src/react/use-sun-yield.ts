@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
 import { queryKeys } from '../cache/keys';
 import { useRepositories } from './context';
-import { failedBefore, useRead } from './read';
+import { failedBefore, pausedWithNoValue, useRead } from './read';
 import { useTenantId } from './use-tenant-id';
 
 /**
@@ -19,8 +19,13 @@ export interface SunYieldRead {
   readonly value: SunYield | null;
   /** More may still come: the first answer, or the rest of a place's planes. */
   readonly coming: boolean;
-  /** No answer at all yet, good or bad: the one wait a layout takes. */
+  /** No answer at all yet, good or bad, and one is out: the one wait a layout takes. */
   readonly first: boolean;
+  /** There is no answer, and none comes by itself: the device is offline, or the server did not answer. */
+  readonly stuck:
+    | { readonly kind: 'offline' }
+    | { readonly kind: 'failed'; readonly retry: () => void }
+    | null;
 }
 
 export function useSunYield(designId: string, wanted: boolean): SunYieldRead {
@@ -49,6 +54,18 @@ export function useSunYield(designId: string, wanted: boolean): SunYieldRead {
   const coming = wanted && (read.kind === 'loading' || wait !== undefined);
   // Nothing has answered yet, nor failed: a layout waits for this alone, never for a retry.
   // The same answer while nothing in it changes: what is worked out from it is worked out once.
-  const first = wanted && read.kind === 'loading' && !failedBefore(query);
-  return useMemo(() => ({ value, coming, first }), [value, coming, first]);
+  const offline = wanted && pausedWithNoValue(query);
+  const first = wanted && read.kind === 'loading' && !failedBefore(query) && !offline;
+  // The server is still asking, and is asked no more: that is no answer, never a place with no sun.
+  const askedOut = value?.asking === true && value.kwhPerKwp === null;
+  const stuck = useMemo((): SunYieldRead['stuck'] => {
+    if (offline) return { kind: 'offline' };
+    if (coming || !(failed || askedOut)) return null;
+    const retry = () => {
+      setAsks(0);
+      void refetch();
+    };
+    return { kind: 'failed', retry };
+  }, [offline, failed, askedOut, coming, refetch]);
+  return useMemo(() => ({ value, coming, first, stuck }), [value, coming, first, stuck]);
 }

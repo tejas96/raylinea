@@ -170,6 +170,36 @@ export interface PowerCompanyRules extends Sourced {
   readonly relayAboveKva: number | null;
 }
 
+/** A pipe for cables: the thickest cable it takes, its own size, and how many go in it. */
+export interface ConduitSize {
+  readonly toMm2: number;
+  readonly mm: number;
+  readonly holds: number;
+}
+
+/**
+ * The pipes a cable goes in off the frames, the smallest first. A cable thicker than the last of them lies
+ * in a tray with a cover.
+ */
+export interface ConduitRule extends Sourced {
+  /** The panels' side: plus and minus lie together, so a pipe holds two or more. */
+  readonly dc: readonly ConduitSize[];
+  /** The grid's side: one cable with all its cores in a pipe. */
+  readonly ac: readonly ConduitSize[];
+  /** The pipe of the strip that brings the lightning down, mm. */
+  readonly strapMm: number;
+  /** A saddle holds a pipe each so many metres. */
+  readonly heldEveryM: number;
+}
+
+/** What the trade calls its boxes: names of a thing, shown as they are in every language. */
+export interface BoxNames {
+  /** Of the panels' side, before an inverter. */
+  readonly dc: PackLabel;
+  /** Of the grid's side, after one. */
+  readonly ac: PackLabel;
+}
+
 export interface WiringMarketFacts {
   readonly dcLimitV: DcLimits;
   /** Each panel needs a part that shuts it off. */
@@ -188,4 +218,6 @@ export interface WiringMarketFacts {
   readonly earth: EarthRule;
   readonly supply: SupplyRules;
   readonly powerCompany: PowerCompanyRules;
+  readonly conduit: ConduitRule;
+  readonly boxNames: BoxNames;
 }

@@ -73,8 +73,10 @@ export interface SteelInput {
   readonly here: boolean;
   /** The step before it is in hand: the first card's steel is made ahead (`useSteelAhead`). */
   readonly ahead: boolean;
-  /** The step after it is in hand, which draws the design's own steel and leads its cables down a leg. */
+  /** A step after it is in hand, which draws the design's own steel: Wiring leads its cables down a leg, Result counts it. */
   readonly shown: boolean;
+  /** What the customer sees is open over the step. */
+  readonly customer: boolean;
   readonly editable: boolean;
   readonly facts: RoofFacts;
   readonly formats: FormatPack;
@@ -120,10 +122,10 @@ function placeOpened(dispatch: (event: SteelStepEvent) => void, place: SteelPlac
   else dispatch({ type: 'open_view', view: place });
 }
 
-/** The design's own steel as the maker made it; `undefined` while the card stands or it is not in. */
+/** The design's own steel as the maker made it, `null` while the card stands or it is not in; and whether the maker failed on it. */
 function ownAnswerOf(steels: StepSteels, cardShown: boolean) {
   const got = cardShown ? undefined : steels.answers.get(STANDING);
-  return got === undefined || got === 'failed' ? null : got;
+  return got === 'failed' ? { ownGot: null, failed: true } : { ownGot: got ?? null, failed: false };
 }
 
 /** The frame looked at on the card: the open line's pick, else the first line's. */
@@ -220,7 +222,7 @@ export function useSteelStep(input: SteelInput): {
   const hasPanels = (document?.panels?.rows.length ?? 0) > 0;
   const commit = panelsCommitOf(input, 'steel');
   const latest = () => input.latest.current?.present ?? null;
-  const ownGot = ownAnswerOf(steels, cardShown);
+  const { ownGot, failed } = ownAnswerOf(steels, cardShown);
   const flash = useSteelFlash(here, ownGot, steels.fresh, document);
   const walks = useSteelWalks({
     ...{ here, shown: input.shown, editable, foot, dispatch, document, commit, cardShown },
@@ -234,7 +236,7 @@ export function useSteelStep(input: SteelInput): {
   });
   const { views } = useSteelViews({
     ...{ designId: input.designId, foot, dispatch, document, steels, editable, seaKm: input.seaKm },
-    ...{ facts: input.facts, formats, latitude: input.latitude },
+    ...{ facts: input.facts, formats, latitude: input.latitude, customer: input.customer },
     commitSteel: commit,
     commitPanels: panelsCommitOf(input, 'panels'),
     walks: walks.counted,
@@ -298,10 +300,11 @@ export function useSteelStep(input: SteelInput): {
     flash,
   });
   const drawn = useSteelStepDrawn({
-    ...{ here, shown: input.shown, steels, cardShown, walks: walks.drawn, acts: hand.acts },
+    ...{ here, shown: input.shown, customer: input.customer, steels, cardShown },
+    ...{ walks: walks.drawn, acts: hand.acts },
     ...{ taps: roofs.taps, split: hand.split, document, scene: input.scene, floor: floorDrawn },
     frame: cardShown ? lookedOf(card) : chosenOf(document, steel),
   });
-  const read = { answer: ownGot, coming, notes: own?.notes ?? NO_NOTES };
+  const read = { answer: ownGot, coming, failed, notes: own?.notes ?? NO_NOTES };
   return { screen, drawn, own: { ...read, walks: walks.counted, loads: walks.loads } };
 }

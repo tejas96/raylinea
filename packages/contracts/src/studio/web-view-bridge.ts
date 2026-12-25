@@ -30,9 +30,9 @@ export const webViewBackSchema = z.object({ v: version, kind: z.literal('back') 
 export type WebViewBack = z.infer<typeof webViewBackSchema>;
 
 /**
- * Phone → page: the person swiped back (iOS) while the page has unsent work (`unsent`): the page
- * asks whether to leave, as its own way back does, and says `leave` only when they choose to. A
- * page older than this reads it as `null`.
+ * Phone → page: the person swiped back (iOS) while the page holds the swipe (`unsent`): the page
+ * closes what stands open over the studio, or asks whether to leave, as its own way back does, and
+ * says `leave` only when they choose to. A page older than this reads it as `null`.
  */
 export const webViewLeaveAskSchema = z.object({ v: version, kind: z.literal('leave-ask') });
 export type WebViewLeaveAsk = z.infer<typeof webViewLeaveAskSchema>;
@@ -61,8 +61,9 @@ export type WebViewInsets = z.infer<typeof webViewInsetsSchema>;
  * `back-here`: the page takes the system back itself — the phone sends it
  * `back` and goes no further, until `back-gone` says the page stopped listening; a phone that never
  * hears it leaves the screen on back, as before. `insets-needed`: the page runs under the phone's
- * bars — send `insets`. `unsent`: whether the page holds work not saved yet (a change waiting or
- * still out) — while it does, the phone holds its swipe-back and sends `leave-ask` instead.
+ * bars — send `insets`. `unsent`: whether the page holds the swipe-back, for work not saved yet (a
+ * change waiting or still out) or for something open that a swipe closes first — while it does, the
+ * phone sends `leave-ask` instead.
  * A phone app older than a kind reads it as `null` and does nothing.
  */
 export const webViewAskSchema = z.discriminatedUnion('kind', [

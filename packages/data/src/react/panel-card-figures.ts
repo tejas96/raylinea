@@ -4,6 +4,7 @@ import {
   type PanelLayout,
   type PanelLie,
   type PanelNeed,
+  type PanelsYear,
   type PanelWant,
   panelTicksOf,
 } from '@raylinea/domain';
@@ -11,12 +12,11 @@ import type { CardInput } from './panel-card-input';
 import { countedOf, coverOf } from './panel-card-of';
 import { energyOf } from './panel-card-tiles';
 import type { PanelCardView } from './panel-card-view';
-import type { Standing } from './panels-total';
 import type { CardAsks } from './use-card-asks';
 import type { LayoutRead } from './use-panel-layouts';
 
 /** What stands beside the card's own count: the other roofs, and what kept rows differ in size. */
-export const besideOf = ({ standing }: CardInput, { kept }: CardAsks): Standing => ({
+export const besideOf = ({ standing }: CardInput, { kept }: CardAsks): PanelsYear => ({
   ...standing,
   kw: standing.kw + kept.offKw,
 });

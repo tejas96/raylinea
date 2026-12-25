@@ -44,7 +44,7 @@ const WHY: Readonly<Record<Exclude<PanelFaultWhy, 'thing'>, { id: string }>> = {
   edge: /*i18n*/ { id: 'They stand over the edge gap.' },
   row: /*i18n*/ { id: 'They stand on another row, or too near it.' },
   free: /*i18n*/ { id: 'You keep their place free.' },
-  rod: /*i18n*/ { id: 'A lightning rod stands in their place.' },
+  rod: /*i18n*/ { id: 'An LA stands in their place.' },
   box: /*i18n*/ { id: 'The inverter stands in their place.' },
   battery: /*i18n*/ { id: 'The battery stands in their place.' },
 };

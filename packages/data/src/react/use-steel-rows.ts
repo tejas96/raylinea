@@ -43,10 +43,11 @@ export function heatCOf(wire: SiteWeatherWire | null): HeatC | null {
     : null;
 }
 
-/** How far the sea is from the site, km, where its weather says so; `null` farther than it looks or not known. */
+/** How far the sea is from the site, km; no end where it is farther than the weather looks, `null` while that is not known. */
 export function seaKmOf(wire: SiteWeatherWire | null): number | null {
   const sea = weatherFactsOf(wire).sea_km;
-  return sea.kind === 'known' && 'km' in sea.value ? sea.value.km : null;
+  if (sea.kind !== 'known') return null;
+  return 'km' in sea.value ? sea.value.km : Number.POSITIVE_INFINITY;
 }
 
 /** The design's own steel as the maker made it; `null` while the card stands or it is not in. */

@@ -106,7 +106,7 @@ export interface SiteObject {
   readonly height: SetMetres;
   /** The gap panels keep round it; absent, the kind's. */
   readonly keepClear?: SetMetres;
-  /** Absent, the kind's; a person's off is kept for the Result step and the sign-off. */
+  /** Absent, the kind's; a person's off is kept with who set it. */
   readonly castsShadow?: SetSwitch;
   readonly blocksPanels?: SetSwitch;
   /** A neighbour's outline from the scan; absent, its width and depth make a box. */
@@ -176,7 +176,7 @@ export function objectKeepClearOf(object: SiteObject): number {
   return object.keepClear?.metres ?? objectFactsOf(object).keepClearM;
 }
 
-/** A switch a person turned off, shown at the Result step and the sign-off. */
+/** A switch a person turned off, with who turned it off. No step shows it yet. */
 export interface ObjectTurnedOff {
   readonly id: string;
   readonly kind: ObjectKind;

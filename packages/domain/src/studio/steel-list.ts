@@ -30,12 +30,13 @@ export { barKg, spotKg } from './steel-list-kg';
 /**
  * What to buy for the steel: every part by its section and length, every bolt by its
  * size and length, plates, J-bolts and anchors, cleats and the legs' cleat plates, joint plates, clamps, the wind shield, cable
- * clips, earth points, and the civil quantities the Result step's civil group prices; the kilos of
+ * clips, earth points, and the civil quantities; the kilos of
  * whole bars, what the yard sells. No money: the device computes none.
  */
 
-/** A cable clip each metre of a band of panels; two screws hold the shield at each line: ours, confirm. */
-const CLIP_EVERY_M = 1;
+/** A cable clip each half metre of a band of panels, the most MNRE's 9.11 lets a cable hang between two. */
+const CLIP_EVERY_M = 0.5;
+/** Two screws hold the shield at each line: ours, confirm. */
 const SHIELD_SCREWS_A_LINE = 2;
 
 /** One section: metres, kilos, pieces, and the whole bars its cut plans buy with their kilos. */
@@ -235,7 +236,7 @@ function buyOf(made: SteelMade, cuts: readonly SteelCutPlan[]) {
 }
 
 /**
- * A cable clip each metre of every band of every side of a table, on the rails. A maker's frame — a
+ * The cable clips of every band of every side of a table, on the rails. A maker's frame — a
  * rail-less bracket, a cable frame, an in-roof kit — carries no rail: its maker's table counts its clips.
  */
 const clipsOf = (asks: readonly SteelRowAsk[]) =>

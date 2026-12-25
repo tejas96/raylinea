@@ -3,10 +3,16 @@ import type { StepPlace } from '@raylinea/domain';
 
 type Standing = 'done' | 'here' | 'ahead';
 
-/** Where each step stands: the steps before the one in hand are done, the ones after it ahead. */
+/**
+ * Where each step stands: a step before the one in hand is done once the design holds what it makes; one
+ * passed by with nothing in it is still ahead, as the ones after it are.
+ */
 export function standingsOf(rail: readonly StepPlace[]): Standing[] {
   const here = rail.findIndex((place) => place.here);
-  return rail.map((_, at) => (at < here ? 'done' : at === here ? 'here' : 'ahead'));
+  return rail.map(({ made }, at) => {
+    if (at === here) return 'here';
+    return at < here && made ? 'done' : 'ahead';
+  });
 }
 
 /**

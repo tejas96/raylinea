@@ -169,7 +169,6 @@ function openHeld(screen: HeldFrom, foot: StructureFoot): SteelFootHeld | null {
     case 'plan':
     case 'build':
     case 'walk':
-    case 'customer':
       return { kind: 'view' };
     case 'weather':
       return weather === null ? null : { kind: 'weather', weather };

@@ -131,7 +131,7 @@ export type SteelStepEvent =
   | { readonly type: 'used' }
   | { readonly type: 'open_more' }
   | { readonly type: 'open_notes' }
-  /** A view of the steel: Parts, the leg plan, how it is built, the walk, or what the customer sees. */
+  /** A view of the steel: Parts, the leg plan, how it is built or the walk. */
   | { readonly type: 'open_view'; readonly view: SteelViewKind }
   /** *Weather* on the bar: the facts of the place, closed with ×. */
   | { readonly type: 'open_weather' }

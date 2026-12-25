@@ -1,0 +1,251 @@
+/* The Result step's first screen, and its notes. */
+
+/* The bar holds the card, and a phone's tools over it: each has a ground of its own. */
+.hg-studio .hg-studio-bar[data-kind="pill"]:has(.hg-result) {
+  max-inline-size: 100%;
+  padding: 0;
+  border-radius: var(--r-xl);
+  background: none;
+  box-shadow: none;
+}
+
+.hg-result {
+  --hg-studio-act: var(--touch-min);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-inline-size: 0;
+}
+
+.hg-studio-glass.hg-result-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-inline-size: 0;
+  padding: var(--sp-2);
+  border-radius: var(--r-xl);
+  /* biome-ignore lint/plugin/raw-white-css: the card's figures stand over the 3D, nearly solid, as a card is */
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+}
+
+.hg-result-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-10);
+  padding: var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-4);
+}
+
+.hg-result-acts {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+/* The two figures of the design, each large over its own words. */
+.hg-result-figures {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-8);
+  min-inline-size: 0;
+}
+
+.hg-result-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-inline-size: 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--text-secondary);
+}
+
+.hg-result-figure > b {
+  font-family: var(--font-display);
+  font-size: var(--fs-figure);
+  font-weight: var(--fw-regular);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.2;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.hg-result-figure > span {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  text-wrap: pretty;
+}
+
+/* No figure yet: a quiet bar as tall as the figure, so its words never move. */
+.hg-result-figure > b > .hg-panel-bone {
+  display: inline-block;
+  inline-size: calc(var(--sp-20) + var(--sp-2));
+  margin: 0;
+}
+
+.hg-result-figure[data-quiet="true"] > span {
+  max-inline-size: 24ch;
+}
+
+/* One line with what a person must know: of the list (blue), or something to put right (amber). */
+.hg-result-note {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-block-size: var(--touch-min);
+  border-radius: var(--r-lg);
+  background: var(--accent-subtle);
+  color: var(--text-primary);
+  font-size: var(--fs-body-sm);
+}
+
+.hg-result-note[data-tone="warning"] {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.hg-result-note > svg,
+.hg-result-note-go > svg:first-child {
+  flex: none;
+  color: var(--accent-text);
+}
+
+.hg-result-note[data-tone="warning"] svg {
+  color: currentcolor;
+}
+
+.hg-result-note-said {
+  flex: 1;
+  min-inline-size: 0;
+  text-align: start;
+  text-wrap: pretty;
+}
+
+/* Several parts left out: a line each. */
+.hg-result-note-said[data-lines="true"] > span {
+  display: block;
+}
+
+.hg-result-card .hg-result-note {
+  font-weight: var(--fw-medium);
+}
+
+.hg-result-card span.hg-result-note:not(:has(.hg-result-note-go)) {
+  padding-inline: var(--sp-4) var(--sp-1);
+}
+
+.hg-result-note-go {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--sp-3);
+  min-inline-size: 0;
+  min-block-size: var(--touch-min);
+  padding: var(--sp-1) var(--sp-4);
+  border-radius: inherit;
+}
+
+.hg-result-note-go > svg:last-child {
+  flex: none;
+}
+
+.hg-result-note-go:focus-visible {
+  outline: var(--sp-0-5) solid var(--accent);
+}
+
+@media (width < 968px) {
+  .hg-studio .hg-studio-bar[data-kind="pill"]:has(.hg-result) {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    max-inline-size: none;
+  }
+
+  .hg-studio-bar[data-kind="pill"]:has(.hg-result) .hg-studio-bar-acts {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .hg-studio-bar[data-kind="pill"] .hg-studio-bar-acts > .hg-result {
+    flex: 1 1 auto;
+  }
+
+  /* Two rows: the figures, then the blue button the whole card wide, under the thumb. */
+  .hg-result-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--sp-3);
+    padding: var(--sp-1) var(--sp-1) var(--sp-1);
+  }
+
+  .hg-result-row > .hg-result-figures {
+    padding-inline: var(--sp-2);
+  }
+
+  .hg-result-figures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-3);
+  }
+
+  .hg-result-figure > b {
+    font-size: var(--fs-card-title);
+  }
+
+  .hg-result-acts > .hg-button {
+    flex: 1;
+  }
+
+  /* The round tools, and what the customer sees at the end; a longer word takes a row of its own. */
+  .hg-result-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-2);
+  }
+
+  .hg-studio .hg-result-tools > .hg-icon-button {
+    inline-size: var(--touch-min);
+    block-size: var(--touch-min);
+    background: var(--glass-strong);
+    box-shadow:
+      inset 0 0 0 var(--hg-studio-line) var(--line-soft),
+      var(--e3);
+  }
+
+  .hg-result-show {
+    display: flex;
+    margin-inline-start: auto;
+    border-radius: var(--r-pill);
+  }
+
+  .hg-studio .hg-result-show > .hg-button {
+    border-radius: inherit;
+  }
+}
+
+/* A phone on its side: the card stands at the right, and the house keeps the rest. */
+@media (width < 968px) and (orientation: landscape) {
+  .hg-studio .hg-studio-bar[data-kind="pill"]:has(.hg-result) {
+    --hg-room: end;
+
+    grid-row: 2 / -1;
+    justify-self: end;
+    align-self: end;
+    inline-size: min(100%, calc(var(--sp-4) * 22));
+  }
+}
+
+/* The iPhone's swipe-back starts at this edge, and closes the BOM or what the customer sees: the strip
+   lies over the map and under the cards, so the same finger never turns the map. */
+:root[data-phone-insets] .hg-studio:has(> :is([data-part="bom"], [data-part="customer"]))::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: var(--sp-6);
+  pointer-events: auto;
+  touch-action: none;
+}

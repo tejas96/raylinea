@@ -1,11 +1,11 @@
 import {
   type GroundPoint,
   kwhShown,
-  kwOfPanels,
   kwpShown,
   type PanelKind,
   type PanelRow,
-  panelsIn,
+  type PanelsYear,
+  panelsYearOf,
   type RoofWay,
   type StudioDocument,
 } from '@raylinea/domain';
@@ -23,29 +23,11 @@ interface Rows {
   readonly sun: SunYieldRead;
 }
 
-/** Some rows' size, and what they make in a year with their own shade; `kwh`: `null` while not known. */
-export interface Standing {
-  readonly count: number;
-  readonly kw: number;
-  readonly kwh: number | null;
-}
-
-export function standingOf({ rows, kinds, suns, sun }: Rows): Standing {
-  const watts = new Map(kinds.map((kind) => [kind.id, kind.spec.watt ?? 0]));
-  const yearly = sun.value?.kwhPerKwp ?? null;
-  let [count, kw, kwh] = [0, 0, 0];
-  let known = yearly !== null;
-  for (const row of rows) {
-    const panels = panelsIn(row);
-    const watt = watts.get(row.kind) ?? 0;
-    count += panels;
-    kw += kwOfPanels(panels, watt);
-    const worths = suns.byRow?.get(row.id)?.worths;
-    if (worths === undefined) known = false;
-    else kwh += worths.reduce((sum, worth) => sum + worth, 0) * kwOfPanels(1, watt) * (yearly ?? 0);
-  }
-  return { count, kw, kwh: known ? kwh : null };
-}
+export const standingOf = ({ rows, kinds, suns, sun }: Rows): PanelsYear =>
+  panelsYearOf({
+    ...{ rows, kinds, kwhPerKwp: sun.value?.kwhPerKwp ?? null },
+    worthsOf: (row) => suns.byRow?.get(row)?.worths,
+  });
 
 /** The design's panels: how many, what size, and what they make in a year with their own shade. */
 export function totalOf(

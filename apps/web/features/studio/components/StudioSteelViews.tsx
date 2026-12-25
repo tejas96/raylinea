@@ -1,32 +1,25 @@
 'use client';
-import type { StudioScreen } from '@raylinea/data/react';
+import type { SteelScreen, StudioScreen } from '@raylinea/data/react';
 import type { StructureFoot } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import type { Ref } from 'react';
 import { StudioSteelBuild } from './StudioSteelBuild';
 import { StudioSteelParts } from './StudioSteelParts';
 import { StudioSteelPlan } from './StudioSteelPlan';
-import { SteelViewPill, StudioSteelCustomer } from './StudioSteelViewPill';
+import { SteelViewPill } from './StudioSteelViewPill';
 import { StudioSteelWalk } from './StudioSteelWalk';
 
 type ViewsStudio = Pick<StudioScreen, 'steel' | 'editing' | 'units'>;
 
-const VIEWS: ReadonlySet<StructureFoot['kind']> = new Set([
-  'parts',
-  'plan',
-  'build',
-  'walk',
-  'customer',
-]);
+const VIEWS: ReadonlySet<StructureFoot['kind']> = new Set(['parts', 'plan', 'build', 'walk']);
 
-/** A view of the steel stands at the foot. */
-export const steelViewOpen = (foot: StructureFoot | null): boolean =>
-  foot !== null && VIEWS.has(foot.kind);
+/** A view of the steel stands at the foot, or what the customer sees: neither has the step's marks or taps. */
+export const steelViewOpen = ({ foot, views }: Pick<SteelScreen, 'foot' | 'views'>): boolean =>
+  views.customer || (foot !== null && VIEWS.has(foot.kind));
 
 /**
- * The foot of the view of the steel that stands open: Parts, the leg plan, how it is built,
- * the walk, or what the customer sees. A view the maker has not answered yet says it is making the
- * steel and leaves by *Back* all the same.
+ * The foot of the view of the steel that stands open: Parts, the leg plan, how it is built, or the walk.
+ * A view the maker has not answered yet says it is making the steel and leaves by *Back* all the same.
  */
 export function StudioSteelViews({
   studio,
@@ -83,8 +76,6 @@ export function StudioSteelViews({
           {...{ words, phone, onBack, footRef }}
         />
       );
-    case 'customer':
-      return <StudioSteelCustomer {...{ words, onBack, footRef }} />;
     default:
       return null;
   }

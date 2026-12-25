@@ -36,6 +36,7 @@ export function studioOpenNow(studio: StudioScreen, phone: boolean) {
           walkLineAtFoot(studio.steel, phone) ||
           awayAtFoot(studio.steel, phone))) ||
       (studio.step === 'wiring' && studio.wiring.footOpen) ||
+      studio.result.footOpen ||
       // A held question — steel or strings changed by hand, a panel over a walkway, or a leg taken out past the
       // bay rule — holds the foot in any step (`E33`).
       studio.steelAsk !== null,
@@ -63,14 +64,17 @@ export function footHolderNow(studio: StudioScreen, phone: boolean): FootHolder 
 
 /**
  * What the camera's room is measured again for: the part that holds the foot, the height map's line
- * standing over a roof's sheet, which is foot too, and a part of the Panels step beside its tool.
+ * standing over a roof's sheet, which is foot too, and a part of the Panels step beside its tool. `null`
+ * under the BOM, which covers the house: the room stays as it was, so the view does not move there and back.
  */
-export function footRoomKey(studio: StudioScreen, holder: FootHolder): string {
+export function footRoomKey(studio: StudioScreen, holder: FootHolder): string | null {
+  if (studio.result.list !== null) return null;
   const sheet = studio.roofSheet;
   const card = sheet === null ? null : sheetCardOf(studio, sheet);
   if (studio.panels.besideOpen) return `${holder}:beside`;
   // The cards of the Wiring step differ in height, and each one frames the house over itself.
   const { foot } = studio.wiring;
+  if (studio.result.customer.open) return `${holder}:customer`;
   if (studio.step === 'wiring' && foot !== null) return `${holder}:${foot.kind}`;
   return card === null ? holder : `${holder}:${card}`;
 }

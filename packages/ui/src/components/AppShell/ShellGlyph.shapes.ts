@@ -2,8 +2,8 @@ import * as Lucide from './ShellGlyph.lucide';
 
 /*
  * The icon module's second half (`ShellGlyph.icons.ts` grew past one file): the shapes Lucide lacks for
- * the steel under the panels and the wiring, drawn in its style for those steps' tools, rows and notes, one
- * shape for each thing. `SHELL_GLYPHS` holds them with the rest; nothing draws them but by name.
+ * the parts of a roof, the steel under the panels and the wiring, drawn in its style for those steps' tools,
+ * rows and notes, one shape for each thing. `SHELL_GLYPHS` holds them with the rest; nothing draws them but by name.
  */
 
 /** A post standing on its plate, with a plus: a leg added. */
@@ -118,6 +118,116 @@ const StringIcon = Lucide.createLucideIcon({
     ['path', { d: 'M6 7h12v5H6v5h12', key: 'line' }],
   ],
 });
+
+/*
+ * What a roof part is, for the studio's chips and rows.
+ */
+
+/** Steps going up: a stair room. */
+const StepsIcon = Lucide.createLucideIcon({
+  name: 'steps',
+  node: [['path', { d: 'M3 20h5v-5h5v-5h5V5h3', key: 'steps' }]],
+});
+
+/** A walkway seen end on: two stringers with treads between them, as on a roof. */
+const WalkwayIcon = Lucide.createLucideIcon({
+  name: 'walkway',
+  node: [
+    ['path', { d: 'm6 21 4-18', key: 'left' }],
+    ['path', { d: 'm18 21-4-18', key: 'right' }],
+    ['path', { d: 'M9 8h6', key: 'top' }],
+    ['path', { d: 'M8 13h8', key: 'middle' }],
+    ['path', { d: 'M7 18h10', key: 'low' }],
+  ],
+});
+
+/** A rail along an edge: posts, a top bar and a middle one. */
+const RailIcon = Lucide.createLucideIcon({
+  name: 'rail',
+  node: [
+    ['path', { d: 'M4 4v16', key: 'first' }],
+    ['path', { d: 'M12 4v16', key: 'middle-post' }],
+    ['path', { d: 'M20 4v16', key: 'last' }],
+    ['path', { d: 'M4 7h16', key: 'top' }],
+    ['path', { d: 'M4 13h16', key: 'bar' }],
+  ],
+});
+
+/** A round side of a roof: one arc over its chord's two ends. */
+const ArcIcon = Lucide.createLucideIcon({
+  name: 'arc',
+  node: [['path', { d: 'M4 17c2-9 14-9 16 0', key: 'arc' }]],
+});
+
+/** A sheet on two posts: an open shed. */
+const CanopyIcon = Lucide.createLucideIcon({
+  name: 'canopy',
+  node: [
+    ['path', { d: 'M2 9l10-4 10 4', key: 'sheet' }],
+    ['path', { d: 'M5 8v12', key: 'post-left' }],
+    ['path', { d: 'M19 8v12', key: 'post-right' }],
+  ],
+});
+
+/** A square cut in a square: a hole in a roof. */
+const OpeningIcon = Lucide.createLucideIcon({
+  name: 'opening',
+  node: [
+    ['rect', { x: '3.5', y: '3.5', width: '17', height: '17', rx: '2', key: 'roof' }],
+    ['rect', { x: '8.5', y: '8.5', width: '7', height: '7', rx: '1', key: 'hole' }],
+  ],
+});
+
+/** A roof of points under a scan line, inside a scanner's corners: a height scan. */
+const ScanRoofIcon = Lucide.createLucideIcon({
+  name: 'scan-roof',
+  node: [
+    ['path', { d: 'M3 7V5a2 2 0 0 1 2-2h2', key: 'corner-top-left' }],
+    ['path', { d: 'M17 3h2a2 2 0 0 1 2 2v2', key: 'corner-top-right' }],
+    ['path', { d: 'M21 17v2a2 2 0 0 1-2 2h-2', key: 'corner-bottom-right' }],
+    ['path', { d: 'M7 21H5a2 2 0 0 1-2-2v-2', key: 'corner-bottom-left' }],
+    [
+      'path',
+      {
+        d: 'M8 11.5h.01M10 9.5h.01M12 7.5h.01M14 9.5h.01M16 11.5h.01M8 16h.01M12 16h.01M16 16h.01',
+        key: 'points',
+      },
+    ],
+    ['path', { d: 'M6 13.5h12', key: 'scan-line' }],
+  ],
+});
+
+/** One box on another, set back: an upper floor. */
+const StoreysIcon = Lucide.createLucideIcon({
+  name: 'storeys',
+  node: [
+    ['rect', { x: '4', y: '12', width: '16', height: '8', rx: '1', key: 'lower' }],
+    ['rect', { x: '7', y: '4', width: '14', height: '8', rx: '1', key: 'upper' }],
+  ],
+});
+
+/** An arrow pushed back into a corner: a shape cut back to an edge. */
+const TrimIcon = Lucide.createLucideIcon({
+  name: 'trim',
+  node: [
+    ['path', { d: 'M4 4v16h16', key: 'edge' }],
+    ['path', { d: 'M9 15l6-6', key: 'shaft' }],
+    ['path', { d: 'M12 9h3v3', key: 'head' }],
+  ],
+});
+
+/** The parts of a roof. */
+export const ROOF_GLYPHS = {
+  arc: ArcIcon,
+  canopy: CanopyIcon,
+  opening: OpeningIcon,
+  rail: RailIcon,
+  'scan-roof': ScanRoofIcon,
+  steps: StepsIcon,
+  storeys: StoreysIcon,
+  trim: TrimIcon,
+  walkway: WalkwayIcon,
+} as const;
 
 /** The steel's own shapes, each named for what it draws; `SHELL_GLYPHS` holds them with the rest. */
 export const STEEL_GLYPHS = {

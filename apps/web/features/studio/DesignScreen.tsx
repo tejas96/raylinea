@@ -18,7 +18,7 @@ import { inPhoneWebView, leaveToPhone, siteToPhone } from '../../lib/web-view-ho
 import { StudioCanvas } from './components/StudioCanvas';
 import { StudioMoving } from './components/StudioMoving';
 import { livesIn3d, SITE_DETAILS_WIDE_FROM } from './constants';
-import { usePhoneBack, usePhoneUnsent } from './hooks/use-phone-back';
+import { usePhoneBack, usePhoneSwipe } from './hooks/use-phone-back';
 import { usePhoneInsets } from './hooks/use-phone-insets';
 import { StudioPageHead } from './StudioPageHead';
 import { type StudioMoves, useStudioMoves } from './use-studio-moves';
@@ -102,6 +102,9 @@ import './studio-road.css';
 import './studio-road-marks.css';
 import './studio-road-size.css';
 import './studio-road-sun.css';
+import './studio-result.css';
+import './studio-bom.css';
+import './studio-customer.css';
 
 /**
  * One design's own page: the studio. It opens on the site in the flat
@@ -137,7 +140,8 @@ function DesignStudio({
   const format = useFormat();
   const studio = useStudioScreen(designId, format.pack);
   // Each maker's worker loads in the step before its own, so its first answer waits only for its maths.
-  const steelNext = studio.step === 'panels' || studio.step === 'structure';
+  // The Result step counts what both made.
+  const steelNext = studio.step === 'panels' || livesIn3d(studio.step);
   const wiringNext = livesIn3d(studio.step);
   useEffect(() => {
     if (steelNext) warmSteelReader();
@@ -166,10 +170,12 @@ function DesignStudio({
     if (leave.asking) leave.stay();
     else if (!studio.moves.back()) back(read.kind === 'ready' ? read.value.subject.leadId : null);
   });
-  // The iPhone's swipe-back while a change is not saved: the same ask as the way back.
-  usePhoneUnsent(studio.unsent, () =>
-    back(read.kind === 'ready' ? read.value.subject.leadId : null),
-  );
+  // The iPhone's swipe-back: over the BOM or what the customer sees it closes that; while a change is
+  // not saved it is the same ask as the way back.
+  const { result } = studio;
+  usePhoneSwipe(studio.unsent || result.footOpen, () => {
+    if (!result.moves.back()) back(read.kind === 'ready' ? read.value.subject.leadId : null);
+  });
   // The way back and to Site details, made once: the canvas's parts keep them across renders.
   const ways = useStableMoves({
     toLead: () => back(read.kind === 'ready' ? read.value.subject.leadId : null),

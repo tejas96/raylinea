@@ -258,7 +258,7 @@
      *Done*, a picked part's, the card's yes, each sheet's *Undo* and *Done*, a view's *× Back* and its
      own acts, the rail line's *Add a rail*, a walkway's bars (`studio-canvas.css`, `P04`, `P07`, `K06`,
      `K07`). */
-  .hg-studio[data-step="structure"]
+  .hg-studio:is([data-step="structure"], [data-step="result"])
   :is(
     .hg-studio-bar[data-kind="pill"],
     .hg-panels-foot,
@@ -270,7 +270,7 @@
   }
 
   /* A whole finger already: no halo past the button. */
-  .hg-studio[data-step="structure"]
+  .hg-studio:is([data-step="structure"], [data-step="result"])
     :is(
       .hg-studio-bar[data-kind="pill"],
       .hg-panels-foot,

@@ -208,3 +208,5 @@ export function studioSteelWords(t: T) {
     backTo: (step: TranslatedText) => t(SAID.backTo, { step }),
   };
 }
+
+export type StudioSteelWords = ReturnType<typeof studioSteelWords>;

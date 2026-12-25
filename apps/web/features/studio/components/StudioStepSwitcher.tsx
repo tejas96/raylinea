@@ -48,8 +48,8 @@ export function StudioStepSwitcher({
   const after = rail[hereAt + 1];
 
   /** What a press on a step does, or why it does nothing; `null` for the step in hand. */
-  const reach = ({ step, lock, opens }: StepPlace) => {
-    if (lock !== null) return { reason: words.stepLock(lock, step) } as const;
+  const reach = ({ lock, opens }: StepPlace) => {
+    if (lock !== null) return { reason: words.stepLock(lock) } as const;
     if (opens !== null) return { open: () => onStep(opens) } as const;
     if (onSite === null) return null;
     return siteWaits ? ({ reason: words.siteWaitsForSave } as const) : ({ open: onSite } as const);

@@ -1,5 +1,5 @@
 /* The Structure step's views of the steel: Parts (`P01`, `P03`, `E35`), the leg plan
-   (`P04`), how it is built (`P06`), the walk (`P07`) and what the customer sees (`P08`). */
+   (`P04`), how it is built (`P06`), the walk (`P07`). */
 
 /* Parts: its title, × and totals hold still over the list, which alone scrolls, at every width. */
 .hg-panels-page.hg-steel-parts-top {
@@ -267,12 +267,8 @@
   color: var(--text-inverse);
 }
 
-/* A view takes the parts it does not use away: the walk and the build their tools; the customer
-   everything but its own foot (no kilo, price or button but × Back). */
-.hg-studio:has([data-part="steel-walk"], [data-part="steel-build"], [data-part="steel-customer"])
-> .hg-studio-tools,
-.hg-studio:has([data-part="steel-customer"])
-  > :is(.hg-studio-canvas-head, .hg-studio-head-shade, .hg-steel-marks) {
+/* A view takes the parts it does not use away: the walk and the build their tools. */
+.hg-studio:has([data-part="steel-walk"], [data-part="steel-build"]) > .hg-studio-tools {
   display: none;
 }
 

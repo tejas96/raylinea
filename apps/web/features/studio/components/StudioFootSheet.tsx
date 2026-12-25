@@ -9,6 +9,7 @@ import { StudioLidarScanCard } from './StudioLidarScanCard';
 import { StudioLidarSheet } from './StudioLidarSheet';
 import { StudioObjectSheet } from './StudioObjectSheet';
 import { StudioPanelsFoot } from './StudioPanelsFoot';
+import { StudioResultFoot } from './StudioResultFoot';
 import { StudioRoofSheet } from './StudioRoofSheet';
 import { StudioSteelFoot } from './StudioSteelFoot';
 import { StudioSteelLost } from './StudioSteelLost';
@@ -83,14 +84,17 @@ export function StudioFootSheet({
         );
     }
   }
-  if (studio.step === 'panels') {
-    return <StudioPanelsFoot {...{ studio, words, phone, upright }} footRef={panelsRef} />;
+  // What the customer sees stands over the step it was opened from.
+  if (studio.result.customer.open || studio.step === 'result') {
+    return <StudioResultFoot {...{ studio, words, phone }} footRef={panelsRef} />;
   }
-  if (studio.step === 'structure') {
-    return <StudioSteelFoot {...{ studio, words, phone, onSite }} footRef={panelsRef} />;
-  }
-  if (studio.step === 'wiring') {
-    return <StudioWiringFoot {...{ words, phone }} studio={steady} footRef={panelsRef} />;
+  switch (studio.step) {
+    case 'panels':
+      return <StudioPanelsFoot {...{ studio, words, phone, upright }} footRef={panelsRef} />;
+    case 'structure':
+      return <StudioSteelFoot {...{ studio, words, phone, onSite }} footRef={panelsRef} />;
+    case 'wiring':
+      return <StudioWiringFoot {...{ words, phone }} studio={steady} footRef={panelsRef} />;
   }
   // The Objects step's sheet is the roof's sheet, at the foot on every screen.
   if (studio.step === 'objects') {

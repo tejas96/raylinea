@@ -1,5 +1,4 @@
 import type { WiringCables } from './cables';
-import type { SurgeType } from './device-sheets';
 import type { StudioDocument } from './document';
 import type { StudioWiring } from './wiring';
 import type { WiringCheck } from './wiring-check-kinds';
@@ -7,8 +6,8 @@ import { feedChecks, sizesOf } from './wiring-checks-feeds';
 import type { WiringSupply } from './wiring-faults';
 import { cableNameOf } from './wiring-ids';
 import type { WiringRules } from './wiring-lengths';
-import { linesOf } from './wiring-lines';
-import { fuseFrom, type WiringWorked } from './wiring-protect';
+import { linesOf, unitsUnder } from './wiring-lines';
+import { fuseFrom, surgeAskedOf, type WiringWorked } from './wiring-protect';
 import type { BatteryWork } from './wiring-protect-battery';
 import { inputAmpsOf, type WiringRead } from './wiring-reads';
 import { panelsOfRuns } from './wiring-runs';
@@ -124,9 +123,8 @@ function fuseCheck({ document, read, rules }: ChecksAsk, { strings }: WiringWork
 /** The lines of the panels' side, once the cables are known. */
 function dcChecks(ask: ChecksAsk, worked: WiringWorked) {
   const { rules } = ask;
-  const { strings, boxes, rod } = worked;
+  const { strings, boxes } = worked;
   const { loss, surge } = rules.facts;
-  const type: SurgeType = rod ? 'type_1_2' : 'type_2';
   const [worst] = [...strings].sort((a, b) => b.lossPercent - a.lossPercent);
   if (worst === undefined) return [];
   const lines: WiringCheck[] = [
@@ -139,7 +137,12 @@ function dcChecks(ask: ChecksAsk, worked: WiringWorked) {
       mostPercent: loss.dcPercent,
     },
     {
-      ...{ kind: 'surge_dc', type, pastM: surge.bothEndsPastM, atMeter: false },
+      ...{
+        kind: 'surge_dc',
+        type: surgeAskedOf(worked),
+        pastM: surge.bothEndsPastM,
+        atMeter: false,
+      },
       bothEnds: boxes.some(({ surgeDcBoth }) => surgeDcBoth),
     },
     { kind: 'dc_switch', beside: boxes.filter(({ dcSwitch }) => dcSwitch).length },
@@ -151,13 +154,13 @@ function dcChecks(ask: ChecksAsk, worked: WiringWorked) {
 /** The lines of the grid's side, once the cables are known. */
 function acChecks(ask: ChecksAsk, worked: WiringWorked): readonly WiringCheck[] {
   const { read, wiring, rules } = ask;
-  const { boxes, rod } = worked;
+  const { boxes } = worked;
   const { breaker, surge, leakSwitch, powerCompany } = rules.facts;
   const lines: WiringCheck[] = [...feedChecks(ask, worked)];
   const far = boxes.filter(({ acSwitch }) => acSwitch).length;
   if (far > 0) lines.push({ kind: 'ac_switch', count: far, pastM: breaker.switchPastM });
   lines.push({
-    ...{ kind: 'surge_ac', type: rod ? 'type_1_2' : 'type_2', pastM: surge.bothEndsPastM },
+    ...{ kind: 'surge_ac', type: surgeAskedOf(worked), pastM: surge.bothEndsPastM },
     bothEnds: boxes.some(({ surgeAcBoth }) => surgeAcBoth),
     atMeter: wiring.grid !== 'none',
   });
@@ -212,14 +215,14 @@ function batteryChecks(
   return lines;
 }
 
-/** The small parts under the panels, by their name: what the engineer orders. */
+/** The small parts under the panels, by their name and how many units: what the engineer orders. */
 function partsCheck({ optimisers }: StudioWiring): WiringCheck | null {
   if (optimisers === undefined) return null;
   const { brand, model, spec, under } = optimisers;
   const shutsOff = (spec.does ?? 'optimise') !== 'optimise';
   return {
     kind: 'parts',
-    count: panelsOfRuns(under).length,
+    count: unitsUnder(spec, panelsOfRuns(under)),
     name: `${brand} ${model}`,
     shutsOff,
   };

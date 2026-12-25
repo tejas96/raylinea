@@ -25,6 +25,7 @@ export * from './panels-news';
 export * from './panels-picker';
 export * from './panels-safety';
 export * from './panels-step';
+export * from './panels-year';
 export { roofMaterialNow, roofShapeNow, roofSloped } from './roof-levels';
 export * from './row-hand';
 export * from './sun-ramp';

@@ -2,12 +2,12 @@ import type { DesignSubjectWire } from '@raylinea/contracts';
 import type {
   PanelMarketFacts,
   PanelsStepState,
+  PanelsYear,
   RoofFacts,
   RoofScene,
   StudioDocument,
 } from '@raylinea/domain';
 import type { PanelOffered } from './panel-kind-of';
-import type { Standing } from './panels-total';
 import type { PanelCatalog } from './use-panel-catalog';
 import type { SunYieldRead } from './use-sun-yield';
 
@@ -21,7 +21,7 @@ export interface CardInput {
   readonly subject: DesignSubjectWire | null;
   readonly loadKw: number | null;
   /** What stands on the roofs this card does not lay. */
-  readonly standing: Standing;
+  readonly standing: PanelsYear;
   /** The panel the step lays with, what a person filled in laid over it. */
   readonly panel: PanelOffered | null;
   readonly catalog: PanelCatalog;

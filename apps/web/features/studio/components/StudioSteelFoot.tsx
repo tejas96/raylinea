@@ -33,6 +33,7 @@ type SteelStudio = Pick<
   | 'numberEntry'
   | 'canUndo'
   | 'panels'
+  | 'result'
 >;
 
 /**

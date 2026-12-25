@@ -4,6 +4,7 @@ import type { Translator } from '../runtime';
 import { shownAsSent } from './assembled';
 import { MAP_SURFACE } from './map-surface';
 import { designPageWords } from './site-details';
+import { studioBomWords } from './studio-bom';
 import { studioFacesWords } from './studio-faces';
 import { studioHeightWords } from './studio-height';
 import { studioLengthWords } from './studio-length';
@@ -14,6 +15,7 @@ import { studioObjectsWords } from './studio-objects';
 import { studioObjectsListWords } from './studio-objects-list';
 import { studioPanelsWords } from './studio-panels';
 import { studioPictureWords } from './studio-picture';
+import { studioResultWords } from './studio-result';
 import { studioRoadWords } from './studio-road';
 import { studioRoofWords } from './studio-roof';
 import { studioRoofListWords } from './studio-roof-list';
@@ -27,10 +29,11 @@ import { studioSunWords } from './studio-sun';
 import { studioWeatherWords } from './studio-weather';
 import { studioWiringWords } from './studio-wiring';
 
+export type { BomFigures } from './studio-bom-spec';
 export type { NoteFigures } from './studio-steel-said';
 export { type StudioWeatherWords, studioWeatherWords } from './studio-weather';
 export type { StudioWiringWords } from './studio-wiring';
-export type { WiringFigures } from './studio-wiring-figures';
+export { type MarketNames, marketNamesOf, type WiringFigures } from './studio-wiring-figures';
 
 type T = Translator['t'];
 
@@ -64,7 +67,6 @@ const CANVAS = {
   stepDone: /*i18n*/ { id: 'Done' },
   stepsSoFar: /*i18n*/ { id: 'Step {number} of {total}' },
   needsRoof: /*i18n*/ { id: 'Draw a roof first' },
-  stepNotReady: /*i18n*/ { id: '{step} is not ready yet' },
 
   skyPicture: /*i18n*/ { id: 'Sky picture' },
   yourPicture: /*i18n*/ { id: 'Your picture' },
@@ -111,7 +113,6 @@ const CANVAS = {
 
 const STEP_LOCK = {
   needs_roof: CANVAS.needsRoof,
-  not_ready: CANVAS.stepNotReady,
 } as const satisfies Record<StepLock, unknown>;
 
 const NO_PICTURE = {
@@ -124,6 +125,7 @@ const NO_PICTURE = {
 /** The studio's canvas: its bar, step rail, picture chip, tools and states. */
 export function studioCanvasWords(t: T) {
   const objects = studioObjectsWords(t);
+  const steel = studioSteelWords(t);
   return {
     /** The studio's title: the site's own name as the company wrote it, else "Design 2". */
     designName: (siteName: string | null, ordinal: number): TranslatedText =>
@@ -160,8 +162,7 @@ export function studioCanvasWords(t: T) {
     /** "Step 2 of 7": how far the design has come, in words beside the switcher's border. */
     stepsSoFar: (number: number, total: number): TranslatedText =>
       t(CANVAS.stepsSoFar, { number, total }),
-    stepLock: (lock: StepLock, step: StudioStep): TranslatedText =>
-      t(STEP_LOCK[lock], { step: t(STEP_NAME[step]) }),
+    stepLock: (lock: StepLock): TranslatedText => t(STEP_LOCK[lock]),
     /** What a screen reader says for the site step: its word first, then that a press changes it. */
     changeSite: t(CANVAS.changeSite),
     /** Why the site step waits: leaving now would lose a change still on its way. */
@@ -225,11 +226,14 @@ export function studioCanvasWords(t: T) {
     /** The Panels step's own words. */
     panel: studioPanelsWords(t, objects.objectKind),
     /** The Structure step's own words. */
-    steel: studioSteelWords(t),
+    steel,
     /** The Structure step's weather view. */
     weather: studioWeatherWords(t),
     /** The Wiring step's own words. */
     wiring: studioWiringWords(t),
+    /** The Result step's own words, and its BOM's. */
+    result: studioResultWords(t),
+    bom: studioBomWords(t, steel),
     noScene: t(CANVAS.noScene),
   };
 }

@@ -45,7 +45,7 @@ function nameOf({ thing, count, nth }: MoveView, facts: WiringFacts): Translated
   if (thing.of === 'meter') return what.meter;
   if (thing.of === 'joins') return what.joins;
   if (thing.of === 'battery') return what.battery;
-  return thing.of === 'box' ? what.box(nth) : what.board(thing.board.kind);
+  return thing.of === 'box' ? what.box(nth) : what.board(thing.board.kind, facts.say);
 }
 
 const isMeter = (thing: MoveView['thing']): boolean =>

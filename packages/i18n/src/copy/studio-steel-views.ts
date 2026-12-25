@@ -6,7 +6,7 @@ type T = Translator['t'];
 
 /**
  * The Structure step's views on the 3D: the leg plan, how it is built, the walk under
- * the panels and what the customer sees, and their places under More. A view leaves by *Back*;
+ * the panels, and their places under More. A view leaves by *Back*;
  * nothing here prints or sends. Never a word that says safe, strong or enough.
  */
 
@@ -91,7 +91,7 @@ const TIGHTEN: Readonly<Record<SteelBuildTight, { id: string }>> = {
   brace: /*i18n*/ { id: 'Tighten the brace bolts, {bolt}: {nm}' },
   clamp: /*i18n*/ { id: 'Tighten the clamp bolts, {bolt}: {nm}' },
   panel_bolt: /*i18n*/ { id: 'Tighten the bolts through the panels, {bolt}: {nm}' },
-  bar_join: /*i18n*/ { id: 'Tighten the joint plate bolts, {bolt}: {nm}' },
+  bar_join: /*i18n*/ { id: 'Tighten the splice plate bolts, {bolt}: {nm}' },
   anchor: /*i18n*/ { id: 'Tighten the J-bolt nuts, {bolt}: {nm}' },
   slab_anchor: /*i18n*/ { id: 'Tighten each anchor, {bolt}: {nm}' },
 };
@@ -118,7 +118,7 @@ const TIGHTEN_MAKER: Readonly<Record<SteelBuildTight, { id: string }>> = {
   panel_bolt: /*i18n*/ {
     id: "Tighten the bolts through the panels, {bolt}, to the panel maker's value",
   },
-  bar_join: /*i18n*/ { id: "Tighten the joint plate bolts, {bolt}, to the bolt maker's value" },
+  bar_join: /*i18n*/ { id: "Tighten the splice plate bolts, {bolt}, to the bolt maker's value" },
   anchor: /*i18n*/ {
     id: "Tighten the J-bolt nuts, {bolt}, to the block maker's or your engineer's value",
   },
@@ -159,11 +159,6 @@ const WALK = {
   walk: /*i18n*/ { id: 'Tap the floor to walk, pull to look round.' },
   mark: /*i18n*/ { id: '{free} free' },
   raise: /*i18n*/ { id: 'Raise this row {by}' },
-} as const;
-
-const CUSTOMER = {
-  title: /*i18n*/ { id: 'Your solar roof' },
-  draft: /*i18n*/ { id: 'A draft. An engineer signs first.' },
 } as const;
 
 const MORE = {
@@ -225,7 +220,6 @@ export function studioSteelViewsWords(t: T) {
       mark: (free: string) => t(WALK.mark, { free }),
       raise: (by: string) => t(WALK.raise, { by }),
     },
-    customer: { title: t(CUSTOMER.title), draft: t(CUSTOMER.draft) },
     more: {
       customer: t(MORE.customer),
       customerWhat: t(MORE.customerWhat),

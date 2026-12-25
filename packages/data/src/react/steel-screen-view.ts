@@ -101,7 +101,7 @@ export type SteelFootHeld =
       /** Their steel is worked out again (`SteelNotesShown`). */
       readonly coming: boolean;
     }
-  /** Parts, the leg plan, how it is built, the walk, the customer's look: `views` says which. */
+  /** Parts, the leg plan, how it is built, the walk: `views` says which. */
   | { readonly kind: 'view' }
   | { readonly kind: 'weather'; readonly weather: WeatherScreen }
   | { readonly kind: 'number'; readonly number: SteelNumberView }
@@ -212,7 +212,7 @@ export interface SteelScreen {
   readonly sizes: SteelSizesView | null;
   /** A row's number open at the foot; `null` while none is. */
   readonly number: SteelNumberView | null;
-  /** Parts, the leg plan, how it is built, the walk and what the customer sees: the one open, and their acts. */
+  /** Parts, the leg plan, how it is built and the walk: the one open, and their acts. */
   readonly views: SteelViewsScreen;
   /** The card's questions, the floor, the legs that met a thing, and the four more frames' sheets. */
   readonly roofs: SteelRoofsScreen;

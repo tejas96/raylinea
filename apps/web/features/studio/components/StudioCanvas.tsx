@@ -320,7 +320,6 @@ export function StudioCanvas({
           phone={desktop === false}
           holder={footHolder}
           onAway={told.toMap}
-          onLeave={onBack}
         />
         <StudioCanvasFoot
           {...{ studio, words, foot, bottom }}

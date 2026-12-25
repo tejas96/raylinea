@@ -75,28 +75,34 @@ function PhonePill({ studio, parts, editable, canRedo, words, onRedo }: StepTool
 }
 
 /**
- * The left bar of the steps that live in 3D, its tools with their words: the Structure step's (`M02`) and
- * the Wiring step's. A phone has none, so nothing covers the foot: the Structure
- * step's tools stand under More, and the Wiring step, which has no More, has one small pill at the top.
+ * The left bar of the steps that live in 3D, its tools with their words: the Structure step's (`M02`), and
+ * the Wiring and the Result step's, which only measure, undo and redo. A phone has none, so nothing covers the
+ * foot: the Structure step's tools stand under More, the Wiring step, which has no More, has one small pill
+ * at the top, and the Result step's stand over its card.
  */
 export function StudioStepTools(props: StepTools) {
   const { studio, phone, words } = props;
-  const wiring = studio.step === 'wiring';
-  if (wiring && phone) return <PhonePill {...props} />;
+  if (studio.step === 'wiring' && phone) return <PhonePill {...props} />;
   const { parts, editable, canUndo, canRedo, onUndo, onRedo } = props;
-  const steel = {
-    onAddLeg: studio.addLeg,
-    steelRows: studio.steelRows,
-    onAllSteel: studio.allSteel,
-    allSteelOpen: studio.allSteelOpen,
-  };
+  const own =
+    studio.step === 'structure'
+      ? {
+          onAddLeg: studio.addLeg,
+          steelRows: studio.steelRows,
+          onAllSteel: studio.allSteel,
+          allSteelOpen: studio.allSteelOpen,
+        }
+      : {
+          onAddLeg: null,
+          label: studio.step === 'result' ? words.result.tools : words.wiring.bar.tools,
+        };
   return (
     <div className="hg-studio-tools" data-side="left">
       <StudioSteelTools
         {...{ parts, editable, canUndo, canRedo, words, onUndo, onRedo, phone }}
         measuring={studio.measure.on}
         onMeasure={studio.measure.moves.toggle}
-        {...(wiring ? { onAddLeg: null, label: words.wiring.bar.tools } : steel)}
+        {...own}
       />
     </div>
   );

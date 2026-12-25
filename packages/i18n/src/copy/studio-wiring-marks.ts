@@ -1,6 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { Translator } from '../runtime';
 import { assembled } from './assembled';
+import type { WiringFigures } from './studio-wiring-figures';
 
 type T = Translator['t'];
 
@@ -15,15 +16,15 @@ const MARK = {
   },
   meter: /*i18n*/ { id: 'Meter' },
   guess: /*i18n*/ { id: 'Meter? Tap to move' },
-  board: /*i18n*/ { id: 'Breaker box' },
-  main: /*i18n*/ { id: 'Main breaker box' },
+  board: /*i18n*/ { id: '{box}' },
+  main: /*i18n*/ { id: 'Main {box}' },
   joins: /*i18n*/ { id: 'Main electrical panel' },
-  solarMeter: /*i18n*/ { id: 'Solar meter' },
-  lock: /*i18n*/ { id: 'Lock switch' },
-  controller: /*i18n*/ { id: 'Controller' },
+  solarMeter: /*i18n*/ { id: 'Generation meter' },
+  lock: /*i18n*/ { id: 'AC isolator (lockable)' },
+  controller: /*i18n*/ { id: 'Zero-export device' },
   battery: /*i18n*/ { id: 'Battery' },
-  backup: /*i18n*/ { id: 'Backup switch' },
-  combiner: /*i18n*/ { id: 'Combiner box' },
+  backup: /*i18n*/ { id: 'Changeover switch' },
+  combiner: /*i18n*/ { id: 'Combiner box (SCB)' },
   looks: /*i18n*/ { id: '{string}. It needs a look' },
   inside: /*i18n*/ { id: '{inverter} goes inside' },
   inverters: /*i18n*/ { id: '{count, plural, one {# inverter} other {# inverters}}' },
@@ -47,7 +48,8 @@ export function studioWiringMarksWords(t: T) {
       return looks ? t(MARK.looks, { string }) : string;
     },
     openFree: (count: number) => t(MARK.free, { count }),
-    thing: (what: keyof typeof THING, guess: boolean) => t(guess ? MARK.guess : THING[what]),
+    thing: (what: keyof typeof THING, guess: boolean, say: WiringFigures) =>
+      t(guess ? MARK.guess : THING[what], { box: say.names.acBox }),
     inside: (inverter: string) => t(MARK.inside, { inverter }),
     inverters: (count: number) => t(MARK.inverters, { count }),
     /** "2 × 10 kW": inverters of one size whose tags would touch. */
