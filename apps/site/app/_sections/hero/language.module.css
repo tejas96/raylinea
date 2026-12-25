@@ -1,0 +1,80 @@
+.globe {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+/* The same dark surface and height as the bar beside it. */
+.button {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  color-scheme: dark;
+  color: var(--foreground);
+  background: var(--background);
+  box-shadow: var(--shadow-menu);
+  cursor: pointer;
+}
+.button:is(:hover, [aria-expanded="true"]) {
+  background: var(--muted);
+}
+.panel {
+  min-width: 168px;
+  border-radius: 20px;
+  color-scheme: dark;
+  color: var(--foreground);
+  background: var(--background);
+}
+.links {
+  display: grid;
+  gap: 2px;
+}
+.links a {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.links a:is(:hover, [aria-current]) {
+  background: var(--muted);
+}
+
+/* In the phone menu: the globe, then the names side by side. */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0 2px 8px;
+}
+.row .links {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* Without JavaScript nothing opens, so the languages stand under the header. */
+.plain {
+  position: absolute;
+  z-index: 4;
+  top: 80px;
+  right: 4vw;
+  border-radius: 20px;
+  color-scheme: dark;
+  color: var(--foreground);
+  background: var(--background);
+}
+.plain .links {
+  display: flex;
+}
+
+@media (max-width: 920px), (max-height: 500px) {
+  .button {
+    display: none;
+  }
+}

@@ -18,7 +18,8 @@
       "!apps/mobile/vendor",
       "!**/*.pbxproj",
       "!packages/ui/src/components/LottieMoment/moments",
-      "!apps/web/public/studio/draco"
+      "!apps/web/public/studio/draco",
+      "!apps/site/app/_sections/hero/**/measured"
     ]
   },
   "formatter": {
@@ -703,6 +704,16 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/site/app/_sections/hero/{residential,commercial,scene}/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "off"
           }
         }
       }

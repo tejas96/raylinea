@@ -1,0 +1,181 @@
+.scene {
+  --line: 0px;
+  --dark: #101216;
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  color-scheme: light;
+  color: var(--foreground);
+  background: var(--dark);
+}
+.halves {
+  position: absolute;
+  inset: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.waiting,
+.built,
+.scan {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.halves img {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+.waiting,
+.scan {
+  color: #fff;
+}
+.waiting img {
+  filter: grayscale(1);
+  opacity: 0.13;
+}
+.scene:not([data-scanning="true"]) .waiting,
+.scene[data-scanning="true"] .built {
+  visibility: hidden;
+}
+.scan {
+  background: var(--dark);
+  clip-path: inset(0 calc(100% - var(--line)) 0 0);
+}
+.built {
+  background: var(--sky);
+  clip-path: inset(0 0 0 var(--line));
+}
+/* A plain top, so the title is easy to read. */
+.scan::after,
+.built::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+.scan::after {
+  background: linear-gradient(var(--dark) 16%, rgb(16 18 22 / 0%) 40%);
+}
+.built::after {
+  background: linear-gradient(#fff 14%, rgb(255 255 255 / 86%) 25%, rgb(255 255 255 / 0%) 42%);
+}
+
+.label {
+  --mark: #ee8a3c;
+  z-index: 3;
+  transition: opacity 0.25s;
+}
+.line {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  opacity: 0;
+  transform: translateX(var(--line));
+  transition: opacity 0.4s;
+}
+.scene[data-line="true"] .line {
+  opacity: 1;
+}
+.line::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1px;
+  width: 2px;
+  background: #fff;
+  box-shadow:
+    0 0 12px 1px rgb(160 220 255 / 80%),
+    0 0 44px 8px rgb(90 170 255 / 30%);
+  content: "";
+}
+.scene[data-scanning="true"] .line::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 150px;
+  background: linear-gradient(90deg, transparent, rgb(130 200 255 / 28%));
+  content: "";
+}
+.handle {
+  position: absolute;
+  top: 60%;
+  left: -26px;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  cursor: ew-resize;
+  touch-action: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s;
+}
+.handle svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hint {
+  position: absolute;
+  top: calc(60% + 60px);
+  left: 0;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.4s;
+}
+.hint > span {
+  display: block;
+  padding: 7px 13px;
+  transform: translateX(-50%);
+}
+.scene[data-free="true"] :is(.handle, .hint) {
+  visibility: visible;
+}
+.scene[data-free="true"] .handle {
+  opacity: 1;
+}
+
+@media (max-width: 720px) {
+  .handle {
+    top: 41%;
+    left: -23px;
+    width: 46px;
+    height: 46px;
+  }
+  .hint {
+    top: calc(41% + 52px);
+    font-size: 13px;
+  }
+  .hint > span {
+    padding: 6px 11px;
+  }
+  .scan::after {
+    background: linear-gradient(var(--dark) 28%, rgb(16 18 22 / 0%) 44%);
+  }
+  .built::after {
+    background: linear-gradient(#fff 26%, rgb(255 255 255 / 86%) 32%, rgb(255 255 255 / 0%) 45%);
+  }
+}
+@media (max-width: 720px) and (max-height: 660px) {
+  .handle {
+    top: 46%;
+  }
+  .hint {
+    display: none;
+  }
+}
