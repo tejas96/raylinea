@@ -104,6 +104,8 @@ import './studio-road-size.css';
 import './studio-road-sun.css';
 import './studio-result.css';
 import './studio-bom.css';
+import './studio-bom-list.css';
+import './studio-bom-card.css';
 import './studio-customer.css';
 
 /**

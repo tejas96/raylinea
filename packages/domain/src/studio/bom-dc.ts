@@ -59,7 +59,7 @@ const pairOf = (
   metres: readonly [number, number],
 ): readonly Counted[] =>
   parts.map((part, i) => ({
-    ...{ group: 'dc', key: part, name: sizedPart(part, mm2Named(mm2)), rank: mm2 },
+    ...{ group: 'dc', part, name: sizedPart(part, mm2Named(mm2)), rank: mm2 },
     ...{ spec: spec ?? null, amount: metres[i] ?? 0, spare: CUT_SPARE, unit: 'm' },
   }));
 
@@ -94,7 +94,7 @@ function dcdbsOf(ask: WiredAsk): readonly Counted[] {
     const fuses = strings.flatMap(({ fuseA }) => fuseA ?? []);
     const fuseA = fuses.length === 0 ? null : Math.max(...fuses);
     return {
-      ...{ group: 'dc', key: 'dcdb', name: partNamed('dcdb'), amount: 1 },
+      ...{ group: 'dc', part: 'dcdb', name: partNamed('dcdb'), amount: 1 },
       spec: { kind: 'dcdb', isolators, surge: surgeAskedOf(ask.worked), fuseA },
     };
   });
@@ -117,11 +117,11 @@ function dcGuardsOf(ask: WiredAsk): readonly Counted[] {
   });
   return [
     {
-      ...{ group: 'dc', key: 'dc_spd', name: partNamed('dc_spd'), amount: far.length },
+      ...{ group: 'dc', part: 'dc_spd', name: partNamed('dc_spd'), amount: far.length },
       spec: { kind: 'surge', surge: surgeAskedOf(worked), at: 'panels' },
     },
     {
-      ...{ group: 'dc', key: 'dc_isolator', name: partNamed('dc_isolator') },
+      ...{ group: 'dc', part: 'dc_isolator', name: partNamed('dc_isolator') },
       amount: isolators.reduce((sum, count) => sum + count, 0),
     },
   ];
@@ -171,7 +171,7 @@ const combinersBought = (ask: WiredAsk): readonly Counted[] =>
     const spec = { kind: 'cable', metal: pick.metal, xlpe: hotKind } as const;
     return [
       {
-        ...{ group: 'dc', key: 'combiner', name: partNamed('combiner'), amount: 1 },
+        ...{ group: 'dc', part: 'combiner', name: partNamed('combiner'), amount: 1 },
         ...{ spec: { kind: 'combiner', strings, switchA }, rank: strings },
       },
       ...pairOf(['combiner_red', 'combiner_black'], pick.mm2, spec, [oneM, oneM]),
@@ -188,7 +188,7 @@ const batteriesBought = ({ worked }: WiredAsk): readonly Counted[] =>
     const fuse: Counted | null =
       typeof fuseA === 'number'
         ? {
-            ...{ group: 'dc', key: 'battery_fuse', name: sizedPart('battery_fuse', `${fuseA} A`) },
+            ...{ group: 'dc', part: 'battery_fuse', name: sizedPart('battery_fuse', `${fuseA} A`) },
             ...{ amount: 1, rank: fuseA },
           }
         : null;

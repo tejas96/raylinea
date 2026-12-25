@@ -20,12 +20,13 @@ export function StudioResultFoot({
   footRef: Ref<HTMLElement> | null;
 }) {
   const { result } = studio;
-  const { list, customer, moves } = result;
+  const { list, bomActs: acts, customer, moves } = result;
   // The part that opens takes the keyboard's focus, and gives it back to its opener. The BOM covers the
   // house: it is not measured, so the camera makes no room for it.
   const footRef = useSteelFootFocus(customer.open ? given : null);
   if (customer.open) return <StudioCustomerCard {...{ result, words, footRef }} />;
   if (list === null) return null;
   const undo = footUndoOf(studio, words.undo, studio.editing.kind === 'editor');
-  return <StudioBomWindow {...{ list, moves, undo, words, phone, footRef }} />;
+  const tools = undo === null ? null : { undo, onRedo: studio.moves.redo };
+  return <StudioBomWindow {...{ list, moves, acts, tools, words, phone, footRef }} />;
 }

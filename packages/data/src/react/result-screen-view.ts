@@ -1,8 +1,10 @@
-import type { Bom, BomLeft, CountedStep, StepInHand } from '@raylinea/domain';
+import type { BomLeft, CountedStep, StepInHand } from '@raylinea/domain';
+import type { BomHeld, BomMoves } from './bom-screen-view';
 
 /**
  * The Result step as the studio shows it: how big the design is, what it gives in a year, what the customer
- * sees of it, and the BOM. It only reads the steps before it, and saves nothing.
+ * sees of it, and the BOM. It counts what the steps before made; what a person changes of the BOM is saved
+ * with the design.
  */
 
 /** What the panels give in a year, or why that is not said: never a zero for a figure that is not known. */
@@ -34,9 +36,7 @@ export type ResultNote =
   /** What the step holds and no line of the BOM counts. */
   | { readonly kind: 'left'; readonly step: CountedStep; readonly left: readonly BomLeft[] };
 
-export interface BomShown {
-  /** `null` until each step before it has answered: a short list would read as a full one. */
-  readonly bom: Bom | null;
+export interface BomShown extends BomHeld {
   /** A change since is still counted. */
   readonly coming: boolean;
   readonly notes: readonly ResultNote[];
@@ -58,6 +58,8 @@ export interface ResultScreen {
   /** The BOM stands open; `null`: it is closed. */
   readonly list: BomShown | null;
   readonly customer: CustomerLook;
+  /** What a person does to the BOM. */
+  readonly bomActs: BomMoves;
   /** The BOM, or what the customer sees, holds the foot. */
   readonly footOpen: boolean;
   readonly moves: {

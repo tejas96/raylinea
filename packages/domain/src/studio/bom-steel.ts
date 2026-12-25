@@ -1,6 +1,6 @@
 import { MM_PER_M } from '../format/measurement';
-import type { SteelCoat } from '../format/steel-facts';
-import type { BomGroupName, BomLeft, BomSpec } from './bom';
+import type { BomGroupName, BomLeft, BomSpec, Spare } from './bom';
+import { barsBought, coatOf } from './bom-bars';
 import {
   BAG_SPARE,
   BLOCK_SPARE,
@@ -9,14 +9,11 @@ import {
   NO_SPARE,
   partNamed,
   SMALL_SPARE,
-  type Spare,
-  sizedPart,
 } from './bom-lines';
 import type { StudioDocument } from './document';
 import { between } from './roof-shape';
-import { BAR_PART, type PartsSaid, type SteelAnswered, steelPartLinesOf } from './steel-list-lines';
+import { type PartsSaid, type SteelAnswered, steelPartLinesOf } from './steel-list-lines';
 import type { SteelPartName } from './steel-parts';
-import { steelSectionName } from './steel-section-name';
 import {
   WALK_PART_NAMES,
   WALK_PART_UNITS,
@@ -25,7 +22,7 @@ import {
 } from './steel-walks-count';
 
 /**
- * The steel of a BOM: the bars its cut plans buy, every small part the steel list counts, the feet with
+ * The steel of a BOM beside its bars (`bom-bars.ts`): every small part the steel list counts, the feet with
  * their concrete, the walkways, and the rails and lifelines of the Panels step.
  */
 
@@ -118,74 +115,6 @@ const BOUGHT: Readonly<Record<SteelPartName, Bought | null>> = {
   tie_bars: null,
 };
 
-/** The whole bars of one section and one length, of every frame that uses it. */
-interface Bars {
-  readonly name: string;
-  readonly grade: string;
-  readonly coat: SteelCoat | null;
-  readonly barM: number;
-  readonly uses: Set<SteelPartName>;
-  bars: number;
-  kg: number;
-}
-
-/** The coat of the steel, where every frame that stands has the same. */
-function coatOf(
-  { rows }: SteelAnswered['made'],
-  frames: NonNullable<StudioDocument['steel']>['frames'],
-): SteelCoat | null {
-  const standing = new Set(rows.map(({ frame }) => frame));
-  const coats = new Set(frames.flatMap(({ id, coat }) => (standing.has(id) ? [coat] : [])));
-  const [only] = coats;
-  return coats.size === 1 && only !== undefined ? only : null;
-}
-
-/** The bars to buy, each with its kilos and what is cut from it; and the pieces no bar is long enough for. */
-function barsBought(
-  { made, list, cuts }: SteelAnswered,
-  coat: SteelCoat | null,
-): readonly Counted[] {
-  const all = new Map<string, Bars>();
-  for (const { size, stock, bars, buyM } of cuts) {
-    const section = made.sizes[size];
-    if (section === undefined || bars === 0) continue;
-    const name = steelSectionName(section);
-    const own = section.mat === 'steel' ? coat : null;
-    const key = `${name}|${section.grade}|${stock.barM}`;
-    const had = all.get(key) ?? {
-      ...{ name, grade: section.grade, coat: own, barM: stock.barM },
-      ...{ uses: new Set<SteelPartName>(), bars: 0, kg: 0 },
-    };
-    had.bars += bars;
-    had.kg += buyM * section.kgM;
-    for (const piece of list.pieces) {
-      const part = piece.size === size ? BAR_PART[piece.kind] : null;
-      if (part !== null) had.uses.add(part);
-    }
-    all.set(key, had);
-  }
-  const whole = [...all.values()].map(
-    ({ name, grade, coat: own, barM, uses, bars, kg }): Counted => {
-      const spec: BomSpec = { kind: 'bar', uses: [...uses], grade, coat: own, barM, kg };
-      return {
-        group: 'mms',
-        key: 'bar',
-        name: sizedPart('bar', name),
-        spec,
-        amount: bars,
-        unit: 'bars',
-      };
-    },
-  );
-  const long = list.over.flatMap(({ size, mm, n }): Counted[] => {
-    const section = made.sizes[size];
-    if (section === undefined) return [];
-    const name = sizedPart('bar_long', `${steelSectionName(section)}, ${mm} mm`);
-    return [{ group: 'mms', key: 'bar_long', name, amount: n, rank: mm }];
-  });
-  return [...whole, ...long];
-}
-
 /** The small parts by the lines the Structure step reads. */
 const smallBought = (answer: SteelAnswered, said: PartsSaid): readonly Counted[] =>
   steelPartLinesOf(answer, said).flatMap(({ part, size, count, unit }): Counted[] => {
@@ -193,7 +122,7 @@ const smallBought = (answer: SteelAnswered, said: PartsSaid): readonly Counted[]
     if (bought === null || count === null) return [];
     return [
       {
-        ...{ ...bought, key: part, name: { of: 'steel', part }, amount: count },
+        ...{ ...bought, part, name: { of: 'steel', part }, amount: count },
         spec: size === null ? null : { kind: 'size', size },
         unit: unit === 'm' ? 'm' : 'nos',
       },
@@ -204,7 +133,7 @@ const smallBought = (answer: SteelAnswered, said: PartsSaid): readonly Counted[]
 function civilBought({ list: { civil, ballast } }: SteelAnswered): readonly Counted[] {
   const tied = civil.tieBars.map(
     ({ dMm, longMm, n }): Counted => ({
-      ...{ group: 'civil', key: `tie_bars_${dMm}`, name: { of: 'steel', part: 'tie_bars' } },
+      ...{ group: 'civil', part: 'tie_bars', rank: dMm, name: { of: 'steel', part: 'tie_bars' } },
       spec: { kind: 'size', size: `Ø${dMm} mm` },
       ...{ amount: (n * longMm) / MM_PER_M, unit: 'm' },
     }),
@@ -213,17 +142,17 @@ function civilBought({ list: { civil, ballast } }: SteelAnswered): readonly Coun
     if (kgEach === null || count === null) return [];
     const spec: BomSpec = { kind: 'weight', kgEach };
     const name = { of: 'steel', part: 'ballast' } as const;
-    return [{ group: 'civil', key: 'ballast', name, spec, amount: count, spare: BLOCK_SPARE }];
+    return [{ group: 'civil', part: 'ballast', name, spec, amount: count, spare: BLOCK_SPARE }];
   });
   return [
     {
-      ...{ group: 'civil', key: 'bonding_grout', name: partNamed('bonding_grout') },
+      ...{ group: 'civil', part: 'bonding_grout', name: partNamed('bonding_grout') },
       spec: { kind: 'bag', kg: BONDING_BAG_KG },
       amount: (civil.bondingM2 * BONDING_KG_M2) / BONDING_BAG_KG,
       ...{ spare: BAG_SPARE, unit: 'bags' },
     },
     {
-      ...{ group: 'civil', key: 'plate_grout', name: partNamed('plate_grout') },
+      ...{ group: 'civil', part: 'plate_grout', name: partNamed('plate_grout') },
       ...{ amount: civil.groutL / GROUT_BAG_L, spare: BAG_SPARE, unit: 'bags' },
     },
     ...tied,
@@ -242,7 +171,7 @@ export const walksBought = (
   walks.flatMap((walk) =>
     WALK_PART_NAMES.filter((part) => !NOT_BOUGHT.has(part)).map(
       (part): Counted => ({
-        ...{ group: 'mms', key: `walkway_${part}`, name: { of: 'walkway', part } },
+        ...{ group: 'mms', part: `walkway_${part}`, name: { of: 'walkway', part } },
         spec: part === 'screws' && screw !== null ? { kind: 'size', size: screw } : null,
         ...{ amount: walk[part], unit: WALK_PART_UNITS[part] === 'm' ? 'm' : 'nos' },
       }),
@@ -253,7 +182,7 @@ export const walksBought = (
 export const linesBought = ({ panels }: Pick<StudioDocument, 'panels'>): readonly Counted[] =>
   (panels?.safety?.lines ?? []).map(({ kind, from, to }): Counted => {
     const part = kind === 'lifeline' ? 'lifeline' : 'safety_rail';
-    return { group: 'mms', key: part, name: partNamed(part), amount: between(from, to), unit: 'm' };
+    return { group: 'mms', part, name: partNamed(part), amount: between(from, to), unit: 'm' };
   });
 
 export interface SteelBought {

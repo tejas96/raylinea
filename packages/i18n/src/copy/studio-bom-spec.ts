@@ -117,9 +117,9 @@ const FACTS: {
     known(kwh, (each) => say.of(each, 'kWh', 1)),
     known(kw, (each) => say.of(each, 'kW', 1)),
   ],
-  bar: (t, { uses, grade, coat, barM, kg }, say, steel) => [
+  bar: (t, { uses, section, coat, barM, kg }, say, steel) => [
     ...uses.map((part, at) => (at === 0 ? steel.parts.part(part) : inList(steel.parts.part(part)))),
-    grade,
+    section.grade,
     known(coat, (each) => COAT[each]),
     t(SPEC.bars, { bar: say.of(barM, 'm', 1), kg: say.of(kg, 'kg', 0) }),
   ],

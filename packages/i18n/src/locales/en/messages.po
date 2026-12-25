@@ -78,6 +78,11 @@ msgid "{amount} a month · {years, plural, one {# year} other {# years}} at {rat
 msgstr "{amount} a month · {years, plural, one {# year} other {# years}} at {rate}"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:19
+msgid "{amount} fewer than the design"
+msgstr "{amount} fewer than the design"
+
+#. js-lingui-explicit-id
 #: src/copy/pricing.ts:110
 msgid "{amount} GB"
 msgstr "{amount} GB"
@@ -624,6 +629,11 @@ msgid "{count, plural, =0 {Notifications} one {Notifications, # unread} other {N
 msgstr "{count, plural, =0 {Notifications} one {Notifications, # unread} other {Notifications, # unread}}"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:37
+msgid "{count, plural, =0 {The drawings changed. No other item did.} one {The drawings changed, and # item} other {The drawings changed, and # items}}"
+msgstr "{count, plural, =0 {The drawings changed. No other item did.} one {The drawings changed, and # item} other {The drawings changed, and # items}}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-sheets.ts:129
 msgid "{count, plural, =0 {The house below ends at the walls} one {# line where the house below ends} other {# lines where the house below ends}}"
 msgstr "{count, plural, =0 {The house below ends at the walls} one {# line where the house below ends} other {# lines where the house below ends}}"
@@ -905,7 +915,7 @@ msgid "{count, plural, one {# isolator} other {# isolators}}"
 msgstr "{count, plural, one {# isolator} other {# isolators}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:26
+#: src/copy/studio-bom.ts:27
 msgid "{count, plural, one {# item} other {# items}}"
 msgstr "{count, plural, one {# item} other {# items}}"
 
@@ -1724,7 +1734,7 @@ msgid "{count, plural, one {All # row} other {All # rows}}"
 msgstr "{count, plural, one {All # row} other {All # rows}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:55
+#: src/copy/studio-bom-items.ts:18
 msgid "{count, plural, one {bag} other {bags}}"
 msgstr "{count, plural, one {bag} other {bags}}"
 
@@ -1734,7 +1744,7 @@ msgid "{count, plural, one {bar of {bar}} other {bars of {bar}}}"
 msgstr "{count, plural, one {bar of {bar}} other {bars of {bar}}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:52
+#: src/copy/studio-bom-items.ts:15
 msgid "{count, plural, one {bar} other {bars}}"
 msgstr "{count, plural, one {bar} other {bars}}"
 
@@ -1747,6 +1757,16 @@ msgstr "{count, plural, one {Before the zinc: # tube leg takes a {mm} vent and d
 #: src/copy/studio-wiring-big.ts:8
 msgid "{count, plural, one {Board {nth}: # inverter} other {Board {nth}: # inverters}}"
 msgstr "{count, plural, one {Board {nth}: # inverter} other {Board {nth}: # inverters}}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-items.ts:21
+msgid "{count, plural, one {box} other {boxes}}"
+msgstr "{count, plural, one {box} other {boxes}}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-items.ts:22
+msgid "{count, plural, one {bundle} other {bundles}}"
+msgstr "{count, plural, one {bundle} other {bundles}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-card.ts:45
@@ -1762,6 +1782,11 @@ msgstr "{count, plural, one {Compare # option} other {Compare # options}}"
 #: src/copy/project-detail.ts:23
 msgid "{count, plural, one {day here} other {days here}}"
 msgstr "{count, plural, one {day here} other {days here}}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-items.ts:25
+msgid "{count, plural, one {day} other {days}}"
+msgstr "{count, plural, one {day} other {days}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-checks.ts:51
@@ -1915,6 +1940,11 @@ msgid "{count, plural, one {Lights, fans, fridge (1 kW): about # hour} other {Li
 msgstr "{count, plural, one {Lights, fans, fridge (1 kW): about # hour} other {Lights, fans, fridge (1 kW): about # hours}}"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-items.ts:23
+msgid "{count, plural, one {litre} other {litres}}"
+msgstr "{count, plural, one {litre} other {litres}}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-checks.ts:65
 msgid "{count, plural, one {Main {breaker}, {poles} poles} other {# × main {breaker}, {poles} poles}}"
 msgstr "{count, plural, one {Main {breaker}, {poles} poles} other {# × main {breaker}, {poles} poles}}"
@@ -1975,47 +2005,47 @@ msgid "{count, plural, one {No wind shield at the high edge of # row} other {No 
 msgstr "{count, plural, one {No wind shield at the high edge of # row} other {No wind shield at the high edge of # rows}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:137
+#: src/copy/studio-bom.ts:130
 msgid "{count, plural, one {Not counted: # block with no weight in its table} other {Not counted: # blocks with no weight in their table}}"
 msgstr "{count, plural, one {Not counted: # block with no weight in its table} other {Not counted: # blocks with no weight in their table}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:152
+#: src/copy/studio-bom.ts:145
 msgid "{count, plural, one {Not counted: # breaker or fuse that your engineer must choose} other {Not counted: # breakers or fuses that your engineer must choose}}"
 msgstr "{count, plural, one {Not counted: # breaker or fuse that your engineer must choose} other {Not counted: # breakers or fuses that your engineer must choose}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:146
+#: src/copy/studio-bom.ts:139
 msgid "{count, plural, one {Not counted: # cable that has no way} other {Not counted: # cables that have no way}}"
 msgstr "{count, plural, one {Not counted: # cable that has no way} other {Not counted: # cables that have no way}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:143
+#: src/copy/studio-bom.ts:136
 msgid "{count, plural, one {Not counted: # cable with no size, the datasheet does not say its current} other {Not counted: # cables with no size, the datasheet does not say their current}}"
 msgstr "{count, plural, one {Not counted: # cable with no size, the datasheet does not say its current} other {Not counted: # cables with no size, the datasheet does not say their current}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:149
+#: src/copy/studio-bom.ts:142
 msgid "{count, plural, one {Not counted: # earthing cable that has no way} other {Not counted: # earthing cables that have no way}}"
 msgstr "{count, plural, one {Not counted: # earthing cable that has no way} other {Not counted: # earthing cables that have no way}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:131
+#: src/copy/studio-bom.ts:124
 msgid "{count, plural, one {Not counted: # row with no steel} other {Not counted: # rows with no steel}}"
 msgstr "{count, plural, one {Not counted: # row with no steel} other {Not counted: # rows with no steel}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:134
+#: src/copy/studio-bom.ts:127
 msgid "{count, plural, one {Not counted: # table that your engineer draws} other {Not counted: # tables that your engineer draws}}"
 msgstr "{count, plural, one {Not counted: # table that your engineer draws} other {Not counted: # tables that your engineer draws}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:140
+#: src/copy/studio-bom.ts:133
 msgid "{count, plural, one {Not counted: nylon washer for # clamp, the distance to the sea is not known} other {Not counted: nylon washers for # clamps, the distance to the sea is not known}}"
 msgstr "{count, plural, one {Not counted: nylon washer for # clamp, the distance to the sea is not known} other {Not counted: nylon washers for # clamps, the distance to the sea is not known}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:155
+#: src/copy/studio-bom.ts:148
 msgid "{count, plural, one {Not counted: the cable inside # room} other {Not counted: the cable inside # rooms}}"
 msgstr "{count, plural, one {Not counted: the cable inside # room} other {Not counted: the cable inside # rooms}}"
 
@@ -2071,7 +2101,7 @@ msgid "{count, plural, one {Opened # time} other {Opened # times}} · last {when
 msgstr "{count, plural, one {Opened # time} other {Opened # times}} · last {when} · {device}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:54
+#: src/copy/studio-bom-items.ts:17
 msgid "{count, plural, one {pair} other {pairs}}"
 msgstr "{count, plural, one {pair} other {pairs}}"
 
@@ -2121,6 +2151,12 @@ msgid "{count, plural, one {Raised grating: brings # more panel in reach} other 
 msgstr "{count, plural, one {Raised grating: brings # more panel in reach} other {Raised grating: brings the other # panels in reach}}"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-items.ts:19
+#: src/copy/studio-bom-items.ts:20
+msgid "{count, plural, one {roll} other {rolls}}"
+msgstr "{count, plural, one {roll} other {rolls}}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-follow.ts:47
 msgid "{count, plural, one {Row {row} now has # panel} other {Row {row} now has # panels}}"
 msgstr "{count, plural, one {Row {row} now has # panel} other {Row {row} now has # panels}}"
@@ -2156,7 +2192,7 @@ msgid "{count, plural, one {Row {rows}} other {Rows {rows}}}"
 msgstr "{count, plural, one {Row {rows}} other {Rows {rows}}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:53
+#: src/copy/studio-bom-items.ts:16
 msgid "{count, plural, one {set} other {sets}}"
 msgstr "{count, plural, one {set} other {sets}}"
 
@@ -2344,6 +2380,11 @@ msgid "{count, plural, one {Tied blocks also take # bar glued into the slab; the
 msgstr "{count, plural, one {Tied blocks also take # bar glued into the slab; the engineer sets it.} other {Tied blocks also take # bars glued into the slab; the engineer sets them.}}"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-items.ts:24
+msgid "{count, plural, one {trip} other {trips}}"
+msgstr "{count, plural, one {trip} other {trips}}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-panels-place.ts:166
 msgid "{count, plural, one {Up to +# panel} other {Up to +# panels}}"
 msgstr "{count, plural, one {Up to +# panel} other {Up to +# panels}}"
@@ -2485,6 +2526,11 @@ msgstr "{count} × {watts} Wp, but the system is {system} kW"
 #: src/copy/usage-page.ts:56
 msgid "{count} a month"
 msgstr "{count} a month"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:28
+msgid "{count} changed by hand"
+msgstr "{count} changed by hand"
 
 #. js-lingui-explicit-id
 #: src/copy/usage-page.ts:60
@@ -3356,6 +3402,11 @@ msgstr "{inverter}: {panels} on {strings}."
 #: src/copy/invite-decline.ts:15
 msgid "{inviter} is told it was not for you, and the link stops working. If it was meant for you after all, {first} can invite you again."
 msgstr "{inviter} is told it was not for you, and the link stops working. If it was meant for you after all, {first} can invite you again."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:35
+msgid "{item} and {count} more"
+msgstr "{item} and {count} more"
 
 #. js-lingui-explicit-id
 #: src/copy/installer-job.ts:17
@@ -4937,6 +4988,16 @@ msgid "{pack} supplies this date. The calling window can be narrowed, never wide
 msgstr "{pack} supplies this date. The calling window can be narrowed, never widened — so a market holiday is not the tenant's to remove."
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:77
+msgid "{packs} = {held}"
+msgstr "{packs} = {held}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:76
+msgid "{packs} = {held}, {left} left over"
+msgstr "{packs} = {held}, {left} left over"
+
+#. js-lingui-explicit-id
 #: src/copy/explainer.ts:9
 msgid "{page} of {total}"
 msgstr "{page} of {total}"
@@ -5316,6 +5377,11 @@ msgstr "{points, plural, one {# clamp point has no rib in the panel’s range: t
 #: src/copy/studio-bom-spec.ts:28
 msgid "{poles}-pole"
 msgstr "{poles}-pole"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-items.ts:50
+msgid "{powerCompany} charges"
+msgstr "{powerCompany} charges"
 
 #. js-lingui-explicit-id
 #: src/copy/shell.ts:40
@@ -6393,6 +6459,11 @@ msgid "% a year"
 msgstr "% a year"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:18
+msgid "+ {amount} extra"
+msgstr "+ {amount} extra"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-legs.ts:46
 msgid "+{kg} of steel"
 msgstr "+{kg} of steel"
@@ -6411,6 +6482,11 @@ msgstr "× puts them back as they were."
 #: src/copy/studio-steel-legs.ts:47
 msgid "−{kg} of steel"
 msgstr "−{kg} of steel"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:75
+msgid "1 {unit} is"
+msgstr "1 {unit} is"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-rows.ts:146
@@ -7719,7 +7795,7 @@ msgid "AC cable {size}, {percent} lost"
 msgstr "AC cable {size}, {percent} lost"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:91
+#: src/copy/studio-bom.ts:84
 msgid "AC cable gland"
 msgstr "AC cable gland"
 
@@ -7729,17 +7805,17 @@ msgid "AC cable on the roof: with XLPE cover, made for 90 °C"
 msgstr "AC cable on the roof: with XLPE cover, made for 90 °C"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:82
+#: src/copy/studio-bom.ts:75
 msgid "AC cable, {cores}-core {size}"
 msgstr "AC cable, {cores}-core {size}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:85
+#: src/copy/studio-bom.ts:78
 msgid "AC isolator"
 msgstr "AC isolator"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:86
+#: src/copy/studio-bom.ts:79
 #: src/copy/studio-wiring-checks.ts:89
 #: src/copy/studio-wiring-marks.ts:23
 msgid "AC isolator (lockable)"
@@ -7751,7 +7827,7 @@ msgid "AC isolator beside the inverter"
 msgstr "AC isolator beside the inverter"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:92
+#: src/copy/studio-bom.ts:85
 msgid "AC lug {size}"
 msgstr "AC lug {size}"
 
@@ -7766,12 +7842,12 @@ msgid "AC sheet"
 msgstr "AC sheet"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:42
+#: src/copy/studio-bom.ts:45
 msgid "AC side"
 msgstr "AC side"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:84
+#: src/copy/studio-bom.ts:77
 msgid "AC SPD"
 msgstr "AC SPD"
 
@@ -7945,6 +8021,7 @@ msgstr "Actual usage"
 
 #. js-lingui-explicit-id
 #: src/copy/project-detail.ts:66
+#: src/copy/studio-bom-card.ts:96
 #: src/copy/studio-objects.ts:50
 msgid "Add"
 msgstr "Add"
@@ -8145,8 +8222,14 @@ msgstr "Add an inverter"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:29
+#: src/copy/studio-bom-card.ts:91
 msgid "Add an item"
 msgstr "Add an item"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:32
+msgid "Add an item to {group}"
+msgstr "Add an item to {group}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-objects.ts:14
@@ -8358,6 +8441,11 @@ msgid "Add to catalog"
 msgstr "Add to catalog"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:94
+msgid "Add to it"
+msgstr "Add to it"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-frames.ts:54
 msgid "Add who signed"
 msgstr "Add who signed"
@@ -8416,6 +8504,7 @@ msgstr "Add your UPI ID in Settings → How customers pay you to show a QR."
 #. js-lingui-explicit-id
 #: src/copy/catalog-editor.ts:84
 #: src/copy/company-profile.ts:86
+#: src/copy/studio-bom-card.ts:17
 msgid "Added"
 msgstr "Added"
 
@@ -8750,6 +8839,11 @@ msgid "Already here, by phone"
 msgstr "Already here, by phone"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:93
+msgid "Already in the list"
+msgstr "Already in the list"
+
+#. js-lingui-explicit-id
 #: src/copy/crm-vocabulary.ts:107
 msgid "Already installed"
 msgstr "Already installed"
@@ -8770,6 +8864,7 @@ msgid "Already the fewest legs"
 msgstr "Already the fewest legs"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:66
 #: src/copy/studio-bom-spec.ts:32
 #: src/copy/studio-steel-walks-one.ts:49
 msgid "Aluminium"
@@ -9033,6 +9128,11 @@ msgstr "Answered"
 #: src/copy/catalog-import-rows.ts:161
 msgid "Answered — ready to import."
 msgstr "Answered — ready to import."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-items.ts:48
+msgid "Anti-theft bolts"
+msgstr "Anti-theft bolts"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-words.ts:51
@@ -9894,17 +9994,17 @@ msgid "Battery cable {size}, {percent} lost"
 msgstr "Battery cable {size}, {percent} lost"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:80
+#: src/copy/studio-bom.ts:73
 msgid "Battery cable {size}, black"
 msgstr "Battery cable {size}, black"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:79
+#: src/copy/studio-bom.ts:72
 msgid "Battery cable {size}, red"
 msgstr "Battery cable {size}, red"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:81
+#: src/copy/studio-bom.ts:74
 msgid "Battery fuse {size}"
 msgstr "Battery fuse {size}"
 
@@ -10341,7 +10441,7 @@ msgid "Bolts through the panel: use only the holes the panel maker allows"
 msgstr "Bolts through the panel: use only the holes the panel maker allows"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:25
+#: src/copy/studio-bom.ts:26
 msgid "BOM"
 msgstr "BOM"
 
@@ -10356,7 +10456,7 @@ msgid "Bonding agent"
 msgstr "Bonding agent"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:103
+#: src/copy/studio-bom.ts:96
 msgid "Bonding grout"
 msgstr "Bonding grout"
 
@@ -10714,7 +10814,7 @@ msgid "Cable inside the room"
 msgstr "Cable inside the room"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:106
+#: src/copy/studio-bom.ts:99
 msgid "Cable ties, ferrules, cable tags"
 msgstr "Cable ties, ferrules, cable tags"
 
@@ -10759,7 +10859,13 @@ msgid "Cable to the meter, {percent} lost"
 msgstr "Cable to the meter, {percent} lost"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:75
+#: src/copy/studio-bom-items.ts:37
+#: src/copy/studio-bom-items.ts:38
+msgid "Cable tray"
+msgstr "Cable tray"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom.ts:68
 msgid "Cable tray with cover"
 msgstr "Cable tray with cover"
 
@@ -10975,6 +11081,7 @@ msgstr "Canal"
 #: src/copy/proposal-template.ts:48
 #: src/copy/search.ts:54
 #: src/copy/site-details.ts:67
+#: src/copy/studio-bom-card.ts:95
 #: src/copy/team-acts.ts:22
 msgid "Cancel"
 msgstr "Cancel"
@@ -11243,6 +11350,11 @@ msgid "Change it anyway"
 msgstr "Change it anyway"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:63
+msgid "Change it in {step}"
+msgstr "Change it in {step}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-walks-one.ts:142
 msgid "Change its path"
 msgstr "Change its path"
@@ -11282,6 +11394,11 @@ msgstr "Change plan"
 #: src/copy/crm-vocabulary.ts:188
 msgid "Change requested"
 msgstr "Change requested"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:62
+msgid "Change the drawings too"
+msgstr "Change the drawings too"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-cut.ts:36
@@ -11401,7 +11518,7 @@ msgid "Changed your mind, or it is not the same company?"
 msgstr "Changed your mind, or it is not the same company?"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:88
+#: src/copy/studio-bom.ts:81
 #: src/copy/studio-wiring-marks.ts:26
 msgid "Changeover switch"
 msgstr "Changeover switch"
@@ -11752,7 +11869,7 @@ msgid "Civil"
 msgstr "Civil"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:44
+#: src/copy/studio-bom.ts:47
 msgid "Civil and site work"
 msgstr "Civil and site work"
 
@@ -12220,18 +12337,18 @@ msgid "Columns left out are named here, never dropped quietly."
 msgstr "Columns left out are named here, never dropped quietly."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:76
+#: src/copy/studio-bom.ts:69
 #: src/copy/studio-wiring-marks.ts:27
 msgid "Combiner box (SCB)"
 msgstr "Combiner box (SCB)"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:78
+#: src/copy/studio-bom.ts:71
 msgid "Combiner box cable {size}, black"
 msgstr "Combiner box cable {size}, black"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:77
+#: src/copy/studio-bom.ts:70
 msgid "Combiner box cable {size}, red"
 msgstr "Combiner box cable {size}, red"
 
@@ -12367,13 +12484,13 @@ msgid "Concrete tile"
 msgstr "Concrete tile"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:73
-#: src/copy/studio-bom.ts:99
+#: src/copy/studio-bom.ts:66
+#: src/copy/studio-bom.ts:92
 msgid "Conduit {size}"
 msgstr "Conduit {size}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:74
+#: src/copy/studio-bom.ts:67
 msgid "Conduit saddle {size}"
 msgstr "Conduit saddle {size}"
 
@@ -12448,11 +12565,6 @@ msgstr "Connection"
 #: src/copy/catalog-spec-words.ts:73
 msgid "Connects on"
 msgstr "Connects on"
-
-#. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:46
-msgid "Consumables"
-msgstr "Consumables"
 
 #. js-lingui-explicit-id
 #: src/copy/crm-vocabulary.ts:30
@@ -12576,7 +12688,7 @@ msgid "Copper"
 msgstr "Copper"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:118
+#: src/copy/studio-bom.ts:111
 msgid "Copper, green"
 msgstr "Copper, green"
 
@@ -12989,7 +13101,7 @@ msgid "Counting your rows and the duplicates by phone"
 msgstr "Counting your rows and the duplicates by phone"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:32
+#: src/copy/studio-bom.ts:35
 msgid "Counting…"
 msgstr "Counting…"
 
@@ -13044,6 +13156,11 @@ msgstr "Covers {percent} % of the units in a {bill} bill"
 #: src/copy/studio-panels-card.ts:50
 msgid "Covers the units in a {bill} bill"
 msgstr "Covers the units in a {bill} bill"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-items.ts:43
+msgid "Crane"
+msgstr "Crane"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-walks.ts:30
@@ -13425,7 +13542,7 @@ msgid "Cyclones within {km}"
 msgstr "Cyclones within {km}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:102
+#: src/copy/studio-bom.ts:95
 msgid "Danger plate"
 msgstr "Danger plate"
 
@@ -13516,22 +13633,22 @@ msgid "DC cable {size}, {percent} lost"
 msgstr "DC cable {size}, {percent} lost"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:67
+#: src/copy/studio-bom.ts:60
 msgid "DC cable {size}, black"
 msgstr "DC cable {size}, black"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:66
+#: src/copy/studio-bom.ts:59
 msgid "DC cable {size}, red"
 msgstr "DC cable {size}, red"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:71
+#: src/copy/studio-bom.ts:64
 msgid "DC cable gland"
 msgstr "DC cable gland"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:70
+#: src/copy/studio-bom.ts:63
 msgid "DC isolator"
 msgstr "DC isolator"
 
@@ -13541,22 +13658,22 @@ msgid "DC isolator: in the inverter"
 msgstr "DC isolator: in the inverter"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:123
+#: src/copy/studio-bom.ts:116
 msgid "DC live, {acBox}, two supplies, fire crew"
 msgstr "DC live, {acBox}, two supplies, fire crew"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:72
+#: src/copy/studio-bom.ts:65
 msgid "DC lug {size}"
 msgstr "DC lug {size}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:41
+#: src/copy/studio-bom.ts:44
 msgid "DC side"
 msgstr "DC side"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:69
+#: src/copy/studio-bom.ts:62
 msgid "DC SPD"
 msgstr "DC SPD"
 
@@ -13800,6 +13917,16 @@ msgid "Design"
 msgstr "Design"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:44
+msgid "Design {amount}"
+msgstr "Design {amount}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:45
+msgid "Design {amount} + {wastage} wastage"
+msgstr "Design {amount} + {wastage} wastage"
+
+#. js-lingui-explicit-id
 #: src/copy/lead-designs.ts:22
 #: src/copy/site-details.ts:164
 msgid "Design {number}"
@@ -13829,6 +13956,11 @@ msgstr "design now"
 #: src/copy/homes.ts:19
 msgid "Design Queue"
 msgstr "Design Queue"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:22
+msgid "Design was {was}, is {is}"
+msgstr "Design was {was}, is {is}"
 
 #. js-lingui-explicit-id
 #: src/copy/lead-detail-parts.ts:109
@@ -14065,7 +14197,7 @@ msgid "Does a string need a fuse?"
 msgstr "Does a string need a fuse?"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:115
+#: src/copy/studio-bom.ts:108
 msgid "Does not break in the sun (UV-proof)"
 msgstr "Does not break in the sun (UV-proof)"
 
@@ -14099,6 +14231,7 @@ msgstr "done"
 #: src/copy/proposal-builder-sheets.ts:245
 #: src/copy/proposal-builder-sheets.ts:272
 #: src/copy/proposal-defaults-words.ts:28
+#: src/copy/studio-bom-card.ts:85
 #: src/copy/studio-canvas.ts:67
 #: src/copy/studio-height.ts:16
 #: src/copy/studio-objects.ts:83
@@ -14175,7 +14308,7 @@ msgid "Down beside the rows, {length}"
 msgstr "Down beside the rows, {length}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:120
+#: src/copy/studio-bom.ts:113
 msgid "Down conductor of the LA, with saddles"
 msgstr "Down conductor of the LA, with saddles"
 
@@ -14373,6 +14506,16 @@ msgstr "Draw the roof. The system sizes it and fills the proposal."
 #: src/copy/studio-steel-walks.ts:86
 msgid "Draw your own"
 msgstr "Draw your own"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:20
+msgid "Drawings show {size}"
+msgstr "Drawings show {size}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:21
+msgid "Drawings show steel"
+msgstr "Drawings show steel"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-lidar.ts:29
@@ -14620,17 +14763,17 @@ msgid "Earth points"
 msgstr "Earth points"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:94
+#: src/copy/studio-bom.ts:87
 msgid "Earthing cable {size}"
 msgstr "Earthing cable {size}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:93
+#: src/copy/studio-bom.ts:86
 msgid "Earthing kit"
 msgstr "Earthing kit"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:95
+#: src/copy/studio-bom.ts:88
 msgid "Earthing lug {size}"
 msgstr "Earthing lug {size}"
 
@@ -14851,12 +14994,17 @@ msgid "Electrical"
 msgstr "Electrical"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-items.ts:52
+msgid "Electrical inspector"
+msgstr "Electrical inspector"
+
+#. js-lingui-explicit-id
 #: src/copy/document-defaults.ts:49
 msgid "Electrical work and metering"
 msgstr "Electrical work and metering"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:117
+#: src/copy/studio-bom.ts:110
 msgid "Electrode, backfill, pit cover"
 msgstr "Electrode, backfill, pit cover"
 
@@ -15444,6 +15592,11 @@ msgid "Extra voice"
 msgstr "Extra voice"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:52
+msgid "Extra, by hand"
+msgstr "Extra, by hand"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-faces.ts:14
 msgid "Face {number}"
 msgstr "Face {number}"
@@ -15607,6 +15760,11 @@ msgstr "Fewer purlins"
 #: src/copy/studio-sheet.ts:70
 msgid "Fewer shapes"
 msgstr "Fewer shapes"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:53
+msgid "Fewer, by hand"
+msgstr "Fewer, by hand"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:87
@@ -15809,6 +15967,11 @@ msgstr "Finish later takes you to your company profile, the next step. You can f
 #: src/copy/studio-roof-lines.ts:14
 msgid "Finish line"
 msgstr "Finish line"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-items.ts:39
+msgid "Fire safety kit"
+msgstr "Fire safety kit"
 
 #. js-lingui-explicit-id
 #: src/copy/billing-home.ts:94
@@ -16036,7 +16199,7 @@ msgid "For the engineer names each one, orange on the steel."
 msgstr "For the engineer names each one, orange on the steel."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:121
+#: src/copy/studio-bom.ts:114
 msgid "For the GI strip of the LA"
 msgstr "For the GI strip of the LA"
 
@@ -16235,7 +16398,7 @@ msgid "From Raylinea · product news"
 msgstr "From Raylinea · product news"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:116
+#: src/copy/studio-bom.ts:109
 msgid "From the {powerCompany}"
 msgstr "From the {powerCompany}"
 
@@ -16253,6 +16416,11 @@ msgstr "From the coldest night, {low}, to steel in the summer sun, {sun}: the ho
 #: src/copy/proposal-builder-steps.ts:63
 msgid "From the company profile. Only {owner} can change it."
 msgstr "From the company profile. Only {owner} can change it."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:50
+msgid "From the design"
+msgstr "From the design"
 
 #. js-lingui-explicit-id
 #: src/copy/project-detail.ts:68
@@ -16544,7 +16712,7 @@ msgid "Generation by month, highest in {month}"
 msgstr "Generation by month, highest in {month}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:87
+#: src/copy/studio-bom.ts:80
 #: src/copy/studio-wiring-checks.ts:88
 #: src/copy/studio-wiring-marks.ts:22
 msgid "Generation meter"
@@ -16581,7 +16749,7 @@ msgid "GI steel"
 msgstr "GI steel"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:98
+#: src/copy/studio-bom.ts:91
 msgid "GI strip {size}"
 msgstr "GI strip {size}"
 
@@ -16916,6 +17084,11 @@ msgstr "Ground array"
 #: src/copy/pricing.ts:43
 msgid "Ground mount"
 msgstr "Ground mount"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:78
+msgid "Group"
+msgstr "Group"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-notes.ts:44
@@ -18295,7 +18468,7 @@ msgid "Installation"
 msgstr "Installation"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:107
+#: src/copy/studio-bom.ts:100
 msgid "Installation and commissioning"
 msgstr "Installation and commissioning"
 
@@ -18328,6 +18501,11 @@ msgstr "Installer Job Home"
 #: src/copy/project-page.ts:15
 msgid "Installing · {ticked} of {total} steps"
 msgstr "Installing · {ticked} of {total} steps"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-items.ts:54
+msgid "Insurance"
+msgstr "Insurance"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-system.ts:79
@@ -18400,6 +18578,16 @@ msgid "Inverter datasheet"
 msgstr "Inverter datasheet"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-items.ts:33
+msgid "Inverter mounting kit"
+msgstr "Inverter mounting kit"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-items.ts:34
+msgid "Inverter shed"
+msgstr "Inverter shed"
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-builder-findings.ts:99
 msgid "Inverter size check skipped"
 msgstr "Inverter size check skipped"
@@ -18412,7 +18600,7 @@ msgstr "Inverter type"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:141
-#: src/copy/studio-bom.ts:39
+#: src/copy/studio-bom.ts:42
 #: src/copy/studio-wiring-models.ts:10
 msgid "Inverters"
 msgstr "Inverters"
@@ -18705,6 +18893,11 @@ msgid "It is not drawn. It counts in the cable to buy."
 msgstr "It is not drawn. It counts in the cable to buy."
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:92
+msgid "It is not in the design, so no drawing shows it."
+msgstr "It is not in the design, so no drawing shows it."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-meter.ts:15
 msgid "It is on the electricity bill. We ask it once."
 msgstr "It is on the electricity bill. We ask it once."
@@ -18842,6 +19035,11 @@ msgid "It stands under the ends of the bars: without it they would hang a whole 
 msgstr "It stands under the ends of the bars: without it they would hang a whole bay."
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:54
+msgid "It stays as typed"
+msgstr "It stays as typed"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-place.ts:62
 msgid "It stays at its last good place"
 msgstr "It stays at its last good place"
@@ -18860,6 +19058,11 @@ msgstr "It takes less than {most}. You have {kw}"
 #: src/copy/studio-wiring-battery.ts:63
 msgid "It takes the place of your {kw} inverter"
 msgstr "It takes the place of your {kw} inverter"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:51
+msgid "It was {amount}"
+msgstr "It was {amount}"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-import-notes.ts:12
@@ -18908,7 +19111,7 @@ msgstr "Italic"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:37
-#: src/copy/studio-bom.ts:27
+#: src/copy/studio-bom.ts:28
 msgid "Item"
 msgstr "Item"
 
@@ -19114,7 +19317,7 @@ msgid "J-hook bolts, round the purlins"
 msgstr "J-hook bolts, round the purlins"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:57
+#: src/copy/studio-bom-items.ts:27
 msgid "job"
 msgstr "job"
 
@@ -19218,6 +19421,11 @@ msgid "Keep"
 msgstr "Keep"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:48
+msgid "Keep {amount}"
+msgstr "Keep {amount}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-roofs.ts:139
 msgid "Keep {gap} clear round it, and put the panels on another roof."
 msgstr "Keep {gap} clear round it, and put the panels on another roof."
@@ -19264,6 +19472,7 @@ msgstr "Keep filling it in"
 #: src/copy/project-sheets.ts:101
 #: src/copy/proposal-after-links.ts:33
 #: src/copy/proposal-template.ts:75
+#: src/copy/studio-bom-card.ts:87
 msgid "Keep it"
 msgstr "Keep it"
 
@@ -19492,7 +19701,7 @@ msgid "Lab paper number"
 msgstr "Lab paper number"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:126
+#: src/copy/studio-bom.ts:119
 msgid "Labour, for the whole job"
 msgstr "Labour, for the whole job"
 
@@ -20002,7 +20211,8 @@ msgid "LiDAR"
 msgstr "LiDAR"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:65
+#: src/copy/studio-bom-items.ts:36
+#: src/copy/studio-bom.ts:58
 #: src/copy/studio-panels-safety.ts:30
 #: src/copy/studio-steel-walks-one.ts:111
 msgid "Lifeline"
@@ -20064,7 +20274,7 @@ msgid "Lightest"
 msgstr "Lightest"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:97
+#: src/copy/studio-bom.ts:90
 #: src/copy/studio-objects.ts:122
 #: src/copy/studio-panels-safety.ts:31
 #: src/copy/studio-steel-row-acts.ts:45
@@ -20773,7 +20983,7 @@ msgid "Longer than a {most} bar: bought at its own length, or an engineer joins 
 msgstr "Longer than a {most} bar: bought at its own length, or an engineer joins it"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:112
+#: src/copy/studio-bom.ts:105
 msgid "Longer than a bar: bought at its own length"
 msgstr "Longer than a bar: bought at its own length"
 
@@ -20869,7 +21079,7 @@ msgid "Lost to another company"
 msgstr "Lost to another company"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:56
+#: src/copy/studio-bom-items.ts:26
 msgid "lot"
 msgstr "lot"
 
@@ -20944,6 +21154,11 @@ msgid "Lowest voltage"
 msgstr "Lowest voltage"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:61
+msgid "Lugs and conduit follow the drawings."
+msgstr "Lugs and conduit follow the drawings."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-weather.ts:147
 msgid "M {mag}"
 msgstr "M {mag}"
@@ -21000,7 +21215,7 @@ msgid "Main"
 msgstr "Main"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:83
+#: src/copy/studio-bom.ts:76
 msgid "Main {acBox}"
 msgstr "Main {acBox}"
 
@@ -21033,6 +21248,12 @@ msgstr "Main roof"
 #: src/copy/proposal-after-versions.ts:78
 msgid "Maintenance"
 msgstr "Maintenance"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:72
+#: src/copy/studio-bom.ts:33
+msgid "Make"
+msgstr "Make"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-strings.ts:49
@@ -21474,7 +21695,7 @@ msgid "Max units on one AC line"
 msgstr "Max units on one AC line"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:68
+#: src/copy/studio-bom.ts:61
 msgid "MC4 connector"
 msgstr "MC4 connector"
 
@@ -21607,6 +21828,7 @@ msgid "Message to copy"
 msgstr "Message to copy"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:64
 #: src/copy/studio-roof-list.ts:95
 #: src/copy/studio-roof-list.ts:106
 msgid "Metal"
@@ -21684,6 +21906,11 @@ msgid "Mirror"
 msgstr "Mirror"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom.ts:49
+msgid "Miscellaneous and consumables"
+msgstr "Miscellaneous and consumables"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-panels.ts:66
 msgid "Missing"
 msgstr "Missing"
@@ -21730,6 +21957,11 @@ msgid "Model / SKU"
 msgstr "Model / SKU"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-items.ts:31
+msgid "Module cleaning kit"
+msgstr "Module cleaning kit"
+
+#. js-lingui-explicit-id
 #: src/copy/payments-screen.ts:112
 #: src/copy/settings.ts:37
 msgid "Money"
@@ -21762,7 +21994,7 @@ msgid "Monitor"
 msgstr "Monitor"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:45
+#: src/copy/studio-bom.ts:48
 msgid "Monitoring and SCADA"
 msgstr "Monitoring and SCADA"
 
@@ -21887,6 +22119,11 @@ msgid "More room"
 msgstr "More room"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-items.ts:51
+msgid "More sanctioned load"
+msgstr "More sanctioned load"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-sheet.ts:69
 msgid "More shapes"
 msgstr "More shapes"
@@ -21957,7 +22194,7 @@ msgid "Mounted and wired"
 msgstr "Mounted and wired"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:40
+#: src/copy/studio-bom.ts:43
 msgid "Mounting structure (MMS)"
 msgstr "Mounting structure (MMS)"
 
@@ -22532,6 +22769,7 @@ msgstr "N"
 #: src/copy/proposal-builder-sheets.ts:240
 #: src/copy/proposal-builder-sheets.ts:266
 #: src/copy/quick-add.ts:30
+#: src/copy/studio-bom-card.ts:79
 #: src/copy/studio-steel-frames.ts:72
 msgid "Name"
 msgstr "Name"
@@ -22781,7 +23019,7 @@ msgid "Net cost {amount}"
 msgstr "Net cost {amount}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:90
+#: src/copy/studio-bom.ts:83
 msgid "Net meter"
 msgstr "Net meter"
 
@@ -24416,7 +24654,7 @@ msgid "Nominal voltage"
 msgstr "Nominal voltage"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:104
+#: src/copy/studio-bom.ts:97
 msgid "Non-shrink grout"
 msgstr "Non-shrink grout"
 
@@ -24428,7 +24666,7 @@ msgstr "Non-shrink grout"
 #: src/copy/proposal-after-versions.ts:56
 #: src/copy/proposal-builder-system.ts:36
 #: src/copy/proposal-builder-system.ts:65
-#: src/copy/studio-bom.ts:34
+#: src/copy/studio-bom.ts:37
 #: src/copy/studio-sheet.ts:43
 #: src/copy/studio-steel-rows.ts:28
 #: src/copy/studio-steel-walks-one.ts:120
@@ -24492,7 +24730,7 @@ msgid "North-west side"
 msgstr "North-west side"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:51
+#: src/copy/studio-bom-items.ts:14
 msgid "nos"
 msgstr "nos"
 
@@ -24784,6 +25022,16 @@ msgstr "Not imported"
 #: src/copy/studio-wiring-place.ts:44
 msgid "Not in a bedroom or living room"
 msgstr "Not in a bedroom or living room"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:23
+msgid "Not in the design now"
+msgstr "Not in the design now"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:24
+msgid "Not in the total"
+msgstr "Not in the total"
 
 #. js-lingui-explicit-id
 #: src/copy/derivation.ts:12
@@ -25206,6 +25454,8 @@ msgstr "Not you? Use a different Google account"
 #: src/copy/lead-timeline.ts:35
 #: src/copy/owner-dashboard-csv.ts:18
 #: src/copy/project-sheets.ts:89
+#: src/copy/studio-bom-card.ts:82
+#: src/copy/studio-bom.ts:34
 msgid "Note"
 msgstr "Note"
 
@@ -25669,6 +25919,11 @@ msgid "Nylon washers, aluminium clamp on zinc steel"
 msgstr "Nylon washers, aluminium clamp on zinc steel"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-items.ts:55
+msgid "O&M for 5 years"
+msgstr "O&M for 5 years"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-objects.ts:15
 #: src/copy/studio-step-names.ts:7
 msgid "Objects"
@@ -25895,7 +26150,7 @@ msgid "On the floor"
 msgstr "On the floor"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:122
+#: src/copy/studio-bom.ts:115
 msgid "On the GI strip of the LA"
 msgstr "On the GI strip of the LA"
 
@@ -26018,7 +26273,7 @@ msgid "One family, two records. Nothing changes until you merge."
 msgstr "One family, two records. Nothing changes until you merge."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:119
+#: src/copy/studio-bom.ts:112
 msgid "One for each panel"
 msgstr "One for each panel"
 
@@ -26063,7 +26318,7 @@ msgid "One link the customer opens, reads and accepts"
 msgstr "One link the customer opens, reads and accepts"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:125
+#: src/copy/studio-bom.ts:118
 msgid "One lot for the site"
 msgstr "One lot for the site"
 
@@ -26612,6 +26867,7 @@ msgstr "Optimisers"
 #. js-lingui-explicit-id
 #: src/copy/catalog-add-item.ts:42
 #: src/copy/stepper.ts:18
+#: src/copy/studio-bom-card.ts:30
 msgid "Optional"
 msgstr "Optional"
 
@@ -26642,15 +26898,32 @@ msgid "or start from"
 msgstr "or start from"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:30
+#: src/copy/studio-bom-card.ts:55
+msgid "Order"
+msgstr "Order"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:31
+msgid "Order {item}"
+msgstr "Order {item}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:43
+#: src/copy/studio-bom.ts:31
 msgid "Order qty"
 msgstr "Order qty"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:59
 #: src/copy/studio-roof-list.ts:90
 #: src/copy/studio-roof-list.ts:101
 msgid "Other"
 msgstr "Other"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-items.ts:44
+msgid "Other civil work"
+msgstr "Other civil work"
 
 #. js-lingui-explicit-id
 #: src/copy/project-detail.ts:65
@@ -27054,7 +27327,7 @@ msgid "Panel"
 msgstr "Panel"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:96
+#: src/copy/studio-bom.ts:89
 msgid "Panel earthing jumper"
 msgstr "Panel earthing jumper"
 
@@ -27203,6 +27476,11 @@ msgstr "Parapet"
 #: src/copy/studio-sheet.ts:37
 msgid "Parapet all round"
 msgstr "Parapet all round"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-items.ts:41
+msgid "Parapet grouting"
+msgstr "Parapet grouting"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-sheet.ts:76
@@ -29056,7 +29334,7 @@ msgid "Proposals, payments and totals stay exactly as they are."
 msgstr "Proposals, payments and totals stay exactly as they are."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:43
+#: src/copy/studio-bom.ts:46
 msgid "Protection and safety"
 msgstr "Protection and safety"
 
@@ -29161,6 +29439,7 @@ msgstr "Put in force"
 
 #. js-lingui-explicit-id
 #: src/copy/site-details.ts:44
+#: src/copy/studio-bom-card.ts:84
 #: src/copy/studio-wiring-place.ts:122
 msgid "Put it back"
 msgstr "Put it back"
@@ -29211,7 +29490,7 @@ msgid "QR code unavailable"
 msgstr "QR code unavailable"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:28
+#: src/copy/studio-bom.ts:29
 msgid "Qty"
 msgstr "Qty"
 
@@ -30019,6 +30298,7 @@ msgstr "Remind {name}"
 #. js-lingui-explicit-id
 #: src/copy/branding.ts:42
 #: src/copy/first-run-profile.ts:42
+#: src/copy/studio-bom-card.ts:83
 #: src/copy/studio-objects.ts:32
 #: src/copy/studio-wiring-boxes.ts:18
 msgid "Remove"
@@ -30961,7 +31241,7 @@ msgid "Safety and free space"
 msgstr "Safety and free space"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:64
+#: src/copy/studio-bom.ts:57
 #: src/copy/studio-panels-safety.ts:29
 msgid "Safety rail"
 msgstr "Safety rail"
@@ -30993,12 +31273,22 @@ msgid "Same as {name}"
 msgstr "Same as {name}"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:56
+msgid "Same for the black cable"
+msgstr "Same for the black cable"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:57
+msgid "Same for the red cable"
+msgstr "Same for the red cable"
+
+#. js-lingui-explicit-id
 #: src/copy/brand-colour-field.ts:42
 msgid "Same hue, darkened to {ratio}:1."
 msgstr "Same hue, darkened to {ratio}:1."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:113
+#: src/copy/studio-bom.ts:106
 msgid "Same make as on the panel"
 msgstr "Same make as on the panel"
 
@@ -31359,6 +31649,16 @@ msgstr "Say why, so the record explains itself."
 #: src/copy/project-detail.ts:116
 msgid "Say why."
 msgstr "Say why."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-items.ts:46
+msgid "SCADA"
+msgstr "SCADA"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-items.ts:42
+msgid "Scaffolding"
+msgstr "Scaffolding"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-lidar.ts:28
@@ -31875,7 +32175,7 @@ msgid "Service code"
 msgstr "Service code"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:47
+#: src/copy/studio-bom.ts:50
 msgid "Services"
 msgstr "Services"
 
@@ -32296,6 +32596,7 @@ msgstr "Show all"
 #. js-lingui-explicit-id
 #: src/copy/filter-panel.ts:12
 #: src/copy/payments-screen.ts:123
+#: src/copy/studio-bom-card.ts:29
 msgid "Show all {count}"
 msgstr "Show all {count}"
 
@@ -32655,6 +32956,7 @@ msgid "Site: change the place and details"
 msgstr "Site: change the place and details"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:58
 #: src/copy/studio-objects.ts:58
 msgid "Size"
 msgstr "Size"
@@ -32942,7 +33244,7 @@ msgstr "Solar joins at the meter"
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-sheets.ts:14
 #: src/copy/proposal-parts.ts:15
-#: src/copy/studio-bom.ts:38
+#: src/copy/studio-bom.ts:41
 msgid "Solar panels"
 msgstr "Solar panels"
 
@@ -33186,6 +33488,16 @@ msgid "spacing"
 msgstr "spacing"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-items.ts:32
+msgid "Spare panel"
+msgstr "Spare panel"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-items.ts:47
+msgid "Spares kit"
+msgstr "Spares kit"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-checks.ts:45
 msgid "SPD at both ends of the DC cable"
 msgstr "SPD at both ends of the DC cable"
@@ -33199,6 +33511,7 @@ msgstr "SPD at the inverter, DC side"
 #: src/copy/catalog-add-item.ts:27
 #: src/copy/proposal-builder-sheets.ts:115
 #: src/copy/proposal-builder-sheets.ts:191
+#: src/copy/studio-bom-card.ts:81
 msgid "Specification"
 msgstr "Specification"
 
@@ -33498,6 +33811,7 @@ msgid "Stays inside the {kw} kW load"
 msgstr "Stays inside the {kw} kW load"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:65
 #: src/copy/studio-steel-parts.ts:16
 msgid "Steel"
 msgstr "Steel"
@@ -33887,6 +34201,11 @@ msgstr "Strongest gust"
 #: src/copy/studio-weather.ts:144
 msgid "Strongest quake within {km}"
 msgstr "Strongest quake within {km}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-items.ts:53
+msgid "Structural engineer"
+msgstr "Structural engineer"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-sheets.ts:18
@@ -34877,7 +35196,7 @@ msgid "Test it with {amount}"
 msgstr "Test it with {amount}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:100
+#: src/copy/studio-bom.ts:93
 msgid "Test link"
 msgstr "Test link"
 
@@ -35630,6 +35949,11 @@ msgid "The customer's word"
 msgstr "The customer's word"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:46
+msgid "The cutting list holds the wastage."
+msgstr "The cutting list holds the wastage."
+
+#. js-lingui-explicit-id
 #: src/copy/owner-dashboard.ts:121
 msgid "The dashboard did not load"
 msgstr "The dashboard did not load"
@@ -35665,6 +35989,11 @@ msgid "the deleted roof"
 msgstr "the deleted roof"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:49
+msgid "The design changed after the order was typed."
+msgstr "The design changed after the order was typed."
+
+#. js-lingui-explicit-id
 #: src/copy/site-details.ts:78
 msgid "The design did not load"
 msgstr "The design did not load"
@@ -35673,6 +36002,11 @@ msgstr "The design did not load"
 #: src/copy/studio-road.ts:38
 msgid "The design is not on the roof yet. Line it up once for this house."
 msgstr "The design is not on the roof yet. Line it up once for this house."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:86
+msgid "The design no longer needs it."
+msgstr "The design no longer needs it."
 
 #. js-lingui-explicit-id
 #: src/copy/site-details.ts:70
@@ -35708,6 +36042,16 @@ msgstr "The draft as it stands"
 #: src/copy/studio-steel-sheets.ts:120
 msgid "The drains"
 msgstr "The drains"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:60
+msgid "The drawings show {what}."
+msgstr "The drawings show {what}."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:67
+msgid "The drawings show steel. We did not check it in aluminium. Ask your engineer."
+msgstr "The drawings show steel. We did not check it in aluminium. Ask your engineer."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-weather.ts:27
@@ -37918,6 +38262,11 @@ msgid "This beam"
 msgstr "This beam"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:36
+msgid "This BOM is full of changes. Take one back first."
+msgstr "This BOM is full of changes. Take one back first."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-legs.ts:82
 msgid "This brace"
 msgstr "This brace"
@@ -39185,6 +39534,16 @@ msgid "Too thin for the current"
 msgstr "Too thin for the current"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:34
+msgid "Took back the last change in {step}"
+msgstr "Took back the last change in {step}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:33
+msgid "Took back: {items}"
+msgstr "Took back: {items}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-sizes.ts:37
 msgid "Top leg"
 msgstr "Top leg"
@@ -39259,6 +39618,11 @@ msgstr "Transcript"
 #: src/copy/studio-objects.ts:146
 msgid "Transformer"
 msgstr "Transformer"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-items.ts:49
+msgid "Transport and unloading"
+msgstr "Transport and unloading"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-roof-list.ts:71
@@ -39595,6 +39959,11 @@ msgid "Type a length from {min} to {max}"
 msgstr "Type a length from {min} to {max}"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:80
+msgid "Type a name"
+msgstr "Type a name"
+
+#. js-lingui-explicit-id
 #: src/copy/site-details.ts:29
 msgid "Type both numbers: the latitude and the longitude."
 msgstr "Type both numbers: the latitude and the longitude."
@@ -39666,6 +40035,11 @@ msgid "Type the specification"
 msgstr "Type the specification"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:74
+msgid "Type the unit"
+msgstr "Type the unit"
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-after-list.ts:229
 msgid "Type their number first"
 msgstr "Type their number first"
@@ -39692,7 +40066,7 @@ msgid "Under {least}: the rule asks at least {least}. Your engineer sees this ro
 msgstr "Under {least}: the rule asks at least {least}. Your engineer sees this row in a list."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:124
+#: src/copy/studio-bom.ts:117
 msgid "Under the base plates"
 msgstr "Under the base plates"
 
@@ -39763,7 +40137,8 @@ msgid "Undone. Redo puts it back."
 msgstr "Undone. Redo puts it back."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:31
+#: src/copy/studio-bom-card.ts:73
+#: src/copy/studio-bom.ts:32
 msgid "Unit"
 msgstr "Unit"
 
@@ -40075,6 +40450,11 @@ msgstr "Usage"
 #: src/copy/billing-home.ts:27
 msgid "Usage this cycle"
 msgstr "Usage this cycle"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:47
+msgid "Use {amount}"
+msgstr "Use {amount}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-offer.ts:71
@@ -40822,6 +41202,7 @@ msgid "Walk under the panels"
 msgstr "Walk under the panels"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-items.ts:35
 #: src/copy/studio-panels-safety.ts:10
 msgid "Walkway"
 msgstr "Walkway"
@@ -40857,7 +41238,7 @@ msgid "Walkway width"
 msgstr "Walkway width"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:33
+#: src/copy/studio-bom.ts:36
 msgid "Walkway: {part}"
 msgstr "Walkway: {part}"
 
@@ -40902,7 +41283,7 @@ msgid "Wants changes"
 msgstr "Wants changes"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:101
+#: src/copy/studio-bom.ts:94
 msgid "Warning labels"
 msgstr "Warning labels"
 
@@ -40925,9 +41306,15 @@ msgid "was {amount}"
 msgstr "was {amount}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:29
+#: src/copy/studio-bom-card.ts:70
+#: src/copy/studio-bom.ts:30
 msgid "Wastage"
 msgstr "Wastage"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-items.ts:56
+msgid "Water point"
+msgstr "Water point"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-objects.ts:108
@@ -40943,6 +41330,11 @@ msgstr "Water tower"
 #: src/copy/studio-steel-sheets.ts:46
 msgid "Waterproof coat"
 msgstr "Waterproof coat"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-items.ts:40
+msgid "Waterproofing"
+msgstr "Waterproofing"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-sheets.ts:107
@@ -41286,6 +41678,11 @@ msgid "Weather here"
 msgstr "Weather here"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-items.ts:45
+msgid "Weather station"
+msgstr "Weather station"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-check-notes.ts:12
 msgid "Weather station, {km} away"
 msgstr "Weather station, {km} away"
@@ -41316,6 +41713,11 @@ msgstr "Weight blocks"
 #: src/copy/studio-steel-engineer.ts:27
 msgid "Weight on the roof"
 msgstr "Weight on the roof"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-card.ts:71
+msgid "Weight per bar"
+msgstr "Weight per bar"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-sheets.ts:118
@@ -41946,7 +42348,7 @@ msgid "Where the battery never stands"
 msgstr "Where the battery never stands"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:114
+#: src/copy/studio-bom.ts:107
 msgid "Where the cable enters the house"
 msgstr "Where the cable enters the house"
 
@@ -42213,7 +42615,7 @@ msgid "Why? You do not have to say."
 msgstr "Why? You do not have to say."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:105
+#: src/copy/studio-bom.ts:98
 msgid "Wi-Fi data logger"
 msgstr "Wi-Fi data logger"
 
@@ -44035,7 +44437,7 @@ msgid "Z or C, angle, channel or wood: each takes its own screw or bolt."
 msgstr "Z or C, angle, channel or wood: each takes its own screw or bolt."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:89
+#: src/copy/studio-bom.ts:82
 #: src/copy/studio-wiring-marks.ts:24
 msgid "Zero-export device"
 msgstr "Zero-export device"

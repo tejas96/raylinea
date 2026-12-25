@@ -9,7 +9,9 @@ import {
   type BomSizedPart,
   type BomSpec,
   type BomUnit,
+  type Spare,
 } from './bom';
+import { BOM_KEY_MAX } from './hand-bom';
 import { SPARE_TIMES } from './wiring-protect-grid';
 
 /**
@@ -17,11 +19,6 @@ import { SPARE_TIMES } from './wiring-protect-grid';
  * so ten short ways never become ten whole metres too many.
  */
 
-/** What is bought more: a share of it, and at least so many. */
-export interface Spare {
-  readonly share: number;
-  readonly least: number;
-}
 export const NO_SPARE: Spare = { share: 0, least: 0 };
 /** Small parts that fall or break. */
 export const SMALL_SPARE: Spare = { share: 0.05, least: 2 };
@@ -35,8 +32,9 @@ export const BAG_SPARE: Spare = { share: 0.1, least: 1 };
 export interface Counted {
   readonly group: BomGroupName;
   /** The part without its size: `dc_red`. */
-  readonly key: string;
+  readonly part: string;
   readonly name: BomName;
+  readonly make?: string;
   readonly spec?: BomSpec | null;
   /** What the drawing needs, not rounded. */
   readonly amount: number;
@@ -59,17 +57,96 @@ export const mm2Named = (mm2: number): string => `${mm2} mm²`;
 export const mmNamed = (mm: number): string => `${mm} mm`;
 
 /** Below this a whole number is itself: many small ways never add up to it exactly. */
-const HAIR = 1e-6;
-const whole = (amount: number): number => Math.ceil(amount - HAIR);
+export const HAIR = 1e-6;
+/** The whole things that cover an amount. */
+export const whole = (amount: number): number => Math.max(0, Math.ceil(amount - HAIR));
 
-function lineOf(
-  { name, spec, amount, spare = NO_SPARE, unit = 'nos' }: Counted,
-  key: string,
-): BomLine {
+/** A value of a name or a spec as a key writes it. */
+const written = (value: unknown): string =>
+  Array.isArray(value)
+    ? value.map(written).join('+')
+    : value !== null && typeof value === 'object'
+      ? Object.values(value).map(written).join(',')
+      : String(value);
+
+/**
+ * What of a spec makes a line another thing to buy. Each fact is named here, so one that a later release
+ * adds to a spec leaves the keys of the designs already changed as they are.
+ */
+function factsOf(spec: BomSpec | null): readonly unknown[] {
+  switch (spec?.kind) {
+    case 'size':
+      return [spec.size];
+    case 'maker':
+      return [spec.brand];
+    case 'panel':
+      return [spec.watt];
+    case 'inverter':
+      return [spec.acKw];
+    case 'small':
+      return [spec.acW];
+    case 'optimiser':
+      return [spec.inputW];
+    case 'battery':
+      return [spec.kwh];
+    case 'bar':
+      return [spec.section.grade, spec.barM];
+    case 'cable':
+      return [spec.metal, spec.xlpe];
+    case 'dcdb':
+      return [spec.isolators, spec.surge, spec.fuseA];
+    case 'combiner':
+      return [spec.strings, spec.switchA];
+    case 'acdb':
+      return [spec.breakers, spec.out, spec.leakMa, spec.surge];
+    case 'switch':
+      return [spec.amps, spec.poles];
+    case 'weight':
+      return [spec.kgEach];
+    case 'surge':
+      return [spec.surge, spec.at];
+    case 'bag':
+      return [spec.kg];
+    case undefined:
+      return [];
+  }
+}
+
+/** The key of a line: its part, then its name and its facts, never its place in the list. */
+export function keyOf(part: string, { name, spec }: Pick<Counted, 'name' | 'spec'>): string {
+  const called = name.of === 'model' ? [name.name] : 'size' in name ? [name.size] : [];
+  const cores = name.of === 'part' && name.part === 'ac_cable' ? [name.cores] : [];
+  return [part, ...called, ...cores, ...factsOf(spec ?? null).map(written)]
+    .join('|')
+    .slice(0, BOM_KEY_MAX);
+}
+
+/** What is needed of an amount in whole things, and what is bought more of it. */
+export function wholeOf(amount: number, spare: Spare): Pick<BomLine, 'qty' | 'wastage'> {
   const qty = whole(amount);
   // Of the amount itself, not of the rounded one: a short cable never gets a metre more for each rounding.
-  const wastage = Math.max(spare.least, whole(amount * (1 + spare.share)) - qty);
-  return { key, name, spec: spec ?? null, qty, wastage, order: qty + wastage, unit };
+  return { qty, wastage: Math.max(spare.least, whole(amount * (1 + spare.share)) - qty) };
+}
+
+function lineOf(
+  { name, make, spec, amount, spare = NO_SPARE, unit = 'nos' }: Counted,
+  part: string,
+  key: string,
+): BomLine {
+  const { qty, wastage } = wholeOf(amount, spare);
+  return {
+    key,
+    part,
+    name,
+    make: make ?? null,
+    spec: spec ?? null,
+    amount,
+    spare,
+    qty,
+    wastage,
+    order: qty + wastage,
+    unit,
+  };
 }
 
 /** The groups of a BOM, each with its lines in the order they came in. */
@@ -77,24 +154,28 @@ export function bomGroupsOf(all: readonly Counted[]): readonly BomGroup[] {
   const sums = new Map<string, Counted>();
   for (const one of all) {
     if (one.amount <= HAIR) continue;
-    const id = JSON.stringify([one.group, one.key, one.name, one.spec ?? null]);
+    const id = JSON.stringify([one.group, one.part, one.name, one.spec ?? null]);
     const had = sums.get(id);
     sums.set(id, had === undefined ? one : { ...had, amount: had.amount + one.amount });
   }
   const parts = new Map<string, Counted[]>();
   for (const one of sums.values()) {
-    const key = `${one.group}/${one.key}`;
-    const same = parts.get(key);
-    if (same === undefined) parts.set(key, [one]);
+    const part = `${one.group}/${one.part}`;
+    const same = parts.get(part);
+    if (same === undefined) parts.set(part, [one]);
     else same.push(one);
   }
-  const lines = [...parts].flatMap(([key, same]) =>
+  const taken = new Map<string, number>();
+  const lines = [...parts].flatMap(([part, same]) =>
     same
       .sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0))
-      .map((one, i) => ({
-        group: one.group,
-        line: lineOf(one, i === 0 ? key : `${key}/${i + 1}`),
-      })),
+      .map((one) => {
+        // Two models of one name whose datasheets differ in a fact no key holds: the second is told apart.
+        const key = keyOf(part, one);
+        const nth = (taken.get(key) ?? 0) + 1;
+        taken.set(key, nth);
+        return { group: one.group, line: lineOf(one, part, nth === 1 ? key : `${key}/${nth}`) };
+      }),
   );
   return BOM_GROUPS.flatMap((group) => {
     const own = lines.flatMap((each) => (each.group === group ? [each.line] : []));
@@ -104,7 +185,7 @@ export function bomGroupsOf(all: readonly Counted[]): readonly BomGroup[] {
 
 /** Things that are counted by the piece and may fall. */
 export const smallPart = (group: BomGroupName, part: BomPlainPart, amount: number): Counted => ({
-  ...{ group, key: part, name: partNamed(part), amount, spare: SMALL_SPARE },
+  ...{ group, part, name: partNamed(part), amount, spare: SMALL_SPARE },
 });
 /** The same, for a cable of one size. */
 export const smallSized = (
@@ -113,7 +194,7 @@ export const smallSized = (
   mm2: number,
   amount: number,
 ): Counted => ({
-  ...{ group, key: part, name: sizedPart(part, mm2Named(mm2)), amount },
+  ...{ group, part, name: sizedPart(part, mm2Named(mm2)), amount },
   ...{ spare: SMALL_SPARE, rank: mm2 },
 });
 
@@ -152,7 +233,7 @@ export function pipesOf(
     pipeOf(group, 'conduit', mm, longM, heldEveryM),
   );
   const tray: Counted = {
-    ...{ group, key: 'tray', name: partNamed('tray'), amount: trayM, spare: CUT_SPARE, unit: 'm' },
+    ...{ group, part: 'tray', name: partNamed('tray'), amount: trayM, spare: CUT_SPARE, unit: 'm' },
   };
   return [...pipes, tray];
 }
@@ -169,7 +250,7 @@ export const pipeOf = (
   return [
     {
       group,
-      key: part,
+      part,
       name: sizedPart(part, size),
       amount: metres,
       spare: CUT_SPARE,
@@ -177,7 +258,7 @@ export const pipeOf = (
       rank,
     },
     {
-      ...{ group, key: `${part}_saddle`, name: sizedPart('saddle', size), rank },
+      ...{ group, part: `${part}_saddle`, name: sizedPart('saddle', size), rank },
       ...{ amount: metres === 0 ? 0 : Math.ceil(metres / heldEveryM), spare: SMALL_SPARE },
     },
   ];

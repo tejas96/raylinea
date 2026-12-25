@@ -90,6 +90,7 @@ export function Input({
   trailing = null,
   commitOnBlur = false,
   onCommit,
+  onClear,
   focusRequest,
   selectOnFocus = false,
   override,
@@ -103,6 +104,7 @@ export function Input({
     commitOnBlur,
     onCommit,
     onChange,
+    onClear,
   );
 
   /* Same two owners as the web half: FieldOverride draws the override line, ValueSource the layer

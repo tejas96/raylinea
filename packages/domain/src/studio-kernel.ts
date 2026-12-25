@@ -21,13 +21,14 @@
  * those stand, and the ways of the cables. What a hand does to a string and what is wrong with one are on
  * the index: the page answers each tap itself.
  *
- * And the count of the BOM (`bomOf`), which reads what those makers worked out; its shapes are on the index.
+ * And the count of the BOM (`bomOf`), which reads what those makers worked out, with what a person changes of it
+ * laid on top (`bomWith`) and the acts that change it; the shapes of both are on the index.
  *
  * Belongs here: pure roof and site geometry. Never here: a reducer, a view model, anything a screen of the
  * phone app needs.
  */
 
-export { type BomAsk, bomOf } from './studio/bom-count';
+export * from './studio/bom-index';
 export {
   type BestSpotInput,
   bestSpotOf,

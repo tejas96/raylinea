@@ -1,81 +1,21 @@
 'use client';
-import type { TranslatedText } from '@raylinea/contracts';
-import type { SteadyStudio, SteelOwnSize, SteelShapeSheet } from '@raylinea/data/react';
+import type { SteadyStudio, SteelShapeSheet } from '@raylinea/data/react';
 import { LEG_SHAPES, type LegShape, type SteelSize } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
-import { Button, Input, Pressable, ShellGlyph, useFormat } from '@raylinea/ui';
+import { Pressable, ShellGlyph, useFormat } from '@raylinea/ui';
 import { type Ref, useState } from 'react';
 import { SteelSectionArt } from './StudioSteelArt';
+import { OwnSize } from './StudioSteelOwnSize';
 import { StudioSteelPartFoot } from './StudioSteelPartFoot';
 import { StudioSteelPartScope } from './StudioSteelPartScope';
 
 type ShapeStudio = Pick<SteadyStudio, 'steel' | 'canUndo' | 'moves'>;
-
-/** The shapes whose section has a lip a person types. */
-const LIPPED: readonly LegShape[] = ['c', 'z', 'strut'];
 
 const sameSize = (a: SteelSize | null, b: SteelSize) =>
   a !== null && a.shape === b.shape && a.h === b.h && a.b === b.b && a.t === b.t && a.lip === b.lip;
 
 const legShapeOf = (shape: string | undefined): LegShape | null =>
   LEG_SHAPES.find((one) => one === shape) ?? null;
-
-/** *Your own size*: four numbers and the weight a metre, from the maker's table. */
-function OwnSize({
-  shape,
-  words,
-  onUse,
-}: {
-  shape: LegShape;
-  words: StudioCanvasWords['steel']['hand'];
-  onUse: (typed: SteelOwnSize) => boolean;
-}) {
-  const [typed, setTyped] = useState({ h: '', b: '', lip: '', t: '', kgM: '' });
-  const [wrong, setWrong] = useState(false);
-  const pipe = shape === 'pipe';
-  const lipped = LIPPED.includes(shape);
-  const read = (text: string) => Number(text.replace(',', '.'));
-  const field = (key: keyof typeof typed, label: TranslatedText) => (
-    <Input
-      key={key}
-      label={label}
-      type="decimal"
-      density="functional"
-      value={typed[key]}
-      onChange={(value) => setTyped((now) => ({ ...now, [key]: value }))}
-    />
-  );
-  return (
-    <div className="hg-steel-own">
-      {field('h', pipe ? words.ownField.across : words.ownField.h)}
-      {pipe ? null : field('b', words.ownField.b)}
-      {lipped ? field('lip', words.ownField.lip) : null}
-      {field('t', words.ownField.t)}
-      {field('kgM', words.ownField.kgM)}
-      {wrong ? <p className="hg-steel-height-under">{words.ownWrong}</p> : null}
-      <span className="hg-steel-own-use">
-        <Button
-          variant="secondary"
-          size="md"
-          onClick={() => {
-            const h = read(typed.h);
-            const used = onUse({
-              shape,
-              h,
-              b: pipe ? h : read(typed.b),
-              t: read(typed.t),
-              lip: lipped ? read(typed.lip) : null,
-              kgM: read(typed.kgM),
-            });
-            setWrong(!used);
-          }}
-        >
-          {words.useOwn}
-        </Button>
-      </span>
-    </div>
-  );
-}
 
 /**
  * Another shape for a part — the legs, a purlin, a brace, a rafter or a beam, the sheet named for it:

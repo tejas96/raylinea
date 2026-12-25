@@ -1,4 +1,4 @@
-import type { SteelCoat } from '../format/steel-facts';
+import type { SteelCoat, SteelSection } from '../format/steel-facts';
 import type { SurgeAsked } from './device-sheets';
 import type { SteelPartName } from './steel-parts';
 import type { WalkPartName } from './steel-walks-count';
@@ -8,7 +8,7 @@ import type { BreakerKind, CableMetal } from './wiring-cable-size';
 /**
  * The bill of materials (BOM) of a design: everything to buy for it, in ten groups, with what is bought
  * more than the drawing needs. The kernel counts it (`bom-count.ts`) from what the steps before worked out;
- * nothing of it is saved, and it holds no money.
+ * only what a person changed of it is saved (`BomHand`), and it holds no money.
  */
 
 export const BOM_GROUPS = [
@@ -138,11 +138,11 @@ export type BomSpec =
   | { readonly kind: 'small'; readonly acW: number | null; readonly panels: number }
   | { readonly kind: 'optimiser'; readonly inputW: number | null; readonly panels: number }
   | { readonly kind: 'battery'; readonly kwh: number | null; readonly kw: number | null }
-  /** `uses`: the parts cut from it. */
+  /** `uses`: the parts cut from it; `kg`: of all its bars. */
   | {
       readonly kind: 'bar';
+      readonly section: SteelSection;
       readonly uses: readonly SteelPartName[];
-      readonly grade: string;
       readonly coat: SteelCoat | null;
       readonly barM: number;
       readonly kg: number;
@@ -175,16 +175,29 @@ export type BomSpec =
   /** Every weight block of a maker's table is asked against the wind by an engineer. */
   | { readonly kind: 'weight'; readonly kgEach: number };
 
+/** What is bought more: a share of it, and at least so many. */
+export interface Spare {
+  readonly share: number;
+  readonly least: number;
+}
+
 export interface BomLine {
-  /** The same line of the same design from count to count; no size is in it. */
+  /** What it is, by every fact that makes it another thing to buy: the same from count to count. */
   readonly key: string;
+  /** Its part, whatever its size: `dc/dc_red`. */
+  readonly part: string;
   readonly name: BomName;
+  /** The maker, where the design names one. */
+  readonly make: string | null;
   readonly spec: BomSpec | null;
+  /** What the drawing needs before it is rounded up, and what is bought more of that. */
+  readonly amount: number;
+  readonly spare: Spare;
   /** What the drawing needs. */
   readonly qty: number;
   /** Bought more: what is cut off, dropped or lost. */
   readonly wastage: number;
-  /** What is ordered: the two together. */
+  /** What the design asks for: the two together. */
   readonly order: number;
   readonly unit: BomUnit;
 }

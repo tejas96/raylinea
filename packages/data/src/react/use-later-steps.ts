@@ -1,5 +1,5 @@
 'use client';
-import type { StepInHand, StudioStep, StudioView } from '@raylinea/domain';
+import type { History, StepInHand, StudioDocument, StudioStep, StudioView } from '@raylinea/domain';
 import { useMemo, useState } from 'react';
 import { boxInWayOf } from './box-in-way';
 import type { ChangeAt } from './panels-screen-view';
@@ -52,6 +52,8 @@ export function useLaterSteps(
     Omit<Wiring, 'ground' | 'suns' | 'legs' | 'rows' | 'leads' | 'leadsBack' | 'comeBack'> &
     Pick<Measure, 'view' | 'lidarOn' | 'scan'> & {
       readonly steps: StepsInHand;
+      /** The design with its changes: only the BOM's window reads it, which says what an Undo took back. */
+      readonly history: History<StudioDocument> | null;
       readonly see: (view: StudioView) => void;
       /** The roofs a person has still to check. */
       readonly roofsWaiting: number;
@@ -94,7 +96,8 @@ export function useLaterSteps(
     comeBack: () => void toStep(sentBy ?? 'wiring'),
   });
   const result = useStudioResult({
-    ...{ step: steps.step, document: input.document, suns: panels.suns, sun: panels.sun },
+    ...input,
+    ...{ step: steps.step, suns: panels.suns, sun: panels.sun },
     ...{ structure: steel.read, wiring: wiring.read, customer: look },
     unfit: panels.screen.cutCount,
     toStep: (next) => toStep(next),

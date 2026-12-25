@@ -1,13 +1,27 @@
 /* The BOM of the Result step: one sheet from under the head to the foot, over the whole house. */
 .hg-studio-glass.hg-panels-card.hg-bom {
   align-self: stretch;
-  gap: var(--sp-3);
   inline-size: auto;
   justify-self: stretch;
   margin-inline: var(--sp-3);
-  padding: var(--sp-4) var(--sp-5) var(--sp-3);
+  padding: 0;
+  overflow: hidden;
   /* biome-ignore lint/plugin/raw-white-css: a table of small figures is read on it: solid */
   background: var(--surface);
+}
+
+/* The list with its head and its count: what an open card stands over. */
+.hg-bom-page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-block-size: 0;
+  padding: var(--sp-4) var(--sp-5) var(--sp-3);
+}
+
+.hg-bom-head {
+  flex-wrap: wrap;
 }
 
 .hg-bom-head > h2 {
@@ -21,9 +35,60 @@
   color: var(--text-primary);
 }
 
-.hg-studio .hg-bom-head > .hg-icon-button {
+.hg-bom-tools {
+  display: flex;
+  flex: none;
+}
+
+.hg-studio .hg-bom-tools > .hg-icon-button {
   inline-size: var(--touch-min);
   block-size: var(--touch-min);
+}
+
+/* What the last act did, on a line of its own under the head. Empty it takes no room and still stands there: a
+   screen reader says only what comes into a place it knows. */
+.hg-bom-said {
+  flex-basis: 100%;
+  order: 1;
+  font-size: var(--fs-body-sm);
+  color: var(--text-secondary);
+}
+
+.hg-bom-said:empty {
+  position: absolute;
+}
+
+.hg-bom-hand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--sp-4);
+  font-size: var(--fs-body-sm);
+  color: var(--text-secondary);
+}
+
+/* An act in a line of words: underlined, and a whole finger tall though the line is not. */
+.hg-pressable.hg-bom-link {
+  position: relative;
+  display: inline;
+  min-inline-size: 0;
+  min-block-size: 0;
+  color: var(--accent-text);
+  font: inherit;
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-underline-offset: var(--sp-1);
+}
+
+.hg-bom-link::after {
+  position: absolute;
+  inset: calc((1lh - var(--touch-min)) / 2) calc(-1 * var(--sp-1));
+  content: "";
+}
+
+.hg-bom-link:focus-visible {
+  outline: var(--sp-0-5) solid var(--accent);
+  outline-offset: var(--sp-0-5);
 }
 
 /* Only the lines scroll: the title over them and the count under them stay in sight. */
@@ -68,123 +133,6 @@
   color: var(--text-secondary);
 }
 
-.hg-bom-table {
-  inline-size: 100%;
-  border-collapse: collapse;
-  font-size: var(--fs-body-sm);
-  font-variant-numeric: tabular-nums;
-  color: var(--text-primary);
-}
-
-.hg-bom-table :is(th, td) {
-  padding: var(--sp-2) var(--sp-3);
-  font-weight: var(--fw-regular);
-  text-align: start;
-  white-space: nowrap;
-}
-
-/* The item takes the room the counts leave, and its facts wrap in it. */
-.hg-bom-table th[scope="row"] {
-  inline-size: 100%;
-  white-space: normal;
-}
-
-/* The glyph's column: as wide as the glyph of a group's head and its room. */
-.hg-bom-table td:first-child {
-  min-inline-size: var(--sp-8);
-  padding: 0;
-}
-
-.hg-bom-table [data-of] {
-  text-align: end;
-}
-
-.hg-bom-table > thead > tr > * {
-  position: sticky;
-  z-index: 1;
-  inset-block-start: 0;
-  /* biome-ignore lint/plugin/raw-white-css: the lines pass under the head of the table */
-  background: var(--surface);
-  box-shadow: inset 0 calc(-1 * var(--hg-studio-line)) 0 var(--line-strong);
-  color: var(--text-secondary);
-  font-weight: var(--fw-medium);
-}
-
-.hg-bom-table > tbody > tr:not(:first-child) > * {
-  border-block-end: var(--hg-studio-line) solid var(--line-soft);
-}
-
-.hg-bom-table td[data-of="count"] {
-  color: var(--text-secondary);
-}
-
-.hg-bom-table td[data-of="order"],
-.hg-bom-sum {
-  font-weight: var(--fw-semibold);
-}
-
-.hg-bom-table th[scope="rowgroup"] {
-  padding: var(--sp-2) 0 0;
-}
-
-.hg-bom-group {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-  box-sizing: border-box;
-  inline-size: 100%;
-  min-block-size: var(--touch-min);
-  padding: var(--sp-1) var(--sp-3);
-  border-radius: var(--r-md);
-  background: var(--fill);
-  color: var(--text-primary);
-  font-size: var(--fs-body-sm);
-  text-align: start;
-}
-
-.hg-bom-group > svg {
-  flex: none;
-  color: var(--text-secondary);
-}
-
-.hg-bom-group-said {
-  display: flex;
-  flex: 1;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 var(--sp-2);
-  min-inline-size: 0;
-}
-
-.hg-bom-group-said > b {
-  font-weight: var(--fw-semibold);
-}
-
-.hg-bom-group-said > span {
-  color: var(--text-secondary);
-}
-
-.hg-bom-group:focus-visible {
-  outline: var(--sp-0-5) solid var(--accent);
-}
-
-@media (hover: hover) {
-  .hg-bom-group:hover {
-    background: var(--fill-hover);
-  }
-}
-
-.hg-bom-name {
-  font-weight: var(--fw-medium);
-}
-
-:is(.hg-bom-table th, .hg-bom-item) > small {
-  display: block;
-  font-size: var(--fs-caption);
-  color: var(--text-secondary);
-  text-wrap: pretty;
-}
-
 .hg-bom-foot {
   display: flex;
   align-items: center;
@@ -211,37 +159,19 @@
 @media (width < 968px) {
   .hg-studio-glass.hg-panels-card.hg-bom {
     margin-inline: 0;
+  }
+
+  .hg-bom-page {
     padding: var(--sp-3) var(--sp-4);
+  }
+
+  /* Under the title, on a line of its own. */
+  .hg-bom-hand {
+    order: 1;
+    flex-basis: 100%;
   }
 
   .hg-bom-body > .hg-result-note {
     padding: var(--sp-3);
-  }
-
-  .hg-bom-group-said {
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .hg-bom-items {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  /* In line with its group's name, past the glyph. */
-  .hg-bom-item {
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-0-5);
-    margin-inline-start: calc(var(--sp-3) * 2 + var(--sp-5));
-    padding-block: var(--sp-3);
-    font-size: var(--fs-body-sm);
-    font-variant-numeric: tabular-nums;
-    color: var(--text-primary);
-  }
-
-  .hg-bom-item + .hg-bom-item {
-    border-block-start: var(--hg-studio-line) solid var(--line-soft);
   }
 }

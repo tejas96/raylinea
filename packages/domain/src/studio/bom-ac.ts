@@ -25,15 +25,15 @@ import { acSourcesOf } from './wiring-sources';
  */
 
 /** The wires of a cable: three phases with their neutral, or one with it. */
-const CORES = { 1: 2, 3: 4 } as const;
+export const CORES = { 1: 2, 3: 4 } as const;
 
 /** A part of the way, with how many phases it carries. */
-interface Phased {
+export interface Phased {
   readonly part: GridPart;
   readonly phases: 1 | 3;
 }
 
-function phasedParts({ wiring, worked, facts }: WiredAsk): readonly Phased[] {
+export function phasedParts({ wiring, worked, facts }: WiredAsk): readonly Phased[] {
   const sources = acSourcesOf(wiring, facts.supply);
   return worked.grid.map((part) => ({
     part,
@@ -70,7 +70,7 @@ const cablesBought = (ask: WiredAsk, parts: readonly Phased[]): readonly Counted
     const [cores, ends] = [CORES[phases], ENDS_A_CABLE * sideBySide * piecesOf(ask, part)];
     return [
       {
-        ...{ group: 'ac', key: 'ac_cable' },
+        ...{ group: 'ac', part: 'ac_cable' },
         name: { of: 'part', part: 'ac_cable', size: mm2Named(mm2), cores },
         spec: { kind: 'cable', metal, xlpe: hotKind },
         ...{ amount: (metres / SPARE_TIMES) * sideBySide, spare: CUT_SPARE, unit: 'm', rank: mm2 },
@@ -128,7 +128,7 @@ function boardsBought(ask: WiredAsk, parts: readonly Phased[]): readonly Counted
     breakers: Acdb['breakers'],
     out: Acdb['out'],
   ): Counted => ({
-    ...{ group: 'ac', key: part, name: partNamed(part), amount: 1 },
+    ...{ group: 'ac', part, name: partNamed(part), amount: 1 },
     spec: { kind: 'acdb', breakers, out, leakMa, surge },
   });
   const into = (goes: GridPart['goes'], from: readonly SourceId[]) =>
@@ -166,7 +166,7 @@ function surgeBought({ read, worked, facts, wiring }: WiredAsk): readonly Counte
     return !farMeter || (toBoard !== undefined && past(toBoard));
   });
   const one = (at: 'inverter' | 'meter', amount: number, rank: number): Counted => ({
-    ...{ group: 'ac', key: 'ac_spd', name: partNamed('ac_spd'), amount, rank },
+    ...{ group: 'ac', part: 'ac_spd', name: partNamed('ac_spd'), amount, rank },
     spec: { kind: 'surge', surge: surgeAskedOf(worked), at },
   });
   return [one('inverter', beside.length, 0), one('meter', farMeter ? 1 : 0, 1)];
@@ -187,7 +187,7 @@ function casesBought(
     return acSwitch
       ? [
           {
-            ...{ group: 'ac', key: 'ac_isolator', name: partNamed('ac_isolator'), amount: 1 },
+            ...{ group: 'ac', part: 'ac_isolator', name: partNamed('ac_isolator'), amount: 1 },
             ...{ spec: switchOf(own), rank: own?.part.breakerA ?? 0 },
           },
         ]
@@ -197,13 +197,13 @@ function casesBought(
   const asked = company.map(({ kind }): Counted => {
     const { part, through } = COMPANY[kind];
     const spec = through ? switchOf(last) : null;
-    return { group: 'ac', key: part, name: partNamed(part), spec, amount: 1 };
+    return { group: 'ac', part, name: partNamed(part), spec, amount: 1 };
   });
   const net = wiring.grid !== 'none' && meter !== null ? 1 : 0;
   return [
     ...beside,
     ...asked,
-    { group: 'ac', key: 'net_meter', name: partNamed('net_meter'), amount: net },
+    { group: 'ac', part: 'net_meter', name: partNamed('net_meter'), amount: net },
   ];
 }
 

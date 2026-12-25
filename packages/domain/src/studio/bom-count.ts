@@ -50,7 +50,8 @@ function panelsBought({ panels }: StudioDocument): readonly Counted[] {
       bifacial: (bifacialityPct ?? 0) > 0,
     };
     const name = nameOf(kind.brand, kind.model);
-    return [{ group: 'panels', key: kind.item ?? name.name, name, spec, amount: panelsIn(row) }];
+    const { brand: make } = kind;
+    return [{ group: 'panels', part: 'panel', name, make, spec, amount: panelsIn(row) }];
   });
 }
 
@@ -65,7 +66,7 @@ function devicesBought({ wiring }: WiredAsk): readonly Counted[] {
   const inverters = [...boxes, ...small].flatMap(({ model, amount }): Counted[] => {
     const own = wiring.models.find(({ id }) => id === model);
     if (own === undefined) return [];
-    const { item, brand, spec } = own;
+    const { brand, spec } = own;
     const name = nameOf(brand, own.model);
     const said: BomSpec = isSmall(spec)
       ? { kind: 'small', acW: spec.ratedAcW ?? null, panels: Math.max(1, spec.panels ?? 1) }
@@ -73,7 +74,8 @@ function devicesBought({ wiring }: WiredAsk): readonly Counted[] {
           ...{ kind: 'inverter', acKw: spec.acKw ?? null, phases: spec.phases ?? null },
           ...{ mppts: spec.mppt?.count ?? null, ip: spec.ip ?? null, maxAcA: spec.maxAcA ?? null },
         };
-    return [{ group: 'inverters', key: item ?? name.name, name, spec: said, amount }];
+    const part = isSmall(spec) ? 'small_inverter' : 'inverter';
+    return [{ group: 'inverters', part, name, make: brand, spec: said, amount }];
   });
   const { optimisers, batteries = [] } = wiring;
   const under = optimisers === undefined ? [] : panelsOfRuns(optimisers.under);
@@ -83,8 +85,9 @@ function devicesBought({ wiring }: WiredAsk): readonly Counted[] {
       : [
           {
             group: 'inverters',
-            key: optimisers.item ?? `${optimisers.brand} ${optimisers.model}`,
+            part: 'optimiser',
             name: nameOf(optimisers.brand, optimisers.model),
+            make: optimisers.brand,
             spec: {
               ...{ kind: 'optimiser', inputW: optimisers.spec.ratedInputW ?? null },
               panels: Math.max(1, optimisers.spec.panels ?? 1),
@@ -92,14 +95,14 @@ function devicesBought({ wiring }: WiredAsk): readonly Counted[] {
             amount: unitsUnder(optimisers.spec, under),
           },
         ];
-  const stored = batteries.map(({ item, brand, model, spec, count }): Counted => {
+  const stored = batteries.map(({ brand, model, spec, count }): Counted => {
     const name = nameOf(brand, model);
     const said: BomSpec = {
       kind: 'battery',
       kwh: spec.usableKwh ?? null,
       kw: spec.powerKw ?? null,
     };
-    return { group: 'inverters', key: item ?? name.name, name, spec: said, amount: count };
+    return { group: 'inverters', part: 'battery', name, make: brand, spec: said, amount: count };
   });
   return [...inverters, ...parts, ...stored];
 }
@@ -127,24 +130,24 @@ function guardsBought(ask: WiredAsk): readonly Counted[] {
   const protection = 'protection' as const;
   return [
     {
-      ...{ group: protection, key: 'earthing_kit', name: partNamed('earthing_kit') },
+      ...{ group: protection, part: 'earthing_kit', name: partNamed('earthing_kit') },
       ...{ amount: earth.pits, unit: 'sets' },
     },
     ...earth.cables.flatMap(({ mm2, metres, count }): readonly Counted[] => [
       {
-        ...{ group: protection, key: 'earthing_cable', rank: mm2, unit: 'm', spare: CUT_SPARE },
+        ...{ group: protection, part: 'earthing_cable', rank: mm2, unit: 'm', spare: CUT_SPARE },
         ...{ name: sizedPart('earthing_cable', mm2Named(mm2)), amount: metres / SPARE_TIMES },
       },
       smallSized(protection, 'earthing_lug', mm2, count * LUGS_A_WIRE),
     ]),
     {
-      ...{ group: protection, key: 'gi_strip', name: sizedPart('gi_strip', GI_STRIP) },
+      ...{ group: protection, part: 'gi_strip', name: sizedPart('gi_strip', GI_STRIP) },
       ...{ amount: stripM, spare: CUT_SPARE, unit: 'm' },
     },
     ...pipeOf(protection, 'strip_conduit', conduit.strapMm, stripM, conduit.heldEveryM),
-    { group: protection, key: 'test_link', name: partNamed('test_link'), amount: earth.down },
-    { group: protection, key: 'labels', name: partNamed('labels'), amount: 1, unit: 'sets' },
-    { group: protection, key: 'danger_plate', name: partNamed('danger_plate'), amount: plates },
+    { group: protection, part: 'test_link', name: partNamed('test_link'), amount: earth.down },
+    { group: protection, part: 'labels', name: partNamed('labels'), amount: 1, unit: 'sets' },
+    { group: protection, part: 'danger_plate', name: partNamed('danger_plate'), amount: plates },
   ];
 }
 
@@ -156,11 +159,11 @@ function withPanels({ panels }: StudioDocument): readonly Counted[] {
     group: Counted['group'],
     part: 'small_things' | 'installation',
     unit: Counted['unit'],
-  ) => ({ group, key: part, name: partNamed(part), amount: 1, unit }) as const;
+  ) => ({ group, part, name: partNamed(part), amount: 1, unit }) as const;
   return [
     smallPart('protection', 'jumper', count),
     {
-      ...{ group: 'protection', key: 'arrestor', name: partNamed('arrestor') },
+      ...{ group: 'protection', part: 'arrestor', name: partNamed('arrestor') },
       amount: panels?.safety?.rods.length ?? 0,
     },
     one('consumables', 'small_things', 'lot'),
@@ -176,7 +179,7 @@ const loggersBought = ({ wiring }: WiredAsk): readonly Counted[] => {
   ]);
   const brands = new Set(wiring.models.flatMap(({ id, brand }) => (used.has(id) ? [brand] : [])));
   return [...brands].map((brand) => ({
-    ...{ group: 'monitoring', key: 'data_logger', name: partNamed('data_logger') },
+    ...{ group: 'monitoring', part: 'data_logger', name: partNamed('data_logger') },
     ...{ spec: { kind: 'maker', brand }, amount: 1 },
   }));
 };

@@ -2,3 +2,4 @@
 
 export * from './bom';
 export * from './hand-bom';
+export * from './shown-bom';

@@ -1,0 +1,251 @@
+/* The list of the BOM: a table on a laptop, blocks on a phone, in groups. */
+.hg-bom-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-body-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.hg-bom-table :is(th, td) {
+  padding: var(--sp-2) var(--sp-3);
+  font-weight: var(--fw-regular);
+  text-align: start;
+  white-space: nowrap;
+}
+
+/* The item takes the room the counts leave, and its facts wrap in it. */
+.hg-bom-table th[scope="row"] {
+  inline-size: 100%;
+  white-space: normal;
+}
+
+/* The tick's column: its square stands under the glyph of the group's head. */
+.hg-bom-table td:first-child {
+  min-inline-size: var(--touch-min);
+  padding: 0;
+}
+
+.hg-bom-table td[data-of="word"] {
+  max-inline-size: 24ch;
+  overflow: hidden;
+  text-align: start;
+  color: var(--text-secondary);
+  text-overflow: ellipsis;
+}
+
+.hg-bom-table [data-of] {
+  text-align: end;
+}
+
+.hg-bom-table > thead > tr > * {
+  position: sticky;
+  z-index: 1;
+  inset-block-start: 0;
+  /* biome-ignore lint/plugin/raw-white-css: the lines pass under the head of the table */
+  background: var(--surface);
+  box-shadow: inset 0 calc(-1 * var(--hg-studio-line)) 0 var(--line-strong);
+  color: var(--text-secondary);
+  font-weight: var(--fw-medium);
+}
+
+.hg-bom-table > tbody > tr:not(:first-child) > * {
+  border-block-end: var(--hg-studio-line) solid var(--line-soft);
+}
+
+.hg-bom-table td[data-of="count"] {
+  color: var(--text-secondary);
+}
+
+.hg-bom-table td[data-of="order"],
+.hg-bom-sum {
+  font-weight: var(--fw-semibold);
+}
+
+.hg-bom-table th[scope="rowgroup"] {
+  padding: var(--sp-2) 0 0;
+}
+
+.hg-bom-group-head {
+  position: relative;
+}
+
+/* It stands before the chevron, over the head that opens and closes. */
+.hg-studio .hg-bom-group-head > .hg-bom-group-add {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: calc(var(--touch-min) + var(--sp-1));
+  inline-size: var(--touch-min);
+  block-size: var(--touch-min);
+  margin-block: auto;
+}
+
+.hg-bom-group {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--touch-min);
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--r-md);
+  background: var(--fill);
+  color: var(--text-primary);
+  font-size: var(--fs-body-sm);
+  text-align: start;
+}
+
+.hg-bom-group > svg {
+  flex: none;
+  color: var(--text-secondary);
+}
+
+.hg-bom-group-said {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--sp-2);
+  min-inline-size: 0;
+}
+
+.hg-bom-group-said > b {
+  font-weight: var(--fw-semibold);
+}
+
+.hg-bom-group-said > span {
+  color: var(--text-secondary);
+}
+
+.hg-bom-group:focus-visible {
+  outline: var(--sp-0-5) solid var(--accent);
+}
+
+@media (hover: hover) {
+  .hg-pressable.hg-bom-group:hover {
+    background: var(--fill-hover);
+  }
+}
+
+.hg-bom-titled {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-2);
+}
+
+.hg-bom-name {
+  font-weight: var(--fw-medium);
+}
+
+.hg-pressable.hg-bom-open {
+  display: block;
+  inline-size: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+}
+
+.hg-bom-open:focus-visible {
+  border-radius: var(--rf-sm);
+  outline: var(--sp-0-5) solid var(--accent);
+  outline-offset: var(--sp-0-5);
+}
+
+.hg-bom-table tr[data-may="true"] {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .hg-bom-table tr[data-may="true"]:hover {
+    background: var(--fill-hover);
+  }
+}
+
+/* Not bought: it stays in the list, quiet. Its label keeps its own colour. */
+[data-off="true"] :is(.hg-bom-name, .hg-bom-sum),
+.hg-bom-table tr[data-off="true"] > td {
+  color: var(--text-tertiary);
+}
+
+.hg-bom-offers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-body-sm);
+  color: var(--text-secondary);
+}
+
+.hg-bom-table > tbody > tr[data-of="offers"] > td {
+  border: 0;
+  white-space: normal;
+}
+
+:is(.hg-bom-table th, .hg-bom-open, .hg-bom-item > div) > small {
+  display: block;
+  font-size: var(--fs-caption);
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+@media (width < 968px) {
+  .hg-bom-group-said {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .hg-bom-items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hg-bom-item {
+    display: flex;
+    align-items: flex-start;
+    padding-block: var(--sp-3);
+    font-size: var(--fs-body-sm);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+  }
+
+  .hg-bom-item > .hg-checkbox {
+    flex: none;
+    margin-block-start: calc(-1 * var(--sp-3));
+  }
+
+  .hg-bom-item > div {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--sp-0-5);
+    min-inline-size: 0;
+  }
+
+  /* The name is as tall as its words; a finger opens the card on the whole block. */
+  .hg-pressable.hg-bom-open {
+    min-block-size: 0;
+  }
+
+  .hg-bom-open::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+  }
+
+  /* In line with its group's name, past the glyph, where no tick stands. */
+  .hg-bom-item > div:first-child,
+  section > .hg-bom-offers {
+    margin-inline-start: var(--touch-min);
+  }
+
+  section > .hg-bom-offers {
+    padding-block: var(--sp-2) var(--sp-3);
+  }
+
+  .hg-bom-item + .hg-bom-item {
+    border-block-start: var(--hg-studio-line) solid var(--line-soft);
+  }
+}
