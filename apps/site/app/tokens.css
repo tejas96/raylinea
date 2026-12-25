@@ -5,7 +5,7 @@
 
 :root {
   color-scheme: light dark;
-  --background: light-dark(#f3f2ee, #171614);
+  --background: light-dark(#fff, #171614);
   --canvas-warm: light-dark(#eceae6, #12110f);
   --foreground: light-dark(#131313, #f2f1ec);
   --card: light-dark(#fff, #252420);
