@@ -187,6 +187,13 @@ module.exports = {
       },
     },
     {
+      name: 'site-isolated',
+      severity: 'error',
+      comment: 'The public site owns its design and code independently of the product.',
+      from: { path: '^apps/site/' },
+      to: { path: '^(@raylinea/|packages/|tests/)' },
+    },
+    {
       name: 'no-app-to-app',
       severity: 'error',
       comment: 'apps never import other apps; shared code lives in packages',

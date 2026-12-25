@@ -113,7 +113,7 @@ The invariants and the QA seed refuse `raylinea_dev`. An invariant that SKIPs (n
 database) or reports VACUOUS (empty schema) has not passed. Never weaken a check to make a change
 pass. One session at a time uses the test database, the ports, `.qa/` and `.env.local`.
 
-**Ports are dedicated:** web 3002 · api 8084 · Metro 8081 · Postgres 5544 · object store 9000 ·
+**Ports are dedicated:** web 3002 · site 3003 · api 8084 · Metro 8081 · Postgres 5544 · object store 9000 ·
 Temporal 7233. Reuse a healthy Raylinea service; free a foreign listener
 only through the `clean-dev-ports` launch configuration, never by port or process name.
 
