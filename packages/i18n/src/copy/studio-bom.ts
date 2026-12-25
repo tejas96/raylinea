@@ -29,6 +29,8 @@ const HEAD = {
   qty: /*i18n*/ { id: 'Qty' },
   wastage: /*i18n*/ { id: 'Wastage' },
   order: /*i18n*/ { id: 'Order qty' },
+  /** What a line is ordered in, and how much one of it holds: "rolls (100 m each)". */
+  pack: /*i18n*/ { id: '{unit} ({amount} each)' },
   unit: /*i18n*/ { id: 'Unit' },
   make: /*i18n*/ { id: 'Make' },
   note: /*i18n*/ { id: 'Note' },
@@ -130,6 +132,12 @@ const LEFT: Readonly<Record<BomLeftKind, MessageRef>> = {
   no_weight: /*i18n*/ {
     id: '{count, plural, one {Not counted: # block with no weight in its table} other {Not counted: # blocks with no weight in their table}}',
   },
+  no_fixing: /*i18n*/ {
+    id: '{count, plural, one {Not counted: the screws of # roof foot, we do not know what they go into} other {Not counted: the screws of # roof feet, we do not know what they go into}}',
+  },
+  rain_sheet: /*i18n*/ {
+    id: '{count, plural, one {Not counted: the rain sheet of # table, your engineer gives it} other {Not counted: the rain sheets of # tables, your engineer gives them}}',
+  },
   no_sea: /*i18n*/ {
     id: '{count, plural, one {Not counted: nylon washer for # clamp, the distance to the sea is not known} other {Not counted: nylon washers for # clamps, the distance to the sea is not known}}',
   },
@@ -181,6 +189,15 @@ export function studioBomWords(t: T, steel: StudioSteelWords) {
     const line = name?.of === 'part' && own === null ? LINE[name.part] : undefined;
     return line === undefined ? null : t(line, { ...say.names });
   };
+  const specOf = (line: SpecLine, say: BomFigures): TranslatedText | null => {
+    const said = [
+      // Under a typed name the real one starts the line, so an old word never hides a new size.
+      line.words.name === undefined || line.name === null ? null : nameSaid(line.name, say),
+      line.words.spec ?? specSaid(line, say),
+    ].filter((each) => each !== null);
+    return said.length === 0 ? null : assembled(said.join(', '));
+  };
+  const change = studioBomChangeWords(t);
   return {
     title: t(HEAD.title),
     items: (count: number) => t(HEAD.items, { count }),
@@ -197,24 +214,28 @@ export function studioBomWords(t: T, steel: StudioSteelWords) {
     /** What a screen reader says for the dash of a line with no wastage. */
     none: t(HEAD.none),
     group: (group: BomGroupName) => t(GROUP[group]),
+    /** "rolls (100 m each)": what a line is ordered in, with how much of its own unit one holds. */
+    unitOf: ({ unit, order, holds, ownUnit }: ShownLine, say: BomFigures): TranslatedText => {
+      const said = bomUnitSaid(t, unit, order);
+      if (holds === null) return said;
+      return t(HEAD.pack, { unit: said, amount: change.amount(holds, ownUnit, say) });
+    },
     unit: (unit: string, count: number) => bomUnitSaid(t, unit, count),
     option: (option: BomOption, { names }: BomFigures) => bomOptionSaid(t, option, names),
     /** A line by the name a person typed, else by the one the design gives it in the size that is bought. */
     name: (line: Pick<ShownLine, 'name' | 'words'>, say: BomFigures) => nameOf(line, say),
+    /** "Bolts, M10 × 30": the name with what tells it from another of that name, for a list that does not show both. */
+    called: (line: SpecLine, say: BomFigures): TranslatedText => {
+      const spec = specOf(line, say);
+      return spec === null ? nameOf(line, say) : assembled(`${nameOf(line, say)}, ${spec}`);
+    },
     /** The name and the facts of the design itself, whatever was typed over them. */
     drawnName: ({ name }: Pick<ShownLine, 'name'>, say: BomFigures) =>
       name === null ? null : nameSaid(name, say),
     drawnSpec: (line: SpecLine, say: BomFigures) => specSaid(line, say),
     /** The grey line under a name; `null` with nothing to say. */
-    spec: (line: SpecLine, say: BomFigures): TranslatedText | null => {
-      const said = [
-        // Under a typed name the real one starts the line, so an old word never hides a new size.
-        line.words.name === undefined || line.name === null ? null : nameSaid(line.name, say),
-        line.words.spec ?? specSaid(line, say),
-      ].filter((each) => each !== null);
-      return said.length === 0 ? null : assembled(said.join(', '));
-    },
-    change: studioBomChangeWords(t),
+    spec: specOf,
+    change,
     left: ({ kind, count }: BomLeft) => t(LEFT[kind], { count }),
   };
 }

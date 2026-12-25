@@ -30,6 +30,7 @@ export function steelPartsOf(
     barM: cuts[0]?.stock.barM ?? 0,
     leftOver: buyM > 0 ? Math.max(0, 1 - usedM / buyM) : 0,
     buyKg: list.kg.wholeBars,
+    aluminiumKg: list.kg.aluminium,
     groups,
     byEngineer: tablesByEngineer(answer, marked).map((at) => at + 1),
   };

@@ -100,11 +100,10 @@ export function BomPackField({
 }: FieldFacts & { closeLabel: CloseLabel }) {
   const t = useTranslate();
   const { card } = words.change;
-  const own = line.line?.unit ?? line.unit;
   // A pack picked whose size is not said yet: the unit stays as it was until it is.
   const [picked, setPicked] = useState<string | null>(null);
   const unit = picked ?? line.unit;
-  const { holds } = line;
+  const { holds, ownUnit: own } = line;
   return (
     <>
       <BomUnitField

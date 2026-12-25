@@ -31,7 +31,10 @@ function saidOf(note: ResultNote, words: StudioCanvasWords) {
     case 'no_meter':
       return { title: said.noMeter, lines: [] };
     case 'not_done':
-      return { title: said.notDone(note.step), lines: [said.missing(note.step)] };
+      return {
+        title: said.notDone(note.step, note.also),
+        lines: [said.missing(note.step)],
+      };
     case 'free':
       return { title: words.wiring.bar.free(note.count), lines: [] };
     case 'left':

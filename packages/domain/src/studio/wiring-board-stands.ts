@@ -1,6 +1,6 @@
 import type { WiringMarketFacts } from '../format/wiring-facts';
 import { type CableSurfaces, dot, times } from './cable-surfaces';
-import { COMPANY_CASES, type CompanyCase, type GridStands } from './cables';
+import type { CompanyCase, GridStands } from './cables';
 import type { StudioDocument } from './document';
 import { type GroundPoint, meanOf } from './ground';
 import { between } from './roof-shape';
@@ -12,9 +12,10 @@ import {
   type WiredString,
   type WirePlace,
 } from './wiring';
-import { batteryAt, batterySizeOf } from './wiring-battery';
+import { batterySizeOf } from './wiring-battery';
 import { boardName } from './wiring-boards';
 import { placeGone } from './wiring-box-place';
+import { companyCasesOf } from './wiring-guards';
 import type { BoxId, SourceId } from './wiring-ids';
 import { cablesOfBox, cablesReachM } from './wiring-lanes';
 import { minus, plus } from './wiring-places';
@@ -182,24 +183,6 @@ function companyStands(
     taken.push(small(place));
     return [{ kind, place }];
   });
-}
-
-/**
- * The cases the power company of a market asks for; the switch that cuts the house off the street in a
- * power cut, where a battery on the AC side has none inside; and a controller where solar power may not go
- * out freely: the company lets only some of it out, or a generator stands on the site.
- */
-function companyCasesOf(
-  { powerCompany }: WiringMarketFacts,
-  wiring: Pick<StudioWiring, 'exportKw' | 'diesel' | 'batteries'>,
-): readonly CompanyCase[] {
-  const asked: Readonly<Record<CompanyCase, boolean>> = {
-    solar_meter: powerCompany.solarMeter,
-    lock_switch: powerCompany.lockSwitch,
-    backup: batteryAt(wiring, 'ac')?.spec.backupSwitch === 'separate',
-    controller: wiring.exportKw !== undefined || wiring.diesel === true,
-  };
-  return COMPANY_CASES.filter((kind) => asked[kind]);
 }
 
 /** Where a person put a board, if they moved it: one whose wall or roof is gone is the studio's again. */

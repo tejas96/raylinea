@@ -1,7 +1,7 @@
 import { BOM_GROUPS, type Bom, type BomGroupName, type BomLine, type CountedStep } from './bom';
 import { ALUMINIUM_GRADE, boughtAs, inSize } from './bom-bought';
 import { whole } from './bom-lines';
-import { namedAsStored } from './bom-stored-name';
+import { namedAsStored, sameStoredName, storedNameOf, toldByName } from './bom-stored-name';
 import { BOM_OPTIONS, type BomChange, type BomHand, type BomOption, type BomOwn } from './hand-bom';
 import type { Stored } from './roof-parts';
 import type { BomLabel, ShownBom, ShownGroup, ShownLine } from './shown-bom';
@@ -38,6 +38,9 @@ const groupOf = (stored: Stored<BomGroupName>): BomGroupName =>
 const linesOf = (bom: Bom): readonly (BomLine & { readonly group: BomGroupName })[] =>
   bom.groups.flatMap(({ group, lines }) => lines.map((line) => ({ ...line, group })));
 
+/** The key of a rail's cleat as older designs hold it: it was called by the rail, and is now by its length alone. */
+const RAIL_CLEAT = /^(mms\/cleat\|)(?!L )[^,|]+, /;
+
 /** Each line's own change, and the changes whose line is gone. */
 function matched(lines: readonly BomLine[], changes: readonly BomChange[]) {
   const own = new Map<string, BomChange>();
@@ -57,6 +60,7 @@ function matched(lines: readonly BomLine[], changes: readonly BomChange[]) {
       return false;
     });
   };
+  lay(({ key }, same) => same.find((line) => line.key === key.replace(RAIL_CLEAT, '$1')));
   lay(({ size }, same) => (size === undefined ? undefined : same.find((l) => inSize(l, size))));
   lay(({ seen }, same) => (seen.only && same.length === 1 ? same[0] : undefined));
   return { own, loose, inPart };
@@ -117,6 +121,7 @@ const wordsOf = ({ name, spec, make, note, off }: BomChange | BomOwn) => ({
 });
 
 const OFF: BomLabel = { kind: 'off' };
+const AGAIN: BomLabel = { kind: 'again' };
 
 /** A line of the design, with its change on top. */
 function designLine(
@@ -131,6 +136,7 @@ function designLine(
       by: 0,
       order,
       unit,
+      ownUnit: unit,
       holds: null,
       labels: [],
       alone,
@@ -174,17 +180,17 @@ const NO_LINE = {
   line: null,
 } as const;
 
-/** An item of a person's own. */
-function ownLine(own: BomOwn): ShownLine {
+/** An item of a person's own. `again`: the design has the line it was kept from again. */
+function ownLine(own: BomOwn, again: boolean): ShownLine {
   const { id, group, option, named, order, unit, off } = own;
   const called = named === undefined ? null : namedAsStored(named);
   return {
-    ...{ ...NO_LINE, key: id, from: 'own', group: groupOf(group), order, unit },
+    ...{ ...NO_LINE, key: id, from: 'own', group: groupOf(group), order, unit, ownUnit: unit },
     name: called?.name ?? (option === undefined ? null : { of: 'option', option }),
     spec: called?.spec ?? null,
     words: wordsOf(own),
     make: own.make ?? null,
-    labels: [{ kind: 'added' }, ...(off ? [OFF] : [])],
+    labels: [{ kind: 'added' }, ...(off ? [OFF] : again ? [AGAIN] : [])],
     ...{ byHand: true, counts: !off, change: null, own },
   };
 }
@@ -195,10 +201,10 @@ const keptOf = ({ seen, extra = 0 }: BomChange, other: boolean): number =>
 
 /** A change whose line the design no longer has, where there is something to ask. */
 function goneLine(change: BomChange, other: boolean): readonly ShownLine[] {
-  const { key, seen, off } = change;
-  const order = keptOf(change, other);
-  if (off || order <= 0) return [];
-  const { name, spec } = boughtAs(namedAsStored(seen.name), change, order);
+  const { key, seen, off, unit } = change;
+  const kept = keptOf(change, other);
+  if (off || kept <= 0) return [];
+  const { name, spec } = boughtAs(namedAsStored(seen.name), change, kept);
   return [
     {
       ...{
@@ -208,8 +214,11 @@ function goneLine(change: BomChange, other: boolean): readonly ShownLine[] {
         spec: change.metal === undefined ? spec : { kind: 'size', size: ALUMINIUM_GRADE },
         key,
         from: 'gone',
-        order,
-        unit: seen.unit,
+        // In the rolls or boxes it was ordered in.
+        order: unit === undefined ? kept : whole(kept / unit.holds),
+        unit: unit?.name ?? seen.unit,
+        ownUnit: seen.unit,
+        holds: unit?.holds ?? null,
       },
       group: groupOf(change.group ?? seen.group),
       words: wordsOf(change),
@@ -228,7 +237,7 @@ const COUNTED_AS: Partial<Readonly<Record<BomOption, string>>> = {
   ac_tray: 'ac/tray',
 };
 
-/** The BOM of a design as a person reads it. `done`: the steps whose work it counts. */
+/** The BOM of a design as a person reads it. `done`: the steps done far enough that a changed line the count no longer has is gone. */
 export function bomWith(
   bom: Bom,
   { changes = [], own = [] }: BomHand,
@@ -236,11 +245,19 @@ export function bomWith(
 ): ShownBom {
   const lines = linesOf(bom);
   const { own: byLine, loose, inPart } = matched(lines, changes);
+  const bought = lines
+    .filter((line) => !byLine.get(line.key)?.off && toldByName(line))
+    .map(storedNameOf);
+  // An item of our own list is called by a design's name too (a spare panel): it is no second one of a line.
+  const again = ({ named, option }: BomOwn): boolean =>
+    named !== undefined &&
+    option === undefined &&
+    bought.some((name) => sameStoredName(name, named));
   const all = [
     ...lines.map((line) =>
       designLine(line, byLine.get(line.key) ?? null, inPart.get(line.part)?.length === 1),
     ),
-    ...own.map(ownLine),
+    ...own.map((item) => ownLine(item, again(item))),
     ...loose.flatMap((change) => {
       const { part, group } = change.seen;
       const step = WITH_PANELS.has(part) ? null : GROUP_STEP[groupOf(group)];

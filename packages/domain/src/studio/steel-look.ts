@@ -10,6 +10,7 @@ import { steelAwayOf, steelRowsStanding } from './steel-away';
 import { floorOn } from './steel-card';
 import { footDrills, slabCabled, slabHangs, slabUndrilled } from './steel-floor-asks';
 import { handSidesOf } from './steel-hand-side';
+import type { SteelFrameId } from './steel-ids';
 import { type SteelLookNote, steelNotesToLook } from './steel-notes';
 import type { SteelGround } from './steel-ready';
 import { readyFramesFor } from './steel-ready-roofs';
@@ -63,15 +64,25 @@ export function steelRowsNoFrame(
     .length;
 }
 
-/** Whether a frame held by weight alone stands with no weights given: its kilos leave them out. */
-export function steelUnweighed(document: StudioDocument, steel: StudioSteel): boolean {
-  const waits = new Set(
-    steel.frames
-      .filter((frame) => frame.ready === 'weights' && frame.ballast === null)
-      .map((frame) => frame.id),
+/** What the kilos of a steel leave out, as nobody gave it: weights, the beams of a pergola, or both. */
+export type SteelUnweighed = 'weights' | 'beams' | 'both';
+
+/** What stands of a steel with no kilos in its sum: a frame held by weights nobody gave, a pergola whose beams have no size. */
+export function steelUnweighed(
+  document: StudioDocument,
+  steel: StudioSteel,
+): SteelUnweighed | null {
+  const waits = new Map<SteelFrameId, 'weights' | 'beams'>();
+  for (const { id, ready, ballast, pergola } of steel.frames) {
+    if (ready === 'weights' && ballast === null) waits.set(id, 'weights');
+    if (pergola?.beams === null) waits.set(id, 'beams');
+  }
+  if (waits.size === 0) return null;
+  const left = new Set(
+    steelRowsStanding({ ...document, steel }).flatMap((row) => waits.get(row.frame) ?? []),
   );
-  if (waits.size === 0) return false;
-  return steelRowsStanding({ ...document, steel }).some((row) => waits.has(row.frame));
+  const [first = null] = left;
+  return left.size > 1 ? 'both' : first;
 }
 
 /** The tables with rows held in a way their roof does not take, one note a hold. */
@@ -109,7 +120,8 @@ export function steelLooksOf(document: StudioDocument, facts: RoofFacts): readon
   const steel = steelOf(document);
   if (steel === null) return [];
   const notes = holdNotes(document, steel, facts);
-  if (steelUnweighed(document, steel)) notes.push({ kind: 'weights' });
+  const unweighed = steelUnweighed(document, steel);
+  if (unweighed === 'weights' || unweighed === 'both') notes.push({ kind: 'weights' });
   const bare = rowsBare(document, steel).filter((row) => isKnownHold(row.hold));
   if (bare.length === 0) return notes;
   // A row new on a roof with steel takes that steel by itself: the step's own note names it.

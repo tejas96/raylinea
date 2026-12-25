@@ -59,7 +59,7 @@ interface Input {
   readonly bom: Bom | null;
   /** A change since is still counted. */
   readonly coming: boolean;
-  /** The steps whose work it counts. */
+  /** The steps done far enough that a changed line the count no longer has is gone. */
   readonly done: ReadonlySet<CountedStep>;
   readonly wired: BomAsk['wired'];
   readonly history: History<StudioDocument> | null;

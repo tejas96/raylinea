@@ -21,6 +21,8 @@ export type BomLabel =
   | { readonly kind: 'moved'; readonly was: number; readonly is: number; readonly unit: string }
   /** The design has no such line any more: the person says what happens to it. */
   | { readonly kind: 'gone' }
+  /** An item kept by hand as the design dropped its line: the design has that line again, so it is in the list twice. */
+  | { readonly kind: 'again' }
   /** Its tick is off. */
   | { readonly kind: 'off' };
 
@@ -41,7 +43,9 @@ interface AnyLine {
   readonly order: number;
   /** What the order is counted in: a unit of ours by its key, or a typed word. */
   readonly unit: string;
-  /** How much of the line's own unit one of `unit` holds; `null`: it is ordered in its own unit. */
+  /** What the design counts it in, or a person's own item. */
+  readonly ownUnit: string;
+  /** How much of `ownUnit` one of `unit` holds; `null`: it is ordered in its own unit. */
   readonly holds: number | null;
   readonly labels: readonly BomLabel[];
   /** The one line of its part. */

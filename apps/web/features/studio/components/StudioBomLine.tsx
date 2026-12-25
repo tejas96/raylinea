@@ -57,7 +57,7 @@ function Tick({ line, words, say, may, acts }: LineFacts) {
   if (!may || line.from === 'gone') return null;
   return (
     <Checkbox
-      ariaLabel={words.change.include(words.name(line, say))}
+      ariaLabel={words.change.include(words.called(line, say))}
       checked={!line.words.off}
       onChange={(on) => acts.act({ do: 'off', to: !on }, line.key)}
     />
@@ -79,6 +79,11 @@ function Figure({ said, none }: { said: string | null; none: string }) {
 export function BomRow(facts: LineFacts) {
   const { line, words, say, may, acts } = facts;
   const { none } = words;
+  // Ordered in rolls, what the drawing needs is still in metres: each says its own unit.
+  const inOwn = (count: number) =>
+    line.holds === null || line.line === null
+      ? say.number(count)
+      : words.change.amount(count, line.line.unit, say);
   const onClick = ({ target }: MouseEvent) => {
     const control = target instanceof Element && target.closest('button, input, label') !== null;
     if (!control) acts.openLine(line.key);
@@ -97,13 +102,13 @@ export function BomRow(facts: LineFacts) {
         <Opener {...facts} />
       </th>
       <td data-of="count">
-        <Figure said={line.qty === null ? null : say.number(line.qty)} none={none} />
+        <Figure said={line.qty === null ? null : inOwn(line.qty)} none={none} />
       </td>
       <td data-of="count">
-        <Figure said={line.wastage ? say.number(line.wastage) : null} none={none} />
+        <Figure said={line.wastage ? inOwn(line.wastage) : null} none={none} />
       </td>
       <td data-of="order">{say.number(line.order)}</td>
-      <td>{words.unit(line.unit, line.order)}</td>
+      <td>{words.unitOf(line, say)}</td>
       <td data-of="word">
         <Figure said={line.make} none={none} />
       </td>
@@ -114,15 +119,21 @@ export function BomRow(facts: LineFacts) {
   );
 }
 
-/** "79 + 8 + 30 = ", before what is ordered: what the drawing needs, what is cut away, what a person adds. */
-function sumOf({ qty, wastage, base, order, holds }: ShownLine, { number }: BomFigures): string {
-  if (qty === null || holds !== null) return '';
-  const extra = order - base;
+/**
+ * "79 + 8 + 30 = ", before what is ordered: what the drawing needs, what is cut away, what a person adds. Of
+ * what is ordered in rolls it says its own unit: "22 + 30 m = ".
+ */
+function sumOf(line: ShownLine, words: BomWords, { number }: BomFigures): string {
+  const { qty, wastage, base, by, order, holds } = line;
+  if (qty === null) return '';
+  const extra = holds === null ? order - base : by;
   const parts = [
     ...(wastage ? [` + ${number(wastage)}`] : []),
     ...(extra === 0 ? [] : [extra > 0 ? ` + ${number(extra)}` : ` − ${number(-extra)}`]),
   ];
-  return parts.length === 0 ? '' : `${number(qty)}${parts.join('')} = `;
+  const sum = `${number(qty)}${parts.join('')}`;
+  if (holds !== null) return `${sum} ${words.unit(line.line.unit, base + by)} = `;
+  return parts.length === 0 ? '' : `${sum} = `;
 }
 
 /** The same line on a phone, one block: "86 + 9 = 95 m" where more is bought than the drawing needs. */
@@ -135,8 +146,8 @@ export function BomItem(facts: LineFacts) {
       <div>
         <Opener {...facts} />
         <span className="hg-bom-sum">
-          {sumOf(line, say)}
-          {say.number(line.order)} {words.unit(line.unit, line.order)}
+          {sumOf(line, words, say)}
+          {say.number(line.order)} {words.unitOf(line, say)}
         </span>
         {said === '' ? null : <small>{said}</small>}
       </div>

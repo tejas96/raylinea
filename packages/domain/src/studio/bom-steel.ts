@@ -12,6 +12,7 @@ import {
 } from './bom-lines';
 import type { StudioDocument } from './document';
 import { between } from './roof-shape';
+import { feetUnfixed } from './steel-list-fixings';
 import { type PartsSaid, type SteelAnswered, steelPartLinesOf } from './steel-list-lines';
 import type { SteelPartName } from './steel-parts';
 import {
@@ -42,8 +43,8 @@ const EXACT = mms(NO_SPARE);
 /**
  * How each line of the steel is bought; `null` for one this table does not buy: the bars and what the feet
  * take on the site are counted apart (`barsBought`, `civilBought`), a cable frame's anchor is in its maker's
- * parts, a weld is work, a block's concrete and shuttering are in the block, and an earth point is the lug of
- * its wire.
+ * parts, a weld is work, a block's concrete and shuttering are in the block, an earth point is the lug of
+ * its wire, and a rain sheet is its engineer's to give (`left`).
  */
 const BOUGHT: Readonly<Record<SteelPartName, Bought | null>> = {
   leg: null,
@@ -108,6 +109,7 @@ const BOUGHT: Readonly<Record<SteelPartName, Bought | null>> = {
   tray: EXACT,
   gutter: EXACT,
   downpipe: EXACT,
+  rain_sheet: null,
   concrete: null,
   bonding: null,
   grout: null,
@@ -223,6 +225,8 @@ export function steelBought(
       { kind: 'no_steel', count: bareRows },
       { kind: 'by_engineer', count: byEngineer + pergolas },
       { kind: 'no_weight', count: unweighed.reduce((sum, each) => sum + (each.count ?? 1), 0) },
+      { kind: 'no_fixing', count: feetUnfixed(answer.made) },
+      { kind: 'rain_sheet', count: answer.list.rainSheets },
       { kind: 'no_sea', count: said.nearSea === null ? fixings.zincClamps : 0 },
     ],
   };

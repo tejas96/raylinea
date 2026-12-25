@@ -224,7 +224,7 @@ function objectsMessage(facts: BarFacts): BarView | null {
 /** The key of what Undo and Redo say in a later step: an answer to a press, so it shows over the step's bar. */
 export const isWalkedKey = (key: string): boolean => key.startsWith('walked-');
 
-/** Undo or Redo of a change another step made: that step's name, or that it waits there. */
+/** Undo or Redo of a change another step made, or Result itself: that step's name, or that it waits there. */
 function walkedMessage({ studio, words, format, units }: BarFacts): BarView | null {
   const { bar, step } = studio;
   const said = bar?.kind === 'roofs' || bar?.kind === 'start' ? bar.said : null;
@@ -232,6 +232,8 @@ function walkedMessage({ studio, words, format, units }: BarFacts): BarView | nu
     said?.kind === 'walk_waits' ||
     ((said?.kind === 'undone' || said?.kind === 'redone') && said.step !== null);
   if (step === 'roof' || said === null || !walked) return null;
+  // The open BOM says itself what of it was taken back, and shows what Redo puts back.
+  if (studio.result.list !== null && said.step === 'result') return null;
   const shown = roofWordsShown(format, units, studio.startHeightM, studio.roofNames);
   const line = words.roofLine(said, false, shown);
   return line === null

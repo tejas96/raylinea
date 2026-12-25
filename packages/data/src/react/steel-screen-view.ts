@@ -5,6 +5,7 @@ import type {
   SteelFrameNamed,
   SteelNoteAnswer,
   SteelOwnSheet,
+  SteelUnweighed,
   StructureFoot,
 } from '@raylinea/domain';
 import type { EngineerScreen, SteelFollowScreen } from './steel-follow-view';
@@ -46,8 +47,8 @@ export interface SteelBarView extends SteelFrameNamed {
   readonly coming: boolean;
   /** Notes that wait under More. */
   readonly notes: number;
-  /** A frame of it is held by weights nobody gave: its kilos leave them out, and say so. */
-  readonly unweighed: boolean;
+  /** What its kilos leave out, as nobody gave it: they say so. */
+  readonly unweighed: SteelUnweighed | null;
 }
 
 /** The notes as their sheet shows them: while their steel is made again, its last notes, `coming`. */

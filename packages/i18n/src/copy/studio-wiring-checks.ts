@@ -1,6 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { WiringCheck } from '@raylinea/domain';
 import type { MessageRef, Translator } from '../runtime';
+import { CHECK_GUARDS } from './studio-wiring-check-guards';
 import { airFrom, CHECK_NOTES, sizesSaid } from './studio-wiring-check-notes';
 import { CABLE } from './studio-wiring-fault-cables';
 import { BREAKER_NAME, type WiringFigures } from './studio-wiring-figures';
@@ -42,20 +43,6 @@ const DC = {
   },
   cable: /*i18n*/ { id: 'DC cable {size}, {percent} lost' },
   cableWhy: /*i18n*/ { id: 'Our rule: {percent} or less' },
-  surge: /*i18n*/ { id: 'SPD at both ends of the DC cable' },
-  surgeOne: /*i18n*/ { id: 'SPD at the inverter, DC side' },
-  far: /*i18n*/ { id: 'The way is longer than {length}' },
-  near: /*i18n*/ { id: 'The way is shorter than {length}' },
-  rod: /*i18n*/ { id: 'Type 1 and 2, because an LA stands here' },
-  switchIn: /*i18n*/ { id: 'DC isolator: in the inverter' },
-  switchBeside: /*i18n*/ {
-    id: '{count, plural, one {DC isolator beside the inverter} other {DC isolator beside # inverters}}',
-  },
-  switchBesideWhy: /*i18n*/ { id: 'Its datasheet names none inside it' },
-  switchInside: /*i18n*/ { id: 'One more DC isolator where the cable enters the house' },
-  switchInsideWhy: /*i18n*/ {
-    id: 'From there a metal pipe marked “Solar DC”, the shortest way',
-  },
 } as const;
 
 const AC = {
@@ -76,9 +63,6 @@ const AC = {
   switchWhy: /*i18n*/ { id: 'Its breaker is more than {length} away' },
   leak: /*i18n*/ { id: 'RCCB {size}' },
   leakWhy: /*i18n*/ { id: 'It guards people from a shock' },
-  surge: /*i18n*/ { id: 'AC SPD at the meter' },
-  surgeBoth: /*i18n*/ { id: 'AC SPD at the inverter and at the meter' },
-  surgeAlone: /*i18n*/ { id: 'AC SPD at the {box}' },
   exportAll: /*i18n*/ { id: 'Goes to the grid: all of it' },
   exportAllWhy: /*i18n*/ { id: 'The power company sets no limit here' },
   exportSome: /*i18n*/ { id: 'Goes to the grid: {kw} at most' },
@@ -129,25 +113,6 @@ export interface CheckSaid {
 const pair = (title: TranslatedText, line: TranslatedText): CheckSaid => ({ title, line });
 
 type OfKind<Kind extends WiringCheck['kind']> = WiringCheck & { readonly kind: Kind };
-
-/** Where the SPDs of the grid's side stand; a house with no meter has them at its board. */
-const surgeAcOf = ({ bothEnds, atMeter }: OfKind<'surge_ac'>) =>
-  atMeter ? (bothEnds ? AC.surgeBoth : AC.surge) : AC.surgeAlone;
-
-/** An SPD: why both ends of its way carry one, or that an LA asks for the stronger type. */
-function surgeWhy(
-  t: T,
-  { bothEnds, pastM, type }: OfKind<'surge_dc' | 'surge_ac'>,
-  say: WiringFigures,
-): TranslatedText {
-  if (type === 'type_1_2') return t(DC.rod);
-  return t(bothEnds ? DC.far : DC.near, { length: say.metres(pastM) });
-}
-
-const switchSaid = (t: T, { beside }: OfKind<'dc_switch'>): CheckSaid =>
-  beside > 0
-    ? pair(t(DC.switchBeside, { count: beside }), t(DC.switchBesideWhy))
-    : pair(t(DC.switchIn), t(FROM.sheet));
 
 /** The breaker and the cable of each thing that feeds the grid's side, and of the last way to the meter. */
 const FEEDS: Readonly<
@@ -245,12 +210,6 @@ const SAID: Say = {
       t(DC.cable, { size: mm2.map(say.mm2).join(', '), percent: say.percent(lossPercent) }),
       t(DC.cableWhy, { percent: say.percent(mostPercent) }),
     ),
-  surge_dc: (t, check, say) =>
-    pair(t(check.bothEnds ? DC.surge : DC.surgeOne), surgeWhy(t, check, say)),
-  surge_ac: (t, check, say) =>
-    pair(t(surgeAcOf(check), { box: say.names.acBox }), surgeWhy(t, check, say)),
-  dc_switch: (t, check) => switchSaid(t, check),
-  dc_inside: (t) => pair(t(DC.switchInside), t(DC.switchInsideWhy)),
   breaker: (t, check, say) => breakerSaid(t, check, say),
   ac_cable: (t, check, say) => acCableSaid(t, check, say),
   ac_switch: (t, { pastM }, say) =>
@@ -274,6 +233,7 @@ const SAID: Say = {
   diesel: (t, check) => dieselSaid(t, check),
   inside_metres: (t, { count }) => pair(t(REST.inside, { count }), t(REST.insideWhy)),
   salt: (t, { km }, say) => pair(t(REST.salt, { km: say.km(km) }), t(REST.saltWhy)),
+  ...CHECK_GUARDS,
   ...CHECK_NOTES,
 };
 

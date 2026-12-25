@@ -51,8 +51,10 @@ const NOTE = {
   combiners: /*i18n*/ {
     id: '{count, plural, one {# combiner box} other {# combiner boxes}}, {strings, plural, one {# string} other {# strings}} at most on one',
   },
-  combinersWhy: /*i18n*/ { id: 'A fuse for each string, a {amps} switch, {size} cable' },
-  combinersPast: /*i18n*/ { id: 'A fuse for each string, {size} cable. No switch is big enough' },
+  combinersWhy: /*i18n*/ { id: 'A fuse for each string, an SPD, a {amps} switch, {size} cable' },
+  combinersPast: /*i18n*/ {
+    id: 'A fuse for each string, an SPD, {size} cable. No switch is big enough',
+  },
   battery: /*i18n*/ { id: 'Battery cable {size}, {percent} lost' },
   batteryFuse: /*i18n*/ { id: 'Fuse {fuse}, for {amps}' },
   batteryFuseIn: /*i18n*/ { id: 'Its fuse is inside the battery. {amps} flow' },

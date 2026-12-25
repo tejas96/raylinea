@@ -274,7 +274,7 @@ export type RoofStepEvent =
       readonly kind: 'history';
       readonly undone: boolean;
       readonly change: StudioChange;
-      /** The step before the one in hand that made the change; `null` for one of the step in hand. */
+      /** The step that made the change; `null` for one of the step in hand. Result is always named. */
       readonly step: StudioStep | null;
       /** The design after the step: the picked roof is found again in it by its id. */
       readonly after: StudioDocument;

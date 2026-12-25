@@ -20,6 +20,27 @@ export function storedNameOf({ name, spec }: Named): StoredBomName {
   return size === null || name.of === 'model' || 'size' in name ? name : { ...name, size };
 }
 
+/** Whether two stored names are one part, in one size and with as many cores: a bar's metal is not in its name. */
+export function sameStoredName(one: StoredBomName, other: StoredBomName): boolean {
+  if ('name' in one || 'name' in other) {
+    return 'name' in one && 'name' in other && one.name === other.name;
+  }
+  return (
+    one.of === other.of &&
+    one.part === other.part &&
+    one.size === other.size &&
+    one.cores === other.cores
+  );
+}
+
+/** What is said of these is in no name: two boxes with other breakers are both an ACDB. */
+const UNTOLD: ReadonlySet<BomSpec['kind']> = new Set([
+  ...(['dcdb', 'combiner', 'acdb', 'surge', 'maker', 'weight'] as const),
+]);
+
+/** Whether a line's name tells it from every other line of its part. */
+export const toldByName = ({ spec }: Named): boolean => spec === null || !UNTOLD.has(spec.kind);
+
 const isOneOf = <Name extends string>(names: readonly Name[], name: string): name is Name =>
   (names as readonly string[]).includes(name);
 

@@ -108,7 +108,7 @@ function Fields({
           <div>
             <dt>{ordered}</dt>
             <dd>
-              {say.number(line.order)} {words.unit(line.unit, line.order)}
+              {say.number(line.order)} {words.unitOf(line, say)}
             </dd>
           </div>
         </dl>

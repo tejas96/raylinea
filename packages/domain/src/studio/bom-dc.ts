@@ -12,11 +12,11 @@ import {
 } from './bom-lines';
 import { type StringCable, type WiringCables, wayLengthM } from './cables';
 import type { StudioWiring } from './wiring';
+import { dcBoxesOf } from './wiring-guards';
 import type { BoxId, StringId } from './wiring-ids';
-import type { BoxFacts } from './wiring-lengths';
-import { type StringWork, surgeAskedOf, type WiringWorked } from './wiring-protect';
+import { surgeAskedOf, type WiringWorked } from './wiring-protect';
 import { SPARE_TIMES } from './wiring-protect-grid';
-import type { BoxLoad, WiringRead } from './wiring-reads';
+import type { WiringRead } from './wiring-reads';
 
 /**
  * The panels' side of a BOM: the red and the black cable, their connectors, the box before each inverter,
@@ -62,29 +62,6 @@ const pairOf = (
     ...{ group: 'dc', part, name: sizedPart(part, mm2Named(mm2)), rank: mm2 },
     ...{ spec: spec ?? null, amount: metres[i] ?? 0, spare: CUT_SPARE, unit: 'm' },
   }));
-
-/** Whether an inverter has an SPD of its own inside that is enough: a type 3 is not, and neither is a silent datasheet. */
-export const surgeInside = (type: BoxFacts['surgeDc']): boolean =>
-  type != null && type !== 'none' && type !== 'type_3';
-
-/**
- * Whether a DC box stands before an inverter: not where its datasheet has the isolator and the SPD
- * inside and no string needs a fuse (MNRE 6.1). A datasheet that says nothing keeps the box.
- */
-function boxStands({ spec }: BoxLoad, strings: readonly StringWork[]): boolean {
-  if (strings.some(({ needsFuse }) => needsFuse)) return true;
-  return spec?.dcSwitch !== 'yes' || !surgeInside(spec.surgeDc);
-}
-
-/** The DC box of each inverter that has one, and the strings that go through it. */
-export function dcBoxesOf({ read, cables, worked }: WiredAsk) {
-  const combined = new Set(cables.combinerStands.map(({ box }) => box));
-  return read.boxes.flatMap((load) => {
-    if (combined.has(load.box.id) || load.strings.length === 0) return [];
-    const strings = worked.strings.filter(({ nth }) => load.strings.includes(nth));
-    return boxStands(load, strings) ? [{ load, strings }] : [];
-  });
-}
 
 function dcdbsOf(ask: WiredAsk): readonly Counted[] {
   return dcBoxesOf(ask).map(({ load, strings }) => {
@@ -172,7 +149,8 @@ const combinersBought = (ask: WiredAsk): readonly Counted[] =>
     return [
       {
         ...{ group: 'dc', part: 'combiner', name: partNamed('combiner'), amount: 1 },
-        ...{ spec: { kind: 'combiner', strings, switchA }, rank: strings },
+        spec: { kind: 'combiner', strings, surge: surgeAskedOf(ask.worked), switchA },
+        rank: strings,
       },
       ...pairOf(['combiner_red', 'combiner_black'], pick.mm2, spec, [oneM, oneM]),
       smallPart('dc', 'dc_gland', ends),

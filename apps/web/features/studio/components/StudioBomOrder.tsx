@@ -20,8 +20,7 @@ function Moved({ line, words, say, act, was }: FieldFacts & { was: number }) {
   const { card, amount } = words.change;
   // As typed, also where the design fell below what was taken off it.
   const by = line.change?.extra ?? 0;
-  const unit = line.line?.unit ?? line.unit;
-  const said = (count: number) => amount(count, unit, say);
+  const said = (count: number) => amount(count, line.ownUnit, say);
   return (
     <div className="hg-bom-moved">
       <p>{card.moved}</p>

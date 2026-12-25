@@ -151,14 +151,18 @@ function Figure({
 /** The price of the whole bars, for a reader who may see it; or why it is not here. */
 function PriceFigure({
   price,
+  aluminiumKg,
   words,
   again,
 }: {
   price: SteelPrice;
+  /** The aluminium bars, which are in no price: the price names them. */
+  aluminiumKg: number;
   words: PartsWords;
   again: TranslatedText;
 }) {
   const format = useFormat();
+  const aluminium = Math.round(aluminiumKg);
   switch (price.kind) {
     case 'priced':
       // Each to the smallest coin (paise for INR) only where it has some, never rounded: a whole sum
@@ -168,6 +172,7 @@ function PriceFigure({
         <Figure
           value={format.moneyPlain(price.amount)}
           said={words.price(format.withUnit(price.kg, 'kg'), format.moneyPlain(price.ratePerKg))}
+          more={aluminium > 0 ? words.notPriced(format.withUnit(aluminium, 'kg')) : null}
         />
       );
     case 'asking':
@@ -223,8 +228,8 @@ function Figures({
   words: PartsWords;
   units: MeasurementSystem;
   again: TranslatedText;
-  /** Said under the kilos where they leave out weights nobody gave. */
-  unweighed: TranslatedText;
+  /** Said under the kilos: what they leave out. */
+  unweighed: StudioCanvasWords['steel']['unweighed'];
 }) {
   const format = useFormat();
   const bar = stockLength(format, parts.barM, units);
@@ -233,7 +238,7 @@ function Figures({
       <Figure
         value={format.withUnit(Math.round(parts.kg), 'kg')}
         said={words.inFrames}
-        more={parts.unweighed ? unweighed : null}
+        more={parts.unweighed === null ? null : unweighed[parts.unweighed]}
       />
       <Figure value={format.number(parts.bars)} said={words.barsOf(parts.bars, bar)} />
       <Figure
@@ -241,7 +246,12 @@ function Figures({
         said={words.leftOver}
       />
       {parts.price === null ? null : (
-        <PriceFigure price={parts.price} words={words} again={again} />
+        <PriceFigure
+          price={parts.price}
+          aluminiumKg={parts.aluminiumKg}
+          words={words}
+          again={again}
+        />
       )}
     </div>
   );
@@ -308,8 +318,12 @@ export function StudioSteelParts({
             </p>
           )}
           {parts.groups.map(({ group, lines }) => (
-            <section key={group} className="hg-steel-parts-group" aria-label={own.group(group)}>
-              <h3 className="hg-steel-more-head">{own.group(group)}</h3>
+            <section
+              key={group}
+              className="hg-steel-parts-group"
+              aria-label={own.group(group, parts.aluminiumKg > 0)}
+            >
+              <h3 className="hg-steel-more-head">{own.group(group, parts.aluminiumKg > 0)}</h3>
               <ul className="hg-steel-parts">
                 {lines.map((line) => (
                   <PartRow

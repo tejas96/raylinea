@@ -249,7 +249,9 @@ export function historyStep(
     ? [next.present, history.present]
     : [history.present, next.present];
   const step = changeStepOf(before, after);
-  return { next, change: studioChangeOf(before, after), step: step === here ? null : step };
+  // What a person changed in Result is in a list that may be closed: it is named there too.
+  const seen = step === here && here !== 'result';
+  return { next, change: studioChangeOf(before, after), step: seen ? null : step };
 }
 
 /**

@@ -65,6 +65,18 @@ function notesOf(
   ];
 }
 
+/**
+ * The steps done far enough that a line the BOM no longer has is gone. A wiring with no string yet is not,
+ * though its boxes are counted: its cables wait for their strings.
+ */
+function stepsDone({ structure, wiring }: Reads): ReadonlySet<CountedStep> {
+  const strung = wiring.kind === 'made' && wiring.value.wired.wiring.strings.length > 0;
+  return new Set([
+    ...(structure.kind === 'made' ? (['structure'] as const) : []),
+    ...(strung ? (['wiring'] as const) : []),
+  ]);
+}
+
 /** The BOM of the design as it stands, counted behind the window that opens. */
 function useBomCounted(open: boolean, document: StudioDocument | null, reads: Reads) {
   // The window stands first; the count comes a moment after it.
@@ -84,12 +96,16 @@ function useBomCounted(open: boolean, document: StudioDocument | null, reads: Re
   }, [counts, document, steel, wiring]);
   const coming =
     (steel.kind === 'made' && steel.coming) || (wiring.kind === 'made' && wiring.coming);
-  const done = useMemo(
-    () =>
-      new Set(COUNTED_STEPS.filter((step) => ({ structure: steel, wiring })[step].kind === 'made')),
-    [steel, wiring],
-  );
+  const done = useMemo(() => stepsDone({ structure: steel, wiring }), [steel, wiring]);
   return { bom, coming, done, wired: wiring.kind === 'made' ? wiring.value.wired : null };
+}
+
+/** The one line over the first screen: the most serious; with neither step done it names both. */
+function firstNoteOf(notes: readonly ResultNote[]): ResultNote | null {
+  const [first = null, ...others] = notes;
+  if (first?.kind !== 'not_done') return first;
+  const also = others.find((note) => note.kind === 'not_done');
+  return also === undefined ? first : { ...first, also: also.step };
 }
 
 /** The notes over the BOM: the steps' own, and what they hold that no line counts. */
@@ -144,6 +160,7 @@ export function useStudioResult(
       here && has ? notesOf({ structure, wiring }, { unfit, held: heldWrong, steelToCheck }) : [],
     [here, has, structure, wiring, unfit, heldWrong, steelToCheck],
   );
+  const firstNote = useMemo(() => firstNoteOf(notes), [notes]);
   const open = here && has && bomOpen;
   const { coming, ...counted } = useBomCounted(open, document, { structure, wiring });
   const sections = useMemo(() => legOffersOf(formats.steel), [formats.steel]);
@@ -183,7 +200,7 @@ export function useStudioResult(
       here,
       size,
       noMeter: noMeterOf(wiring),
-      note: notes[0] ?? null,
+      note: firstNote,
       list,
       bomActs,
       customer,

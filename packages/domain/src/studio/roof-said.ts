@@ -83,7 +83,7 @@ export type RoofSaid =
   | { readonly kind: 'roof_turned'; readonly degrees: number }
   /**
    * Undo or Redo walked the design's history: the bar names it, and what it changed; `step`: the step before
-   * the one in hand that made the change, `null` for a change of the step in hand.
+   * the one in hand that made the change, `null` for a change of the step in hand. Result is always named.
    */
   | { readonly kind: 'undone'; readonly change: StudioChange; readonly step: StudioStep | null }
   | { readonly kind: 'redone'; readonly change: StudioChange; readonly step: StudioStep | null }

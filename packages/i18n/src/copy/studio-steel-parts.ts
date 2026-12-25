@@ -93,6 +93,7 @@ const PART: Readonly<Record<SteelPartName, { id: string }>> = {
   tray: /*i18n*/ { id: 'Trays' },
   gutter: /*i18n*/ { id: 'Gutters' },
   downpipe: /*i18n*/ { id: 'Downpipes' },
+  rain_sheet: /*i18n*/ { id: 'Rain sheet' },
   concrete: /*i18n*/ { id: 'Concrete' },
   bonding: /*i18n*/ { id: 'Bonding agent' },
   grout: /*i18n*/ { id: 'Grout under plates' },
@@ -134,6 +135,8 @@ const PARTS = {
   addPriceWhere: /*i18n*/ { id: 'In Catalog, Rates: per kg of steel' },
   offline: /*i18n*/ { id: 'Prices need the internet' },
   failed: /*i18n*/ { id: 'Could not get the price' },
+  mixed: /*i18n*/ { id: 'Steel and aluminium' },
+  notPriced: /*i18n*/ { id: 'Aluminium, {kg}: not in this price' },
   notTyped: /*i18n*/ { id: "From your frame maker's table or your engineer" },
   byEngineer: /*i18n*/ { id: '{rows}: from your engineer' },
   making: /*i18n*/ { id: 'Counting the parts…' },
@@ -151,7 +154,9 @@ export function steelPartWord(t: T, part: string, form: PartForm): TranslatedTex
 export function studioSteelPartsWords(t: T) {
   return {
     title: t(PARTS.title),
-    group: (group: SteelPartGroup) => t(GROUP[group]),
+    /** `aluminium`: some of its bars are, so the group of the bars says so. */
+    group: (group: SteelPartGroup, aluminium: boolean) =>
+      t(group === 'steel' && aluminium ? PARTS.mixed : GROUP[group]),
     part: (part: SteelPartName) => t(PART[part], { form: 'other' }),
     inFrames: t(PARTS.inFrames),
     /** "bars of 6 m", under the count: `bar` already says its unit. */
@@ -159,6 +164,8 @@ export function studioSteelPartsWords(t: T) {
     leftOver: t(PARTS.leftOver),
     /** "842 kg to buy, ₹92 a kg, steel only": each figure already in the reader's format. */
     price: (kg: string, rate: string): TranslatedText => t(PARTS.price, { kg, rate }),
+    /** The price is of the steel alone: what stands beside it and is not in it. */
+    notPriced: (kg: string) => t(PARTS.notPriced, { kg }),
     addPrice: t(PARTS.addPrice),
     addPriceWhere: t(PARTS.addPriceWhere),
     offline: t(PARTS.offline),

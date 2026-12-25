@@ -16,9 +16,17 @@ function saidOf({ undone, redrawn, full }: BomShown, words: StudioCanvasWords, s
   if (full) return bom.change.full;
   if (redrawn !== null) return bom.change.redrawn(redrawn);
   if (undone === null || undone.heard) return null;
-  // An item kept by hand that is a line of the design again is one item, said once.
-  const names = new Set(undone.lines.map((line) => bom.name(line, say)));
-  return bom.change.undone([...names], undone.step);
+  // One alone of its name is said with its size; several of one name are said once, by the name alone. An item
+  // kept by hand that is a line of the design again is one item.
+  const named = new Map<string, Set<string>>();
+  for (const line of undone.lines) {
+    const name = bom.name(line, say);
+    named.set(name, (named.get(name) ?? new Set()).add(bom.called(line, say)));
+  }
+  const items = [...named].map(([name, [called = name, ...others]]) =>
+    others.length === 0 ? called : name,
+  );
+  return bom.change.undone(items, undone.step);
 }
 
 /**

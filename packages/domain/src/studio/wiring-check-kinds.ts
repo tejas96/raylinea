@@ -1,7 +1,26 @@
-import type { SurgeType } from './device-sheets';
-import type { WiringAir } from './wiring';
+import type { WiringCables } from './cables';
+import type { SurgeAsked } from './device-sheets';
+import type { StudioDocument } from './document';
+import type { StudioWiring, WiringAir } from './wiring';
 import type { BreakerKind, CablePick } from './wiring-cable-size';
+import type { WiringSupply } from './wiring-faults';
 import type { BoxId, CableName } from './wiring-ids';
+import type { WiringRules } from './wiring-lengths';
+import type { WiringWorked } from './wiring-protect';
+import type { WiringRead } from './wiring-reads';
+
+/** What *Checks* reads: the design, its wiring, and what the step worked out of them. */
+export interface ChecksAsk {
+  readonly document: StudioDocument;
+  readonly wiring: StudioWiring;
+  readonly read: WiringRead;
+  /** The cables and what each carries; `null` until they are known. */
+  readonly made: { readonly cables: WiringCables; readonly worked: WiringWorked } | null;
+  /** How far the sea is, where it is near enough to eat metal; `null`: it is not, or not known. */
+  readonly saltKm: number | null;
+  readonly supply: WiringSupply;
+  readonly rules: WiringRules;
+}
 
 /**
  * What a breaker and its cable serve: each inverter, each line of small ones, a battery, each AC board on its
@@ -49,16 +68,28 @@ export type WiringCheck =
       readonly lossPercent: number;
       readonly mostPercent: number;
     }
+  /** The SPDs. `type`: with an LA on the roof the part takes a part of a strike too. */
   | {
-      readonly kind: 'surge_dc' | 'surge_ac';
-      readonly bothEnds: boolean;
+      readonly kind: 'surge_dc';
+      readonly type: SurgeAsked;
       readonly pastM: number;
-      /** With no meter it stands at the AC board. */
-      readonly atMeter: boolean;
-      /** A lightning rod stands on the roof: the part takes a part of a strike too. */
-      readonly type: SurgeType;
+      /** One at the panels too. */
+      readonly bothEnds: boolean;
+      /** What the inverters have inside is enough at their end. */
+      readonly inside: boolean;
     }
-  /** `beside`: how many inverters have none of their own. */
+  | {
+      readonly kind: 'surge_ac';
+      readonly type: SurgeAsked;
+      readonly pastM: number;
+      /** Where the grid's end has it: with no meter, the AC board. */
+      readonly at: 'meter' | 'board';
+      /** `null`: the way is short, and one is enough; else where the inverters' end has its own. */
+      readonly inverter: 'beside' | 'inside' | null;
+    }
+  /** So many inverters have a DC box before them, with the isolator and the SPD in it. */
+  | { readonly kind: 'dc_box'; readonly count: number }
+  /** Of the inverters with no DC box; `beside`: how many of them have none of their own. */
   | { readonly kind: 'dc_switch'; readonly beside: number }
   /** An inverter stands in a room: a switch where the panels' cable enters, and a metal pipe from there. */
   | { readonly kind: 'dc_inside' }

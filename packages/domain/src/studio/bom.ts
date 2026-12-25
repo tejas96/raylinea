@@ -155,7 +155,12 @@ export type BomSpec =
       readonly surge: SurgeAsked;
       readonly fuseA: number | null;
     }
-  | { readonly kind: 'combiner'; readonly strings: number; readonly switchA: number | null }
+  | {
+      readonly kind: 'combiner';
+      readonly strings: number;
+      readonly surge: SurgeAsked;
+      readonly switchA: number | null;
+    }
   | {
       readonly kind: 'acdb';
       readonly breakers: readonly BomBreaker[];
@@ -211,6 +216,8 @@ export const BOM_LEFT_STEP = {
   no_steel: 'structure',
   by_engineer: 'structure',
   no_weight: 'structure',
+  no_fixing: 'structure',
+  rain_sheet: 'structure',
   no_sea: 'structure',
   no_size: 'wiring',
   no_way: 'wiring',

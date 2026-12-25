@@ -1,0 +1,67 @@
+import type { WiringMarketFacts } from '../format/wiring-facts';
+import { COMPANY_CASES, type CompanyCase, type WiringCables } from './cables';
+import type { SurgeAsked, SurgeType } from './device-sheets';
+import type { Stored } from './roof-parts';
+import type { StudioWiring } from './wiring';
+import { batteryAt } from './wiring-battery';
+import { type StringWork, surgeAskedOf, type WiringWorked } from './wiring-protect';
+import type { BoxLoad, WiringRead } from './wiring-reads';
+
+/** What must stand beside the inverters and at the meter. *Checks*, the BOM and the drawing read it here, so they ask for the same things. */
+
+/**
+ * Whether the SPD inside an inverter is enough. A type 2 is not, where a lightning arrestor asks for a
+ * type 1 and 2; a type 3 never is, nor a datasheet that is silent.
+ */
+export const surgeInside = (
+  type: Stored<SurgeType> | null | undefined,
+  asked: SurgeAsked,
+): boolean => type === 'type_1_2' || (type === 'type_2' && asked === 'type_2');
+
+/**
+ * Whether a DC box stands before an inverter: not where its datasheet has the isolator and the SPD
+ * inside and no string needs a fuse (MNRE 6.1). A datasheet that says nothing keeps the box.
+ */
+function boxStands({ spec }: BoxLoad, strings: readonly StringWork[], asked: SurgeAsked): boolean {
+  if (strings.some(({ needsFuse }) => needsFuse)) return true;
+  return spec?.dcSwitch !== 'yes' || !surgeInside(spec.surgeDc, asked);
+}
+
+/** The DC box of each inverter that has one, and the strings that go through it. */
+export function dcBoxesOf({
+  read,
+  cables,
+  worked,
+}: {
+  readonly read: WiringRead;
+  readonly cables: WiringCables;
+  readonly worked: WiringWorked;
+}) {
+  const combined = new Set(cables.combinerStands.map(({ box }) => box));
+  const asked = surgeAskedOf(worked);
+  return read.boxes.flatMap((load) => {
+    if (combined.has(load.box.id) || load.strings.length === 0) return [];
+    const strings = worked.strings.filter(({ nth }) => load.strings.includes(nth));
+    return boxStands(load, strings, asked) ? [{ load, strings }] : [];
+  });
+}
+
+/**
+ * The cases the power company of a market asks for; the switch that cuts the house off the street in a
+ * power cut, where a battery on the AC side has none inside; and a controller where solar power may not go
+ * out freely: the company lets only some of it out, or a generator stands on the site. A site with no line
+ * to the street has none of them. Whether each has a place on a wall is the drawing's own matter.
+ */
+export function companyCasesOf(
+  { powerCompany }: WiringMarketFacts,
+  wiring: Pick<StudioWiring, 'grid' | 'exportKw' | 'diesel' | 'batteries'>,
+): readonly CompanyCase[] {
+  if (wiring.grid === 'none') return [];
+  const asked: Readonly<Record<CompanyCase, boolean>> = {
+    solar_meter: powerCompany.solarMeter,
+    lock_switch: powerCompany.lockSwitch,
+    backup: batteryAt(wiring, 'ac')?.spec.backupSwitch === 'separate',
+    controller: wiring.exportKw !== undefined || wiring.diesel === true,
+  };
+  return COMPANY_CASES.filter((kind) => asked[kind]);
+}

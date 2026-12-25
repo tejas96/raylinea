@@ -1,6 +1,6 @@
 import type { Bom, BomLeft, BomSpec } from './bom';
 import { acBought } from './bom-ac';
-import { dcBought, dcBoxesOf, type WiredAsk } from './bom-dc';
+import { dcBought, type WiredAsk } from './bom-dc';
 import {
   bomGroupsOf,
   type Counted,
@@ -16,6 +16,7 @@ import { linesBought, type SteelAsk, steelBought, walksBought } from './bom-stee
 import type { StudioDocument } from './document';
 import { panelsIn } from './panel-rows';
 import type { WalkCount } from './steel-walks-count';
+import { dcBoxesOf } from './wiring-guards';
 import { isSmall, linesOf, unitsOf, unitsUnder } from './wiring-lines';
 import { SPARE_TIMES } from './wiring-protect-grid';
 import { panelsOfRuns } from './wiring-runs';

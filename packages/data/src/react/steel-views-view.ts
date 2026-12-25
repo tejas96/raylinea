@@ -6,6 +6,7 @@ import type {
   SteelBuildTight,
   SteelPartGroup,
   SteelPartLine,
+  SteelUnweighed,
   SteelViewKind,
   SteelWalkFloor,
   WalkPartName,
@@ -66,14 +67,16 @@ export type SteelPrice =
 export interface SteelPartsView {
   /** Steel and aluminium in the frames, small parts in. */
   readonly kg: number;
-  /** A frame of it is held by weights nobody gave: the kilos leave them out. */
-  readonly unweighed: boolean;
+  /** What the kilos leave out, as nobody gave it. */
+  readonly unweighed: SteelUnweighed | null;
   /** Whole bars to buy, their length, and how much of them is left over, 0–1. */
   readonly bars: number;
   readonly barM: number;
   readonly leftOver: number;
   /** The kilos the yard sells: whole steel bars, pieces longer than a bar, small parts. */
   readonly buyKg: number;
+  /** The kilos of its aluminium bars: in `kg`, and in no price. */
+  readonly aluminiumKg: number;
   readonly groups: readonly SteelPartsGroup[];
   /**
    * The rows an engineer draws the frame for (plan edge 214), by their numbers: no part, kg or price of
