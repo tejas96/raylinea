@@ -3,8 +3,10 @@ import { feetAndInches, LENGTH_STEP, metresOfFeetAndInches } from '../format/mea
 import type { MeasurementSystem } from '../format/pack';
 import type { SetEdgeTrust, StudioDocument } from './document';
 import { planSizedByLength } from './plan-sizing';
-import type { EditResult } from './roof-check';
-import { LENGTH_MIN_M, lengthSet } from './roof-length';
+import { circleOf } from './roof-curves';
+import { LENGTH_MIN_M, type LengthResult, lengthSet } from './roof-length';
+import { curveViewOf } from './roof-round';
+import { circleSet } from './roof-round-length';
 import { edgeLengths } from './roof-shape';
 
 /**
@@ -184,9 +186,18 @@ export function entryOf(metres: number, system: MeasurementSystem, measured: boo
   return { main: metres.toFixed(CENTIMETRE_DIGITS), inches: '', measured };
 }
 
-/** The edge's length as the design stood when the box opened. */
+/** The edge's length as the design stood when the box opened; a circle's edges are one: its width across. */
 export function tracedLength(document: StudioDocument, roof: number, edge: number): number {
-  return edgeLengths(document.roofs[roof]?.corners ?? [])[edge] ?? 0;
+  const held = document.roofs[roof];
+  const circle = held === undefined ? null : circleOf(held);
+  if (held !== undefined && circle !== null) return curveViewOf(held, circle).metres;
+  return edgeLengths(held?.corners ?? [])[edge] ?? 0;
+}
+
+/** Whether the length in the box is a circle's width across, and no one edge's. */
+export function lengthIsAcross(hand: Pick<LengthInHand, 'base' | 'roof'>): boolean {
+  const roof = hand.base.roofs[hand.roof];
+  return roof !== undefined && circleOf(roof) !== null;
 }
 
 /**
@@ -221,7 +232,7 @@ export function lengthSizesPlan(hand: LengthInHand): boolean {
 export function sizingResult(
   hand: LengthInHand,
   system: MeasurementSystem,
-): { readonly kind: 'empty' } | EditResult {
+): { readonly kind: 'empty' } | LengthResult {
   const metres = handMetres(hand, system);
   if (metres === null) {
     const { kind } = entryRead(hand.entry, system);
@@ -229,9 +240,23 @@ export function sizingResult(
   }
   const trust: SetEdgeTrust = hand.entry.measured ? 'measured' : 'typed';
   if (lengthSizesPlan(hand)) {
-    return planSizedByLength(hand.base, hand.planRoofs ?? [], hand.roof, hand.edge, metres, trust);
+    const { base, planRoofs = [], roof, edge } = hand;
+    const across = lengthIsAcross(hand) ? tracedLength(base, roof, edge) : undefined;
+    const sized = planSizedByLength(base, planRoofs, roof, edge, metres, trust, across);
+    return sized.kind === 'done' ? { ...sized, moves: null } : sized;
   }
-  return lengthSet(hand.base, hand.roof, hand.edge, metres, trust);
+  const circle = circleSet(hand.base, hand.roof, metres, trust);
+  return circle ?? lengthSet(hand.base, hand.roof, hand.edge, metres, trust);
+}
+
+/**
+ * The set length of another side that the length in the box changes to a length of its own, in
+ * metres as it stands: the box names it, and only its button says yes to both. `null` for none.
+ */
+export function lengthAlsoM(hand: LengthInHand, system: MeasurementSystem): number | null {
+  const result = sizingResult(hand, system);
+  if (result.kind !== 'done' || result.moves === null || result.moves.twin) return null;
+  return tracedLength(hand.base, hand.roof, result.moves.side);
 }
 
 /** The box one step − or + on; `null` when the step would reach nothing. */

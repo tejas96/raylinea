@@ -3,7 +3,6 @@ import {
   type Coordinate,
   type FoundObject,
   findsLeft,
-  type GroundPoint,
   type History,
   historyAfter,
   type MirrorRefusal,
@@ -36,7 +35,7 @@ import {
   offeredOf,
   pickedOf,
 } from './objects-screen-of';
-import type { ObjectsDrawn, ObjectsMoves, ObjectsScreen } from './objects-screen-view';
+import type { ObjectsDrawn, ObjectsMoves, ObjectsScreen, ToRoof } from './objects-screen-view';
 import type { GroundShift } from './objects-shifts';
 import { shownOf } from './objects-shown';
 import { stepMoves } from './objects-step-moves';
@@ -70,9 +69,7 @@ export interface ObjectsInput {
   readonly buildingAt: BuildingReader | null;
   /** The scan's ground at a point on screen: where a neighbour's block stands. */
   readonly groundAt: GroundReader;
-  /** Into the Roof step, drawing a roof — from these corners, ready for Close shape, if any. */
-  /** `false` when the Roof step could not start drawing (a sheet that would not close). */
-  readonly toRoof: (corners: readonly GroundPoint[] | null, thing?: string) => boolean;
+  readonly toRoof: ToRoof;
   /** A change was refused for the save's size: the design is full; and that note put away. */
   readonly designFull: boolean;
   readonly closeFull: () => void;
@@ -182,6 +179,7 @@ export function useObjectsStep(input: ObjectsInput): {
       held: heldNow,
       setHeld,
       found,
+      scene,
       shown,
       toRoof: input.toRoof,
     },

@@ -1,6 +1,5 @@
 import {
   type FoundObject,
-  type GroundPoint,
   type ObjectsStepEvent,
   type ObjectsStepState,
   objectSpotAt,
@@ -10,7 +9,7 @@ import {
 } from '@raylinea/domain';
 import { hitOf } from './objects-hits';
 import { outlineOfFound } from './objects-screen-of';
-import type { ObjectShown } from './objects-screen-view';
+import type { ObjectShown, ToRoof } from './objects-screen-view';
 import type { PointerScale } from './roof-step-view';
 import type { BumpReader } from './use-found-objects';
 
@@ -33,7 +32,7 @@ export interface StepContext {
   readonly setBump: (bump: FoundObject) => void;
   readonly clearFull: () => void;
   readonly bumpAt: BumpReader | null;
-  readonly toRoof: (corners: readonly GroundPoint[] | null) => boolean;
+  readonly toRoof: ToRoof;
   readonly closeFull: () => void;
   /** The job in hand's own tap: a kind placed, Mirror's line. */
   readonly placeAt: (doc: StudioDocument, sight: SightAt, scale?: PointerScale) => void;
@@ -106,11 +105,11 @@ export function stepMoves(context: StepContext) {
       else pickAt(sight);
       return true;
     },
-    // Go to Roof: a found stair or lift room is drawn there from its outline, ready to add.
+    // Go to Roof: a found stair room is drawn there from its outline, ready to add.
     toRoof: () => {
       const pick = state.picked;
       const thing = pick?.kind === 'found' ? offered.find((t) => t.key === pick.key) : undefined;
-      context.toRoof(thing === undefined ? null : outlineOfFound(thing));
+      context.toRoof(thing === undefined ? null : outlineOfFound(thing), { as: 'stair_room' });
     },
     pick: (id: string | null) => {
       clearPreview();

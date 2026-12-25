@@ -2,6 +2,7 @@ import type { Roof, StudioDocument } from './document';
 import type { GroundPoint } from './ground';
 import { objectTaken } from './objects-edit';
 import { draftClose } from './roof-draw';
+import { meetingDrawn, thingOf } from './roof-drawn-from';
 import { withoutRoof } from './roof-gone';
 import { belongsTo, roofKindOf } from './roof-kind';
 import type { RoofFacts } from './roof-levels';
@@ -46,7 +47,7 @@ function becameOf(
 }
 
 /**
- * A roof that is now a hole, fitted to the roof it is cut in (E015): clear inside it stays; along
+ * A roof that is now a hole, fitted to the roof it is cut in: clear inside it stays; along
  * that roof's edge it is a notch in its outline instead, and goes; at a corner alone it moves
  * clear. `notched`: the roof that took the notch, where it did.
  *
@@ -137,8 +138,9 @@ export function closed(
   if (state.kind !== 'drawing') return stay(state);
   const outcome = roofClosed(state, event, document);
   const { commit } = outcome;
-  if (commit === null || state.thing === undefined) return outcome;
-  return { ...outcome, commit: objectTaken(commit, state.thing) };
+  const thing = thingOf(state.from);
+  if (commit === null || thing === undefined) return outcome;
+  return { ...outcome, commit: objectTaken(commit, thing) };
 }
 
 /**
@@ -162,8 +164,8 @@ function roofClosed(
     return { state: idle({ kind: 'closed' }, index), commit };
   }
   const { meet, ...rest } = event.placing;
-  const meeting = meet(close.roof.corners);
-  const placed = placedAt(document, close.roof, index, { ...rest, meeting });
+  const meeting = meetingDrawn(meet(close.roof.corners), state.from);
+  const placed = placedAt(document, close.roof, index, { ...rest, meeting }, state.from);
   const commit = { ...stamped, roofs: [...document.roofs, placed.roof] };
   if (meeting.joinFirst && meeting.joined !== null && meeting.joinWith !== null) {
     return joinedAs(commit, index, meeting.joinWith, meeting.joined, placed.became, rest.facts);

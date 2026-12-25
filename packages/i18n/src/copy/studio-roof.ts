@@ -1,10 +1,12 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import {
+  CIRCLE_MIN_M,
   type EditRefusal,
   type KindLine,
   LENGTH_MAX_M,
   LENGTH_MIN_M,
   ROOF_CORNERS_MAX,
+  type RoofBar,
   type RoofName,
   type RoofSaid,
 } from '@raylinea/domain';
@@ -23,6 +25,7 @@ import {
   snapName,
   tagWord,
 } from './studio-roof-tags';
+import { studioStairsWords } from './studio-stairs';
 
 type T = Translator['t'];
 
@@ -35,9 +38,22 @@ const ROOF = {
     id: 'Height {height} is the usual storey here. Drag a corner to fix the shape.',
   },
   roofSizing: /*i18n*/ { id: 'Set the true length of the marked edge.' },
+  circleSizing: /*i18n*/ { id: 'Set the true width across the circle.' },
   roofSized: /*i18n*/ { id: 'All lengths sized from the one length you set.' },
   roofSet: /*i18n*/ { id: 'Edge set to {length}.' },
+  roofSetBoth: /*i18n*/ { id: 'Both {was} sides are {length} now.' },
+  roofSetBothMeasured: /*i18n*/ {
+    id: 'Both {was} sides are {length} now. Only the one you set is measured on site.',
+  },
+  roofSetBothCheck: /*i18n*/ {
+    id: 'Both {was} sides are {length} now. The other one was measured on site: check it.',
+  },
+  roofSetWithSide: /*i18n*/ {
+    id: 'Edge set to {length}. The {was} side is about {now} now.',
+  },
   roofSetMeasured: /*i18n*/ { id: 'Edge set to {length} · measured on site.' },
+  circleSet: /*i18n*/ { id: 'Circle set to {length} across.' },
+  circleSetMeasured: /*i18n*/ { id: 'Circle set to {length} across · measured on site.' },
   cornerMoved: /*i18n*/ { id: 'Corner moved. Undo puts it back.' },
   cornerMovedSnap: /*i18n*/ { id: 'Corner moved · {snap}. Undo puts it back.' },
   cornerHeld: /*i18n*/ { id: 'Corner moved. The length you set held.' },
@@ -55,11 +71,8 @@ const ROOF = {
   editClose: /*i18n*/ { id: 'That corner would be too close to another.' },
   dragCrowded: /*i18n*/ { id: 'Drag the corner. Zoom in for more room.' },
   editShort: /*i18n*/ { id: 'A length is at least {length}.' },
+  editCircle: /*i18n*/ { id: 'A round roof is at least {length} across.' },
   editLong: /*i18n*/ { id: 'A length is at most {length}.' },
-  editHeld: /*i18n*/ { id: 'A length you set would change. Change that length first.' },
-  editHeldLength: /*i18n*/ {
-    id: 'The {length} you set would change. Change that length first.',
-  },
   editTwoHeld: /*i18n*/ { id: 'Both lengths at this corner are set. Tap a length to change it.' },
   editThree: /*i18n*/ { id: 'A roof keeps at least 3 corners.' },
   editManyCorners: /*i18n*/ { id: 'A roof has at most {max} corners.' },
@@ -91,13 +104,7 @@ export interface RoofWordsShown {
   readonly roofName: (index: number) => RoofName;
 }
 
-function editRefusalLine(
-  t: T,
-  refusal: EditRefusal,
-  shown: RoofWordsShown,
-  /** The set length that holds, in metres, for `held_length`. */
-  held: number | null = null,
-): TranslatedText {
+function editRefusalLine(t: T, refusal: EditRefusal, shown: RoofWordsShown): TranslatedText {
   switch (refusal) {
     case 'not_a_number':
       return t(ONLY_NUMBERS);
@@ -109,12 +116,10 @@ function editRefusalLine(
       return t(ROOF.editClose);
     case 'too_short':
       return t(ROOF.editShort, { length: shown.length(LENGTH_MIN_M) });
+    case 'circle_small':
+      return t(ROOF.editCircle, { length: shown.length(CIRCLE_MIN_M) });
     case 'too_long':
       return t(ROOF.editLong, { length: shown.length(LENGTH_MAX_M) });
-    case 'held_length':
-      return held === null
-        ? t(ROOF.editHeld)
-        : t(ROOF.editHeldLength, { length: shown.length(held) });
     case 'two_held':
       return t(ROOF.editTwoHeld);
     case 'keeps_three':
@@ -132,6 +137,28 @@ function placedLine(t: T, said: Extract<RoofSaid, { kind: 'placed' }>): Translat
   return said.beside === null
     ? t(ROOF.placedOnPicture)
     : t(ROOF.placedBeside, { number: said.beside + 1 });
+}
+
+/** A length set: its side, both sides where the one across took it too, or the other side it changed. */
+function lengthSetLine(
+  t: T,
+  { metres, measured, of }: Extract<RoofSaid, { kind: 'set' }>,
+  shown: RoofWordsShown,
+): TranslatedText {
+  const length = shown.length(metres);
+  if (of.kind === 'both') {
+    const words = { was: shown.length(of.wasM), length };
+    if (measured) return t(ROOF.roofSetBothMeasured, words);
+    return t(of.wasMeasured ? ROOF.roofSetBothCheck : ROOF.roofSetBoth, words);
+  }
+  if (of.kind === 'with_side') {
+    const [was, now] = [shown.length(of.wasM), shown.length(of.nowM)];
+    return t(ROOF.roofSetWithSide, { length, was, now });
+  }
+  if (of.kind === 'across') {
+    return measured ? t(ROOF.circleSetMeasured, { length }) : t(ROOF.circleSet, { length });
+  }
+  return measured ? t(ROOF.roofSetMeasured, { length }) : t(ROOF.roofSet, { length });
 }
 
 /** What an act just did, in a line; `null` for an act that has no more to say than the model shows. */
@@ -155,9 +182,7 @@ function roofSaidLine(t: T, said: RoofSaid, shown: RoofWordsShown): TranslatedTe
     case 'sized':
       return t(ROOF.roofSized);
     case 'set':
-      return said.measured
-        ? t(ROOF.roofSetMeasured, { length: shown.length(said.metres) })
-        : t(ROOF.roofSet, { length: shown.length(said.metres) });
+      return lengthSetLine(t, said, shown);
     case 'corner_moved':
       if (said.snap === null) return t(ROOF.cornerMoved);
       if (said.snap.kind === 'held') return t(ROOF.cornerHeld);
@@ -171,7 +196,13 @@ function roofSaidLine(t: T, said: RoofSaid, shown: RoofWordsShown): TranslatedTe
     case 'line_picked':
       return studioRoofLinesWords(t).linePicked;
     case 'line_removed':
-      return studioRoofLinesWords(t).lineRemoved;
+      return studioRoofLinesWords(t).lineRemoved(said.shape, said.others);
+    case 'stairs_removed':
+      return studioStairsWords(t).stairsRemoved(said.guessed);
+    case 'stairs_guess':
+      return studioStairsWords(t).stairsGuess;
+    case 'face_turned':
+      return studioRoofLinesWords(t).faceTurned(said.face, said.way);
     case 'line_moved':
       return studioRoofLinesWords(t).lineMoved;
     case 'made_round':
@@ -220,21 +251,18 @@ export function studioRoofWords(t: T) {
      */
     roofLine: (
       said: RoofSaid | null,
-      sizing: boolean,
+      sizing: Extract<RoofBar, { kind: 'roofs' }>['sizing'],
       shown: RoofWordsShown,
     ): TranslatedText | null => {
-      if (sizing) return t(ROOF.roofSizing);
+      if (sizing !== null) return t(sizing === 'across' ? ROOF.circleSizing : ROOF.roofSizing);
       return said === null ? null : roofSaidLine(t, said, shown);
     },
     ...roofTopWords(t),
     /** The line after a roof closes: what it became, why, and its chips. */
     kindLine: (line: KindLine, shown: RoofWordsShown) => kindLineWords(t, line, shown.heightOf),
     /** Why an edit is refused, said in the bar: the limits already formatted. */
-    editRefusal: (
-      refusal: EditRefusal,
-      shown: RoofWordsShown,
-      held: number | null = null,
-    ): TranslatedText => editRefusalLine(t, refusal, shown, held),
+    editRefusal: (refusal: EditRefusal, shown: RoofWordsShown): TranslatedText =>
+      editRefusalLine(t, refusal, shown),
     /** A corner held among crowded dots: a closer look gives it room. */
     dragCrowded: t(ROOF.dragCrowded),
     /** The tag beside the spot while drawing: why it cannot go there, its snap, or its angle. */

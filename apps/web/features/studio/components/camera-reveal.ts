@@ -38,6 +38,8 @@ export interface CameraFrame {
   readonly kept: FrameKept;
   /** Every roof, whatever the camera was last asked to see: the compass shows them again. */
   readonly house: SceneFit | null;
+  /** The roof whose sheet is open: the height looked at is that roof's top; `null`: every roof's. */
+  readonly sheet: number | null;
 }
 
 /** The room a reveal keeps clear at the screen's sides, at its foot and over the box, in CSS pixels. */

@@ -13,7 +13,9 @@ const SITE = {
   roof: /*i18n*/ { id: 'Roof' },
   ground: /*i18n*/ { id: 'Ground' },
   roofHelp: /*i18n*/ { id: 'A house, a shed or a building.' },
-  groundHelp: /*i18n*/ { id: 'Open land, any size.' },
+  groundHelp: /*i18n*/ {
+    id: 'You get a bigger map. Ground frames are not built yet: what you draw is a roof.',
+  },
   location: /*i18n*/ { id: 'Location' },
   modeLabel: /*i18n*/ { id: 'Find the place by' },
   byAddress: /*i18n*/ { id: 'Address' },
@@ -63,7 +65,7 @@ const SITE = {
   loadLater: /*i18n*/ { id: 'You can add it later. The Wiring step needs it.' },
   loadWrong: /*i18n*/ { id: 'Type a load above 0, up to {most} kW, or leave it empty.' },
   nextRoof: /*i18n*/ { id: 'Next: you draw the roof.' },
-  nextLand: /*i18n*/ { id: 'Next: you draw the land boundary.' },
+  nextLand: /*i18n*/ { id: 'Next: you draw the land as a roof.' },
   needsLocation: /*i18n*/ { id: 'Set the location first.' },
   cancel: /*i18n*/ { id: 'Cancel' },
   start: /*i18n*/ { id: 'Start design' },
@@ -172,10 +174,6 @@ export function siteDetailsWords(
 const DESIGN = {
   named: /*i18n*/ { id: 'Design {number}' },
   holdingTitle: /*i18n*/ { id: 'The studio opens here' },
-  holdingRoof: /*i18n*/ { id: 'The next step is to draw the roof. That step is being built.' },
-  holdingLand: /*i18n*/ {
-    id: 'The next step is to draw the land boundary. That step is being built.',
-  },
   needsSite: /*i18n*/ { id: 'Set the location of the site first.' },
   editSite: /*i18n*/ { id: 'Site details' },
   backToLead: /*i18n*/ { id: 'Back to the lead' },
@@ -189,11 +187,7 @@ export function designPageWords(t: T) {
     /** "Design 2". */
     named: (ordinal: number) => t(DESIGN.named, { number: ordinal }),
     holdingTitle: t(DESIGN.holdingTitle),
-    /** What comes next for a design with a place — the roof, or the land — or that it needs one. */
-    holdingLine: (mount: string, located: boolean) => {
-      if (!located) return t(DESIGN.needsSite);
-      return t(mount === 'ground' ? DESIGN.holdingLand : DESIGN.holdingRoof);
-    },
+    needsSite: t(DESIGN.needsSite),
     editSite: t(DESIGN.editSite),
     backToLead: t(DESIGN.backToLead),
   };

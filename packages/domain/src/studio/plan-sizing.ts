@@ -3,7 +3,7 @@ import type { GroundPoint } from './ground';
 import { PICTURE_METRES_PER_UNIT_MAX, PICTURE_METRES_PER_UNIT_MIN } from './own-picture';
 import { planOutlineCorners } from './plan-outline';
 import { type EditResult, faultOf } from './roof-check';
-import { LENGTH_MAX_M, LENGTH_MIN_M } from './roof-length';
+import { CIRCLE_MIN_M, LENGTH_MAX_M, LENGTH_MIN_M } from './roof-length';
 import { roofPlaced } from './roof-move';
 import { ridersPastReach, ridersSizedWith } from './roof-riders';
 import {
@@ -15,7 +15,7 @@ import {
 } from './roof-shape';
 
 /**
- * A plan laid at our guess — a PDF at 1:100 (DONE WHEN part d): the first length typed
+ * A plan laid at our guess — a PDF at 1:100: the first length typed
  * on a roof made from it sizes the plan and every roof made from it, so their lengths are the plan's,
  * and the picture under them never moves.
  */
@@ -68,12 +68,18 @@ export function planSizedByLength(
   edge: number,
   metres: number,
   trust: SetEdgeTrust,
+  /** A circle's width as it stands: that is what is set, and all its sides are as told. */
+  acrossM?: number,
 ): EditResult {
+  if (acrossM !== undefined && metres < CIRCLE_MIN_M) {
+    return { kind: 'refused', refusal: 'circle_small' };
+  }
   if (metres < LENGTH_MIN_M) return { kind: 'refused', refusal: 'too_short' };
   if (metres > LENGTH_MAX_M) return { kind: 'refused', refusal: 'too_long' };
   const plan = document.plan;
   const roof = document.roofs[roofIndex];
-  const traced = roof === undefined ? 0 : (edgeLengths(roof.corners)[edge] ?? 0);
+  const traced = acrossM ?? edgeLengths(roof?.corners ?? [])[edge] ?? 0;
+  const told = (i: number, j: number) => i === roofIndex && (acrossM !== undefined || j === edge);
   if (plan == null || roof === undefined || traced <= 0) {
     return { kind: 'refused', refusal: 'scale_out_of_range' };
   }
@@ -94,7 +100,7 @@ export function planSizedByLength(
     planRoofs.includes(i)
       ? {
           ...roofPlaced(r, scaled),
-          edges: r.edges.map((_, j) => (i === roofIndex && j === edge ? trust : ('plan' as const))),
+          edges: r.edges.map((_, j) => (told(i, j) ? trust : ('plan' as const))),
         }
       : r,
   );

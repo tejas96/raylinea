@@ -112,12 +112,8 @@ export {
   draftGhost,
   draftTap,
 } from './roof-draw';
-export {
-  cornerAdded,
-  cornerDragged,
-  cornerNearest,
-  cornerRemoved,
-} from './roof-edit';
+export type { DrawnFrom } from './roof-drawn-from';
+export { cornerAdded, cornerDragged, cornerNearest, cornerRemoved } from './roof-edit';
 export {
   type EntryRead,
   entryMetres,
@@ -128,6 +124,8 @@ export {
   type LengthEntry,
   type LengthInHand,
   type LengthSlide,
+  lengthAlsoM,
+  lengthIsAcross,
   lengthSizesPlan,
   lengthSlide,
   lengthTypedOf,
@@ -201,8 +199,10 @@ export {
   snapTargetsOf,
 } from './roof-snap';
 export { gripCorner, roofStepAfter } from './roof-step';
+export type { DrawFirst } from './roof-step-lines';
 export {
   type CornerRef,
+  picksPart,
   ROOF_STEP_START,
   type RoofGrip,
   type RoofStepEvent,
@@ -237,22 +237,24 @@ export {
 export {
   type SizeCardArrival,
   sizeCardOnArrival,
-  TYPED_SIDES,
   TYPED_SLIDE_MAX_M,
   TYPED_SLIDE_MIN_M,
-  type TypedPlace,
   type TypedRefusal,
   type TypedResult,
-  type TypedSide,
   type TypedSize,
-  typedCorners,
   typedInUnits,
   typedPair,
-  typedPlaceOf,
   typedResult,
   typedRoof,
   typedStart,
 } from './roof-type';
+export {
+  TYPED_SIDES,
+  type TypedPlace,
+  type TypedSide,
+  typedCorners,
+  typedPlaceOf,
+} from './roof-type-place';
 export * from './scene-detail';
 export * from './screen-point';
 export { boxesMeet, screenRoomOf } from './screen-room';
@@ -286,6 +288,7 @@ export {
 } from './sun-chart-axis';
 export * from './sun-light';
 export { type SunViewAsk, type SunViewPose, sunViewOf, VIEW_TILT_PANELS } from './sun-view';
+export * from './tag-place';
 export { topTagSpot, topTagSpotsOf } from './top-tag-spot';
 export * from './true-place';
 export * from './undo-slots';

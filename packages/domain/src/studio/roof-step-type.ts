@@ -1,7 +1,11 @@
 import type { MeasurementSystem } from '../format/pack';
 import type { StudioDocument } from './document';
+import type { GroundPoint } from './ground';
+import { type DrawnFrom, meetingDrawn } from './roof-drawn-from';
+import { placedAt } from './roof-place';
 import {
   idle,
+  type PlacingAsked,
   type RoofStepEvent,
   type RoofStepOutcome,
   type RoofStepState,
@@ -25,7 +29,13 @@ export function typingOpened(
 ): RoofStepOutcome {
   const fromDrawing = state.kind === 'drawing' && state.corners.length === 0;
   if (state.kind !== 'idle' && !fromDrawing) return stay(state);
-  return stay({ kind: 'typing', ...typedStart(document.roofs, event.start, event.system) });
+  const drawn = state.kind === 'drawing' ? state.from : undefined;
+  // A thing's size is its own: once its outline is wiped, a typed roof is a new one beside it.
+  const from = drawn?.as === 'stair_room' ? drawn : undefined;
+  // A stair room stands on a roof.
+  const onRoof = from !== undefined;
+  const size = typedStart(document.roofs, from?.size ?? event.start, event.system, onRoof);
+  return stay({ kind: 'typing', ...size, ...(from === undefined ? {} : { from }) });
 }
 
 export function typingEntered(
@@ -64,8 +74,13 @@ export function typingPlaced(
 ): RoofStepOutcome {
   const result = typedResult(state, document, event.system);
   if (result.kind !== 'ready') return stay(state);
+  const { placing } = event;
   // The first roof keeps the picture it stands on, as a drawn one does.
   const first = document.roofs.length === 0 && document.drawnOn === null;
+  const on = { ...document, drawnOn: first ? event.stamp : document.drawnOn };
+  if (state.from !== undefined && placing !== undefined) {
+    return partPlaced(result.corners, { state, from: state.from }, { ...event, placing }, on);
+  }
   return {
     state: idle(
       {
@@ -75,10 +90,24 @@ export function typingPlaced(
       },
       document.roofs.length,
     ),
-    commit: {
-      ...document,
-      roofs: [...document.roofs, typedRoof(result.corners, event.id, state.set)],
-      drawnOn: first ? event.stamp : document.drawnOn,
-    },
+    commit: { ...on, roofs: [...on.roofs, typedRoof(result.corners, event.id, state.set)] },
+  };
+}
+
+/** A stair room of a typed size stands on its roof, as one drawn there does. */
+function partPlaced(
+  corners: readonly GroundPoint[],
+  { state, from }: { readonly state: Typing; readonly from: DrawnFrom },
+  { id, placing }: { readonly id: string; readonly placing: PlacingAsked },
+  document: StudioDocument,
+): RoofStepOutcome {
+  const { meet, ...rest } = placing;
+  const index = document.roofs.length;
+  const drawn = typedRoof(corners, id, state.set);
+  const meeting = meetingDrawn(meet(corners), from);
+  const { roof, became } = placedAt(document, drawn, index, { ...rest, meeting }, from);
+  return {
+    state: idle({ kind: 'closed', became }, index),
+    commit: { ...document, roofs: [...document.roofs, roof] },
   };
 }

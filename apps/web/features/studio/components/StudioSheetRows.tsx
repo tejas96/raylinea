@@ -1,14 +1,14 @@
 'use client';
 import type { StudioScreen } from '@raylinea/data/react';
-import type { RoofSheetRows, RoofSheetView } from '@raylinea/domain';
+import type { RoofSheetRows, RoofSheetView, SidesOwn } from '@raylinea/domain';
 import { Button, Pressable, SegmentedControl, Switch, useFormat } from '@raylinea/ui';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { StudioFacesRow } from './StudioFaceRows';
 import { StudioKindChips } from './StudioKindChips';
 import { StudioShapePicture } from './StudioShapePicture';
 import { HeightRow } from './StudioSheetHeight';
-import { NumberRow, type SheetFacts, SheetRow } from './StudioSheetRow';
-import { StudioStairsRow } from './StudioStairsRow';
+import { NumberRow, type SheetFacts, SheetRow, SidesOwnLine } from './StudioSheetRow';
+import { StudioOutsideStairsRow, StudioStairsRow } from './StudioStairsRow';
 
 type ShapeRow = NonNullable<RoofSheetRows['shape']>;
 
@@ -61,10 +61,16 @@ function SlopeRows({ facts, rows }: { facts: SheetFacts; rows: RoofSheetRows }) 
         shown={slope.number}
         label={words.rowNumber('slope', lower)}
         waits={slope.waits}
+        own={rows.sidesOwn.slope}
       />
       {slope.way === null ? null : (
-        <p className="hg-sheet-line">{words.slopeWay(slope.way, ridge)}</p>
+        <p className="hg-sheet-line">{words.slopeWay(slope.way, ridge, shape?.is ?? 'gable')}</p>
       )}
+      <SidesOwnLine
+        facts={facts}
+        shown={{ key: 'eave', unit: 'metres' }}
+        own={rows.sidesOwn.eave}
+      />
       {slope.lowAgainst === null ? null : (
         <p className="hg-sheet-line" data-waits="true">
           {words.lowAgainst(slope.lowAgainst)}
@@ -87,12 +93,21 @@ type ParapetRow = NonNullable<RoofSheetRows['parapet']>;
 
 /**
  * The Parapet row: its switch on the row's own line, so a parapet all round is one tap once the
- * sheet is open (E115). While a wall stands, everything about it shows under the switch in one
+ * sheet is open. While a wall stands, everything about it shows under the switch in one
  * box — what it is built as first, as it decides the rows under it, then its height, a wall's
  * thickness and where the lengths were measured; with no wall, nothing about one shows. Switched
  * on, the box scrolls into view. A reader sees the same rows with their values.
  */
-function ParapetRows({ facts, parapet }: { facts: SheetFacts; parapet: ParapetRow }) {
+function ParapetRows({
+  facts,
+  parapet,
+  own,
+}: {
+  facts: SheetFacts;
+  parapet: ParapetRow;
+  /** The sides whose parapet has a height of its own. */
+  own: SidesOwn | undefined;
+}) {
   const { studio, words } = facts;
   const editable = studio.editing.kind === 'editor';
   // The switch was just turned on: the box it opens scrolls into view once it stands.
@@ -141,6 +156,7 @@ function ParapetRows({ facts, parapet }: { facts: SheetFacts; parapet: ParapetRo
             label={words.rowNumber('parapet_height')}
             waits={parapet.waits}
             asksRight={parapet.waits}
+            own={own}
           />
           {parapet.thickness === null ? null : (
             <NumberRow
@@ -267,22 +283,39 @@ export function StudioSheetRows({
         </SheetRow>
       )}
       <StudioFacesRow facts={facts} rows={rows} />
-      {/* A hole has no height of its own: it is open down to the floor below. */}
+      {/* A hole, and a sloped dormer, has no height of its own to set. */}
       {sheet.hasHeight ? (
         <HeightRow facts={facts} rows={rows} sheet={sheet} entry={heightEntry} />
       ) : null}
+      {rows.coveredBy === null ? null : (
+        <p className="hg-sheet-line">{words.coveredBy(rows.coveredBy)}</p>
+      )}
       <SlopeRows facts={facts} rows={rows} />
       {rows.extras.map((shown) => (
         <NumberRow key={shown.key} facts={facts} shown={shown} label={words.rowNumber(shown.key)} />
       ))}
+      {rows.upperSteeper ? <p className="hg-sheet-line">{words.upperSteeper}</p> : null}
       {rows.overhang === null ? null : (
-        <NumberRow facts={facts} shown={rows.overhang} label={words.rowNumber('overhang')} />
+        <NumberRow
+          facts={facts}
+          shown={rows.overhang}
+          label={words.rowNumber('overhang')}
+          own={rows.sidesOwn.overhang}
+        />
       )}
       {rows.setback === null ? null : (
-        <NumberRow facts={facts} shown={rows.setback} label={words.rowNumber('setback')} />
+        <NumberRow
+          facts={facts}
+          shown={rows.setback}
+          label={words.rowNumber('setback')}
+          own={rows.sidesOwn.setback}
+        />
       )}
       {rows.gapLeavesNone ? <GapLeavesNone words={words} /> : null}
-      {parapet === null ? null : <ParapetRows facts={facts} parapet={parapet} />}
+      {parapet === null ? null : (
+        <ParapetRows facts={facts} parapet={parapet} own={rows.sidesOwn.parapet_height} />
+      )}
+      {rows.stairsSkipped ? <StudioOutsideStairsRow facts={facts} roof={rows.roof} /> : null}
       <StudioStairsRow facts={facts} room={rows.roof} row={rows.stairs} />
     </>
   );

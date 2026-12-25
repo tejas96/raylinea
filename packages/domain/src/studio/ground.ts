@@ -146,7 +146,7 @@ export function groundWayOf(screenEast: number, screenNorth: number, turn: numbe
   };
 }
 
-/** A stored point is kept to the centimetre (E032): the stored design stays small at the cap. */
+/** A stored point is kept to the centimetre: the stored design stays small at the cap. */
 const CM = 100;
 export const toCentimetre = (point: GroundPoint): GroundPoint => ({
   east: Math.round(point.east * CM) / CM,

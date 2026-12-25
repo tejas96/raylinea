@@ -11,9 +11,9 @@ import type { GroundPoint } from './ground';
 import { PICTURE_METRES_PER_UNIT_MAX, PICTURE_METRES_PER_UNIT_MIN } from './own-picture';
 import { placesShownOf, shiftsStepped } from './picture-places';
 import type { PictureChoice } from './pictures';
-import { type EditResult, faultOf, roofAt, withRoof } from './roof-check';
+import { type EditRefusal, type EditResult, faultOf, roofAt, withRoof } from './roof-check';
 import { SQUARE_EXACT_DEGREES } from './roof-draw';
-import { edgeToCentimetre } from './roof-length-centimetre';
+import { edgeToCentimetre, toCm } from './roof-length-centimetre';
 import { roofCornersMoved } from './roof-line-follow';
 import { roofPlaced } from './roof-move';
 import { ridersPastReach, ridersSizedWith } from './roof-riders';
@@ -21,17 +21,21 @@ import { between, CORNER_GAP_M, cornerAfter, cornerAngle, edgeLengths } from './
 
 /**
  * A roof edge's true length: the first on a roof traced on the picture sizes
- * the picture and every roof traced on it; any other fixes only its own edge, and never changes a
- * length a person set.
+ * the picture and every roof traced on it; any other moves its own edge, with the sides next to it,
+ * and names the one length a person set that would change with it.
  */
 
 /** A true length may be no shorter than the gap between two corners, and no longer than 999 m. */
 export const LENGTH_MIN_M = CORNER_GAP_M;
 export const LENGTH_MAX_M = 999;
+/** The narrowest circle that still has round sides: its pieces keep the gap two corners need. */
+export const CIRCLE_MIN_M = 1;
 /** A typed length this far off the traced one asks once before it is used. */
 export const LENGTH_ASK_SHARE = 0.25;
 /** Two lengths within a millimetre are one: a typed length "holds" within it. */
 const HOLD_M = 1e-3;
+/** Two sides across from each other are as long within this: a save keeps corners to the centimetre. */
+const TWIN_M = 0.015;
 
 /**
  * A roof traced on a picture: only its lengths size the picture. A roof typed, or drawn on the bare
@@ -162,11 +166,12 @@ function pictureSized(
  * The first true length: every corner of every roof, and the picture, stretched `k` times about
  * the pin; refused when the picture would stretch past five times or shrink past a fifth.
  */
-function firstLengthSet(
+export function firstLengthSet(
   document: StudioDocument,
   roofIndex: number,
   edges: readonly RoofEdgeTrust[],
-  set: { readonly edge: number; readonly metres: number; readonly k: number },
+  /** The edge set, which reads as set to the centimetre; `null` for a circle's width, which is no one edge. */
+  set: { readonly edge: number | null; readonly metres: number; readonly k: number },
 ): EditResult {
   const { k } = set;
   const on = roofAt(document, roofIndex).tracedOn;
@@ -177,7 +182,9 @@ function firstLengthSet(
   const roofs = document.roofs.map((r, i) => {
     const placed = stretches(r, on) ? roofPlaced(r, (corner) => scaledAboutPin(corner, k)) : r;
     if (i !== roofIndex) return placed;
-    const corners = edgeToCentimetre(r.corners, placed.corners, set.edge, set.metres);
+    if (set.edge === null) return { ...placed, edges };
+    const { edge, metres } = set;
+    const corners = edgeToCentimetre(r.corners, placed.corners, { edge, metres });
     // The lines on it follow its corners to the centimetre the length is kept to.
     return { ...roofCornersMoved(placed, corners), edges };
   });
@@ -222,10 +229,64 @@ function firstLengthSet(
 }
 
 /**
+ * The one other set length a length changes with it. `twin`: the side across, which was as long and
+ * stays as long: a rectangle's two long sides. Else that side gets a length of its own, which only
+ * the person may say yes to.
+ */
+interface LengthMoves {
+  readonly side: number;
+  readonly twin: boolean;
+}
+
+/** The design with a length set, and the other set length that changes with it; or why it is not set. */
+export type LengthResult =
+  | {
+      readonly kind: 'done';
+      readonly document: StudioDocument;
+      readonly moves: LengthMoves | null;
+    }
+  | { readonly kind: 'refused'; readonly refusal: EditRefusal };
+
+/** The other set lengths that change as edge `edge` goes from `before` to `after`. */
+function heldMoved(
+  roof: Roof,
+  edge: number,
+  before: readonly number[],
+  after: readonly number[],
+): LengthMoves[] {
+  const same = (lengths: readonly number[], side: number) =>
+    Math.abs((lengths[side] ?? 0) - (lengths[edge] ?? 0)) <= TWIN_M;
+  return roof.edges.flatMap((trust, side) => {
+    const moved = Math.abs((after[side] ?? 0) - (before[side] ?? 0)) > HOLD_M;
+    if (side === edge || !lengthHeld(trust) || !moved) return [];
+    return [{ side, twin: same(before, side) && same(after, side) }];
+  });
+}
+
+/**
+ * The sides' trust after a length: the set one as told. Its twin is typed, as the person gave the
+ * length for both: nobody measured it, and no plan holds it. A side that got a length of its own is
+ * nobody's any more.
+ */
+function trustAfter(
+  roof: Roof,
+  edge: number,
+  trust: SetEdgeTrust,
+  moves: LengthMoves | null,
+): RoofEdgeTrust[] {
+  return roof.edges.map((was, side) => {
+    if (side === edge) return trust;
+    if (side !== moves?.side) return was;
+    return moves.twin ? 'typed' : 'traced';
+  });
+}
+
+/**
  * A true length for one edge. The first in a design sizes the picture and every roof on it about the
- * pin. A later one changes only its own edge, from its middle; when that would change a typed or
- * measured length elsewhere, one end stays and the other takes the change; when neither can, it is
- * refused naming the length that blocks.
+ * pin. A later one moves its own edge from its middle, and at a square corner the side next to it;
+ * when that would change a set length elsewhere, one end stays and the other takes the change. Where
+ * every way changes one, the length is set the way that changes fewest and names it (`moves`): the
+ * caller asks the person.
  */
 export function lengthSet(
   document: StudioDocument,
@@ -233,36 +294,46 @@ export function lengthSet(
   edge: number,
   metres: number,
   trust: SetEdgeTrust,
-): EditResult {
+): LengthResult {
   if (metres < LENGTH_MIN_M) return { kind: 'refused', refusal: 'too_short' };
   if (metres > LENGTH_MAX_M) return { kind: 'refused', refusal: 'too_long' };
   const roof = roofAt(document, roofIndex);
-  const edges = roof.edges.map((t, i) => (i === edge ? trust : t));
   const traced = edgeLengths(roof.corners)[edge] ?? 0;
   if (lengthSizesPicture(document, roofIndex)) {
-    return firstLengthSet(document, roofIndex, edges, { edge, metres, k: metres / traced });
+    const edges = trustAfter(roof, edge, trust, null);
+    const first = firstLengthSet(document, roofIndex, edges, { edge, metres, k: metres / traced });
+    return first.kind === 'done' ? { ...first, moves: null } : first;
   }
   const before = edgeLengths(roof.corners);
-  let blocking: number | null = null;
-  for (const way of LENGTH_WAYS) {
+  const ways = LENGTH_WAYS.map((way) => {
     const corners = stretched(roof.corners, edge, metres, way);
-    const after = edgeLengths(corners);
-    const held = roof.edges.findIndex(
-      (t, i) =>
-        i !== edge && lengthHeld(t) && Math.abs((after[i] ?? 0) - (before[i] ?? 0)) > HOLD_M,
-    );
-    if (held !== -1) {
-      blocking ??= held;
-      continue;
-    }
-    const fault = faultOf(corners);
-    if (fault !== null) return { kind: 'refused', refusal: fault };
-    const kept = edgeToCentimetre(roof.corners, corners, edge, metres);
-    return {
-      kind: 'done',
-      // The lines on the roof follow the corners the length moved (the pencil plan's 4.3).
-      document: withRoof(document, roofIndex, { ...roofCornersMoved(roof, kept), edges }),
-    };
-  }
-  return { kind: 'refused', refusal: 'held_length', edge: blocking ?? edge };
+    const moved = heldMoved(roof, edge, before, edgeLengths(corners));
+    return { corners, moved, asks: moved.filter((side) => !side.twin).length };
+  });
+  // The first of the ways that ask for fewest: from the middle, where that asks for none.
+  const { corners, moved } = ways.reduce((best, way) => (way.asks < best.asks ? way : best));
+  const fault = faultOf(corners);
+  if (fault !== null) return { kind: 'refused', refusal: fault };
+  const moves = moved.find((side) => !side.twin) ?? moved[0] ?? null;
+  // The other sides the person set, which this length does not change, read on as they did.
+  const holds = roof.edges.flatMap((was, side) =>
+    side === edge || !lengthHeld(was) || moved.some((other) => other.side === side)
+      ? []
+      : [{ edge: side, metres: toCm(before[side] ?? 0) }],
+  );
+  const set = { edge, metres };
+  const kept = edgeToCentimetre(roof.corners, corners, set, holds);
+  // The side across reads the same length too, to the centimetre.
+  const both = moves?.twin
+    ? edgeToCentimetre(roof.corners, kept, { edge: moves.side, metres }, [set, ...holds])
+    : kept;
+  return {
+    kind: 'done',
+    // The lines on the roof follow the corners the length moved.
+    document: withRoof(document, roofIndex, {
+      ...roofCornersMoved(roof, both),
+      edges: trustAfter(roof, edge, trust, moves),
+    }),
+    moves,
+  };
 }

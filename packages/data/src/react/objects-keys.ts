@@ -1,9 +1,9 @@
 import type { ObjectsScreen } from './objects-screen-view';
 
 /**
- * What Enter does in the Objects step (chunk 6): the main act of what is in hand —
+ * What Enter does in the Objects step: the main act of what is in hand —
  * Rows' Place, Mirror's or Best spot's Place, the slim pill's Place for a kind waiting, a found
- * thing's Keep (Go to Roof for a stair or lift room); `null` with none, or for a reader.
+ * thing's Keep (Go to Roof for a stair room); `null` with none, or for a reader.
  */
 export function objectsEnterOf(
   screen: Pick<ObjectsScreen, 'state' | 'picked' | 'previewCount' | 'aimed' | 'moves'>,

@@ -8,10 +8,10 @@ import { type RoofFacts, roofFloorM, roofHasWalls, roofOwnHeightM, roofTopsM } f
 import { roofSkinOf } from './roof-look';
 import type { EdgeStretch } from './roof-open-edges';
 import { type FlatShape, farFromEdge, shapeOf, shared, without } from './roof-polygons';
-import type { RoofScene, ScenePrism, SceneWall } from './roof-scene';
+import type { RoofLevel, RoofScene, ScenePrism, SceneWall } from './roof-scene';
 import { parapetPrisms } from './roof-scene-parapets';
 import { type SlopedTop, slopedTops } from './roof-scene-slopes';
-import { wallsToRoof } from './roof-scene-walls';
+import { rimOf, wallsToRoof } from './roof-scene-walls';
 import { between, cornerAfter, cornerBefore, pointInside } from './roof-shape';
 import { farFrom } from './roof-sight';
 import { across, dot, unit } from './roof-snap-lines';
@@ -280,7 +280,7 @@ function levelsOf(
   document: StudioDocument,
   facts: RoofFacts,
   grounds: readonly number[],
-): RoofScene['levels'] {
+): readonly RoofLevel[] {
   const tops = roofTopsM(document, facts);
   return document.roofs.map((roof, index) => {
     const topM = (tops[index] ?? 0) + (grounds[index] ?? 0);
@@ -303,7 +303,7 @@ export function roofSceneOf(
   const levels = levelsOf(document, facts, grounds);
   const tops = slopedTops(document, worked, levels);
   const parts = document.roofs.map((roof, index) => {
-    const { footM, topM } = levels[index] as RoofScene['levels'][number];
+    const { footM, topM } = levels[index] as RoofLevel;
     const at = { roof, index, footM, topM };
     return roofParts(document, facts, worked, at, tops[index] ?? null);
   });
@@ -311,7 +311,12 @@ export function roofSceneOf(
     prisms: parts.flatMap((part) => part.prisms),
     faces: parts.flatMap((part) => part.faces),
     walls: parts.flatMap((part) => part.walls),
-    levels,
+    levels: document.roofs.map((roof, index) => {
+      const level = levels[index] as RoofLevel;
+      const eaveM = tops[index]?.eaveM ?? level.topM;
+      const faces = worked.built[index]?.faces ?? [];
+      return { ...level, ...rimOf(roof.corners, eaveM, faces) };
+    }),
     skins: document.roofs.map((roof) => roofSkinOf(roof, document.flatRoofs)),
   };
 }

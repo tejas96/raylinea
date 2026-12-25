@@ -6,7 +6,7 @@ import { roofKindOf, roofSidesOf } from './roof-kind';
 import { type RoofFacts, roofShapeNow, roofSloped } from './roof-levels';
 import type { RoofShape } from './roof-material';
 import type { EdgeStretch } from './roof-open-edges';
-import { gapLeavesNone, nameOf, ONE_WAY } from './roof-sheet-build';
+import { gapLeavesNone, nameOf, ONE_WAY } from './roof-sheet-parts';
 import type { SideRole, SideSheetRows, SideWallWhy } from './roof-sheet-rows';
 import { formPicksOf, glassSideOf, lowSideOf, sideBearing } from './roof-slope-way';
 import { roofNumberOf } from './roof-values';

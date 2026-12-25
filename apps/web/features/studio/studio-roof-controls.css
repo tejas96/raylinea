@@ -276,7 +276,8 @@
 }
 
 /* A length that gave way, or not yet laid: unseen and untouchable, its size kept for the layout. */
-.hg-roof-label[data-unseen="true"] {
+.hg-roof-label[data-unseen="true"],
+.hg-roof-curve-len[data-unseen="true"] {
   visibility: hidden;
 }
 

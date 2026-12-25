@@ -184,7 +184,8 @@ function answerTo(
  * lies off the screen, and then by the smallest move; one too big to fit at this zoom, and every
  * other frame, is posed (`pose`, flown to or set at once). A move asked while the view's middle
  * still glides rides with it. Once the view is the person's own, an ask that only makes room never
- * poses it: what it asks for slides into the room at the zoom there is (`cameraAnswer`).
+ * poses it: what it asks for slides into the room at the zoom there is (`cameraAnswer`). Gives back
+ * the way to pose a view of the person's own asking as a frame is posed, for the room as it is now.
  */
 export function useFrameOn(
   asked: CameraFrame,
@@ -192,7 +193,7 @@ export function useFrameOn(
   view: FrameView,
   returned: RefObject<boolean>,
   pose: (move: boolean) => void,
-): void {
+): (pose: (move: boolean) => void) => void {
   const frameOn = asked.on;
   const riding = useRef<(() => void) | null>(null);
   // A frame asked while the picture still has its old size waits for its new one (`resizing`).
@@ -226,6 +227,10 @@ export function useFrameOn(
     waiting.current = false;
     frame();
   }, [size.width, size.height, free.wide, free.high]);
+  return (own) => {
+    riding.current?.();
+    riding.current = posed(controls.current, view, own);
+  };
 }
 
 /**

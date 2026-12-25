@@ -186,7 +186,7 @@ function PlacingPill({
 }
 
 /**
- * A found thing still glass: Remove and Keep. A found stair or lift room is the Roof step's: Go to
+ * A found thing still glass: Remove and Keep. A found stair room is the Roof step's: Go to
  * Roof, never Keep. A full design keeps no more: Keep is put away, Go to Roof stays.
  */
 function FoundBar({

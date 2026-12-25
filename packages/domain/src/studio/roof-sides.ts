@@ -1,4 +1,4 @@
-import type { Roof } from './document';
+import type { Roof, RoofEdgeTrust } from './document';
 import type { GroundPoint } from './ground';
 import { curvesWithCorner, curvesWithoutCorner } from './roof-curves';
 import type { RoofCurve, RoofSide } from './roof-parts';
@@ -52,6 +52,14 @@ export function roofWithCorner(
       : [side, plain(side)];
     return [...sides.slice(0, edge), ...halves, ...sides.slice(edge + 1)];
   });
+}
+
+/** A corner put in on side `side`, at `at`, as `roofWithCorner` splits it: both halves are traced. */
+export function roofSidePut(roof: Roof, side: number, at: GroundPoint): Roof {
+  const corners = [...roof.corners.slice(0, side + 1), at, ...roof.corners.slice(side + 1)];
+  const halves: RoofEdgeTrust[] = ['traced', 'traced'];
+  const edges = [...roof.edges.slice(0, side), ...halves, ...roof.edges.slice(side + 1)];
+  return roofWithCorner(roof, side, at, { corners, edges });
 }
 
 /** How far along the joined side a point of the two old sides lies, kept on the side. */
@@ -117,6 +125,19 @@ export function roofWithoutCorner(
         : { stairsAt: alongJoined(stood, start, end), stairsBy: kept.stairsBy ?? gone.stairsBy };
     const joined: RoofSide = { ...settings, ...marksJoined(kept, gone), ...stairs };
     return sides.map((side, i) => (i === before ? joined : side)).filter((_, i) => i !== corner);
+  });
+}
+
+/** Side `side` and its first corner taken out, as `roofWithoutCorner` joins them: the joined side is traced. */
+export function roofSideTaken(roof: Roof, side: number): Roof {
+  const count = roof.corners.length;
+  const before = (side - 1 + count) % count;
+  const edges = roof.edges
+    .map((trust, i): RoofEdgeTrust => (i === before ? 'traced' : trust))
+    .filter((_, i) => i !== side);
+  return roofWithoutCorner(roof, side, {
+    corners: roof.corners.filter((_, i) => i !== side),
+    edges,
   });
 }
 

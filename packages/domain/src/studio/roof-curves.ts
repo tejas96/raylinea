@@ -2,7 +2,7 @@ import type { Roof } from './document';
 import { ROOF_CURVE_SIDES_MIN, type RoofCurve } from './roof-parts';
 
 /**
- * A roof's round sides as a reader takes them (the pencil plan's 4.4, release 1):
+ * A roof's round sides as a reader takes them:
  * the corners stay the roof's shape, and the mark says which sides are one curve. Every reader
  * accepts the mark before any studio writes it. A mark that no longer fits the corners — one an
  * older studio left as it changed them — reads as none, and the corners stand as they are.
@@ -28,6 +28,14 @@ export function roofCurvesOf(roof: Roof): readonly RoofCurve[] {
   if (!fits) return [];
   const covered = curves.flatMap((curve) => coveredBy(curve, count));
   return new Set(covered).size === covered.length ? curves : [];
+}
+
+/** A curve all round the roof: a circle, its first corner its last. */
+export const curveFull = (roof: Roof, curve: RoofCurve) => curve.sides === roof.corners.length;
+
+/** The curve of a roof that is one circle; `null` for any other roof. */
+export function circleOf(roof: Roof): RoofCurve | null {
+  return roofCurvesOf(roof).find((curve) => curveFull(roof, curve)) ?? null;
 }
 
 /**

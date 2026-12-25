@@ -5,6 +5,7 @@ import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Chip, Pressable, ShellGlyph, Text, useFormat } from '@raylinea/ui';
 import type { PressActs } from '../hooks/use-roof-press';
 import { pointText } from './roof-marks-place';
+import { StudioLengthLabel } from './StudioLengthLabel';
 
 /** The holder's drag handlers, from `useRoofPress`. */
 type Press = (acts: PressActs) => Record<string, unknown>;
@@ -13,9 +14,45 @@ type Press = (acts: PressActs) => Record<string, unknown>;
  * whole tag clear of the handle, whichever way the curve faces. */
 const LENGTH_OUT = 2.5;
 
+/** One round side's length. A circle's width opens the length field, as an edge's length does; a reader only reads it. */
+function CurveLength({
+  view,
+  index,
+  studio,
+  words,
+  units,
+}: {
+  view: RoofMarksView['curves'][number];
+  index: number;
+  studio: SunlessStudio;
+  words: StudioCanvasWords;
+  units: MeasurementSystem;
+}) {
+  const format = useFormat();
+  const length = format.roofLength(view.metres, units, view.about);
+  if (view.full && studio.editing.kind === 'editor' && studio.roofStep.kind !== 'drawing') {
+    return (
+      <span className="hg-roof-curve-len">
+        <StudioLengthLabel
+          text={`⌀ ${length}`}
+          kind={view.trust}
+          label={words.roundAcrossSet(length)}
+          onOpen={() => studio.moves.pickLength(index, view.curve.from)}
+        />
+      </span>
+    );
+  }
+  return (
+    <span className="hg-roof-tag hg-roof-curve-len">
+      <span aria-hidden="true">{`${view.full ? '⌀' : '⌒'} ${length}`}</span>
+      <Text spokenOnly>{view.full ? words.roundAcross(length) : words.roundAlong(length)}</Text>
+    </span>
+  );
+}
+
 /**
- * A roof's round sides (the pencil plan's 4.4): each is one thing — one length at
- * its middle (along it, ⌒; a circle's width across, ⌀), and on the roof picked one handle there:
+ * A roof's round sides: each is one thing — one length at
+ * its middle (along it, ⌒; a circle's width across, ⌀, which a tap sets), and on the roof picked one handle there:
  * drag it out, more round; in, less; onto its chord, a straight side again.
  */
 export function StudioRoofCurves({
@@ -36,12 +73,10 @@ export function StudioRoofCurves({
   /** The roof picked, idle or with this handle in hand: its handles show. */
   picked: boolean;
 }) {
-  const format = useFormat();
   const step = studio.roofStep;
   const held = step.kind === 'dragging' && step.grip.kind === 'curve' && step.grip.roof === index;
   const tools = picked && (step.kind === 'idle' || held);
   return roof.curves.map((view, at) => {
-    const length = format.roofLength(view.metres, units, true);
     const holder = { className: 'hg-roof-at', 'data-at': pointText(view.middle) };
     return (
       <span key={`curve${view.curve.from}-${view.curve.sides}`}>
@@ -51,12 +86,7 @@ export function StudioRoofCurves({
           data-away={tools && !view.full ? pointText(roof.middle) : undefined}
           data-out={tools && !view.full ? LENGTH_OUT : undefined}
         >
-          <span className="hg-roof-tag hg-roof-curve-len">
-            <span aria-hidden="true">{`${view.full ? '⌀' : '⌒'} ${length}`}</span>
-            <Text spokenOnly>
-              {view.full ? words.roundAcross(length) : words.roundAlong(length)}
-            </Text>
-          </span>
+          <CurveLength {...{ view, index, studio, words, units }} />
         </span>
         {tools && !view.full ? (
           <span

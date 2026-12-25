@@ -1,6 +1,7 @@
 import type { GroundPoint } from './ground';
 import type { BuiltFace, FaceCorner, FaceEdge } from './roof-faces';
-import { type FaceToMeet, facesMet } from './roof-faces-meet';
+import { facesMet } from './roof-faces-meet';
+import type { FaceToMeet } from './roof-faces-points';
 import { onRingEdge } from './roof-line-cut';
 import { throughCorners } from './roof-polygon-corners';
 import { type FlatShape, ringAreaM2, shapeArea, shapeOf, shared, without } from './roof-polygons';
@@ -267,7 +268,9 @@ export type HandFace = FaceToMeet;
 
 /**
  * Faces drawn by hand (Any shape), or cut by lines a person traced, standing so they meet where
- * they touch (`roof-faces-meet.ts`). A side on the outline at the face's foot is its eave.
+ * they touch (`roof-faces-meet.ts`). A side on the outline at the face's foot is its eave. Where two
+ * faces stand a step apart the higher one's side is a wall, which closes the step, and the lower
+ * one's runs along it as a valley does.
  */
 export function handFaces(
   outline: readonly GroundPoint[],
@@ -287,6 +290,11 @@ export function handFaces(
       const to = corners[(k + 1) % corners.length] as FaceCorner;
       const middle = { east: (from.east + to.east) / 2, north: (from.north + to.north) / 2 };
       const atFoot = Math.max(from.up, to.up) - foot < SAME_EAVE_M;
+      // Turned round, a side starts at the corner it ended at.
+      const side = ring[anticlockwise ? k : (k + 1) % ring.length] as number;
+      const step = met.steps[side];
+      if (step === 'over') return 'wall';
+      if (step === 'under') return 'valley';
       return atFoot && onRingEdge(outline, middle) ? 'eave' : 'hip';
     });
     return {

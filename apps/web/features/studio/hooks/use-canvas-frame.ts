@@ -17,6 +17,7 @@ import type { OwnView } from './use-own-view';
 import { usePanelsFrame } from './use-panels-frame';
 import { useRoofTops } from './use-roof-tops';
 import { type RowFrame, useCloseRowKept, useRowFrame } from './use-row-frame';
+import { useSideReveal } from './use-side-reveal';
 import { useSteelCardBack, useSteelChangeStood, useSteelViewKept } from './use-steel-card-back';
 import { steelKeepsOne, useSteelFrames } from './use-steel-frames';
 import { useSteelPartReveal } from './use-steel-part-reveal';
@@ -74,6 +75,7 @@ export function useCanvasFrame(
   // A row the camera came close to gives the view back as it is let go.
   const rowKept = useCloseRowKept(rowClose, ownView);
   const thing = useThingReveal(studio, frame, free.bottom);
+  const side = useSideReveal(studio, free);
   const steelPart = useSteelPartReveal(studio, frame, free);
   const steelFrames = useSteelFrames(studio);
   const changeStood = useSteelChangeStood(studio);
@@ -101,7 +103,7 @@ export function useCanvasFrame(
     askOf('goes', studio.own.landed),
     ...[sight, check].map((one) => askOf('goes', one?.ask)),
     askOf(rowKindOf(rowClose), rowClose?.ask),
-    ...[thing, wayUp, steelPart, wiringThing].map((one) => askOf('room', one?.on)),
+    ...[side, thing, wayUp, steelPart, wiringThing].map((one) => askOf('room', one?.on)),
     ...steelFrames.goes.map((one) => askOf('goes', one?.ask)),
     ...steelFrames.rooms.map((one) => askOf('room', one?.ask)),
     askOf('room', cardBack),
@@ -117,7 +119,7 @@ export function useCanvasFrame(
   }, [frameOn, landed, landingDone]);
   const [fit, roofReveal] = useFrameFit(studio, frameOn, [closed, sheetFraming]);
   const reveal =
-    [thing, rowClose?.reveal, wayUp, steelPart, wiringThing, ...steelFrames.reveals].find(
+    [side, thing, rowClose?.reveal, wayUp, steelPart, wiringThing, ...steelFrames.reveals].find(
       (each) => each?.on === frameOn,
     ) ?? roofReveal;
   // Its own box: the road view's house, a thing checked one by one, the row whose panels are changed,
@@ -152,13 +154,14 @@ export function useCanvasFrame(
     ...{ steel: steelKept, wiring: wiringKept, row: rowKept, size: sizeKept },
   });
   const kind = kindOfAsk(asks, frameOn);
+  const sheet = studio.roofSheet?.roof ?? null;
   const asked = useMemo(
     (): CameraFrame => ({
-      ...{ on: frameOn, kind, reveal, kept, house },
+      ...{ on: frameOn, kind, reveal, kept, house, sheet },
       // A thing with a box of its own slides into the room by it, where it has no slide of its own.
       slide: reveal ?? (box === null || frameOn === null ? null : { on: frameOn, box, upM }),
     }),
-    [frameOn, kind, reveal, box, upM, kept, house],
+    [frameOn, kind, reveal, box, upM, kept, house, sheet],
   );
   return { fit, rigFit, asked, free, heldView };
 }

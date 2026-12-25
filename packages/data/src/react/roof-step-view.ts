@@ -1,6 +1,7 @@
 import type {
   CornerRef,
   DraftView,
+  DrawnFrom,
   FocusJob,
   GroundPoint,
   GuideSpan,
@@ -41,11 +42,11 @@ export interface RoofMoves {
   /** Draw a roof: the pencil, Draw myself, Draw on the grid, or + for another roof. */
   draw(): void;
   /**
-   * Draw a roof from these corners, ready for Close shape: a stair or lift room the Objects step
-   * found, its outline from the scan (owner ruling), or `thing`, by id, made a roof. `false` while the
-   * picture is on its way: nothing is drawn yet.
+   * Draw a roof the Objects step began, `from` saying what it is: from these corners, ready for Close
+   * shape — a stair room it found, or a thing made a roof — or from none, a stair room picked from its
+   * + list. `false` while the picture is on its way: nothing is drawn yet.
    */
-  drawFrom(corners: readonly GroundPoint[], thing?: string): boolean;
+  drawFrom(corners: readonly GroundPoint[], from?: DrawnFrom): boolean;
   /** The magnet turned on or off: the pick follows the person to every device. */
   toggleMagnet(): void;
   /** Alt held or let go on a desktop: the magnet rests while it is held. */
@@ -95,17 +96,23 @@ export interface RoofMoves {
    */
   nudgeRoof(roof: number, kind: 'move' | 'turn', x: number, y: number): void;
   removeCorner(): void;
-  /** Finish line: the drawing is a line on the roof it lands on (the pencil plan's 4.1). */
+  /** Finish line: the drawing is a line on the roof it lands on. */
   finishLine(): void;
   /** A tap on a line on a roof picks it; `null` lets it go. */
   pickLine(line: LineRef | null): void;
   /** × on the picked line: it goes, and the faces either side of it are one. */
   removeLine(): void;
-  /** A tap on a face's arrow: the face turns to go down to its next side (the plan's 4.2). */
+  /** The mark of stairs a person placed tapped: its × shows. */
+  pickStairs(roof: number, guess: boolean): void;
+  /** × on the stairs: they go. */
+  removeStairs(): void;
+  /** Delete: what is picked goes — a corner, a line, the stairs — else the roof. */
+  deletePicked(): void;
+  /** A tap on a face's arrow: the face turns to go down to its next side. */
   turnFace(roof: number, face: number): void;
-  /** Round, on the line after a close: the sides on one circle become one round side (4.4). */
+  /** Round, on the line after a close: the sides on one circle become one round side. */
   makeRound(roof: number): void;
-  /** Type the size (part c): the card opens at the market's start size. */
+  /** Type the size: the card opens at the market's start size, or at a stair room's own. */
   typeSize(): void;
   /** A number in the card typed in its box. */
   typeSizeEntry(which: 'length' | 'width', entry: LengthEntry): void;
@@ -122,14 +129,14 @@ export type ClosePlacing = NonNullable<Extract<RoofStepEvent, { kind: 'close' }>
 /** What a close carries beyond its corners: how a roof is placed, or how a face closes onto its roof. */
 export type ClosingWith = Pick<Extract<RoofStepEvent, { kind: 'close' }>, 'placing' | 'face'>;
 
-/** What the kernel works out for lines on a roof, on the design as it stands (the plan's 4.1–4.3). */
+/** What the kernel works out for lines on a roof, on the design as it stands. */
 export interface LineActs {
   readonly finish: Extract<RoofStepEvent, { kind: 'finish_line' }>['finish'];
   readonly removed: Extract<RoofStepEvent, { kind: 'remove_line' }>['removed'];
   /** A line's end in hand, slid toward a spot. */
   readonly endMover: (grip: LineRef & { readonly end: 0 | 1 }) => LineEndMover;
   /** A face turned to go down to its next side. */
-  readonly turned: (roof: number, face: number) => StudioDocument;
+  readonly turned: Extract<RoofStepEvent, { kind: 'turn_face' }>['turned'];
 }
 
 /** A roof's place among the others: its chips, and Copy and Delete from its row. */
@@ -144,7 +151,7 @@ export interface RoofPlaceMoves {
   deleteRoofAt(roof: number): void;
 }
 
-/** The size card (part c) as the screen draws it. */
+/** The size card as the screen draws it. */
 export interface SizeCardView {
   readonly length: LengthEntry;
   readonly width: LengthEntry;
@@ -222,13 +229,20 @@ export interface RoofStepView {
   readonly roundOffer: number | null;
   /** − or + on the length in the box would be refused: the button dims. */
   readonly stepOff: { readonly less: boolean; readonly more: boolean };
-  /** The length in the box: the edge's traced length, the typed one, and whether it sizes all. */
-  /** Type the size's card (part c), while it is open. */
+  /** Type the size's card, while it is open. */
   readonly sizeCard: SizeCardView | null;
+  /**
+   * The length in the box: the traced length of the edge, or of the circle across, the typed one, and
+   * whether it sizes all.
+   */
   readonly lengthBox: {
     readonly traced: number;
     readonly typed: number | null;
     readonly first: boolean;
+    /** The other set length it changes too, as it stands now, in metres: named before Set. */
+    readonly alsoM: number | null;
+    /** It is a circle's width across, and no one edge's. */
+    readonly across: boolean;
     /** The slider's ends, its step and the picture's mark on its track. */
     readonly slide: LengthSlide;
   } | null;

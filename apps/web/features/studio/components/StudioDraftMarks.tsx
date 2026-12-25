@@ -31,8 +31,9 @@ export function StudioDraftMarks({
   onOverFirst: (at: GroundPoint) => void;
 }) {
   const format = useFormat();
-  const inside = draft.ghost ?? draft.spot?.point ?? draft.corners[0];
-  const insideText = inside === undefined ? '' : pointText(inside);
+  const next = draft.ghost ?? draft.spot?.point ?? null;
+  // The outline so far, the next corner with it: each length stands on its outer side.
+  const ring = [...draft.corners, ...(next === null ? [] : [next])].map(pointText).join('|');
   const last = draft.corners.at(-1);
   const outline = draft.corners.map(pointText).join(';');
   return (
@@ -120,7 +121,7 @@ export function StudioDraftMarks({
             // biome-ignore lint/suspicious/noArrayIndexKey: an edge is its place in the draft
             key={`e${i}`}
             className="hg-roof-at"
-            data-edge={`${pointText(edge.from)}|${pointText(edge.to)}|${insideText}`}
+            data-edge={`${pointText(edge.from)}|${pointText(edge.to)}|${ring}`}
           >
             <StudioLengthLabel text={format.roofLength(edge.metres, units, true)} kind="traced" />
           </span>
@@ -138,7 +139,7 @@ export function StudioDraftMarks({
         {draft.stretch !== null && !aiming ? (
           <span
             className="hg-roof-at"
-            data-edge={`${pointText(draft.stretch.from)}|${pointText(draft.stretch.to)}|${insideText}`}
+            data-edge={`${pointText(draft.stretch.from)}|${pointText(draft.stretch.to)}|${ring}`}
           >
             <StudioLengthLabel
               text={format.roofLength(draft.stretch.metres, units, true)}

@@ -45,7 +45,6 @@ function dragOf(studio: SunlessStudio, grip: RoofGrip, at: GroundPoint): PressAc
  */
 function EdgePluses({ facts, away }: { facts: RoofFacts; away: boolean }) {
   const { roof, index, studio, words, press } = facts;
-  const middle = pointText(roof.middle);
   return roof.edges.map((edge, i) => {
     // A round side is one side: no corner is added inside it.
     if (edge.inCurve) return null;
@@ -56,7 +55,7 @@ function EdgePluses({ facts, away }: { facts: RoofFacts; away: boolean }) {
         // biome-ignore lint/suspicious/noArrayIndexKey: an edge is its place in the roof
         key={`plus${i}`}
         className="hg-roof-at"
-        data-edge={`${pointText(edge.from)}|${pointText(edge.to)}|${middle}`}
+        data-edge={`${pointText(edge.from)}|${pointText(edge.to)}`}
         data-plus="true"
         data-away={away}
         {...press(dragOf(studio, grip, at))}

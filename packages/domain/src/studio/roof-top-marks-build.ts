@@ -9,7 +9,7 @@ import { roofNameOf } from './roof-names';
 import { parapetNow } from './roof-open-edges';
 import { lowSideOf } from './roof-slope-way';
 import { sticksOutFarthest } from './roof-sticks-out';
-import type { NoWallWhy, RoofTopMark, SideStretchMark } from './roof-top-marks';
+import type { NoWallWhy, RoofTopMark, SideStretchMark, SlopeMark } from './roof-top-marks';
 import type { RoofsWorked } from './roof-worked';
 
 /** The top view's marks for every roof, from what the kernel worked out for the design. */
@@ -17,6 +17,8 @@ import type { RoofsWorked } from './roof-worked';
 /** A slope's arrow is this long at most, and no longer than a third of its face across, in metres. */
 const ARROW_M = 1.6;
 const ARROW_OF_FACE = 3;
+/** A face below this slope, in degrees, has no way down to show. */
+const FLAT_DEG = 0.05;
 const RADIANS = Math.PI / 180;
 
 const along = (from: GroundPoint, to: GroundPoint, share: number): GroundPoint => ({
@@ -24,8 +26,9 @@ const along = (from: GroundPoint, to: GroundPoint, share: number): GroundPoint =
   north: from.north + (to.north - from.north) * share,
 });
 
-/** A short line down a face through its middle, the way it slopes. */
-function slopeOf(face: BuiltFace): { from: GroundPoint; to: GroundPoint } {
+/** A short line down a face through its middle, the way it slopes; none on a flat one. */
+function slopeOf(face: BuiltFace, at: number): SlopeMark[] {
+  if (face.slopeDeg < FLAT_DEG) return [];
   const count = face.corners.length || 1;
   const middle = {
     east: face.corners.reduce((sum, corner) => sum + corner.east, 0) / count,
@@ -33,10 +36,13 @@ function slopeOf(face: BuiltFace): { from: GroundPoint; to: GroundPoint } {
   };
   const half = Math.min(ARROW_M, Math.sqrt(face.areaM2) / ARROW_OF_FACE) / 2;
   const down = { east: Math.sin(face.downDeg * RADIANS), north: Math.cos(face.downDeg * RADIANS) };
-  return {
-    from: { east: middle.east - down.east * half, north: middle.north - down.north * half },
-    to: { east: middle.east + down.east * half, north: middle.north + down.north * half },
-  };
+  return [
+    {
+      face: at,
+      from: { east: middle.east - down.east * half, north: middle.north - down.north * half },
+      to: { east: middle.east + down.east * half, north: middle.north + down.north * half },
+    },
+  ];
 }
 
 /** A one-way roof's low side against a taller roof's wall: the middle of that side, and the roof. */
@@ -108,7 +114,7 @@ function markOf(
     sticksOutM: out.metres,
     sticksOutAt: out.at,
     faces: hand.map((face) => face.corners.map(({ east, north }) => ({ east, north }))),
-    slopes: (hand.length > 0 ? hand : (worked.built[index]?.faces ?? [])).map(slopeOf),
+    slopes: (hand.length > 0 ? hand : (worked.built[index]?.faces ?? [])).flatMap(slopeOf),
     slopesTurn: hand.length > 0 && handFacesDrawn(roof) === 'whole',
     // A roof with no parapet of its own has none to lose: there is nothing to say why.
     noWall: parapetNow(document, roof, facts).allRound ? (taken[0] ?? null) : null,

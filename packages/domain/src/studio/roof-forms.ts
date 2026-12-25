@@ -174,7 +174,7 @@ function oneRidgeGable(
 }
 
 /** How each side shapes a gable, a hip, a mansard or a gambrel roof. */
-function sidesOf(corners: readonly GroundPoint[], form: RoofForm): SideShape[] {
+export function formSides(corners: readonly GroundPoint[], form: RoofForm): SideShape[] {
   const gabled = form.shape === 'gable' || form.shape === 'gambrel';
   const ends = gabled ? gableEnds(corners, form.turned === true) : [];
   const twoSlopes = form.shape === 'mansard' || form.shape === 'gambrel';
@@ -200,7 +200,7 @@ function sidedRoof(
   form: RoofForm,
   holes: readonly ShapedRing[],
 ): FormedRoof | null {
-  const sides = sidesOf(corners, form);
+  const sides = formSides(corners, form);
   if (sides.every((side) => side.gable)) return null;
   const built = facesFromSides({ corners, sides }, holes);
   if (built === null || built.faces.length === 0) return null;

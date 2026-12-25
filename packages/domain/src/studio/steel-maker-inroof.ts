@@ -50,6 +50,7 @@ const IN_ROOF_ON: ReadonlySet<RoofMaterial> = new Set([
 const KEEP_FROM: ReadonlySet<FaceEdgeKind> = new Set([
   'hip',
   'gable_end',
+  'wall',
   'ridge',
   'break',
   'valley',

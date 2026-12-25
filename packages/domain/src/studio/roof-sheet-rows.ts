@@ -3,7 +3,7 @@ import type { HandFacesDrawn } from './roof-hand-faces';
 import type { RoofSits } from './roof-list';
 import type { RoofMaterial, RoofShape } from './roof-material';
 import type { RoofName } from './roof-names';
-import type { RoofNumberShown } from './roof-numbers';
+import type { RoofNumberShown, SideNumber } from './roof-numbers';
 import type { LengthsMeasured, ParapetBuild, RoofKind } from './roof-parts';
 
 /**
@@ -37,8 +37,7 @@ export interface FloorTick {
   readonly floor: number;
 }
 
-/** Which way a sloped roof runs down, in words: one way, or the ways its faces look. */
-/** A way a slope runs down, as a word and in whole degrees clockwise from north (E097). */
+/** A way a slope runs down, as a word and in whole degrees clockwise from north. */
 export interface WayAt {
   readonly way: CompassWay;
   readonly bearing: number;
@@ -68,6 +67,15 @@ export interface RoofCrossing {
   readonly roof: number;
   readonly name: RoofName;
 }
+
+/** The sides whose own number is another than their roof's: how many, and which where it is one. */
+export interface SidesOwn {
+  readonly count: number;
+  readonly only: { readonly way: CompassWay; readonly value: number } | null;
+}
+
+/** Those sides, by the number they hold; a number with none is left out. */
+export type RoofSidesOwn = Readonly<Partial<Record<SideNumber, SidesOwn>>>;
 
 export interface RoofSheetRows {
   readonly roof: number;
@@ -102,7 +110,9 @@ export interface RoofSheetRows {
     /** The floor its height reads as now: the nearest, within half a storey. */
     readonly floor: FloorTick | null;
   };
-  /** A sloped roof's slope, the way it runs and how high its ridge stands over its low edge. */
+  /** The sloped roof that covers it at this height, so nothing of it shows; `null` where it shows. */
+  readonly coveredBy: RoofName | null;
+  /** A sloped roof's slope, the way it runs and how high its top stands over its low edge. */
   readonly slope: {
     readonly number: RoofNumberShown;
     /**
@@ -117,6 +127,10 @@ export interface RoofSheetRows {
   } | null;
   /** The shape's own numbers: teeth, an upper slope and where it breaks, the raised middle, the valley. */
   readonly extras: readonly RoofNumberShown[];
+  /** Its upper slope is steeper than its lower one: built so, and said. */
+  readonly upperSteeper: boolean;
+  /** Sides that hold a number of their own, told under the roof's row. */
+  readonly sidesOwn: RoofSidesOwn;
   /** How far a sloped roof runs past its walls. */
   readonly overhang: RoofNumberShown | null;
   readonly setback: RoofNumberShown | null;
@@ -144,10 +158,12 @@ export interface RoofSheetRows {
   } | null;
   /** What it crosses now: lit on the model with a tag, each marked to check. */
   readonly crossings: readonly RoofCrossing[];
-  /** A stair room's Stairs row (E120): its sides that may hold them, and where they are. */
+  /** A stair room's Stairs row: its sides that may hold them, and where they are. */
   readonly stairs: StairsRow | null;
+  /** The question where outside stairs reach the roof was skipped, and none stand: its row marks them. */
+  readonly stairsSkipped: boolean;
   /**
-   * An Any-shape roof's Faces row (E082): how far its faces are drawn by hand, and how many it
+   * An Any-shape roof's Faces row: how far its faces are drawn by hand, and how many it
    * keeps; `null` for any other shape.
    */
   readonly faces: { readonly drawn: HandFacesDrawn; readonly count: number } | null;
@@ -224,7 +240,7 @@ export function floorTicks(
 const ON_FLOOR_M = 0.005;
 
 /**
- * The floor a height reads as: the nearest, within half a storey (board G2: a map's 6.1 m is G+1);
+ * The floor a height reads as: the nearest, within half a storey (a map's 6.1 m is G+1);
  * `null` past that, under G or over the top floor.
  */
 export function floorAt(

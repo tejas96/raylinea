@@ -1,14 +1,15 @@
 import { lengthHeld, type RoofEdgeTrust } from './document';
 import { type ScreenBox, screenRoomOf } from './screen-room';
-import { inside, overRoof, type ScreenPoint, standsWithin } from './screen-shapes';
+import { inside, overRoof, readsAsOther, type ScreenPoint, standsWithin } from './screen-shapes';
 
 /**
  * Where each length label sits on the screen. A label lies along its edge,
  * outside the roof, never upside down, at one size at every zoom. An edge too short for its label
  * sends the label farther out, and a label steps out past every corner's touch target, so a tap on
  * it always opens it. Where labels still touch, lengths from the
- * picture give way; a length a person set, a measured one, the active one and one a person tapped
- * to see always show. Everything here is in screen pixels: the screen measures, this decides.
+ * picture give way, and so does every length of a roof not in hand; a length a person set or measured
+ * on the roof in hand steps farther out, and it, the active one and one a person tapped to see always
+ * show. Everything here is in screen pixels: the screen measures, this decides.
  */
 
 export type { ScreenPoint } from './screen-shapes';
@@ -24,10 +25,25 @@ export interface LabelAsk {
   /** Always shown: the length being set, or one a person tapped to see. */
   readonly pinned: boolean;
   /**
+   * A length of a roof not in hand, whoever set it: it gives way where it touches another, or would read
+   * as another roof's.
+   */
+  readonly yields: boolean;
+  /**
    * Kept level, never turned along its edge: the length in hand, whose − and + are pressed. It
    * stands clear of its edge by its own reach across it, and is never sent out.
    */
   readonly level: boolean;
+}
+
+/** What a label is laid as: the length in hand first, then what always shows, the rest, and what yields. */
+const LAID = { inHand: 0, keeps: 1, gives: 2, yields: 3 } as const;
+type Laid = (typeof LAID)[keyof typeof LAID];
+
+function laidAs(ask: LabelAsk): Laid {
+  if (ask.level) return LAID.inHand;
+  if (ask.pinned || (lengthHeld(ask.trust) && !ask.yields)) return LAID.keeps;
+  return ask.yields ? LAID.yields : LAID.gives;
 }
 
 /** One roof's labels, edge i running from corner i to corner i + 1. */
@@ -48,7 +64,7 @@ export interface LabelPlace {
   readonly at: ScreenPoint;
   /** The turn along the edge, in degrees clockwise, kept between −90 and 90: never upside down. */
   readonly degrees: number;
-  /** `false`: a picture length that gave way to another label. */
+  /** `false`: a length that gave way, from the picture or of a roof not in hand. */
   readonly shown: boolean;
 }
 
@@ -172,8 +188,10 @@ function clearing(
 interface Placed {
   readonly place: LabelPlace;
   readonly box: readonly ScreenPoint[];
-  readonly keeps: boolean;
+  readonly laid: Laid;
   readonly reach: number;
+  /** The label this much farther out from its edge. */
+  readonly farther: (more: number) => Pick<Placed, 'place' | 'box'>;
 }
 
 function placeOne(
@@ -201,20 +219,27 @@ function placeOne(
   const more = ask.level
     ? 0
     : clearing(start, (away) => boxOf(atAway(away), degrees, width, height), touches);
-  const at = atAway(start + more);
-  const keeps = ask.pinned || lengthHeld(ask.trust);
-  return {
-    place: { at, degrees, shown: true },
-    box: boxOf(at, degrees, width, height),
-    keeps,
-    reach,
+  const farther = (step: number) => {
+    const at = atAway(start + more + step);
+    return { place: { at, degrees, shown: true }, box: boxOf(at, degrees, width, height) };
   };
+  return { ...farther(0), laid: laidAs(ask), reach, farther };
+}
+
+/** A label that always shows, as near its edge as it touches nothing laid; where no step within reach is clear, it stays. */
+function steppedClear(label: Placed, meets: (box: readonly ScreenPoint[]) => boolean) {
+  for (let more = CLEAR_STEP_PX; more <= CLEAR_MOST_PX; more += CLEAR_STEP_PX) {
+    const next = label.farther(more);
+    if (!meets(next.box)) return next;
+  }
+  return label;
 }
 
 /**
- * Every roof's labels, in the order asked. The handles are laid first, then the labels that always
- * show; then the picture lengths, the longest first, each one shown only where it touches none laid
- * before it and lies over no other roof.
+ * Every roof's labels, in the order asked. The handles are laid first, then the length in hand and the
+ * labels that always show, each stepping out from what it touches; then the rest, the longest first,
+ * each one shown only where it touches none laid before it, lies over no other roof and, on a roof not in
+ * hand, reads as no other roof's.
  */
 export function labelLayoutOf(
   roofs: readonly RoofLabelAsk[],
@@ -226,67 +251,37 @@ export function labelLayoutOf(
   );
   const order = placed
     .flatMap((labels, r) => labels.map((label, e) => ({ label, r, e })))
-    .sort((a, b) => Number(b.label.keeps) - Number(a.label.keeps) || b.label.reach - a.label.reach);
+    .sort((a, b) => a.label.laid - b.label.laid || b.label.reach - a.label.reach);
   // The steel marks' room (`marks-placed.ts`): each label takes its room, turned boxes tested by
   // their sides where their bounds meet.
   const room = screenRoomOf<readonly ScreenPoint[]>();
   const lay = (box: readonly ScreenPoint[]) => room.lay(boundsOf(box), box);
   for (const box of keepOff) lay(boxOf(box.at, 0, box.width, box.height));
-  const shown = placed.map((labels) => labels.map(() => true));
+  const places = placed.map((labels) => labels.map((label) => label.place));
+  const meets = (box: readonly ScreenPoint[]) =>
+    room.meets(boundsOf(box), 0, (other) => boxesTouch(other, box));
   for (const { label, r, e } of order) {
     const own = (roofs[r] as RoofLabelAsk).corners;
     const over = roofs.some(
       (other, o) =>
-        o !== r && !standsWithin(own, other.corners) && overRoof(label.box, other.corners),
+        o !== r &&
+        !standsWithin(own, other.corners) &&
+        (overRoof(label.box, other.corners) ||
+          (label.laid === LAID.yields && readsAsOther(label.place.at, own, other.corners))),
     );
-    const touches = over || room.meets(boundsOf(label.box), 0, (box) => boxesTouch(box, label.box));
-    if (touches && !label.keeps) {
-      (shown[r] as boolean[])[e] = false;
+    const touches = over || meets(label.box);
+    const mine = places[r] as LabelPlace[];
+    if (label.laid === LAID.gives || label.laid === LAID.yields) {
+      if (touches) mine[e] = { ...label.place, shown: false };
+      else lay(label.box);
       continue;
     }
-    lay(label.box);
+    const stands =
+      label.laid === LAID.keeps && meets(label.box) ? steppedClear(label, meets) : label;
+    mine[e] = stands.place;
+    lay(stands.box);
   }
-  return placed.map((labels, r) =>
-    labels.map((label, e) => ({ ...label.place, shown: (shown[r] as boolean[])[e] as boolean })),
-  );
-}
-
-/** The free room on the screen a tag stays inside, in CSS pixels: the map less what stands on it. */
-export interface TagRoom {
-  readonly left: number;
-  readonly right: number;
-  readonly top: number;
-}
-
-/** A tag beside a spot — what it snapped to, or why it cannot go there — as the screen measured it. */
-export interface TagAsk {
-  readonly spot: ScreenPoint;
-  readonly width: number;
-  readonly height: number;
-  readonly room: TagRoom;
-  /** How far the tag's near side stands from the spot, across. */
-  readonly gap: number;
-  /** How far the tag's near side stands from the spot, up or down. */
-  readonly clear: number;
-}
-
-/**
- * Where a tag beside a spot sits: its top-left corner, from the spot. It stands above and to the
- * right of the spot; to the left where the right has no room, so its words are never cut at the
- * map's edge; held inside the room where neither side has it; below where the top has none.
- */
-export function tagPlaceOf({ spot, width, height, room, gap, clear }: TagAsk): ScreenPoint {
-  const right = spot.x + gap;
-  const left = spot.x - gap - width;
-  const start =
-    right + width <= room.right
-      ? right
-      : left >= room.left
-        ? left
-        : Math.max(room.left, Math.min(right, room.right - width));
-  const above = spot.y - clear - height;
-  const top = above >= room.top ? above : spot.y + clear;
-  return { x: start - spot.x, y: top - spot.y };
+  return places;
 }
 
 /** A level label where it was laid, and the edge middle it stands out from. */

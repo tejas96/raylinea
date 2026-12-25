@@ -3,8 +3,6 @@ import {
   entryOf,
   type History,
   historyAfter,
-  KEY_MOVE_M,
-  KEY_TURN_DEGREES,
   type LengthEntry,
   type MeasurementSystem,
   magnetOf,
@@ -13,7 +11,6 @@ import {
   type RoofFacts,
   type RoofStepEvent,
   type RoofStepState,
-  roofMiddle,
   roofStepAfter,
   roofStepShown,
   roofsOnPlan,
@@ -24,6 +21,7 @@ import {
 import { parapetInsidesOf } from '@raylinea/domain/studio-kernel';
 import { type RefObject, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { aKey } from '../client/creation-key';
+import { keyMoves } from './roof-step-keys';
 import { lengthKeeper, pointerMoves } from './roof-step-pointer';
 import type { ClosingWith, LineActs, RoofMoves } from './roof-step-view';
 import { roofShownPartsOf, roofStepViewOf } from './roof-step-view-of';
@@ -192,9 +190,9 @@ export function useRoofStep({
         grid,
       });
     },
-    drawFrom: (corners, thing) => {
+    drawFrom: (corners, from) => {
       if (picture.kind === 'waiting') return false;
-      act({ kind: 'draw', magnet: magnet(), grid, corners, thing });
+      act({ kind: 'draw', magnet: magnet(), grid, corners, from });
       return true;
     },
     // A second tap before the redraw flips from the pick last asked for, never from a stale one.
@@ -212,6 +210,14 @@ export function useRoofStep({
     },
     wipe: () => act({ kind: 'wipe' }),
     deleteRoof: () => act({ kind: 'delete_roof', facts }),
+    ...keyMoves(
+      act,
+      step,
+      () => latest.current?.present,
+      units,
+      facts,
+      () => moves.removeLine(),
+    ),
     ...pointerMoves(act, step, () => closeWith(false), units),
     close,
     closeAsDrawn: () => closeWith(false),
@@ -252,23 +258,6 @@ export function useRoofStep({
     },
     release: () => act({ kind: 'release' }),
     pickCorner: (corner) => act({ kind: 'pick_corner', corner }),
-    nudgeRoof: (roof, kind, x, y) => {
-      const corners = latest.current?.present.roofs[roof]?.corners;
-      if (corners === undefined || (kind === 'turn' && x === 0)) return;
-      const middle = roofMiddle(corners);
-      const { east, north } = middle;
-      if (kind === 'move') {
-        act({ kind: 'grab', grip: { kind, roof }, at: middle, system: units, magnet: false });
-        act({ kind: 'drag', at: { east: east + x * KEY_MOVE_M, north: north + y * KEY_MOVE_M } });
-      } else {
-        // Right turns clockwise, left anticlockwise, one degree a press.
-        const turn = (-x * KEY_TURN_DEGREES * Math.PI) / 180;
-        const at = { east: east + 1, north };
-        act({ kind: 'grab', grip: { kind, roof }, at, system: units, magnet: false });
-        act({ kind: 'drag', at: { east: east + Math.cos(turn), north: north + Math.sin(turn) } });
-      }
-      act({ kind: 'release' });
-    },
     removeCorner: () => act({ kind: 'remove_corner' }),
     finishLine: () => {
       const design = latest.current?.present;
@@ -280,12 +269,12 @@ export function useRoofStep({
       const design = latest.current?.present;
       if (design !== undefined) act({ kind: 'remove_line', removed: lineActsOf(design).removed });
     },
-    // A face turned by its arrow is one change, as a pick in its sheet is.
+    pickStairs: (roof, guess) => act({ kind: 'pick_stairs', roof, guess }),
+    removeStairs: () => act({ kind: 'remove_stairs' }),
     turnFace: (roof, face) => {
-      const at = latest.current;
-      if (!editable || at === null) return;
-      const turned = lineActsOf(at.present).turned(roof, face);
-      if (turned !== at.present) change(historyAfter(at, turned));
+      const design = latest.current?.present;
+      if (design === undefined) return;
+      act({ kind: 'turn_face', roof, face, turned: lineActsOf(design).turned });
     },
     typeSize: () => {
       if (picture.kind !== 'waiting') act({ kind: 'type_size', start: typedStart, system: units });
@@ -293,7 +282,11 @@ export function useRoofStep({
     typeSizeEntry: sizeEntry,
     slideSize: (which, metres) => sizeEntry(which, entryOf(metres, units, false)),
     typeSizePair: (text) => act({ kind: 'type_pair', text }),
-    placeRoof: () => act({ kind: 'place', id: aKey(), stamp, system: units }),
+    placeRoof: () => {
+      const design = latest.current?.present;
+      const placing = design === undefined ? {} : closingOf(design, undefined);
+      act({ kind: 'place', id: aKey(), stamp, system: units, ...placing });
+    },
   };
   const startFaces = (roof: number) => act({ kind: 'draw_faces', roof, magnet: magnet() });
   // The magnet as it works now (resting while Alt is held); startFaces: draw roof `roof`'s faces.

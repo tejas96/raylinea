@@ -12,7 +12,7 @@ import { RoundChip } from './StudioRoofCurves';
 import { saidId } from './said-id';
 import { siteBarMessage } from './site-bar-message';
 
-/** The stairs' moment, at rest with nothing else to say (board 7): the ask, or a line. */
+/** The stairs' moment, at rest with nothing else to say: the ask, or a line. */
 function stairsMessage(bar: Extract<RoofBar, { kind: 'roofs' }>, facts: BarFacts): BarView | null {
   const { studio, words } = facts;
   const moment = studio.stairsMoment;
@@ -21,7 +21,7 @@ function stairsMessage(bar: Extract<RoofBar, { kind: 'roofs' }>, facts: BarFacts
   const quiet =
     bar.said === null &&
     bar.live === null &&
-    !bar.sizing &&
+    bar.sizing === null &&
     bar.picked === null &&
     studio.job === 'looking' &&
     !studio.lineUp.sheet.open;
@@ -66,11 +66,11 @@ function roofsMessage(bar: Extract<RoofBar, { kind: 'roofs' }>, facts: BarFacts)
       ),
     });
   }
-  // A roof just closed alone, its taps on one circle: the line offers Round (the plan's 4.4).
+  // A roof just closed alone, its taps on one circle: the line offers Round.
   if (view === 'top' && studio.roundOffer !== null && bar.said?.kind === 'closed') {
     return message('kind', {
       tone: 'info',
-      line: words.roofLine(bar.said, false, shown) ?? words.round,
+      line: words.roofLine(bar.said, null, shown) ?? words.round,
       chips: <RoundChip studio={studio} words={words} />,
     });
   }
@@ -81,7 +81,7 @@ function roofsMessage(bar: Extract<RoofBar, { kind: 'roofs' }>, facts: BarFacts)
   // A refusal, live or just said, is an error; it stays while it holds. A drag, or a length in the
   // box, is a job in hand: its line stays while it lasts.
   const dragging = studio.job === 'dragging' || studio.job === 'moving';
-  const inHand = bar.live !== null || bar.sizing || dragging;
+  const inHand = bar.live !== null || bar.sizing !== null || dragging;
   return message(`roofs-${saidId(bar.said)}`, {
     tone: bar.bad || bar.live !== null ? 'error' : 'info',
     line: moment,
@@ -101,7 +101,7 @@ function startMessage(facts: BarFacts, editor: boolean): BarView | null {
   if (said !== null) {
     const deleted = words.roofLine(
       said,
-      false,
+      null,
       roofWordsShown(format, units, studio.startHeightM, studio.roofNames),
     );
     if (deleted !== null) {
@@ -113,9 +113,10 @@ function startMessage(facts: BarFacts, editor: boolean): BarView | null {
     // the line has none; it stays until drawing starts. While the street photo's own hint shows at
     // the foot, this one waits: one note at a time.
     if (!editor || bar?.kind !== 'start' || facts.road) return null;
-    return message('start-hint', { tone: 'info', line: words.startHint, fades: false });
+    const ground = studio.read.kind === 'ready' && studio.read.value.design.mount === 'ground';
+    return message('start-hint', { tone: 'info', line: words.startHint(ground), fades: false });
   }
-  // The pencil is the one door to drawing (E042); with no picture, typing the size is the way in.
+  // The pencil is the one door to drawing; with no picture, typing the size is the way in.
   return message('no-picture', {
     tone: picture.reason === 'picked' ? 'info' : 'warning',
     line: words.noPictureWhy(picture.reason),
@@ -235,7 +236,7 @@ function walkedMessage({ studio, words, format, units }: BarFacts): BarView | nu
   // The open BOM says itself what of it was taken back, and shows what Redo puts back.
   if (studio.result.list !== null && said.step === 'result') return null;
   const shown = roofWordsShown(format, units, studio.startHeightM, studio.roofNames);
-  const line = words.roofLine(said, false, shown);
+  const line = words.roofLine(said, null, shown);
   return line === null
     ? null
     : message(`walked-${saidId(said)}`, { tone: 'info', line, once: true, answers: true });

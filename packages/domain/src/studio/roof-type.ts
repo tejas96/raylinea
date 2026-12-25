@@ -1,33 +1,24 @@
 import type { MeasurementSystem } from '../format/pack';
 import { cornerRoom, ROOFS_MAX, type Roof, type StudioDocument } from './document';
-
-/** A typed roof is a rectangle. */
-const TYPED_CORNERS = 4;
-
 import { GROUND_REACH_M, type GroundPoint } from './ground';
 import { entryOf, entryRead, type LengthEntry, pairOf, pairOnItsWay } from './roof-entry';
 import { LENGTH_MAX_M, LENGTH_MIN_M } from './roof-length';
 import { roofsOverlap } from './roof-shape';
+import { placeOnRoof, type TypedPlace, typedCorners, typedPlaceOf } from './roof-type-place';
+
+/** A typed roof is a rectangle. */
+const TYPED_CORNERS = 4;
 
 /**
  * Type the size: a rectangle from two numbers, with no picture to trace. The
- * place is fixed when the card opens — on the pin, or beside the roof there — and the rectangle
- * grows from it as the numbers change, never jumping sides. Its length runs east–west as typed.
- * Any other shape is this rectangle reshaped with part b's tools.
+ * place is fixed when the card opens — on the pin, beside the roof there, or on a roof for a stair
+ * room — and the rectangle grows from it as the numbers change, never jumping sides; on a roof it slides
+ * off what it would run into. Its length runs east–west as typed. Any other shape is this rectangle reshaped by its corners.
  */
 
 /** The sliders' ends, in metres: a shed to a large house. A size past them is typed. */
 export const TYPED_SLIDE_MIN_M = 1;
 export const TYPED_SLIDE_MAX_M = 40;
-
-/** Which side of a roof a typed roof goes, in the order tried. */
-export const TYPED_SIDES = ['east', 'south', 'west', 'north'] as const;
-export type TypedSide = (typeof TYPED_SIDES)[number];
-
-/** Where the typed rectangle grows from: centred on the pin, or against one side of a roof. */
-export type TypedPlace =
-  | { readonly kind: 'pin' }
-  | { readonly kind: 'beside'; readonly roof: number; readonly side: TypedSide };
 
 /** Why the rectangle cannot be placed. `roof`: the roof it would run into. */
 export type TypedRefusal =
@@ -45,9 +36,9 @@ export interface TypedSize {
   /** The desktop's one box (`13.2x8.6`) as typed; `null` when the two boxes or sliders hold it. */
   readonly pair: string | null;
   readonly place: TypedPlace;
-  /** The market's start size, marked on each slider's track. */
+  /** The size the card opened at, marked on each slider's track: the market's, or a stair room's own. */
   readonly start: { readonly length: number; readonly width: number };
-  /** Which numbers a person set; the others are the market's start size, `assumed`. */
+  /** Which numbers a person set; the others are the start size, `assumed`. */
   readonly set: { readonly length: boolean; readonly width: boolean };
   /**
    * The boxes as they were before the last change of units, and what that change wrote: units
@@ -64,91 +55,20 @@ export interface TypedSize {
   };
 }
 
-interface Box {
-  readonly minE: number;
-  readonly maxE: number;
-  readonly minN: number;
-  readonly maxN: number;
-}
-
-function boxOf(corners: readonly GroundPoint[]): Box {
-  const easts = corners.map((c) => c.east);
-  const norths = corners.map((c) => c.north);
-  return {
-    minE: Math.min(...easts),
-    maxE: Math.max(...easts),
-    minN: Math.min(...norths),
-    maxN: Math.max(...norths),
-  };
-}
-
-/** A rectangle from its south-west corner, anticlockwise: the length east, the width north. */
-function rectangle(west: number, south: number, length: number, width: number): GroundPoint[] {
-  return [
-    { east: west, north: south },
-    { east: west + length, north: south },
-    { east: west + length, north: south + width },
-    { east: west, north: south + width },
-  ];
-}
-
-/** The rectangle's corners at its place, `length` east–west and `width` north–south. */
-export function typedCorners(
-  place: TypedPlace,
-  roofs: readonly Roof[],
-  length: number,
-  width: number,
-): GroundPoint[] {
-  const against = place.kind === 'beside' ? roofs[place.roof] : undefined;
-  if (place.kind === 'pin' || against === undefined) {
-    return rectangle(-length / 2, -width / 2, length, width);
-  }
-  const box = boxOf(against.corners);
-  const midE = (box.minE + box.maxE) / 2;
-  const midN = (box.minN + box.maxN) / 2;
-  switch (place.side) {
-    case 'east':
-      return rectangle(box.maxE, midN - width / 2, length, width);
-    case 'west':
-      return rectangle(box.minE - length, midN - width / 2, length, width);
-    case 'south':
-      return rectangle(midE - length / 2, box.minN - width, length, width);
-    default:
-      return rectangle(midE - length / 2, box.maxN, length, width);
-  }
-}
-
-function clear(corners: readonly GroundPoint[], roofs: readonly Roof[]): boolean {
-  return !roofs.some((roof) => roofsOverlap(corners, roof.corners));
-}
-
-/**
- * Where a typed roof of the start size goes, fixed when the card opens: on the pin when it fits
- * there; else beside the roof in the way, on its first side where it fits (east first).
- */
-export function typedPlaceOf(roofs: readonly Roof[], length: number, width: number): TypedPlace {
-  const pin: TypedPlace = { kind: 'pin' };
-  const atPin = typedCorners(pin, roofs, length, width);
-  const inWay = roofs.findIndex((roof) => roofsOverlap(atPin, roof.corners));
-  if (inWay === -1) return pin;
-  for (const side of TYPED_SIDES) {
-    const place: TypedPlace = { kind: 'beside', roof: inWay, side };
-    if (clear(typedCorners(place, roofs, length, width), roofs)) return place;
-  }
-  return { kind: 'beside', roof: inWay, side: 'east' };
-}
-
-/** The card as it opens: the market's start size, at its place. */
+/** The card as it opens: the start size, at its place. */
 export function typedStart(
   roofs: readonly Roof[],
   start: { readonly length: number; readonly width: number },
   system: MeasurementSystem,
+  /** It stands on a roof, whatever is there: a stair room. */
+  onRoof = false,
 ): TypedSize {
+  const place = onRoof ? placeOnRoof(roofs, start.length, start.width) : null;
   return {
     length: entryOf(start.length, system, false),
     width: entryOf(start.width, system, false),
     pair: null,
-    place: typedPlaceOf(roofs, start.length, start.width),
+    place: place ?? typedPlaceOf(roofs, start.length, start.width),
     start,
     set: { length: false, width: false },
   };
@@ -212,7 +132,11 @@ export function typedResult(
   ) {
     return { kind: 'refused', refusal: { kind: 'too_far' } };
   }
-  const inWay = document.roofs.findIndex((roof) => roofsOverlap(corners, roof.corners));
+  // The roof it stands on is under it, never in its way.
+  const under = size.place.kind === 'on' ? size.place.roof : -1;
+  const inWay = document.roofs.findIndex(
+    (roof, i) => i !== under && roofsOverlap(corners, roof.corners),
+  );
   if (inWay !== -1) return { kind: 'refused', refusal: { kind: 'overlaps', roof: inWay } };
   return { kind: 'ready', corners, length: length.metres, width: width.metres };
 }

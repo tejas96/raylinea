@@ -51,24 +51,25 @@ export function DrawPill({
   const refusal = bar.refused === null ? null : words.drawRefusal(bar.refused, shown);
   return (
     <>
-      {/* The drawing may be a line on a roof: it says which (the pencil plan's 4.1). A phone
+      {/* The drawing may be a line on a roof: it says which. A phone
           offering both acts has no room for it in one row: it is read out, and the acts say it. */}
       {bar.line === null ? null : phone && bar.canClose ? (
         <Text spokenOnly>{words.lineOn(bar.line.name)}</Text>
       ) : (
         <span className="hg-studio-pill-text">{words.lineOn(bar.line.name)}</span>
       )}
-      {/* A face drawn by hand is named by its number on its roof (board 5.10). */}
+      {/* A face drawn by hand is named by its number on its roof. */}
       {bar.face === null ? null : (
         <span className="hg-studio-pill-text">{words.faceDrawing(bar.face)}</span>
       )}
-      {/* Before the first corner, typing the size is one tap away; the first corner takes it away. */}
-      {bar.hint ? (
+      {/* Before the first corner, typing the size is one tap away; the first corner takes it away.
+          A face has no size to type. */}
+      {bar.first?.kind === 'roof' || bar.first?.kind === 'stair_room' ? (
         <Button variant="secondary" size="md" onClick={studio.moves.typeSize}>
           {words.typeSize}
         </Button>
       ) : null}
-      {/* Follow, only while it can act: the shared wall's corners, and the roof closes (board 8). */}
+      {/* Follow, only while it can act: the shared wall's corners, and the roof closes. */}
       {bar.follow === null ? null : (
         <Button variant="secondary" size="md" onClick={studio.moves.follow}>
           {words.follow(bar.follow, shown.roofName)}
@@ -197,11 +198,15 @@ function roofPillOf(studio: SteadyStudio, words: StudioCanvasWords, phone: boole
 
 /**
  * Before the first corner, one line says what to do; the first tap takes it away. Once a roof
- * stands, it says a line can be traced across one too.
+ * stands, it says a line can be traced across one too, and what a line just finished did.
  */
 export function DrawHint({ studio, words }: PillFacts) {
+  const first = studio.bar?.kind === 'drawing' ? studio.bar.first : null;
+  if (first === null) return null;
   const roofs = studio.roofNames.length > 0;
-  return studio.bar?.kind === 'drawing' && studio.bar.hint ? (
-    <p className="hg-studio-glass hg-studio-hint">{roofs ? words.drawLineHint : words.drawHint}</p>
-  ) : null;
+  return (
+    <p className="hg-studio-glass hg-studio-hint" role="status">
+      {words.drawFirst(first, roofs)}
+    </p>
+  );
 }

@@ -3,6 +3,7 @@ import { roofAreaM2, roofSurfaceM2, roofsAreaM2 } from './roof-free-ground';
 import { belongsTo, roofKindOf, roofWithItsParts, standsOn } from './roof-kind';
 import { type RoofFacts, roofMaterialNow, roofOwnHeightM } from './roof-levels';
 import type { RoofList, RoofRow, RoofSits } from './roof-list';
+import { besideOf } from './roof-meet';
 import { roofNameOf } from './roof-names';
 import { ringAreaM2 } from './roof-polygons';
 import { roofChecksOf } from './roof-sheet-build';
@@ -39,12 +40,7 @@ function inOrder(document: StudioDocument): { roof: number; child: boolean }[] {
   return out;
 }
 
-function sitsOf(
-  document: StudioDocument,
-  facts: RoofFacts,
-  worked: RoofsWorked,
-  index: number,
-): RoofSits {
+function sitsOf(document: StudioDocument, facts: RoofFacts, index: number): RoofSits {
   const roof = document.roofs[index] as Roof;
   const nameOf = (other: number) =>
     roofNameOf(document, other) ?? { kind: 'roof' as const, number: other + 1 };
@@ -61,10 +57,12 @@ function sitsOf(
   if (index === firstOnGround) return { kind: 'main' };
   // What stands on the roof meets its edges too, and is not beside it.
   const own = roofWithItsParts(document, index);
-  const met = (worked.edges[index] ?? [])
-    .flat()
-    .find((stretch) => stretch.other !== null && !own.includes(stretch.other));
-  return met?.other == null ? { kind: 'ground' } : { kind: 'beside', roof: nameOf(met.other) };
+  // Of several it touches, whatever their heights, the one drawn first.
+  const met = besideOf(document, roof.corners).find((other) => {
+    const each = document.roofs[other];
+    return each !== undefined && !own.includes(other) && holderOf(document, each) === null;
+  });
+  return met === undefined ? { kind: 'ground' } : { kind: 'beside', roof: nameOf(met) };
 }
 
 function rowOf(
@@ -85,7 +83,7 @@ function rowOf(
     roof: index,
     kind,
     name: roofNameOf(document, index) ?? { kind: 'roof', number: index + 1 },
-    sits: sitsOf(document, facts, worked, index),
+    sits: sitsOf(document, facts, index),
     material: hole
       ? null
       : { type: roofMaterialNow(roof), name: roof.material?.name ?? null, confirmed },

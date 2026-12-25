@@ -28,7 +28,7 @@ interface StairsSeen {
  * stair room's Stairs row. Each placing is one change, kept with Undo.
  */
 export interface StairsView {
-  /** After Place, or Outside in a stair room's sheet: the next tap on an edge places the stairs. */
+  /** After Place, or Outside on a stair room's or a roof's sheet: the next tap on an edge places the stairs. */
   readonly stairsPlacing: boolean;
   /** The mark is held by a drag. */
   readonly stairsHeld: boolean;
@@ -54,7 +54,10 @@ export interface StairsMoves {
   dropStairs(): void;
   /** The system took the press away mid-drag: the stairs stay where they were. */
   cancelStairs(): void;
-  /** The Stairs row: one of the stair room's sides, at its middle, or Outside — a tap on an edge next. */
+  /**
+   * The Stairs row: one of the stair room's sides, at its middle, or Outside, which a roof's own row asks
+   * too — a tap on an edge next.
+   */
   stairsOnSide(room: number, side: number | 'outside', atM: number): void;
 }
 

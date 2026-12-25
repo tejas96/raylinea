@@ -24,9 +24,17 @@ import {
   lengthStepped,
   thenKept,
 } from './roof-step-length';
-import { lineFinished, lineGone, linePicked, linesWalked, looseUndone } from './roof-step-lines';
+import {
+  faceTurned,
+  lineFinished,
+  lineGone,
+  linePicked,
+  linesWalked,
+  looseUndone,
+} from './roof-step-lines';
 import { materialSet, sideWalled } from './roof-step-own';
 import { closed, cutBack, joinedIn, kindMade } from './roof-step-place';
+import { stairsGone, stairsPicked } from './roof-step-stairs';
 import {
   idle,
   type RoofSaid,
@@ -119,7 +127,9 @@ const ON: Handlers = {
   step_left: (state) => inState(state, 'idle', (held) => stay(idle(null, roofHeld(held)))),
   // A stopped drawing Undo can take up again is kept.
   let_go: (state) =>
-    inState(state, 'idle', (held) => stay({ ...held, roof: null, picked: null, said: null })),
+    inState(state, 'idle', ({ left }) =>
+      stay({ ...idle(null, null), ...(left === undefined ? {} : { left }) }),
+    ),
   hover: (state, { at, reach }, document) =>
     inState(state, 'drawing', (held) => {
       const told = { ...held, ...(reach === undefined ? {} : { reach }) };
@@ -195,6 +205,9 @@ const ON: Handlers = {
   },
   pick_line: linePicked,
   remove_line: lineGone,
+  turn_face: faceTurned,
+  pick_stairs: stairsPicked,
+  remove_stairs: stairsGone,
   walk_waits: (state, { undone, step }) =>
     inState(state, 'idle', ({ roof, said }) => {
       const press = said?.kind === 'walk_waits' ? said.press + 1 : 1;

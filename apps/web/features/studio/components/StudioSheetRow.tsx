@@ -1,7 +1,7 @@
 'use client';
 import type { TranslatedText } from '@raylinea/contracts';
 import type { SheetRowKey, SteadyStudio } from '@raylinea/data/react';
-import type { MeasurementSystem, RoofNumber, RoofNumberShown } from '@raylinea/domain';
+import type { MeasurementSystem, RoofNumber, RoofNumberShown, SidesOwn } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, Pressable, ShellGlyph, useFormat } from '@raylinea/ui';
 import type { ReactNode } from 'react';
@@ -113,6 +113,22 @@ function RowLine({
   );
 }
 
+/** Under a number of the roof: the sides that hold another. */
+export function SidesOwnLine({
+  facts,
+  shown,
+  own,
+}: {
+  facts: SheetFacts;
+  shown: Pick<RoofNumberShown, 'key' | 'unit'>;
+  own: SidesOwn | undefined;
+}) {
+  const text = numberShownBy(useFormat(), facts.units);
+  if (own === undefined) return null;
+  const value = own.only === null ? null : text({ unit: shown.unit, value: own.only.value });
+  return <p className="hg-sheet-line">{facts.words.sidesOwn(shown.key, own, value)}</p>;
+}
+
 /**
  * A number's row: its slider (or box) and its reset, set on the roof or, on a side, the side. A guess that
  * waits (`asksRight`) takes one tap where it is right as it stands: it is then a person's.
@@ -125,6 +141,7 @@ export function NumberRow({
   onFace = false,
   waits = false,
   asksRight = false,
+  own,
 }: {
   facts: SheetFacts;
   shown: RoofNumberShown;
@@ -134,6 +151,8 @@ export function NumberRow({
   onFace?: boolean;
   waits?: boolean;
   asksRight?: boolean;
+  /** The sides that hold another number than this, the roof's. */
+  own?: SidesOwn | undefined;
 }) {
   const { studio, units, words } = facts;
   const { moves } = studio;
@@ -171,6 +190,12 @@ export function NumberRow({
         onSet={(value) => moves.setNumber(key, value)}
         onReset={() => moves.resetNumber(key)}
       />
+      {shown.builtAs === undefined ? null : (
+        <p className="hg-sheet-line" data-waits="true">
+          {words.builtAs(text({ unit: shown.unit, value: shown.builtAs }))}
+        </p>
+      )}
+      <SidesOwnLine facts={facts} shown={shown} own={own} />
       {asksRight ? (
         <span className="hg-sheet-right">
           <Button

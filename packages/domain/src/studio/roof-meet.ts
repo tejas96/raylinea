@@ -83,8 +83,8 @@ function oversOf(document: StudioDocument, corners: readonly GroundPoint[]): Ove
 /** A roof that stands on no other and is part of none. */
 const byItself = (roof: Roof) => roof.on === undefined && roof.partOf === undefined;
 
-/** The roofs a new outline meets along an edge, with none of its ground over them. */
-function besideOf(document: StudioDocument, corners: readonly GroundPoint[]): number[] {
+/** The roofs an outline meets along an edge, in the order they were drawn. */
+export function besideOf(document: StudioDocument, corners: readonly GroundPoint[]): number[] {
   return document.roofs.flatMap((roof, index) => {
     const meets = corners.some(
       (corner, i) =>
@@ -179,7 +179,7 @@ function insideMeeting(base: RoofMeeting, under: Roof, facts: RoofFacts): RoofMe
   return { ...base, place: 'inside', kind, choices };
 }
 
-/** Cut to edge, after the other chips, only when it leaves the new roof in one piece (E020). */
+/** Cut to edge, after the other chips, only when it leaves the new roof in one piece. */
 function withCut(
   document: StudioDocument,
   base: RoofMeeting,

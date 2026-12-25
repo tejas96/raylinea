@@ -5,7 +5,9 @@ import {
   type GroundPoint,
   handMetres,
   LENGTH_STEP,
+  lengthAlsoM,
   lengthHeld,
+  lengthIsAcross,
   lengthSizesPicture,
   lengthSizesPlan,
   lengthSlide,
@@ -80,6 +82,8 @@ export function lengthBoxIn(
     traced,
     typed: handMetres(state, units),
     first: lengthSizesPicture(state.base, state.roof) || lengthSizesPlan(state),
+    alsoM: lengthAlsoM(state, units),
+    across: lengthIsAcross(state),
     slide: lengthSlide(traced, units),
   };
 }

@@ -1,8 +1,9 @@
 import type { StudioDocument } from './document';
 import type { GroundPoint } from './ground';
 import type { RoofLine } from './roof-line-cut';
+import type { RoofShape } from './roof-material';
 
-/** What the roof step holds of lines on a roof (the pencil plan's 4.1 and 4.3). */
+/** What the roof step holds of lines on a roof. */
 
 /** A line on a roof, as `roofLinesOf` reads them: the roof's place, then the line's. */
 export interface LineRef {
@@ -22,7 +23,7 @@ export type LineAct =
   | { readonly kind: 'cut'; readonly before: Loose; readonly after: Loose };
 
 /**
- * The lines traced on a roof this time (the pencil plan's 4.1): those that meet nothing yet wait
+ * The lines traced on a roof this time: those that meet nothing yet wait
  * loose until another line meets them, and go when the pencil stops. `acts`: each line finished,
  * in order, so Undo takes the last one back — a loose line from the drawing, a cut from the
  * design; `undone`: the cuts Undo took back, for Redo.
@@ -50,6 +51,16 @@ export function linesRedo(lines: LinesInHand | undefined): boolean {
 /** The design with a held line's end slid toward a spot; `null` where it may not go. */
 export type LineEndMover = (to: GroundPoint) => StudioDocument | null;
 
+/**
+ * A line taken off: the design without it, and the shape the roof stands in where no line is left,
+ * `null` where others are. `others`: lines that ended on it cut nothing alone, and went with it.
+ */
+export interface RoofLineRemoved {
+  readonly document: StudioDocument;
+  readonly shape: RoofShape | null;
+  readonly others: boolean;
+}
+
 /** Why a line may not cut the roof. */
 export type RoofLineRefusal = 'too_many_faces';
 
@@ -63,3 +74,25 @@ export type RoofLineFinished =
     }
   | { readonly kind: 'loose'; readonly loose: readonly RoofLine[] }
   | { readonly kind: 'refused'; readonly refusal: RoofLineRefusal };
+
+/** What moves the lines on a roof, and the faces they cut; what each makes is the kernel's answer. */
+export type RoofLineEvent =
+  /** Finish line: the drawing cuts the roof it lands on, by the kernel's answer, or waits loose. */
+  | {
+      readonly kind: 'finish_line';
+      readonly finish: (
+        roof: number,
+        line: readonly GroundPoint[],
+        loose: readonly (readonly GroundPoint[])[],
+      ) => RoofLineFinished;
+    }
+  | { readonly kind: 'pick_line'; readonly line: LineRef | null }
+  /** × on the picked line: the design without it, from the kernel. */
+  | { readonly kind: 'remove_line'; readonly removed: (line: LineRef) => RoofLineRemoved }
+  /** A tap on a face's arrow: the design with it turned to its next side, from the kernel. */
+  | {
+      readonly kind: 'turn_face';
+      readonly roof: number;
+      readonly face: number;
+      readonly turned: (roof: number, face: number) => StudioDocument;
+    };

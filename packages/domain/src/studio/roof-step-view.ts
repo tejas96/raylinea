@@ -3,7 +3,7 @@ import type { StudioDocument } from './document';
 import type { GroundPoint } from './ground';
 import type { EditRefusal } from './roof-check';
 import { type DraftRefusal, draftClosesAt, draftGhost, draftTap } from './roof-draw';
-import { sizingResult } from './roof-entry';
+import { lengthIsAcross, sizingResult } from './roof-entry';
 import { type FollowAlong, followAlong } from './roof-follow';
 import { type RoofName, roofNameOf } from './roof-names';
 import { angleAt, between, cornerAngle, roofMiddle } from './roof-shape';
@@ -12,7 +12,7 @@ import { gripCorner } from './roof-step';
 import { liveRefusal } from './roof-step-drag';
 import { drawTargetsOf, keptOnFaceRoof, pickedRoofOf } from './roof-step-draw';
 import { faceNumberOf } from './roof-step-faces';
-import { lineOfferOf } from './roof-step-lines';
+import { type DrawFirst, drawFirstOf, lineOfferOf } from './roof-step-lines';
 import type { CornerRef, RoofSaid, RoofStepState } from './roof-step-state';
 
 /**
@@ -220,8 +220,8 @@ export type RoofBar =
       readonly canClose: boolean;
       /** The magnet guides the next corner. */
       readonly magnet: boolean;
-      /** No corner yet: the one line that says what to do shows. */
-      readonly hint: boolean;
+      /** No corner yet: the one line that shows; `null` once one stands, and while a finished line waits loose. */
+      readonly first: DrawFirst | null;
       /** A face drawn by hand (Any shape): its number on its roof, which the pill names. */
       readonly face: number | null;
       /** The trash shows: two corners or more, which one Undo would not clear. */
@@ -231,26 +231,23 @@ export type RoofBar =
       /** Follow is offered, naming the roof (or face) it follows: the slim pill's second act. */
       readonly follow: SnapOwner | null;
       /**
-       * Finish line is offered, on this roof: the drawing may be a line on it (the pencil plan's
-       * 4.1). The pill's status names it; `null` where the drawing can only be a roof.
+       * Finish line is offered, on this roof: the drawing may be a line on it. The pill's status names it; `null` where the drawing can only be a roof.
        */
       readonly line: { readonly roof: number; readonly name: RoofName } | null;
       /** Lines wait loose on a roof: Undo takes the last of them. */
       readonly loose: number;
     }
-  /** Type the size (part c): the slim pill's Place roof; the card's view says whether it can. */
+  /** Type the size: the slim pill's Place roof; the card's view says whether it can. */
   | { readonly kind: 'typing' }
   | {
       readonly kind: 'roofs';
       readonly said: RoofSaid | null;
       /** Something went wrong: the bar takes the error colour. */
       readonly bad: boolean;
-      /** A length is in the box. */
-      readonly sizing: boolean;
+      /** What the length in the box is: one edge's, or a circle's width `across`; `null` with none. */
+      readonly sizing: 'edge' | 'across' | null;
       /** The live refusal of the length in the box, or of the drag in hand. */
       readonly live: EditRefusal | null;
-      /** The set length a `held_length` refusal holds to, in metres, named by it; else `null`. */
-      readonly liveHeld: number | null;
       /** The roof picked, which the trash deletes; `null` with none picked. */
       readonly picked: number | null;
     };
@@ -271,8 +268,7 @@ function drawingBarOf(
     refused: state.refused ?? view.spotRefusal,
     canClose: view.canClose,
     magnet: state.magnet,
-    // A face has no size to type, nor a line: the hint and its Type the size are a roof's alone.
-    hint: state.faces === undefined && state.lines === undefined && state.corners.length === 0,
+    first: drawFirstOf(state, document),
     face: faceNumberOf(state, document),
     canWipe: state.corners.length >= 2,
     canUndo: state.corners.length > 0 || state.wiped !== null || loose > 0,
@@ -299,15 +295,15 @@ export function roofBarOf(
   const shown = roofStepShown(state, document, system);
   const said = state.kind === 'idle' ? state.said : null;
   if (shown.roofs.length === 0) return { kind: 'start', noPicture, said };
-  const { refusal: live, held: liveHeld } = liveRefusal(state, system);
+  const live = liveRefusal(state, system);
   const picked = state.kind === 'idle' ? pickedRoofOf(state, shown) : null;
+  const lengthOf = state.kind === 'sizing' ? (lengthIsAcross(state) ? 'across' : 'edge') : null;
   return {
     kind: 'roofs',
     said,
     bad: live !== null || said?.kind === 'went_back' || said?.kind === 'refused',
-    sizing: state.kind === 'sizing',
+    sizing: lengthOf,
     live,
-    liveHeld,
     picked,
   };
 }

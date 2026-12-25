@@ -1,8 +1,7 @@
 import type { Roof, StudioDocument } from './document';
-import { hasTwoSlopes, roofFirstSlopeDeg, roofFormOf, roofOverhangM } from './roof-built';
+import { hasTwoSlopes, roofFirstSlopeDeg, roofOverhangM } from './roof-built';
 import { facesMet } from './roof-faces-meet';
 import {
-  longestSide,
   MANSARD_BREAK_M,
   MANSARD_UPPER_DEG,
   RAISED_HEIGHT_M,
@@ -12,6 +11,7 @@ import {
 import { handFacesDrawn, handFacesKept } from './roof-hand-faces';
 import { roofSidesOf } from './roof-kind';
 import { type RoofFacts, roofShapeNow } from './roof-levels';
+import { measuredFrom, numberRoom } from './roof-number-room';
 import {
   isSideNumber,
   LOWER_SLOPE_SLIDE,
@@ -29,11 +29,6 @@ import { reachAcrossM } from './roof-profile';
  * own value — the market's, the material's or the shape's. A side's own parapet height and
  * setback follow its roof's until a person sets them.
  */
-
-/** The side a strip roof is measured from: the one it stores, else its longest. */
-function measuredFrom(roof: Roof, facts: RoofFacts): number {
-  return roofFormOf(roof, facts).side ?? longestSide(roof.corners);
-}
 
 /** The studio's own value of a roof's number: the market's, the material's, or the shape's. */
 function systemOf(document: StudioDocument, roof: Roof, key: RoofNumber, facts: RoofFacts): number {
@@ -142,6 +137,9 @@ function metSlopeOf(roof: Roof, face: number, roofDeg: number): number {
   return met === undefined ? roofDeg : Math.round(met.slopeDeg * 10) / 10;
 }
 
+/** A lower slope slides over its own stretch: a mansard's is steep. */
+const LOWER = { slide: LOWER_SLOPE_SLIDE };
+
 /** A number as it stands on the roof, or on a side named. */
 function roofNumberAt(
   document: StudioDocument,
@@ -150,10 +148,9 @@ function roofNumberAt(
 ): RoofNumberShown | null {
   const roof = document.roofs[at.roof];
   if (roof === undefined) return null;
+  const { builtAs, ...ends } = numberRoom(roof, at.key, facts);
   const lower = at.key === 'slope' && hasTwoSlopes(roofShapeNow(roof, facts));
-  const spec = lower
-    ? { ...ROOF_NUMBER_SPECS.slope, slide: LOWER_SLOPE_SLIDE }
-    : ROOF_NUMBER_SPECS[at.key];
+  const spec = { unit: ROOF_NUMBER_SPECS[at.key].unit, ...ends, ...(lower ? LOWER : {}) };
   const own = storedOf(roof, at.key);
   const roofs = own ?? systemOf(document, roof, at.key, facts);
   const side = at.side ?? null;
@@ -161,7 +158,8 @@ function roofNumberAt(
   const sides = side !== null && isSideNumber(at.key) ? roofSidesOf(roof)[side] : undefined;
   const held = sides === undefined || !isSideNumber(at.key) ? undefined : sides[SIDE_FIELD[at.key]];
   const onSide = sides !== undefined;
-  const value = onSide ? (held ?? roofs) : roofs;
+  const value = held ?? roofs;
+  const built = builtAs(value);
   return {
     ...spec,
     key: at.key,
@@ -170,5 +168,6 @@ function roofNumberAt(
     byPerson: onSide ? held !== undefined : own !== undefined,
     system: onSide ? roofs : systemOf(document, roof, at.key, facts),
     outside: value < spec.slide.min || value > spec.slide.max,
+    ...(built === null ? {} : { builtAs: built }),
   };
 }

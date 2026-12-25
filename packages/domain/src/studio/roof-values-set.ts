@@ -3,6 +3,7 @@ import { roofSlopeDeg } from './roof-built';
 import { handFaceSlopeSet } from './roof-hand-face-set';
 import { roofSidesOf } from './roof-kind';
 import { type RoofFacts, roofShapeNow } from './roof-levels';
+import { numberRoom } from './roof-number-room';
 import {
   isSideNumber,
   type NumberAt,
@@ -44,7 +45,7 @@ export function roofWithSide(roof: Roof, side: number, change: (held: RoofSide) 
 }
 
 /**
- * The faces drawn by hand that no person gave a slope of their own take the roof's (E082): the
+ * The faces drawn by hand that no person gave a slope of their own take the roof's: the
  * Slope row sets every face of an Any-shape roof a person has not set, as it does a gable's.
  */
 function withFacesFollowing(roof: Roof, facts: RoofFacts): Roof {
@@ -173,7 +174,9 @@ export function roofNumberSet(
   value: number,
   facts: RoofFacts,
 ): StudioDocument {
-  return changed(document, at, roofNumberHeld(at.key, value), facts);
+  const roof = document.roofs[at.roof];
+  const typed = roof === undefined ? undefined : numberRoom(roof, at.key, facts).typed;
+  return changed(document, at, roofNumberHeld(at.key, value, typed), facts);
 }
 
 /** The reset: the studio's value comes back, or on a side the roof's. */

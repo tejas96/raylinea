@@ -7,7 +7,7 @@ import {
   roofHeightRefusal,
   roofHeightSlide,
 } from './roof-height';
-import { roofKindOf } from './roof-kind';
+import { heightIsBuilt, type RoofFacts } from './roof-levels';
 import { roofArea, roofsBox } from './roof-shape';
 
 /**
@@ -18,8 +18,8 @@ import { roofArea, roofsBox } from './roof-shape';
 export interface RoofSheetView {
   readonly roof: number;
   /**
-   * It has a height of its own to set. A hole has none: it is open down to the floor below, level
-   * with the top of the roof it is cut in, so its sheet shows no height.
+   * It has a height of its own to set. A hole has none, level with the top of the roof it is cut in,
+   * nor has a sloped dormer (`heightIsBuilt`): their sheets show no height.
    */
   readonly hasHeight: boolean;
   /** The roof's area, square metres. */
@@ -44,7 +44,7 @@ export function roofSheetOf(
   index: number,
   startHeightM: number,
   inHand: number | null,
-  floors: { readonly plinthHeightM: number; readonly storeyHeightM: number },
+  facts: RoofFacts,
 ): RoofSheetView | null {
   const roof = document.roofs[index];
   if (roof === undefined) return null;
@@ -53,10 +53,10 @@ export function roofSheetOf(
     inHand === null || roofHeightRefusal(inHand) !== null
       ? stands
       : { metres: inHand, setBy: 'person', tier: 'estimated' };
-  const slide = roofHeightSlide(stands.metres, floors);
+  const slide = roofHeightSlide(stands.metres, facts);
   return {
     roof: index,
-    hasHeight: roofKindOf(roof) !== 'hole',
+    hasHeight: !heightIsBuilt(roof, facts),
     area: roofArea(roof.corners),
     height,
     systemMetres: startHeightM,

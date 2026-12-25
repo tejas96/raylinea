@@ -152,7 +152,11 @@ export function StudioRoofsList({
     >
       <StudioPanelHead
         id={title}
-        title={words.roofsHead(roofList.count, format.area(roofList.areaM2, units))}
+        title={words.roofsHead(
+          roofList.count,
+          format.area(roofList.areaM2, units),
+          roofList.rowsAddUp,
+        )}
         closeLabel={words.roofsClose}
         onClose={moves.closePanel}
       >

@@ -2,13 +2,22 @@
 import type { SunlessStudio } from '@raylinea/data/react';
 import type { GroundPoint } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
-import { Pressable, ShellGlyph, useReducedMotion } from '@raylinea/ui';
+import {
+  type FocusAfter,
+  landFocusOn,
+  Pressable,
+  ShellGlyph,
+  useReducedMotion,
+} from '@raylinea/ui';
 import { useRef } from 'react';
 import { useGlide } from '../hooks/use-glide';
 import type { useRoofPress } from '../hooks/use-roof-press';
 import { pointText } from './roof-marks-place';
 
 const NOWHERE: GroundPoint = { east: 0, north: 0 };
+
+/** The × stands this many steps out from the mark, away from the clear path, clear of a finger on it. */
+const REMOVE_OUT = 2;
 
 /** The ground under a point of the screen, and a finger's half-width to its side. */
 export interface FingerAt {
@@ -20,7 +29,7 @@ export interface FingerAt {
  * The stairs in the top view: the round mark where they reach the
  * roof and the green strip of the clear path in front of them. A drag moves the mark onto another
  * side of the stair room or a roof's edge; while held, a tag says "Outside stairs" or what the
- * magnet pulled it to. A reader sees the mark and the strip, and moves nothing.
+ * magnet pulled it to. A tap picks stairs a person placed, and × takes them away. A reader sees the mark and the strip, and moves nothing.
  */
 export function StudioStairsMarks({
   studio,
@@ -28,6 +37,7 @@ export function StudioStairsMarks({
   press,
   fingerAt,
   shows,
+  afterRemove,
   placeAgain,
 }: {
   studio: SunlessStudio;
@@ -37,6 +47,8 @@ export function StudioStairsMarks({
   fingerAt: (clientX: number, clientY: number) => FingerAt;
   /** Focus mode: false in a job whose taps and drags land on the roof itself. */
   shows: boolean;
+  /** Where focus goes when the × leaves with the stairs: the map. */
+  afterRemove: FocusAfter;
   /** Lays the marks again where the camera last put them: a glide's step moves only its mark. */
   placeAgain: () => void;
 }) {
@@ -68,6 +80,12 @@ export function StudioStairsMarks({
     east: at.east + reach.current.east,
     north: at.north + reach.current.north,
   });
+  // Only stairs a person placed can be taken away: a stair room's guess stands with its room, and says so.
+  const pick = () => {
+    if (editable) moves.pickStairs(stairs.roof, !stairs.byPerson);
+  };
+  const step = studio.roofStep;
+  const picked = !held && stairs.byPerson && step.kind === 'idle' && step.stairs === true;
   const tag = held && landing !== null ? words.stairsTag(landing) : null;
   return (
     <>
@@ -96,6 +114,7 @@ export function StudioStairsMarks({
               onDrag: (at) => moves.dragStairs(at, beside(at)),
               onDragEnd: () => moves.dropStairs(),
               onDragCancel: () => moves.cancelStairs(),
+              onTap: pick,
             })
           : {})}
       >
@@ -104,10 +123,34 @@ export function StudioStairsMarks({
           data-hot={held || undefined}
           accessibilityLabel={editable ? words.stairsPlaced : words.rowStairs}
           ripple="none"
+          onPress={pick}
         >
           <ShellGlyph name="steps" size="sm" tone="current" />
         </Pressable>
       </span>
+      {picked ? (
+        <span
+          className="hg-roof-at"
+          data-at={pointText(stairs.at)}
+          data-away={pointText(stairs.stripMiddle)}
+          data-out={REMOVE_OUT}
+        >
+          <Pressable
+            className="hg-roof-hit"
+            accessibilityLabel={words.stairsRemove}
+            ripple="none"
+            onPress={() => {
+              moves.removeStairs();
+              // The × leaves with the stairs: focus goes on to the map.
+              landFocusOn(afterRemove);
+            }}
+          >
+            <span className="hg-roof-remove">
+              <ShellGlyph name="close" size="xs" tone="current" />
+            </span>
+          </Pressable>
+        </span>
+      ) : null}
       {tag === null || landing === null ? null : (
         <span className="hg-roof-at" data-at={pointText(landing.at)} data-tag="true">
           <span className="hg-roof-tag" role="status">

@@ -6,7 +6,7 @@ import { type RefObject, useEffect, useRef } from 'react';
 import { type PerspectiveCamera, Vector3 } from 'three';
 import type { CameraFraming } from '../components/camera-framing';
 import { fieldOfView } from '../components/camera-limits';
-import type { MiddleShift } from '../components/camera-reveal';
+import type { CameraFrame, MiddleShift } from '../components/camera-reveal';
 import { eased } from '../components/StudioRoofMotion';
 import type { ChromeRoom } from './use-chrome-room';
 
@@ -143,9 +143,11 @@ export function useGlidingMiddle(
 }
 
 /**
- * A roof's height arriving from the map after it closed raises where the camera looks, keeping
- * the turn and the zoom: a tower's top comes into the frame, out from under the head. A view the person
- * moved stays.
+ * A roof's height changed — it arrives from the map after the roof closed, or its slider moves — raises
+ * where the camera looks by as much, keeping the turn and the zoom: a tower's top comes into the frame,
+ * out from under the head. A height that is new because another roof is looked at, as a sheet opens or
+ * closes, is only noted: the frame asked with it has moved the view already, and a lift would push the
+ * roof back behind its sheet. A view the person moved stays.
  * The web's half: the camera rig's controls, moved once for each whole metre the look point moves.
  */
 export function useLookHeight(
@@ -155,18 +157,24 @@ export function useLookHeight(
   /** How high the camera looks now, and whether the view is the person's own: a late height never moves it. */
   { lookUp, own }: Pick<CameraFraming, 'lookUp' | 'own'>,
   upM: number,
+  { on, sheet }: Pick<CameraFrame, 'on' | 'sheet'>,
   still: boolean,
   invalidate: () => void,
 ) {
   const metres = Math.round(upM);
+  const looked = useRef({ on, sheet });
   // biome-ignore lint/correctness/useExhaustiveDependencies: each whole metre the look point moves asks once
   useEffect(() => {
+    const before = looked.current;
+    looked.current = { on, sheet };
     const rig = controls.current;
     if (rig === null || posed.current === null || own()) return;
     if (Math.round(lookUp.current) === metres) return;
+    const by = upM - lookUp.current;
     lookUp.current = upM;
+    if (before.on !== on || before.sheet !== sheet) return;
     const target = rig.getTarget(new Vector3());
-    void rig.moveTo(target.x, upM, target.z, !still);
+    void rig.moveTo(target.x, target.y + by, target.z, !still);
     invalidate();
-  }, [metres]);
+  }, [metres, on, sheet]);
 }

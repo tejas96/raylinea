@@ -1,5 +1,5 @@
 /**
- * What part e adds to the studio's vocabulary (many roofs), for every device: what a
+ * The studio's vocabulary for many roofs, for every device: what a
  * roof is and what it is made of, how it meets the others, what it is called, where it stands, and
  * the 3D model's shape. The geometry behind them is the kernel's (`../studio-kernel.ts`).
  */
@@ -45,6 +45,7 @@ export type {
 export * from './roof-sheet-rows';
 export * from './roof-stairs';
 export * from './roof-stairs-moment';
+export * from './roof-stairs-set';
 export { STICKS_OUT_MIN_M, sticksOutM } from './roof-sticks-out';
 export * from './roof-top-marks';
 export * from './roofs-panel';

@@ -1,4 +1,4 @@
-import { COMPASS_WAYS, type CompassWay, compassOf, equatorBearing } from './compass';
+import { COMPASS_WAYS, type CompassWay, compassOf, equatorBearing, sideBearing } from './compass';
 import type { StudioDocument } from './document';
 import type { GroundPoint } from './ground';
 import type { FormPicks } from './roof-built';
@@ -8,7 +8,7 @@ import { roofSidesOf } from './roof-kind';
 import { LEVEL_M, type RoofFacts, roofFloorM, roofHasWalls, roofShapeNow } from './roof-levels';
 import type { RoofShape } from './roof-material';
 import { stretchesTaken } from './roof-polygons';
-import { distance, type PlanPoint, ringArea } from './wavefront-lines';
+import { distance, type PlanPoint } from './wavefront-lines';
 
 /**
  * Which way a roof slopes. A shed's low side comes first from a person's
@@ -18,22 +18,9 @@ import { distance, type PlanPoint, ringArea } from './wavefront-lines';
  * low side is kept as a side of the roof, never a compass angle.
  */
 
-const RADIANS = Math.PI / 180;
 const FULL_TURN = 360;
 const HALF_TURN = 180;
 const FOUR = 4;
-
-/** The bearing a side looks out to, across itself, in degrees clockwise from north. */
-export function sideBearing(corners: readonly GroundPoint[], side: number): number {
-  const from = corners[side] as GroundPoint;
-  const to = corners[(side + 1) % corners.length] as GroundPoint;
-  const anticlockwise = ringArea(corners.map((c) => ({ x: c.east, y: c.north }))) >= 0;
-  const sign = anticlockwise ? 1 : -1;
-  // Outward is to the right of an anticlockwise side's way.
-  const east = sign * (to.north - from.north);
-  const north = -sign * (to.east - from.east);
-  return (Math.atan2(east, north) / RADIANS + FULL_TURN) % FULL_TURN;
-}
 
 /** How far apart two bearings are, in degrees: 0 to 180. */
 export function bearingsApart(a: number, b: number): number {
@@ -182,4 +169,4 @@ export function formPicksOf(
   return RIDGED.includes(shape) ? { turned: gableTurnedFor(roof.corners, latitude) } : {};
 }
 
-export { COMPASS_WAYS, type CompassWay, compassOf };
+export { COMPASS_WAYS, type CompassWay, compassOf, sideBearing };

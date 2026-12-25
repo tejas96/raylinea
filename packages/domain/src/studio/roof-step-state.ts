@@ -5,11 +5,12 @@ import type { PictureChoice } from './pictures';
 import type { DragResult } from './roof-check';
 import type { DraftLeft } from './roof-draft-left';
 import type { DraftRefusal } from './roof-draw';
+import type { DrawnFrom } from './roof-drawn-from';
 import type { LengthEntry, LengthInHand } from './roof-entry';
 import type { RoofGrip } from './roof-grip';
 import type { HandFaceClosed } from './roof-hand-faces';
 import type { RoofFacts } from './roof-levels';
-import type { LineEndMover, LineRef, LinesInHand, RoofLineFinished } from './roof-line-hand';
+import type { LineEndMover, LineRef, LinesInHand, RoofLineEvent } from './roof-line-hand';
 import type { MaterialPick } from './roof-material-set';
 import type { HoleFitter, RoofMeeting } from './roof-meeting';
 import type { RoofKind } from './roof-parts';
@@ -49,6 +50,8 @@ export type RoofStepState =
       readonly left?: DraftLeft | null;
       /** A line on a roof picked: its × shows, and its ends drag. */
       readonly line?: LineRef | null;
+      /** The stairs a person placed, picked: their × shows. */
+      readonly stairs?: true;
     }
   | {
       readonly kind: 'drawing';
@@ -70,19 +73,19 @@ export type RoofStepState =
       /** On the bare grid each corner lands on a whole metre, unless the magnet is off (Alt). */
       readonly grid?: boolean;
       /**
-       * A face of this roof is drawn, not a roof (Any shape, E082): its corners stay on the roof
+       * A face of this roof is drawn, not a roof (Any shape): its corners stay on the roof
        * and pull to its outline and the faces drawn before; it closes into a face of the roof.
        */
       readonly faces?: number;
-      /** The thing of the Objects step this roof is drawn from, by id: it goes only as the roof closes. */
-      readonly thing?: string;
+      /** What the Objects step has it drawn from: a thing made a roof, or a stair room. */
+      readonly from?: DrawnFrom;
       /** How near a spot must come to snap, in metres: the screen's reach as last told. */
       readonly reach?: number;
       /** Lines traced on a roof this time; absent until the first is finished. */
       readonly lines?: LinesInHand;
     }
-  /** Type the size (part c): the card's two numbers and where the rectangle grows from. */
-  | ({ readonly kind: 'typing' } & TypedSize)
+  /** Type the size: the card's two numbers and where the rectangle grows from. */
+  | ({ readonly kind: 'typing'; readonly from?: DrawnFrom } & TypedSize)
   | ({
       readonly kind: 'sizing';
       /** The value is far off the picture: the box asks once before it is used. */
@@ -114,22 +117,30 @@ export const ROOF_STEP_START: RoofStepState = {
   said: null,
 };
 
+/** What places a closed roof, with the kernel asked how it meets the others once its outline is known. */
+export type PlacingAsked = Omit<RoofPlacing, 'meeting'> & {
+  readonly meet: (corners: readonly GroundPoint[]) => RoofMeeting;
+};
+
 export type RoofStepEvent =
   | {
       readonly kind: 'draw';
       readonly magnet: boolean;
       readonly grid?: boolean;
       /**
-       * A drawing that starts with these corners, ready for Close shape: a stair or lift room the
-       * Objects step found, its outline from the scan (owner ruling), or a thing made a roof.
+       * The corners the drawing starts with, ready for Close shape: a stair room the Objects step found,
+       * its outline from the scan, or a thing made a roof; none for a stair room picked from its + list.
        */
       readonly corners?: readonly GroundPoint[];
-      /** The thing made a roof, by id. */
-      readonly thing?: string;
+      /** What it is drawn from, where the Objects step began it. */
+      readonly from?: DrawnFrom;
     }
   /** Draw the faces of an Any-shape roof by hand: the next face of roof `roof` starts. */
   | { readonly kind: 'draw_faces'; readonly roof: number; readonly magnet: boolean }
-  /** Type the size opens the card at the market's start size, from looking or a drawing not begun. */
+  /**
+   * Type the size opens the card, from looking or a drawing not begun: `start` is the market's size, which a
+   * stair room's own replaces.
+   */
   | {
       readonly kind: 'type_size';
       readonly start: { readonly length: number; readonly width: number };
@@ -152,11 +163,16 @@ export type RoofStepEvent =
       /** The sky picture shown, kept with the first roof; `null` with none. */
       readonly stamp: PictureStamp | null;
       readonly system: MeasurementSystem;
+      /** What places a stair room on the roof under it; any other typed roof stands by itself. */
+      readonly placing?: PlacingAsked;
     }
   /** The magnet turned on or off, or Alt pressed or let go. */
   | { readonly kind: 'magnet'; readonly magnet: boolean }
   /** The trash while drawing: every corner goes, and drawing goes on. */
   | { readonly kind: 'wipe' }
+  /** A tap on the mark of stairs a person placed, on roof `roof`; then × on it. */
+  | { readonly kind: 'pick_stairs'; readonly roof: number; readonly guess: boolean }
+  | { readonly kind: 'remove_stairs' }
   /** Delete: the picked roof, or the roof of a row, goes with what stands on it, as one change. */
   | { readonly kind: 'delete_roof'; readonly roof?: number; readonly facts: RoofFacts }
   /** `reach`, on each spot told: how near it must come to snap, in metres, at the view's zoom. */
@@ -187,9 +203,7 @@ export type RoofStepEvent =
        * this close; `meet` is asked with the outline as it would close. Absent, the roof stands
        * as drawn, a building.
        */
-      readonly placing?: Omit<RoofPlacing, 'meeting'> & {
-        readonly meet: (corners: readonly GroundPoint[]) => RoofMeeting;
-      };
+      readonly placing?: PlacingAsked;
       /**
        * While a face is drawn: the face as it would close on its roof, worked out by the studio's
        * kernel — the design with it standing, or why it may not.
@@ -202,7 +216,7 @@ export type RoofStepEvent =
       readonly roof: number;
       readonly into: RoofKind;
       readonly facts: RoofFacts;
-      /** How the roof, made a hole, fits the roof it is cut in (E015). */
+      /** How the roof, made a hole, fits the roof it is cut in. */
       readonly fitHole: HoleFitter;
     }
   /** Join: the new roof and the roof it met become one, on the outline the kernel joined. */
@@ -282,20 +296,9 @@ export type RoofStepEvent =
   /** Edit outline in 2D, from a roof's 3D sheet: that roof is picked; `metres` is its height. */
   | { readonly kind: 'pick_roof'; readonly roof: number; readonly metres: number }
   | { readonly kind: 'remove_corner' }
-  /** Finish line: the drawing cuts the roof it lands on, by the kernel's answer, or waits loose. */
-  | {
-      readonly kind: 'finish_line';
-      readonly finish: (
-        roof: number,
-        line: readonly GroundPoint[],
-        loose: readonly (readonly GroundPoint[])[],
-      ) => RoofLineFinished;
-    }
-  | { readonly kind: 'pick_line'; readonly line: LineRef | null }
+  | RoofLineEvent
   /** Round, after a close: the sides on one circle become one round side. */
-  | { readonly kind: 'make_round'; readonly roof: number }
-  /** × on the picked line: the design without it, from the kernel. */
-  | { readonly kind: 'remove_line'; readonly removed: (line: LineRef) => StudioDocument };
+  | { readonly kind: 'make_round'; readonly roof: number };
 
 export interface RoofStepOutcome {
   readonly state: RoofStepState;
@@ -309,6 +312,10 @@ export function stay(state: RoofStepState): RoofStepOutcome {
 }
 
 /** Nothing in hand: what was said, the roof picked, the corner picked. */
+/** A corner, a line or the stairs is picked: a tap elsewhere, or Esc, lets it go before the roof. */
+export const picksPart = ({ picked, line, stairs }: Extract<RoofStepState, { kind: 'idle' }>) =>
+  picked !== null || line != null || stairs === true;
+
 export function idle(
   said: RoofSaid | null,
   roof: number | null,

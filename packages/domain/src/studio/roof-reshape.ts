@@ -1,5 +1,6 @@
 import type { Roof, RoofEdgeTrust } from './document';
 import type { GroundPoint } from './ground';
+import { circleOf } from './roof-curves';
 import type { RoofSide } from './roof-parts';
 import { CORNER_GAP_M } from './roof-shape';
 
@@ -14,7 +15,8 @@ const same = (a: GroundPoint, b: GroundPoint) =>
 /**
  * Each side of a new outline with what the side it came from held: a side that stands where a side
  * of one of the roofs stood keeps that side's trust and settings; a side the join or the cut made
- * is traced, with nothing of its own.
+ * is traced, with nothing of its own. A side of a circle is traced too: what a person set was the
+ * width across, which no side of it holds.
  */
 function sidesKept(
   outline: readonly GroundPoint[],
@@ -33,7 +35,7 @@ function sidesKept(
           same(corner, from) && same(source.corners[(j + 1) % count] as GroundPoint, to),
       );
       if (at < 0) continue;
-      trust = source.edges[at] ?? 'traced';
+      trust = circleOf(source) === null ? (source.edges[at] ?? 'traced') : 'traced';
       side = source.sides?.length === count ? (source.sides[at] ?? {}) : {};
     }
     edges.push(trust);

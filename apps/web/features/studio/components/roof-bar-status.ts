@@ -28,7 +28,7 @@ export function roofsMoment(
   shown: RoofWordsShown,
 ): TranslatedText | null {
   const { words, studio } = facts;
-  if (bar.live !== null) return words.editRefusal(bar.live, shown, bar.liveHeld);
+  if (bar.live !== null) return words.editRefusal(bar.live, shown);
   const dragging = studio.job === 'dragging' || studio.job === 'moving';
   if (facts.crowded && dragging) return words.dragCrowded;
   // What a roof became is the top view's card; in 3D it has no chips and says nothing.
@@ -36,6 +36,6 @@ export function roofsMoment(
   // A roof picked with nothing more to say: where another roof takes its side, the line says why
   // it has no parapet there.
   const taken = bar.picked === null ? null : facts.noWall;
-  if (bar.said === null && !bar.sizing && taken !== null) return words.noWallWhy(taken);
+  if (bar.said === null && bar.sizing === null && taken !== null) return words.noWallWhy(taken);
   return words.roofLine(bar.said, bar.sizing, shown);
 }

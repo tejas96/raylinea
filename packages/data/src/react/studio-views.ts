@@ -1,5 +1,6 @@
 import type { DesignDetail } from '@raylinea/contracts';
 import {
+  type DrawnFrom,
   type GroundPoint,
   type History,
   historyAfter,
@@ -75,7 +76,8 @@ export function pictureUpdatedFor(
  * Drawing happens in the top view only: the camera flies there first. A roof's sheet is the 3D
  * view's: its height is kept and it closes, as when the top view is picked; a height that is
  * refused keeps the sheet, and nothing is drawn. With `corners` the drawing starts from them,
- * ready for Close shape: a stair or lift room the Objects step found (owner ruling).
+ * ready for Close shape: a stair room the Objects step found, or a thing made a roof; `from` says what
+ * it is, with corners or with none.
  * LiDAR is 3D only: it goes off with the flight, as when the top view is picked (`seeOf`), so Make it
  * a roof or Go to Roof from inside LiDAR never leaves it on behind the top view.
  */
@@ -85,16 +87,17 @@ export function drawOf(
   lidarAct: (event: LidarEvent) => void,
   moves: {
     readonly draw: () => void;
-    readonly drawFrom: (corners: readonly GroundPoint[], thing?: string) => boolean;
+    readonly drawFrom: (corners: readonly GroundPoint[], from?: DrawnFrom) => boolean;
   },
-): (corners?: readonly GroundPoint[] | null, thing?: string) => boolean {
-  return (corners, thing) => {
+): (corners?: readonly GroundPoint[] | null, from?: DrawnFrom) => boolean {
+  return (corners, from) => {
     // A sheet that will not close keeps the drawing from starting: `false`.
     if (!sheet.moves.done()) return false;
-    // Only a list of corners starts from them: a press handed in (an event) draws as the pencil. Refused
-    // while the picture is on its way, the view stays as it is.
-    if (!Array.isArray(corners)) moves.draw();
-    else if (!moves.drawFrom(corners, thing)) return false;
+    // Only a list of corners starts from them: a press handed in (an event) draws as the pencil. A kind
+    // alone is drawn from none. Refused while the picture is on its way, the view stays as it is.
+    const given = Array.isArray(corners) ? corners : [];
+    if (given.length === 0 && from === undefined) moves.draw();
+    else if (!moves.drawFrom(given, from)) return false;
     lidarAct({ kind: 'off' });
     setView('top');
     return true;

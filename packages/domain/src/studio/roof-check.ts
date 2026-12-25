@@ -15,13 +15,13 @@ export type EditRefusal =
   /** What was typed is no number: letters, a minus, a second point. */
   | 'not_a_number'
   | 'too_short'
+  /** A circle's width under the least that is still round: `CIRCLE_MIN_M`. */
+  | 'circle_small'
   | 'too_long'
   | 'would_cross'
   | 'too_far'
   /** Two corners would stand within `CORNER_GAP_M` of each other. */
   | 'too_close'
-  /** A typed or measured length would change because of another edge; `edge` names it. */
-  | 'held_length'
   /** Both lengths at a dragged corner are typed: the corner cannot move. */
   | 'two_held'
   | 'keeps_three'
@@ -31,7 +31,7 @@ export type EditRefusal =
 
 export type EditResult =
   | { readonly kind: 'done'; readonly document: StudioDocument }
-  | { readonly kind: 'refused'; readonly refusal: EditRefusal; readonly edge?: number };
+  | { readonly kind: 'refused'; readonly refusal: EditRefusal };
 
 /** A drag in hand: the roof as it would stand, what it snapped to, and why it would go back. */
 export interface DragResult {

@@ -18,7 +18,7 @@ export type ObjectsNote =
       readonly heightM: number;
       readonly check: boolean;
     }
-  /** A found stair or lift room: it is the Roof step's. */
+  /** A found stair room: it is the Roof step's. */
   | { readonly kind: 'roof_part'; readonly what: ObjectKind }
   /** Tap a bump: what the scan shows raised where the tap landed, and its true size. */
   | {

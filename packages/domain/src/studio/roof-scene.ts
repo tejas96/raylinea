@@ -82,15 +82,29 @@ export interface SceneWall {
   readonly toTopM: number;
 }
 
+/** Where a roof stands above the ground, and its top: its low edge where it slopes. */
+export interface RoofLevel {
+  readonly footM: number;
+  readonly topM: number;
+}
+
+/** A roof's level, with the line its outline runs on: what a mark on the model is laid along. */
+export interface RoofRimmed extends RoofLevel {
+  /**
+   * Side by side, the points of the outline at the height the roof has there: level on a flat roof; up
+   * and over the ridge along a gable's end; both heights at a spot where one face stands over the next.
+   */
+  readonly rim: readonly (readonly ModelPoint[])[];
+  /** The top's height over the middle of the outline. */
+  readonly middleM: number;
+}
+
 export interface RoofScene {
   readonly prisms: readonly ScenePrism[];
   readonly faces: readonly SceneFace[];
   readonly walls: readonly SceneWall[];
-  /**
-   * Each roof's levels above the ground, in the order of the design's roofs: where it stands, and
-   * its top — its low edge where it slopes. A hole's are the top of the roof it is cut in.
-   */
-  readonly levels: readonly { readonly footM: number; readonly topM: number }[];
+  /** Each roof's level, in the order of the design's roofs. A hole's is the top of the roof it is cut in. */
+  readonly levels: readonly RoofRimmed[];
   /** What each roof is made of, in the order of the design's roofs (`roof-look.ts`). */
   readonly skins: readonly RoofSkin[];
 }

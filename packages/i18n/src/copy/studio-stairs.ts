@@ -18,6 +18,13 @@ const STAIRS = {
   moving: /*i18n*/ { id: 'Moving the stairs' },
   outsideStairs: /*i18n*/ { id: 'Outside stairs' },
   pulledMiddle: /*i18n*/ { id: 'Middle of the side' },
+  remove: /*i18n*/ { id: 'Remove the stairs' },
+  removed: /*i18n*/ { id: 'Stairs removed. Undo puts them back.' },
+  backToGuess: /*i18n*/ {
+    id: 'The stairs are back where the studio puts them. Undo brings yours back.',
+  },
+  guess: /*i18n*/ { id: 'The studio put the stairs here. Drag them if they are elsewhere.' },
+  outsideRow: /*i18n*/ { id: 'Outside stairs or ladder' },
   row: /*i18n*/ { id: 'Stairs' },
   sideFacing: /*i18n*/ { id: 'Side facing {way}' },
   outside: /*i18n*/ { id: 'Outside' },
@@ -49,6 +56,13 @@ export function studioStairsWords(t: T) {
       if (drop.outside) return t(STAIRS.outsideStairs);
       return drop.pulled === 'middle' ? t(STAIRS.pulledMiddle) : null;
     },
+    stairsRemove: t(STAIRS.remove),
+    /** The stairs taken off; with a stair room, the studio's own guess stands again. */
+    stairsRemoved: (guessed: boolean) => t(guessed ? STAIRS.backToGuess : STAIRS.removed),
+    /** The studio's own guess tapped. */
+    stairsGuess: t(STAIRS.guess),
+    rowOutsideStairs: t(STAIRS.outsideRow),
+    stairsNone: t(STAIRS.none),
     rowStairs: t(STAIRS.row),
     /** "Side facing east" for one of the stair room's sides. */
     stairsSide: sideFacing,
