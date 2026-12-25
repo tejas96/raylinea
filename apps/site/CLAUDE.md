@@ -8,10 +8,58 @@ Keep the site's design, colors, copy, components, assets and TypeScript settings
 Do not import from other apps or workspace packages, including shared configuration.
 The workspace supplies package management and quality checks only.
 
+## Brand and metadata
+
+Use `app/_brand/site.ts` for the product name and public URL.
+Render `Logo` from `app/_brand/Logo.tsx` with a width in pixels. Use the default navy
+on light surfaces and `tone="white"` on dark ones. The artwork is local to this site.
+The share image uses the same component. Next.js discovers the browser and Apple icons
+in `app/`. Keep canonical URLs on individual pages so each route points to itself.
+
+## Localized routes and publication
+
+- English starts at `/` in `app/(default)`. The `app/[locale]` entries serve the same content
+  for every other published pack. Keep the slugs identical. Use `routing/links.ts` for the
+  catalog, valid anchors and query rules. The Next server uses `middleware.ts` to normalize
+  language casing before a case-insensitive filesystem can reuse the wrong cached page.
+  Preserve the query during redirects and verify equivalent rules on a static host. Pass a locale returned by `languages(page)` to
+  `href`. Use real links and keep only approved public selections on language changes.
+  Push deliberate changes once, restore on Back and keep drag state local until release.
+- Copy `messages/en.json` to a canonical locale filename, translate the values, set the native
+  label and direction, then rebuild. Draft packs stay private. Set status to `published` after
+  review. A pack may list unavailable non-home page keys in `locale.unavailable` and omit
+  their message groups. Check new scripts, long labels and RTL in both themes.
+- `i18n/catalog.ts` validates the packs on the server. Use its translator for the current
+  language and pass only the labels needed by client controls. Keep the English message
+  keys and ICU arguments consistent. A new file requires a build or dev server restart.
+- Add approved page entries in both route trees, using the same content and `pageMetadata`.
+  An empty shell stays non-indexable. A release requires both a ready page and a verified
+  production origin in `routing/release.json`. Keep approvedOrigin null for all previews.
+  Check the actual host for 404 status, canonical paths, case handling, redirects and XML
+  language alternates before going live. Recheck dependency advisories before release.
+
+## Appearance
+
+Use `app/tokens.css` for both palettes, sizing, spacing, radii, shadows and motion.
+Use neutral primary actions and prices. Reserve the original orange for the sun and selected
+handles with a contrasting edge. Match the white hero to the card surface in light mode.
+Use the existing next-themes provider for System, Light and Dark. Keep the URL theme-free.
+Use `components.json` for shadcn's Base UI style. Add primitives and named Lucide icons
+with their first approved consumer. Review the generated imports, utilities and dependencies
+inside this site. Keep simple feedback in CSS. Measure additional client bytes before adopting
+Animate UI and Motion. Respect reduced motion in JavaScript as well as CSS.
+
+## Typography
+
+Inherit the stack in `app/typography.css`. English page titles use Geist Sans Regular.
+Section titles and body text use SF Pro on Apple devices and Inter elsewhere.
+Devanagari text uses Noto Sans Devanagari. All web fonts ship with the site.
+Set the correct language on translated content for assistive technology.
+
 ## Adding a screen
 
 - Agree on the screen and design before implementation. Create folders only as needed.
-- Keep the document shell in `app/layout.tsx`. Each `page.tsx` composes its route's sections.
+- Share `app/_document-shell.tsx` across both root layouts. Each `page.tsx` composes its route's sections.
 - Keep a section's component, styles and interaction logic together in a private folder
   beside its page, for example `app/_sections/hero/`. Name files after their purpose.
 - Search the site before adding a component. When two sections share the same behavior,
@@ -20,6 +68,17 @@ The workspace supplies package management and quality checks only.
   pieces such as a draggable sun so the rest of the page can stay server-rendered.
 - Update this guide when structure or commands change. Verify the running site at phone
   and desktop widths after visual changes.
+
+## Motion for every component
+
+Design a smooth visual response for every component. Reuse existing site controls first.
+For a new interaction, check these sources in order before writing custom motion.
+
+1. [Animate UI](https://animate-ui.com/docs) — look for a matching animated primitive compatible with the chosen base.
+2. [Arc UI](https://uiarc.dev/) — check its interaction and motion if the first option is missing or unsuitable. Keep Raylinea styling and check dependencies before adopting code.
+3. [Animate UI's official skill](https://animate-ui.com/docs/skills) — follow its current guidance for custom motion if neither library fits.
+
+Use consistent easing, spacing and visual depth. Give press, selection, expansion and dismissal distinct feedback where applicable. Keep reading text still, keyboard focus immediate and transitions interruptible. Verify both themes, touch, keyboard, rapid reversal and reduced motion on phone and desktop. Preserve the interaction when motion is disabled.
 
 ## Running locally
 

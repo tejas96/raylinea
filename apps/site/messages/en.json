@@ -1,0 +1,15 @@
+{
+  "locale": { "label": "English", "dir": "ltr", "status": "published" },
+  "messages": {
+    "Accessibility": {
+      "language": "Language",
+      "appearance": "Appearance",
+      "skip": "Skip to content"
+    },
+    "Home": {
+      "title": "Raylinea",
+      "description": "Design solar systems in 3D on your phone. Check roof shadows, place panels and create drawings, material lists and customer proposals from one design.",
+      "imageAlt": "Raylinea logo"
+    }
+  }
+}

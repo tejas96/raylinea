@@ -2,3 +2,8 @@ packages:
   - "apps/*"
   - "packages/*"
   - "tests/*"
+
+# Keep the patched CSS parser and image processor limited to Next.js 15.
+overrides:
+  "next@15>postcss": "8.5.35"
+  "next@15>sharp": "0.35.6"
