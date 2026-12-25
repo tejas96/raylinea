@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { PanResponder, StyleSheet, View } from 'react-native';
 import { colors } from '../../primitives/Color/colors';
 import { useGround } from '../../primitives/Ground/Ground.native';
-import { formatEnd, roundToStep, thumbName } from './RangeField.logic';
+import { formatEnd, freerEnd, thumbAt, thumbName } from './RangeField.logic';
 
 export interface RangeTrackProps {
   lo: number;
@@ -73,47 +73,45 @@ export function RangeTrack({
   /* The thumb's centre is the ground it sits over. */
   const { ground } = useGround();
   const [width, setWidth] = useState(0);
-  const geo = useRef({ lo, hi, width: 0 });
+  const geo = useRef({ lo, hi, width: 0, onDrag });
   const held = useRef<{ end: 'lo' | 'hi'; from: number }>({ end: 'lo', from: min });
 
   useEffect(() => {
-    geo.current = { lo, hi, width };
-  }, [lo, hi, width]);
+    geo.current = { lo, hi, width, onDrag };
+  }, [lo, hi, width, onDrag]);
 
   const span = max - min || 1;
 
-  const pan = useMemo(
-    () =>
-      PanResponder.create({
-        onStartShouldSetPanResponder: () => !disabled,
-        onMoveShouldSetPanResponder: () => !disabled,
-        onPanResponderGrant: (e) => {
-          const { lo: l, hi: h, width: w } = geo.current;
-          const at = w > 0 ? min + (e.nativeEvent.locationX / w) * span : l;
-          const end = Math.abs(at - l) <= Math.abs(at - h) ? 'lo' : 'hi';
-          held.current = { end, from: end === 'lo' ? l : h };
-        },
-        onPanResponderMove: (_e, g) => {
-          const { width: w } = geo.current;
-          if (w <= 0) return;
-          const next = held.current.from + (g.dx / w) * span;
-          onDrag(held.current.end, roundToStep(next, step), true);
-        },
-        onPanResponderRelease: (_e, g) => {
-          const { width: w } = geo.current;
-          if (w <= 0) return;
-          const next = held.current.from + (g.dx / w) * span;
-          onDrag(held.current.end, roundToStep(next, step), false);
-        },
-      }),
-    [disabled, min, span, step, onDrag],
-  );
+  /* One responder for the whole drag: a new one halfway would measure the finger's way from there. */
+  const pan = useMemo(() => {
+    const follow = (dx: number, live: boolean) => {
+      const { width: w, onDrag: report } = geo.current;
+      if (w <= 0) return;
+      const at = held.current.from + (dx / w) * span;
+      report(held.current.end, thumbAt(at, { min, max }, step), live);
+    };
+    return PanResponder.create({
+      onStartShouldSetPanResponder: () => !disabled,
+      onMoveShouldSetPanResponder: () => !disabled,
+      onPanResponderGrant: (e) => {
+        const { lo: l, hi: h, width: w } = geo.current;
+        const at = w > 0 ? min + (e.nativeEvent.locationX / w) * span : l;
+        const nearer = Math.abs(at - l) < Math.abs(at - h) ? 'lo' : 'hi';
+        const end = l === h ? freerEnd([l, h], min, max) : nearer;
+        held.current = { end, from: thumbAt(end === 'lo' ? l : h, { min, max }, step) };
+      },
+      onPanResponderMove: (_e, g) => follow(g.dx, true),
+      onPanResponderRelease: (_e, g) => follow(g.dx, false),
+      onPanResponderTerminate: (_e, g) => follow(g.dx, false),
+    });
+  }, [disabled, min, max, span, step]);
 
   const pos = (v: number) =>
     Math.max(0, Math.min(1, (v - min) / span)) * Math.max(0, width - THUMB);
   const nudge = (end: 'lo' | 'hi', direction: 1 | -1) => {
-    const v = (end === 'lo' ? lo : hi) + direction * step;
-    onDrag(end, roundToStep(Math.max(min, Math.min(max, v)), step), false);
+    const track = { min, max };
+    const from = thumbAt(end === 'lo' ? lo : hi, track, step);
+    onDrag(end, thumbAt(from + direction * step, track, step), false);
   };
 
   const thumbs = [
@@ -124,6 +122,8 @@ export function RangeTrack({
   return (
     <View
       style={styles.track}
+      // A touch on a thumb is the track's own: `locationX` is measured from the view that is touched.
+      pointerEvents="box-only"
       onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
       {...pan.panHandlers}
     >

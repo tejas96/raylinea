@@ -6,7 +6,7 @@ import { Button, SegmentedControl, Switch, useFormat } from '@raylinea/ui';
 import { type NumberEntryPick, StudioNumberLine } from './StudioNumberLine';
 
 /**
- * The picked thing's sheet's own rows beside its numbers (`StudioObjectBar`'s `NumberLine`): where
+ * The picked thing's sheet's own rows beside its numbers (`StudioNumberLine`): where
  * a tank stands, its Turn, and the two switches, Casts shadow and Blocks panels.
  */
 
@@ -98,7 +98,7 @@ export function TurnLine({
       name={words.turn}
       text={(degrees) => `${format.number(degrees)}°`}
       slide={ends}
-      typed={{ ...ends, unit: '°', back: (typed) => typed }}
+      typed={{ of: 'figure', ...ends, unit: '°', back: (typed) => typed }}
       entry={entry}
       words={words}
       onSlide={moves.slideTurn}

@@ -223,6 +223,8 @@ export interface SpecField {
   readonly text: boolean;
   /** A count: no part of one. */
   readonly whole: boolean;
+  /** A loss: always below zero. */
+  readonly belowZero: boolean;
 }
 
 function fieldsOf(shape: z.ZodRawShape, prefix: string, required: boolean): SpecField[] {
@@ -241,7 +243,8 @@ function fieldsOf(shape: z.ZodRawShape, prefix: string, required: boolean): Spec
           : null;
     const text = inner instanceof z.ZodString;
     const whole = inner instanceof z.ZodNumber && inner.isInt;
-    return [{ path, required: required && !optional, values, text, whole }];
+    const belowZero = inner === negative;
+    return [{ path, required: required && !optional, values, text, whole, belowZero }];
   });
 }
 

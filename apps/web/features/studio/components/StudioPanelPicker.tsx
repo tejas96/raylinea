@@ -5,7 +5,7 @@ import { type Ref, useEffect, useRef } from 'react';
 import { StudioPanelFilter } from './StudioPanelFilter';
 import { StudioPanelFill, StudioPanelNumbers } from './StudioPanelNumbers';
 import { StudioPanelShelf } from './StudioPanelShelf';
-import { type PickerFacts, PickerUse } from './StudioPanelUse';
+import { type PickerFacts, PickerUnsized, PickerUse } from './StudioPanelUse';
 
 /** What the line under the title says: how many match, the mark that comes first, or nothing. */
 function usePickerLine({ picker, words, phone }: PickerFacts): TranslatedText | null {
@@ -115,6 +115,7 @@ export function StudioPanelPicker({
         <PickerHead {...facts} close={close} />
         {picker.state.filtering ? <StudioPanelFilter {...facts} /> : null}
         <StudioPanelShelf {...facts} />
+        <PickerUnsized {...facts} />
         <div className="hg-panels-foot">
           {onAdd === null ? null : (
             <Button

@@ -12,7 +12,7 @@ import {
   useDesktopShell,
   useFormat,
 } from '@raylinea/ui';
-import type { KeyboardEvent } from 'react';
+import { type KeyboardEvent, useState } from 'react';
 import { keyFieldOf } from '../hooks/key-field';
 import { StudioEntryBoxes } from './StudioEntryBoxes';
 import { digitOnSlider } from './slider-digit';
@@ -46,6 +46,8 @@ export function StudioLengthBox({
   const desktop = useDesktopShell() === true;
   const { moves, lengthBox, numberEntry } = studio;
   const { entry } = sizing;
+  // The edge whose box a digit on its slider opened: the digit stands in it.
+  const [started, setStarted] = useState<number | null>(null);
   if (lengthBox === null) return null;
   const { traced, typed, first, slide } = lengthBox;
   const metres = typed ?? traced;
@@ -69,6 +71,7 @@ export function StudioLengthBox({
     const digit = digitOnSlider(event);
     if (!typing && digit !== null) {
       event.preventDefault();
+      setStarted(focusRequest);
       moves.chooseNumberEntry('box');
       moves.typeLength({ ...entry, main: digit, inches: '' });
     }
@@ -90,7 +93,10 @@ export function StudioLengthBox({
           variant="ghost"
           pressed={typing}
           disabled={outside}
-          onClick={() => moves.chooseNumberEntry(typing ? 'slider' : 'box')}
+          onClick={() => {
+            setStarted(null);
+            moves.chooseNumberEntry(typing ? 'slider' : 'box');
+          }}
         >
           <ShellGlyph name="keyboard" size="md" />
         </IconButton>
@@ -104,6 +110,7 @@ export function StudioLengthBox({
           units={units}
           label={words.lengthLabel}
           focusRequest={focusRequest}
+          started={started === focusRequest}
           onEntry={moves.typeLength}
           words={words}
         />
@@ -137,7 +144,7 @@ export function StudioLengthBox({
           variant="primary"
           size="md"
           onClick={moves.setLength}
-          disabled={refused}
+          disabled={refused || typed === null}
           icon={<ShellGlyph name="check" size="sm" />}
         >
           {words.setLength}

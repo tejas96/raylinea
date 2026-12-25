@@ -14,6 +14,16 @@ export interface PickerFacts {
   readonly units: MeasurementSystem;
 }
 
+/** Over the foot's buttons: why the picked panel cannot be used yet. */
+export function PickerUnsized({ picker, words }: PickerFacts) {
+  if (picker.picked === null || picker.picked.sized) return null;
+  return (
+    <p className="hg-panel-unsized" role="status">
+      {words.needsSize}
+    </p>
+  );
+}
+
 /** *Use this panel*: it rests until a panel is picked and its size is known, and says why. */
 export function PickerUse({ picker, moves, words, phone }: PickerFacts) {
   const { picked } = picker;

@@ -51,6 +51,9 @@ const OBJECTS = {
   gapTitle: /*i18n*/ { id: 'Gap to the side' },
   gapEdit: /*i18n*/ { id: 'Change the gap to this side, now {length}' },
   gapClose: /*i18n*/ { id: 'Close, and keep the old gap' },
+  overRoof: /*i18n*/ { id: 'Bigger than its roof.' },
+  gapPastRoof: /*i18n*/ { id: 'The roof ends before that. The most here is {length}.' },
+  gapNoRoof: /*i18n*/ { id: 'The roof ends before that.' },
   full: /*i18n*/ { id: 'This design is full. Remove a thing to add another.' },
   designFull: /*i18n*/ {
     id: 'This design is full. Put the rest in a second design on this lead.',
@@ -235,6 +238,10 @@ export function studioObjectsWords(t: T) {
     objectGapTitle: t(OBJECTS.gapTitle),
     objectGapEdit: (length: string) => t(OBJECTS.gapEdit, { length }),
     objectGapClose: t(OBJECTS.gapClose),
+    /** A gap the roof has no room for: nothing moves, and the most it has room for is said. */
+    objectGapStop: (most: string | null) =>
+      most === null ? t(OBJECTS.gapNoRoof) : t(OBJECTS.gapPastRoof, { length: most }),
+    objectOverRoof: t(OBJECTS.overRoof),
     objectsFull: t(OBJECTS.full),
     /** A change refused in any step: its save would pass the size a design may have. */
     designFull: t(OBJECTS.designFull),

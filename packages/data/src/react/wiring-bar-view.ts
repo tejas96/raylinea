@@ -43,6 +43,7 @@ export function wiringBarOf(works: WiringWorks): WiringBarView {
     free: read.free.length,
     red: faults.find(({ tone }) => tone === 'red') ?? null,
     faults: faults.length,
+    listed: faults.length > 1 || wiring.air.from === 'typed',
     failed: works.failed,
   };
 }

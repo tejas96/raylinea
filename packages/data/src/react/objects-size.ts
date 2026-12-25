@@ -19,6 +19,9 @@ export function objectSizeHandles(
   // A pole's depth is its wires' span, set in its sheet: no corner to pull in plan.
   if (thing === undefined || thing.outline !== null || thing.locked) return null;
   if (OBJECT_LINE_KINDS.has(thing.kind)) return null;
-  const frame = { at: thing.at, width: thing.width, depth: thing.depth, turnDeg: thing.turnDeg };
-  return { frame, handles: sizeHandlesAt(frame, thing.form === 'round') };
+  const { at, width, turnDeg, depthShare } = thing;
+  // A round thing has one handle, on its rim: its depth follows its width.
+  const depth = depthShare === null ? thing.depth : width * depthShare;
+  const frame = { at, width, depth, turnDeg };
+  return { frame, handles: sizeHandlesAt(frame, depthShare !== null) };
 }

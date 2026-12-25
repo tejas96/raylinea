@@ -4,6 +4,7 @@ import { type MeasurementSystem, PERGOLA_RAINS, STEEL_PERGOLA_SPAN_M } from '@ra
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, SegmentedControl, ShellGlyph, useFormat } from '@raylinea/ui';
 import type { ReactNode, Ref } from 'react';
+import { StudioDone } from './StudioDone';
 import { StudioSteelAskNumber } from './StudioSteelAskNumber';
 import { SteelTapButton } from './StudioSteelTaps';
 
@@ -83,11 +84,7 @@ export function StudioSteelPergola({
       part="steel-pergola"
       title={own.title}
       facts={facts}
-      act={
-        <Button variant="primary" size="md" onClick={facts.onDone}>
-          {facts.words.steel.done}
-        </Button>
-      }
+      act={<StudioDone label={facts.words.steel.done} onDone={facts.onDone} />}
     >
       <StudioSteelAskNumber
         name={own.span}

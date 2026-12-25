@@ -151,19 +151,9 @@ export {
   importWizardViewAfter,
   mappingForHeader,
 } from './import-wizard';
-export type {
-  ItemDraft,
-  ItemDraftEvent,
-  ItemDraftJudgement,
-  ItemFieldFailure,
-  ItemFieldIssue,
-  ItemSpecValue,
-  OwnItemCreateBody,
-  SchemeDraft,
-} from './item-draft';
+export type { ItemDraftJudgement, OwnItemCreateBody } from './item-draft';
 export {
   blankItemDraft,
-  draftIsBlank,
   draftIsDirty,
   itemDraftAfter,
   itemDraftFrom,
@@ -171,6 +161,21 @@ export {
   optionalFolded,
   optionalPathsOf,
 } from './item-draft';
+export {
+  failuresAfter,
+  type PanelPowerOff,
+  panelPowerOff,
+  specFigureMeant,
+  windowFailures,
+} from './item-draft-reads';
+export type {
+  ItemDraft,
+  ItemDraftEvent,
+  ItemFieldFailure,
+  ItemFieldIssue,
+  ItemSpecValue,
+  SchemeDraft,
+} from './item-draft-shapes';
 export type {
   OfferedRateBasis,
   PriceBookPublishProblem,

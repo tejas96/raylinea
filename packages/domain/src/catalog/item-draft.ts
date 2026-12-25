@@ -1,51 +1,15 @@
 import type { Certification, CertificationScheme } from '../certification/pack';
+import { sideFailures } from './item-draft-reads';
+import type {
+  ItemDraft,
+  ItemDraftEvent,
+  ItemFieldFailure,
+  ItemSpecValue,
+  SchemeDraft,
+} from './item-draft-shapes';
 import type { CatalogSpec, SpecPath } from './spec-shapes';
 import { catalogSpecSchema, SPEC_FIELDS } from './specs';
 import type { ComponentKind } from './vocabulary';
-
-/**
- * The add sheet's draft: one own item being typed, before it is
- * sent. A spec value is held by its dotted path (`mppt.maxV`) as `SPEC_FIELDS` names it, `null`
- * while unset; the price is the decimal as typed, `''` unset, so the wire gets what was typed.
- */
-export interface ItemDraft {
-  readonly kind: ComponentKind;
-  readonly brand: string;
-  readonly model: string;
-  readonly spec: Readonly<Record<string, ItemSpecValue>>;
-  readonly schemes: Readonly<Record<string, SchemeDraft>>;
-  readonly price: string;
-  /** *Add optional values* was pressed: the optional fields show while all are blank. */
-  readonly optionalOpen: boolean;
-}
-
-export type ItemSpecValue = number | string | null;
-
-export interface SchemeDraft {
-  readonly on: boolean;
-  readonly reference: string;
-}
-
-export type ItemDraftEvent =
-  | { readonly type: 'kind'; readonly kind: ComponentKind }
-  | { readonly type: 'brand'; readonly value: string }
-  | { readonly type: 'model'; readonly value: string }
-  | { readonly type: 'spec'; readonly path: string; readonly value: ItemSpecValue }
-  | { readonly type: 'scheme'; readonly scheme: string; readonly on: boolean }
-  | { readonly type: 'reference'; readonly scheme: string; readonly value: string }
-  | { readonly type: 'price'; readonly value: string }
-  | { readonly type: 'unfold' };
-
-/** What a field failed on: unset, out of its range, or out of order with the field it names. */
-export type ItemFieldIssue = 'required' | 'invalid' | 'exceeds' | 'atLeast';
-
-export interface ItemFieldFailure {
-  /** `brand`, `model`, `spec.<path>` or `certifications.<scheme>` — the body's own field path. */
-  readonly path: string;
-  readonly issue: ItemFieldIssue;
-  /** The spec path it is compared with, on an order gate. */
-  readonly than?: SpecPath;
-}
 
 /** The create body as `POST /catalog/items` takes it (`ownCatalogItemCreateSchema`). */
 export interface OwnItemCreateBody {
@@ -136,16 +100,6 @@ function schemesWith(
 
 const isSet = (value: ItemSpecValue) => value !== null && value !== '';
 
-/** Nothing typed yet: the Empty state's *What this form needs* shows. */
-export function draftIsBlank(draft: ItemDraft): boolean {
-  return (
-    draft.brand.trim() === '' &&
-    draft.model.trim() === '' &&
-    !Object.values(draft.spec).some(isSet) &&
-    draft.price === ''
-  );
-}
-
 /** The draft differs from how it opened: leaving it asks first. */
 export function draftIsDirty(draft: ItemDraft, opened: ItemDraft): boolean {
   return JSON.stringify(draft) !== JSON.stringify(opened);
@@ -219,7 +173,8 @@ function certificationsOf(
 
 /**
  * The draft judged as the route will judge it: the spec through `catalogSpecSchema`, a switched-on
- * list scheme with its reference, the price only for a person who may write one (`priced`).
+ * list scheme with its reference, the price only for a person who may write one (`priced`). A panel's
+ * sides also stay inside what a design takes: the schema reads stored rows, so it holds no such end.
  */
 export function judgeItemDraft(
   draft: ItemDraft,
@@ -233,7 +188,7 @@ export function judgeItemDraft(
   if (model === '') named.push({ path: 'model', issue: 'required' });
   const { spec, failures: specFailed } = specFailures(draft);
   const { certifications, failures: certFailed } = certificationsOf(draft, schemes);
-  const failures = [...named, ...specFailed, ...certFailed];
+  const failures = [...named, ...specFailed, ...sideFailures(draft), ...certFailed];
   if (failures.length > 0 || spec === undefined) return { ok: false, failures };
   const price = priced ? draft.price.trim() : '';
   return {

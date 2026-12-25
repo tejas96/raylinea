@@ -2,18 +2,11 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { SheetRowKey, SteadyStudio } from '@raylinea/data/react';
 import type { MeasurementSystem, RoofNumberShown } from '@raylinea/domain';
-import { numberFieldWords, type StudioCanvasWords, sliderWords } from '@raylinea/i18n';
+import { type StudioCanvasWords, sliderWords } from '@raylinea/i18n';
 import { useTranslate } from '@raylinea/i18n/react';
-import {
-  Button,
-  IconButton,
-  NumberField,
-  ShellGlyph,
-  Slider,
-  type SliderTick,
-  useFormat,
-} from '@raylinea/ui';
+import { Button, IconButton, ShellGlyph, Slider, type SliderTick, useFormat } from '@raylinea/ui';
 import type { ReactNode } from 'react';
+import { StudioTypedBox } from './StudioTypedBox';
 import { numberShownBy } from './sheet-number-shown';
 import { boxOnDigit } from './slider-digit';
 
@@ -65,7 +58,7 @@ export function StudioSheetNumber({
   return (
     <fieldset className="hg-sheet-number" aria-label={name} onKeyDown={onKeyDown}>
       {!editable ? null : typing ? (
-        <NumberBox shown={shown} name={name} studio={studio} onSet={onSet} />
+        <NumberBox {...{ shown, name, studio, words, onSet }} />
       ) : (
         <Slider
           value={shown.value}
@@ -101,30 +94,24 @@ function NumberBox({
   shown,
   name,
   studio,
+  words,
   onSet,
 }: {
   shown: RoofNumberShown;
   name: TranslatedText;
   studio: SteadyStudio;
+  words: StudioCanvasWords;
   onSet: (value: number) => void;
 }) {
-  const t = useTranslate();
-  const typed = studio.numberTyped(shown);
   const started = studio.numberStarted?.key === shown.key ? studio.numberStarted : null;
   return (
-    <NumberField
-      label={name}
-      labelSpokenOnly
-      value={typed.value}
-      min={typed.min}
-      max={typed.max}
-      step={typed.step}
-      unit={typed.unit}
-      density="functional"
-      words={numberFieldWords(t)}
-      {...(started === null ? {} : { focusRequest: 1 })}
-      {...(started?.digit == null ? {} : { startDraft: started.digit })}
-      onCommit={(value) => onSet(typed.back(value))}
+    <StudioTypedBox
+      {...{ name, onSet }}
+      typed={studio.numberTyped(shown)}
+      marks={words.steel.marks}
+      focus={started === null ? 0 : 1}
+      start={started?.digit ?? null}
+      onClose={shown.outside ? null : () => studio.moves.chooseNumberEntry('slider')}
     />
   );
 }

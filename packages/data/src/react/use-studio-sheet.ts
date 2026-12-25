@@ -99,6 +99,10 @@ export function useStudioSheet(args: {
       ...sheet.moves,
       ...rows.moves,
       done,
+      keepHeight: () => {
+        // Kept, the box holds the roof's height again: the digit that opened it is over.
+        if (sheet.moves.keep()) rows.endStart();
+      },
       closeRoof: () => {
         rows.moves.dropNumber();
         sheet.moves.closeRoof();

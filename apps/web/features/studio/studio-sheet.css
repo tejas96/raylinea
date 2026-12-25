@@ -290,8 +290,8 @@
 
 /* Typing a number with the keyboard up: the sheet keeps its head, the row being typed and its foot,
    so the roof above stays in view (board A6). */
-.hg-studio[data-keyboard="true"] .hg-roof-sheet-rows > :not(:focus-within),
-.hg-studio[data-keyboard="true"] .hg-sheet-parapet > :not(:focus-within) {
+.hg-studio[data-keyboard="true"] .hg-roof-sheet-rows > :not(:has([data-typed-in])),
+.hg-studio[data-keyboard="true"] .hg-sheet-parapet > :not(:has([data-typed-in])) {
   display: none;
 }
 

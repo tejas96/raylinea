@@ -159,6 +159,16 @@ export interface NumberFieldProps {
   /** Replaces the whole generated refusal sentence, constraint included. */
   refusalMessage?: ReactNode;
   /**
+   * Told as a figure is refused, in the same act: a *Done* beside the field that leaves it first
+   * then knows to stay, so the refusal is read and not closed away.
+   */
+  onRefused?: () => void;
+  /**
+   * What a typed figure stands for, before `min` and `max` judge it: a datasheet prints a loss per
+   * degree with or without its minus, and both are the one below zero. Unset, it stands for itself.
+   */
+  readAs?: (typed: number) => number;
+  /**
    * **The honest path, named after the constraint** — the caller's words, because only they know the
    * domain route: *"A wrong amount is recorded and then reversed, never edited."* The component owns
    * the constraint clause and stops there.

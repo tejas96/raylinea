@@ -20,8 +20,9 @@ import { boxOnDigit } from './slider-digit';
  * to type it, in metres or in feet and inches (`6 9`, `6'9`, `6.75`; a comma is a point; ′ and ″ beside
  * the box when feet are on); and the arrow back to automatic where a person set it. Each release, each
  * Enter, each *Done*, is one Undo step. The slider runs the usual stretch; the box takes all a reader
- * takes, and the range said while typing is the box's. On a phone with the keyboard up, the sheet shrinks to this one row, with *Done* beside the box. The
- * slider or the box is this number's own pick: it opens on its slider each time its sheet opens.
+ * takes, and the range said while typing is the box's. On a phone with the keyboard up, the sheet
+ * shrinks to this one row, with *Done* beside the box. The slider or the box is this number's own pick:
+ * it opens on its slider each time its sheet opens.
  */
 export function StudioSteelNumber({
   name,
@@ -49,7 +50,7 @@ export function StudioSteelNumber({
   const format = useFormat();
   const text = (metres: number) => format.steelLength(metres, units);
   const [held, setHeld] = useState<number | null>(null);
-  // Each turn to typing, and each ′ or ″, gives the box the focus again.
+  // Each turn to typing gives the box the focus.
   const [focus, setFocus] = useState(0);
   const [boxed, setBoxed] = useState(false);
   // Leaving the box by its Esc or *Done*, or the arrow back to automatic, gives the slider the focus:
@@ -108,7 +109,6 @@ export function StudioSteelNumber({
           <LengthBox
             {...{ name, range, typing, box, marks, focus }}
             metres={length.metres}
-            refocus={() => setFocus((times) => times + 1)}
             onClose={() => {
               box.back();
               setBoxed(false);

@@ -67,6 +67,9 @@ export const STEEL_ROW_NUMBER_RANGE: Readonly<Record<SteelRowNumber, SteelRange>
 /** Metres kept to the mm, as a hand writes every place and length. */
 export const toMm = (metres: number): number => Math.round(metres * MM_PER_M) / MM_PER_M;
 
+/** How far a place kept to the mm (`toMm`) may stand past a rule and still keep it, m. */
+export const TO_MM_M = 1 / MM_PER_M;
+
 /** The row as it stands: what a hand made on it keeps. */
 export const handWasOf = (row: Pick<PanelRow, 'across' | 'way' | 'up'>): SteelHand['was'] => ({
   across: row.across,
@@ -152,7 +155,7 @@ function handSet(
 }
 
 /**
- * A row's own number: its legs apart at most, or how far its bars pass the last leg, set by a person;
+ * A row's own number: its legs apart at most, or how far its panels pass the last leg, set by a person;
  * `null` gives it back to its frame. A row no hand changed takes its hand here, with the row as it
  * stands; a hand left with nothing of its own goes. The same document where nothing changes.
  */

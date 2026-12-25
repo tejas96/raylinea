@@ -19,6 +19,7 @@ export { objectsEnterOf } from './objects-keys';
 export { objectGapSlide, objectGapTyped, objectNumberTyped } from './objects-lengths';
 export type { FoundCounts, ObjectsNote } from './objects-note-view';
 export type {
+  GapStop,
   ObjectLengthShown,
   ObjectPicked,
   ObjectShown,
@@ -63,6 +64,7 @@ export type {
   SafetyMoves,
   SafetyView,
 } from './panels-safety-view';
+export { sliderLengthTyped } from './panels-safety-view';
 export type {
   PanelCard,
   PanelPicker,

@@ -19,6 +19,8 @@ export interface ChecksAsk {
   /** How far the sea is, where it is near enough to eat metal; `null`: it is not, or not known. */
   readonly saltKm: number | null;
   readonly supply: WiringSupply;
+  /** Our own air for the site, whatever a person typed; `null` while no station says it. */
+  readonly airOurs: WiringAir | null;
   readonly rules: WiringRules;
 }
 
@@ -30,7 +32,8 @@ export type FeedsAt = 'box' | 'line' | 'battery' | 'board' | 'main';
 
 /** A line of *Checks*, by its kind: the numbers it says (`wiringChecksOf`). */
 export type WiringCheck =
-  | { readonly kind: 'cold'; readonly air: WiringAir }
+  /** `ours`: our own dawn, where the one typed is much warmer (`dawnPassed`). */
+  | { readonly kind: 'cold'; readonly air: WiringAir; readonly ours: number | null }
   /** The string nearest its limit, on the coldest dawn and the hottest day; what the inverter takes. */
   | {
       readonly kind: 'volts';

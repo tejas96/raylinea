@@ -1,7 +1,7 @@
 import type { StudioDocument } from './document';
 import type { GroundPoint } from './ground';
-import { objectChanged, objectReseated } from './objects-edit';
-import { OBJECT_SIZE_MAX_M, OBJECT_SIZE_MIN_M, objectFactsOf } from './site-objects';
+import { acrossSet, objectChanged, objectReseated } from './objects-edit';
+import { OBJECT_SIZE_MAX_M, OBJECT_SIZE_MIN_M } from './site-objects';
 
 /**
  * A thing resized by a handle on the map (owner 2026-12-05, the POC's corner
@@ -123,7 +123,8 @@ export function resizedBy(
 ): { readonly width: number; readonly depth: number; readonly moved: GroundPoint } {
   if (corner === null) {
     const width = resizedFromRim(thing.at, pointer);
-    return { width, depth: width, moved: { east: 0, north: 0 } };
+    const depth = held((width * thing.depth) / thing.width);
+    return { width, depth, moved: { east: 0, north: 0 } };
   }
   const { width, depth, at } = resizedFromCorner(thing, corner, pointer);
   return {
@@ -143,14 +144,9 @@ export function objectResized(
   { width, depth, at }: Resized,
 ): StudioDocument {
   return objectChanged(document, id, (object) => {
+    const along = { metres: held(depth), setBy: 'person' as const };
     const across = { metres: held(width), setBy: 'person' as const };
-    const round = objectFactsOf(object).form === 'round';
     // A middle moved off its roof stands where it now is, as a drag leaves it.
-    return objectReseated(document, {
-      ...object,
-      at,
-      width: across,
-      depth: round ? across : { metres: held(depth), setBy: 'person' as const },
-    });
+    return objectReseated(document, acrossSet({ ...object, at, depth: along }, across));
   });
 }

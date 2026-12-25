@@ -11,6 +11,12 @@ import { NumberHead } from './StudioSheetNumber';
 import { type SheetFacts, SheetRow } from './StudioSheetRow';
 import { boxOnDigit } from './slider-digit';
 
+/** How the height's boxes open: turned to typing here they take the focus, and by a digit they keep it. */
+function startOf({ numberStarted }: SheetFacts['studio'], roof: number) {
+  const started = numberStarted?.key === 'height' ? numberStarted : null;
+  return { focusRequest: started === null ? 0 : roof + 1, started: started?.digit != null };
+}
+
 /** The height: the slider marked with the floors, − and + a floor each; a box to type it. */
 export function HeightRow({
   facts,
@@ -57,7 +63,7 @@ export function HeightRow({
   // A digit typed on the slider opens the box holding it (G027), and the focus goes to it.
   const onKeyDown = boxOnDigit(typing, (digit) => {
     moves.chooseNumberEntry('box');
-    moves.startNumber('height', null);
+    moves.startNumber('height', digit);
     moves.typeHeight({ main: digit, inches: '', measured: false });
   });
   // The read in doubt — unclear, or off the building — leaves the height to check.
@@ -83,14 +89,26 @@ export function HeightRow({
       <fieldset className="hg-sheet-number" aria-label={label} onKeyDown={onKeyDown}>
         {reset === undefined ? null : back}
         {typing && entry !== null ? (
-          <StudioEntryBoxes
-            entry={entry}
-            units={units}
-            label={label}
-            focusRequest={studio.numberStarted?.key === 'height' ? sheet.roof + 1 : 0}
-            onEntry={moves.typeHeight}
-            words={words}
-          />
+          // biome-ignore lint/a11y/noStaticElementInteractions: the boxes' own Enter and Esc, told here once
+          <div
+            onKeyDown={(event) => {
+              if (event.key === 'Enter') moves.keepHeight();
+              // Esc takes the typing back first; with nothing typed it is the sheet's.
+              if (event.key === 'Escape' && moves.dropHeight()) event.preventDefault();
+            }}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) moves.keepHeight();
+            }}
+          >
+            <StudioEntryBoxes
+              entry={entry}
+              units={units}
+              label={label}
+              {...startOf(studio, sheet.roof)}
+              onEntry={moves.typeHeight}
+              words={words}
+            />
+          </div>
         ) : (
           <Slider
             value={metres}

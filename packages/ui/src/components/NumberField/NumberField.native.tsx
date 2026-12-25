@@ -78,6 +78,7 @@ export function NumberField(props: NativeNumberFieldProps) {
         hero={hero}
         plain={plain}
         disabled={disabled}
+        signed={props.min !== undefined && props.min < 0}
         danger={danger}
         name={label ?? ariaLabel}
         unit={unit}

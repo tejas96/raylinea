@@ -75,6 +75,10 @@
   pointer-events: none;
 }
 
+.hg-range-input[data-on-top="true"] {
+  z-index: 1;
+}
+
 .hg-range-input:focus {
   outline: none;
 }

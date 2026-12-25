@@ -272,3 +272,10 @@ export function equalCutOf(
   const worth = Math.min(WORTH_ANOTHER.most, Math.max(WORTH_ANOTHER.least, now.strings));
   return same !== null && used(best) - used(same) < worth ? same : best;
 }
+
+/** A typed short-circuit current this many times ours, or under this share of it, is said: ours, confirm. */
+const FAR_TIMES = 2;
+
+/** The short-circuit current a person typed is far from the one we guess: a figure of another line, or a slip. */
+export const shortCircuitFar = (amps: number, oursA: number): boolean =>
+  amps > oursA * FAR_TIMES || amps < oursA / FAR_TIMES;

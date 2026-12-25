@@ -2,8 +2,7 @@
 import type { History, StepInHand, StudioDocument, StudioStep, StudioView } from '@raylinea/domain';
 import { useMemo, useState } from 'react';
 import { boxInWayOf } from './box-in-way';
-import type { ChangeAt } from './panels-screen-view';
-import type { RowInBar } from './row-hand-view';
+import type { ChangeAt, PanelsScreen } from './panels-screen-view';
 import { objectsHolderOf } from './size-card';
 import { roofStepLeft } from './studio-undo-back';
 import { measureClears } from './studio-views';
@@ -26,9 +25,22 @@ type Steel = Parameters<typeof useStudioSteel>[0];
 type Wiring = Parameters<typeof useStudioWiring>[0];
 type Measure = Parameters<typeof useStudioMeasure>[0];
 
-/** What holds a number in the Panels step: a distance of the row in hand. */
-const rowHolderOf = (row: RowInBar | null): string | null =>
-  row === null || row.typing === null ? null : `row:${row.id}:${row.typing.side}`;
+/**
+ * What holds a number in the Panels step: a distance of the row in hand or its tilt and gaps, the
+ * walkway's width, the one of the safety things that is picked, or the limit of the sun.
+ */
+function panelsHolderOf({
+  row,
+  safety,
+  item,
+  sun,
+}: Pick<PanelsScreen, 'row' | 'safety' | 'item' | 'sun'>): string | null {
+  if (row !== null && row.typing !== null) return `row:${row.id}:${row.typing.side}`;
+  if (row !== null && row.numbers !== null) return `numbers:${row.id}`;
+  if (safety !== null) return 'safety:way';
+  if (item !== null) return `safety:${item.item.id}`;
+  return sun === null ? null : 'sun';
+}
 
 /** What holds a number in the Wiring step: its number card, or the slider of how many inverters. */
 function wiringHolderOf(foot: WiringFootShown | null): string | null {
@@ -207,7 +219,7 @@ export function useLaterSteps(
       objectsInHand,
       numberHolder:
         objectsHolderOf(objectsInHand) ??
-        rowHolderOf(panels.screen.row) ??
+        panelsHolderOf(panels.screen) ??
         wiringHolderOf(wiring.screen.foot),
     },
   };

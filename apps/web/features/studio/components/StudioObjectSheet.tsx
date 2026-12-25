@@ -1,115 +1,15 @@
 'use client';
+import type { TranslatedText } from '@raylinea/contracts';
 import { type ObjectPicked, type ObjectsScreen, objectNumberTyped } from '@raylinea/data/react';
-import type { MeasurementSystem, NumberEntry, ObjectNumber, SetMetres } from '@raylinea/domain';
-import { numberFieldWords, type StudioCanvasWords, sliderWords } from '@raylinea/i18n';
-import { useTranslate } from '@raylinea/i18n/react';
-import {
-  type FocusAfter,
-  IconButton,
-  landFocusOn,
-  NumberField,
-  ShellGlyph,
-  Slider,
-  useFormat,
-} from '@raylinea/ui';
-import { type KeyboardEvent, type Ref, useEffect, useRef, useState } from 'react';
+import type { MeasurementSystem, ObjectNumber, SetMetres } from '@raylinea/domain';
+import type { StudioCanvasWords } from '@raylinea/i18n';
+import { type FocusAfter, IconButton, landFocusOn, ShellGlyph, useFormat } from '@raylinea/ui';
+import { type KeyboardEvent, type Ref, useEffect, useRef } from 'react';
+import { type NumberEntryPick, StudioNumberLine } from './StudioNumberLine';
 import { ShapeLine, SheetSwitches, StandsLine, TurnLine, TypeLine } from './StudioObjectSheetRows';
 
-/** Slider or box, as the person picked last, and how to change it. */
-export interface Entry {
-  readonly entry: NumberEntry;
-  readonly choose: (entry: NumberEntry) => void;
-}
-
-/**
- * One number's row, as a roof's number row is: its name, its value and the small switch that turns
- * its slider into a box to type, and back; under them the slider, always shown, with − and +.
- */
-function NumberLine({
-  label,
-  number,
-  set,
-  ends,
-  objects,
-  units,
-  entry,
-  words,
-}: {
-  label: string;
-  number: ObjectNumber;
-  set: SetMetres;
-  /** The slider's ends round the value (`objectSlideEnds`). */
-  ends: readonly [number, number];
-  objects: ObjectsScreen;
-  units: MeasurementSystem;
-  entry: Entry;
-  words: StudioCanvasWords;
-}) {
-  const format = useFormat();
-  const t = useTranslate();
-  const text = (metres: number) => format.roofHeight(metres, units);
-  // A value past the slider's ends is typed: the slider would cut it to an end.
-  const outside = set.metres < ends[0] || set.metres > ends[1];
-  const typing = entry.entry === 'box' || outside;
-  const [asked, setAsked] = useState(0);
-  const typed = objectNumberTyped(number, set.metres, units);
-  return (
-    <div className="hg-sheet-row" data-open="true">
-      <div className="hg-sheet-row-head">
-        <span className="hg-sheet-row-label">{label}</span>
-        <span className="hg-sheet-row-value">
-          <span className="hg-sheet-number-value">{text(set.metres)}</span>
-          <IconButton
-            label={typing ? words.slideLength : words.typeLength}
-            variant="ghost"
-            pressed={typing}
-            disabled={outside}
-            onClick={() => {
-              // Turned to typing here, its box takes the focus.
-              if (!typing) setAsked((n) => n + 1);
-              entry.choose(typing ? 'slider' : 'box');
-            }}
-          >
-            <ShellGlyph name="keyboard" size="md" />
-          </IconButton>
-        </span>
-      </div>
-      <div className="hg-sheet-row-body">
-        <fieldset className="hg-sheet-number" aria-label={label}>
-          {typing ? (
-            <NumberField
-              label={label as never}
-              labelSpokenOnly
-              value={typed.value}
-              min={typed.min}
-              max={typed.max}
-              step={typed.step}
-              unit={typed.unit}
-              density="functional"
-              words={numberFieldWords(t)}
-              focusRequest={asked}
-              onCommit={(value) => objects.moves.set(number, typed.back(value))}
-            />
-          ) : (
-            <Slider
-              value={set.metres}
-              min={ends[0]}
-              max={ends[1]}
-              step={0.05}
-              label={label as never}
-              labelSpokenOnly
-              format={text}
-              words={sliderWords(t)}
-              onInput={(value) => objects.moves.slide(number, value)}
-              onCommit={() => objects.moves.keep()}
-              onEnd={objects.moves.dropHeld}
-            />
-          )}
-        </fieldset>
-      </div>
-    </div>
-  );
-}
+/** A size's slider goes in 5 cm steps. */
+const STEP_M = 0.05;
 
 /**
  * The picked thing's sheet (owner 2026-12-05: the POC's sheets, every number in
@@ -140,8 +40,9 @@ export function StudioObjectSheet({
   words: StudioCanvasWords;
   phone: boolean;
   /** Each number's slider or box, as the person picked last. */
-  entry: Entry;
+  entry: NumberEntryPick;
 }) {
+  const format = useFormat();
   const { moves, state } = objects;
   // The POC's two sheets from the bar: Size (its numbers) and Settings (its gap and switches).
   const settings = state.panel === 'settings';
@@ -156,23 +57,29 @@ export function StudioObjectSheet({
     landFocusOn(map);
   };
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== 'Escape') return;
+    // A box had the Esc: it took its typing back, or went back to its slider.
+    if (event.key !== 'Escape' || event.defaultPrevented) return;
     event.stopPropagation();
     close();
   };
-  const line = (number: ObjectNumber, label: string, set: SetMetres) => (
-    <NumberLine
-      key={number}
-      label={label}
-      number={number}
-      set={set}
-      ends={picked.ends[number]}
-      objects={objects}
-      units={units}
-      entry={entry}
-      words={words}
-    />
-  );
+  const line = (number: ObjectNumber, name: TranslatedText, { metres }: SetMetres) => {
+    const [min, max] = picked.ends[number];
+    return (
+      <StudioNumberLine
+        key={number}
+        name={name}
+        text={(value) => format.roofHeight(value, units)}
+        slide={{ value: metres, min, max, step: STEP_M }}
+        typed={objectNumberTyped(number, metres, units)}
+        entry={entry}
+        words={words}
+        onSlide={(value) => moves.slide(number, value)}
+        onKeep={moves.keep}
+        onEnd={moves.dropHeld}
+        onSet={(value) => moves.set(number, value)}
+      />
+    );
+  };
   return (
     <div
       ref={footRef}
@@ -225,6 +132,11 @@ export function StudioObjectSheet({
             {/* A thing round in plan looks the same at any turn, and a find is turned by the scan. */}
             {picked.turnable ? <TurnLine {...{ picked, objects, entry, words }} /> : null}
           </div>
+          {picked.overRoof ? (
+            <p className="hg-sheet-line" data-waits="true" role="status">
+              {words.objectOverRoof}
+            </p>
+          ) : null}
         </div>
       )}
     </div>

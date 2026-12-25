@@ -1,15 +1,13 @@
+import { westernDigits } from '../format/digits';
+
 /**
  * The comparable form of a spreadsheet's text, shared by every import: the
  * column guess every device may show and the cell readers the server runs.
  */
 
-const DEVANAGARI_ZERO = 0x0966;
-
-/** Devanagari digits as ASCII, so `१३२००` reads as `13200`. */
+/** The text in its plain compatibility form with its digits in ASCII, so `१३२००` reads as `13200`. */
 export function asciiDigits(text: string): string {
-  return text
-    .normalize('NFKC')
-    .replace(/[०-९]/g, (digit) => String(digit.charCodeAt(0) - DEVANAGARI_ZERO));
+  return westernDigits(text.normalize('NFKC'));
 }
 
 /**

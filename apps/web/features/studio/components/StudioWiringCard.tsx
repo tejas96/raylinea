@@ -5,6 +5,7 @@ import type { StudioCanvasWords, WiringFigures } from '@raylinea/i18n';
 import { Button, IconButton, Pressable, ShellGlyph } from '@raylinea/ui';
 import { type ReactNode, type Ref, useRef, useState } from 'react';
 import { radioWalk } from '../hooks/radio-walk';
+import { StudioDone } from './StudioDone';
 import { footUndoOf, StudioFootUndo } from './StudioFootUndo';
 import { WiringNote } from './StudioWiringParts';
 
@@ -113,9 +114,7 @@ export function WiringCard({
 
 /** *Done*: the card closes, and the bar is back. */
 export const DoneButton = ({ facts }: { facts: WiringFacts }) => (
-  <Button variant="primary" size="md" onClick={facts.studio.wiring.moves.rest}>
-    {facts.words.steel.done}
-  </Button>
+  <StudioDone label={facts.words.steel.done} onDone={facts.studio.wiring.moves.rest} />
 );
 
 /** One way out of a question: what it does, and what follows from it. */

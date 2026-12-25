@@ -1,6 +1,8 @@
 import {
   type GroundPoint,
+  PANEL_LINE_MAX_M,
   PANEL_ROD_LEAST_M,
+  PANEL_ROD_MAX_M,
   PANEL_ROD_SLIDE_M,
   type PanelMarketFacts,
   panelsOf,
@@ -40,12 +42,17 @@ export function safetyItemOf(
     const { min, max, step } = ROD;
     const value = held ?? rod.height.metres;
     const overM = rodOverM === null ? null : rodOverM + value - rod.height.metres;
-    return { ...none, overM, height: { value, min, max: Math.max(max, value), step } };
+    const height = { value, min, max: Math.max(max, value), step, mostM: PANEL_ROD_MAX_M };
+    return { ...none, overM, height };
   }
   const line = safety.lines.find(({ id }) => id === item.id);
   if (line === undefined) return null;
   const value = held ?? line.height?.metres ?? panel.fallWallM;
   const min = item.kind === 'rail' ? panel.fallWallM : LIFELINE_MIN_M;
   const height = { value, min: Math.min(min, value), max: Math.max(LINE.max, value) };
-  return { ...none, height: { ...height, step: LINE.step }, metres: lengthOf(line) };
+  return {
+    ...none,
+    height: { ...height, step: LINE.step, mostM: PANEL_LINE_MAX_M },
+    metres: lengthOf(line),
+  };
 }

@@ -1,4 +1,4 @@
-import { SITE_NAME_MAX, SUPPLY_PHASES } from '@raylinea/domain';
+import { SITE_LOAD_MAX_KW, SITE_NAME_MAX, SUPPLY_PHASES } from '@raylinea/domain';
 import { z } from 'zod';
 import { areaRefSchema, capturedAtSchema, extensibleEnum, geoPointSchema } from '../common';
 import { designMountSchema } from './vocabulary';
@@ -49,7 +49,7 @@ export const saveSiteSchema = z
     area: areaRefSchema.nullable(),
     utilityOperator: z.string().trim().min(1).max(120).nullable(),
     supplyPhase: z.enum(SUPPLY_PHASES).nullable(),
-    sanctionedLoadKw: z.number().positive().max(100000).nullable(),
+    sanctionedLoadKw: z.number().positive().max(SITE_LOAD_MAX_KW).nullable(),
     /** Where the panels go. The design's own fact: one site can carry a roof and a ground design. */
     mount: designMountSchema,
     /**

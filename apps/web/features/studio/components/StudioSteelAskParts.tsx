@@ -2,6 +2,7 @@
 import type { SteelAskView, SteelRoofMoves } from '@raylinea/data/react';
 import {
   type MeasurementSystem,
+  STEEL_CLAMP_MM,
   STEEL_PANEL_FRAME_MM,
   STEEL_PANEL_FRAME_SOLD_MM,
   STEEL_PANEL_FRAME_START_MM,
@@ -10,7 +11,8 @@ import type { StudioCanvasWords } from '@raylinea/i18n';
 import { numberFieldWords } from '@raylinea/i18n';
 import { useTranslate } from '@raylinea/i18n/react';
 import { Chip, NumberField, ShellGlyph, Switch, useFormat } from '@raylinea/ui';
-import { useState } from 'react';
+import { type ReactNode, useRef, useState } from 'react';
+import { typedRefused, useRefusalStands } from '../hooks/use-done-keeps';
 import { StudioSteelAskNumber } from './StudioSteelAskNumber';
 
 /** The parts of a question's sheet: each question's own numbers and choices. */
@@ -38,11 +40,14 @@ export function namedOf(words: Words) {
 
 /** A value outside what is usual, under its slider: it stands, and is checked on site. */
 export function Unusual({ when, words }: { when: boolean; words: Words }) {
-  if (!when) return null;
+  return when ? <AskWarn>{words.steel.roofs.sheets.unusual}</AskWarn> : null;
+}
+
+function AskWarn({ children }: { children: ReactNode }) {
   return (
     <p className="hg-steel-ask-warn" role="status">
       <ShellGlyph name="alert-triangle" size="sm" tone="current" />
-      {words.steel.roofs.sheets.unusual}
+      {children}
     </p>
   );
 }
@@ -168,23 +173,34 @@ export function FrameHeight({ ask, moves, words }: AskFacts) {
   );
 }
 
-/** A panel's clamp range from its manual: both ends, then it is kept. */
+/**
+ * A panel's clamp range from its manual: both ends, then it is kept. Ends the wrong way round, or one end
+ * alone, are not kept, and said: *Done* waits for them. One past the panel's middle is kept, and said.
+ */
 export function ClampRange({ ask, moves, words }: AskFacts) {
   const t = useTranslate();
   const said = words.steel.roofs.sheets;
   const [from, setFrom] = useState(ask.clamp.fromMm);
   const [to, setTo] = useState(ask.clamp.toMm);
+  const format = useFormat();
+  const crossed = from !== null && to !== null && to <= from;
+  const alone = (from === null) !== (to === null);
+  const pair = useRef<HTMLDivElement>(null);
+  useRefusalStands(pair, crossed || alone);
+  const past = !crossed && ask.clamp.middleMm !== null && (to ?? from ?? 0) > ask.clamp.middleMm;
   const keep = (a: number | null, b: number | null) => {
-    if (a !== null && b !== null) moves.clampRange(a, b);
+    if (a !== null && b !== null && b > a) moves.clampRange(a, b);
   };
   const field = (label: typeof said.clampFrom, value: number | null, set: (v: number) => void) => (
     <NumberField
       label={label}
-      min={0}
-      max={3000}
+      min={STEEL_CLAMP_MM.min}
+      max={STEEL_CLAMP_MM.max}
       step={5}
       unit="mm"
       density="functional"
+      outOfRange="refuse"
+      onRefused={typedRefused}
       words={numberFieldWords(t)}
       {...(value === null ? {} : { value })}
       onCommit={set}
@@ -192,7 +208,7 @@ export function ClampRange({ ask, moves, words }: AskFacts) {
   );
   return (
     <>
-      <div className="hg-steel-ask-pair">
+      <div ref={pair} className="hg-steel-ask-pair">
         {field(said.clampFrom, from, (value) => {
           setFrom(value);
           keep(value, to);
@@ -202,6 +218,11 @@ export function ClampRange({ ask, moves, words }: AskFacts) {
           keep(from, value);
         })}
       </div>
+      {crossed ? <AskWarn>{said.clampCrossed}</AskWarn> : null}
+      {alone ? <AskWarn>{said.clampAlone}</AskWarn> : null}
+      {past && ask.clamp.middleMm !== null ? (
+        <AskWarn>{said.clampPastMiddle(format.withUnit(ask.clamp.middleMm, 'mm'))}</AskWarn>
+      ) : null}
       <p className="hg-steel-ask-quiet">{said.clampWhere}</p>
     </>
   );

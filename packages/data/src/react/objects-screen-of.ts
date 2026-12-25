@@ -8,10 +8,12 @@ import {
   type ObjectKind,
   type ObjectNumber,
   type ObjectPick,
+  objectDepthShare,
   objectFactsOf,
   objectKeepClearOf,
   objectKindOf,
   objectOfKind,
+  objectOverRoof,
   objectShapeOf,
   objectSlideEnds,
   objectSwitchOf,
@@ -60,6 +62,12 @@ export function heldSize(held: HeldNumber | null, number: ObjectNumber, metres: 
     return metres;
   }
   return held.number === number && 'metres' in held ? held.metres : metres;
+}
+
+/** A thing's depth at a width in hand: a round thing's follows it, any other's is its own. */
+export function depthOf(object: SiteObject, widthM: number): number {
+  const share = objectDepthShare(object);
+  return share === null || widthM === object.width.metres ? object.depth.metres : widthM * share;
 }
 
 /**
@@ -143,6 +151,7 @@ export function pickedOf(
   objects: readonly SiteObject[],
   offered: readonly FoundObject[],
   held: HeldNumber | null,
+  roofs: StudioDocument['roofs'],
 ): ObjectPicked | null {
   if (pick === null) return null;
   if (pick.kind === 'found') {
@@ -156,7 +165,8 @@ export function pickedOf(
       canMove: false,
       locked: false,
       shape: null,
-      round: facts.form === 'round',
+      round: objectDepthShare(thing) !== null,
+      overRoof: false,
       width: derived(thing.width),
       depth: derived(thing.depth),
       height: derived(thing.height),
@@ -172,20 +182,25 @@ export function pickedOf(
   }
   const object = objects.find((o) => o.id === pick.id);
   if (object === undefined) return null;
-  const facts = objectFactsOf(object);
   const sized = (number: ObjectNumber, set: SetMetres): SetMetres => {
     const metres = heldSize(held, number, set.metres);
     return metres === set.metres && held?.number !== number ? set : { metres, setBy: 'person' };
   };
+  const kind = objectKindOf(object.kind);
+  const width = sized('width', object.width);
+  const roof = roofs.find(({ id }) => id === object.on)?.corners;
+  const deep = heldSize(held, 'depth', depthOf(object, width.metres));
   return {
     id: object.id,
-    kind: objectKindOf(object.kind),
+    kind,
     found: false,
-    canMove: facts.canMove && object.locked !== true,
+    canMove: objectFactsOf(object).canMove && object.locked !== true,
     locked: object.locked === true,
     shape: object.outline === undefined ? objectShapeOf(object) : null,
-    round: facts.form === 'round',
-    width: sized('width', object.width),
+    round: objectDepthShare(object) !== null,
+    overRoof:
+      roof !== undefined && objectOverRoof({ kind, width: width.metres, depth: deep }, roof),
+    width,
     depth: sized('depth', object.depth),
     height: sized('height', object.height),
     keepClear: sized(

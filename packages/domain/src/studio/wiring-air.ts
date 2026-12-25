@@ -70,3 +70,18 @@ export function wiringAirOf(heat: SiteHeat, step: HeightStep): WiringAir | null 
     station: coldest.station,
   };
 }
+
+/** A typed dawn this much warmer than ours is said, in °C: ours, confirm. */
+const DAWN_WARMER_C = 5;
+
+/**
+ * Our own coldest dawn, where the one the strings are cut for is much warmer: panels make more volts in
+ * the cold, so strings cut for a warm dawn get too long. `null` with none to compare with, or none so
+ * warm; a colder dawn is the careful side.
+ */
+export const dawnPassed = (coldC: number, ours: Pick<WiringAir, 'coldC'> | null): number | null =>
+  ours !== null && coldC >= ours.coldC + DAWN_WARMER_C ? ours.coldC : null;
+
+/** The warmest dawn a person may type: a tenth of a degree under the hottest day. */
+export const dawnMostC = ({ hotC }: Pick<WiringAir, 'hotC'>): number =>
+  toTenth(Math.min(WIRING_AIR_MOST_C, hotC) - 1 / TENTHS);

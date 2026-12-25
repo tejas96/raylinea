@@ -1,11 +1,11 @@
 import type {
   LengthsMeasured,
   NumberAt,
+  NumberTyped,
   ParapetBuild,
   RoofKind,
   RoofNumber,
   RoofNumberShown,
-  RoofNumberTyped,
   RoofShape,
 } from '@raylinea/domain';
 
@@ -49,7 +49,7 @@ export interface RoofSheetRowsState {
   /** A number moving on its slider, not kept yet: the model shows it. */
   readonly numberInHand: { readonly at: NumberAt; readonly value: number } | null;
   /** A number as its box takes it, in the reader's units. */
-  numberTyped(shown: RoofNumberShown): RoofNumberTyped;
+  numberTyped(shown: RoofNumberShown): NumberTyped;
   /**
    * The number a person turned to typing, on the sheet showing now — by its keyboard switch, or by
    * a digit typed on its slider, which its box opens holding: that box alone takes the focus.

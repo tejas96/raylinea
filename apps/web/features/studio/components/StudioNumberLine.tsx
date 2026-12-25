@@ -1,10 +1,11 @@
 'use client';
 import type { TranslatedText } from '@raylinea/contracts';
-import type { NumberEntry, RoofNumberTyped } from '@raylinea/domain';
-import { numberFieldWords, type StudioCanvasWords, sliderWords } from '@raylinea/i18n';
+import type { NumberEntry, NumberTyped } from '@raylinea/domain';
+import { type StudioCanvasWords, sliderWords } from '@raylinea/i18n';
 import { useTranslate } from '@raylinea/i18n/react';
-import { IconButton, NumberField, ShellGlyph, Slider } from '@raylinea/ui';
+import { IconButton, ShellGlyph, Slider } from '@raylinea/ui';
 import { useState } from 'react';
+import { StudioTypedBox } from './StudioTypedBox';
 import { boxOnDigit } from './slider-digit';
 
 /** How the person sets numbers in the studio, one pick for them all: on the slider, or typed. */
@@ -16,7 +17,7 @@ export interface NumberEntryPick {
 /**
  * One number of a card, in one row: its name, its value large, the slider first
  * with − and +, and the small switch that turns it into a box to type and back. A slide is held, and
- * kept once on release.
+ * kept once on release. A value past the slider's ends is typed: the slider would cut it to an end.
  */
 export function StudioNumberLine({
   name,
@@ -27,6 +28,7 @@ export function StudioNumberLine({
   words,
   onSlide,
   onKeep,
+  onEnd,
   onSet,
 }: {
   name: TranslatedText;
@@ -37,20 +39,25 @@ export function StudioNumberLine({
     readonly max: number;
     readonly step: number;
   };
-  typed: RoofNumberTyped;
+  typed: NumberTyped;
   entry: NumberEntryPick;
   /** The switch's spoken name: to the slider, or to the box. */
-  words: Pick<StudioCanvasWords, 'slideIt' | 'typeIt'>;
+  words: Pick<StudioCanvasWords, 'slideIt' | 'typeIt' | 'steel'>;
   onSlide: (value: number) => void;
   onKeep: () => void;
+  /** The slide is over, kept or not. */
+  onEnd?: () => void;
   onSet: (value: number) => void;
 }) {
   const t = useTranslate();
-  const typing = entry.entry === 'box';
+  const outside = slide.value < slide.min || slide.value > slide.max;
+  const typing = entry.entry === 'box' || outside;
   const [asked, setAsked] = useState<{ readonly times: number; readonly digit: string | null }>({
     times: 0,
     digit: null,
   });
+  // Back on the slider the ask is over: the next box to open starts with no old digit and no focus of its own.
+  if (!typing && asked.times !== 0) setAsked({ times: 0, digit: null });
   const type = (digit: string | null) => {
     // Turned to typing here, this box takes the focus: the others of the card only turn.
     setAsked(({ times }) => ({ times: times + 1, digit }));
@@ -66,6 +73,7 @@ export function StudioNumberLine({
             label={typing ? words.slideIt(name) : words.typeIt(name)}
             variant="ghost"
             pressed={typing}
+            disabled={outside}
             onClick={() => (typing ? entry.choose('slider') : type(null))}
           >
             <ShellGlyph name="keyboard" size="md" />
@@ -79,19 +87,12 @@ export function StudioNumberLine({
           onKeyDown={boxOnDigit(typing, (digit) => type(digit))}
         >
           {typing ? (
-            <NumberField
-              label={name}
-              labelSpokenOnly
-              value={typed.value}
-              min={typed.min}
-              max={typed.max}
-              step={typed.step}
-              unit={typed.unit}
-              density="functional"
-              words={numberFieldWords(t)}
-              {...(asked.times === 0 ? {} : { focusRequest: asked.times })}
-              {...(asked.digit === null ? {} : { startDraft: asked.digit })}
-              onCommit={(value) => onSet(typed.back(value))}
+            <StudioTypedBox
+              {...{ name, typed, onSet }}
+              marks={words.steel.marks}
+              focus={asked.times}
+              start={asked.digit}
+              onClose={outside ? null : () => entry.choose('slider')}
             />
           ) : (
             <Slider
@@ -105,6 +106,7 @@ export function StudioNumberLine({
               words={sliderWords(t)}
               onInput={onSlide}
               onCommit={onKeep}
+              onEnd={onEnd}
             />
           )}
         </fieldset>

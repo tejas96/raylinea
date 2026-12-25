@@ -151,6 +151,8 @@ export interface SizeCardView {
   /** Each number in metres; `null` while its box holds no length. */
   readonly lengthM: number | null;
   readonly widthM: number | null;
+  /** The one box holds one number, or two with no x between: the card says how it is written. */
+  readonly half: boolean;
   /** The desktop's one box as typed; `null` when the boxes or sliders hold the numbers. */
   readonly pair: string | null;
   /** Place roof would place it now: both numbers good and the rectangle free to stand. */

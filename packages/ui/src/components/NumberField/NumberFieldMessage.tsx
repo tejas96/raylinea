@@ -10,6 +10,9 @@ interface NumberFieldMessageProps {
   hint?: TranslatedText;
 }
 
+/** A refusal is about the number just typed: in a card that scrolls it may fall below the edge. */
+const showWhole = (line: HTMLElement | null) => line?.scrollIntoView({ block: 'nearest' });
+
 /**
  * The one message slot, and the four things that can hold it are not interchangeable.
  * Precedence: refusal → error → correction → hint.
@@ -30,7 +33,7 @@ export function NumberFieldMessage({
 }: NumberFieldMessageProps) {
   if (refused !== null) {
     return (
-      <p className="hg-number-field-message" data-kind="refusal" role="alert">
+      <p ref={showWhole} className="hg-number-field-message" data-kind="refusal" role="alert">
         {refused}
       </p>
     );

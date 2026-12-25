@@ -4,6 +4,7 @@ import type { StudioView } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, IconButton, SegmentedControl, ShellGlyph, useFormat } from '@raylinea/ui';
 import type { Ref } from 'react';
+import { useDoneKeeps } from '../hooks/use-done-keeps';
 import { type NumberEntryPick, StudioNumberLine } from './StudioNumberLine';
 
 const SHOWS = ['panels', 'roof'] as const;
@@ -39,6 +40,7 @@ export function StudioPanelsSun({
   const percent = (value: number) => panel.sunShare(format.number(value));
   const { show, below, under, count, takes, waits, least, most } = sun;
   const roof = show === 'roof';
+  const take = useDoneKeeps(sunMoves.removeShady);
   const title = panel.sunTitle(show, editable && takes > 0);
   const said =
     waits !== null
@@ -103,6 +105,7 @@ export function StudioPanelsSun({
             text={percent}
             slide={{ value: below, min: least, max: most, step: 1 }}
             typed={{
+              of: 'figure',
               ...{ value: below, min: least, max: most, step: 1, unit: '%' },
               back: (typed) => typed,
             }}
@@ -112,12 +115,7 @@ export function StudioPanelsSun({
             onSet={sunMoves.sunBelow}
           />
           {/* Its place stays while the slider is held: nothing under a finger changes its size. */}
-          <Button
-            variant="secondary"
-            size="md"
-            disabled={takes === 0}
-            onClick={sunMoves.removeShady}
-          >
+          <Button variant="secondary" size="md" disabled={takes === 0} onClick={take}>
             {panel.sunTake(takes)}
           </Button>
         </div>

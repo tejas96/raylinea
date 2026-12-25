@@ -1,5 +1,6 @@
 import type { StudioDocument } from '@raylinea/domain';
 import {
+  BAR_PAST_M,
   barCodeOf,
   dot3,
   flat3,
@@ -55,8 +56,9 @@ const middleOf = (points: readonly V3[]): V3 =>
   );
 
 /**
- * How far side 0's bars run past the first and the last leg line, along the row, at the legs' tops: a
- * tent's side 1 stands on the same lines.
+ * How far side 0's panels stand past the first and the last leg line, along the row, at the legs' tops: a
+ * tent's side 1 stands on the same lines. Its bars run on past the panels by `BAR_PAST_M`, which is no
+ * part of an end as the row's sheet and the check count it.
  */
 function endsOf(made: SteelMade, row: SteelRowMade, front: readonly MarkedLeg[]) {
   const first = front[0];
@@ -75,6 +77,8 @@ function endsOf(made: SteelMade, row: SteelRowMade, front: readonly MarkedLeg[])
       most = Math.max(most, along);
     }
   }
+  least += BAR_PAST_M;
+  most -= BAR_PAST_M;
   const ends: { readonly a: V3; readonly b: V3; readonly m: number }[] = [];
   if (-least > END_LEAST_M)
     ends.push({ a: plus3(first.top, times3(way, least)), b: first.top, m: -least });
@@ -83,7 +87,7 @@ function endsOf(made: SteelMade, row: SteelRowMade, front: readonly MarkedLeg[])
   return ends;
 }
 
-/** How far a table's bars run past its first and its last leg line; empty with one line. */
+/** How far a table's panels stand past its first and its last leg line; empty with one line. */
 export function rowEndsOf(made: SteelMade, t: number): readonly number[] {
   const row = made.rows[t];
   return row === undefined ? [] : endsOf(made, row, frontOf(legsOf(made, row))).map((end) => end.m);

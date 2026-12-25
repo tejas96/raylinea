@@ -1,8 +1,9 @@
-import { optionalFolded, optionalGroupsOf } from '@raylinea/domain';
+import { optionalFolded, optionalGroupsOf, panelPowerOff } from '@raylinea/domain';
 import { theme } from '@raylinea/theme';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '../../primitives/Text/Text.native';
 import { ShellGlyph } from '../AppShell/ShellGlyph.native';
+import { Banner } from '../Banner/Banner.native';
 import { Button } from '../Button/Button.native';
 import { Explainer } from '../Explainer/Explainer.native';
 import { Input } from '../Input/Input.native';
@@ -16,9 +17,9 @@ import {
   figureFieldOf,
   type SpecCellFacts,
   textFieldOf,
-  windowFieldOf,
 } from './CatalogItemForm.logic';
 import type { SpecFieldsProps } from './CatalogItemForm.parts.types';
+import { windowFieldOf } from './CatalogItemForm.window';
 
 type CellProps = SpecCellFacts & { cell: SpecCell };
 
@@ -30,11 +31,15 @@ type CellProps = SpecCellFacts & { cell: SpecCell };
  */
 export function SpecFields(props: SpecFieldsProps) {
   const layout = SPEC_LAYOUT[props.draft.kind];
+  const off = panelPowerOff(props.draft);
   return (
     <View style={styles.spec}>
       {layout.narrow.map((row) => (
         <SpecGridRow key={row.cells.map((cell) => cell.path).join('|')} row={row} props={props} />
       ))}
+      {off === null ? null : (
+        <Banner kind="review-needed" title={props.words.powerOff(off)} density="functional" />
+      )}
       <OptionalValues {...props} />
     </View>
   );

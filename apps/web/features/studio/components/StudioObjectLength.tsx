@@ -47,7 +47,11 @@ export function StudioRowDistance({
       close={words.panel.rowDistanceClose}
       studio={studio}
       words={words}
-      onSet={rowMoves.setSide}
+      onSet={(metres) => {
+        // A row says itself what stops it, on its own card.
+        rowMoves.setSide(metres);
+        return null;
+      }}
       onClose={() => rowMoves.openSide(null)}
     />
   );

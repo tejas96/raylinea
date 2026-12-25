@@ -86,8 +86,32 @@ function Faults({ faults, facts, count }: FaultFacts) {
   });
 }
 
-/** Everything that is wrong at once, red first (`E40`). */
-export function StudioWiringFaults(props: FaultFacts) {
+interface ChecksFacts extends FaultFacts {
+  readonly checks: readonly CheckRow[];
+}
+
+/** Each check as a row; a press leads to where its number is changed. */
+function Checks({ checks, facts }: Pick<ChecksFacts, 'checks' | 'facts'>) {
+  const { studio, words, say } = facts;
+  return checks.map(({ check, tone, leads }, i) => {
+    const { title, line } = words.wiring.checks.said(check, say);
+    return (
+      <WiringRow
+        // biome-ignore lint/suspicious/noArrayIndexKey: two checks of one kind differ only by their place in the list
+        key={`${check.kind}:${i}`}
+        lead={lead(CHECK_GLYPH[check.kind])}
+        title={title}
+        line={line}
+        tone={tone}
+        end={leads ? onward : null}
+        onPress={leads ? () => studio.wiring.moves.openCheck(check) : null}
+      />
+    );
+  });
+}
+
+/** Everything that is wrong at once, red first (`E40`), then the air a person typed. */
+export function StudioWiringFaults({ checks, ...props }: ChecksFacts) {
   const { facts, faults } = props;
   const { fault } = facts.words.wiring;
   const red = faults.some(({ tone }) => tone === 'red');
@@ -101,18 +125,16 @@ export function StudioWiringFaults(props: FaultFacts) {
     >
       <ul className="hg-wiring-list">
         <Faults {...props} />
+        <Checks checks={checks} facts={facts} />
       </ul>
     </WiringCard>
   );
 }
 
 /** Each number an engineer looks at, with where it is from (`E24`): what is wrong first, the earth last. */
-export function StudioWiringChecks({
-  checks,
-  ...props
-}: FaultFacts & { checks: readonly CheckRow[] }) {
+export function StudioWiringChecks({ checks, ...props }: ChecksFacts) {
   const { facts } = props;
-  const { words, say, studio } = facts;
+  const { words, studio } = facts;
   const said = words.wiring.checks;
   return (
     <WiringCard
@@ -127,20 +149,7 @@ export function StudioWiringChecks({
     >
       <ul className="hg-wiring-list" data-columns>
         <Faults {...props} />
-        {checks.map(({ check, leads }, i) => {
-          const { title, line } = said.said(check, say);
-          return (
-            <WiringRow
-              // biome-ignore lint/suspicious/noArrayIndexKey: two checks of one kind differ only by their place in the list
-              key={`${check.kind}:${i}`}
-              lead={lead(CHECK_GLYPH[check.kind])}
-              title={title}
-              line={line}
-              end={leads ? onward : null}
-              onPress={leads ? () => studio.wiring.moves.openCheck(check) : null}
-            />
-          );
-        })}
+        <Checks checks={checks} facts={facts} />
       </ul>
     </WiringCard>
   );

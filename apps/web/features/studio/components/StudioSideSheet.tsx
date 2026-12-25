@@ -2,6 +2,7 @@
 import type { SideRole, SideSheetRows } from '@raylinea/domain';
 import { Button, SegmentedControl, Switch } from '@raylinea/ui';
 import { NumberRow, type SheetFacts, SheetRow } from './StudioSheetRow';
+import { GapLeavesNone } from './StudioSheetRows';
 
 /**
  * A side's sheet: opened by a tap on one side on the model, it
@@ -44,6 +45,7 @@ export function StudioSideRows({ facts, side }: { facts: SheetFacts; side: SideS
         />
       )}
       <NumberRow facts={facts} shown={side.setback} label={words.rowNumber('setback')} onSide />
+      {side.gapLeavesNone ? <GapLeavesNone words={words} /> : null}
       {side.overhang === null ? null : (
         <NumberRow facts={facts} shown={side.overhang} label={words.rowNumber('overhang')} onSide />
       )}

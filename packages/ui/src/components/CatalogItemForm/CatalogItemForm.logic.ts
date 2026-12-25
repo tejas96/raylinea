@@ -1,15 +1,14 @@
 import {
   COMPONENT_KINDS,
   type ComponentKind,
-  draftIsBlank,
   type ItemDraft,
   type ItemDraftEvent,
   type SchemeDraft,
+  specFigureMeant,
 } from '@raylinea/domain';
 import { figureOf } from '../CatalogRates/CatalogRates.logic';
 import type { InputProps } from '../Input/Input.types';
 import type { NumberFieldProps } from '../NumberField/NumberField.types';
-import type { RangeFieldProps, RangeValue } from '../RangeField/RangeField.types';
 import type { SelectProps } from '../Select/Select.types';
 import type { SpecCell } from './CatalogItemForm.layout';
 import type { FieldFocus } from './CatalogItemForm.parts.types';
@@ -17,17 +16,16 @@ import type { CatalogItemFormProps, CatalogItemFormWords } from './CatalogItemFo
 
 type ListCell = Extract<SpecCell, { as: 'choice' }>;
 
-/** The MPPT window's track: 0 to 1,500 V, where a ground plant's inverter ends. A datasheet's own number is typed
- * to the volt. */
-export const MPPT_WINDOW = { min: 0, max: 1500, step: 1 } as const;
-
-/** What the body shows above the item card: the pre-fill's banner, else the spreadsheet tile. */
+/**
+ * What the body shows above the item card: the pre-fill's banner, else the spreadsheet tile and what the
+ * form needs. None of it goes with the first key: the field typed in would jump up with all under it.
+ */
 export function bodyHeadOf(props: CatalogItemFormProps) {
-  const { words, onSpreadsheet, draft, read } = props;
+  const { words, onSpreadsheet, read } = props;
   return {
     banner: words.banner,
     spreadsheet: words.banner === null ? onSpreadsheet : null,
-    needs: read.kind !== 'loading' && draftIsBlank(draft),
+    needs: words.banner === null && read.kind !== 'loading',
   };
 }
 
@@ -56,31 +54,6 @@ export function choicesOf(words: CatalogItemFormWords, cell: ListCell) {
 export function choiceEvent(cell: ListCell, value: string): ItemDraftEvent {
   const picked = cell.path === 'phases' ? Number(value) : value;
   return { type: 'spec', path: cell.path, value: value === UNSET ? null : picked };
-}
-
-/** The window's two ends as `RangeField` takes them: none while both are unset, an unset end at its track's end. */
-export function windowAt(draft: ItemDraft): RangeValue | null {
-  const low = draft.spec['mppt.minV'];
-  const high = draft.spec['mppt.maxV'];
-  if (typeof low !== 'number' && typeof high !== 'number') return null;
-  return [
-    typeof low === 'number' ? low : MPPT_WINDOW.min,
-    typeof high === 'number' ? high : MPPT_WINDOW.max,
-  ];
-}
-
-/**
- * A committed window as draft events: once either end is set, both ends are held exactly as drawn,
- * so what the boxes show is what the judge reads — an end left at its track's end included.
- */
-export function windowEvents(draft: ItemDraft, [low, high]: RangeValue): ItemDraftEvent[] {
-  const ends = [
-    ['mppt.minV', low],
-    ['mppt.maxV', high],
-  ] as const;
-  return ends.flatMap(([path, value]): ItemDraftEvent[] =>
-    draft.spec[path] === value ? [] : [{ type: 'spec', path, value }],
-  );
 }
 
 const WINDOW_ENDS = new Set(['spec.mppt.minV', 'spec.mppt.maxV']);
@@ -131,6 +104,7 @@ export function figureFieldOf(
     unit: field?.unit ?? undefined,
     precision: cell.precision,
     value: figureAt(draft, cell.path),
+    readAs: (typed) => specFigureMeant(cell.path, typed),
     commits: 'as-typed',
     steppers: false,
     density: 'functional',
@@ -185,30 +159,6 @@ export function choiceFieldOf(
     error: specFailureOf(failures, cell),
     disabled,
     onChange: (value) => onChange(choiceEvent(cell, value)),
-  };
-}
-
-/**
- * The inverter's MPPT window: two typed ends on the board's track, each written back as it changes.
- * The track has no readout of its own words, so an untouched pair shows none.
- */
-export function windowFieldOf(
-  { draft, words, failures, disabled, onChange }: SpecCellFacts,
-  cell: SpecCell,
-): RangeFieldProps {
-  return {
-    label: words.mpptWindow,
-    value: windowAt(draft),
-    ...MPPT_WINDOW,
-    unit: words.fields['mppt.minV']?.unit ?? undefined,
-    boxes: true,
-    boxLabels: [words.low, words.high],
-    hint: words.copied ?? undefined,
-    error: specFailureOf(failures, cell),
-    disabled,
-    onCommit: (value) => {
-      for (const event of windowEvents(draft, value)) onChange(event);
-    },
   };
 }
 

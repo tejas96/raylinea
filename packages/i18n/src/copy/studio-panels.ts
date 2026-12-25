@@ -48,7 +48,7 @@ const PICKER = {
   numbersShort: /*i18n*/ { id: 'Numbers' },
   use: /*i18n*/ { id: 'Use this panel' },
   useShort: /*i18n*/ { id: 'Use it' },
-  needsSize: /*i18n*/ { id: 'Fill in its watts, length and width first' },
+  needsSize: /*i18n*/ { id: 'Check its watts, length and width first' },
   failed: /*i18n*/ { id: 'Could not load panels' },
   retry: /*i18n*/ { id: 'Try again' },
   failedWhy: /*i18n*/ { id: 'Check your connection' },

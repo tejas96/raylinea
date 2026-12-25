@@ -1,4 +1,13 @@
-import type { GroundPoint, ModelPoint, SafetyItem, SafetyKind, SightAt } from '@raylinea/domain';
+import {
+  type GroundPoint,
+  type LengthTyped,
+  lengthTyped,
+  type MeasurementSystem,
+  type ModelPoint,
+  type SafetyItem,
+  type SafetyKind,
+  type SightAt,
+} from '@raylinea/domain';
 import type { PointerScale } from './roof-step-view';
 
 /** Safety and free space, as the screen draws it. */
@@ -9,7 +18,15 @@ export interface LengthOnSlider {
   readonly min: number;
   readonly max: number;
   readonly step: number;
+  /** The most that may be typed: past the slider's end, up to what a design holds. */
+  readonly mostM: number;
 }
+
+/** Such a length as its box takes it. */
+export const sliderLengthTyped = (
+  { value, min, mostM }: LengthOnSlider,
+  units: MeasurementSystem,
+): LengthTyped => lengthTyped(value, { min, max: mostM }, units);
 
 /** The part at the foot: the walkway's width, and what the others stand at. */
 export interface SafetyView {

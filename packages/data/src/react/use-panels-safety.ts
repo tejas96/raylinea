@@ -3,6 +3,7 @@ import {
   areaAdded,
   linesAdded,
   objectSpotAt,
+  PANEL_WAY_MAX_M,
   type PanelMarketFacts,
   type PanelsStepEvent,
   type PanelsStepState,
@@ -105,6 +106,7 @@ export function usePanelsSafety(input: SafetyInput) {
       min: Math.min(panel.personM, value),
       max: Math.max(WAY.max, value),
       step: WAY.step,
+      mostM: PANEL_WAY_MAX_M,
     };
     return {
       ...{ way: slide, newRowsOnly },

@@ -1,6 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import { ROOFS_MAX, type TypedRefusal } from '@raylinea/domain';
 import type { Translator } from '../runtime';
+import { ONLY_NUMBERS } from './only-numbers';
 import type { RoofWordsShown } from './studio-roof';
 
 type T = Translator['t'];
@@ -16,7 +17,7 @@ const SIZE = {
   sizeSlideIt: /*i18n*/ { id: 'Slide the numbers' },
   sizeClose: /*i18n*/ { id: 'Close, and place nothing' },
   placeRoof: /*i18n*/ { id: 'Place roof' },
-  sizeNotNumber: /*i18n*/ { id: 'Only numbers.' },
+  sizeWriteAs: /*i18n*/ { id: 'Write it as {length} x {width}' },
   sizeShort: /*i18n*/ { id: 'A length is at least {length}.' },
   sizeLong: /*i18n*/ { id: 'A length is at most {length}.' },
   sizeOverlaps: /*i18n*/ { id: 'It would run into Roof {number}.' },
@@ -38,6 +39,8 @@ export function studioSizeWords(t: T) {
     sizeSlideIt: t(SIZE.sizeSlideIt),
     sizeClose: t(SIZE.sizeClose),
     placeRoof: t(SIZE.placeRoof),
+    /** One number, or two with no x between: how the one box is written. */
+    sizeWriteAs: (length: string, width: string) => t(SIZE.sizeWriteAs, { length, width }),
     /** Why the card cannot place its roof; the limits already formatted in the reader's units. */
     sizeRefusal: (
       refusal: TypedRefusal,
@@ -47,7 +50,7 @@ export function studioSizeWords(t: T) {
     ): TranslatedText => {
       switch (refusal.kind) {
         case 'not_a_number':
-          return t(SIZE.sizeNotNumber);
+          return t(ONLY_NUMBERS);
         case 'too_short':
           return t(SIZE.sizeShort, { length: shown.length(min) });
         case 'too_long':

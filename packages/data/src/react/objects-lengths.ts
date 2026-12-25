@@ -1,6 +1,7 @@
 import {
   fullSpanOf,
   type GuideSpan,
+  type LengthTyped,
   lengthTyped,
   type MeasurementSystem,
   type ObjectBox,
@@ -13,7 +14,6 @@ import {
   objectSideLengths,
   objectSpotAt,
   offParapets,
-  type RoofNumberTyped,
   type RoofScene,
   ringSides,
 } from '@raylinea/domain';
@@ -46,6 +46,17 @@ const inHandOf = (shown: readonly ObjectShown[]): ObjectShown | undefined =>
   shown.find((thing) => thing.id === 'ghost') ??
   shown.find((thing) => thing.ring === 'picked' && !thing.id.startsWith('found:'));
 
+/** A drawn thing's box on the plan, which its gaps are measured from. */
+export function boxOf(thing: ObjectShown): ObjectBox {
+  const plan = objectPlanSize(thing);
+  return {
+    at: thing.at,
+    halfWidth: plan.width / 2,
+    halfDepth: plan.depth / 2,
+    turnDeg: thing.turnDeg,
+  };
+}
+
 export function objectLengthsOf(
   shown: readonly ObjectShown[],
   scene: RoofScene,
@@ -53,14 +64,7 @@ export function objectLengthsOf(
   const thing = inHandOf(shown);
   // A neighbour's block stands on its own outline: it has no gap to measure.
   if (thing === undefined || thing.outline !== null) return NO_LENGTHS;
-  const plan = objectPlanSize(thing);
-  const box = {
-    at: thing.at,
-    halfWidth: plan.width / 2,
-    halfDepth: plan.depth / 2,
-    turnDeg: thing.turnDeg,
-  };
-  return objectSideLengths(box, objectSidesOf(scene, thing.roof)).map((length) => ({
+  return objectSideLengths(boxOf(thing), objectSidesOf(scene, thing.roof)).map((length) => ({
     ...length,
     upM: thing.footM,
   }));
@@ -104,17 +108,17 @@ export function objectGapSlide(metres: number) {
   return { min: 0, max: Math.max(GAP_SLIDE_MAX_M, Math.ceil(metres * 2)), step: GAP_STEP_M };
 }
 
-/** A gap as its box takes it: in metres, or feet where feet are used. */
-export function objectGapTyped(metres: number, units: MeasurementSystem): RoofNumberTyped {
+/** A gap as its box takes it. */
+export function objectGapTyped(metres: number, units: MeasurementSystem): LengthTyped {
   return lengthTyped(metres, { min: 0, max: GAP_TYPED_MAX_M }, units);
 }
 
-/** A sheet number as its box takes it: in metres or feet, inside what the wire takes. */
+/** A sheet number as its box takes it: a length inside what the wire takes. */
 export function objectNumberTyped(
   number: ObjectNumber,
   metres: number,
   units: MeasurementSystem,
-): RoofNumberTyped {
+): LengthTyped {
   const [min, max] = objectNumberEnds(number);
   return lengthTyped(metres, { min, max }, units);
 }

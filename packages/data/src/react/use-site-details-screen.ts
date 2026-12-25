@@ -252,6 +252,7 @@ export function useSiteDetailsScreen(
       // On touch the press can land while the pair still holds the caret, before the fields were
       // read on leaving them: the typed numbers are read first, so they are what is saved.
       if (held.now()?.mode === 'coordinates') held.step({ kind: 'coordinates-read' });
+      held.step({ kind: 'load-read' });
       const form = held.now();
       const seen = held.seen();
       const body = form === null ? null : siteSaveOf(form);

@@ -143,6 +143,7 @@ function Many({
           name={said.box.number}
           shown={said.box.count(held ?? count)}
           typed={slider.typed}
+          precision={0}
           onSet={moves.count}
         >
           <Slider

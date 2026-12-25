@@ -14,6 +14,7 @@ import {
   type ObjectKind,
   type ObjectShape,
   type ObjectSwitch,
+  objectDepthShare,
   objectFactsOf,
   objectKindOf,
   objectKindShape,
@@ -155,13 +156,20 @@ export function objectSized(
   number: ObjectNumber,
   metres: number,
 ): StudioDocument {
-  const [low, high] = ENDS[number];
-  const set: SetMetres = { metres: Math.min(high, Math.max(low, metres)), setBy: 'person' };
-  return objectChanged(document, id, (object) => {
-    const round = objectFactsOf(object).form === 'round';
-    if (number === 'width' && round) return { ...object, width: set, depth: set };
-    return { ...object, [number]: set };
-  });
+  const set: SetMetres = { metres: within(number, metres), setBy: 'person' };
+  return objectChanged(document, id, (object) =>
+    number === 'width' ? acrossSet(object, set) : { ...object, [number]: set },
+  );
+}
+
+const within = (number: ObjectNumber, metres: number): number =>
+  Math.min(ENDS[number][1], Math.max(ENDS[number][0], metres));
+
+/** The thing at this width; a round thing has one width, so its depth follows it. */
+export function acrossSet(object: SiteObject, width: SetMetres): SiteObject {
+  const share = objectDepthShare(object);
+  if (share === null) return { ...object, width };
+  return { ...object, width, depth: { ...width, metres: within('depth', width.metres * share) } };
 }
 
 /**
@@ -203,10 +211,7 @@ export function objectNumberReset(
     }
     const facts = objectFactsOf(object);
     const value = systemValue ?? kindSize(facts.size[number]);
-    // A round thing has one width: its depth goes back with it.
-    if (number === 'width' && facts.form === 'round')
-      return { ...object, width: value, depth: value };
-    return { ...object, [number]: value };
+    return number === 'width' ? acrossSet(object, value) : { ...object, [number]: value };
   });
 }
 
@@ -234,7 +239,7 @@ export function objectShaped(
   return objectChanged(document, id, ({ shape: _was, ...object }) => {
     const own = objectKindShape(objectKindOf(object.kind));
     const next = shape === own ? object : { ...object, shape };
-    return objectFactsOf(next).form === 'round' ? { ...next, depth: next.width } : next;
+    return shape === 'round' ? acrossSet(next, next.width) : next;
   });
 }
 
