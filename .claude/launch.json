@@ -11,6 +11,15 @@
       "port": 3002
     },
     {
+      "name": "site",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "lsof -ti tcp:3003 -sTCP:LISTEN >/dev/null && { echo 'Port 3003 is busy. If Raylinea site is running, reuse http://localhost:3003'; exit 1; }; exec pnpm --filter @raylinea/site dev"
+      ],
+      "port": 3003
+    },
+    {
       "name": "web-built",
       "runtimeExecutable": "bash",
       "runtimeArgs": [
