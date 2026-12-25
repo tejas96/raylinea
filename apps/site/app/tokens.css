@@ -1,0 +1,123 @@
+@import "tailwindcss" source("./");
+@import "./typography.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#f3f2ee, #171614);
+  --canvas-warm: light-dark(#eceae6, #12110f);
+  --foreground: light-dark(#131313, #f2f1ec);
+  --card: light-dark(#fff, #252420);
+  --muted: light-dark(#efeee9, #33322d);
+  --muted-foreground: light-dark(#6b6b6b, #b8b5ab);
+  --primary: light-dark(#161515, #f2f1ec);
+  --primary-foreground: light-dark(#fff, #171614);
+  --secondary: light-dark(#eae9e7, #3c3b35);
+  --border: light-dark(#ebebeb, #3a3934);
+  --input: light-dark(rgb(0 0 0 / 10%), rgb(255 255 255 / 12%));
+  --focus-halo: light-dark(rgb(122 122 122 / 22%), rgb(154 154 154 / 28%));
+  --ring: light-dark(#7a7a7a, #9a9a9a);
+  --success: light-dark(#0e7a50, #5bd98f);
+  --warning: light-dark(#a15c07, #f0b44c);
+  --info: light-dark(#2563eb, #7d95ff);
+  --destructive: light-dark(#e54641, #ff5c61);
+  --destructive-foreground: light-dark(#c0322d, #ff8589);
+  --sun: #ff6c03;
+  --blueprint: light-dark(#18568f, #93ceff);
+  --radius: 10px;
+  --control: 36px;
+  --control-small: 28px;
+  --feedback: 140ms;
+  --disclosure: 210ms;
+}
+
+:root.light {
+  color-scheme: light;
+}
+:root.dark {
+  color-scheme: dark;
+}
+
+@media (any-pointer: coarse) {
+  :root {
+    --input: light-dark(rgb(0 0 0 / 24%), rgb(255 255 255 / 22%));
+    --control: 44px;
+    --control-small: 36px;
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --color-background: var(--background);
+  --color-canvas-warm: var(--canvas-warm);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-accent: var(--muted);
+  --color-accent-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-info: var(--info);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-sun: var(--sun);
+  --color-blueprint: var(--blueprint);
+  --radius-sm: 7px;
+  --radius-md: var(--radius);
+  --radius-card: 22px;
+  --spacing-control: var(--control);
+  --spacing-control-sm: var(--control-small);
+  --spacing-target: 44px;
+  --spacing-card: 20px;
+  --spacing-field: 12px;
+  --spacing-group: 16px;
+  --spacing-gutter: clamp(20px, 4.2vw, 72px);
+  --shadow-card:
+    0 0 0 1px light-dark(rgb(0 0 0 / 5%), rgb(255 255 255 / 6%)),
+    0 1px 2px light-dark(rgb(0 0 0 / 4%), rgb(0 0 0 / 30%)),
+    0 14px 40px light-dark(rgb(0 0 0 / 8%), rgb(0 0 0 / 45%));
+  --shadow-menu:
+    0 0 0 1px light-dark(rgb(0 0 0 / 6%), rgb(255 255 255 / 8%)),
+    0 8px 24px light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 50%));
+  --shadow-input:
+    inset 0 -1px 0 light-dark(rgb(0 0 0 / 4%), transparent),
+    0 1px 2px light-dark(rgb(0 0 0 / 5%), rgb(0 0 0 / 30%));
+  --shadow-pill: 0 1px 3px light-dark(rgb(0 0 0 / 8%), rgb(0 0 0 / 40%));
+}
+
+@layer base {
+  html {
+    background: var(--background);
+    color: var(--foreground);
+  }
+  :focus-visible {
+    outline: 1.5px solid var(--ring);
+    box-shadow: 0 0 0 3px var(--focus-halo);
+    outline-offset: 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --feedback: 0ms;
+    --disclosure: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto;
+    animation: none;
+    transition: none;
+  }
+}
