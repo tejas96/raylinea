@@ -1,4 +1,4 @@
-import type { CardFrame, SteelLegsAre } from '@raylinea/domain';
+import type { CardFrame, SteelHoldsShown, SteelLegsAre } from '@raylinea/domain';
 import type { SteelTileFigures } from './steel-figures-view';
 import type { SteelLengthView } from './steel-sizes-view';
 
@@ -56,7 +56,7 @@ export interface SteelChangeView {
      * any.
      */
     readonly anew: {
-      readonly stands: Pick<SteelTileFigures, 'kg' | 'legs' | 'rails'> | null;
+      readonly stands: (SteelHoldsShown & Pick<SteelTileFigures, 'kg'>) | null;
     } | null;
   };
   /**

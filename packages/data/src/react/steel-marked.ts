@@ -1,11 +1,12 @@
 import type { ModelPoint, SteelFault } from '@raylinea/domain';
-import { barCodeOf, type SteelAnswer, spotCodeOf } from '@raylinea/domain/studio-kernel';
+import { barCodeOf, pointOf, type SteelAnswer, spotCodeOf } from '@raylinea/domain/studio-kernel';
 import type { SteelMarkedDrawn } from './steel-drawn';
 import { legsOf } from './steel-legs-of';
 
 /**
  * The parts drawn orange on the 3D: what the checker marked, while the
- * engineer's list names it; and the legs with no free place and their feet, while their note shows.
+ * engineer's list names it; the legs with no free place and their feet, while their note shows; and the
+ * rail-less points with no rib, while their sheet stands.
  * A foot is its leg and every small part at that leg's place, with a ring where it stands; a row's fault
  * is its long bars, the steel that runs the row's length.
  */
@@ -16,6 +17,8 @@ type Made = SteelAnswer['made'];
 const LONG: ReadonlySet<number> = new Set(
   (['purlin', 'long', 'rail', 'roof_rail', 'under_rail', 'base', 'cable'] as const).map(barCodeOf),
 );
+
+const NO_RIB = spotCodeOf('no_rib');
 
 /** A leg's place in a table: its line, its end, and its side of a tent (absent: both sides). */
 interface LegPlace {
@@ -67,6 +70,17 @@ interface Marked {
   readonly spots: Set<number>;
   readonly feet: ModelPoint[];
 }
+/** The rail-less points with no rib: a ring over the panels where each clamp wants to stand. */
+export function steelNoRibMarked({ made }: SteelAnswer): SteelMarkedDrawn {
+  const out = noneMarked();
+  for (let i = 0; i < made.spots.count; i++) {
+    if (made.spots.kind[i] !== NO_RIB) continue;
+    const [east, north, up] = pointOf(made.spots.at, i);
+    out.feet.push({ east, north, up });
+  }
+  return listed(out);
+}
+
 const noneMarked = (): Marked => ({ bars: new Set(), spots: new Set(), feet: [] });
 
 const FEET: ReadonlySet<number> = new Set((['plate', 'anchor', 'hanger'] as const).map(spotCodeOf));
@@ -123,7 +137,8 @@ export function steelStuckMarked(answer: SteelAnswer): SteelMarkedDrawn {
   answer.made.rows.forEach((row, table) => {
     for (const note of row.notes)
       if (note.kind === 'stuck')
-        legPlace(answer.made, table, { ...note, side: note.side ?? 0 }, out);
+        for (const { end } of note.feet)
+          legPlace(answer.made, table, { line: note.line, end, side: note.side ?? 0 }, out);
   });
   return listed(out);
 }

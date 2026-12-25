@@ -1,4 +1,5 @@
 import { MM_PER_M } from '../format/measurement';
+import { toCentimetre } from './ground';
 import type { RoofMaterial } from './roof-material';
 import { placeOn, type SteelNote, type SteelPieces, type SteelTable } from './steel-maker';
 import { clampOn, jointClamp } from './steel-maker-bars';
@@ -33,7 +34,7 @@ import {
  * seam. The clamped edge must cross the ribs, which run up the slope: the panels lie sideways, unless
  * their maker allows clamps on the short side. A point with no rib in its range is marked and counted,
  * the slide under one rib pitch that lands the most is offered (*Fit to the ribs*), and until every
- * point lands the row takes rails on the roof's own feet.
+ * point lands, or the person takes rails, the row has no steel: another frame is never bought unasked.
  */
 
 /** The bracket of each material, and which of the bracket maker's screw counts it takes. */
@@ -48,8 +49,8 @@ const BRACKETS: Partial<
   standing_seam: { spot: 'seam_clamp', screws: 'seam' },
 };
 
-/** *Fit to the ribs* tries slides this far apart. */
-const SLIDE_STEP_M = 0.005;
+/** *Fit to the ribs* tries slides this far apart: a row's place is saved to the centimetre. */
+const SLIDE_STEP_M = 0.01;
 /** A rib this near a lap is the lap. */
 const LAP_NEAR_M = 0.01;
 /** A low edge this near the bracket's height needs no change. */
@@ -135,27 +136,46 @@ function ribFor(ribs: readonly number[], point: ClampPoint, by: number): number 
   return best;
 }
 
-const landed = (ribs: readonly number[], points: readonly ClampPoint[], by: number) =>
-  points.filter((point) => ribFor(ribs, point, by) !== null).length;
+/** A band's clamp points and the ribs they may take, both in order along the row. */
+interface OnRibs {
+  readonly ribs: readonly number[];
+  readonly points: readonly ClampPoint[];
+}
+
+const landed = (bands: readonly OnRibs[], by: number) =>
+  bands.reduce(
+    (sum, { ribs, points }) =>
+      sum + points.filter((point) => ribFor(ribs, point, by) !== null).length,
+    0,
+  );
 
 /**
  * The slide of the row under one rib pitch that lands the most clamp points on a rib, the smallest
- * such slide first; and how many it lands. The Panels step moves the row by it, with one yes. `ribs`
- * are in order along the row.
+ * such slide first; and how many it lands. The Panels step moves the row by it, with one yes: `kept`
+ * says how far along itself the row truly goes once its place is saved, so what is offered is what lands.
  */
 export function raillessSlideOf(
-  ribs: readonly number[],
-  points: readonly ClampPoint[],
+  bands: readonly OnRibs[],
   pitch: number,
+  kept: (slideM: number) => number,
 ): { readonly slideM: number; readonly lands: number } {
-  let best = { slideM: 0, lands: landed(ribs, points, 0) };
+  let best = { slideM: 0, lands: landed(bands, 0) };
   for (let k = 1; k * SLIDE_STEP_M < pitch / 2 + 1e-9; k++) {
     for (const by of [k * SLIDE_STEP_M, -k * SLIDE_STEP_M]) {
-      const lands = landed(ribs, points, by);
+      const lands = landed(bands, kept(by));
       if (lands > best.lands) best = { slideM: by, lands };
     }
   }
   return best;
+}
+
+/** How far along itself a table goes for a slide of its place on the ground, saved to the centimetre. */
+function keptOn({ a: [east, north] }: SteelTable) {
+  const flat = Math.hypot(east, north) || 1;
+  return (slideM: number) => {
+    const went = toCentimetre({ east: (east / flat) * slideM, north: (north / flat) * slideM });
+    return (went.east * east + went.north * north) / (flat * flat);
+  };
 }
 
 /** What waits before rail-less can be laid on this roof: a fact not given, or a sheet it cannot take. */
@@ -235,40 +255,25 @@ function bandBrackets(
 
 /** The points of a band with no rib in reach, marked where they want to stand, and the slide offered. */
 function noRib(pieces: SteelPieces, table: SteelTable, plans: readonly BandPlan[], every: number) {
-  let [points, after] = [0, 0];
-  let slideM = 0;
-  for (const plan of plans) {
-    const missing = plan.points.filter((one) => one.x === null);
-    if (missing.length === 0) continue;
-    for (const { point } of missing)
-      pieces.spot('no_rib', placeOn(table, point.want, point.s, 0), table.n, table.u);
-    const fit = raillessSlideOf(
-      plan.ribs,
-      plan.points.map((one) => one.point),
-      every,
-    );
-    points += missing.length;
-    after += plan.points.length - fit.lands;
-    if (slideM === 0) slideM = fit.slideM;
-  }
-  return points === 0 ? null : ({ kind: 'no_rib', points, slideM, after } as const);
+  const all = plans.flatMap((plan) => plan.points);
+  const missing = all.filter((one) => one.x === null);
+  if (missing.length === 0) return null;
+  for (const { point } of missing)
+    pieces.spot('no_rib', placeOn(table, point.want, point.s, 0), table.n, table.u);
+  const bands = plans.map(({ ribs, points }) => ({ ribs, points: points.map((one) => one.point) }));
+  const { slideM, lands } = raillessSlideOf(bands, every, keptOn(table));
+  return { kind: 'no_rib', points: missing.length, slideM, after: all.length - lands } as const;
 }
 
 /**
  * Rail-less brackets for a row on a sheet or a standing seam. A row with a clamp point still off any
- * rib takes rails on the roof's own feet (`rails`, the sloped roofs' maker), and says so.
+ * rib gets none: its points are marked, and it says so.
  */
 export function raillessSteel(
   pieces: SteelPieces,
   site: SteelMakerSite,
   ask: SteelRowAsk,
   roof: SteelRoofSite,
-  rails: (
-    pieces: SteelPieces,
-    site: SteelMakerSite,
-    ask: SteelRowAsk,
-    roof: SteelRoofSite,
-  ) => TableMade,
 ): TableMade {
   const bracket = BRACKETS[roof.material];
   const table = ask.sides[0]?.table;
@@ -289,11 +294,7 @@ export function raillessSteel(
   });
   for (let side = 1; side < ask.sides.length; side++) notes.push({ kind: 'side_off', side });
   const off = noRib(pieces, table, plans, ribs.every);
-  if (off !== null) {
-    // A point with no rib: the row stands on rails until a slide lands every point.
-    const railed = rails(pieces, site, ask, roof);
-    return { ...railed, notes: [...notes, off, ...railed.notes] };
-  }
+  if (off !== null) return { ...NOTHING, notes: [...notes, off] };
   const how = {
     spot: bracket.spot,
     screws: kit.screws[bracket.screws],

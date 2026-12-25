@@ -42,7 +42,8 @@ const NOTE_GLYPH: Readonly<Record<SteelNoteKind, ShellGlyphName>> = {
 
 /**
  * The button of a note a person answers: *Set it* for the floor's sheet or the question of the beams
- * below, *Choose a frame* for the card, *Change the feet* for theirs;
+ * below, *Choose a frame* for the card, *Change the feet* for theirs, *Show them* for points with no rib, and *Split at the heat gap*, which
+ * cuts every row the note counts at once;
  * *Show* beside the checker's marks: the engineer's list, orange on the steel. Nothing for a note that
  * only says something, or for a reader who may not change the design.
  */
@@ -52,6 +53,7 @@ function SetIt({
   editable,
   moves,
   roofs,
+  onSplit,
   words,
 }: {
   note: SteelCardNote;
@@ -60,6 +62,7 @@ function SetIt({
   editable: boolean;
   moves: NotesMoves;
   roofs: SteelRoofMoves;
+  onSplit: () => void;
   words: StudioCanvasWords;
 }) {
   const show = note.kind === 'marked';
@@ -69,13 +72,14 @@ function SetIt({
       ? null
       : words.steel.noteSet[set];
   if (label === null || (!show && !editable)) return null;
+  const press = () => {
+    if (show) moves.openOwn('engineer');
+    else if (set === 'split') onSplit();
+    else roofs.setNote(note);
+  };
   return (
     <span className="hg-steel-note-set">
-      <Button
-        variant="ghost"
-        size="sm"
-        onClick={show ? () => moves.openOwn('engineer') : () => roofs.setNote(note)}
-      >
+      <Button variant="ghost" size="sm" onClick={press}>
         {label}
       </Button>
     </span>
@@ -98,6 +102,8 @@ export function StudioSteelNotes({
   storm,
   moves,
   roofs,
+  onSplit,
+  gapOff,
   editable,
   words,
   units,
@@ -113,6 +119,10 @@ export function StudioSteelNotes({
   storm: SteelStormSaid | null;
   moves: NotesMoves & Pick<SteelScreen['moves'], 'weatherAgain'>;
   roofs: SteelRoofMoves;
+  /** Cuts every row past its longest run where a heat gap is due. */
+  onSplit: () => void;
+  /** How many panels no longer fit after that cut. */
+  gapOff: number;
   /** The reader may change the design: only then is a note set from here. */
   editable: boolean;
   words: StudioCanvasWords;
@@ -158,7 +168,11 @@ export function StudioSteelNotes({
               <ShellGlyph name={NOTE_GLYPH[note.kind]} size="md" tone="current" />
               <span className="hg-steel-note-said">
                 <span className="hg-steel-note-line">{lineOf(note)}</span>
-                <span className="hg-panels-line">{whyOf(note)}</span>
+                <span className="hg-panels-line">
+                  {sets[i] === 'split' && gapOff > 0
+                    ? `${whyOf(note)} ${words.steel.rows.split.off(gapOff)}`
+                    : whyOf(note)}
+                </span>
               </span>
               <SetIt
                 note={note}
@@ -166,6 +180,7 @@ export function StudioSteelNotes({
                 editable={editable}
                 moves={moves}
                 roofs={roofs}
+                onSplit={onSplit}
                 words={words}
               />
             </li>

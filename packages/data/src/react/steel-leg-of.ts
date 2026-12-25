@@ -88,6 +88,14 @@ function runsOf(made: SteelMade, row: SteelRowMade, place: (at: V3) => number) {
   return runs;
 }
 
+/** The way a table's long bars run, the way its lines count; `null` with none. */
+function barsWayOf(made: SteelMade, row: SteelRowMade): V3 | null {
+  for (let i = row.bars[0]; i < row.bars[1]; i++)
+    if (ALONG.has(made.bars.kind[i] as number) && made.bars.tentSide[i] === 0)
+      return flat3(minus3(pointOf(made.bars.to, i), pointOf(made.bars.from, i)));
+  return null;
+}
+
 /**
  * The way up one side's tilt: from a line's front leg's top to its back leg's; else along its rafter;
  * `null` for a side with neither.
@@ -125,8 +133,9 @@ export function tableAxisOf(made: SteelMade, table: number): TableAxis | null {
   const firstAt = row.lines[first.line] ?? 0;
   const lastAt = row.lines[last.line] ?? firstAt;
   const run = flat3(minus3(last.base, first.base));
-  // A table of one line has no way along of its own to read: east stands in.
-  const along: V3 = lastAt - firstAt > 1e-3 && length3(run) > 0 ? run : [1, 0, 0];
+  // A table of one line has no two legs to read the way along off: its long bars tell it.
+  const along: V3 =
+    lastAt - firstAt > 1e-3 && length3(run) > 0 ? run : (barsWayOf(made, row) ?? [1, 0, 0]);
   const up = sideUpOf(made, row, legs, 0) ?? flat3([-along[1], along[0], 0]);
   const ups = [
     up,

@@ -107,7 +107,9 @@ function KitNotes({
   const lineOf = useNoteLine(words.steel, units);
   const whyOf = useNoteWhy(words.steel, units);
   const maker = words.steel.roofs.sheets.maker;
-  return kit.notes.map(({ note, key, act, draw }) => (
+  const toRow = ([row]: readonly string[]) =>
+    row === undefined ? roofs.toPanels() : roofs.toRow(row);
+  return kit.notes.map(({ note, key, act, rows, draws }) => (
     <div key={key} className="hg-steel-ask-row hg-steel-kit-note" role="note">
       <ShellGlyph name="alert-triangle" size="md" tone="current" />
       <span className="hg-steel-more-said">
@@ -115,14 +117,14 @@ function KitNotes({
         <span>{whyOf(note)}</span>
         {act === null ? null : (
           <span className="hg-steel-kit-acts">
-            <Button variant="ghost" size="sm" onClick={roofs.toPanels}>
+            <Button variant="ghost" size="sm" onClick={() => toRow(rows)}>
               {act === 'move' ? maker.moveThem : maker.closeUp}
             </Button>
-            {draw === null || draw.length === 0 ? null : (
-              <Button variant="ghost" size="sm" onClick={() => roofs.engineerDraws(draw)}>
+            {draws ? (
+              <Button variant="ghost" size="sm" onClick={() => roofs.engineerDraws(rows)}>
                 {maker.engineerDraws}
               </Button>
-            )}
+            ) : null}
           </span>
         )}
       </span>

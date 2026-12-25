@@ -1,4 +1,5 @@
 import {
+  purlinReachOf,
   type RodFloor,
   rodRoomOf,
   type StructureFoot,
@@ -26,7 +27,9 @@ function barPullOf(source: RowsSource, foot: StructureFoot | null): SteelPartPul
     const a = pointOf(source.made.bars.from, first);
     const b = pointOf(source.made.bars.to, first);
     const at: V3 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
-    const way = { way: target.up, back: -target.onM, on: target.upM - target.onM };
+    const stands = target.at.places[target.index] ?? 0;
+    const reach = purlinReachOf(target.at.lines, target.at.places, target.index);
+    const way = { way: target.up, back: reach.from - stands, on: reach.to - stands };
     return { kind: 'purlin', bars: target.bars, at, ways: [way] };
   }
   if (target?.kind === 'join') {

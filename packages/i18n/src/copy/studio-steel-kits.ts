@@ -4,6 +4,7 @@ import type { Translator } from '../runtime';
 import { assembled } from './assembled';
 import { nameInLine } from './in-line';
 import { listOf } from './list-of';
+import { saidRowsOf } from './studio-steel-rows-named';
 
 type T = Translator['t'];
 
@@ -68,7 +69,7 @@ const FEET = {
     id: '{count, plural, one {# line of legs moved {by} along the row, off {thing}} other {# lines of legs moved off things; the first {by}, off {thing}}}',
   },
   stuck: /*i18n*/ {
-    id: '{count, plural, one {# leg stands on {thing}} other {# legs stand on {thing}}}',
+    id: '{rows}: {count, plural, one {# leg stands on {thing}} other {# legs stand on {thing}}}',
   },
   stuckWhy: /*i18n*/ {
     id: '{count, plural, one {A beam over it can stand on the two legs beside it: an engineer sizes it. Your engineer sees this place in a list.} other {A beam over the first can stand on the two legs beside it: an engineer sizes it. Your engineer sees each place in a list.}}',
@@ -108,18 +109,25 @@ const PERGOLA = {
   raise: /*i18n*/ { id: 'Raise {value}' },
   sheetBy: /*i18n*/ { id: 'Rain sheet: an engineer gives it. It is not drawn or counted.' },
   beams: /*i18n*/ {
-    id: 'Beams: an engineer sizes them. Posts stand over the slab’s beams, inside the parapet.',
+    id: 'Beams: an engineer sizes them. Posts must stand over the slab’s beams, inside the parapet.',
   },
 } as const;
 
+/** One name for the points, in More, in their note and on their sheet. */
+const NO_RIB = /*i18n*/ { id: 'Points with no rib' };
+
 const RIBS = {
-  title: KIT_FRAME.railless,
+  title: NO_RIB,
   range: /*i18n*/ { id: 'This panel’s clamp range: {value}' },
   points: /*i18n*/ {
     id: '{count, plural, one {# clamp point has no rib in the panel’s range. It is marked.} other {# clamp points have no rib in the panel’s range. They are marked.}}',
   },
   fit: /*i18n*/ {
-    id: '{count, plural, =0 {Fit to the ribs slides each row a few centimetres in Panels, with your yes: then every point has a rib.} other {Fit to the ribs slides each row a few centimetres in Panels, with your yes: # would still have no rib, so those rows take rails.}}',
+    id: '{count, plural, =0 {Fit to the ribs slides each row a few centimetres in Panels, with your yes: then every point has a rib.} other {Fit to the ribs slides each row a few centimetres in Panels, with your yes: # would still have no rib, so those rows need rails.}}',
+  },
+  /** The slide has given all it can. */
+  fitNoMore: /*i18n*/ {
+    id: 'The rows cannot sit better on these ribs. Use rails, or another frame.',
   },
   allOnRibs: /*i18n*/ { id: 'Every clamp point has a rib in the panel’s range.' },
   useRails: /*i18n*/ { id: 'Use rails' },
@@ -131,7 +139,7 @@ const MORE = {
   floorWhat: /*i18n*/ { id: 'fall, drains, joints, paint' },
   pergola: KIT_FRAME.pergola,
   pergolaWhat: /*i18n*/ { id: 'posts, rain and head room' },
-  ribs: /*i18n*/ { id: 'Points with no rib' },
+  ribs: NO_RIB,
   ribsWhat: /*i18n*/ { id: 'fit them to the ribs' },
 } as const;
 
@@ -196,11 +204,12 @@ export function studioSteelKitsWords(t: T) {
       moved: (count: number, by: string, thing: TranslatedText) =>
         t(FEET.moved, { count, by, thing }),
       /**
-       * "5 legs stand on a walkway and a drain": each thing they stand on, already in words, the first
-       * first; past three, "and other things".
+       * "Rows 7 and 9: 5 legs stand on a walkway and a drain": the rows by number, and each thing they
+       * stand on, already in words, the first first; past three, "and other things".
        */
-      stuck: (count: number, things: readonly TranslatedText[]) =>
+      stuck: (rows: readonly number[], count: number, things: readonly TranslatedText[]) =>
         t(FEET.stuck, {
+          rows: saidRowsOf(t, rows),
           count,
           thing: listOf(t, [
             ...things.slice(0, THINGS_NAMED),
@@ -213,8 +222,11 @@ export function studioSteelKitsWords(t: T) {
       moveRow: t(FEET.moveRow),
       beam: t(FEET.beam),
       thing: (thing: SteelClashSaid) => t(FEET_THING[thing]),
-      /** A thing of the Objects step by its kind's name, as a line says it: "the water tank". */
-      named: (kind: TranslatedText) => t(FEET_THING.named, { thing: nameInLine(kind) }),
+      /** A thing of the Objects step by its kind's name, as a line says it: "the water tank", "2 × water tank". */
+      named: (kind: TranslatedText, count: number) =>
+        count > 1
+          ? assembled(`${count} × ${nameInLine(kind)}`)
+          : t(FEET_THING.named, { thing: nameInLine(kind) }),
     },
     pergola: {
       title: t(PERGOLA.title),
@@ -230,7 +242,9 @@ export function studioSteelKitsWords(t: T) {
       title: t(RIBS.title),
       range: (value: string) => t(RIBS.range, { value }),
       points: (count: number) => t(RIBS.points, { count }),
-      fit: (after: number) => t(RIBS.fit, { count: after }),
+      /** What *Fit to the ribs* does for the points off a rib, by how many it would still leave off. */
+      fit: (points: number, after: number) =>
+        after >= points ? t(RIBS.fitNoMore) : t(RIBS.fit, { count: after }),
       allOnRibs: t(RIBS.allOnRibs),
       useRails: t(RIBS.useRails),
       fitIt: t(RIBS.fitIt),

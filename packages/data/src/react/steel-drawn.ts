@@ -82,6 +82,8 @@ export interface SteelMarkedDrawn {
  * other small piece.
  */
 export type SpotFamily = 'block' | 'plate' | 'flat' | 'angle' | 'bolt' | 'clamp' | 'small';
+/** How each kind of small part is drawn, by its code; `null`: it only marks a place, and is no part. */
+export type SpotFamilies = readonly (SpotFamily | null)[];
 
 export interface SteelDrawn {
   /** The Structure step is in hand: the panels go to glass and the house under the roof fades. */
@@ -95,7 +97,7 @@ export interface SteelDrawn {
    */
   readonly near: { readonly made: SteelPartsDrawn; readonly over: ReadonlySet<number> } | null;
   /** How each kind of small part is drawn, by the maker's code. */
-  readonly families: readonly SpotFamily[];
+  readonly families: SpotFamilies;
   /** An offer before its yes, in blue glass; or the design's own steel, in zinc. */
   readonly look: 'offer' | 'steel';
   /** A new offer rises from the floor once (450 ms, less motion: a fade); the same one never again. */
@@ -120,7 +122,8 @@ export interface SteelDrawn {
   readonly byEngineer: readonly string[];
   /**
    * The parts drawn orange on the design's own steel (`E02`, `E25`): the checker's marks while the
-   * engineer's list is open, or the legs with no free place and their feet while their note shows.
+   * engineer's list is open, the legs with no free place and their feet while their note shows, or the
+   * points with no rib while their sheet stands.
    */
   readonly marked: SteelMarkedDrawn;
   /** What the floor keeps of the kind being tapped, on the 3D; `null` while no taps run. */

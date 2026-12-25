@@ -1,6 +1,7 @@
 import {
   CARD_FRAMES,
   type CardFrame,
+  type SteelNoteAnswer,
   type SteelStepState,
   type StructureFoot,
   type StudioDocument,
@@ -123,6 +124,15 @@ type HeldFrom = Pick<
 /** A part that holds the foot when its view is there; `null` while it is not. */
 const heldIf = (shown: boolean, held: SteelFootHeld): SteelFootHeld | null => (shown ? held : null);
 
+/**
+ * Whether a note is answered here: only the design's own steel is cut, or slid onto its ribs. A steel on
+ * offer has no rows of it to change yet.
+ */
+function answeredNow(set: SteelNoteAnswer | null, from: 'card' | 'more', cuts: boolean): boolean {
+  if (set === 'split') return cuts;
+  return set !== 'ribs' || from !== 'card';
+}
+
 /** What an open part holds, by the foot's kind: every kind is named, so a new one cannot be missed. */
 function openHeld(screen: HeldFrom, foot: StructureFoot): SteelFootHeld | null {
   const { card, notes, number, weather, frames, engineer, legs, hand, roofs } = screen;
@@ -138,7 +148,9 @@ function openHeld(screen: HeldFrom, foot: StructureFoot): SteelFootHeld | null {
             kind: 'notes',
             notes: notes.notes,
             keys: notes.notes.map(steelNoteKeyOf),
-            sets: notes.notes.map(steelNoteSetOf),
+            sets: notes.notes
+              .map(steelNoteSetOf)
+              .map((set) => (answeredNow(set, foot.from, hand.cuts) ? set : null)),
             coming: notes.coming,
             storm: notes.storm,
           };

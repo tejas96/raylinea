@@ -130,6 +130,11 @@ export const OVERHEAD_BARS: ReadonlySet<number> = new Set(OVERHEAD_KINDS.map(bar
 export const ROOF_RAIL_BARS: ReadonlySet<number> = new Set(
   (['roof_rail', 'under_rail'] as const satisfies readonly SteelBarKind[]).map(barCodeOf),
 );
+/** Every rail that lies on a roof: those, and the short ones across two ribs. */
+export const LYING_RAILS: ReadonlySet<number> = new Set([
+  ...ROOF_RAIL_BARS,
+  barCodeOf('short_rail'),
+]);
 /**
  * The bars that may not pass over a hatch, a skylight or a vent: every bar over the floor, the rails
  * and short rails that lie on a sloped roof, a cable frame's lines and a weights frame's base rail.

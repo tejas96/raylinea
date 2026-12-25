@@ -8,7 +8,6 @@ import {
   STEEL_FALL_IN,
   STEEL_PURLIN_COUNTS,
   type SteelFrame,
-  type SteelJoint,
   type SteelStepEvent,
   type SteelStepState,
   type StudioDocument,
@@ -33,14 +32,15 @@ import {
 import { purlinPlacesOf } from '@raylinea/domain/studio-kernel';
 import type { PanelsCommit } from './panels-commit';
 import { joinDropFor, type PartTarget, partTargetOf } from './steel-acts-of';
-import { boltChosen } from './steel-joint-bolts';
+import { boltChosen, boltTo } from './steel-joint-bolts';
 import { footChosen, footUnder } from './steel-joints-of';
 import { steelRowAt } from './steel-number-of';
 import { pickSideOf } from './steel-pick';
-import { rowOpened } from './steel-rails-of';
 import { steelRodMoves } from './steel-rod-moves';
+import { rowOpened, rowsToChange } from './steel-row-kind';
+import { rowSheetOf } from './steel-row-sheet-of';
 import type { SteelRowsMoves } from './steel-rows-moves-view';
-import { type RowsSource, rowSheetOf, tableAsksOf } from './steel-rows-of';
+import { type RowsSource, tableAsksOf } from './steel-rows-of';
 
 /**
  * The acts of the changes by hand to a row, a joint, a leg's feet, the floor's fall and a picked part
@@ -74,6 +74,7 @@ export function steelRowMoves(context: {
   | 'noSteel'
   | 'braceAt'
   | 'heatGap'
+  | 'splitLong'
   | 'split'
   | 'notHere'
 > {
@@ -89,7 +90,8 @@ export function steelRowMoves(context: {
   /** The rows the row's sheet changes: the picked ones, the row, or every frame. */
   const rowsTo = (source: RowsSource): RowsTo | null => {
     if (foot?.kind !== 'row') return null;
-    if (state.picked !== null) return state.picked.flatMap((table) => leadOf(source, table) ?? []);
+    if (state.picked !== null)
+      return rowsToChange(source, state.picked).flatMap((table) => leadOf(source, table) ?? []);
     if (foot.scope === 'all') return 'all';
     const lead = leadOf(source, foot.row);
     return lead === undefined ? null : [lead];
@@ -142,7 +144,7 @@ export function steelRowMoves(context: {
   };
 
   return {
-    openRow: (table, fromList) => dispatch(rowOpened(context.source().made, table, fromList)),
+    openRow: (table, fromList) => dispatch(rowOpened(context.source(), table, fromList)),
     scope: (scope) => dispatch({ type: 'scope', scope }),
     rowNumber: (number, metres, again) =>
       commit((now, source) => {
@@ -156,7 +158,8 @@ export function steelRowMoves(context: {
       commit((now, source) => {
         const to = rowsTo(source);
         const sheet = rowSheetOf(source, foot, foot?.kind === 'row' ? state.picked : null);
-        const most = Math.max(0, ...(sheet?.purlins?.each ?? []));
+        const each = sheet?.shows.kind === 'numbers' ? sheet.shows.purlins?.each : undefined;
+        const most = Math.max(0, ...(each ?? []));
         const n = Math.min(most + by, Math.max(...STEEL_PURLIN_COUNTS));
         if (to === null || !isSteelPurlinCount(n)) return now;
         const asks = tableAsksOf({ ...source, document: now }, to === 'all' ? [] : to);
@@ -285,17 +288,6 @@ export function steelRowMoves(context: {
       document: () => context.source().document,
     }),
   };
-}
-
-/** The joints whose bolt a leg's end names; a cleat's, a bar's and a brace's by their line; the rest by the side. */
-const AT_END: ReadonlySet<SteelJoint> = new Set(['leg_rafter', 'anchor']);
-const ON_LINE: ReadonlySet<SteelJoint> = new Set(['rafter_purlin', 'bar_join', 'brace']);
-
-/** *This joint* as the maker reads a joint's bolt: at a leg's end, on a line, or for its whole side. */
-function boltTo(to: BoltTo | null, joint: SteelJoint): BoltTo | null {
-  if (to === null || to === 'all' || !('at' in to) || AT_END.has(joint)) return to;
-  if (ON_LINE.has(joint)) return { at: { ...to.at, end: null, mid: 0 } };
-  return { rows: [to.at.row], side: to.at.side };
 }
 
 /** The roof a row stands on, by its id. */

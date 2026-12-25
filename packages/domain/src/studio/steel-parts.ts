@@ -150,3 +150,19 @@ export interface SteelPartLine {
   readonly count: number | null;
   readonly unit: 'm' | 'm²' | 'm³' | 'L' | null;
 }
+
+/**
+ * What holds a steel up, counted: its legs, the rails on its roof, and what a rail-less one's panels
+ * clamp to, its brackets on a sheet's ribs or its clamps on the seams.
+ */
+export interface SteelHoldsCounted {
+  readonly legs: number;
+  readonly rails: number;
+  readonly brackets: number;
+  readonly seamClamps: number;
+  /** Every bar and small part it has: with none it has no steel; with some it may hang on its neighbour's legs. */
+  readonly parts: number;
+}
+
+/** The same as a screen shows it: `null` while a count is worked out. */
+export type SteelHoldsShown = { readonly [Kind in keyof SteelHoldsCounted]: number | null };

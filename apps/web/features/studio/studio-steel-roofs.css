@@ -104,13 +104,6 @@
   color: var(--text-secondary);
 }
 
-.hg-steel-tap-said {
-  flex: 1;
-  min-inline-size: 0;
-  font-size: var(--fs-body-sm);
-  color: var(--text-secondary);
-}
-
 /* A question's own acts beside Undo (*I do not know*, *Tap the beams*): with no room for them all in one
    line, the acts stand under Undo at the foot's end, whole, never cut at the sheet's edge. */
 .hg-steel-ask-foot {

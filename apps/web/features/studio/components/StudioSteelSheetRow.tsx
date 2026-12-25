@@ -3,16 +3,20 @@ import type { TranslatedText } from '@raylinea/contracts';
 import {
   type SteelBracesWay,
   type SteelLengthView,
+  type SteelRowHeldView,
+  type SteelRowNumbersView,
   type SteelRowSheetView,
   steelLengthTypingOf,
 } from '@raylinea/data/react';
-import type { SteelRowNumber } from '@raylinea/domain';
+import { CARD_FRAMES, type SteelRowNumber } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, IconButton, SegmentedControl, ShellGlyph, Switch, useFormat } from '@raylinea/ui';
 import { type Ref, useState } from 'react';
 import { StudioSteelNumber } from './StudioSteelNumber';
 import { type SheetStudio, StudioSteelSheetFrame } from './StudioSteelSheetFrame';
 import { StudioSteelValue } from './StudioSteelValue';
+import { holdsWord } from './steel-holds-word';
+import { apartSaid } from './steel-marks-say';
 
 const BRACES: readonly SteelBracesWay[] = ['none', 'rule', 'every'];
 
@@ -23,25 +27,22 @@ interface Asked {
 }
 
 /**
- * A row's sheet: its legs apart at most, how far its panels pass the last
- * leg, its purlins, its braces and the wind shield at its top edge (on for Indian subsidy jobs); for
- * this row, all rows, or each row picked in All steel. A row whose legs were placed by hand asks once
- * before a new spacing: *Space them again* or *Keep my legs*.
+ * The numbers of a row on legs: its legs apart at most, how far its panels pass the last leg, its
+ * purlins, its braces and the wind shield at its top edge (on for Indian subsidy jobs), where one fits. A
+ * row whose legs were placed by hand asks once before a new spacing: *Space them again* or *Keep my legs*.
  */
-export function StudioSteelSheetRow({
+function RowNumbers({
   sheet,
   studio,
   words,
-  footRef,
 }: {
-  sheet: SteelRowSheetView;
+  sheet: SteelRowNumbersView;
   studio: SheetStudio;
   words: StudioCanvasWords;
-  footRef: Ref<HTMLElement> | null;
 }) {
   const format = useFormat();
   const [asked, setAsked] = useState<Asked | null>(null);
-  const { moves } = studio.steel.hand;
+  const { moves, gapOff } = studio.steel.hand;
   const own = words.steel.rows.row;
   const { marks } = words.steel;
   const editable = studio.editing.kind === 'editor';
@@ -64,16 +65,9 @@ export function StudioSteelSheetRow({
     ) : (
       <StudioSteelValue name={name} value={format.steelLength(value.metres, studio.units)} />
     );
-  const title = sheet.picked === null ? own.title(sheet.name) : own.picked(sheet.picked);
   const purlins = sheet.purlins;
   return (
-    <StudioSteelSheetFrame
-      name="row"
-      title={title}
-      sub={sheet.picked === null ? own.panels(sheet.panels) : null}
-      scope={sheet.scope}
-      {...{ studio, words, footRef }}
-    >
+    <>
       {asked === null ? null : (
         <div className="hg-steel-hand-ask" role="alertdialog" aria-label={own.handLegs}>
           <p>{own.handLegs}</p>
@@ -97,7 +91,10 @@ export function StudioSteelSheetRow({
       {length('span', sheet.span, marks.number('span'))}
       {sheet.apart === null ? null : (
         <p className="hg-steel-hand-line">
-          {own.apart(sheet.apart.pairs, format.steelLength(sheet.apart.apartM, studio.units))}
+          {own.apart(
+            sheet.apart.lines,
+            apartSaid(sheet.apart, words.steel.marks, (m) => format.steelLength(m, studio.units)),
+          )}
         </p>
       )}
       {length('end', sheet.end, own.end)}
@@ -146,14 +143,114 @@ export function StudioSteelSheetRow({
       ) : (
         <StudioSteelValue name={own.braces} value={own.bracesWay[sheet.braces]} />
       )}
-      <Switch
-        checked={sheet.shield}
-        label={own.shield}
-        description={own.shieldWhy}
-        toggleAt="end"
-        disabled={!editable}
-        onChange={moves.shield}
-      />
+      {sheet.long.rows === 0 ? null : (
+        <div className="hg-steel-hand-field">
+          <span className="hg-steel-hand-line">
+            {[
+              own.long(sheet.long.rows),
+              ...(gapOff > 0 ? [words.steel.rows.split.off(gapOff)] : []),
+            ].join(' ')}
+          </span>
+          {editable ? (
+            <Button variant="secondary" size="md" onClick={() => moves.splitLong(sheet.long.to)}>
+              {words.steel.noteSet.split}
+            </Button>
+          ) : null}
+        </div>
+      )}
+      {sheet.shield === null ? null : (
+        <Switch
+          checked={sheet.shield}
+          label={own.shield}
+          description={own.shieldWhy}
+          toggleAt="end"
+          disabled={!editable}
+          onChange={moves.shield}
+        />
+      )}
+    </>
+  );
+}
+
+/** What holds the row; a rail-less one says how many clamp points, on the ribs or on the seams. */
+function heldWord(held: SteelRowHeldView, words: StudioCanvasWords): TranslatedText | null {
+  const own = words.steel.rows.row;
+  if (held.bracket === null) return holdsWord(held, held.ready, words.steel);
+  return held.bracket.seam ? own.seamClampsEach(held.seamClamps) : own.bracketsEach(held.brackets);
+}
+
+/**
+ * A row its frame lays by itself — weights, a cable, a kit, short rails, rail-less brackets — has no
+ * number to set: it says what holds it, and for brackets what they stand on.
+ */
+function RowHeld({
+  held,
+  studio,
+  words,
+}: {
+  held: SteelRowHeldView;
+  studio: SheetStudio;
+  words: StudioCanvasWords;
+}) {
+  const format = useFormat();
+  const own = words.steel.rows.row;
+  const { bracket } = held;
+  const frame = CARD_FRAMES.find((kind) => kind === held.ready);
+  const holds = heldWord(held, words);
+  const each = bracket === null || bracket.screws === 0 ? null : own.screwsEach(bracket.screws);
+  return (
+    <>
+      {frame === undefined ? null : (
+        <p className="hg-steel-hand-line">{words.steel.frame(frame)}</p>
+      )}
+      {holds === null ? null : <p className="hg-steel-hand-line">{holds}</p>}
+      {each === null ? null : <p className="hg-steel-hand-line">{each}</p>}
+      {bracket === null || bracket.ribM === null ? null : (
+        <StudioSteelValue
+          name={bracket.seam ? words.steel.roofs.sheets.seams : words.steel.roofs.sheets.ribs}
+          value={format.steelLength(bracket.ribM, studio.units)}
+        />
+      )}
+      {bracket === null || bracket.rangeMm === null ? null : (
+        <p className="hg-steel-hand-line">
+          {words.steel.roofs.sheets.noRib.range(format.withUnit(bracket.rangeMm, 'mm'))}
+        </p>
+      )}
+      <p className="hg-steel-hand-line">{own.byFrame}</p>
+    </>
+  );
+}
+
+/**
+ * A row's sheet, for this row, all rows, or each row picked in All steel: the numbers of a row on legs,
+ * or what holds a row its frame lays by itself.
+ */
+export function StudioSteelSheetRow({
+  sheet,
+  studio,
+  words,
+  footRef,
+}: {
+  sheet: SteelRowSheetView;
+  studio: SheetStudio;
+  words: StudioCanvasWords;
+  footRef: Ref<HTMLElement> | null;
+}) {
+  const own = words.steel.rows.row;
+  const { shows } = sheet;
+  return (
+    <StudioSteelSheetFrame
+      name="row"
+      title={sheet.picked === null ? own.title(sheet.name) : own.changes(sheet.picked)}
+      sub={sheet.picked === null ? own.panels(sheet.panels) : null}
+      scope={sheet.scope}
+      {...{ studio, words, footRef }}
+    >
+      {shows.kind === 'numbers' ? (
+        <RowNumbers sheet={shows} studio={studio} words={words} />
+      ) : (
+        <RowHeld held={shows} studio={studio} words={words} />
+      )}
     </StudioSteelSheetFrame>
   );
 }

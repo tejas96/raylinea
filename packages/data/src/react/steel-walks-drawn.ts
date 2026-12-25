@@ -18,8 +18,8 @@ import {
   walkLengthOf,
   walkNearestOn,
   walkRailHeightOf,
-  walkStairsBeside,
   walkStairsOf,
+  walkUpComes,
   walkUpOf,
 } from '@raylinea/domain';
 import { floorUpAt } from './steel-walks-site-of';
@@ -85,7 +85,8 @@ function postsOf(
   });
 }
 
-/** Its ladder or stairs, down from the end they stand at; none for a roof door, or stairs inside the building. */
+/** Its ladder or stairs, down from the end they stand at; none for a roof door, or one from the ground
+ * that ends inside the roof. */
 function upDrawnOf(
   walk: WalkDraft,
   line: readonly ModelPoint[],
@@ -98,8 +99,7 @@ function upDrawnOf(
   const i = last ? line.length - 1 : 0;
   // A raised walkway's way up comes down to its roof; one at a sheet roof's eave, to the ground.
   const raised = walk.heightM !== undefined;
-  if (!raised && up.kind === 'stairs' && !walkStairsBeside(walk.line, up.at, roof?.ring ?? []))
-    return null;
+  if (!raised && roof !== undefined && !walkUpComes(walk, roof)) return null;
   const downM = walk.heightM?.metres ?? roof?.upM ?? 0;
   return {
     at: { ...at, up: (raised ? line[i]?.up : floor[i]) ?? 0 },

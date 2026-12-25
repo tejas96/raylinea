@@ -143,7 +143,11 @@ export function useWalksViews(input: {
   const drawing = useMemo(
     () =>
       sheet?.kind === 'draw'
-        ? { points: draft?.points.length ?? 0, lengthM: walkLengthOf(draft?.points ?? NO_POINTS) }
+        ? {
+            points: draft?.points.length ?? 0,
+            lengthM: walkLengthOf(draft?.points ?? NO_POINTS),
+            elsewhere: draft?.elsewhere ?? false,
+          }
         : null,
     [sheet, draft],
   );

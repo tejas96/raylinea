@@ -161,7 +161,7 @@ function placeOf(where: WalkWhere): { id: string } | null {
   return where.why === 'behind' && where.ridge ? ONE.whereRidge : null;
 }
 
-/** Where a walkway runs, as the offer named it; one drawn by hand, by the rows beside it. */
+/** Where a walkway runs, as the offer named it; one drawn by hand, by the row beside it. */
 function whereOf(t: T, named: TranslatedText, where: WalkWhere): TranslatedText {
   const place = placeOf(where);
   if (place !== null) return t(place, { kind: named });

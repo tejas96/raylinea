@@ -7,6 +7,7 @@ import { TO_MM_M } from './steel-edit';
 import { anchorFaults } from './steel-faults-anchors';
 import { feetFaults, openingFaults, railFaults } from './steel-faults-feet';
 import type { SteelCheckInput, SteelFault } from './steel-faults-kinds';
+import { lowEdgeShort, NO_LEG_LINES, readyIn } from './steel-made-by';
 import {
   barKindOf,
   barSizeKey,
@@ -19,7 +20,7 @@ import {
   type V3,
 } from './steel-maker';
 import { carryOf, rowSpanOf, walkUnderFreeOf } from './steel-maker-hand';
-import { askFor, NO_LEG_LINES, readyIn, type SteelRowAsk } from './steel-maker-input';
+import { askFor, type SteelRowAsk } from './steel-maker-input';
 import { endHangMost } from './steel-maker-lines';
 import { tableRunsOf } from './steel-maker-run';
 
@@ -155,7 +156,7 @@ function tableFaults(
     endFaults(row, ask, out);
     rafterFaults(input, row, ask, out);
   }
-  if (ask.hold !== 'flat_on' && ask.lowM < frame.rules.lowEdgeM - 1e-6)
+  if (lowEdgeShort(ask.hold, ask.lowM, frame.rules.lowEdgeM))
     out.push({ kind: 'low_edge', row: row.index, m: ask.lowM });
   const free = walkUnderFreeOf(frame, input.site);
   const lowest = row.lowestM;

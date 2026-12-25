@@ -47,7 +47,7 @@ const WHY = {
   stubOff: /*i18n*/ {
     id: 'Its line could not move onto the stub. Move the leg onto it and a cap is cast there; else its own foot stands beside it.',
   },
-  runLong: /*i18n*/ { id: 'Split it in the row’s sheet: two rows, a gap between them.' },
+  runLong: /*i18n*/ { id: 'Split each into shorter rows with a gap between them.' },
   checks: /*i18n*/ { id: 'Your engineer checks it.' },
   noHoles: /*i18n*/ {
     id: 'The purlins stand at the clamp place. Bolt only through holes the panel maker allows.',
@@ -58,10 +58,15 @@ const WHY = {
   purlinsAgain: /*i18n*/ {
     id: 'They stand where the frame puts them: place them again in the row’s sheet.',
   },
+  purlinOff: /*i18n*/ { id: 'Move each one under the panels, or delete it.' },
+  purlinsTouch: /*i18n*/ { id: 'Move one of them, or delete it.' },
   joined: /*i18n*/ { id: 'The bar is joined where it may be.' },
   joinedOwn: /*i18n*/ { id: 'Rows that touch stand on the first row’s steel.' },
   carryShort: /*i18n*/ { id: 'The bars are cut at that length, with more joints.' },
-  twoSupports: /*i18n*/ { id: 'A rail needs two at least: add a purlin, or move the row.' },
+  twoSupports: /*i18n*/ {
+    id: 'A rail needs two supports at least: move the row in Panels, or use another frame.',
+  },
+  noSupport: /*i18n*/ { id: 'Move or turn the row in Panels, or use another frame.' },
   sides: /*i18n*/ { id: 'Each side’s rails stop at its own edge.' },
   noRails: /*i18n*/ { id: 'No rails stand on it.' },
   gridWide: /*i18n*/ {
@@ -70,7 +75,7 @@ const WHY = {
   hangLong: /*i18n*/ {
     id: 'What it carries stands more than a third of the spacing past its last support: add a support near the end.',
   },
-  fitRibs: /*i18n*/ { id: 'Fit to the ribs, under More, slides the rows with your yes.' },
+  fitRibs: /*i18n*/ { id: 'Fit the rows to the ribs, or use rails.' },
   splits: /*i18n*/ { id: 'The row splits there.' },
   moveRow: /*i18n*/ { id: 'Move the row in Panels.' },
   drawn: /*i18n*/ {
@@ -103,11 +108,14 @@ const SAY_WHY: Readonly<Record<SteelMakerSaid['kind'], { id: string }>> = {
   end_no_room: WHY.endShare,
   purlins_short: WHY.addPurlin,
   purlins_old: WHY.purlinsAgain,
+  purlin_off: WHY.purlinOff,
+  purlins_touch: WHY.purlinsTouch,
   join_off: WHY.joined,
   joined_own: WHY.joinedOwn,
   carry_short: WHY.carryShort,
   roofer: READY_SAYS.sealed_by_roofer,
   few_supports: WHY.twoSupports,
+  no_support: WHY.noSupport,
   crosses: WHY.sides,
   steep_short: WHY.noRails,
   grid_wide: WHY.gridWide,

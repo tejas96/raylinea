@@ -29,6 +29,7 @@ import type {
   SteelRibsView,
   SteelRoofsScreen,
 } from './steel-roofs-view';
+import { clampRangeMm } from './steel-row-kind';
 import type { SteelMakers } from './use-steel-makers';
 import { useSteelTaps } from './use-steel-taps';
 
@@ -41,18 +42,16 @@ import { useSteelTaps } from './use-steel-taps';
 function ribsOf(answer: SteelAnswer | null) {
   let points = 0;
   let after = 0;
-  let slideM = 0;
   const slides = new Map<string, number>();
   for (const table of answer?.made.rows ?? []) {
     for (const note of table.notes) {
       if (note.kind !== 'no_rib') continue;
       points += note.points;
       after += note.after;
-      if (slideM === 0) slideM = note.slideM;
       for (const row of table.rows) slides.set(row, note.slideM);
     }
   }
-  return { points, after, slideM, slides };
+  return { points, after, slides };
 }
 
 /**
@@ -87,18 +86,21 @@ export function useSteelRoofs(input: {
   readonly own: SteelAnswer | null;
   /** The same, the card shown over it or not. */
   readonly standing: SteelAnswer | null;
+  /** The design's own steel is made again: what `own` says of its ribs is of the rows before the change. */
+  readonly coming: boolean;
   /** Nothing stands over the bar: the legs' line may take the foot. */
   readonly atRest: boolean;
   readonly commitSteel: PanelsCommit;
   readonly commitPanels: PanelsCommit;
   readonly toStep: (step: StepInHand) => boolean;
+  readonly toRow: (row: string) => void;
 }): {
   readonly roofs: SteelRoofsScreen;
   readonly open: boolean;
   /** What the floor keeps of the kind being tapped, on the 3D. */
   readonly taps: SteelTapsDrawn | null;
 } {
-  const { document, state, source, own } = input;
+  const { document, state, source, own, coming } = input;
   const foot = input.here ? state.foot : null;
   const facts = source.formats.steel;
   const [floorPick, setFloorPick] = useState<string | null>(null);
@@ -171,8 +173,6 @@ export function useSteelRoofs(input: {
     const held = raillessRows(document, ribsMade.slides);
     const row = document.panels?.rows.find((one) => held.has(one.id));
     const spec = document.panels?.kinds.find((kind) => kind.id === row?.kind)?.spec;
-    const from = spec?.clampFromMm ?? null;
-    const to = spec?.clampToMm ?? null;
     const on = new Set(document.panels?.rows.flatMap((one) => (held.has(one.id) ? [one.on] : [])));
     const tapped = (roof: string) => {
       const floor = floorOn(document, roof);
@@ -180,12 +180,12 @@ export function useSteelRoofs(input: {
     };
     return {
       ribTapped: on.size > 0 && [...on].every(tapped),
-      rangeMm: from === null || to === null ? null : to - from,
+      rangeMm: clampRangeMm(spec),
       points: ribsMade.points,
       after: ribsMade.after,
-      slideM: ribsMade.slideM,
+      fits: !coming && ribsMade.after < ribsMade.points,
     };
-  }, [foot, document, ribsMade]);
+  }, [foot, document, ribsMade, coming]);
 
   const taps = useSteelTaps({
     ...{ foot, document, latest: input.latest, history: input.history, scene: input.scene },
@@ -198,7 +198,7 @@ export function useSteelRoofs(input: {
       source: () => source,
       commitSteel: input.commitSteel,
       commitPanels: input.commitPanels,
-      toStep: input.toStep,
+      ...{ toStep: input.toStep, toRow: input.toRow },
       makers: input.makers,
       askLine: foot?.kind === 'ask' ? foot.line : null,
       floorRoof: floor?.roof ?? null,

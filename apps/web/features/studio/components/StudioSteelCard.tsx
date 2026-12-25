@@ -25,7 +25,7 @@ import { roofsWord, StudioSteelLines, StudioSteelNone } from './StudioSteelLines
 import { Working } from './StudioSteelTile';
 import { StudioSteelTiles } from './StudioSteelTiles';
 import { StudioSteelTurn } from './StudioSteelTurn';
-import { useNoteLine } from './steel-note-line';
+import { useNoteLine, useNoteWhy } from './steel-note-line';
 import { yesWord } from './steel-yes-word';
 import { codeWindFigures } from './weather-units';
 
@@ -51,6 +51,7 @@ function NotesRow({
   units,
 }: Pick<CardFacts, 'card' | 'moves' | 'words' | 'units'>) {
   const lineOf = useNoteLine(words.steel, units);
+  const whyOf = useNoteWhy(words.steel, units);
   const [first, ...rest] = card.notes;
   // Whether the row stood a moment ago: a steel worked out again keeps it, one with no notes leaves it.
   const [stood, setStood] = useState(false);
@@ -74,6 +75,7 @@ function NotesRow({
       <ShellGlyph name="info" size="md" tone="current" />
       <span className="hg-steel-notes-said">
         <b>{lineOf(first)}</b>
+        {first.kind === 'asked' && first.bare ? <span>{whyOf(first)}</span> : null}
         {rest.length > 0 ? <span>{words.steel.notesMore(rest.length)}</span> : null}
       </span>
       <ShellGlyph name="chevron-right" size="md" tone="current" />

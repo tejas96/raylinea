@@ -16,11 +16,13 @@ import {
   tierLowOf,
 } from './steel-maker-input';
 import { inRoofSteel } from './steel-maker-inroof';
+import { longRunOf } from './steel-maker-long-run';
 import { raillessSteel } from './steel-maker-railless';
 import type { RoofPlans } from './steel-maker-roof-plans';
 import {
   oneLayerAlong,
   oneLayerUp,
+  type RailsLaid,
   twoLayersAcross,
   twoLayersOnPurlins,
 } from './steel-maker-roof-rails';
@@ -35,7 +37,7 @@ import {
   roofSideOf,
 } from './steel-maker-roof-site';
 import { FEET, railSays, railWaits, SHEETS } from './steel-maker-roof-waits';
-import { BAR_PAST_M, barMostOf, longRunOf, runsOf } from './steel-maker-run';
+import { BAR_PAST_M, barMostOf, runsOf } from './steel-maker-run';
 
 /**
  * A row that lies on a sloped roof: its frame by the roof's own feet — rails on hooks to
@@ -145,8 +147,11 @@ function stripNote(base: RunBase, bands: readonly SteelBand[]): SteelNote | null
 }
 
 /** The rails of one stretch of a table, in the layout its panels and its roof's feet ask. */
-function railsOf(run: RoofRun, shortOnly: boolean, curved: boolean) {
-  if (shortOnly) return shortRails(run, curved);
+function railsOf(run: RoofRun, shortOnly: boolean, curved: boolean): RailsLaid {
+  if (shortOnly) {
+    shortRails(run, curved);
+    return 'apart';
+  }
   const sideways = isSideways(run.band);
   if (run.foot.grid === 'purlins') return sideways ? oneLayerUp(run) : twoLayersOnPurlins(run);
   if (run.foot.grid === null) return sideways ? oneLayerUp(run) : oneLayerAlong(run);
@@ -229,9 +234,11 @@ function bandRails(base: RunBase, roof: SteelRoofSite, band: SteelBand, shortOnl
     const pastMm = base.clampPastMm;
     const clamp = clampOn(base.pieces, base.ask, { frame: band, pastMm });
     const run: RoofRun = { ...base, bolts: { ...base.bolts, clamp }, band, x0: one.x0, x1: one.x1 };
-    railsOf(run, shortOnly, roof.shape === 'curved');
+    const laid = railsOf(run, shortOnly, roof.shape === 'curved');
+    if (laid === null) continue;
     earths(base.pieces, base.ask, band, one.x0, one.x1);
-    const long = longRunOf(base.ask.frame, band, one.x0, one.x1);
+    // Only a bar as long as the row grows as long as the row.
+    const long = laid === 'along' ? longRunOf(base.ask.frame, band, one.x0, one.x1) : null;
     if (long !== null) base.notes.push(long);
   }
   return true;
@@ -271,7 +278,7 @@ export function roofSteel(
     return none([{ kind: 'no_frame', why: 'no_panels', material: roof.material }]);
   switch (ask.frame.ready) {
     case 'railless':
-      return raillessSteel(pieces, site, ask, roof, railSteel);
+      return raillessSteel(pieces, site, ask, roof);
     case 'cable':
       return cableSteel(pieces, ask, roof, plans.cables);
     case 'in_roof':

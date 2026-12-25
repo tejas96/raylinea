@@ -2,7 +2,7 @@
 import type { SteelPergolaView, SteelRibsView, SteelRoofMoves } from '@raylinea/data/react';
 import { type MeasurementSystem, PERGOLA_RAINS, STEEL_PERGOLA_SPAN_M } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
-import { Button, SegmentedControl, ShellGlyph, useFormat } from '@raylinea/ui';
+import { Button, IconButton, SegmentedControl, ShellGlyph, useFormat } from '@raylinea/ui';
 import type { ReactNode, Ref } from 'react';
 import { StudioDone } from './StudioDone';
 import { StudioSteelAskNumber } from './StudioSteelAskNumber';
@@ -24,6 +24,7 @@ function Sheet({
   line,
   children,
   act,
+  onClose,
   facts,
 }: {
   part: string;
@@ -31,6 +32,8 @@ function Sheet({
   line?: string;
   children: ReactNode;
   act: ReactNode;
+  /** Given where the foot's acts change the steel, with no *Done* among them. */
+  onClose?: () => void;
   facts: SheetFacts;
 }) {
   return (
@@ -46,6 +49,11 @@ function Sheet({
             <span className="hg-panels-title">{title}</span>
             {line === undefined ? null : <span className="hg-panels-line">{line}</span>}
           </span>
+          {onClose === undefined ? null : (
+            <IconButton label={facts.words.closeCard} variant="ghost" onClick={onClose}>
+              <ShellGlyph name="close" size="md" />
+            </IconButton>
+          )}
         </div>
         <div className="hg-steel-ask-body">{children}</div>
         <div className="hg-panels-foot hg-steel-ask-foot">
@@ -131,30 +139,34 @@ export function StudioSteelPergola({
 
 /**
  * Rail-less clamp points with no rib in the panel's range: how many, what *Fit to
- * the ribs* would leave, and the two ways on — the slide in Panels with one yes, or rails.
+ * the ribs* would leave, and the two ways on — the slide in Panels with one yes, or rails, picked on the card.
  */
-export function StudioSteelRibs({
-  ribs,
-  onRails,
-  ...facts
-}: SheetFacts & { ribs: SteelRibsView; onRails: () => void }) {
+export function StudioSteelRibs({ ribs, ...facts }: SheetFacts & { ribs: SteelRibsView }) {
   const format = useFormat();
   const said = facts.words.steel.roofs.sheets.noRib;
+  // Where the slide still leaves points off, the rows get no steel by it: rails are the way on.
+  const fitsAll = ribs.after === 0;
   return (
     <Sheet
       part="steel-ribs"
       title={said.title}
       {...(ribs.rangeMm === null ? {} : { line: said.range(format.withUnit(ribs.rangeMm, 'mm')) })}
       facts={facts}
+      onClose={facts.onDone}
       act={
         <>
-          <Button variant="ghost" size="md" onClick={onRails}>
+          <Button
+            variant={fitsAll ? 'ghost' : 'primary'}
+            size="md"
+            disabled={ribs.points === 0}
+            onClick={facts.moves.useRails}
+          >
             {said.useRails}
           </Button>
           <Button
-            variant="primary"
+            variant={fitsAll ? 'primary' : 'ghost'}
             size="md"
-            disabled={ribs.slideM === 0}
+            disabled={!ribs.fits}
             onClick={facts.moves.fitRibs}
           >
             {said.fitIt}
@@ -167,7 +179,7 @@ export function StudioSteelRibs({
       ) : (
         <>
           <p className="hg-steel-ask-quiet">{said.points(ribs.points)}</p>
-          <p className="hg-steel-ask-quiet">{said.fit(ribs.after)}</p>
+          <p className="hg-steel-ask-quiet">{said.fit(ribs.points, ribs.after)}</p>
         </>
       )}
       <SteelTapButton

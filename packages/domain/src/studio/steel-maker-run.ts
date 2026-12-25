@@ -1,7 +1,7 @@
 import { MM_PER_M } from '../format/measurement';
 import { STEEL_SPAN_M } from '../format/steel-ranges';
-import type { LegEnd, PartId, SteelFrame, SteelFramePart, SteelSize } from './steel';
-import { type SteelNote, type SteelTable, sizeH } from './steel-maker';
+import type { LegEnd, PartId, SteelFramePart, SteelSize } from './steel';
+import { type SteelTable, sizeH } from './steel-maker';
 import {
   carryOf,
   endShareMostOf,
@@ -237,22 +237,6 @@ export function barMostOf(site: SteelSite, ask: Pick<SteelRowAsk, 'frame'>): num
   const { frame } = ask;
   const bar = frame.barM.metres - frame.rules.sawRestMm / MM_PER_M;
   return Math.max(pieceLeastOf(frame), Math.min(bar, carryOf(frame, site.carryM) ?? bar));
-}
-
-/**
- * A run of bars from `x0` to `x1` along a band's table past the frame's longest run before a heat
- * gap: offered as two rows, split at the panel gap nearest its middle. `null` where it is no longer.
- */
-export function longRunOf(
-  frame: Pick<SteelFrame, 'runM'>,
-  band: Pick<SteelBand, 'x' | 'size' | 'gapM'>,
-  x0: number,
-  x1: number,
-): SteelNote | null {
-  if (x1 - x0 <= frame.runM.metres) return null;
-  const pitch = pitchOf(band);
-  const at = band.x + Math.round(((x0 + x1) / 2 - band.x) / pitch) * pitch - band.gapM / 2;
-  return { kind: 'run_long', at };
 }
 
 /** A bolted foot's anchors in a slab: the share they reach at most, and their edge distance. */

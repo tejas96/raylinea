@@ -53,6 +53,7 @@ export {
   barCodeOf,
   barKindOf,
   FOOT_SPOT_KINDS,
+  LYING_RAILS,
   legEndCode,
   legEndOf,
   OPENING_BARS,

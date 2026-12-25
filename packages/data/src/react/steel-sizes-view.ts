@@ -16,19 +16,46 @@ export type WorldPoint = readonly [number, number, number];
 
 /**
  * What a size is: one mark a row from far (`row`), its spacing, its ends, its free height, its tilt,
- * each leg, the weight on each foot; and at a joint the names of its parts.
+ * each leg, each rail on a roof, the weight on each foot; and at a joint the names of its parts.
  */
-export type SteelSizeKind = 'row' | 'span' | 'end' | 'free' | 'tilt' | 'leg' | 'weight' | 'name';
+export type SteelSizeKind =
+  | 'row'
+  | 'span'
+  | 'end'
+  | 'free'
+  | 'tilt'
+  | 'leg'
+  | 'rail'
+  | 'weight'
+  | 'name';
+
+/** How far the lines of legs of a row stand apart: the least and the most of its bays, one number where all are alike. */
+export interface SteelApart {
+  readonly fromM: number;
+  readonly toM: number;
+}
 
 /** What a size says, in numbers: the page writes it in the reader's units and words. */
 export type SteelSizeSaid =
-  /** From far: how many legs, and how far they stand apart. */
-  | { readonly kind: 'row'; readonly legs: number; readonly apartM: number }
+  /** From far: how many legs, and how far they stand apart; `null` for one line of them. */
+  | { readonly kind: 'row'; readonly legs: number; readonly apart: SteelApart | null }
+  /** The same of a table on its roof: its rails, and how far apart most supports stand (`null`: not known). */
+  | { readonly kind: 'rails'; readonly rails: number; readonly apartM: number | null }
+  /** The same of a rail-less one: its brackets, or its clamps on the seams. */
+  | { readonly kind: 'brackets'; readonly brackets: number }
+  | { readonly kind: 'seam_clamps'; readonly clamps: number }
   | { readonly kind: 'length'; readonly m: number }
+  /** A rail on a roof: its part, its section and its length. */
+  | {
+      readonly kind: 'rail';
+      readonly part: SteelBarKind;
+      readonly section: string;
+      readonly m: number;
+    }
   | { readonly kind: 'free'; readonly m: number }
   | { readonly kind: 'tilt'; readonly degrees: number }
   /** The weight on a foot when nothing blows, and what the foot is. */
-  | { readonly kind: 'weight'; readonly kg: number; readonly on: 'block' | 'foot' }
+  | { readonly kind: 'weight'; readonly kg: number; readonly on: 'block' | 'foot' | 'support' }
   /** A bar's name: its part and its section (`C 70 × 40 × 15 × 2.0`). */
   | { readonly kind: 'part'; readonly part: SteelBarKind; readonly section: string }
   /** A block: its size in mm and its own weight. */

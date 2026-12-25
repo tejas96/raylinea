@@ -7,8 +7,10 @@ import type { SteelFrame, SteelFrameId, SteelLimits, SteelReady, StudioSteel } f
 import { SOIL_START_MM, STUB_START_MM } from './steel-ask-starts';
 import { steelRowsStanding } from './steel-away';
 import { floorOn } from './steel-card';
+import { frameOfRow } from './steel-edit-rows';
 import type { EngineerLeg, EngineerNote, EngineerRod } from './steel-engineer-notes';
 import { handSidesOf } from './steel-hand-side';
+import { lowEdgeShort, takesShield } from './steel-made-by';
 import type { SteelCardNote } from './steel-notes';
 import { frameMaterialOf, rowsOnFrames } from './steel-own-frames';
 import { type CardFrame, frameNamedBy, frameRaftersNamed, isOwnSizesSource } from './steel-ready';
@@ -159,38 +161,46 @@ function startsOf(frames: readonly SteelFrame[], document: StudioDocument): Engi
   return frames.length === 0 ? [] : ENGINEER_STARTS.filter((start) => has[start]);
 }
 
-/** The notes the rows raise: low edges under the market's least, rows people walk under, no shield. */
-function rowNotes(
-  frames: readonly SteelFrame[],
-  document: StudioDocument,
-  input: EngineerInput,
-): EngineerNote[] {
+/** The notes the rows raise: low edges under the market's least, rows people walk under, no shield where one fits. */
+function rowNotes(document: StudioDocument, input: EngineerInput): EngineerNote[] {
   const steel = document.steel;
   const onSteel = new Set((steel?.rows ?? []).map((row) => row.row));
   const rows = panelsOf(document).rows.filter((row) => onSteel.has(row.id));
-  const least = frames[0]?.rules.lowEdgeM ?? null;
-  const low = least === null ? [] : rows.filter((row) => row.low.metres < least);
+  const frameOf = frameOfRow(document);
+  const framed = rows.flatMap((row) => {
+    const frame = frameOf(row.id);
+    return frame === undefined ? [] : [{ row, frame }];
+  });
+  const hands = new Map((steel?.rows ?? []).map(({ row, hand }) => [row, hand]));
+  const tables = steel === undefined ? null : steelTablesOf(document, steel);
+  const lows = framed.filter(({ row, frame }) =>
+    lowEdgeShort(row.hold, row.low.metres, frame.rules.lowEdgeM),
+  );
+  const low = lows.map(({ row }) => row);
+  const least = Math.max(...lows.map(({ frame }) => frame.rules.lowEdgeM));
   const lowIds = new Set(low.map((row) => row.id));
   const named = input.tables.flatMap((table, at) =>
     table.some((row) => lowIds.has(row)) ? [at + 1] : [],
   );
   const under = rows.filter((row) => row.hold === 'walk_under');
-  const unshielded = steelRowsStanding(document).filter((row) => {
-    const frame = frames.find((each) => each.id === row.frame);
-    return (row.hand?.shield ?? frame?.shield) === false;
-  });
-  const tables = steel === undefined ? null : steelTablesOf(document, steel);
+  // A table's leading row holds its frame and every change of it.
+  const unshielded = framed.filter(
+    ({ row, frame }) =>
+      tables?.leadOf.has(row.id) !== true &&
+      takesShield(row.hold, frame.ready, row.form === 'tent') &&
+      !(hands.get(row.id)?.shield ?? frame.shield),
+  );
   const counted = (ids: readonly string[]) => (tables === null ? 0 : tablesCount(tables, ids));
   const idsOf = (some: readonly PanelRow[]) => some.map(({ id }) => id);
   return [
-    ...(least !== null && low.length > 0
+    ...(low.length > 0
       ? [{ kind: 'low_edge', rows: counted(idsOf(low)), leastM: least, named } as const]
       : []),
     ...(under.length > 0
       ? [{ kind: 'walk_under', rows: counted(idsOf(under)), freeM: input.walkUnderFreeM } as const]
       : []),
     ...(input.shieldAsked && unshielded.length > 0
-      ? [{ kind: 'shield', rows: counted(unshielded.map(({ row }) => row)) } as const]
+      ? [{ kind: 'shield', rows: counted(unshielded.map(({ row }) => row.id)) } as const]
       : []),
   ];
 }
@@ -289,7 +299,7 @@ export function engineerListOf(document: StudioDocument, input: EngineerInput): 
     torqueNm: main?.bolts.rafter_purlin.torqueNm ?? main?.bolts.leg_rafter.torqueNm ?? null,
     notes: [
       ...input.notes,
-      ...rowNotes(used, document, input),
+      ...rowNotes(document, input),
       ...kindNotes(used, document),
       ...roundNotes(document, input),
     ],

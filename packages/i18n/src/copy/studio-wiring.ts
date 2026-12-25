@@ -129,7 +129,7 @@ const LOST = {
   stands: /*i18n*/ { id: 'It does not work any more as it is' },
   undo: /*i18n*/ { id: 'Undo brings all of it back.' },
   legs: /*i18n*/ {
-    id: '{count, plural, one {# pair of legs, set by hand} other {# pairs of legs, set by hand}}',
+    id: '{count, plural, one {# line of legs, set by hand} other {# lines of legs, set by hand}}',
   },
   steel: /*i18n*/ { id: 'Steel, changed by hand' },
   legsGo: /*i18n*/ { id: 'It goes with the panels over it' },
@@ -240,8 +240,8 @@ export function studioWiringWords(t: T) {
         if (now === 0) return t(LOST.goes);
         return now < panels ? t(LOST.loses, { count: panels - now }) : t(LOST.stands);
       },
-      /** The legs a hand set there, in pairs; other steel changed by hand where it set none. */
-      legs: (pairs: number) => (pairs === 0 ? t(LOST.steel) : t(LOST.legs, { count: pairs })),
+      /** The lines of legs a hand set there; other steel changed by hand where it set none. */
+      legs: (lines: number) => (lines === 0 ? t(LOST.steel) : t(LOST.legs, { count: lines })),
       legsGo: t(LOST.legsGo),
       undo: t(LOST.undo),
       keep: (rows: number) => (rows === 0 ? t(LOST.keep) : t(LOST.keepRows, { count: rows })),

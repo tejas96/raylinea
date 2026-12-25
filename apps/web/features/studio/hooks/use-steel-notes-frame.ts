@@ -53,11 +53,12 @@ function useRoofTopsFrame(
   return { frame, reveal };
 }
 
-/** A list read under the roofs: the notes, All facts, the engineer's list. */
+/** What is read under the roofs: the notes, All facts, the engineer's list, the points with no rib. */
 export const steelListShown = (studio: StudioScreen): boolean =>
   studio.step === 'structure' &&
   (studio.steel.foot?.kind === 'notes' ||
     studio.steel.foot?.kind === 'engineer' ||
+    studio.steel.foot?.kind === 'ribs' ||
     studio.steel.weather?.on === 'all');
 
 export const useSteelListFrame = (studio: StudioScreen) =>

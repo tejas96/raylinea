@@ -1,4 +1,11 @@
-import type { GroundPoint, RoofFacts, StudioDocument, StudioSteel } from '@raylinea/domain';
+import {
+  type GroundPoint,
+  type RoofFacts,
+  type RoofName,
+  roofNameOf,
+  type StudioDocument,
+  type StudioSteel,
+} from '@raylinea/domain';
 import {
   barCodeOf,
   floorAt,
@@ -32,6 +39,21 @@ export interface SteelGround {
   readonly corners: readonly SteelCorner[];
   /** The tables with legs that no corner of two walls reaches. */
   readonly none: readonly number[];
+  /** The roofs whose tables have no leg. */
+  readonly legless: readonly RoofName[];
+}
+
+/** The roofs with steel on them and not one leg. */
+function leglessOf(document: StudioDocument, made: SteelMade): RoofName[] {
+  const roofOf = new Map((document.panels?.rows ?? []).map((row) => [row.id, row.on]));
+  const legs = new Map<string, number>();
+  for (const row of made.rows) {
+    const roof = roofOf.get(row.rows[0] ?? '');
+    if (roof !== undefined) legs.set(roof, (legs.get(roof) ?? 0) + row.legs);
+  }
+  return document.roofs.flatMap(({ id }, index) =>
+    legs.get(id) === 0 ? (roofNameOf(document, index) ?? []) : [],
+  );
 }
 
 export function steelGroundOf(input: {
@@ -46,7 +68,7 @@ export function steelGroundOf(input: {
   const site = steelSiteOf(document, facts, steel);
   const asks = steelAsksOf(document, scene, steel);
   const { corners, none } = steelCornersOf(made, site, asks);
-  return { site, asks, corners, none };
+  return { site, asks, corners, none, legless: leglessOf(document, made) };
 }
 
 export const askOf = (ground: SteelGround, row: number) =>
@@ -155,7 +177,7 @@ export function steelPlanOf(
   const row = rows[at];
   if (row === undefined) return null;
   const corner = ground.corners.find((each) => each.row === row) ?? null;
-  const base = { row, at, of: rows.length, tapped };
+  const base = { row, at, of: rows.length, tapped, legless: ground.legless };
   if (corner === null) {
     const feet = legFeetOf(made, row);
     const camera = downOn(feet, [1, 0], (p) => pointOn(ground, row, p));

@@ -7,7 +7,7 @@ import {
   steelRemovedUnder,
 } from '@raylinea/domain';
 import type { PanelsCommit } from './panels-commit';
-import { rowOpened, steelRailPickOf } from './steel-rails-of';
+import { rowOpened, rowsToChange } from './steel-row-kind';
 import type { SteelRowsMoves } from './steel-rows-moves-view';
 import type { RowsSource } from './steel-rows-of';
 
@@ -39,12 +39,11 @@ export function steelManyMoves(context: {
     lightRow: (table) => context.light(table),
     pickRows: (tables) =>
       dispatch({ type: 'pick_rows', rows: tables === null ? null : [...new Set(tables)] }),
-    // The legs' sheet goes to the picked rows on legs; only rows all on the roof's rails open their supports.
+    // The legs' sheet goes to the picked rows on legs; with none, the roof's rails open their supports.
     changeThem: () => {
-      const picked = state.picked ?? [];
-      const { made } = context.source();
-      const first = picked.find((table) => steelRailPickOf(made, table) === null) ?? picked[0];
-      if (first !== undefined && context.editable) dispatch(rowOpened(made, first, true));
+      const source = context.source();
+      const [first] = rowsToChange(source, state.picked ?? []);
+      if (first !== undefined && context.editable) dispatch(rowOpened(source, first, true));
     },
     allAutomatic: () => {
       if (context.editable) context.commit(steelHandsTakenBack);

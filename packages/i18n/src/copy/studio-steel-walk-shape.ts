@@ -1,6 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { WalkSide, WalkSplitRefusal } from '@raylinea/domain';
 import type { Translator } from '../runtime';
+import { nameInLine } from './in-line';
 
 type T = Translator['t'];
 
@@ -34,9 +35,16 @@ const FAULT = {
     id: 'Under the panels of row {row}: a raised walkway stands outside their edge.',
   },
   rodIn: /*i18n*/ { id: '{rod} stands in this walkway. Move one of them.' },
+  thingIn: /*i18n*/ { id: 'The {thing} stands in this walkway. Move one of them.' },
   headRoom: /*i18n*/ { id: 'Only {head} head room: {least} asked.' },
   span: /*i18n*/ { id: 'The stringers span {span}: {most} at most. Give it its own posts.' },
   noWayUp: /*i18n*/ { id: 'No way up reaches it.' },
+  ladderInside: /*i18n*/ {
+    id: 'Its ladder stands inside the roof, not at an edge: nobody can climb it from the ground. Bring that end to the edge.',
+  },
+  stairsInside: /*i18n*/ {
+    id: 'Its stairs come up inside the building, not beside it: nobody can climb them. Bring that end to the edge.',
+  },
   stairsOutside: /*i18n*/ { id: 'The stairs end outside the roof.' },
   stairsBlocked: /*i18n*/ { id: 'Something stands in the way of the stairs.' },
   otherEnd: /*i18n*/ { id: 'Use the other end' },
@@ -86,9 +94,12 @@ export function studioSteelWalkShapeWords(t: T) {
       underGlass: (row: number) => t(FAULT.underGlass, { row }),
       /** `rod`: its name, "LA 2". */
       rodIn: (rod: string) => t(FAULT.rodIn, { rod }),
+      /** `thing`: its kind's name, "Water tank". */
+      thingIn: (thing: TranslatedText) => t(FAULT.thingIn, { thing: nameInLine(thing) }),
       headRoom: (head: string, least: string) => t(FAULT.headRoom, { head, least }),
       span: (span: string, most: string) => t(FAULT.span, { span, most }),
       noWayUp: t(FAULT.noWayUp),
+      upInside: { ladder: t(FAULT.ladderInside), stairs: t(FAULT.stairsInside) },
       stairs: (outside: boolean) => t(outside ? FAULT.stairsOutside : FAULT.stairsBlocked),
       /** The act that answers it: the stairs moved to the end with room, or a ladder where neither has any. */
       stairsAct: (otherEnd: boolean) => t(otherEnd ? FAULT.otherEnd : FAULT.useLadder),

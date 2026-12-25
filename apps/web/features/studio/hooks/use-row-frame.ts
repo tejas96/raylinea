@@ -8,6 +8,7 @@ import { pointerScaleAt } from '../snap-reach';
 import { useCardKept } from './use-card-kept';
 import type { ChromeRoom } from './use-chrome-room';
 import { type OwnView, useMovedSince } from './use-own-view';
+import { useViewStands } from './use-view-stands';
 
 /** The ground past the row's ends the camera frames, in metres. */
 const ROOM_M = 1;
@@ -153,6 +154,28 @@ function letGo(was: RowFrame | null): RowFrame | null {
   return was.close ? null : { ...was, box: null, reveal: null };
 }
 
+/** What was asked for the row in hand, for which room, and whether a hand has dragged it since. */
+interface Asked {
+  readonly key: string;
+  readonly close: boolean;
+  dragged: boolean;
+  room: Pick<ChromeRoom, 'bottom' | 'start'>;
+}
+
+/** What the row asks for now: `new` works a frame out, `again` the same one in the room there is, `none` nothing. */
+function askNow(
+  asked: Asked | null,
+  key: string,
+  { bottom, start }: ChromeRoom,
+  moved: () => boolean,
+): 'new' | 'again' | 'none' {
+  if (asked?.key !== key) return 'new';
+  const same = asked.room.bottom === bottom && asked.room.start === start;
+  asked.room = { bottom, start };
+  if (same || asked.dragged || moved()) return 'none';
+  return asked.close ? 'again' : 'new';
+}
+
 /**
  * The camera keeps the row in hand in view, whole, with its arrows and its degrees,
  * whatever stood open before: it comes close to a row thinner than a finger and to one whose panels are
@@ -170,10 +193,8 @@ export function useRowFrame(
   // Several rows are picked on the whole roofs.
   const key = row === null || picking ? null : `${row.mode} ${row.id}`;
   const [frame, setFrame] = useState<RowFrame | null>(null);
-  /** What was asked for the row, and whether a hand has dragged it since. */
-  const asked = useRef<{ readonly key: string; readonly close: boolean; dragged: boolean } | null>(
-    null,
-  );
+  const asked = useRef<Asked | null>(null);
+  const stands = useViewStands(drive, studio.view);
   const held = row !== null && row.holds !== null;
   useEffect(() => {
     if (held && asked.current !== null) asked.current.dragged = true;
@@ -186,21 +207,24 @@ export function useRowFrame(
       setFrame(letGo);
       return;
     }
-    const before = asked.current?.key === key ? asked.current : null;
-    if (before !== null && (before.dragged || moved())) return;
-    if (before?.close === true) {
+    // A row picked as its step opens is brought in once the camera stands there: the view shows every roof.
+    if (!stands) return;
+    const ask = askNow(asked.current, key, room, moved);
+    if (ask === 'none') return;
+    if (ask === 'again') {
       // The foot has another height and the camera may still fly: the same frame, in the room there is.
       setFrame((was) => (was === null ? was : { ...was, ask: {} }));
       return;
     }
     const next = frameOf(at, studio, room, drive.current);
-    asked.current = { key, close: next?.close === true, dragged: false };
+    asked.current = { key, close: next?.close === true, dragged: false, room };
     if (next === null) return;
     setFrame((was) => ({ ...next, close: next.close || was?.close === true }));
-  }, [key, drive, room.bottom, room.start]);
+  }, [key, drive, room.bottom, room.start, stands]);
   // After the ask above: a row newly in hand, or its numbers opened, forgets the person's own move.
   const moved = useMovedSince(ownView, key);
-  return frame;
+  // Let go in the same render as the row: a step that changes with it frames its own view, never this row.
+  return key === null ? letGo(frame) : frame;
 }
 
 /**

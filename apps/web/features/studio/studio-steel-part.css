@@ -94,6 +94,11 @@
     max-inline-size: none;
     border-radius: var(--r-xl);
   }
+
+  /* Its blue button stands in the first of two rows: clear of the round corner. */
+  .hg-studio > .hg-studio-glass.hg-walks-bar {
+    padding: var(--sp-2) var(--sp-3);
+  }
 }
 
 /* A sheet that changes a leg: its switch is pinned above Undo and Done, so a slider never changes rows

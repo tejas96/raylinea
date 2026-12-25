@@ -81,7 +81,9 @@ const NOTE = {
   tieWhy: /*i18n*/ { id: 'Tie them, or ask your engineer.' },
   askWhy: /*i18n*/ { id: 'Ask your engineer how to hold them.' },
   /** The worst place the checker marked, and how many more. */
-  markedMore: /*i18n*/ { id: '{line}, and {count, plural, one {# more} other {# more}}' },
+  markedMore: /*i18n*/ {
+    id: '{line}. {count, plural, one {# more place} other {# more places}} to check',
+  },
   markedWhy: /*i18n*/ { id: 'For the engineer names each one, orange on the steel.' },
   title: /*i18n*/ { id: '{count, plural, one {# note} other {# notes}}' },
   more: /*i18n*/ { id: '{count, plural, one {# more note} other {# more notes}}' },
@@ -90,6 +92,8 @@ const NOTE = {
   setIt: /*i18n*/ { id: 'Set it' },
   chooseFrame: /*i18n*/ { id: 'Choose a frame' },
   changeFeet: /*i18n*/ { id: 'Change the feet' },
+  showThem: /*i18n*/ { id: 'Show them' },
+  splitThem: /*i18n*/ { id: 'Split at the heat gap' },
 } as const;
 
 const MORE = {
@@ -229,8 +233,11 @@ export function studioSteelNotesWords(t: T) {
       floor: t(NOTE.setIt),
       beams: t(NOTE.setIt),
       frame: t(NOTE.setIt),
+      rib: t(NOTE.setIt),
       card: t(NOTE.chooseFrame),
       feet: t(NOTE.changeFeet),
+      ribs: t(NOTE.showThem),
+      split: t(NOTE.splitThem),
     } satisfies Record<SteelNoteAnswer, TranslatedText>,
     moreTitle: t(MORE.title),
     moreChange: t(MORE.change),

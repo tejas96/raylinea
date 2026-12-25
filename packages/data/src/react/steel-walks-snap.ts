@@ -136,21 +136,28 @@ export function drawnDraftOf(input: {
   });
 }
 
-/** The rows a walkway runs beside, by number, the first two. */
-function rowsBeside(site: WalkSite, on: string, line: readonly GroundPoint[]): readonly number[] {
-  const beside = site.rows.filter(
-    (row) =>
-      row.on === on &&
-      row.ring.some((p) =>
-        line.some((at) => Math.hypot(p.east - at.east, p.north - at.north) <= NEAR_ROW_M),
-      ),
+/** How far a walkway runs from a row's edge, at its nearest. */
+function awayFrom(ring: readonly GroundPoint[], line: readonly GroundPoint[]): number {
+  const edge = [...ring, ...ring.slice(0, 1)];
+  return Math.min(
+    ...ring.map((corner) => walkNearestOn(line, corner).off),
+    ...line.map((at) => walkNearestOn(edge, at).off),
   );
-  return [...new Set(beside.map((row) => row.number))].sort((a, b) => a - b).slice(0, 2);
+}
+
+/** The row a walkway runs beside, by number: the nearest of its roof, where one is near. */
+function rowBeside(site: WalkSite, on: string, line: readonly GroundPoint[]): readonly number[] {
+  const [near] = site.rows
+    .filter((row) => row.on === on)
+    .map((row) => ({ number: row.number, away: awayFrom(row.ring, line) }))
+    .filter(({ away }) => away <= NEAR_ROW_M)
+    .sort((a, b) => a.away - b.away);
+  return near === undefined ? [] : [near.number];
 }
 
 /**
  * Where each walkway runs, as its list and its sheet name it: as it was offered, else — drawn by hand
- * along no lane — the rows it runs beside.
+ * along no lane — the row it runs beside.
  */
 export function walkWheresOf(
   walks: readonly SteelWalk[],
@@ -161,7 +168,7 @@ export function walkWheresOf(
   return (walk) =>
     places.get(walk.id) ?? {
       why: null,
-      rows: rowsBeside(site, walk.on, walk.line),
+      rows: rowBeside(site, walk.on, walk.line),
       door: false,
       ridge: false,
     };

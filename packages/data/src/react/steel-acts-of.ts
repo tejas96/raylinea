@@ -4,6 +4,7 @@ import {
   handOnSide,
   type LineAt,
   type PanelRow,
+  PURLINS_APART_LEAST_M,
   type PurlinsAt,
   type SteelFrame,
   type SteelHand,
@@ -20,6 +21,7 @@ import {
   joinDropOf,
   legEndOf,
   minus3,
+  panelLinesOf,
   plus3,
   pointOf,
   purlinPlacesOf,
@@ -42,6 +44,7 @@ import { type RowsSource, tableAsksOf } from './steel-rows-of';
 const RAFTER = barCodeOf('rafter');
 const PURLIN = barCodeOf('purlin');
 const SPLICE = spotCodeOf('splice');
+/** Pieces of one bar stand this near one line up the rafters, and a join this near its place along the row. */
 const SAME_M = 0.01;
 /** A join this near a purlin's place up the rafters is that purlin's. */
 const JOIN_ON_M = 0.1;
@@ -73,8 +76,11 @@ function waysOf(made: SteelMade, table: number, side = 0) {
   return { row, up, way, alongOf };
 }
 
-/** One side's purlins, each place up its rafters and its pieces in the maker's list, lowest first. */
-function purlinGroupsOf(made: SteelMade, table: number, side: number) {
+/**
+ * One side's purlins, each place up its rafters and its pieces in the maker's list, lowest first; `apartM`:
+ * bars nearer than this up the rafters are pieces of one purlin.
+ */
+function purlinGroupsOf(made: SteelMade, table: number, side: number, apartM: number) {
   const ways = waysOf(made, table, side);
   if (ways?.up === null || ways === null) return null;
   const { up } = ways;
@@ -82,7 +88,7 @@ function purlinGroupsOf(made: SteelMade, table: number, side: number) {
   for (let i = ways.row.bars[0]; i < ways.row.bars[1]; i++) {
     if (made.bars.kind[i] !== PURLIN || made.bars.tentSide[i] !== side) continue;
     const d = dot3(minus3(middleOf(made, i), up.from), up.u);
-    const near = groups.find((group) => Math.abs(group.d - d) < SAME_M);
+    const near = groups.find((group) => Math.abs(group.d - d) < apartM);
     if (near === undefined) groups.push({ d, bars: [i] });
     else near.bars.push(i);
   }
@@ -101,9 +107,6 @@ export type PartTarget =
       /** Its pieces in the maker's list, and the way up the rafters it moves by. */
       readonly bars: readonly number[];
       readonly up: V3;
-      /** Where it stands up the rafters, and how far they run: a purlin stays on them. */
-      readonly onM: number;
-      readonly upM: number;
     }
   | { readonly kind: 'brace'; readonly at: LineAt; readonly way: BraceWay; readonly bays: number }
   | {
@@ -126,11 +129,15 @@ export type PartTarget =
       readonly ids: readonly string[];
     };
 
-/** The purlins of a table as they stand, under every row it joins: a hand's, else as its frame lays them. */
+/**
+ * The purlins of a table as they stand, under every row it joins: a hand's, else as its frame lays them;
+ * and the lines of panels they may hold.
+ */
 function purlinsOfTable(source: PartsSource, lead: string, hand: SteelHand | undefined) {
-  if (hand?.purlins !== undefined) return hand.purlins.map((one) => one.at).sort((a, b) => a - b);
   const ask = tableAsksOf(source, [lead]).get(lead);
-  return ask === undefined ? null : purlinPlacesOf(ask);
+  if (ask === undefined) return null;
+  const own = hand?.purlins?.map((one) => one.at).sort((a, b) => a - b);
+  return { places: own ?? purlinPlacesOf(ask), lines: panelLinesOf(ask) };
 }
 
 /** What a picked part is read off: the design, its made steel, and the roofs its rows are laid on. */
@@ -159,9 +166,11 @@ const upOf = (up: { readonly from: V3; readonly u: V3 } | null, point: V3) =>
  */
 function purlinTarget(picked: Picked, join: boolean): PartTarget | null {
   const { made, pick, at, row, frame, side, hand } = picked;
-  const found = purlinGroupsOf(made, pick.row, side);
-  const places = purlinsOfTable(picked.source, row.id, hand);
-  if (found === null || places === null || places.length !== found.groups.length) return null;
+  // A hand may put two purlins as near as `PURLINS_APART_LEAST_M`: they stay two.
+  const apartM = hand?.purlins === undefined ? SAME_M : PURLINS_APART_LEAST_M / 2;
+  const found = purlinGroupsOf(made, pick.row, side, apartM);
+  const stand = purlinsOfTable(picked.source, row.id, hand);
+  if (found === null || stand === null || stand.places.length !== found.groups.length) return null;
   const { ways, groups } = found;
   const point = join ? pointOf(made.spots.at, at) : middleOf(made, at);
   const d = upOf(ways.up, point);
@@ -171,14 +180,11 @@ function purlinTarget(picked: Picked, join: boolean): PartTarget | null {
     0,
   );
   const bars = groups[index]?.bars ?? [];
-  const purlins = { row: row.id, places, side };
+  const purlins = { row: row.id, ...stand, side };
   if (!join) {
     const lengths = bars.map((bar) => made.bars.long[bar] as number);
     const up = ways.up?.u ?? ([0, 0, 1] as V3);
-    // The rafters pass the first and the last purlin by the same length.
-    const upM = Math.max(0, ...groups.map((group) => group.d)) + (groups[0]?.d ?? 0);
-    const onM = groups[index]?.d ?? 0;
-    return { kind: 'purlin', at: purlins, index, frame, row, lengths, bars, up, onM, upM };
+    return { kind: 'purlin', at: purlins, index, frame, row, lengths, bars, up };
   }
   return joinTarget(picked, { ways, purlins, index, d: groups[index]?.d ?? 0, bars, point });
 }

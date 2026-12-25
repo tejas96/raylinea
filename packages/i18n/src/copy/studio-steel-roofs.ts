@@ -163,8 +163,7 @@ const CARD = {
   useBrackets: /*i18n*/ { id: 'Use the brackets' },
   useFrame: /*i18n*/ { id: 'Use this frame' },
   useKit: /*i18n*/ { id: 'Use the in-roof kit' },
-  useBoth: /*i18n*/ { id: 'Use both' },
-  useAll: /*i18n*/ { id: 'Use all {count}' },
+  useAll: /*i18n*/ { id: 'Use these {count}' },
   /** `roof` is the roof's name, as the card's own lines name each kind of roof. */
   useFor: /*i18n*/ { id: 'Use it for {roof}' },
   turn: /*i18n*/ { id: 'Turn them in Panels' },
@@ -234,7 +233,7 @@ export function studioSteelRoofsWords(t: T) {
     backToLines: t(CARD.backToLines),
     open: (roof: TranslatedText) => t(CARD.open, { roof }),
     yesWith: (ready: CardFrame) => yesWord(t, ready),
-    yesAll: (count: number) => (count === 2 ? t(CARD.useBoth) : t(CARD.useAll, { count })),
+    yesAll: (count: number) => t(CARD.useAll, { count }),
     /** "Use it for Roof 2": `roof` already the name the card's line says. */
     yesFor: (roof: TranslatedText) => t(CARD.useFor, { roof }),
     turn: t(CARD.turn),

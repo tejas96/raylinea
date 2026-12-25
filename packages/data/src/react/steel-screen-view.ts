@@ -3,6 +3,7 @@ import type {
   RoofLineKey,
   SteelCardNote,
   SteelFrameNamed,
+  SteelHoldsShown,
   SteelNoteAnswer,
   SteelOwnSheet,
   SteelUnweighed,
@@ -33,12 +34,9 @@ export type { SteelCardView, SteelShown, SteelStorm, SteelTile } from './steel-r
  */
 
 /** The steel at rest, in one line: named as `SteelFrameNamed` says; `others` counts its other kinds. */
-export interface SteelBarView extends SteelFrameNamed {
+export interface SteelBarView extends SteelFrameNamed, SteelHoldsShown {
   readonly size: SteelShown | null;
   readonly others: number;
-  readonly legs: number | null;
-  /** Rails of the frames that lie on their roof, which have no legs to count. */
-  readonly rails: number | null;
   readonly kg: number | null;
   /** Whole bars to buy, and their length. */
   readonly bars: number | null;
@@ -88,6 +86,10 @@ export interface SteelFlash {
 /** The places on the bar, in their order: Sizes turns the marks on; each other opens its view. */
 export const STEEL_PLACES = ['sizes', 'parts', 'plan', 'weather'] as const;
 export type SteelPlace = (typeof STEEL_PLACES)[number];
+
+/** The places this steel has: with every table in and no leg among them, there is no leg to plan. */
+export const steelPlacesOf = (legs: number | null): readonly SteelPlace[] =>
+  legs === 0 ? STEEL_PLACES.filter((place) => place !== 'plan') : STEEL_PLACES;
 
 /**
  * What holds the step's foot over the bar, one part at a time; the page draws it by its kind. A part

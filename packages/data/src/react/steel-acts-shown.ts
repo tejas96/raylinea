@@ -2,6 +2,9 @@ import {
   barGrowthMm,
   MM_PER_M,
   type PanelRow,
+  type PurlinsAt,
+  purlinLandsAt,
+  STEEL_NUDGE_M,
   type SteelFrame,
   type SteelPick,
   type StructureFoot,
@@ -38,6 +41,8 @@ export interface HeatC {
 const CLEAT = spotCodeOf('cleat');
 /** A cleat this near a purlin holds it. */
 const CLEAT_ON_M = 0.15;
+/** A move shorter than this is none: a purlin's place is saved to the millimetre. */
+const MOVES_M = 0.0005;
 
 /** The first cleat that bolts a purlin to a rafter, as a pick: its sheet names the purlin's bolts. */
 function cleatOf(made: SteelMade, table: number, bars: readonly number[]) {
@@ -67,6 +72,13 @@ function zonesOf(source: RowsSource, row: PanelRow, frame: SteelFrame, upM: numb
     [share - slack, share + slack] as const,
     [upM - share - slack, upM - share + slack] as const,
   ];
+}
+
+/** Whether an arrow moves a purlin down its panels, and up them: not past their edge. */
+function purlinWaysOf({ lines, places }: PurlinsAt, index: number): readonly [boolean, boolean] {
+  const at = places[index] ?? 0;
+  const to = (by: number) => purlinLandsAt(lines, places, index, at + by) - at;
+  return [to(-STEEL_NUDGE_M) < -MOVES_M, to(STEEL_NUDGE_M) > MOVES_M];
 }
 
 /** How much a row grows from the coldest night to steel in the sun, where the weather says it. */
@@ -109,6 +121,7 @@ export function partActsOf(
       atM: at.places[index] ?? 0,
       lengths: target.lengths,
       zones,
+      canMove: purlinWaysOf(at, index),
       canDrop: at.places.length > 1,
       bolted: frame.hold === 'bolts',
       row: row.id,

@@ -46,7 +46,7 @@ export function steelSplit(
     (idsOf.get(own.row) ?? [own.row]).map((row) => (row === own.row ? own : { ...own, row })),
   );
   const from = cut.flatMap(({ parent, pieces }) =>
-    pieces.map(({ row, column }) => [row.id, { row: parent, column }] as const),
+    pieces.map(({ row, column, tier }) => [row.id, { row: parent, column, tier }] as const),
   );
   return handsCarried(
     before,
@@ -83,7 +83,7 @@ export function steelCopied(
   if (added.length === 0) return document;
   const from = copies.flatMap(({ row, of: source }) => {
     const original = rows.get(source);
-    return original === undefined ? [] : [[row, { row: original, column: 0 }] as const];
+    return original === undefined ? [] : [[row, { row: original, column: 0, tier: 0 }] as const];
   });
   const copied = { ...document, steel: { ...steel, rows: [...steel.rows, ...added] } };
   return handsCarried(before, copied, new Map(from));

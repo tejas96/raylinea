@@ -101,6 +101,8 @@ export type SteelPurlinCount = (typeof STEEL_PURLIN_COUNTS)[number];
 /** Whether a number is a purlin count a frame takes: every schema reads the list through this. */
 export const isSteelPurlinCount = (value: number): value is SteelPurlinCount =>
   (STEEL_PURLIN_COUNTS as readonly number[]).includes(value);
+/** An arrow moves a picked purlin up its panel, or a join along the row, this far, metres. */
+export const STEEL_NUDGE_M = 0.05;
 /** Purlins under one row: the most under each of its tiers. */
 export const STEEL_PURLINS_MAX = Math.max(...STEEL_PURLIN_COUNTS) * PANELS_UP_MAX;
 /**

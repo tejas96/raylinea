@@ -3,6 +3,7 @@ import {
   purlinSidesOf,
   STEEL_BUILD_PARTS,
   STEEL_BUILD_STEPS,
+  STEEL_FASTENED_STEP,
   type SteelBarKind,
   type SteelBuildStep,
   type SteelPartLine,
@@ -12,6 +13,7 @@ import {
   BAR_PART,
   barKindOf,
   castAnchorsOf,
+  fastenedOf,
   pointOf,
   SPOT_PART,
   type SteelAnswered,
@@ -19,8 +21,10 @@ import {
   type SteelSpotKind,
   sizeAt,
   spotKindOf,
+  steelFastenersOf,
 } from '@raylinea/domain/studio-kernel';
-import { buildJointsOf, jointPartsOf } from './steel-build-joints';
+import { buildDoesOf } from './steel-build-does';
+import { buildJointsOf, fastenedAt, jointPartsOf } from './steel-build-joints';
 import type { FloatList, SteelPartsDrawn, WholeList } from './steel-drawn';
 import type { SteelBuildView } from './steel-views-view';
 
@@ -92,6 +96,14 @@ function stepsOf(made: SteelMade) {
   for (let i = 0; i < made.bars.count; i++) bars[i] = at(barStep(made, i));
   const spots = new Int8Array(made.spots.count);
   for (let i = 0; i < made.spots.count; i++) spots[i] = at(spotStep(i));
+  // A cleat, a joint plate and an inner sleeve go up with the bar they hold.
+  for (const row of made.rows) {
+    const holdsOf = fastenedOf(made, row);
+    for (let i = row.spots[0]; i < row.spots[1]; i++) {
+      const holds = holdsOf(i);
+      if (holds !== null) spots[i] = at(STEEL_FASTENED_STEP[holds]);
+    }
+  }
   const steps = { bars, spots };
   stepsKnown.set(made, steps);
   return steps;
@@ -252,14 +264,17 @@ export function steelBuildOf(
   if (step === undefined) return null;
   const { list } = answer;
   const blocks = step === 'blocks' ? list.civil.blocks : 0;
+  const holds = fastenedAt(step);
   return {
     step,
     at,
     of: steps.length,
     parts: [
       ...STEEL_BUILD_PARTS[step].flatMap((part) => lines.filter((line) => line.part === part)),
+      ...(holds === null ? [] : steelFastenersOf(answer, holds)),
       ...jointPartsOf(list, step),
     ],
+    does: buildDoesOf(answer.made, step),
     panels: null,
     ...buildJointsOf(list, step),
     weld: step === 'legs' && list.plates.length > 0 ? facts.weld : null,

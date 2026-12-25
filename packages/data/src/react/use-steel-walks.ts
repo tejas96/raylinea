@@ -29,7 +29,7 @@ import {
 } from './steel-walks-gates';
 import { type WalksLine, walksLineOf } from './steel-walks-line';
 import { WALKS_PAGE_START, type WalksPage, walksMovesOf } from './steel-walks-moves';
-import type { WalksMovesContext } from './steel-walks-page';
+import { pageStanding, type WalksMovesContext } from './steel-walks-page';
 import { walkNumberOf } from './steel-walks-shown';
 import { walkLoadsOf, walkLookSiteOf, walkSiteOf } from './steel-walks-site-of';
 import { drawnDraftOf, snapOf } from './steel-walks-snap';
@@ -201,8 +201,9 @@ export function useSteelWalks(input: WalksInput): {
 } {
   const { editable, document, formats, scene, made } = input;
   const steelFacts = formats.steel;
-  const [page, setPage] = useState<WalksPage>(WALKS_PAGE_START);
+  const [kept, setPage] = useState<WalksPage>(WALKS_PAGE_START);
   const walks = document?.steel?.walks ?? NO_WALKS;
+  const page = useMemo(() => pageStanding(kept, walks), [kept, walks]);
   const gates = walksGatesOf(input, page);
   const { footOpen, atRest, firstAsked, held } = gates;
   // The foot opened from More starts at the list, or at the walkway a tap picked; it closes with it.

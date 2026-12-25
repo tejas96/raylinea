@@ -139,10 +139,11 @@ function SlopeAndLegs({ one, facts }: { one: WalkOneView; facts: WalksFacts }) {
   );
 }
 
-/** A fault by its kind, and by its side, its row or its rod where a walkway may have more than one. */
+/** A fault by its kind, and by its side, its row, its rod or its thing where a walkway may have more than one. */
 const faultKeyOf = (fault: WalkOneView['faults'][number]): string => {
   if (fault.kind === 'no_rail') return `no_rail:${fault.side}`;
   if (fault.kind === 'under_glass') return `under_glass:${fault.row}`;
+  if (fault.kind === 'thing_in') return `thing_in:${fault.thing}`;
   return fault.kind === 'rod_in' ? `rod_in:${fault.rod}` : fault.kind;
 };
 

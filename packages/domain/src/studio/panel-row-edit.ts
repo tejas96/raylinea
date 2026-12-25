@@ -9,7 +9,7 @@ import {
   type RowLay,
   type RowSide,
 } from './panel-rows';
-import { rowStretch } from './panel-rows-cut';
+import { rowStretch, rowTiersLess, rowTiersTrimmed } from './panel-rows-cut';
 import type { PanelRow, StudioPanels } from './panels';
 import { PANEL_ROWS_MAX, panelsOf, rowsMoved } from './panels-edit';
 import { rowPiecesOf } from './row-pieces';
@@ -26,7 +26,6 @@ import type { WiringRules } from './wiring-lengths';
 /** The most panels along a row. */
 export const ROW_ACROSS_MAX = 100;
 const FULL_TURN = 360;
-const HALF_TURN = 180;
 const DEGREE_PARTS = 10;
 const CM = 100;
 
@@ -72,30 +71,21 @@ export function rowEndPulled(row: PanelRow, lay: RowLay, end: RowEnd, by: number
   return byPerson({ ...row, across, out: out.sort((a, b) => a - b), at: savedPoint(at) });
 }
 
-/**
- * A table of several tiers with its front or its back one gone, the others where they were; its low edge
- * stands as high over the roof as before.
- */
+/** A table of several tiers with its front or its back one gone, as a person's hand leaves it. */
 export function rowTierLess(row: PanelRow, lay: RowLay, tier: 'front' | 'back'): PanelRow {
   if (row.up < 2 || row.form !== 'row') return row;
-  const front = tier === 'front';
-  const last = (row.up - 1) * row.across;
-  const out = row.out
-    .map((cell) => (front ? cell - row.across : cell))
-    .filter((cell) => cell >= 0 && cell < last);
-  const turn = (row.turnDeg * Math.PI) / HALF_TURN;
-  // Half of what the tier took, towards the edge that stays.
-  const by = ((lay.deepM / row.up) * (front ? -1 : 1)) / 2;
-  const at = { east: row.at.east + Math.sin(turn) * by, north: row.at.north + Math.cos(turn) * by };
-  return byPerson({ ...row, up: row.up - 1, out, at: savedPoint(at) });
+  return byPerson(tier === 'front' ? rowTiersLess(row, lay, 1, 0) : rowTiersLess(row, lay, 0, 1));
 }
 
-/** The row without the empty columns at its ends: its outline is always that of its panels. */
+/** The row without the empty columns at its ends and the empty tiers at its front and back: its outline is
+ * always that of its panels. */
 function trimmed(row: PanelRow, lay: RowLay): PanelRow {
   const full = filledCells(row).map((cell) => columnOf(row, lay, cell));
   const [first, last] = [Math.min(...full), Math.max(...full)];
   const open = rowEndPulled(row, lay, 'last', last + 1 - row.across);
-  return first === 0 ? open : rowEndPulled(open, { ...lay, across: open.across }, 'first', -first);
+  const long =
+    first === 0 ? open : rowEndPulled(open, { ...lay, across: open.across }, 'first', -first);
+  return rowTiersTrimmed(long, lay);
 }
 
 /**
@@ -133,9 +123,9 @@ export function rowSplit(
   const half = Math.min(row.across - 1, Math.max(1, Math.round(columns)));
   const first = rowStretch(row, lay, 0, half - 1);
   const last = rowStretch(row, lay, half, row.across - 1);
-  return [byPerson({ ...first, id: row.id }), byPerson({ ...last, id: newId })].filter(
-    (each) => filledCells(each).length > 0,
-  );
+  return [byPerson({ ...first, id: row.id }), byPerson({ ...last, id: newId })]
+    .filter((each) => filledCells(each).length > 0)
+    .map((each) => rowTiersTrimmed(each, lay));
 }
 
 /** The row again, `stepM` behind itself — in front where negative — or beside it where `beside`. */
@@ -210,7 +200,8 @@ export function rowReplaced(
   const cuts = [{ parent, pieces }];
   const replaced = wiringSplit(withRows(document, next), cuts, rules);
   const [only, ...more] = by;
-  const whole = only?.id === id && only.across === parent.across && more.length === 0;
+  const whole =
+    only?.id === id && only.across === parent.across && only.up === parent.up && more.length === 0;
   return whole ? replaced : steelSplit(document, replaced, cuts);
 }
 

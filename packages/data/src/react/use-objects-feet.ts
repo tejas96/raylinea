@@ -41,9 +41,10 @@ function onThings(
   let hand = 0;
   for (const table of got.made.rows) {
     for (const note of table.notes) {
-      if (note.kind !== 'stuck' || note.why !== 'thing') continue;
-      all += note.legs;
-      if ((table.ids[note.line] ?? null) !== null) hand += note.legs;
+      if (note.kind !== 'stuck') continue;
+      const feet = note.feet.filter(({ why }) => why === 'thing').length;
+      all += feet;
+      if ((table.ids[note.line] ?? null) !== null) hand += feet;
     }
   }
   return { all, hand };

@@ -235,6 +235,7 @@ export function useSteelViews(input: {
   });
 
   const walkable = answer?.made.rows.some((row) => row.legs > 0 && row.lowestM !== null) ?? false;
+  const legless = answer?.made.rows.every((row) => row.legs === 0) ?? false;
   const { customer } = input;
   const drawn = useMemo((): SteelViewDrawn | null => {
     if (customer) return { panels: 'solid', build: null, camera: null, plan: null };
@@ -262,7 +263,7 @@ export function useSteelViews(input: {
   const views = useMemo(
     (): SteelViewsScreen => ({
       parts,
-      plan: planned?.plan ?? null,
+      plan: planned?.plan ?? (legless ? 'none' : null),
       build,
       walk,
       customer,
@@ -270,7 +271,7 @@ export function useSteelViews(input: {
       drawn,
       moves,
     }),
-    [parts, planned, build, walk, customer, walkable, drawn, moves],
+    [parts, planned, legless, build, walk, customer, walkable, drawn, moves],
   );
   return { views };
 }

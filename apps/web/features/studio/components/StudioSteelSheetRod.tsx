@@ -135,7 +135,7 @@ export function StudioSteelSheetRod({
   // A nudge goes as far as a wall or the roof's edge; there its arrow stands off.
   const nudges: readonly [ShellGlyphName, TranslatedText, number, number, boolean][] = [
     ['chevron-up', own.north, 0, NUDGE_M, rod.free.north],
-    ['arrow-down', own.south, 0, -NUDGE_M, rod.free.south],
+    ['chevron', own.south, 0, -NUDGE_M, rod.free.south],
     ['chevron-left', own.west, -NUDGE_M, 0, rod.free.west],
     ['chevron-right', own.east, NUDGE_M, 0, rod.free.east],
   ];

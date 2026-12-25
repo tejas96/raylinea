@@ -28,10 +28,9 @@ export interface SteelLost {
    */
   readonly numbers: readonly number[];
   /**
-   * Pairs of legs a hand moved or put on those rows: each a leg line, one leg in front and one behind, as
-   * a row's sheet counts them ("3 pairs of legs").
+   * Lines of legs a hand moved or put on those rows, as a row's sheet counts them ("3 lines of legs").
    */
-  readonly pairs: number;
+  readonly legLines: number;
   readonly why: SteelLostWhy;
   /** One row changed with panels left under it: how many panels its table has now; `null` otherwise. */
   readonly panels: number | null;
@@ -51,7 +50,7 @@ function placedOn(hand: SteelHand): number {
     (items ?? []).filter((item) => item.line !== undefined).length;
   const braced = typeof hand.braces === 'string' ? 0 : (hand.braces?.length ?? 0);
   return (
-    pairsOf(hand) +
+    linesHandOf(hand) +
     named(hand.sizes) +
     named(hand.feet) +
     named(hand.bolts) +
@@ -62,8 +61,8 @@ function placedOn(hand: SteelHand): number {
   );
 }
 
-/** The leg lines a person put or pulled: each a pair of legs. */
-const pairsOf = (hand: SteelHand | undefined): number =>
+/** The leg lines a person put or pulled. */
+const linesHandOf = (hand: SteelHand | undefined): number =>
   (hand?.lines ?? []).filter((line) => line.hand === true).length;
 
 /** The panels of the table a row stands in, as All steel counts them. */
@@ -130,7 +129,7 @@ function lostRowsOf(
   };
   const lost: SteelRow[] = [];
   const into: string[] = [];
-  let pairs = 0;
+  let legLines = 0;
   for (const own of was.rows) {
     const placed = placedOf(own.hand);
     const kept = placed === 0 ? null : keptOf(own);
@@ -139,11 +138,12 @@ function lostRowsOf(
     if (used.reduce((sum, each) => sum + placedOf(each.hand), 0) >= placed) continue;
     lost.push(own);
     into.push(...kept.map((each) => each.row));
-    // A row still there says all its pairs; one that is gone, those no other row took over.
+    // A row still there says all its lines; one that is gone, those no other row took over.
     const passed = rowAfter.has(own.row) ? [] : used;
-    pairs += pairsOf(own.hand) - passed.reduce((sum, each) => sum + pairsOf(each.hand), 0);
+    legLines +=
+      linesHandOf(own.hand) - passed.reduce((sum, each) => sum + linesHandOf(each.hand), 0);
   }
-  return { lost, into, pairs, rowBefore, rowAfter };
+  return { lost, into, legLines, rowBefore, rowAfter };
 }
 
 /**
@@ -157,7 +157,7 @@ export function steelLostOf(before: StudioDocument, after: StudioDocument): Stee
   if (was === undefined || now === undefined) return null;
   if (before.panels === after.panels && before.roofs === after.roofs) return null;
   if (was.rows.every((row) => placedOf(row.hand) === 0)) return null;
-  const { lost, into, pairs, rowBefore, rowAfter } = lostRowsOf(before, after, was, now);
+  const { lost, into, legLines, rowBefore, rowAfter } = lostRowsOf(before, after, was, now);
   if (lost.length === 0) return null;
   const tables = steelTablesOf(before, was);
   const lostRows = lost.flatMap((own) => rowBefore.get(own.row) ?? []);
@@ -167,7 +167,7 @@ export function steelLostOf(before: StudioDocument, after: StudioDocument): Stee
   return {
     rows: lost.map((own) => own.row),
     numbers: [...new Set(lost.flatMap((own) => steelRowNumberOf(tables, own.row) ?? []))],
-    pairs,
+    legLines,
     why: standing.length > 0 ? 'changed' : goneWhy(before, after, lostRows),
     panels: lost.length === 1 && only !== undefined ? panelsAt(after, now, only.id) : null,
     others: now.rows.filter((own) => rowAfter.has(own.row) && !intoSet.has(own.row)).length,

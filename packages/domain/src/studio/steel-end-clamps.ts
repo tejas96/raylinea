@@ -2,9 +2,9 @@ import type { SteelMarketFacts } from '../format/steel-facts';
 import type { PanelRow } from './panels';
 import type { StudioSteel } from './steel';
 import { handSidesOf } from './steel-hand-side';
+import { tableMakerOf } from './steel-made-by';
 import { clampBoltOf } from './steel-maker-fasten';
 import { sizeFor } from './steel-maker-hand';
-import { tableMakerOf } from './steel-maker-which';
 import type { SteelTables } from './steel-tables';
 
 /** The maker's frames with no end clamp: a cable frame's own parts, and in-roof's own kit. */

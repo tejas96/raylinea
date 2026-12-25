@@ -7,6 +7,7 @@ import {
   tableByEngineer,
 } from '@raylinea/domain';
 import {
+  SPOT_MARKS,
   STEEL_SPOT_KINDS,
   type SteelAnswer,
   type SteelSpotKind,
@@ -15,6 +16,7 @@ import { useMemo } from 'react';
 import { PICKED, STANDING } from './steel-card-keys';
 import {
   NO_STEEL_DRAWN,
+  type SpotFamilies,
   type SpotFamily,
   type SteelDrawn,
   type SteelFallDrawn,
@@ -47,7 +49,9 @@ const FAMILY: Partial<Record<SteelSpotKind, SpotFamily>> = {
   end: 'clamp',
   seam_clamp: 'clamp',
 };
-const FAMILIES: readonly SpotFamily[] = STEEL_SPOT_KINDS.map((kind) => FAMILY[kind] ?? 'small');
+const FAMILIES: SpotFamilies = STEEL_SPOT_KINDS.map((kind) =>
+  SPOT_MARKS.has(kind) ? null : (FAMILY[kind] ?? 'small'),
+);
 const NO_ROWS: ReadonlySet<string> = new Set();
 const NO_IDS: readonly string[] = [];
 

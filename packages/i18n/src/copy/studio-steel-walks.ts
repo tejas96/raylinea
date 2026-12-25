@@ -116,6 +116,7 @@ const DRAW = {
   tap: /*i18n*/ { id: 'Tap along the roof' },
   points: /*i18n*/ { id: '{count, plural, one {# point} other {# points}}, {length}' },
   back: /*i18n*/ { id: 'Take back a point' },
+  elsewhere: /*i18n*/ { id: 'One walkway stays on one roof. Tap on the roof of the first point.' },
 } as const;
 
 const LINE = {
@@ -250,6 +251,7 @@ export function studioSteelWalksWords(t: T) {
       tap: t(DRAW.tap),
       points: (count: number, length: string) => t(DRAW.points, { count, length }),
       back: t(DRAW.back),
+      elsewhere: t(DRAW.elsewhere),
     },
     line: {
       legs: (code: string | null, short: boolean): TranslatedText => {

@@ -1,4 +1,10 @@
-import { concreteKgOf, MM_PER_M, type SteelPick, steelSectionName } from '@raylinea/domain';
+import {
+  concreteKgOf,
+  MM_PER_M,
+  type SteelPick,
+  steelSectionBeside,
+  steelSectionName,
+} from '@raylinea/domain';
 import {
   barCodeOf,
   barKindOf,
@@ -40,9 +46,15 @@ export const CLAMP_NEAR_M = 2;
 const boltName = (d: number): string => `M${d}`;
 
 /** A bar's section, by name; `null` for a bar with none. */
-function sectionOf(made: SteelMade, i: number): string | null {
+export function sectionOf(made: SteelMade, i: number): string | null {
   const size = made.sizes[barSizeKey(made.bars, i)];
   return size === undefined ? null : steelSectionName(size);
+}
+
+/** A bar's section as it stands beside the part's own name; `null` for a bar with none. */
+export function sectionBeside(made: SteelMade, i: number): string | null {
+  const size = made.sizes[barSizeKey(made.bars, i)];
+  return size === undefined ? null : steelSectionBeside(size);
 }
 
 /** The point of a bar nearest to a point. */
@@ -84,7 +96,7 @@ interface Joint {
 function barName(joint: Joint, id: string, i: number, at: V3): SteelSizeMark | null {
   const { made, table } = joint;
   const part = barKindOf(made.bars.kind[i] as number);
-  const section = sectionOf(made, i);
+  const section = sectionBeside(made, i);
   if (part === null || section === null) return null;
   const said = { kind: 'part', part, section } as const;
   return { id, kind: 'name', table, a: at, said, opens: { pick: steelPickOfBar(made, i) } };

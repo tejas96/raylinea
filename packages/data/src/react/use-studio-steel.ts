@@ -16,7 +16,7 @@ import { useMemo } from 'react';
 import { type DesignChange, panelsCommitOf } from './panels-commit';
 import { useSameData } from './same-data';
 import type { SteelDrawn, SteelMarkedDrawn } from './steel-drawn';
-import { steelFaultsMarked, steelStuckMarked } from './steel-marked';
+import { steelFaultsMarked, steelNoRibMarked, steelStuckMarked } from './steel-marked';
 import { type SteelCounted, steelReadOf } from './steel-read-of';
 import type { SteelStorm } from './steel-roofs-view';
 import { footHolds, type SteelScreen } from './steel-screen-view';
@@ -59,6 +59,8 @@ export function useStudioSteel(input: {
   readonly view: StudioView;
   readonly see: (view: StudioView) => void;
   readonly toStep: (step: StepInHand) => boolean;
+  /** Into the Panels step with that panel row picked; the way back leads here again. */
+  readonly toRow: (row: string) => void;
   /** What the customer sees is open. */
   readonly customer: boolean;
   /** What the Panels step's layout stands on, for the card's turned count (`R19`). */
@@ -181,8 +183,9 @@ function stormOf(
 }
 
 /**
- * Orange on the steel: the checker's marks while the engineer's list names them, else the legs with no
- * free place while their note holds the foot — only over the design's own steel as drawn.
+ * Orange on the steel: the checker's marks while the engineer's list names them, the points with no rib
+ * while their sheet stands, else the legs with no free place while their note holds the foot — only over
+ * the design's own steel as drawn.
  */
 function useSteelMarked(
   screen: SteelScreen,
@@ -191,10 +194,12 @@ function useSteelMarked(
 ): SteelMarkedDrawn {
   const listOpen = screen.engineer !== null;
   const stuckShown = screen.held?.kind === 'roofs' && screen.roofs.feet?.stuck != null;
+  const ribsOpen = screen.roofs.ribs !== null;
   const own = answer !== null && made === answer.made ? answer : null;
   return useMemo((): SteelMarkedDrawn => {
     if (own === null) return NO_MARKED;
     if (listOpen) return steelFaultsMarked(own);
+    if (ribsOpen) return steelNoRibMarked(own);
     return stuckShown ? steelStuckMarked(own) : NO_MARKED;
-  }, [own, listOpen, stuckShown]);
+  }, [own, listOpen, ribsOpen, stuckShown]);
 }

@@ -16,12 +16,27 @@ type T = Translator['t'];
 const ROW = {
   title: /*i18n*/ { id: 'Row {number}' },
   picked: /*i18n*/ { id: '{count, plural, one {# row picked} other {# rows picked}}' },
+  /** The sheet that changes them: only those on legs of the rows picked. */
+  changes: /*i18n*/ { id: '{count, plural, one {Change # row} other {Change # rows}}' },
   panels: /*i18n*/ { id: '{count, plural, one {# panel} other {# panels}}' },
   apart: /*i18n*/ {
-    id: '{count, plural, one {# pair of legs stands {apart} apart.} other {# pairs of legs stand {apart} apart.}}',
+    id: '{count, plural, one {# line of legs stands {apart} apart.} other {# lines of legs stand {apart} apart.}}',
   },
   /** The same number its mark opens, by the same name. */
   end: STEEL_ROW_NUMBER.end,
+  brackets: /*i18n*/ {
+    id: '{count, plural, one {# bracket, at its clamp point} other {# brackets, one at each clamp point}}',
+  },
+  seamClamps: /*i18n*/ {
+    id: '{count, plural, one {# seam clamp, at its clamp point} other {# seam clamps, one at each clamp point}}',
+  },
+  screws: /*i18n*/ {
+    id: '{count, plural, one {# screw in each bracket} other {# screws in each bracket}}',
+  },
+  long: /*i18n*/ {
+    id: '{count, plural, one {# row is too long for one run of steel.} other {# rows are too long for one run of steel.}}',
+  },
+  byFrame: /*i18n*/ { id: 'This frame places its parts by itself.' },
   purlins: /*i18n*/ { id: 'Purlins under each panel' },
   bothSides: /*i18n*/ { id: '{first} and {second}' },
   braces: /*i18n*/ { id: 'Braces' },
@@ -172,10 +187,18 @@ export function studioSteelRowsWords(t: T) {
     row: {
       title: (number: number) => t(ROW.title, { number }),
       picked: (count: number) => t(ROW.picked, { count }),
+      changes: (count: number) => t(ROW.changes, { count }),
       panels: (count: number) => t(ROW.panels, { count }),
-      /** "5 pairs of legs stand 1.58 m apart.": `apart` already in its unit. */
+      /** "5 lines of legs stand 1.58 m apart.": `apart` already in its unit. */
       apart: (count: number, apart: string) => t(ROW.apart, { count, apart }),
       end: t(ROW.end),
+      /** What holds a rail-less row, and the line under a row with no number of its own to set. */
+      bracketsEach: (count: number) => t(ROW.brackets, { count }),
+      seamClampsEach: (count: number) => t(ROW.seamClamps, { count }),
+      screwsEach: (count: number) => t(ROW.screws, { count }),
+      byFrame: t(ROW.byFrame),
+      /** A row, or rows, whose bars run past the longest run before a heat gap. */
+      long: (count: number) => t(ROW.long, { count }),
       purlins: t(ROW.purlins),
       /** "2", or "2 and 3" where a tent's two sides differ. */
       purlinsEach: (each: readonly number[]) =>

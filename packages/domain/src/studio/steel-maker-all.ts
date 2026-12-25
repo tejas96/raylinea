@@ -1,3 +1,4 @@
+import { tableMakerOf } from './steel-made-by';
 import {
   cross3,
   NO_KEY,
@@ -22,7 +23,6 @@ import { pergolaSteel } from './steel-maker-pergola';
 import { steelPiecesOf } from './steel-maker-pieces';
 import { roofSteel } from './steel-maker-roof';
 import { type RoofPlans, roofPlansOf } from './steel-maker-roof-plans';
-import { tableMakerOf } from './steel-maker-which';
 
 /**
  * The steel of every table asked, each by the maker of its hold: a tilted frame on legs,

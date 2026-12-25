@@ -98,7 +98,6 @@ export function steelRoofSheet({
         words={words}
         {...undo}
         onDone={moves.close}
-        onRails={moves.openCard}
         footRef={footRef}
       />
     );

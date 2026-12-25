@@ -4,7 +4,6 @@ import type { SteelFloor } from './steel';
 import type { SteelFault } from './steel-checked';
 import { type SteelMarked, steelMarkedOf } from './steel-marked-worst';
 import type { SteelSaidNote } from './steel-notes-said';
-import type { RoofAsked } from './steel-said';
 import type { CodeWindRange } from './weather-shown';
 
 /**
@@ -85,9 +84,15 @@ const TO_LOOK: Readonly<Partial<Record<SteelNoteKind, true>>> = {
   slab_has: true,
 } satisfies Record<SteelLookNote['kind'] | 'slab_has', true>;
 
+/** A note of rows that have no steel, or lack a rail, until the person answers it or moves them. */
+const waitsForSteel = (note: SteelCardNote): boolean =>
+  note.kind === 'asked'
+    ? note.bare
+    : note.kind === 'engineer' && (note.say.kind === 'no_rib' || note.say.kind === 'no_support');
+
 /** How many of a steel's notes are to put right. */
-export const steelNotesToLook = (notes: readonly { readonly kind: SteelNoteKind }[]): number =>
-  notes.filter(({ kind }) => TO_LOOK[kind] === true).length;
+export const steelNotesToLook = (notes: readonly SteelCardNote[]): number =>
+  notes.filter((note) => TO_LOOK[note.kind] === true || waitsForSteel(note)).length;
 
 /** A note of the card, with the numbers it says. */
 export type SteelCardNote =
@@ -177,11 +182,15 @@ export interface SteelNotesInput {
   readonly faults: readonly SteelFault[];
 }
 
-/** A note's place among the notes; too little head room hurts a person, so it stands before all but asbestos. */
-const rank = (note: SteelCardNote): number =>
-  note.kind === 'marked' && note.worst.kind === 'head_room'
-    ? STEEL_NOTE_ORDER.indexOf('no_drill')
-    : STEEL_NOTE_ORDER.indexOf(note.kind);
+/**
+ * A note's place among the notes; too little head room hurts a person, so it stands before all but
+ * asbestos, and what leaves rows with no steel stands with the rows that have none.
+ */
+function rank(note: SteelCardNote): number {
+  if (note.kind === 'marked' && note.worst.kind === 'head_room')
+    return STEEL_NOTE_ORDER.indexOf('no_drill');
+  return STEEL_NOTE_ORDER.indexOf(waitsForSteel(note) ? 'no_steel' : note.kind);
+}
 
 /** A note's own key among the notes: its kind, and for the maker's lines what they say. */
 export function steelNoteKeyOf(note: SteelCardNote): string {
@@ -201,7 +210,8 @@ const tallRow = (row: NoteRow): boolean => row.hold === 'walk_under' || row.lowM
 
 /**
  * The notes answered in one place whatever they say: the floor's sheet (its fall, its slab, its coat),
- * or the question of the beams below. `steelNoteSetOf` adds those whose place depends on what they say.
+ * or the question of the beams below. `steelNoteSetOf` (`steel-note-answer.ts`) adds
+ * those whose place depends on what they say.
  */
 export const STEEL_NOTE_SETS = {
   beams: 'beams',
@@ -214,35 +224,6 @@ export type SteelNoteSet = keyof typeof STEEL_NOTE_SETS;
 /** Whether a note is one of `STEEL_NOTE_SETS`. */
 export const steelNoteIsSet = (kind: SteelNoteKind): kind is SteelNoteSet =>
   Object.hasOwn(STEEL_NOTE_SETS, kind);
-
-/** The facts a frame stands on a start for that *The floor* asks of its roof. */
-const FLOOR_FACTS: ReadonlySet<RoofAsked> = new Set<RoofAsked>([
-  'rafters',
-  'ribs',
-  'rib_at',
-  'laps',
-  'purlins',
-  'purlin_kind',
-  'slab_mm',
-  'tile_mm',
-]);
-
-/**
- * Where a note is answered: the floor's sheet, the question of the beams below, the panel's frame height,
- * the card at a roof's line, or the feet's sheet.
- */
-export type SteelNoteAnswer = 'floor' | 'beams' | 'frame' | 'card' | 'feet';
-
-/** Where a note is answered, or `null` for a note that only says something (`M22`). */
-export function steelNoteSetOf(note: SteelCardNote): SteelNoteAnswer | null {
-  if (note.kind === 'asked')
-    return FLOOR_FACTS.has(note.fact) ? 'floor' : note.fact === 'frame_mm' ? 'frame' : null;
-  if (note.kind === 'no_steel') return 'card';
-  if (note.kind === 'hold') return note.fits ? 'card' : null;
-  // A hanger bolt holds a rail: no foot of the sheet can take its place.
-  if (note.kind === 'slab_has') return note.cast ? 'feet' : null;
-  return steelNoteIsSet(note.kind) ? STEEL_NOTE_SETS[note.kind] : null;
-}
 
 /** What each note a person answers leaves open on a row's floor. */
 const OPEN_ON: Readonly<

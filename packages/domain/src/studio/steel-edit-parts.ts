@@ -16,9 +16,10 @@ import {
 } from './steel';
 import { steelRelaid, toMm } from './steel-edit';
 import { handWithLines, idsFrom } from './steel-edit-lines';
-import { handWithPurlins } from './steel-edit-purlins';
+import { handWithPurlins, purlinBesideOf, purlinLandsAt } from './steel-edit-purlins';
 import { frameOfRow, type LineAt, steelFramesChanged, steelHandsChanged } from './steel-edit-rows';
 import { legSideOf } from './steel-hand-side';
+import type { PanelReach } from './steel-panel-line';
 
 /**
  * A part of a row's steel changed by hand: a joint's
@@ -173,6 +174,8 @@ export function steelFootSet(
 export interface PurlinsAt {
   readonly row: string;
   readonly places: readonly number[];
+  /** The lines of panels they may hold (`panelLinesOf`). */
+  readonly lines: readonly PanelReach[];
   /** The side of a tent they lie on; a plain row reads none. */
   readonly side: TentSide;
 }
@@ -207,7 +210,7 @@ function purlinsChanged(
   return refused ? null : next;
 }
 
-/** A purlin pulled up or down the panels, to `toM` from the low edge. */
+/** A purlin pulled up or down the panels, to `toM` from the low edge, or as near as it may (`purlinLandsAt`). */
 export const steelPurlinMoved = (
   document: StudioDocument,
   at: PurlinsAt,
@@ -216,23 +219,25 @@ export const steelPurlinMoved = (
 ) =>
   purlinsChanged(document, at, (purlins, hand) => {
     const one = purlins[index];
-    if (one === undefined || one.at === toMm(toM)) return null;
+    if (one === undefined) return null;
+    const places = purlins.map((each) => each.at);
+    const to = purlinLandsAt(at.lines, places, index, toM);
+    if (one.at === to) return null;
     return {
       ...hand,
-      purlins: purlins.map((each) => (each === one ? { ...each, at: toMm(toM) } : each)),
+      purlins: purlins.map((each) => (each === one ? { ...each, at: to } : each)),
     };
   });
 
-/** *Add one*: a purlin halfway to the next one up, or as far past the top one as the one below it. */
+/** *Add one*: a purlin beside this one, under the same panels (`purlinBesideOf`). */
 export const steelPurlinAdded = (document: StudioDocument, at: PurlinsAt, index: number) =>
   purlinsChanged(document, at, (purlins, hand) => {
     const one = purlins[index];
     if (one === undefined) return null;
     const id = idsFrom(hand)();
     if (id === null || purlins.length >= STEEL_PURLINS_MAX) return 'full';
-    const up = purlins[index + 1];
-    const down = purlins[index - 1];
-    const place = up !== undefined ? (one.at + up.at) / 2 : one.at + (one.at - (down?.at ?? 0)) / 2;
+    const places = purlins.map((each) => each.at);
+    const place = purlinBesideOf(at.lines, places, one.at);
     return { ...hand, last: id, purlins: [...purlins, { id, at: toMm(place) }] };
   });
 

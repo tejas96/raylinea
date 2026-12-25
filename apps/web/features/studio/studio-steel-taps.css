@@ -108,3 +108,15 @@
   white-space: nowrap;
   line-height: 1;
 }
+
+/* The bar of the taps has no page inside it: Undo and *Done* stand in from its round ends themselves. */
+.hg-steel-tap-foot {
+  padding-inline: var(--sp-3);
+}
+
+.hg-steel-tap-said {
+  flex: 1;
+  min-inline-size: 0;
+  font-size: var(--fs-body-sm);
+  color: var(--text-secondary);
+}

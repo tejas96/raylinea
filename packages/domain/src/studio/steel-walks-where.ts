@@ -3,7 +3,7 @@ import type { SteelWalk } from './steel-ground';
 import type { WalkId } from './steel-ids';
 import type { LaneRoom } from './steel-walks-clear';
 import { walkLanesOf } from './steel-walks-drafts';
-import { rowLanesOf, sameLane, type WalkLane, type WalkWhy } from './steel-walks-lanes';
+import { laneSharedM, rowLanesOf, type WalkLane, type WalkWhy } from './steel-walks-lanes';
 import { apart, WALK_MEETS_M, type WalkRoof, type WalkSite } from './steel-walks-site';
 
 /**
@@ -14,7 +14,7 @@ import { apart, WALK_MEETS_M, type WalkRoof, type WalkSite } from './steel-walks
 /**
  * Where a walkway runs. `door`: a way in out of a roof door or a hatch, any other starting at a way up;
  * `ridge`: behind the rows of a two-sided roof, so along its ridge. `why` is `null` for a walkway drawn
- * by hand along no lane: `rows` are then the rows it runs beside.
+ * by hand along no lane: `rows` is then the row nearest it, where one is near.
  */
 export interface WalkWhere {
   readonly why: WalkWhy | null;
@@ -34,6 +34,13 @@ const TWO_SIDED: ReadonlySet<string> = new Set([
   'sawtooth',
 ]);
 
+/** A piece of a walkway lies along a lane for half its own length at least: less only passes its end. */
+function runsAlong(piece: WalkLane, lane: WalkLane, halfM: number): boolean {
+  const shared = laneSharedM(piece, lane, halfM);
+  const [from, to] = piece.line as [GroundPoint, GroundPoint];
+  return shared > 0 && shared >= apart(from, to) / 2;
+}
+
 /** A path behind the rows of a two-sided roof runs along its ridge. */
 export const walkAlongRidge = (why: WalkWhy | null, roof: WalkRoof | undefined): boolean =>
   why === 'behind' && roof !== undefined && TWO_SIDED.has(roof.shape);
@@ -49,7 +56,8 @@ function upNear(site: WalkSite, on: string, at: GroundPoint): WalkSite['ups'][nu
 /**
  * Where each walkway runs, by its id, as it was offered: a floor walkway that starts where people come
  * up is that way in; any other lies along the first lane of its roof it runs beside, as the offer took
- * the first of lanes alike (`room`: the lanes' as offered). A walkway along no lane is left out.
+ * the first of lanes alike (`room`: the lanes' as offered). A walkway along no lane, or one drawn by hand
+ * that only passes a lane's end, is left out.
  */
 export function walkPlacesOf(
   walks: readonly SteelWalk[],
@@ -75,7 +83,7 @@ export function walkPlacesOf(
     if (roof === undefined) continue;
     const pieces = walkLanesOf([walk]);
     const lane = lanesOn(roof).find((one) =>
-      pieces.some((piece) => sameLane(piece, one, room.halfM)),
+      pieces.some((piece) => runsAlong(piece, one, room.halfM)),
     );
     if (lane === undefined) continue;
     const ridge = walkAlongRidge(lane.why, roof);

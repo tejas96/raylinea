@@ -1,19 +1,21 @@
 import { sameContent } from '../format/same-content';
 import type { SteelFrame } from './steel';
 import { barKg, spotKg } from './steel-list';
-import { barCodeOf, type SteelMade, type SteelRowMade } from './steel-maker';
+import {
+  LYING_RAILS,
+  SPOT_MARKS,
+  type SteelMade,
+  type SteelRowMade,
+  spotCodeOf,
+} from './steel-maker';
+import type { SteelHoldsCounted } from './steel-parts';
 
 /**
  * One table of the steel as its lists count it: its kilos, each bar at its section's
  * weight and each small part at its own, as the whole steel's list counts them, so the rows' kilos and
- * the steel's are one sum; the rails a frame lying on its roof takes, where it has no legs to count; and
+ * the steel's are one sum; what holds it up, its legs, its rails, its brackets or its seam clamps; and
  * whether two steels' tables are one.
  */
-
-/** The rails that lie on a roof: on its feet, under them, and short ones across two ribs. */
-const LYING_RAILS: ReadonlySet<number> = new Set(
-  (['roof_rail', 'under_rail', 'short_rail'] as const).map(barCodeOf),
-);
 
 /**
  * A table's kilos: its bars and its small parts. A roof's share is its own tables' kilos summed, then
@@ -42,13 +44,47 @@ export function tablesKgOf(made: SteelMade): number[] {
   return whole;
 }
 
-/** The rail pieces of a table that lies on its roof; 0 for a table on legs. */
-export function tableRailsOf(made: SteelMade, row: SteelRowMade): number {
+const BRACKET = spotCodeOf('bracket');
+const SEAM_CLAMP = spotCodeOf('seam_clamp');
+/** A place marked on the roof, never a part. */
+const MARKS: ReadonlySet<number> = new Set([...SPOT_MARKS].map(spotCodeOf));
+
+/** How many bars and small parts a table has, its marks on the roof left out. */
+function partsIn(made: SteelMade, row: SteelRowMade): number {
+  let parts = row.bars[1] - row.bars[0];
+  for (let i = row.spots[0]; i < row.spots[1]; i++)
+    if (!MARKS.has(made.spots.kind[i] as number)) parts += 1;
+  return parts;
+}
+
+/** What holds one table: one on legs has nothing else, and one on rails no brackets or seam clamps of its own. */
+export function tableHoldsOf(made: SteelMade, row: SteelRowMade): SteelHoldsCounted {
   let rails = 0;
   for (let i = row.bars[0]; i < row.bars[1]; i++) {
     if (LYING_RAILS.has(made.bars.kind[i] as number)) rails += 1;
   }
-  return rails;
+  let brackets = 0;
+  let seamClamps = 0;
+  if (rails === 0 && row.legs === 0)
+    for (let i = row.spots[0]; i < row.spots[1]; i++) {
+      if (made.spots.kind[i] === BRACKET) brackets += 1;
+      else if (made.spots.kind[i] === SEAM_CLAMP) seamClamps += 1;
+    }
+  return { legs: row.legs, rails, brackets, seamClamps, parts: partsIn(made, row) };
+}
+
+/** What holds these tables together. */
+export function holdsCountedOf(made: SteelMade, rows: readonly SteelRowMade[]): SteelHoldsCounted {
+  const sum = { legs: 0, rails: 0, brackets: 0, seamClamps: 0, parts: 0 };
+  for (const row of rows) {
+    const { legs, rails, brackets, seamClamps, parts } = tableHoldsOf(made, row);
+    sum.parts += parts;
+    sum.legs += legs;
+    sum.rails += rails;
+    sum.brackets += brackets;
+    sum.seamClamps += seamClamps;
+  }
+  return sum;
 }
 
 /** A made steel and the frames it was made on. */

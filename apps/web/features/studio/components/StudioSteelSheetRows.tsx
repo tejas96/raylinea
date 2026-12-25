@@ -33,7 +33,7 @@ function RowLine({
     holdsWord(line, line.ready, words.steel) ??
     (frame === null ? words.steel.legs(line.legs) : words.steel.frame(frame));
   const said = own.line(line.panels, holds, line.changed);
-  const kg = line.kg === null ? null : format.withUnit(line.kg, 'kg');
+  const kg = line.kg === null || line.kg === 0 ? null : format.withUnit(line.kg, 'kg');
   const body = (
     <>
       {line.size === null ? null : <SteelSectionGlyph size={line.size} />}
@@ -203,7 +203,7 @@ export function StudioSteelSheetRows({
                 <Button
                   variant="primary"
                   size="md"
-                  disabled={picked.length === 0}
+                  disabled={!rows.changes}
                   onClick={moves.changeThem}
                 >
                   {own.change}

@@ -6,14 +6,7 @@ import type { PanelRow } from './panels';
 import type { RoofMaterial, RoofShape } from './roof-material';
 import type { SceneFace } from './roof-scene';
 import { distanceToSegment, pointInside } from './roof-shape';
-import type {
-  STEEL_READY,
-  SteelBolt,
-  SteelFloor,
-  SteelFrame,
-  SteelHand,
-  SteelReady,
-} from './steel';
+import type { SteelBolt, SteelFloor, SteelFrame, SteelHand } from './steel';
 import { handOnSide, tentSideOf } from './steel-hand-side';
 import type { SteelClash, SteelNote, SteelTable, V3 } from './steel-maker';
 
@@ -25,9 +18,6 @@ import type { SteelClash, SteelNote, SteelTable, V3 } from './steel-maker';
 
 /** A point seen from above: east and north. */
 export type P2 = readonly [number, number];
-
-/** A ready frame this release knows by name. */
-export type KnownReady = (typeof STEEL_READY)[number];
 
 /** What a foot keeps off, seen from above. */
 export interface SteelKeepOff {
@@ -123,14 +113,6 @@ export function makerSiteOf(
     cap: { highMm: pack.foot.block.sizeMm[2], jBolt: { ...pack.bolts.anchor, torqueNm: null } },
   };
 }
-
-/** The ready frames whose own maker decides, whatever the row's hold: a maker's system or kit. */
-export const MAKER_FRAMES: ReadonlySet<KnownReady> = new Set(['cable', 'railless', 'in_roof']);
-/** The ready frames with no lines of legs of their own: those, and a pergola's posts. */
-export const NO_LEG_LINES: ReadonlySet<KnownReady> = new Set([...MAKER_FRAMES, 'pergola']);
-/** Whether a frame's ready name is one of a set: a name this release does not know is in none. */
-export const readyIn = (set: ReadonlySet<KnownReady>, ready: SteelReady): boolean =>
-  (set as ReadonlySet<string>).has(ready);
 
 /** One band of a table: a row's panels, where they stand in the table's own ways. */
 export interface SteelBand {

@@ -92,7 +92,13 @@ export function StudioSteelSheetNote({
   return (
     <p className="hg-studio-glass hg-walks-top" data-warn={heat.due} role="status">
       <ShellGlyph name="thermometer" size="md" tone="current" />
-      <span>{heat.due ? `${said} ${own.heatDue(length(heat.runM))}` : said}</span>
+      <span>
+        {[
+          said,
+          ...(heat.due ? [own.heatDue(length(heat.runM))] : []),
+          ...(steel.hand.gapOff > 0 ? [words.steel.rows.split.off(steel.hand.gapOff)] : []),
+        ].join(' ')}
+      </span>
     </p>
   );
 }

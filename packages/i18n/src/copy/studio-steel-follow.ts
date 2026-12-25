@@ -54,9 +54,9 @@ const ASK = {
     id: '{count, plural, one {Row {rows} has steel you changed. Delete it with its panels?} other {Rows {rows} have steel you changed. Delete them with their panels?}}',
   },
   roof: /*i18n*/ { id: 'Delete the roof and the steel you changed on it?' },
-  /** The same sentence in the Panels step and the Structure step; pairs, as a row's sheet counts legs. */
-  pairs: /*i18n*/ {
-    id: '{count, plural, one {You changed # pair of legs there by hand.} other {You changed # pairs of legs there by hand.}}',
+  /** The same sentence in the Panels step and the Structure step; lines, as a row's sheet counts legs. */
+  legLines: /*i18n*/ {
+    id: '{count, plural, one {You changed # line of legs there by hand.} other {You changed # lines of legs there by hand.}}',
   },
   handOnly: /*i18n*/ { id: 'You changed the steel there by hand.' },
   keep: /*i18n*/ { id: 'Keep them: only what has no panel over it goes.' },
@@ -119,7 +119,7 @@ function askTitle(t: T, lost: SteelLost, structure: boolean): TranslatedText {
 
 /** The question's lines: what a hand made there, what each answer keeps, and what × does. */
 function askLines(t: T, lost: SteelLost, structure: boolean): TranslatedText[] {
-  const hand = lost.pairs === 0 ? t(ASK.handOnly) : t(ASK.pairs, { count: lost.pairs });
+  const hand = lost.legLines === 0 ? t(ASK.handOnly) : t(ASK.legLines, { count: lost.legLines });
   if (lost.why !== 'changed') return [hand, t(ASK.goneBack)];
   const after = structure
     ? lost.others > 0

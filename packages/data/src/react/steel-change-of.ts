@@ -13,7 +13,7 @@ import { madeOf } from './steel-card-tiles';
 import { anewOf, givenUpOf } from './steel-change-anew';
 import { type ActedLine, actedHereOf, changeSpanOf } from './steel-change-span';
 import type { SteelChangeMade, SteelLead } from './steel-change-view';
-import type { SteelTileFigures } from './steel-figures-view';
+import { holdsShownOf, type SteelTileFigures } from './steel-figures-view';
 import { type LeadFigures, lineShareOf } from './steel-line-share';
 import type { SteelChangeYes, SteelFewerView } from './steel-roofs-view';
 import { shownOf, steelBarOf } from './steel-shown';
@@ -125,8 +125,7 @@ function leadTileOf(steels: StepSteels, shown: LeadsShown, lead: SteelLead): Ste
   return {
     size: lead === 'now' ? shown.named.size : shown.fewerSize,
     kg: own.shown?.kg ?? null,
-    legs: own.shown?.legs ?? null,
-    rails: own.shown?.rails ?? null,
+    ...holdsShownOf(own.shown),
     unweighed: shown.unweighed,
     made,
     before: made === 'coming' && own.before,

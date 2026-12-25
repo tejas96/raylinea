@@ -97,7 +97,8 @@ export function post(
   const moved = footIn(roof, [head[0], head[1], floorZ], inward, half);
   const end = legEndCode(at.end);
   const spot = { line: at.line, end };
-  if (moved.why !== null) notes.push({ kind: 'stuck', ...spot, why: moved.why, legs: 1 });
+  if (moved.why !== null)
+    notes.push({ kind: 'stuck', line: at.line, feet: [{ end, why: moved.why }] });
   const upPlan = Math.hypot(table.u[0], table.u[1]) || 1;
   const ds = dot3(minus3(moved.at, [head[0], head[1], floorZ]), away) / upPlan;
   const top = raised3(placeOn(table, at.x, at.s + ds, run.hBeam), -run.beamH / 2);

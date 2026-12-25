@@ -216,7 +216,10 @@ function PriceFigure({
   }
 }
 
-/** The figures at the top: kilos, whole bars, what is left over, and the price where it may show. */
+/**
+ * The figures at the top: kilos, whole bars, what is left over, and the price where it may show. Steel of
+ * brackets alone has no bar to weigh, cut or price: its list stands with no figures over it.
+ */
 function Figures({
   parts,
   words,
@@ -233,6 +236,7 @@ function Figures({
 }) {
   const format = useFormat();
   const bar = stockLength(format, parts.barM, units);
+  if (parts.bars === 0 && parts.kg === 0 && parts.unweighed === null) return null;
   return (
     <div className="hg-steel-figures" data-priced={parts.price !== null}>
       <Figure

@@ -9,10 +9,11 @@ import { type SteelCutPlan, steelCutsOf } from './steel-cuts';
 import { type SteelFault, steelFaultsOf } from './steel-faults';
 import { type SteelFootLoad, type SteelTableLoad, steelFeetOf } from './steel-feet';
 import { type SteelList, steelListOf } from './steel-list';
+import { type KnownReady, readyIn } from './steel-made-by';
 import type { SteelMade } from './steel-maker';
 import { steelMadeOf } from './steel-maker-all';
 import { steelAsksOf } from './steel-maker-asks';
-import { type KnownReady, makerSiteOf, readyIn, type SteelRowAsk } from './steel-maker-input';
+import { makerSiteOf, type SteelRowAsk } from './steel-maker-input';
 import { SPAN_SLACK_M } from './steel-maker-lines';
 import { steelSiteOf } from './steel-maker-site';
 

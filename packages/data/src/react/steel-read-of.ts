@@ -52,11 +52,12 @@ export function steelReadOf(
   if (answer === null || answer.scope !== 'all') return { kind: 'making' };
   const own: SteelAnswered = answer;
   const marked = byEngineerStanding(steel.byEngineer, document.panels);
+  const drawn = tablesByEngineer(own, marked);
   const value: SteelCounted = {
     steel: {
       ...{ answer: own, said: partsSaidOf(formats.steel, seaKm) },
-      byEngineer: tablesByEngineer(own, marked).length,
-      bareRows: bareRowsOf(own, document, steel),
+      byEngineer: drawn.length,
+      bareRows: bareRowsOf(own, document, steel, drawn),
     },
     walks: walks.map(({ count }) => count),
     screw: steelFixingName('screw', formats.steel.fixings.screw),

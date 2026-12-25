@@ -4,6 +4,7 @@ import type { Reveal } from '../components/camera-reveal';
 import { useSteelBuildFrame } from './use-steel-build-frame';
 import { useSteelEngineerFrame } from './use-steel-engineer-frame';
 import { useSteelFeetFrame } from './use-steel-feet-frame';
+import { useSteelLineFrame } from './use-steel-line-frame';
 import {
   steelListShown,
   steelRainShown,
@@ -19,7 +20,7 @@ import { useWalkLineFrame } from './use-walk-line-frame';
 /**
  * The Structure step's own boxes for the camera: the roofs being tapped, a slab joint a
  * split asks about, the walkways a rail line names and the thing legs with no free place stand on once
- * their note names another place, a lightning rod picked, a row opened from All steel, the table How
+ * their note names another place, a lightning rod picked, the roofs of the line open on the card, a row opened from All steel, the table How
  * it is built lights, the roofs'
  * tops a list is read under (the notes, All facts, the engineer's list) and Rain lies on, and the place
  * a line of the engineer's list names — each framed as its own ask comes.
@@ -39,13 +40,14 @@ export function useSteelFrames(studio: StudioScreen): {
   const feet = useSteelFeetFrame(studio);
   const rod = useSteelRodFrame(studio);
   const row = useSteelRowFrame(studio);
+  const line = useSteelLineFrame(studio);
   const build = useSteelBuildFrame(studio);
   const list = useSteelListFrame(studio);
   const rain = useSteelRainFrame(studio);
   const engineer = useSteelEngineerFrame(studio);
   return {
     tap,
-    goes: [tap, split, row, build?.again === true ? null : build, rain.frame, engineer],
+    goes: [tap, split, row, line, build?.again === true ? null : build, rain.frame, engineer],
     rooms: [walkLine, feet, rod, build?.again === true ? build : null, list.frame],
     // Rain's floors are framed close, as the arrows and a tap for a drain need: never only revealed.
     reveals: [list.reveal],
