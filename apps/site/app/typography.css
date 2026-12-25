@@ -9,7 +9,7 @@
   font-display: swap;
   src: url("../node_modules/@fontsource-variable/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-wght-normal.woff2")
     format("woff2");
-  unicode-range: U+0900-097F, U+1CD0-1CFF, U+A8E0-A8FF, U+11B00-11B0A;
+  unicode-range: U+0900-097F, U+1CD0-1CFF, U+200C-200D, U+A8E0-A8FF, U+11B00-11B0A;
 }
 
 :root {
@@ -17,32 +17,34 @@
     "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Inter Variable", sans-serif;
 }
 
-body {
-  font-family: var(--font-body);
-}
+@layer base {
+  body {
+    font-family: var(--font-body);
+  }
 
-h1:lang(en) {
-  font-family: "Geist Variable", var(--font-body);
-  font-weight: 400;
-  letter-spacing: -0.065em;
-  line-height: 1;
-}
+  h1:lang(en) {
+    font-family: "Geist Variable", var(--font-body);
+    font-weight: 400;
+    letter-spacing: -0.065em;
+    line-height: 1;
+  }
 
-h2:lang(en) {
-  font-weight: 400;
-  letter-spacing: -0.045em;
-  line-height: 1.1;
-}
+  h2:lang(en) {
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 1.1;
+  }
 
-:is(h1, h2, h3, h4, h5, h6, span):is(:lang(hi), :lang(mr)) {
-  font-family: var(--font-body);
-  letter-spacing: normal;
-  line-height: 1.4;
-}
+  :is(h1, h2, h3, h4, h5, h6, span):is(:lang(hi), :lang(mr)) {
+    font-family: var(--font-body);
+    letter-spacing: normal;
+    line-height: 1.4;
+  }
 
-button,
-input,
-select,
-textarea {
-  font-family: inherit;
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
 }

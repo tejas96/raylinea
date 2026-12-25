@@ -41,6 +41,7 @@ in `app/`. Keep canonical URLs on individual pages so each route points to itsel
 ## Appearance
 
 Use `app/tokens.css` for both palettes, sizing, spacing, radii, shadows and motion.
+Error text uses `destructive-foreground`; `destructive` is for icons, borders and fills.
 Use neutral primary actions and prices. Reserve the original orange for the sun and selected
 handles with a contrasting edge. Match the white hero to the card surface in light mode.
 Use the existing next-themes provider for System, Light and Dark. Keep the URL theme-free.
