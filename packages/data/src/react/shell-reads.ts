@@ -13,11 +13,3 @@ export function companyRead(repositories: Repositories, tenantId: string, enable
     enabled,
   };
 }
-
-export function membershipRead(repositories: Repositories, tenantId: string, enabled: boolean) {
-  return {
-    queryKey: queryKeys.shell.membership(tenantId),
-    queryFn: ({ signal }: { signal: AbortSignal }) => repositories.tenant.myMembership(signal),
-    enabled,
-  };
-}

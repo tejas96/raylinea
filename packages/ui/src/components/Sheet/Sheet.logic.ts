@@ -11,7 +11,7 @@ export function isBodyScrolled(offset: number): boolean {
  * `drawn` when it has any of them or a close; `closeOnly` when it would hold the close alone under
  * a grab handle — the close then rides the handle's row, at its end, since a sheet whose content
  * opens on its own title (an item's name) lost a 44-point row to a lone ✕; `row` when it takes a
- * row of its own. The phone passes `showClose` false: its handle is the close.
+ * row of its own.
  */
 export function sheetHeaderOf(
   handle: boolean,

@@ -10,9 +10,6 @@ export type FieldCommits = 'on-leave' | 'as-typed';
 
 const FieldCommitsContext = createContext<FieldCommits>('on-leave');
 
-/** A form with its own *Save* wraps its fields in this, set to `as-typed`. */
-export const FieldCommitsProvider = FieldCommitsContext.Provider;
-
 /** How the fields here hand their edits up; a field's own `commits` prop wins. */
 export function useFieldCommits(): FieldCommits {
   return useContext(FieldCommitsContext);

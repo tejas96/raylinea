@@ -31,8 +31,8 @@ import type { SteelApart, SteelLengthView, SteelShown } from './steel-sizes-view
  * writes them in the reader's units.
  */
 
-export type { SteelBlockChoice, SteelFeetView } from './steel-feet-view';
-export type { SteelPartPull, SteelPullWay } from './steel-pull-view';
+export type { SteelFeetView } from './steel-feet-view';
+export type { SteelPartPull } from './steel-pull-view';
 export type { SteelApart, SteelLengthView } from './steel-sizes-view';
 
 /** A row's sheet, or the rows picked in All steel. */

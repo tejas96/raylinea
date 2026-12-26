@@ -2,7 +2,6 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { LoginPress } from '@raylinea/domain';
 import type { ReactNode } from 'react';
 import type { DoorStory, DoorTaskMeasure, DoorTitleProps } from '../DoorFrame/DoorFrame.types';
-import type { PhoneFieldWords } from '../PhoneField/PhoneField.types';
 import type { TintedBlockProps } from '../TintedBlock/TintedBlock.types';
 
 /** Every word the step draws beside its title; `@raylinea/i18n`'s `numberStepWords` writes them. */
@@ -10,8 +9,6 @@ export interface DoorNumberStepWords {
   /** Above the number, in reading order. */
   blocks: readonly TintedBlockProps[];
   phoneLabel: TranslatedText;
-  /** The number box's spoken name. */
-  phoneField: PhoneFieldWords;
   /** The field's own answer to a number of the wrong length; absent as the step opens. */
   phoneError: TranslatedText | undefined;
   primary: TranslatedText;
@@ -50,15 +47,15 @@ export interface DoorNumberStepProps {
   /** Google's sheet is opening: its control spins. */
   googleBusy: boolean;
   onPress: (control: Extract<LoginPress, 'send' | 'google'>) => void;
-  road: DoorRoad;
+  /** Absent on a door with no other door to lead to. */
+  road?: DoorRoad;
   /** The signup's step header. */
   lead?: ReactNode;
   taskMeasure?: DoorTaskMeasure;
   helper?: TranslatedText;
   /**
    * Stands in the form's place while the session holds a pending switch: at 1536 the
-   * decision is the task column's content. The phone draws it as a sheet over the step, so the
-   * native half reads none.
+   * decision is the task column's content.
    */
   task?: ReactNode;
 }

@@ -1,7 +1,7 @@
 import type { UiLanguage } from '@raylinea/contracts';
 
 /**
- * Every query key in both apps. Centralised because scattered keys are how two screens end
+ * Every query key. Centralised because scattered keys are how two screens end
  * up unable to invalidate each other's cache.
  */
 export const queryKeys = {

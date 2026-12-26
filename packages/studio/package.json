@@ -1,0 +1,49 @@
+{
+  "name": "@raylinea/studio",
+  "version": "0.0.1",
+  "private": true,
+  "description": "The 3D design studio as a React package: an app mounts its screens and lends it a router and a map key. Ships SOURCE: the app transpiles it.",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./host": "./src/host/index.ts",
+    "./site-details": "./src/site-details/index.ts",
+    "./site-map": "./src/site-map/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@raylinea/contracts": "workspace:*",
+    "@raylinea/data": "workspace:*",
+    "@raylinea/domain": "workspace:*",
+    "@raylinea/i18n": "workspace:*",
+    "@raylinea/theme": "workspace:*",
+    "@raylinea/ui": "workspace:*",
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "camera-controls": "3.1.2",
+    "exifr": "7.1.3",
+    "geotiff": "3.0.5",
+    "pdfjs-dist": "6.5.438",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@raylinea/config": "workspace:*",
+    "@types/node": "22.20.1",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "@types/three": "0.187.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "typescript": "5.8.3"
+  },
+  "peerDependencies": {
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  }
+}

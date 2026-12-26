@@ -7,7 +7,7 @@ import { catalogKind } from './catalog-settings';
 
 type T = Translator['t'];
 
-/** The import wizard, chosen once for both apps (Law 11). */
+/** The import wizard, chosen once (Law 11). */
 const WORDS = {
   title: /*i18n*/ { id: 'Import a price list' },
   close: /*i18n*/ { id: 'Close' },

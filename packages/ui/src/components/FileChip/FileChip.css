@@ -1,5 +1,4 @@
-/* FileChip — one chosen file, named. A soft teal wash; the glyph in the teal words, and on `wide` in its own 36px tile. `FileChip.native.tsx` works the
-   same three mixes out for the phone: a share changed here is changed there in the same commit.
+/* FileChip — one chosen file, named. A soft teal wash; the glyph in the teal words, and on `wide` in its own 36px tile.
    14px is the board's chip radius, which the radius scale does not carry. */
 
 .hg-file-chip {

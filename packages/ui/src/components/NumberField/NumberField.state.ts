@@ -47,7 +47,7 @@ export interface NumberDraftOptions {
 export interface NumberDraftState {
   draft: string;
   correction: TranslatedText | null;
-  /** The generated constraint — the platform half composes it with `refusalPath`. */
+  /** The generated constraint — the field composes it with `refusalPath`. */
   refusal: TranslatedText | null;
   focus: boolean;
   /** It opened on what the person had already typed (`startDraft`): typing goes on after it. */
@@ -64,7 +64,7 @@ export interface NumberDraftState {
 }
 
 /**
- * The draft, the commit and the two notes — one implementation for both platforms.
+ * The draft, the commit and the two notes — one implementation.
  *
  * The rules it holds: commit ONCE on blur or Enter — or on unmount while focused, since a touch
  * press that leaves the step never blurs it — never per keystroke; empty or invalid never
@@ -81,7 +81,7 @@ export function useNumberFieldDraft(opts: NumberDraftOptions): NumberDraftState 
   const [draft, showDraft] = useState(() => opts.startDraft ?? resting(value));
   /* What was typed before the field was drawn: its first focus keeps it in place of the figure. */
   const typedFirst = useRef(opts.startDraft);
-  /* The draft as last set, ahead of the render: a phone reports keystrokes faster than it renders,
+  /* The draft as last set, ahead of the render: keystrokes can come faster than a render,
      and an edit read against the rendered draft would take the digits before it as a paste. */
   const latestDraft = useRef(draft);
   const setDraft = useCallback((next: string) => {
@@ -246,7 +246,7 @@ export function useNumberFieldDraft(opts: NumberDraftOptions): NumberDraftState 
 }
 
 /**
- * The field as both halves draw it: its draft — a money field rests in the market's money format —
+ * The field as it is drawn: its draft — a money field rests in the market's money format —
  * whether it offers steppers, and whether it reads as danger.
  */
 export function useNumberField(props: NumberFieldProps): {

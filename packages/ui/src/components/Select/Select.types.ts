@@ -41,9 +41,4 @@ export interface SelectProps {
    * visible name is the column header. Ignored when `label` is set, so the two cannot disagree.
    */
   ariaLabel?: TranslatedText;
-  /**
-   * The phone's name for the scrim behind an open list, which closes it on a tap ("Close the
-   * list"). The web closes on Escape or an outside click and names nothing.
-   */
-  closeLabel: TranslatedText;
 }

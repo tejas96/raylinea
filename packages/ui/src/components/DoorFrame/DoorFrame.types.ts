@@ -68,7 +68,7 @@ export interface DoorFrameProps {
    * frame's foot (a toast) is placed clear of it, though the action's words wrap by language.
    */
   onFooterHeight?: (height: number) => void;
-  /** Which measure the task column takes. The native half has one column and reads none. */
+  /** Which measure the task column takes. */
   taskMeasure?: DoorTaskMeasure;
   column?: DoorColumn;
   /**

@@ -1,1 +1,0 @@
-export { CollectionsSettingsScreen } from './CollectionsSettingsScreen';

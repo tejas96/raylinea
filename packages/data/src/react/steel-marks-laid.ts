@@ -20,8 +20,6 @@ import type {
  * phone and a laptop say the same. They are laid by the studio's one placing rule (`marks-placed.ts`).
  */
 
-export type { SizeScreenOf } from './steel-marks-seen';
-
 export interface SizesScreen {
   readonly w: number;
   readonly h: number;

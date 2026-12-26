@@ -2,7 +2,7 @@
   "name": "@raylinea/i18n",
   "version": "0.0.1",
   "private": true,
-  "description": "ONE Lingui catalog (EN/HI/MR) for Next.js AND bare RN — message source of truth is runtime <Trans id=\"<English text>\"/>, extracted to .po",
+  "description": "ONE Lingui catalog (EN/HI/MR) for Next.js — message source of truth is runtime <Trans id=\"<English text>\"/>, extracted to .po",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -13,10 +13,6 @@
     "./react": {
       "types": "./dist/react/index.d.ts",
       "default": "./dist/react/index.js"
-    },
-    "./rn": {
-      "types": "./dist/rn/index.d.ts",
-      "default": "./dist/rn/index.js"
     }
   },
   "scripts": {
@@ -26,8 +22,6 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@formatjs/intl-locale": "5.3.10",
-    "@formatjs/intl-pluralrules": "6.3.13",
     "@lingui/core": "5.9.5",
     "@lingui/react": "5.9.5",
     "@raylinea/contracts": "workspace:*",

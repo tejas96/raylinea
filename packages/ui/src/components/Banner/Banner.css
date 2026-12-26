@@ -104,45 +104,4 @@
 
 /* ── BannerAction: 44px target, 32px pill ───────────────────────────────────── */
 
-.hg-banner-action {
-  margin: -6px 0;
-  padding: 0 var(--sp-0-5);
-  flex-shrink: 0;
-  /* On its own line a long label (Hindi, or an amount in it) wraps inside the banner, never past it. */
-  max-width: 100%;
-  /* The rectangle is invisible on purpose: field mode's blanket control rule would otherwise ring
-     44px of empty air. The visible edge belongs to the pill. */
-  box-shadow: none;
-  background: transparent;
-}
-
-.hg-banner-action-pill {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-  padding: var(--sp-1) var(--sp-3);
-  box-sizing: border-box;
-  border-radius: var(--r-pill);
-  /* The opposite of what holds it: the banner's tint is a tile ground, so white. */
-  background: var(--hg-control-fill);
-  font-size: var(--fs-body-sm);
-  font-weight: var(--fw-medium);
-  color: var(--text-primary);
-  /* Words wrap: a translated label clips if it may not. */
-  white-space: normal;
-}
-
 /* ── BannerStack ────────────────────────────────────────────────────────────── */
-
-.hg-banner-stack {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-
-.hg-banner-stack-more {
-  font-family: var(--font-sans);
-  font-size: var(--fs-caption);
-  color: var(--text-tertiary);
-  padding-left: var(--sp-1);
-}

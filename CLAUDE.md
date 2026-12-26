@@ -32,8 +32,8 @@ Law ids are stable — never reuse or renumber one.
 
 3. **Contracts before code.** The contract comes before its implementation.
 5. **Reuse before creation.** Search first; creating what exists is a defect.
-7. **One prop contract per shared component.** Both platform files implement the one
-   `<Name>.types.ts`; a prop belongs to that contract, never to a single platform.
+7. **One prop contract per shared component.** The component implements its
+   `<Name>.types.ts`; a prop belongs to that contract.
 8. **Fix the harness your change made wrong** — same commit: `CLAUDE.md`, `.claude/**`, a package
    `CLAUDE.md`, the configs and `.env.example`. Cleaning up is always allowed — a change that
    DELETES or MOVES files removes every pointer to them anywhere.
@@ -59,7 +59,7 @@ The plan names, for each new route, who may call it and what each other role get
 also names its other-company 404. Each is checked against the running api before a screen uses
 the route.
 
-**No tests are written or run.** The web and the phone app have none. The api, worker,
+**No tests are written or run.** The web has none. The api, worker,
 `domain` and `contracts` tests are kept, but none is added and no check runs them. Test files are
 not type-checked either, so a change never edits one to keep it working. Proof is the running app.
 
@@ -70,7 +70,7 @@ permissions is reviewed again; and CI is green — its `quality` job is the full
 `SKIP ` line. Before the push the session runs `pnpm check`.
 
 Stale build output keeps a check red on code that is gone after a delete or a branch switch →
-delete the git-ignored `dist/` or `apps/web/.next`, then `pnpm turbo build --force`.
+delete the git-ignored `dist/` or `apps/studio/.next`, then `pnpm turbo build --force`.
 
 ## 4. What the owner keeps
 
@@ -84,7 +84,7 @@ delete the git-ignored `dist/` or `apps/web/.next`, then `pnpm turbo build --for
 - **Their data and machines:** never write the database directly (only the disposable
   `raylinea_test` is rebuilt, §5), never touch a product volume, and leave what they left as found
   — their dev servers, devices, browser tabs, and a dirty tree on another branch (never switch it)
-  — except an `api`, `web` or `worker` started from `.claude/launch.json`, stopped as
+  — except an `api`, `studio` or `worker` started from `.claude/launch.json`, stopped as
   `tests/qa-seed/CLAUDE.md` *Running the app for QA* says.
 
 Everything else is decided in the session, with one reason written in the plan. Schema or API work
@@ -113,7 +113,7 @@ The invariants and the QA seed refuse `raylinea_dev`. An invariant that SKIPs (n
 database) or reports VACUOUS (empty schema) has not passed. Never weaken a check to make a change
 pass. One session at a time uses the test database, the ports, `.qa/` and `.env.local`.
 
-**Ports are dedicated:** web 3002 · site 3003 · api 8084 · Metro 8081 · Postgres 5544 · object store 9000 ·
+**Ports are dedicated:** studio 3002 · site 3003 · api 8084 · Postgres 5544 · object store 9000 ·
 Temporal 7233. Reuse a healthy Raylinea service; free a foreign listener
 only through the `clean-dev-ports` launch configuration, never by port or process name.
 

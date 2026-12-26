@@ -40,12 +40,12 @@ export type SitePlaceSearch =
 
 /**
  * The map under the pin. The part draws the frame (`MapSurface`: its states, its fixed centre pin,
- * its controls); the app hands in the map itself — the platform's own SDK — which moves under the
+ * its controls); the app hands in the map itself, which moves under the
  * pin and reports where its centre came to rest. With no map the frame's neutral grid stands in
  * and the pin is set by the address or the typed numbers alone.
  */
 export interface SiteMapSlot {
-  /** The platform's live map, centred on the pin; `null` where the app has none to draw. */
+  /** The live map, centred on the pin; `null` where the app has none to draw. */
   readonly tiles: ReactNode | null;
   readonly read: SurfaceRead;
   /** The bigger map is open: the same map on the whole screen, for a sure pick. */
@@ -117,7 +117,6 @@ export interface SiteDetailsWords {
   readonly operatorOnly: (state: string) => TranslatedText;
   /** "No DISCOM is listed for Sikkim." */
   readonly operatorNone: (state: string) => TranslatedText;
-  readonly closeList: TranslatedText;
   readonly phase: TranslatedText;
   readonly phases: Readonly<Record<SupplyPhase, TranslatedText>>;
   readonly load: TranslatedText;

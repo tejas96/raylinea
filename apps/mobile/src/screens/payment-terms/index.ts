@@ -1,1 +1,0 @@
-export { PaymentTermsScreen } from './PaymentTermsScreen';

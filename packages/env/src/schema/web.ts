@@ -7,11 +7,11 @@ import { API_PORT_DEFAULT, googleClientIdSchema, originSchema } from './fragment
  * `secretSchema` may appear.
  *
  * The default lives HERE, not behind a `??` at the call site. That was the defect in the old
- * apps/web/lib/env.ts: the real default was invisible to .env.example and to anyone reading
+ * apps/studio/lib/env.ts: the real default was invisible to .env.example and to anyone reading
  * the schema, and a second call site could pick a different one.
  *
  * The web dev-server PORT is not here: `next dev`/`next start` take it only as a `--port` CLI
- * flag (Next has no env-var equivalent), so it is a literal in apps/web/package.json, same as
+ * flag (Next has no env-var equivalent), so it is a literal in apps/studio/package.json, same as
  * almost every Next app — not a value this schema could actually drive.
  */
 export const webEnvSchema = z.object({

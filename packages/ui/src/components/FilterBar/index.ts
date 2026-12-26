@@ -1,9 +1,2 @@
-export {
-  FacetChips,
-  FilterBar,
-  FilterChips,
-  FiltersButton,
-  ScopeToggle,
-  SortPills,
-} from './FilterBar';
+export { FiltersButton } from './FilterBar';
 export * from './FilterBar.types';

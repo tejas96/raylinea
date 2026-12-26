@@ -23,7 +23,7 @@ export type OverlaySubtitleFace = 'sans' | 'mono';
 
 interface SheetOwnProps extends OverlayCloseWords {
   open?: boolean;
-  /** Called on backdrop click, Esc, Back, close button, drag-past-threshold and the phone handle's spoken close. */
+  /** Called on backdrop click, Esc, Back, close button, and drag-past-threshold. */
   onClose?: () => void;
   /** The surface's heading: its words, or the record's own name (a person, a lead) the board draws. */
   // biome-ignore lint/plugin/copy-prop-type: a heading may be the record's own name, a fact
@@ -58,9 +58,8 @@ interface SheetOwnProps extends OverlayCloseWords {
   /** 36x4 grab handle. Also the drag target. */
   handle?: boolean;
   /**
-   * 44x44 close button in the header, for a pointer: the phone app draws none, and on a touch
-   * screen the web keeps it only for a screen reader — a drag, a tap outside and Back close the
-   * sheet there, and the phone's handle is a screen reader's close.
+   * 44x44 close button in the header, for a pointer: a touch screen keeps it only for a screen
+   * reader — a drag, a tap outside and Back close the sheet there.
    */
   showClose?: boolean;
   /** false = must resolve via an action (destructive confirms, required steps). */
@@ -149,7 +148,7 @@ export interface SheetActionsProps {
   onFormChange?: (form: SheetActionsForm) => void;
 }
 
-/* The inner parts' contracts (Law 7): both halves of a part implement the one interface. */
+/* The inner parts' contracts (Law 7). */
 
 /** `sheet` bodies are 280px wide and 28/24 padded; `panel` bodies 300px and 48 padded. */
 export type OverlayStateVariant = 'sheet' | 'panel';
@@ -174,7 +173,7 @@ export interface OverlayErrorProps {
   focusAfter: FocusAfter;
 }
 
-/** What `OverlayBody` takes on both platforms; each half adds how it pads `unavailable`. */
+/** What `OverlayBody` takes, but for how it pads `unavailable`. */
 export interface OverlayBodyStateProps {
   children?: ReactNode;
   emptyAction?: ReactNode;

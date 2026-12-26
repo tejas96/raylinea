@@ -7,16 +7,10 @@
 - **A new colour pair is declared in `src/contrast.ts`** with its floor, in light, dark and field
   mode.
 - Consumers read `dist/`: after editing `src/`, run `pnpm --filter @raylinea/theme build`.
-- The build's outputs are the `package.json` exports; `dist/android-res/` (the palette as Android
-  `values` and `values-night`) is also added as a resource folder by the phone's `build.gradle`.
+- The build's outputs are the `package.json` exports.
 
 ## Traps
 
-- A colour on the phone is a system colour (iOS dynamic, Android resource), not a hex: arithmetic
-  on one fails at run time → a style reads `colors` from `packages/ui`'s `Color` primitive, and
-  arithmetic reads `theme.palettes` (`usePalette` for the scheme on screen).
-- The iOS launch screen cannot read the theme → its `SplashCanvas` colour set is kept equal to
-  `--canvas` by hand.
 - A web font file in `assets/fonts` that is not named in `BUNDLED_FACES` is never shipped, and a
   family whose file reads another name fails the build.
 - A dark well (`canvas-sunken`: a track, a skeleton, a disabled box) darker than the page cannot be seen on it, and no contrast pair catches it, since a track has no floor → in dark a well is a step LIGHTER than `canvas` and darker than `fill-hover`.

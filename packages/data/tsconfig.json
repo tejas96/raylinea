@@ -3,12 +3,12 @@
   "extends": "@raylinea/config/tsconfig/node-package.json",
   "compilerOptions": {
     "jsx": "react-jsx",
-    // DOM is required, not cosmetic: this package runs in a browser and in React Native,
-    // both of which provide fetch/Headers. Without it `Headers` is unknown AND ts-rest's
+    // DOM is required, not cosmetic: this package runs in a browser,
+    // which provides fetch/Headers. Without it `Headers` is unknown AND ts-rest's
     // FetchOptions (derived from globalThis.Request) collapses to never, which silently
     // types every fetch option as `undefined`.
     "lib": ["ES2023", "DOM"],
-    // No ambient Node globals in a package both platforms bundle.
+    // No ambient Node globals in a package the browser bundles.
     "types": []
   },
   "include": ["src/**/*.ts", "src/**/*.tsx"]

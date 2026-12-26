@@ -1,5 +1,4 @@
 import {
-  isBrandFaceRun,
   lineBoxRaisedTo,
   type ScriptRun,
   type ScriptStack,
@@ -10,12 +9,10 @@ import { Children, isValidElement, type ReactNode } from 'react';
 import type { TextVariant } from './Text.types';
 
 /**
- * The type scale's script half, shared by both halves of `Text`.
+ * The type scale's script half.
  *
- * A browser resolves a font stack per character; React Native gives one family to a whole
- * `Text`. Both halves resolve from the ONE answer here, so a mixed line is broken into the same
- * runs and given the same line box on the phone and in the browser (Law 7). Every fact is the
- * theme's, read from the bundled faces at build time — this file decides nothing and states no
+ * A browser resolves a font stack per character; this says which face draws each run of a mixed
+ * line, and so the line box it needs. Every fact is the theme's, read from the bundled faces at build time — this file decides nothing and states no
  * number of its own.
  */
 
@@ -40,11 +37,6 @@ export function isDisplay(variant: TextVariant): boolean {
 /** Mono is set in the mono family, which the sans stack does not name, so no run splits. */
 export function isMono(variant: TextVariant): boolean {
   return variant === 'mono';
-}
-
-/** Whether a run is in its variant's brand face, so it takes the role's tracking (`isBrandFaceRun`). */
-export function isBrandRun(run: ScriptRun, variant: TextVariant): boolean {
-  return isBrandFaceRun(run, isDisplay(variant) ? DISPLAY : SANS);
 }
 
 /** The runs of one string: which bundled family draws each stretch of it in this variant. */
@@ -74,8 +66,7 @@ export interface DrawnAt {
  *
  * The scale keeps its sizes, and a script whose marks sit above and below the baseline
  * takes the room its face asks for. `undefined` means the scale already fits: the brand face
- * imposes no floor, so a Latin line is drawn exactly as it was before and neither half sets
- * anything. Only a line the scale would clip is raised.
+ * imposes no floor, so a Latin line keeps the scale's own box and nothing is set. Only a line the scale would clip is raised.
  */
 export function lineHeightFor(
   variant: TextVariant,

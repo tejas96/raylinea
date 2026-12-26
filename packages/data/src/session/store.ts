@@ -34,7 +34,7 @@ import {
 } from './wire-answers';
 
 /**
- * The real session store, authored ONCE for both platforms. It starts `checking` and asks the
+ * The real session store, authored ONCE. It starts `checking` and asks the
  * server who the cookies belong to; the credentials themselves never pass through here — the
  * transport carries them. `verifyOtp`, `signInWithGoogle` and the invite's join are where a shared
  * device changes hands.

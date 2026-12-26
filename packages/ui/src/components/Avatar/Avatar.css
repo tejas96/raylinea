@@ -2,29 +2,6 @@
    The diameter and the initials size arrive as custom properties because they are a numeric
    prop, not a token step; every colour and radius below is a token. */
 
-.hg-avatar {
-  width: var(--hg-avatar-size);
-  height: var(--hg-avatar-size);
-  border-radius: var(--r-pill);
-  flex-shrink: 0;
-  overflow: hidden;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--accent-subtle);
-  color: var(--accent-text);
-  font-family: var(--font-sans);
-  font-size: var(--hg-avatar-fs);
-  font-weight: var(--fw-medium);
-}
-
-/* A thing, not a person (`glyph`): no name to fall back to and no tint. */
-.hg-avatar--glyph {
-  /* biome-ignore lint/plugin/raw-white-css: illustration — a thing's disc is the card's own colour on every ground */
-  background: var(--surface);
-  color: var(--accent);
-}
-
 /* THE CATEGORY HUES — a person's initials, and a Badge's kind tone, which takes this class too.
    Each hue is a token pair, its wash and its words, measured in light and dark. */
 .hg-hue[data-hue="ocean"] {
@@ -41,85 +18,4 @@
 }
 .hg-hue[data-hue] {
   font-weight: var(--fw-semibold);
-}
-
-/* A person's standing at the disc's foot (`mark`): an 11px dot in an 18px ring of the page, 2px
-   out from the disc. Neither size is on a token scale, so both are named here. */
-.hg-avatar-marked {
-  position: relative;
-  display: inline-flex;
-  flex-shrink: 0;
-}
-
-.hg-avatar-mark {
-  --hg-avatar-mark-ring: 18px;
-  --hg-avatar-mark-dot: 11px;
-  position: absolute;
-  right: calc(-1 * var(--sp-0-5));
-  bottom: calc(-1 * var(--sp-0-5));
-  width: var(--hg-avatar-mark-ring);
-  height: var(--hg-avatar-mark-ring);
-  border-radius: var(--r-pill);
-  background: var(--canvas);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hg-avatar-mark-dot {
-  width: var(--hg-avatar-mark-dot);
-  height: var(--hg-avatar-mark-dot);
-  border-radius: var(--r-pill);
-}
-
-.hg-avatar-mark[data-mark="info"] .hg-avatar-mark-dot {
-  background: var(--info);
-}
-.hg-avatar-mark[data-mark="success"] .hg-avatar-mark-dot {
-  background: var(--success);
-}
-.hg-avatar-mark[data-mark="warning"] .hg-avatar-mark-dot {
-  background: var(--warning);
-}
-.hg-avatar-mark[data-mark="neutral"] .hg-avatar-mark-dot {
-  background: var(--neutral);
-}
-
-.hg-avatar-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.hg-avatar-group {
-  display: inline-flex;
-  align-items: center;
-}
-
-/* The 2px ring is cut in the ground behind the group (or the caller's `ring`) so overlapping
-   circles stay separable. */
-.hg-avatar-group-item {
-  border-radius: var(--r-pill);
-  box-shadow: 0 0 0 2px var(--hg-avatar-ring, var(--hg-ground));
-  margin-left: var(--hg-avatar-overlap);
-}
-
-.hg-avatar-group-item:first-child {
-  margin-left: 0;
-}
-
-.hg-avatar-overflow {
-  width: var(--hg-avatar-size);
-  height: var(--hg-avatar-size);
-  margin-left: var(--hg-avatar-overlap);
-  border-radius: var(--r-pill);
-  box-shadow: 0 0 0 2px var(--hg-avatar-ring, var(--hg-ground));
-  background: var(--canvas-sunken);
-  color: var(--text-secondary);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-sans);
-  font-size: var(--hg-avatar-fs);
-  font-weight: var(--fw-medium);
 }

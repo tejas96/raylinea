@@ -90,8 +90,3 @@ export interface FactRowsProps {
 /** The ground a fact row is rendered on: `inherit` takes the ground's ink (a tinted banner),
  *  label and value both `currentColor`, separated by weight instead of by colour. */
 export type FactInkKind = 'inherit' | 'default';
-
-export interface FactInkProps {
-  ink?: FactInkKind;
-  children?: ReactNode;
-}

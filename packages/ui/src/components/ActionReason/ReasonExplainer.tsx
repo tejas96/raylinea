@@ -1,4 +1,3 @@
-/// <reference lib="dom" />
 import { useRef } from 'react';
 import { Explainer } from '../Explainer/Explainer';
 import { INERT_TRIGGER } from '../Explainer/Explainer.logic';

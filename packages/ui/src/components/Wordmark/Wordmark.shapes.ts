@@ -2,7 +2,7 @@
 export const PRODUCT_NAME = 'Raylinea';
 
 /**
- * The logo as the owner drew it, once for both halves, in its own drawing's units. The sign is one
+ * The logo as the owner drew it, in its own drawing's units. The sign is one
  * thick line in two strokes and a sun; the name is outlines, so it needs no font.
  */
 export const LOGO = {
@@ -23,18 +23,3 @@ const UNIT = 0.00396;
 export function logoBox(size: number): { width: number; height: number } {
   return { width: BOX.width * UNIT * size, height: BOX.height * UNIT * size };
 }
-
-/**
- * The app icon in the same units: the sign alone, centred on a square. It is small wherever a
- * screen draws it, so its line is thicker and its sun larger than the logo's. The browser tab's
- * icon (`apps/web/app/icon.svg`) and the phone's launcher icons are files of the same sign.
- */
-export const TILE = {
-  x: 163.1,
-  y: 600.1,
-  side: 756.8,
-  corner: 196.8,
-  lineWidth: 52,
-  sunRadius: 42,
-} as const;
-export const TILE_VIEW_BOX = `${TILE.x} ${TILE.y} ${TILE.side} ${TILE.side}`;

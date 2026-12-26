@@ -9,15 +9,12 @@ export interface DoorSwitchWords {
   /** Why the upload road cannot be taken yet. */
   uploadReason: TranslatedText;
   confirm: TranslatedText;
-  /** The sheet's close label. The web half is a panel and reads none. */
-  close: TranslatedText;
 }
 
 /**
  * The one deliberately unrecoverable act in the product: what will be lost is named BEFORE the switch, upload is
- * offered first, and the words say it cannot be undone. The web half is a panel that stands in the
- * number step's form; the native half is a sheet over the step that cannot be dismissed into
- * silence.
+ * offered first, and the words say it cannot be undone. It is a panel that stands in the
+ * number step's form.
  */
 export interface DoorSwitchProps {
   words: DoorSwitchWords;

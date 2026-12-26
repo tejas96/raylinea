@@ -10,7 +10,7 @@ export interface InputNote {
 /**
  * The line under the field: the error, else the success words, else the helper — the first that has
  * words. An empty or blank one is absent, so no ring or mark is ever drawn without its words.
- * Both halves draw what this returns, and the error ring shows only for an error line.
+ * The field draws what this returns, and the error ring shows only for an error line.
  */
 export function inputNote({
   error,

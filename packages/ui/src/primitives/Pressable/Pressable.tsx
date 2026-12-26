@@ -13,9 +13,7 @@ interface WebPressableProps extends PressableProps {
   className?: string;
   /**
    * A caller's own frame, when the pressable IS the surface — the `style` a DS component
-   * spreads onto its shell. The native half has always taken one (Law 7: a prop on one
-   * platform only is a defect), so a whole-card target had nowhere to put the caller's frame
-   * on web and silently dropped it.
+   * spreads onto its shell, so a whole-card target keeps the caller's frame.
    */
   style?: CSSProperties;
 }

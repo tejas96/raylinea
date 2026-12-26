@@ -67,9 +67,8 @@ export function ChipGroup({
         <li className="hg-chip-group-item">
           {expandable && more !== undefined ? (
             /* The "+N" is a real control and its whole contract is announcing whether it is open,
-               so the expanded state goes through the primitive — one declaration, `aria-expanded`
-               here and `accessibilityState.expanded` on the native half — and the 44px floor and
-               the focus ring come from `hg-pressable` rather than a second copy of the numbers. */
+               so the expanded state goes through the primitive — one declaration, `aria-expanded` —
+               and the 44px floor and the focus ring come from `hg-pressable` rather than a second copy of the numbers. */
             <Pressable
               className="hg-chip-group-more"
               accessibilityState={{ expanded: open }}

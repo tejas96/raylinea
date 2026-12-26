@@ -12,5 +12,5 @@ export const LIGHT_FIELDS: Readonly<Record<AmbientStrength, readonly LightField[
   door: DOOR,
 };
 
-/** The phone draws the dark canvas's light stronger, as the page glow does. */
+/** The dark canvas's light is drawn stronger, as the page glow is. */
 export const DARK_LIFT = 1.35;

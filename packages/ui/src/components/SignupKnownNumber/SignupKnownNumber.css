@@ -1,8 +1,0 @@
-/* Company signup's known number: the number as a fact, then the
-   two roads. Every value a token var(). */
-
-.hg-signup-roads {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-5);
-}

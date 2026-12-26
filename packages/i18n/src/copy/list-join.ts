@@ -1,8 +1,8 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
  * Lists joined with the reader's *and* — authored once for every sentence that names several
- * things (the role card's presets, Assign Roles' clauses). Hermes ships no list formatter, so the
- * joiner is a message each language writes (`presetLine`, `shell.ts`).
+ * things (the role card's presets, Assign Roles' clauses). The joiner is a message each
+ * language writes (`presetLine`, `shell.ts`).
  */
 
 import type { Translator } from '../runtime';
@@ -13,7 +13,7 @@ export const LIST_JOIN = {
   listAnd: /*i18n*/ { id: '{list} and {last}' },
 };
 
-/** A run of a sentence: plain, or marked strong — never markup, so both platforms draw it. */
+/** A run of a sentence: plain, or marked strong — never markup. */
 export interface TextPart {
   readonly text: string;
   readonly strong: boolean;

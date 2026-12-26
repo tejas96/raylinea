@@ -9,7 +9,7 @@ import type {
   ImportSheetPick,
 } from './Import.types';
 
-/** What both halves of the shared parts draw from a job: the file chip and its lines. Pure. */
+/** What the shared parts draw from a job: the file chip and its lines. Pure. */
 
 /** What an import's chooser takes: the spreadsheet types, with their extensions. */
 export const IMPORT_FILE_ACCEPT = ['.xlsx', '.csv', ...SPREADSHEET_CONTENT_TYPES].join(',');
@@ -76,7 +76,7 @@ export function headerCellsOf(
 const LEAVE_OUT = 'leave-out';
 
 /**
- * A column's field choice, for both halves: the field it fills — or *Leave this column out* once
+ * A column's field choice: the field it fills — or *Leave this column out* once
  * the person chose that — the import's fields after it, and the line a left-out column carries.
  */
 export function columnChoiceOf<Field extends string>(
@@ -88,7 +88,6 @@ export function columnChoiceOf<Field extends string>(
   return {
     value: view.field ?? (left ? LEAVE_OUT : undefined),
     placeholder: words.chooseField,
-    closeLabel: words.closeList,
     ariaLabel: words.importColumnAs(view.header),
     options: [
       { value: LEAVE_OUT, label: words.leaveColumnOut },

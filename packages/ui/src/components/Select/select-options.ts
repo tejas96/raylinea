@@ -2,7 +2,7 @@ import type { SelectOption } from './Select.types';
 
 /**
  * Strings or `{value,label,…}` objects arrive on the same prop; every consumer wants the object.
- * One declaration so the two platform halves cannot normalise it two ways.
+ * One declaration, so it is normalised one way.
  */
 export function normaliseOptions(options: readonly (SelectOption | string)[]): SelectOption[] {
   return options.map((option) =>

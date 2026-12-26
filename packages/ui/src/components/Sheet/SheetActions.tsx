@@ -1,7 +1,3 @@
-/* This half is the WEB half and it reaches for real DOM globals. Sibling components import
-   overlay barrels rather than `.native` paths, which drags this file into the native tsconfig's
-   program, so it declares the lib it needs instead of failing there. */
-/// <reference lib="dom" />
 import type { CSSProperties, ReactElement } from 'react';
 import { Children, cloneElement, isValidElement, useEffect, useRef, useState } from 'react';
 import { classNames } from '../../primitives/class-names';

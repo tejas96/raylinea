@@ -24,8 +24,8 @@ export interface ModalProps extends OverlayCloseWords {
   /** `centre` (default) a decision; `top` a palette under the top of the page, in reach of the keys. */
   place?: 'centre' | 'top';
   /**
-   * The dialog's name when it draws no title — a palette whose field says what it is. Web:
-   * `aria-label`. The phone has no dialog to name (RN has no dialog role); its field is read.
+   * The dialog's name when it draws no title — a palette whose field says what it is
+   * (`aria-label`).
    */
   label?: TranslatedText;
   density?: ModalDensity;

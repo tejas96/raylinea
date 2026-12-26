@@ -7,8 +7,8 @@ import { join } from 'node:path';
  * A plugin is a .grit file named in biome.json with the globs it runs on. Biome says nothing when
  * a glob matches no file, so a renamed folder leaves the plugin covering nothing while lint stays
  * green. This holds the fixed folder of every positive glob — the part after a leading any-depth
- * segment and before the first wildcard, so a glob over `apps/web/features/**` fixes
- * `apps/web/features` — to exist in the repo, and every plugin file to exist. A glob that is all
+ * segment and before the first wildcard, so a glob over `apps/studio/features/**` fixes
+ * `apps/studio/features` — to exist in the repo, and every plugin file to exist. A glob that is all
  * wildcards fixes no folder. And every .grit file in the plugin folder is named in biome.json:
  * a file left out is never run, while anything that reads the folder would count it as live.
  */

@@ -3,7 +3,7 @@ import type { TranslatedText } from '@raylinea/contracts';
  * LeaveConfirm — *Leave without saving?*: the ask a
  * settings page raises when the person moves away holding an unsaved change. The move waits on an
  * answer — no close and no dismissal, or a stray click outside would leave the change neither kept
- * nor dropped; Android's Back answers *Keep*, the way back it always is. Every word comes from the
+ * nor dropped; Back answers *Keep*, the way back it always is. Every word comes from the
  * page that asks, already in the reader's language (`D2`).
  */
 export interface LeaveConfirmProps {

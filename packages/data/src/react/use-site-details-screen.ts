@@ -38,8 +38,6 @@ import { type SiteMapHeld, useSiteMapLoad } from './use-site-map-load';
 import { type SitePlaceSearchState, useSitePlaceSearch } from './use-site-place-search';
 import { useTenantId } from './use-tenant-id';
 
-export type { SitePlaceSearchState } from './use-site-place-search';
-
 /** Where Site details leads once the design starts. */
 export interface SiteDetailsMoves {
   toDesign(designId: string): void;
@@ -110,7 +108,7 @@ type SiteSaveBody = NonNullable<ReturnType<typeof siteSaveOf>> & {
 };
 
 /**
- * Site details, the web's and the phone's alike: the design read, the
+ * Site details: the design read, the
  * form over it — every decision domain's `siteFormStep` — the address search, the place a
  * suggestion or a typed point names, and the save that starts the design.
  */

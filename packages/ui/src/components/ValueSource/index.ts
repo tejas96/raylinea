@@ -1,2 +1,2 @@
-export { renderAttribution, ValueSource } from './ValueSource';
+export { renderAttribution } from './ValueSource';
 export * from './ValueSource.types';

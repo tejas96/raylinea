@@ -17,7 +17,7 @@ interface DetailPanelOwnProps extends OverlayCloseWords {
   width?: number;
   /**
    * Where the panel's top edge sits, as a token — `var(--header-h)` anchors it under the web
-   * header so the header stays usable. The phone half ignores it: a phone draws a `Sheet`.
+   * header so the header stays usable.
    */
   top?: string;
   /** The surface's heading: its words, or the record's own name (a person, a lead) the board draws. */

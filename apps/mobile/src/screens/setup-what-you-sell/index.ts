@@ -1,1 +1,0 @@
-export { SetupWhatYouSellScreen } from './SetupWhatYouSellScreen';

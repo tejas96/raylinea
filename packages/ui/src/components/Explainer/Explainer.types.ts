@@ -10,7 +10,7 @@ export type ExplainerPage = TranslatedText | ReactElement;
 
 export type ExplainerPlacement = 'top' | 'bottom' | 'left' | 'right';
 
-/** Why the ask opened or closed. On the phone a scroll that starts outside reads as `outside`. */
+/** Why the ask opened or closed. */
 export type ExplainerOpenReason =
   | 'trigger'
   | 'focus'
@@ -22,9 +22,8 @@ export type ExplainerOpenReason =
 
 /**
  * The box the bubble is capped, flipped and clamped inside — a phone shell, a `DetailPanel`, the
- * studio canvas. Platform-neutral like `CoachMarkAnchor`: the web half takes a ref, an element, a
- * selector or a function returning the element, the native half a ref to a view or a function
- * returning one; each narrows it at runtime. A function is read each time the bubble is placed, so
+ * studio canvas. It takes a ref, an element, a selector or a function returning the element, narrowed at
+ * runtime. A function is read each time the bubble is placed, so
  * it may find a box that did not exist when the ask rendered.
  */
 export type ExplainerBox = string | object | (() => object | null);
@@ -38,12 +37,11 @@ export type ExplainerBox = string | object | (() => object | null);
 export interface ExplainerTriggerProps {
   /** The control's press. */
   onPress: () => void;
-  /** Whether the bubble is open — `aria-expanded` on web, `accessibilityState.expanded` on native. */
+  /** Whether the bubble is open — `aria-expanded`. */
   expanded: boolean;
   /**
-   * Hands the control's own element to the ask, which returns focus to it on closing. The web also
-   * places the bubble against it and tells its keyboard focus from the bubble's; native places the
-   * bubble against the view that wraps the control.
+   * Hands the control's own element to the ask, which returns focus to it on closing. The ask also
+   * places the bubble against it and tells its keyboard focus from the bubble's.
    */
   ref?: (node: object | null) => void;
 }
@@ -78,8 +76,7 @@ export interface ExplainerBaseProps {
   within?: ExplainerBox;
   /**
    * `auto` (default) opens on hover wherever the pointer can hover — a capability, never a width
-   * — and hover is never the only way in (`N1`). A touch screen has no hover, so the
-   * native half never reads it.
+   * — and hover is never the only way in (`N1`).
    */
   hover?: 'auto' | boolean;
   /** Overrides the width cap; still clamped to the box minus its edge. */
@@ -100,8 +97,8 @@ export interface ExplainerBaseProps {
 }
 
 /**
- * A labelled information control that opens a small anchored bubble by TAP — the same object on
- * both platforms, never a sheet on one and a bubble on the other. It carries TEACHING only: how a
+ * A labelled information control that opens a small anchored bubble by TAP — never a
+ * sheet. It carries TEACHING only: how a
  * feature works, why a rule exists, what the product can read.
  *
  * What it may never hold: a tier, a source, a staleness state, a
@@ -110,6 +107,6 @@ export interface ExplainerBaseProps {
  * `Disclosure`, `MoneySummary` or their siblings is warned by name with its real home.
  *
  * Paging (`pages`, and the pager words a paged ask cannot be written without) is
- * `@raylinea/domain`'s `ExplainerPaging`, so both halves page by the one model.
+ * `@raylinea/domain`'s `ExplainerPaging`.
  */
 export type ExplainerProps = ExplainerBaseProps & ExplainerPaging<ExplainerPage>;

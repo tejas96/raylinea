@@ -1,5 +1,4 @@
 import {
-  type GroundPoint,
   type LegEnd,
   LINE_GAP_LEAST_M,
   type SteelPick,
@@ -15,7 +14,6 @@ import {
   legEndOf,
   length3,
   minus3,
-  plus3,
   pointOf,
   type SteelMade,
   type SteelRowMade,
@@ -276,14 +274,3 @@ export function legPullOf(
     ...rules,
   };
 }
-
-/** How far a finger moved over the floor goes along the row, and up the tilt of a foot's rafter. */
-export function pullOf(pull: SteelLegPull, from: GroundPoint, to: GroundPoint) {
-  const move: V3 = [to.east - from.east, to.north - from.north, 0];
-  const over = flat3([pull.up[0], pull.up[1], 0]);
-  return { along: dot3(move, pull.along), slide: dot3(move, over) / pull.flat };
-}
-
-/** Where a place along the row stands on the floor of a table, beside a line of its legs. */
-export const placeOnAxis = (axis: TableAxis, at: number): V3 =>
-  plus3(axis.origin, times3(axis.along, at));

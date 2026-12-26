@@ -30,8 +30,7 @@ interface WebTextBase extends TextProps {
 
 /**
  * `spokenOnly`: words for a screen reader alone — hidden from the eye, kept in the accessibility
- * tree. Web only: React Native has no off-screen text node, so a phone half gives the whole sentence
- * to the element the reader lands on (`accessibilityLabel`). It takes no `className`: a class that
+ * tree. It takes no `className`: a class that
  * sets position, size or margin would outrank the one rule and show the words.
  */
 type WebTextProps = WebTextBase &

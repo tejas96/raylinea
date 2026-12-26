@@ -1,25 +1,5 @@
 import type { TranslatedText } from '@raylinea/contracts';
-import type { ReactNode } from 'react';
-import type { FilterOption, FiltersButtonProps } from './FilterBar.types';
-import { optionIcon, optionValue } from './FilterBar.types';
-
-/** The one chip in the tab order — the chosen one, or the first when none is. */
-export function chosenChipIndex(options: FilterOption[], value: string | undefined): number {
-  return Math.max(
-    0,
-    options.findIndex((option) => optionValue(option) === value),
-  );
-}
-
-/** A facet set with one value toggled: taken out when it is in, added at the end when it is not. */
-export function toggledFacets(values: string[], toggled: string): string[] {
-  return values.includes(toggled) ? values.filter((x) => x !== toggled) : [...values, toggled];
-}
-
-/** A facet's glyph shows only while it is not selected — the tick takes its place. */
-export function facetGlyph(option: FilterOption, on: boolean): ReactNode {
-  return on ? undefined : optionIcon(option);
-}
+import type { FiltersButtonProps } from './FilterBar.types';
 
 /**
  * THE SQUARE HAS NO WORDS and the counter is a bare number, so the name is the whole sentence: left

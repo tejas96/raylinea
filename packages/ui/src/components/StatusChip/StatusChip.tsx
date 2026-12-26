@@ -14,7 +14,7 @@ import type { StatusChipProps } from './StatusChip.types';
 
 interface WebStatusChipProps extends StatusChipProps {
   className?: string;
-  /** Declared by the design system's own StatusChip contract, and by the native half. */
+  /** Declared by the design system's own StatusChip contract. */
   style?: CSSProperties;
 }
 

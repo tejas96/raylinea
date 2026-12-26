@@ -26,7 +26,7 @@ export interface DesignScreen {
 }
 
 /**
- * One design's own page, the web's and the phone's alike: the design, the site it
+ * One design's own page: the design, the site it
  * is for and who it is for. The studio's steps are read here as each is built.
  */
 export function useDesignScreen(designId: string): DesignScreen {

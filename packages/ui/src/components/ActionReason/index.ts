@@ -1,4 +1,3 @@
-export { ActionReason, renderActionReason } from './ActionReason';
-export { reasonText } from './ActionReason.logic';
+export { renderActionReason } from './ActionReason';
 export * from './ActionReason.types';
 export { ReasonExplainer } from './ReasonExplainer';

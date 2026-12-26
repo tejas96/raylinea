@@ -16,11 +16,11 @@ import { pausedWithNoValue, readOf } from './read';
 import { useSession } from './use-session';
 
 /**
- * Where a visitor belongs, answered once for both apps (Law 11): the web's gate and the phone's
- * guards read this and map it to their own routes. The decision is domain's (`landingFor`,
- * `setupStepOwed`); this adds the one fact they need from the server — where the company's setup
+ * Where a visitor belongs, answered once (Law 11): the web's gate reads this and maps
+ * it to its own routes. The decision is domain's (`landingFor`,
+ * `setupStepOwed`); this adds the one fact it needs from the server — where the company's setup
  * stands. It is read only for a person the api answers, and from the moment the session is known,
- * so the read runs while the sign-in beat plays. `phase` is handed in because each navigator
+ * so the read runs while the sign-in beat plays. `phase` is handed in because the gate
  * computes it once.
  *
  * The answer never goes stale by itself: only a step's answer changes it, and that answer replaces

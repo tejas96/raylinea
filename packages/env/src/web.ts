@@ -10,7 +10,7 @@
  * no error anywhere. That is exactly what the first version of this file did, and it was only
  * visible by grepping the built chunks.
  *
- * So the literal read lives in `apps/web/lib/env.ts`, inside code Next compiles, and this
+ * So the literal read lives in `apps/studio/lib/env.ts`, inside code Next compiles, and this
  * function owns the schema and the validation. The rule that survives: only the SOURCE of raw
  * values differs per platform — never the schema, never the validator.
  */
@@ -20,7 +20,7 @@ import { type WebEnv, webEnvSchema } from './schema/web';
 let cache: WebEnv | undefined;
 
 export function loadWebEnv(source: Record<string, string | undefined>): WebEnv {
-  if (!cache) cache = parseEnv(webEnvSchema, source, 'apps/web');
+  if (!cache) cache = parseEnv(webEnvSchema, source, 'apps/studio');
   return cache;
 }
 

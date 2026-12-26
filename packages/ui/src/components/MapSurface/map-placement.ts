@@ -23,7 +23,7 @@ export interface ResolvedPlacement {
 }
 
 interface PlacementInput {
-  /** True where the pointer is coarse. Always true on React Native. */
+  /** True where the pointer is coarse. */
   coarse: boolean;
   /** Whether the host supplied `onPlace` — a tap that goes nowhere is not an affordance. */
   canPlace: boolean;
@@ -164,7 +164,7 @@ export function pinReadingOf(
 
 /**
  * How far the pin's tip stands above the foot of its 44 target: the 24 glyph is centred in it
- * (10), and Lucide's pin ends 2 above its own box's foot. Both halves drop the pin by this much,
+ * (10), and Lucide's pin ends 2 above its own box's foot. The surface drops the pin by this much,
  * so the tip — not the target's foot — stands on the point the surface reports.
  */
 export const MAP_PIN_TIP = 12;

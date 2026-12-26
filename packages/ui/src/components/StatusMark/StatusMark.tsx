@@ -6,7 +6,7 @@ import { STATUS_GLYPH } from './StatusMark.types';
 
 interface WebStatusMarkProps extends StatusMarkProps {
   className?: string;
-  /** Mirrors `StatusMark.native.tsx`, which merges a caller style onto the container. */
+  /** Merged onto the container. */
   style?: CSSProperties;
 }
 
@@ -35,7 +35,7 @@ export function StatusMark({
           {glyph ?? <ShellGlyph name={STATUS_GLYPH[tone]} size="xs" tone="current" />}
         </span>
       ) : null}
-      {/* The word is its own element, as the phone's own `Text`: found and read as the word alone. */}
+      {/* The word is its own element: found and read as the word alone. */}
       <span className="hg-status-mark-label">{label}</span>
     </span>
   );

@@ -2,7 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { ReactNode } from 'react';
 import type { FieldOverrideWords } from './FieldOverride.types';
 
-/* The buttons' words and spoken names, one rule for both halves. A spoken name holds the visible
+/* The buttons' words and spoken names, one rule. A spoken name holds the visible
    words (WCAG 2.5.3) and names the field, so a screen reader hears WHICH field it restores; with
    no field name the visible words are the name. */
 

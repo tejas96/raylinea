@@ -2,7 +2,7 @@
  * `Calendar`'s and `DatePicker`'s own words (`packages/ui`'s `CalendarWords` and
  * `DatePickerWords`): the month arrows, the loading grid's name, an empty month's line, a day's
  * accessible name with its marker and its lock, and the field's empty words and popover name —
- * authored once for both platforms. A date arrives as the market writes it.
+ * authored once. A date arrives as the market writes it.
  */
 import type { Translator } from '../runtime';
 import { assembled } from './assembled';

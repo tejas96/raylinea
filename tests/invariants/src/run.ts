@@ -14,7 +14,6 @@ import { runTenancyInvariants } from './tenancy-rls';
 import { runTenantIdOnTheWire } from './tenant-id-on-the-wire';
 import { runTenantPin, runTenantPinCallSites } from './tenant-pin';
 import { runUiColourPairs } from './ui-colour-pairs';
-import { runUiHalvesShareParts } from './ui-halves-share-parts';
 import { runVocabularyCopies } from './vocabulary-copies';
 
 /**
@@ -40,7 +39,6 @@ async function main() {
   await runLanguageFonts(REPO_ROOT); // static — reads the BUILT i18n and theme packages
   runBiomePluginScopes(REPO_ROOT); // static — every lint plugin covers a place that exists
   runUiColourPairs(REPO_ROOT); // static — every colour ui sets on a background is a declared pair
-  runUiHalvesShareParts(REPO_ROOT); // static — a phone half draws the shared parts its web half does
   const url = env.DATABASE_ADMIN_URL ?? env.DATABASE_URL;
   if (!url) {
     // Fail CLOSED in CI: a skipped invariant that reports success is worse than no

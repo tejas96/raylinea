@@ -13,7 +13,7 @@ import {
 } from 'react';
 import type { I18nRuntime } from '../runtime';
 
-/** The one language surface a screen sees, identical on web and React Native. */
+/** The one language surface a screen sees. */
 export interface I18nControls {
   locale: UiLanguage;
   meta: LanguageFacts;
@@ -22,7 +22,7 @@ export interface I18nControls {
    * to say where a language nobody chose came from, and `locale` cannot tell it.
    */
   device: UiLanguage | null;
-  /** Async on BOTH platforms — the catalog is fetched. Never a synchronous variant on one. */
+  /** Async — the catalog is fetched. */
   setLocale(next: UiLanguage): Promise<void>;
   t: I18nRuntime['t'];
 }
@@ -71,7 +71,7 @@ export interface RaylineaI18nProviderProps {
 }
 
 /**
- * Wraps Lingui's own provider so both platforms get ONE API. Every switch goes through
+ * Wraps Lingui's own provider so every screen gets ONE API. Every switch goes through
  * here: a screen never calls `i18n.activate` itself, because a screen cannot know whether
  * the catalog it is activating has been fetched. The children never remount on a switch —
  * the catalog swaps on the same instance and Lingui re-renders what reads it — which is what

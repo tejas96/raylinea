@@ -23,7 +23,7 @@ import type {
   SitePlaceSearch,
 } from './SiteDetails.types';
 
-/* The inner parts' contracts (Law 7): both halves of a part take the one slice of the form's props. */
+/* The inner parts' contracts (Law 7): each part takes its one slice of the form's props. */
 export type SiteLocationFieldProps = Pick<
   SiteDetailsProps,
   'form' | 'search' | 'saving' | 'acts' | 'words'
@@ -51,12 +51,6 @@ export interface SiteBigMapProps extends Pick<SiteDetailsProps, 'form' | 'pin' |
   /** The bigger-map button: where focus lands once the layer has closed. */
   readonly focusAfter: FocusAfter;
 }
-
-/**
- * The form's measure where the room is wide, the approved frame's own: no layout token holds it.
- * `SiteDetails.css` states the same number for the web.
- */
-export const SITE_MEASURE = 720;
 
 /** The map field's height in each room, as the approved frame draws it. */
 export const SITE_MAP_HEIGHT: Readonly<Record<SiteDetailsProps['room'], number>> = {
@@ -154,26 +148,6 @@ export function placeListOf(
 /** The place Enter picks: the first one found. */
 export function firstPlaceOf(search: SitePlaceSearch): string | null {
   return search.kind === 'found' ? (search.places[0]?.placeId ?? null) : null;
-}
-
-/**
- * What one change put into a field: the text between what stayed at its start and at its end. A
- * phone reports no paste, so more than one character arriving at once is read as one.
- */
-export function insertedOf(previous: string, next: string): string {
-  let start = 0;
-  while (start < previous.length && start < next.length && previous[start] === next[start]) {
-    start += 1;
-  }
-  let kept = 0;
-  while (
-    kept < previous.length - start &&
-    kept < next.length - start &&
-    previous[previous.length - 1 - kept] === next[next.length - 1 - kept]
-  ) {
-    kept += 1;
-  }
-  return next.slice(start, next.length - kept);
 }
 
 export function areaOptionsOf(areas: readonly SiteAreaOption[]): SelectOption[] {

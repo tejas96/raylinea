@@ -5,14 +5,7 @@ import {
   UI_SOURCE_LOCALE,
   type UiLanguage,
 } from '@raylinea/contracts';
-import {
-  type FormatPack,
-  inLanguage,
-  type PackLabel,
-  type PackWordKind,
-  packWordOf,
-  withLatinDigits,
-} from '@raylinea/domain';
+import { inLanguage, type PackLabel, withLatinDigits } from '@raylinea/domain';
 import { loadCatalog, SOURCE_CATALOG } from './languages';
 
 /** A sentence as a copy module authors it: the id IS the English source text — THE CONVENTION. */
@@ -67,7 +60,7 @@ export interface I18nRuntime {
   /** The Lingui instance this mount owns — hand it to `<I18nProvider>`, never share it. */
   readonly i18n: I18n;
   readonly locale: UiLanguage;
-  /** Async because a catalog is fetched. Both platforms get the same signature. */
+  /** Async because a catalog is fetched. */
   setLocale(next: UiLanguage): Promise<void>;
   t(message: string | MessageRef, values?: Record<string, unknown>): TranslatedText;
 }
@@ -88,18 +81,6 @@ function wordsOf(
  */
 export function packWords(label: PackLabel, reader: UiLanguage): TranslatedText {
   return inLanguage(label, reader) as TranslatedText;
-}
-
-/**
- * A project's market word — a stage, a waited-on party, a wait's reason, a checklist row, an install
- * step — in the reader's language, minted as words like `packWords`; a key the pack does not
- * declare reads as the key itself, shown as sent.
- */
-export function projectPackWords(
-  pack: FormatPack,
-  reader: UiLanguage,
-): (kind: PackWordKind, key: string) => TranslatedText {
-  return (kind, key) => (packWordOf(pack, kind, key, reader) ?? key) as TranslatedText;
 }
 
 function translatorFor(i18n: I18n, locale: UiLanguage): Translator {

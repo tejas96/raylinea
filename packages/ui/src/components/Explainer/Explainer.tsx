@@ -1,4 +1,3 @@
-/// <reference lib="dom" />
 import type { CSSProperties, FocusEvent } from 'react';
 import { useEffect, useId, useMemo, useRef } from 'react';
 import { classNames } from '../../primitives/class-names';

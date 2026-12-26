@@ -8,7 +8,7 @@ import { FormatContext, useFormat } from './market-context';
  * Wrap the app once; every component that renders a figure or a date reads
  * from it. A market overrides by supplying a pack here, never by editing a component.
  *
- * It renders no markup of its own on either platform, so the two halves are the same provider.
+ * It renders no markup of its own.
  */
 export function MarketProvider({ pack, language, format, children }: MarketProviderProps) {
   const value = useMemo(() => format ?? createFormat(pack, language), [pack, language, format]);
@@ -21,4 +21,4 @@ MarketProvider.useFormat = useFormat;
 MarketProvider.createFormat = createFormat;
 MarketProvider.IN_FORMATS = IN_FORMATS;
 
-export { createFormat, IN_FORMATS, useFormat };
+export { useFormat };

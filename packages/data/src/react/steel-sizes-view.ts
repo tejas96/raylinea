@@ -1,7 +1,5 @@
 import type { LegEnd, SteelBarKind, SteelPick, SteelRowNumber, SteelSize } from '@raylinea/domain';
 
-export type { SteelPartName } from '@raylinea/domain';
-
 /**
  * The sizes on the steel, as the step hands them to the page: each size a person may
  * read off the steel, at its world points, in the order a person looks at them, and what a tap on it

@@ -2,7 +2,6 @@ import type { TranslatedText } from '@raylinea/contracts';
 import {
   Children,
   createContext,
-  createElement,
   isValidElement,
   type ReactElement,
   type ReactNode,
@@ -15,7 +14,6 @@ import type {
   FactDensity,
   FactForm,
   FactInkKind,
-  FactInkProps,
   FactReason,
   FactRowForm,
   FactRowProps,
@@ -67,16 +65,6 @@ export function factWantsLead(
   longAt: number = FACT_LONG_AT,
 ): boolean {
   return rowShape(props, longAt).declaredLong;
-}
-
-export const isWords = (node: ReactNode): node is string | number =>
-  typeof node === 'string' || typeof node === 'number';
-
-/** A flow row's value as one run of words — the list joined — or `null` when it holds a node. */
-export function flowWords(value: ReactNode, items: ReactNode[] | null): string | null {
-  if (items !== null && items.length > 0)
-    return items.every(isWords) ? items.join(FACT_JOIN) : null;
-  return isWords(value) ? String(value) : null;
 }
 
 /** The floor answers for a box too small to hold a pair — never for one not laid out (`null`). */
@@ -252,13 +240,4 @@ export const FactGroundProvider = FactGroundContext.Provider;
 
 export function useFactGround(): FactGround {
   return useContext(FactGroundContext);
-}
-
-/**
- * The ground a fact row is rendered on. `Banner` wraps its body in this, so a fact row on a tinted
- * strip takes the banner's ink — label and value both `currentColor`, separated by weight.
- */
-export function FactInk({ ink = 'inherit', children }: FactInkProps) {
-  const outer = useFactGround();
-  return createElement(FactGroundProvider, { value: { ...outer, ink } }, children);
 }

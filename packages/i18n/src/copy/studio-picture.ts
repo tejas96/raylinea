@@ -149,5 +149,3 @@ export function studioPictureWords(t: T) {
     ownSay: (say: OwnPictureSay): TranslatedText => t(SAY[say]),
   };
 }
-
-export type StudioPictureWords = ReturnType<typeof studioPictureWords>;

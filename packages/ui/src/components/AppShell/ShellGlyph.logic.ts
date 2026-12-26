@@ -1,7 +1,6 @@
-import type { StandingDestination } from '@raylinea/domain';
-import type { ShellGlyphName, ShellGlyphSize } from './AppShell.types';
+import type { ShellGlyphSize } from './AppShell.types';
 
-/** Each size in px/dp — OneOhm's web steps (`size-3` … `size-8`), one table for both halves. */
+/** Each size in px — OneOhm's web steps (`size-3` … `size-8`). */
 export const GLYPH_SIZE: Record<ShellGlyphSize, number> = {
   xs: 12,
   dense: 14,
@@ -14,17 +13,6 @@ export const GLYPH_SIZE: Record<ShellGlyphSize, number> = {
 
 /** Lucide's own stroke, on its 24 box, at every size: one weight across the product. */
 export const GLYPH_STROKE = 2;
-
-/** Which shape stands for which standing destination — the export's choice, drawn by both shells. */
-export const DESTINATION_GLYPH: Record<StandingDestination, ShellGlyphName> = {
-  home: 'house',
-  leads: 'people',
-  proposals: 'document',
-  projects: 'board',
-  people: 'pair',
-  campaigns: 'megaphone',
-  more: 'dots',
-};
 
 /**
  * The step nearest a size in px — for a part whose glyph follows its own type size; a tie goes down.

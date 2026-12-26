@@ -22,7 +22,7 @@ const InverterIcon = Lucide.createLucideIcon({
 });
 
 /**
- * Every icon `packages/ui` draws, for both halves: Lucide's, and the ones it lacks drawn
+ * Every icon `packages/ui` draws: Lucide's, and the ones it lacks drawn
  * in its style (24 box, 2 stroke, round ends). Named for the shape, never the product word it
  * stands for — the caller picks which shape means what.
  */

@@ -26,30 +26,10 @@ const TOKENS = 'packages/theme/dist/tokens.json';
  * outlive its reason.
  */
 const NOT_ONE_COLOUR = new Map([
-  ['hg-doc-brand', "the tenant's colour — the engine checks it when it is saved"],
-  ['hg-doc-band-text', "the ink chosen for the tenant's colour by the same engine"],
-  ['tenant-mark', "the tenant's colour on its monogram — the same engine"],
-  ['tenant-mark-on', "the ink chosen for the tenant's colour — the same engine"],
   ['gradient-brand', 'the brand light on a line, a bar, a disc or a ring — no words sit on it'],
-  [
-    'panel-glow',
-    'the solar-glass hero: --panel to --panel-deep under the brand light; its words are on-panel pairs, measured at both ends',
-  ],
-  [
-    'glass',
-    'the card colour let through over the page (base.css): words on it are measured on both ends, on --surface and on --canvas, and field mode makes it solid',
-  ],
-  [
-    'hg-ground-fill',
-    "a pinned part's fill: its holder's own, glass or the ground (Ground.css) — its words are measured on the ground beneath",
-  ],
   [
     'hg-icon-circle-color',
     "Card's icon circle: a tone the caller picks over a wash of itself — not held, review",
-  ],
-  [
-    'hg-record-avatar-tone',
-    "a record's avatar: a tone the caller picks over a wash of itself — not held, review",
   ],
 ]);
 

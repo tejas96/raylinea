@@ -71,7 +71,7 @@ The phone number is the account's main key today. These must change before OTP c
   `login-reducer.ts`, the invite landing's code step (`invite-landing.ts`, `invite-join.ts`),
   `packages/data/src/auth/repository.ts`, the session store, `packages/contracts/src/auth.ts`
   and the OpenAPI file.
-- The web has a sign-in page with the phone code and Google (`apps/web/app/(door)/login/page.tsx`),
+- The web has a sign-in page with the phone code and Google (`apps/studio/app/(door)/login/page.tsx`),
   and the phone app has the same door. Both lose their code step.
 
 Customer and lead phone numbers (CRM, proposals, customer link, payments) are separate. They stay.
@@ -170,8 +170,8 @@ With a copied link, **the link itself is the invite**. Anyone who holds it can j
 | `NEXT_PUBLIC_FIREBASE_PROJECT_ID` | web | Same value as `FIREBASE_PROJECT_ID` |
 | `NEXT_PUBLIC_FIREBASE_APP_ID` | web | From the Firebase web app config |
 
-The web values go in `apps/web/.env.local`, because Next reads env files from `apps/web` only.
-Each new key also needs its schema: `packages/env/src/schema/api.ts` and `apps/web/lib/env.ts`.
+The web values go in `apps/studio/.env.local`, because Next reads env files from `apps/studio` only.
+Each new key also needs its schema: `packages/env/src/schema/api.ts` and `apps/studio/lib/env.ts`.
 
 **Remove from `.env.example`** (and from the env schemas and CI):
 

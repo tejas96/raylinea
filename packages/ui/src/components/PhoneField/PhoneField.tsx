@@ -6,17 +6,12 @@ import { useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
 import { classNames } from '../../primitives/class-names';
 import { fieldBox } from '../../primitives/FieldBox';
 import { useFormat } from '../MarketProvider';
-import type { PhoneFieldProps, PhoneValueProps } from './PhoneField.types';
+import type { PhoneFieldProps } from './PhoneField.types';
 
 interface WebPhoneFieldProps extends PhoneFieldProps {
   className?: string;
   style?: CSSProperties;
 }
-interface WebPhoneValueProps extends PhoneValueProps {
-  className?: string;
-  style?: CSSProperties;
-}
-
 /**
  * A phone number, entered. The dial code is a FIXED PREFIX beside the digits rather than characters
  * inside them: a person typing their own number does not type their country's code, and a code that
@@ -109,26 +104,6 @@ export function PhoneField({
       {/* The grouping is the pack's, so a screen never restates it — this span exists only to keep
           the digits' count reachable to a screen reader as one number rather than as groups. */}
       <span className="hg-spoken-only">{mkt.phone(value)}</span>
-    </div>
-  );
-}
-
-/**
- * A phone number, shown. The read-only half — a labelled value, grouped and monospaced, with one
- * sentence saying where it came from.
- *
- * NOT a disabled `PhoneField`: disabled is never the only signal (`N4`), and a greyed field reads
- * as *editable, later*. A value that cannot be edited is drawn as a value.
- */
-export function PhoneValue({ label, value, note, id, className, style }: WebPhoneValueProps) {
-  const mkt = useFormat();
-
-  return (
-    <div className={classNames('hg-phone-value', className)} style={style} id={id}>
-      {/* Label and number are adjacent text, read in order — no ARIA plumbing earns its place. */}
-      <span className="hg-phone-value-label hg-overline">{label}</span>
-      <span className="hg-phone-value-number">{mkt.phone(value)}</span>
-      {note === undefined ? null : <p className="hg-phone-value-note">{note}</p>}
     </div>
   );
 }

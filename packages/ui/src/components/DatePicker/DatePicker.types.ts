@@ -62,16 +62,6 @@ export type CalendarState = 'ready' | 'loading' | 'empty';
 
 export type CalendarDensity = 'expressive' | 'functional';
 
-/**
- * The market facts a date is made of — `date`, `monthYear`, `firstDayOfWeek`, `monthNames`,
- * `weekdayNames` — are `utils/format`'s, reached through `MarketProvider`'s `useFormat()`. This
- * folder declared its own copy of that contract while no provider existed; it is re-exported here
- * so the calendar's own files keep one import, but there is only ONE declaration.
- *
- * A screen never supplies the week start as a prop — supply a pack to `MarketProvider`.
- */
-export type { MarketFormat } from '../../utils/format';
-
 export interface CalendarProps {
   /** Every word the calendar says on its own — see `CalendarWords`. */
   words: CalendarWords;
@@ -131,7 +121,7 @@ export interface DatePickerProps
   error?: TranslatedText;
 }
 
-/* The inner parts' contracts (Law 7): both halves of a part implement the one interface. */
+/* The inner parts' contracts (Law 7). */
 
 export interface CalendarCellProps {
   date: Date;

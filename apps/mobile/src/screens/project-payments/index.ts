@@ -1,1 +1,0 @@
-export { ProjectPaymentsScreen } from './ProjectPaymentsScreen';

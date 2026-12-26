@@ -30,7 +30,7 @@ const coneHalfDeg = (zoom: number) => roadAcrossDeg(zoom) / 2;
 /**
  * What the road view draws on a street photo, for a look of the provider's viewer
  * (`use-road-view.ts`): the screen hears the viewer turn on every frame and asks here where the
- * design lands, so the camera's sums stay in one place for both platforms.
+ * design lands, so the camera's sums stay in one place.
  */
 export function roadDrawOf(input: {
   readonly photo: RoadPhoto | null;

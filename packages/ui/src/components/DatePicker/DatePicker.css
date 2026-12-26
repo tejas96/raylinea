@@ -1,8 +1,7 @@
 /* DatePicker — the borderless field and the e4 popover that holds the Calendar.
 
-   The popover is as wide as its calendar and stands inside the nearest edge that would cut it; the
-   native half renders the calendar inline, where nothing floats. The trigger is a well
-   like every other field: the FieldBox primitive draws its ground and its rings. */
+   The popover is as wide as its calendar and stands inside the nearest edge that would cut it.
+   The trigger is a well like every other field: the FieldBox primitive draws its ground and its rings. */
 
 .hg-date-picker {
   position: relative;

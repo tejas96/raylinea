@@ -17,8 +17,7 @@ export const SPACING = {
 } as const;
 
 /**
- * Layout sizes. A safe-area inset is never a token: the web reads `env(safe-area-inset-*)` and the
- * phone reads `react-native-safe-area-context`.
+ * Layout sizes. A safe-area inset is never a token: CSS reads `env(safe-area-inset-*)`.
  */
 export const LAYOUT = {
   'screen-pad-mobile': 20,
@@ -125,7 +124,7 @@ export interface Shadow {
   readonly y: number;
   readonly blur: number;
   readonly spread: number;
-  /** An rgb triple and its opacity, so one shadow serves CSS and the phone. */
+  /** An rgb triple and its opacity. */
   readonly rgb: readonly [number, number, number];
   readonly opacity: number;
 }

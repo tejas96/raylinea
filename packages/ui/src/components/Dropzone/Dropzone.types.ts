@@ -14,25 +14,22 @@ export interface DropzoneFile {
 /**
  * A file the user picked.
  *
- * The DS hands back the DOM `File`, which does not exist on React Native, so the shared contract
- * carries the facts both platforms can supply plus the platform's own handle beside them. Cast
- * `source` at the edge that consumes it — a `File` on web, the picker's asset on native.
+ * The contract carries the file's facts plus its own handle beside them. Cast `source` at the edge
+ * that consumes it — a `File` on web.
  */
 export interface PickedFile {
   name: string;
-  /** Bytes, where the platform reports it. */
+  /** Bytes, where the browser reports it. */
   size?: number;
-  /** MIME type, where the platform reports it. */
+  /** MIME type, where the browser reports it. */
   type?: string;
-  /** An asset URI on native; an object URL on web when one was made. */
-  uri?: string;
-  /** The platform's own handle. */
+  /** The file's own handle. */
   source: unknown;
 }
 
 /** What the line under the label names: whether the surface takes a drop, what it takes, its ceiling. */
 export interface DropzoneBrowseFacts {
-  /** A drop target — the web; a phone has none and only browses. */
+  /** A drop target; else it only browses. */
   readonly drop: boolean;
   readonly kind: 'image' | 'pdf';
   readonly maxSizeMB: number;
@@ -145,13 +142,6 @@ export interface DropzoneProps {
   heldNoun?: TranslatedText;
   /** Its plural. Without it the singular names any count. */
   heldNounPlural?: TranslatedText;
-  /**
-   * **Native only, and the one prop this port adds.** React Native has no file input, and a picker
-   * needs a native module `@raylinea/ui` must not depend on. The native half calls this when the
-   * capture surface is pressed; the app opens its own picker and hands the result back through
-   * `onFiles`. The web half ignores it — its `<input type="file">` is already the picker.
-   */
-  onRequestFiles?: () => void;
   density?: 'expressive' | 'functional';
   disabled?: boolean;
 }

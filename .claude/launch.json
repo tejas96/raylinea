@@ -2,11 +2,11 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "web",
+      "name": "studio",
       "runtimeExecutable": "bash",
       "runtimeArgs": [
         "-c",
-        "lsof -ti tcp:3002 -sTCP:LISTEN >/dev/null && { echo 'port 3002 is busy: reuse that server, or free it with clean-dev-ports'; exit 1; }; log=\"$(git rev-parse --show-toplevel)/.qa/web.log\"; mkdir -p \"${log%/*}\"; exec > >(tee \"$log\") 2>&1; exec pnpm --filter @raylinea/web dev"
+        "lsof -ti tcp:3002 -sTCP:LISTEN >/dev/null && { echo 'port 3002 is busy: reuse that server, or free it with clean-dev-ports'; exit 1; }; log=\"$(git rev-parse --show-toplevel)/.qa/studio.log\"; mkdir -p \"${log%/*}\"; exec > >(tee \"$log\") 2>&1; exec pnpm --filter @raylinea/studio-app dev"
       ],
       "port": 3002
     },
@@ -20,11 +20,11 @@
       "port": 3003
     },
     {
-      "name": "web-built",
+      "name": "studio-built",
       "runtimeExecutable": "bash",
       "runtimeArgs": [
         "-c",
-        "lsof -ti tcp:3002 -sTCP:LISTEN >/dev/null && { echo 'port 3002 is busy: reuse that server, or free it with clean-dev-ports'; exit 1; }; log=\"$(git rev-parse --show-toplevel)/.qa/web.log\"; mkdir -p \"${log%/*}\"; exec > >(tee \"$log\") 2>&1; pnpm --filter @raylinea/web build && exec pnpm --filter @raylinea/web start"
+        "lsof -ti tcp:3002 -sTCP:LISTEN >/dev/null && { echo 'port 3002 is busy: reuse that server, or free it with clean-dev-ports'; exit 1; }; log=\"$(git rev-parse --show-toplevel)/.qa/studio.log\"; mkdir -p \"${log%/*}\"; exec > >(tee \"$log\") 2>&1; pnpm --filter @raylinea/studio-app build && exec pnpm --filter @raylinea/studio-app start"
       ],
       "port": 3002
     },
@@ -47,15 +47,6 @@
       "port": 8084
     },
     {
-      "name": "mobile-metro",
-      "runtimeExecutable": "bash",
-      "runtimeArgs": [
-        "-c",
-        "lsof -ti tcp:8081 -sTCP:LISTEN >/dev/null && { echo 'port 8081 is busy: reuse that server, or free it with clean-dev-ports'; exit 1; }; log=\"$(git rev-parse --show-toplevel)/.qa/metro.log\"; mkdir -p \"${log%/*}\"; exec > >(tee \"$log\") 2>&1; exec pnpm --filter @raylinea/mobile start"
-      ],
-      "port": 8081
-    },
-    {
       "name": "worker",
       "runtimeExecutable": "bash",
       "runtimeArgs": [
@@ -68,17 +59,8 @@
       "runtimeExecutable": "bash",
       "runtimeArgs": [
         "-c",
-        "root=$(git rev-parse --show-toplevel); for port in 3002 8084 8081; do pids=$(lsof -ti tcp:$port -sTCP:LISTEN); [ -z \"$pids\" ] && { echo \"port $port: free\"; continue; }; for pid in $pids; do cwd=$(lsof -a -p $pid -d cwd -Fn | sed -n 's/^n//p'); case \"$cwd/\" in \"$root\"/*) echo \"port $port: Raylinea's own server (pid $pid) — reuse it, or stop it through its preview or ask the owner\";; *) echo \"port $port: stopping foreign pid $pid ($cwd)\"; kill $pid;; esac; done; done"
+        "root=$(git rev-parse --show-toplevel); for port in 3002 8084; do pids=$(lsof -ti tcp:$port -sTCP:LISTEN); [ -z \"$pids\" ] && { echo \"port $port: free\"; continue; }; for pid in $pids; do cwd=$(lsof -a -p $pid -d cwd -Fn | sed -n 's/^n//p'); case \"$cwd/\" in \"$root\"/*) echo \"port $port: Raylinea's own server (pid $pid) — reuse it, or stop it through its preview or ask the owner\";; *) echo \"port $port: stopping foreign pid $pid ($cwd)\"; kill $pid;; esac; done; done"
       ]
-    },
-    {
-      "name": "android-emulator",
-      "runtimeExecutable": "bash",
-      "runtimeArgs": [
-        "-c",
-        "prev=''; restore() { if [ \"$prev\" = null ] || [ -z \"$prev\" ]; then adb -s emulator-5554 shell settings delete secure stylus_handwriting_enabled; else adb -s emulator-5554 shell settings put secure stylus_handwriting_enabled \"$prev\"; fi; adb -s emulator-5554 emu kill; }; trap restore EXIT; emulator -avd Pixel_8_API_36 -port 5554 -cores 2 -memory 4096 -gpu host & pid=$!; adb -s emulator-5554 wait-for-device; until [ \"$(adb -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d '\\r')\" = 1 ]; do sleep 2; done; prev=$(adb -s emulator-5554 shell settings get secure stylus_handwriting_enabled | tr -d '\\r'); echo \"stylus_handwriting_enabled was $prev; off for this run\"; adb -s emulator-5554 shell settings put secure stylus_handwriting_enabled 0; adb -s emulator-5554 shell am force-stop com.google.android.inputmethod.latin; adb -s emulator-5554 reverse tcp:9000 tcp:9000; echo 'emulator up: Gboard stylus handwriting off, port 9000 reversed'; wait $pid"
-      ],
-      "port": 5554
     }
   ]
 }

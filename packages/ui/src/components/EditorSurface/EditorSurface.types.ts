@@ -15,7 +15,7 @@ import type { SurfaceRead } from '../UnavailableNote/UnavailableNote.types';
  * The **desktop** form. `"panel"` (default) is an edge `DetailPanel` — the editor case, where the
  * record or canvas beside it stays in view. `"modal"` is a centred `Modal` — the decision case
  * (cancel confirm, waive, reversal, typed denial), where nothing is being browsed alongside. The
- * mobile half is the same `Sheet` either way: the phone answer does not change.
+ * narrow form is the same `Sheet` either way.
  *
  * `modal={false}` is not honoured under `desktop="modal"` — a decision that must be answered cannot
  * have a live page behind it.

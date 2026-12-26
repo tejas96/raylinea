@@ -1,4 +1,4 @@
-# @raylinea/i18n — ONE Lingui catalog (EN/HI/MR) for Next.js AND bare RN
+# @raylinea/i18n — ONE Lingui catalog (EN/HI/MR) for Next.js
 
 ## What lives here / what must never live here
 
@@ -18,24 +18,21 @@ src/index.ts                  REACT-FREE root — re-exports the runtime, metada
 src/runtime.ts                createI18nRuntime, createTranslator
 src/languages.ts              the picker's options + the statically-imported source catalog
 src/catalog-loader.ts         web: one import() chunk per language
-src/catalog-loader.native.ts  RN: static imports — Metro substitutes it, because `import()`
-                              cannot lazy-load on the phone
-src/react/                    the ONE provider and hooks both platforms use
-src/rn/                       Hermes Intl polyfills — global side effects, own entry
+src/react/                    the ONE provider and hooks
 ```
 
 Entries: `.` (React-free: `createI18nRuntime` for a mount, `createTranslator` for server or
-background work), `./react` (provider and hooks), `./rn` (Hermes polyfills that install globals).
+background work), `./react` (provider and hooks).
 
 ## Commands
 
 ```
-pnpm --filter @raylinea/i18n extract | build | typecheck   # extract sweeps web, mobile and ui
+pnpm --filter @raylinea/i18n extract | build | typecheck   # extract sweeps the studio, its app and ui
 ```
 
 ## Local conventions
 
-- **THE CONVENTION: `t(COPY.key, values)` with a descriptor from `src/copy/`**, both platforms.
+- **THE CONVENTION: `t(COPY.key, values)` with a descriptor from `src/copy/`**.
   The descriptor's id is the English string, so the first paint is right before any catalog loads.
 - **The language SET is not written here:** `LANGUAGES` (code, own name, direction) is authored
   in `packages/domain/src/format/languages.ts`.

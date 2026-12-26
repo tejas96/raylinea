@@ -7,8 +7,6 @@ dist/
 build/
 .next/
 out/
-# A web route carries one of those names (`/proposals/<id>/build`): a route folder is source.
-!apps/web/app/**/build/
 .turbo/
 *.tsbuildinfo
 
@@ -30,18 +28,6 @@ pnpm-debug.log*
 .vscode/*
 !.vscode/settings.json
 !.vscode/extensions.json
-
-# React Native
-apps/mobile/ios/Pods/
-apps/mobile/ios/build/
-apps/mobile/android/build/
-apps/mobile/android/app/build/
-apps/mobile/android/.gradle/
-apps/mobile/android/local.properties
-apps/mobile/vendor/
-apps/mobile/.bundle/config
-*.xcuserdata
-*.xcworkspace/xcuserdata/
 
 # The QA seed's run output (Playwright is its runner).
 test-results/

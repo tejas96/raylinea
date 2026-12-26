@@ -24,7 +24,7 @@ import type {
 } from './CatalogImport.types';
 
 /**
- * What both halves draw from a row: its card or its list line. Pure: no markup, no
+ * What is drawn from a row: its card or its list line. Pure: no markup, no
  * data access.
  */
 

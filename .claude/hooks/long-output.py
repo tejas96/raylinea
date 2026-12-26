@@ -18,7 +18,7 @@ LONG = re.compile(
     + r"(?:" + PNPM + r"(?:check(?::all)?|test|test:unit|test:coverage|test:watch|lint|build|typecheck"
     + r"|turbo\s+(?:build|test|typecheck)"
     + r"|(?:--filter[=\s]|-F\s+)\S+\s+(?:run\s+)?"
-    + r"(?:build|typecheck|test|seed|ios|android|exec\s+vitest))(?![\w:-])"
+    + r"(?:build|typecheck|test|seed|exec\s+vitest))(?![\w:-])"
     + r"|vitest\s+run\b|pnpm\s+(?:exec\s+)?vitest\b"
     + r"|adb\s+(?:-s\s+\S+\s+)?logcat\b|xcrun\s+simctl\s+spawn\s+\S+\s+log\s+show\b)",
 )

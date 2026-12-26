@@ -9,7 +9,6 @@ export type StatusTone = Tone;
 /**
  * The non-colour channel: each tone carries its own GLYPH — a Lucide mark drawn by `ShellGlyph`, so two states never
  * differ by hue alone — not for colourblind users, not in sunlight, not in grayscale print.
- * One declaration for both platforms.
  */
 export const STATUS_GLYPH: Record<StatusTone, ShellGlyphName> = {
   neutral: 'dot',

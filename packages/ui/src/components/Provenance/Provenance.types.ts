@@ -12,9 +12,8 @@ import type {
 } from '@raylinea/domain';
 
 /**
- * A mark colour, named as a DS colour token rather than as a CSS colour string — the web half
- * resolves it to `var(--<token>)`, the native half to `colors[<token>]`. One vocabulary,
- * both platforms, and no raw colour can enter through a caller's tier.
+ * A mark colour, named as a DS colour token rather than as a CSS colour string — it
+ * resolves to `var(--<token>)`. One vocabulary, and no raw colour can enter through a caller's tier.
  */
 export type ProvenanceMarkToken =
   | 'success'
@@ -116,13 +115,5 @@ export interface ProvenanceProps {
   size?: number;
   align?: ProvenanceAlign;
   inline?: boolean;
-  emphasis?: ProvenanceEmphasis;
-}
-
-/** The tier alone — always its visible word, never a dot alone. */
-export interface ProvenanceTierProps {
-  tier?: ProvenanceTierSpec;
-  /** 12 (default) or 13. Never below 12 — the type floor. */
-  size?: number;
   emphasis?: ProvenanceEmphasis;
 }

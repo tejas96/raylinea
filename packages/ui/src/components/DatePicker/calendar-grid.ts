@@ -77,12 +77,6 @@ export function monthAfter(view: Date, by: -1 | 1): Date {
 /** The loading grid holds five weeks of cells, so nothing reflows when the month lands. */
 export const SKELETON_CELLS = 35;
 
-/** The weekday name for a date, in the market's column order. */
-export function weekdayOf(d: Date, longNames: string[], firstDayOfWeek: number): string {
-  const startIdx = firstDayOfWeek % 7;
-  return longNames[(d.getDay() - startIdx + 7) % 7] ?? '';
-}
-
 export interface MonthGrid {
   /** The month's cells in the market's column order, leading blanks included. */
   cells: Array<Date | null>;

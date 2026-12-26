@@ -1,32 +1,8 @@
 import type { Messages } from '@lingui/core';
-import {
-  LANGUAGES,
-  type TranslatedText,
-  UI_LANGUAGES,
-  type UI_SOURCE_LOCALE,
-  type UiLanguage,
-} from '@raylinea/contracts';
-import { namedInItself } from './copy/assembled';
+import type { UI_SOURCE_LOCALE, UiLanguage } from '@raylinea/contracts';
 import { messages as sourceMessages } from './locales/en/messages';
 
-/**
- * Re-exported so nothing above this file knows there are two implementations. The web half
- * code-splits; the `.native.ts` half Metro substitutes does a lookup. Same signature.
- */
 export { loadCatalog } from './catalog-loader';
-
-/** Every language a picker offers, each named in itself and tagged for a screen reader. */
-export function languageOptions(): readonly {
-  readonly value: UiLanguage;
-  readonly label: TranslatedText;
-  readonly lang: string;
-}[] {
-  return UI_LANGUAGES.map((value) => ({
-    value,
-    label: namedInItself(LANGUAGES[value].endonym),
-    lang: value,
-  }));
-}
 
 /**
  * The SOURCE catalog, statically imported so a runtime can be built synchronously with real

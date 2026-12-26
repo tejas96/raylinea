@@ -172,7 +172,6 @@ function KindFix({ card, words, leaveOut }: FixProps) {
         <Select
           ariaLabel={pick ? words.whichProduct : words.kindLabel}
           placeholder={pick ? words.chooseProduct : words.chooseKind}
-          closeLabel={words.closeList}
           options={[...card.options]}
           density="functional"
           disabled={card.busy}

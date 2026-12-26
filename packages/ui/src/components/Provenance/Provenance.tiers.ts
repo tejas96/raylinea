@@ -1,4 +1,4 @@
-/* Provenance's marks and its resolver — platform-neutral, so both halves and Charts read the same
+/* Provenance's marks and its resolver, so the label and Charts read the same
    mark tokens. The WORDS are not here: they arrive from the consumer (`Provenance.words.ts`).
 
    THE TIER SET IS CLOSED. A caller's own word is prose beside the tier — `source`.

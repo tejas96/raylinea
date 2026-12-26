@@ -1,3 +1,3 @@
-export { Provenance, ProvenanceTier, renderProvenance } from './Provenance';
+export { renderProvenance } from './Provenance';
 export * from './Provenance.types';
-export { ProvenanceWordsProvider, useProvenanceWords } from './Provenance.words';
+export { ProvenanceWordsProvider } from './Provenance.words';

@@ -1,8 +1,8 @@
 import type { GroundPoint, ModelPoint, ScreenPoint, Way } from '@raylinea/domain';
 
 /**
- * What the studio's camera asks the scene, as shapes alone: the phone's bundle reads the studio's view
- * model, never the sums behind these (`pointed-at.ts`, `use-pointing.ts`).
+ * What the studio's camera asks the scene, as shapes alone: a reader of the studio's view
+ * model never bundles the sums behind these (`pointed-at.ts`, `use-pointing.ts`).
  */
 
 /** Where a world point (east, north, up) falls on the screen; `null` behind the eye. */

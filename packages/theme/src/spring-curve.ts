@@ -1,7 +1,6 @@
 /**
  * A spring token as the web can play it: CSS has no spring, so its step response is sampled into a
- * `linear()` timing curve, and the time it takes to settle becomes its duration. The phone hands
- * the same token to `Animated.spring`, so both halves move on one spring.
+ * `linear()` timing curve, and the time it takes to settle becomes its duration.
  */
 interface Spring {
   readonly stiffness: number;

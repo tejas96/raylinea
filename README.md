@@ -47,18 +47,18 @@ authoritative doc for that layer; this table is only the index.
 | Path | What it is | Commands doc |
 |---|---|---|
 | `apps/api` | NestJS modular monolith — the only tenant-facing HTTP surface | [apps/api/CLAUDE.md](apps/api/CLAUDE.md) |
-| `apps/web` | Next.js App Router — pure frontend/BFF, no domain logic | [apps/web/CLAUDE.md](apps/web/CLAUDE.md) |
+| `apps/studio` | Next.js app that runs the 3D studio alone: sign-in, a small home, the design's routes | [apps/studio/CLAUDE.md](apps/studio/CLAUDE.md) |
 | `apps/site` | Standalone public Next.js website with its own design and no backend | [apps/site/CLAUDE.md](apps/site/CLAUDE.md) |
-| `apps/mobile` | Bare React Native (iOS + Android), no Expo — field-first app | [apps/mobile/CLAUDE.md](apps/mobile/CLAUDE.md) |
 | `apps/worker` | NestJS standalone worker — durable orchestration (Temporal) + heavy compute | [apps/worker/CLAUDE.md](apps/worker/CLAUDE.md) |
 | `packages/contracts` | ts-rest + Zod API contracts — the single source of truth for the API surface | [packages/contracts/CLAUDE.md](packages/contracts/CLAUDE.md) |
-| `packages/data` | Frontend SDK — the **only** data path for web + mobile: transport, ts-rest client, repositories, session, React Query adapter | [packages/data/CLAUDE.md](packages/data/CLAUDE.md) |
+| `packages/data` | Frontend SDK — the **only** data path for the frontends: transport, ts-rest client, repositories, session, React Query adapter | [packages/data/CLAUDE.md](packages/data/CLAUDE.md) |
 | `packages/db` | Drizzle schema + append-only SQL migrations + RLS/tenancy — `0001` is the market pack; the identity spine follows | [packages/db/CLAUDE.md](packages/db/CLAUDE.md) |
 | `packages/domain` | Pure, isomorphic domain logic (formatters, policy, invariants) — bottom of the graph | [packages/domain/CLAUDE.md](packages/domain/CLAUDE.md) |
 | `packages/env` | The **only** package allowed to read a raw environment source | [packages/env/CLAUDE.md](packages/env/CLAUDE.md) |
-| `packages/i18n` | One Lingui catalog (EN/HI/MR) shared by web + mobile | [packages/i18n/CLAUDE.md](packages/i18n/CLAUDE.md) |
-| `packages/theme` | Tokens, semantic layer and the RN theme object — GENERATED from the live design system, never hand-edited | — |
-| `packages/ui` | The design system, BOTH platforms: one folder per component as `<Name>.tsx` (web) + `<Name>.native.tsx` (RN) over one shared `<Name>.types.ts` | — |
+| `packages/i18n` | One Lingui catalog (EN/HI/MR) for the frontends | [packages/i18n/CLAUDE.md](packages/i18n/CLAUDE.md) |
+| `packages/studio` | The 3D design studio as a React package any app can mount | [packages/studio/CLAUDE.md](packages/studio/CLAUDE.md) |
+| `packages/theme` | Tokens, semantic layer and the theme object — GENERATED from the live design system, never hand-edited | — |
+| `packages/ui` | The web design system: one folder per component, `<Name>.tsx` over its `<Name>.types.ts` | — |
 | `tests/invariants` | Cross-cutting invariant checks (tenancy, enum parity, schema parity, format rendering) against real state | [tests/invariants/CLAUDE.md](tests/invariants/CLAUDE.md) |
 | `tests/qa-seed` | Makes the QA companies live QA signs in as; how to run the app for QA | [tests/qa-seed/CLAUDE.md](tests/qa-seed/CLAUDE.md) |
 | `<package>/tests` | Tests of the api, the worker, `domain` and `contracts`, frozen: kept, never run by a check, none added | [CLAUDE.md](CLAUDE.md) §3 |
@@ -80,11 +80,6 @@ authoritative doc for that layer; this table is only the index.
   pins; any other version is refused, and Homebrew ships a newer one. Install the release tarball
   `oasdiff_1.31.0_darwin_all.tar.gz` from github.com/oasdiff/oasdiff/releases (check it against that
   release's `checksums.txt`) and put the `oasdiff` binary on your `PATH`.
-- **Xcode + Android Studio** — only if you're running `apps/mobile` on a simulator/emulator. iOS
-  also needs Ruby 3.1 with Bundler and CocoaPods: `bundle install` in `apps/mobile`, then
-  `bundle exec pod install` in `apps/mobile/ios`, with a git-ignored `apps/mobile/.bundle/config`
-  holding `BUNDLE_FORCE_RUBY_PLATFORM: "1"` (the lock resolves the `ruby` platform only). Android
-  needs JDK 17.
 
 ## First-time setup (cold start)
 
@@ -128,10 +123,8 @@ Each app has its own dev server; there is no single "start everything" command t
 pnpm infra:token                        # the Temporal token lives 12 hours — re-mint it when it runs out
                                         # api or worker (.claude/launch.json does this for you)
 pnpm --filter @raylinea/api dev        # NestJS, tsx watch, http://localhost:8084
-pnpm --filter @raylinea/web dev        # Next.js, http://localhost:3002
+pnpm --filter @raylinea/studio-app dev # the studio, http://localhost:3002
 pnpm --filter @raylinea/site dev       # Public website, http://localhost:3003
-pnpm --filter @raylinea/mobile start   # Metro bundler (default port 8081)
-pnpm --filter @raylinea/mobile ios     # or: android — builds + launches on a simulator
 pnpm --filter @raylinea/worker dev     # NestJS worker, no HTTP surface
 # Local Temporal stack — decisions, runbooks and proofs: infra/temporal/README.md
 pnpm infra:up
@@ -142,12 +135,12 @@ Or from inside the app's own directory, plain `pnpm dev`/`pnpm start` works the 
 **A server never kills what is already on its port.** A running Raylinea server is reused as it
 is. A launch configuration that finds its port busy refuses to start and says so — it never kills
 the listener and never moves to another port (`next dev` would otherwise drift to 3003). A stale or
-foreign listener on 3002, 8084 or 8081 is freed on purpose, by you, with the `clean-dev-ports`
+foreign listener on 3002 or 8084 is freed on purpose, by you, with the `clean-dev-ports`
 launch configuration in `.claude/launch.json` — the one command allowed to stop them. The launch
-configurations write their output to `.qa/api.log`, `.qa/web.log` and `.qa/metro.log`; each start
+configurations write their output to `.qa/api.log` and `.qa/studio.log`; each start
 begins its file again.
 
-`apps/web`'s dev-server port is a **literal** in `apps/web/package.json` (`next dev --port
+`apps/studio`'s dev-server port is a **literal** in `apps/studio/package.json` (`next dev --port
 3002`), not read from `.env` — Next.js's CLI has no environment-variable equivalent for its
 own port, only a `--port` flag, so this is the standard convention almost every Next app uses.
 `apps/api`'s port **is** env-driven (`ENV.API_PORT`, default `8084`) — see
@@ -164,13 +157,12 @@ chasing one down — not as an invitation to change it.
 | App | Port | Where it's set |
 |---|---|---|
 | `apps/api` | `8084` | `packages/env/src/schema/api.ts` (`API_PORT`, default `8084`) |
-| `apps/web` | `3002` | `apps/web/package.json` (`next dev/start --port 3002`) |
+| `apps/studio` | `3002` | `apps/studio/package.json` (`next dev/start --port 3002`) |
 | `apps/site` | `3003` | `apps/site/package.json` (`next dev --port 3003`) |
-| `apps/mobile` | `8081` | Metro's default, through the React Native CLI |
 | Postgres (local dev) | `5544` | `infra/compose.yaml` (`raylinea-pg-local`) |
 | Temporal (local dev) | `7233` | `infra/temporal/compose.yaml`, bound to `127.0.0.1` |
 
-`.claude/launch.json` mirrors the api/web ports for this repo's browser-preview tooling — if
+`.claude/launch.json` mirrors the api and studio ports for this repo's browser-preview tooling — if
 you ever change either port, update that file too.
 
 The production server's ports are in `infra/server/compose.yaml`. Only the public website is there.
@@ -185,13 +177,12 @@ var from the wrong place; lint fails naming exactly where.
 
 **To add or change a variable:**
 1. Edit the relevant schema in `packages/env/src/schema/` (`api.ts`, `web.ts`, `worker.ts`,
-   `mobile.ts`, `invariants.ts`, or a shared fragment in `fragments.ts`). Non-secret defaults live **in the
+   `invariants.ts`, or a shared fragment in `fragments.ts`). Non-secret defaults live **in the
    schema** (`.default(...)`) — never as a `??` fallback at the call site. Secrets never carry
    a default (a missing secret must fail loudly at startup, not silently ship a dev key).
 2. Add it to `.env.example` with a comment.
 3. Nothing else. `pnpm --filter @raylinea/env build` regenerates the typed loader; every
-   consumer (`apps/api`, `apps/worker`, `apps/web` via `apps/web/lib/env.ts`, `apps/mobile`
-   via `apps/mobile/src/env.ts`, `tests/invariants`) picks it up automatically next time it
+   consumer (`apps/api`, `apps/worker`, `apps/studio` via `apps/studio/lib/env.ts`, `tests/invariants`) picks it up automatically next time it
    imports `@raylinea/env/*`. **Rebuild `packages/env` (`pnpm turbo build` is safe and
    sufficient) whenever you touch its schema** — consumers resolve it through `dist/`, so a
    schema edit that isn't rebuilt is invisible to everything downstream. This bit us mid-work
@@ -226,15 +217,10 @@ All run from the repo root unless noted. Per-package equivalents: `pnpm --filter
 | `pnpm check:catalogs` | Re-extracts the i18n catalogs and fails when they changed — commit the fresh catalogs |
 | `pnpm check:dupes` | `jscpd` — the duplicate-code ratchet (part of `pnpm check:all`) |
 
-CI (`.github/workflows/ci.yml`) has one job that always runs, `quality`: a Gitleaks secret
+CI (`.github/workflows/ci.yml`) has one job, `quality`: a Gitleaks secret
 scan, the append-only migration guard, the cluster roles and migrations applied to a real CI
 Postgres, the pinned `oasdiff` (by version and sha256), then `pnpm check:all`, whose
-`check:openapi` runs the breaking-change judge. A `changes` job switches the other lanes on by path:
-`mobile-js` (the Metro bundle, whenever `apps/mobile` or a package mobile bundles
-changes), `android` (the native build, whenever its native files, the mobile `package.json`, the
-theme or the lockfile change) and `ios` (the native build on pull
-requests, only when native files, the mobile `package.json` or the lockfile change). Markdown never counts. A skipped lane reports success, so
-every lane is safe to require on `main`.
+`check:openapi` runs the breaking-change judge.
 
 ## Working with packages (add / update / remove)
 
@@ -367,8 +353,7 @@ likely to bite a newcomer immediately.
 | Package | Watch out for |
 |---|---|
 | `apps/api` | `pnpm dev` runs via `tsx` (esbuild) — **no decorator metadata**, so every constructor param needs an explicit `@Inject(Token)`, including framework types like `Reflector` |
-| `apps/web` | Never author business logic here — shared decisions/formatters/policy import from `@raylinea/domain`; writing one inline is the defect |
-| `apps/mobile` | Repository types are **inferred from contracts**, never hand-declared — a hand-written interface silently drifts when the contract changes |
+| `apps/studio` | Never author business logic here — shared decisions/formatters/policy import from `@raylinea/domain`; writing one inline is the defect |
 | `apps/worker` | Orchestration is Temporal. `bullmq`/`@nestjs/bullmq` are **banned outright** (`no-bullmq`); a module never builds its own Temporal connection (`temporal-client-fenced`), and a workflow file must stay deterministic — no `node:*`, no db |
 | `packages/contracts` | Zod is pinned to 3.25.x — `zod/v4` exists in the ecosystem but is banned here (ts-rest's Zod-4 support isn't stable yet) |
 | `packages/db` | pgEnum values must hand-mirror `packages/contracts`' `z.enum`s — enforced only at runtime by `tests/invariants`, not by any import-time check |
@@ -376,4 +361,4 @@ likely to bite a newcomer immediately.
 | `packages/env` | `process.env` may **only** be read inside this package — see [Environment variables](#environment-variables) |
 | `packages/i18n` | Never mix macro `<Trans>` with explicit-`id` `<Trans>` for the same string — forks into duplicate catalog entries |
 | `packages/theme` | Never hand-transcribe a token value; the theme is generated by its own `build.ts` |
-| `packages/ui` | both platform files import one `<Name>.types.ts`, so a prop on one platform only is a type error|
+| `packages/ui` | a prop is written once, in `<Name>.types.ts`; the component implements it |

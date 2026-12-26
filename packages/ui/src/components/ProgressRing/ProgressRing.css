@@ -1,7 +1,7 @@
 /* ProgressRing — the one ring that shows a share of a whole. The arc is a conic sweep in the ocean
    accent and the brand's teal (or one flat `--hg-ring-ink` on a well track), masked to a ring over a
    soft track; it turns in once from a quarter back, transform and opacity only. Each size's side
-   and stroke are `ProgressRing.logic.ts`'s, which the phone draws from. */
+   and stroke are `ProgressRing.logic.ts`'s. */
 
 .hg-ring {
   --hg-ring-side: calc(var(--sp-24) + var(--sp-8));

@@ -142,8 +142,7 @@ export interface CatalogItemFormWords {
     readonly keep: TranslatedText;
     readonly discard: TranslatedText;
   };
-  /** What a select and a figure's field say of their own: *Select an option*, the list's close. */
+  /** What a select and a figure's field say of their own: *Select an option*. */
   readonly selectPlaceholder: TranslatedText;
-  readonly closeList: TranslatedText;
   readonly numberField: NumberFieldWords;
 }

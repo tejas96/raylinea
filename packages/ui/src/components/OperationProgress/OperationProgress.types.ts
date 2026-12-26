@@ -51,12 +51,8 @@ export interface OperationProgressWords {
   count: (done: string, total: string, unit?: string) => TranslatedText;
   /** The step in the narration — *Step 2 of 3*. */
   step: (index: number, total: number) => TranslatedText;
-  /** The phone's indeterminate rail, named — *Importing leads, in progress*. */
-  inProgress: (label: string) => TranslatedText;
   /** Each stage's state, said after its name to a screen reader — *done*, *running*, *not started*. */
   stageState: Readonly<Record<OperationStageState, TranslatedText>>;
-  /** A stage and its state as one name, where the phone reads a row whole — *Reading the roof, done*. */
-  stageSpoken: (label: string, state: string) => TranslatedText;
 }
 
 export interface OperationProgressProps {

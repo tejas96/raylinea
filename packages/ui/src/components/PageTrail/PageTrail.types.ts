@@ -10,9 +10,8 @@ export interface PageCrumb {
 
 /**
  * **The desktop's way back**: the trail of pages above this one, then this
- * page's name, above the title — and no back button. On a phone the same facts feed the shell: the
- * last crumb is the top bar's back (`backCrumbOf`), and the large title moves into the bar as the
- * page scrolls (`LargeTitle`, `MobileTopBar`); the trail itself is not drawn there.
+ * page's name, above the title — and no back button. Below the
+ * desktop's room the last crumb alone stands as the way back (`backCrumbOf`, `narrow`).
  */
 export interface PageTrailProps {
   readonly trail: readonly PageCrumb[];
@@ -21,10 +20,9 @@ export interface PageTrailProps {
   /** The trail's spoken name — "Breadcrumb". */
   readonly label: TranslatedText;
   /**
-   * Below the desktop's room on the web, where no phone bar holds the back: the last crumb alone,
-   * as one way back with its chevron. The phone half never takes it — its bar is the shell's.
+   * Below the desktop's room: the last crumb alone, as one way back with its chevron.
    */
   readonly narrow?: boolean;
-  /** What stands at the row's other end: the page's own acts, as the phone's bar holds them. */
+  /** What stands at the row's other end: the page's own acts. */
   readonly acts?: ReactNode;
 }

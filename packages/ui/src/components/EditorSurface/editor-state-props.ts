@@ -29,7 +29,7 @@ function readOf(props: EditorSurfaceProps): EditorStateProps {
  * `unavailable` stays neutral with no retry, and `empty` still invites, whichever form renders.
  *
  * Bundled in one place because `Sheet` and `DetailPanel` both take the whole block and repeating
- * its prop lines twice per platform is how a state quietly goes missing from one of the forms.
+ * its prop lines twice is how a state quietly goes missing from one of the forms.
  */
 export function editorStateProps(props: EditorSurfaceProps): EditorStateProps {
   return {

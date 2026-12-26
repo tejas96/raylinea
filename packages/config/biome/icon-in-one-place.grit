@@ -1,4 +1,4 @@
-// Every icon is Lucide's, reached in one place: packages/ui's AppShell/ShellGlyph.lucide halves,
+// Every icon is Lucide's, reached in one place: packages/ui's AppShell/ShellGlyph.lucide,
 // read only by the name map SHELL_GLYPHS (AppShell/ShellGlyph.icons.ts) that ShellGlyph draws from.
 // An icon package imported, re-exported, required or loaded by import() anywhere else is a second
 // set — a name the map does not hold, a size off the ladder, a stroke of its own.

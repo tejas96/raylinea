@@ -291,7 +291,6 @@ export function catalogImportWords(t: T) {
     ...catalogImportWordsBase(t),
     ...catalogImportRowWords(t),
     selectPlaceholder: t(SELECT.placeholder),
-    closeList: t(SELECT.closeList),
     clearSearch: t(SEARCH_FIELD.clear),
     stepper,
     dropzone: dropzoneWords(t),

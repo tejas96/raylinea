@@ -50,7 +50,7 @@ export function Button({
 }: WebButtonProps) {
   const reasonId = useId();
   const element = useRef<FocusHandle | null>(null);
-  /* One turn late, as the native half: a caller asks in the turn it closes an overlay or redraws
+  /* One turn late: a caller asks in the turn it closes an overlay or redraws
      this button, and the element to focus is the one drawn after it. */
   useImperativeHandle(
     ref,

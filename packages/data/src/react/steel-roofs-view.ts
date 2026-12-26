@@ -42,7 +42,7 @@ export type {
   SteelYes,
   SteelYesState,
 } from './steel-card-view';
-export type { SteelChangeView, SteelChangeYes, SteelFewerView } from './steel-change-view';
+export type { SteelChangeYes, SteelFewerView } from './steel-change-view';
 export type { SteelTileFigures } from './steel-figures-view';
 export type { SteelShown } from './steel-sizes-view';
 

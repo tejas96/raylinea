@@ -51,7 +51,7 @@ export interface RangeFieldProps {
   anyLabel?: TranslatedText;
 }
 
-/* The inner parts' contracts (Law 7): both halves of a part implement the one interface. */
+/* The inner parts' contracts (Law 7). */
 
 export interface RangeEndBoxProps {
   label: TranslatedText;

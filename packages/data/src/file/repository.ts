@@ -1,10 +1,4 @@
-import type {
-  DeclareFile,
-  FileDownload,
-  FileErrorCode,
-  FileUpload,
-  StoredFile,
-} from '@raylinea/contracts';
+import type { DeclareFile, FileErrorCode, FileUpload, StoredFile } from '@raylinea/contracts';
 import { checksumSha256Of, FILE_UPLOAD_LINK_SECONDS } from '@raylinea/domain';
 import type { ApiClient } from '../client/client';
 import { type CreationKeys, createCreationKeys } from '../client/creation-key';
@@ -36,8 +30,6 @@ export interface FileRepository {
    * file sent while the first is on its way is a file of its own: a plan's two blank pieces.
    */
   store(file: FileToStore): Promise<StoredFile>;
-  /** A short-lived link to a confirmed file. */
-  downloadUrl(id: string, signal?: AbortSignal): Promise<FileDownload>;
 }
 
 export function createFileRepository(api: ApiClient): FileRepository {
@@ -64,15 +56,6 @@ export function createFileRepository(api: ApiClient): FileRepository {
         throw normalizeClientError(error);
       } finally {
         ended(stored);
-      }
-    },
-    async downloadUrl(id, signal) {
-      try {
-        const res = await api.file.downloadUrl({ params: { id }, fetchOptions: { signal } });
-        if (res.status !== 200) throw toApiError(res);
-        return res.body;
-      } catch (error) {
-        throw normalizeClientError(error);
       }
     },
   };

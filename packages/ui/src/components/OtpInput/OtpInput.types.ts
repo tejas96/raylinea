@@ -4,10 +4,8 @@ import type { TranslatedText } from '@raylinea/contracts';
 export interface OtpInputWords {
   /** The set's name when there is no `label` ("Verification code"). */
   code: TranslatedText;
-  /** One box's name on the web, inside the named group ("Digit 1"). */
+  /** One box's name inside the named group ("Digit 1"). */
   digit: (position: number) => TranslatedText;
-  /** One box's name on the phone, which has no group to name the set ("Verification code — digit 1"). */
-  digitOf: (code: string, position: number) => TranslatedText;
 }
 
 /**
@@ -23,7 +21,7 @@ export interface OtpInputProps {
   onChange?: (value: string) => void;
   /** Fired once the full code is entered. */
   onComplete?: (value: string) => void;
-  /** Enter on the web, the keyboard's done key on the phone: the step's primary, as its button is. */
+  /** Enter, or a phone keyboard's done key: the step's primary, as its button is. */
   onSubmit?: () => void;
   label?: TranslatedText;
   helper?: TranslatedText;

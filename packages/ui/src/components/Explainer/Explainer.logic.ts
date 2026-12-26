@@ -3,8 +3,7 @@ import type { ReactNode } from 'react';
 import { Children, isValidElement } from 'react';
 import type { ExplainerBox, ExplainerPlacement, ExplainerTriggerProps } from './Explainer.types';
 
-/* The design system's own measures (`components/feedback/Explainer.jsx`), shared by both halves so
-   the bubble sits in the same place on either platform. */
+/* The design system's own measures (`components/feedback/Explainer.jsx`). */
 const GEOMETRY = {
   expressive: { gap: 12, edge: 16, glyph: 'md', visual: 28 },
   functional: { gap: 10, edge: 12, glyph: 'sm', visual: 24 },
@@ -39,7 +38,7 @@ export function boxKey(within: ExplainerBox | undefined): unknown {
   return typeof within === 'function' ? 'function' : within;
 }
 
-/** The node a box names — a ref's current, a function's answer, or itself. A selector is each half's own. */
+/** The node a box names — a ref's current, a function's answer, or itself. A selector is read in `use-explainer-place.ts`. */
 export function boxNode(within: Exclude<ExplainerBox, string>): unknown {
   if (typeof within === 'function') return within();
   return 'current' in within ? (within as { current: unknown }).current : within;
@@ -49,7 +48,7 @@ export function explainerGeometry(density: ExplainerDensity) {
   return GEOMETRY[density];
 }
 
-/** Edges in one coordinate space — the viewport's on web, the window's on the phone. */
+/** Edges in one coordinate space — the viewport's. */
 export interface ExplainerRect {
   left: number;
   top: number;
@@ -65,7 +64,7 @@ export interface PlacedExplainer {
   arrow: number;
 }
 
-/** The pager as both halves draw it: the domain model plus its words in the reader's language. */
+/** The pager as it is drawn: the domain model plus its words in the reader's language. */
 export interface ExplainerPagerModel extends NonNullable<ExplainerView['pager']> {
   nextLabel: ExplainerPagerWords['nextLabel'];
   backLabel: ExplainerPagerWords['backLabel'];

@@ -21,15 +21,15 @@ export interface InputProps {
    */
   maxLength?: number;
   /**
-   * The DS declares this as a DOM change event; the shared contract hands back the value instead,
-   * so both platforms call it the same way. Ignored in `commitOnBlur` mode.
+   * The DS declares this as a DOM change event; this contract hands back the value instead.
+   * Ignored in `commitOnBlur` mode.
    */
   onChange?: (value: string) => void;
   // biome-ignore lint/plugin/copy-prop-type: an example in words, or the record's own value in another language
   placeholder?: string;
   /**
-   * The DS passes this straight to the DOM `type`. Both platforms narrow it to the set that has a
-   * native counterpart on each; anything else falls back to plain text.
+   * The DS passes this straight to the DOM `type`. `InputType` narrows it to the
+   * kinds the field honours.
    */
   type?: InputType;
   /** expressive = 54px, functional = 40px — size only, never the ground */
@@ -41,7 +41,7 @@ export interface InputProps {
   focusRequest?: number;
   /**
    * The field holds its whole value selected as it takes focus, so the first key typed replaces it —
-   * a number opened to be typed again. Unset, the caret lands as the platform puts it.
+   * a number opened to be typed again. Unset, the caret lands as the browser puts it.
    */
   selectOnFocus?: boolean;
   /** error message — inset 1.5px danger ring + text below */
@@ -87,7 +87,7 @@ export interface InputProps {
 }
 
 /**
- * The keyboard/entry kinds both platforms can honour. `handle` is an address typed exactly as it
+ * The keyboard/entry kinds the field honours. `handle` is an address typed exactly as it
  * is — a UPI ID (`name@bank`): the `@` keyboard, never capitalised, never corrected. `decimal` is a
  * number kept as typed — the decimal pad, but the field's words reach the caller whole, so a
  * caller's own reader refuses what is not a number with its reason, where `number` hands it

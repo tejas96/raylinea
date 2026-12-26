@@ -29,8 +29,6 @@ import { useSameData } from './same-data';
 import { useNumberEntry, useUnitsFollow } from './size-card';
 import { type StudioPicture, tracedOnOf } from './studio-picture';
 
-export type { RoofMoves, RoofStepView, SizeCardView } from './roof-step-view';
-
 /**
  * The roof step's state and moves: the reducer's state, each event
  * run over the design as it stands, and an act that ends committed as one change. The studio's

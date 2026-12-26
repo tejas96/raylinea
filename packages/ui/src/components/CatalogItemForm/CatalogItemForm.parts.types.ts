@@ -6,8 +6,7 @@ import type { CategoryHue } from '../Avatar/Avatar.types';
 import type { CatalogItemFormProps, CatalogItemFormWords } from './CatalogItemForm.types';
 
 /**
- * The parts' one contract each (Law 7): both halves of a part implement it. `wide` is the web's
- * alone — the phone draws only the 375 frames — so the web half adds it to the shared shape.
+ * The parts' one contract each (Law 7). A part drawn two ways adds `wide` (`WideProps`) to its own.
  */
 
 /** The field a refused send lands on: its body path, and the refusal that asks for it. */
@@ -56,7 +55,7 @@ export interface SpecFieldsProps {
   onChange: (event: ItemDraftEvent) => void;
 }
 
-/** The web half's extra fact: the 1536 panel, or the 375 sheet the web draws below it. */
+/** The 1536 panel, or the 375 sheet drawn below it. */
 export interface WideProps {
   wide: boolean;
 }

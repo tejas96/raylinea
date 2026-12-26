@@ -7,14 +7,12 @@ import {
   type CatalogImportEntryPoint,
   type CatalogImportField,
   type ImportContinueGate,
-  type ImportWizardFrame,
   importContinueGate,
 } from '@raylinea/domain';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { queryKeys } from '../cache/keys';
 import { useRepositories } from './context';
-import type { ChosenSpreadsheet, ImportActFailure, ImportUpload } from './import-job-facts';
 import { useImportJob } from './use-import-job';
 import { useTenantId } from './use-tenant-id';
 
@@ -72,4 +70,3 @@ export function useCatalogImport(entryPoint: CatalogImportEntryPoint) {
 }
 
 export type CatalogImport = ReturnType<typeof useCatalogImport>;
-export type { ChosenSpreadsheet, ImportActFailure, ImportUpload, ImportWizardFrame };

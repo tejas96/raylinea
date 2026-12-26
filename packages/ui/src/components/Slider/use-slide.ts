@@ -2,7 +2,7 @@ import { useEffect, useInsertionEffect, useRef, useState } from 'react';
 import type { SliderProps } from './Slider.types';
 
 /**
- * One slide, as `Slider.types.ts` says it, for both halves: the value shown while a finger, the
+ * One slide, as `Slider.types.ts` says it: the value shown while a finger, the
  * mouse or a key holds it, else the value given — a caller that saves only on `onCommit` gives no
  * new value while it is held, so the knob would spring back under the finger — and how it ends.
  *

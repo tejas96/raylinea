@@ -1,10 +1,8 @@
 # @raylinea/config — shared build config: tsconfig presets and Biome plugins
 
 - A preset is strict JSON (Biome refuses a comment), so a preset's reasons go in this file.
-- Two things the presets do NOT cover: a package with no matching preset extends
-  `tsconfig.base.json` directly (there is no browser or react preset), and `apps/mobile`
-  extends `tsconfig/base.json` here and then `@react-native/typescript-config`, whose settings win where the
-  two overlap.
+- A package with no matching preset extends `tsconfig.base.json` directly (there is no browser or
+  react preset).
 
 ## Traps
 

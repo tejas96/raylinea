@@ -39,7 +39,6 @@ export function SiteConnectionFields({
         label={words.state}
         value={form.area?.area}
         placeholder={words.statePlaceholder}
-        closeLabel={words.closeList}
         options={areaOptionsOf(areas)}
         disabled={saving}
         helper={form.areaFromPlace ? words.fromPlace : undefined}
@@ -49,7 +48,6 @@ export function SiteConnectionFields({
         label={words.district}
         value={form.area?.district ?? undefined}
         placeholder={district.placeholder}
-        closeLabel={words.closeList}
         options={[...districts]}
         disabled={saving || district.disabled}
         helper={district.helper}
@@ -60,7 +58,6 @@ export function SiteConnectionFields({
         label={words.operator}
         value={form.utilityOperator ?? undefined}
         placeholder={operator.placeholder}
-        closeLabel={words.closeList}
         options={[...operators]}
         disabled={saving || operator.disabled}
         helper={operator.helper}

@@ -1,6 +1,6 @@
 /**
  * Reading what a device still holds for a user that has not reached the server. The
- * SHAPE is domain's — both platforms branch on it — and this is the port that fetches it, which
+ * SHAPE is domain's, and this is the port that fetches it, which
  * is why it stays here: `packages/domain` holds no storage.
  */
 import type { HeldWorkSummary } from '@raylinea/domain';

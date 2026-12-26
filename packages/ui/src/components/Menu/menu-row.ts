@@ -1,4 +1,3 @@
-import type { TextColor } from '../../primitives/Text/Text.types';
 import type { MenuItem } from './Menu.types';
 import { hasReason } from './menu-walk';
 
@@ -22,7 +21,7 @@ export interface MenuRowShape {
   checked: boolean;
 }
 
-/** One place that reads a `MenuItem`'s flags, so the two platform rows cannot answer them twice. */
+/** One place that reads a `MenuItem`'s flags. */
 export function menuRowShape(item: MenuItem, radio: boolean): MenuRowShape {
   const disabled = item.disabled === true;
   const stated = disabled && hasReason(item);
@@ -33,17 +32,6 @@ export function menuRowShape(item: MenuItem, radio: boolean): MenuRowShape {
     inert: disabled && !stated,
     checked: radio && item.selected === true,
   };
-}
-
-/**
- * The label's colour role. Off wins over destructive: a row that cannot act is grey whatever it
- * would have done. The SENTENCE explaining it is not grey — `ActionReason` owns that colour.
- */
-export function menuLabelColor(shape: MenuRowShape): TextColor {
-  if (shape.disabled) {
-    return 'tertiary';
-  }
-  return shape.destructive ? 'danger' : 'primary';
 }
 
 /** A flag reaches the stylesheet as a STRING — `[data-x="true"]` is what Menu.css matches on. */

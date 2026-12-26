@@ -55,9 +55,6 @@ export const STUDIO_MOVE_FIELDS = {
   measure: ['measureDrawn'],
 } as const satisfies Record<string, readonly (keyof StudioScreen)[]>;
 
-/** What a held value moves (`STUDIO_MOVE_FIELDS.held`). */
-export const STUDIO_HELD_FIELDS = STUDIO_MOVE_FIELDS.held;
-
 type MoveField = (typeof STUDIO_MOVE_FIELDS)[keyof typeof STUDIO_MOVE_FIELDS][number];
 
 /** The studio without what any move moves: a part that takes only this cannot show it. */

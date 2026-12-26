@@ -66,8 +66,7 @@ function move(index: number | null): MenuKeyResult {
 }
 
 /**
- * The whole keyboard contract in one pure function, shared by both platform halves so the walk
- * cannot drift: Escape closes and restores focus, arrows wrap, Home/End jump, Tab closes WITHOUT
+ * The whole keyboard contract in one pure function: Escape closes and restores focus, arrows wrap, Home/End jump, Tab closes WITHOUT
  * pulling focus back (it is already going somewhere), and any single character types ahead.
  */
 export function resolveMenuKey(

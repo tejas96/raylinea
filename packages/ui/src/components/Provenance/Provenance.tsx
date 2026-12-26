@@ -21,15 +21,8 @@ import {
   provenanceLineParts,
   provenanceSpecOf,
   provenanceStep,
-  TIER_MARK,
-  tierOf,
 } from './Provenance.tiers';
-import type {
-  ProvenanceMarkToken,
-  ProvenanceProps,
-  ProvenanceTierProps,
-  ProvenanceTierSpec,
-} from './Provenance.types';
+import type { ProvenanceMarkToken, ProvenanceProps, ProvenanceTierSpec } from './Provenance.types';
 import { useProvenanceWords } from './Provenance.words';
 
 interface WebProvenanceProps extends ProvenanceProps {
@@ -37,40 +30,9 @@ interface WebProvenanceProps extends ProvenanceProps {
   style?: CSSProperties;
 }
 
-interface WebProvenanceTierProps extends ProvenanceTierProps {
-  className?: string;
-  style?: CSSProperties;
-}
-
 /** Second channel only (N6). The word beside it already carries the meaning. */
 function Dot({ token }: { token: ProvenanceMarkToken }) {
   return <span aria-hidden="true" className="hg-provenance-dot" data-token={token} />;
-}
-
-/** The tier on its own — word first, dot as the second channel. */
-export function ProvenanceTier({
-  tier,
-  size = 12,
-  emphasis = 'quiet',
-  className,
-  style,
-}: WebProvenanceTierProps) {
-  const words = useProvenanceWords();
-  const t = tierOf(tier);
-  if (!t) {
-    return null;
-  }
-  return (
-    <span
-      className={classNames('hg-provenance-tier', className)}
-      data-size={provenanceStep(size)}
-      data-emphasis={emphasis}
-      style={style}
-    >
-      <Dot token={TIER_MARK[t]} />
-      {words.tier(t)}
-    </span>
-  );
 }
 
 /** Standing and freshness tint their words; the tier keeps the quiet ink; prose has no dot. */

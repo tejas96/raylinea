@@ -1,5 +1,5 @@
 // An icon is drawn by name with ShellGlyph, never by a component's own <svg> — no box of its own,
-// no <path>, <circle>, <rect>, <line>, <polyline>, <polygon> or <ellipse> (web or react-native-svg),
+// no <path>, <circle>, <rect>, <line>, <polyline>, <polygon> or <ellipse>,
 // so every icon keeps the one ladder and the one stroke. The files that draw computed shapes rather
 // than icons — charts, rings, the QR code's modules, the map's vectors, the empty scenes, the
 // logo, the brand's gradient art, the icon module's own factory — are left out by biome.json's `includes`;

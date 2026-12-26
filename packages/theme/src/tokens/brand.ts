@@ -10,7 +10,7 @@ export const BRAND = {
   ocean: '#035A82',
 } as const;
 
-/** The brand gradient as stops, for the phone's SVG gradients and the web's `--gradient-brand`. */
+/** The brand gradient as stops, for SVG gradients and `--gradient-brand`. */
 export const BRAND_GRADIENT_STOPS = [
   { offset: 0, color: BRAND.green },
   { offset: 0.5, color: BRAND.teal },

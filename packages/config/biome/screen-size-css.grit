@@ -23,7 +23,7 @@ or {
         CssQueryFeatureRangeInterval()
       }
     },
-    register_diagnostic(span=$size, message="Raw size on a screen — use a token from @raylinea/theme: var(--sp-*), var(--r-*), var(--fs-*) on web, theme.spacing[…] on native.")
+    register_diagnostic(span=$size, message="Raw size on a screen — use a token from @raylinea/theme: var(--sp-*), var(--r-*), var(--fs-*).")
   },
   CssString() as $text where {
     $text <: or {
@@ -32,6 +32,6 @@ or {
       includes "pt"
     },
     $text <: r"(?s)(?:.*[^\w.#-])?-?(?:\d*[1-9]\d*|\d*\.\d*[1-9]\d*|\d*[1-9]\d*\.\d+)(?:px|rem|em|pt)\b.*",
-    register_diagnostic(span=$text, message="Raw size on a screen — use a token from @raylinea/theme: var(--sp-*), var(--r-*), var(--fs-*) on web, theme.spacing[…] on native.")
+    register_diagnostic(span=$text, message="Raw size on a screen — use a token from @raylinea/theme: var(--sp-*), var(--r-*), var(--fs-*).")
   }
 }

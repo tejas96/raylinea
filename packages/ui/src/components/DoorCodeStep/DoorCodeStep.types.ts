@@ -48,9 +48,8 @@ export interface DoorCodeStepProps {
   /** The desktop sky panel's words about the product; the phone's band shows the scene alone. */
   story?: DoorStory;
   /**
-   * The door's language control. It is page chrome from the door's breakpoint only: under it, and
-   * on the phone, the header row holds the way back alone, so
-   * the native half reads none.
+   * The door's language control. It is page chrome from the door's breakpoint only: under it, the
+   * header row holds the way back alone.
    */
   language: ReactNode;
   words: DoorCodeStepWords;

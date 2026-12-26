@@ -1,7 +1,7 @@
 import type { KeyboardEvent } from 'react';
 
 /**
- * Web halves only: Enter and Space press an element that carries the button role, as they press a
+ * Enter and Space press an element that carries the button role, as they press a
  * native button. A pressable surface that holds other content cannot be a `button` element, so it
  * takes the role and this.
  */
@@ -23,7 +23,7 @@ const STEP_OF_KEY: Readonly<Record<RovingAxis, Readonly<Record<string, 1 | -1>>>
 };
 
 /**
- * Web halves only: where a key moves the focus inside a group with one tab stop (a radio group, a
+ * Where a key moves the focus inside a group with one tab stop (a radio group, a
  * tab row). The arrows step and wrap round, Home and End go to the ends, and an item `skipped`
  * names is passed over in the direction of travel. `null` when the key does not walk the group, so
  * the caller leaves the key to the browser.

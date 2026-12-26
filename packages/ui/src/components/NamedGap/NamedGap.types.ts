@@ -23,6 +23,3 @@ export interface NamedGapSpec {
 
 /** What every `gap` host prop takes: the sentence, a spec, or a ready node. */
 export type NamedGapInput = TranslatedText | ReactElement | NamedGapSpec;
-
-/** The three scales, and the one place each scale's ring and gap are declared. */
-export type NamedGapScale = NonNullable<NamedGapSpec['scale']>;

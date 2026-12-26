@@ -173,15 +173,3 @@ export function useEditTurn(
   );
   return { turn, page };
 }
-
-/**
- * The turn given back by the app around the studio's page as it closes that page: a page taken down with its
- * web view may run nothing of its own. One that is not the person's own stays as it is.
- */
-export function useTurnGivenBack(designId: string): void {
-  const repositories = useRepositories();
-  useEffect(
-    () => () => void repositories.studio.giveEditTurn(designId).catch(() => undefined),
-    [repositories, designId],
-  );
-}

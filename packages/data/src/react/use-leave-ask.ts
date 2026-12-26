@@ -3,9 +3,8 @@ import { useState } from 'react';
 
 /**
  * The way out of a page that holds a change, asked first.
- * The platform holds the move and hands it here — the web's in-app moves
- * (`useLeaveGuard`), the phone's way back and system Back (`usePreventRemove`) — and the move runs
- * only once the person chose to leave.
+ * The screen holds the move and hands it here — the in-app moves
+ * (`useLeaveGuard`) — and the move runs only once the person chose to leave.
  */
 export interface LeaveAsk {
   readonly asking: boolean;

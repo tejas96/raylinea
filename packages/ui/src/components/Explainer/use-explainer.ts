@@ -9,7 +9,7 @@ type ExplainerState = Pick<
 >;
 
 /**
- * Open or closed, and which page — the same for both halves. The page moves only through
+ * Open or closed, and which page. The page moves only through
  * `@raylinea/domain`'s model, which also resets it whenever the ask closes, however it closed.
  */
 export function useExplainer({

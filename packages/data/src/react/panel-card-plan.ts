@@ -26,12 +26,6 @@ import type { PanelPlan, Quad } from './panel-card-view';
 /** Past this many panels a picture draws whole rows: no eye tells them apart, and it stays quick. */
 const EACH_UP_TO = 400;
 
-/** A layout's rows with the surface each stands on. */
-export interface RowsLaid {
-  readonly rows: readonly RowDraft[];
-  readonly groundOf: (row: RowDraft) => RowGround;
-}
-
 /** The panels of some rows from above: each panel, or each row where they are many. */
 export function quadsOf(
   rows: readonly RowDraft[],

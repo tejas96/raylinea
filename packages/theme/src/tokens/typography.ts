@@ -2,7 +2,7 @@
  * Three faces: Newsreader, an editorial serif, for page titles and hero figures; Geist for every
  * word of the interface; Geist Mono for phones, IDs and money in lists. Newsreader and Geist carry
  * no Devanagari, so each stack names the Noto face that matches its tone, and Hindi and Marathi
- * read as designed; Geist closes the display stack for the symbols the serif lacks (→, ≈). A browser falls back per character; the phone reads `scriptStack`.
+ * read as designed; Geist closes the display stack for the symbols the serif lacks (→, ≈). A browser falls back per character.
  */
 export const FONT_STACKS = {
   display: ['Newsreader', 'Noto Serif Devanagari', 'Geist', 'Georgia', 'serif'],
@@ -19,10 +19,7 @@ export const FONT_STACKS = {
 
 export type FontStack = keyof typeof FONT_STACKS;
 
-/**
- * The bundled faces: the web's files (a variable face, split by `unicodeRange` where the source is)
- * and the static weights the phone ships for each family.
- */
+/** The bundled faces: each a variable face, split by `unicodeRange` where the source is. */
 export const BUNDLED_FACES = [
   {
     family: 'Newsreader',
@@ -38,28 +35,23 @@ export const BUNDLED_FACES = [
           'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF',
       },
     ],
-    phoneWeights: [400, 500],
   },
   {
     family: 'Noto Serif Devanagari',
     web: [{ file: 'NotoSerifDevanagari[wght].woff' }],
-    phoneWeights: [400, 500],
   },
-  { family: 'Geist', web: [{ file: 'Geist[wght].woff2' }], phoneWeights: [400, 500, 600, 700] },
+  { family: 'Geist', web: [{ file: 'Geist[wght].woff2' }] },
   {
     family: 'Noto Sans Devanagari',
     web: [{ file: 'NotoSansDevanagari[wght].woff2' }],
-    phoneWeights: [400, 500, 600, 700],
   },
   {
     family: 'Geist Mono',
     web: [{ file: 'GeistMono[wght].woff2' }],
-    phoneWeights: [400, 500, 600, 700],
   },
 ] as const satisfies readonly {
   family: string;
   web: readonly { file: string; unicodeRange?: string }[];
-  phoneWeights: readonly number[];
 }[];
 
 export const WEIGHTS = { regular: 400, medium: 500, semibold: 600, bold: 700 } as const;

@@ -8,7 +8,7 @@ export interface CaptureLineInput {
   accept: string;
   capture: 'user' | 'environment' | undefined;
   maxSizeMB: number;
-  /** The web takes a drop; a phone only browses. */
+  /** Takes a drop; else it only browses. */
   drop: boolean;
   words: DropzoneWords;
 }

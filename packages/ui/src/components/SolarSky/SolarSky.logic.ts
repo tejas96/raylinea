@@ -1,4 +1,4 @@
-import { type Point, SCENE, SUN_ARC } from './SolarSky.shapes';
+import { type Point, SUN_ARC } from './SolarSky.shapes';
 
 /**
  * Where the sun sits on the door's sky, from the hour on the device. A plain daylight model
@@ -69,15 +69,3 @@ export function wireRun(points: readonly Point[]): WireRun {
   }
   return { offsets: points.map(([x, y]) => [x - x0, y - y0] as const), stops };
 }
-
-/**
- * How the scene's box maps onto a view that shows it whole, centred and standing on the view's
- * foot (`xMidYMax meet`): one scale, and the shift of the scene's top-left corner.
- */
-export function meetFit(width: number, height: number): { scale: number; dx: number; dy: number } {
-  const scale = Math.min(width / SCENE.width, height / SCENE.height);
-  return { scale, dx: (width - SCENE.width * scale) / 2, dy: height - SCENE.height * scale };
-}
-
-/** The share of the box the scene's art takes, from its foot: the front door leaves a band of sky over it. */
-export const ART_SHARE = { door: 0.92, band: 1 } as const;

@@ -127,7 +127,7 @@ export function Banner({
 
 /**
  * The banner's own outer layout width, observed — never the viewport's; `null` until first
- * measured. The border box, as the phone's `onLayout` reports it: `contentRect` leaves out the
+ * measured. The border box: `contentRect` leaves out the
  * padding, and `getBoundingClientRect` would read a banner inside a scaled preview at its scale.
  */
 function useOwnWidth(observed: boolean) {

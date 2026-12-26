@@ -3,7 +3,7 @@
    (`ShareFilter.inks.ts`). A pressed part takes its hue's tint, `--hg-share-wash`. The 64px dial,
    the 10px dot and segment floor and the 12px bar are the board's own dimensions.
 
-   The phone takes each hue's tint token for the same washes (`ShareFilter.inks.ts`). Toggles are `Pressable`s, whose reset loads later, so each look here is
+   Toggles are `Pressable`s, whose reset loads later, so each look here is
    keyed on `.hg-pressable` plus its own class. Nothing animates but the press. */
 
 .hg-share-hue-teal {

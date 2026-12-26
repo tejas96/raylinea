@@ -2,7 +2,7 @@
   "name": "@raylinea/theme",
   "version": "0.0.1",
   "private": true,
-  "description": "Design tokens — one typed source (src/tokens), emitted as web CSS (light, dark, field), the phone theme object and Android colour resources.",
+  "description": "Design tokens — one typed source (src/tokens), emitted as web CSS (light, dark, field) and a theme object.",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -19,8 +19,7 @@
     },
     "./tokens.json": "./dist/tokens.json",
     "./contrast.pairs.json": "./dist/contrast.pairs.json",
-    "./fonts/*": "./dist/fonts/*",
-    "./android-res/*": "./dist/android-res/*"
+    "./fonts/*": "./dist/fonts/*"
   },
   "scripts": {
     "build": "tsx build.ts && tsc -p tsconfig.emit.json",

@@ -1,7 +1,7 @@
 /**
  * Motion: calm, quick, and never in the way — OneOhm's web timings. Durations in ms; under reduced
- * motion each falls to a near-instant change, except `fade`. Springs drive the phone's
- * `Animated.spring` and, as a sampled `linear()` curve, the web's CSS.
+ * motion each falls to a near-instant change, except `fade`. Springs drive
+ * CSS as a sampled `linear()` curve.
  */
 export const DURATION = {
   /** A state answering at once: a hover tint, a check. */

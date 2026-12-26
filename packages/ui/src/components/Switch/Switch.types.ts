@@ -8,8 +8,8 @@ export interface SwitchProps {
   checked?: boolean;
   /**
    * Fires with the NEXT checked state. The design system declares this as a DOM
-   * `ChangeEvent<HTMLInputElement>`; the shared contract cannot carry a DOM type, so both
-   * halves hand back the boolean the caller was reading off the event anyway.
+   * `ChangeEvent<HTMLInputElement>`; this contract carries no DOM type, so it hands
+   * back the boolean the caller was reading off the event anyway.
    */
   onChange?: (checked: boolean) => void;
   /**
@@ -20,8 +20,8 @@ export interface SwitchProps {
   /**
    * A second line under `label`, in the caption size and the secondary ink — what the setting
    * does. It sits INSIDE the hit box, so a tap on the words throws
-   * the switch. It is the switch's description, never part of its name: web `aria-describedby`
-   * on the input; the phone reads it after the name.
+   * the switch. It is the switch's description, never part of its name: `aria-describedby`
+   * on the input.
    */
   description?: TranslatedText;
   /**
@@ -33,7 +33,7 @@ export interface SwitchProps {
   /**
    * The switch's name when its words sit outside it — a row whose name carries an `Explainer`
    * beside it, which a label inside the switch could not hold. Given with `label`, it is the
-   * spoken name on both platforms. Web: `aria-label` on the input.
+   * spoken name: `aria-label` on the input.
    */
   ariaLabel?: TranslatedText;
   disabled?: boolean;
@@ -42,7 +42,7 @@ export interface SwitchProps {
    * refused. Danger ring on the track, danger words **under** the label (never inside it: a sentence
    * inside the `<label>` would toggle the switch when tapped), `aria-invalid` on the input, described
    * rather than announced. With an error present the control renders inside a column wrapper and
-   * the platform `style` lands on that wrapper.
+   * the caller's `style` lands on that wrapper.
    */
   error?: ReactNode;
   id?: string;

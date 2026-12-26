@@ -5,8 +5,7 @@
  * is gone in field mode.
  *
  * `door` — the full sky of a door: four large fields of light. A page's top glow is not this: it
- * is still, and has one owner per platform — the web's `body` (`--glow-page`, theme `base.css`),
- * the phone's `BrandBloom placement="page"`.
+ * is still, and has one owner — the `body` (`--glow-page`, theme `base.css`).
  */
 export type AmbientStrength = 'door';
 

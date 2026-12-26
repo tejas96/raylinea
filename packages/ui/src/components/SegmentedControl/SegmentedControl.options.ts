@@ -29,7 +29,7 @@ export function selectedIndex(options: SegmentedOption[], value: string): number
 }
 
 /**
- * A NAMED OR ERRORED CONTROL IS A FIELD — a `radiogroup` of `radio`s on both halves. Without a name
+ * A NAMED OR ERRORED CONTROL IS A FIELD — a `radiogroup` of `radio`s. Without a name
  * or an error it is a view switcher, a row of buttons.
  */
 export function isFieldControl({

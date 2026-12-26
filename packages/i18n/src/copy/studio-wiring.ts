@@ -263,5 +263,3 @@ export function studioWiringWords(t: T) {
     big: studioWiringBigWords(t),
   };
 }
-
-export type StudioWiringWords = ReturnType<typeof studioWiringWords>;

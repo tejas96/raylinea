@@ -8,7 +8,7 @@ export interface ChipEntry {
 }
 
 /**
- * The children, flattened and keyed once for both platform halves.
+ * The children, flattened and keyed once.
  *
  * `Children.toArray` already drops `null`, `undefined` and booleans and stamps a stable key on
  * every element; the empty string is the one falsy child it keeps, so it is filtered here. The

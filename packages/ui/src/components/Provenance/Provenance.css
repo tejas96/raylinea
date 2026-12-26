@@ -55,26 +55,6 @@
   color: var(--mark-subtle);
 }
 
-/* The tier on its own — same word-first grammar, usable inside a diff cell or a table row. */
-.hg-provenance-tier {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-1);
-  font-family: var(--font-sans);
-  font-weight: var(--fw-regular);
-  letter-spacing: normal;
-  text-transform: none;
-  white-space: nowrap;
-  color: var(--text-tertiary);
-}
-
-.hg-provenance-tier[data-size="12"] {
-  font-size: var(--fs-caption);
-}
-.hg-provenance-tier[data-size="13"] {
-  font-size: var(--fs-body-sm);
-}
-
 /* The 5px dot. A mark, never the carrier — the word beside it already says the meaning. */
 .hg-provenance-dot {
   width: 5px;
@@ -126,8 +106,7 @@
 
 /* A load-bearing line: the tier is the surface's honesty contract, so its words take the secondary
    role. A standing keeps its own semantic colour below. */
-.hg-provenance[data-emphasis="load-bearing"],
-.hg-provenance-tier[data-emphasis="load-bearing"] {
+.hg-provenance[data-emphasis="load-bearing"] {
   color: var(--text-secondary);
 }
 

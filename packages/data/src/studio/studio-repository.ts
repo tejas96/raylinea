@@ -2,11 +2,9 @@ import type {
   AddCadPlan,
   AddDesignPicture,
   AddSteelFrame,
-  CreateDesign,
   DesignDetail,
   DesignDocumentWire,
   DesignPictureWire,
-  DesignSet,
   EditTurnWire,
   MemberRef,
   SaveDocument,
@@ -81,18 +79,11 @@ export function actRefusal(error: {
  * 404 — and every act. A refusal a screen answers in place leaves as `DesignActRefusedError`.
  */
 export interface StudioRepository {
-  /** A lead's designs, newest change first, and whether the reader may add one. */
-  designsOf(leadId: string, signal?: AbortSignal): Promise<DesignSet>;
   design(id: string, signal?: AbortSignal): Promise<DesignDetail>;
-  /**
-   * The lead's next design. The same body sent again — a second tap after a dropped answer —
-   * carries the same retry key and answers the design the first send made.
-   */
-  create(leadId: string, body: CreateDesign): Promise<DesignDetail>;
+
   /** Site details saved whole; answers the design as it now stands. */
   saveSite(id: string, body: SaveSite): Promise<DesignDetail>;
-  /** The recommended mark set or taken off; answers the lead's designs as they now stand. */
-  recommend(id: string, recommended: boolean): Promise<DesignSet>;
+
   /** The design document as it stands, who saved it last, and whose turn it is. */
   document(id: string, signal?: AbortSignal): Promise<DesignDocumentWire>;
   /**
@@ -175,37 +166,19 @@ type FramesPage = { readonly items: readonly SteelFrameRow[]; readonly totalCoun
 /** The types are INFERRED from the contract, never a hand-written copy of the response. */
 export function createStudioRepository(api: ApiClient): StudioRepository {
   const routes = api.studio;
-  const createKeys = createCreationKeys();
   const pictureKeys = createCreationKeys();
   const frameKeys = createCreationKeys();
   const at = (id: string) => ({ params: { id } });
   return {
-    designsOf: (leadId, signal) =>
-      bodyAt(() => routes.leadDesigns({ ...at(leadId), fetchOptions: { signal } }), 200),
     design: (id, signal) =>
       bodyAt(() => routes.detail({ ...at(id), fetchOptions: { signal } }), 200),
-    create: async (leadId, body) => {
-      const answer = await bodyOrRefusalAt(
-        () =>
-          routes.create({
-            ...at(leadId),
-            body,
-            headers: createKeys.headersFor({ leadId, ...body }),
-          }),
-        201,
-        422,
-      );
-      if (!answer.answered) throw actRefusal(answer.refusal.error);
-      createKeys.settle();
-      return answer.body;
-    },
+
     saveSite: async (id, body) => {
       const answer = await bodyOrRefusalAt(() => routes.saveSite({ ...at(id), body }), 200, 422);
       if (!answer.answered) throw actRefusal(answer.refusal.error);
       return answer.body;
     },
-    recommend: (id, recommended) =>
-      bodyAt(() => routes.recommend({ ...at(id), body: { recommended } }), 200),
+
     document: (id, signal) =>
       bodyAt(() => routes.document({ ...at(id), fetchOptions: { signal } }), 200),
     saveDocument: async (id, body) => {

@@ -1,7 +1,3 @@
-/* This half is the WEB half and it reaches for real DOM globals. Sibling components import
-   overlay barrels rather than `.native` paths, which drags this file into the native tsconfig's
-   program, so it declares the lib it needs instead of failing there. */
-/// <reference lib="dom" />
 import type { CSSProperties, KeyboardEvent } from 'react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { classNames } from '../../primitives/class-names';
@@ -35,7 +31,7 @@ const FOCUSABLE = 'button,[href],[tabindex]:not([tabindex="-1"])';
  * whatever the shell did.
  *
  * The list drops under its trigger, and rises above it when it would not fit below and there is
- * more room above — the account menu at the rail's foot, as the phone half already does. One that
+ * more room above — the account menu at the rail's foot. One that
  * would reach past the window's side moves in from it.
  */
 export function Menu({

@@ -48,17 +48,10 @@ export interface CatalogImportProps {
   job: CatalogImportWire | null;
   /** A kept report reopening: its job not yet read. */
   opening: boolean;
-  /**
-   * The device's top inset, which the full-height sheet's head stays below — the phone's status
-   * bar, read by the app that holds the safe areas. A web sheet has none: 0.
-   */
-  safeTop: number;
 
   /** Step 1. */
   upload: ImportUpload;
   onFiles: (files: PickedFile[]) => void;
-  /** The phone's document picker, which the native half opens in place of a drop. */
-  onRequestFiles?: () => void;
   onReplace: () => void;
   mapping: CatalogImportMapping | null;
   onSheet: (sheet: number) => void;

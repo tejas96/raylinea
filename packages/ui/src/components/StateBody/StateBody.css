@@ -1,34 +1,5 @@
 /* StateBody — the one body a frame draws for its read's states, and the centred region form. */
 
-.hg-state-message {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--sp-2);
-}
-
-.hg-state-message-text {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: var(--fs-body-sm);
-  line-height: var(--lh-body-sm);
-  color: var(--text-secondary);
-  text-wrap: pretty;
-}
-
-.hg-state-message-text[data-tone="warning"] {
-  color: var(--warning-text);
-}
-
-.hg-state-message-title {
-  font-weight: var(--fw-bold);
-  color: var(--text-primary);
-}
-
-.hg-state-message-text[data-tone="warning"] .hg-state-message-title {
-  color: var(--warning-text);
-}
-
 /* ── the region form: a mark in a tinted disc, a title, a sentence and one act, centred ── */
 
 .hg-state-region {

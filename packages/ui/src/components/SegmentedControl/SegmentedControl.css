@@ -62,7 +62,7 @@
   align-items: center;
   justify-content: center;
   gap: 7px;
-  /* A short word ("m", "ft") still gets the 44px target, as the native half's minWidth. */
+  /* A short word ("m", "ft") still gets the 44px target. */
   min-width: var(--touch-min);
   height: var(--touch-min);
   margin: calc(-1 * var(--sp-0-5)) 0;
@@ -125,30 +125,6 @@
 
 /* Marks are ChipGroup's MarkRow and the sentence under the control is ActionReason — both own
    their own treatment, so nothing about either is restated here. */
-
-/* `hg-segmented-control-hug`, on a labelled control's wrapper: the switch hugs its words, so a
-   few short words are not spread across a wide editor. In a phone-sized row it fills the row instead and the segments
-   shrink to their share, as a phone's own switch does. Measured from its own room, not the window. */
-.hg-segmented-control-hug {
-  align-self: stretch;
-  container-type: inline-size;
-}
-
-.hg-segmented-control-hug .hg-segmented-control-pill {
-  max-width: 100%;
-  box-sizing: border-box;
-}
-
-@container (max-width: 420px) {
-  .hg-segmented-control-hug .hg-segmented-control-pill {
-    width: 100%;
-  }
-
-  .hg-segmented-control-hug .hg-segmented-control-segment {
-    min-width: 0;
-    padding-inline: var(--sp-0-5);
-  }
-}
 
 /* Icon segments: square, each tipped with its words (`Tip`) — the words are its name. */
 .hg-segmented-control-segment[data-icon="true"] {

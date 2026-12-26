@@ -17,7 +17,7 @@ interface PaginatedListOptions<TItem extends { id: string }> {
 }
 
 /**
- * ACCUMULATING pagination — RN infinite scroll, web load-more.
+ * ACCUMULATING pagination — load-more.
  * Flattened `items` dedupe by id: a row inserted mid-scroll shifts pages, and without the
  * dedupe it would render twice. For numbered-pager tables use usePagedList instead.
  */

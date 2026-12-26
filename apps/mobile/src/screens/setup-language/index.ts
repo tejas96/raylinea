@@ -1,1 +1,0 @@
-export { SetupLanguageScreen } from './SetupLanguageScreen';

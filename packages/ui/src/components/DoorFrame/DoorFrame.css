@@ -125,11 +125,6 @@
   display: none;
 }
 
-/* A finding about the person — a failure, a steer, a number that already has an account. */
-.hg-door-finding {
-  align-self: stretch;
-}
-
 .hg-door[data-column="deep"] .hg-door-identity {
   margin-top: var(--sp-2);
 }

@@ -9,11 +9,6 @@ import { CANCEL_REASON_WORDS } from './project-cancel';
  * the RECIPIENT's language when it emits and stores it as written.
  */
 
-/** The centre groups a day's moves of one kind by these words. */
-export const PROJECTS_MOVED_COUNT: MessageRef = /*i18n*/ {
-  id: '{count, plural, one {# project moved} other {# projects moved}}',
-};
-
 const PROJECT_NOTICES = {
   movedTitle: /*i18n*/ { id: '{name} moved to {stage}' },
   movedByProofBody: /*i18n*/ { id: 'The proof moved it: {proof}.' },

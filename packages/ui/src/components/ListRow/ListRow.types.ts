@@ -13,7 +13,7 @@ export interface ListRowProps {
    * settings row's mark, never a control. The tile takes the icon as it is, in its own ink.
    */
   iconShape?: 'circle' | 'tile';
-  /** A DS colour token reference — the web half takes `var(--…)`, the native half a theme value. */
+  /** A DS colour token reference — `var(--…)`. */
   iconColor?: ThemeColor;
   /** use instead of icon for an avatar leading element */
   avatar?: ReactNode;
@@ -57,10 +57,10 @@ export interface ListRowProps {
   trailing?: ReactNode;
   density?: 'expressive' | 'functional';
   /**
-   * Makes the row the target: a button on both halves — on the web with a tab stop, Enter and
-   * Space — so its `trailing` holds no control, only a mark such as a chevron. The DS declares
-   * `(e: React.MouseEvent) => void`; the shared contract carries no DOM event, so the platform
-   * halves call it with nothing.
+   * Makes the row the target: a button, with a tab stop, Enter and
+   * Space, so its `trailing` holds no control, only a mark such as a chevron. The DS declares
+   * `(e: React.MouseEvent) => void`; this contract carries no DOM event, so it is
+   * called with nothing.
    */
   onClick?: () => void;
 }

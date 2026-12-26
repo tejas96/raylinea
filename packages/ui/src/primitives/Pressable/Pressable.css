@@ -1,6 +1,5 @@
 /* Pressable — the interaction floor lives HERE.
-   44px is the product's minimum touch target (WCAG 2.5.5); MIN_TOUCH_TARGET in
-   Pressable.types.ts is the same constant for the native half. Focus ring, pressed
+   44px is the product's minimum touch target (WCAG 2.5.5). Focus ring, pressed
    scale and disabled treatment are owned here too — components compose, never re-answer. */
 
 .hg-pressable {

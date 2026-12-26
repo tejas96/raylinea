@@ -1,9 +1,4 @@
-import {
-  ACCESS_REMOVED,
-  AUTH_PATH_PREFIX,
-  CLIENT_VERSION_HEADER,
-  REQUEST_ID_HEADER,
-} from '@raylinea/contracts';
+import { ACCESS_REMOVED, AUTH_PATH_PREFIX, CLIENT_VERSION_HEADER } from '@raylinea/contracts';
 import type { SessionLoss, UiLanguage } from '@raylinea/domain';
 import { type ApiFetcher, type ApiFetcherArgs, tsRestFetchApi } from '@ts-rest/core';
 import { ZodError } from 'zod';
@@ -23,11 +18,6 @@ export type { BlockedSignals, UpgradeSignals } from './refusals';
 
 type HeadersWithSetCookie = Headers & { getSetCookie?: () => string[] };
 
-/** What a Next server component can hand us — its own `headers()` or a plain record. */
-export type RequestHeaders =
-  | Headers
-  | Readonly<Record<string, string | readonly string[] | undefined>>;
-
 /**
  * What the transport tells the layer above about a refresh: refused, or renewed. It REPORTS; it
  * never reaches for the session store, which sits above it and would be a cycle. `createDataLayer`
@@ -36,7 +26,7 @@ export type RequestHeaders =
  * REQUIRED on every mode that can hold a session, deliberately. Optional, it could be unwired
  * and everything would still compile — the store would go back to saying `authenticated` while
  * every call 401'd, and nothing would say so until someone noticed a screen rendering for a
- * person who had been signed out. A server render has no session to lose and declares no field.
+ * person who had been signed out.
  */
 export interface SessionSignals {
   /** The refresh was REFUSED (401): whoever held this session no longer has one, and why. */
@@ -79,8 +69,7 @@ type TransportConfig =
       baseUrl: string;
       session: SessionSignals;
       blocked: BlockedSignals;
-    }
-  | { mode: 'server'; headers: RequestHeaders };
+    };
 
 /* HTTP's own header. A browser fills it from its settings, which a language chosen on the door
    never reaches; a phone sends none. Both modes set it from the mount. */
@@ -93,14 +82,6 @@ const OK = 200;
 /* From the contract, not retyped: the transport skips its one refresh-and-retry for the
    refresh call itself, and it recognises that call by this path. */
 const AUTH_PREFIX = `${AUTH_PATH_PREFIX}/`;
-
-/**
- * The ONLY headers a server render forwards. An allowlist, never a spread of the incoming
- * request: `host`, `content-length` and `accept-encoding` describe the BROWSER's request and
- * corrupt ours, and anything else is one header away from leaking a caller's identity into a
- * request it never made. No tenant header — tenancy is resolved from the session, never sent.
- */
-const FORWARDED_SERVER_HEADERS = ['authorization', 'cookie', REQUEST_ID_HEADER] as const;
 
 /**
  * A joined `set-cookie` value split back into its cookies. React Native's fetch has no
@@ -143,21 +124,9 @@ async function absorbRotation(headers: Headers, storage: TokenStorage): Promise<
   await storage.set([...jar].map(([name, value]) => `${name}=${value}`).join('; '));
 }
 
-function forwardedHeaders(input: RequestHeaders): Record<string, string> {
-  const result: Record<string, string> = {};
-  for (const name of FORWARDED_SERVER_HEADERS) {
-    const value =
-      input instanceof Headers
-        ? input.get(name)
-        : Object.entries(input).find(([key]) => key.toLowerCase() === name)?.[1];
-    if (typeof value === 'string' && value.length > 0) result[name] = value;
-  }
-  return result;
-}
-
 /**
- * Applies the mobile cookie jar and the build's version around one fetch; browser and server modes
- * skip both. Set HERE, not on the caller's headers, so the refresh carries the version too.
+ * Applies the mobile cookie jar and the build's version around one fetch; browser mode
+ * skips both. Set HERE, not on the caller's headers, so the refresh carries the version too.
  */
 async function sendRequest(
   config: TransportConfig,
@@ -165,8 +134,7 @@ async function sendRequest(
   signal: AbortSignal,
 ): Promise<Awaited<ReturnType<ApiFetcher>>> {
   const headers = { ...args.headers };
-  if (config.mode === 'server') Object.assign(headers, forwardedHeaders(config.headers));
-  else headers[ACCEPT_LANGUAGE_HEADER] = config.language();
+  headers[ACCEPT_LANGUAGE_HEADER] = config.language();
   if (config.mode === 'borrowed') {
     const token = await config.token.current();
     if (token !== null) headers.authorization = `Bearer ${token}`;
@@ -226,8 +194,7 @@ function lossOf(refused: Awaited<ReturnType<ApiFetcher>>): SessionLoss {
  * The ten-minute API token is renewed from the session cookie: a 401 on any route
  * but the refresh itself is answered by ONE refresh and ONE retry — the boot check
  * (`GET /auth/session`) included, which is how a restarted phone whose token has lapsed comes
- * back signed in. That is why the boot check may NOT simply skip the retry. A server render
- * never refreshes: it holds no jar and must not rotate a visitor's cookies.
+ * back signed in. That is why the boot check may NOT simply skip the retry.
  *
  * A refresh the server REFUSES still hands the original 401 to the caller — and reports the loss
  * with the reason the server named, or the store would stay `authenticated` while every call
@@ -240,7 +207,7 @@ async function refreshedOnce(
   signal: AbortSignal,
   first: Awaited<ReturnType<ApiFetcher>>,
 ): Promise<Awaited<ReturnType<ApiFetcher>>> {
-  if (config.mode === 'server' || first.status !== UNAUTHENTICATED) return first;
+  if (first.status !== UNAUTHENTICATED) return first;
   if (config.mode === 'borrowed') {
     return renewedBorrowed(config, first, () => sendRequest(config, args, signal), lossOf);
   }
@@ -276,17 +243,15 @@ async function refreshedOnce(
 }
 
 /**
- * EVERY request in both apps passes through here. Retry, logging, tracing and token refresh
+ * EVERY request passes through here. Retry, logging, tracing and token refresh
  * land in THIS function and nowhere else — that is the whole reason this layer exists.
  *
- * `credentials` is set HERE and not on the client because the platforms need opposite
+ * `credentials` is set HERE and not on the client because web and a phone client need opposite
  * values, and getting that wrong is silent:
  *  - web has no storage; the browser owns the HttpOnly cookie and must send it cross-origin.
  *  - RN has storage, and the jar is then the ONLY cookie path. With native handling on, iOS
  *    CFNetwork merges its own copy into our manual header ("token,token") and the server
  *    rejects the session — a 401 with everything looking correct.
- *  - a Next server render has no cookie jar at all: it forwards the allowlist above and
- *    otherwise sends nothing, so one render can never inherit another request's identity.
  */
 export function createTransport(config: TransportConfig): ApiFetcher {
   return async (args) => {
@@ -300,7 +265,7 @@ export function createTransport(config: TransportConfig): ApiFetcher {
       const first = await sendRequest(config, args, deadline.signal);
       const answer = await refreshedOnce(config, args, deadline.signal, first);
       if (config.mode === 'mobile') reportUpgradeRequired(config.upgrade, answer);
-      if (config.mode !== 'server') reportEntitlementBlocked(config.blocked, answer);
+      reportEntitlementBlocked(config.blocked, answer);
       return answer;
     } catch (error) {
       // ts-rest runs client response validation INSIDE the fetcher, so a contract mismatch

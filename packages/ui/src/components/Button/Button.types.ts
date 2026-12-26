@@ -58,9 +58,8 @@ export interface ButtonProps {
   reasonOpen?: boolean;
   /**
    * Replaces the label with a spinner for the eye; a screen reader still hears the words, and the
-   * button is busy. Web: a `spokenOnly` copy of the words and `aria-busy`. Native:
-   * `accessibilityLabel` and `accessibilityState.busy`. A press while loading sends nothing: the
-   * first press is still out.
+   * button is busy: a `spokenOnly` copy of the words and `aria-busy`. A press while loading sends
+   * nothing: the first press is still out.
    */
   loading?: boolean;
   /**
@@ -86,10 +85,10 @@ export interface ButtonProps {
    * What a screen reader says in place of the words, when the words alone hide a rule the person
    * must hear ("Continue with Google. Signs you in to the same account as your mobile number.").
    * It starts with the visible words, so speech control can still find the button by what it shows.
-   * Web: `aria-label`. Native: `accessibilityLabel`.
+   * Sets `aria-label`.
    */
   spokenName?: TranslatedText;
-  /** A focus handle: web focuses the `<button>`, native moves the screen reader's focus to it. */
+  /** A focus handle: focuses the `<button>`. */
   ref?: Ref<FocusHandle>;
   onClick?: () => void;
 }

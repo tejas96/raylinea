@@ -19,7 +19,7 @@
    the reader's language, so no status renders English on a Hindi or Marathi row.
 
    The rule holds throughout: this chip is always label-plus-mark, never a colour on its own — which is
-   why both halves render it through StatusMark rather than re-answering it. */
+   why it renders through StatusMark rather than re-answering it. */
 
 import type { LeadStage } from '@raylinea/domain';
 import type { StatusTone } from '../StatusMark';

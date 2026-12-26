@@ -32,7 +32,7 @@ interface Load {
 }
 
 /**
- * The map's own state on Site details, the same for the web's map and the phone's: bigger or not,
+ * The map's own state on Site details: bigger or not,
  * loaded or not. `showAgain` is for a move the form refused — the map rests where the person left
  * it, so it is told the pin once more.
  */

@@ -27,8 +27,7 @@ export function CalendarNav({ dir, label, onClick }: CalendarNavProps) {
 }
 
 /**
- * One day — the same file the native half keeps its cell in, so the `gridcell` role and the
- * chosen/locked states are declared once per platform in the SAME place.
+ * One day: the `gridcell` role and the chosen/locked states are declared here alone.
  *
  * The second channel for a locked member is a BAR, never a tone and never a tooltip.
  */

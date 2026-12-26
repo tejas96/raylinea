@@ -1,6 +1,6 @@
 /* Button — OneOhm's button: radius 12. Primary is the ocean accent (--action-primary) on the first
    lift, with no glow; secondary the card colour inside a strong hairline on the same lift. Hover
-   changes the fill or the edge, never the position; press sinks to --press-scale. 44px is the touch floor (Pressable owns the same constant on native).
+   changes the fill or the edge, never the position; press sinks to --press-scale. 44px is the touch floor.
 
    Ghost carries no shadow of its own — but it must not hardcode `none`, or an inline none beats
    field mode's rule and the lowest-contrast control in the system is the one control with no edge

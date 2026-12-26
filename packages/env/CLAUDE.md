@@ -3,10 +3,10 @@
 ## What lives here / what must never live here
 
 - `schema/` DESCRIBES shapes and never reads. `parse.ts` VALIDATES. Each entry module —
-  `server.ts`, `web.ts`, `native.ts` — is the ONLY place a raw source is touched, and
+  `server.ts`, `web.ts` — is the ONLY place a raw source is touched, and
   `temporal.ts` (re-exported by `server.ts`) reads the Temporal credential files. `server.ts`
-  reads Node's `process.env` itself; `web.ts` and `native.ts` take the source as a PARAMETER,
-  because neither platform has one this package can reach.
+  reads Node's `process.env` itself; `web.ts` takes the source as a PARAMETER,
+  because the browser has none this package can reach.
 - **A secret never carries `.default()`.** A dev fallback silently ships a predictable signing key
   to production. An absent secret means the app refuses to boot.
 - **A non-secret default lives IN THE SCHEMA**, never behind `??` at a call site — that form
@@ -26,7 +26,7 @@ variable always WINS over the file, so CI and the production host are never over
   memoized functions, so importing this package reads nothing.
 - Audited exceptions to the repo-wide read ban are the `noProcessEnv` override in `biome.json`,
   each path named there. That override is the authority — do not "fix" an entry you find there.
-- A dedicated port is written ONCE: `API_PORT_DEFAULT` here is what the api's default, the web's
-  dev origin and the phone's fallbacks read (`CLAUDE.md` §5); no check holds this, review does.
+- A dedicated port is written ONCE: `API_PORT_DEFAULT` here is what the api's default, and the web's
+  dev origin read (`CLAUDE.md` §5); no check holds this, review does.
 - **Never move env into `packages/config`**: every tag may import `config`, `domain` included, so
   a pure package could then read the environment with no gate objecting.

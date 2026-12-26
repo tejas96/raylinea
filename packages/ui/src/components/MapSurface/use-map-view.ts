@@ -5,10 +5,9 @@ import { imageryWords, isBlockedState, normalisePlacement, resolvePinState } fro
 import { useMapZoom } from './use-map-zoom';
 
 /**
- * **What the surface decides before it draws**, held once for both halves: the props with their
+ * **What the surface decides before it draws**, held once: the props with their
  * defaults, the read's state and retry, whether content may draw, the placement reading, the
- * pin's state, the zoom step and the imagery line. Only the pointer differs by platform —
- * `coarse` is always true on React Native.
+ * pin's state, the zoom step and the imagery line.
  */
 export function useMapView(props: MapSurfaceProps, coarse: boolean) {
   const map = resolveMapSurfaceProps(props);

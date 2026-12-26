@@ -15,7 +15,7 @@
 
    These lists are the ONE record of which surface is which ground, and the tiles' list is the ONE
    place a tile's look is drawn: a tile keeps only its own radius, padding and rings, so changing
-   what a tile looks like is this file and `Ground.native.tsx`'s `tileSurface`, never twenty
+   what a tile looks like is this file, never twenty
    components. A ground is keyed on its component's own class, never on an attribute a component
    must remember to set only for this file — at most one condition it already renders for its own
    state or content (an off option, a stacked record that holds an editor). A tile's selector stays
@@ -25,36 +25,12 @@
    controls white on white. */
 
 /* The page — and a sheet, a modal, a menu over it: white, so a control takes the fill. */
-.hg-surface[data-background="surface"],
-.hg-surface[data-background="surface-alt"],
 .hg-sheet,
 .hg-modal,
 .hg-detail-panel,
 .hg-menu-list,
-.hg-coach-mark,
 .hg-explainer-bubble,
-/* `PagedDocument`'s cards are paper standing where a sheet would, on the grey desk its screen sets
-   it on; a tile there would vanish, and without this entry a control on them would read the desk. */
-.hg-paged-document-card,
-.hg-paged-document-unavailable,
-/* The act bar a settings form raises (`FormActionBar`): white over the page it stands on. */
-.hg-form-action-bar,
-/* Branding's editor card at width (`BrandingSettings`, `EDITOR-1536`): a page ground over the page. */
-.hg-branding-card,
-/* The Proposal template's editor card at width (`ProposalTemplateSettings`, `Editor 1536`). */
-.hg-template-card,
-/* The Payment terms editor card at width (`PaymentTermsEditorCard`, `Editor card 1536`). */
-.hg-pay-editor-card,
-/* The proposal builder's step card on a desktop (`ProposalBuilder`): a page ground. */
-.hg-pbf-editor,
-/* A stepped number field: the white well holding its two steppers, which a stepped hero draws as
-   discs on the fill (step 3's size) wherever the field stands. */
 .hg-number-field-box[data-steppers="true"],
-/* A raised `Card` (`surface="raised"`): a white card on the page,
-   not a tile — it beats the tiles' one-class `.hg-card` entry, and paints its fill from this ground. */
-.hg-card[data-surface="raised"],
-/* The add sheet's raised cards, its spreadsheet tile and a scheme row switched off
-   (`CatalogItemForm`): white over the sheet, each painting its ground. */
 .hg-item-card,
 .hg-item-accelerator,
 .hg-item-scheme[data-on="false"] {
@@ -82,65 +58,7 @@
 
    SOLID — a data or list tile: OneOhm's paper card. The card colour, a 1 px hairline, no shadow and
    no lift; a list of records reads as rows of paper, never panes of glass. */
-.hg-card,
-/* A settings page's section card (`SettingsCard`): a list of settings, one tile. */
-.hg-settings-card,
-/* The business profile's parts on the settings page (`CompanyProfile`): one tile. */
-.hg-company-profile-list[data-life="settings"],
-.hg-account-tile,
-/* Each row of the usage page's regions (`UsagePage`). */
-.hg-usage-tile-row,
-/* A tappable tile is a `Pressable`, whose reset loads later and clears a one-class fill. */
-.hg-pressable.hg-settings-person,
-.hg-pressable.hg-role-tile,
-.hg-settings-tile,
-.hg-record-card,
-.hg-member-loading-card,
-.hg-notification-card,
-.hg-notification-member,
-.hg-checklist-row:not(.hg-checklist-row--document),
-.hg-finding-row,
-.hg-reorder-row,
-.hg-date-set-row,
-/* A lead waiting under the inbox's deck, one tile of the desktop grid (`LeadTile`). */
-.hg-lead-tile,
-/* One design of a lead, a card of the Designs section's grid (`LeadDesignList`). */
-.hg-lead-design,
-/* The catalog's price editor docked beside the list on desktop (`PriceEditorDock`, apps/web). */
-.hg-catalog-dock,
-/* One card holding a list's rows (`CardRows`): the catalog's narrow list, the Team list — or, in
-   the separate form, each row its own card (the list pages on the phone). */
-.hg-card-rows[data-form="joined"],
-.hg-card-rows[data-form="separate"] > .hg-card-row,
-.hg-dt-total-block,
-/* The billing home's two record rows (`Payment reminders` and `Plan history`). */
-.hg-list-row.hg-billing-record,
-/* The plans' Enterprise and `Compare all plans` rows, at rest. */
-.hg-list-row.hg-plans-rest,
-/* The usage screen's `Bigger plans` row and its ledger events. */
-.hg-list-row.hg-usage-tile,
-/* The first proposal's next step inside Home's hero, and its checklist of steps under it
-   (`ProposalReadiness`): records, not figures. */
-.hg-readiness-next,
-.hg-readiness-steps,
-/* A builder step's records (`ProposalSteps`): its facts, its rows, its folded rows — one tile each. */
-.hg-pst-tile,
-.hg-pdf-tile,
-/* The builder's sheets: a brand to pick, a finding to fix, the proposals to copy from. */
-.hg-pps-tile,
-.hg-pchk-tile,
-.hg-pstart-tile,
-/* A kind of part in the proposal builder (`ProposalPartsBlock`, `app`): one tile a kind, pressed
-   to open its picker. */
-.hg-pb-part-tile,
-.hg-pressable.hg-pb-part-tile,
-/* A proposal after it is built: the rows card under a hero (`ProposalAfterParts`), a named link's
-   card while it is live (`ProposalLinks`), and a proposal's card on a phone list (`ProposalList`). */
-.hg-after-rows,
-.hg-links-card:not([data-off]),
-.hg-plist-card:not([data-quiet]),
-.hg-pressable.hg-plist-card:not([data-quiet]),
-.hg-dt-card:not([data-editable="true"]) {
+.hg-account-tile {
   /* biome-ignore lint/plugin/raw-white-css: ground — a tile is the white card on the page */
   --hg-ground-fill: var(--surface);
   background: var(--hg-ground-fill);
@@ -150,76 +68,13 @@
   --hg-control-fill: var(--fill);
 }
 
-/* GLASS — a summary tile: a figure, a meter, a teaching card, a choice to make. */
-.hg-card[data-tile="glass"],
-/* Catalog's first-day card (`CatalogItems`). */
-.hg-cat-teach,
-/* The brand colour field's offered ink (`BrandColorField`, the short verdict). */
-.hg-brand-color-ink,
-/* Billing's empty regions and its usage meters, each a small tile (`BillingHome`). */
-.hg-billing-quiet,
-.hg-billing-meter,
-.hg-stat-card,
-.hg-pressable.hg-stat-card-button,
-/* A reason to mark a lead lost (`LeadActSheet`): one tile of the sheet's grid. */
-.hg-pressable.hg-lead-lost-reason,
-.hg-banded[data-variant="card"],
-.hg-banded[data-variant="box"],
-.hg-kanban-message,
-.hg-option-card:not([data-off="true"]),
-.hg-transcript-bubble,
-/* What a coming page will hold (`OnItsWay`): one tile, its points split by hairlines. */
-.hg-on-its-way-points,
-/* The pipeline by stage over the Leads list (`StageMeter`). */
-.hg-stage-meter {
-  /* Glass: the card colour let through over the page's glow, a 1 px light on its top edge, a
-     hairline and a soft lift — the tile reads as a pane of the page, never a flat box. No frost on the
-     tile itself: what lies behind a tile is the page's smooth glow, which a blur would not change, and
-     a backdrop-filter would make the tile the box every `position: fixed` float inside it measures
-     against — no web float renders through a portal, so a sheet opened from a card would open inside
-     the card. A part that runs content under it (a sticky head) frosts itself. */
-  --hg-ground-fill: var(--glass);
-  background: var(--hg-ground-fill);
-  box-shadow:
-    inset 0 1px 0 var(--glass-edge),
-    0 0 0 1px var(--line-soft),
-    var(--e2);
-  /* biome-ignore lint/plugin/raw-white-css: ground — a tile is the white card on the page */
-  --hg-ground: var(--surface);
-  --hg-control-fill: var(--fill);
-}
-
 /* The tile grounds that are not tiles: each draws its own fill. */
 /* A grey `Surface` is a tile ground but draws its own fill. */
 /* Branding's stage (`BrandingSettings`): the sunken desk its preview and switch sit on. */
-.hg-branding-stage,
-/* The Proposal template's stage (`ProposalTemplateSettings`): the same desk. */
-.hg-template-stage,
-.hg-surface[data-background="canvas"],
-.hg-surface[data-background="canvas-sunken"],
-/* A tinted panel holds its controls as a tile does: the well on a tint is about 1.01:1 on the
-   neutral one and muddy on the others, and white reads on every tone. It keeps its own tint. */
 .hg-banner,
 .hg-banner-pill,
 .hg-tinted-block,
-/* A qualifying answer that came back unsaved (`QualifyCard`): the danger wash holds its Try again. */
-.hg-qualify-fail,
-/* A contact's number already another customer's (`LeadActSheet`): the warning wash holds Merge. */
-.hg-lead-act-taken,
-.hg-source-doc-message,
-.hg-image-missing,
-.hg-audio-panel,
-.hg-transcript-error,
-.hg-compare-option-head[data-selected="true"],
-.hg-compare-cell[data-selected="true"],
-/* The add sheet's scheme row switched on (`CatalogItemForm`): the success wash holds its switch
-   and its reference field as any tint does. */
-.hg-item-scheme[data-on="true"],
-/* A stacked record that holds an editor lies on the page, but its flag, resolved or selected
-   tint holds its buttons as any tint does; the editor keeps `FieldBox`'s well. */
-.hg-dt-card[data-issue="true"],
-.hg-dt-card[data-fixed="true"],
-.hg-dt-card[data-selected="true"] {
+.hg-item-scheme[data-on="true"] {
   --hg-ground: var(--canvas-sunken);
   /* biome-ignore lint/plugin/raw-white-css: ground — the ground itself, and Surface, which sets it */
   --hg-control-fill: var(--surface);
@@ -228,7 +83,6 @@
 
 /* A field's well that holds controls of its own — `RichText`'s toolbar and link address, the search
    pill's clear button: the well is `FieldBox`'s, and a control in it turns white, as in a tile. */
-.hg-rich-text-frame,
 .hg-search-field {
   --hg-ground: var(--surface-form);
   --hg-control-fill: var(--fill);

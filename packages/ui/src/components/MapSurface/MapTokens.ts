@@ -1,5 +1,5 @@
 /**
- * The web half's token vocabulary. These reach SVG presentation attributes, which a stylesheet
+ * The map's token vocabulary. These reach SVG presentation attributes, which a stylesheet
  * class cannot set when the value is chosen at render time — so they are custom properties,
  * never raw colours.
  */

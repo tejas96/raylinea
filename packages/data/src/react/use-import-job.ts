@@ -267,7 +267,3 @@ export function useImportJob<Job extends ImportJobWire, Field extends string>(
     },
   };
 }
-
-export type ImportJob<Job extends ImportJobWire, Field extends string> = ReturnType<
-  typeof useImportJob<Job, Field>
->;

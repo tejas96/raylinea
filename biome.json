@@ -13,12 +13,8 @@
       "!**/node_modules",
       "!packages/contracts/openapi",
       "!packages/i18n/src/locales/**/messages.ts",
-      "!apps/mobile/ios",
-      "!apps/mobile/android",
-      "!apps/mobile/vendor",
-      "!**/*.pbxproj",
       "!packages/ui/src/components/LottieMoment/moments",
-      "!apps/web/public/studio/draco",
+      "!packages/studio/public/draco",
       "!apps/site/app/_sections/hero/**/measured"
     ]
   },
@@ -67,7 +63,9 @@
         "useExportType": "error",
         "noExcessiveLinesPerFile": {
           "level": "error",
-          "options": { "maxLines": 300 }
+          "options": {
+            "maxLines": 300
+          }
         }
       },
       "suspicious": {
@@ -102,44 +100,26 @@
     {
       "path": "./packages/config/biome/reduced-motion-in-one-place.grit",
       "includes": [
-        "**/apps/mobile/**/*.{ts,tsx}",
-        "**/apps/web/**/*.{ts,tsx}",
+        "**/apps/studio/**/*.{ts,tsx}",
+        "**/packages/studio/src/**/*.{ts,tsx}",
         "**/packages/ui/src/**/*.{ts,tsx}",
         "!**/packages/ui/src/primitives/use-reduced-motion.ts",
-        "!**/packages/ui/src/primitives/use-reduced-motion.native.ts",
         "!**/.next/**",
-        "!**/node_modules/**",
-        "!**/ios/**",
-        "!**/android/**"
-      ]
-    },
-    {
-      "path": "./packages/config/biome/keyboard-in-one-place.grit",
-      "includes": [
-        "**/apps/mobile/**/*.{ts,tsx}",
-        "**/packages/ui/src/**/*.{ts,tsx}",
-        "!**/packages/ui/src/primitives/Keyboard/**",
-        "!**/node_modules/**",
-        "!**/ios/**",
-        "!**/android/**"
+        "!**/node_modules/**"
       ]
     },
     {
       "path": "./packages/config/biome/raw-colour.grit",
       "includes": [
-        "**/apps/mobile/src/**/*.{ts,tsx,mts,cts,jsx}",
-        "**/apps/mobile/App.tsx",
-        "**/apps/web/app/**/*.{ts,tsx,mts,cts,jsx}",
-        "**/apps/web/features/**/*.{ts,tsx,mts,cts,jsx}",
-        "**/apps/web/lib/**/*.{ts,tsx,mts,cts,jsx}",
+        "**/apps/studio/app/**/*.{ts,tsx,mts,cts,jsx}",
+        "**/apps/studio/features/**/*.{ts,tsx,mts,cts,jsx}",
+        "**/apps/studio/lib/**/*.{ts,tsx,mts,cts,jsx}",
+        "**/packages/studio/src/**/*.{ts,tsx,mts,cts,jsx}",
         "**/packages/theme/src/**/*.{ts,tsx,mts,cts,jsx}",
         "**/packages/ui/src/**/*.{ts,tsx,mts,cts,jsx}",
-        "!**/packages/ui/src/components/BrandColorField/brand-swatches.ts",
         "!**/node_modules/**",
         "!**/dist/**",
         "!**/.next/**",
-        "!**/ios/**",
-        "!**/android/**",
         "!**/packages/theme/src/tokens/**",
         "!**/packages/theme/src/emit-css.ts"
       ]
@@ -147,75 +127,56 @@
     {
       "path": "./packages/config/biome/raw-colour-css.grit",
       "includes": [
-        "**/apps/mobile/src/**/*.{css}",
-        "**/apps/web/app/**/*.{css}",
-        "**/apps/web/features/**/*.{css}",
-        "**/apps/web/lib/**/*.{css}",
+        "**/apps/studio/app/**/*.{css}",
+        "**/apps/studio/features/**/*.{css}",
+        "**/apps/studio/lib/**/*.{css}",
+        "**/packages/studio/src/**/*.{css}",
         "**/packages/theme/src/**/*.{css}",
         "**/packages/ui/src/**/*.{css}",
         "!**/node_modules/**",
         "!**/dist/**",
-        "!**/.next/**",
-        "!**/ios/**",
-        "!**/android/**"
+        "!**/.next/**"
       ]
     },
     {
       "path": "./packages/config/biome/raw-motion.grit",
       "includes": [
-        "**/apps/mobile/src/**/*.{ts,tsx,mts,cts,jsx}",
-        "**/apps/mobile/App.tsx",
-        "**/apps/web/app/**/*.{ts,tsx,mts,cts,jsx}",
-        "**/apps/web/features/**/*.{ts,tsx,mts,cts,jsx}",
-        "**/apps/web/lib/**/*.{ts,tsx,mts,cts,jsx}",
+        "**/apps/studio/app/**/*.{ts,tsx,mts,cts,jsx}",
+        "**/apps/studio/features/**/*.{ts,tsx,mts,cts,jsx}",
+        "**/apps/studio/lib/**/*.{ts,tsx,mts,cts,jsx}",
+        "**/packages/studio/src/**/*.{ts,tsx,mts,cts,jsx}",
         "**/packages/ui/src/**/*.{ts,tsx,mts,cts,jsx}",
         "!**/node_modules/**",
         "!**/dist/**",
-        "!**/.next/**",
-        "!**/ios/**",
-        "!**/android/**"
+        "!**/.next/**"
       ]
     },
     {
       "path": "./packages/config/biome/raw-motion-css.grit",
       "includes": [
-        "**/apps/mobile/src/**/*.{css}",
-        "**/apps/web/app/**/*.{css}",
-        "**/apps/web/features/**/*.{css}",
-        "**/apps/web/lib/**/*.{css}",
+        "**/apps/studio/app/**/*.{css}",
+        "**/apps/studio/features/**/*.{css}",
+        "**/apps/studio/lib/**/*.{css}",
+        "**/packages/studio/src/**/*.{css}",
         "**/packages/theme/src/**/*.{css}",
         "**/packages/ui/src/**/*.{css}",
         "!**/node_modules/**",
         "!**/dist/**",
-        "!**/.next/**",
-        "!**/ios/**",
-        "!**/android/**"
+        "!**/.next/**"
       ]
     },
     {
       "path": "./packages/config/biome/spoken-only-css.grit",
       "includes": [
-        "**/apps/mobile/src/**/*.{css}",
-        "**/apps/web/app/**/*.{css}",
-        "**/apps/web/features/**/*.{css}",
-        "**/apps/web/lib/**/*.{css}",
+        "**/apps/studio/app/**/*.{css}",
+        "**/apps/studio/features/**/*.{css}",
+        "**/apps/studio/lib/**/*.{css}",
+        "**/packages/studio/src/**/*.{css}",
         "**/packages/theme/src/**/*.{css}",
         "**/packages/ui/src/**/*.{css}",
         "!**/packages/ui/src/primitives/Text/Text.css",
         "!**/node_modules/**",
         "!**/dist/**",
-        "!**/.next/**",
-        "!**/ios/**",
-        "!**/android/**"
-      ]
-    },
-    {
-      "path": "./packages/config/biome/open-tab-in-one-place.grit",
-      "includes": [
-        "**/apps/web/**/*.{ts,tsx}",
-        "**/packages/ui/src/**/*.{ts,tsx}",
-        "!**/apps/web/lib/open-external.ts",
-        "!**/node_modules/**",
         "!**/.next/**"
       ]
     },
@@ -225,21 +186,18 @@
         "**/packages/domain/src/**/*.{ts,mts,cts}",
         "!**/node_modules/**",
         "!**/dist/**",
-        "!**/.next/**",
-        "!**/ios/**",
-        "!**/android/**"
+        "!**/.next/**"
       ]
     },
     {
       "path": "./packages/config/biome/app-vocabulary.grit",
       "includes": [
         "**/apps/**/*.{ts,tsx}",
+        "**/packages/studio/src/**/*.{ts,tsx}",
         "!**/*.d.ts",
         "!**/node_modules/**",
         "!**/dist/**",
-        "!**/.next/**",
-        "!**/ios/**",
-        "!**/android/**"
+        "!**/.next/**"
       ]
     },
     {
@@ -250,9 +208,7 @@
         "!**/packages/domain/**",
         "!**/node_modules/**",
         "!**/dist/**",
-        "!**/.next/**",
-        "!**/ios/**",
-        "!**/android/**"
+        "!**/.next/**"
       ]
     },
     {
@@ -263,9 +219,7 @@
         "!**/packages/contracts/**",
         "!**/node_modules/**",
         "!**/dist/**",
-        "!**/.next/**",
-        "!**/ios/**",
-        "!**/android/**"
+        "!**/.next/**"
       ]
     },
     {
@@ -276,9 +230,7 @@
         "!**/packages/db/**",
         "!**/node_modules/**",
         "!**/dist/**",
-        "!**/.next/**",
-        "!**/ios/**",
-        "!**/android/**"
+        "!**/.next/**"
       ]
     },
     {
@@ -290,9 +242,7 @@
         "!**/packages/i18n/src/**",
         "!**/node_modules/**",
         "!**/dist/**",
-        "!**/.next/**",
-        "!**/ios/**",
-        "!**/android/**"
+        "!**/.next/**"
       ]
     },
     {
@@ -310,13 +260,12 @@
       "path": "./packages/config/biome/inline-message.grit",
       "includes": [
         "**/apps/**/*.{ts,tsx}",
+        "**/packages/studio/src/**/*.{ts,tsx}",
         "**/packages/ui/src/**/*.{ts,tsx}",
         "**/packages/data/src/**/*.{ts,tsx}",
         "!**/apps/site/**",
         "!**/node_modules/**",
-        "!**/.next/**",
-        "!**/ios/**",
-        "!**/android/**"
+        "!**/.next/**"
       ]
     },
     {
@@ -333,34 +282,30 @@
         "**/packages/data/src/react/**/*.{ts,tsx}",
         "**/packages/ui/src/**/*.types.ts",
         "!**/packages/ui/src/components/UnavailableNote/UnavailableNote.types.ts",
-        "!**/packages/ui/src/components/DatePicker/DatePicker.types.ts",
-        "!**/packages/ui/src/components/Image/Image.types.ts",
-        "!**/packages/ui/src/components/SourceDocument/SourceDocument.types.ts",
-        "!**/packages/ui/src/components/UsageMeter/UsageMeter.types.ts"
+        "!**/packages/ui/src/components/DatePicker/DatePicker.types.ts"
       ]
     },
     {
       "path": "./packages/config/biome/hand-state.grit",
       "includes": [
         "**/apps/**/*.tsx",
+        "**/packages/studio/src/**/*.tsx",
         "!**/node_modules/**",
-        "!**/.next/**",
-        "!**/ios/**",
-        "!**/android/**"
+        "!**/.next/**"
       ]
     },
     {
       "path": "./packages/config/biome/render-ref-write.grit",
       "includes": [
-        "**/apps/web/**/*.{ts,tsx}",
-        "**/apps/mobile/src/**/*.{ts,tsx}",
+        "**/apps/studio/**/*.{ts,tsx}",
+        "**/packages/studio/src/**/*.{ts,tsx}",
         "**/packages/data/src/**/*.ts",
         "**/packages/ui/src/**/*.{ts,tsx}"
       ]
     },
     {
       "path": "./packages/config/biome/screen-assembly.grit",
-      "includes": ["**/apps/web/features/**/*.{ts,tsx}", "**/apps/mobile/src/screens/**/*.{ts,tsx}"]
+      "includes": ["**/apps/studio/features/**/*.{ts,tsx}", "**/packages/studio/src/**/*.{ts,tsx}"]
     },
     {
       "path": "./packages/config/biome/entitlement-blocked-literal.grit",
@@ -374,9 +319,10 @@
       "path": "./packages/config/biome/usage-ledger-reader.grit",
       "includes": [
         "**/apps/*/src/**/*.{ts,tsx}",
-        "**/apps/web/app/**/*.{ts,tsx}",
-        "**/apps/web/features/**/*.{ts,tsx}",
-        "**/apps/web/lib/**/*.{ts,tsx}",
+        "**/apps/studio/app/**/*.{ts,tsx}",
+        "**/apps/studio/features/**/*.{ts,tsx}",
+        "**/apps/studio/lib/**/*.{ts,tsx}",
+        "**/packages/studio/src/**/*.{ts,tsx}",
         "**/packages/*/src/**/*.{ts,tsx}",
         "!**/packages/db/**",
         "!**/apps/api/src/modules/billing/usage.repository.ts",
@@ -392,9 +338,7 @@
         "!**/packages/contracts/**",
         "!**/node_modules/**",
         "!**/dist/**",
-        "!**/.next/**",
-        "!**/ios/**",
-        "!**/android/**"
+        "!**/.next/**"
       ]
     },
     {
@@ -407,24 +351,19 @@
         "!**/apps/*/tests/**",
         "!**/node_modules/**",
         "!**/dist/**",
-        "!**/.next/**",
-        "!**/ios/**",
-        "!**/android/**"
+        "!**/.next/**"
       ]
     },
     {
       "path": "./packages/config/biome/screen-size.grit",
       "includes": [
-        "**/apps/mobile/src/**/*.{ts,tsx,mts}",
-        "**/apps/mobile/App.tsx",
-        "**/apps/web/app/**/*.{ts,tsx,mts}",
-        "**/apps/web/features/**/*.{ts,tsx,mts}",
-        "**/apps/web/lib/**/*.{ts,tsx,mts}",
+        "**/apps/studio/app/**/*.{ts,tsx,mts}",
+        "**/apps/studio/features/**/*.{ts,tsx,mts}",
+        "**/apps/studio/lib/**/*.{ts,tsx,mts}",
+        "**/packages/studio/src/**/*.{ts,tsx,mts}",
         "!**/node_modules/**",
         "!**/dist/**",
-        "!**/.next/**",
-        "!**/ios/**",
-        "!**/android/**"
+        "!**/.next/**"
       ]
     },
     {
@@ -437,44 +376,35 @@
     },
     {
       "path": "./packages/config/biome/studio-scale.grit",
-      "includes": [
-        "**/apps/web/features/studio/**/*.{ts,tsx}",
-        "!**/node_modules/**",
-        "!**/.next/**"
-      ]
+      "includes": ["**/packages/studio/src/**/*.{ts,tsx}", "!**/node_modules/**", "!**/.next/**"]
     },
     {
       "path": "./packages/config/biome/studio-scale-css.grit",
-      "includes": ["**/apps/web/features/studio/**/*.css", "!**/node_modules/**", "!**/.next/**"]
+      "includes": ["**/packages/studio/src/**/*.css", "!**/node_modules/**", "!**/.next/**"]
     },
     {
       "path": "./packages/config/biome/screen-size-css.grit",
       "includes": [
-        "**/apps/mobile/src/**/*.{css}",
-        "**/apps/web/app/**/*.{css}",
-        "**/apps/web/features/**/*.{css}",
-        "**/apps/web/lib/**/*.{css}",
+        "**/apps/studio/app/**/*.{css}",
+        "**/apps/studio/features/**/*.{css}",
+        "**/apps/studio/lib/**/*.{css}",
+        "**/packages/studio/src/**/*.{css}",
         "!**/node_modules/**",
         "!**/dist/**",
-        "!**/.next/**",
-        "!**/ios/**",
-        "!**/android/**"
+        "!**/.next/**"
       ]
     },
     {
       "path": "./packages/config/biome/empty-label.grit",
       "includes": [
-        "**/apps/mobile/src/**/*.{ts,tsx,mts}",
-        "**/apps/mobile/App.tsx",
-        "**/apps/web/app/**/*.{ts,tsx,mts}",
-        "**/apps/web/features/**/*.{ts,tsx,mts}",
-        "**/apps/web/lib/**/*.{ts,tsx,mts}",
+        "**/apps/studio/app/**/*.{ts,tsx,mts}",
+        "**/apps/studio/features/**/*.{ts,tsx,mts}",
+        "**/apps/studio/lib/**/*.{ts,tsx,mts}",
+        "**/packages/studio/src/**/*.{ts,tsx,mts}",
         "**/packages/ui/src/**/*.{ts,tsx,mts}",
         "!**/node_modules/**",
         "!**/dist/**",
-        "!**/.next/**",
-        "!**/ios/**",
-        "!**/android/**"
+        "!**/.next/**"
       ]
     },
     {
@@ -482,19 +412,16 @@
       "includes": [
         "**/apps/api/src/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
         "**/apps/worker/src/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
-        "**/apps/mobile/src/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
-        "**/apps/mobile/App.tsx",
-        "**/apps/web/app/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
-        "**/apps/web/features/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
-        "**/apps/web/lib/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
+        "**/apps/studio/app/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
+        "**/apps/studio/features/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
+        "**/apps/studio/lib/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
+        "**/packages/studio/src/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
         "**/packages/*/src/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
-        "**/apps/web/next.config.ts",
+        "**/apps/studio/next.config.ts",
         "!**/packages/i18n/src/locales/*/messages.ts",
         "!**/node_modules/**",
         "!**/dist/**",
-        "!**/.next/**",
-        "!**/ios/**",
-        "!**/android/**"
+        "!**/.next/**"
       ]
     },
     {
@@ -502,16 +429,14 @@
       "includes": [
         "**/apps/api/src/**/*.{css}",
         "**/apps/worker/src/**/*.{css}",
-        "**/apps/mobile/src/**/*.{css}",
-        "**/apps/web/app/**/*.{css}",
-        "**/apps/web/features/**/*.{css}",
-        "**/apps/web/lib/**/*.{css}",
+        "**/apps/studio/app/**/*.{css}",
+        "**/apps/studio/features/**/*.{css}",
+        "**/apps/studio/lib/**/*.{css}",
+        "**/packages/studio/src/**/*.{css}",
         "**/packages/*/src/**/*.{css}",
         "!**/node_modules/**",
         "!**/dist/**",
-        "!**/.next/**",
-        "!**/ios/**",
-        "!**/android/**"
+        "!**/.next/**"
       ]
     },
     {
@@ -519,34 +444,28 @@
       "includes": [
         "**/apps/api/src/**/*.{json}",
         "**/apps/worker/src/**/*.{json}",
-        "**/apps/mobile/src/**/*.{json}",
-        "**/apps/web/app/**/*.{json}",
-        "**/apps/web/features/**/*.{json}",
-        "**/apps/web/lib/**/*.{json}",
+        "**/apps/studio/app/**/*.{json}",
+        "**/apps/studio/features/**/*.{json}",
+        "**/apps/studio/lib/**/*.{json}",
+        "**/packages/studio/src/**/*.{json}",
         "**/packages/*/src/**/*.{json}",
-        "**/apps/mobile/app.json",
         "!**/node_modules/**",
         "!**/dist/**",
-        "!**/.next/**",
-        "!**/ios/**",
-        "!**/android/**"
+        "!**/.next/**"
       ]
     },
     {
       "path": "./packages/config/biome/raw-white.grit",
       "includes": [
-        "**/apps/mobile/src/**/*.{ts,tsx}",
-        "**/apps/web/app/**/*.{ts,tsx}",
-        "**/apps/web/features/**/*.{ts,tsx}",
-        "**/apps/web/lib/**/*.{ts,tsx}",
+        "**/apps/studio/app/**/*.{ts,tsx}",
+        "**/apps/studio/features/**/*.{ts,tsx}",
+        "**/apps/studio/lib/**/*.{ts,tsx}",
+        "**/packages/studio/src/**/*.{ts,tsx}",
         "**/packages/theme/src/**/*.{ts,tsx}",
         "**/packages/ui/src/**/*.{ts,tsx}",
-        "**/apps/mobile/App.tsx",
         "!**/node_modules/**",
         "!**/dist/**",
         "!**/.next/**",
-        "!**/ios/**",
-        "!**/android/**",
         "!**/packages/theme/src/tokens/**",
         "!**/packages/theme/src/emit-css.ts"
       ]
@@ -554,17 +473,15 @@
     {
       "path": "./packages/config/biome/raw-white-css.grit",
       "includes": [
-        "**/apps/mobile/src/**/*.css",
-        "**/apps/web/app/**/*.css",
-        "**/apps/web/features/**/*.css",
-        "**/apps/web/lib/**/*.css",
+        "**/apps/studio/app/**/*.css",
+        "**/apps/studio/features/**/*.css",
+        "**/apps/studio/lib/**/*.css",
+        "**/packages/studio/src/**/*.css",
         "**/packages/theme/src/**/*.css",
         "**/packages/ui/src/**/*.css",
         "!**/node_modules/**",
         "!**/dist/**",
-        "!**/.next/**",
-        "!**/ios/**",
-        "!**/android/**"
+        "!**/.next/**"
       ]
     },
     {
@@ -572,12 +489,9 @@
       "includes": [
         "**/*.{ts,tsx}",
         "!**/packages/ui/src/components/AppShell/ShellGlyph.lucide.ts",
-        "!**/packages/ui/src/components/AppShell/ShellGlyph.lucide.native.ts",
         "!**/node_modules/**",
         "!**/.next/**",
-        "!**/dist/**",
-        "!**/ios/**",
-        "!**/android/**"
+        "!**/dist/**"
       ]
     },
     {
@@ -596,40 +510,12 @@
       "includes": [
         "**/packages/ui/src/**/*.tsx",
         "!**/packages/ui/src/components/EmptyScene/EmptyScene.tsx",
-        "!**/packages/ui/src/components/EmptyScene/EmptyScene.native.tsx",
         "!**/packages/ui/src/components/EmptyScene/SceneMarks.tsx",
-        "!**/packages/ui/src/components/EmptyScene/SceneMarks.native.tsx",
-        "!**/packages/ui/src/components/Charts/DonutChart.tsx",
-        "!**/packages/ui/src/components/Charts/DonutChart.native.tsx",
-        "!**/packages/ui/src/components/Charts/LineChart.tsx",
-        "!**/packages/ui/src/components/Charts/LineChart.native.tsx",
-        "!**/packages/ui/src/components/QRCode/QRCode.tsx",
-        "!**/packages/ui/src/components/QRCode/QRCode.native.tsx",
         "!**/packages/ui/src/components/MapSurface/MapVectors.tsx",
-        "!**/packages/ui/src/components/MapSurface/MapVectors.native.tsx",
         "!**/packages/ui/src/components/Wordmark/Wordmark.tsx",
-        "!**/packages/ui/src/components/Wordmark/Wordmark.native.tsx",
-        "!**/packages/ui/src/components/HeroPanel/HeroPanel.native.tsx",
-        "!**/packages/ui/src/components/BrandBloom/BrandBloom.native.tsx",
-        "!**/packages/ui/src/components/AmbientSky/AmbientSky.native.tsx",
         "!**/packages/ui/src/components/SolarSky/SolarSky.tsx",
-        "!**/packages/ui/src/components/SolarSky/SkyScene.tsx",
-        "!**/packages/ui/src/components/SolarSky/SolarSky.native.tsx",
-        "!**/packages/ui/src/components/SolarSky/SkyMotion.native.tsx",
-        "!**/packages/ui/src/components/SolarSky/SkyClouds.native.tsx",
-        "!**/packages/ui/src/components/ProgressRing/ProgressRing.native.tsx",
-        "!**/packages/ui/src/components/ProposalBlocks/PaybackCurve.tsx",
-        "!**/packages/ui/src/components/ProposalBlocks/PaybackCurve.native.tsx",
-        "!**/packages/ui/src/components/ProposalPicture/PictureShade.native.tsx",
-        "!**/packages/ui/src/components/Sheet/SheetFade.native.tsx",
-        "!**/packages/ui/src/components/ProposalPages/PageGround.native.tsx",
-        "!**/packages/ui/src/components/ProgressBar/BrandGradientFill.native.tsx",
-        "!**/packages/ui/src/components/SettingsList/SettingsList.native.tsx"
+        "!**/packages/ui/src/components/SolarSky/SkyScene.tsx"
       ]
-    },
-    {
-      "path": "./packages/config/biome/inert-a11y.grit",
-      "includes": ["**/packages/ui/src/**/*.{ts,tsx}"]
     },
     {
       "path": "./packages/config/biome/folded-control.grit",
@@ -638,10 +524,6 @@
     {
       "path": "./packages/config/biome/progressbar-value.grit",
       "includes": ["**/packages/ui/src/**/*.{ts,tsx}"]
-    },
-    {
-      "path": "./packages/config/biome/folded-region.grit",
-      "includes": ["**/packages/ui/src/**/*.native.tsx", "**/apps/mobile/src/**/*.tsx"]
     }
   ],
   "javascript": {
@@ -673,7 +555,9 @@
           "style": {
             "noJsxLiterals": {
               "level": "error",
-              "options": { "ignoreProps": true }
+              "options": {
+                "ignoreProps": true
+              }
             }
           }
         }
@@ -690,7 +574,7 @@
       }
     },
     {
-      "includes": ["apps/**/*.ts", "apps/**/*.tsx"],
+      "includes": ["apps/**/*.ts", "apps/**/*.tsx", "packages/studio/src/**/*.{ts,tsx}"],
       "linter": {
         "rules": {
           "style": {
@@ -748,19 +632,9 @@
       }
     },
     {
-      "includes": ["apps/mobile/**"],
-      "linter": {
-        "rules": {
-          "a11y": {
-            "useValidAriaRole": "off"
-          }
-        }
-      }
-    },
-    {
       "includes": [
         "packages/env/src/server.ts",
-        "apps/web/lib/env.ts",
+        "apps/studio/lib/env.ts",
         "vitest.config.mts",
         "tests/qa-seed/playwright.config.ts"
       ],
@@ -776,7 +650,7 @@
       }
     },
     {
-      "includes": ["apps/web/app/**/page.tsx"],
+      "includes": ["apps/studio/app/**/page.tsx"],
       "linter": {
         "rules": {
           "complexity": {
@@ -792,57 +666,12 @@
       }
     },
     {
-      "includes": ["apps/mobile/src/screens/**"],
-      "linter": {
-        "rules": {
-          "style": {
-            "noRestrictedGlobals": {
-              "level": "error",
-              "options": {
-                "deniedGlobals": {
-                  "fetch": "The wire is packages/data's, and an app that calls fetch has its own transport: no cookie mode, no timeout, no error envelope, no retry policy. Use the typed client.",
-                  "setTimeout": "A timer in a screen is flow policy — a countdown, a retry, a beat. It lives in the packages/data hook a packages/domain reducer drives (Law 11); the screen renders what that hook returns.",
-                  "setInterval": "A timer in a screen is flow policy — a countdown, a retry, a beat. It lives in the packages/data hook a packages/domain reducer drives (Law 11); the screen renders what that hook returns."
-                }
-              }
-            },
-            "noRestrictedImports": {
-              "level": "error",
-              "options": {
-                "paths": {
-                  "react": {
-                    "importNames": ["useReducer"],
-                    "message": "A state machine is a packages/domain reducer, driven by the packages/data hook both platforms import (Law 11). A screen or a route keeps a purely visual fact in useState and nothing more."
-                  },
-                  "react-native": {
-                    "importNames": [
-                      "Text",
-                      "TextInput",
-                      "Button",
-                      "Pressable",
-                      "TouchableOpacity",
-                      "TouchableHighlight",
-                      "Switch"
-                    ],
-                    "message": "Import the equivalent from '@raylinea/ui' instead — one package holds both platforms, RN via the .native.tsx half. View, ScrollView, StyleSheet and Platform are layout and stay allowed."
-                  },
-                  "zod/v4": "Zod 4 is banned until ts-rest ships stable Zod-4 support. Import from 'zod' only.",
-                  "zod/v4-mini": "Zod 4 is banned until ts-rest ships stable Zod-4 support. Import from 'zod' only.",
-                  "@lingui/macro": "Explicit-id <Trans id=…> only — the macro pipeline is blocked on the swc plugin (packages/i18n/CLAUDE.md, THE CONVENTION). Mixing macro and explicit ids corrupts translations.",
-                  "@lingui/react/macro": "Explicit-id <Trans id=…> only — the macro pipeline is blocked on the swc plugin (packages/i18n/CLAUDE.md, THE CONVENTION). Mixing macro and explicit ids corrupts translations.",
-                  "react-hook-form": "Import useZodForm/Controller from '@raylinea/forms' — the fenced form layer.",
-                  "@hookform/resolvers/zod": "zodResolver is wired inside @raylinea/forms' useZodForm — import that instead.",
-                  "zod": "Import z from '@raylinea/forms' — the app bundler's zod is a DIFFERENT instance (dual ESM/CJS), so installFormsErrorMap's translated defaults never apply to schemas built with it. Real schemas live in @raylinea/contracts.",
-                  "@tanstack/react-query": "Apps reach data only through @raylinea/data's hooks (usePaginatedList, usePagedList and the rest): a list is never a hand-wired useInfiniteQuery, and React Query imported by an app as well as by the package loads twice under Metro, splitting its context."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "includes": ["apps/web/app/**", "apps/web/features/**"],
+      "includes": [
+        "apps/studio/app/**",
+        "apps/studio/features/**",
+        "packages/studio/src/**",
+        "!packages/studio/src/host/**"
+      ],
       "linter": {
         "rules": {
           "style": {
@@ -868,22 +697,6 @@
                   "select": "Use Select from @raylinea/ui; if it is not built yet, BUILD it there rather than inlining one here (Law 5).",
                   "textarea": "Use Textarea from @raylinea/ui; if it is not built yet, BUILD it there rather than inlining one here (Law 5)."
                 }
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "includes": ["apps/mobile/src/screens/**/*Screen.tsx"],
-      "linter": {
-        "rules": {
-          "complexity": {
-            "noExcessiveLinesPerFunction": {
-              "level": "error",
-              "options": {
-                "maxLines": 80,
-                "skipBlankLines": true
               }
             }
           }
@@ -925,7 +738,7 @@
       }
     },
     {
-      "includes": ["apps/web/**", "apps/mobile/**", "!apps/mobile/src/screens/**"],
+      "includes": ["apps/studio/**", "packages/studio/src/**"],
       "linter": {
         "rules": {
           "style": {

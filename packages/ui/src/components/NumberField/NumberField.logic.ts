@@ -2,7 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import { readFigure, westernDigits } from '@raylinea/domain';
 import type { MarketFormat } from '../../utils/format';
 /**
- * NumberField's commit rules, once, for both platforms.
+ * NumberField's commit rules, once.
  *
  * Empty or invalid NEVER commits: the field restores the last good value rather than writing a
  * broken one into a 3D model. Out of range has two answers and the caller picks one:
@@ -136,8 +136,8 @@ function sharedHeadLength(a: string, b: string): number {
 
 /**
  * The draft a field keeps from one edit. Characters ADDED to the draft never carry it past the
- * field's whole digits — those digits are not taken, however many arrive in one change, because a
- * phone hands `onChangeText` several keystrokes at once when they come faster than a render. Text
+ * field's whole digits — those digits are not taken, however many arrive in one change, because several
+ * keystrokes can arrive at once when they come faster than a render. Text
  * that REPLACES the draft (a paste over it, a paste into an empty field) is kept as it came, so it
  * can be seen beside the caller's error.
  */
@@ -160,7 +160,7 @@ export function draftWithinWholeDigits(
   return previous.slice(0, head) + taken + tail;
 }
 
-/** The whole of blur/Enter, as a decision the platform half only has to render. */
+/** The whole of blur/Enter, as a decision the field only has to render. */
 export function commitDraft(input: NumberCommitInput): NumberCommit {
   const { draft, min, max, precision, outOfRange, currency, readAs } = input;
   const typed = draftFigureOf(draft, currency);

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { ImportColumnsProps } from './Import.types';
 
 /**
- * Which columns the person left out on this visit, for both halves of the columns step. A column
+ * Which columns the person left out on this visit of the columns step. A column
  * left out and one not yet placed both send no field; only this visit knows which the person chose,
  * so a left-out one reads *Leave this column out* rather than *Choose a field*, and is not waiting.
  */

@@ -1,0 +1,88 @@
+/* The studio's entry pages: one column, at most --content-max wide and in the middle of the window,
+   padded to the screen's edge and clear of the device's own bottom inset. It fades in with its
+   route, once, over content already drawn; under reduced motion it is simply there. */
+.hg-studio-page {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  max-width: var(--content-max);
+  margin-inline: auto;
+  /* What stands over the page's foot: the form's bar stands this far up. */
+  --hg-site-bar-bottom: env(safe-area-inset-bottom);
+  padding: var(--sp-6) var(--screen-pad-mobile) calc(var(--hg-site-bar-bottom) + var(--sp-6));
+  animation: hg-page-enter var(--dur-emphasised) var(--ease-out-quint) backwards;
+}
+
+/* A menu opened inside the page stays inside the window on a phone width. */
+.hg-studio-page .hg-menu-list {
+  max-width: calc(100vw - 2 * var(--screen-pad-mobile));
+}
+
+/* The breakpoint is the --bp-desktop token's value. */
+@media (min-width: 968px) {
+  .hg-studio-page {
+    --hg-site-bar-bottom: 0px;
+    padding: var(--sp-8) var(--screen-pad-desktop) var(--sp-12);
+  }
+}
+
+/* Inside the phone app the page runs under the phone's bars: its states start below the clock's
+   bar. The foot already keeps clear of the bottom bar. */
+:root[data-phone-insets] .hg-studio-page {
+  padding-block-start: calc(var(--sp-6) + var(--hg-phone-inset-top));
+}
+
+.hg-studio-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+/* The site's address above what comes next, each on its own line. */
+.hg-studio-site {
+  display: block;
+  color: var(--text-primary);
+}
+
+/* The live map fills the frame that holds it; the frame draws the pin and the states over it. */
+.hg-studio-map-tiles {
+  position: absolute;
+  inset: 0;
+}
+
+/* The site map page fills the web view that shows it. It paints no ground of its own: the app's
+   map frame shows through until the tiles arrive, in the app's own light or dark. */
+.hg-studio-map-page {
+  position: fixed;
+  inset: 0;
+}
+
+body:has(.hg-studio-map-page) {
+  background: transparent;
+}
+
+/* An act in a line of words: underlined, and a whole finger tall though the line is not. */
+.hg-pressable.hg-studio-link {
+  position: relative;
+  display: inline;
+  min-inline-size: 0;
+  min-block-size: 0;
+  color: var(--accent-text);
+  font: inherit;
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-underline-offset: var(--sp-1);
+}
+
+.hg-studio-link::after {
+  position: absolute;
+  inset: calc((1lh - var(--touch-min)) / 2) calc(-1 * var(--sp-1));
+  content: "";
+}
+
+.hg-studio-link:focus-visible {
+  outline: var(--sp-0-5) solid var(--accent);
+  outline-offset: var(--sp-0-5);
+}

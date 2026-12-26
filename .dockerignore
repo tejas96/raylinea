@@ -1,6 +1,6 @@
 # Both app Dockerfiles do `COPY . .` in their build stage, so this file is the ONLY thing
 # deciding what leaves the developer's machine. Without it the build context was the whole
-# working tree: ~1.3G node_modules, ~2.3G apps/mobile/ios, ~2.4G apps/mobile/android, .git —
+# working tree: ~1.3G node_modules, .git —
 # and, worse than the size, `.env.local`, which .env.example documents as the local secret
 # store. A secret that reaches any image layer has leaked, even if a later stage discards it.
 #
@@ -35,10 +35,6 @@ dist
 **/*.tsbuildinfo
 .turbo
 **/.turbo
-
-# Native mobile toolchains — not part of any server image, and the two largest trees here.
-apps/mobile/ios
-apps/mobile/android
 
 # History, tooling and local state.
 .git

@@ -19,7 +19,7 @@ type T = Translator['t'];
 /** Who opened the add sheet: Catalog settings, or a picker in the builder or the studio. */
 export type AddItemCaller = 'settings' | 'picker';
 
-/** The add sheet, chosen once for both apps (Law 11). */
+/** The add sheet, chosen once (Law 11). */
 const WORDS = {
   overlineSettings: /*i18n*/ { id: 'Catalog settings · items' },
   spreadsheet: /*i18n*/ { id: 'Add many at once from a spreadsheet' },
@@ -83,7 +83,7 @@ const WORDS = {
   discardBody: /*i18n*/ { id: 'What you typed has no undo.' },
   keepFilling: /*i18n*/ { id: 'Keep filling it in' },
   discard: /*i18n*/ { id: 'Discard' },
-  added: /*i18n*/ { id: 'Added to your catalog' },
+
   close: /*i18n*/ { id: 'Close' },
 } as const;
 
@@ -273,14 +273,6 @@ export function catalogAddItemWords(t: T, facts: AddItemFacts) {
       discard: t(WORDS.discard),
     },
     selectPlaceholder: t(SELECT.placeholder),
-    closeList: t(SELECT.closeList),
     numberField: numberFieldWords(t),
   };
-}
-
-export type CatalogAddItemWords = ReturnType<typeof catalogAddItemWords>;
-
-/** The toast a saved item raises: the item by its brand and model. */
-export function catalogItemAddedToast(t: T, name: string) {
-  return { tone: 'success' as const, title: t(WORDS.added), description: name };
 }

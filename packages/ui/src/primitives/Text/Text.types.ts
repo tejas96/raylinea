@@ -55,37 +55,29 @@ export interface TextProps {
    * running in English speaks मराठी under English pronunciation rules, and the product's own
    * language picker names every language in its own words — so any list whose items are not all in
    * the page's language needs this. Omit it and the text inherits the document, which is right
-   * everywhere else. Web: `lang`. Native: `accessibilityLanguage`.
+   * everywhere else. Sets `lang`.
    */
   lang?: string;
   /**
    * ANNOUNCE this text when it appears, rather than only describing it. For a refusal that happens
    * under the user's finger — a gate that jumps you to an already-failing field leaves it off,
    * because a screen reader that shouts every field on arrival tells you nothing.
-   * Web: `role="alert"`. Native: `accessibilityLiveRegion="assertive"`.
+   * Sets `role="alert"`.
    */
   live?: boolean;
   /**
    * Keep the words on ONE line, cut with an ellipsis at the end — for a NAME a bar has one line
    * for, like the company's in the phone's top bar. Never translated copy: a
    * translation that fits in English clips in Hindi and Marathi.
-   * Web: `white-space: nowrap` with `text-overflow: ellipsis`. Native: `numberOfLines={1}`.
+   * Sets `white-space: nowrap` with `text-overflow: ellipsis`.
    */
   oneLine?: boolean;
   /**
    * Keep the words to TWO lines, cut with an ellipsis — for a record's own NAME a title holds,
    * which a person may type at any length (a lead's). Never translated copy, as `oneLine`.
-   * Web: a two-line clamp. Native: `numberOfLines={2}`.
+   * Sets a two-line clamp.
    */
   twoLines?: boolean;
   /** The variant at the bold weight — a name that must stand out in a line of its own size. */
   bold?: boolean;
-  /**
-   * Keep the words at their drawn size whatever text size the person set — only for a control, or
-   * a bar's or a sheet's title, that the platforms' own versions never grow, like a tab bar's
-   * label: grown, the footer's label pushed More off the screen. Its name still reaches a
-   * screen reader whole.
-   * Native: `allowFontScaling={false}`. The web has no text size of its own to ignore.
-   */
-  fixedSize?: boolean;
 }

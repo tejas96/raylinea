@@ -1,4 +1,3 @@
-import type { TranslatedText } from '@raylinea/contracts';
 import type { ReactNode } from 'react';
 import type { ShellGlyphName } from '../AppShell/ShellGlyph.icons';
 import type { CategoryHue } from '../Avatar/Avatar.types';
@@ -23,7 +22,7 @@ export interface ChipProps {
   children?: ReactNode;
   /**
    * Filter chip active state — the accent wash, as every chosen filter is. A pressable chip given it
-   * is a switch: it says whether it is on (`aria-pressed`, the phone's `selected`); one without it is
+   * is a switch: it says whether it is on (`aria-pressed`); one without it is
    * an act and says nothing.
    */
   active?: boolean;
@@ -38,19 +37,13 @@ export interface ChipProps {
   dot?: boolean;
   tone?: ChipTone;
   density?: ChipDensity;
-  /** A mark before the words — *New plan*'s plus — drawn the same on both platforms. */
+  /** A mark before the words — *New plan*'s plus. */
   glyph?: ShellGlyphName;
   /**
    * A node before the words the caller draws — a filter option's own glyph, a chosen facet's tick.
    * A chip with one takes two of its leading edge back.
    */
   leading?: ReactNode;
-  /**
-   * The group a pressable chip belongs to — *How it's charged*. The web names its group once, on
-   * the fieldset around the chips, and draws nothing for it here; a phone cannot name a group, so
-   * it says this after the chip's own name.
-   */
-  groupName?: TranslatedText;
 }
 
 export interface BadgeProps {

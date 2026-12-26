@@ -51,8 +51,8 @@ function opensTheLink(landing: SessionLanding): boolean {
 }
 
 /**
- * Whether a visitor does not belong in this group. The landing itself is `landingFor` — the same
- * function the phone's navigator branches on, so the rule is answered once.
+ * Whether a visitor does not belong in this group. The landing itself is `landingFor`,
+ * so the rule is answered once.
  */
 function leavesFor(need: GateNeed, landing: SessionLanding): boolean {
   if (landing === 'wait') return false;

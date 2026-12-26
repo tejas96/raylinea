@@ -51,7 +51,7 @@ import {
  * `domain/format/pack.ts` and the maths beside them.
  */
 
-export type { FormatPack, Numberish, NumberOptions };
+export type { FormatPack };
 export { IN_FORMATS };
 
 export interface MarketFormat {

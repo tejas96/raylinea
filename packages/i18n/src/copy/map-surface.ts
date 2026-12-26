@@ -1,7 +1,7 @@
 /**
  * The map surface's own words (`packages/ui`'s `MapSurfaceWords`): its states, its 44px controls,
  * the placement pill and the pin's two states, a marker's live or last-seen name, and the imagery
- * line beside the attribution — authored once for both platforms, in three languages.
+ * line beside the attribution — authored once, in three languages.
  */
 import type { Translator } from '../runtime';
 import { CHARTS } from './charts';

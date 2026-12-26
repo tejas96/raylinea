@@ -1,2 +1,2 @@
-export { ChipGroup, MarkRow, renderMarks } from './ChipGroup';
+export { renderMarks } from './ChipGroup';
 export * from './ChipGroup.types';

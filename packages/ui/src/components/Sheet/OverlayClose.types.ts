@@ -1,7 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
  * Sheet and DetailPanel pull the button back by 8/10; Modal's roomier header by 10/12. Under a
- * handle `handle` pulls only sideways. Each half says why beside its offsets or its close.
+ * handle `handle` pulls only sideways.
  */
 export type OverlayCloseOffset = 'sheet' | 'modal' | 'handle';
 

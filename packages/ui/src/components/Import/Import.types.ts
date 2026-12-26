@@ -92,7 +92,6 @@ export interface ImportFileWords {
   readonly unreadableMessage: TranslatedText;
   /** What a select and the drop say of their own. */
   readonly selectPlaceholder: TranslatedText;
-  readonly closeList: TranslatedText;
   readonly dropzone: DropzoneWords;
 }
 
@@ -104,7 +103,6 @@ export interface ImportColumnsWords {
   readonly importColumnAs: (header: string) => TranslatedText;
   readonly leftOutHelper: TranslatedText;
   readonly leaveColumnOut: TranslatedText;
-  readonly closeList: TranslatedText;
 }
 
 /** Every word the two waits draw: the matching pass and the run. */
@@ -134,7 +132,7 @@ export interface ImportAct {
 }
 
 /**
- * Step 1, the file: the drop surface (the phone's picker) before a file is chosen, the problem
+ * Step 1, the file: the drop surface before a file is chosen, the problem
  * and another chance for a file that would not open, and once read the file chip, its sheet, its
  * header row and that row's cells.
  */
@@ -150,8 +148,6 @@ export interface ImportFileStepProps {
   mapping: ImportSheetPick | null;
   upload: ImportUpload;
   onFiles: (files: PickedFile[]) => void;
-  /** The phone's document picker, which the native half opens in place of a drop. */
-  onRequestFiles?: () => void;
   onReplace: () => void;
   onSheet: (sheet: number) => void;
   onHeaderRow: (headerRow: number) => void;
@@ -198,7 +194,7 @@ export interface ImportFootProps {
   act: ImportAct | null;
   /** The line drawn when there is no act (a kept report's), else null. */
   quiet: TranslatedText | null;
-  /** The web's 1536 row (Back · line · act); the phone is always the narrow form. */
+  /** The 1536 row (Back · line · act); else the narrow form. */
   wide: boolean;
   frame: ImportWizardFrame;
   words: ImportFootWords;

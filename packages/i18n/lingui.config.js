@@ -1,6 +1,5 @@
 /**
- * THE shared catalog config — one catalog, two consumers. Extraction sweeps web, mobile and
- * the ui package; catalogs live under src/ so tsc ships the compiled messages in dist/.
+ * THE shared catalog config — one catalog. Extraction sweeps the studio, its app and the ui package; catalogs live under src/ so tsc ships the compiled messages in dist/.
  *
  * The locale list is READ FROM THE CONTRACT, never restated. It is loaded from the BUILT
  * `@raylinea/contracts` dist because this file is CommonJS and runs outside any TS
@@ -38,11 +37,10 @@ module.exports = {
     {
       path: '<rootDir>/src/locales/{locale}/messages',
       include: [
-        '<rootDir>/../../apps/web/app',
-        '<rootDir>/../../apps/web/features',
-        '<rootDir>/../../apps/web/lib',
-        '<rootDir>/../../apps/mobile/src',
-        '<rootDir>/../../apps/mobile/App.tsx',
+        '<rootDir>/../../apps/studio/app',
+        '<rootDir>/../../apps/studio/features',
+        '<rootDir>/../../apps/studio/lib',
+        '<rootDir>/../../packages/studio/src',
         '<rootDir>/../../packages/ui/src',
         // Scoped to copy/ so the compiled locale catalogs are never swept.
         '<rootDir>/src/copy',

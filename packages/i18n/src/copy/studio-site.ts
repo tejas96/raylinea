@@ -24,8 +24,7 @@ const SITE = {
     id: '{source} · {sharpness} · {date} · tall walls stand where they are',
   },
   skyUndated: /*i18n*/ { id: '{source} · about {sharpness} · date not given' },
-  heightsGoogle: /*i18n*/ { id: 'Google height map · {date} · {sharpness}' },
-  heightsGoogleUndated: /*i18n*/ { id: 'Google height map · {sharpness}' },
+
   sunlight: /*i18n*/ { id: 'Sunlight' },
   lineUpLift: /*i18n*/ { id: 'Height of the map' },
   lineUpLower: /*i18n*/ { id: 'Lower the map' },
@@ -40,9 +39,7 @@ const SITE = {
   fitOff: /*i18n*/ { id: 'Height may be off: line up the picture' },
   fitAbove: /*i18n*/ { id: 'The height map reads {map} here: {by} above this roof.' },
   fitBelow: /*i18n*/ { id: 'The height map reads {map} here: {by} below this roof.' },
-  fitLevel: /*i18n*/ { id: 'The height map reads {map} here: level with this roof.' },
-  fitTagAbove: /*i18n*/ { id: 'Map {by} above' },
-  fitTagBelow: /*i18n*/ { id: 'Map {by} below' },
+
   /** The act beside a height map far from the roof: the roof takes the map's height. */
   useMapHeight: /*i18n*/ { id: 'Use {value}' },
 } as const;

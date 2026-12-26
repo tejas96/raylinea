@@ -3,8 +3,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 export interface CheckboxProps {
   checked?: boolean;
   /**
-   * The DS declares this as a DOM change event; the shared contract hands back the value instead,
-   * so both platforms call it the same way.
+   * The DS declares this as a DOM change event; this contract hands back the value instead.
    */
   onChange?: (checked: boolean) => void;
   label?: TranslatedText;

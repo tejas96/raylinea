@@ -2,42 +2,29 @@
   "name": "@raylinea/ui",
   "version": "0.0.1",
   "private": true,
-  "description": "V2 design system — ONE package, both platforms. Ships SOURCE: Next transpiles the .tsx halves, Metro resolves .native.tsx ahead of them. Primitives own the product law (44px targets, status never colour alone).",
+  "description": "The web design system. Ships SOURCE: Next transpiles it. Primitives own the product law (44px targets, status never colour alone).",
   "main": "./src/index.ts",
   "types": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
-    "./print": "./src/print.ts",
     "./styles.css": "./src/styles.css"
   },
   "scripts": {
-    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.native.json"
+    "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
     "@raylinea/contracts": "workspace:*",
     "@raylinea/domain": "workspace:*",
     "@raylinea/theme": "workspace:*",
     "lottie-web": "5.13.0",
-    "lucide-react": "1.60.0",
-    "lucide-react-native": "1.60.0"
+    "lucide-react": "1.60.0"
   },
   "peerDependencies": {
-    "lottie-react-native": "7.5.0",
     "react": "19.2.3",
-    "react-dom": "19.2.3",
-    "react-native": "0.86.0",
-    "react-native-haptic-feedback": "3.0.0",
-    "react-native-keyboard-controller": "1.22.8",
-    "react-native-svg": "15.15.5"
+    "react-dom": "19.2.3"
   },
   "peerDependenciesMeta": {
     "react-dom": {
-      "optional": true
-    },
-    "react-native": {
-      "optional": true
-    },
-    "react-native-svg": {
       "optional": true
     }
   },
@@ -45,11 +32,6 @@
     "@raylinea/config": "workspace:*",
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
-    "lottie-react-native": "7.5.0",
-    "react-native": "0.86.0",
-    "react-native-haptic-feedback": "3.0.0",
-    "react-native-keyboard-controller": "1.22.8",
-    "react-native-svg": "15.15.5",
     "typescript": "5.8.3"
   }
 }

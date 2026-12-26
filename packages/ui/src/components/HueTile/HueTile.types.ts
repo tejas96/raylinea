@@ -2,7 +2,7 @@ import type { ShellGlyphName } from '../AppShell/ShellGlyph.icons';
 import type { CategoryHue } from '../Avatar/Avatar.types';
 
 /**
- * The tile's side, px/dp: a group head 24, a card head 32, a table row 34, a list line 36, an
+ * The tile's side, px: a group head 24, a card head 32, a table row 34, a list line 36, an
  * accelerator or a row 40, a tap target 44, a hero 48, a sheet's moment 56.
  */
 export type HueTileSize = 24 | 32 | 34 | 36 | 40 | 44 | 48 | 56;

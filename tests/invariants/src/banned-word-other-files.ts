@@ -20,19 +20,12 @@ const SKIPPED_FOLDERS: ReadonlySet<string> = new Set(['node_modules', 'dist', '.
 const WORD_DIRS = [
   'apps/api/src',
   'apps/worker/src',
-  'apps/mobile/src',
-  'apps/mobile/App.tsx',
-  'apps/web/app',
-  'apps/web/features',
-  'apps/web/lib',
+  'apps/studio/app',
+  'apps/studio/features',
+  'apps/studio/lib',
   'packages/db/migrations',
 ];
-const WORD_FILES = [
-  'apps/mobile/app.json',
-  'apps/mobile/ios/RaylineaMobile/Info.plist',
-  'apps/mobile/android/app/src/main/res/values/strings.xml',
-  'apps/web/next.config.ts',
-];
+const WORD_FILES = ['apps/studio/next.config.ts'];
 
 const blankComments: Record<string, (text: string) => string> = {
   '.po': (text) => text.replace(/^#[^\n]*/gm, ''),

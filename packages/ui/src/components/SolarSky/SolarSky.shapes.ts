@@ -1,7 +1,7 @@
 /**
  * The door's sky, drawn as data: a two-storey home with a flat RCC roof and one row of modules on a
  * tilted frame, its inverter and net meter, the grid pole, a tree, the sun's path and the night's
- * stars. Every number is in the scene's own 400 × 240 box; both halves draw from here. This is brand
+ * stars. Every number is in the scene's own 400 × 240 box; the component draws from here. This is brand
  * art, not an icon, so `biome.json` lets this file hold path data.
  */
 export const SCENE = { width: 400, height: 240, ground: 214 } as const;

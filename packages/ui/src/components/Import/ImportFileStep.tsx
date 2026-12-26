@@ -93,7 +93,6 @@ function Drop(props: ImportFileStepProps & { again: boolean }) {
         state={dropStateOf(props)}
         errorMessage={upload.message ?? undefined}
         onFiles={props.onFiles}
-        onRequestFiles={props.onRequestFiles}
       />
       {upload.state === 'failed' ? (
         <Button variant="secondary" size="sm" onClick={upload.onRetry}>
@@ -121,7 +120,6 @@ function ReadFile(props: ImportFileStepProps) {
     <Select
       label={words.sheetLabel}
       placeholder={words.selectPlaceholder}
-      closeLabel={words.closeList}
       value={mapping === null ? undefined : String(mapping.sheet)}
       options={sheets.map((read, index) => ({ value: String(index), label: read.name }))}
       helper={words.sheetHelper(sheets.length)}
@@ -133,7 +131,6 @@ function ReadFile(props: ImportFileStepProps) {
     <Select
       label={words.headerRowLabel}
       placeholder={words.selectPlaceholder}
-      closeLabel={words.closeList}
       value={String(headerRow)}
       options={(sheet?.topRows ?? []).map((_, index) => ({
         value: String(index),

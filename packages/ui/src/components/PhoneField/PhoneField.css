@@ -69,31 +69,3 @@
 }
 
 /* PhoneValue — a value that cannot be edited is drawn as a value, never as a disabled field. */
-
-.hg-phone-value {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-1);
-  min-width: 0;
-}
-
-.hg-phone-value-label {
-  color: var(--text-tertiary);
-}
-
-.hg-phone-value-number {
-  font-family: var(--font-mono);
-  font-size: var(--fs-body);
-  font-weight: var(--fw-bold);
-  font-variant-numeric: tabular-nums;
-  color: var(--text-primary);
-}
-
-.hg-phone-value-note {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: var(--fs-caption);
-  line-height: var(--lh-caption);
-  color: var(--text-secondary);
-  text-wrap: pretty;
-}

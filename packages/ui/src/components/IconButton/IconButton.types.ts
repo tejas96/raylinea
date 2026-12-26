@@ -23,18 +23,18 @@ export interface IconButtonProps {
   reasonOpen?: boolean;
   /**
    * A toggle's state — a star, a hide: set, the circle is a pressed toggle a screen reader hears as
-   * on or off (`aria-pressed`, the phone's selected state); unset, a plain act.
+   * on or off (`aria-pressed`); unset, a plain act.
    */
   pressed?: boolean;
   /**
    * This circle's act is out — a row's *Done* saving. Stated as `true` or `false` while it can be
-   * out, never dropped (`aria-busy`, the phone's busy state); unset, it never is.
+   * out, never dropped (`aria-busy`); unset, it never is.
    */
   busy?: boolean;
   onClick?: () => void;
   /**
-   * A link the circle opens in place of `onClick` — a `tel:` number to call. The web draws it as a
-   * link; the phone hands it to the system. Off (`disabled`), it opens nothing.
+   * A link the circle opens in place of `onClick` — a `tel:` number to call. It is drawn as a
+   * link. Off (`disabled`), it opens nothing.
    */
   href?: string;
 }

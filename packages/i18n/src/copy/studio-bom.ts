@@ -241,5 +241,3 @@ export function studioBomWords(t: T, steel: StudioSteelWords) {
     left: ({ kind, count }: BomLeft) => t(LEFT[kind], { count }),
   };
 }
-
-export type StudioBomWords = ReturnType<typeof studioBomWords>;

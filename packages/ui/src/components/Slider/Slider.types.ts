@@ -82,8 +82,7 @@ export interface SliderProps {
   disabled?: boolean;
   /**
    * Each new number moves focus onto the slider, so its keys answer at once — a card opened for a
-   * new value. On the web the range takes the keyboard's focus; on the phone the screen reader's,
-   * which opens no keyboard. Leave it unset and the slider never takes focus on its own.
+   * new value. The range takes the keyboard's focus. Leave it unset and the slider never takes focus on its own.
    */
   focusRequest?: number;
   density?: SliderDensity;

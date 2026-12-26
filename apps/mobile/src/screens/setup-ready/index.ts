@@ -1,1 +1,0 @@
-export { SetupReadyScreen } from './SetupReadyScreen';

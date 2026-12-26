@@ -108,7 +108,7 @@ export function Input({
           data-mono={mono ? 'true' : undefined}
           id={fieldId}
           type={TYPED_AS_TEXT.has(type) ? 'text' : type}
-          // A number takes the decimal pad on a phone's browser, as the phone's own field does:
+          // A number takes the decimal pad on a phone's browser:
           // digits and a point, never the symbols keyboard that `type="number"` alone brings.
           inputMode={type === 'number' || type === 'decimal' ? 'decimal' : undefined}
           autoCapitalize={EXACT_INPUT.has(type) ? 'off' : undefined}

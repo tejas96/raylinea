@@ -51,8 +51,8 @@ export function Checkbox({
         /* The name-only route: the tick is the control, so the name goes on the control. A visible
            `label` is already its name through the wrapping `<label>`, and never both. */
         aria-label={label === undefined ? ariaLabel : undefined}
-        /* The box is controlled, so the next state is the negation of the current one — the same
-           expression the native half uses, and it keeps this file free of DOM member access. */
+        /* The box is controlled, so the next state is the negation of the current one,
+           which keeps this file free of DOM member access. */
         onChange={() => onChange?.(!checked)}
       />
       {label === undefined ? null : <span className="hg-checkbox-label">{label}</span>}

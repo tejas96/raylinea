@@ -1,1 +1,0 @@
-export { ProposalTemplateScreen } from './ProposalTemplateScreen';

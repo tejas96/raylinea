@@ -12,7 +12,7 @@ import type {
 import type { SteelOwnSize } from './steel-own-size';
 import type { SteelLengthView, WorldPoint } from './steel-sizes-view';
 
-export type { SteelOwnSize, WalkOwnTyped, WalkOwnWrong } from './steel-own-size';
+export type { SteelOwnSize, WalkOwnWrong } from './steel-own-size';
 
 /**
  * A picked leg as the Structure step hands it to the page: the acts its pill holds, what a pull of it may do, its two sheets, and the legs a

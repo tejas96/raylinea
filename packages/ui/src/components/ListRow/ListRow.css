@@ -6,7 +6,7 @@
    the base scope (the no-borders law) and the sanctioned hairline in field mode. This is the
    densest repeated surface on a phone, so it is the one that most needed the edge in sun.
 
-   The 44px functional floor is MIN_TOUCH_TARGET (Pressable.types.ts); no CSS token carries it.
+   The 44px functional floor is Pressable's.
    The 6/10px paddings have no step on the 4px scale — they are the DS's own row rhythm. */
 
 .hg-list-row {
@@ -115,8 +115,7 @@
   margin-top: var(--sp-1);
 }
 
-/* The tile mark (`iconShape="tile"`): a soft accent pane — the row's mark, never a control. The
-   phone's `iconTile` draws the same pane. */
+/* The tile mark (`iconShape="tile"`): a soft accent pane — the row's mark, never a control. */
 .hg-list-row-icon-tile {
   flex-shrink: 0;
   display: inline-flex;

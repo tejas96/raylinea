@@ -77,8 +77,3 @@ export function bannerKind(kind: BannerKind | undefined): BannerKindMeta {
 export function isNeverDismissible(kind: BannerKind | undefined): boolean {
   return kind !== undefined && NEVER_DISMISSIBLE.includes(kind);
 }
-
-/** The precedence rank a stack sorts by. An unkinded child sorts with `disclaimer`, i.e. last. */
-export function bannerRank(kind: BannerKind | undefined): number {
-  return kind === undefined ? BANNER_KINDS.disclaimer.rank : BANNER_KINDS[kind].rank;
-}
