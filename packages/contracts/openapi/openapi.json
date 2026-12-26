@@ -64716,7 +64716,7 @@
                               "type": "array",
                               "items": {
                                 "type": "string",
-                                "enum": [
+                                "x-extensible-enum": [
                                   "achievements",
                                   "system",
                                   "performance",
@@ -69680,7 +69680,7 @@
                       "type": "array",
                       "items": {
                         "type": "string",
-                        "enum": [
+                        "x-extensible-enum": [
                           "achievements",
                           "system",
                           "performance",
@@ -70598,7 +70598,7 @@
                       "type": "array",
                       "items": {
                         "type": "string",
-                        "enum": [
+                        "x-extensible-enum": [
                           "achievements",
                           "system",
                           "performance",
@@ -174581,7 +174581,7 @@
                               "type": "array",
                               "items": {
                                 "type": "string",
-                                "enum": [
+                                "x-extensible-enum": [
                                   "cover",
                                   "about",
                                   "system",
@@ -179073,7 +179073,7 @@
                               "type": "array",
                               "items": {
                                 "type": "string",
-                                "enum": [
+                                "x-extensible-enum": [
                                   "cover",
                                   "about",
                                   "system",
@@ -182668,7 +182668,7 @@
                               "type": "array",
                               "items": {
                                 "type": "string",
-                                "enum": [
+                                "x-extensible-enum": [
                                   "cover",
                                   "about",
                                   "system",
@@ -186264,7 +186264,7 @@
                               "type": "array",
                               "items": {
                                 "type": "string",
-                                "enum": [
+                                "x-extensible-enum": [
                                   "cover",
                                   "about",
                                   "system",
@@ -189854,7 +189854,7 @@
                               "type": "array",
                               "items": {
                                 "type": "string",
-                                "enum": [
+                                "x-extensible-enum": [
                                   "cover",
                                   "about",
                                   "system",
@@ -193444,7 +193444,7 @@
                               "type": "array",
                               "items": {
                                 "type": "string",
-                                "enum": [
+                                "x-extensible-enum": [
                                   "cover",
                                   "about",
                                   "system",
@@ -197907,7 +197907,7 @@
                           "type": "array",
                           "items": {
                             "type": "string",
-                            "enum": [
+                            "x-extensible-enum": [
                               "cover",
                               "about",
                               "system",
@@ -206276,7 +206276,7 @@
                           "type": "array",
                           "items": {
                             "type": "string",
-                            "enum": [
+                            "x-extensible-enum": [
                               "cover",
                               "about",
                               "system",
@@ -209679,7 +209679,7 @@
                           "type": "array",
                           "items": {
                             "type": "string",
-                            "enum": [
+                            "x-extensible-enum": [
                               "cover",
                               "about",
                               "system",
@@ -213673,7 +213673,7 @@
                           "type": "array",
                           "items": {
                             "type": "string",
-                            "enum": [
+                            "x-extensible-enum": [
                               "cover",
                               "about",
                               "system",
@@ -218996,7 +218996,7 @@
                           "type": "array",
                           "items": {
                             "type": "string",
-                            "enum": [
+                            "x-extensible-enum": [
                               "cover",
                               "about",
                               "system",
@@ -223110,7 +223110,7 @@
                           "type": "array",
                           "items": {
                             "type": "string",
-                            "enum": [
+                            "x-extensible-enum": [
                               "cover",
                               "about",
                               "system",
@@ -227224,7 +227224,7 @@
                           "type": "array",
                           "items": {
                             "type": "string",
-                            "enum": [
+                            "x-extensible-enum": [
                               "cover",
                               "about",
                               "system",
@@ -231914,7 +231914,7 @@
                               "type": "array",
                               "items": {
                                 "type": "string",
-                                "enum": [
+                                "x-extensible-enum": [
                                   "cover",
                                   "about",
                                   "system",
@@ -236879,7 +236879,7 @@
                           "type": "array",
                           "items": {
                             "type": "string",
-                            "enum": [
+                            "x-extensible-enum": [
                               "cover",
                               "about",
                               "system",
@@ -241048,7 +241048,7 @@
                               "type": "array",
                               "items": {
                                 "type": "string",
-                                "enum": [
+                                "x-extensible-enum": [
                                   "cover",
                                   "about",
                                   "system",
@@ -245048,7 +245048,7 @@
                           "type": "array",
                           "items": {
                             "type": "string",
-                            "enum": [
+                            "x-extensible-enum": [
                               "cover",
                               "about",
                               "system",

@@ -1,5 +1,9 @@
 'use client';
-import type { ProposalFieldSetWire, UiLanguage } from '@raylinea/contracts';
+import {
+  type ProposalFieldSetWire,
+  proposalSectionsSplit,
+  type UiLanguage,
+} from '@raylinea/contracts';
 import { sameContent, UI_SOURCE_LOCALE } from '@raylinea/domain';
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -45,9 +49,11 @@ export function useTermsDefault(proposalReader: UiLanguage): TermsDefault {
     async (terms: Terms) => {
       const [held, shown] = await Promise.all([templateIn(saver), templateIn(proposalReader)]);
       if (sameContent(terms, shown.defaultTerms)) return;
-      const { changed: _changed, coverPhotoUrl: _photo, ...template } = held;
+      const { changed: _changed, coverPhotoUrl: _photo, sectionsIncluded, ...template } = held;
+      const { known, unread } = proposalSectionsSplit(sectionsIncluded);
       const answer = await repositories.settings.saveProposalTemplate({
         ...template,
+        sectionsIncluded: [...known, ...unread],
         defaultTerms: terms,
       });
       const every = queryKeys.settings.proposalTemplates(tenantId);

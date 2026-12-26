@@ -132,7 +132,7 @@ export function proposalBuilderViewSaid(t: T, facts: BuilderViewFacts, format: B
             number: made.number,
             version: made.version,
             amount: frame.payableText ?? '',
-            pages: builderSheets(frame).count,
+            pages: builderSheets(frame).printed,
           }),
   };
 }

@@ -90,19 +90,11 @@ function pageOrWall(
     readonly page: number;
     readonly cover: number;
     readonly wall: number;
-    readonly wallColumns: number;
   },
 ): ReactNode {
   const page = defaultsPageOf(props.part);
   if (page === null)
-    return (
-      <DefaultsWall
-        sample={sample}
-        words={props.words}
-        width={widths.wall}
-        columns={widths.wallColumns}
-      />
-    );
+    return <DefaultsWall sample={sample} words={props.words} width={widths.wall} />;
   return (
     <SamplePage sample={sample} page={page} width={page === 'cover' ? widths.cover : widths.page} />
   );
@@ -193,12 +185,11 @@ export function ProposalTemplateSettings(props: ProposalTemplateSettingsProps) {
       ? undefined
       : {
           caption: words.stage,
-          pageLine: stagePageLine(words, part, sample),
+          pageLine: stagePageLine(words, part, sample, props.pages.unread),
           page: pageOrWall(props, sample, {
             page: DEFAULTS_PAGE_WIDTH.stage,
             cover: DEFAULTS_PAGE_WIDTH.stageCover,
             wall: DEFAULTS_PAGE_WIDTH.wall,
-            wallColumns: DEFAULTS_PAGE_WIDTH.wallColumns,
           }),
           pageKey: part,
           pages: 0,
@@ -234,7 +225,9 @@ export function ProposalTemplateSettings(props: ProposalTemplateSettingsProps) {
         onClose={() => props.onPreview(false)}
         closeLabel={words.closeLabel}
         title={words.peek}
-        pageLine={sample === null ? words.peek : stagePageLine(words, part, sample)}
+        pageLine={
+          sample === null ? words.peek : stagePageLine(words, part, sample, props.pages.unread)
+        }
         page={
           sample === null
             ? null
@@ -242,7 +235,6 @@ export function ProposalTemplateSettings(props: ProposalTemplateSettingsProps) {
                 page: DEFAULTS_PAGE_WIDTH.preview,
                 cover: DEFAULTS_PAGE_WIDTH.preview,
                 wall: DEFAULTS_PAGE_WIDTH.wallPhone,
-                wallColumns: DEFAULTS_PAGE_WIDTH.wallColumnsPhone,
               })
         }
       />

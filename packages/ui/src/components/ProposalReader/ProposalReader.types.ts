@@ -19,6 +19,8 @@ export interface ProposalReaderWords {
   readonly pdf: TranslatedText;
   readonly share: TranslatedText;
   readonly opening: TranslatedText;
+  /** "1 page needs the newer app to show" — where the document holds pages this build does not know. */
+  readonly pagesUnread: (count: number) => TranslatedText;
   readonly failedTitle: TranslatedText;
   readonly failedMessage: TranslatedText;
   readonly retry: TranslatedText;
@@ -28,6 +30,8 @@ export interface ProposalReaderWords {
 export interface ProposalReaderDocument {
   readonly snapshot: ProposalVersionSnapshot;
   readonly facts: ProposalPageFacts;
+  /** How many of the document's pages this build does not know, so does not draw. */
+  readonly pagesUnread: number;
   readonly words: ProposalPagesWords;
 }
 

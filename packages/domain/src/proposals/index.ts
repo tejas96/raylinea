@@ -123,6 +123,7 @@ export {
 } from './status';
 export {
   isPageOptional,
+  isProposalPage,
   PAGES_ALWAYS_PRINTED,
   PROPOSAL_PAGES,
   PROPOSAL_STEPS,

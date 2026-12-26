@@ -39,6 +39,7 @@ export interface DefaultsViewShape {
       readonly on: boolean;
       readonly always: boolean;
     }[];
+    readonly unread: number;
   };
   readonly terms: { readonly value: RichTextValue };
   readonly timeline: {
@@ -221,6 +222,7 @@ export function defaultsPartsOf(view: DefaultsViewShape, bound: DefaultsBinding)
     },
     pages: {
       rows: view.pages.rows,
+      unread: view.pages.unread,
       onToggle: (page) => {
         const section = sectionOfPage(page);
         if (section !== null) bound.edit({ kind: 'section', section });

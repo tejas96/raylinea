@@ -95,7 +95,7 @@ async function printedPage(
     throw new Error(`the print page answered ${answer.status()}`);
   }
   // Its data arrives after load: it prints once the page says every sheet is drawn, and a
-  // page whose read was refused says so at once, so it is never waited out or printed empty.
+  // page that cannot print its paper whole says so at once: never waited out, printed empty or short.
   const settled = await page.waitForSelector(
     `[${PRINT_READY_ATTRIBUTE}], [${PRINT_REFUSED_ATTRIBUTE}]`,
     { state: 'attached', timeout: PAGE_LOAD_TIMEOUT_MS },
@@ -103,7 +103,7 @@ async function printedPage(
   if (
     await settled.evaluate((root, refused) => root.hasAttribute(refused), PRINT_REFUSED_ATTRIBUTE)
   ) {
-    throw new Error('the print page refused its grant');
+    throw new Error('the print page refused: its grant does not hold, or it does not know a page');
   }
   const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
   return await stored(context.request, pdf, put);

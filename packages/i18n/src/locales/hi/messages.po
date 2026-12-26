@@ -1252,6 +1252,16 @@ msgid "{count, plural, one {# overdue} other {# overdue}}"
 msgstr "{count, plural, one {# बकाया} other {# बकाया}}"
 
 #. js-lingui-explicit-id
+#: src/copy/proposal-after-won.ts:19
+msgid "{count, plural, one {# page needs the newer app to show. It is still in the proposal.} other {# pages need the newer app to show. They are still in the proposal.}}"
+msgstr "{count, plural, one {# पेज दिखाने के लिए नया ऐप चाहिए। यह प्रस्ताव में है।} other {# पेज दिखाने के लिए नया ऐप चाहिए। ये प्रस्ताव में हैं।}}"
+
+#. js-lingui-explicit-id
+#: src/copy/proposal-defaults-words.ts:40
+msgid "{count, plural, one {# page needs the newer app to show. It stays as it is.} other {# pages need the newer app to show. They stay as they are.}}"
+msgstr "{count, plural, one {# पेज दिखाने के लिए नया ऐप चाहिए। यह जैसा है वैसा रहता है।} other {# पेज दिखाने के लिए नया ऐप चाहिए। ये जैसे हैं वैसे रहते हैं।}}"
+
+#. js-lingui-explicit-id
 #: src/copy/paged-document.ts:30
 msgid "{count, plural, one {# page} other {# pages}}"
 msgstr "{count, plural, one {# पेज} other {# पेज}}"
@@ -4664,7 +4674,7 @@ msgid "{name} accepted proposal {number}"
 msgstr "{name} ने प्रस्ताव {number} स्वीकार किया"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-won.ts:49
+#: src/copy/proposal-after-won.ts:53
 msgid "{name} accepted version {version}"
 msgstr "{name} ने वर्शन {version} स्वीकार किया"
 
@@ -6135,7 +6145,7 @@ msgid "{share} of the district has {wind}."
 msgstr "ज़िले के {share} हिस्से में {wind} है।"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-won.ts:62
+#: src/copy/proposal-after-won.ts:66
 msgid "{share}%"
 msgstr "{share}%"
 
@@ -6771,7 +6781,7 @@ msgid "{weight} kg per kW"
 msgstr "प्रति kW {weight} kg"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-won.ts:51
+#: src/copy/proposal-after-won.ts:55
 msgid "{when} · from the link named {label}"
 msgstr "{when} · ‘{label}’ नाम के लिंक से"
 
@@ -7007,7 +7017,7 @@ msgid "12 months for the price of 10"
 msgstr "10 महीने की कीमत में 12 महीने"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:74
+#: src/copy/proposal-defaults-words.ts:77
 msgid "12, Shivtirth Nagar, Kothrud, Pune 411038"
 msgstr "12, शिवतीर्थ नगर, कोथरूड, पुणे 411038"
 
@@ -7461,7 +7471,7 @@ msgid "A ladder up"
 msgstr "ऊपर लैडर"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:132
+#: src/copy/proposal-defaults-words.ts:135
 msgid "A large shed roof from above"
 msgstr "ऊपर से दिखती बड़ी शेड की छत"
 
@@ -7622,7 +7632,7 @@ msgid "A newer version was shared. The page now shows it. Please read it and ans
 msgstr "एक नया वर्शन भेजा गया है। पेज अब वही दिखा रहा है। कृपया उसे पढ़कर फिर से जवाब दें।"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:40
+#: src/copy/proposal-defaults-words.ts:43
 msgid "A page that is off is left out of the PDF and the customer’s link. Its step stays in the builder."
 msgstr "बंद पेज PDF और ग्राहक के लिंक में शामिल नहीं होता। उसका चरण प्रस्ताव बिल्डर में बना रहता है।"
 
@@ -7737,7 +7747,7 @@ msgid "A projection: tariff {tariff} a unit, rising {rise} a year. Savings never
 msgstr "अनुमान: बिजली दर {tariff} प्रति यूनिट, हर साल {rise} बढ़ती हुई। बचत कभी आपके बिल से ज़्यादा नहीं होती।"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:48
+#: src/copy/proposal-defaults-words.ts:51
 msgid "A proposal for a factory can use another picture. The rep picks it in step 1."
 msgstr "फ़ैक्टरी के प्रस्ताव में दूसरी फ़ोटो लग सकती है। सेल्स प्रतिनिधि इसे चरण 1 में चुनता है।"
 
@@ -7802,7 +7812,7 @@ msgid "A raised block on the slab, {above} over the soil, the plate in the dry. 
 msgstr "स्लैब पर ऊँचा ब्लॉक, मिट्टी से {above} ऊपर, प्लेट सूखे में। बगीचे की वॉटरप्रूफ़िंग से होकर कोई बोल्ट नहीं जाता।"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:46
+#: src/copy/proposal-defaults-words.ts:49
 msgid "A real site of yours works best"
 msgstr "आपकी किसी असली साइट की फ़ोटो सबसे अच्छी रहती है"
 
@@ -7953,7 +7963,7 @@ msgid "A separate box"
 msgstr "अलग बॉक्स"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:133
+#: src/copy/proposal-defaults-words.ts:136
 msgid "A shared roof for many homes"
 msgstr "कई घरों की साझा छत"
 
@@ -8008,7 +8018,7 @@ msgid "A slate roofer must do this"
 msgstr "यह स्लेट छत का मिस्त्री ही करे"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:131
+#: src/copy/proposal-defaults-words.ts:134
 msgid "A sloped roof at golden hour"
 msgstr "ढलान वाली छत, शाम की सुनहरी रोशनी में"
 
@@ -8053,7 +8063,7 @@ msgid "A team member"
 msgstr "टीम का एक सदस्य"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:130
+#: src/copy/proposal-defaults-words.ts:133
 msgid "A terrace system on a city home"
 msgstr "शहर के घर की छत पर सिस्टम"
 
@@ -8244,7 +8254,7 @@ msgid "About this error"
 msgstr "इस त्रुटि के बारे में"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:100
+#: src/copy/proposal-defaults-words.ts:103
 msgid "About us"
 msgstr "हमारे बारे में"
 
@@ -9668,7 +9678,7 @@ msgid "Angle"
 msgstr "एंगल"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:73
+#: src/copy/proposal-defaults-words.ts:76
 msgid "Anil Sharma"
 msgstr "अनिल शर्मा"
 
@@ -9719,13 +9729,13 @@ msgstr "दूसरा प्रकार"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-after-lead.ts:41
-#: src/copy/proposal-after-won.ts:66
+#: src/copy/proposal-after-won.ts:70
 msgid "Another lead of this customer has a proposal draft."
 msgstr "इस ग्राहक की दूसरी लीड में प्रस्ताव का ड्राफ़्ट है।"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-after-lead.ts:40
-#: src/copy/proposal-after-won.ts:65
+#: src/copy/proposal-after-won.ts:69
 msgid "Another lead of this customer has proposal {number}."
 msgstr "इस ग्राहक की दूसरी लीड में प्रस्ताव {number} है।"
 
@@ -10548,7 +10558,7 @@ msgstr "बैलेंस ऑफ़ सिस्टम (BOS)"
 #: src/copy/payments-screen.ts:81
 #: src/copy/proposal-builder-frame.ts:24
 #: src/copy/proposal-builder-steps.ts:191
-#: src/copy/proposal-defaults-words.ts:85
+#: src/copy/proposal-defaults-words.ts:88
 msgid "Bank"
 msgstr "बैंक"
 
@@ -10560,7 +10570,7 @@ msgstr "बैंक विवरण"
 #. js-lingui-explicit-id
 #: src/copy/company-profile.ts:77
 #: src/copy/proposal-after-versions.ts:84
-#: src/copy/proposal-defaults-words.ts:107
+#: src/copy/proposal-defaults-words.ts:110
 #: src/copy/proposal-template.ts:55
 #: src/copy/proposal-template.ts:103
 msgid "Bank details"
@@ -10891,7 +10901,7 @@ msgid "Bill, largest first"
 msgstr "बिल, सबसे बड़ा पहले"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:115
+#: src/copy/proposal-defaults-words.ts:118
 msgid "Bill, payback and long-term savings"
 msgstr "बिल, पेबैक और लंबे समय की बचत"
 
@@ -11270,7 +11280,7 @@ msgid "Brand"
 msgstr "ब्रांड"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:51
+#: src/copy/proposal-defaults-words.ts:54
 msgid "Brand colour and logo"
 msgstr "ब्रांड का रंग और लोगो"
 
@@ -11290,12 +11300,12 @@ msgid "Branding"
 msgstr "ब्रांडिंग"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:113
+#: src/copy/proposal-defaults-words.ts:116
 msgid "Brands, specifications and warranties"
 msgstr "ब्रांड, स्पेसिफ़िकेशन और वारंटी"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:72
+#: src/copy/proposal-defaults-words.ts:75
 #: src/copy/proposal-screens-words.ts:28
 #: src/copy/site-details.ts:105
 msgid "Breadcrumb"
@@ -11398,7 +11408,7 @@ msgstr "बुलेट सूची"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-steps.ts:69
-#: src/copy/proposal-defaults-words.ts:124
+#: src/copy/proposal-defaults-words.ts:127
 msgid "Bungalow"
 msgstr "बंगला"
 
@@ -11643,7 +11653,7 @@ msgid "Call {name}"
 msgstr "{name} को कॉल करें"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-won.ts:63
+#: src/copy/proposal-after-won.ts:67
 msgid "Call {name} on {phone} first. A person confirms a win, not a tap."
 msgstr "पहले {name} को {phone} पर कॉल करें। जीत कोई व्यक्ति पक्की करता है, टैप नहीं।"
 
@@ -11685,7 +11695,7 @@ msgid "Call the customer"
 msgstr "ग्राहक को कॉल करें"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-won.ts:64
+#: src/copy/proposal-after-won.ts:68
 msgid "Call the customer first. A person confirms a win, not a tap."
 msgstr "पहले ग्राहक को कॉल करें। जीत कोई व्यक्ति पक्की करता है, टैप नहीं।"
 
@@ -12815,7 +12825,7 @@ msgstr "बंद करें"
 #: src/copy/proposal-builder-flow.ts:102
 #: src/copy/proposal-builder-frame.ts:84
 #: src/copy/proposal-builder-sheets.ts:54
-#: src/copy/proposal-defaults-words.ts:66
+#: src/copy/proposal-defaults-words.ts:69
 #: src/copy/roles-reference.ts:41
 #: src/copy/shell.ts:52
 #: src/copy/studio-height.ts:18
@@ -13933,7 +13943,7 @@ msgstr "सिर्फ़ गिनती"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-after-versions.ts:80
-#: src/copy/proposal-defaults-words.ts:99
+#: src/copy/proposal-defaults-words.ts:102
 #: src/copy/proposal-document-cover.ts:25
 #: src/copy/proposal-template.ts:30
 #: src/copy/proposal-template.ts:125
@@ -13943,7 +13953,7 @@ msgstr "कवर"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-steps.ts:57
-#: src/copy/proposal-defaults-words.ts:43
+#: src/copy/proposal-defaults-words.ts:46
 msgid "Cover picture"
 msgstr "कवर फ़ोटो"
 
@@ -14860,7 +14870,7 @@ msgstr "हटाएँ और जाएँ"
 #. js-lingui-explicit-id
 #: src/copy/branding.ts:61
 #: src/copy/payments-sheet.ts:32
-#: src/copy/proposal-defaults-words.ts:60
+#: src/copy/proposal-defaults-words.ts:63
 #: src/copy/proposal-template.ts:69
 msgid "Discard changes"
 msgstr "बदलाव हटाएँ"
@@ -16235,12 +16245,12 @@ msgid "Every new lead lands here first, newest on top. You give each one to some
 msgstr "हर नई लीड पहले यहीं आती है, सबसे नई सबसे ऊपर। एक टैप में हर लीड किसी को सौंपें, या उसे बेकार में डालें।"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:71
+#: src/copy/proposal-defaults-words.ts:74
 msgid "Every new proposal starts with these terms."
 msgstr "हर नया प्रस्ताव इन्हीं शर्तों से शुरू होता है।"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:61
+#: src/copy/proposal-defaults-words.ts:64
 msgid "Every new proposal starts with these. An open draft keeps what it holds until its Reset. A sent version never moves."
 msgstr "हर नया प्रस्ताव इन्हीं से शुरू होता है। खुला ड्राफ़्ट ‘रीसेट’ करने तक अपनी सामग्री रखता है। भेजा गया वर्शन कभी नहीं बदलता।"
 
@@ -16558,7 +16568,7 @@ msgstr "कारखाने, गोदाम और दफ़्तर — ब
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-steps.ts:70
-#: src/copy/proposal-defaults-words.ts:125
+#: src/copy/proposal-defaults-words.ts:128
 msgid "Factory"
 msgstr "फ़ैक्टरी"
 
@@ -16601,7 +16611,7 @@ msgstr "ढलान किस ओर"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-steps.ts:68
-#: src/copy/proposal-defaults-words.ts:123
+#: src/copy/proposal-defaults-words.ts:126
 msgid "Family home"
 msgstr "परिवार का घर"
 
@@ -16749,7 +16759,7 @@ msgid "Filling it in"
 msgstr "भरा जा रहा है"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:44
+#: src/copy/proposal-defaults-words.ts:47
 msgid "Fills the first page"
 msgstr "पूरे पहले पेज पर दिखती है"
 
@@ -16777,7 +16787,7 @@ msgstr "फ़िल्टर, {count} चालू"
 
 #. js-lingui-explicit-id
 #: src/copy/project-sheets.ts:23
-#: src/copy/proposal-after-won.ts:58
+#: src/copy/proposal-after-won.ts:62
 msgid "Final value"
 msgstr "अंतिम राशि"
 
@@ -17283,7 +17293,7 @@ msgid "From a maker your company typed"
 msgstr "आपकी कंपनी द्वारा दर्ज निर्माता से"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:52
+#: src/copy/proposal-defaults-words.ts:55
 #: src/copy/proposal-template.ts:54
 msgid "From Branding"
 msgstr "ब्रांडिंग से"
@@ -17314,7 +17324,7 @@ msgid "From the {powerCompany}"
 msgstr "{powerCompany} से"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-won.ts:59
+#: src/copy/proposal-after-won.ts:63
 msgid "From the accepted proposal. You do not type it."
 msgstr "स्वीकृत प्रस्ताव से। आपको लिखना नहीं है।"
 
@@ -17407,7 +17417,7 @@ msgstr "वहाँ से “Solar DC” लिखा धातु का प�
 
 #. js-lingui-explicit-id
 #: src/copy/customer-page-proposal.ts:26
-#: src/copy/proposal-defaults-words.ts:117
+#: src/copy/proposal-defaults-words.ts:120
 #: src/copy/proposal-document-pages.ts:51
 msgid "From today to switch-on"
 msgstr "आज से सिस्टम चालू होने तक"
@@ -17608,7 +17618,7 @@ msgstr "बन रहा है"
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-findings.ts:70
 #: src/copy/proposal-builder-frame.ts:17
-#: src/copy/proposal-defaults-words.ts:102
+#: src/copy/proposal-defaults-words.ts:105
 msgid "Generation"
 msgstr "उत्पादन"
 
@@ -18618,7 +18628,7 @@ msgstr "घर"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-steps.ts:71
-#: src/copy/proposal-defaults-words.ts:126
+#: src/copy/proposal-defaults-words.ts:129
 msgid "Housing society"
 msgstr "हाउसिंग सोसाइटी"
 
@@ -18690,7 +18700,7 @@ msgstr "यह कैसे बनता है"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-frame.ts:34
-#: src/copy/proposal-defaults-words.ts:93
+#: src/copy/proposal-defaults-words.ts:96
 msgid "How it is paid"
 msgstr "भुगतान कैसे होगा"
 
@@ -18700,7 +18710,7 @@ msgid "How it is worked out"
 msgstr "यह कैसे निकाला गया"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:89
+#: src/copy/proposal-defaults-words.ts:92
 msgid "How it looks"
 msgstr "कैसा दिखता है"
 
@@ -18774,7 +18784,7 @@ msgstr "पंक्तियाँ कैसे रखी हैं"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-frame.ts:33
-#: src/copy/proposal-defaults-words.ts:92
+#: src/copy/proposal-defaults-words.ts:95
 msgid "How the work goes"
 msgstr "काम कैसे होगा"
 
@@ -21943,7 +21953,7 @@ msgid "Loading your preferences"
 msgstr "आपकी पसंद लोड हो रही है"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:53
+#: src/copy/proposal-defaults-words.ts:56
 msgid "Loading your proposal defaults"
 msgstr "आपके प्रस्ताव के डिफ़ॉल्ट लोड हो रहे हैं"
 
@@ -22106,7 +22116,7 @@ msgid "Longitude"
 msgstr "देशांतर"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:79
+#: src/copy/proposal-defaults-words.ts:82
 #: src/copy/studio-lidar.ts:33
 msgid "Look"
 msgstr "रूप-रंग"
@@ -24725,7 +24735,7 @@ msgid "No 3D scan here. Your heights stay."
 msgstr "यहाँ 3D स्कैन नहीं है। आपकी ऊँचाइयाँ वही रहेंगी।"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-won.ts:56
+#: src/copy/proposal-after-won.ts:60
 msgid "No accepted proposal"
 msgstr "कोई स्वीकृत प्रस्ताव नहीं"
 
@@ -26596,7 +26606,7 @@ msgstr "{step} में सहेजा नहीं गया: {reason}"
 #. js-lingui-explicit-id
 #: src/copy/branding.ts:59
 #: src/copy/payment-terms.ts:42
-#: src/copy/proposal-defaults-words.ts:57
+#: src/copy/proposal-defaults-words.ts:60
 #: src/copy/proposal-template.ts:66
 msgid "Not saved yet"
 msgstr "अभी सहेजा नहीं गया"
@@ -26810,7 +26820,7 @@ msgstr "{name} के लिए कुछ नहीं बदला — फि�
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-after-in-force.ts:36
-#: src/copy/proposal-defaults-words.ts:55
+#: src/copy/proposal-defaults-words.ts:58
 msgid "Nothing changed. Check the connection and try again."
 msgstr "कुछ नहीं बदला। कनेक्शन जाँचें और फिर से कोशिश करें।"
 
@@ -28604,7 +28614,7 @@ msgstr "पेज {page} / {pages}"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-after-won.ts:12
-#: src/copy/proposal-defaults-words.ts:81
+#: src/copy/proposal-defaults-words.ts:84
 msgid "Pages"
 msgstr "पेज"
 
@@ -29174,7 +29184,7 @@ msgstr "पेबैक"
 #. js-lingui-explicit-id
 #: src/copy/activity-stream.ts:58
 #: src/copy/proposal-builder-frame.ts:20
-#: src/copy/proposal-defaults-words.ts:83
+#: src/copy/proposal-defaults-words.ts:86
 msgid "Payment"
 msgstr "भुगतान"
 
@@ -29241,12 +29251,12 @@ msgid "Payment plan"
 msgstr "भुगतान योजना"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-won.ts:61
+#: src/copy/proposal-after-won.ts:65
 msgid "Payment plan · your company’s default"
 msgstr "भुगतान योजना · आपकी कंपनी की डिफ़ॉल्ट"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-won.ts:60
+#: src/copy/proposal-after-won.ts:64
 msgid "Payment plan for the project"
 msgstr "प्रोजेक्ट की भुगतान योजना"
 
@@ -30255,7 +30265,7 @@ msgid "Price"
 msgstr "कीमत"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:104
+#: src/copy/proposal-defaults-words.ts:107
 msgid "Price and payment"
 msgstr "कीमत और भुगतान"
 
@@ -30778,7 +30788,7 @@ msgstr "केबल मोड़ने के लिए सफ़ेद बि�
 
 #. js-lingui-explicit-id
 #: src/copy/company-signup.ts:46
-#: src/copy/proposal-defaults-words.ts:75
+#: src/copy/proposal-defaults-words.ts:78
 msgid "Pune"
 msgstr "पुणे"
 
@@ -31292,7 +31302,7 @@ msgid "Raylinea's standard"
 msgstr "Raylinea का मानक"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:58
+#: src/copy/proposal-defaults-words.ts:61
 msgid "Raylinea’s standard · used by every new proposal"
 msgstr "Raylinea का मानक · हर नया प्रस्ताव इसी से"
 
@@ -32123,7 +32133,7 @@ msgid "Reset to company timeline"
 msgstr "कंपनी की टाइमलाइन पर रीसेट करें"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:69
+#: src/copy/proposal-defaults-words.ts:72
 msgid "Reset to Raylinea’s timeline"
 msgstr "Raylinea की टाइमलाइन पर रीसेट करें"
 
@@ -32876,7 +32886,7 @@ msgid "Save contact"
 msgstr "संपर्क सहेजें"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:59
+#: src/copy/proposal-defaults-words.ts:62
 msgid "Save defaults"
 msgstr "डिफ़ॉल्ट सहेजें"
 
@@ -33091,7 +33101,7 @@ msgstr "सहेजा जा रहा है…"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-frame.ts:18
-#: src/copy/proposal-defaults-words.ts:103
+#: src/copy/proposal-defaults-words.ts:106
 msgid "Savings"
 msgstr "बचत"
 
@@ -36866,15 +36876,15 @@ msgstr "अवधि"
 #: src/copy/proposal-builder-findings.ts:75
 #: src/copy/proposal-builder-frame.ts:22
 #: src/copy/proposal-builder-steps-rest.ts:139
-#: src/copy/proposal-defaults-words.ts:84
-#: src/copy/proposal-defaults-words.ts:106
+#: src/copy/proposal-defaults-words.ts:87
+#: src/copy/proposal-defaults-words.ts:109
 #: src/copy/proposal-template.ts:32
 msgid "Terms"
 msgstr "शर्तें"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-frame.ts:36
-#: src/copy/proposal-defaults-words.ts:94
+#: src/copy/proposal-defaults-words.ts:97
 #: src/copy/proposal-document-pages.ts:52
 #: src/copy/proposal-template.ts:85
 #: src/copy/proposal-template.ts:102
@@ -37159,7 +37169,7 @@ msgid "That photo did not upload"
 msgstr "वह फ़ोटो अपलोड नहीं हुई"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:47
+#: src/copy/proposal-defaults-words.ts:50
 msgid "That photo did not upload. Use a PNG or JPG up to 2 MB."
 msgstr "वह फ़ोटो अपलोड नहीं हुई। 2 MB तक की PNG या JPG इस्तेमाल करें।"
 
@@ -37643,7 +37653,7 @@ msgid "The customer"
 msgstr "ग्राहक"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-won.ts:50
+#: src/copy/proposal-after-won.ts:54
 msgid "The customer accepted version {version}"
 msgstr "ग्राहक ने वर्शन {version} स्वीकार किया"
 
@@ -37653,7 +37663,7 @@ msgid "The customer answered again. The value is now the one they accepted — c
 msgstr "ग्राहक ने फिर से जवाब दिया है। अब राशि वही है जो उन्होंने स्वीकार की — इसे जाँचें और भेजें।"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-won.ts:53
+#: src/copy/proposal-after-won.ts:57
 msgid "The customer has not answered the newest version. Type the value you agreed on the call."
 msgstr "ग्राहक ने सबसे नए वर्शन का जवाब नहीं दिया है। कॉल पर तय हुई राशि लिखें।"
 
@@ -37668,7 +37678,7 @@ msgid "The customer will see"
 msgstr "ग्राहक यह देखेंगे"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-won.ts:20
+#: src/copy/proposal-after-won.ts:23
 msgid "The customer’s link still works. Try again."
 msgstr "ग्राहक का लिंक अब भी चल रहा है। फिर से कोशिश करें।"
 
@@ -37778,7 +37788,7 @@ msgid "The document"
 msgstr "दस्तावेज़"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-won.ts:19
+#: src/copy/proposal-after-won.ts:22
 msgid "The document did not open"
 msgstr "दस्तावेज़ नहीं खुला"
 
@@ -38644,7 +38654,7 @@ msgid "the payment plan"
 msgstr "भुगतान योजना"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:67
+#: src/copy/proposal-defaults-words.ts:70
 msgid "The payment plan was not saved"
 msgstr "भुगतान योजना सहेजी नहीं गई"
 
@@ -38771,7 +38781,7 @@ msgid "the picture size"
 msgstr "तस्वीर का आकार"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:111
+#: src/copy/proposal-defaults-words.ts:114
 msgid "The picture, the customer and three key figures"
 msgstr "फ़ोटो, ग्राहक और तीन मुख्य आँकड़े"
 
@@ -38926,7 +38936,7 @@ msgid "The price reads {text} — finer than your currency allows. What does it 
 msgstr "कीमत {text} है — आपकी मुद्रा में इतना छोटा हिस्सा नहीं होता। यह आपको कितने में पड़ता है?"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:116
+#: src/copy/proposal-defaults-words.ts:119
 msgid "The price, the incentive and the payment plan"
 msgstr "कीमत, प्रोत्साहन राशि और भुगतान योजना"
 
@@ -41244,8 +41254,8 @@ msgstr "दिन का समय"
 #: src/copy/proposal-after-versions.ts:76
 #: src/copy/proposal-builder-findings.ts:73
 #: src/copy/proposal-builder-frame.ts:19
-#: src/copy/proposal-defaults-words.ts:82
-#: src/copy/proposal-defaults-words.ts:105
+#: src/copy/proposal-defaults-words.ts:85
+#: src/copy/proposal-defaults-words.ts:108
 #: src/copy/proposal-template.ts:33
 msgid "Timeline"
 msgstr "टाइमलाइन"
@@ -41579,7 +41589,7 @@ msgid "Toward {way} · {degrees}°"
 msgstr "{way} की ओर · {degrees}°"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:80
+#: src/copy/proposal-defaults-words.ts:83
 msgid "Track record"
 msgstr "अनुभव"
 
@@ -41714,9 +41724,9 @@ msgstr "इनवॉइस नंबर का कोई हिस्सा आ�
 #: src/copy/proposal-after-messages.ts:39
 #: src/copy/proposal-after-track.ts:37
 #: src/copy/proposal-after-versions.ts:55
-#: src/copy/proposal-after-won.ts:21
+#: src/copy/proposal-after-won.ts:24
 #: src/copy/proposal-builder-steps.ts:24
-#: src/copy/proposal-defaults-words.ts:56
+#: src/copy/proposal-defaults-words.ts:59
 #: src/copy/proposal-template.ts:65
 #: src/copy/role-card.ts:39
 #: src/copy/roles-reference.ts:34
@@ -42215,7 +42225,7 @@ msgid "Units"
 msgstr "संख्या"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:114
+#: src/copy/proposal-defaults-words.ts:117
 msgid "Units by month, with the source"
 msgstr "महीने-वार यूनिट, स्रोत के साथ"
 
@@ -42914,7 +42924,7 @@ msgid "Verifying the code creates your account. Your company is created at the n
 msgstr "कोड की जाँच से आपका खाता बनता है। आपकी कंपनी अगले चरण में बनती है।"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-won.ts:52
+#: src/copy/proposal-after-won.ts:56
 msgid "Version {accepted} accepted, version {newer} not answered"
 msgstr "वर्शन {accepted} स्वीकार हुआ, वर्शन {newer} का जवाब नहीं आया"
 
@@ -44473,7 +44483,7 @@ msgid "Where the cable enters the house"
 msgstr "जहाँ केबल घर में आती है"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:119
+#: src/copy/proposal-defaults-words.ts:122
 msgid "Where the customer pays"
 msgstr "ग्राहक कहाँ भुगतान करे"
 
@@ -44499,7 +44509,7 @@ msgstr "घाटी कहाँ है"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-frame.ts:38
-#: src/copy/proposal-defaults-words.ts:95
+#: src/copy/proposal-defaults-words.ts:98
 #: src/copy/proposal-document-pages.ts:53
 msgid "Where to pay"
 msgstr "भुगतान कहाँ करें"
@@ -44546,7 +44556,7 @@ msgid "Which meter is at the house?"
 msgstr "घर पर कौन सा मीटर है?"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:91
+#: src/copy/proposal-defaults-words.ts:94
 msgid "Which pages print"
 msgstr "कौन-से पेज छपेंगे"
 
@@ -45368,7 +45378,7 @@ msgid "You can still call us later."
 msgstr "आप बाद में भी हमें कॉल कर सकते हैं।"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-won.ts:57
+#: src/copy/proposal-after-won.ts:61
 msgid "You can still mark won. The project will say so."
 msgstr "आप फिर भी जीती चिह्नित कर सकते हैं। प्रोजेक्ट पर यह लिखा रहेगा।"
 
@@ -45670,7 +45680,7 @@ msgid "Your changes"
 msgstr "आपके बदलाव"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:65
+#: src/copy/proposal-defaults-words.ts:68
 msgid "Your changes are kept — press Save defaults again."
 msgstr "आपके बदलाव सुरक्षित हैं — ‘डिफ़ॉल्ट सहेजें’ फिर से दबाएँ।"
 
@@ -45680,7 +45690,7 @@ msgid "Your changes are kept — press Save template again."
 msgstr "आपके बदलाव रखे गए हैं — टेम्पलेट सहेजें फिर से दबाएँ।"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:70
+#: src/copy/proposal-defaults-words.ts:73
 msgid "Your changes are lost, and the saved defaults stay in force."
 msgstr "आपके बदलाव हट जाएँगे, और सहेजी गई डिफ़ॉल्ट सेटिंग लागू रहेगी।"
 
@@ -45695,7 +45705,7 @@ msgid "Your changes are lost, and the terms in force stay as they are."
 msgstr "आपके बदलाव खो जाएँगे, और लागू शर्तें जैसी हैं वैसी रहेंगी।"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:68
+#: src/copy/proposal-defaults-words.ts:71
 msgid "Your changes are still here. Press Save again."
 msgstr "आपके बदलाव अब भी यहीं हैं। फिर से सहेजें दबाएँ।"
 
@@ -45840,12 +45850,12 @@ msgid "Your day is one switch away."
 msgstr "आपका दिन बस एक स्विच दूर है।"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:54
+#: src/copy/proposal-defaults-words.ts:57
 msgid "Your defaults did not load"
 msgstr "आपकी डिफ़ॉल्ट सेटिंग लोड नहीं हुई"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:64
+#: src/copy/proposal-defaults-words.ts:67
 msgid "Your defaults didn’t save"
 msgstr "आपकी डिफ़ॉल्ट सेटिंग सहेजी नहीं गई"
 
@@ -46191,7 +46201,7 @@ msgstr "आपके अपने महीने वाले आँकड़�
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-steps.ts:72
-#: src/copy/proposal-defaults-words.ts:45
+#: src/copy/proposal-defaults-words.ts:48
 msgid "Your own photo"
 msgstr "आपकी अपनी फ़ोटो"
 
@@ -46535,12 +46545,12 @@ msgid "Your steel stays as it was saved."
 msgstr "आपका स्टील वैसा ही रहता है जैसा सहेजा गया था।"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:112
+#: src/copy/proposal-defaults-words.ts:115
 msgid "Your story and your track record"
 msgstr "आपकी कहानी और आपका अनुभव"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:101
+#: src/copy/proposal-defaults-words.ts:104
 msgid "Your system"
 msgstr "आपका सिस्टम"
 
@@ -46561,13 +46571,13 @@ msgid "Your template didn't save"
 msgstr "आपका टेम्पलेट सहेजा नहीं गया"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:118
+#: src/copy/proposal-defaults-words.ts:121
 msgid "Your terms and conditions"
 msgstr "आपके नियम और शर्तें"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-frame.ts:29
-#: src/copy/proposal-defaults-words.ts:90
+#: src/copy/proposal-defaults-words.ts:93
 msgid "Your track record"
 msgstr "आपका अनुभव"
 

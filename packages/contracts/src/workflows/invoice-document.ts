@@ -110,8 +110,8 @@ export interface PrintedDocument {
 export const PRINT_READY_ATTRIBUTE = 'data-print-ready';
 
 /**
- * The attribute a print page sets on its root element at once when its read is refused — a grant
- * expired or not its own — so the renderer fails the print now instead of waiting out its timeout,
- * and never keeps an empty page as the PDF.
+ * The attribute a print page sets on its root element at once when it cannot print its paper whole —
+ * a grant expired or not its own, a page of the document its web does not know — so the renderer fails
+ * the print now instead of waiting out its timeout, and never keeps an empty or a short PDF.
  */
 export const PRINT_REFUSED_ATTRIBUTE = 'data-print-refused';

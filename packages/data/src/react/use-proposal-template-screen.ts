@@ -174,7 +174,7 @@ export function useProposalTemplateScreen(
   return {
     allowed: opensSettingsRow(user?.tenant?.roles ?? [], 'proposal_templates'),
     page,
-    view: templateViewOf(page.draft),
+    view: templateViewOf(page.draft, page.unreadSections.length),
     part,
     held: page.changed.template || page.changed.timeline || page.changed.bank || plan.changed,
     sample: sampleOf(
