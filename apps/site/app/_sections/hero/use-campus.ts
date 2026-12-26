@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { pages, parseSelection } from '../../../routing/links';
 import type { Campus, CampusScene } from './CampusScene';
 import type { Form, SceneName } from './scene/files';
 
@@ -38,6 +39,12 @@ export function useCampus(form: Form | undefined) {
       current = false;
     };
   }, [wanted, form]);
+
+  // A card on another page opens this page with its scene.
+  useEffect(() => {
+    const asked = parseSelection(pages.Home, new URLSearchParams(location.search)).scene;
+    if (asked === 'commercial') setScene(asked);
+  }, []);
 
   const choose = useCallback((next: SceneName) => {
     setFailed(false);

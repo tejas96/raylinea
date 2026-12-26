@@ -1,0 +1,54 @@
+.intro {
+  padding: clamp(36px, 5vw, 84px) var(--spacing-gutter) clamp(36px, 4.4vw, 72px);
+}
+.intro h1 {
+  max-width: 12ch;
+  font-size: clamp(50px, 7.4vw, 124px);
+  text-wrap: balance;
+}
+.intro h1:is(:lang(hi), :lang(mr)) {
+  max-width: 16ch;
+  font-size: clamp(38px, 5.4vw, 86px);
+}
+.intro > p {
+  max-width: 36ch;
+  margin-top: 26px;
+  font-size: clamp(18px, 1.6vw, 24px);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.soon {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 2px 12px;
+  border-radius: 99px;
+  background: var(--secondary);
+  font-size: 0.82em;
+}
+.action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+/* The title on the left and its words on the right, so the picture below comes into the first view. */
+@media (min-width: 861px) {
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    align-items: end;
+    gap: 0 clamp(32px, 5vw, 96px);
+    padding-block: clamp(32px, 3.4vw, 60px) clamp(32px, 3.2vw, 56px);
+  }
+  .intro h1 {
+    grid-row: 1 / span 2;
+  }
+  .intro > p {
+    margin-top: 0;
+  }
+  .intro > p:last-child {
+    grid-row: 1 / span 2;
+  }
+}

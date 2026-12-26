@@ -1,5 +1,5 @@
 import { pageMetadata } from '../../routing/seo';
-import Home from '../_home';
+import Home from '../_pages/Home';
 
 type Props = { params: Promise<{ locale: string }> };
 

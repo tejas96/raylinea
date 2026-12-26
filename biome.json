@@ -709,7 +709,10 @@
       }
     },
     {
-      "includes": ["apps/site/app/_sections/hero/{residential,commercial,scene}/**"],
+      "includes": [
+        "apps/site/app/_sections/hero/{residential,commercial,scene}/**",
+        "apps/site/app/_earth/globe.ts"
+      ],
       "linter": {
         "rules": {
           "style": {

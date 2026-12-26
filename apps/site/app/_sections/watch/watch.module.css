@@ -1,0 +1,75 @@
+.turn {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px clamp(28px, 5vw, 96px);
+  padding: clamp(48px, 6vw, 96px) var(--spacing-gutter);
+}
+.box {
+  aspect-ratio: 1;
+  width: 100%;
+  max-height: 620px;
+  overflow: hidden;
+  border-radius: 40px;
+  background: var(--cool-ground);
+}
+.box input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  opacity: 0;
+  touch-action: pan-y;
+}
+.box:has(input:focus-visible) {
+  border-radius: 28px;
+  outline: 2px solid var(--ring);
+}
+/* Home shows it as one quiet strip: it is not ready yet. */
+.strip {
+  display: flex;
+  align-items: center;
+  gap: 20px clamp(24px, 4vw, 72px);
+  padding: 28px clamp(20px, 3vw, 48px);
+  margin-inline: var(--spacing-gutter);
+  border-radius: 40px;
+  background: linear-gradient(
+    120deg,
+    light-dark(#dbe7f4, #243040) 0%,
+    light-dark(#d5e5e0, #23322f) 58%,
+    light-dark(#efe4cf, #3a3122) 100%
+  );
+}
+/* The grey of a second button is lost on this ground. */
+.strip a,
+.soon {
+  background: light-dark(#fff, #45433d);
+}
+.strip img {
+  width: clamp(120px, 15vw, 220px);
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.strip > div {
+  flex: 1;
+}
+.soon {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 2px 12px;
+  border-radius: 99px;
+  font-size: 14px;
+}
+
+@media (max-width: 860px) {
+  .turn {
+    grid-template-columns: 1fr;
+  }
+  .strip {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-inline: 0;
+    border-radius: 0;
+  }
+}

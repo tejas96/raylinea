@@ -1,0 +1,36 @@
+.part {
+  display: grid;
+  grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: 40px clamp(28px, 4vw, 72px);
+  overflow: hidden;
+  padding: clamp(56px, 6vw, 104px) var(--spacing-gutter);
+  background: linear-gradient(
+    155deg,
+    light-dark(#fff1df, #33281a) 0%,
+    light-dark(#ffd9b0, #40301c) 58%,
+    light-dark(#ffb878, #57391a) 100%
+  );
+}
+.picture {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.picture small {
+  padding-top: 12px;
+  color: light-dark(#4b463d, #d9d4c8);
+  font-size: 13px;
+}
+
+@media (max-width: 860px) {
+  .part {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* A phone shows the right side of the tablet, where the numbers are. */
+@media (max-width: 720px) {
+  .tablet {
+    width: 172vw;
+    justify-self: end;
+  }
+}

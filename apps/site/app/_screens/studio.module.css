@@ -1,0 +1,165 @@
+.screen {
+  height: 100%;
+  font-size: calc(15 * var(--pt));
+  line-height: 1.3;
+}
+/* Wider than the screen. A little more of its right side is cut off, because the panel stands there. */
+.house {
+  position: absolute;
+  left: 40%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  translate: -40%;
+}
+.house img {
+  width: 100%;
+  height: 100%;
+}
+.steps {
+  position: absolute;
+  top: calc(22 * var(--pt));
+  left: 50%;
+  display: flex;
+  gap: calc(2 * var(--pt));
+  padding: calc(6 * var(--pt));
+  border-radius: 99px;
+  background: rgb(20 20 19 / 88%);
+  color: rgb(255 255 255 / 66%);
+  font-weight: 500;
+  white-space: nowrap;
+  translate: -50%;
+}
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: calc(7 * var(--pt));
+  padding: calc(8 * var(--pt)) calc(15 * var(--pt)) calc(8 * var(--pt)) calc(11 * var(--pt));
+  border-radius: 99px;
+}
+.steps li::before {
+  width: calc(10 * var(--pt));
+  height: calc(10 * var(--pt));
+  border-radius: 50%;
+  background: rgb(255 255 255 / 26%);
+  content: "";
+}
+.steps [data-state="done"] {
+  color: #fff;
+}
+.steps [data-state="done"]::before {
+  background: #4cd08a;
+}
+.steps [data-state="open"] {
+  background: #fff;
+  color: #131313;
+}
+.steps [data-state="open"]::before {
+  background: var(--sun);
+}
+.panel {
+  position: absolute;
+  top: calc(100 * var(--pt));
+  right: calc(116 * var(--pt));
+  width: calc(262 * var(--pt));
+  padding: calc(20 * var(--pt)) calc(22 * var(--pt));
+  border-radius: calc(26 * var(--pt));
+  background: rgb(255 255 255 / 95%);
+  box-shadow: 0 calc(14 * var(--pt)) calc(40 * var(--pt)) rgb(0 0 0 / 28%);
+}
+.count {
+  display: flex;
+  align-items: baseline;
+  gap: calc(8 * var(--pt));
+  font-size: calc(18 * var(--pt));
+  font-weight: 500;
+}
+.count strong {
+  font-size: calc(60 * var(--pt));
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+.size {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(6 * var(--pt));
+  margin-top: calc(8 * var(--pt));
+  color: var(--muted-foreground);
+  font-size: calc(14 * var(--pt));
+  white-space: nowrap;
+}
+.size span {
+  padding: calc(4 * var(--pt)) calc(9 * var(--pt));
+  border-radius: 99px;
+  background: #e2f5e9;
+  color: #0c6a42;
+  font-weight: 600;
+}
+.sun {
+  margin-top: calc(16 * var(--pt));
+  padding-top: calc(15 * var(--pt));
+  border-top: 1px solid var(--border);
+  font-weight: 500;
+}
+.sun i {
+  display: block;
+  height: calc(12 * var(--pt));
+  margin: calc(9 * var(--pt)) 0 calc(5 * var(--pt));
+  border-radius: 99px;
+  background: var(--sun-scale);
+}
+.sun > span {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted-foreground);
+  font-size: calc(13 * var(--pt));
+  font-weight: 400;
+}
+.strings {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--pt));
+  margin-top: calc(14 * var(--pt));
+  font-weight: 500;
+}
+.strings::before {
+  width: calc(28 * var(--pt));
+  height: calc(12 * var(--pt));
+  border-radius: 99px;
+  background: linear-gradient(to right, #2f6bea 50%, #0ba49a 50%);
+  content: "";
+}
+.day {
+  position: absolute;
+  bottom: calc(22 * var(--pt));
+  left: calc(24 * var(--pt));
+  display: flex;
+  align-items: center;
+  gap: calc(18 * var(--pt));
+  padding: calc(13 * var(--pt)) calc(24 * var(--pt)) calc(11 * var(--pt)) calc(22 * var(--pt));
+  border-radius: calc(26 * var(--pt));
+  background: rgb(20 20 19 / 88%);
+  color: #fff;
+}
+.day strong {
+  font-size: calc(25 * var(--pt));
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.day svg {
+  width: calc(320 * var(--pt));
+  overflow: visible;
+}
+.day path {
+  fill: none;
+  stroke: rgb(255 255 255 / 34%);
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+.day circle {
+  fill: var(--sun);
+  stroke: rgb(255 108 3 / 34%);
+  stroke-width: 11;
+}
