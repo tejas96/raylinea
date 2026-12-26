@@ -13,6 +13,7 @@ import {
   rowsFitting,
   type SiteObject,
   type StudioDocument,
+  SUN_YEAR,
 } from '@raylinea/domain';
 import { bestSpotOf, roomForCopies, roomOn } from '@raylinea/domain/studio-kernel';
 import {
@@ -80,7 +81,7 @@ function bestPlaced(
 ): SiteObject | NoBetter {
   const best = bestSpotOf(object, corners, {
     place,
-    year: new Date().getUTCFullYear(),
+    year: SUN_YEAR,
     roomFor: roomOn(document, object, wallsOn(document, object.on, drawn), { isMoved: true }),
   });
   return best.kind === 'at' ? { ...object, id: 'ghost:best', at: best.at } : best.kind;

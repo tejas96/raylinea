@@ -1,0 +1,129 @@
+import { createHash } from 'node:crypto';
+import {
+  DESIGN_VERSION_SHAPE,
+  type DesignCount,
+  type DesignVersionFacts,
+  type SiteWeatherWire,
+  studioDocumentSchema,
+} from '@raylinea/contracts';
+import { type DbTransaction, design, designVersion } from '@raylinea/db';
+import { canonicalJson, type RoofFacts } from '@raylinea/domain';
+import { type DrawnDesign, designJobOf, drawnOf, drawnText } from '@raylinea/domain/server';
+import { and, eq, max } from 'drizzle-orm';
+import type { Act } from '../../common/auth/session-context';
+import { nextNumber } from '../../common/db/tenant-counter.repository';
+import { lockLeadOfCompany } from '../crm/crm.public';
+import { leadIdOfDesign } from './studio.design-read.repository';
+import { documentRowOf } from './studio.document.repository';
+import { siteSeenNowOf } from './studio.repository';
+
+/** The design a version is asked of, and what is known of it before its rows are locked. */
+export interface VersionAsk {
+  readonly designId: string;
+  /** The save the count is of. */
+  readonly saved: number;
+  readonly count: DesignCount;
+  readonly weather: SiteWeatherWire;
+  readonly packVersion: string;
+  readonly roofs: RoofFacts;
+}
+
+export interface FrozenVersion {
+  readonly id: string;
+  readonly number: number;
+  /** The company's number for the design, as it is read. */
+  readonly job: string;
+}
+
+/**
+ * The version of a design as it stands, inside the write that needs it: the one it has already where nothing of
+ * it changed, else its next. `null`: the design was saved since it was counted, so the count is not its own.
+ *
+ * It asks nobody's right: its caller did. It locks the design's lead, then its drawing, as every write of a
+ * design does, so two papers at once get one version, and the drawing, the site and the number are of one moment.
+ */
+export async function versionIn(
+  tx: DbTransaction,
+  tenantId: string,
+  { designId, saved, roofs, ...known }: VersionAsk,
+  act: Act,
+): Promise<FrozenVersion | null> {
+  const leadId = await leadIdOfDesign(tx, tenantId, designId);
+  if (leadId === null || (await lockLeadOfCompany(tx, tenantId, leadId)) === null) return null;
+  const row = await documentRowOf(tx, tenantId, designId, true);
+  const site = await siteSeenNowOf(tx, tenantId, designId);
+  if (row === null || site === null || saved < 1 || row.version !== saved) return null;
+  const drawn = drawnOf(studioDocumentSchema.parse(row.body), roofs);
+  const contentHash = hashOf(drawn, site, known.count);
+  const kept = await versionOf(tx, tenantId, designId, contentHash);
+  if (kept !== null) return kept;
+  const number = (await lastNumber(tx, tenantId, designId)) + 1;
+  const facts: DesignVersionFacts = { shape: DESIGN_VERSION_SHAPE, site, ...known };
+  const [made] = await tx
+    .insert(designVersion)
+    .values({
+      ...{ tenantId, designId, number, savedVersion: saved, body: row.body, facts, contentHash },
+      ...{ createdAt: new Date(act.now), createdBy: act.actorUserId },
+    })
+    .returning({ id: designVersion.id });
+  if (made === undefined) throw new Error('the design version insert returned no row');
+  return { id: made.id, number, job: designJobOf(await jobOf(tx, tenantId, designId)) };
+}
+
+/**
+ * What makes a version another one: what is built, where, what it takes and its year in kWh. Not the split of
+ * that year into months, though a copy kept before they were known is not the whole one. Not the weather:
+ * outside sources answer late and are asked again, while the code's wind and earthquake zone come from our own
+ * tables with the first copy. A name or an address put right builds nothing else.
+ */
+function hashOf(
+  drawn: DrawnDesign,
+  { name: _name, address: _address, ...builtAt }: DesignVersionFacts['site'],
+  { energy, ...count }: DesignCount,
+): string {
+  const year = energy && { kwh: energy.kwh, byMonth: energy.months !== null };
+  const built = drawnText({ drawn, count: { ...count, year } });
+  // The pin is told apart to the last digit it is kept with, where a drawing is told by the centimetre.
+  const place = canonicalJson(builtAt);
+  return createHash('sha256').update(`${DESIGN_VERSION_SHAPE}\n${place}\n${built}`).digest('hex');
+}
+
+/** The version of a design that holds this very content. */
+async function versionOf(
+  tx: DbTransaction,
+  tenantId: string,
+  designId: string,
+  contentHash: string,
+): Promise<FrozenVersion | null> {
+  const [kept] = await tx
+    .select({ id: designVersion.id, number: designVersion.number })
+    .from(designVersion)
+    .where(
+      and(
+        eq(designVersion.tenantId, tenantId),
+        eq(designVersion.designId, designId),
+        eq(designVersion.contentHash, contentHash),
+      ),
+    );
+  if (kept === undefined) return null;
+  return { ...kept, job: designJobOf(await jobOf(tx, tenantId, designId)) };
+}
+
+async function lastNumber(tx: DbTransaction, tenantId: string, designId: string): Promise<number> {
+  const [last] = await tx
+    .select({ number: max(designVersion.number) })
+    .from(designVersion)
+    .where(and(eq(designVersion.tenantId, tenantId), eq(designVersion.designId, designId)));
+  return last?.number ?? 0;
+}
+
+/** The design's place in the company's series: the one it has, else the next, which it then keeps. */
+async function jobOf(tx: DbTransaction, tenantId: string, designId: string): Promise<number> {
+  const mine = and(eq(design.tenantId, tenantId), eq(design.id, designId));
+  const [row] = await tx.select({ job: design.jobNumber }).from(design).where(mine);
+  if (row === undefined) throw new Error('a design with a version is not there');
+  if (row.job !== null) return row.job;
+  const job = await nextNumber(tx, tenantId, 'design');
+  await tx.update(design).set({ jobNumber: job }).where(mine);
+  return job;
+}

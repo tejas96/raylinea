@@ -250012,6 +250012,195 @@
                   "withRates": {
                     "type": "boolean"
                   },
+                  "counted": {
+                    "type": "object",
+                    "properties": {
+                      "energy": {
+                        "type": "object",
+                        "properties": {
+                          "kwh": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "months": {
+                            "type": "array",
+                            "items": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "minItems": 12,
+                            "maxItems": 12,
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "kwh",
+                          "months"
+                        ],
+                        "nullable": true
+                      },
+                      "lines": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "group": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                            },
+                            "key": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "part": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "name": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "of": {
+                                      "type": "string",
+                                      "enum": [
+                                        "model"
+                                      ]
+                                    },
+                                    "name": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 500
+                                    }
+                                  },
+                                  "required": [
+                                    "of",
+                                    "name"
+                                  ],
+                                  "additionalProperties": true
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "of": {
+                                      "type": "string",
+                                      "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                    },
+                                    "part": {
+                                      "type": "string",
+                                      "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                    },
+                                    "size": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 120
+                                    },
+                                    "cores": {
+                                      "type": "number",
+                                      "enum": [
+                                        2,
+                                        4
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "of",
+                                    "part"
+                                  ],
+                                  "additionalProperties": true
+                                }
+                              ]
+                            },
+                            "make": {
+                              "type": "string",
+                              "maxLength": 60,
+                              "nullable": true
+                            },
+                            "item": {
+                              "type": "string",
+                              "format": "uuid",
+                              "nullable": true
+                            },
+                            "spec": {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                }
+                              },
+                              "required": [
+                                "kind"
+                              ],
+                              "additionalProperties": true,
+                              "nullable": true
+                            },
+                            "qty": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100000000000
+                            },
+                            "wastage": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100000000000
+                            },
+                            "order": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100000000000
+                            },
+                            "unit": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                            }
+                          },
+                          "required": [
+                            "group",
+                            "key",
+                            "part",
+                            "name",
+                            "make",
+                            "item",
+                            "spec",
+                            "qty",
+                            "wastage",
+                            "order",
+                            "unit"
+                          ]
+                        },
+                        "maxItems": 2000
+                      },
+                      "left": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                            },
+                            "count": {
+                              "type": "integer",
+                              "minimum": 0
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "count"
+                          ]
+                        },
+                        "maxItems": 2000
+                      }
+                    },
+                    "required": [
+                      "energy",
+                      "lines",
+                      "left"
+                    ]
+                  },
                   "groups": {
                     "type": "array",
                     "items": {
@@ -250342,6 +250531,25 @@
                       "type": "integer",
                       "minimum": 0,
                       "exclusiveMinimum": 0
+                    },
+                    "issue": {
+                      "type": "object",
+                      "properties": {
+                        "job": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 1000
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        }
+                      },
+                      "required": [
+                        "job",
+                        "version"
+                      ]
                     },
                     "groups": {
                       "type": "array",
@@ -252346,6 +252554,25 @@
                       "type": "integer",
                       "minimum": 0,
                       "exclusiveMinimum": 0
+                    },
+                    "issue": {
+                      "type": "object",
+                      "properties": {
+                        "job": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 1000
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        }
+                      },
+                      "required": [
+                        "job",
+                        "version"
+                      ]
                     },
                     "groups": {
                       "type": "array",
@@ -300435,6 +300662,16 @@
                         "facingsDeg",
                         "kwhPerKwp"
                       ],
+                      "nullable": true
+                    },
+                    "months": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "minItems": 12,
+                      "maxItems": 12,
                       "nullable": true
                     },
                     "asking": {

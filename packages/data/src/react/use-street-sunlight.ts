@@ -1,6 +1,6 @@
 'use client';
 import type { SiteDataWire } from '@raylinea/contracts';
-import { type Coordinate, linedUp, roofsBox, sunlightOnStreet } from '@raylinea/domain';
+import { type Coordinate, linedUp, roofsBox, SUN_YEAR, sunlightOnStreet } from '@raylinea/domain';
 import { roofCellsOf, type SiteGrids, streetBoxOf } from '@raylinea/domain/studio-kernel';
 import { useEffect, useState } from 'react';
 import type { SiteReaders } from './site-readers';
@@ -78,7 +78,7 @@ export function useStreetSunlight(input: {
           far: data.farHorizon,
           skyShare: data.skyShare,
           place: pin,
-          year: new Date().getUTCFullYear(),
+          year: SUN_YEAR,
           box,
           fromRow,
           rows,

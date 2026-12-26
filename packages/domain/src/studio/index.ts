@@ -279,7 +279,7 @@ export * from './steel-index';
 export { type StepWalks, undoRedoIn, walkStepOf } from './step-history';
 export * from './steps';
 export { STUDIO_CHANGES, type StudioChange, studioChangeOf } from './studio-change';
-export { type SunPosition, sceneSunAt, sunAt, towardSunOf } from './sun';
+export { SUN_YEAR, type SunPosition, sceneSunAt, sunAt, towardSunOf } from './sun';
 export {
   chartAzimuth,
   type SunChartStart,

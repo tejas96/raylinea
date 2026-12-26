@@ -24,6 +24,8 @@ export interface SunYield {
     readonly kwhPerKwp: number;
   } | null;
   readonly planes: PlaneYields | null;
+  /** The place's year month by month, January first, read against each other alone; nothing where it is not known. */
+  readonly months?: readonly number[] | null;
   readonly asking: boolean;
 }
 

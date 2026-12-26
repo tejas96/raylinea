@@ -6,6 +6,7 @@ import { NO_SHIFT, placesShownOf, roofShiftOn } from './picture-places';
 import { PICTURE_PLACES, type PicturePlace } from './pictures';
 import { type RoofFacts, roofTopsM } from './roof-levels';
 import type { SiteObject } from './site-objects';
+import { minus } from './wiring-places';
 import { wiringAtPlaces, wiringSwitched } from './wiring-ride';
 
 /**
@@ -19,11 +20,6 @@ import { wiringAtPlaces, wiringSwitched } from './wiring-ride';
  */
 
 type Shifts = NonNullable<StudioDocument['objectShiftBy']>;
-
-const minus = (a: GroundPoint, b: GroundPoint): GroundPoint => ({
-  east: a.east - b.east,
-  north: a.north - b.north,
-});
 
 /** A thing a person put on the ground: on no roof of the design, and not found by the scan. */
 export function ownGroundThing(document: StudioDocument, object: SiteObject): boolean {
@@ -272,15 +268,16 @@ export function historyWithObjectPlaces(
 }
 
 /**
- * The design's things where the shade model reads them, with each roof moved to `moved`'s place of
- * it (its straight-down place): a thing on a roof moves with its roof; a thing a person put on the
- * ground stands at its straight-down place (`groundShiftsOn`); a found thing stays at the scan's. The
- * inverters go the same way.
+ * The design's things at their places on `place`, with each roof moved to `moved`'s place of it: a thing on a
+ * roof moves with its roof; a thing a person put on the ground stands at its own place there
+ * (`groundShiftsOn`); a found thing stays at the scan's. The inverters go the same way. The shade model reads
+ * them straight down.
  */
 export function objectsAtPlaces(
   document: StudioDocument,
   moved: StudioDocument,
   facts: RoofFacts,
+  place: PicturePlace = 'straight_down',
 ): StudioDocument {
   const roofShifts = new Map(
     document.roofs.flatMap(({ id, corners: [from] }) => {
@@ -288,15 +285,15 @@ export function objectsAtPlaces(
       return from === undefined || to === undefined ? [] : [[id, minus(to, from)] as const];
     }),
   );
-  const ground = groundShiftsOn(document, 'straight_down', facts);
+  const ground = groundShiftsOn(document, place, facts);
   const objects = (document.objects ?? []).map((object) => {
     const shift =
       ground.get(object.id) ?? (object.on === undefined ? undefined : roofShifts.get(object.on));
     // Read, never stored: the thing at its place, not kept to the centimetre.
     return shift === undefined ? object : thingStepped(object, shift, false);
   });
-  const guess = () => groundGuessOn(document, 'straight_down', facts)(0);
-  return { ...moved, objects, ...wiringAtPlaces(document, 'straight_down', roofShifts, guess) };
+  const guess = () => groundGuessOn(document, place, facts)(0);
+  return { ...moved, objects, ...wiringAtPlaces(document, place, roofShifts, guess) };
 }
 
 /**

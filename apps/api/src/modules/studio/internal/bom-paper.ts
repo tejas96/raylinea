@@ -39,12 +39,14 @@ export function paperContentOf(
   write: BomPaperWrite,
   facts: PaperFacts,
   money: BomMoneyWire | null,
+  issue: BomPaperContent['issue'],
 ): BomPaperContent {
-  const { groups, version: _version, withRates: _withRates, ...shared } = write;
+  const { groups, version: _version, withRates: _withRates, counted: _counted, ...shared } = write;
   let next = 0;
   return {
     ...shared,
     ...facts,
+    ...(issue && { issue }),
     groups: groups.map(({ group, name, rows }) => ({
       name,
       rows: rows.map(({ priced, ...row }) => ({

@@ -23,6 +23,7 @@ import {
 import { baseError, errorEnvelope, unauthenticatedEnvelope } from '../error';
 import { bomLineCostSchema, bomQuantitySchema, bomSumSchema, boughtThingSchema } from './bom-rates';
 import { designParamsSchema } from './design';
+import { designCountSchema } from './design-version';
 
 const c = initContract();
 
@@ -69,6 +70,8 @@ export const bomPaperWriteSchema = sharedSchema
     /** The save of the design that the list was counted from. */
     version: z.number().int().nonnegative(),
     withRates: z.boolean(),
+    /** What the design itself counts: the version the paper is of keeps it. A page of before versions sends none, and its paper has no version. */
+    counted: designCountSchema.optional(),
     /** What is bought, and nothing else. At least one: a paper with nothing on it is none. */
     groups: z
       .array(
@@ -126,6 +129,8 @@ export const bomPaperContentSchema = sharedSchema.extend({
   site: z.string().nullable(),
   /** The number of the design on its site. */
   design: z.number().int().positive(),
+  /** The company's number for this design, and which version of it the paper is of; a paper of before versions has none. */
+  issue: z.object({ job: said, version: z.number().int().positive() }).optional(),
   groups: z.array(
     z.object({
       name: said,

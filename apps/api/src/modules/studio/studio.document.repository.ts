@@ -21,7 +21,7 @@ import { alias } from 'drizzle-orm/pg-core';
 import type { Act } from '../../common/auth/session-context';
 import { TENANT_DB } from '../../common/db/tenant.token';
 import { type LeadReader, lockLeadInScope, memberNameOf } from '../crm/crm.public';
-import { designReadWhere } from './studio.design-read.repository';
+import { designReadWhere, leadIdOfDesign } from './studio.design-read.repository';
 
 const saver = alias(userAccount, 'document_saver');
 const editor = alias(userAccount, 'document_editor');
@@ -60,7 +60,12 @@ export type SaveOutcome =
     };
 
 /** A document's row with its saver's and editor's names. */
-async function rowOf(tx: DbTransaction, tenantId: string, designId: string, lockIt: boolean) {
+export async function documentRowOf(
+  tx: DbTransaction,
+  tenantId: string,
+  designId: string,
+  lockIt: boolean,
+) {
   const select = tx
     .select({
       body: designDocument.body,
@@ -117,15 +122,6 @@ function saveRefusalOf(row: DocumentRow | null, body: SaveDocument, act: Act): S
   };
 }
 
-/** The lead a design hangs on, in this company; `null` when there is no such design. */
-async function leadIdOf(tx: DbTransaction, tenantId: string, designId: string) {
-  const [found] = await tx
-    .select({ leadId: design.leadId })
-    .from(design)
-    .where(and(eq(design.tenantId, tenantId), eq(design.id, designId)));
-  return found?.leadId ?? null;
-}
-
 /**
  * The design document's reads and writes on the runtime pool. Every read is narrowed to the designs
  * the reader's presets reach; every write locks the design's lead first — the one lock order a
@@ -151,7 +147,7 @@ export class StudioDocumentRepository {
           and(eq(design.tenantId, tenantId), eq(design.id, designId), designReadWhere(reader)),
         );
       if (seen === undefined) return undefined;
-      return rowOf(tx, tenantId, designId, false);
+      return documentRowOf(tx, tenantId, designId, false);
     });
   }
 
@@ -162,13 +158,13 @@ export class StudioDocumentRepository {
   save(reader: LeadReader, designId: string, body: SaveDocument, act: Act): Promise<SaveOutcome> {
     const { tenantId } = reader;
     return this.db.withTenantTransaction(tenantId, async (tx): Promise<SaveOutcome> => {
-      const leadId = await leadIdOf(tx, tenantId, designId);
+      const leadId = await leadIdOfDesign(tx, tenantId, designId);
       if (leadId === null) return { outcome: 'not-found' };
       const locked = await lockLeadInScope(tx, reader, leadId);
       if (locked === null) return { outcome: 'not-found' };
       if (isClosed(locked.lifecycle)) return { outcome: 'refused', refusal: 'host_closed' };
       const now = new Date(act.now);
-      const row = await rowOf(tx, tenantId, designId, true);
+      const row = await documentRowOf(tx, tenantId, designId, true);
       const refused = saveRefusalOf(row, body, act);
       if (refused !== null) return refused;
       const current = row?.version ?? 0;
@@ -210,13 +206,13 @@ export class StudioDocumentRepository {
   ): Promise<DocumentEditor | 'closed' | undefined> {
     const { tenantId } = reader;
     return this.db.withTenantTransaction(tenantId, async (tx) => {
-      const leadId = await leadIdOf(tx, tenantId, designId);
+      const leadId = await leadIdOfDesign(tx, tenantId, designId);
       if (leadId === null) return undefined;
       const locked = await lockLeadInScope(tx, reader, leadId);
       if (locked === null) return undefined;
       // A closed lead takes no change, so no one takes its design's turn: it opens view-only.
       if (isClosed(locked.lifecycle)) return 'closed';
-      const row = await rowOf(tx, tenantId, designId, true);
+      const row = await documentRowOf(tx, tenantId, designId, true);
       if (row?.editor != null && !editTurnOpenTo(row.editor, act.actorUserId, act.now)) {
         return row.editor;
       }
@@ -253,7 +249,7 @@ export class StudioDocumentRepository {
   giveTurn(reader: LeadReader, designId: string, act: Act): Promise<boolean> {
     const { tenantId } = reader;
     return this.db.withTenantTransaction(tenantId, async (tx) => {
-      const leadId = await leadIdOf(tx, tenantId, designId);
+      const leadId = await leadIdOfDesign(tx, tenantId, designId);
       if (leadId === null || (await lockLeadInScope(tx, reader, leadId)) === null) return false;
       await tx
         .update(designDocument)
