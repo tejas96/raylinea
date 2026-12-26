@@ -31,6 +31,7 @@ export {
   type SteelWalkFault,
   steelFaultsOf,
 } from './steel-faults';
+export { SMALL_FEET } from './steel-faults-feet';
 export { type SteelFootLoad, type SteelTableLoad, steelFeetOf } from './steel-feet';
 export { type HoleSide, type SteelHole, type SteelHoles, steelHolesOf } from './steel-holes';
 export {

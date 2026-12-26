@@ -102,7 +102,7 @@ function footFault(
 
 /** A sloped roof's own small feet and a cable frame's anchors: each keeps its own small half. */
 type SmallFoot = Exclude<SteelFootPart, 'plate' | 'mat' | 'base'>;
-const SMALL_FEET: ReadonlySet<SteelSpotKind> = new Set<SmallFoot>([
+export const SMALL_FEET: ReadonlySet<SteelSpotKind> = new Set<SmallFoot>([
   'hook',
   'hanger',
   'roof_foot',
